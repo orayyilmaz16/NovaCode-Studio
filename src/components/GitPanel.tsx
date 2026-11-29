@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GitHistory } from './GitHistory';
 import { AiCommitButton } from './AiCommitButton';
+import { GitPrimaryButton } from './GitPrimaryButton';
+import { isPrimaryBusy, primaryAction } from '../services/gitPrimaryAction';
 import { aiErrorKey } from '../services/aiCommitButton';
 import { ResizableBody } from './ResizableBody';
 import {
@@ -555,6 +557,29 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const doPublishBranch = async () => {
     await run('publish-branch', () => api.gitPublishBranch(repo), t('scmPublishDone'));
   };
+  // Akıllı ana düğme: durumdan hesaplanan eylem (saf karar: services/gitPrimaryAction.ts). Commit, form gönderimiyle yapılır.
+  const primary = primaryAction({
+    staged: staged.length,
+    unstaged: unstaged.length,
+    conflicts: conflicts.length,
+    merging: !!status.merging,
+    hasMessage: !!message.trim(),
+    hasRemote: hasRemote === true,
+    hasUpstream: !!status.hasUpstream,
+    detached: !!status.detached,
+    hasBranch: !!status.branch,
+    ahead: status.ahead ?? 0,
+    behind: status.behind ?? 0
+  });
+  const doPrimary = async () => {
+    switch (primary.kind) {
+      case 'publish': await doPublishBranch(); break;
+      case 'push': await run('push', () => api.gitPush(repo), t('gitDone')); break;
+      case 'pull': await run('pull', () => api.gitPull(repo), t('gitDone')); break;
+      case 'sync': await run('sync', () => api.gitSync(repo), t('gitSyncDone')); break;
+      default: break; // commit: form gönderimi (doCommit)
+    }
+  };
   // Açılan commit'in dosya satırları (tıklayınca o commit'teki farkı açar)
   const commitFileRows = (h: string) =>
     (commitFiles[h] ?? []).map((cf) => (
@@ -647,7 +672,8 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
         </div>
 
         {/* Dalı yayınla: dal uzak depoda yoksa görünür (uzak var, yukarı akış yok, ayrık HEAD değil) */}
-        {canPublishBranch && (
+        {/* Ana düğme zaten "Dalı yayınla"ya döndüyse (değişiklik yok) aynı düğme ikinci kez gösterilmez */}
+        {canPublishBranch && primary.kind !== 'publish' && (
           <button
             type="button"
             onClick={() => void doPublishBranch()}
@@ -805,12 +831,14 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
         </div>
         {subjectLen > 72 && <p role="status" className="text-[11px] text-amber-300 leading-relaxed">{t('scmSubjectLong').replace('{n}', String(subjectLen))}</p>}
         <div className="flex">
-          <button type="submit" disabled={!canCommit || isBusy} title={`${canSmart ? t('scmCommitAllHint') : t('gitCommit')} (Ctrl/⌘+Enter)`} className={`${primaryBtn} rounded-e-none!`}>
-            {busy === 'commit' ? <Loader2 size={14} className="animate-spin" /> : <GitCommit size={14} />}
-            <span>
-              {t('gitCommit')} ({staged.length > 0 ? staged.length : unstaged.length})
-            </span>
-          </button>
+          {/* Akıllı ana düğme: değişiklik varken Commit; commit sonrası sıradaki adım (Dalı yayınla / Gönder / Çek / Eşzamanla) */}
+          <GitPrimaryButton
+            state={primary}
+            working={isPrimaryBusy(primary.kind, busy)}
+            otherBusy={isBusy}
+            title={primary.kind === 'commit' ? `${canSmart ? t('scmCommitAllHint') : t('gitCommit')} (Ctrl/⌘+Enter)` : undefined}
+            onClick={() => void doPrimary()}
+          />
           <button
             type="button"
             disabled={isBusy}

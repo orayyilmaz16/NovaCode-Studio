@@ -49,7 +49,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     // ---------- Panel bağlantısı (kaynak) ----------
     const panel = read('src/components/GitPanel.tsx');
     ok(/const canPublishBranch = hasRemote === true && !status\.hasUpstream && !status\.detached && !!status\.branch;/.test(panel), 'yayınla koşulu: uzak var, yukarı akış yok, ayrık HEAD değil, dal adı var');
-    ok(/\{canPublishBranch && \([\s\S]*?doPublishBranch\(\)[\s\S]*?t\('scmPublishBranch'\)/.test(panel), 'dal bölümünde "Dalı yayınla" düğmesi canPublishBranch ile görünür');
+    ok(/\{canPublishBranch && primary\.kind !== 'publish' && \([\s\S]*?doPublishBranch\(\)[\s\S]*?t\('scmPublishBranch'\)/.test(panel), 'dal bölümünde "Dalı yayınla" düğmesi canPublishBranch ile görünür (ana düğme zaten yayınla ise tekrarlanmaz)');
     ok(/label: t\('scmPublishBranch'\)[^\n]*disabled: !canPublishBranch/.test(panel), '⋯ menüsünde "Dalı yayınla" öğesi, yayınlanmışsa pasif');
     ok(/title=\{t\('scmMerge'\)\}[^\n]*onClick=\{\(\) => onPicker\('merge'\)\}/.test(panel), 'merge, dal bölümünde görünür simge düğmesi olarak eklendi (yalnız ⋯ menüsünde gizli değil)');
     ok(/api\.gitPublishBranch\(repo\)/.test(panel) && /api\.gitRevert\(repo, c\.hash\)/.test(panel) && /api\.gitCherryPick\(repo, c\.hash\)/.test(panel), 'üç eylem ilgili IPC işlevlerini çağırıyor');

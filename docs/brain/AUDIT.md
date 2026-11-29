@@ -46,7 +46,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-LS-WRITE | `src/components/ChatSessions.tsx:46` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/DiffHunks.tsx:53` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/GithubAccount.tsx:28` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-LS-WRITE | `src/components/GitPanel.tsx:194,213,225` | localStorage yazımı: sık tetikleniyorsa debounce et (3×) |
+| düşük | PERF-LS-WRITE | `src/components/GitPanel.tsx:196,215,227` | localStorage yazımı: sık tetikleniyorsa debounce et (3×) |
 | düşük | PERF-LS-WRITE | `src/components/ResizableBody.tsx:20` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/ResizeHandle.tsx:63` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/aiClient.ts:130` | localStorage yazımı: sık tetikleniyorsa debounce et |
@@ -86,5 +86,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:294` | Açık TODO/FIXME |
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2556, `src/i18n/uiTextTheme.ts` 1134, `src/components/GitPanel.tsx` 1102, `electron-ai.cjs` 1025, `src/components/FileTree.tsx` 943, `electron-main.cjs` 853
-- Üretim paketi (dist varsa): toplam JS 3100 KB; en büyük: index-pzkB2KD3.js 489 KB, PtyView-BvbhudMk.js 327 KB, react-vendor-BekyLbiZ.js 206 KB, fileIconLoaders-iFo0zRBO.js 184 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2556, `src/i18n/uiTextTheme.ts` 1134, `src/components/GitPanel.tsx` 1130, `electron-ai.cjs` 1025, `src/components/FileTree.tsx` 943, `electron-main.cjs` 853
+- Üretim paketi (dist varsa): toplam JS 3102 KB; en büyük: index-DYJN1WRp.js 489 KB, PtyView-DCXsblcG.js 327 KB, react-vendor-BekyLbiZ.js 206 KB, fileIconLoaders-2FwMrRju.js 184 KB

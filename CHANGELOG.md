@@ -3,8 +3,10 @@
 ## Unreleased
 
 ### tr
+- [feat] **Akıllı ana düğme:** Commit düğmesi duruma göre sıradaki eyleme dönüşür: değişiklik varken Commit, commit sonrası dal yayınlanmamışsa "Dalı yayınla", önde commit varsa "Gönder ↑N", geride ise "Çek ↓N", ikisi de varsa "Eşzamanla ↑N ↓M". Dönüşüm yumuşak bir geçişle olur; Ctrl/⌘+Enter yine yalnız commit atar.
 
 ### en
+- [feat] **Smart main button:** The commit button turns into the next action: Commit while there are changes, then "Publish branch" if the branch is not published, "Push ↑N" when commits are ahead, "Pull ↓N" when behind, and "Sync ↑N ↓M" when both. It changes with a smooth transition; Ctrl/⌘+Enter still only commits.
 
 ## 1.12.0 - 29.11.2026
 <!-- level: minor -->
