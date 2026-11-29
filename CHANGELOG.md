@@ -3,10 +3,18 @@
 ## Unreleased
 
 ### tr
-- [improve] **Yapay zekâ düğmesi:** ✦ simgesi değişiklik varken aktif olur ve yumuşakça belirir; üretirken parıltı atar, mesaj kutusu "Mesaj yazılıyor…" ile sönükleşir ve üzerine gelince durdurma simgesi çıkar; bitince kısa bir onay işareti gösterir. Açık temada kontrast düzeltildi; "Animasyonlar kapalı" ve azaltılmış hareket ayarlarına uyar.
 
 ### en
-- [improve] **AI button:** The ✦ icon becomes active with a smooth transition when there are changes; while generating it pulses, the message box dims with "Writing the message…" and a stop icon appears on hover; a brief check mark shows when done. Light-theme contrast was fixed; it honors the "Animations off" and reduced-motion settings.
+
+## 1.11.1 - 29.11.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Yapay zekâ düğmesi:** ✦ simgesi değişiklik varken aktif olur ve yumuşakça belirir; üretirken parıltı atar, mesaj kutusu "Mesaj yazılıyor…" ile sönükleşir ve üzerine gelince durdurma simgesi çıkar; bitince kısa bir onay işareti gösterir. Açık temada kontrast düzeltildi; "Animasyonlar kapalı" ve azaltılmış hareket ayarlarına uyar.
+
+### English
+#### Improvements
+- **AI button:** The ✦ icon becomes active with a smooth transition when there are changes; while generating it pulses, the message box dims with "Writing the message…" and a stop icon appears on hover; a brief check mark shows when done. Light-theme contrast was fixed; it honors the "Animations off" and reduced-motion settings.
 
 ## 1.11.0 - 29.11.2026
 <!-- level: minor -->
