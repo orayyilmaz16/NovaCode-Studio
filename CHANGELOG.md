@@ -3,10 +3,18 @@
 ## Unreleased
 
 ### tr
-- [improve] **Ayarlar:** Ayarlar sayfası satırları, dosya ağacı, terminal, Git paneli, eklentiler paneli, AI paneli ve tamamlama menüsü artık yalnız kendi ayarı değişince yeniden çiziliyor; kaydırıcı sürüklerken takılma azaldı.
 
 ### en
-- [improve] **Settings:** Settings rows, the file tree, terminal, Git panel, extensions panel, AI panel and completion menu now re-render only when their own setting changes, so dragging a slider is smoother.
+
+## 1.10.3 - 29.11.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Ayarlar:** Ayarlar sayfası satırları, dosya ağacı, terminal, Git paneli, eklentiler paneli, AI paneli ve tamamlama menüsü artık yalnız kendi ayarı değişince yeniden çiziliyor; kaydırıcı sürüklerken takılma azaldı.
+
+### English
+#### Improvements
+- **Settings:** Settings rows, the file tree, terminal, Git panel, extensions panel, AI panel and completion menu now re-render only when their own setting changes, so dragging a slider is smoother.
 
 ## 1.10.2 - 28.11.2026
 <!-- level: patch -->
