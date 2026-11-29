@@ -2,7 +2,7 @@
 
 Kaynak: derin tarama, 17.11.2026 (güvenlik, performans, hata/arayüz/özellik). Otomatik sezgisel rapor: [[AUDIT]]. Süreç ve kurallar: [[audit]]. Bulgular kodda doğrulandı, uygulama çalıştırılmadı; satır numaraları yaklaşık. Durum: `açık` · `sürüyor` · `giderildi (tarih, sürüm)` · `kabul (neden → [[DECISIONS]])`.
 
-Kritik düzeyde bulgu yok. **Birinci ve ikinci dalga düzeltmeleri 17.11.2026'da uygulandı;** aşağıdaki Durum sütunu güncel. Kalanlar: S-18 (ürün kararı), I-05 (ürün kararı), F-08, P-13 kısmi (ayar modalı ve kalan tüketiciler), küçük kısmen maddeler. T-01 28.11.2026'da giderildi. İlk sıralama (tarihsel):  S-02/S-03 (sync sunucusu kimlik doğrulamasız çökertilebilir), S-06/S-07 (güvenilmeyen klasörde `.git/config` ile kod çalışması), S-01 (CSP + sandbox), B-01/B-02 (kaydedilmemiş veri kaybı).
+Kritik düzeyde bulgu yok. **Birinci ve ikinci dalga düzeltmeleri 17.11.2026'da uygulandı;** aşağıdaki Durum sütunu güncel. Kalanlar: S-18 (ürün kararı), F-08, P-13 kısmi (ayar modalı ve kalan tüketiciler), küçük kısmen maddeler. T-01 28.11.2026'da giderildi. İlk sıralama (tarihsel):  S-02/S-03 (sync sunucusu kimlik doğrulamasız çökertilebilir), S-06/S-07 (güvenilmeyen klasörde `.git/config` ile kod çalışması), S-01 (CSP + sandbox), B-01/B-02 (kaydedilmemiş veri kaybı).
 
 ## Güvenlik ([[security-kvkk]])
 | Kimlik | Önem | Konum | Sorun | Çözüm | Durum |
@@ -67,7 +67,7 @@ Kritik düzeyde bulgu yok. **Birinci ve ikinci dalga düzeltmeleri 17.11.2026'da
 | I-02 | orta | `App.tsx` (çok satır) | `addLog` mesajları sabit Türkçe ("Kaydedildi", "Silindi", "Taşındı"…) | `t()` anahtarları, 8 dil | giderildi (17.11.2026) |
 | I-03 | orta | `App.tsx:1275,1397,1450`, `EditorArea.tsx:417`, `GitPanel.tsx:596`, `MenuBar.tsx:55`, `Preview.tsx:283` | Sabit `title`/`aria-label` metinleri | `t()` | giderildi (17.11.2026) |
 | I-04 | düşük | `Preview.tsx:52-53` | Önizleme köprüsü hata metinleri sabit Türkçe | `t()` ile enjekte | giderildi (17.11.2026) |
-| I-05 | düşük | `uiText.ts:1607-1611` | Desteklenmeyen sistem dilinde sessizce Türkçe; İngilizce yedek daha doğal olabilir | Ürün kararı: yedek dil `en` mi? (kurucuya sor) | açık: ürün kararı (kurucuya sorulacak) |
+| I-05 | düşük | `uiText.ts:1607-1611` | Desteklenmeyen sistem dilinde sessizce Türkçe; İngilizce yedek daha doğal olabilir | Ürün kararı: yedek dil `en` mi? (kurucuya sor) | giderildi (29.11.2026, PR #187, yedek dil `en`; issue #165 kapandı) |
 
 ## Arayüz ve erişilebilirlik ([[ui-design]], [[motion]])
 | Kimlik | Önem | Konum | Sorun | Çözüm | Durum |
