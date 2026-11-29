@@ -6,13 +6,21 @@
 - [feat] **Dalı yayınla:** Dal uzak depoda yokken dal bölümünde "Dalı yayınla" düğmesi çıkar (⋯ menüsünde de var); yayınlanınca kaybolur ve ↑/↓ sayacı görünür.
 - [feat] **Revert ve cherry-pick:** Geçmişte bir commit'i açınca "Geri al (revert)" ve "Bu dala al (cherry-pick)" düğmeleri çıkar. İkisi de yeni commit oluşturur, geçmişi yeniden yazmaz; çakışma çıkarsa işlem otomatik iptal edilir ve hiçbir şey değişmez.
 - [improve] **Merge düğmesi:** Birleştirme artık yalnız ⋯ menüsünde değil, dal bölümünde görünür bir simgeyle de açılır.
-- [improve] **Yapay zekâ düğmesi:** ✦ simgesi değişiklik varken aktif olur ve yumuşakça belirir; üretirken parıltı atar, mesaj kutusu "Mesaj yazılıyor…" ile sönükleşir ve üzerine gelince durdurma simgesi çıkar; bitince kısa bir onay işareti gösterir. Açık temada kontrast düzeltildi; "Animasyonlar kapalı" ve azaltılmış hareket ayarlarına uyar.
 
 ### en
 - [feat] **Publish branch:** A "Publish branch" button shows in the branch section when the branch is not on the remote (also in the ⋯ menu); once published it disappears and the ↑/↓ counter appears.
 - [feat] **Revert and cherry-pick:** Opening a commit in the history shows "Revert" and "Apply to this branch (cherry-pick)" buttons. Both create a new commit and never rewrite history; on a conflict the operation is aborted automatically and nothing changes.
 - [improve] **Merge button:** Merge now opens from a visible icon in the branch section, not only from the ⋯ menu.
-- [improve] **AI button:** The ✦ icon becomes active with a smooth transition when there are changes; while generating it pulses, the message box dims with "Writing the message…" and a stop icon appears on hover; a brief check mark shows when done. Light-theme contrast was fixed; it honors the "Animations off" and reduced-motion settings.
+
+## 1.11.1 - 29.11.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Yapay zekâ düğmesi:** ✦ simgesi değişiklik varken aktif olur ve yumuşakça belirir; üretirken parıltı atar, mesaj kutusu "Mesaj yazılıyor…" ile sönükleşir ve üzerine gelince durdurma simgesi çıkar; bitince kısa bir onay işareti gösterir. Açık temada kontrast düzeltildi; "Animasyonlar kapalı" ve azaltılmış hareket ayarlarına uyar.
+
+### English
+#### Improvements
+- **AI button:** The ✦ icon becomes active with a smooth transition when there are changes; while generating it pulses, the message box dims with "Writing the message…" and a stop icon appears on hover; a brief check mark shows when done. Light-theme contrast was fixed; it honors the "Animations off" and reduced-motion settings.
 
 ## 1.11.0 - 29.11.2026
 <!-- level: minor -->
