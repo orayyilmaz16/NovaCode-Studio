@@ -478,6 +478,7 @@
 | [[SPRINTS]] | `docs/brain/qa/SPRINTS.md` | Sprint günlüğü |
 | [[STATE]] | `docs/brain/STATE.md` | Proje durumu (otomatik üretilir) |
 | [[VERSIONS]] | `docs/brain/VERSIONS.md` | Sürüm geçmişi (otomatik) |
+| [[PRIVACY]] | `PRIVACY.md` | Gizlilik Politikası / Privacy Policy |
 | [[README]] | `README.md` | NovaCode Studio |
 | [[SECURITY]] | `SECURITY.md` | Güvenlik Politikası / Security Policy |
 
