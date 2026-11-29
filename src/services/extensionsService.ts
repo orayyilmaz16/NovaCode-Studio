@@ -1,7 +1,7 @@
 // Eklenti mağazası istemcisi: yüklü eklenti deposu ve VS Code teması → Monaco teması dönüştürücü.
 // Kapsam: yalnız VS Code temaları. Kod çalıştıran eklentiler (eklenti sunucusu) ve snippet'ler desteklenmez.
 import { useSyncExternalStore } from 'react';
-import { useSettings } from './SettingsContext';
+import { useResolvedMode, useSettingValue } from './SettingsContext';
 import { resolveEditorTheme } from './settings';
 
 export interface ExtTheme {
@@ -201,11 +201,13 @@ export async function autoUpdateExtensions() {
 
 /** Etkin editör teması: eklenti teması seçiliyse onun Monaco kimliği, değilse yerleşik tema. */
 export function useActiveEditorTheme(): string {
-  const { values, mode } = useSettings();
+  const mode = useResolvedMode();
+  const editorTheme = useSettingValue('editorTheme');
+  const colorTheme = useSettingValue('colorTheme');
   const { installed } = useExtensions();
-  const extTheme = String(values.extTheme || '');
+  const extTheme = String(useSettingValue('extTheme') || '');
   const active = !!extTheme && listExtThemes(installed).some((th) => th.id === extTheme);
-  return active ? extTheme : resolveEditorTheme(values.editorTheme, mode, values.colorTheme);
+  return active ? extTheme : resolveEditorTheme(editorTheme, mode, colorTheme);
 }
 
 export function useExtensions() {

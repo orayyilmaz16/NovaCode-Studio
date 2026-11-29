@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 29.11.2026 13:17 · auto/20261129-101407
+<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
+- Alan: [[ai-assistant]], [[settings]], [[ui-design]]
+- Kod (5): `src/components/AIAssistant.tsx`, `src/components/CompletionMenu.tsx`, `src/components/SettingsPage.tsx`, `src/services/SettingsContext.tsx`, `src/services/extensionsService.ts`
+- Belge (5): `CHANGELOG.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/settings.md`
+- Durum: ✓ belgelendi
+
 ## 29.11.2026 13:14 · main
 <!-- sig:c3JjL2NvbXBvbmVudHMvRXh0ZW5zaW9uc1BhbmVs -->
 - Alan: [[extensions]], [[explorer]], [[git-github]], [[terminal]]
@@ -274,11 +281,4 @@
 - Alan: [[ci-cd]]
 - Kod (1): `.github/workflows/docker.yml`
 - Belge (1): `docs/brain/actions/sync-deploy.md`
-- Durum: ✓ belgelendi
-
-## 27.11.2026 18:19 · auto/20261127-151318
-<!-- sig:c2NyaXB0cy90ZXN0cy9hbmFseXRpY3MudGVzdC5j -->
-- Alan: [[testing]], [[ui-design]]
-- Kod (9): `scripts/tests/analytics.test.cjs`, `server/analytics-deploy/Caddyfile`, `server/analytics-deploy/Dockerfile`, `server/analytics-deploy/README.md`, `server/analytics-deploy/docker-compose.yml`, `server/analytics-deploy/install.sh`, `server/analytics-deploy/verify-anonymity.sh`, `server/analytics-server.mjs`, `scripts/analytics-report.mjs`
-- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/analytics.md`
 - Durum: ✓ belgelendi

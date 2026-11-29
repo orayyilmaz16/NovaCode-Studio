@@ -42,6 +42,15 @@ const StoreCtx = createContext<SettingsStore | null>(null);
 // Eylemler (set/reset/...) kararlıdır; değerler değişince bu bağlamı kullananlar yeniden çizilmez.
 type SettingsActions = Pick<SettingsApi, 'set' | 'reset' | 'resetAll' | 'exportJson' | 'importJson'>;
 const ActionsCtx = createContext<SettingsActions | null>(null);
+// Çözümlenmiş mod (koyu/açık) yalnız tema değişince değişir; değer okumayan tüketiciler bunu kullanır.
+const ModeCtx = createContext<ResolvedMode | null>(null);
+
+/** Çözümlenmiş mod; ayar değerlerine abone olmadan okunur. */
+export function useResolvedMode(): ResolvedMode {
+  const v = useContext(ModeCtx);
+  if (!v) throw new Error('useResolvedMode: SettingsProvider eksik');
+  return v;
+}
 
 /** Tek bir ayarı okur; yalnız o ayar değişince yeniden çizilir (useSettings() tüm değişikliklerde çizer). */
 export function useSettingValue(id: string): SettingValue {
@@ -237,7 +246,9 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   return (
     <StoreCtx.Provider value={store}>
       <ActionsCtx.Provider value={actions}>
-        <Ctx.Provider value={api}>{children}</Ctx.Provider>
+        <ModeCtx.Provider value={mode}>
+          <Ctx.Provider value={api}>{children}</Ctx.Provider>
+        </ModeCtx.Provider>
       </ActionsCtx.Provider>
     </StoreCtx.Provider>
   );

@@ -25,7 +25,7 @@ import '../i18n/uiTextAi'; // AI ve ayar metinleri (gecikmeli yüklenen ek sözl
 import '../i18n/uiTextComp'; // AI kod tamamlama ayar metinleri
 import '../i18n/uiTextTheme'; // renk teması, ek vurgu ve yazı tipi metinleri
 import '../i18n/uiTextDev'; // hata ayıklama/terminal ayar metinleri (gecikmeli yüklenen ek sözlük)
-import { useSettings } from '../services/SettingsContext';
+import { useSettingValue, useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
 import { getPalette } from '../services/palettes';
 import { useUpdate } from '../services/updateService';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -37,12 +37,15 @@ import { defineNovaThemes } from '../services/editorTheme';
 import {
   ACCENTS,
   CATEGORIES,
+  DEFAULTS,
   SCHEMA,
+  EDITOR_OPTION_KEYS,
   isVisible,
   toMonacoOptions,
   type SettingDef,
   type SettingOption,
-  type SettingValue
+  type SettingValue,
+  type SettingsValues
 } from '../services/settings';
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -226,10 +229,12 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
 };
 
 const Row: React.FC<{ def: SettingDef; tag?: string }> = ({ def, tag }) => {
-  const { values, set, reset, isModified } = useSettings();
-  if (!isVisible(def, values)) return null;
+  const { set, reset } = useSettingsActions();
+  const value = useSettingValue(def.id);
+  const gate = useSettingValue(def.showWhen?.id ?? def.id);
+  if (def.showWhen && gate !== def.showWhen.equals) return null;
   const label = tk(`set_${def.id}`);
-  const modified = isModified(def.id);
+  const modified = value !== DEFAULTS[def.id];
   return (
     <div className="flex flex-col @lg:flex-row items-start @lg:justify-between gap-2 @lg:gap-6 py-3 border-b border-nv-border/70 last:border-0">
       <div className="min-w-0 flex-1">
@@ -246,7 +251,7 @@ const Row: React.FC<{ def: SettingDef; tag?: string }> = ({ def, tag }) => {
         {def.desc && <p className="mt-1 text-[12px] text-zinc-500 leading-relaxed max-w-[520px]">{tk(`setDesc_${def.id}`)}</p>}
       </div>
       <div className="@lg:shrink-0 pt-0.5 max-w-full">
-        <Control def={def} value={values[def.id]} onChange={(v) => set(def.id, v)} label={label} />
+        <Control def={def} value={value} onChange={(v) => set(def.id, v)} label={label} />
       </div>
     </div>
   );
@@ -262,10 +267,12 @@ const SAMPLE = `function greet(name: string) {
 }
 `;
 
+const selectPreviewOptions = (v: SettingsValues) => toMonacoOptions(v);
+
 const EditorPreview: React.FC = () => {
-  const { values } = useSettings();
+  const base = useSettingsSlice(EDITOR_OPTION_KEYS, selectPreviewOptions);
   const editorThemeName = useActiveEditorTheme();
-  const options = useMemo(() => ({ ...toMonacoOptions(values), scrollBeyondLastLine: false }), [values]);
+  const options = useMemo(() => ({ ...base, scrollBeyondLastLine: false }), [base]);
   return (
     <div className="mb-5">
       <div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1.5">{t('setPreview')}</div>
@@ -326,12 +333,13 @@ const TokenField: React.FC = () => {
 
 // ---------- Eklentiler (ayarlara entegre): tema seçici + yüklü eklentiler ----------
 const ExtensionsSettings: React.FC<{ onOpenStore?: () => void }> = ({ onOpenStore }) => {
-  const { values, set } = useSettings();
+  const { set } = useSettingsActions();
   const { installed, updates } = useExtensions();
   const themes = listExtThemes(installed);
-  const extTheme = String(values.extTheme || '');
+  const extTheme = String(useSettingValue('extTheme') || '');
+  const editorThemeValue = String(useSettingValue('editorTheme') || 'auto');
   const extActive = themes.some((th) => th.id === extTheme);
-  const current = extActive ? extTheme : String(values.editorTheme || 'auto');
+  const current = extActive ? extTheme : editorThemeValue;
   // Seçim anında uygulanır (editör ve önizleme gerçek zamanlı değişir)
   const pick = (v: string) => { if (themes.some((th) => th.id === v)) set('extTheme', v); else set('editorTheme', v); };
   return (
@@ -418,7 +426,7 @@ const Shortcuts: React.FC = () => (
 );
 
 const About: React.FC = () => {
-  const { exportJson, importJson, resetAll } = useSettings();
+  const { exportJson, importJson, resetAll } = useSettingsActions();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const versions = window.electronAPI?.versions;
@@ -623,8 +631,20 @@ interface SettingsPageProps {
   onOpenExtensions?: () => void;
 }
 
+// Ana sayfa yalnız görünürlük ve "değiştirildi" sayaçları değişince çizilir (kararlı metin anahtarları).
+const SHOW_WHEN_IDS = [...new Set(SCHEMA.flatMap((d) => (d.showWhen ? [d.showWhen.id] : [])))];
+const ALL_IDS = SCHEMA.map((d) => d.id);
+const selectVisKey = (v: SettingsValues) => SCHEMA.map((d) => (isVisible(d, v) ? '1' : '0')).join('');
+const selectCountsKey = (v: SettingsValues) => {
+  const c: Record<string, number> = {};
+  for (const d of SCHEMA) if (v[d.id] !== DEFAULTS[d.id]) c[d.category] = (c[d.category] ?? 0) + 1;
+  return JSON.stringify(c);
+};
+
 export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExtensions }) => {
-  const { values, isModified } = useSettings();
+  const collabUrl = String(useSettingValue('collabUrl'));
+  const visKey = useSettingsSlice(SHOW_WHEN_IDS, selectVisKey);
+  const countsKey = useSettingsSlice(ALL_IDS, selectCountsKey);
   // Menüden (Yardım → Kısayollar/Hakkında) belirli kategoriyle açılabilir; bir kez okunur ve silinir.
   const [cat, setCat] = useState(() => {
     try {
@@ -639,18 +659,16 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
 
   const matches = useMemo(() => {
     if (!q) return null;
-    return SCHEMA.filter((d) => {
-      if (!isVisible(d, values)) return false;
+    return SCHEMA.filter((d, i) => {
+      if (visKey[i] !== '1') return false;
       const hay = `${d.id} ${tk(`set_${d.id}`)} ${d.desc ? tk(`setDesc_${d.id}`) : ''}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [q, values]);
+  }, [q, visKey]);
 
   const counts = useMemo(() => {
-    const c: Record<string, number> = {};
-    for (const d of SCHEMA) if (isModified(d.id)) c[d.category] = (c[d.category] ?? 0) + 1;
-    return c;
-  }, [values, isModified]);
+    return JSON.parse(countsKey) as Record<string, number>;
+  }, [countsKey]);
 
   const current = CATEGORIES.find((c) => c.id === cat) ?? CATEGORIES[0];
   const rows = SCHEMA.filter((d) => d.category === current.id && !d.hidden);
@@ -735,7 +753,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                   <>
                     <TokenField />
                     <RoomIdField />
-                    {String(values.collabUrl) && !/^(wss:\/\/|ws:\/\/(localhost|127\.0\.0\.1)[:/])/.test(String(values.collabUrl).trim()) && (
+                    {collabUrl && !/^(wss:\/\/|ws:\/\/(localhost|127\.0\.0\.1)[:/])/.test(collabUrl.trim()) && (
                       <p className="mt-2 text-[12px] text-rose-400">{t('setCollabUrlInvalid')}</p>
                     )}
                   </>

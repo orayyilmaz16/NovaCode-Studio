@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Settings2, Wand2, ChevronRight } from 'lucide-react';
 import { CompletionIcon } from './CompletionIcon';
-import { useSettings } from '../services/SettingsContext';
+import { useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
+import { AI_COMPLETION_KEYS, type SettingsValues } from '../services/settings';
 import { DEFAULT_MODEL, useCompletionStatus } from '../services/aiCompletion';
 import { runEditorAction } from '../services/editorBridge';
 import { t } from '../i18n/uiText';
@@ -64,8 +65,12 @@ const Range: React.FC<{ id: string; min: number; max: number; step: number; valu
 
 const Divider: React.FC = () => <div className="h-px bg-nv-border mx-3.5 my-1" />;
 
+const MENU_KEYS: readonly string[] = [...AI_COMPLETION_KEYS, 'aiCompletionToolbar'];
+const pickSettings = (v: SettingsValues) => v;
+
 export const CompletionMenu: React.FC<Props> = ({ anchor, onClose, onOpenSettings }) => {
-  const { values, set } = useSettings();
+  const { set } = useSettingsActions();
+  const values = useSettingsSlice(MENU_KEYS, pickSettings);
   const status = useCompletionStatus();
   const ref = useRef<HTMLDivElement>(null);
   const num = (k: string, d: number) => (Number.isFinite(Number(values[k])) && values[k] !== '' && values[k] !== undefined ? Number(values[k]) : d);
