@@ -3,14 +3,26 @@
 ## Unreleased
 
 ### tr
-- [feat] **Yapay zekâ ile commit mesajı:** Commit kutusundaki ✦ simgesi sahnelenen değişiklikleri algılayıp Conventional Commits biçiminde mesaj yazar. Yalnız bu bilgisayardaki Ollama kullanılır, veri dışarı çıkmaz; model, sohbet ayarından bağımsız olarak kurulu modellerden otomatik seçilir ve kullanılan model gösterilir; gizli dosyalar, kilit dosyaları ve ikili içerik hiç gönderilmez. Üretirken aynı simge durdurur; yazdığın mesajın üzerine yazmadan önce sorar.
-- [improve] **Commit menüsü:** Açılır listeye "Commit ve eşzamanla" ve "Eşzamanla" eklendi.
-- [feat] **Sahnelemeden commit:** Sahnelenmiş değişiklik yokken Commit düğmesi (ve Ctrl/⌘+Enter) tüm değişiklikleri, yeni dosyalar dahil, onayınla sahneleyip commit eder. Gizli dosyalar (.env, anahtarlar) hiç sahnelenmez ve atlananlar bildirilir; çözülmemiş çakışma varsa kapalıdır; commit başarısız olursa sahneleme geri alınır. Yapay zekâ mesaj düğmesi de sahne boşken tüm değişikliklerden mesaj yazar.
 
 ### en
-- [feat] **AI commit message:** The ✦ icon in the commit box detects the staged changes and writes a Conventional Commits message. It only uses Ollama on this computer, so data never leaves it; the model is picked automatically from the installed ones, independent of the chat setting, and the model used is shown; secret files, lock files and binary content are never sent. The same icon stops generation, and it asks before overwriting a message you typed.
-- [improve] **Commit menu:** "Commit & Sync" and "Sync" were added to the dropdown.
-- [feat] **Commit without staging:** When nothing is staged, the Commit button (and Ctrl/⌘+Enter) stages all changes, new files included, and commits them after your confirmation. Secret files (.env, keys) are never staged and skipped ones are reported; it is disabled while conflicts are unresolved; if the commit fails the staging is rolled back. The AI message button also writes a message from all changes when nothing is staged.
+
+## 1.11.0 - 29.11.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Yapay zekâ ile commit mesajı:** Commit kutusundaki ✦ simgesi sahnelenen değişiklikleri algılayıp Conventional Commits biçiminde mesaj yazar. Yalnız bu bilgisayardaki Ollama kullanılır, veri dışarı çıkmaz; model, sohbet ayarından bağımsız olarak kurulu modellerden otomatik seçilir ve kullanılan model gösterilir; gizli dosyalar, kilit dosyaları ve ikili içerik hiç gönderilmez. Üretirken aynı simge durdurur; yazdığın mesajın üzerine yazmadan önce sorar.
+- **Sahnelemeden commit:** Sahnelenmiş değişiklik yokken Commit düğmesi (ve Ctrl/⌘+Enter) tüm değişiklikleri, yeni dosyalar dahil, onayınla sahneleyip commit eder. Gizli dosyalar (.env, anahtarlar) hiç sahnelenmez ve atlananlar bildirilir; çözülmemiş çakışma varsa kapalıdır; commit başarısız olursa sahneleme geri alınır. Yapay zekâ mesaj düğmesi de sahne boşken tüm değişikliklerden mesaj yazar.
+
+#### İyileştirmeler
+- **Commit menüsü:** Açılır listeye "Commit ve eşzamanla" ve "Eşzamanla" eklendi.
+
+### English
+#### New features
+- **AI commit message:** The ✦ icon in the commit box detects the staged changes and writes a Conventional Commits message. It only uses Ollama on this computer, so data never leaves it; the model is picked automatically from the installed ones, independent of the chat setting, and the model used is shown; secret files, lock files and binary content are never sent. The same icon stops generation, and it asks before overwriting a message you typed.
+- **Commit without staging:** When nothing is staged, the Commit button (and Ctrl/⌘+Enter) stages all changes, new files included, and commits them after your confirmation. Secret files (.env, keys) are never staged and skipped ones are reported; it is disabled while conflicts are unresolved; if the commit fails the staging is rolled back. The AI message button also writes a message from all changes when nothing is staged.
+
+#### Improvements
+- **Commit menu:** "Commit & Sync" and "Sync" were added to the dropdown.
 
 ## 1.10.4 - 29.11.2026
 <!-- level: patch -->
