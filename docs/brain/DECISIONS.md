@@ -305,3 +305,6 @@ Karar (kurucu): editör kenarı ve kaydırma çubuğundaki git değişiklikleri 
 
 ## 29.11.2026 — P-13: ayar okuyan bileşenler seçiciye geçti
 Karar: FileTree, Terminal, GitPanel, ExtensionsPanel `useSettingValue`/`useSettingsActions` kullanır; tüm ayarlara abone olan SettingsPage, AIAssistant (`useSettingsSlice` ile anahtar listesi), CompletionMenu ve `useActiveEditorTheme` (yeni `useResolvedMode`) da geçti; `useSettings()` yalnız bağlam dosyasında kalır. P-13 yalnız Profiler ölçümünü bekliyor. Gerekçe: kaydırıcı sürüklenirken ilgisiz bileşenler çizilmesin. Profiler ölçümü bekliyor.
+
+## 29.11.2026 — PRIVACY.md eklendi (SignPath başvurusu için)
+Karar: kökte TR+EN `PRIVACY.md` yayınlandı; içerik `security-kvkk.md` dış istek envanteri ve koddan doğrulanarak yazıldı (analitik `ENDPOINT` boş = veri gitmiyor, AI yalnız loopback Ollama, sohbetler `localStorage`). Kural: yeni veri akışı, analitik adresi veya 3. parti servis eklenince `PRIVACY.md` aynı değişiklikte güncellenir. İletişim olarak e-posta yerine GitHub Issues/Security kullanıldı.
