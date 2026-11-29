@@ -12,6 +12,15 @@ export function explainGit(res: Pick<GitResult, 'stderr'>): string {
   if (e === 'conflicts') return t('scmCommitAllConflicts');
   if (e === 'nothing-to-commit') return t('scmCommitAllNothing');
   if (e === 'trust-required') return t('scmHunkTrust');
+  if (e === 'detached') return t('scmGitDetached');
+  if (e === 'no-remote') return t('gitNoRemote');
+  if (e === 'dirty') return t('scmGitDirty');
+  if (e === 'conflict') return t('scmGitConflictAborted');
+  if (e === 'empty') return t('scmGitEmptyPick');
+  if (e === 'merge-commit') return t('scmGitMergeCommit');
+  if (e === 'operation-in-progress') return t('scmGitOpInProgress');
+  if (e === 'no-commits') return t('scmGitNoCommits');
+  if (e === 'invalid-ref' || e === 'invalid-branch') return t('gitFailed');
   return e && e.length < 400 ? e : t('gitFailed');
 }
 

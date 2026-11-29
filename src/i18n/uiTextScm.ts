@@ -110,6 +110,60 @@ export const SCM_TEXT = {
   scmAiUsed: {
     tr: "Mesaj {m} ile yazıldı; göndermeden önce kontrol et", en: "Message written with {m}; review it before committing", de: "Nachricht mit {m} geschrieben; prüfe sie vor dem Commit", ru: "Сообщение написано моделью {m}; проверьте его перед коммитом", ar: "كُتبت الرسالة بواسطة {m}؛ راجعها قبل تنفيذ commit", es: "Mensaje escrito con {m}; revísalo antes de confirmar", fr: "Message rédigé avec {m} ; relisez-le avant de valider", az: "Mesaj {m} ilə yazıldı; commit etməzdən əvvəl yoxla",
   },
+  scmPublishBranch: {
+    tr: "Dalı yayınla", en: "Publish branch", de: "Branch veröffentlichen", ru: "Опубликовать ветку", ar: "نشر الفرع", es: "Publicar rama", fr: "Publier la branche", az: "Budağı dərc et",
+  },
+  scmPublishBranchTip: {
+    tr: "Bu dal uzak depoda yok. Yayınla ve takip etmeye başla", en: "This branch is not on the remote yet. Publish it and start tracking it", de: "Dieser Branch ist noch nicht im Remote. Veröffentlichen und verfolgen", ru: "Этой ветки ещё нет на удалённом сервере. Опубликуйте её и начните отслеживание", ar: "هذا الفرع غير موجود في المستودع البعيد. انشره وابدأ بتتبعه", es: "Esta rama aún no está en el remoto. Publícala y empieza a seguirla", fr: "Cette branche n'est pas encore sur le dépôt distant. Publiez-la et suivez-la", az: "Bu budaq hələ uzaq depoda yoxdur. Dərc et və izləməyə başla",
+  },
+  scmPublishDone: {
+    tr: "Dal yayınlandı", en: "Branch published", de: "Branch veröffentlicht", ru: "Ветка опубликована", ar: "تم نشر الفرع", es: "Rama publicada", fr: "Branche publiée", az: "Budaq dərc edildi",
+  },
+  scmRevert: {
+    tr: "Geri al (revert)", en: "Revert", de: "Revert", ru: "Откатить (revert)", ar: "تراجع (revert)", es: "Revertir", fr: "Annuler (revert)", az: "Geri qaytar (revert)",
+  },
+  scmRevertTip: {
+    tr: "Bu commit'in değişikliklerini geri alan yeni bir commit oluştur (geçmiş yeniden yazılmaz)", en: "Create a new commit that undoes this commit's changes (history is not rewritten)", de: "Neuen Commit erstellen, der die Änderungen dieses Commits rückgängig macht (Verlauf bleibt unverändert)", ru: "Создать новый коммит, отменяющий изменения этого коммита (история не переписывается)", ar: "أنشئ commit جديداً يلغي تغييرات هذا الـ commit (لا يُعاد كتابة السجل)", es: "Crear un nuevo commit que deshace los cambios de este commit (no se reescribe el historial)", fr: "Créer un nouveau commit qui annule les changements de ce commit (l'historique n'est pas réécrit)", az: "Bu commit-in dəyişikliklərini geri qaytaran yeni commit yarat (tarixçə yenidən yazılmır)",
+  },
+  scmRevertConfirm: {
+    tr: "\"{s}\" commit'inin değişiklikleri geri alınacak ve yeni bir \"Revert\" commit'i oluşturulacak. Geçmiş yeniden yazılmaz. Devam edilsin mi?", en: "The changes of \"{s}\" will be undone with a new \"Revert\" commit. History is not rewritten. Continue?", de: "Die Änderungen von \"{s}\" werden mit einem neuen \"Revert\"-Commit rückgängig gemacht. Der Verlauf bleibt unverändert. Fortfahren?", ru: "Изменения коммита \"{s}\" будут отменены новым коммитом \"Revert\". История не переписывается. Продолжить?", ar: "ستُلغى تغييرات \"{s}\" بـ commit جديد من نوع \"Revert\". لا يُعاد كتابة السجل. هل تتابع؟", es: "Los cambios de \"{s}\" se deshacerán con un nuevo commit \"Revert\". No se reescribe el historial. ¿Continuar?", fr: "Les changements de \"{s}\" seront annulés par un nouveau commit \"Revert\". L'historique n'est pas réécrit. Continuer ?", az: "\"{s}\" commit-inin dəyişiklikləri yeni \"Revert\" commit-i ilə geri qaytarılacaq. Tarixçə yenidən yazılmır. Davam edilsin?",
+  },
+  scmRevertDone: {
+    tr: "Geri alma commit'i oluşturuldu", en: "Revert commit created", de: "Revert-Commit erstellt", ru: "Коммит отката создан", ar: "تم إنشاء commit التراجع", es: "Commit de reversión creado", fr: "Commit d'annulation créé", az: "Geri qaytarma commit-i yaradıldı",
+  },
+  scmCherryPick: {
+    tr: "Bu dala al (cherry-pick)", en: "Apply to this branch (cherry-pick)", de: "Auf diesen Branch anwenden (Cherry-Pick)", ru: "Применить к этой ветке (cherry-pick)", ar: "طبّق على هذا الفرع (cherry-pick)", es: "Aplicar a esta rama (cherry-pick)", fr: "Appliquer à cette branche (cherry-pick)", az: "Bu budağa tətbiq et (cherry-pick)",
+  },
+  scmCherryPickTip: {
+    tr: "Bu commit'in değişikliklerini geçerli dala yeni bir commit olarak uygula", en: "Apply this commit's changes to the current branch as a new commit", de: "Die Änderungen dieses Commits als neuen Commit auf den aktuellen Branch anwenden", ru: "Применить изменения этого коммита к текущей ветке как новый коммит", ar: "طبّق تغييرات هذا الـ commit على الفرع الحالي كـ commit جديد", es: "Aplicar los cambios de este commit a la rama actual como un nuevo commit", fr: "Appliquer les changements de ce commit à la branche actuelle sous forme de nouveau commit", az: "Bu commit-in dəyişikliklərini cari budağa yeni commit kimi tətbiq et",
+  },
+  scmCherryConfirm: {
+    tr: "\"{s}\" commit'inin değişiklikleri \"{b}\" dalına yeni bir commit olarak uygulanacak. Devam edilsin mi?", en: "The changes of \"{s}\" will be applied to \"{b}\" as a new commit. Continue?", de: "Die Änderungen von \"{s}\" werden als neuer Commit auf \"{b}\" angewendet. Fortfahren?", ru: "Изменения коммита \"{s}\" будут применены к \"{b}\" новым коммитом. Продолжить?", ar: "ستُطبَّق تغييرات \"{s}\" على \"{b}\" كـ commit جديد. هل تتابع؟", es: "Los cambios de \"{s}\" se aplicarán a \"{b}\" como un nuevo commit. ¿Continuar?", fr: "Les changements de \"{s}\" seront appliqués à \"{b}\" sous forme de nouveau commit. Continuer ?", az: "\"{s}\" commit-inin dəyişiklikləri \"{b}\" budağına yeni commit kimi tətbiq ediləcək. Davam edilsin?",
+  },
+  scmCherryDone: {
+    tr: "Commit bu dala uygulandı", en: "Commit applied to this branch", de: "Commit auf diesen Branch angewendet", ru: "Коммит применён к этой ветке", ar: "تم تطبيق الـ commit على هذا الفرع", es: "Commit aplicado a esta rama", fr: "Commit appliqué à cette branche", az: "Commit bu budağa tətbiq edildi",
+  },
+  scmGitDetached: {
+    tr: "Ayrık HEAD'de yayınlanacak bir dal yok; önce bir dala geç", en: "There is no branch to publish on a detached HEAD; switch to a branch first", de: "Bei losgelöstem HEAD gibt es keinen Branch zum Veröffentlichen; wechsle zuerst zu einem Branch", ru: "В состоянии отсоединённого HEAD нечего публиковать; сначала перейдите на ветку", ar: "لا يوجد فرع للنشر مع HEAD منفصل؛ انتقل إلى فرع أولاً", es: "No hay una rama que publicar con HEAD desacoplado; cambia primero a una rama", fr: "Aucune branche à publier avec un HEAD détaché ; passez d'abord sur une branche", az: "Ayrılmış HEAD-də dərc ediləcək budaq yoxdur; əvvəlcə bir budağa keç",
+  },
+  scmGitDirty: {
+    tr: "Takip edilen dosyalarda kaydedilmemiş değişiklik var; önce commit et ya da geri al", en: "There are uncommitted changes in tracked files; commit or discard them first", de: "In verfolgten Dateien gibt es nicht committete Änderungen; committe oder verwirf sie zuerst", ru: "В отслеживаемых файлах есть незакоммиченные изменения; сначала закоммитьте или отмените их", ar: "توجد تغييرات غير مُلتزَم بها في الملفات المتتبَّعة؛ نفّذ commit لها أو تراجع عنها أولاً", es: "Hay cambios sin confirmar en archivos rastreados; confírmalos o descártalos primero", fr: "Des changements non validés existent dans des fichiers suivis ; validez-les ou annulez-les d'abord", az: "İzlənən fayllarda commit edilməmiş dəyişikliklər var; əvvəlcə commit et və ya ləğv et",
+  },
+  scmGitConflictAborted: {
+    tr: "Çakışma çıktı; işlem geri alındı, hiçbir şey değişmedi. Çakışmayı terminalde elle çözebilirsin", en: "A conflict came up; the operation was undone and nothing changed. You can resolve it by hand in the terminal", de: "Es gab einen Konflikt; der Vorgang wurde rückgängig gemacht, nichts hat sich geändert. Du kannst ihn im Terminal manuell lösen", ru: "Возник конфликт; операция отменена, ничего не изменилось. Решите его вручную в терминале", ar: "حدث تعارض؛ أُلغيت العملية ولم يتغير شيء. يمكنك حله يدوياً في الطرفية", es: "Surgió un conflicto; la operación se deshizo y nada cambió. Puedes resolverlo a mano en la terminal", fr: "Un conflit est survenu ; l'opération a été annulée et rien n'a changé. Vous pouvez le résoudre à la main dans le terminal", az: "Toqquşma yarandı; əməliyyat geri alındı, heç nə dəyişmədi. Terminalda əl ilə həll edə bilərsən",
+  },
+  scmGitEmptyPick: {
+    tr: "Bu değişiklik zaten bu dalda; uygulanacak bir şey yok", en: "This change is already on this branch; there is nothing to apply", de: "Diese Änderung ist bereits in diesem Branch; es gibt nichts anzuwenden", ru: "Это изменение уже есть в этой ветке; применять нечего", ar: "هذا التغيير موجود بالفعل في هذا الفرع؛ لا شيء لتطبيقه", es: "Este cambio ya está en esta rama; no hay nada que aplicar", fr: "Ce changement est déjà dans cette branche ; rien à appliquer", az: "Bu dəyişiklik artıq bu budaqdadır; tətbiq ediləcək heç nə yoxdur",
+  },
+  scmGitMergeCommit: {
+    tr: "Birleştirme (merge) commit'leri bu yolla uygulanamaz ya da geri alınamaz", en: "Merge commits cannot be applied or reverted this way", de: "Merge-Commits können so nicht angewendet oder rückgängig gemacht werden", ru: "Коммиты слияния нельзя применить или откатить таким способом", ar: "لا يمكن تطبيق commits الدمج أو التراجع عنها بهذه الطريقة", es: "Los commits de fusión no se pueden aplicar ni revertir de esta forma", fr: "Les commits de fusion ne peuvent pas être appliqués ou annulés de cette façon", az: "Birləşdirmə (merge) commit-ləri bu üsulla tətbiq edilə və ya geri qaytarıla bilməz",
+  },
+  scmGitOpInProgress: {
+    tr: "Başka bir işlem (birleştirme, geri alma vb.) yarım kalmış; önce onu bitir ya da iptal et", en: "Another operation (merge, revert, etc.) is in progress; finish or abort it first", de: "Ein anderer Vorgang (Merge, Revert usw.) läuft noch; beende oder breche ihn zuerst ab", ru: "Другая операция (слияние, откат и т. д.) не завершена; сначала завершите или отмените её", ar: "عملية أخرى (دمج أو تراجع وغيرها) غير مكتملة؛ أنهِها أو ألغِها أولاً", es: "Hay otra operación en curso (fusión, reversión, etc.); termínala o abórtala primero", fr: "Une autre opération (fusion, annulation, etc.) est en cours ; terminez-la ou abandonnez-la d'abord", az: "Başqa əməliyyat (birləşdirmə, geri qaytarma və s.) yarımçıqdır; əvvəlcə onu bitir və ya ləğv et",
+  },
+  scmGitNoCommits: {
+    tr: "Bu depoda henüz commit yok", en: "This repository has no commits yet", de: "Dieses Repository hat noch keine Commits", ru: "В этом репозитории пока нет коммитов", ar: "لا توجد commits في هذا المستودع بعد", es: "Este repositorio aún no tiene commits", fr: "Ce dépôt n'a pas encore de commits", az: "Bu depoda hələ commit yoxdur",
+  },
   scmAiWriting: {
     tr: "Mesaj yazılıyor…", en: "Writing the message…", de: "Nachricht wird geschrieben…", ru: "Сообщение пишется…", ar: "جارٍ كتابة الرسالة…", es: "Escribiendo el mensaje…", fr: "Rédaction du message…", az: "Mesaj yazılır…",
   },

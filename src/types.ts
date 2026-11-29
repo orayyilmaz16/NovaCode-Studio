@@ -526,6 +526,12 @@ export interface ElectronBridge {
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;
   /** Sahne boşken tüm değişiklikleri (gizli dosyalar hariç) sahneleyip commit eder; hata olursa dizin geri alınır. */
   gitCommitAll: (repoPath: string, message: string) => Promise<GitResult>;
+  /** Geçerli dalı origin'e gönderir ve yukarı akışı kurar. Hatalar: detached, no-remote, invalid-branch. */
+  gitPublishBranch: (repoPath: string) => Promise<GitResult>;
+  /** Commit'i geri alan YENİ commit oluşturur (tam hash). Hatalar: dirty, conflict (otomatik iptal), merge-commit, operation-in-progress, invalid-ref, no-commits. */
+  gitRevert: (repoPath: string, hash: string) => Promise<GitResult>;
+  /** Commit'i geçerli dala yeni commit olarak uygular (tam hash). Hatalar revert ile aynı, ayrıca empty. */
+  gitCherryPick: (repoPath: string, hash: string) => Promise<GitResult>;
   gitHunks: (repoPath: string, opts: GitHunksRequest) => Promise<GitHunksResult>;
   gitApplyHunks: (repoPath: string, opts: GitApplyHunksRequest) => Promise<GitResult>;
   gitCommitFiles: (repoPath: string, hash: string) => Promise<{ success: boolean; files: GitCommitFile[] }>;
