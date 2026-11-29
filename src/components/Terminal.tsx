@@ -2,7 +2,7 @@ import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useR
 import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch } from 'lucide-react';
 import type { ConsoleLog } from '../types';
 import { t } from '../i18n/uiText';
-import { useSettings } from '../services/SettingsContext';
+import { useSettingValue } from '../services/SettingsContext';
 import { commandToAnsi, parseAnsi, shortenPath, tokenizeCommand, TOKEN_COLOR } from '../services/terminalText';
 import { PopupMenu } from './Menu';
 import '../i18n/uiTextDev'; // gerçek terminal metinleri (gecikmeli yüklenen ek sözlük)
@@ -105,13 +105,13 @@ const Output: React.FC<{ text: string }> = React.memo(({ text }) => {
 });
 
 export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, visible, maximized, onToggleMaximize, onClose, onOpenFolder }) => {
-  const { values } = useSettings();
-  const wantShell = String(values.defaultShell || 'powershell');
-  const colorInput = values.terminalColorInput !== false;
-  const fontSize = Number(values.terminalFontSize) || 12;
-  const lineHeight = Number(values.terminalLineHeight) || 1.4;
-  const scrollback = Number(values.terminalScrollback) || 200_000;
-  const cursor = String(values.terminalCursor);
+  const wantShell = String(useSettingValue('defaultShell') || 'powershell');
+  const colorInput = useSettingValue('terminalColorInput') !== false;
+  const fontSize = Number(useSettingValue('terminalFontSize')) || 12;
+  const lineHeight = Number(useSettingValue('terminalLineHeight')) || 1.4;
+  const scrollback = Number(useSettingValue('terminalScrollback')) || 200_000;
+  const cursor = String(useSettingValue('terminalCursor'));
+  const terminalMode = useSettingValue('terminalMode');
 
   const [tab, setTab] = useState<PanelTab>('terminal');
   // Fluent geçişi: etkin sekmeyi gösteren tek "hap" sekmeler arasında kayar; içerik yön bilgisiyle belirir
@@ -160,7 +160,7 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
   const api = typeof window !== 'undefined' ? window.electronAPI : undefined;
   const hasShell = !!api?.termStart;
   // Varsayılan tür: gerçek terminal (PTY) kullanılabilirse ve ayar 'klasik' değilse o
-  const defaultKind: 'pipe' | 'pty' = values.terminalMode === 'classic' || !ptyOk ? 'pipe' : 'pty';
+  const defaultKind: 'pipe' | 'pty' = terminalMode === 'classic' || !ptyOk ? 'pipe' : 'pty';
   // Git Bash yalnız gerçek terminalde (PTY) çalışır; kullanılamıyorsa varsayılan PowerShell'e düşer
   // Uzak (SSH) çalışma alanında varsayılan kabuk uzak sunucudaki kabuktur (yerel kabuklar uzak klasörde açılamaz)
   const remoteId = /^ssh:\/\/([a-z0-9-]{1,40})\//.exec(cwd ?? '')?.[1];

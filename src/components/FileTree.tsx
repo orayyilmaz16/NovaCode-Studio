@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
-import { useSettings } from '../services/SettingsContext';
+import { useSettingValue, useSettingsActions } from '../services/SettingsContext';
 import { FileTypeIcon } from './FileTypeIcon';
 import { PopupMenu, type MenuItem } from './Menu';
 import { useProblems } from '../services/problems';
@@ -174,14 +174,15 @@ export const FileTree: React.FC<FileTreeProps> = ({
   onOpenRecent,
   onOpenInTerminal
 }) => {
-  const { values, set } = useSettings();
-  const sort = (['foldersFirst', 'filesFirst', 'mixed', 'type'].includes(String(values.treeSort)) ? values.treeSort : 'foldersFirst') as SortMode;
-  const showHidden = values.treeShowHidden !== false;
-  const compact = values.treeCompactFolders === true;
-  const iconStyle: 'color' | 'minimal' = values.treeIconStyle === 'minimal' ? 'minimal' : 'color';
-  const autoReveal = values.treeAutoReveal !== false;
+  const { set } = useSettingsActions();
+  const treeSort = useSettingValue('treeSort');
+  const sort = (['foldersFirst', 'filesFirst', 'mixed', 'type'].includes(String(treeSort)) ? treeSort : 'foldersFirst') as SortMode;
+  const showHidden = useSettingValue('treeShowHidden') !== false;
+  const compact = useSettingValue('treeCompactFolders') === true;
+  const iconStyle: 'color' | 'minimal' = useSettingValue('treeIconStyle') === 'minimal' ? 'minimal' : 'color';
+  const autoReveal = useSettingValue('treeAutoReveal') !== false;
   const problems = useProblems();
-  const gitOn = values.showGitDecorations !== false;
+  const gitOn = useSettingValue('showGitDecorations') !== false;
 
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [everOpened, setEverOpened] = useState<Record<string, boolean>>({});

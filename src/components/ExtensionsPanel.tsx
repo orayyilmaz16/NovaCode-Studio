@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpCircle, Check, Download, ExternalLink, Loader2, Palette, Puzzle, RefreshCw, Search as SearchIcon, Star, Trash2 } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
-import { useSettings } from '../services/SettingsContext';
+import { useSettingValue, useSettingsActions } from '../services/SettingsContext';
 import { checkUpdates, extThemeName, installExt, uninstallExt, useExtensions, type ExtDetails, type StoreItem } from '../services/extensionsService';
 import { Markdown } from './Markdown';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
@@ -26,7 +26,7 @@ const Icon: React.FC<{ src?: string; size?: number }> = ({ src, size = 36 }) =>
 const btn = 'h-6 px-2 rounded text-[11px] flex items-center justify-center gap-1 whitespace-nowrap transition-colors disabled:opacity-50';
 
 export const ExtensionsPanel: React.FC = () => {
-  const { values, set: setSetting } = useSettings();
+  const { set: setSetting } = useSettingsActions();
   const { installed, updates, busy, checking } = useExtensions();
   const api = window.electronAPI?.ext;
   const [tab, setTab] = useState<Tab>('installed');
@@ -42,7 +42,7 @@ export const ExtensionsPanel: React.FC = () => {
   const [dErr, setDErr] = useState('');
   const [dTab, setDTab] = useState<'readme' | 'changelog'>('readme');
   const seq = useRef(0);
-  const extTheme = String(values.extTheme || '');
+  const extTheme = String(useSettingValue('extTheme') || '');
   const updateIds = Object.keys(updates);
 
   const search = useCallback(async (offset: number) => {

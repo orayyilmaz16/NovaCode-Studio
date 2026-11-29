@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 29.11.2026 13:14 · main
+<!-- sig:c3JjL2NvbXBvbmVudHMvRXh0ZW5zaW9uc1BhbmVs -->
+- Alan: [[extensions]], [[explorer]], [[git-github]], [[terminal]]
+- Kod (4): `src/components/ExtensionsPanel.tsx`, `src/components/FileTree.tsx`, `src/components/GitPanel.tsx`, `src/components/Terminal.tsx`
+- Belge (7): `CHANGELOG.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/extensions.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/terminal.md`
+- Durum: ✓ belgelendi
+
 ## 28.11.2026 18:59 · auto/20261128-112908
 <!-- sig:c3JjL0FwcC50c3gsc3JjL3NlcnZpY2VzL1NldHRp -->
 - Alan: [[ui-design]], [[settings]], [[testing]]
@@ -274,11 +281,4 @@
 - Alan: [[testing]], [[ui-design]]
 - Kod (9): `scripts/tests/analytics.test.cjs`, `server/analytics-deploy/Caddyfile`, `server/analytics-deploy/Dockerfile`, `server/analytics-deploy/README.md`, `server/analytics-deploy/docker-compose.yml`, `server/analytics-deploy/install.sh`, `server/analytics-deploy/verify-anonymity.sh`, `server/analytics-server.mjs`, `scripts/analytics-report.mjs`
 - Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/analytics.md`
-- Durum: ✓ belgelendi
-
-## 27.11.2026 18:13 · main
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
-- Alan: [[security-kvkk]], [[ui-design]], [[i18n]], [[settings]], [[testing]]
-- Kod (13): `electron-main.cjs`, `electron-preload.cjs`, `src/App.tsx`, `src/components/AppDialogs.tsx`, `src/i18n/uiTextComp.ts`, `src/i18n/uiTextTheme.ts`, `src/services/settings.ts`, `src/services/settingsSchema.json`, `src/types.ts`, `electron-analytics.cjs`, `scripts/tests/analytics.test.cjs`, `server/analytics-server.mjs` … (+1)
-- Belge (5): `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/security-kvkk.md`, `docs/brain/actions/analytics.md`
 - Durum: ✓ belgelendi

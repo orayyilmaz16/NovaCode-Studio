@@ -38,3 +38,5 @@ Silme önce çöp kutusuna (`shell.trashItem`); başarısızsa onayla kalıcı s
 **Klasörü kapat (25.11.2026):** `App.tsx` `handleCloseFolder` kaydedilmemişleri sorar (`confirmDirty`), sekmeleri onaysız kapatır, uzak oturumu keser, kök/ağaç/git durumunu sıfırlar ve `showLanding` açar. Girişler: Gezgin başlığında ev düğmesi (`onCloseFolder`), Dosya menüsü, komut paleti `closeFolder`. i18n: `expCloseFolder`.
 
 **Ana sayfada kenar çubuğu (25.11.2026):** `sidebarShown` artık `showLanding`e bağlı değil; karşılama sayfasında da Gezgin açık kalır, yalnız kullanıcı kapatınca kapanır.
+
+**Ayar çizimi (P-13, 29.11.2026):** bu bileşen `useSettings()` yerine `useSettingValue(id)` / `useSettingsActions()` kullanır; yalnız kendi ayarı değişince yeniden çizilir (kaydırıcı sürüklerken). Yeni ayar okuyan kod aynı yolu izler.

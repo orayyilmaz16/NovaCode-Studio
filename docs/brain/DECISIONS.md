@@ -302,3 +302,6 @@ Karar (kurucu tam yetkiyle): (1) CSS bütçesi 150 KB, JS giriş parçası `manu
 
 ## 28.11.2026 — Git gösterimi tek mavi işaret ve sıkı commit görünümü
 Karar (kurucu): editör kenarı ve kaydırma çubuğundaki git değişiklikleri yalnız mavi gösterilir (yeşil/kırmızı yok). Yan yana fark ekranı VS Code renklerini korur. Commit ağacı ve dosya listesi kompakt tutulur; geçmiş panelin dibinde durur.
+
+## 29.11.2026 — P-13: ayar okuyan bileşenler seçiciye geçti
+Karar: FileTree, Terminal, GitPanel, ExtensionsPanel `useSettingValue`/`useSettingsActions` kullanır; tüm ayarlara abone olan `useSettings()` yalnız SettingsPage, AIAssistant, CompletionMenu gibi çok ayar okuyan yerlerde kaldı (P-13 açık). Gerekçe: kaydırıcı sürüklenirken ilgisiz bileşenler çizilmesin. Profiler ölçümü bekliyor.
