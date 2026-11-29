@@ -13,6 +13,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Ölçüm yöntemi:** üretim derlemesi (minify kapalı), Edge CDP, React DevTools kancası; `PerformedWork` bayrağına göre sayım. Bayrağı eski kalan fiber'ları bir önceki commit'e bakarak eleyen filtre Terminal'i yanlışlıkla 0 gösterdi; ham sayım esas alındı.
 - **Sonuç:** #169 açık kalır. Kabul kriteri (yalnız ilgili bileşen çizilir) modal ve tüketiciler tamamlanınca sağlanır.
 
+## 29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)
+- **`auto-release.yml` dalı ve PR'ı `RELEASE_TOKEN` ile açar** (fine-grained PAT, yalnız bu repo, contents + pull requests yazma; `PROJECT_TOKEN` yalnız Projects içindir, PR açamaz). Neden: `GITHUB_TOKEN` ile açılan PR zorunlu kontrolü tetiklemiyordu, v1.10.3 PR'ı (#208) `BLOCKED` kaldı, elle kapat/aç gerekti. Secret yoksa eski davranış (`GITHUB_TOKEN` + `gh workflow run ci-cd.yml`) korunur. Bedel: PR'lar kurucu hesabı adına açılır; token süresi dolunca yenilenmeli (kısa ömürlü). Geri dönüş: secret silinir, iş akışı kendiliğinden eski yola düşer. Henüz bir sonraki sürümde canlı doğrulanmadı.
+
 ## 29.11.2026 (#163 iptal: Windows kod imzalama)
 - **Windows kod imzalama şimdilik yapılmıyor; #163 iptal edildi (not planned).** Neden: ücretli sertifika alınmadı, SignPath Foundation başvurusu onay almadı. Kalan risk: güncelleyici yalnız `latest.yml` SHA-512'ye güveniyor, SmartScreen uyarısı sürer. `publisherName` eklenmez, CI imzasız devam eder. Yeniden açma koşulu: sertifika veya imzalama hizmeti sağlanırsa `CSC_LINK`/`CSC_KEY_PASSWORD` secret'ları eklenir ve S-04 yeniden açılır.
 

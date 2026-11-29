@@ -83,3 +83,6 @@ Kapatmak: `NOVA_RELEASE=off` (yalnız sürüm hazırlığı), `NOVA_DOCSYNC=off`
 - **Eşzamanlı koşu (27.11.2026):** iki `auto-release` koşusu aynı `auto/release-vX.Y.Z` dalına yarışınca ikincisi `non-fast-forward` ile kırılıp `ci-failure` issue'su açıyordu. Artık adım idempotent: açık PR varsa ve çakışmıyorsa çıkar (yeni PR açmaz), çakışıyorsa PR'ı kapatıp dalı silerek güncel main'den yeniden üretir, PR'sız artık dal varsa siler.
 - **Çakışma:** PR açıkken main ilerlerse (`DIRTY`) PR kapatılır, `gh workflow run auto-release.yml` ile yeniden üretilir; eski dal silinir.
 - **Elle kurtarma:** `git tag -a vX.Y.Z -F release-notes/vX.Y.Z.md <main sha>` + `git push origin vX.Y.Z` + `gh workflow run ci-cd.yml --ref main -f release_tag=vX.Y.Z`.
+
+## Sürüm PR'ı token'ı (29.11.2026)
+`auto-release.yml`, `RELEASE_TOKEN` secret'ı varsa dalı ve PR'ı onunla açar (kontroller kendiliğinden başlar); yoksa `GITHUB_TOKEN` + elle `ci-cd.yml` tetikleme. Token kapsamı: yalnız bu repo, contents + pull requests yazma. Ayrıntı: [[DECISIONS]].
