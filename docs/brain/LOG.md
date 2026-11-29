@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 29.11.2026 17:08 · main
+<!-- sig:fCxkb2NzL2JyYWluL0JBQ0tMT0cubWQsfCzinJMg -->
+- Alan: —
+- Kod (0): —
+- Belge (1): `docs/brain/BACKLOG.md`
+- Durum: ✓ yalnız belge değişti
+
 ## 29.11.2026 17:04 · main
 <!-- sig:fCxkb2NzL2JyYWluL0JBQ0tMT0cubWQsZG9jcy9i -->
 - Alan: —
@@ -274,11 +281,4 @@
 - Alan: [[git-github]], [[i18n]]
 - Kod (2): `src/components/GitPanel.tsx`, `src/i18n/uiTextScm.ts`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/source-control.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 10:20 · main
-<!-- sig:ZWxlY3Ryb24tZ2l0aHViLmNqcyx8LENIQU5HRUxP -->
-- Alan: [[git-github]]
-- Kod (1): `electron-github.cjs`
-- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/git-github.md`
 - Durum: ✓ belgelendi
