@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Editor, { DiffEditor } from '@monaco-editor/react';
 import { bindProblemDecorations, setProblemsMonaco, useFileProblems } from '../services/problems';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -20,6 +20,7 @@ import { useSettingValue, useSettingsEffect, useSettingsSlice } from '../service
 import { AI_COMPLETION_KEYS, EDITOR_OPTION_KEYS, applyFileSize, toMonacoEditorOptions } from '../services/settings';
 import type { FileItem } from '../types';
 import { t } from '../i18n/uiText';
+import { DiffHunks } from './DiffHunks';
 
 export interface CollabConfig {
   enabled: boolean;
@@ -159,11 +160,12 @@ const EditorTab = React.memo(function EditorTab({ file, isActive, onSelect, onCl
  * Monaco DiffEditor sarmalayıcı: @monaco-editor/react 4.7, yeni Monaco'da kapanırken modeli editörden önce yok edip
  * "TextModel got disposed before DiffEditorWidget model got reset" hatası verir. Modelleri biz sıfırlayıp yok ederiz.
  */
-const SafeDiff: React.FC<{ theme: string; beforeMount: (m: any) => void; language: string; original: string; modified: string; options: object }> = ({ theme, beforeMount, language, original, modified, options }) => {
+const SafeDiff: React.FC<{ theme: string; beforeMount: (m: any) => void; language: string; original: string; modified: string; options: object; onEditor?: (e: any) => void }> = ({ theme, beforeMount, language, original, modified, options, onEditor }) => {
   const ed = useRef<any>(null);
   useEffect(() => () => {
     const e = ed.current;
     ed.current = null;
+    onEditor?.(null);
     try {
       const m = e?.getModel?.();
       e?.setModel?.(null);
@@ -181,7 +183,7 @@ const SafeDiff: React.FC<{ theme: string; beforeMount: (m: any) => void; languag
       modified={modified}
       keepCurrentOriginalModel
       keepCurrentModifiedModel
-      onMount={(e) => { ed.current = e; }}
+      onMount={(e) => { ed.current = e; onEditor?.(e); }}
       options={options as never}
     />
   );
@@ -237,6 +239,15 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
   const [savedEffect, setSavedEffect] = React.useState(false);
   const [editorInstance, setEditorInstance] = useState<any>(null);
   const [diffInline, setDiffInline] = useState(false);
+  const diffEditorRef = useRef<any>(null); // blok çubuğundan "satıra git" için
+  const revealDiffLine = useCallback((line: number) => {
+    try {
+      const m = diffEditorRef.current?.getModifiedEditor?.();
+      if (!m) return;
+      m.revealLineInCenter(line);
+      m.setPosition({ lineNumber: line, column: 1 });
+    } catch { /* editör kapanmış */ }
+  }, []);
   const monacoRef = useRef<any>(null);
   const tabListRef = useRef<HTMLDivElement>(null);
   // Etkin sekme çubuğun dışında kalırsa yumuşakça görünür alana kaydır
@@ -678,6 +689,16 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                 </button>
               )}
             </div>
+            {activeFile.diff.source && !activeFile.diff.note && (
+              <DiffHunks
+                repo={activeFile.diff.source.repo}
+                path={activeFile.diff.source.path}
+                staged={!!activeFile.diff.source.staged}
+                original={activeFile.diff.original}
+                modified={activeFile.diff.modified}
+                onReveal={revealDiffLine}
+              />
+            )}
             <div className="flex-1 min-h-0">
               {activeFile.diff.note ? (
                 <div className="flex items-center justify-center h-full text-zinc-500 text-sm px-6 text-center">{activeFile.diff.note === 'binary' ? t('scmDiffBinary') : t('scmDiffTooLarge')}</div>
@@ -689,6 +710,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                   language={activeFile.language || 'plaintext'}
                   original={activeFile.diff.original}
                   modified={activeFile.diff.modified}
+                  onEditor={(e) => { diffEditorRef.current = e; }}
                   options={{ ...(editorOptions as object), readOnly: true, originalEditable: false, renderSideBySide: !diffInline, ignoreTrimWhitespace: false, automaticLayout: true, minimap: { enabled: false } }}
                 />
               )}

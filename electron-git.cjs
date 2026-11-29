@@ -3,6 +3,9 @@
 const { ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
+const crypto = require('crypto');
+const hunks = require('./electron-git-hunks.cjs');
 
 const BRANCH_RE = /^(?!-)(?!.*\.\.)(?!.*\/\/)(?!.*\.lock(\/|$))[A-Za-z0-9._\/-]{1,100}(?<![\/.])$/;
 const MAX_PATHS = 500;
@@ -293,6 +296,67 @@ function register({ runGit, github, isValidPath }) {
     if (original.length > MAX_DIFF || modified.length > MAX_DIFF) return { success: true, original: '', modified: '', tooLarge: true };
     if (original.slice(0, 8000).includes('\0') || modified.slice(0, 8000).includes('\0')) return { success: true, original: '', modified: '', binary: true };
     return { success: true, original, modified };
+  }));
+
+  // ---- Blok (hunk) bazlı sahneleme ----
+  // Renderer yama göndermez: bloklar burada `git diff -U0` çıktısından üretilir, istemciden yalnız blok numaraları ve
+  // listelendiği andaki damga (stamp) gelir. Damga uyuşmazsa ('stale') hiçbir şey yazılmaz. İndeks, yeni bir blob + `update-index`
+  // ile güncellenir; çalışma ağacı dosyasına dokunulmaz.
+  const hunkDiff = (repoPath, rel, staged) =>
+    runGit(['diff', '--no-color', '--no-ext-diff', '--no-textconv', '--no-renames', '-U0', ...(staged ? ['--cached'] : []), '--', rel], repoPath, { raw: true });
+  const stampOf = (text) => crypto.createHash('sha256').update(text).digest('hex');
+
+  ipcMain.handle('git:hunks', guard(async (repoPath, opts) => {
+    const o = opts && typeof opts === 'object' ? opts : {};
+    const rel = safeRelPaths(repoPath, [o.path]);
+    if (!rel) return bad('invalid-paths');
+    const staged = o.staged === true;
+    const d = await hunkDiff(repoPath, rel[0], staged);
+    if (!d.success) return { success: false, supported: false, reason: 'git', hunks: [], stamp: '' };
+    const parsed = hunks.parseHunks(d.stdout);
+    return {
+      success: true,
+      supported: parsed.supported,
+      reason: parsed.reason,
+      hunks: parsed.hunks.map((h) => hunks.summarize(h)),
+      stamp: stampOf(d.stdout)
+    };
+  }));
+
+  ipcMain.handle('git:applyHunks', guard(async (repoPath, opts) => {
+    const o = opts && typeof opts === 'object' ? opts : {};
+    const rel = safeRelPaths(repoPath, [o.path]);
+    if (!rel) return bad('invalid-paths');
+    if (typeof o.stamp !== 'string' || o.stamp.length !== 64) return bad('stale');
+    const staged = o.staged === true;
+    const d = await hunkDiff(repoPath, rel[0], staged);
+    if (!d.success) return bad('git');
+    if (stampOf(d.stdout) !== o.stamp) return bad('stale');
+    const parsed = hunks.parseHunks(d.stdout);
+    if (!parsed.supported) return bad(parsed.reason || 'unsupported');
+    // İndeks girdisi: tek ve 0. aşamada olmalı (çakışmalı dosyada bloklama yapılmaz)
+    const ls = await runGit(['ls-files', '-s', '-z', '--', rel[0]], repoPath, { raw: true });
+    const entries = ls.success ? ls.stdout.split('\0').filter(Boolean) : [];
+    const m = entries.length === 1 ? /^(\d{6}) ([0-9a-f]{40,64}) 0\t/.exec(entries[0]) : null;
+    if (!m || m[1] === '120000' || m[1] === '160000') return bad('unsupported'); // sembolik bağ / alt modül
+    const blob = await runGit(['cat-file', 'blob', ':' + rel[0]], repoPath, { raw: true });
+    if (!blob.success || blob.stdout.includes('�')) return bad('encoding');
+    const res = hunks.applyHunks(blob.stdout, parsed.hunks, o.indices, staged ? 'unstage' : 'stage');
+    if (!res.ok) return bad(res.error);
+    let dir = '';
+    try {
+      dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'nova-hunk-'));
+      const tmp = path.join(dir, 'blob');
+      await fs.promises.writeFile(tmp, res.text, { encoding: 'utf8', mode: 0o600 });
+      const ho = await runGit(['hash-object', '-w', '--no-filters', '--', tmp], repoPath);
+      if (!ho.success || !/^[0-9a-f]{40,64}$/.test(ho.stdout)) return bad('git');
+      const up = await runGit(['update-index', '--cacheinfo', m[1], ho.stdout, rel[0]], repoPath);
+      return up.success ? { success: true, stdout: '', stderr: '' } : up;
+    } catch {
+      return bad('git');
+    } finally {
+      try { if (dir) await fs.promises.rm(dir, { recursive: true, force: true }); } catch { /* geçici dizin */ }
+    }
   }));
 
   // Bir commit'in değiştirdiği dosyalar (geçmişte genişletince listelenir)
