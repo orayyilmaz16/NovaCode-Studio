@@ -3,16 +3,28 @@
 ## Unreleased
 
 ### tr
-- [feat] **Dalı yayınla:** Dal uzak depoda yokken dal bölümünde "Dalı yayınla" düğmesi çıkar (⋯ menüsünde de var); yayınlanınca kaybolur ve ↑/↓ sayacı görünür.
-- [feat] **Revert ve cherry-pick:** Geçmişte bir commit'i açınca "Geri al (revert)" ve "Bu dala al (cherry-pick)" düğmeleri çıkar. İkisi de yeni commit oluşturur, geçmişi yeniden yazmaz; çakışma çıkarsa işlem otomatik iptal edilir ve hiçbir şey değişmez.
 - [feat] **Akıllı ana düğme:** Commit düğmesi duruma göre sıradaki eyleme dönüşür: değişiklik varken Commit, commit sonrası dal yayınlanmamışsa "Dalı yayınla", önde commit varsa "Gönder ↑N", geride ise "Çek ↓N", ikisi de varsa "Eşzamanla ↑N ↓M". Dönüşüm yumuşak bir geçişle olur; Ctrl/⌘+Enter yine yalnız commit atar.
-- [improve] **Merge düğmesi:** Birleştirme artık yalnız ⋯ menüsünde değil, dal bölümünde görünür bir simgeyle de açılır.
 
 ### en
-- [feat] **Publish branch:** A "Publish branch" button shows in the branch section when the branch is not on the remote (also in the ⋯ menu); once published it disappears and the ↑/↓ counter appears.
-- [feat] **Revert and cherry-pick:** Opening a commit in the history shows "Revert" and "Apply to this branch (cherry-pick)" buttons. Both create a new commit and never rewrite history; on a conflict the operation is aborted automatically and nothing changes.
 - [feat] **Smart main button:** The commit button turns into the next action: Commit while there are changes, then "Publish branch" if the branch is not published, "Push ↑N" when commits are ahead, "Pull ↓N" when behind, and "Sync ↑N ↓M" when both. It changes with a smooth transition; Ctrl/⌘+Enter still only commits.
-- [improve] **Merge button:** Merge now opens from a visible icon in the branch section, not only from the ⋯ menu.
+
+## 1.12.0 - 29.11.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Dalı yayınla:** Dal uzak depoda yokken dal bölümünde "Dalı yayınla" düğmesi çıkar (⋯ menüsünde de var); yayınlanınca kaybolur ve ↑/↓ sayacı görünür.
+- **Revert ve cherry-pick:** Geçmişte bir commit'i açınca "Geri al (revert)" ve "Bu dala al (cherry-pick)" düğmeleri çıkar. İkisi de yeni commit oluşturur, geçmişi yeniden yazmaz; çakışma çıkarsa işlem otomatik iptal edilir ve hiçbir şey değişmez.
+
+#### İyileştirmeler
+- **Merge düğmesi:** Birleştirme artık yalnız ⋯ menüsünde değil, dal bölümünde görünür bir simgeyle de açılır.
+
+### English
+#### New features
+- **Publish branch:** A "Publish branch" button shows in the branch section when the branch is not on the remote (also in the ⋯ menu); once published it disappears and the ↑/↓ counter appears.
+- **Revert and cherry-pick:** Opening a commit in the history shows "Revert" and "Apply to this branch (cherry-pick)" buttons. Both create a new commit and never rewrite history; on a conflict the operation is aborted automatically and nothing changes.
+
+#### Improvements
+- **Merge button:** Merge now opens from a visible icon in the branch section, not only from the ⋯ menu.
 
 ## 1.11.1 - 29.11.2026
 <!-- level: patch -->
