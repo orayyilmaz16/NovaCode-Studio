@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.10.4 | 29.11.2026 | patch | 1 new, 1 improved: Block-level staging | [v1.10.4](../../release-notes/v1.10.4.md) |
 | v1.10.3 | 29.11.2026 | patch | 1 improved: Settings | [v1.10.3](../../release-notes/v1.10.3.md) |
 | v1.10.2 | 28.11.2026 | patch | 1 improved: Settings | [v1.10.2](../../release-notes/v1.10.2.md) |
 | v1.10.1 | 28.11.2026 | patch | 1 fix: Breakpoints | [v1.10.1](../../release-notes/v1.10.1.md) |
