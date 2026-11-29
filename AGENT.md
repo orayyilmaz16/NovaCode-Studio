@@ -4,10 +4,8 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.12.0** (minor, 29.11.2026) · notlar `release-notes/v1.12.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Dalı yayınla
-- Yeni özellikler: Revert ve cherry-pick
-- İyileştirmeler: Merge düğmesi
+**Son sürüm v1.12.1** (patch, 29.11.2026) · notlar `release-notes/v1.12.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Akıllı ana düğme
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
