@@ -13,6 +13,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Ölçüm yöntemi:** üretim derlemesi (minify kapalı), Edge CDP, React DevTools kancası; `PerformedWork` bayrağına göre sayım. Bayrağı eski kalan fiber'ları bir önceki commit'e bakarak eleyen filtre Terminal'i yanlışlıkla 0 gösterdi; ham sayım esas alındı.
 - **Sonuç:** #169 açık kalır. Kabul kriteri (yalnız ilgili bileşen çizilir) modal ve tüketiciler tamamlanınca sağlanır.
 
+## 29.11.2026 (S-20 giderildi, S-27 kabul)
+- **S-20 giderildi:** Release işinde `npm ci --ignore-scripts`; v1.10.3 Release'i (Windows, macOS, Linux) başarıyla üretildi. **S-27 kabul:** whisper ikilisi için ilk kullanımda güven (TOFU) kalır; sabit hash yalnız depoyla dağıtılan ikililer için anlamlı, burada ikili kullanıcıya ait. Yeniden açma koşulu: whisper ikilisi uygulamayla birlikte dağıtılırsa hash derleme zamanında sabitlenir.
+
 ## 29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)
 - **`auto-release.yml` dalı ve PR'ı `RELEASE_TOKEN` ile açar** (fine-grained PAT, yalnız bu repo, contents + pull requests yazma; `PROJECT_TOKEN` yalnız Projects içindir, PR açamaz). Neden: `GITHUB_TOKEN` ile açılan PR zorunlu kontrolü tetiklemiyordu, v1.10.3 PR'ı (#208) `BLOCKED` kaldı, elle kapat/aç gerekti. Secret yoksa eski davranış (`GITHUB_TOKEN` + `gh workflow run ci-cd.yml`) korunur. Bedel: PR'lar kurucu hesabı adına açılır; token süresi dolunca yenilenmeli (kısa ömürlü). Geri dönüş: secret silinir, iş akışı kendiliğinden eski yola düşer. Henüz bir sonraki sürümde canlı doğrulanmadı.
 
