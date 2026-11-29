@@ -3,10 +3,18 @@
 ## Unreleased
 
 ### tr
-- [improve] **Ayarlar:** Dosya ağacı, terminal, Git paneli ve eklentiler paneli artık yalnız kendi ayarı değişince yeniden çiziliyor; kaydırıcı sürüklerken takılma azaldı.
 
 ### en
-- [improve] **Settings:** The file tree, terminal, Git panel and extensions panel now re-render only when their own setting changes, so dragging a slider is smoother.
+
+## 1.10.3 - 29.11.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Ayarlar:** Dosya ağacı, terminal, Git paneli ve eklentiler paneli artık yalnız kendi ayarı değişince yeniden çiziliyor; kaydırıcı sürüklerken takılma azaldı.
+
+### English
+#### Improvements
+- **Settings:** The file tree, terminal, Git panel and extensions panel now re-render only when their own setting changes, so dragging a slider is smoother.
 
 ## 1.10.2 - 28.11.2026
 <!-- level: patch -->
