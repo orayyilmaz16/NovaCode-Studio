@@ -4,9 +4,10 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.10.4** (patch, 29.11.2026) · notlar `release-notes/v1.10.4.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Blok bazlı sahneleme
-- İyileştirmeler: Commit kutusu
+**Son sürüm v1.11.0** (minor, 29.11.2026) · notlar `release-notes/v1.11.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Yapay zekâ ile commit mesajı
+- Yeni özellikler: Sahnelemeden commit
+- İyileştirmeler: Commit menüsü
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
