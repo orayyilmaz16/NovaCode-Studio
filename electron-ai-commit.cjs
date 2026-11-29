@@ -15,6 +15,34 @@ const DEFAULT_MODEL = 'qwen2.5-coder:7b';
 const MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,99}$/;
 const LOCKFILE = /(^|\/)(package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|Cargo\.lock|composer\.lock|poetry\.lock|Gemfile\.lock|go\.sum)$/;
 const GEN_TIMEOUT_MS = 120000;
+// Commit mesajı için model otomatik seçilir (sohbet/tamamlama ayarlarından bağımsız): kurulu modellerden en güçlüsü.
+// Üst sınır: 9B parametre. Daha büyük modeller tipik bir dizüstünde (6-8 GB VRAM) belleğe sığmaz, 120 sn zaman aşımına takılır.
+const MAX_PARAMS_B = 9;
+const NON_CHAT = /embed|whisper|rerank|bge-|nomic|clip|llava|vision|moondream|minicpm-v|colbert/i;
+
+/** Ollama /api/tags kaydından milyar parametre: "7.6B" → 7.6, "494.03M" → 0.49; yoksa dosya boyutundan kaba tahmin (Q4 ≈ 0.6 GB/B). */
+function paramsB(m) {
+  const mt = /^([\d.]+)\s*([BMK])/i.exec(String(m && m.details && m.details.parameter_size || ''));
+  if (mt) {
+    const v = Number(mt[1]);
+    const k = mt[2].toUpperCase();
+    if (Number.isFinite(v)) return k === 'B' ? v : k === 'M' ? v / 1000 : v / 1e6;
+  }
+  const size = Number(m && m.size);
+  return Number.isFinite(size) && size > 0 ? size / 1e9 / 0.6 : 0;
+}
+
+/** Kurulu modellerden commit mesajı için en uygununu seçer: sohbet dışı modeller elenir, ≤ 9B içinde en büyüğü; yoksa en küçüğü. */
+function pickCommitModel(models) {
+  const list = (Array.isArray(models) ? models : [])
+    .map((m) => ({ name: String((m && (m.name || m.model)) || ''), b: paramsB(m) }))
+    .filter((m) => MODEL_RE.test(m.name) && !NON_CHAT.test(m.name));
+  if (list.length === 0) return null;
+  const fits = list.filter((m) => m.b <= MAX_PARAMS_B);
+  const pool = fits.length ? fits : [list.slice().sort((a, b) => a.b - b.b)[0]];
+  pool.sort((a, b) => b.b - a.b || Number(/coder|instruct/i.test(b.name)) - Number(/coder|instruct/i.test(a.name)) || a.name.localeCompare(b.name));
+  return pool[0].name;
+}
 
 /** `git diff --name-status -z` çıktısı (yeniden adlandırma kapalı): "M\0yol\0A\0yol\0". */
 function parseNameStatus(out) {
@@ -212,7 +240,19 @@ async function generateCommitMessage({ runGit, repoPath, base, model, signal, is
   else if (!ctx.error) ctx.scope = 'staged';
   if (ctx.error) return { success: false, error: ctx.error };
   if (ctx.empty) return { success: false, error: 'no-changes' };
-  const m = MODEL_RE.test(String(model || '')) ? String(model) : DEFAULT_MODEL;
+  // Model: açıkça verilmediyse kurulu modellerden otomatik seçilir (yalnız commit mesajı için)
+  let m = MODEL_RE.test(String(model || '')) ? String(model) : '';
+  if (!m) {
+    let tags;
+    try {
+      const r = await fetchImpl(base + '/api/tags', { signal: AbortSignal.any([signal, AbortSignal.timeout(4000)].filter(Boolean)) });
+      tags = r.ok ? await r.json() : null;
+    } catch {
+      return { success: false, error: signal && signal.aborted ? 'aborted' : 'ollama-down' };
+    }
+    m = pickCommitModel(tags && tags.models) || DEFAULT_MODEL;
+    if (!tags || !pickCommitModel(tags.models)) return { success: false, error: 'no-model', model: m };
+  }
   let res;
   try {
     res = await fetchImpl(base + '/api/generate', {
@@ -244,4 +284,4 @@ async function generateCommitMessage({ runGit, repoPath, base, model, signal, is
   return { success: true, message, model: m, files: ctx.files.length, truncated: ctx.truncated, scope: ctx.scope };
 }
 
-module.exports = { collectStaged, collectWorking, readTextInRepo, buildPrompt, cleanMessage, generateCommitMessage, parseNameStatus, parseNumstat, DEFAULT_MODEL };
+module.exports = { pickCommitModel, paramsB, collectStaged, collectWorking, readTextInRepo, buildPrompt, cleanMessage, generateCommitMessage, parseNameStatus, parseNumstat, DEFAULT_MODEL };

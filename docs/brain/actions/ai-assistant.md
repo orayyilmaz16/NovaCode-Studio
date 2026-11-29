@@ -116,4 +116,4 @@ Otonom komut yalnız güvenilen klasörde onaysız çalışır; ilk komutta "gü
 **Ayar çizimi (P-13):** `useSettings()` kaldırıldı; tüketiciler `useSettingValue` / `useSettingsSlice(KEYS, select)` / `useSettingsActions` / `useResolvedMode` kullanır.
 
 ## Commit mesajı üretimi (29.11.2026)
-Git panelindeki ✦ düğmesi sahnelenen değişikliklerden commit mesajı yazar; yerel Ollama, sohbet modeli (`aiAskModel`). Ayrıntı, KVKK etkisi ve sınırlar: [[git-github]] (bölüm "Yapay zekâ ile commit mesajı"). Kod: `electron-ai-commit.cjs`, kanallar `ai:commitMessage` / `ai:commitMessageCancel`.
+Git panelindeki ✦ düğmesi sahnelenen değişikliklerden commit mesajı yazar; yerel Ollama; model sohbet ayarından bağımsız, kurulu modellerden otomatik seçilir (en güçlü, ≤ 9B). Ayrıntı, KVKK etkisi ve sınırlar: [[git-github]] (bölüm "Yapay zekâ ile commit mesajı"). Kod: `electron-ai-commit.cjs`, kanallar `ai:commitMessage` / `ai:commitMessageCancel`.

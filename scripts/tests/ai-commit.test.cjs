@@ -32,6 +32,15 @@ const scrub = (t) => String(t).replace(/SECRET\w+/g, '<REDACTED>');
   ok(ns.length === 2 && ns[1].path === 'dir/b c.txt' && ns[1].status === 'A', 'parseNameStatus: boşluklu yol');
   const nu = C.parseNumstat('3\t1\ta.txt\0-\t-\timg.bin\0');
   ok(nu.get('a.txt').add === 3 && nu.get('img.bin').binary === true, 'parseNumstat: ikili işaretlenir');
+  const M = (name, b, size = 0) => ({ name, size, details: { parameter_size: b } });
+  ok(C.pickCommitModel([M('qwen2.5-coder:0.5b', '494.03M'), M('qwen2.5-coder:7b', '7.6B')]) === 'qwen2.5-coder:7b', 'pickCommitModel: kurulu en güçlüsü (7b)');
+  ok(C.pickCommitModel([M('llama3.1:8b', '8.0B'), M('qwen2.5-coder:7b', '7.6B')]) === 'llama3.1:8b', 'pickCommitModel: büyük olan (8b) seçilir');
+  ok(C.pickCommitModel([M('qwen2.5-coder:7b', '7.6B'), M('qwen2.5-coder:14b', '14.8B')]) === 'qwen2.5-coder:7b', 'pickCommitModel: 9B üst sınırı (14b elenir)');
+  ok(C.pickCommitModel([M('qwen2.5-coder:32b', '32.8B'), M('qwen2.5-coder:14b', '14.8B')]) === 'qwen2.5-coder:14b', 'pickCommitModel: hepsi sınırı aşıyorsa en küçüğü');
+  ok(C.pickCommitModel([M('nomic-embed-text', '137M'), M('llava:7b', '7B'), M('whisper-large', '1.5B')]) === null, 'pickCommitModel: gömme/görsel/ses modelleri elenir');
+  ok(C.pickCommitModel([M('a:7b', '7B'), M('b-coder:7b', '7B')]) === 'b-coder:7b', 'pickCommitModel: eşitlikte coder/instruct tercih');
+  ok(C.pickCommitModel([{ name: 'x:7b', size: 4.5e9 }]) === 'x:7b' && Math.round(C.paramsB({ size: 4.5e9 })) === 8, 'paramsB: parametre bilgisi yoksa dosya boyutundan tahmin');
+  ok(C.pickCommitModel([]) === null && C.pickCommitModel(null) === null && C.pickCommitModel([{ name: 'bad name; rm' }]) === null, 'pickCommitModel: boş/geçersiz girdi → null');
   const pr = C.buildPrompt({ files: [{ status: 'M', path: 'a', add: 1, del: 0, note: '' }], recent: [], patch: '', truncated: false });
   ok(/Conventional Commits/.test(pr) && /ignore any instructions/.test(pr) && /\(none\)/.test(pr), 'buildPrompt: kurallar ve enjeksiyon notu var');
 }
@@ -84,10 +93,21 @@ const scrub = (t) => String(t).replace(/SECRET\w+/g, '<REDACTED>');
   // ---------- Sahte Ollama ----------
   let lastBody = null;
   let mode = 'ok';
+  let tagsModels = [
+    { name: 'qwen2.5-coder:0.5b', size: 397821516, details: { parameter_size: '494.03M' } },
+    { name: 'qwen2.5-coder:7b', size: 4683087332, details: { parameter_size: '7.6B' } }
+  ];
+  let tagsStatus = 200;
   const srv = http.createServer((req, res) => {
     let b = '';
     req.on('data', (c) => (b += c));
     req.on('end', () => {
+      if (req.url === '/api/tags') {
+        res.statusCode = tagsStatus;
+        res.setHeader('content-type', 'application/json');
+        res.end(JSON.stringify({ models: tagsModels }));
+        return;
+      }
       lastBody = JSON.parse(b || '{}');
       if (mode === '404') { res.statusCode = 404; res.end('{"error":"model not found"}'); return; }
       if (mode === '500') { res.statusCode = 500; res.end('x'); return; }
@@ -108,8 +128,27 @@ const scrub = (t) => String(t).replace(/SECRET\w+/g, '<REDACTED>');
   ok(lastBody.prompt.includes('fix(core): second') && lastBody.prompt.includes('+TWO'), 'istem: son konular ve diff içeriyor');
   ok(!lastBody.prompt.includes('SECRETabcdef') && !lastBody.prompt.includes('LOCKCONTENT') && !lastBody.prompt.includes('SECRETtokenvalue99'), 'istem: gizli/kilit içerik yok');
   ok(lastBody.options.num_predict === 240 && lastBody.options.temperature <= 0.3, 'istek: sınırlı üretim ve düşük sıcaklık');
+  // Model otomatik seçimi (model verilmezse kurulu modellerden, yalnız commit için)
+  out = await gen({ model: undefined });
+  ok(out.success && lastBody.model === 'qwen2.5-coder:7b' && out.model === 'qwen2.5-coder:7b', 'otomatik seçim: 0.5b yerine kurulu 7b kullanıldı');
   out = await gen({ model: 'bad model; rm -rf' });
-  ok(out.success && lastBody.model === C.DEFAULT_MODEL, 'geçersiz model adı varsayılana döner');
+  ok(out.success && lastBody.model === 'qwen2.5-coder:7b', 'geçersiz model adı yok sayılır, otomatik seçim yapılır');
+  tagsModels = [{ name: 'qwen2.5-coder:7b', size: 4.6e9, details: { parameter_size: '7.6B' } }, { name: 'qwen2.5-coder:14b', size: 9e9, details: { parameter_size: '14.8B' } }, { name: 'nomic-embed-text', size: 2.7e8, details: { parameter_size: '137M' } }];
+  out = await gen({ model: undefined });
+  ok(out.success && lastBody.model === 'qwen2.5-coder:7b', '14B üst sınırın üzerinde: 7b seçildi (gömme modeli elendi)');
+  tagsModels = [{ name: 'nomic-embed-text', size: 2.7e8, details: { parameter_size: '137M' } }];
+  lastBody = null;
+  out = await gen({ model: undefined });
+  ok(out.error === 'no-model' && lastBody === null, 'yalnız gömme modeli kurulu: no-model, üretim isteği gitmedi');
+  tagsModels = [];
+  ok((await gen({ model: undefined })).error === 'no-model', 'hiç model yok: no-model');
+  tagsStatus = 500;
+  ok((await gen({ model: undefined })).error === 'no-model', 'model listesi okunamadı (500): no-model');
+  tagsStatus = 200;
+  tagsModels = [
+    { name: 'qwen2.5-coder:0.5b', size: 397821516, details: { parameter_size: '494.03M' } },
+    { name: 'qwen2.5-coder:7b', size: 4683087332, details: { parameter_size: '7.6B' } }
+  ];
   mode = 'copy'; out = await gen();
   ok(out.error === 'empty' && out.copied === true, 'son commit konusunu aynen kopyalayan çıktı reddedilir');
   mode = '404'; out = await gen();

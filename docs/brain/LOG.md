@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 29.11.2026 18:07 · auto/20261129-145859
+<!-- sig:ZWxlY3Ryb24tYWktY29tbWl0LmNqcyxlbGVjdHJv -->
+- Alan: [[ai-assistant]], [[testing]], [[git-github]], [[i18n]]
+- Kod (5): `electron-ai-commit.cjs`, `electron-ai.cjs`, `scripts/tests/ai-commit.test.cjs`, `src/components/GitPanel.tsx`, `src/i18n/uiTextScm.ts`
+- Belge (3): `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/git-github.md`
+- Durum: ✓ belgelendi
+
 ## 29.11.2026 17:58 · main
 <!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLWdpdC5j -->
 - Alan: [[ai-assistant]], [[git-github]], [[security-kvkk]], [[i18n]], [[ui-design]], [[testing]]
@@ -274,11 +281,4 @@
 - Alan: [[ui-design]]
 - Kod (1): `src/services/editorTheme.ts`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 10:47 · auto/20261128-074543
-<!-- sig:c3JjL3N0eWxlLmNzcyx8LENIQU5HRUxPRy5tZCxk -->
-- Alan: [[motion]]
-- Kod (1): `src/style.css`
-- Belge (2): `CHANGELOG.md`, `docs/brain/actions/source-control.md`
 - Durum: ✓ belgelendi
