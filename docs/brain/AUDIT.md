@@ -86,4 +86,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2556, `src/i18n/uiTextTheme.ts` 1137, `electron-ai.cjs` 996, `src/components/FileTree.tsx` 943, `src/components/GitPanel.tsx` 942, `electron-main.cjs` 853
-- Üretim paketi (dist varsa): toplam JS 3058 KB; en büyük: index-B50p5YMZ.js 455 KB, PtyView-BnDOIybM.js 327 KB, react-vendor-DN5frQDv.js 206 KB, fileIconLoaders-C5-SgGBS.js 184 KB
+- Üretim paketi (dist varsa): toplam JS 3059 KB; en büyük: index-BjSILWcX.js 455 KB, PtyView-C_TTGHGo.js 327 KB, react-vendor-DN5frQDv.js 206 KB, fileIconLoaders-CQoZYw92.js 184 KB
