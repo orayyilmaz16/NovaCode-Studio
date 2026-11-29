@@ -170,10 +170,10 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const autoFetch = useSettingValue('gitAutoFetch') !== false;
   const [message, setMessage] = useState('');
   const [aiBusy, setAiBusy] = useState(false);
+  const aiAvailable = typeof window !== 'undefined' && !!window.electronAPI?.ai?.commitMessage;
   const aiBusyRef = useRef(false);
   const repoNowRef = useRef<string | null>(currentRepoPath);
   repoNowRef.current = currentRepoPath;
-  const aiModel = String(useSettingValue('aiAskModel') || '');
   // Panel kapanırsa süren üretim iptal edilir (Ollama boşuna çalışmasın)
   useEffect(() => () => {
     if (aiBusyRef.current) void window.electronAPI?.ai?.commitMessageCancel?.();
@@ -451,14 +451,18 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     aiBusyRef.current = true;
     setAiBusy(true);
     try {
-      const r = await ai.commitMessage(forRepo, { model: aiModel || undefined });
+      const r = await ai.commitMessage(forRepo); // model ana süreçte, yalnız bu iş için otomatik seçilir
       if (forRepo !== repoNowRef.current) return; // arada başka depoya geçildi: sonucu yok say
-      if (r.success && r.message) { setMessage(r.message); return; }
+      if (r.success && r.message) {
+        setMessage(r.message);
+        if (r.model) say('ok', t('scmAiUsed').replace('{m}', r.model));
+        return;
+      }
       if (r.error === 'aborted') return;
       say('err',
         r.error === 'no-changes' ? t('scmAiNoChanges')
         : r.error === 'ollama-down' ? t('scmAiNoOllama')
-        : r.error === 'no-model' ? t('scmAiNoModel').replace(/\{m\}/g, r.model || aiModel || '')
+        : r.error === 'no-model' ? t('scmAiNoModel')
         : r.error === 'timeout' ? t('scmAiTimeout')
         : r.error === 'empty' ? t('scmAiEmpty')
         : t('scmAiFail'));
@@ -732,20 +736,19 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             placeholder={t('gitCommitPlaceholder')}
             className={`${field} resize-none h-20 font-sans pb-4 pe-8`}
           />
-          {/* Yapay zekâ ile mesaj yaz (yerel Ollama); üretirken aynı düğme durdurur */}
-          {typeof window !== 'undefined' && window.electronAPI?.ai?.commitMessage && (
-            <button
-              type="button"
-              onClick={() => void doAiMessage()}
-              disabled={!aiBusy && (isBusy || (staged.length === 0 && unstaged.length === 0))}
-              title={aiBusy ? t('scmAiCancel') : staged.length === 0 && unstaged.length === 0 ? t('scmAiNoChanges') : t('scmAiCommit')}
-              aria-label={aiBusy ? t('scmAiCancel') : t('scmAiCommit')}
-              aria-busy={aiBusy}
-              className="motion-press absolute end-1 top-1 p-1 rounded text-indigo-300 hover:text-indigo-200 hover:bg-zinc-700/70 disabled:text-zinc-600 disabled:hover:bg-transparent"
-            >
-              {aiBusy ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-            </button>
-          )}
+          {/* Yapay zekâ ile mesaj yaz (yerel Ollama); üretirken aynı düğme durdurur. Her zaman görünür: arka uç yoksa
+              (web sürümü ya da eski masaüstü sürümü) pasif kalır ve nedenini söyler, sessizce kaybolmaz. */}
+          <button
+            type="button"
+            onClick={() => void doAiMessage()}
+            disabled={!aiAvailable || (!aiBusy && (isBusy || (staged.length === 0 && unstaged.length === 0)))}
+            title={!aiAvailable ? t('scmAiUnavailable') : aiBusy ? t('scmAiCancel') : staged.length === 0 && unstaged.length === 0 ? t('scmAiNoChanges') : t('scmAiCommit')}
+            aria-label={aiBusy ? t('scmAiCancel') : t('scmAiCommit')}
+            aria-busy={aiBusy}
+            className="motion-press absolute end-1 top-1 p-1 rounded text-indigo-300 hover:text-indigo-200 hover:bg-zinc-700/70 disabled:text-zinc-600 disabled:hover:bg-transparent"
+          >
+            {aiBusy ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
+          </button>
           <span className={`pointer-events-none absolute end-2 bottom-1.5 font-mono text-[10px] tabular-nums ${subjectLen > 72 ? 'text-amber-300' : 'text-zinc-500'}`}>{message.length}</span>
         </div>
         {subjectLen > 72 && <p role="status" className="text-[11px] text-amber-300 leading-relaxed">{t('scmSubjectLong').replace('{n}', String(subjectLen))}</p>}

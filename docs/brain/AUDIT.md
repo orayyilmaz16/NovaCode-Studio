@@ -13,7 +13,7 @@ Son tarama: 29.11.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `SEC-IPC-NOEVT` electron-ai.cjs
+- Yeni/artan: yok
 - Giderilen: yok
 
 ## Güvenlik
@@ -86,5 +86,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:294` | Açık TODO/FIXME |
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2556, `src/i18n/uiTextTheme.ts` 1134, `src/components/GitPanel.tsx` 1042, `electron-ai.cjs` 1025, `src/components/FileTree.tsx` 943, `electron-main.cjs` 853
-- Üretim paketi (dist varsa): toplam JS 3082 KB; en büyük: index-S_XVUH14.js 475 KB, PtyView-CjSgyUBB.js 327 KB, react-vendor-DN5frQDv.js 206 KB, fileIconLoaders-BLsK3_3C.js 184 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2556, `src/i18n/uiTextTheme.ts` 1134, `src/components/GitPanel.tsx` 1045, `electron-ai.cjs` 1025, `src/components/FileTree.tsx` 943, `electron-main.cjs` 853
+- Üretim paketi (dist varsa): toplam JS 3084 KB; en büyük: index-vEP0B8Fv.js 477 KB, PtyView-CTOrWFr6.js 327 KB, react-vendor-DN5frQDv.js 206 KB, fileIconLoaders-CR8IeECP.js 184 KB

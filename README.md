@@ -1,66 +1,116 @@
 # NovaCode Studio
 
-Yapay zekâ destekli, VS Code çizgisinde modern kod editörü. **Masaüstü (Electron)** ve **web** olarak çalışır. Arayüz 8 dilde (tr, en, de, ru, ar, es, fr, az), koyu/açık/sistem temalı ve gerçek zamanlı ayarlıdır.
+Yerel yapay zekâ destekli, VS Code çizgisinde modern bir kod editörü. **Masaüstü uygulaması (Electron)** olarak tam çalışır; web sürümü geliştirme ve deneme içindir. Arayüz 8 dilde (tr, en, de, ru, ar, es, fr, az), koyu/açık/sistem temalıdır ve ayarlar gerçek zamanlı uygulanır.
 
----
-
-## Özellikler
-
-| Alan | Neler var |
-|---|---|
-| **Gezgin** | VS Code son sürüm uyumlu: Açık düzenleyiciler + çalışma alanı bölümleri, satır içi dosya/klasör oluşturma, F2 ile yeniden adlandırma, sağ tık menüsü, klavye gezinmesi, girinti kılavuzları, Git durumu, animasyonlu açılma. |
-| **Editör** | Monaco (VS Code motoru): sözdizimi renklendirme, IntelliSense, parantez eşleme, mini harita, katlama, sekmeler, yol göstergesi. Dosya türüne göre renkli sekme simgeleri. |
-| **Gerçek zamanlı dosya takibi** | Açılan klasör izlenir: dışarıdan değişen dosyalar ağaçta ve (kaydedilmemişse) açık sekmelerde anında yenilenir. Son açılan klasörler karşılama ekranında. |
-| **Git + GitHub** | GitHub hesabını uygulama içinden bağla (cihaz kodu akışı). Parça parça sahnele/geri al, commit, dal oluştur/geç, eşzamanla (fetch + fast-forward pull + push), Pull Request aç, depoyu GitHub'da yayınla, commit geçmişi, açık PR ve Actions durumu. Hesap bağlı değilken Git verisi kilitli. |
-| **Terminal** | VS Code gibi panel: birden çok terminal (PowerShell/CMD), oturum listesi, büyüt/küçült, satır içi istem (çalışma klasörü + Git dalı), renkli komutlar ve ANSI çıktı, ↑/↓ geçmiş, blok/çubuk imleç. Panel gizliyken oturumlar canlı kalır. |
-| **Yapay zekâ** | Anahtarsız, ücretsiz yerleşik yerel model (ilk kullanımda tek seferlik indirme) + Ollama + Anthropic/OpenAI; Sor ve Ajan modları (onaylı dosya/komut araçları), görsel, dikte. Ayrıntı: `docs/brain/actions/ai-assistant.md`. |
-| **Menü çubuğu ve palet** | Dosya/Düzenle/Seçim/Görünüm/Gezin/Çalıştır/Terminal/Yardım menüleri (kapalı öğeler ipucu verir); `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+G`, `Ctrl+Shift+F`. Çalıştır menüsü projeyi algılar. |
-| **Eklentiler** | Open VSX mağazası: tema eklentileri; ayrıntı sayfası, yükle/güncelle/kaldır (`Ctrl+Shift+X`). |
-| **Güncelleme** | Yardım → Güncellemeleri denetle: GitHub Releases'ten indirme yüzdesiyle güncelleme, sürüm notları, yeniden başlat ve güncelle. Ayrıntı: `docs/brain/actions/updates.md`. |
-| **Ayarlar** | VS Code tarzı tam sayfa ayarlar: arama, kategoriler, canlı editör önizlemesi. Aşağıya bak. |
-| **Ortak düzenleme** | Kendi sunucunda açık kaynak Yjs senkron sunucusu (`server/sync-server.mjs`); token şifreli saklanır. |
-
-### Ayarlar (gerçek zamanlı, `Ctrl+,`)
-- **Görünüm:** koyu / açık / sistem, 6 vurgu rengi, arayüz yazı tipi, yakınlaştırma %80–150, animasyonlar, dil.
-- **Editör:** tema (Nova Dark/Light, VS Dark/Light, High Contrast), kod yazı tipi (hazır liste veya özel), boyut, satır yüksekliği, kalınlık, harf aralığı, ligatürler, sekme boşluğu, satır kaydırma, satır numaraları, mini harita, boşluk gösterimi, imleç stili/yanıp sönmesi, yumuşak kaydırma, parantez renklendirme, girinti kılavuzları, katlama, sticky scroll, biçimlendirme, otomatik kapatma, öneriler, ipuçları, cetvel sütunları.
-- **Dosyalar:** otomatik kayıt (gecikme / odak değişimi), kayıtta satır sonu boşluklarını sil, sona boş satır, karşılama sayfası, dosya ağacında Git durumu.
-- **Yerleşim:** kenar çubuğu sol/sağ, etkinlik çubuğu ve durum çubuğu göster/gizle, breadcrumb, açık düzenleyiciler, ağaç yoğunluğu ve girinti kılavuzları.
-- **Terminal:** yazı boyutu, satır yüksekliği, geçmiş sınırı, imleç şekli, varsayılan kabuk, komut renklendirme, istemde Git dalı. **Git:** otomatik fetch ve yenileme aralıkları.
-- **Yedek:** ayarları JSON olarak dışa/içe aktar, tümünü sıfırla. Ayarlar yalnız bu cihazda tutulur.
-- Tam liste (şemadan otomatik üretilir): [`docs/brain/STATE.md`](docs/brain/STATE.md) → *Ayarlar*.
+**Yapay zekâ bu bilgisayardan çıkmaz:** tek sağlayıcı yerel [Ollama](https://ollama.com)'dır. Bulut sağlayıcı, API anahtarı ve hesap yoktur.
 
 ---
 
 ## İndir
 
-Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/orayyilmaz16/NovaCode-Studio/releases/latest)**. Her sürümde üç işletim sistemi için paket bulunur:
+Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/orayyilmaz16/NovaCode-Studio/releases/latest)**. Sürüm notları Türkçe ve İngilizce yazılır.
 
 | İşletim sistemi | Dosya |
 |---|---|
 | Windows 10/11 (x64) | `NovaCode-Studio-Setup-<sürüm>.exe` |
-| macOS (Intel ve Apple Silicon) | `NovaCode-Studio-<sürüm>-mac-x64.dmg` / `-mac-arm64.dmg` |
-| Linux (x64) | `NovaCode-Studio-<sürüm>-linux-x64.AppImage` veya `.deb` (Debian/Ubuntu) |
+| macOS (Intel ve Apple Silicon) | `NovaCode-Studio-<sürüm>-mac-x64.dmg` / `-mac-arm64.dmg` (ve `.zip`) |
+| Linux (x64) | `NovaCode-Studio-<sürüm>-linux-x64.AppImage` veya `.deb` |
 
-macOS ve Linux paketleri imzasızdır; ilk açılışta macOS "yine de aç" onayı ister.
+> **İmza durumu:** Windows, macOS ve Linux paketlerinin hiçbiri imzalı değildir. Windows'ta SmartScreen uyarısı çıkabilir, macOS ilk açılışta "yine de aç" onayı ister. İmzasız macOS'ta otomatik güncelleme çalışmaz; yeni sürümü elle indir. Güncelleme dosyaları SHA-512 ile doğrulanır.
 
 ---
 
-## Kurulum ve çalıştırma
+## Özellikler
+
+### Git ve GitHub (en yeni)
+- **Blok bazlı sahneleme:** Fark sekmesinin altındaki "Değişiklik blokları" çubuğundan dosyanın tamamını değil, yalnız seçtiğin bloğu sahnele ya da sahneden çıkar. Dosya arada değişirse hiçbir şey yazılmaz. Satır satır seçim yoktur; blok, git'in `-U0` bölmesidir.
+- **Sahnelemeden commit:** Sahne boşken Commit düğmesi tüm değişiklikleri (yeni dosyalar dahil) onayınla sahneleyip commit eder. Gizli dosyalar (`.env`, anahtarlar) hiç sahnelenmez, çakışma varken kapalıdır, commit başarısız olursa sahneleme geri alınır.
+- **Yapay zekâ ile commit mesajı (✦):** Değişiklikleri okuyup Conventional Commits biçiminde mesaj yazar. Model, kurulu Ollama modellerinden bu iş için otomatik seçilir; gizli, kilit ve ikili dosya içeriği gönderilmez. Mesajı kutuya yazar, commit'i sen atarsın.
+- **Commit kutusu:** `Ctrl/⌘+Enter` ile commit, ilk satır 72 karakteri aşınca uyarı, mesaj taslağı depo başına yerelde saklanır, "Commit ve eşzamanla" / "Commit + push" / "Eşzamanla".
+- **Diğer:** fark sekmesi (yan yana veya satır içi), stash, dal ve etiket oluşturma/silme/gönderme, birleştirme (çakışma çözme, iptal, devam), son commit'i düzeltme veya geri alma, commit geçmişi ve dal grafiği.
+- **GitHub:** hesabını uygulama içinden bağla (cihaz kodu akışı), PR aç, depoyu yayınla, açık PR ve Actions durumunu gör. Git işlemleri GitHub bağlıyken açılır.
+
+### Editör ve gezgin
+- **Monaco** (VS Code motoru): sözdizimi renklendirme, IntelliSense, bölünmüş editör, Sorunlar paneli, kayıtta biçimlendirme (varsayılan kapalı), kullanıcı snippet'leri, klavye kısayolu düzenleyici, zaman çizelgesi, test paneli.
+- **Gezgin:** satır içi oluşturma ve yeniden adlandırma, sürükle-bırak taşıma, filtre ve sıralama, çöp kutusuna silme, `.gitignore` desenleri, dosya türü simgeleri, dosya sistemi izleyicisi (dışarıdan değişen dosyalar anında yenilenir).
+- **Arama ve palet:** `Ctrl+P` dosya, `Ctrl+Shift+P` komut, `Ctrl+G` satır, `$` snippet, `Ctrl+Shift+F` proje araması ve değiştirme.
+- **Yerel geçmiş:** dosya sürümleri bu cihazda tutulur (ayardan kapatılabilir, kapatınca silinir).
+
+### Terminal, çalıştırma ve hata ayıklama
+- **Terminal:** gerçek PTY (xterm.js), PowerShell, CMD ve Git Bash, algılanan profiller, çoklu oturum, `Ctrl+Tık` ile yol:satır veya bağlantı açma. Klasik boru terminali de seçilebilir.
+- **Çalıştır (F5):** kaydedilmiş dosyayı terminalde çalıştırır (Node, TypeScript, Python, Go, PHP); HTML, SVG ve Markdown için ayrı köken sandbox önizlemesi; localhost önizlemesi.
+- **Hata ayıklayıcı:** Node/JavaScript için kesme noktası, adım adım, değişkenler, çağrı yığını, ifade değerlendirme.
+- **Dil sunucuları (LSP):** Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML. Sunucuları kendin kurarsın (PATH'ten bulunur), uygulama kurmaz. JS, TS, JSON, CSS, HTML için Monaco'nun kendisi yeterlidir.
+
+### Yapay zekâ asistanı (yalnız yerel Ollama)
+- **Sor** ve **Ajan** modları. Ajan, çalışma klasöründe dosya okur, arar, yazar ve komut çalıştırır; yazma ve komut işlemleri onayına bağlıdır, gizli dosyalara erişemez.
+- Model panelden seçilir (Sohbet ve Ajan için ayrı), düşünme seviyesi ayarlanır, oturumlar yalnız bu cihazda saklanır, `.nova/instructions.md` ve `.nova/commands/*.md` ile özel yönerge ve eğik çizgi komutları tanımlanır. Görüntü destekli bir model kuruluysa görsel girdi çalışır.
+- **Satır içi kod tamamlama:** yerel FIM (varsayılan `qwen2.5-coder:0.5b`, hız için küçük), `Tab` ile kabul, `Alt+\` ile elle tetikleme.
+- **Sesle yazma:** yerel Whisper (whisper.cpp); uygulama sunucuyu kendisi başlatır ve durdurur. Ses cihazdan çıkmaz.
+- Kısayol: `Ctrl+Shift+L`.
+
+### Uzak çalışma, ortak düzenleme ve eklentiler
+- **Uzak çalışma alanı (SSH/SFTP):** sunucudaki klasörü Gezgin'de aç, düzenle, kaydet, uzak terminal. Parola hiç saklanmaz; sunucu parmak izi değişirse bağlantı reddedilir. Uzakta Git paneli, arama, yapay zekâ ajan araçları, LSP ve hata ayıklayıcı kapalıdır.
+- **Ortak düzenleme (Yjs):** kendi sunucunda çalıştırdığın açık kaynak senkron sunucusu ([`server/sync-server.mjs`](server/sync-server.mjs), `wss://` zorunlu, token şifreli saklanır). Docker + Caddy kurulum paketi: [`server/deploy`](server/deploy).
+- **Eklentiler:** Open VSX mağazası; yalnız **renk temaları** (kod çalıştıran eklenti desteklenmez). Yükle, güncelle, kaldır (`Ctrl+Shift+X`).
+
+### Güvenlik, güncelleme ve ayarlar
+- **Güven ve kısıtlı mod:** güvenmediğin klasör kısıtlı açılır (LSP ve hata ayıklayıcı kapalı, git salt okunur). Güven ve rızalar Ayarlar → Güven ve rıza'dan geri alınır.
+- **Güncelleme:** GitHub Releases üzerinden, indirme yüzdesi ve sürüm notlarıyla. Açılışta denetim açık, otomatik indirme kapalı, kurulum her zaman onayınla.
+- **Ayarlar** (`Ctrl+,`): arama ve canlı önizlemeli tam sayfa. Kategoriler: Görünüm, Editör, Dosyalar, Çalıştır, Terminal, Git, Eklentiler, Yapay Zekâ, Ortak düzenleme, Güven ve rıza, Kısayollar, Hakkında/yedek (ayarları JSON olarak dışa/içe aktar). Tam liste şemadan üretilir: [`docs/brain/STATE.md`](docs/brain/STATE.md).
+- **Tema ve dil:** koyu/açık/sistem, hazır renk temaları, Nova ve VS editör temaları, yüksek kontrast; Arapça için sağdan sola yerleşim.
+
+---
+
+## Gizlilik ve ağ
+
+Ayrıntı: [`PRIVACY.md`](PRIVACY.md). Kısaca:
+- Kodun, sohbetlerin ve sesin **hiçbir yere gönderilmez**. Yapay zekâ yalnız `localhost` üzerindeki Ollama ve yerel Whisper ile çalışır.
+- Ayarlar, sohbet oturumları, yerel geçmiş ve SSH profilleri yalnız bu cihazda tutulur. GitHub ve senkron token'ları işletim sistemi şifrelemesiyle (Electron `safeStorage`) saklanır; parolalar hiç saklanmaz.
+- Uygulamanın bağlandığı dış adresler: `github.com` ve `api.github.com` (giriş, PR, güncelleme), `open-vsx.org` (eklentiler), senin girdiğin `wss://` senkron adresi ve SSH adresi. Başka adres yoktur.
+- **Kullanım analitiği şu an kapalıdır:** toplama adresi tanımlı değildir, hiçbir veri sayılmaz ve gönderilmez. İleride açılırsa yalnız rızanla, kimliksiz ve anonim sayaçlar olarak çalışır.
+- `contextIsolation` ve `sandbox` açıktır, renderer'a Node erişimi yoktur, IPC girdileri ve dosya yolları ana süreçte doğrulanır. Güvenlik açığı bildirimi: [`SECURITY.md`](SECURITY.md).
+
+---
+
+## Bilinen sınırlar
+
+- Paketler imzasızdır (yukarıya bak); imzasız macOS'ta otomatik güncelleme yoktur.
+- Terminal (PTY) ağırlıklı olarak Windows'ta denenmiştir; macOS ve Linux'ta kapsamlı doğrulama yapılmamıştır.
+- Hata ayıklayıcı yalnız Node/JavaScript içindir. Eklentiler yalnız renk temasıdır.
+- Blok sahneleme satır satır değildir; yeni/silinen, ikili, UTF-8 dışı ve sonunda satır sonu olmayan dosyalarda kapalıdır (dosyanın tamamı yine sahnelenebilir).
+- Yapay zekâ özellikleri Ollama kurulu ve bir model indirilmiş olmasını gerektirir. Küçük modeller (örn. 0.5b) commit mesajı için yetersizdir; 7b ve üstü önerilir.
+- Web sürümünde dosya sistemi, Git, terminal, yapay zekâ ve SSH gibi masaüstüne bağlı özellikler çalışmaz.
+
+---
+
+## Yerel yapay zekâyı kur
+
+1. [ollama.com](https://ollama.com)'dan Ollama'yı kur ve başlat.
+2. Kod için bir model indir: `ollama pull qwen2.5-coder:7b` (zayıf bilgisayarda `qwen2.5-coder:3b`). Kod tamamlama için ayrıca küçük model: `ollama pull qwen2.5-coder:0.5b`.
+3. Uygulamayı aç; model, yapay zekâ panelindeki model menüsünden seçilir. Commit mesajı modeli kurulu olanlar arasından kendisi seçilir.
+4. Ajan modu için bağlamı büyüt: Ollama'yı `OLLAMA_CONTEXT_LENGTH=16384` ortam değişkeniyle başlat.
+
+Sesle yazma için whisper.cpp sunucusu ve `ggml-*.bin` modeli gerekir; ayrıntı: [`docs/brain/actions/ai-assistant.md`](docs/brain/actions/ai-assistant.md).
+
+---
+
+## Kaynaktan çalıştır
 
 ```bash
 npm install
-npm run dev              # web (Vite): http://localhost:5173
-npm run electron:dev     # masaüstü geliştirme
-npm run build            # web derlemesi
-npm run electron:build   # Windows NSIS kurulumu (release/)
-npm run electron:build:mac    # macOS .dmg + .zip (macOS makinesinde)
-npm run electron:build:linux  # Linux AppImage + .deb (Linux makinesinde)
+npm run dev                    # web (Vite): http://localhost:5173
+npm run electron:dev           # masaüstü geliştirme
+npm run build                  # web derlemesi
+npm run electron:build         # Windows NSIS kurulumu (release/)
+npm run electron:build:mac     # macOS .dmg + .zip (macOS makinesinde)
+npm run electron:build:linux   # Linux AppImage + .deb (Linux makinesinde)
 ```
 
 ### GitHub hesabı bağlama (uygulama sahibi için tek seferlik)
 1. GitHub → Settings → Developer settings → **OAuth Apps** → New OAuth App; **Enable Device Flow** kutusunu işaretle.
 2. Client ID'yi `package.json` içindeki `novaGithubClientId` alanına yaz. (Gizli değil; **client secret'ı hiçbir yere yazma**.)
-3. Uygulamada Git sekmesi → **GitHub ile giriş yap**. Kod önceden doldurulmuş GitHub sayfası açılır, onaylayınca bağlanır. Token yalnız ana süreçte, şifreli saklanır.
+3. Uygulamada Git sekmesi → **GitHub ile giriş yap**. Kod önceden doldurulmuş GitHub sayfası açılır, onaylayınca bağlanır.
 
 ---
 
@@ -69,30 +119,33 @@ npm run electron:build:linux  # Linux AppImage + .deb (Linux makinesinde)
 | Komut | Ne yapar |
 |---|---|
 | `npx tsc --noEmit` | Tip denetimi (`build` tipleri denetlemez) |
-| `npm test` | Git modülü testleri (gerçek git + geçici depolar) |
+| `npm test` | Tüm testler (gerçek git ve geçici depolar, sahte Ollama dahil) |
 | `npm run brain` / `npm run brain:check` | Proje beynini üret / tutarlılığı denetle (md bağlantıları, IPC, i18n, ayar şeması) |
+| `npm run audit:check` | Sezgisel güvenlik ve performans denetimi |
+| `npm run sync:server` | Ortak düzenleme sunucusunu çalıştır |
 | `npx electron scripts/make-icons.cjs` | Uygulama simgesini `public/logo.svg`'den üret |
 
-Kod haritası, mimari ve kurallar için **proje beynine** bak.
+Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kurallar için **proje beynine** bak.
 
-## Dökümantasyon haritası
+### Dökümantasyon haritası
 
 | Dosya | İçerik |
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | Kalıcı proje kuralları (kısa) |
-| [`AGENT.md`](AGENT.md) | İş akışı, sürüm/CI, döngü kuralları, **Durum** (devir notu) |
+| [`AGENT.md`](AGENT.md) | İş akışı, sürüm ve CI, döngü kuralları, **Durum** (devir notu) |
 | [`docs/brain/BRAIN.md`](docs/brain/BRAIN.md) | **Proje beyni**: okuma sırası, aksiyon tablosu, haberleşme kuralları |
 | [`docs/brain/PROJECT.md`](docs/brain/PROJECT.md) | Ürün, mimari, süreçler, veri akışları |
 | [`docs/brain/DECISIONS.md`](docs/brain/DECISIONS.md) | Tarihli karar günlüğü (neden böyle yaptık) |
 | [`docs/brain/STATE.md`](docs/brain/STATE.md) | Koddan otomatik üretilen durum (dosya haritası, IPC, i18n, ayarlar, iş akışları) |
-| [`docs/brain/actions/`](docs/brain/actions) | Aksiyon başına oyun kitabı: release, git-github, ui-design, settings, i18n, security-kvkk, terminal, ci-cd, testing, brain-maintenance |
+| [`docs/brain/actions/`](docs/brain/actions) | Alan başına oyun kitabı (git-github, ai-assistant, terminal, ssh, ci-cd, security-kvkk ve diğerleri) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Sürüm notları (TR + EN) |
+| [`PRIVACY.md`](PRIVACY.md) | Gizlilik bildirimi |
 | [`SECURITY.md`](SECURITY.md) | Güvenlik açığı bildirimi |
 
 ## Sürüm ve yayın
-SemVer; tek kaynak `package.json`. CI (GitHub Actions) kalite, güvenlik, sürüm ve Windows kurulumunu otomatik yapar. Ayrıntı: [`docs/brain/actions/release.md`](docs/brain/actions/release.md), [`docs/brain/actions/ci-cd.md`](docs/brain/actions/ci-cd.md).
 
-## Gizlilik ve güvenlik
-- Ayarlar, son klasörler ve GitHub token'ı yalnız bu cihazda tutulur; token şifrelidir (Electron `safeStorage`).
-- Ağ: yalnız `github.com` / `api.github.com` ve senin girdiğin `wss://` senkron adresi.
-- `contextIsolation` açık, renderer'a Node erişimi yok, IPC girdileri doğrulanır. Ayrıntı: [`docs/brain/actions/security-kvkk.md`](docs/brain/actions/security-kvkk.md).
+SemVer; tek kaynak `package.json`. Sürüm düzeyini `CHANGELOG.md` içindeki "Unreleased" maddeleri belirler. Bir bot sürüm PR'ı açar; PR birleşince CI etiketi atar ve Windows, macOS, Linux paketleriyle GitHub Release'i Türkçe ve İngilizce notlarla yayınlar. Ayrıntı: [`docs/brain/actions/versioning.md`](docs/brain/actions/versioning.md), [`docs/brain/actions/ci-cd.md`](docs/brain/actions/ci-cd.md).
+
+## Lisans
+
+[MIT](LICENSE)

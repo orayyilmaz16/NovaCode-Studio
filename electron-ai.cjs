@@ -982,7 +982,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath }) {
   // Commit mesajı taslağı (yerel Ollama): sahnelenmiş değişiklikler ana süreçte toplanır; gizli/kilit/ikili içerik gönderilmez,
   // metin scrubSecrets'ten geçer. Veri yalnız loopback'e gider (adres sabit), saklanmaz. Git kilidi (GitHub bağlı) git:* ile aynıdır.
   let commitAbort = null;
-  ipcMain.handle('ai:commitMessage', async (_e, repoPath, opts) => {
+  ipcMain.handle('ai:commitMessage', async (_e, repoPath) => {
     if (!runGit || !github || !github.isConnected()) return { success: false, error: 'github-required' };
     if (!isValidPath(repoPath)) return { success: false, error: 'invalid-path' };
     const base = safeBase('ollama').replace(/\/v1$/, '');
@@ -991,9 +991,9 @@ function register({ getWindow, getRoot, runGit, github, isValidPath }) {
     const ac = new AbortController();
     commitAbort = ac;
     try {
-      const o = opts && typeof opts === 'object' ? opts : {};
+      // Model renderer'dan alınmaz: kurulu modellerden commit mesajı için en uygunu otomatik seçilir (electron-ai-commit.cjs)
       return await commitMsg.generateCommitMessage({
-        runGit, repoPath, base, model: o.model, signal: ac.signal,
+        runGit, repoPath, base, signal: ac.signal,
         isSecret: (p) => SECRET_FILE.test(p), scrub: scrubSecrets
       });
     } catch {
