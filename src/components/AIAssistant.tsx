@@ -5,7 +5,8 @@ import {
 } from 'lucide-react';
 import { t, getUiLang } from '../i18n/uiText';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
-import { useSettings } from '../services/SettingsContext';
+import { useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
+import type { SettingsValues } from '../services/settings';
 import { getSelectedText, replaceSelection } from '../services/editorBridge';
 import { useDictation } from '../services/useDictation';
 import {
@@ -167,8 +168,13 @@ const TASKS = [
 ] as const;
 
 // ---------- Ana bileşen ----------
+// Panel yalnız bu ayarlar değişince çizilir (P-13); değerler anlık görüntüdür, yalnız bu anahtarlar güvenilirdir.
+const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens'];
+const pickSettings = (v: SettingsValues) => v;
+
 export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings }) => {
-  const { values, set: setSetting } = useSettings();
+  const { set: setSetting } = useSettingsActions();
+  const values = useSettingsSlice(AI_PANEL_KEYS, pickSettings);
   const api = window.electronAPI?.ai;
   // Tek sağlayıcı: yerel Ollama (anahtar yok, kod ve sohbet cihazdan çıkmaz).
 

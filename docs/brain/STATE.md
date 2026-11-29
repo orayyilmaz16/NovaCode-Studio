@@ -69,7 +69,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 768 |
+| `src/components/AIAssistant.tsx` | 774 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AppDialogs.tsx` | 81 |
 | `src/components/BranchPicker.tsx` | 199 |
@@ -78,7 +78,7 @@
 | `src/components/CommandPalette.tsx` | 166 |
 | `src/components/CommitHistoryMenu.tsx` | 331 |
 | `src/components/CompletionIcon.tsx` | 14 |
-| `src/components/CompletionMenu.tsx` | 196 |
+| `src/components/CompletionMenu.tsx` | 201 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 198 |
 | `src/components/EditorArea.tsx` | 798 |
@@ -106,7 +106,7 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 69 |
 | `src/components/SearchPanel.tsx` | 214 |
-| `src/components/SettingsPage.tsx` | 754 |
+| `src/components/SettingsPage.tsx` | 772 |
 | `src/components/SnippetsEditor.tsx` | 83 |
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 66 |
@@ -122,7 +122,7 @@
 ### Servisler
 | Dosya | Satır |
 |---|---|
-| `src/services/SettingsContext.tsx` | 244 |
+| `src/services/SettingsContext.tsx` | 255 |
 | `src/services/aiClient.ts` | 251 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
@@ -134,7 +134,7 @@
 | `src/services/debugStore.ts` | 152 |
 | `src/services/editorBridge.ts` | 108 |
 | `src/services/editorTheme.ts` | 130 |
-| `src/services/extensionsService.ts` | 220 |
+| `src/services/extensionsService.ts` | 222 |
 | `src/services/gitExplain.ts` | 18 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/keybindings.ts` | 288 |

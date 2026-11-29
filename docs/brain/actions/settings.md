@@ -88,3 +88,5 @@ Ayar bağlamı seçicili: `useSettingValue(id)` ve `useSettingsActions()` (`useS
 
 ## Denetim düzeltmeleri, ikinci dalga (17.11.2026)
 Yeni ayarlar: `localHistory` (varsayılan açık), `localHistoryMax` (5-30). Kullanıcı snippet'leri: `.nova/snippets.json` (çalışma klasörü) ve `userData/snippets.json` (genel); doğrulama, 256 KB / 500 snippet sınırı; palet "Snippet ekle/düzenle". Kısayol özelleştirme: `src/services/keybindings.ts` katalog ve çözümleme, geçersiz kılmalar `nova.keybindings.v1` (yalnız cihazda), çakışma denetimi, sabit kısayollar (Ctrl+C/V/X/Z/Y/A, F1, F5, F10, F11, Esc); `KeybindingsEditor` palet ve Ayarlar'da. Monaco içi varsayılan bağlama kaldırılmaz, eski tuş yakalama aşamasında yutulur. Ayarlar > Güven ve rıza ve oda kimliği alanı: [[security-kvkk]].
+
+**Ayar çizimi (P-13):** `useSettings()` kaldırıldı; tüketiciler `useSettingValue` / `useSettingsSlice(KEYS, select)` / `useSettingsActions` / `useResolvedMode` kullanır.
