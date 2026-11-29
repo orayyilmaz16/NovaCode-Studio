@@ -224,6 +224,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitLog: (repoPath, limit, all) => ipcRenderer.invoke('git:log', repoPath, limit, all),
   gitInit: (repoPath) => ipcRenderer.invoke('git:init', repoPath),
   gitDiffFile: (repoPath, opts) => ipcRenderer.invoke('git:diffFile', repoPath, opts),
+  gitHunks: (repoPath, opts) => ipcRenderer.invoke('git:hunks', repoPath, opts),
+  gitApplyHunks: (repoPath, opts) => ipcRenderer.invoke('git:applyHunks', repoPath, opts),
   gitCommitFiles: (repoPath, hash) => ipcRenderer.invoke('git:commitFiles', repoPath, hash),
   gitRefs: (repoPath) => ipcRenderer.invoke('git:refs', repoPath),
   gitCheckoutRef: (repoPath, ref) => ipcRenderer.invoke('git:checkoutRef', repoPath, ref),

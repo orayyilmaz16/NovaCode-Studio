@@ -61,3 +61,12 @@ Commit açıldığında dosya satırları sadeleşti: ikon + ad (klasör yok, ta
 Açık commit'in altındaki dal şeritleri artık SVG `line` yerine `div` (`absolute top-0 bottom-0 w-[2px]`) ile çizilir: yükseklik dosya listesine göre oluşur ve bir sonraki commit'in üst şeridine kesintisiz bağlanır. Eski SVG'de `y2=100%` yüksekliği bazı durumlarda oturmadığı için şerit kopuyordu.
 
 **Ayar çizimi (P-13, 29.11.2026):** bu bileşen `useSettings()` yerine `useSettingValue(id)` / `useSettingsActions()` kullanır; yalnız kendi ayarı değişince yeniden çizilir (kaydırıcı sürüklerken). Yeni ayar okuyan kod aynı yolu izler.
+
+## Blok (hunk) bazlı sahneleme (29.11.2026)
+- **Dosyalar:** `electron-git-hunks.cjs` (saf mantık: `parseHunks`, `applyHunks`), `electron-git.cjs` (`git:hunks`, `git:applyHunks`), `src/components/DiffHunks.tsx` (fark sekmesi altındaki çubuk), test: `scripts/tests/git-hunks.test.cjs`.
+- **Güvenlik tasarımı:** Renderer yama göndermez. Bloklar ana süreçte `git diff -U0 [--cached] --no-renames -- <tek dosya>` çıktısından üretilir; istemciden yalnız blok numaraları ve listelendiği anın damgası (diff metninin SHA-256'sı) gelir. Damga uyuşmazsa `stale` döner, hiçbir şey yazılmaz. Yol `safeRelPaths` ile doğrulanır; indeksler tamsayı, tekrarsız, aralık içi olmalıdır.
+- **Yazma yöntemi:** İndeksteki blob okunur, seçili bloklar sondan başa uygulanır (beklenen satırlar uyuşmazsa `stale`), yeni içerik geçici dosyadan `hash-object -w --no-filters` ile blob olur, `update-index --cacheinfo` ile indekse yazılır (kip korunur). Çalışma ağacına dokunulmaz. Kısıtlı (güvenilmeyen) klasörde `trust-required` ile reddedilir.
+- **Desteklenmeyen (blok çubuğu açıklama gösterir, dosyanın tamamı yine sahnelenir):** yeni/silinen dosya, ikili, yeniden adlandırma, UTF-8 dışı (U+FFFD), sonunda satır sonu olmayan dosya (`\ No newline`), çakışmalı (aşama ≠ 0), sembolik bağ, alt modül, 2 MB üstü fark, 500'den çok blok.
+- **Arayüz:** Çubuk yalnız çalışma ağacı/sahne farkında görünür (commit farkında yok), açık/kapalı durumu `nova.git.hunksOpen` ile hatırlanır. Satır satır (seçim bazlı) sahneleme yok; blok git'in `-U0` bölmesidir.
+- **Commit kutusu:** Ctrl/⌘+Enter ile commit, ilk satır > 72 karakterde uyarı, taslak depo başına `localStorage` (`nova.git.draft:<yol>`, yalnız bu cihaz; commit sonrası silinir).
+

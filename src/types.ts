@@ -130,6 +130,38 @@ export interface GitDiffResult {
   tooLarge?: boolean;
 }
 
+/** Bir dosyanın sahnelenebilir değişiklik bloğu (`git diff -U0`). Satır numaraları 1 tabanlı; 0 satırlık aralıkta numara "bu satırdan sonra" demektir. */
+export interface GitHunk {
+  oldStart: number;
+  oldLines: number;
+  newStart: number;
+  newLines: number;
+  added: number;
+  removed: number;
+  preview: string;
+}
+
+export interface GitHunksResult {
+  success: boolean;
+  supported?: boolean;
+  /** Desteklenmiyorsa neden: newOrDeleted, noEol, encoding, binary, renamed, tooLarge, tooMany, invalid, git. */
+  reason?: string;
+  hunks?: GitHunk[];
+  /** Listelendiği andaki damga; uygulama isteğiyle geri gönderilir, uyuşmazsa 'stale' döner. */
+  stamp?: string;
+  stderr?: string;
+}
+
+export interface GitHunksRequest {
+  path: string;
+  staged?: boolean;
+}
+
+export interface GitApplyHunksRequest extends GitHunksRequest {
+  indices: number[];
+  stamp: string;
+}
+
 export interface GitDiffRequest {
   path: string;
   orig?: string;
@@ -486,6 +518,8 @@ export interface ElectronBridge {
   gitLog: (repoPath: string, limit?: number, all?: boolean) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;
+  gitHunks: (repoPath: string, opts: GitHunksRequest) => Promise<GitHunksResult>;
+  gitApplyHunks: (repoPath: string, opts: GitApplyHunksRequest) => Promise<GitResult>;
   gitCommitFiles: (repoPath: string, hash: string) => Promise<{ success: boolean; files: GitCommitFile[] }>;
   gitRefs: (repoPath: string) => Promise<GitRefs>;
   gitCheckoutRef: (repoPath: string, ref: string) => Promise<GitResult>;

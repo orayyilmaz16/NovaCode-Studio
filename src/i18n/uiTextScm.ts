@@ -29,6 +29,48 @@ export const SCM_TEXT = {
   scmDiffCommit: {
     tr: "{n} ({h})", en: "{n} ({h})", de: "{n} ({h})", ru: "{n} ({h})", ar: "{n} ({h})", es: "{n} ({h})", fr: "{n} ({h})", az: "{n} ({h})",
   },
+  scmHunks: {
+    tr: "Değişiklik blokları", en: "Change blocks", de: "Änderungsblöcke", ru: "Блоки изменений", ar: "كتل التغييرات", es: "Bloques de cambios", fr: "Blocs de modifications", az: "Dəyişiklik blokları",
+  },
+  scmHunkStage: {
+    tr: "Bloğu sahnele", en: "Stage block", de: "Block stagen", ru: "Подготовить блок", ar: "تجهيز الكتلة", es: "Preparar bloque", fr: "Indexer le bloc", az: "Bloku hazırla",
+  },
+  scmHunkUnstage: {
+    tr: "Bloğu sahneden çıkar", en: "Unstage block", de: "Block entstagen", ru: "Убрать блок из индекса", ar: "إلغاء تجهيز الكتلة", es: "Quitar bloque", fr: "Désindexer le bloc", az: "Bloku hazırlıqdan çıxar",
+  },
+  scmHunksStageAll: {
+    tr: "Tüm blokları sahnele", en: "Stage all blocks", de: "Alle Blöcke stagen", ru: "Подготовить все блоки", ar: "تجهيز كل الكتل", es: "Preparar todos los bloques", fr: "Indexer tous les blocs", az: "Bütün blokları hazırla",
+  },
+  scmHunksUnstageAll: {
+    tr: "Tüm blokları sahneden çıkar", en: "Unstage all blocks", de: "Alle Blöcke entstagen", ru: "Убрать все блоки из индекса", ar: "إلغاء تجهيز كل الكتل", es: "Quitar todos los bloques", fr: "Désindexer tous les blocs", az: "Bütün blokları hazırlıqdan çıxar",
+  },
+  scmHunkLine: {
+    tr: "Satır {a}", en: "Line {a}", de: "Zeile {a}", ru: "Строка {a}", ar: "السطر {a}", es: "Línea {a}", fr: "Ligne {a}", az: "Sətir {a}",
+  },
+  scmHunkRange: {
+    tr: "Satır {a}–{b}", en: "Lines {a}–{b}", de: "Zeilen {a}–{b}", ru: "Строки {a}–{b}", ar: "الأسطر {a}–{b}", es: "Líneas {a}–{b}", fr: "Lignes {a}–{b}", az: "Sətir {a}–{b}",
+  },
+  scmHunkRemovedAt: {
+    tr: "{a}. satırdan sonra silindi", en: "Removed after line {a}", de: "Nach Zeile {a} entfernt", ru: "Удалено после строки {a}", ar: "حُذف بعد السطر {a}", es: "Eliminado tras la línea {a}", fr: "Supprimé après la ligne {a}", az: "{a}-ci sətirdən sonra silindi",
+  },
+  scmHunkReveal: {
+    tr: "Satıra git", en: "Go to line", de: "Zur Zeile springen", ru: "Перейти к строке", ar: "الانتقال إلى السطر", es: "Ir a la línea", fr: "Aller à la ligne", az: "Sətrə keç",
+  },
+  scmHunkStale: {
+    tr: "Dosya değişti; bloklar yenilendi, tekrar dene", en: "The file changed; blocks refreshed, try again", de: "Die Datei hat sich geändert; Blöcke aktualisiert, bitte erneut versuchen", ru: "Файл изменился; блоки обновлены, повторите", ar: "تغيّر الملف؛ حُدّثت الكتل، حاول مرة أخرى", es: "El archivo cambió; bloques actualizados, inténtalo de nuevo", fr: "Le fichier a changé ; blocs actualisés, réessayez", az: "Fayl dəyişdi; bloklar yeniləndi, yenidən cəhd edin",
+  },
+  scmHunkFail: {
+    tr: "Blok işlenemedi", en: "Could not apply the block", de: "Block konnte nicht angewendet werden", ru: "Не удалось применить блок", ar: "تعذّر تطبيق الكتلة", es: "No se pudo aplicar el bloque", fr: "Impossible d'appliquer le bloc", az: "Blok tətbiq edilə bilmədi",
+  },
+  scmHunkTrust: {
+    tr: "Önce klasöre güven ver", en: "Trust this folder first", de: "Vertraue zuerst diesem Ordner", ru: "Сначала доверьте этой папке", ar: "امنح الثقة للمجلد أولاً", es: "Primero confía en esta carpeta", fr: "Faites d'abord confiance à ce dossier", az: "Əvvəlcə bu qovluğa etibar edin",
+  },
+  scmHunksUnsupported: {
+    tr: "Bu dosyada blok sahneleme kullanılamıyor (yeni/silinen dosya, ikili, UTF-8 dışı ya da sonunda satır sonu yok). Dosyanın tamamını sahneleyebilirsin.", en: "Block staging is not available for this file (new/deleted, binary, non-UTF-8, or no trailing newline). You can still stage the whole file.", de: "Block-Staging ist für diese Datei nicht verfügbar (neu/gelöscht, binär, kein UTF-8 oder ohne abschließenden Zeilenumbruch). Die ganze Datei lässt sich weiterhin stagen.", ru: "Поблочная подготовка недоступна для этого файла (новый/удалённый, двоичный, не UTF-8 или без завершающего перевода строки). Можно подготовить файл целиком.", ar: "تجهيز الكتل غير متاح لهذا الملف (جديد/محذوف أو ثنائي أو غير UTF-8 أو بلا نهاية سطر). يمكنك تجهيز الملف كاملاً.", es: "El guardado por bloques no está disponible para este archivo (nuevo/eliminado, binario, no UTF-8 o sin salto de línea final). Aún puedes preparar el archivo completo.", fr: "La mise en index par bloc n'est pas disponible pour ce fichier (nouveau/supprimé, binaire, non UTF-8 ou sans saut de ligne final). Vous pouvez indexer le fichier entier.", az: "Bu fayl üçün blok hazırlığı mümkün deyil (yeni/silinmiş, ikili, UTF-8 deyil və ya sonda sətir sonu yoxdur). Faylın hamısını hazırlaya bilərsiniz.",
+  },
+  scmSubjectLong: {
+    tr: "İlk satır {n} karakter; 72'yi aşmamalı", en: "Subject line is {n} characters; keep it under 72", de: "Betreffzeile hat {n} Zeichen; höchstens 72 empfohlen", ru: "Первая строка — {n} симв.; лучше не более 72", ar: "السطر الأول {n} حرفاً؛ يُفضَّل ألا يتجاوز 72", es: "La primera línea tiene {n} caracteres; mejor no más de 72", fr: "La première ligne fait {n} caractères ; évitez de dépasser 72", az: "İlk sətir {n} simvoldur; 72-dən çox olmasın",
+  },
   prbTab: {
     tr: "Sorunlar", en: "Problems", de: "Probleme", ru: "Проблемы", ar: "المشاكل", es: "Problemas", fr: "Problèmes", az: "Problemlər",
   },

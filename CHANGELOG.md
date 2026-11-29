@@ -3,8 +3,12 @@
 ## Unreleased
 
 ### tr
+- [feat] **Blok bazlı sahneleme:** Fark sekmesinin altındaki "Değişiklik blokları" çubuğundan dosyanın tamamını değil yalnız seçtiğin bloğu sahneleyebilir ya da sahneden çıkarabilirsin; satıra gitme ve tüm blokları tek tıkla işleme dahil. Dosya arada değişirse işlem yapılmaz ve bloklar yenilenir. Yeni/silinen, ikili, UTF-8 dışı ve sonunda satır sonu olmayan dosyalarda blok modu kapalıdır, dosyanın tamamı yine sahnelenebilir.
+- [improve] **Commit kutusu:** Ctrl/⌘+Enter ile commit, ilk satır 72 karakteri aşınca uyarı ve yazılan mesaj taslağı depo başına bu cihazda saklanır (commit sonrası silinir).
 
 ### en
+- [feat] **Block-level staging:** From the "Change blocks" bar under a diff tab you can stage or unstage just the block you pick instead of the whole file, with go-to-line and a one-click all-blocks action. If the file changes in between, nothing is applied and the blocks refresh. Block mode is off for new/deleted, binary, non-UTF-8 files and files without a trailing newline; you can still stage the whole file.
+- [improve] **Commit box:** Commit with Ctrl/⌘+Enter, a warning when the first line exceeds 72 characters, and the message draft is kept per repository on this device (cleared after commit).
 
 ## 1.10.3 - 29.11.2026
 <!-- level: patch -->

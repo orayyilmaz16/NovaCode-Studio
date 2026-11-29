@@ -168,6 +168,21 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const fetchMs = Math.max(15, Number(useSettingValue('gitFetchInterval')) || 60) * 1000;
   const autoFetch = useSettingValue('gitAutoFetch') !== false;
   const [message, setMessage] = useState('');
+  // Commit taslağı depo başına yerelde saklanır (panel kapansa ya da uygulama yeniden açılsa kaybolmaz); commit sonrası silinir.
+  // Not: taslak yalnız bu cihazın localStorage'ındadır, hiçbir yere gönderilmez.
+  const draftKey = currentRepoPath ? `nova.git.draft:${currentRepoPath}` : '';
+  useEffect(() => {
+    if (!draftKey) return;
+    try { setMessage(localStorage.getItem(draftKey) || ''); } catch { /* depolama kapalı */ }
+  }, [draftKey]);
+  useEffect(() => {
+    if (!draftKey) return;
+    const id = setTimeout(() => {
+      try { if (message) localStorage.setItem(draftKey, message); else localStorage.removeItem(draftKey); } catch { /* depolama kapalı */ }
+    }, 400);
+    return () => clearTimeout(id);
+  }, [draftKey, message]);
+  const subjectLen = Array.from(message.split('\n')[0]).length;
   const [busy, setBusy] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [ask, setAsk] = useState<Ask>(null);
@@ -646,11 +661,21 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       <Section title={t('gitCommit')} count={staged.length} open={!!open.commit} onToggle={() => tog('commit')}>
       <form onSubmit={(e) => void doCommit(e)} className="p-1 pb-2 space-y-2">
         <div className="relative">
-          <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t('gitCommitPlaceholder')} className={`${field} resize-none h-20 font-sans pb-4`} />
-          <span className="pointer-events-none absolute end-2 bottom-1.5 font-mono text-[10px] tabular-nums text-zinc-500">{message.length}</span>
+          <textarea
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            onKeyDown={(e) => {
+              // Ctrl/⌘+Enter: commit (IME ile yazarken Enter'a basılırsa tetiklenmez)
+              if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.nativeEvent.isComposing) { e.preventDefault(); void doCommit(); }
+            }}
+            placeholder={t('gitCommitPlaceholder')}
+            className={`${field} resize-none h-20 font-sans pb-4`}
+          />
+          <span className={`pointer-events-none absolute end-2 bottom-1.5 font-mono text-[10px] tabular-nums ${subjectLen > 72 ? 'text-amber-300' : 'text-zinc-500'}`}>{message.length}</span>
         </div>
+        {subjectLen > 72 && <p role="status" className="text-[11px] text-amber-300 leading-relaxed">{t('scmSubjectLong').replace('{n}', String(subjectLen))}</p>}
         <div className="flex">
-          <button type="submit" disabled={!message.trim() || staged.length === 0 || isBusy} className={`${primaryBtn} rounded-e-none!`}>
+          <button type="submit" disabled={!message.trim() || staged.length === 0 || isBusy} title={`${t('gitCommit')} (Ctrl/⌘+Enter)`} className={`${primaryBtn} rounded-e-none!`}>
             {busy === 'commit' ? <Loader2 size={14} className="animate-spin" /> : <GitCommit size={14} />}
             <span>
               {t('gitCommit')} ({staged.length})

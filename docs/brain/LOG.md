@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 29.11.2026 17:36 · main
+<!-- sig:ZWxlY3Ryb24tZ2l0LmNqcyxlbGVjdHJvbi1wcmVs -->
+- Alan: [[git-github]], [[security-kvkk]], [[ui-design]], [[i18n]], [[testing]], [[source-control]]
+- Kod (9): `electron-git.cjs`, `electron-preload.cjs`, `src/components/EditorArea.tsx`, `src/components/GitPanel.tsx`, `src/i18n/uiTextScm.ts`, `src/types.ts`, `electron-git-hunks.cjs`, `scripts/tests/git-hunks.test.cjs`, `src/components/DiffHunks.tsx`
+- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/git-github.md`
+- Durum: ✓ belgelendi
+
 ## 29.11.2026 17:21 · main
 <!-- sig:fCxkb2NzL2JyYWluL0JBQ0tMT0cubWQsZG9jcy9i -->
 - Alan: —
@@ -273,12 +280,5 @@
 <!-- sig:c3JjL2NvbXBvbmVudHMvRWRpdG9yQXJlYS50c3gs -->
 - Alan: [[ui-design]], [[git-github]], [[motion]], [[source-control]]
 - Kod (4): `src/components/EditorArea.tsx`, `src/components/GitPanel.tsx`, `src/style.css`, `src/services/lineDiff.ts`
-- Belge (2): `CHANGELOG.md`, `docs/brain/actions/source-control.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 10:36 · auto/20261128-073309
-<!-- sig:c3JjL2NvbXBvbmVudHMvR2l0SGlzdG9yeS50c3gs -->
-- Alan: [[ui-design]]
-- Kod (2): `src/components/GitHistory.tsx`, `src/components/ResizableBody.tsx`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/source-control.md`
 - Durum: ✓ belgelendi
