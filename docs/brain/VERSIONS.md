@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.12.1 | 29.11.2026 | patch | 1 new: Smart main button | [v1.12.1](../../release-notes/v1.12.1.md) |
 | v1.12.0 | 29.11.2026 | minor | 2 new, 1 improved: Publish branch | [v1.12.0](../../release-notes/v1.12.0.md) |
 | v1.11.1 | 29.11.2026 | patch | 1 improved: AI button | [v1.11.1](../../release-notes/v1.11.1.md) |
 | v1.11.0 | 29.11.2026 | minor | 2 new, 1 improved: AI commit message | [v1.11.0](../../release-notes/v1.11.0.md) |
