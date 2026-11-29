@@ -96,6 +96,7 @@
   --dur-base: 180ms;   /* hover kalkış, ok kayması, menü öğesi */
   --dur-slow: 260ms;   /* panel, boyut, kaybolma */
   --dur-enter: 380ms;  /* sayfa/kart girişi */
+  --dur-loop: 1600ms;  /* sürekli dönen "çalışıyor" hareketi (yalnız yükleme/üretim göstergesi) */
   --stagger: 60ms;     /* kademeli girişte öğe başına gecikme */
   --hover-delay: 140ms; /* ipucu/ikincil bilgi hover sonrası gecikmesi */
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
@@ -890,3 +891,62 @@ button.status-item:hover {
   border-bottom: 0;
   border-inline-end: 0;
 }
+
+/* ---- Yapay zekâ commit düğmesi (AiCommitButton.tsx; durum kararı services/aiCommitButton.ts) ----
+   Yalnız transform/opacity ve hareket jetonları. "Azaltılmış hareket" ve "Animasyonlar kapalı" kuralları (yukarıda) bunları durdurur.
+   Anlam yalnız harekette taşınmaz: durum renk + ipucu + aria ile de bildirilir. */
+.ai-commit-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-md);
+  z-index: 1;
+}
+.ai-commit-btn:disabled { cursor: default; }
+/* Renkler: koyu temada açık indigo, açık temada koyu indigo (kontrast). Durum rengi tek başına anlam taşımaz: ipucu ve aria de var. */
+.ai-commit-btn { color: var(--color-zinc-600); }
+.ai-commit-btn[data-state="blocked"] { color: var(--color-zinc-500); }
+.ai-commit-btn[data-state="ready"], .ai-commit-btn[data-state="busy"] { color: var(--color-indigo-300); }
+.ai-commit-btn[data-state="ready"]:hover { color: var(--color-indigo-200); }
+.ai-commit-btn[data-state="done"] { color: var(--color-emerald-400); }
+:root[data-theme="light"] .ai-commit-btn { color: var(--color-zinc-400); }
+:root[data-theme="light"] .ai-commit-btn[data-state="ready"], :root[data-theme="light"] .ai-commit-btn[data-state="busy"] { color: var(--color-indigo-600); }
+:root[data-theme="light"] .ai-commit-btn[data-state="ready"]:hover { color: var(--color-indigo-700); }
+:root[data-theme="light"] .ai-commit-btn[data-state="done"] { color: var(--color-emerald-600); }
+.ai-commit-btn:not(:disabled):hover { background: var(--hover-overlay); }
+.ai-commit-btn .ai-icon {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  transition: opacity var(--dur-base) var(--ease-out-soft), transform var(--dur-base) var(--ease-out-soft);
+}
+.ai-commit-btn .ai-icon-stop,
+.ai-commit-btn .ai-icon-done { opacity: 0; transform: scale(0.6); }
+/* pasif: sönük */
+.ai-commit-btn[data-state="unavailable"] .ai-icon-spark,
+.ai-commit-btn[data-state="empty"] .ai-icon-spark,
+.ai-commit-btn[data-state="blocked"] .ai-icon-spark { opacity: 0.55; }
+/* aktif: değişiklik var. Pasiften aktife geçişte küçük yaylı giriş; üzerine gelince parıltı büyür ve hafif döner */
+.ai-commit-btn[data-state="ready"] { animation: aiReadyPop var(--dur-enter) var(--ease-spring) backwards; }
+.ai-commit-btn[data-state="ready"]:hover .ai-icon-spark,
+.ai-commit-btn[data-state="ready"]:focus-visible .ai-icon-spark { transform: scale(1.14) rotate(14deg); }
+/* üretiyor: parıltı atar; üzerine gelince/odaklanınca durdurma simgesi görünür (aynı düğme durdurur) */
+.ai-commit-btn[data-state="busy"] .ai-icon-spark { animation: aiThink var(--dur-loop) var(--ease-inout) infinite; }
+.ai-commit-btn[data-state="busy"]:hover .ai-icon-spark,
+.ai-commit-btn[data-state="busy"]:focus-visible .ai-icon-spark { animation: none; opacity: 0; transform: scale(0.6); }
+.ai-commit-btn[data-state="busy"]:hover .ai-icon-stop,
+.ai-commit-btn[data-state="busy"]:focus-visible .ai-icon-stop { opacity: 1; transform: scale(1); }
+/* bitti: kısa onay işareti */
+.ai-commit-btn[data-state="done"] .ai-icon-spark { opacity: 0; transform: scale(0.6); }
+.ai-commit-btn[data-state="done"] .ai-icon-done { opacity: 1; transform: scale(1); animation: aiDonePop var(--dur-enter) var(--ease-spring) both; }
+@keyframes aiReadyPop { from { opacity: 0.4; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+@keyframes aiThink {
+  0%, 100% { opacity: 0.7; transform: scale(0.9) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.18) rotate(90deg); }
+}
+@keyframes aiDonePop { from { opacity: 0; transform: scale(0.5); } 60% { opacity: 1; transform: scale(1.18); } to { opacity: 1; transform: scale(1); } }
+/* mesaj kutusu: yapay zekâ yazarken sönükleşir, yer tutucu nabız atar */
+.ai-field { transition: opacity var(--dur-base) var(--ease-out-soft); }
+.ai-field[data-writing="true"] { opacity: 0.6; }
+.ai-field[data-writing="true"]::placeholder { animation: aiPulse var(--dur-loop) var(--ease-inout) infinite; }
+@keyframes aiPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }

@@ -110,6 +110,9 @@ export const SCM_TEXT = {
   scmAiUsed: {
     tr: "Mesaj {m} ile yazıldı; göndermeden önce kontrol et", en: "Message written with {m}; review it before committing", de: "Nachricht mit {m} geschrieben; prüfe sie vor dem Commit", ru: "Сообщение написано моделью {m}; проверьте его перед коммитом", ar: "كُتبت الرسالة بواسطة {m}؛ راجعها قبل تنفيذ commit", es: "Mensaje escrito con {m}; revísalo antes de confirmar", fr: "Message rédigé avec {m} ; relisez-le avant de valider", az: "Mesaj {m} ilə yazıldı; commit etməzdən əvvəl yoxla",
   },
+  scmAiWriting: {
+    tr: "Mesaj yazılıyor…", en: "Writing the message…", de: "Nachricht wird geschrieben…", ru: "Сообщение пишется…", ar: "جارٍ كتابة الرسالة…", es: "Escribiendo el mensaje…", fr: "Rédaction du message…", az: "Mesaj yazılır…",
+  },
   scmAiUnavailable: {
     tr: "Yapay zekâ commit mesajı yalnız masaüstü uygulamasının güncel sürümünde çalışır (yerel Ollama gerekir)", en: "AI commit messages only work in the latest desktop app (local Ollama required)", de: "KI-Commit-Nachrichten funktionieren nur in der aktuellen Desktop-App (lokales Ollama erforderlich)", ru: "Сообщения коммитов с ИИ работают только в актуальном настольном приложении (нужен локальный Ollama)", ar: "رسائل الـ commit بالذكاء الاصطناعي تعمل فقط في أحدث تطبيق سطح مكتب (يتطلب Ollama محلياً)", es: "Los mensajes de commit con IA solo funcionan en la última app de escritorio (requiere Ollama local)", fr: "Les messages de commit par IA ne fonctionnent que dans la dernière application de bureau (Ollama local requis)", az: "Süni intellektlə commit mesajı yalnız masaüstü tətbiqinin son versiyasında işləyir (lokal Ollama lazımdır)",
   },

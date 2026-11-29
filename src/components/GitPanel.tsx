@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GitHistory } from './GitHistory';
+import { AiCommitButton } from './AiCommitButton';
+import { aiErrorKey } from '../services/aiCommitButton';
 import { ResizableBody } from './ResizableBody';
 import {
   GitBranch,
@@ -25,7 +27,6 @@ import {
   Tag,
   Archive,
   Check,
-  Sparkles,
   X
 } from 'lucide-react';
 import type { FileItem, GitCommitFile, GitCommitInfo, GitFile, GitResult, GitStash, GitStatus, GithubRepoInfo } from '../types';
@@ -170,6 +171,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const autoFetch = useSettingValue('gitAutoFetch') !== false;
   const [message, setMessage] = useState('');
   const [aiBusy, setAiBusy] = useState(false);
+  const [aiDone, setAiDone] = useState(0);
   const aiAvailable = typeof window !== 'undefined' && !!window.electronAPI?.ai?.commitMessage;
   const aiBusyRef = useRef(false);
   const repoNowRef = useRef<string | null>(currentRepoPath);
@@ -455,17 +457,12 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       if (forRepo !== repoNowRef.current) return; // arada başka depoya geçildi: sonucu yok say
       if (r.success && r.message) {
         setMessage(r.message);
+        setAiDone((n) => n + 1); // düğmede kısa onay işareti
         if (r.model) say('ok', t('scmAiUsed').replace('{m}', r.model));
         return;
       }
       if (r.error === 'aborted') return;
-      say('err',
-        r.error === 'no-changes' ? t('scmAiNoChanges')
-        : r.error === 'ollama-down' ? t('scmAiNoOllama')
-        : r.error === 'no-model' ? t('scmAiNoModel')
-        : r.error === 'timeout' ? t('scmAiTimeout')
-        : r.error === 'empty' ? t('scmAiEmpty')
-        : t('scmAiFail'));
+      say('err', t(aiErrorKey(r.error)));
     } catch {
       say('err', t('scmAiFail'));
     } finally {
@@ -733,22 +730,23 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
               // Ctrl/⌘+Enter: commit (IME ile yazarken Enter'a basılırsa tetiklenmez)
               if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.nativeEvent.isComposing) { e.preventDefault(); void doCommit(); }
             }}
-            placeholder={t('gitCommitPlaceholder')}
-            className={`${field} resize-none h-20 font-sans pb-4 pe-8`}
-          />
-          {/* Yapay zekâ ile mesaj yaz (yerel Ollama); üretirken aynı düğme durdurur. Her zaman görünür: arka uç yoksa
-              (web sürümü ya da eski masaüstü sürümü) pasif kalır ve nedenini söyler, sessizce kaybolmaz. */}
-          <button
-            type="button"
-            onClick={() => void doAiMessage()}
-            disabled={!aiAvailable || (!aiBusy && (isBusy || (staged.length === 0 && unstaged.length === 0)))}
-            title={!aiAvailable ? t('scmAiUnavailable') : aiBusy ? t('scmAiCancel') : staged.length === 0 && unstaged.length === 0 ? t('scmAiNoChanges') : t('scmAiCommit')}
-            aria-label={aiBusy ? t('scmAiCancel') : t('scmAiCommit')}
+            readOnly={aiBusy}
             aria-busy={aiBusy}
-            className="motion-press absolute end-1 top-1 p-1 rounded text-indigo-300 hover:text-indigo-200 hover:bg-zinc-700/70 disabled:text-zinc-600 disabled:hover:bg-transparent"
-          >
-            {aiBusy ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-          </button>
+            data-writing={aiBusy}
+            placeholder={aiBusy ? t('scmAiWriting') : t('gitCommitPlaceholder')}
+            className={`${field} ai-field resize-none h-20 font-sans pb-4 pe-8`}
+          />
+          {/* Yapay zekâ ile mesaj yaz (yerel Ollama). Her zaman görünür: arka uç yoksa (web ya da eski masaüstü sürümü) pasif kalır ve
+              nedenini söyler; değişiklik varken aktif olur, üretirken animasyonlu ve durdurulabilir, bitince onay gösterir. */}
+          <AiCommitButton
+            available={aiAvailable}
+            busy={aiBusy}
+            gitBusy={isBusy}
+            staged={staged.length}
+            unstaged={unstaged.length}
+            doneToken={aiDone}
+            onClick={() => void doAiMessage()}
+          />
           <span className={`pointer-events-none absolute end-2 bottom-1.5 font-mono text-[10px] tabular-nums ${subjectLen > 72 ? 'text-amber-300' : 'text-zinc-500'}`}>{message.length}</span>
         </div>
         {subjectLen > 72 && <p role="status" className="text-[11px] text-amber-300 leading-relaxed">{t('scmSubjectLong').replace('{n}', String(subjectLen))}</p>}
