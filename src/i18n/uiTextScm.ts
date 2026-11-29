@@ -116,6 +116,15 @@ export const SCM_TEXT = {
   scmPublishBranchTip: {
     tr: "Bu dal uzak depoda yok. Yayınla ve takip etmeye başla", en: "This branch is not on the remote yet. Publish it and start tracking it", de: "Dieser Branch ist noch nicht im Remote. Veröffentlichen und verfolgen", ru: "Этой ветки ещё нет на удалённом сервере. Опубликуйте её и начните отслеживание", ar: "هذا الفرع غير موجود في المستودع البعيد. انشره وابدأ بتتبعه", es: "Esta rama aún no está en el remoto. Publícala y empieza a seguirla", fr: "Cette branche n'est pas encore sur le dépôt distant. Publiez-la et suivez-la", az: "Bu budaq hələ uzaq depoda yoxdur. Dərc et və izləməyə başla",
   },
+  scmPrimaryPush: {
+    tr: "Gönder", en: "Push", de: "Pushen", ru: "Отправить", ar: "إرسال", es: "Enviar", fr: "Envoyer", az: "Göndər",
+  },
+  scmPrimaryPull: {
+    tr: "Çek", en: "Pull", de: "Pullen", ru: "Получить", ar: "سحب", es: "Traer", fr: "Récupérer", az: "Çək",
+  },
+  scmPrimarySync: {
+    tr: "Eşzamanla", en: "Sync", de: "Synchronisieren", ru: "Синхронизировать", ar: "مزامنة", es: "Sincronizar", fr: "Synchroniser", az: "Sinxronlaşdır",
+  },
   scmPublishDone: {
     tr: "Dal yayınlandı", en: "Branch published", de: "Branch veröffentlicht", ru: "Ветка опубликована", ar: "تم نشر الفرع", es: "Rama publicada", fr: "Branche publiée", az: "Budaq dərc edildi",
   },

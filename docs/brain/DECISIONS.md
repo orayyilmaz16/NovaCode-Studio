@@ -13,6 +13,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Ölçüm yöntemi:** üretim derlemesi (minify kapalı), Edge CDP, React DevTools kancası; `PerformedWork` bayrağına göre sayım. Bayrağı eski kalan fiber'ları bir önceki commit'e bakarak eleyen filtre Terminal'i yanlışlıkla 0 gösterdi; ham sayım esas alındı.
 - **Sonuç:** #169 açık kalır. Kabul kriteri (yalnız ilgili bileşen çizilir) modal ve tüketiciler tamamlanınca sağlanır.
 
+## 29.11.2026 (Akıllı ana düğme)
+- **Commit düğmesi, iş bitince sıradaki eyleme (Dalı yayınla / Gönder / Çek / Eşzamanla) dönüşür; bekleyen iş varken her zaman Commit kalır.** Neden: commit sonrası "şimdi ne yapmalıyım" sorusunu düğmenin kendisi yanıtlasın (VS Code alışkanlığı), dal yayınlanmamış olması görünmez kalmasın. Güvenlik: yalnız commit `submit` olur, diğerleri `type=button`; Ctrl/⌘+Enter ve form yalnız commit atar; karar saf işlev ve 2048 kombinasyonla test edilir. Bedel: aynı alanda içerik değişir (yumuşak geçişle, düğme yeri ve boyutu sabit). Geri dönüş: `GitPrimaryButton` eski sabit "Commit (N)" düğmesiyle değiştirilir.
+
 ## 29.11.2026 (Dalı yayınla, revert, cherry-pick)
 - **Revert ve cherry-pick yeni commit üretir; çakışmada ya da boş sonuçta otomatik iptal edilir, çözüm arayüzü yok. Rebase, reset --hard, force push ve uzak dal silme eklenmedi.** Neden: geçmişi yeniden yazan ya da uzaktaki veriyi geri alınamaz silen işlemler "yeniden yazma yok" ilkesine aykırı; çakışma çözme arayüzü (devam/iptal durumu) ayrı bir büyük iş ve yarım kalmış durum bırakmak riskli. Bedel: çakışan bir commit uygulanamaz, kullanıcı terminale yönlendirilir. "Dalı yayınla" yeni bir yetki vermez (push zaten yukarı akışı kuruyordu), yalnızca görünür kılar. Geri dönüş: üç kanal ve arayüzdeki düğmeler kaldırılır.
 

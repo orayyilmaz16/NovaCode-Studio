@@ -950,3 +950,9 @@ button.status-item:hover {
 .ai-field[data-writing="true"] { opacity: 0.6; }
 .ai-field[data-writing="true"]::placeholder { animation: aiPulse var(--dur-loop) var(--ease-inout) infinite; }
 @keyframes aiPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+/* ---- Git ana düğmesi (GitPrimaryButton.tsx; karar services/gitPrimaryAction.ts) ----
+   Eylem değişince (Commit → Dalı yayınla / Gönder / Çek / Eşzamanla) içerik yeniden bağlanır ve yumuşakça belirir. Yalnız opacity/transform,
+   hareket jetonları; azaltılmış hareket ve "Animasyonlar kapalı" kuralları (yukarıda) bunu da durdurur. */
+.git-primary-in { animation: gitPrimaryIn var(--dur-base) var(--ease-out-soft) backwards; }
+@keyframes gitPrimaryIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
