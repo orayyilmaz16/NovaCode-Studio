@@ -31,7 +31,7 @@ import type { FileItem, GitCommitFile, GitCommitInfo, GitFile, GitResult, GitSta
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 import { useGithubAuth } from '../services/useGithubAuth';
-import { useSettings } from '../services/SettingsContext';
+import { useSettingValue } from '../services/SettingsContext';
 import { explainGit, splitPath } from '../services/gitExplain';
 import { languageFromName } from '../services/lang';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -164,10 +164,9 @@ const Section: React.FC<{ id?: string; defaultHeight?: number; title: string; co
 
 export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onRefresh, onLog, onOpenDiff, onOpenFile, onPicker, notice }) => {
   const { auth } = useGithubAuth();
-  const { values } = useSettings();
-  const statusMs = Math.max(3, Number(values.gitStatusInterval) || 8) * 1000;
-  const fetchMs = Math.max(15, Number(values.gitFetchInterval) || 60) * 1000;
-  const autoFetch = values.gitAutoFetch !== false;
+  const statusMs = Math.max(3, Number(useSettingValue('gitStatusInterval')) || 8) * 1000;
+  const fetchMs = Math.max(15, Number(useSettingValue('gitFetchInterval')) || 60) * 1000;
+  const autoFetch = useSettingValue('gitAutoFetch') !== false;
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);

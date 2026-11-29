@@ -59,3 +59,5 @@ Commit satırı sabit 56 px (önceki 66): üst/alt dolgu 3 px, dal etiketi 16 px
 Commit açıldığında dosya satırları sadeleşti: ikon + ad (klasör yok, tam yol başlıkta) + `+N −M` + durum harfi, 22 px. Dal etiketi en fazla iki, uzak dal etiketinde yalnız dal adı (`origin/` kırpılır), tam ad başlıkta.
 
 Açık commit'in altındaki dal şeritleri artık SVG `line` yerine `div` (`absolute top-0 bottom-0 w-[2px]`) ile çizilir: yükseklik dosya listesine göre oluşur ve bir sonraki commit'in üst şeridine kesintisiz bağlanır. Eski SVG'de `y2=100%` yüksekliği bazı durumlarda oturmadığı için şerit kopuyordu.
+
+**Ayar çizimi (P-13, 29.11.2026):** bu bileşen `useSettings()` yerine `useSettingValue(id)` / `useSettingsActions()` kullanır; yalnız kendi ayarı değişince yeniden çizilir (kaydırıcı sürüklerken). Yeni ayar okuyan kod aynı yolu izler.

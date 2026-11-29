@@ -83,3 +83,5 @@ Uzak çalışma alanında (`cwd` `ssh://<ana>/…`) varsayılan kabuk `ssh:<ana>
 - Arayüz: `+` yanındaki ok listesi profilleri sıralar (açılırken `pty.profiles(true)` ile yeniden taranır); PowerShell/CMD dışındakiler yalnız PTY ile açılır. Klasik (boru) girişleri ayraçtan sonra "· klasik" ile kalır. `cdCommand` profile göre: PowerShell `Set-Location`, CMD `cd /d`, Git Bash/Cygwin/MSYS2 `cygpath -u`, WSL `wslpath -u`, Nushell `cd "…"`, `sh:` düz `cd`.
 - Ayarlar → Varsayılan kabuk yalnız PowerShell/CMD/Git Bash sunar; seçilen profil kurulu değilse PowerShell'e düşer.
 - KVKK: yerel tarama, veri dışarı gönderilmez.
+
+**Ayar çizimi (P-13, 29.11.2026):** bu bileşen `useSettings()` yerine `useSettingValue(id)` / `useSettingsActions()` kullanır; yalnız kendi ayarı değişince yeniden çizilir (kaydırıcı sürüklerken). Yeni ayar okuyan kod aynı yolu izler.
