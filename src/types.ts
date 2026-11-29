@@ -180,6 +180,9 @@ export interface GitResult {
   stdout?: string;
   stderr?: string;
   step?: string;
+  /** commitAll: sahnelenmeyen gizli dosyalar (ad) ve commit'e giren dosya sayısı. */
+  skipped?: string[];
+  committed?: number;
   pulled?: number;
   pushed?: number;
 }
@@ -395,6 +398,9 @@ export interface ElectronBridge {
     completeCancel: (id: string) => Promise<{ success: boolean }>;
     completeWarm?: (model?: string) => Promise<{ success: boolean; error?: string }>;
     ollamaModels: (baseUrl?: string) => Promise<{ running: boolean; models: string[] }>;
+    /** Sahnelenmiş değişikliklerden commit mesajı taslağı (yalnız yerel Ollama). Hatalar: nothing-staged, ollama-down, no-model, timeout, aborted, empty, github-required... */
+    commitMessage: (repoPath: string, opts?: { model?: string }) => Promise<{ success: boolean; message?: string; error?: string; model?: string; truncated?: boolean }>;
+    commitMessageCancel: () => Promise<{ success: boolean }>;
     onEvent: (callback: (ev: AiEvent) => void) => () => void;
   };
   lsp?: {
@@ -518,6 +524,8 @@ export interface ElectronBridge {
   gitLog: (repoPath: string, limit?: number, all?: boolean) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;
+  /** Sahne boşken tüm değişiklikleri (gizli dosyalar hariç) sahneleyip commit eder; hata olursa dizin geri alınır. */
+  gitCommitAll: (repoPath: string, message: string) => Promise<GitResult>;
   gitHunks: (repoPath: string, opts: GitHunksRequest) => Promise<GitHunksResult>;
   gitApplyHunks: (repoPath: string, opts: GitApplyHunksRequest) => Promise<GitResult>;
   gitCommitFiles: (repoPath: string, hash: string) => Promise<{ success: boolean; files: GitCommitFile[] }>;

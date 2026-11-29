@@ -5,6 +5,7 @@
 // - Yazma/komut araçları kullanıcı onayı ister (yazma için "otomatik onay" ayarı opsiyoneldir; komut her zaman sorar).
 // - Özel taban adres yalnız https:// veya yerel (localhost/127.0.0.1) http:// olabilir.
 const { ipcMain, app } = require('electron');
+const commitMsg = require('./electron-ai-commit.cjs');
 const crypto = require('crypto');
 const net = require('net');
 const path = require('path');
@@ -19,7 +20,7 @@ const MAX_STEPS = 20;
 const MAX_READ = 200 * 1024;
 const MAX_OUT = 20 * 1024;
 const MAX_AUDIO = 25 * 1024 * 1024;
-const SECRET_FILE = /(^|[\\/])(\.env(\..*)?|.*\.(pem|key|p12|pfx)|id_(rsa|ed25519|ecdsa)(\.pub)?|\.npmrc|\.netrc|\.pypirc|\.git-credentials|credentials(\.json)?|\.git[\\/]config|\.docker[\\/]config\.json|\.aws[\\/].*|\.ssh[\\/].*|\.kube[\\/]config)$/i;
+const { SECRET_FILE } = require('./electron-secret-files.cjs');
 
 // Tek sağlayıcı: yerel Ollama (anahtar yok). Yerleşik model, Anthropic ve OpenAI 18.11.2026'da kaldırıldı.
 const PROVIDERS = {
@@ -757,7 +758,7 @@ async function completeCode(req, signal) {
 }
 
 // ---------- IPC ----------
-function register({ getWindow, getRoot }) {
+function register({ getWindow, getRoot, runGit, github, isValidPath }) {
   const send = (channel, payload) => {
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send(channel, payload);
@@ -976,6 +977,34 @@ function register({ getWindow, getRoot }) {
     } catch {
       return { running: false, models: [] };
     }
+  });
+
+  // Commit mesajı taslağı (yerel Ollama): sahnelenmiş değişiklikler ana süreçte toplanır; gizli/kilit/ikili içerik gönderilmez,
+  // metin scrubSecrets'ten geçer. Veri yalnız loopback'e gider (adres sabit), saklanmaz. Git kilidi (GitHub bağlı) git:* ile aynıdır.
+  let commitAbort = null;
+  ipcMain.handle('ai:commitMessage', async (_e, repoPath, opts) => {
+    if (!runGit || !github || !github.isConnected()) return { success: false, error: 'github-required' };
+    if (!isValidPath(repoPath)) return { success: false, error: 'invalid-path' };
+    const base = safeBase('ollama').replace(/\/v1$/, '');
+    if (!isLoopback(base)) return { success: false, error: 'not-local' };
+    if (commitAbort) commitAbort.abort(); // yeni istek eskisini keser
+    const ac = new AbortController();
+    commitAbort = ac;
+    try {
+      const o = opts && typeof opts === 'object' ? opts : {};
+      return await commitMsg.generateCommitMessage({
+        runGit, repoPath, base, model: o.model, signal: ac.signal,
+        isSecret: (p) => SECRET_FILE.test(p), scrub: scrubSecrets
+      });
+    } catch {
+      return { success: false, error: 'failed' };
+    } finally {
+      if (commitAbort === ac) commitAbort = null;
+    }
+  });
+  ipcMain.handle('ai:commitMessageCancel', () => {
+    if (commitAbort) commitAbort.abort();
+    return { success: true };
   });
 
   // Özel eğik çizgi komutları: <kök>/.nova/commands/*.md (ad = dosya adı, gövde = istem şablonu; {{args}} yer tutucu)

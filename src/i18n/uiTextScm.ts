@@ -71,6 +71,54 @@ export const SCM_TEXT = {
   scmSubjectLong: {
     tr: "İlk satır {n} karakter; 72'yi aşmamalı", en: "Subject line is {n} characters; keep it under 72", de: "Betreffzeile hat {n} Zeichen; höchstens 72 empfohlen", ru: "Первая строка — {n} симв.; лучше не более 72", ar: "السطر الأول {n} حرفاً؛ يُفضَّل ألا يتجاوز 72", es: "La primera línea tiene {n} caracteres; mejor no más de 72", fr: "La première ligne fait {n} caractères ; évitez de dépasser 72", az: "İlk sətir {n} simvoldur; 72-dən çox olmasın",
   },
+  scmAiCommit: {
+    tr: "Yapay zekâ ile commit mesajı yaz (yerel, veri bu bilgisayardan çıkmaz)", en: "Write commit message with AI (local, data stays on this computer)", de: "Commit-Nachricht mit KI schreiben (lokal, Daten bleiben auf diesem Computer)", ru: "Написать сообщение коммита с помощью ИИ (локально, данные остаются на этом компьютере)", ar: "اكتب رسالة الـ commit بالذكاء الاصطناعي (محلياً، لا تغادر البيانات هذا الحاسوب)", es: "Escribir el mensaje de commit con IA (local, los datos no salen de este equipo)", fr: "Rédiger le message de commit avec l'IA (local, les données restent sur cet ordinateur)", az: "Commit mesajını süni intellektlə yaz (lokal, data bu kompüterdən çıxmır)",
+  },
+  scmAiCancel: {
+    tr: "Üretimi durdur", en: "Stop generating", de: "Erzeugung stoppen", ru: "Остановить генерацию", ar: "إيقاف التوليد", es: "Detener la generación", fr: "Arrêter la génération", az: "Yaratmanı dayandır",
+  },
+  scmAiNoChanges: {
+    tr: "Commit edilecek değişiklik yok", en: "There are no changes to commit", de: "Es gibt keine Änderungen zum Committen", ru: "Нет изменений для коммита", ar: "لا توجد تغييرات للـ commit", es: "No hay cambios para confirmar", fr: "Aucune modification à valider", az: "Commit ediləcək dəyişiklik yoxdur",
+  },
+  scmCommitAllConfirm: {
+    tr: "Sahnelenmiş değişiklik yok. {n} dosyadaki tüm değişiklikler (yeni dosyalar dahil, gizli dosyalar hariç) sahnelenip commit edilecek. Devam edilsin mi?", en: "Nothing is staged. All changes in {n} files (new files included, secret files excluded) will be staged and committed. Continue?", de: "Nichts ist gestaget. Alle Änderungen in {n} Dateien (neue Dateien eingeschlossen, geheime Dateien ausgenommen) werden gestaget und committet. Fortfahren?", ru: "Ничего не подготовлено. Все изменения в {n} файлах (включая новые, кроме секретных) будут подготовлены и закоммичены. Продолжить?", ar: "لا شيء مجهّز. ستُجهَّز كل التغييرات في {n} ملفاً (بما فيها الملفات الجديدة وباستثناء الملفات السرية) ويُنفَّذ لها commit. هل تتابع؟", es: "No hay nada preparado. Todos los cambios de {n} archivos (incluidos los nuevos, excluidos los secretos) se prepararán y confirmarán. ¿Continuar?", fr: "Rien n'est indexé. Toutes les modifications de {n} fichiers (nouveaux fichiers inclus, fichiers secrets exclus) seront indexées et validées. Continuer ?", az: "Heç nə hazırlanmayıb. {n} faylın bütün dəyişiklikləri (yeni fayllar daxil, gizli fayllar xaric) hazırlanıb commit ediləcək. Davam edilsin?",
+  },
+  scmCommitAllHint: {
+    tr: "Sahnelenmiş değişiklik yok: Commit, tüm değişiklikleri sahneleyip commit eder.", en: "Nothing is staged: Commit will stage all changes and commit them.", de: "Nichts ist gestaget: Commit staget alle Änderungen und committet sie.", ru: "Ничего не подготовлено: Коммит подготовит все изменения и закоммитит их.", ar: "لا شيء مجهّز: سيُجهّز Commit كل التغييرات وينفّذها.", es: "No hay nada preparado: Commit preparará todos los cambios y los confirmará.", fr: "Rien n'est indexé : Commit indexera toutes les modifications et les validera.", az: "Heç nə hazırlanmayıb: Commit bütün dəyişiklikləri hazırlayıb commit edəcək.",
+  },
+  scmCommitSkipped: {
+    tr: "{n} gizli dosya (.env, anahtar vb.) sahnelenmedi", en: "{n} secret files (.env, keys, etc.) were not staged", de: "{n} geheime Dateien (.env, Schlüssel usw.) wurden nicht gestaget", ru: "Секретные файлы ({n}: .env, ключи и т. д.) не были подготовлены", ar: "لم يُجهَّز {n} من الملفات السرية (.env والمفاتيح وغيرها)", es: "{n} archivos secretos (.env, claves, etc.) no se prepararon", fr: "{n} fichiers secrets (.env, clés, etc.) n'ont pas été indexés", az: "{n} gizli fayl (.env, açar və s.) hazırlanmadı",
+  },
+  scmCommitAllHasStaged: {
+    tr: "Sahnede dosyalar var; liste yenilendi, tekrar dene", en: "There are staged files; the list was refreshed, try again", de: "Es gibt gestagete Dateien; die Liste wurde aktualisiert, versuche es erneut", ru: "Есть подготовленные файлы; список обновлён, повторите", ar: "توجد ملفات مجهّزة؛ حُدّثت القائمة، حاول مرة أخرى", es: "Hay archivos preparados; la lista se actualizó, inténtalo de nuevo", fr: "Des fichiers sont indexés ; la liste a été actualisée, réessayez", az: "Hazırlanmış fayllar var; siyahı yeniləndi, yenidən cəhd et",
+  },
+  scmCommitAllConflicts: {
+    tr: "Çözülmemiş çakışmalar var; önce çakışmaları çöz", en: "There are unresolved conflicts; resolve them first", de: "Es gibt ungelöste Konflikte; löse sie zuerst", ru: "Есть неразрешённые конфликты; сначала разрешите их", ar: "توجد تعارضات غير محلولة؛ حلّها أولاً", es: "Hay conflictos sin resolver; resuélvelos primero", fr: "Des conflits ne sont pas résolus ; résolvez-les d'abord", az: "Həll olunmamış toqquşmalar var; əvvəlcə onları həll et",
+  },
+  scmCommitAllNothing: {
+    tr: "Commit edilecek değişiklik yok (gizli dosyalar sahnelenmez)", en: "There is nothing to commit (secret files are never staged)", de: "Es gibt nichts zu committen (geheime Dateien werden nie gestaget)", ru: "Нечего коммитить (секретные файлы никогда не подготавливаются)", ar: "لا يوجد ما يمكن تنفيذ commit له (الملفات السرية لا تُجهَّز أبداً)", es: "No hay nada que confirmar (los archivos secretos nunca se preparan)", fr: "Rien à valider (les fichiers secrets ne sont jamais indexés)", az: "Commit ediləcək heç nə yoxdur (gizli fayllar heç vaxt hazırlanmır)",
+  },
+  scmAiOverwrite: {
+    tr: "Yazdığın mesajın yerine yapay zekâ önerisi gelecek. Devam edilsin mi?", en: "The AI suggestion will replace the message you typed. Continue?", de: "Der KI-Vorschlag ersetzt deine Nachricht. Fortfahren?", ru: "Предложение ИИ заменит введённое сообщение. Продолжить?", ar: "سيحل اقتراح الذكاء الاصطناعي محل الرسالة التي كتبتها. هل تتابع؟", es: "La sugerencia de la IA reemplazará el mensaje que escribiste. ¿Continuar?", fr: "La suggestion de l'IA remplacera le message saisi. Continuer ?", az: "Süni intellekt təklifi yazdığın mesajı əvəz edəcək. Davam edilsin?",
+  },
+  scmAiNoOllama: {
+    tr: "Yerel yapay zekâ (Ollama) çalışmıyor. Ollama'yı başlatıp tekrar dene.", en: "Local AI (Ollama) is not running. Start Ollama and try again.", de: "Die lokale KI (Ollama) läuft nicht. Starte Ollama und versuche es erneut.", ru: "Локальный ИИ (Ollama) не запущен. Запустите Ollama и повторите.", ar: "الذكاء الاصطناعي المحلي (Ollama) لا يعمل. شغّل Ollama وحاول مرة أخرى.", es: "La IA local (Ollama) no está en ejecución. Inicia Ollama e inténtalo de nuevo.", fr: "L'IA locale (Ollama) n'est pas lancée. Démarrez Ollama et réessayez.", az: "Lokal süni intellekt (Ollama) işləmir. Ollama-nı işə salıb yenidən cəhd et.",
+  },
+  scmAiNoModel: {
+    tr: "Model bulunamadı: {m}. Ayarlardan sohbet modelini seç ya da Ollama ile indir.", en: "Model not found: {m}. Pick a chat model in settings or pull it with Ollama.", de: "Modell nicht gefunden: {m}. Wähle in den Einstellungen ein Chat-Modell oder lade es mit Ollama.", ru: "Модель не найдена: {m}. Выберите модель чата в настройках или загрузите её через Ollama.", ar: "النموذج غير موجود: {m}. اختر نموذج المحادثة من الإعدادات أو نزّله عبر Ollama.", es: "Modelo no encontrado: {m}. Elige un modelo de chat en ajustes o descárgalo con Ollama.", fr: "Modèle introuvable : {m}. Choisissez un modèle de chat dans les réglages ou téléchargez-le avec Ollama.", az: "Model tapılmadı: {m}. Ayarlardan söhbət modelini seç və ya Ollama ilə yüklə.",
+  },
+  scmAiTimeout: {
+    tr: "Yapay zekâ zaman aşımına uğradı; daha küçük bir model dene ya da daha az dosya sahnele", en: "The AI timed out; try a smaller model or stage fewer files", de: "Zeitüberschreitung der KI; versuche ein kleineres Modell oder stage weniger Dateien", ru: "ИИ не ответил вовремя; попробуйте модель поменьше или подготовьте меньше файлов", ar: "انتهت مهلة الذكاء الاصطناعي؛ جرّب نموذجاً أصغر أو جهّز ملفات أقل", es: "La IA agotó el tiempo; prueba un modelo más pequeño o prepara menos archivos", fr: "L'IA a dépassé le délai ; essayez un modèle plus petit ou indexez moins de fichiers", az: "Süni intellektin vaxtı bitdi; daha kiçik model sına və ya daha az fayl hazırla",
+  },
+  scmAiEmpty: {
+    tr: "Yapay zekâ kullanılabilir bir mesaj üretemedi; tekrar dene ya da ayarlardan daha büyük bir sohbet modeli seç", en: "The AI could not produce a usable message; try again or pick a larger chat model in settings", de: "Die KI konnte keine brauchbare Nachricht erzeugen; versuche es erneut oder wähle in den Einstellungen ein größeres Chat-Modell", ru: "ИИ не смог создать пригодное сообщение; повторите или выберите в настройках модель чата побольше", ar: "تعذّر على الذكاء الاصطناعي إنتاج رسالة صالحة؛ حاول مرة أخرى أو اختر نموذج محادثة أكبر من الإعدادات", es: "La IA no pudo generar un mensaje utilizable; inténtalo de nuevo o elige un modelo de chat más grande en ajustes", fr: "L'IA n'a pas pu produire de message exploitable ; réessayez ou choisissez un modèle de chat plus grand dans les réglages", az: "Süni intellekt yararlı mesaj yarada bilmədi; yenidən cəhd et və ya ayarlardan daha böyük söhbət modeli seç",
+  },
+  scmAiFail: {
+    tr: "Mesaj üretilemedi", en: "Could not generate a message", de: "Nachricht konnte nicht erzeugt werden", ru: "Не удалось создать сообщение", ar: "تعذّر إنشاء الرسالة", es: "No se pudo generar un mensaje", fr: "Impossible de générer un message", az: "Mesaj yaradıla bilmədi",
+  },
+  scmCommitSync: {
+    tr: "Commit ve eşzamanla", en: "Commit & Sync", de: "Commit & Synchronisieren", ru: "Коммит и синхронизация", ar: "Commit ومزامنة", es: "Commit y sincronizar", fr: "Commit et synchroniser", az: "Commit et və sinxronlaşdır",
+  },
   prbTab: {
     tr: "Sorunlar", en: "Problems", de: "Probleme", ru: "Проблемы", ar: "المشاكل", es: "Problemas", fr: "Problèmes", az: "Problemlər",
   },

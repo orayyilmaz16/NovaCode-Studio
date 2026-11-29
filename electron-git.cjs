@@ -6,6 +6,7 @@ const fs = require('fs');
 const os = require('os');
 const crypto = require('crypto');
 const hunks = require('./electron-git-hunks.cjs');
+const { SECRET_FILE } = require('./electron-secret-files.cjs');
 
 const BRANCH_RE = /^(?!-)(?!.*\.\.)(?!.*\/\/)(?!.*\.lock(\/|$))[A-Za-z0-9._\/-]{1,100}(?<![\/.])$/;
 const MAX_PATHS = 500;
@@ -149,6 +150,48 @@ function register({ runGit, github, isValidPath }) {
       return { success: false, stdout: '', stderr: 'invalid-message' };
     }
     return runGit(['commit', '-m', message.trim()], repoPath);
+  }));
+
+  // ---- Sahnelemeden commit ("akıllı commit"): sahne boşken tüm değişiklikleri sahneler ve commit eder ----
+  // Güvenlik: yalnız sahne BOŞKEN (karışık commit olmasın) ve çakışma yokken çalışır; gizli dosyalar (SECRET_FILE) sahnelenmez
+  // ve atlananlar bildirilir; commit başarısız olursa (hook, kimlik vb.) dizin sahnelemeden önceki haline (boş) geri alınır.
+  const stagedNames = async (repoPath) => {
+    const r = await runGit(['diff', '--cached', '--name-only', '-z'], repoPath, { raw: true });
+    return r.success ? r.stdout.split('\0').filter(Boolean) : null;
+  };
+  const resetIndex = async (repoPath) => {
+    const hasHead = (await runGit(['rev-parse', '--verify', 'HEAD'], repoPath)).success;
+    return hasHead ? runGit(['reset', '-q'], repoPath) : runGit(['rm', '--cached', '-r', '-q', '--ignore-unmatch', '.'], repoPath);
+  };
+  ipcMain.handle('git:commitAll', guard(async (repoPath, message) => {
+    if (typeof message !== 'string' || !message.trim() || message.length > 2000) return bad('invalid-message');
+    // Çakışma önce bakılır: `diff --cached` çözülmemiş dosyaları da listeler, yanlış nedenle "has-staged" dönerdi
+    const unmerged = await runGit(['ls-files', '-u', '-z'], repoPath, { raw: true });
+    if (!unmerged.success) return bad('git');
+    if (unmerged.stdout.length > 0) return bad('conflicts'); // çözülmemiş çakışmayı "çözüldü" diye sahneleme
+    const already = await stagedNames(repoPath);
+    if (already === null) return bad('git');
+    if (already.length > 0) return bad('has-staged'); // arayüz yalnız sahne boşken çağırır; karışık commit yapma
+
+    // Takip edilenler (değişiklik + silme) → add -u; izlenmeyenler → gizli olmayanlar parça parça
+    let r = await runGit(['add', '-u'], repoPath);
+    if (!r.success) { await resetIndex(repoPath); return r; }
+    const others = await runGit(['ls-files', '--others', '--exclude-standard', '-z'], repoPath, { raw: true });
+    if (!others.success) { await resetIndex(repoPath); return bad('git'); }
+    const all = others.stdout.split('\0').filter(Boolean);
+    const skipped = all.filter((p) => SECRET_FILE.test(p));
+    const add = all.filter((p) => !SECRET_FILE.test(p));
+    for (let i = 0; i < add.length; i += 200) {
+      const chunk = safeRelPaths(repoPath, add.slice(i, i + 200));
+      if (!chunk) { await resetIndex(repoPath); return bad('invalid-paths'); }
+      r = await runGit(['add', '--', ...chunk], repoPath);
+      if (!r.success) { await resetIndex(repoPath); return r; }
+    }
+    const now = await stagedNames(repoPath);
+    if (!now || now.length === 0) { await resetIndex(repoPath); return { ...bad('nothing-to-commit'), skipped: skipped.slice(0, 50) }; }
+    const c = await runGit(['commit', '-m', message.trim()], repoPath);
+    if (!c.success) { await resetIndex(repoPath); return c; }
+    return { ...c, skipped: skipped.slice(0, 50), committed: now.length };
   }));
 
   // ---- Uzak depo: push / pull / fetch / sync ----

@@ -8,6 +8,10 @@ export function explainGit(res: Pick<GitResult, 'stderr'>): string {
   if (e === 'diverged') return t('gitDiverged');
   if (e === 'github-required') return t('gitLocked');
   if (e === 'merge-conflict') return t('scmMergeConflictMsg');
+  if (e === 'has-staged') return t('scmCommitAllHasStaged');
+  if (e === 'conflicts') return t('scmCommitAllConflicts');
+  if (e === 'nothing-to-commit') return t('scmCommitAllNothing');
+  if (e === 'trust-required') return t('scmHunkTrust');
   return e && e.length < 400 ? e : t('gitFailed');
 }
 

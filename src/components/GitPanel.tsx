@@ -25,6 +25,7 @@ import {
   Tag,
   Archive,
   Check,
+  Sparkles,
   X
 } from 'lucide-react';
 import type { FileItem, GitCommitFile, GitCommitInfo, GitFile, GitResult, GitStash, GitStatus, GithubRepoInfo } from '../types';
@@ -168,6 +169,15 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const fetchMs = Math.max(15, Number(useSettingValue('gitFetchInterval')) || 60) * 1000;
   const autoFetch = useSettingValue('gitAutoFetch') !== false;
   const [message, setMessage] = useState('');
+  const [aiBusy, setAiBusy] = useState(false);
+  const aiBusyRef = useRef(false);
+  const repoNowRef = useRef<string | null>(currentRepoPath);
+  repoNowRef.current = currentRepoPath;
+  const aiModel = String(useSettingValue('aiAskModel') || '');
+  // Panel kapanırsa süren üretim iptal edilir (Ollama boşuna çalışmasın)
+  useEffect(() => () => {
+    if (aiBusyRef.current) void window.electronAPI?.ai?.commitMessageCancel?.();
+  }, []);
   // Commit taslağı depo başına yerelde saklanır (panel kapansa ya da uygulama yeniden açılsa kaybolmaz); commit sonrası silinir.
   // Not: taslak yalnız bu cihazın localStorage'ındadır, hiçbir yere gönderilmez.
   const draftKey = currentRepoPath ? `nova.git.draft:${currentRepoPath}` : '';
@@ -225,6 +235,9 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const conflicts = files.filter((f) => f.conflict);
   const staged = files.filter((f) => !f.conflict && f.index);
   const unstaged = files.filter((f) => !f.conflict && (f.worktree || f.untracked));
+  // Sahnelemeden commit: sahne boşken tüm değişiklikler sahnelenip commit edilir (çakışma varsa kapalı)
+  const canSmart = staged.length === 0 && unstaged.length > 0 && conflicts.length === 0;
+  const canCommit = !!message.trim() && (staged.length > 0 || canSmart);
   const api = typeof window !== 'undefined' ? window.electronAPI : undefined;
 
   const say = useCallback(
@@ -404,13 +417,57 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   };
 
   // ---- Eylemler ----
-  const doCommit = async (e?: React.FormEvent, thenPush = false) => {
+  const doCommit = async (e?: React.FormEvent, after: 'none' | 'push' | 'sync' = 'none') => {
     e?.preventDefault();
-    if (!message.trim() || staged.length === 0) return;
-    const ok = await run('commit', () => api.gitCommit(repo, message), t('gitCommitDone'));
+    if (!canCommit) return;
+    let ok = false;
+    if (staged.length > 0) {
+      ok = await run('commit', () => api.gitCommit(repo, message), t('gitCommitDone'));
+    } else {
+      // Sahne boş: tüm değişiklikler sahnelenip commit edilir (onaylı; gizli dosyalar ana süreçte hariç tutulur)
+      if (!window.confirm(t('scmCommitAllConfirm').replace('{n}', String(unstaged.length)))) return;
+      let skipped = 0;
+      ok = await run('commit', async () => {
+        const r = await api.gitCommitAll(repo, message);
+        skipped = r.skipped?.length ?? 0;
+        return r;
+      }, t('gitCommitDone'));
+      if (ok && skipped > 0) say('ok', `${t('gitCommitDone')} · ${t('scmCommitSkipped').replace('{n}', String(skipped))}`);
+    }
     if (!ok) return;
     setMessage('');
-    if (thenPush) await run('push', () => api.gitPush(repo), t('gitDone'));
+    if (after === 'push') await run('push', () => api.gitPush(repo), t('gitDone'));
+    else if (after === 'sync') await run('sync', () => api.gitSync(repo), t('gitSyncDone'));
+  };
+
+  // Yapay zekâ ile commit mesajı: sahnelenen değişikliklerden, yalnız yerel Ollama ile. Çalışırken aynı düğme durdurur.
+  const doAiMessage = async () => {
+    const ai = window.electronAPI?.ai;
+    if (!ai?.commitMessage) return;
+    if (aiBusyRef.current) { void ai.commitMessageCancel?.(); return; }
+    if (staged.length === 0 && unstaged.length === 0) { say('err', t('scmAiNoChanges')); return; }
+    if (message.trim() && !window.confirm(t('scmAiOverwrite'))) return;
+    const forRepo = repo;
+    aiBusyRef.current = true;
+    setAiBusy(true);
+    try {
+      const r = await ai.commitMessage(forRepo, { model: aiModel || undefined });
+      if (forRepo !== repoNowRef.current) return; // arada başka depoya geçildi: sonucu yok say
+      if (r.success && r.message) { setMessage(r.message); return; }
+      if (r.error === 'aborted') return;
+      say('err',
+        r.error === 'no-changes' ? t('scmAiNoChanges')
+        : r.error === 'ollama-down' ? t('scmAiNoOllama')
+        : r.error === 'no-model' ? t('scmAiNoModel').replace(/\{m\}/g, r.model || aiModel || '')
+        : r.error === 'timeout' ? t('scmAiTimeout')
+        : r.error === 'empty' ? t('scmAiEmpty')
+        : t('scmAiFail'));
+    } catch {
+      say('err', t('scmAiFail'));
+    } finally {
+      aiBusyRef.current = false;
+      setAiBusy(false);
+    }
   };
 
   const doAmend = async () => {
@@ -522,7 +579,11 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     { label: t('scmDiscardAll'), icon: <Undo2 size={14} />, danger: true, disabled: files.length === 0, onClick: () => void doDiscard(files, true) }
   ];
   const commitItems: MenuItem[] = [
-    { label: t('scmCommitPush'), icon: <UploadCloud size={14} />, disabled: !message.trim() || staged.length === 0 || !hasRemote, onClick: () => void doCommit(undefined, true) },
+    { label: t('scmCommitPush'), icon: <UploadCloud size={14} />, disabled: !canCommit || !hasRemote, onClick: () => void doCommit(undefined, 'push') },
+    { label: t('scmCommitSync'), icon: <RefreshCcw size={14} />, disabled: !canCommit || !hasRemote, onClick: () => void doCommit(undefined, 'sync') },
+    { separator: true },
+    { label: t('gitSync'), icon: <RefreshCcw size={14} />, disabled: !hasRemote, onClick: () => void run('sync', () => api.gitSync(repo), t('gitSyncDone')) },
+    { separator: true },
     { label: t('scmAmend'), icon: <GitCommit size={14} />, disabled: commits.length === 0, onClick: () => void doAmend() },
     { label: t('scmUndoCommit'), icon: <Undo2 size={14} />, disabled: commits.length === 0, onClick: () => void doUndoCommit() }
   ];
@@ -669,16 +730,30 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
               if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.nativeEvent.isComposing) { e.preventDefault(); void doCommit(); }
             }}
             placeholder={t('gitCommitPlaceholder')}
-            className={`${field} resize-none h-20 font-sans pb-4`}
+            className={`${field} resize-none h-20 font-sans pb-4 pe-8`}
           />
+          {/* Yapay zekâ ile mesaj yaz (yerel Ollama); üretirken aynı düğme durdurur */}
+          {typeof window !== 'undefined' && window.electronAPI?.ai?.commitMessage && (
+            <button
+              type="button"
+              onClick={() => void doAiMessage()}
+              disabled={!aiBusy && (isBusy || (staged.length === 0 && unstaged.length === 0))}
+              title={aiBusy ? t('scmAiCancel') : staged.length === 0 && unstaged.length === 0 ? t('scmAiNoChanges') : t('scmAiCommit')}
+              aria-label={aiBusy ? t('scmAiCancel') : t('scmAiCommit')}
+              aria-busy={aiBusy}
+              className="motion-press absolute end-1 top-1 p-1 rounded text-indigo-300 hover:text-indigo-200 hover:bg-zinc-700/70 disabled:text-zinc-600 disabled:hover:bg-transparent"
+            >
+              {aiBusy ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
+            </button>
+          )}
           <span className={`pointer-events-none absolute end-2 bottom-1.5 font-mono text-[10px] tabular-nums ${subjectLen > 72 ? 'text-amber-300' : 'text-zinc-500'}`}>{message.length}</span>
         </div>
         {subjectLen > 72 && <p role="status" className="text-[11px] text-amber-300 leading-relaxed">{t('scmSubjectLong').replace('{n}', String(subjectLen))}</p>}
         <div className="flex">
-          <button type="submit" disabled={!message.trim() || staged.length === 0 || isBusy} title={`${t('gitCommit')} (Ctrl/⌘+Enter)`} className={`${primaryBtn} rounded-e-none!`}>
+          <button type="submit" disabled={!canCommit || isBusy} title={`${canSmart ? t('scmCommitAllHint') : t('gitCommit')} (Ctrl/⌘+Enter)`} className={`${primaryBtn} rounded-e-none!`}>
             {busy === 'commit' ? <Loader2 size={14} className="animate-spin" /> : <GitCommit size={14} />}
             <span>
-              {t('gitCommit')} ({staged.length})
+              {t('gitCommit')} ({staged.length > 0 ? staged.length : unstaged.length})
             </span>
           </button>
           <button
@@ -695,7 +770,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             <ChevronDown size={14} />
           </button>
         </div>
-        {staged.length === 0 && unstaged.length > 0 && <p className="text-[11px] text-zinc-500">{t('gitNothingStaged')}</p>}
+        {canSmart && <p className="text-[11px] text-zinc-500 leading-relaxed">{t('scmCommitAllHint')}</p>}
         {feedback && (
           <div
             role="status"

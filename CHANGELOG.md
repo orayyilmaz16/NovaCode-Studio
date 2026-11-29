@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### tr
+<<<<<<< Updated upstream
 
 ### en
 
@@ -21,6 +22,20 @@
 
 #### Improvements
 - **Commit box:** Commit with Ctrl/⌘+Enter, a warning when the first line exceeds 72 characters, and the message draft is kept per repository on this device (cleared after commit).
+=======
+- [feat] **Blok bazlı sahneleme:** Fark sekmesinin altındaki "Değişiklik blokları" çubuğundan dosyanın tamamını değil yalnız seçtiğin bloğu sahneleyebilir ya da sahneden çıkarabilirsin; satıra gitme ve tüm blokları tek tıkla işleme dahil. Dosya arada değişirse işlem yapılmaz ve bloklar yenilenir. Yeni/silinen, ikili, UTF-8 dışı ve sonunda satır sonu olmayan dosyalarda blok modu kapalıdır, dosyanın tamamı yine sahnelenebilir.
+- [improve] **Commit kutusu:** Ctrl/⌘+Enter ile commit, ilk satır 72 karakteri aşınca uyarı ve yazılan mesaj taslağı depo başına bu cihazda saklanır (commit sonrası silinir).
+- [feat] **Yapay zekâ ile commit mesajı:** Commit kutusundaki ✦ simgesi sahnelenen değişiklikleri algılayıp Conventional Commits biçiminde mesaj yazar. Yalnız bu bilgisayardaki Ollama kullanılır, veri dışarı çıkmaz; gizli dosyalar, kilit dosyaları ve ikili içerik hiç gönderilmez. Üretirken aynı simge durdurur; yazdığın mesajın üzerine yazmadan önce sorar.
+- [improve] **Commit menüsü:** Açılır listeye "Commit ve eşzamanla" ve "Eşzamanla" eklendi.
+- [feat] **Sahnelemeden commit:** Sahnelenmiş değişiklik yokken Commit düğmesi (ve Ctrl/⌘+Enter) tüm değişiklikleri, yeni dosyalar dahil, onayınla sahneleyip commit eder. Gizli dosyalar (.env, anahtarlar) hiç sahnelenmez ve atlananlar bildirilir; çözülmemiş çakışma varsa kapalıdır; commit başarısız olursa sahneleme geri alınır. Yapay zekâ mesaj düğmesi de sahne boşken tüm değişikliklerden mesaj yazar.
+
+### en
+- [feat] **Block-level staging:** From the "Change blocks" bar under a diff tab you can stage or unstage just the block you pick instead of the whole file, with go-to-line and a one-click all-blocks action. If the file changes in between, nothing is applied and the blocks refresh. Block mode is off for new/deleted, binary, non-UTF-8 files and files without a trailing newline; you can still stage the whole file.
+- [improve] **Commit box:** Commit with Ctrl/⌘+Enter, a warning when the first line exceeds 72 characters, and the message draft is kept per repository on this device (cleared after commit).
+- [feat] **AI commit message:** The ✦ icon in the commit box detects the staged changes and writes a Conventional Commits message. It only uses Ollama on this computer, so data never leaves it; secret files, lock files and binary content are never sent. The same icon stops generation, and it asks before overwriting a message you typed.
+- [improve] **Commit menu:** "Commit & Sync" and "Sync" were added to the dropdown.
+- [feat] **Commit without staging:** When nothing is staged, the Commit button (and Ctrl/⌘+Enter) stages all changes, new files included, and commits them after your confirmation. Secret files (.env, keys) are never staged and skipped ones are reported; it is disabled while conflicts are unresolved; if the commit fails the staging is rolled back. The AI message button also writes a message from all changes when nothing is staged.
+>>>>>>> Stashed changes
 
 ## 1.10.3 - 29.11.2026
 <!-- level: patch -->
