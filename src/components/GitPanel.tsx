@@ -27,6 +27,7 @@ import {
   Tag,
   Archive,
   Check,
+  CopyPlus,
   X
 } from 'lucide-react';
 import type { FileItem, GitCommitFile, GitCommitInfo, GitFile, GitResult, GitStash, GitStatus, GithubRepoInfo } from '../types';
@@ -547,6 +548,41 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const defaultBranch = repoInfo?.defaultBranch;
   const canPr = !!hasRemote && !!status.branch && !status.detached && (!defaultBranch || defaultBranch !== status.branch);
   const canPublish = hasRemote === false;
+  // Dal yayınlanmamış: uzak depo var, bu dalın yukarı akışı yok, ayrık HEAD değil
+  const canPublishBranch = hasRemote === true && !status.hasUpstream && !status.detached && !!status.branch;
+  // Revert/cherry-pick takip edilen dosyalarda değişiklik varken çalışmaz (ana süreç de reddeder); düğmeler baştan pasif olsun
+  const trackedDirty = files.some((f) => !f.untracked);
+  const doPublishBranch = async () => {
+    await run('publish-branch', () => api.gitPublishBranch(repo), t('scmPublishDone'));
+  };
+  // Açılan commit'in dosya satırları (tıklayınca o commit'teki farkı açar)
+  const commitFileRows = (h: string) =>
+    (commitFiles[h] ?? []).map((cf) => (
+      <div
+        key={`${h}-${cf.path}`}
+        onClick={() => void showCommitDiff(h, cf)}
+        title={cf.orig ? `${cf.orig} → ${cf.path}` : cf.path}
+        className="group/cf flex items-center gap-1.5 ps-1 pe-1 h-[22px] rounded hover:bg-white/[0.06] cursor-pointer min-w-0 transition-colors duration-(--dur-fast)"
+      >
+        <FileTypeIcon name={splitPath(cf.path).name} size={13} />
+        <span className={`truncate flex-1 min-w-0 text-[11.5px] ${NAME_COLOR[cf.status] ?? 'text-zinc-200'}`}>{splitPath(cf.path).name}</span>
+        {!cf.binary && (cf.added || cf.deleted) ? (
+          <span className="shrink-0 font-mono text-[10px] tabular-nums flex gap-1">
+            {cf.added ? <span className="text-emerald-400">+{cf.added}</span> : null}
+            {cf.deleted ? <span className="text-rose-400">−{cf.deleted}</span> : null}
+          </span>
+        ) : null}
+        <span className={`shrink-0 w-4 text-center font-mono text-[10px] font-semibold ${STATUS_COLOR[cf.status] ?? 'text-zinc-400'}`}>{cf.status}</span>
+      </div>
+    ));
+  // Geçmişteki bir commit'i geri al (yeni Revert commit'i) ya da geçerli dala uygula (cherry-pick); ikisi de geçmişi yeniden yazmaz
+  const doCommitOp = async (kind: 'revert' | 'cherry', c: GitCommitInfo) => {
+    const confirmText = kind === 'revert'
+      ? t('scmRevertConfirm').replace('{s}', c.subject)
+      : t('scmCherryConfirm').replace('{s}', c.subject).replace('{b}', status.branch || '');
+    if (!window.confirm(confirmText)) return;
+    await run(kind === 'revert' ? 'revert' : 'cherry', () => (kind === 'revert' ? api.gitRevert(repo, c.hash) : api.gitCherryPick(repo, c.hash)), t(kind === 'revert' ? 'scmRevertDone' : 'scmCherryDone'));
+  };
   const isBusy = !!busy;
   const tog = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }));
   const rowProps = {
@@ -563,6 +599,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const moreItems: MenuItem[] = [
     { label: t('gitPull'), icon: <DownloadCloud size={14} />, disabled: !hasRemote, onClick: () => void run('pull', () => api.gitPull(repo), t('gitDone')) },
     { label: t('gitPush'), icon: <UploadCloud size={14} />, disabled: !hasRemote, onClick: () => void run('push', () => api.gitPush(repo), t('gitDone')) },
+    { label: t('scmPublishBranch'), icon: <CloudUpload size={14} />, disabled: !canPublishBranch, onClick: () => void doPublishBranch() },
     { label: t('scmFetch'), icon: <RefreshCw size={14} />, disabled: !hasRemote, onClick: () => void run('fetch', () => api.gitFetch(repo), t('gitDone')) },
     { label: t('gitSync'), icon: <RefreshCcw size={14} />, disabled: !hasRemote, onClick: () => void run('sync', () => api.gitSync(repo), t('gitSyncDone')) },
     { separator: true },
@@ -609,6 +646,20 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
           <span title={t('gitLive')} className="size-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
         </div>
 
+        {/* Dalı yayınla: dal uzak depoda yoksa görünür (uzak var, yukarı akış yok, ayrık HEAD değil) */}
+        {canPublishBranch && (
+          <button
+            type="button"
+            onClick={() => void doPublishBranch()}
+            disabled={isBusy}
+            title={t('scmPublishBranchTip')}
+            className="motion-press w-full flex items-center justify-center gap-1.5 py-1 rounded border border-indigo-500/60 text-indigo-300 hover:bg-indigo-500/10 disabled:opacity-50 disabled:hover:bg-transparent"
+          >
+            {busy === 'publish-branch' ? <Loader2 size={13} className="animate-spin" /> : <CloudUpload size={13} />}
+            <span>{t('scmPublishBranch')}</span>
+          </button>
+        )}
+
         <div className="flex items-center justify-between">
           <span title={t('gitAheadBehind')} className="font-mono text-[10px] text-zinc-400">
             {status.hasUpstream ? (
@@ -627,6 +678,9 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             </button>
             <button className={iconBtn} title={t('gitPush')} aria-label={t('gitPush')} disabled={isBusy || !hasRemote} onClick={() => run('push', () => api.gitPush(repo), t('gitDone'))}>
               <UploadCloud size={14} />
+            </button>
+            <button className={iconBtn} title={t('scmMerge')} aria-label={t('scmMerge')} disabled={isBusy} onClick={() => onPicker('merge')}>
+              <GitMerge size={14} />
             </button>
             <button className={iconBtn} title={t('scmRefreshTip')} aria-label={t('scmRefreshTip')} onClick={() => void onRefresh()}>
               <RefreshCw size={13} />
@@ -1011,26 +1065,31 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             onToggle={(h) => void toggleCommit(h)}
             fetchAuthor={fetchAuthor}
             me={auth.profile}
-            renderFiles={(h) =>
-              (commitFiles[h] ?? []).map((cf) => (
-                <div
-                  key={`${h}-${cf.path}`}
-                  onClick={() => void showCommitDiff(h, cf)}
-                  title={cf.orig ? `${cf.orig} → ${cf.path}` : cf.path}
-                  className="group/cf flex items-center gap-1.5 ps-1 pe-1 h-[22px] rounded hover:bg-white/[0.06] cursor-pointer min-w-0 transition-colors duration-(--dur-fast)"
-                >
-                  <FileTypeIcon name={splitPath(cf.path).name} size={13} />
-                  <span className={`truncate flex-1 min-w-0 text-[11.5px] ${NAME_COLOR[cf.status] ?? 'text-zinc-200'}`}>{splitPath(cf.path).name}</span>
-                  {!cf.binary && (cf.added || cf.deleted) ? (
-                    <span className="shrink-0 font-mono text-[10px] tabular-nums flex gap-1">
-                      {cf.added ? <span className="text-emerald-400">+{cf.added}</span> : null}
-                      {cf.deleted ? <span className="text-rose-400">−{cf.deleted}</span> : null}
-                    </span>
-                  ) : null}
-                  <span className={`shrink-0 w-4 text-center font-mono text-[10px] font-semibold ${STATUS_COLOR[cf.status] ?? 'text-zinc-400'}`}>{cf.status}</span>
-                </div>
-              ))
-            }
+            renderFiles={(h) => {
+              const c = commits.find((x) => x.hash === h);
+              const isMerge = (c?.parents?.length ?? 0) > 1;
+              // Revert/cherry-pick: birleştirme commit'inde ve takip edilen dosyalarda değişiklik varken pasif (ana süreç de reddeder)
+              const opOff = isBusy || isMerge || trackedDirty;
+              const opWhy = isMerge ? t('scmGitMergeCommit') : trackedDirty ? t('scmGitDirty') : '';
+              const opBtn = 'motion-press flex-1 min-w-0 inline-flex items-center justify-center gap-1 h-[22px] px-1.5 rounded border border-zinc-700/80 text-[11px] text-zinc-300 hover:border-indigo-500 hover:text-indigo-200 disabled:opacity-40 disabled:hover:border-zinc-700/80 disabled:hover:text-zinc-300';
+              return (
+                <>
+                  {c && (
+                    <div className="flex items-center gap-1 py-1">
+                      <button type="button" disabled={opOff} title={opWhy || t('scmRevertTip')} aria-label={t('scmRevertTip')} onClick={() => void doCommitOp('revert', c)} className={opBtn}>
+                        {busy === 'revert' ? <Loader2 size={11} className="animate-spin shrink-0" /> : <Undo2 size={11} className="shrink-0" />}
+                        <span className="truncate">{t('scmRevert')}</span>
+                      </button>
+                      <button type="button" disabled={opOff} title={opWhy || t('scmCherryPickTip')} aria-label={t('scmCherryPickTip')} onClick={() => void doCommitOp('cherry', c)} className={opBtn}>
+                        {busy === 'cherry' ? <Loader2 size={11} className="animate-spin shrink-0" /> : <CopyPlus size={11} className="shrink-0" />}
+                        <span className="truncate">{t('scmCherryPick')}</span>
+                      </button>
+                    </div>
+                  )}
+                  {commitFileRows(h)}
+                </>
+              );
+            }}
           />
         )}
       </Section>

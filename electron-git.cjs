@@ -194,6 +194,53 @@ function register({ runGit, github, isValidPath }) {
     return { ...c, skipped: skipped.slice(0, 50), committed: now.length };
   }));
 
+  // ---- Dalı yayınla: geçerli dalı `origin`e gönderir ve yukarı akışı (upstream) kurar ----
+  // Push zaten ilk seferde yukarı akışı kurardı ama dal yayınlanmamış olduğu görünmüyordu; bu kanal açık bir eylemdir.
+  ipcMain.handle('git:publishBranch', guard(async (repoPath) => {
+    const cur = await runGit(['symbolic-ref', '--short', '-q', 'HEAD'], repoPath);
+    if (!cur.success || !cur.stdout) return bad('detached'); // ayrık HEAD'de yayınlanacak dal yok
+    if (!(await branchOk(repoPath, cur.stdout))) return bad('invalid-branch');
+    if (!(await runGit(['remote', 'get-url', 'origin'], repoPath)).success) return bad('no-remote');
+    return runGit(['push', '--set-upstream', 'origin', cur.stdout], repoPath, { auth: true });
+  }));
+
+  // ---- Revert / cherry-pick: bir commit'i geri al ya da bu dala uygula ----
+  // İkisi de YENİ commit üretir, geçmişi yeniden yazmaz. Güvenlik: yalnız tam commit hash'i, başka işlem sürmüyorken, takip edilen
+  // dosyalarda değişiklik yokken ve birleştirme (merge) commit'i değilken çalışır. Çakışma ya da boş sonuç çıkarsa işlem otomatik
+  // iptal edilir (`--abort`) ve çalışma ağacı eski haline döner; yarım kalmış bir durum bırakılmaz.
+  const inProgress = async (repoPath) => {
+    for (const ref of ['MERGE_HEAD', 'REVERT_HEAD', 'CHERRY_PICK_HEAD', 'REBASE_HEAD']) {
+      if ((await runGit(['rev-parse', '-q', '--verify', ref], repoPath)).success) return true;
+    }
+    return false;
+  };
+  const applyCommit = async (kind, repoPath, hash) => {
+    if (typeof hash !== 'string' || !/^[0-9a-f]{4,40}$/i.test(hash)) return bad('invalid-ref');
+    const full = await runGit(['rev-parse', '--verify', '--quiet', hash + '^{commit}'], repoPath);
+    if (!full.success || !/^[0-9a-f]{40,64}$/.test(full.stdout)) return bad('invalid-ref');
+    if (!(await runGit(['rev-parse', '--verify', '--quiet', 'HEAD'], repoPath)).success) return bad('no-commits');
+    if (await inProgress(repoPath)) return bad('operation-in-progress');
+    const parents = await runGit(['rev-list', '--parents', '-n', '1', full.stdout], repoPath);
+    if (!parents.success) return bad('git');
+    if (parents.stdout.trim().split(/\s+/).length > 2) return bad('merge-commit'); // -m gerektirir; belirsiz, desteklenmez
+    const dirty = await runGit(['status', '--porcelain=v1', '-uno'], repoPath);
+    if (!dirty.success) return bad('git');
+    if (dirty.stdout.trim()) return bad('dirty');
+    const args = kind === 'revert' ? ['revert', '--no-edit', full.stdout] : ['cherry-pick', '-x', full.stdout];
+    const r = await runGit(args, repoPath);
+    if (r.success) return r;
+    // Başarısız: çakışma ya da boş sonuç yarım kalan bir işlem bırakır; geri al
+    const marker = kind === 'revert' ? 'REVERT_HEAD' : 'CHERRY_PICK_HEAD';
+    if ((await runGit(['rev-parse', '-q', '--verify', marker], repoPath)).success) {
+      const empty = /empty|nothing to commit/i.test(`${r.stderr}\n${r.stdout}`);
+      await runGit([kind, '--abort'], repoPath);
+      return bad(empty ? 'empty' : 'conflict');
+    }
+    return r;
+  };
+  ipcMain.handle('git:revert', guard((repoPath, hash) => applyCommit('revert', repoPath, hash)));
+  ipcMain.handle('git:cherryPick', guard((repoPath, hash) => applyCommit('cherry-pick', repoPath, hash)));
+
   // ---- Uzak depo: push / pull / fetch / sync ----
   const push = async (repoPath) => {
     const res = await runGit(['push'], repoPath, { auth: true });
