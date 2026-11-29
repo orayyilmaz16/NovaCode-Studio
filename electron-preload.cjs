@@ -133,6 +133,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     completeCancel: (id) => ipcRenderer.invoke('ai:completeCancel', id),
     completeWarm: (model) => ipcRenderer.invoke('ai:completeWarm', model),
     ollamaModels: (baseUrl) => ipcRenderer.invoke('ai:ollamaModels', baseUrl),
+    commitMessage: (repoPath, opts) => ipcRenderer.invoke('ai:commitMessage', repoPath, opts),
+    commitMessageCancel: () => ipcRenderer.invoke('ai:commitMessageCancel'),
     onEvent: (callback) => {
       const listener = (_event, data) => callback(data);
       ipcRenderer.on('ai:event', listener);
@@ -224,6 +226,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitLog: (repoPath, limit, all) => ipcRenderer.invoke('git:log', repoPath, limit, all),
   gitInit: (repoPath) => ipcRenderer.invoke('git:init', repoPath),
   gitDiffFile: (repoPath, opts) => ipcRenderer.invoke('git:diffFile', repoPath, opts),
+  gitCommitAll: (repoPath, message) => ipcRenderer.invoke('git:commitAll', repoPath, message),
   gitHunks: (repoPath, opts) => ipcRenderer.invoke('git:hunks', repoPath, opts),
   gitApplyHunks: (repoPath, opts) => ipcRenderer.invoke('git:applyHunks', repoPath, opts),
   gitCommitFiles: (repoPath, hash) => ipcRenderer.invoke('git:commitFiles', repoPath, hash),

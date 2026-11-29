@@ -3,6 +3,20 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 29.11.2026 17:58 · main
+<!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLWdpdC5j -->
+- Alan: [[ai-assistant]], [[git-github]], [[security-kvkk]], [[i18n]], [[ui-design]], [[testing]]
+- Kod (13): `electron-ai.cjs`, `electron-git.cjs`, `electron-main.cjs`, `electron-preload.cjs`, `src/components/GitPanel.tsx`, `src/i18n/uiTextScm.ts`, `src/i18n/uiTextTheme.ts`, `src/services/gitExplain.ts`, `src/types.ts`, `electron-ai-commit.cjs`, `electron-secret-files.cjs`, `scripts/tests/ai-commit.test.cjs` … (+1)
+- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/git-github.md`
+- Durum: ✓ belgelendi
+
+## 29.11.2026 17:49 · auto/20261129-143657
+<!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLW1haW4u -->
+- Alan: [[ai-assistant]], [[security-kvkk]], [[git-github]], [[i18n]], [[ui-design]], [[testing]]
+- Kod (8): `electron-ai.cjs`, `electron-main.cjs`, `electron-preload.cjs`, `src/components/GitPanel.tsx`, `src/i18n/uiTextScm.ts`, `src/types.ts`, `electron-ai-commit.cjs`, `scripts/tests/ai-commit.test.cjs`
+- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/git-github.md`
+- Durum: ✓ belgelendi
+
 ## 29.11.2026 17:36 · main
 <!-- sig:ZWxlY3Ryb24tZ2l0LmNqcyxlbGVjdHJvbi1wcmVs -->
 - Alan: [[git-github]], [[security-kvkk]], [[ui-design]], [[i18n]], [[testing]], [[source-control]]
@@ -266,19 +280,5 @@
 <!-- sig:c3JjL3N0eWxlLmNzcyx8LENIQU5HRUxPRy5tZCxk -->
 - Alan: [[motion]]
 - Kod (1): `src/style.css`
-- Belge (2): `CHANGELOG.md`, `docs/brain/actions/source-control.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 10:44 · auto/20261128-074130
-<!-- sig:c3JjL2NvbXBvbmVudHMvR2l0SGlzdG9yeS50c3gs -->
-- Alan: [[ui-design]], [[git-github]]
-- Kod (2): `src/components/GitHistory.tsx`, `src/components/GitPanel.tsx`
-- Belge (2): `CHANGELOG.md`, `docs/brain/actions/source-control.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 10:41 · auto/20261128-073612
-<!-- sig:c3JjL2NvbXBvbmVudHMvRWRpdG9yQXJlYS50c3gs -->
-- Alan: [[ui-design]], [[git-github]], [[motion]], [[source-control]]
-- Kod (4): `src/components/EditorArea.tsx`, `src/components/GitPanel.tsx`, `src/style.css`, `src/services/lineDiff.ts`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/source-control.md`
 - Durum: ✓ belgelendi

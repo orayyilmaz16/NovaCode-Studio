@@ -13,6 +13,12 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Ölçüm yöntemi:** üretim derlemesi (minify kapalı), Edge CDP, React DevTools kancası; `PerformedWork` bayrağına göre sayım. Bayrağı eski kalan fiber'ları bir önceki commit'e bakarak eleyen filtre Terminal'i yanlışlıkla 0 gösterdi; ham sayım esas alındı.
 - **Sonuç:** #169 açık kalır. Kabul kriteri (yalnız ilgili bileşen çizilir) modal ve tüketiciler tamamlanınca sağlanır.
 
+## 29.11.2026 (Sahnelemeden commit)
+- **Sahne boşken Commit tüm değişiklikleri onayla sahneleyip commit eder; gizli dosyalar hariç, hata olursa geri alınır.** Neden: VS Code'daki "akıllı commit" beklentisi; her seferinde önce sahnelemek yavaştı. Riskler ve karşılıkları: izlenmeyen dosyalarla .env/anahtar kazara commit'lenebilir → ortak `SECRET_FILE` deseniyle sahnelenmez ve bildirilir; çakışma "çözüldü" sayılabilir → çakışmada kapalı; karışık commit → sahne doluysa eski davranış; yarım kalan sahneleme → başarısızlıkta dizin geri alınır. Her seferinde onay istenir ("bir daha sorma" seçeneği bilinçli yok; istenirse ayar olarak eklenir). Gizli dosya deseni `electron-secret-files.cjs` içinde tek kaynağa taşındı. Geri dönüş: `git:commitAll` ve arayüzdeki `canSmart` yolu kaldırılır.
+
+## 29.11.2026 (AI commit mesajı)
+- **Mesaj yalnız yerel Ollama ile, diff ana süreçte toplanır; gizli/kilit/ikili içerik gönderilmez.** Neden: kullanıcı kodu 3. tarafa çıkmasın (KVKK); yerleşik harici sağlayıcılar 18.11.2026'da zaten kaldırılmıştı, aynı çizgi korundu. Bedel: Ollama kurulu ve model indirilmiş olmalı; küçük modelde diff kesilir (12.000 karakter) ve mesaj kalitesi modele bağlıdır. Mesaj otomatik commit edilmez, kutuya yazılır ve kullanıcı inceler. Geri dönüş: ✦ düğmesi ve `ai:commitMessage*` kanalları kaldırılır.
+
 ## 29.11.2026 (Blok bazlı sahneleme)
 - **Bloklar ana süreçte `git diff -U0` ile üretilir, renderer'dan yama kabul edilmez; yazma `hash-object` + `update-index` ile yapılır (`git apply --cached` değil).** Neden: istemciden gelen bir yamayı git'e vermek yol/kip/başlık enjeksiyonu yüzeyi açar; burada istemci yalnız blok numarası ve damga gönderir, içerik her zaman ana süreçte yeniden hesaplanır ve satırlar doğrulanır. Bedel: satır satır seçim yok (blok = git'in `-U0` bölmesi), yeni/silinen/ikili/UTF-8 dışı/sonunda satır sonu olmayan dosyada blok modu kapalı (UTF-8 dışı içeriği yeniden yazmak veriyi bozardı). Geri dönüş: `DiffHunks` çubuğu kaldırılır; IPC kanalları yalnız bu çubuk tarafından kullanılır.
 

@@ -114,3 +114,6 @@ Hiçbir veri bilgisayardan çıkmaz: sohbet, kod ve ses yerel Ollama ve yerel Wh
 Otonom komut yalnız güvenilen klasörde onaysız çalışır; ilk komutta "güveniyor musun" kartı. `.git` altına yazma ve ek gizli dosya kalıpları (`.pypirc`, `.docker/config.json`, `.aws/*`, `.ssh/*`, `.kube/config`) engelli. Uzak sağlayıcıda ilk gönderimde kalıcı rıza, mesajlar `scrubSecrets` ile temizlenir (görseller taranamaz). Tamamlama istemi renderer'da yalnız son `prefixChars`/ilk `suffixChars` kadar alır. Kapanışta ajan komutları ve whisper durdurulur; dikte rastgele yerel portta, whisper ikilisi ilk kullanımda hash ile sabitlenir. Test: `ai-security.test.cjs`.
 
 **Ayar çizimi (P-13):** `useSettings()` kaldırıldı; tüketiciler `useSettingValue` / `useSettingsSlice(KEYS, select)` / `useSettingsActions` / `useResolvedMode` kullanır.
+
+## Commit mesajı üretimi (29.11.2026)
+Git panelindeki ✦ düğmesi sahnelenen değişikliklerden commit mesajı yazar; yerel Ollama, sohbet modeli (`aiAskModel`). Ayrıntı, KVKK etkisi ve sınırlar: [[git-github]] (bölüm "Yapay zekâ ile commit mesajı"). Kod: `electron-ai-commit.cjs`, kanallar `ai:commitMessage` / `ai:commitMessageCancel`.

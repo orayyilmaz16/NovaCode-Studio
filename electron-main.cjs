@@ -793,7 +793,7 @@ function registerDeferredModules() {
   lspModule = require('./electron-lsp.cjs');
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   aiModule = require('./electron-ai.cjs');
-  aiModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
+  aiModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot, runGit: runGitCommand, github, isValidPath: withinWorkspace });
 }
 
 // ----------------------------------------------------
