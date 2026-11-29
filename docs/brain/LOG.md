@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 29.11.2026 13:29 · main
+<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL0JBQ0tMT0cu -->
+- Alan: —
+- Kod (0): —
+- Belge (2): `AGENT.md`, `docs/brain/BACKLOG.md`
+- Durum: ✓ yalnız belge değişti
+
 ## 29.11.2026 13:26 · main
 <!-- sig:fCxkb2NzL2JyYWluL0RFQ0lTSU9OUy5tZCxkb2Nz -->
 - Alan: —
@@ -274,11 +281,4 @@
 - Alan: [[ui-design]]
 - Kod (1): `src/App.tsx`
 - Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 27.11.2026 19:07 · auto/20261127-160116
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvZG9ja2VyLnltbCxz -->
-- Alan: [[ci-cd]], [[brain-maintenance]], [[ui-design]]
-- Kod (6): `.github/workflows/docker.yml`, `scripts/brain.mjs`, `scripts/doc-sync.mjs`, `server/analytics-deploy/docker-compose.yml`, `server/deploy/docker-compose.yml`, `scripts/docker-docs.mjs`
-- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`
 - Durum: ✓ belgelendi
