@@ -16,6 +16,7 @@ triggers: ["animasyon", "geçiş", "hover", "gecikme", "efekt", "hareket", "tran
 | `--dur-base` | 180 ms | hover kalkışı, ok kayması, alt çizgi |
 | `--dur-slow` | 260 ms | panel, boyut, kaybolma |
 | `--dur-enter` | 380 ms | sayfa/kart girişi |
+| `--dur-loop` | 1600 ms | yalnız sürekli dönen "çalışıyor/üretiyor" göstergesi (sonsuz döngü); başka yerde kullanma |
 | `--stagger` | 60 ms | kademeli girişte öğe başına gecikme |
 | `--hover-delay` | 140 ms | ikincil bilgi hover sonrası gecikmesi |
 | `--ease-out-soft` | cubic-bezier(.16,1,.3,1) | varsayılan eğri |
@@ -35,6 +36,7 @@ Yeni geçişte sabit `ms` veya `cubic-bezier` yazma; jeton kullan. Süre 400 ms'
 - `btn-primary`, `btn-ghost`: sade düğmeler (32 px, düz zemin, basma geri bildirimi).
 - `logo-shadow`: logoya temaya uyan gölge (koyu: siyah, açık: yumuşak gri).
 - `nova-tab` (+ `nova-tab-close`): editöre bitişik sekme (18.11.2026). Üst köşeler `--r-lg`, sekme çubuğun tam yüksekliğinde; çubuğun alt çizgisi `after` ile çizilir ve etkin sekme (`aria-selected`, editör zemini) üstünden geçerek çizgiyi keser: sekme editörle birleşik görünür. Üstte vurgu çizgisi (`::before`) ortadan açılır; zemin/renk/kenarlık `--dur-base`.
+- `ai-commit-btn` (+ `ai-icon-spark/stop/done`, `ai-field`) (29.11.2026): Git panelindeki yapay zekâ commit düğmesi. Durum `data-state` ile gelir (`unavailable`, `empty`, `blocked`, `ready`, `busy`, `done`); renk geçişi `motion-press`, pasiften aktife `aiReadyPop` (`--dur-enter`, `--ease-spring`, dolgu `backwards`: basma geri bildirimi ezilmesin), üretirken `aiThink` (`--dur-loop`, sonsuz; üzerine gelince/odaklanınca durdurma simgesine geçer), bitince `aiDonePop` onay işareti, mesaj kutusu `ai-field[data-writing]` sönükleşir ve yer tutucu `aiPulse` ile atar. Yalnız `transform`/`opacity`. Açık temada renkler koyu indigo/yeşil (kontrast). Durum kararı saf işlevde: `src/services/aiCommitButton.ts`.
 - `animate-editor-in`: yalnız opaklık, `--dur-base`; sekme değişince editör içeriği (ve ayarlar arka perdesi) yumuşakça belirir. Düzen kaymaz.
 - `animate-dialog`: pencere/palet girişi (`translateY(-6px) scale(.985)` → yok). Komut paleti ve Ayarlar penceresi kullanır.
 - Eski sınıflar durur: `animate-fade-in`, `animate-sidebar-in`, `animate-panel-up`, `animate-tab-in`, `animate-menu`, `icon-btn`, `ab-item`, `status-item`.
