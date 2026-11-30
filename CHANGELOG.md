@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.12.2 - 30.11.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Bağımlılıklar güncellendi:** lucide-react 1.82.0 → 1.84.0, ws 8.23.0 → 8.23.1.
+
+### English
+#### Improvements
+- **Dependencies updated:** lucide-react 1.82.0 → 1.84.0, ws 8.23.0 → 8.23.1.
+
 ## 1.12.1 - 29.11.2026
 <!-- level: patch -->
 ### Türkçe
