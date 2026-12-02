@@ -87,6 +87,59 @@ for (const [label, omit] of [["tümü", false], ["çalışma zamanı", true]]) {
   else if (v.moderate) add(`npm-mod-${label}`, "güvenlik", "warn", `Bağımlılık açığı (${label}): orta ${v.moderate}`);
 }
 
+// ---------- 3b) GitHub güvenlik alert'leri (Dependabot, zararlı paket, code scanning, secret scanning) ----------
+// Yalnız SAYI ve düzey yazılır; paket adı, dosya:satır, sır değeri rapora/issue'ya girmez (repo public).
+// GITHUB_TOKEN yalnız code scanning'i okuyabilir; diğerleri için isteğe bağlı SECURITY_ALERTS_TOKEN (salt okunur PAT) gerekir.
+{
+  const repo = process.env.GITHUB_REPOSITORY;
+  const tok = process.env.SECURITY_ALERTS_TOKEN || process.env.GITHUB_TOKEN;
+  const h = { accept: "application/vnd.github+json", "user-agent": "NovaCode-Studio-health-monitor", ...(tok ? { authorization: `Bearer ${tok}` } : {}) };
+  const fetchAlerts = async (path) => {
+    // Dependabot alert'leri imleç tabanlı sayfalar (page parametresi 400 verir): Link başlığındaki rel="next" izlenir
+    const out = [];
+    let url = `https://api.github.com/repos/${repo}/${path}&per_page=100`;
+    for (let i = 0; i < 5 && url; i++) {
+      const res = await fetch(url, { headers: h, signal: AbortSignal.timeout(HTTP_TIMEOUT_MS) });
+      if (!res.ok) return { status: res.status };
+      out.push(...(await res.json()));
+      url = /<([^>]+)>;\s*rel="next"/.exec(res.headers.get("link") || "")?.[1] || null;
+    }
+    return { items: out };
+  };
+  const tally = (items, pick) => items.reduce((a, x) => { const k = pick(x); a[k] = (a[k] || 0) + 1; return a; }, {});
+  const skip = (id, name, status) => add(id, "güvenlik", "info", `${name} okunamadı (HTTP ${status}); SECURITY_ALERTS_TOKEN tanımla (bkz. monitoring.md)`);
+  if (repo) {
+    try {
+      const dep = await fetchAlerts("dependabot/alerts?state=open");
+      if (dep.items) {
+        const isMalware = (a) => a.security_advisory?.classification === "malware" || a.dependency?.package?.ecosystem === "malware";
+        const malware = dep.items.filter(isMalware).length;
+        const sev = tally(dep.items.filter((a) => !isMalware(a)), (a) => a.security_advisory?.severity || "low");
+        metrics.ghDependabot = { ...sev, malware };
+        if (malware) add("gh-malware", "güvenlik", "alert", `Dependabot: ${malware} zararlı paket uyarısı (hemen kaldır/güncelle)`);
+        if (sev.critical || sev.high) add("gh-dependabot-high", "güvenlik", "alert", `Dependabot alert: kritik ${sev.critical || 0}, yüksek ${sev.high || 0}`);
+        else if (sev.medium) add("gh-dependabot-mod", "güvenlik", "warn", `Dependabot alert: orta ${sev.medium}`);
+      } else skip("gh-dependabot-skip", "Dependabot alert'leri", dep.status);
+
+      const cs = await fetchAlerts("code-scanning/alerts?state=open");
+      if (cs.items) {
+        const sev = tally(cs.items, (a) => a.rule?.security_severity_level || a.rule?.severity || "low");
+        metrics.ghCodeScanning = sev;
+        if (sev.critical || sev.high) add("gh-cs-high", "güvenlik", "alert", `Code scanning: kritik ${sev.critical || 0}, yüksek ${sev.high || 0} açık alert`);
+        else if (sev.medium || sev.error) add("gh-cs-mod", "güvenlik", "warn", `Code scanning: ${(sev.medium || 0) + (sev.error || 0)} orta düzey açık alert`);
+      } else skip("gh-cs-skip", "Code scanning alert'leri", cs.status);
+
+      const ss = await fetchAlerts("secret-scanning/alerts?state=open");
+      if (ss.items) {
+        metrics.ghSecretScanning = { open: ss.items.length };
+        if (ss.items.length) add("gh-secret", "güvenlik", "alert", `Secret scanning: ${ss.items.length} açık sızıntı (anahtarı hemen yenile, SECURITY.md)`);
+      } else skip("gh-secret-skip", "Secret scanning alert'leri", ss.status);
+    } catch (e) {
+      add("gh-alerts-fail", "güvenlik", "warn", `GitHub alert'leri okunamadı (${e.name})`);
+    }
+  }
+}
+
 // ---------- 4) Statik denetim ----------
 {
   const r = run(process.execPath, ["scripts/audit-scan.mjs", "--check", "--quiet"]);

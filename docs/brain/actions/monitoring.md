@@ -47,3 +47,12 @@ Kişisel veri işlenmez. Giden istekler yalnız public uç noktalara gider (GitH
 
 ## Uygulama indirme metrikleri (27.11.2026)
 Her ölçümde GitHub Release varlıklarının herkese açık `download_count` toplamı rapora girer (`downloadsTotal`, `downloadsWin/Mac/Linux`, `downloadsLatestRelease`, `downloadsSinceLastCheck`; güncelleme dosyaları `latest*.yml`/`.blockmap` sayılmaz). Alarm değil, yalnız eğilim metriği; alınamazsa metrik eksik kalır. Kişi/IP verisi yoktur. Kullanım analitiği (diller, paneller, giriş/çıkış sayısı): [[analytics]].
+
+## GitHub güvenlik alert'leri (02.12.2026)
+`health-monitor.mjs` 3b bölümü her 6 saatte GitHub'ın kendi alert'lerini okur: **Dependabot** (zararlı paket/malware dahil), **code scanning** (CodeQL), **secret scanning**. Yalnız sayı ve düzey rapora girer; paket adı, dosya:satır, sır değeri girmez (repo public).
+| Alert | Alarm | Uyarı |
+|---|---|---|
+| Zararlı paket (malware) | her biri | — |
+| Dependabot / code scanning | kritik veya yüksek | orta |
+| Secret scanning | her açık sızıntı (anahtarı yenile, `SECURITY.md`) | — |
+Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). Dependabot ve secret scanning için **isteğe bağlı** `SECURITY_ALERTS_TOKEN` secret'ı gerekir: ince ayarlı PAT, yalnız bu repo, **salt okunur** `Dependabot alerts`, `Secret scanning alerts`, `Code scanning alerts`, süresi sınırlı. Tanımsızsa ilgili alert türü "okunamadı" bilgisi olarak atlanır. Terminalde `gh secret set SECURITY_ALERTS_TOKEN` (değeri komut istemine gir; sohbete yapıştırma). Mevcut `npm audit` ve statik tarama aynen sürer; alert'ler düzelince issue kendiliğinden kapanır.

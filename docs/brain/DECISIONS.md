@@ -335,3 +335,6 @@ Karar: kökte TR+EN `PRIVACY.md` yayınlandı; içerik `security-kvkk.md` dış 
 
 ## 02.12.2026 — Dev bağımlılık açıkları: minimatch ve tar override
 Karar: `package.json` `overrides` içinde `minimatch@^9/^10` 11.0.1'den 11.0.10'a, `tar` ise `^8.0.5`e çekildi (Dependabot #2, #3; izleme issue #229). Ayrıca `cross-spawn` `npm audit fix` ile güncellendi. Gerekçe: üçü de yalnız derleme zincirinde (`electron-builder`, `node-gyp`); `node-gyp` `tar@^7` ister, 8 override'ı `tsc`, `vite build` ve `require('tar')` ile doğrulandı, `electron:build` CI paketleme denetimine bırakıldı. Kural: override sürümleri audit temizlenince gevşetilmez, `npm audit` 0 olmalı.
+
+## 02.12.2026 — İzleme GitHub alert'lerini de okur
+Karar: sağlık izlemesine Dependabot (malware dahil), code scanning ve secret scanning alert sayıları eklendi; açık alert varsa izleme issue'su açılır, düzelince kapanır. Gerekçe: `npm audit` GitHub'ın zararlı paket ve sızıntı bulgularını görmez; tek issue ve 6 saatlik döngü zaten vardı. Dependabot ve secret scanning `GITHUB_TOKEN` ile okunamadığı için isteğe bağlı salt okunur `SECURITY_ALERTS_TOKEN` kullanılır. KVKK: kişisel veri yok, yalnız sayı. Ayrıntı: `monitoring.md`.
