@@ -73,3 +73,10 @@ Kaynak: [[BACKLOG]] S-xx. Pencere `sandbox:true`; `will-navigate`/`will-attach-w
 
 ## Bağımlılık açığı override'ları (02.12.2026)
 `package.json` `overrides`: `minimatch@^9/^10` → 11.0.10, `tar` → ^8.0.5. Yeni advisory çıkınca `npm audit` ve Dependabot'a bak; override'ı elle sabitliyorsan sürümü güncel tut. Detay: `DECISIONS.md` 02.12.2026.
+
+## Geliştirme süreci: Graphify GitHub App'i (02.12.2026)
+Graphify, repoya kurulu bir **GitHub App'i** (`graphify-labs[bot]`); uygulamanın (NovaCode Studio) kodunda değil, yalnız PR sürecinde çalışır. Her PR'da yapay zekâ incelemesi yorumu bırakır ve kod grafiği, statik kontrol ve birleştirme kontrolü ("Graphify Formal Verification", sonucu NEUTRAL = engellemez) çalıştırır.
+- **Veri:** PR diff'i ve repo kaynak kodu. Repo public, kod zaten herkese açık; gizli dosya (`.env`, anahtar) commit edilmez, gitleaks tarar. Kullanıcı verisi, üye kaydı veya kişisel veri bu akışta yoktur. NovaCode Studio kullanıcılarının kodu/içeriği Graphify'a gitmez.
+- **Amaç / hukuki sebep:** kod kalitesi ve güvenlik incelemesi; meşru menfaat (KVKK m.5/2-f). Yurt dışı aktarım: servisin sunucu konumu doğrulanmadı, saklama süresi bilinmiyor; kaynak: Graphify gizlilik/DPA sayfası (yer tutucu, kurucu doğrulayacak).
+- **Kural:** private repoya veya gerçek kişisel veri içeren dosyaya App izni verilmez; App izinleri yalnız bu repo ve en az gerekli (PR okuma + yorum/check yazma). Gizli bir değer yanlışlıkla commit edilirse önce anahtar yenilenir. Copilot incelemesi kota dolunca atlanır (hata değil); Graphify incelemesi geçerli kalır. Bu bir inceleme yardımıdır, insan onayının yerine geçmez.
+- `PRIVACY.md` değişmez: o metin uygulamanın veri akışını anlatır, geliştirme aracı değil.
