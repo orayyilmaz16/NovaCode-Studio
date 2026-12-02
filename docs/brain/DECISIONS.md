@@ -332,3 +332,6 @@ Karar: FileTree, Terminal, GitPanel, ExtensionsPanel `useSettingValue`/`useSetti
 
 ## 29.11.2026 — PRIVACY.md eklendi (SignPath başvurusu için)
 Karar: kökte TR+EN `PRIVACY.md` yayınlandı; içerik `security-kvkk.md` dış istek envanteri ve koddan doğrulanarak yazıldı (analitik `ENDPOINT` boş = veri gitmiyor, AI yalnız loopback Ollama, sohbetler `localStorage`). Kural: yeni veri akışı, analitik adresi veya 3. parti servis eklenince `PRIVACY.md` aynı değişiklikte güncellenir. İletişim olarak e-posta yerine GitHub Issues/Security kullanıldı.
+
+## 02.12.2026 — Dev bağımlılık açıkları: minimatch ve tar override
+Karar: `package.json` `overrides` içinde `minimatch@^9/^10` 11.0.1'den 11.0.10'a, `tar` ise `^8.0.5`e çekildi (Dependabot #2, #3; izleme issue #229). Ayrıca `cross-spawn` `npm audit fix` ile güncellendi. Gerekçe: üçü de yalnız derleme zincirinde (`electron-builder`, `node-gyp`); `node-gyp` `tar@^7` ister, 8 override'ı `tsc`, `vite build` ve `require('tar')` ile doğrulandı, `electron:build` CI paketleme denetimine bırakıldı. Kural: override sürümleri audit temizlenince gevşetilmez, `npm audit` 0 olmalı.
