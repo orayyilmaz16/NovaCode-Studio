@@ -338,3 +338,6 @@ Karar: `package.json` `overrides` içinde `minimatch@^9/^10` 11.0.1'den 11.0.10'
 
 ## 02.12.2026 — İzleme GitHub alert'lerini de okur
 Karar: sağlık izlemesine Dependabot (malware dahil), code scanning ve secret scanning alert sayıları eklendi; açık alert varsa izleme issue'su açılır, düzelince kapanır. Gerekçe: `npm audit` GitHub'ın zararlı paket ve sızıntı bulgularını görmez; tek issue ve 6 saatlik döngü zaten vardı. Dependabot ve secret scanning `GITHUB_TOKEN` ile okunamadığı için isteğe bağlı salt okunur `SECURITY_ALERTS_TOKEN` kullanılır. KVKK: kişisel veri yok, yalnız sayı. Ayrıntı: `monitoring.md`.
+
+## 02.12.2026 — Graphify GitHub App'i kayda geçti
+Karar: Graphify yalnız PR incelemesi yapan bir GitHub App olarak kabul edildi; repoya `.mcp.json` veya kod eklenmedi. Gerekçe: repo public ve uygulama verisi bu akışa girmiyor; etki `security-kvkk.md` "Geliştirme süreci" bölümünde. Açık iş: servisin sunucu konumu, saklama süresi ve DPA'sı kurucu tarafından doğrulanacak.
