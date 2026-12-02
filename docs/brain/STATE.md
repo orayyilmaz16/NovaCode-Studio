@@ -203,7 +203,7 @@
 | `scripts/doc-sync.mjs` | 189 |
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/gen-file-icons.mjs` | 24 |
-| `scripts/health-monitor.mjs` | 268 |
+| `scripts/health-monitor.mjs` | 321 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 102 |
