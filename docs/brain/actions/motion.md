@@ -87,3 +87,6 @@ Editör sütunu `flex-col`; sekme çubuğu (`h-[38px]`) ve yol çubuğu (`h-[22p
 
 ## Ayarlar kategori ve çip geçişi (04.12.2026)
 `SettingsPage`: kategori içeriği `settings-pane` (yalnız opaklık, `--dur-slow`), bölmeler `settings-group` (`panelUp`, `--i` × `--stagger`, en çok 6 basamak) ile sırayla yükselir; pencerenin kendisi hâlâ animasyonsuz açılır (kararlılık). Kategori düğmesi `settings-cat`: etkin öğede `inset-inline-start` vurgu çizgisi `scaleY` + `--ease-spring` ile büyür (RTL güvenli). Çip `settings-chip`: hover zemin, basınca `scale(.96)`; tıklayınca `goGroup` yumuşak kaydırır (reduced-motion / `data-motion="off"` ise anında) ve ulaşılan bölmenin başlığı `data-hit` ile bir kez parlar. Kategori değişince `main` başa kayar. `.settings-row[data-flash]` zemini `--dur-slow` ile solar. Hepsi jeton; sabit ms yok.
+
+## Ayar arama kutusu (04.12.2026)
+`.settings-search`: odakta arama simgesi vurgulanır (`scale` + renk, `--dur-base`/`--ease-spring`; Tailwind `translate` ile çakışmasın diye `transform` değil `scale` özelliği), sağdaki sayaç/temizle/`/` ipucu `settingsFade` ile solarak girer. Sonuç listesi `settings-pane` + sıralı `settings-group`; filtre çipi seçiliyse `data-on` (çerçeve + zemin). Vurgu `<mark class="settings-mark">`. Süreler jeton, reduced-motion/`data-motion=off`'ta kapalı.

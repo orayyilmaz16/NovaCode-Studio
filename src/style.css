@@ -940,6 +940,12 @@ button.status-item:hover {
 .settings-chip { transition: color var(--dur-fast) var(--ease-out-soft), border-color var(--dur-fast) var(--ease-out-soft), background-color var(--dur-fast) var(--ease-out-soft), transform var(--dur-fast) var(--ease-out-soft); }
 .settings-chip:hover { background: var(--active-overlay); }
 .settings-chip:active { transform: scale(0.96); }
+/* Ayar araması: odakta simge vurgulanır, sağdaki öğeler (sayaç, temizle, / ipucu) solarak girer */
+.settings-search-ico { transition: color var(--dur-base) var(--ease-out-soft), scale var(--dur-base) var(--ease-spring); }
+.settings-search:focus-within .settings-search-ico { color: var(--color-indigo-400, currentColor); scale: 1.08; }
+.settings-count, .settings-clear, .settings-kbd { animation: settingsFade var(--dur-base) var(--ease-out-soft) both; }
+.settings-mark { background: color-mix(in srgb, var(--color-indigo-400, currentColor) 28%, transparent); color: inherit; border-radius: 2px; padding-inline: 1px; }
+.settings-chip[data-on] { color: var(--color-zinc-50, inherit); border-color: var(--color-indigo-400, currentColor); background: var(--active-overlay); }
 /* Çipe basınca ulaşılan bölmenin başlığı kısa süre parlar */
 .settings-group[data-hit] > h3 { animation: settingsHit var(--dur-loop) var(--ease-out-soft); }
 @keyframes settingsHit { 0% { opacity: 0.35; } 30% { opacity: 1; } 100% { opacity: 1; } }
