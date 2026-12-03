@@ -90,3 +90,5 @@ Editör sütunu `flex-col`; sekme çubuğu (`h-[38px]`) ve yol çubuğu (`h-[22p
 
 ## Ayar arama kutusu (04.12.2026)
 `.settings-search`: odakta arama simgesi vurgulanır (`scale` + renk, `--dur-base`/`--ease-spring`; Tailwind `translate` ile çakışmasın diye `transform` değil `scale` özelliği), sağdaki sayaç/temizle/`/` ipucu `settingsFade` ile solarak girer. Sonuç listesi `settings-pane` + sıralı `settings-group`; filtre çipi seçiliyse `data-on` (çerçeve + zemin). Vurgu `<mark class="settings-mark">`. Süreler jeton, reduced-motion/`data-motion=off`'ta kapalı.
+
+**Arama çubuğu hap biçimi (04.12.2026):** `.settings-search` küçük başlar (220 px), odakta ya da içi doluyken 340 px'e `max-width` ile genişler (`--dur-slow`; tek küçük öğe için bilinçli istisna, içerik düzenini etkilemez). Girdi tam yuvarlak (`border-radius: 9999px`), kenarlıksız yumuşak zemin; üzerine gelince koyulaşır, odakta editör zeminine ve vurgu kenarlığına geçer. Hepsi jeton süresi; reduced-motion/`data-motion=off`'ta anlık.

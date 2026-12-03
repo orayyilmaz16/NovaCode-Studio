@@ -775,8 +775,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
     <div className="@container flex flex-col flex-1 h-full min-w-0 bg-nv-editor select-none">
       <header className="flex items-center gap-2 @md:gap-4 h-12 px-3 @md:px-6 border-b border-nv-border shrink-0">
         <h1 className="text-[15px] @md:text-[16px] font-normal text-zinc-100 whitespace-nowrap">{t('setTitle')}</h1>
-        <div className="settings-search relative flex-1 min-w-0 max-w-[460px]">
-          <Search size={14} className="settings-search-ico absolute start-2.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+        <div className="settings-search relative flex-1 min-w-0">
+          <Search size={13} className="settings-search-ico absolute start-2.5 top-1/2 -translate-y-1/2 text-zinc-500" />
           <input
             ref={searchRef}
             value={query}
@@ -788,7 +788,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
             placeholder={t('setSearch')}
             aria-label={t('setSearch')}
             spellCheck={false}
-            className={`${field} w-full h-8! ps-8 pe-14`}
+            className={`${field} w-full h-7! text-[12.5px]! ps-8 pe-12`}
           />
           <span className="absolute end-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
             {hits && <span className="settings-count text-[10.5px] text-zinc-500 tabular-nums">{hits.length}</span>}
