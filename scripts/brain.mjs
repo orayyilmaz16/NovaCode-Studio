@@ -278,7 +278,9 @@ function check() {
     const o = execFileSync(process.execPath, [join(ROOT, "scripts", "top-docs.mjs"), "lint"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
     for (const l of o.split(String.fromCharCode(10)).map((x) => x.trim())) if (l.startsWith("uyarı: ")) warnings.push(l.slice(7));
   } catch (e) {
+    const before = errors.length;
     for (const l of String(e.stderr || e.message).split(String.fromCharCode(10)).map((x) => x.trim())) if (l.startsWith("HATA: ")) errors.push(l.slice(6));
+    if (errors.length === before) errors.push(`top-docs lint beklenmedik şekilde çöktü (çıkış ${e.status ?? "?"}): ${String(e.stderr || e.message).trim().split(String.fromCharCode(10))[0]}`); // sessiz geçmesin
   }
   if (current !== state) warnings.push("STATE.md güncel değil (npm run brain ile yenile)");
 }

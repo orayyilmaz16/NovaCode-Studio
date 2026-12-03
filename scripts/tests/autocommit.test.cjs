@@ -23,6 +23,25 @@ ok(/tryGit\("switch", "-q", "main"\)\s*!==\s*null/.test(src), 'harcanmış dalda
 ok(/tryGit\("reset", "-q"\);\s*git\("stash"/.test(src), 'stash yedeğinden önce indeks sıfırlanır (intent-to-add kalıntısı)');
 ok(/update-index", "--chmod=\+x"/.test(src), '.sh dosyalarına yürütme biti verilir');
 
+// ---- LICENSE onay kapısı: commit dışı kalır, ama ağacı "kirli" sayıp main'e ileri sarmayı engellemez
+ok(/const NEEDS_APPROVAL = \/\^LICENSE/.test(src), 'LICENSE onay kapısı tanımlı');
+ok(/!NEEDS_APPROVAL\.test\(p\)/.test(src), 'LICENSE commit listesinden çıkarılır');
+ok(/filter\(\(l\) => !NEEDS_APPROVAL\.test\(l\.slice\(3\)/.test(src), 'ileri sarma, onay bekleyen dosyaları kirli saymaz');
+{
+  const t2 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-ac-lic-'));
+  const g2 = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: t2, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    g2('init', '-q', '-b', 'main');
+    fs.writeFileSync(path.join(t2, 'LICENSE'), 'MIT\n'); fs.writeFileSync(path.join(t2, 'a.txt'), '1\n'); g2('add', '.'); g2('commit', '-q', '-m', 'ilk');
+    g2('switch', '-q', '-c', 'ileri'); fs.writeFileSync(path.join(t2, 'a.txt'), '2\n'); g2('commit', '-qam', 'ikinci'); g2('switch', '-q', 'main');
+    fs.writeFileSync(path.join(t2, 'LICENSE'), 'MIT 2027\n'); // onay bekleyen, kirli
+    g2('merge', '--ff-only', '-q', 'ileri');
+    const rd2 = (f) => fs.readFileSync(path.join(t2, f), 'utf8').replace(/\r\n/g, '\n'); // Windows autocrlf'e dayanıklı
+    ok(rd2('a.txt') === '2\n' && rd2('LICENSE') === 'MIT 2027\n', 'kirli LICENSE varken ff-merge ilerler ve LICENSE değişikliği korunur');
+  } catch (e) { ok(false, 'LICENSE ff senaryosu', String(e.stderr || e.message)); }
+  fs.rmSync(t2, { recursive: true, force: true });
+}
+
 // ---- davranış: intent-to-add kalıntılı kirli ağaçta stash çöker, switch taşır
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-ac-'));
 const g = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: tmp, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });

@@ -10,6 +10,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
+// Beklenmedik çökme sessiz geçmesin: lint çıktısını okuyanlar (brain:check) "HATA:" satırı bekler.
+process.on("uncaughtException", (e) => { console.error(`HATA: top-docs çöktü: ${e && e.message ? e.message : e}`); process.exit(1); });
+
 const MODE = process.argv[2] || "sync";
 if (!["sync", "check", "lint"].includes(MODE)) { console.error("kullanım: top-docs.mjs sync|check|lint"); process.exit(2); }
 
@@ -43,7 +46,9 @@ function actionList() {
 }
 
 const BLOCKS = [
-  { file: "README.md", name: "latest", text: () => `Şu anki sürüm: **v${ver}**${REPO ? ` · [sürüm notları](${REPO}/releases/tag/v${ver})` : ""}` },
+  // Bağlantı depodaki sürüm notu dosyasına gider: sürüm PR'ında etiket henüz yokken bile ölü bağlantı oluşmaz.
+  // Not dosyası yoksa (örn. ilk sürüm öncesi) son release sayfasına düşer.
+  { file: "README.md", name: "latest", text: () => `Şu anki sürüm: **v${ver}**${existsSync(`release-notes/v${ver}.md`) ? ` · [sürüm notları](release-notes/v${ver}.md)` : REPO ? ` · [sürüm notları](${REPO}/releases/latest)` : ""}` },
   { file: "README.md", name: "actions", text: actionList },
   { file: "SECURITY.md", name: "supported", text: () => `Güncel sürüm: **v${ver}**. Güvenlik düzeltmesi alan tek sürüm budur.` },
   { file: "SECURITY.md", name: "supported-en", text: () => `Current version: **v${ver}**. It is the only version that receives security fixes.` },

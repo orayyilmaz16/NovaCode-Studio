@@ -76,7 +76,9 @@ function ensurePr(branch, title, body) {
 
 // ---------- Senkron ----------
 function syncMainFastForward() {
-  try { if (!git("status", "--porcelain")) git("merge", "--ff-only", "-q", "origin/main"); } catch { /* ileri sarılamadı */ }
+  // Onay bekleyen dosyalar (LICENSE) ağacı "kirli" saydırıp ileri sarmayı sonsuza dek engellemesin; git ff-merge, o dosya uzakta da değiştiyse zaten reddeder.
+  const dirty = git("status", "--porcelain").split("\n").filter(Boolean).filter((l) => !NEEDS_APPROVAL.test(l.slice(3).replace(/^"|"$/g, "")));
+  try { if (!dirty.length) git("merge", "--ff-only", "-q", "origin/main"); } catch { /* ileri sarılamadı */ }
 }
 
 // auto/ dalına uzak main'i birleştir (squash-merge sonrası release commit'i vb.). Çakışmada geri al.

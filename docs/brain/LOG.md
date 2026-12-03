@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 03.12.2026 15:23 · main
+<!-- sig:c2NyaXB0cy9hdXRvLWNvbW1pdC5tanMsc2NyaXB0 -->
+- Alan: [[brain-maintenance]], [[testing]], [[ui-design]]
+- Kod (5): `scripts/auto-commit.mjs`, `scripts/brain.mjs`, `scripts/tests/autocommit.test.cjs`, `scripts/tests/topdocs.test.cjs`, `scripts/top-docs.mjs`
+- Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`
+- Durum: ✓ belgelendi
+
 ## 03.12.2026 15:19 · auto/20261203-121256
 <!-- sig:c2NyaXB0cy9icmFpbi5tanMsc2NyaXB0cy90b3At -->
 - Alan: [[brain-maintenance]], [[ui-design]], [[testing]]
@@ -274,11 +281,4 @@
 - Alan: [[ci-cd]]
 - Kod (4): `.github/ISSUE_TEMPLATE/bug_report.yml`, `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/test_session.yml`, `.github/ISSUE_TEMPLATE/user_story.yml`
 - Belge (8): `AGENT.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/qa-agile.md`, `docs/brain/qa/CHARTERS.md`, `docs/brain/qa/QA.md`, `docs/brain/qa/SMOKE.md`, `docs/brain/qa/SPRINTS.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 11:53 · auto/20261128-074543
-<!-- sig:c3JjL2NvbXBvbmVudHMvQ29tbWl0SGlzdG9yeU1l -->
-- Alan: [[ui-design]]
-- Kod (1): `src/components/CommitHistoryMenu.tsx`
-- Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
 - Durum: ✓ belgelendi
