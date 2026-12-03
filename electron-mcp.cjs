@@ -10,6 +10,8 @@ const path = require('path');
 const crypto = require('crypto');
 const { EventEmitter } = require('events');
 const childProcess = require('child_process');
+const { createGuard, explicitPrivate } = require('./electron-netguard.cjs');
+const DEFAULT_GUARD = createGuard();
 
 const PROTOCOL = '2025-06-18';
 const CLIENT_INFO = { name: 'novacode-studio', version: '1.0.0' };
@@ -63,6 +65,8 @@ function parseConfig(raw, source) {
       const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
       if (!(u.protocol === 'https:' || (u.protocol === 'http:' && loopback))) { bad('url'); continue; } // düz http yalnız yerel adreste
       def.url = u.toString();
+      if (v.allowPrivateNetwork !== undefined && typeof v.allowPrivateNetwork !== 'boolean') { bad('allowPrivateNetwork'); continue; }
+      def.allowPrivate = v.allowPrivateNetwork === true; // yalnız bu sunucu için özel ağa/yerel ağ alan adlarına çözülmeye izin (açık kullanıcı kararı)
     }
     const env = v.env === undefined ? {} : v.env;
     if (!isObj(env) || Object.entries(env).some(([k, x]) => !/^[A-Za-z_]\w*$/.test(k) || typeof x !== 'string' || x.length > 4000)) { bad('env'); continue; }
@@ -75,7 +79,7 @@ function parseConfig(raw, source) {
       if ((o.clientId !== undefined && (typeof o.clientId !== 'string' || o.clientId.length > 200)) || (o.scope !== undefined && (typeof o.scope !== 'string' || o.scope.length > 200))) { bad('oauth'); continue; }
       def.oauth = { clientId: o.clientId || '', scope: o.scope || '' };
     }
-    def.hash = fingerprint({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd, o: def.oauth });
+    def.hash = fingerprint({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd, o: def.oauth, p: def.allowPrivate });
     defs.push(def);
   }
   return { defs, errors };
@@ -156,6 +160,9 @@ class McpServer extends EventEmitter {
   }
 
   oauthKey() { return sha({ i: this.def.id, u: this.def.url }); }
+
+  /** Ağ koruması: IP değişmezi/localhost ya da açık allowPrivateNetwork ise özel ağa izin. */
+  allowPrivate() { return this.def.allowPrivate === true || explicitPrivate(this.def.url); }
 
   fail(err) {
     if (err && err.code === 'auth') {
@@ -305,10 +312,10 @@ class McpServer extends EventEmitter {
     if (this.session) headers['mcp-session-id'] = this.session;
     const oauth = this.def.oauth && this.mgr.oauth && !Object.keys(this.def.headers).some((k) => k.toLowerCase() === 'authorization') ? this.mgr.oauth : null;
     const post = async () => {
-      if (oauth) { const tok = await oauth.getAccessToken(this.oauthKey(), this.def.url); if (tok) headers.authorization = 'Bearer ' + tok; else delete headers.authorization; }
+      if (oauth) { oauth.allowPrivateFor(this.def.url, this.def.allowPrivate === true); const tok = await oauth.getAccessToken(this.oauthKey(), this.def.url); if (tok) headers.authorization = 'Bearer ' + tok; else delete headers.authorization; }
       const ctl = new AbortController();
       this.httpCtl = ctl;
-      return this.mgr.fetch(this.def.url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl.signal, redirect: 'error' });
+      return this.mgr.fetch(this.def.url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl.signal, redirect: 'error' }, { allowPrivate: this.allowPrivate() });
     };
     let res = await post();
     if (res.status === 401 && oauth) {
@@ -463,7 +470,7 @@ class McpServer extends EventEmitter {
     if (this.def.transport === 'http' && this.session) {
       const sid = this.session;
       this.session = '';
-      Promise.resolve().then(() => this.mgr.fetch(this.def.url, { method: 'DELETE', headers: { 'mcp-session-id': sid } })).catch(() => {});
+      Promise.resolve().then(() => this.mgr.fetch(this.def.url, { method: 'DELETE', headers: { 'mcp-session-id': sid } }, { allowPrivate: this.allowPrivate() })).catch(() => {});
     }
   }
 
@@ -480,13 +487,14 @@ class McpServer extends EventEmitter {
 }
 
 class McpManager extends EventEmitter {
-  constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null } = {}) {
+  constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null, guard = DEFAULT_GUARD } = {}) {
     super();
     this.oauth = oauth; // McpOAuth (electron-mcp-oauth.cjs); yoksa 401 düz hata sayılır
     this.userDir = userDir;
     this.getRoot = getRoot;
     this.spawn = spawn;
-    this.fetch = fetchImpl || ((...a) => fetch(...a));
+    // Varsayılan: ağ korumalı istek (alan adı çözümü + adres sabitleme + özel ağ yasağı); fetchImpl yalnız test içindir
+    this.fetch = fetchImpl || ((u, i, o) => guard.fetch(u, i, o));
     this.env = env;
     this.servers = new Map();
     this.errors = [];
@@ -603,6 +611,7 @@ class McpManager extends EventEmitter {
     if (!this.isTrusted(s.def)) return { ok: false, error: 'untrusted' };
     try {
       s.log('info', 'tarayıcıyla giriş başlatıldı');
+      this.oauth.allowPrivateFor(s.def.url, s.def.allowPrivate === true);
       await this.oauth.authorize(s.oauthKey(), s.def.url, { challenge: s.challenge, clientId: s.def.oauth.clientId, scope: s.def.oauth.scope });
       s.signedIn = true;
       s.log('info', 'giriş tamam');

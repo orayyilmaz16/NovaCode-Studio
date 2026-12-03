@@ -9,6 +9,7 @@ const crypto = require('crypto');
 const { McpManager } = require('../../electron-mcp.cjs');
 const { McpOAuth, isPrivateHost, b64u } = require('../../electron-mcp-oauth.cjs');
 const { createStore } = require('../../electron-mcp-store.cjs');
+const { createGuard } = require('../../electron-netguard.cjs');
 
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
@@ -193,6 +194,26 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const enc = createStore({ file: path.join(dir, 'tok2.bin'), app: {}, safeStorage: { isAsyncEncryptionAvailable: async () => true, encryptStringAsync: async (s) => xor(s), decryptStringAsync: async (b) => ({ result: Buffer.from([...b].map((c) => c ^ 0x5a)).toString() }) } });
   await enc.set('k', { access: 'sir-123' });
   ok(!fs.readFileSync(path.join(dir, 'tok2.bin')).includes('sir-123') && (await createStore({ file: path.join(dir, 'tok2.bin'), app: {}, safeStorage: { isAsyncEncryptionAvailable: async () => true, encryptStringAsync: async (s) => xor(s), decryptStringAsync: async (b) => ({ result: Buffer.from([...b].map((c) => c ^ 0x5a)).toString() }) } }).get('k')).access === 'sir-123', 'şifreli depo: dosyada düz metin yok, yeniden açılınca okunur');
+
+  // DNS katmanı: yetkilendirme sunucusu alan adı özel ağa çözülüyorsa reddedilir (IP değişmezi olmasa bile)
+  const dnsMap = { 'mcp.example.com': '93.184.216.34', 'auth.example.com': '10.9.9.9' };
+  const guardCalls = [];
+  const dnsGuard = createGuard({
+    resolve: async (h) => [{ address: dnsMap[h] || '93.184.216.34', family: 4 }],
+    transport: async (u) => {
+      guardCalls.push(u.hostname);
+      if (u.pathname === '/.well-known/oauth-protected-resource') return new Response(JSON.stringify({ authorization_servers: ['https://auth.example.com'] }), { status: 200, headers: { 'content-type': 'application/json' } });
+      if (u.hostname === 'auth.example.com') return new Response(JSON.stringify({ issuer: 'https://auth.example.com', authorization_endpoint: 'https://auth.example.com/authorize', token_endpoint: 'https://auth.example.com/token' }), { status: 200, headers: { 'content-type': 'application/json' } });
+      return new Response('{}', { status: 404 });
+    }
+  });
+  const oDns = mkOauth({ guard: dnsGuard });
+  const e7 = await oDns.discover('https://mcp.example.com/mcp', '').then(() => null, (e) => e);
+  ok(e7 && (e7.code === 'private' || /özel ağ/.test(e7.message)), 'OAuth: alan adı özel ağa çözülen yetkilendirme sunucusu reddedilir', e7 && e7.message);
+  ok(!guardCalls.includes('auth.example.com'), 'OAuth: reddedilen sunucuya hiç istek gitmez');
+  oDns.allowPrivateFor('https://mcp.example.com/mcp', true);
+  const meta = await oDns.discover('https://mcp.example.com/mcp', '').then((x) => x, (e) => ({ hata: e.message }));
+  ok(meta.token_endpoint === 'https://auth.example.com/token', 'OAuth: açık özel ağ izniyle keşif geçer', JSON.stringify(meta));
 
   m.stopAll();
   await sleep(50);

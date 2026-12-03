@@ -6,18 +6,19 @@
 // (SSRF); token günlüğe/arayüze verilmez; yönlendirme dinleyicisi yalnız 127.0.0.1, tek kullanımlık ve zaman aşımlı.
 const http = require('http');
 const crypto = require('crypto');
+const net = require('net');
+const { createGuard, isPrivateIp, explicitPrivate } = require('./electron-netguard.cjs');
 
 const b64u = (buf) => Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
+const DEFAULT_GUARD = createGuard();
 
-/** IP değişmezi özel/yerel ağdaysa true (alan adları burada çözülmez; belgelenen sınır). */
+/** Ad/IP değişmezi özel ya da yerel mi? (Alan adlarının DNS çözümü ayrıca ağ korumasında (electron-netguard) yapılır.) */
 function isPrivateHost(host) {
-  const h = host.toLowerCase();
-  if (LOOPBACK.has(h) || h.endsWith('.local') || h.endsWith('.internal')) return true;
-  const m = /^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(h);
-  if (m) { const [a, b] = [Number(m[1]), Number(m[2])]; return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168); }
-  return /^\[?(fc|fd|fe80)/i.test(h);
+  const h = String(host).toLowerCase().replace(/^\[|\]$/g, '');
+  if (LOOPBACK.has(h) || h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal')) return true;
+  return net.isIP(h) ? isPrivateIp(h) : false;
 }
 
 class OAuthError extends Error {
@@ -26,8 +27,10 @@ class OAuthError extends Error {
 
 class McpOAuth {
   /** store: { get(key) → obj|null, set(key, obj), del(key) } (zaman uyumsuz olabilir) */
-  constructor({ fetchImpl, openUrl, store, now = () => Date.now(), clientName = 'NovaCode Studio' }) {
-    this.fetch = fetchImpl || ((...a) => fetch(...a));
+  constructor({ fetchImpl, openUrl, store, now = () => Date.now(), clientName = 'NovaCode Studio', guard = DEFAULT_GUARD }) {
+    // Varsayılan: ağ korumalı istek (alan adı çözümü + adres sabitleme, özel ağ yasak). fetchImpl yalnız test içindir.
+    this.fetch = fetchImpl || ((u, i, o) => guard.fetch(u, i, o));
+    this.privateOk = new Set(); // kullanıcının açıkça özel ağa izin verdiği sunucu adresleri
     this.openUrl = openUrl;
     this.store = store;
     this.now = now;
@@ -35,14 +38,19 @@ class McpOAuth {
     this.flights = new Map();
   }
 
-  /** Uç nokta adresi doğrulaması: https; yalnız sunucu yerelse loopback http; yerel sunucu değilse özel ağ yasak. */
+  /** Bu sunucu için özel ağa izin var mı: adres açıkça IP/localhost ise ya da yapılandırmada allowPrivateNetwork verildiyse. */
+  allow(serverUrl) { return explicitPrivate(serverUrl) || this.privateOk.has(serverUrl); }
+  allowPrivateFor(serverUrl, on) { if (on) this.privateOk.add(serverUrl); else this.privateOk.delete(serverUrl); }
+  request(url, init, serverUrl) { return this.fetch(url, init, { allowPrivate: this.allow(serverUrl) }); }
+
+  /** Uç nokta adresi doğrulaması: https; http yalnız özel ağa izinli sunucuda ve loopback; izin yoksa özel ağ adresi yasak. */
   checkUrl(raw, serverUrl) {
     let u;
     try { u = new URL(String(raw)); } catch { throw new OAuthError('bad-url', 'geçersiz adres'); }
-    const serverLocal = LOOPBACK.has(new URL(serverUrl).hostname);
+    const ap = this.allow(serverUrl);
     if (u.username || u.password) throw new OAuthError('bad-url', 'kimlik bilgili adres');
-    if (u.protocol === 'https:' || (u.protocol === 'http:' && serverLocal && LOOPBACK.has(u.hostname))) {
-      if (!serverLocal && isPrivateHost(u.hostname)) throw new OAuthError('private', 'özel ağ adresi reddedildi');
+    if (u.protocol === 'https:' || (u.protocol === 'http:' && ap && LOOPBACK.has(u.hostname))) {
+      if (!ap && isPrivateHost(u.hostname)) throw new OAuthError('private', 'özel ağ adresi reddedildi');
       return u;
     }
     throw new OAuthError('bad-url', 'https gerekli');
@@ -50,7 +58,7 @@ class McpOAuth {
 
   async getJson(url, serverUrl) {
     this.checkUrl(url, serverUrl);
-    const res = await this.fetch(url, { headers: { accept: 'application/json' }, redirect: 'error' });
+    const res = await this.request(url, { headers: { accept: 'application/json' } }, serverUrl);
     if (!res.ok) throw new OAuthError('discovery', `HTTP ${res.status}`);
     const j = await res.json();
     if (!isObj(j)) throw new OAuthError('discovery', 'geçersiz üst veri');
@@ -82,10 +90,10 @@ class McpOAuth {
   async register(meta, redirectUri, serverUrl) {
     if (!meta.registration_endpoint) throw new OAuthError('no-client', 'sunucu dinamik kayıt sunmuyor; yapılandırmaya oauth.clientId ekle');
     this.checkUrl(meta.registration_endpoint, serverUrl);
-    const res = await this.fetch(meta.registration_endpoint, {
-      method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, redirect: 'error',
+    const res = await this.request(meta.registration_endpoint, {
+      method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ client_name: this.clientName, redirect_uris: [redirectUri], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], token_endpoint_auth_method: 'none' })
-    });
+    }, serverUrl);
     if (!res.ok) throw new OAuthError('register', `kayıt reddedildi (HTTP ${res.status})`);
     const j = await res.json();
     if (!isObj(j) || typeof j.client_id !== 'string') throw new OAuthError('register', 'geçersiz kayıt yanıtı');
@@ -94,7 +102,7 @@ class McpOAuth {
 
   async tokenRequest(meta, params, serverUrl) {
     this.checkUrl(meta.token_endpoint, serverUrl);
-    const res = await this.fetch(meta.token_endpoint, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' }, body: new URLSearchParams(params).toString(), redirect: 'error' });
+    const res = await this.request(meta.token_endpoint, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' }, body: new URLSearchParams(params).toString() }, serverUrl);
     let j = null;
     try { j = await res.json(); } catch { /* gövde yok */ }
     if (!res.ok || !isObj(j) || typeof j.access_token !== 'string') throw new OAuthError('token', `token alınamadı (${(isObj(j) && j.error) || 'HTTP ' + res.status})`);

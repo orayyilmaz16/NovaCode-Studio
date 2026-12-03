@@ -6,6 +6,7 @@ const os = require('os');
 const path = require('path');
 const http = require('http');
 const { McpManager, parseConfig, expand, scrub, fullToolName } = require('../../electron-mcp.cjs');
+const { createGuard } = require('../../electron-netguard.cjs');
 
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
@@ -158,6 +159,34 @@ const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
   const dead = await mh.start('user:web');
   ok(!dead.ok, 'HTTP: sunucu kapalıysa hata durumu');
   mh.stopAll();
+
+  // ---- ağ koruması entegrasyonu: uzak sunucu adı özel ağa çözülürse bağlanılmaz; açık izinle bağlanır ----
+  const hits = [];
+  const fakeGuard = createGuard({
+    resolve: async (h) => (h === 'dis.example.com' ? [{ address: '93.184.216.34', family: 4 }] : [{ address: '10.1.2.3', family: 4 }]),
+    transport: async (u, init, pin) => {
+      hits.push(pin && pin.address);
+      const b = init.body ? JSON.parse(init.body) : {};
+      const json = (r) => new Response(JSON.stringify({ jsonrpc: '2.0', id: b.id, result: r }), { status: 200, headers: { 'content-type': 'application/json' } });
+      if (b.id === undefined) return new Response(null, { status: 202 });
+      if (b.method === 'initialize') return json({ protocolVersion: '2025-06-18', capabilities: {}, serverInfo: { name: 'g', version: '1' } });
+      if (b.method === 'tools/list') return json({ tools: [] });
+      return json({});
+    }
+  });
+  const mg = new McpManager({ userDir: path.join(dir, 'ug'), getRoot: () => null, guard: fakeGuard });
+  mg.saveUserConfig(JSON.stringify({ servers: { dis: { url: 'https://dis.example.com/mcp' }, ic: { url: 'https://ic.example.com/mcp' }, icIzinli: { url: 'https://ic.example.com/mcp', allowPrivateNetwork: true } } }));
+  ok(parseConfig({ servers: { bad: { url: 'https://x.example.com/mcp', allowPrivateNetwork: 'evet' } } }, 'user').errors[0].error === 'allowPrivateNetwork', 'allowPrivateNetwork yalnız boolean olabilir');
+  const g1 = await mg.start('user:dis');
+  ok(g1.ok && hits[0] === '93.184.216.34', 'genel alan adlı uzak sunucu bağlanır, çözülen adrese sabitlenir');
+  hits.length = 0;
+  const g2 = await mg.start('user:ic');
+  ok(!g2.ok && /özel ağa çözülüyor/.test(g2.error) && hits.length === 0, 'özel ağa çözülen alan adı: bağlantı kurulmaz (hiç istek gitmez)', g2.error);
+  ok(mg.servers.get('user:ic').state === 'error', 'özel ağ reddi hata durumu olarak görünür');
+  const g3 = await mg.start('user:icIzinli');
+  ok(g3.ok && hits[0] === '10.1.2.3', 'allowPrivateNetwork:true ile (açık kullanıcı izni) özel ağdaki sunucuya bağlanır');
+  ok(parseConfig({ servers: { a: { url: 'https://a.example.com', allowPrivateNetwork: true }, b: { url: 'https://a.example.com' } } }, 'user').defs[0].hash !== parseConfig({ servers: { b: { url: 'https://a.example.com' } } }, 'user').defs[0].hash, 'allowPrivateNetwork güven parmak izine girer (değişince güven düşer)');
+  mg.stopAll();
 
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm MCP testleri geçti');
