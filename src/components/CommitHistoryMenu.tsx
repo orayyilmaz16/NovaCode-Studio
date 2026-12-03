@@ -101,7 +101,10 @@ export const CommitHistoryMenu: React.FC<Props> = ({ anchor, repo, branch, hasRe
     if (!api?.gitLog) { setFailed(true); setCommits([]); return; }
     setLoading(true);
     try {
-      const r = await api.gitLog(repo);
+      // Git paneliyle aynı tercih (varsayılan: tüm dallar); yalnız geçerli dal istenirse doğrusal liste gelir
+      let all = true;
+      try { all = localStorage.getItem('nova.git.histAll') !== '0'; } catch { /* depolama kapalı */ }
+      const r = await api.gitLog(repo, all ? 150 : 60, all);
       setCommits(r.success ? r.commits : []);
       setFailed(!r.success);
     } catch {
