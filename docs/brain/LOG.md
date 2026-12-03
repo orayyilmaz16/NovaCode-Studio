@@ -3,6 +3,20 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 03.12.2026 15:33 · auto/20261203-123147
+<!-- sig:fCxkb2NzL2JyYWluL0RFQ0lTSU9OUy5tZCx8LOKc -->
+- Alan: —
+- Kod (0): —
+- Belge (1): `docs/brain/DECISIONS.md`
+- Durum: ✓ yalnız belge değişti
+
+## 03.12.2026 15:31 · main
+<!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy9y -->
+- Alan: [[brain-maintenance]], [[versioning]], [[testing]]
+- Kod (4): `scripts/doc-sync.mjs`, `scripts/release.mjs`, `scripts/tests/release.test.cjs`, `scripts/tests/docsync.test.cjs`
+- Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`
+- Durum: ✓ belgelendi
+
 ## 03.12.2026 15:23 · main
 <!-- sig:c2NyaXB0cy9hdXRvLWNvbW1pdC5tanMsc2NyaXB0 -->
 - Alan: [[brain-maintenance]], [[testing]], [[ui-design]]
@@ -268,17 +282,3 @@
 - Kod (0): —
 - Belge (2): `AGENT.md`, `docs/brain/BACKLOG.md`
 - Durum: ✓ yalnız belge değişti
-
-## 28.11.2026 13:11 · auto/20261128-100940
-<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL0RFQ0lTSU9O -->
-- Alan: —
-- Kod (0): —
-- Belge (4): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/qa-agile.md`, `docs/brain/qa/SPRINTS.md`
-- Durum: ✓ yalnız belge değişti
-
-## 28.11.2026 13:09 · main
-<!-- sig:LmdpdGh1Yi9JU1NVRV9URU1QTEFURS9idWdfcmVw -->
-- Alan: [[ci-cd]]
-- Kod (4): `.github/ISSUE_TEMPLATE/bug_report.yml`, `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/test_session.yml`, `.github/ISSUE_TEMPLATE/user_story.yml`
-- Belge (8): `AGENT.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/qa-agile.md`, `docs/brain/qa/CHARTERS.md`, `docs/brain/qa/QA.md`, `docs/brain/qa/SMOKE.md`, `docs/brain/qa/SPRINTS.md`
-- Durum: ✓ belgelendi

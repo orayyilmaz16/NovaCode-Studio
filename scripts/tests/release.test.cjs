@@ -110,6 +110,18 @@ try {
   const notes = fs.readFileSync(path.join(d, 'release-notes', 'v1.4.0.md'), 'utf8');
   ok(/## Türkçe/.test(notes) && /## English/.test(notes) && /#### Yeni özellikler/.test(notes) && /#### New features/.test(notes) && /#### Düzeltmeler/.test(notes) && /#### Fixes/.test(notes) && /#### İyileştirmeler/.test(notes), 'release-notes TR+EN ve kategori başlıkları');
   ok(!/\[feat\]|\[fix\]|\[improve\]/.test(notes), 'etiketler notlara sızmaz');
+
+  // README/SECURITY sürüm blokları prepare ile birlikte güncellenir (etiket yokken ölü bağlantı olmaz)
+  {
+    const d3 = repo({ tr: ['[fix] **Hata:** düzeltildi'], en: ['[fix] **Bug:** fixed'] });
+    fs.writeFileSync(path.join(d3, 'README.md'), '# r\n<!-- latest:start -->\neski\n<!-- latest:end -->\n');
+    fs.writeFileSync(path.join(d3, 'SECURITY.md'), '# s\n<!-- supported:start -->\neski\n<!-- supported:end -->\n');
+    release(d3, 'prepare');
+    const rm = fs.readFileSync(path.join(d3, 'README.md'), 'utf8');
+    ok(rm.includes('**v1.3.1**') && rm.includes('(release-notes/v1.3.1.md)') && !rm.includes('eski'), 'prepare README sürüm bloğunu yeni sürüme ve yerel not dosyasına günceller', rm);
+    ok(fs.readFileSync(path.join(d3, 'SECURITY.md'), 'utf8').includes('**v1.3.1**'), 'prepare SECURITY sürüm bloğunu günceller');
+    ok(/throw new Error\(`README\/SECURITY blokları güncellenemedi/.test(fs.readFileSync(SCRIPT, 'utf8')), 'üst belge güncellemesi başarısız olursa prepare sessiz geçmez (kaynak)');
+  }
   const cl = fs.readFileSync(path.join(d, 'CHANGELOG.md'), 'utf8');
   ok(/## Unreleased\n\n### tr\n\n### en\n/.test(cl) && /## 1\.4\.0 - \d\d\.\d\d\.\d{4}\n<!-- level: minor -->/.test(cl) && /## 1\.3\.0 - 01\.01\.2026/.test(cl), 'CHANGELOG: boş Unreleased + yeni sürüm bölümü + eski sürüm korunur');
   const ver = fs.readFileSync(path.join(d, 'docs', 'brain', 'VERSIONS.md'), 'utf8');
