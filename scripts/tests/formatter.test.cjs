@@ -46,6 +46,17 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(C.parseConfigFile('package.json', '{"name":"x"}') === null && C.parseConfigFile('package.json', '{"prettier":"@acme/cfg"}') === null, 'package.json alansız / paylaşılan ayar dizesi: yok sayılır');
     ok(C.parseConfigFile('.prettierrc', 'semi: false') === null, 'YAML .prettierrc yok sayılır (kod/ayrıştırıcı çalıştırılmaz)');
 
+    // En küçük değişiklik aralığı: imleç/kaydırma korunsun diye yalnız değişen kısım yazılır
+    const me = F.minimalEdit;
+    ok(me('abc', 'abc') === null, 'minimalEdit: fark yok null');
+    const o1 = 'const a  =  1;\nlet b = 2;';
+    const n1 = 'const a = 1;\nlet b = 2;';
+    const m1 = me(o1, n1);
+    ok(m1 && o1.slice(0, m1.start) + m1.text + o1.slice(m1.end) === n1 && m1.end - m1.start < 6, 'minimalEdit: yalnız değişen aralık', JSON.stringify(m1));
+    const m2 = me('', 'x'); ok(m2 && m2.start === 0 && m2.end === 0 && m2.text === 'x', 'minimalEdit: boştan eklemeye');
+    const m3 = me('aXa', 'aa'); ok(m3 && m3.start === 1 && m3.end === 2 && m3.text === '', 'minimalEdit: silme');
+    const m4 = me('aaa', 'aaaa'); ok(m4 && 'aaa'.slice(0, m4.start) + m4.text + 'aaa'.slice(m4.end) === 'aaaa', 'minimalEdit: tekrarlı karakterde çakışmaz');
+
     // Ayarlara yönlendirme: kategori kimliği ya da tek ayar kimliği (kategori + satıra odak) çözülür
     const N = await vite.ssrLoadModule('/src/services/settingsNav.ts');
     const rt = N.resolveSettingsTarget;

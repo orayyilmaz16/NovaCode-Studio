@@ -699,7 +699,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
   const rows = SCHEMA.filter((d) => d.category === current.id && !d.hidden);
 
   return (
-    <div className="@container animate-fade-in flex flex-col flex-1 h-full min-w-0 bg-nv-editor select-none">
+    <div className="@container flex flex-col flex-1 h-full min-w-0 bg-nv-editor select-none">
       <header className="flex items-center gap-2 @md:gap-4 h-12 px-3 @md:px-6 border-b border-nv-border shrink-0">
         <h1 className="text-[15px] @md:text-[16px] font-normal text-zinc-100 whitespace-nowrap">{t('setTitle')}</h1>
         <div className="relative flex-1 min-w-0 max-w-[460px]">
@@ -763,7 +763,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                 })
               )
             ) : (
-              <section key={current.id} className="animate-fade-in">
+              <section key={current.id}>
                 <h2 className="text-[20px] font-light text-zinc-100 mb-3">{tk(current.labelKey)}</h2>
                 {current.id === 'editor' && <EditorPreview />}
                 {rows.map((d, i) => (

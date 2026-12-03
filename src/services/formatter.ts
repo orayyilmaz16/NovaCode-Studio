@@ -77,3 +77,18 @@ export async function formatWithPrettier(text: string, fileName: string, o: Form
     return null; // sözdizimi hatası: dosyaya dokunulmaz
   }
 }
+
+/**
+ * Eski ve yeni metin arasındaki en küçük tek değişiklik aralığı (ortak başlangıç ve son eki atar).
+ * Düzenleyiciye yalnız gerçekten değişen kısım yazılır: belgenin tamamı yeniden yazılmadığı için imleç, kaydırma ve seçim yerinde kalır.
+ * Dönen `start`/`end` eski metindeki karakter konumlarıdır; `text` yerine yazılacak metindir. Fark yoksa null.
+ */
+export function minimalEdit(before: string, after: string): { start: number; end: number; text: string } | null {
+  if (before === after) return null;
+  const max = Math.min(before.length, after.length);
+  let a = 0;
+  while (a < max && before.charCodeAt(a) === after.charCodeAt(a)) a++;
+  let b = 0;
+  while (b < max - a && before.charCodeAt(before.length - 1 - b) === after.charCodeAt(after.length - 1 - b)) b++;
+  return { start: a, end: before.length - b, text: after.slice(a, after.length - b) };
+}

@@ -1957,14 +1957,14 @@ export function App() {
 
       {/* Ayarlar: uygulamanın üstünde, ayrı pencere (z-katmanı: bkz. ui-design.md → Katman sırası) */}
       {showSettings && (
-        <div className="app-no-drag fixed inset-0 z-[150] flex items-center justify-center bg-black/65 p-3 sm:p-6 animate-editor-in" onMouseDown={() => setShowSettings(false)}>
+        <div className="app-no-drag fixed inset-0 z-[150] flex items-center justify-center bg-black/65 p-3 sm:p-6" onMouseDown={() => setShowSettings(false)}>
           <div
             ref={settingsRef}
             role="dialog"
             aria-modal="true"
             aria-label={t('setTitle')}
             onMouseDown={(e) => e.stopPropagation()}
-            className="animate-dialog flex w-[min(1120px,100%)] h-[min(780px,100%)] rounded-xl border border-nv-border bg-nv-editor overflow-hidden"
+            className="flex w-[min(1120px,100%)] h-[min(780px,100%)] rounded-xl border border-nv-border bg-nv-editor overflow-hidden"
           >
             <LazyPanel><SettingsPage onClose={() => setShowSettings(false)} onOpenExtensions={() => { setShowSettings(false); pickSidebarForce('extensions'); }} /></LazyPanel>
           </div>

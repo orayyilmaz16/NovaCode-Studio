@@ -4,6 +4,8 @@
 
 ### tr
 
+- [fix] **Biçimlendirirken imleç kaymıyor:** Ctrl+S ya da Prettier çalışınca imleç satır başına atlamaz, satırlar boyunca kayma animasyonu oynamaz; yalnız değişen kısım güncellenir, imleç ve kaydırma yerinde kalır.
+- [improve] **Daha sabit Ayarlar penceresi:** Açılışta ve kategori değiştirirken solma animasyonları kaldırıldı.
 - [fix] **Ayarlara doğru yönlendirme:** Bir yerden "Ayarlar"a gittiğinde artık ilgili kategori açılıyor (daha önce bazı yerlerde hep ilk sayfa açılıyordu); tek bir ayara yönlendirilince satıra kaydırılıp kısa süre vurgulanıyor.
 - [improve] **Tüm dosyayı tek seferde biçimlendir:** Shift+Alt+F ve "seçimi biçimlendir" artık satır bazlı değil, dosyanın tamamını Prettier ile biçimlendirir; biçimlendirme göstergesi animasyonsuz ve sade.
 - [feat] **Kayıtta Prettier ve canlı durum simgesi:** Ctrl+S artık varsayılan olarak kodu biçimlendirir. Durum çubuğundaki Prettier simgesi kapalıyken çizgili görünür, biçimlendirirken hareket eder, bitince onay, hata olunca uyarı gösterir; üzerine gelince kayıtta biçimlendirmeyi açıp kapatabilir, şimdi biçimlendirebilir ve ayarlara gidebilirsin.
@@ -12,6 +14,8 @@
 
 ### en
 
+- [fix] **Cursor no longer jumps while formatting:** When Ctrl+S or Prettier runs, the cursor does not jump to the line start or glide across lines; only the changed part is updated and the cursor and scroll position stay put.
+- [improve] **More stable Settings window:** Fade animations on open and when switching categories were removed.
 - [fix] **Settings links go to the right place:** Opening Settings from somewhere now lands on the relevant category (some entry points always opened the first page); linking to a single setting scrolls to it and highlights it briefly.
 - [improve] **Format the whole file at once:** Shift+Alt+F and "format selection" now format the entire file with Prettier instead of line by line; the format indicator is plain, with no animation.
 - [feat] **Prettier on save and a live status icon:** Ctrl+S now formats your code by default. The Prettier icon in the status bar is struck through when off, animates while formatting, shows a check when done and a warning on errors; hover it to toggle format on save, format now or open the settings.

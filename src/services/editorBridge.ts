@@ -1,6 +1,6 @@
 // Etkin Monaco düzenleyicisine köprü: komut paleti, menüler ve yapay zekâ düzenleyiciye buradan ulaşır.
 // Düzenleyici EditorArea içinde kaydedilir; yoksa işlevler sessizce boş döner.
-import { formatWithPrettier, prettierParserFor } from './formatter';
+import { formatWithPrettier, minimalEdit, prettierParserFor, type FormatResult } from './formatter';
 import { loadProjectConfig } from './formatConfig';
 import { setFormatState } from './formatStatus';
 
@@ -16,6 +16,11 @@ type Ed = {
   trigger: (src: string, id: string, payload?: unknown) => void;
   getContribution: (id: string) => { insert?: (tpl: string) => void } | null;
   getAction?: (id: string) => { run: () => Promise<void> } | null;
+  getRawOptions?: () => { cursorSmoothCaretAnimation?: string; smoothScrolling?: boolean };
+  updateOptions?: (o: Record<string, unknown>) => void;
+  getScrollTop?: () => number;
+  getScrollLeft?: () => number;
+  setScrollPosition?: (p: { scrollTop?: number; scrollLeft?: number }, type?: number) => void;
 };
 
 let editor: Ed | null = null;
@@ -87,6 +92,27 @@ interface FmtModel {
   getOptions: () => { tabSize: number; insertSpaces: boolean };
 }
 
+/**
+ * Biçimlendirilmiş metni düzenleyiciye uygular: yalnız değişen aralık yazılır (tek geri alma adımı), imleç Prettier'ın
+ * eşlediği konuma konur, kaydırma olduğu yerde kalır. Sırasında yumuşak imleç ve yumuşak kaydırma kapatılır; imleç satır başına
+ * ya da başka satıra "kaymaz", animasyon görünmez. Ayar kısa süre sonra eski değerine döner.
+ */
+function applyFormatted(model: FmtModel, before: string, res: FormatResult) {
+  const ed = editor;
+  const e = minimalEdit(before, res.text);
+  if (!ed || !e) return;
+  const raw = ed.getRawOptions?.();
+  const top = ed.getScrollTop?.();
+  const left = ed.getScrollLeft?.();
+  ed.updateOptions?.({ cursorSmoothCaretAnimation: 'off', smoothScrolling: false });
+  const from = model.getPositionAt(e.start);
+  const to = model.getPositionAt(e.end);
+  ed.executeEdits('nova-format', [{ range: { startLineNumber: from.lineNumber, startColumn: from.column, endLineNumber: to.lineNumber, endColumn: to.column }, text: e.text }]);
+  ed.setPosition(model.getPositionAt(res.cursorOffset));
+  if (top !== undefined) ed.setScrollPosition?.({ scrollTop: top, scrollLeft: left }, 1); // 1 = ScrollType.Immediate
+  setTimeout(() => ed.updateOptions?.({ cursorSmoothCaretAnimation: raw?.cursorSmoothCaretAnimation ?? 'off', smoothScrolling: raw?.smoothScrolling ?? false }), 250);
+}
+
 /** Biçimlendirme ayarları: App kaydeder (Ayarlar bağlamı bu modülden bağımsız kalır); proje ayar dosyası verilen alanları ezer. */
 export interface FormatSettings {
   printWidth?: number; semi?: boolean; singleQuote?: boolean; trailingComma?: 'all' | 'es5' | 'none'; useProjectConfig?: boolean;
@@ -122,10 +148,7 @@ export async function formatActiveDocument(timeoutMs = 3000): Promise<string | n
       if (!res) { setFormatState('error'); return null; } // hata ya da süre: dosyaya dokunma
       // Biçimlendirme sürerken kullanıcı yazdıysa eski sonucu uygulama
       if (model.getValue() !== before) { setFormatState('idle'); return null; }
-      if (res.text !== before) {
-        editor.executeEdits('nova-format', [{ range: model.getFullModelRange(), text: res.text }]);
-        editor.setPosition(model.getPositionAt(res.cursorOffset));
-      }
+      applyFormatted(model, before, res);
       setFormatState('done');
       return res.text;
     }
