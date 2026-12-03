@@ -4,8 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.12.4** (patch, 03.12.2026) · notlar `release-notes/v1.12.4.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Düzeltmeler: Durum çubuğu geçmişinde dallar
+**Son sürüm v1.13.0** (minor, 03.12.2026) · notlar `release-notes/v1.13.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Kayıtta Prettier ve canlı durum simgesi
+- Yeni özellikler: Prettier ile biçimlendirme
+- Düzeltmeler: Biçimlendirirken imleç kaymıyor
+- Düzeltmeler: Ayarlara doğru yönlendirme
+- İyileştirmeler: Daha sabit Ayarlar penceresi
+- … ve 2 madde daha (`release-notes/v1.13.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
