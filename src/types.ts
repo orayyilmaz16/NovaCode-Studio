@@ -403,6 +403,18 @@ export interface ElectronBridge {
     commitMessageCancel: () => Promise<{ success: boolean }>;
     onEvent: (callback: (ev: AiEvent) => void) => () => void;
   };
+  mcp?: {
+    list: () => Promise<{ servers: McpServerInfo[]; errors: { source: string; name: string; error: string; file?: string }[] }>;
+    start: (id: string) => Promise<{ ok: boolean; error?: string }>;
+    stop: (id: string) => Promise<{ ok: boolean }>;
+    restart: (id: string) => Promise<{ ok: boolean; error?: string }>;
+    trust: (id: string, allow: boolean) => Promise<{ ok: boolean }>;
+    logs: (id: string) => Promise<{ t: number; k: string; m: string }[]>;
+    getConfig: () => Promise<{ text: string; path: string }>;
+    saveConfig: (text: string) => Promise<{ ok: boolean; errors: { name: string; error: string }[] }>;
+    report: () => Promise<string>;
+    onEvent: (cb: (ev: { type: 'state'; servers: McpServerInfo[] } | { type: 'give-up'; id: string; error: string }) => void) => () => void;
+  };
   lsp?: {
     status: (lang: string) => Promise<{ supported: boolean; name?: string; available?: boolean; hint?: string; state?: string }>;
     start: (lang: string) => Promise<{ success: boolean; error?: string; name?: string; hint?: string; triggers?: string[]; signatureTriggers?: string[] }>;
@@ -576,4 +588,19 @@ declare global {
   }
   // vite.config.ts içinde package.json'dan enjekte edilir
   const __APP_VERSION__: string;
+}
+
+export interface McpServerInfo {
+  id: string;
+  name: string;
+  source: 'user' | 'workspace';
+  transport: 'stdio' | 'http';
+  target: string;
+  disabled: boolean;
+  trusted: boolean;
+  state: 'stopped' | 'starting' | 'ready' | 'error';
+  error: string;
+  info: { name: string; version: string; protocol: string; instructions: string } | null;
+  tools: { name: string; title: string; description: string; readOnly: boolean; destructive: boolean }[];
+  attempt: number;
 }

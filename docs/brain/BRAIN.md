@@ -42,6 +42,7 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 | [[lsp]] | Dil sunucuları (Python, Rust, Go, C/C++ ...): tamamlama, hover, tanım, tanılama |
 | [[text-buffer]] | Piece table metin tamponu ve ajan `edit_lines` aracı |
 | [[ai-assistant]] | Yapay zekâ paneli: sağlayıcılar, Ask/Agent, araçlar, oturumlar, görsel, dikte, özel komutlar |
+| [[mcp]] | MCP istemcisi: sunucu yaşam döngüsü, güven, araçların AI ajanına verilmesi, ayarlar sayfası |
 | [[explorer]] | Gezgin: filtre, sıralama, sürükle-bırak taşıma, görünüm seçenekleri, güvenlik |
 | [[updates]] | Güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; yayın hattı |
 | [[preview]] | Önizleme (HTML/SVG/MD, localhost), Çalıştır (F5), çalıştırma ayarları |
@@ -64,3 +65,4 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 - Yeni aksiyon = `docs/brain/actions/<ad>.md` + bu tabloya satır. Tutarlılığı `npm run brain:check` denetler.
 - **Her değişiklik belgelenir:** kod değişen tur, ilgili aksiyon/karar/CHANGELOG güncellenmeden bitmez; `Stop` hook denetler ([[doc-sync]]). [[LOG]] otomatik yazılır.
 - [[STATE]] elle düzenlenmez; `npm run brain` (veya her Claude turu sonundaki hook) yeniden üretir.
+

@@ -85,3 +85,6 @@ Graphify, repoya kurulu bir **GitHub App'i** (`graphify-labs[bot]`); uygulamanı
   - **Eksikler:** KVKK'ya özel madde, hukuki sebep ve App'in izin kapsamı yazılı değil. **DPA talebi 02.12.2026'da e-postayla gönderildi** (DPA, aktarım mekanizması, kod için konum, PR saklaması, App izinleri, silme kanalı); yanıt bekleniyor, gelince bu bölüm doldurulur. Açık iş: App izinlerini GitHub → Settings → Applications'tan kontrol eder.
 - **Kural:** private repoya veya gerçek kişisel veri içeren dosyaya App izni verilmez; App izinleri yalnız bu repo ve en az gerekli (PR okuma + yorum/check yazma). Gizli bir değer yanlışlıkla commit edilirse önce anahtar yenilenir. Copilot incelemesi kota dolunca atlanır (hata değil); Graphify incelemesi geçerli kalır. Bu bir inceleme yardımıdır, insan onayının yerine geçmez.
 - `PRIVACY.md` değişmez: o metin uygulamanın veri akışını anlatır, geliştirme aracı değil.
+
+## MCP (04.12.2026)
+Proje klasöründeki MCP sunucusu kullanıcı güvenmeden çalıştırılmaz (tanım değişirse güven düşer); alt süreç ortamı süzülür; araç çağrıları onaya bağlıdır; günlük/rapor gizli değerlerden temizlenir. Araç verisi kullanıcının tanımladığı sunucuya gider. Ayrıntı: [[mcp]].

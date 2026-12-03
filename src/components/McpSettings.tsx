@@ -1,0 +1,153 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronDown, Copy, Play, RotateCw, ShieldCheck, ShieldOff, Square } from 'lucide-react';
+import { t, type TextKey } from '../i18n/uiText';
+import '../i18n/uiTextMcp';
+import type { McpServerInfo } from '../types';
+
+const tk = (key: string) => t(key as TextKey);
+const SAMPLE = {
+  servers: {
+    'ornek-sunucu': { command: 'npx', args: ['-y', '@modelcontextprotocol/server-everything'] },
+    'uzak-ornek': { url: 'https://example.com/mcp', headers: { Authorization: 'Bearer ${env:MCP_TOKEN}' } }
+  }
+};
+
+type Log = { t: number; k: string; m: string };
+
+const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }> = ({ s, index, gaveUp }) => {
+  const api = window.electronAPI?.mcp;
+  const [open, setOpen] = useState(false);
+  const [logs, setLogs] = useState<Log[]>([]);
+  const [busy, setBusy] = useState(false);
+  const loadLogs = useCallback(async () => { setLogs((await api?.logs(s.id)) ?? []); }, [api, s.id]);
+  // Günlük açıkken durum değişince yenilenir
+  useEffect(() => { if (open) void loadLogs(); }, [open, s.state, s.tools.length, loadLogs]);
+  const run = async (fn: () => Promise<unknown>) => { setBusy(true); try { await fn(); } finally { setBusy(false); } };
+  const running = s.state === 'ready' || s.state === 'starting';
+  const btn = 'motion-press settings-chip h-7 px-2.5 rounded-md border border-nv-border text-[12px] text-zinc-300 inline-flex items-center gap-1.5 disabled:opacity-50';
+  return (
+    <div className="settings-group rounded-lg border border-nv-border bg-nv-side/40" style={{ ['--i' as string]: Math.min(index, 6) } as React.CSSProperties}>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+        <span className="mcp-dot" data-state={s.disabled ? 'stopped' : s.state} aria-hidden />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2 text-[13px] text-zinc-100">
+            <span className="truncate">{s.name}</span>
+            <span className="text-[10px] px-1.5 rounded bg-zinc-800 text-zinc-400">{s.source === 'user' ? tk('mcpSrcUser') : tk('mcpSrcWs')}</span>
+            <span className="text-[10px] px-1.5 rounded bg-zinc-800 text-zinc-400 uppercase">{s.transport}</span>
+            {s.info?.version && <span className="text-[10.5px] text-zinc-500">{s.info.name} {s.info.version}</span>}
+          </div>
+          <div className="mt-0.5 text-[11.5px] text-zinc-500 truncate" title={s.target}>{s.target}</div>
+          {s.state === 'error' && <div className="mt-1 text-[11.5px] text-rose-300 break-words">{s.error}{s.attempt > 0 && !gaveUp ? ` · ${tk('mcpRetry')} ${s.attempt}/5` : ''}</div>}
+          {gaveUp && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpGaveUp')}</div>}
+          {!s.trusted && !s.disabled && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpUntrusted')}</div>}
+        </div>
+        <span className="text-[11px] text-zinc-400 tabular-nums">{s.disabled ? tk('mcpDisabled') : tk(`mcpState_${s.state}`)}{s.state === 'ready' ? ` · ${s.tools.length} ${tk('mcpTools')}` : ''}</span>
+        <div className="flex items-center gap-1.5">
+          {!s.trusted && !s.disabled && (
+            <button className={btn} disabled={busy} onClick={() => run(async () => { await api?.trust(s.id, true); await api?.start(s.id); })}><ShieldCheck size={13} />{tk('mcpTrust')}</button>
+          )}
+          {s.trusted && !s.disabled && !running && <button className={btn} disabled={busy} onClick={() => run(() => api!.start(s.id))}><Play size={13} />{tk('mcpStart')}</button>}
+          {running && <button className={btn} disabled={busy} onClick={() => run(() => api!.restart(s.id))}><RotateCw size={13} />{tk('mcpRestart')}</button>}
+          {running && <button className={btn} disabled={busy} onClick={() => run(() => api!.stop(s.id))}><Square size={12} />{tk('mcpStop')}</button>}
+          {s.source === 'workspace' && s.trusted && <button className={btn} disabled={busy} onClick={() => run(() => api!.trust(s.id, false))} title={tk('mcpRevoke')} aria-label={tk('mcpRevoke')}><ShieldOff size={13} /></button>}
+          <button className="icon-btn w-7! h-7!" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={tk('mcpLogs')} title={tk('mcpLogs')}>
+            <ChevronDown size={14} className="transition-transform" style={{ transform: open ? 'rotate(180deg)' : undefined }} />
+          </button>
+        </div>
+      </div>
+      {open && (
+        <div className="settings-pane border-t border-nv-border px-4 py-3">
+          {s.tools.length > 0 && (
+            <div className="mb-3 flex flex-wrap gap-1.5">
+              {s.tools.map((x) => (
+                <span key={x.name} title={x.description} className="text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300">
+                  {x.title || x.name} <span className="text-zinc-500">{x.readOnly ? tk('mcpReadOnly') : tk('mcpAsk')}</span>
+                </span>
+              ))}
+            </div>
+          )}
+          <div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">{tk('mcpLogs')}</div>
+          <pre className="max-h-44 overflow-auto rounded-md bg-nv-editor/70 p-2 text-[11px] leading-relaxed text-zinc-400 select-text whitespace-pre-wrap break-words">
+            {logs.length ? logs.slice(-60).map((l) => `${new Date(l.t).toLocaleTimeString()} ${l.k}: ${l.m}`).join('\n') : tk('mcpNoLogs')}
+          </pre>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const McpSettings: React.FC = () => {
+  const api = window.electronAPI?.mcp;
+  const [servers, setServers] = useState<McpServerInfo[]>([]);
+  const [cfgErrors, setCfgErrors] = useState<{ source: string; name: string; error: string }[]>([]);
+  const [gaveUp, setGaveUp] = useState<Record<string, boolean>>({});
+  const [text, setText] = useState('');
+  const [cfgPath, setCfgPath] = useState('');
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  const load = useCallback(async () => {
+    if (!api) return;
+    const r = await api.list();
+    setServers(r.servers);
+    setCfgErrors(r.errors);
+    const c = await api.getConfig();
+    setText(c.text);
+    setCfgPath(c.path);
+  }, [api]);
+  useEffect(() => { void load(); }, [load]);
+  useEffect(() => api?.onEvent((ev) => {
+    if (ev.type === 'state') { setServers(ev.servers); setGaveUp((g) => { const n = { ...g }; for (const s of ev.servers) if (s.state === 'ready' || s.state === 'starting') delete n[s.id]; return n; }); }
+    else setGaveUp((g) => ({ ...g, [ev.id]: true }));
+  }), [api]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const flash = (ok: boolean, m: string) => { setMsg({ ok, text: m }); clearTimeout(timer.current); timer.current = setTimeout(() => setMsg(null), 2600); };
+
+  if (!api) return <p className="text-[12px] text-zinc-500">{tk('mcpWebOnly')}</p>;
+
+  const save = async () => {
+    const r = await api.saveConfig(text);
+    if (r.ok) { flash(true, tk('mcpSaved')); await load(); } else flash(false, `${tk('mcpInvalid')}: ${r.errors.map((e) => `${e.name || '-'} (${e.error})`).join(', ')}`);
+  };
+  const copyReport = async () => { await navigator.clipboard.writeText(await api.report()); flash(true, tk('mcpCopied')); };
+  const btn = 'motion-press settings-chip h-7 px-3 rounded-md border border-nv-border text-[12px] text-zinc-300 inline-flex items-center gap-1.5';
+
+  return (
+    <div className="space-y-6">
+      <p className="text-[12px] text-zinc-500 leading-relaxed max-w-[620px]">{tk('mcpIntro')}</p>
+
+      <section>
+        <h3 className="mb-1.5 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">{tk('mcpServers')} <span className="text-[10.5px] font-normal text-zinc-600">{servers.length}</span></h3>
+        {servers.length === 0 ? (
+          <p className="text-[12.5px] text-zinc-500 rounded-lg border border-dashed border-nv-border px-4 py-5">{tk('mcpNone')}</p>
+        ) : (
+          <div className="space-y-2">{servers.map((s, i) => <ServerCard key={s.id} s={s} index={i} gaveUp={!!gaveUp[s.id]} />)}</div>
+        )}
+        {cfgErrors.length > 0 && (
+          <p className="mt-2 text-[11.5px] text-rose-300">{tk('mcpInvalid')}: {cfgErrors.map((e) => `${e.name || e.source} (${e.error})`).join(', ')}</p>
+        )}
+      </section>
+
+      <section>
+        <h3 className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">{tk('mcpConfig')}</h3>
+        <p className="mb-2 text-[11.5px] text-zinc-500 leading-relaxed max-w-[620px]">{tk('mcpConfigHint')}</p>
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          spellCheck={false}
+          aria-label={tk('mcpConfig')}
+          className="w-full h-44 rounded-lg border border-nv-border bg-nv-editor/70 p-3 font-mono text-[12px] text-zinc-300 outline-none focus:border-indigo-400 transition-colors select-text resize-y"
+        />
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <button className={btn} onClick={() => void save()}>{tk('mcpSave')}</button>
+          <button className={btn} onClick={() => setText(JSON.stringify(SAMPLE, null, 2))}>{tk('mcpSample')}</button>
+          <button className={btn} onClick={() => void load()}><RotateCw size={12} />{tk('mcpReload')}</button>
+          <button className={btn} onClick={() => void copyReport()}><Copy size={12} />{tk('mcpReport')}</button>
+          {msg && <span className={`settings-count text-[12px] ${msg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>{msg.text}</span>}
+        </div>
+        <p className="mt-2 text-[11px] text-zinc-600 break-all">{cfgPath}</p>
+        <p className="mt-1 text-[11px] text-zinc-600 max-w-[620px]">{tk('mcpReportNote')}</p>
+      </section>
+    </div>
+  );
+};

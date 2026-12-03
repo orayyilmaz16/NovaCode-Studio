@@ -14,6 +14,7 @@ import {
   Info,
   ShieldCheck,
   Search,
+  Plug,
   RotateCcw,
   X,
   Download,
@@ -24,6 +25,7 @@ import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAi'; // AI ve ayar metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextComp'; // AI kod tamamlama ayar metinleri
 import '../i18n/uiTextTheme'; // renk teması, ek vurgu ve yazı tipi metinleri
+import '../i18n/uiTextMcp'; // MCP sunucu ayarları metinleri
 import '../i18n/uiTextDev'; // hata ayıklama/terminal ayar metinleri (gecikmeli yüklenen ek sözlük)
 import { useSettingValue, useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
 import { getPalette } from '../services/palettes';
@@ -31,6 +33,7 @@ import { peekSettingsTarget, clearSettingsTarget, SETTINGS_GOTO_EVENT } from '..
 import { buildIndex, searchIndex, tokenize, highlightRanges } from '../services/settingsSearch';
 import { useUpdate } from '../services/updateService';
 import { ErrorBoundary } from './ErrorBoundary';
+import { McpSettings } from './McpSettings';
 const KeybindingsEditor = lazy(() => import('./KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
 import { BUILTIN_THEMES, extThemeName, listExtThemes, uninstallExt, useActiveEditorTheme, useExtensions, setMonacoForExtensions } from '../services/extensionsService';
 import { saveCollabToken, useCollabToken } from '../services/useCollabToken';
@@ -62,7 +65,8 @@ const ICONS: Record<string, React.ReactNode> = {
   Puzzle: <Puzzle size={16} />,
   Keyboard: <Keyboard size={16} />,
   Info: <Info size={16} />,
-  ShieldCheck: <ShieldCheck size={16} />
+  ShieldCheck: <ShieldCheck size={16} />,
+  Plug: <Plug size={16} />
 };
 
 const tk = (key: string) => t(key as TextKey);
@@ -907,6 +911,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                   </>
                 )}
                 {current.id === 'extensions' && <ExtensionsSettings onOpenStore={onOpenExtensions} />}
+                {current.id === 'mcp' && <McpSettings />}
                 {current.id === 'trust' && <TrustSettings />}
                 {current.id === 'shortcuts' && <Shortcuts />}
                 {current.id === 'about' && <About />}

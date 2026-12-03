@@ -437,6 +437,7 @@ async function openWorkspace(folderPath) {
   if (!isDir) throw new Error('Seçilen klasör bulunamadı veya erişilemiyor.');
   startFileWatcher(folderPath);
   workspaceRoot = folderPath;
+  if (mcpManager) { mcpManager.stopAll(); mcpManager.reload(); mcpManager.startAll().catch(() => {}); } // klasör değişince çalışma klasörü sunucuları yeniden uzlaştırılır
   await pushRecent(folderPath);
   return {
     rootPath: folderPath,
@@ -781,6 +782,7 @@ localHistory.register({ ipcMain, fromMain });
 let debugModule = null;
 let lspModule = null;
 let aiModule = null;
+let mcpManager = null; // MCP istemcisi (docs/brain/actions/mcp.md)
 let deferredLoaded = false;
 function registerDeferredModules() {
   if (deferredLoaded) return;
@@ -792,8 +794,11 @@ function registerDeferredModules() {
   debugModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   lspModule = require('./electron-lsp.cjs');
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
+  mcpManager = require('./electron-mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData') });
+  mcpManager.reload();
+  mcpManager.startAll().catch(() => {}); // kullanıcı + güvenilen çalışma klasörü sunucuları; hata biri diğerini durdurmaz
   aiModule = require('./electron-ai.cjs');
-  aiModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot, runGit: runGitCommand, github, isValidPath: withinWorkspace });
+  aiModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot, runGit: runGitCommand, github, isValidPath: withinWorkspace, getMcp: () => mcpManager });
 }
 
 // ----------------------------------------------------
@@ -816,6 +821,7 @@ app.on('will-quit', () => {
   callIfFn(aiModule, 'stopWhisper');
   callIfFn(aiModule, 'killAll');   // ajan komutları (B kancası; yoksa atlanır)
   callIfFn(aiModule, 'stopAll');
+  callIfFn(mcpManager, 'stopAll');
   callIfFn(debugModule, 'killSync');
   callIfFn(ptyModule, 'stopAll');
   callIfFn(ssh, 'disconnectAll');

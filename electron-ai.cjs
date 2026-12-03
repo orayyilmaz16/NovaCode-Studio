@@ -290,6 +290,7 @@ async function runTool(name, input, ctx) {
       });
     }
     default:
+      if (name.startsWith('mcp__') && ctx.mcp) return clip(await ctx.mcp.callFromAgent(name, input, { approve, signal: ctx.signal }));
       throw new Error('Bilinmeyen araç: ' + name);
   }
 }
@@ -758,7 +759,7 @@ async function completeCode(req, signal) {
 }
 
 // ---------- IPC ----------
-function register({ getWindow, getRoot, runGit, github, isValidPath }) {
+function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
   const send = (channel, payload) => {
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send(channel, payload);
@@ -844,10 +845,14 @@ function register({ getWindow, getRoot, runGit, github, isValidPath }) {
       const total = { in: 0, out: 0 };
       const maxSteps = Math.min(40, Math.max(5, Math.round(Number(req.maxSteps)) || MAX_STEPS));
 
+      // MCP araçları: hazır sunucuların araçları ajana eklenir (adı mcp__sunucu__araç); çağrı onay kurallarına tabidir
+      const mcpTools = agent && getMcp && getMcp() ? getMcp().toolDefs().map(({ name, description, input_schema }) => ({ name, description, input_schema })) : [];
+      ctx.mcp = getMcp ? getMcp() : null;
+      ctx.signal = run.abort.signal;
       let nudges = 0; // küçük modeller araç çıktısından sonra boş/yarım dönebilir: en çok 3 kez "devam et" uyarısı
       let lastCmdFailed = false;
       for (let step = 0; step < (agent ? maxSteps : 1); step++) {
-        const turn = await call(cfg, system, messages, agent ? TOOLS : null, (text) => emit({ type: 'text', text }), run.abort.signal);
+        const turn = await call(cfg, system, messages, agent ? [...TOOLS, ...mcpTools] : null, (text) => emit({ type: 'text', text }), run.abort.signal);
         total.in += turn.usage.in; total.out += turn.usage.out;
         const uses = turn.content.filter((b) => b.type === 'tool_use');
         if (!agent) break;
