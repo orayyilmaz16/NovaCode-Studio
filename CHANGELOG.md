@@ -4,15 +4,26 @@
 
 ### tr
 
-- [fix] **Büyük depoda donma giderildi:** Git durumu yenilenirken (özellikle NovaCode gibi çok dosyalı depolarda) arayüz takılıyordu. Biçim farkı denetimi artık içerik değişmedikçe yeniden çalışmıyor, aynı anda tek tur yapılıyor ve arayüzü bloklamıyor; `git status` kendi izleyicisini tetiklemiyor.
-- [feat] **MCP: görsel ve cihaz kodu:** MCP sunucuları yerel görsel modelinden görsel içerikli yanıt isteyebilir (yine her istek onaylı). Tarayıcısız ortamlar için OAuth cihaz koduyla giriş eklendi.
-- [feat] **MCP: kaynak şablonları:** Şablonlu kaynaklar değişkenler doldurularak okunur ve canlı izlenir.
-
 ### en
 
-- [fix] **Freeze in large repositories fixed:** The UI could hang while refreshing Git status (especially in repos with many files like NovaCode). The format-only check no longer reruns unless content changes, runs one round at a time without blocking the UI, and `git status` no longer triggers its own watcher.
-- [feat] **MCP: images and device code:** MCP servers can ask your local vision model for replies with image content (every request still approved). OAuth device-code sign-in was added for environments without a browser.
-- [feat] **MCP: resource templates:** Templated resources can be read and watched live by filling in their variables.
+## 1.16.0 - 03.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **MCP: görsel ve cihaz kodu:** MCP sunucuları yerel görsel modelinden görsel içerikli yanıt isteyebilir (yine her istek onaylı). Tarayıcısız ortamlar için OAuth cihaz koduyla giriş eklendi.
+- **MCP: kaynak şablonları:** Şablonlu kaynaklar değişkenler doldurularak okunur ve canlı izlenir.
+
+#### Düzeltmeler
+- **Büyük depoda donma giderildi:** Git durumu yenilenirken (özellikle NovaCode gibi çok dosyalı depolarda) arayüz takılıyordu. Biçim farkı denetimi artık içerik değişmedikçe yeniden çalışmıyor, aynı anda tek tur yapılıyor ve arayüzü bloklamıyor; `git status` kendi izleyicisini tetiklemiyor.
+
+### English
+#### New features
+- **MCP: images and device code:** MCP servers can ask your local vision model for replies with image content (every request still approved). OAuth device-code sign-in was added for environments without a browser.
+- **MCP: resource templates:** Templated resources can be read and watched live by filling in their variables.
+
+#### Fixes
+- **Freeze in large repositories fixed:** The UI could hang while refreshing Git status (especially in repos with many files like NovaCode). The format-only check no longer reruns unless content changes, runs one round at a time without blocking the UI, and `git status` no longer triggers its own watcher.
+
 ## 1.15.0 - 03.12.2026
 <!-- level: minor -->
 ### Türkçe
