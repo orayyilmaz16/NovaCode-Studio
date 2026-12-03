@@ -188,7 +188,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron-mcp.cjs",
-   "n": 4,
+   "n": 6,
    "sev": "düşük"
   },
   {
