@@ -145,6 +145,22 @@ const TEXT_SAMPLES = {
     const c2 = cd({ ...DEFAULTS, tabSize: 8 });
     const c3 = cd({ ...DEFAULTS, tabSize: 8, fontSize: 18 });
     ok(c1 === true && c2 === false && c3 === true, 'createChangeDetector: ilk çağrı ve izlenen anahtar değişimi');
+    // Grup (bölme) düzeni: ayarlar kategori içinde gruba göre ardışık olmalı, grup başlığı 8 dilde tanımlı olmalı
+    const schema = require('../../src/services/settingsSchema.json');
+    const T = await vite.ssrLoadModule('/src/i18n/uiText.ts');
+    await vite.ssrLoadModule('/src/i18n/uiTextTheme.ts');
+    await vite.ssrLoadModule('/src/i18n/uiTextAi.ts');
+    await vite.ssrLoadModule('/src/i18n/uiTextComp.ts');
+    for (const cat of schema.categories) {
+      const list = schema.settings.filter((s) => s.category === cat.id && !s.hidden);
+      const seen = new Set(); let prev; let broken = '';
+      for (const s of list) { if (s.group !== prev) { if (s.group && seen.has(s.group)) broken = s.group; if (s.group) seen.add(s.group); prev = s.group; } }
+      ok(!broken, `grup düzeni (${cat.id}): her grup tek parça${broken ? ' — bölünen: ' + broken : ''}`);
+    }
+    const groups = [...new Set(schema.settings.map((s) => s.group).filter(Boolean))];
+    const noText = groups.filter((g) => !(T.t(g) && T.t(g) !== g));
+    ok(noText.length === 0, 'tüm grup başlıkları metin sözlüğünde var (' + groups.length + ' grup)', noText.join(','));
+    ok(['appearance', 'editor', 'files', 'run', 'terminal', 'git', 'about'].every((c) => new Set(schema.settings.filter((s) => s.category === c).map((s) => s.group)).size >= 2), 'çok ayarlı kategoriler en az iki bölmeye ayrılmış');
   } finally {
     await vite.close();
   }

@@ -697,6 +697,18 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
 
   const current = CATEGORIES.find((c) => c.id === cat) ?? CATEGORIES[0];
   const rows = SCHEMA.filter((d) => d.category === current.id && !d.hidden);
+  // Kategori içinde özellik başına bölme: ardışık aynı gruptaki ayarlar bir bölmede toplanır; koşula bağlı gizli ayarlar sayılmaz
+  const blocks = useMemo(() => {
+    const out: { g?: string; items: SettingDef[]; shown: number }[] = [];
+    for (const d of rows) {
+      const last = out[out.length - 1];
+      const shown = visKey[SCHEMA.indexOf(d)] === '1' ? 1 : 0;
+      if (last && last.g === d.group) { last.items.push(d); last.shown += shown; } else out.push({ g: d.group, items: [d], shown });
+    }
+    return out.filter((b) => b.shown > 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current.id, visKey]);
+  const goGroup = (g: string) => mainRef.current?.querySelector<HTMLElement>(`[data-group="${CSS.escape(g)}"]`)?.scrollIntoView({ block: 'start' });
 
   return (
     <div className="@container flex flex-col flex-1 h-full min-w-0 bg-nv-editor select-none">
@@ -766,13 +778,27 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
               <section key={current.id}>
                 <h2 className="text-[20px] font-light text-zinc-100 mb-3">{tk(current.labelKey)}</h2>
                 {current.id === 'editor' && <EditorPreview />}
-                {rows.map((d, i) => (
-                  <React.Fragment key={d.id}>
-                    {d.group && d.group !== rows[i - 1]?.group && (
-                      <h3 className={`mb-0.5 text-[11px] font-semibold uppercase tracking-wider text-indigo-300/80 ${i === 0 ? '' : 'mt-7'}`}>{tk(d.group)}</h3>
+                {blocks.filter((x) => x.g).length > 1 && (
+                  <nav aria-label={tk(current.labelKey)} className="mb-5 flex flex-wrap gap-1.5">
+                    {blocks.filter((x) => x.g).map((x) => (
+                      <button key={x.g} type="button" onClick={() => goGroup(x.g as string)} className="h-6 px-2.5 rounded-full border border-nv-border text-[11.5px] text-zinc-400 hover:text-zinc-100 hover:border-zinc-600">
+                        {tk(x.g as string)}
+                      </button>
+                    ))}
+                  </nav>
+                )}
+                {blocks.map((blk, bi) => (
+                  <section key={blk.g ?? `_${bi}`} data-group={blk.g} className="mb-6 scroll-mt-4">
+                    {blk.g && (
+                      <h3 className="mb-1.5 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">
+                        {tk(blk.g)}
+                        <span className="text-[10.5px] font-normal normal-case tracking-normal text-zinc-600">{blk.shown}</span>
+                      </h3>
                     )}
-                    <Row def={d} />
-                  </React.Fragment>
+                    <div className="rounded-lg border border-nv-border bg-nv-side/40 px-4">
+                      {blk.items.map((d) => <Row key={d.id} def={d} />)}
+                    </div>
+                  </section>
                 ))}
                 {current.id === 'collab' && (
                   <>

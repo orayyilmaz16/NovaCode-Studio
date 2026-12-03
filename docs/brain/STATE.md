@@ -112,7 +112,7 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 69 |
 | `src/components/SearchPanel.tsx` | 214 |
-| `src/components/SettingsPage.tsx` | 797 |
+| `src/components/SettingsPage.tsx` | 823 |
 | `src/components/SnippetsEditor.tsx` | 83 |
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 160 |
@@ -187,7 +187,7 @@
 | `src/i18n/uiTextDev.ts` | 379 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
-| `src/i18n/uiTextTheme.ts` | 1160 |
+| `src/i18n/uiTextTheme.ts` | 1229 |
 
 ### Betikler
 | Dosya | Satır |
@@ -258,7 +258,7 @@
 | `scripts/tests/secrets.test.cjs` | 146 |
 | `scripts/tests/services.test.cjs` | 140 |
 | `scripts/tests/settings-migrate.test.cjs` | 80 |
-| `scripts/tests/settings-selectors.test.cjs` | 152 |
+| `scripts/tests/settings-selectors.test.cjs` | 168 |
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/ssh-sftp.test.cjs` | 268 |
 | `scripts/tests/ssh.test.cjs` | 83 |
@@ -305,7 +305,7 @@
 **Olaylar (ana süreç → arayüz):** `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1183 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1206 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 123 ayar, 12 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
@@ -317,10 +317,10 @@
 | Görünüm | `accent` | Vurgu rengi | accent | `"indigo"` | indigo, blue, teal, green, orange, pink, violet, cyan, red, amber, lime |
 | Görünüm | `uiFont` | Arayüz yazı tipi | select | `"system"` | system, segoe, bahnschrift, calibri, corbel, trebuchet, verdana, tahoma, arial, inter, roboto, ibmplex, georgia, mono |
 | Görünüm | `uiZoom` | Arayüz yakınlaştırma | slider | `100` | 80–150 % |
-| Görünüm | `animations` | Animasyonlar | toggle | `true` |  |
 | Görünüm | `sidebarPosition` | Kenar çubuğu konumu | select | `"left"` | left, right |
 | Görünüm | `activityBarVisible` | Etkinlik çubuğunu göster | toggle | `true` |  |
 | Görünüm | `statusBarVisible` | Durum çubuğunu göster | toggle | `true` |  |
+| Görünüm | `animations` | Animasyonlar | toggle | `true` |  |
 | Görünüm | `language` | Dil | select | `"auto"` | auto, tr, en, de, ru, ar, es, fr, az |
 | Editör | `editorTheme` | Editör teması | select | `"auto"` | auto, nova-dark, nova-light, vs-dark, vs, hc-black |
 | Editör | `extTheme` | Eklenti teması | text | `""` | ≤200 karakter |
@@ -334,43 +334,44 @@
 | Editör | `tabSize` | Sekme boşluğu | select | `2` | 2, 3, 4, 8 |
 | Editör | `insertSpaces` | Sekme yerine boşluk kullan | toggle | `true` |  |
 | Editör | `wordWrap` | Satır kaydırma | select | `"off"` | off, on, bounded |
+| Editör | `rulers` | Cetvel sütunları | text | `""` | ≤40 karakter |
 | Editör | `lineNumbers` | Satır numaraları | select | `"on"` | on, off, relative |
 | Editör | `minimap` | Mini harita | toggle | `true` |  |
 | Editör | `renderWhitespace` | Boşlukları göster | select | `"selection"` | none, boundary, selection, trailing, all |
-| Editör | `cursorStyle` | İmleç stili | select | `"line"` | line, block, underline, line-thin, block-outline, underline-thin |
-| Editör | `cursorBlinking` | İmleç yanıp sönmesi | select | `"smooth"` | blink, smooth, phase, expand, solid |
-| Editör | `smoothCaret` | Yumuşak imleç animasyonu | toggle | `true` |  |
-| Editör | `smoothScrolling` | Yumuşak kaydırma | toggle | `true` |  |
 | Editör | `bracketColorization` | Parantez çiftlerini renklendir | toggle | `true` |  |
 | Editör | `indentGuides` | Girinti kılavuzları | toggle | `true` |  |
 | Editör | `renderLineHighlight` | Etkin satırı vurgula | select | `"all"` | none, gutter, line, all |
 | Editör | `folding` | Kod katlama | toggle | `true` |  |
 | Editör | `stickyScroll` | Yapışkan kaydırma (üstte bağlam) | toggle | `false` |  |
 | Editör | `scrollBeyondLastLine` | Son satırın ötesine kaydır | toggle | `false` |  |
-| Editör | `formatOnPaste` | Yapıştırırken biçimlendir | toggle | `true` |  |
-| Editör | `formatOnType` | Yazarken biçimlendir | toggle | `false` |  |
+| Editör | `showBreadcrumbs` | Dosya yolu göstergesi (breadcrumb) | toggle | `true` |  |
+| Editör | `cursorStyle` | İmleç stili | select | `"line"` | line, block, underline, line-thin, block-outline, underline-thin |
+| Editör | `cursorBlinking` | İmleç yanıp sönmesi | select | `"smooth"` | blink, smooth, phase, expand, solid |
+| Editör | `smoothCaret` | Yumuşak imleç animasyonu | toggle | `true` |  |
+| Editör | `smoothScrolling` | Yumuşak kaydırma | toggle | `true` |  |
 | Editör | `autoClosingBrackets` | Parantezleri otomatik kapat | select | `"languageDefined"` | languageDefined, always, beforeWhitespace, never |
 | Editör | `quickSuggestions` | Yazarken öneri göster | toggle | `true` |  |
 | Editör | `suggestOnTriggerCharacters` | Tetikleyici karakterlerde öner | toggle | `true` |  |
 | Editör | `parameterHints` | Parametre ipuçları | toggle | `true` |  |
 | Editör | `hover` | Üzerine gelince bilgi | toggle | `true` |  |
-| Editör | `rulers` | Cetvel sütunları | text | `""` | ≤40 karakter |
-| Editör | `showBreadcrumbs` | Dosya yolu göstergesi (breadcrumb) | toggle | `true` |  |
+| Editör | `lspEnabled` | Dil sunucuları (LSP) | toggle | `true` |  |
+| Editör | `formatOnPaste` | Yapıştırırken biçimlendir | toggle | `true` |  |
+| Editör | `formatOnType` | Yazarken biçimlendir | toggle | `false` |  |
 | Dosyalar ve kayıt | `autoSave` | Otomatik kaydet | select | `"off"` | off, afterDelay, onFocusChange |
 | Dosyalar ve kayıt | `autoSaveDelay` | Otomatik kayıt gecikmesi | slider | `1000` | 500–5000 ms |
+| Dosyalar ve kayıt | `trimTrailingWhitespace` | Kayıtta satır sonu boşluklarını sil | toggle | `false` |  |
+| Dosyalar ve kayıt | `insertFinalNewline` | Kayıtta sona boş satır ekle | toggle | `false` |  |
 | Dosyalar ve kayıt | `formatOnSave` | Kayıtta kodu biçimlendir | toggle | `true` |  |
 | Dosyalar ve kayıt | `formatProjectConfig` | Proje Prettier ayarını kullan | toggle | `true` |  |
 | Dosyalar ve kayıt | `formatPrintWidth` | Biçimlendirme satır genişliği | slider | `100` | 60–140 |
 | Dosyalar ve kayıt | `formatSemi` | Biçimlendirmede noktalı virgül | toggle | `true` |  |
 | Dosyalar ve kayıt | `formatSingleQuote` | Biçimlendirmede tek tırnak | toggle | `false` |  |
 | Dosyalar ve kayıt | `formatTrailingComma` | Biçimlendirmede sondaki virgül | select | `"all"` | all, es5, none |
-| Dosyalar ve kayıt | `trimTrailingWhitespace` | Kayıtta satır sonu boşluklarını sil | toggle | `false` |  |
-| Dosyalar ve kayıt | `insertFinalNewline` | Kayıtta sona boş satır ekle | toggle | `false` |  |
 | Dosyalar ve kayıt | `localHistory` | Yerel geçmiş | toggle | `true` |  |
 | Dosyalar ve kayıt | `localHistoryMax` | Dosya başına sürüm sayısı | slider | `30` | 5–30 |
 | Dosyalar ve kayıt | `welcomeOnStartup` | Açılışta karşılama sayfasını göster | toggle | `true` |  |
-| Dosyalar ve kayıt | `showGitDecorations` | Dosya ağacında Git durumunu göster | toggle | `true` |  |
 | Dosyalar ve kayıt | `showOpenEditors` | Gezginde "Açık düzenleyiciler" | toggle | `true` |  |
+| Dosyalar ve kayıt | `showGitDecorations` | Dosya ağacında Git durumunu göster | toggle | `true` |  |
 | Dosyalar ve kayıt | `treeDensity` | Ağaç satır yüksekliği | select | `"compact"` | compact, comfortable, spacious |
 | Dosyalar ve kayıt | `treeIndentGuides` | Girinti kılavuz çizgileri (ağaç) | toggle | `true` |  |
 | Dosyalar ve kayıt | `treeSort` | Gezgin sıralaması | select | `"foldersFirst"` | foldersFirst, filesFirst, mixed, type |
@@ -386,25 +387,19 @@
 | Çalıştır ve önizleme | `runCommandPython` | Python çalıştırma komutu | text | `""` | ≤200 karakter |
 | Çalıştır ve önizleme | `runCommandGo` | Go çalıştırma komutu | text | `""` | ≤200 karakter |
 | Çalıştır ve önizleme | `runCommandPhp` | PHP çalıştırma komutu | text | `""` | ≤200 karakter |
-| Eklentiler | `extAutoUpdate` | Eklentileri otomatik güncelle | toggle | `true` |  |
 | Terminal | `terminalFontSize` | Terminal yazı boyutu | slider | `12` | 10–20 px |
-| Editör | `lspEnabled` | Dil sunucuları (LSP) | toggle | `true` |  |
-| Terminal | `terminalMode` | Terminal türü | select | `"pty"` | pty, classic |
-| Terminal | `defaultShell` | Varsayılan kabuk | select | `"powershell"` | powershell, cmd, gitbash |
+| Terminal | `terminalLineHeight` | Terminal satır yüksekliği | slider | `1.4` | 1–2 |
+| Terminal | `terminalCursor` | Terminal imleç şekli | select | `"block"` | block, bar, underline |
 | Terminal | `terminalColorInput` | Komutları renklendir | toggle | `true` |  |
 | Terminal | `terminalShowBranch` | İstemde Git dalını göster | toggle | `true` |  |
-| Terminal | `terminalLineHeight` | Terminal satır yüksekliği | slider | `1.4` | 1–2 |
+| Terminal | `terminalMode` | Terminal türü | select | `"pty"` | pty, classic |
+| Terminal | `defaultShell` | Varsayılan kabuk | select | `"powershell"` | powershell, cmd, gitbash |
 | Terminal | `terminalScrollback` | Terminal geçmiş sınırı (karakter) | select | `200000` | 50000, 100000, 200000, 500000 |
-| Terminal | `terminalCursor` | Terminal imleç şekli | select | `"block"` | block, bar, underline |
 | Git ve GitHub | `gitAutoFetch` | Uzak değişiklikleri otomatik getir (fetch) | toggle | `true` |  |
-| Git ve GitHub | `gitIgnoreFormatOnly` | Yalnız biçim farkını değişiklik sayma | toggle | `true` |  |
-| Git ve GitHub | `gitStatusInterval` | Git durumu yenileme aralığı | select | `8` | 5, 8, 15, 30, 60 |
 | Git ve GitHub | `gitFetchInterval` | Otomatik fetch aralığı | select | `60` | 30, 60, 120, 300 |
-| Ortak düzenleme | `collabEnabled` | Ortak düzenlemeyi aç | toggle | `false` |  |
-| Ortak düzenleme | `collabUrl` | Sunucu adresi | text | `""` | ≤200 karakter |
-| Hakkında ve yedek | `analyticsEnabled` | Anonim kullanım istatistiklerini paylaş | toggle | `false` |  |
-| Hakkında ve yedek | `updateAutoCheck` | Açılışta güncellemeleri denetle | toggle | `true` |  |
-| Hakkında ve yedek | `updateAutoDownload` | Güncellemeyi otomatik indir | toggle | `true` |  |
+| Git ve GitHub | `gitStatusInterval` | Git durumu yenileme aralığı | select | `8` | 5, 8, 15, 30, 60 |
+| Git ve GitHub | `gitIgnoreFormatOnly` | Yalnız biçim farkını değişiklik sayma | toggle | `true` |  |
+| Eklentiler | `extAutoUpdate` | Eklentileri otomatik güncelle | toggle | `true` |  |
 | Yapay Zekâ | `aiCompletion` | AI kod tamamlama (hayalet metin) | toggle | `true` |  |
 | Yapay Zekâ | `aiCompletionTrigger` | Öneri tetikleme | select | `"auto"` | auto, manual |
 | Yapay Zekâ | `aiCompletionEffort` | Düşünme seviyesi / çaba | select | `"fast"` | instant, fast, balanced, deep |
@@ -435,6 +430,11 @@
 | Yapay Zekâ | `aiAgentInstructions` | Ajan: özel yönerge | text | `""` | ≤600 karakter |
 | Yapay Zekâ | `aiDictationLang` | Dikte dili | select | `"ui"` | ui, auto |
 | Yapay Zekâ | `aiDictationAutoSend` | Dikteden sonra otomatik gönder | toggle | `false` |  |
+| Ortak düzenleme | `collabEnabled` | Ortak düzenlemeyi aç | toggle | `false` |  |
+| Ortak düzenleme | `collabUrl` | Sunucu adresi | text | `""` | ≤200 karakter |
+| Hakkında ve yedek | `updateAutoCheck` | Açılışta güncellemeleri denetle | toggle | `true` |  |
+| Hakkında ve yedek | `updateAutoDownload` | Güncellemeyi otomatik indir | toggle | `true` |  |
+| Hakkında ve yedek | `analyticsEnabled` | Anonim kullanım istatistiklerini paylaş | toggle | `false` |  |
 
 ## GitHub Actions
 | Dosya | Ad | İşler |
