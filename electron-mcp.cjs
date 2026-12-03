@@ -167,7 +167,8 @@ class McpServer extends EventEmitter {
     const win = process.platform === 'win32';
     // Windows'ta npx/npm/.cmd çalıştırılabilirleri kabuk ister; argümanlar tırnaklanır
     const useShell = win && (!path.extname(cmd) || /\.(cmd|bat)$/i.test(cmd));
-    const q = (s) => (/[\s"&|<>^%]/.test(s) ? `"${s.replace(/"/g, '\\"')}"` : s);
+    // Windows komut satırı kuralı: tırnaktan önceki ters eğik çizgiler ikiye katlanır, sondaki ters eğik çizgiler de
+    const q = (s) => (/[\s"&|<>^%]/.test(s) ? `"${s.replace(/(\\*)"/g, '$1$1\\"').replace(/(\\+)$/, '$1$1')}"` : s);
     const cwd = d.cwd ? expand(d.cwd, root, this.mgr.env) : (root || os.homedir());
     const p = this.mgr.spawn(useShell ? q(cmd) : cmd, useShell ? args.map(q) : args, { cwd, env, shell: useShell, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
     this.proc = p;
