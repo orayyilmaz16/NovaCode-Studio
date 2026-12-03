@@ -206,3 +206,5 @@ Commit içi dosya listesi dar panelde sıkışmasın diye sade tutuldu: klasör 
 
 ## Durum çubuğu biçimlendirici (03.12.2026)
 Prettier simgesi (`StatusFormatter`) beş durumu simge biçimiyle de taşır: kapalı (çizgili, sönük), boşta, biçimlendiriyor (atar), bitti (onay), hata (uyarı); renk tek başına anlam taşımaz. Hover/odak paneli düz yüzey, tek katman `--float-shadow`, `--r-lg` köşe; anahtar, "Şimdi biçimlendir" ve "Ayarlar" içerir. Animasyon yok (kurucu isteği, 03.12.2026): durumlar düz simge/renk değişimidir. Bkz. [[motion]].
+
+**CSS yerleşimi (04.12.2026):** `src/style.css` içinde yapay zekâ commit düğmesi bloğundan (`/* ---- Yapay zekâ commit düğmesi`) sonrası `ai-button.test.cjs` tarafından "yatay kayma yok (RTL güvenli)" için taranır. Bu yüzden `translateX`/`left:` içeren stiller (ör. `fmt-switch`, `fmt-slash`) o işaretin **önüne** yazılır; yeni stilleri dosyanın sonuna eklemeden önce bunu kontrol et.
