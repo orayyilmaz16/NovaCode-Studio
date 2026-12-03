@@ -4,10 +4,18 @@
 
 ### tr
 
-- [improve] **Ayarlar bölmelere ayrıldı:** Her kategori içinde ilgili ayarlar kendi başlığı ve kutusuyla toplandı (ör. Dosyalar → Kaydetme, Kod biçimlendirme, Dosya ağacı; Editör → Yazı tipi, İmleç, Yazma yardımı). Üstteki çiplerle bölmeye atlanır.
 ### en
 
-- [improve] **Settings split into sections:** Inside each category, related settings are now grouped under their own heading and box (e.g. Files → Saving, Code formatting, File tree; Editor → Font, Cursor, Writing assistance). Chips at the top jump to a section.
+## 1.13.5 - 03.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Ayarlar bölmelere ayrıldı:** Her kategori içinde ilgili ayarlar kendi başlığı ve kutusuyla toplandı (ör. Dosyalar → Kaydetme, Kod biçimlendirme, Dosya ağacı; Editör → Yazı tipi, İmleç, Yazma yardımı). Üstteki çiplerle bölmeye atlanır.
+
+### English
+#### Improvements
+- **Settings split into sections:** Inside each category, related settings are now grouped under their own heading and box (e.g. Files → Saving, Code formatting, File tree; Editor → Font, Cursor, Writing assistance). Chips at the top jump to a section.
+
 ## 1.13.4 - 03.12.2026
 <!-- level: patch -->
 ### Türkçe
