@@ -198,7 +198,7 @@
 | `scripts/autopilot-lib.mjs` | 277 |
 | `scripts/backfill-overlay.mjs` | 19 |
 | `scripts/brain.mjs` | 302 |
-| `scripts/check-bundle.mjs` | 31 |
+| `scripts/check-bundle.mjs` | 35 |
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-version.mjs` | 82 |
 | `scripts/dep-changelog.mjs` | 52 |

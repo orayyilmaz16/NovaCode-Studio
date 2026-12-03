@@ -353,3 +353,9 @@ Karar: (1) Ayarlara yönlendirme hedefi kategori ya da tek ayar kimliği olabili
 
 ## 04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz
 Karar: Biçimlendirme sonucu belgeye tüm aralık yerine yalnız değişen kısım olarak yazılır (ortak başlangıç/son ek atılır); imleç Prettier'ın eşlediği konuma konur, kaydırma korunur, yumuşak imleç/kaydırma işlem boyunca kapatılır. Gerekçe: tüm modeli değiştirmek imleci satır başına atıyor ve yumuşak imleç animasyonunu satırlar boyunca oynatıyordu (kurucu geri bildirimi). Ayarlar penceresinde açılış, sayfa ve kategori fade animasyonları kaldırıldı (kararlılık). Tek geri alma adımı ve "kullanıcı yazdıysa sonucu atma" kuralı korunur.
+
+## 04.12.2026 — Prettier TypeScript eklentisi için gecikmeli parça bütçesi
+Karar: `scripts/check-bundle.mjs` içinde `typescript-*.js` parçası için ham boyut sınırı 700 → 950 KB (gzip 230 KB aynı). Gerekçe: Prettier'ın TypeScript eklentisi (872 KB, gzip 204 KB) dinamik import ile yalnız ilk .ts/.tsx biçimlendirmesinde iner; açılış yoluna girmez, ama CI per-dosya ham bütçesini aşıp #243'ü açtı. Genel bütçe gevşetilmedi; başka parça için istisna eklenmez.
+
+## 04.12.2026 — dep-review.yml: pull_request_target yerine pull_request
+Karar: `.github/workflows/dep-review.yml` `pull_request_target`'tan `pull_request`'a geçti; yorum/etiket adımı `continue-on-error`. Gerekçe: GitHub herkese açık depolarda `pull_request_target` olayını varsayılan olarak kısıtlıyor ("configure an Actions policy" hatası); bu iş akışı yalnız package.json farkı okuyup yorum yazdığı için ayrıcalıklı olaya gerek yok ve depo güvenlik ayarı gevşetilmedi. Betik varsayılan daldan çıkış yapılır, PR kodu çalıştırılmaz. Bedel: Dependabot PR'ında jeton salt okunur olduğundan yorum/etiket yazılamaz; rapor iş özetinde görünür. Repo ayarlarını elle değiştirmek istenirse: Settings → Actions → General.
