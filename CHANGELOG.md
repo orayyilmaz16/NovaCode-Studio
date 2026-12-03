@@ -3,9 +3,18 @@
 ## Unreleased
 
 ### tr
-- [improve] **Ayar arama çubuğu küçüldü:** Yuvarlak, yumuşak zeminli küçük bir hap olarak durur; odaklanınca akıcı biçimde genişler.
+
 ### en
-- [improve] **Smaller settings search bar:** It now rests as a small, soft rounded pill and expands smoothly on focus.
+
+## 1.13.8 - 03.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Ayar arama çubuğu küçüldü:** Yuvarlak, yumuşak zeminli küçük bir hap olarak durur; odaklanınca akıcı biçimde genişler.
+
+### English
+#### Improvements
+- **Smaller settings search bar:** It now rests as a small, soft rounded pill and expands smoothly on focus.
 
 ## 1.13.7 - 03.12.2026
 <!-- level: patch -->

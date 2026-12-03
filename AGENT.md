@@ -4,8 +4,8 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.13.7** (patch, 03.12.2026) · notlar `release-notes/v1.13.7.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- İyileştirmeler: Daha akıllı ayar araması
+**Son sürüm v1.13.8** (patch, 03.12.2026) · notlar `release-notes/v1.13.8.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- İyileştirmeler: Ayar arama çubuğu küçüldü
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
