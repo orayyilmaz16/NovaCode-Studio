@@ -26,7 +26,15 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 
 ## Özellikler
 
-### Git ve GitHub (en yeni)
+### MCP (Model Context Protocol) (en yeni)
+- **İstemci:** yerel (stdio) veya uzak (Streamable HTTP / eski SSE) MCP sunucularına bağlanır; araçları yapay zekâ ajanına `mcp__<sunucu>__<araç>` adıyla verir. Kaynaklar (URI şablonlu ve canlı izlemeli) ve istemler de desteklenir. Yapılandırma VS Code biçimindedir: kullanıcı `mcp.json`, proje `.vscode/mcp.json` ve `.mcp.json`.
+- **Hızlı kenar çubuğu:** Etkinlik çubuğundaki MCP simgesi sunucu durumunu, tek tıkla başlat/durdur/güven/giriş eylemlerini ve araç listesini gösterir. Rozet, ilgi bekleyen veya çalışan sunucu sayısıdır. Görünüm menüsünde ve komut paletinde de vardır. Ayrıntılı yönetim: Ayarlar → MCP.
+- **Güven ve onay:** Proje sunucusu sen güvenmeden çalışmaz; komut veya adres değişirse güven düşer. Salt-okunur olmayan her araç çağrısı onayına bağlıdır. Alt sürece ana sürecin sırları geçmez, günlükler gizli değerlerden temizlenir.
+- **Uzak sunucu girişi:** OAuth 2.1 (PKCE) ve cihaz kodu. Tarayıcı kendiliğinden açılmaz, yalnız "Giriş yap"a basınca açılır. Token'lar işletim sistemi şifrelemesiyle saklanır.
+- **Varsayılan kapalı, sunucu başına açılan yetenekler:** sampling (yerel modelden yanıt, her istek onaylı) ve elicitation (sunucunun sana form göstermesi; parola/anahtar alanları reddedilir).
+- **NovaCode'u MCP sunucusu olarak aç (varsayılan kapalı):** başka araçlar `127.0.0.1` üzerinden Bearer token ile dosya okuyabilir/arayabilir. Yazma araçları ayrı bir anahtardır ve her çağrı onaylıdır; komut çalıştırma aracı yoktur.
+
+### Git ve GitHub
 - **Blok bazlı sahneleme:** Fark sekmesinin altındaki "Değişiklik blokları" çubuğundan dosyanın tamamını değil, yalnız seçtiğin bloğu sahnele ya da sahneden çıkar. Dosya arada değişirse hiçbir şey yazılmaz. Satır satır seçim yoktur; blok, git'in `-U0` bölmesidir.
 - **Sahnelemeden commit:** Sahne boşken Commit düğmesi tüm değişiklikleri (yeni dosyalar dahil) onayınla sahneleyip commit eder. Gizli dosyalar (`.env`, anahtarlar) hiç sahnelenmez, çakışma varken kapalıdır, commit başarısız olursa sahneleme geri alınır.
 - **Yapay zekâ ile commit mesajı (✦):** Değişiklikleri okuyup Conventional Commits biçiminde mesaj yazar. Model, kurulu Ollama modellerinden bu iş için otomatik seçilir; gizli, kilit ve ikili dosya içeriği gönderilmez. Mesajı kutuya yazar, commit'i sen atarsın.
@@ -64,7 +72,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 ### Güvenlik, güncelleme ve ayarlar
 - **Güven ve kısıtlı mod:** güvenmediğin klasör kısıtlı açılır (LSP ve hata ayıklayıcı kapalı, git salt okunur). Güven ve rızalar Ayarlar → Güven ve rıza'dan geri alınır.
 - **Güncelleme:** GitHub Releases üzerinden, indirme yüzdesi ve sürüm notlarıyla. Açılışta denetim açık, otomatik indirme kapalı, kurulum her zaman onayınla.
-- **Ayarlar** (`Ctrl+,`): arama ve canlı önizlemeli tam sayfa. Kategoriler: Görünüm, Editör, Dosyalar, Çalıştır, Terminal, Git, Eklentiler, Yapay Zekâ, Ortak düzenleme, Güven ve rıza, Kısayollar, Hakkında/yedek (ayarları JSON olarak dışa/içe aktar). Tam liste şemadan üretilir: [`docs/brain/STATE.md`](docs/brain/STATE.md).
+- **Ayarlar** (`Ctrl+,`): arama ve canlı önizlemeli tam sayfa. Kategoriler: Görünüm, Editör, Dosyalar, Çalıştır, Terminal, Git, Eklentiler, MCP, Yapay Zekâ, Ortak düzenleme, Güven ve rıza, Kısayollar, Hakkında/yedek (ayarları JSON olarak dışa/içe aktar). Tam liste şemadan üretilir: [`docs/brain/STATE.md`](docs/brain/STATE.md).
 - **Tema ve dil:** koyu/açık/sistem, hazır renk temaları, Nova ve VS editör temaları, yüksek kontrast; Arapça için sağdan sola yerleşim.
 
 ---
@@ -72,9 +80,10 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 ## Gizlilik ve ağ
 
 Ayrıntı: [`PRIVACY.md`](PRIVACY.md). Kısaca:
-- Kodun, sohbetlerin ve sesin **hiçbir yere gönderilmez**. Yapay zekâ yalnız `localhost` üzerindeki Ollama ve yerel Whisper ile çalışır.
+- Kodun, sohbetlerin ve sesin **hiçbir yere gönderilmez** (senin kendi tanımladığın MCP sunucularına çağırdığın araçların girdisi hariç, aşağıya bak). Yapay zekâ yalnız `localhost` üzerindeki Ollama ve yerel Whisper ile çalışır.
 - Ayarlar, sohbet oturumları, yerel geçmiş ve SSH profilleri yalnız bu cihazda tutulur. GitHub ve senkron token'ları işletim sistemi şifrelemesiyle (Electron `safeStorage`) saklanır; parolalar hiç saklanmaz.
-- Uygulamanın bağlandığı dış adresler: `github.com` ve `api.github.com` (giriş, PR, güncelleme), `open-vsx.org` (eklentiler), senin girdiğin `wss://` senkron adresi ve SSH adresi. Başka adres yoktur.
+- Uygulamanın bağlandığı dış adresler: `github.com` ve `api.github.com` (giriş, PR, güncelleme), `open-vsx.org` (eklentiler), senin girdiğin `wss://` senkron adresi ve SSH adresi, bir de **senin tanımladığın MCP sunucuları** (ve OAuth girişi için o sunucunun yetkilendirme adresi). Başka adres yoktur.
+- **MCP verisi:** Bir MCP aracını çağırırsan araç girdisi ve çıktısı senin tanımladığın sunucuya gider; uzak sunucuysa yurt dışına çıkabilir. Saklama sunucunun sorumluluğundadır. Uygulama bu veriyi kendiliğinden analitiğe veya yapay zekâya göndermez.
 - **Kullanım analitiği şu an kapalıdır:** toplama adresi tanımlı değildir, hiçbir veri sayılmaz ve gönderilmez. İleride açılırsa yalnız rızanla, kimliksiz ve anonim sayaçlar olarak çalışır.
 - `contextIsolation` ve `sandbox` açıktır, renderer'a Node erişimi yoktur, IPC girdileri ve dosya yolları ana süreçte doğrulanır. Güvenlik açığı bildirimi: [`SECURITY.md`](SECURITY.md).
 
@@ -86,6 +95,7 @@ Ayrıntı: [`PRIVACY.md`](PRIVACY.md). Kısaca:
 - Terminal (PTY) ağırlıklı olarak Windows'ta denenmiştir; macOS ve Linux'ta kapsamlı doğrulama yapılmamıştır.
 - Hata ayıklayıcı yalnız Node/JavaScript içindir. Eklentiler yalnız renk temasıdır.
 - Blok sahneleme satır satır değildir; yeni/silinen, ikili, UTF-8 dışı ve sonunda satır sonu olmayan dosyalarda kapalıdır (dosyanın tamamı yine sahnelenebilir).
+- MCP sunucuları senin kurup tanımladığın programlardır; NovaCode onların içeriğinden sorumlu değildir. Sampling yalnız yerel modelle çalışır; sampling'de ses içeriği desteklenmez. Uzak MCP adreslerinde DNS yeniden bağlama ve özel ağ erişimine karşı koruma vardır; IP veya localhost adresi yalnız sen açıkça istersen kullanılır.
 - Yapay zekâ özellikleri Ollama kurulu ve bir model indirilmiş olmasını gerektirir. Küçük modeller (örn. 0.5b) commit mesajı için yetersizdir; 7b ve üstü önerilir.
 - Web sürümünde dosya sistemi, Git, terminal, yapay zekâ ve SSH gibi masaüstüne bağlı özellikler çalışmaz.
 

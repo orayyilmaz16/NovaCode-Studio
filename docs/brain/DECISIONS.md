@@ -403,3 +403,6 @@ Karar: MCP etkinlik çubuğuna ve kenar çubuğuna alındı. Durum, `App` state'
 
 ## 03.12.2026 — README ve SECURITY otonom, LICENSE onaylı
 Karar: README.md ve SECURITY.md her turda otomatik tutulur: sürüm blokları `scripts/top-docs.mjs` ile (Stop hook ve sürüm hazırlığı), içerik değişikliği ajan tarafından; istemde hatırlatma eklendi. LICENSE'a ajan ve betik dokunmaz; değişmişse auto-commit onu commit dışı bırakır, kurucu onaylar. Neden: kurucu ilk kuralı sonradan otomasyona çevirdi, hukuki dosya ise onaya bağlı kaldı. Geri dönüş: Stop hook'taki `top-docs` çağrısı ve `NEEDS_APPROVAL` satırı kaldırılırsa önceki davranış. Kullanıcı hafızasına yazılmadı. Detay: [[doc-sync]].
+
+## 03.12.2026 — README ve SECURITY MCP ile v1.16.1'e getirildi
+Karar: README'ye MCP bölümü, gizlilik/ağ ve sınırlar maddeleri eklendi; "başka dış adres yoktur" cümlesi MCP sunucularını kapsayacak şekilde düzeltildi (aksi halde yanlış beyan olurdu). SECURITY kapsamına MCP istemcisi ve yerel MCP sunucusu eklendi. LICENSE'a dokunulmadı. PRIVACY.md'de MCP geçmiyor; kurucuya önerildi, kapsam dışı olduğu için değiştirilmedi. Detay: [[doc-sync]], [[mcp]].

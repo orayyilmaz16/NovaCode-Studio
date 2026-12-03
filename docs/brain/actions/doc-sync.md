@@ -2,7 +2,7 @@
 action: doc-sync
 purpose: Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
 reads: [CLAUDE, AGENT, BRAIN, brain-maintenance]
-writes: [DECISIONS, AGENT, LOG]
+writes: [DECISIONS, AGENT, LOG, README, SECURITY]
 triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon", "kural"]
 ---
 # Aksiyon: Belge otomasyonu
