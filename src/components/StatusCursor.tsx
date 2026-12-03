@@ -107,7 +107,7 @@ export const StatusFormatter = React.memo(function StatusFormatter({ fileName, o
   return (
     <>
       <button
-        ref={btnRef} type="button" className="status-item fmt-btn motion-press" data-state={view}
+        ref={btnRef} type="button" className="status-item fmt-btn" data-state={view}
         aria-label={label} aria-haspopup="true" aria-expanded={pos !== null}
         onClick={() => { setPos(null); runEditorAction('editor.action.formatDocument'); }}
         onMouseEnter={open} onMouseLeave={close} onFocus={open} onBlur={close}
@@ -124,7 +124,7 @@ export const StatusFormatter = React.memo(function StatusFormatter({ fileName, o
       {pos && createPortal(
         <div
           role="group" aria-label="Prettier" onMouseEnter={keep} onMouseLeave={close}
-          className="fmt-pop app-no-drag fixed z-[160] w-60 rounded-[var(--r-lg)] border border-nv-border bg-nv-side p-1.5 text-[12px] text-zinc-300 float-card"
+          className="app-no-drag fixed z-[160] w-60 rounded-[var(--r-lg)] border border-nv-border bg-nv-side p-1.5 text-[12px] text-zinc-300 float-card"
           style={{ left: pos.left, bottom: pos.bottom }}
         >
           <div className="px-2 pb-1 pt-0.5 text-[11px] text-zinc-500">{label}</div>
@@ -137,10 +137,10 @@ export const StatusFormatter = React.memo(function StatusFormatter({ fileName, o
               <span className="absolute start-0.5 top-0.5 size-3 rounded-full bg-white" />
             </button>
           </div>
-          <button type="button" className="motion-press flex w-full items-center gap-2 rounded-[var(--r-md)] px-2 py-1.5 text-start hover:bg-[var(--active-overlay)]" onClick={() => { setPos(null); runEditorAction('editor.action.formatDocument'); }}>
+          <button type="button" className="flex w-full items-center gap-2 rounded-[var(--r-md)] px-2 py-1.5 text-start hover:bg-[var(--active-overlay)]" onClick={() => { setPos(null); runEditorAction('editor.action.formatDocument'); }}>
             <Braces size={12} />{t('stFmtNow')}
           </button>
-          <button type="button" className="motion-press flex w-full items-center gap-2 rounded-[var(--r-md)] px-2 py-1.5 text-start hover:bg-[var(--active-overlay)]" onClick={() => { setPos(null); onOpenSettings(); }}>
+          <button type="button" className="flex w-full items-center gap-2 rounded-[var(--r-md)] px-2 py-1.5 text-start hover:bg-[var(--active-overlay)]" onClick={() => { setPos(null); onOpenSettings(); }}>
             <Settings2 size={12} />{t('stFmtSettings')}
           </button>
         </div>,

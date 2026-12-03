@@ -205,4 +205,4 @@ Commit açılışı `GitHistory`'de `grid-template-rows 0fr↔1fr` + opaklık (`
 Commit içi dosya listesi dar panelde sıkışmasın diye sade tutuldu: klasör yolu kaldırıldı (başlıkta görünür), satır 22 px.
 
 ## Durum çubuğu biçimlendirici (03.12.2026)
-Prettier simgesi (`StatusFormatter`) beş durumu simge biçimiyle de taşır: kapalı (çizgili, sönük), boşta, biçimlendiriyor (atar), bitti (onay), hata (uyarı); renk tek başına anlam taşımaz. Hover/odak paneli düz yüzey, tek katman `--float-shadow`, `--r-lg` köşe; anahtar, "Şimdi biçimlendir" ve "Ayarlar" içerir. Hareket: [[motion]] → `fmt-btn`.
+Prettier simgesi (`StatusFormatter`) beş durumu simge biçimiyle de taşır: kapalı (çizgili, sönük), boşta, biçimlendiriyor (atar), bitti (onay), hata (uyarı); renk tek başına anlam taşımaz. Hover/odak paneli düz yüzey, tek katman `--float-shadow`, `--r-lg` köşe; anahtar, "Şimdi biçimlendir" ve "Ayarlar" içerir. Animasyon yok (kurucu isteği, 03.12.2026): durumlar düz simge/renk değişimidir. Bkz. [[motion]].

@@ -65,7 +65,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2570 |
+| `src/App.tsx` | 2572 |
 | `src/main.tsx` | 34 |
 | `src/types.ts` | 579 |
 
@@ -86,7 +86,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 198 |
 | `src/components/DiffHunks.tsx` | 138 |
-| `src/components/EditorArea.tsx` | 820 |
+| `src/components/EditorArea.tsx` | 828 |
 | `src/components/ErrorBoundary.tsx` | 70 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 942 |
@@ -112,7 +112,7 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 69 |
 | `src/components/SearchPanel.tsx` | 214 |
-| `src/components/SettingsPage.tsx` | 772 |
+| `src/components/SettingsPage.tsx` | 797 |
 | `src/components/SnippetsEditor.tsx` | 83 |
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 151 |
@@ -161,6 +161,7 @@
 | `src/services/recentFolders.ts` | 28 |
 | `src/services/session.ts` | 103 |
 | `src/services/settings.ts` | 456 |
+| `src/services/settingsNav.ts` | 28 |
 | `src/services/splitLayout.ts` | 135 |
 | `src/services/tasks.ts` | 88 |
 | `src/services/terminalBridge.ts` | 54 |
@@ -211,7 +212,7 @@
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 102 |
 | `scripts/release.mjs` | 293 |
-| `scripts/runtime-watch.mjs` | 25 |
+| `scripts/runtime-watch.mjs` | 55 |
 | `scripts/sprint-cadence.mjs` | 101 |
 
 ### Testler
@@ -231,7 +232,7 @@
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
-| `scripts/tests/formatter.test.cjs` | 86 |
+| `scripts/tests/formatter.test.cjs` | 93 |
 | `scripts/tests/fs-handlers.test.cjs` | 230 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |

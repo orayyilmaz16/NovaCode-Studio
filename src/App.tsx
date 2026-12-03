@@ -50,6 +50,7 @@ const SnippetsEditor = lazy(() => import('./components/SnippetsEditor').then((m)
 const ExtensionsPanel = lazy(() => import('./components/ExtensionsPanel').then((m) => ({ default: m.ExtensionsPanel })));
 import type { PaletteCommand } from './components/CommandPalette';
 const CommandPalette = lazy(() => import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
+import { requestSettingsTarget } from './services/settingsNav';
 import { goToLine, runEditorAction, formatActiveDocument, copySelection, pasteClipboard, flushEditorChanges, registerFormatSettings } from './services/editorBridge';
 import { MenuBar, type MenuGroup } from './components/MenuBar';
 import { WindowControls } from './components/WindowControls';
@@ -1625,8 +1626,9 @@ export function App() {
       };
     });
   }, [getSettings]);
-  const openSettingsAt = (cat: string) => {
-    try { window.localStorage.setItem('nova.settings.category', cat); } catch { /* depolama kapalı */ }
+  // target: kategori kimliği (ör. 'files') ya da tek bir ayar kimliği (ör. 'formatOnSave'): ayar açılır, satıra kaydırılır ve vurgulanır
+  const openSettingsAt = (target: string) => {
+    requestSettingsTarget(target);
     setShowLanding(false);
     setShowSettings(true);
   };
@@ -2423,7 +2425,7 @@ export function App() {
               hasWorkspace={!!currentRootPath}
               rootPath={currentRootPath}
               onOpenFile={(p) => void openFileAt(p)}
-              onOpenSettings={() => { setShowLanding(false); setShowSettings(true); }}
+              onOpenSettings={() => openSettingsAt('ai')}
             />
             </LazyPanel>
           </div>
@@ -2439,7 +2441,7 @@ export function App() {
 
       {compMenu && (
         <LazyPanel>
-          <CompletionMenu anchor={compMenu} onClose={() => setCompMenu(null)} onOpenSettings={() => { setShowLanding(false); setShowSettings(true); }} />
+          <CompletionMenu anchor={compMenu} onClose={() => setCompMenu(null)} onOpenSettings={() => openSettingsAt('ai')} />
         </LazyPanel>
       )}
 
@@ -2555,7 +2557,7 @@ export function App() {
                 <span className="status-item hidden @lg:inline-flex">{t('stSpaces').replace(/\d+/, String(tabSize))}</span>
                 <span className="status-item hidden @lg:inline-flex">UTF-8</span>
                 {!activeFile.diff && <StatusCompletion onOpenMenu={setCompMenu} />}
-                {!activeFile.diff && <StatusFormatter fileName={activeFile.name} onOpenSettings={() => openSettingsAt('files')} />}
+                {!activeFile.diff && <StatusFormatter fileName={activeFile.name} onOpenSettings={() => openSettingsAt('formatOnSave')} />}
                 <StatusLsp fileName={activeFile.name} />
                 <span className="status-item">{activeFile.language ? languageLabel(activeFile.language) : t('stPlain')}</span>
               </>

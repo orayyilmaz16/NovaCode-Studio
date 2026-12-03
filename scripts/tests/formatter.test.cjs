@@ -46,6 +46,13 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(C.parseConfigFile('package.json', '{"name":"x"}') === null && C.parseConfigFile('package.json', '{"prettier":"@acme/cfg"}') === null, 'package.json alansız / paylaşılan ayar dizesi: yok sayılır');
     ok(C.parseConfigFile('.prettierrc', 'semi: false') === null, 'YAML .prettierrc yok sayılır (kod/ayrıştırıcı çalıştırılmaz)');
 
+    // Ayarlara yönlendirme: kategori kimliği ya da tek ayar kimliği (kategori + satıra odak) çözülür
+    const N = await vite.ssrLoadModule('/src/services/settingsNav.ts');
+    const rt = N.resolveSettingsTarget;
+    ok(JSON.stringify(rt('files')) === '{"cat":"files"}' && rt('run').cat === 'run' && rt('ai').cat === 'ai', 'kategori kimliği doğrudan açılır (files/run/ai)');
+    ok(rt('formatOnSave')?.cat === 'files' && rt('formatOnSave')?.focus === 'formatOnSave', 'ayar kimliği: kategori + odak');
+    ok(rt('nope') === null && rt('') === null && rt(null) === null, 'bilinmeyen hedef null');
+
     // Durum deposu: busy → done → (süre sonra) idle
     const S = await vite.ssrLoadModule('/src/services/formatStatus.ts');
     ok(S.getFormatState() === 'idle', 'durum başta idle');

@@ -4,12 +4,16 @@
 
 ### tr
 
+- [fix] **Ayarlara doğru yönlendirme:** Bir yerden "Ayarlar"a gittiğinde artık ilgili kategori açılıyor (daha önce bazı yerlerde hep ilk sayfa açılıyordu); tek bir ayara yönlendirilince satıra kaydırılıp kısa süre vurgulanıyor.
+- [improve] **Tüm dosyayı tek seferde biçimlendir:** Shift+Alt+F ve "seçimi biçimlendir" artık satır bazlı değil, dosyanın tamamını Prettier ile biçimlendirir; biçimlendirme göstergesi animasyonsuz ve sade.
 - [feat] **Kayıtta Prettier ve canlı durum simgesi:** Ctrl+S artık varsayılan olarak kodu biçimlendirir. Durum çubuğundaki Prettier simgesi kapalıyken çizgili görünür, biçimlendirirken hareket eder, bitince onay, hata olunca uyarı gösterir; üzerine gelince kayıtta biçimlendirmeyi açıp kapatabilir, şimdi biçimlendirebilir ve ayarlara gidebilirsin.
 - [improve] **Hassas biçimlendirme ayarları:** satır genişliği, noktalı virgül, tek tırnak ve sondaki virgül ayarlanabilir; projede .prettierrc ya da package.json içinde "prettier" ayarı varsa o önceliklidir (yalnız güvenli seçenekler okunur).
 - [feat] **Prettier ile biçimlendirme:** Belge biçimlendirme (Shift+Alt+F, menü, palet, kayıtta biçimlendir) artık Prettier kullanır: TS/JS/JSON/CSS/SCSS/LESS/HTML/Markdown/YAML. İmleç yerinde kalır, tek adımda geri alınır; sözdizimi hatasında dosyaya dokunulmaz. Durum çubuğunda "Prettier" göstergesi var, tıklayınca biçimlendirir. Her şey yerelde çalışır, kod dışarı gönderilmez.
 
 ### en
 
+- [fix] **Settings links go to the right place:** Opening Settings from somewhere now lands on the relevant category (some entry points always opened the first page); linking to a single setting scrolls to it and highlights it briefly.
+- [improve] **Format the whole file at once:** Shift+Alt+F and "format selection" now format the entire file with Prettier instead of line by line; the format indicator is plain, with no animation.
 - [feat] **Prettier on save and a live status icon:** Ctrl+S now formats your code by default. The Prettier icon in the status bar is struck through when off, animates while formatting, shows a check when done and a warning on errors; hover it to toggle format on save, format now or open the settings.
 - [improve] **Fine-grained format settings:** line width, semicolons, single quotes and trailing commas are configurable; a project .prettierrc or a "prettier" field in package.json takes priority (only safe options are read).
 - [feat] **Formatting with Prettier:** Format document (Shift+Alt+F, menu, palette, format on save) now uses Prettier: TS/JS/JSON/CSS/SCSS/LESS/HTML/Markdown/YAML. The cursor stays in place, it undoes in one step, and a file with a syntax error is left untouched. A "Prettier" indicator in the status bar formats on click. It all runs locally; no code leaves the app.

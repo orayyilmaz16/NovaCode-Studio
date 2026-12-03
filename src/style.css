@@ -958,50 +958,27 @@ button.status-item:hover {
 @keyframes gitPrimaryIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* ---- Biçimlendirici göstergesi (StatusFormatter, services/formatStatus.ts) ----
-   Durum data-state ile gelir: idle · off (kayıtta biçimlendirme kapalı) · busy · done · error. Yalnız opacity/transform + renk, hareket jetonları;
-   "Animasyonlar kapalı" ve azaltılmış hareket kuralları (yukarıda) bunu da durdurur. Renk tek başına anlam taşımaz: ipucu/aria ve simge biçimi de değişir. */
+   Düz ve sakin (03.12.2026 kurucu isteği): animasyon/geçiş yok. Durum yalnız simge biçimi ve renkle gelir (data-state):
+   idle · off (kayıtta biçimlendirme kapalı: sönük + çizgi) · busy · done (onay) · error (uyarı). Renk tek başına anlam taşımaz: simge de değişir. */
 .fmt-ico { position: relative; display: inline-grid; place-items: center; width: 12px; height: 12px; }
-.fmt-ico > svg { grid-area: 1 / 1; transition: opacity var(--dur-base) var(--ease-out-soft), transform var(--dur-base) var(--ease-out-soft); }
-.fmt-ico .fmt-i-done, .fmt-ico .fmt-i-err { opacity: 0; transform: scale(0.6); }
-.fmt-slash {
-  position: absolute; left: -1px; right: -1px; top: calc(50% - 0.75px); height: 1.5px; border-radius: 1px; background: currentColor;
-  opacity: 0; transform: rotate(-45deg) scaleX(0);
-  transition: opacity var(--dur-base) var(--ease-out-soft), transform var(--dur-base) var(--ease-out-soft);
-}
-/* kapalı: sönük simge, üstünde çizgi */
+.fmt-ico > svg { grid-area: 1 / 1; }
+.fmt-ico .fmt-i-done, .fmt-ico .fmt-i-err { display: none; }
+.fmt-slash { display: none; position: absolute; left: -1px; right: -1px; top: calc(50% - 0.75px); height: 1.5px; border-radius: 1px; background: currentColor; transform: rotate(-45deg); }
 .fmt-btn[data-state="off"] { color: var(--color-zinc-500); }
 .fmt-btn[data-state="off"] .fmt-i-idle { opacity: 0.55; }
-.fmt-btn[data-state="off"] .fmt-slash { opacity: 1; transform: rotate(-45deg) scaleX(1); }
-/* biçimlendiriyor: küme parantezi atar ve vurgu rengine döner */
+.fmt-btn[data-state="off"] .fmt-slash { display: block; }
 .fmt-btn[data-state="busy"] { color: var(--color-indigo-300); }
-.fmt-btn[data-state="busy"] .fmt-i-idle { animation: fmtWork var(--dur-loop) var(--ease-inout) infinite; }
-/* bitti: onay işareti yaylanır */
 .fmt-btn[data-state="done"] { color: var(--color-emerald-400); }
-.fmt-btn[data-state="done"] .fmt-i-idle { opacity: 0; transform: scale(0.6); }
-.fmt-btn[data-state="done"] .fmt-i-done { opacity: 1; transform: scale(1); animation: aiDonePop var(--dur-enter) var(--ease-spring) both; }
-/* hata: uyarı simgesi kısa titrer, dosya olduğu gibi kaldı */
+.fmt-btn[data-state="done"] .fmt-i-idle, .fmt-btn[data-state="error"] .fmt-i-idle { display: none; }
+.fmt-btn[data-state="done"] .fmt-i-done, .fmt-btn[data-state="error"] .fmt-i-err { display: block; }
 .fmt-btn[data-state="error"] { color: #fcd34d; }
-.fmt-btn[data-state="error"] .fmt-i-idle { opacity: 0; transform: scale(0.6); }
-.fmt-btn[data-state="error"] .fmt-i-err { opacity: 1; transform: scale(1); animation: fmtShake var(--dur-enter) var(--ease-out-soft) both; }
-.fmt-btn:hover .fmt-i-idle, .fmt-btn:focus-visible .fmt-i-idle { transform: scale(1.14); }
 :root[data-theme="light"] .fmt-btn[data-state="off"] { color: var(--color-zinc-400); }
 :root[data-theme="light"] .fmt-btn[data-state="busy"] { color: var(--color-indigo-600); }
 :root[data-theme="light"] .fmt-btn[data-state="done"] { color: var(--color-emerald-600); }
 :root[data-theme="light"] .fmt-btn[data-state="error"] { color: #b45309; }
-@keyframes fmtWork {
-  0%, 100% { opacity: 0.65; transform: scale(0.9) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1.2) rotate(8deg); }
-}
-@keyframes fmtShake {
-  0% { transform: scale(0.6) rotate(0deg); }
-  40% { transform: scale(1.15) rotate(-10deg); }
-  70% { transform: scale(1) rotate(8deg); }
-  100% { transform: scale(1) rotate(0deg); }
-}
-/* hover paneli: durum çubuğunun üstünde açılır (çubuk overflow-hidden olduğu için portal + fixed) */
-.fmt-pop { animation: fmtPopIn var(--dur-base) var(--ease-out-soft) both; }
-@keyframes fmtPopIn { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
-.fmt-switch { transition: background-color var(--dur-base) var(--ease-out-soft); }
-.fmt-switch > span { transition: transform var(--dur-base) var(--ease-spring); }
+.fmt-switch > span { transform: translateX(0); }
 .fmt-switch[aria-checked="true"] > span { transform: translateX(12px); }
 :root:dir(rtl) .fmt-switch[aria-checked="true"] > span { transform: translateX(-12px); }
+
+/* Ayarlara yönlendirilen satır: kısa süre sabit vurgu (animasyonsuz; JS 2,2 sn sonra özniteliği kaldırır) */
+.settings-row[data-flash] { background: var(--active-overlay); }
