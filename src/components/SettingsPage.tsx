@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import Editor from '@monaco-editor/react';
 import {
   Palette,
@@ -28,6 +28,7 @@ import '../i18n/uiTextDev'; // hata ayıklama/terminal ayar metinleri (gecikmeli
 import { useSettingValue, useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
 import { getPalette } from '../services/palettes';
 import { peekSettingsTarget, clearSettingsTarget, SETTINGS_GOTO_EVENT } from '../services/settingsNav';
+import { buildIndex, searchIndex, tokenize, highlightRanges } from '../services/settingsSearch';
 import { useUpdate } from '../services/updateService';
 import { ErrorBoundary } from './ErrorBoundary';
 const KeybindingsEditor = lazy(() => import('./KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
@@ -229,7 +230,22 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
   }
 };
 
-const Row: React.FC<{ def: SettingDef; tag?: string }> = ({ def, tag }) => {
+// Arama kelimelerini <mark> ile vurgular (katlama 1:1 olduğundan aralıklar özgün metne oturur)
+const Hl: React.FC<{ text: string; toks?: string[] }> = ({ text, toks }) => {
+  const r = toks?.length ? highlightRanges(text, toks) : [];
+  if (!r.length) return <>{text}</>;
+  const out: React.ReactNode[] = [];
+  let at = 0;
+  r.forEach(([a, b], i) => {
+    if (a > at) out.push(text.slice(at, a));
+    out.push(<mark key={i} className="settings-mark">{text.slice(a, b)}</mark>);
+    at = b;
+  });
+  if (at < text.length) out.push(text.slice(at));
+  return <>{out}</>;
+};
+
+const Row: React.FC<{ def: SettingDef; tag?: string; toks?: string[] }> = ({ def, tag, toks }) => {
   const { set, reset } = useSettingsActions();
   const value = useSettingValue(def.id);
   const gate = useSettingValue(def.showWhen?.id ?? def.id);
@@ -241,7 +257,7 @@ const Row: React.FC<{ def: SettingDef; tag?: string }> = ({ def, tag }) => {
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 text-[13px] text-zinc-100">
           {modified && <span className="size-1.5 rounded-full bg-indigo-400 shrink-0" title={t('setModified')} />}
-          <span>{label}</span>
+          <span><Hl text={label} toks={toks} /></span>
           {tag && <span className="text-[10px] px-1.5 rounded bg-zinc-800 text-zinc-400">{tag}</span>}
           {modified && (
             <button onClick={() => reset(def.id)} title={t('setResetOne')} aria-label={t('setResetOne')} className="icon-btn w-5! h-5!">
@@ -249,7 +265,7 @@ const Row: React.FC<{ def: SettingDef; tag?: string }> = ({ def, tag }) => {
             </button>
           )}
         </div>
-        {def.desc && <p className="mt-1 text-[12px] text-zinc-500 leading-relaxed max-w-[520px]">{tk(`setDesc_${def.id}`)}</p>}
+        {def.desc && <p className="mt-1 text-[12px] text-zinc-500 leading-relaxed max-w-[520px]"><Hl text={tk(`setDesc_${def.id}`)} toks={toks} /></p>}
       </div>
       <div className="@lg:shrink-0 pt-0.5 max-w-full">
         <Control def={def} value={value} onChange={(v) => set(def.id, v)} label={label} />
@@ -680,16 +696,52 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
     return () => { cancelAnimationFrame(raf); if (off) clearTimeout(off); };
   }, [focus, cat]);
   const [query, setQuery] = useState('');
-  const q = query.trim().toLowerCase();
-
+  const deferred = useDeferredValue(query);
+  const q = deferred.trim();
+  const [resCat, setResCat] = useState<string | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  // Dizin sayfa açılışında bir kez kurulur (≈120 kayıt); her tuşta yalnız puanlama çalışır
+  const index = useMemo(
+    () => buildIndex(SCHEMA.filter((d) => !d.hidden).map((d) => ({
+      id: d.id,
+      category: d.category,
+      label: tk(`set_${d.id}`),
+      desc: d.desc ? tk(`setDesc_${d.id}`) : '',
+      group: d.group ? tk(d.group) : '',
+      catLabel: tk(CATEGORIES.find((c) => c.id === d.category)?.labelKey ?? ''),
+      order: SCHEMA.indexOf(d),
+    }))),
+    []
+  );
+  const toks = useMemo(() => tokenize(q), [q]);
+  const hits = useMemo(() => (q ? searchIndex(index, q).filter((h) => visKey[h.entry.order] === '1') : null), [q, index, visKey]);
+  const hitCats = useMemo(() => {
+    const m: Record<string, number> = {};
+    for (const h of hits ?? []) m[h.entry.category] = (m[h.entry.category] ?? 0) + 1;
+    return m;
+  }, [hits]);
   const matches = useMemo(() => {
-    if (!q) return null;
-    return SCHEMA.filter((d, i) => {
-      if (visKey[i] !== '1') return false;
-      const hay = `${d.id} ${tk(`set_${d.id}`)} ${d.desc ? tk(`setDesc_${d.id}`) : ''}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }, [q, visKey]);
+    if (!hits) return null;
+    const list = hits.filter((h) => !resCat || h.entry.category === resCat);
+    return list.map((h) => SCHEMA[h.entry.order]);
+  }, [hits, resCat]);
+  useEffect(() => { setResCat(null); }, [q]);
+  const openHit = (d: SettingDef) => {
+    setQuery('');
+    setCat(d.category);
+    setFocus(d.id);
+  };
+  // "/" aramaya odaklanır (başka bir alanda yazarken değil)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || el?.closest('input,textarea,select,[contenteditable="true"],.monaco-editor')) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const counts = useMemo(() => {
     return JSON.parse(countsKey) as Record<string, number>;
@@ -723,16 +775,31 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
     <div className="@container flex flex-col flex-1 h-full min-w-0 bg-nv-editor select-none">
       <header className="flex items-center gap-2 @md:gap-4 h-12 px-3 @md:px-6 border-b border-nv-border shrink-0">
         <h1 className="text-[15px] @md:text-[16px] font-normal text-zinc-100 whitespace-nowrap">{t('setTitle')}</h1>
-        <div className="relative flex-1 min-w-0 max-w-[460px]">
-          <Search size={14} className="absolute start-2.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+        <div className="settings-search relative flex-1 min-w-0 max-w-[460px]">
+          <Search size={14} className="settings-search-ico absolute start-2.5 top-1/2 -translate-y-1/2 text-zinc-500" />
           <input
+            ref={searchRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && query) { e.stopPropagation(); setQuery(''); }
+              else if (e.key === 'Enter' && matches?.[0]) openHit(matches[0]);
+            }}
             placeholder={t('setSearch')}
             aria-label={t('setSearch')}
             spellCheck={false}
-            className={`${field} w-full h-8! ps-8`}
+            className={`${field} w-full h-8! ps-8 pe-14`}
           />
+          <span className="absolute end-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+            {hits && <span className="settings-count text-[10.5px] text-zinc-500 tabular-nums">{hits.length}</span>}
+            {query ? (
+              <button type="button" onClick={() => { setQuery(''); searchRef.current?.focus(); }} title={t('setClearSearch')} aria-label={t('setClearSearch')} className="settings-clear icon-btn w-5! h-5!">
+                <X size={12} />
+              </button>
+            ) : (
+              <kbd className="settings-kbd text-[10px] leading-none px-1.5 py-1 rounded border border-nv-border text-zinc-500">/</kbd>
+            )}
+          </span>
         </div>
         <span className="hidden lg:block text-[12px] text-zinc-500 ms-auto">{t('setAutoSaved')}</span>
         <button onClick={onClose} title={t('setClose')} aria-label={t('setClose')} className="icon-btn">
@@ -768,21 +835,42 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
         <main ref={mainRef} className="flex-1 min-w-0 min-h-0 overflow-y-auto px-3 @md:px-8 py-4 @md:py-5">
           <div className="max-w-[860px]">
             {matches ? (
-              matches.length === 0 ? (
-                <p className="text-[13px] text-zinc-500">{t('setNoResults')}</p>
-              ) : (
-                CATEGORIES.map((c) => {
-                  const list = matches.filter((d) => d.category === c.id);
-                  return list.length ? (
-                    <section key={c.id} className="mb-6">
-                      <h2 className="text-[12px] uppercase tracking-wider text-zinc-500 mb-1">{tk(c.labelKey)}</h2>
-                      {list.map((d) => (
-                        <Row key={d.id} def={d} tag={d.group ? tk(d.group) : undefined} />
-                      ))}
-                    </section>
-                  ) : null;
-                })
-              )
+              <div className="settings-pane">
+                <div className="mb-4 flex flex-wrap items-center gap-1.5" role="tablist" aria-label={t('setSearch')}>
+                  <button type="button" role="tab" aria-selected={!resCat} onClick={() => setResCat(null)} className="settings-chip h-6 px-2.5 rounded-full border border-nv-border text-[11.5px] text-zinc-400" data-on={!resCat ? '' : undefined}>
+                    {t('setAll')} <span className="tabular-nums opacity-70">{hits?.length ?? 0}</span>
+                  </button>
+                  {CATEGORIES.filter((c) => hitCats[c.id]).map((c) => (
+                    <button key={c.id} type="button" role="tab" aria-selected={resCat === c.id} onClick={() => setResCat(resCat === c.id ? null : c.id)} className="settings-chip h-6 px-2.5 rounded-full border border-nv-border text-[11.5px] text-zinc-400" data-on={resCat === c.id ? '' : undefined}>
+                      {tk(c.labelKey)} <span className="tabular-nums opacity-70">{hitCats[c.id]}</span>
+                    </button>
+                  ))}
+                </div>
+                {matches.length === 0 ? (
+                  <div className="settings-group py-10 text-center">
+                    <Search size={22} className="mx-auto mb-3 text-zinc-600" />
+                    <p className="text-[13px] text-zinc-300">{t('setNoResults')}</p>
+                    <p className="mt-1 text-[12px] text-zinc-500">{t('setNoResultsHint')}</p>
+                  </div>
+                ) : (
+                  CATEGORIES.map((c, ci) => {
+                    const list = matches.filter((d) => d.category === c.id);
+                    return list.length ? (
+                      <section key={c.id} className="settings-group mb-6" style={{ ['--i' as string]: Math.min(ci, 6) } as React.CSSProperties}>
+                        <h2 className="mb-1.5 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">
+                          {tk(c.labelKey)}
+                          <span className="text-[10.5px] font-normal normal-case tracking-normal text-zinc-600">{list.length}</span>
+                        </h2>
+                        <div className="rounded-lg border border-nv-border bg-nv-side/40 px-4">
+                          {list.map((d) => (
+                            <Row key={d.id} def={d} toks={toks} tag={d.group ? tk(d.group) : undefined} />
+                          ))}
+                        </div>
+                      </section>
+                    ) : null;
+                  })
+                )}
+              </div>
             ) : (
               <section key={current.id} className="settings-pane">
                 <h2 className="text-[20px] font-light text-zinc-100 mb-3">{tk(current.labelKey)}</h2>

@@ -442,6 +442,15 @@ export const THEME_TEXT = {
   setSearch: {
     tr: "Ayarlarda ara...", en: "Search settings...", de: "Einstellungen durchsuchen...", ru: "Поиск в настройках...", ar: "ابحث في الإعدادات...", es: "Buscar en ajustes...", fr: "Rechercher dans les paramètres...", az: "Parametrlərdə axtar...",
   },
+  setClearSearch: {
+    tr: "Aramayı temizle", en: "Clear search", de: "Suche löschen", ru: "Очистить поиск", ar: "مسح البحث", es: "Borrar búsqueda", fr: "Effacer la recherche", az: "Axtarışı təmizlə",
+  },
+  setAll: {
+    tr: "Tümü", en: "All", de: "Alle", ru: "Все", ar: "الكل", es: "Todo", fr: "Tout", az: "Hamısı",
+  },
+  setNoResultsHint: {
+    tr: "Daha kısa ya da farklı bir kelime dene.", en: "Try a shorter or different word.", de: "Versuche ein kürzeres oder anderes Wort.", ru: "Попробуй более короткое или другое слово.", ar: "جرّب كلمة أقصر أو مختلفة.", es: "Prueba con una palabra más corta o distinta.", fr: "Essaie un mot plus court ou différent.", az: "Daha qısa və ya fərqli bir söz sına.",
+  },
   setNoResults: {
     tr: "Eşleşen ayar yok.", en: "No matching settings.", de: "Keine passenden Einstellungen.", ru: "Подходящих настроек нет.", ar: "لا توجد إعدادات مطابقة.", es: "No hay ajustes que coincidan.", fr: "Aucun paramètre correspondant.", az: "Uyğun parametr yoxdur.",
   },

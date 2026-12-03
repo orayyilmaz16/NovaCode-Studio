@@ -58,3 +58,5 @@ Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp öz
 - Kaydırıcı sürüklemesi native `value` setter ve `input` olayıyla adım adım simüle edilir. `uiZoom` gibi `deferred` kaydırıcılar yalnız bırakınca yazar; bu yüzden ölçüme uygun değildir. Ayar modalı önce ilgili kategoriye gidilerek açılır (`nav` düğmeleri).
 - Uyarı: bayrağı eski kalan fiber'lar yanlış sayılabilir. Bir önceki commit'e bakan filtre bazı gerçek çizimleri de düşürdü (Terminal örneği); bu yüzden ham sayım raporlanır.
 - Kapsam: yalnız web sürümü ölçülür (`electron` yok). Geçici dosyalar repoya girmez.
+
+- `scripts/tests/settings-search.test.cjs` — ayar araması: aksan/ı-İ katlama, VE mantığı, puan sırası, kaba eşleşme, vurgu aralıkları, hız (200 kayıt × 300 sorgu < 400 ms).
