@@ -28,7 +28,7 @@ Bir güvenlik açığı bulduysanız **herkese açık issue açmayın**. Bunun y
 - Düzeltme hazır olunca gizli bir güvenlik danışmanlığı (private advisory) üzerinden çalışırız; onay sonrası sürüm ve danışmanlık yayımlanır. Bildiren kişi isterse adı anılır.
 
 ### Kapsam
-Kapsamda: NovaCode Studio masaüstü uygulaması (Electron), IPC ve dosya sistemi köprüsü, `server/sync-server.mjs` senkron sunucusu, CI/CD iş akışları.
+Kapsamda: NovaCode Studio masaüstü uygulaması (Electron), IPC ve dosya sistemi köprüsü, `server/sync-server.mjs` senkron sunucusu, MCP istemcisi (güven modeli, araç onayı, OAuth, ağ koruması) ve yerel MCP sunucusu (127.0.0.1, token), CI/CD iş akışları.
 Kapsam dışında: üçüncü taraf bağımlılıklarındaki bilinen ve henüz düzeltilmemiş açıklar (önce ilgili upstream'e bildirin; bizi de bilgilendirin), kullanıcının kendi yanlış yapılandırması.
 
 ### Otomatik korumalar
@@ -63,7 +63,7 @@ If you find a security issue, **please do not open a public issue**. Instead:
 - Fixes are developed in a private security advisory. After the fix is ready, we publish a release and the advisory. Reporters are credited if they wish.
 
 ### Scope
-In scope: the NovaCode Studio desktop app (Electron), the IPC and file system bridge, the `server/sync-server.mjs` sync server, and CI/CD workflows.
+In scope: the NovaCode Studio desktop app (Electron), the IPC and file system bridge, the `server/sync-server.mjs` sync server, the MCP client (trust model, tool approval, OAuth, network protections) and the local MCP server (127.0.0.1, token), and CI/CD workflows.
 Out of scope: known, unfixed issues in third-party dependencies (please report upstream and let us know), and misconfiguration on the user's side.
 
 ### Automated protections
