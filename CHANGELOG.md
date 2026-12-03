@@ -4,11 +4,17 @@
 
 ### tr
 
-- [fix] **Durum çubuğu geçmişinde dallar:** Commit geçmişi menüsü artık tüm dalları gösterir; dal ayrılma ve birleşme çizgileri grafikte görünür (Git paneli tercihiyle aynı).
-
 ### en
 
-- [fix] **Branches in status-bar history:** The commit history menu now shows all branches, so branch and merge lines appear in the graph (same preference as the Git panel).
+## 1.12.4 - 03.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Durum çubuğu geçmişinde dallar:** Commit geçmişi menüsü artık tüm dalları gösterir; dal ayrılma ve birleşme çizgileri grafikte görünür (Git paneli tercihiyle aynı).
+
+### English
+#### Fixes
+- **Branches in status-bar history:** The commit history menu now shows all branches, so branch and merge lines appear in the graph (same preference as the Git panel).
 
 ## 1.12.3 - 03.12.2026
 <!-- level: patch -->
