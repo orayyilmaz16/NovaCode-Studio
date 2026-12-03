@@ -434,6 +434,21 @@ export const SCM_TEXT = {
   stFormatter: {
     tr: "Biçimlendirici: Prettier · belgeyi biçimlendir (Shift+Alt+F)", en: "Formatter: Prettier · format document (Shift+Alt+F)", de: "Formatierer: Prettier · Dokument formatieren (Shift+Alt+F)", ru: "Форматтер: Prettier · форматировать документ (Shift+Alt+F)", ar: "المنسّق: Prettier · تنسيق المستند (Shift+Alt+F)", es: "Formateador: Prettier · formatear documento (Shift+Alt+F)", fr: "Formateur : Prettier · formater le document (Shift+Alt+F)", az: "Formatlayıcı: Prettier · sənədi formatla (Shift+Alt+F)",
   },
+  stFmtClean: {
+    tr: "Zaten biçimli", en: "Already formatted", de: "Bereits formatiert", ru: "Уже отформатировано", ar: "منسّق بالفعل", es: "Ya está formateado", fr: "Déjà formaté", az: "Artıq formatlanıb",
+  },
+  stFmtDoneN: {
+    tr: "Biçimlendirildi · {n} satır", en: "Formatted · {n} lines", de: "Formatiert · {n} Zeilen", ru: "Отформатировано · строк: {n}", ar: "تم التنسيق · {n} سطر", es: "Formateado · {n} líneas", fr: "Formaté · {n} lignes", az: "Formatlandı · {n} sətir",
+  },
+  stFmtErrLine: {
+    tr: "Sözdizimi hatası · satır {n} (tıkla: git)", en: "Syntax error · line {n} (click to go)", de: "Syntaxfehler · Zeile {n} (Klick: hin)", ru: "Синтаксическая ошибка · строка {n} (клик: перейти)", ar: "خطأ في الصياغة · السطر {n} (انقر للانتقال)", es: "Error de sintaxis · línea {n} (clic: ir)", fr: "Erreur de syntaxe · ligne {n} (clic : aller)", az: "Sintaksis xətası · sətir {n} (klik: get)",
+  },
+  stFmtTimeout: {
+    tr: "Zaman aşımı; dosya olduğu gibi kaldı", en: "Timed out; the file was left as is", de: "Zeitüberschreitung; Datei unverändert", ru: "Тайм-аут; файл не изменён", ar: "انتهت المهلة؛ تُرك الملف كما هو", es: "Tiempo agotado; el archivo no cambió", fr: "Délai dépassé ; fichier laissé tel quel", az: "Vaxt aşımı; fayl olduğu kimi qaldı",
+  },
+  stFmtErrShort: {
+    tr: "Biçimlendirilemedi", en: "Could not format", de: "Formatierung fehlgeschlagen", ru: "Не удалось отформатировать", ar: "تعذّر التنسيق", es: "No se pudo formatear", fr: "Formatage impossible", az: "Formatlamaq alınmadı",
+  },
   stFmtOff: {
     tr: "Kayıtta biçimlendirme kapalı", en: "Format on save is off", de: "Formatieren beim Speichern ist aus", ru: "Форматирование при сохранении выключено", ar: "التنسيق عند الحفظ متوقف", es: "Formatear al guardar está desactivado", fr: "Le formatage à l’enregistrement est désactivé", az: "Saxlayarkən formatlama söndürülüb",
   },

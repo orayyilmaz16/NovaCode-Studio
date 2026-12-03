@@ -115,7 +115,7 @@
 | `src/components/SettingsPage.tsx` | 797 |
 | `src/components/SnippetsEditor.tsx` | 83 |
 | `src/components/SplashScreen.tsx` | 56 |
-| `src/components/StatusCursor.tsx` | 151 |
+| `src/components/StatusCursor.tsx` | 160 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 735 |
 | `src/components/TestPanel.tsx` | 178 |
@@ -139,12 +139,12 @@
 | `src/services/cursorStore.ts` | 15 |
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
-| `src/services/editorBridge.ts` | 188 |
+| `src/services/editorBridge.ts` | 192 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/formatConfig.ts` | 89 |
-| `src/services/formatStatus.ts` | 24 |
-| `src/services/formatter.ts` | 94 |
+| `src/services/formatStatus.ts` | 45 |
+| `src/services/formatter.ts` | 114 |
 | `src/services/gitExplain.ts` | 31 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
@@ -185,7 +185,7 @@
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 379 |
 | `src/i18n/uiTextRemote.ts` | 180 |
-| `src/i18n/uiTextScm.ts` | 516 |
+| `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTheme.ts` | 1154 |
 
 ### Betikler
@@ -232,7 +232,7 @@
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
-| `scripts/tests/formatter.test.cjs` | 104 |
+| `scripts/tests/formatter.test.cjs` | 118 |
 | `scripts/tests/fs-handlers.test.cjs` | 230 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
@@ -304,7 +304,7 @@
 **Olaylar (ana süreç → arayüz):** `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1176 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1181 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 122 ayar, 12 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

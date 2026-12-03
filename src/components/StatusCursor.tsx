@@ -4,10 +4,10 @@ import { Braces, Check, Settings2, TriangleAlert, XCircle } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 import { prettierParserFor } from '../services/formatter';
-import { runEditorAction } from '../services/editorBridge';
+import { goToLine, runEditorAction } from '../services/editorBridge';
 import { useProblems } from '../services/problems';
 import { useCursor } from '../services/cursorStore';
-import { useFormatState } from '../services/formatStatus';
+import { useFormatSnapshot } from '../services/formatStatus';
 import { useSettingValue, useSettingsActions } from '../services/SettingsContext';
 import { useCompletionState } from '../services/aiCompletion';
 import { useLsp } from '../services/lspStore';
@@ -77,7 +77,7 @@ export const StatusLsp = React.memo(function StatusLsp({ fileName }: { fileName:
  * kayıtta biçimlendirmeyi aç-kapa, şimdi biçimlendir, ayarlara git. Tıklamak belgeyi biçimlendirir.
  */
 export const StatusFormatter = React.memo(function StatusFormatter({ fileName, onOpenSettings }: { fileName: string; onOpenSettings: () => void }) {
-  const state = useFormatState();
+  const { state, detail } = useFormatSnapshot();
   const on = useSettingValue('formatOnSave') === true;
   const { set } = useSettingsActions();
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -103,13 +103,20 @@ export const StatusFormatter = React.memo(function StatusFormatter({ fileName, o
 
   if (!prettierParserFor(fileName)) return null;
   const view = state === 'idle' && !on ? 'off' : state;
-  const label = view === 'busy' ? t('stFmtBusy') : view === 'done' ? t('stFmtDone') : view === 'error' ? t('stFmtError') : view === 'off' ? t('stFmtOff') : t('stFormatter');
+  // Tam metin (ipucu/ekran okuyucu) ve durum çubuğunda görünen kısa metin: tetiklenince ne olduğu hemen okunur
+  const errLine = view === 'error' && detail.reason === 'syntax' ? detail.line : undefined;
+  const label = view === 'busy' ? t('stFmtBusy')
+    : view === 'done' ? (detail.lines ? t('stFmtDoneN').replace('{n}', String(detail.lines)) : t('stFmtDone'))
+    : view === 'clean' ? t('stFmtClean')
+    : view === 'error' ? (errLine ? t('stFmtErrLine').replace('{n}', String(errLine)) : detail.reason === 'timeout' ? t('stFmtTimeout') : t('stFmtError'))
+    : view === 'off' ? t('stFmtOff') : t('stFormatter');
+  const shown = view === 'idle' || view === 'off' ? null : view === 'error' && !errLine ? (detail.reason === 'timeout' ? t('stFmtTimeout') : t('stFmtErrShort')) : label;
   return (
     <>
       <button
         ref={btnRef} type="button" className="status-item fmt-btn" data-state={view}
         aria-label={label} aria-haspopup="true" aria-expanded={pos !== null}
-        onClick={() => { setPos(null); runEditorAction('editor.action.formatDocument'); }}
+        onClick={() => { setPos(null); if (errLine) goToLine(errLine); else runEditorAction('editor.action.formatDocument'); }}
         onMouseEnter={open} onMouseLeave={close} onFocus={open} onBlur={close}
       >
         <span className="fmt-ico" aria-hidden="true">
@@ -118,8 +125,10 @@ export const StatusFormatter = React.memo(function StatusFormatter({ fileName, o
           <TriangleAlert size={12} className="fmt-i-err" />
           <span className="fmt-slash" />
         </span>
-        <span className="hidden @md:inline">Prettier</span>
-        <span className="sr-only" role="status" aria-live="polite">{view === 'busy' || view === 'done' || view === 'error' ? label : ''}</span>
+        {shown
+          ? <span key={view} className="fmt-label max-w-[28ch] truncate">{shown}</span>
+          : <span className="hidden @md:inline">Prettier</span>}
+        <span className="sr-only" role="status" aria-live="polite">{shown ? label : ''}</span>
       </button>
       {pos && createPortal(
         <div

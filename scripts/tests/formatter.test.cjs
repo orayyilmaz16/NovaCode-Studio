@@ -64,13 +64,27 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(rt('formatOnSave')?.cat === 'files' && rt('formatOnSave')?.focus === 'formatOnSave', 'ayar kimliği: kategori + odak');
     ok(rt('nope') === null && rt('') === null && rt(null) === null, 'bilinmeyen hedef null');
 
-    // Durum deposu: busy → done → (süre sonra) idle
+    // Ayrıntılı sonuç: hata nedeni ve satırı; değişen satır sayısı
+    const dOk = await F.formatDetailed('const a  =  1', 'a.ts');
+    ok(dOk.ok === true && dOk.text === 'const a = 1;\n', 'formatDetailed: başarı');
+    const dBad = await F.formatDetailed('const a = 1;\nconst = ;\n', 'a.ts');
+    ok(dBad.ok === false && dBad.reason === 'syntax' && dBad.line === 2, 'formatDetailed: sözdizimi hatası satırı (2)', JSON.stringify(dBad));
+    const dNo = await F.formatDetailed('x', 'a.py');
+    ok(dNo.ok === false && dNo.reason === 'unsupported', 'formatDetailed: desteklenmeyen dil');
+    ok(F.changedLines('a\nb\nc', 'a\nb\nc') === 0 && F.changedLines('a\nb  \nc', 'a\nb\nc') === 1 && F.changedLines('x', 'x\ny\nz') >= 2, 'changedLines: 0 / 1 / çok satır');
+
+    // Durum deposu: busy en az MIN_BUSY_MS görünür, sonuç sonra gelir; ayrıntı taşınır; süre sonra idle
     const S = await vite.ssrLoadModule('/src/services/formatStatus.ts');
     ok(S.getFormatState() === 'idle', 'durum başta idle');
     S.setFormatState('busy'); ok(S.getFormatState() === 'busy', 'durum busy');
-    S.setFormatState('done'); ok(S.getFormatState() === 'done', 'durum done');
-    await new Promise((r) => setTimeout(r, 1600)); ok(S.getFormatState() === 'idle', 'done kısa süre sonra idle olur');
-    S.setFormatState('error'); S.setFormatState('busy'); await new Promise((r) => setTimeout(r, 50)); ok(S.getFormatState() === 'busy', 'yeni durum eski sayacı iptal eder');
+    S.setFormatState('done', { lines: 3 }); ok(S.getFormatState() === 'busy', 'çok hızlı biten işte busy en az ' + S.MIN_BUSY_MS + ' ms görünür kalır');
+    await new Promise((r) => setTimeout(r, S.MIN_BUSY_MS + 80));
+    ok(S.getFormatState() === 'done' && S.getFormatSnapshot().detail.lines === 3, 'sonra done ve satır sayısı gelir');
+    await new Promise((r) => setTimeout(r, 2100));
+    ok(S.getFormatState() === 'idle', 'done kısa süre sonra idle olur');
+    S.setFormatState('busy'); await new Promise((r) => setTimeout(r, S.MIN_BUSY_MS + 80));
+    S.setFormatState('error', { reason: 'syntax', line: 7 }); ok(S.getFormatState() === 'error' && S.getFormatSnapshot().detail.line === 7, 'busy bittikten sonra hata anında gösterilir (bekleme yok)');
+    S.setFormatState('busy'); await new Promise((r) => setTimeout(r, 50)); ok(S.getFormatState() === 'busy', 'yeni durum eski sayacı iptal eder');
     S.setFormatState('idle');
 
     // Hata ve sınır durumları: bozuk kod değiştirilmez, null döner
