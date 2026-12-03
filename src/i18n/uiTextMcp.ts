@@ -113,6 +113,21 @@ export const MCP_TEXT = {
   mcpCopied: {
     tr: "Kopyalandı", en: "Copied", de: "Kopiert", ru: "Скопировано", ar: "تم النسخ", es: "Copiado", fr: "Copié", az: "Kopyalandı",
   },
+  mcpResources: {
+    tr: "Kaynaklar", en: "Resources", de: "Ressourcen", ru: "Ресурсы", ar: "الموارد", es: "Recursos", fr: "Ressources", az: "Resurslar",
+  },
+  mcpPrompts: {
+    tr: "İstemler", en: "Prompts", de: "Prompts", ru: "Промпты", ar: "المطالبات", es: "Prompts", fr: "Prompts", az: "Promptlar",
+  },
+  mcpOpen: {
+    tr: "Aç", en: "Open", de: "Öffnen", ru: "Открыть", ar: "فتح", es: "Abrir", fr: "Ouvrir", az: "Aç",
+  },
+  mcpArgHint: {
+    tr: "Argümanlar (ad=değer, her satıra bir)", en: "Arguments (name=value, one per line)", de: "Argumente (Name=Wert, eine pro Zeile)", ru: "Аргументы (имя=значение, по одному в строке)", ar: "الوسائط (الاسم=القيمة، واحدة في كل سطر)", es: "Argumentos (nombre=valor, uno por línea)", fr: "Arguments (nom=valeur, un par ligne)", az: "Arqumentlər (ad=dəyər, hər sətirdə bir)",
+  },
+  mcpTemplates: {
+    tr: "Kaynak şablonları", en: "Resource templates", de: "Ressourcenvorlagen", ru: "Шаблоны ресурсов", ar: "قوالب الموارد", es: "Plantillas de recursos", fr: "Modèles de ressources", az: "Resurs şablonları",
+  },
 } satisfies Record<string, Dict>;
 
 export type McpTextKey = keyof typeof MCP_TEXT;

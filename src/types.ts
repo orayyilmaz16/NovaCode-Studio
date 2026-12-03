@@ -413,6 +413,8 @@ export interface ElectronBridge {
     getConfig: () => Promise<{ text: string; path: string }>;
     saveConfig: (text: string) => Promise<{ ok: boolean; errors: { name: string; error: string }[] }>;
     report: () => Promise<string>;
+    readResource: (id: string, uri: string) => Promise<{ ok: boolean; text?: string; error?: string }>;
+    getPrompt: (id: string, name: string, args?: Record<string, string>) => Promise<{ ok: boolean; description?: string; messages?: { role: 'user' | 'assistant'; text: string }[]; error?: string }>;
     onEvent: (cb: (ev: { type: 'state'; servers: McpServerInfo[] } | { type: 'give-up'; id: string; error: string }) => void) => () => void;
   };
   lsp?: {
@@ -602,5 +604,8 @@ export interface McpServerInfo {
   error: string;
   info: { name: string; version: string; protocol: string; instructions: string } | null;
   tools: { name: string; title: string; description: string; readOnly: boolean; destructive: boolean }[];
+  resources: { uri: string; name: string; description: string; mimeType: string }[];
+  templates: { uriTemplate: string; name: string; description: string }[];
+  prompts: { name: string; title: string; description: string; arguments: { name: string; description: string; required: boolean }[] }[];
   attempt: number;
 }

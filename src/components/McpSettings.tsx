@@ -19,6 +19,16 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
   const [open, setOpen] = useState(false);
   const [logs, setLogs] = useState<Log[]>([]);
   const [busy, setBusy] = useState(false);
+  const [preview, setPreview] = useState<{ title: string; text: string } | null>(null);
+  const [promptSel, setPromptSel] = useState<string | null>(null);
+  const [promptArgs, setPromptArgs] = useState('');
+  const showResource = async (uri: string) => { const r = await api?.readResource(s.id, uri); setPreview({ title: uri, text: r?.ok ? (r.text ?? '') : (r?.error ?? '') }); };
+  const showPrompt = async (name: string) => {
+    const args: Record<string, string> = {};
+    for (const line of promptArgs.split('\n')) { const i = line.indexOf('='); if (i > 0) args[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
+    const r = await api?.getPrompt(s.id, name, args);
+    setPreview({ title: name, text: r?.ok ? (r.messages ?? []).map((m) => `[${m.role}] ${m.text}`).join('\n') : (r?.error ?? '') });
+  };
   const loadLogs = useCallback(async () => { setLogs((await api?.logs(s.id)) ?? []); }, [api, s.id]);
   // Günlük açıkken durum değişince yenilenir
   useEffect(() => { if (open) void loadLogs(); }, [open, s.state, s.tools.length, loadLogs]);
@@ -64,6 +74,41 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
                   {x.title || x.name} <span className="text-zinc-500">{x.readOnly ? tk('mcpReadOnly') : tk('mcpAsk')}</span>
                 </span>
               ))}
+            </div>
+          )}
+          {s.resources.length > 0 && (
+            <div className="mb-3">
+              <div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">{tk('mcpResources')} <span className="normal-case">{s.resources.length}</span></div>
+              <div className="flex flex-wrap gap-1.5">
+                {s.resources.slice(0, 40).map((r) => (
+                  <button key={r.uri} type="button" title={r.description || r.uri} onClick={() => void showResource(r.uri)} className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300">{r.name}</button>
+                ))}
+              </div>
+              {s.templates.length > 0 && <div className="mt-1 text-[11px] text-zinc-600">{tk('mcpTemplates')}: {s.templates.map((x) => x.uriTemplate).join(', ')}</div>}
+            </div>
+          )}
+          {s.prompts.length > 0 && (
+            <div className="mb-3">
+              <div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">{tk('mcpPrompts')} <span className="normal-case">{s.prompts.length}</span></div>
+              <div className="flex flex-wrap gap-1.5">
+                {s.prompts.map((p) => (
+                  <button key={p.name} type="button" title={p.description} onClick={() => { setPromptSel(promptSel === p.name ? null : p.name); setPromptArgs(p.arguments.map((a) => `${a.name}=`).join('\n')); }} className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300" data-on={promptSel === p.name ? '' : undefined}>{p.title || p.name}</button>
+                ))}
+              </div>
+              {promptSel && (
+                <div className="settings-pane mt-2">
+                  {s.prompts.find((p) => p.name === promptSel)?.arguments.length ? (
+                    <textarea value={promptArgs} onChange={(e) => setPromptArgs(e.target.value)} aria-label={tk('mcpArgHint')} placeholder={tk('mcpArgHint')} spellCheck={false} className="w-full h-16 rounded-md border border-nv-border bg-nv-editor/70 p-2 font-mono text-[11.5px] text-zinc-300 outline-none focus:border-indigo-400 select-text" />
+                  ) : null}
+                  <button type="button" className="motion-press settings-chip mt-1 h-6 px-2.5 rounded-md border border-nv-border text-[11.5px] text-zinc-300" onClick={() => void showPrompt(promptSel)}>{tk('mcpOpen')}</button>
+                </div>
+              )}
+            </div>
+          )}
+          {preview && (
+            <div className="settings-pane mb-3">
+              <div className="text-[11px] text-zinc-500 mb-1 truncate" title={preview.title}>{preview.title}</div>
+              <pre className="max-h-40 overflow-auto rounded-md bg-nv-editor/70 p-2 text-[11px] leading-relaxed text-zinc-300 select-text whitespace-pre-wrap break-words">{preview.text}</pre>
             </div>
           )}
           <div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">{tk('mcpLogs')}</div>
