@@ -694,6 +694,75 @@ export const THEME_TEXT = {
   setDesc_gitIgnoreFormatOnly: {
     tr: "Kodu biçimlendirdiğinde içerikte bir şey eklenmediyse ya da silinmediyse (tırnak, boşluk, satır bölme) dosya Git değişiklikleri listesinde ve sayaçta görünmez. Yalnız JS/TS, JSON, CSS, HTML, Markdown ve YAML için, yerelde karşılaştırılır.", en: "If formatting your code did not add or remove anything (quotes, spaces, line breaks), the file does not appear in the Git changes list or counter. Only for JS/TS, JSON, CSS, HTML, Markdown and YAML; compared locally.", de: "Wenn das Formatieren nichts hinzugefügt oder entfernt hat (Anführungszeichen, Leerzeichen, Zeilenumbrüche), erscheint die Datei nicht in der Git-Änderungsliste und im Zähler. Nur für JS/TS, JSON, CSS, HTML, Markdown und YAML; Vergleich lokal.", ru: "Если форматирование ничего не добавило и не удалило (кавычки, пробелы, переносы строк), файл не отображается в списке изменений Git и в счётчике. Только для JS/TS, JSON, CSS, HTML, Markdown и YAML; сравнение локально.", ar: "إذا لم يضف التنسيق أو يحذف شيئاً (علامات الاقتباس، المسافات، فواصل الأسطر) فلن يظهر الملف في قائمة تغييرات Git ولا في العداد. لملفات JS/TS وJSON وCSS وHTML وMarkdown وYAML فقط؛ تتم المقارنة محلياً.", es: "Si al formatear no se añadió ni se quitó nada (comillas, espacios, saltos de línea), el archivo no aparece en la lista de cambios de Git ni en el contador. Solo para JS/TS, JSON, CSS, HTML, Markdown y YAML; se compara localmente.", fr: "Si le formatage n’a rien ajouté ni supprimé (guillemets, espaces, sauts de ligne), le fichier n’apparaît ni dans la liste des changements Git ni dans le compteur. Uniquement pour JS/TS, JSON, CSS, HTML, Markdown et YAML ; comparaison locale.", az: "Formatlama heç nə əlavə etmədisə və ya silmədisə (dırnaq, boşluq, sətir bölünməsi), fayl Git dəyişiklikləri siyahısında və sayğacda görünmür. Yalnız JS/TS, JSON, CSS, HTML, Markdown və YAML üçün; müqayisə yerli aparılır.",
   },
+  grpTheme: {
+    tr: "Tema ve renk", en: "Theme and color", de: "Design und Farbe", ru: "Тема и цвет", ar: "السمة واللون", es: "Tema y color", fr: "Thème et couleur", az: "Mövzu və rəng",
+  },
+  grpUiFont: {
+    tr: "Yazı tipi ve yakınlaştırma", en: "Font and zoom", de: "Schrift und Zoom", ru: "Шрифт и масштаб", ar: "الخط والتكبير", es: "Fuente y zoom", fr: "Police et zoom", az: "Şrift və miqyas",
+  },
+  grpLayout: {
+    tr: "Düzen", en: "Layout", de: "Layout", ru: "Макет", ar: "التخطيط", es: "Diseño", fr: "Disposition", az: "Düzən",
+  },
+  grpLangMotion: {
+    tr: "Dil ve hareket", en: "Language and motion", de: "Sprache und Bewegung", ru: "Язык и анимация", ar: "اللغة والحركة", es: "Idioma y movimiento", fr: "Langue et animation", az: "Dil və hərəkət",
+  },
+  grpEdTheme: {
+    tr: "Editör teması", en: "Editor theme", de: "Editor-Design", ru: "Тема редактора", ar: "سمة المحرر", es: "Tema del editor", fr: "Thème de l’éditeur", az: "Redaktor mövzusu",
+  },
+  grpEdFont: {
+    tr: "Yazı tipi", en: "Font", de: "Schrift", ru: "Шрифт", ar: "الخط", es: "Fuente", fr: "Police", az: "Şrift",
+  },
+  grpEdIndent: {
+    tr: "Girinti ve satır sarma", en: "Indentation and wrapping", de: "Einrückung und Umbruch", ru: "Отступы и перенос строк", ar: "المسافة البادئة والالتفاف", es: "Sangría y ajuste de línea", fr: "Indentation et retour à la ligne", az: "Girinti və sətir sarğısı",
+  },
+  grpLook: {
+    tr: "Görünüm", en: "Appearance", de: "Darstellung", ru: "Вид", ar: "المظهر", es: "Apariencia", fr: "Affichage", az: "Görünüş",
+  },
+  grpEdCursor: {
+    tr: "İmleç ve kaydırma", en: "Cursor and scrolling", de: "Cursor und Scrollen", ru: "Курсор и прокрутка", ar: "المؤشر والتمرير", es: "Cursor y desplazamiento", fr: "Curseur et défilement", az: "Kursor və sürüşdürmə",
+  },
+  grpEdAssist: {
+    tr: "Yazma yardımı", en: "Writing assistance", de: "Schreibhilfe", ru: "Помощь при вводе", ar: "مساعدة الكتابة", es: "Ayuda de escritura", fr: "Aide à la saisie", az: "Yazı köməyi",
+  },
+  grpEdFormat: {
+    tr: "Yapıştırırken ve yazarken biçim", en: "Format on paste and type", de: "Formatieren beim Einfügen und Tippen", ru: "Формат при вставке и вводе", ar: "التنسيق عند اللصق والكتابة", es: "Formato al pegar y escribir", fr: "Format au collage et à la saisie", az: "Yapışdırarkən və yazarkən format",
+  },
+  grpFilesSave: {
+    tr: "Kaydetme", en: "Saving", de: "Speichern", ru: "Сохранение", ar: "الحفظ", es: "Guardado", fr: "Enregistrement", az: "Saxlama",
+  },
+  grpFilesFormat: {
+    tr: "Kod biçimlendirme (Prettier)", en: "Code formatting (Prettier)", de: "Code-Formatierung (Prettier)", ru: "Форматирование кода (Prettier)", ar: "تنسيق الكود (Prettier)", es: "Formato de código (Prettier)", fr: "Formatage du code (Prettier)", az: "Kod formatlama (Prettier)",
+  },
+  grpFilesHistory: {
+    tr: "Yerel geçmiş", en: "Local history", de: "Lokaler Verlauf", ru: "Локальная история", ar: "السجل المحلي", es: "Historial local", fr: "Historique local", az: "Yerli tarixçə",
+  },
+  grpFilesStartup: {
+    tr: "Açılış", en: "Startup", de: "Start", ru: "Запуск", ar: "بدء التشغيل", es: "Inicio", fr: "Démarrage", az: "Açılış",
+  },
+  grpFilesTree: {
+    tr: "Dosya ağacı", en: "File tree", de: "Dateibaum", ru: "Дерево файлов", ar: "شجرة الملفات", es: "Árbol de archivos", fr: "Arborescence", az: "Fayl ağacı",
+  },
+  grpRunBehavior: {
+    tr: "Çalıştırma davranışı", en: "Run behavior", de: "Ausführungsverhalten", ru: "Поведение запуска", ar: "سلوك التشغيل", es: "Comportamiento de ejecución", fr: "Comportement d’exécution", az: "İcra davranışı",
+  },
+  grpRunCommands: {
+    tr: "Dil komutları", en: "Language commands", de: "Sprachbefehle", ru: "Команды языков", ar: "أوامر اللغات", es: "Comandos por lenguaje", fr: "Commandes par langage", az: "Dil əmrləri",
+  },
+  grpTermShell: {
+    tr: "Kabuk ve oturum", en: "Shell and session", de: "Shell und Sitzung", ru: "Оболочка и сеанс", ar: "الصدفة والجلسة", es: "Shell y sesión", fr: "Shell et session", az: "Qabıq və sessiya",
+  },
+  grpGitSync: {
+    tr: "Eşzamanlama", en: "Sync", de: "Synchronisierung", ru: "Синхронизация", ar: "المزامنة", es: "Sincronización", fr: "Synchronisation", az: "Sinxronlaşdırma",
+  },
+  grpGitChanges: {
+    tr: "Değişiklik algılama", en: "Change detection", de: "Änderungserkennung", ru: "Обнаружение изменений", ar: "اكتشاف التغييرات", es: "Detección de cambios", fr: "Détection des changements", az: "Dəyişiklik aşkarlanması",
+  },
+  grpAboutUpdate: {
+    tr: "Güncellemeler", en: "Updates", de: "Updates", ru: "Обновления", ar: "التحديثات", es: "Actualizaciones", fr: "Mises à jour", az: "Yenilənmələr",
+  },
+  grpAboutPrivacy: {
+    tr: "Gizlilik", en: "Privacy", de: "Datenschutz", ru: "Конфиденциальность", ar: "الخصوصية", es: "Privacidad", fr: "Confidentialité", az: "Məxfilik",
+  },
   set_trimTrailingWhitespace: {
     tr: "Kayıtta satır sonu boşluklarını sil", en: "Trim trailing whitespace on save", de: "Nachgestellte Leerzeichen beim Speichern entfernen", ru: "Удалять пробелы в конце строк при сохранении", ar: "حذف المسافات الزائدة عند الحفظ", es: "Recortar espacios finales al guardar", fr: "Supprimer les espaces de fin à l’enregistrement", az: "Saxlayarkən sətir sonu boşluqlarını sil",
   },

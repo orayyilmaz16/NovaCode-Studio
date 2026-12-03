@@ -208,3 +208,6 @@ Commit içi dosya listesi dar panelde sıkışmasın diye sade tutuldu: klasör 
 Prettier simgesi (`StatusFormatter`) beş durumu simge biçimiyle de taşır: kapalı (çizgili, sönük), boşta, biçimlendiriyor (atar), bitti (onay), hata (uyarı); renk tek başına anlam taşımaz. Hover/odak paneli düz yüzey, tek katman `--float-shadow`, `--r-lg` köşe; anahtar, "Şimdi biçimlendir" ve "Ayarlar" içerir. Ctrl+S/Prettier tetiklenince simge ve kısa metin yumuşakça değişir: "Biçimlendiriliyor…" → "Biçimlendirildi · N satır" / "Zaten biçimli" / "Sözdizimi hatası · satır N". Hareket yalnız bu küçük göstergede; editör ve imleç sabit (04.12.2026). Bkz. [[motion]].
 
 **CSS yerleşimi (04.12.2026):** `src/style.css` içinde yapay zekâ commit düğmesi bloğundan (`/* ---- Yapay zekâ commit düğmesi`) sonrası `ai-button.test.cjs` tarafından "yatay kayma yok (RTL güvenli)" için taranır. Bu yüzden `translateX`/`left:` içeren stiller (ör. `fmt-switch`, `fmt-slash`) o işaretin **önüne** yazılır; yeni stilleri dosyanın sonuna eklemeden önce bunu kontrol et.
+
+## Ayarlar: kategori içi bölmeler (04.12.2026)
+Ayarlar sayfasında her özellik kendi bölmesinde: küçük büyük harfli indigo başlık + ayar sayısı, altında `--r-lg` köşeli, düz yüzeyli, tek çerçeveli kutu (gölge yok). Üstte atlama çipleri (ikiden çok bölme varsa), hepsi animasyonsuz. Ayrıntı ve bölme listesi: [[settings]].
