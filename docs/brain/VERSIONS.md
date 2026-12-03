@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.13.0 | 03.12.2026 | minor | 2 new, 2 fix, 3 improved: Prettier on save and a live status icon | [v1.13.0](../../release-notes/v1.13.0.md) |
 | v1.12.4 | 03.12.2026 | patch | 1 fix: Branches in status-bar history | [v1.12.4](../../release-notes/v1.12.4.md) |
 | v1.12.3 | 03.12.2026 | patch | 1 security: Electron 45.5.0 → 45.6.0 | [v1.12.3](../../release-notes/v1.12.3.md) |
 | v1.12.2 | 30.11.2026 | patch | 1 improved: Dependencies updated | [v1.12.2](../../release-notes/v1.12.2.md) |
