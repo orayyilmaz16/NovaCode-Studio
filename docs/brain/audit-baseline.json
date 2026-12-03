@@ -67,11 +67,6 @@
    "sev": "düşük"
   },
   {
-   "k": "PERF-LS-WRITE|src/App.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
    "k": "PERF-LS-WRITE|src/components/ChatSessions.tsx",
    "n": 1,
    "sev": "düşük"
@@ -128,6 +123,11 @@
   },
   {
    "k": "PERF-LS-WRITE|src/services/settings.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/settingsNav.ts",
    "n": 1,
    "sev": "düşük"
   },
