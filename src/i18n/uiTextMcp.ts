@@ -212,6 +212,42 @@ export const MCP_TEXT = {
   mcpHostWritesTip: {
     tr: "Harici istemciler write_file ve replace_in_file kullanabilir. Her yazma sana sorulur; komut çalıştırma yoktur.", en: "External clients can use write_file and replace_in_file. Every write asks you first; there is no command execution.", de: "Externe Clients können write_file und replace_in_file nutzen. Jedes Schreiben wird dir vorgelegt; Befehle werden nie ausgeführt.", ru: "Внешние клиенты могут использовать write_file и replace_in_file. Каждая запись подтверждается тобой; команд нет.", ar: "يمكن للعملاء الخارجيين استخدام write_file وreplace_in_file. تُطلب موافقتك لكل كتابة، ولا يوجد تنفيذ للأوامر.", es: "Los clientes externos pueden usar write_file y replace_in_file. Cada escritura te pregunta antes; no hay ejecución de comandos.", fr: "Les clients externes peuvent utiliser write_file et replace_in_file. Chaque écriture te demande d'abord ; aucune commande n'est exécutée.", az: "Xarici müştərilər write_file və replace_in_file istifadə edə bilər. Hər yazma sənə verilir; əmr icrası yoxdur."
   },
+  mcpAskElicit: {
+    tr: "Sunucu senden bilgi istiyor", en: "Server asks you for information", de: "Server bittet dich um Angaben", ru: "Сервер запрашивает у тебя данные", ar: "يطلب الخادم معلومات منك", es: "El servidor te pide información", fr: "Le serveur te demande des informations", az: "Server səndən məlumat istəyir"
+  },
+  mcpAskInput: {
+    tr: "Sunucunun başlaması için değer gerekli", en: "A value is needed to start the server", de: "Zum Start des Servers wird ein Wert benötigt", ru: "Для запуска сервера нужно значение", ar: "مطلوب قيمة لتشغيل الخادم", es: "Se necesita un valor para iniciar el servidor", fr: "Une valeur est nécessaire pour démarrer le serveur", az: "Serverin başlaması üçün dəyər lazımdır"
+  },
+  mcpAskElicitNote: {
+    tr: "Yanıtın yalnız bu MCP sunucusuna gider. Parola, anahtar gibi gizli bilgi yazma.", en: "Your answer goes only to this MCP server. Do not enter passwords or keys.", de: "Deine Antwort geht nur an diesen MCP-Server. Gib keine Passwörter oder Schlüssel ein.", ru: "Ответ уйдёт только этому MCP-серверу. Не вводи пароли и ключи.", ar: "يذهب ردك إلى خادم MCP هذا فقط. لا تُدخل كلمات مرور أو مفاتيح.", es: "Tu respuesta va solo a este servidor MCP. No escribas contraseñas ni claves.", fr: "Ta réponse va uniquement à ce serveur MCP. Ne saisis pas de mots de passe ni de clés.", az: "Cavabın yalnız bu MCP serverinə gedir. Parol və açar yazma."
+  },
+  mcpAskInputNote: {
+    tr: "Değer yalnız bellekte tutulur, dosyaya yazılmaz; uygulama kapanınca silinir.", en: "The value is kept in memory only, never written to a file, and is removed when the app closes.", de: "Der Wert bleibt nur im Arbeitsspeicher, wird nie in eine Datei geschrieben und beim Beenden gelöscht.", ru: "Значение хранится только в памяти, не записывается в файл и удаляется при закрытии приложения.", ar: "تُحفظ القيمة في الذاكرة فقط ولا تُكتب في ملف وتُحذف عند إغلاق التطبيق.", es: "El valor se guarda solo en memoria, nunca en un archivo, y se borra al cerrar la aplicación.", fr: "La valeur reste en mémoire uniquement, n'est jamais écrite dans un fichier et disparaît à la fermeture de l'application.", az: "Dəyər yalnız yaddaşda saxlanır, fayla yazılmır və tətbiq bağlananda silinir."
+  },
+  mcpAskSend: {
+    tr: "Gönder", en: "Send", de: "Senden", ru: "Отправить", ar: "إرسال", es: "Enviar", fr: "Envoyer", az: "Göndər"
+  },
+  mcpAskDecline: {
+    tr: "Vazgeç", en: "Decline", de: "Ablehnen", ru: "Отказаться", ar: "رفض", es: "Rechazar", fr: "Refuser", az: "İmtina et"
+  },
+  mcpAskRequired: {
+    tr: "zorunlu", en: "required", de: "Pflicht", ru: "обязательно", ar: "مطلوب", es: "obligatorio", fr: "obligatoire", az: "məcburi"
+  },
+  mcpElicitation: {
+    tr: "Sunucu bana soru sorabilsin", en: "Let the server ask me questions", de: "Server darf mir Fragen stellen", ru: "Разрешить серверу задавать вопросы", ar: "السماح للخادم بطرح أسئلة", es: "Permitir que el servidor me haga preguntas", fr: "Autoriser le serveur à me poser des questions", az: "Server mənə sual verə bilsin"
+  },
+  mcpElicitationTip: {
+    tr: "Sunucu form/soru penceresi açabilir. Her istek ayrıca gösterilir; parola ve anahtar istenemez.", en: "The server may open a form or question dialog. Each request is shown separately; passwords and keys cannot be requested.", de: "Der Server darf Formulare oder Fragen anzeigen. Jede Anfrage wird einzeln gezeigt; Passwörter und Schlüssel sind ausgeschlossen.", ru: "Сервер может открывать форму или вопрос. Каждый запрос показывается отдельно; пароли и ключи запрашивать нельзя.", ar: "يمكن للخادم فتح نموذج أو سؤال. يُعرض كل طلب على حدة، ولا يمكن طلب كلمات المرور والمفاتيح.", es: "El servidor puede abrir un formulario o pregunta. Cada solicitud se muestra por separado; no se pueden pedir contraseñas ni claves.", fr: "Le serveur peut ouvrir un formulaire ou une question. Chaque demande est affichée séparément ; mots de passe et clés interdits.", az: "Server forma və ya sual aça bilər. Hər sorğu ayrıca göstərilir; parol və açar istənə bilməz."
+  },
+  mcpOpenEditor: {
+    tr: "Editörde aç", en: "Open in editor", de: "Im Editor öffnen", ru: "Открыть в редакторе", ar: "فتح في المحرر", es: "Abrir en el editor", fr: "Ouvrir dans l'éditeur", az: "Redaktorda aç"
+  },
+  mcpWatch: {
+    tr: "Canlı izle", en: "Watch live", de: "Live verfolgen", ru: "Следить", ar: "متابعة مباشرة", es: "Seguir en vivo", fr: "Suivre en direct", az: "Canlı izlə"
+  },
+  mcpWatching: {
+    tr: "İzleniyor", en: "Watching", de: "Wird verfolgt", ru: "Отслеживается", ar: "قيد المتابعة", es: "Siguiendo", fr: "Suivi en cours", az: "İzlənir"
+  },
 } satisfies Record<string, Dict>;
 
 export type McpTextKey = keyof typeof MCP_TEXT;

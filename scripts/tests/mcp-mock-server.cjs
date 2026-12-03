@@ -10,11 +10,14 @@ const tools = [
   { name: 'crash', description: 'Süreci öldürür', inputSchema: { type: 'object', properties: {} } },
   { name: 'env', description: 'Ortamı bildirir', inputSchema: { type: 'object', properties: {} } },
   { name: 'caps', description: 'İstemci yeteneklerini bildirir', inputSchema: { type: 'object', properties: {} } },
+  { name: 'elicit', description: 'İstemciden form yanıtı ister (elicitation)', inputSchema: { type: 'object', properties: {} } },
+  { name: 'touch', description: 'Kaynak güncellendi bildirimi gönderir', inputSchema: { type: 'object', properties: {} } },
   { name: 'ask', description: 'İstemciden model yanıtı ister (sampling)', inputSchema: { type: 'object', properties: {} } },
   { name: 'grow', description: 'Listeye araç ekler ve list_changed yollar', inputSchema: { type: 'object', properties: {} } }
 ];
 let extra = [];
 let clientCaps = {};
+const subscribed = [];
 const waiting = new Map(); // sampling istek kimliği → asıl tools/call kimliği
 let samplingId = 900;
 const send = (o) => process.stdout.write(JSON.stringify(o) + '\n');
@@ -37,7 +40,7 @@ rl.on('line', (line) => {
     case 'initialize':
       clientCaps = (m.params && m.params.capabilities) || {};
       if (process.env.MOCK_NOISE) process.stdout.write('merhaba bu JSON değil\n');
-      return reply({ protocolVersion: '2025-06-18', capabilities: { tools: { listChanged: true }, ...(process.env.MOCK_NO_EXTRAS ? {} : { resources: { listChanged: true }, prompts: { listChanged: true } }) }, serverInfo: { name: 'mock', version: '9.9.9' }, instructions: 'sahte' });
+      return reply({ protocolVersion: '2025-06-18', capabilities: { tools: { listChanged: true }, ...(process.env.MOCK_NO_EXTRAS ? {} : { resources: { listChanged: true, subscribe: true }, prompts: { listChanged: true } }) }, serverInfo: { name: 'mock', version: '9.9.9' }, instructions: 'sahte' });
     case 'tools/list': {
       const all = [...tools, ...extra];
       // sayfalama: ilk sayfa 3 araç
@@ -56,7 +59,14 @@ rl.on('line', (line) => {
         reply({ content: [{ type: 'text', text: 'ok' }] });
         return send({ jsonrpc: '2.0', method: 'notifications/tools/list_changed' });
       }
-      if (n === 'caps') return reply({ content: [{ type: 'text', text: JSON.stringify(clientCaps) }] });
+      if (n === 'caps') return reply({ content: [{ type: 'text', text: JSON.stringify({ ...clientCaps, _subscribed: subscribed }) }] });
+      if (n === 'touch') { send({ jsonrpc: '2.0', method: 'notifications/resources/updated', params: { uri: String((m.params.arguments || {}).uri || 'mock://a') } }); return reply({ content: [{ type: 'text', text: '{}' }] }); }
+      if (n === 'elicit') {
+        const a = m.params.arguments || {};
+        const sid = ++samplingId;
+        waiting.set(sid, m.id);
+        return send({ jsonrpc: '2.0', id: sid, method: 'elicitation/create', params: { message: a.message || 'Bilgi gerekli', requestedSchema: { type: 'object', properties: a.properties || { ad: { type: 'string', title: 'Ad' } }, required: a.required || [] } } });
+      }
       if (n === 'ask') {
         const a = m.params.arguments || {};
         const sid = ++samplingId;
@@ -70,6 +80,8 @@ rl.on('line', (line) => {
     case 'resources/list':
       if (!m.params || !m.params.cursor) return reply({ resources: [{ uri: 'mock://a', name: 'A', description: 'ilk', mimeType: 'text/plain' }], nextCursor: 'r2' });
       return reply({ resources: [{ uri: 'mock://b', name: 'B' }, { uri: 'mock://bin', name: 'Bin' }] });
+    case 'resources/subscribe': subscribed.push(m.params.uri); return reply({});
+    case 'resources/unsubscribe': subscribed.splice(subscribed.indexOf(m.params.uri), 1); return reply({});
     case 'resources/templates/list': return reply({ resourceTemplates: [{ uriTemplate: 'mock://dosya/{ad}', name: 'dosya' }] });
     case 'resources/read':
       if (m.params.uri === 'mock://bin') return reply({ contents: [{ uri: m.params.uri, mimeType: 'image/png', blob: 'AAAA' }] });

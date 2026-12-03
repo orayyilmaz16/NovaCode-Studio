@@ -24,6 +24,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     report: () => ipcRenderer.invoke('mcp:report'),
     approve: (id, allow) => ipcRenderer.invoke('mcp:approve', id, allow),
     setOption: (name, key, value) => ipcRenderer.invoke('mcp:setOption', name, key, value),
+    answer: (id, ans) => ipcRenderer.invoke('mcp:answer', id, ans),
+    subscribe: (id, uri, on) => ipcRenderer.invoke('mcp:subscribe', id, uri, on),
     login: (id) => ipcRenderer.invoke('mcp:login', id),
     logout: (id) => ipcRenderer.invoke('mcp:logout', id),
     readResource: (id, uri) => ipcRenderer.invoke('mcp:readResource', id, uri),

@@ -22,7 +22,19 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
   const [preview, setPreview] = useState<{ title: string; text: string } | null>(null);
   const [promptSel, setPromptSel] = useState<string | null>(null);
   const [promptArgs, setPromptArgs] = useState('');
-  const showResource = async (uri: string) => { const r = await api?.readResource(s.id, uri); setPreview({ title: uri, text: r?.ok ? (r.text ?? '') : (r?.error ?? '') }); };
+  const [watch, setWatch] = useState<string | null>(null);
+  const showResource = useCallback(async (uri: string) => { const r = await api?.readResource(s.id, uri); setPreview({ title: uri, text: r?.ok ? (r.text ?? '') : (r?.error ?? '') }); }, [api, s.id]);
+  // Canlı izleme: sunucu kaynak değişti derse içerik yenilenir; kart kapanınca ya da başka kaynak seçilince abonelik bırakılır
+  useEffect(() => {
+    if (!watch || !api) return;
+    const off = api.onEvent((ev) => { if (ev.type === 'resource-updated' && ev.id === s.id && ev.uri === watch) void showResource(watch); });
+    return () => { off(); void api.subscribe(s.id, watch, false); };
+  }, [watch, api, s.id, showResource]);
+  const toggleWatch = async (uri: string) => {
+    if (watch === uri) { setWatch(null); return; }
+    const r = await api?.subscribe(s.id, uri, true);
+    if (r?.ok) setWatch(uri);
+  };
   const showPrompt = async (name: string) => {
     const args: Record<string, string> = {};
     for (const line of promptArgs.split('\n')) { const i = line.indexOf('='); if (i > 0) args[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
@@ -53,6 +65,9 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
           {s.state === 'auth' && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpAuthHint')}</div>}
           {s.source === 'user' && (
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              <label className="inline-flex items-center gap-1.5 text-[11.5px] text-zinc-400 cursor-pointer" title={tk('mcpElicitationTip')}>
+                <input type="checkbox" className="accent-indigo-500" checked={!!s.elicitation} disabled={busy} onChange={(e) => run(() => api!.setOption(s.id, 'elicitation', e.target.checked))} />{tk('mcpElicitation')}
+              </label>
               <label className="inline-flex items-center gap-1.5 text-[11.5px] text-zinc-400 cursor-pointer" title={tk('mcpSamplingTip')}>
                 <input type="checkbox" className="accent-indigo-500" checked={!!s.sampling} disabled={busy} onChange={(e) => run(() => api!.setOption(s.id, 'sampling', e.target.checked))} />{tk('mcpSampling')}
               </label>
@@ -122,7 +137,13 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
           )}
           {preview && (
             <div className="settings-pane mb-3">
-              <div className="text-[11px] text-zinc-500 mb-1 truncate" title={preview.title}>{preview.title}</div>
+              <div className="mb-1 flex flex-wrap items-center gap-2">
+                <div className="min-w-0 flex-1 text-[11px] text-zinc-500 truncate" title={preview.title}>{preview.title}</div>
+                {s.canSubscribe && s.resources.some((r) => r.uri === preview.title) && (
+                  <button type="button" className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300" aria-pressed={watch === preview.title} onClick={() => void toggleWatch(preview.title)}>{watch === preview.title ? tk('mcpWatching') : tk('mcpWatch')}</button>
+                )}
+                <button type="button" className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300" onClick={() => window.dispatchEvent(new CustomEvent('nova:open-text', { detail: { name: preview.title.split(/[\\/]/).filter(Boolean).pop() || 'resource.txt', text: preview.text } }))}>{tk('mcpOpenEditor')}</button>
+              </div>
               <pre className="max-h-40 overflow-auto rounded-md bg-nv-editor/70 p-2 text-[11px] leading-relaxed text-zinc-300 select-text whitespace-pre-wrap break-words">{preview.text}</pre>
             </div>
           )}

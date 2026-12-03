@@ -31,6 +31,7 @@ import { Logo } from './components/Logo';
 const SettingsPage = lazy(() => import('./components/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const TrustDialog = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustDialog })));
 const McpApprovalDialog = lazy(() => import('./components/McpApprovalDialog').then((m) => ({ default: m.McpApprovalDialog })));
+const McpAskDialog = lazy(() => import('./components/McpAskDialog').then((m) => ({ default: m.McpAskDialog })));
 const TrustBadge = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustBadge })));
 const RemoteDialog = lazy(() => import('./components/RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
 import { trustOnOpen, useTrust } from './services/trustService';
@@ -730,6 +731,22 @@ export function App() {
     setShowLanding(false);
     setShowSettings(false);
   };
+
+  // MCP kaynağını editörde aç: içerik adsız bir sekmeye kopyalanır (kaynak sunucuda kalır, kaydedilene dek diske yazılmaz)
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ name?: string; text?: string }>).detail;
+      if (!d || typeof d.text !== 'string') return;
+      const name = String(d.name || 'resource.txt').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 80) || 'resource.txt';
+      const item: FileItem = { id: `untitled-${Date.now()}`, name, type: 'file', language: languageFromName(name), content: d.text, isModified: true };
+      setOpenFiles((prev) => [...prev, item]);
+      setActiveFileId(item.id);
+      setShowLanding(false);
+      setShowSettings(false);
+    };
+    window.addEventListener('nova:open-text', on);
+    return () => window.removeEventListener('nova:open-text', on);
+  }, []);
 
   const handleQuit = () => {
     const api = window.electronAPI;
@@ -2002,6 +2019,7 @@ export function App() {
 
       {trustState.root && !trustState.trusted && trustState.prompt && <LazyPanel><TrustDialog /></LazyPanel>}
       <LazyPanel><McpApprovalDialog /></LazyPanel>
+      <LazyPanel><McpAskDialog /></LazyPanel>
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
       {remoteMenu && (
         <LazyPanel>

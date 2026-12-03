@@ -420,7 +420,9 @@ export interface ElectronBridge {
     saveConfig: (text: string) => Promise<{ ok: boolean; errors: { name: string; error: string }[] }>;
     report: () => Promise<string>;
     approve: (id: string, allow: boolean) => Promise<{ ok: boolean }>;
-    setOption: (name: string, key: 'sampling' | 'disabled' | 'allowPrivateNetwork', value: boolean) => Promise<{ ok: boolean; error?: string }>;
+    setOption: (name: string, key: 'sampling' | 'elicitation' | 'disabled' | 'allowPrivateNetwork', value: boolean) => Promise<{ ok: boolean; error?: string }>;
+    answer: (id: string, ans: { action: 'accept'; values: Record<string, string | number | boolean> } | { action: 'decline' } | null) => Promise<{ ok: boolean }>;
+    subscribe: (id: string, uri: string, on: boolean) => Promise<{ ok: boolean; error?: string }>;
     login: (id: string) => Promise<{ ok: boolean; error?: string }>;
     logout: (id: string) => Promise<{ ok: boolean }>;
     readResource: (id: string, uri: string) => Promise<{ ok: boolean; text?: string; error?: string }>;
@@ -620,6 +622,8 @@ export interface McpServerInfo {
   oauth: boolean;
   signedIn: boolean;
   sampling: boolean;
+  elicitation: boolean;
+  canSubscribe: boolean;
   allowPrivate: boolean;
   sse: boolean;
   attempt: number;
@@ -629,7 +633,20 @@ export type McpEvent =
   | { type: 'state'; servers: McpServerInfo[] }
   | { type: 'give-up'; id: string; error: string }
   | { type: 'approval'; id: string; kind: 'sampling' | 'host-write' | string; server: string; summary: string; preview: string; maxTokens?: number }
-  | { type: 'approval-end'; id: string };
+  | { type: 'approval-end'; id: string }
+  | { type: 'prompt'; id: string; kind: 'elicit' | 'input' | string; server: string; message: string; fields: McpPromptField[] }
+  | { type: 'prompt-end'; id: string }
+  | { type: 'resource-updated'; id: string; uri: string };
+
+export interface McpPromptField {
+  key: string;
+  type: 'string' | 'number' | 'integer' | 'boolean';
+  title: string;
+  description?: string;
+  enum?: string[];
+  secret?: boolean;
+  required?: boolean;
+}
 
 export interface McpHostStatus {
   enabled: boolean;

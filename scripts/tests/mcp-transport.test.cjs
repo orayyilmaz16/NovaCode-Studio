@@ -122,6 +122,45 @@ const rpcReply = (m) => {
   m3.stopAll();
   await new Promise((r) => { evil.close(r); evil.closeAllConnections(); });
 
+  // ---- Streamable HTTP dinleme akışı (GET): bildirim + sunucu isteği; yanıt ayrı POST ile gider; Last-Event-ID ile devam ----
+  const replies = [];
+  const gets = [];
+  let streamRes = null;
+  const lsrv2 = http.createServer((req, res) => {
+    if (req.method === 'GET') {
+      gets.push(req.headers['last-event-id'] || '');
+      res.writeHead(200, { 'content-type': 'text/event-stream' });
+      streamRes = res;
+      res.write('id: 8\ndata: ' + JSON.stringify({ jsonrpc: '2.0', id: 'srv1', method: 'ping' }) + '\n\n');
+      return;
+    }
+    let body = '';
+    req.on('data', (c) => { body += c; });
+    req.on('end', () => {
+      const m = JSON.parse(body || '{}');
+      if (m.method === undefined && m.id === 'srv1') { replies.push(m); res.writeHead(202); return res.end(); } // istemcinin yanıtı
+      if (m.id === undefined) { res.writeHead(202); return res.end(); }
+      const h = { 'content-type': 'application/json', ...(m.method === 'initialize' ? { 'mcp-session-id': 'L1' } : {}) };
+      res.writeHead(200, h);
+      if (m.method === 'resources/subscribe' && streamRes) streamRes.write('id: 7\ndata: ' + JSON.stringify({ jsonrpc: '2.0', method: 'notifications/resources/updated', params: { uri: 'mock://x' } }) + '\n\n'); // abonelik sonrası güncelleme
+      res.end(JSON.stringify({ jsonrpc: '2.0', id: m.id, result: m.method === 'initialize' ? { protocolVersion: '2025-06-18', capabilities: { resources: { subscribe: true } }, serverInfo: { name: 'listen', version: '1' } } : rpcReply(m) }));
+    });
+  });
+  await new Promise((r) => lsrv2.listen(0, '127.0.0.1', r));
+  const m4 = mk('d');
+  m4.saveUserConfig(JSON.stringify({ servers: { l: { url: `http://127.0.0.1:${lsrv2.address().port}/mcp` } } }));
+  const upd = [];
+  m4.on('resource-updated', (u) => upd.push(u));
+  ok((await m4.start('user:l')).ok, 'dinleme akışı: sunucu başlar');
+  await m4.servers.get('user:l').subscribe('mock://x');
+  ok(await until(() => replies.length === 1 && replies[0].result !== undefined), 'dinleme akışı: sunucunun ping isteğine HTTP POST ile yanıt verilir');
+  ok(await until(() => upd.length >= 1 && upd[0].uri === 'mock://x'), 'dinleme akışı: akıştan gelen güncelleme bildirimi işlenir');
+  streamRes.end();
+  ok(await until(() => gets.length >= 2), 'dinleme akışı: kapanınca yeniden bağlanır', JSON.stringify(gets));
+  ok(gets[1] === '7', 'dinleme akışı: Last-Event-ID ile kaldığı yerden devam eder', JSON.stringify(gets));
+  m4.stopAll();
+  await new Promise((r) => { lsrv2.close(r); lsrv2.closeAllConnections(); });
+
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm MCP aktarım testleri geçti');
 })().catch((e) => { console.error(e); process.exitCode = 1; });

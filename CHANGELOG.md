@@ -4,7 +4,17 @@
 
 ### tr
 
+- [feat] **MCP: sunucu sana soru sorabilir:** MCP sunucuları form/soru penceresi açabilir (sunucu başına açılır, varsayılan kapalı). Parola ve anahtar istenemez; yanıtın yalnız o sunucuya gider.
+- [feat] **MCP: `${input:…}` değerleri:** `mcp.json` içindeki `inputs` tanımları sunucu başlarken sorulur; parola alanları gizli kalır, değer yalnız bellekte tutulur.
+- [feat] **MCP: kaynakları canlı izle ve editörde aç:** Abonelik destekleyen sunucuların kaynakları değiştikçe otomatik yenilenir; kaynak içeriği editörde sekme olarak açılabilir.
+- [fix] **MCP: HTTP sunucu istekleri:** Uzak MCP sunucularının ping/model yanıtı gibi istekleri artık cevaplanıyor; sunucudan gelen uzun ömürlü bildirim akışı desteklenir.
+
 ### en
+
+- [feat] **MCP: server can ask you questions:** MCP servers can open a form or question dialog (enabled per server, off by default). Passwords and keys cannot be requested; your answer goes only to that server.
+- [feat] **MCP: `${input:…}` values:** `inputs` definitions in `mcp.json` are asked when a server starts; password fields stay hidden and values are kept in memory only.
+- [feat] **MCP: watch resources live and open in editor:** Resources of servers that support subscriptions refresh automatically; resource content can be opened as an editor tab.
+- [fix] **MCP: HTTP server requests:** Requests from remote MCP servers such as ping or model replies are now answered; the long-lived notification stream from the server is supported.
 
 ## 1.14.0 - 03.12.2026
 <!-- level: minor -->

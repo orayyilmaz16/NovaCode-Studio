@@ -16,6 +16,7 @@ const DEFAULT_GUARD = createGuard();
 const PROTOCOL = '2025-06-18';
 const CLIENT_INFO = { name: 'novacode-studio', version: '1.0.0' };
 const SAMPLING = { maxMessages: 20, maxChars: 20000, maxSystem: 4000, maxTokens: 2048, defTokens: 1024, perMinute: 5, approveMs: 120000 };
+const ELICIT = { maxFields: 10, perMinute: 5, promptMs: 300000, sensitive: /pass(word|wd)?|secret|token|api[-_ ]?key|credential|private[-_ ]?key|\bssn\b|kimlik|şifre|parola/i };
 const LIMITS = { servers: 16, toolsPerServer: 128, resources: 200, templates: 50, prompts: 100, args: 50, line: 4 * 1024 * 1024, log: 200, desc: 1000, result: 24000, initMs: 30000, reqMs: 60000 };
 const NAME_RE = /^[A-Za-z0-9._-]{1,40}$/;
 const BASE_ENV = ['PATH', 'Path', 'PATHEXT', 'HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'SystemRoot', 'SYSTEMROOT', 'ComSpec', 'TEMP', 'TMP', 'TMPDIR', 'LANG', 'LC_ALL', 'USER', 'USERNAME', 'SHELL', 'NODE_PATH', 'HTTP_PROXY', 'HTTPS_PROXY', 'NO_PROXY'];
@@ -35,10 +36,11 @@ function scrub(text, secrets) {
   return s.replace(/(sk-|ghp_|github_pat_|xox[baprs]-|AKIA)[\w-]{8,}/g, '<API_KEY>').replace(/(bearer\s+)[\w.~+/=-]{12,}/gi, '$1<TOKEN>');
 }
 
-/** ${env:NAME} ve ${workspaceFolder} açılımı; yalnız açıkça yazılan env adları okunur. */
-function expand(value, root, env = process.env) {
-  return String(value).replace(/\$\{(env:([A-Za-z_][\w]*)|workspaceFolder)\}/g, (_m, _a, name) => (name ? (env[name] ?? '') : (root || '')));
+/** ${env:NAME}, ${input:ID} ve ${workspaceFolder} açılımı; yalnız açıkça yazılan env adları okunur, input değerleri bellekte tutulur. */
+function expand(value, root, env = process.env, inputs = null) {
+  return String(value).replace(/\$\{(env:([A-Za-z_][\w]*)|input:([A-Za-z0-9._-]{1,40})|workspaceFolder)\}/g, (_m, _a, name, input) => (input ? ((inputs && inputs.get(input)) || '') : name ? (env[name] ?? '') : (root || '')));
 }
+const INPUT_RE = /\$\{input:([A-Za-z0-9._-]{1,40})\}/g;
 
 /** Yapılandırma nesnesini ({servers} ya da {mcpServers}) doğrulanmış tanım listesine çevirir. Geçersiz girdiler `errors` içinde. */
 function parseConfig(raw, source) {
@@ -46,6 +48,19 @@ function parseConfig(raw, source) {
   const errors = [];
   const table = isObj(raw) ? (isObj(raw.servers) ? raw.servers : isObj(raw.mcpServers) ? raw.mcpServers : null) : null;
   if (!table) { errors.push({ name: '', error: 'servers' }); return { defs, errors }; }
+  // VS Code uyumlu `inputs`: çalışma anında kullanıcıdan istenen değerler (${input:id})
+  const inputSpecs = new Map();
+  if (raw.inputs !== undefined) {
+    if (!Array.isArray(raw.inputs) || raw.inputs.length > 20) errors.push({ name: '', error: 'inputs' });
+    else {
+      for (const i of raw.inputs) {
+        const okOpts = i && i.type === 'pickString' ? Array.isArray(i.options) && i.options.length > 0 && i.options.every((o) => typeof o === 'string' && o.length <= 200) : true;
+        if (isObj(i) && typeof i.id === 'string' && /^[A-Za-z0-9._-]{1,40}$/.test(i.id) && (i.type === 'promptString' || i.type === 'pickString') && okOpts) {
+          inputSpecs.set(i.id, { id: i.id, type: i.type, description: typeof i.description === 'string' ? i.description.slice(0, 200) : '', password: i.password === true, ...(i.type === 'pickString' ? { options: i.options.slice(0, 50) } : {}) });
+        } else errors.push({ name: '', error: 'inputs' });
+      }
+    }
+  }
   for (const [name, v] of Object.entries(table)) {
     const bad = (error) => errors.push({ name, error });
     if (defs.length >= LIMITS.servers) { bad('limit'); continue; }
@@ -55,6 +70,8 @@ function parseConfig(raw, source) {
     const def = { id: `${source}:${name}`, name, source, transport: type, disabled: v.disabled === true };
     if (v.sampling !== undefined && typeof v.sampling !== 'boolean') { bad('sampling'); continue; }
     def.sampling = v.sampling === true; // sunucu model yanıtı isteyebilir (HER istek kullanıcı onayıyla)
+    if (v.elicitation !== undefined && typeof v.elicitation !== 'boolean') { bad('elicitation'); continue; }
+    def.elicitation = v.elicitation === true; // sunucu sana form/soru sorabilir (HER istek penceresiyle, hassas alan yok)
     if (type === 'http' && v.type === 'sse') def.sse = true; // eski SSE aktarımı açıkça istendi
     if (type === 'stdio') {
       if (typeof v.command !== 'string' || !v.command.trim() || v.command.length > 500 || /[\r\n\0]/.test(v.command)) { bad('command'); continue; }
@@ -83,7 +100,11 @@ function parseConfig(raw, source) {
       if ((o.clientId !== undefined && (typeof o.clientId !== 'string' || o.clientId.length > 200)) || (o.scope !== undefined && (typeof o.scope !== 'string' || o.scope.length > 200))) { bad('oauth'); continue; }
       def.oauth = { clientId: o.clientId || '', scope: o.scope || '' };
     }
-    def.hash = fingerprint({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd, o: def.oauth, p: def.allowPrivate, s: def.sse, m: def.sampling });
+    const refs = new Set();
+    for (const str of [def.command, def.cwd, ...(def.args || []), ...Object.values(def.env), ...Object.values(def.headers)]) if (typeof str === 'string') for (const m of str.matchAll(INPUT_RE)) refs.add(m[1]);
+    if ([...refs].some((r) => !inputSpecs.has(r))) { bad('input'); continue; }
+    def.inputs = [...refs].map((r) => inputSpecs.get(r));
+    def.hash = fingerprint({ i: def.inputs, x: def.elicitation, t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd, o: def.oauth, p: def.allowPrivate, s: def.sse, m: def.sampling });
     defs.push(def);
   }
   return { defs, errors };
@@ -111,6 +132,7 @@ class McpServer extends EventEmitter {
     this.logs = [];
     this.nextId = 1;
     this.pending = new Map();
+    this.subs = new Set(); // resources/subscribe abonelikleri
     this.proc = null;
     this.buf = '';
     this.session = '';
@@ -126,7 +148,7 @@ class McpServer extends EventEmitter {
     if (this.logs.length > LIMITS.log) this.logs.shift();
   }
 
-  secrets() { return [...Object.values(this.def.env || {}), ...Object.values(this.def.headers || {})].map((v) => expand(v, this.mgr.root(), this.mgr.env)); }
+  secrets() { return [...Object.values(this.def.env || {}), ...Object.values(this.def.headers || {})].map((v) => expand(v, this.mgr.root(), this.mgr.env, this.mgr.inputVals)).concat([...this.mgr.inputVals.values()]); }
 
   setState(state, error = '') {
     this.state = state;
@@ -141,10 +163,11 @@ class McpServer extends EventEmitter {
     this.setState('starting');
     this.startedAt = Date.now();
     try {
+      await this.mgr.resolveInputs(this.def); // ${input:…} değerleri (yalnız gerekiyorsa, kullanıcıya sorulur)
       this.legacy = this.def.sse === true;
       this.endpoint = '';
       if (this.def.transport === 'stdio') this.spawnProc(); else { this.session = ''; if (this.legacy) await this.openSse(); }
-      const initParams = { protocolVersion: PROTOCOL, capabilities: { roots: { listChanged: false }, ...(this.def.sampling ? { sampling: {} } : {}) }, clientInfo: CLIENT_INFO };
+      const initParams = { protocolVersion: PROTOCOL, capabilities: { roots: { listChanged: false }, ...(this.def.sampling ? { sampling: {} } : {}), ...(this.def.elicitation && this.mgr.prompt ? { elicitation: {} } : {}) }, clientInfo: CLIENT_INFO };
       let res;
       try {
         res = await this.request('initialize', initParams, { timeoutMs: LIMITS.initMs });
@@ -162,6 +185,8 @@ class McpServer extends EventEmitter {
       await this.refreshExtras(); // resources/prompts: yalnız sunucu destekliyorsa; hata bağlantıyı düşürmez
       if (this.def.oauth && this.mgr.oauth) this.signedIn = await this.mgr.oauth.has(this.oauthKey());
       this.setState('ready');
+      this.startListen();
+      for (const uri of [...this.subs]) this.request('resources/subscribe', { uri }).catch(() => this.subs.delete(uri));
       this.log('info', `hazır: ${this.info.name} ${this.info.version} (${this.tools.length} araç, ${this.resources.length} kaynak, ${this.prompts.length} istem)`);
       this.armStable();
     } catch (err) {
@@ -193,6 +218,7 @@ class McpServer extends EventEmitter {
     this.log('error', msg);
     this.teardown();
     this.setState('error', msg);
+    if (err && err.noRetry) this.wantRun = false; // kullanıcı girişi iptal etti: yeniden deneme yok
     if (this.wantRun && this.attempt < BACKOFF.length) {
       const delay = BACKOFF[this.attempt++];
       this.log('info', `${delay / 1000} sn sonra yeniden denenecek (${this.attempt}/${BACKOFF.length})`);
@@ -210,15 +236,15 @@ class McpServer extends EventEmitter {
     const root = this.mgr.root();
     const env = {};
     for (const k of BASE_ENV) if (this.mgr.env[k] !== undefined) env[k] = this.mgr.env[k];
-    for (const [k, v] of Object.entries(d.env)) env[k] = expand(v, root, this.mgr.env);
-    const cmd = expand(d.command, root, this.mgr.env);
-    const args = d.args.map((a) => expand(a, root, this.mgr.env));
+    for (const [k, v] of Object.entries(d.env)) env[k] = expand(v, root, this.mgr.env, this.mgr.inputVals);
+    const cmd = expand(d.command, root, this.mgr.env, this.mgr.inputVals);
+    const args = d.args.map((a) => expand(a, root, this.mgr.env, this.mgr.inputVals));
     const win = process.platform === 'win32';
     // Windows'ta npx/npm/.cmd çalıştırılabilirleri kabuk ister; argümanlar tırnaklanır
     const useShell = win && (!path.extname(cmd) || /\.(cmd|bat)$/i.test(cmd));
     // Windows komut satırı kuralı: tırnaktan önceki ters eğik çizgiler ikiye katlanır, sondaki ters eğik çizgiler de
     const q = (s) => (/[\s"&|<>^%]/.test(s) ? `"${s.replace(/(\\*)"/g, '$1$1\\"').replace(/(\\+)$/, '$1$1')}"` : s);
-    const cwd = d.cwd ? expand(d.cwd, root, this.mgr.env) : (root || os.homedir());
+    const cwd = d.cwd ? expand(d.cwd, root, this.mgr.env, this.mgr.inputVals) : (root || os.homedir());
     const p = this.mgr.spawn(useShell ? q(cmd) : cmd, useShell ? args.map(q) : args, { cwd, env, shell: useShell, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
     this.proc = p;
     this.buf = '';
@@ -266,11 +292,13 @@ class McpServer extends EventEmitter {
       if (msg.method === 'ping') reply({});
       else if (msg.method === 'roots/list') { const r = this.mgr.root(); reply({ roots: r ? [{ uri: 'file:///' + r.replace(/\\/g, '/').replace(/^\//, ''), name: path.basename(r) }] : [] }); }
       else if (msg.method === 'sampling/createMessage') this.handleSampling(msg.params, reply).catch((e) => reply(null, { code: -32603, message: String(e.message || e).slice(0, 200) }));
-      else reply(null, { code: -32601, message: 'desteklenmiyor' }); // elicitation vb. bilinçli kapalı
+      else if (msg.method === 'elicitation/create') this.handleElicitation(msg.params, reply).catch((e) => reply(null, { code: -32603, message: String(e.message || e).slice(0, 200) }));
+      else reply(null, { code: -32601, message: 'desteklenmiyor' });
       return;
     }
     if (msg.method === 'notifications/tools/list_changed') this.refreshTools().then(() => this.mgr.changed()).catch((e) => this.log('error', 'araç listesi: ' + e.message));
     else if (msg.method === 'notifications/resources/list_changed' || msg.method === 'notifications/prompts/list_changed') this.refreshExtras().then(() => this.mgr.changed()).catch((e) => this.log('error', 'liste: ' + e.message));
+    else if (msg.method === 'notifications/resources/updated' && msg.params && typeof msg.params.uri === 'string' && this.subs.has(msg.params.uri)) this.mgr.emit('resource-updated', { id: this.def.id, uri: msg.params.uri });
     else if (msg.method === 'notifications/message' && msg.params) this.log('server', typeof msg.params.data === 'string' ? msg.params.data : JSON.stringify(msg.params.data));
   }
 
@@ -310,6 +338,97 @@ class McpServer extends EventEmitter {
     if (this.def.transport === 'stdio') {
       if (!this.proc || !this.proc.stdin.writable) throw new Error('bağlantı yok');
       this.proc.stdin.write(JSON.stringify(obj) + '\n');
+    } else {
+      // Streamable HTTP / eski SSE: sunucu isteklerine (ping, roots, sampling, elicitation) yanıt ayrı bir POST ile gider
+      this.httpSend(obj, null).catch((e) => this.log('error', 'yanıt gönderilemedi: ' + e.message));
+    }
+  }
+
+  /** Hız sınırı: dakikada en çok `n` onay/soru penceresi (sel baskınına karşı). */
+  rateOk(key, n) {
+    const now = Date.now();
+    this[key] = (this[key] || []).filter((t) => now - t < 60000);
+    if (this[key].length >= n) return false;
+    this[key].push(now);
+    return true;
+  }
+
+  /** Sunucunun sana soru/form isteği (elicitation/create): yalnız etkinse, düz alanlar, hassas alan yok, HER seferinde pencere. */
+  async handleElicitation(params, reply) {
+    const deny = (code, message) => reply(null, { code, message });
+    if (!this.def.elicitation || !this.mgr.prompt) return deny(-32601, 'elicitation kapalı');
+    const p = isObj(params) ? params : {};
+    const schema = isObj(p.requestedSchema) ? p.requestedSchema : null;
+    if (!schema || !isObj(schema.properties)) return deny(-32602, 'geçersiz şema');
+    const entries = Object.entries(schema.properties);
+    if (!entries.length || entries.length > ELICIT.maxFields) return deny(-32602, 'geçersiz alan sayısı');
+    const required = Array.isArray(schema.required) ? schema.required : [];
+    const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+    const fields = [];
+    for (const [key, spec] of entries) {
+      if (!/^[A-Za-z0-9_.-]{1,40}$/.test(key) || !isObj(spec) || !['string', 'number', 'integer', 'boolean'].includes(spec.type)) return deny(-32602, 'desteklenmeyen alan');
+      // Belirtim: sunucu hassas bilgi isteyemez. Parola/anahtar/kimlik gibi alanlar reddedilir.
+      if (ELICIT.sensitive.test(`${key} ${str(spec.title, 80)} ${str(spec.description, 200)}`)) return deny(-32602, 'hassas bilgi istenemez');
+      const en = Array.isArray(spec.enum) && spec.enum.length && spec.enum.length <= 50 && spec.enum.every((o) => typeof o === 'string' && o.length <= 200) ? spec.enum : undefined;
+      fields.push({ key, type: spec.type, title: str(spec.title, 80) || key, description: str(spec.description, 200), ...(en ? { enum: en } : {}), required: required.includes(key) });
+    }
+    if (!this.rateOk('elicitHits', ELICIT.perMinute)) { this.log('info', 'elicitation hız sınırı'); return deny(-32000, 'çok sık istek'); }
+    this.log('info', `elicitation isteği (${fields.length} alan) kullanıcıya soruldu`);
+    const ans = await this.mgr.prompt({ kind: 'elicit', server: this.def.name, message: str(p.message, 1000), fields });
+    if (!ans) return reply({ action: 'cancel' });
+    if (ans.action !== 'accept') { this.log('info', 'elicitation reddedildi'); return reply({ action: 'decline' }); }
+    const content = {};
+    const vals = isObj(ans.values) ? ans.values : {};
+    for (const f of fields) {
+      const v = vals[f.key];
+      if (v === undefined || v === '') { if (f.required) return deny(-32602, 'zorunlu alan boş: ' + f.key); continue; }
+      if (f.type === 'boolean') { if (typeof v !== 'boolean') return deny(-32602, 'geçersiz değer: ' + f.key); content[f.key] = v; }
+      else if (f.type === 'string') { if (typeof v !== 'string' || v.length > 2000 || (f.enum && !f.enum.includes(v))) return deny(-32602, 'geçersiz değer: ' + f.key); content[f.key] = v; }
+      else { const n = typeof v === 'number' ? v : Number(v); if (!Number.isFinite(n) || (f.type === 'integer' && !Number.isInteger(n))) return deny(-32602, 'geçersiz değer: ' + f.key); content[f.key] = n; }
+    }
+    this.log('info', 'elicitation yanıtı gönderildi');
+    return reply({ action: 'accept', content });
+  }
+
+  /** resources/subscribe: sunucu destekliyorsa kaynak değişince 'resource-updated' olayı gelir (en çok 20 abonelik). */
+  async subscribe(uri, on = true) {
+    if (this.state !== 'ready') throw new Error('sunucu hazır değil');
+    const u = String(uri || '').slice(0, 2000);
+    if (!u) throw new Error('geçersiz adres');
+    if (on) {
+      if (!(this.caps.resources && this.caps.resources.subscribe)) throw new Error('sunucu abonelik desteklemiyor');
+      if (!this.subs.has(u) && this.subs.size >= 20) throw new Error('en çok 20 abonelik');
+      const had = this.subs.has(u);
+      this.subs.add(u); // güncelleme bildirimi yanıttan önce gelebilir
+      try { await this.request('resources/subscribe', { uri: u }); } catch (e) { if (!had) this.subs.delete(u); throw e; }
+    } else {
+      this.subs.delete(u);
+      await this.request('resources/unsubscribe', { uri: u }).catch(() => {});
+    }
+    return true;
+  }
+
+  /** Streamable HTTP: sunucudan istemciye uzun ömürlü GET akışı (bildirimler, sunucu istekleri). Desteklenmiyorsa (405 vb.) sessizce bırakılır. */
+  startListen() {
+    if (this.def.transport !== 'http' || this.legacy) return;
+    this.listenLoop().catch(() => {});
+  }
+
+  async listenLoop() {
+    let lastId = '';
+    let tries = 0;
+    const gen = (this.listenGen = (this.listenGen || 0) + 1);
+    while (this.state === 'ready' && this.listenGen === gen) {
+      try {
+        const res = await this.httpCall(this.def.url, { method: 'GET' }, () => this.headersFor({ accept: 'text/event-stream', 'mcp-protocol-version': PROTOCOL, ...(lastId ? { 'last-event-id': lastId } : {}) }));
+        if (!res.ok || !res.body || !String(res.headers.get('content-type') || '').includes('text/event-stream')) return; // sunucu bu akışı sunmuyor
+        tries = 0;
+        await this.pumpSse(res.body, ({ data, id }) => { if (id) lastId = id; try { this.onMessage(JSON.parse(data)); } catch { /* bozuk olay */ } });
+      } catch (e) {
+        if (this.state !== 'ready' || e.code === 'auth') return;
+      }
+      if (++tries > 5) return;
+      await new Promise((r) => { const t = setTimeout(r, Math.min(500 * 2 ** tries, 8000)); if (t.unref) t.unref(); });
     }
   }
 
@@ -366,7 +485,7 @@ class McpServer extends EventEmitter {
   async headersFor(extra) {
     const root = this.mgr.root();
     const headers = { ...extra };
-    for (const [k, v] of Object.entries(this.def.headers)) headers[k.toLowerCase()] = expand(v, root, this.mgr.env);
+    for (const [k, v] of Object.entries(this.def.headers)) headers[k.toLowerCase()] = expand(v, root, this.mgr.env, this.mgr.inputVals);
     if (this.session) headers['mcp-session-id'] = this.session;
     const oauth = this.oauthFor();
     if (oauth) {
@@ -405,13 +524,13 @@ class McpServer extends EventEmitter {
   async pumpSse(body, onEvent) {
     let data = '';
     let event = '';
-    let size = 0;
+    let id = '';
     const dec = new TextDecoder();
     let carry = '';
-    const flush = () => { if (data) { onEvent({ event: event || 'message', data }); } data = ''; event = ''; };
+    const flush = () => { if (data) { onEvent({ event: event || 'message', data, id }); } data = ''; event = ''; };
     for await (const chunk of body) {
-      size += chunk.length;
-      if (size > LIMITS.line * 8) throw new Error('oversize');
+      // Sınır olay başınadır (uzun ömürlü akışta toplam bayt sayılmaz)
+      if (carry.length + data.length + chunk.length > LIMITS.line * 8) throw new Error('oversize');
       carry += dec.decode(chunk, { stream: true });
       let i;
       while ((i = carry.indexOf('\n')) !== -1) {
@@ -419,6 +538,7 @@ class McpServer extends EventEmitter {
         carry = carry.slice(i + 1);
         if (line.startsWith('data:')) data += (data ? '\n' : '') + line.slice(5).replace(/^ /, '');
         else if (line.startsWith('event:')) event = line.slice(6).trim();
+        else if (line.startsWith('id:')) id = line.slice(3).trim().slice(0, 200);
         else if (line === '') flush();
       }
     }
@@ -606,8 +726,10 @@ class McpServer extends EventEmitter {
 }
 
 class McpManager extends EventEmitter {
-  constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null, guard = DEFAULT_GUARD, approve = null, sample = null } = {}) {
+  constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null, guard = DEFAULT_GUARD, approve = null, sample = null, prompt = null } = {}) {
     super();
+    this.prompt = prompt; // async ({kind, server, message, fields}) → {action, values} | null (kullanıcı penceresi)
+    this.inputVals = new Map(); // ${input:id} değerleri: yalnız bellekte, diske yazılmaz
     this.approve = approve; // async ({kind, server, summary, preview}) → boolean (kullanıcı onayı)
     this.sample = sample; // async ({system, messages, maxTokens}) → {text, model} (yerel model)
     this.oauth = oauth; // McpOAuth (electron-mcp-oauth.cjs); yoksa 401 düz hata sayılır
@@ -624,6 +746,18 @@ class McpManager extends EventEmitter {
   }
 
   root() { return this.getRoot() || null; }
+
+  /** Tanımın ${input:…} değerlerini ister (bellekte tutulur; parola alanları da diske yazılmaz). İptal = yeniden denemesiz hata. */
+  async resolveInputs(def) {
+    for (const spec of def.inputs || []) {
+      if (this.inputVals.has(spec.id)) continue;
+      if (!this.prompt) throw Object.assign(new Error('giriş penceresi yok'), { noRetry: true });
+      const ans = await this.prompt({ kind: 'input', server: def.name, message: spec.description || spec.id, fields: [{ key: spec.id, type: 'string', title: spec.description || spec.id, secret: spec.password === true, ...(spec.options ? { enum: spec.options } : {}), required: true }] });
+      const v = ans && ans.action === 'accept' && ans.values ? ans.values[spec.id] : '';
+      if (typeof v !== 'string' || !v || v.length > 4000 || /[\r\n\0]/.test(v) || (spec.options && !spec.options.includes(v))) throw Object.assign(new Error('giriş iptal edildi: ' + spec.id), { noRetry: true });
+      this.inputVals.set(spec.id, v);
+    }
+  }
   userFile() { return path.join(this.userDir, 'mcp.json'); }
   trustFile() { return path.join(this.userDir, 'mcp-trust.json'); }
 
@@ -718,7 +852,7 @@ class McpManager extends EventEmitter {
       target: s.def.transport === 'stdio' ? [s.def.command, ...s.def.args].join(' ').slice(0, 300) : s.def.url,
       disabled: s.def.disabled, trusted: this.isTrusted(s.def), state: s.state, error: s.error, info: s.info,
       tools: s.tools.map((t) => ({ name: t.name, title: t.title, description: t.description, readOnly: t.readOnly, destructive: t.destructive })),
-      resources: s.resources, templates: s.templates, prompts: s.prompts, oauth: !!s.def.oauth, signedIn: !!s.signedIn, sampling: !!s.def.sampling, allowPrivate: !!s.def.allowPrivate, sse: !!s.def.sse,
+      resources: s.resources, templates: s.templates, prompts: s.prompts, oauth: !!s.def.oauth, signedIn: !!s.signedIn, canSubscribe: !!(s.caps && s.caps.resources && s.caps.resources.subscribe), sampling: !!s.def.sampling, elicitation: !!s.def.elicitation, allowPrivate: !!s.def.allowPrivate, sse: !!s.def.sse,
       attempt: s.attempt
     }));
   }
@@ -818,7 +952,7 @@ class McpManager extends EventEmitter {
     if (r.errors.length) return { ok: false, errors: r.errors };
     fs.mkdirSync(this.userDir, { recursive: true });
     const tmp = this.userFile() + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify({ servers: raw.servers || raw.mcpServers }, null, 2));
+    fs.writeFileSync(tmp, JSON.stringify({ ...(Array.isArray(raw.inputs) ? { inputs: raw.inputs } : {}), servers: raw.servers || raw.mcpServers }, null, 2));
     fs.renameSync(tmp, this.userFile());
     this.reload();
     return { ok: true, errors: [] };
@@ -826,18 +960,18 @@ class McpManager extends EventEmitter {
 
   /** Arayüzden tek seçenek değiştirir (yalnız kullanıcı yapılandırması; beyaz liste). Diğer alanlara dokunmaz. */
   setUserOption(name, key, value) {
-    if (!['sampling', 'disabled', 'allowPrivateNetwork'].includes(key) || typeof value !== 'boolean') return { ok: false, error: 'invalid' };
+    if (!['sampling', 'elicitation', 'disabled', 'allowPrivateNetwork'].includes(key) || typeof value !== 'boolean') return { ok: false, error: 'invalid' };
     let raw;
     try { raw = JSON.parse(fs.readFileSync(this.userFile(), 'utf8')); } catch { return { ok: false, error: 'no-config' }; }
     const table = isObj(raw) ? (isObj(raw.servers) ? raw.servers : isObj(raw.mcpServers) ? raw.mcpServers : null) : null;
     if (!table || !isObj(table[name])) return { ok: false, error: 'unknown' };
     if (key === 'allowPrivateNetwork' && table[name].command) return { ok: false, error: 'invalid' }; // yalnız uzak sunucu
     if (value) table[name][key] = true; else delete table[name][key];
-    const r = parseConfig({ servers: table }, 'user');
+    const r = parseConfig({ servers: table, inputs: raw.inputs }, 'user');
     if (r.errors.length) return { ok: false, error: 'invalid' };
     fs.mkdirSync(this.userDir, { recursive: true });
     const tmp = this.userFile() + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify({ servers: table }, null, 2));
+    fs.writeFileSync(tmp, JSON.stringify({ ...(Array.isArray(raw.inputs) ? { inputs: raw.inputs } : {}), servers: table }, null, 2));
     fs.renameSync(tmp, this.userFile());
     this.reload();
     return { ok: true };
@@ -873,7 +1007,19 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample }) {
     pending.set(id, (allow) => { clearTimeout(timer); pending.delete(id); resolve(allow === true); });
     send('mcp:event', { type: 'approval', id, kind: String(info.kind), server: String(info.server || ''), summary: String(info.summary || '').slice(0, 300), preview: String(info.preview || '').slice(0, 4000), maxTokens: info.maxTokens });
   });
-  const mgr = new McpManager({ userDir, getRoot, oauth, approve: approveUi, sample });
+  // Soru/form penceresi (elicitation ve ${input:…}): yanıt mcp:answer ile gelir; 5 dk içinde yanıt yoksa iptal sayılır. En çok 5 bekleyen.
+  const asks = new Map();
+  const promptUi = (info) => new Promise((resolve) => {
+    const w = getWindow();
+    if (!w || w.isDestroyed() || asks.size >= 5) return resolve(null);
+    const aid = crypto.randomBytes(8).toString('hex');
+    const timer = setTimeout(() => { asks.delete(aid); send('mcp:event', { type: 'prompt-end', id: aid }); resolve(null); }, ELICIT.promptMs);
+    if (timer.unref) timer.unref();
+    asks.set(aid, (ans) => { clearTimeout(timer); asks.delete(aid); resolve(ans); });
+    send('mcp:event', { type: 'prompt', id: aid, kind: String(info.kind), server: String(info.server || '').slice(0, 80), message: String(info.message || '').slice(0, 1000), fields: (Array.isArray(info.fields) ? info.fields : []).slice(0, ELICIT.maxFields) });
+  });
+  const mgr = new McpManager({ userDir, getRoot, oauth, approve: approveUi, sample, prompt: promptUi });
+  mgr.on('resource-updated', (u) => send('mcp:event', { type: 'resource-updated', id: u.id, uri: u.uri }));
   mgr.approveUi = approveUi;
   mgr.on('changed', (list) => send('mcp:event', { type: 'state', servers: list }));
   mgr.on('give-up', (info) => send('mcp:event', { type: 'give-up', ...info }));
@@ -888,6 +1034,17 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample }) {
   ipcMain.handle('mcp:saveConfig', (_e, text) => mgr.saveUserConfig(String(text || '').slice(0, 200000)));
   ipcMain.handle('mcp:report', () => mgr.report());
   ipcMain.handle('mcp:approve', (_e, aid, allow) => { const f = pending.get(String(aid)); if (f) f(allow === true); return { ok: !!f }; });
+  ipcMain.handle('mcp:answer', (_e, aid, ans) => {
+    const f = asks.get(String(aid));
+    if (!f) return { ok: false };
+    const values = {};
+    if (ans && ans.action === 'accept' && ans.values && typeof ans.values === 'object') {
+      for (const [k, v] of Object.entries(ans.values).slice(0, ELICIT.maxFields)) if (['string', 'number', 'boolean'].includes(typeof v)) values[String(k).slice(0, 40)] = typeof v === 'string' ? v.slice(0, 4000) : v;
+    }
+    f(ans && ans.action === 'accept' ? { action: 'accept', values } : ans && ans.action === 'decline' ? { action: 'decline' } : null);
+    return { ok: true };
+  });
+  ipcMain.handle('mcp:subscribe', async (_e, sid, uri, on) => { try { const s = mgr.servers.get(id(sid)); if (!s) return { ok: false, error: 'unknown' }; await s.subscribe(String(uri || '').slice(0, 2000), on !== false); return { ok: true }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });
   ipcMain.handle('mcp:setOption', (_e, name, key, value) => mgr.setUserOption(String(name || '').slice(0, 80), String(key || ''), value));
   ipcMain.handle('mcp:login', (_e, sid) => mgr.login(id(sid)));
   ipcMain.handle('mcp:logout', (_e, sid) => mgr.logout(id(sid)));

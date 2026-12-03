@@ -50,10 +50,10 @@
 | `electron-mcp-host.cjs` | 203 |
 | `electron-mcp-oauth.cjs` | 183 |
 | `electron-mcp-store.cjs` | 40 |
-| `electron-mcp.cjs` | 899 |
+| `electron-mcp.cjs` | 1056 |
 | `electron-netguard.cjs` | 122 |
 | `electron-paths.cjs` | 134 |
-| `electron-preload.cjs` | 331 |
+| `electron-preload.cjs` | 333 |
 | `electron-preview.cjs` | 78 |
 | `electron-pty.cjs` | 237 |
 | `electron-search.cjs` | 289 |
@@ -70,9 +70,9 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2580 |
+| `src/App.tsx` | 2598 |
 | `src/main.tsx` | 34 |
-| `src/types.ts` | 642 |
+| `src/types.ts` | 659 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -106,7 +106,8 @@
 | `src/components/Logo.tsx` | 36 |
 | `src/components/Markdown.tsx` | 73 |
 | `src/components/McpApprovalDialog.tsx` | 57 |
-| `src/components/McpSettings.tsx` | 276 |
+| `src/components/McpAskDialog.tsx` | 104 |
+| `src/components/McpSettings.tsx` | 297 |
 | `src/components/Menu.tsx` | 115 |
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/ModelMenu.tsx` | 83 |
@@ -193,7 +194,7 @@
 | `src/i18n/uiTextAi.ts` | 588 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 379 |
-| `src/i18n/uiTextMcp.ts` | 219 |
+| `src/i18n/uiTextMcp.ts` | 255 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTheme.ts` | 1241 |
@@ -257,10 +258,10 @@
 | `scripts/tests/keybindings.test.cjs` | 154 |
 | `scripts/tests/lsp.test.cjs` | 104 |
 | `scripts/tests/mcp-host.test.cjs` | 177 |
-| `scripts/tests/mcp-mock-server.cjs` | 84 |
-| `scripts/tests/mcp-oauth.test.cjs` | 223 |
-| `scripts/tests/mcp-transport.test.cjs` | 127 |
-| `scripts/tests/mcp.test.cjs` | 239 |
+| `scripts/tests/mcp-mock-server.cjs` | 96 |
+| `scripts/tests/mcp-oauth.test.cjs` | 224 |
+| `scripts/tests/mcp-transport.test.cjs` | 166 |
+| `scripts/tests/mcp.test.cjs` | 321 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/palettes.test.cjs` | 75 |
 | `scripts/tests/paths.test.cjs` | 88 |
@@ -305,7 +306,7 @@
 | github | `github:cancel`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
-| mcp | `mcp:approve`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:logout`, `mcp:logs`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:trust` |
+| mcp | `mcp:answer`, `mcp:approve`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:logout`, `mcp:logs`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:trust` |
 | mcphost | `mcphost:enable`, `mcphost:rotate`, `mcphost:status`, `mcphost:writes` |
 | preview | `preview:drop`, `preview:put` |
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:start`, `pty:stop`, `pty:write` |

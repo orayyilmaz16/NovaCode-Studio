@@ -65,6 +65,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       if (u.pathname === '/mcp') {
         const auth = req.headers.authorization || '';
         if (!S.tokens.has(auth.replace(/^Bearer /, ''))) { S.challengeSeen = true; return json(401, { error: 'unauthorized' }, { 'www-authenticate': `Bearer resource_metadata="${base}/.well-known/oauth-protected-resource"` }); }
+        if (req.method === 'GET') { res.writeHead(405); return res.end(); }
         S.mcpCalls++;
         const m = JSON.parse(body);
         if (m.id === undefined) { res.writeHead(202); return res.end(); }
