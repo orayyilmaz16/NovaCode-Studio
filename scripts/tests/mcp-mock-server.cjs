@@ -9,9 +9,14 @@ const tools = [
   { name: 'slow', description: 'Yanıt vermez', inputSchema: { type: 'object', properties: {} } },
   { name: 'crash', description: 'Süreci öldürür', inputSchema: { type: 'object', properties: {} } },
   { name: 'env', description: 'Ortamı bildirir', inputSchema: { type: 'object', properties: {} } },
+  { name: 'caps', description: 'İstemci yeteneklerini bildirir', inputSchema: { type: 'object', properties: {} } },
+  { name: 'ask', description: 'İstemciden model yanıtı ister (sampling)', inputSchema: { type: 'object', properties: {} } },
   { name: 'grow', description: 'Listeye araç ekler ve list_changed yollar', inputSchema: { type: 'object', properties: {} } }
 ];
 let extra = [];
+let clientCaps = {};
+const waiting = new Map(); // sampling istek kimliği → asıl tools/call kimliği
+let samplingId = 900;
 const send = (o) => process.stdout.write(JSON.stringify(o) + '\n');
 
 if (process.env.MOCK_STDERR) process.stderr.write(process.env.MOCK_STDERR + '\n');
@@ -22,8 +27,15 @@ rl.on('line', (line) => {
   let m;
   try { m = JSON.parse(line); } catch { return; }
   const reply = (result) => send({ jsonrpc: '2.0', id: m.id, result });
+  // İstemcinin sampling yanıtı (istek değil, yanıt): asıl araç çağrısına sonuç olarak aktarılır
+  if (!m.method && m.id !== undefined && waiting.has(m.id)) {
+    const orig = waiting.get(m.id);
+    waiting.delete(m.id);
+    return send({ jsonrpc: '2.0', id: orig, result: { content: [{ type: 'text', text: JSON.stringify(m.error ? { error: m.error } : { result: m.result }) }] } });
+  }
   switch (m.method) {
     case 'initialize':
+      clientCaps = (m.params && m.params.capabilities) || {};
       if (process.env.MOCK_NOISE) process.stdout.write('merhaba bu JSON değil\n');
       return reply({ protocolVersion: '2025-06-18', capabilities: { tools: { listChanged: true }, ...(process.env.MOCK_NO_EXTRAS ? {} : { resources: { listChanged: true }, prompts: { listChanged: true } }) }, serverInfo: { name: 'mock', version: '9.9.9' }, instructions: 'sahte' });
     case 'tools/list': {
@@ -43,6 +55,14 @@ rl.on('line', (line) => {
         extra = [{ name: 'yeni', description: 'sonradan eklendi', inputSchema: { type: 'object', properties: {} } }];
         reply({ content: [{ type: 'text', text: 'ok' }] });
         return send({ jsonrpc: '2.0', method: 'notifications/tools/list_changed' });
+      }
+      if (n === 'caps') return reply({ content: [{ type: 'text', text: JSON.stringify(clientCaps) }] });
+      if (n === 'ask') {
+        const a = m.params.arguments || {};
+        const sid = ++samplingId;
+        waiting.set(sid, m.id);
+        const content = a.image ? { type: 'image', data: 'AAAA', mimeType: 'image/png' } : { type: 'text', text: String(a.text || 'merhaba') };
+        return send({ jsonrpc: '2.0', id: sid, method: 'sampling/createMessage', params: { messages: [{ role: 'user', content }], systemPrompt: a.system, maxTokens: a.maxTokens } });
       }
       if (n === 'slow') return; // yanıt yok
       return send({ jsonrpc: '2.0', id: m.id, error: { code: -32602, message: 'bilinmeyen araç' } });

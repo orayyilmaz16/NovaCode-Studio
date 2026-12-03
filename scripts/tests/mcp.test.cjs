@@ -6,6 +6,7 @@ const os = require('os');
 const path = require('path');
 const http = require('http');
 const { McpManager, parseConfig, expand, scrub, fullToolName } = require('../../electron-mcp.cjs');
+const { createGuard } = require('../../electron-netguard.cjs');
 
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
@@ -40,7 +41,7 @@ const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
   ok(r1.ok, 'sunucu başlar (initialize + tools/list)', JSON.stringify(r1));
   const s = m.list().find((x) => x.id === 'user:mock');
   ok(s.state === 'ready' && s.info.name === 'mock' && s.info.version === '9.9.9', 'sunucu bilgisi alınır');
-  ok(s.tools.length === 7, 'sayfalı araç listesi tamamlanır (7)', String(s.tools.length));
+  ok(s.tools.length === 9, 'sayfalı araç listesi tamamlanır (9)', String(s.tools.length));
   ok(m.logs('user:mock').some((l) => l.k === 'stdout' && /JSON değil/.test(l.m)), 'JSON olmayan stdout satırı günlüğe düşer, bağlantıyı bozmaz');
   ok(m.logs('user:mock').some((l) => l.k === 'stderr' && /<(API_KEY|SECRET)>/.test(l.m) && !l.m.includes('sk-abcdefghijkl12')), 'stderr günlüğü gizli anahtardan temizlenir');
 
@@ -158,6 +159,79 @@ const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
   const dead = await mh.start('user:web');
   ok(!dead.ok, 'HTTP: sunucu kapalıysa hata durumu');
   mh.stopAll();
+
+  // ---- sampling (model yanıtı isteği): varsayılan kapalı, açıksa her istek onaylı ----
+  const approvals = [];
+  const sampleCalls = [];
+  let approveAnswer = true;
+  const ms = new McpManager({
+    userDir: path.join(dir, 'us'), getRoot: () => null, env: { PATH: process.env.PATH, Path: process.env.Path, SystemRoot: process.env.SystemRoot },
+    approve: async (i) => { approvals.push(i); return approveAnswer; },
+    sample: async (r) => { sampleCalls.push(r); return { text: 'MODEL-YANITI', model: 'm1' }; }
+  });
+  ms.saveUserConfig(JSON.stringify({ servers: { nosamp: { command: process.execPath, args: [MOCK] }, samp: { command: process.execPath, args: [MOCK], sampling: true }, samp2: { command: process.execPath, args: [MOCK], sampling: true } } }));
+  ok(parseConfig({ servers: { x: { command: 'n', sampling: 'evet' } } }, 'user').errors[0].error === 'sampling', 'sampling yalnız boolean olabilir');
+  ok(parseConfig({ servers: { a: { command: 'n', sampling: true } } }, 'user').defs[0].hash !== parseConfig({ servers: { a: { command: 'n' } } }, 'user').defs[0].hash, 'sampling güven parmak izine girer');
+  await ms.start('user:nosamp'); await ms.start('user:samp'); await ms.start('user:samp2');
+  const scall = async (id, tool, args) => JSON.parse((await ms.servers.get(id).callTool(tool, args || {})).text);
+  ok(!(await scall('user:nosamp', 'caps')).sampling && (await scall('user:samp', 'caps')).sampling !== undefined, 'sampling yeteneği yalnız etkin sunucuda bildirilir');
+  const off = await scall('user:nosamp', 'ask', { text: 'x' });
+  ok(off.error && off.error.code === -32601 && approvals.length === 0 && sampleCalls.length === 0, 'sampling kapalıyken istek reddedilir, kullanıcıya sorulmaz, model çağrılmaz', JSON.stringify(off));
+  const yes = await scall('user:samp', 'ask', { text: 'neden?', system: 'kısa cevapla' });
+  ok(yes.result && yes.result.content.text === 'MODEL-YANITI' && yes.result.model === 'm1' && yes.result.role === 'assistant', 'onaylanan istek yerel model yanıtıyla döner');
+  ok(approvals.length === 1 && approvals[0].kind === 'sampling' && approvals[0].server === 'samp' && approvals[0].preview.includes('neden?') && approvals[0].preview.includes('kısa cevapla'), 'onay penceresine sunucu adı ve tam içerik önizlemesi gider');
+  ok(sampleCalls[0].messages[0].content === 'neden?' && sampleCalls[0].system === 'kısa cevapla', 'model çağrısına doğrulanmış mesajlar geçer');
+  approveAnswer = false;
+  const no = await scall('user:samp', 'ask', { text: 'gizli şey' });
+  ok(no.error && no.error.code === -1 && sampleCalls.length === 1, 'reddedilen istek: hata döner, model çağrılmaz');
+  approveAnswer = true;
+  const img = await scall('user:samp', 'ask', { image: true });
+  ok(img.error && img.error.code === -32602 && approvals.length === 2, 'görsel içerik reddedilir (yalnız metin), kullanıcıya sorulmaz');
+  await scall('user:samp', 'ask', { text: 'uzun', maxTokens: 99999 });
+  ok(sampleCalls[sampleCalls.length - 1].maxTokens <= 2048, 'maxTokens üst sınırla kırpılır (2048)');
+  let lastErr = null;
+  for (let i = 0; i < 7; i++) { const r = await scall('user:samp2', 'ask', { text: 'n' + i }); if (r.error) lastErr = r.error; }
+  ok(lastErr && lastErr.code === -32000, 'dakikada 5 isteği aşan sampling reddedilir (hız sınırı)', JSON.stringify(lastErr));
+  ms.approve = null; // onay mekanizması yoksa asla çalışmaz
+  const noAp = await scall('user:samp', 'ask', { text: 'x' });
+  ok(noAp.error && noAp.error.code === -32601, 'onay mekanizması yoksa sampling kapalı sayılır');
+
+  // arayüz seçenekleri: yalnız beyaz liste, yalnız kullanıcı yapılandırması
+  ok(ms.setUserOption('nosamp', 'sampling', true).ok && ms.list().find((x) => x.id === 'user:nosamp').sampling === true, 'setUserOption: sampling açılır ve yapılandırmaya yazılır');
+  ok(JSON.parse(fs.readFileSync(path.join(dir, 'us', 'mcp.json'), 'utf8')).servers.nosamp.sampling === true && JSON.parse(fs.readFileSync(path.join(dir, 'us', 'mcp.json'), 'utf8')).servers.samp.sampling === true, 'diğer sunucu ve alanlara dokunulmaz');
+  ok(ms.setUserOption('nosamp', 'sampling', false).ok && JSON.parse(fs.readFileSync(path.join(dir, 'us', 'mcp.json'), 'utf8')).servers.nosamp.sampling === undefined, 'seçenek kapatılınca alan silinir');
+  ok(!ms.setUserOption('nosamp', 'command', true).ok && !ms.setUserOption('yok', 'sampling', true).ok && !ms.setUserOption('nosamp', 'sampling', 'evet').ok, 'beyaz liste dışı anahtar, bilinmeyen sunucu, boolean olmayan değer reddedilir');
+  ok(!ms.setUserOption('nosamp', 'allowPrivateNetwork', true).ok, 'allowPrivateNetwork yalnız uzak sunucuda ayarlanır');
+  ok(ms.setUserOption('nosamp', 'disabled', true).ok && ms.list().find((x) => x.id === 'user:nosamp').disabled === true, 'disabled seçeneği sunucuyu devre dışı bırakır');
+  ms.stopAll();
+
+  // ---- ağ koruması entegrasyonu: uzak sunucu adı özel ağa çözülürse bağlanılmaz; açık izinle bağlanır ----
+  const hits = [];
+  const fakeGuard = createGuard({
+    resolve: async (h) => (h === 'dis.example.com' ? [{ address: '93.184.216.34', family: 4 }] : [{ address: '10.1.2.3', family: 4 }]),
+    transport: async (u, init, pin) => {
+      hits.push(pin && pin.address);
+      const b = init.body ? JSON.parse(init.body) : {};
+      const json = (r) => new Response(JSON.stringify({ jsonrpc: '2.0', id: b.id, result: r }), { status: 200, headers: { 'content-type': 'application/json' } });
+      if (b.id === undefined) return new Response(null, { status: 202 });
+      if (b.method === 'initialize') return json({ protocolVersion: '2025-06-18', capabilities: {}, serverInfo: { name: 'g', version: '1' } });
+      if (b.method === 'tools/list') return json({ tools: [] });
+      return json({});
+    }
+  });
+  const mg = new McpManager({ userDir: path.join(dir, 'ug'), getRoot: () => null, guard: fakeGuard });
+  mg.saveUserConfig(JSON.stringify({ servers: { dis: { url: 'https://dis.example.com/mcp' }, ic: { url: 'https://ic.example.com/mcp' }, icIzinli: { url: 'https://ic.example.com/mcp', allowPrivateNetwork: true } } }));
+  ok(parseConfig({ servers: { bad: { url: 'https://x.example.com/mcp', allowPrivateNetwork: 'evet' } } }, 'user').errors[0].error === 'allowPrivateNetwork', 'allowPrivateNetwork yalnız boolean olabilir');
+  const g1 = await mg.start('user:dis');
+  ok(g1.ok && hits[0] === '93.184.216.34', 'genel alan adlı uzak sunucu bağlanır, çözülen adrese sabitlenir');
+  hits.length = 0;
+  const g2 = await mg.start('user:ic');
+  ok(!g2.ok && /özel ağa çözülüyor/.test(g2.error) && hits.length === 0, 'özel ağa çözülen alan adı: bağlantı kurulmaz (hiç istek gitmez)', g2.error);
+  ok(mg.servers.get('user:ic').state === 'error', 'özel ağ reddi hata durumu olarak görünür');
+  const g3 = await mg.start('user:icIzinli');
+  ok(g3.ok && hits[0] === '10.1.2.3', 'allowPrivateNetwork:true ile (açık kullanıcı izni) özel ağdaki sunucuya bağlanır');
+  ok(parseConfig({ servers: { a: { url: 'https://a.example.com', allowPrivateNetwork: true }, b: { url: 'https://a.example.com' } } }, 'user').defs[0].hash !== parseConfig({ servers: { b: { url: 'https://a.example.com' } } }, 'user').defs[0].hash, 'allowPrivateNetwork güven parmak izine girer (değişince güven düşer)');
+  mg.stopAll();
 
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm MCP testleri geçti');

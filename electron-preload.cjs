@@ -22,6 +22,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getConfig: () => ipcRenderer.invoke('mcp:getConfig'),
     saveConfig: (text) => ipcRenderer.invoke('mcp:saveConfig', text),
     report: () => ipcRenderer.invoke('mcp:report'),
+    approve: (id, allow) => ipcRenderer.invoke('mcp:approve', id, allow),
+    setOption: (name, key, value) => ipcRenderer.invoke('mcp:setOption', name, key, value),
     login: (id) => ipcRenderer.invoke('mcp:login', id),
     logout: (id) => ipcRenderer.invoke('mcp:logout', id),
     readResource: (id, uri) => ipcRenderer.invoke('mcp:readResource', id, uri),
@@ -36,7 +38,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   mcpHost: {
     status: () => ipcRenderer.invoke('mcphost:status'),
     enable: (on) => ipcRenderer.invoke('mcphost:enable', on),
-    rotate: () => ipcRenderer.invoke('mcphost:rotate')
+    rotate: () => ipcRenderer.invoke('mcphost:rotate'),
+    writes: (on) => ipcRenderer.invoke('mcphost:writes', on)
   },
   // Dil sunucuları (LSP): Python, Rust, Go, C/C++ vb. (yalnız kullanıcının PATH'indeki sunucular)
   lsp: {

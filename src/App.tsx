@@ -30,6 +30,7 @@ const GithubAccount = lazy(() => import('./components/GithubAccount').then((m) =
 import { Logo } from './components/Logo';
 const SettingsPage = lazy(() => import('./components/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const TrustDialog = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustDialog })));
+const McpApprovalDialog = lazy(() => import('./components/McpApprovalDialog').then((m) => ({ default: m.McpApprovalDialog })));
 const TrustBadge = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustBadge })));
 const RemoteDialog = lazy(() => import('./components/RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
 import { trustOnOpen, useTrust } from './services/trustService';
@@ -2000,6 +2001,7 @@ export function App() {
       )}
 
       {trustState.root && !trustState.trusted && trustState.prompt && <LazyPanel><TrustDialog /></LazyPanel>}
+      <LazyPanel><McpApprovalDialog /></LazyPanel>
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
       {remoteMenu && (
         <LazyPanel>

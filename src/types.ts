@@ -407,6 +407,7 @@ export interface ElectronBridge {
     status: () => Promise<McpHostStatus>;
     enable: (on: boolean) => Promise<McpHostStatus>;
     rotate: () => Promise<McpHostStatus>;
+    writes: (on: boolean) => Promise<McpHostStatus>;
   };
   mcp?: {
     list: () => Promise<{ servers: McpServerInfo[]; errors: { source: string; name: string; error: string; file?: string }[] }>;
@@ -418,11 +419,13 @@ export interface ElectronBridge {
     getConfig: () => Promise<{ text: string; path: string }>;
     saveConfig: (text: string) => Promise<{ ok: boolean; errors: { name: string; error: string }[] }>;
     report: () => Promise<string>;
+    approve: (id: string, allow: boolean) => Promise<{ ok: boolean }>;
+    setOption: (name: string, key: 'sampling' | 'disabled' | 'allowPrivateNetwork', value: boolean) => Promise<{ ok: boolean; error?: string }>;
     login: (id: string) => Promise<{ ok: boolean; error?: string }>;
     logout: (id: string) => Promise<{ ok: boolean }>;
     readResource: (id: string, uri: string) => Promise<{ ok: boolean; text?: string; error?: string }>;
     getPrompt: (id: string, name: string, args?: Record<string, string>) => Promise<{ ok: boolean; description?: string; messages?: { role: 'user' | 'assistant'; text: string }[]; error?: string }>;
-    onEvent: (cb: (ev: { type: 'state'; servers: McpServerInfo[] } | { type: 'give-up'; id: string; error: string }) => void) => () => void;
+    onEvent: (cb: (ev: McpEvent) => void) => () => void;
   };
   lsp?: {
     status: (lang: string) => Promise<{ supported: boolean; name?: string; available?: boolean; hint?: string; state?: string }>;
@@ -616,11 +619,21 @@ export interface McpServerInfo {
   prompts: { name: string; title: string; description: string; arguments: { name: string; description: string; required: boolean }[] }[];
   oauth: boolean;
   signedIn: boolean;
+  sampling: boolean;
+  allowPrivate: boolean;
+  sse: boolean;
   attempt: number;
 }
 
+export type McpEvent =
+  | { type: 'state'; servers: McpServerInfo[] }
+  | { type: 'give-up'; id: string; error: string }
+  | { type: 'approval'; id: string; kind: 'sampling' | 'host-write' | string; server: string; summary: string; preview: string; maxTokens?: number }
+  | { type: 'approval-end'; id: string };
+
 export interface McpHostStatus {
   enabled: boolean;
+  writeTools: boolean;
   running: boolean;
   port: number;
   url: string;

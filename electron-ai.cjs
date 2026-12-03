@@ -1026,4 +1026,23 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
   });
 }
 
-module.exports = { register, stopWhisper, killAll, stopAll: killAll, _test: { scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
+/** MCP sampling için tek seferlik, akışsız yerel model çağrısı (yalnız loopback Ollama). Model kurulu olanlardan otomatik seçilir. */
+async function sampleOnce({ system, messages, maxTokens, signal, fetchImpl = fetch }) {
+  const base = safeBase('ollama');
+  if (!isLoopback(base)) throw new Error('yerel model gerekli');
+  const root = base.replace(/\/v1$/, '');
+  const tags = await fetchImpl(root + '/api/tags', { signal: AbortSignal.any([signal, AbortSignal.timeout(4000)].filter(Boolean)) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const model = commitMsg.pickCommitModel(tags && tags.models);
+  if (!model) throw new Error('kurulu yerel model yok');
+  const res = await fetchImpl(base + '/chat/completions', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.any([signal, AbortSignal.timeout(120000)].filter(Boolean)),
+    body: JSON.stringify({ model, stream: false, max_tokens: Math.min(Number(maxTokens) || 1024, 2048), temperature: 0.2, messages: [...(system ? [{ role: 'system', content: String(system) }] : []), ...messages.map((m) => ({ role: m.role, content: m.content }))] })
+  });
+  if (!res.ok) throw new Error('model yanıt vermedi (HTTP ' + res.status + ')');
+  const j = await res.json();
+  const text = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+  if (typeof text !== 'string') throw new Error('boş model yanıtı');
+  return { text, model };
+}
+
+module.exports = { sampleOnce, register, stopWhisper, killAll, stopAll: killAll, _test: { scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
