@@ -49,6 +49,10 @@ Ayarlar → MCP → "NovaCode'u MCP sunucusu olarak aç" (**kapalı gelir**). Di
 - Güvenlik: yalnız 127.0.0.1; sabit zamanlı token karşılaştırması; `Host` ve `Origin` doğrulaması (DNS rebinding/tarayıcı); gövde ≤ 1 MB; dakikada 120 istek; token yenilenince eskisi anında geçersiz; reddedilen denemeler ve çağrılar (araç adı + yol, içerik değil) etkinlik listesinde. Port 39517, doluysa rastgele.
 - KVKK: dosya içerikleri yalnız bu bilgisayardaki, token'ı bilen programlara gider; ağdan erişilemez. Token `mcp-host.json`'da (0600) tutulur ve ayarlar ekranında gizli gösterilir.
 
+## Hızlı kenar çubuğu (04.12.2026)
+Etkinlik çubuğunda (Eklentiler'in altında) **MCP** simgesi (`PlugZap`) ve kenar çubuğu paneli (`McpPanel`): sunucu satırı = durum noktası + ad + araç sayısı + tek tıklık eylem (güven → başlat → durdur / giriş), satır açılınca durum, hata ve araç adları; üstte yenile ve "MCP ayarlarını aç"; altta NovaCode MCP sunucusu anahtarı. Rozet: ilgi bekleyen (güvensiz, giriş bekleyen, hatalı) varsa onların sayısı (sarı/kırmızı), yoksa çalışan sayısı (yeşil); devre dışı sunucular ilgi istemez. Görünüm menüsü ve komut paletinde de "MCP sunucuları" var. Yalnız Electron'da görünür (web sürümünde `mcp` API yok).
+Mimari: saf mantık `src/services/mcpSummary.ts`; tek `mcp:event` aboneliği olan dış depo `src/services/mcpStore.ts` (`useSyncExternalStore`; durum değişince yalnız rozet/panel yeniden çizilir, `App` değil); `McpActivity.tsx` (simge+rozet), `McpPanel.tsx` (lazy). Analitik: `mcp` sekmesi izinli olay olmadığı için **sayılmaz** (KVKK kapsamı genişlemedi). Test: `scripts/tests/mcp-sidebar.test.cjs`.
+
 ## Sohbet paneli
 MCP araç kartları "sunucu › araç" etiketi, fiş simgesi ve **MCP** rozetiyle görünür; durum şeridinde de aynı etiket.
 

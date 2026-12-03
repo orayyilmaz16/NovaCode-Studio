@@ -32,6 +32,7 @@ const SettingsPage = lazy(() => import('./components/SettingsPage').then((m) => 
 const TrustDialog = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustDialog })));
 const McpApprovalDialog = lazy(() => import('./components/McpApprovalDialog').then((m) => ({ default: m.McpApprovalDialog })));
 const McpAskDialog = lazy(() => import('./components/McpAskDialog').then((m) => ({ default: m.McpAskDialog })));
+const McpPanel = lazy(() => import('./components/McpPanel').then((m) => ({ default: m.McpPanel })));
 const TrustBadge = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustBadge })));
 const RemoteDialog = lazy(() => import('./components/RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
 import { trustOnOpen, useTrust } from './services/trustService';
@@ -40,6 +41,8 @@ import { useCollabToken } from './services/useCollabToken';
 import { getCollabRoomId } from './services/collabRoom';
 import { loadSettings } from './services/settings';
 import { useGithubAuth } from './services/useGithubAuth';
+import { McpActivityIcon, useMcpTip } from './components/McpActivity';
+import { mcpAvailable } from './services/mcpStore';
 const SearchPanel = lazy(() => import('./components/SearchPanel').then((m) => ({ default: m.SearchPanel })));
 const RemoteMenu = lazy(() => import('./components/RemoteMenu').then((m) => ({ default: m.RemoteMenu })));
 const CommitHistoryMenu = lazy(() => import('./components/CommitHistoryMenu').then((m) => ({ default: m.CommitHistoryMenu })));
@@ -201,7 +204,7 @@ export function App() {
   }, [lastCommit?.ts]);
 
   // Paneller
-  const [activeSidebarTab, setActiveSidebarTab] = useState<'files' | 'search' | 'git' | 'extensions' | 'debug'>('files');
+  const [activeSidebarTab, setActiveSidebarTab] = useState<'files' | 'search' | 'git' | 'extensions' | 'debug' | 'mcp'>('files');
   // Önizleme varsayılan olarak kapalı; yalnız HTML dosyasında düğmesi görünür.
   const [showRightPanel, setShowRightPanel] = useState<'preview' | 'ai' | null>(null);
   const [showBottomTerminal, setShowBottomTerminal] = useState(false);
@@ -1398,7 +1401,7 @@ export function App() {
   const canPreview = previewable || !!localUrl; // yerel sunucu adresi yakalandıysa dosya olmasa da önizlenebilir
 
   // Etkinlik çubuğu: etkin sekmeye tekrar basmak kenar çubuğunu kapatır (VS Code davranışı)
-  const pickSidebar = (tab: 'files' | 'search' | 'git' | 'extensions' | 'debug') => {
+  const pickSidebar = (tab: 'files' | 'search' | 'git' | 'extensions' | 'debug' | 'mcp') => {
     if (activeSidebarTab === tab && sidebarVisible) {
       setSidebarVisible(false);
       return;
@@ -1411,7 +1414,7 @@ export function App() {
   };
 
   // Kısayoldan açılışta (ör. Ctrl+Shift+F) sekme zaten açıksa kapatmaz
-  const pickSidebarForce = (tab: 'files' | 'search' | 'git' | 'extensions' | 'debug') => {
+  const pickSidebarForce = (tab: 'files' | 'search' | 'git' | 'extensions' | 'debug' | 'mcp') => {
     setShowLanding(false);
     setShowSettings(false);
     setActiveSidebarTab(tab);
@@ -1752,7 +1755,7 @@ export function App() {
   const uiLang = getUiLang();
   // Anonim kullanım sayacı: rıza ayarı ana sürece eşitlenir, ilk açılışta tek seferlik soru (docs/brain/actions/analytics.md)
   const analytics = useAnalytics(analyticsEnabled, uiLang);
-  useEffect(() => { if (sidebarVisible) track(('panel_' + activeSidebarTab) as Parameters<typeof track>[0]); }, [activeSidebarTab, sidebarVisible]);
+  useEffect(() => { if (sidebarVisible && activeSidebarTab !== 'mcp') track(('panel_' + activeSidebarTab) as Parameters<typeof track>[0]); }, [activeSidebarTab, sidebarVisible]); // 'mcp' izinli analitik olayı değildir: sayılmaz
   useEffect(() => { if (showBottomTerminal) track('panel_terminal'); }, [showBottomTerminal]);
   useEffect(() => { if (showSettings) track('panel_settings'); }, [showSettings]);
   // Dil dağılımı: aktif dosya değişince yalnız dilin kimliği sayılır (içerik/ad/yol yok)
@@ -1829,6 +1832,7 @@ export function App() {
       { label: t('actSearch'), shortcut: 'Ctrl+Shift+F', ...D, onClick: () => L.pickSidebarForce('search') },
       { label: t('actGit'), onClick: () => L.pickSidebarForce('git') },
       { label: t('extTitle'), onClick: () => L.pickSidebarForce('extensions') },
+      ...(mcpAvailable() ? [{ label: t('actMcp'), onClick: () => L.pickSidebarForce('mcp') }] : []),
       { separator: true },
       { label: plain(t('tbSidebar')), shortcut: 'Ctrl+B', onClick: () => setSidebarVisible((v) => !v) },
       { label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', ...D, onClick: () => setShowBottomTerminal((v) => !v) },
@@ -1921,6 +1925,7 @@ export function App() {
     { id: 'gitBranch', label: t('scmBranchTip'), run: L.openGitBranch },
     { id: 'problems', label: t('prbTab'), shortcut: 'Ctrl+Shift+M', run: L.openProblems },
     { id: 'extensions', label: t('extTitle'), run: () => L.pickSidebarForce('extensions') },
+    ...(mcpAvailable() ? [{ id: 'mcp', label: t('actMcp'), run: () => L.pickSidebarForce('mcp') }] : []),
     { id: 'ai', label: t('cmdOpenAI'), shortcut: 'Ctrl+Shift+L', run: L.openAi },
     { id: 'settings', label: t('actSettings'), shortcut: 'Ctrl+,', run: L.openSettings },
     { id: 'themeToggle', label: t('cmdToggleTheme'), run: L.toggleThemeMode },
@@ -1991,6 +1996,7 @@ export function App() {
   const settingsRef = useRef<HTMLDivElement>(null);
   useFocusTrap(settingsRef, showSettings);
 
+  const mcpTip = useMcpTip(t('actMcp'));
   const barBtn = (active: boolean) => ({ 'data-active': active, className: 'ab-item' }) as const;
 
   return (
@@ -2194,6 +2200,11 @@ export function App() {
             <button {...barBtn(sidebarShown && activeSidebarTab === 'extensions')} data-tip={t('extTitle')} aria-label={t('extTitle')} onClick={() => pickSidebar('extensions')}>
               <Puzzle size={24} strokeWidth={1.5} />
             </button>
+            {mcpAvailable() && (
+              <button {...barBtn(sidebarShown && activeSidebarTab === 'mcp')} data-tip={mcpTip} aria-label={t('actMcp')} aria-pressed={sidebarShown && activeSidebarTab === 'mcp'} onClick={() => pickSidebar('mcp')}>
+                <McpActivityIcon label={t('actMcp')} />
+              </button>
+            )}
             <button {...barBtn(sidebarShown && activeSidebarTab === 'git')} data-tip={t('actGit')} aria-label={t('actGit')} onClick={() => pickSidebar('git')}>
               <GitBranch size={24} strokeWidth={1.5} />
               {changeCount > 0 && (
@@ -2298,6 +2309,11 @@ export function App() {
                   <div className="flex-1 min-h-0">
                     <LazyPanel><GitPanel status={gitStatus} currentRepoPath={currentRootPath} onRefresh={() => refreshGitStatus()} onLog={(type, text) => addLog(type, text)} onOpenDiff={openDiffTab} onOpenFile={(p) => void openFileAt(p)} onPicker={setPicker} notice={gitNotice} /></LazyPanel>
                   </div>
+                </div>
+              )}
+              {activeSidebarTab === 'mcp' && (
+                <div key="mcp" className="animate-sidebar-in h-full">
+                  <LazyPanel><McpPanel onOpenSettings={() => openSettingsAt('mcp')} /></LazyPanel>
                 </div>
               )}
               {activeSidebarTab === 'debug' && (

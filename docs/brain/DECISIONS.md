@@ -397,3 +397,6 @@ Karar: (1) Elicitation varsayılan kapalı, sunucu başına açılır; hassas al
 
 ## 04.12.2026 — Git donması düzeltmesi ve MCP kalan parçalar
 Karar: (1) Donma kök nedeni arayüz iş parçacığında Prettier + `git status`/izleyici geri beslemesi; Prettier'ı worker'a taşımak yerine önce içerik özetli önbellek, tek uçuş, bütçe ve `GIT_OPTIONAL_LOCKS=0` uygulandı (en küçük riskli çözüm); yeterli olmazsa worker sonraki adım. (2) MCP: sampling görsel (yalnız yerel görsel model, onaydan önce denetim), OAuth cihaz kodu, URI şablonlu kaynak okuma/izleme eklendi. Ses içeriği ve `resources/write` bilinçli yok (modeller ses almıyor; belirtimde kaynak yazma yok, araçlar var). Detay: `docs/brain/actions/mcp.md`, `git-github.md`.
+
+## 04.12.2026 — MCP hızlı kenar çubuğu
+Karar: MCP etkinlik çubuğuna ve kenar çubuğuna alındı. Durum, `App` state'ine konmadı; ayrı dış depo (`mcpStore`) + `useSyncExternalStore` ile yalnız rozet/panel yeniden çizilir (App büyük ve yenileme maliyetli). Yeni analitik olayı eklenmedi (`mcp` sekmesi sayılmaz). Web sürümünde (mcp API yok) simge gösterilmez.

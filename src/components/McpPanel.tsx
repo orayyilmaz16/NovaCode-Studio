@@ -1,0 +1,135 @@
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { ChevronRight, LogIn, Play, RotateCw, Settings, ShieldCheck, Square } from 'lucide-react';
+import { t, type TextKey } from '../i18n/uiText';
+import '../i18n/uiTextMcp';
+import type { McpHostStatus, McpServerInfo } from '../types';
+import { quickAction, summarize, type McpQuick } from '../services/mcpSummary';
+import { getMcpServers, refreshMcp, subscribeMcp } from '../services/mcpStore';
+
+const tk = (key: string) => t(key as TextKey);
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_m, k: string) => String(v[k] ?? ''));
+
+const ICON: Record<Exclude<McpQuick, 'none'>, React.ReactNode> = {
+  trust: <ShieldCheck size={13} />, start: <Play size={12} />, stop: <Square size={11} />, login: <LogIn size={13} />
+};
+const LABEL: Record<Exclude<McpQuick, 'none'>, string> = { trust: 'mcpTrust', start: 'mcpStart', stop: 'mcpStop', login: 'mcpLogin' };
+
+const Row: React.FC<{ s: McpServerInfo; open: boolean; onToggle: () => void; onError: () => void }> = ({ s, open, onToggle, onError }) => {
+  const api = window.electronAPI?.mcp;
+  const [busy, setBusy] = useState(false);
+  const mounted = useRef(true);
+  useEffect(() => () => { mounted.current = false; }, []);
+  const act = quickAction(s);
+  const run = async () => {
+    if (!api || act === 'none' || busy) return;
+    setBusy(true);
+    try {
+      if (act === 'trust') { await api.trust(s.id, true); await api.start(s.id); }
+      else if (act === 'start') await api.start(s.id);
+      else if (act === 'stop') await api.stop(s.id);
+      else if (act === 'login') await api.login(s.id);
+    } catch { onError(); } finally { if (mounted.current) setBusy(false); }
+  };
+  const state = s.disabled ? 'stopped' : s.state;
+  return (
+    <li className="rounded-md hover:bg-nv-active/60 transition-colors">
+      <div className="flex items-center gap-1.5 pl-1.5 pr-1 h-8">
+        <button type="button" onClick={onToggle} aria-expanded={open} aria-label={s.name} className="flex flex-1 min-w-0 items-center gap-1.5 text-left h-8">
+          <ChevronRight size={12} className="shrink-0 text-zinc-500 transition-transform" style={{ transform: open ? 'rotate(90deg)' : undefined }} />
+          <span className="mcp-dot" data-state={state} aria-hidden />
+          <span className="truncate text-[12.5px] text-zinc-200">{s.name}</span>
+          {s.state === 'ready' && !s.disabled && <span className="ml-auto pl-1 text-[10.5px] text-zinc-500 tabular-nums shrink-0">{s.tools.length}</span>}
+        </button>
+        {act !== 'none' && (
+          <button type="button" disabled={busy} onClick={() => void run()} title={tk(LABEL[act])} aria-label={`${tk(LABEL[act])}: ${s.name}`} className="icon-btn w-6! h-6! shrink-0 disabled:opacity-50">
+            {ICON[act]}
+          </button>
+        )}
+      </div>
+      {open && (
+        <div className="pl-7 pr-2 pb-2 text-[11px] leading-relaxed">
+          <div className="text-zinc-400">{s.disabled ? tk('mcpDisabled') : tk(`mcpState_${s.state}`)}</div>
+          {s.state === 'error' && s.error && <div className="text-rose-300 break-words">{s.error}</div>}
+          {!s.trusted && !s.disabled && <div className="text-amber-300">{tk('mcpUntrusted')}</div>}
+          {s.state === 'auth' && <div className="text-amber-300">{tk('mcpAuthHint')}</div>}
+          {s.state === 'ready' && (
+            s.tools.length ? (
+              <div className="mt-1 flex flex-wrap gap-1">
+                {s.tools.slice(0, 12).map((x) => <span key={x.name} title={x.description} className="px-1.5 rounded bg-zinc-800 text-zinc-400 font-mono">{x.name}</span>)}
+                {s.tools.length > 12 && <span className="text-zinc-500">{fill(tk('mcpPanelMore'), { n: s.tools.length - 12 })}</span>}
+              </div>
+            ) : <div className="text-zinc-500">{tk('mcpPanelNoTools')}</div>
+          )}
+        </div>
+      )}
+    </li>
+  );
+};
+
+// MCP kenar çubuğu paneli: sunucu durumu, tek tıkla başlat/durdur/güven/giriş, ayrıntı ve ayarlara kısayol.
+export const McpPanel: React.FC<{ onOpenSettings: () => void }> = ({ onOpenSettings }) => {
+  const api = window.electronAPI?.mcp;
+  const host = window.electronAPI?.mcpHost;
+  const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [hostSt, setHostSt] = useState<McpHostStatus | null>(null);
+  const [spin, setSpin] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => { void host?.status().then(setHostSt).catch(() => {}); }, [host]);
+  const flash = useCallback(() => { setFailed(true); clearTimeout(timer.current); timer.current = setTimeout(() => setFailed(false), 3000); }, []);
+  const refresh = async () => { setSpin(true); await refreshMcp(); setTimeout(() => setSpin(false), 400); };
+  const sum = summarize(servers);
+
+  return (
+    <div className="h-full flex flex-col">
+      <div className="h-9 flex items-center pl-4 pr-2 shrink-0">
+        <span className="flex-1 text-[11px] uppercase tracking-wide text-zinc-400">{t('actMcp')}</span>
+        {api && <button type="button" className="icon-btn w-6! h-6!" onClick={() => void refresh()} title={tk('mcpPanelRefresh')} aria-label={tk('mcpPanelRefresh')}><RotateCw size={13} className={spin ? 'animate-spin' : ''} /></button>}
+        <button type="button" className="icon-btn w-6! h-6!" onClick={onOpenSettings} title={tk('mcpPanelSettings')} aria-label={tk('mcpPanelSettings')}><Settings size={13} /></button>
+      </div>
+      {!api ? (
+        <p className="px-4 text-[12px] text-zinc-500">{tk('mcpWebOnly')}</p>
+      ) : (
+        <div className="flex-1 min-h-0 overflow-y-auto px-2 pb-3">
+          {servers.length === 0 ? (
+            <div className="mx-2 mt-1 rounded-lg border border-dashed border-nv-border px-3 py-4 text-center">
+              <p className="text-[12px] text-zinc-500">{tk('mcpNone')}</p>
+              <button type="button" className="motion-press mt-2 h-7 px-3 rounded-md border border-nv-border text-[12px] text-zinc-300" onClick={onOpenSettings}>{tk('mcpPanelAdd')}</button>
+            </div>
+          ) : (
+            <>
+              <div className="px-2 pb-1 text-[11px] text-zinc-500" role="status">
+                {fill(tk('mcpPanelSummary'), { r: sum.running, n: sum.total, t: sum.tools })}
+                {sum.attention > 0 && <span className={`block ${sum.level === 'error' ? 'text-rose-300' : 'text-amber-300'}`}>{fill(tk('mcpPanelAttention'), { n: sum.attention })}</span>}
+              </div>
+              <ul className="space-y-0.5">
+                {servers.map((s) => <Row key={s.id} s={s} open={openId === s.id} onToggle={() => setOpenId((v) => (v === s.id ? null : s.id))} onError={flash} />)}
+              </ul>
+            </>
+          )}
+          {failed && <p role="alert" className="mt-2 px-2 text-[11.5px] text-rose-300">{tk('mcpPanelFailed')}</p>}
+          {host && hostSt && (
+            <div className="mt-3 mx-1 pt-2 border-t border-nv-border">
+              <label className="flex items-center gap-2 px-1 text-[12px] text-zinc-300 cursor-pointer">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={hostSt.enabled}
+                  aria-label={tk('mcpHostOn')}
+                  onClick={async () => { try { setHostSt(await host.enable(!hostSt.enabled)); } catch { flash(); } }}
+                  className={`flex items-center box-border w-8 h-[18px] p-0.5 rounded-full shrink-0 transition-colors ${hostSt.enabled ? 'justify-end bg-indigo-500' : 'justify-start bg-zinc-600'}`}
+                >
+                  <span className="block size-3.5 rounded-full bg-white shadow shrink-0" />
+                </button>
+                <span className="truncate">{tk('mcpHostOn')}</span>
+                <span className="mcp-dot ml-auto" data-state={hostSt.running ? 'ready' : 'stopped'} aria-hidden />
+              </label>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};

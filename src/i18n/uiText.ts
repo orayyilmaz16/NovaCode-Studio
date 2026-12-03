@@ -118,6 +118,9 @@ export const UI_TEXT = {
   splashTagline: {
     tr: "Yapay zekâ destekli modern kod editörü", en: "The AI-powered modern code editor", de: "Der KI-gestützte moderne Code-Editor", ru: "Современный редактор кода с ИИ", ar: "محرر الأكواد الحديث المدعوم بالذكاء الاصطناعي", es: "El editor de código moderno con IA", fr: "L’éditeur de code moderne propulsé par l’IA", az: "Süni intellektli müasir kod redaktoru",
   },
+  actMcp: {
+    tr: "MCP sunucuları", en: "MCP servers", de: "MCP-Server", ru: "MCP-серверы", ar: "خوادم MCP", es: "Servidores MCP", fr: "Serveurs MCP", az: "MCP serverləri"
+  },
   actExplorer: {
     tr: "Gezgin", en: "Explorer", de: "Explorer", ru: "Проводник", ar: "المستكشف", es: "Explorador", fr: "Explorateur", az: "Kəşfiyyatçı",
   },

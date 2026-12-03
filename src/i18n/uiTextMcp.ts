@@ -266,6 +266,30 @@ export const MCP_TEXT = {
   mcpTplTitle: {
     tr: "Kaynak şablonları", en: "Resource templates", de: "Ressourcenvorlagen", ru: "Шаблоны ресурсов", ar: "قوالب الموارد", es: "Plantillas de recursos", fr: "Modèles de ressources", az: "Resurs şablonları"
   },
+  mcpPanelSummary: {
+    tr: "{r}/{n} çalışıyor · {t} araç", en: "{r}/{n} running · {t} tools", de: "{r}/{n} aktiv · {t} Werkzeuge", ru: "{r}/{n} работает · инструментов: {t}", ar: "{r}/{n} يعمل · {t} أداة", es: "{r}/{n} activos · {t} herramientas", fr: "{r}/{n} actifs · {t} outils", az: "{r}/{n} işləyir · {t} alət"
+  },
+  mcpPanelAttention: {
+    tr: "{n} sunucu ilgi bekliyor", en: "{n} servers need attention", de: "{n} Server brauchen Aufmerksamkeit", ru: "Серверов, требующих внимания: {n}", ar: "{n} خوادم تحتاج إلى انتباه", es: "{n} servidores requieren atención", fr: "{n} serveurs demandent de l'attention", az: "{n} server diqqət gözləyir"
+  },
+  mcpPanelAdd: {
+    tr: "Sunucu ekle", en: "Add a server", de: "Server hinzufügen", ru: "Добавить сервер", ar: "إضافة خادم", es: "Añadir servidor", fr: "Ajouter un serveur", az: "Server əlavə et"
+  },
+  mcpPanelSettings: {
+    tr: "MCP ayarlarını aç", en: "Open MCP settings", de: "MCP-Einstellungen öffnen", ru: "Открыть настройки MCP", ar: "فتح إعدادات MCP", es: "Abrir ajustes de MCP", fr: "Ouvrir les réglages MCP", az: "MCP parametrlərini aç"
+  },
+  mcpPanelRefresh: {
+    tr: "Yenile", en: "Refresh", de: "Aktualisieren", ru: "Обновить", ar: "تحديث", es: "Actualizar", fr: "Actualiser", az: "Yenilə"
+  },
+  mcpPanelNoTools: {
+    tr: "Araç yok", en: "No tools", de: "Keine Werkzeuge", ru: "Нет инструментов", ar: "لا توجد أدوات", es: "Sin herramientas", fr: "Aucun outil", az: "Alət yoxdur"
+  },
+  mcpPanelMore: {
+    tr: "+{n} daha", en: "+{n} more", de: "+{n} weitere", ru: "ещё {n}", ar: "+{n} أخرى", es: "+{n} más", fr: "+{n} de plus", az: "+{n} daha"
+  },
+  mcpPanelFailed: {
+    tr: "İşlem tamamlanamadı", en: "The action could not be completed", de: "Aktion konnte nicht abgeschlossen werden", ru: "Не удалось выполнить действие", ar: "تعذر إكمال الإجراء", es: "No se pudo completar la acción", fr: "L'action n'a pas pu aboutir", az: "Əməliyyat tamamlanmadı"
+  },
 } satisfies Record<string, Dict>;
 
 export type McpTextKey = keyof typeof MCP_TEXT;
