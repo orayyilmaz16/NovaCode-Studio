@@ -210,7 +210,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const oDns = mkOauth({ guard: dnsGuard });
   const e7 = await oDns.discover('https://mcp.example.com/mcp', '').then(() => null, (e) => e);
   ok(e7 && (e7.code === 'private' || /özel ağ/.test(e7.message)), 'OAuth: alan adı özel ağa çözülen yetkilendirme sunucusu reddedilir', e7 && e7.message);
-  ok(!guardCalls.includes('auth.example.com'), 'OAuth: reddedilen sunucuya hiç istek gitmez');
+  ok(guardCalls.filter((h) => h === 'auth.example.com').length === 0, 'OAuth: reddedilen sunucuya hiç istek gitmez');
   oDns.allowPrivateFor('https://mcp.example.com/mcp', true);
   const meta = await oDns.discover('https://mcp.example.com/mcp', '').then((x) => x, (e) => ({ hata: e.message }));
   ok(meta.token_endpoint === 'https://auth.example.com/token', 'OAuth: açık özel ağ izniyle keşif geçer', JSON.stringify(meta));
