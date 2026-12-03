@@ -47,13 +47,22 @@ export interface FormatOptions {
 }
 export interface FormatResult { text: string; cursorOffset: number }
 
+/** Biçimlendirme sonucu ayrıntılı: başarısızlıkta nedeni (ve biliniyorsa sözdizimi hatasının satırını) söyler. */
+export type FormatOutcome = ({ ok: true } & FormatResult) | { ok: false; reason: 'unsupported' | 'syntax' | 'other'; line?: number };
+
 /**
  * Metni biçimlendirir. Desteklenmeyen uzantıda, sözdizimi hatasında ya da başka bir hatada `null` döner
  * (çağıran metni olduğu gibi bırakır; yarım ya da bozuk çıktı yazılmaz).
  */
 export async function formatWithPrettier(text: string, fileName: string, o: FormatOptions = {}): Promise<FormatResult | null> {
+  const r = await formatDetailed(text, fileName, o);
+  return r.ok ? { text: r.text, cursorOffset: r.cursorOffset } : null;
+}
+
+/** `formatWithPrettier` ile aynı işi yapar ama başarısızlık nedenini döndürür (durum çubuğu "satır N'de sözdizimi hatası" diyebilsin). */
+export async function formatDetailed(text: string, fileName: string, o: FormatOptions = {}): Promise<FormatOutcome> {
   const spec = SPECS[extOf(fileName)];
-  if (!spec) return null;
+  if (!spec) return { ok: false, reason: 'unsupported' };
   try {
     const [{ formatWithCursor }, ...plugins] = await Promise.all([
       import('prettier/standalone'),
@@ -72,9 +81,12 @@ export async function formatWithPrettier(text: string, fileName: string, o: Form
       cursorOffset: Math.max(0, Math.min(o.cursorOffset ?? 0, text.length))
     };
     const r = await formatWithCursor(text, opts);
-    return { text: r.formatted, cursorOffset: r.cursorOffset };
-  } catch {
-    return null; // sözdizimi hatası: dosyaya dokunulmaz
+    return { ok: true, text: r.formatted, cursorOffset: r.cursorOffset };
+  } catch (e) {
+    // sözdizimi hatası: dosyaya dokunulmaz. Prettier hatası konum taşır (loc.start.line); yoksa genel hata sayılır
+    const line = (e as { loc?: { start?: { line?: unknown } } } | null)?.loc?.start?.line;
+    const syntax = (e as { name?: unknown } | null)?.name === 'SyntaxError' || typeof line === 'number';
+    return { ok: false, reason: syntax ? 'syntax' : 'other', ...(typeof line === 'number' ? { line } : {}) };
   }
 }
 
@@ -91,4 +103,12 @@ export function minimalEdit(before: string, after: string): { start: number; end
   let b = 0;
   while (b < max - a && before.charCodeAt(before.length - 1 - b) === after.charCodeAt(after.length - 1 - b)) b++;
   return { start: a, end: before.length - b, text: after.slice(a, after.length - b) };
+}
+
+/** İki metin arasında değişen satır sayısı (en küçük düzenleme aralığındaki eski/yeni satırların büyüğü); fark yoksa 0. */
+export function changedLines(before: string, after: string): number {
+  const e = minimalEdit(before, after);
+  if (!e) return 0;
+  const count = (t: string) => (t === '' ? 0 : t.split('\n').length);
+  return Math.max(count(before.slice(e.start, e.end)), count(e.text), 1);
 }

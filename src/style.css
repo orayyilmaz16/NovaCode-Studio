@@ -893,24 +893,34 @@ button.status-item:hover {
 }
 
 /* ---- Biçimlendirici göstergesi (StatusFormatter, services/formatStatus.ts) ----
-   Düz ve sakin (03.12.2026 kurucu isteği): animasyon/geçiş yok. Durum yalnız simge biçimi ve renkle gelir (data-state):
-   idle · off (kayıtta biçimlendirme kapalı: sönük + çizgi) · busy · done (onay) · error (uyarı). Renk tek başına anlam taşımaz: simge de değişir. */
+   Ctrl+S / Prettier tetiklenince durum çubuğunda görünür geri bildirim (04.12.2026): simge ve kısa metin duruma göre yumuşakça değişir.
+   Hareket yalnız bu küçük simge ve metindedir (opacity/transform, hareket jetonları); editör, imleç ve kaydırma hiç hareket etmez.
+   data-state: idle · off (kayıtta biçimlendirme kapalı: sönük + çizgi) · busy (simge nabız atar) · done (onay belirir) · clean (zaten biçimli) · error (uyarı).
+   Renk tek başına anlam taşımaz: simge ve metin de değişir. "Animasyonlar kapalı" ve azaltılmış hareket kuralları (yukarıda) bunu da durdurur. */
 .fmt-ico { position: relative; display: inline-grid; place-items: center; width: 12px; height: 12px; }
-.fmt-ico > svg { grid-area: 1 / 1; }
-.fmt-ico .fmt-i-done, .fmt-ico .fmt-i-err { display: none; }
+.fmt-ico > svg { grid-area: 1 / 1; transition: opacity var(--dur-base) var(--ease-out-soft), transform var(--dur-base) var(--ease-out-soft); }
+.fmt-ico .fmt-i-done, .fmt-ico .fmt-i-err { opacity: 0; transform: scale(0.6); }
 .fmt-slash { display: none; position: absolute; left: -1px; right: -1px; top: calc(50% - 0.75px); height: 1.5px; border-radius: 1px; background: currentColor; transform: rotate(-45deg); }
+.fmt-label { animation: fmtLabelIn var(--dur-base) var(--ease-out-soft) both; }
 .fmt-btn[data-state="off"] { color: var(--color-zinc-500); }
 .fmt-btn[data-state="off"] .fmt-i-idle { opacity: 0.55; }
 .fmt-btn[data-state="off"] .fmt-slash { display: block; }
 .fmt-btn[data-state="busy"] { color: var(--color-indigo-300); }
+.fmt-btn[data-state="busy"] .fmt-i-idle { animation: fmtPulse var(--dur-loop) var(--ease-inout) infinite; }
 .fmt-btn[data-state="done"] { color: var(--color-emerald-400); }
-.fmt-btn[data-state="done"] .fmt-i-idle, .fmt-btn[data-state="error"] .fmt-i-idle { display: none; }
-.fmt-btn[data-state="done"] .fmt-i-done, .fmt-btn[data-state="error"] .fmt-i-err { display: block; }
+.fmt-btn[data-state="clean"] { color: var(--color-zinc-400); }
+.fmt-btn[data-state="done"] .fmt-i-idle, .fmt-btn[data-state="clean"] .fmt-i-idle, .fmt-btn[data-state="error"] .fmt-i-idle { opacity: 0; transform: scale(0.6); }
+.fmt-btn[data-state="done"] .fmt-i-done, .fmt-btn[data-state="clean"] .fmt-i-done { opacity: 1; transform: scale(1); animation: fmtPop var(--dur-base) var(--ease-spring) both; }
 .fmt-btn[data-state="error"] { color: #fcd34d; }
+.fmt-btn[data-state="error"] .fmt-i-err { opacity: 1; transform: scale(1); }
 :root[data-theme="light"] .fmt-btn[data-state="off"] { color: var(--color-zinc-400); }
 :root[data-theme="light"] .fmt-btn[data-state="busy"] { color: var(--color-indigo-600); }
 :root[data-theme="light"] .fmt-btn[data-state="done"] { color: var(--color-emerald-600); }
+:root[data-theme="light"] .fmt-btn[data-state="clean"] { color: var(--color-zinc-500); }
 :root[data-theme="light"] .fmt-btn[data-state="error"] { color: #b45309; }
+@keyframes fmtPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes fmtPop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes fmtLabelIn { from { opacity: 0; } to { opacity: 1; } }
 .fmt-switch > span { transform: translateX(0); }
 .fmt-switch[aria-checked="true"] > span { transform: translateX(12px); }
 :root:dir(rtl) .fmt-switch[aria-checked="true"] > span { transform: translateX(-12px); }

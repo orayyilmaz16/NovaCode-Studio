@@ -1,6 +1,6 @@
 // Etkin Monaco düzenleyicisine köprü: komut paleti, menüler ve yapay zekâ düzenleyiciye buradan ulaşır.
 // Düzenleyici EditorArea içinde kaydedilir; yoksa işlevler sessizce boş döner.
-import { formatWithPrettier, minimalEdit, prettierParserFor, type FormatResult } from './formatter';
+import { changedLines, formatDetailed, minimalEdit, prettierParserFor, type FormatResult } from './formatter';
 import { loadProjectConfig } from './formatConfig';
 import { setFormatState } from './formatStatus';
 
@@ -138,28 +138,32 @@ export async function formatActiveDocument(timeoutMs = 3000): Promise<string | n
       const res = await Promise.race([
         (async () => {
           const project = fs.useProjectConfig === false ? null : await loadProjectConfig(model.uri.path);
-          return formatWithPrettier(before, model.uri.path, {
+          return formatDetailed(before, model.uri.path, {
             ...model.getOptions(), cursorOffset: pos ? model.getOffsetAt(pos) : 0,
             printWidth: fs.printWidth, semi: fs.semi, singleQuote: fs.singleQuote, trailingComma: fs.trailingComma, project
           });
         })(),
-        new Promise<null>((r) => setTimeout(() => r(null), timeoutMs))
+        new Promise<{ ok: false; reason: 'timeout' }>((r) => setTimeout(() => r({ ok: false, reason: 'timeout' }), timeoutMs))
       ]);
-      if (!res) { setFormatState('error'); return null; } // hata ya da süre: dosyaya dokunma
+      if (!res.ok) { // hata ya da süre: dosyaya dokunma; nedeni (ve sözdizimi hatasının satırını) göstergeye bildir
+        setFormatState('error', { reason: res.reason === 'unsupported' ? 'other' : res.reason, line: 'line' in res ? res.line : undefined });
+        return null;
+      }
       // Biçimlendirme sürerken kullanıcı yazdıysa eski sonucu uygulama
       if (model.getValue() !== before) { setFormatState('idle'); return null; }
       applyFormatted(model, before, res);
-      setFormatState('done');
+      const lines = changedLines(before, res.text);
+      setFormatState(lines === 0 ? 'clean' : 'done', { lines });
       return res.text;
     }
     const action = editor.getAction?.('editor.action.formatDocument');
     if (!action) return null;
     setFormatState('busy');
     await Promise.race([action.run(), new Promise<void>((_, rej) => setTimeout(() => rej(new Error('timeout')), timeoutMs))]);
-    setFormatState('done');
+    setFormatState('done', {});
     return editor.getValue?.() ?? null;
   } catch {
-    setFormatState('error');
+    setFormatState('error', { reason: 'other' });
     return null;
   }
 }
