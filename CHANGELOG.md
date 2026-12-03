@@ -4,10 +4,17 @@
 
 ### tr
 
-- [improve] **Daha akıllı ayar araması:** Aksan ve ı/İ fark etmez, birden çok kelime birlikte aranır, en uygun sonuç üstte çıkar, eşleşen kelimeler vurgulanır. Sonuçlar kategoriye göre kutulanır ve çiplerle daraltılır; `/` aramaya odaklanır, `Esc` temizler, `Enter` ilk sonuca götürür.
 ### en
 
-- [improve] **Smarter settings search:** Accents and dotted/dotless i no longer matter, several words are searched together, the best match comes first and matched words are highlighted. Results are grouped by category and can be narrowed with chips; `/` focuses search, `Esc` clears it, `Enter` jumps to the first result.
+## 1.13.7 - 03.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Daha akıllı ayar araması:** Aksan ve ı/İ fark etmez, birden çok kelime birlikte aranır, en uygun sonuç üstte çıkar, eşleşen kelimeler vurgulanır. Sonuçlar kategoriye göre kutulanır ve çiplerle daraltılır; `/` aramaya odaklanır, `Esc` temizler, `Enter` ilk sonuca götürür.
+
+### English
+#### Improvements
+- **Smarter settings search:** Accents and dotted/dotless i no longer matter, several words are searched together, the best match comes first and matched words are highlighted. Results are grouped by category and can be narrowed with chips; `/` focuses search, `Esc` clears it, `Enter` jumps to the first result.
 
 ## 1.13.6 - 03.12.2026
 <!-- level: patch -->

@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.13.7 | 03.12.2026 | patch | 1 improved: Smarter settings search | [v1.13.7](../../release-notes/v1.13.7.md) |
 | v1.13.6 | 03.12.2026 | patch | 1 improved: Smooth transitions in settings | [v1.13.6](../../release-notes/v1.13.6.md) |
 | v1.13.5 | 03.12.2026 | patch | 1 improved: Settings split into sections | [v1.13.5](../../release-notes/v1.13.5.md) |
 | v1.13.4 | 03.12.2026 | patch | 1 improved: Format-only changes no longer count as Git changes | [v1.13.4](../../release-notes/v1.13.4.md) |
