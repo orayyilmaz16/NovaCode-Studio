@@ -65,6 +65,17 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(!memo.has('a.ts', 'x', 'k1') && memo.has('c.ts', 'x', 'k1'), 'memo: sınırı aşınca en eski atılır');
     memo.clear(); ok(!memo.has('c.ts', 'x', 'k1'), 'memo: temizle');
 
+    // Yalnız biçim farkı Git değişikliği sayılmaz; içerik eklenir/silinirse sayılır
+    const G = await vite.ssrLoadModule('/src/services/gitFormatOnly.ts');
+    const fo = G.isFormatOnlyChange;
+    ok(await fo("const a = 'x'; if (a) { f(a); g(a); }", 'const a = "x";\nif (a) {\n  f(a);\n  g(a);\n}\n', 'a.ts'), 'format-only: tırnak + satır bölme + boşluk aynı içerik');
+    ok(await fo('{"a":1,"b":[1,2]}', '{\n  "a": 1,\n  "b": [1, 2]\n}\n', 'a.json'), 'format-only: JSON girinti');
+    ok(!(await fo('const a = 1;', 'const a = 1;\nconst b = 2;', 'a.ts')), 'gerçek ekleme biçim farkı sayılmaz');
+    ok(!(await fo('const a = 1;', 'const a = 2;', 'a.ts')), 'değer değişimi biçim farkı sayılmaz');
+    ok(await fo('const a = 1;', 'const a = 1', 'a.ts'), 'noktalı virgül eksikliği yalnız biçimdir');
+    ok(!(await fo('x', 'y', 'a.py')) && !(await fo('const = ;', 'const = ; ', 'a.ts')), 'desteklenmeyen dil ve sözdizimi hatası: değişiklik sayılır');
+    ok(!(await fo('a', 'a', 'a.ts')), 'aynı metin: fark yok (zaten değişiklik değil)');
+
     // Ayarlara yönlendirme: kategori kimliği ya da tek ayar kimliği (kategori + satıra odak) çözülür
     const N = await vite.ssrLoadModule('/src/services/settingsNav.ts');
     const rt = N.resolveSettingsTarget;

@@ -42,6 +42,8 @@ const loaders: Record<PluginKey, () => Promise<Plugin>> = {
 export interface FormatOptions {
   tabSize?: number; insertSpaces?: boolean; cursorOffset?: number; printWidth?: number;
   semi?: boolean; singleQuote?: boolean; trailingComma?: 'all' | 'es5' | 'none';
+  /** 'collapse': nesneler sığıyorsa tek satıra toplanır (karşılaştırma için normalleştirme; Git "yalnız biçim" kararı kullanır). */
+  objectWrap?: 'preserve' | 'collapse';
   /** Proje .prettierrc değerleri: verilen alanlar yukarıdaki ayarların önüne geçer. */
   project?: PrettierConfig | null;
 }
@@ -77,6 +79,7 @@ export async function formatDetailed(text: string, fileName: string, o: FormatOp
       ...(o.semi !== undefined ? { semi: o.semi } : {}),
       ...(o.singleQuote !== undefined ? { singleQuote: o.singleQuote } : {}),
       ...(o.trailingComma ? { trailingComma: o.trailingComma } : {}),
+      ...(o.objectWrap ? { objectWrap: o.objectWrap } : {}),
       ...(o.project ?? {}),
       cursorOffset: Math.max(0, Math.min(o.cursorOffset ?? 0, text.length))
     };

@@ -84,13 +84,13 @@ const mainSrc = mainFiles.map((f) => ({ f, text: read(f) }));
 const handles = new Map(); // kanal -> dosya
 const sends = new Set();
 for (const { f, text } of mainSrc) {
-  for (const m of text.matchAll(/ipcMain\.handle\(\s*'([^']+)'/g)) handles.set(m[1], f);
-  for (const m of text.matchAll(/webContents\.send\(\s*'([^']+)'/g)) sends.add(m[1]);
-  for (const m of text.matchAll(/sendTerm\(\s*'([^']+)'/g)) sends.add(m[1]);
-  for (const m of text.matchAll(/\bsend\(\s*'([^']+)'/g)) sends.add(m[1]);
+  for (const m of text.matchAll(/ipcMain\.handle\(\s*['"]([^'"]+)['"]/g)) handles.set(m[1], f);
+  for (const m of text.matchAll(/webContents\.send\(\s*['"]([^'"]+)['"]/g)) sends.add(m[1]);
+  for (const m of text.matchAll(/sendTerm\(\s*['"]([^'"]+)['"]/g)) sends.add(m[1]);
+  for (const m of text.matchAll(/\bsend\(\s*['"]([^'"]+)['"]/g)) sends.add(m[1]);
 }
 const preload = exists("electron-preload.cjs") ? read("electron-preload.cjs") : "";
-const invokes = new Set([...preload.matchAll(/ipcRenderer\.invoke\(\s*'([^']+)'/g)].map((m) => m[1]));
+const invokes = new Set([...preload.matchAll(/ipcRenderer\.invoke\(\s*['"]([^'"]+)['"]/g)].map((m) => m[1]));
 const listens = new Set([...preload.matchAll(/ipcRenderer\.on\(\s*'([^']+)'/g)].map((m) => m[1]));
 for (const c of invokes) if (!handles.has(c)) errors.push(`IPC: preload '${c}' çağırıyor ama ana süreçte handler yok`);
 for (const c of handles.keys()) if (!invokes.has(c)) warnings.push(`IPC: '${c}' ana süreçte var ama preload'da açılmamış`);
