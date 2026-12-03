@@ -60,3 +60,4 @@ Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp öz
 - Kapsam: yalnız web sürümü ölçülür (`electron` yok). Geçici dosyalar repoya girmez.
 
 - `scripts/tests/settings-search.test.cjs` — ayar araması: aksan/ı-İ katlama, VE mantığı, puan sırası, kaba eşleşme, vurgu aralıkları, hız (200 kayıt × 300 sorgu < 400 ms).
+- `scripts/tests/mcp.test.cjs` (+ `mcp-mock-server.cjs`) — MCP istemcisi: yapılandırma, güven, stdio/HTTP, hata/iptal, yeniden bağlanma, ortam süzme.

@@ -117,3 +117,5 @@ Otonom komut yalnız güvenilen klasörde onaysız çalışır; ilk komutta "gü
 
 ## Commit mesajı üretimi (29.11.2026)
 Git panelindeki ✦ düğmesi sahnelenen değişikliklerden commit mesajı yazar; yerel Ollama; model sohbet ayarından bağımsız, kurulu modellerden otomatik seçilir (en güçlü, ≤ 9B). Ayrıntı, KVKK etkisi ve sınırlar: [[git-github]] (bölüm "Yapay zekâ ile commit mesajı"). Kod: `electron-ai-commit.cjs`, kanallar `ai:commitMessage` / `ai:commitMessageCancel`.
+
+**MCP araçları (04.12.2026):** ajan modunda hazır MCP sunucularının araçları `mcp__<sunucu>__<araç>` adıyla `TOOLS`'a eklenir; salt-okunur olmayanlar onay ister. Ayrıntı: [[mcp]].

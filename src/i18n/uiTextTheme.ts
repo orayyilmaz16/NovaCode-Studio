@@ -73,6 +73,9 @@ export const THEME_TEXT = {
   pvBridgeRejection: {
     tr: "Yakalanmamış söz reddi", en: "Unhandled promise rejection", de: "Nicht behandelte Promise-Ablehnung", ru: "Необработанное отклонение промиса", ar: "رفض وعد غير معالج", es: "Rechazo de promesa no controlado", fr: "Rejet de promesse non géré", az: "İdarə olunmamış vəd rədd edilməsi",
   },
+  setCatMcp: {
+    tr: "MCP", en: "MCP", de: "MCP", ru: "MCP", ar: "MCP", es: "MCP", fr: "MCP", az: "MCP",
+  },
   setCatTrust: {
     tr: "Güven ve rıza", en: "Trust and consent", de: "Vertrauen und Einwilligung", ru: "Доверие и согласие", ar: "الثقة والموافقة", es: "Confianza y consentimiento", fr: "Confiance et consentement", az: "Etibar və razılıq",
   },

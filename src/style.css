@@ -953,6 +953,12 @@ button.status-item:hover {
 .settings-count, .settings-clear, .settings-kbd { animation: settingsFade var(--dur-base) var(--ease-out-soft) both; }
 .settings-mark { background: color-mix(in srgb, var(--color-indigo-400, currentColor) 28%, transparent); color: inherit; border-radius: 2px; padding-inline: 1px; }
 .settings-chip[data-on] { color: var(--color-zinc-50, inherit); border-color: var(--color-indigo-400, currentColor); background: var(--active-overlay); }
+/* MCP sunucu durum noktası: bağlanırken nabız atar, hazırken yeşil, hatada kırmızı */
+.mcp-dot { width: 8px; height: 8px; border-radius: 9999px; flex: none; background: var(--color-zinc-600, #52525b); transition: background-color var(--dur-base) var(--ease-out-soft); }
+.mcp-dot[data-state='ready'] { background: var(--color-emerald-400, #34d399); }
+.mcp-dot[data-state='error'] { background: var(--color-rose-400, #fb7185); }
+.mcp-dot[data-state='starting'] { background: var(--color-amber-400, #fbbf24); animation: mcpPulse var(--dur-loop) var(--ease-inout) infinite; }
+@keyframes mcpPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 /* Çipe basınca ulaşılan bölmenin başlığı kısa süre parlar */
 .settings-group[data-hit] > h3 { animation: settingsHit var(--dur-loop) var(--ease-out-soft); }
 @keyframes settingsHit { 0% { opacity: 0.35; } 30% { opacity: 1; } 100% { opacity: 1; } }

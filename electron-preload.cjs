@@ -11,6 +11,23 @@ contextBridge.exposeInMainWorld('electronAPI', {
     },
     setTheme: (mode) => ipcRenderer.invoke('ui:setTheme', mode)
   },
+  // MCP istemcisi: sunucu yaşam döngüsü, güven, yapılandırma, günlük, rapor (docs/brain/actions/mcp.md)
+  mcp: {
+    list: () => ipcRenderer.invoke('mcp:list'),
+    start: (id) => ipcRenderer.invoke('mcp:start', id),
+    stop: (id) => ipcRenderer.invoke('mcp:stop', id),
+    restart: (id) => ipcRenderer.invoke('mcp:restart', id),
+    trust: (id, allow) => ipcRenderer.invoke('mcp:trust', id, allow),
+    logs: (id) => ipcRenderer.invoke('mcp:logs', id),
+    getConfig: () => ipcRenderer.invoke('mcp:getConfig'),
+    saveConfig: (text) => ipcRenderer.invoke('mcp:saveConfig', text),
+    report: () => ipcRenderer.invoke('mcp:report'),
+    onEvent: (cb) => {
+      const h = (_e, ev) => cb(ev);
+      ipcRenderer.on('mcp:event', h);
+      return () => ipcRenderer.removeListener('mcp:event', h);
+    }
+  },
   // Dil sunucuları (LSP): Python, Rust, Go, C/C++ vb. (yalnız kullanıcının PATH'indeki sunucular)
   lsp: {
     status: (lang) => ipcRenderer.invoke('lsp:status', { lang }),

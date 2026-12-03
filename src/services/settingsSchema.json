@@ -9,6 +9,7 @@
     { "id": "git", "labelKey": "setCatGit", "icon": "GitBranch" },
     { "id": "extensions", "labelKey": "setCatExtensions", "icon": "Puzzle" },
     { "id": "ai", "labelKey": "setCatAI", "icon": "Sparkles" },
+    { "id": "mcp", "labelKey": "setCatMcp", "icon": "Plug" },
     { "id": "collab", "labelKey": "setCatCollab", "icon": "Users" },
     { "id": "trust", "labelKey": "setCatTrust", "icon": "ShieldCheck" },
     { "id": "shortcuts", "labelKey": "setCatShortcuts", "icon": "Keyboard" },

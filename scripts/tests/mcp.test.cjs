@@ -1,0 +1,152 @@
+// MCP istemci testleri: yapılandırma doğrulama, güven modeli, stdio el sıkışma/araç/sayfalama, hata ve iptal, ortam süzme,
+// günlük temizleme, çökme sonrası otomatik yeniden bağlanma, list_changed, Streamable HTTP (JSON + SSE), ajan araç adları.
+// Çalıştırma: node scripts/tests/mcp.test.cjs
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const http = require('http');
+const { McpManager, parseConfig, expand, scrub, fullToolName } = require('../../electron-mcp.cjs');
+
+let fails = 0;
+const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const until = async (fn, ms = 4000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await fn()) return true; await sleep(25); } return false; };
+const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
+
+(async () => {
+  // ---- yapılandırma ----
+  const bad = parseConfig({ servers: { 'a b': { command: 'x' }, ok1: { command: 'node', args: ['x'] }, noCmd: {}, badArgs: { command: 'n', args: [1] }, httpPlain: { url: 'http://example.com/mcp' }, httpOk: { url: 'https://example.com/mcp' }, loop: { url: 'http://localhost:9/mcp' }, badEnv: { command: 'n', env: { 'A-B': 'x' } } } }, 'user');
+  ok(bad.defs.map((d) => d.name).sort().join() === 'httpOk,loop,ok1', 'geçerli tanımlar kabul, geçersizler elenir', bad.defs.map((d) => d.name).join());
+  ok(bad.errors.length === 5, 'beş hata raporlanır (ad, komut, arg, düz http, env)', JSON.stringify(bad.errors));
+  ok(parseConfig({ mcpServers: { x: { command: 'node' } } }, 'user').defs.length === 1, '{mcpServers} biçimi de okunur');
+  ok(parseConfig({ nope: 1 }, 'user').errors.length === 1, 'servers yoksa hata');
+  ok(expand('${env:FOO}/${workspaceFolder}', '/w', { FOO: 'x' }) === 'x//w', 'env ve workspaceFolder açılımı');
+  ok(!scrub('anahtar sk-abcdefghijkl', []).includes('sk-abc') && scrub('token SUPERSECRET1', ['SUPERSECRET1']) === 'token <SECRET>', 'günlükte gizli değerler temizlenir');
+  ok(fullToolName('my srv', 'do.it') === 'mcp__my_srv__do_it' && fullToolName('a'.repeat(80), 'b').length <= 64, 'araç adı güvenli ve ≤ 64');
+
+  // ---- stdio ----
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-mcp-'));
+  const userDir = path.join(dir, 'user');
+  const ws = path.join(dir, 'ws');
+  fs.mkdirSync(path.join(ws, '.vscode'), { recursive: true });
+  const mk = (extra = {}) => new McpManager({ userDir, getRoot: () => ws, env: { PATH: process.env.PATH, PARENT_SECRET: 'gizli-ana-ortam', Path: process.env.Path, SystemRoot: process.env.SystemRoot }, ...extra });
+  const m = mk();
+  const cfg = { servers: { mock: { command: process.execPath, args: [MOCK], env: { OWN_VAR: 'benim', MOCK_STDERR: 'hata: anahtar sk-abcdefghijkl12 sızdı', MOCK_NOISE: '1' } }, dead: { command: process.execPath, args: [MOCK], env: { MOCK_EXIT_ON_START: '1' } }, off: { command: 'x', disabled: true } } };
+  ok(m.saveUserConfig(JSON.stringify(cfg)).ok, 'kullanıcı yapılandırması kaydedilir');
+  ok(!m.saveUserConfig('{bozuk').ok && !m.saveUserConfig(JSON.stringify({ servers: { 'x y': { command: 'n' } } })).ok, 'bozuk/geçersiz yapılandırma reddedilir, dosya bozulmaz');
+  ok(JSON.parse(fs.readFileSync(path.join(userDir, 'mcp.json'), 'utf8')).servers.mock, 'geçersiz kayıt eski dosyayı korur');
+
+  const r1 = await m.start('user:mock');
+  ok(r1.ok, 'sunucu başlar (initialize + tools/list)', JSON.stringify(r1));
+  const s = m.list().find((x) => x.id === 'user:mock');
+  ok(s.state === 'ready' && s.info.name === 'mock' && s.info.version === '9.9.9', 'sunucu bilgisi alınır');
+  ok(s.tools.length === 7, 'sayfalı araç listesi tamamlanır (7)', String(s.tools.length));
+  ok(m.logs('user:mock').some((l) => l.k === 'stdout' && /JSON değil/.test(l.m)), 'JSON olmayan stdout satırı günlüğe düşer, bağlantıyı bozmaz');
+  ok(m.logs('user:mock').some((l) => l.k === 'stderr' && /<(API_KEY|SECRET)>/.test(l.m) && !l.m.includes('sk-abcdefghijkl12')), 'stderr günlüğü gizli anahtardan temizlenir');
+
+  const echo = await m.servers.get('user:mock').callTool('echo', { text: 'merhaba' });
+  ok(echo.text === 'yankı: merhaba' && !echo.isError, 'araç çağrısı sonucu döner');
+  const fail = await m.servers.get('user:mock').callTool('fail', {});
+  ok(fail.isError && fail.text === 'bozuk', 'isError sonucu işaretlenir');
+  const envOut = JSON.parse((await m.servers.get('user:mock').callTool('env', {})).text);
+  ok(envOut.parent === null && envOut.own === 'benim', 'alt süreç ortamı süzülür: ana süreç sırrı geçmez, sunucuya verilen geçer', JSON.stringify(envOut));
+
+  // iptal ve zaman aşımı
+  const ctl = new AbortController();
+  const slow = m.servers.get('user:mock').callTool('slow', {}, { signal: ctl.signal });
+  setTimeout(() => ctl.abort(), 80);
+  ok(await slow.then(() => false, (e) => /iptal/.test(e.message)), 'AbortSignal çağrıyı iptal eder');
+  ok(await m.servers.get('user:mock').callTool('slow', {}, { timeoutMs: 150 }).then(() => false, (e) => /zaman aşımı/.test(e.message)), 'yanıtsız çağrı zaman aşımına düşer');
+  ok(m.servers.get('user:mock').pending.size === 0, 'bekleyen istek kalmaz (sızıntı yok)');
+
+  // ajan araçları
+  const defs = m.toolDefs();
+  ok(defs.some((d) => d.name === 'mcp__mock__echo' && d.input_schema.type === 'object'), 'ajan araç tanımı mcp__sunucu__araç adıyla gelir');
+  ok(await m.callFromAgent('mcp__mock__echo', { text: 'x' }, { approve: async () => { throw new Error('onay istenmemeli'); } }) === 'yankı: x', 'salt-okunur araç onaysız çalışır');
+  let asked = 0;
+  ok(await m.callFromAgent('mcp__mock__write', {}, { approve: async (i) => { asked++; return /write/.test(i.summary); } }) === 'yazıldı' && asked === 1, 'salt-okunur olmayan araç onay ister');
+  ok(await m.callFromAgent('mcp__mock__write', {}, { approve: async () => false }) === 'Kullanıcı reddetti.', 'onay reddedilirse çalışmaz');
+  ok((await m.callFromAgent('mcp__mock__fail', {}, { approve: async () => true })).startsWith('Hata: '), 'araç hatası ajana Hata: olarak döner');
+  ok(await m.callFromAgent('mcp__yok__x', {}, {}).then(() => false, () => true), 'bilinmeyen araç hata verir');
+
+  // list_changed
+  await m.servers.get('user:mock').callTool('grow', {});
+  ok(await until(() => m.servers.get('user:mock').tools.some((t) => t.name === 'yeni')), 'list_changed ile araç listesi kendiliğinden yenilenir');
+
+  // çökme → otomatik yeniden bağlanma
+  const crash = m.servers.get('user:mock').callTool('crash', {}).catch(() => 'x');
+  await crash;
+  ok(await until(() => m.servers.get('user:mock').state === 'error', 2000), 'çökme algılanır (error)');
+  ok(await until(() => m.servers.get('user:mock').state === 'ready', 5000), 'çökmeden sonra geri çekilmeli otomatik yeniden bağlanır');
+  ok(m.servers.get('user:mock').attempt === 1, 'deneme sayacı artar', String(m.servers.get('user:mock').attempt));
+
+  // başlatılamayan sunucu
+  const rd = await m.start('user:dead');
+  ok(!rd.ok && m.list().find((x) => x.id === 'user:dead').state !== 'ready', 'açılışta kapanan sunucu hata durumuna geçer');
+  m.stop('user:dead');
+  ok(m.list().find((x) => x.id === 'user:dead').state === 'stopped', 'durdurma yeniden denemeyi keser');
+  ok((await m.start('user:off')).error === 'disabled', 'devre dışı sunucu başlamaz');
+
+  // rapor
+  const rep = m.report();
+  ok(rep.includes('user:mock') && !rep.includes('sk-abcdefghijkl12') && !rep.includes('gizli-ana-ortam'), 'tanı raporu gizli değer içermez');
+
+  // ---- güven modeli: çalışma klasörü sunucusu ----
+  fs.writeFileSync(path.join(ws, '.vscode', 'mcp.json'), JSON.stringify({ servers: { wsrv: { command: process.execPath, args: [MOCK] } } }));
+  m.reload();
+  ok(m.list().find((x) => x.id === 'workspace:wsrv').trusted === false, 'çalışma klasörü sunucusu varsayılan güvenilmez');
+  ok((await m.start('workspace:wsrv')).error === 'untrusted' && m.servers.get('workspace:wsrv').proc === null, 'güvenilmeyen sunucu ÇALIŞTIRILMAZ (süreç açılmaz)');
+  await m.startAll();
+  ok(m.servers.get('workspace:wsrv').state === 'stopped', 'startAll güvenilmeyeni atlar');
+  ok(m.setTrust('workspace:wsrv', true) && (await m.start('workspace:wsrv')).ok, 'güven verilince başlar');
+  fs.writeFileSync(path.join(ws, '.vscode', 'mcp.json'), JSON.stringify({ servers: { wsrv: { command: process.execPath, args: [MOCK, '--degisti'] } } }));
+  m.reload();
+  ok(m.list().find((x) => x.id === 'workspace:wsrv').trusted === false && m.servers.get('workspace:wsrv').state === 'stopped', 'tanım değişince güven düşer ve sunucu durur');
+  ok(!m.setTrust('user:mock', true), 'kullanıcı sunucusuna güven işlemi uygulanmaz');
+  const m2 = mk();
+  m2.reload();
+  ok(m2.list().find((x) => x.id === 'workspace:wsrv').trusted === false, 'güven kaydı yeniden yüklemede tanım hash\'iyle eşleşmeden geçerli sayılmaz');
+
+  m.stopAll();
+  await sleep(100);
+  ok(m.list().every((x) => x.state === 'stopped'), 'stopAll hepsini durdurur');
+
+  // ---- Streamable HTTP ----
+  const seen = [];
+  const srv = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', (c) => { body += c; });
+    req.on('end', () => {
+      if (req.method === 'DELETE') { seen.push('DELETE'); res.writeHead(200); return res.end(); }
+      const m3 = JSON.parse(body);
+      seen.push({ method: m3.method, auth: req.headers.authorization, sid: req.headers['mcp-session-id'] });
+      if (m3.id === undefined) { res.writeHead(202); return res.end(); }
+      const out = (result) => ({ jsonrpc: '2.0', id: m3.id, result });
+      if (m3.method === 'initialize') { res.writeHead(200, { 'content-type': 'application/json', 'mcp-session-id': 'S1' }); return res.end(JSON.stringify(out({ protocolVersion: '2025-06-18', capabilities: {}, serverInfo: { name: 'http-mock', version: '1' } }))); }
+      if (m3.method === 'tools/list') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify(out({ tools: [{ name: 'ping', description: 'p', inputSchema: { type: 'object' } }] }))); }
+      if (m3.method === 'tools/call') { res.writeHead(200, { 'content-type': 'text/event-stream' }); return res.end(`event: message\ndata: ${JSON.stringify(out({ content: [{ type: 'text', text: 'sse-yanıt' }] }))}\n\n`); }
+      res.writeHead(500); res.end();
+    });
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const port = srv.address().port;
+  const mh = mk();
+  mh.saveUserConfig(JSON.stringify({ servers: { web: { type: 'http', url: `http://127.0.0.1:${port}/mcp`, headers: { Authorization: 'Bearer ${env:MCP_TOK}' } } } }));
+  mh.env.MCP_TOK = 'tok-123456789012';
+  const rh = await mh.start('user:web');
+  ok(rh.ok && mh.list()[0].tools[0].name === 'ping', 'HTTP: başlatma + araç listesi', JSON.stringify(rh));
+  const call = await mh.servers.get('user:web').callTool('ping', {});
+  ok(call.text === 'sse-yanıt', 'HTTP: SSE akışlı yanıt çözülür');
+  ok(seen.some((x) => x.method === 'tools/list' && x.sid === 'S1'), 'HTTP: oturum kimliği sonraki isteklere eklenir');
+  ok(seen.some((x) => x.auth === 'Bearer tok-123456789012'), 'HTTP: ${env:...} başlık açılımı uygulanır');
+  mh.stopAll();
+  ok(await until(() => seen.includes('DELETE'), 1500), 'HTTP: durdurunca oturum DELETE ile kapatılır');
+  await new Promise((r) => srv.close(r));
+  const dead = await mh.start('user:web');
+  ok(!dead.ok, 'HTTP: sunucu kapalıysa hata durumu');
+  mh.stopAll();
+
+  fs.rmSync(dir, { recursive: true, force: true });
+  console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm MCP testleri geçti');
+  m.stopAll(); mh.stopAll();
+})().catch((e) => { console.error(e); process.exit(1); });

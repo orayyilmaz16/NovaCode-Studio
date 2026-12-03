@@ -382,3 +382,6 @@ Karar: düz `includes` araması yerine saf bir arama servisi (`settingsSearch.ts
 
 ## 04.12.2026 — Ayar arama çubuğu küçük hap biçimine alındı
 Karar: arama çubuğu 460 px düz kutu yerine 220 px yuvarlak hap; odakta 340 px'e yumuşakça genişler, kenarlıksız yumuşak zemin. Gerekçe: kurucu daha küçük, kibar ve editöre uygun animasyonlu bir görünüm istedi. Genişleme yalnız bu tek öğede `max-width` kullanır (motion.md kural 2 istisnası).
+
+## 04.12.2026 — MCP istemcisi eklendi
+Karar: IDE'ye VS Code uyumlu MCP **istemcisi** eklendi (stdio + Streamable HTTP), araçlar AI ajanına verilir, Ayarlar → MCP sayfası yönetir. Resmi SDK yerine elle yazılmış küçük JSON-RPC istemcisi (yeni bağımlılık yok, saldırı yüzeyi ve paket boyutu küçük; yalnız `tools/*` gerekli). Gerekçe: kurucu diğer araç ve asistanlarla bağlanabilen güvenilir MCP desteği istedi. Güvenlik kararları: proje sunucusu güvenmeden çalışmaz, ortam süzülür, salt-okunur olmayan araç onay ister, sampling kapalı. Otomatik issue açma bilinçli yapılmadı (dış gönderim/KVKK); bunun yerine gizli değerlerden temizlenmiş tanı raporu ve otomatik yeniden bağlanma var. Açık iş: resources/prompts, OAuth, NovaCode'u MCP sunucusu olarak açma.
