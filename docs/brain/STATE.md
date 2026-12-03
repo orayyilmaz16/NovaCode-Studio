@@ -43,8 +43,8 @@
 | `electron-git-hunks.cjs` | 121 |
 | `electron-git.cjs` | 606 |
 | `electron-github.cjs` | 423 |
-| `electron-gitignore.cjs` | 65 |
-| `electron-history.cjs` | 171 |
+| `electron-gitignore.cjs` | 79 |
+| `electron-history.cjs` | 246 |
 | `electron-lsp.cjs` | 301 |
 | `electron-main.cjs` | 852 |
 | `electron-paths.cjs` | 134 |
@@ -201,7 +201,7 @@
 | `scripts/check-bundle.mjs` | 35 |
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-version.mjs` | 82 |
-| `scripts/dep-changelog.mjs` | 52 |
+| `scripts/dep-changelog.mjs` | 80 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 233 |
 | `scripts/doc-sync.mjs` | 189 |
@@ -286,7 +286,6 @@
 | fs | `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:writeFile` |
 | git | `git:amend`, `git:applyHunks`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
 | github | `github:cancel`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoInfo`, `github:status` |
-| history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
 | preview | `preview:drop`, `preview:put` |
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:start`, `pty:stop`, `pty:write` |
