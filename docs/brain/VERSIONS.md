@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.13.5 | 03.12.2026 | patch | 1 improved: Settings split into sections | [v1.13.5](../../release-notes/v1.13.5.md) |
 | v1.13.4 | 03.12.2026 | patch | 1 improved: Format-only changes no longer count as Git changes | [v1.13.4](../../release-notes/v1.13.4.md) |
 | v1.13.3 | 03.12.2026 | patch | 1 fix: Ctrl+S formats again | [v1.13.3](../../release-notes/v1.13.3.md) |
 | v1.13.2 | 03.12.2026 | patch | 1 fix: Cursor no longer hops line by line on save | [v1.13.2](../../release-notes/v1.13.2.md) |
