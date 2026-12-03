@@ -66,7 +66,12 @@ function parseConfig(raw, source) {
     const headers = v.headers === undefined ? {} : v.headers;
     if (!isObj(headers) || Object.entries(headers).some(([k, x]) => !/^[A-Za-z0-9-]+$/.test(k) || typeof x !== 'string' || /[\r\n]/.test(x))) { bad('headers'); continue; }
     def.headers = headers;
-    def.hash = sha({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd });
+    if (type === 'http' && v.oauth !== false) {
+      const o = isObj(v.oauth) ? v.oauth : {};
+      if ((o.clientId !== undefined && (typeof o.clientId !== 'string' || o.clientId.length > 200)) || (o.scope !== undefined && (typeof o.scope !== 'string' || o.scope.length > 200))) { bad('oauth'); continue; }
+      def.oauth = { clientId: o.clientId || '', scope: o.scope || '' };
+    }
+    def.hash = sha({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd, o: def.oauth });
     defs.push(def);
   }
   return { defs, errors };
@@ -131,6 +136,7 @@ class McpServer extends EventEmitter {
       await this.notify('notifications/initialized');
       await this.refreshTools();
       await this.refreshExtras(); // resources/prompts: yalnız sunucu destekliyorsa; hata bağlantıyı düşürmez
+      if (this.def.oauth && this.mgr.oauth) this.signedIn = await this.mgr.oauth.has(this.oauthKey());
       this.setState('ready');
       this.log('info', `hazır: ${this.info.name} ${this.info.version} (${this.tools.length} araç, ${this.resources.length} kaynak, ${this.prompts.length} istem)`);
       this.armStable();
@@ -145,7 +151,17 @@ class McpServer extends EventEmitter {
     if (this.stable.unref) this.stable.unref();
   }
 
+  oauthKey() { return sha({ i: this.def.id, u: this.def.url }); }
+
   fail(err) {
+    if (err && err.code === 'auth') {
+      this.challenge = err.challenge || '';
+      this.wantRun = false;
+      this.log('info', 'oturum açma gerekli');
+      this.teardown();
+      this.setState('auth', 'giriş gerekli');
+      return;
+    }
     const msg = scrub(err && err.message || err, this.secrets()).slice(0, 300);
     this.log('error', msg);
     this.teardown();
@@ -283,9 +299,21 @@ class McpServer extends EventEmitter {
     const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': PROTOCOL };
     for (const [k, v] of Object.entries(this.def.headers)) headers[k.toLowerCase()] = expand(v, root, this.mgr.env);
     if (this.session) headers['mcp-session-id'] = this.session;
-    const ctl = new AbortController();
-    this.httpCtl = ctl;
-    const res = await this.mgr.fetch(this.def.url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl.signal, redirect: 'error' });
+    const oauth = this.def.oauth && this.mgr.oauth && !Object.keys(this.def.headers).some((k) => k.toLowerCase() === 'authorization') ? this.mgr.oauth : null;
+    const post = async () => {
+      if (oauth) { const tok = await oauth.getAccessToken(this.oauthKey(), this.def.url); if (tok) headers.authorization = 'Bearer ' + tok; else delete headers.authorization; }
+      const ctl = new AbortController();
+      this.httpCtl = ctl;
+      return this.mgr.fetch(this.def.url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl.signal, redirect: 'error' });
+    };
+    let res = await post();
+    if (res.status === 401 && oauth) {
+      const challenge = res.headers.get('www-authenticate') || '';
+      // Süresi dolmuş token: bir kez yenilemeyi dene; olmazsa kullanıcıdan giriş istenir (tarayıcı kendiliğinden açılmaz)
+      if (!(await oauth.has(this.oauthKey())) || !(await oauth.refresh(this.oauthKey(), this.def.url)) || (res = await post()).status === 401) {
+        throw Object.assign(new Error('giriş gerekli'), { code: 'auth', challenge });
+      }
+    }
     const sid = res.headers.get('mcp-session-id');
     if (sid) this.session = sid;
     if (res.status === 202 || res.status === 204) return;
@@ -448,8 +476,9 @@ class McpServer extends EventEmitter {
 }
 
 class McpManager extends EventEmitter {
-  constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env } = {}) {
+  constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null } = {}) {
     super();
+    this.oauth = oauth; // McpOAuth (electron-mcp-oauth.cjs); yoksa 401 düz hata sayılır
     this.userDir = userDir;
     this.getRoot = getRoot;
     this.spawn = spawn;
@@ -556,12 +585,41 @@ class McpManager extends EventEmitter {
       target: s.def.transport === 'stdio' ? [s.def.command, ...s.def.args].join(' ').slice(0, 300) : s.def.url,
       disabled: s.def.disabled, trusted: this.isTrusted(s.def), state: s.state, error: s.error, info: s.info,
       tools: s.tools.map((t) => ({ name: t.name, title: t.title, description: t.description, readOnly: t.readOnly, destructive: t.destructive })),
-      resources: s.resources, templates: s.templates, prompts: s.prompts,
+      resources: s.resources, templates: s.templates, prompts: s.prompts, oauth: !!s.def.oauth, signedIn: !!s.signedIn,
       attempt: s.attempt
     }));
   }
 
   logs(id) { const s = this.servers.get(id); return s ? s.logs.slice() : []; }
+
+  /** Tarayıcıyla OAuth girişi (kullanıcı eylemi); başarılıysa sunucu yeniden başlatılır. */
+  async login(id) {
+    const s = this.servers.get(id);
+    if (!s || !s.def.oauth || !this.oauth) return { ok: false, error: 'unsupported' };
+    if (!this.isTrusted(s.def)) return { ok: false, error: 'untrusted' };
+    try {
+      s.log('info', 'tarayıcıyla giriş başlatıldı');
+      await this.oauth.authorize(s.oauthKey(), s.def.url, { challenge: s.challenge, clientId: s.def.oauth.clientId, scope: s.def.oauth.scope });
+      s.signedIn = true;
+      s.log('info', 'giriş tamam');
+    } catch (e) {
+      s.log('error', 'giriş: ' + scrub(e.message, []));
+      this.changed();
+      return { ok: false, error: String(e.code || 'login') };
+    }
+    s.state = 'stopped';
+    return this.start(id);
+  }
+
+  async logout(id) {
+    const s = this.servers.get(id);
+    if (!s || !this.oauth) return { ok: false };
+    s.stop();
+    await this.oauth.logout(s.oauthKey());
+    s.signedIn = false;
+    this.changed();
+    return { ok: true };
+  }
 
   /** Ajan için araç tanımları (Anthropic biçimi: name/description/input_schema). */
   toolDefs() {
@@ -649,8 +707,8 @@ class McpManager extends EventEmitter {
 }
 
 // ---------- IPC ----------
-function register({ ipcMain, getWindow, getRoot, userDir }) {
-  const mgr = new McpManager({ userDir, getRoot });
+function register({ ipcMain, getWindow, getRoot, userDir, oauth }) {
+  const mgr = new McpManager({ userDir, getRoot, oauth });
   const send = (channel, payload) => { const w = getWindow(); if (w && !w.isDestroyed()) w.webContents.send(channel, payload); };
   mgr.on('changed', (list) => send('mcp:event', { type: 'state', servers: list }));
   mgr.on('give-up', (info) => send('mcp:event', { type: 'give-up', ...info }));
@@ -664,6 +722,8 @@ function register({ ipcMain, getWindow, getRoot, userDir }) {
   ipcMain.handle('mcp:getConfig', () => ({ text: mgr.readUserConfig(), path: mgr.userFile() }));
   ipcMain.handle('mcp:saveConfig', (_e, text) => mgr.saveUserConfig(String(text || '').slice(0, 200000)));
   ipcMain.handle('mcp:report', () => mgr.report());
+  ipcMain.handle('mcp:login', (_e, sid) => mgr.login(id(sid)));
+  ipcMain.handle('mcp:logout', (_e, sid) => mgr.logout(id(sid)));
   ipcMain.handle('mcp:readResource', async (_e, sid, uri) => { try { return { ok: true, text: await mgr.readResource(id(sid), String(uri || '').slice(0, 2000)) }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });
   ipcMain.handle('mcp:getPrompt', async (_e, sid, name, args) => { try { return { ok: true, ...(await mgr.getPrompt(id(sid), String(name || '').slice(0, 128), args)) }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });
   return mgr;

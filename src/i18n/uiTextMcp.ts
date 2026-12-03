@@ -128,6 +128,18 @@ export const MCP_TEXT = {
   mcpTemplates: {
     tr: "Kaynak şablonları", en: "Resource templates", de: "Ressourcenvorlagen", ru: "Шаблоны ресурсов", ar: "قوالب الموارد", es: "Plantillas de recursos", fr: "Modèles de ressources", az: "Resurs şablonları",
   },
+  mcpState_auth: {
+    tr: "Giriş gerekli", en: "Sign-in required", de: "Anmeldung erforderlich", ru: "Требуется вход", ar: "يلزم تسجيل الدخول", es: "Inicio de sesión requerido", fr: "Connexion requise", az: "Giriş tələb olunur",
+  },
+  mcpLogin: {
+    tr: "Giriş yap", en: "Sign in", de: "Anmelden", ru: "Войти", ar: "تسجيل الدخول", es: "Iniciar sesión", fr: "Se connecter", az: "Daxil ol",
+  },
+  mcpLogout: {
+    tr: "Çıkış yap", en: "Sign out", de: "Abmelden", ru: "Выйти", ar: "تسجيل الخروج", es: "Cerrar sesión", fr: "Se déconnecter", az: "Çıxış et",
+  },
+  mcpAuthHint: {
+    tr: "Bu sunucu oturum ister. "Giriş yap" tarayıcını açar; token şifreli saklanır ve arayüze verilmez.", en: "This server needs sign-in. "Sign in" opens your browser; the token is stored encrypted and never shown in the UI.", de: "Dieser Server verlangt eine Anmeldung. „Anmelden“ öffnet deinen Browser; das Token wird verschlüsselt gespeichert und nie in der UI angezeigt.", ru: "Сервер требует вход. «Войти» открывает браузер; токен хранится в зашифрованном виде и не показывается в интерфейсе.", ar: "يتطلب هذا الخادم تسجيل الدخول. يفتح «تسجيل الدخول» المتصفح؛ يُخزَّن الرمز مشفرًا ولا يظهر في الواجهة.", es: "Este servidor pide iniciar sesión. «Iniciar sesión» abre tu navegador; el token se guarda cifrado y no se muestra en la interfaz.", fr: "Ce serveur demande une connexion. « Se connecter » ouvre ton navigateur ; le jeton est stocké chiffré et jamais affiché.", az: "Bu server giriş tələb edir. "Daxil ol" brauzerini açır; token şifrələnmiş saxlanır və interfeysdə göstərilmir.",
+  },
 } satisfies Record<string, Dict>;
 
 export type McpTextKey = keyof typeof MCP_TEXT;

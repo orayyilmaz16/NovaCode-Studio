@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, protocol, net } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, protocol, net, safeStorage } = require('electron');
 
 // Tek örnek kilidi EN BAŞTA: ikinci örnek ağır modülleri yüklemeden hemen çıkar (P-20).
 if (!app.requestSingleInstanceLock()) {
@@ -794,7 +794,9 @@ function registerDeferredModules() {
   debugModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   lspModule = require('./electron-lsp.cjs');
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
-  mcpManager = require('./electron-mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData') });
+  const { McpOAuth } = require('./electron-mcp-oauth.cjs');
+  const oauth = new McpOAuth({ openUrl: async (u) => openExternalSafe(u), store: require('./electron-mcp-store.cjs').createStore({ app, safeStorage }) });
+  mcpManager = require('./electron-mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth });
   mcpManager.reload();
   mcpManager.startAll().catch(() => {}); // kullanıcı + güvenilen çalışma klasörü sunucuları; hata biri diğerini durdurmaz
   aiModule = require('./electron-ai.cjs');

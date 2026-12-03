@@ -957,6 +957,7 @@ button.status-item:hover {
 .mcp-dot { width: 8px; height: 8px; border-radius: 9999px; flex: none; background: var(--color-zinc-600, #52525b); transition: background-color var(--dur-base) var(--ease-out-soft); }
 .mcp-dot[data-state='ready'] { background: var(--color-emerald-400, #34d399); }
 .mcp-dot[data-state='error'] { background: var(--color-rose-400, #fb7185); }
+.mcp-dot[data-state='auth'] { background: var(--color-amber-400, #fbbf24); }
 .mcp-dot[data-state='starting'] { background: var(--color-amber-400, #fbbf24); animation: mcpPulse var(--dur-loop) var(--ease-inout) infinite; }
 @keyframes mcpPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 /* Çipe basınca ulaşılan bölmenin başlığı kısa süre parlar */

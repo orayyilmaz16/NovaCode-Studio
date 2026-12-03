@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronDown, Copy, Play, RotateCw, ShieldCheck, ShieldOff, Square } from 'lucide-react';
+import { ChevronDown, Copy, LogIn, LogOut, Play, RotateCw, ShieldCheck, ShieldOff, Square } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextMcp';
 import type { McpServerInfo } from '../types';
@@ -50,13 +50,16 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
           {s.state === 'error' && <div className="mt-1 text-[11.5px] text-rose-300 break-words">{s.error}{s.attempt > 0 && !gaveUp ? ` · ${tk('mcpRetry')} ${s.attempt}/5` : ''}</div>}
           {gaveUp && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpGaveUp')}</div>}
           {!s.trusted && !s.disabled && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpUntrusted')}</div>}
+          {s.state === 'auth' && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpAuthHint')}</div>}
         </div>
         <span className="text-[11px] text-zinc-400 tabular-nums">{s.disabled ? tk('mcpDisabled') : tk(`mcpState_${s.state}`)}{s.state === 'ready' ? ` · ${s.tools.length} ${tk('mcpTools')}` : ''}</span>
         <div className="flex items-center gap-1.5">
           {!s.trusted && !s.disabled && (
             <button className={btn} disabled={busy} onClick={() => run(async () => { await api?.trust(s.id, true); await api?.start(s.id); })}><ShieldCheck size={13} />{tk('mcpTrust')}</button>
           )}
-          {s.trusted && !s.disabled && !running && <button className={btn} disabled={busy} onClick={() => run(() => api!.start(s.id))}><Play size={13} />{tk('mcpStart')}</button>}
+          {s.state === 'auth' && s.trusted && <button className={btn} disabled={busy} onClick={() => run(() => api!.login(s.id))}><LogIn size={13} />{tk('mcpLogin')}</button>}
+          {s.oauth && s.signedIn && <button className={btn} disabled={busy} onClick={() => run(() => api!.logout(s.id))}><LogOut size={13} />{tk('mcpLogout')}</button>}
+          {s.trusted && !s.disabled && !running && s.state !== 'auth' && <button className={btn} disabled={busy} onClick={() => run(() => api!.start(s.id))}><Play size={13} />{tk('mcpStart')}</button>}
           {running && <button className={btn} disabled={busy} onClick={() => run(() => api!.restart(s.id))}><RotateCw size={13} />{tk('mcpRestart')}</button>}
           {running && <button className={btn} disabled={busy} onClick={() => run(() => api!.stop(s.id))}><Square size={12} />{tk('mcpStop')}</button>}
           {s.source === 'workspace' && s.trusted && <button className={btn} disabled={busy} onClick={() => run(() => api!.trust(s.id, false))} title={tk('mcpRevoke')} aria-label={tk('mcpRevoke')}><ShieldOff size={13} /></button>}

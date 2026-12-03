@@ -22,6 +22,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getConfig: () => ipcRenderer.invoke('mcp:getConfig'),
     saveConfig: (text) => ipcRenderer.invoke('mcp:saveConfig', text),
     report: () => ipcRenderer.invoke('mcp:report'),
+    login: (id) => ipcRenderer.invoke('mcp:login', id),
+    logout: (id) => ipcRenderer.invoke('mcp:logout', id),
     readResource: (id, uri) => ipcRenderer.invoke('mcp:readResource', id, uri),
     getPrompt: (id, name, args) => ipcRenderer.invoke('mcp:getPrompt', id, name, args),
     onEvent: (cb) => {
