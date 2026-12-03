@@ -18,7 +18,11 @@ const NAME_RE = /^[A-Za-z0-9._-]{1,40}$/;
 const BASE_ENV = ['PATH', 'Path', 'PATHEXT', 'HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'SystemRoot', 'SYSTEMROOT', 'ComSpec', 'TEMP', 'TMP', 'TMPDIR', 'LANG', 'LC_ALL', 'USER', 'USERNAME', 'SHELL', 'NODE_PATH', 'HTTP_PROXY', 'HTTPS_PROXY', 'NO_PROXY'];
 const BACKOFF = [1000, 2000, 4000, 8000, 16000];
 
+// Gizli olmayan kimlik özeti (yalnız sunucu kimliği + adres)
 const sha = (o) => crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 16);
+// Tanım parmak izi: env/başlık değerleri gizli olabilir, bu yüzden hızlı özet yerine zahmetli türetme (scrypt) kullanılır; güven dosyasına
+// yalnız bu geri döndürülemez parmak izi yazılır (değerlerin kendisi yazılmaz)
+const fingerprint = (o) => crypto.scryptSync(JSON.stringify(o), 'novacode-mcp-trust-v1', 16, { N: 4096, r: 8, p: 1 }).toString('hex');
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
 /** Gizli görünen değerleri günlükten temizler (verilen env değerleri + yaygın anahtar kalıpları). */
@@ -71,7 +75,7 @@ function parseConfig(raw, source) {
       if ((o.clientId !== undefined && (typeof o.clientId !== 'string' || o.clientId.length > 200)) || (o.scope !== undefined && (typeof o.scope !== 'string' || o.scope.length > 200))) { bad('oauth'); continue; }
       def.oauth = { clientId: o.clientId || '', scope: o.scope || '' };
     }
-    def.hash = sha({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd, o: def.oauth });
+    def.hash = fingerprint({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd, o: def.oauth });
     defs.push(def);
   }
   return { defs, errors };
