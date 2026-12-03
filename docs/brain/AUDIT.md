@@ -39,7 +39,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | PERF-BIGFILE | `src/App.tsx:1` | 2579 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1230 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1239 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-LISTENER-LEAK | `src/components/Preview.tsx:1` | addEventListener (4) > removeEventListener (1): temizlenmeyen dinleyici olabilir |
 | düşük | PERF-DYN-RE | `src/components/Preview.tsx:58` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/testParse.ts:53,62,70` | Döngüde dinamik RegExp üretimi olabilir (3×) |
@@ -88,5 +88,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:294` | Açık TODO/FIXME |
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2579, `src/i18n/uiTextTheme.ts` 1230, `src/components/GitPanel.tsx` 1130, `electron-ai.cjs` 1025, `src/components/FileTree.tsx` 943, `electron-main.cjs` 853
+- En büyük kaynak dosyalar: `src/App.tsx` 2579, `src/i18n/uiTextTheme.ts` 1239, `src/components/GitPanel.tsx` 1130, `electron-ai.cjs` 1025, `src/components/FileTree.tsx` 943, `src/components/SettingsPage.tsx` 921
 - Üretim paketi (dist varsa): toplam JS 5304 KB; en büyük: typescript-h_D_PlOL.js 872 KB, index-BDlW653H.js 492 KB, PtyView-BmUnfkxn.js 327 KB, babel-Bv3JmMBO.js 309 KB
