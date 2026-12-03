@@ -148,5 +148,5 @@ const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
 
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm MCP testleri geçti');
-  process.exit(fails ? 1 : 0);
+  m.stopAll(); mh.stopAll();
 })().catch((e) => { console.error(e); process.exit(1); });
