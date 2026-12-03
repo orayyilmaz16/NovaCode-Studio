@@ -4,15 +4,25 @@
 
 ### tr
 
-- [feat] **MCP: model yanıtı ve dosya yazma onayı:** MCP sunucuları yerel modelinden yanıt isteyebilir (sunucu başına açılır) ve NovaCode'u MCP sunucusu olarak kullanan harici araçlar dosya yazabilir (ayrı anahtar). İkisi de varsayılan kapalıdır ve her istek için sana onay penceresi çıkar.
-- [feat] **MCP ağ koruması:** OAuth ve uzak MCP bağlantıları alan adını çözer, adrese sabitlenir ve özel/yerel ağ adreslerini reddeder. Güvendiğin sunucu için sunucu başına "Yerel ağa izin ver" seçeneği var.
-- [improve] **MCP bağlantı dayanıklılığı:** Kopan HTTP bağlantısı ve süresi dolan oturum otomatik yeniden bağlanır; eski SSE tabanlı sunucular da desteklenir.
-
 ### en
 
-- [feat] **MCP: model replies and file-write approval:** MCP servers can ask your local model for replies (enabled per server) and external tools using NovaCode as an MCP server can write files (separate switch). Both are off by default and every request opens an approval dialog for you.
-- [feat] **MCP network protection:** OAuth and remote MCP connections resolve the hostname, pin to the address and reject private/local network addresses. A per-server "Allow local network" option exists for servers you trust.
-- [improve] **MCP connection resilience:** Dropped HTTP connections and expired sessions reconnect automatically; legacy SSE-based servers are supported too.
+## 1.14.0 - 03.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **MCP: model yanıtı ve dosya yazma onayı:** MCP sunucuları yerel modelinden yanıt isteyebilir (sunucu başına açılır) ve NovaCode'u MCP sunucusu olarak kullanan harici araçlar dosya yazabilir (ayrı anahtar). İkisi de varsayılan kapalıdır ve her istek için sana onay penceresi çıkar.
+- **MCP ağ koruması:** OAuth ve uzak MCP bağlantıları alan adını çözer, adrese sabitlenir ve özel/yerel ağ adreslerini reddeder. Güvendiğin sunucu için sunucu başına "Yerel ağa izin ver" seçeneği var.
+
+#### İyileştirmeler
+- **MCP bağlantı dayanıklılığı:** Kopan HTTP bağlantısı ve süresi dolan oturum otomatik yeniden bağlanır; eski SSE tabanlı sunucular da desteklenir.
+
+### English
+#### New features
+- **MCP: model replies and file-write approval:** MCP servers can ask your local model for replies (enabled per server) and external tools using NovaCode as an MCP server can write files (separate switch). Both are off by default and every request opens an approval dialog for you.
+- **MCP network protection:** OAuth and remote MCP connections resolve the hostname, pin to the address and reject private/local network addresses. A per-server "Allow local network" option exists for servers you trust.
+
+#### Improvements
+- **MCP connection resilience:** Dropped HTTP connections and expired sessions reconnect automatically; legacy SSE-based servers are supported too.
 
 ## 1.13.10 - 03.12.2026
 <!-- level: patch -->

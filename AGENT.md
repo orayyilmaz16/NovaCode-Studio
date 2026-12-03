@@ -4,8 +4,10 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.13.10** (patch, 03.12.2026) · notlar `release-notes/v1.13.10.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: MCP: kaynaklar, istemler, OAuth ve sunucu modu
+**Son sürüm v1.14.0** (minor, 03.12.2026) · notlar `release-notes/v1.14.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: MCP: model yanıtı ve dosya yazma onayı
+- Yeni özellikler: MCP ağ koruması
+- İyileştirmeler: MCP bağlantı dayanıklılığı
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
