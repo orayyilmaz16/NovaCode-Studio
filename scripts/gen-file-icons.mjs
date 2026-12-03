@@ -5,7 +5,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { basename } from "node:path";
 
-const m = JSON.parse(readFileSync("node_modules/material-icon-theme/dist/material-icons.json", "utf8"));
+const m = JSON.parse(
+  readFileSync("node_modules/material-icon-theme/dist/material-icons.json", "utf8"),
+);
 const nameOf = (id) => {
   const p = m.iconDefinitions[id]?.iconPath;
   return p ? basename(p, ".svg") : null;
@@ -21,4 +23,6 @@ const pick = (obj) => {
 mkdirSync("src/data", { recursive: true });
 const data = { d: nameOf(m.file) ?? "file", e: pick(m.fileExtensions), n: pick(m.fileNames) };
 writeFileSync("src/data/fileIcons.json", JSON.stringify(data));
-console.log(`fileIcons.json: ${Object.keys(data.e).length} uzantı, ${Object.keys(data.n).length} dosya adı`);
+console.log(
+  `fileIcons.json: ${Object.keys(data.e).length} uzantı, ${Object.keys(data.n).length} dosya adı`,
+);
