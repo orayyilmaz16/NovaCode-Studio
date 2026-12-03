@@ -403,6 +403,11 @@ export interface ElectronBridge {
     commitMessageCancel: () => Promise<{ success: boolean }>;
     onEvent: (callback: (ev: AiEvent) => void) => () => void;
   };
+  mcpHost?: {
+    status: () => Promise<McpHostStatus>;
+    enable: (on: boolean) => Promise<McpHostStatus>;
+    rotate: () => Promise<McpHostStatus>;
+  };
   mcp?: {
     list: () => Promise<{ servers: McpServerInfo[]; errors: { source: string; name: string; error: string; file?: string }[] }>;
     start: (id: string) => Promise<{ ok: boolean; error?: string }>;
@@ -612,4 +617,13 @@ export interface McpServerInfo {
   oauth: boolean;
   signedIn: boolean;
   attempt: number;
+}
+
+export interface McpHostStatus {
+  enabled: boolean;
+  running: boolean;
+  port: number;
+  url: string;
+  token: string;
+  activity: { t: number; k: string; m: string }[];
 }

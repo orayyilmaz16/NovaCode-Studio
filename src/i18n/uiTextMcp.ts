@@ -140,6 +140,39 @@ export const MCP_TEXT = {
   mcpAuthHint: {
     tr: "Bu sunucu oturum ister. «Giriş yap» tarayıcını açar; token şifreli saklanır ve arayüze verilmez.", en: "This server needs sign-in. “Sign in” opens your browser; the token is stored encrypted and never shown in the UI.", de: "Dieser Server verlangt eine Anmeldung. „Anmelden“ öffnet deinen Browser; das Token wird verschlüsselt gespeichert und nie in der UI angezeigt.", ru: "Сервер требует вход. «Войти» открывает браузер; токен хранится в зашифрованном виде и не показывается в интерфейсе.", ar: "يتطلب هذا الخادم تسجيل الدخول. يفتح «تسجيل الدخول» المتصفح؛ يُخزَّن الرمز مشفرًا ولا يظهر في الواجهة.", es: "Este servidor pide iniciar sesión. «Iniciar sesión» abre tu navegador; el token se guarda cifrado y no se muestra en la interfaz.", fr: "Ce serveur demande une connexion. « Se connecter » ouvre ton navigateur ; le jeton est stocké chiffré et jamais affiché.", az: "Bu server giriş tələb edir. “Daxil ol” brauzerini açır; token şifrələnmiş saxlanır və interfeysdə göstərilmir.",
   },
+  mcpHostTitle: {
+    tr: "NovaCode'u MCP sunucusu olarak aç", en: "Expose NovaCode as an MCP server", de: "NovaCode als MCP-Server freigeben", ru: "Открыть NovaCode как MCP-сервер", ar: "إتاحة NovaCode كخادم MCP", es: "Exponer NovaCode como servidor MCP", fr: "Exposer NovaCode comme serveur MCP", az: "NovaCode-u MCP serveri kimi aç",
+  },
+  mcpHostDesc: {
+    tr: "Diğer araçlar ve asistanlar (VS Code, Claude Desktop vb.) açık çalışma klasörünü salt okunur araçlarla kullanabilir. Yalnız bu bilgisayardan (127.0.0.1) ve token ile erişilir; yazma ve komut aracı yoktur.", en: "Other tools and assistants (VS Code, Claude Desktop, etc.) can use the open workspace through read-only tools. Reachable only from this computer (127.0.0.1) with a token; there are no write or command tools.", de: "Andere Tools und Assistenten (VS Code, Claude Desktop usw.) können den geöffneten Arbeitsbereich über schreibgeschützte Werkzeuge nutzen. Nur von diesem Computer (127.0.0.1) mit Token erreichbar; es gibt keine Schreib- oder Befehlswerkzeuge.", ru: "Другие инструменты и ассистенты (VS Code, Claude Desktop и др.) смогут использовать открытую папку через инструменты только для чтения. Доступ только с этого компьютера (127.0.0.1) по токену; инструментов записи и команд нет.", ar: "يمكن للأدوات والمساعدين الآخرين (VS Code وClaude Desktop وغيرها) استخدام مجلد العمل المفتوح عبر أدوات للقراءة فقط. الوصول من هذا الحاسوب فقط (127.0.0.1) وبرمز؛ لا توجد أدوات كتابة أو أوامر.", es: "Otras herramientas y asistentes (VS Code, Claude Desktop, etc.) pueden usar el espacio de trabajo abierto con herramientas de solo lectura. Solo accesible desde este equipo (127.0.0.1) con token; no hay herramientas de escritura ni comandos.", fr: "D'autres outils et assistants (VS Code, Claude Desktop, etc.) peuvent utiliser l'espace de travail ouvert via des outils en lecture seule. Accessible uniquement depuis cet ordinateur (127.0.0.1) avec un jeton ; aucun outil d'écriture ni de commande.", az: "Digər alətlər və köməkçilər (VS Code, Claude Desktop və s.) açıq iş qovluğunu yalnız oxu alətləri ilə istifadə edə bilər. Yalnız bu kompüterdən (127.0.0.1) və token ilə əlçatandır; yazma və əmr aləti yoxdur.",
+  },
+  mcpHostOn: {
+    tr: "Sunucu açık", en: "Server on", de: "Server an", ru: "Сервер включён", ar: "الخادم قيد التشغيل", es: "Servidor activo", fr: "Serveur actif", az: "Server aktivdir",
+  },
+  mcpHostUrl: {
+    tr: "Adres", en: "URL", de: "Adresse", ru: "Адрес", ar: "العنوان", es: "Dirección", fr: "Adresse", az: "Ünvan",
+  },
+  mcpHostToken: {
+    tr: "Token (gizli tut)", en: "Token (keep secret)", de: "Token (geheim halten)", ru: "Токен (держи в секрете)", ar: "الرمز (أبقِه سريًا)", es: "Token (mantenlo secreto)", fr: "Jeton (garde-le secret)", az: "Token (gizli saxla)",
+  },
+  mcpHostShow: {
+    tr: "Göster", en: "Show", de: "Anzeigen", ru: "Показать", ar: "إظهار", es: "Mostrar", fr: "Afficher", az: "Göstər",
+  },
+  mcpHostHide: {
+    tr: "Gizle", en: "Hide", de: "Verbergen", ru: "Скрыть", ar: "إخفاء", es: "Ocultar", fr: "Masquer", az: "Gizlət",
+  },
+  mcpHostCopySnippet: {
+    tr: "İstemci yapılandırmasını kopyala", en: "Copy client configuration", de: "Client-Konfiguration kopieren", ru: "Скопировать конфигурацию клиента", ar: "نسخ إعداد العميل", es: "Copiar configuración del cliente", fr: "Copier la configuration du client", az: "Müştəri konfiqurasiyasını kopyala",
+  },
+  mcpHostRotate: {
+    tr: "Token'ı yenile", en: "Rotate token", de: "Token erneuern", ru: "Обновить токен", ar: "تجديد الرمز", es: "Renovar token", fr: "Renouveler le jeton", az: "Tokeni yenilə",
+  },
+  mcpHostActivity: {
+    tr: "Son etkinlik", en: "Recent activity", de: "Letzte Aktivität", ru: "Недавняя активность", ar: "النشاط الأخير", es: "Actividad reciente", fr: "Activité récente", az: "Son fəaliyyət",
+  },
+  mcpHostNone: {
+    tr: "Henüz istek yok.", en: "No requests yet.", de: "Noch keine Anfragen.", ru: "Запросов пока нет.", ar: "لا توجد طلبات بعد.", es: "Aún no hay solicitudes.", fr: "Aucune requête pour l'instant.", az: "Hələ sorğu yoxdur.",
+  },
 } satisfies Record<string, Dict>;
 
 export type McpTextKey = keyof typeof MCP_TEXT;

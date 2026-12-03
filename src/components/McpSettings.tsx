@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, Copy, LogIn, LogOut, Play, RotateCw, ShieldCheck, ShieldOff, Square } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextMcp';
-import type { McpServerInfo } from '../types';
+import type { McpHostStatus, McpServerInfo } from '../types';
 
 const tk = (key: string) => t(key as TextKey);
 const SAMPLE = {
@@ -124,6 +124,61 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
   );
 };
 
+const HostPanel: React.FC = () => {
+  const api = window.electronAPI?.mcpHost;
+  const [st, setSt] = useState<McpHostStatus | null>(null);
+  const [show, setShow] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => { void api?.status().then(setSt); }, [api]);
+  // Açıkken etkinlik listesi yavaşça yenilenir
+  useEffect(() => {
+    if (!api || !st?.running) return;
+    const id = setInterval(() => void api.status().then(setSt), 4000);
+    return () => clearInterval(id);
+  }, [api, st?.running]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  if (!api || !st) return null;
+  const snippet = JSON.stringify({ servers: { novacode: { type: 'http', url: st.url || 'http://127.0.0.1:39517/mcp', headers: { Authorization: `Bearer ${st.token}` } } } }, null, 2);
+  const btn = 'motion-press settings-chip h-7 px-3 rounded-md border border-nv-border text-[12px] text-zinc-300 inline-flex items-center gap-1.5';
+  return (
+    <section>
+      <h3 className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">{tk('mcpHostTitle')}</h3>
+      <p className="mb-2 text-[11.5px] text-zinc-500 leading-relaxed max-w-[620px]">{tk('mcpHostDesc')}</p>
+      <div className="rounded-lg border border-nv-border bg-nv-side/40 px-4 py-3">
+        <label className="flex items-center gap-2 text-[13px] text-zinc-100 cursor-pointer">
+          <button
+            role="switch"
+            aria-checked={st.enabled}
+            aria-label={tk('mcpHostOn')}
+            onClick={async () => setSt(await api.enable(!st.enabled))}
+            className={`flex items-center box-border w-9 h-5 p-0.5 rounded-full shrink-0 transition-colors ${st.enabled ? 'justify-end bg-indigo-500' : 'justify-start bg-zinc-600'}`}
+          >
+            <span className="block size-4 rounded-full bg-white shadow shrink-0" />
+          </button>
+          {tk('mcpHostOn')}
+          <span className="mcp-dot" data-state={st.running ? 'ready' : 'stopped'} aria-hidden />
+        </label>
+        {st.enabled && st.running && (
+          <div className="settings-pane mt-3 space-y-2">
+            <div className="text-[11.5px] text-zinc-400">{tk('mcpHostUrl')}: <code className="select-text text-zinc-300">{st.url}</code></div>
+            <div className="text-[11.5px] text-zinc-400">{tk('mcpHostToken')}: <code className="select-text text-zinc-300">{show ? st.token : '•'.repeat(24)}</code></div>
+            <div className="flex flex-wrap gap-2">
+              <button className={btn} onClick={() => setShow((v) => !v)}>{show ? tk('mcpHostHide') : tk('mcpHostShow')}</button>
+              <button className={btn} onClick={async () => { await navigator.clipboard.writeText(snippet); setCopied(true); clearTimeout(timer.current); timer.current = setTimeout(() => setCopied(false), 2000); }}><Copy size={12} />{copied ? tk('mcpCopied') : tk('mcpHostCopySnippet')}</button>
+              <button className={btn} onClick={async () => setSt(await api.rotate())}><RotateCw size={12} />{tk('mcpHostRotate')}</button>
+            </div>
+            <div className="text-[11px] uppercase tracking-wider text-zinc-500 pt-1">{tk('mcpHostActivity')}</div>
+            <pre className="max-h-32 overflow-auto rounded-md bg-nv-editor/70 p-2 text-[11px] leading-relaxed text-zinc-400 select-text whitespace-pre-wrap break-words">
+              {st.activity.length ? st.activity.map((l) => `${new Date(l.t).toLocaleTimeString()} ${l.k}: ${l.m}`).join('\n') : tk('mcpHostNone')}
+            </pre>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
 export const McpSettings: React.FC = () => {
   const api = window.electronAPI?.mcp;
   const [servers, setServers] = useState<McpServerInfo[]>([]);
@@ -175,6 +230,8 @@ export const McpSettings: React.FC = () => {
           <p className="mt-2 text-[11.5px] text-rose-300">{tk('mcpInvalid')}: {cfgErrors.map((e) => `${e.name || e.source} (${e.error})`).join(', ')}</p>
         )}
       </section>
+
+      <HostPanel />
 
       <section>
         <h3 className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">{tk('mcpConfig')}</h3>

@@ -32,6 +32,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
       return () => ipcRenderer.removeListener('mcp:event', h);
     }
   },
+  // NovaCode'u MCP sunucusu olarak dışa açma (kapalı varsayılan, yalnız 127.0.0.1 + token)
+  mcpHost: {
+    status: () => ipcRenderer.invoke('mcphost:status'),
+    enable: (on) => ipcRenderer.invoke('mcphost:enable', on),
+    rotate: () => ipcRenderer.invoke('mcphost:rotate')
+  },
   // Dil sunucuları (LSP): Python, Rust, Go, C/C++ vb. (yalnız kullanıcının PATH'indeki sunucular)
   lsp: {
     status: (lang) => ipcRenderer.invoke('lsp:status', { lang }),
