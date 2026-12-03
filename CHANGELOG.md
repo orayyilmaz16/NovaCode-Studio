@@ -4,12 +4,21 @@
 
 ### tr
 
-- [improve] **Ayarlar bölmelere ayrıldı:** Her kategori içinde ilgili ayarlar kendi başlığı ve kutusuyla toplandı (ör. Dosyalar → Kaydetme, Kod biçimlendirme, Dosya ağacı; Editör → Yazı tipi, İmleç, Yazma yardımı). Üstteki çiplerle bölmeye atlanır.
 - [improve] **Ayarlarda yumuşak geçişler:** Kategori değişince içerik solarak gelir, bölmeler sırayla yükselir, etkin kategoride vurgu çizgisi çıkar; hızlı ayar çipleri bölmeye yumuşakça kaydırır ve başlığı kısa süre parlatır.
 ### en
 
-- [improve] **Settings split into sections:** Inside each category, related settings are now grouped under their own heading and box (e.g. Files → Saving, Code formatting, File tree; Editor → Font, Cursor, Writing assistance). Chips at the top jump to a section.
 - [improve] **Smooth transitions in settings:** Switching categories fades the content in, sections rise in sequence and the active category shows an accent bar; quick-setting chips scroll smoothly to a section and briefly highlight its heading.
+
+## 1.13.5 - 03.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Ayarlar bölmelere ayrıldı:** Her kategori içinde ilgili ayarlar kendi başlığı ve kutusuyla toplandı (ör. Dosyalar → Kaydetme, Kod biçimlendirme, Dosya ağacı; Editör → Yazı tipi, İmleç, Yazma yardımı). Üstteki çiplerle bölmeye atlanır.
+
+### English
+#### Improvements
+- **Settings split into sections:** Inside each category, related settings are now grouped under their own heading and box (e.g. Files → Saving, Code formatting, File tree; Editor → Font, Cursor, Writing assistance). Chips at the top jump to a section.
+
 ## 1.13.4 - 03.12.2026
 <!-- level: patch -->
 ### Türkçe
