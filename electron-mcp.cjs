@@ -52,6 +52,7 @@ function parseConfig(raw, source) {
     if (!isObj(v)) { bad('shape'); continue; }
     const type = v.type === 'http' || v.type === 'sse' || (typeof v.url === 'string' && !v.command) ? 'http' : 'stdio';
     const def = { id: `${source}:${name}`, name, source, transport: type, disabled: v.disabled === true };
+    if (type === 'http' && v.type === 'sse') def.sse = true; // eski SSE aktarımı açıkça istendi
     if (type === 'stdio') {
       if (typeof v.command !== 'string' || !v.command.trim() || v.command.length > 500 || /[\r\n\0]/.test(v.command)) { bad('command'); continue; }
       const args = v.args === undefined ? [] : v.args;
@@ -79,7 +80,7 @@ function parseConfig(raw, source) {
       if ((o.clientId !== undefined && (typeof o.clientId !== 'string' || o.clientId.length > 200)) || (o.scope !== undefined && (typeof o.scope !== 'string' || o.scope.length > 200))) { bad('oauth'); continue; }
       def.oauth = { clientId: o.clientId || '', scope: o.scope || '' };
     }
-    def.hash = fingerprint({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd, o: def.oauth, p: def.allowPrivate });
+    def.hash = fingerprint({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd, o: def.oauth, p: def.allowPrivate, s: def.sse });
     defs.push(def);
   }
   return { defs, errors };
@@ -137,8 +138,20 @@ class McpServer extends EventEmitter {
     this.setState('starting');
     this.startedAt = Date.now();
     try {
-      if (this.def.transport === 'stdio') this.spawnProc(); else this.session = '';
-      const res = await this.request('initialize', { protocolVersion: PROTOCOL, capabilities: { roots: { listChanged: false } }, clientInfo: CLIENT_INFO }, { timeoutMs: LIMITS.initMs });
+      this.legacy = this.def.sse === true;
+      this.endpoint = '';
+      if (this.def.transport === 'stdio') this.spawnProc(); else { this.session = ''; if (this.legacy) await this.openSse(); }
+      const initParams = { protocolVersion: PROTOCOL, capabilities: { roots: { listChanged: false }, ...(this.def.sampling ? { sampling: {} } : {}) }, clientInfo: CLIENT_INFO };
+      let res;
+      try {
+        res = await this.request('initialize', initParams, { timeoutMs: LIMITS.initMs });
+      } catch (e) {
+        // Streamable HTTP'ye 400/404/405 yanıtı: eski SSE sunucusu olabilir (belirtimin önerdiği geri dönüş)
+        if (this.def.transport !== 'http' || this.legacy || ![400, 404, 405].includes(e.status)) throw e;
+        this.log('info', 'Streamable HTTP yanıt vermedi, eski SSE aktarımı deneniyor');
+        await this.openSse();
+        res = await this.request('initialize', initParams, { timeoutMs: LIMITS.initMs });
+      }
       this.info = { name: String(res?.serverInfo?.name || this.def.name).slice(0, 80), version: String(res?.serverInfo?.version || '').slice(0, 40), protocol: String(res?.protocolVersion || ''), instructions: String(res?.instructions || '').slice(0, 2000) };
       this.caps = isObj(res?.capabilities) ? res.capabilities : {};
       await this.notify('notifications/initialized');
@@ -294,7 +307,11 @@ class McpServer extends EventEmitter {
       if (this.def.transport === 'stdio') {
         try { this.write(body); } catch (e) { this.pending.delete(id); clearTimeout(timer); reject(e); }
       } else {
-        this.httpSend(body, id).catch((e) => { if (this.pending.delete(id)) { clearTimeout(timer); reject(e); } });
+        this.httpSend(body, id).catch((e) => {
+          if (this.pending.delete(id)) { clearTimeout(timer); reject(e); }
+          // Sunucuya ulaşılamıyor / oturum düştü: bağlantı geri çekilmeyle yeniden kurulur (kullanıcı elle başlatmak zorunda kalmaz)
+          if (e && e.transport && this.state === 'ready') setImmediate(() => { if (this.state === 'ready') this.fail(e); });
+        });
       }
     });
   }
@@ -304,55 +321,117 @@ class McpServer extends EventEmitter {
     this.pending.clear();
   }
 
-  // ---- Streamable HTTP: POST; yanıt JSON ya da SSE olabilir ----
-  async httpSend(body, id) {
+  // ---- HTTP aktarımları: Streamable HTTP (POST; yanıt JSON ya da SSE) ve eski SSE (GET akış + endpoint'e POST) ----
+  oauthFor() {
+    return this.def.oauth && this.mgr.oauth && !Object.keys(this.def.headers).some((k) => k.toLowerCase() === 'authorization') ? this.mgr.oauth : null;
+  }
+
+  /** İstek başlıkları: yapılandırma başlıkları (${env:…} açılır), oturum kimliği, OAuth token'ı. */
+  async headersFor(extra) {
     const root = this.mgr.root();
-    const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': PROTOCOL };
+    const headers = { ...extra };
     for (const [k, v] of Object.entries(this.def.headers)) headers[k.toLowerCase()] = expand(v, root, this.mgr.env);
     if (this.session) headers['mcp-session-id'] = this.session;
-    const oauth = this.def.oauth && this.mgr.oauth && !Object.keys(this.def.headers).some((k) => k.toLowerCase() === 'authorization') ? this.mgr.oauth : null;
-    const post = async () => {
-      if (oauth) { oauth.allowPrivateFor(this.def.url, this.def.allowPrivate === true); const tok = await oauth.getAccessToken(this.oauthKey(), this.def.url); if (tok) headers.authorization = 'Bearer ' + tok; else delete headers.authorization; }
+    const oauth = this.oauthFor();
+    if (oauth) {
+      oauth.allowPrivateFor(this.def.url, this.def.allowPrivate === true);
+      const tok = await oauth.getAccessToken(this.oauthKey(), this.def.url);
+      if (tok) headers.authorization = 'Bearer ' + tok;
+    }
+    return headers;
+  }
+
+  /** İstek gönderir; 401'de (OAuth varsa) bir kez yenileyip yeniden dener, olmazsa 'auth' hatası. Ağ hataları `transport` işaretlenir. */
+  async httpCall(url, init, build) {
+    const oauth = this.oauthFor();
+    const go = async () => {
       const ctl = new AbortController();
-      this.httpCtl = ctl;
-      return this.mgr.fetch(this.def.url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl.signal, redirect: 'error' }, { allowPrivate: this.allowPrivate() });
+      if (init.method === 'GET') this.sseCtl = ctl; else this.httpCtl = ctl; // akış (GET) ve istek (POST) denetleyicileri ayrı
+      try {
+        return await this.mgr.fetch(url, { ...init, headers: await build(), signal: ctl.signal, redirect: 'error' }, { allowPrivate: this.allowPrivate() });
+      } catch (e) {
+        if (!e.code && e.name !== 'AbortError' || /^(ECONN|ENOTFOUND|EAI_|ETIMEDOUT|EPIPE|UND_ERR)/.test(String(e.code))) e.transport = true; // sunucuya ulaşılamıyor
+        throw e;
+      }
     };
-    let res = await post();
+    let res = await go();
     if (res.status === 401 && oauth) {
       const challenge = res.headers.get('www-authenticate') || '';
       // Süresi dolmuş token: bir kez yenilemeyi dene; olmazsa kullanıcıdan giriş istenir (tarayıcı kendiliğinden açılmaz)
-      if (!(await oauth.has(this.oauthKey())) || !(await oauth.refresh(this.oauthKey(), this.def.url)) || (res = await post()).status === 401) {
+      if (!(await oauth.has(this.oauthKey())) || !(await oauth.refresh(this.oauthKey(), this.def.url)) || (res = await go()).status === 401) {
         throw Object.assign(new Error('giriş gerekli'), { code: 'auth', challenge });
       }
     }
+    return res;
+  }
+
+  /** SSE gövdesini olay olay okur: onEvent({ event, data }). Boyut sınırı aşılırsa 'oversize'. */
+  async pumpSse(body, onEvent) {
+    let data = '';
+    let event = '';
+    let size = 0;
+    const dec = new TextDecoder();
+    let carry = '';
+    const flush = () => { if (data) { onEvent({ event: event || 'message', data }); } data = ''; event = ''; };
+    for await (const chunk of body) {
+      size += chunk.length;
+      if (size > LIMITS.line * 8) throw new Error('oversize');
+      carry += dec.decode(chunk, { stream: true });
+      let i;
+      while ((i = carry.indexOf('\n')) !== -1) {
+        const line = carry.slice(0, i).replace(/\r$/, '');
+        carry = carry.slice(i + 1);
+        if (line.startsWith('data:')) data += (data ? '\n' : '') + line.slice(5).replace(/^ /, '');
+        else if (line.startsWith('event:')) event = line.slice(6).trim();
+        else if (line === '') flush();
+      }
+    }
+    flush();
+  }
+
+  async httpSend(body, id) {
+    const target = this.legacy ? this.endpoint : this.def.url;
+    if (!target) throw new Error('bağlantı yok');
+    const res = await this.httpCall(target, { method: 'POST', body: JSON.stringify(body) }, () => this.headersFor({ 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': PROTOCOL }));
     const sid = res.headers.get('mcp-session-id');
     if (sid) this.session = sid;
     if (res.status === 202 || res.status === 204) return;
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (res.status === 404 && this.session && !this.legacy) { this.session = ''; throw Object.assign(new Error('oturum süresi doldu'), { transport: true, status: 404 }); }
+    if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+    if (this.legacy) { try { await res.text(); } catch { /* yanıt SSE akışından gelir */ } return; }
     const ct = String(res.headers.get('content-type') || '');
     if (ct.includes('text/event-stream')) {
-      let data = '';
-      let size = 0;
-      const dec = new TextDecoder();
-      let carry = '';
-      for await (const chunk of res.body) {
-        size += chunk.length;
-        if (size > LIMITS.line) throw new Error('oversize');
-        carry += dec.decode(chunk, { stream: true });
-        let i;
-        while ((i = carry.indexOf('\n')) !== -1) {
-          const line = carry.slice(0, i).replace(/\r$/, '');
-          carry = carry.slice(i + 1);
-          if (line.startsWith('data:')) data += line.slice(5).trimStart();
-          else if (line === '' && data) { try { this.onMessage(JSON.parse(data)); } catch { /* bozuk olay */ } data = ''; }
-        }
-      }
-      if (data) { try { this.onMessage(JSON.parse(data)); } catch { /* bozuk olay */ } }
+      await this.pumpSse(res.body, ({ data }) => { try { this.onMessage(JSON.parse(data)); } catch { /* bozuk olay */ } });
     } else {
       const text = await res.text();
       if (text.length > LIMITS.line) throw new Error('oversize');
       if (text.trim()) { const j = JSON.parse(text); for (const m of Array.isArray(j) ? j : [j]) this.onMessage(m); }
     }
+  }
+
+  /** Eski SSE aktarımı: GET akışı açar, `endpoint` olayını bekler (yalnız aynı kaynak), yanıtlar akıştan gelir. */
+  async openSse() {
+    this.legacy = true;
+    this.endpoint = '';
+    const res = await this.httpCall(this.def.url, { method: 'GET' }, () => this.headersFor({ accept: 'text/event-stream' }));
+    if (!res.ok || !res.body) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+    this.sseRes = res;
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('SSE endpoint olayı gelmedi')), 10000);
+      if (timer.unref) timer.unref();
+      this.pumpSse(res.body, ({ event, data }) => {
+        if (event === 'endpoint') {
+          let u;
+          try { u = new URL(data.trim(), this.def.url); } catch { return reject(new Error('geçersiz endpoint')); }
+          // Sunucunun yönlendirdiği POST adresi aynı kaynakta olmalı (SSRF/veri sızdırma koruması)
+          if (u.origin !== new URL(this.def.url).origin) return reject(new Error('endpoint farklı kaynakta reddedildi'));
+          this.endpoint = u.toString();
+          clearTimeout(timer);
+          resolve();
+        } else { try { this.onMessage(JSON.parse(data)); } catch { /* bozuk olay */ } }
+      }).then(() => { if (this.state === 'ready') this.fail(Object.assign(new Error('SSE akışı kapandı'), { transport: true })); else reject(new Error('SSE akışı kapandı')); })
+        .catch((e) => { clearTimeout(timer); if (this.state === 'ready') this.fail(Object.assign(e, { transport: true })); else reject(e); });
+    });
   }
 
   async refreshTools() {
@@ -457,6 +536,10 @@ class McpServer extends EventEmitter {
   teardown() {
     clearTimeout(this.stable);
     if (this.httpCtl) { try { this.httpCtl.abort(); } catch { /* yok */ } this.httpCtl = null; }
+    if (this.sseCtl) { try { this.sseCtl.abort(); } catch { /* yok */ } this.sseCtl = null; }
+    this.sseRes = null;
+    this.legacy = this.def.sse === true;
+    this.endpoint = '';
     this.rejectAll(new Error('bağlantı kapandı'));
     const p = this.proc;
     this.proc = null;
