@@ -41,7 +41,7 @@ const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
   ok(r1.ok, 'sunucu başlar (initialize + tools/list)', JSON.stringify(r1));
   const s = m.list().find((x) => x.id === 'user:mock');
   ok(s.state === 'ready' && s.info.name === 'mock' && s.info.version === '9.9.9', 'sunucu bilgisi alınır');
-  ok(s.tools.length === 9, 'sayfalı araç listesi tamamlanır (9)', String(s.tools.length));
+  ok(s.tools.length === 11, 'sayfalı araç listesi tamamlanır (11)', String(s.tools.length));
   ok(m.logs('user:mock').some((l) => l.k === 'stdout' && /JSON değil/.test(l.m)), 'JSON olmayan stdout satırı günlüğe düşer, bağlantıyı bozmaz');
   ok(m.logs('user:mock').some((l) => l.k === 'stderr' && /<(API_KEY|SECRET)>/.test(l.m) && !l.m.includes('sk-abcdefghijkl12')), 'stderr günlüğü gizli anahtardan temizlenir');
 
@@ -132,6 +132,7 @@ const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
     req.on('data', (c) => { body += c; });
     req.on('end', () => {
       if (req.method === 'DELETE') { seen.push('DELETE'); res.writeHead(200); return res.end(); }
+      if (req.method === 'GET') { res.writeHead(405); return res.end(); } // dinleme akışı yok
       const m3 = JSON.parse(body);
       seen.push({ method: m3.method, auth: req.headers.authorization, sid: req.headers['mcp-session-id'] });
       if (m3.id === undefined) { res.writeHead(202); return res.end(); }
@@ -204,6 +205,87 @@ const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
   ok(!ms.setUserOption('nosamp', 'allowPrivateNetwork', true).ok, 'allowPrivateNetwork yalnız uzak sunucuda ayarlanır');
   ok(ms.setUserOption('nosamp', 'disabled', true).ok && ms.list().find((x) => x.id === 'user:nosamp').disabled === true, 'disabled seçeneği sunucuyu devre dışı bırakır');
   ms.stopAll();
+
+  // ---- elicitation, ${input:…}, resources/subscribe ----
+  const prompts = [];
+  let promptAnswer = { action: 'accept', values: { ad: 'Ada' } };
+  const me = new McpManager({
+    userDir: path.join(dir, 'ue'), getRoot: () => null, env: { PATH: process.env.PATH, Path: process.env.Path, SystemRoot: process.env.SystemRoot },
+    prompt: async (i) => { prompts.push(i); return typeof promptAnswer === 'function' ? promptAnswer(i) : promptAnswer; }
+  });
+  me.saveUserConfig(JSON.stringify({
+    inputs: [{ id: 'tok', type: 'promptString', description: 'Anahtar', password: true }, { id: 'ortam', type: 'pickString', options: ['dev', 'prod'] }],
+    servers: {
+      noel: { command: process.execPath, args: [MOCK] },
+      el: { command: process.execPath, args: [MOCK], elicitation: true },
+      inp: { command: process.execPath, args: [MOCK], env: { OWN_VAR: '${input:tok}-${input:ortam}' } }
+    }
+  }));
+  ok(parseConfig({ servers: { x: { command: 'n', elicitation: 1 } } }, 'user').errors[0].error === 'elicitation', 'elicitation yalnız boolean olabilir');
+  ok(parseConfig({ servers: { x: { command: 'n', env: { A: '${input:yok}' } } } }, 'user').errors[0].error === 'input', 'tanımsız ${input:…} reddedilir');
+  ok(parseConfig({ inputs: [{ id: 'a b', type: 'promptString' }], servers: { x: { command: 'n' } } }, 'user').errors.some((x) => x.error === 'inputs'), 'geçersiz inputs tanımı raporlanır');
+  await me.start('user:noel'); await me.start('user:el');
+  const ecall = async (id, tool, args) => JSON.parse((await me.servers.get(id).callTool(tool, args || {})).text);
+  ok((await ecall('user:noel', 'caps')).elicitation === undefined && (await ecall('user:el', 'caps')).elicitation !== undefined, 'elicitation yeteneği yalnız etkin sunucuda bildirilir');
+  const eoff = await ecall('user:noel', 'elicit');
+  ok(eoff.error && eoff.error.code === -32601 && prompts.length === 0, 'elicitation kapalıyken istek reddedilir, kullanıcıya sorulmaz');
+  const eok = await ecall('user:el', 'elicit', { message: 'Adın?' });
+  ok(eok.result.action === 'accept' && eok.result.content.ad === 'Ada' && prompts[0].kind === 'elicit' && prompts[0].server === 'el' && prompts[0].message === 'Adın?', 'kabul edilen form yanıtı sunucuya döner, pencere sunucu adını ve mesajı gösterir');
+  promptAnswer = { action: 'decline' };
+  ok((await ecall('user:el', 'elicit')).result.action === 'decline', 'reddedilen form: decline döner');
+  promptAnswer = null;
+  ok((await ecall('user:el', 'elicit')).result.action === 'cancel', 'pencere kapanır/zaman aşımı: cancel döner');
+  promptAnswer = { action: 'accept', values: { ad: 'x' } };
+  const sens = await ecall('user:el', 'elicit', { properties: { parola: { type: 'string' } } });
+  ok(sens.error && sens.error.code === -32602, 'parola/anahtar gibi hassas alan istenemez');
+  const badType = await ecall('user:el', 'elicit', { properties: { nesne: { type: 'object' } } });
+  ok(badType.error && badType.error.code === -32602, 'düz olmayan alan türü reddedilir');
+  promptAnswer = { action: 'accept', values: { sayi: 'abc' } };
+  const badVal = await ecall('user:el', 'elicit', { properties: { sayi: { type: 'integer' } } });
+  ok(badVal.error && badVal.error.code === -32602, 'türe uymayan değer sunucuya geçmez');
+  promptAnswer = { action: 'accept', values: { renk: 'mor' } };
+  ok((await ecall('user:el', 'elicit', { properties: { renk: { type: 'string', enum: ['kirmizi', 'mavi'] } } })).error, 'enum dışı değer reddedilir');
+  promptAnswer = { action: 'accept', values: {} };
+  ok((await ecall('user:el', 'elicit', { properties: { ad: { type: 'string' } }, required: ['ad'] })).error, 'zorunlu alan boşsa reddedilir');
+  promptAnswer = { action: 'accept', values: { ad: 'a' } };
+  let eLast = null;
+  for (let i = 0; i < 7; i++) { const r = await ecall('user:el', 'elicit'); if (r.error) eLast = r.error; }
+  ok(eLast && eLast.code === -32000, 'dakikada 5 formu aşan istek hız sınırına takılır');
+
+  // ${input:…}: sunucu başlarken sorulur, ortama açılır, günlük/rapor değeri göstermez, bellekte kalır
+  const before = prompts.length;
+  promptAnswer = (i) => ({ action: 'accept', values: { [i.fields[0].key]: i.fields[0].key === 'tok' ? 'GIZLI123' : 'prod' } });
+  await me.start('user:inp');
+  const first = prompts.slice(before);
+  ok(first.length === 2 && first[0].kind === 'input' && first[0].fields[0].secret === true && first[1].fields[0].enum.join() === 'dev,prod', 'giriş değerleri sırayla sorulur (parola gizli, seçenekli liste)');
+  ok(JSON.parse((await me.servers.get('user:inp').callTool('env', {})).text).own === 'GIZLI123-prod', '${input:…} süreç ortamına açılır');
+  ok(!me.report().includes('GIZLI123') && !JSON.stringify(me.logs('user:inp')).includes('GIZLI123'), 'giriş değeri günlükte ve raporda görünmez');
+  me.restart && await me.restart('user:inp');
+  ok(prompts.length === before + 2, 'değerler bellekte tutulur, yeniden başlatmada tekrar sorulmaz');
+  ok(!fs.readFileSync(path.join(dir, 'ue', 'mcp.json'), 'utf8').includes('GIZLI123') && !fs.existsSync(path.join(dir, 'ue', 'mcp-trust.json')) || !fs.readFileSync(path.join(dir, 'ue', 'mcp-trust.json'), 'utf8').includes('GIZLI123'), 'giriş değeri diske yazılmaz');
+  me.stop('user:inp');
+  me.inputVals.clear();
+  promptAnswer = { action: 'decline' };
+  const e1 = me.servers.get('user:inp');
+  await me.start('user:inp');
+  ok(e1.state === 'error' && /iptal/.test(e1.error) && e1.wantRun === false, 'giriş iptal edilince sunucu hata verir ve yeniden denemez');
+
+  // resources/subscribe
+  const updates = [];
+  me.on('resource-updated', (u) => updates.push(u));
+  const sv = me.servers.get('user:el');
+  ok(await sv.subscribe('mock://a') && (await ecall('user:el', 'caps'))._subscribed.includes('mock://a'), 'abonelik sunucuya iletilir');
+  await ecall('user:el', 'touch', { uri: 'mock://a' });
+  await ecall('user:el', 'touch', { uri: 'mock://b' });
+  ok(updates.length === 1 && updates[0].uri === 'mock://a' && updates[0].id === 'user:el', 'yalnız abone olunan kaynağın güncellemesi olay olur');
+  await sv.subscribe('mock://a', false);
+  ok(!(await ecall('user:el', 'caps'))._subscribed.includes('mock://a'), 'abonelik iptal edilir');
+  let subErr = null;
+  try { for (let i = 0; i < 21; i++) await sv.subscribe('mock://k' + i); } catch (e) { subErr = e; }
+  ok(subErr && /20/.test(subErr.message), 'abonelik sayısı 20 ile sınırlı');
+  ok(!!(await me.servers.get('user:noel').subscribe('mock://a').then(() => true, () => false)) === true, 'abonelik destekleyen sunucuda çalışır');
+  ok(me.setUserOption('noel', 'elicitation', true).ok && me.list().find((x) => x.id === 'user:noel').elicitation === true, 'setUserOption: elicitation açılır');
+  me.stopAll();
 
   // ---- ağ koruması entegrasyonu: uzak sunucu adı özel ağa çözülürse bağlanılmaz; açık izinle bağlanır ----
   const hits = [];

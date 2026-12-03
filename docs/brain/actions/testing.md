@@ -63,5 +63,6 @@ Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp öz
 - `scripts/tests/mcp.test.cjs` (+ `mcp-mock-server.cjs`) — MCP istemcisi: yapılandırma, güven, stdio/HTTP, hata/iptal, yeniden bağlanma, ortam süzme.
 - `scripts/tests/mcp-oauth.test.cjs` — MCP OAuth: PKCE, state, kayıt, yenileme, çıkış, SSRF, zaman aşımı, şifreli depo.
 - `scripts/tests/netguard.test.cjs` — ağ koruması: özel adres sınıfları, DNS çözümü, adres sabitleme, yönlendirme, zaman aşımı.
-- `scripts/tests/mcp-transport.test.cjs` — HTTP kopma/oturum sona erme yeniden bağlanması, eski SSE ve otomatik geri düşme.
+- `scripts/tests/mcp-transport.test.cjs` — HTTP kopma/oturum sona erme yeniden bağlanması, eski SSE ve otomatik geri düşme, Streamable HTTP dinleme akışı (Last-Event-ID, HTTP üzerinden yanıt).
+- `scripts/tests/mcp.test.cjs` ayrıca: sampling, elicitation (hassas alan, doğrulama, hız sınırı), `${input:…}`, resources/subscribe.
 - `scripts/tests/mcp-host.test.cjs` — NovaCode MCP sunucusu: token/Host/Origin, hız/boyut sınırı, salt-okunur araçlar, yol kaçışı, uçtan uca istemci.

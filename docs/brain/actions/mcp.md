@@ -53,7 +53,15 @@ Ayarlar → MCP → "NovaCode'u MCP sunucusu olarak aç" (**kapalı gelir**). Di
 MCP araç kartları "sunucu › araç" etiketi, fiş simgesi ve **MCP** rozetiyle görünür; durum şeridinde de aynı etiket.
 
 ## Açık işler
-Elicitation, `resources/subscribe`, Mcp-Session-Id'li uzun ömürlü SSE akışı (Streamable HTTP), `${input:...}` gizli değer istemleri, kaynakların editörde sekme olarak açılması.
+Kaynakları sunucuda canlı düzenleme (yazma), `sampling` için görsel/ses içerik, OAuth için cihaz kodu akışı, `resources/subscribe` için şablonlu (URI şablonu) kaynaklar.
+
+## Boşluklar kapatıldı (04.12.2026, ikinci tur)
+- **Elicitation** (`elicitation/create`): sunucu başına `elicitation: true` (varsayılan kapalı). Her istek `McpAskDialog` formunda gösterilir (düz alanlar: metin, sayı, tamsayı, onay kutusu, seçenek). Parola/anahtar/token/kimlik gibi hassas alan istenemez (-32602); en çok 10 alan; dakikada 5 istek; 5 dk yanıt yoksa `cancel`; dönen değerler şemaya göre doğrulanır (tür, enum, zorunlu). Yanıt yalnız o sunucuya gider.
+- **`${input:id}` + `inputs`** (VS Code uyumlu, `promptString`/`pickString`, `password`): değer sunucu **başlarken** sorulur (yalnız güvenilen sunucu), ortam/başlık/argümanlara açılır. Yalnız bellekte tutulur, diske yazılmaz, günlük ve rapordan temizlenir; iptal = yeniden denemesiz hata. `inputs` kaydedilirken korunur.
+- **`resources/subscribe`**: sunucu `subscribe` destekliyorsa kaynak "Canlı izle" ile izlenir; `notifications/resources/updated` içeriği yeniler (en çok 20 abonelik, yeniden bağlanınca abonelikler yenilenir).
+- **Editörde aç**: kaynak içeriği adsız bir editör sekmesine kopyalanır (`nova:open-text`); kaydedilene dek diske yazılmaz.
+- **Streamable HTTP dinleme akışı**: bağlanınca GET + `text/event-stream` açılır (sunucu bildirimleri/istekleri), `Last-Event-ID` ile devam, 405'te sessizce bırakılır. Olay boyut sınırı artık olay başınadır (uzun ömürlü akış toplam bayttan kopmaz).
+- **Düzeltme:** HTTP aktarımında sunucu isteklerine (ping, roots, sampling) yanıt hiç gönderilmiyordu; artık ayrı POST ile gider. `inputs` kullanıcı yapılandırmasını kaydederken düşüyordu; korunuyor.
 
 ## Sampling (04.12.2026) — kullanıcı onaylı
 Sunucu `sampling/createMessage` ile istemcinin yerel modelinden yanıt isteyebilir. **Varsayılan kapalı**; sunucu başına `sampling: true` (Ayarlar → MCP onay kutusu, `mcp:setOption`) gerekir, yoksa yetenek bildirilmez ve istek -32601 döner. Etkinse **her istek** onay penceresine (`McpApprovalDialog`) düşer: sunucu adı + tam içerik önizlemesi; Esc/120 sn zaman aşımı = reddet; en çok 5 bekleyen onay. Sınırlar: ≤20 mesaj, ≤20000 karakter, yalnız metin (görsel/ses reddedilir), `maxTokens` ≤2048, dakikada 5 istek. Model yalnız yerel Ollama (`electron-ai.cjs` `sampleOnce`); yanıt o MCP sunucusuna gider (KVKK: yurt dışına çıkmaz, sunucu senin tanımladığın program). Proje klasöründeki sunucuda ayar kullanıcı yapılandırmasına yazılamaz (güven parmak izine girer).
