@@ -4,10 +4,18 @@
 
 ### tr
 
-- [improve] **Biçimlendirme geri bildirimi:** Ctrl+S ya da Prettier çalışınca durum çubuğunda "Biçimlendiriliyor…" görünür, bitince "Biçimlendirildi · N satır" ya da "Zaten biçimli" yazar. Sözdizimi hatasında hatalı satır gösterilir ve tıklayınca o satıra gidilir.
 ### en
 
-- [improve] **Format feedback:** When Ctrl+S or Prettier runs, the status bar shows "Formatting…" and then "Formatted · N lines" or "Already formatted". On a syntax error it shows the failing line, and clicking jumps to it.
+## 1.13.1 - 03.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Biçimlendirme geri bildirimi:** Ctrl+S ya da Prettier çalışınca durum çubuğunda "Biçimlendiriliyor…" görünür, bitince "Biçimlendirildi · N satır" ya da "Zaten biçimli" yazar. Sözdizimi hatasında hatalı satır gösterilir ve tıklayınca o satıra gidilir.
+
+### English
+#### Improvements
+- **Format feedback:** When Ctrl+S or Prettier runs, the status bar shows "Formatting…" and then "Formatted · N lines" or "Already formatted". On a syntax error it shows the failing line, and clicking jumps to it.
+
 ## 1.13.0 - 03.12.2026
 <!-- level: minor -->
 ### Türkçe
