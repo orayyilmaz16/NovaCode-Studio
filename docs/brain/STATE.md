@@ -65,7 +65,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2574 |
+| `src/App.tsx` | 2578 |
 | `src/main.tsx` | 34 |
 | `src/types.ts` | 579 |
 
@@ -144,8 +144,9 @@
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
-| `src/services/formatter.ts` | 131 |
+| `src/services/formatter.ts` | 134 |
 | `src/services/gitExplain.ts` | 31 |
+| `src/services/gitFormatOnly.ts` | 48 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
 | `src/services/keybindings.ts` | 288 |
@@ -186,7 +187,7 @@
 | `src/i18n/uiTextDev.ts` | 379 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
-| `src/i18n/uiTextTheme.ts` | 1154 |
+| `src/i18n/uiTextTheme.ts` | 1160 |
 
 ### Betikler
 | Dosya | Satır |
@@ -207,7 +208,7 @@
 | `scripts/doc-sync.mjs` | 189 |
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/gen-file-icons.mjs` | 28 |
-| `scripts/health-monitor.mjs` | 670 |
+| `scripts/health-monitor.mjs` | 674 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 102 |
@@ -232,7 +233,7 @@
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
-| `scripts/tests/formatter.test.cjs` | 126 |
+| `scripts/tests/formatter.test.cjs` | 137 |
 | `scripts/tests/fs-handlers.test.cjs` | 230 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
@@ -304,10 +305,10 @@
 **Olaylar (ana süreç → arayüz):** `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1181 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1183 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-122 ayar, 12 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+123 ayar, 12 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -396,6 +397,7 @@
 | Terminal | `terminalScrollback` | Terminal geçmiş sınırı (karakter) | select | `200000` | 50000, 100000, 200000, 500000 |
 | Terminal | `terminalCursor` | Terminal imleç şekli | select | `"block"` | block, bar, underline |
 | Git ve GitHub | `gitAutoFetch` | Uzak değişiklikleri otomatik getir (fetch) | toggle | `true` |  |
+| Git ve GitHub | `gitIgnoreFormatOnly` | Yalnız biçim farkını değişiklik sayma | toggle | `true` |  |
 | Git ve GitHub | `gitStatusInterval` | Git durumu yenileme aralığı | select | `8` | 5, 8, 15, 30, 60 |
 | Git ve GitHub | `gitFetchInterval` | Otomatik fetch aralığı | select | `60` | 30, 60, 120, 300 |
 | Ortak düzenleme | `collabEnabled` | Ortak düzenlemeyi aç | toggle | `false` |  |

@@ -51,6 +51,7 @@ const ExtensionsPanel = lazy(() => import('./components/ExtensionsPanel').then((
 import type { PaletteCommand } from './components/CommandPalette';
 const CommandPalette = lazy(() => import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
 import { requestSettingsTarget } from './services/settingsNav';
+import { dropFormatOnly, invalidateFormatOnly } from './services/gitFormatOnly';
 import { goToLine, runEditorAction, formatActiveDocument, copySelection, pasteClipboard, flushEditorChanges, registerFormatSettings } from './services/editorBridge';
 import { MenuBar, type MenuGroup } from './components/MenuBar';
 import { WindowControls } from './components/WindowControls';
@@ -875,7 +876,9 @@ export function App() {
   const refreshGitStatus = async (repoPath?: string) => {
     const target = repoPath || currentRootPath;
     if (window.electronAPI?.getGitStatus && target) {
-      const status = await window.electronAPI.getGitStatus(target);
+      let status = await window.electronAPI.getGitStatus(target);
+      // Yalnız biçim farkı olan dosyalar (içerikte ekleme/silme yok) değişiklik sayılmaz; ayar: gitIgnoreFormatOnly
+      if (getSettings().gitIgnoreFormatOnly !== false && status.isRepo && status.files?.length) status = await dropFormatOnly(status, target);
       // İçerik aynıysa durumu bırak: gitDecor/ağaç boşuna yeniden hesaplanmaz (P-17)
       setGitStatus((prev) => (JSON.stringify(prev) === JSON.stringify(status) ? prev : status));
     }
@@ -996,6 +999,7 @@ export function App() {
         prev.map((f) => (f.id === cur.id ? { ...f, content, isModified: typedMeanwhile, missing: false, externalChange: false } : f))
       );
       addLog('info', t('appSaved').replace('{n}', cur.name));
+      invalidateFormatOnly(); // kayıttan sonra durum hemen yeniden hesaplanır
       refreshGitStatus();
       return true;
     }

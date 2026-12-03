@@ -91,6 +91,7 @@ if (existsSync(assets)) {
     css = 0,
     gz = 0,
     maxJs = 0,
+    lazyTsKb = 0,
     maxCss = 0,
     maxGz = 0;
   for (const f of readdirSync(assets)) {
@@ -101,7 +102,9 @@ if (existsSync(assets)) {
         g = gzipSync(buf).length / 1024;
       js += kb;
       gz += g;
-      maxJs = Math.max(maxJs, kb);
+      // Gecikmeli (dinamik import) Prettier TypeScript eklentisi açılışa girmez: ham boyutu ayrı sınırla (check-bundle.mjs ile aynı istisna), gzip sınırı geçerli
+      if (/^typescript-.*[.]js$/.test(f)) lazyTsKb = Math.max(lazyTsKb, kb);
+      else maxJs = Math.max(maxJs, kb);
       maxGz = Math.max(maxGz, g);
     } else if (f.endsWith(".css")) {
       const kb = statSync(p).size / 1024;
@@ -119,6 +122,7 @@ if (existsSync(assets)) {
   });
   const checks = [
     ["JS (en büyük parça)", maxJs, BUDGET.js],
+    ["JS (gecikmeli Prettier TypeScript parçası)", lazyTsKb, +(process.env.MAX_LAZY_TS_KB || 950)],
     ["JS gzip (en büyük parça)", maxGz, BUDGET.gzipJs],
     ["CSS (en büyük parça)", maxCss, BUDGET.css],
   ];
