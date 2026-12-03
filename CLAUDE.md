@@ -46,6 +46,7 @@ Güncel sürüm: **v1.16.1** (patch, 03.12.2026) · notlar: `release-notes/v1.16
 ## Belge otomasyonu (her istem ve değişiklik)
 - Kod/ayar/davranış değişen her turda bitirmeden önce beyni güncelle: ilgili `docs/brain/actions/<alan>.md`, karar varsa `DECISIONS.md` (tarihli), kullanıcıya görünen değişiklikte `CHANGELOG.md` `Unreleased` tr+en. `docs/brain/LOG.md` ve `STATE.md` otomatiktir, elle yazma.
 - `UserPromptSubmit` hook'u her istemde bunu hatırlatır; `Stop` hook'u (`scripts/doc-sync.mjs`) eksik belgeyi tek sefer engeller, sonra günlüğe işler ve auto-commit'i çalıştırır. İstem metni hiçbir yere kaydedilmez. Ayrıntı: `docs/brain/actions/doc-sync.md`.
+- **Üst belgeler:** `README.md` ve `SECURITY.md` içeriğini etkileyen her değişiklikte (özellik, komut, kurulum, güvenlik modeli, veri akışı) ikisi de otonom güncellenir; sürüm ve aksiyon listesi bloklarını `scripts/top-docs.mjs` üretir (`npm run docs:sync`, denetim `npm run docs:check`, `brain:check` da çalıştırır). **`LICENSE` yalnız kurucu onayıyla değişir**; `auto-commit` onu commit etmez. İşaretli `<!-- ad:start/end -->` bloklarına elle yazma.
 
 ## KVKK ve gizlilik
 - Kullanıcı kodu/içeriği 3. partiye (AI, realtime sunucu, analitik) gönderilecekse veri, amaç, hukuki sebep, saklama ve yurt dışı aktarım etkisini belirt.

@@ -137,7 +137,8 @@ npm run electron:build:linux   # Linux AppImage + .deb (Linux makinesinde)
 |---|---|
 | `npx tsc --noEmit` | Tip denetimi (`build` tipleri denetlemez) |
 | `npm test` | Tüm testler (gerçek git ve geçici depolar, sahte Ollama dahil) |
-| `npm run brain` / `npm run brain:check` | Proje beynini üret / tutarlılığı denetle (md bağlantıları, IPC, i18n, ayar şeması) |
+| `npm run brain` / `npm run brain:check` | Proje beynini üret / tutarlılığı denetle (md bağlantıları, IPC, i18n, ayar şeması, README/SECURITY/CLAUDE/AGENT/LICENSE tutarlılığı) |
+| `npm run docs:sync` / `npm run docs:check` | README ve SECURITY'deki otomatik blokları (sürüm, aksiyon listesi) güncelle / güncel mi denetle |
 | `npm run audit:check` | Sezgisel güvenlik ve performans denetimi |
 | `npm run sync:server` | Ortak düzenleme sunucusunu çalıştır |
 | `npx electron scripts/make-icons.cjs` | Uygulama simgesini `public/logo.svg`'den üret |
@@ -158,6 +159,48 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 | [`CHANGELOG.md`](CHANGELOG.md) | Sürüm notları (TR + EN) |
 | [`PRIVACY.md`](PRIVACY.md) | Gizlilik bildirimi |
 | [`SECURITY.md`](SECURITY.md) | Güvenlik açığı bildirimi |
+| [`LICENSE`](LICENSE) | Lisans (değişiklik kurucu onayına bağlı) |
+
+<details>
+<summary>Aksiyon oyun kitapları (otomatik liste)</summary>
+
+<!-- actions:start -->
+- [`ai-assistant`](docs/brain/actions/ai-assistant.md): Yapay zekâ asistanı: çoklu sağlayıcı, Ask/Agent modları, araçlar, oturumlar, görsel girdi, sesli dikte, özel komutlar
+- [`analytics`](docs/brain/actions/analytics.md): Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir, nerede toplanır, KVKK ve geri alma
+- [`audit`](docs/brain/actions/audit.md): Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri
+- [`autopilot`](docs/brain/actions/autopilot.md): Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma ve kapatma, proje durumu, sprint devri, mekanik düzeltme PR'ı; hepsi CI ile birlikte izlenir
+- [`brain-maintenance`](docs/brain/actions/brain-maintenance.md): Proje beynini (docs/brain) güncel ve tutarlı tutmak
+- [`ci-cd`](docs/brain/actions/ci-cd.md): GitHub Actions, audit, bundle bütçesi ve yayın hattı
+- [`debugging`](docs/brain/actions/debugging.md): Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını
+- [`doc-sync`](docs/brain/actions/doc-sync.md): Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
+- [`explorer`](docs/brain/actions/explorer.md): Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları
+- [`extensions`](docs/brain/actions/extensions.md): Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı
+- [`git-github`](docs/brain/actions/git-github.md): Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip
+- [`i18n`](docs/brain/actions/i18n.md): Arayüze metin eklemek (8 dil zorunlu)
+- [`lsp`](docs/brain/actions/lsp.md): Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama
+- [`mcp`](docs/brain/actions/mcp.md): MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanır, araçları AI ajanına verir
+- [`monitoring`](docs/brain/actions/monitoring.md): Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir
+- [`motion`](docs/brain/actions/motion.md): Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili
+- [`preview`](docs/brain/actions/preview.md): HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
+- [`qa-agile`](docs/brain/actions/qa-agile.md): QA ve çevik süreç: iş akışı, Hazır/Bitti tanımları, test seviyeleri, sprint takvimi, GitHub Project ve etiketler
+- [`release`](docs/brain/actions/release.md): Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle
+- [`remote-ssh`](docs/brain/actions/remote-ssh.md): Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya bağlan, uzak klasörü Gezgin'de aç/düzenle/kaydet (SFTP), uzak terminal
+- [`search-palette`](docs/brain/actions/search-palette.md): Komut paleti (Ctrl+P / >), proje araması, satıra git
+- [`security-kvkk`](docs/brain/actions/security-kvkk.md): IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı
+- [`settings`](docs/brain/actions/settings.md): Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler
+- [`source-control`](docs/brain/actions/source-control.md): Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri
+- [`sync-deploy`](docs/brain/actions/sync-deploy.md): Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izleme
+- [`terminal`](docs/brain/actions/terminal.md): Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı
+- [`testing`](docs/brain/actions/testing.md): Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma
+- [`text-buffer`](docs/brain/actions/text-buffer.md): Özel metin tamponu (piece table) ve ajanın edit_lines aracı
+- [`ui-design`](docs/brain/actions/ui-design.md): Arayüz, tema, logo ve animasyon değişiklikleri
+- [`updates`](docs/brain/actions/updates.md): Uygulama güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; sürüm notları; yayın hattı
+- [`versioning`](docs/brain/actions/versioning.md): SemVer sürümleme otomasyonu: patch/minor/major kararı, sürüm notları, sürüm geçmişi, etiket ve GitHub Release
+<!-- actions:end -->
+
+</details>
+
+Bu sayfadaki sürüm bilgisi ve aksiyon listesi `scripts/top-docs.mjs` ile `package.json` ve `docs/brain/actions/` klasöründen üretilir; `npm run docs:check` tutarsızlığı yakalar. Elle yazma.
 
 ## Sürüm ve yayın
 

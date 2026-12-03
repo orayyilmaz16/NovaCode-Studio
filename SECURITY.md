@@ -6,7 +6,7 @@
 Yalnız en son yayınlanan sürüm (`main` dalı ve en güncel `vX.Y.Z` release'i) güvenlik düzeltmesi alır.
 
 <!-- supported:start -->
-Güncel sürüm / Current version: **v1.16.1** (güvenlik düzeltmesi alan tek sürüm / the only version receiving security fixes).
+Güncel sürüm: **v1.16.1**. Güvenlik düzeltmesi alan tek sürüm budur.
 <!-- supported:end -->
 
 | Sürüm | Destek |
@@ -43,6 +43,10 @@ Kapsam dışında: üçüncü taraf bağımlılıklarındaki bilinen ve henüz d
 
 ### Supported versions
 Only the latest released version (the `main` branch and the most recent `vX.Y.Z` release) receives security fixes.
+
+<!-- supported-en:start -->
+Current version: **v1.16.1**. It is the only version that receives security fixes.
+<!-- supported-en:end -->
 
 | Version | Supported |
 |---|---|
