@@ -88,3 +88,5 @@ Graphify, repoya kurulu bir **GitHub App'i** (`graphify-labs[bot]`); uygulamanı
 
 ## MCP (04.12.2026)
 Proje klasöründeki MCP sunucusu kullanıcı güvenmeden çalıştırılmaz (tanım değişirse güven düşer); alt süreç ortamı süzülür; araç çağrıları onaya bağlıdır; günlük/rapor gizli değerlerden temizlenir. Araç verisi kullanıcının tanımladığı sunucuya gider. Ayrıntı: [[mcp]].
+
+**MCP genişlemesi (04.12.2026):** OAuth token'ları yalnız şifreli depoda (safeStorage), uç noktalarda SSRF denetimi; NovaCode MCP sunucusu kapalı gelir, yalnız 127.0.0.1 + token + Host/Origin denetimi, yalnız okuma. Ayrıntı: [[mcp]].

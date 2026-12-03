@@ -3,8 +3,9 @@
 ## Unreleased
 
 ### tr
-
+- [feat] **MCP: kaynaklar, istemler, OAuth ve sunucu modu:** MCP sunucularının kaynakları ve hazır istemleri ayarlardan görülüp açılır, ajan da okuyabilir. Oturum isteyen uzak sunucularda tarayıcıyla güvenli giriş (PKCE) yapılır, token şifreli saklanır. NovaCode istersen salt okunur bir MCP sunucusu olarak açılır (yalnız bu bilgisayar, token ile) ve diğer araçlar projeni okuyabilir. Sohbette MCP araçları kendi etiketiyle görünür.
 ### en
+- [feat] **MCP: resources, prompts, OAuth and server mode:** Resources and ready-made prompts of MCP servers can be browsed and opened in settings, and the agent can read them. Remote servers that need sign-in use a secure browser login (PKCE) with the token stored encrypted. NovaCode can optionally run as a read-only MCP server (this computer only, with a token) so other tools can read your project. MCP tools show with their own label in chat.
 
 ## 1.13.9 - 03.12.2026
 <!-- level: patch -->

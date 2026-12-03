@@ -7,7 +7,7 @@ triggers: ["mcp", "model context protocol", "mcp sunucu", "araç sunucusu", "mcp
 ---
 # Aksiyon: MCP istemcisi (04.12.2026)
 
-IDE, VS Code'daki gibi **MCP istemcisi**dir: sunuculara bağlanır, araçlarını listeler ve yapay zekâ ajanına `mcp__<sunucu>__<araç>` adıyla verir. (NovaCode'un kendisini MCP sunucusu olarak dışa açmak bu sürümün kapsamı dışındadır; açık iş.)
+IDE, VS Code'daki gibi **MCP istemcisi**dir: sunuculara bağlanır, araçlarını listeler ve yapay zekâ ajanına `mcp__<sunucu>__<araç>` adıyla verir. NovaCode ayrıca kapalı gelen, salt-okunur bir **MCP sunucusu** olarak da dışa açılabilir (aşağıda).
 
 ## Mimari
 - `electron-mcp.cjs` (saf Node, Electron'a bağımlı değil): `McpManager` (yapılandırma, güven, yaşam döngüsü, rapor) + `McpServer` (tek bağlantı: stdio **ya da** Streamable HTTP). Yeni bağımlılık yok; JSON-RPC 2.0 elle yazıldı (protokol `2025-06-18`).
@@ -34,5 +34,23 @@ VS Code biçimi: `{"servers":{"ad":{"command","args","env","cwd"}}}` ya da uzak 
 ## Test
 `scripts/tests/mcp.test.cjs` + `mcp-mock-server.cjs`: doğrulama, güven modeli, el sıkışma/sayfalama, hata/iptal/zaman aşımı, ortam süzme, günlük temizleme, çökme sonrası yeniden bağlanma, `list_changed`, HTTP (JSON+SSE, oturum, başlık açılımı, DELETE).
 
+## Kaynaklar ve istemler (04.12.2026)
+`resources/list` (+ `resources/templates/list`), `resources/read`, `prompts/list`, `prompts/get`; yalnız sunucu yetenek bildiriyorsa. Liste değişimi bildirimleri (`resources|prompts/list_changed`) dinlenir. Ajana iki genel araç eklenir: `mcp_read_resource {server, uri}` ve `mcp_get_prompt {server, name, arguments}` (ikisi de salt-okunur, onaysız; çıktı 24 000 karakterle kesilir, ikili içerik yalnız özetlenir). Arayüz: sunucu kartında kaynak/istem çipleri, istem argümanları (`ad=değer`), sonuç önizlemesi.
+
+## OAuth 2.1 (04.12.2026) — `electron-mcp-oauth.cjs`, `electron-mcp-store.cjs`
+Uzak sunucu 401 dönerse durum **`auth`** olur (tarayıcı **kendiliğinden açılmaz**); kullanıcı kartta "Giriş yap"a basar. Akış: `WWW-Authenticate resource_metadata` → korumalı kaynak üst verisi (RFC 9728) → yetkilendirme sunucusu üst verisi (RFC 8414; yoksa `/authorize` `/token` `/register` varsayılanları) → dinamik istemci kaydı (RFC 7591; yoksa yapılandırmada `oauth.clientId`) → **PKCE S256 + state** → yetki kodu → token (+ `resource`, RFC 8707). Yönlendirme dinleyicisi yalnız `127.0.0.1`, rastgele port, tek kullanımlık, 3 dk zaman aşımlı. Süresi dolan token yenileme token'ıyla yenilenir; reddedilirse silinir ve yeniden giriş istenir. `oauth: false` ile kapatılır, elle `Authorization` başlığı verilirse OAuth devreye girmez.
+- **SSRF koruması:** keşfedilen uç noktalar https olmalı; sunucu yerel değilse özel ağ/loopback adresleri reddedilir (alan adı çözümlemesi yapılmaz: DNS rebinding bilinen sınır).
+- **Token deposu:** tek şifreli dosya (`secret-mcp-oauth.bin`, Electron safeStorage). Şifreleme yoksa token yalnız bellekte kalır, diske düz metin yazılmaz. Token arayüze, günlüğe, rapora verilmez.
+- KVKK: kullanıcının tanımladığı yetkilendirme sunucusuyla konuşulur (yurt dışı aktarım olabilir); saklanan veri token + istemci kimliği, hukuki sebep kullanıcının açık girişidir, "Çıkış yap" siler.
+
+## NovaCode'u MCP sunucusu olarak açma (04.12.2026) — `electron-mcp-host.cjs`
+Ayarlar → MCP → "NovaCode'u MCP sunucusu olarak aç" (**kapalı gelir**). Diğer araçlar/asistanlar (VS Code, Claude Desktop vb.) `http://127.0.0.1:<port>/mcp` adresine `Authorization: Bearer <token>` ile bağlanır; arayüz hazır istemci yapılandırmasını kopyalar.
+- **Yalnız salt-okunur araçlar:** `workspace_info`, `list_dir`, `read_file`, `search_text`. Yazma/komut aracı **yoktur** (bilinçli; ajanla aynı `runTool` yol doğrulaması ve gizli dosya engeli kullanılır).
+- Güvenlik: yalnız 127.0.0.1; sabit zamanlı token karşılaştırması; `Host` ve `Origin` doğrulaması (DNS rebinding/tarayıcı); gövde ≤ 1 MB; dakikada 120 istek; token yenilenince eskisi anında geçersiz; reddedilen denemeler ve çağrılar (araç adı + yol, içerik değil) etkinlik listesinde. Port 39517, doluysa rastgele.
+- KVKK: dosya içerikleri yalnız bu bilgisayardaki, token'ı bilen programlara gider; ağdan erişilemez. Token `mcp-host.json`'da (0600) tutulur ve ayarlar ekranında gizli gösterilir.
+
+## Sohbet paneli
+MCP araç kartları "sunucu › araç" etiketi, fiş simgesi ve **MCP** rozetiyle görünür; durum şeridinde de aynı etiket.
+
 ## Açık işler
-Kaynaklar (`resources/*`) ve istem şablonları (`prompts/*`); OAuth'lu uzak sunucular; NovaCode'u MCP sunucusu olarak açma; sohbet panelinde MCP araç kartı özel görünümü.
+Sampling/elicitation (bilinçli kapalı; açılacaksa kullanıcı onaylı olmalı), `resources/subscribe`, MCP sunucusu için yazma araçları (kullanıcı onaylı), Mcp-Session-Id'li uzun ömürlü SSE akışı, kaynakların editörde sekme olarak açılması.

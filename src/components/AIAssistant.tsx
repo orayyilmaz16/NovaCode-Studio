@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown, Bot, BookOpen, Bug, Check, Layers, ShieldAlert, ChevronDown, ChevronRight, ClipboardCheck, FlaskConical, Hammer, Lock, ScanSearch, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
-  Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap
+  Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap
 } from 'lucide-react';
 import { t, getUiLang } from '../i18n/uiText';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
@@ -85,17 +85,29 @@ const CopyMsg: React.FC<{ text: string; className?: string }> = ({ text, classNa
   );
 };
 
-const toolTarget = (input: Record<string, unknown>) => String(input.path ?? input.query ?? input.command ?? '');
+const toolTarget = (input: Record<string, unknown>) => {
+  const v = input.path ?? input.query ?? input.command ?? input.uri ?? input.name ?? Object.values(input).find((x) => typeof x === 'string' && x);
+  return String(v ?? '').slice(0, 80);
+};
+// MCP araçları: mcp__sunucu__araç → "sunucu › araç" (genel kaynak/istem araçları sunucu adı girdiden gelir)
+const isMcpTool = (name: string) => name.startsWith('mcp__') || name === 'mcp_read_resource' || name === 'mcp_get_prompt';
+const toolLabel = (c: { name: string; input: Record<string, unknown> }) => {
+  if (c.name.startsWith('mcp__')) { const [, server, ...rest] = c.name.split('__'); return `${server} › ${rest.join('__')}`; }
+  if (c.name === 'mcp_read_resource') return `${String(c.input.server ?? 'mcp')} › resource`;
+  if (c.name === 'mcp_get_prompt') return `${String(c.input.server ?? 'mcp')} › prompt`;
+  return c.name;
+};
 
 const ToolRow: React.FC<{ c: ToolCard }> = ({ c }) => {
   const [open, setOpen] = useState(false);
-  const Ico = c.name === 'run_command' ? TermIcon : FILE_TOOLS.has(c.name) ? FileCode : Wrench;
+  const Ico = c.name === 'run_command' ? TermIcon : FILE_TOOLS.has(c.name) ? FileCode : isMcpTool(c.name) ? Plug : Wrench;
   return (
     <div className="rounded-md border border-zinc-800 bg-zinc-900/40 min-w-0">
       <button className="w-full flex items-center gap-1.5 px-2 h-6 text-start text-[11px] text-zinc-400 min-w-0" onClick={() => c.result && setOpen((v) => !v)}>
         {c.status === 'running' ? <Loader2 size={12} className="animate-spin shrink-0" /> : c.status === 'ok' ? <Check size={12} className="text-emerald-400 shrink-0" /> : <X size={12} className="text-rose-400 shrink-0" />}
         <Ico size={12} className="shrink-0" />
-        <span className="font-mono truncate min-w-0 flex-1">{c.name}{toolTarget(c.input) ? ` · ${toolTarget(c.input)}` : ''}</span>
+        <span className="font-mono truncate min-w-0 flex-1">{toolLabel(c)}{toolTarget(c.input) ? ` · ${toolTarget(c.input)}` : ''}</span>
+        {isMcpTool(c.name) && <span className="text-[9px] px-1 rounded bg-indigo-500/20 text-indigo-300 shrink-0">MCP</span>}
         {c.result && (open ? <ChevronDown size={12} className="shrink-0" /> : <ChevronRight size={12} className="shrink-0" />)}
       </button>
       {open && c.result && <pre className="px-2 pb-1.5 max-h-32 overflow-auto text-[10px] text-zinc-400 font-mono whitespace-pre-wrap break-all">{c.result}</pre>}
@@ -119,7 +131,7 @@ const AgentStatus: React.FC<{ msg?: ChatMsg; startedAt: number; maxSteps: number
       <span className={`size-2 rounded-full shrink-0 ${waiting ? 'bg-amber-400' : 'bg-indigo-400 animate-pulse'}`} />
       <span className="font-medium truncate min-w-0 max-w-[40%]">{waiting ? t('aiAgentWaitingApproval') : t('aiAgentWorking')}</span>
       <span className="text-indigo-300/80 shrink-0">· {t('aiAgentStepN').replace('{n}', String(msg?.tools?.length ?? 0))} / {maxSteps}</span>
-      <span className="min-w-0 flex-1 truncate font-mono text-[10.5px] text-indigo-200/70">{running ? `${running.name}${toolTarget(running.input) ? ' · ' + toolTarget(running.input) : ''}` : ''}</span>
+      <span className="min-w-0 flex-1 truncate font-mono text-[10.5px] text-indigo-200/70">{running ? `${toolLabel(running)}${toolTarget(running.input) ? ' · ' + toolTarget(running.input) : ''}` : ''}</span>
       <ElapsedTime startedAt={startedAt} />
       <button type="button" onClick={onStop} title={t('aiStop')} aria-label={t('aiStop')} className="size-6 rounded-md bg-rose-600/80 hover:bg-rose-500 text-white flex items-center justify-center shrink-0"><Square size={10} /></button>
     </div>
