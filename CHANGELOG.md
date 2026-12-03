@@ -4,8 +4,10 @@
 
 ### tr
 
+- [fix] **Kayıtta imleç satır satır atlamıyor:** Kaydederken ya da biçimlendirirken imleç satır başına gitmez, satırlar boyunca kaymaz; yalnız değişen kısım güncellenir. Zaten biçimli bir dosyada Ctrl+S Prettier'ı tekrar çalıştırmaz ve "Zaten biçimli" gösterir.
 ### en
 
+- [fix] **Cursor no longer hops line by line on save:** Saving or formatting no longer sends the cursor to the line start or sweeps it across lines; only the changed part is updated. On an already formatted file, Ctrl+S does not run Prettier again and shows "Already formatted".
 ## 1.13.1 - 03.12.2026
 <!-- level: patch -->
 ### Türkçe

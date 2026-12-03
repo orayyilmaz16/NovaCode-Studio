@@ -5,7 +5,7 @@ import { FileTypeIcon } from './FileTypeIcon';
 import { bindDebugEditor } from '../services/debugEditor';
 import { bindLsp, setLspMonaco } from '../services/lspClient';
 import { setActiveEditor, releaseActiveEditor, addFlushHandler, formatActiveDocument } from '../services/editorBridge';
-import { prettierParserFor } from '../services/formatter';
+import { minimalEdit, prettierParserFor } from '../services/formatter';
 import { getBindings, formatCombo } from '../services/keybindings';
 import type { GroupId } from '../services/splitLayout';
 import { setCursor } from '../services/cursorStore';
@@ -319,9 +319,27 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     if (!ed || !m || !mon || !activeFile || activeFile.diff || activeFile.isModified || activeFile.content === undefined) return;
     if (m.uri.toString() !== mon.Uri.parse(fileModelPath(activeFile)).toString()) return;
     if (m.getValue() === activeFile.content) return;
+    // Yalnız değişen aralık yazılır; imleç/seçim eşlenir, kaydırma korunur. Tüm belgeyi değiştirmek imleci satır başına atıyordu
+    // (kayıt dönüşümleri: biçimlendirme, satır sonu boşlukları, son satır).
+    const e = minimalEdit(m.getValue(), activeFile.content);
+    if (!e) return;
+    const sel = ed.getSelection?.();
+    const mapOff = (o: number) => (o <= e.start ? o : o >= e.end ? o + e.text.length - (e.end - e.start) : e.start + Math.min(o - e.start, e.text.length));
+    const a = sel ? mapOff(m.getOffsetAt({ lineNumber: sel.selectionStartLineNumber, column: sel.selectionStartColumn })) : 0;
+    const b = sel ? mapOff(m.getOffsetAt({ lineNumber: sel.positionLineNumber, column: sel.positionColumn })) : 0;
+    const top = ed.getScrollTop?.();
+    const left = ed.getScrollLeft?.();
+    const from = m.getPositionAt(e.start);
+    const to = m.getPositionAt(e.end);
     suppressRef.current = true;
     try {
-      m.pushEditOperations([], [{ range: m.getFullModelRange(), text: activeFile.content }], () => null);
+      m.pushEditOperations([], [{ range: { startLineNumber: from.lineNumber, startColumn: from.column, endLineNumber: to.lineNumber, endColumn: to.column }, text: e.text }], () => {
+        if (!sel) return null;
+        const p1 = m.getPositionAt(a);
+        const p2 = m.getPositionAt(b);
+        return [new mon.Selection(p1.lineNumber, p1.column, p2.lineNumber, p2.column)];
+      });
+      if (top !== undefined) ed.setScrollPosition?.({ scrollTop: top, scrollLeft: left }, 1);
     } finally {
       suppressRef.current = false;
     }

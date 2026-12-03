@@ -57,6 +57,14 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     const m3 = me('aXa', 'aa'); ok(m3 && m3.start === 1 && m3.end === 2 && m3.text === '', 'minimalEdit: silme');
     const m4 = me('aaa', 'aaaa'); ok(m4 && 'aaa'.slice(0, m4.start) + m4.text + 'aaa'.slice(m4.end) === 'aaaa', 'minimalEdit: tekrarlı karakterde çakışmaz');
 
+    // "Zaten biçimlendirildi" hafızası: aynı metin + aynı ayar → tekrar çalıştırma; metin ya da ayar değişince çalıştır
+    const memo = F.createFormattedMemo(2);
+    memo.set('a.ts', 'x', 'k1');
+    ok(memo.has('a.ts', 'x', 'k1') && !memo.has('a.ts', 'y', 'k1') && !memo.has('a.ts', 'x', 'k2') && !memo.has('b.ts', 'x', 'k1'), 'memo: yalnız aynı yol+metin+ayar eşleşir');
+    memo.set('b.ts', 'x', 'k1'); memo.set('c.ts', 'x', 'k1');
+    ok(!memo.has('a.ts', 'x', 'k1') && memo.has('c.ts', 'x', 'k1'), 'memo: sınırı aşınca en eski atılır');
+    memo.clear(); ok(!memo.has('c.ts', 'x', 'k1'), 'memo: temizle');
+
     // Ayarlara yönlendirme: kategori kimliği ya da tek ayar kimliği (kategori + satıra odak) çözülür
     const N = await vite.ssrLoadModule('/src/services/settingsNav.ts');
     const rt = N.resolveSettingsTarget;

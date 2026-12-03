@@ -1,6 +1,6 @@
 // Etkin Monaco düzenleyicisine köprü: komut paleti, menüler ve yapay zekâ düzenleyiciye buradan ulaşır.
 // Düzenleyici EditorArea içinde kaydedilir; yoksa işlevler sessizce boş döner.
-import { changedLines, formatDetailed, minimalEdit, prettierParserFor, type FormatResult } from './formatter';
+import { changedLines, createFormattedMemo, formatDetailed, minimalEdit, prettierParserFor, type FormatResult } from './formatter';
 import { loadProjectConfig } from './formatConfig';
 import { setFormatState } from './formatStatus';
 
@@ -118,6 +118,8 @@ export interface FormatSettings {
   printWidth?: number; semi?: boolean; singleQuote?: boolean; trailingComma?: 'all' | 'es5' | 'none'; useProjectConfig?: boolean;
 }
 let formatSettings: () => FormatSettings = () => ({});
+// Zaten biçimlendirilmiş (metin + ayar aynı) dosya bir daha biçimlendirilmez: gösterge "Zaten biçimli" der, Prettier çalışmaz
+const formattedMemo = createFormattedMemo();
 export const registerFormatSettings = (fn: () => FormatSettings) => { formatSettings = fn; };
 
 /**
@@ -134,15 +136,18 @@ export async function formatActiveDocument(timeoutMs = 3000): Promise<string | n
       const before = model.getValue();
       const pos = editor.getPosition();
       const fs = formatSettings();
+      const project = fs.useProjectConfig === false ? null : await loadProjectConfig(model.uri.path);
+      const key = JSON.stringify([fs, model.getOptions(), project]);
+      if (model.getValue() === before && formattedMemo.has(model.uri.path, before, key)) {
+        setFormatState('clean', { lines: 0 }); // zaten biçimli: Prettier'ı tekrar çalıştırma
+        return before;
+      }
       setFormatState('busy');
       const res = await Promise.race([
-        (async () => {
-          const project = fs.useProjectConfig === false ? null : await loadProjectConfig(model.uri.path);
-          return formatDetailed(before, model.uri.path, {
-            ...model.getOptions(), cursorOffset: pos ? model.getOffsetAt(pos) : 0,
-            printWidth: fs.printWidth, semi: fs.semi, singleQuote: fs.singleQuote, trailingComma: fs.trailingComma, project
-          });
-        })(),
+        formatDetailed(before, model.uri.path, {
+          ...model.getOptions(), cursorOffset: pos ? model.getOffsetAt(pos) : 0,
+          printWidth: fs.printWidth, semi: fs.semi, singleQuote: fs.singleQuote, trailingComma: fs.trailingComma, project
+        }),
         new Promise<{ ok: false; reason: 'timeout' }>((r) => setTimeout(() => r({ ok: false, reason: 'timeout' }), timeoutMs))
       ]);
       if (!res.ok) { // hata ya da süre: dosyaya dokunma; nedeni (ve sözdizimi hatasının satırını) göstergeye bildir
@@ -152,6 +157,7 @@ export async function formatActiveDocument(timeoutMs = 3000): Promise<string | n
       // Biçimlendirme sürerken kullanıcı yazdıysa eski sonucu uygulama
       if (model.getValue() !== before) { setFormatState('idle'); return null; }
       applyFormatted(model, before, res);
+      formattedMemo.set(model.uri.path, res.text, key);
       const lines = changedLines(before, res.text);
       setFormatState(lines === 0 ? 'clean' : 'done', { lines });
       return res.text;
