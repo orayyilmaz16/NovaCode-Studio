@@ -38,7 +38,7 @@ const rd = (d, f) => fs.readFileSync(path.join(d, f), 'utf8');
   const lic = rd(d, 'LICENSE');
   const r = run(d, 'sync');
   ok(r.code === 0 && /güncellendi/.test(r.out), 'sync: çıkış 0 ve güncellendi', r.out);
-  ok(rd(d, 'README.md').includes('**v2.4.1** · [sürüm notları](https://github.com/acme/x/releases/tag/v2.4.1)'), 'README sürüm bloğu yazıldı (depo adresi package.json\'dan)');
+  ok(rd(d, 'README.md').includes('**v2.4.1** · [sürüm notları](https://github.com/acme/x/releases/latest)'), 'README sürüm bloğu yazıldı; not dosyası yokken son release sayfasına bağlanır (depo adresi package.json\'dan)');
   const readme = rd(d, 'README.md');
   ok(readme.includes('- [`alpha`](docs/brain/actions/alpha.md): İlk aksiyon') && readme.includes('- [`beta`](docs/brain/actions/beta.md): İkinci aksiyon'), 'aksiyon listesi dosyalardan üretildi');
   ok(rd(d, 'SECURITY.md').includes('Güncel sürüm: **v2.4.1**') && rd(d, 'SECURITY.md').includes('Current version: **v2.4.1**'), 'SECURITY TR ve EN blokları yazıldı');
@@ -58,6 +58,25 @@ const rd = (d, f) => fs.readFileSync(path.join(d, f), 'utf8');
   ok(rd(d, 'README.md') === before, 'check dosyaya yazmadı');
   const l = run(d, 'lint');
   ok(l.code === 1 && /güncel değil/.test(l.out), 'lint: bayat bloğu hata sayar');
+}
+
+// 2b) Sürüm notu dosyası varsa bağlantı depodaki dosyaya gider (etiket yokken ölü bağlantı olmaz) ve lint onu doğrular
+{
+  const d = repo({ extra: { 'release-notes/v2.4.1.md': '# notlar\n' } });
+  run(d, 'sync');
+  ok(rd(d, 'README.md').includes('[sürüm notları](release-notes/v2.4.1.md)') && !rd(d, 'README.md').includes('releases/tag'), 'sürüm notu dosyası varken bağlantı yerel dosyaya gider, etiket adresi yok');
+  ok(run(d, 'lint').code === 0, 'yerel sürüm notu bağlantısı lint\'ten geçer', run(d, 'lint').out);
+  fs.unlinkSync(path.join(d, 'release-notes', 'v2.4.1.md'));
+  const r = run(d, 'lint');
+  ok(/bağlantı hedefi yok: release-notes\/v2\.4\.1\.md/.test(r.out) && /güncel değil/.test(r.out), 'not dosyası silinirse lint ölü bağlantıyı ve bayat bloğu yakalar', r.out);
+}
+
+// 2c) Çökme sessiz geçmez: lint "HATA:" satırıyla ve çıkış 1 ile biter (brain:check bunu okur)
+{
+  const d = repo();
+  fs.unlinkSync(path.join(d, 'package.json'));
+  const r = run(d, 'lint');
+  ok(r.code === 1 && /^HATA: top-docs çöktü:/m.test(r.out), 'package.json yoksa lint çöker ama HATA satırı ve çıkış 1 verir', r.out);
 }
 
 // 3) CRLF korunur

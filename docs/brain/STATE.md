@@ -211,11 +211,11 @@
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 205 |
-| `scripts/auto-commit.mjs` | 236 |
+| `scripts/auto-commit.mjs` | 238 |
 | `scripts/auto-fix-brain.mjs` | 100 |
 | `scripts/autopilot-lib.mjs` | 277 |
 | `scripts/backfill-overlay.mjs` | 19 |
-| `scripts/brain.mjs` | 309 |
+| `scripts/brain.mjs` | 311 |
 | `scripts/check-bundle.mjs` | 35 |
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-version.mjs` | 82 |
@@ -232,7 +232,7 @@
 | `scripts/release.mjs` | 296 |
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/sprint-cadence.mjs` | 101 |
-| `scripts/top-docs.mjs` | 149 |
+| `scripts/top-docs.mjs` | 154 |
 
 ### Testler
 | Dosya | Satır |
@@ -243,7 +243,7 @@
 | `scripts/tests/ai-security.test.cjs` | 84 |
 | `scripts/tests/ai-tools.test.cjs` | 73 |
 | `scripts/tests/analytics.test.cjs` | 143 |
-| `scripts/tests/autocommit.test.cjs` | 42 |
+| `scripts/tests/autocommit.test.cjs` | 61 |
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
@@ -293,7 +293,7 @@
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/term.test.cjs` | 74 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |
-| `scripts/tests/topdocs.test.cjs` | 129 |
+| `scripts/tests/topdocs.test.cjs` | 148 |
 | `scripts/tests/trust.test.cjs` | 74 |
 | `scripts/tests/update.test.cjs` | 244 |
 
