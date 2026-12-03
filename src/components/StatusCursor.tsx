@@ -1,8 +1,14 @@
-import React from 'react';
-import { TriangleAlert, XCircle } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Braces, Check, Settings2, TriangleAlert, XCircle } from 'lucide-react';
 import { t } from '../i18n/uiText';
+import '../i18n/uiTextScm';
+import { prettierParserFor } from '../services/formatter';
+import { runEditorAction } from '../services/editorBridge';
 import { useProblems } from '../services/problems';
 import { useCursor } from '../services/cursorStore';
+import { useFormatState } from '../services/formatStatus';
+import { useSettingValue, useSettingsActions } from '../services/SettingsContext';
 import { useCompletionState } from '../services/aiCompletion';
 import { useLsp } from '../services/lspStore';
 import { languageFromName } from '../services/lang';
@@ -62,5 +68,84 @@ export const StatusLsp = React.memo(function StatusLsp({ fileName }: { fileName:
       <span className={`size-1.5 rounded-full ${e.state === 'ready' ? 'bg-emerald-400' : e.state === 'starting' ? 'bg-amber-400 animate-pulse' : e.state === 'missing' ? 'bg-zinc-500' : 'bg-rose-400'}`} />
       <span className="hidden @md:inline">{e.name}</span>
     </span>
+  );
+});
+
+/**
+ * Biçimlendirici göstergesi: dosya türü Prettier ile biçimlendirilebiliyorsa görünür.
+ * Simge duruma göre canlanır (kapalı / biçimlendiriyor / bitti / hata); üzerine gelince (ya da odaklanınca) küçük panel açılır:
+ * kayıtta biçimlendirmeyi aç-kapa, şimdi biçimlendir, ayarlara git. Tıklamak belgeyi biçimlendirir.
+ */
+export const StatusFormatter = React.memo(function StatusFormatter({ fileName, onOpenSettings }: { fileName: string; onOpenSettings: () => void }) {
+  const state = useFormatState();
+  const on = useSettingValue('formatOnSave') === true;
+  const { set } = useSettingsActions();
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const [pos, setPos] = useState<{ left: number; bottom: number } | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const open = useCallback(() => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      const r = btnRef.current?.getBoundingClientRect();
+      if (r) setPos({ left: Math.max(8, Math.min(r.left, window.innerWidth - 248)), bottom: window.innerHeight - r.top + 6 });
+    }, 140); // --hover-delay: ikincil bilgi gecikmeli gelir, ana eylem (tıklama) gecikmesiz
+  }, []);
+  const close = useCallback(() => { clearTimeout(timer.current); timer.current = setTimeout(() => setPos(null), 160); }, []);
+  const keep = useCallback(() => clearTimeout(timer.current), []);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (!pos) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setPos(null); };
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [pos]);
+
+  if (!prettierParserFor(fileName)) return null;
+  const view = state === 'idle' && !on ? 'off' : state;
+  const label = view === 'busy' ? t('stFmtBusy') : view === 'done' ? t('stFmtDone') : view === 'error' ? t('stFmtError') : view === 'off' ? t('stFmtOff') : t('stFormatter');
+  return (
+    <>
+      <button
+        ref={btnRef} type="button" className="status-item fmt-btn" data-state={view}
+        aria-label={label} aria-haspopup="true" aria-expanded={pos !== null}
+        onClick={() => { setPos(null); runEditorAction('editor.action.formatDocument'); }}
+        onMouseEnter={open} onMouseLeave={close} onFocus={open} onBlur={close}
+      >
+        <span className="fmt-ico" aria-hidden="true">
+          <Braces size={12} className="fmt-i-idle" />
+          <Check size={12} className="fmt-i-done" />
+          <TriangleAlert size={12} className="fmt-i-err" />
+          <span className="fmt-slash" />
+        </span>
+        <span className="hidden @md:inline">Prettier</span>
+        <span className="sr-only" role="status" aria-live="polite">{view === 'busy' || view === 'done' || view === 'error' ? label : ''}</span>
+      </button>
+      {pos && createPortal(
+        <div
+          role="group" aria-label="Prettier" onMouseEnter={keep} onMouseLeave={close}
+          className="app-no-drag fixed z-[160] w-60 rounded-[var(--r-lg)] border border-nv-border bg-nv-side p-1.5 text-[12px] text-zinc-300 float-card"
+          style={{ left: pos.left, bottom: pos.bottom }}
+        >
+          <div className="px-2 pb-1 pt-0.5 text-[11px] text-zinc-500">{label}</div>
+          <div className="flex items-center justify-between gap-3 rounded-[var(--r-md)] px-2 py-1.5">
+            <span id="fmt-on-label">{t('set_formatOnSave')}</span>
+            <button
+              type="button" role="switch" aria-checked={on} aria-labelledby="fmt-on-label" onClick={() => set('formatOnSave', !on)}
+              className={`fmt-switch relative h-4 w-7 shrink-0 rounded-full ${on ? 'bg-indigo-500' : 'bg-zinc-600'}`}
+            >
+              <span className="absolute start-0.5 top-0.5 size-3 rounded-full bg-white" />
+            </button>
+          </div>
+          <button type="button" className="flex w-full items-center gap-2 rounded-[var(--r-md)] px-2 py-1.5 text-start hover:bg-[var(--active-overlay)]" onClick={() => { setPos(null); runEditorAction('editor.action.formatDocument'); }}>
+            <Braces size={12} />{t('stFmtNow')}
+          </button>
+          <button type="button" className="flex w-full items-center gap-2 rounded-[var(--r-md)] px-2 py-1.5 text-start hover:bg-[var(--active-overlay)]" onClick={() => { setPos(null); onOpenSettings(); }}>
+            <Settings2 size={12} />{t('stFmtSettings')}
+          </button>
+        </div>,
+        document.body
+      )}
+    </>
   );
 });

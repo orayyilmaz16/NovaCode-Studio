@@ -1,5 +1,9 @@
 // Etkin Monaco düzenleyicisine köprü: komut paleti, menüler ve yapay zekâ düzenleyiciye buradan ulaşır.
 // Düzenleyici EditorArea içinde kaydedilir; yoksa işlevler sessizce boş döner.
+import { formatWithPrettier, minimalEdit, prettierParserFor, type FormatResult } from './formatter';
+import { loadProjectConfig } from './formatConfig';
+import { setFormatState } from './formatStatus';
+
 type Ed = {
   getModel: () => { getValueInRange: (r: unknown) => string; getLanguageId: () => string } | null;
   getSelection: () => (unknown & { isEmpty: () => boolean }) | null;
@@ -12,6 +16,11 @@ type Ed = {
   trigger: (src: string, id: string, payload?: unknown) => void;
   getContribution: (id: string) => { insert?: (tpl: string) => void } | null;
   getAction?: (id: string) => { run: () => Promise<void> } | null;
+  getRawOptions?: () => { cursorSmoothCaretAnimation?: string; smoothScrolling?: boolean };
+  updateOptions?: (o: Record<string, unknown>) => void;
+  getScrollTop?: () => number;
+  getScrollLeft?: () => number;
+  setScrollPosition?: (p: { scrollTop?: number; scrollLeft?: number }, type?: number) => void;
 };
 
 let editor: Ed | null = null;
@@ -56,8 +65,14 @@ export function goToLine(line: number) {
   editor.focus();
 }
 
-/** Monaco eylemi çalıştırır (ör. 'editor.action.quickOutline', 'editor.action.formatDocument'). */
+/** Monaco eylemi çalıştırır (ör. 'editor.action.quickOutline'). Belge biçimlendirme Prettier'a yönlenir (Monaco'da yalnız yedek). */
 export function runEditorAction(id: string) {
+  if (!editor) return;
+  if (id === 'editor.action.formatDocument') { void formatActiveDocument(); return; }
+  runMonacoAction(id);
+}
+
+function runMonacoAction(id: string) {
   if (!editor) return;
   try {
     editor.focus();
@@ -67,19 +82,84 @@ export function runEditorAction(id: string) {
   } catch { /* eylem yok */ }
 }
 
+// Prettier'ın ihtiyaç duyduğu model parçaları (Ed.getModel dar tutulur; burada genişletilir)
+interface FmtModel {
+  uri: { path: string };
+  getValue: () => string;
+  getOffsetAt: (p: { lineNumber: number; column: number }) => number;
+  getPositionAt: (o: number) => { lineNumber: number; column: number };
+  getFullModelRange: () => unknown;
+  getOptions: () => { tabSize: number; insertSpaces: boolean };
+}
+
 /**
- * Etkin düzenleyicideki belgeyi Monaco biçimlendiricisiyle biçimlendirir ve son metni döndürür.
- * Düzenleyici yoksa, bu dil için biçimlendirici yoksa, hata olursa ya da süre aşılırsa `null` döner
- * (çağıran kayıt akışını bozmadan olduğu gibi kaydeder).
+ * Biçimlendirilmiş metni düzenleyiciye uygular: yalnız değişen aralık yazılır (tek geri alma adımı), imleç Prettier'ın
+ * eşlediği konuma konur, kaydırma olduğu yerde kalır. Sırasında yumuşak imleç ve yumuşak kaydırma kapatılır; imleç satır başına
+ * ya da başka satıra "kaymaz", animasyon görünmez. Ayar kısa süre sonra eski değerine döner.
+ */
+function applyFormatted(model: FmtModel, before: string, res: FormatResult) {
+  const ed = editor;
+  const e = minimalEdit(before, res.text);
+  if (!ed || !e) return;
+  const raw = ed.getRawOptions?.();
+  const top = ed.getScrollTop?.();
+  const left = ed.getScrollLeft?.();
+  ed.updateOptions?.({ cursorSmoothCaretAnimation: 'off', smoothScrolling: false });
+  const from = model.getPositionAt(e.start);
+  const to = model.getPositionAt(e.end);
+  ed.executeEdits('nova-format', [{ range: { startLineNumber: from.lineNumber, startColumn: from.column, endLineNumber: to.lineNumber, endColumn: to.column }, text: e.text }]);
+  ed.setPosition(model.getPositionAt(res.cursorOffset));
+  if (top !== undefined) ed.setScrollPosition?.({ scrollTop: top, scrollLeft: left }, 1); // 1 = ScrollType.Immediate
+  setTimeout(() => ed.updateOptions?.({ cursorSmoothCaretAnimation: raw?.cursorSmoothCaretAnimation ?? 'off', smoothScrolling: raw?.smoothScrolling ?? false }), 250);
+}
+
+/** Biçimlendirme ayarları: App kaydeder (Ayarlar bağlamı bu modülden bağımsız kalır); proje ayar dosyası verilen alanları ezer. */
+export interface FormatSettings {
+  printWidth?: number; semi?: boolean; singleQuote?: boolean; trailingComma?: 'all' | 'es5' | 'none'; useProjectConfig?: boolean;
+}
+let formatSettings: () => FormatSettings = () => ({});
+export const registerFormatSettings = (fn: () => FormatSettings) => { formatSettings = fn; };
+
+/**
+ * Etkin düzenleyicideki belgeyi biçimlendirir ve son metni döndürür.
+ * Önce Prettier (imleç konumu korunur, tek geri alma adımı); dil desteklenmiyorsa Monaco biçimlendiricisi.
+ * Düzenleyici yoksa, biçimlendirici yoksa, sözdizimi hatası olursa ya da süre aşılırsa null döner
+ * (çağıran kayıt akışını bozmadan olduğu gibi kaydeder). Durum çubuğu simgesi için `formatStatus` güncellenir.
  */
 export async function formatActiveDocument(timeoutMs = 3000): Promise<string | null> {
   if (!editor) return null;
   try {
+    const model = editor.getModel() as unknown as FmtModel | null;
+    if (model?.uri?.path && prettierParserFor(model.uri.path)) {
+      const before = model.getValue();
+      const pos = editor.getPosition();
+      const fs = formatSettings();
+      setFormatState('busy');
+      const res = await Promise.race([
+        (async () => {
+          const project = fs.useProjectConfig === false ? null : await loadProjectConfig(model.uri.path);
+          return formatWithPrettier(before, model.uri.path, {
+            ...model.getOptions(), cursorOffset: pos ? model.getOffsetAt(pos) : 0,
+            printWidth: fs.printWidth, semi: fs.semi, singleQuote: fs.singleQuote, trailingComma: fs.trailingComma, project
+          });
+        })(),
+        new Promise<null>((r) => setTimeout(() => r(null), timeoutMs))
+      ]);
+      if (!res) { setFormatState('error'); return null; } // hata ya da süre: dosyaya dokunma
+      // Biçimlendirme sürerken kullanıcı yazdıysa eski sonucu uygulama
+      if (model.getValue() !== before) { setFormatState('idle'); return null; }
+      applyFormatted(model, before, res);
+      setFormatState('done');
+      return res.text;
+    }
     const action = editor.getAction?.('editor.action.formatDocument');
     if (!action) return null;
+    setFormatState('busy');
     await Promise.race([action.run(), new Promise<void>((_, rej) => setTimeout(() => rej(new Error('timeout')), timeoutMs))]);
+    setFormatState('done');
     return editor.getValue?.() ?? null;
   } catch {
+    setFormatState('error');
     return null;
   }
 }

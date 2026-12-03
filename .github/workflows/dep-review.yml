@@ -2,10 +2,12 @@ name: Bağımlılık PR incelemesi
 
 # Dependabot, runtime-watch ve otopilot PR'larının package.json farkını okur; sürüm atlamasını (patch/minor/major, çalışma zamanı mı geliştirme mi)
 # tek bir yapışkan yorumla raporlar ve etiketler: major (Electron/Actions dışı) = `major-review`, diğerleri = `safe-update`.
-# GÜVENLİK: pull_request_target ile çalışır (Dependabot PR'ında jeton salt okunurdur; yorum için yazma gerekir). PR kodu ÇIKIŞ YAPILMAZ ve
-# ÇALIŞTIRILMAZ; yalnız GitHub API ile package.json içeriği okunur. Betik main'den gelir.
+# GÜVENLİK: `pull_request` ile çalışır. GitHub herkese açık depolarda `pull_request_target` olayını varsayılan olarak kısıtlıyor
+# (Actions politikası gerekir); bu iş akışı o ayrıcalığa ihtiyaç duymaz. Betik her zaman varsayılan daldan çıkış yapılır, PR kodu ÇALIŞTIRILMAZ;
+# yalnız GitHub API ile package.json içeriği okunur. Aynı depodaki dallarda (auto/*) yorum ve etiket yazılır; Dependabot PR'ında jeton salt okunur
+# olduğundan yorum/etiket adımı atlanır, rapor iş özetinde (Step Summary) kalır. İş akışı bu yüzden başarısız sayılmaz.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
     branches: ["main"]
 
@@ -43,6 +45,7 @@ jobs:
           { echo "major=$(grep -c '<!-- has-major -->' "$RUNNER_TEMP/rv/comment.md" || true)"; } >> "$GITHUB_OUTPUT"
 
       - name: Yapışkan yorum ve etiket
+        continue-on-error: true # Dependabot PR'ında jeton salt okunur: yorum yazılamaz, rapor iş özetinde
         env:
           MAJOR: ${{ steps.diff.outputs.major }}
         run: |

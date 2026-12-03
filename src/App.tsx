@@ -50,7 +50,8 @@ const SnippetsEditor = lazy(() => import('./components/SnippetsEditor').then((m)
 const ExtensionsPanel = lazy(() => import('./components/ExtensionsPanel').then((m) => ({ default: m.ExtensionsPanel })));
 import type { PaletteCommand } from './components/CommandPalette';
 const CommandPalette = lazy(() => import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
-import { goToLine, runEditorAction, formatActiveDocument, copySelection, pasteClipboard, flushEditorChanges } from './services/editorBridge';
+import { requestSettingsTarget } from './services/settingsNav';
+import { goToLine, runEditorAction, formatActiveDocument, copySelection, pasteClipboard, flushEditorChanges, registerFormatSettings } from './services/editorBridge';
 import { MenuBar, type MenuGroup } from './components/MenuBar';
 import { WindowControls } from './components/WindowControls';
 import './i18n/uiTextDev'; // hata ayıklama/dil sunucusu/terminal metinleri (menü ve komutlarda gerekir)
@@ -75,7 +76,7 @@ import { LazyPanel } from './components/ErrorBoundary';
 import { UnsavedDialog, RestoreSessionDialog, AnalyticsConsentDialog, type UnsavedChoice } from './components/AppDialogs';
 import { track, langEvent, useAnalytics } from './services/analytics';
 import { timeAgo } from './services/timeAgo';
-import { StatusProblems, StatusCursor, StatusCompletion, StatusLsp } from './components/StatusCursor';
+import { StatusProblems, StatusCursor, StatusCompletion, StatusLsp, StatusFormatter } from './components/StatusCursor';
 import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
 import { getRecentFolders, invalidateRecentFolders } from './services/recentFolders';
@@ -1611,8 +1612,23 @@ export function App() {
   }, []);
 
   const openDocs = (path: string) => void window.electronAPI?.github.openExternal(`https://github.com/orayyilmaz16/NovaCode-Studio${path}`);
-  const openSettingsAt = (cat: string) => {
-    try { window.localStorage.setItem('nova.settings.category', cat); } catch { /* depolama kapalı */ }
+  // Biçimlendirme ayarları (Prettier): editorBridge bunları kayıtta ve elle biçimlendirmede okur; proje .prettierrc varsa o önceliklidir
+  useEffect(() => {
+    registerFormatSettings(() => {
+      const v = getSettings();
+      const tc = String(v.formatTrailingComma);
+      return {
+        printWidth: Math.max(40, Math.min(200, Number(v.formatPrintWidth) || 100)),
+        semi: v.formatSemi !== false,
+        singleQuote: v.formatSingleQuote === true,
+        trailingComma: tc === 'es5' || tc === 'none' ? tc : 'all',
+        useProjectConfig: v.formatProjectConfig !== false
+      };
+    });
+  }, [getSettings]);
+  // target: kategori kimliği (ör. 'files') ya da tek bir ayar kimliği (ör. 'formatOnSave'): ayar açılır, satıra kaydırılır ve vurgulanır
+  const openSettingsAt = (target: string) => {
+    requestSettingsTarget(target);
     setShowLanding(false);
     setShowSettings(true);
   };
@@ -1941,14 +1957,14 @@ export function App() {
 
       {/* Ayarlar: uygulamanın üstünde, ayrı pencere (z-katmanı: bkz. ui-design.md → Katman sırası) */}
       {showSettings && (
-        <div className="app-no-drag fixed inset-0 z-[150] flex items-center justify-center bg-black/65 p-3 sm:p-6 animate-editor-in" onMouseDown={() => setShowSettings(false)}>
+        <div className="app-no-drag fixed inset-0 z-[150] flex items-center justify-center bg-black/65 p-3 sm:p-6" onMouseDown={() => setShowSettings(false)}>
           <div
             ref={settingsRef}
             role="dialog"
             aria-modal="true"
             aria-label={t('setTitle')}
             onMouseDown={(e) => e.stopPropagation()}
-            className="animate-dialog flex w-[min(1120px,100%)] h-[min(780px,100%)] rounded-xl border border-nv-border bg-nv-editor overflow-hidden"
+            className="flex w-[min(1120px,100%)] h-[min(780px,100%)] rounded-xl border border-nv-border bg-nv-editor overflow-hidden"
           >
             <LazyPanel><SettingsPage onClose={() => setShowSettings(false)} onOpenExtensions={() => { setShowSettings(false); pickSidebarForce('extensions'); }} /></LazyPanel>
           </div>
@@ -2409,7 +2425,7 @@ export function App() {
               hasWorkspace={!!currentRootPath}
               rootPath={currentRootPath}
               onOpenFile={(p) => void openFileAt(p)}
-              onOpenSettings={() => { setShowLanding(false); setShowSettings(true); }}
+              onOpenSettings={() => openSettingsAt('ai')}
             />
             </LazyPanel>
           </div>
@@ -2425,7 +2441,7 @@ export function App() {
 
       {compMenu && (
         <LazyPanel>
-          <CompletionMenu anchor={compMenu} onClose={() => setCompMenu(null)} onOpenSettings={() => { setShowLanding(false); setShowSettings(true); }} />
+          <CompletionMenu anchor={compMenu} onClose={() => setCompMenu(null)} onOpenSettings={() => openSettingsAt('ai')} />
         </LazyPanel>
       )}
 
@@ -2541,6 +2557,7 @@ export function App() {
                 <span className="status-item hidden @lg:inline-flex">{t('stSpaces').replace(/\d+/, String(tabSize))}</span>
                 <span className="status-item hidden @lg:inline-flex">UTF-8</span>
                 {!activeFile.diff && <StatusCompletion onOpenMenu={setCompMenu} />}
+                {!activeFile.diff && <StatusFormatter fileName={activeFile.name} onOpenSettings={() => openSettingsAt('formatOnSave')} />}
                 <StatusLsp fileName={activeFile.name} />
                 <span className="status-item">{activeFile.language ? languageLabel(activeFile.language) : t('stPlain')}</span>
               </>

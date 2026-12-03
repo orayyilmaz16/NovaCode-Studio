@@ -431,6 +431,27 @@ export const SCM_TEXT = {
   histCardCopy: {
     tr: "Karmayı kopyala", en: "Copy hash", de: "Hash kopieren", ru: "Копировать хеш", ar: "نسخ المعرّف", es: "Copiar hash", fr: "Copier le hash", az: "Hash-i kopyala",
   },
+  stFormatter: {
+    tr: "Biçimlendirici: Prettier · belgeyi biçimlendir (Shift+Alt+F)", en: "Formatter: Prettier · format document (Shift+Alt+F)", de: "Formatierer: Prettier · Dokument formatieren (Shift+Alt+F)", ru: "Форматтер: Prettier · форматировать документ (Shift+Alt+F)", ar: "المنسّق: Prettier · تنسيق المستند (Shift+Alt+F)", es: "Formateador: Prettier · formatear documento (Shift+Alt+F)", fr: "Formateur : Prettier · formater le document (Shift+Alt+F)", az: "Formatlayıcı: Prettier · sənədi formatla (Shift+Alt+F)",
+  },
+  stFmtOff: {
+    tr: "Kayıtta biçimlendirme kapalı", en: "Format on save is off", de: "Formatieren beim Speichern ist aus", ru: "Форматирование при сохранении выключено", ar: "التنسيق عند الحفظ متوقف", es: "Formatear al guardar está desactivado", fr: "Le formatage à l’enregistrement est désactivé", az: "Saxlayarkən formatlama söndürülüb",
+  },
+  stFmtBusy: {
+    tr: "Biçimlendiriliyor…", en: "Formatting…", de: "Wird formatiert …", ru: "Форматирование…", ar: "جارٍ التنسيق…", es: "Formateando…", fr: "Formatage…", az: "Formatlanır…",
+  },
+  stFmtDone: {
+    tr: "Biçimlendirildi", en: "Formatted", de: "Formatiert", ru: "Отформатировано", ar: "تم التنسيق", es: "Formateado", fr: "Formaté", az: "Formatlandı",
+  },
+  stFmtError: {
+    tr: "Biçimlendirilemedi (sözdizimi hatası ya da zaman aşımı); dosya olduğu gibi bırakıldı", en: "Could not format (syntax error or timeout); the file was left as is", de: "Formatieren nicht möglich (Syntaxfehler oder Zeitüberschreitung); Datei unverändert gelassen", ru: "Не удалось отформатировать (синтаксическая ошибка или тайм-аут); файл оставлен без изменений", ar: "تعذّر التنسيق (خطأ في الصياغة أو انتهت المهلة)؛ تُرك الملف كما هو", es: "No se pudo formatear (error de sintaxis o tiempo agotado); el archivo se dejó como estaba", fr: "Formatage impossible (erreur de syntaxe ou délai dépassé) ; le fichier est laissé tel quel", az: "Formatlamaq alınmadı (sintaksis xətası və ya vaxt aşımı); fayl olduğu kimi saxlanıldı",
+  },
+  stFmtNow: {
+    tr: "Şimdi biçimlendir", en: "Format now", de: "Jetzt formatieren", ru: "Форматировать сейчас", ar: "تنسيق الآن", es: "Formatear ahora", fr: "Formater maintenant", az: "İndi formatla",
+  },
+  stFmtSettings: {
+    tr: "Biçimlendirme ayarları", en: "Format settings", de: "Formatierungseinstellungen", ru: "Настройки форматирования", ar: "إعدادات التنسيق", es: "Ajustes de formato", fr: "Réglages de formatage", az: "Formatlama ayarları",
+  },
   histChangedFiles: {
     tr: "Değişen dosyalar", en: "Changed files", de: "Geänderte Dateien", ru: "Изменённые файлы", ar: "الملفات المتغيرة", es: "Archivos modificados", fr: "Fichiers modifiés", az: "Dəyişən fayllar",
   },

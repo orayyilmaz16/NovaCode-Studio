@@ -4,7 +4,8 @@ import { bindProblemDecorations, setProblemsMonaco, useFileProblems } from '../s
 import { FileTypeIcon } from './FileTypeIcon';
 import { bindDebugEditor } from '../services/debugEditor';
 import { bindLsp, setLspMonaco } from '../services/lspClient';
-import { setActiveEditor, releaseActiveEditor, addFlushHandler } from '../services/editorBridge';
+import { setActiveEditor, releaseActiveEditor, addFlushHandler, formatActiveDocument } from '../services/editorBridge';
+import { prettierParserFor } from '../services/formatter';
 import { getBindings, formatCombo } from '../services/keybindings';
 import type { GroupId } from '../services/splitLayout';
 import { setCursor } from '../services/cursorStore';
@@ -368,7 +369,10 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     const m = ed?.getModel?.();
     if (!ed || !m || !activeFile || activeFile.diff) return;
     // editorOptions zaten inlineSuggest'i içerir; büyük dosya kuralı yalnız üstüne yazar
-    ed.updateOptions(applyFileSize(editorOptions, { chars: m.getValueLength(), lines: m.getLineCount() }));
+    // Prettier'ın desteklediği dosyalarda biçimlendirme hep tüm dosya tek seferde yapılır: Monaco'nun satır/aralık bazlı
+    // yapıştırınca ve yazarken biçimlendirmesi kapatılır (karışık stil üretmesin)
+    const wholeFile = !!(activeFile.name && prettierParserFor(activeFile.name));
+    ed.updateOptions({ ...applyFileSize(editorOptions, { chars: m.getValueLength(), lines: m.getLineCount() }), ...(wholeFile ? { formatOnPaste: false, formatOnType: false } : {}) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editorInstance, activeFile?.id, editorOptions]);
 
@@ -736,6 +740,10 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
             onMount={(ed, mon) => {
               // Öneriyi satır satır kabul et (Tab = tümü, Ctrl+→ = kelime Monaco'da hazır)
               ed.addCommand(mon.KeyMod.CtrlCmd | mon.KeyMod.Alt | mon.KeyCode.RightArrow, () => ed.trigger('nova', 'editor.action.inlineSuggest.acceptNextLine', {}), 'inlineSuggestionVisible');
+              // Biçimlendirme kısayolları (Shift+Alt+F, Ctrl+K Ctrl+F "seçimi biçimlendir") Monaco'nun satır/aralık biçimlendiricisine değil,
+              // tüm dosyayı tek seferde biçimlendiren Prettier yoluna gider
+              ed.addCommand(mon.KeyMod.Shift | mon.KeyMod.Alt | mon.KeyCode.KeyF, () => { void formatActiveDocument(); });
+              ed.addCommand(mon.KeyMod.chord(mon.KeyMod.CtrlCmd | mon.KeyCode.KeyK, mon.KeyMod.CtrlCmd | mon.KeyCode.KeyF), () => { void formatActiveDocument(); });
               setEditorInstance(ed);
               if (focusedRef.current) setActiveEditor(ed);
               ed.onDidFocusEditorText(() => { setActiveEditor(ed); reportRef.current(); onFocusGroup?.(groupId); });

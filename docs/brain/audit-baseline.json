@@ -27,6 +27,11 @@
    "sev": "orta"
   },
   {
+   "k": "Q-I18N-HARD|src/components/StatusCursor.tsx",
+   "n": 1,
+   "sev": "orta"
+  },
+  {
    "k": "Q-I18N-HARD|src/components/TimelinePanel.tsx",
    "n": 1,
    "sev": "orta"
@@ -59,11 +64,6 @@
   {
    "k": "PERF-DYN-RE|src/services/testParse.ts",
    "n": 3,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/App.tsx",
-   "n": 1,
    "sev": "düşük"
   },
   {
@@ -123,6 +123,11 @@
   },
   {
    "k": "PERF-LS-WRITE|src/services/settings.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/settingsNav.ts",
    "n": 1,
    "sev": "düşük"
   },

@@ -27,6 +27,7 @@ import '../i18n/uiTextTheme'; // renk teması, ek vurgu ve yazı tipi metinleri
 import '../i18n/uiTextDev'; // hata ayıklama/terminal ayar metinleri (gecikmeli yüklenen ek sözlük)
 import { useSettingValue, useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
 import { getPalette } from '../services/palettes';
+import { peekSettingsTarget, clearSettingsTarget, SETTINGS_GOTO_EVENT } from '../services/settingsNav';
 import { useUpdate } from '../services/updateService';
 import { ErrorBoundary } from './ErrorBoundary';
 const KeybindingsEditor = lazy(() => import('./KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
@@ -236,7 +237,7 @@ const Row: React.FC<{ def: SettingDef; tag?: string }> = ({ def, tag }) => {
   const label = tk(`set_${def.id}`);
   const modified = value !== DEFAULTS[def.id];
   return (
-    <div className="flex flex-col @lg:flex-row items-start @lg:justify-between gap-2 @lg:gap-6 py-3 border-b border-nv-border/70 last:border-0">
+    <div data-setting={def.id} className="settings-row flex flex-col @lg:flex-row items-start @lg:justify-between gap-2 @lg:gap-6 py-3 border-b border-nv-border/70 last:border-0">
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 text-[13px] text-zinc-100">
           {modified && <span className="size-1.5 rounded-full bg-indigo-400 shrink-0" title={t('setModified')} />}
@@ -645,15 +646,39 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
   const collabUrl = String(useSettingValue('collabUrl'));
   const visKey = useSettingsSlice(SHOW_WHEN_IDS, selectVisKey);
   const countsKey = useSettingsSlice(ALL_IDS, selectCountsKey);
-  // Menüden (Yardım → Kısayollar/Hakkında) belirli kategoriyle açılabilir; bir kez okunur ve silinir.
-  const [cat, setCat] = useState(() => {
-    try {
-      const want = window.localStorage.getItem('nova.settings.category');
-      window.localStorage.removeItem('nova.settings.category');
-      if (want && ['shortcuts', 'about', 'ai', 'extensions', 'trust'].includes(want)) return want;
-    } catch { /* depolama kapalı */ }
-    return 'appearance';
-  });
+  // Başka bir yerden (menü, durum çubuğu, AI paneli…) belirli bir kategoriye ya da tek bir ayara yönlendirme: App `nova.settings.category`
+  // anahtarına kategori kimliği ya da ayar kimliği yazar. Ayar kimliği verilirse kategori açılır, satıra kaydırılır ve kısa süre vurgulanır.
+  const [cat, setCat] = useState(() => peekSettingsTarget()?.cat ?? 'appearance');
+  const [focus, setFocus] = useState<string | undefined>(() => peekSettingsTarget()?.focus);
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => { clearSettingsTarget(); }, []);
+  // Sayfa zaten açıkken yeni yönlendirme gelirse (ör. durum çubuğundan) aynı yolu izler
+  useEffect(() => {
+    const go = () => {
+      const tg = peekSettingsTarget();
+      clearSettingsTarget();
+      if (!tg) return;
+      setQuery('');
+      setCat(tg.cat);
+      setFocus(tg.focus);
+    };
+    window.addEventListener(SETTINGS_GOTO_EVENT, go);
+    return () => window.removeEventListener(SETTINGS_GOTO_EVENT, go);
+  }, []);
+  useEffect(() => {
+    if (!focus) return;
+    let off: ReturnType<typeof setTimeout> | undefined;
+    const raf = requestAnimationFrame(() => {
+      const el = mainRef.current?.querySelector<HTMLElement>(`[data-setting="${CSS.escape(focus)}"]`);
+      if (el) {
+        el.scrollIntoView({ block: 'center' });
+        el.setAttribute('data-flash', '');
+        off = setTimeout(() => el.removeAttribute('data-flash'), 2200);
+      }
+      setFocus(undefined);
+    });
+    return () => { cancelAnimationFrame(raf); if (off) clearTimeout(off); };
+  }, [focus, cat]);
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
 
@@ -674,7 +699,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
   const rows = SCHEMA.filter((d) => d.category === current.id && !d.hidden);
 
   return (
-    <div className="@container animate-fade-in flex flex-col flex-1 h-full min-w-0 bg-nv-editor select-none">
+    <div className="@container flex flex-col flex-1 h-full min-w-0 bg-nv-editor select-none">
       <header className="flex items-center gap-2 @md:gap-4 h-12 px-3 @md:px-6 border-b border-nv-border shrink-0">
         <h1 className="text-[15px] @md:text-[16px] font-normal text-zinc-100 whitespace-nowrap">{t('setTitle')}</h1>
         <div className="relative flex-1 min-w-0 max-w-[460px]">
@@ -719,7 +744,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
           })}
         </nav>
 
-        <main className="flex-1 min-w-0 min-h-0 overflow-y-auto px-3 @md:px-8 py-4 @md:py-5">
+        <main ref={mainRef} className="flex-1 min-w-0 min-h-0 overflow-y-auto px-3 @md:px-8 py-4 @md:py-5">
           <div className="max-w-[860px]">
             {matches ? (
               matches.length === 0 ? (
@@ -738,7 +763,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                 })
               )
             ) : (
-              <section key={current.id} className="animate-fade-in">
+              <section key={current.id}>
                 <h2 className="text-[20px] font-light text-zinc-100 mb-3">{tk(current.labelKey)}</h2>
                 {current.id === 'editor' && <EditorPreview />}
                 {rows.map((d, i) => (

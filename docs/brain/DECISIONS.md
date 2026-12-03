@@ -341,3 +341,21 @@ Karar: sağlık izlemesine Dependabot (malware dahil), code scanning ve secret s
 
 ## 02.12.2026 — Graphify GitHub App'i kayda geçti
 Karar: Graphify yalnız PR incelemesi yapan bir GitHub App olarak kabul edildi; repoya `.mcp.json` veya kod eklenmedi. Gerekçe: repo public ve uygulama verisi bu akışa girmiyor; etki `security-kvkk.md` "Geliştirme süreci" bölümünde. Açık iş: servisin sunucu konumu, saklama süresi ve DPA'sı kurucu tarafından doğrulanacak.
+
+## 03.12.2026 — Belge biçimlendirme Prettier ile
+Karar: `prettier` bağımlılığı eklendi (tarayıcı/standalone sürüm); biçimlendirme Monaco'nun yerleşik biçimlendiricisi yerine önce Prettier ile yapılır, desteklenmeyen dilde Monaco yedeği kalır. Gerekçe: Monaco Markdown/YAML/SCSS/LESS biçimlendirmez ve VS Code'daki Prettier eklentisinin yerini tutan yerel çözüm gerekiyordu. KVKK: işlem tamamen cihazda, kod dışarı gönderilmez. Ödünleşim: ayrıştırıcı paketleri dinamik chunk (bütçe içinde kaldı).
+
+## 03.12.2026 — Kayıtta biçimlendirme varsayılan açık, proje ayarı öncelikli
+Karar: `formatOnSave` varsayılanı `false` → `true` (kurucu isteği: Ctrl+S Prettier'ı tetiklesin). Gerekçe: görünür durum simgesi ve hover paneli ile açık/kapalı durumu her an belli; bozuk kodda dosyaya dokunulmaz ve kayıt engellenmez. Otomatik kayıt yine biçimlendirmez (imleç/metin oynamasın). Proje `.prettierrc`/`package.json` "prettier" alanı varsa genel ayarların önüne geçer; yalnız beyaz listedeki JSON seçenekleri okunur, eklenti/kod çalıştırılmaz (güvenlik gevşetilmedi). KVKK: tüm işlem yerelde, veri dışarı gitmez. Daha önce kendi ayarını kaydetmiş kullanıcıların değeri korunur.
+
+## 03.12.2026 — Ayara doğrudan yönlendirme, tüm dosya biçimlendirme, animasyonsuz gösterge
+Karar: (1) Ayarlara yönlendirme hedefi kategori ya da tek ayar kimliği olabilir; hedef ayara kaydırılır ve kısa süre sabit vurgulanır. Eski beyaz liste yüzünden `files` gibi kategoriler ilk sayfaya düşüyordu. (2) Biçimlendirme kısayolları (Shift+Alt+F, seçimi biçimlendir) Monaco'nun satır/aralık biçimlendiricisi yerine tüm dosyayı tek seferde biçimlendiren Prettier yoluna bağlandı; destekli dosyalarda yapıştırınca/yazarken biçimlendirme kapatıldı (karışık stil üretmesin). (3) Durum çubuğu biçimlendirici simgesi animasyonsuz: kurucu "düz olsun" dedi; durum yalnız simge biçimi ve renkle gösterilir. Bu, 03.12.2026 tarihli önceki animasyon kararının yerine geçer.
+
+## 04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz
+Karar: Biçimlendirme sonucu belgeye tüm aralık yerine yalnız değişen kısım olarak yazılır (ortak başlangıç/son ek atılır); imleç Prettier'ın eşlediği konuma konur, kaydırma korunur, yumuşak imleç/kaydırma işlem boyunca kapatılır. Gerekçe: tüm modeli değiştirmek imleci satır başına atıyor ve yumuşak imleç animasyonunu satırlar boyunca oynatıyordu (kurucu geri bildirimi). Ayarlar penceresinde açılış, sayfa ve kategori fade animasyonları kaldırıldı (kararlılık). Tek geri alma adımı ve "kullanıcı yazdıysa sonucu atma" kuralı korunur.
+
+## 04.12.2026 — Prettier TypeScript eklentisi için gecikmeli parça bütçesi
+Karar: `scripts/check-bundle.mjs` içinde `typescript-*.js` parçası için ham boyut sınırı 700 → 950 KB (gzip 230 KB aynı). Gerekçe: Prettier'ın TypeScript eklentisi (872 KB, gzip 204 KB) dinamik import ile yalnız ilk .ts/.tsx biçimlendirmesinde iner; açılış yoluna girmez, ama CI per-dosya ham bütçesini aşıp #243'ü açtı. Genel bütçe gevşetilmedi; başka parça için istisna eklenmez.
+
+## 04.12.2026 — dep-review.yml: pull_request_target yerine pull_request
+Karar: `.github/workflows/dep-review.yml` `pull_request_target`'tan `pull_request`'a geçti; yorum/etiket adımı `continue-on-error`. Gerekçe: GitHub herkese açık depolarda `pull_request_target` olayını varsayılan olarak kısıtlıyor ("configure an Actions policy" hatası); bu iş akışı yalnız package.json farkı okuyup yorum yazdığı için ayrıcalıklı olaya gerek yok ve depo güvenlik ayarı gevşetilmedi. Betik varsayılan daldan çıkış yapılır, PR kodu çalıştırılmaz. Bedel: Dependabot PR'ında jeton salt okunur olduğundan yorum/etiket yazılamaz; rapor iş özetinde görünür. Repo ayarlarını elle değiştirmek istenirse: Settings → Actions → General.
