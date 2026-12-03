@@ -5,6 +5,10 @@
 ### Desteklenen sürümler
 Yalnız en son yayınlanan sürüm (`main` dalı ve en güncel `vX.Y.Z` release'i) güvenlik düzeltmesi alır.
 
+<!-- supported:start -->
+Güncel sürüm / Current version: **v1.16.1** (güvenlik düzeltmesi alan tek sürüm / the only version receiving security fixes).
+<!-- supported:end -->
+
 | Sürüm | Destek |
 |---|---|
 | En son release | Evet |

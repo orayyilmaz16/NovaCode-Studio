@@ -35,12 +35,9 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 ## Doğrulama
 `node scripts/doc-sync.mjs check`, `npm run brain:check`. Kurallar değişirse bu dosya ve [[brain-maintenance]] birlikte güncellenir.
 
-## Üst belgeler: README.md, LICENSE, SECURITY.md (elle yürütülen kural, 03.12.2026)
-**Kural:** her istemde, yapılan değişiklik bu üç dosyayı etkiliyorsa tur bitmeden güncellenir. Etkilemiyorsa dokunulmaz (boş güncelleme yok).
-- **Otomatik değil:** hook, betik veya `doc-sync.mjs` denetimi eklenmez; ajan her turda kendi yargısıyla bakar. Kurucu kararı: otonomlaştırılmayacak.
-- **Hafızaya yazılmaz:** kural yalnız bu beyinde yaşar (kullanıcı hafızası değil).
-- **Ne zaman güncellenir:**
-  - `README.md`: özellik, komut, kurulum, gereksinim, ekran/ayar veya sürüm bilgisi değiştiyse.
-  - `SECURITY.md`: güvenlik modeli, desteklenen sürümler, bildirim kanalı, veri akışı/3. parti aktarım veya yeni koruma/yetki değiştiyse.
-  - `LICENSE`: yeni bağımlılık lisansı uyumsuzluğu, telif yılı veya sahip bilgisi değiştiyse. Lisans türü kurucu onayı olmadan değiştirilmez.
-- Güncelleme yapıldıysa [[LOG]] otomatik işler; karar gerektiren bir değişiklik varsa [[DECISIONS]]'a tarihli not düşülür.
+## Üst belgeler: README.md, SECURITY.md otonom; LICENSE onaylı (03.12.2026)
+**Kural:** her istemde değişiklik `README.md` veya `SECURITY.md` içeriğini etkiliyorsa tur bitmeden güncellenir; etkilemiyorsa dokunulmaz. `LICENSE` yalnız kurucu onayıyla değişir.
+- **Otomasyon (`scripts/top-docs.mjs`):** `<!-- latest:* -->` (README) ve `<!-- supported:* -->` (SECURITY) bloklarına `package.json` sürümünü yazar. `doc-sync.mjs stop` her tur sonunda, `release.mjs prepare` her sürüm hazırlığında çalıştırır. Elle: `node scripts/top-docs.mjs [check]`. Betik LICENSE'a hiç yazmaz.
+- **İçerik güncellemesi (ajan):** özellik, komut, kurulum, gereksinim, güvenlik modeli, veri akışı/3. parti aktarım veya destek politikası değiştiyse ajan README/SECURITY metnini kendisi günceller. `UserPromptSubmit` hatırlatması bunu her istemde söyler.
+- **LICENSE:** ajan değiştirmez, öneriyi kurucuya sorar. Çalışma ağacında değişmişse `auto-commit.mjs` onu commit dışı tutar ve "Onay bekliyor" yazar; kurucu elle commit eder.
+- Karar gerektiren değişiklik [[DECISIONS]]'a tarihli not olur; [[LOG]] otomatik işler. Kullanıcı hafızasına yazılmaz, kural yalnız beyindedir.

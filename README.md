@@ -10,6 +10,10 @@ Yerel yapay zekâ destekli, VS Code çizgisinde modern bir kod editörü. **Masa
 
 Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/orayyilmaz16/NovaCode-Studio/releases/latest)**. Sürüm notları Türkçe ve İngilizce yazılır.
 
+<!-- latest:start -->
+Şu anki sürüm: **v1.16.1** · [sürüm notları](https://github.com/orayyilmaz16/NovaCode-Studio/releases/tag/v1.16.1)
+<!-- latest:end -->
+
 | İşletim sistemi | Dosya |
 |---|---|
 | Windows 10/11 (x64) | `NovaCode-Studio-Setup-<sürüm>.exe` |

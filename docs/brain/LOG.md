@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 03.12.2026 15:11 · auto/20261203-120829
+<!-- sig:c2NyaXB0cy9hdXRvLWNvbW1pdC5tanMsc2NyaXB0 -->
+- Alan: [[brain-maintenance]], [[versioning]], [[ui-design]]
+- Kod (4): `scripts/auto-commit.mjs`, `scripts/doc-sync.mjs`, `scripts/release.mjs`, `scripts/top-docs.mjs`
+- Belge (3): `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`
+- Durum: ✓ belgelendi
+
 ## 03.12.2026 15:08 · auto/20261203-104200
 <!-- sig:fCxkb2NzL2JyYWluL0JSQUlOLm1kLGRvY3MvYnJh -->
 - Alan: —
@@ -273,12 +280,5 @@
 <!-- sig:c3JjL2NvbXBvbmVudHMvR2l0SGlzdG9yeS50c3gs -->
 - Alan: [[ui-design]]
 - Kod (1): `src/components/GitHistory.tsx`
-- Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 11:20 · auto/20261128-074543
-<!-- sig:c3JjL2NvbXBvbmVudHMvR2l0UGFuZWwudHN4LHws -->
-- Alan: [[git-github]]
-- Kod (1): `src/components/GitPanel.tsx`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
 - Durum: ✓ belgelendi

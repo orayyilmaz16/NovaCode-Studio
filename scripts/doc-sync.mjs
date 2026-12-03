@@ -151,7 +151,7 @@ if (MODE === "prompt") {
       additionalContext:
         "Belgeleme kuralı (otomatik, docs/brain/actions/doc-sync.md): bu istemde kod/ayar/davranış değişirse turu bitirmeden önce " +
         "(1) ilgili docs/brain/actions/<alan>.md, (2) karar varsa docs/brain/DECISIONS.md (tarihli), (3) kullanıcıya görünen değişiklikte CHANGELOG.md `Unreleased` tr+en, " +
-        "(4) yeni metinse 8 dil i18n güncelle. Stop hook eksikse turu bir kez engeller. docs/brain/LOG.md ve STATE.md otomatiktir, elle yazma.",
+        "(4) yeni metinse 8 dil i18n güncelle. (5) Değişiklik README.md veya SECURITY.md içeriğini etkiliyorsa (özellik, komut, kurulum, güvenlik modeli, veri akışı) bunları da otonom güncelle; LICENSE'a yalnız kurucu onayıyla dokun. Stop hook eksikse turu bir kez engeller. docs/brain/LOG.md ve STATE.md otomatiktir, elle yazma.",
     },
   });
   process.exit(0);
@@ -184,6 +184,8 @@ if (MODE === "stop") {
     const firstLine = (t) => String(t).split(/\r?\n/).find(Boolean) || "";
     try { status += " · " + firstLine(run(process.execPath, ["scripts/release.mjs", "prepare"])); } catch (e) { status += " · sürüm hazırlanamadı: " + firstLine(e.stderr || e.message); }
   }
+  // README.md/SECURITY.md sürüm blokları (LICENSE'a dokunmaz). Kural: docs/brain/actions/doc-sync.md
+  try { run(process.execPath, ["scripts/top-docs.mjs"]); } catch { /* üst belge senkronu akışı durdurmaz */ }
   try { writeLog(a, status); } catch { /* günlük yazılamadıysa akış durmaz */ }
   try { execFileSync(process.execPath, ["scripts/auto-commit.mjs"], { stdio: ["ignore", "inherit", "inherit"] }); } catch { /* auto-commit kendi raporunu verir */ }
 }

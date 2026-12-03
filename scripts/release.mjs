@@ -255,6 +255,9 @@ function applyPrepare(p) {
   rows.push(versionRow(next, date, levelName, `${summaryCounts({ tr, en })}: ${firstSentence([...en].sort((x, y) => CATS.findIndex(([t]) => t.includes(x.tag)) - CATS.findIndex(([t]) => t.includes(y.tag)))[0]?.text ?? "update")}`));
   writeVersions(rows);
 
+  // README.md ve SECURITY.md sürüm blokları (LICENSE'a dokunulmaz)
+  try { execFileSync(process.execPath, ["scripts/top-docs.mjs"], { stdio: "ignore" }); } catch { /* üst belge güncellenemediyse sürüm hazırlığı durmaz */ }
+
   // Ajan sözleşmeleri: CLAUDE.md ve AGENT.md sürüm blokları
   const link = `\`release-notes/v${next}.md\``;
   replaceBlock("CLAUDE.md", "version", `Güncel sürüm: **v${next}** (${levelName}, ${date}) · notlar: ${link} · geçmiş: \`docs/brain/VERSIONS.md\` · kural: \`docs/brain/actions/versioning.md\`. Bu blok \`scripts/release.mjs\` ile otomatik güncellenir, elle yazma.`);
