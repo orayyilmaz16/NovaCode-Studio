@@ -4,10 +4,8 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.16.0** (minor, 03.12.2026) · notlar `release-notes/v1.16.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: MCP: görsel ve cihaz kodu
-- Yeni özellikler: MCP: kaynak şablonları
-- Düzeltmeler: Büyük depoda donma giderildi
+**Son sürüm v1.16.1** (patch, 03.12.2026) · notlar `release-notes/v1.16.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: MCP hızlı kenar çubuğu
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)

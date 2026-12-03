@@ -4,11 +4,17 @@
 
 ### tr
 
-- [feat] **MCP hızlı kenar çubuğu:** Etkinlik çubuğuna MCP simgesi ve paneli eklendi: sunucu durumu, tek tıkla başlat/durdur/güven/giriş, araç listesi, ayarlara kısayol. Rozet çalışan ya da ilgi bekleyen sunucu sayısını gösterir. Görünüm menüsü ve komut paletinde de var.
-
 ### en
 
-- [feat] **MCP quick sidebar:** The activity bar now has an MCP icon and panel: server status, one-click start/stop/trust/sign-in, tool list, and a shortcut to settings. The badge shows running servers or those needing attention. Also available in the View menu and command palette.
+## 1.16.1 - 03.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **MCP hızlı kenar çubuğu:** Etkinlik çubuğuna MCP simgesi ve paneli eklendi: sunucu durumu, tek tıkla başlat/durdur/güven/giriş, araç listesi, ayarlara kısayol. Rozet çalışan ya da ilgi bekleyen sunucu sayısını gösterir. Görünüm menüsü ve komut paletinde de var.
+
+### English
+#### New features
+- **MCP quick sidebar:** The activity bar now has an MCP icon and panel: server status, one-click start/stop/trust/sign-in, tool list, and a shortcut to settings. The badge shows running servers or those needing attention. Also available in the View menu and command palette.
 
 ## 1.16.0 - 03.12.2026
 <!-- level: minor -->
