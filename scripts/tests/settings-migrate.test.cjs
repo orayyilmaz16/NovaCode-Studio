@@ -56,12 +56,22 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
 
     // 6) Kayıt sürümü v4 yazılır; kayıt yoksa yeni varsayılanlar (Hızlı)
     m.saveSettings({ values: s });
-    ok(JSON.parse(store.get(KEY)).v === 4, 'kayıt v4 olarak yazılır');
+    ok(JSON.parse(store.get(KEY)).v === 5, 'kayıt v5 olarak yazılır');
     store.clear();
     s = m.loadSettings().values;
     ok(s.aiCompletionDelay === 100 && s.aiCompletionCooldown === 100 && s.aiCompletionEffort === 'fast' && s.aiCompletionModel === 'qwen2.5-coder:0.5b' && s.aiAskModel === 'qwen2.5-coder:7b', 'kayıt yokken varsayılanlar: Hızlı profil, tamamlama 0.5b, sohbet 7b');
     ok(m.sanitizeAll({ aiCompletionDelay: -5 }).aiCompletionDelay === 0 && m.sanitizeAll({ aiCompletionDelay: 99999 }).aiCompletionDelay === 3000, 'tamamlama süresi sınırı 0–3000 ms');
     ok(m.sanitizeAll({ aiCompletionEffort: 'instant' }).aiCompletionEffort === 'instant' && m.sanitizeAll({ aiCompletionEffort: 'bogus' }).aiCompletionEffort === 'fast', 'Anında profili geçerli, bilinmeyen değer varsayılana döner');
+
+    // v5: kayıtta biçimlendirme. Eski kayıt varsayılanı (false) da yazdığı için kapalı kalıyordu; v5'e geçişte açılır, sonra bilinçli kapatma korunur
+    store.set(KEY, JSON.stringify({ v: 4, values: { formatOnSave: false, fontSize: 15 } }));
+    s = m.loadSettings().values;
+    ok(s.formatOnSave === true && s.fontSize === 15, 'v4 kayıtta formatOnSave=false → true (Ctrl+S biçimlendirir), ilgisiz ayar korunur');
+    store.set(KEY, JSON.stringify({ v: 5, values: { formatOnSave: false } }));
+    ok(m.loadSettings().values.formatOnSave === false, 'v5 kayıtta bilinçli kapatma korunur');
+    store.set(KEY, JSON.stringify({ v: 4, values: { formatOnSave: true } }));
+    ok(m.loadSettings().values.formatOnSave === true, 'zaten açık olan açık kalır');
+    ok(m.DEFAULTS.formatOnSave === true, 'varsayılan açık');
   } finally {
     await vite.close();
   }
