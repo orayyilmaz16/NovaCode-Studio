@@ -84,3 +84,6 @@ Editör sütunu `flex-col`; sekme çubuğu (`h-[38px]`) ve yol çubuğu (`h-[22p
 
 ## Alt panel sekme geçişi (22.11.2026)
 `animate-pane-in` (`paneIn`): içerik `--pane-dir` (±1) yönünde 12 px kayarak ve solarak girer, `--dur-base`; RTL'de `--pane-flip: -1` ile aynalanır. Kayan sekme hapı (`Terminal.tsx`) `transform` + `width` geçirir: kural 2'nin bilinçli istisnası (tek küçük öğe, içerik düzenini etkilemez; hap ölçüsü sekme genişliğine uymalı, `scaleX` köşeyi bozardı). Süreler jeton; `data-motion="off"` ve reduced-motion sıfırlar.
+
+## Ayarlar kategori ve çip geçişi (04.12.2026)
+`SettingsPage`: kategori içeriği `settings-pane` (yalnız opaklık, `--dur-slow`), bölmeler `settings-group` (`panelUp`, `--i` × `--stagger`, en çok 6 basamak) ile sırayla yükselir; pencerenin kendisi hâlâ animasyonsuz açılır (kararlılık). Kategori düğmesi `settings-cat`: etkin öğede `inset-inline-start` vurgu çizgisi `scaleY` + `--ease-spring` ile büyür (RTL güvenli). Çip `settings-chip`: hover zemin, basınca `scale(.96)`; tıklayınca `goGroup` yumuşak kaydırır (reduced-motion / `data-motion="off"` ise anında) ve ulaşılan bölmenin başlığı `data-hit` ile bir kez parlar. Kategori değişince `main` başa kayar. `.settings-row[data-flash]` zemini `--dur-slow` ile solar. Hepsi jeton; sabit ms yok.

@@ -708,7 +708,16 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
     return out.filter((b) => b.shown > 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current.id, visKey]);
-  const goGroup = (g: string) => mainRef.current?.querySelector<HTMLElement>(`[data-group="${CSS.escape(g)}"]`)?.scrollIntoView({ block: 'start' });
+  const goGroup = (g: string) => {
+    const el = mainRef.current?.querySelector<HTMLElement>(`[data-group="${CSS.escape(g)}"]`);
+    if (!el) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
+    el.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    el.setAttribute('data-hit', '');
+    window.setTimeout(() => el.removeAttribute('data-hit'), 1700);
+  };
+  // Kategori değişince içerik başa döner
+  useEffect(() => { mainRef.current?.scrollTo({ top: 0 }); }, [cat]);
 
   return (
     <div className="@container flex flex-col flex-1 h-full min-w-0 bg-nv-editor select-none">
@@ -744,7 +753,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                 }}
                 aria-current={active ? 'page' : undefined}
                 ref={active ? (el) => el?.scrollIntoView({ inline: 'center', block: 'nearest' }) : undefined}
-                className={`@2xl:w-full shrink-0 flex items-center gap-2.5 h-8 px-2.5 rounded text-[13px] text-start whitespace-nowrap transition-colors ${
+                className={`settings-cat @2xl:w-full shrink-0 flex items-center gap-2.5 h-8 px-2.5 rounded text-[13px] text-start whitespace-nowrap ${
                   active ? 'bg-nv-active text-zinc-50' : 'text-zinc-400 hover:bg-nv-hover hover:text-zinc-200'
                 }`}
               >
@@ -775,20 +784,20 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                 })
               )
             ) : (
-              <section key={current.id}>
+              <section key={current.id} className="settings-pane">
                 <h2 className="text-[20px] font-light text-zinc-100 mb-3">{tk(current.labelKey)}</h2>
                 {current.id === 'editor' && <EditorPreview />}
                 {blocks.filter((x) => x.g).length > 1 && (
                   <nav aria-label={tk(current.labelKey)} className="mb-5 flex flex-wrap gap-1.5">
                     {blocks.filter((x) => x.g).map((x) => (
-                      <button key={x.g} type="button" onClick={() => goGroup(x.g as string)} className="h-6 px-2.5 rounded-full border border-nv-border text-[11.5px] text-zinc-400 hover:text-zinc-100 hover:border-zinc-600">
+                      <button key={x.g} type="button" onClick={() => goGroup(x.g as string)} className="settings-chip h-6 px-2.5 rounded-full border border-nv-border text-[11.5px] text-zinc-400 hover:text-zinc-100 hover:border-zinc-600">
                         {tk(x.g as string)}
                       </button>
                     ))}
                   </nav>
                 )}
                 {blocks.map((blk, bi) => (
-                  <section key={blk.g ?? `_${bi}`} data-group={blk.g} className="mb-6 scroll-mt-4">
+                  <section key={blk.g ?? `_${bi}`} data-group={blk.g} className="settings-group mb-6 scroll-mt-4" style={{ ['--i' as string]: Math.min(bi, 6) } as React.CSSProperties}>
                     {blk.g && (
                       <h3 className="mb-1.5 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">
                         {tk(blk.g)}

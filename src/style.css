@@ -926,7 +926,23 @@ button.status-item:hover {
 :root:dir(rtl) .fmt-switch[aria-checked="true"] > span { transform: translateX(-12px); }
 
 /* Ayarlara yönlendirilen satır: kısa süre sabit vurgu (animasyonsuz; JS 2,2 sn sonra özniteliği kaldırır) */
+.settings-row { transition: background-color var(--dur-slow) var(--ease-out-soft); }
 .settings-row[data-flash] { background: var(--active-overlay); }
+/* Ayar kategorisi geçişi: içerik yumuşakça yükselir, bölmeler sırayla gelir (--i en çok 6) */
+.settings-pane { animation: settingsFade var(--dur-slow) var(--ease-out-soft) both; }
+@keyframes settingsFade { from { opacity: 0; } to { opacity: 1; } }
+.settings-group { animation: panelUp var(--dur-enter) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+/* Kategori gezinmesi: etkin öğede vurgu çizgisi büyür */
+.settings-cat { position: relative; transition: background-color var(--dur-base) var(--ease-out-soft), color var(--dur-base) var(--ease-out-soft); }
+.settings-cat::before { content: ''; position: absolute; inset-block: 25%; inset-inline-start: 0; width: 2px; border-radius: 2px; background: var(--color-indigo-400, currentColor); transform: scaleY(0); transition: transform var(--dur-base) var(--ease-spring); }
+.settings-cat[aria-current='page']::before { transform: scaleY(1); }
+/* Hızlı ayar çipleri */
+.settings-chip { transition: color var(--dur-fast) var(--ease-out-soft), border-color var(--dur-fast) var(--ease-out-soft), background-color var(--dur-fast) var(--ease-out-soft), transform var(--dur-fast) var(--ease-out-soft); }
+.settings-chip:hover { background: var(--active-overlay); }
+.settings-chip:active { transform: scale(0.96); }
+/* Çipe basınca ulaşılan bölmenin başlığı kısa süre parlar */
+.settings-group[data-hit] > h3 { animation: settingsHit var(--dur-loop) var(--ease-out-soft); }
+@keyframes settingsHit { 0% { opacity: 0.35; } 30% { opacity: 1; } 100% { opacity: 1; } }
 
 /* ---- Yapay zekâ commit düğmesi (AiCommitButton.tsx; durum kararı services/aiCommitButton.ts) ----
    Yalnız transform/opacity ve hareket jetonları. "Azaltılmış hareket" ve "Animasyonlar kapalı" kuralları (yukarıda) bunları durdurur.
