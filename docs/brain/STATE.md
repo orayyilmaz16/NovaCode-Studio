@@ -209,7 +209,7 @@
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 205 |
-| `scripts/auto-commit.mjs` | 233 |
+| `scripts/auto-commit.mjs` | 236 |
 | `scripts/auto-fix-brain.mjs` | 100 |
 | `scripts/autopilot-lib.mjs` | 277 |
 | `scripts/backfill-overlay.mjs` | 19 |
@@ -220,16 +220,17 @@
 | `scripts/dep-changelog.mjs` | 52 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 233 |
-| `scripts/doc-sync.mjs` | 189 |
+| `scripts/doc-sync.mjs` | 191 |
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 674 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 102 |
-| `scripts/release.mjs` | 293 |
+| `scripts/release.mjs` | 296 |
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/sprint-cadence.mjs` | 101 |
+| `scripts/top-docs.mjs` | 29 |
 
 ### Testler
 | Dosya | Satır |

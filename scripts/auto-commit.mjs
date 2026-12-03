@@ -24,6 +24,7 @@ const tryGit = (...a) => { try { return git(...a); } catch { return null; } };
 const tryGh = (...a) => { try { return gh(...a); } catch { return null; } };
 
 const EXCLUDE = /^(dist-electron\/|release\/|build\/|node_modules\/)/;
+const NEEDS_APPROVAL = /^LICENSE(\.[a-z]+)?$/i; // kurucu onayı olmadan commit edilmez (03.12.2026 kararı)
 const RISKY = /(^|\/)(\.env(?!\.(example|sample|template)$)(\..*)?|.*\.(pem|key|pfx|p12)|id_rsa.*|credentials.*)$/i; // .env.example/.sample/.template yer tutucu şablonudur (sır içermez)
 
 const DRY = process.env.NOVA_AUTO_DRY === "1"; // kuru çalıştırma: karar verir ama hiçbir şeyi değiştirmez (test için)
@@ -146,7 +147,9 @@ try {
     process.exit(0);
   }
 
-  const files = paths.filter((p) => !EXCLUDE.test(p));
+  const held = paths.filter((p) => NEEDS_APPROVAL.test(p));
+  if (held.length) say(`Onay bekliyor, commit edilmedi: ${held.join(", ")} (kurucu onayı gerekir)`);
+  const files = paths.filter((p) => !EXCLUDE.test(p) && !NEEDS_APPROVAL.test(p));
   let subject = "";
   let list = [];
   let stat = "";

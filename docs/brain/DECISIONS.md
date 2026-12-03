@@ -401,5 +401,5 @@ Karar: (1) Donma kök nedeni arayüz iş parçacığında Prettier + `git status
 ## 04.12.2026 — MCP hızlı kenar çubuğu
 Karar: MCP etkinlik çubuğuna ve kenar çubuğuna alındı. Durum, `App` state'ine konmadı; ayrı dış depo (`mcpStore`) + `useSyncExternalStore` ile yalnız rozet/panel yeniden çizilir (App büyük ve yenileme maliyetli). Yeni analitik olayı eklenmedi (`mcp` sekmesi sayılmaz). Web sürümünde (mcp API yok) simge gösterilmez.
 
-## 03.12.2026 — README, LICENSE, SECURITY her istemde kontrol (elle, otomasyonsuz)
-Karar: Her istemde değişiklik bu üç dosyayı etkiliyorsa güncellenir, etkilemiyorsa dokunulmaz. Hook/betik eklenmedi ve kullanıcı hafızasına yazılmadı; kural yalnız beyinde ([[doc-sync]]) belgelendi. Neden: kurucu otonomlaştırma istemedi; gereksiz commit gürültüsü ve LICENSE gibi hukuki dosyaların habersiz değişmesi riski. Geri dönüş: bölüm silinirse önceki davranış.
+## 03.12.2026 — README ve SECURITY otonom, LICENSE onaylı
+Karar: README.md ve SECURITY.md her turda otomatik tutulur: sürüm blokları `scripts/top-docs.mjs` ile (Stop hook ve sürüm hazırlığı), içerik değişikliği ajan tarafından; istemde hatırlatma eklendi. LICENSE'a ajan ve betik dokunmaz; değişmişse auto-commit onu commit dışı bırakır, kurucu onaylar. Neden: kurucu ilk kuralı sonradan otomasyona çevirdi, hukuki dosya ise onaya bağlı kaldı. Geri dönüş: Stop hook'taki `top-docs` çağrısı ve `NEEDS_APPROVAL` satırı kaldırılırsa önceki davranış. Kullanıcı hafızasına yazılmadı. Detay: [[doc-sync]].
