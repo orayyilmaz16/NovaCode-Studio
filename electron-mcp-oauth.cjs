@@ -1,0 +1,175 @@
+'use strict';
+// MCP uzak sunucuları için OAuth 2.1 istemcisi (MCP yetkilendirme belirtimi): 401 → korumalı kaynak üst verisi (RFC 9728) →
+// yetkilendirme sunucusu üst verisi (RFC 8414) → dinamik istemci kaydı (RFC 7591) → PKCE S256 yetki kodu akışı (loopback yönlendirme)
+// → token + yenileme token'ı. Saf Node: tarayıcı açma (`openUrl`) ve şifreli depo (`store`) dışarıdan verilir (test edilebilir).
+// Güvenlik: durum (`state`) ve PKCE zorunlu; uç noktalar https (yalnız sunucunun kendisi yerelse loopback http) ve özel ağ adresi olamaz
+// (SSRF); token günlüğe/arayüze verilmez; yönlendirme dinleyicisi yalnız 127.0.0.1, tek kullanımlık ve zaman aşımlı.
+const http = require('http');
+const crypto = require('crypto');
+
+const b64u = (buf) => Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
+
+/** IP değişmezi özel/yerel ağdaysa true (alan adları burada çözülmez; belgelenen sınır). */
+function isPrivateHost(host) {
+  const h = host.toLowerCase();
+  if (LOOPBACK.has(h) || h.endsWith('.local') || h.endsWith('.internal')) return true;
+  const m = /^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(h);
+  if (m) { const [a, b] = [Number(m[1]), Number(m[2])]; return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168); }
+  return /^\[?(fc|fd|fe80)/i.test(h);
+}
+
+class OAuthError extends Error {
+  constructor(code, message) { super(message || code); this.code = code; }
+}
+
+class McpOAuth {
+  /** store: { get(key) → obj|null, set(key, obj), del(key) } (zaman uyumsuz olabilir) */
+  constructor({ fetchImpl, openUrl, store, now = () => Date.now(), clientName = 'NovaCode Studio' }) {
+    this.fetch = fetchImpl || ((...a) => fetch(...a));
+    this.openUrl = openUrl;
+    this.store = store;
+    this.now = now;
+    this.clientName = clientName;
+    this.flights = new Map();
+  }
+
+  /** Uç nokta adresi doğrulaması: https; yalnız sunucu yerelse loopback http; yerel sunucu değilse özel ağ yasak. */
+  checkUrl(raw, serverUrl) {
+    let u;
+    try { u = new URL(String(raw)); } catch { throw new OAuthError('bad-url', 'geçersiz adres'); }
+    const serverLocal = LOOPBACK.has(new URL(serverUrl).hostname);
+    if (u.username || u.password) throw new OAuthError('bad-url', 'kimlik bilgili adres');
+    if (u.protocol === 'https:' || (u.protocol === 'http:' && serverLocal && LOOPBACK.has(u.hostname))) {
+      if (!serverLocal && isPrivateHost(u.hostname)) throw new OAuthError('private', 'özel ağ adresi reddedildi');
+      return u;
+    }
+    throw new OAuthError('bad-url', 'https gerekli');
+  }
+
+  async getJson(url, serverUrl) {
+    this.checkUrl(url, serverUrl);
+    const res = await this.fetch(url, { headers: { accept: 'application/json' }, redirect: 'error' });
+    if (!res.ok) throw new OAuthError('discovery', `HTTP ${res.status}`);
+    const j = await res.json();
+    if (!isObj(j)) throw new OAuthError('discovery', 'geçersiz üst veri');
+    return j;
+  }
+
+  async discover(serverUrl, challenge) {
+    const origin = new URL(serverUrl).origin;
+    let prmUrl = '';
+    const m = /resource_metadata="([^"]+)"/i.exec(challenge || '');
+    if (m) prmUrl = m[1];
+    let asBase = origin;
+    try {
+      const prm = await this.getJson(prmUrl || `${origin}/.well-known/oauth-protected-resource`, serverUrl);
+      if (Array.isArray(prm.authorization_servers) && typeof prm.authorization_servers[0] === 'string') asBase = prm.authorization_servers[0];
+    } catch (e) { if (e.code === 'private' || e.code === 'bad-url') throw e; /* üst veri yoksa sunucu kendi yetkilendirme sunucusudur */ }
+    const base = new URL(this.checkUrl(asBase, serverUrl).toString());
+    let meta = null;
+    for (const p of ['/.well-known/oauth-authorization-server', '/.well-known/openid-configuration']) {
+      try { meta = await this.getJson(base.origin + p + (base.pathname !== '/' ? base.pathname.replace(/\/$/, '') : ''), serverUrl); break; } catch (e) { if (e.code === 'private' || e.code === 'bad-url') throw e; }
+    }
+    if (!meta) meta = { authorization_endpoint: base.origin + '/authorize', token_endpoint: base.origin + '/token', registration_endpoint: base.origin + '/register' }; // belirtim varsayılanları
+    for (const k of ['authorization_endpoint', 'token_endpoint']) this.checkUrl(meta[k], serverUrl);
+    if (meta.registration_endpoint) this.checkUrl(meta.registration_endpoint, serverUrl);
+    if (Array.isArray(meta.code_challenge_methods_supported) && !meta.code_challenge_methods_supported.includes('S256')) throw new OAuthError('pkce', 'sunucu PKCE S256 desteklemiyor');
+    return { issuer: String(meta.issuer || base.origin), authorization_endpoint: meta.authorization_endpoint, token_endpoint: meta.token_endpoint, registration_endpoint: meta.registration_endpoint || '' };
+  }
+
+  async register(meta, redirectUri, serverUrl) {
+    if (!meta.registration_endpoint) throw new OAuthError('no-client', 'sunucu dinamik kayıt sunmuyor; yapılandırmaya oauth.clientId ekle');
+    this.checkUrl(meta.registration_endpoint, serverUrl);
+    const res = await this.fetch(meta.registration_endpoint, {
+      method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, redirect: 'error',
+      body: JSON.stringify({ client_name: this.clientName, redirect_uris: [redirectUri], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], token_endpoint_auth_method: 'none' })
+    });
+    if (!res.ok) throw new OAuthError('register', `kayıt reddedildi (HTTP ${res.status})`);
+    const j = await res.json();
+    if (!isObj(j) || typeof j.client_id !== 'string') throw new OAuthError('register', 'geçersiz kayıt yanıtı');
+    return j.client_id;
+  }
+
+  async tokenRequest(meta, params, serverUrl) {
+    this.checkUrl(meta.token_endpoint, serverUrl);
+    const res = await this.fetch(meta.token_endpoint, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' }, body: new URLSearchParams(params).toString(), redirect: 'error' });
+    let j = null;
+    try { j = await res.json(); } catch { /* gövde yok */ }
+    if (!res.ok || !isObj(j) || typeof j.access_token !== 'string') throw new OAuthError('token', `token alınamadı (${(isObj(j) && j.error) || 'HTTP ' + res.status})`);
+    if (j.token_type && String(j.token_type).toLowerCase() !== 'bearer') throw new OAuthError('token', 'desteklenmeyen token türü');
+    return j;
+  }
+
+  /** Tarayıcıyla yetkilendirir; token'ları depoya yazar. Aynı anahtar için eşzamanlı çağrılar tek akışa katılır. */
+  authorize(key, serverUrl, { challenge = '', clientId = '', scope = '', timeoutMs = 180000 } = {}) {
+    if (this.flights.has(key)) return this.flights.get(key);
+    const p = this.doAuthorize(key, serverUrl, { challenge, clientId, scope, timeoutMs }).finally(() => this.flights.delete(key));
+    this.flights.set(key, p);
+    return p;
+  }
+
+  async doAuthorize(key, serverUrl, { challenge, clientId, scope, timeoutMs }) {
+    const meta = await this.discover(serverUrl, challenge);
+    const verifier = b64u(crypto.randomBytes(48));
+    const state = b64u(crypto.randomBytes(24));
+    // Yönlendirme dinleyicisi: yalnız 127.0.0.1, rastgele port, tek kullanımlık
+    let finish;
+    const done = new Promise((resolve, reject) => { finish = { resolve, reject }; });
+    const srv = http.createServer((req, res) => {
+      const u = new URL(req.url, 'http://127.0.0.1');
+      if (u.pathname !== '/callback') { res.writeHead(404); return res.end(); }
+      const ok = u.searchParams.get('state') === state && u.searchParams.get('code') && !u.searchParams.get('error');
+      res.writeHead(ok ? 200 : 400, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+      res.end(`<!doctype html><meta charset="utf-8"><title>NovaCode</title><body style="font:15px system-ui;padding:2rem">${ok ? 'Giriş tamam. Bu sekmeyi kapatabilirsin.' : 'Giriş başarısız. NovaCode\'a dön ve yeniden dene.'}</body>`);
+      if (ok) finish.resolve(u.searchParams.get('code')); else finish.reject(new OAuthError('state', u.searchParams.get('error') || 'durum eşleşmedi'));
+    });
+    await new Promise((resolve, reject) => { srv.once('error', reject); srv.listen(0, '127.0.0.1', resolve); });
+    const redirectUri = `http://127.0.0.1:${srv.address().port}/callback`;
+    const timer = setTimeout(() => finish.reject(new OAuthError('timeout', 'giriş zaman aşımına uğradı')), timeoutMs);
+    if (timer.unref) timer.unref();
+    try {
+      const id = clientId || (await this.register(meta, redirectUri, serverUrl));
+      const url = new URL(meta.authorization_endpoint);
+      url.search = new URLSearchParams({ response_type: 'code', client_id: id, redirect_uri: redirectUri, state, code_challenge: b64u(crypto.createHash('sha256').update(verifier).digest()), code_challenge_method: 'S256', resource: new URL(serverUrl).origin + new URL(serverUrl).pathname, ...(scope ? { scope } : {}) }).toString();
+      if (!(await this.openUrl(url.toString()))) throw new OAuthError('browser', 'tarayıcı açılamadı');
+      const code = await done;
+      const tok = await this.tokenRequest(meta, { grant_type: 'authorization_code', code, redirect_uri: redirectUri, client_id: id, code_verifier: verifier, resource: new URL(serverUrl).origin + new URL(serverUrl).pathname }, serverUrl);
+      await this.save(key, { clientId: id, tokenEndpoint: meta.token_endpoint, issuer: meta.issuer, access: tok.access_token, refresh: typeof tok.refresh_token === 'string' ? tok.refresh_token : '', expiresAt: tok.expires_in ? this.now() + Number(tok.expires_in) * 1000 : 0, scope });
+      return true;
+    } finally {
+      clearTimeout(timer);
+      srv.close();
+      if (srv.closeAllConnections) srv.closeAllConnections();
+    }
+  }
+
+  async save(key, rec) { await this.store.set(key, rec); }
+
+  /** Geçerli erişim token'ı; süresi dolduysa yeniler; yoksa/yenilenemezse null. */
+  async getAccessToken(key, serverUrl) {
+    const rec = await this.store.get(key);
+    if (!rec || !rec.access) return null;
+    if (!rec.expiresAt || rec.expiresAt - this.now() > 30000) return rec.access;
+    return (await this.refresh(key, serverUrl)) ? (await this.store.get(key)).access : null;
+  }
+
+  async refresh(key, serverUrl) {
+    const rec = await this.store.get(key);
+    if (!rec || !rec.refresh) { await this.store.del(key); return false; }
+    try {
+      const tok = await this.tokenRequest({ token_endpoint: rec.tokenEndpoint }, { grant_type: 'refresh_token', refresh_token: rec.refresh, client_id: rec.clientId, resource: new URL(serverUrl).origin + new URL(serverUrl).pathname }, serverUrl);
+      await this.save(key, { ...rec, access: tok.access_token, refresh: typeof tok.refresh_token === 'string' ? tok.refresh_token : rec.refresh, expiresAt: tok.expires_in ? this.now() + Number(tok.expires_in) * 1000 : 0 });
+      return true;
+    } catch {
+      await this.store.del(key); // yenileme reddedildi: yeniden giriş gerekir
+      return false;
+    }
+  }
+
+  async has(key) { const r = await this.store.get(key); return !!(r && r.access); }
+  async logout(key) { await this.store.del(key); }
+}
+
+module.exports = { McpOAuth, OAuthError, isPrivateHost, b64u };

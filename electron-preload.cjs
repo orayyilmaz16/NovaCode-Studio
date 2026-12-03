@@ -22,11 +22,21 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getConfig: () => ipcRenderer.invoke('mcp:getConfig'),
     saveConfig: (text) => ipcRenderer.invoke('mcp:saveConfig', text),
     report: () => ipcRenderer.invoke('mcp:report'),
+    login: (id) => ipcRenderer.invoke('mcp:login', id),
+    logout: (id) => ipcRenderer.invoke('mcp:logout', id),
+    readResource: (id, uri) => ipcRenderer.invoke('mcp:readResource', id, uri),
+    getPrompt: (id, name, args) => ipcRenderer.invoke('mcp:getPrompt', id, name, args),
     onEvent: (cb) => {
       const h = (_e, ev) => cb(ev);
       ipcRenderer.on('mcp:event', h);
       return () => ipcRenderer.removeListener('mcp:event', h);
     }
+  },
+  // NovaCode'u MCP sunucusu olarak dışa açma (kapalı varsayılan, yalnız 127.0.0.1 + token)
+  mcpHost: {
+    status: () => ipcRenderer.invoke('mcphost:status'),
+    enable: (on) => ipcRenderer.invoke('mcphost:enable', on),
+    rotate: () => ipcRenderer.invoke('mcphost:rotate')
   },
   // Dil sunucuları (LSP): Python, Rust, Go, C/C++ vb. (yalnız kullanıcının PATH'indeki sunucular)
   lsp: {

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, protocol, net } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, protocol, net, safeStorage } = require('electron');
 
 // Tek örnek kilidi EN BAŞTA: ikinci örnek ağır modülleri yüklemeden hemen çıkar (P-20).
 if (!app.requestSingleInstanceLock()) {
@@ -782,6 +782,7 @@ localHistory.register({ ipcMain, fromMain });
 let debugModule = null;
 let lspModule = null;
 let aiModule = null;
+let mcpHost = null; // NovaCode'u MCP sunucusu olarak açan modül (kapalı gelir)
 let mcpManager = null; // MCP istemcisi (docs/brain/actions/mcp.md)
 let deferredLoaded = false;
 function registerDeferredModules() {
@@ -794,11 +795,14 @@ function registerDeferredModules() {
   debugModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   lspModule = require('./electron-lsp.cjs');
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
-  mcpManager = require('./electron-mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData') });
+  const { McpOAuth } = require('./electron-mcp-oauth.cjs');
+  const oauth = new McpOAuth({ openUrl: async (u) => openExternalSafe(u), store: require('./electron-mcp-store.cjs').createStore({ app, safeStorage }) });
+  mcpManager = require('./electron-mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth });
   mcpManager.reload();
   mcpManager.startAll().catch(() => {}); // kullanıcı + güvenilen çalışma klasörü sunucuları; hata biri diğerini durdurmaz
   aiModule = require('./electron-ai.cjs');
   aiModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot, runGit: runGitCommand, github, isValidPath: withinWorkspace, getMcp: () => mcpManager });
+  mcpHost = require('./electron-mcp-host.cjs').register({ ipcMain, userDir: app.getPath('userData'), getRoot: () => workspaceRoot, runTool: aiModule._test.runTool });
 }
 
 // ----------------------------------------------------
@@ -822,6 +826,7 @@ app.on('will-quit', () => {
   callIfFn(aiModule, 'killAll');   // ajan komutları (B kancası; yoksa atlanır)
   callIfFn(aiModule, 'stopAll');
   callIfFn(mcpManager, 'stopAll');
+  callIfFn(mcpHost, 'stop');
   callIfFn(debugModule, 'killSync');
   callIfFn(ptyModule, 'stopAll');
   callIfFn(ssh, 'disconnectAll');

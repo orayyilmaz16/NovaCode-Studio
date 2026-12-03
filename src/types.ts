@@ -403,6 +403,11 @@ export interface ElectronBridge {
     commitMessageCancel: () => Promise<{ success: boolean }>;
     onEvent: (callback: (ev: AiEvent) => void) => () => void;
   };
+  mcpHost?: {
+    status: () => Promise<McpHostStatus>;
+    enable: (on: boolean) => Promise<McpHostStatus>;
+    rotate: () => Promise<McpHostStatus>;
+  };
   mcp?: {
     list: () => Promise<{ servers: McpServerInfo[]; errors: { source: string; name: string; error: string; file?: string }[] }>;
     start: (id: string) => Promise<{ ok: boolean; error?: string }>;
@@ -413,6 +418,10 @@ export interface ElectronBridge {
     getConfig: () => Promise<{ text: string; path: string }>;
     saveConfig: (text: string) => Promise<{ ok: boolean; errors: { name: string; error: string }[] }>;
     report: () => Promise<string>;
+    login: (id: string) => Promise<{ ok: boolean; error?: string }>;
+    logout: (id: string) => Promise<{ ok: boolean }>;
+    readResource: (id: string, uri: string) => Promise<{ ok: boolean; text?: string; error?: string }>;
+    getPrompt: (id: string, name: string, args?: Record<string, string>) => Promise<{ ok: boolean; description?: string; messages?: { role: 'user' | 'assistant'; text: string }[]; error?: string }>;
     onEvent: (cb: (ev: { type: 'state'; servers: McpServerInfo[] } | { type: 'give-up'; id: string; error: string }) => void) => () => void;
   };
   lsp?: {
@@ -598,9 +607,23 @@ export interface McpServerInfo {
   target: string;
   disabled: boolean;
   trusted: boolean;
-  state: 'stopped' | 'starting' | 'ready' | 'error';
+  state: 'stopped' | 'starting' | 'ready' | 'error' | 'auth';
   error: string;
   info: { name: string; version: string; protocol: string; instructions: string } | null;
   tools: { name: string; title: string; description: string; readOnly: boolean; destructive: boolean }[];
+  resources: { uri: string; name: string; description: string; mimeType: string }[];
+  templates: { uriTemplate: string; name: string; description: string }[];
+  prompts: { name: string; title: string; description: string; arguments: { name: string; description: string; required: boolean }[] }[];
+  oauth: boolean;
+  signedIn: boolean;
   attempt: number;
+}
+
+export interface McpHostStatus {
+  enabled: boolean;
+  running: boolean;
+  port: number;
+  url: string;
+  token: string;
+  activity: { t: number; k: string; m: string }[];
 }

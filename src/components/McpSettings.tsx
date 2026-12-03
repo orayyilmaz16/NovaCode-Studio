@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronDown, Copy, Play, RotateCw, ShieldCheck, ShieldOff, Square } from 'lucide-react';
+import { ChevronDown, Copy, LogIn, LogOut, Play, RotateCw, ShieldCheck, ShieldOff, Square } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextMcp';
-import type { McpServerInfo } from '../types';
+import type { McpHostStatus, McpServerInfo } from '../types';
 
 const tk = (key: string) => t(key as TextKey);
 const SAMPLE = {
@@ -19,6 +19,16 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
   const [open, setOpen] = useState(false);
   const [logs, setLogs] = useState<Log[]>([]);
   const [busy, setBusy] = useState(false);
+  const [preview, setPreview] = useState<{ title: string; text: string } | null>(null);
+  const [promptSel, setPromptSel] = useState<string | null>(null);
+  const [promptArgs, setPromptArgs] = useState('');
+  const showResource = async (uri: string) => { const r = await api?.readResource(s.id, uri); setPreview({ title: uri, text: r?.ok ? (r.text ?? '') : (r?.error ?? '') }); };
+  const showPrompt = async (name: string) => {
+    const args: Record<string, string> = {};
+    for (const line of promptArgs.split('\n')) { const i = line.indexOf('='); if (i > 0) args[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
+    const r = await api?.getPrompt(s.id, name, args);
+    setPreview({ title: name, text: r?.ok ? (r.messages ?? []).map((m) => `[${m.role}] ${m.text}`).join('\n') : (r?.error ?? '') });
+  };
   const loadLogs = useCallback(async () => { setLogs((await api?.logs(s.id)) ?? []); }, [api, s.id]);
   // Günlük açıkken durum değişince yenilenir
   useEffect(() => { if (open) void loadLogs(); }, [open, s.state, s.tools.length, loadLogs]);
@@ -40,13 +50,16 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
           {s.state === 'error' && <div className="mt-1 text-[11.5px] text-rose-300 break-words">{s.error}{s.attempt > 0 && !gaveUp ? ` · ${tk('mcpRetry')} ${s.attempt}/5` : ''}</div>}
           {gaveUp && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpGaveUp')}</div>}
           {!s.trusted && !s.disabled && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpUntrusted')}</div>}
+          {s.state === 'auth' && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpAuthHint')}</div>}
         </div>
         <span className="text-[11px] text-zinc-400 tabular-nums">{s.disabled ? tk('mcpDisabled') : tk(`mcpState_${s.state}`)}{s.state === 'ready' ? ` · ${s.tools.length} ${tk('mcpTools')}` : ''}</span>
         <div className="flex items-center gap-1.5">
           {!s.trusted && !s.disabled && (
             <button className={btn} disabled={busy} onClick={() => run(async () => { await api?.trust(s.id, true); await api?.start(s.id); })}><ShieldCheck size={13} />{tk('mcpTrust')}</button>
           )}
-          {s.trusted && !s.disabled && !running && <button className={btn} disabled={busy} onClick={() => run(() => api!.start(s.id))}><Play size={13} />{tk('mcpStart')}</button>}
+          {s.state === 'auth' && s.trusted && <button className={btn} disabled={busy} onClick={() => run(() => api!.login(s.id))}><LogIn size={13} />{tk('mcpLogin')}</button>}
+          {s.oauth && s.signedIn && <button className={btn} disabled={busy} onClick={() => run(() => api!.logout(s.id))}><LogOut size={13} />{tk('mcpLogout')}</button>}
+          {s.trusted && !s.disabled && !running && s.state !== 'auth' && <button className={btn} disabled={busy} onClick={() => run(() => api!.start(s.id))}><Play size={13} />{tk('mcpStart')}</button>}
           {running && <button className={btn} disabled={busy} onClick={() => run(() => api!.restart(s.id))}><RotateCw size={13} />{tk('mcpRestart')}</button>}
           {running && <button className={btn} disabled={busy} onClick={() => run(() => api!.stop(s.id))}><Square size={12} />{tk('mcpStop')}</button>}
           {s.source === 'workspace' && s.trusted && <button className={btn} disabled={busy} onClick={() => run(() => api!.trust(s.id, false))} title={tk('mcpRevoke')} aria-label={tk('mcpRevoke')}><ShieldOff size={13} /></button>}
@@ -66,6 +79,41 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
               ))}
             </div>
           )}
+          {s.resources.length > 0 && (
+            <div className="mb-3">
+              <div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">{tk('mcpResources')} <span className="normal-case">{s.resources.length}</span></div>
+              <div className="flex flex-wrap gap-1.5">
+                {s.resources.slice(0, 40).map((r) => (
+                  <button key={r.uri} type="button" title={r.description || r.uri} onClick={() => void showResource(r.uri)} className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300">{r.name}</button>
+                ))}
+              </div>
+              {s.templates.length > 0 && <div className="mt-1 text-[11px] text-zinc-600">{tk('mcpTemplates')}: {s.templates.map((x) => x.uriTemplate).join(', ')}</div>}
+            </div>
+          )}
+          {s.prompts.length > 0 && (
+            <div className="mb-3">
+              <div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">{tk('mcpPrompts')} <span className="normal-case">{s.prompts.length}</span></div>
+              <div className="flex flex-wrap gap-1.5">
+                {s.prompts.map((p) => (
+                  <button key={p.name} type="button" title={p.description} onClick={() => { setPromptSel(promptSel === p.name ? null : p.name); setPromptArgs(p.arguments.map((a) => `${a.name}=`).join('\n')); }} className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300" data-on={promptSel === p.name ? '' : undefined}>{p.title || p.name}</button>
+                ))}
+              </div>
+              {promptSel && (
+                <div className="settings-pane mt-2">
+                  {s.prompts.find((p) => p.name === promptSel)?.arguments.length ? (
+                    <textarea value={promptArgs} onChange={(e) => setPromptArgs(e.target.value)} aria-label={tk('mcpArgHint')} placeholder={tk('mcpArgHint')} spellCheck={false} className="w-full h-16 rounded-md border border-nv-border bg-nv-editor/70 p-2 font-mono text-[11.5px] text-zinc-300 outline-none focus:border-indigo-400 select-text" />
+                  ) : null}
+                  <button type="button" className="motion-press settings-chip mt-1 h-6 px-2.5 rounded-md border border-nv-border text-[11.5px] text-zinc-300" onClick={() => void showPrompt(promptSel)}>{tk('mcpOpen')}</button>
+                </div>
+              )}
+            </div>
+          )}
+          {preview && (
+            <div className="settings-pane mb-3">
+              <div className="text-[11px] text-zinc-500 mb-1 truncate" title={preview.title}>{preview.title}</div>
+              <pre className="max-h-40 overflow-auto rounded-md bg-nv-editor/70 p-2 text-[11px] leading-relaxed text-zinc-300 select-text whitespace-pre-wrap break-words">{preview.text}</pre>
+            </div>
+          )}
           <div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">{tk('mcpLogs')}</div>
           <pre className="max-h-44 overflow-auto rounded-md bg-nv-editor/70 p-2 text-[11px] leading-relaxed text-zinc-400 select-text whitespace-pre-wrap break-words">
             {logs.length ? logs.slice(-60).map((l) => `${new Date(l.t).toLocaleTimeString()} ${l.k}: ${l.m}`).join('\n') : tk('mcpNoLogs')}
@@ -73,6 +121,61 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
         </div>
       )}
     </div>
+  );
+};
+
+const HostPanel: React.FC = () => {
+  const api = window.electronAPI?.mcpHost;
+  const [st, setSt] = useState<McpHostStatus | null>(null);
+  const [show, setShow] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => { void api?.status().then(setSt); }, [api]);
+  // Açıkken etkinlik listesi yavaşça yenilenir
+  useEffect(() => {
+    if (!api || !st?.running) return;
+    const id = setInterval(() => void api.status().then(setSt), 4000);
+    return () => clearInterval(id);
+  }, [api, st?.running]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  if (!api || !st) return null;
+  const snippet = JSON.stringify({ servers: { novacode: { type: 'http', url: st.url || 'http://127.0.0.1:39517/mcp', headers: { Authorization: `Bearer ${st.token}` } } } }, null, 2);
+  const btn = 'motion-press settings-chip h-7 px-3 rounded-md border border-nv-border text-[12px] text-zinc-300 inline-flex items-center gap-1.5';
+  return (
+    <section>
+      <h3 className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">{tk('mcpHostTitle')}</h3>
+      <p className="mb-2 text-[11.5px] text-zinc-500 leading-relaxed max-w-[620px]">{tk('mcpHostDesc')}</p>
+      <div className="rounded-lg border border-nv-border bg-nv-side/40 px-4 py-3">
+        <label className="flex items-center gap-2 text-[13px] text-zinc-100 cursor-pointer">
+          <button
+            role="switch"
+            aria-checked={st.enabled}
+            aria-label={tk('mcpHostOn')}
+            onClick={async () => setSt(await api.enable(!st.enabled))}
+            className={`flex items-center box-border w-9 h-5 p-0.5 rounded-full shrink-0 transition-colors ${st.enabled ? 'justify-end bg-indigo-500' : 'justify-start bg-zinc-600'}`}
+          >
+            <span className="block size-4 rounded-full bg-white shadow shrink-0" />
+          </button>
+          {tk('mcpHostOn')}
+          <span className="mcp-dot" data-state={st.running ? 'ready' : 'stopped'} aria-hidden />
+        </label>
+        {st.enabled && st.running && (
+          <div className="settings-pane mt-3 space-y-2">
+            <div className="text-[11.5px] text-zinc-400">{tk('mcpHostUrl')}: <code className="select-text text-zinc-300">{st.url}</code></div>
+            <div className="text-[11.5px] text-zinc-400">{tk('mcpHostToken')}: <code className="select-text text-zinc-300">{show ? st.token : '•'.repeat(24)}</code></div>
+            <div className="flex flex-wrap gap-2">
+              <button className={btn} onClick={() => setShow((v) => !v)}>{show ? tk('mcpHostHide') : tk('mcpHostShow')}</button>
+              <button className={btn} onClick={async () => { await navigator.clipboard.writeText(snippet); setCopied(true); clearTimeout(timer.current); timer.current = setTimeout(() => setCopied(false), 2000); }}><Copy size={12} />{copied ? tk('mcpCopied') : tk('mcpHostCopySnippet')}</button>
+              <button className={btn} onClick={async () => setSt(await api.rotate())}><RotateCw size={12} />{tk('mcpHostRotate')}</button>
+            </div>
+            <div className="text-[11px] uppercase tracking-wider text-zinc-500 pt-1">{tk('mcpHostActivity')}</div>
+            <pre className="max-h-32 overflow-auto rounded-md bg-nv-editor/70 p-2 text-[11px] leading-relaxed text-zinc-400 select-text whitespace-pre-wrap break-words">
+              {st.activity.length ? st.activity.map((l) => `${new Date(l.t).toLocaleTimeString()} ${l.k}: ${l.m}`).join('\n') : tk('mcpHostNone')}
+            </pre>
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 
@@ -127,6 +230,8 @@ export const McpSettings: React.FC = () => {
           <p className="mt-2 text-[11.5px] text-rose-300">{tk('mcpInvalid')}: {cfgErrors.map((e) => `${e.name || e.source} (${e.error})`).join(', ')}</p>
         )}
       </section>
+
+      <HostPanel />
 
       <section>
         <h3 className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">{tk('mcpConfig')}</h3>

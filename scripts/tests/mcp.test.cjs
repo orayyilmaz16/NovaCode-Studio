@@ -69,6 +69,19 @@ const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
   ok((await m.callFromAgent('mcp__mock__fail', {}, { approve: async () => true })).startsWith('Hata: '), 'araç hatası ajana Hata: olarak döner');
   ok(await m.callFromAgent('mcp__yok__x', {}, {}).then(() => false, () => true), 'bilinmeyen araç hata verir');
 
+  // kaynaklar ve istemler
+  ok(s.resources.length === 3 && s.resources[0].uri === 'mock://a' && s.templates.length === 1 && s.prompts.length === 1, 'resources/templates/prompts listelenir (sayfalı)', JSON.stringify([s.resources.length, s.templates.length, s.prompts.length]));
+  ok(s.prompts[0].arguments[0].required === true, 'istem argümanları okunur');
+  ok(await m.readResource('user:mock', 'mock://a') === 'içerik mock://a', 'kaynak okunur');
+  ok((await m.readResource('mock', 'mock://bin')).startsWith('[ikili içerik'), 'ikili kaynak metne dökülmez, özetlenir');
+  ok(await m.readResource('mock', 'mock://yok').then(() => false, (e) => /kaynak yok/.test(e.message)), 'olmayan kaynak hata verir');
+  const pr = await m.getPrompt('mock', 'selam', { ad: 'Ada' });
+  ok(pr.messages[0].text === 'Merhaba Ada' && pr.messages[0].role === 'user', 'istem şablonu argümanla açılır');
+  ok(m.toolDefs().some((d) => d.name === 'mcp_read_resource') && m.toolDefs().some((d) => d.name === 'mcp_get_prompt'), 'ajana genel kaynak/istem araçları eklenir');
+  ok(await m.callFromAgent('mcp_read_resource', { server: 'mock', uri: 'mock://b' }, { approve: async () => { throw new Error('onay istenmemeli'); } }) === 'içerik mock://b', 'ajan kaynak okur (onaysız, salt okunur)');
+  ok((await m.callFromAgent('mcp_get_prompt', { server: 'mock', name: 'selam', arguments: { ad: 'Can' } }, {})).includes('[user] Merhaba Can'), 'ajan istem şablonunu açar');
+  ok(await m.readResource('yokserver', 'x').then(() => false, () => true), 'bilinmeyen sunucuda kaynak okuma hata verir');
+
   // list_changed
   await m.servers.get('user:mock').callTool('grow', {});
   ok(await until(() => m.servers.get('user:mock').tools.some((t) => t.name === 'yeni')), 'list_changed ile araç listesi kendiliğinden yenilenir');

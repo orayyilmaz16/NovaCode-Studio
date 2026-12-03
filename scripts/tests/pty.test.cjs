@@ -50,8 +50,11 @@ const wait = (cond, ms = 20000) => new Promise((res) => {
 
   const rz = await call('pty:resize', id, 90, 25);
   ok(rz.success, 'yeniden boyutlandırma kabul edildi');
+  // Yeniden boyutlandırma sonrası ConPTY ekranı yeniden çizebilir (çıktı satırı bölünür): yalnız komuttan sonraki çıktıya ve
+  // komut yankısı çıkarılmış metne bakılır; satır sonu/istem biçimine bağlı değil
+  const resizeMark = textOf(id).length;
   await call('pty:write', id, '$Host.UI.RawUI.WindowSize.Width\r');
-  ok(await wait(() => /90\r\nPS /.test(textOf(id))), 'boyut kabuğa yansıdı (90)');
+  ok(await wait(() => /(^|\D)90(\D|$)/.test(textOf(id).slice(resizeMark).replace(/WindowSize\.Width/g, ''))), 'boyut kabuğa yansıdı (90)');
   ok((await call('pty:resize', id, 'x', 5)).success === false, 'geçersiz boyut reddedilir');
 
   // --- gerçek Ctrl+C: uzun komutu keser (boru tabanlı terminalde mümkün değildi) ---

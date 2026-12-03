@@ -25,7 +25,7 @@ rl.on('line', (line) => {
   switch (m.method) {
     case 'initialize':
       if (process.env.MOCK_NOISE) process.stdout.write('merhaba bu JSON değil\n');
-      return reply({ protocolVersion: '2025-06-18', capabilities: { tools: { listChanged: true } }, serverInfo: { name: 'mock', version: '9.9.9' }, instructions: 'sahte' });
+      return reply({ protocolVersion: '2025-06-18', capabilities: { tools: { listChanged: true }, ...(process.env.MOCK_NO_EXTRAS ? {} : { resources: { listChanged: true }, prompts: { listChanged: true } }) }, serverInfo: { name: 'mock', version: '9.9.9' }, instructions: 'sahte' });
     case 'tools/list': {
       const all = [...tools, ...extra];
       // sayfalama: ilk sayfa 3 araç
@@ -47,6 +47,16 @@ rl.on('line', (line) => {
       if (n === 'slow') return; // yanıt yok
       return send({ jsonrpc: '2.0', id: m.id, error: { code: -32602, message: 'bilinmeyen araç' } });
     }
+    case 'resources/list':
+      if (!m.params || !m.params.cursor) return reply({ resources: [{ uri: 'mock://a', name: 'A', description: 'ilk', mimeType: 'text/plain' }], nextCursor: 'r2' });
+      return reply({ resources: [{ uri: 'mock://b', name: 'B' }, { uri: 'mock://bin', name: 'Bin' }] });
+    case 'resources/templates/list': return reply({ resourceTemplates: [{ uriTemplate: 'mock://dosya/{ad}', name: 'dosya' }] });
+    case 'resources/read':
+      if (m.params.uri === 'mock://bin') return reply({ contents: [{ uri: m.params.uri, mimeType: 'image/png', blob: 'AAAA' }] });
+      if (m.params.uri === 'mock://a' || m.params.uri === 'mock://b') return reply({ contents: [{ uri: m.params.uri, text: 'içerik ' + m.params.uri }] });
+      return send({ jsonrpc: '2.0', id: m.id, error: { code: -32002, message: 'kaynak yok' } });
+    case 'prompts/list': return reply({ prompts: [{ name: 'selam', description: 'selam verir', arguments: [{ name: 'ad', required: true }] }] });
+    case 'prompts/get': return reply({ description: 'selam istemi', messages: [{ role: 'user', content: { type: 'text', text: 'Merhaba ' + String((m.params.arguments || {}).ad) } }] });
     case 'ping': return reply({});
     default:
       if (m.id !== undefined) send({ jsonrpc: '2.0', id: m.id, error: { code: -32601, message: 'yok' } });

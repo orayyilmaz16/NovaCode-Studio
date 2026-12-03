@@ -61,3 +61,5 @@ Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp öz
 
 - `scripts/tests/settings-search.test.cjs` — ayar araması: aksan/ı-İ katlama, VE mantığı, puan sırası, kaba eşleşme, vurgu aralıkları, hız (200 kayıt × 300 sorgu < 400 ms).
 - `scripts/tests/mcp.test.cjs` (+ `mcp-mock-server.cjs`) — MCP istemcisi: yapılandırma, güven, stdio/HTTP, hata/iptal, yeniden bağlanma, ortam süzme.
+- `scripts/tests/mcp-oauth.test.cjs` — MCP OAuth: PKCE, state, kayıt, yenileme, çıkış, SSRF, zaman aşımı, şifreli depo.
+- `scripts/tests/mcp-host.test.cjs` — NovaCode MCP sunucusu: token/Host/Origin, hız/boyut sınırı, salt-okunur araçlar, yol kaçışı, uçtan uca istemci.

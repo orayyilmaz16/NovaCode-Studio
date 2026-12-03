@@ -13,12 +13,16 @@ const childProcess = require('child_process');
 
 const PROTOCOL = '2025-06-18';
 const CLIENT_INFO = { name: 'novacode-studio', version: '1.0.0' };
-const LIMITS = { servers: 16, toolsPerServer: 128, args: 50, line: 4 * 1024 * 1024, log: 200, desc: 1000, result: 24000, initMs: 30000, reqMs: 60000 };
+const LIMITS = { servers: 16, toolsPerServer: 128, resources: 200, templates: 50, prompts: 100, args: 50, line: 4 * 1024 * 1024, log: 200, desc: 1000, result: 24000, initMs: 30000, reqMs: 60000 };
 const NAME_RE = /^[A-Za-z0-9._-]{1,40}$/;
 const BASE_ENV = ['PATH', 'Path', 'PATHEXT', 'HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'SystemRoot', 'SYSTEMROOT', 'ComSpec', 'TEMP', 'TMP', 'TMPDIR', 'LANG', 'LC_ALL', 'USER', 'USERNAME', 'SHELL', 'NODE_PATH', 'HTTP_PROXY', 'HTTPS_PROXY', 'NO_PROXY'];
 const BACKOFF = [1000, 2000, 4000, 8000, 16000];
 
+// Gizli olmayan kimlik özeti (yalnız sunucu kimliği + adres)
 const sha = (o) => crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 16);
+// Tanım parmak izi: env/başlık değerleri gizli olabilir, bu yüzden hızlı özet yerine zahmetli türetme (scrypt) kullanılır; güven dosyasına
+// yalnız bu geri döndürülemez parmak izi yazılır (değerlerin kendisi yazılmaz)
+const fingerprint = (o) => crypto.scryptSync(JSON.stringify(o), 'novacode-mcp-trust-v1', 16, { N: 4096, r: 8, p: 1 }).toString('hex');
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
 /** Gizli görünen değerleri günlükten temizler (verilen env değerleri + yaygın anahtar kalıpları). */
@@ -66,7 +70,12 @@ function parseConfig(raw, source) {
     const headers = v.headers === undefined ? {} : v.headers;
     if (!isObj(headers) || Object.entries(headers).some(([k, x]) => !/^[A-Za-z0-9-]+$/.test(k) || typeof x !== 'string' || /[\r\n]/.test(x))) { bad('headers'); continue; }
     def.headers = headers;
-    def.hash = sha({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd });
+    if (type === 'http' && v.oauth !== false) {
+      const o = isObj(v.oauth) ? v.oauth : {};
+      if ((o.clientId !== undefined && (typeof o.clientId !== 'string' || o.clientId.length > 200)) || (o.scope !== undefined && (typeof o.scope !== 'string' || o.scope.length > 200))) { bad('oauth'); continue; }
+      def.oauth = { clientId: o.clientId || '', scope: o.scope || '' };
+    }
+    def.hash = fingerprint({ t: def.transport, c: def.command, a: def.args, u: def.url, e: def.env, h: def.headers, w: def.cwd, o: def.oauth });
     defs.push(def);
   }
   return { defs, errors };
@@ -86,6 +95,10 @@ class McpServer extends EventEmitter {
     this.state = 'stopped'; // stopped | starting | ready | error
     this.error = '';
     this.tools = [];
+    this.resources = [];
+    this.templates = [];
+    this.prompts = [];
+    this.caps = {};
     this.info = null;
     this.logs = [];
     this.nextId = 1;
@@ -123,10 +136,13 @@ class McpServer extends EventEmitter {
       if (this.def.transport === 'stdio') this.spawnProc(); else this.session = '';
       const res = await this.request('initialize', { protocolVersion: PROTOCOL, capabilities: { roots: { listChanged: false } }, clientInfo: CLIENT_INFO }, { timeoutMs: LIMITS.initMs });
       this.info = { name: String(res?.serverInfo?.name || this.def.name).slice(0, 80), version: String(res?.serverInfo?.version || '').slice(0, 40), protocol: String(res?.protocolVersion || ''), instructions: String(res?.instructions || '').slice(0, 2000) };
+      this.caps = isObj(res?.capabilities) ? res.capabilities : {};
       await this.notify('notifications/initialized');
       await this.refreshTools();
+      await this.refreshExtras(); // resources/prompts: yalnız sunucu destekliyorsa; hata bağlantıyı düşürmez
+      if (this.def.oauth && this.mgr.oauth) this.signedIn = await this.mgr.oauth.has(this.oauthKey());
       this.setState('ready');
-      this.log('info', `hazır: ${this.info.name} ${this.info.version} (${this.tools.length} araç)`);
+      this.log('info', `hazır: ${this.info.name} ${this.info.version} (${this.tools.length} araç, ${this.resources.length} kaynak, ${this.prompts.length} istem)`);
       this.armStable();
     } catch (err) {
       this.fail(err);
@@ -139,7 +155,17 @@ class McpServer extends EventEmitter {
     if (this.stable.unref) this.stable.unref();
   }
 
+  oauthKey() { return sha({ i: this.def.id, u: this.def.url }); }
+
   fail(err) {
+    if (err && err.code === 'auth') {
+      this.challenge = err.challenge || '';
+      this.wantRun = false;
+      this.log('info', 'oturum açma gerekli');
+      this.teardown();
+      this.setState('auth', 'giriş gerekli');
+      return;
+    }
     const msg = scrub(err && err.message || err, this.secrets()).slice(0, 300);
     this.log('error', msg);
     this.teardown();
@@ -220,6 +246,7 @@ class McpServer extends EventEmitter {
       return;
     }
     if (msg.method === 'notifications/tools/list_changed') this.refreshTools().then(() => this.mgr.changed()).catch((e) => this.log('error', 'araç listesi: ' + e.message));
+    else if (msg.method === 'notifications/resources/list_changed' || msg.method === 'notifications/prompts/list_changed') this.refreshExtras().then(() => this.mgr.changed()).catch((e) => this.log('error', 'liste: ' + e.message));
     else if (msg.method === 'notifications/message' && msg.params) this.log('server', typeof msg.params.data === 'string' ? msg.params.data : JSON.stringify(msg.params.data));
   }
 
@@ -276,9 +303,21 @@ class McpServer extends EventEmitter {
     const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': PROTOCOL };
     for (const [k, v] of Object.entries(this.def.headers)) headers[k.toLowerCase()] = expand(v, root, this.mgr.env);
     if (this.session) headers['mcp-session-id'] = this.session;
-    const ctl = new AbortController();
-    this.httpCtl = ctl;
-    const res = await this.mgr.fetch(this.def.url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl.signal, redirect: 'error' });
+    const oauth = this.def.oauth && this.mgr.oauth && !Object.keys(this.def.headers).some((k) => k.toLowerCase() === 'authorization') ? this.mgr.oauth : null;
+    const post = async () => {
+      if (oauth) { const tok = await oauth.getAccessToken(this.oauthKey(), this.def.url); if (tok) headers.authorization = 'Bearer ' + tok; else delete headers.authorization; }
+      const ctl = new AbortController();
+      this.httpCtl = ctl;
+      return this.mgr.fetch(this.def.url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl.signal, redirect: 'error' });
+    };
+    let res = await post();
+    if (res.status === 401 && oauth) {
+      const challenge = res.headers.get('www-authenticate') || '';
+      // Süresi dolmuş token: bir kez yenilemeyi dene; olmazsa kullanıcıdan giriş istenir (tarayıcı kendiliğinden açılmaz)
+      if (!(await oauth.has(this.oauthKey())) || !(await oauth.refresh(this.oauthKey(), this.def.url)) || (res = await post()).status === 401) {
+        throw Object.assign(new Error('giriş gerekli'), { code: 'auth', challenge });
+      }
+    }
     const sid = res.headers.get('mcp-session-id');
     if (sid) this.session = sid;
     if (res.status === 202 || res.status === 204) return;
@@ -331,6 +370,67 @@ class McpServer extends EventEmitter {
     this.tools = out;
   }
 
+  /** Sayfalı liste okuyucu: `key` alanındaki öğeleri toplar (en çok `max`). */
+  async listAll(method, key, max) {
+    const out = [];
+    let cursor;
+    for (let page = 0; page < 10 && out.length < max; page++) {
+      const res = await this.request(method, cursor ? { cursor } : undefined);
+      for (const x of Array.isArray(res?.[key]) ? res[key] : []) if (isObj(x) && out.length < max) out.push(x);
+      cursor = res && res.nextCursor;
+      if (!cursor) break;
+    }
+    return out;
+  }
+
+  async refreshExtras() {
+    const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+    if (this.caps.resources) {
+      try {
+        this.resources = (await this.listAll('resources/list', 'resources', LIMITS.resources)).filter((r) => typeof r.uri === 'string').map((r) => ({ uri: r.uri.slice(0, 500), name: str(r.name, 120) || r.uri.slice(0, 120), description: str(r.description, 300), mimeType: str(r.mimeType, 80) }));
+        this.templates = (await this.listAll('resources/templates/list', 'resourceTemplates', LIMITS.templates).catch(() => [])).filter((r) => typeof r.uriTemplate === 'string').map((r) => ({ uriTemplate: r.uriTemplate.slice(0, 500), name: str(r.name, 120), description: str(r.description, 300) }));
+      } catch (e) { this.resources = []; this.templates = []; this.log('error', 'kaynak listesi: ' + e.message); }
+    } else { this.resources = []; this.templates = []; }
+    if (this.caps.prompts) {
+      try {
+        this.prompts = (await this.listAll('prompts/list', 'prompts', LIMITS.prompts)).filter((p) => typeof p.name === 'string').map((p) => ({
+          name: p.name.slice(0, 128), title: str(p.title, 120), description: str(p.description, 300),
+          arguments: (Array.isArray(p.arguments) ? p.arguments : []).filter((a) => isObj(a) && typeof a.name === 'string').slice(0, 20).map((a) => ({ name: a.name.slice(0, 64), description: str(a.description, 200), required: a.required === true }))
+        }));
+      } catch (e) { this.prompts = []; this.log('error', 'istem listesi: ' + e.message); }
+    } else this.prompts = [];
+  }
+
+  async readResource(uri, opts = {}) {
+    if (this.state !== 'ready') throw new Error('sunucu hazır değil');
+    if (!this.caps.resources) throw new Error('sunucu kaynak desteklemiyor');
+    const res = await this.request('resources/read', { uri: String(uri).slice(0, 2000) }, { timeoutMs: opts.timeoutMs || LIMITS.reqMs, signal: opts.signal });
+    const parts = [];
+    for (const c of Array.isArray(res?.contents) ? res.contents : []) {
+      if (!isObj(c)) continue;
+      if (typeof c.text === 'string') parts.push(c.text);
+      else if (typeof c.blob === 'string') parts.push(`[ikili içerik: ${c.mimeType || 'bilinmiyor'}, ${Math.round(c.blob.length * 0.75)} bayt]`);
+    }
+    let text = parts.join('\n') || '(boş)';
+    if (text.length > LIMITS.result) text = text.slice(0, LIMITS.result) + `\n…(${text.length - LIMITS.result} karakter kesildi)`;
+    return text;
+  }
+
+  async getPrompt(name, args, opts = {}) {
+    if (this.state !== 'ready') throw new Error('sunucu hazır değil');
+    if (!this.caps.prompts) throw new Error('sunucu istem desteklemiyor');
+    const clean = {};
+    for (const [k, v] of Object.entries(isObj(args) ? args : {})) clean[String(k).slice(0, 64)] = String(v).slice(0, 4000);
+    const res = await this.request('prompts/get', { name: String(name).slice(0, 128), arguments: clean }, { timeoutMs: opts.timeoutMs || LIMITS.reqMs, signal: opts.signal });
+    const msgs = [];
+    for (const m of Array.isArray(res?.messages) ? res.messages : []) {
+      const c = m && m.content;
+      const body = isObj(c) ? (c.type === 'text' ? String(c.text) : c.type === 'resource' && c.resource && typeof c.resource.text === 'string' ? c.resource.text : `[${c.type || 'içerik'}]`) : '';
+      msgs.push({ role: m && m.role === 'assistant' ? 'assistant' : 'user', text: body.slice(0, LIMITS.result) });
+    }
+    return { description: String(res?.description || '').slice(0, 300), messages: msgs };
+  }
+
   async callTool(tool, args, opts = {}) {
     if (this.state !== 'ready') throw new Error('sunucu hazır değil');
     const res = await this.request('tools/call', { name: tool, arguments: isObj(args) ? args : {} }, { timeoutMs: opts.timeoutMs || LIMITS.reqMs, signal: opts.signal });
@@ -372,13 +472,17 @@ class McpServer extends EventEmitter {
     clearTimeout(this.timer);
     this.teardown();
     this.tools = [];
+    this.resources = [];
+    this.templates = [];
+    this.prompts = [];
     this.setState('stopped');
   }
 }
 
 class McpManager extends EventEmitter {
-  constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env } = {}) {
+  constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null } = {}) {
     super();
+    this.oauth = oauth; // McpOAuth (electron-mcp-oauth.cjs); yoksa 401 düz hata sayılır
     this.userDir = userDir;
     this.getRoot = getRoot;
     this.spawn = spawn;
@@ -485,11 +589,41 @@ class McpManager extends EventEmitter {
       target: s.def.transport === 'stdio' ? [s.def.command, ...s.def.args].join(' ').slice(0, 300) : s.def.url,
       disabled: s.def.disabled, trusted: this.isTrusted(s.def), state: s.state, error: s.error, info: s.info,
       tools: s.tools.map((t) => ({ name: t.name, title: t.title, description: t.description, readOnly: t.readOnly, destructive: t.destructive })),
+      resources: s.resources, templates: s.templates, prompts: s.prompts, oauth: !!s.def.oauth, signedIn: !!s.signedIn,
       attempt: s.attempt
     }));
   }
 
   logs(id) { const s = this.servers.get(id); return s ? s.logs.slice() : []; }
+
+  /** Tarayıcıyla OAuth girişi (kullanıcı eylemi); başarılıysa sunucu yeniden başlatılır. */
+  async login(id) {
+    const s = this.servers.get(id);
+    if (!s || !s.def.oauth || !this.oauth) return { ok: false, error: 'unsupported' };
+    if (!this.isTrusted(s.def)) return { ok: false, error: 'untrusted' };
+    try {
+      s.log('info', 'tarayıcıyla giriş başlatıldı');
+      await this.oauth.authorize(s.oauthKey(), s.def.url, { challenge: s.challenge, clientId: s.def.oauth.clientId, scope: s.def.oauth.scope });
+      s.signedIn = true;
+      s.log('info', 'giriş tamam');
+    } catch (e) {
+      s.log('error', 'giriş: ' + scrub(e.message, []));
+      this.changed();
+      return { ok: false, error: String(e.code || 'login') };
+    }
+    s.state = 'stopped';
+    return this.start(id);
+  }
+
+  async logout(id) {
+    const s = this.servers.get(id);
+    if (!s || !this.oauth) return { ok: false };
+    s.stop();
+    await this.oauth.logout(s.oauthKey());
+    s.signedIn = false;
+    this.changed();
+    return { ok: true };
+  }
 
   /** Ajan için araç tanımları (Anthropic biçimi: name/description/input_schema). */
   toolDefs() {
@@ -498,15 +632,45 @@ class McpManager extends EventEmitter {
       if (s.state !== 'ready') continue;
       for (const t of s.tools) out.push({ name: fullToolName(s.def.name, t.name), description: `[MCP ${s.def.name}] ${t.description || t.title || t.name}`.slice(0, 1100), input_schema: t.inputSchema, _mcp: { server: s.def.id, tool: t.name, readOnly: t.readOnly } });
     }
+    const withRes = [...this.servers.values()].filter((s) => s.state === 'ready' && s.resources.length);
+    const withPrompts = [...this.servers.values()].filter((s) => s.state === 'ready' && s.prompts.length);
+    if (withRes.length) {
+      out.push({ name: 'mcp_read_resource', description: 'MCP sunucusundan bir kaynağı (dosya, belge, veri) okur. Kullanılabilir kaynaklar: ' + withRes.map((s) => `${s.def.name}: ` + s.resources.slice(0, 8).map((r) => r.uri).join(', ')).join(' | ').slice(0, 900), input_schema: { type: 'object', properties: { server: { type: 'string' }, uri: { type: 'string' } }, required: ['server', 'uri'] }, _mcp: { special: 'read_resource', readOnly: true } });
+    }
+    if (withPrompts.length) {
+      out.push({ name: 'mcp_get_prompt', description: 'MCP sunucusundan hazır bir istem şablonunu açar (metin döner). Kullanılabilir istemler: ' + withPrompts.map((s) => `${s.def.name}: ` + s.prompts.slice(0, 8).map((p) => p.name).join(', ')).join(' | ').slice(0, 900), input_schema: { type: 'object', properties: { server: { type: 'string' }, name: { type: 'string' }, arguments: { type: 'object' } }, required: ['server', 'name'] }, _mcp: { special: 'get_prompt', readOnly: true } });
+    }
     return out;
   }
 
   resolve(full) { return this.toolDefs().find((d) => d.name === full) || null; }
 
+  readyServer(idOrName) {
+    for (const s of this.servers.values()) if (s.state === 'ready' && (s.def.id === idOrName || s.def.name === idOrName)) return s;
+    return null;
+  }
+
+  async readResource(idOrName, uri, opts) {
+    const s = this.readyServer(idOrName);
+    if (!s) throw new Error('sunucu hazır değil: ' + idOrName);
+    return s.readResource(uri, opts);
+  }
+
+  async getPrompt(idOrName, name, args, opts) {
+    const s = this.readyServer(idOrName);
+    if (!s) throw new Error('sunucu hazır değil: ' + idOrName);
+    return s.getPrompt(name, args, opts);
+  }
+
   /** Ajan çağrısı: salt-okunur araç onaysız, diğerleri kullanıcı onayıyla. */
   async callFromAgent(full, input, { approve, signal } = {}) {
     const d = this.resolve(full);
     if (!d) throw new Error('MCP aracı bulunamadı: ' + full);
+    if (d._mcp.special === 'read_resource') return this.readResource(String(input?.server || ''), String(input?.uri || ''), { signal });
+    if (d._mcp.special === 'get_prompt') {
+      const r = await this.getPrompt(String(input?.server || ''), String(input?.name || ''), input?.arguments, { signal });
+      return (r.description ? r.description + '\n\n' : '') + r.messages.map((m) => `[${m.role}] ${m.text}`).join('\n');
+    }
     const { server, tool, readOnly } = d._mcp;
     if (!readOnly) {
       const ok = approve ? await approve({ tool: 'mcp', summary: `MCP aracı: ${this.servers.get(server).def.name} › ${tool}`, preview: JSON.stringify(input || {}, null, 2).slice(0, 3000) }) : false;
@@ -547,8 +711,8 @@ class McpManager extends EventEmitter {
 }
 
 // ---------- IPC ----------
-function register({ ipcMain, getWindow, getRoot, userDir }) {
-  const mgr = new McpManager({ userDir, getRoot });
+function register({ ipcMain, getWindow, getRoot, userDir, oauth }) {
+  const mgr = new McpManager({ userDir, getRoot, oauth });
   const send = (channel, payload) => { const w = getWindow(); if (w && !w.isDestroyed()) w.webContents.send(channel, payload); };
   mgr.on('changed', (list) => send('mcp:event', { type: 'state', servers: list }));
   mgr.on('give-up', (info) => send('mcp:event', { type: 'give-up', ...info }));
@@ -562,6 +726,10 @@ function register({ ipcMain, getWindow, getRoot, userDir }) {
   ipcMain.handle('mcp:getConfig', () => ({ text: mgr.readUserConfig(), path: mgr.userFile() }));
   ipcMain.handle('mcp:saveConfig', (_e, text) => mgr.saveUserConfig(String(text || '').slice(0, 200000)));
   ipcMain.handle('mcp:report', () => mgr.report());
+  ipcMain.handle('mcp:login', (_e, sid) => mgr.login(id(sid)));
+  ipcMain.handle('mcp:logout', (_e, sid) => mgr.logout(id(sid)));
+  ipcMain.handle('mcp:readResource', async (_e, sid, uri) => { try { return { ok: true, text: await mgr.readResource(id(sid), String(uri || '').slice(0, 2000)) }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });
+  ipcMain.handle('mcp:getPrompt', async (_e, sid, name, args) => { try { return { ok: true, ...(await mgr.getPrompt(id(sid), String(name || '').slice(0, 128), args)) }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });
   return mgr;
 }
 
