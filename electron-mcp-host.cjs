@@ -1,8 +1,10 @@
 'use strict';
 // NovaCode'u MCP SUNUCUSU olarak dışa açar: diğer araçlar ve asistanlar (VS Code, Claude Desktop vb.) açık çalışma klasörünü
 // salt-okunur araçlarla (list_dir, read_file, search_text, workspace_info) kullanabilir. Kapalı gelir; kullanıcı açar.
+// İsteğe bağlı YAZMA araçları (write_file, replace_in_file) ayrıca açılır ve HER çağrı kullanıcı onayıyla (arayüz penceresi) yürür;
+// komut çalıştırma aracı yoktur.
 // Güvenlik: yalnız 127.0.0.1; taşıyıcı (Bearer) token zorunlu (sabit zamanlı karşılaştırma); Host/Origin doğrulaması (DNS rebinding);
-// gövde ≤ 1 MB; dakikada 120 istek sınırı; yazma/komut aracı YOK; yol doğrulaması ve gizli dosya engeli ajanla aynı koddan (runTool).
+// gövde ≤ 1 MB; dakikada 120 istek sınırı; komut aracı YOK, yazma aracı varsayılan kapalı + onaylı; yol doğrulaması ve gizli dosya engeli ajanla aynı koddan (runTool).
 // Ayrıntı: docs/brain/actions/mcp.md
 const http = require('http');
 const fs = require('fs');
@@ -20,12 +22,18 @@ const TOOLS = [
   { name: 'search_text', description: 'Projede metin arar (büyük/küçük harf duyarsız). Eşleşen dosya:satır döner.', inputSchema: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] }, annotations: { readOnlyHint: true } }
 ];
 const ALLOWED = new Set(['list_dir', 'read_file', 'search_text']);
+const WRITE_TOOLS = [
+  { name: 'write_file', description: 'Dosyayı tamamen yazar/oluşturur. Her çağrı NovaCode\'da kullanıcı onayı ister.', inputSchema: { type: 'object', properties: { path: { type: 'string' }, content: { type: 'string' } }, required: ['path', 'content'] }, annotations: { readOnlyHint: false, destructiveHint: true } },
+  { name: 'replace_in_file', description: 'Dosyada tek bir benzersiz metni değiştirir. Her çağrı NovaCode\'da kullanıcı onayı ister.', inputSchema: { type: 'object', properties: { path: { type: 'string' }, old: { type: 'string' }, new: { type: 'string' } }, required: ['path', 'old', 'new'] }, annotations: { readOnlyHint: false, destructiveHint: true } }
+];
+const WRITE_ALLOWED = new Set(WRITE_TOOLS.map((t) => t.name));
 
 const safeEq = (a, b) => { const x = Buffer.from(String(a)); const y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 
 class McpHost {
   /** runTool(name, input, ctx) ajanın araç çalıştırıcısıdır (yol/gizli dosya denetimi içinde). */
-  constructor({ userDir, getRoot, runTool, port = DEFAULT_PORT, now = () => Date.now() }) {
+  constructor({ userDir, getRoot, runTool, approve = null, port = DEFAULT_PORT, now = () => Date.now() }) {
+    this.approve = approve; // async ({kind, server, summary, preview}) → boolean; yoksa yazma her zaman reddedilir
     this.userDir = userDir;
     this.getRoot = getRoot;
     this.runTool = runTool;
@@ -42,9 +50,9 @@ class McpHost {
   load() {
     try {
       const j = JSON.parse(fs.readFileSync(this.file(), 'utf8'));
-      if (j && typeof j.token === 'string' && j.token.length >= 32) return { enabled: j.enabled === true, port: Number(j.port) || 0, token: j.token };
+      if (j && typeof j.token === 'string' && j.token.length >= 32) return { enabled: j.enabled === true, port: Number(j.port) || 0, token: j.token, writeTools: j.writeTools === true };
     } catch { /* yok */ }
-    return { enabled: false, port: 0, token: crypto.randomBytes(32).toString('hex') };
+    return { enabled: false, port: 0, token: crypto.randomBytes(32).toString('hex'), writeTools: false };
   }
 
   save() {
@@ -59,13 +67,21 @@ class McpHost {
 
   status() {
     const addr = this.server && this.server.address();
-    return { enabled: this.cfg.enabled, running: !!addr, port: addr ? addr.port : this.cfg.port, url: addr ? `http://127.0.0.1:${addr.port}/mcp` : '', token: this.cfg.token, activity: this.activity.slice(-30) };
+    return { enabled: this.cfg.enabled, writeTools: this.cfg.writeTools, running: !!addr, port: addr ? addr.port : this.cfg.port, url: addr ? `http://127.0.0.1:${addr.port}/mcp` : '', token: this.cfg.token, activity: this.activity.slice(-30) };
   }
 
   async enable(on) {
     this.cfg.enabled = !!on;
     this.save();
     if (on) await this.start(); else await this.stop();
+    return this.status();
+  }
+
+  /** Yazma araçlarını aç/kapat (yalnız kullanıcı eylemi; her çağrı yine onaylıdır). */
+  setWrites(on) {
+    this.cfg.writeTools = !!on;
+    this.save();
+    this.log({ k: 'info', m: on ? 'yazma araçları açıldı (her çağrı onaylı)' : 'yazma araçları kapatıldı' });
     return this.status();
   }
 
@@ -144,18 +160,19 @@ class McpHost {
       case 'initialize':
         return ok({ protocolVersion: PROTOCOL, capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'novacode-studio', version: '1.0.0' }, instructions: 'NovaCode Studio açık çalışma klasörüne salt-okunur erişim.' });
       case 'ping': return ok({});
-      case 'tools/list': return ok({ tools: TOOLS });
+      case 'tools/list': return ok({ tools: this.cfg.writeTools ? [...TOOLS, ...WRITE_TOOLS] : TOOLS });
       case 'tools/call': {
         const name = msg.params && msg.params.name;
         const args = msg.params && msg.params.arguments && typeof msg.params.arguments === 'object' ? msg.params.arguments : {};
-        if (!TOOLS.some((x) => x.name === name)) return err(-32602, 'bilinmeyen araç');
+        const writable = this.cfg.writeTools && WRITE_ALLOWED.has(name);
+        if (!TOOLS.some((x) => x.name === name) && !writable) return err(-32602, 'bilinmeyen araç');
         const root = this.getRoot();
         if (!root) { this.log({ k: 'call', m: `${name} (klasör yok)` }); return ok({ isError: true, content: [{ type: 'text', text: 'NovaCode\'da açık bir çalışma klasörü yok.' }] }); }
         try {
           let text;
           if (name === 'workspace_info') text = `Klasör: ${path.basename(root)}\n` + (await this.runTool('list_dir', { path: '.' }, this.ctx(root)));
-          else if (ALLOWED.has(name)) text = await this.runTool(name, args, this.ctx(root));
-          this.log({ k: 'call', m: name + (typeof args.path === 'string' ? ' ' + args.path.slice(0, 120) : '') });
+          else if (ALLOWED.has(name) || writable) text = await this.runTool(name, args, this.ctx(root, writable));
+          this.log({ k: 'call', m: name + (typeof args.path === 'string' ? ' ' + args.path.slice(0, 120) : '') + (writable ? (/^Kullanıcı reddetti/.test(String(text)) ? ' (reddedildi)' : ' (onaylı)') : '') });
           return ok({ content: [{ type: 'text', text: String(text).slice(0, 60000) }] });
         } catch (e) {
           this.log({ k: 'error', m: `${name}: ${String(e.message).slice(0, 120)}` });
@@ -166,17 +183,21 @@ class McpHost {
     }
   }
 
-  // Yazma/komut yolu kapalı: onay her zaman red, komut yok
-  ctx(root) { return { root, approve: async () => false, autoApproveEdits: false, allowCommands: false, changed: new Set() }; }
+  // Komut yolu her zaman kapalı. Yazma yalnız açıksa ve kullanıcı o çağrıyı onaylarsa (onay penceresi); onay mekanizması yoksa red.
+  ctx(root, writable = false) {
+    const approve = writable && this.approve ? (info) => this.approve({ kind: 'host-write', server: 'harici istemci', summary: info.summary, preview: info.preview }) : async () => false;
+    return { root, approve, autoApproveEdits: false, allowCommands: false, changed: new Set() };
+  }
 }
 
-function register({ ipcMain, userDir, getRoot, runTool }) {
-  const host = new McpHost({ userDir, getRoot, runTool });
+function register({ ipcMain, userDir, getRoot, runTool, approve }) {
+  const host = new McpHost({ userDir, getRoot, runTool, approve });
   ipcMain.handle('mcphost:status', () => host.status());
   ipcMain.handle('mcphost:enable', (_e, on) => host.enable(on === true));
   ipcMain.handle('mcphost:rotate', () => host.rotate());
+  ipcMain.handle('mcphost:writes', (_e, on) => host.setWrites(on === true));
   if (host.cfg.enabled) host.start().catch(() => { host.cfg.enabled = false; });
   return host;
 }
 
-module.exports = { McpHost, register, TOOLS, DEFAULT_PORT };
+module.exports = { McpHost, register, TOOLS, WRITE_TOOLS, DEFAULT_PORT };

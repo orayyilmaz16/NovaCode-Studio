@@ -173,6 +173,45 @@ export const MCP_TEXT = {
   mcpHostNone: {
     tr: "Henüz istek yok.", en: "No requests yet.", de: "Noch keine Anfragen.", ru: "Запросов пока нет.", ar: "لا توجد طلبات بعد.", es: "Aún no hay solicitudes.", fr: "Aucune requête pour l'instant.", az: "Hələ sorğu yoxdur.",
   },
+  mcpApprSampling: {
+    tr: "Sunucu model yanıtı istiyor", en: "Server asks for a model reply", de: "Server fordert eine Modellantwort an", ru: "Сервер запрашивает ответ модели", ar: "يطلب الخادم ردًا من النموذج", es: "El servidor pide una respuesta del modelo", fr: "Le serveur demande une réponse du modèle", az: "Server model cavabı istəyir"
+  },
+  mcpApprHostWrite: {
+    tr: "Harici istemci dosya yazmak istiyor", en: "An external client wants to write a file", de: "Ein externer Client möchte eine Datei schreiben", ru: "Внешний клиент хочет записать файл", ar: "يريد عميل خارجي كتابة ملف", es: "Un cliente externo quiere escribir un archivo", fr: "Un client externe veut écrire un fichier", az: "Xarici müştəri fayl yazmaq istəyir"
+  },
+  mcpApprSamplingNote: {
+    tr: "Yanıtı yerel modelin üretir; yanıt bu MCP sunucusuna gönderilir. İstediğin an reddedebilirsin.", en: "The local model writes the reply and it is sent to this MCP server. You can deny at any time.", de: "Das lokale Modell erstellt die Antwort; sie wird an diesen MCP-Server gesendet. Du kannst jederzeit ablehnen.", ru: "Ответ создаёт локальная модель, он отправляется этому MCP-серверу. Ты можешь отклонить в любой момент.", ar: "يكتب النموذج المحلي الرد ويُرسل إلى خادم MCP هذا. يمكنك الرفض في أي وقت.", es: "El modelo local escribe la respuesta y se envía a este servidor MCP. Puedes rechazar en cualquier momento.", fr: "Le modèle local rédige la réponse et elle est envoyée à ce serveur MCP. Tu peux refuser à tout moment.", az: "Cavabı yerli model yazır və bu MCP serverinə göndərilir. İstədiyin vaxt rədd edə bilərsən."
+  },
+  mcpApprHostNote: {
+    tr: "İzin verirsen değişiklik çalışma klasörüne yazılır. Reddedersen dosya değişmez.", en: "If you allow, the change is written to the workspace. If you deny, nothing changes.", de: "Wenn du erlaubst, wird die Änderung in den Arbeitsordner geschrieben. Bei Ablehnung bleibt alles unverändert.", ru: "Если разрешишь, изменение запишется в рабочую папку. Если откажешь, ничего не изменится.", ar: "إذا سمحت تُكتب التعديلات في مجلد العمل. وإذا رفضت فلن يتغير شيء.", es: "Si permites, el cambio se escribe en la carpeta de trabajo. Si rechazas, no cambia nada.", fr: "Si tu autorises, la modification est écrite dans le dossier de travail. Si tu refuses, rien ne change.", az: "İcazə versən dəyişiklik iş qovluğuna yazılır. Rədd etsən heç nə dəyişmir."
+  },
+  mcpApprAllow: {
+    tr: "İzin ver", en: "Allow", de: "Erlauben", ru: "Разрешить", ar: "سماح", es: "Permitir", fr: "Autoriser", az: "İcazə ver"
+  },
+  mcpApprDeny: {
+    tr: "Reddet", en: "Deny", de: "Ablehnen", ru: "Отклонить", ar: "رفض", es: "Rechazar", fr: "Refuser", az: "Rədd et"
+  },
+  mcpApprQueue: {
+    tr: "bekleyen istek", en: "pending", de: "ausstehend", ru: "в очереди", ar: "قيد الانتظار", es: "pendientes", fr: "en attente", az: "gözləyən"
+  },
+  mcpSampling: {
+    tr: "Model yanıtına izin ver", en: "Allow model replies", de: "Modellantworten erlauben", ru: "Разрешить ответы модели", ar: "السماح بردود النموذج", es: "Permitir respuestas del modelo", fr: "Autoriser les réponses du modèle", az: "Model cavablarına icazə ver"
+  },
+  mcpSamplingTip: {
+    tr: "Sunucu yerel modelinden yanıt isteyebilir. Her istek ayrıca sana sorulur.", en: "The server may ask your local model for replies. Every request asks you first.", de: "Der Server darf dein lokales Modell um Antworten bitten. Jede Anfrage wird dir vorgelegt.", ru: "Сервер может запрашивать ответы у локальной модели. Каждый запрос подтверждается тобой.", ar: "يمكن للخادم طلب ردود من نموذجك المحلي. يُطلب إذنك لكل طلب.", es: "El servidor puede pedir respuestas a tu modelo local. Cada solicitud te pregunta antes.", fr: "Le serveur peut demander des réponses à ton modèle local. Chaque requête te demande d'abord.", az: "Server yerli modelindən cavab istəyə bilər. Hər sorğu əvvəlcə sənə verilir."
+  },
+  mcpPrivNet: {
+    tr: "Yerel ağa izin ver", en: "Allow local network", de: "Lokales Netz erlauben", ru: "Разрешить локальную сеть", ar: "السماح بالشبكة المحلية", es: "Permitir red local", fr: "Autoriser le réseau local", az: "Yerli şəbəkəyə icazə ver"
+  },
+  mcpPrivNetTip: {
+    tr: "Ağ koruması bu sunucunun özel/yerel ağ adreslerine bağlanmasını engeller. Yalnız güvendiğin bir sunucu için aç.", en: "Network protection blocks this server from private/local addresses. Turn on only for a server you trust.", de: "Der Netzwerkschutz sperrt private/lokale Adressen für diesen Server. Nur für vertrauenswürdige Server aktivieren.", ru: "Сетевая защита блокирует для этого сервера частные и локальные адреса. Включай только для доверенного сервера.", ar: "تمنع حماية الشبكة هذا الخادم من العناوين الخاصة والمحلية. فعّلها فقط لخادم تثق به.", es: "La protección de red bloquea las direcciones privadas o locales para este servidor. Actívala solo para uno de confianza.", fr: "La protection réseau bloque les adresses privées/locales pour ce serveur. Active-la seulement pour un serveur de confiance.", az: "Şəbəkə qoruması bu serverin özəl/yerli ünvanlara qoşulmasını əngəlləyir. Yalnız etibar etdiyin server üçün aç."
+  },
+  mcpHostWrites: {
+    tr: "Dosya yazma araçlarına izin ver", en: "Allow file-writing tools", de: "Schreibwerkzeuge erlauben", ru: "Разрешить инструменты записи файлов", ar: "السماح بأدوات كتابة الملفات", es: "Permitir herramientas de escritura", fr: "Autoriser les outils d'écriture", az: "Fayl yazma alətlərinə icazə ver"
+  },
+  mcpHostWritesTip: {
+    tr: "Harici istemciler write_file ve replace_in_file kullanabilir. Her yazma sana sorulur; komut çalıştırma yoktur.", en: "External clients can use write_file and replace_in_file. Every write asks you first; there is no command execution.", de: "Externe Clients können write_file und replace_in_file nutzen. Jedes Schreiben wird dir vorgelegt; Befehle werden nie ausgeführt.", ru: "Внешние клиенты могут использовать write_file и replace_in_file. Каждая запись подтверждается тобой; команд нет.", ar: "يمكن للعملاء الخارجيين استخدام write_file وreplace_in_file. تُطلب موافقتك لكل كتابة، ولا يوجد تنفيذ للأوامر.", es: "Los clientes externos pueden usar write_file y replace_in_file. Cada escritura te pregunta antes; no hay ejecución de comandos.", fr: "Les clients externes peuvent utiliser write_file et replace_in_file. Chaque écriture te demande d'abord ; aucune commande n'est exécutée.", az: "Xarici müştərilər write_file və replace_in_file istifadə edə bilər. Hər yazma sənə verilir; əmr icrası yoxdur."
+  },
 } satisfies Record<string, Dict>;
 
 export type McpTextKey = keyof typeof MCP_TEXT;

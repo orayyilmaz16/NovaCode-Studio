@@ -53,4 +53,16 @@ Ayarlar → MCP → "NovaCode'u MCP sunucusu olarak aç" (**kapalı gelir**). Di
 MCP araç kartları "sunucu › araç" etiketi, fiş simgesi ve **MCP** rozetiyle görünür; durum şeridinde de aynı etiket.
 
 ## Açık işler
-Sampling/elicitation (bilinçli kapalı; açılacaksa kullanıcı onaylı olmalı), `resources/subscribe`, MCP sunucusu için yazma araçları (kullanıcı onaylı), Mcp-Session-Id'li uzun ömürlü SSE akışı, kaynakların editörde sekme olarak açılması.
+Elicitation, `resources/subscribe`, Mcp-Session-Id'li uzun ömürlü SSE akışı (Streamable HTTP), `${input:...}` gizli değer istemleri, kaynakların editörde sekme olarak açılması.
+
+## Sampling (04.12.2026) — kullanıcı onaylı
+Sunucu `sampling/createMessage` ile istemcinin yerel modelinden yanıt isteyebilir. **Varsayılan kapalı**; sunucu başına `sampling: true` (Ayarlar → MCP onay kutusu, `mcp:setOption`) gerekir, yoksa yetenek bildirilmez ve istek -32601 döner. Etkinse **her istek** onay penceresine (`McpApprovalDialog`) düşer: sunucu adı + tam içerik önizlemesi; Esc/120 sn zaman aşımı = reddet; en çok 5 bekleyen onay. Sınırlar: ≤20 mesaj, ≤20000 karakter, yalnız metin (görsel/ses reddedilir), `maxTokens` ≤2048, dakikada 5 istek. Model yalnız yerel Ollama (`electron-ai.cjs` `sampleOnce`); yanıt o MCP sunucusuna gider (KVKK: yurt dışına çıkmaz, sunucu senin tanımladığın program). Proje klasöründeki sunucuda ayar kullanıcı yapılandırmasına yazılamaz (güven parmak izine girer).
+
+## Harici istemciye yazma araçları (04.12.2026)
+NovaCode MCP sunucusu `writeTools` anahtarı açılırsa `write_file` ve `replace_in_file` sunar (`mcphost:writes`). Varsayılan kapalı ve listelenmez. Her çağrı onay penceresine düşer (`kind: host-write`); önce yol doğrulaması (çalışma klasörü dışı, `.env`/gizli dosya, `.git` engelli → kullanıcıya sorulmaz), onay mekanizması yoksa her zaman reddedilir. Komut çalıştırma aracı hiçbir koşulda yok.
+
+## Ağ koruması (04.12.2026) — `electron-netguard.cjs`
+OAuth ve MCP HTTP trafiği `createGuard().fetch` üzerinden geçer: ana makine adı çözülür, **herhangi bir** adres özel/loopback/link-local/CGNAT/multicast/ULA/IPv4-eşlemeli/NAT64/6to4/Teredo/dokümantasyon ise reddedilir; bağlantı çözülen IP'ye **sabitlenir** (DNS rebinding'e karşı); yönlendirme izlenmez. IP adresi/`localhost` yalnız kullanıcı bunu açıkça yazdıysa ya da `allowPrivateNetwork: true` ise serbest. Sınır: çözümle-sonra-sabitle istek başınadır.
+
+## Dayanıklılık eklemeleri (04.12.2026)
+HTTP kopmasında ve süresi dolan oturumda (404 + oturum kimliği) otomatik geri bağlanma (üstel bekleme); `type: "sse"` eski SSE aktarımı ve Streamable HTTP 400/404/405 verirse otomatik eski SSE'ye düşme (endpoint yalnız aynı origin).

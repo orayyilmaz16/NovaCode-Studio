@@ -51,6 +51,18 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
           {gaveUp && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpGaveUp')}</div>}
           {!s.trusted && !s.disabled && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpUntrusted')}</div>}
           {s.state === 'auth' && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpAuthHint')}</div>}
+          {s.source === 'user' && (
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              <label className="inline-flex items-center gap-1.5 text-[11.5px] text-zinc-400 cursor-pointer" title={tk('mcpSamplingTip')}>
+                <input type="checkbox" className="accent-indigo-500" checked={!!s.sampling} disabled={busy} onChange={(e) => run(() => api!.setOption(s.id, 'sampling', e.target.checked))} />{tk('mcpSampling')}
+              </label>
+              {s.transport !== 'stdio' && (
+                <label className="inline-flex items-center gap-1.5 text-[11.5px] text-zinc-400 cursor-pointer" title={tk('mcpPrivNetTip')}>
+                  <input type="checkbox" className="accent-indigo-500" checked={!!s.allowPrivate} disabled={busy} onChange={(e) => run(() => api!.setOption(s.id, 'allowPrivateNetwork', e.target.checked))} />{tk('mcpPrivNet')}
+                </label>
+              )}
+            </div>
+          )}
         </div>
         <span className="text-[11px] text-zinc-400 tabular-nums">{s.disabled ? tk('mcpDisabled') : tk(`mcpState_${s.state}`)}{s.state === 'ready' ? ` · ${s.tools.length} ${tk('mcpTools')}` : ''}</span>
         <div className="flex items-center gap-1.5">
@@ -159,6 +171,12 @@ const HostPanel: React.FC = () => {
           {tk('mcpHostOn')}
           <span className="mcp-dot" data-state={st.running ? 'ready' : 'stopped'} aria-hidden />
         </label>
+        {st.enabled && (
+          <label className="mt-2 flex items-start gap-1.5 text-[11.5px] text-zinc-400 cursor-pointer" title={tk('mcpHostWritesTip')}>
+            <input type="checkbox" className="accent-indigo-500 mt-0.5" checked={!!st.writeTools} onChange={async () => setSt(await api.writes(!st.writeTools))} />
+            <span>{tk('mcpHostWrites')}<span className="block text-zinc-500">{tk('mcpHostWritesTip')}</span></span>
+          </label>
+        )}
         {st.enabled && st.running && (
           <div className="settings-pane mt-3 space-y-2">
             <div className="text-[11.5px] text-zinc-400">{tk('mcpHostUrl')}: <code className="select-text text-zinc-300">{st.url}</code></div>

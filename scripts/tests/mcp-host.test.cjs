@@ -119,6 +119,45 @@ const rpc = (port, token, method, params, id = 1) => raw(port, { headers: { auth
   ok(big.status === 413 || big.status === 'ECONNRESET' || big.status === 'EPIPE', '1 MB üstü gövde reddedilir', String(big.status));
   await hostBig.enable(false);
 
+  // ---- yazma araçları: varsayılan kapalı; açılırsa HER çağrı kullanıcı onaylı ----
+  const asked = [];
+  let writeAnswer = true;
+  const hw = new McpHost({ userDir: path.join(dir, 'u5'), getRoot: () => ws, runTool: _test.runTool, port: 0, approve: async (i) => { asked.push(i); return writeAnswer; } });
+  const sw = await hw.enable(true);
+  const wcall = (name, args) => rpc(sw.port, sw.token, 'tools/call', { name, arguments: args }).then((r) => r.json.error ? { rpcError: r.json.error } : r.json.result);
+  ok(hw.status().writeTools === false && !(await rpc(sw.port, sw.token, 'tools/list')).json.result.tools.some((t) => t.name === 'write_file'), 'yazma araçları varsayılan kapalı ve listelenmez');
+  ok((await wcall('write_file', { path: 'a.txt', content: 'x' })).rpcError.code === -32602 && asked.length === 0, 'kapalıyken write_file çağrısı reddedilir, kullanıcıya sorulmaz');
+  hw.setWrites(true);
+  const wl = (await rpc(sw.port, sw.token, 'tools/list')).json.result.tools;
+  ok(wl.some((t) => t.name === 'write_file' && t.annotations.readOnlyHint === false) && wl.some((t) => t.name === 'replace_in_file') && !wl.some((t) => /run|command|exec/.test(t.name)), 'açılınca yalnız write_file ve replace_in_file eklenir (komut aracı yok)');
+  const w1 = await wcall('write_file', { path: 'yeni.txt', content: 'merhaba' });
+  ok(!w1.isError && fs.readFileSync(path.join(ws, 'yeni.txt'), 'utf8') === 'merhaba', 'onaylanan yazma gerçekleşir');
+  ok(asked.length === 1 && asked[0].kind === 'host-write' && asked[0].preview.includes('merhaba') && /yeni\.txt/.test(asked[0].summary + asked[0].preview), 'onay penceresine harici istemci bilgisi ve içerik önizlemesi gider');
+  writeAnswer = false;
+  const w2 = await wcall('write_file', { path: 'reddedilen.txt', content: 'x' });
+  ok(/reddetti/.test(w2.content[0].text) && !fs.existsSync(path.join(ws, 'reddedilen.txt')), 'reddedilen yazma dosyayı oluşturmaz');
+  writeAnswer = true;
+  const w3 = await wcall('replace_in_file', { path: 'src/a.ts', old: 'aranan', new: 'degisen' });
+  ok(!w3.isError && fs.readFileSync(path.join(ws, 'src', 'a.ts'), 'utf8').includes('degisen'), 'replace_in_file onayla çalışır');
+  const before = asked.length;
+  ok((await wcall('write_file', { path: '../disarida.txt', content: 'KÖTÜ' })).isError && !fs.readFileSync(path.join(dir, 'disarida.txt'), 'utf8').includes('KÖTÜ'), 'onay olsa bile yol kaçışı engellenir');
+  ok((await wcall('write_file', { path: '.env', content: 'SIR=1' })).isError && fs.readFileSync(path.join(ws, '.env'), 'utf8') === 'SIR=çok-gizli', 'onay olsa bile gizli dosya yazılamaz');
+  ok((await wcall('write_file', { path: '.git/hooks/pre-commit', content: 'x' })).isError, 'onay olsa bile .git altına yazılamaz');
+  ok(asked.length === before, 'engellenen yollar için kullanıcıya sorulmaz (önce yol doğrulaması)');
+  ok((await wcall('run_command', { command: 'echo x' })).rpcError.code === -32602, 'yazma açıkken de komut aracı yok');
+  ok(hw.status().activity.some((a) => /write_file/.test(a.m) && /onaylı/.test(a.m)) && hw.status().activity.some((a) => /reddedildi/.test(a.m)), 'etkinlikte onaylı/reddedilen yazmalar işaretlenir');
+  const hw2 = new McpHost({ userDir: path.join(dir, 'u5'), getRoot: () => ws, runTool: _test.runTool, port: 0 });
+  ok(hw2.cfg.writeTools === true, 'yazma tercihi kalıcıdır');
+  hw.setWrites(false);
+  ok((await wcall('write_file', { path: 'k.txt', content: 'x' })).rpcError.code === -32602, 'kapatılınca yazma araçları anında devre dışı');
+  const hn = new McpHost({ userDir: path.join(dir, 'u6'), getRoot: () => ws, runTool: _test.runTool, port: 0 }); // onay mekanizması yok
+  hn.cfg.writeTools = true;
+  const sn = await hn.enable(true);
+  const wn = await rpc(sn.port, sn.token, 'tools/call', { name: 'write_file', arguments: { path: 'z.txt', content: 'x' } });
+  ok(/reddetti/.test(wn.json.result.content[0].text) && !fs.existsSync(path.join(ws, 'z.txt')), 'onay mekanizması yoksa yazma her zaman reddedilir');
+  await hn.enable(false);
+  await hw.enable(false);
+
   // token yenileme
   const old = host.status().token;
   const rot = host.rotate();
