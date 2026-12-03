@@ -86,7 +86,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 198 |
 | `src/components/DiffHunks.tsx` | 138 |
-| `src/components/EditorArea.tsx` | 828 |
+| `src/components/EditorArea.tsx` | 846 |
 | `src/components/ErrorBoundary.tsx` | 70 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 942 |
@@ -139,12 +139,12 @@
 | `src/services/cursorStore.ts` | 15 |
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
-| `src/services/editorBridge.ts` | 192 |
+| `src/services/editorBridge.ts` | 198 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
-| `src/services/formatter.ts` | 114 |
+| `src/services/formatter.ts` | 131 |
 | `src/services/gitExplain.ts` | 31 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
@@ -201,7 +201,7 @@
 | `scripts/check-bundle.mjs` | 35 |
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-version.mjs` | 82 |
-| `scripts/dep-changelog.mjs` | 52 |
+| `scripts/dep-changelog.mjs` | 80 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 233 |
 | `scripts/doc-sync.mjs` | 189 |
@@ -232,7 +232,7 @@
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
-| `scripts/tests/formatter.test.cjs` | 118 |
+| `scripts/tests/formatter.test.cjs` | 126 |
 | `scripts/tests/fs-handlers.test.cjs` | 230 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |

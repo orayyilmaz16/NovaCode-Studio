@@ -112,3 +112,20 @@ export function changedLines(before: string, after: string): number {
   const count = (t: string) => (t === '' ? 0 : t.split('\n').length);
   return Math.max(count(before.slice(e.start, e.end)), count(e.text), 1);
 }
+
+/**
+ * "Bu metin bu ayarlarla zaten biçimlendirildi" hafızası: dosya yolu başına son biçimli metin ve ayar anahtarı.
+ * Metin ve ayarlar değişmediyse Prettier tekrar çalıştırılmaz (Ctrl+S'e her basışta boşuna işlem ve gösterge olmaz).
+ */
+export function createFormattedMemo(max = 30) {
+  const m = new Map<string, { text: string; key: string }>();
+  return {
+    has: (path: string, text: string, key: string) => { const h = m.get(path); return !!h && h.text === text && h.key === key; },
+    set: (path: string, text: string, key: string) => {
+      m.delete(path);
+      m.set(path, { text, key });
+      if (m.size > max) m.delete(m.keys().next().value as string);
+    },
+    clear: () => m.clear()
+  };
+}
