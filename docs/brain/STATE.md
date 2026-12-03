@@ -3,7 +3,7 @@
 > Bu dosya `scripts/brain.mjs` tarafından koddan üretilir; **elle düzenleme**. Yenilemek için `npm run brain`. Bkz. [[BRAIN]].
 
 ## Sürümler
-- Uygulama: **1.13.9**
+- Uygulama: **1.13.10**
 - Electron ^45.6.0 · React ^19.3.1 · Vite ^8.4.0 · TypeScript ~7.0.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
@@ -50,7 +50,7 @@
 | `electron-mcp-host.cjs` | 182 |
 | `electron-mcp-oauth.cjs` | 175 |
 | `electron-mcp-store.cjs` | 40 |
-| `electron-mcp.cjs` | 732 |
+| `electron-mcp.cjs` | 736 |
 | `electron-paths.cjs` | 134 |
 | `electron-preload.cjs` | 328 |
 | `electron-preview.cjs` | 78 |
@@ -262,7 +262,7 @@
 | `scripts/tests/paths.test.cjs` | 88 |
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
-| `scripts/tests/pty.test.cjs` | 114 |
+| `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/release.test.cjs` | 149 |
 | `scripts/tests/replace.test.cjs` | 71 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
