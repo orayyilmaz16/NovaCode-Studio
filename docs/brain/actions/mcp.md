@@ -53,7 +53,12 @@ Ayarlar → MCP → "NovaCode'u MCP sunucusu olarak aç" (**kapalı gelir**). Di
 MCP araç kartları "sunucu › araç" etiketi, fiş simgesi ve **MCP** rozetiyle görünür; durum şeridinde de aynı etiket.
 
 ## Açık işler
-Kaynakları sunucuda canlı düzenleme (yazma), `sampling` için görsel/ses içerik, OAuth için cihaz kodu akışı, `resources/subscribe` için şablonlu (URI şablonu) kaynaklar.
+Sampling'de ses içeriği (yerel Ollama modelleri ses almıyor; açıkça reddedilir). MCP belirtiminde `resources/write` yoktur: kaynak yazma/düzenleme sunucunun **araçlarıyla** yapılır, bu yüzden ayrı bir özellik eklenmedi.
+
+## Kalan boşluklar kapatıldı (04.12.2026, üçüncü tur)
+- **Sampling görsel içerik:** `image/png|jpeg|gif|webp`, geçerli base64, en çok 4 görsel, ≤3 MB/görsel (stdio satır sınırının altında). Yerel modelde görsel desteği yoksa **onaydan önce** reddedilir (`sampleVision`, ad kalıbıyla seçim: llava, *-vision, *-vl, minicpm-v, gemma3 …). Onay penceresi görselin içeriğini değil türünü/boyutunu gösterir. Görsel yalnız yerel Ollama'ya (data URI) gider.
+- **OAuth cihaz kodu (RFC 8628):** sunucu `device_authorization_endpoint` sunuyorsa "Cihaz koduyla giriş" düğmesi görünür. Kod ve doğrulama adresi kartta gösterilir (tarayıcı kendiliğinden açılmaz), `slow_down`/`authorization_pending`/`access_denied`/`expired_token` işlenir, süre ≤15 dk, aralık 1–60 sn, iptal edilebilir; adresler ağ korumasından geçer.
+- **Şablonlu kaynak (URI şablonu):** `src/services/mcpTemplate.ts` (RFC 6570 sade alt küme: `{v}`, `{+v}`, `{#v}`, `{/v}`, `{?a,b}`, `{&a}`) ile değişkenler doldurulup somut adres okunur ve (destekliyorsa) canlı izlenir.
 
 ## Boşluklar kapatıldı (04.12.2026, ikinci tur)
 - **Elicitation** (`elicitation/create`): sunucu başına `elicitation: true` (varsayılan kapalı). Her istek `McpAskDialog` formunda gösterilir (düz alanlar: metin, sayı, tamsayı, onay kutusu, seçenek). Parola/anahtar/token/kimlik gibi hassas alan istenemez (-32602); en çok 10 alan; dakikada 5 istek; 5 dk yanıt yoksa `cancel`; dönen değerler şemaya göre doğrulanır (tür, enum, zorunlu). Yanıt yalnız o sunucuya gider.

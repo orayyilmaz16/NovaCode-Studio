@@ -71,8 +71,9 @@ rl.on('line', (line) => {
         const a = m.params.arguments || {};
         const sid = ++samplingId;
         waiting.set(sid, m.id);
-        const content = a.image ? { type: 'image', data: 'AAAA', mimeType: 'image/png' } : { type: 'text', text: String(a.text || 'merhaba') };
-        return send({ jsonrpc: '2.0', id: sid, method: 'sampling/createMessage', params: { messages: [{ role: 'user', content }], systemPrompt: a.system, maxTokens: a.maxTokens } });
+        const one = () => (a.audio ? { type: 'audio', data: 'AAAA', mimeType: 'audio/wav' } : a.image ? { type: 'image', data: a.data || 'AAAA', mimeType: a.mime || 'image/png' } : { type: 'text', text: String(a.text || 'merhaba') });
+        const messages = Array.from({ length: a.count || 1 }, () => ({ role: 'user', content: one() }));
+        return send({ jsonrpc: '2.0', id: sid, method: 'sampling/createMessage', params: { messages, systemPrompt: a.system, maxTokens: a.maxTokens } });
       }
       if (n === 'slow') return; // yanıt yok
       return send({ jsonrpc: '2.0', id: m.id, error: { code: -32602, message: 'bilinmeyen araç' } });

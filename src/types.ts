@@ -421,6 +421,8 @@ export interface ElectronBridge {
     report: () => Promise<string>;
     approve: (id: string, allow: boolean) => Promise<{ ok: boolean }>;
     setOption: (name: string, key: 'sampling' | 'elicitation' | 'disabled' | 'allowPrivateNetwork', value: boolean) => Promise<{ ok: boolean; error?: string }>;
+    loginDevice: (id: string) => Promise<{ ok: boolean; error?: string }>;
+    cancelDevice: (id: string) => Promise<{ ok: boolean }>;
     answer: (id: string, ans: { action: 'accept'; values: Record<string, string | number | boolean> } | { action: 'decline' } | null) => Promise<{ ok: boolean }>;
     subscribe: (id: string, uri: string, on: boolean) => Promise<{ ok: boolean; error?: string }>;
     login: (id: string) => Promise<{ ok: boolean; error?: string }>;
@@ -636,7 +638,8 @@ export type McpEvent =
   | { type: 'approval-end'; id: string }
   | { type: 'prompt'; id: string; kind: 'elicit' | 'input' | string; server: string; message: string; fields: McpPromptField[] }
   | { type: 'prompt-end'; id: string }
-  | { type: 'resource-updated'; id: string; uri: string };
+  | { type: 'resource-updated'; id: string; uri: string }
+  | { type: 'device-code'; id: string; ended?: boolean; userCode?: string; verificationUri?: string; verificationUriComplete?: string; expiresIn?: number };
 
 export interface McpPromptField {
   key: string;

@@ -206,6 +206,35 @@ const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
   ok(ms.setUserOption('nosamp', 'disabled', true).ok && ms.list().find((x) => x.id === 'user:nosamp').disabled === true, 'disabled seçeneği sunucuyu devre dışı bırakır');
   ms.stopAll();
 
+  // ---- sampling: görsel içerik (yerel modelde görsel desteği varsa) ----
+  const vApprovals = [];
+  const vCalls = [];
+  let vision = true;
+  const mv = new McpManager({
+    userDir: path.join(dir, 'uv'), getRoot: () => null, env: { PATH: process.env.PATH, Path: process.env.Path, SystemRoot: process.env.SystemRoot },
+    approve: async (i) => { vApprovals.push(i); return true; },
+    sample: async (r) => { vCalls.push(r); return { text: 'GORSEL-YANIT', model: 'llava' }; },
+    sampleVision: async () => vision
+  });
+  mv.saveUserConfig(JSON.stringify({ servers: { v: { command: process.execPath, args: [MOCK], sampling: true } } }));
+  await mv.start('user:v');
+  const vcall = async (args) => JSON.parse((await mv.servers.get('user:v').callTool('ask', args)).text);
+  const gv1 = await vcall({ image: true });
+  ok(gv1.result && gv1.result.content.text === 'GORSEL-YANIT' && vCalls[0].messages[0].images[0].mimeType === 'image/png' && vCalls[0].messages[0].images[0].data === 'AAAA', 'sampling: görsel içerik yerel modele iletilir');
+  ok(/\[görsel: image\/png/.test(vApprovals[0].preview), 'sampling: onay önizlemesinde görsel türü ve boyutu görünür (içerik değil)');
+  const nApp = vApprovals.length;
+  ok((await vcall({ image: true, mime: 'image/svg+xml' })).error.code === -32602, 'sampling: SVG gibi desteklenmeyen görsel türü reddedilir');
+  ok((await vcall({ image: true, data: 'not base64 !!' })).error.code === -32602, 'sampling: geçersiz base64 reddedilir');
+  ok((await vcall({ image: true, data: 'A'.repeat(3 * 1024 * 1024 + 4) })).error.code === -32602, 'sampling: 3 MB üstü görsel reddedilir');
+  ok((await vcall({ image: true, count: 5 })).error.code === -32602, 'sampling: 4\'ten çok görsel reddedilir');
+  const aud = await vcall({ audio: true });
+  ok(aud.error.code === -32602 && /ses/.test(aud.error.message), 'sampling: ses içeriği açıkça desteklenmiyor');
+  ok(vApprovals.length === nApp, 'sampling: geçersiz içerik için kullanıcıya sorulmaz');
+  vision = false;
+  const nv = await vcall({ image: true });
+  ok(nv.error.code === -32602 && /görsel desteği yok/.test(nv.error.message) && vApprovals.length === nApp, 'sampling: yerel modelde görsel desteği yoksa onaydan önce reddedilir');
+  mv.stopAll();
+
   // ---- elicitation, ${input:…}, resources/subscribe ----
   const prompts = [];
   let promptAnswer = { action: 'accept', values: { ad: 'Ada' } };

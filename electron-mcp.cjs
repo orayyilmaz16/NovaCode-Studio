@@ -15,7 +15,7 @@ const DEFAULT_GUARD = createGuard();
 
 const PROTOCOL = '2025-06-18';
 const CLIENT_INFO = { name: 'novacode-studio', version: '1.0.0' };
-const SAMPLING = { maxMessages: 20, maxChars: 20000, maxSystem: 4000, maxTokens: 2048, defTokens: 1024, perMinute: 5, approveMs: 120000 };
+const SAMPLING = { imageTypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp'], maxImages: 4, maxImageChars: 3 * 1024 * 1024, maxMessages: 20, maxChars: 20000, maxSystem: 4000, maxTokens: 2048, defTokens: 1024, perMinute: 5, approveMs: 120000 };
 const ELICIT = { maxFields: 10, perMinute: 5, promptMs: 300000, sensitive: /pass(word|wd)?|secret|token|api[-_ ]?key|credential|private[-_ ]?key|\bssn\b|kimlik|şifre|parola/i };
 const LIMITS = { servers: 16, toolsPerServer: 128, resources: 200, templates: 50, prompts: 100, args: 50, line: 4 * 1024 * 1024, log: 200, desc: 1000, result: 24000, initMs: 30000, reqMs: 60000 };
 const NAME_RE = /^[A-Za-z0-9._-]{1,40}$/;
@@ -311,12 +311,21 @@ class McpServer extends EventEmitter {
     if (!msgs.length || msgs.length > SAMPLING.maxMessages) return deny(-32602, 'geçersiz mesaj sayısı');
     const clean = [];
     let chars = 0;
+    let imgCount = 0;
     for (const m of msgs) {
       const c = m && m.content;
-      if (!m || (m.role !== 'user' && m.role !== 'assistant') || !isObj(c) || c.type !== 'text' || typeof c.text !== 'string') return deny(-32602, 'yalnız metin mesajları desteklenir');
-      chars += c.text.length;
-      clean.push({ role: m.role, content: c.text });
+      if (!m || (m.role !== 'user' && m.role !== 'assistant') || !isObj(c)) return deny(-32602, 'geçersiz mesaj');
+      if (c.type === 'text' && typeof c.text === 'string') { chars += c.text.length; clean.push({ role: m.role, content: c.text }); continue; }
+      if (c.type === 'image') {
+        // Görsel: yalnız yaygın türler, geçerli base64, sınırlı boyut/sayı; yerel modelde görsel desteği yoksa baştan reddedilir
+        if (!SAMPLING.imageTypes.includes(c.mimeType) || typeof c.data !== 'string' || !c.data || c.data.length > SAMPLING.maxImageChars || !/^[A-Za-z0-9+/]+={0,2}$/.test(c.data)) return deny(-32602, 'geçersiz görsel');
+        if (++imgCount > SAMPLING.maxImages) return deny(-32602, 'çok fazla görsel');
+        clean.push({ role: m.role, content: '', images: [{ mimeType: c.mimeType, data: c.data }] });
+        continue;
+      }
+      return deny(-32602, c.type === 'audio' ? 'ses içeriği desteklenmiyor' : 'yalnız metin ve görsel desteklenir');
     }
+    if (imgCount && !(this.mgr.sampleVision && (await this.mgr.sampleVision()))) return deny(-32602, 'yerel modelde görsel desteği yok');
     const system = typeof p.systemPrompt === 'string' ? p.systemPrompt.slice(0, SAMPLING.maxSystem) : '';
     if (chars > SAMPLING.maxChars) return deny(-32602, 'mesajlar çok uzun');
     const maxTokens = Math.min(Math.max(Math.round(Number(p.maxTokens)) || SAMPLING.defTokens, 16), SAMPLING.maxTokens);
@@ -325,7 +334,7 @@ class McpServer extends EventEmitter {
     this.sampleHits = (this.sampleHits || []).filter((t) => now - t < 60000);
     if (this.sampleHits.length >= SAMPLING.perMinute) { this.log('info', 'sampling hız sınırı'); return deny(-32000, 'çok sık istek'); }
     this.sampleHits.push(now);
-    const preview = (system ? `[sistem] ${system}\n\n` : '') + clean.map((m) => `[${m.role}] ${m.content}`).join('\n\n');
+    const preview = (system ? `[sistem] ${system}\n\n` : '') + clean.map((m) => `[${m.role}] ${m.images ? m.images.map((i) => `[görsel: ${i.mimeType}, ~${Math.round(i.data.length * 0.75 / 1024)} KB]`).join(' ') : m.content}`).join('\n\n');
     this.log('info', `sampling isteği (${clean.length} mesaj, ${chars} karakter) kullanıcıya soruldu`);
     const allow = await this.mgr.approve({ kind: 'sampling', server: this.def.name, summary: `${this.def.name}: model yanıtı isteği`, preview: preview.slice(0, 4000), maxTokens });
     if (!allow) { this.log('info', 'sampling isteği reddedildi'); return deny(-1, 'Kullanıcı isteği reddetti'); }
@@ -726,8 +735,9 @@ class McpServer extends EventEmitter {
 }
 
 class McpManager extends EventEmitter {
-  constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null, guard = DEFAULT_GUARD, approve = null, sample = null, prompt = null } = {}) {
+  constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null, guard = DEFAULT_GUARD, approve = null, sample = null, prompt = null, sampleVision = null } = {}) {
     super();
+    this.sampleVision = sampleVision; // async () → boolean: yerel modelde görsel desteği var mı
     this.prompt = prompt; // async ({kind, server, message, fields}) → {action, values} | null (kullanıcı penceresi)
     this.inputVals = new Map(); // ${input:id} değerleri: yalnız bellekte, diske yazılmaz
     this.approve = approve; // async ({kind, server, summary, preview}) → boolean (kullanıcı onayı)
@@ -879,6 +889,36 @@ class McpManager extends EventEmitter {
     return this.start(id);
   }
 
+  /** Cihaz kodu ile giriş (tarayıcı açılmaz): kod `device-code` olayıyla arayüze gider; kullanıcı başka cihazda onaylar. */
+  async loginDevice(id) {
+    const s = this.servers.get(id);
+    if (!s || !s.def.oauth || !this.oauth) return { ok: false, error: 'unsupported' };
+    if (!this.isTrusted(s.def)) return { ok: false, error: 'untrusted' };
+    this.deviceCtl = this.deviceCtl || new Map();
+    if (this.deviceCtl.has(id)) return { ok: false, error: 'busy' };
+    const ctl = new AbortController();
+    this.deviceCtl.set(id, ctl);
+    try {
+      s.log('info', 'cihaz koduyla giriş başlatıldı');
+      this.oauth.allowPrivateFor(s.def.url, s.def.allowPrivate === true);
+      await this.oauth.deviceAuthorize(s.oauthKey(), s.def.url, { challenge: s.challenge, clientId: s.def.oauth.clientId, scope: s.def.oauth.scope, signal: ctl.signal, onCode: (c) => this.emit('device-code', { id, ...c }) });
+      s.signedIn = true;
+      s.log('info', 'giriş tamam');
+    } catch (e) {
+      s.log('error', 'giriş: ' + scrub(e.message, []));
+      this.emit('device-code', { id, ended: true });
+      this.changed();
+      return { ok: false, error: String(e.code || 'login') };
+    } finally {
+      this.deviceCtl.delete(id);
+    }
+    this.emit('device-code', { id, ended: true });
+    s.state = 'stopped';
+    return this.start(id);
+  }
+
+  cancelDevice(id) { const c = this.deviceCtl && this.deviceCtl.get(id); if (c) c.abort(); return !!c; }
+
   async logout(id) {
     const s = this.servers.get(id);
     if (!s || !this.oauth) return { ok: false };
@@ -994,7 +1034,7 @@ class McpManager extends EventEmitter {
 }
 
 // ---------- IPC ----------
-function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample }) {
+function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleVision }) {
   const send = (channel, payload) => { const w = getWindow(); if (w && !w.isDestroyed()) w.webContents.send(channel, payload); };
   // Kullanıcı onayı: arayüze 'approval' olayı gider, yanıt mcp:approve ile gelir; 2 dk içinde yanıt yoksa RED. En çok 5 bekleyen istek.
   const pending = new Map();
@@ -1018,7 +1058,8 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample }) {
     asks.set(aid, (ans) => { clearTimeout(timer); asks.delete(aid); resolve(ans); });
     send('mcp:event', { type: 'prompt', id: aid, kind: String(info.kind), server: String(info.server || '').slice(0, 80), message: String(info.message || '').slice(0, 1000), fields: (Array.isArray(info.fields) ? info.fields : []).slice(0, ELICIT.maxFields) });
   });
-  const mgr = new McpManager({ userDir, getRoot, oauth, approve: approveUi, sample, prompt: promptUi });
+  const mgr = new McpManager({ userDir, getRoot, oauth, approve: approveUi, sample, prompt: promptUi, sampleVision });
+  mgr.on('device-code', (c) => send('mcp:event', { type: 'device-code', ...c }));
   mgr.on('resource-updated', (u) => send('mcp:event', { type: 'resource-updated', id: u.id, uri: u.uri }));
   mgr.approveUi = approveUi;
   mgr.on('changed', (list) => send('mcp:event', { type: 'state', servers: list }));
@@ -1047,6 +1088,8 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample }) {
   ipcMain.handle('mcp:subscribe', async (_e, sid, uri, on) => { try { const s = mgr.servers.get(id(sid)); if (!s) return { ok: false, error: 'unknown' }; await s.subscribe(String(uri || '').slice(0, 2000), on !== false); return { ok: true }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });
   ipcMain.handle('mcp:setOption', (_e, name, key, value) => mgr.setUserOption(String(name || '').slice(0, 80), String(key || ''), value));
   ipcMain.handle('mcp:login', (_e, sid) => mgr.login(id(sid)));
+  ipcMain.handle('mcp:loginDevice', (_e, sid) => mgr.loginDevice(id(sid)));
+  ipcMain.handle('mcp:cancelDevice', (_e, sid) => ({ ok: mgr.cancelDevice(id(sid)) }));
   ipcMain.handle('mcp:logout', (_e, sid) => mgr.logout(id(sid)));
   ipcMain.handle('mcp:readResource', async (_e, sid, uri) => { try { return { ok: true, text: await mgr.readResource(id(sid), String(uri || '').slice(0, 2000)) }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });
   ipcMain.handle('mcp:getPrompt', async (_e, sid, name, args) => { try { return { ok: true, ...(await mgr.getPrompt(id(sid), String(name || '').slice(0, 128), args)) }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });

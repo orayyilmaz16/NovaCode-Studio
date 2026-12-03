@@ -1026,17 +1026,36 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
   });
 }
 
+const VISION_RE = /llava|vision|(^|[-:_])vl([-:_]|$)|minicpm-v|moondream|bakllava|gemma3|qwen2\.5vl|qwen3-vl|llama4|pixtral/i;
+/** Kurulu modeller arasında görsel destekli ilk model (ad kalıbına göre); yoksa null. */
+function pickVisionModel(models) {
+  const names = (Array.isArray(models) ? models : []).map((m) => m && m.name).filter((n) => typeof n === 'string');
+  return names.find((n) => VISION_RE.test(n)) || null;
+}
+/** Yerel modelde görsel desteği var mı (MCP sampling görsel istediğinde onaydan önce denetlenir). */
+async function sampleVision({ fetchImpl = fetch } = {}) {
+  const base = safeBase('ollama');
+  if (!isLoopback(base)) return false;
+  const tags = await fetchImpl(base.replace(/\/v1$/, '') + '/api/tags', { signal: AbortSignal.timeout(4000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return !!pickVisionModel(tags && tags.models);
+}
+
 /** MCP sampling için tek seferlik, akışsız yerel model çağrısı (yalnız loopback Ollama). Model kurulu olanlardan otomatik seçilir. */
 async function sampleOnce({ system, messages, maxTokens, signal, fetchImpl = fetch }) {
   const base = safeBase('ollama');
   if (!isLoopback(base)) throw new Error('yerel model gerekli');
   const root = base.replace(/\/v1$/, '');
   const tags = await fetchImpl(root + '/api/tags', { signal: AbortSignal.any([signal, AbortSignal.timeout(4000)].filter(Boolean)) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const model = commitMsg.pickCommitModel(tags && tags.models);
-  if (!model) throw new Error('kurulu yerel model yok');
+  const hasImages = messages.some((m) => Array.isArray(m.images) && m.images.length);
+  const model = hasImages ? pickVisionModel(tags && tags.models) : commitMsg.pickCommitModel(tags && tags.models);
+  if (!model) throw new Error(hasImages ? 'görsel destekli yerel model yok' : 'kurulu yerel model yok');
+  // Görselli mesaj: OpenAI uyumlu içerik parçaları (data URI); yalnız yerel Ollama'ya gider
+  const wire = messages.map((m) => (Array.isArray(m.images) && m.images.length
+    ? { role: m.role, content: [...(m.content ? [{ type: 'text', text: String(m.content) }] : []), ...m.images.map((i) => ({ type: 'image_url', image_url: { url: `data:${i.mimeType};base64,${i.data}` } }))] }
+    : { role: m.role, content: m.content }));
   const res = await fetchImpl(base + '/chat/completions', {
     method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.any([signal, AbortSignal.timeout(120000)].filter(Boolean)),
-    body: JSON.stringify({ model, stream: false, max_tokens: Math.min(Number(maxTokens) || 1024, 2048), temperature: 0.2, messages: [...(system ? [{ role: 'system', content: String(system) }] : []), ...messages.map((m) => ({ role: m.role, content: m.content }))] })
+    body: JSON.stringify({ model, stream: false, max_tokens: Math.min(Number(maxTokens) || 1024, 2048), temperature: 0.2, messages: [...(system ? [{ role: 'system', content: String(system) }] : []), ...wire] })
   });
   if (!res.ok) throw new Error('model yanıt vermedi (HTTP ' + res.status + ')');
   const j = await res.json();
@@ -1045,4 +1064,4 @@ async function sampleOnce({ system, messages, maxTokens, signal, fetchImpl = fet
   return { text, model };
 }
 
-module.exports = { sampleOnce, register, stopWhisper, killAll, stopAll: killAll, _test: { scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
+module.exports = { sampleOnce, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
