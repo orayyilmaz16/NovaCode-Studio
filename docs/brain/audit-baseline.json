@@ -177,6 +177,16 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron-mcp-host.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron-mcp-store.cjs",
+   "n": 3,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron-mcp.cjs",
    "n": 4,
    "sev": "düşük"
@@ -279,6 +289,11 @@
   {
    "k": "SEC-IPC-NOEVT|electron-main.cjs",
    "n": 3,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron-mcp-host.cjs",
+   "n": 2,
    "sev": "düşük"
   },
   {
