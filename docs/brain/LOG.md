@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 03.12.2026 10:15 · auto/20261203-070744
+<!-- sig:c2NyaXB0cy9hdXRvcGlsb3QtbGliLm1qcyxzY3Jp -->
+- Alan: [[ui-design]]
+- Kod (4): `scripts/autopilot-lib.mjs`, `scripts/health-monitor.mjs`, `scripts/sprint-cadence.mjs`, `src/main.tsx`
+- Belge (0): —
+- Durum: ⚠ eksik belge: ilgili aksiyon dosyasını güncelle; CHANGELOG.md
+
 ## 03.12.2026 10:07 · main
 <!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvU3Rh -->
 - Alan: [[ui-design]], [[i18n]], [[testing]]
@@ -273,12 +280,5 @@
 <!-- sig:c3JjL2NvbXBvbmVudHMvR2l0SGlzdG9yeS50c3gs -->
 - Alan: [[ui-design]], [[i18n]]
 - Kod (2): `src/components/GitHistory.tsx`, `src/i18n/uiTextScm.ts`
-- Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 11:08 · auto/20261128-074543
-<!-- sig:ZWxlY3Ryb24tZ2l0aHViLmNqcyxlbGVjdHJvbi1w -->
-- Alan: [[git-github]], [[security-kvkk]], [[ui-design]]
-- Kod (4): `electron-github.cjs`, `electron-preload.cjs`, `src/components/GitHistory.tsx`, `src/types.ts`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
 - Durum: ✓ belgelendi
