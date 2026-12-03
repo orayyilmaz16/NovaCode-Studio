@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.13.3 | 03.12.2026 | patch | 1 fix: Ctrl+S formats again | [v1.13.3](../../release-notes/v1.13.3.md) |
 | v1.13.2 | 03.12.2026 | patch | 1 fix: Cursor no longer hops line by line on save | [v1.13.2](../../release-notes/v1.13.2.md) |
 | v1.13.1 | 03.12.2026 | patch | 1 improved: Format feedback | [v1.13.1](../../release-notes/v1.13.1.md) |
 | v1.13.0 | 03.12.2026 | minor | 2 new, 2 fix, 3 improved: Prettier on save and a live status icon | [v1.13.0](../../release-notes/v1.13.0.md) |

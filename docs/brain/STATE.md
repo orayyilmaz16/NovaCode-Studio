@@ -3,7 +3,7 @@
 > Bu dosya `scripts/brain.mjs` tarafından koddan üretilir; **elle düzenleme**. Yenilemek için `npm run brain`. Bkz. [[BRAIN]].
 
 ## Sürümler
-- Uygulama: **1.13.2**
+- Uygulama: **1.13.3**
 - Electron ^45.6.0 · React ^19.3.1 · Vite ^8.4.0 · TypeScript ~7.0.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
@@ -54,7 +54,7 @@
 | `electron-search.cjs` | 289 |
 | `electron-secret-files.cjs` | 5 |
 | `electron-secrets.cjs` | 66 |
-| `electron-snippets.cjs` | 161 |
+| `electron-snippets.cjs` | 106 |
 | `electron-ssh-core.cjs` | 136 |
 | `electron-ssh.cjs` | 471 |
 | `electron-term.cjs` | 176 |
@@ -209,7 +209,7 @@
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 670 |
 | `scripts/make-icons.cjs` | 29 |
-| `scripts/project-sync.mjs` | 118 |
+| `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 102 |
 | `scripts/release.mjs` | 293 |
 | `scripts/runtime-watch.mjs` | 55 |
@@ -292,6 +292,7 @@
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:start`, `pty:stop`, `pty:write` |
 | search | `search:cancel`, `search:files`, `search:replace`, `search:text` |
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
+| snippets | `snippets:load`, `snippets:read`, `snippets:save` |
 | ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status` |
 | term | `term:input`, `term:start`, `term:stop` |
 | trust | `trust:grant`, `trust:list`, `trust:revoke`, `trust:status` |
