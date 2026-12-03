@@ -3,6 +3,7 @@ import { ChevronDown, Copy, LogIn, LogOut, Play, RotateCw, ShieldCheck, ShieldOf
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextMcp';
 import type { McpHostStatus, McpServerInfo } from '../types';
+import { expandTemplate, templateVars } from '../services/mcpTemplate';
 
 const tk = (key: string) => t(key as TextKey);
 const SAMPLE = {
@@ -14,16 +15,39 @@ const SAMPLE = {
 
 type Log = { t: number; k: string; m: string };
 
+// Kaynak şablonu: değişkenler doldurulur, somut adres okunur (abonelik destekleniyorsa önizlemede "Canlı izle" çıkar)
+const TemplateRow: React.FC<{ tpl: string; name: string; onRead: (uri: string) => void }> = ({ tpl, name, onRead }) => {
+  const names = templateVars(tpl);
+  const [vals, setVals] = useState<Record<string, string>>({});
+  const uri = expandTemplate(tpl, vals);
+  return (
+    <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+      <span className="text-[11px] text-zinc-400 font-mono truncate max-w-[220px]" title={tpl}>{name || tpl}</span>
+      {names.map((n) => (
+        <input key={n} aria-label={n} placeholder={n} value={vals[n] ?? ''} onChange={(e) => setVals((v) => ({ ...v, [n]: e.target.value }))} className="h-6 w-28 rounded-md border border-nv-border bg-nv-editor/70 px-1.5 text-[11px] text-zinc-200 outline-none focus:border-indigo-400" />
+      ))}
+      <button type="button" className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300" onClick={() => onRead(uri)}>{tk('mcpTplRead')}</button>
+    </div>
+  );
+};
+
 const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }> = ({ s, index, gaveUp }) => {
   const api = window.electronAPI?.mcp;
   const [open, setOpen] = useState(false);
   const [logs, setLogs] = useState<Log[]>([]);
   const [busy, setBusy] = useState(false);
-  const [preview, setPreview] = useState<{ title: string; text: string } | null>(null);
+  const [preview, setPreview] = useState<{ title: string; text: string; uri?: string } | null>(null);
+  const [device, setDevice] = useState<{ userCode: string; verificationUri: string; verificationUriComplete?: string } | null>(null);
+  const [codeCopied, setCodeCopied] = useState(false);
+  // Cihaz koduyla giriş: kod olayı gelince panel açılır, bitince kapanır
+  useEffect(() => api?.onEvent((ev) => {
+    if (ev.type !== 'device-code' || ev.id !== s.id) return;
+    setDevice(ev.ended || !ev.userCode ? null : { userCode: ev.userCode, verificationUri: ev.verificationUri ?? '', verificationUriComplete: ev.verificationUriComplete });
+  }), [api, s.id]);
   const [promptSel, setPromptSel] = useState<string | null>(null);
   const [promptArgs, setPromptArgs] = useState('');
   const [watch, setWatch] = useState<string | null>(null);
-  const showResource = useCallback(async (uri: string) => { const r = await api?.readResource(s.id, uri); setPreview({ title: uri, text: r?.ok ? (r.text ?? '') : (r?.error ?? '') }); }, [api, s.id]);
+  const showResource = useCallback(async (uri: string) => { const r = await api?.readResource(s.id, uri); setPreview({ title: uri, uri, text: r?.ok ? (r.text ?? '') : (r?.error ?? '') }); }, [api, s.id]);
   // Canlı izleme: sunucu kaynak değişti derse içerik yenilenir; kart kapanınca ya da başka kaynak seçilince abonelik bırakılır
   useEffect(() => {
     if (!watch || !api) return;
@@ -63,6 +87,17 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
           {gaveUp && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpGaveUp')}</div>}
           {!s.trusted && !s.disabled && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpUntrusted')}</div>}
           {s.state === 'auth' && <div className="mt-1 text-[11.5px] text-amber-300">{tk('mcpAuthHint')}</div>}
+          {device && (
+            <div className="mt-2 rounded-md border border-nv-border bg-nv-editor/60 p-2.5">
+              <div className="text-[11.5px] text-zinc-400">{tk('mcpDeviceHint')}</div>
+              <div className="mt-1.5 select-text break-all text-[12px] text-zinc-300">{device.verificationUri}</div>
+              <div className="mt-1 select-text font-mono text-[18px] tracking-widest text-zinc-100">{device.userCode}</div>
+              <div className="mt-2 flex gap-1.5">
+                <button className={btn} onClick={async () => { await navigator.clipboard.writeText(device.userCode); setCodeCopied(true); setTimeout(() => setCodeCopied(false), 2000); }}><Copy size={12} />{codeCopied ? tk('mcpCopied') : tk('mcpDeviceCopy')}</button>
+                <button className={btn} onClick={() => void api?.cancelDevice(s.id)}>{tk('mcpDeviceCancel')}</button>
+              </div>
+            </div>
+          )}
           {s.source === 'user' && (
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
               <label className="inline-flex items-center gap-1.5 text-[11.5px] text-zinc-400 cursor-pointer" title={tk('mcpElicitationTip')}>
@@ -85,6 +120,7 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
             <button className={btn} disabled={busy} onClick={() => run(async () => { await api?.trust(s.id, true); await api?.start(s.id); })}><ShieldCheck size={13} />{tk('mcpTrust')}</button>
           )}
           {s.state === 'auth' && s.trusted && <button className={btn} disabled={busy} onClick={() => run(() => api!.login(s.id))}><LogIn size={13} />{tk('mcpLogin')}</button>}
+          {s.state === 'auth' && s.trusted && !device && <button className={btn} disabled={busy} onClick={() => run(() => api!.loginDevice(s.id))}><LogIn size={13} />{tk('mcpLoginDevice')}</button>}
           {s.oauth && s.signedIn && <button className={btn} disabled={busy} onClick={() => run(() => api!.logout(s.id))}><LogOut size={13} />{tk('mcpLogout')}</button>}
           {s.trusted && !s.disabled && !running && s.state !== 'auth' && <button className={btn} disabled={busy} onClick={() => run(() => api!.start(s.id))}><Play size={13} />{tk('mcpStart')}</button>}
           {running && <button className={btn} disabled={busy} onClick={() => run(() => api!.restart(s.id))}><RotateCw size={13} />{tk('mcpRestart')}</button>}
@@ -114,7 +150,12 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
                   <button key={r.uri} type="button" title={r.description || r.uri} onClick={() => void showResource(r.uri)} className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300">{r.name}</button>
                 ))}
               </div>
-              {s.templates.length > 0 && <div className="mt-1 text-[11px] text-zinc-600">{tk('mcpTemplates')}: {s.templates.map((x) => x.uriTemplate).join(', ')}</div>}
+              {s.templates.length > 0 && (
+                <div className="mt-2">
+                  <div className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">{tk('mcpTplTitle')}</div>
+                  {s.templates.slice(0, 20).map((x) => <TemplateRow key={x.uriTemplate} tpl={x.uriTemplate} name={x.name} onRead={(uri) => void showResource(uri)} />)}
+                </div>
+              )}
             </div>
           )}
           {s.prompts.length > 0 && (
@@ -139,8 +180,8 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
             <div className="settings-pane mb-3">
               <div className="mb-1 flex flex-wrap items-center gap-2">
                 <div className="min-w-0 flex-1 text-[11px] text-zinc-500 truncate" title={preview.title}>{preview.title}</div>
-                {s.canSubscribe && s.resources.some((r) => r.uri === preview.title) && (
-                  <button type="button" className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300" aria-pressed={watch === preview.title} onClick={() => void toggleWatch(preview.title)}>{watch === preview.title ? tk('mcpWatching') : tk('mcpWatch')}</button>
+                {s.canSubscribe && preview.uri && (
+                  <button type="button" className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300" aria-pressed={watch === preview.uri} onClick={() => void toggleWatch(preview.uri!)}>{watch === preview.uri ? tk('mcpWatching') : tk('mcpWatch')}</button>
                 )}
                 <button type="button" className="motion-press settings-chip text-[11px] px-2 py-0.5 rounded-full border border-nv-border text-zinc-300" onClick={() => window.dispatchEvent(new CustomEvent('nova:open-text', { detail: { name: preview.title.split(/[\\/]/).filter(Boolean).pop() || 'resource.txt', text: preview.text } }))}>{tk('mcpOpenEditor')}</button>
               </div>

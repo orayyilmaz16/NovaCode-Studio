@@ -13,6 +13,7 @@ const b64u = (buf) => Buffer.from(buf).toString('base64').replace(/\+/g, '-').re
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
 const DEFAULT_GUARD = createGuard();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Ad/IP değişmezi özel ya da yerel mi? (Alan adlarının DNS çözümü ayrıca ağ korumasında (electron-netguard) yapılır.) */
 function isPrivateHost(host) {
@@ -36,6 +37,7 @@ class McpOAuth {
     this.now = now;
     this.clientName = clientName;
     this.flights = new Map();
+    this.sleep = sleep; // testte hızlandırılır
   }
 
   /** Bu sunucu için özel ağa izin var mı: adres açıkça IP/localhost ise ya da yapılandırmada allowPrivateNetwork verildiyse. */
@@ -84,7 +86,8 @@ class McpOAuth {
     for (const k of ['authorization_endpoint', 'token_endpoint']) this.checkUrl(meta[k], serverUrl);
     if (meta.registration_endpoint) this.checkUrl(meta.registration_endpoint, serverUrl);
     if (Array.isArray(meta.code_challenge_methods_supported) && !meta.code_challenge_methods_supported.includes('S256')) throw new OAuthError('pkce', 'sunucu PKCE S256 desteklemiyor');
-    return { issuer: String(meta.issuer || base.origin), authorization_endpoint: meta.authorization_endpoint, token_endpoint: meta.token_endpoint, registration_endpoint: meta.registration_endpoint || '' };
+    if (meta.device_authorization_endpoint) this.checkUrl(meta.device_authorization_endpoint, serverUrl);
+    return { issuer: String(meta.issuer || base.origin), authorization_endpoint: meta.authorization_endpoint, token_endpoint: meta.token_endpoint, registration_endpoint: meta.registration_endpoint || '', device_authorization_endpoint: typeof meta.device_authorization_endpoint === 'string' ? meta.device_authorization_endpoint : '' };
   }
 
   async register(meta, redirectUri, serverUrl) {
@@ -105,7 +108,7 @@ class McpOAuth {
     const res = await this.request(meta.token_endpoint, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' }, body: new URLSearchParams(params).toString() }, serverUrl);
     let j = null;
     try { j = await res.json(); } catch { /* gövde yok */ }
-    if (!res.ok || !isObj(j) || typeof j.access_token !== 'string') throw new OAuthError('token', `token alınamadı (${(isObj(j) && j.error) || 'HTTP ' + res.status})`);
+    if (!res.ok || !isObj(j) || typeof j.access_token !== 'string') throw Object.assign(new OAuthError('token', `token alınamadı (${(isObj(j) && j.error) || 'HTTP ' + res.status})`), { oauthError: isObj(j) ? String(j.error || '') : '' });
     if (j.token_type && String(j.token_type).toLowerCase() !== 'bearer') throw new OAuthError('token', 'desteklenmeyen token türü');
     return j;
   }
@@ -150,6 +153,61 @@ class McpOAuth {
       clearTimeout(timer);
       srv.close();
       if (srv.closeAllConnections) srv.closeAllConnections();
+    }
+  }
+
+  /** Cihaz kodu ile giriş (RFC 8628): tarayıcısız/uzak ortamlar için. Kodu `onCode` ile arayüze verir, kullanıcı başka cihazda onaylayana dek yoklar. */
+  deviceAuthorize(key, serverUrl, opts = {}) {
+    const fk = 'device:' + key;
+    if (this.flights.has(fk)) return this.flights.get(fk);
+    const p = this.doDevice(key, serverUrl, opts).finally(() => this.flights.delete(fk));
+    this.flights.set(fk, p);
+    return p;
+  }
+
+  async doDevice(key, serverUrl, { challenge = '', clientId = '', scope = '', onCode = () => {}, signal } = {}) {
+    const meta = await this.discover(serverUrl, challenge);
+    if (!meta.device_authorization_endpoint) throw new OAuthError('no-device', 'sunucu cihaz kodu akışı sunmuyor');
+    const GRANT = 'urn:ietf:params:oauth:grant-type:device_code';
+    const resource = new URL(serverUrl).origin + new URL(serverUrl).pathname;
+    let id = clientId;
+    if (!id) {
+      if (!meta.registration_endpoint) throw new OAuthError('no-client', 'sunucu dinamik kayıt sunmuyor; yapılandırmaya oauth.clientId ekle');
+      const rr = await this.request(meta.registration_endpoint, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ client_name: this.clientName, grant_types: [GRANT, 'refresh_token'], token_endpoint_auth_method: 'none' }) }, serverUrl);
+      if (!rr.ok) throw new OAuthError('register', `kayıt reddedildi (HTTP ${rr.status})`);
+      const rj = await rr.json().catch(() => null);
+      if (!isObj(rj) || typeof rj.client_id !== 'string') throw new OAuthError('register', 'geçersiz kayıt yanıtı');
+      id = rj.client_id;
+    }
+    const dres = await this.request(meta.device_authorization_endpoint, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' }, body: new URLSearchParams({ client_id: id, resource, ...(scope ? { scope } : {}) }).toString() }, serverUrl);
+    const d = await dres.json().catch(() => null);
+    if (!dres.ok || !isObj(d) || typeof d.device_code !== 'string' || typeof d.user_code !== 'string') throw new OAuthError('device', `cihaz kodu alınamadı (HTTP ${dres.status})`);
+    const verifyRaw = typeof d.verification_uri === 'string' ? d.verification_uri : typeof d.verification_url === 'string' ? d.verification_url : '';
+    let verification = '';
+    try { const vu = new URL(verifyRaw); if (vu.protocol === 'https:' || vu.protocol === 'http:') verification = vu.toString(); } catch { /* geçersiz */ }
+    if (!verification) throw new OAuthError('device', 'geçersiz doğrulama adresi');
+    let complete = '';
+    try { const cu = new URL(String(d.verification_uri_complete || '')); if (cu.origin === new URL(verification).origin) complete = cu.toString(); } catch { /* yok */ }
+    const expiresIn = Math.min(Math.max(Number(d.expires_in) || 600, 30), 900);
+    let interval = Math.min(Math.max(Number(d.interval) || 5, 1), 30);
+    await onCode({ userCode: String(d.user_code).slice(0, 40), verificationUri: verification, verificationUriComplete: complete, expiresIn });
+    const deadline = this.now() + expiresIn * 1000;
+    for (;;) {
+      await this.sleep(interval * 1000);
+      if (signal && signal.aborted) throw new OAuthError('cancelled', 'giriş iptal edildi');
+      if (this.now() > deadline) throw new OAuthError('timeout', 'cihaz kodunun süresi doldu');
+      try {
+        const tok = await this.tokenRequest(meta, { grant_type: GRANT, device_code: d.device_code, client_id: id, resource }, serverUrl);
+        await this.save(key, { clientId: id, tokenEndpoint: meta.token_endpoint, issuer: meta.issuer, access: tok.access_token, refresh: typeof tok.refresh_token === 'string' ? tok.refresh_token : '', expiresAt: tok.expires_in ? this.now() + Number(tok.expires_in) * 1000 : 0, scope });
+        return true;
+      } catch (e) {
+        const code = e && e.oauthError;
+        if (code === 'authorization_pending') continue;
+        if (code === 'slow_down') { interval = Math.min(interval + 5, 60); continue; }
+        if (code === 'access_denied') throw new OAuthError('denied', 'giriş reddedildi');
+        if (code === 'expired_token') throw new OAuthError('timeout', 'cihaz kodunun süresi doldu');
+        throw e;
+      }
     }
   }
 

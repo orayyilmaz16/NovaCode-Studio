@@ -76,6 +76,27 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(!(await fo('x', 'y', 'a.py')) && !(await fo('const = ;', 'const = ; ', 'a.ts')), 'desteklenmeyen dil ve sözdizimi hatası: değişiklik sayılır');
     ok(!(await fo('a', 'a', 'a.ts')), 'aynı metin: fark yok (zaten değişiklik değil)');
 
+    // Donma düzeltmesi: durum yenilemede Prettier turu tek uçuş, içerik özetli önbellek, büyük dosya atlanır
+    const calls = [];
+    const diffs = {
+      'a.ts': { original: "const a = 'x'; f(a);", modified: 'const a = "x";\nf(a);\n' }, // yalnız biçim
+      'b.ts': { original: 'const a = 1;', modified: 'const a = 2;' }, // gerçek değişiklik
+      'big.ts': { original: 'x'.repeat(200000), modified: 'x '.repeat(100000) } // sınır üstü: değişiklik sayılır
+    };
+    globalThis.window = { electronAPI: { gitDiffFile: async (_r, o) => { calls.push(o.path); return { success: true, ...diffs[o.path] }; } } };
+    const mkStatus = () => { const files = Object.keys(diffs).map((path) => ({ path, index: '', worktree: 'M', untracked: false, conflict: false })); return { isRepo: true, files, changes: files.map((f) => ({ code: 'M', file: f.path })) }; };
+    const [r1, r2] = await Promise.all([G.dropFormatOnly(mkStatus(), 'R'), G.dropFormatOnly(mkStatus(), 'R')]);
+    ok(r1 === r2 || JSON.stringify(r1) === JSON.stringify(r2), 'dropFormatOnly: eşzamanlı çağrılar aynı sonucu verir');
+    ok(calls.length === 3, 'dropFormatOnly: eşzamanlı çağrılar tek işe birleşir (3 diff, 6 değil)', String(calls.length));
+    ok(!r1.files.some((f) => f.path === 'a.ts') && r1.files.some((f) => f.path === 'b.ts') && r1.files.some((f) => f.path === 'big.ts'), 'dropFormatOnly: biçim farkı gizlenir, gerçek ve çok büyük dosya görünür');
+    ok(r1.changes.length === 2, 'dropFormatOnly: değişiklik sayacı da düşer');
+    ok(G.quickHash('a', 'b') === G.quickHash('a', 'b') && G.quickHash('a', 'b') !== G.quickHash('a', 'c') && G.quickHash('ab', '') !== G.quickHash('a', 'b'), 'quickHash: kararlı, içerik ve sınıra duyarlı');
+    // aynı içerik ikinci kez: Prettier yeniden çalışmaz → çok hızlı (önbellek)
+    const t0 = Date.now();
+    await G.dropFormatOnly(mkStatus(), 'R');
+    ok(Date.now() - t0 < 200, 'dropFormatOnly: aynı içerik önbellekten gelir', String(Date.now() - t0));
+    delete globalThis.window;
+
     // Ayarlara yönlendirme: kategori kimliği ya da tek ayar kimliği (kategori + satıra odak) çözülür
     const N = await vite.ssrLoadModule('/src/services/settingsNav.ts');
     const rt = N.resolveSettingsTarget;
@@ -126,10 +147,10 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
 
     // Büyük dosya makul sürede
     const big = 'const a  =  1;\n'.repeat(5000);
-    const t0 = Date.now();
+    const tFo = Date.now();
     const bigOut = await fmt('big.ts', big);
     ok(bigOut === 'const a = 1;\n'.repeat(5000) || bigOut !== undefined, 'büyük dosya biçimlendi', String(bigOut?.length));
-    ok(Date.now() - t0 < 8000, `büyük dosya süresi ${Date.now() - t0} ms < 8000`);
+    ok(Date.now() - tFo < 8000, `büyük dosya süresi ${Date.now() - tFo} ms < 8000`);
   } finally {
     await vite.close();
   }

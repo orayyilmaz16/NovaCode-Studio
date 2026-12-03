@@ -248,6 +248,24 @@ export const MCP_TEXT = {
   mcpWatching: {
     tr: "İzleniyor", en: "Watching", de: "Wird verfolgt", ru: "Отслеживается", ar: "قيد المتابعة", es: "Siguiendo", fr: "Suivi en cours", az: "İzlənir"
   },
+  mcpLoginDevice: {
+    tr: "Cihaz koduyla giriş", en: "Sign in with a device code", de: "Mit Gerätecode anmelden", ru: "Войти по коду устройства", ar: "تسجيل الدخول برمز الجهاز", es: "Iniciar sesión con código de dispositivo", fr: "Se connecter avec un code d'appareil", az: "Cihaz kodu ilə giriş"
+  },
+  mcpDeviceHint: {
+    tr: "Bu adresi herhangi bir cihazda aç ve kodu gir. Onaylayınca NovaCode kendiliğinden bağlanır.", en: "Open this address on any device and enter the code. NovaCode connects automatically once you approve.", de: "Öffne diese Adresse auf einem beliebigen Gerät und gib den Code ein. Nach der Freigabe verbindet sich NovaCode automatisch.", ru: "Открой этот адрес на любом устройстве и введи код. После подтверждения NovaCode подключится сам.", ar: "افتح هذا العنوان على أي جهاز وأدخل الرمز. يتصل NovaCode تلقائيًا بعد الموافقة.", es: "Abre esta dirección en cualquier dispositivo e introduce el código. NovaCode se conecta solo al aprobar.", fr: "Ouvre cette adresse sur n'importe quel appareil et saisis le code. NovaCode se connecte seul après validation.", az: "Bu ünvanı istənilən cihazda aç və kodu daxil et. Təsdiqləyəndə NovaCode avtomatik qoşulur."
+  },
+  mcpDeviceCancel: {
+    tr: "Vazgeç", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Ləğv et"
+  },
+  mcpDeviceCopy: {
+    tr: "Kodu kopyala", en: "Copy code", de: "Code kopieren", ru: "Копировать код", ar: "نسخ الرمز", es: "Copiar código", fr: "Copier le code", az: "Kodu kopyala"
+  },
+  mcpTplRead: {
+    tr: "Oku", en: "Read", de: "Lesen", ru: "Читать", ar: "قراءة", es: "Leer", fr: "Lire", az: "Oxu"
+  },
+  mcpTplTitle: {
+    tr: "Kaynak şablonları", en: "Resource templates", de: "Ressourcenvorlagen", ru: "Шаблоны ресурсов", ar: "قوالب الموارد", es: "Plantillas de recursos", fr: "Modèles de ressources", az: "Resurs şablonları"
+  },
 } satisfies Record<string, Dict>;
 
 export type McpTextKey = keyof typeof MCP_TEXT;

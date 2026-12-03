@@ -722,6 +722,7 @@ async function runGitCommand(args, cwd, { auth = false, raw = false, timeout = 1
   const env = {
     ...process.env,
     GIT_TERMINAL_PROMPT: '0',
+    GIT_OPTIONAL_LOCKS: '0', // `git status` dizini (index) yeniden yazmasın: .git izleyicisini tetikleyip yenileme döngüsü yaratıyordu
     LC_ALL: 'C',
     GIT_SSH_COMMAND: process.env.GIT_SSH_COMMAND || 'ssh',
     ...(auth ? github.gitAuthEnv() : {})
@@ -797,7 +798,7 @@ function registerDeferredModules() {
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   const { McpOAuth } = require('./electron-mcp-oauth.cjs');
   const oauth = new McpOAuth({ openUrl: async (u) => openExternalSafe(u), store: require('./electron-mcp-store.cjs').createStore({ app, safeStorage }) });
-  mcpManager = require('./electron-mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth, sample: (r) => aiModule.sampleOnce(r) });
+  mcpManager = require('./electron-mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth, sample: (r) => aiModule.sampleOnce(r), sampleVision: () => aiModule.sampleVision() });
   mcpManager.reload();
   mcpManager.startAll().catch(() => {}); // kullanıcı + güvenilen çalışma klasörü sunucuları; hata biri diğerini durdurmaz
   aiModule = require('./electron-ai.cjs');

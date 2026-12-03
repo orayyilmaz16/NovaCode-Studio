@@ -28,8 +28,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     req.on('end', () => {
       const json = (code, obj, h = {}) => { res.writeHead(code, { 'content-type': 'application/json', ...h }); res.end(JSON.stringify(obj)); };
       if (u.pathname === '/.well-known/oauth-protected-resource') return json(200, { resource: base + '/mcp', authorization_servers: [base] });
-      if (u.pathname === '/.well-known/oauth-authorization-server') return json(200, { issuer: base, authorization_endpoint: base + '/authorize', token_endpoint: base + '/token', ...(S.noRegister ? {} : { registration_endpoint: base + '/register' }), code_challenge_methods_supported: ['S256'] });
-      if (u.pathname === '/register') { S.registered++; const j = JSON.parse(body); S.redirectRegistered = j.redirect_uris[0]; return json(201, { client_id: 'cid-' + S.registered }); }
+      if (u.pathname === '/.well-known/oauth-authorization-server') return json(200, { issuer: base, authorization_endpoint: base + '/authorize', token_endpoint: base + '/token', ...(S.device ? { device_authorization_endpoint: base + '/device' } : {}), ...(S.noRegister ? {} : { registration_endpoint: base + '/register' }), code_challenge_methods_supported: ['S256'] });
+      if (u.pathname === '/register') { S.registered++; const j = JSON.parse(body); S.redirectRegistered = (j.redirect_uris || [])[0]; return json(201, { client_id: 'cid-' + S.registered }); }
+      if (u.pathname === '/device') {
+        const f = new URLSearchParams(body);
+        S.deviceReq = Object.fromEntries(f);
+        return json(200, { device_code: 'dev-1', user_code: 'ABCD-1234', verification_uri: base + '/activate', verification_uri_complete: base + '/activate?c=ABCD-1234', expires_in: S.deviceExpires || 600, interval: 1 });
+      }
       if (u.pathname === '/authorize') {
         const p = u.searchParams;
         const code = 'code-' + crypto.randomBytes(4).toString('hex');
@@ -53,6 +58,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
           const rt = 'rt-' + crypto.randomBytes(4).toString('hex');
           S.tokens.set(at, true); S.refreshes.set(rt, true);
           return json(200, { access_token: at, token_type: 'Bearer', expires_in: S.tokenTtl, refresh_token: rt });
+        }
+        if (f.get('grant_type') === 'urn:ietf:params:oauth:grant-type:device_code') {
+          S.devicePolls = (S.devicePolls || 0) + 1;
+          if (f.get('device_code') !== 'dev-1') return json(400, { error: 'invalid_grant' });
+          if (S.deviceMode === 'denied') return json(400, { error: 'access_denied' });
+          if (S.deviceMode === 'expired') return json(400, { error: 'expired_token' });
+          if (S.devicePolls === 1) return json(400, { error: 'authorization_pending' });
+          if (S.devicePolls === 2) return json(400, { error: 'slow_down' });
+          const at = 'at-' + crypto.randomBytes(4).toString('hex');
+          S.tokens.set(at, true);
+          return json(200, { access_token: at, token_type: 'Bearer', expires_in: 3600, refresh_token: 'rt-dev' });
         }
         if (f.get('grant_type') === 'refresh_token') {
           if (!S.refreshes.has(f.get('refresh_token'))) return json(400, { error: 'invalid_grant' });
@@ -215,6 +231,57 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   oDns.allowPrivateFor('https://mcp.example.com/mcp', true);
   const meta = await oDns.discover('https://mcp.example.com/mcp', '').then((x) => x, (e) => ({ hata: e.message }));
   ok(meta.token_endpoint === 'https://auth.example.com/token', 'OAuth: açık özel ağ izniyle keşif geçer', JSON.stringify(meta));
+
+  // ---- cihaz kodu akışı (RFC 8628) ----
+  S.device = true;
+  const slept = [];
+  const od = mkOauth({ store: memStore() });
+  od.sleep = async (ms) => { slept.push(ms); };
+  const codes = [];
+  const okd = await od.deviceAuthorize('dev-key', base + '/mcp', { onCode: (c) => codes.push(c) });
+  ok(okd === true && codes.length === 1 && codes[0].userCode === 'ABCD-1234' && codes[0].verificationUri === base + '/activate' && /c=ABCD-1234/.test(codes[0].verificationUriComplete), 'cihaz kodu: kod ve doğrulama adresi arayüze verilir');
+  ok(S.devicePolls === 3 && slept.length === 3, 'cihaz kodu: bekleyen yanıt tekrar yoklanır, token sonunda alınır', JSON.stringify(slept));
+  ok(slept[0] === 1000 && slept[1] === 1000 && slept[2] === 6000, 'cihaz kodu: slow_down aralığı 5 sn artırır', JSON.stringify(slept));
+  ok(S.deviceReq.client_id.startsWith('cid-') && /\/mcp$/.test(S.deviceReq.resource), 'cihaz kodu: istemci kaydı ve resource parametresi gönderilir');
+  const rec = await od.store.get('dev-key');
+  ok(rec && rec.access.startsWith('at-') && rec.refresh === 'rt-dev', 'cihaz kodu: token şifreli depoya yazılır');
+  S.devicePolls = 0; S.deviceMode = 'denied';
+  const eDen = await od.deviceAuthorize('dev-key2', base + '/mcp', {}).then(() => null, (e) => e);
+  ok(eDen && eDen.code === 'denied', 'cihaz kodu: kullanıcı reddederse hata (denied)', eDen && eDen.code);
+  S.devicePolls = 0; S.deviceMode = 'expired';
+  const eExp = await od.deviceAuthorize('dev-key3', base + '/mcp', {}).then(() => null, (e) => e);
+  ok(eExp && eExp.code === 'timeout', 'cihaz kodu: süre dolarsa hata', eExp && eExp.code);
+  S.devicePolls = 0; S.deviceMode = '';
+  const ctl = new AbortController();
+  const od2 = mkOauth({ store: memStore() });
+  od2.sleep = async () => { ctl.abort(); };
+  const eCan = await od2.deviceAuthorize('dev-key4', base + '/mcp', { signal: ctl.signal }).then(() => null, (e) => e);
+  ok(eCan && eCan.code === 'cancelled', 'cihaz kodu: iptal sinyali akışı durdurur', eCan && eCan.code);
+  S.deviceExpires = 30;
+  const od3 = mkOauth({ store: memStore() });
+  od3.sleep = async () => { now += 40000; };
+  S.devicePolls = 0;
+  const eTo = await od3.deviceAuthorize('dev-key5', base + '/mcp', {}).then(() => null, (e) => e);
+  ok(eTo && eTo.code === 'timeout', 'cihaz kodu: son kullanma anı geçince yoklama biter', eTo && eTo.code);
+  S.deviceExpires = 0;
+  S.device = false;
+  const eNo = await mkOauth({ store: memStore() }).deviceAuthorize('x', base + '/mcp', {}).then(() => null, (e) => e);
+  ok(eNo && eNo.code === 'no-device', 'cihaz kodu: sunucu desteklemiyorsa açık hata', eNo && eNo.code);
+
+  // yönetici düzeyi: loginDevice olay yayar ve sunucuyu başlatır
+  S.device = true; S.devicePolls = 0; S.deviceMode = '';
+  const evs = [];
+  const mdev = mk();
+  oauth.sleep = async () => {};
+  mdev.on('device-code', (e) => evs.push(e));
+  mdev.saveUserConfig(JSON.stringify({ servers: { sec: { url: base + '/mcp' } } }));
+  await mdev.start('user:sec');
+  const ld = await mdev.loginDevice('user:sec');
+  ok(ld.ok && mdev.list().find((x) => x.id === 'user:sec').state === 'ready', 'loginDevice: giriş sonrası sunucu hazır');
+  ok(evs.some((e) => e.userCode === 'ABCD-1234') && evs.some((e) => e.ended), 'loginDevice: kod olayı ve bitiş olayı yayılır');
+  ok(!(await mdev.loginDevice('yok')).ok && mdev.cancelDevice('user:sec') === false, 'loginDevice: bilinmeyen sunucu/boşta iptal etkisiz');
+  mdev.stopAll();
+  S.device = false;
 
   m.stopAll();
   await sleep(50);
