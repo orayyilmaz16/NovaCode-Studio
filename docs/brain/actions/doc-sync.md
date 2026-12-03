@@ -34,3 +34,13 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 
 ## Doğrulama
 `node scripts/doc-sync.mjs check`, `npm run brain:check`. Kurallar değişirse bu dosya ve [[brain-maintenance]] birlikte güncellenir.
+
+## Üst belgeler: README.md, LICENSE, SECURITY.md (elle yürütülen kural, 03.12.2026)
+**Kural:** her istemde, yapılan değişiklik bu üç dosyayı etkiliyorsa tur bitmeden güncellenir. Etkilemiyorsa dokunulmaz (boş güncelleme yok).
+- **Otomatik değil:** hook, betik veya `doc-sync.mjs` denetimi eklenmez; ajan her turda kendi yargısıyla bakar. Kurucu kararı: otonomlaştırılmayacak.
+- **Hafızaya yazılmaz:** kural yalnız bu beyinde yaşar (kullanıcı hafızası değil).
+- **Ne zaman güncellenir:**
+  - `README.md`: özellik, komut, kurulum, gereksinim, ekran/ayar veya sürüm bilgisi değiştiyse.
+  - `SECURITY.md`: güvenlik modeli, desteklenen sürümler, bildirim kanalı, veri akışı/3. parti aktarım veya yeni koruma/yetki değiştiyse.
+  - `LICENSE`: yeni bağımlılık lisansı uyumsuzluğu, telif yılı veya sahip bilgisi değiştiyse. Lisans türü kurucu onayı olmadan değiştirilmez.
+- Güncelleme yapıldıysa [[LOG]] otomatik işler; karar gerektiren bir değişiklik varsa [[DECISIONS]]'a tarihli not düşülür.
