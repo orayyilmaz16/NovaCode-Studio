@@ -4,10 +4,18 @@
 
 ### tr
 
-- [improve] **Yalnız biçim farkı Git değişikliği sayılmaz:** Kodu biçimlendirdiğinde içerikte bir şey eklenmediyse ya da silinmediyse (tırnak, boşluk, satır bölme) dosya Git değişiklikleri listesinde ve sayaçta görünmez. Ayarlar → Git → "Yalnız biçim farkını değişiklik sayma" ile kapatılabilir.
 ### en
 
-- [improve] **Format-only changes no longer count as Git changes:** If formatting your code did not add or remove anything (quotes, spaces, line breaks), the file does not show in the Git changes list or counter. Turn it off in Settings → Git → "Ignore format-only changes".
+## 1.13.4 - 03.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Yalnız biçim farkı Git değişikliği sayılmaz:** Kodu biçimlendirdiğinde içerikte bir şey eklenmediyse ya da silinmediyse (tırnak, boşluk, satır bölme) dosya Git değişiklikleri listesinde ve sayaçta görünmez. Ayarlar → Git → "Yalnız biçim farkını değişiklik sayma" ile kapatılabilir.
+
+### English
+#### Improvements
+- **Format-only changes no longer count as Git changes:** If formatting your code did not add or remove anything (quotes, spaces, line breaks), the file does not show in the Git changes list or counter. Turn it off in Settings → Git → "Ignore format-only changes".
+
 ## 1.13.3 - 03.12.2026
 <!-- level: patch -->
 ### Türkçe
