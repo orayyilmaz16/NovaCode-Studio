@@ -14,6 +14,7 @@
 // Sürüm düzeyi (27.11.2026 kararı): varsayılan PATCH (küçük değişiklik). Büyük toplu güncelleme MINOR: [breaking] var, ya da [feat] >= 2, ya da
 // sürüm notuna giren (docs hariç) madde >= 6. MAJOR otomatik çıkmaz; yalnız `--level major` (kullanıcı onayı) ile. Madde yoksa sürüm çıkmaz. `--level` yalnız yükseltir.
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const MODE = process.argv[2] || "plan";
@@ -255,9 +256,6 @@ function applyPrepare(p) {
   rows.push(versionRow(next, date, levelName, `${summaryCounts({ tr, en })}: ${firstSentence([...en].sort((x, y) => CATS.findIndex(([t]) => t.includes(x.tag)) - CATS.findIndex(([t]) => t.includes(y.tag)))[0]?.text ?? "update")}`));
   writeVersions(rows);
 
-  // README.md ve SECURITY.md sürüm blokları (LICENSE'a dokunulmaz)
-  try { execFileSync(process.execPath, ["scripts/top-docs.mjs"], { stdio: "ignore" }); } catch { /* üst belge güncellenemediyse sürüm hazırlığı durmaz */ }
-
   // Ajan sözleşmeleri: CLAUDE.md ve AGENT.md sürüm blokları
   const link = `\`release-notes/v${next}.md\``;
   replaceBlock("CLAUDE.md", "version", `Güncel sürüm: **v${next}** (${levelName}, ${date}) · notlar: ${link} · geçmiş: \`docs/brain/VERSIONS.md\` · kural: \`docs/brain/actions/versioning.md\`. Bu blok \`scripts/release.mjs\` ile otomatik güncellenir, elle yazma.`);
@@ -266,6 +264,12 @@ function applyPrepare(p) {
   const ranked = [...tr].sort((x, y) => rank(x) - rank(y));
   const top = ranked.slice(0, 5).map((x) => `- ${CATS[rank(x)][1]}: ${firstSentence(x.text)}`);
   replaceBlock("AGENT.md", "release", [`**Son sürüm v${next}** (${levelName}, ${date}) · notlar ${link} · geçmiş \`docs/brain/VERSIONS.md\` · otomatik güncellenir`, ...top, ...(tr.length > 5 ? [`- … ve ${tr.length - 5} madde daha (${link})`] : [])].join("\n"));
+
+  // README.md ve SECURITY.md sürüm blokları (LICENSE'a dokunulmaz). Hata SESSİZ GEÇMEZ: sürüm PR'ı bayat README ile açılmasın.
+  // Sona konuldu: sürüm notu dosyası ve package.json hazır olduktan sonra çalışır. Yol, betiğin kendi konumundan çözülür.
+  const topDocs = fileURLToPath(new URL("./top-docs.mjs", import.meta.url));
+  try { execFileSync(process.execPath, [topDocs], { stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" }); }
+  catch (e) { throw new Error(`README/SECURITY blokları güncellenemedi (top-docs): ${String(e.stderr || e.message).trim().split("\n")[0]}`); }
 }
 
 // ---------- Kipler ----------

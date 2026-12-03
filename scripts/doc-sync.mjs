@@ -88,6 +88,12 @@ function assess(files) {
     }
     if (code.some(isUi) && !docs.includes("CHANGELOG.md")) need.push("CHANGELOG.md → `## Unreleased` altında `### tr` ve `### en` maddesi ekle (kullanıcıya görünen değişiklik)");
   }
+  // README kapısı: bu turda CHANGELOG'a [feat]/[breaking]/[security] maddesi eklendiyse README.md de değişmeli (özellik anlatısı çürümesin).
+  // Gürültüsüz: [fix]/[improve]/[docs] tetiklemez. Engelleme tek seferdir; README gerçekten etkilenmiyorsa bir sonraki bitirişte geçilir.
+  if (docs.includes("CHANGELOG.md") && !safe.includes("README.md")) {
+    const added = tryRun("git", ["diff", "HEAD", "-U0", "--", "CHANGELOG.md"]).split("\n").filter((l) => /^\+- \[(feat|breaking|security)\]/.test(l.replace(/\r$/, "")));
+    if (added.length) need.push(`README.md → bu turda ${added.length} yeni özellik/güvenlik maddesi var; özellik, gizlilik veya sınırlar bölümünü güncelle (etkilemiyorsa dokunma, bir sonraki bitirişte geçilir)`);
+  }
   return { safe, code, docs, areas, need, hidden: files.length - safe.length };
 }
 
