@@ -183,6 +183,9 @@ Kapalı (`disabled`) menü öğeleri, kısayolları ve tamamı kapalı kategori 
 ## Durum çubuğu commit geçmişi menüsü: graf (28.11.2026)
 Liste artık `GitHistory` ile çizilir (`hoverCards={false}`, menü üstünde kart açılmaz); ayrıntılar `renderDetails` ile `renderFiles` üzerinden gelir. `GitHistory` yalnız açık satırda `renderFiles` çağırır (performans); tek açık commit. Simge arka planı yok (şeffaf).
 
+## Durum çubuğu menüsü: tüm dallar (03.12.2026)
+Menü `gitLog(repo, 150, all)` ile çağrılır; `all`, Git panelindeki `nova.git.histAll` tercihidir (varsayılan açık). Önceden `all` verilmediği için graf tek şerit çiziyordu.
+
 ## Durum çubuğu commit geçmişi menüsü (28.11.2026)
 `CommitHistoryMenu.tsx` git paneliyle aynı veri kaynaklarını kullanır: satıra gelince `github.commitAuthor` (önbellek `profiles`, hash başına, yalnız bağlı hesap + GitHub remote), açılınca tam karma + kopyala (`github.copyHash`, olmazsa `navigator.clipboard`), tam tarih, profil bağlantısı (`openExternal`), birleştirme ise üst commit'ler. Avatar `s=32` ile indirilir. Yeni metin yok; `histCardCopy/Copied/CopyFailed/OpenProfile/Merge` anahtarları kullanılır.
 
