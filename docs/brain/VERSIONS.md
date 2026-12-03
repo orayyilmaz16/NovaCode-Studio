@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.15.0 | 03.12.2026 | minor | 3 new, 1 fix: MCP: server can ask you questions | [v1.15.0](../../release-notes/v1.15.0.md) |
 | v1.14.0 | 03.12.2026 | minor | 2 new, 1 improved: MCP: model replies and file-write approval | [v1.14.0](../../release-notes/v1.14.0.md) |
 | v1.13.10 | 03.12.2026 | patch | 1 new: MCP: resources, prompts, OAuth and server mode | [v1.13.10](../../release-notes/v1.13.10.md) |
 | v1.13.9 | 03.12.2026 | patch | 1 new: MCP support | [v1.13.9](../../release-notes/v1.13.9.md) |
