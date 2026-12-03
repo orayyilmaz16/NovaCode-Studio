@@ -341,3 +341,6 @@ Karar: sağlık izlemesine Dependabot (malware dahil), code scanning ve secret s
 
 ## 02.12.2026 — Graphify GitHub App'i kayda geçti
 Karar: Graphify yalnız PR incelemesi yapan bir GitHub App olarak kabul edildi; repoya `.mcp.json` veya kod eklenmedi. Gerekçe: repo public ve uygulama verisi bu akışa girmiyor; etki `security-kvkk.md` "Geliştirme süreci" bölümünde. Açık iş: servisin sunucu konumu, saklama süresi ve DPA'sı kurucu tarafından doğrulanacak.
+
+## 03.12.2026 — Belge biçimlendirme Prettier ile
+Karar: `prettier` bağımlılığı eklendi (tarayıcı/standalone sürüm); biçimlendirme Monaco'nun yerleşik biçimlendiricisi yerine önce Prettier ile yapılır, desteklenmeyen dilde Monaco yedeği kalır. Gerekçe: Monaco Markdown/YAML/SCSS/LESS biçimlendirmez ve VS Code'daki Prettier eklentisinin yerini tutan yerel çözüm gerekiyordu. KVKK: işlem tamamen cihazda, kod dışarı gönderilmez. Ödünleşim: ayrıştırıcı paketleri dinamik chunk (bütçe içinde kaldı).

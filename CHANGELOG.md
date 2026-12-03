@@ -4,7 +4,11 @@
 
 ### tr
 
+- [feat] **Prettier ile biçimlendirme:** Belge biçimlendirme (Shift+Alt+F, menü, palet, kayıtta biçimlendir) artık Prettier kullanır: TS/JS/JSON/CSS/SCSS/LESS/HTML/Markdown/YAML. İmleç yerinde kalır, tek adımda geri alınır; sözdizimi hatasında dosyaya dokunulmaz. Durum çubuğunda "Prettier" göstergesi var, tıklayınca biçimlendirir. Her şey yerelde çalışır, kod dışarı gönderilmez.
+
 ### en
+
+- [feat] **Formatting with Prettier:** Format document (Shift+Alt+F, menu, palette, format on save) now uses Prettier: TS/JS/JSON/CSS/SCSS/LESS/HTML/Markdown/YAML. The cursor stays in place, it undoes in one step, and a file with a syntax error is left untouched. A "Prettier" indicator in the status bar formats on click. It all runs locally; no code leaves the app.
 
 ## 1.12.4 - 03.12.2026
 <!-- level: patch -->

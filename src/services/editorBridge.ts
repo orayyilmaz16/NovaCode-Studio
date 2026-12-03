@@ -1,5 +1,7 @@
 // Etkin Monaco düzenleyicisine köprü: komut paleti, menüler ve yapay zekâ düzenleyiciye buradan ulaşır.
 // Düzenleyici EditorArea içinde kaydedilir; yoksa işlevler sessizce boş döner.
+import { formatWithPrettier, prettierParserFor } from './formatter';
+
 type Ed = {
   getModel: () => { getValueInRange: (r: unknown) => string; getLanguageId: () => string } | null;
   getSelection: () => (unknown & { isEmpty: () => boolean }) | null;
@@ -56,8 +58,14 @@ export function goToLine(line: number) {
   editor.focus();
 }
 
-/** Monaco eylemi çalıştırır (ör. 'editor.action.quickOutline', 'editor.action.formatDocument'). */
+/** Monaco eylemi çalıştırır (ör. 'editor.action.quickOutline'). Belge biçimlendirme Prettier'a yönlenir (Monaco'da yalnız yedek). */
 export function runEditorAction(id: string) {
+  if (!editor) return;
+  if (id === 'editor.action.formatDocument') { void formatActiveDocument(); return; }
+  runMonacoAction(id);
+}
+
+function runMonacoAction(id: string) {
   if (!editor) return;
   try {
     editor.focus();
@@ -67,14 +75,42 @@ export function runEditorAction(id: string) {
   } catch { /* eylem yok */ }
 }
 
+// Prettier'ın ihtiyaç duyduğu model parçaları (Ed.getModel dar tutulur; burada genişletilir)
+interface FmtModel {
+  uri: { path: string };
+  getValue: () => string;
+  getOffsetAt: (p: { lineNumber: number; column: number }) => number;
+  getPositionAt: (o: number) => { lineNumber: number; column: number };
+  getFullModelRange: () => unknown;
+  getOptions: () => { tabSize: number; insertSpaces: boolean };
+}
+
 /**
- * Etkin düzenleyicideki belgeyi Monaco biçimlendiricisiyle biçimlendirir ve son metni döndürür.
- * Düzenleyici yoksa, bu dil için biçimlendirici yoksa, hata olursa ya da süre aşılırsa `null` döner
+ * Etkin düzenleyicideki belgeyi biçimlendirir ve son metni döndürür.
+ * Önce Prettier (imleç konumu korunur, tek geri alma adımı); dil desteklenmiyorsa Monaco biçimlendiricisi.
+ * Düzenleyici yoksa, biçimlendirici yoksa, sözdizimi hatası olursa ya da süre aşılırsa null döner
  * (çağıran kayıt akışını bozmadan olduğu gibi kaydeder).
  */
 export async function formatActiveDocument(timeoutMs = 3000): Promise<string | null> {
   if (!editor) return null;
   try {
+    const model = editor.getModel() as unknown as FmtModel | null;
+    if (model?.uri?.path && prettierParserFor(model.uri.path)) {
+      const before = model.getValue();
+      const pos = editor.getPosition();
+      const res = await Promise.race([
+        formatWithPrettier(before, model.uri.path, { ...model.getOptions(), cursorOffset: pos ? model.getOffsetAt(pos) : 0 }),
+        new Promise<null>((r) => setTimeout(() => r(null), timeoutMs))
+      ]);
+      if (!res) return null; // hata ya da süre: dosyaya dokunma
+      // Biçimlendirme sürerken kullanıcı yazdıysa eski sonucu uygulama
+      if (model.getValue() !== before) return null;
+      if (res.text !== before) {
+        editor.executeEdits('nova-format', [{ range: model.getFullModelRange(), text: res.text }]);
+        editor.setPosition(model.getPositionAt(res.cursorOffset));
+      }
+      return res.text;
+    }
     const action = editor.getAction?.('editor.action.formatDocument');
     if (!action) return null;
     await Promise.race([action.run(), new Promise<void>((_, rej) => setTimeout(() => rej(new Error('timeout')), timeoutMs))]);

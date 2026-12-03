@@ -1,6 +1,9 @@
 import React from 'react';
-import { TriangleAlert, XCircle } from 'lucide-react';
+import { Braces, TriangleAlert, XCircle } from 'lucide-react';
 import { t } from '../i18n/uiText';
+import '../i18n/uiTextScm';
+import { prettierParserFor } from '../services/formatter';
+import { runEditorAction } from '../services/editorBridge';
 import { useProblems } from '../services/problems';
 import { useCursor } from '../services/cursorStore';
 import { useCompletionState } from '../services/aiCompletion';
@@ -62,5 +65,16 @@ export const StatusLsp = React.memo(function StatusLsp({ fileName }: { fileName:
       <span className={`size-1.5 rounded-full ${e.state === 'ready' ? 'bg-emerald-400' : e.state === 'starting' ? 'bg-amber-400 animate-pulse' : e.state === 'missing' ? 'bg-zinc-500' : 'bg-rose-400'}`} />
       <span className="hidden @md:inline">{e.name}</span>
     </span>
+  );
+});
+
+/** Biçimlendirici göstergesi: dosya türü Prettier ile biçimlendirilebiliyorsa görünür; tıklayınca belgeyi biçimlendirir. */
+export const StatusFormatter = React.memo(function StatusFormatter({ fileName }: { fileName: string }) {
+  if (!prettierParserFor(fileName)) return null;
+  return (
+    <button type="button" className="status-item" title={t('stFormatter')} aria-label={t('stFormatter')} onClick={() => runEditorAction('editor.action.formatDocument')}>
+      <Braces size={12} />
+      <span className="hidden @md:inline">Prettier</span>
+    </button>
   );
 });

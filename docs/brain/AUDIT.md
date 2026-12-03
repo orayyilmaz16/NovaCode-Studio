@@ -8,12 +8,12 @@ Son tarama: 03.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 5 · düşük 29 |
 | Performans | kritik 0 · yüksek 0 · orta 2 · düşük 82 |
-| Kalite | kritik 0 · yüksek 0 · orta 4 · düşük 12 |
+| Kalite | kritik 0 · yüksek 0 · orta 5 · düşük 12 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `Q-I18N-HARD` src/components/StatusCursor.tsx
 - Giderilen: yok
 
 ## Güvenlik
@@ -38,7 +38,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 2556 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2557 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-LISTENER-LEAK | `src/components/Preview.tsx:1` | addEventListener (4) > removeEventListener (1): temizlenmeyen dinleyici olabilir |
 | düşük | PERF-DYN-RE | `src/components/Preview.tsx:58` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/testParse.ts:53,62,70` | Döngüde dinamik RegExp üretimi olabilir (3×) |
@@ -77,6 +77,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | orta | Q-I18N-HARD | `src/App.tsx:128` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | orta | Q-I18N-HARD | `src/components/AIAssistant.tsx:328` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | orta | Q-I18N-HARD | `src/components/GitHistory.tsx:207` | JSX içinde sabit metin olabilir (8 dil kuralı) |
+| orta | Q-I18N-HARD | `src/components/StatusCursor.tsx:77` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | orta | Q-I18N-HARD | `src/components/TimelinePanel.tsx:19` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | düşük | Q-ANY | `src/App.tsx:827` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/components/EditorArea.tsx:79,163,331…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
@@ -86,5 +87,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:294` | Açık TODO/FIXME |
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2556, `src/i18n/uiTextTheme.ts` 1134, `src/components/GitPanel.tsx` 1130, `electron-ai.cjs` 1025, `src/components/FileTree.tsx` 943, `electron-main.cjs` 853
-- Üretim paketi (dist varsa): toplam JS 3101 KB; en büyük: index-BNThEjeJ.js 489 KB, PtyView-BuHL_2E6.js 327 KB, react-vendor-xD-A9cX6.js 205 KB, fileIconLoaders-D2Nqfvny.js 184 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2557, `src/i18n/uiTextTheme.ts` 1134, `src/components/GitPanel.tsx` 1130, `electron-ai.cjs` 1025, `src/components/FileTree.tsx` 943, `electron-main.cjs` 853
+- Üretim paketi (dist varsa): toplam JS 5304 KB; en büyük: typescript-h_D_PlOL.js 872 KB, index-BDlW653H.js 492 KB, PtyView-BmUnfkxn.js 327 KB, babel-Bv3JmMBO.js 309 KB

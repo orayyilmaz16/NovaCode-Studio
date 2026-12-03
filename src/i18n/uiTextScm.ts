@@ -431,6 +431,9 @@ export const SCM_TEXT = {
   histCardCopy: {
     tr: "Karmayı kopyala", en: "Copy hash", de: "Hash kopieren", ru: "Копировать хеш", ar: "نسخ المعرّف", es: "Copiar hash", fr: "Copier le hash", az: "Hash-i kopyala",
   },
+  stFormatter: {
+    tr: "Biçimlendirici: Prettier · belgeyi biçimlendir (Shift+Alt+F)", en: "Formatter: Prettier · format document (Shift+Alt+F)", de: "Formatierer: Prettier · Dokument formatieren (Shift+Alt+F)", ru: "Форматтер: Prettier · форматировать документ (Shift+Alt+F)", ar: "المنسّق: Prettier · تنسيق المستند (Shift+Alt+F)", es: "Formateador: Prettier · formatear documento (Shift+Alt+F)", fr: "Formateur : Prettier · formater le document (Shift+Alt+F)", az: "Formatlayıcı: Prettier · sənədi formatla (Shift+Alt+F)",
+  },
   histChangedFiles: {
     tr: "Değişen dosyalar", en: "Changed files", de: "Geänderte Dateien", ru: "Изменённые файлы", ar: "الملفات المتغيرة", es: "Archivos modificados", fr: "Fichiers modifiés", az: "Dəyişən fayllar",
   },

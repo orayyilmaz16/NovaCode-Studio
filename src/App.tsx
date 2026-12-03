@@ -75,7 +75,7 @@ import { LazyPanel } from './components/ErrorBoundary';
 import { UnsavedDialog, RestoreSessionDialog, AnalyticsConsentDialog, type UnsavedChoice } from './components/AppDialogs';
 import { track, langEvent, useAnalytics } from './services/analytics';
 import { timeAgo } from './services/timeAgo';
-import { StatusProblems, StatusCursor, StatusCompletion, StatusLsp } from './components/StatusCursor';
+import { StatusProblems, StatusCursor, StatusCompletion, StatusLsp, StatusFormatter } from './components/StatusCursor';
 import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
 import { getRecentFolders, invalidateRecentFolders } from './services/recentFolders';
@@ -2541,6 +2541,7 @@ export function App() {
                 <span className="status-item hidden @lg:inline-flex">{t('stSpaces').replace(/\d+/, String(tabSize))}</span>
                 <span className="status-item hidden @lg:inline-flex">UTF-8</span>
                 {!activeFile.diff && <StatusCompletion onOpenMenu={setCompMenu} />}
+                {!activeFile.diff && <StatusFormatter fileName={activeFile.name} />}
                 <StatusLsp fileName={activeFile.name} />
                 <span className="status-item">{activeFile.language ? languageLabel(activeFile.language) : t('stPlain')}</span>
               </>

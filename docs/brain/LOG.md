@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 03.12.2026 10:07 · main
+<!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvU3Rh -->
+- Alan: [[ui-design]], [[i18n]], [[testing]]
+- Kod (6): `src/App.tsx`, `src/components/StatusCursor.tsx`, `src/i18n/uiTextScm.ts`, `src/services/editorBridge.ts`, `scripts/tests/formatter.test.cjs`, `src/services/formatter.ts`
+- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/settings.md`
+- Durum: ✓ belgelendi
+
 ## 03.12.2026 09:55 · main
 <!-- sig:c3JjL2NvbXBvbmVudHMvQ29tbWl0SGlzdG9yeU1l -->
 - Alan: [[ui-design]]
@@ -273,12 +280,5 @@
 <!-- sig:ZWxlY3Ryb24tZ2l0aHViLmNqcyxlbGVjdHJvbi1w -->
 - Alan: [[git-github]], [[security-kvkk]], [[ui-design]]
 - Kod (4): `electron-github.cjs`, `electron-preload.cjs`, `src/components/GitHistory.tsx`, `src/types.ts`
-- Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 11:07 · auto/20261128-074543
-<!-- sig:c3JjL2NvbXBvbmVudHMvR2l0SGlzdG9yeS50c3gs -->
-- Alan: [[ui-design]], [[i18n]]
-- Kod (2): `src/components/GitHistory.tsx`, `src/i18n/uiTextScm.ts`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
 - Durum: ✓ belgelendi

@@ -27,6 +27,11 @@
    "sev": "orta"
   },
   {
+   "k": "Q-I18N-HARD|src/components/StatusCursor.tsx",
+   "n": 1,
+   "sev": "orta"
+  },
+  {
    "k": "Q-I18N-HARD|src/components/TimelinePanel.tsx",
    "n": 1,
    "sev": "orta"
