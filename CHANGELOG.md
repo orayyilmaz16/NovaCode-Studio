@@ -4,10 +4,17 @@
 
 ### tr
 
-- [improve] **Ayarlarda yumuşak geçişler:** Kategori değişince içerik solarak gelir, bölmeler sırayla yükselir, etkin kategoride vurgu çizgisi çıkar; hızlı ayar çipleri bölmeye yumuşakça kaydırır ve başlığı kısa süre parlatır.
 ### en
 
-- [improve] **Smooth transitions in settings:** Switching categories fades the content in, sections rise in sequence and the active category shows an accent bar; quick-setting chips scroll smoothly to a section and briefly highlight its heading.
+## 1.13.6 - 03.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Ayarlarda yumuşak geçişler:** Kategori değişince içerik solarak gelir, bölmeler sırayla yükselir, etkin kategoride vurgu çizgisi çıkar; hızlı ayar çipleri bölmeye yumuşakça kaydırır ve başlığı kısa süre parlatır.
+
+### English
+#### Improvements
+- **Smooth transitions in settings:** Switching categories fades the content in, sections rise in sequence and the active category shows an accent bar; quick-setting chips scroll smoothly to a section and briefly highlight its heading.
 
 ## 1.13.5 - 03.12.2026
 <!-- level: patch -->
