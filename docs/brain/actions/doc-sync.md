@@ -2,7 +2,7 @@
 action: doc-sync
 purpose: Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
 reads: [CLAUDE, AGENT, BRAIN, brain-maintenance]
-writes: [DECISIONS, AGENT, LOG, README, SECURITY]
+writes: [DECISIONS, AGENT, LOG, PROJECT]
 triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon", "kural"]
 ---
 # Aksiyon: Belge otomasyonu
@@ -37,7 +37,9 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 
 ## Üst belgeler: README.md, SECURITY.md otonom; LICENSE onaylı (03.12.2026)
 **Kural:** her istemde değişiklik `README.md` veya `SECURITY.md` içeriğini etkiliyorsa tur bitmeden güncellenir; etkilemiyorsa dokunulmaz. `LICENSE` yalnız kurucu onayıyla değişir.
-- **Otomasyon (`scripts/top-docs.mjs`):** `<!-- latest:* -->` (README) ve `<!-- supported:* -->` (SECURITY) bloklarına `package.json` sürümünü yazar. `doc-sync.mjs stop` her tur sonunda, `release.mjs prepare` her sürüm hazırlığında çalıştırır. Elle: `node scripts/top-docs.mjs [check]`. Betik LICENSE'a hiç yazmaz.
+- **Otomasyon (`scripts/top-docs.mjs`):** README'de `latest` (sürüm + notlar bağlantısı) ve `actions` (`docs/brain/actions/*` listesi, `purpose` alanından), SECURITY'de `supported` ve `supported-en` (sürüm) bloklarını üretir; satır sonunu (CRLF/LF) korur, işaret yoksa dokunmaz. `doc-sync.mjs stop` her tur sonunda, `release.mjs prepare` her sürüm hazırlığında çalıştırır. Kipler: `sync` (`npm run docs:sync`), `check` (yazmaz, bayatsa 1), `lint` (`npm run docs:check`). Betik LICENSE'a hiç yazmaz.
+- **Tutarlılık denetimi (`lint`, `brain:check` içinde, CI'da çalışır):** bloklar güncel mi; CLAUDE.md ve AGENT.md sürüm blokları `package.json` ile aynı mı; README/SECURITY yerel bağlantıları ve `npm run X` komutları gerçek mi; README dil listesi 8 dil mi; SECURITY ve README aynı depoyu mu gösteriyor; LICENSE metni `package.json` lisansıyla uyumlu mu. LICENSE değişmişse hata değil **uyarı** verir.
+- **Test:** `scripts/tests/topdocs.test.cjs` (geçici git depolarında gerçek betik; `npm test` içinde).
 - **İçerik güncellemesi (ajan):** özellik, komut, kurulum, gereksinim, güvenlik modeli, veri akışı/3. parti aktarım veya destek politikası değiştiyse ajan README/SECURITY metnini kendisi günceller. `UserPromptSubmit` hatırlatması bunu her istemde söyler.
 - **LICENSE:** ajan değiştirmez, öneriyi kurucuya sorar. Çalışma ağacında değişmişse `auto-commit.mjs` onu commit dışı tutar ve "Onay bekliyor" yazar; kurucu elle commit eder.
 - Karar gerektiren değişiklik [[DECISIONS]]'a tarihli not olur; [[LOG]] otomatik işler. Kullanıcı hafızasına yazılmaz, kural yalnız beyindedir.

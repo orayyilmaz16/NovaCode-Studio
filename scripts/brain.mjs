@@ -273,6 +273,13 @@ function check() {
   for (const req of ["CLAUDE", "AGENT"]) if (!mdIndex.has(req)) errors.push(`Kök dosya yok: ${req}.md`);
 
   validateSchema();
+  // Üst belgeler (README/SECURITY/CLAUDE/AGENT/LICENSE) tutarlılığı: scripts/top-docs.mjs lint
+  try {
+    const o = execFileSync(process.execPath, [join(ROOT, "scripts", "top-docs.mjs"), "lint"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    for (const l of o.split(String.fromCharCode(10)).map((x) => x.trim())) if (l.startsWith("uyarı: ")) warnings.push(l.slice(7));
+  } catch (e) {
+    for (const l of String(e.stderr || e.message).split(String.fromCharCode(10)).map((x) => x.trim())) if (l.startsWith("HATA: ")) errors.push(l.slice(6));
+  }
   if (current !== state) warnings.push("STATE.md güncel değil (npm run brain ile yenile)");
 }
 
