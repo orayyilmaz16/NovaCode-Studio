@@ -943,6 +943,13 @@ button.status-item:hover {
 /* Ayar araması: odakta simge vurgulanır, sağdaki öğeler (sayaç, temizle, / ipucu) solarak girer */
 .settings-search-ico { transition: color var(--dur-base) var(--ease-out-soft), scale var(--dur-base) var(--ease-spring); }
 .settings-search:focus-within .settings-search-ico { color: var(--color-indigo-400, currentColor); scale: 1.08; }
+/* Kibar hap biçimli arama çubuğu: küçük başlar, odakta yumuşakça genişler (tek küçük öğe: max-width istisnası) */
+.settings-search { max-width: 220px; transition: max-width var(--dur-slow) var(--ease-out-soft); }
+.settings-search:focus-within, .settings-search:has(input:not(:placeholder-shown)) { max-width: 340px; }
+.settings-search > input { border-radius: 9999px; border-color: transparent; background-color: color-mix(in srgb, var(--color-nv-border, #3f3f46) 45%, transparent); transition: background-color var(--dur-base) var(--ease-out-soft), border-color var(--dur-base) var(--ease-out-soft); }
+.settings-search > input:hover { background-color: color-mix(in srgb, var(--color-nv-border, #3f3f46) 70%, transparent); }
+.settings-search > input:focus { background-color: var(--color-nv-editor, transparent); border-color: var(--color-indigo-400, currentColor); }
+.settings-kbd { border-radius: 6px; }
 .settings-count, .settings-clear, .settings-kbd { animation: settingsFade var(--dur-base) var(--ease-out-soft) both; }
 .settings-mark { background: color-mix(in srgb, var(--color-indigo-400, currentColor) 28%, transparent); color: inherit; border-radius: 2px; padding-inline: 1px; }
 .settings-chip[data-on] { color: var(--color-zinc-50, inherit); border-color: var(--color-indigo-400, currentColor); background: var(--active-overlay); }

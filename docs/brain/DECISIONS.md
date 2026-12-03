@@ -379,3 +379,6 @@ Karar: kategori içeriği opaklıkla girer, bölmeler `--stagger` ile sırayla y
 
 ## 04.12.2026 — Ayar araması yeniden yazıldı
 Karar: düz `includes` araması yerine saf bir arama servisi (`settingsSearch.ts`): aksan/ı duyarsız, çok kelimeli VE, puanlı sıralama, kaba eşleşme, vurgu; sonuçlar kategoriye göre gruplanır ve filtre çipleriyle daraltılır. Gerekçe: kurucu daha gelişmiş, kategorize, hızlı ve editöre uygun animasyonlu bir arama istedi. Dizin açılışta bir kez kurulur, tuş başına maliyet ihmal edilebilir (ölçüm: 300 arama ≈ 30 ms). Yeni bağımlılık yok (fuse.js gibi kütüphane yerine kendi küçük çözüm; Türkçe katlama ve vurgu aralığı kontrolü için). Arama yalnız cihazda çalışır; kişisel veri yok.
+
+## 04.12.2026 — Ayar arama çubuğu küçük hap biçimine alındı
+Karar: arama çubuğu 460 px düz kutu yerine 220 px yuvarlak hap; odakta 340 px'e yumuşakça genişler, kenarlıksız yumuşak zemin. Gerekçe: kurucu daha küçük, kibar ve editöre uygun animasyonlu bir görünüm istedi. Genişleme yalnız bu tek öğede `max-width` kullanır (motion.md kural 2 istisnası).
