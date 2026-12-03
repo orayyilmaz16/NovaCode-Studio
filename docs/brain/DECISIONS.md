@@ -344,3 +344,6 @@ Karar: Graphify yalnız PR incelemesi yapan bir GitHub App olarak kabul edildi; 
 
 ## 03.12.2026 — Belge biçimlendirme Prettier ile
 Karar: `prettier` bağımlılığı eklendi (tarayıcı/standalone sürüm); biçimlendirme Monaco'nun yerleşik biçimlendiricisi yerine önce Prettier ile yapılır, desteklenmeyen dilde Monaco yedeği kalır. Gerekçe: Monaco Markdown/YAML/SCSS/LESS biçimlendirmez ve VS Code'daki Prettier eklentisinin yerini tutan yerel çözüm gerekiyordu. KVKK: işlem tamamen cihazda, kod dışarı gönderilmez. Ödünleşim: ayrıştırıcı paketleri dinamik chunk (bütçe içinde kaldı).
+
+## 03.12.2026 — Kayıtta biçimlendirme varsayılan açık, proje ayarı öncelikli
+Karar: `formatOnSave` varsayılanı `false` → `true` (kurucu isteği: Ctrl+S Prettier'ı tetiklesin). Gerekçe: görünür durum simgesi ve hover paneli ile açık/kapalı durumu her an belli; bozuk kodda dosyaya dokunulmaz ve kayıt engellenmez. Otomatik kayıt yine biçimlendirmez (imleç/metin oynamasın). Proje `.prettierrc`/`package.json` "prettier" alanı varsa genel ayarların önüne geçer; yalnız beyaz listedeki JSON seçenekleri okunur, eklenti/kod çalıştırılmaz (güvenlik gevşetilmedi). KVKK: tüm işlem yerelde, veri dışarı gitmez. Daha önce kendi ayarını kaydetmiş kullanıcıların değeri korunur.

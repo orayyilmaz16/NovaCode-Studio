@@ -1,6 +1,8 @@
 // Etkin Monaco düzenleyicisine köprü: komut paleti, menüler ve yapay zekâ düzenleyiciye buradan ulaşır.
 // Düzenleyici EditorArea içinde kaydedilir; yoksa işlevler sessizce boş döner.
 import { formatWithPrettier, prettierParserFor } from './formatter';
+import { loadProjectConfig } from './formatConfig';
+import { setFormatState } from './formatStatus';
 
 type Ed = {
   getModel: () => { getValueInRange: (r: unknown) => string; getLanguageId: () => string } | null;
@@ -85,11 +87,18 @@ interface FmtModel {
   getOptions: () => { tabSize: number; insertSpaces: boolean };
 }
 
+/** Biçimlendirme ayarları: App kaydeder (Ayarlar bağlamı bu modülden bağımsız kalır); proje ayar dosyası verilen alanları ezer. */
+export interface FormatSettings {
+  printWidth?: number; semi?: boolean; singleQuote?: boolean; trailingComma?: 'all' | 'es5' | 'none'; useProjectConfig?: boolean;
+}
+let formatSettings: () => FormatSettings = () => ({});
+export const registerFormatSettings = (fn: () => FormatSettings) => { formatSettings = fn; };
+
 /**
  * Etkin düzenleyicideki belgeyi biçimlendirir ve son metni döndürür.
  * Önce Prettier (imleç konumu korunur, tek geri alma adımı); dil desteklenmiyorsa Monaco biçimlendiricisi.
  * Düzenleyici yoksa, biçimlendirici yoksa, sözdizimi hatası olursa ya da süre aşılırsa null döner
- * (çağıran kayıt akışını bozmadan olduğu gibi kaydeder).
+ * (çağıran kayıt akışını bozmadan olduğu gibi kaydeder). Durum çubuğu simgesi için `formatStatus` güncellenir.
  */
 export async function formatActiveDocument(timeoutMs = 3000): Promise<string | null> {
   if (!editor) return null;
@@ -98,24 +107,36 @@ export async function formatActiveDocument(timeoutMs = 3000): Promise<string | n
     if (model?.uri?.path && prettierParserFor(model.uri.path)) {
       const before = model.getValue();
       const pos = editor.getPosition();
+      const fs = formatSettings();
+      setFormatState('busy');
       const res = await Promise.race([
-        formatWithPrettier(before, model.uri.path, { ...model.getOptions(), cursorOffset: pos ? model.getOffsetAt(pos) : 0 }),
+        (async () => {
+          const project = fs.useProjectConfig === false ? null : await loadProjectConfig(model.uri.path);
+          return formatWithPrettier(before, model.uri.path, {
+            ...model.getOptions(), cursorOffset: pos ? model.getOffsetAt(pos) : 0,
+            printWidth: fs.printWidth, semi: fs.semi, singleQuote: fs.singleQuote, trailingComma: fs.trailingComma, project
+          });
+        })(),
         new Promise<null>((r) => setTimeout(() => r(null), timeoutMs))
       ]);
-      if (!res) return null; // hata ya da süre: dosyaya dokunma
+      if (!res) { setFormatState('error'); return null; } // hata ya da süre: dosyaya dokunma
       // Biçimlendirme sürerken kullanıcı yazdıysa eski sonucu uygulama
-      if (model.getValue() !== before) return null;
+      if (model.getValue() !== before) { setFormatState('idle'); return null; }
       if (res.text !== before) {
         editor.executeEdits('nova-format', [{ range: model.getFullModelRange(), text: res.text }]);
         editor.setPosition(model.getPositionAt(res.cursorOffset));
       }
+      setFormatState('done');
       return res.text;
     }
     const action = editor.getAction?.('editor.action.formatDocument');
     if (!action) return null;
+    setFormatState('busy');
     await Promise.race([action.run(), new Promise<void>((_, rej) => setTimeout(() => rej(new Error('timeout')), timeoutMs))]);
+    setFormatState('done');
     return editor.getValue?.() ?? null;
   } catch {
+    setFormatState('error');
     return null;
   }
 }

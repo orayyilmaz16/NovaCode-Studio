@@ -50,7 +50,7 @@ const SnippetsEditor = lazy(() => import('./components/SnippetsEditor').then((m)
 const ExtensionsPanel = lazy(() => import('./components/ExtensionsPanel').then((m) => ({ default: m.ExtensionsPanel })));
 import type { PaletteCommand } from './components/CommandPalette';
 const CommandPalette = lazy(() => import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
-import { goToLine, runEditorAction, formatActiveDocument, copySelection, pasteClipboard, flushEditorChanges } from './services/editorBridge';
+import { goToLine, runEditorAction, formatActiveDocument, copySelection, pasteClipboard, flushEditorChanges, registerFormatSettings } from './services/editorBridge';
 import { MenuBar, type MenuGroup } from './components/MenuBar';
 import { WindowControls } from './components/WindowControls';
 import './i18n/uiTextDev'; // hata ayıklama/dil sunucusu/terminal metinleri (menü ve komutlarda gerekir)
@@ -1611,6 +1611,20 @@ export function App() {
   }, []);
 
   const openDocs = (path: string) => void window.electronAPI?.github.openExternal(`https://github.com/orayyilmaz16/NovaCode-Studio${path}`);
+  // Biçimlendirme ayarları (Prettier): editorBridge bunları kayıtta ve elle biçimlendirmede okur; proje .prettierrc varsa o önceliklidir
+  useEffect(() => {
+    registerFormatSettings(() => {
+      const v = getSettings();
+      const tc = String(v.formatTrailingComma);
+      return {
+        printWidth: Math.max(40, Math.min(200, Number(v.formatPrintWidth) || 100)),
+        semi: v.formatSemi !== false,
+        singleQuote: v.formatSingleQuote === true,
+        trailingComma: tc === 'es5' || tc === 'none' ? tc : 'all',
+        useProjectConfig: v.formatProjectConfig !== false
+      };
+    });
+  }, [getSettings]);
   const openSettingsAt = (cat: string) => {
     try { window.localStorage.setItem('nova.settings.category', cat); } catch { /* depolama kapalı */ }
     setShowLanding(false);
@@ -2541,7 +2555,7 @@ export function App() {
                 <span className="status-item hidden @lg:inline-flex">{t('stSpaces').replace(/\d+/, String(tabSize))}</span>
                 <span className="status-item hidden @lg:inline-flex">UTF-8</span>
                 {!activeFile.diff && <StatusCompletion onOpenMenu={setCompMenu} />}
-                {!activeFile.diff && <StatusFormatter fileName={activeFile.name} />}
+                {!activeFile.diff && <StatusFormatter fileName={activeFile.name} onOpenSettings={() => openSettingsAt('files')} />}
                 <StatusLsp fileName={activeFile.name} />
                 <span className="status-item">{activeFile.language ? languageLabel(activeFile.language) : t('stPlain')}</span>
               </>

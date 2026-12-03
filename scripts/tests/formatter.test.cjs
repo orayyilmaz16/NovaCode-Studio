@@ -29,6 +29,32 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok((await fmt('a.js', 'function f(){return 1}', { tabSize: 4 })).includes('\n    return 1;'), 'tabSize 4');
     ok((await fmt('a.js', 'function f(){return 1}', { insertSpaces: false })).includes('\n\treturn 1;'), 'sekme girintisi');
 
+    // Hassas ayarlar: noktalı virgül, tek tırnak, sondaki virgül, satır genişliği; proje ayarı bunların önüne geçer
+    ok((await fmt('a.js', 'const a = "x"', { semi: false, singleQuote: true })) === "const a = 'x'\n", 'semi:false + singleQuote');
+    ok((await fmt('a.js', 'f({a:1,b:2})', { printWidth: 10, trailingComma: 'none' })) === 'f({\n  a: 1,\n  b: 2\n});\n', 'printWidth 10 + trailingComma none');
+    ok((await fmt('a.js', 'f({a:1,b:2})', { printWidth: 10, trailingComma: 'all' })).includes('b: 2,\n'), 'trailingComma all');
+    ok((await fmt('a.js', 'const a = "x"', { singleQuote: false, project: { singleQuote: true, semi: false } })) === "const a = 'x'\n", 'proje ayarı genel ayarı ezer');
+
+    // Proje ayar dosyası: yalnız beyaz listedeki, geçerli türde değerler
+    const C = await vite.ssrLoadModule('/src/services/formatConfig.ts');
+    const san = C.sanitizePrettierConfig({ semi: false, printWidth: 80, tabWidth: 4, singleQuote: 'yes', trailingComma: 'weird', plugins: ['./evil.js'], printWidth2: 1, arrowParens: 'avoid', overrides: [] });
+    ok(san.semi === false && san.printWidth === 80 && san.tabWidth === 4 && san.arrowParens === 'avoid', 'geçerli seçenekler alınır', JSON.stringify(san));
+    ok(!('singleQuote' in san) && !('trailingComma' in san) && !('plugins' in san) && !('overrides' in san), 'geçersiz tür/enum, plugins ve overrides atılır', JSON.stringify(san));
+    ok(Object.keys(C.sanitizePrettierConfig(null)).length === 0 && Object.keys(C.sanitizePrettierConfig([1])).length === 0 && !('printWidth' in C.sanitizePrettierConfig({ printWidth: 0 })), 'null/dizi/aralık dışı güvenli');
+    ok(C.parseConfigFile('.prettierrc', '{"semi":false}').semi === false, '.prettierrc JSON');
+    ok(C.parseConfigFile('package.json', '{"name":"x","prettier":{"singleQuote":true}}').singleQuote === true, 'package.json prettier alanı');
+    ok(C.parseConfigFile('package.json', '{"name":"x"}') === null && C.parseConfigFile('package.json', '{"prettier":"@acme/cfg"}') === null, 'package.json alansız / paylaşılan ayar dizesi: yok sayılır');
+    ok(C.parseConfigFile('.prettierrc', 'semi: false') === null, 'YAML .prettierrc yok sayılır (kod/ayrıştırıcı çalıştırılmaz)');
+
+    // Durum deposu: busy → done → (süre sonra) idle
+    const S = await vite.ssrLoadModule('/src/services/formatStatus.ts');
+    ok(S.getFormatState() === 'idle', 'durum başta idle');
+    S.setFormatState('busy'); ok(S.getFormatState() === 'busy', 'durum busy');
+    S.setFormatState('done'); ok(S.getFormatState() === 'done', 'durum done');
+    await new Promise((r) => setTimeout(r, 1600)); ok(S.getFormatState() === 'idle', 'done kısa süre sonra idle olur');
+    S.setFormatState('error'); S.setFormatState('busy'); await new Promise((r) => setTimeout(r, 50)); ok(S.getFormatState() === 'busy', 'yeni durum eski sayacı iptal eder');
+    S.setFormatState('idle');
+
     // Hata ve sınır durumları: bozuk kod değiştirilmez, null döner
     ok((await F.formatWithPrettier('const = ;', 'a.ts')) === null, 'sözdizimi hatasında null');
     ok((await F.formatWithPrettier('{"a":', 'a.json')) === null, 'bozuk JSON null');

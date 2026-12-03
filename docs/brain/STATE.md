@@ -65,8 +65,8 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2556 |
-| `src/main.tsx` | 30 |
+| `src/App.tsx` | 2570 |
+| `src/main.tsx` | 34 |
 | `src/types.ts` | 579 |
 
 ### Bileşenler
@@ -115,7 +115,7 @@
 | `src/components/SettingsPage.tsx` | 772 |
 | `src/components/SnippetsEditor.tsx` | 83 |
 | `src/components/SplashScreen.tsx` | 56 |
-| `src/components/StatusCursor.tsx` | 80 |
+| `src/components/StatusCursor.tsx` | 151 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 735 |
 | `src/components/TestPanel.tsx` | 178 |
@@ -139,10 +139,12 @@
 | `src/services/cursorStore.ts` | 15 |
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
-| `src/services/editorBridge.ts` | 144 |
+| `src/services/editorBridge.ts` | 165 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/extensionsService.ts` | 222 |
-| `src/services/formatter.ts` | 69 |
+| `src/services/formatConfig.ts` | 89 |
+| `src/services/formatStatus.ts` | 24 |
+| `src/services/formatter.ts` | 79 |
 | `src/services/gitExplain.ts` | 31 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
@@ -182,8 +184,8 @@
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 379 |
 | `src/i18n/uiTextRemote.ts` | 180 |
-| `src/i18n/uiTextScm.ts` | 498 |
-| `src/i18n/uiTextTheme.ts` | 1133 |
+| `src/i18n/uiTextScm.ts` | 516 |
+| `src/i18n/uiTextTheme.ts` | 1154 |
 
 ### Betikler
 | Dosya | Satır |
@@ -192,7 +194,7 @@
 | `scripts/audit-scan.mjs` | 205 |
 | `scripts/auto-commit.mjs` | 233 |
 | `scripts/auto-fix-brain.mjs` | 100 |
-| `scripts/autopilot-lib.mjs` | 230 |
+| `scripts/autopilot-lib.mjs` | 277 |
 | `scripts/backfill-overlay.mjs` | 19 |
 | `scripts/brain.mjs` | 302 |
 | `scripts/check-bundle.mjs` | 31 |
@@ -203,14 +205,14 @@
 | `scripts/dep-update.mjs` | 233 |
 | `scripts/doc-sync.mjs` | 189 |
 | `scripts/docker-docs.mjs` | 93 |
-| `scripts/gen-file-icons.mjs` | 24 |
-| `scripts/health-monitor.mjs` | 321 |
+| `scripts/gen-file-icons.mjs` | 28 |
+| `scripts/health-monitor.mjs` | 670 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 102 |
 | `scripts/release.mjs` | 293 |
 | `scripts/runtime-watch.mjs` | 25 |
-| `scripts/sprint-cadence.mjs` | 63 |
+| `scripts/sprint-cadence.mjs` | 101 |
 
 ### Testler
 | Dosya | Satır |
@@ -229,7 +231,7 @@
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
-| `scripts/tests/formatter.test.cjs` | 60 |
+| `scripts/tests/formatter.test.cjs` | 86 |
 | `scripts/tests/fs-handlers.test.cjs` | 230 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
@@ -301,10 +303,10 @@
 **Olaylar (ana süreç → arayüz):** `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1163 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1176 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-117 ayar, 12 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+122 ayar, 12 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -354,7 +356,12 @@
 | Editör | `showBreadcrumbs` | Dosya yolu göstergesi (breadcrumb) | toggle | `true` |  |
 | Dosyalar ve kayıt | `autoSave` | Otomatik kaydet | select | `"off"` | off, afterDelay, onFocusChange |
 | Dosyalar ve kayıt | `autoSaveDelay` | Otomatik kayıt gecikmesi | slider | `1000` | 500–5000 ms |
-| Dosyalar ve kayıt | `formatOnSave` | Kayıtta kodu biçimlendir | toggle | `false` |  |
+| Dosyalar ve kayıt | `formatOnSave` | Kayıtta kodu biçimlendir | toggle | `true` |  |
+| Dosyalar ve kayıt | `formatProjectConfig` | Proje Prettier ayarını kullan | toggle | `true` |  |
+| Dosyalar ve kayıt | `formatPrintWidth` | Biçimlendirme satır genişliği | slider | `100` | 60–140 |
+| Dosyalar ve kayıt | `formatSemi` | Biçimlendirmede noktalı virgül | toggle | `true` |  |
+| Dosyalar ve kayıt | `formatSingleQuote` | Biçimlendirmede tek tırnak | toggle | `false` |  |
+| Dosyalar ve kayıt | `formatTrailingComma` | Biçimlendirmede sondaki virgül | select | `"all"` | all, es5, none |
 | Dosyalar ve kayıt | `trimTrailingWhitespace` | Kayıtta satır sonu boşluklarını sil | toggle | `false` |  |
 | Dosyalar ve kayıt | `insertFinalNewline` | Kayıtta sona boş satır ekle | toggle | `false` |  |
 | Dosyalar ve kayıt | `localHistory` | Yerel geçmiş | toggle | `true` |  |

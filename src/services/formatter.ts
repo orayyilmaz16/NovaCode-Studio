@@ -2,6 +2,7 @@
 // Monaco'nun yerleşik biçimlendiricisi Markdown/YAML/SCSS/LESS gibi dilleri bilmez; bu servis dosya uzantısından ayrıştırıcıyı seçer.
 // Ağır paketler yalnız ilk biçimlendirmede ve yalnız gereken dil için yüklenir (dinamik import).
 import type { CursorOptions, Plugin } from 'prettier';
+import type { PrettierConfig } from './formatConfig';
 
 type PluginKey = 'babel' | 'estree' | 'typescript' | 'postcss' | 'html' | 'markdown' | 'yaml';
 interface Spec { parser: string; plugins: PluginKey[] }
@@ -38,7 +39,12 @@ const loaders: Record<PluginKey, () => Promise<Plugin>> = {
   yaml: () => import('prettier/plugins/yaml') as Promise<Plugin>
 };
 
-export interface FormatOptions { tabSize?: number; insertSpaces?: boolean; cursorOffset?: number; printWidth?: number }
+export interface FormatOptions {
+  tabSize?: number; insertSpaces?: boolean; cursorOffset?: number; printWidth?: number;
+  semi?: boolean; singleQuote?: boolean; trailingComma?: 'all' | 'es5' | 'none';
+  /** Proje .prettierrc değerleri: verilen alanlar yukarıdaki ayarların önüne geçer. */
+  project?: PrettierConfig | null;
+}
 export interface FormatResult { text: string; cursorOffset: number }
 
 /**
@@ -59,6 +65,10 @@ export async function formatWithPrettier(text: string, fileName: string, o: Form
       tabWidth: o.tabSize ?? 2,
       useTabs: o.insertSpaces === false,
       printWidth: o.printWidth ?? 100,
+      ...(o.semi !== undefined ? { semi: o.semi } : {}),
+      ...(o.singleQuote !== undefined ? { singleQuote: o.singleQuote } : {}),
+      ...(o.trailingComma ? { trailingComma: o.trailingComma } : {}),
+      ...(o.project ?? {}),
       cursorOffset: Math.max(0, Math.min(o.cursorOffset ?? 0, text.length))
     };
     const r = await formatWithCursor(text, opts);
