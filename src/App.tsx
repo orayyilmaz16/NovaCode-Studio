@@ -126,7 +126,7 @@ export function App() {
   const untitledCounter = useRef(0);
   const [openFiles, setOpenFiles] = useState<FileItem[]>([]);
   const openFilesRef = useRef<FileItem[]>([]);
-  const handleSaveFileRef = useRef<(f: FileItem, manual?: boolean) => Promise<boolean>>(async () => true);
+  const handleSaveFileRef = useRef<(f: FileItem, manual?: boolean, formatToo?: boolean) => Promise<boolean>>(async () => true);
   const refreshGitStatusRef = useRef<() => Promise<void>>(async () => {});
   openFilesRef.current = openFiles;
   // İçerik editörün modelinde yaşar; burada yalnız kaydedilmemiş son metinler tutulur (P-01/P-07). liveTick: değişiklik toplu geldiğinde artar.
@@ -962,18 +962,20 @@ export function App() {
   };
 
   // manual=false: otomatik kayıt/çalıştırma öncesi kayıt; yazarken biçimlendirme yapılmaz (yalnız Ctrl+S, menü, düğme, palet)
-  const handleSaveFile = async (file: FileItem, manual = true): Promise<boolean> => {
+  const handleSaveFile = async (file: FileItem, manual = true, formatToo = manual): Promise<boolean> => {
     if (file.diff) return true; // fark sekmesi salt okunur
     if (manual) track('file_save');
     flushEditorChanges();
     const cur = openFilesRef.current.find((f) => f.id === file.id) ?? file;
     let content = getContent(cur);
+    // Kayıtta biçimlendir (Ctrl+S, menü, düğme, pencere odağı kaybı): yalnız etkin sekme (düzenleyici o dosyayı tutar), makul boyutta dosyalar.
+    // Diskte olmayan/adsız dosyalarda da çalışır. Aynı metin zaten biçimlendirildiyse tekrar çalışmaz; bozulduysa (metin değiştiyse) sonraki kayıtta yeniden denenir.
+    // Sözdizimi hatası/zaman aşımında dosya olduğu gibi kaydedilir. Yazarken çalışan zamanlı otomatik kayıt biçimlendirmez (imleç altındaki metin kaymasın).
+    if (formatToo && getSettings().formatOnSave === true && cur.id === activeFileId && content.length <= 1_000_000) {
+      const formatted = await formatActiveDocument();
+      if (formatted !== null) content = formatted;
+    }
     if (cur.path && window.electronAPI?.writeFile) {
-      // Kayıtta biçimlendir: yalnız etkin sekme (düzenleyici o dosyayı tutar), makul boyutta dosyalar
-      if (manual && getSettings().formatOnSave === true && cur.id === activeFileId && content.length <= 1_000_000) {
-        const formatted = await formatActiveDocument();
-        if (formatted !== null) content = formatted;
-      }
       const edited = content; // dönüşümlerden önceki, editördeki sürüm
       // Ayarlara göre kayıt dönüşümleri
       if (getSettings().trimTrailingWhitespace === true) content = content.replace(/[ \t]+$/gm, '');
@@ -1039,7 +1041,7 @@ export function App() {
   useEffect(() => () => clearTimeout(autoSaveTimer.current), []);
   useSettingsEffect(AUTOSAVE_MODE_KEYS, (s) => {
     if (String(s.autoSave) !== 'onFocusChange') return;
-    const onBlur = () => openFilesRef.current.filter((f) => f.isModified && f.path && !f.externalChange && !f.missing).forEach((f) => void handleSaveFileRef.current(f, false));
+    const onBlur = () => openFilesRef.current.filter((f) => f.isModified && f.path && !f.externalChange && !f.missing).forEach((f) => void handleSaveFileRef.current(f, false, true));
     window.addEventListener('blur', onBlur);
     return () => window.removeEventListener('blur', onBlur);
   });

@@ -4,7 +4,11 @@
 
 ### tr
 
+- [fix] **Ctrl+S yine biçimlendiriyor:** Eski ayar kayıtları nedeniyle kayıtta biçimlendirme kapalı kalıyordu; artık açılıyor. Kaydedince (ve pencere odağı değişince, "odak değişince kaydet" açıksa) açık dosya otomatik biçimlendirilir. Zaten biçimli dosya tekrar işlenmez, bozulursa bir sonraki kayıtta yeniden biçimlendirilir.
+
 ### en
+
+- [fix] **Ctrl+S formats again:** Old settings records kept format on save off; it is now turned on. Saving (and window focus change when "save on focus change" is on) formats the active file automatically. An already formatted file is not processed again; if it is broken or changed it is formatted again on the next save.
 
 ## 1.13.2 - 03.12.2026
 <!-- level: patch -->

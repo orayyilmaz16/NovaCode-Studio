@@ -54,7 +54,7 @@
 | `electron-search.cjs` | 289 |
 | `electron-secret-files.cjs` | 5 |
 | `electron-secrets.cjs` | 66 |
-| `electron-snippets.cjs` | 106 |
+| `electron-snippets.cjs` | 161 |
 | `electron-ssh-core.cjs` | 136 |
 | `electron-ssh.cjs` | 471 |
 | `electron-term.cjs` | 176 |
@@ -65,7 +65,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2572 |
+| `src/App.tsx` | 2574 |
 | `src/main.tsx` | 34 |
 | `src/types.ts` | 579 |
 
@@ -160,7 +160,7 @@
 | `src/services/ptyBus.ts` | 37 |
 | `src/services/recentFolders.ts` | 28 |
 | `src/services/session.ts` | 103 |
-| `src/services/settings.ts` | 456 |
+| `src/services/settings.ts` | 459 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/splitLayout.ts` | 135 |
 | `src/services/tasks.ts` | 88 |
@@ -209,7 +209,7 @@
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 670 |
 | `scripts/make-icons.cjs` | 29 |
-| `scripts/project-sync.mjs` | 75 |
+| `scripts/project-sync.mjs` | 118 |
 | `scripts/qa-sweep.mjs` | 102 |
 | `scripts/release.mjs` | 293 |
 | `scripts/runtime-watch.mjs` | 55 |
@@ -256,7 +256,7 @@
 | `scripts/tests/search-redos.test.cjs` | 47 |
 | `scripts/tests/secrets.test.cjs` | 146 |
 | `scripts/tests/services.test.cjs` | 140 |
-| `scripts/tests/settings-migrate.test.cjs` | 70 |
+| `scripts/tests/settings-migrate.test.cjs` | 80 |
 | `scripts/tests/settings-selectors.test.cjs` | 152 |
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/ssh-sftp.test.cjs` | 268 |
@@ -292,7 +292,6 @@
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:start`, `pty:stop`, `pty:write` |
 | search | `search:cancel`, `search:files`, `search:replace`, `search:text` |
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
-| snippets | `snippets:load`, `snippets:read`, `snippets:save` |
 | ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status` |
 | term | `term:input`, `term:start`, `term:stop` |
 | trust | `trust:grant`, `trust:list`, `trust:revoke`, `trust:status` |

@@ -43,7 +43,7 @@ const BY_ID = new Map(SCHEMA.map((s) => [s.id, s]));
 export const DEFAULTS: SettingsValues = Object.fromEntries(SCHEMA.map((s) => [s.id, s.default]));
 
 export const STORAGE_KEY = 'nova.settings.v1';
-const STORAGE_VERSION = 4;
+const STORAGE_VERSION = 5;
 
 // v2: AI tamamlama varsayılanları hızlandı. Kullanıcı değiştirmemişse (değer eski varsayılanla aynı) yenisine taşınır;
 // ayarlar tüm değerlerle kaydedildiği için bu olmadan eski varsayılanlar sonsuza dek kalırdı.
@@ -100,6 +100,9 @@ export function loadSettings(): StoredSettings {
       if ((j.v ?? 1) < 3 && Object.entries(V2_BALANCED).every(([k, v]) => values[k] === v)) Object.assign(values, V3_FAST);
       // v4: tamamlama modeli varsayılanı 7b → 0.5b (hız); eski varsayılanda kalmış kayıt yeni varsayılana geçer, başka bilinçli seçime dokunulmaz
       if ((j.v ?? 1) < 4 && values.aiCompletionModel === 'qwen2.5-coder:7b') values.aiCompletionModel = 'qwen2.5-coder:0.5b';
+      // v5: kayıtta biçimlendirme varsayılanı kapalı → açık. Eski kayıtlar varsayılanı da yazdığı için kapalı kalıyordu ve Ctrl+S biçimlendirmiyordu;
+      // eski sürümden gelen kapalı değer yeni varsayılana geçer. Sonra bilinçli kapatılırsa (v5 kayıt) korunur.
+      if ((j.v ?? 1) < 5 && values.formatOnSave === false) values.formatOnSave = true;
       return { values };
     }
     // İlk açılış: eski anahtarlardan taşı (token hariç; o ayrıca şifreli depoya taşınır)
