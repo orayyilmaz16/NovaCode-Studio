@@ -66,4 +66,5 @@ Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp öz
 - `scripts/tests/mcp-transport.test.cjs` — HTTP kopma/oturum sona erme yeniden bağlanması, eski SSE ve otomatik geri düşme, Streamable HTTP dinleme akışı (Last-Event-ID, HTTP üzerinden yanıt).
 - `scripts/tests/mcp.test.cjs` ayrıca: sampling, elicitation (hassas alan, doğrulama, hız sınırı), `${input:…}`, resources/subscribe.
 - `scripts/tests/mcp-template.test.cjs` — MCP URI şablonu (RFC 6570 alt küme), yerel görsel model seçimi, `sampleOnce` görsel dönüşümü.
+- `scripts/tests/mcp-sidebar.test.cjs` — MCP kenar çubuğu: özet/rozet/hızlı eylem, dış depo, panel+simge çıktısı, 8 dil metin bütünlüğü, App entegrasyonu kayma koruması.
 - `scripts/tests/mcp-host.test.cjs` — NovaCode MCP sunucusu: token/Host/Origin, hız/boyut sınırı, salt-okunur araçlar, yol kaçışı, uçtan uca istemci.
