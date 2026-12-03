@@ -415,3 +415,6 @@ Karar: (1) `top-docs.mjs` beklenmedik çökmede `HATA: top-docs çöktü` basıp
 
 ## 03.12.2026 — README gövde kapısı ve sessiz hata kapatıldı
 Karar: (1) README gövdesi tam otomatik üretilemediği için **kapı** eklendi: CHANGELOG'a `[feat]/[breaking]/[security]` maddesi giren tur README'siz bitmez (tek seferlik Stop engeli); küçük değişiklikler tetiklemez. (2) `release.mjs prepare` `top-docs.mjs`'i artık sonda, mutlak yolla ve hata fırlatarak çalıştırır (önceden `stdio: ignore` + sessiz catch). Neden: iki açık nokta da "belge çürür ama kimse görmez" sınıfındaydı. Bilinçli sınır: kapı içeriğin doğruluğunu değil README'ye dokunulduğunu denetler. PRIVACY.md bu kapsamın dışında, kurucu onayına sunuldu. Detay: [[doc-sync]].
+
+## 03.12.2026 — PRIVACY.md MCP ile güncellendi (kurucu onayıyla)
+Karar: Kurucu taslağı onayladı; PRIVACY.md (TR+EN, v1.16.1, 03.12.2026) MCP saklama satırları, MCP sunucusuna veri çıkışı, yapay zekâ ilişkisi (sampling/elicitation varsayılan kapalı), NovaCode'u MCP sunucusu olarak açma, KVKK m. 5/2-c dayanağı ve uzak sunucu için m. 9 yurt dışı aktarım notuyla genişledi. Neden: "kod hiçbir yere gönderilmez" beyanı MCP araç girdisi için artık eksikti. Açık: m. 9 atfı ve "bağımsız veri sorumlusu" ifadesi için hukuk danışmanı gözden geçirmesi önerildi. Kapsam: yalnız MCP; analitik bölümü değişmedi. Bağlantılı: [[mcp]], [[security-kvkk]].
