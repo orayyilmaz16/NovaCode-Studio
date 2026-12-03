@@ -177,6 +177,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron-mcp.cjs",
+   "n": 4,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron-paths.cjs",
    "n": 1,
    "sev": "düşük"
@@ -273,6 +278,11 @@
   },
   {
    "k": "SEC-IPC-NOEVT|electron-main.cjs",
+   "n": 3,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron-mcp.cjs",
    "n": 3,
    "sev": "düşük"
   },

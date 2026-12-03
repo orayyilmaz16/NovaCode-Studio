@@ -47,7 +47,7 @@
 | `electron-history.cjs` | 171 |
 | `electron-lsp.cjs` | 301 |
 | `electron-main.cjs` | 858 |
-| `electron-mcp.cjs` | 567 |
+| `electron-mcp.cjs` | 568 |
 | `electron-paths.cjs` | 134 |
 | `electron-preload.cjs` | 318 |
 | `electron-preview.cjs` | 78 |
