@@ -892,6 +892,32 @@ button.status-item:hover {
   border-inline-end: 0;
 }
 
+/* ---- Biçimlendirici göstergesi (StatusFormatter, services/formatStatus.ts) ----
+   Düz ve sakin (03.12.2026 kurucu isteği): animasyon/geçiş yok. Durum yalnız simge biçimi ve renkle gelir (data-state):
+   idle · off (kayıtta biçimlendirme kapalı: sönük + çizgi) · busy · done (onay) · error (uyarı). Renk tek başına anlam taşımaz: simge de değişir. */
+.fmt-ico { position: relative; display: inline-grid; place-items: center; width: 12px; height: 12px; }
+.fmt-ico > svg { grid-area: 1 / 1; }
+.fmt-ico .fmt-i-done, .fmt-ico .fmt-i-err { display: none; }
+.fmt-slash { display: none; position: absolute; left: -1px; right: -1px; top: calc(50% - 0.75px); height: 1.5px; border-radius: 1px; background: currentColor; transform: rotate(-45deg); }
+.fmt-btn[data-state="off"] { color: var(--color-zinc-500); }
+.fmt-btn[data-state="off"] .fmt-i-idle { opacity: 0.55; }
+.fmt-btn[data-state="off"] .fmt-slash { display: block; }
+.fmt-btn[data-state="busy"] { color: var(--color-indigo-300); }
+.fmt-btn[data-state="done"] { color: var(--color-emerald-400); }
+.fmt-btn[data-state="done"] .fmt-i-idle, .fmt-btn[data-state="error"] .fmt-i-idle { display: none; }
+.fmt-btn[data-state="done"] .fmt-i-done, .fmt-btn[data-state="error"] .fmt-i-err { display: block; }
+.fmt-btn[data-state="error"] { color: #fcd34d; }
+:root[data-theme="light"] .fmt-btn[data-state="off"] { color: var(--color-zinc-400); }
+:root[data-theme="light"] .fmt-btn[data-state="busy"] { color: var(--color-indigo-600); }
+:root[data-theme="light"] .fmt-btn[data-state="done"] { color: var(--color-emerald-600); }
+:root[data-theme="light"] .fmt-btn[data-state="error"] { color: #b45309; }
+.fmt-switch > span { transform: translateX(0); }
+.fmt-switch[aria-checked="true"] > span { transform: translateX(12px); }
+:root:dir(rtl) .fmt-switch[aria-checked="true"] > span { transform: translateX(-12px); }
+
+/* Ayarlara yönlendirilen satır: kısa süre sabit vurgu (animasyonsuz; JS 2,2 sn sonra özniteliği kaldırır) */
+.settings-row[data-flash] { background: var(--active-overlay); }
+
 /* ---- Yapay zekâ commit düğmesi (AiCommitButton.tsx; durum kararı services/aiCommitButton.ts) ----
    Yalnız transform/opacity ve hareket jetonları. "Azaltılmış hareket" ve "Animasyonlar kapalı" kuralları (yukarıda) bunları durdurur.
    Anlam yalnız harekette taşınmaz: durum renk + ipucu + aria ile de bildirilir. */
@@ -956,29 +982,3 @@ button.status-item:hover {
    hareket jetonları; azaltılmış hareket ve "Animasyonlar kapalı" kuralları (yukarıda) bunu da durdurur. */
 .git-primary-in { animation: gitPrimaryIn var(--dur-base) var(--ease-out-soft) backwards; }
 @keyframes gitPrimaryIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-
-/* ---- Biçimlendirici göstergesi (StatusFormatter, services/formatStatus.ts) ----
-   Düz ve sakin (03.12.2026 kurucu isteği): animasyon/geçiş yok. Durum yalnız simge biçimi ve renkle gelir (data-state):
-   idle · off (kayıtta biçimlendirme kapalı: sönük + çizgi) · busy · done (onay) · error (uyarı). Renk tek başına anlam taşımaz: simge de değişir. */
-.fmt-ico { position: relative; display: inline-grid; place-items: center; width: 12px; height: 12px; }
-.fmt-ico > svg { grid-area: 1 / 1; }
-.fmt-ico .fmt-i-done, .fmt-ico .fmt-i-err { display: none; }
-.fmt-slash { display: none; position: absolute; left: -1px; right: -1px; top: calc(50% - 0.75px); height: 1.5px; border-radius: 1px; background: currentColor; transform: rotate(-45deg); }
-.fmt-btn[data-state="off"] { color: var(--color-zinc-500); }
-.fmt-btn[data-state="off"] .fmt-i-idle { opacity: 0.55; }
-.fmt-btn[data-state="off"] .fmt-slash { display: block; }
-.fmt-btn[data-state="busy"] { color: var(--color-indigo-300); }
-.fmt-btn[data-state="done"] { color: var(--color-emerald-400); }
-.fmt-btn[data-state="done"] .fmt-i-idle, .fmt-btn[data-state="error"] .fmt-i-idle { display: none; }
-.fmt-btn[data-state="done"] .fmt-i-done, .fmt-btn[data-state="error"] .fmt-i-err { display: block; }
-.fmt-btn[data-state="error"] { color: #fcd34d; }
-:root[data-theme="light"] .fmt-btn[data-state="off"] { color: var(--color-zinc-400); }
-:root[data-theme="light"] .fmt-btn[data-state="busy"] { color: var(--color-indigo-600); }
-:root[data-theme="light"] .fmt-btn[data-state="done"] { color: var(--color-emerald-600); }
-:root[data-theme="light"] .fmt-btn[data-state="error"] { color: #b45309; }
-.fmt-switch > span { transform: translateX(0); }
-.fmt-switch[aria-checked="true"] > span { transform: translateX(12px); }
-:root:dir(rtl) .fmt-switch[aria-checked="true"] > span { transform: translateX(-12px); }
-
-/* Ayarlara yönlendirilen satır: kısa süre sabit vurgu (animasyonsuz; JS 2,2 sn sonra özniteliği kaldırır) */
-.settings-row[data-flash] { background: var(--active-overlay); }
