@@ -798,6 +798,7 @@ function registerDeferredModules() {
   testrunModule.register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, isTrusted: () => trustModule.isTrusted(workspaceRoot) });
   debugModule = require('./electron-debug.cjs');
   debugModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
+  require('./electron-ports.cjs').register(); // Bağlantı noktaları sekmesi (yerel dinleyen portlar)
   lspModule = require('./electron-lsp.cjs');
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   const { McpOAuth } = require('./electron-mcp-oauth.cjs');

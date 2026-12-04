@@ -322,6 +322,11 @@
    "sev": "düşük"
   },
   {
+   "k": "SEC-IPC-NOEVT|electron-ports.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "SEC-IPC-NOEVT|electron-pty.cjs",
    "n": 1,
    "sev": "düşük"

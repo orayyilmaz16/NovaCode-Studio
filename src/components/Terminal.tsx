@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch } from 'lucide-react';
+import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network } from 'lucide-react';
 import type { ConsoleLog } from '../types';
 import { t } from '../i18n/uiText';
 import { useSettingValue } from '../services/SettingsContext';
@@ -14,6 +14,7 @@ import { clearDebugConsole, useDebug } from '../services/debugStore';
 import { OutputPanel } from './OutputPanel';
 import { DebugConsolePanel } from './DebugConsolePanel';
 import { TestPanel } from './TestPanel';
+import { PortsPanel } from './PortsPanel';
 import type { PtyHandle } from './PtyView';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 
@@ -35,7 +36,7 @@ interface TerminalProps {
 /** Profil kimliği: 'powershell' | 'cmd' (klasik de olabilir) ya da gerçek terminal profili ('gitbash', 'winps', 'wsl:<dağıtım>', 'cygwin', 'msys2', 'nu', 'sh:<yol>'). */
 type ShellId = string;
 const isPipeShell = (s: string): s is 'powershell' | 'cmd' => s === 'powershell' || s === 'cmd';
-type PanelTab = 'terminal' | 'log' | 'problems' | 'debug' | 'tests';
+type PanelTab = 'terminal' | 'log' | 'problems' | 'debug' | 'tests' | 'ports';
 
 interface Session {
   id: string;
@@ -68,7 +69,7 @@ export function cdCommand(shell: ShellId, dir: string): string | null {
 
 const BASE_LABEL: Record<string, string> = { powershell: 'PowerShell', cmd: 'CMD', gitbash: 'Git Bash', winps: 'Windows PowerShell' };
 /** Sekme sırası: geçiş yönü (yeni içerik hangi yönden girer) buradan hesaplanır. */
-const TAB_ORDER: PanelTab[] = ['problems', 'log', 'debug', 'terminal', 'tests'];
+const TAB_ORDER: PanelTab[] = ['problems', 'log', 'debug', 'terminal', 'ports', 'tests'];
 const ESC = '\u001b';
 const MAX_HISTORY = 100;
 
@@ -131,6 +132,19 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
     setPill((p) => (p && p.x === next.x && p.y === next.y && p.w === next.w && p.h === next.h ? p : next));
   }, []);
   useLayoutEffect(() => { measurePill(); }, [tab, measurePill]);
+  // Dar panelde etkin sekme görünür alana kayar; ok tuşları/Home/End ile sekmeler arası gezinilir (roving tabindex)
+  useEffect(() => { listRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }, [tab]);
+  const onTabsKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+    if (!keys.includes(e.key)) return;
+    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+    const i = TAB_ORDER.indexOf(tab);
+    const step = e.key === 'ArrowRight' ? (rtl ? -1 : 1) : e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : 0;
+    const next = e.key === 'Home' ? TAB_ORDER[0] : e.key === 'End' ? TAB_ORDER[TAB_ORDER.length - 1] : TAB_ORDER[(i + step + TAB_ORDER.length) % TAB_ORDER.length];
+    e.preventDefault();
+    setTab(next);
+    requestAnimationFrame(() => e.currentTarget.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus());
+  };
   useEffect(() => {
     const list = listRef.current;
     if (!list || typeof ResizeObserver === 'undefined') return;
@@ -279,7 +293,7 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
     const onBridge = (e: Event) => {
       const d = (e as CustomEvent<{ action: 'run' | 'cd' | 'new' | 'clear' | 'tab'; command?: string; dir?: string; tab?: PanelTab; stay?: boolean }>).detail;
       if (!d) return;
-      if (d.action === 'tab') { if (d.tab === 'problems' || d.tab === 'terminal' || d.tab === 'log' || d.tab === 'debug' || d.tab === 'tests') setTab(d.tab); return; }
+      if (d.action === 'tab') { if (d.tab === 'problems' || d.tab === 'terminal' || d.tab === 'log' || d.tab === 'debug' || d.tab === 'tests' || d.tab === 'ports') setTab(d.tab); return; }
       // cd: etkin kabuğa uygun komut (CMD'de sürücü değiştirmek için /d gerekir). Özel karakterler (& $ ^ vb.) kabuğa uygun alıntılanır;
       // yalnız denetim karakteri/yeni satır (ve CMD'de alıntı içinde bile genişleyen %) içeren yollar reddedilir
       const cdCmd = d.action === 'cd' && d.dir ? cdCommand(active?.shell ?? 'powershell', d.dir) : null;
@@ -462,6 +476,7 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
       extra: debug.status !== 'idle' ? <span className={`size-1.5 rounded-full ${debug.status === 'paused' ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'}`} /> : null
     },
     { id: 'terminal', label: t('termTab'), icon: <SquareTerminal size={13} />, extra: sessions.length > 1 ? badge(sessions.length, 'bg-white/10 text-zinc-300') : null },
+    { id: 'ports', label: t('pnlPorts'), icon: <Network size={13} /> },
     { id: 'tests', label: t('pnlTests'), icon: <FlaskConical size={13} /> },
   ];
   // Fluent tarzı sekme: etkin zemin ve alt vurgu çubuğu tek "hap"tır (listRef içinde), sekmeler arasında kayar.
@@ -471,11 +486,12 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
       key={it.id}
       role="tab"
       aria-selected={tab === it.id}
+      tabIndex={tab === it.id ? 0 : -1}
       onClick={() => setTab(it.id)}
       title={it.label}
-      className={`relative z-10 inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md text-[12px] font-medium whitespace-nowrap transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out-soft) active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-indigo-400 ${tab === it.id ? 'text-zinc-50' : 'text-zinc-400 hover:bg-[color-mix(in_srgb,var(--hover-overlay)_60%,transparent)] hover:text-zinc-100'}`}
+      className={`relative z-10 inline-flex items-center gap-1.5 h-full px-3.5 text-[12px] whitespace-nowrap transition-colors duration-(--dur-fast) ease-(--ease-out-soft) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-400 after:absolute after:end-0 after:top-2.5 after:bottom-2.5 after:w-px after:bg-white/[0.09] last:after:hidden ${tab === it.id ? 'text-zinc-50' : 'text-zinc-400 hover:text-zinc-100'}`}
     >
-      <span className={`transition-colors duration-(--dur-fast) ${tab === it.id ? 'text-indigo-300' : ''}`}>{it.icon}</span>
+      <span className="@md:hidden">{it.icon}</span>
       <span className="hidden @md:inline">{it.label}</span>
       {it.extra}
     </button>
@@ -487,16 +503,14 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
 
   return (
     <div className="@container flex flex-col h-full bg-nv-side text-zinc-300 font-mono" style={{ fontSize }}>
-      <div className="flex items-center justify-between h-10 px-2 gap-2 border-b border-nv-border shrink-0 font-sans">
-        <div ref={listRef} className="relative flex items-center gap-0.5 h-full min-w-0 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label={t('termTab')}>
+      <div className="flex items-center justify-between h-10 ps-1 pe-2 gap-2 border-b border-nv-border shrink-0 font-sans">
+        <div ref={listRef} className="relative flex items-stretch h-full min-w-0 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label={t('termTab')} onKeyDown={onTabsKey}>
           {pill && (
             <span
               aria-hidden
-              className={`absolute rounded-md pointer-events-none bg-(--active-overlay) ${pillReady ? 'transition-[transform,width] duration-(--dur-slow) ease-(--ease-out-soft)' : ''}`}
-              style={{ left: 0, top: pill.y, height: pill.h, width: pill.w, transform: `translateX(${pill.x}px)` }}
-            >
-              <span className="absolute left-1/2 -translate-x-1/2 bottom-px w-3.5 h-[2px] rounded-full bg-indigo-400" />
-            </span>
+              className={`absolute bottom-0 h-[2px] rounded-t-full bg-indigo-400 pointer-events-none ${pillReady ? 'transition-[transform,width] duration-(--dur-slow) ease-(--ease-out-soft)' : ''}`}
+              style={{ left: 0, width: pill.w, transform: `translateX(${pill.x}px)` }}
+            />
           )}
           {tabs.map(tabBtn)}
         </div>
@@ -602,6 +616,8 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
             <OutputPanel logs={logs} lineHeight={lineHeight} />
           ) : tab === 'debug' ? (
             <DebugConsolePanel lineHeight={lineHeight} />
+          ) : tab === 'ports' ? (
+            <PortsPanel />
           ) : tab === 'tests' ? (
             <TestPanel
               root={cwd ?? null}

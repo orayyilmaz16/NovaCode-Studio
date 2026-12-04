@@ -6,14 +6,14 @@ Son tarama: 04.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 ## Özet
 | Alan | Bulgu |
 |---|---|
-| Güvenlik | kritik 0 · yüksek 0 · orta 5 · düşük 36 |
+| Güvenlik | kritik 0 · yüksek 0 · orta 5 · düşük 37 |
 | Performans | kritik 0 · yüksek 0 · orta 4 · düşük 97 |
 | Kalite | kritik 0 · yüksek 0 · orta 5 · düşük 12 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `PERF-SYNC-FS` electron-main.cjs
+- Yeni/artan: `SEC-IPC-NOEVT` electron-ports.cjs
 - Giderilen: yok
 
 ## Güvenlik
@@ -32,6 +32,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | SEC-IPC-NOEVT | `electron-main.cjs:450,465,515` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron-mcp-host.cjs:195,197` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (2×) |
 | düşük | SEC-IPC-NOEVT | `electron-mcp.cjs:1068,1074,1076` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
+| düşük | SEC-IPC-NOEVT | `electron-ports.cjs:108` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
 | düşük | SEC-IPC-NOEVT | `electron-pty.cjs:219` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
 | düşük | SEC-IPC-NOEVT | `electron-search.cjs:245` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
 | düşük | SEC-IPC-NOEVT | `electron-testrun.cjs:173` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
@@ -99,4 +100,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2658, `src/i18n/uiTextTheme.ts` 1242, `electron-ai.cjs` 1226, `src/components/GitPanel.tsx` 1130, `electron-mcp.cjs` 1100, `src/components/FileTree.tsx` 943
-- Üretim paketi (dist varsa): toplam JS 4587 KB; en büyük: index-DVZChl0g.js 635 KB, PtyView-BsXn1S5O.js 327 KB, babel-Bv3JmMBO.js 309 KB, markdown-BhVWwMj5.js 270 KB
+- Üretim paketi (dist varsa): toplam JS 4600 KB; en büyük: index-B779o5TD.js 641 KB, PtyView-zgtWNhV-.js 327 KB, babel-Bv3JmMBO.js 309 KB, markdown-BhVWwMj5.js 270 KB

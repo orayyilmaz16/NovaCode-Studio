@@ -439,3 +439,6 @@ Karar: Debug/test açıklaması yalnız loopback Ollama ile yapılır; bulut sa�
 
 ## 04.12.2026 — Testler ana süreçte, Test sekmesinde çalışır
 Karar: `electron-testrun.cjs` test betiğini kendisi çalıştırır (terminale yazılmaz); renderer yalnız görev etiketi gönderir, komutu ana süreç package.json/.nova/tasks.json'dan çözer (yalnız test adlı görev, klasör güveni şart, tek koşu, çıktı sınırı). Sonuç `testRunStore` ile sekme değişse de korunur. Gerekçe: terminal çıktısını ayrıştırmak kırılgandı; canlı, durdurulabilir koşu için kendi süreç denetimi gerekir. Veri yalnız yerel; YZ açıklaması yalnız yerel model. TS biçimlendirme `babel-ts` (#308).
+
+## 04.12.2026 — Ports: yalnız yerel okuma, onaylı sonlandırma
+Karar: Port listesi işletim sistemi araçlarından yerelde okunur; süreç sonlandırma satır içi onay ister ve yalnız listede görünen PID+port çiftine, uygulamanın kendisi dışında yapılır. Gerekçe: yanlış/eski PID'ye dokunmak ya da uygulamayı kapatmak geri alınamaz.

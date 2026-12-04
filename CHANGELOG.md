@@ -3,8 +3,11 @@
 ## Unreleased
 
 ### tr
+- [improve] **Panel sekmeleri VS Code gibi:** Düz metin sekmeler, aralarında ince ayraç, etkin sekmenin altında sekmeler arasında kayan vurgu çizgisi; simgeler yalnız dar panelde görünür
+<<<<<<< Updated upstream
 
 ### en
+- [improve] **VS Code-style panel tabs:** Flat text tabs with thin separators and a sliding accent underline under the active tab; icons only show in a narrow panel
 
 ## 1.18.3 - 04.12.2026
 <!-- level: patch -->
@@ -21,6 +24,18 @@
 
 #### Improvements
 - **Test panel transitions:** view switches, new runs and test rows fade in softly; hover transitions stay minimal
+=======
+- [feat] **Bağlantı noktaları (Ports) sekmesi:** Terminal panelinde bu bilgisayarda dinleyen portlar süreç adı ve "yalnız bu bilgisayar / ağa açık" bilgisiyle listelenir; ara, tarayıcıda aç, adresi kopyala, onaylı süreç sonlandır
+- [improve] **Panel sekmeleri:** Ok tuşları, Home ve End ile sekmeler arası gezinme; dar panelde etkin sekme görünür alana kayar
+- [fix] **Gereksiz hata günlüğü:** `.nova/tasks.json` yoksa ana süreç artık "Dosya okunamadı" hatası basmıyor (isteğe bağlı dosya okuma)
+- [improve] **Test paneli geçişleri:** Görünüm değişimi, yeni koşu ve test satırları yumuşak belirir; hover geçişleri sade
+
+### en
+- [feat] **Ports tab:** The terminal panel lists ports listening on this computer with process name and "this computer only / exposed to the network"; filter, open in browser, copy address, stop process with confirmation
+- [improve] **Panel tabs:** Arrow keys, Home and End move between tabs; the active tab scrolls into view in a narrow panel
+- [fix] **Needless error log:** a missing `.nova/tasks.json` no longer prints a "Dosya okunamadı" error in the main process (optional file read)
+- [improve] **Test panel transitions:** view switches, new runs and test rows fade in softly; hover transitions stay minimal
+>>>>>>> Stashed changes
 
 ## 1.18.2 - 04.12.2026
 <!-- level: patch -->
