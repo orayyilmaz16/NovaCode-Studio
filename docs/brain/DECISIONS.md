@@ -427,3 +427,6 @@ Karar: Kurucu, 04.12.2026'da önceki "başlık için modele ek istek atılmaz" i
 
 ## 04.12.2026 — Release hattı hızlandırma (kurucu isteği)
 Karar: (1) Paketleme, kalite kapısıyla paralel başlar; yayın kapısı `release-desktop` işine taşındı. (2) `build-desktop` için Electron/electron-builder önbelleği, artefakt `compression-level: 0`. (3) PR paketleme duman testi sürüm-yalnız değişikliklerde atlanır, macOS duman testi tek mimari. (4) `release-finalize` push ile anında, yedek cron 10 dk. Neden: merge → Release ≈ 8,5 dk idi; kritik yolda yinelenen kalite kapısı ve macOS paketi vardı. Sonuç: beklenen kazanç ≈ 1,5–2 dk + release PR'ında 3 OS duman testi (özellikle macOS ~5 dk) hiç koşmaz. Güvenlik/yayın kapısı korunur; macOS x64/arm64 bölünmedi (güncelleyici yml çakışması).
+
+## 04.12.2026 — Sohbette takılma bekçisi, küçük modelde başlık üretimi yok
+Karar: Sohbet isteği sessiz kalırsa kesilir (180 sn ilk bayt / 60 sn jeton arası); ≤1,5B modellerde akıllı başlık/öneri üretilmez. Gerekçe: qwen2.5-coder:0.5b istem içindeki örnek metni aynen geri yazıyor, ek istek aynı model kuyruğunda sohbet yanıtını geciktiriyor ve donma izlenimi veriyordu. Ödünleşim: çok yavaş makinede 180 sn üstü soğuk yükleme hata verir; sınır sabitlerle ayarlanır.

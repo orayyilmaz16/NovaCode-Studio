@@ -340,7 +340,31 @@ function toOpenAIMessages(system, messages) {
   return out;
 }
 
-async function callOpenAI(cfg, system, messages, tools, onText, signal) {
+// Takılma bekçisi: model yüklenirken ilk bayt için uzun, sonrasında jetonlar arası kısa süre tanınır; süre dolarsa istek kesilir ve
+// kullanıcıya net hata gider (sonsuz "düşünüyor" ve donma olmaz). Kullanıcının kendi iptali ayrı ele alınır.
+let STALL_FIRST_MS = 180000; // soğuk model yüklemesi (CPU, büyük model) için
+let STALL_NEXT_MS = 60000; // ilk jetondan sonra jetonlar arası
+async function callOpenAI(cfg, system, messages, tools, onText, userSignal) {
+  const idle = new AbortController();
+  let stalled = false;
+  let timer;
+  const arm = (ms) => { clearTimeout(timer); timer = setTimeout(() => { stalled = true; idle.abort(); }, ms); };
+  const signal = AbortSignal.any([userSignal, idle.signal]);
+  arm(STALL_FIRST_MS);
+  try {
+    const out = await callOpenAIInner(cfg, system, messages, tools, onText, signal, () => arm(STALL_NEXT_MS));
+    // Akış okuyucu iptalde sessizce döner: bekçi tetiklendiyse yarım sonucu başarı sayma
+    if (stalled && !userSignal.aborted) throw new Error('stall');
+    return out;
+  } catch (err) {
+    if (stalled && !userSignal.aborted) throw new Error('stall');
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function callOpenAIInner(cfg, system, messages, tools, onText, signal, onProgress) {
   const headers = { 'content-type': 'application/json' };
   if (cfg.key) headers.authorization = 'Bearer ' + cfg.key;
   const res = await fetch(cfg.base + '/chat/completions', {
@@ -365,6 +389,7 @@ async function callOpenAI(cfg, system, messages, tools, onText, signal) {
   let held = false;
   for await (const data of sseLines(res, signal)) {
     if (data === '[DONE]') break;
+    onProgress(); // veri geldi: takılma süresi yeniden başlar
     let ev; try { ev = JSON.parse(data); } catch { continue; }
     if (ev.usage) { usage.in = ev.usage.prompt_tokens || 0; usage.out = ev.usage.completion_tokens || 0; }
     const ch = ev.choices && ev.choices[0];
@@ -596,8 +621,9 @@ function parseInsight(text) {
     if (m) { try { obj = JSON.parse(m[0]); } catch { /* geçersiz */ } }
   }
   if (!obj || typeof obj !== 'object') return null;
-  const title = cleanLine(obj.title, 60);
-  const followups = (Array.isArray(obj.followups) ? obj.followups : []).map((f) => cleanLine(f, 80)).filter((f) => f.length >= 3);
+  const t0 = cleanLine(obj.title, 60);
+  const title = ECHO_RE.test(t0) ? '' : t0;
+  const followups = (Array.isArray(obj.followups) ? obj.followups : []).map((f) => cleanLine(f, 80)).filter((f) => f.length >= 3 && !ECHO_RE.test(f));
   const uniq = [...new Set(followups)].slice(0, 3);
   if (!title && !uniq.length) return null;
   return { title, followups: uniq };
@@ -610,11 +636,20 @@ async function generateInsight({ user, answer, lang, model }) {
   const a = scrubSecrets(String(answer || '').slice(0, 1200));
   if (!u.trim() || !a.trim()) return { success: false, error: 'empty' };
   const langName = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'русский', ar: 'العربية', es: 'español', fr: 'français', az: 'azərbaycanca' }[lang] || 'Türkçe';
-  const sys = `Bir kod asistanı sohbetini özetlersin. Yalnız JSON döndür: {"title":"en çok 6 sözcüklük sohbet başlığı","followups":["kullanıcının sorabileceği kısa devam sorusu", "...", "..."]}. Dil: ${langName}. Başlıkta tırnak ve nokta yok. Devam soruları 3-9 sözcük, somut, kullanıcının ağzından yazılmış.`;
+  // Çok küçük modeller (≤1.5B) biçim örneğindeki yer tutucu metni aynen geri yazar ("en çok 6 sözcüklük başlık" gibi) ve sohbet isteğinin
+  // önünü tıkar: bunlarda ek istek atılmaz, kural tabanlı başlık yeterlidir.
+  if (isTinyModel(m)) return { success: false, error: 'tiny-model' };
+  // Örnekte gerçek bir içerik kullanılır (yer tutucu değil); çıktı yine de örnekle/yönergeyle aynıysa atılır (parseInsight süzgeci)
+  const sys = `Bir kod asistanı sohbetini özetlersin. Yalnız JSON döndür. Dil: ${langName}. Örnek biçim: {"title":"React durum yönetimi","followups":["Context ne zaman gerekir","Redux ile farkı ne"]}. Başlık en çok 6 sözcük, tırnak ve nokta yok. Devam soruları 3-9 sözcük, somut, kullanıcının ağzından yazılmış ve bu sohbetin konusuna özgü.`;
+  // Yeni sohbet isteği gelince bu çağrı iptal edilir (aynı model tek kuyrukta; başlık üretimi yanıtı geciktirmesin)
+  insightAbort?.abort();
+  const ac = new AbortController();
+  insightAbort = ac;
   try {
     const res = await fetch(base + '/api/chat', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(25000),
-      body: JSON.stringify({ model: m, stream: false, format: 'json', options: { temperature: 0.3, num_predict: 180 }, messages: [{ role: 'system', content: sys }, { role: 'user', content: `Kullanıcı: ${u}\n\nAsistan: ${a}` }] })
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.any([ac.signal, AbortSignal.timeout(25000)]),
+      // num_ctx/keep_alive sohbet ve tamamlama ile aynı: farklı değer Ollama'nın modeli yeniden yüklemesine (uzun bekleme) yol açar
+      body: JSON.stringify({ model: m, stream: false, format: 'json', keep_alive: COMPLETION_KEEP_ALIVE, options: { temperature: 0.3, num_predict: 180, num_ctx: COMPLETION_NUM_CTX }, messages: [{ role: 'system', content: sys }, { role: 'user', content: `Kullanıcı: ${u}\n\nAsistan: ${a}` }] })
     });
     if (!res.ok) return { success: false, error: 'ollama-error' };
     const json = await res.json();
@@ -622,8 +657,17 @@ async function generateInsight({ user, answer, lang, model }) {
     return out ? { success: true, ...out } : { success: false, error: 'empty' };
   } catch {
     return { success: false, error: 'failed' };
+  } finally {
+    if (insightAbort === ac) insightAbort = null;
   }
 }
+let insightAbort = null;
+const isTinyModel = (name) => {
+  const mm = /(?:^|[:\-_ ])(\d+(?:\.\d+)?)b(?:$|[\-_:.])/i.exec(String(name));
+  return !!mm && parseFloat(mm[1]) <= 1.5;
+};
+// Yer tutucu/yönerge yankısı: model istem metnini geri yazdıysa sonuç sayılmaz
+const ECHO_RE = /sözcüklük|sohbet başlığı|devam sorusu|sorabileceği|^\.{3}$|^…$/i;
 
 function buildSystem({ root, lang, agent, project, extra = '', thinking, autonomy }) {
   const th = thinkingOf(thinking);
@@ -842,6 +886,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     const emit = (ev) => send('ai:event', { runId, ...ev });
     const run = { abort: new AbortController(), pending: new Map(), procs: new Set() };
     runs.set(runId, run);
+    insightAbort?.abort(); // arka plandaki başlık üretimi yeni yanıtın önünü tıkamasın
     const approve = (info) => new Promise((resolve) => {
       const id = Math.random().toString(36).slice(2, 10);
       run.pending.set(id, resolve);
@@ -1140,4 +1185,4 @@ async function sampleOnce({ system, messages, maxTokens, signal, fetchImpl = fet
   return { text, model };
 }
 
-module.exports = { sampleOnce, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { parseInsight, cleanPersona, scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
+module.exports = { sampleOnce, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { setStall: (a, b) => { STALL_FIRST_MS = a; STALL_NEXT_MS = b; }, callOpenAI, isTinyModel, parseInsight, cleanPersona, scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };

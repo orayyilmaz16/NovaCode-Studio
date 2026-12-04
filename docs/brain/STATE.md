@@ -38,7 +38,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-ai-commit.cjs` | 287 |
-| `electron-ai.cjs` | 1143 |
+| `electron-ai.cjs` | 1188 |
 | `electron-analytics.cjs` | 152 |
 | `electron-debug.cjs` | 248 |
 | `electron-ext.cjs` | 341 |
@@ -79,7 +79,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 846 |
+| `src/components/AIAssistant.tsx` | 868 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -199,7 +199,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 677 |
-| `src/i18n/uiTextAi.ts` | 687 |
+| `src/i18n/uiTextAi.ts` | 690 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 379 |
 | `src/i18n/uiTextMcp.ts` | 297 |
@@ -241,7 +241,7 @@
 | `scripts/tests/ai-button.test.cjs` | 127 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
 | `scripts/tests/ai-complete.test.cjs` | 205 |
-| `scripts/tests/ai-insight.test.cjs` | 78 |
+| `scripts/tests/ai-insight.test.cjs` | 120 |
 | `scripts/tests/ai-persona.test.cjs` | 27 |
 | `scripts/tests/ai-security.test.cjs` | 84 |
 | `scripts/tests/ai-tools.test.cjs` | 73 |
@@ -339,7 +339,7 @@
 **Olaylar (ana süreç → arayüz):** `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1244 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1245 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 130 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
