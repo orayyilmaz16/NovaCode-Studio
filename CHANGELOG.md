@@ -3,11 +3,18 @@
 ## Unreleased
 
 ### tr
-- [improve] **Panel sekmeleri VS Code gibi:** Düz metin sekmeler, aralarında ince ayraç, etkin sekmenin altında sekmeler arasında kayan vurgu çizgisi; simgeler yalnız dar panelde görünür
-<<<<<<< Updated upstream
 
 ### en
-- [improve] **VS Code-style panel tabs:** Flat text tabs with thin separators and a sliding accent underline under the active tab; icons only show in a narrow panel
+
+## 1.18.4 - 04.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Panel sekmeleri VS Code gibi:** Düz metin sekmeler, aralarında ince ayraç, etkin sekmenin altında sekmeler arasında kayan vurgu çizgisi; simgeler yalnız dar panelde görünür
+
+### English
+#### Improvements
+- **VS Code-style panel tabs:** Flat text tabs with thin separators and a sliding accent underline under the active tab; icons only show in a narrow panel
 
 ## 1.18.3 - 04.12.2026
 <!-- level: patch -->
