@@ -5,6 +5,7 @@
 ### tr
 
 - [improve] **Terminal paneli:** Sekme çubuğu koyulaştı, panel yuvarlatılmış bir çerçeve içine alındı; etkin sekme yuvarlatılmış bir zeminle vurgulanır.
+- [improve] **Terminal sekmesi:** Etkin sekmenin köşe yarıçapı çerçeveyle iç içe uyumlu hale getirildi, sıkışma giderildi.
 
 ### en
 
