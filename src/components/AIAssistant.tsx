@@ -604,7 +604,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   return (
     <div className="flex flex-col h-full min-h-0 min-w-0 overflow-hidden bg-nv-side text-zinc-300">
       {/* Başlık: sohbet seçici + eylemler */}
-      <div className={`relative flex items-center gap-1 px-2 h-10 border-b shrink-0 motion-press ${isAgent ? 'border-indigo-500/30' : 'border-nv-border'}`}>
+      <div className={`relative flex items-center gap-1 px-2 h-10 border-b shrink-0 ${isAgent ? 'border-indigo-500/30' : 'border-nv-border'}`}>
         <div className={`size-6 rounded-md bg-indigo-500 flex items-center justify-center shrink-0`}>{isAgent ? <Zap size={13} className="text-white" /> : <Sparkles size={13} className="text-white" />}</div>
         <ChatSessions
           sessions={modeSessions}
@@ -801,7 +801,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             ))}
           </ChipSlider>
         )}
-        <div className={`relative rounded-xl border border-zinc-700/80 bg-nv-input/50 motion-press ${isAgent ? 'focus-within:border-indigo-500' : 'focus-within:border-indigo-500'}`}>
+        <div className={`relative rounded-xl border border-zinc-700/80 bg-nv-input/50 ${isAgent ? 'focus-within:border-indigo-500' : 'focus-within:border-indigo-500'}`}>
           {images.length > 0 && (
             <div className="flex gap-1.5 px-2 pt-2 flex-wrap">
               {images.map((im) => (

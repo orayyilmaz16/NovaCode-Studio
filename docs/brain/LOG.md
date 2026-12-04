@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 11:12 · main
+<!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvQUlB -->
+- Alan: [[ui-design]], [[ai-assistant]], [[testing]]
+- Kod (3): `src/App.tsx`, `src/components/AIAssistant.tsx`, `scripts/tests/press-guard.test.cjs`
+- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/motion.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 10:48 · main
 <!-- sig:c3JjL2NvbXBvbmVudHMvQ2hhdFNlc3Npb25zLnRz -->
 - Alan: [[ui-design]], [[i18n]]
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (1): `docs/brain/actions/autopilot.md`
 - Durum: ✓ yalnız belge değişti
-
-## 28.11.2026 13:33 · auto/20261128-103206
-<!-- sig:c2NyaXB0cy9xYS1zd2VlcC5tanMsfCxkb2NzL2Jy -->
-- Alan: [[ui-design]]
-- Kod (1): `scripts/qa-sweep.mjs`
-- Belge (1): `docs/brain/actions/autopilot.md`
-- Durum: ✓ belgelendi
