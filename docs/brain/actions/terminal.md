@@ -85,3 +85,13 @@ Uzak çalışma alanında (`cwd` `ssh://<ana>/…`) varsayılan kabuk `ssh:<ana>
 - KVKK: yerel tarama, veri dışarı gönderilmez.
 
 **Ayar çizimi (P-13, 29.11.2026):** bu bileşen `useSettings()` yerine `useSettingValue(id)` / `useSettingsActions()` kullanır; yalnız kendi ayarı değişince yeniden çizilir (kaydırıcı sürüklerken). Yeni ayar okuyan kod aynı yolu izler.
+
+## Bağlantı noktaları sekmesi (04.12.2026)
+- Sekme sırası: Sorunlar, Çıktı, Hata ayıklama konsolu, Terminal, Bağlantı noktaları, Test. Ok/Home/End ile gezinilir (roving tabindex).
+- Ana süreç: `electron-ports.cjs` — `ports:list` (Windows `netstat`+`tasklist`, Linux `ss`, macOS `lsof`; sabit argümanlı `execFile`), `ports:kill` (yalnız o an o portu dinleyen, uygulamanın kendisi olmayan PID; `killTree`).
+- Arayüz: `PortsPanel.tsx` (3 sn yoklama, pencere gizliyken durur, değişmeyen liste yeniden çizilmez, satır içi onay) + `src/services/ports.ts`.
+- Veri: yalnız yerelden okunur, saklanmaz, hiçbir yere gönderilmez. Web sürümünde sekme "yalnız masaüstü" mesajı gösterir.
+- Test: `scripts/tests/ports.test.cjs` (ayrıştırıcılar, gerçek dinleyen port, sonlandırma kuralları).
+
+## Sekme çubuğu VS Code düzeni (04.12.2026)
+Sekmeler tam yükseklikte, düz metin, aralarında `after:` ince ayraç; etkin sekmenin altında tek 2 px vurgu çizgisi (`pill` ölçümüyle `translateX`/`width` geçişi, jeton `--dur-slow`). Simge yalnız `@md` altında (etiket gizlenince). Basma ölçeği yok.

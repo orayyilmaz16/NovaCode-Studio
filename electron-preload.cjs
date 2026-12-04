@@ -105,6 +105,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
       return () => ipcRenderer.removeListener('testrun:event', h);
     }
   },
+  ports: {
+    list: () => ipcRenderer.invoke('ports:list'),
+    kill: (pid, port) => ipcRenderer.invoke('ports:kill', { pid: Number(pid), port: Number(port) })
+  },
   debug: {
     start: (req) => ipcRenderer.invoke('dbg:start', req),
     stop: () => ipcRenderer.invoke('dbg:stop'),

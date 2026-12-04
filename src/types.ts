@@ -469,6 +469,10 @@ export interface ElectronBridge {
     cancel: () => Promise<{ success: boolean }>;
     onEvent: (cb: (ev: TestRunEvent) => void) => () => void;
   };
+  ports?: {
+    list: () => Promise<{ success: boolean; ports: PortInfo[]; error?: string }>;
+    kill: (pid: number, port: number) => Promise<{ success: boolean; error?: 'invalid' | 'self' | 'gone' }>;
+  };
   debug?: {
     start: (req: { file: string; args?: string[]; stopOnEntry?: boolean }) => Promise<{ success: boolean; error?: string }>;
     stop: () => Promise<{ success: boolean }>;
@@ -681,3 +685,6 @@ export interface McpHostStatus {
   token: string;
   activity: { t: number; k: string; m: string }[];
 }
+
+/** Bu bilgisayarda dinleyen TCP portu (Bağlantı noktaları sekmesi). */
+export interface PortInfo { port: number; addr: string; pid: number; name: string; local: boolean; self: boolean }

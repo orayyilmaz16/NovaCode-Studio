@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 12:26 · auto/20261204-090437
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
+- Alan: [[security-kvkk]], [[terminal]], [[i18n]], [[ui-design]], [[testing]]
+- Kod (9): `electron-main.cjs`, `electron-preload.cjs`, `src/components/Terminal.tsx`, `src/i18n/uiTextDev.ts`, `src/types.ts`, `electron-ports.cjs`, `scripts/tests/ports.test.cjs`, `src/components/PortsPanel.tsx`, `src/services/ports.ts`
+- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/terminal.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 11:24 · auto/20261204-081230
 <!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLWRlYnVn -->
 - Alan: [[ai-assistant]], [[debugging]], [[security-kvkk]], [[ui-design]], [[i18n]]
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/qa/SPRINTS.md`
 - Durum: ✓ yalnız belge değişti
-
-## 28.11.2026 13:46 · auto/20261128-104344
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvYXV0by1maXgueW1s -->
-- Alan: [[ci-cd]], [[ui-design]], [[testing]]
-- Kod (3): `.github/workflows/auto-fix.yml`, `scripts/auto-fix-brain.mjs`, `scripts/tests/autofix.test.cjs`
-- Belge (3): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/autopilot.md`
-- Durum: ✓ belgelendi

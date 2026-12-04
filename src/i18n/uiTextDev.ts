@@ -465,6 +465,63 @@ export const DEV_TEXT = {
   aiExplainEmpty: {
     tr: "Açıklanacak bir şey yok: önce bir hata ya da başarısız test olsun.", en: "Nothing to explain: there must be an error or a failing test first.", de: "Nichts zu erklären: Es muss zuerst ein Fehler oder ein fehlgeschlagener Test vorliegen.", ru: "Нечего объяснять: сначала нужна ошибка или упавший тест.", ar: "لا شيء لشرحه: يجب أن يوجد خطأ أو اختبار فاشل أولاً.", es: "Nada que explicar: primero debe haber un error o una prueba fallida.", fr: "Rien à expliquer : il faut d'abord une erreur ou un test en échec.", az: "İzah ediləcək bir şey yoxdur: əvvəlcə xəta və ya uğursuz test olmalıdır.",
   },
+  pnlPorts: {
+    tr: "Bağlantı noktaları", en: "Ports", de: "Ports", ru: "Порты", ar: "المنافذ", es: "Puertos", fr: "Ports", az: "Portlar",
+  },
+  portsFilter: {
+    tr: "Port, süreç veya adres ara", en: "Filter by port, process or address", de: "Nach Port, Prozess oder Adresse filtern", ru: "Фильтр по порту, процессу или адресу", ar: "تصفية حسب المنفذ أو العملية أو العنوان", es: "Filtrar por puerto, proceso o dirección", fr: "Filtrer par port, processus ou adresse", az: "Port, proses və ya ünvana görə süz",
+  },
+  portsRefresh: {
+    tr: "Yenile", en: "Refresh", de: "Aktualisieren", ru: "Обновить", ar: "تحديث", es: "Actualizar", fr: "Actualiser", az: "Yenilə",
+  },
+  portsOpen: {
+    tr: "Tarayıcıda aç", en: "Open in browser", de: "Im Browser öffnen", ru: "Открыть в браузере", ar: "فتح في المتصفح", es: "Abrir en el navegador", fr: "Ouvrir dans le navigateur", az: "Brauzerdə aç",
+  },
+  portsCopy: {
+    tr: "Adresi kopyala", en: "Copy address", de: "Adresse kopieren", ru: "Копировать адрес", ar: "نسخ العنوان", es: "Copiar dirección", fr: "Copier l'adresse", az: "Ünvanı kopyala",
+  },
+  portsCopied: {
+    tr: "Kopyalandı", en: "Copied", de: "Kopiert", ru: "Скопировано", ar: "تم النسخ", es: "Copiado", fr: "Copié", az: "Kopyalandı",
+  },
+  portsKill: {
+    tr: "Süreci sonlandır", en: "Stop process", de: "Prozess beenden", ru: "Завершить процесс", ar: "إنهاء العملية", es: "Detener proceso", fr: "Arrêter le processus", az: "Prosesi dayandır",
+  },
+  portsKillAsk: {
+    tr: "Sonlandırılsın mı?", en: "Stop it?", de: "Beenden?", ru: "Завершить?", ar: "إنهاء؟", es: "¿Detener?", fr: "Arrêter ?", az: "Dayandırılsın?",
+  },
+  portsKillCancel: {
+    tr: "Vazgeç", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Vaz keç",
+  },
+  portsKillFailed: {
+    tr: "Süreç sonlandırılamadı (yetki gerekebilir ya da süreç zaten kapandı).", en: "Could not stop the process (it may need permission or already exited).", de: "Prozess konnte nicht beendet werden (evtl. fehlende Berechtigung oder bereits beendet).", ru: "Не удалось завершить процесс (нужны права или он уже завершён).", ar: "تعذّر إنهاء العملية (قد تحتاج إلى صلاحية أو انتهت بالفعل).", es: "No se pudo detener el proceso (puede requerir permisos o ya terminó).", fr: "Impossible d'arrêter le processus (droits requis ou déjà terminé).", az: "Proses dayandırıla bilmədi (icazə lazım ola bilər və ya artıq bağlanıb).",
+  },
+  portsSelf: {
+    tr: "Bu uygulama", en: "This app", de: "Diese App", ru: "Это приложение", ar: "هذا التطبيق", es: "Esta aplicación", fr: "Cette application", az: "Bu tətbiq",
+  },
+  portsLocal: {
+    tr: "Yalnız bu bilgisayar", en: "This computer only", de: "Nur dieser Computer", ru: "Только этот компьютер", ar: "هذا الحاسوب فقط", es: "Solo este equipo", fr: "Cet ordinateur uniquement", az: "Yalnız bu kompüter",
+  },
+  portsExposed: {
+    tr: "Ağa açık", en: "Exposed to the network", de: "Im Netzwerk erreichbar", ru: "Доступен из сети", ar: "مفتوح على الشبكة", es: "Expuesto a la red", fr: "Exposé au réseau", az: "Şəbəkəyə açıq",
+  },
+  portsEmpty: {
+    tr: "Dinleyen port yok.", en: "No listening ports.", de: "Keine lauschenden Ports.", ru: "Нет прослушиваемых портов.", ar: "لا توجد منافذ قيد الاستماع.", es: "No hay puertos en escucha.", fr: "Aucun port en écoute.", az: "Dinləyən port yoxdur.",
+  },
+  portsNoMatch: {
+    tr: "Eşleşen port yok.", en: "No matching ports.", de: "Keine passenden Ports.", ru: "Нет подходящих портов.", ar: "لا توجد منافذ مطابقة.", es: "No hay puertos coincidentes.", fr: "Aucun port correspondant.", az: "Uyğun port yoxdur.",
+  },
+  portsUnavailable: {
+    tr: "Bağlantı noktaları yalnız masaüstü uygulamasında görünür.", en: "Ports are only available in the desktop app.", de: "Ports sind nur in der Desktop-App verfügbar.", ru: "Порты доступны только в настольном приложении.", ar: "المنافذ متاحة في تطبيق سطح المكتب فقط.", es: "Los puertos solo están disponibles en la aplicación de escritorio.", fr: "Les ports ne sont disponibles que dans l'application de bureau.", az: "Portlar yalnız masaüstü tətbiqində mövcuddur.",
+  },
+  portsColPort: {
+    tr: "Port", en: "Port", de: "Port", ru: "Порт", ar: "المنفذ", es: "Puerto", fr: "Port", az: "Port",
+  },
+  portsColProcess: {
+    tr: "Süreç", en: "Process", de: "Prozess", ru: "Процесс", ar: "العملية", es: "Proceso", fr: "Processus", az: "Proses",
+  },
+  portsColAddr: {
+    tr: "Adres", en: "Address", de: "Adresse", ru: "Адрес", ar: "العنوان", es: "Dirección", fr: "Adresse", az: "Ünvan",
+  },
 } satisfies Record<string, Dict>;
 
 export type DevTextKey = keyof typeof DEV_TEXT;

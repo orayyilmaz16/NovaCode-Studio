@@ -52,7 +52,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 - **Yerel geçmiş:** dosya sürümleri bu cihazda tutulur (ayardan kapatılabilir, kapatınca silinir).
 
 ### Terminal, çalıştırma ve hata ayıklama
-- **Terminal:** gerçek PTY (xterm.js), PowerShell, CMD ve Git Bash, algılanan profiller, çoklu oturum, `Ctrl+Tık` ile yol:satır veya bağlantı açma. Klasik boru terminali de seçilebilir.
+- **Terminal:** gerçek PTY (xterm.js), PowerShell, CMD ve Git Bash, algılanan profiller, çoklu oturum, `Ctrl+Tık` ile yol:satır veya bağlantı açma. Klasik boru terminali de seçilebilir. **Bağlantı noktaları** sekmesi bu bilgisayarda dinleyen portları listeler (tarayıcıda aç, kopyala, onaylı sonlandır; veri yalnız yerelde okunur).
 - **Çalıştır (F5):** kaydedilmiş dosyayı terminalde çalıştırır (Node, TypeScript, Python, Go, PHP); HTML, SVG ve Markdown için ayrı köken sandbox önizlemesi; localhost önizlemesi.
 - **Hata ayıklayıcı:** Node/JavaScript için kesme noktası, adım adım, değişkenler, çağrı yığını, ifade değerlendirme, yan etkisiz izleme (watch) listesi; bölümler akıcı açılıp kapanır ve durumunu korur. **Yapay zekâ ile açıkla:** hata ve başarısız testler için yerel modelle (Ollama) kısa neden/çözüm analizi; bağlam bu bilgisayardan çıkmaz, saklanmaz, gizli değerler maskelenir.
 - **Dil sunucuları (LSP):** Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML. Sunucuları kendin kurarsın (PATH'ten bulunur), uygulama kurmaz. JS, TS, JSON, CSS, HTML için Monaco'nun kendisi yeterlidir.
