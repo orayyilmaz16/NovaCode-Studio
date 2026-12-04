@@ -2095,7 +2095,7 @@ export function App() {
         </div>
 
         {/* Orta: VS Code komut merkezi gibi tek hap: solda arama / proje alanı, en sağda ayrı bölmede yapay zekâ paneli düğmesi */}
-        <div className="app-no-drag flex items-stretch min-w-9 w-9 @xl:w-[clamp(180px,24cqw,340px)] h-full rounded-[var(--frame-r)] float-card bg-nv-side border border-nv-border hover:border-white/[0.18] motion-press overflow-hidden">
+        <div className="app-no-drag flex items-stretch min-w-9 w-9 @xl:w-[clamp(180px,24cqw,340px)] h-full rounded-[var(--frame-r)] float-card bg-nv-side border border-nv-border hover:border-white/[0.18] overflow-hidden">
           <button
             onClick={() => setPalette('')}
             title={`${t('cpTitle')} (Ctrl+P)`}

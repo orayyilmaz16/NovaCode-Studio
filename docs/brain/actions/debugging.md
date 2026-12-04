@@ -24,7 +24,7 @@ triggers: ["debug", "hata ayıklama", "kesme noktası", "breakpoint", "F5", "ins
 - Veri dışarı çıkmaz; yurt dışı aktarım yok.
 
 ## Sınırlar (bilinen)
-Yalnız Node/JavaScript. TypeScript için kaynak haritası yok (derlenmiş `.js` ayıklanır). Koşullu kesme noktası ve izleme (watch) listesi yok.
+Yalnız Node/JavaScript. TypeScript için kaynak haritası yok (derlenmiş `.js` ayıklanır). Koşullu kesme noktası yok.
 
 ## Test
 `scripts/tests/debug.test.cjs` (gerçek Node süreci: duraklama, adım, değişken, ifade, çıkış, yol reddi). Arayüz: [[testing]] gizli profil + CDP.
@@ -38,3 +38,9 @@ Debug alt süreci `safeEnv` ile başlar: hata ayıklanan programın kabuktaki ö
 
 ## Denetim düzeltmeleri, ikinci dalga (17.11.2026)
 Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `trRestrictedShort` yazılır.
+
+## Panel, izleme ve YZ açıklaması (04.12.2026)
+- Bölümler `Section(id)`: CSS grid `0fr/1fr` + `inert` ile akıcı açılıp kapanır; durum `nova.debug.sections` (yalnız açık/kapalı) içinde, `src/services/panelSections.ts`.
+- İzleme: `dbg:evaluate` `watch:true` ile `throwOnSideEffect` kullanır; liste `nova.debug.watches` (en çok 20 ifade, 200 karakter). Duraklayınca yenilenir.
+- YZ açıklaması: `ai:explain` (yerel Ollama, loopback; bağlam `scrubSecrets`, 6000 karakter, saklanmaz, yurt dışı aktarım yok). Bağlam: `src/services/debugAi.ts`; arayüz: `AiExplain.tsx` (debug paneli + başarısız testler).
+- Test: `scripts/tests/debug-ai.test.cjs`.

@@ -229,9 +229,11 @@ function register({ getWindow, getRoot }) {
     const expr = String(req && req.expr || '').slice(0, 2000);
     if (!expr.trim()) return { success: false, error: 'empty' };
     const frameId = req && req.frameId && sess && sess.frames.has(String(req.frameId)) ? String(req.frameId) : null;
+    // İzleme (watch) ifadeleri her duraklamada otomatik çalışır: yan etkili ifade (i++, atama, çağrı ile değişiklik) V8 tarafından reddedilir
+    const watch = !!(req && req.watch === true);
     const r = frameId
-      ? await cdp('Debugger.evaluateOnCallFrame', { callFrameId: frameId, expression: expr, generatePreview: true, silent: true })
-      : await cdp('Runtime.evaluate', { expression: expr, generatePreview: true, silent: true });
+      ? await cdp('Debugger.evaluateOnCallFrame', { callFrameId: frameId, expression: expr, generatePreview: true, silent: true, ...(watch ? { throwOnSideEffect: true } : {}) })
+      : await cdp('Runtime.evaluate', { expression: expr, generatePreview: true, silent: true, ...(watch ? { throwOnSideEffect: true } : {}) });
     if (r.exceptionDetails) return { success: true, error: String((r.exceptionDetails.exception && r.exceptionDetails.exception.description) || r.exceptionDetails.text).split('\n')[0].slice(0, 300) };
     return { success: true, value: preview(r.result), type: r.result.subtype || r.result.type, ref: r.result.objectId || null };
   }));

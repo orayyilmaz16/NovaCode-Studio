@@ -372,6 +372,54 @@ export const DEV_TEXT = {
   rwDesktopOnly: {
     tr: "Yalnız masaüstü uygulamasında", en: "Desktop app only", de: "Nur in der Desktop-App", ru: "Только в настольном приложении", ar: "في تطبيق سطح المكتب فقط", es: "Solo en la aplicación de escritorio", fr: "Application de bureau uniquement", az: "Yalnız masaüstü tətbiqində",
   },
+  dbgWatch: {
+    tr: "İzleme", en: "Watch", de: "Überwachen", ru: "Наблюдение", ar: "المراقبة", es: "Inspección", fr: "Espions", az: "İzləmə",
+  },
+  dbgWatchAdd: {
+    tr: "İfade ekle ve Enter'a bas", en: "Add expression and press Enter", de: "Ausdruck hinzufügen und Enter drücken", ru: "Добавь выражение и нажми Enter", ar: "أضف تعبيراً واضغط Enter", es: "Añade una expresión y pulsa Enter", fr: "Ajoute une expression et appuie sur Entrée", az: "İfadə əlavə et və Enter bas",
+  },
+  dbgWatchEmpty: {
+    tr: "İzlenen ifade yok. Duraklayınca değerleri burada güncellenir.", en: "No watch expressions. Values update here when paused.", de: "Keine überwachten Ausdrücke. Werte werden bei Pause hier aktualisiert.", ru: "Нет выражений. Значения обновляются здесь при паузе.", ar: "لا تعابير مراقبة. تُحدَّث القيم هنا عند الإيقاف.", es: "Sin expresiones. Los valores se actualizan aquí al pausar.", fr: "Aucune expression. Les valeurs se mettent à jour ici en pause.", az: "İzlənən ifadə yoxdur. Dayananda dəyərlər burada yenilənir.",
+  },
+  dbgWatchRemove: {
+    tr: "İzlemeden kaldır", en: "Remove from watch", de: "Aus Überwachung entfernen", ru: "Убрать из наблюдения", ar: "إزالة من المراقبة", es: "Quitar de la inspección", fr: "Retirer des espions", az: "İzləmədən çıxar",
+  },
+  dbgWatchNotPaused: {
+    tr: "duraklayınca", en: "when paused", de: "bei Pause", ru: "при паузе", ar: "عند الإيقاف", es: "al pausar", fr: "en pause", az: "dayananda",
+  },
+  dbgExpandAll: {
+    tr: "Tümünü aç", en: "Expand all", de: "Alle öffnen", ru: "Развернуть все", ar: "توسيع الكل", es: "Expandir todo", fr: "Tout déplier", az: "Hamısını aç",
+  },
+  dbgCollapseAll: {
+    tr: "Tümünü kapat", en: "Collapse all", de: "Alle schließen", ru: "Свернуть все", ar: "طي الكل", es: "Contraer todo", fr: "Tout replier", az: "Hamısını bağla",
+  },
+  aiExplainBtn: {
+    tr: "Yapay zekâ ile açıkla", en: "Explain with AI", de: "Mit KI erklären", ru: "Объяснить с ИИ", ar: "اشرح بالذكاء الاصطناعي", es: "Explicar con IA", fr: "Expliquer avec l'IA", az: "Süni intellektlə izah et",
+  },
+  aiExplainBusy: {
+    tr: "Model inceliyor…", en: "Model is analyzing…", de: "Modell analysiert…", ru: "Модель анализирует…", ar: "النموذج يحلّل…", es: "El modelo analiza…", fr: "Le modèle analyse…", az: "Model təhlil edir…",
+  },
+  aiExplainTitle: {
+    tr: "Yapay zekâ analizi", en: "AI analysis", de: "KI-Analyse", ru: "Анализ ИИ", ar: "تحليل الذكاء الاصطناعي", es: "Análisis de IA", fr: "Analyse de l'IA", az: "Süni intellekt təhlili",
+  },
+  aiExplainLocal: {
+    tr: "Yerel model: bağlam bu bilgisayardan çıkmaz. Sonuç yanlış olabilir, kontrol et.", en: "Local model: the context never leaves this computer. The result may be wrong, double-check it.", de: "Lokales Modell: Der Kontext verlässt diesen Computer nicht. Das Ergebnis kann falsch sein, prüfe es.", ru: "Локальная модель: контекст не покидает компьютер. Результат может быть неверным, проверь его.", ar: "نموذج محلي: السياق لا يغادر هذا الحاسوب. قد تكون النتيجة خاطئة، تحقق منها.", es: "Modelo local: el contexto no sale de este equipo. El resultado puede ser erróneo, compruébalo.", fr: "Modèle local : le contexte ne quitte pas cet ordinateur. Le résultat peut être faux, vérifie-le.", az: "Yerli model: kontekst bu kompüterdən çıxmır. Nəticə yanlış ola bilər, yoxla.",
+  },
+  aiExplainClose: {
+    tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
+  },
+  aiExplainRetry: {
+    tr: "Tekrar dene", en: "Retry", de: "Erneut versuchen", ru: "Повторить", ar: "أعد المحاولة", es: "Reintentar", fr: "Réessayer", az: "Yenidən sına",
+  },
+  aiExplainNoModel: {
+    tr: "Kurulu yerel model bulunamadı. Ollama'yı başlatıp bir model indir.", en: "No local model found. Start Ollama and pull a model.", de: "Kein lokales Modell gefunden. Starte Ollama und lade ein Modell.", ru: "Локальная модель не найдена. Запусти Ollama и скачай модель.", ar: "لم يُعثر على نموذج محلي. شغّل Ollama ونزّل نموذجاً.", es: "No se encontró un modelo local. Inicia Ollama y descarga un modelo.", fr: "Aucun modèle local trouvé. Lance Ollama et télécharge un modèle.", az: "Yerli model tapılmadı. Ollama-nı işə sal və model yüklə.",
+  },
+  aiExplainFailed: {
+    tr: "Model yanıt vermedi. Biraz sonra tekrar dene.", en: "The model did not respond. Try again shortly.", de: "Das Modell hat nicht geantwortet. Versuche es gleich erneut.", ru: "Модель не ответила. Повтори чуть позже.", ar: "لم يستجب النموذج. أعد المحاولة بعد قليل.", es: "El modelo no respondió. Inténtalo de nuevo en un momento.", fr: "Le modèle n'a pas répondu. Réessaie dans un instant.", az: "Model cavab vermədi. Bir az sonra yenidən sına.",
+  },
+  aiExplainEmpty: {
+    tr: "Açıklanacak bir şey yok: önce bir hata ya da başarısız test olsun.", en: "Nothing to explain: there must be an error or a failing test first.", de: "Nichts zu erklären: Es muss zuerst ein Fehler oder ein fehlgeschlagener Test vorliegen.", ru: "Нечего объяснять: сначала нужна ошибка или упавший тест.", ar: "لا شيء لشرحه: يجب أن يوجد خطأ أو اختبار فاشل أولاً.", es: "Nada que explicar: primero debe haber un error o una prueba fallida.", fr: "Rien à expliquer : il faut d'abord une erreur ou un test en échec.", az: "İzah ediləcək bir şey yoxdur: əvvəlcə xəta və ya uğursuz test olmalıdır.",
+  },
 } satisfies Record<string, Dict>;
 
 export type DevTextKey = keyof typeof DEV_TEXT;

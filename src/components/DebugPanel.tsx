@@ -1,11 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDownToLine, ArrowUpFromLine, Bug, ChevronRight, Pause, Play, Square, StepForward, X } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowDownToLine, ArrowUpFromLine, Bug, ChevronRight, ChevronsDownUp, ChevronsUpDown, Pause, Play, Plus, Square, StepForward, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextDev'; // hata ayıklama metinleri (gecikmeli yüklenen ek sözlük)
 import {
   clearBreakpoints, evalExpr, isDebuggable, pauseDebug, resumeDebug, selectFrame, startDebug, stepInto, stepOut, stepOver, stopDebug,
   toggleBreakpoint, useDebug
 } from '../services/debugStore';
+import { addWatch, buildDebugContext, hasDebugSignal, loadWatches, saveWatches, toWatchValue, type WatchValue } from '../services/debugAi';
+import { setAllSections, toggleSection, useAllSectionsOpen, useSectionOpen } from '../services/panelSections';
+import { AiExplain } from './AiExplain';
 import type { DebugVar } from '../types';
 
 interface Props {
@@ -15,21 +18,35 @@ interface Props {
 }
 
 const baseName = (p: string) => p.split(/[\\/]/).pop() ?? p;
-const btn = 'size-7 rounded-md flex items-center justify-center text-zinc-300 hover:bg-nv-hover hover:text-zinc-50 disabled:opacity-35 disabled:hover:bg-transparent transition-colors';
+const btn = 'size-7 rounded-md flex items-center justify-center text-zinc-300 hover:bg-nv-hover hover:text-zinc-50 disabled:opacity-35 disabled:hover:bg-transparent transition-colors duration-(--dur-fast)';
+const SECTION_IDS = ['variables', 'watch', 'stack', 'breakpoints', 'console'];
 
-const Section: React.FC<{ title: string; count?: number; children: React.ReactNode; defaultOpen?: boolean; action?: React.ReactNode }> = ({ title, count, children, defaultOpen = true, action }) => {
-  const [open, setOpen] = useState(defaultOpen);
+// Bölüm: açık/kapalı durumu kalıcı; yükseklik 0fr↔1fr ve opaklık aynı eğriyle (jeton süreleri); kapalıyken yer kaplamaz ve odak almaz.
+const Section: React.FC<{ id: string; title: string; count?: number; children: React.ReactNode; defaultOpen?: boolean; action?: React.ReactNode }> = ({ id, title, count, children, defaultOpen = true, action }) => {
+  const open = useSectionOpen(id, defaultOpen);
   return (
     <section className="border-t border-nv-border">
       <div className="flex items-center h-7 pe-2">
-        <button className="flex-1 min-w-0 flex items-center gap-1 ps-1.5 h-full text-start text-[11px] uppercase tracking-wide text-zinc-400 hover:text-zinc-200" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
-          <ChevronRight size={13} className={`transition-transform ${open ? 'rotate-90' : ''}`} />
+        <button
+          className="group/sec flex-1 min-w-0 flex items-center gap-1 ps-1.5 h-full text-start text-[11.5px] font-semibold text-zinc-300 hover:text-zinc-100 transition-colors duration-(--dur-fast)"
+          onClick={() => toggleSection(id, defaultOpen)}
+          aria-expanded={open}
+          aria-controls={`dbg-sec-${id}`}
+        >
+          <ChevronRight size={13} className={`shrink-0 text-zinc-500 group-hover/sec:text-zinc-300 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${open ? 'rotate-90' : ''}`} />
           <span className="truncate">{title}</span>
-          {count !== undefined && count > 0 && <span className="px-1.5 rounded-full bg-white/10 text-[10px] text-zinc-300">{count}</span>}
+          {count !== undefined && count > 0 && <span className="px-1.5 rounded-full bg-white/10 text-[10px] font-normal text-zinc-300 tabular-nums">{count}</span>}
         </button>
         {action}
       </div>
-      {open && <div className="pb-1.5">{children}</div>}
+      <div
+        id={`dbg-sec-${id}`}
+        inert={!open}
+        aria-hidden={!open}
+        style={{ display: 'grid', gridTemplateRows: open ? '1fr' : '0fr', opacity: open ? 1 : 0, transition: 'grid-template-rows var(--dur-slow) var(--ease-out-soft), opacity var(--dur-base) ease' }}
+      >
+        <div className="min-h-0 overflow-hidden"><div className="pb-1.5">{children}</div></div>
+      </div>
     </section>
   );
 };
@@ -49,7 +66,7 @@ const VarNode: React.FC<{ v: DebugVar; depth: number }> = ({ v, depth }) => {
   return (
     <>
       <div className="flex items-baseline gap-1.5 min-w-0 h-5 text-[12px] hover:bg-nv-hover" style={{ paddingInlineStart: 8 + depth * 12 }}>
-        <button className={`w-3 shrink-0 text-zinc-500 ${v.ref ? '' : 'invisible'}`} onClick={() => void toggle()} aria-label={v.name}><ChevronRight size={11} className={`transition-transform ${open ? 'rotate-90' : ''}`} /></button>
+        <button className={`w-3 shrink-0 text-zinc-500 ${v.ref ? '' : 'invisible'}`} onClick={() => void toggle()} aria-label={v.name}><ChevronRight size={11} className={`transition-transform duration-(--dur-fast) ${open ? 'rotate-90' : ''}`} /></button>
         <span className="text-sky-300 shrink-0 font-mono">{v.name}</span>
         <span className={`truncate font-mono min-w-0 ${v.type === 'string' ? 'text-amber-200' : v.type === 'number' ? 'text-emerald-300' : 'text-zinc-300'}`} title={v.value}>{v.value}</span>
       </div>
@@ -70,7 +87,7 @@ const ScopeNode: React.FC<{ name: string; reference: string; open0: boolean }> =
   return (
     <div>
       <button className="w-full flex items-center gap-1 h-5 ps-2 text-start text-[12px] text-zinc-200 hover:bg-nv-hover" onClick={() => setOpen((o) => !o)}>
-        <ChevronRight size={12} className={`transition-transform ${open ? 'rotate-90' : ''}`} />{name}
+        <ChevronRight size={12} className={`transition-transform duration-(--dur-fast) ${open ? 'rotate-90' : ''}`} />{name}
       </button>
       {open && (kids === null ? null : kids.length === 0 ? <div className="ps-6 text-[11px] text-zinc-500">{t('dbgEmpty')}</div> : kids.map((k) => <VarNode key={k.name} v={k} depth={1} />))}
     </div>
@@ -102,17 +119,65 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
   const userFrames = s.frames.filter((f) => f.file);
   const shownFrames = userFrames.length ? userFrames : s.frames;
 
+  // İzleme (watch): ifadeler kalıcı; değerler yalnız duraklamada, yan etkisiz değerlendirmeyle (ana süreç throwOnSideEffect) güncellenir
+  const [watches, setWatches] = useState<string[]>(() => loadWatches());
+  const [watchVals, setWatchVals] = useState<Record<string, WatchValue>>({});
+  const [watchIn, setWatchIn] = useState('');
+  const watchSeq = useRef(0);
+  const paused = s.status === 'paused' && !!s.frameId;
+  useEffect(() => {
+    const my = ++watchSeq.current;
+    const d = window.electronAPI?.debug;
+    if (!paused || !d || !watches.length) { setWatchVals({}); return; }
+    void Promise.all(watches.map(async (w) => [w, toWatchValue(await d.evaluate(w, s.frameId, true).catch(() => null))] as const)).then((rows) => {
+      if (my === watchSeq.current) setWatchVals(Object.fromEntries(rows));
+    });
+  }, [paused, s.frameId, watches]);
+  const updateWatches = (next: string[]) => { setWatches(next); saveWatches(next); };
+
+  // Yapay zekâ bağlamı: durum, çağrı yığını, yerel değişkenler (üst kapsam), izleme, konsol sonu
+  const watchValsRef = useRef(watchVals);
+  watchValsRef.current = watchVals;
+  const getAiContext = useCallback(async () => {
+    const d = window.electronAPI?.debug;
+    let vars: { name: string; value: string }[] = [];
+    if (d && s.status === 'paused' && s.frameId) {
+      try {
+        const sc = (await d.scopes(s.frameId))?.scopes ?? [];
+        const local = sc.find((x) => /local|yerel/i.test(x.name)) ?? sc[0];
+        if (local) vars = ((await d.properties(local.ref))?.props ?? []).slice(0, 30).map((p) => ({ name: p.name, value: p.value }));
+      } catch { /* değişkenler alınamadı: bağlam onlarsız gider */ }
+    }
+    return buildDebugContext({
+      status: s.status, reason: s.reason, file: s.file,
+      frames: shownFrames.map((f) => ({ name: f.name, file: f.file ?? undefined, line: f.line, url: f.url })),
+      vars, lines: s.lines.map((l) => ({ kind: l.kind, text: l.text })),
+      watches: watches.map((w) => ({ expr: w, ...watchValsRef.current[w] }))
+    });
+  }, [s.status, s.frameId, s.reason, s.file, s.lines, shownFrames, watches]);
+
   useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }); }, [s.lines.length]);
+
+  const anyClosed = !useAllSectionsOpen(SECTION_IDS);
 
   if (!api) return <div className="p-4 text-[12px] text-zinc-400">{t('dbgDesktopOnly')}</div>;
 
   const hint = !rootPath ? t('dbgNeedFolder') : !live && !canStart ? (activeFile ? t('dbgOnlyJs') : t('dbgNoSession')) : '';
   const statusText = s.status === 'starting' ? t('dbgStarting') : s.status === 'running' ? t('dbgRunning') : s.status === 'paused' ? `${t('dbgPausedAt')}${s.reason && s.reason !== 'other' ? ` · ${s.reason}` : ''}` : '';
+  const showAi = hasDebugSignal(s);
 
   return (
     <div className="flex flex-col h-full min-h-0 text-zinc-300 bg-nv-side">
-      <div className="h-9 flex items-center gap-1.5 ps-4 pe-2 text-[11px] uppercase tracking-wide text-zinc-400 shrink-0">
-        <Bug size={13} />{t('dbgTitle')}
+      <div className="h-9 flex items-center gap-1.5 ps-4 pe-2 text-[11.5px] font-semibold text-zinc-300 shrink-0">
+        <Bug size={13} className="text-zinc-400" /><span className="truncate">{t('dbgTitle')}</span>
+        <button
+          className="ms-auto size-6 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-100 hover:bg-nv-hover transition-colors duration-(--dur-fast)"
+          onClick={() => setAllSections(SECTION_IDS, anyClosed)}
+          title={anyClosed ? t('dbgExpandAll') : t('dbgCollapseAll')}
+          aria-label={anyClosed ? t('dbgExpandAll') : t('dbgCollapseAll')}
+        >
+          {anyClosed ? <ChevronsUpDown size={13} /> : <ChevronsDownUp size={13} />}
+        </button>
       </div>
 
       {/* Araç çubuğu */}
@@ -136,12 +201,45 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
       </div>
       {hint && <p className="px-4 pb-2 text-[11.5px] text-zinc-500 leading-snug">{hint}</p>}
 
+      {/* Yapay zekâ ile açıkla: yalnız duraklamış oturum ya da konsolda hata varken etkin */}
+      <div className="px-2 pb-2 shrink-0 empty:hidden">
+        {showAi && <AiExplain kind="debug" enabled={showAi} getContext={getAiContext} />}
+      </div>
+
       <div className="flex-1 min-h-0 overflow-y-auto">
-        <Section title={t('dbgVariables')}>
+        <Section id="variables" title={t('dbgVariables')}>
           {s.status === 'paused' && s.frameId ? <Scopes frameId={s.frameId} /> : <p className="px-4 py-1 text-[11.5px] text-zinc-500">{t('dbgEmpty')}</p>}
         </Section>
 
-        <Section title={t('dbgCallStack')} count={shownFrames.length}>
+        <Section id="watch" title={t('dbgWatch')} count={watches.length}>
+          {watches.length === 0 && <p className="px-4 py-1 text-[11.5px] text-zinc-500 leading-snug">{t('dbgWatchEmpty')}</p>}
+          {watches.map((w) => {
+            const v = watchVals[w];
+            return (
+              <div key={w} className="group flex items-baseline gap-1.5 min-w-0 h-5 ps-3 pe-2 text-[12px] hover:bg-nv-hover">
+                <span className="text-sky-300 font-mono truncate max-w-[50%] shrink-0" title={w}>{w}</span>
+                <span className={`truncate font-mono min-w-0 flex-1 ${v?.error ? 'text-rose-300' : v ? 'text-zinc-200' : 'text-zinc-500'}`} title={v?.error ?? v?.value}>
+                  {v ? (v.error ?? v.value) : t('dbgWatchNotPaused')}
+                </span>
+                <button className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-zinc-500 hover:text-zinc-100 shrink-0" onClick={() => updateWatches(watches.filter((x) => x !== w))} title={t('dbgWatchRemove')} aria-label={t('dbgWatchRemove')}><X size={12} /></button>
+              </div>
+            );
+          })}
+          <div className="flex items-center gap-1 mx-3 mt-1.5">
+            <input
+              value={watchIn}
+              onChange={(e) => setWatchIn(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && watchIn.trim()) { updateWatches(addWatch(watches, watchIn)); setWatchIn(''); } }}
+              placeholder={t('dbgWatchAdd')}
+              aria-label={t('dbgWatchAdd')}
+              spellCheck={false}
+              className="flex-1 min-w-0 h-7 px-2 rounded bg-nv-input border border-zinc-700 text-[12px] font-mono text-zinc-100 outline-none focus:border-indigo-500 placeholder:text-zinc-500"
+            />
+            <button className={btn} disabled={!watchIn.trim()} onClick={() => { updateWatches(addWatch(watches, watchIn)); setWatchIn(''); }} title={t('dbgWatchAdd')} aria-label={t('dbgWatchAdd')}><Plus size={13} /></button>
+          </div>
+        </Section>
+
+        <Section id="stack" title={t('dbgCallStack')} count={shownFrames.length}>
           {shownFrames.map((f) => (
             <button
               key={f.id}
@@ -156,9 +254,10 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
         </Section>
 
         <Section
+          id="breakpoints"
           title={t('dbgBreakpoints')}
           count={bpCount}
-          action={bpCount > 0 ? <button className="text-[10.5px] text-zinc-500 hover:text-rose-300" onClick={clearBreakpoints}>{t('dbgRemoveAll')}</button> : undefined}
+          action={bpCount > 0 ? <button className="text-[10.5px] text-zinc-500 hover:text-rose-300 transition-colors duration-(--dur-fast)" onClick={clearBreakpoints}>{t('dbgRemoveAll')}</button> : undefined}
         >
           {bpCount === 0 && <p className="px-4 py-1 text-[11.5px] text-zinc-500 leading-snug">{t('dbgNoBreakpoints')}</p>}
           {bpFiles.map(([file, lines]) => lines.map((l) => (
@@ -167,12 +266,12 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
               <button className="flex-1 min-w-0 flex items-baseline gap-2 text-start" onClick={() => onOpenFile(file, l)} title={file}>
                 <span className="truncate">{baseName(file)}</span><span className="text-zinc-500 text-[11px]">:{l}</span>
               </button>
-              <button className="opacity-0 group-hover:opacity-100 text-zinc-500 hover:text-zinc-100" onClick={() => toggleBreakpoint(file, l)} aria-label={t('dbgToggleBp')}><X size={12} /></button>
+              <button className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-zinc-500 hover:text-zinc-100" onClick={() => toggleBreakpoint(file, l)} aria-label={t('dbgToggleBp')}><X size={12} /></button>
             </div>
           )))}
         </Section>
 
-        <Section title={t('dbgConsole')} defaultOpen>
+        <Section id="console" title={t('dbgConsole')}>
           <div className="px-3 max-h-56 overflow-y-auto font-mono text-[11.5px] leading-[1.45]">
             {s.lines.map((ln) => (
               <div key={ln.id} className={`whitespace-pre-wrap break-all ${ln.kind === 'stderr' || ln.kind === 'error' ? 'text-rose-300' : ln.kind === 'eval' ? 'text-sky-300' : ln.kind === 'info' ? 'text-zinc-500' : 'text-zinc-200'}`}>

@@ -430,3 +430,9 @@ Karar: (1) Paketleme, kalite kapısıyla paralel başlar; yayın kapısı `relea
 
 ## 04.12.2026 — Sohbette takılma bekçisi, küçük modelde başlık üretimi yok
 Karar: Sohbet isteği sessiz kalırsa kesilir (180 sn ilk bayt / 60 sn jeton arası); ≤1,5B modellerde akıllı başlık/öneri üretilmez. Gerekçe: qwen2.5-coder:0.5b istem içindeki örnek metni aynen geri yazıyor, ek istek aynı model kuyruğunda sohbet yanıtını geciktiriyor ve donma izlenimi veriyordu. Ödünleşim: çok yavaş makinede 180 sn üstü soğuk yükleme hata verir; sınır sabitlerle ayarlanır.
+
+## 04.12.2026 — `motion-press` kapsayıcılarda yasak
+Karar: Basma ölçeği yalnız düğme/bağlantı gibi tek başına basılan öğelerde kullanılır; `div/header/nav/...` üzerinde test tarafından reddedilir. Gerekçe: gerçek tarayıcı tıklamasıyla yeniden üretildi; `:active` kapsayıcıyı küçültünce sağdaki düğmeler kaçıyor ve tıklama düşüyordu.
+
+## 04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel model
+Karar: Debug/test açıklaması yalnız loopback Ollama ile yapılır; bulut sağlayıcıya gitmez. İzleme ifadeleri `throwOnSideEffect` ile değerlendirilir. Gerekçe: bağlam kullanıcı kodu ve değişken değerleri içerir (KVKK); izleme yanlışlıkla durumu değiştirmemeli.

@@ -662,6 +662,18 @@ async function generateInsight({ user, answer, lang, model }) {
   }
 }
 let insightAbort = null;
+const EXPLAIN_MAX_CONTEXT = 6000;
+const EXPLAIN_LANGS = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'русский', ar: 'العربية', es: 'español', fr: 'français', az: 'azərbaycanca' };
+// Küçük yerel modeller için kısa, yapılandırılmış yönerge: neden, nerede, nasıl düzeltilir. Uydurma yasak.
+function buildExplainPrompt(kind, lang) {
+  const name = EXPLAIN_LANGS[lang] || 'Türkçe';
+  const what = kind === 'test'
+    ? 'Başarısız testlerin çıktısını incelersin: her başarısızlığın olası nedenini ve düzeltme yolunu söyle.'
+    : 'Hata ayıklayıcının durduğu anı (kesme noktası/hata, çağrı yığını, yerel değişkenler, konsol) incelersin: neden bu noktada olduğunu, şüpheli değişken veya satırı ve ne denemesi gerektiğini söyle.';
+  return `Sen deneyimli bir hata ayıklama yardımcısısın. ${what} Yalnız verilen bilgiye dayan; bilmediğini uydurma, emin değilsen "emin değilim" de. Dil: ${name}. En çok 6 kısa madde: Neden, Nerede, Çözüm başlıkları altında. Gereksiz giriş yazma.`;
+}
+// Model çıktısı: kontrol karakterleri atılır, uzunluk sınırlanır (renderer düz metin gösterir)
+const cleanExplain = (s) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').replace(/\r\n/g, '\n').trim().slice(0, 3000);
 const isTinyModel = (name) => {
   const mm = /(?:^|[:\-_ ])(\d+(?:\.\d+)?)b(?:$|[\-_:.])/i.exec(String(name));
   return !!mm && parseFloat(mm[1]) <= 1.5;
@@ -1105,6 +1117,31 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     return generateInsight({ user: r.user, answer: r.answer, lang: r.lang, model: r.model });
   });
 
+  // Hata ayıklama / test sonucu açıklaması: renderer yalnız metin bağlamı gönderir (≤6000 karakter, scrubSecrets); yalnız loopback Ollama,
+  // saklanmaz, çıktı düz metindir (renderer HTML basmaz). Yeni istek öncekini iptal eder.
+  let explainAbort = null;
+  ipcMain.handle('ai:explain', async (_e, req) => {
+    const r = req && typeof req === 'object' ? req : {};
+    const kind = r.kind === 'test' ? 'test' : 'debug';
+    const ctx = scrubSecrets(String(r.context == null ? '' : r.context).slice(0, EXPLAIN_MAX_CONTEXT));
+    if (!ctx.trim()) return { success: false, error: 'empty' };
+    explainAbort?.abort();
+    const ac = new AbortController();
+    explainAbort = ac;
+    try {
+      const out = await sampleOnce({ system: buildExplainPrompt(kind, r.lang), messages: [{ role: 'user', content: ctx }], maxTokens: 600, signal: ac.signal });
+      const text = cleanExplain(out.text);
+      return text ? { success: true, text, model: String(out.model || '') } : { success: false, error: 'empty' };
+    } catch (err) {
+      if (ac.signal.aborted) return { success: false, error: 'aborted' };
+      const m = String(err && err.message || '');
+      return { success: false, error: /yerel model yok|model gerekli/.test(m) ? 'no-model' : 'failed' };
+    } finally {
+      if (explainAbort === ac) explainAbort = null;
+    }
+  });
+  ipcMain.handle('ai:explainCancel', () => { explainAbort?.abort(); return { success: true }; });
+
   // Commit mesajı taslağı (yerel Ollama): sahnelenmiş değişiklikler ana süreçte toplanır; gizli/kilit/ikili içerik gönderilmez,
   // metin scrubSecrets'ten geçer. Veri yalnız loopback'e gider (adres sabit), saklanmaz. Git kilidi (GitHub bağlı) git:* ile aynıdır.
   let commitAbort = null;
@@ -1185,4 +1222,4 @@ async function sampleOnce({ system, messages, maxTokens, signal, fetchImpl = fet
   return { text, model };
 }
 
-module.exports = { sampleOnce, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { setStall: (a, b) => { STALL_FIRST_MS = a; STALL_NEXT_MS = b; }, callOpenAI, isTinyModel, parseInsight, cleanPersona, scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
+module.exports = { sampleOnce, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { buildExplainPrompt, cleanExplain, setStall: (a, b) => { STALL_FIRST_MS = a; STALL_NEXT_MS = b; }, callOpenAI, isTinyModel, parseInsight, cleanPersona, scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
