@@ -269,7 +269,7 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
                         <span className={`shrink-0 ${s.mode === 'agent' ? 'text-purple-300' : 'text-zinc-500'}`} title={s.mode === 'agent' ? t('aiModeAgent') : t('aiModeAsk')}>
                           {s.mode === 'agent' ? <Zap size={13} /> : <MessageSquare size={13} />}
                         </span>
-                        <div className="min-w-0 flex-1">
+                        <div className={`min-w-0 flex-1 ${sure ? 'hidden' : ''}`}>
                           {renameId === s.id ? (
                             <RenameInput initial={s.title} onCommit={(v) => onRename(s.id, v)} onCancel={() => setRenameId(null)} className="w-full" />
                           ) : (
@@ -287,12 +287,12 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
                           )}
                         </div>
                         {renameId !== s.id && (
-                          <div className={`flex items-center shrink-0 ${sure || tagFor === s.id || i === hi ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'} transition-opacity`} onClick={(e) => e.stopPropagation()}>
+                          <div className={`flex items-center ${sure ? 'flex-1 justify-end min-w-0' : 'shrink-0'} ${sure || tagFor === s.id || i === hi ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'} transition-opacity`} onClick={(e) => e.stopPropagation()}>
                             {sure ? (
                               <>
-                                <span className="px-1 text-[11px] text-rose-300">{t('aiConfirmDelete')}</span>
-                                <button className={`${act} text-rose-300!`} onClick={() => { setConfirm(null); onDelete(s.id); }} aria-label={t('aiDeleteSession')}><Check size={13} /></button>
-                                <button className={act} onClick={() => setConfirm(null)} aria-label={t('aiRemove')}><X size={13} /></button>
+                                <span className="px-1 text-[11.5px] text-rose-300 whitespace-nowrap">{t('aiConfirmDelete')}</span>
+                                <button autoFocus className="h-6 px-2 rounded-md bg-rose-500/20 text-rose-200 text-[11.5px] whitespace-nowrap hover:bg-rose-500/30 transition-colors" onClick={() => { setConfirm(null); onDelete(s.id); }}>{t('aiDeleteSession')}</button>
+                                <button className="h-6 px-2 rounded-md text-zinc-300 text-[11.5px] whitespace-nowrap hover:bg-white/[0.08] transition-colors" onClick={() => setConfirm(null)}>{t('aiDeleteCancel')}</button>
                               </>
                             ) : (
                               <>

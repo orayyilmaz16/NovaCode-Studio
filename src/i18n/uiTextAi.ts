@@ -455,6 +455,9 @@ export const AI_TEXT = {
   aiExport: {
     tr: "Markdown olarak dışa aktar", en: "Export as Markdown", de: "Als Markdown exportieren", ru: "Экспорт в Markdown", ar: "تصدير بصيغة Markdown", es: "Exportar como Markdown", fr: "Exporter en Markdown", az: "Markdown kimi ixrac et",
   },
+  aiDeleteCancel: {
+    tr: "Vazgeç", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Vazkeç",
+  },
   aiConfirmDelete: {
     tr: "Silinsin mi?", en: "Delete?", de: "Löschen?", ru: "Удалить?", ar: "حذف؟", es: "¿Eliminar?", fr: "Supprimer ?", az: "Silinsin?",
   },

@@ -4,8 +4,10 @@
 
 ### tr
 
+- [improve] **Sohbet silme onayı netleşti:** Çöp kutusuna basınca satır "Silinsin mi? · Sohbeti sil · Vazgeç" onay çubuğuna dönüşür; küçük simge düğmeleri kalktı, dar panelde de görünür.
 ### en
 
+- [improve] **Clearer chat delete confirmation:** The trash button turns the row into a "Delete? · Delete chat · Cancel" bar; the tiny icon buttons are gone and it stays visible in a narrow panel.
 ## 1.17.2 - 04.12.2026
 <!-- level: patch -->
 ### Türkçe
