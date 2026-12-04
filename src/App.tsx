@@ -60,6 +60,8 @@ import { dropFormatOnly, invalidateFormatOnly } from './services/gitFormatOnly';
 import { goToLine, runEditorAction, formatActiveDocument, copySelection, pasteClipboard, flushEditorChanges, registerFormatSettings } from './services/editorBridge';
 import { MenuBar, type MenuGroup } from './components/MenuBar';
 import { WindowControls } from './components/WindowControls';
+import { runDefaultTests } from './services/testRunStore';
+import { runTask } from './services/tasks';
 import './i18n/uiTextDev'; // hata ayıklama/dil sunucusu/terminal metinleri (menü ve komutlarda gerekir)
 import './i18n/uiTextRemote'; // uzak sunucu (SSH) metinleri (menü, komut ve durum çubuğunda gerekir)
 import { getDebugState, initDebug, isDebuggable, resumeDebug, setLocationHandler, startDebug, stepInto, stepOut, stepOver, stopDebug, subscribeDebug } from './services/debugStore';
@@ -1039,6 +1041,7 @@ export function App() {
         prev.map((f) => (f.id === cur.id ? { ...f, content, isModified: typedMeanwhile, missing: false, externalChange: false } : f))
       );
       addLog('info', t('appSaved').replace('{n}', cur.name));
+      window.dispatchEvent(new Event('nova:file-saved')); // Test paneli "kaydedince yeniden çalıştır" için dinler
       invalidateFormatOnly(); // kayıttan sonra durum hemen yeniden hesaplanır
       refreshGitStatus();
       return true;
@@ -1434,6 +1437,15 @@ export function App() {
     setShowBottomTerminal(true);
     void sendTerminalWhenReady({ action: 'tab', tab: 'problems' });
   };
+  // Testleri alt paneldeki Test sekmesinde çalıştırır (terminale yazılmaz); sonuçlar canlı akar
+  const runTestsInPanel = async () => {
+    const root = rootRef.current;
+    if (!root) { addLog('warn', t('taskNoFolder')); setShowBottomTerminal(true); return; }
+    setShowBottomTerminal(true);
+    void sendTerminalWhenReady({ action: 'tab', tab: 'tests' });
+    const r = await runDefaultTests(root);
+    if (r === 'no-script') addLog('warn', t('pnlTestNoScripts'));
+  };
 
   // Dal seçici / durum çubuğu eşzamanlama gibi işlemlerin sonucu: günlüğe yazılır, durum çubuğunda kısa süre görünür, Git paneline iletilir
   const pushGitNotice = (ok: boolean, text: string) => {
@@ -1731,7 +1743,7 @@ export function App() {
   const actions = {
     handleNewUntitled, handleOpenFolderDialog, handleOpenFileDialog, handleCloseFolder, saveActive, closeActive, cycleTab, handleRunCode, runActiveFile,
     splitRight: () => doSplit('row'), splitDown: () => doSplit('col'), focusOtherGroup, closeSplitView, openKeybindings: () => setShowKeybindings(true),
-    startDebugActive, openSettingsAt, openDocs, openProblems, pickSidebarForce, toggleAI, openThemePicker, reopenClosedTab,
+    runTestsInPanel, startDebugActive, openSettingsAt, openDocs, openProblems, pickSidebarForce, toggleAI, openThemePicker, reopenClosedTab,
     zoomBy, toggleThemeMode, checkUpdatesNow, newTerminal: () => { setShowBottomTerminal(true); void sendTerminalWhenReady({ action: 'new' }); },
     clearTerminal: () => sendTerminal({ action: 'clear' }),
     openGitBranch: () => { if (rootRef.current && gitRepoRef.current) setPicker('checkout'); },
@@ -1861,6 +1873,7 @@ export function App() {
     { id: 'run', label: t('mnRun'), items: [
       { label: t('mnRunFile'), shortcut: 'F5', ...F, onClick: L.handleRunCode },
       { label: t('taskRun'), disabled: !hasRoot, hint: !hasRoot ? t('mnHintNoFolder') : undefined, onClick: L.openTaskPicker },
+      { label: t('cmdRunTests'), disabled: !hasRoot, hint: !hasRoot ? t('mnHintNoFolder') : undefined, onClick: L.runTestsInPanel },
       { label: t('tbPreview'), disabled: !canPreview, hint: !canPreview ? t('mnHintHtml') : undefined, onClick: togglePreview },
       { separator: true },
       dbgIdle
@@ -1930,6 +1943,7 @@ export function App() {
     { id: 'settings', label: t('actSettings'), shortcut: 'Ctrl+,', run: L.openSettings },
     { id: 'themeToggle', label: t('cmdToggleTheme'), run: L.toggleThemeMode },
     { id: 'runTask', label: t('taskRun'), run: L.openTaskPicker },
+    { id: 'runTests', label: t('cmdRunTests'), run: L.runTestsInPanel },
     { id: 'addNextMatch', label: t('mnNextMatch'), shortcut: 'Ctrl+D', run: () => runEditorAction('editor.action.addSelectionToNextFindMatch') },
     { id: 'selectMatches', label: t('mnSelectMatches'), run: () => runEditorAction('editor.action.selectHighlights') },
     { id: 'cursorAbove', label: t('mnCursorAbove'), shortcut: 'Ctrl+Alt+↑', run: () => runEditorAction('editor.action.insertCursorAbove') },
@@ -2514,7 +2528,7 @@ export function App() {
             onPick={(task) => {
               setTaskPicker(false);
               setShowBottomTerminal(true);
-              void import('./services/tasks').then((m) => m.runTask(task, currentRootPath));
+              void runTask(task, currentRootPath);
             }}
           />
         </LazyPanel>

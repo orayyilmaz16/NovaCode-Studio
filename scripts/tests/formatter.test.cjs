@@ -11,7 +11,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     const F = await vite.ssrLoadModule('/src/services/formatter.ts');
     const fmt = async (name, src, o) => (await F.formatWithPrettier(src, name, o))?.text;
 
-    ok(F.prettierParserFor('a.ts') === 'typescript' && F.prettierParserFor('C:\\x\\App.TSX') === 'typescript', 'ts/tsx → typescript (büyük harf ve Windows yolu)');
+    ok(F.prettierParserFor('a.ts') === 'babel-ts' && F.prettierParserFor('C:\\x\\App.TSX') === 'babel-ts', 'ts/tsx → babel-ts (büyük harf ve Windows yolu)');
     ok(F.prettierParserFor('a.scss') === 'scss' && F.prettierParserFor('a.md') === 'markdown' && F.prettierParserFor('a.yml') === 'yaml', 'scss/md/yml ayrıştırıcıları');
     ok(F.prettierParserFor('a.py') === null && F.prettierParserFor('Makefile') === null && F.prettierParserFor('.env') === null, 'desteklenmeyen dosya null');
 

@@ -11,7 +11,7 @@ triggers: ["test", "doğrula", "build", "tsc"]
 1. `npx tsc --noEmit` — tip kontrolü (build tipleri denetlemez).
 2. `npm test` — `ssh.test.cjs` (uzak yol/profil/parmak izi çekirdeği) ve `ssh-sftp.test.cjs` (sahte SSH/SFTP sunucusuyla uçtan uca; `ssh2` yoksa atlanır), `git.test.cjs` (durum, sahneleme, commit, dallar, kilit, yol güvenliği, diff, merge/çakışma, stash, etiket, amend/undo), `release.test.cjs` (sürüm düzeyi patch/minor/major, hazırlama çıktıları, bekleyen sürüm, etiket kararı, ata olmayan etiket; geçici git depolarında), `palettes.test.cjs` (renk temaları: hex geçerliliği, WCAG kontrast kapısı, şema↔tablo birebirliği, vurgu/yazı tipi yığınları), `sync.test.cjs` (yerel bare depoyla fetch/pull/push, ayrışma), `term.test.cjs` (terminal süzgeci, kimlik reddi, gerçek PowerShell/CMD turu), `textbuffer.test.cjs`, `debug.test.cjs` (gerçek Node süreci), `pty.test.cjs` (gerçek ConPTY), `lsp.test.cjs` (güvenlik + PATH'te pyright varsa gerçek sunucu; `NOVA_TEST_PATH`), `ai-tools.test.cjs` (ajan araçları), `ai-complete.test.cjs` (AI kod tamamlama, sahte Ollama).
 3. `npm run brain:check` — md bağlantıları, aksiyon başlıkları, IPC eşleşmesi, i18n 8 dil.
-4. `npm run build` + `node scripts/check-bundle.mjs` — bütçe: JS 700 KB (gzip 230), CSS 150 KB. İstisna: gecikmeli yüklenen Prettier TypeScript eklentisi (`typescript-*.js`, açılışta inmez) ham 950 KB; gzip sınırı aynı.
+4. `npm run build` + `node scripts/check-bundle.mjs` — bütçe: JS 700 KB (gzip 230), CSS 150 KB. Biçimlendirici TS/TSX için `babel-ts` ayrıştırıcısını kullanır (2 MB'lık `typescript` eklentisi yüklenmez; çıktı 124 dosyada aynı doğrulandı, #308).
 5. `npm audit --omit=dev --audit-level=moderate`.
 6. Uygulamayı çalıştır: Vite (`npx vite --port 5173 --strictPort`) + `electron .` (`NODE_ENV=development`). Sayfa durumu için `--remote-debugging-port` yalnız geçici kullanılır, iş bitince kapatılır.
 
@@ -42,6 +42,7 @@ Yeni testler: `services.test.cjs` (saf servisler, Vite SSR ile `.ts` yükleme), 
 
 ## Uygulama içi Test sekmesi (21.11.2026)
 Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp özetler (bkz. [[terminal]]); ayrıştırıcı `src/services/testParse.ts`. Yeni runner eklenirse özet satırı deseni oraya eklenir ve örnek çıktıyla denenir.
+**Canlı koşu (04.12.2026):** testler `electron-testrun.cjs` ile ana süreçte çalışır (IPC `testrun:start/cancel`, olay `testrun:event`); durum `src/services/testRunStore.ts`, arayüz `TestPanel.tsx`; canlı satırlar `liveTests`, nihai özet `finalSummary`. Terminale yazılmaz. Testler: `testrun.test.cjs`, `testparse.test.cjs`.
 
 ## #168 kapanışı: ana süreç modülleri (28.11.2026)
 Üretim kodu değiştirilmedi. Modüller `electron`, `electron-updater`, global `fetch` ve `package.json` taklidiyle (`Module._load`) yüklenir; issue'nun öngördüğü ayıklama (refactor) gerekmedi ([[DECISIONS]]).
