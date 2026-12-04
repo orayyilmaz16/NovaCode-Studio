@@ -5,8 +5,13 @@ name: Sürüm etiketini tamamla
 # (ve release-notes/vX.Y.Z.md hazırsa) açıklamalı etiketi atar ve ci-cd.yml'i `release_tag` ile tetikler (workflow_dispatch
 # GITHUB_TOKEN ile de çalışır). Etiket zaten varsa hiçbir şey yapmaz; sonsuz döngü yok. Kural: docs/brain/actions/versioning.md
 on:
+  # Sürüm PR'ı kullanıcı/PAT ile birleşirse push olayı üretilir: etiket anında atılır (30 dk cron beklemesi yok)
+  push:
+    branches: ["main"]
+    paths: ["package.json"]
+  # GITHUB_TOKEN ile birleşirse push olayı üretilmez: yedek olarak sık yoklama
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/10 * * * *"
   workflow_run:
     workflows: ["Otomatik sürüm hazırlığı"]
     types: [completed]
