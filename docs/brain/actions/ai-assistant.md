@@ -136,3 +136,6 @@ Git panelindeki ✦ düğmesi sahnelenen değişikliklerden commit mesajı yazar
 
 ## Takılma bekçisi ve akış (04.12.2026)
 `callOpenAI` artık sarmalayıcıdır: ilk bayt için 180 sn, sonrasında jetonlar arası 60 sn (`STALL_FIRST_MS`/`STALL_NEXT_MS`); dolunca istek kesilir, renderer'a `error: stall` gider (`aiErrStall`, 8 dil); kullanıcı iptali ayrı kalır. `generateInsight`: ≤1,5B modellerde atlanır (`isTinyModel`), yer tutucu yankısı `ECHO_RE` ile elenir, `num_ctx`/`keep_alive` tamamlama ile aynı (farklı değer Ollama'da model yeniden yüklemesine yol açar), yeni `ai:run` başlayınca iptal edilir. Renderer: `text` olayları ~30 ms'de toplu yazılır (`textBuf`), diğer olaylardan önce boşaltılır. Test: `scripts/tests/ai-insight.test.cjs`. Bilinen sınır: sohbet `/v1` uç noktasını kullanır; `num_ctx` gönderemez (yerel modelde sohbet ile tamamlama bağlamı farklıysa ilk istek yeniden yükleme bekleyebilir).
+
+## Geçmiş sohbet işlemleri (04.12.2026)
+`busy` artık sohbet seçme/silme/toplu silmeyi kilitlemez (akış `sessionId/msgId` ile kendi sohbetine yazar). Akan sohbet silinirse önce `cancel` çağrılır; "sabitlenmemişleri sil" akan sohbeti korur.

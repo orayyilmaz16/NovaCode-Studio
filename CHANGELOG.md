@@ -3,8 +3,10 @@
 ## Unreleased
 
 ### tr
+- [fix] **Geçmiş sohbetlerde işlem engeli kalktı:** Yanıt sürerken ya da takılı kalmışken sohbet seçme, silme ve "sabitlenmemişleri sil" artık çalışır. Akan sohbeti silersen yanıt önce durdurulur.
 
 ### en
+- [fix] **Chat history actions no longer blocked:** Selecting, deleting and "clear unpinned" now work while a reply is running or stuck. Deleting the streaming chat stops the reply first.
 
 ## 1.17.1 - 04.12.2026
 <!-- level: patch -->

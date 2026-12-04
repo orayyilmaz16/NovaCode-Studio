@@ -440,7 +440,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   };
 
   const deleteById = (id: string) => {
-    if (runRef.current?.sessionId === id) return; // yanıtı akan sohbet silinmez
+    // Yanıtı akan sohbet silinecekse önce durdurulur (takılı/yavaş yanıt silmeyi engellemesin)
+    if (runRef.current?.sessionId === id) { void api?.cancel(runRef.current.runId); runRef.current = null; setBusy(false); }
     const m = sessions.find((s) => s.id === id)?.mode ?? mode;
     const rest = sessions.filter((s) => s.id !== id);
     const sameMode = rest.filter((s) => s.mode === m).sort((a, b) => b.updatedAt - a.updatedAt);
@@ -448,7 +449,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     setSessions(rest);
     if (id === session.id) setActiveId(sameMode[0].id);
   };
-  const deleteSession = () => { if (!busy) deleteById(session.id); };
+  const deleteSession = () => deleteById(session.id);
 
   // Ad: boş bırakılırsa otomatik adlandırma geri döner; dolu ise kilitlenir (otomatik ad bir daha dokunmaz)
   const renameSession = (id: string, title: string) => {
@@ -473,8 +474,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   };
   const pinSession = (id: string) => setSessions((all) => all.map((s) => (s.id === id ? { ...s, pinned: !s.pinned } : s)));
   const clearUnpinned = () => {
-    if (busy) return;
-    setSessions((all) => all.filter((s) => s.mode !== mode || s.pinned || s.id === session.id)); // yalnız bu modun sohbetleri
+    const runningId = runRef.current?.sessionId;
+    setSessions((all) => all.filter((s) => s.mode !== mode || s.pinned || s.id === session.id || s.id === runningId)); // yalnız bu modun sohbetleri; akan yanıt korunur
   };
   const exportSession = (id: string) => {
     const s = sessions.find((x) => x.id === id);
@@ -613,7 +614,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           busyId={busy ? runRef.current?.sessionId : null}
           renameId={renameId}
           setRenameId={setRenameId}
-          onSelect={(id) => !busy && setActiveId(id)}
+          onSelect={(id) => setActiveId(id)}
           onRename={renameSession}
           onPin={pinSession}
           onDelete={deleteById}
@@ -630,7 +631,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             setDelArm(false);
             deleteSession();
           }}
-          disabled={busy || !session?.messages.length}
+          disabled={!session?.messages.length}
           title={delArm ? t('aiClickAgainDelete') : t('aiDeleteSession')}
           aria-label={t('aiDeleteSession')}
         >{delArm ? <Check size={14} /> : <Trash2 size={14} />}</button>

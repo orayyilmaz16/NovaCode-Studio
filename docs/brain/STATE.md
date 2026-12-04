@@ -79,7 +79,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 868 |
+| `src/components/AIAssistant.tsx` | 869 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AppDialogs.tsx` | 81 |

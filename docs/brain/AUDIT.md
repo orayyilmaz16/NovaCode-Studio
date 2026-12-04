@@ -94,4 +94,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2634, `src/i18n/uiTextTheme.ts` 1242, `electron-ai.cjs` 1189, `src/components/GitPanel.tsx` 1130, `electron-mcp.cjs` 1100, `src/components/FileTree.tsx` 943
-- Üretim paketi (dist varsa): toplam JS 5432 KB; en büyük: typescript-h_D_PlOL.js 872 KB, index-DUAj7IV2.js 513 KB, PtyView-DnuCmYbx.js 327 KB, babel-Bv3JmMBO.js 309 KB
+- Üretim paketi (dist varsa): toplam JS 5432 KB; en büyük: typescript-h_D_PlOL.js 872 KB, index-DeqCrcXM.js 513 KB, PtyView-Dz69rxrz.js 327 KB, babel-Bv3JmMBO.js 309 KB
