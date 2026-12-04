@@ -74,5 +74,47 @@ const { parseInsight } = ai._test;
   const pr = ai._test.cleanPersona({ style: 'balanced', tone: 'neutral', level: 'intermediate', profile: '', langNote: 'strict kullan' });
   ok(/diline özel tercih: strict kullan/.test(pr), 'dil notu sistem istemine girer', pr);
 
+  // 5) Küçük modelin yer tutucu yankısı, küçük model atlanır
+  ok(parseInsight(JSON.stringify({ title: 'en çok 6 sözcüklük sohbet başlığı', followups: ['kullanıcının sorabileceği kısa devam sorusu', '...'] })) === null, 'yer tutucu yankısı sonuç sayılmaz');
+  const mixed = parseInsight(JSON.stringify({ title: 'React durum yönetimi', followups: ['kullanıcının sorabileceği kısa devam sorusu', 'Context ne zaman gerekir'] }));
+  ok(mixed && mixed.title === 'React durum yönetimi' && mixed.followups.length === 1 && mixed.followups[0] === 'Context ne zaman gerekir', 'yankı elenir, gerçek içerik kalır', JSON.stringify(mixed));
+  const T = ai._test.isTinyModel;
+  ok(T('qwen2.5-coder:0.5b') && T('llama3.2:1b') && T('qwen2.5:1.5b') && T('gemma3:1b-it-qat'), 'küçük modeller (≤1.5B) tanınır');
+  ok(!T('qwen2.5-coder:7b') && !T('llama3.1:8b') && !T('qwen2.5-coder:14b') && !T('qwen2.5:3b') && !T('deepseek-r1:32b') && !T('mistral'), 'büyük/bilinmeyen modeller küçük sayılmaz');
+
+  // 6) Sohbet akışı bekçisi: sessiz sunucu kesilir ('stall'), kullanıcı iptali ayrı kalır, normal akış bozulmaz
+  const sseFrame = (obj) => `data: ${JSON.stringify(obj)}\n\n`;
+  const stallSrv = http.createServer((req, res) => {
+    req.resume();
+    if (req.url.startsWith('/silent')) return; // hiç yanıt yok
+    res.writeHead(200, { 'content-type': 'text/event-stream' });
+    if (req.url.startsWith('/ok')) {
+      res.write(sseFrame({ choices: [{ delta: { content: 'Merhaba' } }] }));
+      res.write(sseFrame({ choices: [{ delta: { content: ' dünya' }, finish_reason: 'stop' }], usage: { prompt_tokens: 3, completion_tokens: 2 } }));
+      res.end('data: [DONE]\n\n');
+    } else { // /half: bir parça gelir, sonra susar
+      res.write(sseFrame({ choices: [{ delta: { content: 'yarım' } }] }));
+    }
+  });
+  await new Promise((r) => stallSrv.listen(0, '127.0.0.1', r));
+  const stallPort = stallSrv.address().port;
+  const stallCfg = (p) => ({ base: `http://127.0.0.1:${stallPort}${p}`, model: 'm', maxTokens: 256 });
+  const stallCall = (p, signal) => { const got = []; return ai._test.callOpenAI(stallCfg(p), 'sys', [{ role: 'user', content: 'x' }], null, (t) => got.push(t), signal || new AbortController().signal).then((r) => ({ r, got }), (e) => ({ e, got })); };
+  ai._test.setStall(300, 300);
+  let so = await stallCall('/ok');
+  ok(!so.e && so.got.join('') === 'Merhaba dünya' && so.r.usage.out === 2, 'normal akış etkilenmez', JSON.stringify(so.e && so.e.message));
+  const st0 = Date.now();
+  so = await stallCall('/silent');
+  ok(so.e && so.e.message === 'stall' && Date.now() - st0 < 2000, 'sessiz sunucu zaman aşımıyla kesilir (stall)', JSON.stringify(so.e && so.e.message));
+  so = await stallCall('/half');
+  ok(so.e && so.e.message === 'stall' && so.got.join('') === 'yarım', 'akış ortasında susarsa stall, gelen metin korunur', JSON.stringify(so.e && so.e.message));
+  const userAc = new AbortController();
+  setTimeout(() => userAc.abort(), 80);
+  so = await stallCall('/silent', userAc.signal);
+  ok(so.e && so.e.message !== 'stall', 'kullanıcı iptali stall sayılmaz', JSON.stringify(so.e && so.e.message));
+  ai._test.setStall(180000, 60000);
+  stallSrv.closeAllConnections?.();
+  stallSrv.close();
+
   console.log(fails ? `\n${fails} test başarısız` : '\ntüm akıllı başlık/dil notu testleri geçti');
 })();

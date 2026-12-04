@@ -314,6 +314,12 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     setSessions((all) => all.map((s) => (s.id !== sessionId ? s : { ...s, updatedAt: Date.now(), messages: s.messages.map((m) => (m.id === msgId ? fn(m) : m)) })));
   }, []);
 
+  // Akış metni toplu yazılır (bkz. olay işleyicisi)
+  const textBuf = useRef('');
+  const textTimer = useRef<number | undefined>(undefined);
+  const textTarget = useRef({ sessionId: '', msgId: '' });
+  useEffect(() => () => window.clearTimeout(textTimer.current), []);
+
   // Ana süreçten gelen akış olayları
   useEffect(() => {
     if (!api) return;
@@ -321,12 +327,28 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       const run = runRef.current;
       if (!run || ev.runId !== run.runId) return;
       const { sessionId, msgId } = run;
-      if (ev.type === 'text') patchMsg(sessionId, msgId, (m) => ({ ...m, text: m.text + ev.text }));
-      else if (ev.type === 'tool') patchMsg(sessionId, msgId, (m) => ({ ...m, tools: [...(m.tools ?? []), { id: ev.id, name: ev.name, input: ev.input, status: 'running' }] }));
+      // Gerçek zamanlı akış: jetonlar birikir, en çok ~30 ms'de bir tek güncellemeyle çizilir (her jetonda tüm liste yeniden çizilmez)
+      const flushText = () => {
+        window.clearTimeout(textTimer.current);
+        textTimer.current = undefined;
+        const chunk = textBuf.current;
+        if (!chunk) return;
+        textBuf.current = '';
+        patchMsg(textTarget.current.sessionId, textTarget.current.msgId, (m) => ({ ...m, text: m.text + chunk }));
+      };
+      if (ev.type === 'text') {
+        textTarget.current = { sessionId, msgId };
+        textBuf.current += ev.text;
+        if (textTimer.current === undefined) textTimer.current = window.setTimeout(flushText, 30);
+        return;
+      }
+      flushText(); // araç/onay/bitiş olayından önce bekleyen metin sırasıyla yazılır
+      if (ev.type === 'tool') patchMsg(sessionId, msgId, (m) => ({ ...m, tools: [...(m.tools ?? []), { id: ev.id, name: ev.name, input: ev.input, status: 'running' }] }));
       else if (ev.type === 'tool_result') patchMsg(sessionId, msgId, (m) => ({ ...m, tools: (m.tools ?? []).map((c) => (c.id === ev.id ? { ...c, status: ev.ok ? 'ok' : 'error', result: ev.text } : c)) }));
       else if (ev.type === 'approval') patchMsg(sessionId, msgId, (m) => ({ ...m, approvals: [...(m.approvals ?? []), { id: ev.id, tool: ev.tool, summary: ev.summary, preview: ev.preview }] }));
       else if (ev.type === 'error') {
-        const code = ev.error.includes('agent-stuck') ? 'aiErrStuck' : 'aiErrGeneric';
+        flushText();
+        const code = ev.error.includes('agent-stuck') ? 'aiErrStuck' : ev.error === 'stall' ? 'aiErrStall' : 'aiErrGeneric';
         patchMsg(sessionId, msgId, (m) => ({ ...m, streaming: false, error: code === 'aiErrGeneric' ? `${t('aiErrGeneric')} (${ev.error.slice(0, 160)})` : t(code) }));
         runRef.current = null;
         setBusy(false);

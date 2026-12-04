@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 10:30 · main
+<!-- sig:ZWxlY3Ryb24tYWkuY2pzLHNjcmlwdHMvdGVzdHMv -->
+- Alan: [[ai-assistant]], [[testing]], [[i18n]]
+- Kod (4): `electron-ai.cjs`, `scripts/tests/ai-insight.test.cjs`, `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`
+- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 09:53 · auto/20261204-064657
 <!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLXByZWxv -->
 - Alan: [[ai-assistant]], [[security-kvkk]], [[i18n]], [[ui-design]], [[settings]], [[motion]], [[testing]]
@@ -275,10 +282,3 @@
 - Kod (9): `.github/workflows/auto-fix.yml`, `.github/workflows/project-sync.yml`, `.github/workflows/qa-sweep.yml`, `.github/workflows/sprint-cadence.yml`, `scripts/autopilot-lib.mjs`, `scripts/project-sync.mjs`, `scripts/qa-sweep.mjs`, `scripts/sprint-cadence.mjs`, `scripts/tests/autopilot.test.cjs`
 - Belge (5): `AGENT.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/qa-agile.md`, `docs/brain/actions/autopilot.md`
 - Durum: ✓ belgelendi
-
-## 28.11.2026 13:21 · main
-<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL0RFQ0lTSU9O -->
-- Alan: —
-- Kod (0): —
-- Belge (3): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/qa-agile.md`
-- Durum: ✓ yalnız belge değişti

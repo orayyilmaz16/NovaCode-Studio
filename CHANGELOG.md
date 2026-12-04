@@ -4,7 +4,13 @@
 
 ### tr
 
+- [fix] **Yapay zekâ sohbeti artık donmuyor:** Model uzun süre sessiz kalırsa (ilk yanıt 3 dk, jetonlar arası 1 dk) istek durdurulur ve nedeni anlatan bir hata gösterilir; sonsuz "düşünüyor" kalmaz. Başlık ve öneri üretimi küçük modellerde (≤1,5B) atlanır, yeni mesaj gelince iptal edilir ve sohbetle aynı bağlam ayarını kullanır; böylece "en çok 6 sözcüklük sohbet başlığı" gibi yankılar çıkmaz ve model yeniden yüklenmez.
+- [improve] **Akıcı gerçek zamanlı yanıt:** Akan metin ~30 ms'de bir toplu çizilir; her jetonda tüm sohbet listesi yeniden çizilmez.
+
 ### en
+
+- [fix] **AI chat no longer freezes:** If the model stays silent for too long (first reply 3 min, 1 min between tokens) the request is stopped and a clear error explains why; it no longer thinks forever. Title and suggestion generation is skipped for small models (≤1.5B), cancelled when a new message arrives, and uses the same context setting as chat; so echoes like "chat title of at most 6 words" no longer appear and the model is not reloaded.
+- [improve] **Smoother real-time replies:** Streaming text is drawn in batches every ~30 ms instead of re-rendering the whole chat list per token.
 
 ## 1.17.0 - 04.12.2026
 <!-- level: minor -->
