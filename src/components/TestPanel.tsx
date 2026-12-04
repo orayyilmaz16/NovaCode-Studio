@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, CircleMinus, CircleX, Eye, FlaskConical, FolderOpen, LoaderCircle, Play, RotateCw, Square, TriangleAlert } from 'lucide-react';
+import { Bot, CheckCircle2, CircleMinus, CircleX, Eye, FlaskConical, FolderOpen, LoaderCircle, Play, RotateCw, Square, TriangleAlert } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextDev';
 import type { Task } from '../services/tasks';
@@ -7,6 +7,7 @@ import { countLive, failureSnippet, finalSummary, liveTests, stripAnsi } from '.
 import { cancelTestRun, clearTestRun, loadTestTasks, setTestWatch, startTestRun, useTestRun } from '../services/testRunStore';
 import { buildTestContext } from '../services/debugAi';
 import { AiExplain } from './AiExplain';
+import { askAssistant } from '../services/aiBridge';
 
 // Alt panel "Test" sekmesi: test betiğini ana süreçte çalıştırır (terminale yazılmaz) ve çıktıyı gerçek zamanlı gösterir:
 // test satırları, sayaçlar, ilerleme, süre, başarısız test ayrıntısı. Durdur / yeniden çalıştır / kaydedince yeniden çalıştır.
@@ -102,6 +103,14 @@ export const TestPanel: React.FC<Props> = ({ root, clearKey, onOpenFolder }) => 
           ))
         )}
         <div className="flex-1" />
+        {!running && failNames.length > 0 && summary && (
+          <button
+            onClick={() => askAssistant(`${t('pnlTestFixPrompt')}
+
+${buildTestContext(text, summary, run.label)}`, 'agent')}
+            className={chip(false)}
+          ><Bot size={12} className="text-indigo-300" />{t('pnlTestFixAi')}</button>
+        )}
         {running ? (
           <button onClick={cancelTestRun} className={chip(false)}><Square size={11} className="fill-current text-rose-400" />{t('pnlTestStop')}</button>
         ) : run.label ? (

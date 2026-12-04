@@ -146,6 +146,9 @@ export const AI_TEXT = {
   aiSlashAsk: {
     tr: "Sor moduna geç", en: "Switch to Ask mode", de: "Zum Fragen-Modus wechseln", ru: "Перейти в режим «Вопрос»", ar: "التبديل إلى وضع السؤال", es: "Cambiar al modo Preguntar", fr: "Passer en mode Demander", az: "Soruş rejiminə keç",
   },
+  aiSlashTest: {
+    tr: "Testleri Test sekmesinde çalıştır", en: "Run tests in the Test tab", de: "Tests im Test-Tab ausführen", ru: "Запустить тесты на вкладке «Тесты»", ar: "تشغيل الاختبارات في تبويب الاختبار", es: "Ejecutar pruebas en la pestaña Pruebas", fr: "Lancer les tests dans l’onglet Tests", az: "Testləri Test sekmesində işə sal"
+  },
   aiSlashAgent: {
     tr: "Ajan moduna geç", en: "Switch to Agent mode", de: "Zum Agent-Modus wechseln", ru: "Перейти в режим агента", ar: "التبديل إلى وضع الوكيل", es: "Cambiar al modo Agente", fr: "Passer en mode Agent", az: "Agent rejiminə keç",
   },
