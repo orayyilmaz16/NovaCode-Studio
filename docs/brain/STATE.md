@@ -3,7 +3,7 @@
 > Bu dosya `scripts/brain.mjs` tarafından koddan üretilir; **elle düzenleme**. Yenilemek için `npm run brain`. Bkz. [[BRAIN]].
 
 ## Sürümler
-- Uygulama: **1.18.0**
+- Uygulama: **1.18.1**
 - Electron ^45.6.1 · React ^19.3.1 · Vite ^8.4.0 · TypeScript ~7.0.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
@@ -73,7 +73,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2646 |
+| `src/App.tsx` | 2647 |
 | `src/main.tsx` | 34 |
 | `src/types.ts` | 682 |
 
