@@ -237,6 +237,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron-testrun.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron-trust.cjs",
    "n": 4,
    "sev": "düşük"
@@ -323,6 +328,11 @@
   },
   {
    "k": "SEC-IPC-NOEVT|electron-search.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron-testrun.cjs",
    "n": 1,
    "sev": "düşük"
   },
