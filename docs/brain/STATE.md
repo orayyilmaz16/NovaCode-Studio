@@ -133,7 +133,7 @@
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 160 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 746 |
+| `src/components/Terminal.tsx` | 730 |
 | `src/components/TestPanel.tsx` | 219 |
 | `src/components/ThinkingMenu.tsx` | 146 |
 | `src/components/TimelinePanel.tsx` | 151 |
@@ -191,7 +191,7 @@
 | `src/services/splitLayout.ts` | 135 |
 | `src/services/tasks.ts` | 88 |
 | `src/services/terminalBridge.ts` | 54 |
-| `src/services/terminalText.ts` | 148 |
+| `src/services/terminalText.ts` | 164 |
 | `src/services/testParse.ts` | 154 |
 | `src/services/testRunStore.ts` | 106 |
 | `src/services/timeAgo.ts` | 23 |

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 12:36 · auto/20261204-093157
+<!-- sig:c3JjL2NvbXBvbmVudHMvVGVybWluYWwudHN4LHNy -->
+- Alan: [[terminal]]
+- Kod (2): `src/components/Terminal.tsx`, `src/services/terminalText.ts`
+- Belge (1): `docs/brain/actions/terminal.md`
+- Durum: ⚠ eksik belge: CHANGELOG.md
+
 ## 04.12.2026 12:26 · auto/20261204-090437
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
 - Alan: [[security-kvkk]], [[terminal]], [[i18n]], [[ui-design]], [[testing]]
@@ -274,11 +281,4 @@
 - Alan: —
 - Kod (0): —
 - Belge (1): `docs/brain/actions/autopilot.md`
-- Durum: ✓ yalnız belge değişti
-
-## 28.11.2026 13:52 · main
-<!-- sig:fCxkb2NzL2JyYWluL0RFQ0lTSU9OUy5tZCxkb2Nz -->
-- Alan: —
-- Kod (0): —
-- Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/qa/SPRINTS.md`
 - Durum: ✓ yalnız belge değişti
