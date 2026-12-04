@@ -107,7 +107,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     pause: () => ipcRenderer.invoke('dbg:pause'),
     scopes: (frameId) => ipcRenderer.invoke('dbg:scopes', { frameId }),
     properties: (ref) => ipcRenderer.invoke('dbg:properties', { ref }),
-    evaluate: (expr, frameId) => ipcRenderer.invoke('dbg:evaluate', { expr, frameId }),
+    evaluate: (expr, frameId, watch) => ipcRenderer.invoke('dbg:evaluate', { expr, frameId, watch: watch === true }),
     onEvent: (cb) => {
       const h = (_e, ev) => cb(ev);
       ipcRenderer.on('dbg:event', h);
@@ -168,6 +168,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     completeWarm: (model) => ipcRenderer.invoke('ai:completeWarm', model),
     ollamaModels: (baseUrl) => ipcRenderer.invoke('ai:ollamaModels', baseUrl),
     insight: (req) => ipcRenderer.invoke('ai:insight', req),
+    explain: (req) => ipcRenderer.invoke('ai:explain', req),
+    explainCancel: () => ipcRenderer.invoke('ai:explainCancel'),
     commitMessage: (repoPath, opts) => ipcRenderer.invoke('ai:commitMessage', repoPath, opts),
     commitMessageCancel: () => ipcRenderer.invoke('ai:commitMessageCancel'),
     onEvent: (callback) => {

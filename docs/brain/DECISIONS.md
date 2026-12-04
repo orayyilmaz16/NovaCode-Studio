@@ -433,3 +433,6 @@ Karar: Sohbet isteği sessiz kalırsa kesilir (180 sn ilk bayt / 60 sn jeton ara
 
 ## 04.12.2026 — `motion-press` kapsayıcılarda yasak
 Karar: Basma ölçeği yalnız düğme/bağlantı gibi tek başına basılan öğelerde kullanılır; `div/header/nav/...` üzerinde test tarafından reddedilir. Gerekçe: gerçek tarayıcı tıklamasıyla yeniden üretildi; `:active` kapsayıcıyı küçültünce sağdaki düğmeler kaçıyor ve tıklama düşüyordu.
+
+## 04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel model
+Karar: Debug/test açıklaması yalnız loopback Ollama ile yapılır; bulut sağlayıcıya gitmez. İzleme ifadeleri `throwOnSideEffect` ile değerlendirilir. Gerekçe: bağlam kullanıcı kodu ve değişken değerleri içerir (KVKK); izleme yanlışlıkla durumu değiştirmemeli.

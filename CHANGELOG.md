@@ -4,10 +4,16 @@
 
 ### tr
 
+- [feat] **Hata ayıklama paneli yenilendi:** Bölümler akıcı açılıp kapanır, durumları sonraki açılışta korunur; "Tümünü aç/kapat" eklendi
+- [feat] **İzleme (watch) listesi:** İfadeler duraklayınca otomatik güncellenir; değerlendirme yan etkisizdir (değişken atayamaz, fonksiyon çağıramaz)
+- [feat] **Yapay zekâ ile açıkla:** Hata ayıklamada ve başarısız testlerde yerel modelle kısa neden/çözüm analizi; bağlam bu bilgisayardan çıkmaz, gizli değerler maskelenir
 - [fix] **Sohbet listesindeki düğmeler çalışıyor:** Sabitle, kategori, yeniden adlandır, dışa aktar ve sil düğmelerine basınca tıklama kayboluyordu (başlık çubuğu basma anında küçülüp düğmeleri kaçırıyordu). Aynı hata AI yazı kutusunda ve üst çubuktaki arama/AI grubunda da giderildi; yeniden olmasın diye koruma testi eklendi.
 - [improve] **Sohbet silme onayı netleşti:** Çöp kutusuna basınca satır "Silinsin mi? · Sohbeti sil · Vazgeç" onay çubuğuna dönüşür; küçük simge düğmeleri kalktı, dar panelde de görünür.
 ### en
 
+- [feat] **Debug panel redesigned:** Sections expand and collapse smoothly and remember their state; "Expand/Collapse all" added
+- [feat] **Watch list:** Expressions refresh automatically on pause; evaluation is side-effect free (no assignments or function calls)
+- [feat] **Explain with AI:** Short cause/fix analysis with a local model for debugging and failing tests; context never leaves this computer and secrets are masked
 - [fix] **Chat list buttons work again:** Pin, category, rename, export and delete lost the click (the header shrank while pressed and the buttons slipped away). The same bug is fixed in the AI composer and the title-bar search/AI group; a guard test prevents a repeat.
 - [improve] **Clearer chat delete confirmation:** The trash button turns the row into a "Delete? · Delete chat · Cancel" bar; the tiny icon buttons are gone and it stays visible in a narrow panel.
 ## 1.17.2 - 04.12.2026

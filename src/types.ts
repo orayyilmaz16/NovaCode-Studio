@@ -405,6 +405,9 @@ export interface ElectronBridge {
     commitMessageCancel: () => Promise<{ success: boolean }>;
     /** Yerel modelle akıllı başlık ve takip önerileri (ek istek, yalnız loopback). */
     insight?: (req: { user: string; answer: string; lang: string; model?: string }) => Promise<{ success: boolean; title?: string; followups?: string[]; error?: string }>;
+    /** Hata ayıklama/test çıktısını yerel modelle açıklar (yalnız loopback, düz metin döner). */
+    explain?: (req: { kind: 'debug' | 'test'; context: string; lang: string }) => Promise<{ success: boolean; text?: string; model?: string; error?: 'empty' | 'aborted' | 'no-model' | 'failed' }>;
+    explainCancel?: () => Promise<{ success: boolean }>;
     onEvent: (callback: (ev: AiEvent) => void) => () => void;
   };
   mcpHost?: {
@@ -464,7 +467,7 @@ export interface ElectronBridge {
     pause: () => Promise<{ success: boolean }>;
     scopes: (frameId: string) => Promise<{ success: boolean; scopes?: { name: string; ref: string; expanded: boolean }[] }>;
     properties: (ref: string) => Promise<{ success: boolean; props?: DebugVar[] }>;
-    evaluate: (expr: string, frameId?: string | null) => Promise<{ success: boolean; value?: string; type?: string; ref?: string | null; error?: string }>;
+    evaluate: (expr: string, frameId?: string | null, watch?: boolean) => Promise<{ success: boolean; value?: string; type?: string; ref?: string | null; error?: string }>;
     onEvent: (cb: (ev: DebugEvent) => void) => () => void;
   };
   /** Çalışma klasörü güveni ve kalıcı rızalar. Ekleme yok: yalnız açık klasöre güven verme ve kaldırma. */

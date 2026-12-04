@@ -2,6 +2,11 @@
  "date": "04.12.2026",
  "items": [
   {
+   "k": "PERF-BIGFILE|electron-ai.cjs",
+   "n": 1,
+   "sev": "orta"
+  },
+  {
    "k": "PERF-BIGFILE|src/App.tsx",
    "n": 1,
    "sev": "orta"
@@ -112,12 +117,22 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/services/debugAi.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/services/debugStore.ts",
    "n": 1,
    "sev": "düşük"
   },
   {
    "k": "PERF-LS-WRITE|src/services/keybindings.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/panelSections.ts",
    "n": 1,
    "sev": "düşük"
   },
@@ -268,7 +283,7 @@
   },
   {
    "k": "SEC-IPC-NOEVT|electron-ai.cjs",
-   "n": 4,
+   "n": 5,
    "sev": "düşük"
   },
   {

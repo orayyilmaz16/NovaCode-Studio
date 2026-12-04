@@ -5,6 +5,8 @@ import '../i18n/uiTextDev';
 import { loadTasks, runTask, type Task } from '../services/tasks';
 import { isTestTask, parseTestOutput } from '../services/testParse';
 import { tapPty } from '../services/ptyBus';
+import { buildTestContext } from '../services/debugAi';
+import { AiExplain } from './AiExplain';
 
 // Alt panel "Test" sekmesi: projedeki test betiklerini bulur, terminalde çalıştırır (sekmeden ayrılmadan) ve çıktıdan
 // başarılı/başarısız/atlanan sayılarını, süreyi ve başarısız test adlarını özetler. Kod veya çıktı dışarı gönderilmez.
@@ -169,6 +171,16 @@ export const TestPanel: React.FC<Props> = ({ root, sessionId, readOutput, pipeTi
                   ))}
                 </ul>
               </div>
+            )}
+
+            {/* Başarısız test varsa: yerel modelle neden/çözüm analizi (çıktı yalnız yerel modele gider) */}
+            {result.failed > 0 && (
+              <AiExplain
+                kind="test"
+                className="mt-4"
+                enabled
+                getContext={() => buildTestContext(readOutput().slice(baseline.current.get(sessionId ?? '') ?? 0), result, started ?? '')}
+              />
             )}
           </div>
         ) : null}
