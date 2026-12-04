@@ -167,6 +167,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     completeCancel: (id) => ipcRenderer.invoke('ai:completeCancel', id),
     completeWarm: (model) => ipcRenderer.invoke('ai:completeWarm', model),
     ollamaModels: (baseUrl) => ipcRenderer.invoke('ai:ollamaModels', baseUrl),
+    insight: (req) => ipcRenderer.invoke('ai:insight', req),
     commitMessage: (repoPath, opts) => ipcRenderer.invoke('ai:commitMessage', repoPath, opts),
     commitMessageCancel: () => ipcRenderer.invoke('ai:commitMessageCancel'),
     onEvent: (callback) => {

@@ -29,6 +29,8 @@ export interface ChatMsg {
   error?: string;
   usage?: { in: number; out: number };
   streaming?: boolean;
+  /** Yerel modelin önerdiği devam soruları (yalnız son yanıtta gösterilir). */
+  followups?: string[];
 }
 
 export interface AiSession {

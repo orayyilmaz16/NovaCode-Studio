@@ -160,6 +160,8 @@
     { "id": "aiPersonaLevel", "category": "ai", "group": "grpAiPersona", "type": "select", "default": "intermediate", "desc": true,
       "options": [{ "value": "beginner", "labelKey": "optLevelBeginner" }, { "value": "intermediate", "labelKey": "optLevelIntermediate" }, { "value": "expert", "labelKey": "optLevelExpert" }] },
     { "id": "aiPersonaProfile", "category": "ai", "group": "grpAiPersona", "type": "text", "default": "", "maxLength": 300, "desc": true },
+    { "id": "aiPersonaLangNotes", "category": "ai", "group": "grpAiPersona", "type": "text", "default": "", "maxLength": 600, "desc": true },
+    { "id": "aiSmartInsight", "category": "ai", "group": "grpAiPersona", "type": "toggle", "default": true, "desc": true },
     { "id": "aiContextPreview", "category": "ai", "group": "grpAiPersona", "type": "toggle", "default": true, "desc": true },
     { "id": "aiAskThinking", "category": "ai", "group": "aiModeAsk", "type": "select", "default": "balanced", "desc": true,
       "options": [{ "value": "fast", "labelKey": "optThinkFast" }, { "value": "balanced", "labelKey": "optThinkBalanced" }, { "value": "deep", "labelKey": "optThinkDeep" }] },

@@ -8,6 +8,7 @@ import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import { useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
 import type { SettingsValues } from '../services/settings';
 import { getSelectedText, replaceSelection } from '../services/editorBridge';
+import { pickLangNote } from '../services/personaLang';
 import { useDictation } from '../services/useDictation';
 import {
   DEFAULT_CHAT_MODEL, fileToImage, loadSessions, newSession, refineTitle, saveSessions, sessionToMarkdown, smartCategory, smartTitle, splitParts, titleFrom, uid,
@@ -181,7 +182,7 @@ const TASKS = [
 
 // ---------- Ana bileşen ----------
 // Panel yalnız bu ayarlar değişince çizilir (P-13); değerler anlık görüntüdür, yalnız bu anahtarlar güvenilirdir.
-const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiContextPreview'];
+const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
 export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings }) => {
@@ -205,6 +206,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const session = sessions.find((s) => s.id === activeId) ?? sessions[0];
   const mode = session?.mode ?? 'ask';
   const isAgent = mode === 'agent';
+  const insightRef = useRef<{ on: boolean; lang: string }>({ on: true, lang: 'tr' });
+  const modelsRef = useRef<{ ask: string; agent: string }>({ ask: '', agent: '' });
   // Bağlam önizlemesi: editördeki seçimin satır sayısı (yalnız sayı tutulur, metin değil)
   const [selLines, setSelLines] = useState(0);
   useEffect(() => {
@@ -214,6 +217,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     return () => window.clearInterval(id);
   }, []);
   const ctxOn = Boolean(isAgent ? values.aiAgentIncludeContext : values.aiIncludeContext);
+  insightRef.current = { on: values.aiSmartInsight !== false, lang: getUiLang() };
+  modelsRef.current = { ask: String(values.aiAskModel || ''), agent: String(values.aiAgentModel || '') };
   // Listede yalnız bu modun DOLU sohbetleri görünür; hiçbir şey yazılmamış sohbet listeye ve hafızaya girmez
   const modeSessions = useMemo(() => sessions.filter((s) => s.mode === mode && s.messages.length > 0), [sessions, mode]);
   const modeCount = (m: 'ask' | 'agent') => sessions.filter((s) => s.mode === m && s.messages.length > 0).length;
@@ -342,6 +347,21 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         }));
         runRef.current = null;
         setBusy(false);
+        // Akıllı başlık + takip önerileri: yerel modelle ek istek (kapatılabilir); hata olursa kural tabanlı ad kalır
+        const sess = sessionsRef.current.find((x) => x.id === sessionId);
+        const answer = sess?.messages.find((x) => x.id === msgId)?.text ?? '';
+        const first = sess?.messages.find((x) => x.role === 'user')?.text ?? '';
+        if (insightRef.current.on && api.insight && sess && answer.trim() && first.trim() && !ev.cancelled) {
+          const model = sess.mode === 'agent' ? modelsRef.current.agent : modelsRef.current.ask;
+          void api.insight({ user: first, answer, lang: insightRef.current.lang, model }).then((r) => {
+            if (!r.success) return;
+            setSessions((all) => all.map((s) => {
+              if (s.id !== sessionId) return s;
+              const title = r.title && !s.titleLocked ? { title: r.title, autoLevel: 2 as const } : {};
+              return { ...s, ...title, messages: s.messages.map((m) => (m.id === msgId && r.followups?.length ? { ...m, followups: r.followups } : m)) };
+            }));
+          }).catch(() => { /* kural tabanlı ad yeterli */ });
+        }
       }
     });
   }, [api, patchMsg]);
@@ -499,7 +519,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       maxTokens: maxTokensNow,
       persona: {
         style: String(values.aiPersonaStyle || 'balanced'), tone: String(values.aiPersonaTone || 'friendly'),
-        level: String(values.aiPersonaLevel || 'intermediate'), profile: String(values.aiPersonaProfile || '').slice(0, 300)
+        level: String(values.aiPersonaLevel || 'intermediate'), profile: String(values.aiPersonaProfile || '').slice(0, 300),
+        langNote: pickLangNote(String(values.aiPersonaLangNotes || ''), activeFile?.language, activeFile?.name) || undefined
       },
       instructions: String((isAgent ? values.aiAgentInstructions : values.aiAskInstructions) || '').slice(0, 600) || undefined,
       mode, lang: getUiLang(),
@@ -657,6 +678,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                 ) : null}
                 {m.tools && m.tools.length > 0 && <div className="mt-2 mb-1 space-y-1">{m.tools.map((c) => <ToolRow key={c.id} c={c} />)}</div>}
                 {m.tools && m.tools.length > 0 && <AgentSummary tools={m.tools} rootPath={rootPath} onOpenFile={onOpenFile} />}
+                {!busy && m.followups && m.followups.length > 0 && m.id === session?.messages[session.messages.length - 1]?.id && (
+                  <div className="mt-2 flex flex-wrap gap-1.5" aria-label={t('aiFollowups')}>
+                    {m.followups.map((f, i) => (
+                      <button key={f} type="button" style={{ '--i': i } as React.CSSProperties} onClick={() => quick(f)} className="ai-chip ai-chip-wrap motion-rise" title={f}>{f}</button>
+                    ))}
+                  </div>
+                )}
                 {m.approvals?.map((a) => (
                   <div key={a.id} className="my-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5">
                     <div className="flex items-center gap-1.5 text-[11.5px] text-amber-200 font-semibold min-w-0">{a.tool === 'trust' || a.tool === 'consent' ? <ShieldAlert size={13} className="shrink-0" /> : <ShieldCheck size={13} className="shrink-0" />}<span className="truncate">{t('aiApprovalTitle')}: {a.summary}</span></div>

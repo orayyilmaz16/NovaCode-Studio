@@ -334,7 +334,7 @@ export interface AiRunRequest {
   /** Moda özel kullanıcı yönergesi (en çok ~1500 karakter, sistem istemine eklenir). */
   instructions?: string;
   /** Kişiselleştirme: yanıt tarzı, ton, deneyim seviyesi, kısa profil (yalnız yerel modele gider). */
-  persona?: { style: string; tone: string; level: string; profile: string };
+  persona?: { style: string; tone: string; level: string; profile: string; langNote?: string };
   messages: { role: 'user' | 'assistant'; text: string; images?: { mediaType: string; data: string }[] }[];
 }
 
@@ -403,6 +403,8 @@ export interface ElectronBridge {
     /** Sahnelenmiş değişikliklerden commit mesajı taslağı (yalnız yerel Ollama). Hatalar: nothing-staged, ollama-down, no-model, timeout, aborted, empty, github-required... */
     commitMessage: (repoPath: string, opts?: { model?: string }) => Promise<{ success: boolean; message?: string; error?: string; model?: string; truncated?: boolean }>;
     commitMessageCancel: () => Promise<{ success: boolean }>;
+    /** Yerel modelle akıllı başlık ve takip önerileri (ek istek, yalnız loopback). */
+    insight?: (req: { user: string; answer: string; lang: string; model?: string }) => Promise<{ success: boolean; title?: string; followups?: string[]; error?: string }>;
     onEvent: (callback: (ev: AiEvent) => void) => () => void;
   };
   mcpHost?: {

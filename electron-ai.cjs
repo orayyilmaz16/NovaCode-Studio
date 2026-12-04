@@ -566,8 +566,52 @@ function cleanPersona(p) {
   const pick = (k) => (Object.prototype.hasOwnProperty.call(PERSONA[k], String(p[k])) ? PERSONA[k][String(p[k])] : '');
   const profile = String(p.profile || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const rules = [pick('style'), pick('tone'), pick('level')].filter(Boolean);
-  if (!rules.length && !profile) return '';
-  return '\n\n# Kişiselleştirme\n' + rules.join(' ') + (profile ? `\nKullanıcı hakkında (tercihlerine uy): ${profile}` : '');
+  if (!rules.length && !profile && !String(p.langNote || '').trim()) return '';
+  const langNote = String(p.langNote || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+  return '\n\n# Kişiselleştirme\n' + rules.join(' ') + (profile ? `\nKullanıcı hakkında (tercihlerine uy): ${profile}` : '') + (langNote ? `\nAçık dosyanın diline özel tercih: ${langNote}` : '');
+}
+
+// Akıllı başlık + takip önerileri (yerel Ollama, ek istek). Girdi: ilk kullanıcı iletisi (≤600) ve yanıt (≤1200), scrubSecrets'ten geçer.
+// Çıktı model tarafından üretilen metindir: JSON ayrıştırılır, kontrol karakteri/satır sonu atılır, uzunluk ve adet sınırlanır.
+const INSIGHT_MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,99}$/;
+function cleanLine(x, max) {
+  return String(x == null ? '' : x).replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f\u007f<>`]/g, ' ').replace(/\s+/g, ' ').replace(/^["'“”‘’\-•*\d.)\s]+|["'“”‘’.,;:!\s]+$/g, '').trim().slice(0, max);
+}
+function parseInsight(text) {
+  let obj = null;
+  const raw = String(text || '');
+  try { obj = JSON.parse(raw); } catch {
+    const m = /\{[\s\S]*\}/.exec(raw);
+    if (m) { try { obj = JSON.parse(m[0]); } catch { /* geçersiz */ } }
+  }
+  if (!obj || typeof obj !== 'object') return null;
+  const title = cleanLine(obj.title, 60);
+  const followups = (Array.isArray(obj.followups) ? obj.followups : []).map((f) => cleanLine(f, 80)).filter((f) => f.length >= 3);
+  const uniq = [...new Set(followups)].slice(0, 3);
+  if (!title && !uniq.length) return null;
+  return { title, followups: uniq };
+}
+async function generateInsight({ user, answer, lang, model }) {
+  const base = safeBase('ollama').replace(/\/v1$/, '');
+  if (!isLoopback(base)) return { success: false, error: 'not-local' };
+  const m = INSIGHT_MODEL_RE.test(String(model || '')) ? String(model) : COMPLETION_MODEL;
+  const u = scrubSecrets(String(user || '').slice(0, 600));
+  const a = scrubSecrets(String(answer || '').slice(0, 1200));
+  if (!u.trim() || !a.trim()) return { success: false, error: 'empty' };
+  const langName = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'русский', ar: 'العربية', es: 'español', fr: 'français', az: 'azərbaycanca' }[lang] || 'Türkçe';
+  const sys = `Bir kod asistanı sohbetini özetlersin. Yalnız JSON döndür: {"title":"en çok 6 sözcüklük sohbet başlığı","followups":["kullanıcının sorabileceği kısa devam sorusu", "...", "..."]}. Dil: ${langName}. Başlıkta tırnak ve nokta yok. Devam soruları 3-9 sözcük, somut, kullanıcının ağzından yazılmış.`;
+  try {
+    const res = await fetch(base + '/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(25000),
+      body: JSON.stringify({ model: m, stream: false, format: 'json', options: { temperature: 0.3, num_predict: 180 }, messages: [{ role: 'system', content: sys }, { role: 'user', content: `Kullanıcı: ${u}\n\nAsistan: ${a}` }] })
+    });
+    if (!res.ok) return { success: false, error: 'ollama-error' };
+    const json = await res.json();
+    const out = parseInsight(json && json.message && json.message.content);
+    return out ? { success: true, ...out } : { success: false, error: 'empty' };
+  } catch {
+    return { success: false, error: 'failed' };
+  }
 }
 
 function buildSystem({ root, lang, agent, project, extra = '', thinking, autonomy }) {
@@ -999,6 +1043,12 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     }
   });
 
+  // Akıllı başlık + takip önerileri: yalnız loopback, saklanmaz; model adı biçim denetiminden geçer.
+  ipcMain.handle('ai:insight', async (_e, req) => {
+    const r = req && typeof req === 'object' ? req : {};
+    return generateInsight({ user: r.user, answer: r.answer, lang: r.lang, model: r.model });
+  });
+
   // Commit mesajı taslağı (yerel Ollama): sahnelenmiş değişiklikler ana süreçte toplanır; gizli/kilit/ikili içerik gönderilmez,
   // metin scrubSecrets'ten geçer. Veri yalnız loopback'e gider (adres sabit), saklanmaz. Git kilidi (GitHub bağlı) git:* ile aynıdır.
   let commitAbort = null;
@@ -1079,4 +1129,4 @@ async function sampleOnce({ system, messages, maxTokens, signal, fetchImpl = fet
   return { text, model };
 }
 
-module.exports = { sampleOnce, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { cleanPersona, scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
+module.exports = { sampleOnce, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { parseInsight, cleanPersona, scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
