@@ -3,6 +3,20 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 12:44 · auto/20261204-094219
+<!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvVGVy -->
+- Alan: [[ui-design]], [[terminal]]
+- Kod (2): `src/App.tsx`, `src/components/Terminal.tsx`
+- Belge (2): `CHANGELOG.md`, `docs/brain/actions/terminal.md`
+- Durum: ✓ belgelendi
+
+## 04.12.2026 12:43 · auto/20261204-094219
+<!-- sig:c3JjL2NvbXBvbmVudHMvVGVybWluYWwudHN4LHws -->
+- Alan: [[terminal]]
+- Kod (1): `src/components/Terminal.tsx`
+- Belge (2): `CHANGELOG.md`, `docs/brain/actions/terminal.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 12:36 · auto/20261204-093157
 <!-- sig:c3JjL2NvbXBvbmVudHMvVGVybWluYWwudHN4LHNy -->
 - Alan: [[terminal]]
@@ -267,18 +281,4 @@
 - Alan: —
 - Kod (0): —
 - Belge (1): `docs/brain/qa/SPRINTS.md`
-- Durum: ✓ yalnız belge değişti
-
-## 28.11.2026 14:14 · main
-<!-- sig:fCxkb2NzL2JyYWluL0RFQ0lTSU9OUy5tZCx8LOKc -->
-- Alan: —
-- Kod (0): —
-- Belge (1): `docs/brain/DECISIONS.md`
-- Durum: ✓ yalnız belge değişti
-
-## 28.11.2026 13:55 · main
-<!-- sig:fCxkb2NzL2JyYWluL2FjdGlvbnMvYXV0b3BpbG90 -->
-- Alan: —
-- Kod (0): —
-- Belge (1): `docs/brain/actions/autopilot.md`
 - Durum: ✓ yalnız belge değişti

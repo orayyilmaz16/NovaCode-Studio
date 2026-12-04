@@ -473,7 +473,7 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
       tabIndex={tab === it.id ? 0 : -1}
       onClick={() => setTab(it.id)}
       title={it.label}
-      className={`relative z-10 inline-flex items-center gap-1.5 h-full px-3.5 text-[12px] whitespace-nowrap transition-colors duration-(--dur-fast) ease-(--ease-out-soft) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-400 after:absolute after:end-0 after:top-2.5 after:bottom-2.5 after:w-px after:bg-white/[0.09] last:after:hidden ${tab === it.id ? 'text-zinc-50' : 'text-zinc-400 hover:text-zinc-100'}`}
+      className={`relative z-10 inline-flex items-center gap-1.5 h-full my-1 px-3 rounded-lg text-[12px] whitespace-nowrap transition-colors duration-(--dur-fast) ease-(--ease-out-soft) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-400 ${tab === it.id ? 'text-zinc-50' : 'text-zinc-400 hover:text-zinc-100'}`}
     >
       <span className="@md:hidden">{it.icon}</span>
       <span className="hidden @md:inline">{it.label}</span>
@@ -486,13 +486,13 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
   const inputStyle = { caretShape: cursorShape, caretColor: 'var(--color-zinc-100)' } as React.CSSProperties;
 
   return (
-    <div className="@container flex flex-col h-full bg-nv-side text-zinc-300 font-mono" style={{ fontSize }}>
-      <div className="flex items-center justify-between h-10 ps-1 pe-2 gap-2 border-b border-nv-border shrink-0 font-sans">
+    <div className="@container flex flex-col h-[calc(100%-0.75rem)] m-1.5 rounded-xl border border-nv-border overflow-hidden bg-nv-editor text-zinc-300 font-mono" style={{ fontSize }}>
+      <div className="flex items-center justify-between h-9 ps-1.5 pe-2 gap-2 bg-(--term-bar) shrink-0 font-sans">
         <div ref={listRef} className="relative flex items-stretch h-full min-w-0 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label={t('termTab')} onKeyDown={onTabsKey}>
           {pill && (
             <span
               aria-hidden
-              className={`absolute bottom-0 h-[2px] rounded-t-full bg-indigo-400 pointer-events-none ${pillReady ? 'transition-[transform,width] duration-(--dur-slow) ease-(--ease-out-soft)' : ''}`}
+              className={`absolute top-1 bottom-1 rounded-lg bg-(--active-overlay) pointer-events-none ${pillReady ?'transition-[transform,width] duration-(--dur-slow) ease-(--ease-out-soft)' : ''}`}
               style={{ left: 0, width: pill.w, transform: `translateX(${pill.x}px)` }}
             />
           )}

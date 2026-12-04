@@ -48,6 +48,7 @@
   color-scheme: dark;
   --hover-overlay: rgba(255, 255, 255, 0.08);
   --active-overlay: rgba(255, 255, 255, 0.12);
+  --term-bar: rgba(0, 0, 0, 0.3);
   --selection: #3b4080;
   --scroll-thumb: rgba(121, 121, 121, 0.4);
   --scroll-thumb-hover: rgba(100, 100, 100, 0.7);
@@ -80,6 +81,7 @@
   --color-nv-border: #e2e2e2;
   --hover-overlay: rgba(0, 0, 0, 0.06);
   --active-overlay: rgba(0, 0, 0, 0.1);
+  --term-bar: rgba(0, 0, 0, 0.045);
   --selection: #cfd4ff;
   --scroll-thumb: rgba(100, 100, 100, 0.35);
   --scroll-thumb-hover: rgba(80, 80, 80, 0.6);
