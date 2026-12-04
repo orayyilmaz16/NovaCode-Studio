@@ -274,6 +274,7 @@ function languageFromExt(ext) {
   return map[ext] || 'plaintext';
 }
 
+const isAgentWorktree = (parts) => { const i = parts.indexOf('.claude'); return i >= 0 && parts[i + 1] === 'worktrees'; };
 const WATCH_DEBOUNCE_MS = 150;
 const WATCH_MAX_WAIT_MS = 1000; // sürekli değişiklik olsa bile en geç bu sürede bir bildirim gider
 
@@ -299,6 +300,7 @@ function startFileWatcher(rootPath) {
       if (name) {
         const parts = name.split(/[\\/]/);
         if (parts.some((part) => WATCH_IGNORED.has(part) || part.startsWith(TMP_PREFIX))) return;
+        if (isAgentWorktree(parts)) return; // .claude/worktrees: ajan çalışma ağaçları (tam depo kopyaları) olay seli yaratır
         const full = path.join(rootPath, name);
         if (isSelfWrite(full)) return;
         pending.add(full);

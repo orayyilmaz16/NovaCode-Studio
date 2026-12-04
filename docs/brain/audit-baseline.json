@@ -107,6 +107,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/components/SearchPanel.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/services/aiClient.ts",
    "n": 1,
    "sev": "düşük"

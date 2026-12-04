@@ -4,12 +4,16 @@
 
 ### tr
 
+- [improve] **Arama sekmesi:** Yeniden tasarlandı: seçenekler girişin altına alındı (dar kenar çubuğunda taşma ve sıkışma giderildi), yuvarlatılmış alanlar, kademeli giriş ve yumuşak geçişler, eşleşen metin vurgusu, daraltılabilir dosya grupları ve sayaçlar, ok tuşlarıyla sonuçlar arasında gezinme, boş aramada son aramalar (yalnız bu cihazda saklanır).
+- [fix] **Geliştirme modunda donma:** `npm run electron:dev` sırasında dosyalar değişince (otomatik commit, ajan çalışma ağaçları, belge güncellemeleri) arayüz takılıyordu; dev sunucusu ve dosya izleyici artık `.claude/worktrees`, `dist`, `docs`, `.md` gibi kaynak dışı yolları izlemiyor.
 - [feat] **Akıllı Gezgin:** Gezginde yeni "Önerilen" bölümü: sık ve yakın açtığın, birlikte açtığın ve Git'te değişen dosyalar her çalışma alanı için yerel olarak puanlanıp önerilir (veri cihazdan çıkmaz). Filtre artık bulanık eşleşir (örn. `ftree` → FileTree) ve eşleşen harfleri vurgular.
 - [fix] **Gezgin menüsü:** Üç nokta düğmesine menü açıkken tekrar basınca menü kapanıyor (önceden kapanıp yeniden açılıyordu).
 - [improve] **Terminal paneli:** Panel artık editör kartının kenarlarına yapışık; yalnız üst köşeleri yuvarlatılmış, alt köşeleri editör kartının yarıçapını izliyor. Etkin sekme kutusu dikeyde tam ortalandı.
 
 ### en
 
+- [improve] **Search tab:** Redesigned: options moved below the input (fixes overflow and cramping in a narrow sidebar), rounded fields, staggered entrance and smooth transitions, match highlighting, collapsible file groups with counts, arrow-key navigation between results, and recent searches on an empty query (stored on this device only).
+- [fix] **Freeze in dev mode:** During `npm run electron:dev` the UI could stall when files changed (auto-commit, agent worktrees, doc updates); the dev server and file watcher now skip non-source paths such as `.claude/worktrees`, `dist`, `docs` and `.md` files.
 - [feat] **Smart Explorer:** New "Suggested" section in the Explorer: files you open often or recently, open together, or changed in Git are scored locally per workspace and suggested (data never leaves the device). The filter is now fuzzy (e.g. `ftree` → FileTree) and highlights matched letters.
 - [fix] **Explorer menu:** Pressing the three-dots button while its menu is open now closes it (it used to close and reopen).
 - [improve] **Terminal panel:** The panel is now flush with the editor card's edges; only its top corners are rounded, and its bottom corners follow the editor card's radius. The active tab box is now vertically centered.

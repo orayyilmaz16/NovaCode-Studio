@@ -442,3 +442,6 @@ Karar: `electron-testrun.cjs` test betiğini kendisi çalıştırır (terminale 
 
 ## 04.12.2026 — Ports: yalnız yerel okuma, onaylı sonlandırma
 Karar: Port listesi işletim sistemi araçlarından yerelde okunur; süreç sonlandırma satır içi onay ister ve yalnız listede görünen PID+port çiftine, uygulamanın kendisi dışında yapılır. Gerekçe: yanlış/eski PID'ye dokunmak ya da uygulamayı kapatmak geri alınamaz.
+
+## 04.12.2026 — Gezgin ve Arama: yerel akıllı özellikler, AI öneri yok
+Karar: Gezgin "Önerilen" bölümü ve Arama "son aramalar" yalnız cihazda (`localStorage`) çalışır; dosya yolu/arama metni 3. partiye gitmez. AI'lı öneri, dosya adlarını dışarı göndereceği için ayrı onay ve KVKK kararı gerektirir; şimdilik yapılmadı (kurucu yerel algoritmayı seçti). Dev sunucusu/izleyici kaynak dışı yolları (`.claude/worktrees`, `docs`, `*.md`...) izlemez.

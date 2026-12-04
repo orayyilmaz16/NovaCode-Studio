@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 18:51 · auto/20261204-154358
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsc3JjL2NvbXBvbmVu -->
+- Alan: [[security-kvkk]], [[ui-design]], [[i18n]], [[testing]]
+- Kod (4): `electron-main.cjs`, `src/components/SearchPanel.tsx`, `src/i18n/uiText.ts`, `scripts/tests/search-panel.test.cjs`
+- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/search-palette.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 18:43 · main
 <!-- sig:c3JjL2NvbXBvbmVudHMvRmlsZVRyZWUudHN4LHNy -->
 - Alan: [[explorer]], [[i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[ai-assistant]], [[settings]], [[ui-design]]
 - Kod (5): `src/components/AIAssistant.tsx`, `src/components/CompletionMenu.tsx`, `src/components/SettingsPage.tsx`, `src/services/SettingsContext.tsx`, `src/services/extensionsService.ts`
 - Belge (5): `CHANGELOG.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/settings.md`
-- Durum: ✓ belgelendi
-
-## 29.11.2026 13:14 · main
-<!-- sig:c3JjL2NvbXBvbmVudHMvRXh0ZW5zaW9uc1BhbmVs -->
-- Alan: [[extensions]], [[explorer]], [[git-github]], [[terminal]]
-- Kod (4): `src/components/ExtensionsPanel.tsx`, `src/components/FileTree.tsx`, `src/components/GitPanel.tsx`, `src/components/Terminal.tsx`
-- Belge (7): `CHANGELOG.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/extensions.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/terminal.md`
 - Durum: ✓ belgelendi

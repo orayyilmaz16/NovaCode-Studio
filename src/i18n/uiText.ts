@@ -559,6 +559,21 @@ export const UI_TEXT = {
   expSugNearby: {
     tr: "Yakın dosya", en: "Nearby file", de: "Nahe Datei", ru: "Рядом", ar: "ملف قريب", es: "Archivo cercano", fr: "Fichier voisin", az: "Yaxın fayl",
   },
+  srRecent: {
+    tr: "Son aramalar", en: "Recent searches", de: "Letzte Suchen", ru: "Недавние поиски", ar: "عمليات البحث الأخيرة", es: "Búsquedas recientes", fr: "Recherches récentes", az: "Son axtarışlar",
+  },
+  srClearHistory: {
+    tr: "Temizle", en: "Clear", de: "Löschen", ru: "Очистить", ar: "مسح", es: "Borrar", fr: "Effacer", az: "Təmizlə",
+  },
+  srClear: {
+    tr: "Aramayı temizle", en: "Clear search", de: "Suche löschen", ru: "Очистить поиск", ar: "مسح البحث", es: "Borrar búsqueda", fr: "Effacer la recherche", az: "Axtarışı təmizlə",
+  },
+  srSearching: {
+    tr: "Aranıyor…", en: "Searching…", de: "Suche läuft…", ru: "Поиск…", ar: "جارٍ البحث…", es: "Buscando…", fr: "Recherche…", az: "Axtarılır…",
+  },
+  srHint: {
+    tr: "Aramak için en az 2 karakter yaz.", en: "Type at least 2 characters to search.", de: "Gib mindestens 2 Zeichen ein.", ru: "Введите минимум 2 символа.", ar: "اكتب حرفين على الأقل للبحث.", es: "Escribe al menos 2 caracteres.", fr: "Saisis au moins 2 caractères.", az: "Axtarmaq üçün ən azı 2 simvol yaz.",
+  },
   expFilterClear: {
     tr: "Filtreyi temizle", en: "Clear filter", de: "Filter löschen", ru: "Очистить фильтр", ar: "مسح التصفية", es: "Borrar filtro", fr: "Effacer le filtre", az: "Süzgəci təmizlə",
   },
