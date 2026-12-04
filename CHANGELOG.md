@@ -5,12 +5,20 @@
 ### tr
 - [fix] **Gereksiz hata günlüğü:** `.nova/tasks.json` yoksa ana süreç artık "Dosya okunamadı" hatası basmıyor (isteğe bağlı dosya okuma)
 - [improve] **Test paneli geçişleri:** Görünüm değişimi, yeni koşu ve test satırları yumuşak belirir; hover geçişleri sade
-- [feat] **Testi yapay zekâ ile düzelt:** Test sekmesinde başarısız test varsa "Yapay zekâ ile düzelt" düğmesi hatayı asistana (klasör açıksa Ajan modunda) gönderir; `/test` komutu testleri Test sekmesinde çalıştırır
 
 ### en
 - [fix] **Needless error log:** a missing `.nova/tasks.json` no longer prints a "Dosya okunamadı" error in the main process (optional file read)
 - [improve] **Test panel transitions:** view switches, new runs and test rows fade in softly; hover transitions stay minimal
-- [feat] **Fix tests with AI:** when a test fails, the Test tab's "Fix with AI" button sends the failure to the assistant (Agent mode when a folder is open); the `/test` command runs tests in the Test tab
+
+## 1.18.2 - 04.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Testi yapay zekâ ile düzelt:** Test sekmesinde başarısız test varsa "Yapay zekâ ile düzelt" düğmesi hatayı asistana (klasör açıksa Ajan modunda) gönderir; `/test` komutu testleri Test sekmesinde çalıştırır
+
+### English
+#### New features
+- **Fix tests with AI:** when a test fails, the Test tab's "Fix with AI" button sends the failure to the assistant (Agent mode when a folder is open); the `/test` command runs tests in the Test tab
 
 ## 1.18.1 - 04.12.2026
 <!-- level: patch -->
