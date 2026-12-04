@@ -3,7 +3,7 @@ import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, Fol
 import type { ConsoleLog } from '../types';
 import { t } from '../i18n/uiText';
 import { useSettingValue } from '../services/SettingsContext';
-import { commandToAnsi, parseAnsi, shortenPath, tokenizeCommand, TOKEN_COLOR } from '../services/terminalText';
+import { cdCommand, commandToAnsi, parseAnsi, shortenPath, tokenizeCommand, TOKEN_COLOR } from '../services/terminalText';
 import { PopupMenu } from './Menu';
 import '../i18n/uiTextDev'; // gerçek terminal metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextScm'; // Sorunlar sekmesi metinleri
@@ -49,22 +49,6 @@ interface Session {
   failed?: boolean;
   output: string;
   cwd: string;
-}
-
-/** Kabuğa uygun, güvenli `cd`. PowerShell: tek tırnak (içteki ' ve akıllı tırnaklar ikilenir); CMD: çift tırnak. Tehlikeli yol için null. */
-export function cdCommand(shell: ShellId, dir: string): string | null {
-  // eslint-disable-next-line no-control-regex
-  if (!dir || dir.length > 4096 || /[\u0000-\u001f\u007f\u2028\u2029]/.test(dir)) return null;
-  if (shell === 'cmd') return /["%]/.test(dir) ? null : `cd /d "${dir}"`;
-  const sq = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`; // POSIX tek tırnak; içteki ' → '\''
-  // Git Bash / Cygwin / MSYS2: Windows yolu cygpath ile kabuğun yoluna çevrilir; WSL: wslpath; diğer Unix kabukları: yol olduğu gibi
-  if (shell === 'gitbash' || shell === 'cygwin' || shell === 'msys2') return `cd "$(cygpath -u ${sq(dir.replace(/\\/g, '/'))})"`;
-  if (shell.startsWith('wsl:')) return `cd "$(wslpath -u ${sq(dir)})"`;
-  if (shell.startsWith('sh:')) return `cd ${sq(dir)}`;
-  // Uzak (SSH) kabuk: sanal yol `ssh://<ana>/<yol>` -> sunucudaki yol; baştaki boşluk bash geçmişine girmesin diye
-  if (shell.startsWith('ssh:')) { const m = /^ssh:\/\/[a-z0-9-]{1,40}(\/.*)$/.exec(dir); return m ? ` cd -- ${sq(m[1])}` : null; }
-  if (shell === 'nu') return /["`$]/.test(dir) ? null : `cd "${dir.replace(/\\/g, '/')}"`;
-  return `Set-Location -LiteralPath '${dir.replace(/['\u2018\u2019\u201a\u201b]/g, (c) => c + c)}'`;
 }
 
 const BASE_LABEL: Record<string, string> = { powershell: 'PowerShell', cmd: 'CMD', gitbash: 'Git Bash', winps: 'Windows PowerShell' };

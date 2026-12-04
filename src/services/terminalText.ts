@@ -146,3 +146,19 @@ export function shortenPath(p: string, max = 48): string {
   const head = p.slice(0, 12);
   return `${head}…${p.slice(-(max - 13))}`;
 }
+
+/** Kabuğa uygun, güvenli `cd`. PowerShell: tek tırnak (içteki ' ve akıllı tırnaklar ikilenir); CMD: çift tırnak. Tehlikeli yol için null. */
+export function cdCommand(shell: string, dir: string): string | null {
+  // eslint-disable-next-line no-control-regex
+  if (!dir || dir.length > 4096 || /[\u0000-\u001f\u007f\u2028\u2029]/.test(dir)) return null;
+  if (shell === 'cmd') return /["%]/.test(dir) ? null : `cd /d "${dir}"`;
+  const sq = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`; // POSIX tek tırnak; içteki ' → '\''
+  // Git Bash / Cygwin / MSYS2: Windows yolu cygpath ile kabuğun yoluna çevrilir; WSL: wslpath; diğer Unix kabukları: yol olduğu gibi
+  if (shell === 'gitbash' || shell === 'cygwin' || shell === 'msys2') return `cd "$(cygpath -u ${sq(dir.replace(/\\/g, '/'))})"`;
+  if (shell.startsWith('wsl:')) return `cd "$(wslpath -u ${sq(dir)})"`;
+  if (shell.startsWith('sh:')) return `cd ${sq(dir)}`;
+  // Uzak (SSH) kabuk: sanal yol `ssh://<ana>/<yol>` -> sunucudaki yol; baştaki boşluk bash geçmişine girmesin diye
+  if (shell.startsWith('ssh:')) { const m = /^ssh:\/\/[a-z0-9-]{1,40}(\/.*)$/.exec(dir); return m ? ` cd -- ${sq(m[1])}` : null; }
+  if (shell === 'nu') return /["`$]/.test(dir) ? null : `cd "${dir.replace(/\\/g, '/')}"`;
+  return `Set-Location -LiteralPath '${dir.replace(/['\u2018\u2019\u201a\u201b]/g, (c) => c + c)}'`;
+}
