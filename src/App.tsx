@@ -2464,7 +2464,7 @@ export function App() {
           <div
             data-terminal=""
             className="terminal-shell shrink-0 overflow-hidden border-nv-border"
-            style={{ height: showBottomTerminal ? (terminalMaximized ? '70%' : terminalHeight) : 0, borderTopWidth: showBottomTerminal ? 1 : 0 }}
+            style={{ height: showBottomTerminal ? (terminalMaximized ? '70%' : terminalHeight) : 0 }}
           >
             <LazyPanel><Terminal
               logs={logs}

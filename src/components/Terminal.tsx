@@ -473,7 +473,7 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
       tabIndex={tab === it.id ? 0 : -1}
       onClick={() => setTab(it.id)}
       title={it.label}
-      className={`relative z-10 inline-flex items-center gap-1.5 h-full my-1 px-3 rounded-lg text-[12px] whitespace-nowrap transition-colors duration-(--dur-fast) ease-(--ease-out-soft) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-400 ${tab === it.id ? 'text-zinc-50' : 'text-zinc-400 hover:bg-(--hover-overlay) hover:text-zinc-100'}`}
+      className={`relative z-10 inline-flex items-center gap-1.5 h-full my-1 px-3 rounded-lg text-[12px] whitespace-nowrap transition-colors duration-(--dur-fast) ease-(--ease-out-soft) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-400 ${tab === it.id ? 'text-zinc-50' : 'text-zinc-400 hover:text-zinc-100'}`}
     >
       <span className="@md:hidden">{it.icon}</span>
       <span className="hidden @md:inline">{it.label}</span>
