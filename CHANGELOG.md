@@ -3,12 +3,24 @@
 ## Unreleased
 
 ### tr
-- [fix] **Gereksiz hata günlüğü:** `.nova/tasks.json` yoksa ana süreç artık "Dosya okunamadı" hatası basmıyor (isteğe bağlı dosya okuma)
-- [improve] **Test paneli geçişleri:** Görünüm değişimi, yeni koşu ve test satırları yumuşak belirir; hover geçişleri sade
 
 ### en
-- [fix] **Needless error log:** a missing `.nova/tasks.json` no longer prints a "Dosya okunamadı" error in the main process (optional file read)
-- [improve] **Test panel transitions:** view switches, new runs and test rows fade in softly; hover transitions stay minimal
+
+## 1.18.3 - 04.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Gereksiz hata günlüğü:** `.nova/tasks.json` yoksa ana süreç artık "Dosya okunamadı" hatası basmıyor (isteğe bağlı dosya okuma)
+
+#### İyileştirmeler
+- **Test paneli geçişleri:** Görünüm değişimi, yeni koşu ve test satırları yumuşak belirir; hover geçişleri sade
+
+### English
+#### Fixes
+- **Needless error log:** a missing `.nova/tasks.json` no longer prints a "Dosya okunamadı" error in the main process (optional file read)
+
+#### Improvements
+- **Test panel transitions:** view switches, new runs and test rows fade in softly; hover transitions stay minimal
 
 ## 1.18.2 - 04.12.2026
 <!-- level: patch -->

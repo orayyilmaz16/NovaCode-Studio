@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.18.3 | 04.12.2026 | patch | 1 fix, 1 improved: Needless error log | [v1.18.3](../../release-notes/v1.18.3.md) |
 | v1.18.2 | 04.12.2026 | patch | 1 new: Fix tests with AI | [v1.18.2](../../release-notes/v1.18.2.md) |
 | v1.18.1 | 04.12.2026 | patch | 1 new, 1 fix: Live results in the Test tab | [v1.18.1](../../release-notes/v1.18.1.md) |
 | v1.18.0 | 04.12.2026 | minor | 3 new, 1 fix: Debug panel redesigned | [v1.18.0](../../release-notes/v1.18.0.md) |
