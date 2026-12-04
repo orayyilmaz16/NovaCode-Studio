@@ -32,6 +32,15 @@ ok(/@min-\[420px\]\/sp:h-28/.test(read('src/components/GitPanel.tsx')), 'GitPane
 ok(/@min-\[280px\]\/sp:grid-cols-\[auto_1fr\]/.test(read('src/components/ExtensionsPanel.tsx')), 'ExtensionsPanel: ayrıntı tablosu dar genişlikte tek sütun');
 ok(/ps-3 @min-\[240px\]\/sp:ps-4/.test(read('src/components/DebugPanel.tsx')), 'DebugPanel: başlık dolgusu genişliğe göre');
 
+// Fast Refresh: arama/bölüm bileşen dosyaları yalnız bileşen dışa aktarır (aksi halde HMR tam geçersiz kılar)
+for (const f of ['src/components/SearchPanel.tsx', 'src/components/SidebarSection.tsx']) {
+  const exp = [...read(f).matchAll(/^export (?:const|function|class) (\w+)/gm)].map((m) => m[1]);
+  ok(exp.every((n) => /^[A-Z]/.test(n) || n === 'loadSectionOpen'), `${path.basename(f)}: bileşen dışı dışa aktarım yok`, exp.join());
+}
+// İptal IPC'si her tuş vuruşunda çağrılmaz (yalnız uçuşta AI isteği varken) ve hata yutulur
+const spSrc = read('src/components/SearchPanel.tsx');
+ok(/aiBusyRef\.current\) \{ aiBusyRef\.current = false; void Promise\.resolve\(window\.electronAPI\?\.ai\?\.searchExpandCancel\?\.\(\)\)\.catch/.test(spSrc), 'SearchPanel: searchExpandCancel yalnız uçuşta istek varken ve hata yutularak çağrılır');
+
 // Arama paneli: dar genişlikte yalnız simge, geniş panelde metin ve iki satıra kadar sarılan sonuç
 const sp = read('src/components/SearchPanel.tsx');
 ok(/hidden @min-\[236px\]\/sp:inline/.test(sp), 'SearchPanel: mod etiketleri dar kenar çubuğunda gizli, genişleyince görünür');

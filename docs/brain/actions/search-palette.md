@@ -54,3 +54,5 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 - **KVKK:** yeni kalıcı veri yok (mod tercihi hariç); AI terimleri yalnız bellekte (≤30 sorgu önbelleği). Test: `search-smart.test.cjs`, `ai-search.test.cjs`, `search-panel.test.cjs`.
 
 **Duyarlılık (04.12.2026):** Arama paneli kendi `@container/sp` kapsayıcısıyla çalışır: <236 px mod düğmeleri yalnız simge (Crosshair/Zap/Sparkles, `aria-label` var), <260 px sayaç `n·f`, ≥300 px klasör yolu, ≥420 px sonuç satırı `line-clamp-2`. Genel kural: [[ui-design]].
+
+**Konsol hataları (04.12.2026):** `buildMatcher` Hızlı Yenileme için `src/services/searchSmart.ts` içine taşındı (bileşen dosyası yalnız bileşen dışa aktarır). `ai:searchExpandCancel` yalnız uçuşta AI isteği varken (`aiBusyRef`) çağrılır, hata yutulur; eski ana süreçte "No handler registered" artık sorun olmaz.

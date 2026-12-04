@@ -12,7 +12,8 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     const store = new Map();
     globalThis.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
     const M = await vite.ssrLoadModule('/src/components/SearchPanel.tsx');
-    const m = (q, re, w, c) => M.buildMatcher(q, re, w, c);
+    const SM = await vite.ssrLoadModule('/src/services/searchSmart.ts');
+    const m = (q, re, w, c) => SM.buildMatcher(q, re, w, c);
     ok(m('a.b', false, false, false).test('xa.by') && !m('a.b', false, false, false).test('xaxb'), 'düz aramada özel karakterler kaçırılır (a.b ≠ axb)');
     ok(m('(x', false, false, false) instanceof RegExp, 'düz aramada açık parantez regex hatası vermez');
     ok(m('(x', true, false, false) === null, 'geçersiz regex null döner (vurgusuz)');

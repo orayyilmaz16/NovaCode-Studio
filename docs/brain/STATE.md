@@ -128,7 +128,7 @@
 | `src/components/RemoteMenu.tsx` | 159 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 82 |
-| `src/components/SearchPanel.tsx` | 633 |
+| `src/components/SearchPanel.tsx` | 631 |
 | `src/components/SettingsPage.tsx` | 925 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SnippetsEditor.tsx` | 83 |
@@ -187,7 +187,7 @@
 | `src/services/problems.ts` | 161 |
 | `src/services/ptyBus.ts` | 37 |
 | `src/services/recentFolders.ts` | 28 |
-| `src/services/searchSmart.ts` | 291 |
+| `src/services/searchSmart.ts` | 300 |
 | `src/services/session.ts` | 103 |
 | `src/services/settings.ts` | 459 |
 | `src/services/settingsNav.ts` | 28 |
@@ -302,7 +302,7 @@
 | `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/replace.test.cjs` | 71 |
-| `scripts/tests/search-panel.test.cjs` | 51 |
+| `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
 | `scripts/tests/search-smart.test.cjs` | 103 |
 | `scripts/tests/secrets.test.cjs` | 146 |
@@ -310,7 +310,7 @@
 | `scripts/tests/settings-migrate.test.cjs` | 80 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 168 |
-| `scripts/tests/sidebar-responsive.test.cjs` | 97 |
+| `scripts/tests/sidebar-responsive.test.cjs` | 106 |
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/ssh-sftp.test.cjs` | 268 |
 | `scripts/tests/ssh.test.cjs` | 83 |

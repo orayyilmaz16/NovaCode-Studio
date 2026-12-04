@@ -4,7 +4,7 @@ import { t } from '../i18n/uiText';
 import { FileTypeIcon } from './FileTypeIcon';
 import { SidebarSection } from './SidebarSection';
 import type { ReplaceHit, SearchHit, SmartSearchResult } from '../types';
-import { analyzeQuery, buildTermMatcher, expandTerms, rankResults, suggestRecent, type HintId, type RankedGroup } from '../services/searchSmart';
+import { analyzeQuery, buildMatcher, buildTermMatcher, expandTerms, rankResults, suggestRecent, type HintId, type RankedGroup } from '../services/searchSmart';
 import { frecency, loadHistory as loadOpenHistory } from '../services/explorerSmart';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
@@ -39,15 +39,6 @@ const loadQueries = (): string[] => {
   } catch { return []; }
 };
 const saveQueries = (q: string[]) => { try { localStorage.setItem(HIST_KEY, JSON.stringify(q)); } catch { /* kota/özel mod */ } };
-
-// Eşleşme vurgusu: sorgudan (düz/regex/tam sözcük) aynı kuralla RegExp kurar; geçersizse vurgusuz kalır.
-export function buildMatcher(query: string, regex: boolean, wholeWord: boolean, caseSensitive: boolean): RegExp | null {
-  try {
-    let src = regex ? query : query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (wholeWord) src = `\\b(?:${src})\\b`;
-    return new RegExp(src, caseSensitive ? 'g' : 'gi');
-  } catch { return null; }
-}
 
 /** Satırı kırpar (uzun satırda ilk eşleşmeye ortalar) ve eşleşmeleri <mark> ile işaretler. */
 function renderHit(text: string, re: RegExp | null): React.ReactNode {
@@ -104,6 +95,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
   const [ai, setAi] = useState<{ state: 'idle' | 'busy' | 'done' | 'fail'; msg?: string }>({ state: 'idle' });
   const [openGroups, setOpenGroups] = useState<Set<string>>(new Set()); // "+n daha" ile genişletilen gruplar
   const aiCache = useRef(new Map<string, string[]>());
+  const aiBusyRef = useRef(false);
   const seq = useRef(0);
   const input = useRef<HTMLInputElement>(null);
   const setMode = (m: Mode) => {
@@ -196,7 +188,9 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
     const cached = aiCache.current.get(q);
     if (cached) { setAiTerms({ q: query, terms: cached }); setAi({ state: 'done' }); return; }
     setAi({ state: 'busy' });
+    aiBusyRef.current = true;
     const r = await api.searchExpand(q).catch(() => ({ success: false, error: 'failed' } as { success: boolean; terms?: string[]; error?: string }));
+    aiBusyRef.current = false;
     if (r.error === 'aborted') return;
     if (r.success && r.terms?.length) {
       aiCache.current.set(q, r.terms);
@@ -207,7 +201,11 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
       setAi({ state: 'fail', msg });
     }
   };
-  useEffect(() => { setAi({ state: 'idle' }); void window.electronAPI?.ai?.searchExpandCancel?.(); }, [query]);
+  useEffect(() => {
+    setAi((p) => (p.state === 'idle' ? p : { state: 'idle' }));
+    // Yalnız uçuşta bir AI isteği varsa iptal et (her tuş vuruşunda IPC çağrısı yok); eski ana süreçte işleyici yoksa hata yutulur
+    if (aiBusyRef.current) { aiBusyRef.current = false; void Promise.resolve(window.electronAPI?.ai?.searchExpandCancel?.()).catch(() => undefined); }
+  }, [query]);
   const toggleTerm = (x: string) => setOffTerms((p) => { const n = new Set(p); const k = x.toLowerCase(); if (n.has(k)) n.delete(k); else n.add(k); return n; });
 
   // İpuçları (yalnız Tam modda): sorgunun türüne göre tek dokunuşla uygun moda geç

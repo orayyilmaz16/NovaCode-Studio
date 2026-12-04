@@ -289,3 +289,12 @@ export function suggestRecent(prefix: string, recent: string[], limit = 3): stri
   scored.sort((a, b) => b.s - a.s || a.q.length - b.q.length);
   return scored.slice(0, limit).map((x) => x.q);
 }
+
+// Eşleşme vurgusu (Tam mod): sorgudan (düz/regex/tam sözcük) aynı kuralla RegExp kurar; geçersizse vurgusuz kalır.
+export function buildMatcher(query: string, regex: boolean, wholeWord: boolean, caseSensitive: boolean): RegExp | null {
+  try {
+    let src = regex ? query : query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (wholeWord) src = `\\b(?:${src})\\b`;
+    return new RegExp(src, caseSensitive ? 'g' : 'gi');
+  } catch { return null; }
+}

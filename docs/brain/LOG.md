@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 19:31 · auto/20261204-154358
+<!-- sig:c2NyaXB0cy90ZXN0cy9zZWFyY2gtcGFuZWwudGVz -->
+- Alan: [[testing]], [[ui-design]]
+- Kod (4): `scripts/tests/search-panel.test.cjs`, `scripts/tests/sidebar-responsive.test.cjs`, `src/components/SearchPanel.tsx`, `src/services/searchSmart.ts`
+- Belge (2): `CHANGELOG.md`, `docs/brain/actions/search-palette.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 19:27 · auto/20261204-154358
 <!-- sig:c2NyaXB0cy90ZXN0cy9zaWRlYmFyLXJlc3BvbnNp -->
 - Alan: [[testing]], [[debugging]], [[extensions]], [[git-github]], [[ui-design]], [[i18n]]
@@ -274,11 +281,4 @@
 - Alan: —
 - Kod (0): —
 - Belge (1): `docs/brain/BACKLOG.md`
-- Durum: ✓ yalnız belge değişti
-
-## 29.11.2026 17:04 · main
-<!-- sig:fCxkb2NzL2JyYWluL0JBQ0tMT0cubWQsZG9jcy9i -->
-- Alan: —
-- Kod (0): —
-- Belge (2): `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`
 - Durum: ✓ yalnız belge değişti
