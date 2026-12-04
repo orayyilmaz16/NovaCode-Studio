@@ -4,8 +4,12 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.16.1** (patch, 03.12.2026) · notlar `release-notes/v1.16.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: MCP hızlı kenar çubuğu
+**Son sürüm v1.17.0** (minor, 04.12.2026) · notlar `release-notes/v1.17.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Asistanı kendine göre ayarla
+- Yeni özellikler: Gönderilecek bağlam önizlemesi ve seçime özel öneriler
+- Yeni özellikler: Akıllı başlık ve devam önerileri
+- Yeni özellikler: Dile özel notlar
+- İyileştirmeler: Daha akıcı yan panel
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
