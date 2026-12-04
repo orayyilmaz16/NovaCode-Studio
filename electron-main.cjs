@@ -582,6 +582,7 @@ ipcMain.handle('fs:readFile', async (_event, filePath, opts) => {
     if (ssh.isRemote(filePath)) return await ssh.fs.readFile(filePath, opts);
     if (!(withinWorkspace(filePath) || (isValidPath(filePath) && approvedFiles.has(approvalKey(filePath))))) throw new Error('Yol çalışma klasörü dışında.');
     const req = opts && Number.isFinite(opts.maxBytes) ? opts.maxBytes : MAX_OPEN_BYTES;
+    if (opts && opts.optional === true && !fs.existsSync(filePath)) return { success: false, error: 'not-found' }; // isteğe bağlı dosya (ör. .nova/tasks.json) yoksa hata günlüğü yok
     const r = await readTextFile(filePath, Math.min(MAX_OPEN_BYTES_HARD, Math.max(1024, req)));
     if (r.error) return { success: false, error: r.error, size: r.size };
     return r.content;

@@ -122,7 +122,7 @@ ${buildTestContext(text, summary, run.label)}`, 'agent')}
         <div className="inline-flex shrink-0 rounded-full bg-white/[0.06] p-0.5 text-[11.5px]" role="tablist">
           {(['results', 'log'] as const).map((v) => (
             <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}
-              className={`h-6 px-2.5 rounded-full transition-colors ${view === v ? 'bg-white/[0.14] text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>
+              className={`h-6 px-2.5 rounded-full transition-colors duration-(--dur-fast) ${view === v ? 'bg-white/[0.14] text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>
               {v === 'results' ? t('pnlTestViewResults') : t('pnlTestViewLog')}
             </button>
           ))}
@@ -143,7 +143,7 @@ ${buildTestContext(text, summary, run.label)}`, 'agent')}
       ) : (
         <>
           {/* Durum şeridi: sonuç, sayaçlar, süre, ilerleme */}
-          <div className="px-4 pb-2 shrink-0">
+          <div key={run.runId} className="px-4 pb-2 shrink-0 animate-fade-in">
             <div className="flex items-center gap-2.5 min-w-0">
               {running ? <LoaderCircle size={18} className="animate-spin text-indigo-300 shrink-0" />
                 : cancelled ? <CircleMinus size={18} className="text-zinc-400 shrink-0" />
@@ -173,21 +173,22 @@ ${buildTestContext(text, summary, run.label)}`, 'agent')}
 
           {view === 'log' ? (
             <pre
+              key="log"
               ref={logRef}
               onScroll={(e) => { const el = e.currentTarget; stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40; }}
-              className="flex-1 min-h-0 overflow-auto px-4 pb-3 font-mono text-[12px] leading-[1.5] text-zinc-300 whitespace-pre-wrap break-words"
+              className="animate-pane-in flex-1 min-h-0 overflow-auto px-4 pb-3 font-mono text-[12px] leading-[1.5] text-zinc-300 whitespace-pre-wrap break-words"
             >{text}</pre>
           ) : (
-            <div className="flex-1 min-h-0 overflow-y-auto px-4 pb-4">
+            <div key="results" className="animate-pane-in flex-1 min-h-0 overflow-y-auto px-4 pb-4">
               {tests.length === 0 ? (
                 <div className="text-zinc-500 text-[12px] py-2">{t('pnlTestNoLines')}</div>
               ) : (
                 <ul className="rounded-lg bg-white/[0.03] divide-y divide-white/[0.04] overflow-hidden">
                   {tests.map((x) => (
-                    <li key={x.name}>
+                    <li key={x.name} className="animate-tab-in">
                       <button
                         onClick={() => x.status === 'fail' && setOpenFail(openFail === x.name ? null : x.name)}
-                        className={`w-full flex items-start gap-2 px-2.5 py-1.5 text-start text-[12px] ${x.status === 'fail' ? 'text-rose-200 hover:bg-rose-500/[0.07] cursor-pointer' : 'cursor-default'} ${x.status === 'pass' ? 'text-zinc-300' : x.status === 'skip' ? 'text-zinc-500' : ''}`}
+                        className={`w-full flex items-start gap-2 px-2.5 py-1.5 text-start text-[12px] transition-colors duration-(--dur-fast) ${x.status === 'fail' ? 'text-rose-200 hover:bg-rose-500/[0.07] cursor-pointer' : 'cursor-default'} ${x.status === 'pass' ? 'text-zinc-300' : x.status === 'skip' ? 'text-zinc-500' : ''}`}
                       >
                         {x.status === 'pass' ? <CheckCircle2 size={12} className="shrink-0 mt-[3px] text-emerald-400" />
                           : x.status === 'fail' ? <CircleX size={12} className="shrink-0 mt-[3px] text-rose-400" />

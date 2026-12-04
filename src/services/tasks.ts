@@ -61,7 +61,7 @@ const join = (root: string, rel: string) => `${root.replace(/[\\/]+$/, '')}${roo
 
 async function readJson(path: string): Promise<unknown> {
   try {
-    const r = await window.electronAPI?.readFile(path);
+    const r = await window.electronAPI?.readFile(path, { optional: true });
     if (typeof r !== 'string') return null;
     return JSON.parse(r);
   } catch { return null; }
