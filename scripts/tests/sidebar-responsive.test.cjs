@@ -24,6 +24,14 @@ for (const f of panels) {
 ok(!/\bml-auto\b|\bmr-auto\b/.test(read('src/components/McpPanel.tsx')), 'McpPanel: ml-auto/mr-auto yok (RTL)');
 ok(/@container\/sp /.test(read('src/components/SearchPanel.tsx')), 'SearchPanel: kendi kapsayıcısı (@container/sp) — tek başına da uyar');
 
+// Ortak bölüm bileşeni kullanımı + bölüm eylemleri odakta görünür (Git)
+ok(/<SidebarSection id="mcp\.servers"/.test(read('src/components/McpPanel.tsx')), 'McpPanel: sunucular açılır bölümde');
+ok(/id="search\.recent"/.test(read('src/components/SearchPanel.tsx')) && /id="search\.files"/.test(read('src/components/SearchPanel.tsx')), 'SearchPanel: son aramalar ve dosya eşleşmeleri açılır bölümde');
+ok(/group-focus-within\/sec:opacity-100/.test(read('src/components/GitPanel.tsx')), 'GitPanel: bölüm eylemleri klavye odağında da görünür');
+ok(/@min-\[420px\]\/sp:h-28/.test(read('src/components/GitPanel.tsx')), 'GitPanel: commit alanı genişliğe göre büyür');
+ok(/@min-\[280px\]\/sp:grid-cols-\[auto_1fr\]/.test(read('src/components/ExtensionsPanel.tsx')), 'ExtensionsPanel: ayrıntı tablosu dar genişlikte tek sütun');
+ok(/ps-3 @min-\[240px\]\/sp:ps-4/.test(read('src/components/DebugPanel.tsx')), 'DebugPanel: başlık dolgusu genişliğe göre');
+
 // Arama paneli: dar genişlikte yalnız simge, geniş panelde metin ve iki satıra kadar sarılan sonuç
 const sp = read('src/components/SearchPanel.tsx');
 ok(/hidden @min-\[236px\]\/sp:inline/.test(sp), 'SearchPanel: mod etiketleri dar kenar çubuğunda gizli, genişleyince görünür');
@@ -61,6 +69,20 @@ ok((ft.match(/icon-btn w-6! @min-\[240px\]\/sp:w-7!/g) || []).length === 5, 'Fil
     el.props.onDoubleClick();
     ok(reset === 2, 'ResizeHandle: çift tık varsayılana döner');
     ok(!key('a') && calls.length === 3, 'ResizeHandle: diğer tuşlar yok sayılır');
+    // SidebarSection: varsayılan açık, kayıtlı durum uygulanır, kapalıyken inert, sayaç ve eylem çizilir, bozuk kayıt çökertmez
+    const store = new Map();
+    globalThis.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+    const SS = await vite.ssrLoadModule('/src/components/SidebarSection.tsx');
+    const sec = (props) => renderToString(React.createElement(SS.SidebarSection, { id: 'x.y', title: 'Baslik', ...props }, React.createElement('span', null, 'ic')));
+    ok(/aria-expanded="true"/.test(sec({})) && !/inert/.test(sec({})), 'SidebarSection: varsayılan açık');
+    ok(/aria-expanded="false"/.test(sec({ defaultOpen: false })) && /inert/.test(sec({ defaultOpen: false })), 'SidebarSection: defaultOpen=false kapalı ve inert');
+    store.set('nova.sidebar.sections.v1', JSON.stringify({ 'x.y': false }));
+    ok(/aria-expanded="false"/.test(sec({ defaultOpen: true })), 'SidebarSection: kayıtlı durum varsayılanı ezer');
+    ok(SS.loadSectionOpen('x.y', true) === false && SS.loadSectionOpen('yok', true) === true, 'loadSectionOpen: kayıtlı/varsayılan');
+    ok(/>3</.test(sec({ count: 3 })) && !/>0</.test(sec({ count: 0 })), 'SidebarSection: sayaç >0 iken görünür');
+    ok(/group-focus-within\/sec:opacity-100/.test(sec({ actions: React.createElement('button', null, 'a') })), 'SidebarSection: eylemler odakta da görünür (klavye/dokunmatik)');
+    store.set('nova.sidebar.sections.v1', '{bozuk');
+    ok(sec({}).length > 0 && SS.loadSectionOpen('x.y', true) === true, 'SidebarSection: bozuk kayıt çökertmez');
     const v = React.createElement(M.ResizeHandle, { direction: 'vertical', onResize: () => {} });
     const calls2 = [];
     const vel = (function () { const h = {}; const P = () => { h.n = M.ResizeHandle({ direction: 'vertical', onResize: (d) => calls2.push(d) }); return null; }; renderToString(React.createElement(P)); return h.n; })();

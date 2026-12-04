@@ -101,8 +101,8 @@ export const ExtensionsPanel: React.FC = () => {
           <button className="size-7 rounded flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:bg-nv-hover" onClick={() => setDetail(null)} aria-label={t('extBack')} title={t('extBack')}><ArrowLeft size={15} /></button>
           <span className="text-[11px] uppercase tracking-wide text-zinc-400 truncate">{t('extDetails')}</span>
         </div>
-        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-3 pb-3">
-          <div className="flex gap-3 min-w-0">
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 @min-[240px]/sp:px-3 pb-3">
+          <div className="flex gap-2 @min-[240px]/sp:gap-3 min-w-0">
             <Icon src={d?.icon || detail.icon} size={52} />
             <div className="min-w-0 flex-1">
               <div className="text-[14px] font-semibold text-zinc-100 wrap-break-word leading-tight">{d?.displayName || detail.displayName}</div>
@@ -148,7 +148,7 @@ export const ExtensionsPanel: React.FC = () => {
           )}
 
           {d && (
-            <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-zinc-400">
+            <dl className="mt-3 grid grid-cols-1 @min-[280px]/sp:grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 @min-[280px]/sp:gap-y-1 text-zinc-400 [&>dt]:mt-1 @min-[280px]/sp:[&>dt]:mt-0">
               <dt>{t('extVersion')}</dt><dd className="text-zinc-200 wrap-break-word">{d.version}{inst && inst.version !== d.version ? ` (${t('extInstalled').toLowerCase()}: ${inst.version})` : ''}</dd>
               <dt>{t('extDownloadsLabel')}</dt><dd className="text-zinc-200">{fmt(d.downloads)}</dd>
               {d.rating !== null && <><dt>{t('extRatingLabel')}</dt><dd className="text-zinc-200 flex items-center gap-1"><Star size={11} className="text-amber-300" />{d.rating.toFixed(1)} ({d.reviews})</dd></>}
@@ -158,9 +158,9 @@ export const ExtensionsPanel: React.FC = () => {
             </dl>
           )}
 
-          <div className="mt-3 flex border-b border-nv-border">
+          <div className="mt-3 flex overflow-x-auto no-scrollbar border-b border-nv-border">
             {(['readme', 'changelog'] as const).map((k) => (
-              <button key={k} className={`h-7 px-2.5 border-b-2 transition-colors ${dTab === k ? 'border-indigo-500 text-zinc-100' : 'border-transparent text-zinc-400 hover:text-zinc-200'}`} onClick={() => setDTab(k)}>
+              <button key={k} className={`h-7 px-2.5 shrink-0 border-b-2 transition-colors ${dTab === k ? 'border-indigo-500 text-zinc-100' : 'border-transparent text-zinc-400 hover:text-zinc-200'}`} onClick={() => setDTab(k)}>
                 {k === 'readme' ? t('extReadme') : t('extChangelog')}
               </button>
             ))}

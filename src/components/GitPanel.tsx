@@ -152,7 +152,7 @@ const Section: React.FC<{ id?: string; defaultHeight?: number; title: string; co
         <ChevronRight size={13} className={`shrink-0 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${open ? 'rotate-90' : ''}`} />
         <span className="truncate">{title}</span>
       </button>
-      <span className="hidden group-hover/sec:flex items-center">{actions}</span>
+      <span className="flex items-center opacity-0 pointer-events-none group-hover/sec:opacity-100 group-hover/sec:pointer-events-auto group-focus-within/sec:opacity-100 group-focus-within/sec:pointer-events-auto transition-opacity duration-(--dur-fast)">{actions}</span>
       {count !== undefined && count > 0 && <span className="ms-1 px-1.5 rounded-full bg-zinc-700/70 text-[10px] text-zinc-300 normal-case tracking-normal">{count}</span>}
     </div>
     <div
@@ -655,7 +655,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     <div className="no-scrollbar flex flex-col h-full bg-nv-side text-zinc-300 select-none text-xs overflow-y-auto">
       {/* Dal bölümü: diğer bölümlerle aynı açılır başlık; içerik: dal seçici + eşzamanla */}
       <Section title={t('gitBranchSection')} open={!!open.branch} onToggle={() => tog('branch')}>
-      <div className="px-2 pb-2 pt-1 space-y-2">
+      <div className="px-1.5 @min-[240px]/sp:px-2 pb-2 pt-1 space-y-2 min-w-0">
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => onPicker('checkout')}
@@ -814,7 +814,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             aria-busy={aiBusy}
             data-writing={aiBusy}
             placeholder={aiBusy ? t('scmAiWriting') : t('gitCommitPlaceholder')}
-            className={`${field} ai-field resize-none h-20 font-sans pb-4 pe-8`}
+            className={`${field} ai-field resize-none h-16 @min-[260px]/sp:h-20 @min-[420px]/sp:h-28 font-sans pb-4 pe-8`}
           />
           {/* Yapay zekâ ile mesaj yaz (yerel Ollama). Her zaman görünür: arka uç yoksa (web ya da eski masaüstü sürümü) pasif kalır ve
               nedenini söyler; değişiklik varken aktif olur, üretirken animasyonlu ve durdurulabilir, bitince onay gösterir. */}

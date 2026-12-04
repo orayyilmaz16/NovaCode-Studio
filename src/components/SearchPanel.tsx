@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CaseSensitive, ChevronRight, Crosshair, History, Regex, Replace, Search as SearchIcon, Sparkles, WholeWord, X, Zap } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { FileTypeIcon } from './FileTypeIcon';
+import { SidebarSection } from './SidebarSection';
 import type { ReplaceHit, SearchHit, SmartSearchResult } from '../types';
 import { analyzeQuery, buildTermMatcher, expandTerms, rankResults, suggestRecent, type HintId, type RankedGroup } from '../services/searchSmart';
 import { frecency, loadHistory as loadOpenHistory } from '../services/explorerSmart';
@@ -494,8 +495,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
           <>
             {loading && !smart && [0, 1, 2].map((i) => <div key={i} className="h-5 mb-1 mx-1.5 rounded-(--r-md) bg-nv-hover/50 animate-pulse" style={{ width: `${88 - i * 18}%` }} />)}
             {smartNames.length > 0 && (
-              <div className="mb-1 motion-rise">
-                <div className="flex items-center h-5 px-1.5 text-[10.5px] uppercase tracking-wide text-zinc-500">{t('srFiles')}</div>
+              <SidebarSection id="search.files" title={t('srFiles')} count={smartNames.length} className="mb-1 motion-rise">
                 {smartNames.map((n) => {
                   const slash = n.rel.lastIndexOf('/');
                   return (
@@ -506,7 +506,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
                     </button>
                   );
                 })}
-              </div>
+              </SidebarSection>
             )}
             {ranked.map((g, gi) => {
               const shut = closed.has(g.rel);
@@ -602,13 +602,14 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
             {truncated && <p className="px-2 pt-1 text-[11px] text-zinc-500">{t('searchTruncated')}</p>}
           </>
         ) : recent.length > 0 ? (
-          <div className="px-1.5 animate-fade-in">
-            <div className="flex items-center gap-1.5 h-6 text-[11px] uppercase tracking-wide text-zinc-500">
-              <History size={12} className="shrink-0" />
-              <span className="truncate flex-1 min-w-0">{t('srRecent')}</span>
-              <button onClick={clearRecent} className="text-[10.5px] normal-case tracking-normal text-zinc-500 hover:text-zinc-200 motion-press rounded-sm px-1 shrink-0">{t('srClearHistory')}</button>
-            </div>
-            <div className="flex flex-col">
+          <SidebarSection
+            id="search.recent"
+            title={t('srRecent')}
+            count={recent.length}
+            className="animate-fade-in"
+            actions={<button onClick={clearRecent} className="text-[10.5px] text-zinc-500 hover:text-zinc-200 motion-press rounded-sm px-1">{t('srClearHistory')}</button>}
+          >
+            <div className="flex flex-col px-0.5">
               {recent.map((q, i) => (
                 <button
                   key={q}
@@ -617,12 +618,12 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
                   style={{ '--i': Math.min(i, 8) } as React.CSSProperties}
                   title={q}
                 >
-                  <SearchIcon size={11} className="text-zinc-600 shrink-0" />
+                  <History size={11} className="text-zinc-600 shrink-0" />
                   <span className="truncate min-w-0 font-mono">{q}</span>
                 </button>
               ))}
             </div>
-          </div>
+          </SidebarSection>
         ) : (
           <p className="px-2 pt-1 text-zinc-600 text-[11px]">{mode === 'ai' ? t('srAiPlaceholder') : t('srHint')}</p>
         )}

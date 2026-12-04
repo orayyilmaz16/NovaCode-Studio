@@ -114,7 +114,7 @@
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 57 |
 | `src/components/McpAskDialog.tsx` | 104 |
-| `src/components/McpPanel.tsx` | 135 |
+| `src/components/McpPanel.tsx` | 138 |
 | `src/components/McpSettings.tsx` | 338 |
 | `src/components/Menu.tsx` | 115 |
 | `src/components/MenuBar.tsx` | 103 |
@@ -128,8 +128,9 @@
 | `src/components/RemoteMenu.tsx` | 159 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 82 |
-| `src/components/SearchPanel.tsx` | 632 |
+| `src/components/SearchPanel.tsx` | 633 |
 | `src/components/SettingsPage.tsx` | 925 |
+| `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SnippetsEditor.tsx` | 83 |
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 160 |
@@ -214,7 +215,7 @@
 | `src/i18n/uiTextAi.ts` | 696 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |
-| `src/i18n/uiTextMcp.ts` | 297 |
+| `src/i18n/uiTextMcp.ts` | 300 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTheme.ts` | 1241 |
@@ -309,7 +310,7 @@
 | `scripts/tests/settings-migrate.test.cjs` | 80 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 168 |
-| `scripts/tests/sidebar-responsive.test.cjs` | 75 |
+| `scripts/tests/sidebar-responsive.test.cjs` | 97 |
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/ssh-sftp.test.cjs` | 268 |
 | `scripts/tests/ssh.test.cjs` | 83 |

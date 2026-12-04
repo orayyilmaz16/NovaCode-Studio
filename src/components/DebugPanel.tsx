@@ -168,7 +168,7 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
 
   return (
     <div className="flex flex-col h-full min-h-0 text-zinc-300 bg-nv-side">
-      <div className="h-9 flex items-center gap-1.5 ps-4 pe-2 text-[11.5px] font-semibold text-zinc-300 shrink-0">
+      <div className="h-9 flex items-center gap-1.5 ps-3 @min-[240px]/sp:ps-4 pe-2 text-[11.5px] font-semibold text-zinc-300 shrink-0 min-w-0">
         <Bug size={13} className="text-zinc-400" /><span className="truncate">{t('dbgTitle')}</span>
         <button
           className="ms-auto size-6 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-100 hover:bg-nv-hover transition-colors duration-(--dur-fast)"
@@ -181,7 +181,7 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
       </div>
 
       {/* Araç çubuğu */}
-      <div className="flex items-center gap-0.5 px-2 pb-2 shrink-0">
+      <div className="flex items-center gap-0.5 px-1.5 @min-[240px]/sp:px-2 pb-2 shrink-0 min-w-0 flex-wrap">
         {!live ? (
           <button className={`${btn} w-auto! px-2 gap-1 bg-emerald-600/20 text-emerald-200 hover:!bg-emerald-600/30`} disabled={!canStart} onClick={() => activeFile?.path && void startDebug(activeFile.path)} title={t('dbgStart')} aria-label={t('dbgStart')}>
             <Play size={13} className="fill-current" /><span className="text-[12px]">{t('dbgStart')}</span>
@@ -199,7 +199,7 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
           </>
         )}
       </div>
-      {hint && <p className="px-4 pb-2 text-[11.5px] text-zinc-500 leading-snug">{hint}</p>}
+      {hint && <p className="px-3 @min-[240px]/sp:px-4 pb-2 text-[11.5px] text-zinc-500 leading-snug break-words">{hint}</p>}
 
       {/* Yapay zekâ ile açıkla: yalnız duraklamış oturum ya da konsolda hata varken etkin */}
       <div className="px-2 pb-2 shrink-0 empty:hidden">
@@ -247,7 +247,7 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
               onClick={() => { selectFrame(f.id); if (f.file) onOpenFile(f.file, f.line); }}
               title={f.file ?? f.url}
             >
-              <span className="truncate shrink-0 max-w-[55%]">{f.name}</span>
+              <span className="truncate shrink-0 max-w-[55%] @min-[420px]/sp:max-w-[40%]">{f.name}</span>
               <span className="truncate text-[11px] text-zinc-500 min-w-0">{f.file ? `${baseName(f.file)}:${f.line}` : baseName(f.url)}</span>
             </button>
           ))}
