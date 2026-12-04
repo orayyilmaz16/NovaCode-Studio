@@ -38,7 +38,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-ai-commit.cjs` | 287 |
-| `electron-ai.cjs` | 1132 |
+| `electron-ai.cjs` | 1143 |
 | `electron-analytics.cjs` | 152 |
 | `electron-debug.cjs` | 248 |
 | `electron-ext.cjs` | 341 |
