@@ -338,6 +338,13 @@ export interface AiRunRequest {
   messages: { role: 'user' | 'assistant'; text: string; images?: { mediaType: string; data: string }[] }[];
 }
 
+export type TestRunEvent = { runId: string } & (
+  | { type: 'start'; label: string; command: string; at: number }
+  | { type: 'out'; text: string }
+  | { type: 'truncated' }
+  | { type: 'exit'; code: number; signal: string | null; ms: number; cancelled: boolean; error?: string }
+);
+
 export type AiEvent = { runId: string } & (
   | { type: 'text'; text: string }
   | { type: 'tool'; id: string; name: string; input: Record<string, unknown> }
@@ -455,6 +462,12 @@ export interface ElectronBridge {
     stop: (id: string) => Promise<{ success: boolean }>;
     onData: (cb: (m: { id: string; data: string }) => void) => () => void;
     onExit: (cb: (m: { id: string; code: number | null }) => void) => () => void;
+  };
+  /** Test paneli çalıştırıcısı: görev ADI yollanır (komut değil); çıktı canlı akar. */
+  testrun?: {
+    start: (label: string) => Promise<{ success: boolean; runId?: string; label?: string; error?: 'no-folder' | 'untrusted' | 'busy' | 'not-found' | 'bad-cwd' | 'spawn-failed' }>;
+    cancel: () => Promise<{ success: boolean }>;
+    onEvent: (cb: (ev: TestRunEvent) => void) => () => void;
   };
   debug?: {
     start: (req: { file: string; args?: string[]; stopOnEntry?: boolean }) => Promise<{ success: boolean; error?: string }>;

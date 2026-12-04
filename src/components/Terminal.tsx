@@ -9,7 +9,7 @@ import '../i18n/uiTextDev'; // gerçek terminal metinleri (gecikmeli yüklenen e
 import '../i18n/uiTextScm'; // Sorunlar sekmesi metinleri
 import { ProblemsPanel } from './ProblemsPanel';
 import { useProblems } from '../services/problems';
-import { dropPty, getPtyBuffer, pushPtyData } from '../services/ptyBus';
+import { dropPty, pushPtyData } from '../services/ptyBus';
 import { clearDebugConsole, useDebug } from '../services/debugStore';
 import { OutputPanel } from './OutputPanel';
 import { DebugConsolePanel } from './DebugConsolePanel';
@@ -481,7 +481,6 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
     </button>
   );
 
-  const readActiveOutput = useCallback(() => (active ? (active.kind === 'pty' ? getPtyBuffer(active.id) : active.output) : ''), [active]);
 
   const cursorShape = cursor === 'bar' ? 'bar' : cursor === 'underline' ? 'underline' : 'block';
   const inputStyle = { caretShape: cursorShape, caretColor: 'var(--color-zinc-100)' } as React.CSSProperties;
@@ -606,11 +605,7 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
           ) : tab === 'tests' ? (
             <TestPanel
               root={cwd ?? null}
-              sessionId={active?.id ?? null}
-              readOutput={readActiveOutput}
-              pipeTick={active?.output.length ?? 0}
               clearKey={testClear}
-              onShowTerminal={() => setTab('terminal')}
               onOpenFolder={onOpenFolder}
             />
           ) : !cwd && sessions.length === 0 ? (

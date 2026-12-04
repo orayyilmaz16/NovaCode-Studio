@@ -783,6 +783,7 @@ localHistory.register({ ipcMain, fromMain });
 let debugModule = null;
 let lspModule = null;
 let aiModule = null;
+let testrunModule = null; // Test paneli çalıştırıcısı (docs/brain/actions/testing.md)
 let mcpHost = null; // NovaCode'u MCP sunucusu olarak açan modül (kapalı gelir)
 let mcpManager = null; // MCP istemcisi (docs/brain/actions/mcp.md)
 let deferredLoaded = false;
@@ -792,6 +793,8 @@ function registerDeferredModules() {
   require('./electron-ext.cjs').register();
   require('./electron-update.cjs').register({ getWindow: () => mainWindow });
   require('./electron-analytics.cjs').register({ app, ipcMain, net }); // anonim, rızaya bağlı sayaç (docs/brain/actions/analytics.md)
+  testrunModule = require('./electron-testrun.cjs');
+  testrunModule.register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, isTrusted: () => trustModule.isTrusted(workspaceRoot) });
   debugModule = require('./electron-debug.cjs');
   debugModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   lspModule = require('./electron-lsp.cjs');
@@ -829,6 +832,7 @@ app.on('will-quit', () => {
   callIfFn(mcpManager, 'stopAll');
   callIfFn(mcpHost, 'stop');
   callIfFn(debugModule, 'killSync');
+  callIfFn(testrunModule, 'killSync');
   callIfFn(ptyModule, 'stopAll');
   callIfFn(ssh, 'disconnectAll');
   callIfFn(termModule, 'killAllSync');

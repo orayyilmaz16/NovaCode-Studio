@@ -436,3 +436,6 @@ Karar: Basma ölçeği yalnız düğme/bağlantı gibi tek başına basılan ö�
 
 ## 04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel model
 Karar: Debug/test açıklaması yalnız loopback Ollama ile yapılır; bulut sağlayıcıya gitmez. İzleme ifadeleri `throwOnSideEffect` ile değerlendirilir. Gerekçe: bağlam kullanıcı kodu ve değişken değerleri içerir (KVKK); izleme yanlışlıkla durumu değiştirmemeli.
+
+## 04.12.2026 — Testler ana süreçte, Test sekmesinde çalışır
+Karar: `electron-testrun.cjs` test betiğini kendisi çalıştırır (terminale yazılmaz); renderer yalnız görev etiketi gönderir, komutu ana süreç package.json/.nova/tasks.json'dan çözer (yalnız test adlı görev, klasör güveni şart, tek koşu, çıktı sınırı). Sonuç `testRunStore` ile sekme değişse de korunur. Gerekçe: terminal çıktısını ayrıştırmak kırılgandı; canlı, durdurulabilir koşu için kendi süreç denetimi gerekir. Veri yalnız yerel; YZ açıklaması yalnız yerel model. TS biçimlendirme `babel-ts` (#308).

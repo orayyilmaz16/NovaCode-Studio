@@ -336,6 +336,45 @@ export const DEV_TEXT = {
   pnlTestClear: {
     tr: "Sonucu temizle", en: "Clear result", de: "Ergebnis löschen", ru: "Очистить результат", ar: "مسح النتيجة", es: "Borrar resultado", fr: "Effacer le résultat", az: "Nəticəni təmizlə",
   },
+  pnlTestStop: {
+    tr: "Durdur", en: "Stop", de: "Stoppen", ru: "Остановить", ar: "إيقاف", es: "Detener", fr: "Arrêter", az: "Dayandır",
+  },
+  pnlTestRerun: {
+    tr: "Yeniden çalıştır", en: "Run again", de: "Erneut ausführen", ru: "Запустить снова", ar: "إعادة التشغيل", es: "Ejecutar de nuevo", fr: "Relancer", az: "Yenidən işə sal",
+  },
+  pnlTestWatch: {
+    tr: "Kaydedince yeniden çalıştır", en: "Re-run on save", de: "Beim Speichern erneut ausführen", ru: "Перезапускать при сохранении", ar: "إعادة التشغيل عند الحفظ", es: "Reejecutar al guardar", fr: "Relancer à l'enregistrement", az: "Yadda saxlayanda yenidən işə sal",
+  },
+  pnlTestViewResults: {
+    tr: "Sonuçlar", en: "Results", de: "Ergebnisse", ru: "Результаты", ar: "النتائج", es: "Resultados", fr: "Résultats", az: "Nəticələr",
+  },
+  pnlTestViewLog: {
+    tr: "Çıktı", en: "Output", de: "Ausgabe", ru: "Вывод", ar: "المخرجات", es: "Salida", fr: "Sortie", az: "Çıxış",
+  },
+  pnlTestCancelled: {
+    tr: "Durduruldu", en: "Stopped", de: "Gestoppt", ru: "Остановлено", ar: "تم الإيقاف", es: "Detenido", fr: "Arrêté", az: "Dayandırıldı",
+  },
+  pnlTestCrashed: {
+    tr: "Test çalıştırılamadı (çıkış kodu {c}). Çıktıya bak.", en: "Tests could not run (exit code {c}). Check the output.", de: "Tests konnten nicht laufen (Exit-Code {c}). Siehe Ausgabe.", ru: "Тесты не удалось запустить (код выхода {c}). Проверьте вывод.", ar: "تعذّر تشغيل الاختبارات (رمز الخروج {c}). راجع المخرجات.", es: "No se pudieron ejecutar las pruebas (código {c}). Revisa la salida.", fr: "Les tests n'ont pas pu s'exécuter (code {c}). Consultez la sortie.", az: "Testlər işləmədi (çıxış kodu {c}). Çıxışa bax.",
+  },
+  pnlTestTruncated: {
+    tr: "Çıktı çok uzun; başı kırpıldı.", en: "Output is very long; the start was trimmed.", de: "Ausgabe sehr lang; der Anfang wurde gekürzt.", ru: "Вывод очень длинный; начало обрезано.", ar: "المخرجات طويلة جدًا؛ تم اقتطاع البداية.", es: "La salida es muy larga; se recortó el inicio.", fr: "La sortie est très longue ; le début a été tronqué.", az: "Çıxış çox uzundur; əvvəli kəsildi.",
+  },
+  pnlTestNoLines: {
+    tr: "Henüz test satırı yok; çıktı geldikçe burada görünür.", en: "No test lines yet; they appear here as output arrives.", de: "Noch keine Testzeilen; sie erscheinen hier, sobald Ausgabe kommt.", ru: "Строк тестов пока нет; они появятся по мере вывода.", ar: "لا توجد أسطر اختبار بعد؛ ستظهر هنا عند وصول المخرجات.", es: "Aún no hay líneas de prueba; aparecerán aquí al llegar la salida.", fr: "Pas encore de lignes de test ; elles apparaîtront ici au fil de la sortie.", az: "Hələ test sətri yoxdur; çıxış gəldikcə burada görünəcək.",
+  },
+  pnlTestBusy: {
+    tr: "Başka bir test zaten çalışıyor.", en: "Another test run is already in progress.", de: "Es läuft bereits ein Testlauf.", ru: "Другой запуск тестов уже выполняется.", ar: "هناك تشغيل اختبار آخر قيد التنفيذ.", es: "Ya hay otra ejecución de pruebas en curso.", fr: "Un autre test est déjà en cours.", az: "Başqa test artıq işləyir.",
+  },
+  pnlTestUntrusted: {
+    tr: "Bu klasöre güvenmeden test çalıştırılamaz.", en: "Tests can't run until you trust this folder.", de: "Tests laufen erst, wenn du diesem Ordner vertraust.", ru: "Тесты не запустятся, пока вы не доверяете этой папке.", ar: "لا يمكن تشغيل الاختبارات قبل الوثوق بهذا المجلد.", es: "Las pruebas no se ejecutan hasta que confíes en esta carpeta.", fr: "Les tests ne se lancent pas tant que vous ne faites pas confiance à ce dossier.", az: "Bu qovluğa etibar etmədən testlər işləmir.",
+  },
+  pnlTestStartFail: {
+    tr: "Test başlatılamadı.", en: "Could not start the tests.", de: "Tests konnten nicht gestartet werden.", ru: "Не удалось запустить тесты.", ar: "تعذّر بدء الاختبارات.", es: "No se pudieron iniciar las pruebas.", fr: "Impossible de lancer les tests.", az: "Testləri başlatmaq olmadı.",
+  },
+  cmdRunTests: {
+    tr: "Testleri çalıştır", en: "Run tests", de: "Tests ausführen", ru: "Запустить тесты", ar: "تشغيل الاختبارات", es: "Ejecutar pruebas", fr: "Lancer les tests", az: "Testləri işə sal",
+  },
   rwTitle: {
     tr: "Uzak pencere aç", en: "Open a remote window", de: "Remote-Fenster öffnen", ru: "Открыть удалённое окно", ar: "فتح نافذة بعيدة", es: "Abrir una ventana remota", fr: "Ouvrir une fenêtre distante", az: "Uzaq pəncərə aç",
   },

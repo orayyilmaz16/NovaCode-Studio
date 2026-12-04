@@ -96,6 +96,15 @@ contextBridge.exposeInMainWorld('electronAPI', {
     }
   },
   // Hata ayıklayıcı (Node.js / V8 Inspector): kesme noktaları, adım adım, değişkenler
+  testrun: {
+    start: (label) => ipcRenderer.invoke('testrun:start', String(label)),
+    cancel: () => ipcRenderer.invoke('testrun:cancel'),
+    onEvent: (cb) => {
+      const h = (_e, ev) => cb(ev);
+      ipcRenderer.on('testrun:event', h);
+      return () => ipcRenderer.removeListener('testrun:event', h);
+    }
+  },
   debug: {
     start: (req) => ipcRenderer.invoke('dbg:start', req),
     stop: () => ipcRenderer.invoke('dbg:stop'),

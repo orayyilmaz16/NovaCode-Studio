@@ -4,11 +4,12 @@
 import type { CursorOptions, Plugin } from 'prettier';
 import type { PrettierConfig } from './formatConfig';
 
-type PluginKey = 'babel' | 'estree' | 'typescript' | 'postcss' | 'html' | 'markdown' | 'yaml';
+type PluginKey = 'babel' | 'estree' | 'postcss' | 'html' | 'markdown' | 'yaml';
 interface Spec { parser: string; plugins: PluginKey[] }
 
 const JS: Spec = { parser: 'babel', plugins: ['babel', 'estree'] };
-const TS: Spec = { parser: 'typescript', plugins: ['typescript', 'estree'] };
+// babel-ts: TypeScript'i ~2 MB'lık typescript eklentisi yerine babel ile ayrıştırır (çıktı aynı; paket bütçesi ve #308)
+const TS: Spec = { parser: 'babel-ts', plugins: ['babel', 'estree'] };
 const JSON_: Spec = { parser: 'json', plugins: ['babel', 'estree'] };
 const SPECS: Record<string, Spec> = {
   js: JS, jsx: JS, mjs: JS, cjs: JS,
@@ -32,7 +33,6 @@ export const prettierParserFor = (fileName: string): string | null => {
 const loaders: Record<PluginKey, () => Promise<Plugin>> = {
   babel: () => import('prettier/plugins/babel') as Promise<Plugin>,
   estree: () => import('prettier/plugins/estree') as Promise<Plugin>,
-  typescript: () => import('prettier/plugins/typescript') as Promise<Plugin>,
   postcss: () => import('prettier/plugins/postcss') as Promise<Plugin>,
   html: () => import('prettier/plugins/html') as Promise<Plugin>,
   markdown: () => import('prettier/plugins/markdown') as Promise<Plugin>,
