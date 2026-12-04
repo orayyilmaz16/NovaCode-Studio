@@ -3,12 +3,24 @@
 ## Unreleased
 
 ### tr
-- [feat] **Test sekmesinde canlı sonuçlar:** "Testleri çalıştır" (palet ve Çalıştır menüsü) artık terminale yazmaz; alttaki Test sekmesinde test satırları, sayaçlar, ilerleme ve süre gerçek zamanlı akar. Durdur, yeniden çalıştır, kaydedince yeniden çalıştır, başarısız testin ayrıntısı ve çıktı görünümü var
-- [fix] **Paket uyarıları (#308):** TS/TSX biçimlendirme `babel-ts` ile yapılır; 2 MB'lık Prettier TypeScript eklentisi artık yüklenmez
 
 ### en
-- [feat] **Live results in the Test tab:** "Run tests" (palette and Run menu) no longer types into the terminal; the bottom Test tab streams test lines, counters, progress and time in real time. Includes stop, run again, re-run on save, failure details and an output view
-- [fix] **Bundle warnings (#308):** TS/TSX formatting uses `babel-ts`; the 2 MB Prettier TypeScript plugin is no longer loaded
+
+## 1.18.1 - 04.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Test sekmesinde canlı sonuçlar:** "Testleri çalıştır" (palet ve Çalıştır menüsü) artık terminale yazmaz; alttaki Test sekmesinde test satırları, sayaçlar, ilerleme ve süre gerçek zamanlı akar. Durdur, yeniden çalıştır, kaydedince yeniden çalıştır, başarısız testin ayrıntısı ve çıktı görünümü var
+
+#### Düzeltmeler
+- **Paket uyarıları (#308):** TS/TSX biçimlendirme `babel-ts` ile yapılır; 2 MB'lık Prettier TypeScript eklentisi artık yüklenmez
+
+### English
+#### New features
+- **Live results in the Test tab:** "Run tests" (palette and Run menu) no longer types into the terminal; the bottom Test tab streams test lines, counters, progress and time in real time. Includes stop, run again, re-run on save, failure details and an output view
+
+#### Fixes
+- **Bundle warnings (#308):** TS/TSX formatting uses `babel-ts`; the 2 MB Prettier TypeScript plugin is no longer loaded
 
 ## 1.18.0 - 04.12.2026
 <!-- level: minor -->
