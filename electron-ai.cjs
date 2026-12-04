@@ -574,8 +574,19 @@ function cleanPersona(p) {
 // Akıllı başlık + takip önerileri (yerel Ollama, ek istek). Girdi: ilk kullanıcı iletisi (≤600) ve yanıt (≤1200), scrubSecrets'ten geçer.
 // Çıktı model tarafından üretilen metindir: JSON ayrıştırılır, kontrol karakteri/satır sonu atılır, uzunluk ve adet sınırlanır.
 const INSIGHT_MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,99}$/;
+// HTML etiketlerini regex yerine karakter taramasıyla atar (çok karakterli kalıplar yeniden oluşamaz; CodeQL js/incomplete-multi-character-sanitization).
+function stripTags(s) {
+  let out = '';
+  let inTag = false;
+  for (const ch of String(s)) {
+    if (ch === '<') inTag = true;
+    else if (ch === '>' && inTag) inTag = false;
+    else if (!inTag) out += ch;
+  }
+  return out;
+}
 function cleanLine(x, max) {
-  return String(x == null ? '' : x).replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f\u007f<>`]/g, ' ').replace(/\s+/g, ' ').replace(/^(?:\d{1,2}[.)]\s+|["'“”‘’\-•*\s])+|["'“”‘’.,;:!\s]+$/g, '').trim().slice(0, max);
+  return stripTags(x == null ? '' : x).replace(/[\u0000-\u001f\u007f<>`]/g, ' ').replace(/\s+/g, ' ').replace(/^(?:\d{1,2}[.)]\s+|["'“”‘’\-•*\s])+|["'“”‘’.,;:!\s]+$/g, '').trim().slice(0, max);
 }
 function parseInsight(text) {
   let obj = null;
