@@ -25,6 +25,8 @@ const { parseInsight } = ai._test;
   ok(p && p.followups.length === 3, 'en çok 3 öneri, tekrar ve çok kısa olanlar elenir', JSON.stringify(p));
   ok(p && p.followups.every((f) => !/[<>\n`]/.test(f)), 'öneride HTML/satır sonu yok', JSON.stringify(p));
   ok(parseInsight('metin {"title":"Ad","followups":[]} son') && parseInsight('metin {"title":"Ad","followups":[]} son').title === 'Ad', 'etrafında metin olan JSON ayıklanır');
+  ok(parseInsight('{"title":"2FA kurulumu","followups":["3. adımı göster"]}').title === '2FA kurulumu', 'başlıktaki rakam korunur (yalnız "1. " numaralandırması atılır)');
+  ok(parseInsight('{"title":"a","followups":["3. adımı göster"]}').followups[0] === 'adımı göster', 'öneri numaralandırması atılır');
   ok(parseInsight('geçersiz') === null && parseInsight('') === null && parseInsight('{"title":"","followups":[]}') === null, 'boş/geçersiz çıktı null');
   ok(parseInsight(JSON.stringify({ title: 'x'.repeat(200), followups: ['y'.repeat(200)] })).title.length === 60, 'başlık 60 karakterle sınırlı');
 

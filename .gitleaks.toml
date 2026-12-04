@@ -6,8 +6,9 @@ title = "NovaCode gitleaks"
 useDefault = true
 
 [allowlist]
-description = "Test fixture: sahte token (gerçek sır yok) ve RFC 6455 örnek Sec-WebSocket-Key"
+description = "Test fixture: sahte tokenlar (gerçek sır yok) ve RFC 6455 örnek Sec-WebSocket-Key"
 regexes = [
   '''abcd1234efgh5678''',
   '''dGhlIHNhbXBsZSBub25jZQ==''',
+  '''abcDEF1234567890abcdef''', # ai-insight testi: gizli değer maskeleme denemesi için sahte token
 ]

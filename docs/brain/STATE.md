@@ -241,7 +241,7 @@
 | `scripts/tests/ai-button.test.cjs` | 127 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
 | `scripts/tests/ai-complete.test.cjs` | 205 |
-| `scripts/tests/ai-insight.test.cjs` | 76 |
+| `scripts/tests/ai-insight.test.cjs` | 78 |
 | `scripts/tests/ai-persona.test.cjs` | 27 |
 | `scripts/tests/ai-security.test.cjs` | 84 |
 | `scripts/tests/ai-tools.test.cjs` | 73 |

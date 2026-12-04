@@ -575,7 +575,7 @@ function cleanPersona(p) {
 // Çıktı model tarafından üretilen metindir: JSON ayrıştırılır, kontrol karakteri/satır sonu atılır, uzunluk ve adet sınırlanır.
 const INSIGHT_MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,99}$/;
 function cleanLine(x, max) {
-  return String(x == null ? '' : x).replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f\u007f<>`]/g, ' ').replace(/\s+/g, ' ').replace(/^["'“”‘’\-•*\d.)\s]+|["'“”‘’.,;:!\s]+$/g, '').trim().slice(0, max);
+  return String(x == null ? '' : x).replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f\u007f<>`]/g, ' ').replace(/\s+/g, ' ').replace(/^(?:\d{1,2}[.)]\s+|["'“”‘’\-•*\s])+|["'“”‘’.,;:!\s]+$/g, '').trim().slice(0, max);
 }
 function parseInsight(text) {
   let obj = null;
