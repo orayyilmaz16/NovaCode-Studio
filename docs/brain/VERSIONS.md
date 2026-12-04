@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.17.1 | 04.12.2026 | patch | 1 fix, 1 improved: AI chat no longer freezes | [v1.17.1](../../release-notes/v1.17.1.md) |
 | v1.17.0 | 04.12.2026 | minor | 4 new, 1 improved: Tune the assistant to you | [v1.17.0](../../release-notes/v1.17.0.md) |
 | v1.16.1 | 03.12.2026 | patch | 1 new: MCP quick sidebar | [v1.16.1](../../release-notes/v1.16.1.md) |
 | v1.16.0 | 03.12.2026 | minor | 2 new, 1 fix: MCP: images and device code | [v1.16.0](../../release-notes/v1.16.0.md) |
