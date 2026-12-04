@@ -4,11 +4,17 @@
 
 ### tr
 
-- [improve] **Terminal paneli:** Panel artık editör kartının kenarlarına yapışık; yalnız üst köşeleri yuvarlatılmış, alt köşeleri editör kartının yarıçapını izliyor. Etkin sekme kutusu dikeyde tam ortalandı.
-
 ### en
 
-- [improve] **Terminal panel:** The panel is now flush with the editor card's edges; only its top corners are rounded, and its bottom corners follow the editor card's radius. The active tab box is now vertically centered.
+## 1.18.6 - 04.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Terminal paneli:** Panel artık editör kartının kenarlarına yapışık; yalnız üst köşeleri yuvarlatılmış, alt köşeleri editör kartının yarıçapını izliyor. Etkin sekme kutusu dikeyde tam ortalandı.
+
+### English
+#### Improvements
+- **Terminal panel:** The panel is now flush with the editor card's edges; only its top corners are rounded, and its bottom corners follow the editor card's radius. The active tab box is now vertically centered.
 
 ## 1.18.5 - 04.12.2026
 <!-- level: patch -->
