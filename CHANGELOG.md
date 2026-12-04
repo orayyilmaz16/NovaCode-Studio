@@ -4,15 +4,21 @@
 
 ### tr
 
-- [improve] **Terminal paneli:** Sekme çubuğu koyulaştı, panel yuvarlatılmış bir çerçeve içine alındı; etkin sekme yuvarlatılmış bir zeminle vurgulanır.
-- [improve] **Terminal sekmesi:** Etkin sekmenin köşe yarıçapı çerçeveyle iç içe uyumlu hale getirildi, sıkışma giderildi.
-- [improve] **Terminal sekmesi:** Üzerine gelince oluşan çift zemin kaldırıldı; sekme geçişinde görüntü bozulmuyor. Terminal çerçevesinin üst çizgisi kaldırıldı, panel editörden yuvarlatılmış bir çerçeveyle ayrılıyor.
-
 ### en
 
-- [improve] **Terminal panel:** The tab bar is darker, the panel sits inside a rounded frame, and the active tab is highlighted with a rounded background.
-- [improve] **Terminal tab:** The active tab's corner radius now nests evenly inside the frame, with no cramping.
-- [improve] **Terminal tab:** Removed the double background that appeared on hover, so tab switching no longer looks broken. The panel's top border is gone; the rounded frame now separates it from the editor.
+## 1.18.5 - 04.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Terminal paneli:** Sekme çubuğu koyulaştı, panel yuvarlatılmış bir çerçeve içine alındı; etkin sekme yuvarlatılmış bir zeminle vurgulanır.
+- **Terminal sekmesi:** Etkin sekmenin köşe yarıçapı çerçeveyle iç içe uyumlu hale getirildi, sıkışma giderildi.
+- **Terminal sekmesi:** Üzerine gelince oluşan çift zemin kaldırıldı; sekme geçişinde görüntü bozulmuyor. Terminal çerçevesinin üst çizgisi kaldırıldı, panel editörden yuvarlatılmış bir çerçeveyle ayrılıyor.
+
+### English
+#### Improvements
+- **Terminal panel:** The tab bar is darker, the panel sits inside a rounded frame, and the active tab is highlighted with a rounded background.
+- **Terminal tab:** The active tab's corner radius now nests evenly inside the frame, with no cramping.
+- **Terminal tab:** Removed the double background that appeared on hover, so tab switching no longer looks broken. The panel's top border is gone; the rounded frame now separates it from the editor.
 
 ## 1.18.4 - 04.12.2026
 <!-- level: patch -->

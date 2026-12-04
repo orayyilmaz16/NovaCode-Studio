@@ -4,8 +4,10 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.18.4** (patch, 04.12.2026) · notlar `release-notes/v1.18.4.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- İyileştirmeler: Panel sekmeleri VS Code gibi
+**Son sürüm v1.18.5** (patch, 04.12.2026) · notlar `release-notes/v1.18.5.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- İyileştirmeler: Terminal paneli
+- İyileştirmeler: Terminal sekmesi
+- İyileştirmeler: Terminal sekmesi
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
