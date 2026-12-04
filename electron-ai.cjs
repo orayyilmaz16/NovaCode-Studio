@@ -6,6 +6,7 @@
 // - Özel taban adres yalnız https:// veya yerel (localhost/127.0.0.1) http:// olabilir.
 const { ipcMain, app } = require('electron');
 const commitMsg = require('./electron-ai-commit.cjs');
+const aiSearch = require('./electron-ai-search.cjs');
 const crypto = require('crypto');
 const net = require('net');
 const path = require('path');
@@ -1167,6 +1168,28 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
   });
   ipcMain.handle('ai:commitMessageCancel', () => {
     if (commitAbort) commitAbort.abort();
+    return { success: true };
+  });
+
+  // AI arama: doğal dil sorgusu -> arama terimleri (yerel Ollama, yalnız loopback). Yalnız sorgu metni gider (scrub'lı); kod/yol gönderilmez, saklanmaz.
+  let searchAbort = null;
+  ipcMain.handle('ai:searchExpand', async (_e, query) => {
+    if (typeof query !== 'string') return { success: false, error: 'invalid' };
+    const base = safeBase('ollama').replace(/\/v1$/, '');
+    if (!isLoopback(base)) return { success: false, error: 'not-local' };
+    if (searchAbort) searchAbort.abort();
+    const ac = new AbortController();
+    searchAbort = ac;
+    try {
+      return await aiSearch.expandQuery({ base, query, signal: ac.signal, scrub: scrubSecrets });
+    } catch {
+      return { success: false, error: 'failed' };
+    } finally {
+      if (searchAbort === ac) searchAbort = null;
+    }
+  });
+  ipcMain.handle('ai:searchExpandCancel', () => {
+    if (searchAbort) searchAbort.abort();
     return { success: true };
   });
 

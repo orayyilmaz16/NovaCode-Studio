@@ -135,6 +135,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   search: {
     files: () => ipcRenderer.invoke('search:files'),
     text: (opts) => ipcRenderer.invoke('search:text', opts),
+    smart: (opts) => ipcRenderer.invoke('search:smart', opts),
     replace: (opts) => ipcRenderer.invoke('search:replace', opts),
     cancel: (id) => ipcRenderer.invoke('search:cancel', id)
   },
@@ -185,6 +186,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     explainCancel: () => ipcRenderer.invoke('ai:explainCancel'),
     commitMessage: (repoPath, opts) => ipcRenderer.invoke('ai:commitMessage', repoPath, opts),
     commitMessageCancel: () => ipcRenderer.invoke('ai:commitMessageCancel'),
+    searchExpand: (query) => ipcRenderer.invoke('ai:searchExpand', query),
+    searchExpandCancel: () => ipcRenderer.invoke('ai:searchExpandCancel'),
     onEvent: (callback) => {
       const listener = (_event, data) => callback(data);
       ipcRenderer.on('ai:event', listener);

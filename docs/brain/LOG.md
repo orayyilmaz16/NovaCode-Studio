@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 19:03 · auto/20261204-154358
+<!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLXByZWxv -->
+- Alan: [[ai-assistant]], [[security-kvkk]], [[search-palette]], [[testing]], [[ui-design]], [[i18n]]
+- Kod (12): `electron-ai.cjs`, `electron-preload.cjs`, `electron-search.cjs`, `scripts/tests/search-panel.test.cjs`, `src/App.tsx`, `src/components/SearchPanel.tsx`, `src/i18n/uiText.ts`, `src/types.ts`, `electron-ai-search.cjs`, `scripts/tests/ai-search.test.cjs`, `scripts/tests/search-smart.test.cjs`, `src/services/searchSmart.ts`
+- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/search-palette.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 18:51 · auto/20261204-154358
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsc3JjL2NvbXBvbmVu -->
 - Alan: [[security-kvkk]], [[ui-design]], [[i18n]], [[testing]]
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/security-kvkk.md`
 - Durum: ✓ yalnız belge değişti
-
-## 29.11.2026 13:17 · auto/20261129-101407
-<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
-- Alan: [[ai-assistant]], [[settings]], [[ui-design]]
-- Kod (5): `src/components/AIAssistant.tsx`, `src/components/CompletionMenu.tsx`, `src/components/SettingsPage.tsx`, `src/services/SettingsContext.tsx`, `src/services/extensionsService.ts`
-- Belge (5): `CHANGELOG.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/settings.md`
-- Durum: ✓ belgelendi

@@ -47,6 +47,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 
 ### Editör ve gezgin
 - **Monaco** (VS Code motoru): sözdizimi renklendirme, IntelliSense, bölünmüş editör, Sorunlar paneli, kayıtta biçimlendirme (varsayılan kapalı), kullanıcı snippet'leri, klavye kısayolu düzenleyici, zaman çizelgesi, test paneli.
+- **Akıllı arama:** Tam / Akıllı / AI modları; terim genişletme (Türkçe→İngilizce, eş anlamlılar), ilgi sırası (idf, kapsam, yakınlık, sık açılan dosyalar), terimleri tek dokunuşla aç/kapa, son aramalar. AI modu yalnız yerel Ollama kullanır ve yalnız arama metnini gönderir; kod ve dosya yolları bilgisayarından çıkmaz.
 - **Gezgin:** satır içi oluşturma ve yeniden adlandırma, sürükle-bırak taşıma, bulanık filtre (`ftree` → FileTree) ve sıralama, yerel "Önerilen" bölümü (sık, birlikte açılan ve Git'te değişen dosyalar; yalnız cihazda saklanır, dışarı gönderilmez), çöp kutusuna silme, `.gitignore` desenleri, dosya türü simgeleri, dosya sistemi izleyicisi (dışarıdan değişen dosyalar anında yenilenir).
 - **Arama ve palet:** `Ctrl+P` dosya, `Ctrl+Shift+P` komut, `Ctrl+G` satır, `$` snippet, `Ctrl+Shift+F` proje araması ve değiştirme.
 - **Yerel geçmiş:** dosya sürümleri bu cihazda tutulur (ayardan kapatılabilir, kapatınca silinir).

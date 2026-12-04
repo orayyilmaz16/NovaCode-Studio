@@ -32,6 +32,16 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     const hist = renderToString(el({ hasFolder: true }));
     ok(hist.includes('useState') && hist.includes('fetch('), 'son aramalar listelenir');
     ok(!hist.includes('a'.repeat(300)) && !/>x</.test(hist), 'çok kısa/çok uzun/geçersiz geçmiş kayıtları elenir');
+    // Modlar: kalıcı seçim okunur, mod seçici ve AI düğmesi çizilir; Tam modda değiştir düğmesi vardır
+    const exactHtml = renderToString(el({ hasFolder: true }));
+    ok(/aria-pressed="true"[^>]*>(?:<span[^>]*>)?[^<]*Tam|Exact/.test(exactHtml) && !/srAiPlaceholder/.test(exactHtml), 'varsayılan mod Tam (Exact) seçili');
+    store.set('nova.search.mode.v1', 'ai');
+    const aiHtml = renderToString(el({ hasFolder: true }));
+    ok(/Doğal dille sor|Ask in plain words/.test(aiHtml), 'AI modunda doğal dil yer tutucusu görünür');
+    ok(!/title="[^"]*(Değiştirme|Replace)[^"]*"[^>]*aria-expanded/.test(aiHtml), 'AI modunda değiştir açma düğmesi yok');
+    store.set('nova.search.mode.v1', 'bozuk');
+    ok(renderToString(el({ hasFolder: true })).length > 0, 'bozuk mod değeri Tam’a düşer, çökmez');
+    store.delete('nova.search.mode.v1');
     store.set('nova.search.history.v1', '{bozuk');
     ok(renderToString(el({ hasFolder: true })).length > 0, 'bozuk geçmiş verisi çökertmez');
   } finally {

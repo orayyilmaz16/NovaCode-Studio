@@ -574,6 +574,75 @@ export const UI_TEXT = {
   srHint: {
     tr: "Aramak için en az 2 karakter yaz.", en: "Type at least 2 characters to search.", de: "Gib mindestens 2 Zeichen ein.", ru: "Введите минимум 2 символа.", ar: "اكتب حرفين على الأقل للبحث.", es: "Escribe al menos 2 caracteres.", fr: "Saisis au moins 2 caractères.", az: "Axtarmaq üçün ən azı 2 simvol yaz.",
   },
+  srModeExact: {
+    tr: "Tam", en: "Exact", de: "Exakt", ru: "Точный", ar: "دقيق", es: "Exacto", fr: "Exact", az: "Dəqiq",
+  },
+  srModeSmart: {
+    tr: "Akıllı", en: "Smart", de: "Smart", ru: "Умный", ar: "ذكي", es: "Smart", fr: "Smart", az: "Ağıllı",
+  },
+  srModeAi: {
+    tr: "AI", en: "AI", de: "KI", ru: "ИИ", ar: "ذكاء", es: "IA", fr: "IA", az: "Sİ",
+  },
+  srModeExactTip: {
+    tr: "Yazdığın metni olduğu gibi ara (regex, tam sözcük, değiştir).", en: "Search the text exactly as typed (regex, whole word, replace).", de: "Den Text genau so suchen (Regex, ganzes Wort, Ersetzen).", ru: "Искать текст как есть (regex, слово целиком, замена).", ar: "ابحث عن النص كما كتبته (تعبير نمطي، كلمة كاملة، استبدال).", es: "Busca el texto tal cual (regex, palabra completa, reemplazar).", fr: "Chercher le texte tel quel (regex, mot entier, remplacer).", az: "Mətni olduğu kimi axtar (regex, tam söz, əvəz et).",
+  },
+  srModeSmartTip: {
+    tr: "Sorguyu terimlere ayırır, eş anlamlıları ekler ve dosyaları ilgi sırasına dizer.", en: "Splits the query into terms, adds synonyms and ranks files by relevance.", de: "Zerlegt die Anfrage in Begriffe, ergänzt Synonyme und sortiert Dateien nach Relevanz.", ru: "Разбивает запрос на термины, добавляет синонимы и ранжирует файлы по релевантности.", ar: "يقسّم الاستعلام إلى مصطلحات ويضيف مرادفات ويرتّب الملفات حسب الصلة.", es: "Divide la consulta en términos, añade sinónimos y ordena los archivos por relevancia.", fr: "Découpe la requête en termes, ajoute des synonymes et classe les fichiers par pertinence.", az: "Sorğunu terminlərə bölür, sinonimlər əlavə edir və faylları aidiyyətə görə sıralayır.",
+  },
+  srModeAiTip: {
+    tr: "Yerel yapay zekâ sorunu arama terimlerine çevirir (Enter). Yalnız sorgu metni bu bilgisayardaki Ollama’ya gider.", en: "Local AI turns your question into search terms (Enter). Only the query text goes to Ollama on this computer.", de: "Lokale KI wandelt deine Frage in Suchbegriffe um (Enter). Nur der Anfragetext geht an Ollama auf diesem Computer.", ru: "Локальный ИИ превращает вопрос в поисковые термины (Enter). Только текст запроса уходит в Ollama на этом компьютере.", ar: "يحوّل الذكاء الاصطناعي المحلي سؤالك إلى مصطلحات بحث (Enter). يُرسل نص الاستعلام فقط إلى Ollama على هذا الجهاز.", es: "La IA local convierte tu pregunta en términos de búsqueda (Enter). Solo el texto de la consulta va a Ollama en este equipo.", fr: "L’IA locale transforme ta question en termes de recherche (Entrée). Seul le texte de la requête va à Ollama sur cet ordinateur.", az: "Yerli süni intellekt sualını axtarış terminlərinə çevirir (Enter). Yalnız sorğu mətni bu kompüterdəki Ollama-ya gedir.",
+  },
+  srAiPlaceholder: {
+    tr: "Doğal dille sor: kullanıcı girişi nerede yapılıyor?", en: "Ask in plain words: where is user login handled?", de: "Frag in eigenen Worten: Wo wird der Login behandelt?", ru: "Спросите своими словами: где обрабатывается вход?", ar: "اسأل بلغتك: أين يُعالَج تسجيل الدخول؟", es: "Pregunta con tus palabras: ¿dónde se gestiona el inicio de sesión?", fr: "Demande avec tes mots : où la connexion est-elle gérée ?", az: "Öz sözlərinlə soruş: giriş harada həyata keçirilir?",
+  },
+  srAiThinking: {
+    tr: "Yapay zekâ terimleri hazırlıyor…", en: "AI is preparing search terms…", de: "KI bereitet Suchbegriffe vor…", ru: "ИИ готовит термины поиска…", ar: "يجهّز الذكاء الاصطناعي مصطلحات البحث…", es: "La IA prepara los términos…", fr: "L’IA prépare les termes…", az: "Süni intellekt terminləri hazırlayır…",
+  },
+  srAiDone: {
+    tr: "Terimler yapay zekâ ile genişletildi.", en: "Terms expanded with AI.", de: "Begriffe mit KI erweitert.", ru: "Термины расширены с помощью ИИ.", ar: "تم توسيع المصطلحات بالذكاء الاصطناعي.", es: "Términos ampliados con IA.", fr: "Termes enrichis par l’IA.", az: "Terminlər süni intellektlə genişləndirildi.",
+  },
+  srAiDown: {
+    tr: "Yerel yapay zekâ (Ollama) çalışmıyor; akıllı arama kullanıldı.", en: "Local AI (Ollama) is not running; smart search was used.", de: "Lokale KI (Ollama) läuft nicht; Smart-Suche wurde verwendet.", ru: "Локальный ИИ (Ollama) не запущен; использован умный поиск.", ar: "الذكاء الاصطناعي المحلي (Ollama) لا يعمل؛ تم استخدام البحث الذكي.", es: "La IA local (Ollama) no está activa; se usó la búsqueda smart.", fr: "L’IA locale (Ollama) ne tourne pas ; la recherche smart a été utilisée.", az: "Yerli süni intellekt (Ollama) işləmir; ağıllı axtarış istifadə olundu.",
+  },
+  srAiNoModel: {
+    tr: "Uygun yerel model yok; akıllı arama kullanıldı.", en: "No suitable local model; smart search was used.", de: "Kein passendes lokales Modell; Smart-Suche wurde verwendet.", ru: "Нет подходящей локальной модели; использован умный поиск.", ar: "لا يوجد نموذج محلي مناسب؛ تم استخدام البحث الذكي.", es: "No hay un modelo local adecuado; se usó la búsqueda smart.", fr: "Aucun modèle local adapté ; la recherche smart a été utilisée.", az: "Uyğun yerli model yoxdur; ağıllı axtarış istifadə olundu.",
+  },
+  srAiFailed: {
+    tr: "Yapay zekâ terim üretemedi; akıllı arama kullanıldı.", en: "AI could not produce terms; smart search was used.", de: "Die KI konnte keine Begriffe liefern; Smart-Suche wurde verwendet.", ru: "ИИ не смог подобрать термины; использован умный поиск.", ar: "تعذّر على الذكاء الاصطناعي إنتاج مصطلحات؛ تم استخدام البحث الذكي.", es: "La IA no pudo generar términos; se usó la búsqueda smart.", fr: "L’IA n’a pas pu produire de termes ; la recherche smart a été utilisée.", az: "Süni intellekt termin hazırlaya bilmədi; ağıllı axtarış istifadə olundu.",
+  },
+  srAiEnter: {
+    tr: "Yapay zekâ ile genişletmek için Enter’a bas.", en: "Press Enter to expand with AI.", de: "Mit Enter per KI erweitern.", ru: "Нажмите Enter, чтобы расширить с помощью ИИ.", ar: "اضغط Enter للتوسيع بالذكاء الاصطناعي.", es: "Pulsa Enter para ampliar con IA.", fr: "Appuie sur Entrée pour enrichir avec l’IA.", az: "Süni intellektlə genişləndirmək üçün Enter bas.",
+  },
+  srHintRegex: {
+    tr: "Regex olarak ara", en: "Search as regex", de: "Als Regex suchen", ru: "Искать как regex", ar: "ابحث كتعبير نمطي", es: "Buscar como regex", fr: "Chercher en regex", az: "Regex kimi axtar",
+  },
+  srHintWord: {
+    tr: "Tam sözcük", en: "Whole word", de: "Ganzes Wort", ru: "Слово целиком", ar: "كلمة كاملة", es: "Palabra completa", fr: "Mot entier", az: "Tam söz",
+  },
+  srHintFiles: {
+    tr: "Dosya adlarında da ara", en: "Also search file names", de: "Auch Dateinamen durchsuchen", ru: "Искать и в именах файлов", ar: "ابحث في أسماء الملفات أيضًا", es: "Buscar también en nombres de archivo", fr: "Chercher aussi dans les noms de fichiers", az: "Fayl adlarında da axtar",
+  },
+  srHintSmart: {
+    tr: "Akıllı ara", en: "Smart search", de: "Smart-Suche", ru: "Умный поиск", ar: "بحث ذكي", es: "Búsqueda smart", fr: "Recherche smart", az: "Ağıllı axtar",
+  },
+  srHintAi: {
+    tr: "AI ile ara", en: "Search with AI", de: "Mit KI suchen", ru: "Искать с ИИ", ar: "ابحث بالذكاء الاصطناعي", es: "Buscar con IA", fr: "Chercher avec l’IA", az: "Sİ ilə axtar",
+  },
+  srTermToggle: {
+    tr: "Terimi aç/kapat", en: "Toggle term", de: "Begriff ein/aus", ru: "Вкл/выкл термин", ar: "تفعيل/إيقاف المصطلح", es: "Activar/desactivar término", fr: "Activer/désactiver le terme", az: "Termini aç/bağla",
+  },
+  srFiles: {
+    tr: "Dosyalar", en: "Files", de: "Dateien", ru: "Файлы", ar: "الملفات", es: "Archivos", fr: "Fichiers", az: "Fayllar",
+  },
+  srMore: {
+    tr: "+{n} satır daha", en: "+{n} more lines", de: "+{n} weitere Zeilen", ru: "ещё {n} строк", ar: "+{n} أسطر أخرى", es: "+{n} líneas más", fr: "+{n} lignes de plus", az: "+{n} sətir daha",
+  },
+  srRelevance: {
+    tr: "İlgi", en: "Relevance", de: "Relevanz", ru: "Релевантность", ar: "الصلة", es: "Relevancia", fr: "Pertinence", az: "Aidiyyət",
+  },
+  srNoSmart: {
+    tr: "Eşleşen sonuç yok. Terimleri açıp kapatmayı ya da AI ile aramayı dene.", en: "No matches. Try toggling terms or searching with AI.", de: "Keine Treffer. Schalte Begriffe um oder suche mit KI.", ru: "Совпадений нет. Попробуйте включить/выключить термины или поиск с ИИ.", ar: "لا توجد نتائج. جرّب تفعيل المصطلحات أو البحث بالذكاء الاصطناعي.", es: "Sin resultados. Prueba a activar o desactivar términos o a buscar con IA.", fr: "Aucun résultat. Essaie d’activer ou désactiver des termes, ou cherche avec l’IA.", az: "Nəticə yoxdur. Terminləri aç/bağla və ya Sİ ilə axtar.",
+  },
   expFilterClear: {
     tr: "Filtreyi temizle", en: "Clear filter", de: "Filter löschen", ru: "Очистить фильтр", ar: "مسح التصفية", es: "Borrar filtro", fr: "Effacer le filtre", az: "Süzgəci təmizlə",
   },

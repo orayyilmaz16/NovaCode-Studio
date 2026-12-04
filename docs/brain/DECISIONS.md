@@ -445,3 +445,6 @@ Karar: Port listesi işletim sistemi araçlarından yerelde okunur; süreç sonl
 
 ## 04.12.2026 — Gezgin ve Arama: yerel akıllı özellikler, AI öneri yok
 Karar: Gezgin "Önerilen" bölümü ve Arama "son aramalar" yalnız cihazda (`localStorage`) çalışır; dosya yolu/arama metni 3. partiye gitmez. AI'lı öneri, dosya adlarını dışarı göndereceği için ayrı onay ve KVKK kararı gerektirir; şimdilik yapılmadı (kurucu yerel algoritmayı seçti). Dev sunucusu/izleyici kaynak dışı yolları (`.claude/worktrees`, `docs`, `*.md`...) izlemez.
+
+## 04.12.2026 — AI arama: yalnız yerel model, yalnız sorgu metni
+Karar: AI arama yerel Ollama'ya sorgu metnini gönderip arama terimi alır; arama ve sıralama yerelde yapılır, kod/yol/sonuç modele gitmez. Böylece yurt dışı aktarım ve 3. taraf yoktur (AI commit düğmesiyle aynı güven sınırı); ayrı açık rıza gerekmez. Bulut sağlayıcıya (OpenAI vb.) bağlanmaz. Gezgin "Önerilen" kararındaki (AI öneri yok) sınır korunur: dosya adları modele gönderilmez.
