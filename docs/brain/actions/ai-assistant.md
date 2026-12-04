@@ -139,3 +139,5 @@ Git panelindeki ✦ düğmesi sahnelenen değişikliklerden commit mesajı yazar
 
 ## Geçmiş sohbet işlemleri (04.12.2026)
 `busy` artık sohbet seçme/silme/toplu silmeyi kilitlemez (akış `sessionId/msgId` ile kendi sohbetine yazar). Akan sohbet silinirse önce `cancel` çağrılır; "sabitlenmemişleri sil" akan sohbeti korur.
+
+Satır silme onayı (`ChatSessions`): onay açılınca başlık gizlenir, satır "Silinsin mi? · Sohbeti sil · Vazgeç" etiketli düğmelerle dolar (`aiDeleteCancel`, 8 dil); "Sil" düğmesi odak alır.

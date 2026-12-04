@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 10:48 · main
+<!-- sig:c3JjL2NvbXBvbmVudHMvQ2hhdFNlc3Npb25zLnRz -->
+- Alan: [[ui-design]], [[i18n]]
+- Kod (2): `src/components/ChatSessions.tsx`, `src/i18n/uiTextAi.ts`
+- Belge (2): `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 10:36 · auto/20261204-073054
 <!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
 - Alan: [[ai-assistant]], [[ui-design]]
@@ -273,12 +280,5 @@
 <!-- sig:c2NyaXB0cy9xYS1zd2VlcC5tanMsfCxkb2NzL2Jy -->
 - Alan: [[ui-design]]
 - Kod (1): `scripts/qa-sweep.mjs`
-- Belge (1): `docs/brain/actions/autopilot.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 13:32 · auto/20261128-102807
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3Mvc3ByaW50LWNhZGVu -->
-- Alan: [[ci-cd]]
-- Kod (1): `.github/workflows/sprint-cadence.yml`
 - Belge (1): `docs/brain/actions/autopilot.md`
 - Durum: ✓ belgelendi
