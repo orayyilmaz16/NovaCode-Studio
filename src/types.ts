@@ -526,7 +526,8 @@ export interface ElectronBridge {
   openFileDialog: () => Promise<FileItem[]>;
   readDirectory: (dirPath: string) => Promise<FileItem[]>;
   /** Başarıda metin; çok büyük/ikili dosyada `{ success:false, error:'file-too-large' | 'binary-file' }`. */
-  readFile: (filePath: string) => Promise<string | ReadFileFailure>;
+  /** optional: dosya yoksa hata fırlatmaz (ana süreç günlüğüne düşmez), `{success:false}` döner */
+  readFile: (filePath: string, opts?: { maxBytes?: number; optional?: boolean }) => Promise<string | ReadFileFailure>;
   readDataUrl: (filePath: string) => Promise<{ success: boolean; dataUrl?: string; error?: string }>;
   /** Önizleme HTML'ini ayrı kökene (nova-preview://) yükler; kimlik döner (null: reddedildi/çok büyük). */
   previewPut?: (html: string) => Promise<string | null>;

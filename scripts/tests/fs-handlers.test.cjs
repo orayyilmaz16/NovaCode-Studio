@@ -93,6 +93,8 @@ function makeLink(target, linkPath, type) {
   ok((await h('fs:createFile', a)).success === true && read(a) === 'ilk', 'var olan dosya oluşturma ile silinmez');
   ok((await h('fs:writeFile', a, 'merhaba')).success === true && read(a) === 'merhaba', 'içeride yazma başarılı');
   ok((await h('fs:readFile', a)) === 'merhaba', 'içeride okuma başarılı');
+  ok((await h('fs:readFile', path.join(root, 'yok.json'), { optional: true })).success === false, 'isteğe bağlı okuma: dosya yoksa hata fırlatmaz');
+  ok(refused(await settle(() => h('fs:readFile', path.join(root, 'yok.json')))), 'isteğe bağlı değilse eksik dosya hata verir');
   ok((await h('fs:createFolder', path.join(root, 'yeni', 'derin'))).success === true && fs.statSync(path.join(root, 'yeni', 'derin')).isDirectory(), 'iç içe klasör oluşturulur');
   const listing = await h('fs:readDir', root);
   ok(Array.isArray(listing) && listing.some((e) => e.name === 'src' && e.type === 'folder'), 'çalışma klasörü listelenir');

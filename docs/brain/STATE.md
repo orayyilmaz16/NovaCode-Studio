@@ -48,7 +48,7 @@
 | `electron-gitignore.cjs` | 65 |
 | `electron-history.cjs` | 171 |
 | `electron-lsp.cjs` | 301 |
-| `electron-main.cjs` | 868 |
+| `electron-main.cjs` | 869 |
 | `electron-mcp-host.cjs` | 203 |
 | `electron-mcp-oauth.cjs` | 241 |
 | `electron-mcp-store.cjs` | 40 |
@@ -75,7 +75,7 @@
 |---|---|
 | `src/App.tsx` | 2657 |
 | `src/main.tsx` | 34 |
-| `src/types.ts` | 682 |
+| `src/types.ts` | 683 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -132,7 +132,7 @@
 | `src/components/StatusCursor.tsx` | 160 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 730 |
-| `src/components/TestPanel.tsx` | 218 |
+| `src/components/TestPanel.tsx` | 219 |
 | `src/components/ThinkingMenu.tsx` | 146 |
 | `src/components/TimelinePanel.tsx` | 151 |
 | `src/components/TrustDialog.tsx` | 54 |
@@ -263,7 +263,7 @@
 | `scripts/tests/docsync.test.cjs` | 53 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
 | `scripts/tests/formatter.test.cjs` | 158 |
-| `scripts/tests/fs-handlers.test.cjs` | 230 |
+| `scripts/tests/fs-handlers.test.cjs` | 232 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
 | `scripts/tests/git-hunks.test.cjs` | 176 |
