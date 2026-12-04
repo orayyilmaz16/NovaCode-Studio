@@ -418,3 +418,9 @@ Karar: (1) README gövdesi tam otomatik üretilemediği için **kapı** eklendi:
 
 ## 03.12.2026 — PRIVACY.md MCP ile güncellendi (kurucu onayıyla)
 Karar: Kurucu taslağı onayladı; PRIVACY.md (TR+EN, v1.16.1, 03.12.2026) MCP saklama satırları, MCP sunucusuna veri çıkışı, yapay zekâ ilişkisi (sampling/elicitation varsayılan kapalı), NovaCode'u MCP sunucusu olarak açma, KVKK m. 5/2-c dayanağı ve uzak sunucu için m. 9 yurt dışı aktarım notuyla genişledi. Neden: "kod hiçbir yere gönderilmez" beyanı MCP araç girdisi için artık eksikti. Açık: m. 9 atfı ve "bağımsız veri sorumlusu" ifadesi için hukuk danışmanı gözden geçirmesi önerildi. Kapsam: yalnız MCP; analitik bölümü değişmedi. Bağlantılı: [[mcp]], [[security-kvkk]].
+
+## 04.12.2026 — AI asistanı: kişiselleştirme ve bağlam şeffaflığı
+Karar: (1) Yanıt tarzı/ton/seviye/profil ayarları eklendi; yalnız yerel modele gider, stil-ton-seviye beyaz listeyle doğrulanır, profil 300 karakterle sınırlıdır. (2) Mesajla giden dosya/seçim giriş kutusunda hap olarak gösterilir ve tek tıkla kapatılır (kullanıcı ne gittiğini görsün). (3) Seçim varken seçime özel hızlı öneriler. (4) Yan panel hareketi mevcut jetonlarla (`ai-*` sınıfları), yeni gölge/degrade yok. Neden: asistanı kullanıcıya uydurmak ve veri akışını görünür kılmak; sunucu/bulut yok, KVKK etkisi değişmez.
+
+## 04.12.2026 — AI: model tabanlı başlık/öneri ve dil bazlı notlar (kurucu onayıyla)
+Karar: Kurucu, 04.12.2026'da önceki "başlık için modele ek istek atılmaz" ilkesinden sapmayı onayladı. (1) Yanıt sonrası yerel Ollama'ya tek ek istek: başlık + 3 devam sorusu (`ai:insight`); yalnız loopback, `scrubSecrets`, model adı doğrulaması, çıktı temizliği; `aiSmartInsight` ile kapatılır, kural tabanlı ad yedek kalır. (2) Dil bazlı kişiselleştirme: `aiPersonaLangNotes` içinden yalnız açık dosyanın diline uyan not gider. Neden: daha doğal başlık ve akışta ilerleme; KVKK etkisi: veri yine cihazdan çıkmaz (yerel), ek veri akışı yalnız ilk ileti + yanıt başı.

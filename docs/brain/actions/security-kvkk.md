@@ -26,6 +26,7 @@ Veri nedir? Amaç? Hukuki sebep? Saklama süresi? Yurt dışına aktarım var m�
 | Ortak düzenleme | Dosya içeriği | Kullanıcının ayarladığı sunucuya senkron | Kullanıcının sunucusunda | Kullanıcının seçimi |
 | Son klasörler | Klasör yolları | Kolay erişim | Yerelde (`userData`) | Yok |
 | Ayarlar | Tercihler | Kişiselleştirme | Yerelde (`localStorage`); dışa aktarım kullanıcının dosyası | Yok |
+| AI kişiselleştirme ve akıllı başlık | Yanıt tarzı/ton/seviye, profil notu (≤300), dile özel not (yalnız eşleşen, ≤200); başlık/öneri için sohbetin ilk iletisi (≤600) ve yanıt başı (≤1200, gizli değerler maskeli) | Yanıtı kullanıcıya uydurma; sohbet başlığı ve devam önerisi / kullanıcının açık tercihi (`aiSmartInsight` kapatılabilir) | Tercihler yerelde (`localStorage`); istekler saklanmaz | Yok (yalnız yerel Ollama, loopback) |
 | Uzak çalışma alanı (SSH) | Sunucu adı/adresi/portu, kullanıcı adı, anahtar dosya yolu, sunucu parmak izi; (saklanmaz) parola/parola cümlesi; uzak dosya içeriği | Kullanıcının istediği uzak bağlantı ve düzenleme | Profil ve parmak izi yerelde (`userData`), silinebilir; parola yalnız bellekte; dosya içeriği diske yazılmaz | Yalnız kullanıcının seçtiği sunucu (şifreli SSH); NovaCode'un 3. partisi yok |
 | Ortak düzenleme token'ı | Sunucu token'ı | Kullanıcının sunucusuna kimlik | Yerelde, şifreli (`safeStorage`); düz metin yok | Yok (yalnız kullanıcının sunucusuna gider) |
 

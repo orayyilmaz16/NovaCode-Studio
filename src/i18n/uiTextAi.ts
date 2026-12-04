@@ -581,6 +581,105 @@ export const AI_TEXT = {
   set_aiDictationModel: {
     tr: "Dikte modeli (panelden seçilir)", en: "Dictation model (chosen in the panel)", de: "Diktatmodell (im Panel gewählt)", ru: "Модель диктовки (выбирается в панели)", ar: "نموذج الإملاء (يُختار من اللوحة)", es: "Modelo de dictado (se elige en el panel)", fr: "Modèle de dictée (choisi dans le panneau)", az: "Diktə modeli (paneldən seçilir)",
   },
+  grpAiPersona: {
+    tr: "Kişiselleştirme", en: "Personalization", de: "Personalisierung", ru: "Персонализация", ar: "التخصيص", es: "Personalización", fr: "Personnalisation", az: "Fərdiləşdirmə",
+  },
+  set_aiPersonaStyle: {
+    tr: "Yanıt tarzı", en: "Response style", de: "Antwortstil", ru: "Стиль ответов", ar: "أسلوب الردود", es: "Estilo de respuesta", fr: "Style de réponse", az: "Cavab üslubu",
+  },
+  setDesc_aiPersonaStyle: {
+    tr: "Asistanın yanıt uzunluğunu ve ayrıntı düzeyini belirler. Her iki modda geçerlidir.", en: "Sets how long and detailed the assistant's answers are. Applies to both modes.", de: "Legt Länge und Detailgrad der Antworten fest. Gilt für beide Modi.", ru: "Задаёт длину и подробность ответов. Действует в обоих режимах.", ar: "يحدد طول الردود ومستوى تفصيلها. يسري في الوضعين.", es: "Define la longitud y el detalle de las respuestas. Vale para ambos modos.", fr: "Définit la longueur et le niveau de détail des réponses. Valable pour les deux modes.", az: "Cavabların uzunluğunu və detal səviyyəsini təyin edir. Hər iki rejimdə keçərlidir.",
+  },
+  optStyleConcise: {
+    tr: "Kısa", en: "Concise", de: "Knapp", ru: "Кратко", ar: "موجز", es: "Breve", fr: "Concis", az: "Qısa",
+  },
+  optStyleBalanced: {
+    tr: "Dengeli", en: "Balanced", de: "Ausgewogen", ru: "Сбалансированно", ar: "متوازن", es: "Equilibrado", fr: "Équilibré", az: "Balanslı",
+  },
+  optStyleDetailed: {
+    tr: "Ayrıntılı", en: "Detailed", de: "Ausführlich", ru: "Подробно", ar: "مفصّل", es: "Detallado", fr: "Détaillé", az: "Ətraflı",
+  },
+  set_aiPersonaTone: {
+    tr: "Ton", en: "Tone", de: "Ton", ru: "Тон", ar: "النبرة", es: "Tono", fr: "Ton", az: "Ton",
+  },
+  setDesc_aiPersonaTone: {
+    tr: "Asistanın konuşma üslubu: samimi, nötr veya resmi.", en: "The assistant's voice: friendly, neutral or formal.", de: "Sprechstil des Assistenten: freundlich, neutral oder formell.", ru: "Манера общения ассистента: дружелюбная, нейтральная или официальная.", ar: "أسلوب حديث المساعد: ودّي أو محايد أو رسمي.", es: "El estilo del asistente: cercano, neutro o formal.", fr: "Le ton de l'assistant : amical, neutre ou formel.", az: "Köməkçinin danışıq tərzi: səmimi, neytral və ya rəsmi.",
+  },
+  optToneFriendly: {
+    tr: "Samimi", en: "Friendly", de: "Freundlich", ru: "Дружелюбный", ar: "ودّي", es: "Cercano", fr: "Amical", az: "Səmimi",
+  },
+  optToneNeutral: {
+    tr: "Nötr", en: "Neutral", de: "Neutral", ru: "Нейтральный", ar: "محايد", es: "Neutro", fr: "Neutre", az: "Neytral",
+  },
+  optToneFormal: {
+    tr: "Resmi", en: "Formal", de: "Formell", ru: "Официальный", ar: "رسمي", es: "Formal", fr: "Formel", az: "Rəsmi",
+  },
+  set_aiPersonaLevel: {
+    tr: "Deneyim seviyen", en: "Your experience level", de: "Dein Erfahrungsstand", ru: "Твой уровень опыта", ar: "مستوى خبرتك", es: "Tu nivel de experiencia", fr: "Ton niveau d'expérience", az: "Təcrübə səviyyən",
+  },
+  setDesc_aiPersonaLevel: {
+    tr: "Yeni başlayana terimleri açıklar, deneyliye doğrudan teknik ayrıntıya girer.", en: "Explains terms to beginners and goes straight to technical detail for experts.", de: "Erklärt Einsteigern Begriffe, geht bei Profis direkt ins Detail.", ru: "Новичкам объясняет термины, опытным сразу даёт технические детали.", ar: "يشرح المصطلحات للمبتدئ ويدخل في التفاصيل التقنية مباشرة للخبير.", es: "Explica los términos a quien empieza y va al detalle técnico con quien ya sabe.", fr: "Explique les termes aux débutants et va droit au détail technique pour les experts.", az: "Yeni başlayana terminləri izah edir, təcrübəliyə birbaşa texniki detala keçir.",
+  },
+  optLevelBeginner: {
+    tr: "Yeni başlıyorum", en: "Beginner", de: "Einsteiger", ru: "Новичок", ar: "مبتدئ", es: "Principiante", fr: "Débutant", az: "Yeni başlayıram",
+  },
+  optLevelIntermediate: {
+    tr: "Orta", en: "Intermediate", de: "Fortgeschritten", ru: "Средний", ar: "متوسط", es: "Intermedio", fr: "Intermédiaire", az: "Orta",
+  },
+  optLevelExpert: {
+    tr: "Deneyimli", en: "Expert", de: "Experte", ru: "Эксперт", ar: "خبير", es: "Experto", fr: "Expert", az: "Təcrübəli",
+  },
+  set_aiPersonaProfile: {
+    tr: "Hakkında / tercihlerin", en: "About you / preferences", de: "Über dich / Vorlieben", ru: "О тебе / предпочтения", ar: "نبذة عنك / تفضيلاتك", es: "Sobre ti / preferencias", fr: "À propos de toi / préférences", az: "Haqqında / seçimlərin",
+  },
+  setDesc_aiPersonaProfile: {
+    tr: "Kısa bir not (ör. \"React ve TypeScript kullanıyorum, 2 boşluk girinti\"). Her istekle yalnız yerel modele gider, cihazdan çıkmaz. Kişisel veri yazma.", en: "A short note (e.g. \"I use React and TypeScript, 2-space indent\"). Sent with each request to the local model only; it never leaves your device. Don't write personal data.", de: "Eine kurze Notiz (z. B. \"Ich nutze React und TypeScript, 2 Leerzeichen\"). Geht bei jeder Anfrage nur ans lokale Modell, nie vom Gerät. Keine persönlichen Daten eintragen.", ru: "Короткая заметка (напр. «Использую React и TypeScript, отступ 2 пробела»). Уходит только в локальную модель, с устройства не выходит. Не пиши личные данные.", ar: "ملاحظة قصيرة (مثل «أستخدم React وTypeScript بمسافتين»). تُرسل مع كل طلب إلى النموذج المحلي فقط ولا تغادر جهازك. لا تكتب بيانات شخصية.", es: "Una nota breve (p. ej. «Uso React y TypeScript, sangría de 2 espacios»). Va solo al modelo local con cada petición y no sale del dispositivo. No escribas datos personales.", fr: "Une courte note (ex. « J'utilise React et TypeScript, indentation de 2 espaces »). Envoyée uniquement au modèle local, elle ne quitte pas l'appareil. N'écris pas de données personnelles.", az: "Qısa qeyd (məs. «React və TypeScript işlədirəm, 2 boşluq girinti»). Hər sorğu ilə yalnız yerli modelə gedir, cihazdan çıxmır. Şəxsi məlumat yazma.",
+  },
+  set_aiContextPreview: {
+    tr: "Gönderilecek bağlamı göster", en: "Show the context to be sent", de: "Zu sendenden Kontext anzeigen", ru: "Показывать отправляемый контекст", ar: "إظهار السياق الذي سيُرسل", es: "Mostrar el contexto que se enviará", fr: "Afficher le contexte envoyé", az: "Göndəriləcək konteksti göstər",
+  },
+  setDesc_aiContextPreview: {
+    tr: "Giriş kutusunun üstünde, mesajla birlikte gidecek dosya veya seçimi gösterir; tıklayarak bağlamı kapatabilirsin.", en: "Shows above the input which file or selection goes with your message; click it to turn context off.", de: "Zeigt über dem Eingabefeld, welche Datei oder Auswahl mitgeht; per Klick schaltest du den Kontext aus.", ru: "Над полем ввода показывает, какой файл или выделение уйдёт с сообщением; по клику контекст отключается.", ar: "يعرض فوق حقل الإدخال الملف أو التحديد المرافق لرسالتك؛ انقر لإيقاف السياق.", es: "Muestra sobre el cuadro qué archivo o selección acompaña al mensaje; haz clic para desactivar el contexto.", fr: "Affiche au-dessus de la saisie le fichier ou la sélection joint au message ; clique pour désactiver le contexte.", az: "Giriş qutusunun üstündə mesajla gedəcək fayl və ya seçimi göstərir; klikləyib konteksti söndürə bilərsən.",
+  },
+  aiCtxSel: {
+    tr: "{n} satır seçili", en: "{n} lines selected", de: "{n} Zeilen markiert", ru: "Выделено строк: {n}", ar: "{n} أسطر محددة", es: "{n} líneas seleccionadas", fr: "{n} lignes sélectionnées", az: "{n} sətir seçilib",
+  },
+  aiCtxFile: {
+    tr: "dosya başı", en: "start of file", de: "Dateianfang", ru: "начало файла", ar: "بداية الملف", es: "inicio del archivo", fr: "début du fichier", az: "faylın əvvəli",
+  },
+  aiCtxOn: {
+    tr: "Bu mesajla yerel modele gider. Kapatmak için tıkla.", en: "Goes to the local model with this message. Click to turn off.", de: "Geht mit dieser Nachricht ans lokale Modell. Klicken zum Ausschalten.", ru: "Уйдёт в локальную модель вместе с сообщением. Нажми, чтобы отключить.", ar: "يُرسل إلى النموذج المحلي مع هذه الرسالة. انقر للإيقاف.", es: "Va al modelo local con este mensaje. Haz clic para desactivar.", fr: "Part vers le modèle local avec ce message. Clique pour désactiver.", az: "Bu mesajla yerli modelə gedir. Söndürmək üçün klikləyin.",
+  },
+  aiCtxOff: {
+    tr: "Bağlam kapalı: yalnız yazdığın metin gider. Açmak için tıkla.", en: "Context off: only what you type is sent. Click to turn on.", de: "Kontext aus: nur dein Text wird gesendet. Klicken zum Einschalten.", ru: "Контекст отключён: уходит только твой текст. Нажми, чтобы включить.", ar: "السياق متوقف: يُرسل نصك فقط. انقر للتشغيل.", es: "Contexto desactivado: solo se envía lo que escribes. Haz clic para activarlo.", fr: "Contexte désactivé : seul ton texte est envoyé. Clique pour l'activer.", az: "Kontekst söndürülüb: yalnız yazdığın mətn gedir. Yandırmaq üçün klikləyin.",
+  },
+  aiSelExplain: {
+    tr: "Seçili kodu açıkla", en: "Explain the selected code", de: "Erkläre den markierten Code", ru: "Объясни выделенный код", ar: "اشرح الكود المحدد", es: "Explica el código seleccionado", fr: "Explique le code sélectionné", az: "Seçilmiş kodu izah et",
+  },
+  aiSelBugs: {
+    tr: "Seçimdeki hataları bul", en: "Find bugs in the selection", de: "Finde Fehler in der Auswahl", ru: "Найди ошибки в выделении", ar: "ابحث عن الأخطاء في التحديد", es: "Busca errores en la selección", fr: "Trouve les bugs dans la sélection", az: "Seçimdəki xətaları tap",
+  },
+  aiSelSimplify: {
+    tr: "Seçimi sadeleştir", en: "Simplify the selection", de: "Vereinfache die Auswahl", ru: "Упрости выделенное", ar: "بسّط التحديد", es: "Simplifica la selección", fr: "Simplifie la sélection", az: "Seçimi sadələşdir",
+  },
+  aiSelDoc: {
+    tr: "Seçime yorum ekle", en: "Document the selection", de: "Dokumentiere die Auswahl", ru: "Задокументируй выделенное", ar: "وثّق التحديد", es: "Documenta la selección", fr: "Documente la sélection", az: "Seçimə şərh əlavə et",
+  },
+  set_aiSmartInsight: {
+    tr: "Akıllı başlık ve devam önerileri", en: "Smart title and follow-up suggestions", de: "Intelligenter Titel und Folgevorschläge", ru: "Умный заголовок и подсказки продолжения", ar: "عنوان ذكي واقتراحات المتابعة", es: "Título inteligente y sugerencias de seguimiento", fr: "Titre intelligent et suggestions de suite", az: "Ağıllı başlıq və davam təklifləri",
+  },
+  setDesc_aiSmartInsight: {
+    tr: "Her yanıttan sonra yerel modele kısa bir ek istek atar: sohbet başlığı ve 3 devam sorusu üretir. Yalnız ilk mesajın ve yanıtın başı yerel Ollama'ya gider, cihazdan çıkmaz. Kapatırsan başlık kural tabanlı, yerelde ve ek istek olmadan kurulur.", en: "After each reply a short extra request goes to the local model to make a chat title and 3 follow-up questions. Only the first message and the start of the reply go to local Ollama and never leave your device. If off, the title is built by local rules with no extra request.", de: "Nach jeder Antwort geht eine kurze Zusatzanfrage ans lokale Modell: Chat-Titel und 3 Folgefragen. Nur die erste Nachricht und der Anfang der Antwort gehen an das lokale Ollama und verlassen nie das Gerät. Aus: Titel per lokaler Regel, ohne Zusatzanfrage.", ru: "После каждого ответа в локальную модель уходит короткий доп. запрос: заголовок чата и 3 уточняющих вопроса. В локальный Ollama попадают только первое сообщение и начало ответа, с устройства они не уходят. Если выключено, заголовок строится локальными правилами без доп. запроса.", ar: "بعد كل رد يُرسل طلب إضافي قصير إلى النموذج المحلي لإنشاء عنوان للمحادثة و3 أسئلة متابعة. يصل إلى Ollama المحلي فقط أول رسالة وبداية الرد ولا يغادران جهازك. عند الإيقاف يُبنى العنوان بقواعد محلية دون طلب إضافي.", es: "Tras cada respuesta se envía una petición breve al modelo local para crear un título y 3 preguntas de seguimiento. Solo el primer mensaje y el inicio de la respuesta van a Ollama local y no salen del dispositivo. Si lo apagas, el título se crea con reglas locales sin petición extra.", fr: "Après chaque réponse, une courte requête supplémentaire va au modèle local pour créer un titre et 3 questions de suite. Seuls le premier message et le début de la réponse vont à Ollama local et ne quittent pas l'appareil. Désactivé : titre par règles locales, sans requête en plus.", az: "Hər cavabdan sonra yerli modelə qısa əlavə sorğu gedir: söhbət başlığı və 3 davam sualı yaradır. Yalnız ilk mesaj və cavabın əvvəli yerli Ollama-ya gedir, cihazdan çıxmır. Söndürsən başlıq yerli qaydalarla, əlavə sorğusuz qurulur.",
+  },
+  set_aiPersonaLangNotes: {
+    tr: "Dile özel notlar", en: "Per-language notes", de: "Sprachspezifische Notizen", ru: "Заметки по языкам", ar: "ملاحظات لكل لغة", es: "Notas por lenguaje", fr: "Notes par langage", az: "Dilə görə qeydlər",
+  },
+  setDesc_aiPersonaLangNotes: {
+    tr: "\"dil: not; dil2: not\" biçiminde (ör. \"python: tip ipuçları kullan; ts: strict, 2 boşluk\"). Yalnız açık dosyanın diline uyan not modele gider. Kişisel veri yazma.", en: "Format \"language: note; language2: note\" (e.g. \"python: use type hints; ts: strict, 2 spaces\"). Only the note matching the open file's language goes to the model. Don't write personal data.", de: "Format \"Sprache: Notiz; Sprache2: Notiz\" (z. B. \"python: Typhinweise nutzen; ts: strict, 2 Leerzeichen\"). Nur die zur geöffneten Datei passende Notiz geht ans Modell. Keine persönlichen Daten eintragen.", ru: "Формат «язык: заметка; язык2: заметка» (напр. «python: используй аннотации типов; ts: strict, 2 пробела»). В модель уходит только заметка для языка открытого файла. Не пиши личные данные.", ar: "بالصيغة «اللغة: ملاحظة؛ لغة2: ملاحظة» (مثل «python: استخدم تلميحات الأنواع؛ ts: strict، مسافتان»). تُرسل إلى النموذج فقط الملاحظة المطابقة للغة الملف المفتوح. لا تكتب بيانات شخصية.", es: "Formato «lenguaje: nota; lenguaje2: nota» (p. ej. «python: usa type hints; ts: strict, 2 espacios»). Solo la nota del lenguaje del archivo abierto va al modelo. No escribas datos personales.", fr: "Format « langage : note ; langage2 : note » (ex. « python : utilise les type hints ; ts : strict, 2 espaces »). Seule la note du langage du fichier ouvert va au modèle. N'écris pas de données personnelles.", az: "«dil: qeyd; dil2: qeyd» formatında (məs. «python: tip işarələrindən istifadə et; ts: strict, 2 boşluq»). Modelə yalnız açıq faylın dilinə uyğun qeyd gedir. Şəxsi məlumat yazma.",
+  },
+  aiFollowups: {
+    tr: "Devam önerileri", en: "Follow-up suggestions", de: "Folgevorschläge", ru: "Подсказки продолжения", ar: "اقتراحات المتابعة", es: "Sugerencias de seguimiento", fr: "Suggestions de suite", az: "Davam təklifləri",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;
