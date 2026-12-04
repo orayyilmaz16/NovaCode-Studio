@@ -4,9 +4,8 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.17.1** (patch, 04.12.2026) · notlar `release-notes/v1.17.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Düzeltmeler: Yapay zekâ sohbeti artık donmuyor
-- İyileştirmeler: Akıcı gerçek zamanlı yanıt
+**Son sürüm v1.17.2** (patch, 04.12.2026) · notlar `release-notes/v1.17.2.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: Geçmiş sohbetlerde işlem engeli kalktı
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
