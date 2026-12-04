@@ -6,10 +6,12 @@ interface ResizeHandleProps {
   /** Her harekette farkı (px) bildirir. */
   onResize: (delta: number) => void;
   title?: string;
+  /** Çift tıklama / Home: varsayılan boyuta dön. */
+  onReset?: () => void;
 }
 
 // Pointer olaylarıyla sürükleme. Pointer yakalandığı için fare panelin dışına çıksa da çalışır.
-export const ResizeHandle: React.FC<ResizeHandleProps> = ({ direction, onResize, title }) => {
+export const ResizeHandle: React.FC<ResizeHandleProps> = ({ direction, onResize, title, onReset }) => {
   const last = useRef<number | null>(null);
   const isH = direction === 'horizontal';
 
@@ -18,6 +20,17 @@ export const ResizeHandle: React.FC<ResizeHandleProps> = ({ direction, onResize,
       role="separator"
       aria-orientation={isH ? 'vertical' : 'horizontal'}
       title={title}
+      tabIndex={0}
+      onDoubleClick={() => onReset?.()}
+      onKeyDown={(e) => {
+        // Ok tuşları 16 px (Shift: 48 px) boyutlandırır; Home varsayılana döner
+        const step = e.shiftKey ? 48 : 16;
+        const dec = isH ? 'ArrowLeft' : 'ArrowUp';
+        const inc = isH ? 'ArrowRight' : 'ArrowDown';
+        if (e.key === dec) { e.preventDefault(); onResize(-step); }
+        else if (e.key === inc) { e.preventDefault(); onResize(step); }
+        else if (e.key === 'Home' && onReset) { e.preventDefault(); onReset(); }
+      }}
       onPointerDown={(e) => {
         last.current = isH ? e.clientX : e.clientY;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -37,7 +50,7 @@ export const ResizeHandle: React.FC<ResizeHandleProps> = ({ direction, onResize,
         document.body.style.cursor = '';
         delete document.documentElement.dataset.resizing;
       }}
-      className={`shrink-0 group relative z-10 ${
+      className={`shrink-0 group relative z-10 outline-none focus-visible:[&_.resize-line]:opacity-100 ${
         isH ? 'w-1.5 cursor-col-resize' : 'h-1.5 cursor-row-resize'
       }`}
     >

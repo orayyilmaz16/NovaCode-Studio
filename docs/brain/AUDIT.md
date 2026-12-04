@@ -13,7 +13,7 @@ Son tarama: 04.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `PERF-LS-WRITE` src/components/SearchPanel.tsx, `SEC-IPC-NOEVT` electron-ai.cjs
+- Yeni/artan: yok
 - Giderilen: yok
 
 ## Güvenlik
@@ -53,7 +53,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-LS-WRITE | `src/components/GithubAccount.tsx:28` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/GitPanel.tsx:196,215,227` | localStorage yazımı: sık tetikleniyorsa debounce et (3×) |
 | düşük | PERF-LS-WRITE | `src/components/ResizableBody.tsx:20` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-LS-WRITE | `src/components/ResizeHandle.tsx:63` | localStorage yazımı: sık tetikleniyorsa debounce et |
+| düşük | PERF-LS-WRITE | `src/components/ResizeHandle.tsx:76` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:40,110` | localStorage yazımı: sık tetikleniyorsa debounce et (2×) |
 | düşük | PERF-LS-WRITE | `src/services/aiClient.ts:132` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/collabRoom.ts:32,45,58` | localStorage yazımı: sık tetikleniyorsa debounce et (3×) |
@@ -101,4 +101,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2658, `electron-ai.cjs` 1249, `src/i18n/uiTextTheme.ts` 1242, `src/components/GitPanel.tsx` 1130, `electron-mcp.cjs` 1100, `src/components/FileTree.tsx` 1020
-- Üretim paketi (dist varsa): toplam JS 4641 KB; en büyük: index-nbugk3ht.js 658 KB, PtyView-DipNvgSB.js 327 KB, babel-Bv3JmMBO.js 309 KB, markdown-BhVWwMj5.js 270 KB
+- Üretim paketi (dist varsa): toplam JS 4642 KB; en büyük: index-COUbr64C.js 658 KB, PtyView-DLVwq6a1.js 327 KB, babel-Bv3JmMBO.js 309 KB, markdown-BhVWwMj5.js 270 KB

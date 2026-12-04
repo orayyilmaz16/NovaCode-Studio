@@ -23,7 +23,7 @@ const Icon: React.FC<{ src?: string; size?: number }> = ({ src, size = 36 }) =>
     <div style={{ width: size, height: size }} className="rounded bg-zinc-800 flex items-center justify-center shrink-0"><Puzzle size={size / 2.2} className="text-zinc-500" /></div>
   );
 
-const btn = 'h-6 px-2 rounded text-[11px] flex items-center justify-center gap-1 whitespace-nowrap transition-colors disabled:opacity-50';
+const btn = 'h-6 px-2 max-w-full rounded text-[11px] flex items-center justify-center gap-1 whitespace-nowrap transition-colors disabled:opacity-50 [&>span]:truncate';
 
 export const ExtensionsPanel: React.FC = () => {
   const { set: setSetting } = useSettingsActions();
@@ -88,7 +88,7 @@ export const ExtensionsPanel: React.FC = () => {
   if (!api) return <div className="p-4 text-[12px] text-zinc-400">{t('extDesktopOnly')}</div>;
 
   const isInstalled = (id: string) => installed.some((e) => e.id === id);
-  const seg = (on: boolean) => `flex-1 h-6 text-[12px] rounded transition-colors ${on ? 'bg-nv-active text-zinc-50' : 'text-zinc-400 hover:bg-nv-hover'}`;
+  const seg = (on: boolean) => `flex-1 min-w-0 truncate px-1 h-6 text-[11.5px] @min-[240px]/sp:text-[12px] rounded transition-colors ${on ? 'bg-nv-active text-zinc-50' : 'text-zinc-400 hover:bg-nv-hover'}`;
 
   // ---------- Ayrıntı görünümü ----------
   if (detail) {
@@ -180,8 +180,8 @@ export const ExtensionsPanel: React.FC = () => {
 
   return (
     <div className="flex flex-col h-full min-h-0 text-[12px]">
-      <div className="h-9 flex items-center ps-4 text-[11px] uppercase tracking-wide text-zinc-400 shrink-0">{t('extTitle')}</div>
-      <div className="px-3 pb-2 space-y-2 shrink-0">
+      <div className="h-9 flex items-center ps-3 @min-[240px]/sp:ps-4 pe-2 text-[11px] uppercase tracking-wide text-zinc-400 shrink-0 min-w-0"><span className="truncate">{t('extTitle')}</span></div>
+      <div className="px-2 @min-[240px]/sp:px-3 pb-2 space-y-2 shrink-0 min-w-0">
         <div className="flex gap-1 p-0.5 rounded bg-nv-input/60">
           <button className={seg(tab === 'installed')} onClick={() => setTab('installed')}>{t('extInstalled')}{installed.length ? ` (${installed.length})` : ''}</button>
           <button className={seg(tab === 'store')} onClick={() => setTab('store')}>{t('extStore')}</button>
@@ -209,7 +209,7 @@ export const ExtensionsPanel: React.FC = () => {
         {msg && <p className="text-amber-300 leading-snug">{msg}</p>}
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 pb-2">
+      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-1.5 @min-[240px]/sp:px-2 pb-2">
         {tab === 'installed' && (
           installed.length === 0 ? (
             <p className="px-2 text-zinc-500 leading-relaxed">{t('extNoInstalled')}</p>

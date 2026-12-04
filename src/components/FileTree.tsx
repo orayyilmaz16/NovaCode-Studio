@@ -741,13 +741,13 @@ export const FileTree: React.FC<FileTreeProps> = ({
   return (
     <div className="flex flex-col h-full min-w-0 bg-nv-side text-zinc-300 select-none">
       {/* Başlık + araç çubuğu */}
-      <div className="flex items-center justify-between h-9 ps-4 pe-1.5 shrink-0 gap-1">
+      <div className="flex items-center justify-between h-9 ps-3 @min-[240px]/sp:ps-4 pe-1 @min-[240px]/sp:pe-1.5 shrink-0 gap-1">
         <span className="text-[11px] uppercase tracking-wide text-zinc-400 truncate min-w-0">{t('actExplorer')}</span>
         <div className="flex items-center shrink-0">
-          <button {...tool(t('newFile'))} aria-label={t('newFile')} onClick={() => startCreate(false)} className="icon-btn"><FilePlus size={15} /></button>
-          <button {...tool(t('expNewFolder'))} aria-label={t('expNewFolder')} onClick={() => startCreate(true)} className="icon-btn"><FolderPlus size={15} /></button>
-          <button {...tool(t('expRefresh'))} aria-label={t('expRefresh')} onClick={() => !noFolder && onRefresh()} className="icon-btn"><RefreshCw size={14} /></button>
-          <button {...tool(`${t('expFilter')} (Ctrl+F)`)} aria-label={t('expFilter')} data-active={filterOpen || filtering} onClick={() => !noFolder && setFilterOpen((v) => !v)} className="icon-btn"><ListFilter size={15} /></button>
+          <button {...tool(t('newFile'))} aria-label={t('newFile')} onClick={() => startCreate(false)} className="icon-btn w-6! @min-[240px]/sp:w-7!"><FilePlus size={15} /></button>
+          <button {...tool(t('expNewFolder'))} aria-label={t('expNewFolder')} onClick={() => startCreate(true)} className="icon-btn w-6! @min-[240px]/sp:w-7!"><FolderPlus size={15} /></button>
+          <button {...tool(t('expRefresh'))} aria-label={t('expRefresh')} onClick={() => !noFolder && onRefresh()} className="icon-btn w-6! @min-[240px]/sp:w-7!"><RefreshCw size={14} /></button>
+          <button {...tool(`${t('expFilter')} (Ctrl+F)`)} aria-label={t('expFilter')} data-active={filterOpen || filtering} onClick={() => !noFolder && setFilterOpen((v) => !v)} className="icon-btn w-6! @min-[240px]/sp:w-7!"><ListFilter size={15} /></button>
           <button
             onPointerDown={() => { viewMenuWasOpen.current = viewMenu !== null; }}
             onClick={(e) => {
@@ -758,7 +758,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
             }}
             title={t('expViewOptions')}
             aria-label={t('expViewOptions')}
-            className="icon-btn"
+            className="icon-btn w-6! @min-[240px]/sp:w-7!"
           >
             <Ellipsis size={15} />
           </button>

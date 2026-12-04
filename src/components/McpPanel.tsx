@@ -38,7 +38,7 @@ const Row: React.FC<{ s: McpServerInfo; open: boolean; onToggle: () => void; onE
           <ChevronRight size={12} className="shrink-0 text-zinc-500 transition-transform" style={{ transform: open ? 'rotate(90deg)' : undefined }} />
           <span className="mcp-dot" data-state={state} aria-hidden />
           <span className="truncate text-[12.5px] text-zinc-200">{s.name}</span>
-          {s.state === 'ready' && !s.disabled && <span className="ml-auto pl-1 text-[10.5px] text-zinc-500 tabular-nums shrink-0">{s.tools.length}</span>}
+          {s.state === 'ready' && !s.disabled && <span className="ms-auto ps-1 text-[10.5px] text-zinc-500 tabular-nums shrink-0">{s.tools.length}</span>}
         </button>
         {act !== 'none' && (
           <button type="button" disabled={busy} onClick={() => void run()} title={tk(LABEL[act])} aria-label={`${tk(LABEL[act])}: ${s.name}`} className="icon-btn w-6! h-6! shrink-0 disabled:opacity-50">
@@ -84,13 +84,13 @@ export const McpPanel: React.FC<{ onOpenSettings: () => void }> = ({ onOpenSetti
 
   return (
     <div className="h-full flex flex-col">
-      <div className="h-9 flex items-center pl-4 pr-2 shrink-0">
-        <span className="flex-1 text-[11px] uppercase tracking-wide text-zinc-400">{t('actMcp')}</span>
+      <div className="h-9 flex items-center ps-3 @min-[240px]/sp:ps-4 pe-2 shrink-0 min-w-0">
+        <span className="flex-1 min-w-0 truncate text-[11px] uppercase tracking-wide text-zinc-400">{t('actMcp')}</span>
         {api && <button type="button" className="icon-btn w-6! h-6!" onClick={() => void refresh()} title={tk('mcpPanelRefresh')} aria-label={tk('mcpPanelRefresh')}><RotateCw size={13} className={spin ? 'animate-spin' : ''} /></button>}
         <button type="button" className="icon-btn w-6! h-6!" onClick={onOpenSettings} title={tk('mcpPanelSettings')} aria-label={tk('mcpPanelSettings')}><Settings size={13} /></button>
       </div>
       {!api ? (
-        <p className="px-4 text-[12px] text-zinc-500">{tk('mcpWebOnly')}</p>
+        <p className="px-3 @min-[240px]/sp:px-4 text-[12px] text-zinc-500 break-words">{tk('mcpWebOnly')}</p>
       ) : (
         <div className="flex-1 min-h-0 overflow-y-auto px-2 pb-3">
           {servers.length === 0 ? (
@@ -124,7 +124,7 @@ export const McpPanel: React.FC<{ onOpenSettings: () => void }> = ({ onOpenSetti
                   <span className="block size-3.5 rounded-full bg-white shadow shrink-0" />
                 </button>
                 <span className="truncate">{tk('mcpHostOn')}</span>
-                <span className="mcp-dot ml-auto" data-state={hostSt.running ? 'ready' : 'stopped'} aria-hidden />
+                <span className="mcp-dot ms-auto" data-state={hostSt.running ? 'ready' : 'stopped'} aria-hidden />
               </label>
             </div>
           )}

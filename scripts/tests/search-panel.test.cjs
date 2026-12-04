@@ -34,7 +34,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(!hist.includes('a'.repeat(300)) && !/>x</.test(hist), 'çok kısa/çok uzun/geçersiz geçmiş kayıtları elenir');
     // Modlar: kalıcı seçim okunur, mod seçici ve AI düğmesi çizilir; Tam modda değiştir düğmesi vardır
     const exactHtml = renderToString(el({ hasFolder: true }));
-    ok(/aria-pressed="true"[^>]*>(?:<span[^>]*>)?[^<]*Tam|Exact/.test(exactHtml) && !/srAiPlaceholder/.test(exactHtml), 'varsayılan mod Tam (Exact) seçili');
+    ok(/aria-pressed="true" aria-label="(Tam|Exact)"/.test(exactHtml) && !/aria-pressed="true" aria-label="(AI|Akıllı|Smart)"/.test(exactHtml), 'varsayılan mod Tam (Exact) seçili');
     store.set('nova.search.mode.v1', 'ai');
     const aiHtml = renderToString(el({ hasFolder: true }));
     ok(/Doğal dille sor|Ask in plain words/.test(aiHtml), 'AI modunda doğal dil yer tutucusu görünür');

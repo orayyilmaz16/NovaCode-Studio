@@ -211,3 +211,6 @@ Prettier simgesi (`StatusFormatter`) beş durumu simge biçimiyle de taşır: ka
 
 ## Ayarlar: kategori içi bölmeler (04.12.2026)
 Ayarlar sayfasında her özellik kendi bölmesinde: küçük büyük harfli indigo başlık + ayar sayısı, altında `--r-lg` köşeli, düz yüzeyli, tek çerçeveli kutu (gölge yok). Üstte atlama çipleri (ikiden çok bölme varsa), hepsi animasyonsuz. Ayrıntı ve bölme listesi: [[settings]].
+
+## Duyarlı kenar çubuğu (04.12.2026)
+Kenar çubuğu iç kapsayıcısı `@container/sp` (App.tsx); genişlik 180–560 px, tutamaç çift tık/Home = 256 px, ← → (Shift: 48 px) ile boyutlandırılır. Paneller viewport değil **kapsayıcı genişliğine** göre uyar (`@min-[240px]/sp:` …): <240 px dar (başlık `ps-3`, araç düğmeleri 24 px, mod seçici yalnız simge, sayaçlar kısa `n·f`), ≥240 px normal, ≥300 px klasör yolu görünür, ≥420 px sonuç satırı 2 satıra kadar sarılır ve dolgular genişler. Kurallar: başlıklar `min-w-0 truncate`, mantıksal dolgu (`ps-/pe-/ms-`, RTL), sabit px genişlik yok, her simge-yalnız düğmede `aria-label`. Test: `scripts/tests/sidebar-responsive.test.cjs` (sınıf sözleşmesi + tutamaç mantığı; gerçek piksel ölçümü değil). Yeni panel eklerken aynı kalıbı kullan.

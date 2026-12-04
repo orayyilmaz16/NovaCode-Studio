@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CaseSensitive, ChevronRight, History, Regex, Replace, Search as SearchIcon, Sparkles, WholeWord, X } from 'lucide-react';
+import { CaseSensitive, ChevronRight, Crosshair, History, Regex, Replace, Search as SearchIcon, Sparkles, WholeWord, X, Zap } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { FileTypeIcon } from './FileTypeIcon';
 import type { ReplaceHit, SearchHit, SmartSearchResult } from '../types';
@@ -306,13 +306,13 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
   const hasQuery = query.trim().length >= 2;
 
   return (
-    <div className="flex flex-col h-full min-w-0 overflow-hidden text-[12px]">
-      <div className="h-9 flex items-center ps-4 pe-3 gap-2 text-[11px] uppercase tracking-wide text-zinc-400 shrink-0 min-w-0">
+    <div className="@container/sp flex flex-col h-full min-w-0 overflow-hidden text-[12px]">
+      <div className="h-9 flex items-center ps-3 @min-[240px]/sp:ps-4 pe-2 @min-[240px]/sp:pe-3 gap-2 text-[11px] uppercase tracking-wide text-zinc-400 shrink-0 min-w-0">
         <span className="truncate">{t('actSearch')}</span>
         <span className="flex-1" />
         {loading && <span className="size-1.5 rounded-full bg-indigo-400 animate-pulse shrink-0" role="status" aria-label={t('srSearching')} title={t('srSearching')} />}
       </div>
-      <div className="px-3 pb-2 shrink-0 min-w-0">
+      <div className="px-2 @min-[240px]/sp:px-3 @min-[420px]/sp:px-4 pb-2 shrink-0 min-w-0">
         {/* Mod seçici: Tam / Akıllı / AI; kayan gösterge (RTL'de ters yönde) */}
         <div className="relative flex p-0.5 mb-2 rounded-(--r-md) bg-nv-input border border-zinc-800" role="group" aria-label={t('actSearch')}>
           <span
@@ -325,11 +325,12 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
               key={m}
               onClick={() => setMode(m)}
               aria-pressed={mode === m}
+              aria-label={t(m === 'exact' ? 'srModeExact' : m === 'smart' ? 'srModeSmart' : 'srModeAi')}
               title={t(m === 'exact' ? 'srModeExactTip' : m === 'smart' ? 'srModeSmartTip' : 'srModeAiTip')}
               className={`relative z-[1] flex-1 min-w-0 h-6 px-1 inline-flex items-center justify-center gap-1 text-[11px] rounded-[5px] motion-press ${mode === m ? 'text-zinc-50' : 'text-zinc-400 hover:text-zinc-200'}`}
             >
-              {m === 'ai' && <Sparkles size={11} className={`shrink-0 ${mode === m ? 'text-indigo-300' : ''} ${ai.state === 'busy' ? 'animate-pulse' : ''}`} />}
-              <span className="truncate">{t(m === 'exact' ? 'srModeExact' : m === 'smart' ? 'srModeSmart' : 'srModeAi')}</span>
+              {m === 'ai' ? <Sparkles size={12} className={`shrink-0 ${mode === m ? 'text-indigo-300' : ''} ${ai.state === 'busy' ? 'animate-pulse' : ''}`} /> : m === 'smart' ? <Zap size={12} className="shrink-0" /> : <Crosshair size={12} className="shrink-0" />}
+              <span className="truncate hidden @min-[236px]/sp:inline">{t(m === 'exact' ? 'srModeExact' : m === 'smart' ? 'srModeSmart' : 'srModeAi')}</span>
             </button>
           ))}
         </div>
@@ -376,17 +377,19 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
               disabled={query.trim().length < 3 || ai.state === 'busy'}
               title={t('srHintAi')}
               aria-label={t('srHintAi')}
-            ><Sparkles size={12} className={ai.state === 'busy' ? 'animate-pulse' : ''} /><kbd className="font-sans opacity-70">↵</kbd></button>
+            ><Sparkles size={12} className={ai.state === 'busy' ? 'animate-pulse' : ''} /><kbd className="font-sans opacity-70 hidden @min-[220px]/sp:inline">↵</kbd></button>
           )}
           <span className="flex-1 min-w-0" />
           {mode !== 'exact' && smart && ranked.length > 0 && (
             <span className="text-[10.5px] text-zinc-500 truncate min-w-0 animate-fade-in" title={`${t('searchCount').replace('{n}', String(smartHitCount)).replace('{f}', String(ranked.length))}${smart.truncated ? ` — ${t('searchTruncated')}` : ''}`}>
-              {t('searchCount').replace('{n}', String(smartHitCount)).replace('{f}', String(ranked.length))}
+              <span className="@min-[260px]/sp:hidden tabular-nums">{smartHitCount}·{ranked.length}</span>
+              <span className="hidden @min-[260px]/sp:inline">{t('searchCount').replace('{n}', String(smartHitCount)).replace('{f}', String(ranked.length))}</span>
             </span>
           )}
           {mode === 'exact' && !preview && results.length > 0 && (
             <span className="text-[10.5px] text-zinc-500 truncate min-w-0 animate-fade-in" title={`${t('searchCount').replace('{n}', String(results.length)).replace('{f}', String(groups.length))}${truncated ? ` — ${t('searchTruncated')}` : ''}`}>
-              {t('searchCount').replace('{n}', String(results.length)).replace('{f}', String(groups.length))}
+              <span className="@min-[260px]/sp:hidden tabular-nums">{results.length}·{groups.length}</span>
+              <span className="hidden @min-[260px]/sp:inline">{t('searchCount').replace('{n}', String(results.length)).replace('{f}', String(groups.length))}</span>
             </span>
           )}
         </div>
@@ -426,7 +429,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
               })}
             </div>
             {mode === 'ai' && (
-              <p className="mt-1 text-[10.5px] flex items-center gap-1 animate-fade-in" role="status">
+              <p className="mt-1 text-[10.5px] flex flex-wrap items-center gap-x-1 animate-fade-in break-words min-w-0" role="status">
                 {ai.state === 'busy' && <><Sparkles size={10} className="animate-pulse text-indigo-300 shrink-0" /><span className="text-indigo-300">{t('srAiThinking')}</span></>}
                 {ai.state === 'done' && <><Sparkles size={10} className="text-indigo-300 shrink-0" /><span className="text-zinc-400">{t('srAiDone')}</span></>}
                 {ai.state === 'fail' && <span className="text-amber-300 break-words">{ai.msg}</span>}
@@ -455,7 +458,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
         {bad && <p className="mt-1.5 text-rose-400 animate-fade-in">{t('searchBadRegex')}</p>}
         {note && <p className={`mt-1.5 break-words animate-fade-in ${note.ok ? 'text-zinc-400' : 'text-rose-400'}`} role="status">{note.text}</p>}
       </div>
-      <div ref={list} onKeyDown={onListKey} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-1.5 pb-2">
+      <div ref={list} onKeyDown={onListKey} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-1 @min-[240px]/sp:px-1.5 @min-[420px]/sp:px-3 pb-2">
         {preview ? (
           <>
             <div className="px-1.5 pb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-zinc-500">
@@ -498,8 +501,8 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
                   return (
                     <button key={n.rel} data-hit className="w-full flex items-center gap-1.5 h-6 px-1.5 min-w-0 text-start rounded-(--r-md) motion-press hover:bg-nv-hover focus-visible:bg-nv-active focus-visible:outline-none focus-visible:shadow-[inset_2px_0_0_var(--color-indigo-500)]" onClick={() => open(n.path, 1)} title={n.rel}>
                       <FileTypeIcon name={n.rel.slice(slash + 1)} size={13} />
-                      <span className="shrink-0 max-w-[60%] truncate text-zinc-200">{n.rel.slice(slash + 1)}</span>
-                      {slash > 0 && <span className="truncate min-w-0 text-[11px] text-zinc-500">{n.rel.slice(0, slash)}</span>}
+                      <span className="min-w-0 truncate text-zinc-200">{n.rel.slice(slash + 1)}</span>
+                      {slash > 0 && <span className="hidden @min-[300px]/sp:block flex-1 min-w-0 truncate text-[11px] text-zinc-500">{n.rel.slice(0, slash)}</span>}
                     </button>
                   );
                 })}
@@ -520,19 +523,19 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
                   <button className="w-full flex items-center gap-1.5 h-6 px-1.5 min-w-0 text-start text-zinc-200 rounded-(--r-md) motion-press hover:bg-nv-hover/70" onClick={() => toggleGroup(g.rel)} aria-expanded={!shut} title={`${g.rel}${why ? ` — ${why}` : ''}`}>
                     <ChevronRight size={12} className={`shrink-0 text-zinc-500 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${shut ? '' : 'rotate-90'}`} />
                     <FileTypeIcon name={name} size={13} />
-                    <span className="shrink-0 max-w-[55%] truncate">{name}</span>
-                    {dir && <span className="truncate min-w-0 text-[11px] text-zinc-500">{dir}</span>}
-                    <span className="flex-1" />
-                    <span className="flex items-center gap-0.5 shrink-0" title={`${t('srRelevance')}: ${Math.round(g.rank * 100)}%`} aria-label={`${t('srRelevance')}: ${Math.round(g.rank * 100)}%`}>
+                    <span className="min-w-0 truncate">{name}</span>
+                    <span className="hidden @min-[300px]/sp:block flex-1 min-w-0 truncate text-[11px] text-zinc-500">{dir}</span>
+                    <span className="flex-1 @min-[300px]/sp:hidden" />
+                    <span className="hidden @min-[210px]/sp:flex items-center gap-0.5 shrink-0" title={`${t('srRelevance')}: ${Math.round(g.rank * 100)}%`} aria-label={`${t('srRelevance')}: ${Math.round(g.rank * 100)}%`}>
                       {[1, 2, 3].map((d) => <span key={d} className={`size-1 rounded-full transition-colors duration-(--dur-base) ${d <= level ? 'bg-indigo-400' : 'bg-zinc-700'}`} />)}
                     </span>
                     <span className="text-[10px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-300 font-medium shrink-0">{g.hits.length}</span>
                   </button>
                   <Collapse open={!shut}>
                     {!shut && shown.map((h) => (
-                      <button key={`${h.line}-${h.text}`} data-hit className="w-full flex items-center gap-2 ps-6 pe-1.5 h-6 min-w-0 text-start rounded-(--r-md) motion-press hover:bg-nv-hover focus-visible:bg-nv-active focus-visible:outline-none focus-visible:shadow-[inset_2px_0_0_var(--color-indigo-500)]" onClick={() => open(h.path, h.line)} title={`${g.rel}:${h.line}`}>
-                        <span className="text-zinc-500 shrink-0 w-7 text-end tabular-nums">{h.line}</span>
-                        <span className="truncate min-w-0 text-zinc-400 font-mono">{renderHit(h.text, termMatcher)}</span>
+                      <button key={`${h.line}-${h.text}`} data-hit className="w-full flex items-center gap-1.5 @min-[240px]/sp:gap-2 ps-4 @min-[240px]/sp:ps-6 pe-1.5 h-6 @min-[420px]/sp:h-auto @min-[420px]/sp:min-h-6 @min-[420px]/sp:py-0.5 min-w-0 text-start rounded-(--r-md) motion-press hover:bg-nv-hover focus-visible:bg-nv-active focus-visible:outline-none focus-visible:shadow-[inset_2px_0_0_var(--color-indigo-500)]" onClick={() => open(h.path, h.line)} title={`${g.rel}:${h.line}`}>
+                        <span className="text-zinc-500 shrink-0 w-6 @min-[240px]/sp:w-7 text-end tabular-nums">{h.line}</span>
+                        <span className="truncate @min-[420px]/sp:whitespace-normal @min-[420px]/sp:[text-overflow:clip] @min-[420px]/sp:line-clamp-2 @min-[420px]/sp:break-all min-w-0 text-zinc-400 font-mono">{renderHit(h.text, termMatcher)}</span>
                       </button>
                     ))}
                     {!shut && hidden > 0 && (
@@ -573,8 +576,9 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
                   >
                     <ChevronRight size={12} className={`shrink-0 text-zinc-500 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${shut ? '' : 'rotate-90'}`} />
                     <FileTypeIcon name={name} size={13} />
-                    <span className="shrink-0 max-w-[60%] truncate">{name}</span>
-                    {dir && <span className="truncate min-w-0 text-[11px] text-zinc-500">{dir}</span>}
+                    <span className="min-w-0 truncate">{name}</span>
+                    <span className="hidden @min-[300px]/sp:block flex-1 min-w-0 truncate text-[11px] text-zinc-500">{dir}</span>
+                    <span className="flex-1 @min-[300px]/sp:hidden" />
                     <span className="flex-1" />
                     <span className="text-[10px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-300 font-medium shrink-0">{hits.length}</span>
                   </button>
@@ -583,12 +587,12 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
                       <button
                         key={`${h.line}-${h.text}`}
                         data-hit
-                        className="w-full flex items-center gap-2 ps-6 pe-1.5 h-6 min-w-0 text-start rounded-(--r-md) motion-press hover:bg-nv-hover focus-visible:bg-nv-active focus-visible:outline-none focus-visible:shadow-[inset_2px_0_0_var(--color-indigo-500)]"
+                        className="w-full flex items-center gap-1.5 @min-[240px]/sp:gap-2 ps-4 @min-[240px]/sp:ps-6 pe-1.5 h-6 @min-[420px]/sp:h-auto @min-[420px]/sp:min-h-6 @min-[420px]/sp:py-0.5 min-w-0 text-start rounded-(--r-md) motion-press hover:bg-nv-hover focus-visible:bg-nv-active focus-visible:outline-none focus-visible:shadow-[inset_2px_0_0_var(--color-indigo-500)]"
                         onClick={() => open(h.path, h.line)}
                         title={`${rel}:${h.line}`}
                       >
-                        <span className="text-zinc-500 shrink-0 w-7 text-end tabular-nums">{h.line}</span>
-                        <span className="truncate min-w-0 text-zinc-400 font-mono">{renderHit(h.text, matcher)}</span>
+                        <span className="text-zinc-500 shrink-0 w-6 @min-[240px]/sp:w-7 text-end tabular-nums">{h.line}</span>
+                        <span className="truncate @min-[420px]/sp:whitespace-normal @min-[420px]/sp:[text-overflow:clip] @min-[420px]/sp:line-clamp-2 @min-[420px]/sp:break-all min-w-0 text-zinc-400 font-mono">{renderHit(h.text, matcher)}</span>
                       </button>
                     ))}
                   </Collapse>

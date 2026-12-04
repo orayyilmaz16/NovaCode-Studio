@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 19:18 · auto/20261204-154358
+<!-- sig:c2NyaXB0cy90ZXN0cy9zZWFyY2gtcGFuZWwudGVz -->
+- Alan: [[testing]], [[ui-design]], [[extensions]], [[explorer]]
+- Kod (8): `scripts/tests/search-panel.test.cjs`, `src/App.tsx`, `src/components/ExtensionsPanel.tsx`, `src/components/FileTree.tsx`, `src/components/McpPanel.tsx`, `src/components/ResizeHandle.tsx`, `src/components/SearchPanel.tsx`, `scripts/tests/sidebar-responsive.test.cjs`
+- Belge (3): `CHANGELOG.md`, `docs/brain/actions/search-palette.md`, `docs/brain/actions/ui-design.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 19:03 · auto/20261204-154358
 <!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLXByZWxv -->
 - Alan: [[ai-assistant]], [[security-kvkk]], [[search-palette]], [[testing]], [[ui-design]], [[i18n]]
@@ -274,11 +281,4 @@
 - Alan: —
 - Kod (0): —
 - Belge (2): `AGENT.md`, `docs/brain/BACKLOG.md`
-- Durum: ✓ yalnız belge değişti
-
-## 29.11.2026 13:26 · main
-<!-- sig:fCxkb2NzL2JyYWluL0RFQ0lTSU9OUy5tZCxkb2Nz -->
-- Alan: —
-- Kod (0): —
-- Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/security-kvkk.md`
 - Durum: ✓ yalnız belge değişti
