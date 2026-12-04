@@ -81,7 +81,7 @@ const RenameInput: React.FC<{ initial: string; onCommit: (v: string) => void; on
   );
 };
 
-export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, busy, busyId, renameId, setRenameId, onSelect, onRename, onPin, onDelete, onExport, onSetCategory, onClearUnpinned }) => {
+export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, busyId, renameId, setRenameId, onSelect, onRename, onPin, onDelete, onExport, onSetCategory, onClearUnpinned }) => {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const [hi, setHi] = useState(0);
@@ -153,7 +153,7 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
     listRef.current?.querySelector<HTMLElement>(`[data-i="${hi}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [hi]);
 
-  const pick = (id: string) => { if (busy) return; onSelect(id); close(); };
+  const pick = (id: string) => { onSelect(id); close(); }; // yanıt sürerken de sohbet değiştirilebilir (akış kendi sohbetine yazılır)
   const unpinnedCount = sessions.filter((s) => !s.pinned && s.id !== activeId).length;
   const presentCats = CATEGORY_IDS.filter((id) => catCounts[id]);
 
@@ -300,7 +300,7 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
                                 <button className={`${act} ${tagFor === s.id ? 'text-indigo-300!' : ''}`} onClick={() => setTagFor(tagFor === s.id ? null : s.id)} title={t('aiSetCategory')} aria-label={t('aiSetCategory')} aria-expanded={tagFor === s.id}><Tag size={12} /></button>
                                 <button className={act} onClick={() => setRenameId(s.id)} title={`${t('aiRename')} (F2)`} aria-label={t('aiRename')}><Pencil size={12} /></button>
                                 <button className={act} onClick={() => onExport(s.id)} disabled={!s.messages.some((m) => m.text)} title={t('aiExport')} aria-label={t('aiExport')}><Download size={12} /></button>
-                                <button className={act} onClick={() => setConfirm(s.id)} disabled={running || (busy && isActive)} title={t('aiDeleteSession')} aria-label={t('aiDeleteSession')}><Trash2 size={12} /></button>
+                                <button className={act} onClick={() => setConfirm(s.id)} title={t('aiDeleteSession')} aria-label={t('aiDeleteSession')}><Trash2 size={12} /></button>
                               </>
                             )}
                           </div>
@@ -325,11 +325,11 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
               confirm === '*' ? (
                 <span className="flex items-center gap-1">
                   <span className="text-rose-300">{t('aiConfirmDelete')}</span>
-                  <button className={`${act} w-5! h-5! text-rose-300!`} disabled={busy} onClick={() => { setConfirm(null); onClearUnpinned(); }} aria-label={t('aiClearUnpinned')}><Check size={12} /></button>
+                  <button className={`${act} w-5! h-5! text-rose-300!`} onClick={() => { setConfirm(null); onClearUnpinned(); }} aria-label={t('aiClearUnpinned')}><Check size={12} /></button>
                   <button className={`${act} w-5! h-5!`} onClick={() => setConfirm(null)} aria-label={t('aiRemove')}><X size={12} /></button>
                 </span>
               ) : (
-                <button className="hover:text-rose-300 transition-colors disabled:opacity-40" disabled={busy} onClick={() => setConfirm('*')}>{t('aiClearUnpinned')}</button>
+                <button className="hover:text-rose-300 transition-colors" onClick={() => setConfirm('*')}>{t('aiClearUnpinned')}</button>
               )
             )}
           </div>
