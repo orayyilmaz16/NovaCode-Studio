@@ -3,8 +3,14 @@
 ## Unreleased
 
 ### tr
+- [feat] **Asistanı kendine göre ayarla:** Ayarlar → Yapay Zekâ → Kişiselleştirme'den yanıt tarzı (kısa/dengeli/ayrıntılı), ton, deneyim seviyesi ve kısa bir profil notu seç. Yalnız yerel modele gider.
+- [feat] **Gönderilecek bağlam önizlemesi ve seçime özel öneriler:** Giriş kutusunun üstündeki hap mesajla gidecek dosyayı veya seçimi gösterir, tıklayınca bağlamı kapatır. Kod seçiliyken açıkla, hata bul, sadeleştir, yorum ekle önerileri çıkar.
+- [improve] **Daha akıcı yan panel:** Sohbet/Ajan seçicisinde kayan hap, mesaj girişi animasyonu, hızlı öneri kartlarında hover çizgisi ve kademeli giriş.
 
 ### en
+- [feat] **Tune the assistant to you:** In Settings → AI → Personalization pick response style (concise/balanced/detailed), tone, experience level and a short profile note. It only goes to the local model.
+- [feat] **Context preview and selection-aware suggestions:** The pill above the input shows the file or selection that goes with your message and turns context off on click. With code selected, explain, find bugs, simplify and document suggestions appear.
+- [improve] **Smoother side panel:** Sliding Chat/Agent pill, message entry animation, hover underline and staggered entry on quick suggestion cards.
 
 ## 1.16.1 - 03.12.2026
 <!-- level: patch -->

@@ -60,6 +60,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 ### Yapay zekâ asistanı (yalnız yerel Ollama)
 - **Sor** ve **Ajan** modları. Ajan, çalışma klasöründe dosya okur, arar, yazar ve komut çalıştırır; yazma ve komut işlemleri onayına bağlıdır, gizli dosyalara erişemez.
 - Model panelden seçilir (Sohbet ve Ajan için ayrı), düşünme seviyesi ayarlanır, oturumlar yalnız bu cihazda saklanır, `.nova/instructions.md` ve `.nova/commands/*.md` ile özel yönerge ve eğik çizgi komutları tanımlanır. Görüntü destekli bir model kuruluysa görsel girdi çalışır.
+- **Kişiselleştirme ve bağlam önizlemesi:** Ayarlar → Yapay Zekâ → Kişiselleştirme'den yanıt tarzı (kısa/dengeli/ayrıntılı), ton, deneyim seviyesi ve kısa bir profil notu seçilir; yalnız yerel modele gider. Giriş kutusunun üstündeki hap, mesajla gidecek dosyayı veya seçimi gösterir, tıklayınca bağlamı kapatır; kod seçiliyken seçime özel öneriler çıkar.
 - **Satır içi kod tamamlama:** yerel FIM (varsayılan `qwen2.5-coder:0.5b`, hız için küçük), `Tab` ile kabul, `Alt+\` ile elle tetikleme.
 - **Sesle yazma:** yerel Whisper (whisper.cpp); uygulama sunucuyu kendisi başlatır ve durdurur. Ses cihazdan çıkmaz.
 - Kısayol: `Ctrl+Shift+L`.

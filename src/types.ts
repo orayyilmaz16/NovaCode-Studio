@@ -333,6 +333,8 @@ export interface AiRunRequest {
   thinking?: 'fast' | 'balanced' | 'deep';
   /** Moda özel kullanıcı yönergesi (en çok ~1500 karakter, sistem istemine eklenir). */
   instructions?: string;
+  /** Kişiselleştirme: yanıt tarzı, ton, deneyim seviyesi, kısa profil (yalnız yerel modele gider). */
+  persona?: { style: string; tone: string; level: string; profile: string };
   messages: { role: 'user' | 'assistant'; text: string; images?: { mediaType: string; data: string }[] }[];
 }
 

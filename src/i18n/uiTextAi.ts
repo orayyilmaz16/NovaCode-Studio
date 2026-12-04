@@ -581,6 +581,90 @@ export const AI_TEXT = {
   set_aiDictationModel: {
     tr: "Dikte modeli (panelden seçilir)", en: "Dictation model (chosen in the panel)", de: "Diktatmodell (im Panel gewählt)", ru: "Модель диктовки (выбирается в панели)", ar: "نموذج الإملاء (يُختار من اللوحة)", es: "Modelo de dictado (se elige en el panel)", fr: "Modèle de dictée (choisi dans le panneau)", az: "Diktə modeli (paneldən seçilir)",
   },
+  grpAiPersona: {
+    tr: "Kişiselleştirme", en: "Personalization", de: "Personalisierung", ru: "Персонализация", ar: "التخصيص", es: "Personalización", fr: "Personnalisation", az: "Fərdiləşdirmə",
+  },
+  set_aiPersonaStyle: {
+    tr: "Yanıt tarzı", en: "Response style", de: "Antwortstil", ru: "Стиль ответов", ar: "أسلوب الردود", es: "Estilo de respuesta", fr: "Style de réponse", az: "Cavab üslubu",
+  },
+  setDesc_aiPersonaStyle: {
+    tr: "Asistanın yanıt uzunluğunu ve ayrıntı düzeyini belirler. Her iki modda geçerlidir.", en: "Sets how long and detailed the assistant's answers are. Applies to both modes.", de: "Legt Länge und Detailgrad der Antworten fest. Gilt für beide Modi.", ru: "Задаёт длину и подробность ответов. Действует в обоих режимах.", ar: "يحدد طول الردود ومستوى تفصيلها. يسري في الوضعين.", es: "Define la longitud y el detalle de las respuestas. Vale para ambos modos.", fr: "Définit la longueur et le niveau de détail des réponses. Valable pour les deux modes.", az: "Cavabların uzunluğunu və detal səviyyəsini təyin edir. Hər iki rejimdə keçərlidir.",
+  },
+  optStyleConcise: {
+    tr: "Kısa", en: "Concise", de: "Knapp", ru: "Кратко", ar: "موجز", es: "Breve", fr: "Concis", az: "Qısa",
+  },
+  optStyleBalanced: {
+    tr: "Dengeli", en: "Balanced", de: "Ausgewogen", ru: "Сбалансированно", ar: "متوازن", es: "Equilibrado", fr: "Équilibré", az: "Balanslı",
+  },
+  optStyleDetailed: {
+    tr: "Ayrıntılı", en: "Detailed", de: "Ausführlich", ru: "Подробно", ar: "مفصّل", es: "Detallado", fr: "Détaillé", az: "Ətraflı",
+  },
+  set_aiPersonaTone: {
+    tr: "Ton", en: "Tone", de: "Ton", ru: "Тон", ar: "النبرة", es: "Tono", fr: "Ton", az: "Ton",
+  },
+  setDesc_aiPersonaTone: {
+    tr: "Asistanın konuşma üslubu: samimi, nötr veya resmi.", en: "The assistant's voice: friendly, neutral or formal.", de: "Sprechstil des Assistenten: freundlich, neutral oder formell.", ru: "Манера общения ассистента: дружелюбная, нейтральная или официальная.", ar: "أسلوب حديث المساعد: ودّي أو محايد أو رسمي.", es: "El estilo del asistente: cercano, neutro o formal.", fr: "Le ton de l'assistant : amical, neutre ou formel.", az: "Köməkçinin danışıq tərzi: səmimi, neytral və ya rəsmi.",
+  },
+  optToneFriendly: {
+    tr: "Samimi", en: "Friendly", de: "Freundlich", ru: "Дружелюбный", ar: "ودّي", es: "Cercano", fr: "Amical", az: "Səmimi",
+  },
+  optToneNeutral: {
+    tr: "Nötr", en: "Neutral", de: "Neutral", ru: "Нейтральный", ar: "محايد", es: "Neutro", fr: "Neutre", az: "Neytral",
+  },
+  optToneFormal: {
+    tr: "Resmi", en: "Formal", de: "Formell", ru: "Официальный", ar: "رسمي", es: "Formal", fr: "Formel", az: "Rəsmi",
+  },
+  set_aiPersonaLevel: {
+    tr: "Deneyim seviyen", en: "Your experience level", de: "Dein Erfahrungsstand", ru: "Твой уровень опыта", ar: "مستوى خبرتك", es: "Tu nivel de experiencia", fr: "Ton niveau d'expérience", az: "Təcrübə səviyyən",
+  },
+  setDesc_aiPersonaLevel: {
+    tr: "Yeni başlayana terimleri açıklar, deneyliye doğrudan teknik ayrıntıya girer.", en: "Explains terms to beginners and goes straight to technical detail for experts.", de: "Erklärt Einsteigern Begriffe, geht bei Profis direkt ins Detail.", ru: "Новичкам объясняет термины, опытным сразу даёт технические детали.", ar: "يشرح المصطلحات للمبتدئ ويدخل في التفاصيل التقنية مباشرة للخبير.", es: "Explica los términos a quien empieza y va al detalle técnico con quien ya sabe.", fr: "Explique les termes aux débutants et va droit au détail technique pour les experts.", az: "Yeni başlayana terminləri izah edir, təcrübəliyə birbaşa texniki detala keçir.",
+  },
+  optLevelBeginner: {
+    tr: "Yeni başlıyorum", en: "Beginner", de: "Einsteiger", ru: "Новичок", ar: "مبتدئ", es: "Principiante", fr: "Débutant", az: "Yeni başlayıram",
+  },
+  optLevelIntermediate: {
+    tr: "Orta", en: "Intermediate", de: "Fortgeschritten", ru: "Средний", ar: "متوسط", es: "Intermedio", fr: "Intermédiaire", az: "Orta",
+  },
+  optLevelExpert: {
+    tr: "Deneyimli", en: "Expert", de: "Experte", ru: "Эксперт", ar: "خبير", es: "Experto", fr: "Expert", az: "Təcrübəli",
+  },
+  set_aiPersonaProfile: {
+    tr: "Hakkında / tercihlerin", en: "About you / preferences", de: "Über dich / Vorlieben", ru: "О тебе / предпочтения", ar: "نبذة عنك / تفضيلاتك", es: "Sobre ti / preferencias", fr: "À propos de toi / préférences", az: "Haqqında / seçimlərin",
+  },
+  setDesc_aiPersonaProfile: {
+    tr: "Kısa bir not (ör. \"React ve TypeScript kullanıyorum, 2 boşluk girinti\"). Her istekle yalnız yerel modele gider, cihazdan çıkmaz. Kişisel veri yazma.", en: "A short note (e.g. \"I use React and TypeScript, 2-space indent\"). Sent with each request to the local model only; it never leaves your device. Don't write personal data.", de: "Eine kurze Notiz (z. B. \"Ich nutze React und TypeScript, 2 Leerzeichen\"). Geht bei jeder Anfrage nur ans lokale Modell, nie vom Gerät. Keine persönlichen Daten eintragen.", ru: "Короткая заметка (напр. «Использую React и TypeScript, отступ 2 пробела»). Уходит только в локальную модель, с устройства не выходит. Не пиши личные данные.", ar: "ملاحظة قصيرة (مثل «أستخدم React وTypeScript بمسافتين»). تُرسل مع كل طلب إلى النموذج المحلي فقط ولا تغادر جهازك. لا تكتب بيانات شخصية.", es: "Una nota breve (p. ej. «Uso React y TypeScript, sangría de 2 espacios»). Va solo al modelo local con cada petición y no sale del dispositivo. No escribas datos personales.", fr: "Une courte note (ex. « J'utilise React et TypeScript, indentation de 2 espaces »). Envoyée uniquement au modèle local, elle ne quitte pas l'appareil. N'écris pas de données personnelles.", az: "Qısa qeyd (məs. «React və TypeScript işlədirəm, 2 boşluq girinti»). Hər sorğu ilə yalnız yerli modelə gedir, cihazdan çıxmır. Şəxsi məlumat yazma.",
+  },
+  set_aiContextPreview: {
+    tr: "Gönderilecek bağlamı göster", en: "Show the context to be sent", de: "Zu sendenden Kontext anzeigen", ru: "Показывать отправляемый контекст", ar: "إظهار السياق الذي سيُرسل", es: "Mostrar el contexto que se enviará", fr: "Afficher le contexte envoyé", az: "Göndəriləcək konteksti göstər",
+  },
+  setDesc_aiContextPreview: {
+    tr: "Giriş kutusunun üstünde, mesajla birlikte gidecek dosya veya seçimi gösterir; tıklayarak bağlamı kapatabilirsin.", en: "Shows above the input which file or selection goes with your message; click it to turn context off.", de: "Zeigt über dem Eingabefeld, welche Datei oder Auswahl mitgeht; per Klick schaltest du den Kontext aus.", ru: "Над полем ввода показывает, какой файл или выделение уйдёт с сообщением; по клику контекст отключается.", ar: "يعرض فوق حقل الإدخال الملف أو التحديد المرافق لرسالتك؛ انقر لإيقاف السياق.", es: "Muestra sobre el cuadro qué archivo o selección acompaña al mensaje; haz clic para desactivar el contexto.", fr: "Affiche au-dessus de la saisie le fichier ou la sélection joint au message ; clique pour désactiver le contexte.", az: "Giriş qutusunun üstündə mesajla gedəcək fayl və ya seçimi göstərir; klikləyib konteksti söndürə bilərsən.",
+  },
+  aiCtxSel: {
+    tr: "{n} satır seçili", en: "{n} lines selected", de: "{n} Zeilen markiert", ru: "Выделено строк: {n}", ar: "{n} أسطر محددة", es: "{n} líneas seleccionadas", fr: "{n} lignes sélectionnées", az: "{n} sətir seçilib",
+  },
+  aiCtxFile: {
+    tr: "dosya başı", en: "start of file", de: "Dateianfang", ru: "начало файла", ar: "بداية الملف", es: "inicio del archivo", fr: "début du fichier", az: "faylın əvvəli",
+  },
+  aiCtxOn: {
+    tr: "Bu mesajla yerel modele gider. Kapatmak için tıkla.", en: "Goes to the local model with this message. Click to turn off.", de: "Geht mit dieser Nachricht ans lokale Modell. Klicken zum Ausschalten.", ru: "Уйдёт в локальную модель вместе с сообщением. Нажми, чтобы отключить.", ar: "يُرسل إلى النموذج المحلي مع هذه الرسالة. انقر للإيقاف.", es: "Va al modelo local con este mensaje. Haz clic para desactivar.", fr: "Part vers le modèle local avec ce message. Clique pour désactiver.", az: "Bu mesajla yerli modelə gedir. Söndürmək üçün klikləyin.",
+  },
+  aiCtxOff: {
+    tr: "Bağlam kapalı: yalnız yazdığın metin gider. Açmak için tıkla.", en: "Context off: only what you type is sent. Click to turn on.", de: "Kontext aus: nur dein Text wird gesendet. Klicken zum Einschalten.", ru: "Контекст отключён: уходит только твой текст. Нажми, чтобы включить.", ar: "السياق متوقف: يُرسل نصك فقط. انقر للتشغيل.", es: "Contexto desactivado: solo se envía lo que escribes. Haz clic para activarlo.", fr: "Contexte désactivé : seul ton texte est envoyé. Clique pour l'activer.", az: "Kontekst söndürülüb: yalnız yazdığın mətn gedir. Yandırmaq üçün klikləyin.",
+  },
+  aiSelExplain: {
+    tr: "Seçili kodu açıkla", en: "Explain the selected code", de: "Erkläre den markierten Code", ru: "Объясни выделенный код", ar: "اشرح الكود المحدد", es: "Explica el código seleccionado", fr: "Explique le code sélectionné", az: "Seçilmiş kodu izah et",
+  },
+  aiSelBugs: {
+    tr: "Seçimdeki hataları bul", en: "Find bugs in the selection", de: "Finde Fehler in der Auswahl", ru: "Найди ошибки в выделении", ar: "ابحث عن الأخطاء في التحديد", es: "Busca errores en la selección", fr: "Trouve les bugs dans la sélection", az: "Seçimdəki xətaları tap",
+  },
+  aiSelSimplify: {
+    tr: "Seçimi sadeleştir", en: "Simplify the selection", de: "Vereinfache die Auswahl", ru: "Упрости выделенное", ar: "بسّط التحديد", es: "Simplifica la selección", fr: "Simplifie la sélection", az: "Seçimi sadələşdir",
+  },
+  aiSelDoc: {
+    tr: "Seçime yorum ekle", en: "Document the selection", de: "Dokumentiere die Auswahl", ru: "Задокументируй выделенное", ar: "وثّق التحديد", es: "Documenta la selección", fr: "Documente la sélection", az: "Seçimə şərh əlavə et",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

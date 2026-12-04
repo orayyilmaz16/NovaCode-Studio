@@ -555,6 +555,21 @@ function cleanInstructions(x) {
   return t ? `\n\n# Kullanıcı yönergeleri\n${t}` : '';
 }
 
+// Kişiselleştirme: yalnız beyaz listedeki değerler kabul edilir (enjeksiyon yok); profil düz metin, ≤300 karakter.
+const PERSONA = {
+  style: { concise: 'Çok kısa yanıtla: önce sonuç, gereksiz giriş ve tekrar yok.', balanced: '', detailed: 'Ayrıntılı yanıtla: gerekçeyi, alternatifleri ve olası tuzakları kısaca açıkla.' },
+  tone: { friendly: 'Samimi ve destekleyici bir dil kullan.', neutral: '', formal: 'Resmi ve ölçülü bir dil kullan.' },
+  level: { beginner: 'Kullanıcı yeni başlıyor: terimleri kısaca açıkla, adım adım ilerle.', intermediate: '', expert: 'Kullanıcı deneyimli: temel bilgileri anlatma, doğrudan teknik ayrıntıya gir.' }
+};
+function cleanPersona(p) {
+  if (!p || typeof p !== 'object') return '';
+  const pick = (k) => (Object.prototype.hasOwnProperty.call(PERSONA[k], String(p[k])) ? PERSONA[k][String(p[k])] : '');
+  const profile = String(p.profile || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const rules = [pick('style'), pick('tone'), pick('level')].filter(Boolean);
+  if (!rules.length && !profile) return '';
+  return '\n\n# Kişiselleştirme\n' + rules.join(' ') + (profile ? `\nKullanıcı hakkında (tercihlerine uy): ${profile}` : '');
+}
+
 function buildSystem({ root, lang, agent, project, extra = '', thinking, autonomy }) {
   const th = thinkingOf(thinking);
   // Otonomi: edits = düzenlemeler onaysız; auto = ek olarak güvenli derleme/test komutları onaysız (bkz. isSafeCommand)
@@ -788,7 +803,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
       if (!cfg.model) throw new Error('Model adı boş.');
       const root = getRoot();
       const agent = req.mode === 'agent' && !!root;
-      let system = buildSystem({ root, lang: req.lang, agent, project: agent || req.useProject ? loadProjectInstructions(root) : '', extra: cleanInstructions(req.instructions), thinking: req.thinking, autonomy: req.autonomy });
+      let system = buildSystem({ root, lang: req.lang, agent, project: agent || req.useProject ? loadProjectInstructions(root) : '', extra: cleanPersona(req.persona) + cleanInstructions(req.instructions), thinking: req.thinking, autonomy: req.autonomy });
 
       // Harici sağlayıcı: ilk kullanımda açık rıza (+ özel adreste anahtar gönderimi onayı); sonra bağlam metni gizli kalıplardan temizlenir
       const remote = !isLoopback(cfg.base);
@@ -1064,4 +1079,4 @@ async function sampleOnce({ system, messages, maxTokens, signal, fetchImpl = fet
   return { text, model };
 }
 
-module.exports = { sampleOnce, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
+module.exports = { sampleOnce, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { cleanPersona, scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };

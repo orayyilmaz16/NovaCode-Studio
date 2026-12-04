@@ -181,7 +181,7 @@ const TASKS = [
 
 // ---------- Ana bileşen ----------
 // Panel yalnız bu ayarlar değişince çizilir (P-13); değerler anlık görüntüdür, yalnız bu anahtarlar güvenilirdir.
-const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens'];
+const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
 export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings }) => {
@@ -205,6 +205,15 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const session = sessions.find((s) => s.id === activeId) ?? sessions[0];
   const mode = session?.mode ?? 'ask';
   const isAgent = mode === 'agent';
+  // Bağlam önizlemesi: editördeki seçimin satır sayısı (yalnız sayı tutulur, metin değil)
+  const [selLines, setSelLines] = useState(0);
+  useEffect(() => {
+    const tick = () => { const s = getSelectedText(); setSelLines(s ? s.split(String.fromCharCode(10)).length : 0); };
+    tick();
+    const id = window.setInterval(tick, 700);
+    return () => window.clearInterval(id);
+  }, []);
+  const ctxOn = Boolean(isAgent ? values.aiAgentIncludeContext : values.aiIncludeContext);
   // Listede yalnız bu modun DOLU sohbetleri görünür; hiçbir şey yazılmamış sohbet listeye ve hafızaya girmez
   const modeSessions = useMemo(() => sessions.filter((s) => s.mode === mode && s.messages.length > 0), [sessions, mode]);
   const modeCount = (m: 'ask' | 'agent') => sessions.filter((s) => s.mode === m && s.messages.length > 0).length;
@@ -488,6 +497,10 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       runId, provider: 'ollama', model,
       thinking: thinkingLevel,
       maxTokens: maxTokensNow,
+      persona: {
+        style: String(values.aiPersonaStyle || 'balanced'), tone: String(values.aiPersonaTone || 'friendly'),
+        level: String(values.aiPersonaLevel || 'intermediate'), profile: String(values.aiPersonaProfile || '').slice(0, 300)
+      },
       instructions: String((isAgent ? values.aiAgentInstructions : values.aiAskInstructions) || '').slice(0, 600) || undefined,
       mode, lang: getUiLang(),
       autoApproveEdits: isAgent && autonomy !== 'ask',
@@ -583,13 +596,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
       {/* Mod seçici */}
       <div className="px-3 py-2 shrink-0">
-        <div className="grid grid-cols-2 gap-0.5 p-0.5 rounded-lg bg-nv-input/60" role="tablist">
+        <div className="ai-seg grid grid-cols-2 gap-0.5 p-0.5 rounded-lg bg-nv-input/60" role="tablist" data-mode={mode}>
           {(['ask', 'agent'] as const).map((m) => (
             <button
               key={m} role="tab" aria-selected={mode === m} aria-disabled={m === 'agent' && !hasWorkspace} onClick={() => switchMode(m)}
               disabled={(busy && mode !== m) || (m === 'agent' && !hasWorkspace)}
               title={m === 'agent' && !hasWorkspace ? t('aiAgentNeedsFolder') : undefined}
-              className={`h-6 rounded-md text-[12px] flex items-center justify-center gap-1.5 motion-press disabled:opacity-50 disabled:cursor-not-allowed ${mode === m ? (m === 'agent' ? 'bg-indigo-500/25 text-indigo-50' : 'bg-nv-active text-zinc-50') : 'text-zinc-400 hover:text-zinc-200'}`}
+              className={`ai-seg-btn h-6 rounded-md text-[12px] flex items-center justify-center gap-1.5 motion-press disabled:opacity-50 disabled:cursor-not-allowed ${mode === m ? (m === 'agent' ? 'text-indigo-50' : 'text-zinc-50') : 'text-zinc-400 hover:text-zinc-200'}`}
             >
               {m === 'ask' ? <MessageSquare size={12} /> : m === 'agent' && !hasWorkspace ? <Lock size={11} /> : <Zap size={12} />}{m === 'ask' ? t('aiModeAsk') : t('aiModeAgent')}
               {modeCount(m) > 0 && <span className="text-[10px] px-1 rounded-full bg-white/10 text-zinc-400">{modeCount(m)}</span>}
@@ -620,15 +633,15 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             <div className="size-10 rounded-xl bg-indigo-500/25 flex items-center justify-center mb-3"><Bot size={20} className="text-indigo-300" /></div>
             <p>{t('aiWelcome')}</p>
             <div className="grid grid-cols-2 gap-1.5 mt-4">
-              {(isAgent ? (['aiQuickAgent1', 'aiQuickAgent2', 'aiQuickAgent3', 'aiQuickAgent4'] as const) : (['aiQuickExplain', 'aiQuickBugs', 'aiQuickRefactor', 'aiQuickTests'] as const)).map((k) => (
-                <button key={k} className="min-h-8 px-2 py-1 rounded-lg border border-zinc-700/70 hover:bg-nv-hover text-zinc-300 text-[12px] text-start leading-snug" onClick={() => quick(t(k))}>{t(k)}</button>
+              {(isAgent ? (['aiQuickAgent1', 'aiQuickAgent2', 'aiQuickAgent3', 'aiQuickAgent4'] as const) : (['aiQuickExplain', 'aiQuickBugs', 'aiQuickRefactor', 'aiQuickTests'] as const)).map((k, i) => (
+                <button key={k} style={{ '--i': i } as React.CSSProperties} className="ai-quick motion-rise min-h-8 px-2 py-1 rounded-lg border border-zinc-700/70 text-zinc-300 text-[12px] text-start leading-snug" onClick={() => quick(t(k))}>{t(k)}</button>
               ))}
             </div>
           </div>
         )}
         {session?.messages.map((m) =>
           m.role === 'user' ? (
-            <div key={m.id} className="group/msg flex justify-end items-start gap-1 min-w-0">
+            <div key={m.id} className="ai-msg group/msg flex justify-end items-start gap-1 min-w-0">
               <CopyMsg text={m.text} className="mt-1" />
               <div className="max-w-[88%] rounded-2xl rounded-ee-md bg-nv-active text-zinc-50 px-3 py-2 leading-relaxed min-w-0">
                 {m.imageCount ? <div className="flex items-center gap-1 text-[10px] opacity-80 mb-1"><ImagePlus size={11} />×{m.imageCount}</div> : null}
@@ -636,7 +649,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
               </div>
             </div>
           ) : (
-            <div key={m.id} className="group/msg flex gap-2 min-w-0">
+            <div key={m.id} className="ai-msg ai-msg-bot group/msg flex gap-2 min-w-0">
               <div className="size-5 mt-0.5 rounded-md bg-indigo-500 flex items-center justify-center shrink-0"><Sparkles size={11} className="text-white" /></div>
               <div className="min-w-0 flex-1 text-zinc-200 leading-relaxed">
                 {m.text ? <MessageText text={m.text} /> : m.streaming && !m.approvals?.some((a) => !a.decided) ? (
@@ -705,6 +718,25 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); void addFiles(e.dataTransfer.files); } }}
       >
+        {values.aiContextPreview !== false && activeFile && (
+          <button
+            type="button" key={`${activeFile.name}:${selLines}:${ctxOn}`}
+            onClick={() => setSetting(isAgent ? 'aiAgentIncludeContext' : 'aiIncludeContext', !ctxOn)}
+            title={ctxOn ? t('aiCtxOn') : t('aiCtxOff')} aria-pressed={ctxOn}
+            className={`ai-ctx-chip mb-1.5 ${ctxOn ? '' : 'is-off'}`}
+          >
+            <FileCode size={11} className="shrink-0" />
+            <span className="truncate">{activeFile.name}</span>
+            <span className="ai-ctx-meta shrink-0">{selLines > 0 ? t('aiCtxSel').split('{n}').join(String(selLines)) : t('aiCtxFile')}</span>
+          </button>
+        )}
+        {!isAgent && !busy && selLines > 0 && ctxOn && (
+          <ChipSlider className="pb-1.5" label={t('aiModeAsk')}>
+            {(['aiSelExplain', 'aiSelBugs', 'aiSelSimplify', 'aiSelDoc'] as const).map((k, i) => (
+              <button key={k} type="button" style={{ '--i': i } as React.CSSProperties} onClick={() => quick(t(k))} className="ai-chip motion-rise">{t(k)}</button>
+            ))}
+          </ChipSlider>
+        )}
         {isAgent && hasWorkspace && !busy && (
           <ChipSlider className="pb-1.5" label={t('aiModeAgent')}>
             <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-zinc-800 px-2 h-6 text-[11px] text-zinc-400" title={`${t('aiAutonomyLabel')}: ${autonomy === 'ask' ? t('optAutoAsk') : autonomy === 'edits' ? t('optAutoEdits') : t('optAutoFull')}`}>
