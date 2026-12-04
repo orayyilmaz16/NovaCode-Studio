@@ -4,11 +4,9 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.18.0** (minor, 04.12.2026) · notlar `release-notes/v1.18.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Hata ayıklama paneli yenilendi
-- Yeni özellikler: İzleme (watch) listesi
-- Yeni özellikler: Yapay zekâ ile açıkla
-- Düzeltmeler: Sohbet listesindeki düğmeler çalışıyor
+**Son sürüm v1.18.1** (patch, 04.12.2026) · notlar `release-notes/v1.18.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Test sekmesinde canlı sonuçlar
+- Düzeltmeler: Paket uyarıları (#308)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
