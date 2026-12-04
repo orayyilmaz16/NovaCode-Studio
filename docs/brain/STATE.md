@@ -73,14 +73,14 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2647 |
+| `src/App.tsx` | 2657 |
 | `src/main.tsx` | 34 |
 | `src/types.ts` | 682 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 869 |
+| `src/components/AIAssistant.tsx` | 884 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
@@ -132,7 +132,7 @@
 | `src/components/StatusCursor.tsx` | 160 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 730 |
-| `src/components/TestPanel.tsx` | 209 |
+| `src/components/TestPanel.tsx` | 218 |
 | `src/components/ThinkingMenu.tsx` | 146 |
 | `src/components/TimelinePanel.tsx` | 151 |
 | `src/components/TrustDialog.tsx` | 54 |
@@ -143,6 +143,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/services/SettingsContext.tsx` | 255 |
+| `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 253 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
@@ -204,9 +205,9 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 677 |
-| `src/i18n/uiTextAi.ts` | 693 |
+| `src/i18n/uiTextAi.ts` | 696 |
 | `src/i18n/uiTextComp.ts` | 347 |
-| `src/i18n/uiTextDev.ts` | 466 |
+| `src/i18n/uiTextDev.ts` | 472 |
 | `src/i18n/uiTextMcp.ts` | 297 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
@@ -349,7 +350,7 @@
 **Olaylar (ana süreç → arayüz):** `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1275 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1278 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 130 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

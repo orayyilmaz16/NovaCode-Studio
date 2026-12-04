@@ -19,6 +19,7 @@ import { ChipSlider } from './ChipSlider';
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
 import { ModelMenu } from './ModelMenu';
 import type { AiEvent } from '../types';
+import { consumeAsk, peekAsk } from '../services/aiBridge';
 
 interface AIAssistantProps {
   activeFile?: { name: string; path?: string; language?: string; content?: string } | null;
@@ -30,7 +31,7 @@ interface AIAssistantProps {
 }
 
 type Image = { id: string; mediaType: string; data: string; url: string };
-const SLASH_BUILTIN = ['new', 'ask', 'agent'] as const;
+const SLASH_BUILTIN = ['new', 'ask', 'agent', 'test'] as const;
 
 // ---------- Küçük parçalar ----------
 const CodeBlock: React.FC<{ lang: string; code: string }> = ({ lang, code }) => {
@@ -498,6 +499,19 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     return `<context file="${activeFile.name}" language="${activeFile.language ?? ''}"${sel ? ' selection="true"' : ''}>\n${body}\n</context>\n\n`;
   };
 
+  // Başka bileşenlerden (Test sekmesi "Yapay zekâ ile düzelt") gelen istek: gerekirse kipe geçilir, sonra gönderilir
+  const [askTick, setAskTick] = useState(0);
+  useEffect(() => { const h = () => setAskTick((n) => n + 1); window.addEventListener('nova:ai-ask', h); return () => window.removeEventListener('nova:ai-ask', h); }, []);
+  useEffect(() => {
+    const ask = peekAsk();
+    if (!ask || busy || !api || !session) return;
+    const want = ask.mode === 'agent' && !hasWorkspace ? 'ask' : ask.mode;
+    if (mode !== want) { switchMode(want); return; }
+    consumeAsk(ask.id);
+    void sendRef.current?.(ask.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [askTick, mode, busy, session?.id]);
+
   const send = async (raw: string) => {
     let text = raw.trim();
     if ((!text && !images.length) || busy || !api) return;
@@ -506,6 +520,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     if (slash) {
       const [, name, rest] = slash;
       if (name === 'new') { startNew(); return; }
+      if (name === 'test') { setInput(''); window.dispatchEvent(new Event('nova:run-tests')); return; }
       if (name === 'agent' && !hasWorkspace) return; // ajan klasör açılmadan etkinleşmez
       if (name === 'ask' || name === 'agent') { switchMode(name); setInput(rest); return; }
       const c = custom.find((x) => x.name === name);
@@ -583,7 +598,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     if (!input.startsWith('/') || input.includes(' ')) return [];
     const q = input.slice(1).toLowerCase();
     return [
-      ...SLASH_BUILTIN.map((n) => ({ name: n as string, hint: t(n === 'new' ? 'aiSlashNew' : n === 'ask' ? 'aiSlashAsk' : 'aiSlashAgent') })),
+      ...SLASH_BUILTIN.map((n) => ({ name: n as string, hint: t(n === 'new' ? 'aiSlashNew' : n === 'ask' ? 'aiSlashAsk' : n === 'test' ? 'aiSlashTest' : 'aiSlashAgent') })),
       ...custom.map((c) => ({ name: c.name, hint: '.nova/commands' }))
     ].filter((c) => c.name.startsWith(q));
   }, [input, custom]);

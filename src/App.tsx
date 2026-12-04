@@ -1437,6 +1437,15 @@ export function App() {
     setShowBottomTerminal(true);
     void sendTerminalWhenReady({ action: 'tab', tab: 'problems' });
   };
+  const runTestsRef = useRef<() => Promise<void>>(async () => {});
+  useEffect(() => {
+    // AI asistanı: "Yapay zekâ ile düzelt" paneli açar; "/test" komutu testleri Test sekmesinde çalıştırır
+    const open = () => { setShowLanding(false); setShowSettings(false); setShowRightPanel('ai'); };
+    const run = () => { void runTestsRef.current(); };
+    window.addEventListener('nova:ai-ask', open);
+    window.addEventListener('nova:run-tests', run);
+    return () => { window.removeEventListener('nova:ai-ask', open); window.removeEventListener('nova:run-tests', run); };
+  }, []);
   // Testleri alt paneldeki Test sekmesinde çalıştırır (terminale yazılmaz); sonuçlar canlı akar
   const runTestsInPanel = async () => {
     const root = rootRef.current;
@@ -1446,6 +1455,7 @@ export function App() {
     const r = await runDefaultTests(root);
     if (r === 'no-script') addLog('warn', t('pnlTestNoScripts'));
   };
+  runTestsRef.current = runTestsInPanel;
 
   // Dal seçici / durum çubuğu eşzamanlama gibi işlemlerin sonucu: günlüğe yazılır, durum çubuğunda kısa süre görünür, Git paneline iletilir
   const pushGitNotice = (ok: boolean, text: string) => {

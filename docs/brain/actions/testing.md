@@ -43,6 +43,7 @@ Yeni testler: `services.test.cjs` (saf servisler, Vite SSR ile `.ts` yükleme), 
 ## Uygulama içi Test sekmesi (21.11.2026)
 Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp özetler (bkz. [[terminal]]); ayrıştırıcı `src/services/testParse.ts`. Yeni runner eklenirse özet satırı deseni oraya eklenir ve örnek çıktıyla denenir.
 **Canlı koşu (04.12.2026):** testler `electron-testrun.cjs` ile ana süreçte çalışır (IPC `testrun:start/cancel`, olay `testrun:event`); durum `src/services/testRunStore.ts`, arayüz `TestPanel.tsx`; canlı satırlar `liveTests`, nihai özet `finalSummary`. Terminale yazılmaz. Testler: `testrun.test.cjs`, `testparse.test.cjs`.
+**YZ köprüsü:** "Yapay zekâ ile düzelt" `src/services/aiBridge.ts` ile asistana istek bırakır (`nova:ai-ask`; asistan tembel yüklendiği için istek bekler, kipe geçilince gönderilir). `/test` slash komutu `nova:run-tests` olayıyla App'te testleri başlatır. Hata çıktısı yalnız yerel Ollama'ya gider.
 
 ## #168 kapanışı: ana süreç modülleri (28.11.2026)
 Üretim kodu değiştirilmedi. Modüller `electron`, `electron-updater`, global `fetch` ve `package.json` taklidiyle (`Module._load`) yüklenir; issue'nun öngördüğü ayıklama (refactor) gerekmedi ([[DECISIONS]]).

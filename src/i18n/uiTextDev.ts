@@ -375,6 +375,12 @@ export const DEV_TEXT = {
   cmdRunTests: {
     tr: "Testleri çalıştır", en: "Run tests", de: "Tests ausführen", ru: "Запустить тесты", ar: "تشغيل الاختبارات", es: "Ejecutar pruebas", fr: "Lancer les tests", az: "Testləri işə sal",
   },
+  pnlTestFixAi: {
+    tr: "Yapay zekâ ile düzelt", en: "Fix with AI", de: "Mit KI beheben", ru: "Исправить с ИИ", ar: "إصلاح بالذكاء الاصطناعي", es: "Corregir con IA", fr: "Corriger avec l'IA", az: "Süni zəka ilə düzəlt"
+  },
+  pnlTestFixPrompt: {
+    tr: "Aşağıdaki test hatalarının nedenini bul ve düzelt; sonra testi yeniden çalıştır.", en: "Find the cause of the test failures below and fix them; then run the tests again.", de: "Finde die Ursache der folgenden Testfehler und behebe sie; führe die Tests danach erneut aus.", ru: "Найди причину приведённых ниже ошибок тестов и исправь их; затем запусти тесты снова.", ar: "جد سبب إخفاقات الاختبار أدناه وأصلحها، ثم أعد تشغيل الاختبارات.", es: "Encuentra la causa de los fallos de prueba de abajo y corrígelos; luego ejecuta las pruebas otra vez.", fr: "Trouve la cause des échecs de test ci-dessous et corrige-les ; puis relance les tests.", az: "Aşağıdakı test xətalarının səbəbini tap və düzəlt; sonra testləri yenidən işə sal."
+  },
   rwTitle: {
     tr: "Uzak pencere aç", en: "Open a remote window", de: "Remote-Fenster öffnen", ru: "Открыть удалённое окно", ar: "فتح نافذة بعيدة", es: "Abrir una ventana remota", fr: "Ouvrir une fenêtre distante", az: "Uzaq pəncərə aç",
   },
