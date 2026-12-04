@@ -544,6 +544,21 @@ export const UI_TEXT = {
   expFilterPlaceholder: {
     tr: "Dosya ve klasör ara…", en: "Filter files and folders…", de: "Dateien und Ordner filtern…", ru: "Фильтр файлов и папок…", ar: "تصفية الملفات والمجلدات…", es: "Filtrar archivos y carpetas…", fr: "Filtrer fichiers et dossiers…", az: "Fayl və qovluqları süz…",
   },
+  expSuggested: {
+    tr: "Önerilen", en: "Suggested", de: "Vorgeschlagen", ru: "Рекомендуемые", ar: "مقترحة", es: "Sugeridos", fr: "Suggérés", az: "Tövsiyə olunan",
+  },
+  expSugFrequent: {
+    tr: "Sık açılıyor", en: "Opened often", de: "Oft geöffnet", ru: "Часто открываете", ar: "تُفتح كثيرًا", es: "Se abre a menudo", fr: "Souvent ouvert", az: "Tez-tez açılır",
+  },
+  expSugChanged: {
+    tr: "Git’te değişti", en: "Changed in Git", de: "In Git geändert", ru: "Изменён в Git", ar: "تغيّر في Git", es: "Cambiado en Git", fr: "Modifié dans Git", az: "Git-də dəyişib",
+  },
+  expSugTogether: {
+    tr: "Birlikte açılıyor", en: "Opened together", de: "Zusammen geöffnet", ru: "Открывается вместе", ar: "تُفتح معًا", es: "Se abre junto", fr: "Ouvert ensemble", az: "Birlikdə açılır",
+  },
+  expSugNearby: {
+    tr: "Yakın dosya", en: "Nearby file", de: "Nahe Datei", ru: "Рядом", ar: "ملف قريب", es: "Archivo cercano", fr: "Fichier voisin", az: "Yaxın fayl",
+  },
   expFilterClear: {
     tr: "Filtreyi temizle", en: "Clear filter", de: "Filter löschen", ru: "Очистить фильтр", ar: "مسح التصفية", es: "Borrar filtro", fr: "Effacer le filtre", az: "Süzgəci təmizlə",
   },

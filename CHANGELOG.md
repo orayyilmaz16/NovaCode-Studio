@@ -4,10 +4,14 @@
 
 ### tr
 
+- [feat] **Akıllı Gezgin:** Gezginde yeni "Önerilen" bölümü: sık ve yakın açtığın, birlikte açtığın ve Git'te değişen dosyalar her çalışma alanı için yerel olarak puanlanıp önerilir (veri cihazdan çıkmaz). Filtre artık bulanık eşleşir (örn. `ftree` → FileTree) ve eşleşen harfleri vurgular.
+- [fix] **Gezgin menüsü:** Üç nokta düğmesine menü açıkken tekrar basınca menü kapanıyor (önceden kapanıp yeniden açılıyordu).
 - [improve] **Terminal paneli:** Panel artık editör kartının kenarlarına yapışık; yalnız üst köşeleri yuvarlatılmış, alt köşeleri editör kartının yarıçapını izliyor. Etkin sekme kutusu dikeyde tam ortalandı.
 
 ### en
 
+- [feat] **Smart Explorer:** New "Suggested" section in the Explorer: files you open often or recently, open together, or changed in Git are scored locally per workspace and suggested (data never leaves the device). The filter is now fuzzy (e.g. `ftree` → FileTree) and highlights matched letters.
+- [fix] **Explorer menu:** Pressing the three-dots button while its menu is open now closes it (it used to close and reopen).
 - [improve] **Terminal panel:** The panel is now flush with the editor card's edges; only its top corners are rounded, and its bottom corners follow the editor card's radius. The active tab box is now vertically centered.
 
 ## 1.18.5 - 04.12.2026

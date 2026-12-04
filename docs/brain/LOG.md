@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 18:43 · main
+<!-- sig:c3JjL2NvbXBvbmVudHMvRmlsZVRyZWUudHN4LHNy -->
+- Alan: [[explorer]], [[i18n]]
+- Kod (4): `src/components/FileTree.tsx`, `src/i18n/uiText.ts`, `scripts/tests/explorer-smart.test.cjs`, `src/services/explorerSmart.ts`
+- Belge (2): `CHANGELOG.md`, `docs/brain/actions/explorer.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 12:46 · auto/20261204-094219
 <!-- sig:c3JjL2NvbXBvbmVudHMvVGVybWluYWwudHN4LHws -->
 - Alan: [[terminal]]
@@ -274,11 +281,4 @@
 - Alan: [[extensions]], [[explorer]], [[git-github]], [[terminal]]
 - Kod (4): `src/components/ExtensionsPanel.tsx`, `src/components/FileTree.tsx`, `src/components/GitPanel.tsx`, `src/components/Terminal.tsx`
 - Belge (7): `CHANGELOG.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/extensions.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/terminal.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 18:59 · auto/20261128-112908
-<!-- sig:c3JjL0FwcC50c3gsc3JjL3NlcnZpY2VzL1NldHRp -->
-- Alan: [[ui-design]], [[settings]], [[testing]]
-- Kod (5): `src/App.tsx`, `src/services/SettingsContext.tsx`, `scripts/tests/github.test.cjs`, `scripts/tests/preload.test.cjs`, `scripts/tests/update.test.cjs`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/settings.md`, `docs/brain/actions/testing.md`
 - Durum: ✓ belgelendi

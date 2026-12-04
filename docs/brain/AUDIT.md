@@ -99,5 +99,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:300` | Açık TODO/FIXME |
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2658, `src/i18n/uiTextTheme.ts` 1242, `electron-ai.cjs` 1226, `src/components/GitPanel.tsx` 1130, `electron-mcp.cjs` 1100, `src/components/FileTree.tsx` 943
-- Üretim paketi (dist varsa): toplam JS 4600 KB; en büyük: index-CbKIVwnM.js 641 KB, PtyView-tJSLv8LH.js 327 KB, babel-Bv3JmMBO.js 309 KB, markdown-BhVWwMj5.js 270 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2658, `src/i18n/uiTextTheme.ts` 1242, `electron-ai.cjs` 1226, `src/components/GitPanel.tsx` 1130, `electron-mcp.cjs` 1100, `src/components/FileTree.tsx` 1020
+- Üretim paketi (dist varsa): toplam JS 4607 KB; en büyük: index-Bk8UQVRg.js 648 KB, PtyView-DiTU_v3w.js 327 KB, babel-Bv3JmMBO.js 309 KB, markdown-BhVWwMj5.js 270 KB
