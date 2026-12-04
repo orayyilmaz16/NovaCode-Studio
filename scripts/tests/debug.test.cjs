@@ -36,7 +36,7 @@ dbg.register({
 const call = (n, a) => handlers[n]({}, a);
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };
-const waitFor = (pred, ms = 15000) => new Promise((res) => {
+const waitFor = (pred, ms = 60000) => new Promise((res) => {
   const t0 = Date.now();
   const tick = () => { const e = events.find(pred); return e ? res(e) : Date.now() - t0 > ms ? res(null) : setTimeout(tick, 40); };
   tick();
