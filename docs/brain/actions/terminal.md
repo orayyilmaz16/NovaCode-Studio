@@ -96,5 +96,8 @@ Uzak çalışma alanında (`cwd` `ssh://<ana>/…`) varsayılan kabuk `ssh:<ana>
 ## Sekme çubuğu VS Code düzeni (04.12.2026)
 Sekmeler tam yükseklikte, düz metin, aralarında `after:` ince ayraç; etkin sekmenin altında tek 2 px vurgu çizgisi (`pill` ölçümüyle `translateX`/`width` geçişi, jeton `--dur-slow`). Simge yalnız `@md` altında (etiket gizlenince). Basma ölçeği yok.
 
+### Yuvarlatılmış çerçeve ve koyu sekme çubuğu (04.12.2026)
+Panel `m-1.5 rounded-xl border` ile iç çerçevede; üst sekme çubuğu `bg-(--term-bar)` (koyu; açıkta `rgba(0,0,0,.045)`). Etkin sekme, altta çizgi yerine `rounded-md` `--active-overlay` zeminli kayan hap (`top-1 bottom-1`, aynı `pill` ölçümü). Sekmelerin ayracı yok.
+
 ## Fast Refresh düzeni (04.12.2026)
 `cdCommand` `Terminal.tsx` dışına, `src/services/terminalText.ts` içine taşındı: bileşen dosyası yalnız bileşen export eder, aksi halde Vite React Fast Refresh tam yeniden yükleme yapar. Davranış aynı. Yeni yardımcı fonksiyonlar bileşen dosyasından export edilmez.

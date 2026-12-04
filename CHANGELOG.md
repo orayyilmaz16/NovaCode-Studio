@@ -4,7 +4,11 @@
 
 ### tr
 
+- [improve] **Terminal paneli:** Sekme çubuğu koyulaştı, panel yuvarlatılmış bir çerçeve içine alındı; etkin sekme yuvarlatılmış bir zeminle vurgulanır.
+
 ### en
+
+- [improve] **Terminal panel:** The tab bar is darker, the panel sits inside a rounded frame, and the active tab is highlighted with a rounded background.
 
 ## 1.18.4 - 04.12.2026
 <!-- level: patch -->
