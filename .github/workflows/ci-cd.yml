@@ -132,7 +132,8 @@ jobs:
       matrix:
         include:
           - { label: Windows, os: windows-latest, flag: --win, cache1: '~\AppData\Local\electron\Cache', cache2: '~\AppData\Local\electron-builder\Cache' }
-          - { label: macOS, os: macos-latest, flag: --mac, cache1: '~/Library/Caches/electron', cache2: '~/Library/Caches/electron-builder' }
+          # Duman testi yapılandırmayı doğrular; macOS'ta runner mimarisi (arm64) yeter, iki mimari derlemek süreyi katlar
+          - { label: macOS, os: macos-latest, flag: --mac --arm64, cache1: '~/Library/Caches/electron', cache2: '~/Library/Caches/electron-builder' }
           - { label: Linux, os: ubuntu-latest, flag: --linux, cache1: '~/.cache/electron', cache2: '~/.cache/electron-builder' }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
@@ -144,12 +145,17 @@ jobs:
         id: chg
         shell: bash
         run: |
-          if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -Eq '^(package(-lock)?\.json|electron-.*\.cjs|public/|\.github/workflows/ci-cd\.yml)'; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Paketlemeyi etkileyen değişiklik yok; atlandı."
-          fi
+          BASE="origin/${{ github.base_ref }}...HEAD"
+          RUN=false
+          # Kaynak/yapılandırma dosyaları değiştiyse paketle
+          if git diff --name-only "$BASE" | grep -Eq '^(electron-.*\.cjs|public/|\.github/workflows/ci-cd\.yml)'; then RUN=true; fi
+          # package.json: yalnız "version" satırı değiştiyse (sürüm PR'ı) paketlemeyi etkilemez
+          if git diff -U0 "$BASE" -- package.json | grep -E '^[+-] ' | grep -Evq '^[+-]\s+"version":'; then RUN=true; fi
+          # package-lock.json: yalnız baştaki kök sürüm satırları (ilk ~15 satır) değiştiyse etkilemez; bağımlılık satırları etkiler
+          if git diff -U0 "$BASE" -- package-lock.json | grep -E '^@@' | sed -E 's/^@@ -[0-9,]+ \+([0-9]+).*/\1/' | awk '$1>15{f=1} END{exit !f}'; then RUN=true; fi
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          [ "$RUN" = "true" ] || echo "Paketlemeyi etkileyen değişiklik yok (yalnız sürüm numarası olabilir); atlandı."
+
       - if: steps.chg.outputs.run == 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -171,19 +177,21 @@ jobs:
         run: npx vite build && npx electron-builder ${{ matrix.flag }} --dir --publish never
 
   # 3) Windows, macOS ve Linux paketleri paralel derlenir; tek bir iş hepsini aynı GitHub Release'e yükler (yarış yok)
+  # Kalite kapısını beklemez: etiketli commit PR'da ve main push'unda zaten kalite denetiminden geçti; paketleme (en uzun adım)
+  # kalite işiyle paralel başlar. Hiçbir şey kalite yeşil olmadan yayımlanmaz: kapı release-desktop işindedir.
   build-desktop:
     name: Paket (${{ matrix.label }})
-    needs: [quality, version]
+    needs: [version]
     if: >-
-      always() && needs.quality.result == 'success' &&
+      always() && needs.version.result != 'failure' &&
       (needs.version.outputs.release == 'true' || (github.event_name == 'workflow_dispatch' && inputs.release_tag != ''))
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { label: Windows, os: windows-latest, flag: --win, artifact: windows }
-          - { label: macOS, os: macos-latest, flag: --mac, artifact: macos }
-          - { label: Linux, os: ubuntu-latest, flag: --linux, artifact: linux }
+          - { label: Windows, os: windows-latest, flag: --win, artifact: windows, cache1: '~\AppData\Local\electron\Cache', cache2: '~\AppData\Local\electron-builder\Cache' }
+          - { label: macOS, os: macos-latest, flag: --mac, artifact: macos, cache1: '~/Library/Caches/electron', cache2: '~/Library/Caches/electron-builder' }
+          - { label: Linux, os: ubuntu-latest, flag: --linux, artifact: linux, cache1: '~/.cache/electron', cache2: '~/.cache/electron-builder' }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     permissions:
@@ -197,6 +205,14 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # Electron ve electron-builder indirmeleri (Electron zip, NSIS/AppImage araçları) her koşuda yeniden indirilmez
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ matrix.cache1 }}
+            ${{ matrix.cache2 }}
+          key: eb-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: eb-${{ runner.os }}-
       # Yaşam döngüsü betikleri kapalı: bağımlılık postinstall kodu çalışmaz (S-20)
       - run: npm ci --ignore-scripts
       - name: Masaüstü uygulaması derle
@@ -225,11 +241,14 @@ jobs:
             release/latest*.yml
           if-no-files-found: error
           retention-days: 14
+          # exe/dmg/zip/AppImage/deb zaten sıkışık: tekrar sıkıştırmak yalnız süre harcar
+          compression-level: 0
 
   release-desktop:
     name: GitHub Release (Windows, macOS, Linux)
-    needs: [build-desktop, version]
-    if: always() && needs.build-desktop.result == 'success'
+    needs: [quality, build-desktop, version]
+    # Yayın kapısı: kalite denetimi ve üç platform paketi yeşil olmadan Release çıkmaz
+    if: always() && needs.quality.result == 'success' && needs.build-desktop.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
