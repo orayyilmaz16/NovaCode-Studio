@@ -3,18 +3,30 @@
 ## Unreleased
 
 ### tr
-- [feat] **Asistanı kendine göre ayarla:** Ayarlar → Yapay Zekâ → Kişiselleştirme'den yanıt tarzı (kısa/dengeli/ayrıntılı), ton, deneyim seviyesi ve kısa bir profil notu seç. Yalnız yerel modele gider.
-- [feat] **Gönderilecek bağlam önizlemesi ve seçime özel öneriler:** Giriş kutusunun üstündeki hap mesajla gidecek dosyayı veya seçimi gösterir, tıklayınca bağlamı kapatır. Kod seçiliyken açıkla, hata bul, sadeleştir, yorum ekle önerileri çıkar.
-- [feat] **Akıllı başlık ve devam önerileri:** Her yanıttan sonra yerel model sohbete başlık ve 3 devam sorusu önerir; tıklayınca gönderilir. Ayarlar → Yapay Zekâ → Kişiselleştirme'den kapatılır, veri cihazdan çıkmaz.
-- [feat] **Dile özel notlar:** "python: tip ipuçları kullan; ts: strict" gibi notlardan yalnız açık dosyanın diline uyanı modele gider.
-- [improve] **Daha akıcı yan panel:** Sohbet/Ajan seçicisinde kayan hap, mesaj girişi animasyonu, hızlı öneri kartlarında hover çizgisi ve kademeli giriş.
 
 ### en
-- [feat] **Tune the assistant to you:** In Settings → AI → Personalization pick response style (concise/balanced/detailed), tone, experience level and a short profile note. It only goes to the local model.
-- [feat] **Context preview and selection-aware suggestions:** The pill above the input shows the file or selection that goes with your message and turns context off on click. With code selected, explain, find bugs, simplify and document suggestions appear.
-- [feat] **Smart title and follow-up suggestions:** After each reply the local model suggests a chat title and 3 follow-up questions; click one to send it. Turn it off in Settings → AI → Personalization; data never leaves your device.
-- [feat] **Per-language notes:** From notes like "python: use type hints; ts: strict", only the one matching the open file's language goes to the model.
-- [improve] **Smoother side panel:** Sliding Chat/Agent pill, message entry animation, hover underline and staggered entry on quick suggestion cards.
+
+## 1.17.0 - 04.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Asistanı kendine göre ayarla:** Ayarlar → Yapay Zekâ → Kişiselleştirme'den yanıt tarzı (kısa/dengeli/ayrıntılı), ton, deneyim seviyesi ve kısa bir profil notu seç. Yalnız yerel modele gider.
+- **Gönderilecek bağlam önizlemesi ve seçime özel öneriler:** Giriş kutusunun üstündeki hap mesajla gidecek dosyayı veya seçimi gösterir, tıklayınca bağlamı kapatır. Kod seçiliyken açıkla, hata bul, sadeleştir, yorum ekle önerileri çıkar.
+- **Akıllı başlık ve devam önerileri:** Her yanıttan sonra yerel model sohbete başlık ve 3 devam sorusu önerir; tıklayınca gönderilir. Ayarlar → Yapay Zekâ → Kişiselleştirme'den kapatılır, veri cihazdan çıkmaz.
+- **Dile özel notlar:** "python: tip ipuçları kullan; ts: strict" gibi notlardan yalnız açık dosyanın diline uyanı modele gider.
+
+#### İyileştirmeler
+- **Daha akıcı yan panel:** Sohbet/Ajan seçicisinde kayan hap, mesaj girişi animasyonu, hızlı öneri kartlarında hover çizgisi ve kademeli giriş.
+
+### English
+#### New features
+- **Tune the assistant to you:** In Settings → AI → Personalization pick response style (concise/balanced/detailed), tone, experience level and a short profile note. It only goes to the local model.
+- **Context preview and selection-aware suggestions:** The pill above the input shows the file or selection that goes with your message and turns context off on click. With code selected, explain, find bugs, simplify and document suggestions appear.
+- **Smart title and follow-up suggestions:** After each reply the local model suggests a chat title and 3 follow-up questions; click one to send it. Turn it off in Settings → AI → Personalization; data never leaves your device.
+- **Per-language notes:** From notes like "python: use type hints; ts: strict", only the one matching the open file's language goes to the model.
+
+#### Improvements
+- **Smoother side panel:** Sliding Chat/Agent pill, message entry animation, hover underline and staggered entry on quick suggestion cards.
 
 ## 1.16.1 - 03.12.2026
 <!-- level: patch -->
