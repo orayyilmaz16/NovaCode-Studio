@@ -448,3 +448,6 @@ Karar: Gezgin "Önerilen" bölümü ve Arama "son aramalar" yalnız cihazda (`lo
 
 ## 04.12.2026 — AI arama: yalnız yerel model, yalnız sorgu metni
 Karar: AI arama yerel Ollama'ya sorgu metnini gönderip arama terimi alır; arama ve sıralama yerelde yapılır, kod/yol/sonuç modele gitmez. Böylece yurt dışı aktarım ve 3. taraf yoktur (AI commit düğmesiyle aynı güven sınırı); ayrı açık rıza gerekmez. Bulut sağlayıcıya (OpenAI vb.) bağlanmaz. Gezgin "Önerilen" kararındaki (AI öneri yok) sınır korunur: dosya adları modele gönderilmez.
+
+## 05.12.2026 — glob açığı: üst paket override
+Karar: Dependabot #4 (`glob` <= 14.0.5) yalnız derleme aracı zincirinde (electron-builder → asar, winstaller → temp → rimraf) vardı; `npm audit fix --force` electron-builder'ı 25'e düşürecekti, bu yerine `package.json` `overrides` ile `@electron/asar` ^4.3.4 ve `rimraf@~2.6.2` → ^6.1.4 sabitlendi (glob 14.0.7). Node >= 22.12 gerekir; CI Node 24. Çalışma zamanı uygulamasını etkilemez.
