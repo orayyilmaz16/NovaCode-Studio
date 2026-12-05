@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.19.0 | 05.12.2026 | minor | 3 new, 4 fix, 5 improved: Smart and AI search | [v1.19.0](../../release-notes/v1.19.0.md) |
 | v1.18.6 | 04.12.2026 | patch | 1 improved: Terminal panel | [v1.18.6](../../release-notes/v1.18.6.md) |
 | v1.18.5 | 04.12.2026 | patch | 3 improved: Terminal panel | [v1.18.5](../../release-notes/v1.18.5.md) |
 | v1.18.4 | 04.12.2026 | patch | 1 improved: VS Code-style panel tabs | [v1.18.4](../../release-notes/v1.18.4.md) |

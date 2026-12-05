@@ -4,8 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.18.6** (patch, 04.12.2026) · notlar `release-notes/v1.18.6.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- İyileştirmeler: Terminal paneli
+**Son sürüm v1.19.0** (minor, 05.12.2026) · notlar `release-notes/v1.19.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Akıllı ve AI arama
+- Yeni özellikler: Akıllı Gezgin
+- Yeni özellikler: Bağlantı noktaları (Ports) sekmesi
+- Düzeltmeler: Geliştirme konsolu hataları
+- Düzeltmeler: Geliştirme modunda donma
+- … ve 7 madde daha (`release-notes/v1.19.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
