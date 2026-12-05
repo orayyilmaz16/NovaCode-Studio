@@ -21,7 +21,7 @@
 | `sync:server` | `node server/sync-server.mjs` |
 | `analytics:server` | `node server/analytics-server.mjs` |
 | `analytics:report` | `node scripts/analytics-report.mjs` |
-| `test` | `node scripts/tests/git.test.cjs && node scripts/tests/git-hunks.test.cjs && node scripts/tests/ai-commit.test.cjs && node scripts/tests/git-commitall.test.cjs && node scripts/tests/ai-button.test.cjs && node scripts/tests/git-branchops.test.cjs && node scripts/tests/git-ui-actions.test.cjs && node scripts/tests/git-primary.test.cjs && node scripts/tests/sync.test.cjs && node scripts/tests/term.test.cjs && node scripts/tests/textbuffer.test.cjs && node scripts/tests/debug.test.cjs && node scripts/tests/pty.test.cjs && node scripts/tests/lsp.test.cjs && node scripts/tests/ai-tools.test.cjs && node scripts/tests/ai-complete.test.cjs && node scripts/tests/ai-persona.test.cjs && node scripts/tests/ai-insight.test.cjs && node scripts/tests/press-guard.test.cjs && node scripts/tests/debug-ai.test.cjs && node scripts/tests/ports.test.cjs && node scripts/tests/completion-schedule.test.cjs && node scripts/tests/completion-shape.test.cjs && node scripts/tests/settings-migrate.test.cjs && node scripts/tests/palettes.test.cjs && node scripts/tests/release.test.cjs && node scripts/tests/topdocs.test.cjs && node scripts/tests/docsync.test.cjs && node scripts/tests/paths.test.cjs && node scripts/tests/ai-security.test.cjs && node scripts/tests/syncserver.test.cjs && node scripts/tests/services.test.cjs && node scripts/tests/settings-selectors.test.cjs && node scripts/tests/settings-search.test.cjs && node scripts/tests/mcp.test.cjs && node scripts/tests/mcp-oauth.test.cjs && node scripts/tests/mcp-host.test.cjs && node scripts/tests/netguard.test.cjs && node scripts/tests/mcp-transport.test.cjs && node scripts/tests/mcp-template.test.cjs && node scripts/tests/mcp-sidebar.test.cjs && node scripts/tests/i18n.test.cjs && node scripts/tests/electron-misc.test.cjs && node scripts/tests/replace.test.cjs && node scripts/tests/trust.test.cjs && node scripts/tests/preview-csp.test.cjs && node scripts/tests/history.test.cjs && node scripts/tests/snippets.test.cjs && node scripts/tests/keybindings.test.cjs && node scripts/tests/formatter.test.cjs && node scripts/tests/search-redos.test.cjs && node scripts/tests/ssh.test.cjs && node scripts/tests/ssh-sftp.test.cjs && node scripts/tests/deps.test.cjs && node scripts/tests/analytics.test.cjs && node scripts/tests/autocommit.test.cjs && node scripts/tests/autopilot.test.cjs && node scripts/tests/autofix.test.cjs && node scripts/tests/fs-handlers.test.cjs && node scripts/tests/secrets.test.cjs && node scripts/tests/ipc-contract.test.cjs && node scripts/tests/update.test.cjs && node scripts/tests/github.test.cjs && node scripts/tests/preload.test.cjs && node scripts/tests/testparse.test.cjs && node scripts/tests/testrun.test.cjs` |
+| `test` | `node scripts/tests/git.test.cjs && node scripts/tests/git-hunks.test.cjs && node scripts/tests/ai-commit.test.cjs && node scripts/tests/git-commitall.test.cjs && node scripts/tests/ai-button.test.cjs && node scripts/tests/git-branchops.test.cjs && node scripts/tests/git-ui-actions.test.cjs && node scripts/tests/git-primary.test.cjs && node scripts/tests/sync.test.cjs && node scripts/tests/term.test.cjs && node scripts/tests/textbuffer.test.cjs && node scripts/tests/debug.test.cjs && node scripts/tests/pty.test.cjs && node scripts/tests/lsp.test.cjs && node scripts/tests/ai-tools.test.cjs && node scripts/tests/ai-complete.test.cjs && node scripts/tests/ai-persona.test.cjs && node scripts/tests/ai-insight.test.cjs && node scripts/tests/press-guard.test.cjs && node scripts/tests/debug-ai.test.cjs && node scripts/tests/ports.test.cjs && node scripts/tests/completion-schedule.test.cjs && node scripts/tests/completion-shape.test.cjs && node scripts/tests/settings-migrate.test.cjs && node scripts/tests/palettes.test.cjs && node scripts/tests/release.test.cjs && node scripts/tests/topdocs.test.cjs && node scripts/tests/docsync.test.cjs && node scripts/tests/paths.test.cjs && node scripts/tests/ai-security.test.cjs && node scripts/tests/syncserver.test.cjs && node scripts/tests/services.test.cjs && node scripts/tests/settings-selectors.test.cjs && node scripts/tests/settings-search.test.cjs && node scripts/tests/mcp.test.cjs && node scripts/tests/mcp-oauth.test.cjs && node scripts/tests/mcp-host.test.cjs && node scripts/tests/netguard.test.cjs && node scripts/tests/mcp-transport.test.cjs && node scripts/tests/mcp-template.test.cjs && node scripts/tests/mcp-sidebar.test.cjs && node scripts/tests/i18n.test.cjs && node scripts/tests/electron-misc.test.cjs && node scripts/tests/replace.test.cjs && node scripts/tests/trust.test.cjs && node scripts/tests/preview-csp.test.cjs && node scripts/tests/history.test.cjs && node scripts/tests/snippets.test.cjs && node scripts/tests/keybindings.test.cjs && node scripts/tests/formatter.test.cjs && node scripts/tests/search-redos.test.cjs && node scripts/tests/ssh.test.cjs && node scripts/tests/ssh-sftp.test.cjs && node scripts/tests/deps.test.cjs && node scripts/tests/analytics.test.cjs && node scripts/tests/autocommit.test.cjs && node scripts/tests/autopilot.test.cjs && node scripts/tests/autofix.test.cjs && node scripts/tests/fs-handlers.test.cjs && node scripts/tests/secrets.test.cjs && node scripts/tests/ipc-contract.test.cjs && node scripts/tests/update.test.cjs && node scripts/tests/github.test.cjs && node scripts/tests/preload.test.cjs && node scripts/tests/testparse.test.cjs && node scripts/tests/testrun.test.cjs && node scripts/tests/explorer-smart.test.cjs && node scripts/tests/search-panel.test.cjs && node scripts/tests/search-smart.test.cjs && node scripts/tests/ai-search.test.cjs && node scripts/tests/sidebar-responsive.test.cjs` |
 | `docs:sync` | `node scripts/top-docs.mjs sync` |
 | `docs:check` | `node scripts/top-docs.mjs lint` |
 | `brain` | `node scripts/brain.mjs` |
@@ -38,7 +38,8 @@
 | Dosya | Satır |
 |---|---|
 | `electron-ai-commit.cjs` | 287 |
-| `electron-ai.cjs` | 1225 |
+| `electron-ai-search.cjs` | 103 |
+| `electron-ai.cjs` | 1248 |
 | `electron-analytics.cjs` | 152 |
 | `electron-debug.cjs` | 250 |
 | `electron-ext.cjs` | 341 |
@@ -48,7 +49,7 @@
 | `electron-gitignore.cjs` | 65 |
 | `electron-history.cjs` | 171 |
 | `electron-lsp.cjs` | 301 |
-| `electron-main.cjs` | 870 |
+| `electron-main.cjs` | 872 |
 | `electron-mcp-host.cjs` | 203 |
 | `electron-mcp-oauth.cjs` | 241 |
 | `electron-mcp-store.cjs` | 40 |
@@ -56,10 +57,10 @@
 | `electron-netguard.cjs` | 122 |
 | `electron-paths.cjs` | 134 |
 | `electron-ports.cjs` | 129 |
-| `electron-preload.cjs` | 351 |
+| `electron-preload.cjs` | 354 |
 | `electron-preview.cjs` | 78 |
 | `electron-pty.cjs` | 237 |
-| `electron-search.cjs` | 289 |
+| `electron-search.cjs` | 387 |
 | `electron-secret-files.cjs` | 5 |
 | `electron-secrets.cjs` | 66 |
 | `electron-snippets.cjs` | 106 |
@@ -76,7 +77,7 @@
 |---|---|
 | `src/App.tsx` | 2657 |
 | `src/main.tsx` | 34 |
-| `src/types.ts` | 690 |
+| `src/types.ts` | 714 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -99,7 +100,7 @@
 | `src/components/EditorArea.tsx` | 846 |
 | `src/components/ErrorBoundary.tsx` | 70 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 942 |
+| `src/components/FileTree.tsx` | 1019 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1129 |
@@ -113,7 +114,7 @@
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 57 |
 | `src/components/McpAskDialog.tsx` | 104 |
-| `src/components/McpPanel.tsx` | 135 |
+| `src/components/McpPanel.tsx` | 138 |
 | `src/components/McpSettings.tsx` | 338 |
 | `src/components/Menu.tsx` | 115 |
 | `src/components/MenuBar.tsx` | 103 |
@@ -126,9 +127,10 @@
 | `src/components/RemoteDialog.tsx` | 313 |
 | `src/components/RemoteMenu.tsx` | 159 |
 | `src/components/ResizableBody.tsx` | 139 |
-| `src/components/ResizeHandle.tsx` | 69 |
-| `src/components/SearchPanel.tsx` | 214 |
+| `src/components/ResizeHandle.tsx` | 82 |
+| `src/components/SearchPanel.tsx` | 631 |
 | `src/components/SettingsPage.tsx` | 925 |
+| `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SnippetsEditor.tsx` | 83 |
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 160 |
@@ -159,6 +161,7 @@
 | `src/services/debugStore.ts` | 152 |
 | `src/services/editorBridge.ts` | 198 |
 | `src/services/editorTheme.ts` | 130 |
+| `src/services/explorerSmart.ts` | 257 |
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
@@ -184,6 +187,7 @@
 | `src/services/problems.ts` | 161 |
 | `src/services/ptyBus.ts` | 37 |
 | `src/services/recentFolders.ts` | 28 |
+| `src/services/searchSmart.ts` | 300 |
 | `src/services/session.ts` | 103 |
 | `src/services/settings.ts` | 459 |
 | `src/services/settingsNav.ts` | 28 |
@@ -207,11 +211,11 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 677 |
+| `src/i18n/uiText.ts` | 776 |
 | `src/i18n/uiTextAi.ts` | 696 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |
-| `src/i18n/uiTextMcp.ts` | 297 |
+| `src/i18n/uiTextMcp.ts` | 300 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTheme.ts` | 1241 |
@@ -252,6 +256,7 @@
 | `scripts/tests/ai-complete.test.cjs` | 205 |
 | `scripts/tests/ai-insight.test.cjs` | 120 |
 | `scripts/tests/ai-persona.test.cjs` | 27 |
+| `scripts/tests/ai-search.test.cjs` | 125 |
 | `scripts/tests/ai-security.test.cjs` | 84 |
 | `scripts/tests/ai-tools.test.cjs` | 73 |
 | `scripts/tests/analytics.test.cjs` | 143 |
@@ -265,6 +270,7 @@
 | `scripts/tests/deps.test.cjs` | 41 |
 | `scripts/tests/docsync.test.cjs` | 53 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
+| `scripts/tests/explorer-smart.test.cjs` | 103 |
 | `scripts/tests/formatter.test.cjs` | 158 |
 | `scripts/tests/fs-handlers.test.cjs` | 232 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
@@ -296,12 +302,15 @@
 | `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/replace.test.cjs` | 71 |
+| `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
+| `scripts/tests/search-smart.test.cjs` | 103 |
 | `scripts/tests/secrets.test.cjs` | 146 |
 | `scripts/tests/services.test.cjs` | 140 |
 | `scripts/tests/settings-migrate.test.cjs` | 80 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 168 |
+| `scripts/tests/sidebar-responsive.test.cjs` | 106 |
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/ssh-sftp.test.cjs` | 268 |
 | `scripts/tests/ssh.test.cjs` | 83 |
@@ -324,7 +333,7 @@
 ## IPC kanalları
 | Grup | Kanallar |
 |---|---|
-| ai | `ai:approve`, `ai:cancel`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:transcribe`, `ai:whisperModels` |
+| ai | `ai:approve`, `ai:cancel`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
 | dbg | `dbg:evaluate`, `dbg:pause`, `dbg:properties`, `dbg:resume`, `dbg:scopes`, `dbg:setBreakpoints`, `dbg:start`, `dbg:stepInto`, `dbg:stepOut`, `dbg:stepOver`, `dbg:stop` |
@@ -340,7 +349,7 @@
 | ports | `ports:kill`, `ports:list` |
 | preview | `preview:drop`, `preview:put` |
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:start`, `pty:stop`, `pty:write` |
-| search | `search:cancel`, `search:files`, `search:replace`, `search:text` |
+| search | `search:cancel`, `search:files`, `search:replace`, `search:smart`, `search:text` |
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
 | snippets | `snippets:load`, `snippets:read`, `snippets:save` |
 | ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status` |
@@ -355,7 +364,7 @@
 **Olaylar (ana süreç → arayüz):** `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1297 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1330 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 130 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

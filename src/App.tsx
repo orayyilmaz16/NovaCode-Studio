@@ -2286,7 +2286,7 @@ export function App() {
           style={{ width: sidebarShown ? sbW : 0, ...(compactLeft ? { [sidebarRight ? 'right' : 'left']: `calc(var(--frame) + ${activityBarVisible ? 50 : 0}px)` } : {}) }}
         >
           {sbMounted && (
-            <div style={{ width: sbW }} className="h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden">
+            <div style={{ width: sbW }} className="@container/sp h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden">
               {activeSidebarTab === 'files' && (
                 <div key="files" className="animate-sidebar-in h-full">
                   <FileTree
@@ -2323,12 +2323,12 @@ export function App() {
               )}
               {activeSidebarTab === 'search' && (
                 <div key="search" className="animate-sidebar-in h-full">
-                  <LazyPanel><SearchPanel hasFolder={!!currentRootPath} onOpenResult={(p, line) => void openFileAt(p, line)} dirtyPaths={openFiles.filter((f) => f.isModified && f.path).map((f) => f.path as string)} /></LazyPanel>
+                  <LazyPanel><SearchPanel hasFolder={!!currentRootPath} rootPath={currentRootPath} onOpenResult={(p, line) => void openFileAt(p, line)} dirtyPaths={openFiles.filter((f) => f.isModified && f.path).map((f) => f.path as string)} /></LazyPanel>
                 </div>
               )}
               {activeSidebarTab === 'git' && (
                 <div key="git" className="animate-sidebar-in h-full flex flex-col">
-                  <div className="h-9 flex items-center pl-4 text-[11px] uppercase tracking-wide text-zinc-400 shrink-0">{t('actGit')}</div>
+                  <div className="h-9 flex items-center ps-3 @min-[240px]/sp:ps-4 pe-2 text-[11px] uppercase tracking-wide text-zinc-400 shrink-0 min-w-0"><span className="truncate">{t('actGit')}</span></div>
                   <LazyPanel><GithubAccount /></LazyPanel>
                   <div className="flex-1 min-h-0">
                     <LazyPanel><GitPanel status={gitStatus} currentRepoPath={currentRootPath} onRefresh={() => refreshGitStatus()} onLog={(type, text) => addLog(type, text)} onOpenDiff={openDiffTab} onOpenFile={(p) => void openFileAt(p)} onPicker={setPicker} notice={gitNotice} /></LazyPanel>
@@ -2350,7 +2350,7 @@ export function App() {
         </div>
         {/* Kenar çubuğu (açıkken) veya etkinlik çubuğu (kapalıyken) ile editör arası boşluk: sabit 8 px, açıkken sürükleme tutamacı ortada */}
         <div className="sidebar-gap h-full shrink-0 overflow-hidden flex justify-center" style={{ width: compactLeft ? 4 : 8 }}>
-          {sidebarShown && !compactLeft && <ResizeHandle direction="horizontal" title={t('appSidebarWidth')} onResize={(d) => setSidebarWidth((w) => clamp(sidebarRight ? w - d : w + d, 180, 560))} />}
+          {sidebarShown && !compactLeft && <ResizeHandle direction="horizontal" title={t('appSidebarWidth')} onResize={(d) => setSidebarWidth((w) => clamp(sidebarRight ? w - d : w + d, 180, 560))} onReset={() => setSidebarWidth(256)} />}
         </div>
 
         {/* Ana sütun: görünüm (ayarlar / karşılama / editör) + terminal paneli (oturumlar panel gizliyken de canlı kalır) */}

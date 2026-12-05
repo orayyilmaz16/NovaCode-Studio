@@ -282,6 +282,25 @@ export interface ReplaceResult {
   failed?: string[];
 }
 
+export interface SmartHit extends SearchHit {
+  /** Satırda bulunan terimlerin indeksleri (terms dizisine göre). */
+  t: number[];
+}
+export interface SmartName {
+  path: string;
+  rel: string;
+  t: number[];
+}
+export interface SmartSearchResult {
+  results: SmartHit[];
+  names: SmartName[];
+  terms: string[];
+  truncated: boolean;
+  error?: string;
+  cancelled?: boolean;
+  timedOut?: boolean;
+}
+
 export interface SearchHit {
   path: string;
   rel: string;
@@ -366,6 +385,8 @@ export interface ElectronBridge {
   search: {
     files: () => Promise<{ root: string; files: string[] }>;
     text: (opts: { query: string; regex?: boolean; caseSensitive?: boolean; wholeWord?: boolean; id?: string }) => Promise<{ results: SearchHit[]; truncated: boolean; error?: string; cancelled?: boolean }>;
+    /** Çok terimli akıllı arama (en çok 8 düz terim): isabetler hangi terimleri içerdiğini (t) taşır; names = yol/dosya adı eşleşmeleri. */
+    smart: (opts: { terms: string[]; caseSensitive?: boolean; id?: string }) => Promise<SmartSearchResult>;
     cancel: (id: string) => Promise<{ success: boolean }>;
     replace: (opts: ReplaceOpts) => Promise<ReplaceResult>;
   };
@@ -410,6 +431,9 @@ export interface ElectronBridge {
     /** Sahnelenmiş değişikliklerden commit mesajı taslağı (yalnız yerel Ollama). Hatalar: nothing-staged, ollama-down, no-model, timeout, aborted, empty, github-required... */
     commitMessage: (repoPath: string, opts?: { model?: string }) => Promise<{ success: boolean; message?: string; error?: string; model?: string; truncated?: boolean }>;
     commitMessageCancel: () => Promise<{ success: boolean }>;
+    /** AI arama: doğal dil sorgusunu arama terimlerine genişletir (yalnız yerel Ollama, yalnız sorgu metni gider). Hatalar: invalid, not-local, ollama-down, no-model, timeout, aborted, empty. */
+    searchExpand: (query: string) => Promise<{ success: boolean; terms?: string[]; model?: string; error?: string }>;
+    searchExpandCancel: () => Promise<{ success: boolean }>;
     /** Yerel modelle akıllı başlık ve takip önerileri (ek istek, yalnız loopback). */
     insight?: (req: { user: string; answer: string; lang: string; model?: string }) => Promise<{ success: boolean; title?: string; followups?: string[]; error?: string }>;
     /** Hata ayıklama/test çıktısını yerel modelle açıklar (yalnız loopback, düz metin döner). */

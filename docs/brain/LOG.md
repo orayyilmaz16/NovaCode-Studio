@@ -3,6 +3,48 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 04.12.2026 19:31 · auto/20261204-154358
+<!-- sig:c2NyaXB0cy90ZXN0cy9zZWFyY2gtcGFuZWwudGVz -->
+- Alan: [[testing]], [[ui-design]]
+- Kod (4): `scripts/tests/search-panel.test.cjs`, `scripts/tests/sidebar-responsive.test.cjs`, `src/components/SearchPanel.tsx`, `src/services/searchSmart.ts`
+- Belge (2): `CHANGELOG.md`, `docs/brain/actions/search-palette.md`
+- Durum: ✓ belgelendi
+
+## 04.12.2026 19:27 · auto/20261204-154358
+<!-- sig:c2NyaXB0cy90ZXN0cy9zaWRlYmFyLXJlc3BvbnNp -->
+- Alan: [[testing]], [[debugging]], [[extensions]], [[git-github]], [[ui-design]], [[i18n]]
+- Kod (8): `scripts/tests/sidebar-responsive.test.cjs`, `src/components/DebugPanel.tsx`, `src/components/ExtensionsPanel.tsx`, `src/components/GitPanel.tsx`, `src/components/McpPanel.tsx`, `src/components/SearchPanel.tsx`, `src/i18n/uiTextMcp.ts`, `src/components/SidebarSection.tsx`
+- Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
+- Durum: ✓ belgelendi
+
+## 04.12.2026 19:18 · auto/20261204-154358
+<!-- sig:c2NyaXB0cy90ZXN0cy9zZWFyY2gtcGFuZWwudGVz -->
+- Alan: [[testing]], [[ui-design]], [[extensions]], [[explorer]]
+- Kod (8): `scripts/tests/search-panel.test.cjs`, `src/App.tsx`, `src/components/ExtensionsPanel.tsx`, `src/components/FileTree.tsx`, `src/components/McpPanel.tsx`, `src/components/ResizeHandle.tsx`, `src/components/SearchPanel.tsx`, `scripts/tests/sidebar-responsive.test.cjs`
+- Belge (3): `CHANGELOG.md`, `docs/brain/actions/search-palette.md`, `docs/brain/actions/ui-design.md`
+- Durum: ✓ belgelendi
+
+## 04.12.2026 19:03 · auto/20261204-154358
+<!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLXByZWxv -->
+- Alan: [[ai-assistant]], [[security-kvkk]], [[search-palette]], [[testing]], [[ui-design]], [[i18n]]
+- Kod (12): `electron-ai.cjs`, `electron-preload.cjs`, `electron-search.cjs`, `scripts/tests/search-panel.test.cjs`, `src/App.tsx`, `src/components/SearchPanel.tsx`, `src/i18n/uiText.ts`, `src/types.ts`, `electron-ai-search.cjs`, `scripts/tests/ai-search.test.cjs`, `scripts/tests/search-smart.test.cjs`, `src/services/searchSmart.ts`
+- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/search-palette.md`
+- Durum: ✓ belgelendi
+
+## 04.12.2026 18:51 · auto/20261204-154358
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsc3JjL2NvbXBvbmVu -->
+- Alan: [[security-kvkk]], [[ui-design]], [[i18n]], [[testing]]
+- Kod (4): `electron-main.cjs`, `src/components/SearchPanel.tsx`, `src/i18n/uiText.ts`, `scripts/tests/search-panel.test.cjs`
+- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/search-palette.md`
+- Durum: ✓ belgelendi
+
+## 04.12.2026 18:43 · main
+<!-- sig:c3JjL2NvbXBvbmVudHMvRmlsZVRyZWUudHN4LHNy -->
+- Alan: [[explorer]], [[i18n]]
+- Kod (4): `src/components/FileTree.tsx`, `src/i18n/uiText.ts`, `scripts/tests/explorer-smart.test.cjs`, `src/services/explorerSmart.ts`
+- Belge (2): `CHANGELOG.md`, `docs/brain/actions/explorer.md`
+- Durum: ✓ belgelendi
+
 ## 04.12.2026 12:46 · auto/20261204-094219
 <!-- sig:c3JjL2NvbXBvbmVudHMvVGVybWluYWwudHN4LHws -->
 - Alan: [[terminal]]
@@ -240,45 +282,3 @@
 - Kod (0): —
 - Belge (1): `docs/brain/BACKLOG.md`
 - Durum: ✓ yalnız belge değişti
-
-## 29.11.2026 17:04 · main
-<!-- sig:fCxkb2NzL2JyYWluL0JBQ0tMT0cubWQsZG9jcy9i -->
-- Alan: —
-- Kod (0): —
-- Belge (2): `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`
-- Durum: ✓ yalnız belge değişti
-
-## 29.11.2026 13:29 · main
-<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL0JBQ0tMT0cu -->
-- Alan: —
-- Kod (0): —
-- Belge (2): `AGENT.md`, `docs/brain/BACKLOG.md`
-- Durum: ✓ yalnız belge değişti
-
-## 29.11.2026 13:26 · main
-<!-- sig:fCxkb2NzL2JyYWluL0RFQ0lTSU9OUy5tZCxkb2Nz -->
-- Alan: —
-- Kod (0): —
-- Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/security-kvkk.md`
-- Durum: ✓ yalnız belge değişti
-
-## 29.11.2026 13:17 · auto/20261129-101407
-<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
-- Alan: [[ai-assistant]], [[settings]], [[ui-design]]
-- Kod (5): `src/components/AIAssistant.tsx`, `src/components/CompletionMenu.tsx`, `src/components/SettingsPage.tsx`, `src/services/SettingsContext.tsx`, `src/services/extensionsService.ts`
-- Belge (5): `CHANGELOG.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/settings.md`
-- Durum: ✓ belgelendi
-
-## 29.11.2026 13:14 · main
-<!-- sig:c3JjL2NvbXBvbmVudHMvRXh0ZW5zaW9uc1BhbmVs -->
-- Alan: [[extensions]], [[explorer]], [[git-github]], [[terminal]]
-- Kod (4): `src/components/ExtensionsPanel.tsx`, `src/components/FileTree.tsx`, `src/components/GitPanel.tsx`, `src/components/Terminal.tsx`
-- Belge (7): `CHANGELOG.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/extensions.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/terminal.md`
-- Durum: ✓ belgelendi
-
-## 28.11.2026 18:59 · auto/20261128-112908
-<!-- sig:c3JjL0FwcC50c3gsc3JjL3NlcnZpY2VzL1NldHRp -->
-- Alan: [[ui-design]], [[settings]], [[testing]]
-- Kod (5): `src/App.tsx`, `src/services/SettingsContext.tsx`, `scripts/tests/github.test.cjs`, `scripts/tests/preload.test.cjs`, `scripts/tests/update.test.cjs`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/settings.md`, `docs/brain/actions/testing.md`
-- Durum: ✓ belgelendi

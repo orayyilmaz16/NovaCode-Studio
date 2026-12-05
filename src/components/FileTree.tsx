@@ -30,6 +30,7 @@ import { FileTypeIcon } from './FileTypeIcon';
 import { PopupMenu, type MenuItem } from './Menu';
 import { useProblems } from '../services/problems';
 import { getRecentFolders } from '../services/recentFolders';
+import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
 type SortMode = 'foldersFirst' | 'filesFirst' | 'mixed' | 'type';
@@ -188,6 +189,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
   const [everOpened, setEverOpened] = useState<Record<string, boolean>>({});
   const [openEditorsOpen, setOpenEditorsOpen] = useState(true);
   const [workspaceOpen, setWorkspaceOpen] = useState(true);
+  const [suggestOpen, setSuggestOpen] = useState(true);
+  const [history, setHistory] = useState<OpenHistory>(() => loadHistory(rootPath));
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [creating, setCreating] = useState<{ parentDir: string; isFolder: boolean } | null>(null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
@@ -195,6 +198,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   const [nameError, setNameError] = useState(false);
   const [menu, setMenu] = useState<{ x: number; y: number; item: FileItem | null } | null>(null);
   const [viewMenu, setViewMenu] = useState<{ x: number; y: number } | null>(null);
+  const viewMenuWasOpen = useRef(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [filter, setFilter] = useState('');
   const [dropId, setDropId] = useState<string | null>(null);
@@ -240,7 +244,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       for (const it of [...items].sort(cmp)) {
         if (!showHidden && it.name.startsWith('.')) continue;
         if (it.type !== 'folder') {
-          if (filtering && !parentMatched && !it.name.toLowerCase().includes(q)) continue;
+          if (filtering && !parentMatched && !fuzzyTest(q, it.name)) continue;
           out.push({ item: it, label: it.name, isFolder: false, children: [] });
           continue;
         }
@@ -256,7 +260,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
             } else break;
           }
         }
-        const selfMatch = filtering && label.toLowerCase().includes(q);
+        const selfMatch = filtering && fuzzyTest(q, label);
         const kids = build(cur.children ?? [], parentMatched || selfMatch);
         if (filtering && !parentMatched && !selfMatch && kids.length === 0) continue;
         out.push({ item: cur, label, isFolder: true, children: kids });
@@ -278,6 +282,34 @@ export const FileTree: React.FC<FileTreeProps> = ({
     walk(tree, 0);
     return out;
   }, [tree, isOpen]);
+
+  // ---- Akıllı öneriler (yerel): sık/yakın açılan, birlikte açılan, Git'te değişen dosyalar ----
+  const activePath = useMemo(() => openFiles.find((f) => f.id === activeFileId)?.path ?? null, [openFiles, activeFileId]);
+  useEffect(() => { setHistory(loadHistory(rootPath)); }, [rootPath]);
+  useEffect(() => {
+    if (!activePath || !rootPath) return;
+    setHistory((h) => {
+      const next = recordOpen(h, activePath, Date.now());
+      if (next !== h) saveHistory(rootPath, next);
+      return next;
+    });
+  }, [activePath, rootPath]);
+  const fileIndex = useMemo(() => {
+    const m = new Map<string, FileItem>();
+    const walk = (items: FileItem[]) => {
+      for (const it of items) {
+        if (it.type === 'folder') walk(it.children ?? []);
+        else if (it.path && (showHidden || !it.name.startsWith('.'))) m.set(it.path, it);
+      }
+    };
+    walk(files);
+    return m;
+  }, [files, showHidden]);
+  const suggestions = useMemo(
+    () => (rootPath ? suggest({ history, allPaths: [...fileIndex.keys()], gitDecor: gitOn ? gitDecor : undefined, activePath, openPaths: openFiles.map((f) => f.path ?? ''), now: Date.now(), limit: 5 }) : []),
+    [history, fileIndex, gitDecor, gitOn, activePath, openFiles, rootPath]
+  );
+  const reasonKey: Record<SuggestReason, string> = { frequent: 'expSugFrequent', changed: 'expSugChanged', together: 'expSugTogether', nearby: 'expSugNearby' };
 
   const matchCount = useMemo(() => visible.filter((r) => !r.node.isFolder).length, [visible]);
 
@@ -555,18 +587,23 @@ export const FileTree: React.FC<FileTreeProps> = ({
     }
   };
 
-  // Filtre eşleşmesini vurgula
+  // Filtre eşleşmesini vurgula (bulanık eşleşmede eşleşen her karakter)
   const hl = (label: string) => {
     if (!filtering) return label;
-    const i = label.toLowerCase().indexOf(q);
-    if (i < 0) return label;
-    return (
-      <>
-        {label.slice(0, i)}
-        <mark className="bg-indigo-500/35 text-inherit rounded-sm">{label.slice(i, i + q.length)}</mark>
-        {label.slice(i + q.length)}
-      </>
-    );
+    const m = fuzzyMatch(q, label);
+    if (!m || m.ranges.length === 0) return label;
+    const on = new Set(m.ranges);
+    const parts: React.ReactNode[] = [];
+    let i = 0;
+    while (i < label.length) {
+      const hit = on.has(i);
+      let j = i;
+      while (j < label.length && on.has(j) === hit) j++;
+      const seg = label.slice(i, j);
+      parts.push(hit ? <mark key={i} className="bg-indigo-500/35 text-inherit rounded-sm">{seg}</mark> : seg);
+      i = j;
+    }
+    return <>{parts}</>;
   };
 
   const renderRows = (nodes: DNode[], depth: number): React.ReactNode =>
@@ -704,21 +741,24 @@ export const FileTree: React.FC<FileTreeProps> = ({
   return (
     <div className="flex flex-col h-full min-w-0 bg-nv-side text-zinc-300 select-none">
       {/* Başlık + araç çubuğu */}
-      <div className="flex items-center justify-between h-9 ps-4 pe-1.5 shrink-0 gap-1">
+      <div className="flex items-center justify-between h-9 ps-3 @min-[240px]/sp:ps-4 pe-1 @min-[240px]/sp:pe-1.5 shrink-0 gap-1">
         <span className="text-[11px] uppercase tracking-wide text-zinc-400 truncate min-w-0">{t('actExplorer')}</span>
         <div className="flex items-center shrink-0">
-          <button {...tool(t('newFile'))} aria-label={t('newFile')} onClick={() => startCreate(false)} className="icon-btn"><FilePlus size={15} /></button>
-          <button {...tool(t('expNewFolder'))} aria-label={t('expNewFolder')} onClick={() => startCreate(true)} className="icon-btn"><FolderPlus size={15} /></button>
-          <button {...tool(t('expRefresh'))} aria-label={t('expRefresh')} onClick={() => !noFolder && onRefresh()} className="icon-btn"><RefreshCw size={14} /></button>
-          <button {...tool(`${t('expFilter')} (Ctrl+F)`)} aria-label={t('expFilter')} data-active={filterOpen || filtering} onClick={() => !noFolder && setFilterOpen((v) => !v)} className="icon-btn"><ListFilter size={15} /></button>
+          <button {...tool(t('newFile'))} aria-label={t('newFile')} onClick={() => startCreate(false)} className="icon-btn w-6! @min-[240px]/sp:w-7!"><FilePlus size={15} /></button>
+          <button {...tool(t('expNewFolder'))} aria-label={t('expNewFolder')} onClick={() => startCreate(true)} className="icon-btn w-6! @min-[240px]/sp:w-7!"><FolderPlus size={15} /></button>
+          <button {...tool(t('expRefresh'))} aria-label={t('expRefresh')} onClick={() => !noFolder && onRefresh()} className="icon-btn w-6! @min-[240px]/sp:w-7!"><RefreshCw size={14} /></button>
+          <button {...tool(`${t('expFilter')} (Ctrl+F)`)} aria-label={t('expFilter')} data-active={filterOpen || filtering} onClick={() => !noFolder && setFilterOpen((v) => !v)} className="icon-btn w-6! @min-[240px]/sp:w-7!"><ListFilter size={15} /></button>
           <button
+            onPointerDown={() => { viewMenuWasOpen.current = viewMenu !== null; }}
             onClick={(e) => {
+              // Menü açıkken düğmeye basmak: PopupMenu dışarı-tıklama ile zaten kapandı, yeniden açma (aç/kapa)
+              if (viewMenuWasOpen.current) { viewMenuWasOpen.current = false; setViewMenu(null); return; }
               const r = e.currentTarget.getBoundingClientRect();
               setViewMenu({ x: Math.max(8, r.right - 230), y: r.bottom + 2 });
             }}
             title={t('expViewOptions')}
             aria-label={t('expViewOptions')}
-            className="icon-btn"
+            className="icon-btn w-6! @min-[240px]/sp:w-7!"
           >
             <Ellipsis size={15} />
           </button>
@@ -830,6 +870,43 @@ export const FileTree: React.FC<FileTreeProps> = ({
                         >
                           <X size={13} />
                         </button>
+                      </div>
+                    );
+                  })}
+                </Collapse>
+              </section>
+            )}
+
+            {/* Önerilen (yerel algoritma; veri cihazdan çıkmaz) */}
+            {!filtering && suggestions.length > 0 && (
+              <section aria-label={t('expSuggested')}>
+                <div className={sectionHead} role="button" tabIndex={0} aria-expanded={suggestOpen} onClick={() => setSuggestOpen((v) => !v)} onKeyDown={headKey(() => setSuggestOpen((v) => !v))}>
+                  <ChevronRight size={14} className={`shrink-0 text-zinc-500 transition-transform duration-(--dur-base) ${suggestOpen ? 'rotate-90' : ''}`} />
+                  <span className="ms-0.5 truncate">{t('expSuggested')}</span>
+                  <span className="flex-1" />
+                  <span className="text-[10px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-300 font-medium">{suggestions.length}</span>
+                </div>
+                <Collapse open={suggestOpen}>
+                  {suggestions.map((sg) => {
+                    const f = fileIndex.get(sg.path);
+                    if (!f) return null;
+                    const dir = relPath(dirOf(sg.path));
+                    return (
+                      <div
+                        key={sg.path}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => onSelectFile(f)}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelectFile(f); } }}
+                        title={`${sg.path} — ${tk(reasonKey[sg.reason])}`}
+                        className="group/sg flex items-center gap-1.5 ps-5 pe-2 cursor-pointer text-[13px] text-zinc-300 hover:bg-nv-hover transition-colors"
+                        style={{ height: rowH }}
+                      >
+                        {fileIcon(f.name, iconStyle)}
+                        <span className="shrink-0">{f.name}</span>
+                        {dir && <span className="truncate text-[11px] text-zinc-500">{dir}</span>}
+                        <span className="flex-1" />
+                        <span className="text-[10px] text-zinc-500 shrink-0 truncate max-w-[40%]">{tk(reasonKey[sg.reason])}</span>
                       </div>
                     );
                   })}

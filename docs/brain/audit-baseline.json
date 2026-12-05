@@ -107,6 +107,16 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/components/SearchPanel.tsx",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/components/SidebarSection.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/services/aiClient.ts",
    "n": 1,
    "sev": "düşük"
@@ -288,7 +298,7 @@
   },
   {
    "k": "SEC-IPC-NOEVT|electron-ai.cjs",
-   "n": 5,
+   "n": 6,
    "sev": "düşük"
   },
   {

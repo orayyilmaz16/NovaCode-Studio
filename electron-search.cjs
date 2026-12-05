@@ -118,6 +118,89 @@ async function searchText(root, { query, regex = false, caseSensitive = false, w
   return { results, truncated };
 }
 
+// Çok terimli akıllı arama: tek geçişte bir satırda birden çok terim aranır; her isabet hangi terimleri içerdiğini (t: indeksler) taşır.
+// Dosya adı/yol eşleşmeleri ayrıca döner (names). Terimler düz metindir (regex yok): ReDoS riski yoktur. Sıralama istemcidedir (searchSmart.ts).
+const MAX_TERMS = 8;
+const MAX_MULTI_RESULTS = 800;
+function cleanTerms(terms) {
+  if (!Array.isArray(terms)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const x of terms) {
+    if (typeof x !== 'string') continue;
+    const v = x.trim();
+    if (v.length < 2 || v.length > 60) continue;
+    const k = v.toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(v);
+    if (out.length >= MAX_TERMS) break;
+  }
+  return out;
+}
+async function searchMulti(root, { terms, caseSensitive = false, maxResults = MAX_MULTI_RESULTS, signal }) {
+  const list = cleanTerms(terms);
+  if (!list.length) return { results: [], names: [], truncated: false, terms: [] };
+  const res = list.map((t) => buildRe(t, false, caseSensitive, false));
+  if (res.some((r) => !r)) return { results: [], names: [], truncated: false, terms: list, error: 'regex' };
+  const lower = caseSensitive ? list : list.map((t) => t.toLowerCase());
+  const results = [];
+  let truncated = false;
+  const budget = newBudget();
+  const scan = async (file) => {
+    if ((signal && signal.aborted) || overBudget(budget)) return [];
+    if (BINARY_EXT.test(file) || SECRET.test(file)) return [];
+    let st;
+    try { st = await fs.promises.stat(file); } catch { return []; }
+    if (st.size > MAX_FILE_SIZE) return [];
+    let text;
+    try { text = await fs.promises.readFile(file, 'utf8'); } catch { return []; }
+    if (text.includes('\0')) return [];
+    const lines = text.split('\n');
+    const hits = [];
+    const rel = path.relative(root, file).split(path.sep).join('/');
+    for (let i = 0; i < lines.length; i++) {
+      if (overBudget(budget)) break;
+      const ln = lines[i];
+      let t = null;
+      for (let k = 0; k < res.length; k++) {
+        if (res[k].test(ln)) (t = t || []).push(k);
+      }
+      if (t) {
+        hits.push({ path: file, rel, line: i + 1, text: ln.trim().slice(0, 200), t });
+        if (hits.length >= 120) break; // tek dosya sonuç listesini doldurmasın
+      }
+    }
+    return hits;
+  };
+  const files = await listFiles(root, signal, true);
+  const names = [];
+  for (const f of files) {
+    if (SECRET.test(f)) continue;
+    const rel = path.relative(root, f).split(path.sep).join('/');
+    const rl = caseSensitive ? rel : rel.toLowerCase();
+    const t = [];
+    for (let k = 0; k < lower.length; k++) if (rl.includes(lower[k])) t.push(k);
+    if (t.length) names.push({ path: f, rel, t });
+  }
+  names.sort((a, b) => b.t.length - a.t.length || a.rel.length - b.rel.length);
+  names.length = Math.min(names.length, 40);
+  for (let i = 0; i < files.length && !truncated; i += PARALLEL) {
+    if (signal && signal.aborted) return { results, names, truncated, terms: list, cancelled: true };
+    if (overBudget(budget)) break;
+    const batch = await Promise.all(files.slice(i, i + PARALLEL).map(scan));
+    for (const hits of batch) {
+      for (const h of hits) {
+        results.push(h);
+        if (results.length >= maxResults) { truncated = true; break; }
+      }
+      if (truncated) break;
+    }
+  }
+  if (signal && signal.aborted) return { results, names, truncated, terms: list, cancelled: true };
+  return { results, names, truncated: truncated || budget.hit, terms: list, timedOut: budget.hit || undefined };
+}
+
 // ---- Çalışma alanında bul-değiştir (önizleme + onaylı uygulama) ----
 const MAX_REPLACEMENT = 2000;
 const MAX_PREVIEW = 500; // önizlemede en çok satır
@@ -262,6 +345,21 @@ function register({ getRoot }) {
       if (active.get(id) === ac) active.delete(id);
     }
   });
+  // Akıllı (çok terimli) arama: terimler en çok 8 düz metin; yeni istek eskisini keser (search:text ile aynı kural).
+  ipcMain.handle('search:smart', async (_e, opts) => {
+    const root = getRoot();
+    if (!root || !opts || typeof opts !== 'object') return { results: [], names: [], truncated: false, terms: [] };
+    const id = typeof opts.id === 'string' && opts.id.length <= 40 ? opts.id : '';
+    for (const a of active.values()) a.abort();
+    active.clear();
+    const ac = new AbortController();
+    if (id) active.set(id, ac);
+    try {
+      return await searchMulti(root, { terms: opts.terms, caseSensitive: !!opts.caseSensitive, signal: ac.signal });
+    } finally {
+      if (active.get(id) === ac) active.delete(id);
+    }
+  });
   // Bul-değiştir: mode 'preview' (diske dokunmaz) | 'apply' (yalnız seçilen satırlar, atomik yazım, çalışma klasörü içinde)
   const guards = createGuards(getRoot);
   ipcMain.handle('search:replace', async (_e, opts) => {
@@ -286,4 +384,4 @@ function register({ getRoot }) {
   });
 }
 
-module.exports = { register, searchText, previewReplace, applyReplace, listFiles, invalidateFileList, IGNORED };
+module.exports = { register, searchText, searchMulti, cleanTerms, previewReplace, applyReplace, listFiles, invalidateFileList, IGNORED };

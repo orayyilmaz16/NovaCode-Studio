@@ -40,3 +40,13 @@ Silme önce çöp kutusuna (`shell.trashItem`); başarısızsa onayla kalıcı s
 **Ana sayfada kenar çubuğu (25.11.2026):** `sidebarShown` artık `showLanding`e bağlı değil; karşılama sayfasında da Gezgin açık kalır, yalnız kullanıcı kapatınca kapanır.
 
 **Ayar çizimi (P-13, 29.11.2026):** bu bileşen `useSettings()` yerine `useSettingValue(id)` / `useSettingsActions()` kullanır; yalnız kendi ayarı değişince yeniden çizilir (kaydırıcı sürüklerken). Yeni ayar okuyan kod aynı yolu izler.
+
+## Akıllı Gezgin (04.12.2026)
+`src/services/explorerSmart.ts` (saf TS, testi `scripts/tests/explorer-smart.test.cjs`). **Tamamen yerel**: yalnız dosya yolu + açılış zamanı, `localStorage` (`nova.explorer.history.v1`, çalışma alanı başına, en çok 20 alan / 400 dosya / 12 damga), 3. partiye gitmez; KVKK etkisi yok. Çalışma alanı yolu içerebileceğinden dışa aktarım/analitiğe girmez.
+- **Bulanık filtre (`fuzzyMatch`):** sıralı alt dizi + DP ile en iyi hizalama; bonus: bitişik, sözcük/camelCase başı, metin başı, düz alt dize. Ağaç süzme ve vurgu aynı fonksiyonu kullanır (`fuzzyTest`, `ranges`).
+- **Öneri (`suggest`):** puan = frecency (yarı ömür 3 gün, ≤4) + Git değişikliği (2.5, silinen/klasör hariç) + birlikte açılma (20 dk pencere, ≤3) + komşuluk (0.6); etkin ve açık dosyalar önerilmez; ≥0.5 eşiği, en çok 5. Sebep etiketi en yüksek bileşenden gelir (`expSug*`).
+- **Arayüz:** "Önerilen" bölümü (açık düzenleyicilerle çalışma alanı arasında, filtre varken gizli). Not: AI'lı öneri bilinçli eklenmedi (dosya adı dışarı gideceği için ayrı onay/KVKK kararı gerekir); kurucu 04.12.2026'da yerel algoritmayı seçti.
+- **Üç nokta düğmesi:** menü açıkken basınca kapanır (`viewMenuWasOpen`: PopupMenu dışarı-tıklaması menüyü kapatınca click yeniden açmaz).
+
+## Geliştirme modunda donma (04.12.2026)
+Belirti: `npm run electron:dev` ile IDE açıkken (özellikle NovaCode-Studio klasörü açıkken) dosyalar değişince takılma. Depoda `.claude/worktrees` (ajan çalışma ağaçları, ~3.400 dosya, kaynak ağacından fazla) var; Vite'ın izleyicisi ve ana süreç izleyicisi bunları da izliyordu. Önlem: `vite.config.ts` `server.watch.ignored` (`.claude`, `.venv`, `dist`, `release`, `health-out`, `docs`, `scripts`, `*.md`), `electron-main.cjs` izleyicisi `.claude/worktrees` yolunu atlar (`isAgentWorktree`). **Not:** neden ölçülerek kanıtlanmadı (çalışan uygulamada profil alınmadı); donma sürerse DevTools Performance kaydı al.

@@ -50,6 +50,11 @@ export default defineConfig({
   },
   base: './',
   server: {
-    port: 5173
+    port: 5173,
+    watch: {
+      // Dev sunucusu yalnız kaynak kodu izlesin: ajan çalışma ağaçları, derleme çıktıları, belge/sürüm dosyaları ve Python ortamı
+      // her değişimde (ör. otomatik commit, CI betikleri) yeniden hesaplama ve gereksiz tam yenileme yaratmasın.
+      ignored: ['**/.claude/**', '**/.venv/**', '**/dist/**', '**/release/**', '**/health-out/**', '**/docs/**', '**/scripts/**', '**/*.md']
+    }
   }
 });

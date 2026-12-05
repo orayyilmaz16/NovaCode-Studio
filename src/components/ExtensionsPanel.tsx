@@ -23,7 +23,7 @@ const Icon: React.FC<{ src?: string; size?: number }> = ({ src, size = 36 }) =>
     <div style={{ width: size, height: size }} className="rounded bg-zinc-800 flex items-center justify-center shrink-0"><Puzzle size={size / 2.2} className="text-zinc-500" /></div>
   );
 
-const btn = 'h-6 px-2 rounded text-[11px] flex items-center justify-center gap-1 whitespace-nowrap transition-colors disabled:opacity-50';
+const btn = 'h-6 px-2 max-w-full rounded text-[11px] flex items-center justify-center gap-1 whitespace-nowrap transition-colors disabled:opacity-50 [&>span]:truncate';
 
 export const ExtensionsPanel: React.FC = () => {
   const { set: setSetting } = useSettingsActions();
@@ -88,7 +88,7 @@ export const ExtensionsPanel: React.FC = () => {
   if (!api) return <div className="p-4 text-[12px] text-zinc-400">{t('extDesktopOnly')}</div>;
 
   const isInstalled = (id: string) => installed.some((e) => e.id === id);
-  const seg = (on: boolean) => `flex-1 h-6 text-[12px] rounded transition-colors ${on ? 'bg-nv-active text-zinc-50' : 'text-zinc-400 hover:bg-nv-hover'}`;
+  const seg = (on: boolean) => `flex-1 min-w-0 truncate px-1 h-6 text-[11.5px] @min-[240px]/sp:text-[12px] rounded transition-colors ${on ? 'bg-nv-active text-zinc-50' : 'text-zinc-400 hover:bg-nv-hover'}`;
 
   // ---------- Ayrıntı görünümü ----------
   if (detail) {
@@ -101,8 +101,8 @@ export const ExtensionsPanel: React.FC = () => {
           <button className="size-7 rounded flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:bg-nv-hover" onClick={() => setDetail(null)} aria-label={t('extBack')} title={t('extBack')}><ArrowLeft size={15} /></button>
           <span className="text-[11px] uppercase tracking-wide text-zinc-400 truncate">{t('extDetails')}</span>
         </div>
-        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-3 pb-3">
-          <div className="flex gap-3 min-w-0">
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 @min-[240px]/sp:px-3 pb-3">
+          <div className="flex gap-2 @min-[240px]/sp:gap-3 min-w-0">
             <Icon src={d?.icon || detail.icon} size={52} />
             <div className="min-w-0 flex-1">
               <div className="text-[14px] font-semibold text-zinc-100 wrap-break-word leading-tight">{d?.displayName || detail.displayName}</div>
@@ -148,7 +148,7 @@ export const ExtensionsPanel: React.FC = () => {
           )}
 
           {d && (
-            <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-zinc-400">
+            <dl className="mt-3 grid grid-cols-1 @min-[280px]/sp:grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 @min-[280px]/sp:gap-y-1 text-zinc-400 [&>dt]:mt-1 @min-[280px]/sp:[&>dt]:mt-0">
               <dt>{t('extVersion')}</dt><dd className="text-zinc-200 wrap-break-word">{d.version}{inst && inst.version !== d.version ? ` (${t('extInstalled').toLowerCase()}: ${inst.version})` : ''}</dd>
               <dt>{t('extDownloadsLabel')}</dt><dd className="text-zinc-200">{fmt(d.downloads)}</dd>
               {d.rating !== null && <><dt>{t('extRatingLabel')}</dt><dd className="text-zinc-200 flex items-center gap-1"><Star size={11} className="text-amber-300" />{d.rating.toFixed(1)} ({d.reviews})</dd></>}
@@ -158,9 +158,9 @@ export const ExtensionsPanel: React.FC = () => {
             </dl>
           )}
 
-          <div className="mt-3 flex border-b border-nv-border">
+          <div className="mt-3 flex overflow-x-auto no-scrollbar border-b border-nv-border">
             {(['readme', 'changelog'] as const).map((k) => (
-              <button key={k} className={`h-7 px-2.5 border-b-2 transition-colors ${dTab === k ? 'border-indigo-500 text-zinc-100' : 'border-transparent text-zinc-400 hover:text-zinc-200'}`} onClick={() => setDTab(k)}>
+              <button key={k} className={`h-7 px-2.5 shrink-0 border-b-2 transition-colors ${dTab === k ? 'border-indigo-500 text-zinc-100' : 'border-transparent text-zinc-400 hover:text-zinc-200'}`} onClick={() => setDTab(k)}>
                 {k === 'readme' ? t('extReadme') : t('extChangelog')}
               </button>
             ))}
@@ -180,8 +180,8 @@ export const ExtensionsPanel: React.FC = () => {
 
   return (
     <div className="flex flex-col h-full min-h-0 text-[12px]">
-      <div className="h-9 flex items-center ps-4 text-[11px] uppercase tracking-wide text-zinc-400 shrink-0">{t('extTitle')}</div>
-      <div className="px-3 pb-2 space-y-2 shrink-0">
+      <div className="h-9 flex items-center ps-3 @min-[240px]/sp:ps-4 pe-2 text-[11px] uppercase tracking-wide text-zinc-400 shrink-0 min-w-0"><span className="truncate">{t('extTitle')}</span></div>
+      <div className="px-2 @min-[240px]/sp:px-3 pb-2 space-y-2 shrink-0 min-w-0">
         <div className="flex gap-1 p-0.5 rounded bg-nv-input/60">
           <button className={seg(tab === 'installed')} onClick={() => setTab('installed')}>{t('extInstalled')}{installed.length ? ` (${installed.length})` : ''}</button>
           <button className={seg(tab === 'store')} onClick={() => setTab('store')}>{t('extStore')}</button>
@@ -209,7 +209,7 @@ export const ExtensionsPanel: React.FC = () => {
         {msg && <p className="text-amber-300 leading-snug">{msg}</p>}
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 pb-2">
+      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-1.5 @min-[240px]/sp:px-2 pb-2">
         {tab === 'installed' && (
           installed.length === 0 ? (
             <p className="px-2 text-zinc-500 leading-relaxed">{t('extNoInstalled')}</p>
