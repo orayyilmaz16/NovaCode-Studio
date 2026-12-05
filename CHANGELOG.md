@@ -4,10 +4,18 @@
 
 ### tr
 
-- [fix] **Bağımlılık güvenliği:** Derleme araçlarındaki `glob` açığı (Dependabot #4) giderildi; `@electron/asar` ve `rimraf` güncel sürüme sabitlendi, `npm audit` 0 açık gösteriyor.
 ### en
 
-- [fix] **Dependency security:** Fixed the `glob` vulnerability in build tooling (Dependabot #4); `@electron/asar` and `rimraf` are pinned to current releases, `npm audit` reports 0 issues.
+## 1.19.1 - 05.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Bağımlılık güvenliği:** Derleme araçlarındaki `glob` açığı (Dependabot #4) giderildi; `@electron/asar` ve `rimraf` güncel sürüme sabitlendi, `npm audit` 0 açık gösteriyor.
+
+### English
+#### Fixes
+- **Dependency security:** Fixed the `glob` vulnerability in build tooling (Dependabot #4); `@electron/asar` and `rimraf` are pinned to current releases, `npm audit` reports 0 issues.
+
 ## 1.19.0 - 05.12.2026
 <!-- level: minor -->
 ### Türkçe
