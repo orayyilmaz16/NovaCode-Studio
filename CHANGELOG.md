@@ -12,7 +12,10 @@
 - [fix] **Geliştirme modunda donma:** `npm run electron:dev` sırasında dosyalar değişince (otomatik commit, ajan çalışma ağaçları, belge güncellemeleri) arayüz takılıyordu; dev sunucusu ve dosya izleyici artık `.claude/worktrees`, `dist`, `docs`, `.md` gibi kaynak dışı yolları izlemiyor.
 - [feat] **Akıllı Gezgin:** Gezginde yeni "Önerilen" bölümü: sık ve yakın açtığın, birlikte açtığın ve Git'te değişen dosyalar her çalışma alanı için yerel olarak puanlanıp önerilir (veri cihazdan çıkmaz). Filtre artık bulanık eşleşir (örn. `ftree` → FileTree) ve eşleşen harfleri vurgular.
 - [fix] **Gezgin menüsü:** Üç nokta düğmesine menü açıkken tekrar basınca menü kapanıyor (önceden kapanıp yeniden açılıyordu).
-- [improve] **Terminal paneli:** Panel artık editör kartının kenarlarına yapışık; yalnız üst köşeleri yuvarlatılmış, alt köşeleri editör kartının yarıçapını izliyor. Etkin sekme kutusu dikeyde tam ortalandı.
+- [feat] **Bağlantı noktaları (Ports) sekmesi:** Terminal panelinde bu bilgisayarda dinleyen portlar süreç adı ve "yalnız bu bilgisayar / ağa açık" bilgisiyle listelenir; ara, tarayıcıda aç, adresi kopyala, onaylı süreç sonlandır
+- [improve] **Panel sekmeleri:** Ok tuşları, Home ve End ile sekmeler arası gezinme; dar panelde etkin sekme görünür alana kayar
+- [fix] **Gereksiz hata günlüğü:** `.nova/tasks.json` yoksa ana süreç artık "Dosya okunamadı" hatası basmıyor (isteğe bağlı dosya okuma)
+- [improve] **Test paneli geçişleri:** Görünüm değişimi, yeni koşu ve test satırları yumuşak belirir; hover geçişleri sade
 
 ### en
 
@@ -24,7 +27,20 @@
 - [fix] **Freeze in dev mode:** During `npm run electron:dev` the UI could stall when files changed (auto-commit, agent worktrees, doc updates); the dev server and file watcher now skip non-source paths such as `.claude/worktrees`, `dist`, `docs` and `.md` files.
 - [feat] **Smart Explorer:** New "Suggested" section in the Explorer: files you open often or recently, open together, or changed in Git are scored locally per workspace and suggested (data never leaves the device). The filter is now fuzzy (e.g. `ftree` → FileTree) and highlights matched letters.
 - [fix] **Explorer menu:** Pressing the three-dots button while its menu is open now closes it (it used to close and reopen).
-- [improve] **Terminal panel:** The panel is now flush with the editor card's edges; only its top corners are rounded, and its bottom corners follow the editor card's radius. The active tab box is now vertically centered.
+- [feat] **Ports tab:** The terminal panel lists ports listening on this computer with process name and "this computer only / exposed to the network"; filter, open in browser, copy address, stop process with confirmation
+- [improve] **Panel tabs:** Arrow keys, Home and End move between tabs; the active tab scrolls into view in a narrow panel
+- [fix] **Needless error log:** a missing `.nova/tasks.json` no longer prints a "Dosya okunamadı" error in the main process (optional file read)
+- [improve] **Test panel transitions:** view switches, new runs and test rows fade in softly; hover transitions stay minimal
+
+## 1.18.6 - 04.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Terminal paneli:** Panel artık editör kartının kenarlarına yapışık; yalnız üst köşeleri yuvarlatılmış, alt köşeleri editör kartının yarıçapını izliyor. Etkin sekme kutusu dikeyde tam ortalandı.
+
+### English
+#### Improvements
+- **Terminal panel:** The panel is now flush with the editor card's edges; only its top corners are rounded, and its bottom corners follow the editor card's radius. The active tab box is now vertically centered.
 
 ## 1.18.5 - 04.12.2026
 <!-- level: patch -->
@@ -65,18 +81,6 @@
 
 #### Improvements
 - **Test panel transitions:** view switches, new runs and test rows fade in softly; hover transitions stay minimal
-=======
-- [feat] **Bağlantı noktaları (Ports) sekmesi:** Terminal panelinde bu bilgisayarda dinleyen portlar süreç adı ve "yalnız bu bilgisayar / ağa açık" bilgisiyle listelenir; ara, tarayıcıda aç, adresi kopyala, onaylı süreç sonlandır
-- [improve] **Panel sekmeleri:** Ok tuşları, Home ve End ile sekmeler arası gezinme; dar panelde etkin sekme görünür alana kayar
-- [fix] **Gereksiz hata günlüğü:** `.nova/tasks.json` yoksa ana süreç artık "Dosya okunamadı" hatası basmıyor (isteğe bağlı dosya okuma)
-- [improve] **Test paneli geçişleri:** Görünüm değişimi, yeni koşu ve test satırları yumuşak belirir; hover geçişleri sade
-
-### en
-- [feat] **Ports tab:** The terminal panel lists ports listening on this computer with process name and "this computer only / exposed to the network"; filter, open in browser, copy address, stop process with confirmation
-- [improve] **Panel tabs:** Arrow keys, Home and End move between tabs; the active tab scrolls into view in a narrow panel
-- [fix] **Needless error log:** a missing `.nova/tasks.json` no longer prints a "Dosya okunamadı" error in the main process (optional file read)
-- [improve] **Test panel transitions:** view switches, new runs and test rows fade in softly; hover transitions stay minimal
->>>>>>> Stashed changes
 
 ## 1.18.2 - 04.12.2026
 <!-- level: patch -->
