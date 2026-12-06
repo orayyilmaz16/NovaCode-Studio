@@ -49,3 +49,6 @@ qa-results.json
 server/deploy/.env
 
 .dep-autopilot/
+
+# Chromium iz kaydi (yanlislikla --trace-startup ile uretilebilir)
+chrome.pftrace

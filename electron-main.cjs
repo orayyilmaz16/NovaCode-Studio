@@ -13,8 +13,8 @@ const { execFile } = require('child_process');
 // V8 kod önbelleği: paketli uygulamada ana süreç modüllerinin derlemesi ikinci açılıştan itibaren atlanır (Node 22.1+).
 // İçerik anahtarlıdır (kaynak değişince eskir); yalnız derlenmiş uygulama kodu tutulur, kullanıcı verisi yoktur.
 try { if (app.isPackaged && typeof require('module').enableCompileCache === 'function') require('module').enableCompileCache(path.join(app.getPath('userData'), 'v8-cache')); } catch { /* önbellek yoksa normal yükleme */ }
-// Yerel açılış/kapanış süre ölçümü (NOVA_PERF=1 ya da --trace-startup): docs/brain/actions/performance.md
-const perfOn = process.env.NOVA_PERF === '1' || process.argv.includes('--trace-startup');
+// Yerel açılış/kapanış süre ölçümü (NOVA_PERF=1 ya da --nova-perf): docs/brain/actions/performance.md
+const perfOn = process.env.NOVA_PERF === '1' || process.argv.includes('--nova-perf');
 const perf = require('./electron/app/perf.cjs').create({
   enabled: perfOn,
   file: process.env.NOVA_PERF_FILE || path.join(app.getPath('userData'), 'perf-startup.json'),

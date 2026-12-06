@@ -1,5 +1,5 @@
 // Yerel performans izleme: açılış/kapanış aşamalarının süresi (ms). Kural: docs/brain/actions/performance.md
-// Yalnız NOVA_PERF=1 ya da --trace-startup ile açılır; kapalıyken işaretler bellekte birkaç sayıdır, dosya yazılmaz.
+// Yalnız NOVA_PERF=1 ya da --nova-perf ile açılır; kapalıyken işaretler bellekte birkaç sayıdır, dosya yazılmaz.
 // KVKK: yalnız aşama adı ve süre; yol, kullanıcı adı, dosya içeriği yazılmaz. Ağa gitmez, otomatik gönderilmez (yerel dosya).
 const fs = require('fs');
 const path = require('path');
