@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 18:11 · main
+<!-- sig:c3JjL3NlcnZpY2VzL2dpdEZvcm1hdE9ubHkudHMs -->
+- Alan: [[ui-design]]
+- Kod (1): `src/services/gitFormatOnly.ts`
+- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/git-github.md`
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 17:41 · auto/20261206-142705
 <!-- sig:ZWxlY3Ryb24vYXBwL3VwZGF0ZS5janMsc2NyaXB0 -->
 - Alan: [[updates]], [[testing]], [[i18n]], [[ui-design]]
@@ -275,10 +282,3 @@
 - Kod (1): `scripts/runtime-watch.mjs`
 - Belge (0): —
 - Durum: ⚠ eksik belge: ilgili aksiyon dosyasını güncelle
-
-## 03.12.2026 10:15 · auto/20261203-070744
-<!-- sig:c2NyaXB0cy9hdXRvcGlsb3QtbGliLm1qcyxzY3Jp -->
-- Alan: [[ui-design]]
-- Kod (4): `scripts/autopilot-lib.mjs`, `scripts/health-monitor.mjs`, `scripts/sprint-cadence.mjs`, `src/main.tsx`
-- Belge (0): —
-- Durum: ⚠ eksik belge: ilgili aksiyon dosyasını güncelle; CHANGELOG.md

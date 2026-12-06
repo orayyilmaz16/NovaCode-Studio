@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 06.12.2026 (13): Donma düzeltmesi: `gitFormatOnly.ts` Prettier sınırı 40 KB, iki sürüm sıralı + yieldUi (ölçüm: App.tsx değişince ~2,6 sn donma). Açık: kalıcı çözüm Prettier'ı Web Worker'a taşımak.
 - 06.12.2026 (12): Sessiz yerinde güncelleme: `update.cjs` `startInstall` + `installing` durumu, `quitAndInstall(true,true)`, 45 sn gözcü; UpdateDialog/gösterge, `updInstalling` 8 dil, testler (mutasyon doğrulandı). Açık: gerçek paketli doğrulama yeni yayın ister; makine başı kurulumda UAC çıkabilir.
 - 06.12.2026 (11): Akıllı karşılama hukuki sebebi kurucu tarafından onaylandı (meşru menfaat, m. 5/2-f); `PRIVACY.md` TR+EN, `smart-welcome.md`, DECISIONS güncellendi. Kapsam genişlerse (dosya adı/yol, uzaktan gönderim, profil çıkarma) yeniden onay + açık rıza gerekir.
 - 06.12.2026 (10): **Akıllı karşılama** eklendi: `services/habits.ts` (frecency + Markov + gün saati, cihaz içi, 300 olay/30 gün), `components/SmartWelcome.tsx`, `i18n/uiTextHabits.ts` (48 anahtar × 8 dil), App'te `recordHabit` sayım noktaları + `runHabit`. Testler: `habits.test.cjs` (model, gizlilik, bozuk veri), `smart-welcome.test.cjs` (8 dil × 3 durum, App bağlantısı); `npm test` + tsc + build + `smoke:ui/matrix` yeşil, TR/AR/EN/DE ekran görüntüleri elle incelendi, karta tıklama gerçek Electron'da doğrulandı. **Açık:** kart arayüzü paketli sürümde göz kontrolü (hukuki sebep onaylandı, bkz. 11). Ayrıntı: `docs/brain/actions/smart-welcome.md`.

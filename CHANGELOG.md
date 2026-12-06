@@ -3,8 +3,10 @@
 ## Unreleased
 
 ### tr
+- [fix] **Donma giderildi:** Büyük bir dosya (ör. `App.tsx`) değişince arayüzün birkaç saniye donması düzeltildi; "yalnız biçim farkı" denetimi artık 40 KB üstü dosyalara uygulanmıyor ve iki sürüm arka arkaya, arayüze nefes vererek biçimlendiriliyor.
 
 ### en
+- [fix] **Freeze fixed:** The UI no longer freezes for a few seconds when a large file (e.g. `App.tsx`) changes; the "format-only change" check now skips files over 40 KB and formats the two versions one after the other, yielding to the UI.
 
 ## 1.19.7 - 06.12.2026
 <!-- level: patch -->
