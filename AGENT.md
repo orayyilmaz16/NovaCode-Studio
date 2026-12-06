@@ -4,10 +4,8 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.19.3** (patch, 06.12.2026) · notlar `release-notes/v1.19.3.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Düzeltmeler: Paketleme
-- Düzeltmeler: Çökme günlüğü
-- İyileştirmeler: Daha hızlı açılış
+**Son sürüm v1.19.4** (patch, 06.12.2026) · notlar `release-notes/v1.19.4.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- İyileştirmeler: Hız ve güvenlik
 - Belgeler: Kod düzeni
 <!-- release:end -->
 
