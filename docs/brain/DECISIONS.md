@@ -525,3 +525,6 @@ Karar: Karşılama sayfasına kullanıma göre öneri ve bilgi kartları eklendi
 Karar (kurucu onayı, 06.12.2026): akıllı karşılamadaki cihaz içi alışkanlık sayacının hukuki dayanağı **meşru menfaat (KVKK m. 5/2-f)**. Gerekçe: veri cihazdan çıkmıyor, yalnız özellik kimliği + zaman, 300 olay/30 gün, tek tıkla silme/kapatma, kartta şeffaf bilgi. `PRIVACY.md` (TR + EN) güncellendi. Koşul: kapsam genişlerse (dosya adı/yol, uzaktan gönderim, profil çıkarma) onay geçersiz; yeniden değerlendirme ve açık rıza şart. İlgili: [[smart-welcome]].
 ## 06.12.2026 — Sessiz yerinde güncelleme
 Karar: güncelleme VS Code gibi sihirbazsız. `quitAndInstall(isSilent=true, forceRun=true)`; kullanıcı indirmeyi başlattıysa indirme bitince kurulum otomatik, arka plan indirmesi kullanıcı onayını bekler. Gerekçe: kullanıcı beklentisi; veri kaybı oturum taslaklarıyla önlenir. Risk: makine başı kurulumda UAC; 45 sn gözcü takılmayı geri alır.
+
+## 06.12.2026 — Biçim-farkı denetimi sınırı
+Karar: `gitFormatOnly` üst sınırı 150 KB → 40 KB, sürümler sıralı biçimlendirilir. Gerekçe: ölçümde 145 KB dosya arayüzü ~2,6 sn dondurdu (NovaCode kendi deposunu açıkken `App.tsx` değişince). Bedel: büyük dosyada yalnız biçim farkı da değişiklik görünür.

@@ -182,7 +182,7 @@
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 134 |
 | `src/services/gitExplain.ts` | 31 |
-| `src/services/gitFormatOnly.ts` | 87 |
+| `src/services/gitFormatOnly.ts` | 89 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
 | `src/services/habits.ts` | 304 |
