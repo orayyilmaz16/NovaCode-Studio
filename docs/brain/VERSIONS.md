@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.19.2 | 06.12.2026 | patch | 1 new: Crash log | [v1.19.2](../../release-notes/v1.19.2.md) |
 | v1.19.1 | 05.12.2026 | patch | 1 fix: Dependency security | [v1.19.1](../../release-notes/v1.19.1.md) |
 | v1.19.0 | 05.12.2026 | minor | 3 new, 4 fix, 5 improved: Smart and AI search | [v1.19.0](../../release-notes/v1.19.0.md) |
 | v1.18.6 | 04.12.2026 | patch | 1 improved: Terminal panel | [v1.18.6](../../release-notes/v1.18.6.md) |
