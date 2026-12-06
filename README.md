@@ -186,6 +186,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`motion`](docs/brain/actions/motion.md): Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili
 - [`preview`](docs/brain/actions/preview.md): HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 - [`qa-agile`](docs/brain/actions/qa-agile.md): QA ve çevik süreç: iş akışı, Hazır/Bitti tanımları, test seviyeleri, sprint takvimi, GitHub Project ve etiketler
+- [`qa-automation`](docs/brain/actions/qa-automation.md): Otomatik arayüz/çökme kalite sistemi: derlenmiş uygulamayı gizli Electron'da açan duman testi (smoke:ui), günlük QA taramasına kapı, bulgunun issue'ya dönüşmesi ve sıradaki adımlar
 - [`release`](docs/brain/actions/release.md): Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle
 - [`remote-ssh`](docs/brain/actions/remote-ssh.md): Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya bağlan, uzak klasörü Gezgin'de aç/düzenle/kaydet (SFTP), uzak terminal
 - [`search-palette`](docs/brain/actions/search-palette.md): Komut paleti (Ctrl+P / >), proje araması, satıra git

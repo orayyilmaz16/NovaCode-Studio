@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 11:38 · auto/20261206-082427
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvcWEtc3dlZXAueW1s -->
+- Alan: [[ci-cd]], [[ui-design]]
+- Kod (4): `.github/workflows/qa-sweep.yml`, `scripts/autopilot-lib.mjs`, `scripts/qa-sweep.mjs`, `scripts/smoke-ui.cjs`
+- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/autopilot.md`, `docs/brain/qa/SMOKE.md`, `docs/brain/actions/qa-automation.md`
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 11:24 · main
 <!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy90 -->
 - Alan: [[brain-maintenance]], [[testing]], [[ci-cd]]
@@ -273,12 +280,5 @@
 <!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLWdpdC5j -->
 - Alan: [[ai-assistant]], [[git-github]], [[security-kvkk]], [[i18n]], [[ui-design]], [[testing]]
 - Kod (13): `electron-ai.cjs`, `electron-git.cjs`, `electron-main.cjs`, `electron-preload.cjs`, `src/components/GitPanel.tsx`, `src/i18n/uiTextScm.ts`, `src/i18n/uiTextTheme.ts`, `src/services/gitExplain.ts`, `src/types.ts`, `electron-ai-commit.cjs`, `electron-secret-files.cjs`, `scripts/tests/ai-commit.test.cjs` … (+1)
-- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/git-github.md`
-- Durum: ✓ belgelendi
-
-## 29.11.2026 17:49 · auto/20261129-143657
-<!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLW1haW4u -->
-- Alan: [[ai-assistant]], [[security-kvkk]], [[git-github]], [[i18n]], [[ui-design]], [[testing]]
-- Kod (8): `electron-ai.cjs`, `electron-main.cjs`, `electron-preload.cjs`, `src/components/GitPanel.tsx`, `src/i18n/uiTextScm.ts`, `src/types.ts`, `electron-ai-commit.cjs`, `scripts/tests/ai-commit.test.cjs`
 - Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/git-github.md`
 - Durum: ✓ belgelendi

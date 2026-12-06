@@ -35,3 +35,5 @@ Her sürüm adayında bu liste koşulur. Maddeler geçmişteki gerçek hatalarda
 | Tarih | Sürüm | Yapan | Geçen | Kalan (issue) | Not |
 |---|---|---|---|---|---|
 | — | — | — | — | — | Henüz koşu yok. İlk koşu Sprint 1'de planlanır ([[SPRINTS]]). |
+
+**Otomatik kısmı:** SM-01'in "açılış takılmadan tamamlanır" bölümü ve çökme/konsol hatası/ErrorBoundary denetimi her gün `npm run smoke:ui` ile koşulur ([[qa-automation]]). Elle yapılacak kısım: görsel doğrulama ve masaüstüne bağlı akışlar.

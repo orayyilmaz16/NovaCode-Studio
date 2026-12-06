@@ -4,11 +4,13 @@
 
 ### tr
 
+- [docs] **Arayüz duman testi:** `npm run smoke:ui` derlenmiş uygulamayı gizli bir pencerede açıp çökme, konsol hatası ve boş arayüz arar; günlük kalite taramasına bağlandı.
 - [docs] **Wiki ve belge otomasyonu:** Özellik değişince `docs/wiki/` ve `AGENT.md` Durum notu otomatik istenir; `docs/wiki/` main'e girince GitHub Wiki'ye otomatik yayınlanır.
 - [docs] **Wiki kaynağı:** `docs/wiki/` altında kurulum, yerel yapay zekâ, editör, terminal, Git, asistan, kısayollar, gizlilik ve SSS sayfaları (TR + EN) eklendi.
 <<<<<<< Updated upstream
 ### en
 
+- [docs] **UI smoke test:** `npm run smoke:ui` opens the built app in a hidden window and checks for crashes, console errors and an empty UI; it is part of the daily quality sweep.
 - [docs] **Wiki and docs automation:** Feature changes now prompt for `docs/wiki/` and an `AGENT.md` status note; `docs/wiki/` is published to the GitHub Wiki automatically when it lands on main.
 - [docs] **Wiki source:** added installation, local AI, editor, terminal, Git, assistant, shortcuts, privacy and FAQ pages (TR + EN) under `docs/wiki/`.
 ## 1.19.1 - 05.12.2026
