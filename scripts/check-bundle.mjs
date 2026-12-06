@@ -15,8 +15,12 @@ const budget = {
 };
 // Gecikmeli (dinamik import) yüklenen büyük satıcı parçaları: açılış yoluna girmez, yalnız ilk kullanımda iner.
 // Prettier'ın TypeScript eklentisi (src/services/formatter.ts) yalnız bir .ts/.tsx dosyası ilk biçimlendirilince yüklenir; gzip bütçesi aynen geçerlidir.
-const LAZY_RAW_KB = { "typescript-": +(process.env.MAX_LAZY_TS_KB || 950) };
-const rawBudget = (f) => { const k = Object.keys(LAZY_RAW_KB).find((p) => f.startsWith(p)); return k ? LAZY_RAW_KB[k] : budget.js; };
+const LAZY_RAW_KB = { "typescript-": +(process.env.MAX_LAZY_TS_KB || 950), "prettier.worker-": +(process.env.MAX_LAZY_WORKER_KB || 1500) };
+// Prettier Web Worker parçası (src/workers/prettier.worker.ts): biçimlendirme arayüz iş parçacığını dondurmasın diye ayrı iş parçacığında; yalnız ilk biçimlendirmede iner.
+const LAZY_GZIP_KB = { "prettier.worker-": +(process.env.MAX_LAZY_WORKER_GZIP_KB || 450) };
+const lazyKey = (o, f) => Object.keys(o).find((p) => f.startsWith(p));
+const rawBudget = (f) => { const k = lazyKey(LAZY_RAW_KB, f); return k ? LAZY_RAW_KB[k] : budget.js; };
+const gzipBudget = (f) => { const k = lazyKey(LAZY_GZIP_KB, f); return k ? LAZY_GZIP_KB[k] : budget.gzipJs; };
 const rows = [];
 let fail = false;
 for (const f of readdirSync(dir)) {
@@ -25,7 +29,7 @@ for (const f of readdirSync(dir)) {
   const p = join(dir, f);
   const kb = statSync(p).size / 1024;
   const gz = ext === "js" ? gzipSync(readFileSync(p)).length / 1024 : 0;
-  const over = kb > (ext === "js" ? rawBudget(f) : budget[ext]) || (ext === "js" && gz > budget.gzipJs);
+  const over = kb > (ext === "js" ? rawBudget(f) : budget[ext]) || (ext === "js" && gz > gzipBudget(f));
   if (over) fail = true;
   rows.push(`| ${f} | ${kb.toFixed(0)} KB | ${gz ? gz.toFixed(0) + " KB" : "-"} | ${over ? "AŞILDI" : "ok"} |`);
 }
