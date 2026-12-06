@@ -4,8 +4,9 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.19.9** (patch, 06.12.2026) · notlar `release-notes/v1.19.9.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Yenilikler karşılaması
+**Son sürüm v1.19.10** (patch, 06.12.2026) · notlar `release-notes/v1.19.10.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: Gezgin gizli klasörleri gösterir
+- Belgeler: Obsidian kasası
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
