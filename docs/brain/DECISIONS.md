@@ -531,3 +531,6 @@ Karar: `gitFormatOnly` üst sınırı 150 KB → 40 KB, sürümler sıralı biç
 
 ## 06.12.2026 — Git durum yenilemesi hız sınırı
 Karar: `refreshGitStatus` turları arasında 1 sn, Prettier biçim-farkı denetimi için 2,5 sn bekleme ve 300 ms bütçe. Gerekçe: harici araçla sürekli dosya yazılırken arayüz kilitleniyordu. Bedel: git durumu en çok ~1 sn geç yansır.
+
+## 06.12.2026 — Güncelleme sonrası Yenilikler karşılaması
+Karar: yeni sürümle ilk açılışta sürüm notları karşılama penceresinde gösterilir; notlar GitHub'dan değil derlemeden gömülür. Gerekçe: kurucu isteği; ağsız, hızlı, çevrimdışı ve KVKK açısından yeni veri akışı yok. Bedel: not dosyaları pakete girer (tembel, küçük). İlk kurulumda gösterilmez; ayarla kapatılabilir.

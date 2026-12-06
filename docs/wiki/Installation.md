@@ -14,7 +14,7 @@ None of the packages are signed.
 - **macOS:** asks for an "open anyway" confirmation on first launch. Unsigned macOS has no auto-update; download new versions manually.
 
 ## Updates
-Updates come from GitHub Releases. Update check on launch is on, auto-download is off, and installing always needs your approval.
+Updates come from GitHub Releases. Update check on launch is on, auto-download is off, and installing needs your approval: "Download and update" installs silently in the background without the installer wizard and reopens the editor on the new version (unsaved changes come back as drafts). On the first launch after an update, a "What's new" window shows the release notes; turn it off in Settings → About.
 
 ## Run from source
 ```bash

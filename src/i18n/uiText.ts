@@ -446,6 +446,33 @@ export const UI_TEXT = {
   updInstalling: {
     tr: "Güncelleme kuruluyor… Editör birazdan yeni sürümle yeniden açılacak.", en: "Installing the update… The editor will reopen on the new version in a moment.", de: "Update wird installiert … Der Editor öffnet sich gleich mit der neuen Version erneut.", ru: "Установка обновления… Редактор сейчас перезапустится в новой версии.", ar: "جارٍ تثبيت التحديث… سيُعاد فتح المحرر بالإصدار الجديد بعد لحظات.", es: "Instalando la actualización… El editor se reabrirá enseguida con la nueva versión.", fr: "Installation de la mise à jour… L'éditeur va se rouvrir dans un instant avec la nouvelle version.", az: "Yeniləmə quraşdırılır… Redaktor bir azdan yeni versiya ilə yenidən açılacaq.",
   },
+  wnTab: {
+    tr: "Yenilikler", en: "What's new", de: "Neuigkeiten", ru: "Что нового", ar: "الجديد", es: "Novedades", fr: "Nouveautés", az: "Yeniliklər",
+  },
+  wnTitle: {
+    tr: "NovaCode Studio güncellendi", en: "NovaCode Studio was updated", de: "NovaCode Studio wurde aktualisiert", ru: "NovaCode Studio обновлена", ar: "تم تحديث NovaCode Studio", es: "NovaCode Studio se ha actualizado", fr: "NovaCode Studio a été mis à jour", az: "NovaCode Studio yeniləndi",
+  },
+  wnSub: {
+    tr: "v{from} → v{to}", en: "v{from} → v{to}", de: "v{from} → v{to}", ru: "v{from} → v{to}", ar: "v{from} → v{to}", es: "v{from} → v{to}", fr: "v{from} → v{to}", az: "v{from} → v{to}",
+  },
+  wnHello: {
+    tr: "Hoş geldin! Güncelleme tamam, kaldığın yerden devam edebilirsin. İşte bu sürümde neler değişti:", en: "Welcome back! The update is done and you can pick up where you left off. Here is what changed in this version:", de: "Willkommen zurück! Das Update ist fertig, du kannst dort weitermachen, wo du aufgehört hast. Das hat sich in dieser Version geändert:", ru: "С возвращением! Обновление завершено, можно продолжить с того же места. Вот что изменилось в этой версии:", ar: "مرحبًا بعودتك! اكتمل التحديث ويمكنك المتابعة من حيث توقفت. إليك ما تغيّر في هذا الإصدار:", es: "¡Bienvenido de nuevo! La actualización ha terminado y puedes seguir donde lo dejaste. Esto es lo que cambió en esta versión:", fr: "Bon retour ! La mise à jour est terminée, tu peux reprendre là où tu t'étais arrêté. Voici ce qui change dans cette version :", az: "Xoş gəldin! Yeniləmə tamamdır, qaldığın yerdən davam edə bilərsən. Bu versiyada nələr dəyişib:",
+  },
+  wnStart: {
+    tr: "Başla", en: "Get started", de: "Los geht's", ru: "Начать", ar: "ابدأ", es: "Empezar", fr: "Commencer", az: "Başla",
+  },
+  wnAll: {
+    tr: "Tüm sürüm notları", en: "All release notes", de: "Alle Versionshinweise", ru: "Все примечания к выпускам", ar: "كل ملاحظات الإصدارات", es: "Todas las notas de versión", fr: "Toutes les notes de version", az: "Bütün buraxılış qeydləri",
+  },
+  wnOlder: {
+    tr: "Atladığın önceki sürümler", en: "Earlier versions you skipped", de: "Frühere Versionen, die du übersprungen hast", ru: "Пропущенные ранее версии", ar: "الإصدارات السابقة التي تخطيتها", es: "Versiones anteriores que te saltaste", fr: "Versions précédentes que tu as manquées", az: "Atladığın əvvəlki versiyalar",
+  },
+  wnShow: {
+    tr: "Güncellemeden sonra yenilikleri göster", en: "Show what's new after updates", de: "Neuigkeiten nach Updates anzeigen", ru: "Показывать новости после обновления", ar: "عرض الجديد بعد التحديثات", es: "Mostrar novedades tras actualizar", fr: "Afficher les nouveautés après une mise à jour", az: "Yeniləmədən sonra yenilikləri göstər",
+  },
+  wnNoNotes: {
+    tr: "Bu sürüm için gömülü not bulunamadı. Tüm sürüm notlarından bakabilirsin.", en: "No bundled notes were found for this version. You can check all release notes.", de: "Für diese Version wurden keine eingebauten Hinweise gefunden. Du kannst alle Versionshinweise ansehen.", ru: "Для этой версии встроенных заметок нет. Посмотри все примечания к выпускам.", ar: "لم يتم العثور على ملاحظات مضمّنة لهذا الإصدار. يمكنك الاطلاع على كل ملاحظات الإصدارات.", es: "No hay notas incluidas para esta versión. Puedes ver todas las notas de versión.", fr: "Aucune note intégrée pour cette version. Tu peux consulter toutes les notes de version.", az: "Bu versiya üçün daxili qeyd tapılmadı. Bütün buraxılış qeydlərinə baxa bilərsən.",
+  },
   updRestart: {
     tr: "Yeniden başlat ve güncelle", en: "Restart and update", de: "Neu starten und aktualisieren", ru: "Перезапустить и обновить", ar: "إعادة التشغيل والتحديث", es: "Reiniciar y actualizar", fr: "Redémarrer et mettre à jour", az: "Yenidən başlat və yenilə",
   },
