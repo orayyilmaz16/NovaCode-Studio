@@ -3,8 +3,12 @@
 ## Unreleased
 
 ### tr
+- [improve] **Sessiz güncelleme:** "İndir ve güncelle" artık VS Code gibi çalışır: ilerleme çubuğu dolunca kurulum sihirbazı açılmadan arka planda tamamlanır ve editör yeni sürümle kendiliğinden açılır. Kaydedilmemiş değişiklikler taslak olarak geri yüklenir.
+- [docs] **Gizlilik:** Akıllı karşılamanın hukuki dayanağı (meşru menfaat, KVKK m. 5/2-f) gizlilik bildirimine yazıldı.
 
 ### en
+- [improve] **Silent update:** "Download and update" now works like VS Code: when the progress bar fills, the install finishes in the background without the installer wizard and the editor reopens on the new version by itself. Unsaved changes are restored from drafts.
+- [docs] **Privacy:** The legal basis of the smart welcome (legitimate interest, KVKK Art. 5/2-f) was added to the privacy notice.
 
 ## 1.19.6 - 06.12.2026
 <!-- level: patch -->

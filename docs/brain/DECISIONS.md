@@ -520,3 +520,8 @@ Karar: (1) Yerel süre ölçümü (`electron/app/perf.cjs`, `NOVA_PERF=1`) ve do
 
 ## 06.12.2026 — Akıllı karşılama (cihaz içi alışkanlık modeli)
 Karar: Karşılama sayfasına kullanıma göre öneri ve bilgi kartları eklendi. (1) Ağır ML yerine üç hafif, açıklanabilir algoritma: frecency, 1. derece Markov zinciri, gün saati eğilimi; hepsi cihazda, ağ yok. (2) Yalnız kapalı listedeki özellik kimliği + zaman saklanır (300 olay / 30 gün), dosya adı/yol/içerik hiç yok. (3) Varsayılan açık; kontrol kartın içinde ("Verileri sil", "Kapat"; kapatınca kayıt silinir). (4) Öneriler her zaman uygulanabilir: klasör yokken klasör gerektiren eylem önerilmez. (5) Ayrı ayar anahtarı eklenmedi. **Açık:** hukuki sebep olarak meşru menfaat (m.5/2-f) düşünüldü, kurucu/hukuk onayı beklenir. Ayrıntı: [[smart-welcome]].
+
+## 06.12.2026 — Akıllı karşılama hukuki sebebi onaylandı
+Karar (kurucu onayı, 06.12.2026): akıllı karşılamadaki cihaz içi alışkanlık sayacının hukuki dayanağı **meşru menfaat (KVKK m. 5/2-f)**. Gerekçe: veri cihazdan çıkmıyor, yalnız özellik kimliği + zaman, 300 olay/30 gün, tek tıkla silme/kapatma, kartta şeffaf bilgi. `PRIVACY.md` (TR + EN) güncellendi. Koşul: kapsam genişlerse (dosya adı/yol, uzaktan gönderim, profil çıkarma) onay geçersiz; yeniden değerlendirme ve açık rıza şart. İlgili: [[smart-welcome]].
+## 06.12.2026 — Sessiz yerinde güncelleme
+Karar: güncelleme VS Code gibi sihirbazsız. `quitAndInstall(isSilent=true, forceRun=true)`; kullanıcı indirmeyi başlattıysa indirme bitince kurulum otomatik, arka plan indirmesi kullanıcı onayını bekler. Gerekçe: kullanıcı beklentisi; veri kaybı oturum taslaklarıyla önlenir. Risk: makine başı kurulumda UAC; 45 sn gözcü takılmayı geri alır.

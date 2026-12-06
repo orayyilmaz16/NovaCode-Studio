@@ -54,7 +54,7 @@
 | `electron/app/analytics.cjs` | 152 |
 | `electron/app/crashlog.cjs` | 111 |
 | `electron/app/perf.cjs` | 50 |
-| `electron/app/update.cjs` | 174 |
+| `electron/app/update.cjs` | 199 |
 | `electron/dev/debug.cjs` | 250 |
 | `electron/dev/lsp.cjs` | 301 |
 | `electron/dev/testrun.cjs` | 176 |
@@ -155,7 +155,7 @@
 | `src/components/ThinkingMenu.tsx` | 146 |
 | `src/components/TimelinePanel.tsx` | 151 |
 | `src/components/TrustDialog.tsx` | 54 |
-| `src/components/UpdateDialog.tsx` | 155 |
+| `src/components/UpdateDialog.tsx` | 157 |
 | `src/components/WindowControls.tsx` | 48 |
 
 ### Servisler
@@ -228,7 +228,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 777 |
+| `src/i18n/uiText.ts` | 780 |
 | `src/i18n/uiTextAi.ts` | 696 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |
@@ -351,7 +351,7 @@
 | `scripts/tests/topdocs.test.cjs` | 148 |
 | `scripts/tests/triage.test.cjs` | 63 |
 | `scripts/tests/trust.test.cjs` | 74 |
-| `scripts/tests/update.test.cjs` | 244 |
+| `scripts/tests/update.test.cjs` | 281 |
 
 ### Sunucu
 | Dosya | Satır |
@@ -394,7 +394,7 @@
 **Olaylar (ana süreç → arayüz):** `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1338 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1339 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 130 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

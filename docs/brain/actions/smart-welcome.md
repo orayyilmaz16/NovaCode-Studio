@@ -35,7 +35,7 @@ Sayım yalnız `HABIT_ACTIONS` kapalı listesindeki kimliklerle yapılır (`reco
 - **Veri:** yalnız özellik kimliği (kapalı liste) + zaman damgası. Dosya adı, yol, içerik, kullanıcı kimliği yok.
 - **Amaç:** karşılamada kullanıma göre sıralı öneri. **Yer:** yalnız bu cihaz (`localStorage`, `nova.habits.v1`); ağa/3. tarafa/yurt dışına aktarım yok, Masqot/NovaCode'a ulaşmaz.
 - **Saklama:** en çok 300 olay ve 30 gün. **Kontrol:** karşılamada "Verileri sil" ve "Kapat" (kapatınca kayıt silinir, yeniden başlamaz; "Aç" sıfırdan başlar). Varsayılan açık.
-- **Hukuki sebep notu:** veri sorumlusuna ulaşmayan cihaz içi işleme; yine de şeffaf bilgi + kapatma + silme sunulur. Dayanak olarak meşru menfaat (KVKK m.5/2-f) düşünülebilir; kurucu/hukuk onayı beklenir. `PRIVACY.md` ve wiki gizlilik sayfaları güncellendi. Uzaktan analitik (`analytics.md`) bundan bağımsızdır ve rıza ister.
+- **Hukuki sebep (kurucu onaylı, 06.12.2026):** meşru menfaat (KVKK m. 5/2-f): uygulamanın kullanıcıya kullanımına göre öneri sunması. Denge testi: veri yalnız cihazda, kimseye ulaşmaz; yalnız kapalı listedeki özellik kimliği + zaman; 300 olay/30 gün; tek tıkla silme ve kapatma (kapatınca kayıt silinir); varsayılan açık ama kartta açıkça bildirilir. Dayanak `PRIVACY.md` "Hukuki dayanak" bölümüne (TR + EN) yazıldı. Kapsam genişlerse (dosya adı/yol, uzaktan gönderim, profil çıkarma) bu onay geçersizdir; yeniden onay ve açık rıza gerekir. Uzaktan analitik (`analytics.md`) bundan bağımsızdır ve açık rıza ister.
 - Hiçbir kod `habits.ts` verisini IPC/ağ ile dışarı çıkarmaz (testle korunur).
 
 ## Arayüz notları

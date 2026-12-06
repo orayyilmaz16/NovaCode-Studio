@@ -47,7 +47,7 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
             <div className="space-y-3">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="size-10 rounded-xl bg-nv-active flex items-center justify-center shrink-0">
-                  {u.status === 'checking' || u.status === 'downloading' ? <Loader2 size={20} className="animate-spin text-indigo-300" />
+                  {u.status === 'checking' || u.status === 'downloading' || u.status === 'installing' ? <Loader2 size={20} className="animate-spin text-indigo-300" />
                     : u.status === 'error' ? <AlertTriangle size={20} className="text-amber-300" />
                     : u.status === 'unsupported' ? <Info size={20} className="text-sky-300" />
                     : u.status === 'available' || u.status === 'ready' ? <ArrowUpCircle size={20} className="text-indigo-300" />
@@ -59,6 +59,7 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
                       : u.status === 'available' ? t('updAvailable').replace('{v}', u.latest)
                       : u.status === 'downloading' ? t('updDownloading').replace('{p}', String(u.percent))
                       : u.status === 'ready' ? t('updReady')
+                      : u.status === 'installing' ? t('updInstalling')
                       : u.status === 'error' ? errText
                       : u.status === 'unsupported' ? t('updUnsupported')
                       : t('updUpToDate').replace('{v}', u.current)}
@@ -69,17 +70,17 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
                 </div>
               </div>
 
-              {u.status === 'downloading' && (
+              {(u.status === 'downloading' || u.status === 'installing') && (
                 <div>
-                  <div className="h-2 rounded-full bg-zinc-700 overflow-hidden"><div className="h-full bg-indigo-400 transition-[width] duration-(--dur-slow)" style={{ width: `${u.percent}%` }} /></div>
+                  <div className="h-2 rounded-full bg-zinc-700 overflow-hidden"><div className="h-full bg-indigo-400 transition-[width] duration-(--dur-slow)" style={{ width: `${u.status === 'installing' ? 100 : u.percent}%` }} /></div>
                   <div className="mt-1 flex justify-between text-[11px] text-zinc-500">
-                    <span>%{u.percent}</span>
-                    <span>{formatBytes(u.transferred)} / {formatBytes(u.total)}{u.speed ? ` · ${formatBytes(u.speed)}/s` : ''}</span>
+                    <span>%{u.status === 'installing' ? 100 : u.percent}</span>
+                    <span>{formatBytes(u.transferred)} / {formatBytes(u.total)}{u.speed && u.status === 'downloading' ? ` · ${formatBytes(u.speed)}/s` : ''}</span>
                   </div>
                 </div>
               )}
 
-              {(u.status === 'available' || u.status === 'downloading' || u.status === 'ready') && (
+              {(u.status === 'available' || u.status === 'downloading' || u.status === 'ready' || u.status === 'installing') && (
                 <div>
                   <div className="text-[11px] uppercase tracking-wide text-zinc-500 mb-1">{t('updTabNotes')}</div>
                   <div className="max-h-56 overflow-y-auto overflow-x-hidden rounded-md border border-zinc-800 bg-zinc-900/40 p-3">
@@ -94,7 +95,7 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
                 {(u.status === 'idle' || u.status === 'none' || u.status === 'error') && u.supported && (
                   <button className={primary} onClick={() => void checkForUpdates(autoDownload)}><RefreshCw size={14} />{u.status === 'error' ? t('updRetry') : t('updCheckNow')}</button>
                 )}
-                <button className={ghost} onClick={onClose}>{u.status === 'available' || u.status === 'ready' ? t('updLater') : t('updClose')}</button>
+                {u.status !== 'installing' && <button className={ghost} onClick={onClose}>{u.status === 'available' || u.status === 'ready' ? t('updLater') : t('updClose')}</button>}
               </div>
               {u.channel === 'dev' && <p className="text-[11.5px] text-sky-300/90 leading-snug">{t('updDevNote')}</p>}
               <p className="text-[10.5px] text-zinc-500 leading-snug">{t('updPrivacy')}</p>
@@ -131,15 +132,16 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
 // Durum çubuğu göstergesi: yalnız anlamlı durumlarda görünür; üzerine gelince yüzde/boyut, tıklayınca pencere.
 export const UpdateIndicator: React.FC<{ onOpen: () => void }> = ({ onOpen }) => {
   const u = useUpdate();
-  if (!['available', 'downloading', 'ready', 'checking', 'error'].includes(u.status)) return null;
+  if (!['available', 'downloading', 'ready', 'installing', 'checking', 'error'].includes(u.status)) return null;
   const tip = u.status === 'downloading' ? `${t('updStatusProgress').replace('{p}', String(u.percent))} (${formatBytes(u.transferred)} / ${formatBytes(u.total)})`
     : u.status === 'available' ? t('updStatusAvail').replace('{v}', u.latest)
     : u.status === 'ready' ? t('updStatusReady')
+    : u.status === 'installing' ? t('updInstalling')
     : u.status === 'checking' ? t('updChecking')
     : t('updErrFailed');
   return (
     <button className="status-item" onClick={onOpen} title={tip} aria-label={tip}>
-      {u.status === 'checking' ? <Loader2 size={12} className="animate-spin" />
+      {u.status === 'checking' || u.status === 'installing' ? <Loader2 size={12} className="animate-spin" />
         : u.status === 'downloading' ? <Download size={12} className="text-indigo-300" />
         : u.status === 'error' ? <AlertTriangle size={12} className="text-amber-300" />
         : <ArrowUpCircle size={12} className="text-indigo-300" />}

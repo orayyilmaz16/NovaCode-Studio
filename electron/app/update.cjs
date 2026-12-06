@@ -1,4 +1,8 @@
-// Uygulama güncelleme (ana süreç): GitHub Releases üzerinden denetle → indir (yüzde ilerleme) → yeniden başlat ve kur.
+// Uygulama güncelleme (ana süreç): GitHub Releases üzerinden denetle → indir (yüzde ilerleme) → SESSİZCE yerinde kur → yeni sürümle yeniden aç.
+// - Kurulum sihirbazı açılmaz (VS Code gibi): quitAndInstall(isSilent=true, isForceRunAfter=true) NSIS'i `/S --updated --force-run` ile çalıştırır;
+//   mevcut kurulum klasörü ve kısayollar korunur, bitince uygulama kendiliğinden yeni sürümle açılır. Farklı (blockmap) indirme otomatiktir.
+// - Kullanıcı "İndir ve güncelle"ye bastıysa çubuk %100 olunca kendiliğinden kurulur ('installing'). Arka planda otomatik indirilen paket
+//   ise 'ready' kalır (kullanıcı onayı beklenir; çıkışta sessiz kurulur). Kaydedilmemiş değişiklikler oturum taslağı olarak saklanır ve geri yüklenir.
 // - Motor: electron-updater (latest.yml + .exe, SHA-512 doğrulaması). Paketli uygulamada çalışır; geliştirmede devre dışıdır
 //   (test için NOVA_UPDATE_FEED=<url> ile yerel/generic besleme verilebilir).
 // - Gizlilik/KVKK: denetim github.com'a gider (IP, uygulama sürümü, platform; kişisel veri yok). Yalnız kullanıcı isteğiyle
@@ -61,7 +65,14 @@ const errCode = (e) => {
   return 'failed';
 };
 
-function register({ getWindow }) {
+const INSTALL_GRACE_MS = 1500; // %100 görünsün ve oturum taslakları (800 ms'lik erteleme) diske yazılsın
+const INSTALL_WATCHDOG_MS = 45000; // kurulum başlamadıysa 'ready'ye dön: kullanıcı yeniden deneyebilsin
+
+function register({ getWindow, timing }) {
+  const graceMs = (timing && timing.graceMs) ?? INSTALL_GRACE_MS;
+  const watchdogMs = (timing && timing.watchdogMs) ?? INSTALL_WATCHDOG_MS;
+  let installAfterDownload = false; // yalnız kullanıcı "indir"e bastıysa
+  let installStarted = false;
   const send = (channel, payload) => {
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send(channel, payload);
@@ -84,7 +95,10 @@ function register({ getWindow }) {
     });
     u.on('update-not-available', (info) => setState({ status: 'none', latest: info.version, checkedAt: Date.now() }, send));
     u.on('download-progress', (p) => setState({ status: 'downloading', percent: Math.round(p.percent || 0), transferred: p.transferred || 0, total: p.total || 0, speed: p.bytesPerSecond || 0 }, send));
-    u.on('update-downloaded', () => setState({ status: 'ready', percent: 100 }, send));
+    u.on('update-downloaded', () => {
+      setState({ status: 'ready', percent: 100 }, send);
+      if (installAfterDownload) startInstall(graceMs);
+    });
     u.on('error', (e) => { console.warn('Güncelleme hatası:', e && e.message); setState({ status: 'error', error: errCode(e) }, send); });
     return u;
   };
@@ -99,23 +113,34 @@ function register({ getWindow }) {
     }
     global.__novaAutoDownload = !!(opts && opts.autoDownload);
     // İndirilmiş (hazır) veya indirilen güncelleme varken yeniden denetleme: durumu bozmaz
-    if (['checking', 'downloading', 'ready'].includes(state.status)) return state;
+    if (['checking', 'downloading', 'ready', 'installing'].includes(state.status)) return state;
     try { await bind().checkForUpdates(); } catch (e) { setState({ status: 'error', error: errCode(e) }, send); }
     return state;
   });
 
   ipcMain.handle('update:download', async () => {
     if (!supported() || state.status !== 'available') return state;
-    try { setState({ status: 'downloading', percent: 0 }, send); await bind().downloadUpdate(); } catch (e) { console.warn('İndirme hatası:', e && e.message); setState({ status: 'error', error: errCode(e) }, send); }
+    installAfterDownload = true; // indirme bitince kendiliğinden kur ve yeniden aç
+    try { setState({ status: 'downloading', percent: 0 }, send); await bind().downloadUpdate(); } catch (e) { installAfterDownload = false; console.warn('İndirme hatası:', e && e.message); setState({ status: 'error', error: errCode(e) }, send); }
     return state;
   });
 
-  ipcMain.handle('update:install', () => {
-    if (state.status !== 'ready') return { success: false };
-    // Güvenlik: kurulum yalnız indirilmiş ve doğrulanmış paket için çağrılır
-    setImmediate(() => bind().quitAndInstall(false, true));
-    return { success: true };
-  });
+  // Sessiz yerinde kurulum: sihirbaz yok, uygulama kapanır, güncelleyici kurar ve yeni sürümü açar.
+  function startInstall(delayMs) {
+    // Güvenlik: kurulum yalnız indirilmiş ve doğrulanmış paket için, tek kez çağrılır
+    if (state.status !== 'ready' || installStarted) return false;
+    installStarted = true;
+    setState({ status: 'installing' }, send);
+    const run = () => {
+      try { bind().quitAndInstall(true, true); } catch (e) { console.warn('Kurulum başlatılamadı:', e && e.message); installStarted = false; installAfterDownload = false; setState({ status: 'error', error: 'failed' }, send); return; }
+      // Uygulama kapanmadıysa (kurulum başlamadı): hazır duruma dön, kullanıcı yeniden deneyebilsin
+      setTimeout(() => { if (state.status === 'installing') { installStarted = false; installAfterDownload = false; setState({ status: 'ready' }, send); } }, watchdogMs).unref();
+    };
+    if (delayMs > 0) setTimeout(run, delayMs); else setImmediate(run);
+    return true;
+  }
+
+  ipcMain.handle('update:install', () => (startInstall(0) ? { success: true } : { success: false }));
 
   // Hakkında: Electron'un son kararlı sürümü ve onunla gelen Chromium/Node.js (electronjs.org/headers/index.json, resmî sürüm dizini).
   // Hakkında açılınca çağrılır (IP gider, kişisel veri gitmez); 6 saat önbellek. Geliştirme modunda da çalışır (yalnız sürüm bilgisi okunur).
