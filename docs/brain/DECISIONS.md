@@ -540,3 +540,6 @@ Karar: GitHub About açıklaması Türkçe, 16 konu etiketi ve varsayılan etike
 
 ## 06.12.2026 — Depo bilgisi otonom
 Karar: GitHub About, konu etiketleri ve etiket açıklamaları her tur sonunda Stop hook ile `.github/repo-meta.json` + bağımlılıklardan senkronlanır; durum STATE.md'ye yazılır. Gerekçe: kurucu isteği (elle takip yok). Sınırlar: yalnız açıklama/konu/etiket açıklaması (silme/oluşturma yok), web sitesi uydurulmaz, hata akışı durdurmaz, parmak izi aynıysa ağ isteği yok. Depo yönetici yetkisi gerektirdiğinden yerelde çalışır (Actions jetonu konu değiştiremez).
+
+## 06.12.2026 — Depo bilgisi bulut işi
+Karar: yerel Stop hook'a ek olarak `repo-meta.yml` bulutta aynı senkronu yapar; yönetici yetkisi `REPO_META_TOKEN` sırrıyla (en az yetkili, yalnız bu depo). Sır yoksa atlar. Gerekçe: başka makine/elle değişiklikte ve haftalık sapmada da tutarlılık. Sınır: sırrı kurucu oluşturur (jeton değeri kimseye yazılmaz).

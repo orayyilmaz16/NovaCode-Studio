@@ -45,5 +45,12 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
   ok(!/gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|process\.env/.test(rm), 'betikte gömülü jeton ve ortam değişkeni yok');
   const st = fs.readFileSync(path.join(root, 'docs', 'brain', 'STATE.md'), 'utf8');
   ok(/## Depo bilgileri \(GitHub About\)/.test(st) && st.includes('Konu etiketleri'), 'STATE.md depo bilgilerini içerir (beyne kayıt)');
+  // bulut işi
+  const wf = fs.readFileSync(path.join(root, '.github', 'workflows', 'repo-meta.yml'), 'utf8');
+  ok(/uses: actions\/checkout@[0-9a-f]{40}/.test(wf), "workflow: eylem commit SHA'sına sabit");
+  ok(/permissions:\s*\n\s+contents: read/.test(wf), 'workflow: en az yetki (contents: read)');
+  ok(/secrets\.REPO_META_TOKEN != ''/.test(wf) && /exit 0/.test(wf), 'workflow: sır yoksa uyarıp atlar (kırmızı olmaz)');
+  ok(/workflow_dispatch/.test(wf) && /schedule:/.test(wf) && /repo-meta\.json/.test(wf), 'workflow: elle, haftalık ve değişiklikte çalışır');
+  ok(/GH_TOKEN: \$\{\{ secrets\.REPO_META_TOKEN }}/.test(wf) && !/run:[^\n]*secrets\.REPO_META_TOKEN/.test(wf), 'workflow: sır yalnız ortam değişkeniyle verilir, komut satırına yazılmaz');
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm depo bilgisi testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });

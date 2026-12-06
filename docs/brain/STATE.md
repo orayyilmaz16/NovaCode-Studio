@@ -336,7 +336,7 @@
 | `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/replace.test.cjs` | 71 |
-| `scripts/tests/repo-meta.test.cjs` | 49 |
+| `scripts/tests/repo-meta.test.cjs` | 56 |
 | `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
 | `scripts/tests/search-smart.test.cjs` | 103 |
@@ -564,6 +564,7 @@
 | `.github/workflows/project-sync.yml` | Proje senkronu (issue ve PR → Projects) | `sync` (Kartı ve durumu güncelle) |
 | `.github/workflows/qa-sweep.yml` | Kalite taraması (otomatik) | `sweep` (Tara ve bildir) |
 | `.github/workflows/release-finalize.yml` | Sürüm etiketini tamamla | `finalize` (Etiketsiz sürüm varsa etiketle ve yayınla) |
+| `.github/workflows/repo-meta.yml` | Depo bilgileri (About ve etiketler) | `sync` (Depo bilgilerini uygula) |
 | `.github/workflows/runtime-watch.yml` | Electron, Chromium ve Node.js izleyici | `watch` (Yeni Electron varsa yükselt ve tara) |
 | `.github/workflows/security.yml` | Güvenlik Taraması | `codeql` (CodeQL), `secrets` (Gizli anahtar taraması (gitleaks)), `dependency-review` (Bağımlılık incelemesi), `audit-scan` (Sürekli denetim raporu), `audit-weekly` (Haftalık npm audit), `osv-scanner` (Açık taraması (OSV, package-lock)), `semgrep` (Statik kod taraması (Semgrep)) |
 | `.github/workflows/sprint-cadence.yml` | Sprint otomasyonu (haftalık) | `cadence` (Sprint takvimi ve devir) |
