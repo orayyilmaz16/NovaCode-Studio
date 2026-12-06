@@ -13,8 +13,8 @@ Son tarama: 06.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `PERF-BIGFILE` electron/ai/ai.cjs, `SEC-OPENEXT` electron/app/update.cjs, `SEC-OPENEXT` electron/git/github.cjs, `PERF-SYNC-FS` electron/ai/ai.cjs, `PERF-SYNC-FS` electron/app/analytics.cjs, `PERF-SYNC-FS` electron/app/crashlog.cjs, `PERF-SYNC-FS` electron/dev/debug.cjs, `PERF-SYNC-FS` electron/dev/lsp.cjs, `PERF-SYNC-FS` electron/dev/testrun.cjs, `PERF-SYNC-FS` electron/git/git.cjs, `PERF-SYNC-FS` electron/git/github.cjs, `PERF-SYNC-FS` electron/mcp/mcp-host.cjs, `PERF-SYNC-FS` electron/mcp/mcp-store.cjs, `PERF-SYNC-FS` electron/mcp/mcp.cjs, `PERF-SYNC-FS` electron/remote/ssh-core.cjs
-- Giderilen: `PERF-BIGFILE electron-ai.cjs`, `SEC-OPENEXT electron-github.cjs`, `SEC-OPENEXT electron-update.cjs`, `PERF-SYNC-FS electron-ai.cjs`, `PERF-SYNC-FS electron-analytics.cjs`, `PERF-SYNC-FS electron-crashlog.cjs`, `PERF-SYNC-FS electron-debug.cjs`, `PERF-SYNC-FS electron-ext.cjs`, `PERF-SYNC-FS electron-git.cjs`, `PERF-SYNC-FS electron-github.cjs`, `PERF-SYNC-FS electron-lsp.cjs`, `PERF-SYNC-FS electron-mcp-host.cjs`, `PERF-SYNC-FS electron-mcp-store.cjs`, `PERF-SYNC-FS electron-mcp.cjs`, `PERF-SYNC-FS electron-paths.cjs`
+- Yeni/artan: yok
+- Giderilen: yok
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
@@ -25,7 +25,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | orta | SEC-OPENEXT | `electron/git/github.cjs:258,313` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et (2×) |
 | düşük | SEC-HTTP | `electron/ai/ai.cjs:120` | Şifresiz http:// adresi |
 | düşük | SEC-HTTP | `server/analytics-server.mjs:99` | Şifresiz http:// adresi |
-| düşük | SEC-IPC-NOEVT | `electron-main.cjs:473,488,538` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
+| düşük | SEC-IPC-NOEVT | `electron-main.cjs:476,491,541` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/ai/ai.cjs:1099,1102,1144…(+3)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (6×) |
 | düşük | SEC-IPC-NOEVT | `electron/app/analytics.cjs:139,141,142` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/app/update.cjs:92,107,113…(+2)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (5×) |
@@ -66,10 +66,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-LS-WRITE | `src/services/session.ts:85` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/settings.ts:122` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/settingsNav.ts:19` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-SYNC-FS | `electron-main.cjs:330,608` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron-main.cjs:330,611` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:132,138,194…(+19)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (22×) |
 | düşük | PERF-SYNC-FS | `electron/app/analytics.cjs:52,69` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
-| düşük | PERF-SYNC-FS | `electron/app/crashlog.cjs:79,82` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron/app/crashlog.cjs:87,90` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/dev/debug.cjs:130` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/lsp.cjs:49` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/testrun.cjs:38` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -104,4 +104,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2658, `src/i18n/uiTextTheme.ts` 1266, `electron/ai/ai.cjs` 1249, `src/components/GitPanel.tsx` 1130, `electron/mcp/mcp.cjs` 1100, `src/components/FileTree.tsx` 1020
-- Üretim paketi (dist varsa): toplam JS 4652 KB; en büyük: PtyView-DetpdVSz.js 327 KB, babel-Bv3JmMBO.js 309 KB, i18n-DkFn499q.js 302 KB, index-DIeAMfYb.js 287 KB
+- Üretim paketi (dist varsa): toplam JS 4652 KB; en büyük: PtyView-BNS6VAkX.js 327 KB, babel-Bv3JmMBO.js 309 KB, i18n-DkFn499q.js 302 KB, index-BZO7Qq_7.js 287 KB
