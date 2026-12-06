@@ -58,6 +58,10 @@ export interface FileItem {
   /** Kaydedilmemiş düzenleme varken dosya diskte de değişti. */
   externalChange?: boolean;
   diff?: DiffInfo;
+  /** Git izlemiyor / gizli (node_modules, .git, .venv, .gitignore eşleşmesi): ağaçta soluk gösterilir. */
+  ignored?: boolean;
+  /** Klasörün içi henüz okunmadı (gizli, derin ya da büyük): açılınca yüklenir. */
+  lazy?: boolean;
 }
 
 export interface ConsoleLog {
@@ -558,7 +562,7 @@ export interface ElectronBridge {
   recentFolders: () => Promise<{ path: string; name: string }[]>;
   openRecentFolder: (folderPath: string) => Promise<{ rootPath: string; rootName: string; trusted?: boolean; tree: FileItem[] } | { error: string }>;
   openFileDialog: () => Promise<FileItem[]>;
-  readDirectory: (dirPath: string) => Promise<FileItem[]>;
+  readDirectory: (dirPath: string, opts?: { shallow?: boolean }) => Promise<FileItem[]>;
   /** Başarıda metin; çok büyük/ikili dosyada `{ success:false, error:'file-too-large' | 'binary-file' }`. */
   /** optional: dosya yoksa hata fırlatmaz (ana süreç günlüğüne düşmez), `{success:false}` döner */
   readFile: (filePath: string, opts?: { maxBytes?: number; optional?: boolean }) => Promise<string | ReadFileFailure>;

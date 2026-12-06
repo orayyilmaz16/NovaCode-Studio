@@ -58,6 +58,8 @@ export interface FileTreeProps {
   onMove?: (srcPath: string, targetDir: string) => void;
   onDelete: (id: string) => void;
   onRefresh: () => void;
+  /** İçi henüz okunmamış (gizli/izlenmeyen/derin) klasör açılınca çağrılır; çağıran children'ı doldurur. */
+  onLoadChildren?: (item: FileItem) => Promise<void> | void;
   onOpenFolder?: () => void;
   onOpenFiles?: () => void;
   onOpenRecent?: (folderPath: string) => void;
@@ -170,6 +172,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   onMove,
   onDelete,
   onRefresh,
+  onLoadChildren,
   onOpenFolder,
   onOpenFiles,
   onOpenRecent,
@@ -187,6 +190,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
 
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [everOpened, setEverOpened] = useState<Record<string, boolean>>({});
+  const loadingLazy = useRef<Set<string>>(new Set());
   const [openEditorsOpen, setOpenEditorsOpen] = useState(true);
   const [workspaceOpen, setWorkspaceOpen] = useState(true);
   const [suggestOpen, setSuggestOpen] = useState(true);
@@ -283,6 +287,18 @@ export const FileTree: React.FC<FileTreeProps> = ({
     return out;
   }, [tree, isOpen]);
 
+  // Açık ama içi okunmamış (lazy) klasörler: gizli/izlenmeyen (node_modules, .git, .venv…) ve derin klasörler açılınca yüklenir.
+  // Tam yenilemeden sonra da (ağaç yeniden kurulunca) açık kalan klasörün içi geri gelir. Filtre yazarken yüklenmez (tüm node_modules açılmasın).
+  useEffect(() => {
+    if (!onLoadChildren || filtering) return;
+    for (const r of visible) {
+      const it = r.node.item;
+      if (!r.node.isFolder || !it.lazy || !isOpen(it) || loadingLazy.current.has(it.id)) continue;
+      loadingLazy.current.add(it.id);
+      void Promise.resolve(onLoadChildren(it)).finally(() => loadingLazy.current.delete(it.id));
+    }
+  }, [visible, onLoadChildren, filtering, isOpen]);
+
   // ---- Akıllı öneriler (yerel): sık/yakın açılan, birlikte açılan, Git'te değişen dosyalar ----
   const activePath = useMemo(() => openFiles.find((f) => f.id === activeFileId)?.path ?? null, [openFiles, activeFileId]);
   useEffect(() => { setHistory(loadHistory(rootPath)); }, [rootPath]);
@@ -299,7 +315,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
     const walk = (items: FileItem[]) => {
       for (const it of items) {
         if (it.type === 'folder') walk(it.children ?? []);
-        else if (it.path && (showHidden || !it.name.startsWith('.'))) m.set(it.path, it);
+        else if (it.path && !it.ignored && (showHidden || !it.name.startsWith('.'))) m.set(it.path, it); // izlenmeyen/gizli dosyalar öneri ve hızlı açma dizinine girmez
       }
     };
     walk(files);
@@ -635,7 +651,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
               role="treeitem"
               aria-expanded={isFolder ? open : undefined}
               aria-selected={selected}
-              title={item.path}
+              title={item.ignored ? `${item.path ?? item.name}
+${t('expIgnoredTip')}` : item.path}
               draggable={!!item.path && !!onMove}
               onDragStart={(e) => {
                 dragRef.current = item;
@@ -678,7 +695,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
                   : selected
                     ? 'bg-nv-active text-zinc-50 shadow-[inset_2px_0_0_var(--color-indigo-500)]'
                     : 'text-zinc-300 hover:bg-nv-hover'
-              } ${focused && !dropping ? 'outline outline-1 -outline-offset-1 outline-indigo-500/70' : ''}`}
+              } ${focused && !dropping ? 'outline outline-1 -outline-offset-1 outline-indigo-500/70' : ''} ${item.ignored && !selected ? 'opacity-55' : ''}`}
               style={{ height: rowH, paddingInlineStart: depth * 12 + 6 }}
             >
               {indentGuides &&

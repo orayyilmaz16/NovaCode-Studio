@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, mkdirSy
 import { join, basename } from "node:path";
 import { execFileSync } from "node:child_process";
 import { desiredTopics, validate } from "./repo-meta-lib.mjs";
+import { makeIgnore } from "./obsidian-lib.mjs";
 
 const ROOT = process.cwd();
 const BRAIN_DIR = join(ROOT, "docs", "brain");
@@ -59,7 +60,7 @@ try {
   const vaultIgnore = (() => { try { return JSON.parse(readFileSync(join(ROOT, ".obsidian", "app.json"), "utf8")).userIgnoreFilters ?? []; } catch { return []; } })();
   const tracked = execFileSync("git", ["-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "--", "*.md"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 }).split(/\r?\n/).filter(Boolean);
   for (const f of tracked) {
-    if (vaultIgnore.some((i) => f.startsWith(i))) continue;
+    if (makeIgnore(vaultIgnore)(f)) continue;
     const k = basename(f, ".md").toLowerCase();
     allMdNames.set(k, (allMdNames.get(k) ?? 0) + 1);
   }
@@ -212,7 +213,9 @@ function mdMap() {
     // Aynı ada (büyük/küçük harf yok sayılarak) sahip başka md varsa Obsidian bağlantıyı belirsiz bulur: yol nitelikli yaz
     const lower = name.toLowerCase();
     const clash = (allMdNames.get(lower) ?? 0) > 1;
-    rows.push(`| ${clash ? `[[${p.replace(/\.md$/, "").replace(/^docs\//, "")}|${name}]]` : `[[${name}]]`} | \`${p}\` | ${fm?.purpose ?? heading} |`);
+    // Kökteki dosyanın yol niteliği ad ile aynı kalır (belirsizliği gidermez): düz markdown bağlantısı
+    const cell = !clash ? `[[${name}]]` : p.includes("/") ? `[[${p.replace(/\.md$/, "").replace(/^docs\//, "")}|${name}]]` : `[${name}](${p})`;
+    rows.push(`| ${cell} | \`${p}\` | ${fm?.purpose ?? heading} |`);
   }
   return `| Ad | Yol | Amaç |\n|---|---|---|\n${rows.join("\n")}\n`;
 }

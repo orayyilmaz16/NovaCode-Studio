@@ -154,6 +154,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 06.12.2026 (20): Gezgin: IGNORED_DIRS/.gitignore klasörleri artık ağaçta (`ignored`+`lazy`, soluk), açılınca `readDir {shallow}` ile yüklenir; ağaç sınırı 5000. Obsidian: wiki/sunucu görünür, yalnız gizli dosyalar regex ile gizli. SSH uzak ağaç değişmedi. Test `tree-visibility.test.cjs`.
 - 06.12.2026 (19): Obsidian kasası: depo kökü, `.obsidian/` (app/core-plugins/graph), `obsidian-check.mjs` + `obsidian.test.cjs`, çakışan adlar yol nitelikli (`[[actions/audit|audit]]`), aksiyon `actions/obsidian.md`. Kurucu: Obsidian'da kökü kasa olarak aç (adımlar aksiyon dosyasında). wiki kasa dışı.
 - 06.12.2026 (18): `repo-meta.yml` bulut işi (main değişimi + haftalık + elle). `REPO_META_TOKEN` sırrı eklendi (06.12.2026); bulut işi uçtan uca doğrulandı (sapma: açıklama + 2 konu + 1 etiket açıklaması bulutta geri alındı), yerel `--auto` yolları (uygula/ağsız çıkış/gh yok) denendi.
 - 06.12.2026 (17): Depo bilgisi otonom: `repo-meta-lib.mjs` (konu = sabit ∪ bağımlılıktan), Stop hook `repo-meta.mjs --auto` (parmak izi `.git/nova-repo-meta.stamp`), STATE.md "Depo bilgileri", test `repo-meta.test.cjs`. Yeni teknoloji = `autoTopics`'e satır.

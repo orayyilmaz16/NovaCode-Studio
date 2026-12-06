@@ -446,6 +446,9 @@ export const UI_TEXT = {
   updInstalling: {
     tr: "Güncelleme kuruluyor… Editör birazdan yeni sürümle yeniden açılacak.", en: "Installing the update… The editor will reopen on the new version in a moment.", de: "Update wird installiert … Der Editor öffnet sich gleich mit der neuen Version erneut.", ru: "Установка обновления… Редактор сейчас перезапустится в новой версии.", ar: "جارٍ تثبيت التحديث… سيُعاد فتح المحرر بالإصدار الجديد بعد لحظات.", es: "Instalando la actualización… El editor se reabrirá enseguida con la nueva versión.", fr: "Installation de la mise à jour… L'éditeur va se rouvrir dans un instant avec la nouvelle version.", az: "Yeniləmə quraşdırılır… Redaktor bir azdan yeni versiya ilə yenidən açılacaq.",
   },
+  expIgnoredTip: {
+    tr: "Git izlemiyor veya gizli (yoksayılan). İçeriği klasörü açınca yüklenir.", en: "Not tracked by Git, or hidden (ignored). Contents load when you open the folder.", de: "Von Git nicht verfolgt oder ausgeblendet (ignoriert). Der Inhalt wird beim Öffnen des Ordners geladen.", ru: "Не отслеживается Git или скрыто (игнорируется). Содержимое загружается при открытии папки.", ar: "غير متتبَّع بواسطة Git أو مخفي (متجاهَل). يُحمَّل المحتوى عند فتح المجلد.", es: "Git no lo sigue o está oculto (ignorado). El contenido se carga al abrir la carpeta.", fr: "Non suivi par Git ou masqué (ignoré). Le contenu se charge à l'ouverture du dossier.", az: "Git izləmir və ya gizlidir (nəzərə alınmır). Məzmun qovluq açılanda yüklənir.",
+  },
   wnTab: {
     tr: "Yenilikler", en: "What's new", de: "Neuigkeiten", ru: "Что нового", ar: "الجديد", es: "Novedades", fr: "Nouveautés", az: "Yeniliklər",
   },

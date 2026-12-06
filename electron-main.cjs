@@ -246,8 +246,21 @@ async function loadIgnoreCtx(dirPath) {
   }
 }
 
+// Görünürlük: IGNORED_DIRS (.git, node_modules, .venv, dist…) ve .gitignore ile eşleşen yollar ağaçta GÖRÜNÜR ama `ignored: true` ile
+// işaretlenir (arayüz soluk çizer: "Git izlemiyor/gizli"); içleri yüklenmez (`lazy: true`), kullanıcı açınca tek düzey okunur
+// (fs:readDir, { shallow: true }). Derinlik/bütçe sınırında kesilen klasörler de `lazy` olur: eskiden boş görünürdü.
+function hiddenPath(ctx, rel, isDir) {
+  const parts = rel.split(/[\\/]/).filter(Boolean);
+  for (let i = 0; i < parts.length; i++) {
+    if (IGNORED_DIRS.has(parts[i])) return true;
+    const dir = i < parts.length - 1 || isDir;
+    if (ctx.isIgnored(parts.slice(0, i + 1).join('/'), dir)) return true; // üst klasör ignore'luysa içindekiler de
+  }
+  return false;
+}
+
 async function scanDirectory(dirPath, budget = { left: MAX_TREE_NODES }, maxDepth = 4, currentDepth = 0, ctx = null) {
-  if (currentDepth > maxDepth || budget.left <= 0) return [];
+  if (budget.left <= 0) return [];
   let entries;
   try {
     entries = await fs.promises.readdir(dirPath, { withFileTypes: true });
@@ -258,22 +271,31 @@ async function scanDirectory(dirPath, budget = { left: MAX_TREE_NODES }, maxDept
   const items = [];
   for (const entry of entries) {
     if (budget.left <= 0) break;
-    if (IGNORED_DIRS.has(entry.name) || entry.name.startsWith(TMP_PREFIX)) continue;
+    if (entry.name.startsWith(TMP_PREFIX)) continue;
     budget.left--;
     const fullPath = path.join(dirPath, entry.name);
+    const rel = path.relative(ctx.root, fullPath);
     if (entry.isDirectory()) {
-      const ignoredDir = ctx.isIgnored(path.relative(ctx.root, fullPath), true);
-      items.push({
+      const hidden = hiddenPath(ctx, rel, true);
+      const deepEnough = currentDepth >= maxDepth;
+      const children = hidden || deepEnough ? [] : await scanDirectory(fullPath, budget, maxDepth, currentDepth + 1, ctx);
+      const item = {
         id: fullPath,
         name: entry.name,
         path: fullPath,
         type: 'folder',
-        isOpen: currentDepth < 1 && !ignoredDir,
-        children: await scanDirectory(fullPath, budget, ignoredDir ? currentDepth + 1 : maxDepth, currentDepth + 1, ctx)
-      });
+        isOpen: currentDepth < 1 && !hidden,
+        children
+      };
+      if (hidden) item.ignored = true;
+      // İçi okunmadı (gizli/ignore'lu, derinlik sınırı) ya da bütçe tükenip yarım kaldı: açılınca yüklenir
+      if (hidden || deepEnough || budget.left <= 0) item.lazy = true;
+      items.push(item);
     } else {
       const ext = path.extname(entry.name).toLowerCase().replace('.', '');
-      items.push({ id: fullPath, name: entry.name, path: fullPath, type: 'file', language: languageFromExt(ext) });
+      const item = { id: fullPath, name: entry.name, path: fullPath, type: 'file', language: languageFromExt(ext) };
+      if (hiddenPath(ctx, rel, false)) item.ignored = true;
+      items.push(item);
     }
   }
   return items.sort((a, b) => {
@@ -615,9 +637,11 @@ ipcMain.handle('fs:readDataUrl', async (_event, filePath) => {
   }
 });
 
-ipcMain.handle('fs:readDir', async (_event, dirPath) => {
+ipcMain.handle('fs:readDir', async (_event, dirPath, opts) => {
   if (ssh.isRemote(dirPath)) return ssh.fs.readDir(dirPath);
   if (!withinWorkspace(dirPath)) return [];
+  // { shallow: true }: yalnız bu klasörün bir düzeyi (gizli/büyük klasörü açarken; alt klasörler lazy gelir)
+  if (opts && opts.shallow === true) return scanDirectory(dirPath, { left: MAX_TREE_NODES }, 0, 0);
   return scanDirectory(dirPath); // yoksa/okunamazsa boş liste döner
 });
 
