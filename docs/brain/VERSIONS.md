@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.19.9 | 06.12.2026 | patch | 1 new: What's new welcome | [v1.19.9](../../release-notes/v1.19.9.md) |
 | v1.19.8 | 06.12.2026 | patch | 4 fix: CI stability | [v1.19.8](../../release-notes/v1.19.8.md) |
 | v1.19.7 | 06.12.2026 | patch | 1 improved: Silent update | [v1.19.7](../../release-notes/v1.19.7.md) |
 | v1.19.6 | 06.12.2026 | patch | 1 new: Smart welcome | [v1.19.6](../../release-notes/v1.19.6.md) |
