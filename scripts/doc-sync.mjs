@@ -128,7 +128,7 @@ function writeLog(a, status) {
   const entry = [
     `## ${stamp()} · ${branch}`,
     `<!-- sig:${Buffer.from(sig).toString("base64").slice(0, 40)} -->`,
-    `- Alan: ${a.areas.length ? a.areas.map((x) => `[[${x}]]`).join(", ") : "—"}`,
+    `- Alan: ${a.areas.length ? a.areas.map((x) => `[[actions/${x}|${x}]]`).join(", ") : "—"}`,
     `- Kod (${a.code.length}): ${a.code.length ? list(a.code, 12) : "—"}`,
     `- Belge (${a.docs.length}): ${a.docs.length ? list(a.docs, 8) : "—"}`,
     `- Durum: ${status}`,

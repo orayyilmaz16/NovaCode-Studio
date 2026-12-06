@@ -1,0 +1,44 @@
+{
+  "collapse-filter": false,
+  "search": "-path:release-notes -file:LOG -file:STATE",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:docs/brain/actions",
+      "color": {
+        "a": 1,
+        "rgb": 6513151
+      }
+    },
+    {
+      "query": "file:DECISIONS OR file:PROJECT OR file:BRAIN OR file:BACKLOG",
+      "color": {
+        "a": 1,
+        "rgb": 16757575
+      }
+    },
+    {
+      "query": "file:CLAUDE OR file:AGENT OR file:README OR file:SECURITY OR file:PRIVACY OR file:CHANGELOG",
+      "color": {
+        "a": 1,
+        "rgb": 5025616
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.7132754626224386,
+  "close": true
+}

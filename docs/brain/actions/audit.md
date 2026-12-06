@@ -10,13 +10,13 @@ triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "
 ## Üç katman
 | Katman | Ne yapar | Ne zaman | Çıktı |
 |---|---|---|---|
-| Otomatik sezgisel tarama | `scripts/audit-scan.mjs` (`npm run audit`): webPreferences, eval, ham HTML, `openExternal`, exec enjeksiyonu, TLS, sır benzeri değer, CSP, preload kanal sızıntısı, eager `require`, senkron fs, dinleyici/interval sızıntısı, büyük dosya, boş catch, TODO, `any`, sabit ms, sabit metin, etiketsiz düğme | Her Claude turu sonunda ([[brain-maintenance]] ile aynı yerde, `scripts/auto-commit.mjs`), CI'da her push/PR (`npm run audit:check`) ve `security.yml` içinde haftalık/her push | [[AUDIT]] + `docs/brain/audit-baseline.json` |
+| Otomatik sezgisel tarama | `scripts/audit-scan.mjs` (`npm run audit`): webPreferences, eval, ham HTML, `openExternal`, exec enjeksiyonu, TLS, sır benzeri değer, CSP, preload kanal sızıntısı, eager `require`, senkron fs, dinleyici/interval sızıntısı, büyük dosya, boş catch, TODO, `any`, sabit ms, sabit metin, etiketsiz düğme | Her Claude turu sonunda ([[brain-maintenance]] ile aynı yerde, `scripts/auto-commit.mjs`), CI'da her push/PR (`npm run audit:check`) ve `security.yml` içinde haftalık/her push | [[brain/AUDIT|AUDIT]] + `docs/brain/audit-baseline.json` |
 | Sürekli izleme | `health-monitor.yml`: açık, eğilim, servis sağlığı, tek issue | Her 6 saatte | [[monitoring]] |
 | Bağımlılık ve kod taraması | `npm audit`, CodeQL, gitleaks, dependency review | CI ([[ci-cd]]) | Actions çıktısı |
 | Derin (ajan/elle) tarama | Güvenlik, performans, hata/arayüz/özellik için ayrıntılı inceleme; yalnız kodda doğrulanan bulgular | Büyük özellikten sonra veya ayda bir; "denetim yap" denince | [[BACKLOG]] |
 
 ## Kurallar
-- [[AUDIT]] otomatiktir, elle düzenlenmez. Sezgisel (regex) olduğu için yanlış pozitif olabilir; gerçek ve doğrulanmış bulgu [[BACKLOG]]'a yazılır.
+- [[brain/AUDIT|AUDIT]] otomatiktir, elle düzenlenmez. Sezgisel (regex) olduğu için yanlış pozitif olabilir; gerçek ve doğrulanmış bulgu [[BACKLOG]]'a yazılır.
 - `audit:check`, **temel çizgiye göre yeni** yüksek/kritik bulgu çıkarsa CI'ı durdurur. Bilinçli kabul edilen bulgu için neden [[DECISIONS]]'a yazılır, sonra `npm run audit` ile temel çizgi güncellenir.
 - Bir bulgu giderilince [[BACKLOG]] satırı `Durum: giderildi (tarih, sürüm)` olur; silinmez, ay sonunda arşive düşer.
 - Yeni tarama kuralı = `scripts/audit-scan.mjs` içine `rule(...)` satırı; bu dosyadaki tabloyu güncelle.

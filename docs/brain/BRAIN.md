@@ -15,7 +15,7 @@ Bu klasör, projeyi çalıştıran her ajanın (Claude Code, alt ajanlar, CI bot
 | [[DECISIONS]] | Neden böyle yaptık (tarihli karar günlüğü) | Elle (karar alınınca) |
 | [[STATE]] | Sürüm, dosya haritası, IPC, i18n, CI | `scripts/brain.mjs` (otomatik) |
 | [[VERSIONS]] | Sürüm geçmişi: her etiket, tür (major/minor/patch), özet, notlar | `scripts/release.mjs` (otomatik) |
-| [[AUDIT]] | Otomatik sezgisel denetim raporu (güvenlik, performans, kalite; önceki taramaya göre fark) | `scripts/audit-scan.mjs` (otomatik) |
+| [[brain/AUDIT|AUDIT]] | Otomatik sezgisel denetim raporu (güvenlik, performans, kalite; önceki taramaya göre fark) | `scripts/audit-scan.mjs` (otomatik) |
 | [[BACKLOG]] | Doğrulanmış açık bulgular ve yapılacaklar (durumlu) | Elle/ajan taraması |
 | [[LOG]] | Tur başına değişiklik günlüğü (dosya, alan, belge durumu; son 40) | `scripts/doc-sync.mjs` (otomatik) |
 | [[AGENT]] | Akış, döngü kuralları, **Durum** | Elle (görev bitince) |
@@ -53,8 +53,9 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 | [[ci-cd]] | GitHub Actions, audit, bundle bütçesi |
 | [[testing]] | Doğrulama: tsc, build, birim ve entegrasyon testleri |
 | [[brain-maintenance]] | Bu beyni güncel tutmak |
-| [[audit]] | Sürekli denetim: güvenlik, performans, hata/arayüz/özellik taraması; [[AUDIT]] (otomatik) ve [[BACKLOG]] (doğrulanmış bulgular) |
+| [[actions/audit|audit]] | Sürekli denetim: güvenlik, performans, hata/arayüz/özellik taraması; [[brain/AUDIT|AUDIT]] (otomatik) ve [[BACKLOG]] (doğrulanmış bulgular) |
 | [[analytics]] | Anonim, rızaya bağlı kullanım sayacı: izinli olaylar, kimliksiz yük, toplama sunucusu, KVKK ve aydınlatma metni |
+| [[obsidian]] | Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim |
 | [[monitoring]] | Sürekli sağlık, güvenlik ve performans izleme: 6 saatlik ölçüm, tek issue, açık vermeme kuralları |
 | [[performance]] | Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, fuses, OSV/Semgrep |
 | [[smart-welcome]] | Akıllı karşılama: cihaz içi alışkanlık modeli (frecency, Markov, gün saati), öneri ve bilgi kartları, KVKK |

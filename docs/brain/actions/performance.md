@@ -7,7 +7,7 @@ triggers: ["performans", "açılış süresi", "kapanış", "yavaş", "hız", "b
 ---
 # Aksiyon: Performans ölçümü ve sertleştirme
 
-Ölçmeden hızlandırma tahmindir. Bu aksiyon önce ölçer, sonra bütçeyle korur. Paket boyutu bütçesi ve 6 saatlik izleme [[monitoring]]'dedir; kod içi sezgisel tarama [[audit]]'tedir.
+Ölçmeden hızlandırma tahmindir. Bu aksiyon önce ölçer, sonra bütçeyle korur. Paket boyutu bütçesi ve 6 saatlik izleme [[monitoring]]'dedir; kod içi sezgisel tarama [[actions/audit|audit]]'tedir.
 
 ## Ölçüm
 | Ne | Nasıl | Çıktı |

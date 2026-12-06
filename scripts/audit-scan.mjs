@@ -178,7 +178,7 @@ const cnt = (cat) => { const t = T[cat]; return `kritik ${t.kritik} · yüksek $
 const md = `<!-- Bu dosya scripts/audit-scan.mjs tarafından otomatik üretilir; elle düzenleme. -->
 # Denetim raporu (otomatik)
 
-Son tarama: ${date} · Kaynak: \`npm run audit\` (her Claude turunda ve CI'da haftalık/her push'ta) · Derin/elle bulgular: [[BACKLOG]] · Kural: [[audit]]
+Son tarama: ${date} · Kaynak: \`npm run audit\` (her Claude turunda ve CI'da haftalık/her push'ta) · Derin/elle bulgular: [[BACKLOG]] · Kural: [[actions/audit|audit]]
 
 ## Özet
 | Alan | Bulgu |

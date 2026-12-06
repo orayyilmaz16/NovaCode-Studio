@@ -52,3 +52,15 @@ server/deploy/.env
 
 # Chromium iz kaydi (yanlislikla --trace-startup ile uretilebilir)
 chrome.pftrace
+
+# Obsidian kasası (depo kökü): yalnız ortak ayarlar izlenir; kişisel pencere durumu, önbellek, eklenti ve tema kurulumları izlenmez
+.obsidian/workspace.json
+.obsidian/workspaces.json
+.obsidian/cache
+.obsidian/plugins/
+.obsidian/themes/
+.obsidian/community-plugins.json
+.obsidian/hotkeys.json
+.obsidian/appearance.json
+.obsidian/bookmarks.json
+.trash/

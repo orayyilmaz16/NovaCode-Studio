@@ -53,6 +53,18 @@ for (const p of [...rootMd, ...brainMd]) {
   else mdIndex.set(name, p);
 }
 
+// Obsidian kasasındaki (depo kökü; docs/wiki kasa dışı) md adlarının küçük harfli sayımı: çakışma = belirsiz [[bağlantı]]
+const allMdNames = new Map();
+try {
+  const vaultIgnore = (() => { try { return JSON.parse(readFileSync(join(ROOT, ".obsidian", "app.json"), "utf8")).userIgnoreFilters ?? []; } catch { return []; } })();
+  const tracked = execFileSync("git", ["-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "--", "*.md"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 }).split(/\r?\n/).filter(Boolean);
+  for (const f of tracked) {
+    if (vaultIgnore.some((i) => f.startsWith(i))) continue;
+    const k = basename(f, ".md").toLowerCase();
+    allMdNames.set(k, (allMdNames.get(k) ?? 0) + 1);
+  }
+} catch { /* git yok: çakışma denetimi atlanır */ }
+
 function parseFrontmatter(text) {
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text.replace(/\r\n/g, "\n"));
   if (!m) return null;
@@ -197,7 +209,10 @@ function mdMap() {
     const text = read(p);
     const fm = parseFrontmatter(text);
     const heading = (/^# (.+)$/m.exec(text.replace(/^---\n[\s\S]*?\n---\n/, "")) ?? [])[1] ?? name;
-    rows.push(`| [[${name}]] | \`${p}\` | ${fm?.purpose ?? heading} |`);
+    // Aynı ada (büyük/küçük harf yok sayılarak) sahip başka md varsa Obsidian bağlantıyı belirsiz bulur: yol nitelikli yaz
+    const lower = name.toLowerCase();
+    const clash = (allMdNames.get(lower) ?? 0) > 1;
+    rows.push(`| ${clash ? `[[${p.replace(/\.md$/, "").replace(/^docs\//, "")}|${name}]]` : `[[${name}]]`} | \`${p}\` | ${fm?.purpose ?? heading} |`);
   }
   return `| Ad | Yol | Amaç |\n|---|---|---|\n${rows.join("\n")}\n`;
 }
@@ -267,7 +282,8 @@ const current = existsSync(STATE_FILE) ? readFileSync(STATE_FILE, "utf8").replac
 // ---------- Denetim ----------
 function check() {
   const REQUIRED = ["action", "purpose", "reads", "writes"];
-  const link = /\[\[([^\]|#]+)\]\]/g;
+  // [[ad]], [[yol/ad|takma]] ve [[ad#başlık]] biçimleri; çözüm son yol parçasına (dosya adına) göre
+  const link = /\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]/g;
   const actionFiles = brainMd.filter((p) => p.startsWith("docs/brain/actions/"));
 
   for (const p of actionFiles) {
@@ -282,14 +298,15 @@ function check() {
 
   for (const p of brainMd) {
     for (const m of read(p).matchAll(link)) {
-      if (!mdIndex.has(m[1].trim())) errors.push(`${p}: [[${m[1]}]] bağlantısı çözülmüyor`);
+      if (!mdIndex.has(m[1].trim().split("/").pop())) errors.push(`${p}: [[${m[1]}]] bağlantısı çözülmüyor`);
     }
   }
 
   const brainIndex = exists("docs/brain/BRAIN.md") ? read("docs/brain/BRAIN.md") : "";
   for (const p of actionFiles) {
     const n = basename(p, ".md");
-    if (!brainIndex.includes(`[[${n}]]`)) errors.push(`BRAIN.md aksiyonu listelemiyor: ${n}`);
+    // Obsidian'da aynı adlı (büyük/küçük harf farkıyla) dosya varsa bağlantı yol nitelikli yazılır: [[actions/ad|ad]]
+    if (!brainIndex.includes(`[[${n}]]`) && !brainIndex.includes(`[[actions/${n}|${n}]]`)) errors.push(`BRAIN.md aksiyonu listelemiyor: ${n}`);
   }
   for (const req of ["CLAUDE", "AGENT"]) if (!mdIndex.has(req)) errors.push(`Kök dosya yok: ${req}.md`);
 

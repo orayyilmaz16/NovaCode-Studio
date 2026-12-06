@@ -7,7 +7,7 @@ triggers: ["smoke", "duman testi", "arayüz çökmesi", "ui testi", "qa otomasyo
 ---
 # Aksiyon: QA otomasyonu (arayüz ve çökme)
 
-Mevcut katmanlar: statik tarama [[audit]], sürekli izleme [[monitoring]], günlük kapılar [[autopilot]] (`tsc`, `npm test`, `brain:check`). Eksik olan, **derlenmiş arayüzün gerçekten açılıp açılmadığını** her gün denetleyen katmandı. Bu aksiyon onu ekler.
+Mevcut katmanlar: statik tarama [[actions/audit|audit]], sürekli izleme [[monitoring]], günlük kapılar [[autopilot]] (`tsc`, `npm test`, `brain:check`). Eksik olan, **derlenmiş arayüzün gerçekten açılıp açılmadığını** her gün denetleyen katmandı. Bu aksiyon onu ekler.
 
 ## `npm run smoke:ui` (`scripts/smoke-ui.cjs`)
 `dist/` çıktısını gizli bir Electron penceresinde (sandbox, contextIsolation açık, Node yok) açar. Yeni bağımlılık yok: Electron zaten var. Geçici kullanıcı profili kullanır, gerçek profile dokunmaz; dış ağ isteklerini iptal eder; kullanıcı verisi toplamaz (KVKK etkisi yok). Sonuç `smoke-ui-out/result.json` (git'e girmez).

@@ -143,6 +143,7 @@ npm run electron:build:linux   # Linux AppImage + .deb (Linux makinesinde)
 |---|---|
 | `npx tsc --noEmit` | Tip denetimi (`build` tipleri denetlemez) |
 | `npm test` | Tüm testler (gerçek git ve geçici depolar, sahte Ollama dahil) |
+| `npm run obsidian:check` | Obsidian kasası denetimi: depo kökü kasa olarak açılır (`.obsidian/`), bağlantılar ve kasa ayarı doğrulanır; kurulum: [`docs/brain/actions/obsidian.md`](docs/brain/actions/obsidian.md) |
 | `npm run brain` / `npm run brain:check` | Proje beynini üret / tutarlılığı denetle (md bağlantıları, IPC, i18n, ayar şeması, README/SECURITY/CLAUDE/AGENT/LICENSE tutarlılığı) |
 | `npm run docs:sync` / `npm run docs:check` | README ve SECURITY'deki otomatik blokları (sürüm, aksiyon listesi) güncelle / güncel mi denetle |
 | `npm run audit:check` | Sezgisel güvenlik ve performans denetimi |
@@ -187,6 +188,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`mcp`](docs/brain/actions/mcp.md): MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanır, araçları AI ajanına verir
 - [`monitoring`](docs/brain/actions/monitoring.md): Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir
 - [`motion`](docs/brain/actions/motion.md): Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili
+- [`obsidian`](docs/brain/actions/obsidian.md): Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları
 - [`performance`](docs/brain/actions/performance.md): Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması
 - [`preview`](docs/brain/actions/preview.md): HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 - [`qa-agile`](docs/brain/actions/qa-agile.md): QA ve çevik süreç: iş akışı, Hazır/Bitti tanımları, test seviyeleri, sprint takvimi, GitHub Project ve etiketler
