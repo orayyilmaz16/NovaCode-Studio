@@ -44,7 +44,8 @@
 | `electron-preload.cjs` | 361 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
-| `electron/ai/ai.cjs` | 1167 |
+| `electron/ai/ai.cjs` | 996 |
+| `electron/ai/completion.cjs` | 182 |
 | `electron/ai/whisper.cjs` | 90 |
 | `electron/app/analytics.cjs` | 152 |
 | `electron/app/crashlog.cjs` | 111 |

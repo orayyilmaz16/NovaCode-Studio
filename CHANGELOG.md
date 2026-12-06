@@ -4,10 +4,10 @@
 
 ### tr
 
-- [docs] **Kod düzeni:** AI ve MCP motorları davranış değişmeden alt modüllere bölündü.
+- [docs] **Kod düzeni:** AI ve MCP motorları davranış değişmeden alt modüllere bölündü; satır içi tamamlama motoru ayrı modüle alındı.
 ### en
 
-- [docs] **Code layout:** The AI and MCP engines were split into submodules with no behaviour change.
+- [docs] **Code layout:** The AI and MCP engines were split into submodules with no behaviour change; the inline completion engine moved to its own module.
 
 ## 1.19.3 - 06.12.2026
 <!-- level: patch -->
