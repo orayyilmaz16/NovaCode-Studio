@@ -1,0 +1,46 @@
+name: Depo bilgileri (About ve etiketler)
+
+# .github/repo-meta.json + package.json bağımlılıkları → GitHub About açıklaması, konu etiketleri, etiket açıklamaları.
+# Normalde her Claude turunun sonunda yerelde uygulanır (scripts/doc-sync.mjs → repo-meta.mjs --auto); bu iş, başka makineden/elle
+# yapılan değişiklikte ve haftalık sapma kontrolünde aynısını bulutta yapar.
+# Konu etiketini değiştirmek yönetici yetkisi ister; Actions'ın kendi GITHUB_TOKEN'ı yetmez. Bu yüzden `REPO_META_TOKEN` sırrı gerekir
+# (ince ayarlı kişisel erişim jetonu, yalnız bu depo: Administration=Read and write, Issues=Read and write). Sır yoksa iş uyarı verip atlanır (kırmızı olmaz).
+# Kural: docs/brain/actions/ci-cd.md
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/repo-meta.json"
+      - "package.json"
+      - "scripts/repo-meta*.mjs"
+  schedule:
+    - cron: "23 5 * * 1" # pazartesi 05:23 UTC: elle yapılan sapmayı geri alır
+  workflow_dispatch:
+
+concurrency:
+  group: repo-meta
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Depo bilgilerini uygula
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Uygula
+        env:
+          HAS_TOKEN: ${{ secrets.REPO_META_TOKEN != '' }}
+          GH_TOKEN: ${{ secrets.REPO_META_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::warning::REPO_META_TOKEN sırrı yok: depo bilgileri bulutta uygulanmadı (yerelde Stop hook uygular). Kurulum: docs/brain/actions/ci-cd.md"
+            exit 0
+          fi
+          node scripts/repo-meta.mjs
