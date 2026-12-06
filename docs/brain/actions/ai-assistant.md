@@ -31,7 +31,7 @@ Ajan satır aralığını `edit_lines` ile değiştirebilir (piece table, atomik
 ## Mimari
 | Parça | Dosya | Görev |
 |---|---|---|
-| Motor (ana süreç) | `electron/ai/ai.cjs` (yerel dikte sunucusu: `electron/ai/whisper.cjs`) | Sağlayıcı bağdaştırıcıları, SSE akışı, agent döngüsü, araçlar, onay, dikte, özel komutlar |
+| Motor (ana süreç) | `electron/ai/ai.cjs` (yerel dikte sunucusu: `electron/ai/whisper.cjs`; satır içi tamamlama: `electron/ai/completion.cjs`) | Sağlayıcı bağdaştırıcıları, SSE akışı, agent döngüsü, araçlar, onay, dikte, özel komutlar |
 | Arama | `electron/workspace/search.cjs` | Dosya listesi + metin arama (paletle ve `search_text` aracıyla ortak) |
 | Gizli değer | `electron/security/secrets.cjs` | Yalnız `collabToken` (AI anahtarı yok) |
 | Preload / tipler | `electron-preload.cjs`, `src/types.ts` | `ai.run/cancel/approve/transcribe/commands/onEvent`, `search.*`; `AiRunRequest`, `AiEvent` |
