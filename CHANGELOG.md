@@ -3,10 +3,18 @@
 ## Unreleased
 
 ### tr
-- [feat] **Akıllı karşılama:** Karşılama sayfasında kullanımına göre sıralanan öneri kartları, "Fark ettiklerim" bilgi satırları ve algoritmaların (sık-yakın, sıradaki adım tahmini, günün saati) canlı durumu. Tamamen bu cihazda çalışır, yalnız özellik adı ve zaman saklanır; tek tıkla silebilir ya da kapatabilirsin.
 
 ### en
-- [feat] **Smart welcome:** The welcome page now shows suggestion cards ranked by your usage, "What I noticed" insights and the live state of the algorithms (frequent and recent, next-step prediction, time of day). It runs entirely on this device and stores only the feature name and time; you can delete it or turn it off in one click.
+
+## 1.19.6 - 06.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Akıllı karşılama:** Karşılama sayfasında kullanımına göre sıralanan öneri kartları, "Fark ettiklerim" bilgi satırları ve algoritmaların (sık-yakın, sıradaki adım tahmini, günün saati) canlı durumu. Tamamen bu cihazda çalışır, yalnız özellik adı ve zaman saklanır; tek tıkla silebilir ya da kapatabilirsin.
+
+### English
+#### New features
+- **Smart welcome:** The welcome page now shows suggestion cards ranked by your usage, "What I noticed" insights and the live state of the algorithms (frequent and recent, next-step prediction, time of day). It runs entirely on this device and stores only the feature name and time; you can delete it or turn it off in one click.
 
 ## 1.19.5 - 06.12.2026
 <!-- level: patch -->

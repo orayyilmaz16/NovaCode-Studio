@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.19.6 | 06.12.2026 | patch | 1 new: Smart welcome | [v1.19.6](../../release-notes/v1.19.6.md) |
 | v1.19.5 | 06.12.2026 | patch | 1 fix: Startup timing | [v1.19.5](../../release-notes/v1.19.5.md) |
 | v1.19.4 | 06.12.2026 | patch | 1 improved: Speed and security | [v1.19.4](../../release-notes/v1.19.4.md) |
 | v1.19.3 | 06.12.2026 | patch | 2 fix, 1 improved: Packaging | [v1.19.3](../../release-notes/v1.19.3.md) |
