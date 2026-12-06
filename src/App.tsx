@@ -88,6 +88,7 @@ import { StatusProblems, StatusCursor, StatusCompletion, StatusLsp, StatusFormat
 import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
 import { getRecentFolders, invalidateRecentFolders } from './services/recentFolders';
+import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
 import { reloadSnippets } from './services/userSnippets';
 import { loadSession, saveSession, clearSession, isRestorable, rememberClosed, popClosed, type Session } from './services/session';
 
@@ -666,17 +667,17 @@ export function App() {
     const go = (fn: () => void) => { e.preventDefault(); fn(); };
     // Komut paleti ve arama (VS Code ile aynı): Ctrl+P dosya, Ctrl+Shift+P komut, Ctrl+G satır, Ctrl+Shift+F proje araması
     switch (cmd) {
-      case 'commandPalette': return go(() => setPalette('>'));
-      case 'quickOpen': return go(() => setPalette(''));
+      case 'commandPalette': return go(() => { recordHabit('palette'); setPalette('>'); });
+      case 'quickOpen': return go(() => { recordHabit('quickOpen'); setPalette(''); });
       case 'goLine': return go(() => setPalette(':'));
-      case 'findInFiles': return go(() => { if (currentRootPath) pickSidebarForce('search'); });
+      case 'findInFiles': return go(() => { if (currentRootPath) pickSidebarForce('search'); }); // 'search' pickSidebarForce içinde sayılır
       case 'extensions': return go(() => pickSidebarForce('extensions'));
       case 'ai': return go(toggleAI);
       case 'problems': return go(openProblems);
       case 'quit': return go(handleQuit);
       case 'sidebar': return go(() => setSidebarVisible((v) => !v));
-      case 'settings': return go(() => { setShowLanding(false); setShowSettings((v) => !v); });
-      case 'terminal': return go(() => { if (currentRootPath) setShowBottomTerminal((v) => !v); });
+      case 'settings': return go(() => { setShowLanding(false); recordHabit('settings'); setShowSettings((v) => !v); });
+      case 'terminal': return go(() => { if (currentRootPath) { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } });
       case 'save': return go(() => {
         const activeFile = openFiles.find((f) => f.id === activeFileId);
         if (activeFile) handleSaveFile(activeFile);
@@ -723,6 +724,7 @@ export function App() {
   }, [gitStatus, currentRootPath, showGitDecorations]);
 
   const handleNewUntitled = () => {
+    recordHabit('newFile');
     untitledCounter.current += 1;
     const newItem: FileItem = {
       id: `untitled-${Date.now()}`,
@@ -806,6 +808,7 @@ export function App() {
   };
 
   const handleOpenFolderDialog = async () => {
+    recordHabit('openFolder');
     if (window.electronAPI?.openFolderDialog) {
       setIsLoadingProject(true);
       try {
@@ -1009,7 +1012,7 @@ export function App() {
   // manual=false: otomatik kayıt/çalıştırma öncesi kayıt; yazarken biçimlendirme yapılmaz (yalnız Ctrl+S, menü, düğme, palet)
   const handleSaveFile = async (file: FileItem, manual = true, formatToo = manual): Promise<boolean> => {
     if (file.diff) return true; // fark sekmesi salt okunur
-    if (manual) track('file_save');
+    if (manual) { track('file_save'); recordHabit('save'); }
     flushEditorChanges();
     const cur = openFilesRef.current.find((f) => f.id === file.id) ?? file;
     let content = getContent(cur);
@@ -1340,6 +1343,7 @@ export function App() {
 
   const handleRunCode = () => {
     track('code_run');
+    recordHabit('run');
     const current = openFiles.find((f) => f.id === activeFileId);
     if (!current) return;
     const k = previewKind(current.name);
@@ -1385,6 +1389,7 @@ export function App() {
     setShowLanding(false);
     setShowSettings(false);
     setShowRightPanel('ai');
+    recordHabit('ai');
     track('panel_ai');
   };
   // Kenar çubuğu (Gezgin) ana sayfada da açık kalır; yalnız kullanıcı kapatırsa kapanır
@@ -1413,6 +1418,7 @@ export function App() {
     setShowSettings(false);
     setActiveSidebarTab(tab);
     setSidebarVisible(true);
+    if (tab !== 'files') recordHabit(tab);
     if (tab === 'git') refreshGitStatus();
   };
 
@@ -1422,6 +1428,25 @@ export function App() {
     setShowSettings(false);
     setActiveSidebarTab(tab);
     setSidebarVisible(true);
+    if (tab !== 'files') recordHabit(tab);
+  };
+
+  // Akıllı karşılama: öneri kartına dokunuldu. Her eylem mevcut işleyiciyi kullanır; sayım çift tetikte (1,5 sn) tekrarlanmaz.
+  const runHabit = (a: HabitAction) => {
+    recordHabit(a);
+    switch (a) {
+      case 'openFolder': void handleOpenFolderDialog(); break;
+      case 'newFile': handleNewUntitled(); break;
+      case 'quickOpen': setPalette(''); break;
+      case 'palette': setPalette('>'); break;
+      case 'search': case 'extensions': case 'debug': case 'mcp': pickSidebarForce(a); break;
+      case 'git': pickSidebarForce('git'); refreshGitStatus(); break;
+      case 'ai': setShowLanding(false); setShowSettings(false); setShowRightPanel('ai'); break;
+      case 'terminal': setShowLanding(false); setShowSettings(false); setShowBottomTerminal(true); break;
+      case 'settings': setShowLanding(false); setShowSettings(true); break;
+      case 'remote': setShowRemote(true); break;
+      default: break; // run/save bir sekme gerektirir, karşılamadan tetiklenmez
+    }
   };
 
   // Git farkı: salt okunur sekme (aynı dosyanın sekmesi varsa yerinde yenilenir)
@@ -1759,7 +1784,7 @@ export function App() {
     openGitBranch: () => { if (rootRef.current && gitRepoRef.current) setPicker('checkout'); },
     openTaskPicker: () => { if (rootRef.current) setTaskPicker(true); else { addLog('warn', t('taskNoFolder')); setShowBottomTerminal(true); } },
     openAi: () => { setShowLanding(false); setShowSettings(false); setShowRightPanel('ai'); },
-    openSettings: () => { setShowLanding(false); setShowSettings(true); },
+    openSettings: () => { recordHabit('settings'); setShowLanding(false); setShowSettings(true); },
     openTimeline: () => setDevDlg('timeline'),
     openSnippets: () => setDevDlg('snippets'),
   };
@@ -1857,7 +1882,7 @@ export function App() {
       ...(mcpAvailable() ? [{ label: t('actMcp'), onClick: () => L.pickSidebarForce('mcp') }] : []),
       { separator: true },
       { label: plain(t('tbSidebar')), shortcut: 'Ctrl+B', onClick: () => setSidebarVisible((v) => !v) },
-      { label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', ...D, onClick: () => setShowBottomTerminal((v) => !v) },
+      { label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', ...D, onClick: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
       { label: t('cmdOpenAI'), shortcut: 'Ctrl+Shift+L', onClick: () => { L.toggleAI(); } },
       { label: t('tbPreview'), disabled: !canPreview, hint: !canPreview ? t('mnHintHtml') : undefined, onClick: togglePreview },
       { separator: true },
@@ -1895,7 +1920,7 @@ export function App() {
     ] },
     { id: 'terminal', label: t('mnTerminal'), items: [
       { label: t('mnNewTerminal'), ...D, onClick: L.newTerminal },
-      { label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', ...D, onClick: () => setShowBottomTerminal((v) => !v) },
+      { label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', ...D, onClick: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
       { label: t('termClear'), ...D, onClick: L.clearTerminal },
       { separator: true },
       { label: t('mnRunFile'), ...F, onClick: L.runActiveFile }
@@ -1943,7 +1968,7 @@ export function App() {
     { id: 'closeTab', label: t('cmdCloseTab'), shortcut: 'Ctrl+W', run: L.closeActive },
     { id: 'reopenTab', label: t('appReopenTab'), shortcut: 'Ctrl+Shift+T', run: () => void L.reopenClosedTab() },
     { id: 'sidebar', label: plain(t('tbSidebar')), shortcut: 'Ctrl+B', run: () => setSidebarVisible((v) => !v) },
-    { id: 'terminal', label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', run: () => setShowBottomTerminal((v) => !v) },
+    { id: 'terminal', label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', run: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
     { id: 'git', label: t('actGit'), run: () => L.pickSidebarForce('git') },
     { id: 'gitBranch', label: t('scmBranchTip'), run: L.openGitBranch },
     { id: 'problems', label: t('prbTab'), shortcut: 'Ctrl+Shift+M', run: L.openProblems },
@@ -2121,7 +2146,7 @@ export function App() {
         {/* Orta: VS Code komut merkezi gibi tek hap: solda arama / proje alanı, en sağda ayrı bölmede yapay zekâ paneli düğmesi */}
         <div className="app-no-drag flex items-stretch min-w-9 w-9 @xl:w-[clamp(180px,24cqw,340px)] h-full rounded-[var(--frame-r)] float-card bg-nv-side border border-nv-border hover:border-white/[0.18] overflow-hidden">
           <button
-            onClick={() => setPalette('')}
+            onClick={() => { recordHabit('quickOpen'); setPalette(''); }}
             title={`${t('cpTitle')} (Ctrl+P)`}
             aria-label={t('cpTitle')}
             className="flex-1 min-w-0 flex items-center justify-center gap-2 px-2 text-[12px] text-zinc-300 hover:bg-white/5 motion-press"
@@ -2167,7 +2192,7 @@ export function App() {
             <button
               onClick={() => {
                 setShowLanding(false);
-                setShowSettings((v) => !v);
+                recordHabit('settings'); setShowSettings((v) => !v);
               }}
               title={`${t('actSettings')} (Ctrl+,)`}
               aria-label={t('actSettings')}
@@ -2183,7 +2208,7 @@ export function App() {
             <PanelLeft size={15} />
           </button>
           <button
-            onClick={() => { if (currentRootPath) setShowBottomTerminal((v) => !v); }}
+            onClick={() => { if (currentRootPath) { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } }}
             {...dis(!currentRootPath, `${t('tbTerminal')} — ${t('mnHintNoFolder')}`)}
             title={currentRootPath ? t('tbTerminal') : `${t('tbTerminal')} — ${t('mnHintNoFolder')}`}
             aria-label={t('tbTerminal')}
@@ -2268,7 +2293,7 @@ export function App() {
               aria-label={t('actSettings')}
               onClick={() => {
                 setShowLanding(false);
-                setShowSettings((v) => !v);
+                recordHabit('settings'); setShowSettings((v) => !v);
               }}
             >
               <Settings size={24} strokeWidth={1.5} />
@@ -2375,6 +2400,8 @@ export function App() {
             }}
             onOpenRecent={handleOpenRecent}
             recentFolders={recentFolders}
+            hasFolder={!!currentRootPath}
+            onSmartAction={runHabit}
             githubLogin={auth.connected ? auth.profile?.login : null}
             showOnStartup={welcomeOnStartup}
             onToggleStartup={(v) => setSetting('welcomeOnStartup', v)}

@@ -11,6 +11,9 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - Fuzzy filter and sorting
 - Local **Suggested** section: frequently opened, co-opened and Git-changed files (data stays on device)
 
+## Smart welcome
+The welcome page shows a **For you** section: three suggestion cards ranked by how you use the app, short "What I noticed" insights and three cards that explain the algorithms with their live result (frequent and recent, next-step prediction, time of day). Everything is computed on this device. Only the feature name and time are stored (no file names or content), at most 300 events for 30 days. **Delete data** clears it and **Turn off** stops and deletes it.
+
 ## Search and palette
 | What | How |
 |---|---|
