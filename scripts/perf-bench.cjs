@@ -62,7 +62,7 @@ function benchStartup() {
   for (let i = 0; i < 3; i++) { // ilk çalışma soğuk (disk önbelleği, V8 önbelleği boş); en iyi ve ilk ayrı raporlanır
     const file = path.join(os.tmpdir(), `nova-perf-${process.pid}-${i}.json`);
     const t = process.hrtime.bigint();
-    spawnSync(exe, ['--trace-startup'], { env: { ...process.env, NOVA_PERF: '1', NOVA_PERF_EXIT: '1', NOVA_HEADLESS: '1', NOVA_PERF_FILE: file }, timeout: 60000, stdio: 'ignore' });
+    spawnSync(exe, [], { env: { ...process.env, NOVA_PERF: '1', NOVA_PERF_EXIT: '1', NOVA_HEADLESS: '1', NOVA_PERF_FILE: file }, timeout: 60000, stdio: 'ignore' });
     const total = ms(t);
     let rep = null;
     try { rep = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* ölçüm yazılmadı */ }

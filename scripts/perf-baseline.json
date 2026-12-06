@@ -14,5 +14,22 @@
       "search_ms": 773
     },
     "at": "2026-12-06"
+  },
+  "startup": {
+    "measured": {
+      "to_ready_ms": 697.5,
+      "to_loaded_ms": 349.8,
+      "deferred_ms": 122.3,
+      "quit_hooks_ms": 0.30000000000000004,
+      "process_total_ms": 1098.6
+    },
+    "ceiling_ms": {
+      "to_ready_ms": 2093,
+      "to_loaded_ms": 1049,
+      "deferred_ms": 367,
+      "quit_hooks_ms": 50,
+      "process_total_ms": 3296
+    },
+    "at": "2026-12-06"
   }
 }

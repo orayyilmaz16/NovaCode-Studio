@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 16:59 · main
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24vYXBw -->
+- Alan: [[security-kvkk]], [[ui-design]], [[testing]]
+- Kod (5): `electron-main.cjs`, `electron/app/perf.cjs`, `scripts/perf-baseline.json`, `scripts/perf-bench.cjs`, `scripts/tests/electron-hardening.test.cjs`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/performance.md`
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 16:21 · main
 <!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLC5n -->
 - Alan: [[ci-cd]], [[security-kvkk]], [[search-palette]], [[testing]], [[ui-design]]
@@ -274,11 +281,4 @@
 - Alan: —
 - Kod (0): —
 - Belge (1): `docs/brain/actions/security-kvkk.md`
-- Durum: ✓ yalnız belge değişti
-
-## 02.12.2026 14:08 · main
-<!-- sig:fCxkb2NzL2JyYWluL0RFQ0lTSU9OUy5tZCxkb2Nz -->
-- Alan: —
-- Kod (0): —
-- Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/security-kvkk.md`
 - Durum: ✓ yalnız belge değişti

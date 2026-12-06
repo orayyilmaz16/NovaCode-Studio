@@ -17,8 +17,8 @@ ok(/nodeIntegration:\s*false/.test(wp), 'webPreferences: nodeIntegration kapalı
 ok(/sandbox:\s*true/.test(wp), 'webPreferences: sandbox açık');
 ok(/webSecurity:\s*true/.test(wp), 'webPreferences: webSecurity açık');
 const all = ['electron-main.cjs', 'electron-preload.cjs', ...walkCjs('electron')];
-for (const bad of ['allowRunningInsecureContent:\s*true', 'nodeIntegrationInSubFrames:\s*true', 'webviewTag:\s*true', 'enableRemoteModule', 'experimentalFeatures:\s*true', 'nodeIntegrationInWorker:\s*true']) {
-  ok(!all.some((f) => new RegExp(bad).test(read(f))), `yasak ayar yok: ${bad.split(':')[0]}`);
+for (const [name, re] of [['allowRunningInsecureContent', /allowRunningInsecureContent:\s*true/], ['nodeIntegrationInSubFrames', /nodeIntegrationInSubFrames:\s*true/], ['webviewTag', /webviewTag:\s*true/], ['enableRemoteModule', /enableRemoteModule/], ['experimentalFeatures', /experimentalFeatures:\s*true/], ['nodeIntegrationInWorker', /nodeIntegrationInWorker:\s*true/]]) {
+  ok(!all.some((f) => re.test(read(f))), `yasak ayar yok: ${name}`);
 }
 ok(/setWindowOpenHandler\([\s\S]{0,200}action:\s*'deny'/.test(main), "pencere açma reddedilir (setWindowOpenHandler → deny)");
 ok(/on\('will-navigate'[\s\S]{0,200}preventDefault\(\)/.test(main), 'will-navigate yabancı adresi engeller');

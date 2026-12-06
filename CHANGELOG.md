@@ -3,8 +3,10 @@
 ## Unreleased
 
 ### tr
+- [fix] **Açılış ölçümü:** Ölçüm bayrağı Chromium'un iz kaydı bayrağıyla çakışıp `chrome.pftrace` dosyası üretiyordu; bayrak `--nova-perf` oldu. Sertleştirme testindeki etkisiz denetimler düzeltildi.
 
 ### en
+- [fix] **Startup timing:** The timing flag clashed with Chromium's tracing flag and produced a `chrome.pftrace` file; it is now `--nova-perf`. Ineffective checks in the hardening test were fixed.
 
 ## 1.19.4 - 06.12.2026
 <!-- level: patch -->
