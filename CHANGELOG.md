@@ -3,12 +3,24 @@
 ## Unreleased
 
 ### tr
-- [fix] **Gezgin gizli klasörleri gösterir:** `node_modules`, `.git`, `.venv`, `dist` gibi klasörler ve `.gitignore` ile takip dışı kalanlar artık ağaçta soluk görünür; içine bakınca (`@types`, `@scope` dahil) yüklenir.
-- [docs] **Obsidian kasası:** Depo kökü Obsidian'da kasa olarak açılabilir: hazır ayarlar (`.obsidian/`), grafik renkleri, gizli dosyalar hariç her şey görünür ve `npm run obsidian:check` denetimi.
 
 ### en
-- [fix] **Explorer shows hidden folders:** folders such as `node_modules`, `.git`, `.venv`, `dist` and anything ignored by `.gitignore` now appear dimmed in the tree; opening them (including `@types`, `@scope`) loads their contents.
-- [docs] **Obsidian vault:** The repo root can be opened as an Obsidian vault: ready-made settings (`.obsidian/`), graph colors, excluded folders and the `npm run obsidian:check` check.
+
+## 1.19.10 - 06.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Gezgin gizli klasörleri gösterir:** `node_modules`, `.git`, `.venv`, `dist` gibi klasörler ve `.gitignore` ile takip dışı kalanlar artık ağaçta soluk görünür; içine bakınca (`@types`, `@scope` dahil) yüklenir.
+
+#### Belgeler
+- **Obsidian kasası:** Depo kökü Obsidian'da kasa olarak açılabilir: hazır ayarlar (`.obsidian/`), grafik renkleri, gizli dosyalar hariç her şey görünür ve `npm run obsidian:check` denetimi.
+
+### English
+#### Fixes
+- **Explorer shows hidden folders:** folders such as `node_modules`, `.git`, `.venv`, `dist` and anything ignored by `.gitignore` now appear dimmed in the tree; opening them (including `@types`, `@scope`) loads their contents.
+
+#### Documentation
+- **Obsidian vault:** The repo root can be opened as an Obsidian vault: ready-made settings (`.obsidian/`), graph colors, excluded folders and the `npm run obsidian:check` check.
 
 ## 1.19.9 - 06.12.2026
 <!-- level: patch -->
