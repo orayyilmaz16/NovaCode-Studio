@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.19.8 | 06.12.2026 | patch | 1 fix: Freeze fixed | [v1.19.8](../../release-notes/v1.19.8.md) |
 | v1.19.7 | 06.12.2026 | patch | 1 improved: Silent update | [v1.19.7](../../release-notes/v1.19.7.md) |
 | v1.19.6 | 06.12.2026 | patch | 1 new: Smart welcome | [v1.19.6](../../release-notes/v1.19.6.md) |
 | v1.19.5 | 06.12.2026 | patch | 1 fix: Startup timing | [v1.19.5](../../release-notes/v1.19.5.md) |
