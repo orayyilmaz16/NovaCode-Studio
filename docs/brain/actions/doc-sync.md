@@ -45,3 +45,9 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 - Karar gerektiren değişiklik [[DECISIONS]]'a tarihli not olur; [[LOG]] otomatik işler. Kullanıcı hafızasına yazılmaz, kural yalnız beyindedir.
 - **README kapısı (`doc-sync.mjs`):** bu turda `CHANGELOG.md`'ye `[feat]`, `[breaking]` veya `[security]` maddesi eklendiyse ve `README.md` değişmediyse Stop hook turu bir kez engeller ("README.md → …"). `[fix]`, `[improve]`, `[docs]` tetiklemez (gürültü yok). README gerçekten etkilenmiyorsa ikinci bitişte geçilir. Test: `scripts/tests/docsync.test.cjs`.
 - **Sürüm hazırlığında hata sessiz geçmez:** `release.mjs prepare` sonunda `top-docs.mjs`'i betiğin kendi konumundan çalıştırır; başarısız olursa `prepare` hata verir (bayat README'li sürüm PR'ı açılmaz). Test: `release.test.cjs`.
+
+## Wiki ve AGENT.md kapıları (06.12.2026)
+- **AGENT.md Durum:** `src/`, `server/`, `electron-*`, `scripts/` veya `.github/` altında kod değiştiyse ve `AGENT.md` değişmediyse Stop hook tek sefer engeller ("Durum devir notu yaz").
+- **Wiki:** bu turda `CHANGELOG.md`'ye `[feat]`, `[breaking]` ya da `[security]` maddesi eklendiyse ve `docs/wiki/` altında hiçbir dosya değişmediyse tek sefer engeller. `[fix]`/`[improve]`/`[docs]` tetiklemez; wiki etkilenmiyorsa dokunma, ikinci bitirişte geçilir.
+- `docs/wiki/*.md` değişiklikleri belge sayılır (günlükte "Belge" listesinde görünür).
+- Yayın hook'ta değil bulutta: `.github/workflows/wiki-sync.yml` ([[wiki]]).

@@ -236,7 +236,7 @@
 | `scripts/dep-changelog.mjs` | 52 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 233 |
-| `scripts/doc-sync.mjs` | 197 |
+| `scripts/doc-sync.mjs` | 205 |
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 674 |
@@ -268,7 +268,7 @@
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
-| `scripts/tests/docsync.test.cjs` | 53 |
+| `scripts/tests/docsync.test.cjs` | 64 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
 | `scripts/tests/formatter.test.cjs` | 158 |
@@ -521,6 +521,7 @@
 | `.github/workflows/runtime-watch.yml` | Electron, Chromium ve Node.js izleyici | `watch` (Yeni Electron varsa yükselt ve tara) |
 | `.github/workflows/security.yml` | Güvenlik Taraması | `codeql` (CodeQL), `secrets` (Gizli anahtar taraması (gitleaks)), `dependency-review` (Bağımlılık incelemesi), `audit-scan` (Sürekli denetim raporu), `audit-weekly` (Haftalık npm audit) |
 | `.github/workflows/sprint-cadence.yml` | Sprint otomasyonu (haftalık) | `cadence` (Sprint takvimi ve devir) |
+| `.github/workflows/wiki-sync.yml` | Wiki yayınla | `publish` (Wiki deposuna aynala) |
 
 ## Md haritası
 | Ad | Yol | Amaç |

@@ -1,0 +1,45 @@
+name: Wiki yayınla
+
+# docs/wiki/ (tek kaynak) main'e girince GitHub Wiki deposuna (<repo>.wiki.git) aynalanır.
+# Wiki'de elle yapılan değişiklik bir sonraki yayında ezilir: düzeltmeyi docs/wiki/ içinde PR ile yap.
+# Kural: docs/brain/actions/wiki.md
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/wiki/**"
+  workflow_dispatch:
+
+concurrency:
+  group: wiki-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Wiki deposuna aynala
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Wiki deposunu klonla, aynala, gönder
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git clone --quiet "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.wiki.git" wiki-out
+          # Kaynakta olmayan sayfalar silinir (.git hariç), kaynak dosyalar kopyalanır
+          find wiki-out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp docs/wiki/*.md wiki-out/
+          cd wiki-out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Wiki zaten güncel."; exit 0; fi
+          git commit --quiet -m "docs(wiki): sync from ${SHA::7}"
+          git push --quiet origin HEAD

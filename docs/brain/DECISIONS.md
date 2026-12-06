@@ -457,3 +457,6 @@ Karar: Ana JS parçası 658 → 286 KB, gzip 229 → 89 KB: `vite.config.ts` `ma
 
 ## 06.12.2026 — GitHub Wiki kaynağı repoda
 Karar: Wiki içeriği `docs/wiki/` klasöründe tutulur (TR + EN, 10 sayfa + kenar çubuğu/altbilgi), PR ile incelenir; GitHub Wiki deposuna kopyalanarak yayınlanır. Uygulama içi wiki yapılmadı (kurucu GitHub Wiki istedi). İçerik yalnız README/PRIVACY ile doğrulanan bilgiden yazıldı. Wiki 8 dilli değildir (arayüz metni değil).
+
+## 06.12.2026 — Wiki yayını ve belge kapıları otomatik
+Karar (kurucu isteği): özellik değişince wiki, proje beyni ve `AGENT.md` Durum notu ajan tarafından otomatik güncellenir. (1) `doc-sync.mjs`: kod değişen turda `AGENT.md` kapısı; `[feat|breaking|security]` maddesinde `docs/wiki/` kapısı (ikisi de tek sefer engel, döngü yok). (2) Yayın: `wiki-sync.yml`, main'de `docs/wiki/**` değişince wiki deposuna aynalar (`GITHUB_TOKEN`, en az izin, SHA'lı checkout). Kaynak tek yerde (`docs/wiki/`); wiki'de elle düzenleme ezilir. Wiki kodu/veri taşımaz: KVKK etkisi yok, içerik herkese açık olduğundan gizli bilgi yazılmaz.

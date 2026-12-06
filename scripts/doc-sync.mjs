@@ -31,7 +31,7 @@ const RISKY = /(^|\/)(\.env(\..*)?|.*\.(pem|key|pfx|p12)|id_rsa.*|credentials.*)
 const isCode = (f) => /^(src\/|server\/|electron-[^/]+\.cjs$|scripts\/|\.github\/)/.test(f);
 const isUi = (f) => /^(src\/|electron-[^/]+\.cjs$|server\/)/.test(f) && !/\.test\.[cm]?[jt]sx?$/.test(f);
 const isGenerated = (f) => f === "docs/brain/STATE.md" || f === "docs/brain/AUDIT.md" || f === "docs/brain/DOCKER.md" || f === LOG;
-const isDoc = (f) => /^(CHANGELOG\.md|AGENT\.md|CLAUDE\.md|docs\/brain\/.+\.md)$/.test(f) && !isGenerated(f);
+const isDoc = (f) => /^(CHANGELOG\.md|AGENT\.md|CLAUDE\.md|docs\/brain\/.+\.md|docs\/wiki\/.+\.md)$/.test(f) && !isGenerated(f);
 const isBrainDoc = (f) => /^(AGENT\.md|CLAUDE\.md|docs\/brain\/(actions\/.+|DECISIONS|PROJECT|BRAIN)\.md)$/.test(f);
 
 // Yol → aksiyon dosyası (öneri için). İlk eşleşen kazanır.
@@ -86,6 +86,8 @@ function assess(files) {
       const targets = areas.map((a) => (existsSync(`docs/brain/actions/${a}.md`) ? `docs/brain/actions/${a}.md` : null)).filter(Boolean);
       need.push(`ilgili aksiyon dosyasını güncelle (${targets.length ? targets.join(", ") : "docs/brain/actions/*"}) ve karar varsa docs/brain/DECISIONS.md'ye tarihli kayıt ekle`);
     }
+    // AGENT.md "Durum" (devir notu): kod değişen her turda güncellenir (tek engelleme)
+    if (!docs.includes("AGENT.md")) need.push("AGENT.md → `## Durum` bölümüne tarihli kısa devir notu yaz (en fazla 10 satır, eskileri sil)");
     if (code.some(isUi) && !docs.includes("CHANGELOG.md")) need.push("CHANGELOG.md → `## Unreleased` altında `### tr` ve `### en` maddesi ekle (kullanıcıya görünen değişiklik)");
   }
   // README kapısı: bu turda CHANGELOG'a [feat]/[breaking]/[security] maddesi eklendiyse README.md de değişmeli (özellik anlatısı çürümesin).
@@ -93,6 +95,12 @@ function assess(files) {
   if (docs.includes("CHANGELOG.md") && !safe.includes("README.md")) {
     const added = tryRun("git", ["diff", "HEAD", "-U0", "--", "CHANGELOG.md"]).split("\n").filter((l) => /^\+- \[(feat|breaking|security)\]/.test(l.replace(/\r$/, "")));
     if (added.length) need.push(`README.md → bu turda ${added.length} yeni özellik/güvenlik maddesi var; özellik, gizlilik veya sınırlar bölümünü güncelle (etkilemiyorsa dokunma, bir sonraki bitirişte geçilir)`);
+  }
+  // Wiki kapısı: kullanıcıya görünen özellik/güvenlik değişikliğinde docs/wiki/ ilgili sayfa (TR + EN) güncellenmeli.
+  // Yayın otomatiktir (.github/workflows/wiki-sync.yml); bu kapı yalnız kaynağın güncel kalmasını ister. Kural: docs/brain/actions/wiki.md
+  if (docs.includes("CHANGELOG.md") && !safe.some((f) => f.startsWith("docs/wiki/"))) {
+    const added = tryRun("git", ["diff", "HEAD", "-U0", "--", "CHANGELOG.md"]).split("\n").filter((l) => /^\+- \[(feat|breaking|security)\]/.test(l.replace(/\r$/, "")));
+    if (added.length) need.push(`docs/wiki/ → bu turda ${added.length} yeni özellik/güvenlik maddesi var; ilgili wiki sayfasını TR + EN güncelle (etkilemiyorsa dokunma, bir sonraki bitirişte geçilir)`);
   }
   return { safe, code, docs, areas, need, hidden: files.length - safe.length };
 }
@@ -157,7 +165,7 @@ if (MODE === "prompt") {
       additionalContext:
         "Belgeleme kuralı (otomatik, docs/brain/actions/doc-sync.md): bu istemde kod/ayar/davranış değişirse turu bitirmeden önce " +
         "(1) ilgili docs/brain/actions/<alan>.md, (2) karar varsa docs/brain/DECISIONS.md (tarihli), (3) kullanıcıya görünen değişiklikte CHANGELOG.md `Unreleased` tr+en, " +
-        "(4) yeni metinse 8 dil i18n güncelle. (5) Değişiklik README.md veya SECURITY.md içeriğini etkiliyorsa (özellik, komut, kurulum, güvenlik modeli, veri akışı) bunları da otonom güncelle; LICENSE'a yalnız kurucu onayıyla dokun. Stop hook eksikse turu bir kez engeller. docs/brain/LOG.md ve STATE.md otomatiktir, elle yazma.",
+        "(4) yeni metinse 8 dil i18n güncelle. (5) Değişiklik README.md veya SECURITY.md içeriğini etkiliyorsa (özellik, komut, kurulum, güvenlik modeli, veri akışı) bunları da otonom güncelle; (6) Kullanıcıya görünen özellik/kısayol/gizlilik değişikliğinde docs/wiki/ ilgili sayfayı TR + EN güncelle (main'e girince wiki-sync.yml wikiyi kendisi yayınlar). (7) Kod değiştiyse AGENT.md `## Durum` devir notunu güncelle. LICENSE'a yalnız kurucu onayıyla dokun. Stop hook eksikse turu bir kez engeller. docs/brain/LOG.md ve STATE.md otomatiktir, elle yazma.",
     },
   });
   process.exit(0);
