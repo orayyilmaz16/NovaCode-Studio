@@ -341,7 +341,7 @@
 | `scripts/tests/sidebar-responsive.test.cjs` | 106 |
 | `scripts/tests/smart-welcome.test.cjs` | 88 |
 | `scripts/tests/snippets.test.cjs` | 22 |
-| `scripts/tests/ssh-sftp.test.cjs` | 268 |
+| `scripts/tests/ssh-sftp.test.cjs` | 270 |
 | `scripts/tests/ssh.test.cjs` | 83 |
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
