@@ -33,7 +33,7 @@ triggers: ["izleme", "monitor", "sağlık", "health", "servis çalışıyor mu",
 Kişisel veri işlenmez. Giden istekler yalnız public uç noktalara gider (GitHub, Open VSX, electronjs.org; sunucu GitHub Actions'ta, ABD). İsteğe bağlı senkron sunucusu kendi sunucundadır. Saklama: artifact 30 gün, cache geçmişi en çok 60 ölçüm.
 
 ## Ayarlar ve eşikler
-**Bütçe değişikliği (27.11.2026):** CSS bütçesi 120 → 150 KB (Tailwind + Monaco CSS'i ~105 KB, sürekli %85 uyarısı veriyordu; bilinçli kabul). JS giriş parçası `vite.config.ts` `manualChunks` ile bölündü (react-vendor, monaco, icons): en büyük parça 654 → 434 KB, bütçe uyarısı kalktı. Bütçe: `MAX_JS_KB`, `MAX_CSS_KB`, `MAX_GZIP_JS_KB` ([[ci-cd]] ile aynı). Diğer eşikler `scripts/health-monitor.mjs` başındaki sabitler. Kapatmak: workflow'u devre dışı bırak. Elle çalıştır: Actions → "Sağlık ve güvenlik izleme" → Run workflow, ya da `npm run health -- --build`.
+**Bütçe değişikliği (27.11.2026):** CSS bütçesi 120 → 150 → 180 KB (06.12.2026, 132 KB ölçümü %88 uyarı veriyordu) (Tailwind + Monaco CSS'i ~105 KB, sürekli %85 uyarısı veriyordu; bilinçli kabul). JS giriş parçası `vite.config.ts` `manualChunks` ile bölündü (react-vendor, monaco, icons): en büyük parça 654 → 434 KB, bütçe uyarısı kalktı. Bütçe: `MAX_JS_KB`, `MAX_CSS_KB`, `MAX_GZIP_JS_KB` ([[ci-cd]] ile aynı). Diğer eşikler `scripts/health-monitor.mjs` başındaki sabitler. Kapatmak: workflow'u devre dışı bırak. Elle çalıştır: Actions → "Sağlık ve güvenlik izleme" → Run workflow, ya da `npm run health -- --build`.
 
 ## Sürekli iyileştirme döngüsü
 1. Alarm/uyarı issue'su gelir → ilgili alan: güvenlik ise önce düzelt; performans ise [[audit]] derin tarama + paket bölme/tembel yükleme.

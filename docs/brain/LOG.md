@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 11:06 · auto/20261205-glob-fix
+<!-- sig:c2NyaXB0cy9jaGVjay1idW5kbGUubWpzLHNjcmlw -->
+- Alan: [[ci-cd]], [[ui-design]]
+- Kod (2): `scripts/check-bundle.mjs`, `scripts/health-monitor.mjs`
+- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/monitoring.md`
+- Durum: ✓ belgelendi
+
 ## 05.12.2026 21:02 · auto/20261205-140943
 <!-- sig:fCxDSEFOR0VMT0cubWQsZG9jcy9icmFpbi9ERUNJ -->
 - Alan: —
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (2): `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`
 - Durum: ✓ yalnız belge değişti
-
-## 29.11.2026 17:13 · auto/20261129-140902
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvYXV0by1yZWxlYXNl -->
-- Alan: [[ci-cd]]
-- Kod (1): `.github/workflows/auto-release.yml`
-- Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/versioning.md`
-- Durum: ✓ belgelendi
