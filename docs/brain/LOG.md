@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 18:22 · auto/20261206-151839
+<!-- sig:c3JjL3NlcnZpY2VzL2Zvcm1hdHRlci50cyxzcmMv -->
+- Alan: [[ui-design]]
+- Kod (4): `src/services/formatter.ts`, `src/services/problems.ts`, `src/services/prettierCore.ts`, `src/workers/prettier.worker.ts`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 18:18 · auto/20261206-151129
 <!-- sig:c3JjL0FwcC50c3gsc3JjL3NlcnZpY2VzL2dpdEZv -->
 - Alan: [[ui-design]]
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (3): `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`
 - Durum: ✓ yalnız belge değişti
-
-## 03.12.2026 10:40 · auto/20261203-070744
-<!-- sig:c2NyaXB0cy9ydW50aW1lLXdhdGNoLm1qcyx8LGRv -->
-- Alan: [[ui-design]]
-- Kod (1): `scripts/runtime-watch.mjs`
-- Belge (1): `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi

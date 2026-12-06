@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 06.12.2026 (15): Prettier Web Worker'a taşındı (`src/workers/prettier.worker.ts`, çekirdek `prettierCore.ts`, yedek: arayüz iş parçacığı). `problems.ts`: Monaco anlamsal tanı kapalı (sahte 48 hata). tsc + build temiz; paketli uygulamada elle doğrulanmadı.
 - 06.12.2026 (14): Dışarıdan sürekli dosya yazımında donma önlemi: git durum yenilemesi ≥1 sn aralık, Prettier biçim-farkı 2,5 sn bekleme/300 ms/5 dosya. Neden çıkarımla bulundu, canlıda doğrulanmadı; sürerse NOVA_PERF ile ölç.
 - 06.12.2026 (13): Donma düzeltmesi: `gitFormatOnly.ts` Prettier sınırı 40 KB, iki sürüm sıralı + yieldUi (ölçüm: App.tsx değişince ~2,6 sn donma). Açık: kalıcı çözüm Prettier'ı Web Worker'a taşımak.
 - 06.12.2026 (12): Sessiz yerinde güncelleme: `update.cjs` `startInstall` + `installing` durumu, `quitAndInstall(true,true)`, 45 sn gözcü; UpdateDialog/gösterge, `updInstalling` 8 dil, testler (mutasyon doğrulandı). Açık: gerçek paketli doğrulama yeni yayın ister; makine başı kurulumda UAC çıkabilir.
