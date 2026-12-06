@@ -4,7 +4,10 @@
 
 ### tr
 
+- [docs] **Kod düzeni:** AI ve MCP motorları davranış değişmeden alt modüllere bölündü.
 ### en
+
+- [docs] **Code layout:** The AI and MCP engines were split into submodules with no behaviour change.
 
 ## 1.19.3 - 06.12.2026
 <!-- level: patch -->

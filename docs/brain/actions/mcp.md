@@ -10,7 +10,7 @@ triggers: ["mcp", "model context protocol", "mcp sunucu", "araç sunucusu", "mcp
 IDE, VS Code'daki gibi **MCP istemcisi**dir: sunuculara bağlanır, araçlarını listeler ve yapay zekâ ajanına `mcp__<sunucu>__<araç>` adıyla verir. NovaCode ayrıca kapalı gelen, salt-okunur bir **MCP sunucusu** olarak da dışa açılabilir (aşağıda).
 
 ## Mimari
-- `electron/mcp/mcp.cjs` (saf Node, Electron'a bağımlı değil): `McpManager` (yapılandırma, güven, yaşam döngüsü, rapor) + `McpServer` (tek bağlantı: stdio **ya da** Streamable HTTP). Yeni bağımlılık yok; JSON-RPC 2.0 elle yazıldı (protokol `2025-06-18`).
+- `electron/mcp/mcp.cjs` (saf Node, Electron'a bağımlı değil; sabitler/ayrıştırma `mcp-config.cjs`, tek sunucu bağlantısı `mcp-server.cjs`): `McpManager` (yapılandırma, güven, yaşam döngüsü, rapor) + `McpServer` (tek bağlantı: stdio **ya da** Streamable HTTP). Yeni bağımlılık yok; JSON-RPC 2.0 elle yazıldı (protokol `2025-06-18`).
 - IPC: `mcp:list/start/stop/restart/trust/logs/getConfig/saveConfig/report` + `mcp:event` (durum, `give-up`). Preload `mcp`, tipler `src/types.ts` (`McpServerInfo`).
 - AI: `electron/ai/ai.cjs` `getMcp()` ile hazır sunucuların araçlarını `TOOLS`'a ekler; `runTool` varsayılan dalı `mcp__` önekini `callFromAgent`'e yollar.
 - Arayüz: Ayarlar → **MCP** (`McpSettings.tsx`): sunucu kartları (durum noktası, başlat/durdur/yeniden başlat, güven, araçlar, günlük), kullanıcı yapılandırması JSON düzenleyici (doğrular, kaydeder), tanı raporu kopyala. Metinler `uiTextMcp.ts` (8 dil).
