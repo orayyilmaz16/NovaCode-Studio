@@ -154,7 +154,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
-- 06.12.2026 (18): `repo-meta.yml` bulut işi (main değişimi + haftalık + elle). **AÇIK/KURUCU:** `REPO_META_TOKEN` sırrı yok; ince ayarlı PAT (Administration + Issues: Read and write, yalnız bu depo) ile `gh secret set REPO_META_TOKEN`. Sır gelene dek iş uyarıp atlar.
+- 06.12.2026 (18): `repo-meta.yml` bulut işi (main değişimi + haftalık + elle). `REPO_META_TOKEN` sırrı eklendi (06.12.2026); bulut işi uçtan uca doğrulandı (sapma: açıklama + 2 konu + 1 etiket açıklaması bulutta geri alındı), yerel `--auto` yolları (uygula/ağsız çıkış/gh yok) denendi.
 - 06.12.2026 (17): Depo bilgisi otonom: `repo-meta-lib.mjs` (konu = sabit ∪ bağımlılıktan), Stop hook `repo-meta.mjs --auto` (parmak izi `.git/nova-repo-meta.stamp`), STATE.md "Depo bilgileri", test `repo-meta.test.cjs`. Yeni teknoloji = `autoTopics`'e satır.
 - 06.12.2026 (16): Depo About/etiketleri: `.github/repo-meta.json` + `scripts/repo-meta.mjs` (`npm run repo:meta`), Türkçe açıklama, 16 konu etiketi, varsayılan etiket açıklamaları Türkçe; GitHub'a uygulandı. Açık: homepage boş (adres belli değil).
 - 06.12.2026 (15): Yenilikler karşılaması: `services/whatsNew.ts` + `components/WhatsNew.tsx`, notlar `release-notes/` içinden gömülü (ağ yok), ayar `whatsNewOnUpdate`, 8 dil, test `whats-new.test.cjs`. Canlı doğrulama: dev uygulamada ekran görüntüsüyle (tr/en) görüldü; paketli güncellemede 1.19.8→sonraki geçişte görülecek.
