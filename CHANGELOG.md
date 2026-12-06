@@ -3,8 +3,10 @@
 ## Unreleased
 
 ### tr
+- [feat] **Yenilikler karşılaması:** Uygulama güncellendikten sonra ilk açılışta "Yenilikler" penceresi açılır: yeni sürüm, atladığın sürümlerin notları ve kısayollar. Notlar uygulamanın içinde gelir (ağ isteği yok); Ayarlar → Hakkında'dan kapatılabilir.
 
 ### en
+- [feat] **What's new welcome:** After an update, the first launch opens a "What's new" window with the new version and the notes of any versions you skipped. Notes ship inside the app (no network request); it can be turned off in Settings → About.
 
 ## 1.19.8 - 06.12.2026
 <!-- level: patch -->

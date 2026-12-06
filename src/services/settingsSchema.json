@@ -184,6 +184,7 @@
     { "id": "collabUrl", "category": "collab", "type": "text", "default": "", "maxLength": 200, "placeholder": "wss://sunucun.example.com", "desc": true },
     { "id": "updateAutoCheck", "category": "about", "group": "grpAboutUpdate", "type": "toggle", "default": true, "desc": true },
     { "id": "updateAutoDownload", "category": "about", "group": "grpAboutUpdate", "type": "toggle", "default": true, "desc": true },
+    { "id": "whatsNewOnUpdate", "category": "about", "group": "grpAboutUpdate", "type": "toggle", "default": true, "desc": true },
     { "id": "analyticsEnabled", "category": "about", "group": "grpAboutPrivacy", "type": "toggle", "default": false, "desc": true }
   ]
 }

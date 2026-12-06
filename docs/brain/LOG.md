@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 19:03 · main
+<!-- sig:c3JjL0FwcC50c3gsc3JjL2kxOG4vdWlUZXh0LnRz -->
+- Alan: [[ui-design]], [[i18n]], [[settings]], [[testing]]
+- Kod (7): `src/App.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextTheme.ts`, `src/services/settingsSchema.json`, `scripts/tests/whats-new.test.cjs`, `src/components/WhatsNew.tsx`, `src/services/whatsNew.ts`
+- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/updates.md`, `docs/wiki/Installation.md`, `docs/wiki/Kurulum.md`
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 18:22 · auto/20261206-151839
 <!-- sig:c3JjL3NlcnZpY2VzL2Zvcm1hdHRlci50cyxzcmMv -->
 - Alan: [[ui-design]]
@@ -275,10 +282,3 @@
 - Kod (4): `scripts/auto-commit.mjs`, `scripts/doc-sync.mjs`, `scripts/release.mjs`, `scripts/top-docs.mjs`
 - Belge (3): `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`
 - Durum: ✓ belgelendi
-
-## 03.12.2026 15:08 · auto/20261203-104200
-<!-- sig:fCxkb2NzL2JyYWluL0JSQUlOLm1kLGRvY3MvYnJh -->
-- Alan: —
-- Kod (0): —
-- Belge (3): `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`
-- Durum: ✓ yalnız belge değişti
