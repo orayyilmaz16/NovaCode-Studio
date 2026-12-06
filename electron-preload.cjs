@@ -239,7 +239,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   recentFolders: () => ipcRenderer.invoke('workspace:recent'),
   openRecentFolder: (folderPath) => ipcRenderer.invoke('workspace:open', folderPath),
   openFileDialog: () => ipcRenderer.invoke('dialog:openFiles'),
-  readDirectory: (dirPath) => ipcRenderer.invoke('fs:readDir', dirPath),
+  readDirectory: (dirPath, opts) => ipcRenderer.invoke('fs:readDir', dirPath, opts && opts.shallow === true ? { shallow: true } : undefined),
   // Başarı: içerik (dize). Başarısız: { success:false, error:'file-too-large'|'binary-file', size }. opts.maxBytes eşiği artırır.
   readFile: (filePath, opts) => ipcRenderer.invoke('fs:readFile', filePath, opts),
   readDataUrl: (filePath) => ipcRenderer.invoke('fs:readDataUrl', filePath),

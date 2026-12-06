@@ -407,6 +407,8 @@ export function App() {
       return fresh.map((f) => {
         if (f.type !== 'folder') return f;
         const o = prev.get(f.id);
+        // Yenisi içi okunmamış (lazy), eskisinde yüklenmiş alt ağaç varsa onu koru (gizli klasör açıkken izleyici yamasında boşalmasın)
+        if (f.lazy && o && !o.lazy) return { ...f, lazy: false, isOpen: o.isOpen ?? false, children: o.children ?? [] };
         return { ...f, isOpen: o?.isOpen ?? false, children: mergeOpen(f.children ?? [], o?.children) };
       });
     };
@@ -420,6 +422,18 @@ export function App() {
     treeSeq.current++; // uçuştaki eski tam okuma bu yamayı ezmesin
     setFiles((prev) => apply(prev));
     return true;
+  };
+  // Gizli/izlenmeyen/derin klasör (node_modules, .git, .venv, dist…) açılınca içi tek düzey okunup ağaca işlenir (FileTree onLoadChildren)
+  const loadLazyChildren = async (item: FileItem) => {
+    const api = window.electronAPI;
+    const root = rootPathRef.current;
+    if (!api || !item.path || !root) return;
+    const children = await api.readDirectory(item.path, { shallow: true });
+    if (root !== rootPathRef.current) return;
+    treeSeq.current++; // uçuştaki eski tam okuma bu yamayı ezmesin
+    const upd = (items: FileItem[]): FileItem[] =>
+      items.map((it) => (it.id === item.id ? { ...it, children, lazy: false } : it.children ? { ...it, children: upd(it.children) } : it));
+    setFiles((prev) => upd(prev));
   };
   const scheduleTreeReload = async (root: string, changed?: string[]) => {
     if (!changed || changed.length === 0 || changed.length >= 200) watchDirs.current = null;
@@ -2156,7 +2170,7 @@ export function App() {
           onThemeRevert={revertTheme}
           rootPath={currentRootPath}
           commands={paletteCommands}
-          fallbackFiles={getAllFiles(files).map((f) => f.path ?? f.name)}
+          fallbackFiles={getAllFiles(files).filter((f) => !f.ignored).map((f) => f.path ?? f.name)}
           onOpenFile={(p) => void openFileAt(p)}
           onGoToLine={goToLine}
           onClose={() => setPalette(null)}
@@ -2370,6 +2384,7 @@ export function App() {
                     onRename={eRename}
                     onDelete={eDelete}
                     onRefresh={eRefresh}
+                    onLoadChildren={loadLazyChildren}
                     onOpenFolder={eOpenFolder}
                     onOpenFiles={eOpenFiles}
                   />

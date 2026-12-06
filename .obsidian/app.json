@@ -3,18 +3,21 @@
   "newLinkFormat": "shortest",
   "alwaysUpdateLinks": true,
   "promptDelete": true,
-  "showUnsupportedFiles": false,
+  "showUnsupportedFiles": true,
   "userIgnoreFilters": [
     "node_modules/",
     "dist/",
     "dist-electron/",
     "release/",
     ".git/",
-    ".claude/",
-    ".github/",
-    "server/",
-    "docs/wiki/",
     "smoke-ui-out/",
-    "coverage/"
+    "coverage/",
+    ".venv/",
+    "__pycache__/",
+    ".next/",
+    "/(^|\\/)\\.env/",
+    "/\\.(pem|key|pfx|p12|keystore|jks|enc)$/",
+    "/(^|\\/)(secrets?|credentials?)\\./i",
+    "/github-token\\.bin$/"
   ]
 }

@@ -1,9 +1,9 @@
 {
   "collapse-filter": false,
   "search": "-path:release-notes -file:LOG -file:STATE",
-  "showTags": false,
+  "showTags": true,
   "showAttachments": false,
-  "hideUnresolved": false,
+  "hideUnresolved": true,
   "showOrphans": true,
   "collapse-color-groups": false,
   "colorGroups": [
@@ -39,6 +39,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 0.7132754626224386,
-  "close": true
+  "scale": 0.7132754626224361,
+  "close": false
 }

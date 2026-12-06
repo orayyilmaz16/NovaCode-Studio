@@ -9,6 +9,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
 
 const root = path.join(__dirname, '..', '..');
 const script = path.join(root, 'scripts', 'obsidian-check.mjs');
+const REAL_FILTERS = JSON.parse(fs.readFileSync(path.join(root, '.obsidian', 'app.json'), 'utf8')).userIgnoreFilters;
 const run = (cwd) => spawnSync(process.execPath, [script, '--json'], { cwd, encoding: 'utf8' });
 
 // 1) gerçek depo
@@ -21,7 +22,8 @@ ok(r && r.tracked.every((f) => !/workspace|cache|plugins\//.test(f)), 'izlenen .
 
 // 2) ayar dosyaları
 const app = JSON.parse(fs.readFileSync(path.join(root, '.obsidian', 'app.json'), 'utf8'));
-for (const must of ['node_modules/', 'dist/', 'release/', '.git/', 'docs/wiki/']) ok(app.userIgnoreFilters.includes(must), `app.json: ${must} kasa dışı`);
+ok(app.showUnsupportedFiles === true, 'app.json: showUnsupportedFiles açık');
+for (const must of ['node_modules/', 'dist/', 'release/', '.git/']) ok(app.userIgnoreFilters.includes(must), `app.json: ${must} kasa dışı`);
 ok(app.useMarkdownLinks === false && app.newLinkFormat === 'shortest', 'app.json: [[wikilink]] ve en kısa yol');
 const core = JSON.parse(fs.readFileSync(path.join(root, '.obsidian', 'core-plugins.json'), 'utf8'));
 ok(core.graph === true && core.backlink === true && core.sync === false && core.publish === false, 'çekirdek eklentiler: grafik+geri bağlantı açık, sync/publish kapalı (veri dışarı çıkmaz)');
@@ -36,7 +38,7 @@ const put = (rel, text) => { const p = path.join(tmp, rel); fs.mkdirSync(path.di
 try {
   g('init', '-q');
   put('.gitignore', '.obsidian/workspace.json\n.obsidian/workspaces.json\n.obsidian/cache\n');
-  put('.obsidian/app.json', JSON.stringify({ userIgnoreFilters: ['node_modules/', 'dist/', 'release/', '.git/', 'dist-electron/'] }));
+  put('.obsidian/app.json', JSON.stringify({ userIgnoreFilters: REAL_FILTERS }));
   put('a.md', '# A\n[[b]] [[b|takma]] [[b#başlık]] [[docs/c]]\n```\n[[kod-içi-yok]]\n```\n`[[satır-içi-yok]]`\n');
   put('b.md', '---\naction: b\n---\n# B\n');
   put('docs/c.md', '# C\n');
@@ -63,7 +65,7 @@ try {
   put('.obsidian/app.json', JSON.stringify({ userIgnoreFilters: ['dist/'] })); g('add', '-A');
   t = run(tmp); j = JSON.parse(t.stdout);
   ok(t.status === 1 && j.errors.some((e) => /node_modules/.test(e)), 'node_modules kasa dışı değilse hata');
-  put('.obsidian/app.json', JSON.stringify({ userIgnoreFilters: ['node_modules/', 'dist/', 'release/', '.git/', 'dist-electron/'] }));
+  put('.obsidian/app.json', JSON.stringify({ userIgnoreFilters: REAL_FILTERS }));
   put('.obsidian/workspace.json', '{}'); g('add', '-f', '.obsidian/workspace.json');
   t = run(tmp); j = JSON.parse(t.stdout);
   ok(t.status === 1 && j.errors.some((e) => /workspace/.test(e)), 'izlenen kişisel pencere durumu (workspace.json) hata');

@@ -6,15 +6,19 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { basename } from "node:path";
+import { makeIgnore } from "./obsidian-lib.mjs";
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 << 28 });
 // Kasa dışı klasörler .obsidian/app.json → userIgnoreFilters (Obsidian'ın "Excluded files" ayarı); onlar taranmaz
 const ignoreFilters = (() => { try { return JSON.parse(readFileSync(".obsidian/app.json", "utf8")).userIgnoreFilters ?? []; } catch { return []; } })();
+const isIgnored = makeIgnore(ignoreFilters);
 const files = git("-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "--", "*.md")
-  .split(/\r?\n/).filter(Boolean).filter((f) => !ignoreFilters.some((i) => f.startsWith(i)));
+  .split(/\r?\n/).filter(Boolean).filter((f) => !isIgnored(f));
 
 // Kasa ayarı: çıkarılması gereken klasörler (Obsidian onları indekslemesin)
 const MUST_IGNORE = ["node_modules/", "dist/", "release/", ".git/", "dist-electron/"];
+// Gizli dosyalar kasada görünmemeli: bu örnek yollar süzgeçlerle gizlenmiş olmalı
+const MUST_HIDE = [".env", ".env.local", "server/deploy/.env", "keys/server.pem", "certs/id.key", "a/b/secrets.json", "credentials.json", "github-token.bin", "sertifika.pfx"];
 const MUST_GITIGNORE = [".obsidian/workspace.json", ".obsidian/workspaces.json", ".obsidian/cache"];
 
 const errors = [];
@@ -74,6 +78,7 @@ else {
     const ign = app.userIgnoreFilters;
     if (!Array.isArray(ign)) errors.push("app.json: userIgnoreFilters yok (node_modules vb. indekslenir, Obsidian yavaşlar)");
     else for (const m of MUST_IGNORE) if (!ign.includes(m)) errors.push(`app.json: userIgnoreFilters içinde ${m} yok`);
+    if (Array.isArray(ign)) { const ig = makeIgnore(ign); for (const h of MUST_HIDE) if (!ig(h)) errors.push(`app.json: gizli dosya kasada görünür (süzgeç yok): ${h}`); }
     if (app.useMarkdownLinks === true) warnings.push("app.json: useMarkdownLinks açık; proje [[wikilink]] kullanır (brain.mjs bunları denetler)");
   }
 }
