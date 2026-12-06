@@ -6,6 +6,7 @@ Ayrıntılı bildirim: depodaki `PRIVACY.md`.
 - Kodun, sohbetlerin ve sesin **hiçbir yere gönderilmez**. Yapay zekâ yalnız `localhost` üzerindeki Ollama ve yerel Whisper ile çalışır. (İstisna: senin tanımladığın MCP sunucularına çağırdığın araçların girdisi.)
 - Ayarlar, sohbet oturumları, yerel geçmiş ve SSH profilleri yalnız bu cihazda durur.
 - **Çökme günlüğü:** uygulama çökerse kısa bir kayıt (hata türü, sürüm, işletim sistemi, kısaltılmış ileti ve yığın) yalnız bu cihazda tutulur; yollar dosya adına indirilir, kişisel veri ve içerik yazılmaz, en çok 30 kayıt ve 30 gün saklanır. Hiçbir yere gönderilmez; Ayarlar → Hakkında'dan kopyalanır ya da silinir.
+- **Akıllı karşılama:** karşılama sayfasındaki öneriler için hangi özelliği ne zaman kullandığının sayacı (yalnız özellik adı ve zaman; dosya adı, yol, içerik yok; en çok 300 olay, 30 gün) yalnız bu cihazda durur, hiçbir yere gönderilmez. Karşılamada "Verileri sil" ya da "Kapat" ile silebilirsin.
 - GitHub ve senkron token'ları işletim sistemi şifrelemesiyle (`safeStorage`) saklanır. Parolalar hiç saklanmaz.
 - **Kullanım analitiği şu an kapalıdır:** toplama adresi tanımlı değildir. İleride açılırsa yalnız rızanla, kimliksiz ve anonim sayaçlar olarak çalışır.
 

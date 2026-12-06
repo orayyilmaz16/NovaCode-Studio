@@ -1,0 +1,45 @@
+---
+action: smart-welcome
+purpose: Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uyumlu, kapatılabilir
+reads: [BRAIN, security-kvkk, explorer, ui-design, motion]
+writes: [DECISIONS, AGENT]
+triggers: ["karşılama", "akıllı karşılama", "öneri", "alışkanlık", "tahmin", "info card", "habits", "smart welcome"]
+---
+# Aksiyon: Akıllı karşılama
+
+Karşılama sayfasının üstünde **"Senin için"** bölümü: kullanıma göre sıralanan 3 öneri kartı, "Fark ettiklerim" bilgi satırları ve "Nasıl öğreniyor?" algoritma kartları. Her şey cihaz içinde hesaplanır; sinir ağı, bulut ya da ağ çağrısı yoktur.
+
+## Dosyalar
+| Dosya | Görev |
+|---|---|
+| `src/services/habits.ts` | Saf model + yerel depo (`createHabitStore`, `recordHabit`). Test edilen çekirdek |
+| `src/services/useHabits.ts` | React bağlantısı (`useSyncExternalStore`) |
+| `src/components/SmartWelcome.tsx` | Kartlar, kapat/sil düğmeleri, gizlilik notu |
+| `src/i18n/uiTextHabits.ts` | 48 anahtar × 8 dil (`HABITS_TEXT`, gecikmeli sözlük) |
+| `src/App.tsx` | `recordHabit(...)` sayım noktaları ve `runHabit` (karta dokununca eylem) |
+| `scripts/tests/habits.test.cjs`, `smart-welcome.test.cjs` | Model ve 8 dilde arayüz testleri (`npm test` içinde) |
+
+## Algoritmalar (hepsi birkaç yüz olay üzerinde ms düzeyinde)
+1. **Frecency:** her olay yaşıyla `0.5^(yaş/7 gün)` ağırlık alır; sık ve yakın kullanılan öne çıkar.
+2. **Markov zinciri (1. derece, Laplace α=0,5):** bir eylem ya da oturum başı (`START`, 30 dk boşluk) sonrası ne açıldığı. Kendine geçişler sayılmaz. Az örnekte tahmine az güvenilir (`n/(n+3)`).
+3. **Gün saati eğilimi:** gece/sabah/öğleden sonra/akşam dilimi için `P(dilim|eylem)` yumuşatılmış, tekdüze dağılımdan sapma (lift) 0..1.
+4. **Birleşim:** `0,45·frecency + 0,35·sıradaki + 0,20·saat`. Yalnız kullanılmış ve uygulanabilir eylemler önerilir; azsa başlangıç akışıyla 3 karta tamamlanır. Hiç kullanılmayan özellik "keşif" kartına gider.
+5. **Soğuk başlangıç:** 6 etkileşimden az: klasör yoksa Klasör aç / Yeni dosya / AI, varsa Dosyaya git / AI / Git ("Başlangıç önerisi").
+6. **Bilgi kartları** (eşikli, en çok 3): sıradaki/oturum başı tahmini (≥4 örnek, ≥%40), haftanın en çok kullanılanı (≥3), en yoğun dilim (≥12 olay, ≥%45), "henüz denemedin" (≥10 olay).
+- Klasör gerektiren eylemler (Dosyaya git, Ara, Git, Terminal, Hata ayıklama) klasör yokken önerilmez: her kart tek dokunuşla çalışır.
+
+## Sayım noktaları ve yeni özellik eklerken
+Sayım yalnız `HABIT_ACTIONS` kapalı listesindeki kimliklerle yapılır (`recordHabit(id)`). Yeni bir izlenecek özellik: kimliği `HABIT_ACTIONS`'a (+ önerilebilirse `SUGGESTABLE`, klasör gerekiyorsa `NEEDS_FOLDER`), 8 dil etiketi `smAct<Id>` anahtarıyla `uiTextHabits.ts`'e, `LABEL`/`ICON` eşlemesini `SmartWelcome.tsx`'e, `runHabit` içine `case` ekle; `smart-welcome.test.cjs` eksik olanı yakalar. Aynı eylem 1,5 sn içinde tekrar sayılmaz (çift tetik).
+
+## KVKK
+- **Veri:** yalnız özellik kimliği (kapalı liste) + zaman damgası. Dosya adı, yol, içerik, kullanıcı kimliği yok.
+- **Amaç:** karşılamada kullanıma göre sıralı öneri. **Yer:** yalnız bu cihaz (`localStorage`, `nova.habits.v1`); ağa/3. tarafa/yurt dışına aktarım yok, Masqot/NovaCode'a ulaşmaz.
+- **Saklama:** en çok 300 olay ve 30 gün. **Kontrol:** karşılamada "Verileri sil" ve "Kapat" (kapatınca kayıt silinir, yeniden başlamaz; "Aç" sıfırdan başlar). Varsayılan açık.
+- **Hukuki sebep notu:** veri sorumlusuna ulaşmayan cihaz içi işleme; yine de şeffaf bilgi + kapatma + silme sunulur. Dayanak olarak meşru menfaat (KVKK m.5/2-f) düşünülebilir; kurucu/hukuk onayı beklenir. `PRIVACY.md` ve wiki gizlilik sayfaları güncellendi. Uzaktan analitik (`analytics.md`) bundan bağımsızdır ve rıza ister.
+- Hiçbir kod `habits.ts` verisini IPC/ağ ile dışarı çıkarmaz (testle korunur).
+
+## Arayüz notları
+Düz yüzey, tek vurgu, gölge yalnız `motion-card` kartlarında; geçişler `motion-*` sınıflarıyla. Sağdan sola dillerde mantıksal sınıflar (`text-start`, `rtl:rotate-180`) ve etiketler Unicode yalıtımıyla (FSI…PDI) sarılır; Latin harfli "Git" Arapça cümlede tırnak/noktayı kaydırmaz.
+
+## Bilinçli yapılmadı
+Ayarlar sayfasında ayrı anahtar (kontrol kartın içinde, tek tıkla), dosya adı/yol düzeyinde izleme (KVKK riski, gerek yok), uzaktan model eğitimi, ağır ML kütüphanesi (yeni bağımlılık, paket boyutu).

@@ -49,6 +49,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 - **Monaco** (VS Code motoru): sözdizimi renklendirme, IntelliSense, bölünmüş editör, Sorunlar paneli, kayıtta biçimlendirme (varsayılan kapalı), kullanıcı snippet'leri, klavye kısayolu düzenleyici, zaman çizelgesi, test paneli.
 - **Akıllı arama:** Tam / Akıllı / AI modları; terim genişletme (Türkçe→İngilizce, eş anlamlılar), ilgi sırası (idf, kapsam, yakınlık, sık açılan dosyalar), terimleri tek dokunuşla aç/kapa, son aramalar. AI modu yalnız yerel Ollama kullanır ve yalnız arama metnini gönderir; kod ve dosya yolları bilgisayarından çıkmaz.
 - **Gezgin:** satır içi oluşturma ve yeniden adlandırma, sürükle-bırak taşıma, bulanık filtre (`ftree` → FileTree) ve sıralama, yerel "Önerilen" bölümü (sık, birlikte açılan ve Git'te değişen dosyalar; yalnız cihazda saklanır, dışarı gönderilmez), çöp kutusuna silme, `.gitignore` desenleri, dosya türü simgeleri, dosya sistemi izleyicisi (dışarıdan değişen dosyalar anında yenilenir).
+- **Akıllı karşılama:** karşılama sayfasında kullanımına göre öneri kartları ve bilgi satırları; sık-yakın puanı, Markov zinciri ve günün saati eğilimi tamamen cihazda hesaplanır (yalnız özellik adı + zaman, en çok 300 olay/30 gün; "Verileri sil" ve "Kapat" düğmeleri).
 - **Arama ve palet:** `Ctrl+P` dosya, `Ctrl+Shift+P` komut, `Ctrl+G` satır, `$` snippet, `Ctrl+Shift+F` proje araması ve değiştirme.
 - **Yerel geçmiş:** dosya sürümleri bu cihazda tutulur (ayardan kapatılabilir, kapatınca silinir).
 
@@ -195,6 +196,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`search-palette`](docs/brain/actions/search-palette.md): Komut paleti (Ctrl+P / >), proje araması, satıra git
 - [`security-kvkk`](docs/brain/actions/security-kvkk.md): IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı
 - [`settings`](docs/brain/actions/settings.md): Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler
+- [`smart-welcome`](docs/brain/actions/smart-welcome.md): Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uyumlu, kapatılabilir
 - [`source-control`](docs/brain/actions/source-control.md): Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri
 - [`sync-deploy`](docs/brain/actions/sync-deploy.md): Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izleme
 - [`terminal`](docs/brain/actions/terminal.md): Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı

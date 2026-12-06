@@ -1,6 +1,8 @@
 import React from 'react';
 import { FilePlus, FileCode2, FolderOpen, Folder, GitBranch, Sparkles, SquareTerminal, ChevronRight, Server } from 'lucide-react';
 import { Logo } from './Logo';
+import { SmartWelcome } from './SmartWelcome';
+import type { HabitAction } from '../services/habits';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextRemote'; // uzak sunucu metinleri
@@ -15,9 +17,13 @@ interface LandingPageProps {
   onOpenTerminal: () => void;
   onOpenRecent: (path: string) => void;
   recentFolders: { path: string; name: string }[];
+  /** Açık bir çalışma klasörü var mı (klasör gerektiren öneriler yalnız o zaman çıkar). */
+  hasFolder: boolean;
   githubLogin?: string | null;
   showOnStartup: boolean;
   onToggleStartup: (value: boolean) => void;
+  /** Akıllı karşılama: bir öneri kartına dokunuldu. */
+  onSmartAction: (action: HabitAction) => void;
 }
 
 // VS Code "Karşılama" sayfası: üstte plakalı logo ve hızlı eylemler, solda başlangıç/son klasörler, sağda keşfet kartları ve ipuçları.
@@ -64,9 +70,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onOpenTerminal,
   onOpenRecent,
   recentFolders,
+  hasFolder,
   githubLogin,
   showOnStartup,
-  onToggleStartup
+  onToggleStartup,
+  onSmartAction
 }) => {
   return (
     <div className="animate-fade-in bg-nv-editor flex-1 h-full w-full overflow-y-auto select-none">
@@ -95,6 +103,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
         </header>
+
+        <SmartWelcome hasFolder={hasFolder} onAction={onSmartAction} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-10 flex-1 content-start">
           {/* Sol: başlangıç + son açılanlar */}

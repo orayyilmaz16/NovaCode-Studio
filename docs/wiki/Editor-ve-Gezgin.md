@@ -11,6 +11,9 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - Bulanık filtre ve sıralama
 - Yerel **Önerilen** bölümü: sık açılan, birlikte açılan ve Git'te değişen dosyalar (veri cihazdan çıkmaz)
 
+## Akıllı karşılama
+Karşılama sayfasında **Senin için** bölümü vardır: kullanımına göre sıralanan üç öneri kartı, kısa "Fark ettiklerim" satırları ve algoritmaları canlı sonuçlarıyla anlatan üç kart (sık ve yakın, sıradaki adım tahmini, günün saati). Her şey bu cihazda hesaplanır. Yalnız özellik adı ve zaman saklanır (dosya adı veya içerik yok), en çok 300 olay ve 30 gün. **Verileri sil** kayıtları temizler, **Kapat** durdurur ve siler.
+
 ## Arama ve palet
 | Ne | Nasıl |
 |---|---|

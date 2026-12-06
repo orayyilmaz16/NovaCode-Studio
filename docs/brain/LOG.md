@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 17:22 · main
+<!-- sig:c2NyaXB0cy90ZXN0cy9pMThuLnRlc3QuY2pzLHNy -->
+- Alan: [[i18n]], [[ui-design]], [[testing]]
+- Kod (10): `scripts/tests/i18n.test.cjs`, `src/App.tsx`, `src/components/LandingPage.tsx`, `src/i18n/uiText.ts`, `scripts/tests/habits.test.cjs`, `scripts/tests/smart-welcome.test.cjs`, `src/components/SmartWelcome.tsx`, `src/i18n/uiTextHabits.ts`, `src/services/habits.ts`, `src/services/useHabits.ts`
+- Belge (9): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/wiki/Editor-and-Explorer.md`, `docs/wiki/Editor-ve-Gezgin.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md` … (+1)
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 16:59 · main
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24vYXBw -->
 - Alan: [[security-kvkk]], [[ui-design]], [[testing]]
@@ -275,10 +282,3 @@
 - Kod (1): `src/components/CommitHistoryMenu.tsx`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
 - Durum: ✓ belgelendi
-
-## 02.12.2026 14:11 · auto/20261202-110845
-<!-- sig:fCxkb2NzL2JyYWluL2FjdGlvbnMvc2VjdXJpdHkt -->
-- Alan: —
-- Kod (0): —
-- Belge (1): `docs/brain/actions/security-kvkk.md`
-- Durum: ✓ yalnız belge değişti

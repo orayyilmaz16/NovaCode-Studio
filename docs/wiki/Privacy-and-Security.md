@@ -6,6 +6,7 @@ Full notice: `PRIVACY.md` in the repository.
 - Your code, chats and voice are **sent nowhere**. AI works only with Ollama on `localhost` and local Whisper. (Exception: input to tools you call on MCP servers you defined.)
 - Settings, chat sessions, local history and SSH profiles stay on this device only.
 - **Crash log:** if the app crashes, a short record (error type, version, operating system, shortened message and stack) is kept on this device only; paths are reduced to file names, no personal data or content is written, at most 30 entries for 30 days. It is never sent anywhere; copy or delete it in Settings → About.
+- **Smart welcome:** a counter of which feature you used and when (only the feature name and time; no file names, paths or content; at most 300 events, 30 days) powers the welcome-page suggestions. It stays on this device and is sent nowhere. Use "Delete data" or "Turn off" on the welcome page to remove it.
 - GitHub and sync tokens are stored with OS encryption (`safeStorage`). Passwords are never stored.
 - **Usage analytics is currently off:** no collection address is defined. If enabled later, it will run only with your consent, as anonymous counters without identity.
 
