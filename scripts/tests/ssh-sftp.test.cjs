@@ -100,7 +100,9 @@ function sftpServer(sftp) {
   });
 }
 
-const hostKeyA = utils.generateKeyPairSync('ed25519').private;
+// ssh2'nin kendi üreticisi nadiren (~%0,3) kendi ayrıştırıcısının reddettiği anahtar üretiyor ("Malformed OpenSSH private key"); geçerli çıkana dek yeniden dene.
+const genHostKey = () => { for (let i = 0; i < 50; i++) { const k = utils.generateKeyPairSync('ed25519').private; if (!(utils.parseKey(k) instanceof Error)) return k; } throw new Error('geçerli anahtar üretilemedi'); };
+const hostKeyA = genHostKey();
 const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
   client.on('authentication', (ctx) => (ctx.method === 'password' && ctx.username === 'tester' && ctx.password === 'pw' ? ctx.accept() : ctx.reject(['password'])));
   client.on('ready', () => client.on('session', (accept) => {
@@ -251,7 +253,7 @@ const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
 
   // 13) değişen sunucu anahtarı: aynı ana bilgisayar/port, farklı anahtar -> kesin ret (onay sorulmaz)
   await new Promise((r) => server.close(r));
-  const server2 = mkServer(utils.generateKeyPairSync('ed25519').private);
+  const server2 = mkServer(genHostKey());
   await new Promise((r) => server2.listen(port, '127.0.0.1', r));
   events.length = 0;
   const chg = await ipc('ssh:connect', id, 'pw');
