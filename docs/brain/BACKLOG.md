@@ -1,6 +1,6 @@
 # Denetim yapılacaklar listesi (doğrulanmış bulgular)
 
-Kaynak: derin tarama, 17.11.2026 (güvenlik, performans, hata/arayüz/özellik). Otomatik sezgisel rapor: [[AUDIT]]. Süreç ve kurallar: [[audit]]. Bulgular kodda doğrulandı, uygulama çalıştırılmadı; satır numaraları yaklaşık. Durum: `açık` · `sürüyor` · `giderildi (tarih, sürüm)` · `kabul (neden → [[DECISIONS]])`.
+Kaynak: derin tarama, 17.11.2026 (güvenlik, performans, hata/arayüz/özellik). Otomatik sezgisel rapor: [[brain/AUDIT|AUDIT]]. Süreç ve kurallar: [[actions/audit|audit]]. Bulgular kodda doğrulandı, uygulama çalıştırılmadı; satır numaraları yaklaşık. Durum: `açık` · `sürüyor` · `giderildi (tarih, sürüm)` · `kabul (neden → [[DECISIONS]])`.
 
 Kritik düzeyde bulgu yok. **Birinci ve ikinci dalga düzeltmeleri 17.11.2026'da uygulandı;** aşağıdaki Durum sütunu güncel. Kalanlar: S-18 (ürün kararı), F-08, P-13 kısmi (ayar modalı ve kalan tüketiciler), küçük kısmen maddeler. T-01 28.11.2026'da giderildi. İlk sıralama (tarihsel):  S-02/S-03 (sync sunucusu kimlik doğrulamasız çökertilebilir), S-06/S-07 (güvenilmeyen klasörde `.git/config` ile kod çalışması), S-01 (CSP + sandbox), B-01/B-02 (kaydedilmemiş veri kaybı).
 

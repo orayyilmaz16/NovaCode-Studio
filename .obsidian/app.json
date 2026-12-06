@@ -1,0 +1,20 @@
+{
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "alwaysUpdateLinks": true,
+  "promptDelete": true,
+  "showUnsupportedFiles": false,
+  "userIgnoreFilters": [
+    "node_modules/",
+    "dist/",
+    "dist-electron/",
+    "release/",
+    ".git/",
+    ".claude/",
+    ".github/",
+    "server/",
+    "docs/wiki/",
+    "smoke-ui-out/",
+    "coverage/"
+  ]
+}

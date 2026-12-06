@@ -3,8 +3,10 @@
 ## Unreleased
 
 ### tr
+- [docs] **Obsidian kasası:** Depo kökü Obsidian'da kasa olarak açılabilir: hazır ayarlar (`.obsidian/`), grafik renkleri, kasa dışı klasörler ve `npm run obsidian:check` denetimi.
 
 ### en
+- [docs] **Obsidian vault:** The repo root can be opened as an Obsidian vault: ready-made settings (`.obsidian/`), graph colors, excluded folders and the `npm run obsidian:check` check.
 
 ## 1.19.9 - 06.12.2026
 <!-- level: patch -->

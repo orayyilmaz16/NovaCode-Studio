@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 19:56 · auto/20261206-164621
+<!-- sig:c2NyaXB0cy9hdWRpdC1zY2FuLm1qcyxzY3JpcHRz -->
+- Alan: [[actions/audit|audit]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (5): `scripts/audit-scan.mjs`, `scripts/brain.mjs`, `scripts/doc-sync.mjs`, `scripts/obsidian-check.mjs`, `scripts/tests/obsidian.test.cjs`
+- Belge (13): `AGENT.md`, `CHANGELOG.md`, `CLAUDE.md`, `docs/brain/BACKLOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/ci-cd.md` … (+5)
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 19:46 · auto/20261206-162851
 <!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL2FjdGlvbnMv -->
 - Alan: —
@@ -89,7 +96,7 @@
 
 ## 06.12.2026 12:20 · auto/20261206-085227
 <!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLGVs -->
-- Alan: [[ci-cd]], [[security-kvkk]], [[ai-assistant]], [[ui-design]], [[updates]], [[debugging]], [[lsp]], [[git-github]], [[terminal]], [[extensions]], [[search-palette]], [[text-buffer]], [[audit]], [[brain-maintenance]], [[testing]], [[i18n]]
+- Alan: [[ci-cd]], [[security-kvkk]], [[ai-assistant]], [[ui-design]], [[updates]], [[debugging]], [[lsp]], [[git-github]], [[terminal]], [[extensions]], [[search-palette]], [[text-buffer]], [[actions/audit|audit]], [[brain-maintenance]], [[testing]], [[i18n]]
 - Kod (93): `.github/workflows/ci-cd.yml`, `electron-main.cjs`, `electron-preload.cjs`, `electron/ai/ai-commit.cjs`, `electron/ai/ai-search.cjs`, `electron/ai/ai.cjs`, `electron/app/analytics.cjs`, `electron/app/crashlog.cjs`, `electron/app/update.cjs`, `electron/dev/debug.cjs`, `electron/dev/lsp.cjs`, `electron/dev/testrun.cjs` … (+81)
 - Belge (27): `AGENT.md`, `CHANGELOG.md`, `CLAUDE.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/PROJECT.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md` … (+19)
 - Durum: ✓ belgelendi
@@ -273,12 +280,5 @@
 <!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy9y -->
 - Alan: [[brain-maintenance]], [[versioning]], [[testing]]
 - Kod (4): `scripts/doc-sync.mjs`, `scripts/release.mjs`, `scripts/tests/release.test.cjs`, `scripts/tests/docsync.test.cjs`
-- Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`
-- Durum: ✓ belgelendi
-
-## 03.12.2026 15:23 · main
-<!-- sig:c2NyaXB0cy9hdXRvLWNvbW1pdC5tanMsc2NyaXB0 -->
-- Alan: [[brain-maintenance]], [[testing]], [[ui-design]]
-- Kod (5): `scripts/auto-commit.mjs`, `scripts/brain.mjs`, `scripts/tests/autocommit.test.cjs`, `scripts/tests/topdocs.test.cjs`, `scripts/top-docs.mjs`
 - Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`
 - Durum: ✓ belgelendi

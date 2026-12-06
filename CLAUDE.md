@@ -20,6 +20,7 @@ Güncel sürüm: **v1.19.9** (patch, 06.12.2026) · notlar: `release-notes/v1.19
   - `terminal/` (boru terminali, PTY, bağlantı noktaları) · `dev/` (hata ayıklayıcı, LSP, test çalıştırma) · `workspace/` (arama, yerel geçmiş, snippet, metin tamponu, önizleme, eklenti mağazası/Open VSX)
   - `security/` (yol doğrulama, sırlar, gizli dosyalar, güven, ağ koruması) · `app/` (güncelleme, analitik, yerel çökme günlüğü)
   - ayrıntı: `docs/brain/actions/ai-assistant.md`, `extensions.md`, `search-palette.md`
+- **Obsidian:** depo kökü Obsidian kasasıdır (`.obsidian/`, kurulum ve kurallar `docs/brain/actions/obsidian.md`, denetim `npm run obsidian:check`). Aynı adlı md dosyaları yol nitelikli `[[klasör/ad|ad]]` ile bağlanır.
 - `src/App.tsx` — kabuk, durum yönetimi
 - `src/components/` — EditorArea, FileTree, GitPanel, Terminal, AIAssistant, Preview, LandingPage, SplashScreen
 - `server/sync-server.mjs` — açık kaynak Yjs senkron sunucusu (kendi sunucunda, `NOVA_SYNC_TOKEN` zorunlu, `npm run sync:server`)
