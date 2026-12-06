@@ -7,9 +7,11 @@ import { formatDetailed, prettierParserFor } from './formatter';
 
 /** Biçimlendirme ayarından bağımsız sabit seçenekler: iki taraf da aynı kurallarla normalleştirilir. */
 const NORMAL = { tabSize: 2, insertSpaces: true, printWidth: 100, semi: true, singleQuote: false, trailingComma: 'all' as const, objectWrap: 'collapse' as const };
-const MAX_CANDIDATES = 10;
+const MAX_CANDIDATES = 5; // her yenilemede en çok bu kadar dosya için diff IPC'si + Prettier (eskiden 10)
 const MAX_CHARS = 40_000; // Prettier arayüz iş parçacığında çalışır: ölçüm 06.12.2026, 145 KB dosya iki sürümle ~2,6 sn donduruyor; 40 KB ≈ 0,2 sn
-const BUDGET_MS = 1200; // tek yenilemede biçimlendirmeye ayrılan en çok süre; kalanlar sonraki yenilemeye (değişiklik sayılır)
+const BUDGET_MS = 300; // tek yenilemede biçimlendirmeye ayrılan en çok süre; kalanlar sonraki yenilemeye (değişiklik sayılır)
+const COOLDOWN_MS = 2500; // Prettier çalıştıktan sonra bu sürede yenisi başlamaz: dışarıdan (Claude, derleyici) sürekli dosya yazılırken arayüz sürekli Prettier'a kilitlenmesin
+let lastPrettierAt = 0;
 const CACHE_MAX = 300;
 
 /** Hızlı içerik özeti (FNV-1a): aynı iki sürüm için Prettier yeniden çalışmaz. */
@@ -75,8 +77,9 @@ async function run(status: GitStatus, repoPath: string): Promise<GitStatus> {
         const ck = f.path + '\u0000' + quickHash(a, b);
         const hit = cache.get(ck);
         if (hit !== undefined) formatOnly = hit;
-        else if (Date.now() - started < BUDGET_MS) {
+        else if (Date.now() - started < BUDGET_MS && Date.now() - lastPrettierAt >= COOLDOWN_MS) {
           formatOnly = await isFormatOnlyChange(a, b, f.path);
+          lastPrettierAt = Date.now();
           remember(ck, formatOnly);
           await yieldUi();
         } // bütçe doldu: bu yenilemede gerçek değişiklik say, sonraki yenilemede hesaplanır

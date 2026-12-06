@@ -89,7 +89,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2684 |
+| `src/App.tsx` | 2687 |
 | `src/main.tsx` | 38 |
 | `src/types.ts` | 720 |
 
@@ -182,7 +182,7 @@
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 134 |
 | `src/services/gitExplain.ts` | 31 |
-| `src/services/gitFormatOnly.ts` | 89 |
+| `src/services/gitFormatOnly.ts` | 92 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
 | `src/services/habits.ts` | 304 |
