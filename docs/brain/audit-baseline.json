@@ -2,11 +2,6 @@
  "date": "06.12.2026",
  "items": [
   {
-   "k": "PERF-BIGFILE|electron/ai/ai.cjs",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
    "k": "PERF-BIGFILE|src/App.tsx",
    "n": 1,
    "sev": "orta"
@@ -173,7 +168,12 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/ai/ai.cjs",
-   "n": 22,
+   "n": 15,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/ai/whisper.cjs",
+   "n": 7,
    "sev": "düşük"
   },
   {
