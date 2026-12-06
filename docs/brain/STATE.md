@@ -12,6 +12,8 @@
 | Betik | Komut |
 |---|---|
 | `dev` | `vite` |
+| `repo:meta` | `node scripts/repo-meta.mjs` |
+| `repo:meta:check` | `node scripts/repo-meta.mjs --check` |
 | `build` | `vite build` |
 | `preview` | `vite preview` |
 | `electron:dev` | `concurrently -k "cross-env BROWSER=none vite" "wait-on tcp:5173 && cross-env NODE_ENV=development electron ."` |
@@ -266,6 +268,7 @@
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release.mjs` | 300 |
+| `scripts/repo-meta.mjs` | 42 |
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |

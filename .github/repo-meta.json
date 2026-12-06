@@ -1,0 +1,22 @@
+{
+  "description": "Yapay zekâ destekli masaüstü ve web kod editörü: Monaco, entegre terminal, Git/GitHub, MCP ve gerçek zamanlı ortak çalışma. Electron + React + TypeScript.",
+  "topics": [
+    "code-editor", "ide", "electron", "react", "typescript", "monaco-editor", "vite", "tailwindcss",
+    "ai-assistant", "mcp", "git", "terminal", "yjs", "desktop-app", "developer-tools", "turkish"
+  ],
+  "labels": {
+    "bug": "Bir şey çalışmıyor",
+    "documentation": "Belge iyileştirmesi veya eklemesi",
+    "duplicate": "Bu issue/PR zaten var",
+    "enhancement": "Yeni özellik veya iyileştirme isteği",
+    "good first issue": "Yeni başlayanlar için uygun",
+    "help wanted": "Ek ilgi/yardım gerekiyor",
+    "invalid": "Geçersiz ya da yanlış bildirim",
+    "question": "Bilgi isteniyor",
+    "wontfix": "Üzerinde çalışılmayacak",
+    "accessibility": "Erişilebilirlik: engelli kullanıcıları etkileyen sorun",
+    "dependencies": "Bağımlılık güncellemesi",
+    "github_actions": "GitHub Actions kodunu güncelleyen PR",
+    "javascript": "JavaScript bağımlılığını güncelleyen PR"
+  }
+}

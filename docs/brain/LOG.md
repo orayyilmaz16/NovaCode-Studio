@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 19:06 · auto/20261206-160355
+<!-- sig:LmdpdGh1Yi9yZXBvLW1ldGEuanNvbixzY3JpcHRz -->
+- Alan: [[ci-cd]], [[ui-design]]
+- Kod (2): `.github/repo-meta.json`, `scripts/repo-meta.mjs`
+- Belge (3): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ci-cd.md`
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 19:03 · main
 <!-- sig:c3JjL0FwcC50c3gsc3JjL2kxOG4vdWlUZXh0LnRz -->
 - Alan: [[ui-design]], [[i18n]], [[settings]], [[testing]]
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`
 - Durum: ✓ yalnız belge değişti
-
-## 03.12.2026 15:11 · auto/20261203-120829
-<!-- sig:c2NyaXB0cy9hdXRvLWNvbW1pdC5tanMsc2NyaXB0 -->
-- Alan: [[brain-maintenance]], [[versioning]], [[ui-design]]
-- Kod (4): `scripts/auto-commit.mjs`, `scripts/doc-sync.mjs`, `scripts/release.mjs`, `scripts/top-docs.mjs`
-- Belge (3): `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`
-- Durum: ✓ belgelendi

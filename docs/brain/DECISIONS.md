@@ -534,3 +534,6 @@ Karar: `refreshGitStatus` turları arasında 1 sn, Prettier biçim-farkı deneti
 
 ## 06.12.2026 — Güncelleme sonrası Yenilikler karşılaması
 Karar: yeni sürümle ilk açılışta sürüm notları karşılama penceresinde gösterilir; notlar GitHub'dan değil derlemeden gömülür. Gerekçe: kurucu isteği; ağsız, hızlı, çevrimdışı ve KVKK açısından yeni veri akışı yok. Bedel: not dosyaları pakete girer (tembel, küçük). İlk kurulumda gösterilmez; ayarla kapatılabilir.
+
+## 06.12.2026 — Depo About ve etiketleri (kurucu isteği)
+Karar: GitHub About açıklaması Türkçe, 16 konu etiketi ve varsayılan etiket açıklamaları Türkçe; kaynak `.github/repo-meta.json`, uygulayıcı `scripts/repo-meta.mjs`. Gerekçe: depo boştu; tek kaynak ve tekrarlanabilir. Web sitesi alanı uydurulmadı.

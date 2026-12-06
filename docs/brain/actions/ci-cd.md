@@ -85,3 +85,6 @@ Tüm 3. parti action'lar tam commit SHA'ya sabit (yanında sürüm yorumu). Rele
 
 ## Bağımlılık otopilotu (27.11.2026)
 `dep-autopilot.yml` (haftalık rapor + güvenli güncelleme PR'ı + temizlik, major elle) ve `dep-review.yml` (PR fark yorumu + etiket). Ayrıntı ve kurallar: [[updates]] → "Bağımlılık otopilotu".
+
+## Depo bilgileri: About, konu etiketleri, etiket açıklamaları (06.12.2026)
+Kaynak: `.github/repo-meta.json` (Türkçe açıklama, 16 konu etiketi, varsayılan etiketlerin Türkçe açıklamaları). `npm run repo:meta` uygular, `repo:meta:check` farkı denetler (`gh` oturumu + depo yöneticisi gerekir; Actions'ın `GITHUB_TOKEN`'ı konu etiketini değiştiremez, bu yüzden CI'da değil yerelde). Konu eklemek/çıkarmak için dosyayı düzenleyip komutu çalıştır. Web sitesi alanı bilerek boş: gerçek adres belli olunca `homepage` eklenir.
