@@ -46,6 +46,7 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 | [[explorer]] | Gezgin: filtre, sıralama, sürükle-bırak taşıma, görünüm seçenekleri, güvenlik |
 | [[updates]] | Güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; yayın hattı |
 | [[wiki]] | GitHub Wiki içeriği: kaynak docs/wiki (TR + EN), yazım kuralları, wiki deposuna yayınlama |
+| [[qa-automation]] | Otomatik arayüz/çökme duman testi (smoke:ui), günlük QA kapısı, sınırlar ve sıradaki adımlar |
 | [[preview]] | Önizleme (HTML/SVG/MD, localhost), Çalıştır (F5), çalıştırma ayarları |
 | [[extensions]] | Eklenti mağazası (Open VSX): tema yükleme, güncelleme |
 | [[search-palette]] | Komut paleti (Ctrl+P, `>`, `:`), proje araması |

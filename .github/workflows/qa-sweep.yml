@@ -32,7 +32,7 @@ jobs:
       - name: Bağımlılıkları kur
         run: npm ci --no-audit --no-fund
 
-      - name: Kalite kapılarını çalıştır (tsc, npm test, brain:check)
+      - name: Kalite kapılarını çalıştır (tsc, npm test, brain:check, smoke-ui)
         shell: bash
         run: node scripts/qa-sweep.mjs run --out qa-results.json
 

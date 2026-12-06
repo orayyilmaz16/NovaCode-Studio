@@ -460,3 +460,6 @@ Karar: Wiki içeriği `docs/wiki/` klasöründe tutulur (TR + EN, 10 sayfa + ken
 
 ## 06.12.2026 — Wiki yayını ve belge kapıları otomatik
 Karar (kurucu isteği): özellik değişince wiki, proje beyni ve `AGENT.md` Durum notu ajan tarafından otomatik güncellenir. (1) `doc-sync.mjs`: kod değişen turda `AGENT.md` kapısı; `[feat|breaking|security]` maddesinde `docs/wiki/` kapısı (ikisi de tek sefer engel, döngü yok). (2) Yayın: `wiki-sync.yml`, main'de `docs/wiki/**` değişince wiki deposuna aynalar (`GITHUB_TOKEN`, en az izin, SHA'lı checkout). Kaynak tek yerde (`docs/wiki/`); wiki'de elle düzenleme ezilir. Wiki kodu/veri taşımaz: KVKK etkisi yok, içerik herkese açık olduğundan gizli bilgi yazılmaz.
+
+## 06.12.2026 — Otomatik arayüz duman testi (smoke:ui)
+Karar: günlük `qa-sweep`'e `smoke-ui` kapısı eklendi: derlenmiş `dist/` gizli, sandbox'lı Electron'da açılır; çökme, yükleme hatası, konsol hatası, ErrorBoundary, boş arayüz hata; yavaş açılış, yatay taşma, adsız düğme uyarıdır. Neden Electron: yeni bağımlılık (Playwright vb.) gerekmez, hedef çalışma zamanıyla aynı Chromium. Veri toplamaz, ağa çıkmaz (KVKK etkisi yok). Uygulama içi çökme günlüğü ve dil/boyut matrisi bilinçli olarak ertelendi (KVKK kararı gerekir): [[qa-automation]].

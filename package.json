@@ -27,6 +27,7 @@
     "brain": "node scripts/brain.mjs",
     "brain:check": "node scripts/brain.mjs --check",
     "audit": "node scripts/audit-scan.mjs",
+    "smoke:ui": "electron scripts/smoke-ui.cjs",
     "audit:check": "node scripts/audit-scan.mjs --check",
     "health": "node scripts/health-monitor.mjs",
     "version:check": "node scripts/check-version.mjs",

@@ -106,6 +106,7 @@ export const GATE_TITLE = {
   tsc: "[auto] Tip kontrolü başarısız (tsc --noEmit)",
   tests: "[auto] Test takımı başarısız (npm test)",
   brain: "[auto] Belge ve i18n denetimi başarısız (brain:check)",
+  "smoke-ui": "[auto] Arayüz duman testi başarısız (smoke:ui)",
 };
 
 // Her kapı için etiket seti. autoFix yalnız mekanik kapılarda (belge/i18n); kod testleri insan işidir.

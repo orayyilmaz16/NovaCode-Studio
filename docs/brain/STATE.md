@@ -27,6 +27,7 @@
 | `brain` | `node scripts/brain.mjs` |
 | `brain:check` | `node scripts/brain.mjs --check` |
 | `audit` | `node scripts/audit-scan.mjs` |
+| `smoke:ui` | `electron scripts/smoke-ui.cjs` |
 | `audit:check` | `node scripts/audit-scan.mjs --check` |
 | `health` | `node scripts/health-monitor.mjs` |
 | `version:check` | `node scripts/check-version.mjs` |
@@ -227,7 +228,7 @@
 | `scripts/audit-scan.mjs` | 205 |
 | `scripts/auto-commit.mjs` | 238 |
 | `scripts/auto-fix-brain.mjs` | 100 |
-| `scripts/autopilot-lib.mjs` | 277 |
+| `scripts/autopilot-lib.mjs` | 278 |
 | `scripts/backfill-overlay.mjs` | 19 |
 | `scripts/brain.mjs` | 311 |
 | `scripts/check-bundle.mjs` | 35 |
@@ -242,9 +243,10 @@
 | `scripts/health-monitor.mjs` | 674 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/project-sync.mjs` | 75 |
-| `scripts/qa-sweep.mjs` | 102 |
+| `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release.mjs` | 300 |
 | `scripts/runtime-watch.mjs` | 55 |
+| `scripts/smoke-ui.cjs` | 89 |
 | `scripts/sprint-cadence.mjs` | 101 |
 | `scripts/top-docs.mjs` | 154 |
 
@@ -547,6 +549,7 @@
 | [[motion]] | `docs/brain/actions/motion.md` | Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili |
 | [[preview]] | `docs/brain/actions/preview.md` | HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları |
 | [[qa-agile]] | `docs/brain/actions/qa-agile.md` | QA ve çevik süreç: iş akışı, Hazır/Bitti tanımları, test seviyeleri, sprint takvimi, GitHub Project ve etiketler |
+| [[qa-automation]] | `docs/brain/actions/qa-automation.md` | Otomatik arayüz/çökme kalite sistemi: derlenmiş uygulamayı gizli Electron'da açan duman testi (smoke:ui), günlük QA taramasına kapı, bulgunun issue'ya dönüşmesi ve sıradaki adımlar |
 | [[release]] | `docs/brain/actions/release.md` | Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle |
 | [[remote-ssh]] | `docs/brain/actions/remote-ssh.md` | Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya bağlan, uzak klasörü Gezgin'de aç/düzenle/kaydet (SFTP), uzak terminal |
 | [[search-palette]] | `docs/brain/actions/search-palette.md` | Komut paleti (Ctrl+P / >), proje araması, satıra git |
