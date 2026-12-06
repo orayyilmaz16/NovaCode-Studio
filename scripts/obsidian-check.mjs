@@ -84,7 +84,7 @@ else {
 }
 for (const f of [".obsidian/core-plugins.json", ".obsidian/graph.json"]) if (existsSync(f)) readJson(f);
 const gi = existsSync(".gitignore") ? readFileSync(".gitignore", "utf8") : "";
-for (const g of MUST_GITIGNORE) if (!gi.split(/\r?\n/).some((l) => l.trim() === g || l.trim() === g.replace(/\.json$/, ".json"))) errors.push(`.gitignore'da ${g} yok (kişisel pencere durumu repoya sızar)`);
+for (const g of MUST_GITIGNORE) if (!gi.split(/\r?\n/).some((l) => l.trim() === g)) errors.push(`.gitignore'da ${g} yok (kişisel pencere durumu repoya sızar)`);
 // Kasa içinde izlenen kişisel/gizli dosya olmamalı
 const tracked = git("ls-files", "--", ".obsidian").split(/\r?\n/).filter(Boolean);
 for (const t of tracked) if (/workspace|cache|plugins\/.+\/data\.json|\.env/i.test(t)) errors.push(`izlenen kişisel/önbellek dosyası: ${t}`);
