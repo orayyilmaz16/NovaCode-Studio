@@ -1,4 +1,4 @@
-// Anonim analitik testi: istemci (electron-analytics.cjs) rıza/izin listesi/geri alma/günde bir gönderim, sunucu (server/analytics-server.mjs)
+// Anonim analitik testi: istemci (electron/app/analytics.cjs) rıza/izin listesi/geri alma/günde bir gönderim, sunucu (server/analytics-server.mjs)
 // katı doğrulama ve uçtan uca HTTP. Çalıştırma: node scripts/tests/analytics.test.cjs
 const fs = require('fs');
 const os = require('os');
@@ -11,7 +11,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-an-'));
 
 (async () => {
-  const { createAnalytics, normalizeEndpoint, EVENTS } = require('../../electron-analytics.cjs');
+  const { createAnalytics, normalizeEndpoint, EVENTS } = require('../../electron/app/analytics.cjs');
   const srv = await import(pathToFileURL(path.join(__dirname, '..', '..', 'server', 'analytics-server.mjs')).href);
 
   // ---- adres

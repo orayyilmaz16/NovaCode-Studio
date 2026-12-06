@@ -22,12 +22,12 @@ function runGit(args, cwd, { raw = false } = {}) {
 }
 let connected = true;
 const root = path.join(__dirname, '..', '..');
-require(path.join(root, 'electron-git.cjs')).register({
+require(path.join(root, 'electron/git/git.cjs')).register({
   runGit,
   github: { isConnected: () => connected },
   isValidPath: (p) => typeof p === 'string' && p.length > 0 && !p.includes('\0')
 });
-const H = require(path.join(root, 'electron-git-hunks.cjs'));
+const H = require(path.join(root, 'electron/git/git-hunks.cjs'));
 const call = (n, ...a) => handlers[n]({}, ...a);
 const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exitCode = 1; };
 

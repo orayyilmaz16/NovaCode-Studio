@@ -11,7 +11,7 @@ Module._load = function (req, ...rest) {
   if (req === 'electron') return new Proxy({ ipcMain: { handle: () => {}, on: () => {} } }, { get: (t, k) => (k in t ? t[k] : lenient) });
   return origLoad.call(this, req, ...rest);
 };
-const trust = require(path.join(__dirname, '..', '..', 'electron-trust.cjs'));
+const trust = require(path.join(__dirname, '..', '..', 'electron/security/trust.cjs'));
 
 const ok = (c, m) => { if (!c) process.exitCode = 1; console.log(c ? 'ok  ' : 'FAIL', m); };
 

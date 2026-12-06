@@ -3,7 +3,7 @@
 // sonuç HİÇ gönderilmez. Amaç: arama terimi üretmek. Yer: yalnız bu bilgisayar (loopback; çağıran taban adresi doğrular), saklanmaz, 3. tarafa gitmez.
 // Arama kendisi yerelde yapılır (search:smart); model yalnız "hangi sözcükleri arayayım" sorusunu yanıtlar.
 
-const { pickCommitModel } = require('./electron-ai-commit.cjs');
+const { pickCommitModel } = require('./ai-commit.cjs');
 
 const MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,99}$/;
 const TERM_RE = /^[\p{L}\p{N}_.$\/-][\p{L}\p{N}_.$\/ -]{0,58}[\p{L}\p{N}_.$\/-]$/u;

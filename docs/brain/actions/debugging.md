@@ -10,7 +10,7 @@ triggers: ["debug", "hata ayıklama", "kesme noktası", "breakpoint", "F5", "ins
 ## Mimari
 | Parça | Dosya | Görev |
 |---|---|---|
-| Ana süreç | `electron-debug.cjs` | V8 Inspector'a CDP ile (`ws`) bağlanır. Programı `process.execPath` + `ELECTRON_RUN_AS_NODE=1` + `--inspect-brk=0` ile başlatır (rastgele kapı, yalnız 127.0.0.1) |
+| Ana süreç | `electron/dev/debug.cjs` | V8 Inspector'a CDP ile (`ws`) bağlanır. Programı `process.execPath` + `ELECTRON_RUN_AS_NODE=1` + `--inspect-brk=0` ile başlatır (rastgele kapı, yalnız 127.0.0.1) |
 | IPC | `dbg:start|stop|setBreakpoints|resume|stepOver|stepInto|stepOut|pause|scopes|properties|evaluate` | Hepsi açık (explicit) işleyici; olay: `dbg:event` (paused, resumed, output, exit, bpVerified) |
 | Durum | `src/services/debugStore.ts` | Renderer deposu; `initDebug(root)` |
 | Editör | `src/services/debugEditor.ts` | Oluk (glyph) kesme noktası, F9, duraklanan satır vurgusu |

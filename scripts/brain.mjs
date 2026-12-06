@@ -79,7 +79,9 @@ function fileTable(title, files) {
   return `### ${title}\n| Dosya | Satır |\n|---|---|\n${rows}\n`;
 }
 
-const mainFiles = listFiles(".", /^electron-.*\.cjs$/).map((p) => p.replace(/^\.\//, ""));
+// Ana süreç dosyaları: kökte giriş (main, preload), electron/<konu>/ altında modüller
+const walkCjs = (dir) => readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkCjs(`${dir}/${e.name}`) : /\.cjs$/.test(e.name) ? [`${dir}/${e.name}`] : []));
+const mainFiles = [...listFiles(".", /^electron-.*\.cjs$/).map((p) => p.replace(/^\.\//, "")), ...(existsSync(join(ROOT, "electron")) ? walkCjs("electron").sort() : [])];
 const mainSrc = mainFiles.map((f) => ({ f, text: read(f) }));
 const handles = new Map(); // kanal -> dosya
 const sends = new Set();

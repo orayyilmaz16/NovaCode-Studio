@@ -13,9 +13,9 @@ Module._load = function (req, ...rest) {
   if (req === 'electron') return new Proxy({ ipcMain: { handle: () => {}, on: () => {} } }, { get: (t, k) => (k in t ? t[k] : lenient) });
   return origLoad.call(this, req, ...rest);
 };
-const { _test } = require(path.join(__dirname, '..', '..', 'electron-ai.cjs'));
-const { McpHost, TOOLS } = require('../../electron-mcp-host.cjs');
-const { McpManager } = require('../../electron-mcp.cjs');
+const { _test } = require(path.join(__dirname, '..', '..', 'electron/ai/ai.cjs'));
+const { McpHost, TOOLS } = require('../../electron/mcp/mcp-host.cjs');
+const { McpManager } = require('../../electron/mcp/mcp.cjs');
 
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };

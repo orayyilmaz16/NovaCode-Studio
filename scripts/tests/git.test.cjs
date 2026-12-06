@@ -21,7 +21,7 @@ function runGit(args, cwd, { raw = false } = {}) {
   });
 }
 let connected = true;
-require(process.argv[2] || require('path').join(__dirname, '..', '..', 'electron-git.cjs')).register({
+require(process.argv[2] || require('path').join(__dirname, '..', '..', 'electron/git/git.cjs')).register({
   runGit,
   github: { isConnected: () => connected },
   isValidPath: (p) => typeof p === 'string' && p.length > 0 && !p.includes('\0')

@@ -1,6 +1,6 @@
 'use strict';
 // Gerçek terminal (PTY): Windows'ta ConPTY, diğerlerinde pty. vim/htop gibi tam ekran programlar, gerçek Ctrl+C, renk, yeniden boyutlandırma.
-// Klasik (boru tabanlı) terminal `electron-term.cjs` içinde kalır; bu modül yanına eklenir.
+// Klasik (boru tabanlı) terminal `electron/terminal/term.cjs` içinde kalır; bu modül yanına eklenir.
 //
 // Güvenlik: yalnız izinli kabuklar (PowerShell/pwsh, CMD, Git Bash; diğer sistemlerde kullanıcının kabuğu); çalışma klasörü açık çalışma klasörü içinde olmalı;
 // kimlik yalnız [a-z0-9-]{1,40}; yazma boyutu ve oturum sayısı sınırlı. Renderer rastgele program çalıştıramaz, yalnız kabuk oturumu açar.
@@ -9,7 +9,7 @@ const { ipcMain } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
-const { killTree, killTreeSync } = require('./electron-paths.cjs');
+const { killTree, killTreeSync } = require('../security/paths.cjs');
 
 let lib = null; // null: denenmedi, false: yok
 const loadLib = () => {
@@ -137,7 +137,7 @@ function register({ getWindow, isValidPath, ssh }) {
     if (typeof r.shell !== 'string' || r.shell.length > 120) return { success: false, error: 'invalid-shell' };
     if (sessions.has(r.id)) return { success: false, error: 'exists' };
     if (sessions.size >= MAX_SESSIONS) return { success: false, error: 'too-many' };
-    // Uzak kabuk (SSH): `ssh:<anaId>` profili; bağlantı electron-ssh.cjs'te, çıktı aynı pty:data/pty:exit olaylarıyla akar
+    // Uzak kabuk (SSH): `ssh:<anaId>` profili; bağlantı electron/remote/ssh.cjs'te, çıktı aynı pty:data/pty:exit olaylarıyla akar
     if (r.shell.startsWith('ssh:')) {
       const hostId = r.shell.slice(4);
       if (!ssh || !ID_RE.test(hostId) || ssh.activeHostId() !== hostId) return { success: false, error: 'invalid-shell' };

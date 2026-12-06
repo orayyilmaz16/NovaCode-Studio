@@ -10,16 +10,16 @@ const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
 const { execFile } = require('child_process');
-const github = require('./electron-github.cjs');
-const secrets = require('./electron-secrets.cjs');
-const { createGuards, isValidPath } = require('./electron-paths.cjs');
-const { createIgnoreMatcher } = require('./electron-gitignore.cjs');
-const localHistory = require('./electron-history.cjs').create({
+const github = require('./electron/git/github.cjs');
+const secrets = require('./electron/security/secrets.cjs');
+const { createGuards, isValidPath } = require('./electron/security/paths.cjs');
+const { createIgnoreMatcher } = require('./electron/git/gitignore.cjs');
+const localHistory = require('./electron/workspace/history.cjs').create({
   userDataDir: app.getPath('userData'),
   getRoot: () => workspaceRoot,
   isInside: (p) => withinWorkspace(p)
 });
-const preview = require('./electron-preview.cjs');
+const preview = require('./electron/workspace/preview.cjs');
 
 // Önizleme ayrı köken (S-01): `nova-preview://` şeması 'ready' öncesi kaydedilmeli; içerik app.whenReady içinde sunulur.
 protocol.registerSchemesAsPrivileged([preview.PREVIEW_SCHEME_REGISTRATION]);
@@ -35,7 +35,7 @@ const approvedFiles = new Set(); // diyalogla açılan dosyalar (çalışma klas
 const approvalKey = (p) => path.resolve(p).toLowerCase();
 let workspaceRoot = ''; // açık çalışma klasörü (arama ve yapay zekâ araçları yalnız bunun içinde çalışır)
 
-// Yol doğrulama (gerçek yol/symlink çözümlü): electron-paths.cjs, testi scripts/tests/paths.test.cjs
+// Yol doğrulama (gerçek yol/symlink çözümlü): electron/security/paths.cjs, testi scripts/tests/paths.test.cjs
 const guards = createGuards(() => workspaceRoot);
 const { withinWorkspace } = guards;
 const insideWorkspace = (p) => guards.insideWorkspace(p, true);
@@ -358,7 +358,7 @@ const fromMain = (e) => mainWindow && !mainWindow.isDestroyed() && e.sender === 
 
 // Yerel çökme günlüğü (QA): yalnız bu cihazda, ağa gitmez, kişisel veri yazılmaz; Ayarlar → Hakkında'dan görülür/silinir.
 // Ayrıntı ve KVKK: docs/brain/actions/qa-automation.md
-const crashLog = require('./electron-crashlog.cjs').create({ dir: app.getPath('userData'), version: app.getVersion(), platform: process.platform });
+const crashLog = require('./electron/app/crashlog.cjs').create({ dir: app.getPath('userData'), version: app.getVersion(), platform: process.platform });
 // Monitor yalnız gözlemler: Electron'un varsayılan çökme davranışını DEĞİŞTİRMEZ (işlenmeyen söz reddi de buradan geçer).
 process.on('uncaughtExceptionMonitor', (err) => crashLog.record('main-exception', err));
 // Electron ana sürecinde işlenmeyen söz reddi çökme üretmez, yalnız uyarı basar (Monitor görmez): ayrıca kaydedilir, uyarı korunur.
@@ -366,8 +366,11 @@ process.on('unhandledRejection', (reason) => {
   crashLog.record('main-exception', reason instanceof Error ? reason : { name: 'UnhandledRejection', message: String(reason) });
   console.warn('[unhandledRejection]', reason);
 });
-app.on('render-process-gone', (_e, _wc, details) => crashLog.record('render-gone', details));
-app.on('child-process-gone', (_e, details) => crashLog.record('child-gone', details));
+// Uygulama kapanırken alt süreçlerin düşmesi çökme değildir (before-quit sonrası kayıt yok); dışarıdan sonlandırma crashlog içinde elenir.
+let appQuittingForLog = false;
+app.on('before-quit', () => { appQuittingForLog = true; });
+app.on('render-process-gone', (_e, _wc, details) => { if (!appQuittingForLog) crashLog.record('render-gone', details); });
+app.on('child-process-gone', (_e, details) => { if (!appQuittingForLog) crashLog.record('child-gone', details); });
 const CRASH_REPORT_KINDS = new Set(['renderer-error', 'renderer-rejection', 'render-boundary']);
 ipcMain.on('crashlog:report', (e, kind, info) => {
   if (!fromMain(e) || !CRASH_REPORT_KINDS.has(kind)) return;
@@ -379,7 +382,7 @@ ipcMain.handle('crashlog:clear', (e) => { if (fromMain(e)) crashLog.clear(); ret
 
 // Uzak çalışma alanı (SSH/SFTP): sanal yol `ssh://<ana>/<yol>`. Uzak klasör açıkken yerel çalışma klasörü boştur:
 // yerel git/LSP/arama/yapay zekâ araçları kapalı kalır (güvenli varsayılan). Ayrıntı: docs/brain/actions/remote-ssh.md
-const ssh = require('./electron-ssh.cjs').create({
+const ssh = require('./electron/remote/ssh.cjs').create({
   getWindow: () => mainWindow,
   userDataDir: app.getPath('userData'),
   ignoredDirs: IGNORED_DIRS,
@@ -732,13 +735,13 @@ ipcMain.handle('app:reveal', async (_event, target) => {
 // Kabuk kullanılmaz (execFile): argümanlar doğrudan git'e gider, enjeksiyon olmaz.
 // Güvenilmeyen depodaki .git/config kod çalıştırmasın diye (S-07): fsmonitor kapalı, sayfalayıcı `cat`, ext:: aktarımı yasak,
 // ssh komutu ortamdan ya da düz `ssh` (depodaki core.sshCommand yok sayılır; GIT_SSH_COMMAND yapılandırmadan önceliklidir).
-const trustModule = require('./electron-trust.cjs');
+const trustModule = require('./electron/security/trust.cjs');
 const GIT_SAFE_ARGS = ['-c', 'core.fsmonitor=false', '-c', 'core.pager=cat', '-c', 'protocol.ext.allow=never'];
 async function runGitCommand(args, cwd, { auth = false, raw = false, timeout = 120000 } = {}) {
   if (!isValidPath(cwd) || !(await pathExists(cwd))) {
     return { success: false, stdout: '', stderr: 'Geçersiz depo yolu.' };
   }
-  // Güvenilmeyen klasörde (kısıtlı mod) yalnız okuma komutları çalışır; hook/filtre/harici fark kapalıdır (electron-trust.cjs).
+  // Güvenilmeyen klasörde (kısıtlı mod) yalnız okuma komutları çalışır; hook/filtre/harici fark kapalıdır (electron/security/trust.cjs).
   const gate = trustModule.gateGit(args, workspaceRoot || cwd, trustModule.isTrusted(workspaceRoot));
   if (!gate.allow) return { success: false, stdout: '', stderr: gate.error };
   args = gate.args;
@@ -762,7 +765,7 @@ async function runGitCommand(args, cwd, { auth = false, raw = false, timeout = 1
   });
 }
 
-const gitModule = require('./electron-git.cjs');
+const gitModule = require('./electron/git/git.cjs');
 secrets.register();
 
 // Başlık çubuğunu arayüz kendisi çizer (WindowControls); burada yalnız pencere zemin rengi temaya uydurulur.
@@ -783,21 +786,21 @@ gitModule.register({ runGit: runGitCommand, github, isValidPath: withinWorkspace
 trustModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
 
 // ----------------------------------------------------
-// Entegre terminal: çoklu kabuk oturumları (electron-term.cjs)
+// Entegre terminal: çoklu kabuk oturumları (electron/terminal/term.cjs)
 // ----------------------------------------------------
 // Klasik terminal de gerçek terminal gibi çalışma klasörü dışında oturum açamaz (S-23).
-const termModule = require('./electron-term.cjs');
+const termModule = require('./electron/terminal/term.cjs');
 termModule.register({ getWindow: () => mainWindow, isValidPath: withinWorkspace });
-// Gerçek terminal (PTY, xterm.js ile): çalışma klasörü dışında oturum açılamaz (electron-pty.cjs)
-const ptyModule = require('./electron-pty.cjs');
+// Gerçek terminal (PTY, xterm.js ile): çalışma klasörü dışında oturum açılamaz (electron/terminal/pty.cjs)
+const ptyModule = require('./electron/terminal/pty.cjs');
 ptyModule.register({ getWindow: () => mainWindow, isValidPath: withinWorkspace, ssh });
 ssh.register();
 
 // Arama (Ctrl+P / Ctrl+Shift+F)
-require('./electron-search.cjs').register({ getRoot: () => workspaceRoot });
+require('./electron/workspace/search.cjs').register({ getRoot: () => workspaceRoot });
 
 // Kullanıcı snippet'leri (F-06): çalışma klasörü .nova/snippets.json + genel dosya (userData)
-require('./electron-snippets.cjs').register({ getRoot: () => workspaceRoot, userDataDir: app.getPath('userData'), isInside: insideWorkspace, fromMain });
+require('./electron/workspace/snippets.cjs').register({ getRoot: () => workspaceRoot, userDataDir: app.getPath('userData'), isInside: insideWorkspace, fromMain });
 // Yerel geçmiş IPC (F-07); anlık görüntü kancası fs:writeFile / fs:deleteItem içinde
 localHistory.register({ ipcMain, fromMain });
 
@@ -814,24 +817,24 @@ let deferredLoaded = false;
 function registerDeferredModules() {
   if (deferredLoaded) return;
   deferredLoaded = true;
-  require('./electron-ext.cjs').register();
-  require('./electron-update.cjs').register({ getWindow: () => mainWindow });
-  require('./electron-analytics.cjs').register({ app, ipcMain, net }); // anonim, rızaya bağlı sayaç (docs/brain/actions/analytics.md)
-  testrunModule = require('./electron-testrun.cjs');
+  require('./electron/workspace/ext.cjs').register();
+  require('./electron/app/update.cjs').register({ getWindow: () => mainWindow });
+  require('./electron/app/analytics.cjs').register({ app, ipcMain, net }); // anonim, rızaya bağlı sayaç (docs/brain/actions/analytics.md)
+  testrunModule = require('./electron/dev/testrun.cjs');
   testrunModule.register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, isTrusted: () => trustModule.isTrusted(workspaceRoot) });
-  debugModule = require('./electron-debug.cjs');
+  debugModule = require('./electron/dev/debug.cjs');
   debugModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
-  require('./electron-ports.cjs').register(); // Bağlantı noktaları sekmesi (yerel dinleyen portlar)
-  lspModule = require('./electron-lsp.cjs');
+  require('./electron/terminal/ports.cjs').register(); // Bağlantı noktaları sekmesi (yerel dinleyen portlar)
+  lspModule = require('./electron/dev/lsp.cjs');
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
-  const { McpOAuth } = require('./electron-mcp-oauth.cjs');
-  const oauth = new McpOAuth({ openUrl: async (u) => openExternalSafe(u), store: require('./electron-mcp-store.cjs').createStore({ app, safeStorage }) });
-  mcpManager = require('./electron-mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth, sample: (r) => aiModule.sampleOnce(r), sampleVision: () => aiModule.sampleVision() });
+  const { McpOAuth } = require('./electron/mcp/mcp-oauth.cjs');
+  const oauth = new McpOAuth({ openUrl: async (u) => openExternalSafe(u), store: require('./electron/mcp/mcp-store.cjs').createStore({ app, safeStorage }) });
+  mcpManager = require('./electron/mcp/mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth, sample: (r) => aiModule.sampleOnce(r), sampleVision: () => aiModule.sampleVision() });
   mcpManager.reload();
   mcpManager.startAll().catch(() => {}); // kullanıcı + güvenilen çalışma klasörü sunucuları; hata biri diğerini durdurmaz
-  aiModule = require('./electron-ai.cjs');
+  aiModule = require('./electron/ai/ai.cjs');
   aiModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot, runGit: runGitCommand, github, isValidPath: withinWorkspace, getMcp: () => mcpManager });
-  mcpHost = require('./electron-mcp-host.cjs').register({ ipcMain, userDir: app.getPath('userData'), getRoot: () => workspaceRoot, runTool: aiModule._test.runTool, approve: (i) => mcpManager.approveUi(i) });
+  mcpHost = require('./electron/mcp/mcp-host.cjs').register({ ipcMain, userDir: app.getPath('userData'), getRoot: () => workspaceRoot, runTool: aiModule._test.runTool, approve: (i) => mcpManager.approveUi(i) });
 }
 
 // ----------------------------------------------------

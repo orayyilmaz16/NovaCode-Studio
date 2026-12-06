@@ -6,10 +6,10 @@ const os = require('os');
 const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
-const { McpManager } = require('../../electron-mcp.cjs');
-const { McpOAuth, isPrivateHost, b64u } = require('../../electron-mcp-oauth.cjs');
-const { createStore } = require('../../electron-mcp-store.cjs');
-const { createGuard } = require('../../electron-netguard.cjs');
+const { McpManager } = require('../../electron/mcp/mcp.cjs');
+const { McpOAuth, isPrivateHost, b64u } = require('../../electron/mcp/mcp-oauth.cjs');
+const { createStore } = require('../../electron/mcp/mcp-store.cjs');
+const { createGuard } = require('../../electron/security/netguard.cjs');
 
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };

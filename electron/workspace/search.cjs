@@ -2,7 +2,7 @@
 const { ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { createGuards } = require('./electron-paths.cjs');
+const { createGuards } = require('../security/paths.cjs');
 
 const IGNORED = new Set(['.git', 'node_modules', 'dist', 'release', '.vscode', '.idea', '.venv', '__pycache__', '.next', 'coverage']);
 const MAX_FILES = 20000;

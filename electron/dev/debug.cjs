@@ -12,8 +12,8 @@ const path = require('path');
 const fs = require('fs');
 const { fileURLToPath, pathToFileURL } = require('url');
 const WebSocket = require('ws');
-const { safeEnv, killTree, killTreeSync } = require('./electron-paths.cjs');
-const trust = require('./electron-trust.cjs');
+const { safeEnv, killTree, killTreeSync } = require('../security/paths.cjs');
+const trust = require('../security/trust.cjs');
 
 let api = { getWindow: () => null, getRoot: () => '' };
 let sess = null; // { child, ws, nextId, pending, scripts, frames, bpIds, exited }

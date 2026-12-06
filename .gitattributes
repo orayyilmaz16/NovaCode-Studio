@@ -1,3 +1,23 @@
 # Sunucu kurulum betikleri Linux bash ile çalışır: Windows çıkışında bile LF kalmalı
 *.sh text eol=lf
 server/**/Caddyfile text eol=lf
+
+# Satır sonu: metin dosyaları depoda LF tutulur (Windows'ta autocrlf farkı diff ve "LF will be replaced by CRLF" gürültüsü üretmesin)
+* text=auto
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
+
+# İkili dosyalar dokunulmadan kalır
+*.png binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary

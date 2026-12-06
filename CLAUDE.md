@@ -15,8 +15,11 @@ Güncel sürüm: **v1.19.2** (patch, 06.12.2026) · notlar: `release-notes/v1.19
 
 ## Harita (önce buraya bak, tüm repoyu tarama)
 - **Proje beyni:** `docs/brain/BRAIN.md` — okuma sırası, aksiyon oyun kitapları (`docs/brain/actions/`), karar günlüğü; `docs/brain/STATE.md` koddan otomatik üretilir (`npm run brain`, doğrulama `npm run brain:check`). İşe başlarken uygun aksiyon dosyasını oku, bitince `writes` listesini güncelle.
-- `electron-main.cjs`, `electron-preload.cjs`, `electron-git.cjs`, `electron-github.cjs` — ana süreç, dosya sistemi, watcher, IPC, git/GitHub, terminal, sandbox
-- `electron-ai.cjs` (AI motoru + ajan araçları), `electron-ext.cjs` (eklenti mağazası, Open VSX), `electron-search.cjs` (dosya/metin arama) — ayrıntı: `docs/brain/actions/ai-assistant.md`, `extensions.md`, `search-palette.md`
+- `electron-main.cjs` (ana süreç, pencere, IPC kaydı) ve `electron-preload.cjs` (köprü) **kökte**; modüller `electron/<konu>/` altında (yeni modül = doğru konu klasörü, `package.json` `build.files` glob'u `electron/**/*.cjs` kapsar, listeye elle ekleme yok; `scripts/tests/electron-layout.test.cjs` denetler):
+  - `ai/` (AI motoru + ajan araçları, commit, arama) · `git/` (git, blok sahneleme, GitHub, .gitignore) · `mcp/` (MCP istemci, host, OAuth, depo) · `remote/` (SSH/SFTP)
+  - `terminal/` (boru terminali, PTY, bağlantı noktaları) · `dev/` (hata ayıklayıcı, LSP, test çalıştırma) · `workspace/` (arama, yerel geçmiş, snippet, metin tamponu, önizleme, eklenti mağazası/Open VSX)
+  - `security/` (yol doğrulama, sırlar, gizli dosyalar, güven, ağ koruması) · `app/` (güncelleme, analitik, yerel çökme günlüğü)
+  - ayrıntı: `docs/brain/actions/ai-assistant.md`, `extensions.md`, `search-palette.md`
 - `src/App.tsx` — kabuk, durum yönetimi
 - `src/components/` — EditorArea, FileTree, GitPanel, Terminal, AIAssistant, Preview, LandingPage, SplashScreen
 - `server/sync-server.mjs` — açık kaynak Yjs senkron sunucusu (kendi sunucunda, `NOVA_SYNC_TOKEN` zorunlu, `npm run sync:server`)

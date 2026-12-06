@@ -29,7 +29,7 @@ function getClientId() {
   } catch { /* yapılandırma yok */ }
   // Uygulama sahibi, herkese açık (gizli olmayan) Client ID'yi package.json içine bir kez yazar.
   try {
-    const id = require('./package.json').novaGithubClientId;
+    const id = require('../../package.json').novaGithubClientId;
     return typeof id === 'string' ? id.trim() : '';
   } catch {
     return '';

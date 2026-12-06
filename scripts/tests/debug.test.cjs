@@ -28,7 +28,7 @@ fs.writeFileSync(script, [
   ''
 ].join('\n'));
 
-const dbg = require(path.join(__dirname, '..', '..', 'electron-debug.cjs'));
+const dbg = require(path.join(__dirname, '..', '..', 'electron/dev/debug.cjs'));
 dbg.register({
   getWindow: () => ({ isDestroyed: () => false, webContents: { send: (c, p) => events.push(p) } }),
   getRoot: () => root
@@ -45,7 +45,7 @@ const nextPause = async () => { const i = events.findIndex((e) => e.type === 'pa
 
 (async () => {
   // --- çalışma klasörü güveni: güvenilmeyen klasörde hata ayıklayıcı başlamaz ---
-  const trust = require(path.join(__dirname, '..', '..', 'electron-trust.cjs'));
+  const trust = require(path.join(__dirname, '..', '..', 'electron/security/trust.cjs'));
   const trustDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-dbg-trust-'));
   trust._test.setStoreDir(trustDir);
   ok((await call('dbg:start', { file: script })).error === 'trust-required', 'güvenilmeyen klasörde hata ayıklayıcı başlamaz');

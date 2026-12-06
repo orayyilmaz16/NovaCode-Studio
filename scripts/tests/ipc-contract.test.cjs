@@ -19,7 +19,9 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const PRELOAD = 'electron-preload.cjs';
-const mainFiles = fs.readdirSync(ROOT).filter((f) => /^electron-.*\.cjs$/.test(f) && f !== PRELOAD).sort();
+// Ana süreç dosyaları: kökte electron-main.cjs, electron/<konu>/ altında modüller (preload hariç)
+const walkCjs = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkCjs(`${dir}/${e.name}`) : /\.cjs$/.test(e.name) ? [`${dir}/${e.name}`] : []));
+const mainFiles = [...fs.readdirSync(ROOT).filter((f) => /^electron-.*\.cjs$/.test(f) && f !== PRELOAD), ...walkCjs('electron')].sort();
 
 // Kanal çağrısı: name( 'kanal' ... ) — tek/çift tırnak ya da backtick, çok satırlı çağrılar dahil
 const LITERAL_CALL = (name) => new RegExp(`${name}\\(\\s*(['"\`])([^'"\`\\n]+)\\1`, 'g');

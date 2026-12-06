@@ -1,5 +1,5 @@
 // Anonim kullanım sayacı (renderer tarafı). Ağ isteği YOK: yalnız izinli olay adını ana sürece iletir; sayma, saklama ve gönderim
-// electron-analytics.cjs içindedir (rıza yoksa hiçbir şey sayılmaz). Kural ve KVKK: docs/brain/actions/analytics.md
+// electron/app/analytics.cjs içindedir (rıza yoksa hiçbir şey sayılmaz). Kural ve KVKK: docs/brain/actions/analytics.md
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 // Dil olayları: açılan dosyanın dili (Monaco kimliği → sabit liste; dışındakiler `lang_other`). İçerik/ad/yol asla olay olmaz.

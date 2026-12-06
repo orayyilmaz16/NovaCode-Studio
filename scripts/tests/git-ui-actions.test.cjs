@@ -60,7 +60,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     ok(!/renderFilesLegacy|data-unused-marker/.test(panel), 'geçici/artık kod kalmadı');
 
     // ---------- IPC zinciri: ana süreç ↔ preload ↔ tipler ----------
-    const main = read('electron-git.cjs');
+    const main = read('electron/git/git.cjs');
     const preload = read('electron-preload.cjs');
     const types = read('src/types.ts');
     const chans = [['git:publishBranch', 'gitPublishBranch'], ['git:revert', 'gitRevert'], ['git:cherryPick', 'gitCherryPick']];

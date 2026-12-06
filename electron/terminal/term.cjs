@@ -4,7 +4,7 @@
 const { app, ipcMain } = require('electron');
 const fs = require('fs');
 const { execFileSync, spawn } = require('child_process');
-const { killTree, killTreeSync } = require('./electron-paths.cjs');
+const { killTree, killTreeSync } = require('../security/paths.cjs');
 
 const MAX_SESSIONS = 12;
 const ID_RE = /^[a-z0-9-]{1,40}$/;

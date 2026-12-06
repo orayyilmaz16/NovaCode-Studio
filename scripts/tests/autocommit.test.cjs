@@ -19,6 +19,17 @@ for (const [p, risky] of Object.entries({
 })) ok(RISKY.test(p) === risky, `${p} → ${risky ? 'riskli' : 'izinli'}`);
 
 // ---- kaynak koruması: harcanmış daldan çıkış stash'siz denenir, yedek yolda indeks sıfırlanır
+// çakışma kapısı: işaret bulunan ya da birleşmemiş dosya commit edilmez
+ok(/CONFLICT_MARK\.test\(readFileSync/.test(src) && /Auto-commit DURDU: çözülmemiş çakışma/.test(src), 'çözülmemiş çakışma commit edilmez');
+{
+  const cm = /const CONFLICT_MARK = (\/.*\/m);/.exec(src);
+  ok(!!cm, 'CONFLICT_MARK bulundu');
+  if (cm) {
+    const re = eval(cm[1]);
+    ok(re.test('a\n<<<<<<< Updated upstream\nb') && re.test('x\n>>>>>>> Stashed changes\n'), 'satır başı çakışma işareti yakalanır');
+    ok(!re.test('metin `>>>>>>> Stashed changes` satır ortasında') && !re.test('=======') && !re.test('a <<<<<<< b'), 'satır ortasındaki söz ve ======= tek başına yakalanmaz');
+  }
+}
 ok(/tryGit\("switch", "-q", "main"\)\s*!==\s*null/.test(src), 'harcanmış daldan önce stash\'siz geçiş denenir');
 ok(/tryGit\("reset", "-q"\);\s*git\("stash"/.test(src), 'stash yedeğinden önce indeks sıfırlanır (intent-to-add kalıntısı)');
 ok(/update-index", "--chmod=\+x"/.test(src), '.sh dosyalarına yürütme biti verilir');

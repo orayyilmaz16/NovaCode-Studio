@@ -12,8 +12,8 @@ const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL, fileURLToPath } = require('url');
-const { safeEnv, killTreeSync } = require('./electron-paths.cjs');
-const trust = require('./electron-trust.cjs');
+const { safeEnv, killTreeSync } = require('../security/paths.cjs');
+const trust = require('../security/trust.cjs');
 
 const SERVERS = {
   python: [{ name: 'pyright', cmd: 'pyright-langserver', args: ['--stdio'], hint: 'npm install -g pyright' }, { name: 'pylsp', cmd: 'pylsp', args: [], hint: 'pip install python-lsp-server' }],

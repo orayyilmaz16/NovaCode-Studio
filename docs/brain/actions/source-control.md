@@ -9,7 +9,7 @@ triggers: ["fark", "diff", "dal seçici", "branch", "merge", "birleştir", "stas
 
 Hesap/PR/eşzamanlama temeli için [[git-github]]. Bu dosya Git panelinin VS Code tarzı genişlemesini ve Sorunlar sistemini anlatır.
 
-## Git arka ucu (`electron-git.cjs`)
+## Git arka ucu (`electron/git/git.cjs`)
 Tüm komutlar `execFile` + argüman dizisi; `guard()` GitHub bağlantısını ve depo yolunu denetler. Yeni kanallar:
 | Kanal | Ne yapar | Güvenlik |
 |---|---|---|

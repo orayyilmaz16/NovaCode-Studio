@@ -29,7 +29,8 @@ const walk = (dir, re, out = []) => {
 };
 const read = (p) => readFileSync(join(ROOT, p), "utf8").replace(/\r\n/g, "\n");
 
-const MAIN = readdirSync(ROOT).filter((f) => /^electron-.*\.cjs$/.test(f));
+// Ana süreç: kökteki giriş dosyaları (main, preload) + electron/ altındaki tüm modüller
+const MAIN = [...readdirSync(ROOT).filter((f) => /^electron-.*\.cjs$/.test(f)), ...walk("electron", /\.cjs$/)];
 const SRC = walk("src", /\.(ts|tsx)$/);
 const SERVER = walk("server", /\.(mjs|cjs|js)$/);
 const ALL_CODE = [...MAIN, ...SRC, ...SERVER];

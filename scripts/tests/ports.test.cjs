@@ -15,7 +15,7 @@ Module._load = function (req, ...rest) {
   return origLoad.call(this, req, ...rest);
 };
 const root = path.join(__dirname, '..', '..');
-const P = require(path.join(root, 'electron-ports.cjs'));
+const P = require(path.join(root, 'electron/terminal/ports.cjs'));
 const { parseNetstat, parseTasklist, parseSs, parseLsof, splitAddr } = P._test;
 
 const listen = (port = 0) => new Promise((res) => { const s = net.createServer(); s.listen(port, '127.0.0.1', () => res(s)); });

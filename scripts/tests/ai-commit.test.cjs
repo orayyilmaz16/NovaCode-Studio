@@ -6,7 +6,7 @@ const path = require('path');
 const http = require('http');
 const { execFile, execFileSync } = require('child_process');
 
-const C = require(path.join(__dirname, '..', '..', 'electron-ai-commit.cjs'));
+const C = require(path.join(__dirname, '..', '..', 'electron/ai/ai-commit.cjs'));
 const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exitCode = 1; };
 
 function runGit(args, cwd, { raw = false } = {}) {

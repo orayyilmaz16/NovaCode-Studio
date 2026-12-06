@@ -1,7 +1,7 @@
 // Metin buffer'ı (piece table) testleri: basit metin modeline karşı rastgele (fuzz) düzenleme, atomiklik, geri alma/yineleme, satır düzenleme.
 // Çalıştırma: node scripts/tests/textbuffer.test.cjs
 const path = require('path');
-const { TextBuffer } = require(path.join(__dirname, '..', '..', 'electron-textbuffer.cjs'));
+const { TextBuffer } = require(path.join(__dirname, '..', '..', 'electron/workspace/textbuffer.cjs'));
 
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };

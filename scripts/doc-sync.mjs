@@ -8,7 +8,7 @@
 //   node scripts/doc-sync.mjs check    → yalnız denetim, sonucu yazdırır (elle/test için; hiçbir şeyi değiştirmez).
 //
 // Davranış (stop):
-//  - Kod değişmişse (src/, electron-*, server/, scripts/, .github/) ve gereken belge güncellenmemişse tur BİR KEZ engellenir
+//  - Kod değişmişse (src/, electron-*, electron/, server/, scripts/, .github/) ve gereken belge güncellenmemişse tur BİR KEZ engellenir
 //    (decision: block); Claude eksik belgeyi yazıp tekrar bitirir. İkinci kez (stop_hook_active) engellenmez: döngü yok, eksik günlüğe işlenir.
 //  - Engellenirse auto-commit çalışmaz (yarım belgeli commit çıkmaz); belgeler tamamlanınca sonraki Stop'ta gider.
 //  - Günlüğe istem METNİ yazılmaz (gizli bilgi/kişisel veri riski, KVKK); yalnız dosya yolları, alanlar ve belge durumu.
@@ -28,33 +28,33 @@ const tryRun = (cmd, args) => { try { return run(cmd, args); } catch { return ""
 const RISKY = /(^|\/)(\.env(\..*)?|.*\.(pem|key|pfx|p12)|id_rsa.*|credentials.*)$/i;
 
 // ---------- Sınıflandırma ----------
-const isCode = (f) => /^(src\/|server\/|electron-[^/]+\.cjs$|scripts\/|\.github\/)/.test(f);
-const isUi = (f) => /^(src\/|electron-[^/]+\.cjs$|server\/)/.test(f) && !/\.test\.[cm]?[jt]sx?$/.test(f);
+const isCode = (f) => /^(src\/|server\/|electron-[^/]+\.cjs$|electron\/|scripts\/|\.github\/)/.test(f);
+const isUi = (f) => /^(src\/|electron-[^/]+\.cjs$|electron\/|server\/)/.test(f) && !/\.test\.[cm]?[jt]sx?$/.test(f);
 const isGenerated = (f) => f === "docs/brain/STATE.md" || f === "docs/brain/AUDIT.md" || f === "docs/brain/DOCKER.md" || f === LOG;
 const isDoc = (f) => /^(CHANGELOG\.md|AGENT\.md|CLAUDE\.md|docs\/brain\/.+\.md|docs\/wiki\/.+\.md)$/.test(f) && !isGenerated(f);
 const isBrainDoc = (f) => /^(AGENT\.md|CLAUDE\.md|docs\/brain\/(actions\/.+|DECISIONS|PROJECT|BRAIN)\.md)$/.test(f);
 
 // Yol → aksiyon dosyası (öneri için). İlk eşleşen kazanır.
 const AREAS = [
-  [/aiCompletion|CompletionMenu|CompletionIcon|electron-ai|AIAssistant|ModelMenu/, "ai-assistant"],
-  [/electron-git|electron-github|GitPanel|BranchPicker/, "git-github"],
+  [/aiCompletion|CompletionMenu|CompletionIcon|electron\/ai\/|AIAssistant|ModelMenu/, "ai-assistant"],
+  [/electron\/git\/|GitPanel|BranchPicker/, "git-github"],
   [/settings|Settings|settingsSchema/, "settings"],
   [/FileTree|explorer/i, "explorer"],
-  [/Terminal|electron-pty|electron-term/i, "terminal"],
-  [/electron-ext|Extension/, "extensions"],
-  [/CommandPalette|electron-search/, "search-palette"],
+  [/Terminal|electron\/terminal\//i, "terminal"],
+  [/electron\/workspace\/ext\.|Extension/, "extensions"],
+  [/CommandPalette|electron\/workspace\/search/, "search-palette"],
   [/debug/i, "debugging"],
   [/lsp/i, "lsp"],
   [/Preview/, "preview"],
   [/style\.css|motion/i, "motion"],
   [/i18n|uiText/, "i18n"],
-  [/UpdateDialog|UpdateIndicator|electron-update/i, "updates"],
+  [/UpdateDialog|UpdateIndicator|electron\/app\/update/i, "updates"],
   [/textbuffer|text-buffer|TextBuffer/i, "text-buffer"],
   [/Diff|source-control|Problems/, "source-control"],
   [/release\.mjs|release\.test|check-version/, "versioning"],
   [/^\.github\/|check-bundle/, "ci-cd"],
   [/scripts\/tests\//, "testing"],
-  [/electron-main|electron-preload|electron-secrets/, "security-kvkk"],
+  [/electron-main|electron-preload|electron\/security\//, "security-kvkk"],
   [/^scripts\/audit-scan/, "audit"],
   [/^scripts\/(brain|doc-sync|auto-commit)/, "brain-maintenance"],
   [/.*/, "ui-design"],

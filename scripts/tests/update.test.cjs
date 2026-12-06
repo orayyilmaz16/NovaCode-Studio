@@ -1,4 +1,4 @@
-// Güncelleme modülü testleri (electron-update.cjs): kanal ve durum makinesi (denetle → indir → hazır → kur),
+// Güncelleme modülü testleri (electron/app/update.cjs): kanal ve durum makinesi (denetle → indir → hazır → kur),
 // kurulum yalnız hazır paket için, otomatik indirme ayarı, hata kodlarının sınıflandırılması, sürüm notları ve sürüm
 // listesi, Hakkında (Electron son sürümü: sayısal karşılaştırma ve 6 saat önbellek), dış bağlantı izin listesi.
 // `electron`, `electron-updater` (sahte EventEmitter) ve net.fetch taklit edilir; ağ yok.
@@ -7,7 +7,7 @@ const Module = require('module');
 const { EventEmitter } = require('events');
 const path = require('path');
 
-const MOD = path.join(__dirname, '..', '..', 'electron-update.cjs');
+const MOD = path.join(__dirname, '..', '..', 'electron/app/update.cjs');
 const API = 'https://api.github.com/repos/orayyilmaz16/NovaCode-Studio';
 const FEED = 'http://localhost:9/feed';
 const RUNTIME = 'https://electronjs.org/headers/index.json';

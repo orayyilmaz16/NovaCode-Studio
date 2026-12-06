@@ -1,9 +1,9 @@
-// Test çalıştırıcı testleri (electron-testrun.cjs): gerçek alt süreçlerle canlı akış, güven, görev çözümü, iptal, yol kaçışı.
+// Test çalıştırıcı testleri (electron/dev/testrun.cjs): gerçek alt süreçlerle canlı akış, güven, görev çözümü, iptal, yol kaçışı.
 // Çalıştırma: node scripts/tests/testrun.test.cjs
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const tr = require(path.join(__dirname, '..', '..', 'electron-testrun.cjs'));
+const tr = require(path.join(__dirname, '..', '..', 'electron/dev/testrun.cjs'));
 
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };

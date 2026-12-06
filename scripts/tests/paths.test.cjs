@@ -1,9 +1,9 @@
-// Yol doğrulama testleri (electron-paths.cjs): traversal, symlink/junction kaçışı, Windows yolları, env izin listesi.
+// Yol doğrulama testleri (electron/security/paths.cjs): traversal, symlink/junction kaçışı, Windows yolları, env izin listesi.
 // Çalıştırma: node scripts/tests/paths.test.cjs
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { isValidPath, realpathNearest, relInside, createGuards, safeEnv } = require(path.join(__dirname, '..', '..', 'electron-paths.cjs'));
+const { isValidPath, realpathNearest, relInside, createGuards, safeEnv } = require(path.join(__dirname, '..', '..', 'electron/security/paths.cjs'));
 
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };
