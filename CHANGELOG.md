@@ -4,16 +4,32 @@
 
 ### tr
 
-- [improve] **Daha hızlı açılış:** Ana JS paketi 658 KB'tan 286 KB'a indi; dil metinleri ve eşzamanlı çalışma kitaplıkları ayrı parçalara bölündü, önbellek ömrü uzadı.
-- [fix] **Paketleme:** MCP, ağ koruması, test çalıştırma, AI arama ve çökme günlüğü modülleri kurulum paketine girmiyordu; paket dosya listesi tek kurala bağlandı, eksik modül kalmıyor.
-- [docs] **Kod düzeni:** Electron modülleri `electron/<konu>/` klasörlerine taşındı.
-- [fix] **Çökme günlüğü:** Uygulama kapanırken ya da dışarıdan sonlandırılırken (görev yöneticisi, oturum kapatma) yanlışlıkla "çökme" kaydı yazılmıyor.
 ### en
 
-- [improve] **Faster startup:** The main JS bundle shrank from 658 KB to 286 KB; UI texts and collaboration libraries are split into separate chunks, so caching lasts longer.
-- [fix] **Packaging:** The MCP, network guard, test runner, AI search and crash log modules were missing from the installer package; the packaged file list now follows a single rule so no module is left out.
-- [docs] **Code layout:** Electron modules moved into `electron/<topic>/` folders.
-- [fix] **Crash log:** No false "crash" entry is written when the app is closing or is terminated externally (task manager, logoff).
+## 1.19.3 - 06.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Paketleme:** MCP, ağ koruması, test çalıştırma, AI arama ve çökme günlüğü modülleri kurulum paketine girmiyordu; paket dosya listesi tek kurala bağlandı, eksik modül kalmıyor.
+- **Çökme günlüğü:** Uygulama kapanırken ya da dışarıdan sonlandırılırken (görev yöneticisi, oturum kapatma) yanlışlıkla "çökme" kaydı yazılmıyor.
+
+#### İyileştirmeler
+- **Daha hızlı açılış:** Ana JS paketi 658 KB'tan 286 KB'a indi; dil metinleri ve eşzamanlı çalışma kitaplıkları ayrı parçalara bölündü, önbellek ömrü uzadı.
+
+#### Belgeler
+- **Kod düzeni:** Electron modülleri `electron/<konu>/` klasörlerine taşındı.
+
+### English
+#### Fixes
+- **Packaging:** The MCP, network guard, test runner, AI search and crash log modules were missing from the installer package; the packaged file list now follows a single rule so no module is left out.
+- **Crash log:** No false "crash" entry is written when the app is closing or is terminated externally (task manager, logoff).
+
+#### Improvements
+- **Faster startup:** The main JS bundle shrank from 658 KB to 286 KB; UI texts and collaboration libraries are split into separate chunks, so caching lasts longer.
+
+#### Documentation
+- **Code layout:** Electron modules moved into `electron/<topic>/` folders.
+
 ## 1.19.2 - 06.12.2026
 <!-- level: patch -->
 ### Türkçe
