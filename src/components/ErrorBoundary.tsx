@@ -28,6 +28,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
     console.error('[ErrorBoundary]', error, info.componentStack);
+    window.electronAPI?.crashlog?.report('render-boundary', error);
   }
 
   private reload = () => {

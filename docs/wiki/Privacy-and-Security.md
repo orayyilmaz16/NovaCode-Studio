@@ -5,6 +5,7 @@ Full notice: `PRIVACY.md` in the repository.
 ## Where is your data?
 - Your code, chats and voice are **sent nowhere**. AI works only with Ollama on `localhost` and local Whisper. (Exception: input to tools you call on MCP servers you defined.)
 - Settings, chat sessions, local history and SSH profiles stay on this device only.
+- **Crash log:** if the app crashes, a short record (error type, version, operating system, shortened message and stack) is kept on this device only; paths are reduced to file names, no personal data or content is written, at most 30 entries for 30 days. It is never sent anywhere; copy or delete it in Settings → About.
 - GitHub and sync tokens are stored with OS encryption (`safeStorage`). Passwords are never stored.
 - **Usage analytics is currently off:** no collection address is defined. If enabled later, it will run only with your consent, as anonymous counters without identity.
 

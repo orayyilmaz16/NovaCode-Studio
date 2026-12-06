@@ -28,6 +28,7 @@ Uygulamanın geliştiricisi Oray Yılmaz'dır. Uygulama verini kendi sunucuları
 | MCP güven kararları | Proje sunucusunun senin onayın olmadan çalışmaması | Yerel `userData` klasörü (`mcp-trust.json`) | Güveni kaldır ya da dosyayı sil |
 | MCP OAuth erişim ve yenileme anahtarları | Uzak MCP sunucusuna girişin sürmesi | Cihazda, `safeStorage` ile şifreli; şifreleme yoksa diske yazılmaz, yalnız bellekte tutulur | "Çıkış yap" ile silinir |
 | NovaCode MCP sunucusu anahtarı (yalnız bu özelliği açarsan) | Yerel programların sana bağlanması | Yerel `userData` klasörü (`mcp-host.json`, yalnız senin kullanıcı hesabın okuyabilir) | Ayarlardan yenile (eski anahtar anında geçersiz olur) |
+| Çökme günlüğü (hata türü, zaman, sürüm, işletim sistemi, kısaltılmış hata iletisi ve yığın) | Çökme ve beklenmedik hataları anlamak | Yerel `userData` klasöründe `crash-log.json`; yollar dosya adına indirilir, e-posta, URL sorgusu ve uzun belirteç benzeri değerler silinir, kod ve sohbet içeriği yazılmaz; en çok 30 kayıt, 30 gün, 100 KB | Ayarlar → Hakkında → "Günlüğü sil" ya da dosyayı sil. Hiçbir yere otomatik gönderilmez; paylaşmak senin tercihin |
 
 Parolalar ve parola cümleleri **kaydedilmez**, yalnız bağlantı süresince bellekte tutulur.
 
@@ -95,6 +96,7 @@ The app is developed by Oray Yılmaz. Since the app does not collect your data o
 | MCP trust decisions | Keeping project servers from running without your approval | Local `userData` folder (`mcp-trust.json`) | Revoke trust or delete the file |
 | MCP OAuth access and refresh tokens | Keeping you signed in to a remote MCP server | On device, encrypted with `safeStorage`; if encryption is unavailable they are never written to disk and stay in memory only | Removed on "Sign out" |
 | NovaCode MCP server key (only if you turn this feature on) | Letting local programs connect to you | Local `userData` folder (`mcp-host.json`, readable only by your own user account) | Regenerate in Settings (the old key stops working immediately) |
+| Crash log (error type, time, version, operating system, shortened error message and stack) | Understanding crashes and unexpected errors | `crash-log.json` in the local `userData` folder; paths are reduced to file names, emails, URL queries and long token-like values are removed, no code or chat content is written; at most 30 entries, 30 days, 100 KB | Settings → About → "Delete log", or delete the file. Never sent anywhere automatically; sharing is your choice |
 
 Passwords and passphrases are **never saved**; they are kept in memory only for the duration of the connection.
 

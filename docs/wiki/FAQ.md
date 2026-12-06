@@ -21,3 +21,5 @@
 **How does collaborative editing work?** You run the open-source Yjs sync server (`server/sync-server.mjs`) on your own server; `wss://` is required.
 
 **Found a bug / have a suggestion.** [Open an issue](https://github.com/orayyilmaz16/NovaCode-Studio/issues). For vulnerabilities use the `SECURITY.md` channel.
+
+**The app crashed, what should I do?** Copy the record from Settings → About → Crash log and paste it into an [issue](https://github.com/orayyilmaz16/NovaCode-Studio/issues). The record stays on your device; paths are reduced to file names and it contains no personal data. You do not have to share it; "Delete log" removes it.

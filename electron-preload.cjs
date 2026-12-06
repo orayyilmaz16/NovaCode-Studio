@@ -162,6 +162,13 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   openLink: (url) => ipcRenderer.invoke('app:openLink', url),
   revealInFolder: (target) => ipcRenderer.invoke('app:reveal', target),
+  // Yerel çökme günlüğü (yalnız bu cihazda): arayüz hatasını bildirir; sayı/metin/silme Ayarlar → Hakkında içindir
+  crashlog: {
+    report: (kind, info) => ipcRenderer.send('crashlog:report', String(kind), info && typeof info === 'object' ? { name: String(info.name || ''), message: String(info.message || ''), stack: String(info.stack || '') } : String(info || '')),
+    count: () => ipcRenderer.invoke('crashlog:count'),
+    text: () => ipcRenderer.invoke('crashlog:text'),
+    clear: () => ipcRenderer.invoke('crashlog:clear')
+  },
   ext: {
     search: (opts) => ipcRenderer.invoke('ext:search', opts),
     list: () => ipcRenderer.invoke('ext:list'),

@@ -463,3 +463,6 @@ Karar (kurucu isteği): özellik değişince wiki, proje beyni ve `AGENT.md` Dur
 
 ## 06.12.2026 — Otomatik arayüz duman testi (smoke:ui)
 Karar: günlük `qa-sweep`'e `smoke-ui` kapısı eklendi: derlenmiş `dist/` gizli, sandbox'lı Electron'da açılır; çökme, yükleme hatası, konsol hatası, ErrorBoundary, boş arayüz hata; yavaş açılış, yatay taşma, adsız düğme uyarıdır. Neden Electron: yeni bağımlılık (Playwright vb.) gerekmez, hedef çalışma zamanıyla aynı Chromium. Veri toplamaz, ağa çıkmaz (KVKK etkisi yok). Uygulama içi çökme günlüğü ve dil/boyut matrisi bilinçli olarak ertelendi (KVKK kararı gerekir): [[qa-automation]].
+
+## 06.12.2026 — Yerel çökme günlüğü, dil/boyut matrisi ve bulgu skoru (kurucu onayı)
+Karar: (1) **Yerel çökme günlüğü** uygulamaya eklendi: yalnız cihazda, otomatik gönderim yok, temizlenmiş kısa kayıt, 30 kayıt/30 gün/100 KB, Ayarlar → Hakkında'dan kopyala/sil. Uzaktan çökme raporu (Sentry vb.) bilinçli olarak YOK: 3. parti ve yurt dışı aktarım, rıza altyapısı gerektirir. `unhandledRejection` dinleyicisi Electron ana sürecinde zaten çökme üretmeyen davranışı değiştirmez; yalnız kaydeder ve uyarıyı korur. (2) **Duman testi matrisi:** `smoke:matrix` 8 dil × 3 boyut, günlük kapı. (3) **`triage.mjs`:** tüm kaynakları tek skorlu listeye toplar (health + qa-sweep). Skorlar sezgiseldir ve testlidir; ağırlıklar tek yerde. Hepsi [[qa-automation]].

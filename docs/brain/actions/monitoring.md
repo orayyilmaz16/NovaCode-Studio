@@ -56,3 +56,6 @@ Her ölçümde GitHub Release varlıklarının herkese açık `download_count` t
 | Dependabot / code scanning | kritik veya yüksek | orta |
 | Secret scanning | her açık sızıntı (anahtarı yenile, `SECURITY.md`) | — |
 Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). Dependabot ve secret scanning için **isteğe bağlı** `SECURITY_ALERTS_TOKEN` secret'ı gerekir: ince ayarlı PAT, yalnız bu repo, **salt okunur** `Dependabot alerts`, `Secret scanning alerts`, `Code scanning alerts`, süresi sınırlı. Tanımsızsa ilgili alert türü "okunamadı" bilgisi olarak atlanır. Terminalde `gh secret set SECURITY_ALERTS_TOKEN` (değeri komut istemine gir; sohbete yapıştırma). Mevcut `npm audit` ve statik tarama aynen sürer; alert'ler düzelince issue kendiliğinden kapanır.
+
+## Önceliklendirme (06.12.2026)
+`health-monitor.yml` ölçümden sonra `scripts/triage.mjs` çalıştırır: sağlık bulguları ve statik denetim temel çizgisi tek sıralı, skorlu listeye girer; önceki koşuya göre yeni/kalıcı/kötüleşti/giderildi işaretlenir. Çıktı Actions özetinde ve `health-report` artifact'ındadır; issue gövdesi değişmez. Skor kuralları ve gizlilik: [[qa-automation]].

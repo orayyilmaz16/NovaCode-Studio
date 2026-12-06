@@ -1,6 +1,6 @@
 ---
 action: qa-automation
-purpose: Otomatik arayüz/çökme kalite sistemi: derlenmiş uygulamayı gizli Electron'da açan duman testi (smoke:ui), günlük QA taramasına kapı, bulgunun issue'ya dönüşmesi ve sıradaki adımlar
+purpose: Otomatik arayüz/çökme kalite sistemi: duman testi ve dil/boyut matrisi (smoke:ui/matrix), yerel çökme günlüğü, bulgu önceliklendirme skoru (triage), günlük QA kapısı ve sınırlar
 reads: [BRAIN, qa-agile, autopilot, monitoring, testing, security-kvkk]
 writes: [qa-agile, SMOKE, DECISIONS, AGENT, CHANGELOG]
 triggers: ["smoke", "duman testi", "arayüz çökmesi", "ui testi", "qa otomasyonu", "konsol hatası", "açılış süresi", "ErrorBoundary"]
@@ -21,20 +21,33 @@ Mevcut katmanlar: statik tarama [[audit]], sürekli izleme [[monitoring]], günl
 | `hata-siniri` | hata | ErrorBoundary ekranı (`role="alert"`) göründü |
 | `konsol-hatasi` | hata | konsola `error` düzeyinde mesaj düştü (bilinen zararsız gürültü hariç) |
 | `zaman-asimi` | hata | 30 sn içinde bitmedi |
+| `matris-bos`, `matris-hata-siniri` | hata | `--matrix`: bir dil/boyut hücresinde arayüz çizilmedi / hata ekranı çıktı |
+| `matris-dil-uygulanmadi` | hata | 8 dilde 4'ten az farklı arayüz metni görüldü: dil ayarı uygulanmıyor, matris anlamsız |
 | `yavas-acilis` | uyarı | ilk render > 8 sn (`SMOKE_RENDER_BUDGET_MS`) |
 | `yatay-tasma` | uyarı | sayfa yatay taşıyor |
 | `adsiz-dugme` | uyarı | erişilebilir adı olmayan düğme (aria-label/title/metin yok) |
+| `matris-tasma`, `matris-rtl` | uyarı | `--matrix`: bir dil/boyutta yatay taşma; Arapçada düzen sağdan sola değil |
+
+**Dil × boyut matrisi** (`npm run smoke:matrix`, günlük kapı bunu çalıştırır): 8 dil × 3 pencere (1280×800, 900×600, 640×480) = 24 hücre; dil, gerçek kullanıcı yoluyla (`language` ayarı) yazılıp sayfa yeniden yüklenir.
 
 Yalnız **hata** çıkış kodunu 1 yapar; uyarı sonuca yazılır, CI'ı durdurmaz. Ölçüm notu: ilk çalıştırmada (soğuk disk önbelleği, antivirüs taraması) ilk render ~10 sn çıkabilir; sıcakta ~0,3 sn. Uyarı tek başına regresyon sayılmaz, tekrarlıyorsa incele.
 
 ## Akış
 `qa-sweep.yml` (her gün 03:17 UTC, Windows) `smoke-ui` kapısını çalıştırır (`npm run build` + `smoke:ui`). Başarısızsa mevcut otopilot mekanizması tek issue açar (`[auto] Arayüz duman testi başarısız`, `sev:major`), yeşile dönünce kapatır. Auto-fix yok: arayüz hatası insan işidir.
 
-## Sınırlar (dürüst)
-- Web kipinde (masaüstü köprüsü yok) açar; ana süreç, IPC, terminal, Git gibi masaüstü akışlarını sınamaz. Onlar `npm test` ve elle [[SMOKE]] listesindedir.
-- Tek dil ve tek pencere boyutunda koşar; 8 dil taşma taraması ve dar pencere henüz yok.
+## Yerel çökme günlüğü (uygulama içi)
+`electron-crashlog.cjs` kısa bir kaydı **yalnız bu cihazda** (`userData/crash-log.json`) tutar: ana süreç istisnası ve işlenmeyen söz reddi (`uncaughtExceptionMonitor` ve `unhandledRejection`; Electron'un varsayılan davranışı değişmez), render/alt süreç çökmesi (`render-process-gone`, `child-process-gone`), arayüz hatası ve ErrorBoundary (`window.onerror`, `unhandledrejection`, `componentDidCatch` → `crashlog:report`; yalnız ana pencere, oturum başına 20 rapor).
+- **KVKK:** kişisel veri yok. Yollar dosya adına iner, e-posta/URL sorgusu/uzun belirteç/kullanıcı adı silinir, ileti 300 karaktere, yığın 12 satıra kırpılır; kod, sohbet ve dosya içeriği yazılmaz. Saklama: en çok 30 kayıt, 30 gün, 100 KB. Ağa gitmez, otomatik gönderilmez.
+- **Kullanıcı kontrolü:** Ayarlar → Hakkında → Çökme günlüğü: sayı, kopyala, sil (8 dil). Paylaşmak kullanıcının tercihidir (issue'ya yapıştırır).
+- **IPC:** `crashlog:report` (gönder), `crashlog:count`, `crashlog:text`, `crashlog:clear`; hepsi ana pencereden gelmeyen çağrıyı reddeder. Test: `scripts/tests/crashlog.test.cjs`.
 
-## Sıradaki adımlar (öneri, kurucu onayı gerekir)
-1. **Dil ve boyut matrisi:** 8 dilde ve 3 pencere genişliğinde aynı duman testi (taşma, kırık düzen).
-2. **Uygulama içi yerel çökme günlüğü:** ana süreçte `uncaughtException`/`render-process-gone` ve arayüzde `window.onerror`/`unhandledrejection` kaydı, yalnız cihazda, kullanıcı yolu ve içerik olmadan, kullanıcı "dışa aktar" derse paylaşılır. KVKK: kişisel veri taşımaz, ağa gitmez, saklama süresi sınırlı olmalı; ayrı karar gerekir.
-3. **Bulgu önceliklendirme:** audit, npm audit, paket bütçesi ve smoke sonuçlarını tek skorda birleştirip regresyonu temel çizgiye göre işaretlemek.
+## Bulgu önceliklendirme (`npm run triage`, `scripts/triage.mjs`)
+Sağlık raporu, duman testi, QA kapıları ve statik denetim temel çizgisini **tek sıralı listede** birleştirir; her bulguya 0-100 skor verir: önem (kritik 92, yüksek 72, orta 40, düşük 10) × alan çarpanı (güvenlik 1,15; çökme 1,12; ux 0,9; kalite 0,85; bakım 0,7) + eğilim (önceki koşuda yoksa +8 regresyon adayı, her koşuda açık kalırsa +3 [en çok +12], önemi artarsa +10) + bütçeye yakınlık (≥%95 +10, ≥%85 +4) + çok yerde tekrar (en çok +8). Bantlar: ≥80 kritik, ≥60 yüksek, ≥30 orta. Giderilenler ayrıca listelenir.
+- **Çalıştığı yerler:** `health-monitor.yml` (önceki koşu `health-out/triage.json` cache'ten gelir; eğilim buradan) ve `qa-sweep.yml` (kapılar + duman testi). Çıktı: Actions özet sayfası ve artifact (`triage.json`, `triage.md`).
+- **Gizlilik:** public repo; statik denetim kural başına tek satırdır, dosya:satır çıktıya girmez. Deterministik, ağsız, yapay zekâsız. Test: `scripts/tests/triage.test.cjs`.
+
+## Sınırlar (dürüst)
+- Duman testi web kipinde (masaüstü köprüsü yok) açar; ana süreç, IPC, terminal, Git gibi masaüstü akışlarını sınamaz. Onlar `npm test` ve elle [[SMOKE]] listesindedir.
+- Matris yalnız açılış ekranını gezer; Ayarlar, Git paneli gibi ekranlar için ayrı rota/tıklama senaryosu yok.
+- Çökme günlüğü yalnız yakalanan hataları görür; işletim sistemi düzeyinde sert çökmede (ör. bellek yetersizliği) ana süreç kayıt yazamaz, bir sonraki açılışta iz kalmaz.
+- Skor sezgiseldir: ağırlıklar `scripts/triage.mjs` başındadır; yanlış önceliklendirme görürsen ağırlığı testle birlikte ayarla.

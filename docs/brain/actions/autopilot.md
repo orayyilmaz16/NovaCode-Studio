@@ -58,7 +58,7 @@ Betikler: `scripts/qa-sweep.mjs`, `scripts/sprint-cadence.mjs`, `scripts/project
 | `tsc` | `npx tsc --noEmit` | `sev:major` | yok | hayır (insan işi) |
 | `tests` | `npm test` (tam zincir, Windows) | `sev:major` | test dosyasından (`scripts/tests/<ad>.test.cjs`) | hayır |
 | `brain` | `npm run brain:check` | `sev:minor` | yok | **evet**: `auto-fix` etiketi, PR |
-| `smoke-ui` | `npm run build` + `npm run smoke:ui` | `sev:major` | yok | hayır (arayüz hatası insan işi). Ayrıntı: [[qa-automation]] |
+| `smoke-ui` | `npm run build` + `npm run smoke:matrix` (8 dil × 3 boyut) | `sev:major` | yok | hayır (arayüz hatası insan işi). Ayrıntı: [[qa-automation]] |
 
 Alan eşlemesi: `git*` → `area:git`, `term`/`pty` → `area:terminal`, `ai*` → `area:ai`, `ai-security`/`paths`/`trust`/`ssh*` → `area:security`, `i18n` → `area:i18n`, `sync*` → `area:sync`, `search*` → `area:search`, `release*` → `area:release`, `palettes` → `area:ui`, editör testleri → `area:editor`.
 

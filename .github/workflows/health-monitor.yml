@@ -38,7 +38,9 @@ jobs:
       - name: Geçmişi geri yükle
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: health-out/history.json
+          path: |
+            health-out/history.json
+            health-out/triage.json
           key: health-${{ github.run_id }}
           restore-keys: health-
 
@@ -51,12 +53,21 @@ jobs:
           NOVA_SYNC_METRICS_TOKEN: ${{ secrets.NOVA_SYNC_METRICS_TOKEN }}
         run: node scripts/health-monitor.mjs --build
 
+      # Bulgu önceliklendirme: sağlık raporu + statik denetim temel çizgisi tek sıralı listede; önceki koşuyla (cache) eğilim karşılaştırılır
+      - name: Önceliklendir (skor ve eğilim)
+        if: always()
+        run: |
+          node scripts/triage.mjs --health health-out/report.json --out health-out
+          cat health-out/triage.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Raporu sakla (30 gün)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: health-report
-          path: health-out/report.*
+          path: |
+            health-out/report.*
+            health-out/triage.*
           retention-days: 30
           if-no-files-found: ignore
 
