@@ -2,6 +2,8 @@ import React, { Suspense, lazy, useDeferredValue, useEffect, useMemo, useRef, us
 import Editor from '@monaco-editor/react';
 import {
   Palette,
+  ClipboardCopy,
+  Trash2,
   Type,
   Files,
   SquareTerminal,
@@ -446,6 +448,47 @@ const Shortcuts: React.FC = () => (
   </ErrorBoundary>
 );
 
+const CrashLog: React.FC = () => {
+  const api = window.electronAPI?.crashlog;
+  const [count, setCount] = useState<number | null>(null);
+  const [note, setNote] = useState('');
+  const refresh = React.useCallback(() => { void api?.count().then(setCount).catch(() => setCount(null)); }, [api]);
+  useEffect(refresh, [refresh]);
+  if (!api) return null;
+  const copy = async () => {
+    const text = await api.text();
+    if (!text) return;
+    try { await navigator.clipboard.writeText(text); setNote(t('aboutCrashCopied')); } catch { setNote(''); }
+  };
+  const clear = async () => {
+    if (!window.confirm(t('aboutCrashClearConfirm'))) return;
+    await api.clear();
+    setNote('');
+    refresh();
+  };
+  const btn = 'flex items-center gap-1.5 h-8 px-3 rounded bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:hover:bg-zinc-800 text-zinc-200 text-[12px] transition-colors';
+  return (
+    <section className="space-y-2" aria-label={t('aboutCrashTitle')}>
+      <div className="flex items-baseline justify-between border-b border-nv-border/70 py-2 text-[13px]">
+        <span className="text-zinc-400">{t('aboutCrashTitle')}</span>
+        <span className="font-mono text-zinc-200">{count === null ? '' : count === 0 ? t('aboutCrashEmpty') : t('aboutCrashCount').replace('{n}', String(count))}</span>
+      </div>
+      <p className="text-[12px] text-zinc-500 leading-relaxed max-w-[560px]">{t('aboutCrashDesc')}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <button onClick={() => void copy()} disabled={!count} className={btn}>
+          <ClipboardCopy size={14} />
+          {t('aboutCrashCopy')}
+        </button>
+        <button onClick={() => void clear()} disabled={!count} className={btn}>
+          <Trash2 size={14} />
+          {t('aboutCrashClear')}
+        </button>
+        {note && <span role="status" className="text-[12px] text-emerald-400">{note}</span>}
+      </div>
+    </section>
+  );
+};
+
 const About: React.FC = () => {
   const { exportJson, importJson, resetAll } = useSettingsActions();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -523,6 +566,7 @@ const About: React.FC = () => {
         </button>
       </div>
       {msg && <p className={`text-[12px] ${msg.ok ? 'text-emerald-400' : 'text-rose-400'}`}>{msg.text}</p>}
+      <CrashLog />
     </div>
   );
 };

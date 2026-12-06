@@ -45,11 +45,22 @@ jobs:
           PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
         run: node scripts/qa-sweep.mjs report --results qa-results.json
 
+      # Kapı sonuçları + arayüz duman testi + statik denetim tek öncelik listesinde (özet sayfasına eklenir)
+      - name: Önceliklendir (skor)
+        if: always()
+        shell: bash
+        run: |
+          node scripts/triage.mjs --qa qa-results.json --smoke smoke-ui-out/result.json --health none --out triage-out
+          cat triage-out/triage.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Ham sonucu sakla (30 gün)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: qa-sweep
-          path: qa-results.json
+          path: |
+            qa-results.json
+            triage-out/triage.*
+            smoke-ui-out/result.json
           retention-days: 30
           if-no-files-found: ignore

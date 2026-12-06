@@ -24,7 +24,7 @@ fs.mkdirSync(outside);
 fs.writeFileSync(path.join(outside, 'secret.txt'), 'gizli');
 
 const electron = new Proxy({
-  app: { getPath: () => userData, isPackaged: true, on: () => {}, requestSingleInstanceLock: () => true, whenReady: () => ({ then: () => {} }) },
+  app: { getPath: () => userData, getVersion: () => '0.0.0-test', isPackaged: true, on: () => {}, requestSingleInstanceLock: () => true, whenReady: () => ({ then: () => {} }) },
   ipcMain: { handle: (ch, fn) => { handlers[ch] = fn; }, on: () => {} },
   dialog: {
     showOpenDialog: async (_win, opts) => (opts.properties.includes('openDirectory')

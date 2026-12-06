@@ -22,6 +22,11 @@
    "sev": "orta"
   },
   {
+   "k": "PERF-LISTENER-LEAK|src/main.tsx",
+   "n": 1,
+   "sev": "orta"
+  },
+  {
    "k": "Q-I18N-HARD|src/App.tsx",
    "n": 1,
    "sev": "orta"
@@ -168,6 +173,11 @@
   },
   {
    "k": "PERF-SYNC-FS|electron-analytics.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron-crashlog.cjs",
    "n": 2,
    "sev": "düşük"
   },

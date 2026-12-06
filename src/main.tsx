@@ -13,6 +13,10 @@ loader.config({
   },
 });
 
+// Arayüz hataları yerel çökme günlüğüne (yalnız bu cihazda; ana süreç yolları/iletiyi temizler): docs/brain/actions/qa-automation.md
+window.addEventListener('error', (e) => window.electronAPI?.crashlog?.report('renderer-error', e.error ?? e.message));
+window.addEventListener('unhandledrejection', (e) => window.electronAPI?.crashlog?.report('renderer-rejection', e.reason instanceof Error ? e.reason : String(e.reason)));
+
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     <ErrorBoundary kind="root">

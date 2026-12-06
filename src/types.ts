@@ -409,6 +409,12 @@ export interface ElectronBridge {
   };
   openLink: (url: string) => Promise<{ success: boolean }>;
   revealInFolder: (target: string) => Promise<{ success: boolean }>;
+  crashlog?: {
+    report: (kind: 'renderer-error' | 'renderer-rejection' | 'render-boundary', info: { name?: string; message?: string; stack?: string } | string) => void;
+    count: () => Promise<number>;
+    text: () => Promise<string>;
+    clear: () => Promise<boolean>;
+  };
   ext: {
     search: (opts: { query: string; category?: 'Themes' | ''; offset?: number }) => Promise<{ success: boolean; total: number; items: import('./services/extensionsService').StoreItem[]; error?: string }>;
     list: () => Promise<import('./services/extensionsService').InstalledExt[]>;

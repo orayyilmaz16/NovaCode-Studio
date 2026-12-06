@@ -17,7 +17,7 @@ const GATES = [
   { id: 'tests', cmd: 'npm test' },
   { id: 'brain', cmd: 'npm run brain:check' },
   // Derlenmiş arayüzü gizli Electron'da açar: çökme, konsol hatası, ErrorBoundary, boş arayüz (scripts/smoke-ui.cjs)
-  { id: 'smoke-ui', cmd: 'npm run build --silent && npm run smoke:ui --silent' },
+  { id: 'smoke-ui', cmd: 'npm run build --silent && npm run smoke:matrix --silent' },
 ];
 
 export function argValue(args, flag) {

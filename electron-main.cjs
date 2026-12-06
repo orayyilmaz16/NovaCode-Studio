@@ -356,6 +356,27 @@ const pathExists = (p) => fs.promises.access(p).then(() => true, () => false);
 // Özel pencere düğmeleri: yalnız ana pencerenin kendi sayfasından gelen çağrılar kabul edilir.
 const fromMain = (e) => mainWindow && !mainWindow.isDestroyed() && e.sender === mainWindow.webContents;
 
+// Yerel çökme günlüğü (QA): yalnız bu cihazda, ağa gitmez, kişisel veri yazılmaz; Ayarlar → Hakkında'dan görülür/silinir.
+// Ayrıntı ve KVKK: docs/brain/actions/qa-automation.md
+const crashLog = require('./electron-crashlog.cjs').create({ dir: app.getPath('userData'), version: app.getVersion(), platform: process.platform });
+// Monitor yalnız gözlemler: Electron'un varsayılan çökme davranışını DEĞİŞTİRMEZ (işlenmeyen söz reddi de buradan geçer).
+process.on('uncaughtExceptionMonitor', (err) => crashLog.record('main-exception', err));
+// Electron ana sürecinde işlenmeyen söz reddi çökme üretmez, yalnız uyarı basar (Monitor görmez): ayrıca kaydedilir, uyarı korunur.
+process.on('unhandledRejection', (reason) => {
+  crashLog.record('main-exception', reason instanceof Error ? reason : { name: 'UnhandledRejection', message: String(reason) });
+  console.warn('[unhandledRejection]', reason);
+});
+app.on('render-process-gone', (_e, _wc, details) => crashLog.record('render-gone', details));
+app.on('child-process-gone', (_e, details) => crashLog.record('child-gone', details));
+const CRASH_REPORT_KINDS = new Set(['renderer-error', 'renderer-rejection', 'render-boundary']);
+ipcMain.on('crashlog:report', (e, kind, info) => {
+  if (!fromMain(e) || !CRASH_REPORT_KINDS.has(kind)) return;
+  crashLog.report(kind, info && typeof info === 'object' ? { name: info.name, message: info.message, stack: info.stack } : { message: info });
+});
+ipcMain.handle('crashlog:count', (e) => (fromMain(e) ? crashLog.list().length : 0));
+ipcMain.handle('crashlog:text', (e) => (fromMain(e) ? crashLog.text() : ''));
+ipcMain.handle('crashlog:clear', (e) => { if (fromMain(e)) crashLog.clear(); return true; });
+
 // Uzak çalışma alanı (SSH/SFTP): sanal yol `ssh://<ana>/<yol>`. Uzak klasör açıkken yerel çalışma klasörü boştur:
 // yerel git/LSP/arama/yapay zekâ araçları kapalı kalır (güvenli varsayılan). Ayrıntı: docs/brain/actions/remote-ssh.md
 const ssh = require('./electron-ssh.cjs').create({

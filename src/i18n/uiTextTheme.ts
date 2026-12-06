@@ -886,6 +886,30 @@ export const THEME_TEXT = {
   aboutStorage: {
     tr: "Ayarlar yalnız bu cihazda saklanır ve hiçbir yere gönderilmez. Ortak düzenleme token'ı şifreli tutulur; dışa aktarılan dosyaya girmez.", en: "Settings stay on this device and are never sent anywhere. The collaboration token is stored encrypted and is not included in exports.", de: "Einstellungen bleiben auf diesem Gerät und werden nirgends hingesendet. Das Kollaborations-Token ist verschlüsselt und nicht im Export enthalten.", ru: "Настройки хранятся только на этом устройстве и никуда не отправляются. Токен совместной работы зашифрован и не попадает в экспорт.", ar: "تبقى الإعدادات على هذا الجهاز ولا تُرسل إلى أي مكان. رمز التحرير المشترك مشفّر ولا يدخل في التصدير.", es: "Los ajustes permanecen en este dispositivo y no se envían a ningún sitio. El token de colaboración se guarda cifrado y no se incluye en la exportación.", fr: "Les paramètres restent sur cet appareil et ne sont envoyés nulle part. Le jeton de collaboration est chiffré et exclu de l’export.", az: "Parametrlər yalnız bu cihazda qalır və heç yerə göndərilmir. Birgə redaktə tokeni şifrələnir və ixraca daxil edilmir.",
   },
+  aboutCrashTitle: {
+    tr: "Çökme günlüğü", en: "Crash log", de: "Absturzprotokoll", ru: "Журнал сбоев", ar: "سجل الأعطال", es: "Registro de fallos", fr: "Journal des plantages", az: "Çökmə jurnalı",
+  },
+  aboutCrashDesc: {
+    tr: "Uygulama çökerse veya beklenmedik hata verirse kısa bir kayıt bu cihazda tutulur. Hiçbir yere gönderilmez; yollar dosya adına indirilir, kişisel veri yazılmaz. En çok 30 kayıt, 30 gün saklanır. Hata bildirirken istersen kopyalayıp paylaşabilirsin.", en: "If the app crashes or hits an unexpected error, a short record is kept on this device. It is never sent anywhere; paths are reduced to file names and no personal data is written. At most 30 entries are kept for 30 days. You can optionally copy and share it when reporting a bug.", de: "Wenn die App abstürzt oder einen unerwarteten Fehler meldet, wird auf diesem Gerät ein kurzer Eintrag gespeichert. Er wird nirgendwohin gesendet; Pfade werden auf Dateinamen gekürzt und es werden keine personenbezogenen Daten geschrieben. Höchstens 30 Einträge, 30 Tage lang. Beim Melden eines Fehlers kannst du ihn optional kopieren und teilen.", ru: "Если приложение вылетит или выдаст непредвиденную ошибку, на этом устройстве сохраняется короткая запись. Она никуда не отправляется: пути сокращаются до имён файлов, личные данные не записываются. Хранится не более 30 записей в течение 30 дней. При сообщении об ошибке её можно при желании скопировать и передать.", ar: "إذا تعطّل التطبيق أو واجه خطأً غير متوقع، يُحفظ سجل قصير على هذا الجهاز. لا يُرسل إلى أي مكان؛ تُختصر المسارات إلى أسماء الملفات ولا تُكتب بيانات شخصية. يُحتفظ بحد أقصى 30 سجلاً لمدة 30 يوماً. يمكنك اختيارياً نسخه ومشاركته عند الإبلاغ عن خطأ.", es: "Si la aplicación se cierra o da un error inesperado, se guarda un breve registro en este dispositivo. No se envía a ningún sitio; las rutas se reducen al nombre del archivo y no se escriben datos personales. Se conservan como máximo 30 entradas durante 30 días. Al informar de un error puedes copiarlo y compartirlo si quieres.", fr: "Si l’application plante ou rencontre une erreur inattendue, un court enregistrement est conservé sur cet appareil. Il n’est envoyé nulle part ; les chemins sont réduits au nom du fichier et aucune donnée personnelle n’est écrite. 30 entrées au maximum, pendant 30 jours. Lors d’un signalement de bug, tu peux le copier et le partager si tu le souhaites.", az: "Tətbiq çökərsə və ya gözlənilməz xəta verərsə, bu cihazda qısa qeyd saxlanılır. Heç yerə göndərilmir; yollar fayl adına endirilir, şəxsi məlumat yazılmır. Ən çox 30 qeyd, 30 gün saxlanılır. Xəta bildirərkən istəsən kopyalayıb paylaşa bilərsən.",
+  },
+  aboutCrashCount: {
+    tr: "{n} kayıt", en: "{n} entries", de: "{n} Einträge", ru: "Записей: {n}", ar: "{n} سجلات", es: "{n} entradas", fr: "{n} entrées", az: "{n} qeyd",
+  },
+  aboutCrashEmpty: {
+    tr: "Kayıt yok", en: "No entries", de: "Keine Einträge", ru: "Записей нет", ar: "لا توجد سجلات", es: "Sin entradas", fr: "Aucune entrée", az: "Qeyd yoxdur",
+  },
+  aboutCrashCopy: {
+    tr: "Günlüğü kopyala", en: "Copy log", de: "Protokoll kopieren", ru: "Скопировать журнал", ar: "نسخ السجل", es: "Copiar registro", fr: "Copier le journal", az: "Jurnalı kopyala",
+  },
+  aboutCrashCopied: {
+    tr: "Panoya kopyalandı", en: "Copied to clipboard", de: "In die Zwischenablage kopiert", ru: "Скопировано в буфер обмена", ar: "تم النسخ إلى الحافظة", es: "Copiado al portapapeles", fr: "Copié dans le presse-papiers", az: "Mübadilə buferinə kopyalandı",
+  },
+  aboutCrashClear: {
+    tr: "Günlüğü sil", en: "Delete log", de: "Protokoll löschen", ru: "Удалить журнал", ar: "حذف السجل", es: "Eliminar registro", fr: "Supprimer le journal", az: "Jurnalı sil",
+  },
+  aboutCrashClearConfirm: {
+    tr: "Çökme günlüğü silinsin mi?", en: "Delete the crash log?", de: "Absturzprotokoll löschen?", ru: "Удалить журнал сбоев?", ar: "هل تريد حذف سجل الأعطال؟", es: "¿Eliminar el registro de fallos?", fr: "Supprimer le journal des plantages ?", az: "Çökmə jurnalı silinsin?",
+  },
   aboutDocs: {
     tr: "Dökümantasyon", en: "Documentation", de: "Dokumentation", ru: "Документация", ar: "التوثيق", es: "Documentación", fr: "Documentation", az: "Sənədləşdirmə",
   },

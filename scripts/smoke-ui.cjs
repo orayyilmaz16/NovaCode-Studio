@@ -1,6 +1,7 @@
 // Arayüz duman testi: derlenmiş uygulamayı (dist/) gizli bir Electron penceresinde açar ve çökme, yükleme hatası,
 // konsol hatası, ErrorBoundary ekranı, boş arayüz, yatay taşma ve açılış süresini ölçer. Yeni bağımlılık yok (Electron zaten var).
 // Çalıştırma: npm run build && npm run smoke:ui   (sonuç: smoke-ui-out/result.json; hata varsa çıkış kodu 1)
+//   --matrix (npm run smoke:matrix): ek olarak 8 dil × 3 pencere boyutunda açar; çökme, hata ekranı, konsol hatası, yatay taşma, Arapçada RTL.
 // Gizlilik: geçici kullanıcı profili kullanır (gerçek profile dokunmaz), ağa gitmez, istem/kullanıcı verisi toplamaz.
 // Kural: docs/brain/actions/qa-automation.md
 const { app, BrowserWindow, session } = require('electron');
@@ -11,7 +12,8 @@ const { pathToFileURL } = require('url');
 
 const OUT_DIR = path.join(process.cwd(), 'smoke-ui-out');
 const BUDGET_RENDER_MS = Number(process.env.SMOKE_RENDER_BUDGET_MS || 8000); // ilk render bütçesi: aşılırsa uyarı
-const HARD_TIMEOUT_MS = 30000;
+const MATRIX = process.argv.includes('--matrix');
+const HARD_TIMEOUT_MS = MATRIX ? 180000 : 30000;
 const IDLE_MS = 3000; // ilk render sonrası tembel parça hataları için bekleme
 // Bilinen zararsız konsol gürültüsü (web kipinde masaüstü köprüsü yok); gerçek hata değil
 const BENIGN = [/electron-?api/i, /Autofill\./, /DevTools/i, /ResizeObserver loop/];
@@ -29,6 +31,46 @@ function finish(code) {
   console.log(`Arayüz duman testi: ${result.ok ? 'GEÇTİ' : 'KALDI'} · ilk render ${result.renderMs ?? '?'} ms · ${result.findings.length} bulgu`);
   result.findings.forEach((f) => console.log(line(f)));
   app.exit(code);
+}
+
+const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
+const SIZES = [[1280, 800], [900, 600], [640, 480]];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const PROBE = `(() => {
+  const root = document.getElementById('root');
+  return {
+    rendered: (root?.childElementCount || 0) > 0,
+    alert: !!root?.querySelector('[role="alert"]'),
+    overflowX: document.documentElement.scrollWidth - window.innerWidth,
+    dir: document.documentElement.dir || document.body.dir || 'ltr',
+    sig: (() => { let h = 0; const t = (root?.innerText || ''); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; })(),
+  };
+})()`;
+
+// Dil × boyut matrisi: dili ayar deposuna yazıp sayfayı yeniden yükler (gerçek kullanıcı yoluyla aynı: language ayarı)
+async function runMatrix(win, wc) {
+  result.matrix = [];
+  for (const lang of LANGS) {
+    await wc.executeJavaScript(`localStorage.setItem('nova.settings.v1', JSON.stringify({ v: 5, values: { language: ${JSON.stringify(lang)} } }))`).catch(() => undefined);
+    for (const [w, h] of SIZES) {
+      win.setSize(w, h);
+      await new Promise((r) => { wc.once('did-finish-load', r); wc.reload(); });
+      let p = null;
+      for (let i = 0; i < 150; i++) { p = await wc.executeJavaScript(PROBE).catch(() => null); if (p && p.rendered) break; await sleep(100); }
+      await sleep(700);
+      p = await wc.executeJavaScript(PROBE).catch(() => p);
+      const cell = { lang, w, h, rendered: !!(p && p.rendered), alert: !!(p && p.alert), overflowX: p ? p.overflowX : null, dir: p ? p.dir : null, sig: p ? p.sig : null };
+      result.matrix.push(cell);
+      const where = `${lang} ${w}x${h}`;
+      if (!cell.rendered) add('error', 'matris-bos', `${where}: arayüz çizilmedi`);
+      else if (cell.alert) add('error', 'matris-hata-siniri', `${where}: ErrorBoundary ekranı`);
+      if (cell.rendered && cell.overflowX > 1) add('warn', 'matris-tasma', `${where}: ${cell.overflowX}px yatay taşma`);
+      if (cell.rendered && lang === 'ar' && cell.dir !== 'rtl') add('warn', 'matris-rtl', `ar ${w}x${h}: düzen sağdan sola değil (dir=${cell.dir})`);
+    }
+  }
+  // Koruma: dil gerçekten uygulandı mı? Hepsi aynı metni üretiyorsa matris anlamsızdır (ayar anahtarı değişmiş olabilir).
+  const sigs = new Set(result.matrix.filter((c) => c.rendered && c.w === 1280).map((c) => c.sig));
+  if (sigs.size < 4) add('error', 'matris-dil-uygulanmadi', `8 dilde yalnız ${sigs.size} farklı arayüz metni görüldü; language ayarı uygulanmıyor olabilir`);
 }
 
 app.whenReady().then(async () => {
@@ -83,6 +125,7 @@ app.whenReady().then(async () => {
       if (dom.buttonsNoName > 0) add('warn', 'adsiz-dugme', `${dom.buttonsNoName} düğme erişilebilir ad taşımıyor (aria-label/title/metin)`);
     }
   }
+  if (MATRIX && rendered) await runMatrix(win, wc);
   if (result.consoleErrors.length) add('error', 'konsol-hatasi', `${result.consoleErrors.length} konsol hatası: ${result.consoleErrors[0]}`);
   clearTimeout(hard);
   finish(result.ok ? 0 : 1);

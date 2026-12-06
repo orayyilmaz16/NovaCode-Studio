@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 11:52 · auto/20261206-083831
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvaGVhbHRoLW1vbml0 -->
+- Alan: [[ci-cd]], [[security-kvkk]], [[ui-design]], [[testing]], [[settings]], [[i18n]]
+- Kod (16): `.github/workflows/health-monitor.yml`, `.github/workflows/qa-sweep.yml`, `electron-main.cjs`, `electron-preload.cjs`, `scripts/qa-sweep.mjs`, `scripts/smoke-ui.cjs`, `scripts/tests/fs-handlers.test.cjs`, `src/components/ErrorBoundary.tsx`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextTheme.ts`, `src/main.tsx`, `src/types.ts` … (+4)
+- Belge (11): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/autopilot.md`, `docs/brain/actions/monitoring.md`, `docs/brain/actions/qa-automation.md`, `docs/brain/actions/security-kvkk.md`, `docs/wiki/FAQ.md` … (+3)
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 11:38 · auto/20261206-082427
 <!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvcWEtc3dlZXAueW1s -->
 - Alan: [[ci-cd]], [[ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[ai-assistant]], [[testing]], [[git-github]], [[i18n]]
 - Kod (5): `electron-ai-commit.cjs`, `electron-ai.cjs`, `scripts/tests/ai-commit.test.cjs`, `src/components/GitPanel.tsx`, `src/i18n/uiTextScm.ts`
 - Belge (3): `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/git-github.md`
-- Durum: ✓ belgelendi
-
-## 29.11.2026 17:58 · main
-<!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLWdpdC5j -->
-- Alan: [[ai-assistant]], [[git-github]], [[security-kvkk]], [[i18n]], [[ui-design]], [[testing]]
-- Kod (13): `electron-ai.cjs`, `electron-git.cjs`, `electron-main.cjs`, `electron-preload.cjs`, `src/components/GitPanel.tsx`, `src/i18n/uiTextScm.ts`, `src/i18n/uiTextTheme.ts`, `src/services/gitExplain.ts`, `src/types.ts`, `electron-ai-commit.cjs`, `electron-secret-files.cjs`, `scripts/tests/ai-commit.test.cjs` … (+1)
-- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/git-github.md`
 - Durum: ✓ belgelendi

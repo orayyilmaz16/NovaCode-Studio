@@ -95,3 +95,6 @@ Proje klasöründeki MCP sunucusu kullanıcı güvenmeden çalıştırılmaz (ta
 **MCP sampling, yazma araçları, ağ koruması (04.12.2026):** ikisi de varsayılan kapalı, açıkken her istek kullanıcı onaylı; model yalnız yerel; OAuth ve MCP HTTP trafiği DNS çözümü + adres sabitleme + özel ağ yasağından geçer. Ayrıntı: [[mcp]].
 
 **MCP elicitation ve `${input:…}` (04.12.2026):** elicitation varsayılan kapalı, her istek formla sorulur, hassas alan reddedilir; yanıt yalnız ilgili sunucuya gider (kişisel veri yazmamaları için pencerede uyarı var). `${input:…}` değerleri yalnız bellekte, günlükten temizlenir. Ayrıntı: [[mcp]].
+
+## Yerel çökme günlüğü (06.12.2026)
+Veri: hata türü, zaman, sürüm, işletim sistemi, kısaltılmış ileti ve yığın. Amaç: çökme tanılama. Hukuki sebep: meşru menfaat (hizmetin güvenliği ve sürekliliği), veri cihazdan çıkmadığı için aktarım yok. Saklama: 30 kayıt / 30 gün / 100 KB, kullanıcı Ayarlar → Hakkında'dan siler. Yurt dışı aktarım yok. Temizleme kuralları (yol, e-posta, URL sorgusu, belirteç) `electron-crashlog.cjs` içinde test edilir; yeni alan eklenirse önce [[qa-automation]] ve PRIVACY.md güncellenir.

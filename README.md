@@ -75,6 +75,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 ### Güvenlik, güncelleme ve ayarlar
 - **Güven ve kısıtlı mod:** güvenmediğin klasör kısıtlı açılır (LSP ve hata ayıklayıcı kapalı, git salt okunur). Güven ve rızalar Ayarlar → Güven ve rıza'dan geri alınır.
 - **Güncelleme:** GitHub Releases üzerinden, indirme yüzdesi ve sürüm notlarıyla. Açılışta denetim açık, otomatik indirme kapalı, kurulum her zaman onayınla.
+- **Çökme günlüğü:** Ayarlar → Hakkında'da yerel çökme kaydını görürsün; hata bildirirken kopyalayıp paylaşabilir ya da silebilirsin.
 - **Ayarlar** (`Ctrl+,`): arama ve canlı önizlemeli tam sayfa. Kategoriler: Görünüm, Editör, Dosyalar, Çalıştır, Terminal, Git, Eklentiler, MCP, Yapay Zekâ, Ortak düzenleme, Güven ve rıza, Kısayollar, Hakkında/yedek (ayarları JSON olarak dışa/içe aktar). Tam liste şemadan üretilir: [`docs/brain/STATE.md`](docs/brain/STATE.md).
 - **Tema ve dil:** koyu/açık/sistem, hazır renk temaları, Nova ve VS editör temaları, yüksek kontrast; Arapça için sağdan sola yerleşim.
 
@@ -85,6 +86,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 Ayrıntı: [`PRIVACY.md`](PRIVACY.md). Kısaca:
 - Kodun, sohbetlerin ve sesin **hiçbir yere gönderilmez** (senin kendi tanımladığın MCP sunucularına çağırdığın araçların girdisi hariç, aşağıya bak). Yapay zekâ yalnız `localhost` üzerindeki Ollama ve yerel Whisper ile çalışır.
 - Ayarlar, sohbet oturumları, yerel geçmiş ve SSH profilleri yalnız bu cihazda tutulur. GitHub ve senkron token'ları işletim sistemi şifrelemesiyle (Electron `safeStorage`) saklanır; parolalar hiç saklanmaz.
+- **Çökme günlüğü:** uygulama çökerse veya beklenmedik hata verirse kısa bir kayıt (hata türü, sürüm, işletim sistemi, kısaltılmış ileti ve yığın) yalnız bu cihazda tutulur. Yollar dosya adına indirilir, kişisel veri ve içerik yazılmaz; en çok 30 kayıt, 30 gün. Hiçbir yere gönderilmez; Ayarlar → Hakkında'dan kopyalanır ya da silinir.
 - Uygulamanın bağlandığı dış adresler: `github.com` ve `api.github.com` (giriş, PR, güncelleme), `open-vsx.org` (eklentiler), senin girdiğin `wss://` senkron adresi ve SSH adresi, bir de **senin tanımladığın MCP sunucuları** (ve OAuth girişi için o sunucunun yetkilendirme adresi). Başka adres yoktur.
 - **MCP verisi:** Bir MCP aracını çağırırsan araç girdisi ve çıktısı senin tanımladığın sunucuya gider; uzak sunucuysa yurt dışına çıkabilir. Saklama sunucunun sorumluluğundadır. Uygulama bu veriyi kendiliğinden analitiğe veya yapay zekâya göndermez.
 - **Kullanım analitiği şu an kapalıdır:** toplama adresi tanımlı değildir, hiçbir veri sayılmaz ve gönderilmez. İleride açılırsa yalnız rızanla, kimliksiz ve anonim sayaçlar olarak çalışır.
@@ -186,7 +188,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`motion`](docs/brain/actions/motion.md): Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili
 - [`preview`](docs/brain/actions/preview.md): HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 - [`qa-agile`](docs/brain/actions/qa-agile.md): QA ve çevik süreç: iş akışı, Hazır/Bitti tanımları, test seviyeleri, sprint takvimi, GitHub Project ve etiketler
-- [`qa-automation`](docs/brain/actions/qa-automation.md): Otomatik arayüz/çökme kalite sistemi: derlenmiş uygulamayı gizli Electron'da açan duman testi (smoke:ui), günlük QA taramasına kapı, bulgunun issue'ya dönüşmesi ve sıradaki adımlar
+- [`qa-automation`](docs/brain/actions/qa-automation.md): Otomatik arayüz/çökme kalite sistemi: duman testi ve dil/boyut matrisi (smoke:ui/matrix), yerel çökme günlüğü, bulgu önceliklendirme skoru (triage), günlük QA kapısı ve sınırlar
 - [`release`](docs/brain/actions/release.md): Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle
 - [`remote-ssh`](docs/brain/actions/remote-ssh.md): Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya bağlan, uzak klasörü Gezgin'de aç/düzenle/kaydet (SFTP), uzak terminal
 - [`search-palette`](docs/brain/actions/search-palette.md): Komut paleti (Ctrl+P / >), proje araması, satıra git
