@@ -1,9 +1,29 @@
 {
+  "_not": "topics = elle sabitlenen konu etiketleri; autoTopics = package.json'da bu paket varsa konu otomatik eklenir (paket → konu). Uygulama: Stop hook (scripts/doc-sync.mjs) → scripts/repo-meta.mjs --auto.",
   "description": "Yapay zekâ destekli masaüstü ve web kod editörü: Monaco, entegre terminal, Git/GitHub, MCP ve gerçek zamanlı ortak çalışma. Electron + React + TypeScript.",
   "topics": [
-    "code-editor", "ide", "electron", "react", "typescript", "monaco-editor", "vite", "tailwindcss",
-    "ai-assistant", "mcp", "git", "terminal", "yjs", "desktop-app", "developer-tools", "turkish"
+    "code-editor",
+    "ide",
+    "ai-assistant",
+    "mcp",
+    "git",
+    "desktop-app",
+    "developer-tools",
+    "turkish"
   ],
+  "autoTopics": {
+    "electron": "electron",
+    "react": "react",
+    "typescript": "typescript",
+    "monaco-editor": "monaco-editor",
+    "vite": "vite",
+    "tailwindcss": "tailwindcss",
+    "yjs": "yjs",
+    "@xterm/xterm": "terminal",
+    "ssh2": "ssh",
+    "electron-updater": "auto-update",
+    "prettier": "prettier"
+  },
   "labels": {
     "bug": "Bir şey çalışmıyor",
     "documentation": "Belge iyileştirmesi veya eklemesi",
