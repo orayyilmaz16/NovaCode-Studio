@@ -79,6 +79,9 @@ jobs:
       - name: Performans bütçesi
         run: node scripts/check-bundle.mjs
 
+      - name: Dosya işleme performansı (gezinme, arama, 10 MB okuma; tavan scripts/perf-baseline.json)
+        run: npm run perf:check
+
   # 2) Etiket (PR'da hazırlanan sürüm için; yalnız main push)
   version:
     name: Otomatik Sürümleme

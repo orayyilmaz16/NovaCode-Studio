@@ -4,9 +4,11 @@
 
 ### tr
 
+- [improve] **Hız ve güvenlik:** Arama klasör gezintisi eşzamanlı; kapanış en geç 3 sn'de biter; paketli uygulamada kod önbelleği açılışı hızlandırır; her IPC kanalı yalnız ana pencereden kabul edilir; çerez şifreleme açıldı. Yerel açılış süresi ölçümü (`NOVA_PERF=1`) ve performans bütçesi eklendi.
 - [docs] **Kod düzeni:** AI ve MCP motorları davranış değişmeden alt modüllere bölündü; satır içi tamamlama motoru ayrı modüle alındı.
 ### en
 
+- [improve] **Speed and security:** Search folder walking is now concurrent; shutdown finishes within 3 s; a code cache speeds up startup in the packaged app; every IPC channel is accepted only from the main window; cookie encryption is on. Added local startup timing (`NOVA_PERF=1`) and a performance budget.
 - [docs] **Code layout:** The AI and MCP engines were split into submodules with no behaviour change; the inline completion engine moved to its own module.
 
 ## 1.19.3 - 06.12.2026

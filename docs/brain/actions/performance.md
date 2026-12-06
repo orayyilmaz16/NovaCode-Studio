@@ -1,0 +1,45 @@
+---
+action: performance
+purpose: Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması
+reads: [BRAIN, monitoring, audit, security-kvkk]
+writes: [DECISIONS, AGENT]
+triggers: ["performans", "açılış süresi", "kapanış", "yavaş", "hız", "bench", "fuses", "ipc guard", "osv", "semgrep"]
+---
+# Aksiyon: Performans ölçümü ve sertleştirme
+
+Ölçmeden hızlandırma tahmindir. Bu aksiyon önce ölçer, sonra bütçeyle korur. Paket boyutu bütçesi ve 6 saatlik izleme [[monitoring]]'dedir; kod içi sezgisel tarama [[audit]]'tedir.
+
+## Ölçüm
+| Ne | Nasıl | Çıktı |
+|---|---|---|
+| Açılış/kapanış aşamaları | `NOVA_PERF=1` ya da `--trace-startup`: `electron/app/perf.cjs` işaretleri (`main-start`, `app-ready`, `window-created`, `ready-to-show`, `did-finish-load`, `deferred-modules-done`, `will-quit`, `quit-hooks-done`) ve kapanış kancası başına süre (`quit:<ad>`) | `userData/perf-startup.json` (ya da `NOVA_PERF_FILE`) |
+| Paketli uygulama açılışı | `npm run perf:startup` (`release/win-unpacked` bulunur ya da `--exe <yol>`); 3 çalışma, ilk = soğuk, en iyi ayrı; pencere ekran dışında açılır, `NOVA_PERF_EXIT=1` ile kendiliğinden kapanır | JSON + `scripts/perf-baseline.json` tavanı |
+| Dosya işleme | `npm run perf` / `npm run perf:check`: 1.500 dosyalı sentetik ağaç gezinme, arama, 10 MB okuma | CI'da `ci-cd.yml` içinde bütçe kapısı |
+
+Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürültüsü payı). Yeni taban: `node scripts/perf-bench.cjs fs --write-baseline`. İlk ölçüm (geliştirici makinesi): gezinme ~40 ms, arama ~250 ms, 10 MB okuma ~30 ms.
+
+**Ortam tuzağı:** Windows Defender, yeni yazılan kod benzeri metni tararken ilk okumayı dakikalarca bekletebiliyor (10 MB'ta ~85 sn görüldü); log biçimli içerikte 16 ms. Bu uygulama sorunu değil; ölçümde büyük dosya log biçimiyle üretilir. Gerçek projede ilk açılışta benzer gecikme görürsen Defender dışlaması dene.
+
+## Açılış ve kapanış (yapılanlar)
+- Zaten vardı: pencere `show:false` → `ready-to-show`, ağır modüller pencereden sonra (`registerDeferredModules`), React `lazy` panelleri, `manualChunks`.
+- **V8 kod önbelleği:** paketli uygulamada `module.enableCompileCache(userData/v8-cache)`; ana süreç modüllerinin derlemesi ikinci açılıştan itibaren atlanır. İçerik anahtarlı, kullanıcı verisi yok.
+- **Kapanış bütçesi:** `will-quit` kancaları süre ölçer (200 ms üstü uyarı basar) ve en geç 3 sn'de `app.exit(0)` ile süreç biter; takılan bir kanca asılı süreç bırakmaz. Kancalar zaten eşzamanlı sonlandırma (`taskkill /T /F`) kullanır.
+
+## Dosya işleme
+- Arama klasör gezintisi katman katman ve 8 klasör eşzamanlı (`search.cjs` `walk`); `MAX_FILES` sınırında yüzeydeki dosyalar önce sayılır.
+- Zaten vardı: büyük dosyada minimap/katlama kapanır (EditorArea), izleyici debounce 150 ms + azami 1 sn, `node_modules` vb. izleme dışı, arama dosya başına 1 MB sınırı ve ReDoS bütçesi.
+- Bilinçli yapılmadı: ripgrep paketlemek (yeni ikili bağımlılık, ~5 MB, imzalama/AV yükü) ve aramayı `worker_threads`'e taşımak (ReDoS zaten zaman bütçesiyle sınırlı; ölçümde ana süreç tıkanması görülürse yeniden bak).
+
+## Güvenlik sertleştirme
+- **IPC gönderen koruması** (`electron/security/ipc-guard.cjs`): `ipcMain.handle/on/once` kayıttan önce sarılır; ana pencerenin ana çerçevesi ve uygulamanın kendi adresi dışından gelen her kanal reddedilir (invoke hata, send sessiz, sendSync null). Reddedilen kanalın yalnız adı günlüğe gider.
+- **Fuses:** `onlyLoadAppFromAsar`, ASAR bütünlük doğrulaması, `enableCookieEncryption`, `enableNodeOptionsEnvironmentVariable:false`. **Bilinçli istisna:** `runAsNode` ve `enableNodeCliInspectArguments` açık kalır; hata ayıklayıcı (`dev/debug.cjs`) `process.execPath`'i `ELECTRON_RUN_AS_NODE` + `--inspect-brk` ile başlatır.
+- **Statik denetim:** `scripts/tests/electron-hardening.test.cjs` (`npm run harden:check`, `npm test` içinde): webPreferences, yasak ayarlar, pencere/gezinme kısıtı, ipc-guard sırası, `shell.openExternal` doğrulaması, fuses, CSP.
+- **Güvenlik taraması** (`security.yml`, push + haftalık): OSV-Scanner (`package-lock.json`, SARIF → Code scanning) ve Semgrep (ERROR düzeyi, `--metrics=off`). **İkisi de başlangıçta bilgilendirir, build'i durdurmaz**; ilk bulgular temizlenince OSV'de `fail-on-vuln: true`, Semgrep'te `continue-on-error` kaldırılır.
+- Electronegativity eklenmedi: kapsadığı ayarların çoğunu `electron-hardening.test.cjs` denetliyor; yarım bakımlı bir araç ek gürültü olur.
+
+## KVKK
+Ölçüm dosyası yalnız aşama adı ve süre taşır, yerelde kalır, gönderilmez; yol, kullanıcı adı, içerik yazılmaz. Kod önbelleği yalnız derlenmiş uygulama kodudur. Semgrep kural kayıtlarını indirir, kod göndermez (metrics kapalı); OSV yalnız paket adı/sürümü sorgular (Google OSV.dev, ABD; kişisel veri yok).
+
+## Açık / sonraki
+- `perf:startup` için ilk taban: paketli sürümde bir kez `npm run perf:startup -- --write-baseline` çalıştırıp `perf-baseline.json`'a işle.
+- Semgrep/OSV ilk bulgu turu: bulguları triyaj et, temizleyince blokajı aç.

@@ -21,11 +21,15 @@
 | `sync:server` | `node server/sync-server.mjs` |
 | `analytics:server` | `node server/analytics-server.mjs` |
 | `analytics:report` | `node scripts/analytics-report.mjs` |
-| `test` | `node scripts/tests/git.test.cjs && node scripts/tests/git-hunks.test.cjs && node scripts/tests/ai-commit.test.cjs && node scripts/tests/git-commitall.test.cjs && node scripts/tests/ai-button.test.cjs && node scripts/tests/git-branchops.test.cjs && node scripts/tests/git-ui-actions.test.cjs && node scripts/tests/git-primary.test.cjs && node scripts/tests/sync.test.cjs && node scripts/tests/term.test.cjs && node scripts/tests/textbuffer.test.cjs && node scripts/tests/debug.test.cjs && node scripts/tests/pty.test.cjs && node scripts/tests/lsp.test.cjs && node scripts/tests/ai-tools.test.cjs && node scripts/tests/ai-complete.test.cjs && node scripts/tests/ai-persona.test.cjs && node scripts/tests/ai-insight.test.cjs && node scripts/tests/press-guard.test.cjs && node scripts/tests/debug-ai.test.cjs && node scripts/tests/ports.test.cjs && node scripts/tests/completion-schedule.test.cjs && node scripts/tests/completion-shape.test.cjs && node scripts/tests/settings-migrate.test.cjs && node scripts/tests/palettes.test.cjs && node scripts/tests/release.test.cjs && node scripts/tests/topdocs.test.cjs && node scripts/tests/docsync.test.cjs && node scripts/tests/paths.test.cjs && node scripts/tests/ai-security.test.cjs && node scripts/tests/syncserver.test.cjs && node scripts/tests/services.test.cjs && node scripts/tests/settings-selectors.test.cjs && node scripts/tests/settings-search.test.cjs && node scripts/tests/mcp.test.cjs && node scripts/tests/mcp-oauth.test.cjs && node scripts/tests/mcp-host.test.cjs && node scripts/tests/netguard.test.cjs && node scripts/tests/mcp-transport.test.cjs && node scripts/tests/mcp-template.test.cjs && node scripts/tests/mcp-sidebar.test.cjs && node scripts/tests/i18n.test.cjs && node scripts/tests/electron-misc.test.cjs && node scripts/tests/replace.test.cjs && node scripts/tests/trust.test.cjs && node scripts/tests/preview-csp.test.cjs && node scripts/tests/history.test.cjs && node scripts/tests/snippets.test.cjs && node scripts/tests/keybindings.test.cjs && node scripts/tests/formatter.test.cjs && node scripts/tests/search-redos.test.cjs && node scripts/tests/ssh.test.cjs && node scripts/tests/ssh-sftp.test.cjs && node scripts/tests/deps.test.cjs && node scripts/tests/analytics.test.cjs && node scripts/tests/autocommit.test.cjs && node scripts/tests/autopilot.test.cjs && node scripts/tests/autofix.test.cjs && node scripts/tests/fs-handlers.test.cjs && node scripts/tests/secrets.test.cjs && node scripts/tests/ipc-contract.test.cjs && node scripts/tests/update.test.cjs && node scripts/tests/github.test.cjs && node scripts/tests/preload.test.cjs && node scripts/tests/testparse.test.cjs && node scripts/tests/testrun.test.cjs && node scripts/tests/explorer-smart.test.cjs && node scripts/tests/search-panel.test.cjs && node scripts/tests/search-smart.test.cjs && node scripts/tests/ai-search.test.cjs && node scripts/tests/sidebar-responsive.test.cjs && node scripts/tests/crashlog.test.cjs && node scripts/tests/triage.test.cjs && node scripts/tests/electron-layout.test.cjs` |
+| `test` | `node scripts/tests/git.test.cjs && node scripts/tests/git-hunks.test.cjs && node scripts/tests/ai-commit.test.cjs && node scripts/tests/git-commitall.test.cjs && node scripts/tests/ai-button.test.cjs && node scripts/tests/git-branchops.test.cjs && node scripts/tests/git-ui-actions.test.cjs && node scripts/tests/git-primary.test.cjs && node scripts/tests/sync.test.cjs && node scripts/tests/term.test.cjs && node scripts/tests/textbuffer.test.cjs && node scripts/tests/debug.test.cjs && node scripts/tests/pty.test.cjs && node scripts/tests/lsp.test.cjs && node scripts/tests/ai-tools.test.cjs && node scripts/tests/ai-complete.test.cjs && node scripts/tests/ai-persona.test.cjs && node scripts/tests/ai-insight.test.cjs && node scripts/tests/press-guard.test.cjs && node scripts/tests/debug-ai.test.cjs && node scripts/tests/ports.test.cjs && node scripts/tests/completion-schedule.test.cjs && node scripts/tests/completion-shape.test.cjs && node scripts/tests/settings-migrate.test.cjs && node scripts/tests/palettes.test.cjs && node scripts/tests/release.test.cjs && node scripts/tests/topdocs.test.cjs && node scripts/tests/docsync.test.cjs && node scripts/tests/paths.test.cjs && node scripts/tests/ai-security.test.cjs && node scripts/tests/syncserver.test.cjs && node scripts/tests/services.test.cjs && node scripts/tests/settings-selectors.test.cjs && node scripts/tests/settings-search.test.cjs && node scripts/tests/mcp.test.cjs && node scripts/tests/mcp-oauth.test.cjs && node scripts/tests/mcp-host.test.cjs && node scripts/tests/netguard.test.cjs && node scripts/tests/mcp-transport.test.cjs && node scripts/tests/mcp-template.test.cjs && node scripts/tests/mcp-sidebar.test.cjs && node scripts/tests/i18n.test.cjs && node scripts/tests/electron-misc.test.cjs && node scripts/tests/replace.test.cjs && node scripts/tests/trust.test.cjs && node scripts/tests/preview-csp.test.cjs && node scripts/tests/history.test.cjs && node scripts/tests/snippets.test.cjs && node scripts/tests/keybindings.test.cjs && node scripts/tests/formatter.test.cjs && node scripts/tests/search-redos.test.cjs && node scripts/tests/ssh.test.cjs && node scripts/tests/ssh-sftp.test.cjs && node scripts/tests/deps.test.cjs && node scripts/tests/analytics.test.cjs && node scripts/tests/autocommit.test.cjs && node scripts/tests/autopilot.test.cjs && node scripts/tests/autofix.test.cjs && node scripts/tests/fs-handlers.test.cjs && node scripts/tests/secrets.test.cjs && node scripts/tests/ipc-contract.test.cjs && node scripts/tests/update.test.cjs && node scripts/tests/github.test.cjs && node scripts/tests/preload.test.cjs && node scripts/tests/testparse.test.cjs && node scripts/tests/testrun.test.cjs && node scripts/tests/explorer-smart.test.cjs && node scripts/tests/search-panel.test.cjs && node scripts/tests/search-smart.test.cjs && node scripts/tests/ai-search.test.cjs && node scripts/tests/sidebar-responsive.test.cjs && node scripts/tests/crashlog.test.cjs && node scripts/tests/triage.test.cjs && node scripts/tests/electron-layout.test.cjs && node scripts/tests/perf.test.cjs && node scripts/tests/ipc-guard.test.cjs && node scripts/tests/electron-hardening.test.cjs` |
 | `docs:sync` | `node scripts/top-docs.mjs sync` |
 | `docs:check` | `node scripts/top-docs.mjs lint` |
 | `brain` | `node scripts/brain.mjs` |
 | `brain:check` | `node scripts/brain.mjs --check` |
+| `perf` | `node scripts/perf-bench.cjs fs` |
+| `perf:check` | `node scripts/perf-bench.cjs fs --check` |
+| `perf:startup` | `node scripts/perf-bench.cjs startup --check` |
+| `harden:check` | `node scripts/tests/electron-hardening.test.cjs` |
 | `audit` | `node scripts/audit-scan.mjs` |
 | `smoke:ui` | `electron scripts/smoke-ui.cjs` |
 | `smoke:matrix` | `electron scripts/smoke-ui.cjs --matrix` |
@@ -40,7 +44,7 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 896 |
+| `electron-main.cjs` | 933 |
 | `electron-preload.cjs` | 361 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
@@ -49,6 +53,7 @@
 | `electron/ai/whisper.cjs` | 90 |
 | `electron/app/analytics.cjs` | 152 |
 | `electron/app/crashlog.cjs` | 111 |
+| `electron/app/perf.cjs` | 50 |
 | `electron/app/update.cjs` | 174 |
 | `electron/dev/debug.cjs` | 250 |
 | `electron/dev/lsp.cjs` | 301 |
@@ -65,6 +70,7 @@
 | `electron/mcp/mcp.cjs` | 377 |
 | `electron/remote/ssh-core.cjs` | 136 |
 | `electron/remote/ssh.cjs` | 471 |
+| `electron/security/ipc-guard.cjs` | 43 |
 | `electron/security/netguard.cjs` | 122 |
 | `electron/security/paths.cjs` | 134 |
 | `electron/security/secret-files.cjs` | 5 |
@@ -76,7 +82,7 @@
 | `electron/workspace/ext.cjs` | 341 |
 | `electron/workspace/history.cjs` | 171 |
 | `electron/workspace/preview.cjs` | 78 |
-| `electron/workspace/search.cjs` | 387 |
+| `electron/workspace/search.cjs` | 397 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/textbuffer.cjs` | 309 |
 
@@ -249,6 +255,7 @@
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 674 |
 | `scripts/make-icons.cjs` | 29 |
+| `scripts/perf-bench.cjs` | 107 |
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release.mjs` | 300 |
@@ -280,11 +287,12 @@
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
 | `scripts/tests/docsync.test.cjs` | 64 |
+| `scripts/tests/electron-hardening.test.cjs` | 60 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
 | `scripts/tests/formatter.test.cjs` | 158 |
-| `scripts/tests/fs-handlers.test.cjs` | 232 |
+| `scripts/tests/fs-handlers.test.cjs` | 234 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
 | `scripts/tests/git-hunks.test.cjs` | 176 |
@@ -295,6 +303,7 @@
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/i18n.test.cjs` | 100 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
+| `scripts/tests/ipc-guard.test.cjs` | 53 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
 | `scripts/tests/lsp.test.cjs` | 104 |
 | `scripts/tests/mcp-host.test.cjs` | 177 |
@@ -307,6 +316,7 @@
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/palettes.test.cjs` | 75 |
 | `scripts/tests/paths.test.cjs` | 88 |
+| `scripts/tests/perf.test.cjs` | 42 |
 | `scripts/tests/ports.test.cjs` | 101 |
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/press-guard.test.cjs` | 25 |
@@ -533,7 +543,7 @@
 | `.github/workflows/qa-sweep.yml` | Kalite taraması (otomatik) | `sweep` (Tara ve bildir) |
 | `.github/workflows/release-finalize.yml` | Sürüm etiketini tamamla | `finalize` (Etiketsiz sürüm varsa etiketle ve yayınla) |
 | `.github/workflows/runtime-watch.yml` | Electron, Chromium ve Node.js izleyici | `watch` (Yeni Electron varsa yükselt ve tara) |
-| `.github/workflows/security.yml` | Güvenlik Taraması | `codeql` (CodeQL), `secrets` (Gizli anahtar taraması (gitleaks)), `dependency-review` (Bağımlılık incelemesi), `audit-scan` (Sürekli denetim raporu), `audit-weekly` (Haftalık npm audit) |
+| `.github/workflows/security.yml` | Güvenlik Taraması | `codeql` (CodeQL), `secrets` (Gizli anahtar taraması (gitleaks)), `dependency-review` (Bağımlılık incelemesi), `audit-scan` (Sürekli denetim raporu), `audit-weekly` (Haftalık npm audit), `osv-scanner` (Açık taraması (OSV, package-lock)), `semgrep` (Statik kod taraması (Semgrep)) |
 | `.github/workflows/sprint-cadence.yml` | Sprint otomasyonu (haftalık) | `cadence` (Sprint takvimi ve devir) |
 | `.github/workflows/wiki-sync.yml` | Wiki yayınla | `publish` (Wiki deposuna aynala) |
 
@@ -559,6 +569,7 @@
 | [[mcp]] | `docs/brain/actions/mcp.md` | MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanır, araçları AI ajanına verir |
 | [[monitoring]] | `docs/brain/actions/monitoring.md` | Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir |
 | [[motion]] | `docs/brain/actions/motion.md` | Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili |
+| [[performance]] | `docs/brain/actions/performance.md` | Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması |
 | [[preview]] | `docs/brain/actions/preview.md` | HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları |
 | [[qa-agile]] | `docs/brain/actions/qa-agile.md` | QA ve çevik süreç: iş akışı, Hazır/Bitti tanımları, test seviyeleri, sprint takvimi, GitHub Project ve etiketler |
 | [[qa-automation]] | `docs/brain/actions/qa-automation.md` | Otomatik arayüz/çökme kalite sistemi: duman testi ve dil/boyut matrisi (smoke:ui/matrix), yerel çökme günlüğü, bulgu önceliklendirme skoru (triage), günlük QA kapısı ve sınırlar |

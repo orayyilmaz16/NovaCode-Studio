@@ -10,6 +10,17 @@ const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
 const { execFile } = require('child_process');
+// V8 kod önbelleği: paketli uygulamada ana süreç modüllerinin derlemesi ikinci açılıştan itibaren atlanır (Node 22.1+).
+// İçerik anahtarlıdır (kaynak değişince eskir); yalnız derlenmiş uygulama kodu tutulur, kullanıcı verisi yoktur.
+try { if (app.isPackaged && typeof require('module').enableCompileCache === 'function') require('module').enableCompileCache(path.join(app.getPath('userData'), 'v8-cache')); } catch { /* önbellek yoksa normal yükleme */ }
+// Yerel açılış/kapanış süre ölçümü (NOVA_PERF=1 ya da --trace-startup): docs/brain/actions/performance.md
+const perfOn = process.env.NOVA_PERF === '1' || process.argv.includes('--trace-startup');
+const perf = require('./electron/app/perf.cjs').create({
+  enabled: perfOn,
+  file: process.env.NOVA_PERF_FILE || path.join(app.getPath('userData'), 'perf-startup.json'),
+  version: app.getVersion(),
+});
+perf.mark('main-start');
 const github = require('./electron/git/github.cjs');
 const secrets = require('./electron/security/secrets.cjs');
 const { createGuards, isValidPath } = require('./electron/security/paths.cjs');
@@ -29,6 +40,9 @@ const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
 const DEV_ORIGIN = 'http://localhost:5173';
 
 let mainWindow;
+
+// Her IPC kanalı yalnız ana pencerenin ana çerçevesinden ve uygulamanın kendi adresinden kabul edilir (kayıtlardan ÖNCE kurulur).
+require('./electron/security/ipc-guard.cjs').install(ipcMain, { getWindow: () => mainWindow, isAllowedUrl: (u) => isAppUrl(u) }, (ch) => console.warn('[ipc] reddedildi:', ch));
 let activeWatcher = null;
 let activeGitWatcher = null;
 const approvedFiles = new Set(); // diyalogla açılan dosyalar (çalışma klasörü dışında olabilir); yalnız bunlara yazılabilir
@@ -127,6 +141,7 @@ function createWindow() {
   mainWindow.on('unmaximize', sendMax);
 
   mainWindow.once('ready-to-show', () => {
+    perf.mark('ready-to-show');
     // NOVA_HEADLESS=1: otomatik testler için pencere ekran dışında, odaksız açılır (render sürer, kullanıcı görmez/etkilemez).
     if (process.env.NOVA_HEADLESS === '1') {
       mainWindow.setPosition(-3200, -3200);
@@ -148,6 +163,12 @@ function createWindow() {
     openExternalSafe(targetUrl);
   });
   mainWindow.webContents.on('will-attach-webview', (event) => event.preventDefault());
+  mainWindow.webContents.once('did-finish-load', () => {
+    perf.mark('did-finish-load');
+    perf.flush();
+    // Ölçüm turu (scripts/perf-bench.cjs): yük bitip ağır modüller yüklenince kendiliğinden kapanır; normal kullanımda etkisiz.
+    if (perfOn && process.env.NOVA_PERF_EXIT === '1') setTimeout(() => app.quit(), 400);
+  });
 
   // Kapanış: kaydedilmemiş değişiklik denetimi renderer'dadır (app:close-request → app:close-response).
   mainWindow.on('close', (event) => {
@@ -832,9 +853,12 @@ function registerDeferredModules() {
   mcpManager = require('./electron/mcp/mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth, sample: (r) => aiModule.sampleOnce(r), sampleVision: () => aiModule.sampleVision() });
   mcpManager.reload();
   mcpManager.startAll().catch(() => {}); // kullanıcı + güvenilen çalışma klasörü sunucuları; hata biri diğerini durdurmaz
+  perf.mark('deferred-core-loaded');
   aiModule = require('./electron/ai/ai.cjs');
   aiModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot, runGit: runGitCommand, github, isValidPath: withinWorkspace, getMcp: () => mcpManager });
   mcpHost = require('./electron/mcp/mcp-host.cjs').register({ ipcMain, userDir: app.getPath('userData'), getRoot: () => workspaceRoot, runTool: aiModule._test.runTool, approve: (i) => mcpManager.approveUi(i) });
+  perf.mark('deferred-modules-done');
+  perf.flush();
 }
 
 // ----------------------------------------------------
@@ -845,14 +869,23 @@ app.on('before-quit', () => { quitting = true; });
 
 // Çağrı yoksa/işlev değilse atlanır (diğer modüllerin kapatma kancaları sonradan eklenebilir)
 const callIfFn = (mod, name, ...args) => {
-  try { if (mod && typeof mod[name] === 'function') return mod[name](...args); } catch (e) { console.warn('Kapanış kancası başarısız:', name, e && e.message); }
+  try {
+    if (mod && typeof mod[name] === 'function') {
+      const t0 = process.uptime();
+      try { return perf.measure('quit:' + name, () => mod[name](...args)); } finally { const ms = (process.uptime() - t0) * 1000; if (ms > SLOW_HOOK_MS) console.warn('Yavaş kapanış kancası:', name, Math.round(ms) + ' ms'); }
+    }
+  } catch (e) { console.warn('Kapanış kancası başarısız:', name, e && e.message); }
   return undefined;
 };
 
 let shutdownDone = false;
+const SHUTDOWN_BUDGET_MS = 3000; // kapanış kancaları takılsa bile süreç en geç bu sürede biter (yetim süreç/asılı pencere kalmaz)
+const SLOW_HOOK_MS = 200;
 app.on('will-quit', () => {
   if (shutdownDone) return;
   shutdownDone = true;
+  perf.mark('will-quit');
+  setTimeout(() => app.exit(0), SHUTDOWN_BUDGET_MS).unref();
   // Hepsi eşzamanlı ve sınırlı: kabuk/PTY/dil sunucusu/hata ayıklayıcı süreç ağaçları `taskkill /T /F` ile kapanır, shutdown RPC beklenmez.
   callIfFn(aiModule, 'stopWhisper');
   callIfFn(aiModule, 'killAll');   // ajan komutları (B kancası; yoksa atlanır)
@@ -865,6 +898,8 @@ app.on('will-quit', () => {
   callIfFn(ssh, 'disconnectAll');
   callIfFn(termModule, 'killAllSync');
   callIfFn(lspModule, 'stopAll', { fast: true });
+  perf.mark('quit-hooks-done');
+  perf.flush();
 });
 
 app.on('second-instance', () => {
@@ -879,7 +914,9 @@ app.whenReady().then(() => {
     const r = preview.previewResponse(previewStore, request.url, request.method);
     return new Response(r.body || null, { status: r.status, headers: r.headers });
   });
+  perf.mark('app-ready');
   createWindow();
+  perf.mark('window-created');
   registerDeferredModules();
 });
 

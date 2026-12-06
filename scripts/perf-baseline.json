@@ -1,0 +1,18 @@
+{
+  "fs": {
+    "measured": {
+      "read10mb_ms": 28.2,
+      "read10mb_lines": 157446,
+      "walk_ms": 42.4,
+      "walk_files": 1500,
+      "search_ms": 257.5,
+      "search_hits": 60
+    },
+    "ceiling_ms": {
+      "read10mb_ms": 85,
+      "walk_ms": 127,
+      "search_ms": 773
+    },
+    "at": "2026-12-06"
+  }
+}

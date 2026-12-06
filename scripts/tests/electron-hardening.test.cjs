@@ -1,0 +1,60 @@
+// Electron sertleştirme denetimi (statik, modül çalıştırılmaz): güvenlik ayarları gevşetilirse CI kırmızı olur.
+// Kapsam: BrowserWindow webPreferences, gezinme/pencere kısıtları, IPC gönderen koruması sırası, paket sigortaları (fuses), CSP, shell.openExternal.
+// Çalıştırma: node scripts/tests/electron-hardening.test.cjs  (npm run harden:check)
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..', '..');
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+let fails = 0;
+const ok = (cond, msg) => { if (!cond) { fails++; process.exitCode = 1; } console.log(cond ? 'ok  ' : 'FAIL', msg); };
+const walkCjs = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkCjs(`${dir}/${e.name}`) : /\.cjs$/.test(e.name) ? [`${dir}/${e.name}`] : []));
+
+const main = read('electron-main.cjs');
+const wp = (main.match(/webPreferences:\s*\{[\s\S]*?\n\s{4}\}/) || [''])[0];
+ok(/contextIsolation:\s*true/.test(wp), 'webPreferences: contextIsolation açık');
+ok(/nodeIntegration:\s*false/.test(wp), 'webPreferences: nodeIntegration kapalı');
+ok(/sandbox:\s*true/.test(wp), 'webPreferences: sandbox açık');
+ok(/webSecurity:\s*true/.test(wp), 'webPreferences: webSecurity açık');
+const all = ['electron-main.cjs', 'electron-preload.cjs', ...walkCjs('electron')];
+for (const bad of ['allowRunningInsecureContent:\s*true', 'nodeIntegrationInSubFrames:\s*true', 'webviewTag:\s*true', 'enableRemoteModule', 'experimentalFeatures:\s*true', 'nodeIntegrationInWorker:\s*true']) {
+  ok(!all.some((f) => new RegExp(bad).test(read(f))), `yasak ayar yok: ${bad.split(':')[0]}`);
+}
+ok(/setWindowOpenHandler\([\s\S]{0,200}action:\s*'deny'/.test(main), "pencere açma reddedilir (setWindowOpenHandler → deny)");
+ok(/on\('will-navigate'[\s\S]{0,200}preventDefault\(\)/.test(main), 'will-navigate yabancı adresi engeller');
+ok(/will-attach-webview[\s\S]{0,80}preventDefault/.test(main), 'webview eklenemez');
+
+// IPC gönderen koruması, ilk kanal kaydından ÖNCE kurulmalı (sonradan eklenen kanal da korunur)
+const guardAt = main.indexOf("ipc-guard.cjs').install(");
+const firstReg = main.search(/ipcMain\.(handle|on)\(/);
+ok(guardAt > 0 && firstReg > guardAt, 'ipc-guard ilk ipcMain kaydından önce kurulu');
+
+// shell.openExternal: her çağrıdan önceki 500 karakterde https ya da izin listesi doğrulaması bulunmalı (ham adres açılmaz)
+let unguarded = 0;
+for (const f of all) {
+  const t = read(f);
+  for (const m of t.matchAll(/shell\.openExternal\(/g)) {
+    if (!/protocol\s*!==\s*'https:'|ALLOWED_OPEN/.test(t.slice(Math.max(0, m.index - 500), m.index))) { unguarded++; console.log('  doğrulamasız:', f); }
+  }
+}
+ok(unguarded === 0, 'shell.openExternal çağrıları doğrulamalı (https / izin listesi)');
+
+// Paket sigortaları
+const fuses = JSON.parse(read('package.json')).build.electronFuses || {};
+ok(fuses.onlyLoadAppFromAsar === true, 'fuse: onlyLoadAppFromAsar');
+ok(fuses.enableEmbeddedAsarIntegrityValidation === true, 'fuse: ASAR bütünlük doğrulaması');
+ok(fuses.enableCookieEncryption === true, 'fuse: çerez şifreleme');
+ok(fuses.enableNodeOptionsEnvironmentVariable === false, 'fuse: NODE_OPTIONS yok sayılır');
+// Bilinçli istisna: hata ayıklayıcı process.execPath'i ELECTRON_RUN_AS_NODE + --inspect-brk ile başlatır; bu iki fuse kapatılırsa bozulur.
+ok(fuses.runAsNode !== false && fuses.enableNodeCliInspectArguments !== false, 'fuse istisnası: hata ayıklayıcı için runAsNode/inspect açık kalır (debug.cjs)');
+
+// CSP (üretim sayfası)
+const html = read('index.html');
+const csp = (html.match(/Content-Security-Policy"\s+content="([^"]+)"/) || [])[1] || '';
+const dir = (n) => (csp.split(';').map((s) => s.trim()).find((s) => s.startsWith(n + ' ')) || '');
+ok(csp.length > 0, 'CSP tanımlı');
+ok(!/unsafe-eval/.test(csp), "CSP: 'unsafe-eval' yok");
+ok(!/unsafe-inline/.test(dir('script-src')) && /'self'/.test(dir('script-src')), "CSP: script-src 'unsafe-inline' içermez");
+ok(/object-src 'none'/.test(csp) && /base-uri 'self'/.test(csp), 'CSP: object-src none, base-uri self');
+
+console.log(fails ? `\n${fails} denetim başarısız` : '\nTüm sertleştirme denetimleri geçti');

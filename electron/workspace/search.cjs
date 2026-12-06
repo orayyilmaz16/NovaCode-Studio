@@ -12,23 +12,33 @@ const SECRET = /(^|[\\/])(\.env(\..*)?|.*\.(pem|key|p12|pfx)|id_(rsa|ed25519|ecd
 const PARALLEL = 12; // aynı anda okunan dosya sayısı
 const LIST_TTL_MS = 10000; // dosya listesi önbelleği (izleyici olmadığı için kısa ömürlü)
 
+// Katman katman (BFS) gezinir; her katmanda WALK_PARALLEL klasör eşzamanlı okunur (disk gecikmesi üst üste biner, büyük ağaçta ~2-4x hızlı).
+// Dosya sınırına (MAX_FILES) ulaşılınca üst katmanlar önce sayıldığı için en alakalı (yüzeydeki) dosyalar kesilmez.
+const WALK_PARALLEL = 8;
 async function walk(root, onFile, signal) {
-  const stack = [root];
+  let level = [root];
   let count = 0;
-  while (stack.length && count < MAX_FILES) {
-    if (signal && signal.aborted) return;
-    const dir = stack.pop();
-    let ents;
-    try { ents = await fs.promises.readdir(dir, { withFileTypes: true }); } catch { continue; }
-    for (const e of ents) {
-      if (IGNORED.has(e.name)) continue;
-      const full = path.join(dir, e.name);
-      if (e.isDirectory()) stack.push(full);
-      else if (e.isFile()) {
-        count++;
-        if ((await onFile(full)) === false) return;
+  while (level.length && count < MAX_FILES) {
+    const next = [];
+    for (let i = 0; i < level.length; i += WALK_PARALLEL) {
+      if (signal && signal.aborted) return;
+      const batch = await Promise.all(level.slice(i, i + WALK_PARALLEL).map((dir) =>
+        fs.promises.readdir(dir, { withFileTypes: true }).then((ents) => ({ dir, ents }), () => null)));
+      for (const r of batch) {
+        if (!r) continue;
+        for (const e of r.ents) {
+          if (IGNORED.has(e.name)) continue;
+          const full = path.join(r.dir, e.name);
+          if (e.isDirectory()) next.push(full);
+          else if (e.isFile()) {
+            count++;
+            if ((await onFile(full)) === false) return;
+            if (count >= MAX_FILES) return;
+          }
+        }
       }
     }
+    level = next;
   }
 }
 

@@ -40,6 +40,8 @@ const electron = new Proxy({
 const origLoad = Module._load;
 Module._load = function (req, ...rest) {
   if (req === 'electron') return electron;
+  // Bu test işleyicileri sahte olayla doğrudan çağırır; IPC gönderen koruması kendi testinde (ipc-guard.test.cjs) sınanır.
+  if (/security[\/]ipc-guard\.cjs$/.test(req)) return { install() {}, isTrustedSender: () => true };
   return origLoad.call(this, req, ...rest);
 };
 require(path.join(__dirname, '..', '..', 'electron-main.cjs'));
