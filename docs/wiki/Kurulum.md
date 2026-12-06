@@ -14,7 +14,7 @@ Paketlerin hiçbiri imzalı değildir.
 - **macOS:** ilk açılışta "yine de aç" onayı ister. İmzasız macOS'ta otomatik güncelleme yoktur; yeni sürümü elle indirirsin.
 
 ## Güncelleme
-Güncellemeler GitHub Releases üzerinden gelir. Açılışta denetim açık, otomatik indirme kapalıdır; kurulum her zaman senin onayınladır.
+Güncellemeler GitHub Releases üzerinden gelir. Açılışta denetim açık, otomatik indirme kapalıdır; "İndir ve güncelle"ye basınca sihirbaz açılmadan arka planda kurulur ve editör yeni sürümle yeniden açılır (kaydedilmemiş değişiklikler taslak olarak geri gelir).
 
 ## Kaynaktan çalıştırma
 ```bash

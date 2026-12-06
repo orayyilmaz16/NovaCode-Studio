@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 17:41 · auto/20261206-142705
+<!-- sig:ZWxlY3Ryb24vYXBwL3VwZGF0ZS5janMsc2NyaXB0 -->
+- Alan: [[updates]], [[testing]], [[i18n]], [[ui-design]]
+- Kod (5): `electron/app/update.cjs`, `scripts/tests/update.test.cjs`, `src/components/UpdateDialog.tsx`, `src/i18n/uiText.ts`, `src/types.ts`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/updates.md`, `docs/wiki/Kurulum.md`
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 17:27 · main
 <!-- sig:fCxBR0VOVC5tZCxDSEFOR0VMT0cubWQsZG9jcy9i -->
 - Alan: —
@@ -275,10 +282,3 @@
 - Kod (4): `scripts/autopilot-lib.mjs`, `scripts/health-monitor.mjs`, `scripts/sprint-cadence.mjs`, `src/main.tsx`
 - Belge (0): —
 - Durum: ⚠ eksik belge: ilgili aksiyon dosyasını güncelle; CHANGELOG.md
-
-## 03.12.2026 10:07 · main
-<!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvU3Rh -->
-- Alan: [[ui-design]], [[i18n]], [[testing]]
-- Kod (6): `src/App.tsx`, `src/components/StatusCursor.tsx`, `src/i18n/uiTextScm.ts`, `src/services/editorBridge.ts`, `scripts/tests/formatter.test.cjs`, `src/services/formatter.ts`
-- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/settings.md`
-- Durum: ✓ belgelendi

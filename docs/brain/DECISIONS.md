@@ -523,3 +523,5 @@ Karar: Karşılama sayfasına kullanıma göre öneri ve bilgi kartları eklendi
 
 ## 06.12.2026 — Akıllı karşılama hukuki sebebi onaylandı
 Karar (kurucu onayı, 06.12.2026): akıllı karşılamadaki cihaz içi alışkanlık sayacının hukuki dayanağı **meşru menfaat (KVKK m. 5/2-f)**. Gerekçe: veri cihazdan çıkmıyor, yalnız özellik kimliği + zaman, 300 olay/30 gün, tek tıkla silme/kapatma, kartta şeffaf bilgi. `PRIVACY.md` (TR + EN) güncellendi. Koşul: kapsam genişlerse (dosya adı/yol, uzaktan gönderim, profil çıkarma) onay geçersiz; yeniden değerlendirme ve açık rıza şart. İlgili: [[smart-welcome]].
+## 06.12.2026 — Sessiz yerinde güncelleme
+Karar: güncelleme VS Code gibi sihirbazsız. `quitAndInstall(isSilent=true, forceRun=true)`; kullanıcı indirmeyi başlattıysa indirme bitince kurulum otomatik, arka plan indirmesi kullanıcı onayını bekler. Gerekçe: kullanıcı beklentisi; veri kaybı oturum taslaklarıyla önlenir. Risk: makine başı kurulumda UAC; 45 sn gözcü takılmayı geri alır.

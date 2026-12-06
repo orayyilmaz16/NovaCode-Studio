@@ -2,6 +2,7 @@
 // kurulum yalnız hazır paket için, otomatik indirme ayarı, hata kodlarının sınıflandırılması, sürüm notları ve sürüm
 // listesi, Hakkında (Electron son sürümü: sayısal karşılaştırma ve 6 saat önbellek), dış bağlantı izin listesi.
 // `electron`, `electron-updater` (sahte EventEmitter) ve net.fetch taklit edilir; ağ yok.
+// Kurulum sessiz ve yerinde yapılır (quitAndInstall(true, true)); kullanıcı "indir ve güncelle"ye bastıysa indirme bitince kendiliğinden kurulur.
 // Çalıştırma: node scripts/tests/update.test.cjs
 const Module = require('module');
 const { EventEmitter } = require('events');
@@ -61,7 +62,7 @@ function load(feed) {
   sent.length = 0;
   global.__novaAutoDownload = undefined;
   const mod = require(MOD);
-  mod.register({ getWindow: () => win });
+  mod.register({ getWindow: () => win, timing: { graceMs: 30, watchdogMs: 300 } });
   return mod;
 }
 const lastState = () => sent.filter((e) => e.ch === 'update:state').pop().payload;
@@ -181,14 +182,50 @@ const section = (t) => console.log(`\n# ${t}`);
   await handlers['update:download']({});
   ok(up.download === 1, 'indirme sürerken yeniden indirme başlatılmaz');
   up.last.emit('update-downloaded', {});
+  ok(sent.filter((e) => e.ch === 'update:state').some((e) => e.payload.status === 'ready' && e.payload.percent === 100), 'indirme bitince durum önce ready (%100) olur');
   s = await handlers['update:state']({});
-  ok(s.status === 'ready' && s.percent === 100, 'indirme bitince durum ready');
+  ok(s.status === 'installing' && up.quit.length === 0, 'kullanıcı indirdiyse bitince kendiliğinden "installing" olur; çubuk %100 görünsün diye hemen çıkılmaz');
+  await handlers['update:check']({}, {});
+  ok(up.check === 1 && (await handlers['update:state']({})).status === 'installing', 'kurulum sürerken yeniden denetleme durumu bozmaz');
+  const dup = await handlers['update:install']({});
+  ok(dup.success === false, 'kurulum başlamışken ikinci kurulum isteği reddedilir (çift tetik yok)');
+  ok(await waitFor(() => up.quit.length === 1), 'kısa beklemeden sonra sessiz kurulum başlar');
+  up.last.emit('update-downloaded', {});
+  await new Promise((r) => setTimeout(r, 80));
+  ok(JSON.stringify(up.quit) === JSON.stringify([[true, true]]), 'kurulum quitAndInstall(true, true) ile yapılır: sessiz + bitince yeni sürümü aç (tek kez, tekrarlanan olay çift kurmaz)');
+
+  // ---------------------------------------------------------------- arka plan indirmesi: onay bekler
+  section('arka plan indirmesi (otomatik indirme ayarı): kendiliğinden kurulmaz');
+  load(FEED);
+  netRoute = () => res(200, { body: '' });
+  await handlers['update:check']({}, { autoDownload: true });
+  up.last.emit('update-available', { version: '1.12.0' });
+  ok(await waitFor(() => up.download === 1), 'autoDownload ile paket arka planda iner');
+  up.last.emit('update-downloaded', {});
+  await new Promise((r) => setTimeout(r, 120));
+  s = await handlers['update:state']({});
+  ok(s.status === 'ready' && s.percent === 100 && up.quit.length === 0, 'arka plan indirmesi "ready" kalır; kullanıcı onayı olmadan yeniden başlatılmaz');
   await handlers['update:check']({}, {});
   ok(up.check === 1 && (await handlers['update:state']({})).status === 'ready', 'hazır paket varken yeniden denetleme durumu bozmaz');
   const inst = await handlers['update:install']({});
-  ok(inst.success === true, 'hazır paket için kurulum istendi');
-  await flush();
-  ok(JSON.stringify(up.quit) === JSON.stringify([[false, true]]), 'kurulum quitAndInstall(false, true) ile yapılır (tek kez)');
+  ok(inst.success === true && (await handlers['update:state']({})).status === 'installing', 'kullanıcı "yeniden başlat"a basınca kurulum başlar (durum installing)');
+  ok(await waitFor(() => up.quit.length === 1), 'düğmeyle kurulum gecikmesiz başlar');
+  ok(JSON.stringify(up.quit) === JSON.stringify([[true, true]]), 'düğmeyle kurulum da sessiz + yeniden aç (quitAndInstall(true, true))');
+  ok((await handlers['update:install']({})).success === false, 'kurulum başlamışken düğmeye tekrar basmak ikinci kurulum başlatmaz');
+  ok(await waitFor(async () => (await handlers['update:state']({})).status === 'ready', 1500), 'uygulama kapanmazsa (kurulum başlamadı) bekçi durumu "ready"ye geri alır');
+  const retry = await handlers['update:install']({});
+  ok(retry.success === true && await waitFor(() => up.quit.length === 2), 'bekçiden sonra kullanıcı yeniden deneyebilir');
+
+  // quitAndInstall hata verirse: error, ikinci deneme mümkün
+  load(FEED);
+  netRoute = () => res(200, { body: '' });
+  await handlers['update:check']({}, { autoDownload: true });
+  up.last.emit('update-available', { version: '1.13.0' });
+  await waitFor(() => up.download === 1);
+  up.last.emit('update-downloaded', {});
+  up.last.quitAndInstall = () => { throw new Error('spawn EACCES'); };
+  await handlers['update:install']({});
+  ok(await waitFor(async () => (await handlers['update:state']({})).status === 'error'), 'kurucu başlatılamazsa durum error olur (takılı kalmaz)');
 
   // ---------------------------------------------------------------- hata sınıflandırması
   section('hata sınıflandırması');

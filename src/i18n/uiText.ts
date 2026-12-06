@@ -443,6 +443,9 @@ export const UI_TEXT = {
   updReady: {
     tr: "Güncelleme hazır. Yeniden başlatınca kurulur.", en: "The update is ready. It installs when you restart.", de: "Das Update ist bereit. Es wird beim Neustart installiert.", ru: "Обновление готово. Установится при перезапуске.", ar: "التحديث جاهز. سيُثبَّت عند إعادة التشغيل.", es: "La actualización está lista. Se instala al reiniciar.", fr: "La mise à jour est prête. Elle s’installe au redémarrage.", az: "Yenilik hazırdır. Yenidən başladanda quraşdırılır.",
   },
+  updInstalling: {
+    tr: "Güncelleme kuruluyor… Editör birazdan yeni sürümle yeniden açılacak.", en: "Installing the update… The editor will reopen on the new version in a moment.", de: "Update wird installiert … Der Editor öffnet sich gleich mit der neuen Version erneut.", ru: "Установка обновления… Редактор сейчас перезапустится в новой версии.", ar: "جارٍ تثبيت التحديث… سيُعاد فتح المحرر بالإصدار الجديد بعد لحظات.", es: "Instalando la actualización… El editor se reabrirá enseguida con la nueva versión.", fr: "Installation de la mise à jour… L'éditeur va se rouvrir dans un instant avec la nouvelle version.", az: "Yeniləmə quraşdırılır… Redaktor bir azdan yeni versiya ilə yenidən açılacaq.",
+  },
   updRestart: {
     tr: "Yeniden başlat ve güncelle", en: "Restart and update", de: "Neu starten und aktualisieren", ru: "Перезапустить и обновить", ar: "إعادة التشغيل والتحديث", es: "Reiniciar y actualizar", fr: "Redémarrer et mettre à jour", az: "Yenidən başlat və yenilə",
   },

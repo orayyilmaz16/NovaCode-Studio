@@ -232,7 +232,7 @@ export interface GithubRepoInfo {
 }
 
 export interface UpdateState {
-  status: 'idle' | 'checking' | 'available' | 'none' | 'downloading' | 'ready' | 'error' | 'unsupported';
+  status: 'idle' | 'checking' | 'available' | 'none' | 'downloading' | 'ready' | 'installing' | 'error' | 'unsupported';
   current: string;
   latest: string;
   notes: string;
