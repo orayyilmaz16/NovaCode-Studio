@@ -13,8 +13,8 @@ Son tarama: 06.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `PERF-SYNC-FS` electron/ai/whisper.cjs
-- Giderilen: `PERF-BIGFILE electron/ai/ai.cjs`
+- Yeni/artan: yok
+- Giderilen: yok
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
