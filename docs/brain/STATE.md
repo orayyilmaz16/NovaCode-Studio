@@ -3,7 +3,7 @@
 > Bu dosya `scripts/brain.mjs` tarafından koddan üretilir; **elle düzenleme**. Yenilemek için `npm run brain`. Bkz. [[BRAIN]].
 
 ## Sürümler
-- Uygulama: **1.19.7**
+- Uygulama: **1.19.8**
 - Electron ^45.6.1 · React ^19.3.1 · Vite ^8.4.0 · TypeScript ~7.0.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
@@ -249,7 +249,7 @@
 | `scripts/autopilot-lib.mjs` | 278 |
 | `scripts/backfill-overlay.mjs` | 19 |
 | `scripts/brain.mjs` | 313 |
-| `scripts/check-bundle.mjs` | 35 |
+| `scripts/check-bundle.mjs` | 39 |
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-version.mjs` | 82 |
 | `scripts/dep-changelog.mjs` | 52 |
@@ -258,7 +258,7 @@
 | `scripts/doc-sync.mjs` | 205 |
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/gen-file-icons.mjs` | 28 |
-| `scripts/health-monitor.mjs` | 674 |
+| `scripts/health-monitor.mjs` | 679 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/perf-bench.cjs` | 107 |
 | `scripts/project-sync.mjs` | 75 |
