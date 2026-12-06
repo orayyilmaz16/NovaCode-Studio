@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.19.4 | 06.12.2026 | patch | 1 improved: Speed and security | [v1.19.4](../../release-notes/v1.19.4.md) |
 | v1.19.3 | 06.12.2026 | patch | 2 fix, 1 improved: Packaging | [v1.19.3](../../release-notes/v1.19.3.md) |
 | v1.19.2 | 06.12.2026 | patch | 1 new: Crash log | [v1.19.2](../../release-notes/v1.19.2.md) |
 | v1.19.1 | 05.12.2026 | patch | 1 fix: Dependency security | [v1.19.1](../../release-notes/v1.19.1.md) |
