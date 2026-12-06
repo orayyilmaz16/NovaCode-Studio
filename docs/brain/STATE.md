@@ -44,7 +44,8 @@
 | `electron-preload.cjs` | 361 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
-| `electron/ai/ai.cjs` | 1248 |
+| `electron/ai/ai.cjs` | 1167 |
+| `electron/ai/whisper.cjs` | 90 |
 | `electron/app/analytics.cjs` | 152 |
 | `electron/app/crashlog.cjs` | 111 |
 | `electron/app/update.cjs` | 174 |
@@ -55,10 +56,12 @@
 | `electron/git/git.cjs` | 606 |
 | `electron/git/github.cjs` | 423 |
 | `electron/git/gitignore.cjs` | 65 |
+| `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
 | `electron/mcp/mcp-oauth.cjs` | 241 |
+| `electron/mcp/mcp-server.cjs` | 627 |
 | `electron/mcp/mcp-store.cjs` | 40 |
-| `electron/mcp/mcp.cjs` | 1099 |
+| `electron/mcp/mcp.cjs` | 377 |
 | `electron/remote/ssh-core.cjs` | 136 |
 | `electron/remote/ssh.cjs` | 471 |
 | `electron/security/netguard.cjs` | 122 |
