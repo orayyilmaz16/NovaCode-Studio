@@ -42,7 +42,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 2685 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2688 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1266 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-LISTENER-LEAK | `src/components/Preview.tsx:1` | addEventListener (4) > removeEventListener (1): temizlenmeyen dinleyici olabilir |
 | orta | PERF-LISTENER-LEAK | `src/main.tsx:1` | addEventListener (2) > removeEventListener (0): temizlenmeyen dinleyici olabilir |
@@ -104,5 +104,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:300` | Açık TODO/FIXME |
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2685, `src/i18n/uiTextTheme.ts` 1266, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1020, `electron/ai/ai.cjs` 997, `src/components/SettingsPage.tsx` 970
+- En büyük kaynak dosyalar: `src/App.tsx` 2688, `src/i18n/uiTextTheme.ts` 1266, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1020, `electron/ai/ai.cjs` 997, `src/components/SettingsPage.tsx` 970
 - Üretim paketi (dist varsa): toplam JS 4682 KB; en büyük: PtyView-Cq9uDK12.js 327 KB, i18n-DgrNabq5.js 319 KB, babel-Bv3JmMBO.js 309 KB, index-CjnurEpu.js 292 KB

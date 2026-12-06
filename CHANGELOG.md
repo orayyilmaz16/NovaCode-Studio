@@ -3,9 +3,11 @@
 ## Unreleased
 
 ### tr
+- [fix] **Dışarıdan düzenlemede donma:** Başka bir araç (ör. Claude) dosyaları sürekli değiştirirken editörün bir süre sonra kilitlenmesi giderildi; Git durumu yenilemesi saniyede en çok bir kez çalışır ve "yalnız biçim farkı" Prettier denetimi 2,5 sn'de bir, en çok 5 dosya ve 0,3 sn bütçeyle yapılır.
 - [fix] **Donma giderildi:** Büyük bir dosya (ör. `App.tsx`) değişince arayüzün birkaç saniye donması düzeltildi; "yalnız biçim farkı" denetimi artık 40 KB üstü dosyalara uygulanmıyor ve iki sürüm arka arkaya, arayüze nefes vererek biçimlendiriliyor.
 
 ### en
+- [fix] **Freeze during external edits:** The editor locking up after a while when another tool (e.g. Claude) keeps changing files is fixed; Git status refresh runs at most once a second and the "format-only" Prettier check runs once per 2.5 s with at most 5 files and a 0.3 s budget.
 - [fix] **Freeze fixed:** The UI no longer freezes for a few seconds when a large file (e.g. `App.tsx`) changes; the "format-only change" check now skips files over 40 KB and formats the two versions one after the other, yielding to the UI.
 
 ## 1.19.7 - 06.12.2026

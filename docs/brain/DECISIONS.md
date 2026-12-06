@@ -528,3 +528,6 @@ Karar: güncelleme VS Code gibi sihirbazsız. `quitAndInstall(isSilent=true, for
 
 ## 06.12.2026 — Biçim-farkı denetimi sınırı
 Karar: `gitFormatOnly` üst sınırı 150 KB → 40 KB, sürümler sıralı biçimlendirilir. Gerekçe: ölçümde 145 KB dosya arayüzü ~2,6 sn dondurdu (NovaCode kendi deposunu açıkken `App.tsx` değişince). Bedel: büyük dosyada yalnız biçim farkı da değişiklik görünür.
+
+## 06.12.2026 — Git durum yenilemesi hız sınırı
+Karar: `refreshGitStatus` turları arasında 1 sn, Prettier biçim-farkı denetimi için 2,5 sn bekleme ve 300 ms bütçe. Gerekçe: harici araçla sürekli dosya yazılırken arayüz kilitleniyordu. Bedel: git durumu en çok ~1 sn geç yansır.

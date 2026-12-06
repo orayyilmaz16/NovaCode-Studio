@@ -920,6 +920,9 @@ export function App() {
           // İçerik aynıysa durumu bırak: gitDecor/ağaç boşuna yeniden hesaplanmaz (P-17)
           setGitStatus((prev) => (JSON.stringify(prev) === JSON.stringify(status) ? prev : status));
           next = st.again;
+          // Olay seli (dışarıdan sürekli dosya yazılırken): art arda tam tur yerine ≥1 sn bekle, bu sürede gelen istekler birleşir
+          if (next) await new Promise<void>((r) => setTimeout(r, 1000));
+          if (next) next = st.again ?? next;
         }
       } finally {
         st.busy = false;
