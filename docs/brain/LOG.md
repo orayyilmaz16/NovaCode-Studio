@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 11:18 · main
+<!-- sig:fCxDSEFOR0VMT0cubWQsZG9jcy9icmFpbi9CUkFJ -->
+- Alan: —
+- Kod (0): —
+- Belge (4): `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/wiki.md`
+- Durum: ✓ yalnız belge değişti
+
 ## 06.12.2026 11:06 · auto/20261205-glob-fix
 <!-- sig:c2NyaXB0cy9jaGVjay1idW5kbGUubWpzLHNjcmlw -->
 - Alan: [[ci-cd]], [[ui-design]]
@@ -275,10 +282,3 @@
 - Kod (9): `electron-git.cjs`, `electron-preload.cjs`, `src/components/EditorArea.tsx`, `src/components/GitPanel.tsx`, `src/i18n/uiTextScm.ts`, `src/types.ts`, `electron-git-hunks.cjs`, `scripts/tests/git-hunks.test.cjs`, `src/components/DiffHunks.tsx`
 - Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/git-github.md`
 - Durum: ✓ belgelendi
-
-## 29.11.2026 17:21 · main
-<!-- sig:fCxkb2NzL2JyYWluL0JBQ0tMT0cubWQsZG9jcy9i -->
-- Alan: —
-- Kod (0): —
-- Belge (2): `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`
-- Durum: ✓ yalnız belge değişti

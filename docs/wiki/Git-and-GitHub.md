@@ -1,0 +1,27 @@
+# Git and GitHub
+
+## Connect your GitHub account
+Git tab → **Sign in with GitHub**. It uses the device-code flow: a GitHub page opens with the code prefilled; approve and you are connected. The token is stored with OS encryption. Git operations unlock once GitHub is connected.
+
+## Daily flow
+1. **Diff tab:** see changes side by side or inline.
+2. **Hunk staging:** stage or unstage only the selected hunk, not the whole file. It is not line-by-line, and is disabled for new/deleted, binary and non-UTF-8 files (the whole file can still be staged).
+3. **Commit:** with nothing staged, the Commit button stages all changes (new files included) with your confirmation and commits. Secret files (`.env`, keys) are never staged.
+4. **✦ commit message:** the local model reads the changes and writes a Conventional Commits message. Secret, lock and binary file contents are not sent to the model.
+5. **Smart main button** changes with state: Commit → Publish branch → Push ↑N → Pull ↓N → Sync ↑N ↓M.
+
+`Ctrl/⌘+Enter` only commits. A warning shows when the first line exceeds 72 characters; the message draft is kept locally per repository.
+
+## Branches and history
+- Create, delete and push branches and tags
+- Merge (resolve conflicts, abort, continue)
+- Stash
+- Amend or undo the last commit
+- **Revert** and **cherry-pick:** buttons appear when you open a commit in history. Both create a new commit and never rewrite history.
+
+## GitHub
+Open a PR, publish a repository, see open PR and Actions status.
+
+## Pitfalls
+- If a file changes while staging, nothing is applied; refresh and retry.
+- Commit is disabled while conflicts exist; resolve them first.

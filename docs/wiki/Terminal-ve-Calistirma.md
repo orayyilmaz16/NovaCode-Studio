@@ -1,0 +1,17 @@
+# Terminal ve Çalıştırma
+
+## Terminal
+- Gerçek PTY (xterm.js); PowerShell, CMD ve Git Bash, algılanan profiller, çoklu oturum.
+- `Ctrl+Tık` ile `yol:satır` ya da bağlantı açılır.
+- İstersen klasik boru terminali seçilebilir.
+- PTY ağırlıklı olarak Windows'ta denenmiştir; macOS ve Linux'ta kapsamlı doğrulama yapılmamıştır.
+
+## Çalıştır (F5)
+Kaydedilmiş dosyayı terminalde çalıştırır: Node, TypeScript, Python, Go, PHP.
+HTML, SVG ve Markdown için ayrı köken sandbox önizlemesi vardır. Localhost önizlemesi de desteklenir.
+
+## Hata ayıklayıcı
+**Yalnız Node/JavaScript** içindir: kesme noktası, adım adım ilerleme, değişkenler, çağrı yığını, ifade değerlendirme ve yan etkisiz izleme (watch) listesi.
+
+## Güvenli mod
+Güvenmediğin bir klasör **kısıtlı** açılır: dil sunucuları ve hata ayıklayıcı kapalı, Git salt okunur. Güveni Ayarlar → Güven ve rıza bölümünden verir ya da geri alırsın.

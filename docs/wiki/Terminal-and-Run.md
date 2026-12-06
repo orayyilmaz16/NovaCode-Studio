@@ -1,0 +1,17 @@
+# Terminal and Run
+
+## Terminal
+- Real PTY (xterm.js); PowerShell, CMD and Git Bash, detected profiles, multiple sessions.
+- `Ctrl+Click` opens `path:line` or a link.
+- A classic pipe terminal can be chosen instead.
+- PTY has mostly been tested on Windows; macOS and Linux have not been broadly verified.
+
+## Run (F5)
+Runs the saved file in the terminal: Node, TypeScript, Python, Go, PHP.
+HTML, SVG and Markdown get a separate-origin sandbox preview. Localhost preview is supported too.
+
+## Debugger
+**Node/JavaScript only**: breakpoints, stepping, variables, call stack, expression evaluation and a side-effect-free watch list.
+
+## Restricted mode
+A folder you do not trust opens **restricted**: language servers and the debugger are off, Git is read-only. Grant or revoke trust in Settings → Trust and consent.

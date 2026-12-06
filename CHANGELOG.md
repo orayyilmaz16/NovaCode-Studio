@@ -4,9 +4,11 @@
 
 ### tr
 
+- [docs] **Wiki kaynağı:** `docs/wiki/` altında kurulum, yerel yapay zekâ, editör, terminal, Git, asistan, kısayollar, gizlilik ve SSS sayfaları (TR + EN) eklendi.
 <<<<<<< Updated upstream
 ### en
 
+- [docs] **Wiki source:** added installation, local AI, editor, terminal, Git, assistant, shortcuts, privacy and FAQ pages (TR + EN) under `docs/wiki/`.
 ## 1.19.1 - 05.12.2026
 <!-- level: patch -->
 ### Türkçe

@@ -1,0 +1,27 @@
+# AI Assistant
+
+Shortcut: `Ctrl+Shift+L`. Requirement: [Ollama installed and a model pulled](Local-AI).
+
+## Modes
+- **Ask:** Q&A; does not touch files.
+- **Agent:** reads, searches and writes files and runs commands in the workspace. **Writes and commands need your approval**; it cannot access secret files.
+
+## Customization
+- `.nova/instructions.md`: project-specific instructions
+- `.nova/commands/*.md`: slash commands
+- Settings → AI → Personalization: answer style (short/balanced/detailed), tone, experience level, a short profile note. These go only to the local model.
+- Thinking level and model (separate for Chat and Agent) are set in the panel.
+
+## Other features
+- **Inline code completion:** accept with `Tab`, trigger manually with `Alt+\`.
+- **Smart title and follow-ups:** after each reply, a title and 3 follow-up questions (can be turned off in Settings).
+- **Voice input:** local Whisper.
+- Chat sessions are stored only on this device.
+
+## Tips
+1. Enlarge the context for Agent (`OLLAMA_CONTEXT_LENGTH=16384`).
+2. Small models (0.5b) suit completion; use 7b or larger for chat and commit messages.
+3. Put project rules in `.nova/instructions.md` instead of repeating them every chat.
+
+## MCP
+The agent uses tools from MCP servers you connect, named `mcp__<server>__<tool>`. A project server does not run until you trust it, and every non-read-only tool call needs approval. **Note:** input to an MCP tool goes to the server you defined; with a remote server it may leave the country.

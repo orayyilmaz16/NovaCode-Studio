@@ -1,0 +1,31 @@
+# Gizlilik ve Güvenlik
+
+Ayrıntılı bildirim: depodaki `PRIVACY.md`.
+
+## Verilerin nerede?
+- Kodun, sohbetlerin ve sesin **hiçbir yere gönderilmez**. Yapay zekâ yalnız `localhost` üzerindeki Ollama ve yerel Whisper ile çalışır. (İstisna: senin tanımladığın MCP sunucularına çağırdığın araçların girdisi.)
+- Ayarlar, sohbet oturumları, yerel geçmiş ve SSH profilleri yalnız bu cihazda durur.
+- GitHub ve senkron token'ları işletim sistemi şifrelemesiyle (`safeStorage`) saklanır. Parolalar hiç saklanmaz.
+- **Kullanım analitiği şu an kapalıdır:** toplama adresi tanımlı değildir. İleride açılırsa yalnız rızanla, kimliksiz ve anonim sayaçlar olarak çalışır.
+
+## Uygulamanın bağlandığı adresler
+| Adres | Neden |
+|---|---|
+| `github.com`, `api.github.com` | giriş, PR, güncelleme |
+| `open-vsx.org` | eklenti mağazası |
+| Senin girdiğin `wss://` adresi | ortak düzenleme |
+| Senin girdiğin SSH adresi | uzak çalışma alanı |
+| Senin tanımladığın MCP sunucuları | araç çağrıları |
+
+## Güvenlik modeli
+- `contextIsolation` ve `sandbox` açık; arayüz sürecinde Node erişimi yok.
+- IPC girdileri ve dosya yolları ana süreçte doğrulanır.
+- Güvenmediğin klasör kısıtlı modda açılır.
+- Uzak çalışma alanında sunucu parmak izi değişirse bağlantı reddedilir.
+- Ortak düzenleme için `wss://` zorunludur; sunucu kendi makinende çalışır.
+
+## Rızaları geri alma
+Ayarlar → Güven ve rıza.
+
+## Güvenlik açığı bildirimi
+Açığı herkese açık issue'da yazma; depodaki `SECURITY.md` kanalını kullan.
