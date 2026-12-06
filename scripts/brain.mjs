@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, mkdirSync } from "node:fs";
 import { join, basename } from "node:path";
 import { execFileSync } from "node:child_process";
+import { desiredTopics, validate } from "./repo-meta-lib.mjs";
 
 const ROOT = process.cwd();
 const BRAIN_DIR = join(ROOT, "docs", "brain");
@@ -201,6 +202,22 @@ function mdMap() {
   return `| Ad | Yol | Amaç |\n|---|---|---|\n${rows.join("\n")}\n`;
 }
 
+function repoMetaSection() {
+  if (!exists(".github/repo-meta.json")) return "- `.github/repo-meta.json` yok." + "\n";
+  try {
+    const meta = JSON.parse(read(".github/repo-meta.json"));
+    const topics = desiredTopics(pkg, meta);
+    const errs = validate(meta, topics);
+    return [
+      `- Açıklama: ${meta.description}`,
+      `- Konu etiketleri (${topics.length}): ${topics.map((t) => "`" + t + "`").join(", ")}`,
+      "- Kaynak: `.github/repo-meta.json` (+ bağımlılıklardan türetme); uygulayıcı: `scripts/repo-meta.mjs` (Stop hook `--auto`, elle `npm run repo:meta`)",
+      errs.length ? `- ⚠ Geçersiz: ${errs.join("; ")}` : "- Doğrulama: geçerli",
+      ""
+    ].join("\n");
+  } catch (e) { return `- ⚠ repo-meta.json okunamadı: ${e.message}` + "\n"; }
+}
+
 function buildState() {
   const scriptsTable = Object.entries(pkg.scripts ?? {}).map(([k, v]) => `| \`${k}\` | \`${v}\` |`).join("\n");
   return [
@@ -235,6 +252,8 @@ function buildState() {
     "",
     "## Ayarlar",
     settingsSection(),
+    "## Depo bilgileri (GitHub About)",
+    repoMetaSection(),
     "## GitHub Actions",
     workflows(),
     "## Md haritası",

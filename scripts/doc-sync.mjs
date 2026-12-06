@@ -200,6 +200,9 @@ if (MODE === "stop") {
   }
   // README.md/SECURITY.md sürüm blokları (LICENSE'a dokunmaz). Kural: docs/brain/actions/doc-sync.md
   try { run(process.execPath, ["scripts/top-docs.mjs"]); } catch { /* üst belge senkronu akışı durdurmaz */ }
+  // GitHub About/konu etiketleri/etiket açıklamaları: istenen durum (.github/repo-meta.json + package.json bağımlılıkları) son uygulananla farklıysa gh ile uygular.
+  // Çevrimdışı/gh yok/yetki yok: sessiz geçer, sonraki turda yeniden dener. Kural: docs/brain/actions/ci-cd.md
+  try { run(process.execPath, ["scripts/repo-meta.mjs", "--auto"], { timeout: 30000 }); } catch { /* depo bilgisi senkronu akışı durdurmaz */ }
   try { writeLog(a, status); } catch { /* günlük yazılamadıysa akış durmaz */ }
   try { execFileSync(process.execPath, ["scripts/auto-commit.mjs"], { stdio: ["ignore", "inherit", "inherit"] }); } catch { /* auto-commit kendi raporunu verir */ }
 }

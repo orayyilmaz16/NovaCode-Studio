@@ -537,3 +537,6 @@ Karar: yeni sürümle ilk açılışta sürüm notları karşılama penceresinde
 
 ## 06.12.2026 — Depo About ve etiketleri (kurucu isteği)
 Karar: GitHub About açıklaması Türkçe, 16 konu etiketi ve varsayılan etiket açıklamaları Türkçe; kaynak `.github/repo-meta.json`, uygulayıcı `scripts/repo-meta.mjs`. Gerekçe: depo boştu; tek kaynak ve tekrarlanabilir. Web sitesi alanı uydurulmadı.
+
+## 06.12.2026 — Depo bilgisi otonom
+Karar: GitHub About, konu etiketleri ve etiket açıklamaları her tur sonunda Stop hook ile `.github/repo-meta.json` + bağımlılıklardan senkronlanır; durum STATE.md'ye yazılır. Gerekçe: kurucu isteği (elle takip yok). Sınırlar: yalnız açıklama/konu/etiket açıklaması (silme/oluşturma yok), web sitesi uydurulmaz, hata akışı durdurmaz, parmak izi aynıysa ağ isteği yok. Depo yönetici yetkisi gerektirdiğinden yerelde çalışır (Actions jetonu konu değiştiremez).
