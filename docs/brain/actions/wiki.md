@@ -20,5 +20,8 @@ Kaynak gerçek **`docs/wiki/`** klasörüdür (sürüm kontrolünde, PR ile ince
 - Özellik, kısayol veya gizlilik davranışı değişince ilgili sayfa aynı PR'da TR + EN güncellenir.
 - Wiki metni uygulama arayüzü değildir; 8 dil kuralı arayüz içindir. Wiki TR + EN.
 
-## Yayınlama (ilk kez)
-GitHub wiki deposu, ilk sayfa web arayüzünden oluşturulana kadar yoktur. 1) Repo → Wiki → "Create the first page" (içerik önemsiz). 2) `git clone https://github.com/<sahip>/NovaCode-Studio.wiki.git` 3) `docs/wiki/*.md` dosyalarını kopyala (`Home.md` ilk sayfayı ezer). 4) commit + push. Geri dönüş: wiki deposunda `git revert`.
+## Yayınlama (otomatik)
+`docs/wiki/**` main'e girince `.github/workflows/wiki-sync.yml` çalışır: wiki deposunu klonlar, kaynakta olmayan sayfaları siler, `docs/wiki/*.md` dosyalarını kopyalar, fark varsa `docs(wiki): sync from <sha>` commit'iyle `GITHUB_TOKEN` ile gönderir (izin: `contents: write`, yalnız bu iş). Elle de çalıştırılabilir (Actions → "Wiki yayınla"). Wiki'de web arayüzünden yapılan değişiklik bir sonraki yayında **ezilir**; düzeltmeyi `docs/wiki/` içinde PR ile yap.
+- Gereksinim: repoda Wiki özelliği açık ve en az bir sayfa var (ilk kurulum 06.12.2026'da yapıldı).
+- Geri dönüş: wiki deposunda `git revert <sha>` ya da kaynakta düzeltip main'e gönder.
+- Otomasyon zinciri: kod değişir → Stop hook [[doc-sync]] wiki + AGENT.md + beyin kapısını denetler → auto-commit/PR → main → `wiki-sync.yml` yayınlar.
