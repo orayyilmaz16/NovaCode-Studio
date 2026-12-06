@@ -1,0 +1,27 @@
+# Git ve GitHub
+
+## GitHub hesabını bağla
+Git sekmesi → **GitHub ile giriş yap**. Cihaz kodu akışı kullanılır: kod önceden doldurulmuş GitHub sayfası açılır, onaylayınca bağlanır. Token işletim sistemi şifrelemesiyle saklanır. Git işlemleri GitHub bağlıyken açılır.
+
+## Günlük akış
+1. **Fark sekmesi:** değişiklikleri yan yana ya da satır içi gör.
+2. **Blok bazlı sahneleme:** dosyanın tamamını değil, yalnız seçtiğin bloğu sahnele ya da sahneden çıkar. Satır satır değildir; yeni/silinen, ikili ve UTF-8 dışı dosyalarda kapalıdır (dosyanın tamamı yine sahnelenebilir).
+3. **Commit:** sahne boşken Commit düğmesi tüm değişiklikleri (yeni dosyalar dahil) onayınla sahneleyip commit eder. Gizli dosyalar (`.env`, anahtarlar) hiç sahnelenmez.
+4. **✦ ile commit mesajı:** yerel model değişiklikleri okuyup Conventional Commits biçiminde mesaj yazar. Gizli, kilit ve ikili dosya içeriği modele gönderilmez.
+5. **Akıllı ana düğme** duruma göre değişir: Commit → Dalı yayınla → Gönder ↑N → Çek ↓N → Eşzamanla ↑N ↓M.
+
+`Ctrl/⌘+Enter` yalnız commit yapar. İlk satır 72 karakteri aşınca uyarı çıkar; mesaj taslağı depo başına yerelde saklanır.
+
+## Dallar ve geçmiş
+- Dal ve etiket oluşturma, silme, gönderme
+- Birleştirme (çakışma çözme, iptal, devam)
+- Stash
+- Son commit'i düzeltme ya da geri alma
+- **Revert** ve **cherry-pick:** geçmişte bir commit'i açınca düğmeler çıkar. İkisi de yeni commit oluşturur, geçmişi yeniden yazmaz.
+
+## GitHub
+PR aç, depoyu yayınla, açık PR ve Actions durumunu gör.
+
+## Tuzaklar
+- Dosya sahneleme sırasında değişirse işlem yapılmaz; yenileyip tekrar dene.
+- Çakışma varken Commit kapalıdır; önce çakışmayı çöz.

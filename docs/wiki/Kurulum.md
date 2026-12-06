@@ -1,0 +1,29 @@
+# Kurulum
+
+Güncel kurulum dosyaları: [Releases / En son sürüm](https://github.com/orayyilmaz16/NovaCode-Studio/releases/latest).
+
+| İşletim sistemi | Dosya |
+|---|---|
+| Windows 10/11 (x64) | `NovaCode-Studio-Setup-<sürüm>.exe` |
+| macOS (Intel ve Apple Silicon) | `NovaCode-Studio-<sürüm>-mac-x64.dmg` / `-mac-arm64.dmg` (ve `.zip`) |
+| Linux (x64) | `NovaCode-Studio-<sürüm>-linux-x64.AppImage` veya `.deb` |
+
+## İmza uyarıları
+Paketlerin hiçbiri imzalı değildir.
+- **Windows:** SmartScreen uyarısı çıkabilir.
+- **macOS:** ilk açılışta "yine de aç" onayı ister. İmzasız macOS'ta otomatik güncelleme yoktur; yeni sürümü elle indirirsin.
+
+## Güncelleme
+Güncellemeler GitHub Releases üzerinden gelir. Açılışta denetim açık, otomatik indirme kapalıdır; kurulum her zaman senin onayınladır.
+
+## Kaynaktan çalıştırma
+```bash
+npm install
+npm run electron:dev      # masaüstü geliştirme
+npm run dev               # web (Vite): http://localhost:5173
+npm run electron:build    # Windows kurulumu (release/)
+```
+Web sürümü yalnız geliştirme ve deneme içindir; dosya sistemi, Git, terminal, yapay zekâ ve SSH çalışmaz.
+
+## Sıradaki adım
+[Yerel Yapay Zekâ](Yerel-Yapay-Zeka) sayfasından Ollama'yı kur.

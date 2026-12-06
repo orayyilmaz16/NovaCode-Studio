@@ -1,0 +1,23 @@
+# Sık Sorulan Sorular
+
+**Hesap ya da API anahtarı gerekir mi?** Hayır. Yapay zekâ yerel Ollama ile çalışır. Yalnız GitHub özellikleri için GitHub hesabını bağlarsın.
+
+**Kodum bir yere gönderiliyor mu?** Hayır. Ayrıntı: [Gizlilik ve Güvenlik](Gizlilik-ve-Guvenlik).
+
+**Yapay zekâ özellikleri çalışmıyor.** Ollama çalışıyor mu ve bir model indirdin mi? [Yerel Yapay Zekâ](Yerel-Yapay-Zeka).
+
+**Commit mesajı kalitesiz çıkıyor.** Küçük model (0.5b) yetersizdir; 7b ve üstünü indir.
+
+**Windows'ta SmartScreen uyarısı çıktı.** Paketler imzasızdır; bu beklenen davranıştır.
+
+**macOS'ta uygulama otomatik güncellenmiyor.** İmzasız macOS'ta otomatik güncelleme yoktur; yeni sürümü elle indir.
+
+**Hata ayıklayıcı Python'u desteklemiyor.** Doğru, yalnız Node/JavaScript içindir.
+
+**Eklenti yükleyebilir miyim?** Yalnız renk temaları. Kod çalıştıran eklenti desteklenmez.
+
+**Web sürümünde terminal/Git yok.** Web sürümü yalnız geliştirme ve denemedir; bu özellikler masaüstüne bağlıdır.
+
+**Ortak düzenleme nasıl çalışır?** Kendi sunucunda açık kaynak Yjs senkron sunucusunu (`server/sync-server.mjs`) çalıştırırsın; `wss://` zorunludur.
+
+**Hata buldum / öneri var.** [Issue aç](https://github.com/orayyilmaz16/NovaCode-Studio/issues). Güvenlik açığıysa `SECURITY.md` kanalını kullan.

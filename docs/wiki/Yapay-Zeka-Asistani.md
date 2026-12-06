@@ -1,0 +1,27 @@
+# Yapay Zekâ Asistanı
+
+Kısayol: `Ctrl+Shift+L`. Gereksinim: [Ollama kurulu ve bir model indirilmiş olmalı](Yerel-Yapay-Zeka).
+
+## Modlar
+- **Sor:** soru-cevap; dosyalara dokunmaz.
+- **Ajan:** çalışma klasöründe dosya okur, arar, yazar ve komut çalıştırır. **Yazma ve komut işlemleri onayına bağlıdır**; gizli dosyalara erişemez.
+
+## Özelleştirme
+- `.nova/instructions.md`: projeye özel yönerge
+- `.nova/commands/*.md`: eğik çizgi komutları
+- Ayarlar → Yapay Zekâ → Kişiselleştirme: yanıt tarzı (kısa/dengeli/ayrıntılı), ton, deneyim seviyesi, kısa profil notu. Bunlar yalnız yerel modele gider.
+- Düşünme seviyesi ve model (Sohbet ve Ajan için ayrı) panelden ayarlanır.
+
+## Diğer özellikler
+- **Satır içi kod tamamlama:** `Tab` ile kabul, `Alt+\` ile elle tetikleme.
+- **Akıllı başlık ve devam önerileri:** her yanıttan sonra bir başlık ve 3 devam sorusu (Ayarlar'dan kapatılır).
+- **Sesle yazma:** yerel Whisper.
+- Sohbet oturumları yalnız bu cihazda saklanır.
+
+## İpuçları
+1. Ajan için bağlamı büyüt (`OLLAMA_CONTEXT_LENGTH=16384`).
+2. Küçük modeller (0.5b) tamamlama için uygundur, sohbet ve commit mesajı için 7b ve üstünü kullan.
+3. Proje kurallarını `.nova/instructions.md` içine yaz; her sohbette tekrar etme.
+
+## MCP
+Ajan, bağladığın MCP sunucularının araçlarını `mcp__<sunucu>__<araç>` adıyla kullanır. Proje sunucusu sen güvenmeden çalışmaz ve salt-okunur olmayan her araç çağrısı onayınadır. **Dikkat:** MCP aracına verilen girdi senin tanımladığın sunucuya gider; uzak sunucuysa yurt dışına çıkabilir.

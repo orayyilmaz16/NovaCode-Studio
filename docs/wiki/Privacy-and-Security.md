@@ -1,0 +1,31 @@
+# Privacy and Security
+
+Full notice: `PRIVACY.md` in the repository.
+
+## Where is your data?
+- Your code, chats and voice are **sent nowhere**. AI works only with Ollama on `localhost` and local Whisper. (Exception: input to tools you call on MCP servers you defined.)
+- Settings, chat sessions, local history and SSH profiles stay on this device only.
+- GitHub and sync tokens are stored with OS encryption (`safeStorage`). Passwords are never stored.
+- **Usage analytics is currently off:** no collection address is defined. If enabled later, it will run only with your consent, as anonymous counters without identity.
+
+## Addresses the app connects to
+| Address | Why |
+|---|---|
+| `github.com`, `api.github.com` | sign-in, PRs, updates |
+| `open-vsx.org` | extension store |
+| The `wss://` address you enter | collaborative editing |
+| The SSH address you enter | remote workspace |
+| MCP servers you define | tool calls |
+
+## Security model
+- `contextIsolation` and `sandbox` are on; no Node access in the renderer.
+- IPC input and file paths are validated in the main process.
+- An untrusted folder opens in restricted mode.
+- In a remote workspace, a changed server fingerprint rejects the connection.
+- Collaborative editing requires `wss://`; the server runs on your own machine.
+
+## Withdraw consent
+Settings → Trust and consent.
+
+## Reporting a vulnerability
+Do not post it in a public issue; use the `SECURITY.md` channel in the repository.

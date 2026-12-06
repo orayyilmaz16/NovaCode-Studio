@@ -454,3 +454,6 @@ Karar: Dependabot #4 (`glob` <= 14.0.5) yalnız derleme aracı zincirinde (elect
 
 ## 06.12.2026 — Paket bütçesi uyarıları (#336)
 Karar: Ana JS parçası 658 → 286 KB, gzip 229 → 89 KB: `vite.config.ts` `manualChunks` ile `src/i18n` (dil metinleri; theme ve ai ayrı), yjs/y-* ailesi ayrı parçalara alındı. CSS bölünemediği için (Tailwind + Monaco ~132 KB) bütçe 150 → 180 KB yapıldı. En büyük JS parçası artık 302 KB.
+
+## 06.12.2026 — GitHub Wiki kaynağı repoda
+Karar: Wiki içeriği `docs/wiki/` klasöründe tutulur (TR + EN, 10 sayfa + kenar çubuğu/altbilgi), PR ile incelenir; GitHub Wiki deposuna kopyalanarak yayınlanır. Uygulama içi wiki yapılmadı (kurucu GitHub Wiki istedi). İçerik yalnız README/PRIVACY ile doğrulanan bilgiden yazıldı. Wiki 8 dilli değildir (arayüz metni değil).
