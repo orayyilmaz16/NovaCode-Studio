@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 06.12.2026 (21): CodeQL #23 (`js/identity-replacement`): `obsidian-check.mjs` içindeki etkisiz `g.replace(/\.json$/, ".json")` kolu kaldırıldı, davranış aynı. Uyarı düzeltme `main`'e girip CodeQL yeniden taranınca kapanır; kapanış doğrulanmadı.
 - 06.12.2026 (20): Gezgin: IGNORED_DIRS/.gitignore klasörleri artık ağaçta (`ignored`+`lazy`, soluk), açılınca `readDir {shallow}` ile yüklenir; ağaç sınırı 5000. Obsidian: wiki/sunucu görünür, yalnız gizli dosyalar regex ile gizli. SSH uzak ağaç değişmedi. Test `tree-visibility.test.cjs`.
 - 06.12.2026 (19): Obsidian kasası: depo kökü, `.obsidian/` (app/core-plugins/graph), `obsidian-check.mjs` + `obsidian.test.cjs`, çakışan adlar yol nitelikli (`[[actions/audit|audit]]`), aksiyon `actions/obsidian.md`. Kurucu: Obsidian'da kökü kasa olarak aç (adımlar aksiyon dosyasında). wiki kasa dışı.
 - 06.12.2026 (18): `repo-meta.yml` bulut işi (main değişimi + haftalık + elle). `REPO_META_TOKEN` sırrı eklendi (06.12.2026); bulut işi uçtan uca doğrulandı (sapma: açıklama + 2 konu + 1 etiket açıklaması bulutta geri alındı), yerel `--auto` yolları (uygula/ağsız çıkış/gh yok) denendi.
@@ -165,5 +166,4 @@ Kurallar:
 - 06.12.2026 (14): Dışarıdan sürekli dosya yazımında donma önlemi: git durum yenilemesi ≥1 sn aralık, Prettier biçim-farkı 2,5 sn bekleme/300 ms/5 dosya. Neden çıkarımla bulundu, canlıda doğrulanmadı; sürerse NOVA_PERF ile ölç.
 - 06.12.2026 (13): Donma düzeltmesi: `gitFormatOnly.ts` Prettier sınırı 40 KB, iki sürüm sıralı + yieldUi (ölçüm: App.tsx değişince ~2,6 sn donma). Açık: kalıcı çözüm Prettier'ı Web Worker'a taşımak.
 - 06.12.2026 (12): Sessiz yerinde güncelleme: `update.cjs` `startInstall` + `installing` durumu, `quitAndInstall(true,true)`, 45 sn gözcü; UpdateDialog/gösterge, `updInstalling` 8 dil, testler (mutasyon doğrulandı). Açık: gerçek paketli doğrulama yeni yayın ister; makine başı kurulumda UAC çıkabilir.
-- 06.12.2026 (11): Akıllı karşılama hukuki sebebi kurucu tarafından onaylandı (meşru menfaat, m. 5/2-f); `PRIVACY.md` TR+EN, `smart-welcome.md`, DECISIONS güncellendi. Kapsam genişlerse (dosya adı/yol, uzaktan gönderim, profil çıkarma) yeniden onay + açık rıza gerekir.
 

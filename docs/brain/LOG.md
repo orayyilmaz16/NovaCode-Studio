@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 20:48 · auto/20261206-171537
+<!-- sig:c2NyaXB0cy9vYnNpZGlhbi1jaGVjay5tanMsfCxB -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `scripts/obsidian-check.mjs`
+- Belge (1): `AGENT.md`
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 20:15 · auto/20261206-165701
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/explorer|explorer]], [[actions/i18n|i18n]]
@@ -275,10 +282,3 @@
 - Kod (7): `electron-ai.cjs`, `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`, `src/services/settingsSchema.json`, `src/style.css`, `src/types.ts`, `scripts/tests/ai-persona.test.cjs`
 - Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/motion.md`
 - Durum: ✓ belgelendi
-
-## 03.12.2026 15:33 · auto/20261203-123147
-<!-- sig:fCxkb2NzL2JyYWluL0RFQ0lTSU9OUy5tZCx8LOKc -->
-- Alan: —
-- Kod (0): —
-- Belge (1): `docs/brain/DECISIONS.md`
-- Durum: ✓ yalnız belge değişti
