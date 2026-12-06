@@ -1,56 +1,31 @@
 // Belge biçimlendirici: Prettier (tarayıcı sürümü, yerel çalışır; kod hiçbir sunucuya gitmez).
 // Monaco'nun yerleşik biçimlendiricisi Markdown/YAML/SCSS/LESS gibi dilleri bilmez; bu servis dosya uzantısından ayrıştırıcıyı seçer.
 // Ağır paketler yalnız ilk biçimlendirmede ve yalnız gereken dil için yüklenir (dinamik import).
-import type { CursorOptions, Plugin } from 'prettier';
-import type { PrettierConfig } from './formatConfig';
+import type { FormatOptions, FormatOutcome, FormatResult } from './prettierCore';
+import { formatLocal, prettierParserFor } from './prettierCore';
+export { prettierParserFor };
+export type { FormatOptions, FormatOutcome, FormatResult };
 
-type PluginKey = 'babel' | 'estree' | 'postcss' | 'html' | 'markdown' | 'yaml';
-interface Spec { parser: string; plugins: PluginKey[] }
-
-const JS: Spec = { parser: 'babel', plugins: ['babel', 'estree'] };
-// babel-ts: TypeScript'i ~2 MB'lık typescript eklentisi yerine babel ile ayrıştırır (çıktı aynı; paket bütçesi ve #308)
-const TS: Spec = { parser: 'babel-ts', plugins: ['babel', 'estree'] };
-const JSON_: Spec = { parser: 'json', plugins: ['babel', 'estree'] };
-const SPECS: Record<string, Spec> = {
-  js: JS, jsx: JS, mjs: JS, cjs: JS,
-  ts: TS, tsx: TS, mts: TS, cts: TS,
-  json: JSON_, jsonc: { parser: 'jsonc', plugins: ['babel', 'estree'] }, json5: { parser: 'json5', plugins: ['babel', 'estree'] },
-  css: { parser: 'css', plugins: ['postcss'] }, scss: { parser: 'scss', plugins: ['postcss'] }, less: { parser: 'less', plugins: ['postcss'] },
-  html: { parser: 'html', plugins: ['html', 'postcss', 'babel', 'estree'] }, htm: { parser: 'html', plugins: ['html', 'postcss', 'babel', 'estree'] },
-  md: { parser: 'markdown', plugins: ['markdown'] }, markdown: { parser: 'markdown', plugins: ['markdown'] },
-  yaml: { parser: 'yaml', plugins: ['yaml'] }, yml: { parser: 'yaml', plugins: ['yaml'] }
-};
-
-const extOf = (fileName: string) => (fileName.split(/[\\/]/).pop() ?? '').split('.').slice(1).pop()?.toLowerCase() ?? '';
-
-/** Dosya için Prettier ayrıştırıcı adı; desteklenmiyorsa null (durum çubuğu göstergesi de bunu kullanır). */
-export const prettierParserFor = (fileName: string): string | null => {
-  // package.json/composer.json gibi özel adlar json ayrıştırıcısıyla çalışır; .prettierrc gibi uzantısız ad yok sayılır
-  const spec = SPECS[extOf(fileName)];
-  return spec ? spec.parser : null;
-};
-
-const loaders: Record<PluginKey, () => Promise<Plugin>> = {
-  babel: () => import('prettier/plugins/babel') as Promise<Plugin>,
-  estree: () => import('prettier/plugins/estree') as Promise<Plugin>,
-  postcss: () => import('prettier/plugins/postcss') as Promise<Plugin>,
-  html: () => import('prettier/plugins/html') as Promise<Plugin>,
-  markdown: () => import('prettier/plugins/markdown') as Promise<Plugin>,
-  yaml: () => import('prettier/plugins/yaml') as Promise<Plugin>
-};
-
-export interface FormatOptions {
-  tabSize?: number; insertSpaces?: boolean; cursorOffset?: number; printWidth?: number;
-  semi?: boolean; singleQuote?: boolean; trailingComma?: 'all' | 'es5' | 'none';
-  /** 'collapse': nesneler sığıyorsa tek satıra toplanır (karşılaştırma için normalleştirme; Git "yalnız biçim" kararı kullanır). */
-  objectWrap?: 'preserve' | 'collapse';
-  /** Proje .prettierrc değerleri: verilen alanlar yukarıdaki ayarların önüne geçer. */
-  project?: PrettierConfig | null;
+// Prettier ayrı bir Web Worker'da çalışır (büyük dosyada arayüzü dondurmaz: ölçüm 06.12.2026, 145 KB iki sürüm ~2,6 sn).
+// Worker açılamazsa (test ortamı, kısıtlı CSP) arayüz iş parçacığındaki yedek yola düşer.
+type Pending = { resolve: (r: FormatOutcome) => void };
+let worker: Worker | null | undefined;
+let seq = 0;
+const pending = new Map<number, Pending>();
+function getWorker(): Worker | null {
+  if (worker !== undefined) return worker;
+  try {
+    if (typeof Worker === 'undefined') return (worker = null);
+    const w = new Worker(new URL('../workers/prettier.worker.ts', import.meta.url), { type: 'module' });
+    w.onmessage = (e: MessageEvent<{ id: number; out: FormatOutcome }>) => { pending.get(e.data.id)?.resolve(e.data.out); pending.delete(e.data.id); };
+    w.onerror = () => { // worker çöktü: bekleyenleri yedek yola aktar, sonra yeniden kurulabilsin
+      worker = null; w.terminate();
+      const rest = [...pending.values()]; pending.clear();
+      rest.forEach((p) => p.resolve({ ok: false, reason: 'other' }));
+    };
+    return (worker = w);
+  } catch { return (worker = null); }
 }
-export interface FormatResult { text: string; cursorOffset: number }
-
-/** Biçimlendirme sonucu ayrıntılı: başarısızlıkta nedeni (ve biliniyorsa sözdizimi hatasının satırını) söyler. */
-export type FormatOutcome = ({ ok: true } & FormatResult) | { ok: false; reason: 'unsupported' | 'syntax' | 'other'; line?: number };
 
 /**
  * Metni biçimlendirir. Desteklenmeyen uzantıda, sözdizimi hatasında ya da başka bir hatada `null` döner
@@ -62,35 +37,15 @@ export async function formatWithPrettier(text: string, fileName: string, o: Form
 }
 
 /** `formatWithPrettier` ile aynı işi yapar ama başarısızlık nedenini döndürür (durum çubuğu "satır N'de sözdizimi hatası" diyebilsin). */
-export async function formatDetailed(text: string, fileName: string, o: FormatOptions = {}): Promise<FormatOutcome> {
-  const spec = SPECS[extOf(fileName)];
-  if (!spec) return { ok: false, reason: 'unsupported' };
-  try {
-    const [{ formatWithCursor }, ...plugins] = await Promise.all([
-      import('prettier/standalone'),
-      ...spec.plugins.map((k) => loaders[k]())
-    ]);
-    const opts: CursorOptions = {
-      parser: spec.parser,
-      plugins,
-      tabWidth: o.tabSize ?? 2,
-      useTabs: o.insertSpaces === false,
-      printWidth: o.printWidth ?? 100,
-      ...(o.semi !== undefined ? { semi: o.semi } : {}),
-      ...(o.singleQuote !== undefined ? { singleQuote: o.singleQuote } : {}),
-      ...(o.trailingComma ? { trailingComma: o.trailingComma } : {}),
-      ...(o.objectWrap ? { objectWrap: o.objectWrap } : {}),
-      ...(o.project ?? {}),
-      cursorOffset: Math.max(0, Math.min(o.cursorOffset ?? 0, text.length))
-    };
-    const r = await formatWithCursor(text, opts);
-    return { ok: true, text: r.formatted, cursorOffset: r.cursorOffset };
-  } catch (e) {
-    // sözdizimi hatası: dosyaya dokunulmaz. Prettier hatası konum taşır (loc.start.line); yoksa genel hata sayılır
-    const line = (e as { loc?: { start?: { line?: unknown } } } | null)?.loc?.start?.line;
-    const syntax = (e as { name?: unknown } | null)?.name === 'SyntaxError' || typeof line === 'number';
-    return { ok: false, reason: syntax ? 'syntax' : 'other', ...(typeof line === 'number' ? { line } : {}) };
-  }
+export function formatDetailed(text: string, fileName: string, o: FormatOptions = {}): Promise<FormatOutcome> {
+  if (!prettierParserFor(fileName)) return Promise.resolve({ ok: false, reason: 'unsupported' });
+  const w = getWorker();
+  if (!w) return formatLocal(text, fileName, o);
+  return new Promise<FormatOutcome>((resolve) => {
+    const id = ++seq;
+    pending.set(id, { resolve });
+    try { w.postMessage({ id, text, fileName, o }); } catch { pending.delete(id); void formatLocal(text, fileName, o).then(resolve); }
+  });
 }
 
 /**

@@ -109,7 +109,11 @@ export function setProblemsMonaco(m: unknown) {
     | undefined;
   if (!ts?.typescriptDefaults) return;
   const ignore = [2307, 2792, 7016, 2688, 2580, 2591, 2875, 7026, 2503, 2318];
-  ts.typescriptDefaults.setDiagnosticsOptions({ noSemanticValidation: false, noSyntaxValidation: false, diagnosticCodesToIgnore: ignore });
+  // Anlamsal doğrulama kapalı: bu çalışan tsconfig/node_modules/proje türlerini görmez, VS Code'un göstermediği onlarca sahte hata üretir
+  // (ör. App.tsx'te 48). Sözdizimi hataları açık kalır; gerçek tip denetimi `npx tsc --noEmit` ve LSP'dedir.
+  const diag = { noSemanticValidation: true, noSyntaxValidation: false, diagnosticCodesToIgnore: ignore };
+  ts.typescriptDefaults.setDiagnosticsOptions(diag);
+  ts.javascriptDefaults.setDiagnosticsOptions(diag);
   const opts = {
     target: ts.ScriptTarget?.ESNext, module: ts.ModuleKind?.ESNext, moduleResolution: ts.ModuleResolutionKind?.NodeJs,
     jsx: ts.JsxEmit?.ReactJSX, allowNonTsExtensions: true, allowJs: true, esModuleInterop: true, skipLibCheck: true, noEmit: true

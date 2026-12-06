@@ -180,7 +180,7 @@
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
-| `src/services/formatter.ts` | 134 |
+| `src/services/formatter.ts` | 89 |
 | `src/services/gitExplain.ts` | 31 |
 | `src/services/gitFormatOnly.ts` | 92 |
 | `src/services/gitGraph.ts` | 58 |
@@ -199,8 +199,9 @@
 | `src/services/panelSections.ts` | 51 |
 | `src/services/personaLang.ts` | 30 |
 | `src/services/ports.ts` | 24 |
+| `src/services/prettierCore.ts` | 84 |
 | `src/services/previewKind.ts` | 11 |
-| `src/services/problems.ts` | 161 |
+| `src/services/problems.ts` | 165 |
 | `src/services/ptyBus.ts` | 37 |
 | `src/services/recentFolders.ts` | 28 |
 | `src/services/searchSmart.ts` | 300 |
