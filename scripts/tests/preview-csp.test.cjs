@@ -1,9 +1,9 @@
-// Önizleme ayrı köken + uygulama CSP testleri (S-01): electron-preview.cjs saf mantığı ve index.html meta CSP'si.
+// Önizleme ayrı köken + uygulama CSP testleri (S-01): electron/workspace/preview.cjs saf mantığı ve index.html meta CSP'si.
 // Çalıştırma: node scripts/tests/preview-csp.test.cjs
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..', '..');
-const { PREVIEW_SCHEME, PREVIEW_CSP, PREVIEW_SCHEME_REGISTRATION, createPreviewStore, previewResponse } = require(path.join(root, 'electron-preview.cjs'));
+const { PREVIEW_SCHEME, PREVIEW_CSP, PREVIEW_SCHEME_REGISTRATION, createPreviewStore, previewResponse } = require(path.join(root, 'electron/workspace/preview.cjs'));
 
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };

@@ -122,7 +122,7 @@ const tool = (n) => ({ name: n, description: n });
     ok(/pickSidebar\('mcp'\)/.test(app) && /McpActivityIcon/.test(app) && /activeSidebarTab === 'mcp'/.test(app), 'App: etkinlik çubuğu düğmesi ve panel dalı var');
     ok(/L\.pickSidebarForce\('mcp'\)/.test(app) && /id: 'mcp'/.test(app), 'App: Görünüm menüsü ve komut paleti girdisi var');
     ok(/activeSidebarTab !== 'mcp'/.test(app), 'App: "mcp" izinli analitik olayı olmadığı için sayılmaz');
-    const analytics = fs.readFileSync(path.join(root, 'electron-analytics.cjs'), 'utf8');
+    const analytics = fs.readFileSync(path.join(root, 'electron/app/analytics.cjs'), 'utf8');
     ok(!/panel_mcp/.test(analytics), 'analitik: izinli olay listesi değişmedi (KVKK kapsamı genişlemedi)');
   } finally {
     delete global.window;

@@ -12,8 +12,8 @@ Module._load = function (req, ...rest) {
   return origLoad.call(this, req, ...rest);
 };
 const root0 = path.join(__dirname, '..', '..');
-const search = require(path.join(root0, 'electron-search.cjs'));
-const { createGuards } = require(path.join(root0, 'electron-paths.cjs'));
+const search = require(path.join(root0, 'electron/workspace/search.cjs'));
+const { createGuards } = require(path.join(root0, 'electron/security/paths.cjs'));
 const ok = (c, m) => { if (!c) process.exitCode = 1; console.log(c ? 'ok  ' : 'FAIL', m); };
 
 (async () => {

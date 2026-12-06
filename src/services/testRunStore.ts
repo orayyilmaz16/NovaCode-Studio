@@ -1,4 +1,4 @@
-// Test çalıştırıcı durumu (renderer). Ana süreçteki electron-testrun.cjs olaylarını dinler; sekme değişse de koşu ve çıktı kaybolmaz.
+// Test çalıştırıcı durumu (renderer). Ana süreçteki electron/dev/testrun.cjs olaylarını dinler; sekme değişse de koşu ve çıktı kaybolmaz.
 // Yalnız görev etiketi ana sürece gider; komutu ana süreç çalışma klasöründen çözer (renderer rastgele komut gönderemez).
 import { useSyncExternalStore } from 'react';
 import { t } from '../i18n/uiText';

@@ -14,7 +14,7 @@ Uygulamadan gelen **kimliksiz, günlük toplu sayaçları** toplar. IP, kullanı
 4. `curl -fsS https://<adres>/healthz` → `{"ok":true}`.
 
 ## Uygulamaya bağlama (sunucu hazır olunca)
-`electron-analytics.cjs` içindeki `ENDPOINT` sabitine `https://<adres>/v1/ingest` yaz, PR aç, yeni sürüm çıksın. O zamana kadar uygulama hiçbir şey saymaz ve rıza sormaz. Gizli değer yok: `ENDPOINT` herkese açık bir adrestir; token **uygulamada bulunmaz** (yalnız ingest açık, okuma jetonlu).
+`electron/app/analytics.cjs` içindeki `ENDPOINT` sabitine `https://<adres>/v1/ingest` yaz, PR aç, yeni sürüm çıksın. O zamana kadar uygulama hiçbir şey saymaz ve rıza sormaz. Gizli değer yok: `ENDPOINT` herkese açık bir adrestir; token **uygulamada bulunmaz** (yalnız ingest açık, okuma jetonlu).
 
 ## Rakamları görme
 `ANALYTICS_URL=https://<adres> ANALYTICS_TOKEN=<TOKEN> node scripts/analytics-report.mjs --days 30` (token sunucudaki `.env` içinde: `sudo grep ^ANALYTICS_TOKEN= .env`). Token'ı sohbete, commit'e, e-postaya yazma; sızdıysa `.env`'de değiştirip `docker compose up -d` yap.
@@ -22,7 +22,7 @@ Uygulamadan gelen **kimliksiz, günlük toplu sayaçları** toplar. IP, kullanı
 ## Anonimlik nasıl sağlanır (denetlenebilir)
 | Katman | Ne yapar | Nerede |
 |---|---|---|
-| İstemci | Kimlik üretmez; yük 5 alanla sınırlı; rızasız saymaz | `electron-analytics.cjs` |
+| İstemci | Kimlik üretmez; yük 5 alanla sınırlı; rızasız saymaz | `electron/app/analytics.cjs` |
 | Sunucu | Fazladan alanı reddeder; yalnız günlük toplam yazar; sürüm/OS/dil/olay ayrı ayrı sayılır (kombinasyon yok) | `server/analytics-server.mjs` |
 | Hız sınırı | IP yalnız bellekte, saatlik dönen rastgele anahtarlı özet olarak; diske çıkmaz | `createServer` |
 | Vekil | Erişim günlüğü `output discard`; yalnız 3 yol açık | `Caddyfile` |

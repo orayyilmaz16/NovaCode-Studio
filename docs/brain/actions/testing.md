@@ -24,7 +24,7 @@ triggers: ["test", "doğrula", "build", "tsc"]
 - Görsel doğrulamada yalnız uygulamanın kendi içeriğini yakala (DevTools `Page.captureScreenshot`); ekran yakalama başka pencereleri içerebilir.
 
 ## GitHub oturumu gerektiren arayüz (Git paneli)
-Git verisi GitHub bağlı değilken kilitlidir. İzole testte oturumu ürün koduna dokunmadan taklit et: `NODE_OPTIONS=--require=<test>/ghpatch.cjs` ile `electron-github.cjs`.`isConnected` ve `github:status` yanıtını geçersiz kıl (yalnız test betiğinde dursun).
+Git verisi GitHub bağlı değilken kilitlidir. İzole testte oturumu ürün koduna dokunmadan taklit et: `NODE_OPTIONS=--require=<test>/ghpatch.cjs` ile `electron/git/github.cjs`.`isConnected` ve `github:status` yanıtını geçersiz kıl (yalnız test betiğinde dursun).
 
 ## Arayüz doğrulama (ekran görüntüsü + ölçüm)
 Ayrı profille Electron: `NOVA_HEADLESS=1 npx electron . --remote-debugging-port=<p> --user-data-dir=<tmp> --disable-features=CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows --disable-renderer-backgrounding` (ekran dışı pencere bu bayraklar olmadan çizilmez). `ws` paketiyle CDP'ye bağlan: `Emulation.setDeviceMetricsOverride` (1360×860, 980×660, 720×600), `Page.captureScreenshot`, `Runtime.evaluate`. Taşma ölçümü: kök kaptan `scrollWidth/clientWidth` ve `scrollHeight/clientHeight`. Yalnız uygulamanın kendi sayfası görüntülenir. Klasör açmak için profilin `recent-folders.json` dosyasına yol yaz ve karşılama sayfasındaki öğeye tıkla. Güncelleme akışı için sahte besleme: [[updates]].
@@ -42,7 +42,7 @@ Yeni testler: `services.test.cjs` (saf servisler, Vite SSR ile `.ts` yükleme), 
 
 ## Uygulama içi Test sekmesi (21.11.2026)
 Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp özetler (bkz. [[terminal]]); ayrıştırıcı `src/services/testParse.ts`. Yeni runner eklenirse özet satırı deseni oraya eklenir ve örnek çıktıyla denenir.
-**Canlı koşu (04.12.2026):** testler `electron-testrun.cjs` ile ana süreçte çalışır (IPC `testrun:start/cancel`, olay `testrun:event`); durum `src/services/testRunStore.ts`, arayüz `TestPanel.tsx`; canlı satırlar `liveTests`, nihai özet `finalSummary`. Terminale yazılmaz. Testler: `testrun.test.cjs`, `testparse.test.cjs`.
+**Canlı koşu (04.12.2026):** testler `electron/dev/testrun.cjs` ile ana süreçte çalışır (IPC `testrun:start/cancel`, olay `testrun:event`); durum `src/services/testRunStore.ts`, arayüz `TestPanel.tsx`; canlı satırlar `liveTests`, nihai özet `finalSummary`. Terminale yazılmaz. Testler: `testrun.test.cjs`, `testparse.test.cjs`.
 **YZ köprüsü:** "Yapay zekâ ile düzelt" `src/services/aiBridge.ts` ile asistana istek bırakır (`nova:ai-ask`; asistan tembel yüklendiği için istek bekler, kipe geçilince gönderilir). `/test` slash komutu `nova:run-tests` olayıyla App'te testleri başlatır. Hata çıktısı yalnız yerel Ollama'ya gider.
 
 ## #168 kapanışı: ana süreç modülleri (28.11.2026)

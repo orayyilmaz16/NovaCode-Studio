@@ -76,10 +76,10 @@ function checkDict(file, name, dict) {
   else console.log('ok   kullanılmayan anahtar yok');
 
   // AI rıza/güven kartı MSG tablosu (brain:check bunu görmüyor)
-  const src = fs.readFileSync(path.join(root, 'electron-ai.cjs'), 'utf8');
+  const src = fs.readFileSync(path.join(root, 'electron/ai/ai.cjs'), 'utf8');
   const start = src.indexOf('const MSG = {');
   const end = src.indexOf('\nconst tx = ', start);
-  ok(start >= 0 && end > start, 'electron-ai.cjs: MSG tablosu bulundu');
+  ok(start >= 0 && end > start, 'electron/ai/ai.cjs: MSG tablosu bulundu');
   if (start >= 0 && end > start) {
     const MSG = vm.runInNewContext(`(${src.slice(start + 'const MSG = '.length, end).trim().replace(/;$/, '')})`);
     const keys = Object.keys(MSG);

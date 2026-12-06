@@ -10,18 +10,18 @@ triggers: ["terminal", "powershell", "cmd", "istem", "ansi", "panel"]
 ## Mimari
 | Parça | Dosya | Görev |
 |---|---|---|
-| Ana süreç | `electron-term.cjs` | Kimlikli (`id`) kalıcı kabuk oturumları; PowerShell 7 varsa `pwsh`, yoksa `powershell.exe`; CMD `/Q`. En çok 12 oturum. |
+| Ana süreç | `electron/terminal/term.cjs` | Kimlikli (`id`) kalıcı kabuk oturumları; PowerShell 7 varsa `pwsh`, yoksa `powershell.exe`; CMD `/Q`. En çok 12 oturum. |
 | Preload / tipler | `electron-preload.cjs`, `src/types.ts` | `termStart(shell, cwd, id)`, `termInput(id, line)`, `termStop(id)`; olaylar `term:output|cwd|exit` (hepsi `id` taşır) |
 | Arayüz | `src/components/Terminal.tsx` | VS Code tarzı panel: sekmeler, çoklu terminal, satır içi istem |
 | Metin | `src/services/terminalText.ts` | ANSI ayrıştırma, komut renklendirme (React span'i, HTML yok) |
 | Menü | `src/components/Menu.tsx` | Ortak açılır menü (kabuk seçici, Gezgin menüleri) |
 
 ## Gerçek terminal (PTY) — varsayılan
-- `electron-pty.cjs` (`@lydell/node-pty`, ConPTY) + `src/components/PtyView.tsx` (`@xterm/xterm`, `@xterm/addon-fit`) + `src/services/ptyBus.ts` (tekrar oynatma tamponu). Tam ekran programlar (vim, htop), gerçek Ctrl+C, yeniden boyutlandırma çalışır.
+- `electron/terminal/pty.cjs` (`@lydell/node-pty`, ConPTY) + `src/components/PtyView.tsx` (`@xterm/xterm`, `@xterm/addon-fit`) + `src/services/ptyBus.ts` (tekrar oynatma tamponu). Tam ekran programlar (vim, htop), gerçek Ctrl+C, yeniden boyutlandırma çalışır.
 - Ayar `terminalMode`: `pty` (varsayılan) / `classic`. PTY yüklenemezse klasik kullanılır. Menüde "· tam/klasik" girişleri.
 - Güvenlik: kabuk izin listesi (powershell/cmd), `id` `[a-z0-9-]{1,40}`, `cwd` çalışma klasörü içinde (`withinWorkspace`), en çok 8 oturum, tek yazma 1 MB sınırı, `stopAll` çıkışta.
 - Ctrl+Tık: `yol:satır` dosyayı açar, URL tarayıcıda açılır (`nova:open-file`).
-- Paketleme: `asarUnpack` içinde `node_modules/@lydell/**/*`; `electron-pty.cjs` `build.files` içinde. Yalnız Windows'ta denendi.
+- Paketleme: `asarUnpack` içinde `node_modules/@lydell/**/*`; `electron/terminal/pty.cjs` `build.files` içinde. Yalnız Windows'ta denendi.
 - Test: `scripts/tests/pty.test.cjs` (gerçek PowerShell/CMD, yeniden boyutlandırma, Ctrl+C).
 
 ## Panel davranışı (VS Code gibi)
@@ -65,7 +65,7 @@ Alt panelde yumuşak, katmanlı yüzeyler: sekmeler `h-7` dolgulu hap (`bg-white
 
 ### Git Bash (22.11.2026)
 - Üçüncü kabuk: `gitbash`, **yalnız gerçek terminalde (PTY)**; boru (klasik) terminali bash için uygun değildir (istem/cwd işareti yok), bu yüzden `createSession` `gitbash` için türü PTY'ye zorlar ve menüde yalnız "· tam" girişi vardır.
-- `electron-pty.cjs` `findGitBash()`: `Program Files\Git\bin\bash.exe` (ProgramFiles / ProgramW6432 / x86 / `%LOCALAPPDATA%\Programs`) ve PATH'teki `git.exe`'ye göre bulunur. Yol rendererdan gelmez; System32'deki WSL `bash.exe` aranmaz. Argümanlar `--login -i`, ortam `CHERE_INVOKING=1` (oturum çalışma klasöründe kalır).
+- `electron/terminal/pty.cjs` `findGitBash()`: `Program Files\Git\bin\bash.exe` (ProgramFiles / ProgramW6432 / x86 / `%LOCALAPPDATA%\Programs`) ve PATH'teki `git.exe`'ye göre bulunur. Yol rendererdan gelmez; System32'deki WSL `bash.exe` aranmaz. Argümanlar `--login -i`, ortam `CHERE_INVOKING=1` (oturum çalışma klasöründe kalır).
 - `pty:available` → `{ available, gitBash }`; açılır listede "Git Bash · tam" her zaman vardır (`gitBash` yoksa `disabled` + `termNoGitBash` ipucu), `+` yanındaki Git simgeli hızlı düğme yalnız `gitBash` doğruysa görünür. Ana süreç değişikliği için uygulamayı yeniden başlatmak gerekir (eski ana süreç `gitBash` alanını döndürmez). Bulunamazsa `pty:start` `no-gitbash` döner (`termNoGitBash`, 8 dil).
 - Ayar `defaultShell`: `gitbash` seçeneği eklendi; Git Bash/PTY yoksa sessizce PowerShell'e düşer.
 - `cdCommand('gitbash', dir)`: `cd 'C:/yol'` (ters eğik çizgi düzleşir, tek tırnak `'\''` ile kaçırılır).
@@ -75,10 +75,10 @@ Alt panelde yumuşak, katmanlı yüzeyler: sekmeler `h-7` dolgulu hap (`bg-white
 **Başlatma hatası (22.11.2026):** PTY oturumunda `pty:start` başarısızsa `Session.failed` işaretlenir ve panelin üstünde `role="alert"` kırmızı uyarı çıkar (PTY'de kabuk çıktısı olmadığından hata önceden hiç görünmüyordu). Ana süreç dosyaları (`electron-*.cjs`) değişince çalışan uygulama eski kodla kalır: Git Bash gibi ana süreç özellikleri için `electron:dev` yeniden başlatılmalıdır.
 
 ### Uzak (SSH) kabuk (23.11.2026)
-Uzak çalışma alanında (`cwd` `ssh://<ana>/…`) varsayılan kabuk `ssh:<ana>` olur (`Terminal.tsx` `remoteId`); `pty:profiles` bağlı sunucuları `SSH: <ad>` olarak ekler, `pty:start` bu kimlikte `electron-ssh.cjs` `openShell`'e gider (yerel `fs.existsSync(cwd)` denetimi atlanır; başlangıç klasörü uzak kök içinde olmalı). `cdCommand('ssh:…')` sanal yolu sunucu yoluna çevirir. Ayrıntı: [[remote-ssh]].
+Uzak çalışma alanında (`cwd` `ssh://<ana>/…`) varsayılan kabuk `ssh:<ana>` olur (`Terminal.tsx` `remoteId`); `pty:profiles` bağlı sunucuları `SSH: <ad>` olarak ekler, `pty:start` bu kimlikte `electron/remote/ssh.cjs` `openShell`'e gider (yerel `fs.existsSync(cwd)` denetimi atlanır; başlangıç klasörü uzak kök içinde olmalı). `cdCommand('ssh:…')` sanal yolu sunucu yoluna çevirir. Ayrıntı: [[remote-ssh]].
 
 ### Kurulu kabuk profilleri (22.11.2026)
-- `electron-pty.cjs` `detectProfiles()` bilgisayardaki kabukları bulur ve 15 sn önbelleğe alır (zorla yenileme en sık 2 sn'de bir): `powershell` (PowerShell 7 varsa o, yoksa Windows PowerShell), `winps` (7 varken Windows PowerShell 5.1), `cmd`, `gitbash`, `wsl:<dağıtım>` (`wsl -l -q`, UTF-16LE çıktı; docker-desktop ve boşluklu/hata satırları elenir; `wsl.exe -d <ad> --cd <klasör>`), `cygwin`, `msys2` (`MSYSTEM=UCRT64|MINGW64`), `nu`. Windows dışında: `powershell` kimliği = kullanıcının `$SHELL`'i, ek olarak `/etc/shells` girişleri (`sh:<yol>`).
+- `electron/terminal/pty.cjs` `detectProfiles()` bilgisayardaki kabukları bulur ve 15 sn önbelleğe alır (zorla yenileme en sık 2 sn'de bir): `powershell` (PowerShell 7 varsa o, yoksa Windows PowerShell), `winps` (7 varken Windows PowerShell 5.1), `cmd`, `gitbash`, `wsl:<dağıtım>` (`wsl -l -q`, UTF-16LE çıktı; docker-desktop ve boşluklu/hata satırları elenir; `wsl.exe -d <ad> --cd <klasör>`), `cygwin`, `msys2` (`MSYSTEM=UCRT64|MINGW64`), `nu`. Windows dışında: `powershell` kimliği = kullanıcının `$SHELL`'i, ek olarak `/etc/shells` girişleri (`sh:<yol>`).
 - **Güvenlik:** `pty:profiles` arayüze yalnız `{id, label}` verir (dosya yolu/argüman yok). `pty:start` `shell` alanı bu listede olmak zorundadır; liste dışı kimlik `invalid-shell` (Git Bash için `no-gitbash`) döner. Çalıştırılacak dosya yalnız bilinen konumlardan/PATH'ten çözülür, argüman olarak yalnız doğrulanmış dağıtım adı ve açık çalışma klasörü geçer (kabuk dizesi birleştirilmez).
 - Arayüz: `+` yanındaki ok listesi profilleri sıralar (açılırken `pty.profiles(true)` ile yeniden taranır); PowerShell/CMD dışındakiler yalnız PTY ile açılır. Klasik (boru) girişleri ayraçtan sonra "· klasik" ile kalır. `cdCommand` profile göre: PowerShell `Set-Location`, CMD `cd /d`, Git Bash/Cygwin/MSYS2 `cygpath -u`, WSL `wslpath -u`, Nushell `cd "…"`, `sh:` düz `cd`.
 - Ayarlar → Varsayılan kabuk yalnız PowerShell/CMD/Git Bash sunar; seçilen profil kurulu değilse PowerShell'e düşer.
@@ -88,7 +88,7 @@ Uzak çalışma alanında (`cwd` `ssh://<ana>/…`) varsayılan kabuk `ssh:<ana>
 
 ## Bağlantı noktaları sekmesi (04.12.2026)
 - Sekme sırası: Sorunlar, Çıktı, Hata ayıklama konsolu, Terminal, Bağlantı noktaları, Test. Ok/Home/End ile gezinilir (roving tabindex).
-- Ana süreç: `electron-ports.cjs` — `ports:list` (Windows `netstat`+`tasklist`, Linux `ss`, macOS `lsof`; sabit argümanlı `execFile`), `ports:kill` (yalnız o an o portu dinleyen, uygulamanın kendisi olmayan PID; `killTree`).
+- Ana süreç: `electron/terminal/ports.cjs` — `ports:list` (Windows `netstat`+`tasklist`, Linux `ss`, macOS `lsof`; sabit argümanlı `execFile`), `ports:kill` (yalnız o an o portu dinleyen, uygulamanın kendisi olmayan PID; `killTree`).
 - Arayüz: `PortsPanel.tsx` (3 sn yoklama, pencere gizliyken durur, değişmeyen liste yeniden çizilmez, satır içi onay) + `src/services/ports.ts`.
 - Veri: yalnız yerelden okunur, saklanmaz, hiçbir yere gönderilmez. Web sürümünde sekme "yalnız masaüstü" mesajı gösterir.
 - Test: `scripts/tests/ports.test.cjs` (ayrıştırıcılar, gerçek dinleyen port, sonlandırma kuralları).

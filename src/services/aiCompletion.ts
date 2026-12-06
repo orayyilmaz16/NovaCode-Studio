@@ -7,7 +7,7 @@ export { shapeSuggestion };
 export type { SuggestLength };
 
 // AI kod tamamlama (hayalet metin, GitHub Copilot tarzı): Monaco satır içi öneri sağlayıcısı.
-// İmleç çevresi yalnız yerel Ollama'ya gider (electron-ai.cjs → ai:complete). Ayarlar ✦ menüsünden ve Ayarlar sayfasından gelir.
+// İmleç çevresi yalnız yerel Ollama'ya gider (electron/ai/ai.cjs → ai:complete). Ayarlar ✦ menüsünden ve Ayarlar sayfasından gelir.
 // Monaco çalışma zamanı burada içe aktarılmaz (yalnız tip): örnek EditorArea'dan verilir.
 type Monaco = typeof MonacoNS;
 export type CompletionState = 'idle' | 'busy' | 'unavailable' | 'off';

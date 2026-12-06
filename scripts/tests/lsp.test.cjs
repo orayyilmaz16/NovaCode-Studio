@@ -17,7 +17,7 @@ Module._load = function (req, ...rest) {
 };
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-lsp-'));
-const mod = require(path.join(__dirname, '..', '..', 'electron-lsp.cjs'));
+const mod = require(path.join(__dirname, '..', '..', 'electron/dev/lsp.cjs'));
 mod.register({
   getWindow: () => ({ isDestroyed: () => false, webContents: { send: (c, p) => events.push(p) } }),
   getRoot: () => root
@@ -33,7 +33,7 @@ const waitFor = (pred, ms = 60000) => new Promise((res) => {
 
 (async () => {
   // --- çalışma klasörü güveni: güvenilmeyen klasörde dil sunucusu başlamaz ---
-  const trust = require(path.join(__dirname, '..', '..', 'electron-trust.cjs'));
+  const trust = require(path.join(__dirname, '..', '..', 'electron/security/trust.cjs'));
   trust._test.setStoreDir(fs.mkdtempSync(path.join(os.tmpdir(), 'nova-lsp-trust-')));
   const pre = await call('lsp:status', { lang: 'python' });
   ok(pre.restricted === true, 'güvenilmeyen klasörde durum "kısıtlı" bildirir');

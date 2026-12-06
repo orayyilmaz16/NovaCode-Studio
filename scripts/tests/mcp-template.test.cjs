@@ -25,7 +25,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(T.expandTemplate('x://{a}', {}) === 'x://', 'eksik değişken boş kalır');
 
     // Yerel görsel model seçimi (MCP sampling)
-    const AI = require('../../electron-ai.cjs');
+    const AI = require('../../electron/ai/ai.cjs');
     const pv = AI.pickVisionModel;
     ok(pv([{ name: 'llama3.1:8b' }, { name: 'llava:13b' }]) === 'llava:13b' && pv([{ name: 'qwen2.5vl:7b' }]) === 'qwen2.5vl:7b' && pv([{ name: 'llama3.2-vision:11b' }]) === 'llama3.2-vision:11b', 'görsel model ad kalıbından seçilir');
     ok(pv([{ name: 'llama3.1:8b' }, { name: 'qwen2.5-coder:7b' }]) === null && pv([]) === null && pv(null) === null && pv([{ foo: 1 }]) === null, 'görsel model yoksa null');

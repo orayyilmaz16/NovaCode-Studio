@@ -7,7 +7,7 @@
 const http = require('http');
 const crypto = require('crypto');
 const net = require('net');
-const { createGuard, isPrivateIp, explicitPrivate } = require('./electron-netguard.cjs');
+const { createGuard, isPrivateIp, explicitPrivate } = require('../security/netguard.cjs');
 
 const b64u = (buf) => Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

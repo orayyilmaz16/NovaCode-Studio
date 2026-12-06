@@ -201,7 +201,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
       return () => ipcRenderer.removeListener('ai:event', listener);
     }
   },
-  // Çalışma klasörü güveni ve kalıcı rızalar (electron-trust.cjs). Ekleme yok: yalnız açık klasöre güven verme ve kaldırma.
+  // Çalışma klasörü güveni ve kalıcı rızalar (electron/security/trust.cjs). Ekleme yok: yalnız açık klasöre güven verme ve kaldırma.
   trust: {
     status: () => ipcRenderer.invoke('trust:status'),
     grant: () => ipcRenderer.invoke('trust:grant'),

@@ -1,4 +1,4 @@
-// Çalışma klasörü güveni (renderer tarafı). Karar ve depo ana süreçtedir (electron-trust.cjs); burada yalnız durum ve pencere bayrağı tutulur.
+// Çalışma klasörü güveni (renderer tarafı). Karar ve depo ana süreçtedir (electron/security/trust.cjs); burada yalnız durum ve pencere bayrağı tutulur.
 // Web sürümünde güven kavramı yoktur: her zaman güvenilir sayılır.
 import { useSyncExternalStore } from 'react';
 

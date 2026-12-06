@@ -17,7 +17,7 @@ triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon"
 | Elle | `node scripts/doc-sync.mjs check` | Yalnız denetim: eksik varsa çıkış kodu 1. |
 
 ## Ne "eksik" sayılır
-- **Kod** = `src/`, `server/`, `electron-*.cjs`, `scripts/`, `.github/`.
+- **Kod** = `src/`, `server/`, `electron-*.cjs`, `electron/`, `scripts/`, `.github/`.
 - Kod değiştiyse en az biri güncellenmeli: `docs/brain/actions/*`, `DECISIONS.md`, `PROJECT.md`, `BRAIN.md`, `AGENT.md`, `CLAUDE.md`. Öneri, değişen dosyanın alanından türetilir (ör. `style.css` → [[motion]]).
 - Kullanıcıya görünen kod (`src/`, `electron-*`, `server/`; test dosyaları hariç) için ayrıca `CHANGELOG.md` → `Unreleased` → `### tr` + `### en`.
 - Yeni arayüz metni → 8 dil ([[i18n]]); yeni ayar → [[settings]] adımları.

@@ -21,7 +21,7 @@ Ayarlar **gerçek zamanlıdır**: değiştiği an arayüze, editöre ve terminal
 | Çekirdek | `src/services/settings.ts` | Doğrulama (`sanitizeValue`), yükleme/kaydetme, vurgu paletleri, yazı tipi tabloları, `toMonacoOptions` |
 | Bağlam | `src/services/SettingsContext.tsx` | `useSettings()`; tema/vurgu/yazı tipi/yakınlaştırma/hareket/dil/pencere başlığı uygulama (`applyAppearance`) |
 | Sayfa | `src/components/SettingsPage.tsx` | VS Code tarzı tam sayfa: kategori listesi, arama, kontroller, canlı Monaco önizleme, kısayollar, hakkında/yedek |
-| Gizli değer | `src/services/useCollabToken.ts` + `electron-secrets.cjs` | Ortak düzenleme token'ı yalnız ana süreçte şifreli saklanır |
+| Gizli değer | `src/services/useCollabToken.ts` + `electron/security/secrets.cjs` | Ortak düzenleme token'ı yalnız ana süreçte şifreli saklanır |
 | Dil | `src/i18n/uiText.ts` (`setUiLang`) | Dil ayarı render sırasında uygulanır |
 
 Ayar listesinin güncel hali: [[STATE]] → **Ayarlar** tablosu (şemadan üretilir).

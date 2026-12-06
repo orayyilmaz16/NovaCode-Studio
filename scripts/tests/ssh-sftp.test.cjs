@@ -1,4 +1,4 @@
-// Uzak çalışma alanı uçtan uca testi: `ssh2` ile yerel sahte SSH/SFTP sunucusu (bellek içi dosya sistemi) + electron-ssh.cjs.
+// Uzak çalışma alanı uçtan uca testi: `ssh2` ile yerel sahte SSH/SFTP sunucusu (bellek içi dosya sistemi) + electron/remote/ssh.cjs.
 // Doğrular: sunucu parmak izi onayı / değişen anahtarın reddi, parola doğrulama, dizin/okuma/yazma/oluşturma/yeniden adlandırma/silme,
 // kök dışı ve symlink kaçışı reddi, kabuk oturumu. `ssh2` kurulu değilse atlanır. Çalıştırma: node scripts/tests/ssh-sftp.test.cjs
 const fs = require('fs');
@@ -120,7 +120,7 @@ const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
 
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-ssh-int-'));
   let workspaceCleared = 0;
-  const mod = require(path.join(__dirname, '..', '..', 'electron-ssh.cjs')).create({
+  const mod = require(path.join(__dirname, '..', '..', 'electron/remote/ssh.cjs')).create({
     getWindow: () => fakeWin, userDataDir, ignoredDirs: new Set(['node_modules', '.git']), tmpPrefix: '.nova-tmp-',
     languageFromExt: (e) => e || 'plaintext', fromMain: (e) => e.sender === 'main', onWorkspaceOpened: () => { workspaceCleared++; }
   });

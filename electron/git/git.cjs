@@ -5,8 +5,8 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const crypto = require('crypto');
-const hunks = require('./electron-git-hunks.cjs');
-const { SECRET_FILE } = require('./electron-secret-files.cjs');
+const hunks = require('./git-hunks.cjs');
+const { SECRET_FILE } = require('../security/secret-files.cjs');
 
 const BRANCH_RE = /^(?!-)(?!.*\.\.)(?!.*\/\/)(?!.*\.lock(\/|$))[A-Za-z0-9._\/-]{1,100}(?<![\/.])$/;
 const MAX_PATHS = 500;

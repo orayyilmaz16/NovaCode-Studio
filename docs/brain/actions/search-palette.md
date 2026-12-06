@@ -21,7 +21,7 @@ Paletin içinde önek yazarak mod değişir (`>`, `:`); önek yoksa dosya modudu
 | Parça | Dosya |
 |---|---|
 | Palet | `src/components/CommandPalette.tsx` (komut listesi `App.tsx` → `paletteCommands`) |
-| Proje araması | `src/components/SearchPanel.tsx` + `electron-search.cjs` (`search:files`, `search:text`) |
+| Proje araması | `src/components/SearchPanel.tsx` + `electron/workspace/search.cjs` (`search:files`, `search:text`) |
 | Düzenleyici köprüsü | `src/services/editorBridge.ts` (satıra git, seçim, Monaco eylemi) |
 
 ## Kurallar
@@ -46,11 +46,11 @@ Regex güvenliği: iç içe nicelik (`(a+)+`, `(a|a)*`) `buildRe` içinde redded
 
 ## Akıllı ve AI arama (04.12.2026)
 Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz tercihi). Tam: eski davranış (regex, tam sözcük, değiştir). Akıllı ve AI: değiştir kapalıdır.
-- **Akış:** sorgu → terimler (`expandTerms`) → `search:smart` (`electron-search.cjs` `searchMulti`: tek geçiş, düz metin terimler ≤8, satır başına `t` indeksleri, dosya adı eşleşmeleri `names`, tek dosyadan ≤120 isabet, toplam ≤800, 8 sn bütçe; gizli dosya/ikili/`IGNORED` atlanır; yeni istek eskisini keser) → `rankResults` (renderer, `src/services/searchSmart.ts`).
+- **Akış:** sorgu → terimler (`expandTerms`) → `search:smart` (`electron/workspace/search.cjs` `searchMulti`: tek geçiş, düz metin terimler ≤8, satır başına `t` indeksleri, dosya adı eşleşmeleri `names`, tek dosyadan ≤120 isabet, toplam ≤800, 8 sn bütçe; gizli dosya/ikili/`IGNORED` atlanır; yeni istek eskisini keser) → `rankResults` (renderer, `src/services/searchSmart.ts`).
 - **Sıralama:** dosya puanı = Σ(idf × (1+ln tf)) × (0.6+0.8·kapsam²) + yakınlık (6 satır penceresi, ≤+6) + dosya adı (+3/terim) + sık açılan dosya (Gezgin frecency, ≤2) ; yol önceliği çarpanı (kilit/min ×0.1, dist/node_modules ×0.15, CHANGELOG/LOG ×0.45, docs ×0.7, `.md` ×0.85, test ×0.9, `src/` ×1.15). Dosya içinde en çok terimi olan satır önde; ilk 5 satır görünür, "+n satır daha".
 - **Terim genişletme:** camelCase/snake/kebab bölme, TR+EN dolgu sözcüğü atma, Türkçe ek soyma (`girişi→giriş→login`), TR→EN sözlük, İngilizce eş anlam grupları, 2–3 sözcükte `userLogin`/`user_login`. Kullanıcı her terimi çipten açıp kapatır.
 - **İpuçları (`analyzeQuery`):** regex benzeri → "Regex olarak ara", camel/snake simge → "Tam sözcük", yol/dosya adı → dosya adlarında ara, çok sözcüklü/doğal dil → Akıllı/AI. Yazarken son aramalardan bulanık öneri (`suggestRecent`, Tam modda).
-- **AI (`electron-ai-search.cjs`, IPC `ai:searchExpand`/`ai:searchExpandCancel`):** yalnız **yerel Ollama** (loopback; değilse `not-local`), model otomatik (`pickCommitModel`, ≤9B), `format: json`, 25 sn zaman aşımı. **Giden veri yalnız arama metnidir** (≤300 karakter, `scrubSecrets`'ten geçer); dosya içeriği, yol, sonuç gitmez; saklanmaz, 3. tarafa/yurt dışına çıkmaz. Çıktı `parseTerms` ile ayıklanır (≤8, harf/rakam/`_.$/-`; komut/etiket içeren terim atılır). Yalnız Enter/düğmeyle çalışır (yerel model saniyeler sürer); o sırada anlık yerel sonuçlar görünür. Hata (kapalı, model yok, boş) → akıllı aramaya düşer ve nedenini söyler.
+- **AI (`electron/ai/ai-search.cjs`, IPC `ai:searchExpand`/`ai:searchExpandCancel`):** yalnız **yerel Ollama** (loopback; değilse `not-local`), model otomatik (`pickCommitModel`, ≤9B), `format: json`, 25 sn zaman aşımı. **Giden veri yalnız arama metnidir** (≤300 karakter, `scrubSecrets`'ten geçer); dosya içeriği, yol, sonuç gitmez; saklanmaz, 3. tarafa/yurt dışına çıkmaz. Çıktı `parseTerms` ile ayıklanır (≤8, harf/rakam/`_.$/-`; komut/etiket içeren terim atılır). Yalnız Enter/düğmeyle çalışır (yerel model saniyeler sürer); o sırada anlık yerel sonuçlar görünür. Hata (kapalı, model yok, boş) → akıllı aramaya düşer ve nedenini söyler.
 - **KVKK:** yeni kalıcı veri yok (mod tercihi hariç); AI terimleri yalnız bellekte (≤30 sorgu önbelleği). Test: `search-smart.test.cjs`, `ai-search.test.cjs`, `search-panel.test.cjs`.
 
 **Duyarlılık (04.12.2026):** Arama paneli kendi `@container/sp` kapsayıcısıyla çalışır: <236 px mod düğmeleri yalnız simge (Crosshair/Zap/Sparkles, `aria-label` var), <260 px sayaç `n·f`, ≥300 px klasör yolu, ≥420 px sonuç satırı `line-clamp-2`. Genel kural: [[ui-design]].

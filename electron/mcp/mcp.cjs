@@ -10,7 +10,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { EventEmitter } = require('events');
 const childProcess = require('child_process');
-const { createGuard, explicitPrivate } = require('./electron-netguard.cjs');
+const { createGuard, explicitPrivate } = require('../security/netguard.cjs');
 const DEFAULT_GUARD = createGuard();
 
 const PROTOCOL = '2025-06-18';
@@ -742,7 +742,7 @@ class McpManager extends EventEmitter {
     this.inputVals = new Map(); // ${input:id} değerleri: yalnız bellekte, diske yazılmaz
     this.approve = approve; // async ({kind, server, summary, preview}) → boolean (kullanıcı onayı)
     this.sample = sample; // async ({system, messages, maxTokens}) → {text, model} (yerel model)
-    this.oauth = oauth; // McpOAuth (electron-mcp-oauth.cjs); yoksa 401 düz hata sayılır
+    this.oauth = oauth; // McpOAuth (electron/mcp/mcp-oauth.cjs); yoksa 401 düz hata sayılır
     this.userDir = userDir;
     this.getRoot = getRoot;
     this.spawn = spawn;

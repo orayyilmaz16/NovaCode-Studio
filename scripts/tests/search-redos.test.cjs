@@ -11,8 +11,8 @@ Module._load = function (req, ...rest) {
   return origLoad.call(this, req, ...rest);
 };
 const root0 = path.join(__dirname, '..', '..');
-const search = require(path.join(root0, 'electron-search.cjs'));
-const { semverGt } = require(path.join(root0, 'electron-ext.cjs'));
+const search = require(path.join(root0, 'electron/workspace/search.cjs'));
+const { semverGt } = require(path.join(root0, 'electron/workspace/ext.cjs'));
 const ok = (c, m) => { if (!c) process.exitCode = 1; console.log(c ? 'ok  ' : 'FAIL', m); };
 
 (async () => {

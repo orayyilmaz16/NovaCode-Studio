@@ -10,7 +10,7 @@ triggers: ["lsp", "dil sunucusu", "language server", "pyright", "rust-analyzer",
 ## Mimari
 | Parça | Dosya | Görev |
 |---|---|---|
-| Ana süreç | `electron-lsp.cjs` | İzinli sunucu tablosu, stdio üzerinden Content-Length JSON-RPC, `initialize`, belge senkronu, yöntem izin listesi |
+| Ana süreç | `electron/dev/lsp.cjs` | İzinli sunucu tablosu, stdio üzerinden Content-Length JSON-RPC, `initialize`, belge senkronu, yöntem izin listesi |
 | IPC | `lsp:status|start|notify|request` + olay `lsp:event` (`state`, `diagnostics`) | Yollar çalışma klasörü içinde olmalı |
 | İstemci | `src/services/lspClient.ts` | `bindLsp(editor, path, enabled)`; Monaco tamamlama/hover/tanım sağlayıcıları; `nova:open-file` ile başka dosyaya git |
 | Durum | `src/services/lspStore.ts` | Durum çubuğu öğesi (`useLsp`) |

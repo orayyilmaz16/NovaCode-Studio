@@ -148,7 +148,7 @@ jobs:
           BASE="origin/${{ github.base_ref }}...HEAD"
           RUN=false
           # Kaynak/yapılandırma dosyaları değiştiyse paketle
-          if git diff --name-only "$BASE" | grep -Eq '^(electron-.*\.cjs|public/|\.github/workflows/ci-cd\.yml)'; then RUN=true; fi
+          if git diff --name-only "$BASE" | grep -Eq '^(electron-.*\.cjs|electron/|public/|\.github/workflows/ci-cd\.yml)'; then RUN=true; fi
           # package.json: yalnız "version" satırı değiştiyse (sürüm PR'ı) paketlemeyi etkilemez
           if git diff -U0 "$BASE" -- package.json | grep -E '^[+-] ' | grep -Evq '^[+-]\s+"version":'; then RUN=true; fi
           # package-lock.json: yalnız baştaki kök sürüm satırları (ilk ~15 satır) değiştiyse etkilemez; bağımlılık satırları etkiler

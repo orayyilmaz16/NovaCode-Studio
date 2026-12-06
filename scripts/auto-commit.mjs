@@ -11,7 +11,7 @@
 // Güvenlik: gizli dosyalar, build çıktıları (release/, build/) ve -force HİÇBİR ZAMAN kullanılmaz.
 // Gizli dosya bulunursa o turda hiçbir şey commit edilmez, yalnız uyarı verilir.
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts }).trimEnd();
 const git = (...a) => run("git", ["-c", "core.quotepath=off", ...a]);
@@ -25,6 +25,8 @@ const tryGh = (...a) => { try { return gh(...a); } catch { return null; } };
 
 const EXCLUDE = /^(dist-electron\/|release\/|build\/|node_modules\/)/;
 const NEEDS_APPROVAL = /^LICENSE(\.[a-z]+)?$/i; // kurucu onayı olmadan commit edilmez (03.12.2026 kararı)
+const TEXT_FILE = /\.(md|mjs|cjs|js|ts|tsx|json|ya?ml|css|html|toml|txt)$/i;
+const CONFLICT_MARK = /^(<{7} |>{7} )/m; // satır başında git çakışma işareti
 const RISKY = /(^|\/)(\.env(?!\.(example|sample|template)$)(\..*)?|.*\.(pem|key|pfx|p12)|id_rsa.*|credentials.*)$/i; // .env.example/.sample/.template yer tutucu şablonudur (sır içermez)
 
 const DRY = process.env.NOVA_AUTO_DRY === "1"; // kuru çalıştırma: karar verir ama hiçbir şeyi değiştirmez (test için)
@@ -146,6 +148,16 @@ try {
   const risky = paths.filter((p) => RISKY.test(p));
   if (risky.length) {
     say(`Auto-commit DURDU: gizli olabilecek dosya var, commit edilmedi: ${risky.join(", ")}`);
+    process.exit(0);
+  }
+
+  // Çözülmemiş çakışma: indekste birleşmemiş yol ya da dosyada satır başı çakışma işareti varsa commit edilmez.
+  // (Stash geri açılırken kalan işaretler 1.19.2 sürüm PR'ına CHANGELOG'da girmişti; bu kapı onu önler.)
+  const unmerged = entries.filter((l) => /^(UU|AA|DD|AU|UA|DU|UD) /.test(l)).map((l) => l.slice(3).replace(/^"|"$/g, ""));
+  const marked = paths.filter((p) => TEXT_FILE.test(p) && existsSync(p) && CONFLICT_MARK.test(readFileSync(p, "utf8")));
+  const conflicted = [...new Set([...unmerged, ...marked])];
+  if (conflicted.length) {
+    say(`Auto-commit DURDU: çözülmemiş çakışma var, commit edilmedi: ${conflicted.join(", ")}`);
     process.exit(0);
   }
 

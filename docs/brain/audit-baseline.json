@@ -2,7 +2,7 @@
  "date": "06.12.2026",
  "items": [
   {
-   "k": "PERF-BIGFILE|electron-ai.cjs",
+   "k": "PERF-BIGFILE|electron/ai/ai.cjs",
    "n": 1,
    "sev": "orta"
   },
@@ -57,18 +57,18 @@
    "sev": "orta"
   },
   {
-   "k": "SEC-OPENEXT|electron-github.cjs",
-   "n": 2,
-   "sev": "orta"
-  },
-  {
    "k": "SEC-OPENEXT|electron-main.cjs",
    "n": 1,
    "sev": "orta"
   },
   {
-   "k": "SEC-OPENEXT|electron-update.cjs",
+   "k": "SEC-OPENEXT|electron/app/update.cjs",
    "n": 1,
+   "sev": "orta"
+  },
+  {
+   "k": "SEC-OPENEXT|electron/git/github.cjs",
+   "n": 2,
    "sev": "orta"
   },
   {
@@ -167,103 +167,103 @@
    "sev": "düşük"
   },
   {
-   "k": "PERF-SYNC-FS|electron-ai.cjs",
-   "n": 22,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-analytics.cjs",
-   "n": 2,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-crashlog.cjs",
-   "n": 2,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-debug.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-ext.cjs",
-   "n": 3,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-git.cjs",
-   "n": 3,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-github.cjs",
-   "n": 5,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-lsp.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
    "k": "PERF-SYNC-FS|electron-main.cjs",
    "n": 2,
    "sev": "düşük"
   },
   {
-   "k": "PERF-SYNC-FS|electron-mcp-host.cjs",
+   "k": "PERF-SYNC-FS|electron/ai/ai.cjs",
+   "n": 22,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/app/analytics.cjs",
    "n": 2,
    "sev": "düşük"
   },
   {
-   "k": "PERF-SYNC-FS|electron-mcp-store.cjs",
+   "k": "PERF-SYNC-FS|electron/app/crashlog.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/dev/debug.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/dev/lsp.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/dev/testrun.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/git/git.cjs",
    "n": 3,
    "sev": "düşük"
   },
   {
-   "k": "PERF-SYNC-FS|electron-mcp.cjs",
-   "n": 6,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-paths.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-pty.cjs",
-   "n": 6,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-secrets.cjs",
+   "k": "PERF-SYNC-FS|electron/git/github.cjs",
    "n": 5,
    "sev": "düşük"
   },
   {
-   "k": "PERF-SYNC-FS|electron-ssh-core.cjs",
-   "n": 4,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-SYNC-FS|electron-ssh.cjs",
+   "k": "PERF-SYNC-FS|electron/mcp/mcp-host.cjs",
    "n": 2,
    "sev": "düşük"
   },
   {
-   "k": "PERF-SYNC-FS|electron-term.cjs",
-   "n": 1,
+   "k": "PERF-SYNC-FS|electron/mcp/mcp-store.cjs",
+   "n": 3,
    "sev": "düşük"
   },
   {
-   "k": "PERF-SYNC-FS|electron-testrun.cjs",
-   "n": 1,
+   "k": "PERF-SYNC-FS|electron/mcp/mcp.cjs",
+   "n": 6,
    "sev": "düşük"
   },
   {
-   "k": "PERF-SYNC-FS|electron-trust.cjs",
+   "k": "PERF-SYNC-FS|electron/remote/ssh-core.cjs",
    "n": 4,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/remote/ssh.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/security/paths.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/security/secrets.cjs",
+   "n": 5,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/security/trust.cjs",
+   "n": 4,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/terminal/pty.cjs",
+   "n": 6,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/terminal/term.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/workspace/ext.cjs",
+   "n": 3,
    "sev": "düşük"
   },
   {
@@ -297,7 +297,7 @@
    "sev": "düşük"
   },
   {
-   "k": "SEC-HTTP|electron-ai.cjs",
+   "k": "SEC-HTTP|electron/ai/ai.cjs",
    "n": 1,
    "sev": "düşük"
   },
@@ -307,68 +307,68 @@
    "sev": "düşük"
   },
   {
-   "k": "SEC-IPC-NOEVT|electron-ai.cjs",
-   "n": 6,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron-analytics.cjs",
-   "n": 3,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron-ext.cjs",
-   "n": 2,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron-github.cjs",
-   "n": 5,
-   "sev": "düşük"
-  },
-  {
    "k": "SEC-IPC-NOEVT|electron-main.cjs",
    "n": 3,
    "sev": "düşük"
   },
   {
-   "k": "SEC-IPC-NOEVT|electron-mcp-host.cjs",
+   "k": "SEC-IPC-NOEVT|electron/ai/ai.cjs",
+   "n": 6,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron/app/analytics.cjs",
+   "n": 3,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron/app/update.cjs",
+   "n": 5,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron/dev/testrun.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron/git/github.cjs",
+   "n": 5,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron/mcp/mcp-host.cjs",
    "n": 2,
    "sev": "düşük"
   },
   {
-   "k": "SEC-IPC-NOEVT|electron-mcp.cjs",
+   "k": "SEC-IPC-NOEVT|electron/mcp/mcp.cjs",
    "n": 3,
    "sev": "düşük"
   },
   {
-   "k": "SEC-IPC-NOEVT|electron-ports.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron-pty.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron-search.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron-testrun.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron-trust.cjs",
+   "k": "SEC-IPC-NOEVT|electron/security/trust.cjs",
    "n": 3,
    "sev": "düşük"
   },
   {
-   "k": "SEC-IPC-NOEVT|electron-update.cjs",
-   "n": 5,
+   "k": "SEC-IPC-NOEVT|electron/terminal/ports.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron/terminal/pty.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron/workspace/ext.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron/workspace/search.cjs",
+   "n": 1,
    "sev": "düşük"
   }
  ]

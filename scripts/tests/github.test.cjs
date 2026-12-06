@@ -1,4 +1,4 @@
-// GitHub modülü testleri (electron-github.cjs): cihaz akışı (Device Flow), token saklama ve geri yükleme, yenileme,
+// GitHub modülü testleri (electron/git/github.cjs): cihaz akışı (Device Flow), token saklama ve geri yükleme, yenileme,
 // PR / yeni depo / commit yazarı / depo durumu işleyicileri, git kimlik bilgisi ve izin listeleri.
 // Ağ yok: global fetch taklit edilir. `electron` (safeStorage, clipboard, shell), package.json (Client ID) ve
 // runGit taklit edilir. Her testte denetlenir: token renderer'a gitmez, diske düz metin yazılmaz, token yalnız
@@ -9,7 +9,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const MOD = path.join(__dirname, '..', '..', 'electron-github.cjs');
+const MOD = path.join(__dirname, '..', '..', 'electron/git/github.cjs');
 const REPO = 'C:/proje/depo';
 // Sahte jetonlar çalışma zamanında birleştirilir: kaynakta sır görünümlü bir değer kalmaz (check-hygiene.mjs).
 const fake = (...parts) => parts.join('_');
@@ -58,7 +58,7 @@ const electron = {
 const origLoad = Module._load;
 Module._load = function (req, ...rest) {
   if (req === 'electron') return electron;
-  if (req === './package.json') return pkg;
+  if (req === './package.json' || req === '../../package.json') return pkg;
   return origLoad.call(this, req, ...rest);
 };
 

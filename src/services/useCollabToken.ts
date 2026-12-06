@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-// Ortak düzenleme sunucu token'ı: diskte yalnız ana süreçte şifreli saklanır (electron-secrets.cjs).
+// Ortak düzenleme sunucu token'ı: diskte yalnız ana süreçte şifreli saklanır (electron/security/secrets.cjs).
 // Renderer bellekte tutar; şifreli depo yoksa yalnız bu oturumda geçerlidir.
 type State = { token: string; loaded: boolean; encrypted: boolean };
 let state: State = { token: '', loaded: false, encrypted: true };

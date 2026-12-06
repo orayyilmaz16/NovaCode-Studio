@@ -1,4 +1,4 @@
-// Güncelleme durumu (ana süreçteki electron-update.cjs ile eşlenir) ve arayüz deposu.
+// Güncelleme durumu (ana süreçteki electron/app/update.cjs ile eşlenir) ve arayüz deposu.
 import { track } from './analytics';
 import { useSyncExternalStore } from 'react';
 import type { UpdateState } from '../types';

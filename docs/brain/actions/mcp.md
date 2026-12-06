@@ -10,9 +10,9 @@ triggers: ["mcp", "model context protocol", "mcp sunucu", "araç sunucusu", "mcp
 IDE, VS Code'daki gibi **MCP istemcisi**dir: sunuculara bağlanır, araçlarını listeler ve yapay zekâ ajanına `mcp__<sunucu>__<araç>` adıyla verir. NovaCode ayrıca kapalı gelen, salt-okunur bir **MCP sunucusu** olarak da dışa açılabilir (aşağıda).
 
 ## Mimari
-- `electron-mcp.cjs` (saf Node, Electron'a bağımlı değil): `McpManager` (yapılandırma, güven, yaşam döngüsü, rapor) + `McpServer` (tek bağlantı: stdio **ya da** Streamable HTTP). Yeni bağımlılık yok; JSON-RPC 2.0 elle yazıldı (protokol `2025-06-18`).
+- `electron/mcp/mcp.cjs` (saf Node, Electron'a bağımlı değil): `McpManager` (yapılandırma, güven, yaşam döngüsü, rapor) + `McpServer` (tek bağlantı: stdio **ya da** Streamable HTTP). Yeni bağımlılık yok; JSON-RPC 2.0 elle yazıldı (protokol `2025-06-18`).
 - IPC: `mcp:list/start/stop/restart/trust/logs/getConfig/saveConfig/report` + `mcp:event` (durum, `give-up`). Preload `mcp`, tipler `src/types.ts` (`McpServerInfo`).
-- AI: `electron-ai.cjs` `getMcp()` ile hazır sunucuların araçlarını `TOOLS`'a ekler; `runTool` varsayılan dalı `mcp__` önekini `callFromAgent`'e yollar.
+- AI: `electron/ai/ai.cjs` `getMcp()` ile hazır sunucuların araçlarını `TOOLS`'a ekler; `runTool` varsayılan dalı `mcp__` önekini `callFromAgent`'e yollar.
 - Arayüz: Ayarlar → **MCP** (`McpSettings.tsx`): sunucu kartları (durum noktası, başlat/durdur/yeniden başlat, güven, araçlar, günlük), kullanıcı yapılandırması JSON düzenleyici (doğrular, kaydeder), tanı raporu kopyala. Metinler `uiTextMcp.ts` (8 dil).
 
 ## Yapılandırma
@@ -37,13 +37,13 @@ VS Code biçimi: `{"servers":{"ad":{"command","args","env","cwd"}}}` ya da uzak 
 ## Kaynaklar ve istemler (04.12.2026)
 `resources/list` (+ `resources/templates/list`), `resources/read`, `prompts/list`, `prompts/get`; yalnız sunucu yetenek bildiriyorsa. Liste değişimi bildirimleri (`resources|prompts/list_changed`) dinlenir. Ajana iki genel araç eklenir: `mcp_read_resource {server, uri}` ve `mcp_get_prompt {server, name, arguments}` (ikisi de salt-okunur, onaysız; çıktı 24 000 karakterle kesilir, ikili içerik yalnız özetlenir). Arayüz: sunucu kartında kaynak/istem çipleri, istem argümanları (`ad=değer`), sonuç önizlemesi.
 
-## OAuth 2.1 (04.12.2026) — `electron-mcp-oauth.cjs`, `electron-mcp-store.cjs`
+## OAuth 2.1 (04.12.2026) — `electron/mcp/mcp-oauth.cjs`, `electron/mcp/mcp-store.cjs`
 Uzak sunucu 401 dönerse durum **`auth`** olur (tarayıcı **kendiliğinden açılmaz**); kullanıcı kartta "Giriş yap"a basar. Akış: `WWW-Authenticate resource_metadata` → korumalı kaynak üst verisi (RFC 9728) → yetkilendirme sunucusu üst verisi (RFC 8414; yoksa `/authorize` `/token` `/register` varsayılanları) → dinamik istemci kaydı (RFC 7591; yoksa yapılandırmada `oauth.clientId`) → **PKCE S256 + state** → yetki kodu → token (+ `resource`, RFC 8707). Yönlendirme dinleyicisi yalnız `127.0.0.1`, rastgele port, tek kullanımlık, 3 dk zaman aşımlı. Süresi dolan token yenileme token'ıyla yenilenir; reddedilirse silinir ve yeniden giriş istenir. `oauth: false` ile kapatılır, elle `Authorization` başlığı verilirse OAuth devreye girmez.
 - **SSRF koruması:** keşfedilen uç noktalar https olmalı; sunucu yerel değilse özel ağ/loopback adresleri reddedilir (alan adı çözümlemesi yapılmaz: DNS rebinding bilinen sınır).
 - **Token deposu:** tek şifreli dosya (`secret-mcp-oauth.bin`, Electron safeStorage). Şifreleme yoksa token yalnız bellekte kalır, diske düz metin yazılmaz. Token arayüze, günlüğe, rapora verilmez.
 - KVKK: kullanıcının tanımladığı yetkilendirme sunucusuyla konuşulur (yurt dışı aktarım olabilir); saklanan veri token + istemci kimliği, hukuki sebep kullanıcının açık girişidir, "Çıkış yap" siler.
 
-## NovaCode'u MCP sunucusu olarak açma (04.12.2026) — `electron-mcp-host.cjs`
+## NovaCode'u MCP sunucusu olarak açma (04.12.2026) — `electron/mcp/mcp-host.cjs`
 Ayarlar → MCP → "NovaCode'u MCP sunucusu olarak aç" (**kapalı gelir**). Diğer araçlar/asistanlar (VS Code, Claude Desktop vb.) `http://127.0.0.1:<port>/mcp` adresine `Authorization: Bearer <token>` ile bağlanır; arayüz hazır istemci yapılandırmasını kopyalar.
 - **Yalnız salt-okunur araçlar:** `workspace_info`, `list_dir`, `read_file`, `search_text`. Yazma/komut aracı **yoktur** (bilinçli; ajanla aynı `runTool` yol doğrulaması ve gizli dosya engeli kullanılır).
 - Güvenlik: yalnız 127.0.0.1; sabit zamanlı token karşılaştırması; `Host` ve `Origin` doğrulaması (DNS rebinding/tarayıcı); gövde ≤ 1 MB; dakikada 120 istek; token yenilenince eskisi anında geçersiz; reddedilen denemeler ve çağrılar (araç adı + yol, içerik değil) etkinlik listesinde. Port 39517, doluysa rastgele.
@@ -73,12 +73,12 @@ Sampling'de ses içeriği (yerel Ollama modelleri ses almıyor; açıkça redded
 - **Düzeltme:** HTTP aktarımında sunucu isteklerine (ping, roots, sampling) yanıt hiç gönderilmiyordu; artık ayrı POST ile gider. `inputs` kullanıcı yapılandırmasını kaydederken düşüyordu; korunuyor.
 
 ## Sampling (04.12.2026) — kullanıcı onaylı
-Sunucu `sampling/createMessage` ile istemcinin yerel modelinden yanıt isteyebilir. **Varsayılan kapalı**; sunucu başına `sampling: true` (Ayarlar → MCP onay kutusu, `mcp:setOption`) gerekir, yoksa yetenek bildirilmez ve istek -32601 döner. Etkinse **her istek** onay penceresine (`McpApprovalDialog`) düşer: sunucu adı + tam içerik önizlemesi; Esc/120 sn zaman aşımı = reddet; en çok 5 bekleyen onay. Sınırlar: ≤20 mesaj, ≤20000 karakter, yalnız metin (görsel/ses reddedilir), `maxTokens` ≤2048, dakikada 5 istek. Model yalnız yerel Ollama (`electron-ai.cjs` `sampleOnce`); yanıt o MCP sunucusuna gider (KVKK: yurt dışına çıkmaz, sunucu senin tanımladığın program). Proje klasöründeki sunucuda ayar kullanıcı yapılandırmasına yazılamaz (güven parmak izine girer).
+Sunucu `sampling/createMessage` ile istemcinin yerel modelinden yanıt isteyebilir. **Varsayılan kapalı**; sunucu başına `sampling: true` (Ayarlar → MCP onay kutusu, `mcp:setOption`) gerekir, yoksa yetenek bildirilmez ve istek -32601 döner. Etkinse **her istek** onay penceresine (`McpApprovalDialog`) düşer: sunucu adı + tam içerik önizlemesi; Esc/120 sn zaman aşımı = reddet; en çok 5 bekleyen onay. Sınırlar: ≤20 mesaj, ≤20000 karakter, yalnız metin (görsel/ses reddedilir), `maxTokens` ≤2048, dakikada 5 istek. Model yalnız yerel Ollama (`electron/ai/ai.cjs` `sampleOnce`); yanıt o MCP sunucusuna gider (KVKK: yurt dışına çıkmaz, sunucu senin tanımladığın program). Proje klasöründeki sunucuda ayar kullanıcı yapılandırmasına yazılamaz (güven parmak izine girer).
 
 ## Harici istemciye yazma araçları (04.12.2026)
 NovaCode MCP sunucusu `writeTools` anahtarı açılırsa `write_file` ve `replace_in_file` sunar (`mcphost:writes`). Varsayılan kapalı ve listelenmez. Her çağrı onay penceresine düşer (`kind: host-write`); önce yol doğrulaması (çalışma klasörü dışı, `.env`/gizli dosya, `.git` engelli → kullanıcıya sorulmaz), onay mekanizması yoksa her zaman reddedilir. Komut çalıştırma aracı hiçbir koşulda yok.
 
-## Ağ koruması (04.12.2026) — `electron-netguard.cjs`
+## Ağ koruması (04.12.2026) — `electron/security/netguard.cjs`
 OAuth ve MCP HTTP trafiği `createGuard().fetch` üzerinden geçer: ana makine adı çözülür, **herhangi bir** adres özel/loopback/link-local/CGNAT/multicast/ULA/IPv4-eşlemeli/NAT64/6to4/Teredo/dokümantasyon ise reddedilir; bağlantı çözülen IP'ye **sabitlenir** (DNS rebinding'e karşı); yönlendirme izlenmez. IP adresi/`localhost` yalnız kullanıcı bunu açıkça yazdıysa ya da `allowPrivateNetwork: true` ise serbest. Sınır: çözümle-sonra-sabitle istek başınadır.
 
 ## Dayanıklılık eklemeleri (04.12.2026)

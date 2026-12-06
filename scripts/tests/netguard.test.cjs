@@ -2,7 +2,7 @@
 // karışık kayıt, localhost, gerçek taşıyıcı (pin gerçekten kullanılıyor mu, 204/SSE/yönlendirme).
 // Çalıştırma: node scripts/tests/netguard.test.cjs
 const http = require('http');
-const { createGuard, isPrivateIp, expandV6, nodeTransport } = require('../../electron-netguard.cjs');
+const { createGuard, isPrivateIp, expandV6, nodeTransport } = require('../../electron/security/netguard.cjs');
 
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };

@@ -15,7 +15,7 @@ Module._load = function (req, ...rest) {
   return origLoad.call(this, req, ...rest);
 };
 const root = path.join(__dirname, '..', '..');
-const ai = require(path.join(root, 'electron-ai.cjs'));
+const ai = require(path.join(root, 'electron/ai/ai.cjs'));
 
 // Sahte localStorage (Node'da window yok)
 const store = new Map();

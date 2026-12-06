@@ -3,7 +3,7 @@ import { samePath } from './debugStore';
 import { setLspEntry, setLspStateByName } from './lspStore';
 
 // Dil sunucusu (LSP) istemcisi: Monaco'nun yerleşik hizmeti olmayan diller için tanılama, tamamlama, üzerine gelme ve tanıma git.
-// Ana süreç (electron-lsp.cjs) sunucuyu yönetir; burası belge senkronu yapar ve Monaco sağlayıcılarını kaydeder.
+// Ana süreç (electron/dev/lsp.cjs) sunucuyu yönetir; burası belge senkronu yapar ve Monaco sağlayıcılarını kaydeder.
 // Monaco çalışma zamanı burada içe aktarılmaz (yalnız tip): örnek EditorArea'dan verilir.
 type Monaco = typeof MonacoNS;
 type Pos = { line: number; character: number };

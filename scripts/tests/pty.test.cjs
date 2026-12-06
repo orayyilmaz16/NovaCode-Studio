@@ -12,7 +12,7 @@ Module._load = function (req, ...rest) {
   return origLoad.call(this, req, ...rest);
 };
 
-const mod = require(path.join(__dirname, '..', '..', 'electron-pty.cjs'));
+const mod = require(path.join(__dirname, '..', '..', 'electron/terminal/pty.cjs'));
 mod.register({
   getWindow: () => ({ isDestroyed: () => false, webContents: { send: (c, p) => sent.push([c, p]) } }),
   isValidPath: (p) => typeof p === 'string' && p.length > 0 && !p.includes('\0')

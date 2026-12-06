@@ -9,7 +9,7 @@ Module._load = function (req, ...rest) {
   if (req === 'electron') return new Proxy({ ipcMain: { handle: () => {}, on: () => {} } }, { get: (t, k) => (k in t ? t[k] : lenient) });
   return origLoad.call(this, req, ...rest);
 };
-const { cleanPersona } = require(path.join(__dirname, '..', '..', 'electron-ai.cjs'))._test;
+const { cleanPersona } = require(path.join(__dirname, '..', '..', 'electron/ai/ai.cjs'))._test;
 
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };

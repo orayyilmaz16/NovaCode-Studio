@@ -5,23 +5,23 @@
 // - Yazma/komut araçları kullanıcı onayı ister (yazma için "otomatik onay" ayarı opsiyoneldir; komut her zaman sorar).
 // - Özel taban adres yalnız https:// veya yerel (localhost/127.0.0.1) http:// olabilir.
 const { ipcMain, app } = require('electron');
-const commitMsg = require('./electron-ai-commit.cjs');
-const aiSearch = require('./electron-ai-search.cjs');
+const commitMsg = require('./ai-commit.cjs');
+const aiSearch = require('./ai-search.cjs');
 const crypto = require('crypto');
 const net = require('net');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const { exec, spawn } = require('child_process');
-const { readSecret } = require('./electron-secrets.cjs');
-const search = require('./electron-search.cjs');
-const { TextBuffer } = require('./electron-textbuffer.cjs');
+const { readSecret } = require('../security/secrets.cjs');
+const search = require('../workspace/search.cjs');
+const { TextBuffer } = require('../workspace/textbuffer.cjs');
 
 const MAX_STEPS = 20;
 const MAX_READ = 200 * 1024;
 const MAX_OUT = 20 * 1024;
 const MAX_AUDIO = 25 * 1024 * 1024;
-const { SECRET_FILE } = require('./electron-secret-files.cjs');
+const { SECRET_FILE } = require('../security/secret-files.cjs');
 
 // Tek sağlayıcı: yerel Ollama (anahtar yok). Yerleşik model, Anthropic ve OpenAI 18.11.2026'da kaldırıldı.
 const PROVIDERS = {
@@ -55,8 +55,8 @@ function killAll() {
 // ---------- Güven, rıza ve izin listesi (kalıcı, yalnız bu bilgisayarda: userData/ai-trust.json) ----------
 // Veri: güvenilen klasör yolları, rıza verilen sağlayıcı adresleri, anahtar gönderimine izin verilen özel adresler. Amaç: güvenlik kararlarının hatırlanması.
 // Hukuki sebep: kullanıcının açık onayı. Saklama: kullanıcı dosyayı silene dek. Yurt dışı aktarım yok (dosya yerel).
-// Depo ve klasör güveni tek modülde (electron-trust.cjs): ajan, git, LSP ve hata ayıklayıcı aynı kararı kullanır.
-const trust = require('./electron-trust.cjs');
+// Depo ve klasör güveni tek modülde (electron/security/trust.cjs): ajan, git, LSP ve hata ayıklayıcı aynı kararı kullanır.
+const trust = require('../security/trust.cjs');
 const { loadStore, folderKey, addToStore } = trust;
 const isTrustedFolder = (root) => trust.isTrusted(root);
 
@@ -1155,7 +1155,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     const ac = new AbortController();
     commitAbort = ac;
     try {
-      // Model renderer'dan alınmaz: kurulu modellerden commit mesajı için en uygunu otomatik seçilir (electron-ai-commit.cjs)
+      // Model renderer'dan alınmaz: kurulu modellerden commit mesajı için en uygunu otomatik seçilir (electron/ai/ai-commit.cjs)
       return await commitMsg.generateCommitMessage({
         runGit, repoPath, base, signal: ac.signal,
         isSecret: (p) => SECRET_FILE.test(p), scrub: scrubSecrets

@@ -1,9 +1,9 @@
-// Yerel çökme günlüğü testi (electron-crashlog.cjs): temizleme (KVKK), saklama sınırları, oturum başına rapor limiti, bozuk dosya.
+// Yerel çökme günlüğü testi (electron/app/crashlog.cjs): temizleme (KVKK), saklama sınırları, oturum başına rapor limiti, bozuk dosya.
 // Çalıştırma: node scripts/tests/crashlog.test.cjs
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const c = require('../../electron-crashlog.cjs');
+const c = require('../../electron/app/crashlog.cjs');
 
 let fails = 0;
 const ok = (cond, msg) => { if (!cond) { fails++; process.exitCode = 1; } console.log(cond ? 'ok  ' : 'FAIL', msg); };
@@ -52,5 +52,18 @@ ok(Array.isArray(log.list()) && log.list().length === 0, 'bozuk dosya hata verme
 const ro = c.create({ dir: path.join(dir, 'crash-log.json', 'olmayan'), version: '1', platform: 'x' });
 let threw = false; try { ro.record('main-exception', new Error('x')); } catch { threw = true; }
 ok(!threw, 'yazılamayan konumda kayıt hata fırlatmaz (günlük ikinci hata üretmez)');
+
+// --- beklenen çıkışlar çökme sayılmaz ---
+ok(c.isExpectedExit('child-gone', { reason: 'crashed', exitCode: 143 }), 'SIGTERM (143) ile düşen alt süreç çökme değil');
+ok(c.isExpectedExit('render-gone', { reason: 'killed', exitCode: 1 }) && c.isExpectedExit('render-gone', { reason: 'clean-exit', exitCode: 0 }), 'killed ve clean-exit çökme değil');
+ok(c.isExpectedExit('child-gone', { reason: 'crashed', exitCode: 137 }) && c.isExpectedExit('child-gone', { reason: 'crashed', exitCode: 130 }), 'SIGKILL/SIGINT çıkış kodları çökme değil');
+ok(!c.isExpectedExit('render-gone', { reason: 'crashed', exitCode: 11 }) && !c.isExpectedExit('render-gone', { reason: 'oom', exitCode: 0 }), 'gerçek çökme ve OOM kaydedilir');
+ok(!c.isExpectedExit('main-exception', { exitCode: 143 }), 'ana süreç istisnası bu filtreye takılmaz');
+const d3 = tmp();
+const l3 = c.create({ dir: d3, version: '1', platform: 'win32' });
+l3.record('child-gone', { reason: 'crashed', exitCode: 143, type: 'GPU' });
+ok(l3.list().length === 0, 'dışarıdan sonlandırılan süreç günlüğe yazılmaz');
+l3.record('render-gone', { reason: 'crashed', exitCode: 11 });
+ok(l3.list().length === 1, 'gerçek render çökmesi yazılır');
 
 console.log(fails ? `${fails} test başarısız` : 'tüm testler geçti');

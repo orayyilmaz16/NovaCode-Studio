@@ -15,7 +15,7 @@ Module._load = function (req, ...rest) {
   if (req === 'electron') return new Proxy({ ipcMain: { handle: (ch, fn) => handlers.set(ch, fn), on: () => {} } }, { get: (t, k) => (k in t ? t[k] : lenient) });
   return origLoad.call(this, req, ...rest);
 };
-const ai = require(path.join(__dirname, '..', '..', 'electron-ai.cjs'));
+const ai = require(path.join(__dirname, '..', '..', 'electron/ai/ai.cjs'));
 const { parseInsight } = ai._test;
 
 (async () => {

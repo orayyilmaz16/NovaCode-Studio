@@ -5,8 +5,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const http = require('http');
-const { McpManager, parseConfig, expand, scrub, fullToolName } = require('../../electron-mcp.cjs');
-const { createGuard } = require('../../electron-netguard.cjs');
+const { McpManager, parseConfig, expand, scrub, fullToolName } = require('../../electron/mcp/mcp.cjs');
+const { createGuard } = require('../../electron/security/netguard.cjs');
 
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };

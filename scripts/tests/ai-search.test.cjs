@@ -12,8 +12,8 @@ Module._load = function (req, ...rest) {
   return origLoad.call(this, req, ...rest);
 };
 const root0 = path.join(__dirname, '..', '..');
-const search = require(path.join(root0, 'electron-search.cjs'));
-const ai = require(path.join(root0, 'electron-ai-search.cjs'));
+const search = require(path.join(root0, 'electron/workspace/search.cjs'));
+const ai = require(path.join(root0, 'electron/ai/ai-search.cjs'));
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
 
@@ -118,7 +118,7 @@ function fakeOllama({ models = [{ name: 'qwen2.5-coder:7b', details: { parameter
   ok(bad.calls.some((c) => c.url.endsWith('/api/tags')), 'geçersiz model adı yok sayılır (otomatik seçim)');
 
   // ---------------- IPC statik denetim: yalnız-yerel kuralı
-  const src = fs.readFileSync(path.join(root0, 'electron-ai.cjs'), 'utf8');
+  const src = fs.readFileSync(path.join(root0, 'electron/ai/ai.cjs'), 'utf8');
   const h = /ipcMain\.handle\('ai:searchExpand'[\s\S]*?\n  \}\);/.exec(src);
   ok(h && /isLoopback\(base\)/.test(h[0]) && /not-local/.test(h[0]) && /scrub:\s*scrubSecrets/.test(h[0]), 'ai:searchExpand: loopback denetimi ve scrub var');
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm AI arama testleri geçti');

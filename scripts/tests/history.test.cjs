@@ -1,10 +1,10 @@
-// Yerel geçmiş (electron-history.cjs) ve .gitignore eşleyici (electron-gitignore.cjs) saf mantık testleri.
+// Yerel geçmiş (electron/workspace/history.cjs) ve .gitignore eşleyici (electron/git/gitignore.cjs) saf mantık testleri.
 // Çalıştırma: node scripts/tests/history.test.cjs
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const H = require(path.join(__dirname, '..', '..', 'electron-history.cjs'));
-const { createIgnoreMatcher } = require(path.join(__dirname, '..', '..', 'electron-gitignore.cjs'));
+const H = require(path.join(__dirname, '..', '..', 'electron/workspace/history.cjs'));
+const { createIgnoreMatcher } = require(path.join(__dirname, '..', '..', 'electron/git/gitignore.cjs'));
 
 const ok = (c, m) => { if (!c) process.exitCode = 1; console.log(c ? 'ok  ' : 'FAIL', m); };
 

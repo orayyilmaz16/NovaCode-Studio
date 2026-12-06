@@ -1,7 +1,7 @@
-// Kullanıcı snippet'leri doğrulama testleri (electron-snippets.cjs: parseSnippets).
+// Kullanıcı snippet'leri doğrulama testleri (electron/workspace/snippets.cjs: parseSnippets).
 // Çalıştırma: node scripts/tests/snippets.test.cjs
 const path = require('path');
-const { parseSnippets, MAX_BYTES, MAX_SNIPPETS } = require(path.join(__dirname, '..', '..', 'electron-snippets.cjs'));
+const { parseSnippets, MAX_BYTES, MAX_SNIPPETS } = require(path.join(__dirname, '..', '..', 'electron/workspace/snippets.cjs'));
 const ok = (c, m) => { if (!c) process.exitCode = 1; console.log(c ? 'ok  ' : 'FAIL', m); };
 
 let r = parseSnippets('{"Log":{"prefix":"clg","body":["console.log($1);","$0"],"description":"d","language":"JS"}}');

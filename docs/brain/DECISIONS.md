@@ -466,3 +466,45 @@ Karar: günlük `qa-sweep`'e `smoke-ui` kapısı eklendi: derlenmiş `dist/` giz
 
 ## 06.12.2026 — Yerel çökme günlüğü, dil/boyut matrisi ve bulgu skoru (kurucu onayı)
 Karar: (1) **Yerel çökme günlüğü** uygulamaya eklendi: yalnız cihazda, otomatik gönderim yok, temizlenmiş kısa kayıt, 30 kayıt/30 gün/100 KB, Ayarlar → Hakkında'dan kopyala/sil. Uzaktan çökme raporu (Sentry vb.) bilinçli olarak YOK: 3. parti ve yurt dışı aktarım, rıza altyapısı gerektirir. `unhandledRejection` dinleyicisi Electron ana sürecinde zaten çökme üretmeyen davranışı değiştirmez; yalnız kaydeder ve uyarıyı korur. (2) **Duman testi matrisi:** `smoke:matrix` 8 dil × 3 boyut, günlük kapı. (3) **`triage.mjs`:** tüm kaynakları tek skorlu listeye toplar (health + qa-sweep). Skorlar sezgiseldir ve testlidir; ağırlıklar tek yerde. Hepsi [[qa-automation]].
+
+## 06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı
+Karar (kurucu isteği): kökte düz duran 33 `electron-*.cjs` modülü konu klasörlerine taşındı; **`electron-main.cjs` ve `electron-preload.cjs` kökte kaldı** (`package.json` `main` ve preload yolu). Dosya adlarından yalnız `electron-` öneki atıldı. Neden: düz liste gezinmeyi zorlaştırıyordu ve `package.json` `build.files` listesine elle ekleme gerekiyordu; bu yüzden 8 modül (`mcp*`, `netguard`, `testrun`, `ai-search`, `crashlog`) listede unutulmuş, kurulu pakette eksik kalacaktı. Artık `build.files` tek glob (`electron/**/*.cjs`) kullanır; `scripts/tests/electron-layout.test.cjs` kökte başıboş modül, kırık `require` ve listeden düşen modülü yakalar. Geçmiş kayıtlar (CHANGELOG, sürüm notları, bu günlüğün eski girdileri) eski adları korur; eşleme:
+
+| Eski | Yeni |
+|---|---|
+| `electron-ai-commit.cjs` | `electron/ai/ai-commit.cjs` |
+| `electron-ai-search.cjs` | `electron/ai/ai-search.cjs` |
+| `electron-ai.cjs` | `electron/ai/ai.cjs` |
+| `electron-analytics.cjs` | `electron/app/analytics.cjs` |
+| `electron-crashlog.cjs` | `electron/app/crashlog.cjs` |
+| `electron-update.cjs` | `electron/app/update.cjs` |
+| `electron-debug.cjs` | `electron/dev/debug.cjs` |
+| `electron-lsp.cjs` | `electron/dev/lsp.cjs` |
+| `electron-testrun.cjs` | `electron/dev/testrun.cjs` |
+| `electron-git-hunks.cjs` | `electron/git/git-hunks.cjs` |
+| `electron-git.cjs` | `electron/git/git.cjs` |
+| `electron-github.cjs` | `electron/git/github.cjs` |
+| `electron-gitignore.cjs` | `electron/git/gitignore.cjs` |
+| `electron-mcp-host.cjs` | `electron/mcp/mcp-host.cjs` |
+| `electron-mcp-oauth.cjs` | `electron/mcp/mcp-oauth.cjs` |
+| `electron-mcp-store.cjs` | `electron/mcp/mcp-store.cjs` |
+| `electron-mcp.cjs` | `electron/mcp/mcp.cjs` |
+| `electron-ssh-core.cjs` | `electron/remote/ssh-core.cjs` |
+| `electron-ssh.cjs` | `electron/remote/ssh.cjs` |
+| `electron-netguard.cjs` | `electron/security/netguard.cjs` |
+| `electron-paths.cjs` | `electron/security/paths.cjs` |
+| `electron-secret-files.cjs` | `electron/security/secret-files.cjs` |
+| `electron-secrets.cjs` | `electron/security/secrets.cjs` |
+| `electron-trust.cjs` | `electron/security/trust.cjs` |
+| `electron-ports.cjs` | `electron/terminal/ports.cjs` |
+| `electron-pty.cjs` | `electron/terminal/pty.cjs` |
+| `electron-term.cjs` | `electron/terminal/term.cjs` |
+| `electron-ext.cjs` | `electron/workspace/ext.cjs` |
+| `electron-history.cjs` | `electron/workspace/history.cjs` |
+| `electron-preview.cjs` | `electron/workspace/preview.cjs` |
+| `electron-search.cjs` | `electron/workspace/search.cjs` |
+| `electron-snippets.cjs` | `electron/workspace/snippets.cjs` |
+| `electron-textbuffer.cjs` | `electron/workspace/textbuffer.cjs` |
+
+## 06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)
+Karar: (1) `CODEOWNERS` → `/electron/` kurucuya atandı (IPC, dosya sistemi, SSH, MCP güvenlik yüzeyi). (2) `.claudeignore` ve `.gitignore` → `health-out`, `smoke-ui-out`, `triage-out`, `qa-results.json`; `.claudeignore` ayrıca `.claude/worktrees/` (tam depo kopyaları aramaları gürültüye boğuyordu). (3) `.gitattributes` → `* text=auto`, kaynak ve belge türleri `eol=lf`, görseller `binary`; depo zaten LF'ydi (`git add --renormalize` fark üretmedi), amaç Windows `autocrlf` kaynaklı diff ve uyarı gürültüsünü bitirmek. (4) Önceki otomatik taşıma (`nova-auto-carry` stash'i) çalışma ağacına eski, zaten sürümlenmiş `Unreleased` maddelerini geri getirip `CHANGELOG.md`'de çakışma işareti bırakmıştı ve bu 1.19.2 sürüm PR'ına girmişti; işaretler temizlendi, "Daha hızlı açılış" maddesi `Unreleased`'e taşındı. Kök neden (stash geri açarken çakışma) `scripts/auto-commit.mjs` içinde ayrıca incelenmeli.

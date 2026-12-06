@@ -18,7 +18,7 @@ function runGit(args, cwd, { raw = false } = {}) {
     });
   });
 }
-require(process.argv[2] || require('path').join(__dirname, '..', '..', 'electron-git.cjs')).register({ runGit, github: { isConnected: () => true }, isValidPath: (p) => typeof p === 'string' && p.length > 0 });
+require(process.argv[2] || require('path').join(__dirname, '..', '..', 'electron/git/git.cjs')).register({ runGit, github: { isConnected: () => true }, isValidPath: (p) => typeof p === 'string' && p.length > 0 });
 const call = (n, ...a) => handlers[n]({}, ...a);
 const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exitCode = 1; };
 const sh = (cwd, ...a) => execFileSync('git', a, { cwd, windowsHide: true }).toString().trim();

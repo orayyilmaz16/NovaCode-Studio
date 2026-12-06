@@ -10,7 +10,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
-const core = require('./electron-ssh-core.cjs');
+const core = require('./ssh-core.cjs');
 
 let Client = null;
 const loadSsh2 = () => {
@@ -327,7 +327,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     }
   };
 
-  // ---- uzak kabuk: electron-pty.cjs oturumuna köprü ----
+  // ---- uzak kabuk: electron/terminal/pty.cjs oturumuna köprü ----
   // Dönüş: { success, handle:{ write, resize, kill } } | { success:false, error }
   async function openShell(hostId, { cols, rows, cwd }, onData, onClose) {
     const c = conns.get(hostId);

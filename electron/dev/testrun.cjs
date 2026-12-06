@@ -1,7 +1,7 @@
 // Test çalıştırıcı (ana süreç): proje test betiğini kendi süreci olarak çalıştırır ve çıktısını Test panelinde canlı akıtır.
 // Neden: testler entegre terminalde çalışıp çıktı oradan ayrıştırılıyordu; sonuç terminale karışıyor ve panelde gerçek zamanlı gösterilemiyordu.
 // Güvenlik: renderer komut GÖNDEREMEZ, yalnız görev ADI yollar. Görev, açık çalışma klasörünün kendi tanımlarından (package.json scripts,
-// .nova/tasks.json) ana süreçte çözülür; yalnız test adlı görevler çalışır, güvenilmeyen klasörde hiçbir şey çalışmaz (electron-trust.cjs),
+// .nova/tasks.json) ana süreçte çözülür; yalnız test adlı görevler çalışır, güvenilmeyen klasörde hiçbir şey çalışmaz (electron/security/trust.cjs),
 // cwd klasör dışına çıkamaz (göreli, '..' yok, gerçek yol kökün içinde). Aynı anda tek koşu. Çıktı yalnız bu pencereye gider, saklanmaz.
 // Kanallar: testrun:start / testrun:cancel (invoke), testrun:event (ana süreç → renderer).
 

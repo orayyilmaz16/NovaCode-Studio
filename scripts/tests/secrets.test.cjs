@@ -1,4 +1,4 @@
-// Gizli değer deposu testleri (electron-secrets.cjs: secrets:has / secrets:get / secrets:set).
+// Gizli değer deposu testleri (electron/security/secrets.cjs: secrets:has / secrets:get / secrets:set).
 // Kurallar (S-09): renderer'a düz metin yalnız collabToken verilir; AI anahtarı renderer'a geçmez; secrets:has boolean döner.
 // `electron` ve safeStorage taklit edilir; şifreleme sahte (XOR) yapılır, diskte düz metin kalmadığı ayrıca denetlenir.
 // Geçici klasör kullanır, ağ gerektirmez. Çalıştırma: node scripts/tests/secrets.test.cjs
@@ -32,7 +32,7 @@ Module._load = function (req, ...rest) {
   if (req === 'electron') return electron;
   return origLoad.call(this, req, ...rest);
 };
-const secrets = require(path.join(__dirname, '..', '..', 'electron-secrets.cjs'));
+const secrets = require(path.join(__dirname, '..', '..', 'electron/security/secrets.cjs'));
 Module._load = origLoad;
 secrets.register();
 

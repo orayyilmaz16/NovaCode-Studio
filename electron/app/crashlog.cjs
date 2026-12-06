@@ -16,6 +16,14 @@ const RENDERER_REPORTS_PER_SESSION = 20; // arayüz hata seli günlüğü doldur
 const KINDS = new Set(['main-exception', 'render-gone', 'child-gone', 'renderer-error', 'renderer-rejection', 'render-boundary']);
 
 // ---- Saf yardımcılar (test edilir) ----
+// Çökme sayılmayanlar: normal çıkış, dışarıdan sonlandırma (görev yöneticisi, oturum kapatma, SIGTERM/SIGKILL/SIGINT = 143/137/130).
+// Bunlar günlüğe yazılırsa kullanıcı uygulamayı her kapattığında yanlış "çökme" görür.
+const EXTERNAL_EXIT_CODES = new Set([130, 137, 143]);
+function isExpectedExit(kind, info) {
+  if (kind !== 'render-gone' && kind !== 'child-gone') return false;
+  const d = info && typeof info === 'object' ? info : {};
+  return d.reason === 'clean-exit' || d.reason === 'killed' || EXTERNAL_EXIT_CODES.has(Number(d.exitCode));
+}
 /** Mutlak yol → yalnız dosya adı; e-posta, URL sorgusu, uzun belirteç benzeri değerler ve kullanıcı adı silinir; uzunluk sınırlanır. */
 function sanitize(text, max = MAX_MSG) {
   let s = String(text == null ? '' : text);
@@ -85,6 +93,7 @@ function create({ dir, version, platform }) {
     file,
     list: () => prune(read()),
     record(kind, info) {
+      if (isExpectedExit(kind, info)) return;
       try { write(prune([makeEntry(kind, info, { version, platform }), ...read()])); } catch { /* günlük hiçbir zaman ikinci bir hata üretmez */ }
     },
     /** Arayüzden gelen rapor: oturum başına sınırlı. */
@@ -99,4 +108,4 @@ function create({ dir, version, platform }) {
   };
 }
 
-module.exports = { create, sanitize, sanitizeStack, makeEntry, prune, formatText, KINDS, MAX_ENTRIES, MAX_AGE_MS, MAX_BYTES, RENDERER_REPORTS_PER_SESSION };
+module.exports = { create, isExpectedExit, sanitize, sanitizeStack, makeEntry, prune, formatText, KINDS, MAX_ENTRIES, MAX_AGE_MS, MAX_BYTES, RENDERER_REPORTS_PER_SESSION };

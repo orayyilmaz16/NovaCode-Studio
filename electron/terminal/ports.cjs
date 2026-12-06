@@ -4,7 +4,7 @@
 // Güvenlik: komutlar sabit argümanlı execFile (kabuk yok); sonlandırma yalnız o anki listede görünen, uygulamanın kendisi olmayan PID'ye yapılır.
 const { ipcMain } = require('electron');
 const { execFile } = require('child_process');
-const { killTree } = require('./electron-paths.cjs');
+const { killTree } = require('../security/paths.cjs');
 
 const MAX_ROWS = 400;
 const run = (cmd, args) => new Promise((res) => {

@@ -1,9 +1,9 @@
-// Uzak çalışma alanı (SSH) çekirdeği testleri (electron-ssh-core.cjs): sanal yol, kapsama, profil doğrulama, parmak izi, depolar.
+// Uzak çalışma alanı (SSH) çekirdeği testleri (electron/remote/ssh-core.cjs): sanal yol, kapsama, profil doğrulama, parmak izi, depolar.
 // Çalıştırma: node scripts/tests/ssh.test.cjs
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const core = require(path.join(__dirname, '..', '..', 'electron-ssh-core.cjs'));
+const core = require(path.join(__dirname, '..', '..', 'electron/remote/ssh-core.cjs'));
 
 const ok = (c, m) => { if (!c) process.exitCode = 1; console.log(c ? 'ok  ' : 'FAIL', m); };
 

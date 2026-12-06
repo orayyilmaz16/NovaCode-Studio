@@ -4,6 +4,13 @@ dist/
 dist-electron/
 release/
 build/
+
+# Otomatik üretilen çıktılar ve eski ajan çalışma ağaçları (tam depo kopyaları: arama sonuçlarını gürültüye boğar)
+health-out/
+smoke-ui-out/
+triage-out/
+qa-results.json
+.claude/worktrees/
 .venv/
 __pycache__/
 *.pyc
