@@ -39,7 +39,11 @@ export default defineConfig({
       output: {
         // Tek büyük giriş parçasını böl: önbellek ömrü uzar, bütçe (docs/brain/actions/monitoring.md) rahatlar
         manualChunks(id: string) {
+          const i18n = /[\/]src[\/]i18n[\/](uiTextTheme|uiTextAi)\.ts$/.exec(id);
+          if (i18n) return 'i18n-' + i18n[1].replace('uiText', '').toLowerCase();
+          if (/[\/]src[\/]i18n[\/]/.test(id)) return 'i18n';
           if (!id.includes('node_modules')) return undefined;
+          if (/node_modules\/(yjs|lib0|y-protocols|y-websocket|y-monaco)\//.test(id)) return 'collab-vendor';
           if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react-vendor';
           if (id.includes('node_modules/monaco-editor')) return 'monaco';
           if (id.includes('node_modules/lucide-react')) return 'icons';

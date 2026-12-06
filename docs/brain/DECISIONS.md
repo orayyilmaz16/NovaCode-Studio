@@ -451,3 +451,6 @@ Karar: AI arama yerel Ollama'ya sorgu metnini gönderip arama terimi alır; aram
 
 ## 05.12.2026 — glob açığı: üst paket override
 Karar: Dependabot #4 (`glob` <= 14.0.5) yalnız derleme aracı zincirinde (electron-builder → asar, winstaller → temp → rimraf) vardı; `npm audit fix --force` electron-builder'ı 25'e düşürecekti, bu yerine `package.json` `overrides` ile `@electron/asar` ^4.3.4 ve `rimraf@~2.6.2` → ^6.1.4 sabitlendi (glob 14.0.7). Node >= 22.12 gerekir; CI Node 24. Çalışma zamanı uygulamasını etkilemez.
+
+## 06.12.2026 — Paket bütçesi uyarıları (#336)
+Karar: Ana JS parçası 658 → 286 KB, gzip 229 → 89 KB: `vite.config.ts` `manualChunks` ile `src/i18n` (dil metinleri; theme ve ai ayrı), yjs/y-* ailesi ayrı parçalara alındı. CSS bölünemediği için (Tailwind + Monaco ~132 KB) bütçe 150 → 180 KB yapıldı. En büyük JS parçası artık 302 KB.

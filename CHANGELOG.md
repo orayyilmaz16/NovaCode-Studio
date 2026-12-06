@@ -4,6 +4,7 @@
 
 ### tr
 
+<<<<<<< Updated upstream
 ### en
 
 ## 1.19.1 - 05.12.2026
@@ -16,6 +17,14 @@
 #### Fixes
 - **Dependency security:** Fixed the `glob` vulnerability in build tooling (Dependabot #4); `@electron/asar` and `rimraf` are pinned to current releases, `npm audit` reports 0 issues.
 
+=======
+- [improve] **Daha hızlı açılış:** Ana JS paketi 658 KB'tan 286 KB'a indi; dil metinleri ve eşzamanlı çalışma kitaplıkları ayrı parçalara bölündü, önbellek ömrü uzadı.
+- [fix] **Bağımlılık güvenliği:** Derleme araçlarındaki `glob` açığı (Dependabot #4) giderildi; `@electron/asar` ve `rimraf` güncel sürüme sabitlendi, `npm audit` 0 açık gösteriyor.
+### en
+
+- [improve] **Faster startup:** The main JS bundle shrank from 658 KB to 286 KB; UI texts and collaboration libraries are split into separate chunks, so caching lasts longer.
+- [fix] **Dependency security:** Fixed the `glob` vulnerability in build tooling (Dependabot #4); `@electron/asar` and `rimraf` are pinned to current releases, `npm audit` reports 0 issues.
+>>>>>>> Stashed changes
 ## 1.19.0 - 05.12.2026
 <!-- level: minor -->
 ### Türkçe
