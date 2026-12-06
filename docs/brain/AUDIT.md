@@ -7,25 +7,25 @@ Son tarama: 06.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 5 · düşük 38 |
-| Performans | kritik 0 · yüksek 0 · orta 4 · düşük 102 |
+| Performans | kritik 0 · yüksek 0 · orta 4 · düşük 103 |
 | Kalite | kritik 0 · yüksek 0 · orta 5 · düşük 12 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-SYNC-FS` electron/app/perf.cjs
 - Giderilen: yok
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | SEC-HTML | `src/components/Preview.tsx:184` | Ham HTML basımı; DOMPurify ile temizlendiğini doğrula |
-| orta | SEC-OPENEXT | `electron-main.cjs:70` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
+| orta | SEC-OPENEXT | `electron-main.cjs:84` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
 | orta | SEC-OPENEXT | `electron/app/update.cjs:168` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
 | orta | SEC-OPENEXT | `electron/git/github.cjs:258,313` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et (2×) |
 | düşük | SEC-HTTP | `electron/ai/ai.cjs:119` | Şifresiz http:// adresi |
 | düşük | SEC-HTTP | `server/analytics-server.mjs:99` | Şifresiz http:// adresi |
-| düşük | SEC-IPC-NOEVT | `electron-main.cjs:476,491,541` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
+| düşük | SEC-IPC-NOEVT | `electron-main.cjs:497,512,562` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/ai/ai.cjs:847,850,892…(+3)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (6×) |
 | düşük | SEC-IPC-NOEVT | `electron/app/analytics.cjs:139,141,142` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/app/update.cjs:92,107,113…(+2)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (5×) |
@@ -37,7 +37,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | SEC-IPC-NOEVT | `electron/terminal/ports.cjs:108` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
 | düşük | SEC-IPC-NOEVT | `electron/terminal/pty.cjs:219` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
 | düşük | SEC-IPC-NOEVT | `electron/workspace/ext.cjs:318,329` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (2×) |
-| düşük | SEC-IPC-NOEVT | `electron/workspace/search.cjs:328` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
+| düşük | SEC-IPC-NOEVT | `electron/workspace/search.cjs:338` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
 
 ## Performans
 | Önem | Kural | Konum | Sorun |
@@ -65,11 +65,12 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-LS-WRITE | `src/services/session.ts:85` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/settings.ts:122` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/settingsNav.ts:19` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-SYNC-FS | `electron-main.cjs:330,611` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron-main.cjs:351,632` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:131,137,193…(+12)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (15×) |
 | düşük | PERF-SYNC-FS | `electron/ai/whisper.cjs:30,33,36…(+4)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (7×) |
 | düşük | PERF-SYNC-FS | `electron/app/analytics.cjs:52,69` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/app/crashlog.cjs:87,90` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron/app/perf.cjs:34` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/debug.cjs:130` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/lsp.cjs:49` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/testrun.cjs:38` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 06.12.2026 16:21 · main
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLC5n -->
+- Alan: [[ci-cd]], [[security-kvkk]], [[search-palette]], [[testing]], [[ui-design]]
+- Kod (12): `.github/workflows/ci-cd.yml`, `.github/workflows/security.yml`, `electron-main.cjs`, `electron/workspace/search.cjs`, `scripts/tests/fs-handlers.test.cjs`, `electron/app/perf.cjs`, `electron/security/ipc-guard.cjs`, `scripts/perf-baseline.json`, `scripts/perf-bench.cjs`, `scripts/tests/electron-hardening.test.cjs`, `scripts/tests/ipc-guard.test.cjs`, `scripts/tests/perf.test.cjs`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/performance.md`
+- Durum: ✓ belgelendi
+
 ## 06.12.2026 12:20 · auto/20261206-085227
 <!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLGVs -->
 - Alan: [[ci-cd]], [[security-kvkk]], [[ai-assistant]], [[ui-design]], [[updates]], [[debugging]], [[lsp]], [[git-github]], [[terminal]], [[extensions]], [[search-palette]], [[text-buffer]], [[audit]], [[brain-maintenance]], [[testing]], [[i18n]]
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/security-kvkk.md`
 - Durum: ✓ yalnız belge değişti
-
-## 02.12.2026 13:41 · main
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvaGVhbHRoLW1vbml0 -->
-- Alan: [[ci-cd]], [[ui-design]]
-- Kod (2): `.github/workflows/health-monitor.yml`, `scripts/health-monitor.mjs`
-- Belge (2): `docs/brain/DECISIONS.md`, `docs/brain/actions/monitoring.md`
-- Durum: ✓ belgelendi

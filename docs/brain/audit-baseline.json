@@ -187,6 +187,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/app/perf.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/dev/debug.cjs",
    "n": 1,
    "sev": "düşük"

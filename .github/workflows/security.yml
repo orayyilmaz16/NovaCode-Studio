@@ -77,3 +77,33 @@ jobs:
       # Çalışma zamanı bağımlılıkları moderate+; derleme araçları (dev) high+ durdurur.
       - run: npm audit --omit=dev --audit-level=moderate
       - run: npm audit --audit-level=high
+
+  osv-scanner:
+    name: Açık taraması (OSV, package-lock)
+    # npm audit'in kaçırdığı kayıtları da (OSV.dev veri tabanı) tarar. İlk dönemde bilgilendirir (fail-on-vuln: false), sonuç Code scanning'e gider.
+    # Temiz taban oluşunca fail-on-vuln'u true yap (docs/brain/actions/performance.md § Güvenlik taraması).
+    if: github.event_name == 'schedule' || github.event_name == 'push'
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+    with:
+      scan-args: |-
+        --lockfile=package-lock.json
+      fail-on-vuln: false
+
+  semgrep:
+    name: Statik kod taraması (Semgrep)
+    # Kural kayıtları indirilir; kodunuz ve sonuçlar Semgrep'e gönderilmez (--metrics=off). Bilgilendirir: bulgu temizlenince blokaj yapılır.
+    if: github.event_name == 'schedule' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install semgrep==1.188.0
+      - name: Semgrep (ERROR düzeyi)
+        run: semgrep scan --config p/javascript --config p/typescript --config p/react --config p/nodejs --severity ERROR --metrics=off --error --exclude dist --exclude release --exclude node_modules src electron electron-main.cjs electron-preload.cjs server scripts
