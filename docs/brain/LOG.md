@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 12:25 · auto/20261207-092100
+<!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvV2lu -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (2): `src/App.tsx`, `src/components/WindowControls.tsx`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 12:12 · main
 <!-- sig:c2NyaXB0cy90ZXN0cy9sYXlvdXQtbWVudS50ZXN0 -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
@@ -275,10 +282,3 @@
 - Kod (2): `src/components/Terminal.tsx`, `src/services/terminalText.ts`
 - Belge (1): `docs/brain/actions/terminal.md`
 - Durum: ⚠ eksik belge: CHANGELOG.md
-
-## 04.12.2026 12:26 · auto/20261204-090437
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
-- Alan: [[security-kvkk]], [[terminal]], [[i18n]], [[ui-design]], [[testing]]
-- Kod (9): `electron-main.cjs`, `electron-preload.cjs`, `src/components/Terminal.tsx`, `src/i18n/uiTextDev.ts`, `src/types.ts`, `electron-ports.cjs`, `scripts/tests/ports.test.cjs`, `src/components/PortsPanel.tsx`, `src/services/ports.ts`
-- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/terminal.md`
-- Durum: ✓ belgelendi

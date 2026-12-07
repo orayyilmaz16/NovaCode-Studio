@@ -11,6 +11,7 @@
 - [improve] **Arama hapı inceldi, panel ve palet animasyonlu:** Başlıktaki arama kutusu ve YZ düğmesi normal yüksekliğe indi. Arama kutusuna basınca komut paleti hapın bulunduğu yerden yanlara ve aşağı genişleyerek açılır, kenarlığı belirgindir. YZ ve önizleme paneli sağ kenardan kayarak girer.
 - [improve] **Boş ekran geçişi:** Proje açık değilken ortadaki logo ve düğmeler, yapay zekâ ya da önizleme paneli açılıp kapanınca yeni ortaya süzülür; açılışta öğeler sırayla belirir.
 - [improve] **Düzeni özelleştir arka planı açık:** Pencere açıkken arka plan bulanıklaşmaz ve karartılmaz; arkadaki uygulamaya tıklayabilirsin. Kapatmak için Esc ya da X.
+- [fix] **Başlık sağ kapsülü taşmıyor:** Tam ekranda ve tarayıcıda sağ üstteki düğme kapsülünün kenarlığı ve pencere denetimlerinin vurgusu dışarı taşıyordu; kapsül artık içeriği yuvarlak köşelerinde keser ve dar alanda başlıktan taşmaz.
 
 ### en
 
@@ -21,6 +22,7 @@
 - [improve] **Slimmer search pill, animated panel and palette:** The title bar search box and AI button are back to a normal height. Clicking search expands the command palette from the pill sideways and down with a clear border. The AI and preview panels slide in from the right edge.
 - [improve] **Empty screen transition:** With no project open, the centered logo and buttons glide to the new center when the AI or preview panel opens or closes, and items fade in one after another.
 - [improve] **Customize layout keeps the background clear:** The background is no longer blurred or dimmed while the dialog is open, and you can click the app behind it. Close with Esc or X.
+- [fix] **Title bar right capsule no longer overflows:** In full screen and in the browser, the top-right button capsule's border and the window control highlights spilled outside; the capsule now clips its content to the rounded corners and stays within the title bar on narrow widths.
 
 ## 1.19.13 - 07.12.2026
 <!-- level: patch -->
