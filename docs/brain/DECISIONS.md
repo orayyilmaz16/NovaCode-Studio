@@ -561,3 +561,6 @@ Karar: `vite.config.mts` içinde `worker: { format: 'es' }`; iife biçimi tüm P
 
 ## 07.12.2026 — Başlık düğmelerinde iç boşluk (kurucu isteği)
 Karar: başlık sağ kutusundaki gri düğme grupları ve pencere denetimleri dış çerçeveye yapışmaz; yuvarlak ve içeride durur (düğme boyutu büyütülmedi). Gerekçe: tam boy hover dolgusu çerçeveye taşıyor görünüyordu.
+
+## 07.12.2026 — Ajan penceresi: ayrı motor değil, AIAssistant çerçevesi
+Karar: yüzen Ajan penceresi mevcut `AIAssistant`ı (ajan modunda) barındırır; ikinci bir ajan motoru yazılmadı. Yan panelle birlikte açık kalmaz. Gerekçe: iki örnek aynı `localStorage` oturum deposunu ezer; tek motor testleri/güvenlik denetimlerini (klasör kilidi, onay, SAFE_CMDS, MCP onayı) paylaşır. Uzak sağlayıcı (Anthropic/OpenAI) geri eklenmedi: 12.11.2026 tek sağlayıcı (yerel Ollama) kararı ve KVKK yurt dışı aktarım riski sürüyor; yeniden açmak kurucu kararıdır.

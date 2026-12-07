@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 07.12.2026 (33): Ajan penceresi eklendi (`AgentWindow.tsx`, `uiTextAgentWin.ts`, `.aw-*` CSS, App `toggleAgent`), `agent-window.test.cjs`. Güvenlik taraması: ai/mcp/ipc/secrets/trust/netguard testleri yeşil, npm audit 0; `resolveInRoot` `..a.txt` yanlış engelini düzeltti (kaçışlar hâlâ kapalı). tsc + vite build temiz. Gözle/paketli Electron'da denenmedi; uzak sağlayıcı eklenmedi (karar).
 - 07.12.2026 (32): `app-no-drag` yetmedi (sürükleme bölgesi OS düzeyinde, animasyonlu üst katmanı yok sayabiliyor). Palet/LayoutMenu açıkken `<html data-overlay-open>`; `style.css` o durumda `.app-drag`ı no-drag yapar. tsc temiz; Electron'da gözle denenmedi.
 - 07.12.2026 (31): Palet X düğmesi başlık sürükleme alanına yutuluyordu; `CommandPalette.tsx` perde + panele `app-no-drag` eklendi. tsc çalıştırılmadı, gözle denenmedi.
 - 07.12.2026 (30): Ctrl+P paleti ve Düzeni özelleştir dar ekran uyumu (`style.css` ≤768/≤480 px), palete X düğmesi. tsc temiz; tarayıcıda ve paketli Electron'da gözle denenmedi.

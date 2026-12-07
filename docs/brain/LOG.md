@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 13:34 · auto/20261207-092529
+<!-- sig:ZWxlY3Ryb24vYWkvYWkuY2pzLHNjcmlwdHMvdGVz -->
+- Alan: [[actions/ai-assistant|ai-assistant]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
+- Kod (9): `electron/ai/ai.cjs`, `scripts/tests/layout-menu.test.cjs`, `src/App.tsx`, `src/components/AIAssistant.tsx`, `src/i18n/uiText.ts`, `src/style.css`, `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`
+- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 13:20 · auto/20261207-092529
 <!-- sig:c3JjL2NvbXBvbmVudHMvQ29tbWFuZFBhbGV0dGUu -->
 - Alan: [[actions/search-palette|search-palette]], [[actions/motion|motion]]
@@ -274,11 +281,4 @@
 - Alan: [[testing]], [[ui-design]], [[extensions]], [[explorer]]
 - Kod (8): `scripts/tests/search-panel.test.cjs`, `src/App.tsx`, `src/components/ExtensionsPanel.tsx`, `src/components/FileTree.tsx`, `src/components/McpPanel.tsx`, `src/components/ResizeHandle.tsx`, `src/components/SearchPanel.tsx`, `scripts/tests/sidebar-responsive.test.cjs`
 - Belge (3): `CHANGELOG.md`, `docs/brain/actions/search-palette.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 04.12.2026 19:03 · auto/20261204-154358
-<!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLXByZWxv -->
-- Alan: [[actions/ai-assistant|ai-assistant]], [[security-kvkk]], [[search-palette]], [[testing]], [[ui-design]], [[i18n]]
-- Kod (12): `electron-ai.cjs`, `electron-preload.cjs`, `electron-search.cjs`, `scripts/tests/search-panel.test.cjs`, `src/App.tsx`, `src/components/SearchPanel.tsx`, `src/i18n/uiText.ts`, `src/types.ts`, `electron-ai-search.cjs`, `scripts/tests/ai-search.test.cjs`, `scripts/tests/search-smart.test.cjs`, `src/services/searchSmart.ts`
-- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/search-palette.md`
 - Durum: ✓ belgelendi

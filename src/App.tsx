@@ -26,6 +26,7 @@ import {
   Activity,
   UserRound,
   RefreshCcw,
+  Bot,
   Server
 } from 'lucide-react';
 import { FileTree, normGitPath } from './components/FileTree';
@@ -34,6 +35,7 @@ const Terminal = lazy(() => import('./components/Terminal').then((m) => ({ defau
 const KeybindingsEditor = lazy(() => import('./components/KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
 const Preview = lazy(() => import('./components/Preview').then((m) => ({ default: m.Preview })));
 const AIAssistant = lazy(() => import('./components/AIAssistant').then((m) => ({ default: m.AIAssistant })));
+const AgentWindow = lazy(() => import('./components/AgentWindow').then((m) => ({ default: m.AgentWindow })));
 const LandingPage = lazy(() => import('./components/LandingPage').then((m) => ({ default: m.LandingPage })));
 import { SplashScreen } from './components/SplashScreen';
 const GitPanel = lazy(() => import('./components/GitPanel').then((m) => ({ default: m.GitPanel })));
@@ -224,6 +226,9 @@ export function App() {
   const [activeSidebarTab, setActiveSidebarTab] = useState<'files' | 'search' | 'git' | 'extensions' | 'debug' | 'mcp'>('files');
   // Önizleme varsayılan olarak kapalı; yalnız HTML dosyasında düğmesi görünür.
   const [showRightPanel, setShowRightPanel] = useState<'preview' | 'ai' | null>(null);
+  // Ajan penceresi: yan panelle aynı sohbet deposunu paylaştığı için ikisi birlikte açık kalmaz
+  const [agentOpen, setAgentOpen] = useState(false);
+  useEffect(() => { if (showRightPanel === 'ai') setAgentOpen(false); }, [showRightPanel]);
   const [showBottomTerminal, setShowBottomTerminal] = useState(false);
   const [terminalMaximized, setTerminalMaximized] = useState(false);
   const [sbMounted, setSbMounted] = useState(true);
@@ -1447,6 +1452,14 @@ export function App() {
   const projectName = currentRootPath ? currentRootName : '';
   // Yapay zekâ paneli: üst çubuktaki simgeyle (ve Ctrl+Shift+L) açılıp kapanır; panel sağda yerleşik kalır
   const aiOpen = !showLanding && showRightPanel === 'ai';
+  const toggleAgent = () => {
+    if (agentOpen) { setAgentOpen(false); return; }
+    setShowLanding(false);
+    setShowSettings(false);
+    setShowRightPanel((p) => (p === 'ai' ? null : p));
+    setAgentOpen(true);
+    recordHabit('ai');
+  };
   const toggleAI = () => {
     if (aiOpen) { setShowRightPanel(null); return; }
     setShowLanding(false);
@@ -1897,7 +1910,7 @@ export function App() {
   const actions = {
     handleNewUntitled, handleOpenFolderDialog, handleOpenFileDialog, handleCloseFolder, saveActive, closeActive, cycleTab, handleRunCode, runActiveFile,
     splitRight: () => doSplit('row'), splitDown: () => doSplit('col'), focusOtherGroup, closeSplitView, openKeybindings: () => setShowKeybindings(true),
-    runTestsInPanel, startDebugActive, openSettingsAt, openDocs, openProblems, pickSidebarForce, toggleAI, openThemePicker, reopenClosedTab,
+    runTestsInPanel, startDebugActive, openSettingsAt, openDocs, openProblems, pickSidebarForce, toggleAI, toggleAgent, openThemePicker, reopenClosedTab,
     zoomBy, toggleThemeMode, checkUpdatesNow, newTerminal: () => { setShowBottomTerminal(true); void sendTerminalWhenReady({ action: 'new' }); },
     clearTerminal: () => sendTerminal({ action: 'clear' }),
     openGitBranch: () => { if (rootRef.current && gitRepoRef.current) setPicker('checkout'); },
@@ -2100,6 +2113,7 @@ export function App() {
     { id: 'extensions', label: t('extTitle'), run: () => L.pickSidebarForce('extensions') },
     ...(mcpAvailable() ? [{ id: 'mcp', label: t('actMcp'), run: () => L.pickSidebarForce('mcp') }] : []),
     { id: 'ai', label: t('cmdOpenAI'), shortcut: 'Ctrl+Shift+L', run: L.openAi },
+    { id: 'agentWin', label: t('agentWinOpen'), run: L.toggleAgent },
     { id: 'settings', label: t('actSettings'), shortcut: 'Ctrl+,', run: L.openSettings },
     { id: 'themeToggle', label: t('cmdToggleTheme'), run: L.toggleThemeMode },
     { id: 'runTask', label: t('taskRun'), run: L.openTaskPicker },
@@ -2356,6 +2370,19 @@ export function App() {
             className={`ai-pill-btn hidden @xl:flex shrink-0 w-9 items-center justify-center border-s border-white/[0.09]`}
           >
             <Sparkles size={13} />
+          </button>
+          <button
+            onClick={toggleAgent}
+            title={t('agentWinOpen')}
+            aria-label={t('agentWinOpen')}
+            aria-pressed={agentOpen}
+            aria-hidden={!aiButtonVisible || undefined}
+            tabIndex={aiButtonVisible ? 0 : -1}
+            data-active={agentOpen}
+            data-hidden={!aiButtonVisible}
+            className="ai-pill-btn hidden @xl:flex shrink-0 w-9 items-center justify-center border-s border-white/[0.09]"
+          >
+            <Bot size={14} />
           </button>
         </div>
 
@@ -2739,6 +2766,21 @@ export function App() {
           </>
         )}
       </div>
+
+      {agentOpen && !showLanding && (
+        <LazyPanel>
+          <AgentWindow onClose={() => setAgentOpen(false)} onDock={() => { setShowRightPanel('ai'); }} onOpenMcp={() => pickSidebarForce('mcp')}>
+            <AIAssistant
+              preferAgent
+              activeFile={activeView}
+              hasWorkspace={!!currentRootPath}
+              rootPath={currentRootPath}
+              onOpenFile={(p) => void openFileAt(p)}
+              onOpenSettings={() => { setAgentOpen(false); openSettingsAt('ai'); }}
+            />
+          </AgentWindow>
+        </LazyPanel>
+      )}
 
       {histMenu && currentRootPath && gitStatus.isRepo && (
         <LazyPanel>

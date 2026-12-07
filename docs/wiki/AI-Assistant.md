@@ -25,3 +25,6 @@ Shortcut: `Ctrl+Shift+L`. Requirement: [Ollama installed and a model pulled](Loc
 
 ## MCP
 The agent uses tools from MCP servers you connect, named `mcp__<server>__<tool>`. A project server does not run until you trust it, and every non-read-only tool call needs approval. **Note:** input to an MCP tool goes to the server you defined; with a remote server it may leave the country.
+
+## Agent window
+The robot button next to the AI button in the title bar (or the command palette) opens a floating **Agent window**: the same Agent-mode chat, sessions, tools and MCP; a side rail shows the model, autonomy and MCP servers. Maximize it, dock it to the side panel, or close it with X. On narrow screens it goes full screen. It never stays open together with the side panel. Everything runs locally.

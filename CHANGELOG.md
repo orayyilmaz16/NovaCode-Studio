@@ -4,6 +4,8 @@
 
 ### tr
 
+- [feat] **Ajan penceresi:** Başlıktaki yapay zekâ düğmesinin yanındaki yeni düğmeyle (ya da komut paletinden) yaylanarak açılan yüzen Ajan penceresi. Ajan modunda sohbet, oturumlar, araçlar ve MCP aynı motorla çalışır; yan şerit modeli, otonomiyi ve MCP sunucularını (başlat/yeniden başlat) gösterir. Büyüt/küçült, yan panele al, kapat (X/Esc). Dar ekranda tam ekran kâğıt, şerit çekmece olur. Yan panelle aynı sohbet deposunu paylaştığı için ikisi birlikte açık kalmaz.
+- [fix] **Ajan dosya yolu denetimi:** `..a.txt` gibi `..` ile başlayan geçerli dosya adları artık yanlışlıkla "klasör dışı" sayılmaz; `../x` kaçışları yine engellenir.
 - [fix] **Palet X düğmesi başlık üstünde basılıyor:** Palet ya da Düzeni özelleştir açıkken başlığın sürükleme bölgesi kapatılır; üstüne binen X ve tüm düğmeler tam ekran ve tarayıcıda da tıklanır.
 - [fix] **Arama paletinde X basılmıyordu:** Tam ekran ve tarayıcı görünümünde başlık çubuğunun sürükleme alanı palet düğmelerini yutuyordu; palet ve perdesi artık sürüklemeden muaf, X ve tüm tıklamalar çalışır.
 - [improve] **Arama paleti ve düzen menüsü dar ekranda:** Ctrl+P paleti ve Düzeni özelleştir penceresi tablet/mobil genişlikte kenarlara yaslanır, satırlar dokunmaya uygun yükselir, kısayol ve ayrıntı sütunları en darda gizlenir. Palete kapatma (X) düğmesi eklendi.
@@ -23,6 +25,8 @@
 
 ### en
 
+- [feat] **Agent window:** A floating Agent window opens with a spring animation from the new button next to the AI button (or the command palette). Chat, sessions, tools and MCP run on the same agent engine; a side rail shows the model, autonomy and MCP servers (start/restart). Maximize/restore, dock to side panel, close (X/Esc). On narrow screens it becomes a full-screen sheet and the rail a drawer. It shares the chat store with the side panel, so they never stay open together.
+- [fix] **Agent file path check:** Valid file names starting with `..` such as `..a.txt` are no longer wrongly treated as outside the folder; `../x` escapes are still blocked.
 - [fix] **Palette X clickable over the title bar:** While the palette or Customize Layout is open the title bar drag region is disabled, so the X and all buttons overlapping it are clickable in fullscreen and browser views too.
 - [fix] **Search palette X was not clickable:** In fullscreen and browser views the title bar drag region swallowed clicks on the palette; the palette and its backdrop are now no-drag, so X and all clicks work.
 - [improve] **Search palette and layout menu on narrow screens:** The Ctrl+P palette and Customize Layout window hug the edges at tablet/mobile widths, rows grow to touch size, and shortcut/detail columns hide at the narrowest. The palette gets a close (X) button.

@@ -1233,3 +1233,38 @@ button.status-item:hover {
    hareket jetonları; azaltılmış hareket ve "Animasyonlar kapalı" kuralları (yukarıda) bunu da durdurur. */
 .git-primary-in { animation: gitPrimaryIn var(--dur-base) var(--ease-out-soft) backwards; }
 @keyframes gitPrimaryIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Ajan penceresi: başlıktaki düğmeden yaylanarak açılır, kapanışta geri çekilir; dar ekranda tam ekran kâğıt */
+@keyframes awPanelIn {
+  from { opacity: 0; transform: translateY(-16px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes awPanelOut { to { opacity: 0; transform: translateY(-8px) scale(0.97); } }
+@keyframes awItemIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+.aw-backdrop { animation: lmBackdropIn var(--dur-slow) ease both; }
+.aw-backdrop[data-closing="true"] { animation: lmBackdropOut var(--dur-base) ease both; }
+.aw-panel {
+  --aw-top: calc(var(--frame) * 2 + 2.25rem + 4px);
+  top: var(--aw-top); left: 50%; translate: -50% 0;
+  width: min(980px, calc(100vw - 16px));
+  height: min(740px, calc(100dvh - var(--aw-top) - 32px));
+  transform-origin: top center;
+  animation: awPanelIn var(--dur-enter) var(--ease-spring) both;
+  transition: width var(--dur-slow) var(--ease-inout), height var(--dur-slow) var(--ease-inout);
+}
+.aw-panel[data-max="true"] { width: calc(100vw - var(--frame) * 2); height: calc(100dvh - var(--aw-top) - var(--frame)); }
+.aw-backdrop[data-closing="true"] .aw-panel { animation: awPanelOut var(--dur-base) var(--ease-inout) both; }
+.aw-in { animation: awItemIn var(--dur-slow) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.aw-rail { transition: transform var(--dur-slow) var(--ease-out-soft), opacity var(--dur-slow) ease; }
+.aw-rail[data-open="false"] { display: none; }
+@container (max-width: 767px) {
+  .aw-rail[data-open="true"] { box-shadow: var(--float-shadow); }
+}
+@media (max-width: 768px) {
+  .aw-panel { --aw-top: 8px; width: calc(100vw - 16px); height: calc(100dvh - 16px); border-radius: var(--r-lg); }
+  .aw-max-btn { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aw-backdrop, .aw-panel, .aw-in { animation: none !important; }
+  .aw-panel, .aw-rail { transition: none; }
+}

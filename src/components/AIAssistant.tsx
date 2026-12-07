@@ -28,6 +28,8 @@ interface AIAssistantProps {
   rootPath?: string | null;
   onOpenFile?: (path: string) => void;
   onOpenSettings: () => void;
+  /** Ajan penceresi: klasör açıksa Ajan modunda başlar. */
+  preferAgent?: boolean;
 }
 
 type Image = { id: string; mediaType: string; data: string; url: string };
@@ -186,7 +188,7 @@ const TASKS = [
 const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
-export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings }) => {
+export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent }) => {
   const { set: setSetting } = useSettingsActions();
   const values = useSettingsSlice(AI_PANEL_KEYS, pickSettings);
   const api = window.electronAPI?.ai;
@@ -198,7 +200,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
   // Sohbet (ask) ve Ajan (agent) modlarının sohbetleri ayrıdır: her sohbet tek bir moda aittir, liste moda göre süzülür.
   // Klasör açık değilse ajan modu kapalıdır: açılışta da Sohbet ile başlanır
-  const defMode: 'ask' | 'agent' = values.aiDefaultMode === 'agent' && hasWorkspace ? 'agent' : 'ask';
+  const defMode: 'ask' | 'agent' = (preferAgent || values.aiDefaultMode === 'agent') && hasWorkspace ? 'agent' : 'ask';
   const [sessions, setSessions] = useState<AiSession[]>(() => {
     const loaded = loadSessions();
     return loaded.some((s) => s.mode === defMode) ? loaded : [newSession(defMode), ...loaded];

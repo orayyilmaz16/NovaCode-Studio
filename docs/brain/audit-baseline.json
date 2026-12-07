@@ -82,6 +82,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/components/AgentWindow.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/components/ChatSessions.tsx",
    "n": 1,
    "sev": "düşük"
