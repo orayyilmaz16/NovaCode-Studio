@@ -4,6 +4,7 @@
 
 ### tr
 
+- [fix] **Başlık düğmeleri tam ekranda küçüldü:** Tam ekran ve tarayıcıda sağ üstteki düğmeler ve pencere düğmeleri daha küçük; üst, alt ve yanlarda eşit boşluk kalır.
 - [fix] **Başlık düğme grubu taşması:** Sağdaki gri düğme grupları ve pencere düğmeleri (küçült/büyüt/kapat) yuvarlak ve dış çerçeveden içeride durur; tam ekrandan çıkınca kompakt boyut doğru algılanır.
 - [fix] **Başlık sağ grubu hizası:** Klasör aç düğmesi sağ üstteki çerçevenin sol kenarına yapışıyordu; gruba iç boşluk eklendi.
 - [improve] **Düzeni özelleştir penceresi daha canlı:** Pencere yaylanarak açılıp yumuşakça kapanır, satırlar sırayla belirir, seçili satırda vurgu şeridi ve tik işaretinde pop animasyonu var; "azaltılmış hareket" ayarına uyar.
@@ -16,6 +17,7 @@
 
 ### en
 
+- [fix] **Title-bar buttons smaller in full screen:** In full screen and the browser the top-right buttons and window buttons are smaller, with equal spacing above, below and at the sides.
 - [fix] **Title-bar button group overflow:** Added spacing between the gray button groups and the inset, rounded window buttons and the outer frame; spacing between the gray button group and the outer frame; compact size is now detected correctly when leaving full screen.
 - [fix] **Title bar right group alignment:** The Open folder button sat flush against the left edge of the top-right frame; padding was added to the group.
 - [improve] **Livelier Customize layout dialog:** It springs open and fades out smoothly, rows appear in sequence, the selected row gets an accent bar and checkmarks pop in; respects "reduce motion".

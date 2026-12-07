@@ -2357,7 +2357,7 @@ export function App() {
         </div>
 
         <div className="hdr-right flex items-center justify-end h-full shrink-0 max-w-full justify-self-end overflow-hidden rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side">
-        <div className="app-no-drag flex items-center justify-end gap-2 shrink-0 ps-1.5 pe-1.5 py-[3px] h-full">
+        <div className="app-no-drag flex items-center justify-end gap-1.5 shrink-0 ps-1.5 pe-1 py-1 h-full">
           <div className="hdr-group hidden @3xl:inline-flex">
           <button onClick={handleOpenFolderDialog} title={`${t('openFolder')} (Ctrl+O)`} aria-label={t('openFolder')} className="hdr-btn">
             <FolderOpen size={15} />
