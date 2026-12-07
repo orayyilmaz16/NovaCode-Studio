@@ -1240,12 +1240,12 @@ button.status-item:hover {
   to { opacity: 1; transform: none; }
 }
 @keyframes awPanelOut { to { opacity: 0; transform: translateY(-8px) scale(0.97); } }
-@keyframes awItemIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+@keyframes awItemIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .aw-backdrop { animation: lmBackdropIn var(--dur-slow) ease both; }
 .aw-backdrop[data-closing="true"] { animation: lmBackdropOut var(--dur-base) ease both; }
 .aw-panel {
   --aw-top: calc(var(--frame) * 2 + 2.25rem + 4px);
-  top: var(--aw-top); left: 50%; translate: -50% 0;
+  inset: var(--aw-top) 0 auto 0; margin-inline: auto;
   width: min(980px, calc(100vw - 16px));
   height: min(740px, calc(100dvh - var(--aw-top) - 32px));
   transform-origin: top center;
@@ -1267,4 +1267,26 @@ button.status-item:hover {
 @media (prefers-reduced-motion: reduce) {
   .aw-backdrop, .aw-panel, .aw-in { animation: none !important; }
   .aw-panel, .aw-rail { transition: none; }
+}
+
+/* Başlıktaki yapay zekâ / ajan düğmeleri: arama hapından ayrı kapsül; üzerine gelince (ya da odakta) etiketi yaylanarak açılır */
+.hdr-ai-btn {
+  display: inline-grid; grid-template-columns: 28px 0fr; align-items: center;
+  margin-inline-start: var(--frame); width: auto; overflow: hidden; cursor: default;
+  transition: grid-template-columns var(--dur-slow) var(--ease-spring), margin var(--dur-slow) var(--ease-inout), opacity var(--dur-base) ease,
+    border-color var(--dur-base) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+.hdr-ai-btn:hover, .hdr-ai-btn:focus-visible, .hdr-ai-btn[data-active="true"]:hover { grid-template-columns: 28px 1fr; border-color: color-mix(in srgb, var(--color-indigo-400) 45%, var(--color-nv-border)); }
+.hdr-ai-btn:active { transform: scale(0.96); }
+.hdr-ai-btn:focus-visible { outline: 2px solid var(--color-indigo-400); outline-offset: 1px; }
+.hdr-ai-icon { width: 28px; height: 100%; display: flex; align-items: center; justify-content: center; }
+.hdr-ai-label {
+  min-width: 0; overflow: hidden; white-space: nowrap; font-size: 12px; opacity: 0; translate: -6px 0; padding-inline-end: 0;
+  transition: opacity var(--dur-base) ease, translate var(--dur-slow) var(--ease-out-soft), padding var(--dur-slow) var(--ease-out-soft);
+}
+.hdr-ai-btn:hover .hdr-ai-label, .hdr-ai-btn:focus-visible .hdr-ai-label { opacity: 1; translate: 0 0; padding-inline-end: 10px; transition-delay: calc(var(--hover-delay) * 0.5); }
+.hdr-ai-btn[data-hidden="true"] { grid-template-columns: 0px 0fr; margin-inline-start: 0; width: 0; opacity: 0; border-width: 0; pointer-events: none; }
+:dir(rtl) .hdr-ai-label { translate: 6px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hdr-ai-btn, .hdr-ai-label { transition: none; }
 }

@@ -10,6 +10,9 @@ export const AGENT_WIN_TEXT = {
   agentWinOpen: {
     tr: "Ajan penceresini aç", en: "Open agent window", de: "Agentenfenster öffnen", ru: "Открыть окно агента", ar: "فتح نافذة الوكيل", es: "Abrir ventana del agente", fr: "Ouvrir la fenêtre de l’agent", az: "Agent pəncərəsini aç",
   },
+  agentWinOpenIn: {
+    tr: "Ajanlarda aç", en: "Open in Agents", de: "In Agenten öffnen", ru: "Открыть в агентах", ar: "فتح في الوكلاء", es: "Abrir en Agentes", fr: "Ouvrir dans Agents", az: "Agentlərdə aç",
+  },
   agentWinDock: {
     tr: "Yan panele al", en: "Dock to side panel", de: "In Seitenleiste andocken", ru: "Закрепить в боковой панели", ar: "تثبيت في اللوحة الجانبية", es: "Acoplar al panel lateral", fr: "Ancrer au panneau latéral", az: "Yan panelə yerləşdir",
   },

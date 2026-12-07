@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 13:39 · auto/20261207-092529
+<!-- sig:c3JjL0FwcC50c3gsc3JjL2kxOG4vdWlUZXh0QWdl -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
+- Kod (3): `src/App.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/style.css`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 13:34 · auto/20261207-092529
 <!-- sig:ZWxlY3Ryb24vYWkvYWkuY2pzLHNjcmlwdHMvdGVz -->
 - Alan: [[actions/ai-assistant|ai-assistant]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
@@ -274,11 +281,4 @@
 - Alan: [[testing]], [[debugging]], [[extensions]], [[git-github]], [[ui-design]], [[i18n]]
 - Kod (8): `scripts/tests/sidebar-responsive.test.cjs`, `src/components/DebugPanel.tsx`, `src/components/ExtensionsPanel.tsx`, `src/components/GitPanel.tsx`, `src/components/McpPanel.tsx`, `src/components/SearchPanel.tsx`, `src/i18n/uiTextMcp.ts`, `src/components/SidebarSection.tsx`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 04.12.2026 19:18 · auto/20261204-154358
-<!-- sig:c2NyaXB0cy90ZXN0cy9zZWFyY2gtcGFuZWwudGVz -->
-- Alan: [[testing]], [[ui-design]], [[extensions]], [[explorer]]
-- Kod (8): `scripts/tests/search-panel.test.cjs`, `src/App.tsx`, `src/components/ExtensionsPanel.tsx`, `src/components/FileTree.tsx`, `src/components/McpPanel.tsx`, `src/components/ResizeHandle.tsx`, `src/components/SearchPanel.tsx`, `scripts/tests/sidebar-responsive.test.cjs`
-- Belge (3): `CHANGELOG.md`, `docs/brain/actions/search-palette.md`, `docs/brain/actions/ui-design.md`
 - Durum: ✓ belgelendi

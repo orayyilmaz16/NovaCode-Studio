@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Yapay zekâ ve ajan düğmeleri arama hapından ayrıldı:** Başlıkta arama hapının yanında, hapa bağlı olmayan iki ayrı kapsül olarak durur (VS Code gibi). Üzerine gelince ya da odaklanınca etiketi ("Ajanlarda aç" vb.) yaylanarak açılır, simge döner; "Yapay zekâ düğmesi" ayarıyla birlikte animasyonlu gizlenir.
 - [feat] **Ajan penceresi:** Başlıktaki yapay zekâ düğmesinin yanındaki yeni düğmeyle (ya da komut paletinden) yaylanarak açılan yüzen Ajan penceresi. Ajan modunda sohbet, oturumlar, araçlar ve MCP aynı motorla çalışır; yan şerit modeli, otonomiyi ve MCP sunucularını (başlat/yeniden başlat) gösterir. Büyüt/küçült, yan panele al, kapat (X/Esc). Dar ekranda tam ekran kâğıt, şerit çekmece olur. Yan panelle aynı sohbet deposunu paylaştığı için ikisi birlikte açık kalmaz.
 - [fix] **Ajan dosya yolu denetimi:** `..a.txt` gibi `..` ile başlayan geçerli dosya adları artık yanlışlıkla "klasör dışı" sayılmaz; `../x` kaçışları yine engellenir.
 - [fix] **Palet X düğmesi başlık üstünde basılıyor:** Palet ya da Düzeni özelleştir açıkken başlığın sürükleme bölgesi kapatılır; üstüne binen X ve tüm düğmeler tam ekran ve tarayıcıda da tıklanır.
@@ -25,6 +26,7 @@
 
 ### en
 
+- [improve] **AI and agent buttons split from the search pill:** In the title bar they now sit next to the search pill as two separate capsules, not attached to it (like VS Code). On hover or focus the label ("Open in Agents", etc.) springs open and the icon turns; they hide with animation together with the "AI button" setting.
 - [feat] **Agent window:** A floating Agent window opens with a spring animation from the new button next to the AI button (or the command palette). Chat, sessions, tools and MCP run on the same agent engine; a side rail shows the model, autonomy and MCP servers (start/restart). Maximize/restore, dock to side panel, close (X/Esc). On narrow screens it becomes a full-screen sheet and the rail a drawer. It shares the chat store with the side panel, so they never stay open together.
 - [fix] **Agent file path check:** Valid file names starting with `..` such as `..a.txt` are no longer wrongly treated as outside the folder; `../x` escapes are still blocked.
 - [fix] **Palette X clickable over the title bar:** While the palette or Customize Layout is open the title bar drag region is disabled, so the X and all buttons overlapping it are clickable in fullscreen and browser views too.

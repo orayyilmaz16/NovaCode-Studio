@@ -2340,7 +2340,8 @@ export function App() {
           {menuBarVisible && <MenuBar menus={menus} compact={compactMenu} />}
         </div>
 
-        {/* Orta: VS Code komut merkezi gibi tek hap: solda arama / proje alanı, en sağda ayrı bölmede yapay zekâ paneli düğmesi */}
+        {/* Orta: arama hapı; yanında hapa bağlı olmayan ayrı yapay zekâ ve ajan düğmeleri (üzerine gelince etiketi açılır, VS Code "Open in Agents" gibi) */}
+        <div className="app-no-drag flex items-center self-center min-w-0 max-w-full">
         <div className="cmd-pill app-no-drag flex items-stretch min-w-9 w-9 @xl:w-[clamp(180px,24cqw,340px)] h-7 self-center rounded-[var(--frame-r)] float-card bg-nv-side border border-nv-border overflow-hidden">
           <button
             onClick={() => { recordHabit('quickOpen'); setPalette(''); }}
@@ -2358,6 +2359,7 @@ export function App() {
             </span>
             <kbd className="cmd-kbd hidden @3xl:inline-flex ms-auto shrink-0">Ctrl P</kbd>
           </button>
+        </div>
           <button
             onClick={toggleAI}
             title={`${t('actAI')} (Ctrl+Shift+L)`}
@@ -2367,22 +2369,24 @@ export function App() {
             tabIndex={aiButtonVisible ? 0 : -1}
             data-active={aiOpen}
             data-hidden={!aiButtonVisible}
-            className={`ai-pill-btn hidden @xl:flex shrink-0 w-9 items-center justify-center border-s border-white/[0.09]`}
+            className="ai-pill-btn hdr-ai-btn hidden @xl:inline-grid float-card bg-nv-side border border-nv-border rounded-[var(--frame-r)] h-7"
           >
-            <Sparkles size={13} />
+            <span className="hdr-ai-icon"><Sparkles size={13} /></span>
+            <span className="hdr-ai-label">{t('actAI')}</span>
           </button>
           <button
             onClick={toggleAgent}
-            title={t('agentWinOpen')}
-            aria-label={t('agentWinOpen')}
+            title={t('agentWinOpenIn')}
+            aria-label={t('agentWinOpenIn')}
             aria-pressed={agentOpen}
             aria-hidden={!aiButtonVisible || undefined}
             tabIndex={aiButtonVisible ? 0 : -1}
             data-active={agentOpen}
             data-hidden={!aiButtonVisible}
-            className="ai-pill-btn hidden @xl:flex shrink-0 w-9 items-center justify-center border-s border-white/[0.09]"
+            className="ai-pill-btn hdr-ai-btn hidden @xl:inline-grid float-card bg-nv-side border border-nv-border rounded-[var(--frame-r)] h-7"
           >
-            <Bot size={14} />
+            <span className="hdr-ai-icon"><Bot size={14} /></span>
+            <span className="hdr-ai-label">{t('agentWinOpenIn')}</span>
           </button>
         </div>
 

@@ -92,7 +92,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2921 |
+| `src/App.tsx` | 2925 |
 | `src/main.tsx` | 38 |
 | `src/types.ts` | 724 |
 
@@ -237,7 +237,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 811 |
-| `src/i18n/uiTextAgentWin.ts` | 71 |
+| `src/i18n/uiTextAgentWin.ts` | 74 |
 | `src/i18n/uiTextAi.ts` | 696 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |
