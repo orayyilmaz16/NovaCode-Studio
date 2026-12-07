@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.19.11 | 07.12.2026 | patch | 1 new, 1 improved: Customize layout | [v1.19.11](../../release-notes/v1.19.11.md) |
 | v1.19.10 | 06.12.2026 | patch | 1 fix: Explorer shows hidden folders | [v1.19.10](../../release-notes/v1.19.10.md) |
 | v1.19.9 | 06.12.2026 | patch | 1 new: What's new welcome | [v1.19.9](../../release-notes/v1.19.9.md) |
 | v1.19.8 | 06.12.2026 | patch | 4 fix: CI stability | [v1.19.8](../../release-notes/v1.19.8.md) |
