@@ -4,11 +4,17 @@
 
 ### tr
 
-- [fix] **Tam ekran çalışır:** Masaüstü uygulamada F11 ve Düzen menüsündeki Tam ekran, ana süreçte reddedilen `fullscreen` izni yüzünden açılmıyordu; izin yalnız uygulamanın kendi penceresi için verildi.
-
 ### en
 
-- [fix] **Full screen works:** In the desktop app, F11 and the Layout menu Full screen did not open because the main process denied the `fullscreen` permission; it is now granted to the app window only.
+## 1.19.12 - 07.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Tam ekran çalışır:** Masaüstü uygulamada F11 ve Düzen menüsündeki Tam ekran, ana süreçte reddedilen `fullscreen` izni yüzünden açılmıyordu; izin yalnız uygulamanın kendi penceresi için verildi.
+
+### English
+#### Fixes
+- **Full screen works:** In the desktop app, F11 and the Layout menu Full screen did not open because the main process denied the `fullscreen` permission; it is now granted to the app window only.
 
 ## 1.19.11 - 07.12.2026
 <!-- level: patch -->
