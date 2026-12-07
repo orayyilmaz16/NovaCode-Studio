@@ -37,7 +37,7 @@ const app = read('src/App.tsx');
 ok(/const toggleAgent = /.test(app) && /agentOpen/.test(app), 'App: toggleAgent ve agentOpen var');
 ok(/showRightPanel === 'ai'\) setAgentOpen\(false\)/.test(app), 'yan panel AI açılınca ajan penceresi kapanır (sohbet deposu çakışmaz)');
 ok(/setShowRightPanel\(\(p\) => \(p === 'ai' \? null : p\)\)/.test(app), 'pencere açılınca yan panel AI kapanır');
-ok(/<AgentWindow /.test(app) && /preferAgent/.test(app), 'pencere AIAssistant\'ı ajan modunda barındırır');
+ok(/<AgentWindow\s/.test(app) && /preferAgent/.test(app), 'pencere AIAssistant\'ı ajan modunda barındırır');
 ok(/id: 'agentWin'/.test(app), 'komut paletinde girdi var');
 ok(/t\('agentWinOpen'\)/.test(app), 'başlıkta düğme var');
 

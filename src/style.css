@@ -1246,27 +1246,30 @@ button.status-item:hover {
 .aw-panel {
   --aw-top: calc(var(--frame) * 2 + 2.25rem + 4px);
   inset: var(--aw-top) 0 auto 0; margin-inline: auto;
-  width: min(980px, calc(100vw - 16px));
-  height: min(740px, calc(100dvh - var(--aw-top) - 32px));
+  width: calc(100vw - var(--frame) * 2); height: calc(100dvh - var(--aw-top) - var(--frame));
   transform-origin: top center;
   animation: awPanelIn var(--dur-enter) var(--ease-spring) both;
-  transition: width var(--dur-slow) var(--ease-inout), height var(--dur-slow) var(--ease-inout);
 }
-.aw-panel[data-max="true"] { width: calc(100vw - var(--frame) * 2); height: calc(100dvh - var(--aw-top) - var(--frame)); }
 .aw-backdrop[data-closing="true"] .aw-panel { animation: awPanelOut var(--dur-base) var(--ease-inout) both; }
 .aw-in { animation: awItemIn var(--dur-slow) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
 .aw-rail { transition: transform var(--dur-slow) var(--ease-out-soft), opacity var(--dur-slow) ease; }
 .aw-rail[data-open="false"] { display: none; }
-@container (max-width: 767px) {
+.aw-right { animation: awSideIn var(--dur-slow) var(--ease-out-soft) both; }
+@keyframes awSideIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+:dir(rtl) .aw-right { animation-name: awSideInRtl; }
+@keyframes awSideInRtl { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+.aw-box { border: 1px solid rgb(255 255 255 / 0.1); background: rgb(255 255 255 / 0.03); }
+.aw-dash { stroke-dashoffset: 0; animation: awDash 1.4s linear infinite; }
+@keyframes awDash { to { stroke-dashoffset: -10; } }
+@container (max-width: 895px) {
   .aw-rail[data-open="true"] { box-shadow: var(--float-shadow); }
 }
 @media (max-width: 768px) {
   .aw-panel { --aw-top: 8px; width: calc(100vw - 16px); height: calc(100dvh - 16px); border-radius: var(--r-lg); }
-  .aw-max-btn { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .aw-backdrop, .aw-panel, .aw-in { animation: none !important; }
-  .aw-panel, .aw-rail { transition: none; }
+  .aw-backdrop, .aw-panel, .aw-in, .aw-right, .aw-dash { animation: none !important; }
+  .aw-rail { transition: none; }
 }
 
 /* Başlıktaki yapay zekâ / ajan düğmeleri: arama hapından ayrı kapsül; üzerine gelince (ya da odakta) etiketi yaylanarak açılır */

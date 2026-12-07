@@ -2773,7 +2773,16 @@ export function App() {
 
       {agentOpen && !showLanding && (
         <LazyPanel>
-          <AgentWindow onClose={() => setAgentOpen(false)} onDock={() => { setShowRightPanel('ai'); }} onOpenMcp={() => pickSidebarForce('mcp')}>
+          <AgentWindow
+            onClose={() => setAgentOpen(false)}
+            onDock={() => { setShowRightPanel('ai'); }}
+            onOpenMcp={() => pickSidebarForce('mcp')}
+            onOpenSettings={() => openSettingsAt('ai')}
+            rootName={currentRootPath ? (currentRootPath.split(/[\/]/).filter(Boolean).pop() ?? '') : ''}
+            changes={gitStatus.files ?? []}
+            files={files}
+            onOpenFile={(p) => { setAgentOpen(false); void openFileAt(/^([a-zA-Z]:|[\/])/.test(p) ? p : `${currentRootPath}/${p}`); }}
+          >
             <AIAssistant
               preferAgent
               activeFile={activeView}

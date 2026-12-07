@@ -1,28 +1,74 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { Bot, Maximize2, Minimize2, PanelLeft, PanelRight, Play, PlugZap, RotateCw, ShieldCheck, X } from 'lucide-react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import {
+  Bot, Check, ChevronDown, ChevronRight, Circle, FileDiff, Files, FolderOpen, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap,
+  RotateCw, Settings, ShieldCheck, SlidersHorizontal, X,
+} from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import { useSettingValue } from '../services/SettingsContext';
 import { getMcpServers, refreshMcp, subscribeMcp, mcpAvailable } from '../services/mcpStore';
+import { loadSessions, type AiSession } from '../services/aiClient';
+import type { FileItem, GitFile } from '../types';
 
 interface Props {
-  /** Ajan sohbeti (AIAssistant); pencere yalnız çerçeve ve yan bilgi şeridini sağlar. */
+  /** Ajan sohbeti (AIAssistant); pencere çerçeveyi, yan gezintiyi ve sağ paneli sağlar. */
   children: ReactNode;
   onClose: () => void;
   /** Yan panele al: pencere kapanır, sağ panelde açılır. */
   onDock: () => void;
   onOpenMcp: () => void;
+  onOpenSettings: () => void;
+  /** Sağ panel verisi: çalışma klasörü adı, git değişiklikleri ve dosya ağacı. */
+  rootName: string;
+  changes: GitFile[];
+  files: FileItem[];
+  onOpenFile: (path: string) => void;
 }
 
-const MAX_KEY = 'nova.agentWin.max';
 const DOT = { ready: 'bg-emerald-500', starting: 'bg-amber-400', auth: 'bg-amber-400', error: 'bg-rose-500', stopped: 'bg-zinc-600' } as const;
+const LEFT_KEY = 'nova.agentWin.left';
+const RIGHT_KEY = 'nova.agentWin.right';
+const TIPS_KEY = 'nova.agentWin.tips';
+const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
+const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
+const stagger = (i: number) => ({ '--i': i } as CSSProperties);
+
+/** Sohbet motoru AIAssistant'tadır; pencere ile aralarındaki köprü pencere olaylarıdır (aynı depo, ek veri yolu yok). */
+function useAgentChats(): AiSession[] {
+  const [list, setList] = useState<AiSession[]>(() => loadSessions().filter((s) => s.mode === 'agent'));
+  useEffect(() => {
+    const h = () => setList(loadSessions().filter((s) => s.mode === 'agent'));
+    window.addEventListener('nova:ai-sessions', h);
+    return () => window.removeEventListener('nova:ai-sessions', h);
+  }, []);
+  return list.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+
+function FileRow({ item, depth, onOpen }: { item: FileItem; depth: number; onOpen: (p: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const folder = item.type === 'folder';
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => (folder ? setOpen((o) => !o) : item.path && onOpen(item.path))}
+        style={{ paddingInlineStart: 8 + depth * 12 }}
+        className="w-full h-[22px] flex items-center gap-1 pe-2 text-start text-[13px] text-zinc-300 hover:bg-white/[0.06] motion-press"
+      >
+        {folder ? (open ? <ChevronDown size={13} className="shrink-0 text-zinc-500" /> : <ChevronRight size={13} className="shrink-0 text-zinc-500 rtl:rotate-180" />) : <span className="w-[13px] shrink-0" />}
+        <span className="truncate">{item.name}</span>
+      </button>
+      {folder && open && item.children?.map((c) => <FileRow key={c.id} item={c} depth={depth + 1} onOpen={onOpen} />)}
+    </>
+  );
+}
 
 /**
- * VS Code "Agents" penceresi gibi başlıktaki düğmeden açılan, yaylanarak beliren yüzen pencere.
- * Soldaki şerit model, otonomi ve MCP sunucularını gösterir; dar ekranda şerit çekmece olur, pencere tam ekran kâğıda dönüşür.
- * Sohbet motoru ve oturumlar AIAssistant'tadır (aynı depo): pencere yalnız çerçevedir.
+ * VS Code "Agents" penceresi: başlıktaki düğmeden yaylanarak açılan tam alan.
+ * Sol: yeni oturum, sohbetler, başlangıç adımları, özelleştirme. Orta: karşılama + sohbet (AIAssistant). Sağ: Değişiklikler / Dosyalar.
+ * Dar ekranda sol ve sağ şerit çekmece olur.
  */
-export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp }: Props) {
+export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, changes, files, onOpenFile }: Props) {
   const [closing, setClosing] = useState(false);
   const timer = useRef<number>(0);
   const close = (after?: () => void) => {
@@ -37,22 +83,46 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp }
     return () => document.documentElement.removeAttribute('data-overlay-open');
   }, []);
 
-  const [max, setMax] = useState(() => { try { return localStorage.getItem(MAX_KEY) === '1'; } catch { return false; } });
-  const toggleMax = () => setMax((m) => { const v = !m; try { localStorage.setItem(MAX_KEY, v ? '1' : '0'); } catch { /* depolama kapalı */ } return v; });
-  const [rail, setRail] = useState(() => typeof window === 'undefined' || window.innerWidth >= 900);
+  const wide = typeof window === 'undefined' || window.innerWidth >= 1100;
+  const [left, setLeft] = useState(() => flag(LEFT_KEY, wide));
+  const [right, setRight] = useState(() => flag(RIGHT_KEY, wide));
+  const [tab, setTab] = useState<'changes' | 'files'>('changes');
+  const [tips, setTips] = useState(() => flag(TIPS_KEY, true));
+  const [tipsOpen, setTipsOpen] = useState(true);
+  const [seen, setSeen] = useState({ changes: false, files: false });
+  const toggleLeft = () => setLeft((v) => { save(LEFT_KEY, !v); return !v; });
+  const toggleRight = () => setRight((v) => { save(RIGHT_KEY, !v); return !v; });
+  const pickTab = (k: 'changes' | 'files') => { setTab(k); setRight(true); save(RIGHT_KEY, true); setSeen((s) => ({ ...s, [k]: true })); };
 
+  const chats = useAgentChats();
+  const hasChat = chats.length > 0;
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
   const model = String(useSettingValue('aiAgentModel') || '');
   const autonomy = String(useSettingValue('aiAgentAutonomy') || 'ask');
   const autoLabel = autonomy === 'auto' ? t('agentWinAutoAuto') : autonomy === 'edits' ? t('agentWinAutoEdits') : t('agentWinAutoAsk');
+  const [overview, setOverview] = useState(false);
 
   const runServer = (id: string, state: string) => {
     const api = window.electronAPI?.mcp;
     if (!api) return;
     void (state === 'error' || state === 'ready' ? api.restart(id) : api.start(id)).then(() => refreshMcp()).catch(() => undefined);
   };
+  const newChat = () => window.dispatchEvent(new CustomEvent('nova:ai-new'));
+  const openChat = (id: string) => window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id }));
+
+  const steps = [
+    { k: 's1', label: t('agentWinStep1'), hint: t('agentWinStep1Hint'), done: hasChat },
+    { k: 's2', label: t('agentWinStep2'), hint: t('agentWinStep2Hint'), done: servers.length > 0 },
+    { k: 's3', label: t('agentWinStep3'), hint: t('agentWinStep3Hint'), done: seen.changes },
+    { k: 's4', label: t('agentWinStep4'), hint: t('agentWinStep4Hint'), done: seen.files },
+    { k: 's5', label: t('agentWinStep5'), hint: t('agentWinStep5Hint'), done: !!model },
+  ];
+  const doneCount = steps.filter((s) => s.done).length;
+  const [stepOpen, setStepOpen] = useState(0);
 
   const iconBtn = 'size-7 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press';
+  const navBtn = 'w-full h-7 flex items-center gap-2 px-2 rounded-md text-[13px] text-zinc-300 hover:bg-white/[0.06] motion-press';
+  const secTitle = 'px-2 text-[11px] uppercase tracking-wide text-zinc-500 mb-1';
 
   return (
     <div className="aw-backdrop fixed inset-0 z-[205] app-no-drag pointer-events-none" data-closing={closing}>
@@ -60,45 +130,94 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp }
         role="dialog"
         aria-modal="false"
         aria-label={t('agentWinTitle')}
-        data-max={max}
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => { if (e.key === 'Escape' && !e.defaultPrevented && (e.target as HTMLElement).tagName !== 'TEXTAREA') { e.stopPropagation(); close(); } }}
         className="aw-panel @container float-card pointer-events-auto absolute flex flex-col rounded-[var(--r-lg)] border border-nv-border bg-nv-side overflow-hidden text-[13px] text-zinc-200"
       >
+        {/* Üst çubuk */}
         <div className="flex items-center gap-1 h-10 px-1.5 shrink-0 border-b border-white/[0.08]">
-          <button type="button" onClick={() => setRail((r) => !r)} title={t('agentWinRail')} aria-label={t('agentWinRail')} aria-pressed={rail} className={iconBtn}><PanelLeft size={15} /></button>
+          <button type="button" onClick={toggleLeft} title={t('agentWinRail')} aria-label={t('agentWinRail')} aria-pressed={left} className={iconBtn}><PanelLeft size={15} /></button>
           <Bot size={15} className="text-indigo-300 ms-1 shrink-0" />
           <span className="font-medium text-zinc-100 truncate min-w-0 ms-1">{t('agentWinTitle')}</span>
+          {rootName && <span className="truncate min-w-0 text-[12px] text-zinc-500 ms-2 hidden @xl:inline">{rootName}</span>}
           <span className="flex-1" />
           <button type="button" onClick={() => close(onDock)} title={t('agentWinDock')} aria-label={t('agentWinDock')} className={iconBtn}><PanelRight size={15} /></button>
-          <button type="button" onClick={toggleMax} title={max ? t('agentWinRestore') : t('agentWinMaximize')} aria-label={max ? t('agentWinRestore') : t('agentWinMaximize')} className={`${iconBtn} aw-max-btn`}>{max ? <Minimize2 size={14} /> : <Maximize2 size={14} />}</button>
+          <button type="button" onClick={toggleRight} title={t('agentWinSide')} aria-label={t('agentWinSide')} aria-pressed={right} className={iconBtn}><FileDiff size={15} /></button>
           <button type="button" onClick={() => close()} title={t('layoutClose')} aria-label={t('layoutClose')} className={iconBtn}><X size={16} /></button>
         </div>
 
         <div className="relative flex flex-1 min-h-0">
-          {rail && <div className="aw-scrim @3xl:hidden absolute inset-0 z-10 bg-black/30 animate-fade-in" onClick={() => setRail(false)} aria-hidden />}
+          {(left || right) && <div className="aw-scrim @4xl:hidden absolute inset-0 z-10 bg-black/30 animate-fade-in" onClick={() => { setLeft(false); setRight(false); }} aria-hidden />}
+
+          {/* Sol gezinme */}
           <aside
             aria-label={t('agentWinAgent')}
-            data-open={rail}
-            className="aw-rail absolute inset-y-0 start-0 z-20 @3xl:static @3xl:z-auto w-[min(260px,85%)] @3xl:w-60 shrink-0 flex flex-col gap-3 overflow-y-auto p-3 border-e border-white/[0.08] bg-nv-side"
+            data-open={left}
+            className="aw-rail absolute inset-y-0 start-0 z-20 @4xl:static @4xl:z-auto w-[min(260px,85%)] @4xl:w-60 shrink-0 flex flex-col gap-3 overflow-y-auto p-2 border-e border-white/[0.08] bg-nv-side"
           >
-            <section className="aw-in" style={{ '--i': 0 } as React.CSSProperties}>
-              <div className="text-[11px] uppercase tracking-wide text-zinc-500 mb-1.5">{t('agentWinAgent')}</div>
-              <dl className="space-y-1.5 text-[12px]">
-                <div><dt className="text-zinc-500">{t('agentWinModel')}</dt><dd className="truncate text-zinc-200" title={model}>{model || '—'}</dd></div>
-                <div><dt className="text-zinc-500">{t('agentWinAutonomy')}</dt><dd className="text-zinc-200">{autoLabel}</dd></div>
-              </dl>
-              <p className="mt-2 flex items-start gap-1.5 text-[11px] text-zinc-500"><ShieldCheck size={12} className="mt-0.5 shrink-0 text-emerald-400" />{t('agentWinLocal')}</p>
+            <button type="button" onClick={newChat} className="aw-in w-full h-8 flex items-center gap-2 px-2 rounded-md text-[13px] text-zinc-100 hover:bg-white/[0.08] motion-press" style={stagger(0)}>
+              <Plus size={15} />{t('agentWinNew')}
+            </button>
+
+            <section className="aw-in min-h-0" style={stagger(1)}>
+              <div className={secTitle}>{t('agentWinChats')}</div>
+              {!hasChat && <div className="px-2 text-[12px] text-zinc-500">{t('agentWinChatsNone')}</div>}
+              <ul className="space-y-0.5 max-h-56 overflow-y-auto">
+                {chats.slice(0, 30).map((s, i) => (
+                  <li key={s.id} className="aw-in" style={stagger(i + 2)}>
+                    <button type="button" onClick={() => openChat(s.id)} title={s.title} className={navBtn}>
+                      <MessageSquare size={13} className="shrink-0 text-zinc-500" /><span className="truncate">{s.title || t('agentWinUntitled')}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </section>
 
-            <section className="aw-in" style={{ '--i': 1 } as React.CSSProperties}>
-              <div className="text-[11px] uppercase tracking-wide text-zinc-500 mb-1.5 flex items-center gap-1.5"><PlugZap size={12} />{t('agentWinMcp')}</div>
-              {(!mcpAvailable() || servers.length === 0) && <div className="text-[12px] text-zinc-500">{t('agentWinMcpNone')}</div>}
+            <span className="flex-1" />
+
+            {tips && (
+              <section className="aw-in rounded-md border border-white/[0.08] bg-white/[0.02]" style={stagger(3)}>
+                <div className="flex items-center gap-1 h-8 ps-2 pe-1">
+                  <button type="button" onClick={() => setTipsOpen((o) => !o)} aria-expanded={tipsOpen} className="flex items-center gap-1.5 flex-1 min-w-0 text-start text-[12px] text-zinc-200 motion-press">
+                    {tipsOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} className="rtl:rotate-180" />}
+                    <span className="truncate">{t('agentWinTips')}</span>
+                    <span className="text-zinc-500 shrink-0">{doneCount} / {steps.length}</span>
+                  </button>
+                  <button type="button" onClick={() => { setTips(false); save(TIPS_KEY, false); }} title={t('agentWinTipsHide')} aria-label={t('agentWinTipsHide')} className="size-6 flex items-center justify-center rounded text-zinc-500 hover:bg-white/10 hover:text-zinc-200 motion-press"><X size={13} /></button>
+                </div>
+                {tipsOpen && (
+                  <ul className="px-2 pb-2 space-y-0.5">
+                    {steps.map((s, i) => (
+                      <li key={s.k}>
+                        <button type="button" onClick={() => setStepOpen(i)} className="w-full flex items-center gap-2 h-7 text-start text-[12.5px] text-zinc-200 hover:text-white motion-press">
+                          {s.done ? <Check size={14} className="shrink-0 text-emerald-400" /> : <Circle size={14} className="shrink-0 text-zinc-500" />}
+                          <span className={`truncate ${s.done ? 'text-zinc-500 line-through' : ''}`}>{s.label}</span>
+                        </button>
+                        {stepOpen === i && <p className="aw-in ps-6 pb-1.5 text-[12px] leading-snug text-zinc-500">{s.hint}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
+
+            <section className="aw-in" style={stagger(4)}>
+              <div className={secTitle}>{t('agentWinCustom')}</div>
+              <button type="button" onClick={() => setOverview((o) => !o)} aria-expanded={overview} className={navBtn}><SlidersHorizontal size={14} className="text-zinc-500" />{t('agentWinOverview')}</button>
+              {overview && (
+                <div className="aw-in mx-2 mb-1 mt-0.5 space-y-1.5 text-[12px]">
+                  <div><div className="text-zinc-500">{t('agentWinModel')}</div><div className="truncate text-zinc-200" title={model}>{model || '—'}</div></div>
+                  <div><div className="text-zinc-500">{t('agentWinAutonomy')}</div><div className="text-zinc-200">{autoLabel}</div></div>
+                  <p className="flex items-start gap-1.5 text-zinc-500"><ShieldCheck size={12} className="mt-0.5 shrink-0 text-emerald-400" />{t('agentWinLocal')}</p>
+                </div>
+              )}
+              <div className={`${navBtn} cursor-default hover:bg-transparent`}><PlugZap size={14} className="text-zinc-500" /><span className="flex-1 truncate">{t('agentWinMcp')}</span><span className="text-[11px] text-zinc-500">{servers.length}</span></div>
+              {(!mcpAvailable() || servers.length === 0) && <div className="ps-8 pe-2 pb-1 text-[12px] text-zinc-500">{t('agentWinMcpNone')}</div>}
               <ul className="space-y-0.5">
-                {servers.map((s, i) => (
-                  <li key={s.id} className="aw-in flex items-center gap-2 h-8 px-1.5 rounded-md hover:bg-white/[0.06]" style={{ '--i': i + 2 } as React.CSSProperties}>
+                {servers.map((s) => (
+                  <li key={s.id} className="flex items-center gap-2 h-7 ps-8 pe-1 rounded-md hover:bg-white/[0.06]">
                     <span className={`size-2 rounded-full shrink-0 ${DOT[s.state] ?? DOT.stopped}`} aria-hidden />
-                    <span className="truncate min-w-0 flex-1" title={s.error || s.name}>{s.name}</span>
+                    <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{s.name}</span>
                     {s.state === 'ready' && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
                     {!s.disabled && s.trusted && s.state !== 'starting' && (
                       <button type="button" onClick={() => runServer(s.id, s.state)} title={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} aria-label={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
@@ -108,11 +227,73 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp }
                   </li>
                 ))}
               </ul>
-              <button type="button" onClick={() => { close(onOpenMcp); }} className="mt-2 w-full h-8 rounded-md border border-white/[0.1] text-[12px] text-zinc-300 hover:bg-white/[0.06] motion-press">{t('agentWinMcpManage')}</button>
+              <button type="button" onClick={() => close(onOpenMcp)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinMcpManage')}</button>
+              <button type="button" onClick={() => close(onOpenSettings)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinSettings')}</button>
             </section>
           </aside>
 
-          <div className="aw-main flex-1 min-w-0 min-h-0 flex flex-col">{children}</div>
+          {/* Orta: karşılama + sohbet */}
+          <main className="aw-main flex-1 min-w-0 min-h-0 flex flex-col">
+            {!hasChat && (
+              <div className="aw-hero flex-1 min-h-0 flex flex-col items-center justify-center gap-6 px-4 overflow-hidden">
+                <div className="aw-in flex items-center gap-3 @2xl:gap-6 w-full max-w-[640px]" style={stagger(0)} aria-hidden>
+                  <div className="aw-mini flex-1 rounded-md border border-white/[0.1] bg-white/[0.02]">
+                    <div className="px-2 py-1 text-[11px] text-zinc-400 border-b border-white/[0.08]">{t('agentWinEditorWin')}</div>
+                    <div className="p-2"><div className="aw-box h-14 rounded-sm" /></div>
+                  </div>
+                  <svg width="36" height="8" viewBox="0 0 36 8" className="shrink-0 text-zinc-600"><line x1="0" y1="4" x2="30" y2="4" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 3" className="aw-dash" /><path d="M30 1l5 3-5 3z" fill="currentColor" /></svg>
+                  <div className="aw-mini flex-[1.6] rounded-md border border-white/[0.1] bg-white/[0.02]">
+                    <div className="px-2 py-1 text-[11px] text-zinc-400 border-b border-white/[0.08]">{t('agentWinAgentsWin')}</div>
+                    <div className="p-2 grid grid-cols-3 gap-1.5">{[0, 1, 2].map((i) => <div key={i} className="aw-box aw-in h-14 rounded-sm" style={stagger(i + 2)} />)}</div>
+                  </div>
+                </div>
+                <h2 className="aw-in text-[22px] font-semibold text-zinc-100 text-center" style={stagger(5)}>{t('agentWinCook')}</h2>
+              </div>
+            )}
+            <div className={hasChat ? 'flex-1 min-h-0 flex flex-col' : 'shrink-0 h-[min(46%,360px)] min-h-[220px] flex flex-col w-full max-w-[760px] mx-auto'}>{children}</div>
+          </main>
+
+          {/* Sağ panel: Değişiklikler / Dosyalar */}
+          <aside
+            aria-label={t('agentWinSide')}
+            data-open={right}
+            className="aw-rail aw-right absolute inset-y-0 end-0 z-20 @4xl:static @4xl:z-auto w-[min(300px,85%)] @4xl:w-72 shrink-0 flex border-s border-white/[0.08] bg-nv-side"
+          >
+            <div className="flex-1 min-w-0 flex flex-col">
+              <div role="tablist" className="flex items-center gap-1 h-9 px-1.5 shrink-0 border-b border-white/[0.08]">
+                {([['changes', FileDiff, t('agentWinChanges')], ['files', Files, t('agentWinFiles')]] as const).map(([k, Icon, label]) => (
+                  <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => pickTab(k)} className={`h-7 px-2 flex items-center gap-1.5 rounded text-[12.5px] motion-press ${tab === k ? 'bg-white/[0.08] text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>
+                    <Icon size={13} />{label}{k === 'changes' && changes.length > 0 && <span className="text-[11px] text-zinc-500">{changes.length}</span>}
+                  </button>
+                ))}
+              </div>
+              <div className="flex-1 min-h-0 overflow-y-auto py-1" role="tabpanel">
+                {tab === 'changes' && (
+                  changes.length === 0
+                    ? <div className="aw-in px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNoChanges')}</div>
+                    : changes.map((f, i) => {
+                      const letter = f.untracked ? 'U' : f.worktree || f.index || 'M';
+                      const name = f.path.split('/').pop() ?? f.path;
+                      return (
+                        <button key={f.path} type="button" onClick={() => onOpenFile(f.path)} title={f.path} className="aw-in w-full h-[26px] flex items-center gap-2 px-3 text-start hover:bg-white/[0.06] motion-press" style={stagger(Math.min(i, 12))}>
+                          <span className="truncate flex-1 text-[13px] text-zinc-200">{name}</span>
+                          <span className="truncate max-w-[40%] text-[11px] text-zinc-500">{f.path.slice(0, f.path.length - name.length).replace(/\/$/, '')}</span>
+                          <span className={`w-4 text-center text-[11px] font-medium ${letter === 'D' ? 'text-rose-400' : letter === 'U' || letter === 'A' ? 'text-emerald-400' : 'text-amber-300'}`}>{letter}</span>
+                        </button>
+                      );
+                    })
+                )}
+                {tab === 'files' && (
+                  files.length === 0
+                    ? <div className="px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNeedFolder')}</div>
+                    : <>
+                      <div className="flex items-center gap-1.5 h-[22px] px-2 text-[13px] text-zinc-100 font-medium"><FolderOpen size={13} className="text-zinc-500" /><span className="truncate">{rootName}</span></div>
+                      {files.map((f) => <FileRow key={f.id} item={f} depth={1} onOpen={onOpenFile} />)}
+                    </>
+                )}
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </div>

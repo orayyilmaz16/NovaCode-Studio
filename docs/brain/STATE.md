@@ -92,16 +92,16 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2925 |
+| `src/App.tsx` | 2934 |
 | `src/main.tsx` | 38 |
 | `src/types.ts` | 724 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 886 |
+| `src/components/AIAssistant.tsx` | 895 |
 | `src/components/AccordionMenu.tsx` | 187 |
-| `src/components/AgentWindow.tsx` | 120 |
+| `src/components/AgentWindow.tsx` | 301 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -169,7 +169,7 @@
 |---|---|
 | `src/services/SettingsContext.tsx` | 255 |
 | `src/services/aiBridge.ts` | 13 |
-| `src/services/aiClient.ts` | 253 |
+| `src/services/aiClient.ts` | 254 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
@@ -237,7 +237,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 811 |
-| `src/i18n/uiTextAgentWin.ts` | 74 |
+| `src/i18n/uiTextAgentWin.ts` | 152 |
 | `src/i18n/uiTextAi.ts` | 696 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |

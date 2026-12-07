@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 07.12.2026 (35): Ajan penceresi VS Code Agents düzenine çevrildi (3 sütun: sol gezinme/sohbetler/başlarken, orta karşılama+AIAssistant, sağ Değişiklikler/Dosyalar). Köprü olayları: `nova:ai-new`, `nova:ai-open`, `nova:ai-sessions` (saveSessions yayar). 8 dil metin eklendi. tsc + vite build temiz; gözle/Electron'da denenmedi.
 - 07.12.2026 (34): YZ + Ajan düğmeleri arama hapından ayrıldı (`.hdr-ai-btn`, hover'da etiket açılır, `agentWinOpenIn` 8 dil). tsc/ilgili testler temiz; gözle denenmedi.
 - 07.12.2026 (33): Ajan penceresi eklendi (`AgentWindow.tsx`, `uiTextAgentWin.ts`, `.aw-*` CSS, App `toggleAgent`), `agent-window.test.cjs`. Güvenlik taraması: ai/mcp/ipc/secrets/trust/netguard testleri yeşil, npm audit 0; `resolveInRoot` `..a.txt` yanlış engelini düzeltti (kaçışlar hâlâ kapalı). tsc + vite build temiz. Gözle/paketli Electron'da denenmedi; uzak sağlayıcı eklenmedi (karar).
 - 07.12.2026 (32): `app-no-drag` yetmedi (sürükleme bölgesi OS düzeyinde, animasyonlu üst katmanı yok sayabiliyor). Palet/LayoutMenu açıkken `<html data-overlay-open>`; `style.css` o durumda `.app-drag`ı no-drag yapar. tsc temiz; Electron'da gözle denenmedi.

@@ -442,6 +442,15 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     setImages([]);
   };
 
+  // Ajan penceresi (sol gezinme) yeni oturum açar veya var olanı seçer
+  const startNewRef = useRef(startNew); startNewRef.current = startNew;
+  useEffect(() => {
+    const onNew = () => startNewRef.current();
+    const onOpen = (e: Event) => { const id = (e as CustomEvent<string>).detail; if (typeof id === 'string' && sessionsRef.current.some((x) => x.id === id)) { setActiveId(id); stick.current = true; } };
+    window.addEventListener('nova:ai-new', onNew); window.addEventListener('nova:ai-open', onOpen);
+    return () => { window.removeEventListener('nova:ai-new', onNew); window.removeEventListener('nova:ai-open', onOpen); };
+  }, []);
+
   const deleteById = (id: string) => {
     // Yanıtı akan sohbet silinecekse önce durdurulur (takılı/yavaş yanıt silmeyi engellemesin)
     if (runRef.current?.sessionId === id) { void api?.cancel(runRef.current.runId); runRef.current = null; setBusy(false); }
