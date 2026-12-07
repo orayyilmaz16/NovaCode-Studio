@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 10:42 · auto/20261206-174824
+<!-- sig:c2NyaXB0cy9jaGVjay12ZXJzaW9uLm1qcyxzcmMv -->
+- Alan: [[actions/versioning|versioning]], [[actions/ui-design|ui-design]]
+- Kod (3): `scripts/check-version.mjs`, `src/services/monacoShim.ts`, `src/types.ts`
+- Belge (2): `AGENT.md`, `docs/brain/DECISIONS.md`
+- Durum: ⚠ eksik belge: CHANGELOG.md
+
 ## 06.12.2026 20:48 · auto/20261206-171537
 <!-- sig:c2NyaXB0cy9vYnNpZGlhbi1jaGVjay5tanMsfCxB -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ai-assistant|ai-assistant]], [[security-kvkk]], [[i18n]], [[ui-design]], [[settings]], [[motion]], [[testing]]
 - Kod (10): `electron-ai.cjs`, `electron-preload.cjs`, `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`, `src/services/aiClient.ts`, `src/services/settingsSchema.json`, `src/style.css`, `src/types.ts`, `scripts/tests/ai-insight.test.cjs`, `src/services/personaLang.ts`
 - Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/security-kvkk.md`
-- Durum: ✓ belgelendi
-
-## 04.12.2026 09:46 · main
-<!-- sig:ZWxlY3Ryb24tYWkuY2pzLHNyYy9jb21wb25lbnRz -->
-- Alan: [[actions/ai-assistant|ai-assistant]], [[i18n]], [[settings]], [[motion]], [[ui-design]], [[testing]]
-- Kod (7): `electron-ai.cjs`, `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`, `src/services/settingsSchema.json`, `src/style.css`, `src/types.ts`, `scripts/tests/ai-persona.test.cjs`
-- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/motion.md`
 - Durum: ✓ belgelendi

@@ -549,3 +549,6 @@ Karar: depo kökü Obsidian kasası; ayarlar `.obsidian/` (yalnız `app.json`, `
 
 ## 06.12.2026 — Gezgin gizli klasörleri gösterir; kasada her şey görünür (kurucu isteği)
 Karar: IGNORED_DIRS ve .gitignore klasörleri ağaçta soluk ve tembel (açılınca) yüklenir; Obsidian'da yalnız gizli dosyalar gizlenir (node_modules/dist/release/.git performans için dışarıda). Gerekçe: VS Code uyumu, neyin takip dışı olduğu belli olsun. KVKK: yeni veri akışı yok.
+
+## 07.12.2026 — Vite yapılandırması .mts
+Karar: `vite.config.ts` → `vite.config.mts`. Gerekçe: paket CommonJS (`"type"` yok), dosya ESM yazıyor; Vite 8 `configLoader: native` uyarısı verdi, gelecek büyük sürümde yükleme kırılacaktı. `"type": "module"` eklenmedi (`.cjs` Electron dosyalarını ve betikleri etkilerdi). `check-version.mjs` yeni adı okur.

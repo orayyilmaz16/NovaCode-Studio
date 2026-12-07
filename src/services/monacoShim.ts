@@ -1,4 +1,4 @@
-// y-monaco, Monaco'yu npm'den ikinci kez paketlemesin diye Vite'ta bu dosyaya yönlendirilir (vite.config.ts).
+// y-monaco, Monaco'yu npm'den ikinci kez paketlemesin diye Vite'ta bu dosyaya yönlendirilir (vite.config.mts).
 // Uygulama Monaco'yu zaten yerel ./vs dosyalarından yükler ve global `monaco` nesnesi oluşur.
 // Burada yalnız y-monaco'nun çalışma zamanında kullandığı üyeler, o global nesneye yönlendirilir.
 type MonacoGlobal = {

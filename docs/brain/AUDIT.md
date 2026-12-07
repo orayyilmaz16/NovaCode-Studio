@@ -1,7 +1,7 @@
 <!-- Bu dosya scripts/audit-scan.mjs tarafından otomatik üretilir; elle düzenleme. -->
 # Denetim raporu (otomatik)
 
-Son tarama: 06.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da haftalık/her push'ta) · Derin/elle bulgular: [[BACKLOG]] · Kural: [[actions/audit|audit]]
+Son tarama: 07.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da haftalık/her push'ta) · Derin/elle bulgular: [[BACKLOG]] · Kural: [[actions/audit|audit]]
 
 ## Özet
 | Alan | Bulgu |
@@ -106,4 +106,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2734, `src/i18n/uiTextTheme.ts` 1272, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `electron/ai/ai.cjs` 997, `src/components/SettingsPage.tsx` 970
-- Üretim paketi (dist varsa): toplam JS 6225 KB; en büyük: prettier.worker-DqP8jVr9.js 1343 KB, PtyView-CJMNGHnC.js 327 KB, i18n-l5BvriVL.js 323 KB, babel-Bv3JmMBO.js 309 KB
+- Üretim paketi (dist varsa): toplam JS 6226 KB; en büyük: prettier.worker-DqP8jVr9.js 1343 KB, PtyView-B0tiY3d0.js 327 KB, i18n-l5BvriVL.js 323 KB, babel-Bv3JmMBO.js 309 KB
