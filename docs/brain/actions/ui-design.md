@@ -227,3 +227,5 @@ Agent Window üst çubuğu: yalnız boş dolgular `app-drag`; düğmeler hiçbir
 Agent Window şeritleri: `.aw-rail[data-open]` genişlik+opacity+visibility (gecikmeli) geçişi, `.aw-rail-in` sabit genişlik (içerik sıkışmaz), `.aw-rail .aw-in` açılışta yeniden oynar; dar pencerede (`@container <896px`) translateX çekmece. Süreler `--dur-*`/`--ease-*` jetonları; azaltılmış harekette kapalı.
 
 Üst çubuk Agent Window düğmesi: klasör açık değilken (`currentRootPath` boş) gizlenir (`agentButtonVisible`); pencere zaten açıksa görünür kalır. Palet girişi ve kısayol bu koşula bağlı değil.
+
+Kenar çubuğu açılışı: içerik `(sbMounted || sidebarShown)` ile açılış karesinde bağlanır (eskiden efekt sonrası bir kare gecikmeli ve `animate-sidebar-in` ile çift hareket); kapanışta 300 ms (`--dur-slow` 260 ms + pay) sonra kalkar. `.sidebar-shell` `contain: layout paint style`; genişlik `--ease-out-soft`; açılışta kart `--stagger/2` gecikmeyle gelir.

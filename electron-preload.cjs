@@ -239,6 +239,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   agentWin: {
     open: () => ipcRenderer.invoke('agent:open'),
     isOpen: () => ipcRenderer.invoke('agent:is-open'),
+    prewarm: (on) => ipcRenderer.invoke('agent:prewarm', !!on),
+    setAlwaysOnTop: (on) => ipcRenderer.invoke('agent:always-on-top', !!on),
     onState: (cb) => {
       const h = (_e, v) => cb(!!v);
       ipcRenderer.on('agent:state', h);

@@ -4,6 +4,8 @@
 
 ### tr
 
+- [feat] **Agent Window hızlı açılış ve ayarlar:** Pencere uygulama açıldıktan sonra gizli olarak hazırlanır, düğmeye basınca anında açılır ve kapatınca gizlenir. Yeni Ayarlar → Yapay zekâ → Agent Window grubu: arka planda hazır tut, her zaman üstte, başlıkta düğmeyi göster. İlk çizim dosya ağacını ve git durumunu beklemez.
+- [fix] **Kenar çubuğu açılış animasyonu:** İçerik artık açılışta aynı karede bağlanır (bir kare gecikme ve çift hareket yok), kapanışta genişlik animasyonu bitmeden kalkmaz; açılışta kart kısa gecikmeyle gelir, kabuk komşu yerleşimi yeniden hesaplatmaz.
 - [fix] **Klasör yokken Agent Window düğmesi:** Klasör açık değilken (karşılama ekranı) üst çubukta Agent Window düğmesi artık görünmez.
 - [fix] **Agent Window dosya ağacında gizli klasörler:** `.git`, `.claude`, `node_modules`, `@` ile başlayanlar gibi gizli/izlenmeyen klasörler artık açılınca içi okunup gösterilir (soluk renkte, yüklenirken döner simge, boşsa "Boş klasör"). Ok simgesi açılırken yumuşakça döner.
 - [improve] **Yan şerit açılıp kapanma animasyonu:** Agent Window'daki sol ve sağ şeritler geniş pencerede genişlik + soluklaşma + hafif kayma ile kapanır, içerik sıkışmaz; açılırken satırlar sırayla süzülür. Dar pencerede kenardan çekmece gibi kayar, arka perde yumuşakça belirir. Basılı düğme belirgin.
@@ -33,6 +35,8 @@
 
 ### en
 
+- [feat] **Agent Window fast open and settings:** The window is prepared hidden after startup, opens instantly from the button and is hidden when closed. New Settings → AI → Agent Window group: keep ready in the background, always on top, show the title bar button. The first paint no longer waits for the file tree and git status.
+- [fix] **Sidebar open animation:** Content now mounts in the same frame on open (no one-frame delay or double motion) and stays until the width animation ends on close; the card fades in with a short delay and the shell no longer forces neighbouring layout.
 - [fix] **Agent Window button without a folder:** The Agent Window button in the title bar is now hidden while no folder is open (welcome screen).
 - [fix] **Hidden folders in the Agent Window file tree:** Hidden/untracked folders such as `.git`, `.claude`, `node_modules` and those starting with `@` now load and show their contents when opened (dimmed, spinner while loading, "Empty folder" when empty). The chevron rotates smoothly.
 - [improve] **Sidebar open/close animation:** The left and right strips in the Agent Window close with width + fade + a slight slide on wide windows without squashing content, and rows float in one by one when it opens. On narrow windows they slide in like drawers with a softly fading backdrop. Pressed buttons are highlighted.

@@ -47,8 +47,8 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 1030 |
-| `electron-preload.cjs` | 378 |
+| `electron-main.cjs` | 1073 |
+| `electron-preload.cjs` | 380 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai.cjs` | 996 |
@@ -92,9 +92,9 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2961 |
+| `src/App.tsx` | 2976 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 733 |
+| `src/types.ts` | 736 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -240,7 +240,7 @@
 |---|---|
 | `src/i18n/uiText.ts` | 811 |
 | `src/i18n/uiTextAgentWin.ts` | 365 |
-| `src/i18n/uiTextAi.ts` | 696 |
+| `src/i18n/uiTextAi.ts` | 717 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |
 | `src/i18n/uiTextHabits.ts` | 234 |
@@ -287,7 +287,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
-| `scripts/tests/agent-window.test.cjs` | 78 |
+| `scripts/tests/agent-window.test.cjs` | 117 |
 | `scripts/tests/ai-button.test.cjs` | 127 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
 | `scripts/tests/ai-complete.test.cjs` | 205 |
@@ -383,7 +383,7 @@
 ## IPC kanalları
 | Grup | Kanallar |
 |---|---|
-| agent | `agent:context`, `agent:is-open`, `agent:open`, `agent:to-main` |
+| agent | `agent:always-on-top`, `agent:context`, `agent:is-open`, `agent:open`, `agent:prewarm`, `agent:to-main` |
 | ai | `ai:approve`, `ai:cancel`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
@@ -416,10 +416,10 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1380 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1387 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-136 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+139 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -553,6 +553,9 @@
 | Yapay Zekâ | `aiAgentInstructions` | Ajan: özel yönerge | text | `""` | ≤600 karakter |
 | Yapay Zekâ | `aiDictationLang` | Dikte dili | select | `"ui"` | ui, auto |
 | Yapay Zekâ | `aiDictationAutoSend` | Dikteden sonra otomatik gönder | toggle | `false` |  |
+| Yapay Zekâ | `agentWinPrewarm` | Agent Window'u arka planda hazır tut | toggle | `true` |  |
+| Yapay Zekâ | `agentWinAlwaysOnTop` | Agent Window her zaman üstte | toggle | `false` |  |
+| Yapay Zekâ | `agentWinButton` | Agent Window düğmesini başlıkta göster | toggle | `true` |  |
 | Ortak düzenleme | `collabEnabled` | Ortak düzenlemeyi aç | toggle | `false` |  |
 | Ortak düzenleme | `collabUrl` | Sunucu adresi | text | `""` | ≤200 karakter |
 | Hakkında ve yedek | `updateAutoCheck` | Açılışta güncellemeleri denetle | toggle | `true` |  |

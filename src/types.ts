@@ -555,6 +555,9 @@ export interface ElectronBridge {
   agentWin?: {
     open: () => Promise<{ success: boolean }>;
     isOpen: () => Promise<boolean>;
+    /** Ön ısıtma: pencere gizli yüklenir, açılış anında olur. */
+    prewarm: (on: boolean) => Promise<{ success: boolean }>;
+    setAlwaysOnTop: (on: boolean) => Promise<{ success: boolean }>;
     onState: (cb: (open: boolean) => void) => () => void;
     toMain: (kind: 'open-file' | 'open-settings' | 'open-mcp' | 'dock', payload?: string) => Promise<{ success: boolean }>;
     context: () => Promise<{ root: string }>;

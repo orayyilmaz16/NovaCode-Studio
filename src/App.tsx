@@ -1454,7 +1454,22 @@ export function App() {
   // Ayrı Ajanlar penceresi (Electron): görev çubuğunda kendi öğesi. Açıkken sohbet orada akar; ana pencerede yan panel/yüzen pencere açılmaz.
   const [agentWinOpen, setAgentWinOpen] = useState(false);
   // Klasör açık değilken Agent Window düğmesi görünmez (pencere zaten açıksa görünür kalır)
-  const agentButtonVisible = aiButtonVisible && (!!currentRootPath || agentWinOpen);
+  const agentWinButton = useSettingValue('agentWinButton') !== false;
+  const agentWinPrewarm = useSettingValue('agentWinPrewarm') !== false;
+  const agentWinOnTop = useSettingValue('agentWinAlwaysOnTop') === true;
+  const agentButtonVisible = aiButtonVisible && agentWinButton && (!!currentRootPath || agentWinOpen);
+  // Agent Window ön ısıtma: açılış sakinleşince (boşta) gizli yüklenir; ayar kapanırsa gizli pencere bırakılır
+  useEffect(() => {
+    const aw = window.electronAPI?.agentWin;
+    if (!aw) return;
+    if (!agentWinPrewarm) { void aw.prewarm(false); return; }
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void });
+    let h = 0; let tm = 0;
+    const go = () => void aw.prewarm(true);
+    if (ric.requestIdleCallback) h = ric.requestIdleCallback(go, { timeout: 4000 }); else tm = window.setTimeout(go, 2500);
+    return () => { if (h && ric.cancelIdleCallback) ric.cancelIdleCallback(h); if (tm) clearTimeout(tm); };
+  }, [agentWinPrewarm]);
+  useEffect(() => { void window.electronAPI?.agentWin?.setAlwaysOnTop(agentWinOnTop); }, [agentWinOnTop]);
   useEffect(() => {
     const aw = window.electronAPI?.agentWin;
     if (!aw) return;
@@ -1558,7 +1573,7 @@ export function App() {
       setSbMounted(true);
       return;
     }
-    const id = setTimeout(() => setSbMounted(false), 230);
+    const id = setTimeout(() => setSbMounted(false), 300); // --dur-slow (260 ms) + pay: içerik genişlik animasyonu bitmeden kalkmaz
     return () => clearTimeout(id);
   }, [sidebarShown]);
   const changeCount = gitStatus.changes.length;
@@ -2554,7 +2569,7 @@ export function App() {
           data-side={sidebarRight ? 'right' : 'left'}
           style={{ width: sidebarShown ? sbW : 0, ...(compactLeft ? { [sidebarRight ? 'right' : 'left']: `calc(var(--frame) + ${activityBarVisible ? 50 : 0}px)` } : {}) }}
         >
-          {sbMounted && (
+          {(sbMounted || sidebarShown) && (
             <div style={{ width: sbW }} className="@container/sp h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden">
               {activeSidebarTab === 'files' && (
                 <div key="files" className="animate-sidebar-in h-full">

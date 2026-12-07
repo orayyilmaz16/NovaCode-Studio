@@ -2,6 +2,11 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 07.12.2026 (Agent Window ön ısıtma varsayılan açık)
+- **Karar:** Ayarlar → Yapay zekâ → Agent Window → `agentWinPrewarm` varsayılan **açık**. Uygulama açıldıktan sonra (boşta) ajan penceresi gizli yüklenir; kapatma = gizleme (çıkışta ve ana pencere kapanınca yok edilir). Ayrıca `agentWinAlwaysOnTop` (kapalı), `agentWinButton` (açık).
+- **Neden:** Soğuk açılış (yeni renderer + paket yükleme) gecikmesi hissediliyordu. Bedel: ek bir renderer süreci kadar bellek; ayar kapatılınca gizli pencere yok edilir. Veri akışı değişmez (yerel, hiçbir şey gönderilmez).
+- **Geri alma:** Şemada varsayılanı `false` yapmak yeterli.
+
 ## 28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayını tetiklemez)
 - **Olay:** Sürüm PR'ı #200 (v1.10.2) `github-actions[bot]` ile açıldı; aynı bot auto-merge'i etkinleştirdi ve birleştirdi. GitHub, GITHUB_TOKEN ile yapılan birleşmelerin push iş akışlarını başlatmadığı için main'de CI/CD, Otomatik Sürümleme ve GitHub Release çalışmadı. Aynı kural nedeniyle bot açılışlı PR'larda kontroller de başlamaz; önceki sürümde ve #200'de boş bir `ci:` commit'i ile tetiklendi.
 - **Geçici çözüm:** Sürüm birleşmesi, kullanıcı hesabıyla birleşen bir PR ile tetiklenir (bu belge PR'ı). #198 (`autopilot` commit yazarlı) onay istemeden birleşti; ek onay kuralı bu durumda engel olmadı.

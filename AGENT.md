@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 07.12.2026 (41): Agent Window ön ısıtma (gizli yükleme, kapat=gizle, `agent:prewarm`/`agent:always-on-top`), 3 yeni ayar (grpAgentWin, 8 dil), AgentApp ilk çizim hızlandı, kenar çubuğu açılış animasyonu düzeltildi. `agent-window.test.cjs` genişledi (185 ok). `npm test`'te `ai-button.test.cjs` 3 CSS maddesi değişikliklerimden ÖNCE de kırık (ayrı iş). Gözle/Electron'da denenmedi.
 - 07.12.2026 (40): Klasör açık değilken üst çubukta Agent Window düğmesi gizlenir (`agentButtonVisible`, `App.tsx`). Palet/kısayol girişi açık kaldı (kurucuya soruldu). tsc temiz; gözle denenmedi.
 - 07.12.2026 (39): Agent Window dosya ağacı `lazy` klasörleri (gizli, node_modules, @scope) açılınca `readDirectory(shallow)` ile yükler (`FileRow`). Yan şeritler `aw-rail` + `aw-rail-in` ile genişlik/soluklaşma/kayma, dar pencerede çekmece; scrim her zaman bağlı (`data-show`). tsc/test/build temiz; hareket Browser panelinde (kare üretilmediği için) gözle DENENMEDİ, yalnız uç durumlar ölçüldü.
 - 07.12.2026 (38): Agent Window: üst çubuk grid + yalnız boş dolgu sürüklenir, dosya ağacında `FileTypeIcon` ve uzantı korumalı ad (`SplitName`), dar pencerede çekmece davranışı, `[\\/]` ile Windows klasör adı. Eklentilere 3 canlı bağlantı (`readLive`/`livePluginContext`: git, MCP, klasör haritası) eklendi; veri her mesajda okunur, `<live-data>` bloğu olarak yalnız yerel modele gider. tsc/test temiz; 360/700/1300 px tarayıcıda gözle, Electron'da dosya ağacı gözle denenmedi.
@@ -164,5 +165,4 @@ Kurallar:
 - 07.12.2026 (34): YZ + Ajan düğmeleri arama hapından ayrıldı (`.hdr-ai-btn`, hover'da etiket açılır, `agentWinOpenIn` 8 dil). tsc/ilgili testler temiz; gözle denenmedi.
 - 07.12.2026 (33): Ajan penceresi eklendi (`AgentWindow.tsx`, `uiTextAgentWin.ts`, `.aw-*` CSS, App `toggleAgent`), `agent-window.test.cjs`. Güvenlik taraması: ai/mcp/ipc/secrets/trust/netguard testleri yeşil, npm audit 0; `resolveInRoot` `..a.txt` yanlış engelini düzeltti (kaçışlar hâlâ kapalı). tsc + vite build temiz. Gözle/paketli Electron'da denenmedi; uzak sağlayıcı eklenmedi (karar).
 - 07.12.2026 (32): `app-no-drag` yetmedi (sürükleme bölgesi OS düzeyinde, animasyonlu üst katmanı yok sayabiliyor). Palet/LayoutMenu açıkken `<html data-overlay-open>`; `style.css` o durumda `.app-drag`ı no-drag yapar. tsc temiz; Electron'da gözle denenmedi.
-- 07.12.2026 (31): Palet X düğmesi başlık sürükleme alanına yutuluyordu; `CommandPalette.tsx` perde + panele `app-no-drag` eklendi. tsc çalıştırılmadı, gözle denenmedi.
 

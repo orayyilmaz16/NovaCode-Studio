@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AgentWindow } from './components/AgentWindow';
 import { AIAssistant } from './components/AIAssistant';
 
@@ -21,23 +21,31 @@ export default function AgentApp() {
 
   useEffect(() => { document.title = 'Agent Window'; }, []);
 
+  // İlk çizim yalnız klasör yoluna bağlı (tek hızlı IPC); dosya ağacı ve git durumu arkadan gelir. Eski yanıt yenisini ezmez.
+  const seq = useRef(0);
   const refresh = useCallback(async () => {
+    const id = ++seq.current;
     try {
       const ctx = aw ? await aw.context() : { root: '' };
+      if (id !== seq.current) return;
       setRoot(ctx.root);
+      setReady(true);
       if (!ctx.root || !api) { setFiles([]); setGit(NO_GIT); return; }
       const [tree, st] = await Promise.all([api.readDirectory(ctx.root).catch(() => [] as FileItem[]), api.getGitStatus(ctx.root).catch(() => NO_GIT)]);
+      if (id !== seq.current) return;
       setFiles(tree);
       setGit(st);
-    } catch { /* ana süreç yanıt vermedi: boş görünüm */ } finally { setReady(true); }
+    } catch { setReady(true); /* ana süreç yanıt vermedi: boş görünüm */ }
   }, [aw, api]);
 
-  // Klasör ana pencerede değişebilir: pencereye her dönüşte yenilenir
+  // Klasör ana pencerede değişebilir: pencere her odaklandığında veya (ön ısıtmalı gizli pencere) görünür olduğunda yenilenir
   useEffect(() => {
     void refresh();
     const h = () => void refresh();
+    const v = () => { if (document.visibilityState === 'visible') void refresh(); };
     window.addEventListener('focus', h);
-    return () => window.removeEventListener('focus', h);
+    document.addEventListener('visibilitychange', v);
+    return () => { window.removeEventListener('focus', h); document.removeEventListener('visibilitychange', v); };
   }, [refresh]);
 
   const rootName = root.split(/[\\/]/).filter(Boolean).pop() ?? '';

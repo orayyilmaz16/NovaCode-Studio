@@ -279,12 +279,15 @@
    Kenarı sürüklerken (data-resizing) gecikme olmaması için geçiş kapatılır. */
 .sidebar-shell,
 .sidebar-gap {
-  transition: width var(--dur-slow) var(--ease-inout);
+  transition: width var(--dur-slow) var(--ease-out-soft);
 }
-/* Kart, daralırken yana kayıp solar; açılırken geri gelir (genişlik animasyonuyla birlikte tek akıcı hareket) */
+/* Genişlik animasyonu her karede komşu yerleşimi (editör) yeniden hesaplatır: kabuk içeriği dışarıyı etkilemesin (contain) */
+.sidebar-shell { contain: layout paint style; }
+/* Kart, daralırken yana kayıp solar; açılırken genişlik biraz açıldıktan sonra (kısa gecikmeyle) geri gelir: içerik boş çerçeveye sıkışmaz */
 .sidebar-shell > * {
-  transition: opacity var(--dur-slow) var(--ease-out-soft), transform var(--dur-slow) var(--ease-out-soft);
+  transition: opacity var(--dur-base) var(--ease-out-soft), transform var(--dur-slow) var(--ease-out-soft);
 }
+.sidebar-shell[data-open="true"] > * { transition-delay: calc(var(--stagger) / 2); }
 .sidebar-shell[data-open="false"] > * {
   opacity: 0;
   transform: translateX(-14px);

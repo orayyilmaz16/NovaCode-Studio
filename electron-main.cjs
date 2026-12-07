@@ -474,8 +474,26 @@ ipcMain.handle('win:is-maximized', (e) => { const w = senderWin(e); return w ? w
 // Aynı uygulama paketini yükler (?window=agent). Windows'ta ayrı AppUserModelID + kendi simgesi verilir; böylece görev çubuğunda ayrı öğe olur.
 const AGENT_APP_ID = 'co.novacode.studio.agents';
 const agentIcon = (ext) => path.join(__dirname, isDev ? 'public' : 'dist', `agent-icon.${ext}`);
-function createAgentWindow() {
-  if (agentWindow && !agentWindow.isDestroyed()) { if (agentWindow.isMinimized()) agentWindow.restore(); agentWindow.show(); agentWindow.focus(); return; }
+// Ön ısıtma: pencere gizli yüklenir, düğmeye basınca yalnız gösterilir (soğuk açılış yüzlerce ms'dir); kapatınca yok edilmez, gizlenir.
+// Ayarlar ana pencereden gelir (agent:prewarm / agent:always-on-top); hiçbir veri dışarı gitmez.
+let agentPrewarm = false;
+let agentOnTop = false;
+let agentReady = false;     // ilk kare çizildi (ready-to-show)
+let agentWantShow = false;  // kullanıcı açmak istedi; hazır olunca gösterilir
+const agentLive = () => !!(agentWindow && !agentWindow.isDestroyed());
+const agentVisible = () => agentLive() && agentWindow.isVisible();
+const announceAgent = (open) => { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agent:state', open); };
+function revealAgent() {
+  const w = agentWindow;
+  agentWantShow = true;
+  if (!agentReady || !agentLive()) return; // ready-to-show gelince gösterilir
+  if (process.env.NOVA_HEADLESS === '1') { w.setPosition(-3200, -3200); w.showInactive(); announceAgent(true); return; }
+  if (w.isMinimized()) w.restore();
+  w.show(); w.focus();
+  announceAgent(true);
+}
+function buildAgentWindow() {
+  agentReady = false;
   agentWindow = new BrowserWindow({
     width: 1280, height: 820, minWidth: 760, minHeight: 520,
     backgroundColor: '#181818',
@@ -487,6 +505,7 @@ function createAgentWindow() {
     webPreferences: { preload: path.join(__dirname, 'electron-preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true },
   });
   const w = agentWindow;
+  if (agentOnTop) w.setAlwaysOnTop(true);
   if (process.platform === 'win32') {
     try { w.setAppDetails({ appId: AGENT_APP_ID, appIconPath: agentIcon('ico'), appIconIndex: 0, relaunchCommand: `"${process.execPath}"`, relaunchDisplayName: 'Agent Window' }); } catch { /* eski Windows: ayrı öğe olmaz, pencere yine çalışır */ }
   }
@@ -499,18 +518,42 @@ function createAgentWindow() {
   else w.loadFile(path.join(__dirname, 'dist', 'index.html'), { query: { window: 'agent' } });
   const sendMax = () => { if (!w.isDestroyed()) w.webContents.send('win:maximized', w.isMaximized()); };
   w.on('maximize', sendMax); w.on('unmaximize', sendMax);
-  w.once('ready-to-show', () => { if (process.env.NOVA_HEADLESS === '1') { w.setPosition(-3200, -3200); w.showInactive(); return; } w.show(); w.focus(); });
+  w.once('ready-to-show', () => { agentReady = true; if (agentWantShow) revealAgent(); });
   w.webContents.setWindowOpenHandler(({ url: u }) => { openExternalSafe(u); return { action: 'deny' }; });
   w.webContents.on('will-navigate', (ev, u) => { if (isAppUrl(u)) return; ev.preventDefault(); openExternalSafe(u); });
   w.webContents.on('will-attach-webview', (ev) => ev.preventDefault());
-  w.on('closed', () => {
-    agentWindow = null;
-    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agent:state', false);
+  // Ön ısıtma açıkken kapatma = gizleme (uygulama kapanırken ve ana pencere kapanırken gerçekten kapanır)
+  w.on('close', (ev) => {
+    if (quitting || !agentPrewarm || !agentReady) return;
+    ev.preventDefault();
+    agentWantShow = false;
+    w.hide();
+    announceAgent(false);
   });
-  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agent:state', true);
+  w.on('closed', () => {
+    agentWindow = null; agentReady = false; agentWantShow = false;
+    announceAgent(false);
+  });
+}
+function createAgentWindow() {
+  if (!agentLive()) buildAgentWindow();
+  revealAgent();
 }
 ipcMain.handle('agent:open', (e) => { if (fromMain(e)) createAgentWindow(); return { success: true }; });
-ipcMain.handle('agent:is-open', (e) => (fromMain(e) ? !!(agentWindow && !agentWindow.isDestroyed()) : false));
+ipcMain.handle('agent:prewarm', (e, on) => {
+  if (!fromMain(e) || typeof on !== 'boolean') return { success: false };
+  agentPrewarm = on;
+  if (on && !agentLive()) buildAgentWindow();
+  else if (!on && agentLive() && !agentVisible() && !agentWantShow) agentWindow.destroy(); // görünürken açık kalır; kapatınca artık yok edilir
+  return { success: true };
+});
+ipcMain.handle('agent:always-on-top', (e, on) => {
+  if (!fromMain(e) || typeof on !== 'boolean') return { success: false };
+  agentOnTop = on;
+  if (agentLive()) agentWindow.setAlwaysOnTop(on);
+  return { success: true };
+});
+ipcMain.handle('agent:is-open', (e) => (fromMain(e) ? agentVisible() : false));
 // Ajan penceresinden ana pencereye istek: dosya aç, ayarlara git, yan panele al. Yalnız beyaz listedeki türler; yol çalışma klasörü içinde olmalı.
 const AGENT_TO_MAIN = new Set(['open-file', 'open-settings', 'open-mcp', 'dock']);
 ipcMain.handle('agent:to-main', (e, kind, payload) => {

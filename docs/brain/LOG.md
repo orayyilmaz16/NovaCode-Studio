@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 20:34 · auto/20261207-092529
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/settings|settings]], [[actions/motion|motion]]
+- Kod (10): `electron-main.cjs`, `electron-preload.cjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/layout-menu.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/i18n/uiTextAi.ts`, `src/services/settingsSchema.json`, `src/style.css`, `src/types.ts`
+- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 19:48 · auto/20261207-092529
 <!-- sig:c3JjL0FwcC50c3gsfCxBR0VOVC5tZCxDSEFOR0VM -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[ci-cd]], [[ui-design]]
 - Kod (4): `.github/workflows/qa-sweep.yml`, `scripts/autopilot-lib.mjs`, `scripts/qa-sweep.mjs`, `scripts/smoke-ui.cjs`
 - Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/autopilot.md`, `docs/brain/qa/SMOKE.md`, `docs/brain/actions/qa-automation.md`
-- Durum: ✓ belgelendi
-
-## 06.12.2026 11:24 · main
-<!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy90 -->
-- Alan: [[brain-maintenance]], [[testing]], [[ci-cd]]
-- Kod (3): `scripts/doc-sync.mjs`, `scripts/tests/docsync.test.cjs`, `.github/workflows/wiki-sync.yml`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `CLAUDE.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/wiki.md`
 - Durum: ✓ belgelendi

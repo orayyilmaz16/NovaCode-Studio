@@ -76,3 +76,42 @@ ok(/FileTypeIcon/.test(read('src/components/AgentWindow.tsx')) && /SplitName/.te
 ok(/split\(\/\[\\\\\/\]\//.test(read('src/AgentApp.tsx')), 'klasör adı Windows yolundan doğru ayrılır');
 ok(/item\.lazy/.test(read('src/components/AgentWindow.tsx')) && /shallow: true/.test(read('src/components/AgentWindow.tsx')), 'lazy (gizli/@) klasörler açılınca yüklenir');
 ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[data-show/.test(read('src/style.css')), 'şerit ve perde animasyonlu geçişler tanımlı');
+
+// ---------- Ayarlar, ön ısıtma, hızlı açılış, kenar çubuğu animasyonu ----------
+{
+  const schema = JSON.parse(read('src/services/settingsSchema.json'));
+  const defs = Object.fromEntries(schema.settings.map((d) => [d.id, d]));
+  const want = { agentWinPrewarm: true, agentWinAlwaysOnTop: false, agentWinButton: true };
+  const aiSrc = read('src/i18n/uiTextAi.ts');
+  const entry = (k) => { const m = aiSrc.match(new RegExp('\\n  ' + k + ': \\{\\r?\\n([^\\r\\n]+)')); return m ? m[1] : ''; };
+  ok(schema.settings.length > 0 && !!entry('grpAgentWin'), 'grpAgentWin grup başlığı var');
+  for (const [id, def] of Object.entries(want)) {
+    const d = defs[id];
+    ok(!!d && d.category === 'ai' && d.group === 'grpAgentWin' && d.type === 'toggle' && d.default === def && d.desc === true, `ayar şemada: ${id} (ai/grpAgentWin, varsayılan ${def})`);
+    for (const k of ['set_' + id, 'setDesc_' + id]) ok(LANGS.every((l) => new RegExp('\\b' + l + ': "[^"]+"').test(entry(k))), 'i18n 8 dil: ' + k);
+  }
+  ok(/grpAgentWin/.test(aiSrc), 'grup çevirisi uiTextAi içinde');
+  // Ana süreç: ön ısıtma + gizleme + doğrulama
+  ok(/ipcMain\.handle\('agent:prewarm'/.test(main) && /typeof on !== 'boolean'/.test(main) && /ipcMain\.handle\('agent:always-on-top'/.test(main), 'agent:prewarm ve agent:always-on-top yalnız ana pencereden, boolean doğrulamalı');
+  ok(/w\.on\('close', \(ev\) => \{[\s\S]*?if \(quitting \|\| !agentPrewarm \|\| !agentReady\) return;[\s\S]*?ev\.preventDefault\(\);[\s\S]*?w\.hide\(\)/.test(main), 'ön ısıtma açıkken kapatma = gizleme; çıkışta ve kapalıyken gerçekten kapanır');
+  ok(/mainWindow\.on\('closed'[\s\S]*?agentWindow\.destroy\(\)/.test(main), 'ana pencere kapanınca gizli ajan penceresi yok edilir (süreç sızmaz)');
+  ok(/function revealAgent[\s\S]*?if \(!agentReady/.test(main) && /once\('ready-to-show', \(\) => \{ agentReady = true; if \(agentWantShow\)/.test(main), 'hazır değilken istek hatırlanır, ilk kare gelince gösterilir');
+  ok(/'agent:is-open', \(e\) => \(fromMain\(e\) \? agentVisible\(\)/.test(main), 'isOpen gizli (ısıtılmış) pencereyi açık saymaz');
+  ok(/agent:state', open\)/.test(main) && !/webContents\.send\('agent:state', true\);\s*\n\}/.test(main), 'durum olayı pencere gösterilince/gizlenince gider (yüklenirken değil)');
+  ok(/prewarm: \(on\) => ipcRenderer\.invoke\('agent:prewarm', !!on\)/.test(pre) && /setAlwaysOnTop: \(on\) => ipcRenderer\.invoke\('agent:always-on-top', !!on\)/.test(pre), 'preload köprüsü boolean zorlar');
+  // App bağlantısı
+  const app2 = read('src/App.tsx');
+  ok(/useSettingValue\('agentWinPrewarm'\) !== false/.test(app2) && /useSettingValue\('agentWinAlwaysOnTop'\) === true/.test(app2) && /useSettingValue\('agentWinButton'\) !== false/.test(app2), 'App üç ayarı okur (varsayılanlar şemayla aynı)');
+  ok(/requestIdleCallback[\s\S]*?aw\.prewarm\(true\)/.test(app2) && /aw\.prewarm\(false\)/.test(app2), 'ön ısıtma açılış sakinleşince (boşta) başlar, ayar kapanınca bırakılır');
+  ok(/setAlwaysOnTop\(agentWinOnTop\)/.test(app2), 'her zaman üstte ayarı ana sürece iletilir');
+  // Ajan penceresi hızlı ilk çizim
+  const aa = read('src/AgentApp.tsx');
+  ok(/setRoot\(ctx\.root\);\s*\n\s*setReady\(true\);/.test(aa), 'ilk çizim yalnız klasör yoluna bağlı; ağaç/git arkadan gelir');
+  ok(/seq\.current/.test(aa) && /visibilitychange/.test(aa), 'eski yanıt yenisini ezmez; gizliden görünür olunca yenilenir');
+  // Kenar çubuğu animasyonu
+  const css = read('src/style.css');
+  ok(/\.sidebar-shell \{ contain: layout paint style; \}/.test(css), 'kenar çubuğu kabuğu contain ile yalıtılır (komşu yerleşim yeniden hesaplanmaz)');
+  ok(/\.sidebar-shell\[data-open="true"\] > \* \{ transition-delay: calc\(var\(--stagger\) \/ 2\); \}/.test(css) && !/transition-delay: \d+ms/.test(css.slice(css.indexOf('.sidebar-shell'), css.indexOf('.terminal-shell'))), 'açılışta kart gecikmeyle gelir; süre sabit ms değil, jeton');
+  ok(/\(sbMounted \|\| sidebarShown\) &&/.test(app2), 'kenar çubuğu içeriği açılışta aynı karede bağlanır (bir kare gecikme yok)');
+  ok(/setSbMounted\(false\), 300\)/.test(app2) && /--dur-slow:\s*260ms/.test(css), 'kapanışta içerik genişlik animasyonundan (260 ms) sonra kalkar');
+}
