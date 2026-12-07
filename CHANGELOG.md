@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.20.1 - 07.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Bağımlılıklar güncellendi:** lucide-react 1.85.0 → 1.87.0, material-icon-theme 5.40.0 → 5.41.0.
+
+### English
+#### Improvements
+- **Dependencies updated:** lucide-react 1.85.0 → 1.87.0, material-icon-theme 5.40.0 → 5.41.0.
+
 ## 1.20.0 - 07.12.2026
 <!-- level: minor -->
 ### Türkçe
