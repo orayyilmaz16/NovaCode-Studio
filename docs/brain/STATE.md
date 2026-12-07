@@ -92,7 +92,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2875 |
+| `src/App.tsx` | 2865 |
 | `src/main.tsx` | 38 |
 | `src/types.ts` | 724 |
 
