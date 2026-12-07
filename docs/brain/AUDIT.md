@@ -105,5 +105,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:300` | Açık TODO/FIXME |
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2880, `src/i18n/uiTextTheme.ts` 1359, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `electron/ai/ai.cjs` 997, `src/components/SettingsPage.tsx` 970
+- En büyük kaynak dosyalar: `src/App.tsx` 2880, `src/i18n/uiTextTheme.ts` 1359, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `electron/ai/ai.cjs` 997, `src/components/SettingsPage.tsx` 971
 - Üretim paketi (dist varsa): toplam JS 6239 KB; en büyük: PtyView-D5sRKqVv.js 327 KB, i18n-l5BvriVL.js 323 KB, index-n5CZMtym.js 317 KB, babel-C2TGa6RE.js 310 KB

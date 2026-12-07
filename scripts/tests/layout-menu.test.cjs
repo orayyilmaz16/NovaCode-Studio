@@ -51,6 +51,13 @@ ok(/const compactRight = compactLeft \|\| vw < dockedNeed/.test(app) && /const d
 ok((app.match(/\{compactRight && <div className="absolute inset-0 z-20 bg-black\/30 animate-fade-in" onClick=\{\(\) => setShowRightPanel\(null\)\}/g) || []).length === 2, 'Sağ panel: biner modda arka perde (dışına tıkla kapat), YZ ve önizlemede');
 ok(!/z-30 flex border-s border-nv-border/.test(app) && /max-w-\[calc\(100%-var\(--frame\)\)\]/.test(app), 'Sağ panel: biner kap taşmaz, kenar çizgisi yok');
 
+// Ayarlar duyarlılığı: kapsayıcı sorguları içerik genişliğine bağlı, kapat düğmesi sağ uçta
+const sp = read('src/components/SettingsPage.tsx');
+ok(/<div className="@container max-w-\[860px\]">/.test(sp), 'Ayarlar: içerik kendi kapsayıcısı (sorgular içerik genişliğine göre)');
+ok(/const wide = def\.type === 'palette'/.test(sp) && /@2xl:flex-row/.test(sp) && /@2xl:w-\[444px\]/.test(sp), 'Ayarlar: tema kartları dar kapta alta iner');
+ok(/className="icon-btn ms-auto lg:ms-0 shrink-0"/.test(sp), 'Ayarlar: kapat düğmesi sağ uçta (dar ve geniş)');
+ok(/min-w-\[min\(240px,100%\)\]/.test(sp) && /w-\[280px\] max-w-full/.test(sp), 'Ayarlar: sabit genişlikli denetimler dar kapta taşmaz');
+
 // 8 dil
 const ui = read('src/i18n/uiTextTheme.ts');
 const langs = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];

@@ -102,7 +102,7 @@ const SliderControl: React.FC<{ def: SettingDef; value: number; onChange: (v: Se
   const commit = (v: number) => { dragging.current = false; if (v !== value) onChange(v); };
   const shown = deferred ? draft : value;
   return (
-    <div className="flex items-center gap-3 min-w-[240px]">
+    <div className="flex items-center gap-3 min-w-[min(240px,100%)]">
       <input
         type="range"
         aria-label={label}
@@ -145,7 +145,7 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
             if (hit && def.id === 'aiAgentAutonomy' && hit.value === 'auto' && !window.confirm(t('aiAutonomyConfirm'))) return;
             if (hit) onChange(hit.value);
           }}
-          className={`${field} min-w-[170px]`}
+          className={`${field} min-w-[min(170px,100%)] max-w-full`}
         >
           {def.options?.map((o) => (
             <option key={String(o.value)} value={String(o.value)}>
@@ -166,12 +166,12 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
           placeholder={def.placeholder}
           spellCheck={false}
           onChange={(e) => onChange(e.target.value)}
-          className={`${field} w-[280px] font-mono`}
+          className={`${field} w-[280px] max-w-full font-mono`}
         />
       );
     case 'palette':
       return (
-        <div className="grid grid-cols-2 @lg:grid-cols-3 gap-2 w-full @lg:w-[444px]" role="radiogroup" aria-label={label}>
+        <div className="grid grid-cols-2 @lg:grid-cols-3 gap-2 w-full @2xl:w-[444px]" role="radiogroup" aria-label={label}>
           {def.options?.map((o) => {
             const id = String(o.value);
             const p = getPalette(id);
@@ -258,8 +258,9 @@ const Row: React.FC<{ def: SettingDef; tag?: string; toks?: string[] }> = ({ def
   if (def.showWhen && gate !== def.showWhen.equals) return null;
   const label = tk(`set_${def.id}`);
   const modified = value !== DEFAULTS[def.id];
+  const wide = def.type === 'palette'; // geniş denetim (tema kartları): yan yana yalnız geniş kapta
   return (
-    <div data-setting={def.id} className="settings-row flex flex-col @lg:flex-row items-start @lg:justify-between gap-2 @lg:gap-6 py-3 border-b border-nv-border/70 last:border-0">
+    <div data-setting={def.id} className={`settings-row flex flex-col ${wide ? '@2xl:flex-row @2xl:justify-between @2xl:gap-6' : '@lg:flex-row @lg:justify-between @lg:gap-6'} items-start gap-2 py-3 border-b border-nv-border/70 last:border-0`}>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 text-[13px] text-zinc-100">
           {modified && <span className="size-1.5 rounded-full bg-indigo-400 shrink-0" title={t('setModified')} />}
@@ -273,7 +274,7 @@ const Row: React.FC<{ def: SettingDef; tag?: string; toks?: string[] }> = ({ def
         </div>
         {def.desc && <p className="mt-1 text-[12px] text-zinc-500 leading-relaxed max-w-[520px]"><Hl text={tk(`setDesc_${def.id}`)} toks={toks} /></p>}
       </div>
-      <div className="@lg:shrink-0 pt-0.5 max-w-full">
+      <div className={`${wide ? '@2xl:shrink-0 w-full @2xl:w-auto' : '@lg:shrink-0'} pt-0.5 max-w-full`}>
         <Control def={def} value={value} onChange={(v) => set(def.id, v)} label={label} />
       </div>
     </div>
@@ -850,7 +851,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
           </span>
         </div>
         <span className="hidden lg:block text-[12px] text-zinc-500 ms-auto">{t('setAutoSaved')}</span>
-        <button onClick={onClose} title={t('setClose')} aria-label={t('setClose')} className="icon-btn">
+        <button onClick={onClose} title={`${t('setClose')} (Esc)`} aria-label={t('setClose')} className="icon-btn ms-auto lg:ms-0 shrink-0">
           <X size={15} />
         </button>
       </header>
@@ -881,7 +882,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
         </nav>
 
         <main ref={mainRef} className="flex-1 min-w-0 min-h-0 overflow-y-auto px-3 @md:px-8 py-4 @md:py-5">
-          <div className="max-w-[860px]">
+          <div className="@container max-w-[860px]">
             {matches ? (
               <div className="settings-pane">
                 <div className="mb-4 flex flex-wrap items-center gap-1.5" role="tablist" aria-label={t('setSearch')}>

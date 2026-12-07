@@ -147,7 +147,7 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 82 |
 | `src/components/SearchPanel.tsx` | 631 |
-| `src/components/SettingsPage.tsx` | 969 |
+| `src/components/SettingsPage.tsx` | 970 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
 | `src/components/SnippetsEditor.tsx` | 83 |
@@ -321,7 +321,7 @@
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
-| `scripts/tests/layout-menu.test.cjs` | 68 |
+| `scripts/tests/layout-menu.test.cjs` | 75 |
 | `scripts/tests/lsp.test.cjs` | 104 |
 | `scripts/tests/mcp-host.test.cjs` | 177 |
 | `scripts/tests/mcp-mock-server.cjs` | 97 |
