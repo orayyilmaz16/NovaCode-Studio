@@ -4,6 +4,7 @@
 
 ### tr
 
+- [fix] **Başlık düğme grubu taşması:** Sağdaki gri düğme grubu ile dış çerçeve arasına boşluk eklendi; tam ekrandan çıkınca kompakt boyut doğru algılanır.
 - [fix] **Başlık sağ grubu hizası:** Klasör aç düğmesi sağ üstteki çerçevenin sol kenarına yapışıyordu; gruba iç boşluk eklendi.
 - [improve] **Düzeni özelleştir penceresi daha canlı:** Pencere yaylanarak açılıp yumuşakça kapanır, satırlar sırayla belirir, seçili satırda vurgu şeridi ve tik işaretinde pop animasyonu var; "azaltılmış hareket" ayarına uyar.
 - [improve] **Pasif satırlar koyu, YZ düğmesi yumuşak kapanır:** Düzeni özelleştir'de erişime kapalı satırlar artık koyu ve vurgusuz görünür. Başlıktaki yapay zekâ düğmesi kapatılırken genişliği, belirginliği ve simgesiyle birlikte küçülerek kaybolur, açılırken geri gelir.
@@ -15,6 +16,7 @@
 
 ### en
 
+- [fix] **Title-bar button group overflow:** Added spacing between the gray button group and the outer frame; compact size is now detected correctly when leaving full screen.
 - [fix] **Title bar right group alignment:** The Open folder button sat flush against the left edge of the top-right frame; padding was added to the group.
 - [improve] **Livelier Customize layout dialog:** It springs open and fades out smoothly, rows appear in sequence, the selected row gets an accent bar and checkmarks pop in; respects "reduce motion".
 - [improve] **Dark disabled rows, smoother AI button hide:** Unavailable rows in Customize layout now look dark and without highlight. The title bar AI button shrinks, fades and spins its icon away when turned off, and returns the same way.

@@ -237,7 +237,7 @@ export function App() {
   const [vw, setVw] = useState(() => window.innerWidth);
   // Tam ekran/büyütülmüş değilse (pencereli/sekme görünümü) üst çubuk kompakt olur: <html data-win="windowed"> (style.css)
   const markWindowed = () => {
-    const windowed = window.outerWidth < window.screen.availWidth - 8;
+    const windowed = !document.fullscreenElement && window.outerWidth < window.screen.availWidth - 8;
     document.documentElement.dataset.win = windowed ? 'windowed' : 'full';
     setWindowed((cur) => (cur === windowed ? cur : windowed));
   };
@@ -254,7 +254,8 @@ export function App() {
       });
     };
     window.addEventListener('resize', on);
-    return () => { window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); };
+    document.addEventListener('fullscreenchange', on);
+    return () => { window.removeEventListener('resize', on); document.removeEventListener('fullscreenchange', on); if (raf) cancelAnimationFrame(raf); };
   }, []);
   const compactRight = vw < 1100;
   const compactMenu = vw < 1340 || windowed; // dar pencerede menü başlıkları tek "Menü" düğmesine toplanır
@@ -2356,7 +2357,7 @@ export function App() {
         </div>
 
         <div className="hdr-right flex items-center justify-end h-full shrink-0 max-w-full justify-self-end overflow-hidden rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side">
-        <div className="app-no-drag flex items-center justify-end gap-1.5 shrink-0 ps-1 pe-1 h-full">
+        <div className="app-no-drag flex items-center justify-end gap-2 shrink-0 ps-1.5 pe-1.5 py-[3px] h-full">
           <div className="hdr-group hidden @3xl:inline-flex">
           <button onClick={handleOpenFolderDialog} title={`${t('openFolder')} (Ctrl+O)`} aria-label={t('openFolder')} className="hdr-btn">
             <FolderOpen size={15} />

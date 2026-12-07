@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 12:31 · auto/20261207-092529
+<!-- sig:c3JjL0FwcC50c3gsc3JjL3N0eWxlLmNzcyx8LEFH -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
+- Kod (2): `src/App.tsx`, `src/style.css`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 12:25 · auto/20261207-092100
 <!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvV2lu -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -275,10 +282,3 @@
 - Kod (1): `src/components/Terminal.tsx`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/terminal.md`
 - Durum: ✓ belgelendi
-
-## 04.12.2026 12:36 · auto/20261204-093157
-<!-- sig:c3JjL2NvbXBvbmVudHMvVGVybWluYWwudHN4LHNy -->
-- Alan: [[terminal]]
-- Kod (2): `src/components/Terminal.tsx`, `src/services/terminalText.ts`
-- Belge (1): `docs/brain/actions/terminal.md`
-- Durum: ⚠ eksik belge: CHANGELOG.md
