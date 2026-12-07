@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  Check, ChevronDown, ChevronRight, Circle, FileDiff, Files, Folder, FolderOpen, Lock, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap, Puzzle,
+  Check, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderOpen, Lock, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap, Puzzle,
   RotateCw, Settings, ShieldCheck, SlidersHorizontal, X, Zap,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
@@ -68,21 +68,38 @@ function SplitName({ name, className = '' }: { name: string; className?: string 
 
 function FileRow({ item, depth, onOpen }: { item: FileItem; depth: number; onOpen: (p: string) => void }) {
   const [open, setOpen] = useState(false);
+  const [loaded, setLoaded] = useState<FileItem[] | null>(null);
+  const [loading, setLoading] = useState(false);
   const folder = item.type === 'folder';
+  // Gizli (.git, .claude), izlenmeyen (node_modules, @scope) ve derin klasörlerin içi ağaçta yüklenmez (`lazy`): açılınca tek düzey okunur
+  const kids = loaded ?? item.children ?? [];
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (next && item.lazy && !loaded && item.path && !loading) {
+      setLoading(true);
+      void window.electronAPI?.readDirectory(item.path, { shallow: true })
+        .then((c) => setLoaded(c))
+        .catch(() => setLoaded([]))
+        .finally(() => setLoading(false));
+    }
+  };
   return (
     <>
       <button
         type="button"
-        onClick={() => (folder ? setOpen((o) => !o) : item.path && onOpen(item.path))}
+        onClick={() => (folder ? toggle() : item.path && onOpen(item.path))}
         style={{ paddingInlineStart: 6 + Math.min(depth, 8) * 12 }}
         aria-expanded={folder ? open : undefined}
-        className="w-full min-w-0 h-[26px] flex items-center gap-1.5 pe-2 text-start text-[13px] text-zinc-300 hover:bg-white/[0.06] motion-press"
+        className={`w-full min-w-0 h-[26px] flex items-center gap-1.5 pe-2 text-start text-[13px] hover:bg-white/[0.06] motion-press ${item.ignored ? 'text-zinc-500' : 'text-zinc-300'}`}
       >
-        {folder ? (open ? <ChevronDown size={13} className="shrink-0 text-zinc-500" /> : <ChevronRight size={13} className="shrink-0 text-zinc-500 rtl:rotate-180" />) : <span className="w-[13px] shrink-0" />}
+        {folder ? <ChevronRight size={13} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${open ? 'rotate-90 rtl:rotate-90' : ''}`} /> : <span className="w-[13px] shrink-0" />}
         {folder ? (open ? <FolderOpen size={15} className="shrink-0 text-amber-400" /> : <Folder size={15} className="shrink-0 text-amber-400" />) : <FileTypeIcon name={item.name} size={15} />}
         <SplitName name={item.name} className="flex-1" />
+        {loading && <Loader2 size={12} className="shrink-0 animate-spin text-zinc-500" />}
       </button>
-      {folder && open && item.children?.map((c) => <FileRow key={c.id} item={c} depth={depth + 1} onOpen={onOpen} />)}
+      {folder && open && kids.map((c) => <FileRow key={c.id} item={c} depth={depth + 1} onOpen={onOpen} />)}
+      {folder && open && !loading && kids.length === 0 && <div style={{ paddingInlineStart: 34 + Math.min(depth, 8) * 12 }} className="h-[22px] flex items-center text-[12px] text-zinc-600">{t('agentWinEmptyDir')}</div>}
     </>
   );
 }
@@ -180,7 +197,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const doneCount = steps.filter((s) => s.done).length;
   const [stepOpen, setStepOpen] = useState(0);
 
-  const iconBtn = 'size-7 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press';
+  const iconBtn = 'size-7 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 aria-pressed:bg-white/[0.08] aria-pressed:text-zinc-100 motion-press';
   const navBtn = 'w-full h-7 flex items-center gap-2 px-2 rounded-md text-[13px] text-zinc-300 hover:bg-white/[0.06] motion-press';
   const secTitle = 'px-2 text-[11px] uppercase tracking-wide text-zinc-500 mb-1';
 
@@ -215,14 +232,15 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
         </div>
 
         <div className="relative flex flex-1 min-h-0">
-          {(left || right) && <div className="aw-scrim @4xl:hidden absolute inset-0 z-10 bg-black/30 animate-fade-in" onClick={() => { setLeft(false); setRight(false); }} aria-hidden />}
+          <div className="aw-scrim @4xl:hidden absolute inset-0 z-10 bg-black/40" data-show={left || right} onClick={() => { setLeft(false); setRight(false); }} aria-hidden />
 
           {/* Sol gezinme */}
           <aside
             aria-label={t('agentWinAgent')}
             data-open={left}
-            className="aw-rail absolute inset-y-0 start-0 z-20 @4xl:static @4xl:z-auto w-[min(260px,85%)] @4xl:w-60 shrink-0 flex flex-col gap-3 overflow-y-auto p-2 border-e border-white/[0.08] bg-nv-side"
+            className="aw-rail aw-rail-l absolute inset-y-0 start-0 z-20 @4xl:static @4xl:z-auto w-[min(260px,85%)] @4xl:w-60 shrink-0 border-e border-white/[0.08] bg-nv-side"
           >
+           <div className="aw-rail-in h-full w-[260px] max-w-full @4xl:w-60 flex flex-col gap-3 overflow-y-auto overflow-x-hidden p-2">
             {rootName && <div className="aw-in flex items-center gap-1.5 px-2 min-w-0 text-[12px] text-zinc-500" style={stagger(0)} title={rootPath}><FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootName}</span></div>}
             <button type="button" onClick={newChat} className="aw-in w-full h-8 flex items-center gap-2 px-2 rounded-md text-[13px] text-zinc-100 hover:bg-white/[0.08] motion-press" style={stagger(0)}>
               <Plus size={15} />{t('agentWinNew')}
@@ -302,6 +320,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               <button type="button" onClick={() => close(onOpenMcp)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinMcpManage')}</button>
               <button type="button" onClick={() => close(onOpenSettings)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinSettings')}</button>
             </section>
+           </div>
           </aside>
 
           {/* Orta: karşılama + sohbet */}
@@ -332,9 +351,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <aside
             aria-label={t('agentWinSide')}
             data-open={right}
-            className="aw-rail aw-right absolute inset-y-0 end-0 z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] @4xl:w-72 @6xl:w-80 min-w-0 shrink-0 flex border-s border-white/[0.08] bg-nv-side overflow-hidden"
+            className="aw-rail aw-rail-r absolute inset-y-0 end-0 z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] @4xl:w-72 @6xl:w-80 min-w-0 shrink-0 border-s border-white/[0.08] bg-nv-side"
           >
-            <div className="flex-1 min-w-0 flex flex-col">
+            <div className="aw-rail-in h-full w-[320px] max-w-full @4xl:w-72 @6xl:w-80 flex flex-col">
               <div role="tablist" className="flex items-center gap-1 h-9 px-1.5 shrink-0 border-b border-white/[0.08]">
                 {([['changes', FileDiff, t('agentWinChanges')], ['files', Files, t('agentWinFiles')]] as const).map(([k, Icon, label]) => (
                   <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => pickTab(k)} className={`h-7 px-2 flex items-center gap-1.5 rounded text-[12.5px] motion-press ${tab === k ? 'bg-white/[0.08] text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>

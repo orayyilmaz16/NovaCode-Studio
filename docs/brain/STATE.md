@@ -102,7 +102,7 @@
 | `src/components/AIAssistant.tsx` | 908 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentPlugins.tsx` | 286 |
-| `src/components/AgentWindow.tsx` | 378 |
+| `src/components/AgentWindow.tsx` | 397 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -239,7 +239,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 811 |
-| `src/i18n/uiTextAgentWin.ts` | 362 |
+| `src/i18n/uiTextAgentWin.ts` | 365 |
 | `src/i18n/uiTextAi.ts` | 696 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |
@@ -287,7 +287,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
-| `scripts/tests/agent-window.test.cjs` | 77 |
+| `scripts/tests/agent-window.test.cjs` | 78 |
 | `scripts/tests/ai-button.test.cjs` | 127 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
 | `scripts/tests/ai-complete.test.cjs` | 205 |

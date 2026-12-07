@@ -74,4 +74,5 @@ ok(/getGitStatus\(root\)/.test(plg2) && /getMcpServers\(\)/.test(plg2) && /readD
 ok(/livePluginContext/.test(read('src/components/AIAssistant.tsx')), 'canlı veri iletiye eklenir');
 ok(/FileTypeIcon/.test(read('src/components/AgentWindow.tsx')) && /SplitName/.test(read('src/components/AgentWindow.tsx')), 'dosya ağacında gerçek simgeler ve uzantı korumalı ad');
 ok(/split\(\/\[\\\\\/\]\//.test(read('src/AgentApp.tsx')), 'klasör adı Windows yolundan doğru ayrılır');
-
+ok(/item\.lazy/.test(read('src/components/AgentWindow.tsx')) && /shallow: true/.test(read('src/components/AgentWindow.tsx')), 'lazy (gizli/@) klasörler açılınca yüklenir');
+ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[data-show/.test(read('src/style.css')), 'şerit ve perde animasyonlu geçişler tanımlı');

@@ -355,6 +355,9 @@ export const AGENT_WIN_TEXT = {
   plgLiveErr: {
     tr: "Okunamadı", en: "Could not read", de: "Konnte nicht gelesen werden", ru: "Не удалось прочитать", ar: "تعذّرت القراءة", es: "No se pudo leer", fr: "Lecture impossible", az: "Oxuna bilmədi",
   },
+  agentWinEmptyDir: {
+    tr: "Boş klasör", en: "Empty folder", de: "Leerer Ordner", ru: "Пустая папка", ar: "مجلد فارغ", es: "Carpeta vacía", fr: "Dossier vide", az: "Boş qovluq",
+  },
 } satisfies Record<string, Dict>;
 
 export type AgentWinTextKey = keyof typeof AGENT_WIN_TEXT;

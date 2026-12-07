@@ -1252,8 +1252,27 @@ button.status-item:hover {
 }
 .aw-backdrop[data-closing="true"] .aw-panel { animation: awPanelOut var(--dur-base) var(--ease-inout) both; }
 .aw-in { animation: awItemIn var(--dur-slow) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
-.aw-rail { transition: transform var(--dur-slow) var(--ease-out-soft), opacity var(--dur-slow) ease; }
-.aw-rail[data-open="false"] { display: none; }
+/* Yan şeritler: geniş pencerede genişlik + soluklaşma ile kayarak kapanır (içerik sıkışmaz), dar pencerede kenardan çekmece gibi kayar */
+.aw-rail {
+  overflow: hidden; visibility: visible;
+  transition: width var(--dur-slow) var(--ease-out-soft), transform var(--dur-slow) var(--ease-out-soft), opacity var(--dur-base) ease,
+    border-color var(--dur-base) ease, box-shadow var(--dur-slow) ease, visibility 0s linear 0s;
+}
+.aw-rail[data-open="false"] { opacity: 0; visibility: hidden; pointer-events: none; transition-delay: 0s, 0s, 0s, 0s, 0s, var(--dur-slow); }
+.aw-rail-in { will-change: transform; }
+/* İçindeki satırlar şerit her açıldığında sırayla yukarı süzülür */
+.aw-rail .aw-in { animation: none; }
+.aw-rail[data-open="true"] .aw-in { animation: awItemIn var(--dur-slow) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.aw-scrim { opacity: 0; pointer-events: none; transition: opacity var(--dur-slow) ease; }
+.aw-scrim[data-show="true"] { opacity: 1; pointer-events: auto; }
+@container (min-width: 896px) {
+  .aw-rail[data-open="false"] { width: 0 !important; border-width: 0; }
+  .aw-rail[data-open="false"] .aw-rail-in { transform: translateX(-12px); }
+  .aw-rail-r[data-open="false"] .aw-rail-in { transform: translateX(12px); }
+  :dir(rtl) .aw-rail[data-open="false"] .aw-rail-in { transform: translateX(12px); }
+  :dir(rtl) .aw-rail-r[data-open="false"] .aw-rail-in { transform: translateX(-12px); }
+  .aw-rail .aw-rail-in { transition: transform var(--dur-slow) var(--ease-out-soft); }
+}
 .aw-right { animation: awSideIn var(--dur-slow) var(--ease-out-soft) both; }
 @keyframes awSideIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
 :dir(rtl) .aw-right { animation-name: awSideInRtl; }
@@ -1263,13 +1282,17 @@ button.status-item:hover {
 @keyframes awDash { to { stroke-dashoffset: -10; } }
 @container (max-width: 895px) {
   .aw-rail[data-open="true"] { box-shadow: var(--float-shadow); }
+  .aw-rail-l[data-open="false"] { transform: translateX(-100%); }
+  .aw-rail-r[data-open="false"] { transform: translateX(100%); }
+  :dir(rtl) .aw-rail-l[data-open="false"] { transform: translateX(100%); }
+  :dir(rtl) .aw-rail-r[data-open="false"] { transform: translateX(-100%); }
 }
 @media (max-width: 768px) {
   .aw-panel { --aw-top: 8px; width: calc(100vw - 16px); height: calc(100dvh - 16px); border-radius: var(--r-lg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .aw-backdrop, .aw-panel, .aw-in, .aw-right, .aw-dash { animation: none !important; }
-  .aw-rail { transition: none; }
+  .aw-rail, .aw-rail-in, .aw-scrim { transition: none !important; }
 }
 
 /* Ayrı Ajanlar penceresi: sayfa yaylanarak belirir (yüzen pencereyle aynı hareket dili) */
