@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Agent Window sağ panel: Plan, Tarayıcı, Terminal, Biten işlemler, Otomasyonlar:** Sağ panel artık Plan (en son ajan görevinin canlı adımları, onay bekleyenler), Değişiklikler, Dosyalar, Tarayıcı (yalnız localhost/127.0.0.1, korumalı çerçeve; terminalde bulunan adres önerilir), Terminal (çalışma klasöründe kendi yerel terminali), Biten işlemler (tamamlanan araç çağrıları + otomasyon günlüğü) ve Otomasyonlar sekmelerini içerir. Otomasyonlar: kayıtlı ajan istemleri; elle, pencere açılınca, 15 dk, saatlik ya da günlük çalışır; normal ajan sohbeti açar, onay kuralları aynen geçerlidir. Veri yalnız bu cihazda.
 - [feat] **Agent Window hızlı açılış ve ayarlar:** Pencere uygulama açıldıktan sonra gizli olarak hazırlanır, düğmeye basınca anında açılır ve kapatınca gizlenir. Yeni Ayarlar → Yapay zekâ → Agent Window grubu: arka planda hazır tut, her zaman üstte, başlıkta düğmeyi göster. İlk çizim dosya ağacını ve git durumunu beklemez.
 - [fix] **Kenar çubuğu açılış animasyonu:** İçerik artık açılışta aynı karede bağlanır (bir kare gecikme ve çift hareket yok), kapanışta genişlik animasyonu bitmeden kalkmaz; açılışta kart kısa gecikmeyle gelir, kabuk komşu yerleşimi yeniden hesaplatmaz.
 - [fix] **Klasör yokken Agent Window düğmesi:** Klasör açık değilken (karşılama ekranı) üst çubukta Agent Window düğmesi artık görünmez.
@@ -35,6 +36,7 @@
 
 ### en
 
+- [feat] **Agent Window right panel: Plan, Browser, Terminal, Completed, Automations:** The right panel now has Plan (live steps of the latest agent task, pending approvals), Changes, Files, Browser (localhost/127.0.0.1 only, sandboxed frame; an address found in the terminal is suggested), Terminal (its own local terminal in the workspace), Completed (finished tool calls + automation log) and Automations tabs. Automations are saved agent prompts that run manually, on window open, every 15 min, hourly or daily; they open a normal agent chat and your approval rules apply unchanged. Data stays on this device.
 - [feat] **Agent Window fast open and settings:** The window is prepared hidden after startup, opens instantly from the button and is hidden when closed. New Settings → AI → Agent Window group: keep ready in the background, always on top, show the title bar button. The first paint no longer waits for the file tree and git status.
 - [fix] **Sidebar open animation:** Content now mounts in the same frame on open (no one-frame delay or double motion) and stays until the width animation ends on close; the card fades in with a short delay and the shell no longer forces neighbouring layout.
 - [fix] **Agent Window button without a folder:** The Agent Window button in the title bar is now hidden while no folder is open (welcome screen).

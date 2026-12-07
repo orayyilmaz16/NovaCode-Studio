@@ -115,3 +115,20 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   ok(/\(sbMounted \|\| sidebarShown\) &&/.test(app2), 'kenar çubuğu içeriği açılışta aynı karede bağlanır (bir kare gecikme yok)');
   ok(/setSbMounted\(false\), 300\)/.test(app2) && /--dur-slow:\s*260ms/.test(css), 'kapanışta içerik genişlik animasyonundan (260 ms) sonra kalkar');
 }
+
+// ---------- Sağ panel sekmeleri (Plan / Tarayıcı / Terminal / Biten / Otomasyon) ----------
+{
+  const panes = read('src/components/AgentSidePanes.tsx');
+  const auto = read('src/services/agentAutomations.ts');
+  const pty = read('electron/terminal/pty.cjs');
+  const ai = read('src/components/AIAssistant.tsx');
+  const usedP = [...panes.matchAll(/\bt\('(\w+)'\)/g)].map((m) => m[1]);
+  ok(usedP.every((k) => keys.includes(k) || otherSrc.includes('  ' + k + ': {')), 'AgentSidePanes: kullanılan tüm anahtarlar tanımlı', usedP.filter((k) => !keys.includes(k) && !otherSrc.includes('  ' + k + ': {')).join());
+  ok(['plan', 'browser', 'terminal', 'done', 'auto'].every((k) => comp.includes("'" + k + "'")), 'AgentWindow: yeni sekmeler bağlı');
+  ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(panes + auto), 'paneller ham HTML basmaz');
+  ok(/u\.hostname !== 'localhost' && u\.hostname !== '127\.0\.0\.1'/.test(panes) && /u\.protocol !== 'http:'/.test(panes), 'Tarayıcı yalnız localhost/127.0.0.1 (http) açar');
+  ok(!/allow-same-origin/.test(panes), 'Tarayıcı iframe allow-same-origin vermez');
+  ok(/e\.sender/.test(pty) && /send\('pty:data', \{ id: r\.id, data \}, wc\)/.test(pty), 'PTY çıktısı oturumu açan pencereye gider');
+  ok(/nova:ai-send/.test(ai) && /nova:ai-send/.test(panes), 'otomasyon köprüsü (nova:ai-send) iki uçta var');
+  ok(/AUTO_LIMIT = 20/.test(auto) && /PROMPT_MAX = 2000/.test(auto), 'otomasyon sınırları tanımlı');
+}

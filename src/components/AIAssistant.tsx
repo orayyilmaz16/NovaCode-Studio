@@ -461,6 +461,29 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     window.addEventListener('nova:ai-new', onNew); window.addEventListener('nova:ai-open', onOpen);
     return () => { window.removeEventListener('nova:ai-new', onNew); window.removeEventListener('nova:ai-open', onOpen); };
   }, []);
+  // Ajan penceresi otomasyonları: yeni bir ajan sohbeti açıp istemi gönderir (onay/otonomi kuralları aynen geçerli; ek yetki yok)
+  const pendingSend = useRef<string | null>(null);
+  const [sendTick, setSendTick] = useState(0);
+  useEffect(() => {
+    const h = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (typeof text !== 'string' || !text.trim() || text.length > 4000) return;
+      pendingSend.current = text;
+      if (hasWorkspace) switchModeRef.current('agent');
+      startNewRef.current();
+      setSendTick((n) => n + 1);
+    };
+    window.addEventListener('nova:ai-send', h);
+    return () => window.removeEventListener('nova:ai-send', h);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasWorkspace]);
+  useEffect(() => {
+    const text = pendingSend.current;
+    if (!text || busy || !session || session.messages.length > 0 || (hasWorkspace && mode !== 'agent')) return;
+    pendingSend.current = null;
+    void sendRef.current?.(text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sendTick, activeId, mode, busy, session?.messages.length]);
 
   const deleteById = (id: string) => {
     // Yanıtı akan sohbet silinecekse önce durdurulur (takılı/yavaş yanıt silmeyi engellemesin)

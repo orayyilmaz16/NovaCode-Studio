@@ -358,6 +358,150 @@ export const AGENT_WIN_TEXT = {
   agentWinEmptyDir: {
     tr: "Boş klasör", en: "Empty folder", de: "Leerer Ordner", ru: "Пустая папка", ar: "مجلد فارغ", es: "Carpeta vacía", fr: "Dossier vide", az: "Boş qovluq",
   },
+  agentWinPlan: {
+    tr: "Plan", en: "Plan", de: "Plan", ru: "План", ar: "الخطة", es: "Plan", fr: "Plan", az: "Plan",
+  },
+  agentWinTerminal: {
+    tr: "Terminal", en: "Terminal", de: "Terminal", ru: "Терминал", ar: "الطرفية", es: "Terminal", fr: "Terminal", az: "Terminal",
+  },
+  agentWinBrowser: {
+    tr: "Tarayıcı", en: "Browser", de: "Browser", ru: "Браузер", ar: "المتصفح", es: "Navegador", fr: "Navigateur", az: "Brauzer",
+  },
+  agentWinDone: {
+    tr: "Biten işlemler", en: "Completed", de: "Erledigt", ru: "Выполнено", ar: "المكتملة", es: "Completado", fr: "Terminé", az: "Tamamlananlar",
+  },
+  agentWinAutomations: {
+    tr: "Otomasyonlar", en: "Automations", de: "Automatisierungen", ru: "Автоматизации", ar: "الأتمتة", es: "Automatizaciones", fr: "Automatisations", az: "Avtomatlaşdırmalar",
+  },
+  agentWinPlanNone: {
+    tr: "Henüz görev yok. Ajana bir iş ver; adımlar burada canlı görünür.", en: "No task yet. Give the agent a job; its steps show up here live.", de: "Noch keine Aufgabe. Gib dem Agenten einen Auftrag; die Schritte erscheinen hier live.", ru: "Задач пока нет. Дайте агенту задание — шаги появятся здесь.", ar: "لا توجد مهمة بعد. كلّف الوكيل بعمل وستظهر خطواته هنا مباشرة.", es: "Aún no hay tarea. Dale un trabajo al agente; sus pasos aparecen aquí en vivo.", fr: "Aucune tâche pour l’instant. Confiez un travail à l’agent ; ses étapes s’affichent ici en direct.", az: "Hələ tapşırıq yoxdur. Agentə iş verin; addımlar burada canlı görünür.",
+  },
+  agentWinPlanRunning: {
+    tr: "Çalışıyor", en: "Running", de: "Läuft", ru: "Выполняется", ar: "قيد التنفيذ", es: "En curso", fr: "En cours", az: "İşləyir",
+  },
+  agentWinPlanWaiting: {
+    tr: "Onay bekliyor", en: "Waiting for approval", de: "Wartet auf Freigabe", ru: "Ждёт подтверждения", ar: "بانتظار الموافقة", es: "Esperando aprobación", fr: "En attente d’approbation", az: "Təsdiq gözləyir",
+  },
+  agentWinPlanSteps: {
+    tr: "{n} adım", en: "{n} steps", de: "{n} Schritte", ru: "Шагов: {n}", ar: "{n} خطوات", es: "{n} pasos", fr: "{n} étapes", az: "{n} addım",
+  },
+  agentWinPlanRequest: {
+    tr: "İstek", en: "Request", de: "Anfrage", ru: "Запрос", ar: "الطلب", es: "Solicitud", fr: "Demande", az: "Sorğu",
+  },
+  agentWinDoneNone: {
+    tr: "Biten işlem yok. Ajan araç çalıştırdıkça ve otomasyonlar çalıştıkça burada listelenir.", en: "Nothing completed yet. Tool calls and automation runs are listed here.", de: "Noch nichts erledigt. Werkzeugaufrufe und Automatisierungsläufe erscheinen hier.", ru: "Пока ничего не выполнено. Здесь появятся вызовы инструментов и запуски автоматизаций.", ar: "لا شيء مكتمل بعد. تظهر هنا استدعاءات الأدوات وتشغيلات الأتمتة.", es: "Nada completado aún. Aquí se listan las herramientas y las ejecuciones de automatizaciones.", fr: "Rien de terminé. Les appels d’outils et les exécutions d’automatisations apparaissent ici.", az: "Hələ tamamlanan yoxdur. Alət çağırışları və avtomatlaşdırma icraları burada görünür.",
+  },
+  agentWinDoneRuns: {
+    tr: "Otomasyon çalıştırmaları", en: "Automation runs", de: "Automatisierungsläufe", ru: "Запуски автоматизаций", ar: "تشغيلات الأتمتة", es: "Ejecuciones de automatizaciones", fr: "Exécutions d’automatisations", az: "Avtomatlaşdırma icraları",
+  },
+  agentWinDoneTools: {
+    tr: "Tamamlanan işlemler", en: "Completed actions", de: "Abgeschlossene Aktionen", ru: "Выполненные действия", ar: "الإجراءات المكتملة", es: "Acciones completadas", fr: "Actions terminées", az: "Tamamlanan əməliyyatlar",
+  },
+  agentWinDoneOk: {
+    tr: "{n} başarılı", en: "{n} succeeded", de: "{n} erfolgreich", ru: "Успешно: {n}", ar: "{n} ناجحة", es: "{n} correctas", fr: "{n} réussies", az: "{n} uğurlu",
+  },
+  agentWinDoneFail: {
+    tr: "{n} hatalı", en: "{n} failed", de: "{n} fehlgeschlagen", ru: "Ошибок: {n}", ar: "{n} فاشلة", es: "{n} con error", fr: "{n} en échec", az: "{n} xətalı",
+  },
+  agentWinDoneClear: {
+    tr: "Günlüğü temizle", en: "Clear log", de: "Protokoll leeren", ru: "Очистить журнал", ar: "مسح السجل", es: "Borrar registro", fr: "Effacer le journal", az: "Jurnalı təmizlə",
+  },
+  agentWinAutoNone: {
+    tr: "Otomasyon yok. Bir şablon seç ya da kendi istemini yaz.", en: "No automations. Pick a template or write your own prompt.", de: "Keine Automatisierungen. Wähle eine Vorlage oder schreibe einen eigenen Prompt.", ru: "Автоматизаций нет. Выберите шаблон или напишите свой запрос.", ar: "لا توجد أتمتة. اختر قالبًا أو اكتب طلبك.", es: "Sin automatizaciones. Elige una plantilla o escribe tu propio prompt.", fr: "Aucune automatisation. Choisissez un modèle ou écrivez votre prompt.", az: "Avtomatlaşdırma yoxdur. Şablon seçin və ya öz sorğunuzu yazın.",
+  },
+  agentWinAutoNew: {
+    tr: "Yeni otomasyon", en: "New automation", de: "Neue Automatisierung", ru: "Новая автоматизация", ar: "أتمتة جديدة", es: "Nueva automatización", fr: "Nouvelle automatisation", az: "Yeni avtomatlaşdırma",
+  },
+  agentWinAutoName: {
+    tr: "Ad", en: "Name", de: "Name", ru: "Название", ar: "الاسم", es: "Nombre", fr: "Nom", az: "Ad",
+  },
+  agentWinAutoPrompt: {
+    tr: "Ajana verilecek istem", en: "Prompt for the agent", de: "Prompt für den Agenten", ru: "Запрос для агента", ar: "الطلب الموجّه للوكيل", es: "Prompt para el agente", fr: "Prompt pour l’agent", az: "Agentə veriləcək sorğu",
+  },
+  agentWinAutoSave: {
+    tr: "Kaydet", en: "Save", de: "Speichern", ru: "Сохранить", ar: "حفظ", es: "Guardar", fr: "Enregistrer", az: "Yadda saxla",
+  },
+  agentWinAutoCancel: {
+    tr: "Vazgeç", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Ləğv et",
+  },
+  agentWinAutoRun: {
+    tr: "Şimdi çalıştır", en: "Run now", de: "Jetzt ausführen", ru: "Запустить сейчас", ar: "تشغيل الآن", es: "Ejecutar ahora", fr: "Exécuter maintenant", az: "İndi işlət",
+  },
+  agentWinAutoDelete: {
+    tr: "Sil", en: "Delete", de: "Löschen", ru: "Удалить", ar: "حذف", es: "Eliminar", fr: "Supprimer", az: "Sil",
+  },
+  agentWinAutoToggle: {
+    tr: "Etkin", en: "Enabled", de: "Aktiv", ru: "Включено", ar: "مفعّل", es: "Activa", fr: "Activée", az: "Aktiv",
+  },
+  agentWinAutoTemplates: {
+    tr: "Şablonlar", en: "Templates", de: "Vorlagen", ru: "Шаблоны", ar: "القوالب", es: "Plantillas", fr: "Modèles", az: "Şablonlar",
+  },
+  agentWinAutoNever: {
+    tr: "Henüz çalışmadı", en: "Never run", de: "Noch nie ausgeführt", ru: "Ещё не запускалась", ar: "لم تعمل بعد", es: "Aún sin ejecutar", fr: "Jamais exécutée", az: "Hələ işləməyib",
+  },
+  agentWinAutoLast: {
+    tr: "Son: {t} · {n} kez", en: "Last: {t} · {n} runs", de: "Zuletzt: {t} · {n}×", ru: "Последний: {t} · {n}", ar: "آخر تشغيل: {t} · {n}", es: "Última: {t} · {n} veces", fr: "Dernière : {t} · {n} fois", az: "Son: {t} · {n} dəfə",
+  },
+  agentWinAutoLimit: {
+    tr: "Otomasyon sınırına ulaşıldı.", en: "Automation limit reached.", de: "Automatisierungslimit erreicht.", ru: "Достигнут лимит автоматизаций.", ar: "تم بلوغ حد الأتمتة.", es: "Se alcanzó el límite de automatizaciones.", fr: "Limite d’automatisations atteinte.", az: "Avtomatlaşdırma limitinə çatıldı.",
+  },
+  agentWinAutoNeedFolder: {
+    tr: "Otomasyonlar için önce bir klasör aç.", en: "Open a folder first to run automations.", de: "Öffne zuerst einen Ordner, um Automatisierungen auszuführen.", ru: "Сначала откройте папку, чтобы запускать автоматизации.", ar: "افتح مجلدًا أولًا لتشغيل الأتمتة.", es: "Abre primero una carpeta para ejecutar automatizaciones.", fr: "Ouvrez d’abord un dossier pour exécuter des automatisations.", az: "Avtomatlaşdırma üçün əvvəlcə qovluq açın.",
+  },
+  agentWinAutoLocal: {
+    tr: "Yalnız bu cihazda saklanır; istem yerel modele gider. Normal ajan sohbeti açılır, onay kuralların aynen geçerlidir. Pencere açıkken ve ajan boştayken çalışır.", en: "Stored on this device only; the prompt goes to your local model. A normal agent chat opens and your approval rules apply. Runs while the window is open and the agent is idle.", de: "Nur auf diesem Gerät gespeichert; der Prompt geht an dein lokales Modell. Es öffnet sich ein normaler Agent-Chat, deine Freigaberegeln gelten. Läuft bei offenem Fenster und freiem Agenten.", ru: "Хранится только на этом устройстве; запрос идёт в локальную модель. Открывается обычный чат агента, правила подтверждения действуют. Работает при открытом окне и свободном агенте.", ar: "تُحفظ على هذا الجهاز فقط؛ ويُرسل الطلب إلى نموذجك المحلي. تُفتح محادثة وكيل عادية وتسري قواعد الموافقة. تعمل والنافذة مفتوحة والوكيل خامل.", es: "Se guarda solo en este dispositivo; el prompt va a tu modelo local. Se abre un chat normal del agente y se aplican tus reglas de aprobación. Se ejecuta con la ventana abierta y el agente libre.", fr: "Stocké uniquement sur cet appareil ; le prompt va à votre modèle local. Un chat d’agent normal s’ouvre et vos règles d’approbation s’appliquent. S’exécute fenêtre ouverte et agent disponible.", az: "Yalnız bu cihazda saxlanır; sorğu yerli modelə gedir. Adi agent söhbəti açılır, təsdiq qaydaları eynən qüvvədədir. Pəncərə açıq və agent boş olanda işləyir.",
+  },
+  agentWinEveryManual: {
+    tr: "Yalnız elle", en: "Manual only", de: "Nur manuell", ru: "Только вручную", ar: "يدويًا فقط", es: "Solo manual", fr: "Manuel uniquement", az: "Yalnız əllə",
+  },
+  agentWinEveryOpen: {
+    tr: "Pencere açılınca", en: "When the window opens", de: "Beim Öffnen des Fensters", ru: "При открытии окна", ar: "عند فتح النافذة", es: "Al abrir la ventana", fr: "À l’ouverture de la fenêtre", az: "Pəncərə açılanda",
+  },
+  agentWinEvery15: {
+    tr: "Her 15 dakikada", en: "Every 15 minutes", de: "Alle 15 Minuten", ru: "Каждые 15 минут", ar: "كل 15 دقيقة", es: "Cada 15 minutos", fr: "Toutes les 15 minutes", az: "Hər 15 dəqiqədən",
+  },
+  agentWinEvery60: {
+    tr: "Her saat", en: "Every hour", de: "Stündlich", ru: "Каждый час", ar: "كل ساعة", es: "Cada hora", fr: "Toutes les heures", az: "Hər saat",
+  },
+  agentWinEveryDay: {
+    tr: "Günde bir", en: "Daily", de: "Täglich", ru: "Раз в день", ar: "يوميًا", es: "A diario", fr: "Quotidien", az: "Gündə bir",
+  },
+  agentWinBrowserUrl: {
+    tr: "Yerel adres (ör. localhost:5173)", en: "Local address (e.g. localhost:5173)", de: "Lokale Adresse (z. B. localhost:5173)", ru: "Локальный адрес (напр. localhost:5173)", ar: "عنوان محلي (مثل localhost:5173)", es: "Dirección local (p. ej. localhost:5173)", fr: "Adresse locale (ex. localhost:5173)", az: "Yerli ünvan (məs. localhost:5173)",
+  },
+  agentWinBrowserOpen: {
+    tr: "Aç", en: "Open", de: "Öffnen", ru: "Открыть", ar: "فتح", es: "Abrir", fr: "Ouvrir", az: "Aç",
+  },
+  agentWinBrowserRefresh: {
+    tr: "Yenile", en: "Refresh", de: "Neu laden", ru: "Обновить", ar: "تحديث", es: "Recargar", fr: "Actualiser", az: "Yenilə",
+  },
+  agentWinBrowserOnly: {
+    tr: "Güvenlik: yalnız localhost ve 127.0.0.1 adresleri açılır; sayfa korumalı çerçevede çalışır.", en: "Security: only localhost and 127.0.0.1 open; the page runs in a sandboxed frame.", de: "Sicherheit: nur localhost und 127.0.0.1 werden geöffnet; die Seite läuft in einem abgesicherten Frame.", ru: "Безопасность: открываются только localhost и 127.0.0.1; страница работает в изолированном фрейме.", ar: "الأمان: تُفتح عناوين localhost و127.0.0.1 فقط؛ وتعمل الصفحة في إطار معزول.", es: "Seguridad: solo se abren localhost y 127.0.0.1; la página corre en un marco aislado.", fr: "Sécurité : seuls localhost et 127.0.0.1 s’ouvrent ; la page tourne dans un cadre isolé.", az: "Təhlükəsizlik: yalnız localhost və 127.0.0.1 açılır; səhifə təcrid olunmuş çərçivədə işləyir.",
+  },
+  agentWinBrowserBad: {
+    tr: "Geçersiz adres. Yalnız http://localhost veya http://127.0.0.1 açılır.", en: "Invalid address. Only http://localhost or http://127.0.0.1 can be opened.", de: "Ungültige Adresse. Nur http://localhost oder http://127.0.0.1 möglich.", ru: "Неверный адрес. Доступны только http://localhost и http://127.0.0.1.", ar: "عنوان غير صالح. يمكن فتح http://localhost أو http://127.0.0.1 فقط.", es: "Dirección no válida. Solo se abre http://localhost o http://127.0.0.1.", fr: "Adresse invalide. Seuls http://localhost ou http://127.0.0.1 s’ouvrent.", az: "Yanlış ünvan. Yalnız http://localhost və ya http://127.0.0.1 açılır.",
+  },
+  agentWinBrowserFound: {
+    tr: "Terminalde bulundu", en: "Found in terminal", de: "Im Terminal gefunden", ru: "Найдено в терминале", ar: "وُجد في الطرفية", es: "Encontrado en el terminal", fr: "Trouvé dans le terminal", az: "Terminalda tapıldı",
+  },
+  agentWinBrowserEmpty: {
+    tr: "Dev sunucunu terminalde başlat; adresi buraya yaz ya da önerilen adrese tıkla.", en: "Start your dev server in the terminal; type its address here or click the suggested one.", de: "Starte deinen Dev-Server im Terminal; gib die Adresse hier ein oder klicke den Vorschlag an.", ru: "Запустите dev-сервер в терминале; введите адрес здесь или нажмите на подсказку.", ar: "شغّل خادم التطوير في الطرفية؛ اكتب عنوانه هنا أو انقر على المقترح.", es: "Inicia tu servidor de desarrollo en el terminal; escribe la dirección aquí o pulsa la sugerida.", fr: "Lancez votre serveur de dev dans le terminal ; saisissez l’adresse ici ou cliquez sur la suggestion.", az: "Dev serverinizi terminalda başladın; ünvanı bura yazın və ya təklifə klikləyin.",
+  },
+  agentWinTermNeedFolder: {
+    tr: "Terminal için önce bir klasör aç.", en: "Open a folder first to use the terminal.", de: "Öffne zuerst einen Ordner, um das Terminal zu nutzen.", ru: "Сначала откройте папку, чтобы использовать терминал.", ar: "افتح مجلدًا أولًا لاستخدام الطرفية.", es: "Abre primero una carpeta para usar el terminal.", fr: "Ouvrez d’abord un dossier pour utiliser le terminal.", az: "Terminal üçün əvvəlcə qovluq açın.",
+  },
+  agentWinTermFailed: {
+    tr: "Terminal başlatılamadı.", en: "Could not start the terminal.", de: "Terminal konnte nicht gestartet werden.", ru: "Не удалось запустить терминал.", ar: "تعذّر بدء الطرفية.", es: "No se pudo iniciar el terminal.", fr: "Impossible de démarrer le terminal.", az: "Terminal başladıla bilmədi.",
+  },
+  agentWinTermExited: {
+    tr: "Terminal kapandı.", en: "Terminal exited.", de: "Terminal beendet.", ru: "Терминал завершён.", ar: "أُغلقت الطرفية.", es: "El terminal terminó.", fr: "Le terminal s’est arrêté.", az: "Terminal bağlandı.",
+  },
+  agentWinTermRestart: {
+    tr: "Yeniden başlat", en: "Restart", de: "Neu starten", ru: "Перезапустить", ar: "إعادة التشغيل", es: "Reiniciar", fr: "Redémarrer", az: "Yenidən başlat",
+  },
+  agentWinTermStarting: {
+    tr: "Terminal başlıyor…", en: "Starting terminal…", de: "Terminal startet…", ru: "Запуск терминала…", ar: "جارٍ بدء الطرفية…", es: "Iniciando terminal…", fr: "Démarrage du terminal…", az: "Terminal başlayır…",
+  },
 } satisfies Record<string, Dict>;
 
 export type AgentWinTextKey = keyof typeof AGENT_WIN_TEXT;

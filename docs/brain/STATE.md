@@ -80,7 +80,7 @@
 | `electron/security/secrets.cjs` | 66 |
 | `electron/security/trust.cjs` | 170 |
 | `electron/terminal/ports.cjs` | 129 |
-| `electron/terminal/pty.cjs` | 237 |
+| `electron/terminal/pty.cjs` | 240 |
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/ext.cjs` | 341 |
 | `electron/workspace/history.cjs` | 171 |
@@ -99,10 +99,11 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 908 |
+| `src/components/AIAssistant.tsx` | 931 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentPlugins.tsx` | 286 |
-| `src/components/AgentWindow.tsx` | 397 |
+| `src/components/AgentSidePanes.tsx` | 350 |
+| `src/components/AgentWindow.tsx` | 419 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -169,6 +170,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/services/SettingsContext.tsx` | 255 |
+| `src/services/agentAutomations.ts` | 122 |
 | `src/services/agentPlugins.ts` | 267 |
 | `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 254 |
@@ -239,7 +241,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 811 |
-| `src/i18n/uiTextAgentWin.ts` | 365 |
+| `src/i18n/uiTextAgentWin.ts` | 509 |
 | `src/i18n/uiTextAi.ts` | 717 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |
@@ -287,7 +289,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
-| `scripts/tests/agent-window.test.cjs` | 117 |
+| `scripts/tests/agent-window.test.cjs` | 134 |
 | `scripts/tests/ai-button.test.cjs` | 127 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
 | `scripts/tests/ai-complete.test.cjs` | 205 |

@@ -24,7 +24,9 @@ const ID_RE = /^[a-z0-9-]{1,40}$/;
 const MAX_WRITE = 1 << 20;
 
 let api = { getWindow: () => null, isValidPath: () => false };
-const send = (channel, payload) => {
+// Çıktı, oturumu başlatan pencereye gider (Ajan penceresi kendi terminalini açar); yoksa ana pencereye.
+const send = (channel, payload, wc) => {
+  if (wc && !wc.isDestroyed()) { wc.send(channel, payload); return; }
   const w = api.getWindow();
   if (w && !w.isDestroyed()) w.webContents.send(channel, payload);
 };
@@ -131,7 +133,8 @@ function kill(s, sync = false) {
 function register({ getWindow, isValidPath, ssh }) {
   api = { getWindow, isValidPath };
 
-  ipcMain.handle('pty:start', async (_e, req) => {
+  ipcMain.handle('pty:start', async (e, req) => {
+    const wc = e.sender;
     const r = req || {};
     if (typeof r.id !== 'string' || !ID_RE.test(r.id)) return { success: false, error: 'invalid-id' };
     if (typeof r.shell !== 'string' || r.shell.length > 120) return { success: false, error: 'invalid-shell' };
@@ -142,7 +145,7 @@ function register({ getWindow, isValidPath, ssh }) {
       const hostId = r.shell.slice(4);
       if (!ssh || !ID_RE.test(hostId) || ssh.activeHostId() !== hostId) return { success: false, error: 'invalid-shell' };
       const s = { p: null, exited: false, buf: '', timer: null };
-      const flush = () => { s.timer = null; if (s.buf) { const data = s.buf; s.buf = ''; send('pty:data', { id: r.id, data }); } };
+      const flush = () => { s.timer = null; if (s.buf) { const data = s.buf; s.buf = ''; send('pty:data', { id: r.id, data }, wc); } };
       const res = await ssh.openShell(
         hostId,
         { cols: clampInt(r.cols, 10, 500, 100), rows: clampInt(r.rows, 2, 200, 24), cwd: typeof r.cwd === 'string' ? r.cwd : '' },
@@ -152,7 +155,7 @@ function register({ getWindow, isValidPath, ssh }) {
           s.exited = true;
           if (s.timer) { clearTimeout(s.timer); flush(); }
           sessions.delete(r.id);
-          send('pty:exit', { id: r.id, code });
+          send('pty:exit', { id: r.id, code }, wc);
         }
       );
       if (!res.success) return { success: false, error: res.error };
@@ -185,13 +188,13 @@ function register({ getWindow, isValidPath, ssh }) {
     const s = { p, exited: false, buf: '', timer: null };
     sessions.set(r.id, s);
     // Çıktı küçük aralıklarla toplanıp tek IPC mesajı olarak gider (her bayt için ayrı mesaj göndermemek için)
-    const flush = () => { s.timer = null; if (s.buf) { const data = s.buf; s.buf = ''; send('pty:data', { id: r.id, data }); } };
+    const flush = () => { s.timer = null; if (s.buf) { const data = s.buf; s.buf = ''; send('pty:data', { id: r.id, data }, wc); } };
     p.onData((d) => { s.buf += d; if (!s.timer) s.timer = setTimeout(flush, 8); });
     p.onExit(({ exitCode }) => {
       s.exited = true;
       if (s.timer) { clearTimeout(s.timer); flush(); }
       sessions.delete(r.id);
-      send('pty:exit', { id: r.id, code: exitCode });
+      send('pty:exit', { id: r.id, code: exitCode }, wc);
     });
     return { success: true };
   });

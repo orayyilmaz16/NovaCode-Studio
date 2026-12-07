@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  Check, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderOpen, Lock, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap, Puzzle,
-  RotateCw, Settings, ShieldCheck, SlidersHorizontal, X, Zap,
+  Check, CheckCheck, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderOpen, Globe, ListChecks, Lock, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap, Puzzle,
+  RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X, Zap,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
+import { AutomationsPane, BrowserPane, DonePane, PlanPane, TerminalPane, useAgentTerminal, useAutomationScheduler } from './AgentSidePanes';
+import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
 import { allPlugins, cfgOf, getPluginState, subscribePlugins } from '../services/agentPlugins';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
@@ -41,6 +43,7 @@ const RIGHT_KEY = 'nova.agentWin.right';
 const TIPS_KEY = 'nova.agentWin.tips';
 const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
 const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
+type PaneTab = 'plan' | 'changes' | 'files' | 'browser' | 'terminal' | 'done' | 'auto';
 const stagger = (i: number) => ({ '--i': i } as CSSProperties);
 
 /** Sohbet motoru AIAssistant'tadır; pencere ile aralarındaki köprü pencere olaylarıdır (aynı depo, ek veri yolu yok). */
@@ -157,7 +160,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const wide = typeof window === 'undefined' || window.innerWidth >= 1100;
   const [left, setLeft] = useState(() => wide && flag(LEFT_KEY, true));
   const [right, setRight] = useState(() => wide && flag(RIGHT_KEY, true));
-  const [tab, setTab] = useState<'changes' | 'files'>('changes');
+  const [tab, setTab] = useState<PaneTab>('changes');
   const [tips, setTips] = useState(() => flag(TIPS_KEY, true));
   const [tipsOpen, setTipsOpen] = useState(true);
   const [seen, setSeen] = useState({ changes: false, files: false });
@@ -166,10 +169,16 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const afterNav = () => { if (narrow()) { setLeft(false); setRight(false); } };
   const toggleLeft = () => { if (narrow()) setRight(false); setLeft((v) => { save(LEFT_KEY, !v); return !v; }); };
   const toggleRight = () => { if (narrow()) setLeft(false); setRight((v) => { save(RIGHT_KEY, !v); return !v; }); };
-  const pickTab = (k: 'changes' | 'files') => { if (narrow()) setLeft(false); setTab(k); setRight(true); save(RIGHT_KEY, true); setSeen((s) => ({ ...s, [k]: true })); };
+  const pickTab = (k: PaneTab) => { if (narrow()) setLeft(false); setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
 
   const chats = useAgentChats();
   const hasChat = chats.length > 0;
+  const shell = String(useSettingValue('defaultShell') || 'powershell');
+  const term = useAgentTerminal(rootPath, shell);
+  const autos = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
+  useAutomationScheduler(hasWorkspace);
+  const openChatFromPane = (id: string) => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id })); };
+  const wideTab = tab === 'browser' || tab === 'terminal';
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
   const model = String(useSettingValue('aiAgentModel') || '');
   const autonomy = String(useSettingValue('aiAgentAutonomy') || 'ask');
@@ -351,17 +360,30 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <aside
             aria-label={t('agentWinSide')}
             data-open={right}
-            className="aw-rail aw-rail-r absolute inset-y-0 end-0 z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] @4xl:w-72 @6xl:w-80 min-w-0 shrink-0 border-s border-white/[0.08] bg-nv-side"
+            className={`aw-rail aw-rail-r absolute inset-y-0 end-0 z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} min-w-0 shrink-0 border-s border-white/[0.08] bg-nv-side`}
           >
-            <div className="aw-rail-in h-full w-[320px] max-w-full @4xl:w-72 @6xl:w-80 flex flex-col">
-              <div role="tablist" className="flex items-center gap-1 h-9 px-1.5 shrink-0 border-b border-white/[0.08]">
-                {([['changes', FileDiff, t('agentWinChanges')], ['files', Files, t('agentWinFiles')]] as const).map(([k, Icon, label]) => (
-                  <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => pickTab(k)} className={`h-7 px-2 flex items-center gap-1.5 rounded text-[12.5px] motion-press ${tab === k ? 'bg-white/[0.08] text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>
-                    <Icon size={13} />{label}{k === 'changes' && changes.length > 0 && <span className="text-[11px] text-zinc-500">{changes.length}</span>}
+            <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} flex flex-col`}>
+              <div role="tablist" className="flex items-center gap-0.5 h-9 px-1.5 shrink-0 border-b border-white/[0.08] overflow-x-auto overflow-y-hidden">
+                {([
+                  ['plan', ListChecks, t('agentWinPlan'), 0],
+                  ['changes', FileDiff, t('agentWinChanges'), changes.length],
+                  ['files', Files, t('agentWinFiles'), 0],
+                  ['browser', Globe, t('agentWinBrowser'), 0],
+                  ['terminal', SquareTerminal, t('agentWinTerminal'), 0],
+                  ['done', CheckCheck, t('agentWinDone'), 0],
+                  ['auto', Timer, t('agentWinAutomations'), autos.list.filter((a) => a.enabled).length],
+                ] as const).map(([k, Icon, label, n]) => (
+                  <button key={k} type="button" role="tab" aria-selected={tab === k} aria-label={label} title={label} onClick={() => pickTab(k)} className={`h-7 shrink-0 px-2 flex items-center gap-1.5 rounded text-[12.5px] motion-press ${tab === k ? 'bg-white/[0.08] text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>
+                    <Icon size={14} />{tab === k && <span className="truncate max-w-[9rem]">{label}</span>}{n > 0 && <span className="text-[11px] text-zinc-500">{n}</span>}
                   </button>
                 ))}
               </div>
-              <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden py-1" role="tabpanel">
+              <div className={`flex-1 min-h-0 min-w-0 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
+                {tab === 'plan' && <PlanPane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} />}
+                {tab === 'done' && <DonePane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} />}
+                {tab === 'auto' && <AutomationsPane hasWorkspace={hasWorkspace} />}
+                {tab === 'browser' && <BrowserPane suggested={term.url} />}
+                {tab === 'terminal' && <TerminalPane root={rootPath} term={term} />}
                 {tab === 'changes' && (
                   changes.length === 0
                     ? <div className="aw-in px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNoChanges')}</div>

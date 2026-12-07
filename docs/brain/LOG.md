@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 20:46 · auto/20261207-092529
+<!-- sig:ZWxlY3Ryb24vdGVybWluYWwvcHR5LmNqcyxzY3Jp -->
+- Alan: [[actions/terminal|terminal]], [[actions/testing|testing]], [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
+- Kod (7): `electron/terminal/pty.cjs`, `scripts/tests/agent-window.test.cjs`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/components/AgentSidePanes.tsx`, `src/services/agentAutomations.ts`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 20:34 · auto/20261207-092529
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/settings|settings]], [[actions/motion|motion]]
@@ -274,11 +281,4 @@
 - Alan: [[ci-cd]], [[security-kvkk]], [[ui-design]], [[testing]], [[settings]], [[i18n]]
 - Kod (16): `.github/workflows/health-monitor.yml`, `.github/workflows/qa-sweep.yml`, `electron-main.cjs`, `electron-preload.cjs`, `scripts/qa-sweep.mjs`, `scripts/smoke-ui.cjs`, `scripts/tests/fs-handlers.test.cjs`, `src/components/ErrorBoundary.tsx`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextTheme.ts`, `src/main.tsx`, `src/types.ts` … (+4)
 - Belge (11): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/autopilot.md`, `docs/brain/actions/monitoring.md`, `docs/brain/actions/qa-automation.md`, `docs/brain/actions/security-kvkk.md`, `docs/wiki/FAQ.md` … (+3)
-- Durum: ✓ belgelendi
-
-## 06.12.2026 11:38 · auto/20261206-082427
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvcWEtc3dlZXAueW1s -->
-- Alan: [[ci-cd]], [[ui-design]]
-- Kod (4): `.github/workflows/qa-sweep.yml`, `scripts/autopilot-lib.mjs`, `scripts/qa-sweep.mjs`, `scripts/smoke-ui.cjs`
-- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/autopilot.md`, `docs/brain/qa/SMOKE.md`, `docs/brain/actions/qa-automation.md`
 - Durum: ✓ belgelendi
