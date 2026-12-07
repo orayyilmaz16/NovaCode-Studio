@@ -4,9 +4,9 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.19.10** (patch, 06.12.2026) · notlar `release-notes/v1.19.10.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Düzeltmeler: Gezgin gizli klasörleri gösterir
-- Belgeler: Obsidian kasası
+**Son sürüm v1.19.11** (patch, 07.12.2026) · notlar `release-notes/v1.19.11.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Düzeni özelleştir
+- İyileştirmeler: Yapay zekâ düğmesi gizlenebilir
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
