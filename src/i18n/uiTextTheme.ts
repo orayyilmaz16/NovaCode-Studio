@@ -937,17 +937,11 @@ export const THEME_TEXT = {
   layoutSidebarPos: {
     tr: "Kenar çubuğu konumu", en: "Sidebar position", de: "Position der Seitenleiste", ru: "Положение боковой панели", ar: "موضع الشريط الجانبي", es: "Posición de la barra lateral", fr: "Position de la barre latérale", az: "Yan panelin yeri",
   },
-  layoutSidebar: {
-    tr: "Kenar çubuğu", en: "Sidebar", de: "Seitenleiste", ru: "Боковая панель", ar: "الشريط الجانبي", es: "Barra lateral", fr: "Barre latérale", az: "Yan panel",
-  },
   layoutActivityBar: {
     tr: "Etkinlik çubuğu", en: "Activity bar", de: "Aktivitätsleiste", ru: "Панель действий", ar: "شريط الأنشطة", es: "Barra de actividad", fr: "Barre d’activité", az: "Fəaliyyət paneli",
   },
   layoutStatusBar: {
     tr: "Durum çubuğu", en: "Status bar", de: "Statusleiste", ru: "Строка состояния", ar: "شريط الحالة", es: "Barra de estado", fr: "Barre d’état", az: "Status paneli",
-  },
-  layoutTerminal: {
-    tr: "Alt panel (terminal)", en: "Bottom panel (terminal)", de: "Unteres Panel (Terminal)", ru: "Нижняя панель (терминал)", ar: "اللوحة السفلية (الطرفية)", es: "Panel inferior (terminal)", fr: "Panneau inférieur (terminal)", az: "Alt panel (terminal)",
   },
   layoutAiPanel: {
     tr: "Yapay zekâ paneli", en: "AI panel", de: "KI-Panel", ru: "Панель ИИ", ar: "لوحة الذكاء الاصطناعي", es: "Panel de IA", fr: "Panneau IA", az: "Süni intellekt paneli",
@@ -960,6 +954,66 @@ export const THEME_TEXT = {
   },
   layoutReset: {
     tr: "Varsayılan düzene dön", en: "Reset to default layout", de: "Auf Standardlayout zurücksetzen", ru: "Вернуть макет по умолчанию", ar: "استعادة التخطيط الافتراضي", es: "Restablecer diseño predeterminado", fr: "Rétablir la disposition par défaut", az: "Susmaya görə düzənə qayıt",
+  },
+  set_menuBarVisible: {
+    tr: "Menü çubuğunu göster", en: "Show menu bar", de: "Menüleiste anzeigen", ru: "Показывать строку меню", ar: "إظهار شريط القوائم", es: "Mostrar barra de menús", fr: "Afficher la barre de menus", az: "Menyu panelini göstər",
+  },
+  set_centeredLayout: {
+    tr: "Ortalanmış düzen (editör)", en: "Centered layout (editor)", de: "Zentriertes Layout (Editor)", ru: "Центрированный макет (редактор)", ar: "تخطيط متمركز (المحرر)", es: "Diseño centrado (editor)", fr: "Disposition centrée (éditeur)", az: "Mərkəzləşdirilmiş düzən (redaktor)",
+  },
+  set_quickInputPosition: {
+    tr: "Hızlı giriş (komut paleti) konumu", en: "Quick input (command palette) position", de: "Position der Schnelleingabe (Befehlspalette)", ru: "Положение быстрого ввода (палитра команд)", ar: "موضع الإدخال السريع (لوحة الأوامر)", es: "Posición de la entrada rápida (paleta de comandos)", fr: "Position de la saisie rapide (palette de commandes)", az: "Sürətli daxiletmə (komanda paleti) yeri",
+  },
+  set_layoutDensity: {
+    tr: "Düzen yoğunluğu", en: "Layout density", de: "Layoutdichte", ru: "Плотность макета", ar: "كثافة التخطيط", es: "Densidad del diseño", fr: "Densité de la disposition", az: "Düzən sıxlığı",
+  },
+  optCenter: {
+    tr: "Ortada", en: "Center", de: "Mitte", ru: "По центру", ar: "في الوسط", es: "Centro", fr: "Centre", az: "Mərkəzdə",
+  },
+  optDefault: {
+    tr: "Varsayılan", en: "Default", de: "Standard", ru: "По умолчанию", ar: "افتراضي", es: "Predeterminada", fr: "Par défaut", az: "Susmaya görə",
+  },
+  layoutSidebar: {
+    tr: "Birincil kenar çubuğu", en: "Primary side bar", de: "Primäre Seitenleiste", ru: "Основная боковая панель", ar: "الشريط الجانبي الأساسي", es: "Barra lateral principal", fr: "Barre latérale principale", az: "Əsas yan panel",
+  },
+  layoutMenuBar: {
+    tr: "Menü çubuğu", en: "Menu bar", de: "Menüleiste", ru: "Строка меню", ar: "شريط القوائم", es: "Barra de menús", fr: "Barre de menus", az: "Menyu paneli",
+  },
+  layoutSecondary: {
+    tr: "İkincil kenar çubuğu (yapay zekâ)", en: "Secondary side bar (AI)", de: "Sekundäre Seitenleiste (KI)", ru: "Дополнительная панель (ИИ)", ar: "الشريط الجانبي الثانوي (الذكاء الاصطناعي)", es: "Barra lateral secundaria (IA)", fr: "Barre latérale secondaire (IA)", az: "İkinci yan panel (süni intellekt)",
+  },
+  layoutPanel: {
+    tr: "Panel (terminal)", en: "Panel (terminal)", de: "Panel (Terminal)", ru: "Панель (терминал)", ar: "اللوحة (الطرفية)", es: "Panel (terminal)", fr: "Panneau (terminal)", az: "Panel (terminal)",
+  },
+  layoutVisibility: {
+    tr: "Görünürlük", en: "Visibility", de: "Sichtbarkeit", ru: "Видимость", ar: "الظهور", es: "Visibilidad", fr: "Visibilité", az: "Görünürlük",
+  },
+  layoutSidebarPosCap: {
+    tr: "Birincil kenar çubuğu konumu", en: "Primary side bar position", de: "Position der primären Seitenleiste", ru: "Положение основной боковой панели", ar: "موضع الشريط الجانبي الأساسي", es: "Posición de la barra lateral principal", fr: "Position de la barre latérale principale", az: "Əsas yan panelin yeri",
+  },
+  layoutQuickInput: {
+    tr: "Hızlı giriş konumu", en: "Quick input position", de: "Position der Schnelleingabe", ru: "Положение быстрого ввода", ar: "موضع الإدخال السريع", es: "Posición de la entrada rápida", fr: "Position de la saisie rapide", az: "Sürətli daxiletmə yeri",
+  },
+  layoutDensity: {
+    tr: "Düzen yoğunluğu", en: "Layout density", de: "Layoutdichte", ru: "Плотность макета", ar: "كثافة التخطيط", es: "Densidad del diseño", fr: "Densité de la disposition", az: "Düzən sıxlığı",
+  },
+  layoutModes: {
+    tr: "Modlar", en: "Modes", de: "Modi", ru: "Режимы", ar: "الأوضاع", es: "Modos", fr: "Modes", az: "Rejimlər",
+  },
+  layoutFullScreen: {
+    tr: "Tam ekran", en: "Full screen", de: "Vollbild", ru: "Полноэкранный режим", ar: "ملء الشاشة", es: "Pantalla completa", fr: "Plein écran", az: "Tam ekran",
+  },
+  layoutZen: {
+    tr: "Zen modu", en: "Zen mode", de: "Zen-Modus", ru: "Режим дзен", ar: "وضع التركيز", es: "Modo Zen", fr: "Mode Zen", az: "Zen rejimi",
+  },
+  layoutZenHint: {
+    tr: "Çıkmak için Esc tuşuna iki kez bas", en: "Press Esc twice to exit", de: "Zum Beenden zweimal Esc drücken", ru: "Для выхода дважды нажмите Esc", ar: "اضغط Esc مرتين للخروج", es: "Pulsa Esc dos veces para salir", fr: "Appuyez deux fois sur Échap pour quitter", az: "Çıxmaq üçün Esc-i iki dəfə bas",
+  },
+  layoutCentered: {
+    tr: "Ortalanmış düzen", en: "Centered layout", de: "Zentriertes Layout", ru: "Центрированный макет", ar: "تخطيط متمركز", es: "Diseño centrado", fr: "Disposition centrée", az: "Mərkəzləşdirilmiş düzən",
+  },
+  layoutClose: {
+    tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
   },
   set_showBreadcrumbs: {
     tr: "Dosya yolu göstergesi (breadcrumb)", en: "File path breadcrumbs", de: "Dateipfad-Breadcrumbs", ru: "Хлебные крошки пути файла", ar: "مسار الملف (breadcrumbs)", es: "Ruta de navegación del archivo", fr: "Fil d’Ariane du chemin", az: "Fayl yolu göstəricisi",

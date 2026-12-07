@@ -35,4 +35,4 @@ Dosya sürümleri bu cihazda tutulur. Ayarlardan kapatılabilir; kapatınca sili
 `Ctrl+Shift+X` ile Open VSX mağazası açılır. **Yalnız renk temaları** desteklenir; kod çalıştıran eklenti desteklenmez.
 
 ## Düzeni özelleştir
-Başlık çubuğundaki düzen düğmesi (veya Görünüm menüsü ve komut paleti) kenar çubuğu konumunu, kenar çubuğunu, etkinlik ve durum çubuğunu, terminali, yapay zekâ panelini ve başlıktaki yapay zekâ düğmesini tek yerden açıp kapatır. Düğme gizliyken panel `Ctrl+Shift+L` ile açılır.
+Başlıktaki düzen düğmesi (veya Görünüm menüsü ve komut paleti) VS Code benzeri bir pencere açar; ok tuşları ve Enter ile gezilir. Menü, etkinlik, kenar, ikincil (yapay zekâ), panel ve durum çubuğunu aç/kapat; kenar çubuğunu sola/sağa al; komut paletinin konumunu ve düzen yoğunluğunu seç; tam ekran (`F11`), Zen modu (`Ctrl+K Z`, çıkış `Esc Esc`) ve ortalanmış düzeni aç. Sol üstteki geri düğmesi her şeyi varsayılana döndürür.

@@ -177,6 +177,7 @@
   /* Yüzen kart: tek, yumuşak ve geniş gölge (yığın değil); açık temada daha hafif */
   --float-shadow: 0 2px 12px rgb(0 0 0 / 0.28);
 }
+:root[data-density="compact"] { --frame: 3px; --frame-r: 7px; }
 :root[data-theme="light"] { --float-shadow: 0 2px 12px rgb(0 0 0 / 0.09); }
 .float-card { box-shadow: var(--float-shadow); }
 @media (max-width: 760px) {

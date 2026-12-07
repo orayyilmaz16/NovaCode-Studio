@@ -21,6 +21,8 @@ interface Props {
   onOpenFile: (path: string) => void;
   onGoToLine: (line: number) => void;
   onClose: () => void;
+  /** Hızlı giriş konumu: true ise ekranın üstünden biraz aşağıda ortalanır */
+  centered?: boolean;
   /** Tema seçici modu: verilirse palet tema listesi gösterir; ok tuşlarıyla gezilirken tema CANLI uygulanır, Esc geri alır. */
   themes?: { id: string; label: string; ext?: string }[];
   currentTheme?: string;
@@ -48,7 +50,7 @@ function score(text: string, q: string): number {
 
 type Item = { key: string; icon: React.ReactNode; label: string; detail?: string; right?: string; run: () => void };
 
-export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, fallbackFiles, onOpenFile, onGoToLine, onClose, themes, currentTheme, onThemePreview, onThemeRevert }) => {
+export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, fallbackFiles, onOpenFile, onGoToLine, onClose, centered, themes, currentTheme, onThemePreview, onThemeRevert }) => {
   const [query, setQuery] = useState<string>(initial);
   const [sel, setSel] = useState(0);
   const [files, setFiles] = useState<string[]>(fallbackFiles);
@@ -116,7 +118,7 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
   return (
     <div className="fixed inset-0 z-[200]" onMouseDown={onClose}>
       <div
-        className="animate-dialog absolute left-1/2 -translate-x-1/2 top-10 w-[min(600px,92vw)] rounded-[var(--r-lg)] border border-zinc-700 bg-nv-side shadow-2xl overflow-hidden"
+        className={`animate-dialog absolute left-1/2 -translate-x-1/2 ${centered ? 'top-[28vh]' : 'top-10'} w-[min(600px,92vw)] rounded-[var(--r-lg)] border border-zinc-700 bg-nv-side shadow-2xl overflow-hidden`}
         onMouseDown={(e) => e.stopPropagation()}
         role="dialog"
         aria-label={t('cpTitle')}

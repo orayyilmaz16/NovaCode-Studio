@@ -47,7 +47,7 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 957 |
+| `electron-main.cjs` | 958 |
 | `electron-preload.cjs` | 361 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
@@ -92,7 +92,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2774 |
+| `src/App.tsx` | 2875 |
 | `src/main.tsx` | 38 |
 | `src/types.ts` | 724 |
 
@@ -107,7 +107,7 @@
 | `src/components/BranchPicker.tsx` | 199 |
 | `src/components/ChatSessions.tsx` | 340 |
 | `src/components/ChipSlider.tsx` | 58 |
-| `src/components/CommandPalette.tsx` | 166 |
+| `src/components/CommandPalette.tsx` | 168 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
@@ -126,7 +126,7 @@
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |
-| `src/components/LayoutMenu.tsx` | 100 |
+| `src/components/LayoutMenu.tsx` | 146 |
 | `src/components/Logo.tsx` | 36 |
 | `src/components/Markdown.tsx` | 73 |
 | `src/components/McpActivity.tsx` | 29 |
@@ -243,7 +243,7 @@
 | `src/i18n/uiTextMcp.ts` | 300 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
-| `src/i18n/uiTextTheme.ts` | 1304 |
+| `src/i18n/uiTextTheme.ts` | 1358 |
 
 ### Betikler
 | Dosya | Satır |
@@ -321,7 +321,7 @@
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
-| `scripts/tests/layout-menu.test.cjs` | 29 |
+| `scripts/tests/layout-menu.test.cjs` | 63 |
 | `scripts/tests/lsp.test.cjs` | 104 |
 | `scripts/tests/mcp-host.test.cjs` | 177 |
 | `scripts/tests/mcp-mock-server.cjs` | 97 |
@@ -410,10 +410,10 @@
 **Olaylar (ana süreç → arayüz):** `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1362 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1380 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-132 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+136 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -426,6 +426,10 @@
 | Görünüm | `activityBarVisible` | Etkinlik çubuğunu göster | toggle | `true` |  |
 | Görünüm | `statusBarVisible` | Durum çubuğunu göster | toggle | `true` |  |
 | Görünüm | `aiButtonVisible` | Yapay zekâ düğmesini başlıkta göster | toggle | `true` |  |
+| Görünüm | `menuBarVisible` | Menü çubuğunu göster | toggle | `true` |  |
+| Görünüm | `centeredLayout` | Ortalanmış düzen (editör) | toggle | `false` |  |
+| Görünüm | `quickInputPosition` | Hızlı giriş (komut paleti) konumu | select | `"top"` | top, center |
+| Görünüm | `layoutDensity` | Düzen yoğunluğu | select | `"default"` | default, compact |
 | Görünüm | `animations` | Animasyonlar | toggle | `true` |  |
 | Görünüm | `language` | Dil | select | `"auto"` | auto, tr, en, de, ru, ar, es, fr, az |
 | Editör | `editorTheme` | Editör teması | select | `"auto"` | auto, nova-dark, nova-light, vs-dark, vs, hc-black |
@@ -582,7 +586,7 @@
 | Ad | Yol | Amaç |
 |---|---|---|
 | [[AGENT]] | `AGENT.md` | AGENT.md — NovaCode Studio ajan sözleşmesi |
-| [[CHANGELOG]] | `CHANGELOG.md` | Changelog |
+| [CHANGELOG](CHANGELOG.md) | `CHANGELOG.md` | Changelog |
 | [[CLAUDE]] | `CLAUDE.md` | NovaCode Studio |
 | [[brain/actions/ai-assistant|ai-assistant]] | `docs/brain/actions/ai-assistant.md` | Yapay zekâ asistanı: çoklu sağlayıcı, Ask/Agent modları, araçlar, oturumlar, görsel girdi, sesli dikte, özel komutlar |
 | [[analytics]] | `docs/brain/actions/analytics.md` | Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir, nerede toplanır, KVKK ve geri alma |

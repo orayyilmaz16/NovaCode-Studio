@@ -1,4 +1,4 @@
-// "Düzeni özelleştir" menüsü ve yapay zekâ düğmesini gizleme: statik sözleşme + 8 dil + ayar şeması.
+// "Düzeni özelleştir" penceresi (VS Code benzeri): statik sözleşme + 8 dil + ayar şeması.
 // Çalıştırma: node scripts/tests/layout-menu.test.cjs
 const fs = require('fs');
 const path = require('path');
@@ -9,21 +9,55 @@ const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c 
 
 const app = read('src/App.tsx');
 const menu = read('src/components/LayoutMenu.tsx');
-const schema = JSON.stringify(JSON.parse(read('src/services/settingsSchema.json')));
-ok(/"id":"aiButtonVisible"[^}]*"default":true/.test(schema), 'şema: aiButtonVisible var, varsayılan açık');
-ok((app.match(/\{aiButtonVisible && <button/g) || []).length === 2, 'App: iki başlık yapay zekâ düğmesi de aiButtonVisible ile gizlenir');
-ok(/useSettingValue\('aiButtonVisible'\) !== false/.test(app), 'App: aiButtonVisible varsayılan açık okunur');
-ok(/<LayoutMenu/.test(app) && (app.match(/layoutCustomize/g) || []).length >= 4, 'App: menü bağlı; düğme, Görünüm menüsü ve palette girişi var');
-ok(/onSidebarSide=\{\(side\) => setSetting\('sidebarPosition', side\)\}/.test(app), 'App: kenar çubuğu konumu ayara yazılır');
-ok(/aria-haspopup="dialog"/.test(app) && /aria-expanded=\{layoutMenu !== null\}/.test(app), 'App: düzen düğmesi erişilebilir (haspopup/expanded)');
-ok(/key === 'Escape'/.test(menu) && /'mousedown'/.test(menu), 'LayoutMenu: Esc ve dışarı tıklamayla kapanır');
-ok(/role="menuitemcheckbox"/.test(menu) && /role="radiogroup"/.test(menu), 'LayoutMenu: erişilebilir roller');
-ok(/onReset=\{\(\) => \{[\s\S]*?'sidebarPosition', 'left'[\s\S]*?'aiButtonVisible', true/.test(app), 'App: sıfırla varsayılanları geri yazar');
+const pal = read('src/components/CommandPalette.tsx');
+const css = read('src/style.css');
+const schemaJson = JSON.parse(read('src/services/settingsSchema.json'));
+const flat = JSON.stringify(schemaJson);
 
+// Ayar şeması
+for (const [id, def] of [['aiButtonVisible', 'true'], ['menuBarVisible', 'true'], ['centeredLayout', 'false']]) {
+  ok(new RegExp('"id":"' + id + '"[^}]*"default":' + def).test(flat), `şema: ${id} varsayılan ${def}`);
+}
+ok(/"id":"quickInputPosition"[^]*?"default":"top"[^]*?"optCenter"/.test(flat), 'şema: quickInputPosition top/center');
+ok(/"id":"layoutDensity"[^]*?"default":"default"[^]*?"optCompact"/.test(flat), 'şema: layoutDensity default/compact');
+
+// App bağları
+ok((app.match(/\{aiButtonVisible && <button/g) || []).length === 2, 'App: iki başlık yapay zekâ düğmesi aiButtonVisible ile gizlenir');
+ok(/\{menuBarVisible && <MenuBar/.test(app), 'App: menü çubuğu menuBarVisible ile gizlenir');
+ok(/<LayoutMenu/.test(app) && /layoutOpen/.test(app), 'App: pencere bağlı');
+ok(/aria-haspopup="dialog"/.test(app) && /aria-expanded=\{layoutOpen\}/.test(app), 'App: düzen düğmesi erişilebilir (haspopup/expanded)');
+ok((app.match(/layoutCustomize/g) || []).length >= 3, 'App: düğme, Görünüm menüsü ve palette girişi var');
+ok(/e\.key === 'F11' && !e\.shiftKey/.test(app) && /requestFullscreen/.test(app) && /fullscreenchange/.test(app), 'App: F11 tam ekranı açıp kapatır ve durumu dinler (hata ayıklama F11 öncelikli kalır)');
+ok(app.indexOf("e.key === 'F11' && dbgStatus === 'paused'") < app.indexOf("e.key === 'F11' && !e.shiftKey"), 'App: duraklamış hata ayıklamada F11 hâlâ "içine gir"');
+ok(/zenSnap/.test(app) && /sn\.sidebar/.test(app) && /sn\.terminal/.test(app) && /sn\.right/.test(app), 'Zen: çıkışta kenar çubuğu/terminal/sağ panel eski haline döner');
+ok(/k === 'k'/.test(app) && /k === 'z'/.test(app) && /now - escAt < 600/.test(app), 'Zen: Ctrl+K Z ve Esc Esc');
+ok(/const activityBarVisible = activityBarSetting && !zen/.test(app) && /const statusBarVisible = statusBarSetting && !zen/.test(app), 'Zen: çubuklar kalıcı ayara dokunmadan gizlenir');
+ok(/centeredLayout && !split \? 'w-full max-w-\[1000px\] mx-auto'/.test(app), 'Ortalanmış düzen: bölünmüş görünümde uygulanmaz');
+ok(/dataset\.density = layoutDensity/.test(app) && /data-density="compact"/.test(css), 'Yoğunluk: html[data-density] ve CSS');
+ok(/centered=\{quickInputCenter\}/.test(app) && /centered \? 'top-\[28vh\]' : 'top-10'/.test(pal), 'Hızlı giriş konumu palete bağlı');
+ok(/onReset=\{\(\) => \{[\s\S]*?'sidebarPosition', 'left'[\s\S]*?'menuBarVisible', true[\s\S]*?'layoutDensity', 'default'/.test(app), 'Sıfırla tüm düzen ayarlarını varsayılana döndürür');
+ok(/setSetting\('sidebarPosition', 'left'\)/.test(app) && /setSetting\('sidebarPosition', 'right'\)/.test(app), 'Kenar çubuğu konumu sol/sağ');
+ok(/disabled: !currentRootPath/.test(app), 'Panel satırı klasör yokken pasif');
+
+// LayoutMenu davranışı
+ok(/aria-modal="true"/.test(menu) && /role="listbox"/.test(menu) && /role="option"/.test(menu), 'LayoutMenu: erişilebilir roller (modal, listbox, option)');
+for (const k of ['Escape', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter']) ok(menu.includes(`'${k}'`), `LayoutMenu: ${k} tuşu`);
+ok(/onMouseDown=\{onClose\}/.test(menu) && /stopPropagation/.test(menu), 'LayoutMenu: dışarı tıklayınca kapanır, içerik tıklaması kapatmaz');
+ok(/aria-checked/.test(menu) && /prev\.current/.test(menu), 'LayoutMenu: tik durumu ve odak geri verme');
+ok(/!flat\[i\]\.disabled/.test(menu), 'LayoutMenu: pasif satırlar atlanır');
+
+// 8 dil
 const ui = read('src/i18n/uiTextTheme.ts');
 const langs = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
-for (const k of ['set_aiButtonVisible', 'layoutCustomize', 'layoutSidebarPos', 'layoutSidebar', 'layoutActivityBar', 'layoutStatusBar', 'layoutTerminal', 'layoutAiPanel', 'layoutAiButton', 'layoutAiButtonHint', 'layoutReset']) {
+const keys = ['set_aiButtonVisible', 'set_menuBarVisible', 'set_centeredLayout', 'set_quickInputPosition', 'set_layoutDensity', 'optCenter', 'optDefault',
+  'layoutCustomize', 'layoutSidebarPos', 'layoutSidebar', 'layoutMenuBar', 'layoutActivityBar', 'layoutSecondary', 'layoutPanel', 'layoutStatusBar',
+  'layoutAiButton', 'layoutAiButtonHint', 'layoutReset', 'layoutVisibility', 'layoutSidebarPosCap', 'layoutQuickInput', 'layoutDensity', 'layoutModes',
+  'layoutFullScreen', 'layoutZen', 'layoutZenHint', 'layoutCentered', 'layoutClose'];
+for (const k of keys) {
   const m = ui.match(new RegExp('\\n  ' + k + ': \\{\\r?\\n([^\\r\\n]+)'));
-  ok(!!m && langs.every((l) => new RegExp('\\b' + l + ': "').test(m[1])), 'i18n 8 dil: ' + k);
+  ok(!!m && langs.every((l) => new RegExp('\\b' + l + ': "[^"]+"').test(m[1])), 'i18n 8 dil: ' + k);
 }
+// Kullanılan her layout* anahtarı tanımlı mı
+const used = new Set([...(app + menu).matchAll(/t\('(layout[A-Za-z]+)'\)/g)].map((m) => m[1]));
+for (const u of used) ok(keys.includes(u), 'kullanılan anahtar tanımlı: ' + u);
 if (fails) console.log('\n' + fails + ' başarısız');

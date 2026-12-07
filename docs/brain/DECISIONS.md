@@ -553,5 +553,5 @@ Karar: IGNORED_DIRS ve .gitignore klasörleri ağaçta soluk ve tembel (açılı
 ## 07.12.2026 — Vite yapılandırması .mts
 Karar: `vite.config.ts` → `vite.config.mts`. Gerekçe: paket CommonJS (`"type"` yok), dosya ESM yazıyor; Vite 8 `configLoader: native` uyarısı verdi, gelecek büyük sürümde yükleme kırılacaktı. `"type": "module"` eklenmedi (`.cjs` Electron dosyalarını ve betikleri etkilerdi). `check-version.mjs` yeni adı okur.
 
-## 07.12.2026 — Düzeni özelleştir menüsü (kurucu isteği)
-Karar: VS Code'daki gibi tek bir menü (`LayoutMenu`) ile kenar çubuğu konumu, kenar çubuğu, etkinlik/durum çubuğu, terminal, yapay zekâ paneli ve yapay zekâ başlık düğmesi yönetilir. Yeni ayar yalnız `aiButtonVisible`; diğerleri mevcut ayar/durumlara bağlandı (yeni depolama yok). Gizli düğme panelin kendisini kaldırmaz: Ctrl+Shift+L ve Görünüm menüsü açık kalır. Kişisel veri yok.
+## 07.12.2026 — Düzeni özelleştir penceresi VS Code tarzı (kurucu isteği)
+Karar: tek modal liste (`LayoutMenu`) ile görünürlük, kenar çubuğu konumu, hızlı giriş konumu, yoğunluk ve modlar (tam ekran, Zen, ortalanmış düzen) yönetilir. Yeni kalıcı ayarlar: `aiButtonVisible`, `menuBarVisible`, `centeredLayout`, `quickInputPosition`, `layoutDensity`; Zen ve tam ekran kalıcı değildir (açılışta kapalı). Tam ekran HTML Fullscreen API ile (F11; hata ayıklama duraklamadayken F11 "içine gir" kalır). Panel hizası ertelendi: terminal editör kartının içinde, ayrı yerleşim gerekir. Kişisel veri yok.

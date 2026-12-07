@@ -59,7 +59,7 @@ Arayüz (`uiFont`, 14 seçenek) ve kod (`fontFamily`, 12 seçenek + özel) tablo
 Tüm editör ayarları `toMonacoOptions(values)` ile Monaco `options`'ına gider; tema `resolveEditorTheme` ile (`auto` → `nova-dark`/`nova-light`). Özel yazı tipi alanı `safeFontFamily` ile süzülür (CSS enjeksiyonu yok).
 
 ## Yerleşim ayarları
-`sidebarPosition`, `activityBarVisible`, `statusBarVisible`, `aiButtonVisible` (hepsi başlıktaki Düzeni özelleştir menüsünden de yönetilir, `LayoutMenu.tsx`), `showBreadcrumbs`, `showOpenEditors`, `treeDensity`, `treeIndentGuides` `App.tsx` / `FileTree.tsx` / `EditorArea.tsx` içinde okunur. Terminal: `terminalFontSize`, `terminalLineHeight`, `terminalScrollback`, `terminalCursor`, `defaultShell` (`Terminal.tsx`).
+`sidebarPosition`, `activityBarVisible`, `statusBarVisible`, `aiButtonVisible`, `menuBarVisible`, `centeredLayout`, `quickInputPosition`, `layoutDensity` (hepsi Düzeni özelleştir penceresinden de yönetilir, `LayoutMenu.tsx`), `showBreadcrumbs`, `showOpenEditors`, `treeDensity`, `treeIndentGuides` `App.tsx` / `FileTree.tsx` / `EditorArea.tsx` içinde okunur. Terminal: `terminalFontSize`, `terminalLineHeight`, `terminalScrollback`, `terminalCursor`, `defaultShell` (`Terminal.tsx`).
 
 ## Kayıt ve otomasyon davranışları
 `autoSave` (`afterDelay` / `onFocusChange`), `formatOnSave`, `trimTrailingWhitespace`, `insertFinalNewline`: `App.tsx` içinde `handleSaveFile` ve otomatik kayıt efektleri.

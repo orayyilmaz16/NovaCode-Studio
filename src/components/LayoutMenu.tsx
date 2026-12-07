@@ -1,100 +1,146 @@
-import { useEffect, useRef } from 'react';
-import { Check } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Check, Undo2, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 
-export interface LayoutToggle {
+export interface LayoutRow {
   id: string;
   label: string;
-  checked: boolean;
+  icon: ReactNode;
+  /** Tik işareti (seçili seçenek / açık parça) */
+  checked?: boolean;
+  /** 'radio' aynı gruptaki seçenektir; 'toggle' aç/kapat */
+  kind: 'toggle' | 'radio' | 'action';
+  shortcut?: string;
   disabled?: boolean;
   hint?: string;
-  onToggle: () => void;
+  run: () => void;
+}
+
+export interface LayoutSection {
+  id: string;
+  /** İlk satırın sağında gri görünen grup başlığı (VS Code gibi) */
+  caption: string;
+  rows: LayoutRow[];
 }
 
 interface Props {
-  /** Düğmenin ekran konumu; menü bunun altına, sağa hizalı açılır */
-  anchor: { right: number; bottom: number };
-  sidebarRight: boolean;
-  onSidebarSide: (side: 'left' | 'right') => void;
-  toggles: LayoutToggle[];
+  sections: LayoutSection[];
   onReset: () => void;
   onClose: () => void;
 }
 
-/** VS Code "Düzeni Özelleştir" benzeri küçük menü: çalışma alanı parçalarını tek yerden aç/kapat. */
-export function LayoutMenu({ anchor, sidebarRight, onSidebarSide, toggles, onReset, onClose }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
+/** "Ctrl+Alt+B" → ['Ctrl','Alt','B'] */
+const keys = (s: string) => s.split('+');
+
+/**
+ * VS Code "Düzeni Özelleştir" penceresi: ok tuşlarıyla gezilen, Enter/Boşluk ile uygulanan, açık kalan liste.
+ * Satırlar App'te kurulur (ayar/durum bağları orada); bu bileşen yalnız sunum ve klavye davranışıdır.
+ */
+export function LayoutMenu({ sections, onReset, onClose }: Props) {
+  const flat = useMemo(() => sections.flatMap((s) => s.rows), [sections]);
+  const [sel, setSel] = useState(0);
+  const listRef = useRef<HTMLDivElement>(null);
+  const prev = useRef<Element | null>(null);
+
+  // Açılırken odak listeye gider, kapanınca eski odak geri verilir
+  useEffect(() => {
+    prev.current = document.activeElement;
+    listRef.current?.focus();
+    return () => { (prev.current as HTMLElement | null)?.focus?.(); };
+  }, []);
 
   useEffect(() => {
-    const down = (e: MouseEvent) => {
-      const el = ref.current;
-      if (el && !el.contains(e.target as Node)) onClose();
-    };
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
-    document.addEventListener('mousedown', down, true);
-    document.addEventListener('keydown', key, true);
-    ref.current?.querySelector<HTMLElement>('button')?.focus();
-    return () => {
-      document.removeEventListener('mousedown', down, true);
-      document.removeEventListener('keydown', key, true);
-    };
-  }, [onClose]);
+    listRef.current?.querySelector<HTMLElement>('[data-sel="true"]')?.scrollIntoView({ block: 'nearest' });
+  }, [sel]);
 
-  const seg = (side: 'left' | 'right', label: string) => {
-    const on = (side === 'right') === sidebarRight;
-    return (
-      <button
-        type="button"
-        role="radio"
-        aria-checked={on}
-        onClick={() => onSidebarSide(side)}
-        className={`flex-1 h-7 rounded text-[12px] motion-press ${on ? 'bg-indigo-500/25 text-indigo-100' : 'text-zinc-300 hover:bg-white/5'}`}
-      >
-        {label}
-      </button>
-    );
+  const move = (d: number) => {
+    if (!flat.length) return;
+    let i = sel;
+    for (let n = 0; n < flat.length; n++) {
+      i = (i + d + flat.length) % flat.length;
+      if (!flat[i].disabled) break;
+    }
+    setSel(i);
+  };
+  const activate = (i: number) => {
+    const r = flat[i];
+    if (r && !r.disabled) r.run();
   };
 
-  return (
-    <div
-      ref={ref}
-      role="dialog"
-      aria-label={t('layoutCustomize')}
-      style={{ top: anchor.bottom + 6, right: Math.max(8, window.innerWidth - anchor.right) }}
-      className="app-no-drag fixed z-[60] w-[280px] max-w-[calc(100vw-16px)] rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side p-2 text-[12px] text-zinc-200 animate-fade-in"
-    >
-      <div className="px-2 pt-1 pb-2 text-[11px] uppercase tracking-wide text-zinc-500">{t('layoutCustomize')}</div>
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(); return; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); return; }
+    if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); return; }
+    if (e.key === 'Home') { e.preventDefault(); setSel(0); return; }
+    if (e.key === 'End') { e.preventDefault(); setSel(flat.length - 1); return; }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(sel); return; }
+    if (e.key === 'Tab') { e.preventDefault(); move(e.shiftKey ? -1 : 1); }
+  };
 
-      <div className="px-2 pb-2">
-        <div className="mb-1 text-zinc-400">{t('layoutSidebarPos')}</div>
-        <div role="radiogroup" aria-label={t('layoutSidebarPos')} className="flex gap-1 p-0.5 rounded bg-white/[0.04]">
-          {seg('left', t('optLeft'))}
-          {seg('right', t('optRight'))}
+  let idx = -1;
+  return (
+    <div className="fixed inset-0 z-[210] app-no-drag" onMouseDown={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('layoutCustomize')}
+        onMouseDown={(e) => e.stopPropagation()}
+        onKeyDown={onKeyDown}
+        className="animate-dialog absolute left-1/2 -translate-x-1/2 top-10 w-[min(600px,94vw)] max-h-[calc(100vh-80px)] flex flex-col rounded-[var(--r-lg)] border border-nv-border bg-nv-side shadow-2xl overflow-hidden text-[13px] text-zinc-200"
+      >
+        <div className="relative flex items-center justify-center h-10 shrink-0 border-b border-white/[0.08]">
+          <span className="font-medium text-zinc-100">{t('layoutCustomize')}</span>
+          <div className="absolute end-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+            <button type="button" onClick={onReset} title={t('layoutReset')} aria-label={t('layoutReset')} className="size-7 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
+              <Undo2 size={15} />
+            </button>
+            <button type="button" onClick={onClose} title={t('layoutClose')} aria-label={t('layoutClose')} className="size-7 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+
+        <div ref={listRef} tabIndex={0} role="listbox" aria-label={t('layoutCustomize')} aria-activedescendant={`lm-${flat[sel]?.id}`} className="flex-1 min-h-0 overflow-y-auto py-1 outline-none">
+          {sections.map((sec, si) => (
+            <div key={sec.id} role="group" aria-label={sec.caption} className={si > 0 ? 'mt-1 pt-1 border-t border-white/[0.08]' : ''}>
+              {sec.rows.map((r, ri) => {
+                idx += 1;
+                const i = idx;
+                const on = i === sel;
+                return (
+                  <div
+                    key={r.id}
+                    id={`lm-${r.id}`}
+                    role="option"
+                    aria-selected={on}
+                    aria-checked={r.kind === 'action' ? undefined : !!r.checked}
+                    aria-disabled={r.disabled || undefined}
+                    data-sel={on}
+                    title={r.hint}
+                    onMouseMove={() => { if (!on && !r.disabled) setSel(i); }}
+                    onClick={() => activate(i)}
+                    className={`flex items-center gap-2 mx-1 px-2 h-7 rounded cursor-default ${r.disabled ? 'opacity-40' : ''} ${on ? 'bg-indigo-500/30 text-zinc-50' : ''}`}
+                  >
+                    <span className="w-4 shrink-0 flex items-center justify-center text-zinc-300">{r.icon}</span>
+                    <span className="truncate min-w-0">{r.label}</span>
+                    {r.kind === 'radio' && r.checked && <Check size={14} className="shrink-0 text-indigo-300" />}
+                    {r.kind === 'toggle' && r.checked && <Check size={14} className="shrink-0 text-indigo-300" />}
+                    <span className="flex-1" />
+                    {ri === 0 && <span className="text-[11.5px] text-zinc-500 shrink-0 truncate max-w-[45%]">{sec.caption}</span>}
+                    {r.shortcut && (
+                      <span className="flex items-center gap-1 shrink-0 ms-2" aria-label={r.shortcut}>
+                        {keys(r.shortcut).map((k, ki) => (
+                          <kbd key={ki} className="px-1.5 min-w-5 h-5 inline-flex items-center justify-center rounded bg-white/10 text-[11px] text-zinc-300 font-sans">{k}</kbd>
+                        ))}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
-
-      <div className="my-1 border-t border-white/[0.08]" />
-
-      {toggles.map((it) => (
-        <button
-          key={it.id}
-          type="button"
-          role="menuitemcheckbox"
-          aria-checked={it.checked}
-          aria-disabled={it.disabled || undefined}
-          title={it.hint}
-          onClick={() => { if (!it.disabled) it.onToggle(); }}
-          className={`w-full flex items-center gap-2 px-2 h-8 rounded text-start motion-press ${it.disabled ? 'opacity-40 cursor-default' : 'hover:bg-white/5'}`}
-        >
-          <span className="w-4 shrink-0 flex items-center justify-center text-indigo-300">{it.checked && <Check size={14} />}</span>
-          <span className="flex-1 min-w-0 truncate">{it.label}</span>
-        </button>
-      ))}
-
-      <div className="my-1 border-t border-white/[0.08]" />
-      <button type="button" onClick={onReset} className="w-full px-2 h-8 rounded text-start text-zinc-300 hover:bg-white/5 motion-press">
-        {t('layoutReset')}
-      </button>
     </div>
   );
 }

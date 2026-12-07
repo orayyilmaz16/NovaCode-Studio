@@ -14,6 +14,16 @@ import {
   PanelLeft,
   PanelBottom,
   LayoutPanelLeft,
+  PanelTop,
+  PanelRight,
+  Maximize,
+  Focus,
+  AlignHorizontalSpaceAround,
+  ArrowUp,
+  Circle,
+  Rows3,
+  StretchHorizontal,
+  Activity,
   UserRound,
   RefreshCcw,
   Server
@@ -292,10 +302,21 @@ export function App() {
   const collabUrl = String(useSettingValue('collabUrl'));
   const sidebarRight = useSettingValue('sidebarPosition') === 'right';
   const tabSize = Number(useSettingValue('tabSize')) || 2;
-  const activityBarVisible = useSettingValue('activityBarVisible') !== false;
-  const statusBarVisible = useSettingValue('statusBarVisible') !== false;
+  const activityBarSetting = useSettingValue('activityBarVisible') !== false;
+  const statusBarSetting = useSettingValue('statusBarVisible') !== false;
+  const menuBarSetting = useSettingValue('menuBarVisible') !== false;
+  const centeredLayout = useSettingValue('centeredLayout') === true;
+  const quickInputCenter = useSettingValue('quickInputPosition') === 'center';
+  const layoutDensity = useSettingValue('layoutDensity') === 'compact' ? 'compact' : 'default';
+  // Zen modu: çubukları geçici gizler (kalıcı ayarı değiştirmez; yeniden açılışta kapalı başlar)
+  const [zen, setZen] = useState(false);
+  const activityBarVisible = activityBarSetting && !zen;
+  const statusBarVisible = statusBarSetting && !zen;
+  const menuBarVisible = menuBarSetting && !zen;
   const aiButtonVisible = useSettingValue('aiButtonVisible') !== false;
-  const [layoutMenu, setLayoutMenu] = useState<{ right: number; bottom: number } | null>(null);
+  const [layoutOpen, setLayoutOpen] = useState(false);
+  const [isFullScreen, setIsFullScreen] = useState(() => !!document.fullscreenElement);
+  const zenSnap = useRef<{ sidebar: boolean; terminal: boolean; right: 'preview' | 'ai' | null } | null>(null);
   const treeDensity = useSettingValue('treeDensity');
   const treeIndentGuides = useSettingValue('treeIndentGuides') !== false;
   const showOpenEditors = useSettingValue('showOpenEditors') !== false;
@@ -696,6 +717,7 @@ export function App() {
     if (e.key === 'F5' && dbgStatus === 'paused') { e.preventDefault(); void resumeDebug(); return; }
     if (e.key === 'F10' && dbgStatus === 'paused') { e.preventDefault(); void stepOver(); return; }
     if (e.key === 'F11' && dbgStatus === 'paused') { e.preventDefault(); void (e.shiftKey ? stepOut() : stepInto()); return; }
+    if (e.key === 'F11' && !e.shiftKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); toggleFullScreen(); return; }
     if (e.key === 'F5') { e.preventDefault(); handleRunCode(); return; }
     if (document.body.dataset.kbCapture) return; // kısayol düzenleyicisi tuş yakalıyor
 
@@ -1436,6 +1458,58 @@ export function App() {
   // Kenar çubuğu (Gezgin) ana sayfada da açık kalır; yalnız kullanıcı kapatırsa kapanır
   const sidebarShown = sidebarVisible;
 
+  // Düzeni özelleştir: tam ekran, Zen modu, yoğunluk
+  const toggleFullScreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+    else void document.documentElement.requestFullscreen().catch(() => undefined);
+  };
+  const toggleZen = () => {
+    if (!zen) {
+      zenSnap.current = { sidebar: sidebarVisible, terminal: showBottomTerminal, right: showRightPanel };
+      setSidebarVisible(false);
+      setShowBottomTerminal(false);
+      setShowRightPanel(null);
+      setZen(true);
+    } else {
+      const sn = zenSnap.current;
+      zenSnap.current = null;
+      if (sn) { setSidebarVisible(sn.sidebar); setShowBottomTerminal(sn.terminal); setShowRightPanel(sn.right); }
+      setZen(false);
+    }
+  };
+  const zenToggleRef = useRef(toggleZen);
+  zenToggleRef.current = toggleZen;
+  const zenActiveRef = useRef(zen);
+  zenActiveRef.current = zen;
+  useEffect(() => {
+    const onFs = () => setIsFullScreen(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, []);
+  useEffect(() => { document.documentElement.dataset.density = layoutDensity; }, [layoutDensity]);
+  // Ctrl+K sonra Z: Zen modu (VS Code ile aynı); Zen'de Esc'e iki kez basmak çıkar
+  useEffect(() => {
+    let kAt = 0;
+    let escAt = 0;
+    const onKey = (e: KeyboardEvent) => {
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && k === 'k') { kAt = Date.now(); return; }
+      if (kAt && Date.now() - kAt < 1500 && k === 'z' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const el = e.target as HTMLElement | null;
+        const textInput = el && (el.tagName === 'INPUT' || (el.tagName === 'TEXTAREA' && !el.classList.contains('inputarea')) || el.isContentEditable);
+        kAt = 0;
+        if (!textInput) { e.preventDefault(); e.stopPropagation(); zenToggleRef.current(); }
+        return;
+      }
+      if (e.key === 'Escape' && zenActiveRef.current) {
+        const now = Date.now();
+        if (now - escAt < 600) { escAt = 0; zenToggleRef.current(); } else escAt = now;
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, []);
+
   // Kenar çubuğu kapanırken içerik genişlik animasyonu bitene kadar bağlı kalır
   useEffect(() => {
     if (sidebarShown) {
@@ -1925,7 +1999,9 @@ export function App() {
       { label: plain(t('tbSidebar')), shortcut: 'Ctrl+B', onClick: () => setSidebarVisible((v) => !v) },
       { label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', ...D, onClick: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
       { label: t('cmdOpenAI'), shortcut: 'Ctrl+Shift+L', onClick: () => { L.toggleAI(); } },
-      { label: t('layoutCustomize'), onClick: () => setLayoutMenu({ right: window.innerWidth - 140, bottom: 40 }) },
+      { label: t('layoutCustomize'), onClick: () => setLayoutOpen(true) },
+      { label: t('layoutZen'), shortcut: 'Ctrl+K Z', onClick: toggleZen },
+      { label: t('layoutFullScreen'), shortcut: 'F11', onClick: toggleFullScreen },
       { label: t('tbPreview'), disabled: !canPreview, hint: !canPreview ? t('mnHintHtml') : undefined, onClick: togglePreview },
       { separator: true },
       { label: t('cmdSplitRight'), shortcut: 'Ctrl+\\', ...F, onClick: L.splitRight },
@@ -2010,7 +2086,9 @@ export function App() {
     { id: 'closeTab', label: t('cmdCloseTab'), shortcut: 'Ctrl+W', run: L.closeActive },
     { id: 'reopenTab', label: t('appReopenTab'), shortcut: 'Ctrl+Shift+T', run: () => void L.reopenClosedTab() },
     { id: 'sidebar', label: plain(t('tbSidebar')), shortcut: 'Ctrl+B', run: () => setSidebarVisible((v) => !v) },
-    { id: 'layoutCustomize', label: t('layoutCustomize'), run: () => setLayoutMenu({ right: window.innerWidth - 140, bottom: 40 }) },
+    { id: 'layoutCustomize', label: t('layoutCustomize'), run: () => setLayoutOpen(true) },
+    { id: 'zenMode', label: t('layoutZen'), run: toggleZen },
+    { id: 'fullScreen', label: t('layoutFullScreen'), shortcut: 'F11', run: toggleFullScreen },
     { id: 'terminal', label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', run: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
     { id: 'git', label: t('actGit'), run: () => L.pickSidebarForce('git') },
     { id: 'gitBranch', label: t('scmBranchTip'), run: L.openGitBranch },
@@ -2165,27 +2243,49 @@ export function App() {
       )}
       {updateDlg && <UpdateDialog initialTab={updateDlg} autoDownload={updateAutoDownload} onClose={() => setUpdateDlg(null)} />}
 
-      {layoutMenu && (
+      {layoutOpen && (
         <LayoutMenu
-          anchor={layoutMenu}
-          sidebarRight={sidebarRight}
-          onSidebarSide={(side) => setSetting('sidebarPosition', side)}
-          toggles={[
-            { id: 'sidebar', label: t('layoutSidebar'), checked: sidebarShown, onToggle: () => setSidebarVisible((v) => !v) },
-            { id: 'activity', label: t('layoutActivityBar'), checked: activityBarVisible, onToggle: () => setSetting('activityBarVisible', !activityBarVisible) },
-            { id: 'status', label: t('layoutStatusBar'), checked: statusBarVisible, onToggle: () => setSetting('statusBarVisible', !statusBarVisible) },
-            { id: 'terminal', label: t('layoutTerminal'), checked: showBottomTerminal, disabled: !currentRootPath, hint: !currentRootPath ? t('mnHintNoFolder') : undefined, onToggle: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
-            { id: 'ai', label: t('layoutAiPanel'), checked: aiOpen, onToggle: toggleAI },
-            { id: 'aibtn', label: t('layoutAiButton'), checked: aiButtonVisible, hint: t('layoutAiButtonHint'), onToggle: () => setSetting('aiButtonVisible', !aiButtonVisible) },
-          ]}
+          onClose={() => setLayoutOpen(false)}
           onReset={() => {
             setSetting('sidebarPosition', 'left');
             setSetting('activityBarVisible', true);
             setSetting('statusBarVisible', true);
+            setSetting('menuBarVisible', true);
             setSetting('aiButtonVisible', true);
+            setSetting('centeredLayout', false);
+            setSetting('quickInputPosition', 'top');
+            setSetting('layoutDensity', 'default');
             setSidebarVisible(true);
+            if (zen) toggleZen();
           }}
-          onClose={() => setLayoutMenu(null)}
+          sections={[
+            { id: 'vis', caption: t('layoutVisibility'), rows: [
+              { id: 'menubar', kind: 'toggle', label: t('layoutMenuBar'), icon: <PanelTop size={15} />, checked: menuBarVisible, disabled: zen, run: () => setSetting('menuBarVisible', !menuBarSetting) },
+              { id: 'activity', kind: 'toggle', label: t('layoutActivityBar'), icon: <Activity size={15} />, checked: activityBarVisible, disabled: zen, run: () => setSetting('activityBarVisible', !activityBarSetting) },
+              { id: 'sidebar', kind: 'toggle', label: t('layoutSidebar'), icon: <PanelLeft size={15} />, checked: sidebarShown, shortcut: 'Ctrl+B', run: () => setSidebarVisible((v) => !v) },
+              { id: 'secondary', kind: 'toggle', label: t('layoutSecondary'), icon: <PanelRight size={15} />, checked: aiOpen, shortcut: 'Ctrl+Shift+L', run: toggleAI },
+              { id: 'panel', kind: 'toggle', label: t('layoutPanel'), icon: <PanelBottom size={15} />, checked: showBottomTerminal, shortcut: 'Ctrl+`', disabled: !currentRootPath, hint: !currentRootPath ? t('mnHintNoFolder') : undefined, run: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
+              { id: 'status', kind: 'toggle', label: t('layoutStatusBar'), icon: <Rows3 size={15} />, checked: statusBarVisible, disabled: zen, run: () => setSetting('statusBarVisible', !statusBarSetting) },
+              { id: 'aibtn', kind: 'toggle', label: t('layoutAiButton'), icon: <Sparkles size={15} />, checked: aiButtonVisible, hint: t('layoutAiButtonHint'), run: () => setSetting('aiButtonVisible', !aiButtonVisible) },
+            ] },
+            { id: 'pos', caption: t('layoutSidebarPosCap'), rows: [
+              { id: 'pos-left', kind: 'radio', label: t('optLeft'), icon: <PanelLeft size={15} />, checked: !sidebarRight, run: () => setSetting('sidebarPosition', 'left') },
+              { id: 'pos-right', kind: 'radio', label: t('optRight'), icon: <PanelRight size={15} />, checked: sidebarRight, run: () => setSetting('sidebarPosition', 'right') },
+            ] },
+            { id: 'qi', caption: t('layoutQuickInput'), rows: [
+              { id: 'qi-top', kind: 'radio', label: t('optTop'), icon: <ArrowUp size={15} />, checked: !quickInputCenter, run: () => setSetting('quickInputPosition', 'top') },
+              { id: 'qi-center', kind: 'radio', label: t('optCenter'), icon: <Circle size={15} />, checked: quickInputCenter, run: () => setSetting('quickInputPosition', 'center') },
+            ] },
+            { id: 'dens', caption: t('layoutDensity'), rows: [
+              { id: 'dens-default', kind: 'radio', label: t('optDefault'), icon: <Rows3 size={15} />, checked: layoutDensity === 'default', run: () => setSetting('layoutDensity', 'default') },
+              { id: 'dens-compact', kind: 'radio', label: t('optCompact'), icon: <StretchHorizontal size={15} />, checked: layoutDensity === 'compact', run: () => setSetting('layoutDensity', 'compact') },
+            ] },
+            { id: 'modes', caption: t('layoutModes'), rows: [
+              { id: 'fullscreen', kind: 'toggle', label: t('layoutFullScreen'), icon: <Maximize size={15} />, checked: isFullScreen, shortcut: 'F11', run: toggleFullScreen },
+              { id: 'zen', kind: 'toggle', label: t('layoutZen'), icon: <Focus size={15} />, checked: zen, shortcut: 'Ctrl+K+Z', hint: t('layoutZenHint'), run: toggleZen },
+              { id: 'centered', kind: 'toggle', label: t('layoutCentered'), icon: <AlignHorizontalSpaceAround size={15} />, checked: centeredLayout, run: () => setSetting('centeredLayout', !centeredLayout) },
+            ] },
+          ]}
         />
       )}
 
@@ -2198,6 +2298,7 @@ export function App() {
           currentTheme={activeThemeId}
           onThemePreview={previewTheme}
           onThemeRevert={revertTheme}
+          centered={quickInputCenter}
           rootPath={currentRootPath}
           commands={paletteCommands}
           fallbackFiles={getAllFiles(files).filter((f) => !f.ignored).map((f) => f.path ?? f.name)}
@@ -2218,7 +2319,7 @@ export function App() {
         <div className="flex items-center h-full min-w-0 max-w-full justify-self-start overflow-hidden rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side">
           <div className="flex items-center pl-3 pr-1 h-full shrink-0"><Logo size={18} /></div>
           <span className="hdr-sep app-no-drag" aria-hidden />
-          <MenuBar menus={menus} compact={compactMenu} />
+          {menuBarVisible && <MenuBar menus={menus} compact={compactMenu} />}
         </div>
 
         {/* Orta: VS Code komut merkezi gibi tek hap: solda arama / proje alanı, en sağda ayrı bölmede yapay zekâ paneli düğmesi */}
@@ -2306,12 +2407,12 @@ export function App() {
             <Sparkles size={15} />
           </button>}
           <button
-            onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setLayoutMenu((m) => (m ? null : { right: r.right, bottom: r.bottom })); }}
+            onClick={() => setLayoutOpen((v) => !v)}
             title={t('layoutCustomize')}
             aria-label={t('layoutCustomize')}
             aria-haspopup="dialog"
-            aria-expanded={layoutMenu !== null}
-            data-active={layoutMenu !== null}
+            aria-expanded={layoutOpen}
+            data-active={layoutOpen}
             className="hdr-btn"
           >
             <LayoutPanelLeft size={15} />
@@ -2497,7 +2598,7 @@ export function App() {
             onToggleStartup={(v) => setSetting('welcomeOnStartup', v)}
           /></LazyPanel>
             ) : (
-              <div ref={groupsRef} className={`flex flex-1 min-h-0 min-w-0 ${stackCol ? 'flex-col' : 'flex-row'}`}>
+              <div ref={groupsRef} className={`flex flex-1 min-h-0 min-w-0 ${stackCol ? 'flex-col' : 'flex-row'} ${centeredLayout && !split ? 'w-full max-w-[1000px] mx-auto' : ''}`}>
                 <div className="flex min-w-0 min-h-0" style={split ? { flex: `0 0 ${(splitRatio * 100).toFixed(2)}%` } : { flex: '1 1 0%' }}>
                   <EditorArea
                     groupId="a"

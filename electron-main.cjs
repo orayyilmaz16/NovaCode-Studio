@@ -122,8 +122,9 @@ function createWindow() {
     autoHideMenuBar: true,
   });
 
-  // Dikte için yalnız mikrofon izni (uygulamanın kendi sayfasına); diğer tüm izinler reddedilir.
+  // Yalnız uygulamanın kendi sayfasına: tam ekran (F11 / Düzen menüsü) ve dikte için mikrofon; diğer tüm izinler reddedilir.
   mainWindow.webContents.session.setPermissionRequestHandler((wc, permission, cb, details) => {
+    if (permission === 'fullscreen') { cb(wc === mainWindow.webContents); return; }
     const types = (details && details.mediaTypes) || [];
     cb(permission === 'media' && types.length > 0 && types.every((m) => m === 'audio') && wc === mainWindow.webContents);
   });
