@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 14:25 · auto/20261207-092529
+<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
+- Kod (8): `scripts/tests/agent-window.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentPlugins.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/services/agentPlugins.ts`
+- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 14:00 · auto/20261207-092529
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsc2NyaXB0cy90ZXN0 -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (4): `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/wiki.md`
 - Durum: ✓ yalnız belge değişti
-
-## 06.12.2026 11:06 · auto/20261205-glob-fix
-<!-- sig:c2NyaXB0cy9jaGVjay1idW5kbGUubWpzLHNjcmlw -->
-- Alan: [[ci-cd]], [[ui-design]]
-- Kod (2): `scripts/check-bundle.mjs`, `scripts/health-monitor.mjs`
-- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/monitoring.md`
-- Durum: ✓ belgelendi

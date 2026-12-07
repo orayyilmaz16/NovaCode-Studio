@@ -15,7 +15,7 @@ import {
   type AiSession, type CategoryId, type ChatMsg, type ToolCard
 } from '../services/aiClient';
 import { ChatSessions } from './ChatSessions';
-import { composePluginInstructions } from '../services/agentPlugins';
+import { composePluginInstructions, livePluginContext } from '../services/agentPlugins';
 import { ChipSlider } from './ChipSlider';
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
 import { ModelMenu } from './ModelMenu';
@@ -564,11 +564,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     setBusy(true);
     setRunStart(Date.now());
 
+    // Canlı bağlantılar: çalışan uygulamadan (git, MCP, klasör) anlık gerçek veri, yalnız yerel modele
+    const liveCtx = await livePluginContext({ mode, root: rootPath ?? '', fileName: activeFile?.name }).catch(() => '');
     const messages = history.filter((m) => m.text).map((m, i, arr) => {
       const last = i === arr.length - 1;
       return {
         role: m.role,
-        text: last ? buildContext() + text : m.text,
+        text: last ? liveCtx + buildContext() + text : m.text,
         ...(last && sent.length ? { images: sent.map(({ mediaType, data }) => ({ mediaType, data })) } : {})
       };
     });

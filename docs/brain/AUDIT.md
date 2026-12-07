@@ -42,14 +42,14 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 2960 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2961 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1359 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-LISTENER-LEAK | `src/components/Preview.tsx:1` | addEventListener (4) > removeEventListener (1): temizlenmeyen dinleyici olabilir |
 | orta | PERF-LISTENER-LEAK | `src/main.tsx:1` | addEventListener (2) > removeEventListener (0): temizlenmeyen dinleyici olabilir |
 | düşük | PERF-DYN-RE | `src/components/Preview.tsx:58` | Döngüde dinamik RegExp üretimi olabilir |
-| düşük | PERF-DYN-RE | `src/services/agentPlugins.ts:164` | Döngüde dinamik RegExp üretimi olabilir |
+| düşük | PERF-DYN-RE | `src/services/agentPlugins.ts:179` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/testParse.ts:53,62,70` | Döngüde dinamik RegExp üretimi olabilir (3×) |
-| düşük | PERF-LS-WRITE | `src/components/AgentWindow.tsx:40` | localStorage yazımı: sık tetikleniyorsa debounce et |
+| düşük | PERF-LS-WRITE | `src/components/AgentWindow.tsx:43` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/ChatSessions.tsx:46` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/DiffHunks.tsx:53` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/GithubAccount.tsx:28` | localStorage yazımı: sık tetikleniyorsa debounce et |
@@ -58,7 +58,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-LS-WRITE | `src/components/ResizeHandle.tsx:76` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:41,103` | localStorage yazımı: sık tetikleniyorsa debounce et (2×) |
 | düşük | PERF-LS-WRITE | `src/components/SidebarSection.tsx:22` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-LS-WRITE | `src/services/agentPlugins.ts:102,103` | localStorage yazımı: sık tetikleniyorsa debounce et (2×) |
+| düşük | PERF-LS-WRITE | `src/services/agentPlugins.ts:117,118` | localStorage yazımı: sık tetikleniyorsa debounce et (2×) |
 | düşük | PERF-LS-WRITE | `src/services/aiClient.ts:132` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/collabRoom.ts:32,45,58` | localStorage yazımı: sık tetikleniyorsa debounce et (3×) |
 | düşük | PERF-LS-WRITE | `src/services/debugAi.ts:105` | localStorage yazımı: sık tetikleniyorsa debounce et |
@@ -108,5 +108,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:300` | Açık TODO/FIXME |
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2960, `src/i18n/uiTextTheme.ts` 1359, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `electron-main.cjs` 1031, `electron/ai/ai.cjs` 997
-- Üretim paketi (dist varsa): toplam JS 6316 KB; en büyük: i18n-7NB81ft1.js 354 KB, PtyView-Bwvitr-M.js 327 KB, index-D4wSkkdz.js 321 KB, babel-C2TGa6RE.js 310 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2961, `src/i18n/uiTextTheme.ts` 1359, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `electron-main.cjs` 1031, `electron/ai/ai.cjs` 997
+- Üretim paketi (dist varsa): toplam JS 6329 KB; en büyük: i18n-Ho1_xTOA.js 361 KB, PtyView-CG4gfS2b.js 327 KB, index-CgNGuKwo.js 321 KB, babel-C2TGa6RE.js 310 KB

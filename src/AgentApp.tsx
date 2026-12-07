@@ -40,7 +40,7 @@ export default function AgentApp() {
     return () => window.removeEventListener('focus', h);
   }, [refresh]);
 
-  const rootName = root.split(/[\/]/).filter(Boolean).pop() ?? '';
+  const rootName = root.split(/[\\/]/).filter(Boolean).pop() ?? '';
   if (!ready) return <div className="fixed inset-0 bg-nv-side" aria-busy="true" aria-label="Agent Window" />;
 
   return (
@@ -52,6 +52,7 @@ export default function AgentApp() {
       onOpenMcp={() => void aw?.toMain('open-mcp')}
       onOpenSettings={() => void aw?.toMain('open-settings')}
       rootName={rootName}
+      rootPath={root}
       changes={git.files ?? []}
       files={files}
       onOpenFile={(p) => void aw?.toMain('open-file', p)}

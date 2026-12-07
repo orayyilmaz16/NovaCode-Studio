@@ -1,10 +1,13 @@
+import { getMcpServers, refreshMcp } from './mcpStore';
+
 // Ajan eklentileri: sohbet/ajan istemine eklenen küçük, yerel uzmanlık paketleri.
 // Veri yalnız bu cihazda (localStorage) durur; etkin eklentilerin yönergesi, mevcut yönergeler gibi, kullanıcının seçtiği
 // yerel modele (Ollama) gider. Yeni 3. parti servis, hesap ya da yurt dışı aktarım yoktur. Ayrıntı: docs/brain/actions/ai-assistant.md
 
 export type PluginScope = 'both' | 'chat' | 'agent';
 export type PluginDepth = 'brief' | 'normal' | 'thorough';
-export type PluginIconName = 'review' | 'test' | 'docs' | 'shield' | 'wand' | 'git' | 'school' | 'spark';
+export type LiveKind = 'git' | 'mcp' | 'workspace';
+export type PluginIconName = 'review' | 'test' | 'docs' | 'shield' | 'wand' | 'git' | 'school' | 'spark' | 'branch' | 'plug' | 'folder';
 
 export interface PluginConfig {
   enabled: boolean;
@@ -25,6 +28,8 @@ export interface PluginDef {
   name?: string;
   desc?: string;
   icon: PluginIconName;
+  /** Canlı bağlantı: çalışan uygulamadan (git, MCP, klasör) her mesajda anlık veri okunur ve isteme eklenir. */
+  live?: LiveKind;
   /** Yerleşik: modele giden İngilizce yönerge. Özel: kullanıcının yazdığı yönerge. */
   instruction: string;
 }
@@ -49,6 +54,16 @@ export const BUILTIN_PLUGINS: PluginDef[] = [
   { id: 'teacher', builtin: true, nameKey: 'plgTeacher', descKey: 'plgTeacherD', icon: 'school',
     instruction: 'Teacher: explain step by step in simple words, define any jargon once, give one small example, and end with a one-line takeaway. Ask before assuming the user\'s level.' },
 ];
+
+// Canlı bağlantılar: veri sahte değil, çalışan uygulamadan her mesajda okunur (kaydedilmez, yalnız yerel modele gider)
+BUILTIN_PLUGINS.push(
+  { id: 'live-git', builtin: true, nameKey: 'plgLiveGit', descKey: 'plgLiveGitD', icon: 'branch', live: 'git',
+    instruction: 'Live Git: a <live-data source="git"> block holds the real branch and changed files right now. Use it to answer about current changes; do not guess files that are not listed.' },
+  { id: 'live-mcp', builtin: true, nameKey: 'plgLiveMcp', descKey: 'plgLiveMcpD', icon: 'plug', live: 'mcp',
+    instruction: 'Live MCP: a <live-data source="mcp"> block lists the MCP servers that are ready and their tools right now. Prefer these tools when they fit the task; never invent tools.' },
+  { id: 'live-workspace', builtin: true, nameKey: 'plgLiveWs', descKey: 'plgLiveWsD', icon: 'folder', live: 'workspace',
+    instruction: 'Live workspace: a <live-data source="workspace"> block lists the real top-level files and folders of the open project. Use it to orient yourself before searching.' },
+);
 
 export const PLUGIN_ICONS: PluginIconName[] = ['spark', 'review', 'test', 'docs', 'shield', 'wand', 'git', 'school'];
 
@@ -192,4 +207,61 @@ export function composePluginInstructions(ctx: ComposeCtx, s: Snapshot = getPlug
     parts.push(text); used.push(p.id); len += text.length + 1;
   }
   return { text: parts.length ? `Active plugins:\n${parts.join('\n')}` : '', used, truncated };
+}
+
+// ---------- Canlı bağlantılar ----------
+export interface LiveResult {
+  ok: boolean;
+  /** Modele giden metin (en çok LIVE_MAX karakter). */
+  data: string;
+  /** Arayüzde gösterilen sayılar. */
+  a?: string | number;
+  b?: string | number;
+  reason?: 'no-root' | 'no-repo' | 'no-mcp' | 'error';
+}
+export const LIVE_MAX = 600;
+const clip = (x: string) => (x.length > LIVE_MAX ? x.slice(0, LIVE_MAX - 1) + '…' : x);
+
+/** Çalışan uygulamadan gerçek veriyi okur. Hata/yoksa ok:false (sahte veri üretilmez). */
+export async function readLive(kind: LiveKind, root: string): Promise<LiveResult> {
+  try {
+    const api = typeof window !== 'undefined' ? window.electronAPI : undefined;
+    if (kind === 'mcp') {
+      if (!api?.mcp) return { ok: false, data: '', reason: 'no-mcp' };
+      await refreshMcp();
+      const ready = getMcpServers().filter((s) => s.state === 'ready' && !s.disabled);
+      if (!ready.length) return { ok: false, data: '', a: 0, b: 0, reason: 'no-mcp' };
+      const tools = ready.reduce((n, s) => n + s.tools.length, 0);
+      return { ok: true, a: ready.length, b: tools, data: clip(ready.map((s) => `${s.name}: ${s.tools.slice(0, 12).map((x) => x.name).join(', ') || '-'}`).join('\n')) };
+    }
+    if (!root || !api) return { ok: false, data: '', reason: 'no-root' };
+    if (kind === 'git') {
+      const st = await api.getGitStatus(root);
+      if (!st.isRepo) return { ok: false, data: '', reason: 'no-repo' };
+      const files = st.files ?? [];
+      const list = files.slice(0, 20).map((f) => `${f.untracked ? 'U' : f.worktree || f.index || 'M'} ${f.path}`).join(', ');
+      const sync = [st.ahead ? `ahead ${st.ahead}` : '', st.behind ? `behind ${st.behind}` : ''].filter(Boolean).join(', ');
+      return { ok: true, a: st.branch ?? '-', b: files.length, data: clip(`branch: ${st.branch ?? '-'}${sync ? ` (${sync})` : ''}\nchanged (${files.length}): ${list || 'none'}`) };
+    }
+    const items = (await api.readDirectory(root, { shallow: true })).filter((i) => !/^(node_modules|dist|release|\.git)$/.test(i.name));
+    return { ok: true, a: items.length, data: clip(items.slice(0, 60).map((i) => (i.type === 'folder' ? `${i.name}/` : i.name)).join(', ')) };
+  } catch {
+    return { ok: false, data: '', reason: 'error' };
+  }
+}
+
+/** Etkin canlı eklentilerin anlık verisini `<live-data>` bloklarına çevirir (kip, dosya deseni ve kapsam süzgeciyle). */
+export async function livePluginContext(ctx: ComposeCtx & { root: string }, s: Snapshot = getPluginState()): Promise<string> {
+  const blocks: string[] = [];
+  for (const p of allPlugins(s)) {
+    if (!p.live) continue;
+    const c = cfgOf(s, p.id);
+    if (!c.enabled) continue;
+    if (c.scope === 'chat' && ctx.mode !== 'ask') continue;
+    if (c.scope === 'agent' && ctx.mode !== 'agent') continue;
+    if (!matchesPattern(c.filePattern, ctx.fileName)) continue;
+    const r = await readLive(p.live, ctx.root);
+    if (r.ok && r.data) blocks.push(`<live-data source="${p.live}">\n${r.data}\n</live-data>`);
+  }
+  return blocks.length ? blocks.join('\n') + '\n\n' : '';
 }

@@ -304,6 +304,57 @@ export const AGENT_WIN_TEXT = {
   plgTeacherD: {
     tr: "Adım adım, sade sözlerle anlatır; terimi bir kez tanımlar, küçük bir örnek verir.", en: "Explains step by step in simple words, defines jargon once and gives a small example.", de: "Erklärt Schritt für Schritt in einfachen Worten, definiert Fachbegriffe einmal und gibt ein Beispiel.", ru: "Объясняет по шагам простыми словами, один раз определяет термины и даёт пример.", ar: "يشرح خطوة بخطوة بكلمات بسيطة، ويعرّف المصطلح مرة واحدة ويعطي مثالًا صغيرًا.", es: "Explica paso a paso con palabras simples, define la jerga una vez y da un ejemplo.", fr: "Explique pas à pas simplement, définit le jargon une fois et donne un petit exemple.", az: "Addım-addım sadə sözlərlə izah edir; terminləri bir dəfə təyin edir, kiçik nümunə verir.",
   },
+  plgFilterLive: {
+    tr: "Canlı", en: "Live", de: "Live", ru: "Живые", ar: "مباشرة", es: "En vivo", fr: "En direct", az: "Canlı",
+  },
+  plgLiveStatus: {
+    tr: "Canlı durum", en: "Live status", de: "Live-Status", ru: "Текущий статус", ar: "الحالة المباشرة", es: "Estado en vivo", fr: "État en direct", az: "Canlı vəziyyət",
+  },
+  plgLiveHint: {
+    tr: "Bu veri her mesajda çalışan uygulamadan anlık okunur, kaydedilmez ve yalnız yerel modele gider.", en: "This data is read live from the running app on every message, is not stored, and only goes to the local model.", de: "Diese Daten werden bei jeder Nachricht live aus der laufenden App gelesen, nicht gespeichert und gehen nur ans lokale Modell.", ru: "Эти данные читаются из работающего приложения при каждом сообщении, не сохраняются и уходят только в локальную модель.", ar: "تُقرأ هذه البيانات مباشرة من التطبيق العامل مع كل رسالة، ولا تُحفظ، وتصل إلى النموذج المحلي فقط.", es: "Estos datos se leen en vivo de la app en ejecución en cada mensaje, no se guardan y solo van al modelo local.", fr: "Ces données sont lues en direct dans l’app à chaque message, ne sont pas stockées et vont seulement au modèle local.", az: "Bu məlumat hər mesajda işləyən tətbiqdən canlı oxunur, saxlanmır və yalnız lokal modelə gedir.",
+  },
+  plgRefresh: {
+    tr: "Yenile", en: "Refresh", de: "Aktualisieren", ru: "Обновить", ar: "تحديث", es: "Actualizar", fr: "Actualiser", az: "Yenilə",
+  },
+  plgLiveGit: {
+    tr: "Canlı Git", en: "Live Git", de: "Live-Git", ru: "Живой Git", ar: "Git المباشر", es: "Git en vivo", fr: "Git en direct", az: "Canlı Git",
+  },
+  plgLiveGitD: {
+    tr: "Açık projenin gerçek dalını ve değişen dosyalarını her mesajda anlık okuyup modele verir.", en: "Reads the open project’s real branch and changed files on every message and hands them to the model.", de: "Liest bei jeder Nachricht den echten Branch und die geänderten Dateien des Projekts und gibt sie ans Modell.", ru: "При каждом сообщении читает реальную ветку и изменённые файлы проекта и передаёт модели.", ar: "يقرأ الفرع الحقيقي والملفات المتغيرة للمشروع المفتوح مع كل رسالة ويمررها إلى النموذج.", es: "Lee la rama real y los archivos cambiados del proyecto en cada mensaje y se los da al modelo.", fr: "Lit la vraie branche et les fichiers modifiés du projet à chaque message et les transmet au modèle.", az: "Hər mesajda açıq layihənin real budağını və dəyişən fayllarını oxuyub modelə verir.",
+  },
+  plgLiveMcp: {
+    tr: "Canlı MCP araçları", en: "Live MCP tools", de: "Live-MCP-Tools", ru: "Живые MCP-инструменты", ar: "أدوات MCP المباشرة", es: "Herramientas MCP en vivo", fr: "Outils MCP en direct", az: "Canlı MCP alətləri",
+  },
+  plgLiveMcpD: {
+    tr: "Şu an çalışan MCP sunucularını ve araçlarını anlık okur; model yalnız gerçekten hazır araçları bilir.", en: "Reads the MCP servers and tools that are running right now, so the model only knows tools that are really ready.", de: "Liest die gerade laufenden MCP-Server und -Tools, damit das Modell nur wirklich bereite Tools kennt.", ru: "Читает работающие сейчас MCP-серверы и инструменты, чтобы модель знала только реально готовые.", ar: "يقرأ خوادم MCP وأدواتها العاملة الآن، فيعرف النموذج الأدوات الجاهزة فعليًا فقط.", es: "Lee los servidores y herramientas MCP que están en marcha ahora; el modelo solo conoce las realmente listas.", fr: "Lit les serveurs et outils MCP actifs à l’instant ; le modèle ne connaît que ceux vraiment prêts.", az: "Hazırda işləyən MCP serverlərini və alətlərini oxuyur; model yalnız həqiqətən hazır alətləri bilir.",
+  },
+  plgLiveWs: {
+    tr: "Canlı klasör haritası", en: "Live folder map", de: "Live-Ordnerkarte", ru: "Живая карта папки", ar: "خريطة المجلد المباشرة", es: "Mapa de carpeta en vivo", fr: "Carte du dossier en direct", az: "Canlı qovluq xəritəsi",
+  },
+  plgLiveWsD: {
+    tr: "Açık klasörün gerçek üst düzey dosya ve klasörlerini okuyup modele yön gösterir.", en: "Reads the open folder’s real top-level files and folders to orient the model.", de: "Liest die echten Dateien und Ordner der obersten Ebene, um das Modell zu orientieren.", ru: "Читает реальные файлы и папки верхнего уровня, чтобы ориентировать модель.", ar: "يقرأ الملفات والمجلدات الحقيقية في المستوى الأعلى لتوجيه النموذج.", es: "Lee los archivos y carpetas reales de primer nivel para orientar al modelo.", fr: "Lit les vrais fichiers et dossiers de premier niveau pour orienter le modèle.", az: "Modeli istiqamətləndirmək üçün real üst səviyyə fayl və qovluqları oxuyur.",
+  },
+  plgLiveGitS: {
+    tr: "{a} · {b} değişiklik", en: "{a} · {b} changes", de: "{a} · {b} Änderungen", ru: "{a} · изменений: {b}", ar: "{a} · {b} تغييرات", es: "{a} · {b} cambios", fr: "{a} · {b} changements", az: "{a} · {b} dəyişiklik",
+  },
+  plgLiveMcpS: {
+    tr: "{a} sunucu · {b} araç hazır", en: "{a} servers · {b} tools ready", de: "{a} Server · {b} Tools bereit", ru: "серверов: {a} · инструментов: {b}", ar: "{a} خوادم · {b} أدوات جاهزة", es: "{a} servidores · {b} herramientas listas", fr: "{a} serveurs · {b} outils prêts", az: "{a} server · {b} alət hazır",
+  },
+  plgLiveWsS: {
+    tr: "{a} üst düzey öğe", en: "{a} top-level items", de: "{a} Elemente oberster Ebene", ru: "элементов верхнего уровня: {a}", ar: "{a} عناصر في المستوى الأعلى", es: "{a} elementos de primer nivel", fr: "{a} éléments de premier niveau", az: "{a} üst səviyyə element",
+  },
+  plgLiveNoRoot: {
+    tr: "Bağlı değil: klasör açık değil", en: "Not connected: no folder open", de: "Nicht verbunden: kein Ordner geöffnet", ru: "Не подключено: папка не открыта", ar: "غير متصل: لا يوجد مجلد مفتوح", es: "No conectado: no hay carpeta abierta", fr: "Non connecté : aucun dossier ouvert", az: "Qoşulmayıb: qovluq açıq deyil",
+  },
+  plgLiveNoRepo: {
+    tr: "Bağlı değil: klasör bir Git deposu değil", en: "Not connected: folder is not a Git repository", de: "Nicht verbunden: Ordner ist kein Git-Repository", ru: "Не подключено: папка не является репозиторием Git", ar: "غير متصل: المجلد ليس مستودع Git", es: "No conectado: la carpeta no es un repositorio Git", fr: "Non connecté : le dossier n’est pas un dépôt Git", az: "Qoşulmayıb: qovluq Git deposu deyil",
+  },
+  plgLiveNoMcp: {
+    tr: "Hazır MCP sunucusu yok", en: "No MCP server ready", de: "Kein MCP-Server bereit", ru: "Нет готовых MCP-серверов", ar: "لا يوجد خادم MCP جاهز", es: "Ningún servidor MCP listo", fr: "Aucun serveur MCP prêt", az: "Hazır MCP serveri yoxdur",
+  },
+  plgLiveErr: {
+    tr: "Okunamadı", en: "Could not read", de: "Konnte nicht gelesen werden", ru: "Не удалось прочитать", ar: "تعذّرت القراءة", es: "No se pudo leer", fr: "Lecture impossible", az: "Oxuna bilmədi",
+  },
 } satisfies Record<string, Dict>;
 
 export type AgentWinTextKey = keyof typeof AGENT_WIN_TEXT;

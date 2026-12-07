@@ -1,18 +1,19 @@
-import { useMemo, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  BookOpen, ClipboardCheck, FlaskConical, GitCommitHorizontal, GraduationCap, Plus, Puzzle, RotateCcw, Search, ShieldCheck, Sparkles, Trash2, Wand2, X,
+  BookOpen, ClipboardCheck, FlaskConical, FolderTree, GitBranch, GitCommitHorizontal, GraduationCap, Plug, Plus, Puzzle, RefreshCw, RotateCcw, Search, ShieldCheck, Sparkles, Trash2, Wand2, X,
   type LucideIcon,
 } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
+import { subscribeMcp, getMcpServers } from '../services/mcpStore';
 import '../i18n/uiTextAgentWin';
 import {
   BUILTIN_PLUGINS, CUSTOM_LIMIT, CUSTOM_MAX, PLUGIN_BUDGET, PLUGIN_ICONS, addCustomPlugin, allPlugins, cfgOf, composePluginInstructions, disableAllPlugins,
-  editCustomPlugin, getPluginState, removeCustomPlugin, resetPluginCfg, setPluginCfg, subscribePlugins,
-  type PluginDef, type PluginDepth, type PluginIconName, type PluginScope,
+  editCustomPlugin, getPluginState, readLive, removeCustomPlugin, resetPluginCfg, setPluginCfg, subscribePlugins,
+  type LiveKind, type LiveResult, type PluginDef, type PluginDepth, type PluginIconName, type PluginScope,
 } from '../services/agentPlugins';
 
-const ICONS: Record<PluginIconName, LucideIcon> = { review: ClipboardCheck, test: FlaskConical, docs: BookOpen, shield: ShieldCheck, wand: Wand2, git: GitCommitHorizontal, school: GraduationCap, spark: Sparkles };
-const HUE: Record<PluginIconName, string> = { review: '#8b7cff', test: '#34d399', docs: '#38bdf8', shield: '#fb7185', wand: '#fbbf24', git: '#fb923c', school: '#22d3ee', spark: '#a78bfa' };
+const ICONS: Record<PluginIconName, LucideIcon> = { review: ClipboardCheck, test: FlaskConical, docs: BookOpen, shield: ShieldCheck, wand: Wand2, git: GitCommitHorizontal, school: GraduationCap, spark: Sparkles, branch: GitBranch, plug: Plug, folder: FolderTree };
+const HUE: Record<PluginIconName, string> = { review: '#8b7cff', test: '#34d399', docs: '#38bdf8', shield: '#fb7185', wand: '#fbbf24', git: '#fb923c', school: '#22d3ee', spark: '#a78bfa', branch: '#f97316', plug: '#2dd4bf', folder: '#facc15' };
 const stagger = (i: number) => ({ '--i': Math.min(i, 12) } as CSSProperties);
 
 const nameOf = (p: PluginDef) => (p.nameKey ? t(p.nameKey as TextKey) : p.name ?? '');
@@ -54,12 +55,42 @@ function IconTile({ icon, size = 36 }: { icon: PluginIconName; size?: number }) 
   return <span className="shrink-0 flex items-center justify-center rounded-lg border" style={{ width: size, height: size, color: c, background: `color-mix(in srgb, ${c} 14%, transparent)`, borderColor: `color-mix(in srgb, ${c} 32%, transparent)` }}><I size={size * 0.5} /></span>;
 }
 
-type Filter = 'all' | 'on' | 'builtin' | 'custom';
+type Filter = 'all' | 'on' | 'live' | 'builtin' | 'custom';
+
+const LIVE_KINDS: LiveKind[] = ['git', 'mcp', 'workspace'];
+
+/** Canlı bağlantıların gerçek durumu: açılışta, pencereye dönünce, MCP durumu değişince ve elle yenilenir. */
+function useLive(root: string) {
+  const [live, setLive] = useState<Partial<Record<LiveKind, LiveResult>>>({});
+  const [busy, setBusy] = useState(false);
+  const mcp = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
+  const refresh = useCallback(async () => {
+    setBusy(true);
+    const res = await Promise.all(LIVE_KINDS.map((k) => readLive(k, root)));
+    setLive(Object.fromEntries(LIVE_KINDS.map((k, i) => [k, res[i]])));
+    setBusy(false);
+  }, [root]);
+  useEffect(() => { void refresh(); }, [refresh, mcp]);
+  useEffect(() => {
+    const h = () => void refresh();
+    window.addEventListener('focus', h);
+    return () => window.removeEventListener('focus', h);
+  }, [refresh]);
+  return { live, busy, refresh };
+}
+
+function liveText(kind: LiveKind, r?: LiveResult): string {
+  if (!r) return '…';
+  if (!r.ok) return t(r.reason === 'no-root' ? 'plgLiveNoRoot' : r.reason === 'no-repo' ? 'plgLiveNoRepo' : r.reason === 'no-mcp' ? 'plgLiveNoMcp' : 'plgLiveErr');
+  const tpl = t(kind === 'git' ? 'plgLiveGitS' : kind === 'mcp' ? 'plgLiveMcpS' : 'plgLiveWsS');
+  return tpl.replace('{a}', String(r.a ?? '')).replace('{b}', String(r.b ?? ''));
+}
 interface Draft { id: string | null; name: string; desc: string; instruction: string; icon: PluginIconName }
 const EMPTY: Draft = { id: null, name: '', desc: '', instruction: '', icon: 'spark' };
 
 /** Ajan eklentileri: arama, süzgeç, kartlar ve seçilen eklentinin ayrıntılı ayarları. Hepsi yerel; model istemine yalnız etkin olanlar eklenir. */
-export function AgentPlugins({ onClose }: { onClose?: () => void }) {
+export function AgentPlugins({ onClose, root }: { onClose?: () => void; root: string }) {
+  const { live, busy: liveBusy, refresh: liveRefresh } = useLive(root);
   const state = useSyncExternalStore(subscribePlugins, getPluginState, getPluginState);
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
@@ -72,6 +103,7 @@ export function AgentPlugins({ onClose }: { onClose?: () => void }) {
   const shown = list.filter((p) => {
     const c = cfgOf(state, p.id);
     if (filter === 'on' && !c.enabled) return false;
+    if (filter === 'live' && !p.live) return false;
     if (filter === 'builtin' && !p.builtin) return false;
     if (filter === 'custom' && p.builtin) return false;
     const s = q.trim().toLowerCase();
@@ -87,6 +119,7 @@ export function AgentPlugins({ onClose }: { onClose?: () => void }) {
 
   const chips: { k: Filter; label: string; n?: number }[] = [
     { k: 'all', label: t('plgAll'), n: list.length }, { k: 'on', label: t('plgOn'), n: onCount },
+    { k: 'live', label: t('plgFilterLive'), n: list.filter((p) => p.live).length },
     { k: 'builtin', label: t('plgBuiltin'), n: BUILTIN_PLUGINS.length }, { k: 'custom', label: t('plgCustom'), n: state.custom.length },
   ];
 
@@ -94,7 +127,7 @@ export function AgentPlugins({ onClose }: { onClose?: () => void }) {
   const inp = 'w-full rounded-md border border-white/[0.12] bg-white/[0.04] px-2.5 text-[13px] text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-indigo-400';
 
   return (
-    <div className="plg flex-1 min-h-0 flex">
+    <div className="plg @container relative flex-1 min-h-0 min-w-0 flex">
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Başlık */}
         <div className="shrink-0 px-5 pt-4 pb-3 space-y-3 border-b border-white/[0.06]">
@@ -149,6 +182,12 @@ export function AgentPlugins({ onClose }: { onClose?: () => void }) {
                         <Switch on={c.enabled} onChange={(v) => setPluginCfg(p.id, { enabled: v })} label={`${nameOf(p)}: ${t('plgEnabled')}`} />
                       </div>
                       <p className="text-[12.5px] leading-snug text-zinc-400 line-clamp-3 flex-1">{descOf(p)}</p>
+                      {p.live && (
+                        <div className="flex items-center gap-1.5 text-[11.5px] min-w-0" title={t('plgLiveStatus')}>
+                          <span className={`size-2 rounded-full shrink-0 ${live[p.live]?.ok ? 'bg-emerald-400' : 'bg-zinc-600'}`} aria-hidden />
+                          <span className={`truncate ${live[p.live]?.ok ? 'text-zinc-300' : 'text-zinc-500'}`}>{liveText(p.live, live[p.live])}</span>
+                        </div>
+                      )}
                       <div className="flex flex-wrap gap-1.5 text-[11px] text-zinc-400">
                         <span className="px-1.5 py-0.5 rounded bg-white/[0.06]">{c.scope === 'both' ? t('plgScopeBoth') : c.scope === 'chat' ? t('plgScopeChat') : t('plgScopeAgent')}</span>
                         <span className="px-1.5 py-0.5 rounded bg-white/[0.06]">{c.depth === 'brief' ? t('plgDepthBrief') : c.depth === 'thorough' ? t('plgDepthThorough') : t('plgDepthNormal')}</span>
@@ -165,7 +204,7 @@ export function AgentPlugins({ onClose }: { onClose?: () => void }) {
 
       {/* Ayrıntı / oluştur paneli */}
       {panelOpen && (
-        <aside key={draft ? 'draft' : sel} className="aw-right w-[min(340px,100%)] shrink-0 border-s border-white/[0.08] flex flex-col min-h-0 bg-nv-side">
+        <aside key={draft ? 'draft' : sel} className="aw-right absolute inset-0 z-30 @4xl:static @4xl:inset-auto w-full @4xl:w-[340px] shrink-0 border-s border-white/[0.08] flex flex-col min-h-0 min-w-0 bg-nv-side">
           <div className="h-10 shrink-0 flex items-center gap-2 px-3 border-b border-white/[0.08]">
             <span className="flex-1 truncate text-[13px] font-medium text-zinc-100">{draft ? (draft.id ? t('plgEdit') : t('plgNew')) : selected ? nameOf(selected) : ''}</span>
             <button type="button" onClick={close} title={t('wcClose')} aria-label={t('wcClose')} className="size-7 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><X size={15} /></button>
@@ -212,6 +251,18 @@ export function AgentPlugins({ onClose }: { onClose?: () => void }) {
                 <Field label={t('plgPattern')} hint={t('plgPatternHint')}>
                   <input value={cfg.filePattern} maxLength={80} placeholder={t('plgPatternPh')} onChange={(e) => setPluginCfg(selected.id, { filePattern: e.target.value })} className={`${inp} h-8 font-mono`} />
                 </Field>
+                {selected.live && (
+                  <Field label={t('plgLiveStatus')} hint={t('plgLiveHint')}>
+                    <div className="rounded-md border border-white/[0.09] bg-black/20 p-2.5 space-y-2">
+                      <div className="flex items-center gap-2 text-[12.5px] min-w-0">
+                        <span className={`size-2 rounded-full shrink-0 ${live[selected.live]?.ok ? 'bg-emerald-400' : 'bg-zinc-600'}`} aria-hidden />
+                        <span className="truncate flex-1 text-zinc-200">{liveText(selected.live, live[selected.live])}</span>
+                        <button type="button" onClick={() => void liveRefresh()} title={t('plgRefresh')} aria-label={t('plgRefresh')} className="size-7 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><RefreshCw size={13} className={liveBusy ? 'animate-spin' : ''} /></button>
+                      </div>
+                      {live[selected.live]?.ok && <pre className="max-h-32 overflow-auto text-[11.5px] leading-snug text-zinc-400 font-mono whitespace-pre-wrap wrap-anywhere">{live[selected.live]?.data}</pre>}
+                    </div>
+                  </Field>
+                )}
                 <Field label={t('plgPreview')} hint={t('plgInstructionHint')}>
                   <pre className="max-h-40 overflow-auto rounded-md border border-white/[0.09] bg-black/25 p-2.5 text-[11.5px] leading-snug text-zinc-400 font-mono whitespace-pre-wrap wrap-anywhere">{selected.instruction}</pre>
                 </Field>

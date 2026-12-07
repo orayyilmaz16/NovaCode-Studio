@@ -68,3 +68,10 @@ const plg = read('src/services/agentPlugins.ts');
 ok(/PLUGIN_BUDGET = 880/.test(plg) && /composePluginInstructions/.test(plg), 'eklenti yönerge bütçesi tanımlı');
 ok(/composePluginInstructions\(\{ mode, fileName: activeFile\?\.name \}\)/.test(read('src/components/AIAssistant.tsx')), 'etkin eklenti yönergeleri isteme eklenir');
 ok(/isAgentWin/.test(read('src/main.tsx')), 'giriş ?window=agent ile ajan köküne ayrılır');
+const plg2 = read('src/services/agentPlugins.ts');
+ok(/live: 'git'/.test(plg2) && /live: 'mcp'/.test(plg2) && /live: 'workspace'/.test(plg2), 'üç canlı bağlantı tanımlı');
+ok(/getGitStatus\(root\)/.test(plg2) && /getMcpServers\(\)/.test(plg2) && /readDirectory\(root/.test(plg2), 'canlı veri gerçek kaynaklardan okunur (sahte yok)');
+ok(/livePluginContext/.test(read('src/components/AIAssistant.tsx')), 'canlı veri iletiye eklenir');
+ok(/FileTypeIcon/.test(read('src/components/AgentWindow.tsx')) && /SplitName/.test(read('src/components/AgentWindow.tsx')), 'dosya ağacında gerçek simgeler ve uzantı korumalı ad');
+ok(/split\(\/\[\\\\\/\]\//.test(read('src/AgentApp.tsx')), 'klasör adı Windows yolundan doğru ayrılır');
+

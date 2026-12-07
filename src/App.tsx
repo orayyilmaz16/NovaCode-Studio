@@ -2803,7 +2803,8 @@ export function App() {
             onOpenMcp={() => pickSidebarForce('mcp')}
             onOpenSettings={() => openSettingsAt('ai')}
             hasWorkspace={!!currentRootPath}
-            rootName={currentRootPath ? (currentRootPath.split(/[\/]/).filter(Boolean).pop() ?? '') : ''}
+            rootPath={currentRootPath ?? ''}
+            rootName={currentRootPath ? (currentRootPath.split(/[\\/]/).filter(Boolean).pop() ?? '') : ''}
             changes={gitStatus.files ?? []}
             files={files}
             onOpenFile={(p) => { setAgentOpen(false); void openFileAt(/^([a-zA-Z]:|[\/])/.test(p) ? p : `${currentRootPath}/${p}`); }}

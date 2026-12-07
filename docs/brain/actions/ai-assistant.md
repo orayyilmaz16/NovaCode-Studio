@@ -158,3 +158,6 @@ Arama sekmesinin AI modu `electron/ai/ai-search.cjs` ile doğal dil sorgusunu ar
 - Ajan->ana: `agent:to-main` (`open-file`, `open-settings`, `open-mcp`, `dock`); ana: `agent:request`. Ana pencere durumu: `agent:state`.
 - Üst çubuk ortasında Sohbet/Ajan: `nova:ai-mode` (seç) + `nova:ai-mode-state` (geri bildirim). `AIAssistant llm` başlık/kip şeridini gizler, `.ai-llm` CSS'i okuma sütununu ortalar.
 - Eklentiler: `services/agentPlugins.ts` (localStorage `nova.agent.plugins.*`, `storage` olayıyla pencereler arası eşitleme), `composePluginInstructions` yönergeleri 880 karakterle sınırlayıp `ai:run` `instructions` alanına ekler (sunucu sınırı 1500). Kişisel veri yok; içerik yalnız yerel modele gider.
+
+## Canlı eklenti bağlantıları (07.12.2026)
+`agentPlugins.ts`: `live: 'git'|'mcp'|'workspace'` eklentileri her mesajda `readLive` ile çalışan uygulamadan veri okur (git durumu, `mcpStore`, `readDirectory`), `livePluginContext` bunları `<live-data source>` bloğu yapıp son kullanıcı iletisinin başına ekler (en çok 600 karakter/kaynak). Sahte/örnek veri yok: kaynak yoksa `ok:false` ve arayüzde "Bağlı değil". KVKK: dosya adları/dal adı yalnız yerel modele gider, kaydedilmez.

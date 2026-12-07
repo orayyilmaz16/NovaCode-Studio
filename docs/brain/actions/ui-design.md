@@ -221,3 +221,5 @@ Kenar çubuğu iç kapsayıcısı `@container/sp` (App.tsx); genişlik 180–560
 
 ## Agent Window (07.12.2026)
 Ayrı pencere, üst çubukta ortalı Sohbet/Ajan anahtarı, `.ai-llm` okuma sütunu, Eklentiler görünümü; hareket jetonları ve `aw-*`/`plg-*` sınıfları kullanılır, gölge yok.
+
+Agent Window üst çubuğu: yalnız boş dolgular `app-drag`; düğmeler hiçbir sürükleme bölgesinin içinde değil (Windows'ta sürükleme bölgesi tıklamayı yutar). Dar pencerede (<896 px) şeritler çekmece: aynı anda biri, seçimden sonra kapanır.
