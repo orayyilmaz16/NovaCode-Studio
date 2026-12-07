@@ -4,7 +4,13 @@
 
 ### tr
 
+- [feat] **Düzeni özelleştir:** Başlık çubuğundaki yeni düğme (ve Görünüm menüsü/komut paleti) VS Code gibi çalışma alanını tek yerden ayarlar: kenar çubuğu konumu, kenar çubuğu, etkinlik çubuğu, durum çubuğu, terminal ve yapay zekâ paneli, varsayılana dön.
+- [improve] **Yapay zekâ düğmesi gizlenebilir:** Başlıktaki yapay zekâ düğmeleri Düzeni özelleştir menüsünden veya Ayarlar > Görünüm'den kapatılabilir; panel Ctrl+Shift+L ile yine açılır.
+
 ### en
+
+- [feat] **Customize layout:** A new title-bar button (also in the View menu and command palette) tunes the workspace in one place like VS Code: sidebar position, sidebar, activity bar, status bar, terminal and AI panel, reset to default.
+- [improve] **AI button can be hidden:** The AI buttons in the title bar can be turned off from Customize layout or Settings > Appearance; the panel still opens with Ctrl+Shift+L.
 
 ## 1.19.10 - 06.12.2026
 <!-- level: patch -->

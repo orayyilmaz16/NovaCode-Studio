@@ -928,6 +928,39 @@ export const THEME_TEXT = {
   set_statusBarVisible: {
     tr: "Durum çubuğunu göster", en: "Show status bar", de: "Statusleiste anzeigen", ru: "Показывать строку состояния", ar: "إظهار شريط الحالة", es: "Mostrar barra de estado", fr: "Afficher la barre d’état", az: "Status panelini göstər",
   },
+  set_aiButtonVisible: {
+    tr: "Yapay zekâ düğmesini başlıkta göster", en: "Show AI button in the title bar", de: "KI-Schaltfläche in der Titelleiste anzeigen", ru: "Показывать кнопку ИИ в заголовке", ar: "إظهار زر الذكاء الاصطناعي في شريط العنوان", es: "Mostrar el botón de IA en la barra de título", fr: "Afficher le bouton IA dans la barre de titre", az: "Başlıqda süni intellekt düyməsini göstər",
+  },
+  layoutCustomize: {
+    tr: "Düzeni özelleştir", en: "Customize layout", de: "Layout anpassen", ru: "Настроить макет", ar: "تخصيص التخطيط", es: "Personalizar diseño", fr: "Personnaliser la disposition", az: "Düzəni fərdiləşdir",
+  },
+  layoutSidebarPos: {
+    tr: "Kenar çubuğu konumu", en: "Sidebar position", de: "Position der Seitenleiste", ru: "Положение боковой панели", ar: "موضع الشريط الجانبي", es: "Posición de la barra lateral", fr: "Position de la barre latérale", az: "Yan panelin yeri",
+  },
+  layoutSidebar: {
+    tr: "Kenar çubuğu", en: "Sidebar", de: "Seitenleiste", ru: "Боковая панель", ar: "الشريط الجانبي", es: "Barra lateral", fr: "Barre latérale", az: "Yan panel",
+  },
+  layoutActivityBar: {
+    tr: "Etkinlik çubuğu", en: "Activity bar", de: "Aktivitätsleiste", ru: "Панель действий", ar: "شريط الأنشطة", es: "Barra de actividad", fr: "Barre d’activité", az: "Fəaliyyət paneli",
+  },
+  layoutStatusBar: {
+    tr: "Durum çubuğu", en: "Status bar", de: "Statusleiste", ru: "Строка состояния", ar: "شريط الحالة", es: "Barra de estado", fr: "Barre d’état", az: "Status paneli",
+  },
+  layoutTerminal: {
+    tr: "Alt panel (terminal)", en: "Bottom panel (terminal)", de: "Unteres Panel (Terminal)", ru: "Нижняя панель (терминал)", ar: "اللوحة السفلية (الطرفية)", es: "Panel inferior (terminal)", fr: "Panneau inférieur (terminal)", az: "Alt panel (terminal)",
+  },
+  layoutAiPanel: {
+    tr: "Yapay zekâ paneli", en: "AI panel", de: "KI-Panel", ru: "Панель ИИ", ar: "لوحة الذكاء الاصطناعي", es: "Panel de IA", fr: "Panneau IA", az: "Süni intellekt paneli",
+  },
+  layoutAiButton: {
+    tr: "Yapay zekâ düğmesi (başlık)", en: "AI button (title bar)", de: "KI-Schaltfläche (Titelleiste)", ru: "Кнопка ИИ (заголовок)", ar: "زر الذكاء الاصطناعي (شريط العنوان)", es: "Botón de IA (barra de título)", fr: "Bouton IA (barre de titre)", az: "Süni intellekt düyməsi (başlıq)",
+  },
+  layoutAiButtonHint: {
+    tr: "Gizliyken panel Ctrl+Shift+L ve Görünüm menüsünden açılır", en: "When hidden, open the panel with Ctrl+Shift+L or the View menu", de: "Ausgeblendet: Panel über Strg+Umschalt+L oder das Ansicht-Menü öffnen", ru: "Когда скрыта, панель открывается через Ctrl+Shift+L и меню «Вид»", ar: "عند الإخفاء، افتح اللوحة عبر Ctrl+Shift+L أو قائمة عرض", es: "Si está oculto, abre el panel con Ctrl+Shift+L o el menú Ver", fr: "Une fois masqué, ouvrez le panneau avec Ctrl+Maj+L ou le menu Affichage", az: "Gizlidirsə paneli Ctrl+Shift+L və ya Görünüş menyusu ilə aç",
+  },
+  layoutReset: {
+    tr: "Varsayılan düzene dön", en: "Reset to default layout", de: "Auf Standardlayout zurücksetzen", ru: "Вернуть макет по умолчанию", ar: "استعادة التخطيط الافتراضي", es: "Restablecer diseño predeterminado", fr: "Rétablir la disposition par défaut", az: "Susmaya görə düzənə qayıt",
+  },
   set_showBreadcrumbs: {
     tr: "Dosya yolu göstergesi (breadcrumb)", en: "File path breadcrumbs", de: "Dateipfad-Breadcrumbs", ru: "Хлебные крошки пути файла", ar: "مسار الملف (breadcrumbs)", es: "Ruta de navegación del archivo", fr: "Fil d’Ariane du chemin", az: "Fayl yolu göstəricisi",
   },

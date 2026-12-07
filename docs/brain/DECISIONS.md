@@ -552,3 +552,6 @@ Karar: IGNORED_DIRS ve .gitignore klasörleri ağaçta soluk ve tembel (açılı
 
 ## 07.12.2026 — Vite yapılandırması .mts
 Karar: `vite.config.ts` → `vite.config.mts`. Gerekçe: paket CommonJS (`"type"` yok), dosya ESM yazıyor; Vite 8 `configLoader: native` uyarısı verdi, gelecek büyük sürümde yükleme kırılacaktı. `"type": "module"` eklenmedi (`.cjs` Electron dosyalarını ve betikleri etkilerdi). `check-version.mjs` yeni adı okur.
+
+## 07.12.2026 — Düzeni özelleştir menüsü (kurucu isteği)
+Karar: VS Code'daki gibi tek bir menü (`LayoutMenu`) ile kenar çubuğu konumu, kenar çubuğu, etkinlik/durum çubuğu, terminal, yapay zekâ paneli ve yapay zekâ başlık düğmesi yönetilir. Yeni ayar yalnız `aiButtonVisible`; diğerleri mevcut ayar/durumlara bağlandı (yeni depolama yok). Gizli düğme panelin kendisini kaldırmaz: Ctrl+Shift+L ve Görünüm menüsü açık kalır. Kişisel veri yok.

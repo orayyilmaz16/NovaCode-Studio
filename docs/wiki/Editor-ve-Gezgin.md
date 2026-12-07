@@ -33,3 +33,6 @@ Dosya sürümleri bu cihazda tutulur. Ayarlardan kapatılabilir; kapatınca sili
 
 ## Eklentiler
 `Ctrl+Shift+X` ile Open VSX mağazası açılır. **Yalnız renk temaları** desteklenir; kod çalıştıran eklenti desteklenmez.
+
+## Düzeni özelleştir
+Başlık çubuğundaki düzen düğmesi (veya Görünüm menüsü ve komut paleti) kenar çubuğu konumunu, kenar çubuğunu, etkinlik ve durum çubuğunu, terminali, yapay zekâ panelini ve başlıktaki yapay zekâ düğmesini tek yerden açıp kapatır. Düğme gizliyken panel `Ctrl+Shift+L` ile açılır.
