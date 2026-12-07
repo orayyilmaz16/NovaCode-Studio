@@ -2137,7 +2137,7 @@ export function App() {
     { id: 'extensions', label: t('extTitle'), run: () => L.pickSidebarForce('extensions') },
     ...(mcpAvailable() ? [{ id: 'mcp', label: t('actMcp'), run: () => L.pickSidebarForce('mcp') }] : []),
     { id: 'ai', label: t('cmdOpenAI'), shortcut: 'Ctrl+Shift+L', run: L.openAi },
-    { id: 'agentWin', label: t('agentWinOpen'), run: L.toggleAgent },
+    { id: 'agentWin', label: 'Agent Window', run: L.toggleAgent },
     { id: 'settings', label: t('actSettings'), shortcut: 'Ctrl+,', run: L.openSettings },
     { id: 'themeToggle', label: t('cmdToggleTheme'), run: L.toggleThemeMode },
     { id: 'runTask', label: t('taskRun'), run: L.openTaskPicker },
@@ -2400,8 +2400,8 @@ export function App() {
           </button>
           <button
             onClick={toggleAgent}
-            title={t('agentWinOpenIn')}
-            aria-label={t('agentWinOpenIn')}
+            title={'Agent Window'}
+            aria-label={'Agent Window'}
             aria-pressed={agentOpen || agentWinOpen}
             aria-hidden={!aiButtonVisible || undefined}
             tabIndex={aiButtonVisible ? 0 : -1}
@@ -2410,7 +2410,7 @@ export function App() {
             className="ai-pill-btn hdr-ai-btn hidden @xl:inline-grid float-card bg-nv-side border border-nv-border rounded-[var(--frame-r)] h-7"
           >
             <span className="hdr-ai-icon"><Bot size={14} /></span>
-            <span className="hdr-ai-label">{t('agentWinOpenIn')}</span>
+            <span className="hdr-ai-label">{'Agent Window'}</span>
           </button>
         </div>
 

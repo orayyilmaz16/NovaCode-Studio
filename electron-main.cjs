@@ -479,7 +479,7 @@ function createAgentWindow() {
   agentWindow = new BrowserWindow({
     width: 1280, height: 820, minWidth: 760, minHeight: 520,
     backgroundColor: '#181818',
-    title: 'NovaCode Agents',
+    title: 'Agent Window',
     icon: agentIcon(process.platform === 'win32' ? 'ico' : 'png'),
     ...(process.platform === 'darwin' ? { titleBarStyle: 'hidden' } : { frame: false }),
     show: false,
@@ -488,7 +488,7 @@ function createAgentWindow() {
   });
   const w = agentWindow;
   if (process.platform === 'win32') {
-    try { w.setAppDetails({ appId: AGENT_APP_ID, appIconPath: agentIcon('ico'), appIconIndex: 0, relaunchCommand: `"${process.execPath}"`, relaunchDisplayName: 'NovaCode Agents' }); } catch { /* eski Windows: ayrı öğe olmaz, pencere yine çalışır */ }
+    try { w.setAppDetails({ appId: AGENT_APP_ID, appIconPath: agentIcon('ico'), appIconIndex: 0, relaunchCommand: `"${process.execPath}"`, relaunchDisplayName: 'Agent Window' }); } catch { /* eski Windows: ayrı öğe olmaz, pencere yine çalışır */ }
   }
   // Mikrofon (dikte) dışında izin yok; tam ekran yok
   w.webContents.session.setPermissionRequestHandler((wc, permission, cb, details) => {

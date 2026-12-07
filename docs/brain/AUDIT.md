@@ -13,7 +13,7 @@ Son tarama: 07.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `PERF-DYN-RE` src/services/agentPlugins.ts, `PERF-LS-WRITE` src/services/agentPlugins.ts
+- Yeni/artan: yok
 - Giderilen: yok
 
 ## Güvenlik
@@ -109,4 +109,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2960, `src/i18n/uiTextTheme.ts` 1359, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `electron-main.cjs` 1031, `electron/ai/ai.cjs` 997
-- Üretim paketi (dist varsa): toplam JS 6317 KB; en büyük: i18n-e53OmaNT.js 355 KB, PtyView-D8FZe2YI.js 327 KB, index-BNyh3yPQ.js 321 KB, babel-C2TGa6RE.js 310 KB
+- Üretim paketi (dist varsa): toplam JS 6316 KB; en büyük: i18n-7NB81ft1.js 354 KB, PtyView-Bwvitr-M.js 327 KB, index-D4wSkkdz.js 321 KB, babel-C2TGa6RE.js 310 KB

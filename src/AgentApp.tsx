@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AgentWindow } from './components/AgentWindow';
 import { AIAssistant } from './components/AIAssistant';
-import { t } from './i18n/uiText';
+
 import './i18n/uiTextAgentWin';
 import type { FileItem, GitStatus } from './types';
 
 const NO_GIT: GitStatus = { isRepo: false, changes: [] };
 
 /**
- * Ayrı "NovaCode Agents" penceresinin kökü (?window=agent). Ana pencereyle aynı paket, aynı yerel depolama (sohbetler, ayarlar, eklentiler);
+ * Ayrı "Agent Window" penceresinin kökü (?window=agent). Ana pencereyle aynı paket, aynı yerel depolama (sohbetler, ayarlar, eklentiler);
  * çalışma klasörü ana süreçten okunur. Dosya açma, ayarlar ve yan panele alma istekleri ana pencereye iletilir (beyaz listeli kanal).
  */
 export default function AgentApp() {
@@ -19,7 +19,7 @@ export default function AgentApp() {
   const [files, setFiles] = useState<FileItem[]>([]);
   const [git, setGit] = useState<GitStatus>(NO_GIT);
 
-  useEffect(() => { document.title = 'NovaCode Agents'; }, []);
+  useEffect(() => { document.title = 'Agent Window'; }, []);
 
   const refresh = useCallback(async () => {
     try {
@@ -41,7 +41,7 @@ export default function AgentApp() {
   }, [refresh]);
 
   const rootName = root.split(/[\/]/).filter(Boolean).pop() ?? '';
-  if (!ready) return <div className="fixed inset-0 bg-nv-side" aria-busy="true" aria-label={t('agentWinBrand')} />;
+  if (!ready) return <div className="fixed inset-0 bg-nv-side" aria-busy="true" aria-label="Agent Window" />;
 
   return (
     <AgentWindow

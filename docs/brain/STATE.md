@@ -239,7 +239,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 811 |
-| `src/i18n/uiTextAgentWin.ts` | 323 |
+| `src/i18n/uiTextAgentWin.ts` | 311 |
 | `src/i18n/uiTextAi.ts` | 696 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |

@@ -4,15 +4,6 @@ import { registerTexts, type UiLang } from './uiText';
 type Dict = Record<UiLang, string>;
 
 export const AGENT_WIN_TEXT = {
-  agentWinTitle: {
-    tr: "Ajan penceresi", en: "Agent window", de: "Agentenfenster", ru: "Окно агента", ar: "نافذة الوكيل", es: "Ventana del agente", fr: "Fenêtre de l’agent", az: "Agent pəncərəsi",
-  },
-  agentWinOpen: {
-    tr: "Ajan penceresini aç", en: "Open agent window", de: "Agentenfenster öffnen", ru: "Открыть окно агента", ar: "فتح نافذة الوكيل", es: "Abrir ventana del agente", fr: "Ouvrir la fenêtre de l’agent", az: "Agent pəncərəsini aç",
-  },
-  agentWinOpenIn: {
-    tr: "Ajanlarda aç", en: "Open in Agents", de: "In Agenten öffnen", ru: "Открыть в агентах", ar: "فتح في الوكلاء", es: "Abrir en Agentes", fr: "Ouvrir dans Agents", az: "Agentlərdə aç",
-  },
   agentWinDock: {
     tr: "Yan panele al", en: "Dock to side panel", de: "In Seitenleiste andocken", ru: "Закрепить в боковой панели", ar: "تثبيت في اللوحة الجانبية", es: "Acoplar al panel lateral", fr: "Ancrer au panneau latéral", az: "Yan panelə yerləşdir",
   },
@@ -140,13 +131,10 @@ export const AGENT_WIN_TEXT = {
     tr: "Editör penceresi", en: "Editor window", de: "Editorfenster", ru: "Окно редактора", ar: "نافذة المحرر", es: "Ventana del editor", fr: "Fenêtre de l’éditeur", az: "Redaktor pəncərəsi",
   },
   agentWinAgentsWin: {
-    tr: "Ajan penceresi", en: "Agents window", de: "Agentenfenster", ru: "Окно агентов", ar: "نافذة الوكلاء", es: "Ventana de agentes", fr: "Fenêtre des agents", az: "Agent pəncərəsi",
+    tr: "Agent Window", en: "Agent Window", de: "Agent Window", ru: "Agent Window", ar: "Agent Window", es: "Agent Window", fr: "Agent Window", az: "Agent Window",
   },
   agentWinCook: {
     tr: "Hadi üretelim", en: "Let’s cook", de: "Legen wir los", ru: "Давай творить", ar: "هيا نبدع", es: "Manos a la obra", fr: "On se lance", az: "Gəl yaradaq",
-  },
-  agentWinBrand: {
-    tr: "NovaCode Ajanlar", en: "NovaCode Agents", de: "NovaCode Agenten", ru: "NovaCode Агенты", ar: "وكلاء NovaCode", es: "NovaCode Agentes", fr: "NovaCode Agents", az: "NovaCode Agentlər",
   },
   agentWinMode: {
     tr: "Kip", en: "Mode", de: "Modus", ru: "Режим", ar: "الوضع", es: "Modo", fr: "Mode", az: "Rejim",

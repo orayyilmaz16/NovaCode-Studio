@@ -169,7 +169,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
       <div
         role={standalone ? 'main' : 'dialog'}
         aria-modal="false"
-        aria-label={t('agentWinTitle')}
+        aria-label="Agent Window"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => { if (e.key === 'Escape' && !e.defaultPrevented && (e.target as HTMLElement).tagName !== 'TEXTAREA') { e.stopPropagation(); close(); } }}
         className={standalone
@@ -180,7 +180,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
         <div className={`relative flex items-center gap-1 h-10 px-1.5 shrink-0 border-b border-white/[0.08] ${standalone ? 'app-drag' : ''}`}>
           <button type="button" onClick={toggleLeft} title={t('agentWinRail')} aria-label={t('agentWinRail')} aria-pressed={left} className={`${iconBtn} app-no-drag`}><PanelLeft size={15} /></button>
           <img src="./agent-logo.svg" alt="" width={20} height={20} className="ms-1 shrink-0 rounded-[5px]" draggable={false} />
-          <span className="font-medium text-zinc-100 truncate min-w-0 ms-1 hidden @2xl:inline">{t('agentWinBrand')}</span>
+          <span className="font-medium text-zinc-100 truncate min-w-0 ms-1 hidden @2xl:inline">Agent Window</span>
           {rootName && <span className="truncate min-w-0 text-[12px] text-zinc-500 ms-2 hidden @4xl:inline">{rootName}</span>}
           <span className="flex-1" />
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center pointer-events-none"><div className="pointer-events-auto"><ModeSwitch hasWorkspace={hasWorkspace} /></div></div>

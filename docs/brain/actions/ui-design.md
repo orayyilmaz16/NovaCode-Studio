@@ -218,3 +218,6 @@ Kenar çubuğu iç kapsayıcısı `@container/sp` (App.tsx); genişlik 180–560
 **Ortak bölüm (`src/components/SidebarSection.tsx`, 04.12.2026):** Kenar çubuğunda açılır/kapanır içerik için tek bileşen: `id` (kalıcılık anahtarı `panel.bölüm`), `title`, `count`, `actions`, `defaultOpen`. Durum `nova.sidebar.sections.v1` (yerel, en çok 60), kapalıyken `inert`+`aria-hidden`, yükseklik `grid-template-rows` geçişi, eylemler hover **veya** `group-focus-within` ile görünür. Kullananlar: MCP (`mcp.servers`), Arama (`search.recent`, `search.files`). Git (`Section`), Debug (`Section`), Gezgin (başlıklar) kendi bölümlerini korur; aynı görsel kurallara uyar. Yeni panelde bölüm gerekiyorsa `SidebarSection` kullan, kopyalama.
 
 - Başlık sağ kutusu: gri düğme grupları ve pencere düğmeleri çerçeveden içeride, yuvarlak (`--frame-r` ile orantılı); tam boy yapışık hover dolgusu yok.
+
+## Agent Window (07.12.2026)
+Ayrı pencere, üst çubukta ortalı Sohbet/Ajan anahtarı, `.ai-llm` okuma sütunu, Eklentiler görünümü; hareket jetonları ve `aw-*`/`plg-*` sınıfları kullanılır, gölge yok.

@@ -30,7 +30,7 @@ ok(read('src/i18n/uiText.ts').includes('AgentWinTextKey'), 'TextKey birleşimind
 
 // ---------- Güvenlik / davranış ----------
 ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(comp), 'AgentWindow ham HTML basmaz');
-ok(/role=\{standalone \? 'main' : 'dialog'\}/.test(comp) && /aria-label=\{t\('agentWinTitle'\)\}/.test(comp), 'pencere rolü ve etiketi var');
+ok(/role=\{standalone \? 'main' : 'dialog'\}/.test(comp) && /aria-label="Agent Window"/.test(comp), 'pencere rolü ve etiketi var');
 ok(/data-overlay-open/.test(comp), 'açıkken başlık sürükleme bölgesi kapatılır');
 ok(/Escape/.test(comp) && /TEXTAREA/.test(comp), 'Esc kapatır ama mesaj kutusundaki Esc\'i yutmaz');
 ok(/pointer-events-none/.test(comp), 'pencere kalıcı (arka plan etkileşimli)');
@@ -42,7 +42,7 @@ ok(/showRightPanel === 'ai'\) setAgentOpen\(false\)/.test(app), 'yan panel AI a�
 ok(/setShowRightPanel\(\(p\) => \(p === 'ai' \? null : p\)\)/.test(app), 'pencere açılınca yan panel AI kapanır');
 ok(/<AgentWindow\s/.test(app) && /preferAgent/.test(app), 'pencere AIAssistant\'ı ajan modunda barındırır');
 ok(/id: 'agentWin'/.test(app), 'komut paletinde girdi var');
-ok(/t\('agentWinOpen'\)/.test(app), 'başlıkta düğme var');
+ok(/label: 'Agent Window'/.test(app) && /hdr-ai-label">\{?'Agent Window'/.test(app), 'başlıkta düğme sabit "Agent Window" adıyla (anahtar adı sızmaz)');
 
 // ---------- CSS ----------
 const css = read('src/style.css');
