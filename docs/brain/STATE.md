@@ -126,7 +126,7 @@
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |
-| `src/components/LayoutMenu.tsx` | 155 |
+| `src/components/LayoutMenu.tsx` | 163 |
 | `src/components/Logo.tsx` | 36 |
 | `src/components/Markdown.tsx` | 73 |
 | `src/components/McpActivity.tsx` | 29 |

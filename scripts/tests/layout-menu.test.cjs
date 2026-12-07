@@ -40,9 +40,9 @@ ok(/setSetting\('sidebarPosition', 'left'\)/.test(app) && /setSetting\('sidebarP
 ok(/disabled: !currentRootPath/.test(app), 'Panel satırı klasör yokken pasif');
 
 // LayoutMenu davranışı
-ok(/aria-modal="true"/.test(menu) && /role="listbox"/.test(menu) && /role="option"/.test(menu), 'LayoutMenu: erişilebilir roller (modal, listbox, option)');
+ok(/aria-modal="false"/.test(menu) && /role="listbox"/.test(menu) && /role="option"/.test(menu), 'LayoutMenu: erişilebilir roller (modal olmayan pencere, listbox, option)');
 for (const k of ['Escape', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter']) ok(menu.includes(`'${k}'`), `LayoutMenu: ${k} tuşu`);
-ok(/onMouseDown=\{onClose\}/.test(menu) && /stopPropagation/.test(menu), 'LayoutMenu: dışarı tıklayınca kapanır, içerik tıklaması kapatmaz');
+ok(/pointer-events-none/.test(menu) && /pointer-events-auto/.test(menu) && !/backdrop-filter/.test(css), 'LayoutMenu: arka plan bulanık değil ve tıklanabilir (modal olmayan), Esc ile kapanır');
 ok(/aria-checked/.test(menu) && /prev\.current/.test(menu), 'LayoutMenu: tik durumu ve odak geri verme');
 ok(/!flat\[i\]\.disabled/.test(menu), 'LayoutMenu: pasif satırlar atlanır');
 

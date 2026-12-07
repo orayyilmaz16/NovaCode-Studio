@@ -40,12 +40,20 @@ export function LayoutMenu({ sections, onReset, onClose: onCloseNow }: Props) {
   const [closing, setClosing] = useState(false);
   const timer = useRef<number>(0);
   // Kapanış animasyonu: önce geri çekilir, sonra gerçekten kapanır
+  const onCloseRef = useRef<() => void>(() => {});
   const onClose = () => {
     if (closing) return;
     setClosing(true);
     timer.current = window.setTimeout(onCloseNow, 150);
   };
+  onCloseRef.current = onClose;
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  // Pencere kalıcı (arka plan etkileşimli): odak dışarıdayken de Esc ile kapanır
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => { if (e.key === 'Escape') onCloseRef.current(); };
+    document.addEventListener('keydown', h);
+    return () => document.removeEventListener('keydown', h);
+  }, []);
   const flat = useMemo(() => sections.flatMap((s) => s.rows), [sections]);
   const [sel, setSel] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
@@ -88,14 +96,14 @@ export function LayoutMenu({ sections, onReset, onClose: onCloseNow }: Props) {
 
   let idx = -1;
   return (
-    <div className="lm-backdrop fixed inset-0 z-[210] app-no-drag" data-closing={closing} onMouseDown={onClose}>
+    <div className="lm-backdrop fixed inset-0 z-[210] app-no-drag pointer-events-none" data-closing={closing}>
       <div
         role="dialog"
-        aria-modal="true"
+        aria-modal="false"
         aria-label={t('layoutCustomize')}
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
-        className="lm-panel float-card absolute left-1/2 -translate-x-1/2 top-10 w-[min(600px,94vw)] max-h-[calc(100vh-80px)] flex flex-col rounded-[var(--r-lg)] border border-nv-border bg-nv-side overflow-hidden text-[13px] text-zinc-200"
+        className="lm-panel float-card pointer-events-auto absolute left-1/2 -translate-x-1/2 top-10 w-[min(600px,94vw)] max-h-[calc(100vh-80px)] flex flex-col rounded-[var(--r-lg)] border border-nv-border bg-nv-side overflow-hidden text-[13px] text-zinc-200"
       >
         <div className="relative flex items-center justify-center h-10 shrink-0 border-b border-white/[0.08]">
           <span className="font-medium text-zinc-100">{t('layoutCustomize')}</span>
