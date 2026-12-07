@@ -70,8 +70,8 @@ else {
 }
 
 // Uygulamadaki sürüm göstergesi package.json'dan gelmeli (vite define) ve güncelleyici aynı sürümü kullanmalı
-const vite = existsSync("vite.config.ts") ? read("vite.config.ts") : "";
-if (!/__APP_VERSION__\s*:\s*JSON\.stringify\(pkg\.version\)/.test(vite)) errors.push("vite.config.ts: __APP_VERSION__ package.json sürümüne bağlı değil");
+const vite = existsSync("vite.config.mts") ? read("vite.config.mts") : "";
+if (!/__APP_VERSION__\s*:\s*JSON\.stringify\(pkg\.version\)/.test(vite)) errors.push("vite.config.mts: __APP_VERSION__ package.json sürümüne bağlı değil");
 if (!pkg.build || !Array.isArray(pkg.build.publish) || !pkg.build.publish.some((p) => p.provider === "github")) errors.push("package.json build.publish (GitHub) yok: uygulama içi güncelleme çalışmaz");
 
 const line = `sürüm ${version}${lastTag ? ` (son etiket ${lastTag})` : ""}: ${errors.length ? `${errors.length} HATA` : "tamam"}${notes.length ? " — " + notes.join("; ") : ""}`;

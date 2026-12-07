@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 07.12.2026 (22): `vite.config.ts` → `vite.config.mts` (Vite native configLoader uyarısı giderildi); referanslar (`check-version.mjs`, `index.html`, `types.ts`, `monacoShim.ts`) güncellendi. `vite build` temiz; dev sunucusu yeniden başlatılarak denenmedi.
 - 06.12.2026 (21): CodeQL #23 (`js/identity-replacement`): `obsidian-check.mjs` içindeki etkisiz `g.replace(/\.json$/, ".json")` kolu kaldırıldı, davranış aynı. Uyarı düzeltme `main`'e girip CodeQL yeniden taranınca kapanır; kapanış doğrulanmadı.
 - 06.12.2026 (20): Gezgin: IGNORED_DIRS/.gitignore klasörleri artık ağaçta (`ignored`+`lazy`, soluk), açılınca `readDir {shallow}` ile yüklenir; ağaç sınırı 5000. Obsidian: wiki/sunucu görünür, yalnız gizli dosyalar regex ile gizli. SSH uzak ağaç değişmedi. Test `tree-visibility.test.cjs`.
 - 06.12.2026 (19): Obsidian kasası: depo kökü, `.obsidian/` (app/core-plugins/graph), `obsidian-check.mjs` + `obsidian.test.cjs`, çakışan adlar yol nitelikli (`[[actions/audit|audit]]`), aksiyon `actions/obsidian.md`. Kurucu: Obsidian'da kökü kasa olarak aç (adımlar aksiyon dosyasında). wiki kasa dışı.
