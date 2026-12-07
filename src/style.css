@@ -194,6 +194,8 @@
 .app-no-drag {
   -webkit-app-region: no-drag;
 }
+/* Palet / düzen menüsü açıkken başlık sürüklenemez: bölge OS düzeyinde olduğundan üstteki düğmeler tıklanabilsin */
+:root[data-overlay-open] .app-drag { -webkit-app-region: no-drag; }
 
 /* ---------- Etkinlik çubuğu ---------- */
 .ab-item {

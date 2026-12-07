@@ -107,7 +107,7 @@
 | `src/components/BranchPicker.tsx` | 199 |
 | `src/components/ChatSessions.tsx` | 340 |
 | `src/components/ChipSlider.tsx` | 58 |
-| `src/components/CommandPalette.tsx` | 171 |
+| `src/components/CommandPalette.tsx` | 176 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
@@ -126,7 +126,7 @@
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |
-| `src/components/LayoutMenu.tsx` | 163 |
+| `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/Logo.tsx` | 36 |
 | `src/components/Markdown.tsx` | 73 |
 | `src/components/McpActivity.tsx` | 29 |

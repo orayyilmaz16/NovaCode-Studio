@@ -58,6 +58,11 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { inputRef.current?.focus(); }, []);
+  // Başlığın sürükleme bölgesi işletim sistemi düzeyindedir; palet üstüne bindiği için açıkken kapatılır (aksi halde X ve tıklamalar yutulur)
+  useEffect(() => {
+    document.documentElement.setAttribute('data-overlay-open', '');
+    return () => document.documentElement.removeAttribute('data-overlay-open');
+  }, []);
   useEffect(() => {
     let alive = true;
     void window.electronAPI?.search?.files().then((r) => { if (alive && r.files.length) setFiles(r.files); }).catch(() => undefined);

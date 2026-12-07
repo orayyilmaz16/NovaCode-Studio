@@ -4,6 +4,7 @@
 
 ### tr
 
+- [fix] **Palet X düğmesi başlık üstünde basılıyor:** Palet ya da Düzeni özelleştir açıkken başlığın sürükleme bölgesi kapatılır; üstüne binen X ve tüm düğmeler tam ekran ve tarayıcıda da tıklanır.
 - [fix] **Arama paletinde X basılmıyordu:** Tam ekran ve tarayıcı görünümünde başlık çubuğunun sürükleme alanı palet düğmelerini yutuyordu; palet ve perdesi artık sürüklemeden muaf, X ve tüm tıklamalar çalışır.
 - [improve] **Arama paleti ve düzen menüsü dar ekranda:** Ctrl+P paleti ve Düzeni özelleştir penceresi tablet/mobil genişlikte kenarlara yaslanır, satırlar dokunmaya uygun yükselir, kısayol ve ayrıntı sütunları en darda gizlenir. Palete kapatma (X) düğmesi eklendi.
 - [fix] **Ayarlar dar pencerede:** Tema kartları ve satırlar içerik genişliğine göre alta iner, sıkışma ve taşma giderildi (320–1100 px, tüm kategoriler denendi); kapat düğmesi her genişlikte sağ üstte.
@@ -22,6 +23,7 @@
 
 ### en
 
+- [fix] **Palette X clickable over the title bar:** While the palette or Customize Layout is open the title bar drag region is disabled, so the X and all buttons overlapping it are clickable in fullscreen and browser views too.
 - [fix] **Search palette X was not clickable:** In fullscreen and browser views the title bar drag region swallowed clicks on the palette; the palette and its backdrop are now no-drag, so X and all clicks work.
 - [improve] **Search palette and layout menu on narrow screens:** The Ctrl+P palette and Customize Layout window hug the edges at tablet/mobile widths, rows grow to touch size, and shortcut/detail columns hide at the narrowest. The palette gets a close (X) button.
 - [fix] **Settings in narrow windows:** Theme cards and rows stack based on the content width, fixing the squeeze and overflow (320–1100 px, all categories tested); the close button is always at the top right.

@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 07.12.2026 (32): `app-no-drag` yetmedi (sürükleme bölgesi OS düzeyinde, animasyonlu üst katmanı yok sayabiliyor). Palet/LayoutMenu açıkken `<html data-overlay-open>`; `style.css` o durumda `.app-drag`ı no-drag yapar. tsc temiz; Electron'da gözle denenmedi.
 - 07.12.2026 (31): Palet X düğmesi başlık sürükleme alanına yutuluyordu; `CommandPalette.tsx` perde + panele `app-no-drag` eklendi. tsc çalıştırılmadı, gözle denenmedi.
 - 07.12.2026 (30): Ctrl+P paleti ve Düzeni özelleştir dar ekran uyumu (`style.css` ≤768/≤480 px), palete X düğmesi. tsc temiz; tarayıcıda ve paketli Electron'da gözle denenmedi.
 - 07.12.2026 (29): Ayarlar duyarlılık: içerik `@container`, palette satırı `@2xl`te yan yana, sabit genişlikli denetimlere `max-w-full`, kapat düğmesi `ms-auto`. Tarayıcıda 320/520/760/1100 px × 13 kategori taşma taraması 0. Paketli Electron'da denenmedi.
