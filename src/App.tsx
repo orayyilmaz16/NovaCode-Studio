@@ -318,8 +318,7 @@ export function App() {
   const activityBarVisible = activityBarSetting && !zen;
   const statusBarVisible = statusBarSetting && !zen;
   const menuBarVisible = menuBarSetting && !zen;
-  const aiButtonVisible = useSettingValue('aiButtonVisible') !== false;
-  const [layoutOpen, setLayoutOpen] = useState(false);
+  const aiButtonVisible = useSettingValue('aiButtonVisible') !== false;  const [layoutOpen, setLayoutOpen] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(() => !!document.fullscreenElement);
   const zenSnap = useRef<{ sidebar: boolean; terminal: boolean; right: 'preview' | 'ai' | null } | null>(null);
   const treeDensity = useSettingValue('treeDensity');
@@ -1454,6 +1453,8 @@ export function App() {
   const aiOpen = !showLanding && showRightPanel === 'ai';
   // Ayrı Ajanlar penceresi (Electron): görev çubuğunda kendi öğesi. Açıkken sohbet orada akar; ana pencerede yan panel/yüzen pencere açılmaz.
   const [agentWinOpen, setAgentWinOpen] = useState(false);
+  // Klasör açık değilken Agent Window düğmesi görünmez (pencere zaten açıksa görünür kalır)
+  const agentButtonVisible = aiButtonVisible && (!!currentRootPath || agentWinOpen);
   useEffect(() => {
     const aw = window.electronAPI?.agentWin;
     if (!aw) return;
@@ -2403,10 +2404,10 @@ export function App() {
             title={'Agent Window'}
             aria-label={'Agent Window'}
             aria-pressed={agentOpen || agentWinOpen}
-            aria-hidden={!aiButtonVisible || undefined}
-            tabIndex={aiButtonVisible ? 0 : -1}
+            aria-hidden={!agentButtonVisible || undefined}
+            tabIndex={agentButtonVisible ? 0 : -1}
             data-active={agentOpen || agentWinOpen}
-            data-hidden={!aiButtonVisible}
+            data-hidden={!agentButtonVisible}
             className="ai-pill-btn hdr-ai-btn hidden @xl:inline-grid float-card bg-nv-side border border-nv-border rounded-[var(--frame-r)] h-7"
           >
             <span className="hdr-ai-icon"><Bot size={14} /></span>

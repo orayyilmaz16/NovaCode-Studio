@@ -4,6 +4,7 @@
 
 ### tr
 
+- [fix] **Klasör yokken Agent Window düğmesi:** Klasör açık değilken (karşılama ekranı) üst çubukta Agent Window düğmesi artık görünmez.
 - [fix] **Agent Window dosya ağacında gizli klasörler:** `.git`, `.claude`, `node_modules`, `@` ile başlayanlar gibi gizli/izlenmeyen klasörler artık açılınca içi okunup gösterilir (soluk renkte, yüklenirken döner simge, boşsa "Boş klasör"). Ok simgesi açılırken yumuşakça döner.
 - [improve] **Yan şerit açılıp kapanma animasyonu:** Agent Window'daki sol ve sağ şeritler geniş pencerede genişlik + soluklaşma + hafif kayma ile kapanır, içerik sıkışmaz; açılırken satırlar sırayla süzülür. Dar pencerede kenardan çekmece gibi kayar, arka perde yumuşakça belirir. Basılı düğme belirgin.
 - [feat] **Canlı eklenti bağlantıları:** Eklentiler artık yalnız hazır yönerge değil; 3 canlı bağlantı çalışan uygulamadan her mesajda gerçek veri okur: Canlı Git (dal ve değişen dosyalar), Canlı MCP araçları (şu an hazır sunucular ve araçlar), Canlı klasör haritası. Kartta ve ayrıntıda gerçek durum (yeşil/gri nokta, sayılar, modele giden veri, Yenile) görünür; veri kaydedilmez ve yalnız yerel modele gider.
@@ -32,6 +33,7 @@
 
 ### en
 
+- [fix] **Agent Window button without a folder:** The Agent Window button in the title bar is now hidden while no folder is open (welcome screen).
 - [fix] **Hidden folders in the Agent Window file tree:** Hidden/untracked folders such as `.git`, `.claude`, `node_modules` and those starting with `@` now load and show their contents when opened (dimmed, spinner while loading, "Empty folder" when empty). The chevron rotates smoothly.
 - [improve] **Sidebar open/close animation:** The left and right strips in the Agent Window close with width + fade + a slight slide on wide windows without squashing content, and rows float in one by one when it opens. On narrow windows they slide in like drawers with a softly fading backdrop. Pressed buttons are highlighted.
 - [feat] **Live plugin connections:** Plugins are no longer just canned instructions; 3 live connections read real data from the running app on every message: Live Git (branch and changed files), Live MCP tools (servers and tools that are ready now) and a Live folder map. Cards and details show the real status (green/grey dot, counts, the data sent to the model, Refresh); nothing is stored and it only goes to the local model.

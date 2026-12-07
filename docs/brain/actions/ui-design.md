@@ -225,3 +225,5 @@ Ayrı pencere, üst çubukta ortalı Sohbet/Ajan anahtarı, `.ai-llm` okuma süt
 Agent Window üst çubuğu: yalnız boş dolgular `app-drag`; düğmeler hiçbir sürükleme bölgesinin içinde değil (Windows'ta sürükleme bölgesi tıklamayı yutar). Dar pencerede (<896 px) şeritler çekmece: aynı anda biri, seçimden sonra kapanır.
 
 Agent Window şeritleri: `.aw-rail[data-open]` genişlik+opacity+visibility (gecikmeli) geçişi, `.aw-rail-in` sabit genişlik (içerik sıkışmaz), `.aw-rail .aw-in` açılışta yeniden oynar; dar pencerede (`@container <896px`) translateX çekmece. Süreler `--dur-*`/`--ease-*` jetonları; azaltılmış harekette kapalı.
+
+Üst çubuk Agent Window düğmesi: klasör açık değilken (`currentRootPath` boş) gizlenir (`agentButtonVisible`); pencere zaten açıksa görünür kalır. Palet girişi ve kısayol bu koşula bağlı değil.
