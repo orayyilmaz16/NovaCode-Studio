@@ -46,6 +46,11 @@ ok(/pointer-events-none/.test(menu) && /pointer-events-auto/.test(menu) && !/bac
 ok(/aria-checked/.test(menu) && /prev\.current/.test(menu), 'LayoutMenu: tik durumu ve odak geri verme');
 ok(/!flat\[i\]\.disabled/.test(menu), 'LayoutMenu: pasif satırlar atlanır');
 
+// Sağ panel duyarlılığı: yanına dizilir ya da üstüne biner; biner modda arka perde ve çerçeveden taşmayan genişlik
+ok(/const compactRight = compactLeft \|\| vw < dockedNeed/.test(app) && /const dockedNeed =/.test(app), 'Sağ panel: yer varsa yanına dizilir, yoksa üstüne biner (sabit 1100 px eşiği yok)');
+ok((app.match(/\{compactRight && <div className="absolute inset-0 z-20 bg-black\/30 animate-fade-in" onClick=\{\(\) => setShowRightPanel\(null\)\}/g) || []).length === 2, 'Sağ panel: biner modda arka perde (dışına tıkla kapat), YZ ve önizlemede');
+ok(!/z-30 flex border-s border-nv-border/.test(app) && /max-w-\[calc\(100%-var\(--frame\)\)\]/.test(app), 'Sağ panel: biner kap taşmaz, kenar çizgisi yok');
+
 // 8 dil
 const ui = read('src/i18n/uiTextTheme.ts');
 const langs = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];

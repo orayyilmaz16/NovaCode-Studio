@@ -4,6 +4,7 @@
 
 ### tr
 
+- [fix] **Dar pencerede sağ panel:** Yapay zekâ/önizleme paneli editöre yer kalıyorsa yanına dizilir, kalmıyorsa üstüne biner; biner modda arka perde eklendi (dışına tıklayınca kapanır), kenar çizgisi taşması giderildi.
 - [fix] **Başlık ölçüleri her modda aynı:** Tam ekran ve tarayıcıda başlık düğmeleri, menü ve pencere düğmeleri pencere modundaki ince ölçülerle gösterilir; küçült/büyüt/kapat düğmeleri arasına ekran genişliğine göre değişen boşluk eklendi.
 - [fix] **Başlık düğmeleri tam ekranda küçüldü:** Tam ekran ve tarayıcıda sağ üstteki düğmeler ve pencere düğmeleri daha küçük; üst, alt ve yanlarda eşit boşluk kalır.
 - [fix] **Başlık düğme grubu taşması:** Sağdaki gri düğme grupları ve pencere düğmeleri (küçült/büyüt/kapat) yuvarlak ve dış çerçeveden içeride durur; tam ekrandan çıkınca kompakt boyut doğru algılanır.
@@ -18,6 +19,7 @@
 
 ### en
 
+- [fix] **Right panel in narrow windows:** The AI/preview panel docks beside the editor when there is room and overlays it otherwise; overlay mode gets a backdrop (click outside to close) and the edge-line overflow is gone.
 - [fix] **Same title-bar sizing in every mode:** In full screen and the browser the title-bar buttons, menu and window buttons use the slim windowed sizing; the minimize/maximize/close buttons get width-responsive spacing.
 - [fix] **Title-bar buttons smaller in full screen:** In full screen and the browser the top-right buttons and window buttons are smaller, with equal spacing above, below and at the sides.
 - [fix] **Title-bar button group overflow:** Added spacing between the gray button groups and the inset, rounded window buttons and the outer frame; spacing between the gray button group and the outer frame; compact size is now detected correctly when leaving full screen.

@@ -257,7 +257,6 @@ export function App() {
     document.addEventListener('fullscreenchange', on);
     return () => { window.removeEventListener('resize', on); document.removeEventListener('fullscreenchange', on); if (raf) cancelAnimationFrame(raf); };
   }, []);
-  const compactRight = vw < 1100;
   const compactMenu = vw < 1340 || windowed; // dar pencerede menü başlıkları tek "Menü" düğmesine toplanır
   // Telefon/dar tablet: kenar çubuğu editörü ezmez, üstüne biner (sağ paneller gibi); dışına dokunmak veya dosya seçmek kapatır
   const compactLeft = vw < 760;
@@ -1458,6 +1457,10 @@ export function App() {
   };
   // Kenar çubuğu (Gezgin) ana sayfada da açık kalır; yalnız kullanıcı kapatırsa kapanır
   const sidebarShown = sidebarVisible;
+  // Sağ panel (YZ/önizleme): editöre en az 300 px kalıyorsa yanına dizilir (editör ezilmez, geçiş akıcı); kalmıyorsa üstüne biner
+  const rightPanelW = showRightPanel === 'preview' ? previewWidth : aiWidth;
+  const dockedNeed = (activityBarVisible ? 56 : 0) + (sidebarShown && !compactLeft ? sbW + 10 : 0) + Math.min(rightPanelW, Math.round(vw * 0.4)) + 300 + 24;
+  const compactRight = compactLeft || vw < dockedNeed;
 
   // Düzeni özelleştir: tam ekran, Zen modu, yoğunluk
   const toggleFullScreen = () => {
@@ -2698,7 +2701,9 @@ export function App() {
 
         {/* Sağ panel: önizleme veya yapay zekâ */}
         {!showLanding && showRightPanel === 'preview' && canPreview && (
-          <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex border-s border-nv-border' : 'contents'}>
+          <>
+          {compactRight && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setShowRightPanel(null)} aria-hidden />}
+          <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex max-w-[calc(100%-var(--frame))]' : 'contents'}>
             <ResizeHandle direction="horizontal" title={t('tbPreview')} onResize={(d) => setPreviewWidth((w) => clamp(w - d, 320, 1200))} />
             <div style={{ width: Math.min(previewWidth, compactRight ? vw - 56 : Math.round(vw * 0.5)) }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden shrink-0 min-w-0">
               <LazyPanel><Preview
@@ -2711,10 +2716,13 @@ export function App() {
               /></LazyPanel>
             </div>
           </div>
+          </>
         )}
 
         {!showLanding && showRightPanel === 'ai' && (
-          <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex border-s border-nv-border' : 'contents'}>
+          <>
+          {compactRight && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setShowRightPanel(null)} aria-hidden />}
+          <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex max-w-[calc(100%-var(--frame))]' : 'contents'}>
           <ResizeHandle direction="horizontal" title={t('aiTitle')} onResize={(d) => setAiWidth((w) => clamp(w - d, 300, 720))} />
           <div style={{ width: Math.min(aiWidth, compactRight ? vw - 56 : Math.round(vw * 0.4)) }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border overflow-hidden shrink-0 min-w-0">
             <LazyPanel>
@@ -2728,6 +2736,7 @@ export function App() {
             </LazyPanel>
           </div>
           </div>
+          </>
         )}
       </div>
 
