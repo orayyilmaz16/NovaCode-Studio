@@ -47,8 +47,8 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 1073 |
-| `electron-preload.cjs` | 380 |
+| `electron-main.cjs` | 1074 |
+| `electron-preload.cjs` | 381 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai.cjs` | 996 |
@@ -72,7 +72,7 @@
 | `electron/mcp/mcp-store.cjs` | 40 |
 | `electron/mcp/mcp.cjs` | 377 |
 | `electron/remote/ssh-core.cjs` | 136 |
-| `electron/remote/ssh.cjs` | 471 |
+| `electron/remote/ssh.cjs` | 476 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
 | `electron/security/paths.cjs` | 134 |
@@ -92,9 +92,9 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2976 |
+| `src/App.tsx` | 2979 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 736 |
+| `src/types.ts` | 738 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -102,8 +102,9 @@
 | `src/components/AIAssistant.tsx` | 931 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentPlugins.tsx` | 286 |
-| `src/components/AgentSidePanes.tsx` | 350 |
-| `src/components/AgentWindow.tsx` | 432 |
+| `src/components/AgentRemote.tsx` | 77 |
+| `src/components/AgentSidePanes.tsx` | 422 |
+| `src/components/AgentWindow.tsx` | 423 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -241,7 +242,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 811 |
-| `src/i18n/uiTextAgentWin.ts` | 509 |
+| `src/i18n/uiTextAgentWin.ts` | 587 |
 | `src/i18n/uiTextAi.ts` | 717 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |
@@ -289,7 +290,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
-| `scripts/tests/agent-window.test.cjs` | 134 |
+| `scripts/tests/agent-window.test.cjs` | 158 |
 | `scripts/tests/ai-button.test.cjs` | 127 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
 | `scripts/tests/ai-complete.test.cjs` | 205 |
@@ -361,7 +362,7 @@
 | `scripts/tests/sidebar-responsive.test.cjs` | 106 |
 | `scripts/tests/smart-welcome.test.cjs` | 88 |
 | `scripts/tests/snippets.test.cjs` | 22 |
-| `scripts/tests/ssh-sftp.test.cjs` | 270 |
+| `scripts/tests/ssh-sftp.test.cjs` | 272 |
 | `scripts/tests/ssh.test.cjs` | 83 |
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
@@ -406,7 +407,7 @@
 | search | `search:cancel`, `search:files`, `search:replace`, `search:smart`, `search:text` |
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
 | snippets | `snippets:load`, `snippets:read`, `snippets:save` |
-| ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status` |
+| ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent` |
 | term | `term:input`, `term:start`, `term:stop` |
 | testrun | `testrun:cancel`, `testrun:start` |
 | trust | `trust:grant`, `trust:list`, `trust:revoke`, `trust:status` |

@@ -59,7 +59,7 @@ const main = read('electron-main.cjs');
 const pre = read('electron-preload.cjs');
 ok(/function createAgentWindow/.test(main) && /setAppDetails\(\{ appId: AGENT_APP_ID/.test(main), 'ana süreç ayrı AppUserModelID ile ajan penceresi açar');
 ok(/getWindows: \(\) => \[mainWindow, agentWindow\]/.test(main), 'IPC koruması yalnız ana + ajan penceresini güvenilir sayar');
-ok(/AGENT_TO_MAIN = new Set\(\['open-file', 'open-settings', 'open-mcp', 'dock'\]\)/.test(main) && /withinWorkspace\(abs\)/.test(main), 'ajan->ana istekleri beyaz listeli, dosya yolu klasör içinde');
+ok(/AGENT_TO_MAIN = new Set\(\['open-file', 'open-settings', 'open-mcp', 'open-remote', 'dock'\]\)/.test(main) && /withinWorkspace\(abs\)/.test(main), 'ajan->ana istekleri beyaz listeli, dosya yolu klasör içinde');
 ok(/agentWin: \{/.test(pre) && /agent:to-main/.test(pre), 'preload agentWin köprüsü var');
 ok(!/nodeIntegration: true|sandbox: false/.test(main), 'ajan penceresi sandbox + contextIsolation korur');
 for (const f of ['agent-icon.png', 'agent-icon.ico', 'agent-logo.svg']) ok(fs.existsSync(path.join(root, 'public', f)), 'simge var: ' + f);
@@ -131,4 +131,28 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   ok(/e\.sender/.test(pty) && /send\('pty:data', \{ id: r\.id, data \}, wc\)/.test(pty), 'PTY çıktısı oturumu açan pencereye gider');
   ok(/nova:ai-send/.test(ai) && /nova:ai-send/.test(panes), 'otomasyon köprüsü (nova:ai-send) iki uçta var');
   ok(/AUTO_LIMIT = 20/.test(auto) && /PROMPT_MAX = 2000/.test(auto), 'otomasyon sınırları tanımlı');
+}
+
+// ---------- Otomasyon sekmesi, Değişiklikler (git durumu), Uzak bağlantılar ----------
+{
+  const panes = read('src/components/AgentSidePanes.tsx');
+  const remote = read('src/components/AgentRemote.tsx');
+  const ssh = read('electron/remote/ssh.cjs');
+  const main2 = read('electron-main.cjs');
+  const pre2 = read('electron-preload.cjs');
+  const app2 = read('src/App.tsx');
+  const usedR = [...remote.matchAll(/\bt\('(\w+)'\)/g)].map((m) => m[1]);
+  ok(usedR.every((k) => keys.includes(k)), 'AgentRemote: kullanılan tüm anahtarlar tanımlı', usedR.filter((k) => !keys.includes(k)).join());
+  const usedG = [...panes.matchAll(/\bt\('(\w+)'\)/g)].map((m) => m[1]);
+  ok(usedG.every((k) => keys.includes(k) || otherSrc.includes('  ' + k + ': {')), 'AgentSidePanes (git dahil) anahtarları tanımlı', usedG.filter((k) => !keys.includes(k) && !otherSrc.includes('  ' + k + ': {')).join());
+  ok(/view === 'auto'/.test(comp) && /setView\(\(v\) => \(v === 'auto'/.test(comp), 'Otomasyonlar sol şeritte ayrı görünüm düğmesi');
+  ok(!/\['auto', /.test(comp), 'Otomasyonlar sağ sekmelerde değil');
+  ok(/<ChangesPane/.test(comp) && /agentWinGitClean/.test(panes) && /agentWinGitStaged/.test(panes) && /agentWinStDeleted/.test(panes), 'Değişiklikler: commit/hazırlandı/silindi durumu gösterilir');
+  ok(/gitLog\(root, 5\)/.test(panes), 'Değişiklikler son commitleri okur');
+  ok(/ssh:statusAgent/.test(ssh) && /fromAgent/.test(ssh) && /fromAgent: \(e\) =>/.test(main2) && /ssh:statusAgent/.test(pre2), 'uzak durum kanalı ajan penceresine özel ve bağlı');
+  const handler = ssh.slice(ssh.indexOf("'ssh:statusAgent'"), ssh.indexOf("'ssh:status',"));
+  ok(!/host:|user:|keyPath|password|secret|port:/.test(handler.replace(/hostId|hosts\./g, '')), 'uzak durum özeti sunucu adresi/kullanıcı/anahtar/gizli bilgi içermez');
+  ok(/open-remote/.test(app2) && /setShowRemote\(true\)/.test(app2), 'ana pencere open-remote isteğinde Uzak Sunucu penceresini açar');
+  ok(/<AgentRemote/.test(comp) && /onOpenRemote=/.test(read('src/AgentApp.tsx')), 'üst çubukta uzak bağlantı düğmesi bağlı');
+  ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(remote), 'AgentRemote ham HTML basmaz');
 }

@@ -6,7 +6,8 @@ import {
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
-import { AutomationsPane, BrowserPane, DonePane, PlanPane, TerminalPane, useAgentTerminal, useAutomationScheduler } from './AgentSidePanes';
+import { AutomationsPane, BrowserPane, ChangesPane, DonePane, PlanPane, TerminalPane, useAgentTerminal, useAutomationScheduler, type GitSummary } from './AgentSidePanes';
+import { AgentRemote } from './AgentRemote';
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
 import { allPlugins, cfgOf, getPluginState, subscribePlugins } from '../services/agentPlugins';
 import { t } from '../i18n/uiText';
@@ -35,6 +36,10 @@ interface Props {
   standalone?: boolean;
   /** Klasör açık mı: kapalıysa Ajan kipi kilitli. */
   hasWorkspace: boolean;
+  /** Git özeti (dal, push/pull farkı): Değişiklikler sekmesi commit durumunu gösterir. */
+  git?: GitSummary;
+  /** Uzak (SSH) bağlantıları yönet: ana pencerede açılır. Verilmezse üst çubukta uzak düğmesi çıkmaz. */
+  onOpenRemote?: () => void;
 }
 
 const DOT = { ready: 'bg-emerald-500', starting: 'bg-amber-400', auth: 'bg-amber-400', error: 'bg-rose-500', stopped: 'bg-zinc-600' } as const;
@@ -148,7 +153,7 @@ function ModeSwitch({ hasWorkspace }: { hasWorkspace: boolean }) {
   );
 }
 
-export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace }: Props) {
+export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onOpenRemote }: Props) {
   const [closing, setClosing] = useState(false);
   const timer = useRef<number>(0);
   const close = (after?: () => void) => {
@@ -186,14 +191,13 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const autos = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   useAutomationScheduler(hasWorkspace);
   const openChatFromPane = (id: string) => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id })); };
-  const [autoOpen, setAutoOpen] = useState(true);
   const wideTab = tab === 'browser' || tab === 'terminal';
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
   const model = String(useSettingValue('aiAgentModel') || '');
   const autonomy = String(useSettingValue('aiAgentAutonomy') || 'ask');
   const autoLabel = autonomy === 'auto' ? t('agentWinAutoAuto') : autonomy === 'edits' ? t('agentWinAutoEdits') : t('agentWinAutoAsk');
   const [overview, setOverview] = useState(false);
-  const [view, setView] = useState<'chat' | 'plugins'>('chat');
+  const [view, setView] = useState<'chat' | 'plugins' | 'auto'>('chat');
   const plugins = useSyncExternalStore(subscribePlugins, getPluginState, getPluginState);
   const pluginOn = allPlugins(plugins).filter((p) => cfgOf(plugins, p.id).enabled).length;
 
@@ -243,6 +247,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <div className="px-1.5"><ModeSwitch hasWorkspace={hasWorkspace} /></div>
           <div className="flex items-center justify-end gap-1 min-w-0 h-full">
             <div className={`flex-1 min-w-0 h-full ${standalone ? 'app-drag' : ''}`} />
+            {onOpenRemote && <AgentRemote rootPath={rootPath} onManage={() => close(onOpenRemote)} />}
             <button type="button" onClick={() => close(onDock)} title={t('agentWinDock')} aria-label={t('agentWinDock')} className={`${iconBtn} app-no-drag shrink-0`}><PanelRight size={15} /></button>
             <button type="button" onClick={toggleRight} title={t('agentWinSide')} aria-label={t('agentWinSide')} aria-pressed={right} className={`${iconBtn} app-no-drag shrink-0`}><FileDiff size={15} /></button>
             {standalone ? <WindowControls /> : <button type="button" onClick={() => close()} title={t('wcClose')} aria-label={t('wcClose')} className={`${iconBtn} shrink-0`}><X size={16} /></button>}
@@ -276,13 +281,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                   </li>
                 ))}
               </ul>
-            </section>
-
-            <section className="aw-in rounded-md border border-white/[0.08]" style={stagger(2)}>
-              <button type="button" onClick={() => setAutoOpen((o) => !o)} aria-expanded={autoOpen} className="w-full flex items-center gap-1.5 h-8 px-2 text-start text-[12px] text-zinc-200 motion-press">
-                {autoOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} className="rtl:rotate-180" />}<Timer size={13} className="text-zinc-500" /><span className="truncate flex-1">{t('agentWinAutomations')}</span>{autos.list.some((a) => a.enabled) && <span className="text-[11px] text-zinc-500">{autos.list.filter((a) => a.enabled).length}</span>}
-              </button>
-              {autoOpen && <AutomationsPane hasWorkspace={hasWorkspace} />}
             </section>
 
             <span className="flex-1" />
@@ -323,6 +321,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                   <p className="flex items-start gap-1.5 text-zinc-500"><ShieldCheck size={12} className="mt-0.5 shrink-0 text-emerald-400" />{t('agentWinLocal')}</p>
                 </div>
               )}
+              <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'auto' ? 'chat' : 'auto')); }} aria-pressed={view === 'auto'} className={`${navBtn} ${view === 'auto' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
+                <Timer size={14} className={view === 'auto' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinAutomations')}</span>{autos.list.some((a) => a.enabled) && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{autos.list.filter((a) => a.enabled).length}</span>}
+              </button>
               <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'plugins' ? 'chat' : 'plugins')); }} aria-pressed={view === 'plugins'} className={`${navBtn} ${view === 'plugins' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
                 <Puzzle size={14} className={view === 'plugins' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinPlugins')}</span>{pluginOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{pluginOn}</span>}
               </button>
@@ -351,7 +352,13 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           {/* Orta: karşılama + sohbet */}
           <main className="aw-main flex-1 min-w-0 min-h-0 flex flex-col">
             {view === 'plugins' && <AgentPlugins root={rootPath} onClose={() => setView('chat')} />}
-            <div className={`flex-1 min-h-0 flex-col ${view === 'plugins' ? 'hidden' : 'flex'}`}>
+            {view === 'auto' && (
+              <div className="flex-1 min-h-0 flex flex-col">
+                <div className="flex items-center h-10 ps-4 pe-2 shrink-0 border-b border-white/[0.08]"><Timer size={15} className="text-zinc-400" /><h2 className="ms-2 flex-1 truncate text-[13px] font-medium text-zinc-100">{t('agentWinAutomations')}</h2><button type="button" onClick={() => setView('chat')} title={t('wcClose')} aria-label={t('wcClose')} className={iconBtn}><X size={15} /></button></div>
+                <div className="flex-1 min-h-0 overflow-y-auto"><div className="mx-auto w-full max-w-[640px]"><AutomationsPane hasWorkspace={hasWorkspace} /></div></div>
+              </div>
+            )}
+            <div className={`flex-1 min-h-0 flex-col ${view !== 'chat' ? 'hidden' : 'flex'}`}>
             {!hasChat && (
               <div className="aw-hero flex-1 min-h-0 flex flex-col items-center justify-center gap-6 px-4 overflow-hidden">
                 <div className="aw-in flex items-center gap-3 @2xl:gap-6 w-full max-w-[640px]" style={stagger(0)} aria-hidden>
@@ -385,23 +392,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                 {tab === 'done' && <DonePane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} />}
                 {tab === 'browser' && <BrowserPane suggested={term.url} />}
                 {tab === 'terminal' && <TerminalPane root={rootPath} term={term} />}
-                {tab === 'changes' && (
-                  changes.length === 0
-                    ? <div className="aw-in px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNoChanges')}</div>
-                    : changes.map((f, i) => {
-                      const letter = f.untracked ? 'U' : f.worktree || f.index || 'M';
-                      const name = f.path.split('/').pop() ?? f.path;
-                      const dir = f.path.slice(0, f.path.length - name.length).replace(/\/$/, '');
-                      return (
-                        <button key={f.path} type="button" onClick={() => { afterNav(); onOpenFile(f.path); }} title={f.path} className="aw-in w-full min-w-0 h-[28px] flex items-center gap-2 px-3 text-start hover:bg-white/[0.06] motion-press" style={stagger(Math.min(i, 12))}>
-                          <FileTypeIcon name={name} size={15} />
-                          <SplitName name={name} className="text-[13px] text-zinc-200 shrink-0 max-w-[60%]" />
-                          <span className="truncate min-w-0 flex-1 text-[11px] text-zinc-500" dir="ltr">{dir}</span>
-                          <span className={`w-4 shrink-0 text-center text-[11px] font-medium ${letter === 'D' ? 'text-rose-400' : letter === 'U' || letter === 'A' ? 'text-emerald-400' : 'text-amber-300'}`}>{letter}</span>
-                        </button>
-                      );
-                    })
-                )}
+                {tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} />}
                 {tab === 'files' && (
                   files.length === 0
                     ? <div className="px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNeedFolder')}</div>

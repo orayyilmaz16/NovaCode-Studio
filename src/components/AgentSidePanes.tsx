@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { AlertTriangle, ArrowRight, Check, CheckCircle2, Circle, ListChecks, Loader2, Plus, Play, RefreshCw, RotateCw, Trash2, X, XCircle } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Check, CheckCircle2, Circle, GitBranch, GitCommit, ListChecks, Loader2, Plus, Play, RefreshCw, RotateCw, Trash2, X, XCircle } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import { dropPty, pushPtyData, tapPty } from '../services/ptyBus';
@@ -7,7 +7,9 @@ import {
   AUTO_LIMIT, EVERY_LIST, dueAutomation, NAME_MAX, PROMPT_MAX, addAutomation, clearRunLog, getAutomations, markRun, patchAutomation, removeAutomation, subscribeAutomations,
   type Automation, type Every,
 } from '../services/agentAutomations';
+import { FileTypeIcon } from './FileTypeIcon';
 import type { AiSession, ToolCard } from '../services/aiClient';
+import type { GitCommitInfo, GitFile } from '../types';
 
 // Ajan penceresi sağ paneli: Plan, Biten işlemler, Otomasyonlar, Tarayıcı, Terminal.
 // Veri yalnız bu cihazda: sohbetler (localStorage), otomasyonlar (localStorage), terminal (yerel PTY), tarayıcı (yalnız localhost).
@@ -345,6 +347,76 @@ export function BrowserPane({ suggested }: { suggested: string }) {
           : <p className={empty}>{t('agentWinBrowserEmpty')}</p>}
       </div>
       <p className="shrink-0 px-3 py-1.5 border-t border-white/[0.08] text-[11px] leading-snug text-zinc-500">{t('agentWinBrowserOnly')}</p>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Değişiklikler (git durumu)
+export interface GitSummary { isRepo: boolean; branch?: string; ahead?: number; behind?: number; hasUpstream?: boolean; hasRemote?: boolean; merging?: boolean }
+const stLabel = (f: GitFile, letter: string) => (f.conflict ? t('agentWinStConflict') : f.untracked ? t('agentWinStUntracked') : letter === 'A' ? t('agentWinStAdded') : letter === 'D' ? t('agentWinStDeleted') : letter === 'R' || letter === 'C' ? t('agentWinStRenamed') : t('agentWinStModified'));
+const stColor = (f: GitFile, letter: string) => (f.conflict ? 'text-rose-400' : letter === 'D' ? 'text-rose-400' : f.untracked || letter === 'A' ? 'text-emerald-400' : letter === 'R' || letter === 'C' ? 'text-sky-300' : 'text-amber-300');
+
+function ChangeRow({ f, letter, onOpen }: { f: GitFile; letter: string; onOpen: (p: string) => void }) {
+  const name = f.path.split('/').pop() ?? f.path;
+  const dir = f.path.slice(0, f.path.length - name.length).replace(/\/$/, '');
+  const L = f.untracked ? 'U' : f.conflict ? '!' : letter;
+  return (
+    <button type="button" onClick={() => onOpen(f.path)} title={`${f.path} · ${stLabel(f, letter)}${f.orig ? ` ← ${f.orig}` : ''}`} className={`${rowBtn} h-[28px]`}>
+      <FileTypeIcon name={name} size={15} />
+      <span className="text-[13px] text-zinc-200 truncate min-w-0 max-w-[55%]">{name}</span>
+      <span className="truncate min-w-0 flex-1 text-[11px] text-zinc-500" dir="ltr">{dir}</span>
+      <span className={`shrink-0 text-[11px] ${stColor(f, letter)}`}>{stLabel(f, letter)}</span>
+      <span className={`w-4 shrink-0 text-center text-[11px] font-medium ${stColor(f, letter)}`} aria-hidden>{L}</span>
+    </button>
+  );
+}
+
+/** Git durumu: dal, push/pull farkı, hangi dosya eklendi/silindi/değişti, hazırlandı mı, commit edildi mi + son commitler. Yalnız okur. */
+export function ChangesPane({ changes, git, root, onOpenFile }: { changes: GitFile[]; git?: GitSummary; root: string; onOpenFile: (p: string) => void }) {
+  const [log, setLog] = useState<GitCommitInfo[]>([]);
+  const key = `${root}|${git?.branch ?? ''}|${changes.length}|${git?.ahead ?? 0}`;
+  useEffect(() => {
+    const api = window.electronAPI;
+    if (!root || !api?.gitLog || git?.isRepo === false) { setLog([]); return; }
+    let alive = true;
+    void api.gitLog(root, 5).then((r) => { if (alive) setLog(r.success ? r.commits.slice(0, 5) : []); }).catch(() => { if (alive) setLog([]); });
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  if (git && !git.isRepo) return <div className={empty}>{t('agentWinGitNotRepo')}</div>;
+  const conflicts = changes.filter((f) => f.conflict);
+  const staged = changes.filter((f) => !f.conflict && !f.untracked && f.index);
+  const unstaged = changes.filter((f) => !f.conflict && (f.untracked || f.worktree));
+  const ahead = git?.ahead ?? 0, behind = git?.behind ?? 0;
+  const sec = (title: string, n: number) => <div className="flex items-center gap-2 px-3 h-7 text-[11px] uppercase tracking-wide text-zinc-500"><span className="flex-1 truncate">{title}</span><span className="normal-case">{n}</span></div>;
+  return (
+    <div className="py-1">
+      <div className="px-3 pb-1.5 space-y-1 text-[12px]">
+        {git?.branch && <div className="flex items-center gap-1.5 text-zinc-200"><GitBranch size={13} className="shrink-0 text-zinc-500" /><span className="truncate font-medium" dir="ltr">{git.branch}</span></div>}
+        <div className={changes.length ? 'text-amber-300' : 'text-emerald-400'}>{changes.length ? t('agentWinGitDirty').replace('{n}', String(changes.length)) : t('agentWinGitClean')}</div>
+        {git && (
+          <div className="text-zinc-500">
+            {git.hasRemote === false ? null : !git.hasUpstream ? t('agentWinGitNoUpstream') : ahead || behind
+              ? [ahead ? `↑ ${t('agentWinGitAhead').replace('{n}', String(ahead))}` : '', behind ? `↓ ${t('agentWinGitBehind').replace('{n}', String(behind))}` : ''].filter(Boolean).join(' · ')
+              : t('agentWinGitSynced')}
+          </div>
+        )}
+      </div>
+      {conflicts.length > 0 && <section>{sec(t('agentWinGitConflicts'), conflicts.length)}{conflicts.map((f) => <ChangeRow key={`c-${f.path}`} f={f} letter="U" onOpen={onOpenFile} />)}</section>}
+      {staged.length > 0 && <section>{sec(t('agentWinGitStaged'), staged.length)}{staged.map((f) => <ChangeRow key={`s-${f.path}`} f={f} letter={f.index} onOpen={onOpenFile} />)}</section>}
+      {unstaged.length > 0 && <section>{sec(t('agentWinGitUnstaged'), unstaged.length)}{unstaged.map((f) => <ChangeRow key={`u-${f.path}`} f={f} letter={f.worktree || 'M'} onOpen={onOpenFile} />)}</section>}
+      {log.length > 0 && (
+        <section className="mt-1">
+          {sec(t('agentWinGitRecent'), log.length)}
+          <ul>
+            {log.map((c) => (
+              <li key={c.hash} className="flex items-center gap-2 px-3 h-7 text-[12px]" title={`${c.hash} · ${c.author} · ${c.when}`}>
+                <GitCommit size={13} className="shrink-0 text-zinc-500" /><span className="truncate min-w-0 flex-1 text-zinc-300">{c.subject}</span><span className="shrink-0 font-mono text-[11px] text-zinc-500">{c.hash.slice(0, 7)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

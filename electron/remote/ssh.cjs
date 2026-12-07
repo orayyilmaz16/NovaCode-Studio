@@ -35,7 +35,7 @@ const S_IFMT = 0o170000;
 const S_IFDIR = 0o040000;
 const S_IFLNK = 0o120000;
 
-function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromExt, fromMain, onWorkspaceOpened }) {
+function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromExt, fromMain, fromAgent, onWorkspaceOpened }) {
   const hosts = core.createHostStore(path.join(userDataDir, 'ssh-hosts.json'));
   const known = core.createKnownHosts(path.join(userDataDir, 'ssh-known-hosts.json'));
   const conns = new Map();            // hostId -> { client, sftp, profile, shells:Map<string,{close}> }
@@ -396,6 +396,11 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
   };
 
   function register() {
+    // Ajan penceresi için YALNIZ okunur özet: kayıtlı sunucu adı/durumu ve etkin bağlantı. Sunucu adresi, kullanıcı, anahtar yolu ve gizli bilgi dönmez.
+    ipcMain.handle('ssh:statusAgent', (e) => {
+      if (typeof fromAgent !== 'function' || !fromAgent(e)) return { success: false, error: 'forbidden' };
+      return { success: true, available: !!loadSsh2(), hosts: hosts.list().map((h) => ({ id: h.id, name: h.name, connected: conns.has(h.id) })), active: active ? { hostId: active.hostId } : null };
+    });
     ipcMain.handle('ssh:status', guarded(() => ({ available: !!loadSsh2(), hosts: hosts.list().map(publicHost), active: active ? { hostId: active.hostId, root: core.makeRemote(active.hostId, active.root) } : null })));
     ipcMain.handle('ssh:hostSave', guarded((raw) => {
       const existing = raw && typeof raw.id === 'string' ? hosts.get(raw.id) : null;

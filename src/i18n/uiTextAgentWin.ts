@@ -502,6 +502,84 @@ export const AGENT_WIN_TEXT = {
   agentWinTermStarting: {
     tr: "Terminal başlıyor…", en: "Starting terminal…", de: "Terminal startet…", ru: "Запуск терминала…", ar: "جارٍ بدء الطرفية…", es: "Iniciando terminal…", fr: "Démarrage du terminal…", az: "Terminal başlayır…",
   },
+  agentWinRemote: {
+    tr: "Uzak bağlantılar", en: "Remote connections", de: "Remoteverbindungen", ru: "Удалённые подключения", ar: "الاتصالات البعيدة", es: "Conexiones remotas", fr: "Connexions distantes", az: "Uzaq bağlantılar",
+  },
+  agentWinRemoteLocal: {
+    tr: "Yerel", en: "Local", de: "Lokal", ru: "Локально", ar: "محلي", es: "Local", fr: "Local", az: "Yerli",
+  },
+  agentWinRemoteIdle: {
+    tr: "Bağlı değil", en: "Not connected", de: "Nicht verbunden", ru: "Не подключено", ar: "غير متصل", es: "Sin conexión", fr: "Non connecté", az: "Bağlı deyil",
+  },
+  agentWinRemoteConnected: {
+    tr: "Bağlı", en: "Connected", de: "Verbunden", ru: "Подключено", ar: "متصل", es: "Conectado", fr: "Connecté", az: "Qoşulub",
+  },
+  agentWinRemoteActive: {
+    tr: "Uzak çalışma alanı açık", en: "Remote workspace open", de: "Remote-Arbeitsbereich geöffnet", ru: "Удалённое рабочее пространство открыто", ar: "مساحة العمل البعيدة مفتوحة", es: "Espacio de trabajo remoto abierto", fr: "Espace de travail distant ouvert", az: "Uzaq iş sahəsi açıqdır",
+  },
+  agentWinRemoteNone: {
+    tr: "Kayıtlı sunucu yok.", en: "No saved servers.", de: "Keine gespeicherten Server.", ru: "Нет сохранённых серверов.", ar: "لا توجد خوادم محفوظة.", es: "No hay servidores guardados.", fr: "Aucun serveur enregistré.", az: "Saxlanmış server yoxdur.",
+  },
+  agentWinRemoteManage: {
+    tr: "Bağlantıları yönet…", en: "Manage connections…", de: "Verbindungen verwalten…", ru: "Управление подключениями…", ar: "إدارة الاتصالات…", es: "Administrar conexiones…", fr: "Gérer les connexions…", az: "Bağlantıları idarə et…",
+  },
+  agentWinRemoteUnavail: {
+    tr: "SSH bileşeni kullanılamıyor.", en: "The SSH component is unavailable.", de: "Die SSH-Komponente ist nicht verfügbar.", ru: "Компонент SSH недоступен.", ar: "مكوّن SSH غير متاح.", es: "El componente SSH no está disponible.", fr: "Le composant SSH est indisponible.", az: "SSH komponenti əlçatan deyil.",
+  },
+  agentWinRemoteHint: {
+    tr: "Bağlanma, parola ve sunucu parmak izi onayı ana pencerede yapılır.", en: "Connecting, passwords and server fingerprint approval happen in the main window.", de: "Verbinden, Passwörter und die Bestätigung des Server-Fingerabdrucks erfolgen im Hauptfenster.", ru: "Подключение, пароли и подтверждение отпечатка сервера выполняются в главном окне.", ar: "يتم الاتصال وكلمات المرور وتأكيد بصمة الخادم في النافذة الرئيسية.", es: "La conexión, las contraseñas y la aprobación de la huella del servidor se hacen en la ventana principal.", fr: "La connexion, les mots de passe et la validation de l’empreinte du serveur se font dans la fenêtre principale.", az: "Qoşulma, parollar və server barmaq izi təsdiqi əsas pəncərədə edilir.",
+  },
+  agentWinGitClean: {
+    tr: "Temiz: tüm değişiklikler commit edildi.", en: "Clean: everything is committed.", de: "Sauber: alles ist committet.", ru: "Чисто: всё закоммичено.", ar: "نظيف: تم إيداع كل التغييرات.", es: "Limpio: todo está confirmado.", fr: "Propre : tout est commité.", az: "Təmiz: bütün dəyişikliklər commit edilib.",
+  },
+  agentWinGitDirty: {
+    tr: "{n} dosya commit edilmedi", en: "{n} files not committed", de: "{n} Dateien nicht committet", ru: "Не закоммичено файлов: {n}", ar: "{n} ملفات غير مودعة", es: "{n} archivos sin confirmar", fr: "{n} fichiers non commités", az: "{n} fayl commit edilməyib",
+  },
+  agentWinGitStaged: {
+    tr: "Commit için hazırlandı", en: "Staged for commit", de: "Für Commit vorgemerkt", ru: "Подготовлено к коммиту", ar: "جاهزة للإيداع", es: "Preparados para confirmar", fr: "Prêts à être commités", az: "Commit üçün hazırlanıb",
+  },
+  agentWinGitUnstaged: {
+    tr: "Hazırlanmadı", en: "Not staged", de: "Nicht vorgemerkt", ru: "Не подготовлено", ar: "غير مجهّزة", es: "Sin preparar", fr: "Non préparés", az: "Hazırlanmayıb",
+  },
+  agentWinGitConflicts: {
+    tr: "Çakışmalar", en: "Conflicts", de: "Konflikte", ru: "Конфликты", ar: "التعارضات", es: "Conflictos", fr: "Conflits", az: "Konfliktlər",
+  },
+  agentWinGitAhead: {
+    tr: "{n} commit push edilmedi", en: "{n} commits not pushed", de: "{n} Commits nicht gepusht", ru: "Не отправлено коммитов: {n}", ar: "{n} إيداعات لم تُدفع", es: "{n} commits sin enviar", fr: "{n} commits non poussés", az: "{n} commit push edilməyib",
+  },
+  agentWinGitBehind: {
+    tr: "{n} commit geride", en: "{n} commits behind", de: "{n} Commits zurück", ru: "Отстаёт на коммитов: {n}", ar: "متأخر بـ {n} إيداعات", es: "{n} commits por detrás", fr: "{n} commits de retard", az: "{n} commit geridə",
+  },
+  agentWinGitNoUpstream: {
+    tr: "Uzak dal yok (henüz push edilmedi)", en: "No upstream branch (not pushed yet)", de: "Kein Upstream-Branch (noch nicht gepusht)", ru: "Нет удалённой ветки (ещё не отправлено)", ar: "لا يوجد فرع بعيد (لم يُدفع بعد)", es: "Sin rama remota (aún no enviado)", fr: "Pas de branche distante (pas encore poussé)", az: "Uzaq budaq yoxdur (hələ push edilməyib)",
+  },
+  agentWinGitSynced: {
+    tr: "Uzak dalla eşit", en: "Up to date with remote", de: "Mit Remote synchron", ru: "Совпадает с удалённой веткой", ar: "مطابق للفرع البعيد", es: "Al día con el remoto", fr: "À jour avec le distant", az: "Uzaq budaqla eynidir",
+  },
+  agentWinGitRecent: {
+    tr: "Son commitler", en: "Recent commits", de: "Letzte Commits", ru: "Последние коммиты", ar: "آخر الإيداعات", es: "Commits recientes", fr: "Derniers commits", az: "Son commitlər",
+  },
+  agentWinGitNotRepo: {
+    tr: "Git deposu değil.", en: "Not a Git repository.", de: "Kein Git-Repository.", ru: "Не Git-репозиторий.", ar: "ليس مستودع Git.", es: "No es un repositorio Git.", fr: "Pas un dépôt Git.", az: "Git deposu deyil.",
+  },
+  agentWinStAdded: {
+    tr: "Eklendi", en: "Added", de: "Hinzugefügt", ru: "Добавлен", ar: "مضاف", es: "Añadido", fr: "Ajouté", az: "Əlavə edildi",
+  },
+  agentWinStModified: {
+    tr: "Değiştirildi", en: "Modified", de: "Geändert", ru: "Изменён", ar: "معدّل", es: "Modificado", fr: "Modifié", az: "Dəyişdirildi",
+  },
+  agentWinStDeleted: {
+    tr: "Silindi", en: "Deleted", de: "Gelöscht", ru: "Удалён", ar: "محذوف", es: "Eliminado", fr: "Supprimé", az: "Silindi",
+  },
+  agentWinStRenamed: {
+    tr: "Yeniden adlandırıldı", en: "Renamed", de: "Umbenannt", ru: "Переименован", ar: "أُعيدت تسميته", es: "Renombrado", fr: "Renommé", az: "Adı dəyişdirildi",
+  },
+  agentWinStUntracked: {
+    tr: "Yeni (izlenmiyor)", en: "New (untracked)", de: "Neu (nicht verfolgt)", ru: "Новый (не отслеживается)", ar: "جديد (غير متتبَّع)", es: "Nuevo (sin seguimiento)", fr: "Nouveau (non suivi)", az: "Yeni (izlənmir)",
+  },
+  agentWinStConflict: {
+    tr: "Çakışma", en: "Conflict", de: "Konflikt", ru: "Конфликт", ar: "تعارض", es: "Conflicto", fr: "Conflit", az: "Konflikt",
+  },
 } satisfies Record<string, Dict>;
 
 export type AgentWinTextKey = keyof typeof AGENT_WIN_TEXT;

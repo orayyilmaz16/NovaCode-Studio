@@ -559,7 +559,9 @@ export interface ElectronBridge {
     prewarm: (on: boolean) => Promise<{ success: boolean }>;
     setAlwaysOnTop: (on: boolean) => Promise<{ success: boolean }>;
     onState: (cb: (open: boolean) => void) => () => void;
-    toMain: (kind: 'open-file' | 'open-settings' | 'open-mcp' | 'dock', payload?: string) => Promise<{ success: boolean }>;
+    toMain: (kind: 'open-file' | 'open-settings' | 'open-mcp' | 'open-remote' | 'dock', payload?: string) => Promise<{ success: boolean }>;
+    /** Uzak (SSH) bağlantı özeti, yalnız okunur; bağlanma/parola/parmak izi onayı ana pencerede kalır. */
+    remoteStatus: () => Promise<{ success: boolean; available?: boolean; hosts?: { id: string; name: string; connected: boolean }[]; active?: { hostId: string } | null; error?: string }>;
     context: () => Promise<{ root: string }>;
     onRequest: (cb: (kind: string, data?: string) => void) => () => void;
   };

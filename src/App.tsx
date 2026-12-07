@@ -1480,6 +1480,7 @@ export function App() {
     if (kind === 'open-file' && data) void openFileAt(data);
     else if (kind === 'open-settings') openSettingsAt('ai');
     else if (kind === 'open-mcp') pickSidebarForce('mcp');
+    else if (kind === 'open-remote') { setShowLanding(false); setShowRemote(true); }
     else if (kind === 'dock') { setShowLanding(false); setShowSettings(false); setShowRightPanel('ai'); }
   });
   useEffect(() => window.electronAPI?.agentWin?.onRequest(onAgentRequest), [onAgentRequest]);
@@ -2822,6 +2823,8 @@ export function App() {
             rootPath={currentRootPath ?? ''}
             rootName={currentRootPath ? (currentRootPath.split(/[\\/]/).filter(Boolean).pop() ?? '') : ''}
             changes={gitStatus.files ?? []}
+            git={gitStatus}
+            onOpenRemote={() => { setAgentOpen(false); setShowLanding(false); setShowRemote(true); }}
             files={files}
             onOpenFile={(p) => { setAgentOpen(false); void openFileAt(/^([a-zA-Z]:|[\/])/.test(p) ? p : `${currentRootPath}/${p}`); }}
           >
