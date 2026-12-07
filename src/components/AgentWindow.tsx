@@ -43,7 +43,15 @@ const RIGHT_KEY = 'nova.agentWin.right';
 const TIPS_KEY = 'nova.agentWin.tips';
 const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
 const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
-type PaneTab = 'plan' | 'changes' | 'files' | 'browser' | 'terminal' | 'done' | 'auto';
+type PaneTab = 'plan' | 'changes' | 'files' | 'browser' | 'terminal' | 'done';
+const PANES: { k: PaneTab; Icon: typeof ListChecks; label: () => string }[] = [
+  { k: 'plan', Icon: ListChecks, label: () => t('agentWinPlan') },
+  { k: 'changes', Icon: FileDiff, label: () => t('agentWinChanges') },
+  { k: 'files', Icon: Files, label: () => t('agentWinFiles') },
+  { k: 'browser', Icon: Globe, label: () => t('agentWinBrowser') },
+  { k: 'terminal', Icon: SquareTerminal, label: () => t('agentWinTerminal') },
+  { k: 'done', Icon: CheckCheck, label: () => t('agentWinDone') },
+];
 const stagger = (i: number) => ({ '--i': i } as CSSProperties);
 
 /** Sohbet motoru AIAssistant'tadır; pencere ile aralarındaki köprü pencere olaylarıdır (aynı depo, ek veri yolu yok). */
@@ -169,7 +177,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const afterNav = () => { if (narrow()) { setLeft(false); setRight(false); } };
   const toggleLeft = () => { if (narrow()) setRight(false); setLeft((v) => { save(LEFT_KEY, !v); return !v; }); };
   const toggleRight = () => { if (narrow()) setLeft(false); setRight((v) => { save(RIGHT_KEY, !v); return !v; }); };
-  const pickTab = (k: PaneTab) => { if (narrow()) setLeft(false); setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
+  const pickTab = (k: PaneTab) => { if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
 
   const chats = useAgentChats();
   const hasChat = chats.length > 0;
@@ -178,6 +186,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const autos = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   useAutomationScheduler(hasWorkspace);
   const openChatFromPane = (id: string) => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id })); };
+  const [autoOpen, setAutoOpen] = useState(true);
   const wideTab = tab === 'browser' || tab === 'terminal';
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
   const model = String(useSettingValue('aiAgentModel') || '');
@@ -267,6 +276,13 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                   </li>
                 ))}
               </ul>
+            </section>
+
+            <section className="aw-in rounded-md border border-white/[0.08]" style={stagger(2)}>
+              <button type="button" onClick={() => setAutoOpen((o) => !o)} aria-expanded={autoOpen} className="w-full flex items-center gap-1.5 h-8 px-2 text-start text-[12px] text-zinc-200 motion-press">
+                {autoOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} className="rtl:rotate-180" />}<Timer size={13} className="text-zinc-500" /><span className="truncate flex-1">{t('agentWinAutomations')}</span>{autos.list.some((a) => a.enabled) && <span className="text-[11px] text-zinc-500">{autos.list.filter((a) => a.enabled).length}</span>}
+              </button>
+              {autoOpen && <AutomationsPane hasWorkspace={hasWorkspace} />}
             </section>
 
             <span className="flex-1" />
@@ -360,28 +376,13 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <aside
             aria-label={t('agentWinSide')}
             data-open={right}
-            className={`aw-rail aw-rail-r absolute inset-y-0 end-0 z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} min-w-0 shrink-0 border-s border-white/[0.08] bg-nv-side`}
+            className={`aw-rail aw-rail-r absolute inset-y-0 end-11 z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} min-w-0 shrink-0 border-s border-white/[0.08] bg-nv-side`}
           >
             <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} flex flex-col`}>
-              <div role="tablist" className="flex items-center gap-0.5 h-9 px-1.5 shrink-0 border-b border-white/[0.08] overflow-x-auto overflow-y-hidden">
-                {([
-                  ['plan', ListChecks, t('agentWinPlan'), 0],
-                  ['changes', FileDiff, t('agentWinChanges'), changes.length],
-                  ['files', Files, t('agentWinFiles'), 0],
-                  ['browser', Globe, t('agentWinBrowser'), 0],
-                  ['terminal', SquareTerminal, t('agentWinTerminal'), 0],
-                  ['done', CheckCheck, t('agentWinDone'), 0],
-                  ['auto', Timer, t('agentWinAutomations'), autos.list.filter((a) => a.enabled).length],
-                ] as const).map(([k, Icon, label, n]) => (
-                  <button key={k} type="button" role="tab" aria-selected={tab === k} aria-label={label} title={label} onClick={() => pickTab(k)} className={`h-7 shrink-0 px-2 flex items-center gap-1.5 rounded text-[12.5px] motion-press ${tab === k ? 'bg-white/[0.08] text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>
-                    <Icon size={14} />{tab === k && <span className="truncate max-w-[9rem]">{label}</span>}{n > 0 && <span className="text-[11px] text-zinc-500">{n}</span>}
-                  </button>
-                ))}
-              </div>
+              <div className="flex items-center h-9 px-3 shrink-0 border-b border-white/[0.08] text-[12.5px] font-medium text-zinc-100"><span className="truncate">{PANES.find((x) => x.k === tab)?.label()}</span></div>
               <div className={`flex-1 min-h-0 min-w-0 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
                 {tab === 'plan' && <PlanPane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} />}
                 {tab === 'done' && <DonePane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} />}
-                {tab === 'auto' && <AutomationsPane hasWorkspace={hasWorkspace} />}
                 {tab === 'browser' && <BrowserPane suggested={term.url} />}
                 {tab === 'terminal' && <TerminalPane root={rootPath} term={term} />}
                 {tab === 'changes' && (
@@ -412,6 +413,18 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               </div>
             </div>
           </aside>
+
+          {/* Sağ panelin yanında ayrı küçük simge listesi */}
+          <nav role="tablist" aria-orientation="vertical" aria-label={t('agentWinSide')} className="relative z-30 w-11 shrink-0 flex flex-col items-center gap-1 py-1.5 border-s border-white/[0.08] bg-nv-side">
+            {PANES.map(({ k, Icon, label }) => {
+              const n = k === 'changes' ? changes.length : 0;
+              return (
+                <button key={k} type="button" role="tab" aria-selected={right && tab === k} aria-label={label()} title={label()} onClick={() => pickTab(k)} className={`relative size-8 flex items-center justify-center rounded motion-press ${right && tab === k ? 'bg-white/[0.08] text-zinc-100' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200'}`}>
+                  <Icon size={16} />{n > 0 && <span className="absolute -top-0.5 -end-0.5 min-w-4 h-4 px-1 rounded-full bg-indigo-500 text-[10px] leading-4 text-center text-white">{n}</span>}
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </div>
     </div>

@@ -103,7 +103,7 @@
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentSidePanes.tsx` | 350 |
-| `src/components/AgentWindow.tsx` | 419 |
+| `src/components/AgentWindow.tsx` | 432 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |

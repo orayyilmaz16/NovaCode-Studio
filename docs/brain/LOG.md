@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 20:48 · auto/20261207-092529
+<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (2): `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 20:46 · auto/20261207-092529
 <!-- sig:ZWxlY3Ryb24vdGVybWluYWwvcHR5LmNqcyxzY3Jp -->
 - Alan: [[actions/terminal|terminal]], [[actions/testing|testing]], [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[ci-cd]], [[security-kvkk]], [[actions/ai-assistant|ai-assistant]], [[ui-design]], [[updates]], [[debugging]], [[lsp]], [[git-github]], [[terminal]], [[extensions]], [[search-palette]], [[text-buffer]], [[actions/audit|audit]], [[brain-maintenance]], [[testing]], [[i18n]]
 - Kod (93): `.github/workflows/ci-cd.yml`, `electron-main.cjs`, `electron-preload.cjs`, `electron/ai/ai-commit.cjs`, `electron/ai/ai-search.cjs`, `electron/ai/ai.cjs`, `electron/app/analytics.cjs`, `electron/app/crashlog.cjs`, `electron/app/update.cjs`, `electron/dev/debug.cjs`, `electron/dev/lsp.cjs`, `electron/dev/testrun.cjs` … (+81)
 - Belge (27): `AGENT.md`, `CHANGELOG.md`, `CLAUDE.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/PROJECT.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md` … (+19)
-- Durum: ✓ belgelendi
-
-## 06.12.2026 11:52 · auto/20261206-083831
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvaGVhbHRoLW1vbml0 -->
-- Alan: [[ci-cd]], [[security-kvkk]], [[ui-design]], [[testing]], [[settings]], [[i18n]]
-- Kod (16): `.github/workflows/health-monitor.yml`, `.github/workflows/qa-sweep.yml`, `electron-main.cjs`, `electron-preload.cjs`, `scripts/qa-sweep.mjs`, `scripts/smoke-ui.cjs`, `scripts/tests/fs-handlers.test.cjs`, `src/components/ErrorBoundary.tsx`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextTheme.ts`, `src/main.tsx`, `src/types.ts` … (+4)
-- Belge (11): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/autopilot.md`, `docs/brain/actions/monitoring.md`, `docs/brain/actions/qa-automation.md`, `docs/brain/actions/security-kvkk.md`, `docs/wiki/FAQ.md` … (+3)
 - Durum: ✓ belgelendi

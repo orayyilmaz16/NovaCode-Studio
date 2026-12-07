@@ -124,7 +124,7 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   const ai = read('src/components/AIAssistant.tsx');
   const usedP = [...panes.matchAll(/\bt\('(\w+)'\)/g)].map((m) => m[1]);
   ok(usedP.every((k) => keys.includes(k) || otherSrc.includes('  ' + k + ': {')), 'AgentSidePanes: kullanılan tüm anahtarlar tanımlı', usedP.filter((k) => !keys.includes(k) && !otherSrc.includes('  ' + k + ': {')).join());
-  ok(['plan', 'browser', 'terminal', 'done', 'auto'].every((k) => comp.includes("'" + k + "'")), 'AgentWindow: yeni sekmeler bağlı');
+  ok(['plan', 'browser', 'terminal', 'done'].every((k) => comp.includes("'" + k + "'")) && /<AutomationsPane/.test(comp), 'AgentWindow: yeni sekmeler (sağ simge şeridi) ve sol Otomasyonlar bağlı');
   ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(panes + auto), 'paneller ham HTML basmaz');
   ok(/u\.hostname !== 'localhost' && u\.hostname !== '127\.0\.0\.1'/.test(panes) && /u\.protocol !== 'http:'/.test(panes), 'Tarayıcı yalnız localhost/127.0.0.1 (http) açar');
   ok(!/allow-same-origin/.test(panes), 'Tarayıcı iframe allow-same-origin vermez');
