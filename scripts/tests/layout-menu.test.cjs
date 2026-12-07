@@ -22,7 +22,7 @@ ok(/"id":"quickInputPosition"[^]*?"default":"top"[^]*?"optCenter"/.test(flat), '
 ok(/"id":"layoutDensity"[^]*?"default":"default"[^]*?"optCompact"/.test(flat), 'şema: layoutDensity default/compact');
 
 // App bağları
-ok((app.match(/\{aiButtonVisible && <button/g) || []).length === 2, 'App: iki başlık yapay zekâ düğmesi aiButtonVisible ile gizlenir');
+ok((app.match(/\{aiButtonVisible && <button/g) || []).length === 1, 'App: başlıktaki tek yapay zekâ düğmesi aiButtonVisible ile gizlenir (sağ gruptaki kaldırıldı)');
 ok(/\{menuBarVisible && <MenuBar/.test(app), 'App: menü çubuğu menuBarVisible ile gizlenir');
 ok(/<LayoutMenu/.test(app) && /layoutOpen/.test(app), 'App: pencere bağlı');
 ok(/aria-haspopup="dialog"/.test(app) && /aria-expanded=\{layoutOpen\}/.test(app), 'App: düzen düğmesi erişilebilir (haspopup/expanded)');

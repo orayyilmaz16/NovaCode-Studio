@@ -2396,16 +2396,6 @@ export function App() {
           >
             <PanelBottom size={15} />
           </button>
-          {aiButtonVisible && <button
-            onClick={toggleAI}
-            title={`${t('actAI')} (Ctrl+Shift+L)`}
-            aria-label={t('actAI')}
-            aria-pressed={aiOpen}
-            data-active={aiOpen}
-            className="hdr-btn"
-          >
-            <Sparkles size={15} />
-          </button>}
           <button
             onClick={() => setLayoutOpen((v) => !v)}
             title={t('layoutCustomize')}
