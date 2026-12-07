@@ -58,3 +58,5 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 **Konsol hataları (04.12.2026):** `buildMatcher` Hızlı Yenileme için `src/services/searchSmart.ts` içine taşındı (bileşen dosyası yalnız bileşen dışa aktarır). `ai:searchExpandCancel` yalnız uçuşta AI isteği varken (`aiBusyRef`) çağrılır, hata yutulur; eski ana süreçte "No handler registered" artık sorun olmaz.
 
 **Dar ekran + kapat (07.12.2026):** `CommandPalette.tsx` giriş satırında X (`layoutClose` metni, 8 dil hazır). `style.css`: `.cp-list`, `.cp-item`, `.cp-close`, `.cp-hints`; ≤768 px palet ve `.lm-panel` kenarlara yaslanır (`100vw-16px`, `dvh` yükseklik, satır 40/44 px, `lm-row kbd` gizli); ≤480 px `.cp-kbd`/`.cp-detail` ve grup başlığı gizli. Yeni kalıcı veri yok.
+
+**Sürükleme alanı (07.12.2026):** Palet perde ve paneli `app-no-drag` taşır; başlık çubuğunun `app-drag` bölgesi üstüne bindiği için aksi halde X/tıklama yutulur.

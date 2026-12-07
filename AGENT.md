@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 07.12.2026 (31): Palet X düğmesi başlık sürükleme alanına yutuluyordu; `CommandPalette.tsx` perde + panele `app-no-drag` eklendi. tsc çalıştırılmadı, gözle denenmedi.
 - 07.12.2026 (30): Ctrl+P paleti ve Düzeni özelleştir dar ekran uyumu (`style.css` ≤768/≤480 px), palete X düğmesi. tsc temiz; tarayıcıda ve paketli Electron'da gözle denenmedi.
 - 07.12.2026 (29): Ayarlar duyarlılık: içerik `@container`, palette satırı `@2xl`te yan yana, sabit genişlikli denetimlere `max-w-full`, kapat düğmesi `ms-auto`. Tarayıcıda 320/520/760/1100 px × 13 kategori taşma taraması 0. Paketli Electron'da denenmedi.
 - 07.12.2026 (28): Sağ panel yerleşimi: sabit 1100 px yerine `dockedNeed` (aktivite+kenar+panel+300 px editör) hesabıyla yanına dizilir/üstüne biner; biner modda arka perde, `border-s` kaldırıldı. 983/600/420 px tarayıcıda denendi (gizli panelde animasyonlar duraklar, geçiş elle izlenmedi). Paketli Electron'da denenmedi.
