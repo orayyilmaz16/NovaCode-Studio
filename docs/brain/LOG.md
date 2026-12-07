@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 13:20 · auto/20261207-092529
+<!-- sig:c3JjL2NvbXBvbmVudHMvQ29tbWFuZFBhbGV0dGUu -->
+- Alan: [[actions/search-palette|search-palette]], [[actions/motion|motion]]
+- Kod (2): `src/components/CommandPalette.tsx`, `src/style.css`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/search-palette.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 12:49 · auto/20261207-092529
 <!-- sig:c2NyaXB0cy90ZXN0cy9sYXlvdXQtbWVudS50ZXN0 -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ai-assistant|ai-assistant]], [[security-kvkk]], [[search-palette]], [[testing]], [[ui-design]], [[i18n]]
 - Kod (12): `electron-ai.cjs`, `electron-preload.cjs`, `electron-search.cjs`, `scripts/tests/search-panel.test.cjs`, `src/App.tsx`, `src/components/SearchPanel.tsx`, `src/i18n/uiText.ts`, `src/types.ts`, `electron-ai-search.cjs`, `scripts/tests/ai-search.test.cjs`, `scripts/tests/search-smart.test.cjs`, `src/services/searchSmart.ts`
 - Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/search-palette.md`
-- Durum: ✓ belgelendi
-
-## 04.12.2026 18:51 · auto/20261204-154358
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsc3JjL2NvbXBvbmVu -->
-- Alan: [[security-kvkk]], [[ui-design]], [[i18n]], [[testing]]
-- Kod (4): `electron-main.cjs`, `src/components/SearchPanel.tsx`, `src/i18n/uiText.ts`, `scripts/tests/search-panel.test.cjs`
-- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/search-palette.md`
 - Durum: ✓ belgelendi

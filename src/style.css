@@ -475,6 +475,22 @@ button.status-item:hover {
   animation: cpExpand var(--dur-slow) var(--ease-out-soft) backwards;
 }
 .cp-panel > * { animation: lmBackdropIn var(--dur-slow) ease backwards; }
+.cp-list { max-height: 50vh; }
+/* Dar ekran (tablet/mobil): palet ve düzen menüsü kenarlara yaslanır, dokunma hedefleri büyür */
+@media (max-width: 768px) {
+  .cp-panel { width: calc(100vw - 16px) !important; top: calc(var(--frame) + 8px) !important; }
+  .cp-list { max-height: min(60vh, calc(100dvh - 160px)); }
+  .cp-item { height: 40px; font-size: 14px; }
+  .cp-close { width: 36px; height: 36px; }
+  .lm-panel { width: calc(100vw - 16px) !important; top: 8px !important; max-height: calc(100dvh - 16px) !important; }
+  .lm-row { height: 44px; }
+  .lm-row kbd { display: none; }
+}
+@media (max-width: 480px) {
+  .cp-kbd, .cp-detail { display: none; }
+  .cp-hints { font-size: 9px; gap: 8px; }
+  .lm-panel .lm-row > span.text-zinc-500 { display: none; }
+}
 /* Sağ panel (YZ / önizleme): kenardan kayarak ve açılarak girer (yalnız görünüm; yerleşim anında oturur) */
 @keyframes sidePanelIn {
   from { opacity: 0; transform: translateX(calc(28px * var(--pane-flip, 1))) scale(0.985); clip-path: inset(0 0 0 100% round var(--frame-r)); }
