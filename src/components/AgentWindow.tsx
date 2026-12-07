@@ -269,6 +269,12 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               <Plus size={15} />{t('agentWinNew')}
             </button>
 
+            <div className="aw-in" style={stagger(1)}>
+                <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'auto' ? 'chat' : 'auto')); }} aria-pressed={view === 'auto'} className={`${navBtn} ${view === 'auto' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
+                  <Timer size={14} className={view === 'auto' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinAutomations')}</span>{autos.list.some((a) => a.enabled) && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{autos.list.filter((a) => a.enabled).length}</span>}
+                </button>
+            </div>
+
             <section className="aw-in min-h-0" style={stagger(1)}>
               <div className={secTitle}>{t('agentWinChats')}</div>
               {!hasChat && <div className="px-2 text-[12px] text-zinc-500">{t('agentWinChatsNone')}</div>}
@@ -321,9 +327,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                   <p className="flex items-start gap-1.5 text-zinc-500"><ShieldCheck size={12} className="mt-0.5 shrink-0 text-emerald-400" />{t('agentWinLocal')}</p>
                 </div>
               )}
-              <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'auto' ? 'chat' : 'auto')); }} aria-pressed={view === 'auto'} className={`${navBtn} ${view === 'auto' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
-                <Timer size={14} className={view === 'auto' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinAutomations')}</span>{autos.list.some((a) => a.enabled) && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{autos.list.filter((a) => a.enabled).length}</span>}
-              </button>
               <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'plugins' ? 'chat' : 'plugins')); }} aria-pressed={view === 'plugins'} className={`${navBtn} ${view === 'plugins' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
                 <Puzzle size={14} className={view === 'plugins' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinPlugins')}</span>{pluginOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{pluginOn}</span>}
               </button>

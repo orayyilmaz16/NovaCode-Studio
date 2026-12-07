@@ -356,7 +356,8 @@ export interface GitSummary { isRepo: boolean; branch?: string; ahead?: number; 
 const stLabel = (f: GitFile, letter: string) => (f.conflict ? t('agentWinStConflict') : f.untracked ? t('agentWinStUntracked') : letter === 'A' ? t('agentWinStAdded') : letter === 'D' ? t('agentWinStDeleted') : letter === 'R' || letter === 'C' ? t('agentWinStRenamed') : t('agentWinStModified'));
 const stColor = (f: GitFile, letter: string) => (f.conflict ? 'text-rose-400' : letter === 'D' ? 'text-rose-400' : f.untracked || letter === 'A' ? 'text-emerald-400' : letter === 'R' || letter === 'C' ? 'text-sky-300' : 'text-amber-300');
 
-function ChangeRow({ f, letter, onOpen }: { f: GitFile; letter: string; onOpen: (p: string) => void }) {
+type Num = { add: number; del: number; binary: boolean };
+function ChangeRow({ f, letter, num, onOpen }: { f: GitFile; letter: string; num?: Num; onOpen: (p: string) => void }) {
   const name = f.path.split('/').pop() ?? f.path;
   const dir = f.path.slice(0, f.path.length - name.length).replace(/\/$/, '');
   const L = f.untracked ? 'U' : f.conflict ? '!' : letter;
@@ -365,6 +366,11 @@ function ChangeRow({ f, letter, onOpen }: { f: GitFile; letter: string; onOpen: 
       <FileTypeIcon name={name} size={15} />
       <span className="text-[13px] text-zinc-200 truncate min-w-0 max-w-[55%]">{name}</span>
       <span className="truncate min-w-0 flex-1 text-[11px] text-zinc-500" dir="ltr">{dir}</span>
+      {num && !num.binary && (num.add > 0 || num.del > 0) && (
+        <span className="shrink-0 flex items-center gap-1 font-mono text-[11px]" dir="ltr" title={`+${num.add} −${num.del}`}>
+          {num.add > 0 && <span className="text-emerald-400">+{num.add}</span>}{num.del > 0 && <span className="text-rose-400">−{num.del}</span>}
+        </span>
+      )}
       <span className={`shrink-0 text-[11px] ${stColor(f, letter)}`}>{stLabel(f, letter)}</span>
       <span className={`w-4 shrink-0 text-center text-[11px] font-medium ${stColor(f, letter)}`} aria-hidden>{L}</span>
     </button>
@@ -374,11 +380,13 @@ function ChangeRow({ f, letter, onOpen }: { f: GitFile; letter: string; onOpen: 
 /** Git durumu: dal, push/pull farkı, hangi dosya eklendi/silindi/değişti, hazırlandı mı, commit edildi mi + son commitler. Yalnız okur. */
 export function ChangesPane({ changes, git, root, onOpenFile }: { changes: GitFile[]; git?: GitSummary; root: string; onOpenFile: (p: string) => void }) {
   const [log, setLog] = useState<GitCommitInfo[]>([]);
-  const key = `${root}|${git?.branch ?? ''}|${changes.length}|${git?.ahead ?? 0}`;
+  const [nums, setNums] = useState<{ files: Record<string, Num>; total: { files: number; add: number; del: number } } | null>(null);
+  const key = `${root}|${git?.branch ?? ''}|${changes.map((c) => `${c.path}:${c.index}${c.worktree}`).join(',')}|${git?.ahead ?? 0}`;
   useEffect(() => {
     const api = window.electronAPI;
-    if (!root || !api?.gitLog || git?.isRepo === false) { setLog([]); return; }
+    if (!root || !api?.gitLog || git?.isRepo === false) { setLog([]); setNums(null); return; }
     let alive = true;
+    if (api.gitNumstat) void api.gitNumstat(root).then((r) => { if (alive) setNums(r.success && r.files && r.total ? { files: r.files, total: r.total } : null); }).catch(() => { if (alive) setNums(null); });
     void api.gitLog(root, 5).then((r) => { if (alive) setLog(r.success ? r.commits.slice(0, 5) : []); }).catch(() => { if (alive) setLog([]); });
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -394,6 +402,7 @@ export function ChangesPane({ changes, git, root, onOpenFile }: { changes: GitFi
       <div className="px-3 pb-1.5 space-y-1 text-[12px]">
         {git?.branch && <div className="flex items-center gap-1.5 text-zinc-200"><GitBranch size={13} className="shrink-0 text-zinc-500" /><span className="truncate font-medium" dir="ltr">{git.branch}</span></div>}
         <div className={changes.length ? 'text-amber-300' : 'text-emerald-400'}>{changes.length ? t('agentWinGitDirty').replace('{n}', String(changes.length)) : t('agentWinGitClean')}</div>
+        {changes.length > 0 && nums && <div className="text-zinc-400" dir="auto">{t('agentWinGitTotals').replace('{f}', String(changes.length)).replace('{a}', String(nums.total.add)).replace('{d}', String(nums.total.del))}</div>}
         {git && (
           <div className="text-zinc-500">
             {git.hasRemote === false ? null : !git.hasUpstream ? t('agentWinGitNoUpstream') : ahead || behind
@@ -403,15 +412,15 @@ export function ChangesPane({ changes, git, root, onOpenFile }: { changes: GitFi
         )}
       </div>
       {conflicts.length > 0 && <section>{sec(t('agentWinGitConflicts'), conflicts.length)}{conflicts.map((f) => <ChangeRow key={`c-${f.path}`} f={f} letter="U" onOpen={onOpenFile} />)}</section>}
-      {staged.length > 0 && <section>{sec(t('agentWinGitStaged'), staged.length)}{staged.map((f) => <ChangeRow key={`s-${f.path}`} f={f} letter={f.index} onOpen={onOpenFile} />)}</section>}
-      {unstaged.length > 0 && <section>{sec(t('agentWinGitUnstaged'), unstaged.length)}{unstaged.map((f) => <ChangeRow key={`u-${f.path}`} f={f} letter={f.worktree || 'M'} onOpen={onOpenFile} />)}</section>}
+      {staged.length > 0 && <section>{sec(t('agentWinGitStaged'), staged.length)}{staged.map((f) => <ChangeRow key={`s-${f.path}`} f={f} letter={f.index} num={nums?.files[f.path]} onOpen={onOpenFile} />)}</section>}
+      {unstaged.length > 0 && <section>{sec(t('agentWinGitUnstaged'), unstaged.length)}{unstaged.map((f) => <ChangeRow key={`u-${f.path}`} f={f} letter={f.worktree || 'M'} num={nums?.files[f.path]} onOpen={onOpenFile} />)}</section>}
       {log.length > 0 && (
         <section className="mt-1">
           {sec(t('agentWinGitRecent'), log.length)}
           <ul>
             {log.map((c) => (
               <li key={c.hash} className="flex items-center gap-2 px-3 h-7 text-[12px]" title={`${c.hash} · ${c.author} · ${c.when}`}>
-                <GitCommit size={13} className="shrink-0 text-zinc-500" /><span className="truncate min-w-0 flex-1 text-zinc-300">{c.subject}</span><span className="shrink-0 font-mono text-[11px] text-zinc-500">{c.hash.slice(0, 7)}</span>
+                <GitCommit size={13} className="shrink-0 text-zinc-500" /><span className="truncate min-w-0 flex-1 text-zinc-300">{c.subject}</span>{(c.added || c.deleted) ? <span className="shrink-0 flex items-center gap-1 font-mono text-[11px]" dir="ltr">{c.added ? <span className="text-emerald-400">+{c.added}</span> : null}{c.deleted ? <span className="text-rose-400">−{c.deleted}</span> : null}</span> : null}<span className="shrink-0 font-mono text-[11px] text-zinc-500">{c.hash.slice(0, 7)}</span>
               </li>
             ))}
           </ul>

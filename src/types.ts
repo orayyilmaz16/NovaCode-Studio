@@ -622,6 +622,8 @@ export interface ElectronBridge {
   gitBranches: (repoPath: string) => Promise<{ success: boolean; branches: string[]; current: string }>;
   gitCheckout: (repoPath: string, name: string) => Promise<GitResult>;
   gitCreateBranch: (repoPath: string, name: string) => Promise<GitResult>;
+  /** Dosya başına eklenen/silinen satır (HEAD'e göre, izlenmeyenler satır sayısıyla); yalnız sayı. */
+  gitNumstat?: (repoPath: string) => Promise<{ success: boolean; files?: Record<string, { add: number; del: number; binary: boolean }>; total?: { files: number; add: number; del: number } }>;
   gitLog: (repoPath: string, limit?: number, all?: boolean) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;

@@ -37,7 +37,7 @@ export function AgentRemote({ onManage, rootPath }: { onManage: () => void; root
     return () => { window.clearInterval(iv); document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey, true); };
   }, [open, load]);
 
-  if (!aw?.remoteStatus) return null;
+  // Eski (yeniden başlatılmamış) önyükleme betiğinde durum kanalı yoktur: düğme yine görünür, yalnız durum 'Yerel' kalır
   const active = st?.active ? st.hosts.find((h) => h.id === st.active?.hostId) : undefined;
   const live = !!st?.active;
   const label = active?.name || (live ? t('agentWinRemoteActive') : t('agentWinRemoteLocal'));
@@ -54,6 +54,7 @@ export function AgentRemote({ onManage, rootPath }: { onManage: () => void; root
       {open && (
         <div role="menu" aria-label={t('agentWinRemote')} className="float-card absolute end-0 top-full mt-1 z-50 w-64 rounded-[var(--r-lg)] border border-nv-border bg-nv-side py-1 text-[12.5px]">
           <div className="px-3 py-1 text-[11px] uppercase tracking-wide text-zinc-500">{t('agentWinRemote')}</div>
+          {!aw?.remoteStatus && <p className="px-3 py-1.5 text-[12px] text-amber-300">{t('agentWinRemoteUnavail')}</p>}
           {st && !st.available && <p className="px-3 py-1.5 text-[12px] text-amber-300">{t('agentWinRemoteUnavail')}</p>}
           {st && st.available && st.hosts.length === 0 && <p className="px-3 py-1.5 text-[12px] text-zinc-500">{t('agentWinRemoteNone')}</p>}
           <ul>

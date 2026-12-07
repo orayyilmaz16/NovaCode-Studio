@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 21:03 · auto/20261207-092529
+<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
+- Kod (9): `electron-preload.cjs`, `electron/git/git.cjs`, `scripts/tests/agent-window.test.cjs`, `src/components/AgentRemote.tsx`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/types.ts`, `scripts/tests/git-numstat.test.cjs`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 20:57 · auto/20261207-092529
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[security-kvkk]], [[ui-design]], [[testing]]
 - Kod (5): `electron-main.cjs`, `electron/app/perf.cjs`, `scripts/perf-baseline.json`, `scripts/perf-bench.cjs`, `scripts/tests/electron-hardening.test.cjs`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/performance.md`
-- Durum: ✓ belgelendi
-
-## 06.12.2026 16:21 · main
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLC5n -->
-- Alan: [[ci-cd]], [[security-kvkk]], [[search-palette]], [[testing]], [[ui-design]]
-- Kod (12): `.github/workflows/ci-cd.yml`, `.github/workflows/security.yml`, `electron-main.cjs`, `electron/workspace/search.cjs`, `scripts/tests/fs-handlers.test.cjs`, `electron/app/perf.cjs`, `electron/security/ipc-guard.cjs`, `scripts/perf-baseline.json`, `scripts/perf-bench.cjs`, `scripts/tests/electron-hardening.test.cjs`, `scripts/tests/ipc-guard.test.cjs`, `scripts/tests/perf.test.cjs`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/performance.md`
 - Durum: ✓ belgelendi

@@ -156,3 +156,16 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   ok(/<AgentRemote/.test(comp) && /onOpenRemote=/.test(read('src/AgentApp.tsx')), 'üst çubukta uzak bağlantı düğmesi bağlı');
   ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(remote), 'AgentRemote ham HTML basmaz');
 }
+
+// ---------- Düzeltme turu: satır sayıları, görünür Otomasyonlar düğmesi, her zaman görünen uzak düğmesi ----------
+{
+  const panes = read('src/components/AgentSidePanes.tsx');
+  const remote = read('src/components/AgentRemote.tsx');
+  const git = read('electron/git/git.cjs');
+  ok(/git:numstat/.test(git) && /git:numstat/.test(read('electron-preload.cjs')) && /gitNumstat/.test(panes), 'git:numstat kanalı main/preload/panelde bağlı');
+  ok(/agentWinGitTotals/.test(panes) && /num\.add/.test(panes) && /c\.added/.test(panes), 'Değişiklikler: dosya ve commit başına +/− satır sayıları gösterilir');
+  ok(/SECRET_FILE\.test\(rel\)/.test(git), 'numstat gizli dosyaları saymaz');
+  const iAuto = comp.indexOf("v === 'auto' ? 'chat' : 'auto'"), iChats = comp.indexOf("t('agentWinChats')");
+  ok(iAuto > 0 && iAuto < iChats, 'Otomasyonlar düğmesi sohbet listesinin üstünde (görünür)');
+  ok(!/if \(!aw\?\.remoteStatus\) return null;/.test(remote), 'uzak düğmesi eski önyükleme betiğinde de görünür');
+}

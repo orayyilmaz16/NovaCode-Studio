@@ -580,6 +580,9 @@ export const AGENT_WIN_TEXT = {
   agentWinStConflict: {
     tr: "Çakışma", en: "Conflict", de: "Konflikt", ru: "Конфликт", ar: "تعارض", es: "Conflicto", fr: "Conflit", az: "Konflikt",
   },
+  agentWinGitTotals: {
+    tr: "{f} dosya · +{a} −{d} satır", en: "{f} files · +{a} −{d} lines", de: "{f} Dateien · +{a} −{d} Zeilen", ru: "Файлов: {f} · +{a} −{d} строк", ar: "{f} ملفات · +{a} −{d} سطر", es: "{f} archivos · +{a} −{d} líneas", fr: "{f} fichiers · +{a} −{d} lignes", az: "{f} fayl · +{a} −{d} sətir",
+  },
 } satisfies Record<string, Dict>;
 
 export type AgentWinTextKey = keyof typeof AGENT_WIN_TEXT;
