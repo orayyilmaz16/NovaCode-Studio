@@ -586,7 +586,7 @@
 | Ad | Yol | Amaç |
 |---|---|---|
 | [[AGENT]] | `AGENT.md` | AGENT.md — NovaCode Studio ajan sözleşmesi |
-| [CHANGELOG](CHANGELOG.md) | `CHANGELOG.md` | Changelog |
+| [[CHANGELOG]] | `CHANGELOG.md` | Changelog |
 | [[CLAUDE]] | `CLAUDE.md` | NovaCode Studio |
 | [[brain/actions/ai-assistant|ai-assistant]] | `docs/brain/actions/ai-assistant.md` | Yapay zekâ asistanı: çoklu sağlayıcı, Ask/Agent modları, araçlar, oturumlar, görsel girdi, sesli dikte, özel komutlar |
 | [[analytics]] | `docs/brain/actions/analytics.md` | Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir, nerede toplanır, KVKK ve geri alma |
