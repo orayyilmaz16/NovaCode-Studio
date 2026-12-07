@@ -4,14 +4,19 @@
 
 ### tr
 
-
-- [improve] **Biçimlendirme daha hafif yüklenir:** Prettier iş parçacığı tek 1,3 MB dosya yerine dil başına küçük parçalara bölündü; ilk biçimlendirme daha az veri indirir.
-- [improve] **Başlık sadeleşti:** Düzeni özelleştir düğmesinin yanındaki yapay zekâ düğmesi kaldırıldı; panel Ctrl+Shift+L ile açılır.
-
 ### en
 
-- [improve] **Formatting loads lighter:** The Prettier worker is split into small per-language chunks instead of one 1.3 MB file, so the first format downloads less.
-- [improve] **Simpler title bar:** The AI button next to Customize layout was removed; the panel still opens with Ctrl+Shift+L.
+## 1.19.13 - 07.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Biçimlendirme daha hafif yüklenir:** Prettier iş parçacığı tek 1,3 MB dosya yerine dil başına küçük parçalara bölündü; ilk biçimlendirme daha az veri indirir.
+- **Başlık sadeleşti:** Düzeni özelleştir düğmesinin yanındaki yapay zekâ düğmesi kaldırıldı; panel Ctrl+Shift+L ile açılır.
+
+### English
+#### Improvements
+- **Formatting loads lighter:** The Prettier worker is split into small per-language chunks instead of one 1.3 MB file, so the first format downloads less.
+- **Simpler title bar:** The AI button next to Customize layout was removed; the panel still opens with Ctrl+Shift+L.
 
 ## 1.19.12 - 07.12.2026
 <!-- level: patch -->
