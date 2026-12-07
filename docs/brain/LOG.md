@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 10:50 · auto/20261207-074257
+<!-- sig:c3JjL0FwcC50c3gsc3JjL2kxOG4vdWlUZXh0VGhl -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/settings|settings]], [[actions/testing|testing]]
+- Kod (5): `src/App.tsx`, `src/i18n/uiTextTheme.ts`, `src/services/settingsSchema.json`, `scripts/tests/layout-menu.test.cjs`, `src/components/LayoutMenu.tsx`
+- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/settings.md`, `docs/wiki/Editor-and-Explorer.md`, `docs/wiki/Editor-ve-Gezgin.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 10:42 · auto/20261206-174824
 <!-- sig:c2NyaXB0cy9jaGVjay12ZXJzaW9uLm1qcyxzcmMv -->
 - Alan: [[actions/versioning|versioning]], [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ai-assistant|ai-assistant]], [[testing]], [[i18n]]
 - Kod (4): `electron-ai.cjs`, `scripts/tests/ai-insight.test.cjs`, `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`
 - Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 04.12.2026 09:53 · auto/20261204-064657
-<!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLXByZWxv -->
-- Alan: [[actions/ai-assistant|ai-assistant]], [[security-kvkk]], [[i18n]], [[ui-design]], [[settings]], [[motion]], [[testing]]
-- Kod (10): `electron-ai.cjs`, `electron-preload.cjs`, `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`, `src/services/aiClient.ts`, `src/services/settingsSchema.json`, `src/style.css`, `src/types.ts`, `scripts/tests/ai-insight.test.cjs`, `src/services/personaLang.ts`
-- Belge (4): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/security-kvkk.md`
 - Durum: ✓ belgelendi

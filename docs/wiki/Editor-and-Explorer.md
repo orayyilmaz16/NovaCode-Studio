@@ -33,3 +33,6 @@ Open with `Ctrl+,`: a full page with search and live preview. Theme (dark/light/
 
 ## Extensions
 `Ctrl+Shift+X` opens the Open VSX store. **Color themes only**; extensions that run code are not supported.
+
+## Customize layout
+The layout button in the title bar (or the View menu and command palette) toggles sidebar position, sidebar, activity bar, status bar, terminal, AI panel and the AI title-bar button in one place. When the button is hidden, open the panel with `Ctrl+Shift+L`.

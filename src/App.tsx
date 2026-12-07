@@ -13,6 +13,7 @@ import {
   Search,
   PanelLeft,
   PanelBottom,
+  LayoutPanelLeft,
   UserRound,
   RefreshCcw,
   Server
@@ -70,6 +71,7 @@ import { checkForUpdates } from './services/updateService';
 import { BUILTIN_THEMES, autoUpdateExtensions, listExtThemes, useExtensions } from './services/extensionsService';
 import { sendTerminal, sendTerminalWhenReady, runCommandFor } from './services/terminalBridge';
 import { baseName, languageFromName, languageLabel } from './services/lang';
+import { LayoutMenu } from './components/LayoutMenu';
 import { ResizeHandle, clamp, loadStoredNumber, saveStoredNumber } from './components/ResizeHandle';
 import { splitInto, moveToGroup, removeFromGroup, selectInGroup, focusGroup, normalizeSplit, neighborIn, otherGroup, savedToSplit, activeOf, type SplitState, type GroupId, type SplitDir } from './services/splitLayout';
 import { getBindings, getOverrides, subscribeBindings, commandForEvent, comboFromEvent, shadowedEditorDefaults, remapShortcutLabel, getCommand } from './services/keybindings';
@@ -292,6 +294,8 @@ export function App() {
   const tabSize = Number(useSettingValue('tabSize')) || 2;
   const activityBarVisible = useSettingValue('activityBarVisible') !== false;
   const statusBarVisible = useSettingValue('statusBarVisible') !== false;
+  const aiButtonVisible = useSettingValue('aiButtonVisible') !== false;
+  const [layoutMenu, setLayoutMenu] = useState<{ right: number; bottom: number } | null>(null);
   const treeDensity = useSettingValue('treeDensity');
   const treeIndentGuides = useSettingValue('treeIndentGuides') !== false;
   const showOpenEditors = useSettingValue('showOpenEditors') !== false;
@@ -1921,6 +1925,7 @@ export function App() {
       { label: plain(t('tbSidebar')), shortcut: 'Ctrl+B', onClick: () => setSidebarVisible((v) => !v) },
       { label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', ...D, onClick: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
       { label: t('cmdOpenAI'), shortcut: 'Ctrl+Shift+L', onClick: () => { L.toggleAI(); } },
+      { label: t('layoutCustomize'), onClick: () => setLayoutMenu({ right: window.innerWidth - 140, bottom: 40 }) },
       { label: t('tbPreview'), disabled: !canPreview, hint: !canPreview ? t('mnHintHtml') : undefined, onClick: togglePreview },
       { separator: true },
       { label: t('cmdSplitRight'), shortcut: 'Ctrl+\\', ...F, onClick: L.splitRight },
@@ -2005,6 +2010,7 @@ export function App() {
     { id: 'closeTab', label: t('cmdCloseTab'), shortcut: 'Ctrl+W', run: L.closeActive },
     { id: 'reopenTab', label: t('appReopenTab'), shortcut: 'Ctrl+Shift+T', run: () => void L.reopenClosedTab() },
     { id: 'sidebar', label: plain(t('tbSidebar')), shortcut: 'Ctrl+B', run: () => setSidebarVisible((v) => !v) },
+    { id: 'layoutCustomize', label: t('layoutCustomize'), run: () => setLayoutMenu({ right: window.innerWidth - 140, bottom: 40 }) },
     { id: 'terminal', label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', run: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
     { id: 'git', label: t('actGit'), run: () => L.pickSidebarForce('git') },
     { id: 'gitBranch', label: t('scmBranchTip'), run: L.openGitBranch },
@@ -2159,6 +2165,30 @@ export function App() {
       )}
       {updateDlg && <UpdateDialog initialTab={updateDlg} autoDownload={updateAutoDownload} onClose={() => setUpdateDlg(null)} />}
 
+      {layoutMenu && (
+        <LayoutMenu
+          anchor={layoutMenu}
+          sidebarRight={sidebarRight}
+          onSidebarSide={(side) => setSetting('sidebarPosition', side)}
+          toggles={[
+            { id: 'sidebar', label: t('layoutSidebar'), checked: sidebarShown, onToggle: () => setSidebarVisible((v) => !v) },
+            { id: 'activity', label: t('layoutActivityBar'), checked: activityBarVisible, onToggle: () => setSetting('activityBarVisible', !activityBarVisible) },
+            { id: 'status', label: t('layoutStatusBar'), checked: statusBarVisible, onToggle: () => setSetting('statusBarVisible', !statusBarVisible) },
+            { id: 'terminal', label: t('layoutTerminal'), checked: showBottomTerminal, disabled: !currentRootPath, hint: !currentRootPath ? t('mnHintNoFolder') : undefined, onToggle: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
+            { id: 'ai', label: t('layoutAiPanel'), checked: aiOpen, onToggle: toggleAI },
+            { id: 'aibtn', label: t('layoutAiButton'), checked: aiButtonVisible, hint: t('layoutAiButtonHint'), onToggle: () => setSetting('aiButtonVisible', !aiButtonVisible) },
+          ]}
+          onReset={() => {
+            setSetting('sidebarPosition', 'left');
+            setSetting('activityBarVisible', true);
+            setSetting('statusBarVisible', true);
+            setSetting('aiButtonVisible', true);
+            setSidebarVisible(true);
+          }}
+          onClose={() => setLayoutMenu(null)}
+        />
+      )}
+
       {palette !== null && (
         <LazyPanel>
         <CommandPalette
@@ -2208,7 +2238,7 @@ export function App() {
                   : projectName || 'NovaCode Studio'}
             </span>
           </button>
-          <button
+          {aiButtonVisible && <button
             onClick={toggleAI}
             title={`${t('actAI')} (Ctrl+Shift+L)`}
             aria-label={t('actAI')}
@@ -2217,7 +2247,7 @@ export function App() {
             className={`hidden @xl:flex shrink-0 w-9 items-center justify-center border-s border-white/[0.09] motion-press ${aiOpen ? 'bg-indigo-500/25 text-indigo-100' : 'text-indigo-300 hover:bg-white/5 hover:text-indigo-100'}`}
           >
             <Sparkles size={13} />
-          </button>
+          </button>}
         </div>
 
         <div className="flex items-center justify-end h-full shrink-0 justify-self-end rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side">
@@ -2265,7 +2295,7 @@ export function App() {
           >
             <PanelBottom size={15} />
           </button>
-          <button
+          {aiButtonVisible && <button
             onClick={toggleAI}
             title={`${t('actAI')} (Ctrl+Shift+L)`}
             aria-label={t('actAI')}
@@ -2274,6 +2304,17 @@ export function App() {
             className="hdr-btn"
           >
             <Sparkles size={15} />
+          </button>}
+          <button
+            onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setLayoutMenu((m) => (m ? null : { right: r.right, bottom: r.bottom })); }}
+            title={t('layoutCustomize')}
+            aria-label={t('layoutCustomize')}
+            aria-haspopup="dialog"
+            aria-expanded={layoutMenu !== null}
+            data-active={layoutMenu !== null}
+            className="hdr-btn"
+          >
+            <LayoutPanelLeft size={15} />
           </button>
           </div>
         </div>
