@@ -551,6 +551,15 @@ export interface ElectronBridge {
   /** Onay penceresi açılınca çağrılır: ana süreç kapanış zaman aşımını karar gelene kadar durdurur. */
   closePending?: () => void;
   platform?: string;
+  /** Ayrı Ajanlar penceresi (görev çubuğunda kendi öğesi). open/isOpen/onState ana pencere, toMain/context/onRequest ajan penceresi içindir. */
+  agentWin?: {
+    open: () => Promise<{ success: boolean }>;
+    isOpen: () => Promise<boolean>;
+    onState: (cb: (open: boolean) => void) => () => void;
+    toMain: (kind: 'open-file' | 'open-settings' | 'open-mcp' | 'dock', payload?: string) => Promise<{ success: boolean }>;
+    context: () => Promise<{ root: string }>;
+    onRequest: (cb: (kind: string, data?: string) => void) => () => void;
+  };
   windowControls?: {
     minimize: () => Promise<void>;
     toggleMaximize: () => Promise<boolean>;

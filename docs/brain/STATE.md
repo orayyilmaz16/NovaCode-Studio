@@ -47,8 +47,8 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 958 |
-| `electron-preload.cjs` | 361 |
+| `electron-main.cjs` | 1030 |
+| `electron-preload.cjs` | 378 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai.cjs` | 996 |
@@ -73,7 +73,7 @@
 | `electron/mcp/mcp.cjs` | 377 |
 | `electron/remote/ssh-core.cjs` | 136 |
 | `electron/remote/ssh.cjs` | 471 |
-| `electron/security/ipc-guard.cjs` | 43 |
+| `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
 | `electron/security/paths.cjs` | 134 |
 | `electron/security/secret-files.cjs` | 5 |
@@ -92,16 +92,17 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2934 |
-| `src/main.tsx` | 38 |
-| `src/types.ts` | 724 |
+| `src/App.tsx` | 2959 |
+| `src/main.tsx` | 42 |
+| `src/types.ts` | 733 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 895 |
+| `src/components/AIAssistant.tsx` | 906 |
 | `src/components/AccordionMenu.tsx` | 187 |
-| `src/components/AgentWindow.tsx` | 301 |
+| `src/components/AgentPlugins.tsx` | 235 |
+| `src/components/AgentWindow.tsx` | 350 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -168,6 +169,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/services/SettingsContext.tsx` | 255 |
+| `src/services/agentPlugins.ts` | 195 |
 | `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 254 |
 | `src/services/aiCommitButton.ts` | 61 |
@@ -237,7 +239,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 811 |
-| `src/i18n/uiTextAgentWin.ts` | 152 |
+| `src/i18n/uiTextAgentWin.ts` | 323 |
 | `src/i18n/uiTextAi.ts` | 696 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |
@@ -285,7 +287,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
-| `scripts/tests/agent-window.test.cjs` | 52 |
+| `scripts/tests/agent-window.test.cjs` | 70 |
 | `scripts/tests/ai-button.test.cjs` | 127 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
 | `scripts/tests/ai-complete.test.cjs` | 205 |
@@ -381,6 +383,7 @@
 ## IPC kanalları
 | Grup | Kanallar |
 |---|---|
+| agent | `agent:context`, `agent:is-open`, `agent:open`, `agent:to-main` |
 | ai | `ai:approve`, `ai:cancel`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
@@ -410,7 +413,7 @@
 | win | `win:close`, `win:is-maximized`, `win:minimize`, `win:toggle-maximize` |
 | workspace | `workspace:open`, `workspace:recent` |
 
-**Olaylar (ana süreç → arayüz):** `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
+**Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
 - 1380 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.

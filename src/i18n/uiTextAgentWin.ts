@@ -145,6 +145,177 @@ export const AGENT_WIN_TEXT = {
   agentWinCook: {
     tr: "Hadi üretelim", en: "Let’s cook", de: "Legen wir los", ru: "Давай творить", ar: "هيا نبدع", es: "Manos a la obra", fr: "On se lance", az: "Gəl yaradaq",
   },
+  agentWinBrand: {
+    tr: "NovaCode Ajanlar", en: "NovaCode Agents", de: "NovaCode Agenten", ru: "NovaCode Агенты", ar: "وكلاء NovaCode", es: "NovaCode Agentes", fr: "NovaCode Agents", az: "NovaCode Agentlər",
+  },
+  agentWinMode: {
+    tr: "Kip", en: "Mode", de: "Modus", ru: "Режим", ar: "الوضع", es: "Modo", fr: "Mode", az: "Rejim",
+  },
+  agentWinPlugins: {
+    tr: "Eklentiler", en: "Plugins", de: "Plugins", ru: "Плагины", ar: "الإضافات", es: "Plugins", fr: "Plugins", az: "Plaginlər",
+  },
+  plgTitle: {
+    tr: "Ajan eklentileri", en: "Agent plugins", de: "Agenten-Plugins", ru: "Плагины агента", ar: "إضافات الوكيل", es: "Plugins del agente", fr: "Plugins de l’agent", az: "Agent plaginləri",
+  },
+  plgSub: {
+    tr: "Sohbete ve ajana uzmanlık katan küçük yerel paketler. Yalnız açık olanlar modele gider.", en: "Small local packs that give chat and the agent a specialty. Only enabled ones reach the model.", de: "Kleine lokale Pakete, die Chat und Agent eine Spezialität geben. Nur aktive gehen ans Modell.", ru: "Небольшие локальные пакеты, дающие чату и агенту специализацию. Модель получает только включённые.", ar: "حزم محلية صغيرة تمنح المحادثة والوكيل تخصصًا. تصل إلى النموذج المفعّلة فقط.", es: "Pequeños paquetes locales que dan una especialidad al chat y al agente. Solo los activos llegan al modelo.", fr: "De petits paquets locaux qui donnent une spécialité au chat et à l’agent. Seuls les actifs vont au modèle.", az: "Söhbətə və agentə ixtisas verən kiçik lokal paketlər. Modelə yalnız aktiv olanlar gedir.",
+  },
+  plgSearch: {
+    tr: "Eklenti ara", en: "Search plugins", de: "Plugins suchen", ru: "Поиск плагинов", ar: "ابحث في الإضافات", es: "Buscar plugins", fr: "Rechercher un plugin", az: "Plagin axtar",
+  },
+  plgAll: {
+    tr: "Tümü", en: "All", de: "Alle", ru: "Все", ar: "الكل", es: "Todos", fr: "Tous", az: "Hamısı",
+  },
+  plgOn: {
+    tr: "Açık", en: "Enabled", de: "Aktiv", ru: "Включены", ar: "مفعّلة", es: "Activos", fr: "Activés", az: "Aktiv",
+  },
+  plgBuiltin: {
+    tr: "Yerleşik", en: "Built-in", de: "Integriert", ru: "Встроенные", ar: "مدمجة", es: "Integrados", fr: "Intégrés", az: "Daxili",
+  },
+  plgCustom: {
+    tr: "Özel", en: "Custom", de: "Eigene", ru: "Свои", ar: "مخصصة", es: "Propios", fr: "Personnalisés", az: "Fərdi",
+  },
+  plgNew: {
+    tr: "Yeni eklenti", en: "New plugin", de: "Neues Plugin", ru: "Новый плагин", ar: "إضافة جديدة", es: "Nuevo plugin", fr: "Nouveau plugin", az: "Yeni plagin",
+  },
+  plgEdit: {
+    tr: "Düzenle", en: "Edit", de: "Bearbeiten", ru: "Изменить", ar: "تعديل", es: "Editar", fr: "Modifier", az: "Redaktə et",
+  },
+  plgDisableAll: {
+    tr: "Hepsini kapat", en: "Disable all", de: "Alle deaktivieren", ru: "Выключить все", ar: "تعطيل الكل", es: "Desactivar todos", fr: "Tout désactiver", az: "Hamısını söndür",
+  },
+  plgBudget: {
+    tr: "Yönerge bütçesi", en: "Instruction budget", de: "Anweisungsbudget", ru: "Бюджет инструкций", ar: "ميزانية التعليمات", es: "Presupuesto de instrucciones", fr: "Budget d’instructions", az: "Təlimat büdcəsi",
+  },
+  plgBudgetHint: {
+    tr: "Etkin eklentilerin modele giden toplam yönerge uzunluğu (karakter)", en: "Total instruction length of enabled plugins sent to the model (characters)", de: "Gesamtlänge der an das Modell gesendeten Anweisungen aktiver Plugins (Zeichen)", ru: "Общая длина инструкций включённых плагинов, отправляемых модели (символы)", ar: "الطول الإجمالي لتعليمات الإضافات المفعّلة المرسلة إلى النموذج (أحرف)", es: "Longitud total de las instrucciones de los plugins activos enviadas al modelo (caracteres)", fr: "Longueur totale des instructions des plugins actifs envoyées au modèle (caractères)", az: "Modelə göndərilən aktiv plaginlərin ümumi təlimat uzunluğu (simvol)",
+  },
+  plgBudgetFull: {
+    tr: "Bütçe doldu: son eklentilerin yönergesi kısaltıldı ya da atlandı. Bazılarını kapat.", en: "Budget is full: instructions of the last plugins were shortened or skipped. Turn some off.", de: "Budget voll: Anweisungen der letzten Plugins wurden gekürzt oder übersprungen. Deaktiviere einige.", ru: "Бюджет исчерпан: инструкции последних плагинов сокращены или пропущены. Отключи часть.", ar: "اكتملت الميزانية: قُصّرت تعليمات الإضافات الأخيرة أو تُجوهلت. عطّل بعضها.", es: "Presupuesto lleno: se acortaron u omitieron las instrucciones de los últimos plugins. Desactiva algunos.", fr: "Budget plein : les instructions des derniers plugins ont été raccourcies ou ignorées. Désactive-en quelques-uns.", az: "Büdcə dolub: son plaginlərin təlimatı qısaldıldı və ya atlandı. Bəzilərini söndür.",
+  },
+  plgEmpty: {
+    tr: "Eşleşen eklenti yok", en: "No matching plugins", de: "Keine passenden Plugins", ru: "Подходящих плагинов нет", ar: "لا توجد إضافات مطابقة", es: "No hay plugins que coincidan", fr: "Aucun plugin correspondant", az: "Uyğun plagin yoxdur",
+  },
+  plgLimit: {
+    tr: "En fazla 12 özel eklenti eklenebilir", en: "You can add up to 12 custom plugins", de: "Maximal 12 eigene Plugins möglich", ru: "Можно добавить не более 12 своих плагинов", ar: "يمكن إضافة 12 إضافة مخصصة كحد أقصى", es: "Puedes añadir hasta 12 plugins propios", fr: "Jusqu’à 12 plugins personnalisés", az: "Ən çox 12 fərdi plagin əlavə etmək olar",
+  },
+  plgEnabled: {
+    tr: "Etkin", en: "Enabled", de: "Aktiv", ru: "Включён", ar: "مفعّلة", es: "Activo", fr: "Activé", az: "Aktiv",
+  },
+  plgScope: {
+    tr: "Nerede çalışsın", en: "Where it applies", de: "Wo es gilt", ru: "Где применять", ar: "أين تعمل", es: "Dónde se aplica", fr: "Où l’appliquer", az: "Harada işləsin",
+  },
+  plgScopeBoth: {
+    tr: "İkisi", en: "Both", de: "Beides", ru: "Оба", ar: "كلاهما", es: "Ambos", fr: "Les deux", az: "İkisi də",
+  },
+  plgScopeChat: {
+    tr: "Sohbet", en: "Chat", de: "Chat", ru: "Чат", ar: "محادثة", es: "Chat", fr: "Chat", az: "Söhbət",
+  },
+  plgScopeAgent: {
+    tr: "Ajan", en: "Agent", de: "Agent", ru: "Агент", ar: "وكيل", es: "Agente", fr: "Agent", az: "Agent",
+  },
+  plgDepth: {
+    tr: "Ayrıntı düzeyi", en: "Level of detail", de: "Detailgrad", ru: "Уровень детализации", ar: "مستوى التفصيل", es: "Nivel de detalle", fr: "Niveau de détail", az: "Ətraflılıq",
+  },
+  plgDepthBrief: {
+    tr: "Kısa", en: "Brief", de: "Kurz", ru: "Кратко", ar: "موجز", es: "Breve", fr: "Bref", az: "Qısa",
+  },
+  plgDepthNormal: {
+    tr: "Normal", en: "Normal", de: "Normal", ru: "Обычно", ar: "عادي", es: "Normal", fr: "Normal", az: "Normal",
+  },
+  plgDepthThorough: {
+    tr: "Ayrıntılı", en: "Thorough", de: "Gründlich", ru: "Подробно", ar: "مفصّل", es: "Detallado", fr: "Détaillé", az: "Ətraflı",
+  },
+  plgLang: {
+    tr: "Arayüz dilinde yanıtla", en: "Answer in the interface language", de: "In der Oberflächensprache antworten", ru: "Отвечать на языке интерфейса", ar: "الرد بلغة الواجهة", es: "Responder en el idioma de la interfaz", fr: "Répondre dans la langue de l’interface", az: "İnterfeys dilində cavab ver",
+  },
+  plgLangHint: {
+    tr: "Kapalıysa bu eklentinin kısmı İngilizce yazılır (commit, kod yorumu için iyi).", en: "When off, this plugin’s part is written in English (good for commits and code comments).", de: "Wenn aus, schreibt dieses Plugin auf Englisch (gut für Commits und Code-Kommentare).", ru: "Если выключено, часть этого плагина пишется по-английски (удобно для коммитов и комментариев).", ar: "عند الإيقاف تُكتب حصة هذه الإضافة بالإنجليزية (مناسب للـ commit وتعليقات الكود).", es: "Si se desactiva, la parte de este plugin se escribe en inglés (útil para commits y comentarios).", fr: "Désactivé, la partie de ce plugin est rédigée en anglais (utile pour les commits et commentaires).", az: "Söndürülərsə, bu plaginin hissəsi ingiliscə yazılır (commit və kod şərhləri üçün yaxşıdır).",
+  },
+  plgPattern: {
+    tr: "Yalnız bu dosyalarda", en: "Only for these files", de: "Nur für diese Dateien", ru: "Только для этих файлов", ar: "لهذه الملفات فقط", es: "Solo para estos archivos", fr: "Seulement pour ces fichiers", az: "Yalnız bu fayllarda",
+  },
+  plgPatternHint: {
+    tr: "Boş = her dosyada. Virgülle ayır, * joker kullan.", en: "Empty = every file. Separate with commas, * is a wildcard.", de: "Leer = jede Datei. Mit Komma trennen, * ist ein Platzhalter.", ru: "Пусто = любые файлы. Через запятую, * — подстановка.", ar: "فارغ = كل الملفات. افصل بفواصل، * رمز بديل.", es: "Vacío = todos los archivos. Separa con comas, * es comodín.", fr: "Vide = tous les fichiers. Sépare par des virgules, * est un joker.", az: "Boş = hər fayl. Vergüllə ayır, * jokerdir.",
+  },
+  plgPatternPh: {
+    tr: "*.ts, *.tsx", en: "*.ts, *.tsx", de: "*.ts, *.tsx", ru: "*.ts, *.tsx", ar: "*.ts, *.tsx", es: "*.ts, *.tsx", fr: "*.ts, *.tsx", az: "*.ts, *.tsx",
+  },
+  plgInstruction: {
+    tr: "Yönerge", en: "Instruction", de: "Anweisung", ru: "Инструкция", ar: "التعليمات", es: "Instrucción", fr: "Instruction", az: "Təlimat",
+  },
+  plgInstructionHint: {
+    tr: "Bu metin, seçtiğin yerel modele (Ollama) gider; cihazdan çıkmaz.", en: "This text goes to the local model you chose (Ollama); it never leaves the device.", de: "Dieser Text geht an das gewählte lokale Modell (Ollama); er verlässt das Gerät nicht.", ru: "Этот текст уходит в выбранную локальную модель (Ollama) и не покидает устройство.", ar: "يُرسل هذا النص إلى النموذج المحلي الذي اخترته (Ollama) ولا يغادر الجهاز.", es: "Este texto va al modelo local que elegiste (Ollama); no sale del dispositivo.", fr: "Ce texte va au modèle local choisi (Ollama) ; il ne quitte pas l’appareil.", az: "Bu mətn seçdiyin lokal modelə (Ollama) gedir; cihazdan çıxmır.",
+  },
+  plgName: {
+    tr: "Ad", en: "Name", de: "Name", ru: "Название", ar: "الاسم", es: "Nombre", fr: "Nom", az: "Ad",
+  },
+  plgDesc: {
+    tr: "Kısa açıklama", en: "Short description", de: "Kurzbeschreibung", ru: "Краткое описание", ar: "وصف مختصر", es: "Descripción corta", fr: "Description courte", az: "Qısa təsvir",
+  },
+  plgSave: {
+    tr: "Kaydet", en: "Save", de: "Speichern", ru: "Сохранить", ar: "حفظ", es: "Guardar", fr: "Enregistrer", az: "Yadda saxla",
+  },
+  plgCreate: {
+    tr: "Eklenti oluştur", en: "Create plugin", de: "Plugin erstellen", ru: "Создать плагин", ar: "إنشاء إضافة", es: "Crear plugin", fr: "Créer le plugin", az: "Plagin yarat",
+  },
+  plgDelete: {
+    tr: "Sil", en: "Delete", de: "Löschen", ru: "Удалить", ar: "حذف", es: "Eliminar", fr: "Supprimer", az: "Sil",
+  },
+  plgDeleteSure: {
+    tr: "Emin misin? Tekrar tıkla", en: "Sure? Click again", de: "Sicher? Nochmal klicken", ru: "Уверен? Нажми ещё раз", ar: "متأكد؟ انقر مرة أخرى", es: "¿Seguro? Haz clic otra vez", fr: "Sûr ? Clique encore", az: "Əminsən? Yenidən klikləyin",
+  },
+  plgReset: {
+    tr: "Varsayılana dön", en: "Reset to default", de: "Zurücksetzen", ru: "Сбросить", ar: "إعادة الضبط", es: "Restablecer", fr: "Réinitialiser", az: "Susmaya qaytar",
+  },
+  plgIcon: {
+    tr: "Simge", en: "Icon", de: "Symbol", ru: "Значок", ar: "الأيقونة", es: "Icono", fr: "Icône", az: "Ikon",
+  },
+  plgPreview: {
+    tr: "Modele giden yönerge", en: "Instruction sent to the model", de: "An das Modell gesendete Anweisung", ru: "Инструкция, отправляемая модели", ar: "التعليمات المرسلة إلى النموذج", es: "Instrucción enviada al modelo", fr: "Instruction envoyée au modèle", az: "Modelə göndərilən təlimat",
+  },
+  plgReviewer: {
+    tr: "Kod gözden geçirici", en: "Code reviewer", de: "Code-Reviewer", ru: "Ревьюер кода", ar: "مراجع الكود", es: "Revisor de código", fr: "Relecteur de code", az: "Kod yoxlayıcı",
+  },
+  plgReviewerD: {
+    tr: "Değişikliklerde önce gerçek sorunları (hata, uç durum, okunabilirlik) önem sırasıyla listeler.", en: "Lists real problems in changes first (bugs, edge cases, readability), most severe first.", de: "Listet in Änderungen zuerst echte Probleme (Fehler, Randfälle, Lesbarkeit) nach Schwere.", ru: "Сначала перечисляет реальные проблемы в изменениях (ошибки, крайние случаи, читаемость) по важности.", ar: "يسرد أولًا المشكلات الحقيقية في التغييرات (أخطاء، حالات حدّية، قابلية القراءة) حسب الخطورة.", es: "Lista primero los problemas reales de los cambios (errores, casos límite, legibilidad) por gravedad.", fr: "Liste d’abord les vrais problèmes des changements (bugs, cas limites, lisibilité) par gravité.", az: "Dəyişikliklərdə əvvəlcə real problemləri (xəta, kənar hal, oxunaqlılıq) əhəmiyyət sırası ilə sadalayır.",
+  },
+  plgTests: {
+    tr: "Test yazarı", en: "Test writer", de: "Testautor", ru: "Автор тестов", ar: "كاتب الاختبارات", es: "Autor de pruebas", fr: "Rédacteur de tests", az: "Test yazarı",
+  },
+  plgTestsD: {
+    tr: "Mantık yazılırken ya da değişirken projenin test altyapısıyla odaklı testler önerir.", en: "Proposes focused tests with the project’s own framework whenever logic is written or changed.", de: "Schlägt gezielte Tests mit dem Test-Framework des Projekts vor, wenn Logik geschrieben oder geändert wird.", ru: "Предлагает целевые тесты на фреймворке проекта при написании или изменении логики.", ar: "يقترح اختبارات مركّزة بإطار اختبار المشروع عند كتابة المنطق أو تغييره.", es: "Propone pruebas concretas con el framework del proyecto al escribir o cambiar lógica.", fr: "Propose des tests ciblés avec le framework du projet quand la logique est écrite ou modifiée.", az: "Məntiq yazılanda və ya dəyişəndə layihənin test çərçivəsi ilə məqsədyönlü testlər təklif edir.",
+  },
+  plgDocs: {
+    tr: "Belge yazarı", en: "Docs writer", de: "Dokumentations-Autor", ru: "Автор документации", ar: "كاتب التوثيق", es: "Redactor de documentación", fr: "Rédacteur de documentation", az: "Sənəd yazarı",
+  },
+  plgDocsD: {
+    tr: "Davranış değişince hangi belge bölümünün güncelleneceğini söyler ve kısa metni hazırlar.", en: "After a behaviour change, says which doc section to update and drafts the short text.", de: "Nennt nach einer Verhaltensänderung den zu aktualisierenden Dokuabschnitt und entwirft den Text.", ru: "После изменения поведения указывает, какой раздел обновить, и готовит короткий текст.", ar: "بعد تغيير السلوك يحدد القسم الواجب تحديثه ويصوغ النص القصير.", es: "Tras un cambio de comportamiento indica qué sección actualizar y redacta el texto.", fr: "Après un changement de comportement, indique la section à mettre à jour et rédige le texte.", az: "Davranış dəyişəndə hansı sənəd bölməsinin yenilənəcəyini deyir və qısa mətni hazırlayır.",
+  },
+  plgSecurity: {
+    tr: "Güvenlik denetçisi", en: "Security auditor", de: "Sicherheitsprüfer", ru: "Аудитор безопасности", ar: "مدقق الأمان", es: "Auditor de seguridad", fr: "Auditeur de sécurité", az: "Təhlükəsizlik auditoru",
+  },
+  plgSecurityD: {
+    tr: "Enjeksiyon, yol geçişi, güvensiz HTML, koddaki sırlar ve kişisel veri (KVKK) işlemeyi denetler.", en: "Checks injection, path traversal, unsafe HTML, secrets in code and personal-data handling.", de: "Prüft Injection, Path Traversal, unsicheres HTML, Geheimnisse im Code und Umgang mit Personendaten.", ru: "Проверяет инъекции, обход пути, небезопасный HTML, секреты в коде и обработку персональных данных.", ar: "يفحص الحقن وتجاوز المسارات وHTML غير الآمن والأسرار في الكود ومعالجة البيانات الشخصية.", es: "Revisa inyección, path traversal, HTML inseguro, secretos en el código y datos personales.", fr: "Vérifie l’injection, le path traversal, le HTML dangereux, les secrets dans le code et les données personnelles.", az: "İnyeksiya, yol keçidi, təhlükəli HTML, koddakı sirlər və şəxsi məlumat işlənməsini yoxlayır.",
+  },
+  plgSimplify: {
+    tr: "Sadeleştirici", en: "Simplifier", de: "Vereinfacher", ru: "Упроститель", ar: "المبسّط", es: "Simplificador", fr: "Simplificateur", az: "Sadələşdirici",
+  },
+  plgSimplifyD: {
+    tr: "Çalışan en küçük değişikliği tercih eder; tekrar eden kodu ve aşırı mühendisliği gösterir.", en: "Prefers the smallest change that works; points out duplicated code and over-engineering.", de: "Bevorzugt die kleinste funktionierende Änderung; zeigt doppelten Code und Überengineering.", ru: "Предпочитает минимальное рабочее изменение; указывает на дублирование и избыточную сложность.", ar: "يفضّل أصغر تغيير يعمل؛ ويشير إلى الكود المكرر والتعقيد الزائد.", es: "Prefiere el cambio más pequeño que funcione; señala código duplicado y sobreingeniería.", fr: "Préfère le plus petit changement qui marche ; signale le code dupliqué et la sur-ingénierie.", az: "İşləyən ən kiçik dəyişikliyə üstünlük verir; təkrar kodu və həddindən artıq mühəndisliyi göstərir.",
+  },
+  plgCommit: {
+    tr: "Commit yardımcısı", en: "Commit helper", de: "Commit-Helfer", ru: "Помощник коммитов", ar: "مساعد الـ commit", es: "Ayudante de commits", fr: "Assistant de commits", az: "Commit köməkçisi",
+  },
+  plgCommitD: {
+    tr: "Conventional Commits biçiminde kısa, nedeni açıklayan commit mesajları yazar.", en: "Writes short Conventional Commits messages that explain why.", de: "Schreibt kurze Conventional-Commits-Nachrichten, die das Warum erklären.", ru: "Пишет короткие сообщения Conventional Commits, объясняющие причину.", ar: "يكتب رسائل commit قصيرة بصيغة Conventional Commits تشرح السبب.", es: "Escribe mensajes breves de Conventional Commits que explican el porqué.", fr: "Rédige des messages Conventional Commits courts qui expliquent le pourquoi.", az: "Səbəbi izah edən qısa Conventional Commits mesajları yazır.",
+  },
+  plgTeacher: {
+    tr: "Öğretmen", en: "Teacher", de: "Lehrer", ru: "Наставник", ar: "المعلّم", es: "Profesor", fr: "Enseignant", az: "Müəllim",
+  },
+  plgTeacherD: {
+    tr: "Adım adım, sade sözlerle anlatır; terimi bir kez tanımlar, küçük bir örnek verir.", en: "Explains step by step in simple words, defines jargon once and gives a small example.", de: "Erklärt Schritt für Schritt in einfachen Worten, definiert Fachbegriffe einmal und gibt ein Beispiel.", ru: "Объясняет по шагам простыми словами, один раз определяет термины и даёт пример.", ar: "يشرح خطوة بخطوة بكلمات بسيطة، ويعرّف المصطلح مرة واحدة ويعطي مثالًا صغيرًا.", es: "Explica paso a paso con palabras simples, define la jerga una vez y da un ejemplo.", fr: "Explique pas à pas simplement, définit le jargon une fois et donne un petit exemple.", az: "Addım-addım sadə sözlərlə izah edir; terminləri bir dəfə təyin edir, kiçik nümunə verir.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AgentWinTextKey = keyof typeof AGENT_WIN_TEXT;

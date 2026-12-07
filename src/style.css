@@ -1272,6 +1272,25 @@ button.status-item:hover {
   .aw-rail { transition: none; }
 }
 
+/* Ayrı Ajanlar penceresi: sayfa yaylanarak belirir (yüzen pencereyle aynı hareket dili) */
+@keyframes awPageIn { from { opacity: 0; transform: translateY(12px) scale(0.975); } to { opacity: 1; transform: none; } }
+.aw-page { transform-origin: top center; animation: awPageIn var(--dur-enter) var(--ease-spring) both; }
+.plg-card { transition: transform var(--dur-fast) var(--ease-out-soft), background-color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+.plg-card:hover { transform: translateY(-1px); }
+.plg-card:active { transform: scale(0.985); }
+.plg-switch:focus-visible, .plg-card:focus-visible { outline: 2px solid var(--color-indigo-400); outline-offset: 2px; }
+
+/* Sohbet uygulaması görünümü (Ajanlar penceresi): ortalanmış okuma sütunu, geniş yazı, sade giriş alanı */
+.ai-llm { background: transparent; }
+.ai-llm .ai-scroll { padding-inline: max(1rem, calc((100% - 780px) / 2)); padding-block: 1.5rem; font-size: 14px; line-height: 1.65; }
+.ai-llm .ai-scroll > * + * { margin-top: 1.5rem; }
+.ai-llm .ai-msg-bot { gap: 0.75rem; }
+.ai-llm .ai-msg-bot > div:first-child { width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; margin-top: 0.125rem; }
+.ai-llm .ai-composer { width: 100%; max-width: 812px; margin-inline: auto; padding: 0.25rem 1rem 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .aw-page, .plg-card { animation: none !important; transition: none; }
+}
+
 /* Başlıktaki yapay zekâ / ajan düğmeleri: arama hapından ayrı kapsül; üzerine gelince (ya da odakta) etiketi yaylanarak açılır */
 .hdr-ai-btn {
   display: inline-grid; grid-template-columns: 28px 0fr; align-items: center;

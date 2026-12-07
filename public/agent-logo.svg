@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="NovaCode Agents">
+  <defs>
+    <linearGradient id="nova-ag" x1="8" y1="8" x2="98" y2="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B7CFF"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22.5" fill="#14141C"/>
+  <path d="M36 34 17 52l19 18" stroke="url(#nova-ag)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="url(#nova-ag)" d="M64 23Q68 46 91 50Q68 54 64 77Q60 54 37 50Q60 46 64 23Z"/>
+  <path fill="url(#nova-ag)" d="M83 17Q84.4 22.6 90 24Q84.4 25.4 83 31Q81.6 25.4 76 24Q81.6 22.6 83 17Z"/>
+  <circle cx="83" cy="75" r="3" fill="url(#nova-ag)"/>
+</svg>

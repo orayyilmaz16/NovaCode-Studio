@@ -35,7 +35,7 @@ Kapsam dışında: üçüncü taraf bağımlılıklarındaki bilinen ve henüz d
 - Dependabot uyarıları ve güvenlik güncellemeleri açık (`.github/dependabot.yml`).
 - Secret scanning ve push protection açık; gizli anahtar içeren commit reddedilir.
 - CI'da `npm audit --audit-level=high` ile yüksek şiddetli açıklar build'i durdurur; CodeQL ve gitleaks her PR'da çalışır.
-- Her IPC kanalı yalnız ana pencerenin ana çerçevesinden ve uygulamanın kendi adresinden kabul edilir; paketli uygulamada çerez şifreleme açık, `NODE_OPTIONS` yok sayılır. Sertleştirme ayarları CI'da statik denetlenir; OSV-Scanner ve Semgrep düzenli çalışır.
+- Her IPC kanalı yalnız ana pencerenin ya da Ajanlar penceresinin (aynı uygulama paketi) ana çerçevesinden ve uygulamanın kendi adresinden kabul edilir; paketli uygulamada çerez şifreleme açık, `NODE_OPTIONS` yok sayılır. Sertleştirme ayarları CI'da statik denetlenir; OSV-Scanner ve Semgrep düzenli çalışır.
 - `main` dalına doğrudan yazılamaz; değişiklikler PR ile girer (ruleset kurulduktan sonra).
 
 ---
@@ -75,5 +75,5 @@ Out of scope: known, unfixed issues in third-party dependencies (please report u
 - Dependabot alerts and security updates are enabled (`.github/dependabot.yml`).
 - Secret scanning and push protection are enabled; commits containing secrets are blocked.
 - CI fails the build on high-severity advisories (`npm audit --audit-level=high`); CodeQL and gitleaks run on every PR.
-- Every IPC channel is accepted only from the main window's main frame and the app's own address; cookie encryption is on in the packaged app and `NODE_OPTIONS` is ignored. Hardening settings are statically checked in CI; OSV-Scanner and Semgrep run regularly.
+- Every IPC channel is accepted only from the main frame of the main window or the Agents window (same app bundle) and the app's own address; cookie encryption is on in the packaged app and `NODE_OPTIONS` is ignored. Hardening settings are statically checked in CI; OSV-Scanner and Semgrep run regularly.
 - Direct pushes to `main` are not allowed; changes enter through pull requests (once the ruleset is active).

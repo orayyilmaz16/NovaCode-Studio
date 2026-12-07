@@ -15,6 +15,7 @@ import {
   type AiSession, type CategoryId, type ChatMsg, type ToolCard
 } from '../services/aiClient';
 import { ChatSessions } from './ChatSessions';
+import { composePluginInstructions } from '../services/agentPlugins';
 import { ChipSlider } from './ChipSlider';
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
 import { ModelMenu } from './ModelMenu';
@@ -30,6 +31,8 @@ interface AIAssistantProps {
   onOpenSettings: () => void;
   /** Ajan penceresi: klasör açıksa Ajan modunda başlar. */
   preferAgent?: boolean;
+  /** Ajanlar penceresi: sohbet uygulaması görünümü (başlık ve kip şeridi gizli, kip dışarıdan seçilir). */
+  llm?: boolean;
 }
 
 type Image = { id: string; mediaType: string; data: string; url: string };
@@ -188,7 +191,7 @@ const TASKS = [
 const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
-export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent }) => {
+export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm }) => {
   const { set: setSetting } = useSettingsActions();
   const values = useSettingsSlice(AI_PANEL_KEYS, pickSettings);
   const api = window.electronAPI?.ai;
@@ -442,6 +445,14 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     setImages([]);
   };
 
+  // Ajanlar penceresi üst çubuğundaki Sohbet/Ajan anahtarı: kip dışarıdan seçilir, güncel kip ve meşgul durumu geri bildirilir
+  const switchModeRef = useRef(switchMode); switchModeRef.current = switchMode;
+  useEffect(() => {
+    const onMode = (e: Event) => { const m = (e as CustomEvent<string>).detail; if (m === 'ask' || m === 'agent') switchModeRef.current(m); };
+    window.addEventListener('nova:ai-mode', onMode);
+    return () => window.removeEventListener('nova:ai-mode', onMode);
+  }, []);
+  useEffect(() => { window.dispatchEvent(new CustomEvent('nova:ai-mode-state', { detail: { mode, busy } })); }, [mode, busy]);
   // Ajan penceresi (sol gezinme) yeni oturum açar veya var olanı seçer
   const startNewRef = useRef(startNew); startNewRef.current = startNew;
   useEffect(() => {
@@ -571,7 +582,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         level: String(values.aiPersonaLevel || 'intermediate'), profile: String(values.aiPersonaProfile || '').slice(0, 300),
         langNote: pickLangNote(String(values.aiPersonaLangNotes || ''), activeFile?.language, activeFile?.name) || undefined
       },
-      instructions: String((isAgent ? values.aiAgentInstructions : values.aiAskInstructions) || '').slice(0, 600) || undefined,
+      instructions: [String((isAgent ? values.aiAgentInstructions : values.aiAskInstructions) || '').slice(0, 600), composePluginInstructions({ mode, fileName: activeFile?.name }).text].filter(Boolean).join('\n\n') || undefined,
       mode, lang: getUiLang(),
       autoApproveEdits: isAgent && autonomy !== 'ask',
       autoSafeCommands: isAgent && autonomy === 'auto',
@@ -628,9 +639,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const banner = 'mx-3 mt-2 p-2.5 rounded-lg border text-[11.5px] leading-snug';
 
   return (
-    <div className="flex flex-col h-full min-h-0 min-w-0 overflow-hidden bg-nv-side text-zinc-300">
+    <div className={`flex flex-col h-full min-h-0 min-w-0 overflow-hidden text-zinc-300 ${llm ? 'ai-llm' : 'bg-nv-side'}`}>
       {/* Başlık: sohbet seçici + eylemler */}
-      <div className={`relative flex items-center gap-1 px-2 h-10 border-b shrink-0 ${isAgent ? 'border-indigo-500/30' : 'border-nv-border'}`}>
+      <div className={`relative ${llm ? 'hidden' : 'flex'} items-center gap-1 px-2 h-10 border-b shrink-0 ${isAgent ? 'border-indigo-500/30' : 'border-nv-border'}`}>
         <div className={`size-6 rounded-md bg-indigo-500 flex items-center justify-center shrink-0`}>{isAgent ? <Zap size={13} className="text-white" /> : <Sparkles size={13} className="text-white" />}</div>
         <ChatSessions
           sessions={modeSessions}
@@ -665,7 +676,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       </div>
 
       {/* Mod seçici */}
-      <div className="px-3 py-2 shrink-0">
+      <div className={`px-3 py-2 shrink-0 ${llm ? 'hidden' : ''}`}>
         <div className="ai-seg grid grid-cols-2 gap-0.5 p-0.5 rounded-lg bg-nv-input/60" role="tablist" data-mode={mode}>
           {(['ask', 'agent'] as const).map((m) => (
             <button
@@ -697,7 +708,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
       {/* İletiler */}
       <div className="relative flex-1 min-h-0">
-      <div ref={scrollRef} onScroll={onScroll} className="absolute inset-0 overflow-y-auto overflow-x-hidden px-3 py-2 space-y-4 text-[12.5px]">
+      <div ref={scrollRef} onScroll={onScroll} className="ai-scroll absolute inset-0 overflow-y-auto overflow-x-hidden px-3 py-2 space-y-4 text-[12.5px]">
         {!session?.messages.length && (
           <div className="pt-4 text-zinc-400 leading-relaxed">
             <div className="size-10 rounded-xl bg-indigo-500/25 flex items-center justify-center mb-3"><Bot size={20} className="text-indigo-300" /></div>
@@ -791,7 +802,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
       {/* Giriş alanı */}
       <div
-        className="px-3 pb-2 pt-1 shrink-0"
+        className="ai-composer px-3 pb-2 pt-1 shrink-0"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); void addFiles(e.dataTransfer.files); } }}
       >

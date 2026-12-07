@@ -26,5 +26,5 @@ Kısayol: `Ctrl+Shift+L`. Gereksinim: [Ollama kurulu ve bir model indirilmiş ol
 ## MCP
 Ajan, bağladığın MCP sunucularının araçlarını `mcp__<sunucu>__<araç>` adıyla kullanır. Proje sunucusu sen güvenmeden çalışmaz ve salt-okunur olmayan her araç çağrısı onayınadır. **Dikkat:** MCP aracına verilen girdi senin tanımladığın sunucuya gider; uzak sunucuysa yurt dışına çıkabilir.
 
-## Ajan penceresi
-Başlıktaki yapay zekâ düğmesinin yanındaki robot düğmesi (ya da komut paleti) yüzen **Ajan penceresini** açar: Ajan modunda sohbet, oturumlar, araçlar ve MCP aynıdır; yan şerit modeli, otonomiyi ve MCP sunucularını gösterir. Büyütebilir, yan panele alabilir, X ile kapatabilirsin. Dar ekranda tam ekran olur. Yan panelle birlikte açık kalmaz. Her şey yerelde çalışır.
+## Ajanlar penceresi
+Başlıktaki robot düğmesi (ya da komut paleti) **NovaCode Agents** adlı ayrı bir pencere açar; Windows görev çubuğunda kendi simgesiyle ayrı öğe olur. Üst çubuğun ortasından **Sohbet / Ajan** kipini seçersin. Solda sohbetlerin, başlangıç adımların ve **Eklentiler** (kod gözden geçirici, test yazarı, belge yazarı, güvenlik denetçisi, sadeleştirici, commit yardımcısı, öğretmen + kendi eklentilerin) var; her eklentinin kapsamı, ayrıntı düzeyi, dili ve dosya deseni ayarlanır. Sağda Değişiklikler ve Dosyalar sekmeleri durur; dosyaya tıklayınca ana pencerede açılır. Her şey yerelde çalışır; eklenti yönergeleri yalnız yerel modele gider.

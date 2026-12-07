@@ -1452,7 +1452,30 @@ export function App() {
   const projectName = currentRootPath ? currentRootName : '';
   // Yapay zekâ paneli: üst çubuktaki simgeyle (ve Ctrl+Shift+L) açılıp kapanır; panel sağda yerleşik kalır
   const aiOpen = !showLanding && showRightPanel === 'ai';
+  // Ayrı Ajanlar penceresi (Electron): görev çubuğunda kendi öğesi. Açıkken sohbet orada akar; ana pencerede yan panel/yüzen pencere açılmaz.
+  const [agentWinOpen, setAgentWinOpen] = useState(false);
+  useEffect(() => {
+    const aw = window.electronAPI?.agentWin;
+    if (!aw) return;
+    void aw.isOpen().then(setAgentWinOpen).catch(() => undefined);
+    return aw.onState(setAgentWinOpen);
+  }, []);
+  const onAgentRequest = useEvent((kind: string, data?: string) => {
+    if (kind === 'open-file' && data) void openFileAt(data);
+    else if (kind === 'open-settings') openSettingsAt('ai');
+    else if (kind === 'open-mcp') pickSidebarForce('mcp');
+    else if (kind === 'dock') { setShowLanding(false); setShowSettings(false); setShowRightPanel('ai'); }
+  });
+  useEffect(() => window.electronAPI?.agentWin?.onRequest(onAgentRequest), [onAgentRequest]);
   const toggleAgent = () => {
+    const aw = window.electronAPI?.agentWin;
+    if (aw) {
+      setShowRightPanel((p) => (p === 'ai' ? null : p));
+      setAgentOpen(false);
+      recordHabit('ai');
+      void aw.open();
+      return;
+    }
     if (agentOpen) { setAgentOpen(false); return; }
     setShowLanding(false);
     setShowSettings(false);
@@ -1461,6 +1484,7 @@ export function App() {
     recordHabit('ai');
   };
   const toggleAI = () => {
+    if (agentWinOpen) { void window.electronAPI?.agentWin?.open(); return; } // sohbet deposu tek pencerede akar: ajan penceresine odaklan
     if (aiOpen) { setShowRightPanel(null); return; }
     setShowLanding(false);
     setShowSettings(false);
@@ -2378,10 +2402,10 @@ export function App() {
             onClick={toggleAgent}
             title={t('agentWinOpenIn')}
             aria-label={t('agentWinOpenIn')}
-            aria-pressed={agentOpen}
+            aria-pressed={agentOpen || agentWinOpen}
             aria-hidden={!aiButtonVisible || undefined}
             tabIndex={aiButtonVisible ? 0 : -1}
-            data-active={agentOpen}
+            data-active={agentOpen || agentWinOpen}
             data-hidden={!aiButtonVisible}
             className="ai-pill-btn hdr-ai-btn hidden @xl:inline-grid float-card bg-nv-side border border-nv-border rounded-[var(--frame-r)] h-7"
           >
@@ -2778,6 +2802,7 @@ export function App() {
             onDock={() => { setShowRightPanel('ai'); }}
             onOpenMcp={() => pickSidebarForce('mcp')}
             onOpenSettings={() => openSettingsAt('ai')}
+            hasWorkspace={!!currentRootPath}
             rootName={currentRootPath ? (currentRootPath.split(/[\/]/).filter(Boolean).pop() ?? '') : ''}
             changes={gitStatus.files ?? []}
             files={files}

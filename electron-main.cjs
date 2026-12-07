@@ -40,9 +40,12 @@ const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
 const DEV_ORIGIN = 'http://localhost:5173';
 
 let mainWindow;
+let agentWindow = null; // ayrı Ajanlar penceresi (kendi görev çubuğu öğesi); aynı uygulama paketi
+// Yapay zekâ ve MCP olayları (akış, onay, durum) ajan penceresi açıksa oraya gider; aynı sohbet deposu iki yerde birden akmasın
+const aiWindow = () => (agentWindow && !agentWindow.isDestroyed() ? agentWindow : mainWindow);
 
 // Her IPC kanalı yalnız ana pencerenin ana çerçevesinden ve uygulamanın kendi adresinden kabul edilir (kayıtlardan ÖNCE kurulur).
-require('./electron/security/ipc-guard.cjs').install(ipcMain, { getWindow: () => mainWindow, isAllowedUrl: (u) => isAppUrl(u) }, (ch) => console.warn('[ipc] reddedildi:', ch));
+require('./electron/security/ipc-guard.cjs').install(ipcMain, { getWindow: () => mainWindow, getWindows: () => [mainWindow, agentWindow], isAllowedUrl: (u) => isAppUrl(u) }, (ch) => console.warn('[ipc] reddedildi:', ch));
 let activeWatcher = null;
 let activeGitWatcher = null;
 const approvedFiles = new Set(); // diyalogla açılan dosyalar (çalışma klasörü dışında olabilir); yalnız bunlara yazılabilir
@@ -197,6 +200,7 @@ function createWindow() {
     closePending = false;
     forceClose = false;
     mainWindow = null;
+    if (agentWindow && !agentWindow.isDestroyed()) agentWindow.destroy();
     if (quitAfterClose) { quitAfterClose = false; app.quit(); }
   });
 }
@@ -452,14 +456,82 @@ ipcMain.on('app:close-response', (e, allow) => {
   if (fromMain(e) && typeof allow === 'boolean') settleClose(allow);
 });
 
-ipcMain.handle('win:minimize', (e) => { if (fromMain(e)) mainWindow.minimize(); });
+const senderWin = (e) => {
+  const w = BrowserWindow.fromWebContents(e.sender);
+  return w && !w.isDestroyed() && (w === mainWindow || w === agentWindow) ? w : null;
+};
+ipcMain.handle('win:minimize', (e) => { const w = senderWin(e); if (w) w.minimize(); });
 ipcMain.handle('win:toggle-maximize', (e) => {
-  if (!fromMain(e)) return false;
-  if (mainWindow.isMaximized()) mainWindow.unmaximize(); else mainWindow.maximize();
-  return mainWindow.isMaximized();
+  const w = senderWin(e);
+  if (!w) return false;
+  if (w.isMaximized()) w.unmaximize(); else w.maximize();
+  return w.isMaximized();
 });
-ipcMain.handle('win:close', (e) => { if (fromMain(e)) mainWindow.close(); });
-ipcMain.handle('win:is-maximized', (e) => (fromMain(e) ? mainWindow.isMaximized() : false));
+ipcMain.handle('win:close', (e) => { const w = senderWin(e); if (w) w.close(); });
+ipcMain.handle('win:is-maximized', (e) => { const w = senderWin(e); return w ? w.isMaximized() : false; });
+
+// ---- Ajanlar penceresi: ayrı görev çubuğu öğesi, kendi simgesi ----
+// Aynı uygulama paketini yükler (?window=agent). Windows'ta ayrı AppUserModelID + kendi simgesi verilir; böylece görev çubuğunda ayrı öğe olur.
+const AGENT_APP_ID = 'co.novacode.studio.agents';
+const agentIcon = (ext) => path.join(__dirname, isDev ? 'public' : 'dist', `agent-icon.${ext}`);
+function createAgentWindow() {
+  if (agentWindow && !agentWindow.isDestroyed()) { if (agentWindow.isMinimized()) agentWindow.restore(); agentWindow.show(); agentWindow.focus(); return; }
+  agentWindow = new BrowserWindow({
+    width: 1280, height: 820, minWidth: 760, minHeight: 520,
+    backgroundColor: '#181818',
+    title: 'NovaCode Agents',
+    icon: agentIcon(process.platform === 'win32' ? 'ico' : 'png'),
+    ...(process.platform === 'darwin' ? { titleBarStyle: 'hidden' } : { frame: false }),
+    show: false,
+    autoHideMenuBar: true,
+    webPreferences: { preload: path.join(__dirname, 'electron-preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true },
+  });
+  const w = agentWindow;
+  if (process.platform === 'win32') {
+    try { w.setAppDetails({ appId: AGENT_APP_ID, appIconPath: agentIcon('ico'), appIconIndex: 0, relaunchCommand: `"${process.execPath}"`, relaunchDisplayName: 'NovaCode Agents' }); } catch { /* eski Windows: ayrı öğe olmaz, pencere yine çalışır */ }
+  }
+  // Mikrofon (dikte) dışında izin yok; tam ekran yok
+  w.webContents.session.setPermissionRequestHandler((wc, permission, cb, details) => {
+    const types = (details && details.mediaTypes) || [];
+    cb(permission === 'media' && types.length > 0 && types.every((m) => m === 'audio') && wc === w.webContents);
+  });
+  if (isDev) w.loadURL(`${DEV_ORIGIN}/?window=agent`);
+  else w.loadFile(path.join(__dirname, 'dist', 'index.html'), { query: { window: 'agent' } });
+  const sendMax = () => { if (!w.isDestroyed()) w.webContents.send('win:maximized', w.isMaximized()); };
+  w.on('maximize', sendMax); w.on('unmaximize', sendMax);
+  w.once('ready-to-show', () => { if (process.env.NOVA_HEADLESS === '1') { w.setPosition(-3200, -3200); w.showInactive(); return; } w.show(); w.focus(); });
+  w.webContents.setWindowOpenHandler(({ url: u }) => { openExternalSafe(u); return { action: 'deny' }; });
+  w.webContents.on('will-navigate', (ev, u) => { if (isAppUrl(u)) return; ev.preventDefault(); openExternalSafe(u); });
+  w.webContents.on('will-attach-webview', (ev) => ev.preventDefault());
+  w.on('closed', () => {
+    agentWindow = null;
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agent:state', false);
+  });
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agent:state', true);
+}
+ipcMain.handle('agent:open', (e) => { if (fromMain(e)) createAgentWindow(); return { success: true }; });
+ipcMain.handle('agent:is-open', (e) => (fromMain(e) ? !!(agentWindow && !agentWindow.isDestroyed()) : false));
+// Ajan penceresinden ana pencereye istek: dosya aç, ayarlara git, yan panele al. Yalnız beyaz listedeki türler; yol çalışma klasörü içinde olmalı.
+const AGENT_TO_MAIN = new Set(['open-file', 'open-settings', 'open-mcp', 'dock']);
+ipcMain.handle('agent:to-main', (e, kind, payload) => {
+  if (!agentWindow || agentWindow.isDestroyed() || e.sender !== agentWindow.webContents || !AGENT_TO_MAIN.has(kind)) return { success: false };
+  let data;
+  if (kind === 'open-file') {
+    if (typeof payload !== 'string' || !isValidPath(payload)) return { success: false };
+    const abs = path.isAbsolute(payload) ? payload : path.join(workspaceRoot || '', payload);
+    if (!workspaceRoot || !withinWorkspace(abs)) return { success: false };
+    data = abs;
+  }
+  if (!mainWindow || mainWindow.isDestroyed()) return { success: false };
+  mainWindow.webContents.send('agent:request', kind, data);
+  if (kind !== 'dock') { if (mainWindow.isMinimized()) mainWindow.restore(); mainWindow.show(); mainWindow.focus(); }
+  if (kind === 'dock') agentWindow.close();
+  return { success: true };
+});
+ipcMain.handle('agent:context', (e) => {
+  if (!agentWindow || agentWindow.isDestroyed() || e.sender !== agentWindow.webContents) return { root: '' };
+  return { root: workspaceRoot || '' };
+});
 
 // Son açılan klasörler: yalnız kullanıcının seçtiği klasör yolları, yerelde (userData) saklanır; hiçbir yere gönderilmez.
 // Okuma tek seferde yapılır ve kısa süre paylaşılır (iki bileşenin aynı anda istemesi tek disk turu olur).
@@ -875,12 +947,12 @@ function registerDeferredModules() {
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   const { McpOAuth } = require('./electron/mcp/mcp-oauth.cjs');
   const oauth = new McpOAuth({ openUrl: async (u) => openExternalSafe(u), store: require('./electron/mcp/mcp-store.cjs').createStore({ app, safeStorage }) });
-  mcpManager = require('./electron/mcp/mcp.cjs').register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth, sample: (r) => aiModule.sampleOnce(r), sampleVision: () => aiModule.sampleVision() });
+  mcpManager = require('./electron/mcp/mcp.cjs').register({ ipcMain, getWindow: aiWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth, sample: (r) => aiModule.sampleOnce(r), sampleVision: () => aiModule.sampleVision() });
   mcpManager.reload();
   mcpManager.startAll().catch(() => {}); // kullanıcı + güvenilen çalışma klasörü sunucuları; hata biri diğerini durdurmaz
   perf.mark('deferred-core-loaded');
   aiModule = require('./electron/ai/ai.cjs');
-  aiModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot, runGit: runGitCommand, github, isValidPath: withinWorkspace, getMcp: () => mcpManager });
+  aiModule.register({ getWindow: aiWindow, getRoot: () => workspaceRoot, runGit: runGitCommand, github, isValidPath: withinWorkspace, getMcp: () => mcpManager });
   mcpHost = require('./electron/mcp/mcp-host.cjs').register({ ipcMain, userDir: app.getPath('userData'), getRoot: () => workspaceRoot, runTool: aiModule._test.runTool, approve: (i) => mcpManager.approveUi(i) });
   perf.mark('deferred-modules-done');
   perf.flush();

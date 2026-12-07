@@ -4,11 +4,12 @@
 // Tek yerde, kayıttan ÖNCE kurulur; böylece sonradan eklenen her kanal otomatik korunur (tek tek denetim unutulmaz).
 
 /** Olay güvenilir mi? getWindow: ana pencere, isAllowedUrl: çerçeve adresi uygulamanın kendi sayfası mı. */
-function isTrustedSender(event, { getWindow, isAllowedUrl }) {
+function isTrustedSender(event, { getWindow, getWindows, isAllowedUrl }) {
   try {
-    const win = getWindow();
-    if (!win || win.isDestroyed()) return false;
-    if (!event || event.sender !== win.webContents) return false;
+    // getWindows (ana + ajan penceresi, aynı uygulama paketi) varsa onlar, yoksa yalnız getWindow güvenilir sayılır
+    const list = typeof getWindows === 'function' ? getWindows() : [getWindow()];
+    const win = (list || []).find((w) => w && !w.isDestroyed() && event && event.sender === w.webContents);
+    if (!win) return false;
     const frame = event.senderFrame;
     if (!frame || frame.parent) return false; // alt çerçeve kanal çağıramaz
     return typeof isAllowedUrl === 'function' ? !!isAllowedUrl(frame.url) : true;

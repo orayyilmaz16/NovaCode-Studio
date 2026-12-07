@@ -22,12 +22,15 @@ for (const k of keys) {
 ok(dict.agentWinTools.tr.includes('{n}') && LANGS.every((l) => dict.agentWinTools[l].includes('{n}')), 'agentWinTools her dilde {n} içerir');
 const comp = read('src/components/AgentWindow.tsx');
 const used = [...comp.matchAll(/t\('(\w+)'\)/g)].map((m) => m[1]);
-ok(used.every((k) => keys.includes(k) || k === 'layoutClose'), 'bileşende kullanılan tüm anahtarlar tanımlı', used.filter((k) => !keys.includes(k)).join());
+const OTHER = ['aiAgentNeedsFolder', 'aiModeAsk', 'aiModeAgent', 'wcClose', 'layoutClose']; // başka sözlüklerde tanımlı, çekirdekte yüklü
+const otherSrc = ['uiText', 'uiTextAi', 'uiTextTheme'].map((f) => read('src/i18n/' + f + '.ts')).join(' ');
+ok(OTHER.every((k) => otherSrc.includes('  ' + k + ': {')), 'paylaşılan anahtarlar başka sözlüklerde var');
+ok(used.every((k) => keys.includes(k) || OTHER.includes(k)), 'bileşende kullanılan tüm anahtarlar tanımlı', used.filter((k) => !keys.includes(k)).join());
 ok(read('src/i18n/uiText.ts').includes('AgentWinTextKey'), 'TextKey birleşiminde AgentWinTextKey var');
 
 // ---------- Güvenlik / davranış ----------
 ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(comp), 'AgentWindow ham HTML basmaz');
-ok(/role="dialog"/.test(comp) && /aria-label=\{t\('agentWinTitle'\)\}/.test(comp), 'pencere rolü ve etiketi var');
+ok(/role=\{standalone \? 'main' : 'dialog'\}/.test(comp) && /aria-label=\{t\('agentWinTitle'\)\}/.test(comp), 'pencere rolü ve etiketi var');
 ok(/data-overlay-open/.test(comp), 'açıkken başlık sürükleme bölgesi kapatılır');
 ok(/Escape/.test(comp) && /TEXTAREA/.test(comp), 'Esc kapatır ama mesaj kutusundaki Esc\'i yutmaz');
 ok(/pointer-events-none/.test(comp), 'pencere kalıcı (arka plan etkileşimli)');
@@ -50,3 +53,18 @@ ok(/prefers-reduced-motion[\s\S]*\.aw-panel/.test(css), 'azaltılmış hareket d
 ok(/\.aw-panel\s*\{[^}]*var\(--ease-spring\)/.test(css), 'hareket jetonları kullanılır (sabit ms yok)');
 
 console.log(fails ? `\n${fails} test başarısız` : '\nAjan penceresi testleri geçti');
+
+// ---------- Ayrı pencere (görev çubuğunda kendi öğesi), eklentiler ----------
+const main = read('electron-main.cjs');
+const pre = read('electron-preload.cjs');
+ok(/function createAgentWindow/.test(main) && /setAppDetails\(\{ appId: AGENT_APP_ID/.test(main), 'ana süreç ayrı AppUserModelID ile ajan penceresi açar');
+ok(/getWindows: \(\) => \[mainWindow, agentWindow\]/.test(main), 'IPC koruması yalnız ana + ajan penceresini güvenilir sayar');
+ok(/AGENT_TO_MAIN = new Set\(\['open-file', 'open-settings', 'open-mcp', 'dock'\]\)/.test(main) && /withinWorkspace\(abs\)/.test(main), 'ajan->ana istekleri beyaz listeli, dosya yolu klasör içinde');
+ok(/agentWin: \{/.test(pre) && /agent:to-main/.test(pre), 'preload agentWin köprüsü var');
+ok(!/nodeIntegration: true|sandbox: false/.test(main), 'ajan penceresi sandbox + contextIsolation korur');
+for (const f of ['agent-icon.png', 'agent-icon.ico', 'agent-logo.svg']) ok(fs.existsSync(path.join(root, 'public', f)), 'simge var: ' + f);
+ok(fs.readFileSync(path.join(root, 'public', 'agent-icon.ico')).readUInt16LE(2) === 1, 'agent-icon.ico geçerli ICO başlığı');
+const plg = read('src/services/agentPlugins.ts');
+ok(/PLUGIN_BUDGET = 880/.test(plg) && /composePluginInstructions/.test(plg), 'eklenti yönerge bütçesi tanımlı');
+ok(/composePluginInstructions\(\{ mode, fileName: activeFile\?\.name \}\)/.test(read('src/components/AIAssistant.tsx')), 'etkin eklenti yönergeleri isteme eklenir');
+ok(/isAgentWin/.test(read('src/main.tsx')), 'giriş ?window=agent ile ajan köküne ayrılır');

@@ -152,3 +152,9 @@ Arama sekmesinin AI modu `electron/ai/ai-search.cjs` ile doğal dil sorgusunu ar
 
 ## Ajan penceresi düzeni (07.12.2026)
 `AgentWindow.tsx` üç sütun: sol (Yeni oturum, Sohbetler, Başlarken, Özelleştirmeler), orta (karşılama + `AIAssistant`), sağ (Değişiklikler/Dosyalar). Sohbet motoru yine AIAssistant'tadır; pencere ile köprü pencere olaylarıdır: `nova:ai-new`, `nova:ai-open` (detail=id), `nova:ai-sessions` (`saveSessions` yayar). Kişisel veri: kullanıcı adı gösterilmez, yeni veri akışı yok.
+
+## Ayrı Ajanlar penceresi ve Eklentiler (07.12.2026)
+- `electron-main.cjs` `createAgentWindow`: `?window=agent`, `setAppDetails` ile ayrı görev çubuğu öğesi, `public/agent-icon.{png,ico}` + `agent-logo.svg`. `main.tsx` `isAgentWin` ile `AgentApp.tsx`i yükler (klasör `agent:context`, dosya ağacı/git IPC'den).
+- Ajan->ana: `agent:to-main` (`open-file`, `open-settings`, `open-mcp`, `dock`); ana: `agent:request`. Ana pencere durumu: `agent:state`.
+- Üst çubuk ortasında Sohbet/Ajan: `nova:ai-mode` (seç) + `nova:ai-mode-state` (geri bildirim). `AIAssistant llm` başlık/kip şeridini gizler, `.ai-llm` CSS'i okuma sütununu ortalar.
+- Eklentiler: `services/agentPlugins.ts` (localStorage `nova.agent.plugins.*`, `storage` olayıyla pencereler arası eşitleme), `composePluginInstructions` yönergeleri 880 karakterle sınırlayıp `ai:run` `instructions` alanına ekler (sunucu sınırı 1500). Kişisel veri yok; içerik yalnız yerel modele gider.

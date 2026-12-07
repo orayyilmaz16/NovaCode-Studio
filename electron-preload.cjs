@@ -235,6 +235,23 @@ contextBridge.exposeInMainWorld('electronAPI', {
       return () => ipcRenderer.removeListener('win:maximized', h);
     }
   },
+  // Ayrı Ajanlar penceresi (görev çubuğunda kendi öğesi). open/isOpen/onState ana pencere içindir; toMain/context/onRequest ajan penceresi içindir.
+  agentWin: {
+    open: () => ipcRenderer.invoke('agent:open'),
+    isOpen: () => ipcRenderer.invoke('agent:is-open'),
+    onState: (cb) => {
+      const h = (_e, v) => cb(!!v);
+      ipcRenderer.on('agent:state', h);
+      return () => ipcRenderer.removeListener('agent:state', h);
+    },
+    toMain: (kind, payload) => ipcRenderer.invoke('agent:to-main', kind, payload),
+    context: () => ipcRenderer.invoke('agent:context'),
+    onRequest: (cb) => {
+      const h = (_e, kind, data) => cb(kind, data);
+      ipcRenderer.on('agent:request', h);
+      return () => ipcRenderer.removeListener('agent:request', h);
+    }
+  },
   openFolderDialog: () => ipcRenderer.invoke('dialog:openFolder'),
   recentFolders: () => ipcRenderer.invoke('workspace:recent'),
   openRecentFolder: (folderPath) => ipcRenderer.invoke('workspace:open', folderPath),
