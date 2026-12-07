@@ -22,7 +22,7 @@ ok(/"id":"quickInputPosition"[^]*?"default":"top"[^]*?"optCenter"/.test(flat), '
 ok(/"id":"layoutDensity"[^]*?"default":"default"[^]*?"optCompact"/.test(flat), 'şema: layoutDensity default/compact');
 
 // App bağları
-ok((app.match(/\{aiButtonVisible && <button/g) || []).length === 1, 'App: başlıktaki tek yapay zekâ düğmesi aiButtonVisible ile gizlenir (sağ gruptaki kaldırıldı)');
+ok((app.match(/data-hidden=\{!aiButtonVisible\}/g) || []).length === 1, 'App: başlıktaki tek yapay zekâ düğmesi aiButtonVisible ile animasyonlu gizlenir (sağ gruptaki kaldırıldı)');
 ok(/\{menuBarVisible && <MenuBar/.test(app), 'App: menü çubuğu menuBarVisible ile gizlenir');
 ok(/<LayoutMenu/.test(app) && /layoutOpen/.test(app), 'App: pencere bağlı');
 ok(/aria-haspopup="dialog"/.test(app) && /aria-expanded=\{layoutOpen\}/.test(app), 'App: düzen düğmesi erişilebilir (haspopup/expanded)');
@@ -34,15 +34,15 @@ ok(/k === 'k'/.test(app) && /k === 'z'/.test(app) && /now - escAt < 600/.test(ap
 ok(/const activityBarVisible = activityBarSetting && !zen/.test(app) && /const statusBarVisible = statusBarSetting && !zen/.test(app), 'Zen: çubuklar kalıcı ayara dokunmadan gizlenir');
 ok(/centeredLayout && !split \? 'w-full max-w-\[1000px\] mx-auto'/.test(app), 'Ortalanmış düzen: bölünmüş görünümde uygulanmaz');
 ok(/dataset\.density = layoutDensity/.test(app) && /data-density="compact"/.test(css), 'Yoğunluk: html[data-density] ve CSS');
-ok(/centered=\{quickInputCenter\}/.test(app) && /centered \? 'top-\[28vh\]' : 'top-10'/.test(pal), 'Hızlı giriş konumu palete bağlı');
+ok(/centered=\{quickInputCenter\}/.test(app) && /centered \? 'top-\[28vh\]' : 'top-\[calc\(var\(--frame\)\+4px\)\]'/.test(pal), 'Hızlı giriş konumu palete bağlı');
 ok(/onReset=\{\(\) => \{[\s\S]*?'sidebarPosition', 'left'[\s\S]*?'menuBarVisible', true[\s\S]*?'layoutDensity', 'default'/.test(app), 'Sıfırla tüm düzen ayarlarını varsayılana döndürür');
 ok(/setSetting\('sidebarPosition', 'left'\)/.test(app) && /setSetting\('sidebarPosition', 'right'\)/.test(app), 'Kenar çubuğu konumu sol/sağ');
 ok(/disabled: !currentRootPath/.test(app), 'Panel satırı klasör yokken pasif');
 
 // LayoutMenu davranışı
-ok(/aria-modal="true"/.test(menu) && /role="listbox"/.test(menu) && /role="option"/.test(menu), 'LayoutMenu: erişilebilir roller (modal, listbox, option)');
+ok(/aria-modal="false"/.test(menu) && /role="listbox"/.test(menu) && /role="option"/.test(menu), 'LayoutMenu: erişilebilir roller (modal olmayan pencere, listbox, option)');
 for (const k of ['Escape', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter']) ok(menu.includes(`'${k}'`), `LayoutMenu: ${k} tuşu`);
-ok(/onMouseDown=\{onClose\}/.test(menu) && /stopPropagation/.test(menu), 'LayoutMenu: dışarı tıklayınca kapanır, içerik tıklaması kapatmaz');
+ok(/pointer-events-none/.test(menu) && /pointer-events-auto/.test(menu) && !/backdrop-filter/.test(css), 'LayoutMenu: arka plan bulanık değil ve tıklanabilir (modal olmayan), Esc ile kapanır');
 ok(/aria-checked/.test(menu) && /prev\.current/.test(menu), 'LayoutMenu: tik durumu ve odak geri verme');
 ok(/!flat\[i\]\.disabled/.test(menu), 'LayoutMenu: pasif satırlar atlanır');
 

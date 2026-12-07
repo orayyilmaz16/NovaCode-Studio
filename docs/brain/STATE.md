@@ -92,7 +92,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2865 |
+| `src/App.tsx` | 2869 |
 | `src/main.tsx` | 38 |
 | `src/types.ts` | 724 |
 
@@ -114,7 +114,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
-| `src/components/EditorArea.tsx` | 846 |
+| `src/components/EditorArea.tsx` | 876 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 1036 |
@@ -126,7 +126,7 @@
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |
-| `src/components/LayoutMenu.tsx` | 146 |
+| `src/components/LayoutMenu.tsx` | 163 |
 | `src/components/Logo.tsx` | 36 |
 | `src/components/Markdown.tsx` | 73 |
 | `src/components/McpActivity.tsx` | 29 |

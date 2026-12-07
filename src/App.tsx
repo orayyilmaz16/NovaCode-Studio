@@ -2323,14 +2323,14 @@ export function App() {
         </div>
 
         {/* Orta: VS Code komut merkezi gibi tek hap: solda arama / proje alanı, en sağda ayrı bölmede yapay zekâ paneli düğmesi */}
-        <div className="app-no-drag flex items-stretch min-w-9 w-9 @xl:w-[clamp(180px,24cqw,340px)] h-full rounded-[var(--frame-r)] float-card bg-nv-side border border-nv-border hover:border-white/[0.18] overflow-hidden">
+        <div className="cmd-pill app-no-drag flex items-stretch min-w-9 w-9 @xl:w-[clamp(180px,24cqw,340px)] h-7 self-center rounded-[var(--frame-r)] float-card bg-nv-side border border-nv-border overflow-hidden">
           <button
             onClick={() => { recordHabit('quickOpen'); setPalette(''); }}
             title={`${t('cpTitle')} (Ctrl+P)`}
             aria-label={t('cpTitle')}
-            className="flex-1 min-w-0 flex items-center justify-center gap-2 px-2 text-[12px] text-zinc-300 hover:bg-white/5 motion-press"
+            className="cmd-search flex-1 min-w-0 flex items-center justify-center gap-2 px-2.5 text-[12px] text-zinc-400"
           >
-            <Search size={13} className="text-zinc-400 @xl:text-zinc-500 shrink-0" />
+            <Search size={13} className="cmd-search-icon shrink-0" />
             <span className="hidden @xl:inline truncate min-w-0">
               {showLanding
                 ? t('actHome')
@@ -2338,21 +2338,25 @@ export function App() {
                   ? `${activeFile.name}${activeFile.isModified ? ' •' : ''}${projectName ? ` — ${projectName}` : ''}`
                   : projectName || 'NovaCode Studio'}
             </span>
+            <kbd className="cmd-kbd hidden @3xl:inline-flex ms-auto shrink-0">Ctrl P</kbd>
           </button>
-          {aiButtonVisible && <button
+          <button
             onClick={toggleAI}
             title={`${t('actAI')} (Ctrl+Shift+L)`}
             aria-label={t('actAI')}
             aria-pressed={aiOpen}
+            aria-hidden={!aiButtonVisible || undefined}
+            tabIndex={aiButtonVisible ? 0 : -1}
             data-active={aiOpen}
-            className={`hidden @xl:flex shrink-0 w-9 items-center justify-center border-s border-white/[0.09] motion-press ${aiOpen ? 'bg-indigo-500/25 text-indigo-100' : 'text-indigo-300 hover:bg-white/5 hover:text-indigo-100'}`}
+            data-hidden={!aiButtonVisible}
+            className={`ai-pill-btn hidden @xl:flex shrink-0 w-9 items-center justify-center border-s border-white/[0.09]`}
           >
             <Sparkles size={13} />
-          </button>}
+          </button>
         </div>
 
         <div className="flex items-center justify-end h-full shrink-0 justify-self-end rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side">
-        <div className="app-no-drag flex items-center justify-end gap-1.5 shrink-0 pe-1">
+        <div className="app-no-drag flex items-center justify-end gap-1.5 shrink-0 ps-1 pe-1">
           <div className="hdr-group hidden @3xl:inline-flex">
           <button onClick={handleOpenFolderDialog} title={`${t('openFolder')} (Ctrl+O)`} aria-label={t('openFolder')} className="hdr-btn">
             <FolderOpen size={15} />
@@ -2695,7 +2699,7 @@ export function App() {
         {!showLanding && showRightPanel === 'preview' && canPreview && (
           <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex border-s border-nv-border' : 'contents'}>
             <ResizeHandle direction="horizontal" title={t('tbPreview')} onResize={(d) => setPreviewWidth((w) => clamp(w - d, 320, 1200))} />
-            <div style={{ width: Math.min(previewWidth, compactRight ? vw - 56 : Math.round(vw * 0.5)) }} className="animate-fade-in h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden shrink-0 min-w-0">
+            <div style={{ width: Math.min(previewWidth, compactRight ? vw - 56 : Math.round(vw * 0.5)) }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden shrink-0 min-w-0">
               <LazyPanel><Preview
                 file={activeView}
                 rootPath={currentRootPath}
@@ -2711,7 +2715,7 @@ export function App() {
         {!showLanding && showRightPanel === 'ai' && (
           <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex border-s border-nv-border' : 'contents'}>
           <ResizeHandle direction="horizontal" title={t('aiTitle')} onResize={(d) => setAiWidth((w) => clamp(w - d, 300, 720))} />
-          <div style={{ width: Math.min(aiWidth, compactRight ? vw - 56 : Math.round(vw * 0.4)) }} className="animate-fade-in h-full rounded-[var(--frame-r)] float-card border border-nv-border overflow-hidden shrink-0 min-w-0">
+          <div style={{ width: Math.min(aiWidth, compactRight ? vw - 56 : Math.round(vw * 0.4)) }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border overflow-hidden shrink-0 min-w-0">
             <LazyPanel>
             <AIAssistant
               activeFile={activeView}

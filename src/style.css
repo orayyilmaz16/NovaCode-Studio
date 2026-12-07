@@ -436,6 +436,126 @@ button.status-item:hover {
   to { opacity: 1; transform: none; }
 }
 .animate-dialog { animation: dialogIn var(--dur-base) var(--ease-out-soft) both; }
+/* Düzeni özelleştir: arka perde belirir, kart yaylanarak iner, satırlar sırayla dolar, kapanışta geri çekilir */
+@keyframes lmBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lmBackdropOut { to { opacity: 0; } }
+@keyframes lmPanelIn {
+  from { opacity: 0; transform: translateY(-14px) scale(0.965); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lmPanelOut { to { opacity: 0; transform: translateY(-8px) scale(0.98); } }
+@keyframes lmRowIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+@keyframes lmCheckPop { from { opacity: 0; transform: scale(0.3) rotate(-25deg); } to { opacity: 1; transform: none; } }
+.lm-backdrop { animation: lmBackdropIn var(--dur-slow) ease both; }
+.lm-backdrop[data-closing="true"] { animation: lmBackdropOut var(--dur-base) ease both; }
+.lm-panel { animation: lmPanelIn var(--dur-slow) var(--ease-spring) both; transform-origin: top center; }
+.lm-backdrop[data-closing="true"] .lm-panel { animation: lmPanelOut var(--dur-base) var(--ease-inout) both; }
+.lm-row {
+  position: relative;
+  animation: lmRowIn var(--dur-slow) var(--ease-out-soft) both;
+  animation-delay: calc(min(var(--i, 0), 14) * 16ms + 60ms);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.lm-row::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 2px;
+  background: var(--color-indigo-400); transform: scaleY(0); opacity: 0;
+  transition: transform var(--dur-base) var(--ease-spring), opacity var(--dur-fast) ease;
+}
+.lm-row[data-sel="true"]::before { transform: scaleY(1); opacity: 1; }
+.lm-row:active:not([aria-disabled="true"]) { transform: scale(0.985); }
+.lm-check { animation: lmCheckPop var(--dur-base) var(--ease-spring) both; }
+.lm-row kbd { transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+/* Komut paleti: başlıktaki arama hapından yanlara ve aşağı genişler; kenarlık baştan sona görünür kalır */
+@keyframes cpExpand {
+  from { width: min(260px, 92vw); max-height: 28px; opacity: 0.55; }
+  to { width: min(600px, 92vw); max-height: calc(50vh + 90px); opacity: 1; }
+}
+.cp-panel {
+  border-color: color-mix(in srgb, var(--color-indigo-400) 42%, var(--color-nv-border));
+  animation: cpExpand var(--dur-slow) var(--ease-out-soft) backwards;
+}
+.cp-panel > * { animation: lmBackdropIn var(--dur-slow) ease backwards; }
+/* Sağ panel (YZ / önizleme): kenardan kayarak ve açılarak girer (yalnız görünüm; yerleşim anında oturur) */
+@keyframes sidePanelIn {
+  from { opacity: 0; transform: translateX(calc(28px * var(--pane-flip, 1))) scale(0.985); clip-path: inset(0 0 0 100% round var(--frame-r)); }
+  to { opacity: 1; transform: none; clip-path: inset(0 round var(--frame-r)); }
+}
+.animate-side-panel { animation: sidePanelIn var(--dur-enter) var(--ease-out-soft) backwards; }
+:dir(rtl) .animate-side-panel { --pane-flip: -1; }
+@media (prefers-reduced-motion: reduce) {
+  .cp-panel, .cp-panel > *, .animate-side-panel { animation: none; }
+}
+/* Boş ekran: açılışta logo yumuşakça belirir, başlık, ipucu ve düğmeler sırayla yukarı süzülür */
+@keyframes stageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.empty-stage { animation: lmBackdropIn var(--dur-enter) ease backwards; }
+.empty-stage > p, .empty-stage > div { animation: stageIn var(--dur-enter) var(--ease-out-soft) backwards; }
+.empty-stage > p:nth-of-type(1) { animation-delay: 60ms; }
+.empty-stage > p:nth-of-type(2) { animation-delay: 110ms; }
+.empty-stage > div { animation-delay: 160ms; }
+.empty-stage > div > button { animation: stageIn var(--dur-enter) var(--ease-out-soft) backwards; }
+.empty-stage > div > button:nth-child(1) { animation-delay: 200ms; }
+.empty-stage > div > button:nth-child(2) { animation-delay: 245ms; }
+.empty-stage > div > button:nth-child(3) { animation-delay: 290ms; }
+@media (prefers-reduced-motion: reduce) {
+  .empty-stage, .empty-stage > p, .empty-stage > div, .empty-stage > div > button { animation: none; }
+}
+/* Pasif (erişime kapalı) satır: koyu, soluk; üzerine gelince vurgu yok */
+.lm-row[aria-disabled="true"] { color: var(--color-zinc-600); opacity: 1; }
+.lm-row[aria-disabled="true"] > span:first-child { color: var(--color-zinc-700); }
+.lm-row[aria-disabled="true"] kbd { background: rgb(255 255 255 / 0.04); color: var(--color-zinc-600); }
+.lm-row[aria-disabled="true"][data-sel="true"] { background: transparent; }
+.lm-row[aria-disabled="true"][data-sel="true"]::before { opacity: 0; }
+/* Başlık hapı (arama + YZ): sade yüzey; üzerine gelince kenarlık vurgu rengine döner, odakta halka, basınca hafif çöker */
+.cmd-pill {
+  transition: border-color var(--dur-base) ease, transform var(--dur-base) var(--ease-out-soft);
+}
+.cmd-pill:hover { border-color: color-mix(in srgb, var(--color-indigo-400) 38%, var(--color-nv-border)); }
+.cmd-pill:focus-within { border-color: color-mix(in srgb, var(--color-indigo-400) 65%, transparent); }
+.cmd-pill:has(.cmd-search:active) { transform: scale(0.992); }
+.cmd-search {
+  position: relative;
+  transition: background-color var(--dur-base) ease, color var(--dur-base) ease;
+}
+.cmd-search:hover { background: color-mix(in srgb, var(--color-zinc-50) 6%, transparent); color: var(--color-zinc-100); }
+.cmd-search:active { background: color-mix(in srgb, var(--color-zinc-50) 10%, transparent); }
+.cmd-search:focus-visible { outline: none; background: color-mix(in srgb, var(--color-zinc-50) 6%, transparent); }
+.cmd-search-icon { color: var(--color-zinc-500); transition: color var(--dur-base) ease, transform var(--dur-base) var(--ease-spring); }
+.cmd-search:hover .cmd-search-icon { color: var(--color-indigo-300); transform: scale(1.14) rotate(-8deg); }
+.cmd-search:active .cmd-search-icon { transform: scale(0.9); }
+.cmd-kbd {
+  align-items: center; height: 18px; padding-inline: 6px; border-radius: 5px;
+  font: 500 10.5px/1 var(--font-sans, system-ui); letter-spacing: 0.02em;
+  color: var(--color-zinc-500); background: color-mix(in srgb, var(--color-zinc-50) 7%, transparent);
+  transition: background-color var(--dur-base) ease, color var(--dur-base) ease;
+}
+.cmd-search:hover .cmd-kbd { color: var(--color-zinc-300); background: color-mix(in srgb, var(--color-zinc-50) 12%, transparent); }
+.ai-pill-btn { color: var(--color-indigo-300); position: relative; }
+.ai-pill-btn:hover { background: color-mix(in srgb, var(--color-indigo-500) 16%, transparent); color: var(--color-indigo-100); }
+.ai-pill-btn:active { background: color-mix(in srgb, var(--color-indigo-500) 28%, transparent); }
+.ai-pill-btn:active svg { transform: scale(0.85); }
+.ai-pill-btn:focus-visible { outline: 2px solid var(--color-indigo-400); outline-offset: -2px; }
+.ai-pill-btn[data-active="true"] { background: color-mix(in srgb, var(--color-indigo-500) 26%, transparent); color: var(--color-indigo-100); }
+.ai-pill-btn[data-active="true"] svg { transform: rotate(0) scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .cmd-pill, .cmd-search, .cmd-search-icon, .cmd-kbd { transition: none; }
+}
+/* Başlık hapındaki YZ düğmesi: kapanırken genişlik, belirginlik ve simge birlikte küçülür */
+.ai-pill-btn {
+  overflow: hidden;
+  transition: width var(--dur-slow) var(--ease-inout), opacity var(--dur-base) ease,
+    border-width var(--dur-slow) var(--ease-inout), background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.ai-pill-btn svg { transition: transform var(--dur-slow) var(--ease-spring); }
+.ai-pill-btn:hover svg { transform: rotate(12deg) scale(1.12); }
+.ai-pill-btn[data-hidden="true"] { width: 0; opacity: 0; border-inline-start-width: 0; pointer-events: none; }
+.ai-pill-btn[data-hidden="true"] svg { transform: scale(0.3) rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .ai-pill-btn, .ai-pill-btn svg { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lm-backdrop, .lm-panel, .lm-row, .lm-check { animation: none !important; }
+}
+.lm-row[data-sel="true"] kbd { background: rgb(255 255 255 / 0.16); color: var(--color-zinc-50); }
 @keyframes drawStroke {
   from { stroke-dashoffset: 60; }
   to { stroke-dashoffset: 0; }

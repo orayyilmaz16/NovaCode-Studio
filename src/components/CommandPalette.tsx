@@ -118,7 +118,7 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
   return (
     <div className="fixed inset-0 z-[200]" onMouseDown={onClose}>
       <div
-        className={`animate-dialog absolute left-1/2 -translate-x-1/2 ${centered ? 'top-[28vh]' : 'top-10'} w-[min(600px,92vw)] rounded-[var(--r-lg)] border border-zinc-700 bg-nv-side shadow-2xl overflow-hidden`}
+        className={`cp-panel float-card absolute left-1/2 -translate-x-1/2 ${centered ? 'top-[28vh]' : 'top-[calc(var(--frame)+4px)]'} w-[min(600px,92vw)] rounded-[var(--r-lg)] border bg-nv-side overflow-hidden`}
         onMouseDown={(e) => e.stopPropagation()}
         role="dialog"
         aria-label={t('cpTitle')}
