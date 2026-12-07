@@ -555,3 +555,6 @@ Karar: `vite.config.ts` → `vite.config.mts`. Gerekçe: paket CommonJS (`"type"
 
 ## 07.12.2026 — Düzeni özelleştir penceresi VS Code tarzı (kurucu isteği)
 Karar: tek modal liste (`LayoutMenu`) ile görünürlük, kenar çubuğu konumu, hızlı giriş konumu, yoğunluk ve modlar (tam ekran, Zen, ortalanmış düzen) yönetilir. Yeni kalıcı ayarlar: `aiButtonVisible`, `menuBarVisible`, `centeredLayout`, `quickInputPosition`, `layoutDensity`; Zen ve tam ekran kalıcı değildir (açılışta kapalı). Tam ekran HTML Fullscreen API ile (F11; hata ayıklama duraklamadayken F11 "içine gir" kalır). Panel hizası ertelendi: terminal editör kartının içinde, ayrı yerleşim gerekir. Kişisel veri yok.
+
+## 07.12.2026 — Prettier worker'ı ES biçimi, sağ gruptaki YZ düğmesi kaldırıldı
+Karar: `vite.config.mts` içinde `worker: { format: 'es' }`; iife biçimi tüm Prettier eklentilerini tek 1,3 MB parçaya gömüyordu (issue #376 bütçe uyarısı). Artık worker 2 KB, eklentiler dile göre gecikmeli iner. Ayrıca kurucu isteğiyle başlığın sağ grubundaki (Düzeni özelleştir yanındaki) yapay zekâ düğmesi tamamen kaldırıldı; başlık ortasındaki düğme `aiButtonVisible` ile gizlenebilir kalır, panel Ctrl+Shift+L ile açılır.

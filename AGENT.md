@@ -154,6 +154,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 07.12.2026 (24): Issue #376 (Prettier worker bütçesi): `vite.config.mts` `worker.format: "es"` ile worker 1,3 MB → 2 KB, eklentiler dil başına gecikmeli parça. Başlığın sağ grubundaki YZ düğmesi kaldırıldı (testler güncel). tsc + check-bundle temiz.
 - 07.12.2026 (23): Düzeni özelleştir artık VS Code tarzı modal (`components/LayoutMenu.tsx`, satırlar App'te): görünürlük (menü/etkinlik/kenar/ikincil=yapay zekâ/panel/durum/yapay zekâ düğmesi), konum, hızlı giriş konumu, yoğunluk (`data-density`), tam ekran (F11, HTML Fullscreen), Zen (Ctrl+K Z, Esc Esc; kalıcı ayara dokunmaz), ortalanmış düzen. Yeni ayarlar: `aiButtonVisible`, `menuBarVisible`, `centeredLayout`, `quickInputPosition`, `layoutDensity`. Panel hizası (sol/sağ/ortala/yasla) yapılmadı: terminal editör kartının içinde. Test `layout-menu.test.cjs`; tsc/npm test temiz, dev tarayıcıda elle denendi. Paketli Electron'da denenmedi.
 - 07.12.2026 (22): `vite.config.ts` → `vite.config.mts` (Vite native configLoader uyarısı giderildi); referanslar (`check-version.mjs`, `index.html`, `types.ts`, `monacoShim.ts`) güncellendi. `vite build` temiz; dev sunucusu yeniden başlatılarak denenmedi.
 - 06.12.2026 (21): CodeQL #23 (`js/identity-replacement`): `obsidian-check.mjs` içindeki etkisiz `g.replace(/\.json$/, ".json")` kolu kaldırıldı, davranış aynı. Uyarı düzeltme `main`'e girip CodeQL yeniden taranınca kapanır; kapanış doğrulanmadı.

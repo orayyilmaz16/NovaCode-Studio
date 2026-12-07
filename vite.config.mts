@@ -34,6 +34,8 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version)
   },
+  // Prettier worker'ı ES modülü: eklentiler (babel, postcss, html, markdown, yaml) ayrı parçalara bölünür ve yalnız ilgili dilde iner (iife tek 1,3 MB parçaya gömüyordu).
+  worker: { format: 'es' },
   build: {
     rollupOptions: {
       output: {
