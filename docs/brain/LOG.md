@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 12:44 · auto/20261207-092529
+<!-- sig:c3JjL2NvbXBvbmVudHMvV2luZG93Q29udHJvbHMu -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
+- Kod (2): `src/components/WindowControls.tsx`, `src/style.css`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 12:40 · auto/20261207-092529
 <!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvV2lu -->
 - Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
@@ -274,11 +281,4 @@
 - Alan: [[explorer]], [[i18n]]
 - Kod (4): `src/components/FileTree.tsx`, `src/i18n/uiText.ts`, `scripts/tests/explorer-smart.test.cjs`, `src/services/explorerSmart.ts`
 - Belge (2): `CHANGELOG.md`, `docs/brain/actions/explorer.md`
-- Durum: ✓ belgelendi
-
-## 04.12.2026 12:46 · auto/20261204-094219
-<!-- sig:c3JjL2NvbXBvbmVudHMvVGVybWluYWwudHN4LHws -->
-- Alan: [[terminal]]
-- Kod (1): `src/components/Terminal.tsx`
-- Belge (2): `CHANGELOG.md`, `docs/brain/actions/terminal.md`
 - Durum: ✓ belgelendi

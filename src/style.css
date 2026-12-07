@@ -972,9 +972,9 @@ button.status-item:hover {
 .hdr-btn[aria-disabled="true"] { opacity: 0.35; cursor: default; }
 .hdr-btn[aria-disabled="true"]:hover { background: transparent; color: var(--color-zinc-400); }
 .hdr-btn svg { width: 14px; height: 14px; }
-/* Pencereli (tam ekran olmayan) görünüm: düğmeler, ayırıcılar, menü ve pencere denetimleri küçülür */
+/* Başlık ölçüleri pencereli, tam ekran ve tarayıcıda aynıdır (kurucu isteği, 07.12.2026): ince düğmeler, eşit boşluk */
 .mb-btn { height: 28px; padding-inline: 10px; font-size: 12px; }
-:root[data-win="windowed"], :root[data-density="compact"] {
+:root {
   .hdr-btn { width: 24px; height: 20px; }
   .hdr-btn svg { width: 13px; height: 13px; }
   .hdr-group { padding: 1px; gap: 1px; }

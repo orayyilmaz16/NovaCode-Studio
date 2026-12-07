@@ -21,7 +21,7 @@ export const WindowControls: React.FC = () => {
   if (!wc || api?.platform === 'darwin') return null;
 
   return (
-    <div className="flex items-center gap-0.5 shrink-0 h-full pe-1">
+    <div className="flex items-center shrink-0 h-full pe-1" style={{ gap: 'clamp(3px, 0.45vw, 8px)' }}>
       <button onClick={() => void wc.minimize()} title={t('wcMinimize')} aria-label={t('wcMinimize')} className={`${base}`}>
         <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden><path d="M0 5.5h10" {...glyph} /></svg>
       </button>

@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 07.12.2026 (27): Başlık ölçüleri (düğme 24×20, grup, ayırıcı, pencere düğmesi, menü düğmesi) pencereli görünümle aynı ve tüm modlarda geçerli (`:root`, `data-win` ayrımı kalktı). Paketli Electron'da gözle doğrulanmadı.
 - 07.12.2026 (26): Başlık düğmeleri tam ekran/tarayıcıda küçüldü: `.hdr-btn` 26×22 (svg 14), pencere düğmeleri 40×22, sağ kutu `py-1`; üst/alt/yan boşluk eşit. Paketli Electron'da gözle doğrulanmadı.
 - 07.12.2026 (25): Başlık pencere düğmeleri (`WindowControls.tsx`) çerçeveye yapışık tam boy yerine 44×26 yuvarlak ve içeride (pencereli 34×22); `.hdr-group` yarıçapı `--frame-r - 2px`. Paketli Electron'da gözle doğrulanmadı (tarayıcıda düğmeler yok). tsc/test temiz.
 - 07.12.2026 (24): Başlık sağ kutusu: iç gri düğme grubu ile dış çerçeve arası boşluk (`py-[3px] ps-1.5 pe-1.5 gap-2`); `markWindowed` tam ekranda pencereli saymaz + `fullscreenchange` dinler; sıkı yoğunlukta başlık düğmeleri küçülür. Düğme boyutları değişmedi. tsc/test temiz.
