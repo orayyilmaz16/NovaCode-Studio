@@ -36,7 +36,16 @@ const keys = (s: string) => s.split('+');
  * VS Code "Düzeni Özelleştir" penceresi: ok tuşlarıyla gezilen, Enter/Boşluk ile uygulanan, açık kalan liste.
  * Satırlar App'te kurulur (ayar/durum bağları orada); bu bileşen yalnız sunum ve klavye davranışıdır.
  */
-export function LayoutMenu({ sections, onReset, onClose }: Props) {
+export function LayoutMenu({ sections, onReset, onClose: onCloseNow }: Props) {
+  const [closing, setClosing] = useState(false);
+  const timer = useRef<number>(0);
+  // Kapanış animasyonu: önce geri çekilir, sonra gerçekten kapanır
+  const onClose = () => {
+    if (closing) return;
+    setClosing(true);
+    timer.current = window.setTimeout(onCloseNow, 150);
+  };
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const flat = useMemo(() => sections.flatMap((s) => s.rows), [sections]);
   const [sel, setSel] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
@@ -79,14 +88,14 @@ export function LayoutMenu({ sections, onReset, onClose }: Props) {
 
   let idx = -1;
   return (
-    <div className="fixed inset-0 z-[210] app-no-drag" onMouseDown={onClose}>
+    <div className="lm-backdrop fixed inset-0 z-[210] app-no-drag" data-closing={closing} onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={t('layoutCustomize')}
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
-        className="animate-dialog absolute left-1/2 -translate-x-1/2 top-10 w-[min(600px,94vw)] max-h-[calc(100vh-80px)] flex flex-col rounded-[var(--r-lg)] border border-nv-border bg-nv-side shadow-2xl overflow-hidden text-[13px] text-zinc-200"
+        className="lm-panel float-card absolute left-1/2 -translate-x-1/2 top-10 w-[min(600px,94vw)] max-h-[calc(100vh-80px)] flex flex-col rounded-[var(--r-lg)] border border-nv-border bg-nv-side overflow-hidden text-[13px] text-zinc-200"
       >
         <div className="relative flex items-center justify-center h-10 shrink-0 border-b border-white/[0.08]">
           <span className="font-medium text-zinc-100">{t('layoutCustomize')}</span>
@@ -117,14 +126,14 @@ export function LayoutMenu({ sections, onReset, onClose }: Props) {
                     aria-disabled={r.disabled || undefined}
                     data-sel={on}
                     title={r.hint}
+                    style={{ '--i': i } as React.CSSProperties}
                     onMouseMove={() => { if (!on && !r.disabled) setSel(i); }}
                     onClick={() => activate(i)}
-                    className={`flex items-center gap-2 mx-1 px-2 h-7 rounded cursor-default ${r.disabled ? 'opacity-40' : ''} ${on ? 'bg-indigo-500/30 text-zinc-50' : ''}`}
+                    className={`lm-row flex items-center gap-2 mx-1 px-2 h-8 rounded-md cursor-default ${r.disabled ? 'opacity-40' : ''} ${on ? 'bg-indigo-500/25 text-zinc-50' : ''}`}
                   >
                     <span className="w-4 shrink-0 flex items-center justify-center text-zinc-300">{r.icon}</span>
                     <span className="truncate min-w-0">{r.label}</span>
-                    {r.kind === 'radio' && r.checked && <Check size={14} className="shrink-0 text-indigo-300" />}
-                    {r.kind === 'toggle' && r.checked && <Check size={14} className="shrink-0 text-indigo-300" />}
+                    {r.kind !== 'action' && r.checked && <Check size={14} className="lm-check shrink-0 text-indigo-300" />}
                     <span className="flex-1" />
                     {ri === 0 && <span className="text-[11.5px] text-zinc-500 shrink-0 truncate max-w-[45%]">{sec.caption}</span>}
                     {r.shortcut && (

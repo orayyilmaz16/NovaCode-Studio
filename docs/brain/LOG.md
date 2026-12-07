@@ -3,6 +3,27 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 07.12.2026 12:12 · main
+<!-- sig:c2NyaXB0cy90ZXN0cy9sYXlvdXQtbWVudS50ZXN0 -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
+- Kod (4): `scripts/tests/layout-menu.test.cjs`, `src/App.tsx`, `src/components/LayoutMenu.tsx`, `src/style.css`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
+## 07.12.2026 12:11 · main
+<!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvTGF5 -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
+- Kod (3): `src/App.tsx`, `src/components/LayoutMenu.tsx`, `src/style.css`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
+## 07.12.2026 12:09 · auto/20261207-080840
+<!-- sig:c3JjL0FwcC50c3gsfCxBR0VOVC5tZCxDSEFOR0VM -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `src/App.tsx`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
 ## 07.12.2026 11:00 · main
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsc2NyaXB0cy90ZXN0 -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/search-palette|search-palette]], [[actions/i18n|i18n]], [[actions/settings|settings]], [[actions/motion|motion]]
@@ -260,25 +281,4 @@
 - Alan: [[security-kvkk]], [[terminal]], [[i18n]], [[ui-design]], [[testing]]
 - Kod (9): `electron-main.cjs`, `electron-preload.cjs`, `src/components/Terminal.tsx`, `src/i18n/uiTextDev.ts`, `src/types.ts`, `electron-ports.cjs`, `scripts/tests/ports.test.cjs`, `src/components/PortsPanel.tsx`, `src/services/ports.ts`
 - Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/terminal.md`
-- Durum: ✓ belgelendi
-
-## 04.12.2026 11:24 · auto/20261204-081230
-<!-- sig:ZWxlY3Ryb24tYWkuY2pzLGVsZWN0cm9uLWRlYnVn -->
-- Alan: [[actions/ai-assistant|ai-assistant]], [[debugging]], [[security-kvkk]], [[ui-design]], [[i18n]]
-- Kod (11): `electron-ai.cjs`, `electron-debug.cjs`, `electron-preload.cjs`, `src/components/DebugPanel.tsx`, `src/components/TestPanel.tsx`, `src/i18n/uiTextDev.ts`, `src/types.ts`, `scripts/tests/debug-ai.test.cjs`, `src/components/AiExplain.tsx`, `src/services/debugAi.ts`, `src/services/panelSections.ts`
-- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/debugging.md`
-- Durum: ✓ belgelendi
-
-## 04.12.2026 11:12 · main
-<!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvQUlB -->
-- Alan: [[ui-design]], [[actions/ai-assistant|ai-assistant]], [[testing]]
-- Kod (3): `src/App.tsx`, `src/components/AIAssistant.tsx`, `scripts/tests/press-guard.test.cjs`
-- Belge (3): `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/motion.md`
-- Durum: ✓ belgelendi
-
-## 04.12.2026 10:48 · main
-<!-- sig:c3JjL2NvbXBvbmVudHMvQ2hhdFNlc3Npb25zLnRz -->
-- Alan: [[ui-design]], [[i18n]]
-- Kod (2): `src/components/ChatSessions.tsx`, `src/i18n/uiTextAi.ts`
-- Belge (2): `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
 - Durum: ✓ belgelendi

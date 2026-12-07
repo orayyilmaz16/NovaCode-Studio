@@ -809,35 +809,65 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
           />
           </div>
         ) : (
-          <div className="animate-fade-in flex flex-col items-center justify-center h-full text-zinc-500 text-sm px-6 select-none">
-            <Logo size={72} animated shadow className="mb-5" />
-            <p className="text-zinc-300 text-lg font-light tracking-wide mb-1">NovaCode Studio</p>
-            <p className="text-center max-w-md mb-6">{t('emptyHint')}</p>
-            <div className="flex flex-col gap-1.5 w-full max-w-xs">
-              {onOpenFolder && (
-                <button onClick={onOpenFolder} className="group motion-press flex items-center gap-3 px-3 h-8 rounded text-zinc-300 hover:bg-nv-hover">
-                  <FolderOpen size={15} className="text-indigo-400" />
-                  <span className="flex-1 text-left">{t('openFolder')}</span>
-                  <kbd className="motion-hint px-1.5 rounded bg-zinc-800 text-[11px] text-zinc-400 font-mono">Ctrl+O</kbd>
-                </button>
-              )}
-              {onOpenFiles && (
-                <button onClick={onOpenFiles} className="group motion-press flex items-center gap-3 px-3 h-8 rounded text-zinc-300 hover:bg-nv-hover">
-                  <FileCode size={15} className="text-indigo-400" />
-                  <span className="flex-1 text-left">{t('openFiles')}</span>
-                  <kbd className="motion-hint px-1.5 rounded bg-zinc-800 text-[11px] text-zinc-400 font-mono">Ctrl+Shift+O</kbd>
-                </button>
-              )}
-              {onNewFile && (
-                <button onClick={onNewFile} className="group motion-press flex items-center gap-3 px-3 h-8 rounded text-zinc-300 hover:bg-nv-hover">
-                  <FilePlus size={15} className="text-indigo-400" />
-                  <span className="flex-1 text-left">{t('newFile')}</span>
-                  <kbd className="motion-hint px-1.5 rounded bg-zinc-800 text-[11px] text-zinc-400 font-mono">Ctrl+N</kbd>
-                </button>
-              )}
-            </div>
-          </div>
+          <EmptyView onOpenFolder={onOpenFolder} onOpenFiles={onOpenFiles} onNewFile={onNewFile} />
         )}
+      </div>
+    </div>
+  );
+};
+
+/** Boş ekran (dosya yokken): sağ panel açılıp kapanınca ya da kenar çubuğu değişince içerik yeni ortasına süzülür, öğeler sırayla belirir */
+const EmptyView: React.FC<{ onOpenFolder?: () => void; onOpenFiles?: () => void; onNewFile?: () => void }> = ({ onOpenFolder, onOpenFiles, onNewFile }) => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof ResizeObserver === 'undefined') return;
+    let last = root.clientWidth;
+    const ro = new ResizeObserver(() => {
+      const w = root.clientWidth;
+      const delta = last - w;
+      last = w;
+      // Küçük farklar (sürükleyerek boyutlandırma) animasyonsuz; panel açılış/kapanışı gibi sıçramalar süzülür
+      if (Math.abs(delta) < 48 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const dur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-enter')) || 380;
+      stageRef.current?.animate(
+        [{ transform: `translateX(${delta / 2}px)` }, { transform: 'translateX(0)' }],
+        { duration: dur, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      );
+    });
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={rootRef} className="flex flex-col items-center justify-center h-full text-zinc-500 text-sm px-6 select-none overflow-hidden">
+      <div ref={stageRef} className="empty-stage flex flex-col items-center w-full">
+          <Logo size={72} animated shadow className="mb-5" />
+          <p className="text-zinc-300 text-lg font-light tracking-wide mb-1">NovaCode Studio</p>
+          <p className="text-center max-w-md mb-6">{t('emptyHint')}</p>
+          <div className="flex flex-col gap-1.5 w-full max-w-xs">
+            {onOpenFolder && (
+              <button onClick={onOpenFolder} className="group motion-press flex items-center gap-3 px-3 h-8 rounded text-zinc-300 hover:bg-nv-hover">
+                <FolderOpen size={15} className="text-indigo-400" />
+                <span className="flex-1 text-left">{t('openFolder')}</span>
+                <kbd className="motion-hint px-1.5 rounded bg-zinc-800 text-[11px] text-zinc-400 font-mono">Ctrl+O</kbd>
+              </button>
+            )}
+            {onOpenFiles && (
+              <button onClick={onOpenFiles} className="group motion-press flex items-center gap-3 px-3 h-8 rounded text-zinc-300 hover:bg-nv-hover">
+                <FileCode size={15} className="text-indigo-400" />
+                <span className="flex-1 text-left">{t('openFiles')}</span>
+                <kbd className="motion-hint px-1.5 rounded bg-zinc-800 text-[11px] text-zinc-400 font-mono">Ctrl+Shift+O</kbd>
+              </button>
+            )}
+            {onNewFile && (
+              <button onClick={onNewFile} className="group motion-press flex items-center gap-3 px-3 h-8 rounded text-zinc-300 hover:bg-nv-hover">
+                <FilePlus size={15} className="text-indigo-400" />
+                <span className="flex-1 text-left">{t('newFile')}</span>
+                <kbd className="motion-hint px-1.5 rounded bg-zinc-800 text-[11px] text-zinc-400 font-mono">Ctrl+N</kbd>
+              </button>
+            )}
+          </div>
       </div>
     </div>
   );

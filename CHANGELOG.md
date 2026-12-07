@@ -4,7 +4,21 @@
 
 ### tr
 
+- [fix] **Başlık sağ grubu hizası:** Klasör aç düğmesi sağ üstteki çerçevenin sol kenarına yapışıyordu; gruba iç boşluk eklendi.
+- [improve] **Düzeni özelleştir penceresi daha canlı:** Pencere yaylanarak açılıp yumuşakça kapanır, satırlar sırayla belirir, seçili satırda vurgu şeridi ve tik işaretinde pop animasyonu var; "azaltılmış hareket" ayarına uyar.
+- [improve] **Pasif satırlar koyu, YZ düğmesi yumuşak kapanır:** Düzeni özelleştir'de erişime kapalı satırlar artık koyu ve vurgusuz görünür. Başlıktaki yapay zekâ düğmesi kapatılırken genişliği, belirginliği ve simgesiyle birlikte küçülerek kaybolur, açılırken geri gelir.
+- [improve] **Arama kutusu ve YZ düğmesi yenilendi:** Başlıktaki hap üzerine gelince kenarlığı vurgu rengine döner, odakta halka çıkar, basınca hafifçe çöker. Arama simgesi yaylanarak büyür, geniş pencerede Ctrl P ipucu görünür. YZ düğmesi hover/basma/açık durumlarında yumuşak mavi dolgu ve simge hareketi alır.
+- [improve] **Arama hapı inceldi, panel ve palet animasyonlu:** Başlıktaki arama kutusu ve YZ düğmesi normal yüksekliğe indi. Arama kutusuna basınca komut paleti hapın bulunduğu yerden yanlara ve aşağı genişleyerek açılır, kenarlığı belirgindir. YZ ve önizleme paneli sağ kenardan kayarak girer.
+- [improve] **Boş ekran geçişi:** Proje açık değilken ortadaki logo ve düğmeler, yapay zekâ ya da önizleme paneli açılıp kapanınca yeni ortaya süzülür; açılışta öğeler sırayla belirir.
+
 ### en
+
+- [fix] **Title bar right group alignment:** The Open folder button sat flush against the left edge of the top-right frame; padding was added to the group.
+- [improve] **Livelier Customize layout dialog:** It springs open and fades out smoothly, rows appear in sequence, the selected row gets an accent bar and checkmarks pop in; respects "reduce motion".
+- [improve] **Dark disabled rows, smoother AI button hide:** Unavailable rows in Customize layout now look dark and without highlight. The title bar AI button shrinks, fades and spins its icon away when turned off, and returns the same way.
+- [improve] **Refreshed search box and AI button:** The title bar pill's border turns to the accent on hover, shows a ring on focus and dips slightly on press. The search icon springs larger, and a Ctrl P hint shows on wide windows. The AI button gets a soft blue fill and icon motion on hover, press and active.
+- [improve] **Slimmer search pill, animated panel and palette:** The title bar search box and AI button are back to a normal height. Clicking search expands the command palette from the pill sideways and down with a clear border. The AI and preview panels slide in from the right edge.
+- [improve] **Empty screen transition:** With no project open, the centered logo and buttons glide to the new center when the AI or preview panel opens or closes, and items fade in one after another.
 
 ## 1.19.13 - 07.12.2026
 <!-- level: patch -->
