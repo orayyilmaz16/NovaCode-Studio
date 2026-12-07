@@ -161,7 +161,7 @@
     "electron-updater": "6.8.11",
     "lib0": "0.2.120",
     "lucide-react": "^1.87.0",
-    "material-icon-theme": "^5.40.0",
+    "material-icon-theme": "^5.41.0",
     "monaco-editor": "^0.58.0",
     "prettier": "^3.10.1",
     "react": "^19.3.1",
