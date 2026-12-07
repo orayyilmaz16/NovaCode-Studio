@@ -558,3 +558,6 @@ Karar: tek modal liste (`LayoutMenu`) ile görünürlük, kenar çubuğu konumu,
 
 ## 07.12.2026 — Prettier worker'ı ES biçimi, sağ gruptaki YZ düğmesi kaldırıldı
 Karar: `vite.config.mts` içinde `worker: { format: 'es' }`; iife biçimi tüm Prettier eklentilerini tek 1,3 MB parçaya gömüyordu (issue #376 bütçe uyarısı). Artık worker 2 KB, eklentiler dile göre gecikmeli iner. Ayrıca kurucu isteğiyle başlığın sağ grubundaki (Düzeni özelleştir yanındaki) yapay zekâ düğmesi tamamen kaldırıldı; başlık ortasındaki düğme `aiButtonVisible` ile gizlenebilir kalır, panel Ctrl+Shift+L ile açılır.
+
+## 07.12.2026 — Başlık düğmelerinde iç boşluk (kurucu isteği)
+Karar: başlık sağ kutusundaki gri düğme grupları ve pencere denetimleri dış çerçeveye yapışmaz; yuvarlak ve içeride durur (düğme boyutu büyütülmedi). Gerekçe: tam boy hover dolgusu çerçeveye taşıyor görünüyordu.
