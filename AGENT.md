@@ -4,9 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.19.13** (patch, 07.12.2026) · notlar `release-notes/v1.19.13.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- İyileştirmeler: Biçimlendirme daha hafif yüklenir
-- İyileştirmeler: Başlık sadeleşti
+**Son sürüm v1.20.0** (minor, 07.12.2026) · notlar `release-notes/v1.20.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: Başlık sağ grubu hizası
+- İyileştirmeler: Düzeni özelleştir penceresi daha canlı
+- İyileştirmeler: Pasif satırlar koyu, YZ düğmesi yumuşak kapanır
+- İyileştirmeler: Arama kutusu ve YZ düğmesi yenilendi
+- İyileştirmeler: Arama hapı inceldi, panel ve palet animasyonlu
+- … ve 2 madde daha (`release-notes/v1.20.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)

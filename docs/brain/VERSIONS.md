@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.20.0 | 07.12.2026 | minor | 1 fix, 6 improved: Title bar right group alignment | [v1.20.0](../../release-notes/v1.20.0.md) |
 | v1.19.13 | 07.12.2026 | patch | 2 improved: Formatting loads lighter | [v1.19.13](../../release-notes/v1.19.13.md) |
 | v1.19.12 | 07.12.2026 | patch | 1 fix: Full screen works | [v1.19.12](../../release-notes/v1.19.12.md) |
 | v1.19.11 | 07.12.2026 | patch | 1 new, 1 improved: Customize layout | [v1.19.11](../../release-notes/v1.19.11.md) |
