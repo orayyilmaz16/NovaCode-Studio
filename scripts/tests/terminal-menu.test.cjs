@@ -130,5 +130,13 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(css2.includes('min(var(--ai-w), 82%)') && css2.includes('min(calc(var(--ai-w) + 32px), 88%)'), 'sohbet sütunu pencere modunda en çok %82/%88');
   }
 
+  {
+    const ex = read('src/services/exclusiveMenu.ts');
+    ok(ex.includes('nova:menu-open') && ex.includes('dispatchEvent'), 'exclusiveMenu: açılan menü diğerlerini kapatır');
+    for (const f of ['ModelMenu', 'ThinkingMenu', 'LocationPicker']) ok(read('src/components/' + f + '.tsx').includes('useExclusiveMenu('), f + ': tek açık menü kuralı');
+    const mm = read('src/components/ModelMenu.tsx') + read('src/components/ThinkingMenu.tsx');
+    ok(!mm.includes('inset-x-0') && mm.includes('max-h-[min(45vh'), 'menüler: tam genişlik/70vh taşması yok');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Brain, Check } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
+import { useExclusiveMenu } from '../services/exclusiveMenu';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 
 // Yapay zekâ panelinde düşünme seviyesi + yanıt uzunluğu (token) menüsü. Etkin modun (Sohbet/Ajan) ayarını doğrudan değiştirir.
@@ -42,6 +43,7 @@ const Section: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 export const ThinkingMenu: React.FC<Props> = ({ level, onLevel, maxTokens, onMaxTokens, agent, disabled }) => {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  useExclusiveMenu(open, () => setOpen(false));
   const cur = LEVELS.find((l) => l.id === level) ?? LEVELS[1];
   const autoCur = agent ? AUTONOMY.find((a) => a.id === agent.autonomy) ?? AUTONOMY[0] : null;
 
@@ -79,7 +81,7 @@ export const ThinkingMenu: React.FC<Props> = ({ level, onLevel, maxTokens, onMax
       </button>
 
       {open && (
-        <div role="dialog" aria-label={t('aiThinkingLevel')} className="animate-menu absolute bottom-full start-0 mb-1.5 z-30 w-[min(268px,100%)] max-h-[min(70vh,460px)] overflow-y-auto rounded-xl border border-zinc-700/80 bg-zinc-900 p-1.5">
+        <div role="dialog" aria-label={t('aiThinkingLevel')} className="animate-menu absolute bottom-full start-0 mb-1.5 z-30 w-[min(268px,100%)] max-h-[min(45vh,460px)] overflow-y-auto rounded-xl border border-zinc-700/80 bg-zinc-900 p-1.5">
           <Section>{t('aiThinkingLevel')}</Section>
           {LEVELS.map((l) => (
             <button

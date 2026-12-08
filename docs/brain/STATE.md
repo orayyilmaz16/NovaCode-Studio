@@ -136,7 +136,7 @@
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |
 | `src/components/LayoutMenu.tsx` | 168 |
-| `src/components/LocationPicker.tsx` | 151 |
+| `src/components/LocationPicker.tsx` | 153 |
 | `src/components/Logo.tsx` | 36 |
 | `src/components/Markdown.tsx` | 73 |
 | `src/components/McpActivity.tsx` | 29 |
@@ -146,7 +146,7 @@
 | `src/components/McpSettings.tsx` | 338 |
 | `src/components/Menu.tsx` | 115 |
 | `src/components/MenuBar.tsx` | 103 |
-| `src/components/ModelMenu.tsx` | 83 |
+| `src/components/ModelMenu.tsx` | 85 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PortsPanel.tsx` | 152 |
 | `src/components/Preview.tsx` | 372 |
@@ -167,7 +167,7 @@
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 730 |
 | `src/components/TestPanel.tsx` | 219 |
-| `src/components/ThinkingMenu.tsx` | 146 |
+| `src/components/ThinkingMenu.tsx` | 148 |
 | `src/components/TimelinePanel.tsx` | 151 |
 | `src/components/TrustDialog.tsx` | 54 |
 | `src/components/UpdateDialog.tsx` | 157 |
@@ -197,6 +197,7 @@
 | `src/services/editorBridge.ts` | 198 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/environments.ts` | 63 |
+| `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/formatConfig.ts` | 89 |
@@ -384,7 +385,7 @@
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/term.test.cjs` | 74 |
-| `scripts/tests/terminal-menu.test.cjs` | 134 |
+| `scripts/tests/terminal-menu.test.cjs` | 142 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 126 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |

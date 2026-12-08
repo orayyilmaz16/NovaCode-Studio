@@ -612,3 +612,6 @@ Karar: terminal ve şerit bölümleri jeton tabanlı açılıp kapanır (`data-o
 
 ## 08.12.2026 — Sohbet sütunu yüzde tavanı, canlı şema
 Karar: pencere modunda sohbet/yazma alanı piksel yerine yüzde tavanıyla daralır; karşılama şeması etkileşimli ayrı bileşen oldu. Yeni metin yok (i18n etkilenmez).
+
+## 08.12.2026 — Tek açık menü
+Karar: yazma alanındaki açılır menüler olay tabanlı `useExclusiveMenu` ile karşılıklı kapanır; boyut tavanı konuldu. Gerekçe: pencere modunda iki menü üst üste biniyor ve taşıyordu.

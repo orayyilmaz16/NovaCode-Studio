@@ -4,6 +4,7 @@
 
 ### tr
 
+- [fix] **Açılır menüler üst üste binmez:** Düşünme, model ve konum menüleri aynı anda yalnız biri açık kalır; model menüsü tam genişlik yerine en çok 340 px, tüm menüler en çok %45 yükseklikte kayar (pencere modunda taşma giderildi).
 - [improve] **Daha dar sohbet sütunu ve canlı karşılama şeması:** Pencere modunda sohbet ve yazma alanı artık en çok %82–88 genişlikte kalır. Editör penceresi → Agent Window şeması büyüdü, içi dolu (Sohbet/Dosyalar/Terminal bölmeleri); üzerine gelince büyür, tıklayınca bölmeler sırayla vurgulanır, kendi kendine de döner.
 - [improve] **Terminal ve liste geçişleri, daha duyarlı pencere:** Alt/yan terminal açılırken kapanırken solup kayar; sol şeritteki Konuşmalar ve Biten işler listesi yumuşakça açılıp kapanır. Sohbet sütunu pencere modunda daralır, şeritler kapsayıcı genişliğine göre kademeli boyutlanır (azaltılmış hareket desteklenir).
 - [improve] **Alt terminal sağ panelin altına da uzanır:** Terminal açılınca sohbet ve sağ panelin (Dosyalar/Değişiklikler) ALTINDA tam genişlikte açılır (VS Code gibi); sağ panel kısalır ve içeriği kendi içinde kayar.
@@ -64,6 +65,7 @@
 
 ### en
 
+- [fix] **Dropdown menus no longer overlap:** Only one of the thinking, model and location menus stays open; the model menu is capped at 340 px instead of full width and all menus scroll within 45% height (windowed overflow fixed).
 - [improve] **Narrower chat column and a live welcome diagram:** In windowed mode the chat and composer stay within 82–88% width. The Editor window → Agent Window diagram is larger and richer (Chat/Files/Terminal panes); it grows on hover, highlights panes on click, and cycles by itself.
 - [improve] **Terminal and list transitions, more responsive window:** The bottom/side terminal fades and slides when opening or closing; the Chats and Done lists in the left rail expand and collapse smoothly. The chat column narrows in windowed mode and rails size progressively by container width (reduced motion respected).
 - [improve] **Bottom terminal spans under the right panel too:** When opened, the terminal now spans the full width BELOW both the chat and the right panel (Files/Changes), like VS Code; the right panel gets shorter and scrolls inside.

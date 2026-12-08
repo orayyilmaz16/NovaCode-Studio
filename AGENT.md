@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (58): Menü çakışması: `exclusiveMenu.ts` ile ModelMenu/ThinkingMenu/LocationPicker tek açık; model menüsü `start-0 w-[min(340px,100%)]`, max-h 45vh. Test: terminal-menu.
 - 08.12.2026 (57): Sohbet sütunu/yazma alanı yüzde tavanı (`style.css` `.ai-llm`); karşılama şeması `AgentHeroDiagram.tsx` (etkileşimli, `.aw-hero*`). Testler: terminal-menu, location-picker.
 - 08.12.2026 (56): Agent Window: terminal (`.aw-term`/`.aw-term-side` `data-open`) ve `RailSection` (`.rail-collapse` grid 0fr→1fr, `inert`) açılıp kapanırken jetonlu geçiş; sol/sağ şerit ve hero sütunu kapsayıcı sorgularıyla kademeli, `.ai-llm` dar kapsayıcıda daralır. Test: terminal-menu.
 - 08.12.2026 (55): Alt terminal artık ana kartın içinde değil: `AgentWindow.tsx` içinde [orta + yan terminal + sağ panel + simge listesi] sarmalayıcıda, alt terminal (`aw-term aw-card`) bunların altında tam genişlikte; sağ panel kısalınca `overflow-y-auto` ile kayar. CSS `.aw-body > .aw-rail` → `.aw-body .aw-rail` (torun). terminal-menu testine 3 kontrol. tsc + build temiz, elle görsel doğrulama yok.

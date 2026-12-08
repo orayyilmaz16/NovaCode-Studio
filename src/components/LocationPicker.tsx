@@ -3,6 +3,7 @@ import { Check, ChevronRight, Cloud, Globe, ExternalLink, FolderOpen, Monitor, N
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAi';
 import '../i18n/uiTextDev';
+import { useExclusiveMenu } from '../services/exclusiveMenu';
 import { getRecentFolders, type RecentFolder } from '../services/recentFolders';
 import { buildEnvironmentItems, CODESPACES_URL, disabledKey, githubDevUrl, type EnvItem } from '../services/environments';
 
@@ -41,6 +42,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
   const [menuKind, setMenuKind] = useState<'env' | 'folder' | null>(null);
   const open = menuKind !== null;
   const setOpen = (v: boolean) => { if (!v) setMenuKind(null); };
+  useExclusiveMenu(menuKind !== null, () => setMenuKind(null));
   const [recent, setRecent] = useState<RecentFolder[]>([]);
   const [distros, setDistros] = useState<string[]>([]);
   const [repoFullName, setRepoFullName] = useState<string | null>(null);
@@ -97,7 +99,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
 
   const BTN = 'inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 border-zinc-700/80 bg-nv-input/50 px-3 h-8 text-[12px] text-zinc-400 hover:text-zinc-200 motion-press';
   const toggle = (k: 'env' | 'folder') => setMenuKind((v) => (v === k ? null : k));
-  const MENU = 'absolute start-0 bottom-full mb-1 z-40 w-[min(320px,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto rounded-lg border border-zinc-700 bg-zinc-900 float-card py-1';
+  const MENU = 'absolute start-0 bottom-full mb-1 z-40 w-[min(320px,calc(100vw-2rem))] max-h-[45vh] overflow-y-auto rounded-lg border border-zinc-700 bg-zinc-900 float-card py-1';
 
   return (
     <div ref={wrap} className="relative mb-[-1px] ms-2 flex max-w-[calc(100%-1rem)] items-end gap-1">
