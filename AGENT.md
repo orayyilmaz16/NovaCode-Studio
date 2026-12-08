@@ -159,6 +159,10 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (71): Agent Window alt panelinde Terminal/Çıktı sekmeleri arasına `.aw-tab-sep` dikey ayırıcı eklendi.
+- 08.12.2026 (70): Bölüm açılırken scrollbar titremesi giderildi (`RailSection` `data-settled` + gutter); Yeni oturum ve Otomasyonlar düğmeleri yeniden tasarlandı (`aw-new`/`aw-nav`). tsc/build/agent-window testi temiz; gerçek pencerede görsel kontrol yapılmadı.
+- 08.12.2026 (69): Sol şerit Sohbetler/Biten işlemler yeniden tasarlandı (`RailSection` + `rs-*` CSS), sohbetler tarih gruplu (`groupChats`, mevcut `aiGroup*` anahtarları, test OTHER listesine eklendi). tsc/build/agent-window testi temiz; gerçek pencerede görsel kontrol yapılmadı.
+- 08.12.2026 (68): Otomasyonlar ekranı yeniden tasarlandı (`AutomationsPane`, `au-*` CSS): kartlar, anahtar, kayan form, şablon kartları, çalıştır/sil geri bildirimi. Yeni metin yok (mevcut 8 dilli anahtarlar). tsc, build, agent-window testi temiz; gerçek pencerede görsel kontrol yapılmadı.
 - 08.12.2026 (64): Karşılama şeması kısa pencerede taşıyordu; `.aw-herozone` yükseklik kapsayıcısı ile küçülür/gizlenir. Test: terminal-menu.
 - 08.12.2026 (67): PR #387 inceleme bulguları (8 açık konuşma) düzeltildi: `git:numstat` Map ile (`__proto__` kaybolmaz), `..notes.txt` atlanmaz, commit öncesi depoda boş ağaca göre sayım; SSH olayları bağlantıyı başlatan pencereye (`connect` içinde `wc`, `rec.wc`); `aiWindow()` yalnız görünür ajan penceresini seçer. Testler eklendi (numstat, agent-window). tsc + tüm testler çıkış koduyla temiz.
 - 08.12.2026 (66): CI #398 kırmızıydı: `.obsidian/core-plugins.json` 6af4cf2'de boşalmıştı (obsidian testi JSON.parse'ta çöktü). 9c019ff'teki sürüm geri yüklendi; tüm `scripts/tests` çıkış koduyla geçti. Ders: testleri yalnız `FAIL` satırıyla değil çıkış koduyla denetle.

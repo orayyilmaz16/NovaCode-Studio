@@ -4,7 +4,19 @@
 
 ### tr
 
+- [improve] **Otomasyonlar ekranı yenilendi:** Kart listesi, kaydıraçlı açma/kapama, çalıştırınca onay işareti, silerken yumuşak çıkış, kayarak açılan yeni otomasyon formu (karakter sayacı, sıklık seçimi çipleri, Esc ile kapanır) ve simgeli şablon kartları. Hareket azaltma ve açık tema desteklenir.
+- [improve] **Sohbetler ve Biten işlemler bölümleri:** Kenarlıklı kategori kartları, simge kutusu, sayı rozeti ve açılınca vurgu kenarı; sohbetler Bugün / Dün / Bu hafta / Daha eski gruplarına ayrılır, satırlar kademeli belirir, üzerine gelince durum renginde şerit çıkar.
+- [fix] **Bölümler açılırken kaydırma çubuğu titremesi:** Sohbetler ve Biten işlemler açılırken çubuk artık yanıp sönmez; kaydırma animasyon bitince açılır, çubuk yeri önceden ayrılır.
+- [improve] **Yeni oturum ve Otomasyonlar düğmeleri:** Vurgulu simge kutusu, üzerine gelince dönen simge, basma geri bildirimi ve etkin Otomasyonlar için yan şerit.
+- [improve] **Terminal ve Çıktı sekmeleri ayrıldı:** Agent Window alt panelinde iki sekmenin arasına belirgin dikey çizgi eklendi.
+
 ### en
+
+- [improve] **Automations screen redesigned:** Card list, animated on/off switch, check mark after running, soft exit on delete, a sliding new-automation form (character counters, frequency chips, closes with Esc) and icon template cards. Reduced motion and light theme supported.
+- [improve] **Chats and Finished actions sections:** Bordered category cards with an icon tile, count badge and an accent edge when open; chats are grouped into Today / Yesterday / This week / Older, rows fade in one by one and a status-colored bar appears on hover.
+- [fix] **Scrollbar flicker when sections open:** Chats and Finished actions no longer flash a scrollbar while opening; scrolling turns on after the animation and the bar space is reserved.
+- [improve] **New session and Automations buttons:** Accent icon tile, icon that turns on hover, press feedback and a side bar for the active Automations view.
+- [improve] **Terminal and Output tabs separated:** A clear vertical divider now sits between the two tabs in the Agent Window bottom panel.
 
 ## 1.21.0 - 08.12.2026
 <!-- level: minor -->

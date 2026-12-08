@@ -3,6 +3,20 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 20:50 · main
+<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
+- Kod (5): `scripts/tests/agent-window.test.cjs`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/components/RailSection.tsx`, `src/style.css`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/motion.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ⚠ eksik belge: README.md
+
+## 08.12.2026 20:45 · auto/20261207-092529
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRTaWRlUGFuZXMu -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
+- Kod (3): `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/style.css`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/motion.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 13:50 · auto/20261207-092529
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRGaWxlVmlldy50 -->
 - Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
@@ -267,18 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
 - Kod (2): `src/components/WindowControls.tsx`, `src/style.css`
 - Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 07.12.2026 12:40 · auto/20261207-092529
-<!-- sig:c3JjL0FwcC50c3gsc3JjL2NvbXBvbmVudHMvV2lu -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
-- Kod (3): `src/App.tsx`, `src/components/WindowControls.tsx`, `src/style.css`
-- Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 07.12.2026 12:35 · auto/20261207-092529
-<!-- sig:c3JjL2NvbXBvbmVudHMvV2luZG93Q29udHJvbHMu -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
-- Kod (2): `src/components/WindowControls.tsx`, `src/style.css`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ui-design.md`
 - Durum: ✓ belgelendi

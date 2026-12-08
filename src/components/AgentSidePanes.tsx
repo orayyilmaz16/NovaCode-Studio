@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { AlertTriangle, ArrowRight, Check, CheckCircle2, Circle, GitBranch, GitCommit, ListChecks, Loader2, Plus, Play, RefreshCw, Trash2, X } from 'lucide-react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { AlertTriangle, ArrowRight, Check, CheckCircle2, Circle, GitBranch, GitCommit, ListChecks, Loader2, Plus, Play, RefreshCw, Trash2, X, CalendarClock, Clock, FlaskConical, Hammer, ScanSearch, ShieldCheck, Timer, Zap } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import {
@@ -95,16 +95,16 @@ export function DonePane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]
   const bad = rows.length - ok;
   if (!shown.length && !auto.log.length) return <div className={empty}>{t('agentWinDoneNone')}</div>;
   return (
-    <div className="py-1">
+    <div className="py-1 space-y-1">
       {auto.log.length > 0 && (
-        <section className="mb-1">
-          <div className="flex items-center gap-1 ps-3 pe-1 h-7 text-[11px] uppercase tracking-wide text-zinc-500">
-            <span className="flex-1 truncate">{t('agentWinDoneRuns')}</span>
+        <section>
+          <div className="rs-group-h flex items-center gap-1.5 ps-3 pe-1 h-7 text-[10.5px] font-medium uppercase tracking-wide text-zinc-500">
+            <Timer size={11} className="shrink-0 text-indigo-300" /><span className="truncate">{t('agentWinDoneRuns')}</span><span className="rs-rule h-px flex-1" aria-hidden />
             <button type="button" onClick={clearRunLog} title={t('agentWinDoneClear')} aria-label={t('agentWinDoneClear')} className="size-6 flex items-center justify-center rounded text-zinc-500 hover:bg-white/10 hover:text-zinc-200 motion-press"><Trash2 size={12} /></button>
           </div>
           <ul>
-            {auto.log.slice(0, 10).map((l) => (
-              <li key={l.id} className="flex items-center gap-2 px-3 h-7 text-[12px] text-zinc-300">
+            {auto.log.slice(0, 10).map((l, i) => (
+              <li key={l.id} className="rs-row-in rs-item flex items-center gap-2 px-3 h-7 text-[12px] text-zinc-300" style={{ '--i': Math.min(i, 8) } as CSSProperties}>
                 <CheckCircle2 size={13} className="shrink-0 text-emerald-400" /><span className="truncate min-w-0 flex-1">{l.title}</span><span className="shrink-0 text-[11px] text-zinc-500">{fmtTime(l.at)}</span>
               </li>
             ))}
@@ -113,8 +113,8 @@ export function DonePane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]
       )}
       {shown.length > 0 && (
         <section>
-          <div className="flex items-center gap-2 px-3 h-7 text-[11px] uppercase tracking-wide text-zinc-500">
-            <span className="flex-1 truncate">{t('agentWinDoneTools')}</span>
+          <div className="rs-group-h flex items-center gap-1.5 px-3 h-7 text-[10.5px] font-medium uppercase tracking-wide text-zinc-500">
+            <Hammer size={11} className="shrink-0 text-indigo-300" /><span className="truncate">{t('agentWinDoneTools')}</span><span className="rs-rule h-px flex-1" aria-hidden />
             <span className="normal-case text-emerald-400">{t('agentWinDoneOk').replace('{n}', String(ok))}</span>
             {bad > 0 && <span className="normal-case text-rose-400">{t('agentWinDoneFail').replace('{n}', String(bad))}</span>}
           </div>
@@ -122,8 +122,8 @@ export function DonePane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]
             {shown.map(({ c, sid, title }, i) => {
               const path = filePathOf(c);
               return (
-                <li key={`${c.id}-${i}`}>
-                  <button type="button" onClick={() => (path ? onOpenFile(path) : onOpenChat(sid))} title={`${title} · ${stepTarget(c)}`} className={`${rowBtn} h-7`}>
+                <li key={`${c.id}-${i}`} className="rs-row-in" style={{ '--i': Math.min(i, 8) } as CSSProperties}>
+                  <button type="button" onClick={() => (path ? onOpenFile(path) : onOpenChat(sid))} title={`${title} · ${stepTarget(c)}`} className={`${rowBtn} rs-item h-7`} data-s={c.status}>
                     <StatusIcon s={c.status} />
                     <span className="font-mono text-[11.5px] text-zinc-300 shrink-0">{stepLabel(c)}</span>
                     <span className="truncate min-w-0 flex-1 text-[11.5px] text-zinc-500" dir="ltr">{stepTarget(c)}</span>
@@ -175,72 +175,155 @@ export function useAutomationScheduler(hasWorkspace: boolean) {
 
 const field = 'w-full rounded-md bg-nv-input/60 border border-white/[0.08] px-2 text-[12.5px] text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-indigo-400/60';
 
+const EVERY_ICON: Record<Every, typeof Clock> = { manual: Play, onOpen: Zap, '15m': Clock, '1h': Clock, daily: CalendarClock };
+const TEMPLATE_ICON = [Hammer, FlaskConical, ScanSearch, ShieldCheck];
+
+/** Otomasyonlar: kart listesi, kayarak açılan form, tek tıkla şablon. Hareket yalnız transform/opacity (bkz. `.au-*`, motion.md). */
 export function AutomationsPane({ hasWorkspace }: { hasWorkspace: boolean }) {
   const { list } = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   const [form, setForm] = useState<{ name: string; prompt: string; every: Every } | null>(null);
+  const [formShown, setFormShown] = useState(false); // kapanış animasyonu bitene dek içerik DOM'da kalır
+  const [leaving, setLeaving] = useState<string | null>(null);
+  const [ranId, setRanId] = useState<string | null>(null);
+  const timers = useRef<number[]>([]);
+  const nameRef = useRef<HTMLInputElement>(null);
+  useEffect(() => () => timers.current.forEach((x) => window.clearTimeout(x)), []);
+  const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)); };
+
   const templates: { name: string; prompt: string; every: Every }[] = [
     { name: t('aiTaskBuild'), prompt: t('aiTaskBuildP'), every: 'manual' },
     { name: t('aiTaskTest'), prompt: t('aiTaskTestP'), every: '1h' },
     { name: t('aiTaskReview'), prompt: t('aiTaskReviewP'), every: 'daily' },
     { name: t('aiTaskSecurity'), prompt: t('aiTaskSecurityP'), every: 'daily' },
   ];
-  const run = (a: Automation) => { if (!hasWorkspace) return; markRun(a.id, 'manual'); sendToAgent(a.prompt); };
+  const openForm = (v: { name: string; prompt: string; every: Every }) => {
+    setForm(v); setFormShown(true);
+    later(() => nameRef.current?.focus({ preventScroll: false }), 60);
+  };
+  const closeForm = () => { setForm(null); later(() => setFormShown(false), 260); };
+  const run = (a: Automation) => {
+    if (!hasWorkspace) return;
+    markRun(a.id, 'manual'); sendToAgent(a.prompt);
+    setRanId(a.id); later(() => setRanId((c) => (c === a.id ? null : c)), 1400);
+  };
+  const remove = (id: string) => {
+    if (leaving) return;
+    setLeaving(id);
+    later(() => { removeAutomation(id); setLeaving(null); }, 200);
+  };
   const full = list.length >= AUTO_LIMIT;
-  return (
-    <div className="py-1">
-      <p className="px-3 py-1.5 text-[11.5px] leading-snug text-zinc-500">{t('agentWinAutoLocal')}</p>
-      {!hasWorkspace && <p className="px-3 pb-1.5 text-[12px] text-amber-300">{t('agentWinAutoNeedFolder')}</p>}
-      {list.length === 0 && !form && <div className={empty}>{t('agentWinAutoNone')}</div>}
-      <ul>
-        {list.map((a) => (
-          <li key={a.id} className="px-3 py-1.5 border-b border-white/[0.05]">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <button
-                type="button" role="switch" aria-checked={a.enabled} aria-label={`${t('agentWinAutoToggle')}: ${a.name}`} title={t('agentWinAutoToggle')}
-                onClick={() => patchAutomation(a.id, { enabled: !a.enabled })}
-                className={`relative h-4 w-7 shrink-0 rounded-full motion-press ${a.enabled ? 'bg-indigo-500' : 'bg-zinc-700'}`}
-              ><span className={`absolute top-0.5 size-3 rounded-full bg-white transition-[inset-inline-start] duration-(--dur-base) ${a.enabled ? 'start-3.5' : 'start-0.5'}`} /></button>
-              <span className="truncate min-w-0 flex-1 text-[13px] text-zinc-100" title={a.prompt}>{a.name}</span>
-              <button type="button" disabled={!hasWorkspace} onClick={() => run(a)} title={t('agentWinAutoRun')} aria-label={t('agentWinAutoRun')} className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 disabled:opacity-40 motion-press"><Play size={12} /></button>
-              <button type="button" onClick={() => removeAutomation(a.id)} title={t('agentWinAutoDelete')} aria-label={t('agentWinAutoDelete')} className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-500 hover:bg-white/10 hover:text-rose-400 motion-press"><Trash2 size={12} /></button>
-            </div>
-            <div className="mt-1 flex items-center gap-2 text-[11px] text-zinc-500">
-              <select
-                value={a.every} onChange={(e) => patchAutomation(a.id, { every: e.target.value as Every })} aria-label={t('agentWinAutomations')}
-                className="rounded bg-transparent border border-white/[0.08] px-1 h-5 text-[11px] text-zinc-300 focus:outline-none"
-              >{EVERY_LIST.map((e) => <option key={e} value={e} className="bg-nv-side">{t(EVERY_KEY[e])}</option>)}</select>
-              <span className="truncate min-w-0">{a.lastRun ? t('agentWinAutoLast').replace('{t}', fmtTime(a.lastRun)).replace('{n}', String(a.runs)) : t('agentWinAutoNever')}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
+  const activeN = list.filter((a) => a.enabled).length;
+  const canSave = !!form && !!form.name.trim() && !!form.prompt.trim();
 
-      {form ? (
-        <form
-          className="m-3 space-y-2"
-          onSubmit={(e) => { e.preventDefault(); if (addAutomation(form)) setForm(null); }}
-        >
-          <input value={form.name} maxLength={NAME_MAX} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('agentWinAutoName')} aria-label={t('agentWinAutoName')} className={`${field} h-8`} />
-          <textarea value={form.prompt} maxLength={PROMPT_MAX} rows={4} onChange={(e) => setForm({ ...form, prompt: e.target.value })} placeholder={t('agentWinAutoPrompt')} aria-label={t('agentWinAutoPrompt')} className={`${field} py-1.5 resize-none`} />
-          <select value={form.every} onChange={(e) => setForm({ ...form, every: e.target.value as Every })} className={`${field} h-8`} aria-label={t('agentWinAutomations')}>
-            {EVERY_LIST.map((e) => <option key={e} value={e} className="bg-nv-side">{t(EVERY_KEY[e])}</option>)}
-          </select>
-          <div className="flex gap-2">
-            <button type="submit" disabled={!form.name.trim() || !form.prompt.trim()} className="h-7 px-3 rounded-md bg-indigo-500 text-[12.5px] text-white disabled:opacity-40 motion-press">{t('agentWinAutoSave')}</button>
-            <button type="button" onClick={() => setForm(null)} className="h-7 px-3 rounded-md text-[12.5px] text-zinc-300 hover:bg-white/[0.08] motion-press">{t('agentWinAutoCancel')}</button>
-          </div>
-        </form>
-      ) : (
-        <div className="px-3 pt-2 space-y-2">
-          <button type="button" disabled={full} onClick={() => setForm({ name: '', prompt: '', every: 'manual' })} className="w-full h-8 flex items-center gap-2 px-2 rounded-md text-[13px] text-zinc-100 hover:bg-white/[0.08] disabled:opacity-40 motion-press"><Plus size={14} />{t('agentWinAutoNew')}</button>
-          {full && <p className="text-[11.5px] text-amber-300">{t('agentWinAutoLimit')}</p>}
-          <div className="text-[11px] uppercase tracking-wide text-zinc-500 pt-1">{t('agentWinAutoTemplates')}</div>
-          <ul className="space-y-0.5">
-            {templates.map((x) => (
-              <li key={x.name}><button type="button" onClick={() => setForm(x)} className="w-full h-7 flex items-center gap-2 px-2 rounded-md text-[12.5px] text-zinc-300 hover:bg-white/[0.06] motion-press"><ArrowRight size={12} className="shrink-0 text-zinc-500 rtl:rotate-180" /><span className="truncate">{x.name}</span></button></li>
-            ))}
-          </ul>
+  return (
+    <div className="au-root px-4 py-4 space-y-4">
+      <header className="au-in flex items-center gap-3" style={{ '--i': 0 } as CSSProperties}>
+        <span className="au-tile size-10 shrink-0 rounded-xl flex items-center justify-center"><Timer size={20} strokeWidth={1.75} /></span>
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate text-[14px] font-medium text-zinc-100">{t('agentWinAutomations')}</h3>
+          <p className="flex items-center gap-1.5 text-[12px] text-zinc-500 tabular-nums">
+            <span className="au-pulse size-1.5 rounded-full" data-on={activeN > 0} aria-hidden />
+            <span>{activeN} / {list.length}</span><span aria-hidden>·</span><span>{list.length} / {AUTO_LIMIT}</span>
+          </p>
         </div>
+        <button type="button" disabled={full || !!form} onClick={() => openForm({ name: '', prompt: '', every: 'manual' })} className="au-primary h-8 shrink-0 flex items-center gap-1.5 ps-2.5 pe-3 rounded-lg text-[12.5px] motion-press"><Plus size={14} />{t('agentWinAutoNew')}</button>
+      </header>
+
+      <p className="au-in au-note flex items-start gap-2 rounded-lg px-3 py-2 text-[11.5px] leading-snug text-zinc-500" style={{ '--i': 1 } as CSSProperties}>
+        <ShieldCheck size={13} className="mt-px shrink-0 text-emerald-400" />{t('agentWinAutoLocal')}
+      </p>
+      {!hasWorkspace && <p className="au-in rounded-lg border border-amber-400/25 bg-amber-400/[0.06] px-3 py-2 text-[12px] text-amber-300" role="status">{t('agentWinAutoNeedFolder')}</p>}
+      {full && <p className="au-in text-[11.5px] text-amber-300" role="status">{t('agentWinAutoLimit')}</p>}
+
+      <div className="rail-collapse au-form-wrap" data-open={!!form}>
+        <div>
+          {formShown && (
+            <form
+              className="au-card rounded-xl p-3 space-y-2.5" aria-label={t('agentWinAutoNew')} inert={!form}
+              onSubmit={(e) => { e.preventDefault(); if (canSave && form && addAutomation(form)) closeForm(); }}
+              onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeForm(); } }}
+            >
+              <div className="relative">
+                <input ref={nameRef} value={form?.name ?? ''} maxLength={NAME_MAX} onChange={(e) => form && setForm({ ...form, name: e.target.value })} placeholder={t('agentWinAutoName')} aria-label={t('agentWinAutoName')} className={`${field} h-9 pe-12`} />
+                <span className="pointer-events-none absolute inset-y-0 end-2 flex items-center text-[10.5px] tabular-nums text-zinc-600">{form?.name.length ?? 0}/{NAME_MAX}</span>
+              </div>
+              <div className="relative">
+                <textarea value={form?.prompt ?? ''} maxLength={PROMPT_MAX} rows={4} onChange={(e) => form && setForm({ ...form, prompt: e.target.value })} placeholder={t('agentWinAutoPrompt')} aria-label={t('agentWinAutoPrompt')} className={`${field} py-2 resize-none`} />
+                <span className="pointer-events-none absolute bottom-1.5 end-2 text-[10.5px] tabular-nums text-zinc-600">{form?.prompt.length ?? 0}/{PROMPT_MAX}</span>
+              </div>
+              <div role="radiogroup" aria-label={t('agentWinAutomations')} className="flex flex-wrap gap-1.5">
+                {EVERY_LIST.map((e) => {
+                  const Ic = EVERY_ICON[e];
+                  const on = form?.every === e;
+                  return (
+                    <button key={e} type="button" role="radio" aria-checked={on} onClick={() => form && setForm({ ...form, every: e })} className="au-chip h-7 flex items-center gap-1.5 px-2.5 rounded-full text-[12px] motion-press"><Ic size={12} />{t(EVERY_KEY[e])}</button>
+                  );
+                })}
+              </div>
+              <div className="flex items-center gap-2 pt-0.5">
+                <button type="submit" disabled={!canSave} className="au-primary h-8 px-4 rounded-lg text-[12.5px] motion-press">{t('agentWinAutoSave')}</button>
+                <button type="button" onClick={closeForm} className="h-8 px-3 rounded-lg text-[12.5px] text-zinc-300 hover:bg-white/[0.08] motion-press">{t('agentWinAutoCancel')}</button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+
+      {list.length === 0 ? (
+        !form && (
+          <div className="au-in au-empty flex flex-col items-center gap-2 py-8 text-center" style={{ '--i': 2 } as CSSProperties}>
+            <span className="au-tile au-float size-12 rounded-2xl flex items-center justify-center"><Timer size={22} strokeWidth={1.6} /></span>
+            <p className="max-w-[26rem] text-[12.5px] leading-snug text-zinc-500">{t('agentWinAutoNone')}</p>
+          </div>
+        )
+      ) : (
+        <ul className="space-y-2">
+          {list.map((a, i) => {
+            const Ic = EVERY_ICON[a.every];
+            const just = ranId === a.id;
+            return (
+              <li key={a.id} className="au-in au-item" data-leaving={leaving === a.id} style={{ '--i': Math.min(i, 8) + 2 } as CSSProperties}>
+                <div className="au-card au-lift rounded-xl px-3 py-2.5" data-off={!a.enabled}>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <button
+                      type="button" role="switch" aria-checked={a.enabled} aria-label={`${t('agentWinAutoToggle')}: ${a.name}`} title={t('agentWinAutoToggle')}
+                      onClick={() => patchAutomation(a.id, { enabled: !a.enabled })} className="au-switch relative h-5 w-9 shrink-0 rounded-full"
+                    ><span className="au-thumb absolute top-0.5 start-0.5 size-4 rounded-full bg-white" /></button>
+                    <span className="truncate min-w-0 flex-1 text-[13.5px] font-medium text-zinc-100" title={a.prompt}>{a.name}</span>
+                    <button type="button" disabled={!hasWorkspace} onClick={() => run(a)} title={t('agentWinAutoRun')} aria-label={t('agentWinAutoRun')} data-done={just} className="au-act size-7 shrink-0 flex items-center justify-center rounded-lg motion-press">
+                      <span className="au-swap"><Play size={13} className="au-i-a" /><Check size={14} className="au-i-b" /></span>
+                    </button>
+                    <button type="button" onClick={() => remove(a.id)} title={t('agentWinAutoDelete')} aria-label={t('agentWinAutoDelete')} className="au-act au-danger size-7 shrink-0 flex items-center justify-center rounded-lg motion-press"><Trash2 size={13} /></button>
+                  </div>
+                  <div className="mt-2 flex items-center gap-2 ps-[2.875rem] min-w-0 text-[11.5px] text-zinc-500">
+                    <span className="au-badge shrink-0 inline-flex items-center gap-1 rounded-full px-2 h-5 text-zinc-300"><Ic size={11} />{t(EVERY_KEY[a.every])}</span>
+                    <span className="truncate min-w-0">{a.lastRun ? t('agentWinAutoLast').replace('{t}', fmtTime(a.lastRun)).replace('{n}', String(a.runs)) : t('agentWinAutoNever')}</span>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {!form && (
+        <section className="au-in space-y-2" style={{ '--i': Math.min(list.length, 8) + 3 } as CSSProperties}>
+          <div className="text-[11px] uppercase tracking-wide text-zinc-500">{t('agentWinAutoTemplates')}</div>
+          <ul className="grid grid-cols-1 @xl:grid-cols-2 gap-2">
+            {templates.map((x, i) => {
+              const Ic = TEMPLATE_ICON[i] ?? Zap;
+              return (
+                <li key={x.name}>
+                  <button type="button" disabled={full} onClick={() => openForm(x)} className="au-card au-lift au-tpl group w-full h-11 flex items-center gap-2.5 px-3 rounded-xl text-start text-[12.5px] text-zinc-200 disabled:opacity-40 motion-press">
+                    <span className="au-tile size-6 shrink-0 rounded-md flex items-center justify-center"><Ic size={13} /></span>
+                    <span className="truncate flex-1">{x.name}</span>
+                    <ArrowRight size={13} className="shrink-0 text-zinc-500 rtl:rotate-180 motion-arrow" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import { useId, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 
 const read = (key: string, fallback: boolean) => { try { const v = localStorage.getItem(key); return v === null ? fallback : v === '1'; } catch { return fallback; } };
@@ -24,19 +24,28 @@ interface Props {
 export function RailSection({ title, icon, count = 0, storageKey, defaultOpen = true, maxHeightClass = 'max-h-56', className = '', style, children }: Props) {
   const [open, setOpen] = useState(() => read(storageKey, defaultOpen));
   const bodyId = useId();
+  // Kaydırma çubuğu yükseklik animasyonu bitince açılır: açılırken taşan içerik çubuğu yanıp söndürmesin
+  const [settled, setSettled] = useState(open);
+  const timer = useRef(0);
+  useEffect(() => {
+    window.clearTimeout(timer.current);
+    if (!open) { setSettled(false); return; }
+    timer.current = window.setTimeout(() => setSettled(true), 300);
+    return () => window.clearTimeout(timer.current);
+  }, [open]);
   const toggle = () => setOpen((v) => { write(storageKey, !v); return !v; });
   return (
-    <section className={`min-h-0 ${className}`} style={style} aria-label={title}>
+    <section className={`rs min-h-0 ${className}`} style={style} aria-label={title} data-open={open}>
       <button
         type="button" onClick={toggle} aria-expanded={open} aria-controls={bodyId}
-        className="w-full h-8 flex items-center gap-2 px-2 rounded-lg text-[12.5px] font-medium text-zinc-300 hover:text-zinc-100 hover:bg-white/[0.06] motion-press"
+        className="rs-head w-full h-9 flex items-center gap-2 ps-1.5 pe-2 rounded-[inherit] text-[12.5px] font-medium text-zinc-300 hover:text-zinc-100 motion-press"
       >
-        {icon && <span className="shrink-0 text-indigo-300" aria-hidden>{icon}</span>}
+        {icon && <span className="rs-tile size-6 shrink-0 rounded-md flex items-center justify-center" aria-hidden>{icon}</span>}
         <span className="truncate">{title}</span>
-        {count > 0 && <span className="shrink-0 rounded-full bg-indigo-500/20 px-1.5 text-[10.5px] font-normal text-indigo-100">{count}</span>}
+        {count > 0 && <span key={count} className="rs-count shrink-0 rounded-full px-1.5 min-w-[1.25rem] text-center text-[10.5px] font-normal tabular-nums">{count}</span>}
         <ChevronRight size={13} className={`ms-auto shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${open ? 'rotate-90 rtl:rotate-90' : ''}`} />
       </button>
-      <div className="rail-collapse" data-open={open}><div id={bodyId} inert={!open} aria-hidden={!open} className={`mt-0.5 overflow-y-auto ${maxHeightClass}`}>{children}</div></div>
+      <div className="rail-collapse" data-open={open}><div id={bodyId} data-settled={settled} inert={!open} aria-hidden={!open} className={`rs-body overflow-y-auto ${maxHeightClass}`}>{children}</div></div>
     </section>
   );
 }

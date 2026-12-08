@@ -305,6 +305,7 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, s
     <div className="relative h-full min-h-0 flex flex-col" onKeyDownCapture={onKeys}>
       <div className="flex items-center ps-1 pe-1.5 shrink-0 border-b border-white/[0.08] overflow-x-auto" role="tablist">
         {tabBtn('term', t('agentWinTerminal'), SquareTerminal)}
+        <span className="aw-tab-sep" role="separator" aria-orientation="vertical" aria-hidden />
         {tabBtn('out', t('agentWinTermOutput'), ScrollText)}
         <span className="flex-1" />
         {tab === 'term' && available && root && (
