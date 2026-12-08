@@ -105,7 +105,7 @@
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentSidePanes.tsx` | 438 |
-| `src/components/AgentWindow.tsx` | 413 |
+| `src/components/AgentWindow.tsx` | 440 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -117,7 +117,7 @@
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
-| `src/components/CustomizationsWindow.tsx` | 342 |
+| `src/components/CustomizationsWindow.tsx` | 283 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
@@ -238,6 +238,7 @@
 | `src/services/trustService.ts` | 52 |
 | `src/services/updateService.ts` | 29 |
 | `src/services/useCollabToken.ts` | 67 |
+| `src/services/useCustomizations.ts` | 62 |
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
 | `src/services/useFocusTrap.ts` | 59 |
@@ -253,7 +254,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 635 |
 | `src/i18n/uiTextAi.ts` | 750 |
 | `src/i18n/uiTextComp.ts` | 347 |
-| `src/i18n/uiTextCustom.ts` | 131 |
+| `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDev.ts` | 529 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 300 |
@@ -315,7 +316,7 @@
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
-| `scripts/tests/customizations.test.cjs` | 137 |
+| `scripts/tests/customizations.test.cjs` | 139 |
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |

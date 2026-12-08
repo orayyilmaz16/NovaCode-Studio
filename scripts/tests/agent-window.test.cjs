@@ -22,7 +22,7 @@ for (const k of keys) {
 ok(dict.agentWinTools.tr.includes('{n}') && LANGS.every((l) => dict.agentWinTools[l].includes('{n}')), 'agentWinTools her dilde {n} içerir');
 const comp = read('src/components/AgentWindow.tsx');
 const used = [...comp.matchAll(/t\('(\w+)'\)/g)].map((m) => m[1]);
-const OTHER = ['aiAgentNeedsFolder', 'aiModeAsk', 'aiModeAgent', 'wcClose', 'layoutClose', 'czOpen']; // başka sözlüklerde tanımlı, çekirdekte yüklü
+const OTHER = ['aiAgentNeedsFolder', 'aiModeAsk', 'aiModeAgent', 'wcClose', 'layoutClose', 'czOpen', 'czMore']; // başka sözlüklerde tanımlı, çekirdekte yüklü
 const otherSrc = ['uiText', 'uiTextAi', 'uiTextTheme', 'uiTextCustom'].map((f) => read('src/i18n/' + f + '.ts')).join(' ');
 ok(OTHER.every((k) => otherSrc.includes('  ' + k + ': {')), 'paylaşılan anahtarlar başka sözlüklerde var');
 ok(used.every((k) => keys.includes(k) || OTHER.includes(k)), 'bileşende kullanılan tüm anahtarlar tanımlı', used.filter((k) => !keys.includes(k)).join());

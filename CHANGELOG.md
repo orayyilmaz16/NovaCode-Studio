@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Özelleştirmeler: "Daha fazla" listesi:** Sol şeritte Ayarlar'ın altında açılır/kapanır "Daha fazla" bölümü tüm özelleştirme türlerini (ajanlar, beceriler, komutlar, yönergeler, kancalar, araçlar, MCP, eklentiler, tuvaller, otomasyonlar) gösterir; en çok olan üstte, sayısı yanda silik yazılır. Satıra tıklayınca pencere o türde açılır. Durum hatırlanır; liste kapalıyken dosya okunmaz.
 - [feat] **Özelleştirmeler penceresi:** Ajanlar penceresinde "Özelleştirmeleri aç" ile ayrı bir pencere açılır: Genel bakış, Ajanlar, Beceriler, Komutlar, Yönergeler, Kancalar, Araçlar, MCP sunucuları, Ajan eklentileri, Editör eklentileri, Tuvaller ve Otomasyonlar. Hepsi gerçek kaynaktan canlı okunur (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`, MCP, eklenti ve otomasyon depoları); dosya eklenince, değişince ya da silinince ve pencereye dönünce kendiliğinden güncellenir. Arama, ayrıntı önizlemesi, "Editörde aç", MCP başlat/yeniden başlat ve eklenti/otomasyon aç-kapa vardır.
 - [improve] **Sol şerit başlıkları belirgin:** Sohbetler ve Biten işlemler başlıkları artık simgeli (vurgu renginde), daha büyük ve kalın; sayı rozeti vurgu renginde, ok sağda, üzerine gelince zemin açılır.
 - [fix] **Klasör geçişi anında:** Son klasörlerden birine geçince üst başlık, sağ yapay zekâ paneli ve dosya ağacı hemen yeni klasöre döner; ağaç arkadan yüklenir, hata olursa eski klasöre geri dönülür.
@@ -53,6 +54,7 @@
 
 ### en
 
+- [improve] **Customizations: "More" list:** Under Settings in the left rail, a collapsible "More" section lists every customization type (agents, skills, commands, instructions, hooks, tools, MCP, extensions, canvases, automations), most items first, with the count shown faintly beside each. Clicking a row opens the window on that type. The state is remembered; no files are read while the list is closed.
 - [feat] **Customizations window:** "Open customizations" in the Agents window opens a separate window: Overview, Agents, Skills, Commands, Instructions, Hooks, Tools, MCP servers, Agent plugins, Editor extensions, Canvases and Automations. Everything is read live from real sources (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`, the MCP, plugin and automation stores) and updates by itself when files are added, changed or removed and when you return to the window. It has search, a detail preview, "Open in editor", MCP start/restart and enable/disable switches for plugins and automations.
 - [improve] **More prominent sidebar headers:** The Chats and Finished actions headers now have accent-colored icons, larger medium-weight text, an accent count badge, the chevron on the right and a hover background.
 - [fix] **Instant folder switching:** Switching to a recent folder now updates the header, the AI panel on the right and the file tree immediately; the tree loads in the background and a failure rolls back to the previous folder.

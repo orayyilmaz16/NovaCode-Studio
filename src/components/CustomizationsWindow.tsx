@@ -1,72 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import {
-  Blocks, Bot, ExternalLink, LayoutGrid, Play, PlugZap, Puzzle, RefreshCw, RotateCw, ScrollText, Search, Shapes, Sparkles, TerminalSquare, Timer, Webhook, Wrench, X,
-  type LucideIcon,
-} from 'lucide-react';
+import { Blocks, ExternalLink, Play, PlugZap, Puzzle, RefreshCw, RotateCw, Search, Timer, Webhook, Wrench, X } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextCustom';
-import type { FileItem } from '../types';
 import { useFocusTrap } from '../services/useFocusTrap';
 import { getMcpServers, mcpAvailable, refreshMcp, subscribeMcp } from '../services/mcpStore';
 import { allPlugins, cfgOf, getPluginState, setPluginCfg, subscribePlugins } from '../services/agentPlugins';
 import { getAutomations, patchAutomation, subscribeAutomations } from '../services/agentAutomations';
 import { useExtensions } from '../services/extensionsService';
-import {
-  BUILTIN_TOOLS, EMPTY_SCAN, collectCanvasPaths, scanWorkspace, touchesCustomizations,
-  type CustFile, type CustFileKind, type ScanResult,
-} from '../services/customizations';
+import { BUILTIN_TOOLS, type CustFile, type ScanResult } from '../services/customizations';
+import { CATS, type Cat } from './customizationCats';
 
-type Cat = 'overview' | CustFileKind | 'hooks' | 'tools' | 'mcp' | 'plugins' | 'extensions' | 'canvases' | 'automations';
-
-const CATS: { k: Cat; Icon: LucideIcon; label: () => string; where?: string }[] = [
-  { k: 'overview', Icon: LayoutGrid, label: () => t('agentWinOverview') },
-  { k: 'agents', Icon: Bot, label: () => t('czAgents'), where: '.claude/agents, .github/agents' },
-  { k: 'skills', Icon: Sparkles, label: () => t('czSkills'), where: '.claude/skills/<ad>/SKILL.md' },
-  { k: 'commands', Icon: TerminalSquare, label: () => t('czCommands'), where: '.claude/commands, .github/prompts' },
-  { k: 'instructions', Icon: ScrollText, label: () => t('czInstr'), where: 'CLAUDE.md, AGENTS.md, .github/instructions' },
-  { k: 'hooks', Icon: Webhook, label: () => t('czHooks'), where: '.claude/settings.json' },
-  { k: 'tools', Icon: Wrench, label: () => t('czTools') },
-  { k: 'mcp', Icon: PlugZap, label: () => t('czMcp') },
-  { k: 'plugins', Icon: Puzzle, label: () => t('agentWinPlugins') },
-  { k: 'extensions', Icon: Blocks, label: () => t('czExt') },
-  { k: 'canvases', Icon: Shapes, label: () => t('czCanvas'), where: '*.canvas' },
-  { k: 'automations', Icon: Timer, label: () => t('agentWinAutomations') },
-];
 const DOT = { ready: 'bg-emerald-500', starting: 'bg-amber-400', auth: 'bg-amber-400', error: 'bg-rose-500', stopped: 'bg-zinc-600' } as const;
 const DETAIL_CATS = new Set<Cat>(['agents', 'skills', 'commands', 'instructions', 'canvases']);
-
-/** Klasördeki özelleştirme dosyalarını canlı tutar: açılışta, dosya izleyici olayında, pencereye dönünce ve elle yenilenince taranır. */
-function useScan(root: string, tree: FileItem[]) {
-  const [scan, setScan] = useState<ScanResult>(EMPTY_SCAN);
-  const [busy, setBusy] = useState(false);
-  const seq = useRef(0);
-  const timer = useRef(0);
-  const treeRef = useRef(tree);
-  treeRef.current = tree;
-  const run = useCallback(async () => {
-    const n = ++seq.current;
-    setBusy(true);
-    try {
-      const r = await scanWorkspace(root, treeRef.current);
-      if (n === seq.current) setScan(r);
-    } catch { /* tarama hatası arayüzü bozmaz: önceki liste kalır */ } finally {
-      if (n === seq.current) setBusy(false);
-    }
-  }, [root]);
-  const soon = useCallback((ms: number) => { window.clearTimeout(timer.current); timer.current = window.setTimeout(() => void run(), ms); }, [run]);
-  const canvasKey = useMemo(() => collectCanvasPaths(tree).join('|'), [tree]);
-  useEffect(() => { soon(0); }, [soon, canvasKey]);
-  useEffect(() => {
-    const off = window.electronAPI?.onFileChanged?.((d) => { if (touchesCustomizations(d.changed)) soon(200); });
-    const onFocus = () => soon(100);
-    const onVisible = () => { if (document.visibilityState === 'visible') soon(100); };
-    window.addEventListener('focus', onFocus);
-    document.addEventListener('visibilitychange', onVisible);
-    return () => { off?.(); window.removeEventListener('focus', onFocus); document.removeEventListener('visibilitychange', onVisible); window.clearTimeout(timer.current); seq.current++; };
-  }, [soon]);
-  return { scan, busy, refresh: () => void run() };
-}
 
 function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
@@ -85,7 +31,11 @@ const ROW = 'w-full min-w-0 flex items-start gap-2.5 px-3 py-2 rounded-lg text-s
 
 interface Props {
   root: string;
-  files: FileItem[];
+  /** Canlı tarama sonucu (sahibi AgentWindow: sol şeritteki liste ile aynı veri). */
+  scan: ScanResult;
+  busy: boolean;
+  refresh: () => void;
+  counts: Record<Cat, number>;
   onClose: () => void;
   onOpenFile: (path: string) => void;
   onOpenMcp: () => void;
@@ -98,7 +48,7 @@ interface Props {
  * Özelleştirmeler penceresi: ajanlar, beceriler, komutlar, yönergeler, kancalar, araçlar, MCP, eklentiler, tuvaller, otomasyonlar.
  * Her liste gerçek kaynaktan canlı okunur (klasördeki dosyalar, MCP/eklenti/otomasyon depoları); veri uydurulmaz.
  */
-export function CustomizationsWindow({ root, files, onClose, onOpenFile, onOpenMcp, onOpenSettings, initial = 'overview' }: Props) {
+export function CustomizationsWindow({ root, scan, busy, refresh, counts, onClose, onOpenFile, onOpenMcp, onOpenSettings, initial = 'overview' }: Props) {
   const [cat, setCat] = useState<Cat>(initial);
   const [q, setQ] = useState('');
   const [sel, setSel] = useState<string | null>(null);
@@ -109,21 +59,12 @@ export function CustomizationsWindow({ root, files, onClose, onOpenFile, onOpenM
   useEffect(() => () => window.clearTimeout(timer.current), []);
   useFocusTrap(panel, true, close);
 
-  const { scan, busy, refresh } = useScan(root, files);
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
   const plugins = useSyncExternalStore(subscribePlugins, getPluginState, getPluginState);
   const autos = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   const { installed } = useExtensions();
 
   const pluginList = allPlugins(plugins);
-  const pluginOn = pluginList.filter((p) => cfgOf(plugins, p.id).enabled).length;
-  const mcpTools = servers.reduce((n, s) => n + s.tools.length, 0);
-  const ofKind = (k: CustFileKind) => scan.files.filter((f) => f.kind === k);
-  const counts: Record<Cat, number> = {
-    overview: 0, agents: ofKind('agents').length, skills: ofKind('skills').length, commands: ofKind('commands').length, instructions: ofKind('instructions').length,
-    hooks: scan.hooks.length, tools: BUILTIN_TOOLS.length + mcpTools, mcp: servers.length, plugins: pluginOn, extensions: installed.length,
-    canvases: scan.canvases.length, automations: autos.list.length,
-  };
 
   const pick = (k: Cat) => { setCat(k); setSel(null); setQ(''); };
   const needle = q.trim().toLowerCase();

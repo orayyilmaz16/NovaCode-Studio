@@ -50,3 +50,5 @@ In the Agent Window left rail, **Chats** and **Completed actions** collapse and 
 
 ## Customizations window
 In the Agents window, **Open customizations** opens a separate window with Overview, Agents, Skills, Commands, Instructions, Hooks, Tools, MCP servers, Agent plugins, Editor extensions, Canvases and Automations. Lists come from your real project files (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`) and from the MCP, plugin and automation settings; they refresh by themselves when files change or you return to the window. Nothing is sent anywhere: file contents are only shown on screen.
+
+In the Agents window left rail, a collapsible **More** section under Settings lists every customization type with its count (most items first); click one to open the Customizations window on it.

@@ -50,3 +50,5 @@ Agent Window'un sol şeridinde **Sohbetler** ve **Biten işlemler** başlığa t
 
 ## Özelleştirmeler penceresi
 Ajanlar penceresinde **Özelleştirmeleri aç** ayrı bir pencere açar: Genel bakış, Ajanlar, Beceriler, Komutlar, Yönergeler, Kancalar, Araçlar, MCP sunucuları, Ajan eklentileri, Editör eklentileri, Tuvaller ve Otomasyonlar. Listeler gerçek proje dosyalarından (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`) ve MCP, eklenti, otomasyon ayarlarından gelir; dosyalar değişince ya da pencereye dönünce kendiliğinden yenilenir. Hiçbir yere veri gönderilmez: dosya içeriği yalnız ekranda gösterilir.
+
+Ajanlar penceresinin sol şeridinde Ayarlar'ın altındaki açılır **Daha fazla** bölümü tüm özelleştirme türlerini sayısıyla listeler (en çok olan üstte); birine tıklayınca Özelleştirmeler penceresi o türde açılır.

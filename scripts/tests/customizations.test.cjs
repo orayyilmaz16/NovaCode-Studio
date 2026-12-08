@@ -125,10 +125,12 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
 
   // ---- sözleşme: bağlantılar ----
   const cw = read('src/components/CustomizationsWindow.tsx');
+  const hk = read('src/services/useCustomizations.ts');
+  const aw = read('src/components/AgentWindow.tsx');
   ok(/useFocusTrap\(panel, true, close\)/.test(cw) && /role="dialog"/.test(cw) && /aria-modal="true"/.test(cw), 'pencere: odak tuzağı, Esc ile kapanır, dialog rolü');
-  ok(/onFileChanged/.test(cw) && /touchesCustomizations/.test(cw) && /addEventListener\('focus'/.test(cw) && /visibilitychange/.test(cw), 'canlılık: dosya izleyici, odak ve görünürlük');
-  ok(/seq\.current\+\+/.test(cw) && /n === seq\.current/.test(cw), 'eski tarama yanıtı yenisini ezmez, kapanınca iptal');
-  ok(/subscribeMcp/.test(cw) && /subscribePlugins/.test(cw) && /subscribeAutomations/.test(cw) && /useExtensions/.test(cw), 'canlılık: MCP, eklenti, otomasyon, uzantı depoları');
+  ok(/onFileChanged/.test(hk) && /touchesCustomizations/.test(hk) && /addEventListener\('focus'/.test(hk) && /visibilitychange/.test(hk) && /if \(!enabled\) return;/.test(hk), 'canlılık: dosya izleyici, odak ve görünürlük');
+  ok(/seq\.current\+\+/.test(hk) && /n === seq\.current/.test(hk), 'eski tarama yanıtı yenisini ezmez, kapanınca iptal');
+  ok(/subscribeMcp/.test(hk) && /subscribePlugins/.test(hk) && /subscribeAutomations/.test(hk) && /useExtensions/.test(hk) && /useScan\(rootPath, files, moreOpen \|\| custOpen\)/.test(aw) && /custCounts\[b\.k\] - custCounts\[a\.k\]/.test(aw) && /aria-expanded=\{moreOpen\}/.test(aw) && /czMore/.test(aw) && !/useScan\(/.test(cw), 'canlılık: MCP, eklenti, otomasyon, uzantı depoları');
   ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(cw), 'ham HTML yok (dosya içeriği düz metin olarak gösterilir)');
   ok(/CustomizationsWindow/.test(read('src/components/AgentWindow.tsx')) && /czOpen/.test(read('src/components/AgentWindow.tsx')), 'AgentWindow: pencere ve açma düğmesi bağlı');
   ok(!/readDir|readFile/.test(cw), 'bileşen dosya sistemine doğrudan dokunmaz (yalnız servis)');

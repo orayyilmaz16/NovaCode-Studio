@@ -10,6 +10,9 @@ export const CUSTOM_TEXT = {
   czOverviewHint: {
     tr: "Projene ve bu cihaza ait ajan özelleştirmelerinin canlı özeti.", en: "A live summary of the agent customizations for your project and this device.", de: "Eine Live-Übersicht der Agent-Anpassungen für dein Projekt und dieses Gerät.", ru: "Актуальная сводка настроек агента для твоего проекта и этого устройства.", ar: "ملخص مباشر لتخصيصات الوكيل لمشروعك ولهذا الجهاز.", es: "Un resumen en vivo de la personalización del agente para tu proyecto y este dispositivo.", fr: "Un aperçu en direct de la personnalisation de l’agent pour ton projet et cet appareil.", az: "Layihən və bu cihaz üçün agent fərdiləşdirmələrinin canlı xülasəsi.",
   },
+  czMore: {
+    tr: "Daha fazla", en: "More", de: "Mehr", ru: "Ещё", ar: "المزيد", es: "Más", fr: "Plus", az: "Daha çox",
+  },
   czAgents: {
     tr: "Ajanlar", en: "Agents", de: "Agenten", ru: "Агенты", ar: "الوكلاء", es: "Agentes", fr: "Agents", az: "Agentlər",
   },

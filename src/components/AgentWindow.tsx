@@ -9,6 +9,8 @@ import { AgentPlugins } from './AgentPlugins';
 import { AutomationsPane, BrowserPane, ChangesPane, countFinishedTools, DonePane, PlanPane, TerminalPane, useAgentTerminal, useAutomationScheduler, type GitSummary } from './AgentSidePanes';
 import { AgentRemote } from './AgentRemote';
 import { RailSection } from './RailSection';
+import { CATS, type Cat } from './customizationCats';
+import { useCustomCounts, useScan } from '../services/useCustomizations';
 const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
 const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
@@ -50,6 +52,7 @@ const DOT = { ready: 'bg-emerald-500', starting: 'bg-amber-400', auth: 'bg-amber
 const LEFT_KEY = 'nova.agentWin.left';
 const RIGHT_KEY = 'nova.agentWin.right';
 const TIPS_KEY = 'nova.agentWin.tips';
+const MORE_KEY = 'nova.agentWin.moreOpen';
 const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
 const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
 type PaneTab = 'plan' | 'changes' | 'files' | 'browser' | 'terminal';
@@ -131,6 +134,8 @@ function FileRow({ item, depth, onOpen }: { item: FileItem; depth: number; onOpe
 export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened }: Props) {
   const [remoteOpen, setRemoteOpen] = useState(false);
   const [custOpen, setCustOpen] = useState(false);
+  const [custCat, setCustCat] = useState<Cat>('overview');
+  const [moreOpen, setMoreOpen] = useState(() => flag(MORE_KEY, false));
   useEffect(() => { const h = () => setRemoteOpen(true); window.addEventListener('nova:open-remote', h); return () => window.removeEventListener('nova:open-remote', h); }, []);
   const [closing, setClosing] = useState(false);
   const timer = useRef<number>(0);
@@ -168,6 +173,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const toggleRight = () => { if (narrow()) setLeft(false); setRight((v) => { save(RIGHT_KEY, !v); return !v; }); };
   const pickTab = (k: PaneTab) => { if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
 
+  const { scan, busy: scanBusy, refresh: refreshScan } = useScan(rootPath, files, moreOpen || custOpen);
+  const custCounts = useCustomCounts(scan);
+  // Çok olan üstte; eşitlikte sabit sıra korunur (Array.sort kararlıdır)
+  const moreCats = CATS.filter((c) => c.k !== 'overview').sort((a, b) => custCounts[b.k] - custCounts[a.k]);
+  const custGo = (k: Cat) => { afterNav(); setCustCat(k); setCustOpen(true); };
   const chats = useAgentChats();
   const hasChat = chats.length > 0;
   const shell = String(useSettingValue('defaultShell') || 'powershell');
@@ -312,7 +322,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
 
             <section className="aw-in" style={stagger(4)}>
               <div className={secTitle}>{t('agentWinCustom')}</div>
-              <button type="button" onClick={() => setCustOpen(true)} className={`${navBtn} text-zinc-100`}><SlidersHorizontal size={14} className="text-indigo-300" /><span className="flex-1 truncate text-start">{t('czOpen')}</span></button>
+              <button type="button" onClick={() => custGo('overview')} className={`${navBtn} text-zinc-100`}><SlidersHorizontal size={14} className="text-indigo-300" /><span className="flex-1 truncate text-start">{t('czOpen')}</span></button>
               <button type="button" onClick={() => setOverview((o) => !o)} aria-expanded={overview} className={navBtn}><SlidersHorizontal size={14} className="text-zinc-500" />{t('agentWinOverview')}</button>
               {overview && (
                 <div className="aw-in mx-2 mb-1 mt-0.5 space-y-1.5 text-[12px]">
@@ -342,6 +352,23 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               </ul>
               <button type="button" onClick={() => close(onOpenMcp)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinMcpManage')}</button>
               <button type="button" onClick={() => close(onOpenSettings)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinSettings')}</button>
+              <button type="button" onClick={() => setMoreOpen((v) => { save(MORE_KEY, !v); return !v; })} aria-expanded={moreOpen} aria-controls="aw-more" className={navBtn}>
+                <ChevronRight size={14} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${moreOpen ? 'rotate-90 rtl:rotate-90' : ''}`} />
+                <span className="flex-1 truncate text-start">{t('czMore')}</span>
+              </button>
+              {moreOpen && (
+                <ul id="aw-more" className="aw-in space-y-0.5" aria-busy={scanBusy}>
+                  {moreCats.map(({ k, Icon, label }) => (
+                    <li key={k}>
+                      <button type="button" onClick={() => custGo(k)} className={`${navBtn} ps-6`}>
+                        <Icon size={14} className={custCounts[k] > 0 ? 'text-indigo-300' : 'text-zinc-600'} />
+                        <span className={`flex-1 truncate text-start ${custCounts[k] > 0 ? '' : 'text-zinc-500'}`}>{label()}</span>
+                        <span className="text-[11.5px] tabular-nums text-zinc-100/35">{custCounts[k]}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
            </div>
           </aside>
@@ -400,7 +427,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
       </div>
       {custOpen && (
         <Suspense fallback={null}>
-          <CustomizationsWindow root={rootPath} files={files} onClose={() => setCustOpen(false)} onOpenFile={(p) => { setCustOpen(false); afterNav(); onOpenFile(p); }} onOpenMcp={() => close(onOpenMcp)} onOpenSettings={() => close(onOpenSettings)} />
+          <CustomizationsWindow root={rootPath} scan={scan} busy={scanBusy} refresh={refreshScan} counts={custCounts} initial={custCat} onClose={() => setCustOpen(false)} onOpenFile={(p) => { setCustOpen(false); afterNav(); onOpenFile(p); }} onOpenMcp={() => close(onOpenMcp)} onOpenSettings={() => close(onOpenSettings)} />
         </Suspense>
       )}
       {remoteOpen && onRemoteOpened && (
