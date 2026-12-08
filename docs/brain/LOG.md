@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 06:54 · auto/20261207-092529
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `src/components/AgentWindow.tsx`
+- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 06:52 · auto/20261207-092529
 <!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
 - Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
@@ -275,10 +282,3 @@
 - Kod (5): `electron/app/update.cjs`, `scripts/tests/update.test.cjs`, `src/components/UpdateDialog.tsx`, `src/i18n/uiText.ts`, `src/types.ts`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/updates.md`, `docs/wiki/Kurulum.md`
 - Durum: ✓ belgelendi
-
-## 06.12.2026 17:27 · main
-<!-- sig:fCxBR0VOVC5tZCxDSEFOR0VMT0cubWQsZG9jcy9i -->
-- Alan: —
-- Kod (0): —
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/smart-welcome.md`
-- Durum: ✓ yalnız belge değişti

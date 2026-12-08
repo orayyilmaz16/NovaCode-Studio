@@ -176,3 +176,6 @@ Ajan penceresinde (`llm`) sohbet başlığı (ChatSessions: ara/ad/sabitle/sil/d
 
 ## Boş sohbet görünümü (08.12.2026)
 Oturumda ileti yokken iletiler alanında ortalanmış `aiEmptyTitle` başlığı gösterilir; giriş kutusu dikey ortaya yakın durur (üstte başlık, altta boş `flex-1` ayırıcı) ve yer tutucu `aiPlaceholderIdea` olur. Bot ikonu, `aiWelcome` metni ve hızlı öneri kartları kaldırıldı (anahtarlar sözlükte duruyor). İleti gelince kutu alta iner.
+
+## Karşılama kaldırıldı (08.12.2026)
+Agent Window orta sütununda boş oturumda üstte görünen logo + "Hadi üretelim" + son sohbet kartları kaldırıldı (kurucu isteği); sohbet kutusu ortada tek başına durur. Son sohbetler sol şeritteki listeden açılır.

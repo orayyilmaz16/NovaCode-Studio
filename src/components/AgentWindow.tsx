@@ -15,8 +15,7 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import { useSettingValue } from '../services/SettingsContext';
 import { getMcpServers, refreshMcp, subscribeMcp, mcpAvailable } from '../services/mcpStore';
-import { loadSessions, relativeTime, type AiSession } from '../services/aiClient';
-import { getUiLang } from '../i18n/uiText';
+import { loadSessions, type AiSession } from '../services/aiClient';
 import type { FileItem, GitFile } from '../types';
 
 interface Props {
@@ -207,7 +206,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
     return () => window.removeEventListener('nova:ai-session-state', h);
   }, []);
   const showHero = !hasChat || emptyActive;
-  const recent = [...chats].filter((c) => c.messages.some((m) => m.text)).sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.updatedAt - a.updatedAt).slice(0, 6);
   const [view, setView] = useState<'chat' | 'plugins' | 'auto'>('chat');
   const plugins = useSyncExternalStore(subscribePlugins, getPluginState, getPluginState);
   const pluginOn = allPlugins(plugins).filter((p) => cfgOf(plugins, p.id).enabled).length;
@@ -373,28 +371,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               </div>
             )}
             <div className={`flex-1 min-h-0 flex-col ${view !== 'chat' ? 'hidden' : 'flex'}`}>
-            {showHero && (
-              <div className="aw-hero flex-1 min-h-0 flex flex-col items-center justify-center gap-5 px-4 overflow-y-auto">
-                <img src="./agent-logo.svg" alt="" width={52} height={52} className="aw-in aw-logo rounded-2xl" style={stagger(0)} draggable={false} />
-                <h2 className="aw-in text-[24px] font-semibold text-zinc-100 text-center" style={stagger(1)}>{t('agentWinCook')}</h2>
-                {recent.length > 0 && (
-                  <section className="w-full max-w-[760px]" aria-label={t('agentWinChats')}>
-                    <div className="aw-in px-1 mb-2 text-[11px] uppercase tracking-wide text-zinc-500" style={stagger(2)}>{t('agentWinChats')}</div>
-                    <ul className="grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-2">
-                      {recent.map((c, i) => (
-                        <li key={c.id} className="aw-in" style={stagger(i + 3)}>
-                          <button type="button" onClick={() => openChat(c.id)} title={c.title} className="aw-chat-card w-full h-[68px] flex flex-col justify-center gap-1 px-3 rounded-lg border border-white/[0.1] bg-white/[0.02] text-start">
-                            <span className="flex items-center gap-1.5 min-w-0 text-[13px] text-zinc-100"><MessageSquare size={13} className="shrink-0 text-indigo-300" /><span className="truncate">{c.title || t('agentWinUntitled')}</span></span>
-                            <span className="text-[11.5px] text-zinc-500 truncate">{relativeTime(c.updatedAt, getUiLang())}</span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-              </div>
-            )}
-            <div className={showHero ? 'shrink-0 h-[min(46%,380px)] min-h-[230px] flex flex-col w-full max-w-[860px] mx-auto' : 'flex-1 min-h-0 flex flex-col'}>{children}</div>
+            <div className={showHero ? 'flex-1 min-h-0 flex flex-col w-full max-w-[860px] mx-auto' : 'flex-1 min-h-0 flex flex-col'}>{children}</div>
             </div>
           </main>
 

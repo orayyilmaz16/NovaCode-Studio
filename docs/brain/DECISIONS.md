@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (Agent Window karşılaması kaldırıldı)
+Kurucu isteği: boş oturumda üstteki logo/başlık/son sohbet kartları olmaz, yalnız ortalanmış sohbet arayüzü.
+
 ## 08.12.2026 (Boş sohbet sade: başlık + giriş kutusu)
 Kurucu ekran görüntüsüne göre boş sohbet yalnız ortalanmış başlık ve giriş kutusu gösterir; hızlı öneri kartları kaldırıldı. Üst yol çubuğu ve simge şeridi kapsam dışı.
 

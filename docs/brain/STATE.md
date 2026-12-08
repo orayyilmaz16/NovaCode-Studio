@@ -104,7 +104,7 @@
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentSidePanes.tsx` | 431 |
-| `src/components/AgentWindow.tsx` | 447 |
+| `src/components/AgentWindow.tsx` | 424 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
