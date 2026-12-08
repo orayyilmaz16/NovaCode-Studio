@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 - 08.12.2026 (64): Karşılama şeması kısa pencerede taşıyordu; `.aw-herozone` yükseklik kapsayıcısı ile küçülür/gizlenir. Test: terminal-menu.
+- 08.12.2026 (66): CI #398 kırmızıydı: `.obsidian/core-plugins.json` 6af4cf2'de boşalmıştı (obsidian testi JSON.parse'ta çöktü). 9c019ff'teki sürüm geri yüklendi; tüm `scripts/tests` çıkış koduyla geçti. Ders: testleri yalnız `FAIL` satırıyla değil çıkış koduyla denetle.
 - 08.12.2026 (65): Dosya görüntüleyiciye sözdizimi renkleri (Monaco tokenizer, `tk-*` sınıfları, tema değişkenleri), girinti kılavuzları, satır kaydırma, dil etiketi. Ayrıca `origin/main` dala birleştirildi (CHANGELOG çakışması çözüldü), bağımlılıklar `npm update` ile güncellendi (yalnız beta `node-pty` hariç); tsc + build + agent-window/i18n testleri temiz.
 - 08.12.2026 (64): Agent Window dosya görüntüleyici sağ panel alt bölmesinden çıkıp sohbet ile sağ panel arasında ayrı editör bölmesi oldu (`aside.aw-viewer`): animasyonlu sekme şeridi, ikiye bölme, değişen dosyada tüm kod + satır içi yeşil/kırmızı + sol çubuk + sağ cetvel, Değişiklikler katlı görünüm. Yeni IPC yok, 5 i18n anahtarı eklendi/güncellendi (8 dil). tsc + agent-window testi temiz, görsel doğrulama yok.
 - 08.12.2026 (63): `PopupMenu` konum hatası: animasyonlu scale yüzünden eksik ölçü; `scrollHeight`+resize+maxHeight ile düzeltildi. Test: terminal-menu.
