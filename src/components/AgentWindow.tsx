@@ -261,9 +261,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <aside
             aria-label={t('agentWinAgent')}
             data-open={left}
-            className="aw-rail aw-rail-l aw-card absolute inset-y-2 start-2 z-20 @4xl:static @4xl:z-auto w-[min(260px,85%)] @4xl:w-60 shrink-0 me-2"
+            className="aw-rail aw-rail-l absolute inset-y-2 start-2 z-20 @4xl:static @4xl:z-auto w-[min(260px,85%)] @4xl:w-60 shrink-0"
           >
-           <div className="aw-rail-in h-full w-[260px] max-w-full @4xl:w-60 flex flex-col gap-3 overflow-y-auto overflow-x-hidden p-2">
+           <div className="aw-rail-in h-full w-[260px] max-w-full @4xl:w-60 flex flex-col gap-3 overflow-y-auto overflow-x-hidden p-2 @4xl:p-0 @4xl:pb-1 @4xl:pe-2">
             {rootName && <div className="aw-in flex items-center gap-1.5 px-2 min-w-0 text-[12px] text-zinc-500" style={stagger(0)} title={rootPath}><FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootName}</span></div>}
             <button type="button" onClick={newChat} className="aw-in w-full h-8 flex items-center gap-2 px-2 rounded-lg text-[13px] text-zinc-100 bg-white/[0.05] hover:bg-white/[0.09] motion-press" style={stagger(0)}>
               <Plus size={15} />{t('agentWinNew')}

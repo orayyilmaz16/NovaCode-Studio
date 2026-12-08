@@ -54,3 +54,5 @@ In the Agents window, **Open customizations** opens a separate window with Overv
 In the Agents window left rail, a collapsible **More** section under Settings lists every customization type with its count (most items first); click one to open the Customizations window on it.
 
 The Agent Window is laid out as separate rounded cards on a dark gray backdrop (left rail, chat, right panel, icon list), with a soft glide-in and a faintly lit top edge on each card. It follows your reduced-motion setting.
+
+In the Agent Window the left rail shares the top bar's surface, so it looks like one piece with it; when it closes, the chat card expands to fill the space.

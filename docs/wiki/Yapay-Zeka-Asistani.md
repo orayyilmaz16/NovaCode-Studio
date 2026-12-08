@@ -54,3 +54,5 @@ Ajanlar penceresinde **Özelleştirmeleri aç** ayrı bir pencere açar: Genel b
 Ajanlar penceresinin sol şeridinde Ayarlar'ın altındaki açılır **Daha fazla** bölümü tüm özelleştirme türlerini sayısıyla listeler (en çok olan üstte); birine tıklayınca Özelleştirmeler penceresi o türde açılır.
 
 Agent Window, koyu gri zemin üstünde ayrı yuvarlak kartlar olarak düzenlenir (sol şerit, sohbet, sağ panel, simge listesi); kartlar yumuşakça süzülerek girer ve üst kenarları hafif vurguludur. Hareket azaltma ayarına uyar.
+
+Agent Window'da sol şerit üst çubukla aynı zemindedir, onunla tek parça görünür; şerit kapanınca sohbet kartı genişleyip alanı kaplar.

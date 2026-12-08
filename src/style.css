@@ -1288,7 +1288,7 @@ button.status-item:hover {
 :dir(rtl) .aw-right { animation-name: awSideInRtl; }
 @keyframes awSideInRtl { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
 .aw-box { border: 1px solid rgb(255 255 255 / 0.1); background: rgb(255 255 255 / 0.03); }
-/* Ayrık kart düzeni: kabuk koyu gri, paneller ayrı yuvarlak kartlar. Yansıma düz bir üst kenar vurgusudur (degrade/ek gölge yok). */
+/* Ayrık kart düzeni: kabuk koyu gri, paneller ayrı yuvarlak kartlar. Üst çubuk ve sol şerit kabukla aynı zemindedir (birleşik, L biçimli); şerit kapanınca orta kart genişleyip yerini alır. Yansıma düz bir üst kenar vurgusudur (degrade/ek gölge yok). */
 .aw-shell { background: var(--aw-bg); }
 .aw-card {
   background: var(--aw-card); border: 1px solid var(--aw-line); border-top-color: var(--aw-edge); border-radius: var(--aw-r);
@@ -1306,6 +1306,8 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 .aw-dash { stroke-dashoffset: 0; animation: awDash 1.4s linear infinite; }
 @keyframes awDash { to { stroke-dashoffset: -10; } }
 @container (max-width: 895px) {
+  /* Dar pencerede sol şerit çekmecedir: üst çubukla birleşik değil, kart görünümü alır */
+  .aw-rail-l { background: var(--aw-card); border: 1px solid var(--aw-line); border-top-color: var(--aw-edge); border-radius: var(--aw-r); }
   .aw-rail[data-open="true"] { box-shadow: var(--float-shadow); }
   .aw-rail-l[data-open="false"] { transform: translateX(-100%); }
   .aw-rail-r[data-open="false"] { transform: translateX(100%); }
