@@ -615,3 +615,6 @@ Karar: pencere modunda sohbet/yazma alanı piksel yerine yüzde tavanıyla daral
 
 ## 08.12.2026 — Tek açık menü
 Karar: yazma alanındaki açılır menüler olay tabanlı `useExclusiveMenu` ile karşılıklı kapanır; boyut tavanı konuldu. Gerekçe: pencere modunda iki menü üst üste biniyor ve taşıyordu.
+
+## 08.12.2026 — Şema iki bağımsız kart
+Karar: şema tek düğme yerine iki bağımsız etkileşimli karta bölündü; gölge yalnız hover'da tek katman `--float-shadow`, zemin düz. Gerekçe: kurucu isteği (daha canlı, gerçekçi).

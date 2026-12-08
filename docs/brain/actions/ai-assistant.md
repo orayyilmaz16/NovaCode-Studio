@@ -208,3 +208,4 @@ Güncelleme (08.12.2026): sol şeritte Ayarlar'ın altında "Daha fazla" açıl�
 - Menü sıkışması (08.12.2026): `.menu-compact` (max-h 42dvh); `max-height:760px`'te `.menu-desc` gizli.
 - Daha fazla ve menüler (08.12.2026): `warm` ile önceden tarama, `.rail-collapse`+`.rail-item` sıralı açılış; `Menu.tsx` `.popup-menu/.popup-row` max-height 640/480'de sıkılaşır; sağ panel başlığında kapatma çarpısı yok.
 - Sağ panel başlığı (08.12.2026): `PaneSwitcher.tsx` (açılır liste + ✕ Kapat, `useExclusiveMenu`); etkin bölme seçilince panel kapanmaz.
+- Karşılama şeması v2 (08.12.2026): `AgentHeroDiagram.tsx` içinde bağımsız `EditorCard` (kod yazma, imleç, dosya seçimi) ve `AgentCard` (adım tikleri, ilerleme); `useTilt` ile CSS değişkenli eğim; her biri kendi `setInterval`; hover'da durur, reduced-motion'da statik. Yeni metin yok.

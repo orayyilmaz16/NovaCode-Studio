@@ -102,7 +102,7 @@
 |---|---|
 | `src/components/AIAssistant.tsx` | 922 |
 | `src/components/AccordionMenu.tsx` | 187 |
-| `src/components/AgentHeroDiagram.tsx` | 46 |
+| `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentSidePanes.tsx` | 373 |
@@ -386,7 +386,7 @@
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/term.test.cjs` | 74 |
-| `scripts/tests/terminal-menu.test.cjs` | 158 |
+| `scripts/tests/terminal-menu.test.cjs` | 165 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 126 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |

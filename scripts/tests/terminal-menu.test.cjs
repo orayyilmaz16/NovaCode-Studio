@@ -114,7 +114,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     const css = read('src/style.css'); const aw2 = read('src/components/AgentWindow.tsx'); const rs = read('src/components/RailSection.tsx');
     const blk = css.slice(css.indexOf('Agent Window: terminal ve yan şerit'));
     ok(aw2.includes("data-open={termOpen}") && blk.includes(".aw-term[data-open=\"true\"]"), 'terminal açılış/kapanış: data-open + opacity/transform geçişi');
-    ok(!/d+ms|cubic-bezier/.test(blk), 'yeni geçiş CSS: sabit ms/cubic-bezier yok (jeton)');
+    ok(!/\b\d+ms\b|cubic-bezier/.test(blk), 'yeni geçiş CSS: sabit ms/cubic-bezier yok (jeton)');
     ok(/prefers-reduced-motion/.test(blk), 'yeni geçiş: azaltılmış hareket desteği');
     ok(/rail-collapse/.test(rs) && rs.includes("inert={!open}") && /grid-template-rows: 0fr/.test(blk), 'RailSection: grid 0fr→1fr animasyonu, kapalıyken inert');
     ok(aw2.includes("inert={!termOpen}"), 'kapalı terminal odak almaz (inert)');
@@ -123,10 +123,10 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
 
   {
     const hero = read('src/components/AgentHeroDiagram.tsx'); const css2 = read('src/style.css'); const ai = read('src/components/AIAssistant.tsx');
-    const hb = css2.slice(css2.indexOf('Karşılama şeması: hover'));
+    const hb = css2.slice(css2.indexOf('Karşılama şeması: iki'));
     ok(ai.includes('<AgentHeroDiagram />') && !ai.includes("t('aiEditorWindow')"), 'AIAssistant: şema ayrı bileşende');
     ok(hero.includes('onClick') && hero.includes('setInterval') && hero.includes('prefers-reduced-motion'), 'şema: tıklama + otomatik dönüş + azaltılmış hareket');
-    ok(!/d+ms|cubic-bezier/.test(hb) && hb.includes('.aw-hero:hover'), 'şema CSS: jeton, hover');
+    ok(!/\b\d+ms\b|cubic-bezier/.test(hb) && hb.includes('.aw-hero:hover'), 'şema CSS: jeton, hover');
     ok(css2.includes('min(var(--ai-w), 82%)') && css2.includes('min(calc(var(--ai-w) + 32px), 88%)'), 'sohbet sütunu pencere modunda en çok %82/%88');
   }
 
@@ -143,8 +143,8 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     const blk3 = css3.slice(css3.indexOf("Özelleştirme 'Daha fazla'"));
     ok(aw3.includes('rail-collapse" data-open={moreOpen}') && aw3.includes('rail-item'), 'Daha fazla: animasyonlu açılış, sıralı satırlar');
     ok(aw3.includes('onPointerEnter={() => setWarm(true)}') && aw3.includes('moreOpen || custOpen || warm'), 'Daha fazla: tarama üzerine gelince önceden başlar');
-    ok(!aw3.includes('onClick={toggleRight} title={t('wcClose')} aria-label={t('wcClose')} className={`${iconBtn} shrink-0`}><X size={14}'), 'sağ panel başlığında çarpı düğmesi yok');
-    ok(mn.includes('popup-row') && blk3.includes('.popup-menu') && !/d+ms|cubic-bezier/.test(blk3), 'PopupMenu: kısa pencerede sıkılaşır, jetonlu');
+    ok(!aw3.includes('<X size={14} /></button>\n                  </div>'), 'sağ panel başlığında eski çarpı düğmesi yok');
+    ok(mn.includes('popup-row') && blk3.includes('.popup-menu') && !/\b\d+ms\b|cubic-bezier/.test(blk3), 'PopupMenu: kısa pencerede sıkılaşır, jetonlu');
   }
 
   {
@@ -152,6 +152,13 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(aw5.includes('<PaneSwitcher') && aw5.includes('onClose={toggleRight}') && !aw5.includes('PANES.find((x) => x.k === tab)'), 'sağ panel başlığı: açılır liste + kapat çarpısı');
     ok(ps.includes("aria-haspopup=\"menu\"") && ps.includes('menuitemradio') && ps.includes("t('wcClose')") && ps.includes('useExclusiveMenu('), 'PaneSwitcher: açılır liste, etkin işaretli, kapat etiketi, tek açık menü');
     ok(aw5.includes('if (k !== tab) pickTab(k)'), 'listeden etkin bölmeyi seçmek paneli kapatmaz');
+  }
+
+  {
+    const hero2 = read('src/components/AgentHeroDiagram.tsx'); const css6 = read('src/style.css');
+    ok(hero2.includes('function EditorCard') && hero2.includes('function AgentCard') && hero2.includes('useTilt'), 'şema: editör ve ajan bağımsız kartlar, 3B eğim');
+    ok((hero2.match(/setInterval/g) || []).length === 2, 'şema: iki kart kendi zamanlayıcısıyla bağımsız döner');
+    ok(['awHeroType', 'awHeroBlink', 'awHeroPop', 'awHeroFlow'].every((k) => css6.includes('@keyframes ' + k)), 'şema CSS: yazma, imleç, tik, akış animasyonları');
   }
 
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');

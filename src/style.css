@@ -1426,22 +1426,43 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 @media (max-width: 640px) { .ai-llm .ai-composer { padding-inline: 0.5rem; } .ai-llm .ai-scroll { padding-inline: 0.75rem; } }
 @media (prefers-reduced-motion: reduce) { .aw-term, .aw-term-side, .rail-collapse { transition: none !important; } }
 
-/* Karşılama şeması: hover'da büyür, tıklayınca bölmeler vurgulanır; jeton tabanlı */
-.aw-hero { transition: transform var(--dur-slow) var(--ease-spring); }
-.aw-hero:hover { transform: scale(1.06); }
-.aw-hero:active { transform: scale(0.98); }
-.aw-hero-card { background: rgb(255 255 255 / 0.02); transition: border-color var(--dur-base) ease, background-color var(--dur-base) ease; }
-.aw-hero:hover .aw-hero-card { border-color: color-mix(in srgb, var(--color-indigo-400) 45%, rgb(255 255 255 / 0.1)); background: rgb(255 255 255 / 0.04); }
-.aw-hero-pane { transition: border-color var(--dur-slow) ease, background-color var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out-soft); }
-.aw-hero-pane[data-on="true"] { border-color: color-mix(in srgb, var(--color-indigo-400) 70%, transparent); background: color-mix(in srgb, var(--color-indigo-500) 14%, transparent); transform: translateY(-2px); }
-.aw-hero-pane[data-on="true"] .aw-hero-ico { color: var(--color-indigo-300); }
-.aw-hero-line { transform-origin: left; animation: awHeroLine var(--dur-enter) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
-@keyframes awHeroLine { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
-.aw-hero-arrow { display: inline-block; transition: transform var(--dur-slow) var(--ease-spring); }
-.aw-hero:hover .aw-hero-arrow { transform: translateX(3px); }
-.aw-hero-arrow[data-flip="true"] { transform: scaleX(-1); }
-:dir(rtl) .aw-hero-arrow { scale: -1 1; }
-@media (prefers-reduced-motion: reduce) { .aw-hero, .aw-hero-card, .aw-hero-pane, .aw-hero-arrow { transition: none !important; } .aw-hero-line { animation: none !important; } }
+/* Karşılama şeması: iki bağımsız canlı kart (editör yazar, ajan görev yürütür); hover'da 3B eğim, tıklayınca tetiklenir; jeton tabanlı */
+.aw-hero { perspective: 900px; }
+.aw-hero-card { --rx: 0deg; --ry: 0deg; background: rgb(255 255 255 / 0.02); transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d;
+  transition: transform var(--dur-slow) var(--ease-out-soft), border-color var(--dur-base) ease, background-color var(--dur-base) ease, box-shadow var(--dur-slow) ease; }
+.aw-hero-card:hover { border-color: color-mix(in srgb, var(--color-indigo-400) 50%, rgb(255 255 255 / 0.1)); background: rgb(255 255 255 / 0.04); box-shadow: var(--float-shadow); translate: 0 -3px; }
+.aw-hero-card:active { scale: 0.985; }
+.aw-hero:hover .aw-hero-card:not(:hover) { opacity: 0.7; }
+.aw-hero-card { transition-property: transform, border-color, background-color, box-shadow, translate, scale, opacity; }
+/* Editör: satırlar yazılır, imleç yanıp söner */
+.aw-hero-ink { transform-origin: left; background: rgb(113 113 122 / 0.55); transition: background-color var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out-soft); }
+.aw-hero-code[data-done="true"] .aw-hero-ink { background: rgb(129 140 248 / 0.45); }
+.aw-hero-code[data-cur="true"] .aw-hero-ink { background: var(--color-indigo-300); animation: awHeroType var(--dur-enter) var(--ease-out-soft) both; }
+@keyframes awHeroType { from { transform: scaleX(0.1); } to { transform: none; } }
+.aw-hero-caret { animation: awHeroBlink var(--dur-loop) steps(1) infinite; }
+@keyframes awHeroBlink { 50% { opacity: 0; } }
+.aw-hero-file { transition: color var(--dur-base) ease, background-color var(--dur-base) ease; }
+.aw-hero-file:hover { color: var(--color-zinc-200, #e4e4e7); background: rgb(255 255 255 / 0.06); }
+.aw-hero-file[data-on="true"] { color: var(--color-indigo-300); background: rgb(99 102 241 / 0.14); }
+/* Ajan: adımlar sırayla işaretlenir, ilerleme çubuğu dolar, durum noktası nefes alır */
+.aw-hero-step { transition: border-color var(--dur-slow) ease, background-color var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out-soft); }
+.aw-hero-step[data-state="run"] { border-color: color-mix(in srgb, var(--color-indigo-400) 60%, transparent); background: color-mix(in srgb, var(--color-indigo-500) 10%, transparent); transform: translateX(2px); }
+.aw-hero-step[data-state="done"] { border-color: color-mix(in srgb, var(--color-emerald-400) 35%, transparent); }
+.aw-hero-tick { transition: background-color var(--dur-base) ease, border-color var(--dur-base) ease, color var(--dur-base) ease; }
+.aw-hero-step[data-state="done"] .aw-hero-tick { background: var(--color-emerald-500); border-color: var(--color-emerald-500); color: white; animation: awHeroPop var(--dur-slow) var(--ease-spring) both; }
+.aw-hero-step[data-state="run"] .aw-hero-tick { border-color: var(--color-indigo-400); color: var(--color-indigo-300); }
+@keyframes awHeroPop { from { scale: 0.4; } to { scale: 1; } }
+.aw-hero-fill { transition: width var(--dur-enter) var(--ease-out-soft); }
+.aw-hero-status { background: var(--color-indigo-400); animation: awHeroBlink var(--dur-loop) ease-in-out infinite; }
+.aw-hero-status[data-done="true"] { background: var(--color-emerald-400); animation: none; }
+.aw-hero-bubble { animation: awHeroLine var(--dur-enter) var(--ease-out-soft) both; }
+@keyframes awHeroLine { from { transform: translateY(4px) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
+/* İki kart arasındaki veri akışı: her tıklamada nokta soldan sağa gider */
+.aw-hero-dot { inset-inline-start: 0; animation: awHeroFlow var(--dur-enter) var(--ease-out-soft) both; }
+@keyframes awHeroFlow { from { transform: translateX(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateX(2rem); opacity: 0; } }
+:dir(rtl) .aw-hero-dot { animation-name: awHeroFlowRtl; }
+@keyframes awHeroFlowRtl { from { transform: translateX(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateX(-2rem); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .aw-hero-card, .aw-hero-ink, .aw-hero-step, .aw-hero-tick, .aw-hero-fill, .aw-hero-file { transition: none !important; } .aw-hero-caret, .aw-hero-status, .aw-hero-bubble, .aw-hero-dot, .aw-hero-code .aw-hero-ink, .aw-hero-tick { animation: none !important; } .aw-hero-card { transform: none !important; } }
 
 /* Açılır menüler kısa/dar pencerede sıkışmasın: açıklama satırları gizlenir, satırlar sıkılaşır */
 @media (max-height: 760px) { .menu-compact .menu-desc { display: none; } .menu-compact button[role="menuitemradio"] { padding-block: 0.25rem; } }

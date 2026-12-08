@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (62): Karşılama şeması iki bağımsız kart (`EditorCard`/`AgentCard`, `useTilt`, `.aw-hero-*` CSS). Test: terminal-menu, location-picker.
 - 08.12.2026 (61): Sağ panel başlığı `PaneSwitcher.tsx` ile açılır liste + ✕ Kapat. Test: terminal-menu.
 - 08.12.2026 (60): Özelleştirme "Daha fazla" animasyonu + önceden tarama (`warm`), `PopupMenu` kısa pencerede sıkılaşır, sağ panel başlığı çarpısı kaldırıldı. Testler: terminal-menu, customizations.
 - 08.12.2026 (59): Kısa pencerede menü sıkışması: `.menu-compact`/`.menu-desc` (style.css), ThinkingMenu/ModelMenu max-h 42dvh.

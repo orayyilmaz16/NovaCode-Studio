@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Karşılama şeması iki bağımsız canlı kart oldu:** Editör penceresinde kod satırları sırayla yazılır, imleç yanıp söner, dosyalar tıklanır; Agent Window'da istek, plan adımları sırayla tamamlanır, ilerleme çubuğu dolar. Kartlar fareyle 3B eğilir, tıklayınca aradaki ok boyunca veri akışı gider; her biri kendi hızında döner.
 - [improve] **Sağ panel başlığı açılır liste oldu:** Başlığa basınca Plan, Değişiklikler, Dosyalar ve Tarayıcı listesi açılır, etkin olan işaretlidir; sağdaki ✕ "Kapat" ile paneli kapatır.
 - [improve] **"Daha fazla" anında açılır, terminal listeleri sığar:** Özelleştirmelerde "Daha fazla" üzerine gelince tarama önceden başlar, satırlar sırayla süzülerek açılır. Terminal ve diğer açılır menüler kısa pencerede sıkılaşıp ekrana sığar. Sağ panel başlığındaki kapatma çarpısı kaldırıldı (panel etkinlik çubuğundan kapanır).
 - [fix] **Menüler kısa pencerede sıkışmaz:** Düşünme ve model menüleri en çok %42 yükseklikte kalır; pencere 760 px'ten kısaysa açıklama satırları gizlenip satırlar sıkılaşır.
@@ -68,6 +69,7 @@
 
 ### en
 
+- [improve] **Welcome diagram is now two independent live cards:** In the Editor window code lines get typed and the caret blinks, files are clickable; in the Agent Window the request and plan steps complete in turn and the progress bar fills. Cards tilt in 3D on hover and a data pulse travels along the arrow on click; each runs on its own timer.
 - [improve] **Right panel header is now a dropdown:** Click it to open the Plan, Changes, Files and Browser list with the active one checked; the ✕ on the right ("Close") closes the panel.
 - [improve] **"More" opens instantly, terminal lists fit:** Hovering "More" in Customizations pre-starts the scan and rows slide in sequentially. Terminal and other dropdown menus tighten to fit short windows. The close ✕ in the right panel header was removed (close the panel from the activity bar).
 - [fix] **Menus no longer get cramped in short windows:** Thinking and model menus cap at 42% height; below 760 px window height descriptions hide and rows tighten.
