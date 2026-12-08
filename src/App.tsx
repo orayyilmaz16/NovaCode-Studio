@@ -845,10 +845,40 @@ export function App() {
   // Gerçek Klasör ve Dosya Seçimi
   // ----------------------------------------------------
   const trustState = useTrust();
+  // Son klasöre geçişte arayüz anında yeni klasöre döner; ağaç ana süreçten gelince applyWorkspace tamamlar.
+  const switchFrom = useRef<string | null>(null);
+  const previewWorkspace = (folderPath: string) => {
+    if (rootPathRef.current === folderPath) return null;
+    const prev = { path: rootPathRef.current, name: currentRootName, remote: remoteRef.current, files };
+    switchFrom.current = rootPathRef.current;
+    rootPathRef.current = folderPath;
+    treeSeq.current++;
+    setCurrentRootPath(folderPath);
+    setCurrentRootName(folderPath.split(/[\\/]/).filter(Boolean).pop() ?? folderPath);
+    setRemoteHost(null);
+    setFiles([]);
+    setShowLanding(false);
+    setShowSettings(false);
+    setActiveSidebarTab('files');
+    setSidebarVisible(true);
+    return prev;
+  };
+  const revertPreview = (prev: ReturnType<typeof previewWorkspace>) => {
+    if (!prev) return;
+    switchFrom.current = null;
+    rootPathRef.current = prev.path;
+    treeSeq.current++;
+    setCurrentRootPath(prev.path);
+    setCurrentRootName(prev.name);
+    setRemoteHost(prev.remote);
+    setFiles(prev.files);
+  };
   const applyWorkspace = (result: { rootPath: string; rootName: string; trusted?: boolean; remote?: { hostId: string; name: string }; tree: FileItem[] }) => {
     trustOnOpen(result.rootPath, result.trusted); // güvenilmeyen klasör: güven penceresi + kısıtlı mod rozeti
     // Başka bir klasöre geçilirken eski projenin kaydedilmiş sekmeleri kapanır (kaydedilmemişler korunur).
-    if (rootPathRef.current && rootPathRef.current !== result.rootPath) {
+    const from = switchFrom.current ?? rootPathRef.current;
+    switchFrom.current = null;
+    if (from && from !== result.rootPath) {
       const kept = openFilesRef.current.filter((f) => f.isModified || !f.path);
       const keptIds = new Set(kept.map((f) => f.id));
       for (const k of [...liveContent.current.keys()]) if (!keptIds.has(k)) liveContent.current.delete(k);
@@ -912,9 +942,11 @@ export function App() {
   const handleOpenRecent = async (folderPath: string) => {
     if (!window.electronAPI?.openRecentFolder) return;
     setIsLoadingProject(true);
+    const prev = previewWorkspace(folderPath);
     try {
       const result = await window.electronAPI.openRecentFolder(folderPath);
       if ('error' in result) {
+        revertPreview(prev);
         addLog('error', t('appFolderOpenFail').replace('{e}', result.error));
         invalidateRecentFolders();
         loadRecent(true);
@@ -922,6 +954,7 @@ export function App() {
       }
       applyWorkspace(result);
     } catch (err) {
+      revertPreview(prev);
       addLog('error', t('appFolderOpenFail').replace('{e}', String(err)));
     } finally {
       setIsLoadingProject(false);

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 07:48 · auto/20261207-092529
+<!-- sig:c3JjL0FwcC50c3gsfCxBR0VOVC5tZCxDSEFOR0VM -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `src/App.tsx`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 07:46 · auto/20261207-092529
 <!-- sig:c2NyaXB0cy90ZXN0cy9sb2NhdGlvbi1waWNrZXIu -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
@@ -273,12 +280,5 @@
 <!-- sig:c2NyaXB0cy90ZXN0cy9yZXBvLW1ldGEudGVzdC5j -->
 - Alan: [[testing]], [[ci-cd]]
 - Kod (2): `scripts/tests/repo-meta.test.cjs`, `.github/workflows/repo-meta.yml`
-- Belge (3): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ci-cd.md`
-- Durum: ✓ belgelendi
-
-## 06.12.2026 19:06 · auto/20261206-160355
-<!-- sig:LmdpdGh1Yi9yZXBvLW1ldGEuanNvbixzY3JpcHRz -->
-- Alan: [[ci-cd]], [[ui-design]]
-- Kod (2): `.github/repo-meta.json`, `scripts/repo-meta.mjs`
 - Belge (3): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ci-cd.md`
 - Durum: ✓ belgelendi
