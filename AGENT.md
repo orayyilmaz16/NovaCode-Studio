@@ -159,6 +159,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (72): Sohbetler/Biten işlemler hover boşluğu giderildi: `.rs-body` `scrollbar-gutter` kaldırıldı (ince çubuk), padding 2px, başlık köşeleri kartla uyumlu.
 - 08.12.2026 (71): Agent Window alt panelinde Terminal/Çıktı sekmeleri arasına `.aw-tab-sep` dikey ayırıcı eklendi.
 - 08.12.2026 (70): Bölüm açılırken scrollbar titremesi giderildi (`RailSection` `data-settled` + gutter); Yeni oturum ve Otomasyonlar düğmeleri yeniden tasarlandı (`aw-new`/`aw-nav`). tsc/build/agent-window testi temiz; gerçek pencerede görsel kontrol yapılmadı.
 - 08.12.2026 (69): Sol şerit Sohbetler/Biten işlemler yeniden tasarlandı (`RailSection` + `rs-*` CSS), sohbetler tarih gruplu (`groupChats`, mevcut `aiGroup*` anahtarları, test OTHER listesine eklendi). tsc/build/agent-window testi temiz; gerçek pencerede görsel kontrol yapılmadı.

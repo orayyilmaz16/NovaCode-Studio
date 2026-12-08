@@ -1572,7 +1572,9 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 .rs[data-open="true"] .rs-tile { background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 26%, transparent); }
 .rs-head:hover .rs-tile { transform: scale(1.08); }
 .rs-count { color: var(--color-indigo-100, #e0e7ff); background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 24%, transparent); animation: rsCount var(--dur-slow) var(--ease-spring) both; }
-.rs-body { border-top: 1px solid color-mix(in srgb, currentColor 7%, transparent); padding: 4px; }
+.rs-body { border-top: 1px solid color-mix(in srgb, currentColor 7%, transparent); padding: 2px; }
+.rs-head { border-radius: calc(var(--r-lg) - 1px); }
+.rs[data-open="true"] .rs-head { border-end-start-radius: 0; border-end-end-radius: 0; }
 .rs-group + .rs-group { margin-top: 4px; }
 .rs-rule { background: color-mix(in srgb, currentColor 8%, transparent); }
 .rs-row-in { animation: rsRowIn var(--dur-slow) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger) / 2); }
@@ -1587,7 +1589,7 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 
 /* Scrollbar titremesi: bölüm gövdesi yükseklik animasyonu bitene dek kaydırmaz (data-settled), çubuk yeri ayrılır */
 .rail-collapse[data-open="true"] > .rs-body[data-settled="false"] { overflow: hidden; }
-.rs-body { scrollbar-gutter: stable; overscroll-behavior: contain; }
+.rs-body { overscroll-behavior: contain; scrollbar-width: thin; }
 
 /* Sol şerit: Yeni oturum ve Otomasyonlar düğmeleri (08.12.2026) */
 @keyframes awNewPulse { 0% { transform: scale(1); } 40% { transform: scale(0.96); } 100% { transform: scale(1); } }
