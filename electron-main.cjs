@@ -556,7 +556,7 @@ ipcMain.handle('agent:always-on-top', (e, on) => {
 });
 ipcMain.handle('agent:is-open', (e) => (fromMain(e) ? agentVisible() : false));
 // Ajan penceresinden ana pencereye istek: dosya aç, ayarlara git, yan panele al. Yalnız beyaz listedeki türler; yol çalışma klasörü içinde olmalı.
-const AGENT_TO_MAIN = new Set(['open-file', 'open-settings', 'open-mcp', 'open-remote', 'dock']);
+const AGENT_TO_MAIN = new Set(['open-file', 'open-settings', 'open-mcp', 'open-remote', 'remote-opened', 'dock']);
 ipcMain.handle('agent:to-main', (e, kind, payload) => {
   if (!agentWindow || agentWindow.isDestroyed() || e.sender !== agentWindow.webContents || !AGENT_TO_MAIN.has(kind)) return { success: false };
   let data;
@@ -568,7 +568,7 @@ ipcMain.handle('agent:to-main', (e, kind, payload) => {
   }
   if (!mainWindow || mainWindow.isDestroyed()) return { success: false };
   mainWindow.webContents.send('agent:request', kind, data);
-  if (kind !== 'dock') { if (mainWindow.isMinimized()) mainWindow.restore(); mainWindow.show(); mainWindow.focus(); }
+  if (kind !== 'dock' && kind !== 'remote-opened') { if (mainWindow.isMinimized()) mainWindow.restore(); mainWindow.show(); mainWindow.focus(); }
   if (kind === 'dock') agentWindow.close();
   return { success: true };
 });

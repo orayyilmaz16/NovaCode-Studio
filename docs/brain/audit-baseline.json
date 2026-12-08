@@ -1,5 +1,5 @@
 {
- "date": "07.12.2026",
+ "date": "08.12.2026",
  "items": [
   {
    "k": "PERF-BIGFILE|src/App.tsx",
@@ -143,6 +143,11 @@
   },
   {
    "k": "PERF-LS-WRITE|src/services/aiClient.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/chatPrefs.ts",
    "n": 1,
    "sev": "düşük"
   },

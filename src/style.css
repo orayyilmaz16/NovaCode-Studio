@@ -1306,15 +1306,44 @@ button.status-item:hover {
 .plg-card:active { transform: scale(0.985); }
 .plg-switch:focus-visible, .plg-card:focus-visible { outline: 2px solid var(--color-indigo-400); outline-offset: 2px; }
 
-/* Sohbet uygulaması görünümü (Ajanlar penceresi): ortalanmış okuma sütunu, geniş yazı, sade giriş alanı */
-.ai-llm { background: transparent; }
-.ai-llm .ai-scroll { padding-inline: max(1rem, calc((100% - 780px) / 2)); padding-block: 1.5rem; font-size: 14px; line-height: 1.65; }
-.ai-llm .ai-scroll > * + * { margin-top: 1.5rem; }
+/* Sohbet uygulaması görünümü (Ajanlar penceresi): ortalanmış, özelleştirilebilir okuma sütunu. Tercihler data-w / data-fs / data-dn / data-bub ile gelir (bkz. chatPrefs.ts) */
+.ai-llm { background: transparent; --ai-w: 800px; --ai-fs: 14px; --ai-gap: 1.5rem; }
+.ai-llm[data-w='cozy'] { --ai-w: 680px; }
+.ai-llm[data-w='wide'] { --ai-w: 880px; }
+.ai-llm[data-w='full'] { --ai-w: 1240px; }
+.ai-llm[data-fs='s'] { --ai-fs: 13px; }
+.ai-llm[data-fs='l'] { --ai-fs: 15.5px; }
+.ai-llm[data-dn='compact'] { --ai-gap: 0.875rem; }
+.ai-llm[data-dn='roomy'] { --ai-gap: 2.25rem; }
+.ai-llm-head { padding-inline: max(0.5rem, calc((100% - var(--ai-w)) / 2)); transition: padding var(--dur-slow) var(--ease-out-soft); }
+.ai-llm .animate-menu { max-width: var(--ai-w); margin-inline: auto; }
+.ai-llm .ai-scroll { padding-inline: max(1rem, calc((100% - var(--ai-w)) / 2)); padding-block: 1.5rem; font-size: var(--ai-fs); line-height: 1.65; transition: padding var(--dur-slow) var(--ease-out-soft); }
+.ai-llm .ai-scroll > * + * { margin-top: var(--ai-gap); }
+.ai-llm .ai-msg { animation: aiLlmMsgIn var(--dur-slow) var(--ease-out-soft) both; }
+@keyframes aiLlmMsgIn { from { opacity: 0; transform: translateY(10px) scale(0.99); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 .ai-llm .ai-msg-bot { gap: 0.75rem; }
 .ai-llm .ai-msg-bot > div:first-child { width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; margin-top: 0.125rem; }
-.ai-llm .ai-composer { width: 100%; max-width: 812px; margin-inline: auto; padding: 0.25rem 1rem 1rem; }
+.ai-llm .ai-user-bubble { max-width: min(88%, 640px); transition: background-color var(--dur-base) ease, transform var(--dur-base) var(--ease-out-soft); }
+.ai-llm .ai-user-bubble:hover { transform: translateY(-1px); }
+.ai-llm[data-bub='flat'] .ai-user-bubble { background: transparent; border: 1px solid rgb(255 255 255 / 0.1); border-radius: 0.5rem; }
+.ai-llm .ai-composer { width: 100%; max-width: calc(var(--ai-w) + 32px); margin-inline: auto; padding: 0.25rem 1rem 1rem; animation: aiComposerIn var(--dur-enter) var(--ease-spring) both; transition: max-width var(--dur-slow) var(--ease-out-soft); }
+@keyframes aiComposerIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.ai-llm .ai-composer > div[class*='rounded-xl'] { transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease; }
+.ai-llm .ai-composer > div[class*='rounded-xl']:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-indigo-500) 22%, transparent); }
+.aw-pop { transform-origin: top right; animation: awPopIn var(--dur-base) var(--ease-spring) both; }
+:dir(rtl) .aw-pop { transform-origin: top left; }
+@keyframes awPopIn { from { opacity: 0; transform: translateY(-6px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* Ajan penceresi karşılaması: sohbet merkezi (logo, başlık, son sohbet kartları) */
+.aw-logo { animation: awFloat 5s ease-in-out infinite; }
+@keyframes awFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.aw-chat-card { transition: border-color var(--dur-base) ease, background-color var(--dur-base) ease, transform var(--dur-base) var(--ease-out-soft); }
+.aw-chat-card:hover, .aw-chat-card:focus-visible { border-color: color-mix(in srgb, var(--color-indigo-400) 55%, rgb(255 255 255 / 0.1)); background-color: rgb(255 255 255 / 0.05); transform: translateY(-2px); }
+.aw-chat-card:active { transform: scale(0.985); }
+.aw-view { animation: awViewIn var(--dur-slow) var(--ease-out-soft) both; }
+@keyframes awViewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .aw-page, .plg-card { animation: none !important; transition: none; }
+  .aw-page, .plg-card, .aw-logo, .aw-view, .aw-pop, .ai-llm .ai-msg, .ai-llm .ai-composer { animation: none !important; transition: none; }
 }
 
 /* Başlıktaki yapay zekâ / ajan düğmeleri: arama hapından ayrı kapsül; üzerine gelince (ya da odakta) etiketi yaylanarak açılır */

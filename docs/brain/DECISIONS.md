@@ -575,3 +575,6 @@ Karar: Ajanlar artık ikinci bir `BrowserWindow` (aynı paket, `?window=agent`),
 
 ## 07.12.2026 — Eklentiler gerçek canlı veriye bağlanır (kurucu isteği)
 Karar: eklentiler yalnız hazır metin olmasın; çalışan uygulamadan (git, MCP, klasör) gerçek veri okuyan canlı bağlantılar eklendi, sahte/örnek veri konmaz. Veri her mesajda okunur, saklanmaz, yalnız yerel modele gider; bütçe kaynak başına 600 karakter. Ek bağlantılar (ör. Problems, terminal çıktısı) ana pencereye bağlı olduğundan ajan penceresine IPC köprüsü gerektirir; sonraya bırakıldı.
+
+## 08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)
+Karar: SSH bağlantısı IDE'ye yönlendirmeden Ajan penceresinde yapılır; sohbet yönetimi ve görünüm ayarları merkeze alındı. Gerekçe: pencere ayrı çalışıyor, kullanıcıyı ana pencereye atmak akışı bozuyordu. Güvenlik: yalnız ajan penceresi `ssh:*` kanallarına eklendi (ipc-guard zaten güvenilir sayıyordu), sır saklama kuralı aynı.

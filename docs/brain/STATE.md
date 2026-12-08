@@ -72,7 +72,7 @@
 | `electron/mcp/mcp-store.cjs` | 40 |
 | `electron/mcp/mcp.cjs` | 377 |
 | `electron/remote/ssh-core.cjs` | 136 |
-| `electron/remote/ssh.cjs` | 476 |
+| `electron/remote/ssh.cjs` | 482 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
 | `electron/security/paths.cjs` | 134 |
@@ -92,23 +92,24 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2979 |
+| `src/App.tsx` | 2992 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 740 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 931 |
+| `src/components/AIAssistant.tsx` | 941 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentSidePanes.tsx` | 431 |
-| `src/components/AgentWindow.tsx` | 426 |
+| `src/components/AgentWindow.tsx` | 447 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
 | `src/components/BranchPicker.tsx` | 199 |
+| `src/components/ChatAppearance.tsx` | 61 |
 | `src/components/ChatSessions.tsx` | 340 |
 | `src/components/ChipSlider.tsx` | 58 |
 | `src/components/CommandPalette.tsx` | 176 |
@@ -178,6 +179,7 @@
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
+| `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 93 |
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
@@ -242,7 +244,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 811 |
-| `src/i18n/uiTextAgentWin.ts` | 590 |
+| `src/i18n/uiTextAgentWin.ts` | 635 |
 | `src/i18n/uiTextAi.ts` | 717 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |

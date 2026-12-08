@@ -1476,11 +1476,24 @@ export function App() {
     void aw.isOpen().then(setAgentWinOpen).catch(() => undefined);
     return aw.onState(setAgentWinOpen);
   }, []);
+  // Ajan penceresinde uzak klasör açıldı: ana süreçteki etkin bağlantıdan çalışma alanı ana pencerede de kurulur
+  const adoptRemoteFromAgent = useEvent(async () => {
+    const api = window.electronAPI;
+    try {
+      const st = await api?.ssh?.status();
+      const act = st?.active;
+      if (!api || !act?.root) return;
+      const host = st?.hosts?.find((h: { id: string }) => h.id === act.hostId);
+      const tree = await api.readDirectory(act.root);
+      applyWorkspace({ rootPath: act.root, rootName: act.root.split('/').filter(Boolean).pop() ?? '/', trusted: true, remote: { hostId: act.hostId, name: host?.name ?? '' }, tree });
+    } catch { /* bağlantı arada düştüyse çalışma alanı değişmez */ }
+  });
   const onAgentRequest = useEvent((kind: string, data?: string) => {
     if (kind === 'open-file' && data) void openFileAt(data);
     else if (kind === 'open-settings') openSettingsAt('ai');
     else if (kind === 'open-mcp') pickSidebarForce('mcp');
     else if (kind === 'open-remote') { setShowLanding(false); setShowRemote(true); }
+    else if (kind === 'remote-opened') void adoptRemoteFromAgent();
     else if (kind === 'dock') { setShowLanding(false); setShowSettings(false); setShowRightPanel('ai'); }
   });
   useEffect(() => window.electronAPI?.agentWin?.onRequest(onAgentRequest), [onAgentRequest]);
@@ -2824,7 +2837,7 @@ export function App() {
             rootName={currentRootPath ? (currentRootPath.split(/[\\/]/).filter(Boolean).pop() ?? '') : ''}
             changes={gitStatus.files ?? []}
             git={gitStatus}
-            onOpenRemote={() => { setAgentOpen(false); setShowLanding(false); setShowRemote(true); }}
+            onRemoteOpened={applyWorkspace}
             files={files}
             onOpenFile={(p) => { setAgentOpen(false); void openFileAt(/^([a-zA-Z]:|[\/])/.test(p) ? p : `${currentRootPath}/${p}`); }}
           >

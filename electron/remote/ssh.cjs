@@ -5,7 +5,7 @@
 //  • Sunucu parmak izi ilk bağlantıda kullanıcıya gösterilip onaylanır; değişirse bağlantı reddedilir (MITM koruması).
 //  • Renderer yalnız `ssh://<anaId>/<yol>` sanal yollarını görür; her işlem etkin uzak klasörün içinde (sözcüksel + realpath) denetlenir.
 //  • Özel anahtar yolu yalnız ana sürecin açtığı dosya diyaloğundan gelir; anahtar içeriği renderer'a geçmez.
-const { ipcMain, dialog } = require('electron');
+const { ipcMain, dialog, BrowserWindow } = require('electron');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -42,10 +42,14 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
   const connecting = new Set();       // hostId (aynı anda tek bağlanma denemesi)
   const pendingKeys = new Map();      // reqId -> resolve(allow)
   const pickedKeys = new Set();       // diyalogla seçilmiş anahtar yolları
+  let lastEvent = null;               // son çağrının göndereni (anahtar diyaloğunun üst penceresi)
   let active = null;                  // { hostId, root, realRoot }
   const bom = new Set();
 
+  // Olaylar (parmak izi onayı, kopma) bağlantıyı başlatan pencereye gider: ana pencere ya da Ajan penceresi
+  let originWc = null;
   const send = (payload) => {
+    if (originWc && typeof originWc.send === 'function' && typeof originWc.isDestroyed === 'function' && !originWc.isDestroyed()) { originWc.send('ssh:event', payload); return; }
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send('ssh:event', payload);
   };
@@ -391,7 +395,9 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
   // ---- IPC ----
   // Yalnız ana pencereden gelen çağrılar; hata ayrıntısı sızmaz (yalnız kod). Kanallar doğrudan ipcMain.handle ile kaydedilir (beyin denetimi bu kalıbı tarar).
   const guarded = (fn) => async (e, ...args) => {
-    if (!fromMain(e)) return { success: false, error: 'forbidden' };
+    const agent = typeof fromAgent === 'function' && fromAgent(e);
+    if (!fromMain(e) && !agent) return { success: false, error: 'forbidden' };
+    originWc = e.sender; lastEvent = e;
     try { return await fn(...args); } catch (err) { return { success: false, error: errCode(err) }; }
   };
 
@@ -419,7 +425,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       return { success: true };
     }));
     ipcMain.handle('ssh:pickKey', guarded(async () => {
-      const w = getWindow();
+      const w = (lastEvent && lastEvent.sender && BrowserWindow.fromWebContents(lastEvent.sender)) || getWindow();
       const r = await dialog.showOpenDialog(w || undefined, { title: 'SSH', defaultPath: path.join(os.homedir(), '.ssh'), properties: ['openFile', 'showHiddenFiles'] });
       if (r.canceled || !r.filePaths[0]) return { success: false, error: 'cancelled' };
       pickedKeys.add(r.filePaths[0]);

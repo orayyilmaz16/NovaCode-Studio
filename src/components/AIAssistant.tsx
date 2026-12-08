@@ -15,6 +15,8 @@ import {
   type AiSession, type CategoryId, type ChatMsg, type ToolCard
 } from '../services/aiClient';
 import { ChatSessions } from './ChatSessions';
+import { ChatAppearance } from './ChatAppearance';
+import { accentStyle, useChatPrefs } from '../services/chatPrefs';
 import { composePluginInstructions, livePluginContext } from '../services/agentPlugins';
 import { ChipSlider } from './ChipSlider';
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
@@ -453,6 +455,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     return () => window.removeEventListener('nova:ai-mode', onMode);
   }, []);
   useEffect(() => { window.dispatchEvent(new CustomEvent('nova:ai-mode-state', { detail: { mode, busy } })); }, [mode, busy]);
+  // Ajan penceresi karşılaması: etkin sohbet boşken son sohbetler öne çıkar
+  const emptyNow = !session?.messages.length;
+  useEffect(() => { window.dispatchEvent(new CustomEvent('nova:ai-session-state', { detail: { empty: emptyNow } })); }, [emptyNow]);
   // Ajan penceresi (sol gezinme) yeni oturum açar veya var olanı seçer
   const startNewRef = useRef(startNew); startNewRef.current = startNew;
   useEffect(() => {
@@ -659,14 +664,18 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     );
   }
 
+  const prefs = useChatPrefs();
   const canSend = (!!input.trim() || images.length > 0) && !busy;
   const icoBtn = 'size-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:bg-nv-hover motion-press disabled:opacity-40';
   const banner = 'mx-3 mt-2 p-2.5 rounded-lg border text-[11.5px] leading-snug';
 
   return (
-    <div className={`flex flex-col h-full min-h-0 min-w-0 overflow-hidden text-zinc-300 ${llm ? 'ai-llm' : 'bg-nv-side'}`}>
-      {/* Başlık: sohbet seçici + eylemler */}
-      <div className={`relative ${llm ? 'hidden' : 'flex'} items-center gap-1 px-2 h-10 border-b shrink-0 ${isAgent ? 'border-indigo-500/30' : 'border-nv-border'}`}>
+    <div
+      className={`flex flex-col h-full min-h-0 min-w-0 overflow-hidden text-zinc-300 ${llm ? 'ai-llm' : 'bg-nv-side'}`}
+      {...(llm ? { 'data-w': prefs.width, 'data-fs': prefs.size, 'data-dn': prefs.density, 'data-bub': prefs.bubbles, style: accentStyle(prefs.accent) } : {})}
+    >
+      {/* Başlık: sohbet seçici + eylemler (sohbet görünümünde ortalanmış sütunda) */}
+      <div className={`relative flex items-center gap-1 px-2 h-10 border-b shrink-0 ${llm ? 'ai-llm-head border-white/[0.06]' : isAgent ? 'border-indigo-500/30' : 'border-nv-border'}`}>
         <div className={`size-6 rounded-md bg-indigo-500 flex items-center justify-center shrink-0`}>{isAgent ? <Zap size={13} className="text-white" /> : <Sparkles size={13} className="text-white" />}</div>
         <ChatSessions
           sessions={modeSessions}
@@ -697,6 +706,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           title={delArm ? t('aiClickAgainDelete') : t('aiDeleteSession')}
           aria-label={t('aiDeleteSession')}
         >{delArm ? <Check size={14} /> : <Trash2 size={14} />}</button>
+        {llm && <ChatAppearance />}
         <button className={icoBtn} onClick={onOpenSettings} title={t('aiOpenSettings')} aria-label={t('aiOpenSettings')}><Cog size={15} /></button>
       </div>
 
@@ -749,7 +759,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           m.role === 'user' ? (
             <div key={m.id} className="ai-msg group/msg flex justify-end items-start gap-1 min-w-0">
               <CopyMsg text={m.text} className="mt-1" />
-              <div className="max-w-[88%] rounded-2xl rounded-ee-md bg-nv-active text-zinc-50 px-3 py-2 leading-relaxed min-w-0">
+              <div className="ai-user-bubble max-w-[88%] rounded-2xl rounded-ee-md bg-nv-active text-zinc-50 px-3 py-2 leading-relaxed min-w-0">
                 {m.imageCount ? <div className="flex items-center gap-1 text-[10px] opacity-80 mb-1"><ImagePlus size={11} />×{m.imageCount}</div> : null}
                 <div className="whitespace-pre-wrap wrap-anywhere">{m.text}</div>
               </div>

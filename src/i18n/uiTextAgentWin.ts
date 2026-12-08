@@ -527,7 +527,7 @@ export const AGENT_WIN_TEXT = {
     tr: "SSH bileşeni kullanılamıyor.", en: "The SSH component is unavailable.", de: "Die SSH-Komponente ist nicht verfügbar.", ru: "Компонент SSH недоступен.", ar: "مكوّن SSH غير متاح.", es: "El componente SSH no está disponible.", fr: "Le composant SSH est indisponible.", az: "SSH komponenti əlçatan deyil.",
   },
   agentWinRemoteHint: {
-    tr: "Bağlanma, parola ve sunucu parmak izi onayı ana pencerede yapılır.", en: "Connecting, passwords and server fingerprint approval happen in the main window.", de: "Verbinden, Passwörter und die Bestätigung des Server-Fingerabdrucks erfolgen im Hauptfenster.", ru: "Подключение, пароли и подтверждение отпечатка сервера выполняются в главном окне.", ar: "يتم الاتصال وكلمات المرور وتأكيد بصمة الخادم في النافذة الرئيسية.", es: "La conexión, las contraseñas y la aprobación de la huella del servidor se hacen en la ventana principal.", fr: "La connexion, les mots de passe et la validation de l’empreinte du serveur se font dans la fenêtre principale.", az: "Qoşulma, parollar və server barmaq izi təsdiqi əsas pəncərədə edilir.",
+    tr: "Bağlanma, parola ve sunucu parmak izi onayı bu pencerede yapılır.", en: "Connecting, passwords and server fingerprint approval happen in this window.", de: "Verbinden, Passwörter und die Bestätigung des Server-Fingerabdrucks erfolgen in diesem Fenster.", ru: "Подключение, пароли и подтверждение отпечатка сервера выполняются в этом окне.", ar: "الاتصال وكلمات المرور وتأكيد بصمة الخادم تتم في هذه النافذة.", es: "La conexión, las contraseñas y la aprobación de la huella del servidor se hacen en esta ventana.", fr: "La connexion, les mots de passe et la validation de l'empreinte du serveur se font dans cette fenêtre.", az: "Qoşulma, parol və server barmaq izi təsdiqi bu pəncərədə aparılır.",
   },
   agentWinGitClean: {
     tr: "Temiz: tüm değişiklikler commit edildi.", en: "Clean: everything is committed.", de: "Sauber: alles ist committet.", ru: "Чисто: всё закоммичено.", ar: "نظيف: تم إيداع كل التغييرات.", es: "Limpio: todo está confirmado.", fr: "Propre : tout est commité.", az: "Təmiz: bütün dəyişikliklər commit edilib.",
@@ -582,6 +582,51 @@ export const AGENT_WIN_TEXT = {
   },
   agentWinGitTotals: {
     tr: "{f} dosya · +{a} −{d} satır", en: "{f} files · +{a} −{d} lines", de: "{f} Dateien · +{a} −{d} Zeilen", ru: "Файлов: {f} · +{a} −{d} строк", ar: "{f} ملفات · +{a} −{d} سطر", es: "{f} archivos · +{a} −{d} líneas", fr: "{f} fichiers · +{a} −{d} lignes", az: "{f} fayl · +{a} −{d} sətir",
+  },
+  chatPrefTitle: {
+    tr: "Sohbeti özelleştir", en: "Customize chat", de: "Chat anpassen", ru: "Настроить чат", ar: "تخصيص المحادثة", es: "Personalizar chat", fr: "Personnaliser le chat", az: "Söhbəti fərdiləşdir",
+  },
+  chatPrefReset: {
+    tr: "Varsayılana dön", en: "Reset to default", de: "Zurücksetzen", ru: "Сбросить", ar: "إعادة الضبط", es: "Restablecer", fr: "Réinitialiser", az: "Susmaya qaytar",
+  },
+  chatPrefWidth: {
+    tr: "Genişlik", en: "Width", de: "Breite", ru: "Ширина", ar: "العرض", es: "Ancho", fr: "Largeur", az: "Genişlik",
+  },
+  chatPrefSize: {
+    tr: "Yazı boyutu", en: "Text size", de: "Schriftgröße", ru: "Размер текста", ar: "حجم النص", es: "Tamaño del texto", fr: "Taille du texte", az: "Mətn ölçüsü",
+  },
+  chatPrefDensity: {
+    tr: "Aralık", en: "Spacing", de: "Abstand", ru: "Интервал", ar: "التباعد", es: "Espaciado", fr: "Espacement", az: "Aralıq",
+  },
+  chatPrefBubbles: {
+    tr: "İleti biçimi", en: "Message style", de: "Nachrichtenstil", ru: "Стиль сообщений", ar: "نمط الرسائل", es: "Estilo de mensajes", fr: "Style des messages", az: "Mesaj stili",
+  },
+  chatPrefAccent: {
+    tr: "Vurgu rengi", en: "Accent color", de: "Akzentfarbe", ru: "Цвет акцента", ar: "لون التمييز", es: "Color de acento", fr: "Couleur d'accent", az: "Vurğu rəngi",
+  },
+  chatPrefCozy: {
+    tr: "Dar", en: "Narrow", de: "Schmal", ru: "Узкая", ar: "ضيقة", es: "Estrecho", fr: "Étroit", az: "Dar",
+  },
+  chatPrefWide: {
+    tr: "Geniş", en: "Wide", de: "Breit", ru: "Широкая", ar: "عريض", es: "Ancho", fr: "Large", az: "Geniş",
+  },
+  chatPrefFull: {
+    tr: "Tam", en: "Full", de: "Voll", ru: "Полная", ar: "كامل", es: "Completo", fr: "Pleine", az: "Tam",
+  },
+  chatPrefCompact: {
+    tr: "Sıkı", en: "Tight", de: "Eng", ru: "Плотно", ar: "مضغوط", es: "Compacto", fr: "Serré", az: "Sıx",
+  },
+  chatPrefRoomy: {
+    tr: "Ferah", en: "Airy", de: "Luftig", ru: "Свободно", ar: "واسع", es: "Amplio", fr: "Aéré", az: "Geniş",
+  },
+  chatPrefSoft: {
+    tr: "Balon", en: "Bubble", de: "Blase", ru: "Пузырь", ar: "فقاعة", es: "Burbuja", fr: "Bulle", az: "Balon",
+  },
+  chatPrefFlat: {
+    tr: "Düz", en: "Flat", de: "Flach", ru: "Плоский", ar: "مسطّح", es: "Plano", fr: "Plat", az: "Düz",
+  },
+  chatPrefNormal: {
+    tr: "Normal", en: "Normal", de: "Normal", ru: "Обычно", ar: "عادي", es: "Normal", fr: "Normal", az: "Normal",
   },
 } satisfies Record<string, Dict>;
 

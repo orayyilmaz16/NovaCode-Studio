@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
   Check, CheckCheck, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderOpen, Globe, ListChecks, Lock, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap, Puzzle,
   RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X, Zap,
@@ -8,13 +8,15 @@ import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
 import { AutomationsPane, BrowserPane, ChangesPane, DonePane, PlanPane, TerminalPane, useAgentTerminal, useAutomationScheduler, type GitSummary } from './AgentSidePanes';
 import { AgentRemote } from './AgentRemote';
+const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
 import { allPlugins, cfgOf, getPluginState, subscribePlugins } from '../services/agentPlugins';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import { useSettingValue } from '../services/SettingsContext';
 import { getMcpServers, refreshMcp, subscribeMcp, mcpAvailable } from '../services/mcpStore';
-import { loadSessions, type AiSession } from '../services/aiClient';
+import { loadSessions, relativeTime, type AiSession } from '../services/aiClient';
+import { getUiLang } from '../i18n/uiText';
 import type { FileItem, GitFile } from '../types';
 
 interface Props {
@@ -38,8 +40,8 @@ interface Props {
   hasWorkspace: boolean;
   /** Git özeti (dal, push/pull farkı): Değişiklikler sekmesi commit durumunu gösterir. */
   git?: GitSummary;
-  /** Uzak (SSH) bağlantıları yönet: ana pencerede açılır. Verilmezse üst çubukta uzak düğmesi çıkmaz. */
-  onOpenRemote?: () => void;
+  /** Uzak (SSH) bağlantı penceresi Ajan penceresinin içinde açılır; klasör açılınca çağrılır. Verilmezse uzak düğmesi çıkmaz. */
+  onRemoteOpened?: (r: { rootPath: string; rootName: string; trusted?: boolean; remote?: { hostId: string; name: string }; tree: FileItem[] }) => void;
 }
 
 const DOT = { ready: 'bg-emerald-500', starting: 'bg-amber-400', auth: 'bg-amber-400', error: 'bg-rose-500', stopped: 'bg-zinc-600' } as const;
@@ -153,7 +155,8 @@ function ModeSwitch({ hasWorkspace }: { hasWorkspace: boolean }) {
   );
 }
 
-export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onOpenRemote }: Props) {
+export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened }: Props) {
+  const [remoteOpen, setRemoteOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const timer = useRef<number>(0);
   const close = (after?: () => void) => {
@@ -197,6 +200,14 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const autonomy = String(useSettingValue('aiAgentAutonomy') || 'ask');
   const autoLabel = autonomy === 'auto' ? t('agentWinAutoAuto') : autonomy === 'edits' ? t('agentWinAutoEdits') : t('agentWinAutoAsk');
   const [overview, setOverview] = useState(false);
+  const [emptyActive, setEmptyActive] = useState(true);
+  useEffect(() => {
+    const h = (e: Event) => setEmptyActive(!!(e as CustomEvent<{ empty: boolean }>).detail?.empty);
+    window.addEventListener('nova:ai-session-state', h);
+    return () => window.removeEventListener('nova:ai-session-state', h);
+  }, []);
+  const showHero = !hasChat || emptyActive;
+  const recent = [...chats].filter((c) => c.messages.some((m) => m.text)).sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.updatedAt - a.updatedAt).slice(0, 6);
   const [view, setView] = useState<'chat' | 'plugins' | 'auto'>('chat');
   const plugins = useSyncExternalStore(subscribePlugins, getPluginState, getPluginState);
   const pluginOn = allPlugins(plugins).filter((p) => cfgOf(plugins, p.id).enabled).length;
@@ -247,7 +258,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <div className="px-1.5"><ModeSwitch hasWorkspace={hasWorkspace} /></div>
           <div className="flex items-center justify-end gap-1 min-w-0 h-full">
             <div className={`flex-1 min-w-0 h-full ${standalone ? 'app-drag' : ''}`} />
-            {onOpenRemote && <AgentRemote rootPath={rootPath} onManage={() => close(onOpenRemote)} />}
+            {onRemoteOpened && <AgentRemote rootPath={rootPath} onManage={() => setRemoteOpen(true)} />}
             <button type="button" onClick={() => close(onDock)} title={t('agentWinDock')} aria-label={t('agentWinDock')} className={`${iconBtn} app-no-drag shrink-0`}><PanelRight size={15} /></button>
             <button type="button" onClick={toggleRight} title={t('agentWinSide')} aria-label={t('agentWinSide')} aria-pressed={right} className={`${iconBtn} app-no-drag shrink-0`}><FileDiff size={15} /></button>
             {standalone ? <WindowControls /> : <button type="button" onClick={() => close()} title={t('wcClose')} aria-label={t('wcClose')} className={`${iconBtn} shrink-0`}><X size={16} /></button>}
@@ -354,31 +365,36 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
 
           {/* Orta: karşılama + sohbet */}
           <main className="aw-main flex-1 min-w-0 min-h-0 flex flex-col">
-            {view === 'plugins' && <AgentPlugins root={rootPath} onClose={() => setView('chat')} />}
+            {view === 'plugins' && <div className="aw-view flex-1 min-h-0 flex flex-col"><AgentPlugins root={rootPath} onClose={() => setView('chat')} /></div>}
             {view === 'auto' && (
-              <div className="flex-1 min-h-0 flex flex-col">
+              <div className="aw-view flex-1 min-h-0 flex flex-col">
                 <div className="flex items-center h-10 ps-4 pe-2 shrink-0 border-b border-white/[0.08]"><Timer size={15} className="text-zinc-400" /><h2 className="ms-2 flex-1 truncate text-[13px] font-medium text-zinc-100">{t('agentWinAutomations')}</h2><button type="button" onClick={() => setView('chat')} title={t('wcClose')} aria-label={t('wcClose')} className={iconBtn}><X size={15} /></button></div>
                 <div className="flex-1 min-h-0 overflow-y-auto"><div className="mx-auto w-full max-w-[640px]"><AutomationsPane hasWorkspace={hasWorkspace} /></div></div>
               </div>
             )}
             <div className={`flex-1 min-h-0 flex-col ${view !== 'chat' ? 'hidden' : 'flex'}`}>
-            {!hasChat && (
-              <div className="aw-hero flex-1 min-h-0 flex flex-col items-center justify-center gap-6 px-4 overflow-hidden">
-                <div className="aw-in flex items-center gap-3 @2xl:gap-6 w-full max-w-[640px]" style={stagger(0)} aria-hidden>
-                  <div className="aw-mini flex-1 rounded-md border border-white/[0.1] bg-white/[0.02]">
-                    <div className="px-2 py-1 text-[11px] text-zinc-400 border-b border-white/[0.08]">{t('agentWinEditorWin')}</div>
-                    <div className="p-2"><div className="aw-box h-14 rounded-sm" /></div>
-                  </div>
-                  <svg width="36" height="8" viewBox="0 0 36 8" className="shrink-0 text-zinc-600"><line x1="0" y1="4" x2="30" y2="4" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 3" className="aw-dash" /><path d="M30 1l5 3-5 3z" fill="currentColor" /></svg>
-                  <div className="aw-mini flex-[1.6] rounded-md border border-white/[0.1] bg-white/[0.02]">
-                    <div className="px-2 py-1 text-[11px] text-zinc-400 border-b border-white/[0.08]">{t('agentWinAgentsWin')}</div>
-                    <div className="p-2 grid grid-cols-3 gap-1.5">{[0, 1, 2].map((i) => <div key={i} className="aw-box aw-in h-14 rounded-sm" style={stagger(i + 2)} />)}</div>
-                  </div>
-                </div>
-                <h2 className="aw-in text-[22px] font-semibold text-zinc-100 text-center" style={stagger(5)}>{t('agentWinCook')}</h2>
+            {showHero && (
+              <div className="aw-hero flex-1 min-h-0 flex flex-col items-center justify-center gap-5 px-4 overflow-y-auto">
+                <img src="./agent-logo.svg" alt="" width={52} height={52} className="aw-in aw-logo rounded-2xl" style={stagger(0)} draggable={false} />
+                <h2 className="aw-in text-[24px] font-semibold text-zinc-100 text-center" style={stagger(1)}>{t('agentWinCook')}</h2>
+                {recent.length > 0 && (
+                  <section className="w-full max-w-[760px]" aria-label={t('agentWinChats')}>
+                    <div className="aw-in px-1 mb-2 text-[11px] uppercase tracking-wide text-zinc-500" style={stagger(2)}>{t('agentWinChats')}</div>
+                    <ul className="grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-3 gap-2">
+                      {recent.map((c, i) => (
+                        <li key={c.id} className="aw-in" style={stagger(i + 3)}>
+                          <button type="button" onClick={() => openChat(c.id)} title={c.title} className="aw-chat-card w-full h-[68px] flex flex-col justify-center gap-1 px-3 rounded-lg border border-white/[0.1] bg-white/[0.02] text-start">
+                            <span className="flex items-center gap-1.5 min-w-0 text-[13px] text-zinc-100"><MessageSquare size={13} className="shrink-0 text-indigo-300" /><span className="truncate">{c.title || t('agentWinUntitled')}</span></span>
+                            <span className="text-[11.5px] text-zinc-500 truncate">{relativeTime(c.updatedAt, getUiLang())}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
               </div>
             )}
-            <div className={hasChat ? 'flex-1 min-h-0 flex flex-col' : 'shrink-0 h-[min(46%,360px)] min-h-[220px] flex flex-col w-full max-w-[760px] mx-auto'}>{children}</div>
+            <div className={showHero ? 'shrink-0 h-[min(46%,380px)] min-h-[230px] flex flex-col w-full max-w-[860px] mx-auto' : 'flex-1 min-h-0 flex flex-col'}>{children}</div>
             </div>
           </main>
 
@@ -421,6 +437,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           </nav>
         </div>
       </div>
+      {remoteOpen && onRemoteOpened && (
+        <Suspense fallback={null}>
+          <RemoteDialog onClose={() => setRemoteOpen(false)} onOpened={(r) => { setRemoteOpen(false); onRemoteOpened(r); }} />
+        </Suspense>
+      )}
     </div>
   );
 }

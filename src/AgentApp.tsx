@@ -59,7 +59,7 @@ export default function AgentApp() {
       onDock={() => void aw?.toMain('dock')}
       onOpenMcp={() => void aw?.toMain('open-mcp')}
       onOpenSettings={() => void aw?.toMain('open-settings')}
-      onOpenRemote={() => void aw?.toMain('open-remote')}
+      onRemoteOpened={() => { void aw?.toMain('remote-opened'); void refresh(); }}
       git={git}
       rootName={rootName}
       rootPath={root}
