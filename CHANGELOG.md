@@ -5,12 +5,14 @@
 ### tr
 
 - [fix] **MCP yönetimi Agent Window içinde:** Özelleştirmeler'deki MCP sekmesi artık yalnız durumu gösterir; "MCP'yi yönet" düğmesi editöre gitmeden aynı pencerenin üstünde ayrı bir MCP ayar ekranı açar (sunucu ekle/düzenle, güven, giriş).
+- [improve] **MCP Sunucuları açılır liste:** Soldaki "MCP Sunucuları" başlığı açılıp kapanır (seçim hatırlanır); ayar simgesi başlığın yanında, ayrı "MCP'yi yönet" satırı kalktı.
 - [fix] **Ayrı Agent Window'da "Yan panele al" kaldırıldı:** Düğme pencereyi kapattığı için kafa karıştırıyordu; ayrı pencerede yalnız sağ yan çubuğu aç/kapat düğmesi kalır. Yan panele alma, ana penceredeki yüzen Agent Window'da sürer.
 - [improve] **Geliştirme sırasında sıcak yenileme:** Agent Window dosyaları düzenlenirken "Could not Fast Refresh" uyarısı ve tam yenileme kalktı; hook ve yardımcılar ayrı dosyalara taşındı (davranış aynı).
 
 ### en
 
 - [fix] **MCP management inside the Agent Window:** The MCP tab in Customizations is now status-only; "Manage MCP" opens a separate MCP settings screen on top of the same window instead of jumping to the editor (add/edit servers, trust, sign-in).
+- [improve] **Collapsible MCP Servers list:** The "MCP Servers" heading in the left rail now expands/collapses (remembered); the settings icon sits beside it and the separate "Manage MCP" row is gone.
 - [fix] **Removed "Dock to side panel" in the standalone Agent Window:** The button closed the window, which was confusing; the standalone window now has only the right sidebar toggle. Docking still works in the floating Agent Window of the main window.
 - [improve] **Hot refresh during development:** Editing Agent Window files no longer triggers the "Could not Fast Refresh" warning and full reload; hooks and helpers moved to separate files (behavior unchanged).
 

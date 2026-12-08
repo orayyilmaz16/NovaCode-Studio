@@ -61,6 +61,7 @@ const LEFT_KEY = 'nova.agentWin.left';
 const RIGHT_KEY = 'nova.agentWin.right';
 const TIPS_KEY = 'nova.agentWin.tips';
 const MORE_KEY = 'nova.agentWin.moreOpen';
+const MCP_KEY = 'nova.agentWin.mcpOpen';
 const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
 const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
 type PaneTab = 'plan' | 'changes' | 'files' | 'browser';
@@ -159,6 +160,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   const [remoteOpen, setRemoteOpen] = useState(false);
   const [custOpen, setCustOpen] = useState(false);
   const [mcpOpen, setMcpOpen] = useState(false);
+  const [mcpListOpen, setMcpListOpen] = useState(() => flag(MCP_KEY, true));
   const [custCat, setCustCat] = useState<Cat>('overview');
   const [moreOpen, setMoreOpen] = useState(() => flag(MORE_KEY, false));
   const [warm, setWarm] = useState(false); // 'Daha fazla' üzerine gelince taramayı önceden başlat (açılış gecikmesi olmasın)
@@ -399,23 +401,30 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
               <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'plugins' ? 'chat' : 'plugins')); }} aria-pressed={view === 'plugins'} className={`${navBtn} ${view === 'plugins' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
                 <Puzzle size={14} className={view === 'plugins' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinPlugins')}</span>{pluginOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{pluginOn}</span>}
               </button>
-              <div className={`${navBtn} cursor-default hover:bg-transparent`}><PlugZap size={14} className="text-zinc-500" /><span className="flex-1 truncate">{t('agentWinMcp')}</span><span className="text-[11px] text-zinc-500">{servers.length}</span></div>
-              {(!mcpAvailable() || servers.length === 0) && <div className="ps-8 pe-2 pb-1 text-[12px] text-zinc-500">{t('agentWinMcpNone')}</div>}
-              <ul className="space-y-0.5">
-                {servers.map((s) => (
-                  <li key={s.id} className="flex items-center gap-2 h-7 ps-8 pe-1 rounded-md hover:bg-white/[0.06]">
-                    <span className={`size-2 rounded-full shrink-0 ${DOT[s.state] ?? DOT.stopped}`} aria-hidden />
-                    <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{s.name}</span>
-                    {s.state === 'ready' && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
-                    {!s.disabled && s.trusted && s.state !== 'starting' && (
-                      <button type="button" onClick={() => runServer(s.id, s.state)} title={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} aria-label={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
-                        {s.state === 'stopped' ? <Play size={12} /> : <RotateCw size={12} />}
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <button type="button" onClick={() => setMcpOpen(true)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinMcpManage')}</button>
+              <div className="flex items-center gap-0.5">
+                <button type="button" onClick={() => setMcpListOpen((v) => { save(MCP_KEY, !v); return !v; })} aria-expanded={mcpListOpen} aria-controls="aw-mcp" className={`${navBtn} flex-1 min-w-0`}>
+                  <ChevronRight size={14} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${mcpListOpen ? 'rotate-90 rtl:rotate-90' : ''}`} />
+                  <PlugZap size={14} className="text-zinc-500" /><span className="flex-1 truncate text-start">{t('agentWinMcp')}</span><span className="text-[11px] text-zinc-500 tabular-nums">{servers.length}</span>
+                </button>
+                <button type="button" onClick={() => setMcpOpen(true)} title={t('agentWinMcpManage')} aria-label={t('agentWinMcpManage')} className="size-7 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><Settings size={14} /></button>
+              </div>
+              <div className="rail-collapse" data-open={mcpListOpen}>
+                <ul id="aw-mcp" className="space-y-0.5" inert={!mcpListOpen}>
+                  {(!mcpAvailable() || servers.length === 0) && <li className="ps-8 pe-2 py-1 text-[12px] text-zinc-500">{t('agentWinMcpNone')}</li>}
+                  {servers.map((s) => (
+                    <li key={s.id} className="flex items-center gap-2 h-7 ps-8 pe-1 rounded-md hover:bg-white/[0.06]">
+                      <span className={`size-2 rounded-full shrink-0 ${DOT[s.state] ?? DOT.stopped}`} aria-hidden />
+                      <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{s.name}</span>
+                      {s.state === 'ready' && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
+                      {!s.disabled && s.trusted && s.state !== 'starting' && (
+                        <button type="button" onClick={() => runServer(s.id, s.state)} title={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} aria-label={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
+                          {s.state === 'stopped' ? <Play size={12} /> : <RotateCw size={12} />}
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <button type="button" onClick={() => close(onOpenSettings)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinSettings')}</button>
               <button type="button" onClick={() => setMoreOpen((v) => { save(MORE_KEY, !v); return !v; })} aria-expanded={moreOpen} aria-controls="aw-more" onPointerEnter={() => setWarm(true)} onFocus={() => setWarm(true)} className={navBtn}>
                 <ChevronRight size={14} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${moreOpen ? 'rotate-90 rtl:rotate-90' : ''}`} />

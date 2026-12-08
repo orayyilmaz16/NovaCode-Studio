@@ -159,6 +159,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (77): Agent Window sol şeridinde "MCP Sunucuları" açılır liste oldu (`rail-collapse`, `nova.agentWin.mcpOpen` hatırlanır); "MCP'yi yönet" satırı kalktı, başlığın yanındaki ayar simgesi `McpWindow`'u açar. Görsel kontrol yapılmadı.
 - 08.12.2026 (76): MCP yönetimi Agent Window içine alındı: yeni `src/components/McpWindow.tsx` (içerik `McpSettings`, ayarlardaki sayfayla aynı) AgentWindow'da ayrı modal olarak açılır; `onOpenMcp` prop'u AgentWindow/AgentApp/App'ten kaldırıldı (editöre yönlendirme yok). Özelleştirmeler MCP sekmesinde başlat/yeniden başlat kalktı, yalnız durum + "MCP'yi yönet" düğmesi. `open-mcp` kanalı beyaz listede duruyor (testte sabit), artık çağrılmıyor. tsc + agent-window/customizations testleri geçti; gerçek pencerede görsel kontrol yapılmadı.
 - 08.12.2026 (75): Vite "Could not Fast Refresh" uyarıları giderildi: bileşen olmayan dışa aktarımlar `src/services/agentPaneUtils.ts` (fmtTime, countFinishedTools, sendToAgent, useAutomationScheduler, localUrlOf) ve `src/services/agentTerminals.ts` (useAgentTerminals, tipler) dosyalarına taşındı; `AgentSidePanes.tsx` ve `AgentTerminal.tsx` yalnız bileşen dışa aktarır.
 - 08.12.2026 (74): Ayrı Agent Window'da "Yan panele al" düğmesi gizlendi (`!standalone`); pencereyi kapattığı için yalnız sağ yan çubuk aç/kapat kaldı. Yüzen pencerede dock sürer.
