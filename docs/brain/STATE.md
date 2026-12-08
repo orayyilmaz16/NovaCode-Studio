@@ -102,12 +102,13 @@
 |---|---|
 | `src/components/AIAssistant.tsx` | 922 |
 | `src/components/AccordionMenu.tsx` | 187 |
+| `src/components/AgentFileView.tsx` | 164 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentSidePanes.tsx` | 373 |
 | `src/components/AgentTerminal.tsx` | 389 |
-| `src/components/AgentWindow.tsx` | 480 |
+| `src/components/AgentWindow.tsx` | 509 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -256,7 +257,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 812 |
-| `src/i18n/uiTextAgentWin.ts` | 713 |
+| `src/i18n/uiTextAgentWin.ts` | 740 |
 | `src/i18n/uiTextAi.ts` | 750 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextCustom.ts` | 134 |

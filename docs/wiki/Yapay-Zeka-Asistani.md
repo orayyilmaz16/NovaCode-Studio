@@ -35,6 +35,9 @@ Sağ panelin yanındaki simge listesinden Plan (ajanın canlı adımları), Değ
 ### Agent Window terminali
 Üst çubuktaki **Terminal** düğmesi sohbetin altında **Terminal** ve **Çıktı** sekmeli bir panel açar. **+** ile birden çok terminal açılır, yan yana bölünür (en çok 4) ve tek tek kapatılır. **+** yanındaki ok bilgisayarda kurulu kabukları (PowerShell, CMD, Git Bash, WSL…) listeler ve varsayılan profili belirler. **Çıktı** ajanın araç çağrılarını ve sonuçlarını gösterir. Oturumlar yalnız bu bilgisayarda, çalışma klasöründe çalışır; pencere kapanınca durdurulur.
 
+### Agent Window dosya görüntüleyici
+Sohbet bağlantılarından, Plan, Biten işlemler, Dosyalar ve Değişiklikler'den açılan dosyalar Agent Window içinde kalır: sağ panelin alt bölmesinde sekme olarak açılır. Dosyalar salt okunur ve satır numaralıdır; değişen dosyada **Dosya / Fark** anahtarı vardır (eklenen satırlar yeşil, silinenler kırmızı). Sekmeler tek tek kapatılır; ana pencereye geçmek için **Editörde aç** kullanılır. Dosyalar yalnız çalışma klasöründen, yerelde okunur.
+
 Otomasyonlar sol şeritteki ayrı düğmeyle ortada açılır. **Değişiklikler** sekmesi dalı, push edilmemiş commit sayısını, hangi dosyaların eklendiğini/silindiğini/değiştiğini, hazırlanıp hazırlanmadığını ve son commitleri gösterir. Üst çubuktaki **Uzak bağlantılar** düğmesi kayıtlı SSH sunucularının durumunu listeler (adres ve kullanıcı gösterilmez); bağlanmak için "Bağlantıları yönet" ana pencerede Uzak Sunucu penceresini açar.
 
 ## Agent Window: SSH ve sohbet özelleştirme

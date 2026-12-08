@@ -6,6 +6,7 @@ import {
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
+import { absOf, AgentFileView, type ViewTab } from './AgentFileView';
 import { TerminalDock, useAgentTerminals } from './AgentTerminal';
 import { AutomationsPane, BrowserPane, ChangesPane, countFinishedTools, DonePane, PlanPane, useAutomationScheduler, type GitSummary } from './AgentSidePanes';
 import { AgentRemote } from './AgentRemote';
@@ -180,6 +181,27 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   // Dar pencerede (<896 px, @4xl altı) şeritler çekmecedir: aynı anda yalnız biri açık olur, seçim yapılınca kapanır
   const narrow = () => typeof window !== 'undefined' && window.innerWidth < 896;
   const afterNav = () => { if (narrow()) { setLeft(false); setRight(false); } };
+  // Dosya/fark görüntüleyici: editöre gitmeden sağ panelin alt bölmesinde salt okunur sekmeler (kalıcı değil)
+  const [vtabs, setVtabs] = useState<ViewTab[]>([]);
+  const [vact, setVact] = useState('');
+  const [vnonce, setVnonce] = useState(0);
+  const openView = (p: string) => {
+    if (!p) return;
+    const abs = absOf(rootPath, p);
+    const norm = abs.replace(/\\/g, '/').toLowerCase();
+    const c = changes.find((x) => norm.endsWith('/' + x.path.toLowerCase()));
+    const changed = !!c && !c.untracked && !c.conflict;
+    const staged = !!c && !!c.index && !c.worktree;
+    if (narrow()) setLeft(false);
+    setVtabs((v) => (v.some((x) => x.path === abs) ? v.map((x) => (x.path === abs ? { ...x, changed, staged } : x)) : [...v, { path: abs, mode: changed ? 'diff' : 'file', staged, changed }]));
+    setVact(abs); setVnonce((n) => n + 1); setRight(true); save(RIGHT_KEY, true);
+  };
+  const closeView = (p: string) => setVtabs((v) => { const n = v.filter((x) => x.path !== p); if (vact === p) setVact(n[n.length - 1]?.path ?? ''); return n; });
+  useEffect(() => {
+    const h = (e: Event) => { const p = (e as CustomEvent<string>).detail; if (typeof p === 'string') openView(p); };
+    window.addEventListener('nova:aw-view', h);
+    return () => window.removeEventListener('nova:aw-view', h);
+  });
   const toggleLeft = () => { if (narrow()) setRight(false); setLeft((v) => { save(LEFT_KEY, !v); return !v; }); };
   const toggleRight = () => { if (narrow()) setLeft(false); setRight((v) => { save(RIGHT_KEY, !v); return !v; }); };
   const pickTab = (k: PaneTab) => { if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
@@ -198,6 +220,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   useAutomationScheduler(hasWorkspace);
   const openChatFromPane = (id: string) => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id })); };
   const wideTab = tab === 'browser';
+  const wideRail = wideTab || vtabs.length > 0;
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
   const model = String(useSettingValue('aiAgentModel') || '');
   const autonomy = String(useSettingValue('aiAgentAutonomy') || 'ask');
@@ -302,7 +325,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
             </RailSection>
 
             <RailSection title={t('agentWinDone')} icon={<CheckCircle2 size={15} />} count={countFinishedTools(chats)} storageKey="nova.agentWin.doneOpen" defaultOpen={false} maxHeightClass="max-h-64" className="aw-in" style={stagger(2)}>
-              <div className="-mx-1"><DonePane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} /></div>
+              <div className="-mx-1"><DonePane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} /></div>
             </RailSection>
 
             <span className="flex-1" />
@@ -418,23 +441,29 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <aside
             aria-label={t('agentWinSide')}
             data-open={right}
-            className={`aw-rail aw-rail-r absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
+            className={`aw-rail aw-rail-r absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideRail ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
           >
-            <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} flex flex-col`}>
+            <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideRail ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} flex flex-col`}>
               <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
-              <div key={tab} className={`aw-view flex-1 min-h-0 min-w-0 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
-                {tab === 'plan' && <PlanPane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} />}
+              <div key={tab} className={`aw-view min-h-0 min-w-0 ${vtabs.length ? 'flex-[2]' : 'flex-1'} ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
+                {tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
                 {tab === 'browser' && <BrowserPane suggested={term.url} />}
-                {tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} />}
+                {tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} />}
                 {tab === 'files' && (
                   files.length === 0
                     ? <div className="px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNeedFolder')}</div>
                     : <>
                       <div className="flex items-center gap-1.5 h-[22px] px-2 text-[13px] text-zinc-100 font-medium"><FolderOpen size={13} className="text-zinc-500" /><span className="truncate">{rootName}</span></div>
-                      {files.map((f) => <FileRow key={f.id} item={f} depth={1} onOpen={(p) => { afterNav(); onOpenFile(p); }} />)}
+                      {files.map((f) => <FileRow key={f.id} item={f} depth={1} onOpen={openView} />)}
                     </>
                 )}
               </div>
+              {vtabs.length > 0 && (
+                <div className="aw-view flex-[3] min-h-0 min-w-0 border-t border-white/[0.08]">
+                  <AgentFileView root={rootPath} tabs={vtabs} active={vact} nonce={vnonce} onSelect={setVact} onClose={closeView}
+                    onMode={(p, m) => setVtabs((v) => v.map((x) => (x.path === p ? { ...x, mode: m } : x)))} onOpenEditor={(p) => { afterNav(); onOpenFile(p); }} />
+                </div>
+              )}
             </div>
           </aside>
 
@@ -467,7 +496,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
       </div>
       {custOpen && (
         <Suspense fallback={null}>
-          <CustomizationsWindow root={rootPath} scan={scan} busy={scanBusy} refresh={refreshScan} counts={custCounts} initial={custCat} onClose={() => setCustOpen(false)} onOpenFile={(p) => { setCustOpen(false); afterNav(); onOpenFile(p); }} onOpenMcp={() => close(onOpenMcp)} onOpenSettings={() => close(onOpenSettings)} />
+          <CustomizationsWindow root={rootPath} scan={scan} busy={scanBusy} refresh={refreshScan} counts={custCounts} initial={custCat} onClose={() => setCustOpen(false)} onOpenFile={(p) => { setCustOpen(false); openView(p); }} onOpenMcp={() => close(onOpenMcp)} onOpenSettings={() => close(onOpenSettings)} />
         </Suspense>
       )}
       {remoteOpen && onRemoteOpened && (

@@ -514,6 +514,33 @@ export const AGENT_WIN_TEXT = {
   agentWinTermDefault: {
     tr: "Varsayılan profil", en: "Default profile", de: "Standardprofil", ru: "Профиль по умолчанию", ar: "الملف الشخصي الافتراضي", es: "Perfil predeterminado", fr: "Profil par défaut", az: "Susmaya görə profil"
   },
+  agentWinViewFile: {
+    tr: "Dosya", en: "File", de: "Datei", ru: "Файл", ar: "الملف", es: "Archivo", fr: "Fichier", az: "Fayl"
+  },
+  agentWinViewDiff: {
+    tr: "Fark", en: "Diff", de: "Diff", ru: "Diff", ar: "الفروق", es: "Diferencias", fr: "Diff", az: "Fərq"
+  },
+  agentWinViewEditor: {
+    tr: "Editörde aç", en: "Open in editor", de: "Im Editor öffnen", ru: "Открыть в редакторе", ar: "فتح في المحرر", es: "Abrir en el editor", fr: "Ouvrir dans l'éditeur", az: "Redaktorda aç"
+  },
+  agentWinViewLoading: {
+    tr: "Yükleniyor…", en: "Loading…", de: "Wird geladen…", ru: "Загрузка…", ar: "جارٍ التحميل…", es: "Cargando…", fr: "Chargement…", az: "Yüklənir…"
+  },
+  agentWinViewFail: {
+    tr: "Dosya okunamadı.", en: "Could not read the file.", de: "Datei konnte nicht gelesen werden.", ru: "Не удалось прочитать файл.", ar: "تعذّرت قراءة الملف.", es: "No se pudo leer el archivo.", fr: "Impossible de lire le fichier.", az: "Fayl oxunmadı."
+  },
+  agentWinViewTooLarge: {
+    tr: "Dosya çok büyük; editörde aç.", en: "File is too large; open it in the editor.", de: "Datei ist zu groß; im Editor öffnen.", ru: "Файл слишком большой; откройте его в редакторе.", ar: "الملف كبير جداً؛ افتحه في المحرر.", es: "El archivo es demasiado grande; ábrelo en el editor.", fr: "Fichier trop volumineux ; ouvrez-le dans l'éditeur.", az: "Fayl çox böyükdür; redaktorda aç."
+  },
+  agentWinViewBinary: {
+    tr: "İkili dosya gösterilemez.", en: "Binary files cannot be shown.", de: "Binärdateien können nicht angezeigt werden.", ru: "Двоичные файлы не отображаются.", ar: "لا يمكن عرض الملفات الثنائية.", es: "No se pueden mostrar archivos binarios.", fr: "Les fichiers binaires ne peuvent pas être affichés.", az: "İkili fayl göstərilə bilməz."
+  },
+  agentWinViewCut: {
+    tr: "İlk {n} satır gösteriliyor; devamı için editörde aç.", en: "Showing the first {n} lines; open in the editor for the rest.", de: "Die ersten {n} Zeilen werden angezeigt; den Rest im Editor öffnen.", ru: "Показаны первые {n} строк; остальное откройте в редакторе.", ar: "يتم عرض أول {n} سطر؛ افتح المحرر لبقية الملف.", es: "Se muestran las primeras {n} líneas; abre el editor para el resto.", fr: "Affichage des {n} premières lignes ; ouvrez l'éditeur pour la suite.", az: "İlk {n} sətir göstərilir; qalanı üçün redaktorda aç."
+  },
+  agentWinViewNoDiff: {
+    tr: "Fark yok.", en: "No differences.", de: "Keine Unterschiede.", ru: "Различий нет.", ar: "لا توجد فروق.", es: "Sin diferencias.", fr: "Aucune différence.", az: "Fərq yoxdur."
+  },
   agentWinTermNeedFolder: {
     tr: "Terminal için önce bir klasör aç.", en: "Open a folder first to use the terminal.", de: "Öffne zuerst einen Ordner, um das Terminal zu nutzen.", ru: "Сначала откройте папку, чтобы использовать терминал.", ar: "افتح مجلدًا أولًا لاستخدام الطرفية.", es: "Abre primero una carpeta para usar el terminal.", fr: "Ouvrez d’abord un dossier pour utiliser le terminal.", az: "Terminal üçün əvvəlcə qovluq açın.",
   },

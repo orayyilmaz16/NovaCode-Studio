@@ -35,6 +35,9 @@ A vertical icon list beside the right panel switches between Plan (live agent st
 ### Agent Window terminal
 The **Terminal** button in the top bar opens a panel below the chat with **Terminal** and **Output** tabs. Open several terminals with **+**, split them side by side (up to 4), and close them one by one. The arrow next to **+** lists the shells installed on your computer (PowerShell, CMD, Git Bash, WSL…) and sets the default profile. **Output** shows the agent's tool calls and results. Sessions run only on your computer, in the working folder, and stop when the window closes.
 
+### Agent Window file viewer
+Files opened from chat links, Plan, Completed actions, Files or Changes stay inside the Agent Window: they open as tabs in a split at the bottom of the right panel. Files are read-only with line numbers; a changed file has a **File / Diff** switch (added lines green, removed red). Close tabs one by one, or use **Open in editor** to jump to the main window. Files are read locally from the working folder only.
+
 Automations opens in the center from its own button in the left rail. The **Changes** tab shows the branch, unpushed commit count, which files were added/deleted/modified, staged state and recent commits. The **Remote connections** button in the top bar lists saved SSH servers and their state (address and user are not shown); to connect, "Manage connections" opens the Remote Server dialog in the main window.
 
 ## Agent Window: SSH and chat customization

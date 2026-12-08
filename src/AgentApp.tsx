@@ -73,7 +73,7 @@ export default function AgentApp() {
         activeFile={null}
         hasWorkspace={!!root}
         rootPath={root}
-        onOpenFile={(p) => void aw?.toMain('open-file', p)}
+        onOpenFile={(p) => window.dispatchEvent(new CustomEvent('nova:aw-view', { detail: p }))}
         onOpenSettings={() => void aw?.toMain('open-settings')}
         onPickFolder={() => void aw?.pickFolder().then((r) => { if (r && !('error' in r)) void refresh(); })}
         onOpenRecent={(p) => void aw?.openRecent(p).then((r) => { if (!('error' in r)) void refresh(); })}

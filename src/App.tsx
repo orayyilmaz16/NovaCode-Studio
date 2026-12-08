@@ -2901,7 +2901,7 @@ export function App() {
               activeFile={activeView}
               hasWorkspace={!!currentRootPath}
               rootPath={currentRootPath}
-              onOpenFile={(p) => void openFileAt(p)}
+              onOpenFile={(p) => window.dispatchEvent(new CustomEvent('nova:aw-view', { detail: p }))}
               onOpenSettings={() => { setAgentOpen(false); openSettingsAt('ai'); }}
               onPickFolder={handleOpenFolderDialog}
               onOpenRecent={(p) => void handleOpenRecent(p)}

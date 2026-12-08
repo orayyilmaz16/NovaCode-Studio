@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Agent Window'da dosya ve fark görüntüleyici:** Sohbetteki dosya bağlantıları, Plan, Biten işlemler, Dosyalar ve Değişiklikler artık seni editöre göndermez; sağ panelin alt bölmesinde (üstte panel, altta bölünmüş görüntüleyici) kendi sekmesinde açılır. Dosyalar satır numaralı salt okunur görünür; değişen dosya Dosya/Fark arasında geçiş yapar (eklenen satırlar yeşil, silinenler kırmızı). Sekmeler tek tek kapanır; "Editörde aç" düğmesi eski davranışı verir.
 - [fix] **Karşılama şeması kısa pencerede sığar:** Şema artık bulunduğu alanın yüksekliğine göre küçülür (270 px altı %82, 210 px altı %66) ve çok kısa alanda gizlenir; üstten kırpılma ve yazma alanıyla çakışma giderildi. Başlık her zaman görünür.
 - [fix] **Terminal açılır listeleri ekrana sığar:** Profil ve "…" menüleri giriş animasyonu yüzünden eksik ölçülüp alt kenardan taşıyordu; artık gerçek yükseklikle konumlanır, pencere küçülünce yeniden yerleşir ve ekrana sığmayan kısım içeride kayar.
 - [improve] **Karşılama şeması iki bağımsız canlı kart oldu:** Editör penceresinde kod satırları sırayla yazılır, imleç yanıp söner, dosyalar tıklanır; Agent Window'da istek, plan adımları sırayla tamamlanır, ilerleme çubuğu dolar. Kartlar fareyle 3B eğilir, tıklayınca aradaki ok boyunca veri akışı gider; her biri kendi hızında döner.
@@ -71,6 +72,7 @@
 
 ### en
 
+- [feat] **File and diff viewer inside the Agent Window:** File links in chat, Plan, Completed actions, Files and Changes no longer send you to the editor; they open in their own tab in a split at the bottom of the right panel (panel on top, viewer below). Files show read-only with line numbers; a changed file switches between File and Diff (added lines green, removed red). Tabs close one by one; the "Open in editor" button keeps the old behavior.
 - [fix] **Welcome diagram fits short windows:** The diagram now scales with the height of its area (82% under 270 px, 66% under 210 px) and hides when very short; top clipping and overlap with the composer are gone. The title always stays visible.
 - [fix] **Terminal dropdowns now fit the screen:** The profile and "…" menus were mis-measured during their entry animation and overflowed the bottom edge; they now position by real height, re-place on resize and scroll internally when taller than the window.
 - [improve] **Welcome diagram is now two independent live cards:** In the Editor window code lines get typed and the caret blinks, files are clickable; in the Agent Window the request and plan steps complete in turn and the progress bar fills. Cards tilt in 3D on hover and a data pulse travels along the arrow on click; each runs on its own timer.
