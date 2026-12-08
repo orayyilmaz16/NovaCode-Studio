@@ -260,7 +260,7 @@ export function CustomizationsWindow({ root, scan, busy, refresh, counts, onClos
       <div
         ref={panel} role="dialog" aria-modal="true" aria-label={t('agentWinCustom')}
         onMouseDown={(e) => e.stopPropagation()}
-        className="lm-panel @container float-card absolute left-1/2 -translate-x-1/2 top-8 w-[min(980px,96vw)] h-[min(660px,calc(100vh-64px))] flex rounded-[var(--r-lg)] border border-nv-border bg-nv-side overflow-hidden text-[13px] text-zinc-200"
+        className="lm-panel @container float-card absolute left-1/2 -translate-x-1/2 top-8 w-[min(980px,96vw)] h-[min(660px,calc(100vh-64px))] flex rounded-[var(--aw-r-outer)] border border-nv-border bg-[var(--aw-bg)] overflow-hidden text-[13px] text-zinc-200"
       >
         <nav aria-label={t('agentWinCustom')} className="w-[52px] @2xl:w-52 shrink-0 border-e border-white/[0.08] flex flex-col gap-0.5 overflow-y-auto p-1.5">
           <div className="hidden @2xl:block px-2 pt-1 pb-2 text-[11px] uppercase tracking-wide text-zinc-500">{t('agentWinCustom')}</div>

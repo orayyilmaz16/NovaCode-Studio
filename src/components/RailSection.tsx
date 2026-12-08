@@ -29,7 +29,7 @@ export function RailSection({ title, icon, count = 0, storageKey, defaultOpen = 
     <section className={`min-h-0 ${className}`} style={style} aria-label={title}>
       <button
         type="button" onClick={toggle} aria-expanded={open} aria-controls={bodyId}
-        className="w-full h-8 flex items-center gap-2 px-2 rounded-md text-[12.5px] font-medium text-zinc-300 hover:text-zinc-100 hover:bg-white/[0.06] motion-press"
+        className="w-full h-8 flex items-center gap-2 px-2 rounded-lg text-[12.5px] font-medium text-zinc-300 hover:text-zinc-100 hover:bg-white/[0.06] motion-press"
       >
         {icon && <span className="shrink-0 text-indigo-300" aria-hidden>{icon}</span>}
         <span className="truncate">{title}</span>

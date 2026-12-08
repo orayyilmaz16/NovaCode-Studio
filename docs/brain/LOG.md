@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 08:14 · auto/20261207-092529
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
+- Kod (4): `src/components/AgentWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/components/RailSection.tsx`, `src/style.css`
+- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/motion.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 08:04 · auto/20261207-092529
 <!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/explorer|explorer]], [[actions/i18n|i18n]]
 - Kod (11): `electron-main.cjs`, `electron-preload.cjs`, `scripts/brain.mjs`, `scripts/obsidian-check.mjs`, `scripts/tests/obsidian.test.cjs`, `src/App.tsx`, `src/components/FileTree.tsx`, `src/i18n/uiText.ts`, `src/types.ts`, `scripts/obsidian-lib.mjs`, `scripts/tests/tree-visibility.test.cjs`
 - Belge (9): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/PROJECT.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/obsidian.md`, `docs/brain/actions/settings.md` … (+1)
-- Durum: ✓ belgelendi
-
-## 06.12.2026 19:56 · auto/20261206-164621
-<!-- sig:c2NyaXB0cy9hdWRpdC1zY2FuLm1qcyxzY3JpcHRz -->
-- Alan: [[actions/audit|audit]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
-- Kod (5): `scripts/audit-scan.mjs`, `scripts/brain.mjs`, `scripts/doc-sync.mjs`, `scripts/obsidian-check.mjs`, `scripts/tests/obsidian.test.cjs`
-- Belge (13): `AGENT.md`, `CHANGELOG.md`, `CLAUDE.md`, `docs/brain/BACKLOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/ci-cd.md` … (+5)
 - Durum: ✓ belgelendi

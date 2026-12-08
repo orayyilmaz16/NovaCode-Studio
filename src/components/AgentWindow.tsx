@@ -220,8 +220,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const doneCount = steps.filter((s) => s.done).length;
   const [stepOpen, setStepOpen] = useState(0);
 
-  const iconBtn = 'size-7 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 aria-pressed:bg-white/[0.08] aria-pressed:text-zinc-100 motion-press';
-  const navBtn = 'w-full h-7 flex items-center gap-2 px-2 rounded-md text-[13px] text-zinc-300 hover:bg-white/[0.06] motion-press';
+  const iconBtn = 'size-7 flex items-center justify-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-zinc-100 aria-pressed:bg-white/[0.08] aria-pressed:text-zinc-100 motion-press';
+  const navBtn = 'w-full h-7 flex items-center gap-2 px-2 rounded-lg text-[13px] text-zinc-300 hover:bg-white/[0.06] motion-press';
   const secTitle = 'px-2 text-[11px] uppercase tracking-wide text-zinc-500 mb-1';
 
   return (
@@ -233,11 +233,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => { if (e.key === 'Escape' && !e.defaultPrevented && (e.target as HTMLElement).tagName !== 'TEXTAREA') { e.stopPropagation(); close(); } }}
         className={standalone
-          ? 'aw-page @container absolute inset-0 flex flex-col bg-nv-side overflow-hidden text-[13px] text-zinc-200'
-          : 'aw-panel @container float-card pointer-events-auto absolute flex flex-col rounded-[var(--r-lg)] border border-nv-border bg-nv-side overflow-hidden text-[13px] text-zinc-200'}
+          ? 'aw-page aw-shell @container absolute inset-0 flex flex-col overflow-hidden text-[13px] text-zinc-200'
+          : 'aw-panel aw-shell @container float-card pointer-events-auto absolute flex flex-col rounded-[var(--aw-r-outer)] border border-nv-border overflow-hidden text-[13px] text-zinc-200'}
       >
         {/* Üst çubuk: solda gezinme, sağda paneller ve pencere düğmeleri. Yalnız boş dolgular sürüklenir. */}
-        <div className="flex items-center h-10 px-1.5 shrink-0 border-b border-white/[0.08]">
+        <div className="flex items-center h-11 px-2 shrink-0">
           <div className="flex items-center gap-1 flex-1 min-w-0 h-full">
             <button type="button" onClick={toggleLeft} title={t('agentWinRail')} aria-label={t('agentWinRail')} aria-pressed={left} className={`${iconBtn} app-no-drag shrink-0`}><PanelLeft size={15} /></button>
             <div className={`flex items-center gap-1.5 flex-1 min-w-0 h-full ps-1 ${standalone ? 'app-drag' : ''}`}>
@@ -254,18 +254,18 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           </div>
         </div>
 
-        <div className="relative flex flex-1 min-h-0">
-          <div className="aw-scrim @4xl:hidden absolute inset-0 z-10 bg-black/40" data-show={left || right} onClick={() => { setLeft(false); setRight(false); }} aria-hidden />
+        <div className="aw-body relative flex flex-1 min-h-0 p-2 pt-0">
+          <div className="aw-scrim @4xl:hidden absolute inset-0 z-10 rounded-[var(--aw-r)] bg-black/40" data-show={left || right} onClick={() => { setLeft(false); setRight(false); }} aria-hidden />
 
           {/* Sol gezinme */}
           <aside
             aria-label={t('agentWinAgent')}
             data-open={left}
-            className="aw-rail aw-rail-l absolute inset-y-0 start-0 z-20 @4xl:static @4xl:z-auto w-[min(260px,85%)] @4xl:w-60 shrink-0 border-e border-white/[0.08] bg-nv-side"
+            className="aw-rail aw-rail-l aw-card absolute inset-y-2 start-2 z-20 @4xl:static @4xl:z-auto w-[min(260px,85%)] @4xl:w-60 shrink-0 me-2"
           >
            <div className="aw-rail-in h-full w-[260px] max-w-full @4xl:w-60 flex flex-col gap-3 overflow-y-auto overflow-x-hidden p-2">
             {rootName && <div className="aw-in flex items-center gap-1.5 px-2 min-w-0 text-[12px] text-zinc-500" style={stagger(0)} title={rootPath}><FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootName}</span></div>}
-            <button type="button" onClick={newChat} className="aw-in w-full h-8 flex items-center gap-2 px-2 rounded-md text-[13px] text-zinc-100 hover:bg-white/[0.08] motion-press" style={stagger(0)}>
+            <button type="button" onClick={newChat} className="aw-in w-full h-8 flex items-center gap-2 px-2 rounded-lg text-[13px] text-zinc-100 bg-white/[0.05] hover:bg-white/[0.09] motion-press" style={stagger(0)}>
               <Plus size={15} />{t('agentWinNew')}
             </button>
 
@@ -374,7 +374,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           </aside>
 
           {/* Orta: karşılama + sohbet */}
-          <main className="aw-main flex-1 min-w-0 min-h-0 flex flex-col">
+          <main className="aw-main aw-card aw-card-in flex-1 min-w-0 min-h-0 flex flex-col">
             {view === 'plugins' && <div className="aw-view flex-1 min-h-0 flex flex-col"><AgentPlugins root={rootPath} onClose={() => setView('chat')} /></div>}
             {view === 'auto' && (
               <div className="aw-view flex-1 min-h-0 flex flex-col">
@@ -391,7 +391,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <aside
             aria-label={t('agentWinSide')}
             data-open={right}
-            className={`aw-rail aw-rail-r absolute inset-y-0 end-11 z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} min-w-0 shrink-0 border-s border-white/[0.08] bg-nv-side`}
+            className={`aw-rail aw-rail-r absolute inset-y-2 end-[3.75rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
           >
             <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} flex flex-col`}>
               <div className="flex items-center h-9 px-3 shrink-0 border-b border-white/[0.08] text-[12.5px] font-medium text-zinc-100"><span className="truncate">{PANES.find((x) => x.k === tab)?.label()}</span></div>
@@ -413,11 +413,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           </aside>
 
           {/* Sağ panelin yanında ayrı küçük simge listesi */}
-          <nav role="tablist" aria-orientation="vertical" aria-label={t('agentWinSide')} className="relative z-30 w-11 shrink-0 flex flex-col items-center gap-1 py-1.5 border-s border-white/[0.08] bg-nv-side">
+          <nav role="tablist" aria-orientation="vertical" aria-label={t('agentWinSide')} className="aw-card aw-card-in relative z-30 w-11 shrink-0 flex flex-col items-center gap-1 py-1.5 ms-2">
             {PANES.map(({ k, Icon, label }) => {
               const n = k === 'changes' ? changes.length : 0;
               return (
-                <button key={k} type="button" role="tab" aria-selected={right && tab === k} aria-label={label()} title={label()} onClick={() => pickTab(k)} className={`relative size-8 flex items-center justify-center rounded motion-press ${right && tab === k ? 'bg-white/[0.08] text-zinc-100' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200'}`}>
+                <button key={k} type="button" role="tab" aria-selected={right && tab === k} aria-label={label()} title={label()} onClick={() => pickTab(k)} className={`relative size-8 flex items-center justify-center rounded-lg motion-press ${right && tab === k ? 'bg-white/[0.08] text-zinc-100' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200'}`}>
                   <Icon size={16} />{n > 0 && <span className="absolute -top-0.5 -end-0.5 min-w-4 h-4 px-1 rounded-full bg-indigo-500 text-[10px] leading-4 text-center text-white">{n}</span>}
                 </button>
               );

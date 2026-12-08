@@ -107,6 +107,13 @@
   --r-sm: 4px;   /* küçük öğe, seçili şerit */
   --r-md: 6px;   /* düğme, sekme, girdi */
   --r-lg: 8px;   /* menü, pencere */
+  /* Agent Window: koyu gri zemin üstünde ayrı, yuvarlak kartlar */
+  --aw-bg: #141414;
+  --aw-card: #1c1c1c;
+  --aw-line: rgb(255 255 255 / 0.07);
+  --aw-edge: rgb(255 255 255 / 0.13);
+  --aw-r: 14px;        /* kart köşesi */
+  --aw-r-outer: 18px;  /* pencere köşesi */
   /* Logo gölgesi: koyu temada siyah, açık temada yumuşak gri. Zemin değişmez. */
   --logo-shadow: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
 }
@@ -1269,7 +1276,7 @@ button.status-item:hover {
 .aw-scrim { opacity: 0; pointer-events: none; transition: opacity var(--dur-slow) ease; }
 .aw-scrim[data-show="true"] { opacity: 1; pointer-events: auto; }
 @container (min-width: 896px) {
-  .aw-rail[data-open="false"] { width: 0 !important; border-width: 0; }
+  .aw-rail[data-open="false"] { width: 0 !important; border-width: 0; margin-inline: 0 !important; }
   .aw-rail[data-open="false"] .aw-rail-in { transform: translateX(-12px); }
   .aw-rail-r[data-open="false"] .aw-rail-in { transform: translateX(12px); }
   :dir(rtl) .aw-rail[data-open="false"] .aw-rail-in { transform: translateX(12px); }
@@ -1281,6 +1288,21 @@ button.status-item:hover {
 :dir(rtl) .aw-right { animation-name: awSideInRtl; }
 @keyframes awSideInRtl { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
 .aw-box { border: 1px solid rgb(255 255 255 / 0.1); background: rgb(255 255 255 / 0.03); }
+/* Ayrık kart düzeni: kabuk koyu gri, paneller ayrı yuvarlak kartlar. Yansıma düz bir üst kenar vurgusudur (degrade/ek gölge yok). */
+.aw-shell { background: var(--aw-bg); }
+.aw-card {
+  background: var(--aw-card); border: 1px solid var(--aw-line); border-top-color: var(--aw-edge); border-radius: var(--aw-r);
+  transition: border-color var(--dur-base) ease, background-color var(--dur-base) ease;
+}
+.aw-card:hover { border-color: rgb(255 255 255 / 0.11); border-top-color: rgb(255 255 255 / 0.2); }
+@keyframes awCardIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+.aw-card-in { animation: awCardIn var(--dur-enter) var(--ease-out-soft) both; }
+.aw-main.aw-card-in { animation-delay: calc(var(--stagger) * 1); }
+nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
+.aw-body > .aw-rail { transition-property: width, transform, opacity, border-color, margin, visibility; }
+.aw-main > * { border-radius: inherit; }
+:root[data-theme="light"] { --aw-bg: #e9e9e9; --aw-card: #fbfbfb; --aw-line: rgb(0 0 0 / 0.08); --aw-edge: rgb(255 255 255 / 0.9); }
+:root[data-theme="light"] .aw-card:hover { border-color: rgb(0 0 0 / 0.14); border-top-color: #fff; }
 .aw-dash { stroke-dashoffset: 0; animation: awDash 1.4s linear infinite; }
 @keyframes awDash { to { stroke-dashoffset: -10; } }
 @container (max-width: 895px) {
@@ -1294,7 +1316,7 @@ button.status-item:hover {
   .aw-panel { --aw-top: 8px; width: calc(100vw - 16px); height: calc(100dvh - 16px); border-radius: var(--r-lg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .aw-backdrop, .aw-panel, .aw-in, .aw-right, .aw-dash { animation: none !important; }
+  .aw-backdrop, .aw-panel, .aw-in, .aw-right, .aw-dash, .aw-card-in { animation: none !important; }
   .aw-rail, .aw-rail-in, .aw-scrim { transition: none !important; }
 }
 
