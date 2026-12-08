@@ -10,6 +10,7 @@ import { TerminalDock, useAgentTerminals } from './AgentTerminal';
 import { AutomationsPane, BrowserPane, ChangesPane, countFinishedTools, DonePane, PlanPane, useAutomationScheduler, type GitSummary } from './AgentSidePanes';
 import { AgentRemote } from './AgentRemote';
 import { RailSection } from './RailSection';
+import { PaneSwitcher } from './PaneSwitcher';
 import { CATS, type Cat } from './customizationCats';
 import { useCustomCounts, useScan } from '../services/useCustomizations';
 const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
@@ -420,17 +421,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
             className={`aw-rail aw-rail-r absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
           >
             <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} flex flex-col`}>
-              {(() => {
-                const cur = PANES.find((x) => x.k === tab) ?? PANES[0];
-                const n = tab === 'changes' ? changes.length : 0;
-                return (
-                  <div key={tab} className="aw-view flex items-center gap-2 h-10 ps-3 pe-1.5 shrink-0 border-b border-white/[0.08]">
-                    <cur.Icon size={15} className="shrink-0 text-indigo-300" aria-hidden />
-                    <span className="truncate text-[11.5px] font-semibold uppercase tracking-wide text-zinc-300">{cur.label()}</span>
-                    {n > 0 && <span className="shrink-0 rounded-full bg-indigo-500/20 px-1.5 text-[10.5px] tabular-nums text-indigo-100">{n}</span>}
-                  </div>
-                );
-              })()}
+              <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
               <div key={tab} className={`aw-view flex-1 min-h-0 min-w-0 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
                 {tab === 'plan' && <PlanPane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} />}
                 {tab === 'browser' && <BrowserPane suggested={term.url} />}

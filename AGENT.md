@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (61): Sağ panel başlığı `PaneSwitcher.tsx` ile açılır liste + ✕ Kapat. Test: terminal-menu.
 - 08.12.2026 (60): Özelleştirme "Daha fazla" animasyonu + önceden tarama (`warm`), `PopupMenu` kısa pencerede sıkılaşır, sağ panel başlığı çarpısı kaldırıldı. Testler: terminal-menu, customizations.
 - 08.12.2026 (59): Kısa pencerede menü sıkışması: `.menu-compact`/`.menu-desc` (style.css), ThinkingMenu/ModelMenu max-h 42dvh.
 - 08.12.2026 (58): Menü çakışması: `exclusiveMenu.ts` ile ModelMenu/ThinkingMenu/LocationPicker tek açık; model menüsü `start-0 w-[min(340px,100%)]`, max-h 45vh. Test: terminal-menu.

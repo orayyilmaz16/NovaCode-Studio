@@ -147,5 +147,12 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(mn.includes('popup-row') && blk3.includes('.popup-menu') && !/d+ms|cubic-bezier/.test(blk3), 'PopupMenu: kısa pencerede sıkılaşır, jetonlu');
   }
 
+  {
+    const ps = read('src/components/PaneSwitcher.tsx'); const aw5 = read('src/components/AgentWindow.tsx');
+    ok(aw5.includes('<PaneSwitcher') && aw5.includes('onClose={toggleRight}') && !aw5.includes('PANES.find((x) => x.k === tab)'), 'sağ panel başlığı: açılır liste + kapat çarpısı');
+    ok(ps.includes("aria-haspopup=\"menu\"") && ps.includes('menuitemradio') && ps.includes("t('wcClose')") && ps.includes('useExclusiveMenu('), 'PaneSwitcher: açılır liste, etkin işaretli, kapat etiketi, tek açık menü');
+    ok(aw5.includes('if (k !== tab) pickTab(k)'), 'listeden etkin bölmeyi seçmek paneli kapatmaz');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });

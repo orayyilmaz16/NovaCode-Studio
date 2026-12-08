@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Sağ panel başlığı açılır liste oldu:** Başlığa basınca Plan, Değişiklikler, Dosyalar ve Tarayıcı listesi açılır, etkin olan işaretlidir; sağdaki ✕ "Kapat" ile paneli kapatır.
 - [improve] **"Daha fazla" anında açılır, terminal listeleri sığar:** Özelleştirmelerde "Daha fazla" üzerine gelince tarama önceden başlar, satırlar sırayla süzülerek açılır. Terminal ve diğer açılır menüler kısa pencerede sıkılaşıp ekrana sığar. Sağ panel başlığındaki kapatma çarpısı kaldırıldı (panel etkinlik çubuğundan kapanır).
 - [fix] **Menüler kısa pencerede sıkışmaz:** Düşünme ve model menüleri en çok %42 yükseklikte kalır; pencere 760 px'ten kısaysa açıklama satırları gizlenip satırlar sıkılaşır.
 - [fix] **Açılır menüler üst üste binmez:** Düşünme, model ve konum menüleri aynı anda yalnız biri açık kalır; model menüsü tam genişlik yerine en çok 340 px, tüm menüler en çok %45 yükseklikte kayar (pencere modunda taşma giderildi).
@@ -67,6 +68,7 @@
 
 ### en
 
+- [improve] **Right panel header is now a dropdown:** Click it to open the Plan, Changes, Files and Browser list with the active one checked; the ✕ on the right ("Close") closes the panel.
 - [improve] **"More" opens instantly, terminal lists fit:** Hovering "More" in Customizations pre-starts the scan and rows slide in sequentially. Terminal and other dropdown menus tighten to fit short windows. The close ✕ in the right panel header was removed (close the panel from the activity bar).
 - [fix] **Menus no longer get cramped in short windows:** Thinking and model menus cap at 42% height; below 760 px window height descriptions hide and rows tighten.
 - [fix] **Dropdown menus no longer overlap:** Only one of the thinking, model and location menus stays open; the model menu is capped at 340 px instead of full width and all menus scroll within 45% height (windowed overflow fixed).
