@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (59): Kısa pencerede menü sıkışması: `.menu-compact`/`.menu-desc` (style.css), ThinkingMenu/ModelMenu max-h 42dvh.
 - 08.12.2026 (58): Menü çakışması: `exclusiveMenu.ts` ile ModelMenu/ThinkingMenu/LocationPicker tek açık; model menüsü `start-0 w-[min(340px,100%)]`, max-h 45vh. Test: terminal-menu.
 - 08.12.2026 (57): Sohbet sütunu/yazma alanı yüzde tavanı (`style.css` `.ai-llm`); karşılama şeması `AgentHeroDiagram.tsx` (etkileşimli, `.aw-hero*`). Testler: terminal-menu, location-picker.
 - 08.12.2026 (56): Agent Window: terminal (`.aw-term`/`.aw-term-side` `data-open`) ve `RailSection` (`.rail-collapse` grid 0fr→1fr, `inert`) açılıp kapanırken jetonlu geçiş; sol/sağ şerit ve hero sütunu kapsayıcı sorgularıyla kademeli, `.ai-llm` dar kapsayıcıda daralır. Test: terminal-menu.

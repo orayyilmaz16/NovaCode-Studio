@@ -205,3 +205,4 @@ Güncelleme (08.12.2026): sol şeritte Ayarlar'ın altında "Daha fazla" açıl�
 - Agent Window duyarlılık (08.12.2026): sol şerit `@4xl:w-52 @6xl:w-60`, sağ `@4xl:w-64 @6xl:w-80`, hero sütunu `@4xl:max-w-[760px]`; `.ai-llm` dar kapsayıcıda `--ai-w` daralır; ≤640 px'te dolgu azalır.
 - Karşılama şeması (08.12.2026): `AgentHeroDiagram.tsx` (hover büyür, tıklayınca bölme vurgusu, 2,6 sn'de bir otomatik; `.aw-hero*` CSS, jeton, reduced-motion). Sohbet sütunu `min(--ai-w, 82%)`, yazma alanı `min(--ai-w+32px, 88%)`.
 - Açılır menüler (08.12.2026): `services/exclusiveMenu.ts` `useExclusiveMenu` (ModelMenu, ThinkingMenu, LocationPicker) tek açık menü; genişlik/yükseklik tavanı (340 px, 45vh).
+- Menü sıkışması (08.12.2026): `.menu-compact` (max-h 42dvh); `max-height:760px`'te `.menu-desc` gizli.

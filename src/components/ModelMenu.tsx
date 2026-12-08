@@ -63,7 +63,7 @@ export const ModelMenu: React.FC<Props> = ({ mode, model, onModel, ollama, whisp
         <ChevronDown size={11} className="shrink-0" />
       </button>
       {open && (
-        <div role="dialog" aria-label={t('aiModelPick')} className="animate-menu absolute bottom-full start-0 mb-1.5 z-30 w-[min(340px,100%)] max-h-[min(45vh,420px)] overflow-y-auto rounded-xl border border-zinc-700/80 bg-zinc-900 p-1.5">
+        <div role="dialog" aria-label={t('aiModelPick')} className="animate-menu absolute bottom-full start-0 mb-1.5 z-30 w-[min(340px,100%)] max-h-[min(42dvh,420px)] menu-compact overflow-y-auto rounded-xl border border-zinc-700/80 bg-zinc-900 p-1.5">
           <Section>{t(mode === 'agent' ? 'aiModelSecAgent' : 'aiModelSecAsk')}</Section>
           {ollama && (!ollama.running || !models.length) ? (
             <p className="px-2 py-1.5 text-[11px] leading-snug text-amber-300/90">{ollama.running ? t('aiModelNone') : t('aiOllamaDown')}</p>

@@ -135,7 +135,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(ex.includes('nova:menu-open') && ex.includes('dispatchEvent'), 'exclusiveMenu: açılan menü diğerlerini kapatır');
     for (const f of ['ModelMenu', 'ThinkingMenu', 'LocationPicker']) ok(read('src/components/' + f + '.tsx').includes('useExclusiveMenu('), f + ': tek açık menü kuralı');
     const mm = read('src/components/ModelMenu.tsx') + read('src/components/ThinkingMenu.tsx');
-    ok(!mm.includes('inset-x-0') && mm.includes('max-h-[min(45vh'), 'menüler: tam genişlik/70vh taşması yok');
+    ok(!mm.includes('inset-x-0') && mm.includes('max-h-[min(42dvh'), 'menüler: tam genişlik/70vh taşması yok');
   }
 
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');

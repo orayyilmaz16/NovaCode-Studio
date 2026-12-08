@@ -1442,3 +1442,7 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 .aw-hero-arrow[data-flip="true"] { transform: scaleX(-1); }
 :dir(rtl) .aw-hero-arrow { scale: -1 1; }
 @media (prefers-reduced-motion: reduce) { .aw-hero, .aw-hero-card, .aw-hero-pane, .aw-hero-arrow { transition: none !important; } .aw-hero-line { animation: none !important; } }
+
+/* Açılır menüler kısa/dar pencerede sıkışmasın: açıklama satırları gizlenir, satırlar sıkılaşır */
+@media (max-height: 760px) { .menu-compact .menu-desc { display: none; } .menu-compact button[role="menuitemradio"] { padding-block: 0.25rem; } }
+@media (max-width: 520px) { .menu-compact { font-size: 12px; } }

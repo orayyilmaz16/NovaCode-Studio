@@ -81,7 +81,7 @@ export const ThinkingMenu: React.FC<Props> = ({ level, onLevel, maxTokens, onMax
       </button>
 
       {open && (
-        <div role="dialog" aria-label={t('aiThinkingLevel')} className="animate-menu absolute bottom-full start-0 mb-1.5 z-30 w-[min(268px,100%)] max-h-[min(45vh,460px)] overflow-y-auto rounded-xl border border-zinc-700/80 bg-zinc-900 p-1.5">
+        <div role="dialog" aria-label={t('aiThinkingLevel')} className="animate-menu absolute bottom-full start-0 mb-1.5 z-30 w-[min(268px,100%)] max-h-[min(42dvh,460px)] menu-compact overflow-y-auto rounded-xl border border-zinc-700/80 bg-zinc-900 p-1.5">
           <Section>{t('aiThinkingLevel')}</Section>
           {LEVELS.map((l) => (
             <button
@@ -95,7 +95,7 @@ export const ThinkingMenu: React.FC<Props> = ({ level, onLevel, maxTokens, onMax
               <span className="mt-0.5 w-3.5 shrink-0">{l.id === level && <Check size={13} className="text-indigo-300" />}</span>
               <span className="min-w-0">
                 <span className="block text-[12.5px] leading-tight">{t(l.name)}</span>
-                <span className="block text-[10.5px] leading-snug text-zinc-500">{t(l.desc)}</span>
+                <span className="menu-desc block text-[10.5px] leading-snug text-zinc-500">{t(l.desc)}</span>
               </span>
             </button>
           ))}
@@ -116,7 +116,7 @@ export const ThinkingMenu: React.FC<Props> = ({ level, onLevel, maxTokens, onMax
                   <span className="mt-0.5 w-3.5 shrink-0">{a.id === agent.autonomy ? <Check size={13} className="text-indigo-300" /> : <span className={`block size-1.5 mt-1 ml-1 rounded-full ${a.dot}`} />}</span>
                   <span className="min-w-0">
                     <span className="block text-[12.5px] leading-tight">{t(a.name)}</span>
-                    <span className="block text-[10.5px] leading-snug text-zinc-500">{t(a.desc)}</span>
+                    <span className="menu-desc block text-[10.5px] leading-snug text-zinc-500">{t(a.desc)}</span>
                   </span>
                 </button>
               ))}
