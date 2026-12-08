@@ -4,8 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.20.1** (patch, 07.12.2026) · notlar `release-notes/v1.20.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- İyileştirmeler: Bağımlılıklar güncellendi
+**Son sürüm v1.21.0** (minor, 08.12.2026) · notlar `release-notes/v1.21.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Agent Window'da editör gibi dosya görüntüleyici
+- Yeni özellikler: Agent Window terminali: "…" menüsü ve yana genişleme
+- Yeni özellikler: Agent Window terminali VS Code paneli gibi
+- Yeni özellikler: Özelleştirmeler penceresi
+- Yeni özellikler: Konum menüsü: ortamlar
+- … ve 54 madde daha (`release-notes/v1.21.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
