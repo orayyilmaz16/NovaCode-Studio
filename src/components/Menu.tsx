@@ -27,18 +27,23 @@ interface PopupMenuProps {
 // VS Code tarzı açılır menü: yumuşak giriş animasyonu, klavye (↑ ↓ Enter Esc), dışarı tıklayınca kapanır.
 export const PopupMenu: React.FC<PopupMenuProps> = ({ x, y, items, onClose }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ left: x, top: y });
+  const [pos, setPos] = useState<{ left: number; top: number; maxH?: number }>({ left: x, top: y });
   const actionable = items.map((it, i) => (!it.separator && !it.disabled ? i : -1)).filter((i) => i >= 0);
   const [active, setActive] = useState<number>(actionable[0] ?? -1);
 
+  // Ölçü scrollHeight ile alınır: giriş animasyonundaki scale, çizim kutusunu küçültüp menüyü ekran dışına taşırıyordu.
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const r = el.getBoundingClientRect();
-    setPos({
-      left: Math.max(4, Math.min(x, window.innerWidth - r.width - 4)),
-      top: Math.max(4, Math.min(y, window.innerHeight - r.height - 4))
-    });
+    const place = () => {
+      const vw = window.innerWidth; const vh = window.innerHeight; const m = 4;
+      const maxH = vh - m * 2;
+      const h = Math.min(el.scrollHeight + 2, maxH); const w = el.offsetWidth;
+      setPos({ left: Math.max(m, Math.min(x, vw - w - m)), top: Math.max(m, Math.min(y, vh - h - m)), maxH });
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
   }, [x, y, items.length]);
 
   useEffect(() => {
@@ -77,7 +82,7 @@ export const PopupMenu: React.FC<PopupMenuProps> = ({ x, y, items, onClose }) =>
     <div
       ref={ref}
       role="menu"
-      style={{ left: pos.left, top: pos.top }}
+      style={{ left: pos.left, top: pos.top, maxHeight: pos.maxH }}
       className="popup-menu animate-menu fixed z-[70] min-w-[min(230px,92vw)] max-w-[min(420px,92vw)] max-h-[calc(100dvh-8px)] overflow-y-auto overflow-x-hidden py-1.5 rounded-lg border border-nv-border bg-nv-side shadow-[0_10px_32px_rgba(0,0,0,0.4)] text-[13px] select-none"
       onContextMenu={(e) => e.preventDefault()}
     >

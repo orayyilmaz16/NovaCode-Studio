@@ -161,5 +161,11 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(['awHeroType', 'awHeroBlink', 'awHeroPop', 'awHeroFlow'].every((k) => css6.includes('@keyframes ' + k)), 'şema CSS: yazma, imleç, tik, akış animasyonları');
   }
 
+  {
+    const mn2 = read('src/components/Menu.tsx');
+    ok(mn2.includes('el.scrollHeight') && !mn2.includes('getBoundingClientRect'), 'PopupMenu: ölçü scale animasyonundan etkilenmez (scrollHeight)');
+    ok(mn2.includes("addEventListener('resize', place)") && mn2.includes('maxHeight: pos.maxH'), 'PopupMenu: pencere boyutu değişince yeniden konumlanır, yükseklik ekrana sığar');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });

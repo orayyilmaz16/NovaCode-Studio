@@ -107,3 +107,4 @@ Mantık `src/services/terminalMenu.ts` (saf; `terminal-menu.test.cjs` rolldown `
 
 ## Alt terminal tam genişlik (08.12.2026)
 Alt terminal `main` kartının içinden çıkarıldı: `aw-body` içinde sütun sarmalayıcı → üst satır [main, yan terminal, sağ panel, simge listesi], altta `aw-term aw-card` (yükseklik `min(18rem, 42%)`, büyütünce `70%`). Sağ panel kısalır ve içeriği kendi içinde kayar. Dar pencerede çekmece konumlar sarmalayıcı konumlanmadığı için hâlâ `aw-body`ya göre.
+- Menü konumu (08.12.2026): `Menu.tsx` `PopupMenu` ölçüyü `scrollHeight` ile alır (getBoundingClientRect scale animasyonunda küçük çıkıyordu), `resize`'da yeniden yerleşir, `maxHeight` görünür alana eşitlenir.

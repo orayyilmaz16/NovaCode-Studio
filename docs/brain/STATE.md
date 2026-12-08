@@ -144,7 +144,7 @@
 | `src/components/McpAskDialog.tsx` | 104 |
 | `src/components/McpPanel.tsx` | 138 |
 | `src/components/McpSettings.tsx` | 338 |
-| `src/components/Menu.tsx` | 115 |
+| `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/ModelMenu.tsx` | 85 |
 | `src/components/OutputPanel.tsx` | 121 |
@@ -386,7 +386,7 @@
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/term.test.cjs` | 74 |
-| `scripts/tests/terminal-menu.test.cjs` | 165 |
+| `scripts/tests/terminal-menu.test.cjs` | 171 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 126 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |
