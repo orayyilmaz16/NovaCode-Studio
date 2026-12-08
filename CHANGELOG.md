@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Alt terminal sağ panelin altına da uzanır:** Terminal açılınca sohbet ve sağ panelin (Dosyalar/Değişiklikler) ALTINDA tam genişlikte açılır (VS Code gibi); sağ panel kısalır ve içeriği kendi içinde kayar.
 - [feat] **Agent Window terminali: "…" menüsü ve yana genişleme:** Terminal araç çubuğuna VS Code'daki gibi "…" menüsü eklendi: Önceki/Sonraki komuta kaydır (Ctrl+↑/↓), Terminali temizle, Etkin dosyayı çalıştır, Seçili metni çalıştır, Dikteyi başlat (yerel whisper; yazar, Enter basmaz), Son klasöre git (Ctrl+G) ve Son komutu çalıştır (Ctrl+Alt+R; ajanın çalıştırdığı komutlardan). Yeni düğmeyle terminal alttan sağ yan sütuna alınır ve yana genişler; konum hatırlanır. Pasif satırların nedeni ipucunda yazar.
 - [feat] **Agent Window terminali VS Code paneli gibi:** Alt terminal artık Terminal ve Çıktı sekmeli bir panel. Birden çok terminal açılır (+), yan yana bölünür (en çok 4), tek tek kapatılır; birden fazla oturum varsa sağda oturum listesi çıkar. Açılır menüden kurulu kabuk profili seçilir (PowerShell, CMD, Git Bash, WSL…) ve varsayılan profil belirlenir. Çıktı sekmesi ajanın araç çağrılarını ve sonuçlarını gösterir. Panel büyütülüp küçültülebilir; kapanan oturum yeniden başlatılır.
 - [improve] **Agent Window: kenar çubuğu simgesi ve alt terminal:** Üst çubukta sağ panel düğmesi artık kenar çubuğu simgesi taşır. Yanına Terminal düğmesi eklendi: sohbetin altında aşağı doğru yumuşakça açılır, oturum kapatılıp açılsa da sürer. Terminal sağ panel sekmelerinden çıktı.
@@ -61,6 +62,7 @@
 
 ### en
 
+- [improve] **Bottom terminal spans under the right panel too:** When opened, the terminal now spans the full width BELOW both the chat and the right panel (Files/Changes), like VS Code; the right panel gets shorter and scrolls inside.
 - [feat] **Agent Window terminal: "…" menu and side docking:** The terminal toolbar gets a VS Code-style "…" menu: Scroll to Previous/Next Command (Ctrl+↑/↓), Clear Terminal, Run Active File, Run Selected Text, Start Dictation (local whisper; types only, never presses Enter), Go to Recent Directory (Ctrl+G) and Run Recent Command (Ctrl+Alt+R; from commands the agent ran). A new button moves the terminal from the bottom to a right side column that expands sideways; the position is remembered. Disabled rows explain why in a tooltip.
 - [feat] **Agent Window terminal works like the VS Code panel:** The bottom terminal is now a panel with Terminal and Output tabs. Open several terminals (+), split them side by side (up to 4) and close them one by one; with more than one session a session list appears on the right. A dropdown picks an installed shell profile (PowerShell, CMD, Git Bash, WSL…) and sets the default profile. The Output tab shows the agent's tool calls and results. The panel can be maximized and restored; an exited session can be restarted.
 - [improve] **Agent Window: sidebar icon and bottom terminal:** The right panel button in the top bar now uses a sidebar icon. A new Terminal button next to it opens a terminal that slides down below the chat; the session survives closing and reopening. Terminal is no longer a right panel tab.

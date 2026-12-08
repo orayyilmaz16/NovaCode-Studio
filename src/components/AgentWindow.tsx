@@ -384,6 +384,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
            </div>
           </aside>
 
+          {/* Orta + sağ panel üstte; alt terminal bunların ALTINDA tam genişlikte açılır (VS Code gibi), sağ panel kısalır ve kendi içinde kayar */}
+          <div className="flex flex-1 min-w-0 min-h-0 flex-col">
+          <div className="flex flex-1 min-w-0 min-h-0">
           {/* Orta: karşılama + sohbet */}
           <main className="aw-main aw-card aw-card-in flex-1 min-w-0 min-h-0 flex flex-col">
             {view === 'plugins' && <div className="aw-view flex-1 min-h-0 flex flex-col"><AgentPlugins root={rootPath} onClose={() => setView('chat')} /></div>}
@@ -396,11 +399,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
             <div className={`flex-1 min-h-0 flex-col ${view !== 'chat' ? 'hidden' : 'flex'}`}>
             <div className={showHero ? 'flex-1 min-h-0 flex flex-col w-full max-w-[860px] mx-auto' : 'flex-1 min-h-0 flex flex-col'}>{children}</div>
             </div>
-            {!termSide && (
-              <div className="aw-term shrink-0 overflow-hidden border-white/[0.08] transition-[height] duration-(--dur-slow) ease-(--ease-out-soft)" style={{ height: termOpen ? (termMax ? '75%' : 'min(18rem, 45%)') : 0, borderTopWidth: termOpen ? 1 : 0 }} aria-hidden={!termOpen}>
-                {termSeen && <TerminalDock root={rootPath} term={term} chats={chats} open={termOpen} maxed={termMax} onMax={() => setTermMax((v) => !v)} onClose={toggleTerm} side={false} onToggleSide={toggleTermSide} runTarget={runTarget} />}
-              </div>
-            )}
           </main>
 
           {/* Yan terminal: sağ yan sütun, yana genişler (aşağıdaki sağ panelle birlikte kayar) */}
@@ -464,6 +462,17 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               );
             })}
           </nav>
+          </div>
+          {!termSide && (
+            <div
+              className="aw-term aw-card shrink-0 overflow-hidden transition-[height,margin] duration-(--dur-slow) ease-(--ease-out-soft)"
+              style={{ height: termOpen ? (termMax ? '70%' : 'min(18rem, 42%)') : 0, marginTop: termOpen ? 8 : 0, borderWidth: termOpen ? 1 : 0 }}
+              aria-hidden={!termOpen}
+            >
+              {termSeen && <TerminalDock root={rootPath} term={term} chats={chats} open={termOpen} maxed={termMax} onMax={() => setTermMax((v) => !v)} onClose={toggleTerm} side={false} onToggleSide={toggleTermSide} runTarget={runTarget} />}
+            </div>
+          )}
+          </div>
         </div>
       </div>
       {custOpen && (

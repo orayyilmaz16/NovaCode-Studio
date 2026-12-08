@@ -1315,7 +1315,7 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 :root[data-theme="light"] .aw-act:hover { color: var(--color-zinc-900, #18181b); background: rgb(0 0 0 / 0.06); }
 :root[data-theme="light"] .aw-act[aria-selected="true"] { color: var(--color-indigo-700, #4338ca); background: rgb(0 0 0 / 0.07); }
 @media (prefers-reduced-motion: reduce) { .aw-act, .aw-act::before { transition: none; } }
-.aw-body > .aw-rail { transition-property: width, transform, opacity, border-color, margin, visibility; }
+.aw-body .aw-rail { transition-property: width, transform, opacity, border-color, margin, visibility; }
 .aw-main > * { border-radius: inherit; }
 :root[data-theme="light"] { --aw-bg: #e9e9e9; --aw-card: #fbfbfb; --aw-line: rgb(0 0 0 / 0.08); --aw-edge: rgb(255 255 255 / 0.9); }
 :root[data-theme="light"] .aw-card:hover { border-color: rgb(0 0 0 / 0.14); border-top-color: #fff; }

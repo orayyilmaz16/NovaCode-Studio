@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (Alt terminal sağ paneli de kapsar)
+Kurucu görseline göre (VS Code): alt terminal sohbet ve sağ panelin altında tam genişlikte; sol şerit tam yükseklikte kalır.
+
 ## 08.12.2026 (Terminal "…" menüsü; komut geçmişi tutulmaz)
 Kurucu isteği: VS Code terminal "…" menüsü özellikleri + yana genişleyen terminal. Karar: "Son komutu çalıştır" yazılan tuşlardan değil ajan araç kartlarından beslenir (terminalde yazılan parola/gizli bilgi kaydolmasın; KVKK/gizlilik). "Seçili metni çalıştır" terminal seçimini çalıştırır; "Etkin dosyayı çalıştır" yalnız editör etkin dosyası varken (ayrı Agent Window'da pasif, nedeni ipucunda). Yan konum varsayılan değil, kullanıcı seçer ve hatırlanır.
 
