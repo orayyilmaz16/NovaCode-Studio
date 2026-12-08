@@ -59,7 +59,7 @@ const main = read('electron-main.cjs');
 const pre = read('electron-preload.cjs');
 ok(/function createAgentWindow/.test(main) && /setAppDetails\(\{ appId: AGENT_APP_ID/.test(main), 'ana süreç ayrı AppUserModelID ile ajan penceresi açar');
 ok(/getWindows: \(\) => \[mainWindow, agentWindow\]/.test(main), 'IPC koruması yalnız ana + ajan penceresini güvenilir sayar');
-ok(/AGENT_TO_MAIN = new Set\(\['open-file', 'open-settings', 'open-mcp', 'open-remote', 'dock'\]\)/.test(main) && /withinWorkspace\(abs\)/.test(main), 'ajan->ana istekleri beyaz listeli, dosya yolu klasör içinde');
+ok(/AGENT_TO_MAIN = new Set\(\['open-file', 'open-settings', 'open-mcp', 'open-remote', 'remote-opened', 'dock']\)/.test(main) && /withinWorkspace\(abs\)/.test(main), 'ajan->ana istekleri beyaz listeli, dosya yolu klasör içinde');
 ok(/agentWin: \{/.test(pre) && /agent:to-main/.test(pre), 'preload agentWin köprüsü var');
 ok(!/nodeIntegration: true|sandbox: false/.test(main), 'ajan penceresi sandbox + contextIsolation korur');
 for (const f of ['agent-icon.png', 'agent-icon.ico', 'agent-logo.svg']) ok(fs.existsSync(path.join(root, 'public', f)), 'simge var: ' + f);

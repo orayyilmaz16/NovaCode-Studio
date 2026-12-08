@@ -563,7 +563,11 @@ export interface ElectronBridge {
     /** Uzak (SSH) bağlantı özeti, yalnız okunur; bağlanma/parola/parmak izi onayı ana pencerede kalır. */
     remoteStatus: () => Promise<{ success: boolean; available?: boolean; hosts?: { id: string; name: string; connected: boolean }[]; active?: { hostId: string } | null; error?: string }>;
     context: () => Promise<{ root: string }>;
-    onRequest: (cb: (kind: string, data?: string) => void) => () => void;
+    /** Klasör seç (diyalog) ve çalışma alanı olarak aç; ana pencereye de bildirilir. İptal = null. */
+    pickFolder: () => Promise<{ rootPath: string; rootName: string } | { error: string } | null>;
+    /** Yalnız son klasörler listesindeki bir yolu aç. */
+    openRecent: (folderPath: string) => Promise<{ rootPath: string; rootName: string } | { error: string }>;
+    onRequest: (cb: (kind: string, data?: unknown) => void) => () => void;
   };
   windowControls?: {
     minimize: () => Promise<void>;

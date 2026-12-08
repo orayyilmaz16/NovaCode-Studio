@@ -577,6 +577,35 @@ ipcMain.handle('agent:context', (e) => {
   return { root: workspaceRoot || '' };
 });
 
+// Ajan penceresinden klasör seçimi/geçişi (Bu bilgisayar sekmesi): yalnız ajan penceresi çağırabilir; ana pencere sonucu 'workspace-opened' isteğiyle alır.
+// Rastgele yol açılmaz: diyalogla kullanıcı seçer ya da yalnız son klasörler listesindeki yol (workspace:open ile aynı kural).
+function announceWorkspace(result) {
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('agent:request', 'workspace-opened', result);
+}
+ipcMain.handle('agent:pick-folder', async (e) => {
+  if (!agentWindow || agentWindow.isDestroyed() || e.sender !== agentWindow.webContents) return { error: 'forbidden' };
+  try {
+    const r = await dialog.showOpenDialog(agentWindow, { properties: ['openDirectory'], title: 'Çalışma Alanı Klasörü Seçin', buttonLabel: 'Klasörü Seç' });
+    if (r.canceled || !r.filePaths.length) return null;
+    const res = await openWorkspace(r.filePaths[0]);
+    announceWorkspace(res);
+    return { rootPath: res.rootPath, rootName: res.rootName };
+  } catch (err) {
+    return { error: err.message || 'Klasör açılamadı.' };
+  }
+});
+ipcMain.handle('agent:open-recent', async (e, folderPath) => {
+  if (!agentWindow || agentWindow.isDestroyed() || e.sender !== agentWindow.webContents) return { error: 'forbidden' };
+  if (!isValidPath(folderPath) || !(await readRecent()).includes(folderPath)) return { error: 'not-recent' };
+  try {
+    const res = await openWorkspace(folderPath);
+    announceWorkspace(res);
+    return { rootPath: res.rootPath, rootName: res.rootName };
+  } catch (err) {
+    return { error: err.message || 'Klasör açılamadı.' };
+  }
+});
+
 // Son açılan klasörler: yalnız kullanıcının seçtiği klasör yolları, yerelde (userData) saklanır; hiçbir yere gönderilmez.
 // Okuma tek seferde yapılır ve kısa süre paylaşılır (iki bileşenin aynı anda istemesi tek disk turu olur).
 const RECENT_MAX = 8;

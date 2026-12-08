@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (Konum sekmesi işlevsel, editöre de geldi)
+Kurucu isteği: karşılama düzeni editör panelinde de; "Bu bilgisayar / klasör" sekmesi gerçekten klasör seçtirir. Ajan penceresinden klasör açma ana süreçte yalnız ajan penceresine ve (son klasör için) doğrulanmış yola açıktır; sonuç ana pencereye bildirilir. Konum sekmesi composer'a yapışık kaldı (ekran görüntüsü), "altta" isteği bu şekilde yorumlandı.
+
 ## 08.12.2026 (Agent Window karşılama: şema üstte, "Bu bilgisayar" sekmesi)
 Kurucu ekran görüntüsüne göre şema başlığın üstünde; composer üstünde konum sekmesi. Başlıkta kişi adı yok (veri kaynağı tanımlı değil).
 

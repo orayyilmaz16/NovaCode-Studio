@@ -156,6 +156,7 @@ function ModeSwitch({ hasWorkspace }: { hasWorkspace: boolean }) {
 
 export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened }: Props) {
   const [remoteOpen, setRemoteOpen] = useState(false);
+  useEffect(() => { const h = () => setRemoteOpen(true); window.addEventListener('nova:open-remote', h); return () => window.removeEventListener('nova:open-remote', h); }, []);
   const [closing, setClosing] = useState(false);
   const timer = useRef<number>(0);
   const close = (after?: () => void) => {

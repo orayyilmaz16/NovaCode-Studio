@@ -185,3 +185,6 @@ Boş oturumda Agent Window'da giriş kutusunun altında Editör penceresi → Ag
 
 ## Karşılama düzeni v2 (08.12.2026)
 Agent Window (`llm`) boş oturum: şema (Editör penceresi → Agent Window) en üstte, altında `agentWinCook` başlığı, composer'ın üstüne yapışık "Bu bilgisayar / klasör adı" sekmesi. Önceki "şema altta" kararının yerini aldı (kurucu ekran görüntüsü).
+
+## Konum sekmesi (08.12.2026)
+`LocationPicker` (boş sohbette composer üstü): "Bu bilgisayar / klasör" → menü: açık klasör, son klasörler (5), Klasör seç…, SSH. Props `onPickFolder/onOpenRecent/onOpenRemote` verilmezse gizli. Editör: `handleOpenFolderDialog`/`handleOpenRecent`/`setShowRemote`. Ayrı Agent Window: `agentWin.pickFolder/openRecent` → ana süreç `agent:pick-folder` (diyalog ajan penceresine bağlı) ve `agent:open-recent` (yalnız son klasörler listesi, `isValidPath`), sonra ana pencereye `agent:request` `workspace-opened` (`applyWorkspace`; güven penceresi akışı aynı). SSH: `nova:open-remote` olayı → `AgentWindow` `RemoteDialog`. Şema `hidden @md:flex` (kök `@container`). Test: `scripts/tests/location-picker.test.cjs`.

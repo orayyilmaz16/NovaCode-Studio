@@ -36,3 +36,6 @@ Automations opens in the center from its own button in the left rail. The **Chan
 
 ## Agent Window: SSH and chat customization
 Remote (SSH) connections are added and opened inside the Agent Window. Use **Customize chat** to pick width, text size, spacing, message style and accent color; preferences stay on this device only.
+
+## Location tab
+In an empty chat, the **This Computer / folder** tab above the input box opens a menu: choose a folder, reopen one of your last five folders, or connect to a remote over SSH. It works in the editor panel and the Agent Window; a folder chosen in the Agent Window also opens in the main window. Folder paths stay on your computer.

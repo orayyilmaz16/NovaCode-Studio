@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown, BookOpen, Bug, Check, Layers, ShieldAlert, ChevronDown, ChevronRight, ClipboardCheck, FlaskConical, Hammer, Lock, ScanSearch, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
-  Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap, Monitor, FolderOpen
+  Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap
 } from 'lucide-react';
 import { t, getUiLang } from '../i18n/uiText';
+import { LocationPicker } from './LocationPicker';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import { useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
 import type { SettingsValues } from '../services/settings';
@@ -35,6 +36,10 @@ interface AIAssistantProps {
   preferAgent?: boolean;
   /** Ajanlar penceresi: sohbet uygulaması görünümü (başlık ve kip şeridi gizli, kip dışarıdan seçilir). */
   llm?: boolean;
+  /** Boş sohbetteki konum sekmesi (Bu bilgisayar / klasör): klasör seç, son klasörü aç, SSH. Verilmezse sekme gizlenir. */
+  onPickFolder?: () => void;
+  onOpenRecent?: (path: string) => void;
+  onOpenRemote?: () => void;
 }
 
 type Image = { id: string; mediaType: string; data: string; url: string };
@@ -193,7 +198,7 @@ const TASKS = [
 const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
-export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm }) => {
+export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote }) => {
   const { set: setSetting } = useSettingsActions();
   const values = useSettingsSlice(AI_PANEL_KEYS, pickSettings);
   const api = window.electronAPI?.ai;
@@ -671,7 +676,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
   return (
     <div
-      className={`flex flex-col h-full min-h-0 min-w-0 overflow-hidden text-zinc-300 ${llm ? 'ai-llm' : 'bg-nv-side'}`}
+      className={`@container flex flex-col h-full min-h-0 min-w-0 overflow-hidden text-zinc-300 ${llm ? 'ai-llm' : 'bg-nv-side'}`}
       {...(llm ? { 'data-w': prefs.width, 'data-fs': prefs.size, 'data-dn': prefs.density, 'data-bub': prefs.bubbles, style: accentStyle(prefs.accent) } : {})}
     >
       {/* Başlık: sohbet seçici + eylemler (sohbet görünümünde ortalanmış sütunda) */}
@@ -746,8 +751,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       <div ref={scrollRef} onScroll={onScroll} className="ai-scroll absolute inset-0 overflow-y-auto overflow-x-hidden px-3 py-2 space-y-4 text-[12.5px]">
         {!session?.messages.length && (
           <div className="absolute inset-0 flex flex-col items-center justify-end gap-6 px-3 pb-6 pointer-events-none">
-            {llm && (
-              <div className="flex items-center gap-2" aria-hidden>
+            {(
+              <div className="hidden @md:flex items-center gap-2" aria-hidden>
                 <div className="w-40 rounded-md border border-zinc-700/70 text-[10px] text-zinc-300"><div className="px-2 py-1.5 border-b border-zinc-700/70 truncate">{t('aiEditorWindow')}</div><div className="flex gap-1 p-1"><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /></div></div>
                 <span className="text-zinc-600 text-[11px]">→</span>
                 <div className="w-56 rounded-md border border-zinc-700/70 text-[10px] text-zinc-300"><div className="px-2 py-1.5 border-b border-zinc-700/70 truncate">Agent Window</div><div className="flex gap-1 p-1"><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /></div></div>
@@ -842,11 +847,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); void addFiles(e.dataTransfer.files); } }}
       >
-        {llm && !session?.messages.length && (
-          <div className="mb-[-1px] ms-2 inline-flex items-center gap-3 rounded-t-lg border border-b-0 border-zinc-700/80 bg-nv-input/50 px-3 h-8 text-[12px] text-zinc-400 max-w-full">
-            <span className="inline-flex items-center gap-1.5 shrink-0"><Monitor size={13} />{t('aiThisComputer')}</span>
-            {rootPath && <span className="inline-flex items-center gap-1.5 min-w-0"><FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootPath.replace(/[\\/]+$/, '').split(/[\\/]/).pop()}</span></span>}
-          </div>
+        {onPickFolder && onOpenRecent && !session?.messages.length && (
+          <LocationPicker rootPath={rootPath} onPickFolder={onPickFolder} onOpenRecent={onOpenRecent} onOpenRemote={onOpenRemote} />
         )}
         {values.aiContextPreview !== false && activeFile && (
           <button

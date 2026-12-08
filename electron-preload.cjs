@@ -248,6 +248,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     },
     toMain: (kind, payload) => ipcRenderer.invoke('agent:to-main', kind, payload),
     context: () => ipcRenderer.invoke('agent:context'),
+    pickFolder: () => ipcRenderer.invoke('agent:pick-folder'),
+    openRecent: (folderPath) => ipcRenderer.invoke('agent:open-recent', folderPath),
     remoteStatus: () => ipcRenderer.invoke('ssh:statusAgent'),
     onRequest: (cb) => {
       const h = (_e, kind, data) => cb(kind, data);

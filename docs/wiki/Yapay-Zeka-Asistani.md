@@ -36,3 +36,6 @@ Otomasyonlar sol şeritteki ayrı düğmeyle ortada açılır. **Değişiklikler
 
 ## Agent Window: SSH ve sohbet özelleştirme
 Uzak (SSH) bağlantılar Agent Window içinden eklenir ve açılır. Paletteki **Sohbeti özelleştir** düğmesiyle genişlik, yazı boyutu, aralık, ileti biçimi ve vurgu rengi seçilir; tercihler yalnız bu cihazda saklanır.
+
+## Konum sekmesi
+Boş sohbette giriş kutusunun üstündeki **Bu bilgisayar / klasör** sekmesi bir menü açar: klasör seç, son beş klasörden birini aç ya da SSH ile uzak sunucuya bağlan. Editör panelinde ve Agent Window'da çalışır; Agent Window'da seçilen klasör ana pencerede de açılır. Klasör yolları bilgisayarında kalır.

@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Konum sekmesi: Bu bilgisayar / klasör:** Boş sohbette giriş kutusunun üstündeki sekmeden klasör seçilir, son klasörler açılır ve SSH ile uzak sunucuya bağlanılır. Hem editördeki YZ panelinde hem Agent Window'da çalışır; Agent Window'da seçilen klasör ana pencerede de açılır. "Editör penceresi → Agent Window" şeması editör panelinde de görünür (dar panelde gizlenir).
 - [improve] **Agent Window karşılama düzeni:** Boş sohbette üstte "Editör penceresi → Agent Window" şeması, altında "Hadi üretelim" başlığı; giriş kutusunun üstünde "Bu bilgisayar / klasör" sekmesi görünür.
 - [improve] **Agent Window: "Editör penceresi → Agent Window" örneği:** Boş sohbette giriş kutusunun altında küçük, sade bir şema gösterilir (üstte değil).
 - [improve] **Agent Window: üstteki karşılama kaldırıldı:** "Hadi üretelim" başlığı, logo ve son sohbetler kartları gitti; sohbet arayüzü ortada tek başına durur.
@@ -44,6 +45,7 @@
 
 ### en
 
+- [feat] **Location tab: This Computer / folder:** In an empty chat, the tab above the input box lets you choose a folder, reopen a recent one, or connect to a remote over SSH. It works in the editor AI panel and in the Agent Window; a folder chosen in the Agent Window also opens in the main window. The "Editor window → Agent Window" sketch now shows in the editor panel too (hidden in narrow panels).
 - [improve] **Agent Window welcome layout:** An empty chat shows the "Editor window → Agent Window" sketch on top, the "Let’s cook" title below it, and a "This Computer / folder" tab above the input box.
 - [improve] **Agent Window: "Editor window → Agent Window" sketch:** An empty chat shows a small, plain diagram below the input box (not above it).
 - [improve] **Agent Window: top welcome removed:** The "Let’s cook" title, logo and recent-chat cards are gone; the chat sits alone in the center.

@@ -1488,12 +1488,13 @@ export function App() {
       applyWorkspace({ rootPath: act.root, rootName: act.root.split('/').filter(Boolean).pop() ?? '/', trusted: true, remote: { hostId: act.hostId, name: host?.name ?? '' }, tree });
     } catch { /* bağlantı arada düştüyse çalışma alanı değişmez */ }
   });
-  const onAgentRequest = useEvent((kind: string, data?: string) => {
-    if (kind === 'open-file' && data) void openFileAt(data);
+  const onAgentRequest = useEvent((kind: string, data?: unknown) => {
+    if (kind === 'open-file' && typeof data === 'string') void openFileAt(data);
     else if (kind === 'open-settings') openSettingsAt('ai');
     else if (kind === 'open-mcp') pickSidebarForce('mcp');
     else if (kind === 'open-remote') { setShowLanding(false); setShowRemote(true); }
     else if (kind === 'remote-opened') void adoptRemoteFromAgent();
+    else if (kind === 'workspace-opened' && data && typeof data === 'object') { setShowLanding(false); applyWorkspace(data as Parameters<typeof applyWorkspace>[0]); }
     else if (kind === 'dock') { setShowLanding(false); setShowSettings(false); setShowRightPanel('ai'); }
   });
   useEffect(() => window.electronAPI?.agentWin?.onRequest(onAgentRequest), [onAgentRequest]);
@@ -2817,6 +2818,9 @@ export function App() {
               rootPath={currentRootPath}
               onOpenFile={(p) => void openFileAt(p)}
               onOpenSettings={() => openSettingsAt('ai')}
+              onPickFolder={handleOpenFolderDialog}
+              onOpenRecent={(p) => void handleOpenRecent(p)}
+              onOpenRemote={() => setShowRemote(true)}
             />
             </LazyPanel>
           </div>
@@ -2848,6 +2852,9 @@ export function App() {
               rootPath={currentRootPath}
               onOpenFile={(p) => void openFileAt(p)}
               onOpenSettings={() => { setAgentOpen(false); openSettingsAt('ai'); }}
+              onPickFolder={handleOpenFolderDialog}
+              onOpenRecent={(p) => void handleOpenRecent(p)}
+              onOpenRemote={() => window.dispatchEvent(new Event('nova:open-remote'))}
             />
           </AgentWindow>
         </LazyPanel>

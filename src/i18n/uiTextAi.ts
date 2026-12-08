@@ -89,6 +89,18 @@ export const AI_TEXT = {
   aiThisComputer: {
     tr: "Bu bilgisayar", en: "This Computer", de: "Dieser Computer", ru: "Этот компьютер", ar: "هذا الكمبيوتر", es: "Este equipo", fr: "Cet ordinateur", az: "Bu kompüter",
   },
+  aiLocPick: {
+    tr: "Klasör seç…", en: "Choose folder…", de: "Ordner wählen…", ru: "Выбрать папку…", ar: "اختيار مجلد…", es: "Elegir carpeta…", fr: "Choisir un dossier…", az: "Qovluq seç…",
+  },
+  aiLocRecent: {
+    tr: "Son klasörler", en: "Recent folders", de: "Zuletzt geöffnet", ru: "Недавние папки", ar: "المجلدات الأخيرة", es: "Carpetas recientes", fr: "Dossiers récents", az: "Son qovluqlar",
+  },
+  aiLocRemote: {
+    tr: "SSH ile uzak sunucuya bağlan…", en: "Connect to remote over SSH…", de: "Per SSH mit Server verbinden…", ru: "Подключиться по SSH…", ar: "الاتصال بخادم بعيد عبر SSH…", es: "Conectar por SSH…", fr: "Se connecter en SSH…", az: "SSH ilə uzaq serverə qoşul…",
+  },
+  aiLocNone: {
+    tr: "Klasör seçilmedi", en: "No folder", de: "Kein Ordner", ru: "Папка не выбрана", ar: "لم يتم اختيار مجلد", es: "Sin carpeta", fr: "Aucun dossier", az: "Qovluq seçilməyib",
+  },
   aiPlaceholderAsk: {
     tr: "Bir şey sor… (/ komutlar, Enter gönderir)", en: "Ask something… (/ commands, Enter sends)", de: "Frag etwas… (/ Befehle, Enter sendet)", ru: "Спроси что-нибудь… (/ команды, Enter — отправить)", ar: "اسأل شيئاً… (/ أوامر، Enter للإرسال)", es: "Pregunta algo… (/ comandos, Enter envía)", fr: "Pose une question… (/ commandes, Entrée envoie)", az: "Nəsə soruş… (/ komandalar, Enter göndərir)",
   },
