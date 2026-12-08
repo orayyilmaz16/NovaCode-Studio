@@ -2884,7 +2884,6 @@ export function App() {
           <AgentWindow
             onClose={() => setAgentOpen(false)}
             onDock={() => { setShowRightPanel('ai'); }}
-            onOpenMcp={() => pickSidebarForce('mcp')}
             onOpenSettings={() => openSettingsAt('ai')}
             hasWorkspace={!!currentRootPath}
             rootPath={currentRootPath ?? ''}

@@ -93,7 +93,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 3051 |
+| `src/App.tsx` | 3050 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 749 |
 
@@ -108,7 +108,7 @@
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentSidePanes.tsx` | 404 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 540 |
+| `src/components/AgentWindow.tsx` | 546 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -120,7 +120,7 @@
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
-| `src/components/CustomizationsWindow.tsx` | 283 |
+| `src/components/CustomizationsWindow.tsx` | 274 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
@@ -145,6 +145,7 @@
 | `src/components/McpAskDialog.tsx` | 104 |
 | `src/components/McpPanel.tsx` | 138 |
 | `src/components/McpSettings.tsx` | 338 |
+| `src/components/McpWindow.tsx` | 38 |
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/ModelMenu.tsx` | 85 |

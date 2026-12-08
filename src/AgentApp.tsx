@@ -57,7 +57,6 @@ export default function AgentApp() {
       hasWorkspace={!!root}
       onClose={() => void api?.windowControls?.close()}
       onDock={() => void aw?.toMain('dock')}
-      onOpenMcp={() => void aw?.toMain('open-mcp')}
       onOpenSettings={() => void aw?.toMain('open-settings')}
       onRemoteOpened={() => { void aw?.toMain('remote-opened'); void refresh(); }}
       git={git}

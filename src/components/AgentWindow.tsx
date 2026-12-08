@@ -17,6 +17,7 @@ import { PaneSwitcher } from './PaneSwitcher';
 import { CATS, type Cat } from './customizationCats';
 import { useCustomCounts, useScan } from '../services/useCustomizations';
 const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
+const McpWindow = lazy(() => import('./McpWindow').then((m) => ({ default: m.McpWindow })));
 const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
 import { allPlugins, cfgOf, getPluginState, subscribePlugins } from '../services/agentPlugins';
@@ -35,7 +36,6 @@ interface Props {
   onClose: () => void;
   /** Yan panele al: pencere kapanır, sağ panelde açılır. */
   onDock: () => void;
-  onOpenMcp: () => void;
   onOpenSettings: () => void;
   /** Sağ panel verisi: çalışma klasörü adı, git değişiklikleri ve dosya ağacı. */
   rootName: string;
@@ -155,9 +155,10 @@ function FileRow({ item, depth, onOpen }: { item: FileItem; depth: number; onOpe
  * Sol: yeni oturum, sohbetler, başlangıç adımları, özelleştirme. Orta: karşılama + sohbet (AIAssistant). Sağ: Değişiklikler / Dosyalar.
  * Dar ekranda sol ve sağ şerit çekmece olur.
  */
-export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened, runTarget }: Props) {
+export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened, runTarget }: Props) {
   const [remoteOpen, setRemoteOpen] = useState(false);
   const [custOpen, setCustOpen] = useState(false);
+  const [mcpOpen, setMcpOpen] = useState(false);
   const [custCat, setCustCat] = useState<Cat>('overview');
   const [moreOpen, setMoreOpen] = useState(() => flag(MORE_KEY, false));
   const [warm, setWarm] = useState(false); // 'Daha fazla' üzerine gelince taramayı önceden başlat (açılış gecikmesi olmasın)
@@ -414,7 +415,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                   </li>
                 ))}
               </ul>
-              <button type="button" onClick={() => close(onOpenMcp)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinMcpManage')}</button>
+              <button type="button" onClick={() => setMcpOpen(true)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinMcpManage')}</button>
               <button type="button" onClick={() => close(onOpenSettings)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinSettings')}</button>
               <button type="button" onClick={() => setMoreOpen((v) => { save(MORE_KEY, !v); return !v; })} aria-expanded={moreOpen} aria-controls="aw-more" onPointerEnter={() => setWarm(true)} onFocus={() => setWarm(true)} className={navBtn}>
                 <ChevronRight size={14} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${moreOpen ? 'rotate-90 rtl:rotate-90' : ''}`} />
@@ -527,7 +528,12 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
       </div>
       {custOpen && (
         <Suspense fallback={null}>
-          <CustomizationsWindow root={rootPath} scan={scan} busy={scanBusy} refresh={refreshScan} counts={custCounts} initial={custCat} onClose={() => setCustOpen(false)} onOpenFile={(p) => { setCustOpen(false); openView(p); }} onOpenMcp={() => close(onOpenMcp)} onOpenSettings={() => close(onOpenSettings)} />
+          <CustomizationsWindow root={rootPath} scan={scan} busy={scanBusy} refresh={refreshScan} counts={custCounts} initial={custCat} onClose={() => setCustOpen(false)} onOpenFile={(p) => { setCustOpen(false); openView(p); }} onOpenMcp={() => { setCustOpen(false); setMcpOpen(true); }} onOpenSettings={() => close(onOpenSettings)} />
+        </Suspense>
+      )}
+      {mcpOpen && (
+        <Suspense fallback={null}>
+          <McpWindow onClose={() => setMcpOpen(false)} />
         </Suspense>
       )}
       {remoteOpen && onRemoteOpened && (
