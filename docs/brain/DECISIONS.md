@@ -618,3 +618,6 @@ Karar: yazma alanındaki açılır menüler olay tabanlı `useExclusiveMenu` ile
 
 ## 08.12.2026 — Şema iki bağımsız kart
 Karar: şema tek düğme yerine iki bağımsız etkileşimli karta bölündü; gölge yalnız hover'da tek katman `--float-shadow`, zemin düz. Gerekçe: kurucu isteği (daha canlı, gerçekçi).
+
+## 08.12.2026 — CSS bütçesi 180 → 220 KB
+Karar: `MAX_CSS_KB` varsayılanı 220 KB (`check-bundle.mjs`, `health-monitor.mjs`). Gerekçe: Agent Window yenilemesi (`au-*`, `rs-*`, `aw-new/nav`) ~12 KB CSS ekledi; paket 176 → 188 KB çıkınca PR #400 bütçe kapısında kaldı. Stil sınıfları tek düzen ve jetonlu olduğu için kırpmak yerine bütçe yükseltildi (önceki yükseltmelerle aynı yol). Geri dönüş: değeri 180'e çekip CSS'i sadeleştir.

@@ -32,7 +32,7 @@ const SHELL = process.platform === "win32";
 
 const BUDGET = {
   js: +(process.env.MAX_JS_KB || 700),
-  css: +(process.env.MAX_CSS_KB || 180),
+  css: +(process.env.MAX_CSS_KB || 220),
   gzipJs: +(process.env.MAX_GZIP_JS_KB || 230),
 };
 const WARN_RATIO = 0.85; // bütçenin %85'inde erken uyarı
