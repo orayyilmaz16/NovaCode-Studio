@@ -167,5 +167,11 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(mn2.includes("addEventListener('resize', place)") && mn2.includes('maxHeight: pos.maxH'), 'PopupMenu: pencere boyutu değişince yeniden konumlanır, yükseklik ekrana sığar');
   }
 
+  {
+    const css8 = read('src/style.css'); const ai8 = read('src/components/AIAssistant.tsx');
+    ok(ai8.includes('aw-herozone absolute inset-0 overflow-hidden') && css8.includes('container-name: herozone'), 'karşılama bölgesi: yükseklik kapsayıcısı, taşma kırpılır');
+    ok(css8.includes('@container herozone (max-height: 270px)') && css8.includes('@container herozone (max-height: 160px)') && css8.includes('.aw-hero { display: none !important; }'), 'karşılama: kısa pencerede şema küçülür, çok kısaysa gizlenir');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });

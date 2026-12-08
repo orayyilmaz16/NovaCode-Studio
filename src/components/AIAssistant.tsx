@@ -740,7 +740,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       <div className="relative flex-1 min-h-0">
       <div ref={scrollRef} onScroll={onScroll} className="ai-scroll absolute inset-0 overflow-y-auto overflow-x-hidden px-3 py-2 space-y-4 text-[12.5px]">
         {!session?.messages.length && (
-          <div className="absolute inset-0 flex flex-col items-center justify-end gap-6 px-3 pb-6 pointer-events-none">
+          <div className="aw-herozone absolute inset-0 overflow-hidden flex flex-col items-center justify-end gap-6 px-3 pb-6 pointer-events-none">
             <AgentHeroDiagram />
             <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{llm ? t('agentWinCook') : t('aiEmptyTitle')}</h2>
           </div>

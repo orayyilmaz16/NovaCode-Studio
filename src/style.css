@@ -1474,3 +1474,8 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 @media (max-height: 640px) { .popup-menu { padding-block: 0.25rem; font-size: 12px; } .popup-row { height: 1.5rem; } .popup-menu [role="separator"] { margin-block: 0.125rem; } }
 @media (max-height: 480px) { .popup-row { height: 1.375rem; } }
 @media (prefers-reduced-motion: reduce) { .rail-item { transition: none !important; } }
+/* Karşılama bölgesi yüksekliğe göre sığar: yeterli yer yoksa şema küçülür, çok kısaysa gizlenir (başlık hep görünür) */
+.aw-herozone { container-type: size; container-name: herozone; }
+@container herozone (max-height: 270px) { .aw-hero { zoom: 0.82; } .aw-herozone { gap: 1rem; padding-bottom: 1rem; } }
+@container herozone (max-height: 210px) { .aw-hero { zoom: 0.66; } }
+@container herozone (max-height: 160px) { .aw-hero { display: none !important; } .aw-herozone { gap: 0.5rem; padding-bottom: 0.75rem; } }

@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (64): Karşılama şeması kısa pencerede taşıyordu; `.aw-herozone` yükseklik kapsayıcısı ile küçülür/gizlenir. Test: terminal-menu.
 - 08.12.2026 (63): `PopupMenu` konum hatası: animasyonlu scale yüzünden eksik ölçü; `scrollHeight`+resize+maxHeight ile düzeltildi. Test: terminal-menu.
 - 08.12.2026 (62): Karşılama şeması iki bağımsız kart (`EditorCard`/`AgentCard`, `useTilt`, `.aw-hero-*` CSS). Test: terminal-menu, location-picker.
 - 08.12.2026 (61): Sağ panel başlığı `PaneSwitcher.tsx` ile açılır liste + ✕ Kapat. Test: terminal-menu.
