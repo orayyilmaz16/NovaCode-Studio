@@ -4,6 +4,8 @@
 
 ### tr
 
+- [fix] **Git sayıları, SSH ve yapay zekâ olayları:** `__proto__` ya da `..not.txt` gibi adlı dosyalar artık satır sayımından düşmez; ilk commit öncesi depoda sahnelenmemiş düzenlemeler de sayılır. İki pencere aynı anda SSH bağlandığında parmak izi sorusu bağlantıyı başlatan pencereye gider. Ön ısıtılmış gizli Agent Window ana penceredeki yapay zekâ yanıtlarını artık yutmaz.
+
 - [improve] **Dosya görüntüleyicide sözdizimi renkleri:** Açılan kod artık dile göre renklenir (anahtar sözcük, metin, sayı, tür, fonksiyon, etiket, yorum); renkler tema değişkenlerinden geldiği için koyu/açık temayla birlikte değişir. Girinti kılavuzları dosyanın girinti adımına göre çizilir, sekmeler hizalanır; satır kaydırma düğmesi ve dil etiketi eklendi. Değişen dosyada silinen satırlar da eski sürümün sözdizimiyle renklenir.
 
 - [feat] **Agent Window'da editör gibi dosya görüntüleyici:** Sohbetteki dosya bağlantıları, Plan, Biten işlemler, Dosyalar ve Değişiklikler artık editöre göndermez; sohbet ile sağ panelin arasında ayrı bir bölmede açılır. Birden çok dosya açınca editör gibi sekme şeridi (animasyonlu açılış), yan yana bölme ve sekme geçiş efekti gelir. Değişen dosyada kodun tamamı görünür; eklenen satırlar yeşil, silinenler kırmızı, sol kenarda renkli çubuk ve sağ kenarda değişiklik cetveli (tıklayınca oraya kayar). "Değişiklikler" görünümü yalnız farkları gösterir. "Editörde aç" eski davranışı verir.
@@ -65,6 +67,8 @@
 - [fix] **Başlık sağ kapsülü taşmıyor:** Tam ekranda ve tarayıcıda sağ üstteki düğme kapsülünün kenarlığı ve pencere denetimlerinin vurgusu dışarı taşıyordu; kapsül artık içeriği yuvarlak köşelerinde keser ve dar alanda başlıktan taşmaz.
 
 ### en
+
+- [fix] **Git counts, SSH and AI events:** Files named like `__proto__` or `..notes.txt` no longer drop out of line counts; unstaged edits in a repo before its first commit are counted too. When both windows connect over SSH at once, the fingerprint prompt goes to the window that started the connection. A prewarmed, hidden Agent Window no longer swallows AI replies from the main window.
 
 - [improve] **Syntax colors in the file viewer:** Opened code is now colored by language (keywords, strings, numbers, types, functions, tags, comments); colors come from theme variables, so they follow the dark/light theme. Indent guides follow the file's indent step and tabs line up; a wrap-lines button and a language label were added. In a changed file, removed lines are colored with the old version's syntax too.
 

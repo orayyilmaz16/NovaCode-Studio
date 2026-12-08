@@ -47,7 +47,7 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 1126 |
+| `electron-main.cjs` | 1127 |
 | `electron-preload.cjs` | 389 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
@@ -62,7 +62,7 @@
 | `electron/dev/lsp.cjs` | 301 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-hunks.cjs` | 121 |
-| `electron/git/git.cjs` | 643 |
+| `electron/git/git.cjs` | 646 |
 | `electron/git/github.cjs` | 423 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
@@ -72,7 +72,7 @@
 | `electron/mcp/mcp-store.cjs` | 40 |
 | `electron/mcp/mcp.cjs` | 377 |
 | `electron/remote/ssh-core.cjs` | 136 |
-| `electron/remote/ssh.cjs` | 482 |
+| `electron/remote/ssh.cjs` | 485 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
 | `electron/security/paths.cjs` | 134 |
@@ -306,7 +306,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
-| `scripts/tests/agent-window.test.cjs` | 178 |
+| `scripts/tests/agent-window.test.cjs` | 181 |
 | `scripts/tests/ai-button.test.cjs` | 130 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
 | `scripts/tests/ai-complete.test.cjs` | 205 |
@@ -337,7 +337,7 @@
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
 | `scripts/tests/git-hunks.test.cjs` | 176 |
-| `scripts/tests/git-numstat.test.cjs` | 54 |
+| `scripts/tests/git-numstat.test.cjs` | 68 |
 | `scripts/tests/git-primary.test.cjs` | 151 |
 | `scripts/tests/git-ui-actions.test.cjs` | 77 |
 | `scripts/tests/git.test.cjs` | 163 |

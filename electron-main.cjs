@@ -42,7 +42,8 @@ const DEV_ORIGIN = 'http://localhost:5173';
 let mainWindow;
 let agentWindow = null; // ayrı Ajanlar penceresi (kendi görev çubuğu öğesi); aynı uygulama paketi
 // Yapay zekâ ve MCP olayları (akış, onay, durum) ajan penceresi açıksa oraya gider; aynı sohbet deposu iki yerde birden akmasın
-const aiWindow = () => (agentWindow && !agentWindow.isDestroyed() ? agentWindow : mainWindow);
+// Ön ısıtılmış gizli pencere olayları yutmasın: yalnız görünür ajan penceresine gidilir, aksi hâlde ana pencereye
+const aiWindow = () => (agentWindow && !agentWindow.isDestroyed() && agentWindow.isVisible() ? agentWindow : mainWindow);
 
 // Her IPC kanalı yalnız ana pencerenin ana çerçevesinden ve uygulamanın kendi adresinden kabul edilir (kayıtlardan ÖNCE kurulur).
 require('./electron/security/ipc-guard.cjs').install(ipcMain, { getWindow: () => mainWindow, getWindows: () => [mainWindow, agentWindow], isAllowedUrl: (u) => isAppUrl(u) }, (ch) => console.warn('[ipc] reddedildi:', ch));

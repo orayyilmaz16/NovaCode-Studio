@@ -48,8 +48,10 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
 
   // Olaylar (parmak izi onayı, kopma) bağlantıyı başlatan pencereye gider: ana pencere ya da Ajan penceresi
   let originWc = null;
-  const send = (payload) => {
-    if (originWc && typeof originWc.send === 'function' && typeof originWc.isDestroyed === 'function' && !originWc.isDestroyed()) { originWc.send('ssh:event', payload); return; }
+  // `to`: olayı başlatan pencerenin webContents'i. Eşzamanlı isteklerde başka pencerenin kaydı ezmesin diye bağlantıya özel tutulur.
+  const send = (payload, to = originWc) => {
+    const target = to;
+    if (target && typeof target.send === 'function' && typeof target.isDestroyed === 'function' && !target.isDestroyed()) { target.send('ssh:event', payload); return; }
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send('ssh:event', payload);
   };
@@ -77,13 +79,13 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
   };
 
   // ---- sunucu parmak izi doğrulaması ----
-  function verifyHostKey(profile) {
+  function verifyHostKey(profile, wc) {
     return (key, verify) => {
       const fp = core.fingerprint(key);
       const stored = known.get(profile.host, profile.port);
       if (stored) {
         if (stored === fp) return verify(true);
-        send({ type: 'hostkey-changed', host: profile.host, port: profile.port, fingerprint: fp, expected: stored });
+        send({ type: 'hostkey-changed', host: profile.host, port: profile.port, fingerprint: fp, expected: stored }, wc);
         const e = new Error('host-key-changed'); e.sshCode = 'host-key-changed'; pendingFail = e;
         return verify(false);
       }
@@ -95,7 +97,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
         else { const e = new Error('host-key-rejected'); e.sshCode = 'host-key-rejected'; pendingFail = e; }
         verify(!!allow);
       });
-      send({ type: 'hostkey', reqId, host: profile.host, port: profile.port, fingerprint: fp });
+      send({ type: 'hostkey', reqId, host: profile.host, port: profile.port, fingerprint: fp }, wc);
     };
   }
   let pendingFail = null; // hostVerifier ret sebebini bağlantı hatasına taşır
@@ -114,12 +116,13 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     c.shells.clear();
     try { c.client.end(); } catch { /* kapalı */ }
     if (active && active.hostId === id) active = null;
-    send({ type: 'disconnected', id, reason: reason || 'closed' });
+    send({ type: 'disconnected', id, reason: reason || 'closed' }, c.wc);
   }
 
   async function connect(id, secret) {
     const SshClient = loadSsh2();
     if (!SshClient) return { success: false, error: 'no-ssh2' };
+    const wc = originWc; // eşzamanlı çağrılarda bu bağlantının başlatıcı penceresi (ilk await'ten önce okunur)
     const profile = hosts.get(id);
     if (!profile) return { success: false, error: 'unknown-host' };
     if (conns.has(id)) return { success: true, home: conns.get(id).home };
@@ -133,7 +136,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       readyTimeout: CONNECT_TIMEOUT_MS,
       keepaliveInterval: 15000,
       keepaliveCountMax: 4,
-      hostVerifier: verifyHostKey(profile)
+      hostVerifier: verifyHostKey(profile, wc)
     };
     try {
       if (profile.auth === 'password') {
@@ -167,7 +170,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       const sftp = await new Promise((resolve, reject) => client.sftp((err, s) => (err ? reject(err) : resolve(s))));
       let home = '/';
       try { home = await call(sftp, 'realpath', '.'); } catch { /* ana dizin okunamadı */ }
-      const rec = { client, sftp, profile, home, shells: new Map() };
+      const rec = { client, sftp, profile, home, shells: new Map(), wc };
       conns.set(id, rec);
       client.on('close', () => dropConn(id, 'lost'));
       client.on('error', () => dropConn(id, 'error'));

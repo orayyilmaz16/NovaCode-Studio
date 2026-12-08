@@ -309,14 +309,17 @@ function register({ runGit, github, isValidPath }) {
 
   // ---- Dosya başına eklenen/silinen satır (HEAD'e göre; izlenmeyen dosyalar satır sayılır) ----
   // Yalnız sayı döner (içerik değil); gizli dosya adları ve 1 MB üstü/ikili dosyalar sayılmaz. Yalnız okur.
+  const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'; // git'in boş ağaç nesnesi
   const NUM_UNTRACKED_MAX = 200;
   const NUM_FILE_MAX = 1 << 20;
   ipcMain.handle('git:numstat', guard(async (repoPath) => {
     const base = ['--no-color', '--no-ext-diff', '--no-textconv', '--no-renames'];
     let r = await runGit(['diff', 'HEAD', '--numstat', '-z', ...base], repoPath, { raw: true });
-    if (!r.success) r = await runGit(['diff', '--cached', '--numstat', '-z', ...base], repoPath, { raw: true }); // henüz commit yok
-    const files = {};
-    if (r.success) for (const [p, v] of parseNumstat(r.stdout)) files[p] = { add: v.add, del: v.del, binary: v.binary };
+    // Henüz commit yok: boş ağaca göre çalışma ağacındaki tüm izlenen değişiklikler (yalnız sahnelenmiş olanlar değil); olmazsa sahne alanı
+    if (!r.success) r = await runGit(['diff', EMPTY_TREE, '--numstat', '-z', ...base], repoPath, { raw: true });
+    if (!r.success) r = await runGit(['diff', '--cached', '--numstat', '-z', ...base], repoPath, { raw: true });
+    const files = new Map(); // `__proto__` gibi adlar düz nesnede ezilir; Map ile saklanır, sonda Object.fromEntries ile (own anahtar) döner
+    if (r.success) for (const [p, v] of parseNumstat(r.stdout)) files.set(p, { add: v.add, del: v.del, binary: v.binary });
     const un = await runGit(['ls-files', '--others', '--exclude-standard', '-z'], repoPath, { raw: true });
     if (un.success) {
       const root = path.resolve(repoPath);
@@ -325,22 +328,22 @@ function register({ runGit, github, isValidPath }) {
         if (SECRET_FILE.test(rel)) continue;
         const abs = path.resolve(root, rel);
         const back = path.relative(root, abs);
-        if (back.startsWith('..') || path.isAbsolute(back)) continue;
+        if (back === '..' || back.startsWith('..' + path.sep) || path.isAbsolute(back)) continue; // `..notes.txt` gibi geçerli adlar atlanmaz
         try {
           const st = await fs.promises.stat(abs);
-          if (!st.isFile() || st.size > NUM_FILE_MAX) { files[rel] = { add: 0, del: 0, binary: st.isFile() }; continue; }
+          if (!st.isFile() || st.size > NUM_FILE_MAX) { files.set(rel, { add: 0, del: 0, binary: st.isFile() }); continue; }
           const buf = await fs.promises.readFile(abs);
-          if (buf.subarray(0, 8000).includes(0)) { files[rel] = { add: 0, del: 0, binary: true }; continue; }
+          if (buf.subarray(0, 8000).includes(0)) { files.set(rel, { add: 0, del: 0, binary: true }); continue; }
           let n = 0;
           for (let i = 0; i < buf.length; i++) if (buf[i] === 10) n++;
           if (buf.length && buf[buf.length - 1] !== 10) n++;
-          files[rel] = { add: n, del: 0, binary: false };
+          files.set(rel, { add: n, del: 0, binary: false });
         } catch { /* okunamadı: sayı verilmez */ }
       }
     }
     let add = 0, del = 0;
-    for (const v of Object.values(files)) { add += v.add; del += v.del; }
-    return { success: true, files, total: { files: Object.keys(files).length, add, del } };
+    for (const v of files.values()) { add += v.add; del += v.del; }
+    return { success: true, files: Object.fromEntries(files), total: { files: files.size, add, del } };
   }));
 
   // ---- Geçmiş ----

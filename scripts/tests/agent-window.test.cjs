@@ -132,6 +132,9 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   ok(/prevRoot/.test(comp) && /setTab\('files'\)/.test(comp), 'klasör değişince Dosyalar sekmesi açılır');
   ok(!/const TASKS = /.test(ai0) && !/TASKS.map/.test(ai0), 'AIAssistant: hızlı adım çipleri (Derle ve düzelt vb.) yok');
   ok(/!\(llm && !session\?\.messages\.length\) && <div/.test(ai0), 'AIAssistant: boş sohbette Yeni sohbet üst çubuğu gizli');
+  const mainSrc = read('electron-main.cjs'); const sshSrc = read('electron/remote/ssh.cjs');
+  ok(/const aiWindow = \(\) => \(agentWindow && !agentWindow\.isDestroyed\(\) && agentWindow\.isVisible\(\)/.test(mainSrc), 'AI olayları gizli (ön ısıtılmış) ajan penceresine gitmez');
+  ok(/const wc = originWc;/.test(sshSrc) && /verifyHostKey\(profile, wc\)/.test(sshSrc) && /\}, c\.wc\)/.test(sshSrc), 'SSH olayları bağlantıyı başlatan pencereye gider (eşzamanlı istekte ezilmez)');
   ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(panes + auto), 'paneller ham HTML basmaz');
   ok(/u\.hostname !== 'localhost' && u\.hostname !== '127\.0\.0\.1'/.test(panes) && /u\.protocol !== 'http:'/.test(panes), 'Tarayıcı yalnız localhost/127.0.0.1 (http) açar');
   ok(!/allow-same-origin/.test(panes), 'Tarayıcı iframe allow-same-origin vermez');

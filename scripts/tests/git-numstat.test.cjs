@@ -43,6 +43,20 @@ const runGit = async (args, cwd, opt) => {
     ok(!('.env' in r.files), 'gizli dosya (.env) sayılmaz');
     ok(r.files['bin.dat'] && r.files['bin.dat'].binary === true && r.files['bin.dat'].add === 0, 'ikili dosya satır vermez');
     ok(r.total && r.total.add === 6 && r.total.del === 3, 'toplam doğru (+6 −3)');
+    // Özel adlar ve henüz commit olmayan depo (inceleme bulguları): `__proto__` kaybolmaz, `..notes.txt` atlanmaz, sahnelenmemiş düzenleme boş ağaca göre sayılır
+    const d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-numstat2-'));
+    try {
+      const g2 = (...args) => execFileSync('git', args, { cwd: d2, stdio: 'pipe' }).toString();
+      g2('init', '-q');
+      fs.writeFileSync(path.join(d2, '__proto__'), 'p1\np2\n');
+      g2('add', '__proto__');
+      fs.appendFileSync(path.join(d2, '__proto__'), 'p3\n'); // sahnelenmemiş ek satır: toplam 3 satır
+      fs.writeFileSync(path.join(d2, '..notes.txt'), 'n1\nn2\n');
+      const r2 = await handlers.get('git:numstat')({}, d2);
+      ok(r2.success && Object.prototype.hasOwnProperty.call(r2.files, '__proto__') && r2.files['__proto__'].add === 3, '`__proto__` adlı dosya kaybolmaz (+3, commit öncesi çalışma ağacı dahil)');
+      ok(r2.files['..notes.txt'] && r2.files['..notes.txt'].add === 2, '`..notes.txt` izlenmeyen dosyası atlanmaz (+2)');
+      ok(r2.total.files === 2 && r2.total.add === 5, 'özel adlı dosyalar toplama girer (2 dosya, +5)');
+    } finally { try { fs.rmSync(d2, { recursive: true, force: true }); } catch { /* geçici klasör */ } }
     const locked = await (async () => { handlers.clear(); git.register({ runGit, github: { isConnected: () => false }, isValidPath: () => true }); return handlers.get('git:numstat')({}, dir); })();
     ok(locked.success === false, 'GitHub bağlı değilken veri verilmez');
   } catch (e) {
