@@ -118,7 +118,7 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
 
 // ---------- Sağ panel sekmeleri (Plan / Tarayıcı / Terminal / Biten / Otomasyon) ----------
 {
-  const panes = read('src/components/AgentSidePanes.tsx');
+  const panes = read('src/components/AgentSidePanes.tsx') + read('src/services/agentPaneUtils.ts'); // bileşen + taşınan yardımcılar (Fast Refresh ayrımı)
   const auto = read('src/services/agentAutomations.ts');
   const pty = read('electron/terminal/pty.cjs');
   const ai = read('src/components/AIAssistant.tsx');
@@ -145,7 +145,7 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
 
 // ---------- Otomasyon sekmesi, Değişiklikler (git durumu), Uzak bağlantılar ----------
 {
-  const panes = read('src/components/AgentSidePanes.tsx');
+  const panes = read('src/components/AgentSidePanes.tsx') + read('src/services/agentPaneUtils.ts'); // bileşen + taşınan yardımcılar (Fast Refresh ayrımı)
   const remote = read('src/components/AgentRemote.tsx');
   const ssh = read('electron/remote/ssh.cjs');
   const main2 = read('electron-main.cjs');
@@ -169,7 +169,7 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
 
 // ---------- Düzeltme turu: satır sayıları, görünür Otomasyonlar düğmesi, her zaman görünen uzak düğmesi ----------
 {
-  const panes = read('src/components/AgentSidePanes.tsx');
+  const panes = read('src/components/AgentSidePanes.tsx') + read('src/services/agentPaneUtils.ts'); // bileşen + taşınan yardımcılar (Fast Refresh ayrımı)
   const remote = read('src/components/AgentRemote.tsx');
   const git = read('electron/git/git.cjs');
   ok(/git:numstat/.test(git) && /git:numstat/.test(read('electron-preload.cjs')) && /gitNumstat/.test(panes), 'git:numstat kanalı main/preload/panelde bağlı');
