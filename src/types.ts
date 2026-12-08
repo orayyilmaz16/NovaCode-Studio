@@ -551,6 +551,29 @@ export interface ElectronBridge {
   /** Onay penceresi açılınca çağrılır: ana süreç kapanış zaman aşımını karar gelene kadar durdurur. */
   closePending?: () => void;
   platform?: string;
+  /** Ayrı Ajanlar penceresi (görev çubuğunda kendi öğesi). open/isOpen/onState ana pencere, toMain/context/onRequest ajan penceresi içindir. */
+  agentWin?: {
+    open: () => Promise<{ success: boolean }>;
+    isOpen: () => Promise<boolean>;
+    /** Ön ısıtma: pencere gizli yüklenir, açılış anında olur. */
+    prewarm: (on: boolean) => Promise<{ success: boolean }>;
+    setAlwaysOnTop: (on: boolean) => Promise<{ success: boolean }>;
+    onState: (cb: (open: boolean) => void) => () => void;
+    toMain: (kind: 'open-file' | 'open-settings' | 'open-mcp' | 'open-remote' | 'remote-opened' | 'dock', payload?: string) => Promise<{ success: boolean }>;
+    /** Uzak (SSH) bağlantı özeti, yalnız okunur; bağlanma/parola/parmak izi onayı ana pencerede kalır. */
+    remoteStatus: () => Promise<{ success: boolean; available?: boolean; hosts?: { id: string; name: string; connected: boolean }[]; active?: { hostId: string } | null; error?: string }>;
+    context: () => Promise<{ root: string }>;
+    /** Klasör seç (diyalog) ve çalışma alanı olarak aç; ana pencereye de bildirilir. İptal = null. */
+    pickFolder: () => Promise<{ rootPath: string; rootName: string } | { error: string } | null>;
+    /** Yalnız son klasörler listesindeki bir yolu aç. */
+    openRecent: (folderPath: string) => Promise<{ rootPath: string; rootName: string } | { error: string }>;
+    onRequest: (cb: (kind: string, data?: unknown) => void) => () => void;
+  };
+  /** WSL (yalnız Windows). Ana pencerede tam sonuç (applyWorkspace), ajan penceresinde özet döner (ana pencereye ayrıca bildirilir). İptal = null. */
+  wsl?: {
+    distros: () => Promise<string[]>;
+    pickFolder: (distro: string) => Promise<{ rootPath: string; rootName: string; trusted?: boolean; tree?: FileItem[] } | { error: string } | null>;
+  };
   windowControls?: {
     minimize: () => Promise<void>;
     toggleMaximize: () => Promise<boolean>;
@@ -608,6 +631,8 @@ export interface ElectronBridge {
   gitBranches: (repoPath: string) => Promise<{ success: boolean; branches: string[]; current: string }>;
   gitCheckout: (repoPath: string, name: string) => Promise<GitResult>;
   gitCreateBranch: (repoPath: string, name: string) => Promise<GitResult>;
+  /** Dosya başına eklenen/silinen satır (HEAD'e göre, izlenmeyenler satır sayısıyla); yalnız sayı. */
+  gitNumstat?: (repoPath: string) => Promise<{ success: boolean; files?: Record<string, { add: number; del: number; binary: boolean }>; total?: { files: number; add: number; del: number } }>;
   gitLog: (repoPath: string, limit?: number, all?: boolean) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;

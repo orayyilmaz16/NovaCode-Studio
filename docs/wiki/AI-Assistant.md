@@ -25,3 +25,45 @@ Shortcut: `Ctrl+Shift+L`. Requirement: [Ollama installed and a model pulled](Loc
 
 ## MCP
 The agent uses tools from MCP servers you connect, named `mcp__<server>__<tool>`. A project server does not run until you trust it, and every non-read-only tool call needs approval. **Note:** input to an MCP tool goes to the server you defined; with a remote server it may leave the country.
+
+## Agents window
+The robot button in the title bar (or the command palette) opens a separate **Agent Window** window with its own taskbar entry and icon on Windows. Pick **Chat / Agent** from the middle of the top bar. On the left you get your chats, getting-started steps and **Plugins** (code reviewer, test writer, docs writer, security auditor, simplifier, commit helper, teacher, plus your own); each plugin has its own scope, level of detail, language and file pattern. On the right, the Changes and Files tabs; clicking a file opens it in the main window. **Live** plugins (Live Git, Live MCP tools, Live folder map) read real data from the running app on every message and show their status on the card. **Settings → AI → Agent Window:** keep the window ready in the background (opens instantly; uses some extra memory, turn it off to free it), keep it always on top, and show or hide the title bar button (it is also hidden while no folder is open). Everything runs locally; plugin instructions and live data only go to the local model and are not stored.
+
+### Agent Window right panel
+A vertical icon list beside the right panel switches between Plan (live agent steps), Changes, Files, Browser (localhost/127.0.0.1 only), Terminal and Completed. Automations live in the left sidebar and are saved agent prompts that run manually, on window open, every 15 minutes, hourly or daily. A normal agent chat opens and your approval rules apply unchanged. Data stays on this device.
+
+### Agent Window terminal
+The **Terminal** button in the top bar opens a panel below the chat with **Terminal** and **Output** tabs. Open several terminals with **+**, split them side by side (up to 4), and close them one by one. The arrow next to **+** lists the shells installed on your computer (PowerShell, CMD, Git Bash, WSL…) and sets the default profile. **Output** shows the agent's tool calls and results. Sessions run only on your computer, in the working folder, and stop when the window closes.
+
+### Agent Window file viewer
+Files opened from chat links, Plan, Completed actions, Files or Changes stay inside the Agent Window: they open in a separate editor-style pane between the chat and the right panel, with an animated tab strip and a side-by-side split. A changed file shows the whole code with added lines in green and removed lines in red, a colored bar on the left and a change ruler on the right (click to jump); switch to **Changes** to see only the differences. Use **Open in editor** to jump to the main window. Files are read locally from the working folder only. Code is syntax-colored by language (colors follow the dark/light theme), with indent guides, a language label and a wrap-lines button.
+
+Automations opens in the center from its own button in the left rail. The **Changes** tab shows the branch, unpushed commit count, which files were added/deleted/modified, staged state and recent commits. The **Remote connections** button in the top bar lists saved SSH servers and their state (address and user are not shown); to connect, "Manage connections" opens the Remote Server dialog in the main window.
+
+## Agent Window: SSH and chat customization
+Remote (SSH) connections are added and opened inside the Agent Window. Use **Customize chat** to pick width, text size, spacing, message style and accent color; preferences stay on this device only.
+
+## Location tab
+In an empty chat, the **This Computer / folder** tab above the input box opens a menu: choose a folder, reopen one of your last five folders, or connect to a remote over SSH. It works in the editor panel and the Agent Window; a folder chosen in the Agent Window also opens in the main window. Folder paths stay on your computer.
+
+## Agent Window layout
+The Agent Window is agent-based: there is no Chat/Agent switch or quick-step buttons. **Completed actions** live in the left sidebar. When you choose a folder, the right panel switches to the **Files** tab and shows that project's files.
+
+## Environment menu
+The **This Computer / folder** tab opens an environment menu: current folder, recent folders and choose folder; then Cloud (GitHub Codespaces), GitHub environment (github.dev, when a repo is connected), Tunnel (soon), WSL distributions (when installed on Windows; opens a folder from inside WSL), SSH and manage remote environments. Arrow keys navigate.
+
+In the Agent Window left rail, **Chats** and **Completed actions** collapse and expand by clicking the header; the state is remembered.
+
+## Customizations window
+In the Agents window, **Open customizations** opens a separate window with Overview, Agents, Skills, Commands, Instructions, Hooks, Tools, MCP servers, Agent plugins, Editor extensions, Canvases and Automations. Lists come from your real project files (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`) and from the MCP, plugin and automation settings; they refresh by themselves when files change or you return to the window. Nothing is sent anywhere: file contents are only shown on screen.
+
+In the Agents window left rail, a collapsible **More** section under Settings lists every customization type with its count (most items first); click one to open the Customizations window on it.
+
+The Agent Window is laid out as separate rounded cards on a dark gray backdrop (left rail, chat, right panel, icon list), with a soft glide-in and a faintly lit top edge on each card. It follows your reduced-motion setting.
+
+In the Agent Window the left rail shares the top bar's surface, so it looks like one piece with it; when it closes, the chat card expands to fill the space.
+
+The right-hand icon list in the Agent Window works like the editor activity bar (Plan, Changes, Files, Browser, Terminal) with a clear active indicator and a changes badge; the panel title bar shows the icon, name and count.
+
+## Terminal menu and side position
+The **…** menu in the Agent Window terminal toolbar: scroll to previous/next command (Ctrl+↑/↓), clear terminal, run active file, run selected text, start dictation (local; types only, never presses Enter), go to recent directory (Ctrl+G) and run recent command (Ctrl+Alt+R; commands the agent ran). Keys and commands you type are not recorded. **Move to side** moves the terminal from the bottom to a right side column that expands sideways; the position is remembered.

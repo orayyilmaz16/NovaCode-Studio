@@ -1,9 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown, Bot, BookOpen, Bug, Check, Layers, ShieldAlert, ChevronDown, ChevronRight, ClipboardCheck, FlaskConical, Hammer, Lock, ScanSearch, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
+  ArrowDown, Check, ShieldAlert, ChevronDown, ChevronRight, Lock, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
   Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap
 } from 'lucide-react';
 import { t, getUiLang } from '../i18n/uiText';
+import { LocationPicker } from './LocationPicker';
+import { AgentHeroDiagram } from './AgentHeroDiagram';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import { useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
 import type { SettingsValues } from '../services/settings';
@@ -15,6 +17,9 @@ import {
   type AiSession, type CategoryId, type ChatMsg, type ToolCard
 } from '../services/aiClient';
 import { ChatSessions } from './ChatSessions';
+import { ChatAppearance } from './ChatAppearance';
+import { accentStyle, useChatPrefs } from '../services/chatPrefs';
+import { composePluginInstructions, livePluginContext } from '../services/agentPlugins';
 import { ChipSlider } from './ChipSlider';
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
 import { ModelMenu } from './ModelMenu';
@@ -28,6 +33,15 @@ interface AIAssistantProps {
   rootPath?: string | null;
   onOpenFile?: (path: string) => void;
   onOpenSettings: () => void;
+  /** Ajan penceresi: klasör açıksa Ajan modunda başlar. */
+  preferAgent?: boolean;
+  /** Ajanlar penceresi: sohbet uygulaması görünümü (başlık ve kip şeridi gizli, kip dışarıdan seçilir). */
+  llm?: boolean;
+  /** Boş sohbetteki konum sekmesi (Bu bilgisayar / klasör): klasör seç, son klasörü aç, SSH. Verilmezse sekme gizlenir. */
+  onPickFolder?: () => void;
+  onOpenRecent?: (path: string) => void;
+  onOpenRemote?: () => void;
+  onOpenWsl?: (distro: string) => void;
 }
 
 type Image = { id: string; mediaType: string; data: string; url: string };
@@ -169,24 +183,12 @@ const AgentSummary: React.FC<{ tools: ToolCard[]; rootPath?: string | null; onOp
   );
 };
 
-// Ajan görev şablonları: derle / test / denetim / gözden geçir (etiket + ayrıntılı istem, arayüz dilinde)
-const TASKS = [
-  ['aiTaskBuild', 'aiTaskBuildP', Hammer],
-  ['aiTaskTest', 'aiTaskTestP', FlaskConical],
-  ['aiTaskCheck', 'aiTaskCheckP', ScanSearch],
-  ['aiTaskReview', 'aiTaskReviewP', ClipboardCheck],
-  ['aiTaskDebug', 'aiTaskDebugP', Bug],
-  ['aiTaskSecurity', 'aiTaskSecurityP', ShieldAlert],
-  ['aiTaskSimplify', 'aiTaskSimplifyP', Layers],
-  ['aiTaskDocs', 'aiTaskDocsP', BookOpen]
-] as const;
-
 // ---------- Ana bileşen ----------
 // Panel yalnız bu ayarlar değişince çizilir (P-13); değerler anlık görüntüdür, yalnız bu anahtarlar güvenilirdir.
 const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
-export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings }) => {
+export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl }) => {
   const { set: setSetting } = useSettingsActions();
   const values = useSettingsSlice(AI_PANEL_KEYS, pickSettings);
   const api = window.electronAPI?.ai;
@@ -198,7 +200,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
   // Sohbet (ask) ve Ajan (agent) modlarının sohbetleri ayrıdır: her sohbet tek bir moda aittir, liste moda göre süzülür.
   // Klasör açık değilse ajan modu kapalıdır: açılışta da Sohbet ile başlanır
-  const defMode: 'ask' | 'agent' = values.aiDefaultMode === 'agent' && hasWorkspace ? 'agent' : 'ask';
+  const defMode: 'ask' | 'agent' = (preferAgent || values.aiDefaultMode === 'agent') && hasWorkspace ? 'agent' : 'ask';
   const [sessions, setSessions] = useState<AiSession[]>(() => {
     const loaded = loadSessions();
     return loaded.some((s) => s.mode === defMode) ? loaded : [newSession(defMode), ...loaded];
@@ -440,6 +442,49 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     setImages([]);
   };
 
+  // Ajanlar penceresi üst çubuğundaki Sohbet/Ajan anahtarı: kip dışarıdan seçilir, güncel kip ve meşgul durumu geri bildirilir
+  const switchModeRef = useRef(switchMode); switchModeRef.current = switchMode;
+  useEffect(() => {
+    const onMode = (e: Event) => { const m = (e as CustomEvent<string>).detail; if (m === 'ask' || m === 'agent') switchModeRef.current(m); };
+    window.addEventListener('nova:ai-mode', onMode);
+    return () => window.removeEventListener('nova:ai-mode', onMode);
+  }, []);
+  useEffect(() => { window.dispatchEvent(new CustomEvent('nova:ai-mode-state', { detail: { mode, busy } })); }, [mode, busy]);
+  // Ajan penceresi karşılaması: etkin sohbet boşken son sohbetler öne çıkar
+  const emptyNow = !session?.messages.length;
+  useEffect(() => { window.dispatchEvent(new CustomEvent('nova:ai-session-state', { detail: { empty: emptyNow } })); }, [emptyNow]);
+  // Ajan penceresi (sol gezinme) yeni oturum açar veya var olanı seçer
+  const startNewRef = useRef(startNew); startNewRef.current = startNew;
+  useEffect(() => {
+    const onNew = () => startNewRef.current();
+    const onOpen = (e: Event) => { const id = (e as CustomEvent<string>).detail; if (typeof id === 'string' && sessionsRef.current.some((x) => x.id === id)) { setActiveId(id); stick.current = true; } };
+    window.addEventListener('nova:ai-new', onNew); window.addEventListener('nova:ai-open', onOpen);
+    return () => { window.removeEventListener('nova:ai-new', onNew); window.removeEventListener('nova:ai-open', onOpen); };
+  }, []);
+  // Ajan penceresi otomasyonları: yeni bir ajan sohbeti açıp istemi gönderir (onay/otonomi kuralları aynen geçerli; ek yetki yok)
+  const pendingSend = useRef<string | null>(null);
+  const [sendTick, setSendTick] = useState(0);
+  useEffect(() => {
+    const h = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (typeof text !== 'string' || !text.trim() || text.length > 4000) return;
+      pendingSend.current = text;
+      if (hasWorkspace) switchModeRef.current('agent');
+      startNewRef.current();
+      setSendTick((n) => n + 1);
+    };
+    window.addEventListener('nova:ai-send', h);
+    return () => window.removeEventListener('nova:ai-send', h);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasWorkspace]);
+  useEffect(() => {
+    const text = pendingSend.current;
+    if (!text || busy || !session || session.messages.length > 0 || (hasWorkspace && mode !== 'agent')) return;
+    pendingSend.current = null;
+    void sendRef.current?.(text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sendTick, activeId, mode, busy, session?.messages.length]);
+
   const deleteById = (id: string) => {
     // Yanıtı akan sohbet silinecekse önce durdurulur (takılı/yavaş yanıt silmeyi engellemesin)
     if (runRef.current?.sessionId === id) { void api?.cancel(runRef.current.runId); runRef.current = null; setBusy(false); }
@@ -542,11 +587,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     setBusy(true);
     setRunStart(Date.now());
 
+    // Canlı bağlantılar: çalışan uygulamadan (git, MCP, klasör) anlık gerçek veri, yalnız yerel modele
+    const liveCtx = await livePluginContext({ mode, root: rootPath ?? '', fileName: activeFile?.name }).catch(() => '');
     const messages = history.filter((m) => m.text).map((m, i, arr) => {
       const last = i === arr.length - 1;
       return {
         role: m.role,
-        text: last ? buildContext() + text : m.text,
+        text: last ? liveCtx + buildContext() + text : m.text,
         ...(last && sent.length ? { images: sent.map(({ mediaType, data }) => ({ mediaType, data })) } : {})
       };
     });
@@ -560,7 +607,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         level: String(values.aiPersonaLevel || 'intermediate'), profile: String(values.aiPersonaProfile || '').slice(0, 300),
         langNote: pickLangNote(String(values.aiPersonaLangNotes || ''), activeFile?.language, activeFile?.name) || undefined
       },
-      instructions: String((isAgent ? values.aiAgentInstructions : values.aiAskInstructions) || '').slice(0, 600) || undefined,
+      instructions: [String((isAgent ? values.aiAgentInstructions : values.aiAskInstructions) || '').slice(0, 600), composePluginInstructions({ mode, fileName: activeFile?.name }).text].filter(Boolean).join('\n\n') || undefined,
       mode, lang: getUiLang(),
       autoApproveEdits: isAgent && autonomy !== 'ask',
       autoSafeCommands: isAgent && autonomy === 'auto',
@@ -612,14 +659,18 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     );
   }
 
+  const prefs = useChatPrefs();
   const canSend = (!!input.trim() || images.length > 0) && !busy;
   const icoBtn = 'size-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:bg-nv-hover motion-press disabled:opacity-40';
   const banner = 'mx-3 mt-2 p-2.5 rounded-lg border text-[11.5px] leading-snug';
 
   return (
-    <div className="flex flex-col h-full min-h-0 min-w-0 overflow-hidden bg-nv-side text-zinc-300">
-      {/* Başlık: sohbet seçici + eylemler */}
-      <div className={`relative flex items-center gap-1 px-2 h-10 border-b shrink-0 ${isAgent ? 'border-indigo-500/30' : 'border-nv-border'}`}>
+    <div
+      className={`@container flex flex-col h-full min-h-0 min-w-0 overflow-hidden text-zinc-300 ${llm ? 'ai-llm' : 'bg-nv-side'}`}
+      {...(llm ? { 'data-w': prefs.width, 'data-fs': prefs.size, 'data-dn': prefs.density, 'data-bub': prefs.bubbles, style: accentStyle(prefs.accent) } : {})}
+    >
+      {/* Başlık: sohbet seçici + eylemler (sohbet görünümünde ortalanmış sütunda) */}
+      {!(llm && !session?.messages.length) && <div className={`relative flex items-center gap-1 px-2 h-10 border-b shrink-0 ${llm ? 'ai-llm-head border-white/[0.06]' : isAgent ? 'border-indigo-500/30' : 'border-nv-border'}`}>
         <div className={`size-6 rounded-md bg-indigo-500 flex items-center justify-center shrink-0`}>{isAgent ? <Zap size={13} className="text-white" /> : <Sparkles size={13} className="text-white" />}</div>
         <ChatSessions
           sessions={modeSessions}
@@ -650,11 +701,12 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           title={delArm ? t('aiClickAgainDelete') : t('aiDeleteSession')}
           aria-label={t('aiDeleteSession')}
         >{delArm ? <Check size={14} /> : <Trash2 size={14} />}</button>
+        {llm && <ChatAppearance />}
         <button className={icoBtn} onClick={onOpenSettings} title={t('aiOpenSettings')} aria-label={t('aiOpenSettings')}><Cog size={15} /></button>
-      </div>
+      </div>}
 
       {/* Mod seçici */}
-      <div className="px-3 py-2 shrink-0">
+      <div className={`px-3 py-2 shrink-0 ${llm ? 'hidden' : ''}`}>
         <div className="ai-seg grid grid-cols-2 gap-0.5 p-0.5 rounded-lg bg-nv-input/60" role="tablist" data-mode={mode}>
           {(['ask', 'agent'] as const).map((m) => (
             <button
@@ -686,23 +738,18 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
       {/* İletiler */}
       <div className="relative flex-1 min-h-0">
-      <div ref={scrollRef} onScroll={onScroll} className="absolute inset-0 overflow-y-auto overflow-x-hidden px-3 py-2 space-y-4 text-[12.5px]">
+      <div ref={scrollRef} onScroll={onScroll} className="ai-scroll absolute inset-0 overflow-y-auto overflow-x-hidden px-3 py-2 space-y-4 text-[12.5px]">
         {!session?.messages.length && (
-          <div className="pt-4 text-zinc-400 leading-relaxed">
-            <div className="size-10 rounded-xl bg-indigo-500/25 flex items-center justify-center mb-3"><Bot size={20} className="text-indigo-300" /></div>
-            <p>{t('aiWelcome')}</p>
-            <div className="grid grid-cols-2 gap-1.5 mt-4">
-              {(isAgent ? (['aiQuickAgent1', 'aiQuickAgent2', 'aiQuickAgent3', 'aiQuickAgent4'] as const) : (['aiQuickExplain', 'aiQuickBugs', 'aiQuickRefactor', 'aiQuickTests'] as const)).map((k, i) => (
-                <button key={k} style={{ '--i': i } as React.CSSProperties} className="ai-quick motion-rise min-h-8 px-2 py-1 rounded-lg border border-zinc-700/70 text-zinc-300 text-[12px] text-start leading-snug" onClick={() => quick(t(k))}>{t(k)}</button>
-              ))}
-            </div>
+          <div className="aw-herozone absolute inset-0 overflow-hidden flex flex-col items-center justify-end gap-6 px-3 pb-6 pointer-events-none">
+            <AgentHeroDiagram />
+            <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{llm ? t('agentWinCook') : t('aiEmptyTitle')}</h2>
           </div>
         )}
         {session?.messages.map((m) =>
           m.role === 'user' ? (
             <div key={m.id} className="ai-msg group/msg flex justify-end items-start gap-1 min-w-0">
               <CopyMsg text={m.text} className="mt-1" />
-              <div className="max-w-[88%] rounded-2xl rounded-ee-md bg-nv-active text-zinc-50 px-3 py-2 leading-relaxed min-w-0">
+              <div className="ai-user-bubble max-w-[88%] rounded-2xl rounded-ee-md bg-nv-active text-zinc-50 px-3 py-2 leading-relaxed min-w-0">
                 {m.imageCount ? <div className="flex items-center gap-1 text-[10px] opacity-80 mb-1"><ImagePlus size={11} />×{m.imageCount}</div> : null}
                 <div className="whitespace-pre-wrap wrap-anywhere">{m.text}</div>
               </div>
@@ -780,10 +827,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
       {/* Giriş alanı */}
       <div
-        className="px-3 pb-2 pt-1 shrink-0"
+        className="ai-composer px-3 pb-2 pt-1 shrink-0"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); void addFiles(e.dataTransfer.files); } }}
       >
+        {onPickFolder && onOpenRecent && !session?.messages.length && (
+          <LocationPicker rootPath={rootPath} onPickFolder={onPickFolder} onOpenRecent={onOpenRecent} onOpenRemote={onOpenRemote} onOpenWsl={onOpenWsl} />
+        )}
         {values.aiContextPreview !== false && activeFile && (
           <button
             type="button" key={`${activeFile.name}:${selLines}:${ctxOn}`}
@@ -800,19 +850,6 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           <ChipSlider className="pb-1.5" label={t('aiModeAsk')}>
             {(['aiSelExplain', 'aiSelBugs', 'aiSelSimplify', 'aiSelDoc'] as const).map((k, i) => (
               <button key={k} type="button" style={{ '--i': i } as React.CSSProperties} onClick={() => quick(t(k))} className="ai-chip motion-rise">{t(k)}</button>
-            ))}
-          </ChipSlider>
-        )}
-        {isAgent && hasWorkspace && !busy && (
-          <ChipSlider className="pb-1.5" label={t('aiModeAgent')}>
-            <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-zinc-800 px-2 h-6 text-[11px] text-zinc-400" title={`${t('aiAutonomyLabel')}: ${autonomy === 'ask' ? t('optAutoAsk') : autonomy === 'edits' ? t('optAutoEdits') : t('optAutoFull')}`}>
-              <span className={`size-1.5 rounded-full ${autonomy === 'auto' ? 'bg-rose-400' : autonomy === 'edits' ? 'bg-amber-400' : 'bg-emerald-400'}`} />
-              {autonomy === 'ask' ? t('optAutoAsk') : autonomy === 'edits' ? t('optAutoEdits') : t('optAutoFull')}
-            </span>
-            {TASKS.map(([label, prompt, Ico]) => (
-              <button key={label} type="button" onClick={() => quick(t(prompt))} title={t(prompt)} className="shrink-0 inline-flex items-center gap-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2 h-6 text-[11px] text-indigo-100 hover:bg-indigo-500/20 motion-press">
-                <Ico size={11} />{t(label)}
-              </button>
             ))}
           </ChipSlider>
         )}
@@ -834,7 +871,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input); } }}
             onPaste={(e) => { const f = Array.from(e.clipboardData.files); if (f.length) { e.preventDefault(); void addFiles(f); } }}
-            placeholder={mode === 'agent' ? t('aiPlaceholderAgent') : t('aiPlaceholderAsk')}
+            placeholder={!session?.messages.length ? t('aiPlaceholderIdea') : mode === 'agent' ? t('aiPlaceholderAgent') : t('aiPlaceholderAsk')}
             className="w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[12.5px] text-zinc-100 outline-none placeholder:text-zinc-500 min-h-9 max-h-42"
           />
           <div className="flex items-center gap-0.5 px-1.5 pb-1.5">
@@ -879,6 +916,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           {t('aiPrivacyLocal')}
         </p>
       </div>
+      {!session?.messages.length && <div className="flex-1 min-h-0" aria-hidden />}
     </div>
   );
 };

@@ -5,7 +5,7 @@
 //  • Sunucu parmak izi ilk bağlantıda kullanıcıya gösterilip onaylanır; değişirse bağlantı reddedilir (MITM koruması).
 //  • Renderer yalnız `ssh://<anaId>/<yol>` sanal yollarını görür; her işlem etkin uzak klasörün içinde (sözcüksel + realpath) denetlenir.
 //  • Özel anahtar yolu yalnız ana sürecin açtığı dosya diyaloğundan gelir; anahtar içeriği renderer'a geçmez.
-const { ipcMain, dialog } = require('electron');
+const { ipcMain, dialog, BrowserWindow } = require('electron');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -35,17 +35,23 @@ const S_IFMT = 0o170000;
 const S_IFDIR = 0o040000;
 const S_IFLNK = 0o120000;
 
-function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromExt, fromMain, onWorkspaceOpened }) {
+function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromExt, fromMain, fromAgent, onWorkspaceOpened }) {
   const hosts = core.createHostStore(path.join(userDataDir, 'ssh-hosts.json'));
   const known = core.createKnownHosts(path.join(userDataDir, 'ssh-known-hosts.json'));
   const conns = new Map();            // hostId -> { client, sftp, profile, shells:Map<string,{close}> }
   const connecting = new Set();       // hostId (aynı anda tek bağlanma denemesi)
   const pendingKeys = new Map();      // reqId -> resolve(allow)
   const pickedKeys = new Set();       // diyalogla seçilmiş anahtar yolları
+  let lastEvent = null;               // son çağrının göndereni (anahtar diyaloğunun üst penceresi)
   let active = null;                  // { hostId, root, realRoot }
   const bom = new Set();
 
-  const send = (payload) => {
+  // Olaylar (parmak izi onayı, kopma) bağlantıyı başlatan pencereye gider: ana pencere ya da Ajan penceresi
+  let originWc = null;
+  // `to`: olayı başlatan pencerenin webContents'i. Eşzamanlı isteklerde başka pencerenin kaydı ezmesin diye bağlantıya özel tutulur.
+  const send = (payload, to = originWc) => {
+    const target = to;
+    if (target && typeof target.send === 'function' && typeof target.isDestroyed === 'function' && !target.isDestroyed()) { target.send('ssh:event', payload); return; }
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send('ssh:event', payload);
   };
@@ -73,13 +79,13 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
   };
 
   // ---- sunucu parmak izi doğrulaması ----
-  function verifyHostKey(profile) {
+  function verifyHostKey(profile, wc) {
     return (key, verify) => {
       const fp = core.fingerprint(key);
       const stored = known.get(profile.host, profile.port);
       if (stored) {
         if (stored === fp) return verify(true);
-        send({ type: 'hostkey-changed', host: profile.host, port: profile.port, fingerprint: fp, expected: stored });
+        send({ type: 'hostkey-changed', host: profile.host, port: profile.port, fingerprint: fp, expected: stored }, wc);
         const e = new Error('host-key-changed'); e.sshCode = 'host-key-changed'; pendingFail = e;
         return verify(false);
       }
@@ -91,7 +97,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
         else { const e = new Error('host-key-rejected'); e.sshCode = 'host-key-rejected'; pendingFail = e; }
         verify(!!allow);
       });
-      send({ type: 'hostkey', reqId, host: profile.host, port: profile.port, fingerprint: fp });
+      send({ type: 'hostkey', reqId, host: profile.host, port: profile.port, fingerprint: fp }, wc);
     };
   }
   let pendingFail = null; // hostVerifier ret sebebini bağlantı hatasına taşır
@@ -110,12 +116,13 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     c.shells.clear();
     try { c.client.end(); } catch { /* kapalı */ }
     if (active && active.hostId === id) active = null;
-    send({ type: 'disconnected', id, reason: reason || 'closed' });
+    send({ type: 'disconnected', id, reason: reason || 'closed' }, c.wc);
   }
 
   async function connect(id, secret) {
     const SshClient = loadSsh2();
     if (!SshClient) return { success: false, error: 'no-ssh2' };
+    const wc = originWc; // eşzamanlı çağrılarda bu bağlantının başlatıcı penceresi (ilk await'ten önce okunur)
     const profile = hosts.get(id);
     if (!profile) return { success: false, error: 'unknown-host' };
     if (conns.has(id)) return { success: true, home: conns.get(id).home };
@@ -129,7 +136,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       readyTimeout: CONNECT_TIMEOUT_MS,
       keepaliveInterval: 15000,
       keepaliveCountMax: 4,
-      hostVerifier: verifyHostKey(profile)
+      hostVerifier: verifyHostKey(profile, wc)
     };
     try {
       if (profile.auth === 'password') {
@@ -163,7 +170,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       const sftp = await new Promise((resolve, reject) => client.sftp((err, s) => (err ? reject(err) : resolve(s))));
       let home = '/';
       try { home = await call(sftp, 'realpath', '.'); } catch { /* ana dizin okunamadı */ }
-      const rec = { client, sftp, profile, home, shells: new Map() };
+      const rec = { client, sftp, profile, home, shells: new Map(), wc };
       conns.set(id, rec);
       client.on('close', () => dropConn(id, 'lost'));
       client.on('error', () => dropConn(id, 'error'));
@@ -391,11 +398,18 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
   // ---- IPC ----
   // Yalnız ana pencereden gelen çağrılar; hata ayrıntısı sızmaz (yalnız kod). Kanallar doğrudan ipcMain.handle ile kaydedilir (beyin denetimi bu kalıbı tarar).
   const guarded = (fn) => async (e, ...args) => {
-    if (!fromMain(e)) return { success: false, error: 'forbidden' };
+    const agent = typeof fromAgent === 'function' && fromAgent(e);
+    if (!fromMain(e) && !agent) return { success: false, error: 'forbidden' };
+    originWc = e.sender; lastEvent = e;
     try { return await fn(...args); } catch (err) { return { success: false, error: errCode(err) }; }
   };
 
   function register() {
+    // Ajan penceresi için YALNIZ okunur özet: kayıtlı sunucu adı/durumu ve etkin bağlantı. Sunucu adresi, kullanıcı, anahtar yolu ve gizli bilgi dönmez.
+    ipcMain.handle('ssh:statusAgent', (e) => {
+      if (typeof fromAgent !== 'function' || !fromAgent(e)) return { success: false, error: 'forbidden' };
+      return { success: true, available: !!loadSsh2(), hosts: hosts.list().map((h) => ({ id: h.id, name: h.name, connected: conns.has(h.id) })), active: active ? { hostId: active.hostId } : null };
+    });
     ipcMain.handle('ssh:status', guarded(() => ({ available: !!loadSsh2(), hosts: hosts.list().map(publicHost), active: active ? { hostId: active.hostId, root: core.makeRemote(active.hostId, active.root) } : null })));
     ipcMain.handle('ssh:hostSave', guarded((raw) => {
       const existing = raw && typeof raw.id === 'string' ? hosts.get(raw.id) : null;
@@ -414,7 +428,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       return { success: true };
     }));
     ipcMain.handle('ssh:pickKey', guarded(async () => {
-      const w = getWindow();
+      const w = (lastEvent && lastEvent.sender && BrowserWindow.fromWebContents(lastEvent.sender)) || getWindow();
       const r = await dialog.showOpenDialog(w || undefined, { title: 'SSH', defaultPath: path.join(os.homedir(), '.ssh'), properties: ['openFile', 'showHiddenFiles'] });
       if (r.canceled || !r.filePaths[0]) return { success: false, error: 'cancelled' };
       pickedKeys.add(r.filePaths[0]);

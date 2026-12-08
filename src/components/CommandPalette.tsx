@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Palette, ChevronRight, Hash, Search as SearchIcon, Terminal } from 'lucide-react';
+import { Palette, ChevronRight, Hash, Search as SearchIcon, Terminal, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { baseName } from '../services/lang';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -58,6 +58,11 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { inputRef.current?.focus(); }, []);
+  // Başlığın sürükleme bölgesi işletim sistemi düzeyindedir; palet üstüne bindiği için açıkken kapatılır (aksi halde X ve tıklamalar yutulur)
+  useEffect(() => {
+    document.documentElement.setAttribute('data-overlay-open', '');
+    return () => document.documentElement.removeAttribute('data-overlay-open');
+  }, []);
   useEffect(() => {
     let alive = true;
     void window.electronAPI?.search?.files().then((r) => { if (alive && r.files.length) setFiles(r.files); }).catch(() => undefined);
@@ -116,9 +121,9 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
   };
 
   return (
-    <div className="fixed inset-0 z-[200]" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-[200] app-no-drag" onMouseDown={onClose}>
       <div
-        className={`cp-panel float-card absolute left-1/2 -translate-x-1/2 ${centered ? 'top-[28vh]' : 'top-[calc(var(--frame)+4px)]'} w-[min(600px,92vw)] rounded-[var(--r-lg)] border bg-nv-side overflow-hidden`}
+        className={`cp-panel float-card app-no-drag absolute left-1/2 -translate-x-1/2 ${centered ? 'top-[28vh]' : 'top-[calc(var(--frame)+4px)]'} w-[min(600px,92vw)] rounded-[var(--r-lg)] border bg-nv-side overflow-hidden`}
         onMouseDown={(e) => e.stopPropagation()}
         role="dialog"
         aria-label={t('cpTitle')}
@@ -137,10 +142,13 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
             }}
             placeholder={themeMode ? t('cpThemePlaceholder') : t('cpPlaceholder')}
             aria-label={t('cpTitle')}
-            className="flex-1 bg-transparent outline-none text-[13px] text-zinc-100 placeholder:text-zinc-500"
+            className="flex-1 min-w-0 bg-transparent outline-none text-[13px] text-zinc-100 placeholder:text-zinc-500"
           />
+          <button type="button" onClick={onClose} title={t('layoutClose')} aria-label={t('layoutClose')} className="cp-close size-7 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
+            <X size={16} />
+          </button>
         </div>
-        <div ref={listRef} className="max-h-[50vh] overflow-y-auto py-1">
+        <div ref={listRef} className="cp-list overflow-y-auto py-1">
           {items.length === 0 && <div className="px-3 py-3 text-[12px] text-zinc-500">{t('cpNoResults')}</div>}
           {items.map((it, i) => (
             <button
@@ -148,19 +156,19 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
               data-sel={i === sel}
               onMouseMove={() => { if (sel !== i) { touched.current = true; setSel(i); } }}
               onClick={() => accept(it)}
-              className={`w-full flex items-center gap-2 px-3 h-7 text-left text-[13px] ${i === sel ? 'bg-nv-hover text-zinc-100' : 'text-zinc-300'}`}
+              className={`cp-item w-full flex items-center gap-2 px-3 h-7 text-left text-[13px] ${i === sel ? 'bg-nv-hover text-zinc-100' : 'text-zinc-300'}`}
             >
               <span className="text-zinc-500 shrink-0">{it.icon}</span>
-              <span className="truncate">{it.label}</span>
-              {it.detail && <span className="truncate text-[11px] text-zinc-500">{it.detail}</span>}
-              {it.right && <kbd className="ml-auto shrink-0 px-1.5 rounded bg-zinc-800 text-[10px] text-zinc-400 font-mono">{it.right}</kbd>}
+              <span className="truncate min-w-0 shrink-0 max-w-[60%]">{it.label}</span>
+              {it.detail && <span className="cp-detail truncate min-w-0 text-[11px] text-zinc-500">{it.detail}</span>}
+              {it.right && <kbd className="cp-kbd ml-auto shrink-0 px-1.5 rounded bg-zinc-800 text-[10px] text-zinc-400 font-mono">{it.right}</kbd>}
             </button>
           ))}
         </div>
-        <div className="flex gap-3 px-3 h-6 items-center border-t border-zinc-700/70 text-[10px] text-zinc-500">
-          <span>{t('cpHintFiles')}</span>
-          <span>{'> '}{t('cpHintCommands')}</span>
-          <span>{': '}{t('cpHintLine')}</span>
+        <div className="cp-hints flex gap-3 px-3 min-h-6 items-center border-t border-zinc-700/70 text-[10px] text-zinc-500 overflow-hidden whitespace-nowrap">
+          <span className="truncate">{t('cpHintFiles')}</span>
+          <span className="truncate">{'> '}{t('cpHintCommands')}</span>
+          <span className="truncate">{': '}{t('cpHintLine')}</span>
         </div>
       </div>
     </div>

@@ -25,3 +25,45 @@ Kısayol: `Ctrl+Shift+L`. Gereksinim: [Ollama kurulu ve bir model indirilmiş ol
 
 ## MCP
 Ajan, bağladığın MCP sunucularının araçlarını `mcp__<sunucu>__<araç>` adıyla kullanır. Proje sunucusu sen güvenmeden çalışmaz ve salt-okunur olmayan her araç çağrısı onayınadır. **Dikkat:** MCP aracına verilen girdi senin tanımladığın sunucuya gider; uzak sunucuysa yurt dışına çıkabilir.
+
+## Ajanlar penceresi
+Başlıktaki robot düğmesi (ya da komut paleti) **Agent Window** adlı ayrı bir pencere açar; Windows görev çubuğunda kendi simgesiyle ayrı öğe olur. Üst çubuğun ortasından **Sohbet / Ajan** kipini seçersin. Solda sohbetlerin, başlangıç adımların ve **Eklentiler** (kod gözden geçirici, test yazarı, belge yazarı, güvenlik denetçisi, sadeleştirici, commit yardımcısı, öğretmen + kendi eklentilerin) var; her eklentinin kapsamı, ayrıntı düzeyi, dili ve dosya deseni ayarlanır. Sağda Değişiklikler ve Dosyalar sekmeleri durur; dosyaya tıklayınca ana pencerede açılır. **Canlı** eklentiler (Canlı Git, Canlı MCP araçları, Canlı klasör haritası) her mesajda çalışan uygulamadan gerçek veri okur; kartta durumu görürsün. **Ayarlar → Yapay zekâ → Agent Window:** pencereyi arka planda hazır tut (anında açılır, biraz ek bellek kullanır; kapatırsan bellek boşalır), her zaman üstte tut, başlıktaki düğmeyi göster/gizle (klasör açık değilken zaten gizlidir). Her şey yerelde çalışır; eklenti yönergeleri ve canlı veri yalnız yerel modele gider, kaydedilmez.
+
+### Agent Window sağ panel
+Sağ panelin yanındaki simge listesinden Plan (ajanın canlı adımları), Değişiklikler, Dosyalar, Tarayıcı (yalnız localhost/127.0.0.1), Terminal ve Biten işlemler sekmeleri seçilir. Otomasyonlar sol kenar çubuğundadır ve kayıtlı ajan istemleridir; elle, pencere açılınca, 15 dakikada, saatte ya da günde bir çalışır. Normal ajan sohbeti açılır ve onay kuralların aynen geçerlidir. Veriler yalnız bu cihazda tutulur.
+
+### Agent Window terminali
+Üst çubuktaki **Terminal** düğmesi sohbetin altında **Terminal** ve **Çıktı** sekmeli bir panel açar. **+** ile birden çok terminal açılır, yan yana bölünür (en çok 4) ve tek tek kapatılır. **+** yanındaki ok bilgisayarda kurulu kabukları (PowerShell, CMD, Git Bash, WSL…) listeler ve varsayılan profili belirler. **Çıktı** ajanın araç çağrılarını ve sonuçlarını gösterir. Oturumlar yalnız bu bilgisayarda, çalışma klasöründe çalışır; pencere kapanınca durdurulur.
+
+### Agent Window dosya görüntüleyici
+Sohbet bağlantılarından, Plan, Biten işlemler, Dosyalar ve Değişiklikler'den açılan dosyalar Agent Window içinde kalır: sohbet ile sağ panelin arasında editör gibi ayrı bir bölmede, animasyonlu sekme şeridi ve yan yana bölmeyle açılır. Değişen dosyada kodun tamamı görünür; eklenen satırlar yeşil, silinenler kırmızı, solda renkli çubuk ve sağda değişiklik cetveli vardır (tıklayınca oraya kayar); yalnız farklar için **Değişiklikler** görünümüne geç. Ana pencereye geçmek için **Editörde aç** kullanılır. Dosyalar yalnız çalışma klasöründen, yerelde okunur. Kod dile göre sözdizimi renkleriyle gösterilir (renkler koyu/açık temayla değişir); girinti kılavuzları, dil etiketi ve satır kaydırma düğmesi vardır.
+
+Otomasyonlar sol şeritteki ayrı düğmeyle ortada açılır. **Değişiklikler** sekmesi dalı, push edilmemiş commit sayısını, hangi dosyaların eklendiğini/silindiğini/değiştiğini, hazırlanıp hazırlanmadığını ve son commitleri gösterir. Üst çubuktaki **Uzak bağlantılar** düğmesi kayıtlı SSH sunucularının durumunu listeler (adres ve kullanıcı gösterilmez); bağlanmak için "Bağlantıları yönet" ana pencerede Uzak Sunucu penceresini açar.
+
+## Agent Window: SSH ve sohbet özelleştirme
+Uzak (SSH) bağlantılar Agent Window içinden eklenir ve açılır. Paletteki **Sohbeti özelleştir** düğmesiyle genişlik, yazı boyutu, aralık, ileti biçimi ve vurgu rengi seçilir; tercihler yalnız bu cihazda saklanır.
+
+## Konum sekmesi
+Boş sohbette giriş kutusunun üstündeki **Bu bilgisayar / klasör** sekmesi bir menü açar: klasör seç, son beş klasörden birini aç ya da SSH ile uzak sunucuya bağlan. Editör panelinde ve Agent Window'da çalışır; Agent Window'da seçilen klasör ana pencerede de açılır. Klasör yolları bilgisayarında kalır.
+
+## Agent Window düzeni
+Agent Window ajan tabanlıdır: Sohbet/Ajan anahtarı ve hızlı adım düğmeleri yoktur. **Biten işlemler** sol kenar çubuğundadır. Klasör seçtiğinde sağ panel **Dosyalar** sekmesine geçer ve seçilen projenin dosyalarını gösterir.
+
+## Ortam menüsü
+**Bu bilgisayar / klasör** sekmesi bir ortam menüsü açar: açık klasör, son klasörler ve klasör seç; ardından Bulut (GitHub Codespaces), GitHub ortamı (github.dev, bağlı depo varsa), Tünel (yakında), WSL dağıtımları (Windows'ta kuruluysa; WSL içinden klasör açılır), SSH ve uzak ortamları yönet. Ok tuşlarıyla gezebilirsin.
+
+Agent Window'un sol şeridinde **Sohbetler** ve **Biten işlemler** başlığa tıklayınca açılıp kapanır; durum hatırlanır.
+
+## Özelleştirmeler penceresi
+Ajanlar penceresinde **Özelleştirmeleri aç** ayrı bir pencere açar: Genel bakış, Ajanlar, Beceriler, Komutlar, Yönergeler, Kancalar, Araçlar, MCP sunucuları, Ajan eklentileri, Editör eklentileri, Tuvaller ve Otomasyonlar. Listeler gerçek proje dosyalarından (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`) ve MCP, eklenti, otomasyon ayarlarından gelir; dosyalar değişince ya da pencereye dönünce kendiliğinden yenilenir. Hiçbir yere veri gönderilmez: dosya içeriği yalnız ekranda gösterilir.
+
+Ajanlar penceresinin sol şeridinde Ayarlar'ın altındaki açılır **Daha fazla** bölümü tüm özelleştirme türlerini sayısıyla listeler (en çok olan üstte); birine tıklayınca Özelleştirmeler penceresi o türde açılır.
+
+Agent Window, koyu gri zemin üstünde ayrı yuvarlak kartlar olarak düzenlenir (sol şerit, sohbet, sağ panel, simge listesi); kartlar yumuşakça süzülerek girer ve üst kenarları hafif vurguludur. Hareket azaltma ayarına uyar.
+
+Agent Window'da sol şerit üst çubukla aynı zemindedir, onunla tek parça görünür; şerit kapanınca sohbet kartı genişleyip alanı kaplar.
+
+Agent Window'daki sağ simge listesi editör etkinlik çubuğu gibidir (Plan, Değişiklikler, Dosyalar, Tarayıcı, Terminal): belirgin etkin göstergesi ve değişiklik sayısı rozeti vardır; panel başlığı simgeyi, adı ve sayıyı gösterir.
+
+## Terminal menüsü ve yan konum
+Agent Window terminalinin araç çubuğundaki **…** menüsü: önceki/sonraki komuta kaydır (Ctrl+↑/↓), terminali temizle, etkin dosyayı çalıştır, seçili metni çalıştır, dikteyi başlat (yerel; yalnız yazar, Enter basmaz), son klasöre git (Ctrl+G) ve son komutu çalıştır (Ctrl+Alt+R; ajanın çalıştırdığı komutlar). Yazdığın tuşlar ve komutlar kaydedilmez. **Yana al** düğmesi terminali alttan sağ yan sütuna taşır ve yana genişletir; konum hatırlanır.

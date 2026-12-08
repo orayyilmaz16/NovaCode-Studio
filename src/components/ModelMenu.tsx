@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Cpu } from 'lucide-react';
 import { t } from '../i18n/uiText';
+import { useExclusiveMenu } from '../services/exclusiveMenu';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 
 // Sohbet/Ajan modeli (yerel Ollama'da kurulu modeller) ve dikte modeli (kurulu Whisper dosyaları) seçici.
@@ -39,6 +40,7 @@ const Row: React.FC<{ active: boolean; label: string; hint: string; onClick: () 
 export const ModelMenu: React.FC<Props> = ({ mode, model, onModel, ollama, whisper, dictModel, onDictModel, disabled, onRefresh }) => {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  useExclusiveMenu(open, () => setOpen(false));
   useEffect(() => {
     if (!open) return;
     onRefresh(); // menü açılınca kurulu modelleri yeniden oku (yeni indirilen görünsün)
@@ -61,7 +63,7 @@ export const ModelMenu: React.FC<Props> = ({ mode, model, onModel, ollama, whisp
         <ChevronDown size={11} className="shrink-0" />
       </button>
       {open && (
-        <div role="dialog" aria-label={t('aiModelPick')} className="animate-menu absolute bottom-full inset-x-0 mb-1.5 z-30 max-h-[min(70vh,420px)] overflow-y-auto rounded-xl border border-zinc-700/80 bg-zinc-900 p-1.5">
+        <div role="dialog" aria-label={t('aiModelPick')} className="animate-menu absolute bottom-full start-0 mb-1.5 z-30 w-[min(340px,100%)] max-h-[min(42dvh,420px)] menu-compact overflow-y-auto rounded-xl border border-zinc-700/80 bg-zinc-900 p-1.5">
           <Section>{t(mode === 'agent' ? 'aiModelSecAgent' : 'aiModelSecAsk')}</Section>
           {ollama && (!ollama.running || !models.length) ? (
             <p className="px-2 py-1.5 text-[11px] leading-snug text-amber-300/90">{ollama.running ? t('aiModelNone') : t('aiOllamaDown')}</p>

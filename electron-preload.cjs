@@ -235,6 +235,33 @@ contextBridge.exposeInMainWorld('electronAPI', {
       return () => ipcRenderer.removeListener('win:maximized', h);
     }
   },
+  // Ayrı Ajanlar penceresi (görev çubuğunda kendi öğesi). open/isOpen/onState ana pencere içindir; toMain/context/onRequest ajan penceresi içindir.
+  agentWin: {
+    open: () => ipcRenderer.invoke('agent:open'),
+    isOpen: () => ipcRenderer.invoke('agent:is-open'),
+    prewarm: (on) => ipcRenderer.invoke('agent:prewarm', !!on),
+    setAlwaysOnTop: (on) => ipcRenderer.invoke('agent:always-on-top', !!on),
+    onState: (cb) => {
+      const h = (_e, v) => cb(!!v);
+      ipcRenderer.on('agent:state', h);
+      return () => ipcRenderer.removeListener('agent:state', h);
+    },
+    toMain: (kind, payload) => ipcRenderer.invoke('agent:to-main', kind, payload),
+    context: () => ipcRenderer.invoke('agent:context'),
+    pickFolder: () => ipcRenderer.invoke('agent:pick-folder'),
+    openRecent: (folderPath) => ipcRenderer.invoke('agent:open-recent', folderPath),
+    remoteStatus: () => ipcRenderer.invoke('ssh:statusAgent'),
+    onRequest: (cb) => {
+      const h = (_e, kind, data) => cb(kind, data);
+      ipcRenderer.on('agent:request', h);
+      return () => ipcRenderer.removeListener('agent:request', h);
+    }
+  },
+  // WSL (yalnız Windows): kurulu dağıtımlar ve dağıtımdan klasör seç (ana pencere + ajan penceresi)
+  wsl: {
+    distros: () => ipcRenderer.invoke('workspace:wsl-distros'),
+    pickFolder: (distro) => ipcRenderer.invoke('workspace:pick-wsl', distro),
+  },
   openFolderDialog: () => ipcRenderer.invoke('dialog:openFolder'),
   recentFolders: () => ipcRenderer.invoke('workspace:recent'),
   openRecentFolder: (folderPath) => ipcRenderer.invoke('workspace:open', folderPath),
@@ -283,6 +310,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitBranches: (repoPath) => ipcRenderer.invoke('git:branches', repoPath),
   gitCheckout: (repoPath, name) => ipcRenderer.invoke('git:checkout', repoPath, name),
   gitCreateBranch: (repoPath, name) => ipcRenderer.invoke('git:createBranch', repoPath, name),
+  gitNumstat: (repoPath) => ipcRenderer.invoke('git:numstat', repoPath),
   gitLog: (repoPath, limit, all) => ipcRenderer.invoke('git:log', repoPath, limit, all),
   gitInit: (repoPath) => ipcRenderer.invoke('git:init', repoPath),
   gitDiffFile: (repoPath, opts) => ipcRenderer.invoke('git:diffFile', repoPath, opts),

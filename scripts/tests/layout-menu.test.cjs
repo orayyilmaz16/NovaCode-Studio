@@ -22,7 +22,7 @@ ok(/"id":"quickInputPosition"[^]*?"default":"top"[^]*?"optCenter"/.test(flat), '
 ok(/"id":"layoutDensity"[^]*?"default":"default"[^]*?"optCompact"/.test(flat), 'şema: layoutDensity default/compact');
 
 // App bağları
-ok((app.match(/data-hidden=\{!aiButtonVisible\}/g) || []).length === 1, 'App: başlıktaki tek yapay zekâ düğmesi aiButtonVisible ile animasyonlu gizlenir (sağ gruptaki kaldırıldı)');
+ok((app.match(/data-hidden=\{!aiButtonVisible\}/g) || []).length === 1 && (app.match(/data-hidden=\{!agentButtonVisible\}/g) || []).length === 1 && /const agentButtonVisible = aiButtonVisible && agentWinButton;/.test(app), 'App: yapay zekâ düğmesi aiButtonVisible, ajan düğmesi agentButtonVisible (aiButtonVisible + agentWinButton) ile animasyonlu gizlenir');
 ok(/\{menuBarVisible && <MenuBar/.test(app), 'App: menü çubuğu menuBarVisible ile gizlenir');
 ok(/<LayoutMenu/.test(app) && /layoutOpen/.test(app), 'App: pencere bağlı');
 ok(/aria-haspopup="dialog"/.test(app) && /aria-expanded=\{layoutOpen\}/.test(app), 'App: düzen düğmesi erişilebilir (haspopup/expanded)');
@@ -45,6 +45,18 @@ for (const k of ['Escape', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter']) ok(m
 ok(/pointer-events-none/.test(menu) && /pointer-events-auto/.test(menu) && !/backdrop-filter/.test(css), 'LayoutMenu: arka plan bulanık değil ve tıklanabilir (modal olmayan), Esc ile kapanır');
 ok(/aria-checked/.test(menu) && /prev\.current/.test(menu), 'LayoutMenu: tik durumu ve odak geri verme');
 ok(/!flat\[i\]\.disabled/.test(menu), 'LayoutMenu: pasif satırlar atlanır');
+
+// Sağ panel duyarlılığı: yanına dizilir ya da üstüne biner; biner modda arka perde ve çerçeveden taşmayan genişlik
+ok(/const compactRight = compactLeft \|\| vw < dockedNeed/.test(app) && /const dockedNeed =/.test(app), 'Sağ panel: yer varsa yanına dizilir, yoksa üstüne biner (sabit 1100 px eşiği yok)');
+ok((app.match(/\{compactRight && <div className="absolute inset-0 z-20 bg-black\/30 animate-fade-in" onClick=\{\(\) => setShowRightPanel\(null\)\}/g) || []).length === 2, 'Sağ panel: biner modda arka perde (dışına tıkla kapat), YZ ve önizlemede');
+ok(!/z-30 flex border-s border-nv-border/.test(app) && /max-w-\[calc\(100%-var\(--frame\)\)\]/.test(app), 'Sağ panel: biner kap taşmaz, kenar çizgisi yok');
+
+// Ayarlar duyarlılığı: kapsayıcı sorguları içerik genişliğine bağlı, kapat düğmesi sağ uçta
+const sp = read('src/components/SettingsPage.tsx');
+ok(/<div className="@container max-w-\[860px\]">/.test(sp), 'Ayarlar: içerik kendi kapsayıcısı (sorgular içerik genişliğine göre)');
+ok(/const wide = def\.type === 'palette'/.test(sp) && /@2xl:flex-row/.test(sp) && /@2xl:w-\[444px\]/.test(sp), 'Ayarlar: tema kartları dar kapta alta iner');
+ok(/className="icon-btn ms-auto lg:ms-0 shrink-0"/.test(sp), 'Ayarlar: kapat düğmesi sağ uçta (dar ve geniş)');
+ok(/min-w-\[min\(240px,100%\)\]/.test(sp) && /w-\[280px\] max-w-full/.test(sp), 'Ayarlar: sabit genişlikli denetimler dar kapta taşmaz');
 
 // 8 dil
 const ui = read('src/i18n/uiTextTheme.ts');

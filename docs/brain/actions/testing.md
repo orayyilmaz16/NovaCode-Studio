@@ -70,3 +70,6 @@ Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp öz
 - `scripts/tests/mcp-template.test.cjs` — MCP URI şablonu (RFC 6570 alt küme), yerel görsel model seçimi, `sampleOnce` görsel dönüşümü.
 - `scripts/tests/mcp-sidebar.test.cjs` — MCP kenar çubuğu: özet/rozet/hızlı eylem, dış depo, panel+simge çıktısı, 8 dil metin bütünlüğü, App entegrasyonu kayma koruması.
 - `scripts/tests/mcp-host.test.cjs` — NovaCode MCP sunucusu: token/Host/Origin, hız/boyut sınırı, salt-okunur araçlar, yol kaçışı, uçtan uca istemci.
+
+## Agent Window testleri (07.12.2026)
+`scripts/tests/agent-window.test.cjs`: ayrı pencere, IPC beyaz listesi, simge dosyaları, eklenti bütçesi, sabit "Agent Window" adı denetlenir.

@@ -124,11 +124,13 @@ const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
   let workspaceCleared = 0;
   const mod = require(path.join(__dirname, '..', '..', 'electron/remote/ssh.cjs')).create({
     getWindow: () => fakeWin, userDataDir, ignoredDirs: new Set(['node_modules', '.git']), tmpPrefix: '.nova-tmp-',
-    languageFromExt: (e) => e || 'plaintext', fromMain: (e) => e.sender === 'main', onWorkspaceOpened: () => { workspaceCleared++; }
+    languageFromExt: (e) => e || 'plaintext', fromMain: (e) => e.sender === 'main', fromAgent: (e) => e.sender === 'agent', onWorkspaceOpened: () => { workspaceCleared++; }
   });
   mod.register();
 
   ok((await handlers.get('ssh:status')({ sender: 'evil' })).error === 'forbidden', 'ana pencere dışından IPC reddedilir');
+  ok((await handlers.get('ssh:statusAgent')({ sender: 'evil' })).error === 'forbidden' && (await handlers.get('ssh:statusAgent')({ sender: 'main' })).error === 'forbidden', 'ajan durum kanalı yalnız ajan penceresine açık');
+  { const ag = await handlers.get('ssh:statusAgent')({ sender: 'agent' }); ok(ag.success === true && Array.isArray(ag.hosts) && ag.hosts.every((h) => Object.keys(h).sort().join() === 'connected,id,name'), 'ajan durum özeti yalnız id/ad/bağlı alanlarını verir'); }
   const bad = await ipc('ssh:hostSave', { name: 'x', host: '-oProxyCommand=calc', user: 'u', auth: 'agent' });
   ok(!bad.success, 'tehlikeli ana bilgisayar adı kaydedilmez');
   const keyBad = await ipc('ssh:hostSave', { name: 'x', host: '127.0.0.1', user: 'u', auth: 'key', keyPath: '/etc/shadow' });

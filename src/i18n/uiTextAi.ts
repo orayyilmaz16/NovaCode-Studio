@@ -77,6 +77,39 @@ export const AI_TEXT = {
   aiQuickTests: {
     tr: "Test yaz", en: "Write tests", de: "Tests schreiben", ru: "Написать тесты", ar: "اكتب اختبارات", es: "Escribir pruebas", fr: "Écrire des tests", az: "Test yaz",
   },
+  aiEmptyTitle: {
+    tr: "Sıradaki hamle ne?", en: "What’s the move?", de: "Was ist der nächste Schritt?", ru: "Что дальше?", ar: "ما الخطوة التالية؟", es: "¿Cuál es el siguiente paso?", fr: "Quelle est la suite ?", az: "Növbəti addım nədir?",
+  },
+  aiPlaceholderIdea: {
+    tr: "Fikrini yaz", en: "Pitch your idea", de: "Beschreibe deine Idee", ru: "Расскажи свою идею", ar: "اكتب فكرتك", es: "Cuéntanos tu idea", fr: "Décris ton idée", az: "Fikrini yaz",
+  },
+  aiEditorWindow: {
+    tr: "Editör penceresi", en: "Editor window", de: "Editor-Fenster", ru: "Окно редактора", ar: "نافذة المحرر", es: "Ventana del editor", fr: "Fenêtre de l’éditeur", az: "Redaktor pəncərəsi",
+  },
+  aiThisComputer: {
+    tr: "Bu bilgisayar", en: "This Computer", de: "Dieser Computer", ru: "Этот компьютер", ar: "هذا الكمبيوتر", es: "Este equipo", fr: "Cet ordinateur", az: "Bu kompüter",
+  },
+  aiLocPick: {
+    tr: "Klasör seç…", en: "Choose folder…", de: "Ordner wählen…", ru: "Выбрать папку…", ar: "اختيار مجلد…", es: "Elegir carpeta…", fr: "Choisir un dossier…", az: "Qovluq seç…",
+  },
+  aiLocRecent: {
+    tr: "Son klasörler", en: "Recent folders", de: "Zuletzt geöffnet", ru: "Недавние папки", ar: "المجلدات الأخيرة", es: "Carpetas recientes", fr: "Dossiers récents", az: "Son qovluqlar",
+  },
+  aiLocRemote: {
+    tr: "SSH ile uzak sunucuya bağlan…", en: "Connect to remote over SSH…", de: "Per SSH mit Server verbinden…", ru: "Подключиться по SSH…", ar: "الاتصال بخادم بعيد عبر SSH…", es: "Conectar por SSH…", fr: "Se connecter en SSH…", az: "SSH ilə uzaq serverə qoşul…",
+  },
+  aiLocNone: {
+    tr: "Klasör seçilmedi", en: "No folder", de: "Kein Ordner", ru: "Папка не выбрана", ar: "لم يتم اختيار مجلد", es: "Sin carpeta", fr: "Aucun dossier", az: "Qovluq seçilməyib",
+  },
+  aiEnvCloud: {
+    tr: "Bulut (GitHub Codespaces)", en: "Cloud (GitHub Codespaces)", de: "Cloud (GitHub Codespaces)", ru: "Облако (GitHub Codespaces)", ar: "السحابة (GitHub Codespaces)", es: "Nube (GitHub Codespaces)", fr: "Cloud (GitHub Codespaces)", az: "Bulud (GitHub Codespaces)",
+  },
+  aiEnvGithub: {
+    tr: "GitHub ortamı (github.dev)", en: "GitHub environment (github.dev)", de: "GitHub-Umgebung (github.dev)", ru: "Среда GitHub (github.dev)", ar: "بيئة GitHub (github.dev)", es: "Entorno de GitHub (github.dev)", fr: "Environnement GitHub (github.dev)", az: "GitHub mühiti (github.dev)",
+  },
+  aiEnvManage: {
+    tr: "Uzak ortamları yönet…", en: "Manage remote environments…", de: "Remote-Umgebungen verwalten…", ru: "Управление удалёнными средами…", ar: "إدارة البيئات البعيدة…", es: "Administrar entornos remotos…", fr: "Gérer les environnements distants…", az: "Uzaq mühitləri idarə et…",
+  },
   aiPlaceholderAsk: {
     tr: "Bir şey sor… (/ komutlar, Enter gönderir)", en: "Ask something… (/ commands, Enter sends)", de: "Frag etwas… (/ Befehle, Enter sendet)", ru: "Спроси что-нибудь… (/ команды, Enter — отправить)", ar: "اسأل شيئاً… (/ أوامر، Enter للإرسال)", es: "Pregunta algo… (/ comandos, Enter envía)", fr: "Pose une question… (/ commandes, Entrée envoie)", az: "Nəsə soruş… (/ komandalar, Enter göndərir)",
   },
@@ -688,6 +721,27 @@ export const AI_TEXT = {
   },
   aiFollowups: {
     tr: "Devam önerileri", en: "Follow-up suggestions", de: "Folgevorschläge", ru: "Подсказки продолжения", ar: "اقتراحات المتابعة", es: "Sugerencias de seguimiento", fr: "Suggestions de suite", az: "Davam təklifləri",
+  },
+  grpAgentWin: {
+    tr: "Agent Window", en: "Agent Window", de: "Agent Window", ru: "Agent Window", ar: "Agent Window", es: "Agent Window", fr: "Agent Window", az: "Agent Window",
+  },
+  set_agentWinPrewarm: {
+    tr: "Agent Window'u arka planda hazır tut", en: "Keep Agent Window ready in the background", de: "Agent Window im Hintergrund bereithalten", ru: "Держать Agent Window готовым в фоне", ar: "إبقاء Agent Window جاهزاً في الخلفية", es: "Mantener Agent Window listo en segundo plano", fr: "Garder Agent Window prêt en arrière-plan", az: "Agent Window-u arxa planda hazır saxla",
+  },
+  setDesc_agentWinPrewarm: {
+    tr: "Uygulama açıldıktan sonra pencere gizli olarak yüklenir; düğmeye basınca anında açılır, kapatınca gizlenir. Kapalıyken her açılışta yeniden yüklenir ve bellek boşalır. Hiçbir veri gönderilmez.", en: "After startup the window loads hidden, so it opens instantly and is hidden (not destroyed) when closed. When off, it loads on every open and frees its memory. No data is sent anywhere.", de: "Das Fenster wird nach dem Start versteckt geladen und öffnet sich sofort; beim Schließen wird es nur ausgeblendet. Ausgeschaltet wird es bei jedem Öffnen neu geladen und gibt Speicher frei. Es werden keine Daten gesendet.", ru: "После запуска окно загружается скрытым и открывается мгновенно; при закрытии оно лишь скрывается. Если выключено, окно загружается при каждом открытии и освобождает память. Данные никуда не отправляются.", ar: "بعد بدء التطبيق تُحمَّل النافذة مخفية فتفتح فوراً، وعند الإغلاق تُخفى فقط. عند الإيقاف تُحمَّل في كل مرة وتُحرَّر الذاكرة. لا تُرسل أي بيانات.", es: "Tras el inicio la ventana se carga oculta y se abre al instante; al cerrarla solo se oculta. Si lo desactivas, se carga en cada apertura y libera memoria. No se envían datos.", fr: "Après le démarrage, la fenêtre se charge masquée et s’ouvre instantanément ; à la fermeture elle est seulement masquée. Désactivé, elle se recharge à chaque ouverture et libère la mémoire. Aucune donnée n’est envoyée.", az: "Açılışdan sonra pəncərə gizli yüklənir və dərhal açılır; bağlananda yalnız gizlədilir. Söndürülübsə hər açılışda yenidən yüklənir və yaddaş boşalır. Heç bir məlumat göndərilmir.",
+  },
+  set_agentWinAlwaysOnTop: {
+    tr: "Agent Window her zaman üstte", en: "Keep Agent Window on top", de: "Agent Window immer im Vordergrund", ru: "Agent Window всегда поверх окон", ar: "إبقاء Agent Window في المقدمة دائماً", es: "Agent Window siempre encima", fr: "Agent Window toujours au premier plan", az: "Agent Window həmişə üstdə",
+  },
+  setDesc_agentWinAlwaysOnTop: {
+    tr: "Kod yazarken ajanı yan tarafta açık tutmak için pencere diğer pencerelerin üstünde kalır.", en: "Keeps the window above other windows so you can leave the agent beside your code.", de: "Das Fenster bleibt über anderen Fenstern, damit der Agent neben dem Code sichtbar bleibt.", ru: "Окно остаётся поверх других, чтобы агент был рядом с кодом.", ar: "تبقى النافذة فوق النوافذ الأخرى لتبقي الوكيل بجانب الشيفرة.", es: "La ventana queda sobre las demás para dejar el agente junto a tu código.", fr: "La fenêtre reste au-dessus des autres pour garder l’agent à côté du code.", az: "Agent kodun yanında qala bilsin deyə pəncərə digərlərinin üstündə qalır.",
+  },
+  set_agentWinButton: {
+    tr: "Agent Window düğmesini başlıkta göster", en: "Show Agent Window button in the title bar", de: "Agent-Window-Schaltfläche in der Titelleiste anzeigen", ru: "Показывать кнопку Agent Window в заголовке", ar: "إظهار زر Agent Window في شريط العنوان", es: "Mostrar el botón de Agent Window en la barra de título", fr: "Afficher le bouton Agent Window dans la barre de titre", az: "Başlıqda Agent Window düyməsini göstər",
+  },
+  setDesc_agentWinButton: {
+    tr: "Klasör açık değilken düğme zaten görünmez. Gizliyken pencere komut paletinden açılır.", en: "The button is already hidden while no folder is open. When hidden, open the window from the command palette.", de: "Ohne geöffneten Ordner ist die Schaltfläche ohnehin ausgeblendet. Ausgeblendet öffnest du das Fenster über die Befehlspalette.", ru: "Без открытой папки кнопка и так скрыта. Когда она скрыта, открывайте окно через палитру команд.", ar: "يكون الزر مخفياً أصلاً عند عدم فتح مجلد. عند الإخفاء افتح النافذة من لوحة الأوامر.", es: "Sin carpeta abierta el botón ya se oculta. Oculto, abre la ventana desde la paleta de comandos.", fr: "Sans dossier ouvert, le bouton est déjà masqué. Masqué, ouvrez la fenêtre depuis la palette de commandes.", az: "Qovluq açıq olmayanda düymə onsuz da görünmür. Gizlidirsə pəncərəni komanda panelindən aç.",
   },
 } satisfies Record<string, Dict>;
 

@@ -57,3 +57,12 @@ Dosya içeriği NovaCode'un hiçbir 3. parti servisine gitmez; yalnız seçilen 
 
 ## Uzak pencere seçici (23.11.2026)
 Durum çubuğundaki sol alt düğme artık doğrudan RemoteDialog'u değil, önce `RemoteMenu.tsx` seçicisini açar (VS Code "Open a Remote Window" benzeri). Satırlar: github.dev (GitHub bağlı depo varsa `https://github.dev/<sahip/depo>/tree/<dal>`), Tünel ve Dev Container (pasif, "Yakında"), SSH (`onOpenSsh` → RemoteDialog), WSL (yalnız Windows; entegre terminalde `wsl`), GitHub Codespace (`https://github.com/codespaces`), Uzak Depo (depo URL'si). Dış bağlantılar `github:openExternal` ile açılır; izinli önek listesine yalnız `https://github.dev/` eklendi (electron/git/github.cjs `ALLOWED_OPEN`). Komut paletinde `remoteWindow`. Metinler `uiTextDev.ts` (`rw*`, 8 dil); mevcut `rm*` anahtarlarıyla (uiTextRemote.ts) çakışmasın diye ayrı önek. Yeni kişisel veri yok: sunucu adı sorulmaz/kaydedilmez, depo adı yalnız GitHub'a açılan bağlantıda geçer.
+
+## Ajan penceresi (07.12.2026)
+`ssh:statusAgent`: yalnız ajan penceresine açık, okunur özet (`id`, `name`, `connected`, etkin `hostId`); sunucu adresi/kullanıcı/anahtar/sır dönmez. Bağlanma ve onaylar ana pencerede kalır (`open-remote` isteği). Test: `ssh-sftp.test.cjs`, `agent-window.test.cjs`.
+
+## Ajan penceresinde bağlantı (08.12.2026)
+Bağlanma, parola, parmak izi onayı ve klasör seçimi artık Ajan penceresinde (`RemoteDialog`) yapılır; IDE'ye yönlendirme yok. `ssh.cjs` `guarded` ana + ajan penceresini kabul eder; `ssh:event` ve anahtar seçme diyaloğu çağrıyı yapan pencereye gider. Parola yalnız o diyaloğun geçici durumunda ve ana süreçte kalır (değişmedi). Klasör açılınca ajan penceresi `agent:to-main 'remote-opened'` yollar; ana pencere `ssh.status()` ile etkin kökü okuyup `applyWorkspace` çağırır (odak çalmaz). Uzak klasör açıkken yerel çalışma klasörü boştur, bu yüzden ajan penceresinde Ajan kipi kilitlidir (güvenli varsayılan, değişmedi).
+
+## Konum menüsü bağlantısı (08.12.2026)
+Sohbet kutusu üstündeki konum menüsü SSH ve "Uzak ortamları yönet" satırlarından `RemoteDialog`'u açar (editör: `setShowRemote`, Agent Window: `nova:open-remote` olayı). WSL ayrı çalışır: yerel UNC klasörü olarak açılır (SSH oturumu değildir).

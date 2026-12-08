@@ -98,3 +98,6 @@ Proje klasöründeki MCP sunucusu kullanıcı güvenmeden çalıştırılmaz (ta
 
 ## Yerel çökme günlüğü (06.12.2026)
 Veri: hata türü, zaman, sürüm, işletim sistemi, kısaltılmış ileti ve yığın. Amaç: çökme tanılama. Hukuki sebep: meşru menfaat (hizmetin güvenliği ve sürekliliği), veri cihazdan çıkmadığı için aktarım yok. Saklama: 30 kayıt / 30 gün / 100 KB, kullanıcı Ayarlar → Hakkında'dan siler. Yurt dışı aktarım yok. Temizleme kuralları (yol, e-posta, URL sorgusu, belirteç) `electron/app/crashlog.cjs` içinde test edilir; yeni alan eklenirse önce [[qa-automation]] ve PRIVACY.md güncellenir.
+
+## İkinci pencere (07.12.2026)
+IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan->ana istekleri beyaz listeli (`agent:to-main`), dosya yolu çalışma klasörü içinde olmalı. Eklenti yönergeleri yalnız yerel modele gider.

@@ -1,5 +1,5 @@
 {
- "date": "07.12.2026",
+ "date": "08.12.2026",
  "items": [
   {
    "k": "PERF-BIGFILE|src/App.tsx",
@@ -77,8 +77,28 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-DYN-RE|src/services/agentPlugins.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-DYN-RE|src/services/testParse.ts",
    "n": 3,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/components/AgentFileView.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/components/AgentTerminal.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/components/AgentWindow.tsx",
+   "n": 1,
    "sev": "düşük"
   },
   {
@@ -102,6 +122,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/components/RailSection.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/components/ResizableBody.tsx",
    "n": 1,
    "sev": "düşük"
@@ -122,7 +147,22 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/services/agentAutomations.ts",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/agentPlugins.ts",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/services/aiClient.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/chatPrefs.ts",
    "n": 1,
    "sev": "düşük"
   },
@@ -313,6 +353,11 @@
   },
   {
    "k": "SEC-HTTP|server/analytics-server.mjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-HTTP|src/components/AgentSidePanes.tsx",
    "n": 1,
    "sev": "düşük"
   },

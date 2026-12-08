@@ -131,14 +131,14 @@ function resolveInRoot(root, p, forWrite = false) {
   if (norm.startsWith(base + '/') && !fs.existsSync(path.resolve(root, p))) rp = norm.slice(base.length + 1);
   const abs = path.resolve(root, rp);
   const rel = path.relative(root, abs);
-  if (rel.startsWith('..') || path.isAbsolute(rel)) throw new Error('Yol çalışma klasörü dışında.');
+  if (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel)) throw new Error('Yol çalışma klasörü dışında.');
   // Sembolik bağ kaçışı: var olan en yakın üst öğenin gerçek yolu da kök içinde olmalı
   let probe = abs;
   while (!fs.existsSync(probe) && probe !== path.dirname(probe)) probe = path.dirname(probe);
   const real = fs.realpathSync(probe);
   const realRoot = fs.realpathSync(root);
   const r2 = path.relative(realRoot, real);
-  if (r2.startsWith('..') || path.isAbsolute(r2)) throw new Error('Yol çalışma klasörü dışına işaret ediyor.');
+  if (r2 === '..' || r2.startsWith('..' + path.sep) || path.isAbsolute(r2)) throw new Error('Yol çalışma klasörü dışına işaret ediyor.');
   if (SECRET_FILE.test(abs)) throw new Error('Gizli dosyalara erişim engelli.');
   // .git altına yazma yok: hook/config ile kod çalıştırma yolunu kapatır
   if (forWrite && rel.split(/[\\/]/).some((seg) => seg.toLowerCase() === '.git')) throw new Error('.git klasörüne yazılamaz.');

@@ -216,3 +216,28 @@ Ayarlar sayfasında her özellik kendi bölmesinde: küçük büyük harfli indi
 Kenar çubuğu iç kapsayıcısı `@container/sp` (App.tsx); genişlik 180–560 px, tutamaç çift tık/Home = 256 px, ← → (Shift: 48 px) ile boyutlandırılır. Paneller viewport değil **kapsayıcı genişliğine** göre uyar (`@min-[240px]/sp:` …): <240 px dar (başlık `ps-3`, araç düğmeleri 24 px, mod seçici yalnız simge, sayaçlar kısa `n·f`), ≥240 px normal, ≥300 px klasör yolu görünür, ≥420 px sonuç satırı 2 satıra kadar sarılır ve dolgular genişler. Kurallar: başlıklar `min-w-0 truncate`, mantıksal dolgu (`ps-/pe-/ms-`, RTL), sabit px genişlik yok, her simge-yalnız düğmede `aria-label`. Test: `scripts/tests/sidebar-responsive.test.cjs` (sınıf sözleşmesi + tutamaç mantığı; gerçek piksel ölçümü değil). Yeni panel eklerken aynı kalıbı kullan.
 
 **Ortak bölüm (`src/components/SidebarSection.tsx`, 04.12.2026):** Kenar çubuğunda açılır/kapanır içerik için tek bileşen: `id` (kalıcılık anahtarı `panel.bölüm`), `title`, `count`, `actions`, `defaultOpen`. Durum `nova.sidebar.sections.v1` (yerel, en çok 60), kapalıyken `inert`+`aria-hidden`, yükseklik `grid-template-rows` geçişi, eylemler hover **veya** `group-focus-within` ile görünür. Kullananlar: MCP (`mcp.servers`), Arama (`search.recent`, `search.files`). Git (`Section`), Debug (`Section`), Gezgin (başlıklar) kendi bölümlerini korur; aynı görsel kurallara uyar. Yeni panelde bölüm gerekiyorsa `SidebarSection` kullan, kopyalama.
+
+- Başlık sağ kutusu: gri düğme grupları ve pencere düğmeleri çerçeveden içeride, yuvarlak (`--frame-r` ile orantılı); tam boy yapışık hover dolgusu yok.
+
+## Agent Window (07.12.2026)
+Ayrı pencere, üst çubukta ortalı Sohbet/Ajan anahtarı, `.ai-llm` okuma sütunu, Eklentiler görünümü; hareket jetonları ve `aw-*`/`plg-*` sınıfları kullanılır, gölge yok.
+
+Agent Window üst çubuğu: yalnız boş dolgular `app-drag`; düğmeler hiçbir sürükleme bölgesinin içinde değil (Windows'ta sürükleme bölgesi tıklamayı yutar). Dar pencerede (<896 px) şeritler çekmece: aynı anda biri, seçimden sonra kapanır.
+
+Agent Window şeritleri: `.aw-rail[data-open]` genişlik+opacity+visibility (gecikmeli) geçişi, `.aw-rail-in` sabit genişlik (içerik sıkışmaz), `.aw-rail .aw-in` açılışta yeniden oynar; dar pencerede (`@container <896px`) translateX çekmece. Süreler `--dur-*`/`--ease-*` jetonları; azaltılmış harekette kapalı.
+
+Agent Window dosya görüntüleyici (`AgentFileView.tsx`, 08.12.2026): dosya açma editöre gitmez. `AgentWindow.openView` sohbet ile sağ panel arasındaki ayrı `aside.aw-viewer` bölmesini açar (`vtabs`, kalıcı değil; `aw-rail` genişlik geçişi, dar pencerede çekmece). Sekme şeridi (`aw-tab-in`), ikiye bölme (`aw-split-in`, odaklı panel sekme tıklamasını alır), Tüm kod/Değişiklikler anahtarı: değişen dosya `git:diffFile` ile yüklenir, LCS satır farkı tüm kodda satır içi yeşil/kırmızı + sol çubuk + sağ taşma cetveli; katlı görünüm 3 satır bağlam. Değişmeyen dosya düz satır numaralı metin (4000 satır sınırı). Okuma mevcut `fs:readFile` ile; yeni IPC yok. Sözdizimi: Monaco'nun tokenizer'ı (`loader.init()` + `editor.colorize` ile dil yükle, `editor.tokenize`), `tk-*` sınıfları `--ansi-N` değişkenlerinden (tema uyumlu), girinti kılavuzu `tk-ind` (`indentUnit` ile dosyadan), satır kaydırma anahtarı `nova.aw.view.wrap`; silinen satırlar eski sürümün tokenlarıyla. Monaco yüklenemezse düz metin. Sohbet bağlantıları `nova:aw-view` olayıyla gelir. "Editörde aç" `onOpenFile` prop'unu çağırır.
+
+Agent Window alt terminal (`AgentTerminal.tsx`, 08.12.2026): `useAgentTerminals` oturum gruplarını (sekme) ve bölünmüş panelleri yönetir (en çok 8 grup, grup başına 4 panel; yan etkiler `groupsRef` ile güncelleyici dışında). `TerminalDock`: Terminal/Çıktı sekmeleri, + / profil menüsü (`pty:profiles`, `checked` ile varsayılan, `nova.aw.term.shell`), böl, kapat, büyüt. Çıktı = sohbetlerdeki araç kartları (yalnız bu cihaz). Pencere kapanınca tüm PTY'ler durur; yol/kabuk doğrulaması ana süreçte (`pty.cjs`) aynen geçerli, yeni IPC yok.
+
+Agent Window üst çubuk (08.12.2026): sağ panel düğmesi `PanelRightOpen`; yanında Terminal düğmesi sohbet kartının altında `aw-term` çekmecesini (yükseklik geçişi, `nova.aw.term` anahtarı) açar; `terminal` sağ panel sekmesi kaldırıldı (tek `TerminalPane`).
+
+Üst çubuk Agent Window düğmesi her zaman görünür (klasör şartı 08.12.2026'da kalktı); yalnız `aiButtonVisible` ve `agentWinButton` ayarları gizler (`agentButtonVisible`). Palet girişi ve kısayol da bağımsız.
+
+Kenar çubuğu açılışı: içerik `(sbMounted || sidebarShown)` ile açılış karesinde bağlanır (eskiden efekt sonrası bir kare gecikmeli ve `animate-sidebar-in` ile çift hareket); kapanışta 300 ms (`--dur-slow` 260 ms + pay) sonra kalkar. `.sidebar-shell` `contain: layout paint style`; genişlik `--ease-out-soft`; açılışta kart `--stagger/2` gecikmeyle gelir.
+
+Agent Window (08.12.2026): kabuk koyu gri (`--aw-bg`), paneller ayrı yuvarlak kartlar (`--aw-card`, `--aw-r` 14 px; pencere `--aw-r-outer` 18 px). Yansıma düz üst kenar çizgisidir (`--aw-edge`), degrade ve ek gölge yok.
+
+Agent Window sol şerit (08.12.2026): kart değil, üst çubukla aynı zeminde birleşik; yalnız orta/sağ/simge listesi kartlardır. Dar pencerede (`<896px`) şerit kart görünümlü çekmecedir.
+
+Agent Window sağ yan çubuk (08.12.2026): editör etkinlik çubuğu gibi; simge 19 px, etkin sekmede yan gösterge + vurgu rengi, panel başlığı küçük büyük harfli editör kenar çubuğu başlığı. Tek vurgu (indigo) korunur.

@@ -1,10 +1,14 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import ReactDOM from "react-dom/client";
 import { loader } from "@monaco-editor/react";
 import App from "./App";
 import { SettingsProvider } from "./services/SettingsContext";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import "./style.css";
+
+// Ayrı Ajanlar penceresi (görev çubuğunda kendi öğesi) aynı paketi ?window=agent ile açar
+const isAgentWin = new URLSearchParams(window.location.search).get("window") === "agent";
+const AgentApp = lazy(() => import("./AgentApp"));
 
 // Monaco editörünü yerel (offline) dosyalardan yükle (Internet veya CDN gerekmez)
 loader.config({
@@ -21,7 +25,7 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     <ErrorBoundary kind="root">
       <SettingsProvider>
-        <App />
+        {isAgentWin ? <Suspense fallback={null}><AgentApp /></Suspense> : <App />}
       </SettingsProvider>
     </ErrorBoundary>
   </React.StrictMode>,
@@ -34,5 +38,5 @@ const idle = (
 const warmMonaco = () => {
   void loader.init().catch(() => undefined);
 };
-if (idle) idle(warmMonaco, { timeout: 4000 });
+if (isAgentWin) { /* ajan penceresinde editör yok */ } else if (idle) idle(warmMonaco, { timeout: 4000 });
 else window.setTimeout(warmMonaco, 2000);

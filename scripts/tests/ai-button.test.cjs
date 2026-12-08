@@ -92,7 +92,10 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     const css = read('src/style.css');
     const marker = css.indexOf('/* ---- Yapay zekâ commit düğmesi');
     ok(marker > 0, 'CSS: yapay zekâ düğmesi bloğu var');
-    const block = css.slice(marker);
+    // Blok bir sonraki bölüm başlığında biter (sonradan eklenen başka bölümler bu sözleşmeye dahil değil)
+    const afterMarker = css.slice(marker + 10);
+    const nextSection = afterMarker.search(/\n\/\* ---- /);
+    const block = nextSection < 0 ? css.slice(marker) : css.slice(marker, marker + 10 + nextSection);
     ok(/--dur-loop:\s*\d+ms/.test(css.slice(0, marker)), 'CSS: --dur-loop jetonu :root içinde tanımlı');
     ok(!/\b\d+(\.\d+)?ms\b/.test(block) && !/\b\d+(\.\d+)?s\b(?![a-z-])/.test(block.replace(/rgba?\([^)]*\)/g, '')), 'CSS: blokta sabit süre (ms/s) yok, yalnız jetonlar');
     ok(!/cubic-bezier\(/.test(block), 'CSS: blokta sabit eğri yok, yalnız jetonlar');

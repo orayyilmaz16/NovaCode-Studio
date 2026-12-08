@@ -130,6 +130,7 @@ export function saveSessions(list: AiSession[]) {
     const pinned = byNew.filter((x) => x.pinned);
     const rest = byNew.filter((x) => !x.pinned).slice(0, Math.max(5, MAX_SESSIONS - pinned.length));
     window.localStorage.setItem(KEY, JSON.stringify([...pinned, ...rest]));
+    window.dispatchEvent(new Event('nova:ai-sessions')); // Ajan penceresi sohbet listesini tazeler
   } catch {
     /* depolama kapalı veya dolu */
   }

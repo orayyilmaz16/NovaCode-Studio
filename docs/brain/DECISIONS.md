@@ -2,6 +2,39 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (Alt terminal sağ paneli de kapsar)
+Kurucu görseline göre (VS Code): alt terminal sohbet ve sağ panelin altında tam genişlikte; sol şerit tam yükseklikte kalır.
+
+## 08.12.2026 (Terminal "…" menüsü; komut geçmişi tutulmaz)
+Kurucu isteği: VS Code terminal "…" menüsü özellikleri + yana genişleyen terminal. Karar: "Son komutu çalıştır" yazılan tuşlardan değil ajan araç kartlarından beslenir (terminalde yazılan parola/gizli bilgi kaydolmasın; KVKK/gizlilik). "Seçili metni çalıştır" terminal seçimini çalıştırır; "Etkin dosyayı çalıştır" yalnız editör etkin dosyası varken (ayrı Agent Window'da pasif, nedeni ipucunda). Yan konum varsayılan değil, kullanıcı seçer ve hatırlanır.
+
+## 08.12.2026 (Agent Window ayrık kart düzeni; yansıma = düz kenar vurgusu)
+Kurucu isteği: Agent Window daha yuvarlak, koyu gri, ayrılabilir paneller; animasyon, geçiş, yansıma. Karar: paneller ayrı kartlar (`--aw-r` 14 px, kabuk 18 px, koyu gri zemin `--aw-bg`), hareket mevcut jetonlarla (`--dur-*`, `--stagger`, `--ease-out-soft`), yansıma yalnız kartın üst kenarında düz açık çizgi (`--aw-edge`). Neden: 18.11.2026 kararı (düz yüzey, degrade yok, tek katman gölge) korunur. Gerçek degrade/parlama efekti istenirse bu kararı geri alan yeni kayıt gerekir.
+## 08.12.2026 (Özelleştirmeler penceresi; yalnız gerçek veri)
+Kurucu isteği: ayrı özelleştirme penceresi; ajanlar, kancalar, araçlar, eklentiler, tuvaller vb. gerçek zamanlı, uydurma olmadan. Karar: BrowserWindow değil, Agent Window içinde modal pencere (ana süreç/preload değişmez, tek veri yolu). Her liste gerçek kaynaktan: çalışma klasörü dosyaları (`.claude/`, `.github/`, kök yönerge dosyaları, `*.canvas`) mevcut `readDirectory`/`readFile` ile (yol doğrulaması ana süreçte), MCP/eklenti/otomasyon/uzantı depoları aboneliklerle. Dosya yoksa liste boş ve nereye eklenecek yazılı. KVKK: içerik yalnız ekranda gösterilir, 3. tarafa/AI'ya gönderilmez, saklanmaz; yeni yurt dışı aktarım yok. Sonuç: yeni özelleştirme türü = `customizations.ts`'e kaynak + `uiTextCustom.ts` metni + test.
+## 08.12.2026 (Konum menüsü ortamları; yalnız gerçekten çalışanlar etkin)
+Kurucu isteği: "Bu bilgisayar" menüsü VS Code uzak ortam seçicisi gibi. Mevcut olanlar etkin: Bulut/GitHub (tarayıcı), WSL (gerçek klasör açma), SSH (RemoteDialog). Olmayan: Dev Tunnels → pasif "Yakında" (var olan `rwTunnel` kararıyla aynı). WSL yoksa satır çıkmaz. Mantık saf modülde (`environments.ts`) tutuldu ki UI olmadan test edilsin. Biten işlemler sol şeritte varsayılan kapalı (yer tasarrufu).
+
+## 08.12.2026 (Agent Window ajan tabanlı, sade)
+Kurucu isteği: Sohbet/Ajan anahtarı, boş sohbet üst çubuğu ve hızlı adım çipleri kalkar; Biten işlemler sol şeritte; klasör seçilince Dosyalar görünür. Boş sohbette görünüm ayarı/ayar düğmeleri gizlenir (ilk mesajdan sonra gelir); sol şeritteki Ayarlar ve Özelleştirmeler erişilebilir kalır.
+
+## 08.12.2026 (Konum sekmesi işlevsel, editöre de geldi)
+Kurucu isteği: karşılama düzeni editör panelinde de; "Bu bilgisayar / klasör" sekmesi gerçekten klasör seçtirir. Ajan penceresinden klasör açma ana süreçte yalnız ajan penceresine ve (son klasör için) doğrulanmış yola açıktır; sonuç ana pencereye bildirilir. Konum sekmesi composer'a yapışık kaldı (ekran görüntüsü), "altta" isteği bu şekilde yorumlandı.
+
+## 08.12.2026 (Agent Window karşılama: şema üstte, "Bu bilgisayar" sekmesi)
+Kurucu ekran görüntüsüne göre şema başlığın üstünde; composer üstünde konum sekmesi. Başlıkta kişi adı yok (veri kaynağı tanımlı değil).
+
+## 08.12.2026 (Agent Window karşılaması kaldırıldı)
+Kurucu isteği: boş oturumda üstteki logo/başlık/son sohbet kartları olmaz, yalnız ortalanmış sohbet arayüzü.
+
+## 08.12.2026 (Boş sohbet sade: başlık + giriş kutusu)
+Kurucu ekran görüntüsüne göre boş sohbet yalnız ortalanmış başlık ve giriş kutusu gösterir; hızlı öneri kartları kaldırıldı. Üst yol çubuğu ve simge şeridi kapsam dışı.
+
+## 07.12.2026 (Agent Window ön ısıtma varsayılan açık)
+- **Karar:** Ayarlar → Yapay zekâ → Agent Window → `agentWinPrewarm` varsayılan **açık**. Uygulama açıldıktan sonra (boşta) ajan penceresi gizli yüklenir; kapatma = gizleme (çıkışta ve ana pencere kapanınca yok edilir). Ayrıca `agentWinAlwaysOnTop` (kapalı), `agentWinButton` (açık).
+- **Neden:** Soğuk açılış (yeni renderer + paket yükleme) gecikmesi hissediliyordu. Bedel: ek bir renderer süreci kadar bellek; ayar kapatılınca gizli pencere yok edilir. Veri akışı değişmez (yerel, hiçbir şey gönderilmez).
+- **Geri alma:** Şemada varsayılanı `false` yapmak yeterli.
+
 ## 28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayını tetiklemez)
 - **Olay:** Sürüm PR'ı #200 (v1.10.2) `github-actions[bot]` ile açıldı; aynı bot auto-merge'i etkinleştirdi ve birleştirdi. GitHub, GITHUB_TOKEN ile yapılan birleşmelerin push iş akışlarını başlatmadığı için main'de CI/CD, Otomatik Sürümleme ve GitHub Release çalışmadı. Aynı kural nedeniyle bot açılışlı PR'larda kontroller de başlamaz; önceki sürümde ve #200'de boş bir `ci:` commit'i ile tetiklendi.
 - **Geçici çözüm:** Sürüm birleşmesi, kullanıcı hesabıyla birleşen bir PR ile tetiklenir (bu belge PR'ı). #198 (`autopilot` commit yazarlı) onay istemeden birleşti; ek onay kuralı bu durumda engel olmadı.
@@ -558,3 +591,30 @@ Karar: tek modal liste (`LayoutMenu`) ile görünürlük, kenar çubuğu konumu,
 
 ## 07.12.2026 — Prettier worker'ı ES biçimi, sağ gruptaki YZ düğmesi kaldırıldı
 Karar: `vite.config.mts` içinde `worker: { format: 'es' }`; iife biçimi tüm Prettier eklentilerini tek 1,3 MB parçaya gömüyordu (issue #376 bütçe uyarısı). Artık worker 2 KB, eklentiler dile göre gecikmeli iner. Ayrıca kurucu isteğiyle başlığın sağ grubundaki (Düzeni özelleştir yanındaki) yapay zekâ düğmesi tamamen kaldırıldı; başlık ortasındaki düğme `aiButtonVisible` ile gizlenebilir kalır, panel Ctrl+Shift+L ile açılır.
+
+## 07.12.2026 — Başlık düğmelerinde iç boşluk (kurucu isteği)
+Karar: başlık sağ kutusundaki gri düğme grupları ve pencere denetimleri dış çerçeveye yapışmaz; yuvarlak ve içeride durur (düğme boyutu büyütülmedi). Gerekçe: tam boy hover dolgusu çerçeveye taşıyor görünüyordu.
+
+## 07.12.2026 — Ajan penceresi: ayrı motor değil, AIAssistant çerçevesi
+Karar: yüzen Ajan penceresi mevcut `AIAssistant`ı (ajan modunda) barındırır; ikinci bir ajan motoru yazılmadı. Yan panelle birlikte açık kalmaz. Gerekçe: iki örnek aynı `localStorage` oturum deposunu ezer; tek motor testleri/güvenlik denetimlerini (klasör kilidi, onay, SAFE_CMDS, MCP onayı) paylaşır. Uzak sağlayıcı (Anthropic/OpenAI) geri eklenmedi: 12.11.2026 tek sağlayıcı (yerel Ollama) kararı ve KVKK yurt dışı aktarım riski sürüyor; yeniden açmak kurucu kararıdır.
+
+## 07.12.2026 — Ajanlar ayrı pencere (kurucu isteği)
+Karar: Ajanlar artık ikinci bir `BrowserWindow` (aynı paket, `?window=agent`), Windows'ta ayrı AppUserModelID ve kendi simgesiyle ayrı görev çubuğu öğesi. Gerekçe: VS Code Agents penceresi gibi ayrı çalışma yüzeyi. Güvenlik: IPC koruması yalnız ana + ajan penceresini (aynı uygulama adresi, ana çerçeve) kabul eder; `fromMain` zorunlu hassas kanallar (diyalog, SSH vb.) yalnız ana pencerede kalır; ajan->ana istekleri beyaz listeli ve dosya yolu çalışma klasörü içinde olmalı. Sohbet deposu tek pencerede akar: ajan penceresi açıkken yapay zekâ/MCP olayları oraya gider, ana pencerede yan panel/yüzen pencere açılmaz. Yüzen pencere yalnız Electron dışında (web) yedek olarak kaldı. Eklentiler yerelde (localStorage), yönergeler yalnız yerel modele (Ollama) gider; yeni veri akışı yok.
+
+## 07.12.2026 — Eklentiler gerçek canlı veriye bağlanır (kurucu isteği)
+Karar: eklentiler yalnız hazır metin olmasın; çalışan uygulamadan (git, MCP, klasör) gerçek veri okuyan canlı bağlantılar eklendi, sahte/örnek veri konmaz. Veri her mesajda okunur, saklanmaz, yalnız yerel modele gider; bütçe kaynak başına 600 karakter. Ek bağlantılar (ör. Problems, terminal çıktısı) ana pencereye bağlı olduğundan ajan penceresine IPC köprüsü gerektirir; sonraya bırakıldı.
+
+## 08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)
+Karar: SSH bağlantısı IDE'ye yönlendirmeden Ajan penceresinde yapılır; sohbet yönetimi ve görünüm ayarları merkeze alındı. Gerekçe: pencere ayrı çalışıyor, kullanıcıyı ana pencereye atmak akışı bozuyordu. Güvenlik: yalnız ajan penceresi `ssh:*` kanallarına eklendi (ipc-guard zaten güvenilir sayıyordu), sır saklama kuralı aynı.
+
+## 08.12.2026 — Agent Window geçişleri ve duyarlılık
+Karar: terminal ve şerit bölümleri jeton tabanlı açılıp kapanır (`data-open`, grid 0fr→1fr, `inert`); düzen pencere/tablet/tam ekran için kapsayıcı sorgularıyla kademelenir. Gerekçe: dar pencerede sohbet sütunu yer kaplıyordu, ani açılış kopuk görünüyordu.
+
+## 08.12.2026 — Sohbet sütunu yüzde tavanı, canlı şema
+Karar: pencere modunda sohbet/yazma alanı piksel yerine yüzde tavanıyla daralır; karşılama şeması etkileşimli ayrı bileşen oldu. Yeni metin yok (i18n etkilenmez).
+
+## 08.12.2026 — Tek açık menü
+Karar: yazma alanındaki açılır menüler olay tabanlı `useExclusiveMenu` ile karşılıklı kapanır; boyut tavanı konuldu. Gerekçe: pencere modunda iki menü üst üste biniyor ve taşıyordu.
+
+## 08.12.2026 — Şema iki bağımsız kart
+Karar: şema tek düğme yerine iki bağımsız etkileşimli karta bölündü; gölge yalnız hover'da tek katman `--float-shadow`, zemin düz. Gerekçe: kurucu isteği (daha canlı, gerçekçi).

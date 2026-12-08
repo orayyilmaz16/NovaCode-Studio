@@ -48,6 +48,11 @@ export function LayoutMenu({ sections, onReset, onClose: onCloseNow }: Props) {
   };
   onCloseRef.current = onClose;
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  // Panel başlığın üstüne biner: sürükleme bölgesi açıkken kapatılır
+  useEffect(() => {
+    document.documentElement.setAttribute('data-overlay-open', '');
+    return () => document.documentElement.removeAttribute('data-overlay-open');
+  }, []);
   // Pencere kalıcı (arka plan etkileşimli): odak dışarıdayken de Esc ile kapanır
   useEffect(() => {
     const h = (e: KeyboardEvent) => { if (e.key === 'Escape') onCloseRef.current(); };

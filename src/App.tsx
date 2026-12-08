@@ -26,6 +26,7 @@ import {
   Activity,
   UserRound,
   RefreshCcw,
+  Bot,
   Server
 } from 'lucide-react';
 import { FileTree, normGitPath } from './components/FileTree';
@@ -34,6 +35,7 @@ const Terminal = lazy(() => import('./components/Terminal').then((m) => ({ defau
 const KeybindingsEditor = lazy(() => import('./components/KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
 const Preview = lazy(() => import('./components/Preview').then((m) => ({ default: m.Preview })));
 const AIAssistant = lazy(() => import('./components/AIAssistant').then((m) => ({ default: m.AIAssistant })));
+const AgentWindow = lazy(() => import('./components/AgentWindow').then((m) => ({ default: m.AgentWindow })));
 const LandingPage = lazy(() => import('./components/LandingPage').then((m) => ({ default: m.LandingPage })));
 import { SplashScreen } from './components/SplashScreen';
 const GitPanel = lazy(() => import('./components/GitPanel').then((m) => ({ default: m.GitPanel })));
@@ -224,6 +226,9 @@ export function App() {
   const [activeSidebarTab, setActiveSidebarTab] = useState<'files' | 'search' | 'git' | 'extensions' | 'debug' | 'mcp'>('files');
   // Önizleme varsayılan olarak kapalı; yalnız HTML dosyasında düğmesi görünür.
   const [showRightPanel, setShowRightPanel] = useState<'preview' | 'ai' | null>(null);
+  // Ajan penceresi: yan panelle aynı sohbet deposunu paylaştığı için ikisi birlikte açık kalmaz
+  const [agentOpen, setAgentOpen] = useState(false);
+  useEffect(() => { if (showRightPanel === 'ai') setAgentOpen(false); }, [showRightPanel]);
   const [showBottomTerminal, setShowBottomTerminal] = useState(false);
   const [terminalMaximized, setTerminalMaximized] = useState(false);
   const [sbMounted, setSbMounted] = useState(true);
@@ -237,7 +242,7 @@ export function App() {
   const [vw, setVw] = useState(() => window.innerWidth);
   // Tam ekran/büyütülmüş değilse (pencereli/sekme görünümü) üst çubuk kompakt olur: <html data-win="windowed"> (style.css)
   const markWindowed = () => {
-    const windowed = window.outerWidth < window.screen.availWidth - 8;
+    const windowed = !document.fullscreenElement && window.outerWidth < window.screen.availWidth - 8;
     document.documentElement.dataset.win = windowed ? 'windowed' : 'full';
     setWindowed((cur) => (cur === windowed ? cur : windowed));
   };
@@ -254,9 +259,9 @@ export function App() {
       });
     };
     window.addEventListener('resize', on);
-    return () => { window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); };
+    document.addEventListener('fullscreenchange', on);
+    return () => { window.removeEventListener('resize', on); document.removeEventListener('fullscreenchange', on); if (raf) cancelAnimationFrame(raf); };
   }, []);
-  const compactRight = vw < 1100;
   const compactMenu = vw < 1340 || windowed; // dar pencerede menü başlıkları tek "Menü" düğmesine toplanır
   // Telefon/dar tablet: kenar çubuğu editörü ezmez, üstüne biner (sağ paneller gibi); dışına dokunmak veya dosya seçmek kapatır
   const compactLeft = vw < 760;
@@ -313,8 +318,7 @@ export function App() {
   const activityBarVisible = activityBarSetting && !zen;
   const statusBarVisible = statusBarSetting && !zen;
   const menuBarVisible = menuBarSetting && !zen;
-  const aiButtonVisible = useSettingValue('aiButtonVisible') !== false;
-  const [layoutOpen, setLayoutOpen] = useState(false);
+  const aiButtonVisible = useSettingValue('aiButtonVisible') !== false;  const [layoutOpen, setLayoutOpen] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(() => !!document.fullscreenElement);
   const zenSnap = useRef<{ sidebar: boolean; terminal: boolean; right: 'preview' | 'ai' | null } | null>(null);
   const treeDensity = useSettingValue('treeDensity');
@@ -841,10 +845,40 @@ export function App() {
   // Gerçek Klasör ve Dosya Seçimi
   // ----------------------------------------------------
   const trustState = useTrust();
+  // Son klasöre geçişte arayüz anında yeni klasöre döner; ağaç ana süreçten gelince applyWorkspace tamamlar.
+  const switchFrom = useRef<string | null>(null);
+  const previewWorkspace = (folderPath: string) => {
+    if (rootPathRef.current === folderPath) return null;
+    const prev = { path: rootPathRef.current, name: currentRootName, remote: remoteRef.current, files };
+    switchFrom.current = rootPathRef.current;
+    rootPathRef.current = folderPath;
+    treeSeq.current++;
+    setCurrentRootPath(folderPath);
+    setCurrentRootName(folderPath.split(/[\\/]/).filter(Boolean).pop() ?? folderPath);
+    setRemoteHost(null);
+    setFiles([]);
+    setShowLanding(false);
+    setShowSettings(false);
+    setActiveSidebarTab('files');
+    setSidebarVisible(true);
+    return prev;
+  };
+  const revertPreview = (prev: ReturnType<typeof previewWorkspace>) => {
+    if (!prev) return;
+    switchFrom.current = null;
+    rootPathRef.current = prev.path;
+    treeSeq.current++;
+    setCurrentRootPath(prev.path);
+    setCurrentRootName(prev.name);
+    setRemoteHost(prev.remote);
+    setFiles(prev.files);
+  };
   const applyWorkspace = (result: { rootPath: string; rootName: string; trusted?: boolean; remote?: { hostId: string; name: string }; tree: FileItem[] }) => {
     trustOnOpen(result.rootPath, result.trusted); // güvenilmeyen klasör: güven penceresi + kısıtlı mod rozeti
     // Başka bir klasöre geçilirken eski projenin kaydedilmiş sekmeleri kapanır (kaydedilmemişler korunur).
-    if (rootPathRef.current && rootPathRef.current !== result.rootPath) {
+    const from = switchFrom.current ?? rootPathRef.current;
+    switchFrom.current = null;
+    if (from && from !== result.rootPath) {
       const kept = openFilesRef.current.filter((f) => f.isModified || !f.path);
       const keptIds = new Set(kept.map((f) => f.id));
       for (const k of [...liveContent.current.keys()]) if (!keptIds.has(k)) liveContent.current.delete(k);
@@ -889,12 +923,30 @@ export function App() {
     }
   };
 
+  // WSL dağıtımından klasör seç (yalnız Windows): sonuç diğer klasör açma yollarıyla aynı akıştan geçer
+  const handleOpenWsl = async (distro: string) => {
+    const pick = window.electronAPI?.wsl?.pickFolder;
+    if (!pick) return;
+    setIsLoadingProject(true);
+    try {
+      const result = await pick(distro);
+      if (result && 'error' in result) { addLog('error', t('appFolderOpenFail').replace('{e}', result.error)); return; }
+      if (result && 'rootPath' in result && result.tree) applyWorkspace(result as Parameters<typeof applyWorkspace>[0]);
+    } catch (err) {
+      addLog('error', t('appFolderOpenFail').replace('{e}', String(err)));
+    } finally {
+      setIsLoadingProject(false);
+    }
+  };
+
   const handleOpenRecent = async (folderPath: string) => {
     if (!window.electronAPI?.openRecentFolder) return;
     setIsLoadingProject(true);
+    const prev = previewWorkspace(folderPath);
     try {
       const result = await window.electronAPI.openRecentFolder(folderPath);
       if ('error' in result) {
+        revertPreview(prev);
         addLog('error', t('appFolderOpenFail').replace('{e}', result.error));
         invalidateRecentFolders();
         loadRecent(true);
@@ -902,6 +954,7 @@ export function App() {
       }
       applyWorkspace(result);
     } catch (err) {
+      revertPreview(prev);
       addLog('error', t('appFolderOpenFail').replace('{e}', String(err)));
     } finally {
       setIsLoadingProject(false);
@@ -1447,7 +1500,71 @@ export function App() {
   const projectName = currentRootPath ? currentRootName : '';
   // Yapay zekâ paneli: üst çubuktaki simgeyle (ve Ctrl+Shift+L) açılıp kapanır; panel sağda yerleşik kalır
   const aiOpen = !showLanding && showRightPanel === 'ai';
+  // Ayrı Ajanlar penceresi (Electron): görev çubuğunda kendi öğesi. Açıkken sohbet orada akar; ana pencerede yan panel/yüzen pencere açılmaz.
+  const [agentWinOpen, setAgentWinOpen] = useState(false);
+  // Agent Window düğmesi klasör açık olmasa da görünür (yalnız ayardan kapatılabilir)
+  const agentWinButton = useSettingValue('agentWinButton') !== false;
+  const agentWinPrewarm = useSettingValue('agentWinPrewarm') !== false;
+  const agentWinOnTop = useSettingValue('agentWinAlwaysOnTop') === true;
+  const agentButtonVisible = aiButtonVisible && agentWinButton;
+  // Agent Window ön ısıtma: açılış sakinleşince (boşta) gizli yüklenir; ayar kapanırsa gizli pencere bırakılır
+  useEffect(() => {
+    const aw = window.electronAPI?.agentWin;
+    if (!aw) return;
+    if (!agentWinPrewarm) { void aw.prewarm(false); return; }
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void });
+    let h = 0; let tm = 0;
+    const go = () => void aw.prewarm(true);
+    if (ric.requestIdleCallback) h = ric.requestIdleCallback(go, { timeout: 4000 }); else tm = window.setTimeout(go, 2500);
+    return () => { if (h && ric.cancelIdleCallback) ric.cancelIdleCallback(h); if (tm) clearTimeout(tm); };
+  }, [agentWinPrewarm]);
+  useEffect(() => { void window.electronAPI?.agentWin?.setAlwaysOnTop(agentWinOnTop); }, [agentWinOnTop]);
+  useEffect(() => {
+    const aw = window.electronAPI?.agentWin;
+    if (!aw) return;
+    void aw.isOpen().then(setAgentWinOpen).catch(() => undefined);
+    return aw.onState(setAgentWinOpen);
+  }, []);
+  // Ajan penceresinde uzak klasör açıldı: ana süreçteki etkin bağlantıdan çalışma alanı ana pencerede de kurulur
+  const adoptRemoteFromAgent = useEvent(async () => {
+    const api = window.electronAPI;
+    try {
+      const st = await api?.ssh?.status();
+      const act = st?.active;
+      if (!api || !act?.root) return;
+      const host = st?.hosts?.find((h: { id: string }) => h.id === act.hostId);
+      const tree = await api.readDirectory(act.root);
+      applyWorkspace({ rootPath: act.root, rootName: act.root.split('/').filter(Boolean).pop() ?? '/', trusted: true, remote: { hostId: act.hostId, name: host?.name ?? '' }, tree });
+    } catch { /* bağlantı arada düştüyse çalışma alanı değişmez */ }
+  });
+  const onAgentRequest = useEvent((kind: string, data?: unknown) => {
+    if (kind === 'open-file' && typeof data === 'string') void openFileAt(data);
+    else if (kind === 'open-settings') openSettingsAt('ai');
+    else if (kind === 'open-mcp') pickSidebarForce('mcp');
+    else if (kind === 'open-remote') { setShowLanding(false); setShowRemote(true); }
+    else if (kind === 'remote-opened') void adoptRemoteFromAgent();
+    else if (kind === 'workspace-opened' && data && typeof data === 'object') { setShowLanding(false); applyWorkspace(data as Parameters<typeof applyWorkspace>[0]); }
+    else if (kind === 'dock') { setShowLanding(false); setShowSettings(false); setShowRightPanel('ai'); }
+  });
+  useEffect(() => window.electronAPI?.agentWin?.onRequest(onAgentRequest), [onAgentRequest]);
+  const toggleAgent = () => {
+    const aw = window.electronAPI?.agentWin;
+    if (aw) {
+      setShowRightPanel((p) => (p === 'ai' ? null : p));
+      setAgentOpen(false);
+      recordHabit('ai');
+      void aw.open();
+      return;
+    }
+    if (agentOpen) { setAgentOpen(false); return; }
+    setShowLanding(false);
+    setShowSettings(false);
+    setShowRightPanel((p) => (p === 'ai' ? null : p));
+    setAgentOpen(true);
+    recordHabit('ai');
+  };
   const toggleAI = () => {
+    if (agentWinOpen) { void window.electronAPI?.agentWin?.open(); return; } // sohbet deposu tek pencerede akar: ajan penceresine odaklan
     if (aiOpen) { setShowRightPanel(null); return; }
     setShowLanding(false);
     setShowSettings(false);
@@ -1457,6 +1574,10 @@ export function App() {
   };
   // Kenar çubuğu (Gezgin) ana sayfada da açık kalır; yalnız kullanıcı kapatırsa kapanır
   const sidebarShown = sidebarVisible;
+  // Sağ panel (YZ/önizleme): editöre en az 300 px kalıyorsa yanına dizilir (editör ezilmez, geçiş akıcı); kalmıyorsa üstüne biner
+  const rightPanelW = showRightPanel === 'preview' ? previewWidth : aiWidth;
+  const dockedNeed = (activityBarVisible ? 56 : 0) + (sidebarShown && !compactLeft ? sbW + 10 : 0) + Math.min(rightPanelW, Math.round(vw * 0.4)) + 300 + 24;
+  const compactRight = compactLeft || vw < dockedNeed;
 
   // Düzeni özelleştir: tam ekran, Zen modu, yoğunluk
   const toggleFullScreen = () => {
@@ -1516,7 +1637,7 @@ export function App() {
       setSbMounted(true);
       return;
     }
-    const id = setTimeout(() => setSbMounted(false), 230);
+    const id = setTimeout(() => setSbMounted(false), 300); // --dur-slow (260 ms) + pay: içerik genişlik animasyonu bitmeden kalkmaz
     return () => clearTimeout(id);
   }, [sidebarShown]);
   const changeCount = gitStatus.changes.length;
@@ -1893,7 +2014,7 @@ export function App() {
   const actions = {
     handleNewUntitled, handleOpenFolderDialog, handleOpenFileDialog, handleCloseFolder, saveActive, closeActive, cycleTab, handleRunCode, runActiveFile,
     splitRight: () => doSplit('row'), splitDown: () => doSplit('col'), focusOtherGroup, closeSplitView, openKeybindings: () => setShowKeybindings(true),
-    runTestsInPanel, startDebugActive, openSettingsAt, openDocs, openProblems, pickSidebarForce, toggleAI, openThemePicker, reopenClosedTab,
+    runTestsInPanel, startDebugActive, openSettingsAt, openDocs, openProblems, pickSidebarForce, toggleAI, toggleAgent, openThemePicker, reopenClosedTab,
     zoomBy, toggleThemeMode, checkUpdatesNow, newTerminal: () => { setShowBottomTerminal(true); void sendTerminalWhenReady({ action: 'new' }); },
     clearTerminal: () => sendTerminal({ action: 'clear' }),
     openGitBranch: () => { if (rootRef.current && gitRepoRef.current) setPicker('checkout'); },
@@ -2096,6 +2217,7 @@ export function App() {
     { id: 'extensions', label: t('extTitle'), run: () => L.pickSidebarForce('extensions') },
     ...(mcpAvailable() ? [{ id: 'mcp', label: t('actMcp'), run: () => L.pickSidebarForce('mcp') }] : []),
     { id: 'ai', label: t('cmdOpenAI'), shortcut: 'Ctrl+Shift+L', run: L.openAi },
+    { id: 'agentWin', label: 'Agent Window', run: L.toggleAgent },
     { id: 'settings', label: t('actSettings'), shortcut: 'Ctrl+,', run: L.openSettings },
     { id: 'themeToggle', label: t('cmdToggleTheme'), run: L.toggleThemeMode },
     { id: 'runTask', label: t('taskRun'), run: L.openTaskPicker },
@@ -2322,7 +2444,8 @@ export function App() {
           {menuBarVisible && <MenuBar menus={menus} compact={compactMenu} />}
         </div>
 
-        {/* Orta: VS Code komut merkezi gibi tek hap: solda arama / proje alanı, en sağda ayrı bölmede yapay zekâ paneli düğmesi */}
+        {/* Orta: arama hapı; yanında hapa bağlı olmayan ayrı yapay zekâ ve ajan düğmeleri (üzerine gelince etiketi açılır, VS Code "Open in Agents" gibi) */}
+        <div className="app-no-drag flex items-center self-center min-w-0 max-w-full">
         <div className="cmd-pill app-no-drag flex items-stretch min-w-9 w-9 @xl:w-[clamp(180px,24cqw,340px)] h-7 self-center rounded-[var(--frame-r)] float-card bg-nv-side border border-nv-border overflow-hidden">
           <button
             onClick={() => { recordHabit('quickOpen'); setPalette(''); }}
@@ -2340,6 +2463,7 @@ export function App() {
             </span>
             <kbd className="cmd-kbd hidden @3xl:inline-flex ms-auto shrink-0">Ctrl P</kbd>
           </button>
+        </div>
           <button
             onClick={toggleAI}
             title={`${t('actAI')} (Ctrl+Shift+L)`}
@@ -2349,14 +2473,29 @@ export function App() {
             tabIndex={aiButtonVisible ? 0 : -1}
             data-active={aiOpen}
             data-hidden={!aiButtonVisible}
-            className={`ai-pill-btn hidden @xl:flex shrink-0 w-9 items-center justify-center border-s border-white/[0.09]`}
+            className="ai-pill-btn hdr-ai-btn hidden @xl:inline-grid float-card bg-nv-side border border-nv-border rounded-[var(--frame-r)] h-7"
           >
-            <Sparkles size={13} />
+            <span className="hdr-ai-icon"><Sparkles size={13} /></span>
+            <span className="hdr-ai-label">{t('actAI')}</span>
+          </button>
+          <button
+            onClick={toggleAgent}
+            title={'Agent Window'}
+            aria-label={'Agent Window'}
+            aria-pressed={agentOpen || agentWinOpen}
+            aria-hidden={!agentButtonVisible || undefined}
+            tabIndex={agentButtonVisible ? 0 : -1}
+            data-active={agentOpen || agentWinOpen}
+            data-hidden={!agentButtonVisible}
+            className="ai-pill-btn hdr-ai-btn hidden @xl:inline-grid float-card bg-nv-side border border-nv-border rounded-[var(--frame-r)] h-7"
+          >
+            <span className="hdr-ai-icon"><Bot size={14} /></span>
+            <span className="hdr-ai-label">{'Agent Window'}</span>
           </button>
         </div>
 
-        <div className="flex items-center justify-end h-full shrink-0 justify-self-end rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side">
-        <div className="app-no-drag flex items-center justify-end gap-1.5 shrink-0 ps-1 pe-1">
+        <div className="hdr-right flex items-center justify-end h-full shrink-0 max-w-full justify-self-end overflow-hidden rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side">
+        <div className="app-no-drag flex items-center justify-end gap-1.5 shrink-0 ps-1.5 pe-1 py-1 h-full">
           <div className="hdr-group hidden @3xl:inline-flex">
           <button onClick={handleOpenFolderDialog} title={`${t('openFolder')} (Ctrl+O)`} aria-label={t('openFolder')} className="hdr-btn">
             <FolderOpen size={15} />
@@ -2494,7 +2633,7 @@ export function App() {
           data-side={sidebarRight ? 'right' : 'left'}
           style={{ width: sidebarShown ? sbW : 0, ...(compactLeft ? { [sidebarRight ? 'right' : 'left']: `calc(var(--frame) + ${activityBarVisible ? 50 : 0}px)` } : {}) }}
         >
-          {sbMounted && (
+          {(sbMounted || sidebarShown) && (
             <div style={{ width: sbW }} className="@container/sp h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden">
               {activeSidebarTab === 'files' && (
                 <div key="files" className="animate-sidebar-in h-full">
@@ -2697,7 +2836,9 @@ export function App() {
 
         {/* Sağ panel: önizleme veya yapay zekâ */}
         {!showLanding && showRightPanel === 'preview' && canPreview && (
-          <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex border-s border-nv-border' : 'contents'}>
+          <>
+          {compactRight && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setShowRightPanel(null)} aria-hidden />}
+          <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex max-w-[calc(100%-var(--frame))]' : 'contents'}>
             <ResizeHandle direction="horizontal" title={t('tbPreview')} onResize={(d) => setPreviewWidth((w) => clamp(w - d, 320, 1200))} />
             <div style={{ width: Math.min(previewWidth, compactRight ? vw - 56 : Math.round(vw * 0.5)) }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden shrink-0 min-w-0">
               <LazyPanel><Preview
@@ -2710,10 +2851,13 @@ export function App() {
               /></LazyPanel>
             </div>
           </div>
+          </>
         )}
 
         {!showLanding && showRightPanel === 'ai' && (
-          <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex border-s border-nv-border' : 'contents'}>
+          <>
+          {compactRight && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setShowRightPanel(null)} aria-hidden />}
+          <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex max-w-[calc(100%-var(--frame))]' : 'contents'}>
           <ResizeHandle direction="horizontal" title={t('aiTitle')} onResize={(d) => setAiWidth((w) => clamp(w - d, 300, 720))} />
           <div style={{ width: Math.min(aiWidth, compactRight ? vw - 56 : Math.round(vw * 0.4)) }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border overflow-hidden shrink-0 min-w-0">
             <LazyPanel>
@@ -2723,12 +2867,50 @@ export function App() {
               rootPath={currentRootPath}
               onOpenFile={(p) => void openFileAt(p)}
               onOpenSettings={() => openSettingsAt('ai')}
+              onPickFolder={handleOpenFolderDialog}
+              onOpenRecent={(p) => void handleOpenRecent(p)}
+              onOpenRemote={() => setShowRemote(true)}
+              onOpenWsl={(d) => void handleOpenWsl(d)}
             />
             </LazyPanel>
           </div>
           </div>
+          </>
         )}
       </div>
+
+      {agentOpen && !showLanding && (
+        <LazyPanel>
+          <AgentWindow
+            onClose={() => setAgentOpen(false)}
+            onDock={() => { setShowRightPanel('ai'); }}
+            onOpenMcp={() => pickSidebarForce('mcp')}
+            onOpenSettings={() => openSettingsAt('ai')}
+            hasWorkspace={!!currentRootPath}
+            rootPath={currentRootPath ?? ''}
+            rootName={currentRootPath ? (currentRootPath.split(/[\\/]/).filter(Boolean).pop() ?? '') : ''}
+            changes={gitStatus.files ?? []}
+            git={gitStatus}
+            onRemoteOpened={applyWorkspace}
+            runTarget={activeView?.path ? { path: activeView.path, language: activeView.language } : null}
+            files={files}
+            onOpenFile={(p) => { setAgentOpen(false); void openFileAt(/^([a-zA-Z]:|[\/])/.test(p) ? p : `${currentRootPath}/${p}`); }}
+          >
+            <AIAssistant
+              preferAgent
+              activeFile={activeView}
+              hasWorkspace={!!currentRootPath}
+              rootPath={currentRootPath}
+              onOpenFile={(p) => window.dispatchEvent(new CustomEvent('nova:aw-view', { detail: p }))}
+              onOpenSettings={() => { setAgentOpen(false); openSettingsAt('ai'); }}
+              onPickFolder={handleOpenFolderDialog}
+              onOpenRecent={(p) => void handleOpenRecent(p)}
+              onOpenRemote={() => window.dispatchEvent(new Event('nova:open-remote'))}
+              onOpenWsl={(d) => void handleOpenWsl(d)}
+            />
+          </AgentWindow>
+        </LazyPanel>
+      )}
 
       {histMenu && currentRootPath && gitStatus.isRepo && (
         <LazyPanel>
