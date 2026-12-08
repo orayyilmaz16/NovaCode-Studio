@@ -37,7 +37,6 @@
 - [improve] **Agent Window: üstteki karşılama kaldırıldı:** "Hadi üretelim" başlığı, logo ve son sohbetler kartları gitti; sohbet arayüzü ortada tek başına durur.
 - [improve] **Sohbet boş ekranı sade:** Oturum boşken ortada "Sıradaki hamle ne?" başlığı ve altında giriş kutusu görünür; hızlı öneri kartları kaldırıldı.
 - [feat] **Agent Window: SSH bağlantısı pencerenin içinde, sohbet merkezde ve özelleştirilebilir:** Uzak (SSH) bağlantı ekleme, bağlanma, parmak izi onayı ve klasör seçme artık IDE'ye yönlendirmeden Agent Window'un içinde yapılır; klasör açılınca ana pencere de aynı uzak çalışma alanına geçer. Sohbet arayüzü yenilendi: karşılamada son sohbetler kart olarak ortada (sabitlenenler önde), üstte sohbet yöneticisi (ara, ad ver, sabitle, sil, dışa aktar) ortalanmış sütunda. Yeni **Sohbeti özelleştir** paneli: genişlik (dar/geniş/tam), yazı boyutu, aralık, ileti biçimi (balon/düz) ve 6 vurgu rengi; tercihler yalnız bu cihazda saklanır. Mesaj, giriş kutusu, panel ve görünüm geçişlerine yaylanan animasyonlar eklendi (hareket azaltma tercihine uyar).
-
 - [fix] **Agent Window: görünürlük ve satır sayıları:** Otomasyonlar düğmesi sol şeritte "Yeni oturum"un hemen altına alındı. Uzak bağlantılar düğmesi, yeniden başlatılmamış uygulamada bile üst çubukta görünür (durum alınamazsa uyarı çıkar). Değişiklikler sekmesi her dosyada eklenen/silinen satırı (+12 −3), toplamı ve commitlerdeki satır sayısını gösterir; yeni `git:numstat` kanalı yalnız sayı döner (gizli ve ikili dosyalar sayılmaz).
 - [feat] **Agent Window: Otomasyonlar sekmesi, git durumu ve uzak bağlantılar:** Otomasyonlar sol şeritte ayrı bir görünüm düğmesidir (basınca ortada açılır). Değişiklikler sekmesi dal, push/pull farkı, "commit edilmedi/temiz" özetini, dosyaların eklendi/silindi/değişti/yeniden adlandırıldı/çakışma durumunu, hazırlandı–hazırlanmadı ayrımını ve son 5 commit'i gösterir. Üst çubuğa Uzak bağlantılar düğmesi geldi: kayıtlı SSH sunucularının ve etkin bağlantının durumunu (yalnız okunur; adres/kullanıcı/anahtar gösterilmez) listeler, "Bağlantıları yönet" ana pencerede Uzak Sunucu penceresini açar (parola ve parmak izi onayı orada kalır).
 - [feat] **Agent Window sağ panel: Plan, Tarayıcı, Terminal, Biten işlemler, Otomasyonlar:** Sağ panel (yanında ayrı dikey simge listesiyle) Plan (en son ajan görevinin canlı adımları, onay bekleyenler), Değişiklikler, Dosyalar, Tarayıcı (yalnız localhost/127.0.0.1, korumalı çerçeve; terminalde bulunan adres önerilir), Terminal (çalışma klasöründe kendi yerel terminali), Biten işlemler (tamamlanan araç çağrıları + otomasyon günlüğü) ve sekmelerini içerir. Otomasyonlar sol kenar çubuğundadır: kayıtlı ajan istemleri; elle, pencere açılınca, 15 dk, saatlik ya da günlük çalışır; normal ajan sohbeti açar, onay kuralları aynen geçerlidir. Veri yalnız bu cihazda.
@@ -61,13 +60,6 @@
 - [fix] **Başlık ölçüleri her modda aynı:** Tam ekran ve tarayıcıda başlık düğmeleri, menü ve pencere düğmeleri pencere modundaki ince ölçülerle gösterilir; küçült/büyüt/kapat düğmeleri arasına ekran genişliğine göre değişen boşluk eklendi.
 - [fix] **Başlık düğmeleri tam ekranda küçüldü:** Tam ekran ve tarayıcıda sağ üstteki düğmeler ve pencere düğmeleri daha küçük; üst, alt ve yanlarda eşit boşluk kalır.
 - [fix] **Başlık düğme grubu taşması:** Sağdaki gri düğme grupları ve pencere düğmeleri (küçült/büyüt/kapat) yuvarlak ve dış çerçeveden içeride durur; tam ekrandan çıkınca kompakt boyut doğru algılanır.
-- [fix] **Başlık sağ grubu hizası:** Klasör aç düğmesi sağ üstteki çerçevenin sol kenarına yapışıyordu; gruba iç boşluk eklendi.
-- [improve] **Düzeni özelleştir penceresi daha canlı:** Pencere yaylanarak açılıp yumuşakça kapanır, satırlar sırayla belirir, seçili satırda vurgu şeridi ve tik işaretinde pop animasyonu var; "azaltılmış hareket" ayarına uyar.
-- [improve] **Pasif satırlar koyu, YZ düğmesi yumuşak kapanır:** Düzeni özelleştir'de erişime kapalı satırlar artık koyu ve vurgusuz görünür. Başlıktaki yapay zekâ düğmesi kapatılırken genişliği, belirginliği ve simgesiyle birlikte küçülerek kaybolur, açılırken geri gelir.
-- [improve] **Arama kutusu ve YZ düğmesi yenilendi:** Başlıktaki hap üzerine gelince kenarlığı vurgu rengine döner, odakta halka çıkar, basınca hafifçe çöker. Arama simgesi yaylanarak büyür, geniş pencerede Ctrl P ipucu görünür. YZ düğmesi hover/basma/açık durumlarında yumuşak mavi dolgu ve simge hareketi alır.
-- [improve] **Arama hapı inceldi, panel ve palet animasyonlu:** Başlıktaki arama kutusu ve YZ düğmesi normal yüksekliğe indi. Arama kutusuna basınca komut paleti hapın bulunduğu yerden yanlara ve aşağı genişleyerek açılır, kenarlığı belirgindir. YZ ve önizleme paneli sağ kenardan kayarak girer.
-- [improve] **Boş ekran geçişi:** Proje açık değilken ortadaki logo ve düğmeler, yapay zekâ ya da önizleme paneli açılıp kapanınca yeni ortaya süzülür; açılışta öğeler sırayla belirir.
-- [improve] **Düzeni özelleştir arka planı açık:** Pencere açıkken arka plan bulanıklaşmaz ve karartılmaz; arkadaki uygulamaya tıklayabilirsin. Kapatmak için Esc ya da X.
 - [fix] **Başlık sağ kapsülü taşmıyor:** Tam ekranda ve tarayıcıda sağ üstteki düğme kapsülünün kenarlığı ve pencere denetimlerinin vurgusu dışarı taşıyordu; kapsül artık içeriği yuvarlak köşelerinde keser ve dar alanda başlıktan taşmaz.
 
 ### en
@@ -105,8 +97,6 @@
 - [improve] **Agent Window: top welcome removed:** The "Let’s cook" title, logo and recent-chat cards are gone; the chat sits alone in the center.
 - [improve] **Simpler empty chat:** An empty session shows a centered "What’s the move?" title with the input box below it; quick-suggestion cards were removed.
 - [feat] **Agent Window: SSH inside the window, chat in the center and customizable:** Adding a remote (SSH) connection, connecting, fingerprint approval and folder picking now happen inside the Agent Window instead of redirecting to the IDE; once a folder opens, the main window switches to the same remote workspace. The chat UI was refreshed: the welcome screen shows recent chats as centered cards (pinned first) and the chat manager (search, rename, pin, delete, export) sits in a centered column on top. New **Customize chat** panel: width (narrow/wide/full), text size, spacing, message style (bubble/flat) and 6 accent colors; preferences stay on this device only. Messages, the composer, panels and view switches got springy animations (respecting reduced motion).
-
-- [fix] **Agent Window: visibility and line counts:** The Automations button moved right under "New session" in the left rail. The Remote connections button now shows in the top bar even in an app that was not restarted (a warning appears if status is unavailable). The Changes tab shows added/removed lines per file (+12 −3), the total and per-commit line counts; the new `git:numstat` channel returns numbers only (secret and binary files are not counted).
 - [feat] **Agent Window: Automations tab, git status and remote connections:** Automations is now its own view button in the left rail (opens in the center). The Changes tab shows the branch, push/pull gap, a "uncommitted / clean" summary, per-file added/deleted/modified/renamed/conflict state, staged vs not staged, and the last 5 commits. A Remote connections button joined the top bar: it lists saved SSH servers and the active connection (read-only; no address/user/key shown), and "Manage connections" opens the Remote Server dialog in the main window (password and fingerprint approval stay there).
 - [feat] **Agent Window right panel: Plan, Browser, Terminal, Completed, Automations:** The right panel now has Plan (live steps of the latest agent task, pending approvals), Changes, Files, Browser (localhost/127.0.0.1 only, sandboxed frame; an address found in the terminal is suggested), Terminal (its own local terminal in the workspace), Completed (finished tool calls + automation log) tabs, switched from a separate vertical icon list beside it. Automations live in the left sidebar and are saved agent prompts that run manually, on window open, every 15 min, hourly or daily; they open a normal agent chat and your approval rules apply unchanged. Data stays on this device.
 - [feat] **Agent Window fast open and settings:** The window is prepared hidden after startup, opens instantly from the button and is hidden when closed. New Settings → AI → Agent Window group: keep ready in the background, always on top, show the title bar button. The first paint no longer waits for the file tree and git status.
@@ -130,13 +120,42 @@
 - [fix] **Title-bar buttons smaller in full screen:** In full screen and the browser the top-right buttons and window buttons are smaller, with equal spacing above, below and at the sides.
 - [fix] **Title-bar button group overflow:** Added spacing between the gray button groups and the inset, rounded window buttons and the outer frame; spacing between the gray button group and the outer frame; compact size is now detected correctly when leaving full screen.
 - [fix] **Title bar right group alignment:** The Open folder button sat flush against the left edge of the top-right frame; padding was added to the group.
-- [improve] **Livelier Customize layout dialog:** It springs open and fades out smoothly, rows appear in sequence, the selected row gets an accent bar and checkmarks pop in; respects "reduce motion".
-- [improve] **Dark disabled rows, smoother AI button hide:** Unavailable rows in Customize layout now look dark and without highlight. The title bar AI button shrinks, fades and spins its icon away when turned off, and returns the same way.
-- [improve] **Refreshed search box and AI button:** The title bar pill's border turns to the accent on hover, shows a ring on focus and dips slightly on press. The search icon springs larger, and a Ctrl P hint shows on wide windows. The AI button gets a soft blue fill and icon motion on hover, press and active.
-- [improve] **Slimmer search pill, animated panel and palette:** The title bar search box and AI button are back to a normal height. Clicking search expands the command palette from the pill sideways and down with a clear border. The AI and preview panels slide in from the right edge.
-- [improve] **Empty screen transition:** With no project open, the centered logo and buttons glide to the new center when the AI or preview panel opens or closes, and items fade in one after another.
-- [improve] **Customize layout keeps the background clear:** The background is no longer blurred or dimmed while the dialog is open, and you can click the app behind it. Close with Esc or X.
-- [fix] **Title bar right capsule no longer overflows:** In full screen and in the browser, the top-right button capsule's border and the window control highlights spilled outside; the capsule now clips its content to the rounded corners and stays within the title bar on narrow widths.
+
+## 1.20.1 - 07.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Bağımlılıklar güncellendi:** lucide-react 1.85.0 → 1.87.0, material-icon-theme 5.40.0 → 5.41.0.
+
+### English
+#### Improvements
+- **Dependencies updated:** lucide-react 1.85.0 → 1.87.0, material-icon-theme 5.40.0 → 5.41.0.
+
+## 1.20.0 - 07.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Düzeltmeler
+- **Başlık sağ grubu hizası:** Klasör aç düğmesi sağ üstteki çerçevenin sol kenarına yapışıyordu; gruba iç boşluk eklendi.
+
+#### İyileştirmeler
+- **Düzeni özelleştir penceresi daha canlı:** Pencere yaylanarak açılıp yumuşakça kapanır, satırlar sırayla belirir, seçili satırda vurgu şeridi ve tik işaretinde pop animasyonu var; "azaltılmış hareket" ayarına uyar.
+- **Pasif satırlar koyu, YZ düğmesi yumuşak kapanır:** Düzeni özelleştir'de erişime kapalı satırlar artık koyu ve vurgusuz görünür. Başlıktaki yapay zekâ düğmesi kapatılırken genişliği, belirginliği ve simgesiyle birlikte küçülerek kaybolur, açılırken geri gelir.
+- **Arama kutusu ve YZ düğmesi yenilendi:** Başlıktaki hap üzerine gelince kenarlığı vurgu rengine döner, odakta halka çıkar, basınca hafifçe çöker. Arama simgesi yaylanarak büyür, geniş pencerede Ctrl P ipucu görünür. YZ düğmesi hover/basma/açık durumlarında yumuşak mavi dolgu ve simge hareketi alır.
+- **Arama hapı inceldi, panel ve palet animasyonlu:** Başlıktaki arama kutusu ve YZ düğmesi normal yüksekliğe indi. Arama kutusuna basınca komut paleti hapın bulunduğu yerden yanlara ve aşağı genişleyerek açılır, kenarlığı belirgindir. YZ ve önizleme paneli sağ kenardan kayarak girer.
+- **Boş ekran geçişi:** Proje açık değilken ortadaki logo ve düğmeler, yapay zekâ ya da önizleme paneli açılıp kapanınca yeni ortaya süzülür; açılışta öğeler sırayla belirir.
+- **Düzeni özelleştir arka planı açık:** Pencere açıkken arka plan bulanıklaşmaz ve karartılmaz; arkadaki uygulamaya tıklayabilirsin. Kapatmak için Esc ya da X.
+
+### English
+#### Fixes
+- **Title bar right group alignment:** The Open folder button sat flush against the left edge of the top-right frame; padding was added to the group.
+
+#### Improvements
+- **Livelier Customize layout dialog:** It springs open and fades out smoothly, rows appear in sequence, the selected row gets an accent bar and checkmarks pop in; respects "reduce motion".
+- **Dark disabled rows, smoother AI button hide:** Unavailable rows in Customize layout now look dark and without highlight. The title bar AI button shrinks, fades and spins its icon away when turned off, and returns the same way.
+- **Refreshed search box and AI button:** The title bar pill's border turns to the accent on hover, shows a ring on focus and dips slightly on press. The search icon springs larger, and a Ctrl P hint shows on wide windows. The AI button gets a soft blue fill and icon motion on hover, press and active.
+- **Slimmer search pill, animated panel and palette:** The title bar search box and AI button are back to a normal height. Clicking search expands the command palette from the pill sideways and down with a clear border. The AI and preview panels slide in from the right edge.
+- **Empty screen transition:** With no project open, the centered logo and buttons glide to the new center when the AI or preview panel opens or closes, and items fade in one after another.
+- **Customize layout keeps the background clear:** The background is no longer blurred or dimmed while the dialog is open, and you can click the app behind it. Close with Esc or X.
 
 ## 1.19.13 - 07.12.2026
 <!-- level: patch -->
