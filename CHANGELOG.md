@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Agent Window: kenar çubuğu simgesi ve alt terminal:** Üst çubukta sağ panel düğmesi artık kenar çubuğu simgesi taşır. Yanına Terminal düğmesi eklendi: sohbetin altında aşağı doğru yumuşakça açılır, oturum kapatılıp açılsa da sürer. Terminal sağ panel sekmelerinden çıktı.
 - [improve] **Agent Window düğmesi her zaman görünür:** Üst çubuktaki Agent Window düğmesi için klasör açma şartı kalktı; klasör açılmadan da görünür ve açılır. Düğme yine ayarlardan gizlenebilir.
 - [improve] **Agent Window yan çubuğu editör tarzı:** Sağdaki simge listesi VS Code etkinlik çubuğu gibi oldu: daha büyük ve belirgin simgeler, etkin sekmede yan gösterge çizgisi ve vurgulu simge, Tarayıcı/Terminal öncesinde ayraç, değişiklik sayısı rozeti. Panel başlığı editör kenar çubuğu başlığı gibi (simge, büyük harfli başlık, sayı, kapat düğmesi); sekme değişince içerik yumuşakça belirir.
 - [improve] **Agent Window: üst çubuk ve sol şerit birleşik:** Sol şerit artık ayrı kart değil, üst çubukla aynı koyu gri zeminde (L biçiminde tek yüzey). Şerit açılıp kapanırken orta sohbet kartı yerini genişleyerek kaplar. Dar pencerede şerit yine kart görünümlü çekmece olur.
@@ -58,6 +59,7 @@
 
 ### en
 
+- [improve] **Agent Window: sidebar icon and bottom terminal:** The right panel button in the top bar now uses a sidebar icon. A new Terminal button next to it opens a terminal that slides down below the chat; the session survives closing and reopening. Terminal is no longer a right panel tab.
 - [improve] **Agent Window button always visible:** The Agent Window button in the title bar no longer requires an open folder; it shows and opens without one. It can still be hidden in settings.
 - [improve] **Agent Window side bar, editor style:** The icon list on the right now works like the VS Code activity bar: larger, clearer icons, a side indicator and accent icon on the active tab, a divider before Browser/Terminal and a changes badge. The panel header looks like an editor side bar title (icon, uppercase title, count, close button), and content fades in when you switch tabs.
 - [improve] **Agent Window: top bar and left rail merged:** The left rail is no longer a separate card; it shares the top bar's dark gray surface (one L-shaped surface). When the rail opens or closes, the chat card grows to take its place. In narrow windows the rail is still a card-style drawer.

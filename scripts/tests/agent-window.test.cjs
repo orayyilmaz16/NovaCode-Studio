@@ -124,7 +124,8 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   const ai = read('src/components/AIAssistant.tsx');
   const usedP = [...panes.matchAll(/\bt\('(\w+)'\)/g)].map((m) => m[1]);
   ok(usedP.every((k) => keys.includes(k) || otherSrc.includes('  ' + k + ': {')), 'AgentSidePanes: kullanılan tüm anahtarlar tanımlı', usedP.filter((k) => !keys.includes(k) && !otherSrc.includes('  ' + k + ': {')).join());
-  ok(['plan', 'browser', 'terminal'].every((k) => comp.includes("'" + k + "'")) && /<AutomationsPane/.test(comp), 'AgentWindow: yeni sekmeler (sağ simge şeridi) ve sol Otomasyonlar bağlı');
+  ok(['plan', 'browser'].every((k) => comp.includes("'" + k + "'")) && /<AutomationsPane/.test(comp), 'AgentWindow: yeni sekmeler (sağ simge şeridi) ve sol Otomasyonlar bağlı');
+  ok(/aw-term/.test(comp) && /toggleTerm/.test(comp) && !/tab === 'terminal'/.test(comp), 'AgentWindow: terminal üst çubuktan açılan alt çekmece (sağ sekme değil)');
   const ai0 = read('src/components/AIAssistant.tsx');
   ok(!/function ModeSwitch|<ModeSwitch/.test(comp), 'AgentWindow: Sohbet/Ajan anahtarı yok (ajan tabanlı)');
   ok(!/'done'/.test(comp) && /<DonePane/.test(comp), 'Biten işlemler sağ sekmede değil, sol şeritte');

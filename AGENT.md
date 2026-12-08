@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (62): Agent Window üst çubuk: sağ panel düğmesi `PanelRightOpen`, yanına Terminal düğmesi; terminal sohbet kartı altında aşağı açılan `aw-term` çekmecesi (`AgentWindow.tsx`), sağ panel `terminal` sekmesi kaldırıldı. tsc + agent-window testi temiz, görsel doğrulama yok.
 - 08.12.2026 (61): Agent Window sağ yan çubuk editör tarzı: `.aw-act` (19 px simge, etkin: `::before` yan gösterge `--ease-spring`, indigo simge, `aria-selected`), nav `w-12`, Plan/Değişiklikler/Dosyalar | Tarayıcı/Terminal arası ayraç; panel başlığı `h-10` simge + büyük harfli başlık + değişiklik sayısı + kapat; içerik `key={tab}` + `aw-view` ile geçişli. Tailwind kullanılmayan tema değişkenleri atılabildiği için `.aw-act` renkleri `var(--color-x, #hex)` yedekli. tsc + build + testler temiz, elle görsel doğrulama yok.
 - 08.12.2026 (61): Agent Window üst çubuk düğmesi klasör açık olmadan da görünür (`App.tsx` `agentButtonVisible` = `aiButtonVisible && agentWinButton`). tsc temiz, elle görsel doğrulama yok.
 - 08.12.2026 (60): Agent Window sol şerit kart olmaktan çıktı: üst çubukla aynı `--aw-bg` zemininde (L biçimli birleşik yüzey), orta kart tek yuvarlak kart; kapanınca genişlik geçişiyle orta kart yerini alır (`AgentWindow.tsx` sol `aside` `aw-card`/`me-2` kaldırıldı, iç dolgu `@4xl:p-0 pb-1 pe-2`). `style.css`: dar pencerede (`<896px`) `.aw-rail-l` kart görünümü alır. tsc + build + testler temiz, elle görsel doğrulama yok.

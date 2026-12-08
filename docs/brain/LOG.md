@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 12:05 · auto/20261207-092529
+<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (2): `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 12:02 · auto/20261207-092529
 <!-- sig:c3JjL0FwcC50c3gsfCxBR0VOVC5tZCxDSEFOR0VM -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -275,10 +282,3 @@
 - Kod (3): `scripts/check-version.mjs`, `src/services/monacoShim.ts`, `src/types.ts`
 - Belge (2): `AGENT.md`, `docs/brain/DECISIONS.md`
 - Durum: ⚠ eksik belge: CHANGELOG.md
-
-## 06.12.2026 20:48 · auto/20261206-171537
-<!-- sig:c2NyaXB0cy9vYnNpZGlhbi1jaGVjay5tanMsfCxB -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `scripts/obsidian-check.mjs`
-- Belge (1): `AGENT.md`
-- Durum: ✓ belgelendi
