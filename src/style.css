@@ -1479,3 +1479,12 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 @container herozone (max-height: 270px) { .aw-hero { zoom: 0.82; } .aw-herozone { gap: 1rem; padding-bottom: 1rem; } }
 @container herozone (max-height: 210px) { .aw-hero { zoom: 0.66; } }
 @container herozone (max-height: 160px) { .aw-hero { display: none !important; } .aw-herozone { gap: 0.5rem; padding-bottom: 0.75rem; } }
+
+/* Agent Window dosya görüntüleyici: sekme açılışı ve bölme girişi (editör hissi; hareket jetonları) */
+@keyframes awTabIn { from { opacity: 0; transform: translateY(-4px) scale(0.96); max-width: 0; } to { opacity: 1; transform: none; max-width: 12rem; } }
+.aw-tab-in { animation: awTabIn var(--dur-base) var(--ease-out-soft) both; }
+@keyframes awSplitIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.aw-split-in { animation: awSplitIn var(--dur-slow) var(--ease-out-soft) both; }
+:dir(rtl) .aw-split-in { animation-name: awSplitInRtl; }
+@keyframes awSplitInRtl { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .aw-tab-in, .aw-split-in { animation: none !important; } }

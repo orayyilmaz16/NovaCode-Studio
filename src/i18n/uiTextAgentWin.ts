@@ -515,10 +515,10 @@ export const AGENT_WIN_TEXT = {
     tr: "Varsayılan profil", en: "Default profile", de: "Standardprofil", ru: "Профиль по умолчанию", ar: "الملف الشخصي الافتراضي", es: "Perfil predeterminado", fr: "Profil par défaut", az: "Susmaya görə profil"
   },
   agentWinViewFile: {
-    tr: "Dosya", en: "File", de: "Datei", ru: "Файл", ar: "الملف", es: "Archivo", fr: "Fichier", az: "Fayl"
+    tr: "Tüm kod", en: "Full code", de: "Gesamter Code", ru: "Весь код", ar: "الكود كاملاً", es: "Código completo", fr: "Code complet", az: "Bütün kod"
   },
   agentWinViewDiff: {
-    tr: "Fark", en: "Diff", de: "Diff", ru: "Diff", ar: "الفروق", es: "Diferencias", fr: "Diff", az: "Fərq"
+    tr: "Değişiklikler", en: "Changes", de: "Änderungen", ru: "Изменения", ar: "التغييرات", es: "Cambios", fr: "Modifications", az: "Dəyişikliklər"
   },
   agentWinViewEditor: {
     tr: "Editörde aç", en: "Open in editor", de: "Im Editor öffnen", ru: "Открыть в редакторе", ar: "فتح في المحرر", es: "Abrir en el editor", fr: "Ouvrir dans l'éditeur", az: "Redaktorda aç"
@@ -540,6 +540,15 @@ export const AGENT_WIN_TEXT = {
   },
   agentWinViewNoDiff: {
     tr: "Fark yok.", en: "No differences.", de: "Keine Unterschiede.", ru: "Различий нет.", ar: "لا توجد فروق.", es: "Sin diferencias.", fr: "Aucune différence.", az: "Fərq yoxdur."
+  },
+  agentWinViewSplit: {
+    tr: "Görüntüleyiciyi böl", en: "Split viewer", de: "Ansicht teilen", ru: "Разделить просмотр", ar: "تقسيم العارض", es: "Dividir visor", fr: "Diviser la vue", az: "Görüntüləyicini böl"
+  },
+  agentWinViewCloseAll: {
+    tr: "Tüm sekmeleri kapat", en: "Close all tabs", de: "Alle Tabs schließen", ru: "Закрыть все вкладки", ar: "إغلاق كل علامات التبويب", es: "Cerrar todas las pestañas", fr: "Fermer tous les onglets", az: "Bütün sekmələri bağla"
+  },
+  agentWinViewer: {
+    tr: "Dosya görüntüleyici", en: "File viewer", de: "Dateiansicht", ru: "Просмотр файлов", ar: "عارض الملفات", es: "Visor de archivos", fr: "Visionneuse de fichiers", az: "Fayl görüntüləyici"
   },
   agentWinTermNeedFolder: {
     tr: "Terminal için önce bir klasör aç.", en: "Open a folder first to use the terminal.", de: "Öffne zuerst einen Ordner, um das Terminal zu nutzen.", ru: "Сначала откройте папку, чтобы использовать терминал.", ar: "افتح مجلدًا أولًا لاستخدام الطرفية.", es: "Abre primero una carpeta para usar el terminal.", fr: "Ouvrez d’abord un dossier pour utiliser le terminal.", az: "Terminal üçün əvvəlcə qovluq açın.",

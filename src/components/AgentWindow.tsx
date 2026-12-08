@@ -194,8 +194,10 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
     const staged = !!c && !!c.index && !c.worktree;
     if (narrow()) setLeft(false);
     setVtabs((v) => (v.some((x) => x.path === abs) ? v.map((x) => (x.path === abs ? { ...x, changed, staged } : x)) : [...v, { path: abs, mode: changed ? 'diff' : 'file', staged, changed }]));
-    setVact(abs); setVnonce((n) => n + 1); setRight(true); save(RIGHT_KEY, true);
+    if (narrow()) setRight(false);
+    setVact(abs); setVnonce((n) => n + 1);
   };
+  const closeAllViews = () => { setVtabs([]); setVact(''); };
   const closeView = (p: string) => setVtabs((v) => { const n = v.filter((x) => x.path !== p); if (vact === p) setVact(n[n.length - 1]?.path ?? ''); return n; });
   useEffect(() => {
     const h = (e: Event) => { const p = (e as CustomEvent<string>).detail; if (typeof p === 'string') openView(p); };
@@ -220,7 +222,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   useAutomationScheduler(hasWorkspace);
   const openChatFromPane = (id: string) => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id })); };
   const wideTab = tab === 'browser';
-  const wideRail = wideTab || vtabs.length > 0;
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
   const model = String(useSettingValue('aiAgentModel') || '');
   const autonomy = String(useSettingValue('aiAgentAutonomy') || 'ask');
@@ -291,7 +292,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
         </div>
 
         <div className="aw-body relative flex flex-1 min-h-0 p-2 pt-0">
-          <div className="aw-scrim @4xl:hidden absolute inset-0 z-10 rounded-[var(--aw-r)] bg-black/40" data-show={left || right} onClick={() => { setLeft(false); setRight(false); }} aria-hidden />
+          <div className="aw-scrim @4xl:hidden absolute inset-0 z-10 rounded-[var(--aw-r)] bg-black/40" data-show={left || right || vtabs.length > 0} onClick={() => { setLeft(false); setRight(false); closeAllViews(); }} aria-hidden />
 
           {/* Sol gezinme */}
           <aside
@@ -437,15 +438,24 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
             </div>
           )}
 
+          {/* Dosya/fark görüntüleyici: sohbet ile sağ panel arasında editör gibi ayrı bölme; sekme açılınca genişler, kapanınca kapanır */}
+          <aside aria-label={t('agentWinViewer')} data-open={vtabs.length > 0}
+            className="aw-rail aw-rail-r aw-viewer absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(560px,92%)] @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem] min-w-0 shrink-0 aw-card ms-2">
+            <div className="aw-rail-in h-full w-[min(560px,92vw)] max-w-full @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem]">
+              {vtabs.length > 0 && <AgentFileView root={rootPath} tabs={vtabs} active={vact} nonce={vnonce} onSelect={setVact} onClose={closeView} onCloseAll={closeAllViews}
+                onMode={(p, m) => setVtabs((v) => v.map((x) => (x.path === p ? { ...x, mode: m } : x)))} onOpenEditor={(p) => { afterNav(); onOpenFile(p); }} />}
+            </div>
+          </aside>
+
           {/* Sağ panel: Değişiklikler / Dosyalar */}
           <aside
             aria-label={t('agentWinSide')}
             data-open={right}
-            className={`aw-rail aw-rail-r absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideRail ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
+            className={`aw-rail aw-rail-r absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
           >
-            <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideRail ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} flex flex-col`}>
+            <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} flex flex-col`}>
               <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
-              <div key={tab} className={`aw-view min-h-0 min-w-0 ${vtabs.length ? 'flex-[2]' : 'flex-1'} ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
+              <div key={tab} className={`aw-view min-h-0 min-w-0 flex-1 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
                 {tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
                 {tab === 'browser' && <BrowserPane suggested={term.url} />}
                 {tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} />}
@@ -458,12 +468,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                     </>
                 )}
               </div>
-              {vtabs.length > 0 && (
-                <div className="aw-view flex-[3] min-h-0 min-w-0 border-t border-white/[0.08]">
-                  <AgentFileView root={rootPath} tabs={vtabs} active={vact} nonce={vnonce} onSelect={setVact} onClose={closeView}
-                    onMode={(p, m) => setVtabs((v) => v.map((x) => (x.path === p ? { ...x, mode: m } : x)))} onOpenEditor={(p) => { afterNav(); onOpenFile(p); }} />
-                </div>
-              )}
             </div>
           </aside>
 

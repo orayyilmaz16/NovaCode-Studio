@@ -156,7 +156,7 @@ Kurallar:
 
 ## Durum
 - 08.12.2026 (64): Karşılama şeması kısa pencerede taşıyordu; `.aw-herozone` yükseklik kapsayıcısı ile küçülür/gizlenir. Test: terminal-menu.
-- 08.12.2026 (64): Agent Window dosya/fark görüntüleyici: yeni `AgentFileView.tsx`; `AgentWindow.openView` + `nova:aw-view` olayı, sağ panelde alt bölme sekmeleri (editöre gitmez, "Editörde aç" düğmesi var). Okuma `fs:readFile`/`git:diffFile` ile, yeni IPC yok. 9 yeni i18n anahtarı (8 dil). tsc + agent-window testi temiz, görsel doğrulama yok.
+- 08.12.2026 (64): Agent Window dosya görüntüleyici sağ panel alt bölmesinden çıkıp sohbet ile sağ panel arasında ayrı editör bölmesi oldu (`aside.aw-viewer`): animasyonlu sekme şeridi, ikiye bölme, değişen dosyada tüm kod + satır içi yeşil/kırmızı + sol çubuk + sağ cetvel, Değişiklikler katlı görünüm. Yeni IPC yok, 5 i18n anahtarı eklendi/güncellendi (8 dil). tsc + agent-window testi temiz, görsel doğrulama yok.
 - 08.12.2026 (63): `PopupMenu` konum hatası: animasyonlu scale yüzünden eksik ölçü; `scrollHeight`+resize+maxHeight ile düzeltildi. Test: terminal-menu.
 - 08.12.2026 (62): Karşılama şeması iki bağımsız kart (`EditorCard`/`AgentCard`, `useTilt`, `.aw-hero-*` CSS). Test: terminal-menu, location-picker.
 - 08.12.2026 (61): Sağ panel başlığı `PaneSwitcher.tsx` ile açılır liste + ✕ Kapat. Test: terminal-menu.
