@@ -4,6 +4,8 @@
 
 ### tr
 
+- [improve] **Dosya görüntüleyicide sözdizimi renkleri:** Açılan kod artık dile göre renklenir (anahtar sözcük, metin, sayı, tür, fonksiyon, etiket, yorum); renkler tema değişkenlerinden geldiği için koyu/açık temayla birlikte değişir. Girinti kılavuzları dosyanın girinti adımına göre çizilir, sekmeler hizalanır; satır kaydırma düğmesi ve dil etiketi eklendi. Değişen dosyada silinen satırlar da eski sürümün sözdizimiyle renklenir.
+
 - [feat] **Agent Window'da editör gibi dosya görüntüleyici:** Sohbetteki dosya bağlantıları, Plan, Biten işlemler, Dosyalar ve Değişiklikler artık editöre göndermez; sohbet ile sağ panelin arasında ayrı bir bölmede açılır. Birden çok dosya açınca editör gibi sekme şeridi (animasyonlu açılış), yan yana bölme ve sekme geçiş efekti gelir. Değişen dosyada kodun tamamı görünür; eklenen satırlar yeşil, silinenler kırmızı, sol kenarda renkli çubuk ve sağ kenarda değişiklik cetveli (tıklayınca oraya kayar). "Değişiklikler" görünümü yalnız farkları gösterir. "Editörde aç" eski davranışı verir.
 - [fix] **Karşılama şeması kısa pencerede sığar:** Şema artık bulunduğu alanın yüksekliğine göre küçülür (270 px altı %82, 210 px altı %66) ve çok kısa alanda gizlenir; üstten kırpılma ve yazma alanıyla çakışma giderildi. Başlık her zaman görünür.
 - [fix] **Terminal açılır listeleri ekrana sığar:** Profil ve "…" menüleri giriş animasyonu yüzünden eksik ölçülüp alt kenardan taşıyordu; artık gerçek yükseklikle konumlanır, pencere küçülünce yeniden yerleşir ve ekrana sığmayan kısım içeride kayar.
@@ -63,6 +65,8 @@
 - [fix] **Başlık sağ kapsülü taşmıyor:** Tam ekranda ve tarayıcıda sağ üstteki düğme kapsülünün kenarlığı ve pencere denetimlerinin vurgusu dışarı taşıyordu; kapsül artık içeriği yuvarlak köşelerinde keser ve dar alanda başlıktan taşmaz.
 
 ### en
+
+- [improve] **Syntax colors in the file viewer:** Opened code is now colored by language (keywords, strings, numbers, types, functions, tags, comments); colors come from theme variables, so they follow the dark/light theme. Indent guides follow the file's indent step and tabs line up; a wrap-lines button and a language label were added. In a changed file, removed lines are colored with the old version's syntax too.
 
 - [feat] **Editor-style file viewer in the Agent Window:** File links in chat, Plan, Completed actions, Files and Changes no longer send you to the editor; they open in a separate pane between the chat and the right panel. Opening several files gives an editor-style tab strip (animated open), side-by-side split and a tab switch effect. A changed file shows the whole code; added lines are green, removed red, with a colored bar on the left and a change ruler on the right (click to jump). The "Changes" view shows only the differences. "Open in editor" keeps the old behavior.
 - [fix] **Welcome diagram fits short windows:** The diagram now scales with the height of its area (82% under 270 px, 66% under 210 px) and hides when very short; top clipping and overlap with the composer are gone. The title always stays visible.

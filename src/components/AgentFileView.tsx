@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Columns2, ExternalLink, Loader2, X } from 'lucide-react';
+import { Columns2, ExternalLink, Loader2, WrapText, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
+import { loader } from '@monaco-editor/react';
 import { FileTypeIcon } from './FileTypeIcon';
+import { languageFromName, languageLabel } from '../services/lang';
 
 // Agent Window sağ panelinin alt bölmesi: açılan dosyalar ve farklar editöre gitmeden, salt okunur sekmelerde görünür.
 // Okuma ana süreçteki `fs:readFile` (çalışma klasörü doğrulaması) ve `git:diffFile` ile yapılır; içerik yalnız bu bilgisayarda kalır.
@@ -42,7 +44,91 @@ function lineDiff(a: string, b: string): DiffRow[] | null {
   return out;
 }
 
-type Loaded = { kind: 'text'; text: string } | { kind: 'diff'; rows: DiffRow[] } | { kind: 'err'; msg: string };
+// ---------------------------------------------------------------- Sözdizimi
+// Renklendirme Monaco'nun kendi tokenizer'ıyla (yerel ./vs dosyaları, ek paket yok); renkler uygulamanın --ansi-N değişkenlerinden gelir,
+// bu yüzden koyu/açık temayla birlikte değişir. Monaco yüklenemezse düz metin gösterilir.
+type Tok = { s: string; c: string };
+const kindOf = (type: string) => {
+  const t = type.toLowerCase();
+  if (t.includes('comment')) return 'cm';
+  if (t.includes('regexp')) return 're';
+  if (t.includes('string') || t.includes('attribute.value')) return 'st';
+  if (t.includes('number') || t.includes('constant') || t.includes('hex') || t.includes('float')) return 'nu';
+  if (t.includes('keyword') || t.includes('storage') || t.includes('directive')) return 'kw';
+  if (t.includes('type') || t.includes('class') || t.includes('interface') || t.includes('namespace') || t.includes('struct') || t.includes('enum')) return 'ty';
+  if (t.includes('function') || t.includes('predefined') || t.includes('method')) return 'fn';
+  if (t.includes('tag') || t.includes('metatag')) return 'tg';
+  if (t.includes('attribute')) return 'at';
+  if (t.includes('operator') || t.includes('delimiter') || t.includes('bracket')) return 'op';
+  return '';
+};
+
+async function tokenizeText(text: string, lang: string): Promise<Tok[][] | null> {
+  if (!lang || lang === 'plaintext' || text.length > 600_000) return null;
+  try {
+    const m = (await loader.init()) as typeof import('monaco-editor');
+    await m.editor.colorize('', lang, {}); // dilin kaynağını yükletir (tembel yüklenir)
+    const lines = text.split('\n');
+    const raw = m.editor.tokenize(text, lang);
+    return raw.map((toks, i) => {
+      const line = lines[i] ?? '';
+      const out: Tok[] = [];
+      toks.forEach((tk, k) => {
+        const end = k + 1 < toks.length ? toks[k + 1].offset : line.length;
+        if (end > tk.offset) out.push({ s: line.slice(tk.offset, end), c: kindOf(tk.type) });
+      });
+      return out;
+    });
+  } catch { return null; }
+}
+
+function useTokens(text: string | undefined, lang: string): Tok[][] | null {
+  const [res, setRes] = useState<{ k: string; v: Tok[][] | null } | null>(null);
+  const k = `${lang}|${text?.length ?? -1}|${text?.slice(0, 64) ?? ''}|${text?.slice(-64) ?? ''}`;
+  useEffect(() => {
+    if (text === undefined) return;
+    let live = true;
+    void tokenizeText(text, lang).then((v) => { if (live) setRes({ k, v }); });
+    return () => { live = false; };
+  }, [k]); // eslint-disable-line react-hooks/exhaustive-deps
+  return res && res.k === k ? res.v : null;
+}
+
+/** Girinti birimi: dosyada en sık görülen girinti adımı (2/4); sekme için 4. Girinti kılavuzları buna göre çizilir. */
+function indentUnit(lines: string[]): number {
+  const cnt = new Map<number, number>();
+  let prev = 0;
+  for (const l of lines.slice(0, 600)) {
+    const m = /^ +/.exec(l);
+    const n = m ? m[0].length : 0;
+    if (l.trim() && n > prev && n - prev <= 8) cnt.set(n - prev, (cnt.get(n - prev) ?? 0) + 1);
+    if (l.trim()) prev = n;
+  }
+  let best = 4; let bc = 0;
+  for (const [u, c] of cnt) if (c > bc && u >= 2) { best = u; bc = c; }
+  return best;
+}
+
+function Code({ text, toks, unit }: { text: string; toks?: Tok[]; unit: number }) {
+  const lead = /^[ \t]*/.exec(text)?.[0].length ?? 0;
+  const rest: React.ReactNode[] = [];
+  if (toks && toks.length) {
+    let pos = 0;
+    toks.forEach((tk, i) => {
+      const a = Math.max(pos, lead); const b = pos + tk.s.length;
+      if (b > a) { const seg = tk.s.slice(a - pos); rest.push(tk.c ? <span key={i} className={`tk-${tk.c}`}>{seg}</span> : seg); }
+      pos = b;
+    });
+  } else rest.push(text.slice(lead));
+  return (
+    <>
+      {lead > 0 && <span className="tk-ind" style={{ ['--u' as string]: `${unit}ch` }}>{text.slice(0, lead)}</span>}
+      {rest}{text.length === 0 && ' '}
+    </>
+  );
+}
+
+type Loaded = { kind: 'text'; text: string } | { kind: 'diff'; rows: DiffRow[]; orig: string; mod: string } | { kind: 'err'; msg: string };
 
 function useContent(root: string, tab: ViewTab | undefined, nonce: number): Loaded | null {
   const [res, setRes] = useState<{ key: string; v: Loaded } | null>(null);
@@ -59,7 +145,7 @@ function useContent(root: string, tab: ViewTab | undefined, nonce: number): Load
           if (!r.success) return done({ kind: 'err', msg: t('agentWinViewFail') });
           if (r.tooLarge) return done({ kind: 'err', msg: t('agentWinViewTooLarge') });
           const rows = lineDiff(r.original ?? '', r.modified ?? '');
-          return rows ? done({ kind: 'diff', rows }) : done({ kind: 'err', msg: t('agentWinViewTooLarge') });
+          return rows ? done({ kind: 'diff', rows, orig: r.original ?? '', mod: r.modified ?? '' }) : done({ kind: 'err', msg: t('agentWinViewTooLarge') });
         }
         const r = await api?.readFile?.(absOf(root, tab.path));
         if (typeof r === 'string') return done({ kind: 'text', text: r });
@@ -74,17 +160,19 @@ function useContent(root: string, tab: ViewTab | undefined, nonce: number): Load
 
 const mono = 'font-mono text-[12px] leading-[1.55]';
 
-function Lines({ text }: { text: string }) {
+function Lines({ text, lang, wrap }: { text: string; lang: string; wrap: boolean }) {
   const lines = useMemo(() => text.split('\n'), [text]);
   const cut = lines.length > MAX_LINES;
   const shown = cut ? lines.slice(0, MAX_LINES) : lines;
+  const toks = useTokens(cut ? shown.join('\n') : text, lang);
+  const unit = useMemo(() => indentUnit(shown), [shown]);
   const wd = String(shown.length).length;
   return (
-    <div className={`${mono} min-w-max py-1`} dir="ltr">
+    <div className={`${mono} ${wrap ? '' : 'min-w-max'} py-1`} dir="ltr">
       {shown.map((l, i) => (
         <div key={i} className="flex">
           <span className="sticky start-0 shrink-0 select-none pe-3 ps-2 text-end text-zinc-600 bg-nv-side" style={{ minWidth: `${wd + 2}ch` }}>{i + 1}</span>
-          <span className="whitespace-pre pe-4 text-zinc-300">{l || ' '}</span>
+          <span className={`${wrap ? 'whitespace-pre-wrap break-all min-w-0' : 'whitespace-pre'} pe-4 text-zinc-300 tk-line`}><Code text={l} toks={toks?.[i]} unit={unit} /></span>
         </div>
       ))}
       {cut && <div className="px-3 py-1 text-zinc-500">{t('agentWinViewCut').replace('{n}', String(MAX_LINES))}</div>}
@@ -95,7 +183,10 @@ function Lines({ text }: { text: string }) {
 const EMPTY_ROWS: DiffRow[] = [];
 
 /** Kodun tamamı (fold=false) ya da yalnız değişiklikler + 3 satır bağlam (fold=true). Eklenen satır yeşil, silinen kırmızı, sol kenarda renkli çubuk. */
-function DiffLines({ rows, fold }: { rows: DiffRow[]; fold: boolean }) {
+function DiffLines({ rows, fold, orig, mod, lang, wrap }: { rows: DiffRow[]; fold: boolean; orig: string; mod: string; lang: string; wrap: boolean }) {
+  const tm = useTokens(mod, lang);
+  const to = useTokens(rows.some((r) => r.k === '-') ? orig : undefined, lang);
+  const unit = useMemo(() => indentUnit(mod.split('\n')), [mod]);
   const changedAny = rows.some((r) => r.k !== ' ');
   const keep = useMemo(() => {
     const k = new Set<number>();
@@ -109,18 +200,18 @@ function DiffLines({ rows, fold }: { rows: DiffRow[]; fold: boolean }) {
   lim.forEach((r, i) => {
     if (fold && !keep.has(i)) { if (!gap) { out.push(<div key={`g${i}`} className="px-3 text-zinc-600 select-none">⋯</div>); gap = true; } return; }
     gap = false;
-    const cls = r.k === '+' ? 'bg-emerald-500/15 text-emerald-100 border-emerald-400' : r.k === '-' ? 'bg-rose-500/15 text-rose-100 border-rose-400' : 'text-zinc-300 border-transparent';
+    const cls = r.k === '+' ? 'bg-emerald-500/15 border-emerald-400' : r.k === '-' ? 'bg-rose-500/15 border-rose-400' : 'text-zinc-300 border-transparent';
     out.push(
       <div key={i} data-row={i} className={`flex border-s-2 ${cls}`}>
         <span className="shrink-0 w-10 select-none pe-1.5 text-end text-zinc-600">{r.a ?? ''}</span>
         <span className="shrink-0 w-10 select-none pe-1.5 text-end text-zinc-600">{r.b ?? ''}</span>
         <span className="shrink-0 w-4 select-none text-center">{r.k === ' ' ? '' : r.k}</span>
-        <span className="whitespace-pre pe-4">{r.s || ' '}</span>
+        <span className={`${wrap ? 'whitespace-pre-wrap break-all min-w-0' : 'whitespace-pre'} pe-4 tk-line`}><Code text={r.s} toks={r.k === '-' ? to?.[(r.a ?? 1) - 1] : tm?.[(r.b ?? 1) - 1]} unit={unit} /></span>
       </div>
     );
   });
   if (rows.length > lim.length) out.push(<div key="cut" className="px-3 py-1 text-zinc-500">{t('agentWinViewCut').replace('{n}', String(MAX_LINES * 2))}</div>);
-  return <div className={`${mono} min-w-max py-1`} dir="ltr">{out}</div>;
+  return <div className={`${mono} ${wrap ? '' : 'min-w-max'} py-1`} dir="ltr">{out}</div>;
 }
 
 /** Sağ kenarda değişiklik işaretleri (VS Code taşma cetveli gibi): tıklayınca o konuma kayar. */
@@ -145,6 +236,9 @@ interface PaneProps { root: string; tab: ViewTab; nonce: number; focused: boolea
 
 function FilePane({ root, tab, nonce, focused, onFocus, onMode, onOpenEditor }: PaneProps) {
   const data = useContent(root, tab, nonce);
+  const lang = languageFromName(baseName(tab.path));
+  const [wrap, setWrap] = useState(() => { try { return localStorage.getItem('nova.aw.view.wrap') === '1'; } catch { return false; } });
+  const toggleWrap = () => setWrap((v) => { try { localStorage.setItem('nova.aw.view.wrap', v ? '0' : '1'); } catch { /* depolama kapalı */ } return !v; });
   const scroller = useRef<HTMLDivElement>(null);
   const seg = (m: 'file' | 'diff', label: string) => (
     <button type="button" onClick={() => onMode(m)} aria-pressed={tab.mode === m}
@@ -157,8 +251,11 @@ function FilePane({ root, tab, nonce, focused, onFocus, onMode, onOpenEditor }: 
     <div className={`flex-1 min-w-0 min-h-0 flex flex-col ${focused ? '' : 'opacity-90'}`} onMouseDown={onFocus}>
       <div className="flex items-center gap-1 shrink-0 h-8 ps-3 pe-1.5 border-b border-white/[0.08]">
         <span className="flex-1 min-w-0 truncate text-[11.5px] text-zinc-500" dir="ltr" title={tab.path}>{relOf(root, tab.path)}</span>
+        {lang !== 'plaintext' && <span className="shrink-0 text-[11px] text-zinc-500" dir="ltr">{languageLabel(lang)}</span>}
         {tab.changed && data?.kind === 'diff' && <span className="shrink-0 text-[11px] tabular-nums" dir="ltr"><span className="text-emerald-400">+{adds}</span> <span className="text-rose-400">−{dels}</span></span>}
         {tab.changed && <div className="flex items-center gap-0.5 rounded-md bg-white/[0.06] p-0.5 shrink-0">{seg('file', t('agentWinViewFile'))}{seg('diff', t('agentWinViewDiff'))}</div>}
+        <button type="button" onClick={toggleWrap} aria-pressed={wrap} title={t('agentWinViewWrap')} aria-label={t('agentWinViewWrap')}
+          className={`size-6 shrink-0 flex items-center justify-center rounded hover:bg-white/10 hover:text-zinc-100 motion-press ${wrap ? 'bg-white/10 text-zinc-100' : 'text-zinc-400'}`}><WrapText size={13} /></button>
         <button type="button" onClick={onOpenEditor} title={t('agentWinViewEditor')} aria-label={t('agentWinViewEditor')}
           className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><ExternalLink size={13} /></button>
       </div>
@@ -166,7 +263,7 @@ function FilePane({ root, tab, nonce, focused, onFocus, onMode, onOpenEditor }: 
         <div ref={scroller} key={`${tab.path}|${tab.mode}`} className="aw-term-in absolute inset-0 overflow-auto">
           {data === null ? <div className="flex items-center gap-2 px-3 py-2 text-[12px] text-zinc-500"><Loader2 size={13} className="animate-spin" />{t('agentWinViewLoading')}</div>
             : data.kind === 'err' ? <div className="px-3 py-3 text-[12px] text-zinc-500">{data.msg}</div>
-            : data.kind === 'diff' ? <DiffLines rows={data.rows} fold={tab.mode === 'diff'} /> : <Lines text={data.text} />}
+            : data.kind === 'diff' ? <DiffLines rows={data.rows} fold={tab.mode === 'diff'} orig={data.orig} mod={data.mod} lang={lang} wrap={wrap} /> : <Lines text={data.text} lang={lang} wrap={wrap} />}
         </div>
         {data?.kind === 'diff' && tab.mode !== 'diff' && <Ruler rows={data.rows} scroller={scroller} />}
       </div>

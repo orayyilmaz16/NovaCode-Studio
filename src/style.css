@@ -1488,3 +1488,17 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 :dir(rtl) .aw-split-in { animation-name: awSplitInRtl; }
 @keyframes awSplitInRtl { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .aw-tab-in, .aw-split-in { animation: none !important; } }
+
+/* Agent Window dosya görüntüleyici: sözdizimi renkleri (tema değişkenlerinden, koyu/açık uyumlu) ve girinti kılavuzları */
+.tk-line { tab-size: 4; }
+.tk-kw { color: var(--ansi-5); }
+.tk-st { color: var(--ansi-2); }
+.tk-nu { color: var(--ansi-3); }
+.tk-ty { color: var(--ansi-6); }
+.tk-fn { color: var(--ansi-4); }
+.tk-tg { color: var(--ansi-1); }
+.tk-at { color: var(--ansi-3); }
+.tk-re { color: var(--ansi-9); }
+.tk-op { color: var(--color-zinc-400); }
+.tk-cm { color: var(--ansi-8); font-style: italic; }
+.tk-ind { background-image: repeating-linear-gradient(to right, rgb(128 128 128 / 0.28) 0 1px, transparent 1px var(--u, 4ch)); }

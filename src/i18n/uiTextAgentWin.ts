@@ -550,6 +550,9 @@ export const AGENT_WIN_TEXT = {
   agentWinViewer: {
     tr: "Dosya görüntüleyici", en: "File viewer", de: "Dateiansicht", ru: "Просмотр файлов", ar: "عارض الملفات", es: "Visor de archivos", fr: "Visionneuse de fichiers", az: "Fayl görüntüləyici"
   },
+  agentWinViewWrap: {
+    tr: "Satırları kaydır", en: "Wrap lines", de: "Zeilen umbrechen", ru: "Перенос строк", ar: "التفاف الأسطر", es: "Ajustar líneas", fr: "Retour à la ligne", az: "Sətirləri sındır"
+  },
   agentWinTermNeedFolder: {
     tr: "Terminal için önce bir klasör aç.", en: "Open a folder first to use the terminal.", de: "Öffne zuerst einen Ordner, um das Terminal zu nutzen.", ru: "Сначала откройте папку, чтобы использовать терминал.", ar: "افتح مجلدًا أولًا لاستخدام الطرفية.", es: "Abre primero una carpeta para usar el terminal.", fr: "Ouvrez d’abord un dossier pour utiliser le terminal.", az: "Terminal üçün əvvəlcə qovluq açın.",
   },
