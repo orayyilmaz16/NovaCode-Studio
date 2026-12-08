@@ -159,6 +159,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (80): Sağ panel kapanınca önizleme genişler: `AgentWindow` açıkken ölçülen son panel/önizleme genişliklerini (`settled` ref + ResizeObserver) tutar, `grow = panel + 8px` ekler (üst sınır `vres.max`); panel açılınca eski genişliğe döner. Panel açıkken hiç ölçülmediyse (önizleme kapalı panelle açıldı) varsayılan genişlikte kalır. Görsel kontrol yapılmadı.
 - 08.12.2026 (79): Genişlik mantığı `src/services/useResizableWidth.ts` kancasına taşındı (görüntüleyici + sağ panel, `nova.agentWin.viewerW`/`sideW`); üst sınır min(cap, gövde − diğer sütunlar − 360 sohbet asgarisi), pencere küçülünce gösterilen genişlik sınırlanır. `AgentFileView` kap sorgularıyla duyarlı (`@max-[…]`, bölünmüş görünüm dar alanda dikey). Görsel kontrol yapılmadı.
 - 08.12.2026 (78): Agent Window dosya/fark görüntüleyicisi yeniden boyutlandırılır: `.aw-vgrip` tutamağı (pointer sürükleme + ←/→ + çift tık sıfırlama), genişlik `nova.agentWin.viewerW` (px, 320 alt sınır, gövdenin %70'i üst sınır), CSS değişkeni `--aw-vw` yalnız ≥896px kapta uygulanır. Yeni anahtar `agentWinResize` (8 dil). Görsel kontrol yapılmadı.
 - 08.12.2026 (77): Agent Window sol şeridinde "MCP Sunucuları" açılır liste oldu (`rail-collapse`, `nova.agentWin.mcpOpen` hatırlanır); "MCP'yi yönet" satırı kalktı, başlığın yanındaki ayar simgesi `McpWindow`'u açar. Görsel kontrol yapılmadı.

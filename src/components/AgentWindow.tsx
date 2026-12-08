@@ -229,7 +229,25 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   // Yan sütun genişlikleri: sol kenar tutamağıyla ayarlanır, kalıcıdır, üst sınırı vardır (bkz. useResizableWidth)
   const bodyRef = useRef<HTMLDivElement>(null);
   const vres = useResizableWidth({ storageKey: VW_KEY, min: VW_MIN, cap: VW_MAX, bodyRef });
+  // Sağ panel kapanınca önizleme boşalan yeri devralır (genişler); panel açılınca eski genişliğine döner.
+  // Son oturmuş genişlikler açıkken ölçülür (kapanma animasyonu sırasındaki ara değerler yok sayılır).
+  const sideEl = useRef<HTMLElement | null>(null);
+  const viewEl = useRef<HTMLElement | null>(null);
+  const settled = useRef({ side: 0, view: 0 });
+  useEffect(() => {
+    const ro = new ResizeObserver(() => {
+      const sd = sideEl.current; const vw2 = viewEl.current;
+      if (sd && sd.dataset.open === 'true') settled.current.side = sd.getBoundingClientRect().width;
+      if (vw2 && vw2.dataset.open === 'true' && sd?.dataset.open === 'true' && vw2.dataset.drag !== 'true') settled.current.view = vw2.getBoundingClientRect().width;
+    });
+    if (sideEl.current) ro.observe(sideEl.current);
+    if (viewEl.current) ro.observe(viewEl.current);
+    return () => ro.disconnect();
+  }, []);
   const rres = useResizableWidth({ storageKey: RW_KEY, min: tab === 'browser' ? 320 : 224, cap: RW_MAX, bodyRef });
+  const grow = !right && vtabs.length > 0 && settled.current.side > 0 ? settled.current.side + 8 : 0;
+  const vBase = vres.width ?? (grow > 0 && settled.current.view > 0 ? Math.round(settled.current.view) : null);
+  const vShown = vBase === null ? null : Math.round(Math.min(vBase + grow, Math.max(vres.max, vBase)));
   const closeAllViews = () => { setVtabs([]); setVact(''); };
   const closeView = (p: string) => setVtabs((v) => { const n = v.filter((x) => x.path !== p); if (vact === p) setVact(n[n.length - 1]?.path ?? ''); return n; });
   useEffect(() => {
@@ -486,7 +504,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
           )}
 
           {/* Dosya/fark görüntüleyici: sohbet ile sağ panel arasında editör gibi ayrı bölme; sekme açılınca genişler, kapanınca kapanır */}
-          <aside ref={vres.bind} aria-label={t('agentWinViewer')} data-open={vtabs.length > 0} data-sized={vres.width !== null} data-drag={vres.drag} style={vres.width !== null ? ({ '--aw-vw': `${vres.width}px` } as CSSProperties) : undefined}
+          <aside ref={(el) => { viewEl.current = el; vres.bind(el); }} aria-label={t('agentWinViewer')} data-open={vtabs.length > 0} data-sized={vShown !== null} data-drag={vres.drag} style={vShown !== null ? ({ '--aw-vw': `${vShown}px` } as CSSProperties) : undefined}
             className="aw-rail aw-rail-r aw-viewer absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(560px,92%)] @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem] min-w-0 shrink-0 aw-card ms-2">
             <div className="aw-rail-in relative h-full w-[min(560px,92vw)] max-w-full @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem]">
               {vtabs.length > 0 && <div role="separator" aria-orientation="vertical" aria-label={t('agentWinResize')} title={t('agentWinResize')} tabIndex={0} {...vres.gripProps}
@@ -498,7 +516,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
 
           {/* Sağ panel: Değişiklikler / Dosyalar */}
           <aside
-            ref={rres.bind}
+            ref={(el) => { sideEl.current = el; rres.bind(el); }}
             aria-label={t('agentWinSide')}
             data-open={right}
             data-sized={rres.width !== null} data-drag={rres.drag} style={rres.width !== null ? ({ '--aw-vw': `${rres.width}px` } as CSSProperties) : undefined}
