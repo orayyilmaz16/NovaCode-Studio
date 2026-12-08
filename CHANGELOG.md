@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Agent Window: "Editör penceresi → Agent Window" örneği:** Boş sohbette giriş kutusunun altında küçük, sade bir şema gösterilir (üstte değil).
 - [improve] **Agent Window: üstteki karşılama kaldırıldı:** "Hadi üretelim" başlığı, logo ve son sohbetler kartları gitti; sohbet arayüzü ortada tek başına durur.
 - [improve] **Sohbet boş ekranı sade:** Oturum boşken ortada "Sıradaki hamle ne?" başlığı ve altında giriş kutusu görünür; hızlı öneri kartları kaldırıldı.
 - [feat] **Agent Window: SSH bağlantısı pencerenin içinde, sohbet merkezde ve özelleştirilebilir:** Uzak (SSH) bağlantı ekleme, bağlanma, parmak izi onayı ve klasör seçme artık IDE'ye yönlendirmeden Agent Window'un içinde yapılır; klasör açılınca ana pencere de aynı uzak çalışma alanına geçer. Sohbet arayüzü yenilendi: karşılamada son sohbetler kart olarak ortada (sabitlenenler önde), üstte sohbet yöneticisi (ara, ad ver, sabitle, sil, dışa aktar) ortalanmış sütunda. Yeni **Sohbeti özelleştir** paneli: genişlik (dar/geniş/tam), yazı boyutu, aralık, ileti biçimi (balon/düz) ve 6 vurgu rengi; tercihler yalnız bu cihazda saklanır. Mesaj, giriş kutusu, panel ve görünüm geçişlerine yaylanan animasyonlar eklendi (hareket azaltma tercihine uyar).
@@ -42,6 +43,7 @@
 
 ### en
 
+- [improve] **Agent Window: "Editor window → Agent Window" sketch:** An empty chat shows a small, plain diagram below the input box (not above it).
 - [improve] **Agent Window: top welcome removed:** The "Let’s cook" title, logo and recent-chat cards are gone; the chat sits alone in the center.
 - [improve] **Simpler empty chat:** An empty session shows a centered "What’s the move?" title with the input box below it; quick-suggestion cards were removed.
 - [feat] **Agent Window: SSH inside the window, chat in the center and customizable:** Adding a remote (SSH) connection, connecting, fingerprint approval and folder picking now happen inside the Agent Window instead of redirecting to the IDE; once a folder opens, the main window switches to the same remote workspace. The chat UI was refreshed: the welcome screen shows recent chats as centered cards (pinned first) and the chat manager (search, rename, pin, delete, export) sits in a centered column on top. New **Customize chat** panel: width (narrow/wide/full), text size, spacing, message style (bubble/flat) and 6 accent colors; preferences stay on this device only. Messages, the composer, panels and view switches got springy animations (respecting reduced motion).

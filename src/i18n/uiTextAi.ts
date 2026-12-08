@@ -83,6 +83,9 @@ export const AI_TEXT = {
   aiPlaceholderIdea: {
     tr: "Fikrini yaz", en: "Pitch your idea", de: "Beschreibe deine Idee", ru: "Расскажи свою идею", ar: "اكتب فكرتك", es: "Cuéntanos tu idea", fr: "Décris ton idée", az: "Fikrini yaz",
   },
+  aiEditorWindow: {
+    tr: "Editör penceresi", en: "Editor window", de: "Editor-Fenster", ru: "Окно редактора", ar: "نافذة المحرر", es: "Ventana del editor", fr: "Fenêtre de l’éditeur", az: "Redaktor pəncərəsi",
+  },
   aiPlaceholderAsk: {
     tr: "Bir şey sor… (/ komutlar, Enter gönderir)", en: "Ask something… (/ commands, Enter sends)", de: "Frag etwas… (/ Befehle, Enter sendet)", ru: "Спроси что-нибудь… (/ команды, Enter — отправить)", ar: "اسأل شيئاً… (/ أوامر، Enter للإرسال)", es: "Pregunta algo… (/ comandos, Enter envía)", fr: "Pose une question… (/ commandes, Entrée envoie)", az: "Nəsə soruş… (/ komandalar, Enter göndərir)",
   },

@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (49): Boş sohbette (yalnız `llm`/Agent Window) giriş kutusunun altına "Editör penceresi → Agent Window" şeması eklendi (`AIAssistant.tsx`, yeni `aiEditorWindow` 8 dil). tsc temiz, görsel doğrulama yok.
 - 08.12.2026 (48): Agent Window orta alanındaki karşılama (logo, `agentWinCook`, son sohbet kartları) kaldırıldı; sohbet `showHero` iken tüm alanı doldurur (`AgentWindow.tsx`). `agentWinCook` anahtarı sözlükte duruyor. tsc temiz, görsel doğrulama yok.
 - 08.12.2026 (47): Sohbet boş hali sadeleşti: ortada `aiEmptyTitle` başlığı, altında giriş kutusu (`aiPlaceholderIdea`), karşılama/hızlı öneri kartları kaldırıldı (`AIAssistant.tsx`). tsc temiz, görsel doğrulama yok.
 - 08.12.2026 (46): Agent Window'da SSH artık pencere içinde (`RemoteDialog` lazy, `onRemoteOpened`); `ssh.cjs` `guarded` ajan penceresini de kabul eder, `ssh:event` başlatan pencereye gider (`originWc`); klasör açılınca `agent:to-main 'remote-opened'` -> `App.adoptRemoteFromAgent` ana pencerede çalışma alanını kurar (ajan penceresinde yerel klasör boşalır, Ajan kipi kilitli kalır: uzak klasörde yerel AI araçları kapalı kuralı). Sohbet merkezi: `chatPrefs.ts` + `ChatAppearance.tsx` (genişlik/boyut/aralık/balon/vurgu), `AIAssistant` llm başlığı görünür, karşılamada son sohbet kartları. tsc + build + electron-layout temiz; gerçek SSH sunucusuyla elle denenmedi.

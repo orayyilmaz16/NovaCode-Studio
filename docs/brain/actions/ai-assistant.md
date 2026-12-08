@@ -179,3 +179,6 @@ Oturumda ileti yokken iletiler alanında ortalanmış `aiEmptyTitle` başlığı
 
 ## Karşılama kaldırıldı (08.12.2026)
 Agent Window orta sütununda boş oturumda üstte görünen logo + "Hadi üretelim" + son sohbet kartları kaldırıldı (kurucu isteği); sohbet kutusu ortada tek başına durur. Son sohbetler sol şeritteki listeden açılır.
+
+## Pencere şeması (08.12.2026)
+Boş oturumda Agent Window'da giriş kutusunun altında Editör penceresi → Agent Window küçük şeması çıkar (VS Code gibi aşağıda; başlığın üstünde değil). "Agent Window" adı çevrilmez, "Editör penceresi" `aiEditorWindow` ile 8 dilde.

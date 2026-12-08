@@ -930,7 +930,17 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           {t('aiPrivacyLocal')}
         </p>
       </div>
-      {!session?.messages.length && <div className="flex-1 min-h-0" aria-hidden />}
+      {!session?.messages.length && (
+        <div className="flex-1 min-h-0 flex items-start justify-center px-3 pt-6 overflow-hidden" aria-hidden={!llm}>
+          {llm && (
+            <div className="flex items-center gap-2" aria-label={`${t('aiEditorWindow')} → Agent Window`}>
+              <div className="w-24 rounded-md border border-zinc-700/70 text-[9px] text-zinc-400"><div className="px-1.5 py-1 border-b border-zinc-700/70 truncate">{t('aiEditorWindow')}</div><div className="m-1 h-6 rounded-sm border border-zinc-800 bg-zinc-900/60" /></div>
+              <span className="text-zinc-600 text-[11px]">→</span>
+              <div className="w-24 rounded-md border border-zinc-700/70 text-[9px] text-zinc-400"><div className="px-1.5 py-1 border-b border-zinc-700/70 truncate">Agent Window</div><div className="m-1 h-6 rounded-sm border border-zinc-800 bg-zinc-900/60" /></div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

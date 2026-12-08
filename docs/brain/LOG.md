@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 06:55 · auto/20261207-092529
+<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
+- Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
+- Kod (2): `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`
+- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/i18n.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 06:54 · auto/20261207-092529
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[ui-design]]
 - Kod (1): `src/services/gitFormatOnly.ts`
 - Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/git-github.md`
-- Durum: ✓ belgelendi
-
-## 06.12.2026 17:41 · auto/20261206-142705
-<!-- sig:ZWxlY3Ryb24vYXBwL3VwZGF0ZS5janMsc2NyaXB0 -->
-- Alan: [[updates]], [[testing]], [[i18n]], [[ui-design]]
-- Kod (5): `electron/app/update.cjs`, `scripts/tests/update.test.cjs`, `src/components/UpdateDialog.tsx`, `src/i18n/uiText.ts`, `src/types.ts`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/updates.md`, `docs/wiki/Kurulum.md`
 - Durum: ✓ belgelendi
