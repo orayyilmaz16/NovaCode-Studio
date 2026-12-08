@@ -9,10 +9,10 @@ export function useGithubAuth() {
   const [auth, setAuth] = useState<GithubAuthStatus>(EMPTY);
   const [ready, setReady] = useState(!api);
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (opts?: { live?: boolean }) => {
     if (!api) return;
     try {
-      setAuth(await api.status());
+      setAuth(await api.status(opts?.live === true ? { refresh: true } : undefined));
     } catch {
       setAuth(EMPTY);
     } finally {

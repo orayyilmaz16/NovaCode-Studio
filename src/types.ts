@@ -677,7 +677,7 @@ export interface ElectronBridge {
   gitStashDrop: (repoPath: string, index: number) => Promise<GitResult>;
   onGitChanged: (callback: (data: { rootPath: string }) => void) => () => void;
   github: {
-    status: () => Promise<GithubAuthStatus>;
+    status: (opts?: { refresh?: boolean }) => Promise<GithubAuthStatus>;
     login: () => Promise<{ success: boolean; error?: string; userCode?: string; verificationUri?: string; expiresIn?: number }>;
     copyCode: () => Promise<{ success: boolean }>;
     cancel: () => Promise<{ success: boolean }>;

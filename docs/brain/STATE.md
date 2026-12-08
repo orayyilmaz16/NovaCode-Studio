@@ -63,7 +63,7 @@
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-hunks.cjs` | 121 |
 | `electron/git/git.cjs` | 646 |
-| `electron/git/github.cjs` | 431 |
+| `electron/git/github.cjs` | 435 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
@@ -133,7 +133,7 @@
 | `src/components/GitPanel.tsx` | 1129 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
 | `src/components/GithubAccount.tsx` | 162 |
-| `src/components/GithubProfile.tsx` | 103 |
+| `src/components/GithubProfile.tsx` | 112 |
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |

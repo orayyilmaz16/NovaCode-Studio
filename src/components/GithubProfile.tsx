@@ -36,8 +36,17 @@ const Stat = ({ n, label }: { n?: number; label: string }) => (
 
 /** Ayrı profil ekranı: üstüne gelen modal. Bağlı değilse giriş akışı, bağlıysa profil ayrıntıları. */
 export function GithubProfileWindow({ onClose }: { onClose: () => void }) {
-  const { auth } = useGithubAuth();
+  const { auth, refresh } = useGithubAuth();
   const api = window.electronAPI?.github;
+  // Takipçi/takip/depo sayıları canlı: pencere açılınca, odaklanınca ve açıkken her dakika GitHub'dan yeniden okunur (ana süreçte 15 sn sınırı var)
+  useEffect(() => {
+    if (!auth.connected) return;
+    void refresh({ live: true });
+    const iv = window.setInterval(() => void refresh({ live: true }), 60000);
+    const onFocus = () => void refresh({ live: true });
+    window.addEventListener('focus', onFocus);
+    return () => { window.clearInterval(iv); window.removeEventListener('focus', onFocus); };
+  }, [auth.connected, refresh]);
   const [closing, setClosing] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const timer = useRef(0);

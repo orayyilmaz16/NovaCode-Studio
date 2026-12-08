@@ -216,9 +216,13 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
   };
   app.whenReady().then(restore);
 
-  ipcMain.handle('github:status', async () => {
-    if (session.token && !session.profile) {
-      try { await loadProfile(); } catch { /* çevrimdışı */ }
+  // { refresh: true } profili GitHub'dan yeniden okur (takipçi/takip/depo sayıları canlı kalsın); en fazla 15 sn'de bir, aksi halde önbellek.
+  let lastLive = 0;
+  ipcMain.handle('github:status', async (_e, opts) => {
+    const live = !!opts && opts.refresh === true && Date.now() - lastLive > 15000;
+    if (session.token && (!session.profile || live)) {
+      if (live) lastLive = Date.now();
+      try { await loadProfile(); } catch { /* çevrimdışı: eldeki profil kalır */ }
     }
     return {
       connected: !!session.token && !!session.profile,

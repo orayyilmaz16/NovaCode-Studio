@@ -345,7 +345,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     return () => ipcRenderer.removeListener('git:changed', listener);
   },
   github: {
-    status: () => ipcRenderer.invoke('github:status'),
+    status: (opts) => ipcRenderer.invoke('github:status', opts && opts.refresh === true ? { refresh: true } : undefined),
     login: () => ipcRenderer.invoke('github:login'),
     copyCode: () => ipcRenderer.invoke('github:copyCode'),
     copyHash: (hash) => ipcRenderer.invoke('git:copyHash', hash),
