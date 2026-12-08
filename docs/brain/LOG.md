@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 21:00 · feat/agent-window-ui-polish
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `src/components/AgentWindow.tsx`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 20:58 · feat/agent-window-ui-polish
 <!-- sig:c3JjL3N0eWxlLmNzcyx8LEFHRU5ULm1kLENIQU5H -->
 - Alan: [[actions/motion|motion]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/search-palette|search-palette]], [[actions/motion|motion]]
 - Kod (2): `src/components/CommandPalette.tsx`, `src/style.css`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/search-palette.md`
-- Durum: ✓ belgelendi
-
-## 07.12.2026 12:49 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9sYXlvdXQtbWVudS50ZXN0 -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (2): `scripts/tests/layout-menu.test.cjs`, `src/App.tsx`
-- Belge (2): `AGENT.md`, `CHANGELOG.md`
 - Durum: ✓ belgelendi

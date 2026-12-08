@@ -302,7 +302,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <div className="flex items-center justify-end gap-1 flex-1 min-w-0 h-full">
             <div className={`flex-1 min-w-0 h-full ${standalone ? 'app-drag' : ''}`} />
             {onRemoteOpened && <AgentRemote rootPath={rootPath} onManage={() => setRemoteOpen(true)} />}
-            <button type="button" onClick={() => close(onDock)} title={t('agentWinDock')} aria-label={t('agentWinDock')} className={`${iconBtn} app-no-drag shrink-0`}><PanelRight size={15} /></button>
+            {/* Ayrı pencerede "yan panele al" pencereyi kapatır; orada yalnız sağ yan çubuğu aç/kapat düğmesi kalır */}
+            {!standalone && <button type="button" onClick={() => close(onDock)} title={t('agentWinDock')} aria-label={t('agentWinDock')} className={`${iconBtn} app-no-drag shrink-0`}><PanelRight size={15} /></button>}
             <button type="button" onClick={toggleTerm} title={t('agentWinTerminal')} aria-label={t('agentWinTerminal')} aria-pressed={termOpen} className={`${iconBtn} app-no-drag shrink-0`}><SquareTerminal size={15} /></button>
             <button type="button" onClick={toggleRight} title={t('agentWinSide')} aria-label={t('agentWinSide')} aria-pressed={right} className={`${iconBtn} app-no-drag shrink-0`}><PanelRightOpen size={15} /></button>
             {standalone ? <WindowControls /> : <button type="button" onClick={() => close()} title={t('wcClose')} aria-label={t('wcClose')} className={`${iconBtn} shrink-0`}><X size={16} /></button>}

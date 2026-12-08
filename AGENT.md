@@ -159,6 +159,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (74): Ayrı Agent Window'da "Yan panele al" düğmesi gizlendi (`!standalone`); pencereyi kapattığı için yalnız sağ yan çubuk aç/kapat kaldı. Yüzen pencerede dock sürer.
 - 08.12.2026 (73): PR #400 CI'da CSS bütçesinde kaldı (188 KB > 180); bütçe 220 KB'a çıkarıldı (DECISIONS, monitoring.md). Diğer tüm kontroller yeşildi.
 - 08.12.2026 (72): Sohbetler/Biten işlemler hover boşluğu giderildi: `.rs-body` `scrollbar-gutter` kaldırıldı (ince çubuk), padding 2px, başlık köşeleri kartla uyumlu.
 - 08.12.2026 (71): Agent Window alt panelinde Terminal/Çıktı sekmeleri arasına `.aw-tab-sep` dikey ayırıcı eklendi.
