@@ -1502,3 +1502,117 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 .tk-op { color: var(--color-zinc-400); }
 .tk-cm { color: var(--ansi-8); font-style: italic; }
 .tk-ind { background-image: repeating-linear-gradient(to right, rgb(128 128 128 / 0.28) 0 1px, transparent 1px var(--u, 4ch)); }
+
+/* Otomasyonlar ekranı (Ajan penceresi, 08.12.2026): kart listesi, kayarak açılan form, durum geri bildirimi. Yalnız transform/opacity ve jetonlar. */
+@keyframes auIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes auOut { to { opacity: 0; transform: translateX(14px) scale(0.98); } }
+:dir(rtl) .au-item[data-leaving="true"] { animation-name: auOutRtl; }
+@keyframes auOutRtl { to { opacity: 0; transform: translateX(-14px) scale(0.98); } }
+@keyframes auFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes auPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes auPop { 0% { transform: scale(0.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.au-in { animation: auIn var(--dur-slow) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.au-item[data-leaving="true"] { animation: auOut var(--dur-base) var(--ease-inout) both; animation-delay: 0s; pointer-events: none; }
+.au-float { animation: auFloat 4s ease-in-out infinite; }
+.au-tile { color: var(--color-indigo-300, #a5b4fc); background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 16%, transparent); }
+.au-card { background: color-mix(in srgb, currentColor 4%, transparent); border: 1px solid color-mix(in srgb, currentColor 9%, transparent); transition: border-color var(--dur-base) ease, background-color var(--dur-base) ease, opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-out-soft); }
+.au-note { background: color-mix(in srgb, currentColor 3%, transparent); }
+.au-lift:hover { border-color: color-mix(in srgb, var(--color-indigo-400, #818cf8) 50%, transparent); background: color-mix(in srgb, currentColor 6%, transparent); transform: translateY(-1px); }
+.au-lift:active { transform: scale(0.99); }
+.au-lift:focus-visible, .au-switch:focus-visible, .au-chip:focus-visible, .au-act:focus-visible, .au-primary:focus-visible { outline: 2px solid var(--color-indigo-400, #818cf8); outline-offset: 2px; }
+.au-card[data-off="true"] { opacity: 0.6; }
+.au-card[data-off="true"]:hover { opacity: 0.9; }
+.au-badge { background: color-mix(in srgb, currentColor 8%, transparent); }
+.au-primary { color: #fff; background: var(--color-indigo-500, #6366f1); transition: background-color var(--dur-fast) ease, opacity var(--dur-base) ease, transform var(--dur-fast) var(--ease-out-soft); }
+.au-primary:hover:not(:disabled) { background: var(--color-indigo-400, #818cf8); }
+.au-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.au-pulse { background: var(--color-zinc-600, #52525b); }
+.au-pulse[data-on="true"] { background: var(--color-emerald-400, #34d399); animation: auPulse var(--dur-loop) ease-in-out infinite; }
+.au-switch { background: color-mix(in srgb, currentColor 22%, transparent); transition: background-color var(--dur-base) ease; }
+.au-switch[aria-checked="true"] { background: var(--color-indigo-500, #6366f1); }
+.au-thumb { transition: transform var(--dur-base) var(--ease-spring); }
+.au-switch[aria-checked="true"] .au-thumb { transform: translateX(1rem); }
+:dir(rtl) .au-switch[aria-checked="true"] .au-thumb { transform: translateX(-1rem); }
+.au-chip { color: var(--color-zinc-300, #d4d4d8); border: 1px solid color-mix(in srgb, currentColor 14%, transparent); transition: color var(--dur-fast) ease, background-color var(--dur-base) ease, border-color var(--dur-base) ease; }
+.au-chip:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.au-chip[aria-checked="true"] { color: var(--color-indigo-200, #c7d2fe); border-color: color-mix(in srgb, var(--color-indigo-400, #818cf8) 65%, transparent); background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 18%, transparent); }
+.au-act { color: var(--color-zinc-400, #a1a1aa); transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, opacity var(--dur-base) ease, transform var(--dur-fast) var(--ease-out-soft); }
+.au-act:hover:not(:disabled) { color: var(--color-zinc-100, #f4f4f5); background: color-mix(in srgb, currentColor 14%, transparent); }
+.au-act.au-danger:hover:not(:disabled) { color: var(--color-rose-400, #fb7185); }
+.au-act:disabled { opacity: 0.4; cursor: not-allowed; }
+.au-swap { position: relative; display: block; width: 14px; height: 14px; }
+.au-swap > svg { position: absolute; inset: 0; margin: auto; transition: opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-spring); }
+.au-swap .au-i-b { opacity: 0; transform: scale(0.5); }
+.au-act[data-done="true"] { color: var(--color-emerald-400, #34d399); }
+.au-act[data-done="true"] .au-i-a { opacity: 0; transform: scale(0.5); }
+.au-act[data-done="true"] .au-i-b { opacity: 1; transform: none; animation: auPop var(--dur-slow) var(--ease-spring) both; }
+.au-form-wrap { margin-top: -1rem; transition-property: grid-template-rows, opacity, margin-top; }
+.au-form-wrap[data-open="true"] { margin-top: 0; }
+.au-form-wrap > div { padding: 2px; margin: -2px; }
+:root[data-theme="light"] .au-tile { color: var(--color-indigo-700, #4338ca); }
+:root[data-theme="light"] .au-chip { color: var(--color-zinc-700, #3f3f46); }
+:root[data-theme="light"] .au-chip[aria-checked="true"] { color: var(--color-indigo-700, #4338ca); }
+:root[data-theme="light"] .au-act { color: var(--color-zinc-600, #52525b); }
+:root[data-theme="light"] .au-act:hover:not(:disabled) { color: var(--color-zinc-900, #18181b); }
+@media (prefers-reduced-motion: reduce) {
+  .au-in, .au-float, .au-pulse, .au-item[data-leaving="true"], .au-i-b { animation: none !important; }
+  .au-card, .au-thumb, .au-swap > svg, .au-chip, .au-act, .au-primary, .au-form-wrap { transition: none !important; }
+  .au-item[data-leaving="true"] { opacity: 0; }
+}
+
+/* Sol şerit kategorileri (Sohbetler, Biten işlemler; 08.12.2026): kenarlıklı kart, açılınca vurgu kenarı, tarih grupları, kademeli satır girişi. Yalnız transform/opacity. */
+@keyframes rsRowIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes rsCount { 0% { transform: scale(0.7); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.rs { border: 1px solid color-mix(in srgb, currentColor 8%, transparent); border-radius: var(--r-lg); background: color-mix(in srgb, currentColor 2%, transparent); transition: border-color var(--dur-base) ease, background-color var(--dur-base) ease; }
+.rs:hover { border-color: color-mix(in srgb, currentColor 14%, transparent); }
+.rs[data-open="true"] { border-color: color-mix(in srgb, var(--color-indigo-400, #818cf8) 28%, transparent); background: color-mix(in srgb, currentColor 3.5%, transparent); }
+.rs-head:hover { background: color-mix(in srgb, currentColor 5%, transparent); }
+.rs-head:focus-visible, .rs-item:focus-visible { outline: 2px solid var(--color-indigo-400, #818cf8); outline-offset: -2px; }
+.rs-tile { color: var(--color-indigo-300, #a5b4fc); background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 14%, transparent); transition: background-color var(--dur-base) ease, transform var(--dur-base) var(--ease-spring); }
+.rs[data-open="true"] .rs-tile { background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 26%, transparent); }
+.rs-head:hover .rs-tile { transform: scale(1.08); }
+.rs-count { color: var(--color-indigo-100, #e0e7ff); background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 24%, transparent); animation: rsCount var(--dur-slow) var(--ease-spring) both; }
+.rs-body { border-top: 1px solid color-mix(in srgb, currentColor 7%, transparent); padding: 2px; }
+.rs-head { border-radius: calc(var(--r-lg) - 1px); }
+.rs[data-open="true"] .rs-head { border-end-start-radius: 0; border-end-end-radius: 0; }
+.rs-group + .rs-group { margin-top: 4px; }
+.rs-rule { background: color-mix(in srgb, currentColor 8%, transparent); }
+.rs-row-in { animation: rsRowIn var(--dur-slow) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger) / 2); }
+.rs:not([data-open="true"]) .rs-row-in { animation: none; }
+.rs-item { position: relative; border-radius: var(--r-md); }
+.rs-item::before { content: ''; position: absolute; inset-block: 6px; inset-inline-start: 0; width: 2px; border-radius: 2px; background: var(--color-indigo-400, #818cf8); opacity: 0; transform: scaleY(0.4); transition: opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-out-soft); }
+.rs-item:hover::before, .rs-item:focus-visible::before { opacity: 1; transform: none; }
+.rs-item[data-s="error"]::before { background: var(--color-rose-400, #fb7185); }
+.rs-item[data-s="ok"]::before { background: var(--color-emerald-400, #34d399); }
+:root[data-theme="light"] .rs-tile, :root[data-theme="light"] .rs-count { color: var(--color-indigo-700, #4338ca); }
+@media (prefers-reduced-motion: reduce) { .rs-row-in, .rs-count { animation: none !important; } .rs, .rs-tile, .rs-item::before { transition: none !important; } }
+
+/* Scrollbar titremesi: bölüm gövdesi yükseklik animasyonu bitene dek kaydırmaz (data-settled), çubuk yeri ayrılır */
+.rail-collapse[data-open="true"] > .rs-body[data-settled="false"] { overflow: hidden; }
+.rs-body { overscroll-behavior: contain; scrollbar-width: thin; }
+
+/* Sol şerit: Yeni oturum ve Otomasyonlar düğmeleri (08.12.2026) */
+@keyframes awNewPulse { 0% { transform: scale(1); } 40% { transform: scale(0.96); } 100% { transform: scale(1); } }
+.aw-new, .aw-nav { position: relative; color: var(--color-zinc-100, #f4f4f5); transition: background-color var(--dur-base) ease, border-color var(--dur-base) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-soft); }
+.aw-new { background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 14%, transparent); border: 1px solid color-mix(in srgb, var(--color-indigo-400, #818cf8) 32%, transparent); }
+.aw-new:hover { background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 24%, transparent); border-color: color-mix(in srgb, var(--color-indigo-400, #818cf8) 60%, transparent); transform: translateY(-1px); }
+.aw-new:active { animation: awNewPulse var(--dur-base) var(--ease-out-soft); transform: none; }
+.aw-new-ico { color: #fff; background: var(--color-indigo-500, #6366f1); transition: transform var(--dur-slow) var(--ease-spring), background-color var(--dur-base) ease; }
+.aw-new:hover .aw-new-ico { transform: rotate(90deg) scale(1.06); background: var(--color-indigo-400, #818cf8); }
+.aw-nav { color: var(--color-zinc-300, #d4d4d8); }
+.aw-nav:hover { background: color-mix(in srgb, currentColor 7%, transparent); color: var(--color-zinc-100, #f4f4f5); }
+.aw-nav:active { transform: scale(0.98); }
+.aw-nav-ico { color: var(--color-zinc-500, #71717a); background: color-mix(in srgb, currentColor 8%, transparent); transition: color var(--dur-base) ease, background-color var(--dur-base) ease, transform var(--dur-slow) var(--ease-spring); }
+.aw-nav:hover .aw-nav-ico { color: var(--color-indigo-300, #a5b4fc); transform: rotate(-12deg) scale(1.08); }
+.aw-nav::before { content: ''; position: absolute; inset-block: 8px; inset-inline-start: 0; width: 2px; border-radius: 2px; background: var(--color-indigo-400, #818cf8); opacity: 0; transform: scaleY(0.3); transition: opacity var(--dur-base) ease, transform var(--dur-slow) var(--ease-spring); }
+.aw-nav[aria-pressed="true"] { background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 14%, transparent); color: var(--color-zinc-50, #fafafa); }
+.aw-nav[aria-pressed="true"]::before { opacity: 1; transform: none; }
+.aw-nav[aria-pressed="true"] .aw-nav-ico { color: var(--color-indigo-200, #c7d2fe); background: color-mix(in srgb, var(--color-indigo-500, #6366f1) 28%, transparent); }
+.aw-new:focus-visible, .aw-nav:focus-visible { outline: 2px solid var(--color-indigo-400, #818cf8); outline-offset: 1px; }
+:root[data-theme="light"] .aw-new { color: var(--color-zinc-900, #18181b); }
+:root[data-theme="light"] .aw-nav { color: var(--color-zinc-700, #3f3f46); }
+:root[data-theme="light"] .aw-nav[aria-pressed="true"] { color: var(--color-indigo-800, #3730a3); }
+@media (prefers-reduced-motion: reduce) { .aw-new, .aw-nav, .aw-new-ico, .aw-nav-ico, .aw-nav::before { transition: none !important; animation: none !important; } .aw-new:hover .aw-new-ico, .aw-nav:hover .aw-nav-ico { transform: none; } }
+
+/* Terminal / Çıktı sekmeleri arası belirgin dikey ayırıcı (08.12.2026) */
+.aw-tab-sep { align-self: center; flex: none; width: 1px; height: 18px; margin-inline: 4px; border-radius: 1px; background: color-mix(in srgb, currentColor 22%, transparent); }

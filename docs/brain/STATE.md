@@ -106,9 +106,9 @@
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
-| `src/components/AgentSidePanes.tsx` | 373 |
-| `src/components/AgentTerminal.tsx` | 389 |
-| `src/components/AgentWindow.tsx` | 513 |
+| `src/components/AgentSidePanes.tsx` | 456 |
+| `src/components/AgentTerminal.tsx` | 390 |
+| `src/components/AgentWindow.tsx` | 537 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -154,7 +154,7 @@
 | `src/components/Preview.tsx` | 372 |
 | `src/components/ProblemsPanel.tsx` | 87 |
 | `src/components/PtyView.tsx` | 152 |
-| `src/components/RailSection.tsx` | 42 |
+| `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 313 |
 | `src/components/RemoteMenu.tsx` | 159 |
 | `src/components/ResizableBody.tsx` | 139 |

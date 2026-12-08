@@ -21,6 +21,7 @@ import { allPlugins, cfgOf, getPluginState, subscribePlugins } from '../services
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextCustom';
+import '../i18n/uiTextAi';
 import { useSettingValue } from '../services/SettingsContext';
 import { getMcpServers, refreshMcp, subscribeMcp, mcpAvailable } from '../services/mcpStore';
 import { loadSessions, type AiSession } from '../services/aiClient';
@@ -67,6 +68,23 @@ const PANES: { k: PaneTab; Icon: typeof ListChecks; label: () => string }[] = [
   { k: 'files', Icon: Files, label: () => t('agentWinFiles') },
   { k: 'browser', Icon: Globe, label: () => t('agentWinBrowser') },
 ];
+/** Sohbetleri son güncelleme gününe göre gruplar (Bugün / Dün / Bu hafta / Daha eski); sıra korunur, boş grup yok. */
+function groupChats(list: AiSession[]): { k: string; label: string; items: AiSession[] }[] {
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const day = d0.getTime();
+  const defs = [
+    { k: 'today', label: t('aiGroupToday'), min: day },
+    { k: 'yesterday', label: t('aiGroupYesterday'), min: day - 86_400_000 },
+    { k: 'week', label: t('aiGroupWeek'), min: day - 6 * 86_400_000 },
+    { k: 'older', label: t('aiGroupOlder'), min: -Infinity },
+  ];
+  const out = defs.map((g) => ({ k: g.k, label: g.label, items: [] as AiSession[] }));
+  for (const s of list.slice(0, 30)) {
+    const i = defs.findIndex((g) => s.updatedAt >= g.min);
+    out[i < 0 ? out.length - 1 : i].items.push(s);
+  }
+  return out.filter((g) => g.items.length > 0);
+}
 const stagger = (i: number) => ({ '--i': i } as CSSProperties);
 
 /** Sohbet motoru AIAssistant'tadır; pencere ile aralarındaki köprü pencere olaylarıdır (aynı depo, ek veri yolu yok). */
@@ -302,27 +320,33 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           >
            <div className="aw-rail-in h-full w-[260px] max-w-full @4xl:w-52 @6xl:w-60 flex flex-col gap-3 overflow-y-auto overflow-x-hidden p-2 @4xl:p-0 @4xl:pb-1 @4xl:pe-2">
             {rootName && <div className="aw-in flex items-center gap-1.5 px-2 min-w-0 text-[12px] text-zinc-500" style={stagger(0)} title={rootPath}><FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootName}</span></div>}
-            <button type="button" onClick={newChat} className="aw-in w-full h-8 flex items-center gap-2 px-2 rounded-lg text-[13px] text-zinc-100 bg-white/[0.05] hover:bg-white/[0.09] motion-press" style={stagger(0)}>
-              <Plus size={15} />{t('agentWinNew')}
+            <button type="button" onClick={newChat} className="aw-in aw-new group w-full h-9 flex items-center gap-2 ps-1.5 pe-2 rounded-lg text-[13px] font-medium" style={stagger(0)}>
+              <span className="aw-new-ico size-6 shrink-0 rounded-md flex items-center justify-center"><Plus size={15} strokeWidth={2.25} /></span>
+              <span className="truncate flex-1 text-start">{t('agentWinNew')}</span>
             </button>
 
             <div className="aw-in" style={stagger(1)}>
-                <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'auto' ? 'chat' : 'auto')); }} aria-pressed={view === 'auto'} className={`${navBtn} ${view === 'auto' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
-                  <Timer size={14} className={view === 'auto' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinAutomations')}</span>{autos.list.some((a) => a.enabled) && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{autos.list.filter((a) => a.enabled).length}</span>}
+                <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'auto' ? 'chat' : 'auto')); }} aria-pressed={view === 'auto'} className="aw-nav group w-full h-9 flex items-center gap-2 ps-1.5 pe-2 rounded-lg text-[13px]">
+                  <span className="aw-nav-ico size-6 shrink-0 rounded-md flex items-center justify-center"><Timer size={14} /></span><span className="flex-1 truncate text-start">{t('agentWinAutomations')}</span>{autos.list.some((a) => a.enabled) && <span key={autos.list.filter((a) => a.enabled).length} className="rs-count text-[10.5px] px-1.5 min-w-[1.25rem] text-center rounded-full tabular-nums">{autos.list.filter((a) => a.enabled).length}</span>}
                 </button>
             </div>
 
             <RailSection title={t('agentWinChats')} icon={<MessageSquare size={15} />} count={chats.length} storageKey="nova.agentWin.chatsOpen" className="aw-in" style={stagger(1)}>
               {!hasChat && <div className="px-2 text-[12px] text-zinc-500">{t('agentWinChatsNone')}</div>}
-              <ul className="space-y-0.5">
-                {chats.slice(0, 30).map((s, i) => (
-                  <li key={s.id} className="aw-in" style={stagger(i + 2)}>
-                    <button type="button" onClick={() => openChat(s.id)} title={s.title} className={navBtn}>
-                      <MessageSquare size={13} className="shrink-0 text-zinc-500" /><span className="truncate">{s.title || t('agentWinUntitled')}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              {groupChats(chats).map((g, gi) => (
+                <div key={g.k} className="rs-group">
+                  <div className="rs-group-h flex items-center gap-2 px-2 h-6 text-[10.5px] font-medium uppercase tracking-wide text-zinc-500"><span className="truncate">{g.label}</span><span className="rs-rule h-px flex-1" aria-hidden /><span className="tabular-nums">{g.items.length}</span></div>
+                  <ul className="space-y-0.5">
+                    {g.items.map((s, i) => (
+                      <li key={s.id} className="rs-row-in" style={{ '--i': Math.min(gi * 2 + i, 8) } as CSSProperties}>
+                        <button type="button" onClick={() => openChat(s.id)} title={s.title} className={`${navBtn} rs-item`}>
+                          <MessageSquare size={13} className="shrink-0 text-zinc-500" /><span className="truncate">{s.title || t('agentWinUntitled')}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </RailSection>
 
             <RailSection title={t('agentWinDone')} icon={<CheckCircle2 size={15} />} count={countFinishedTools(chats)} storageKey="nova.agentWin.doneOpen" defaultOpen={false} maxHeightClass="max-h-64" className="aw-in" style={stagger(2)}>
@@ -419,7 +443,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
             {view === 'auto' && (
               <div className="aw-view flex-1 min-h-0 flex flex-col">
                 <div className="flex items-center h-10 ps-4 pe-2 shrink-0 border-b border-white/[0.08]"><Timer size={15} className="text-zinc-400" /><h2 className="ms-2 flex-1 truncate text-[13px] font-medium text-zinc-100">{t('agentWinAutomations')}</h2><button type="button" onClick={() => setView('chat')} title={t('wcClose')} aria-label={t('wcClose')} className={iconBtn}><X size={15} /></button></div>
-                <div className="flex-1 min-h-0 overflow-y-auto"><div className="mx-auto w-full max-w-[640px]"><AutomationsPane hasWorkspace={hasWorkspace} /></div></div>
+                <div className="flex-1 min-h-0 overflow-y-auto"><div className="@container mx-auto w-full max-w-[720px]"><AutomationsPane hasWorkspace={hasWorkspace} /></div></div>
               </div>
             )}
             <div className={`flex-1 min-h-0 flex-col ${view !== 'chat' ? 'hidden' : 'flex'}`}>
