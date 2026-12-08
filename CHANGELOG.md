@@ -4,25 +4,37 @@
 
 ### tr
 
-- [improve] **Geliştirme sırasında sıcak yenileme:** Agent Window dosyaları düzenlenirken "Could not Fast Refresh" uyarısı ve tam yenileme kalktı; hook ve yardımcılar ayrı dosyalara taşındı (davranış aynı).
 - [fix] **Ayrı Agent Window'da "Yan panele al" kaldırıldı:** Düğme pencereyi kapattığı için kafa karıştırıyordu; ayrı pencerede yalnız sağ yan çubuğu aç/kapat düğmesi kalır. Yan panele alma, ana penceredeki yüzen Agent Window'da sürer.
-- [fix] **Sohbetler ve Biten işlemler hover boşluğu:** Satırın üzerine gelince kenarda kalan boş şerit kaldırıldı; hover zemini kartın tamamını doldurur.
-- [improve] **Otomasyonlar ekranı yenilendi:** Kart listesi, kaydıraçlı açma/kapama, çalıştırınca onay işareti, silerken yumuşak çıkış, kayarak açılan yeni otomasyon formu (karakter sayacı, sıklık seçimi çipleri, Esc ile kapanır) ve simgeli şablon kartları. Hareket azaltma ve açık tema desteklenir.
-- [improve] **Sohbetler ve Biten işlemler bölümleri:** Kenarlıklı kategori kartları, simge kutusu, sayı rozeti ve açılınca vurgu kenarı; sohbetler Bugün / Dün / Bu hafta / Daha eski gruplarına ayrılır, satırlar kademeli belirir, üzerine gelince durum renginde şerit çıkar.
-- [fix] **Bölümler açılırken kaydırma çubuğu titremesi:** Sohbetler ve Biten işlemler açılırken çubuk artık yanıp sönmez; kaydırma animasyon bitince açılır, çubuk yeri önceden ayrılır.
-- [improve] **Yeni oturum ve Otomasyonlar düğmeleri:** Vurgulu simge kutusu, üzerine gelince dönen simge, basma geri bildirimi ve etkin Otomasyonlar için yan şerit.
-- [improve] **Terminal ve Çıktı sekmeleri ayrıldı:** Agent Window alt panelinde iki sekmenin arasına belirgin dikey çizgi eklendi.
+- [improve] **Geliştirme sırasında sıcak yenileme:** Agent Window dosyaları düzenlenirken "Could not Fast Refresh" uyarısı ve tam yenileme kalktı; hook ve yardımcılar ayrı dosyalara taşındı (davranış aynı).
 
 ### en
 
-- [improve] **Hot refresh during development:** Editing Agent Window files no longer triggers the "Could not Fast Refresh" warning and full reload; hooks and helpers moved to separate files (behavior unchanged).
 - [fix] **Removed "Dock to side panel" in the standalone Agent Window:** The button closed the window, which was confusing; the standalone window now has only the right sidebar toggle. Docking still works in the floating Agent Window of the main window.
-- [fix] **Chats and Finished actions hover gap:** Removed the empty strip left at the edge when hovering a row; the hover fill now spans the full card.
-- [improve] **Automations screen redesigned:** Card list, animated on/off switch, check mark after running, soft exit on delete, a sliding new-automation form (character counters, frequency chips, closes with Esc) and icon template cards. Reduced motion and light theme supported.
-- [improve] **Chats and Finished actions sections:** Bordered category cards with an icon tile, count badge and an accent edge when open; chats are grouped into Today / Yesterday / This week / Older, rows fade in one by one and a status-colored bar appears on hover.
-- [fix] **Scrollbar flicker when sections open:** Chats and Finished actions no longer flash a scrollbar while opening; scrolling turns on after the animation and the bar space is reserved.
-- [improve] **New session and Automations buttons:** Accent icon tile, icon that turns on hover, press feedback and a side bar for the active Automations view.
-- [improve] **Terminal and Output tabs separated:** A clear vertical divider now sits between the two tabs in the Agent Window bottom panel.
+- [improve] **Hot refresh during development:** Editing Agent Window files no longer triggers the "Could not Fast Refresh" warning and full reload; hooks and helpers moved to separate files (behavior unchanged).
+
+## 1.22.0 - 08.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Düzeltmeler
+- **Sohbetler ve Biten işlemler hover boşluğu:** Satırın üzerine gelince kenarda kalan boş şerit kaldırıldı; hover zemini kartın tamamını doldurur.
+- **Bölümler açılırken kaydırma çubuğu titremesi:** Sohbetler ve Biten işlemler açılırken çubuk artık yanıp sönmez; kaydırma animasyon bitince açılır, çubuk yeri önceden ayrılır.
+
+#### İyileştirmeler
+- **Otomasyonlar ekranı yenilendi:** Kart listesi, kaydıraçlı açma/kapama, çalıştırınca onay işareti, silerken yumuşak çıkış, kayarak açılan yeni otomasyon formu (karakter sayacı, sıklık seçimi çipleri, Esc ile kapanır) ve simgeli şablon kartları. Hareket azaltma ve açık tema desteklenir.
+- **Sohbetler ve Biten işlemler bölümleri:** Kenarlıklı kategori kartları, simge kutusu, sayı rozeti ve açılınca vurgu kenarı; sohbetler Bugün / Dün / Bu hafta / Daha eski gruplarına ayrılır, satırlar kademeli belirir, üzerine gelince durum renginde şerit çıkar.
+- **Yeni oturum ve Otomasyonlar düğmeleri:** Vurgulu simge kutusu, üzerine gelince dönen simge, basma geri bildirimi ve etkin Otomasyonlar için yan şerit.
+- **Terminal ve Çıktı sekmeleri ayrıldı:** Agent Window alt panelinde iki sekmenin arasına belirgin dikey çizgi eklendi.
+
+### English
+#### Fixes
+- **Chats and Finished actions hover gap:** Removed the empty strip left at the edge when hovering a row; the hover fill now spans the full card.
+- **Scrollbar flicker when sections open:** Chats and Finished actions no longer flash a scrollbar while opening; scrolling turns on after the animation and the bar space is reserved.
+
+#### Improvements
+- **Automations screen redesigned:** Card list, animated on/off switch, check mark after running, soft exit on delete, a sliding new-automation form (character counters, frequency chips, closes with Esc) and icon template cards. Reduced motion and light theme supported.
+- **Chats and Finished actions sections:** Bordered category cards with an icon tile, count badge and an accent edge when open; chats are grouped into Today / Yesterday / This week / Older, rows fade in one by one and a status-colored bar appears on hover.
+- **New session and Automations buttons:** Accent icon tile, icon that turns on hover, press feedback and a side bar for the active Automations view.
+- **Terminal and Output tabs separated:** A clear vertical divider now sits between the two tabs in the Agent Window bottom panel.
 
 ## 1.21.0 - 08.12.2026
 <!-- level: minor -->
