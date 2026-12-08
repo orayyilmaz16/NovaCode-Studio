@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Agent Window düğmesi her zaman görünür:** Üst çubuktaki Agent Window düğmesi için klasör açma şartı kalktı; klasör açılmadan da görünür ve açılır. Düğme yine ayarlardan gizlenebilir.
 - [improve] **Agent Window yan çubuğu editör tarzı:** Sağdaki simge listesi VS Code etkinlik çubuğu gibi oldu: daha büyük ve belirgin simgeler, etkin sekmede yan gösterge çizgisi ve vurgulu simge, Tarayıcı/Terminal öncesinde ayraç, değişiklik sayısı rozeti. Panel başlığı editör kenar çubuğu başlığı gibi (simge, büyük harfli başlık, sayı, kapat düğmesi); sekme değişince içerik yumuşakça belirir.
 - [improve] **Agent Window: üst çubuk ve sol şerit birleşik:** Sol şerit artık ayrı kart değil, üst çubukla aynı koyu gri zeminde (L biçiminde tek yüzey). Şerit açılıp kapanırken orta sohbet kartı yerini genişleyerek kaplar. Dar pencerede şerit yine kart görünümlü çekmece olur.
 - [improve] **Agent Window ayrık kart düzeni:** Pencere koyu gri zemin üstünde ayrı, yuvarlak kartlara bölündü (sol şerit, sohbet, sağ panel, simge listesi); köşeler büyüdü (kart 14 px, pencere 18 px), düğmeler daha yuvarlak. Kartların üst kenarı hafif vurgulu (düz "yansıma", degrade yok), üzerine gelince kenar belirginleşir; sohbet ve simge kartı kademeli süzülerek girer, şeritler kapanınca boşlukları da kapanır. Açık temada da uyumlu; hareket azaltma ayarına uyar.
@@ -57,6 +58,7 @@
 
 ### en
 
+- [improve] **Agent Window button always visible:** The Agent Window button in the title bar no longer requires an open folder; it shows and opens without one. It can still be hidden in settings.
 - [improve] **Agent Window side bar, editor style:** The icon list on the right now works like the VS Code activity bar: larger, clearer icons, a side indicator and accent icon on the active tab, a divider before Browser/Terminal and a changes badge. The panel header looks like an editor side bar title (icon, uppercase title, count, close button), and content fades in when you switch tabs.
 - [improve] **Agent Window: top bar and left rail merged:** The left rail is no longer a separate card; it shares the top bar's dark gray surface (one L-shaped surface). When the rail opens or closes, the chat card grows to take its place. In narrow windows the rail is still a card-style drawer.
 - [improve] **Agent Window detached-card layout:** The window is now split into separate rounded cards on a dark gray backdrop (left rail, chat, right panel, icon list); corners are larger (cards 14 px, window 18 px) and buttons rounder. Each card has a faintly lit top edge (a flat "reflection", no gradient) that strengthens on hover; the chat and icon cards glide in one after another, and rail gaps close with the rail. Works in the light theme too and respects reduced motion.

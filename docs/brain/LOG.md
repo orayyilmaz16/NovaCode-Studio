@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 12:02 · auto/20261207-092529
+<!-- sig:c3JjL0FwcC50c3gsfCxBR0VOVC5tZCxDSEFOR0VM -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `src/App.tsx`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 08:14 · auto/20261207-092529
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
 - Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (1): `scripts/obsidian-check.mjs`
 - Belge (1): `AGENT.md`
-- Durum: ✓ belgelendi
-
-## 06.12.2026 20:15 · auto/20261206-165701
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/explorer|explorer]], [[actions/i18n|i18n]]
-- Kod (11): `electron-main.cjs`, `electron-preload.cjs`, `scripts/brain.mjs`, `scripts/obsidian-check.mjs`, `scripts/tests/obsidian.test.cjs`, `src/App.tsx`, `src/components/FileTree.tsx`, `src/i18n/uiText.ts`, `src/types.ts`, `scripts/obsidian-lib.mjs`, `scripts/tests/tree-visibility.test.cjs`
-- Belge (9): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/PROJECT.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/obsidian.md`, `docs/brain/actions/settings.md` … (+1)
 - Durum: ✓ belgelendi

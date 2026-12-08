@@ -1502,11 +1502,11 @@ export function App() {
   const aiOpen = !showLanding && showRightPanel === 'ai';
   // Ayrı Ajanlar penceresi (Electron): görev çubuğunda kendi öğesi. Açıkken sohbet orada akar; ana pencerede yan panel/yüzen pencere açılmaz.
   const [agentWinOpen, setAgentWinOpen] = useState(false);
-  // Klasör açık değilken Agent Window düğmesi görünmez (pencere zaten açıksa görünür kalır)
+  // Agent Window düğmesi klasör açık olmasa da görünür (yalnız ayardan kapatılabilir)
   const agentWinButton = useSettingValue('agentWinButton') !== false;
   const agentWinPrewarm = useSettingValue('agentWinPrewarm') !== false;
   const agentWinOnTop = useSettingValue('agentWinAlwaysOnTop') === true;
-  const agentButtonVisible = aiButtonVisible && agentWinButton && (!!currentRootPath || agentWinOpen);
+  const agentButtonVisible = aiButtonVisible && agentWinButton;
   // Agent Window ön ısıtma: açılış sakinleşince (boşta) gizli yüklenir; ayar kapanırsa gizli pencere bırakılır
   useEffect(() => {
     const aw = window.electronAPI?.agentWin;
