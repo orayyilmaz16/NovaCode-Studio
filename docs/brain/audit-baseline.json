@@ -93,7 +93,7 @@
   },
   {
    "k": "PERF-LS-WRITE|src/components/AgentWindow.tsx",
-   "n": 2,
+   "n": 1,
    "sev": "düşük"
   },
   {
@@ -203,6 +203,11 @@
   },
   {
    "k": "PERF-LS-WRITE|src/services/settingsNav.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/useResizableWidth.ts",
    "n": 1,
    "sev": "düşük"
   },

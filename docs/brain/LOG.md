@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 22:15 · fix/agent-window-hide-dock
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRGaWxlVmlldy50 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (3): `src/components/AgentFileView.tsx`, `src/components/AgentWindow.tsx`, `src/services/useResizableWidth.ts`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 22:11 · fix/agent-window-hide-dock
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/motion|motion]]
 - Kod (14): `electron-main.cjs`, `electron-preload.cjs`, `electron/security/ipc-guard.cjs`, `scripts/tests/agent-window.test.cjs`, `src/App.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/main.tsx`, `src/style.css`, `src/types.ts`, `src/AgentApp.tsx` … (+2)
 - Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 07.12.2026 13:43 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/motion|motion]]
-- Kod (7): `scripts/tests/agent-window.test.cjs`, `src/App.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/services/aiClient.ts`, `src/style.css`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
 - Durum: ✓ belgelendi

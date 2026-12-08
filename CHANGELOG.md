@@ -5,6 +5,7 @@
 ### tr
 
 - [fix] **MCP yönetimi Agent Window içinde:** Özelleştirmeler'deki MCP sekmesi artık yalnız durumu gösterir; "MCP'yi yönet" düğmesi editöre gitmeden aynı pencerenin üstünde ayrı bir MCP ayar ekranı açar (sunucu ekle/düzenle, güven, giriş).
+- [improve] **Yan paneller duyarlı ve sınırlı:** Sağ panel de sürüklenerek boyutlandırılır; iki panelin de üst sınırı vardır (önizleme 1100 px, panel 640 px, sohbete en az 360 px kalır). Önizlemenin araç çubuğu ve sekmeleri dar genişlikte sadeleşir, bölünmüş görünüm dar alanda alt alta dizilir.
 - [feat] **Belge önizlemesi yeniden boyutlandırılır:** Agent Window'daki dosya/fark görüntüleyicinin sol kenarındaki tutamakla genişliği sürükleyerek (ya da ←/→ tuşlarıyla) ayarlayabilirsin; çift tıklama varsayılana döner, seçim hatırlanır.
 - [improve] **MCP Sunucuları açılır liste:** Soldaki "MCP Sunucuları" başlığı açılıp kapanır (seçim hatırlanır); ayar simgesi başlığın yanında, ayrı "MCP'yi yönet" satırı kalktı.
 - [fix] **Ayrı Agent Window'da "Yan panele al" kaldırıldı:** Düğme pencereyi kapattığı için kafa karıştırıyordu; ayrı pencerede yalnız sağ yan çubuğu aç/kapat düğmesi kalır. Yan panele alma, ana penceredeki yüzen Agent Window'da sürer.
@@ -13,6 +14,7 @@
 ### en
 
 - [fix] **MCP management inside the Agent Window:** The MCP tab in Customizations is now status-only; "Manage MCP" opens a separate MCP settings screen on top of the same window instead of jumping to the editor (add/edit servers, trust, sign-in).
+- [improve] **Responsive, capped side panes:** The right panel is now resizable too; both panes have a maximum (preview 1100 px, panel 640 px, chat keeps at least 360 px). The preview toolbar and tabs simplify at narrow widths and split view stacks vertically in tight space.
 - [feat] **Resizable document preview:** Drag the handle on the left edge of the Agent Window file/diff viewer (or use ←/→) to set its width; double-click resets it and the choice is remembered.
 - [improve] **Collapsible MCP Servers list:** The "MCP Servers" heading in the left rail now expands/collapses (remembered); the settings icon sits beside it and the separate "Manage MCP" row is gone.
 - [fix] **Removed "Dock to side panel" in the standalone Agent Window:** The button closed the window, which was confusing; the standalone window now has only the right sidebar toggle. Docking still works in the floating Agent Window of the main window.
