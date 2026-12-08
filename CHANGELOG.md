@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **"Daha fazla" anında açılır, terminal listeleri sığar:** Özelleştirmelerde "Daha fazla" üzerine gelince tarama önceden başlar, satırlar sırayla süzülerek açılır. Terminal ve diğer açılır menüler kısa pencerede sıkılaşıp ekrana sığar. Sağ panel başlığındaki kapatma çarpısı kaldırıldı (panel etkinlik çubuğundan kapanır).
 - [fix] **Menüler kısa pencerede sıkışmaz:** Düşünme ve model menüleri en çok %42 yükseklikte kalır; pencere 760 px'ten kısaysa açıklama satırları gizlenip satırlar sıkılaşır.
 - [fix] **Açılır menüler üst üste binmez:** Düşünme, model ve konum menüleri aynı anda yalnız biri açık kalır; model menüsü tam genişlik yerine en çok 340 px, tüm menüler en çok %45 yükseklikte kayar (pencere modunda taşma giderildi).
 - [improve] **Daha dar sohbet sütunu ve canlı karşılama şeması:** Pencere modunda sohbet ve yazma alanı artık en çok %82–88 genişlikte kalır. Editör penceresi → Agent Window şeması büyüdü, içi dolu (Sohbet/Dosyalar/Terminal bölmeleri); üzerine gelince büyür, tıklayınca bölmeler sırayla vurgulanır, kendi kendine de döner.
@@ -66,6 +67,7 @@
 
 ### en
 
+- [improve] **"More" opens instantly, terminal lists fit:** Hovering "More" in Customizations pre-starts the scan and rows slide in sequentially. Terminal and other dropdown menus tighten to fit short windows. The close ✕ in the right panel header was removed (close the panel from the activity bar).
 - [fix] **Menus no longer get cramped in short windows:** Thinking and model menus cap at 42% height; below 760 px window height descriptions hide and rows tighten.
 - [fix] **Dropdown menus no longer overlap:** Only one of the thinking, model and location menus stays open; the model menu is capped at 340 px instead of full width and all menus scroll within 45% height (windowed overflow fixed).
 - [improve] **Narrower chat column and a live welcome diagram:** In windowed mode the chat and composer stay within 82–88% width. The Editor window → Agent Window diagram is larger and richer (Chat/Files/Terminal panes); it grows on hover, highlights panes on click, and cycles by itself.

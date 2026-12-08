@@ -206,3 +206,4 @@ Güncelleme (08.12.2026): sol şeritte Ayarlar'ın altında "Daha fazla" açıl�
 - Karşılama şeması (08.12.2026): `AgentHeroDiagram.tsx` (hover büyür, tıklayınca bölme vurgusu, 2,6 sn'de bir otomatik; `.aw-hero*` CSS, jeton, reduced-motion). Sohbet sütunu `min(--ai-w, 82%)`, yazma alanı `min(--ai-w+32px, 88%)`.
 - Açılır menüler (08.12.2026): `services/exclusiveMenu.ts` `useExclusiveMenu` (ModelMenu, ThinkingMenu, LocationPicker) tek açık menü; genişlik/yükseklik tavanı (340 px, 45vh).
 - Menü sıkışması (08.12.2026): `.menu-compact` (max-h 42dvh); `max-height:760px`'te `.menu-desc` gizli.
+- Daha fazla ve menüler (08.12.2026): `warm` ile önceden tarama, `.rail-collapse`+`.rail-item` sıralı açılış; `Menu.tsx` `.popup-menu/.popup-row` max-height 640/480'de sıkılaşır; sağ panel başlığında kapatma çarpısı yok.

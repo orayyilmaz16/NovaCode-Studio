@@ -78,7 +78,7 @@ export const PopupMenu: React.FC<PopupMenuProps> = ({ x, y, items, onClose }) =>
       ref={ref}
       role="menu"
       style={{ left: pos.left, top: pos.top }}
-      className="animate-menu fixed z-[70] min-w-[230px] max-w-[min(420px,92vw)] max-h-[calc(100vh-56px)] overflow-y-auto overflow-x-hidden py-1.5 rounded-lg border border-nv-border bg-nv-side shadow-[0_10px_32px_rgba(0,0,0,0.4)] text-[13px] select-none"
+      className="popup-menu animate-menu fixed z-[70] min-w-[min(230px,92vw)] max-w-[min(420px,92vw)] max-h-[calc(100dvh-8px)] overflow-y-auto overflow-x-hidden py-1.5 rounded-lg border border-nv-border bg-nv-side shadow-[0_10px_32px_rgba(0,0,0,0.4)] text-[13px] select-none"
       onContextMenu={(e) => e.preventDefault()}
     >
       {items.map((it, i) =>
@@ -99,7 +99,7 @@ export const PopupMenu: React.FC<PopupMenuProps> = ({ x, y, items, onClose }) =>
               it.onClick?.();
               onClose();
             }}
-            className={`animate-menu-item w-full flex items-center gap-2.5 h-7 px-3 text-left transition-colors ${
+            className={`popup-row animate-menu-item w-full flex items-center gap-2.5 h-7 px-3 text-left transition-colors ${
               it.disabled ? 'text-zinc-700 cursor-default' : active === i ? 'bg-nv-active text-zinc-50' : it.danger ? 'text-rose-400' : 'text-zinc-300'
             }`}
           >

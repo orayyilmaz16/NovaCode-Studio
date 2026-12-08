@@ -138,5 +138,14 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(!mm.includes('inset-x-0') && mm.includes('max-h-[min(42dvh'), 'menüler: tam genişlik/70vh taşması yok');
   }
 
+  {
+    const aw3 = read('src/components/AgentWindow.tsx'); const css3 = read('src/style.css'); const mn = read('src/components/Menu.tsx');
+    const blk3 = css3.slice(css3.indexOf("Özelleştirme 'Daha fazla'"));
+    ok(aw3.includes('rail-collapse" data-open={moreOpen}') && aw3.includes('rail-item'), 'Daha fazla: animasyonlu açılış, sıralı satırlar');
+    ok(aw3.includes('onPointerEnter={() => setWarm(true)}') && aw3.includes('moreOpen || custOpen || warm'), 'Daha fazla: tarama üzerine gelince önceden başlar');
+    ok(!aw3.includes('onClick={toggleRight} title={t('wcClose')} aria-label={t('wcClose')} className={`${iconBtn} shrink-0`}><X size={14}'), 'sağ panel başlığında çarpı düğmesi yok');
+    ok(mn.includes('popup-row') && blk3.includes('.popup-menu') && !/d+ms|cubic-bezier/.test(blk3), 'PopupMenu: kısa pencerede sıkılaşır, jetonlu');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });

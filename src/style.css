@@ -1446,3 +1446,10 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 /* Açılır menüler kısa/dar pencerede sıkışmasın: açıklama satırları gizlenir, satırlar sıkılaşır */
 @media (max-height: 760px) { .menu-compact .menu-desc { display: none; } .menu-compact button[role="menuitemradio"] { padding-block: 0.25rem; } }
 @media (max-width: 520px) { .menu-compact { font-size: 12px; } }
+
+/* Özelleştirme 'Daha fazla' satırları sırayla süzülür; açılır menüler kısa/dar pencerede sığar */
+.rail-item { opacity: 0; transform: translateY(-4px); transition: opacity var(--dur-slow) var(--ease-out-soft), transform var(--dur-slow) var(--ease-out-soft); transition-delay: 0s; }
+.rail-collapse[data-open="true"] .rail-item { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * var(--stagger) / 2); }
+@media (max-height: 640px) { .popup-menu { padding-block: 0.25rem; font-size: 12px; } .popup-row { height: 1.5rem; } .popup-menu [role="separator"] { margin-block: 0.125rem; } }
+@media (max-height: 480px) { .popup-row { height: 1.375rem; } }
+@media (prefers-reduced-motion: reduce) { .rail-item { transition: none !important; } }

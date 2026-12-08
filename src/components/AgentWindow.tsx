@@ -138,6 +138,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const [custOpen, setCustOpen] = useState(false);
   const [custCat, setCustCat] = useState<Cat>('overview');
   const [moreOpen, setMoreOpen] = useState(() => flag(MORE_KEY, false));
+  const [warm, setWarm] = useState(false); // 'Daha fazla' üzerine gelince taramayı önceden başlat (açılış gecikmesi olmasın)
   useEffect(() => { const h = () => setRemoteOpen(true); window.addEventListener('nova:open-remote', h); return () => window.removeEventListener('nova:open-remote', h); }, []);
   const [closing, setClosing] = useState(false);
   const timer = useRef<number>(0);
@@ -182,7 +183,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const toggleRight = () => { if (narrow()) setLeft(false); setRight((v) => { save(RIGHT_KEY, !v); return !v; }); };
   const pickTab = (k: PaneTab) => { if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
 
-  const { scan, busy: scanBusy, refresh: refreshScan } = useScan(rootPath, files, moreOpen || custOpen);
+  const { scan, busy: scanBusy, refresh: refreshScan } = useScan(rootPath, files, moreOpen || custOpen || warm);
   const custCounts = useCustomCounts(scan);
   // Çok olan üstte; eşitlikte sabit sıra korunur (Array.sort kararlıdır)
   const moreCats = CATS.filter((c) => c.k !== 'overview').sort((a, b) => custCounts[b.k] - custCounts[a.k]);
@@ -363,23 +364,23 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               </ul>
               <button type="button" onClick={() => close(onOpenMcp)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinMcpManage')}</button>
               <button type="button" onClick={() => close(onOpenSettings)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinSettings')}</button>
-              <button type="button" onClick={() => setMoreOpen((v) => { save(MORE_KEY, !v); return !v; })} aria-expanded={moreOpen} aria-controls="aw-more" className={navBtn}>
+              <button type="button" onClick={() => setMoreOpen((v) => { save(MORE_KEY, !v); return !v; })} aria-expanded={moreOpen} aria-controls="aw-more" onPointerEnter={() => setWarm(true)} onFocus={() => setWarm(true)} className={navBtn}>
                 <ChevronRight size={14} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${moreOpen ? 'rotate-90 rtl:rotate-90' : ''}`} />
                 <span className="flex-1 truncate text-start">{t('czMore')}</span>
               </button>
-              {moreOpen && (
-                <ul id="aw-more" className="aw-in space-y-0.5" aria-busy={scanBusy}>
-                  {moreCats.map(({ k, Icon, label }) => (
-                    <li key={k}>
+              <div className="rail-collapse" data-open={moreOpen}>
+                <ul id="aw-more" className="space-y-0.5" aria-busy={scanBusy} inert={!moreOpen}>
+                  {moreCats.map(({ k, Icon, label }, i) => (
+                    <li key={k} className="rail-item" style={{ '--i': i } as React.CSSProperties}>
                       <button type="button" onClick={() => custGo(k)} className={`${navBtn} ps-6`}>
                         <Icon size={14} className={custCounts[k] > 0 ? 'text-indigo-300' : 'text-zinc-600'} />
                         <span className={`flex-1 truncate text-start ${custCounts[k] > 0 ? '' : 'text-zinc-500'}`}>{label()}</span>
-                        <span className="text-[11.5px] tabular-nums text-zinc-100/35">{custCounts[k]}</span>
+                        <span className={`text-[11.5px] tabular-nums text-zinc-100/35 ${scanBusy && !custCounts[k] ? 'animate-pulse' : ''}`}>{scanBusy && !custCounts[k] ? '·' : custCounts[k]}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
-              )}
+              </div>
             </section>
            </div>
           </aside>
@@ -427,8 +428,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                     <cur.Icon size={15} className="shrink-0 text-indigo-300" aria-hidden />
                     <span className="truncate text-[11.5px] font-semibold uppercase tracking-wide text-zinc-300">{cur.label()}</span>
                     {n > 0 && <span className="shrink-0 rounded-full bg-indigo-500/20 px-1.5 text-[10.5px] tabular-nums text-indigo-100">{n}</span>}
-                    <span className="flex-1" />
-                    <button type="button" onClick={toggleRight} title={t('wcClose')} aria-label={t('wcClose')} className={`${iconBtn} shrink-0`}><X size={14} /></button>
                   </div>
                 );
               })()}
