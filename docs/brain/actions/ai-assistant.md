@@ -173,3 +173,6 @@ Arama sekmesinin AI modu `electron/ai/ai-search.cjs` ile doğal dil sorgusunu ar
 
 ## Sohbet merkezi ve özelleştirme (08.12.2026)
 Ajan penceresinde (`llm`) sohbet başlığı (ChatSessions: ara/ad/sabitle/sil/dışa aktar) artık görünür ve ortalanmış sütundadır. `ChatAppearance` + `services/chatPrefs.ts`: genişlik, yazı boyutu, aralık, balon/düz, 6 vurgu rengi; `localStorage` `nova.chat.prefs`, yalnız yerel, kişisel veri yok. Vurgu, `.ai-llm` kapsamında `--color-indigo-*` değişkenlerini değiştirerek uygulanır. Karşılama: `nova:ai-session-state` olayıyla boş etkin sohbette son sohbet kartları. Animasyon jetonları `motion.md`, hareket azaltmada kapanır.
+
+## Boş sohbet görünümü (08.12.2026)
+Oturumda ileti yokken iletiler alanında ortalanmış `aiEmptyTitle` başlığı gösterilir; giriş kutusu dikey ortaya yakın durur (üstte başlık, altta boş `flex-1` ayırıcı) ve yer tutucu `aiPlaceholderIdea` olur. Bot ikonu, `aiWelcome` metni ve hızlı öneri kartları kaldırıldı (anahtarlar sözlükte duruyor). İleti gelince kutu alta iner.

@@ -77,6 +77,12 @@ export const AI_TEXT = {
   aiQuickTests: {
     tr: "Test yaz", en: "Write tests", de: "Tests schreiben", ru: "Написать тесты", ar: "اكتب اختبارات", es: "Escribir pruebas", fr: "Écrire des tests", az: "Test yaz",
   },
+  aiEmptyTitle: {
+    tr: "Sıradaki hamle ne?", en: "What’s the move?", de: "Was ist der nächste Schritt?", ru: "Что дальше?", ar: "ما الخطوة التالية؟", es: "¿Cuál es el siguiente paso?", fr: "Quelle est la suite ?", az: "Növbəti addım nədir?",
+  },
+  aiPlaceholderIdea: {
+    tr: "Fikrini yaz", en: "Pitch your idea", de: "Beschreibe deine Idee", ru: "Расскажи свою идею", ar: "اكتب فكرتك", es: "Cuéntanos tu idea", fr: "Décris ton idée", az: "Fikrini yaz",
+  },
   aiPlaceholderAsk: {
     tr: "Bir şey sor… (/ komutlar, Enter gönderir)", en: "Ask something… (/ commands, Enter sends)", de: "Frag etwas… (/ Befehle, Enter sendet)", ru: "Спроси что-нибудь… (/ команды, Enter — отправить)", ar: "اسأل شيئاً… (/ أوامر، Enter للإرسال)", es: "Pregunta algo… (/ comandos, Enter envía)", fr: "Pose une question… (/ commandes, Entrée envoie)", az: "Nəsə soruş… (/ komandalar, Enter göndərir)",
   },

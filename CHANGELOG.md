@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Sohbet boş ekranı sade:** Oturum boşken ortada "Sıradaki hamle ne?" başlığı ve altında giriş kutusu görünür; hızlı öneri kartları kaldırıldı.
 - [feat] **Agent Window: SSH bağlantısı pencerenin içinde, sohbet merkezde ve özelleştirilebilir:** Uzak (SSH) bağlantı ekleme, bağlanma, parmak izi onayı ve klasör seçme artık IDE'ye yönlendirmeden Agent Window'un içinde yapılır; klasör açılınca ana pencere de aynı uzak çalışma alanına geçer. Sohbet arayüzü yenilendi: karşılamada son sohbetler kart olarak ortada (sabitlenenler önde), üstte sohbet yöneticisi (ara, ad ver, sabitle, sil, dışa aktar) ortalanmış sütunda. Yeni **Sohbeti özelleştir** paneli: genişlik (dar/geniş/tam), yazı boyutu, aralık, ileti biçimi (balon/düz) ve 6 vurgu rengi; tercihler yalnız bu cihazda saklanır. Mesaj, giriş kutusu, panel ve görünüm geçişlerine yaylanan animasyonlar eklendi (hareket azaltma tercihine uyar).
 
 - [fix] **Agent Window: görünürlük ve satır sayıları:** Otomasyonlar düğmesi sol şeritte "Yeni oturum"un hemen altına alındı. Uzak bağlantılar düğmesi, yeniden başlatılmamış uygulamada bile üst çubukta görünür (durum alınamazsa uyarı çıkar). Değişiklikler sekmesi her dosyada eklenen/silinen satırı (+12 −3), toplamı ve commitlerdeki satır sayısını gösterir; yeni `git:numstat` kanalı yalnız sayı döner (gizli ve ikili dosyalar sayılmaz).
@@ -40,6 +41,7 @@
 
 ### en
 
+- [improve] **Simpler empty chat:** An empty session shows a centered "What’s the move?" title with the input box below it; quick-suggestion cards were removed.
 - [feat] **Agent Window: SSH inside the window, chat in the center and customizable:** Adding a remote (SSH) connection, connecting, fingerprint approval and folder picking now happen inside the Agent Window instead of redirecting to the IDE; once a folder opens, the main window switches to the same remote workspace. The chat UI was refreshed: the welcome screen shows recent chats as centered cards (pinned first) and the chat manager (search, rename, pin, delete, export) sits in a centered column on top. New **Customize chat** panel: width (narrow/wide/full), text size, spacing, message style (bubble/flat) and 6 accent colors; preferences stay on this device only. Messages, the composer, panels and view switches got springy animations (respecting reduced motion).
 
 - [fix] **Agent Window: visibility and line counts:** The Automations button moved right under "New session" in the left rail. The Remote connections button now shows in the top bar even in an app that was not restarted (a warning appears if status is unavailable). The Changes tab shows added/removed lines per file (+12 −3), the total and per-commit line counts; the new `git:numstat` channel returns numbers only (secret and binary files are not counted).

@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (Boş sohbet sade: başlık + giriş kutusu)
+Kurucu ekran görüntüsüne göre boş sohbet yalnız ortalanmış başlık ve giriş kutusu gösterir; hızlı öneri kartları kaldırıldı. Üst yol çubuğu ve simge şeridi kapsam dışı.
+
 ## 07.12.2026 (Agent Window ön ısıtma varsayılan açık)
 - **Karar:** Ayarlar → Yapay zekâ → Agent Window → `agentWinPrewarm` varsayılan **açık**. Uygulama açıldıktan sonra (boşta) ajan penceresi gizli yüklenir; kapatma = gizleme (çıkışta ve ana pencere kapanınca yok edilir). Ayrıca `agentWinAlwaysOnTop` (kapalı), `agentWinButton` (açık).
 - **Neden:** Soğuk açılış (yeni renderer + paket yükleme) gecikmesi hissediliyordu. Bedel: ek bir renderer süreci kadar bellek; ayar kapatılınca gizli pencere yok edilir. Veri akışı değişmez (yerel, hiçbir şey gönderilmez).

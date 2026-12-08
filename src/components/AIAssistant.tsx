@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown, Bot, BookOpen, Bug, Check, Layers, ShieldAlert, ChevronDown, ChevronRight, ClipboardCheck, FlaskConical, Hammer, Lock, ScanSearch, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
+  ArrowDown, BookOpen, Bug, Check, Layers, ShieldAlert, ChevronDown, ChevronRight, ClipboardCheck, FlaskConical, Hammer, Lock, ScanSearch, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
   Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap
 } from 'lucide-react';
 import { t, getUiLang } from '../i18n/uiText';
@@ -745,14 +745,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       <div className="relative flex-1 min-h-0">
       <div ref={scrollRef} onScroll={onScroll} className="ai-scroll absolute inset-0 overflow-y-auto overflow-x-hidden px-3 py-2 space-y-4 text-[12.5px]">
         {!session?.messages.length && (
-          <div className="pt-4 text-zinc-400 leading-relaxed">
-            <div className="size-10 rounded-xl bg-indigo-500/25 flex items-center justify-center mb-3"><Bot size={20} className="text-indigo-300" /></div>
-            <p>{t('aiWelcome')}</p>
-            <div className="grid grid-cols-2 gap-1.5 mt-4">
-              {(isAgent ? (['aiQuickAgent1', 'aiQuickAgent2', 'aiQuickAgent3', 'aiQuickAgent4'] as const) : (['aiQuickExplain', 'aiQuickBugs', 'aiQuickRefactor', 'aiQuickTests'] as const)).map((k, i) => (
-                <button key={k} style={{ '--i': i } as React.CSSProperties} className="ai-quick motion-rise min-h-8 px-2 py-1 rounded-lg border border-zinc-700/70 text-zinc-300 text-[12px] text-start leading-snug" onClick={() => quick(t(k))}>{t(k)}</button>
-              ))}
-            </div>
+          <div className="absolute inset-0 flex items-end justify-center px-3 pb-6 pointer-events-none">
+            <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{t('aiEmptyTitle')}</h2>
           </div>
         )}
         {session?.messages.map((m) =>
@@ -891,7 +885,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input); } }}
             onPaste={(e) => { const f = Array.from(e.clipboardData.files); if (f.length) { e.preventDefault(); void addFiles(f); } }}
-            placeholder={mode === 'agent' ? t('aiPlaceholderAgent') : t('aiPlaceholderAsk')}
+            placeholder={!session?.messages.length ? t('aiPlaceholderIdea') : mode === 'agent' ? t('aiPlaceholderAgent') : t('aiPlaceholderAsk')}
             className="w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[12.5px] text-zinc-100 outline-none placeholder:text-zinc-500 min-h-9 max-h-42"
           />
           <div className="flex items-center gap-0.5 px-1.5 pb-1.5">
@@ -936,6 +930,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           {t('aiPrivacyLocal')}
         </p>
       </div>
+      {!session?.messages.length && <div className="flex-1 min-h-0" aria-hidden />}
     </div>
   );
 };

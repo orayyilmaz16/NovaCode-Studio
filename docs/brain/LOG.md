@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 06:52 · auto/20261207-092529
+<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
+- Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
+- Kod (2): `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/i18n.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 06:20 · auto/20261207-092529
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24vcmVt -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/motion|motion]]
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/smart-welcome.md`
 - Durum: ✓ yalnız belge değişti
-
-## 06.12.2026 17:22 · main
-<!-- sig:c2NyaXB0cy90ZXN0cy9pMThuLnRlc3QuY2pzLHNy -->
-- Alan: [[i18n]], [[ui-design]], [[testing]]
-- Kod (10): `scripts/tests/i18n.test.cjs`, `src/App.tsx`, `src/components/LandingPage.tsx`, `src/i18n/uiText.ts`, `scripts/tests/habits.test.cjs`, `scripts/tests/smart-welcome.test.cjs`, `src/components/SmartWelcome.tsx`, `src/i18n/uiTextHabits.ts`, `src/services/habits.ts`, `src/services/useHabits.ts`
-- Belge (9): `AGENT.md`, `CHANGELOG.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/wiki/Editor-and-Explorer.md`, `docs/wiki/Editor-ve-Gezgin.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md` … (+1)
-- Durum: ✓ belgelendi
