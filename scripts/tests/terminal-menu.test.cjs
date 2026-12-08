@@ -121,5 +121,14 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(/@4xl:w-52 @6xl:w-60/.test(aw2) && aw2.includes("@4xl:max-w-[760px]"), 'responsive: sol şerit ve sohbet sütunu kapsayıcıya göre kademeli');
   }
 
+  {
+    const hero = read('src/components/AgentHeroDiagram.tsx'); const css2 = read('src/style.css'); const ai = read('src/components/AIAssistant.tsx');
+    const hb = css2.slice(css2.indexOf('Karşılama şeması: hover'));
+    ok(ai.includes('<AgentHeroDiagram />') && !ai.includes("t('aiEditorWindow')"), 'AIAssistant: şema ayrı bileşende');
+    ok(hero.includes('onClick') && hero.includes('setInterval') && hero.includes('prefers-reduced-motion'), 'şema: tıklama + otomatik dönüş + azaltılmış hareket');
+    ok(!/d+ms|cubic-bezier/.test(hb) && hb.includes('.aw-hero:hover'), 'şema CSS: jeton, hover');
+    ok(css2.includes('min(var(--ai-w), 82%)') && css2.includes('min(calc(var(--ai-w) + 32px), 88%)'), 'sohbet sütunu pencere modunda en çok %82/%88');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });

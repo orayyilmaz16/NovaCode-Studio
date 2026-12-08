@@ -609,3 +609,6 @@ Karar: SSH bağlantısı IDE'ye yönlendirmeden Ajan penceresinde yapılır; soh
 
 ## 08.12.2026 — Agent Window geçişleri ve duyarlılık
 Karar: terminal ve şerit bölümleri jeton tabanlı açılıp kapanır (`data-open`, grid 0fr→1fr, `inert`); düzen pencere/tablet/tam ekran için kapsayıcı sorgularıyla kademelenir. Gerekçe: dar pencerede sohbet sütunu yer kaplıyordu, ani açılış kopuk görünüyordu.
+
+## 08.12.2026 — Sohbet sütunu yüzde tavanı, canlı şema
+Karar: pencere modunda sohbet/yazma alanı piksel yerine yüzde tavanıyla daralır; karşılama şeması etkileşimli ayrı bileşen oldu. Yeni metin yok (i18n etkilenmez).

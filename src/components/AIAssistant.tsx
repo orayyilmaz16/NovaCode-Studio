@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { t, getUiLang } from '../i18n/uiText';
 import { LocationPicker } from './LocationPicker';
+import { AgentHeroDiagram } from './AgentHeroDiagram';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import { useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
 import type { SettingsValues } from '../services/settings';
@@ -740,13 +741,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       <div ref={scrollRef} onScroll={onScroll} className="ai-scroll absolute inset-0 overflow-y-auto overflow-x-hidden px-3 py-2 space-y-4 text-[12.5px]">
         {!session?.messages.length && (
           <div className="absolute inset-0 flex flex-col items-center justify-end gap-6 px-3 pb-6 pointer-events-none">
-            {(
-              <div className="hidden @md:flex items-center gap-2" aria-hidden>
-                <div className="w-40 rounded-md border border-zinc-700/70 text-[10px] text-zinc-300"><div className="px-2 py-1.5 border-b border-zinc-700/70 truncate">{t('aiEditorWindow')}</div><div className="flex gap-1 p-1"><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /></div></div>
-                <span className="text-zinc-600 text-[11px]">→</span>
-                <div className="w-56 rounded-md border border-zinc-700/70 text-[10px] text-zinc-300"><div className="px-2 py-1.5 border-b border-zinc-700/70 truncate">Agent Window</div><div className="flex gap-1 p-1"><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /></div></div>
-              </div>
-            )}
+            <AgentHeroDiagram />
             <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{llm ? t('agentWinCook') : t('aiEmptyTitle')}</h2>
           </div>
         )}

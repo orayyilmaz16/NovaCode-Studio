@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Daha dar sohbet sütunu ve canlı karşılama şeması:** Pencere modunda sohbet ve yazma alanı artık en çok %82–88 genişlikte kalır. Editör penceresi → Agent Window şeması büyüdü, içi dolu (Sohbet/Dosyalar/Terminal bölmeleri); üzerine gelince büyür, tıklayınca bölmeler sırayla vurgulanır, kendi kendine de döner.
 - [improve] **Terminal ve liste geçişleri, daha duyarlı pencere:** Alt/yan terminal açılırken kapanırken solup kayar; sol şeritteki Konuşmalar ve Biten işler listesi yumuşakça açılıp kapanır. Sohbet sütunu pencere modunda daralır, şeritler kapsayıcı genişliğine göre kademeli boyutlanır (azaltılmış hareket desteklenir).
 - [improve] **Alt terminal sağ panelin altına da uzanır:** Terminal açılınca sohbet ve sağ panelin (Dosyalar/Değişiklikler) ALTINDA tam genişlikte açılır (VS Code gibi); sağ panel kısalır ve içeriği kendi içinde kayar.
 - [feat] **Agent Window terminali: "…" menüsü ve yana genişleme:** Terminal araç çubuğuna VS Code'daki gibi "…" menüsü eklendi: Önceki/Sonraki komuta kaydır (Ctrl+↑/↓), Terminali temizle, Etkin dosyayı çalıştır, Seçili metni çalıştır, Dikteyi başlat (yerel whisper; yazar, Enter basmaz), Son klasöre git (Ctrl+G) ve Son komutu çalıştır (Ctrl+Alt+R; ajanın çalıştırdığı komutlardan). Yeni düğmeyle terminal alttan sağ yan sütuna alınır ve yana genişler; konum hatırlanır. Pasif satırların nedeni ipucunda yazar.
@@ -63,6 +64,7 @@
 
 ### en
 
+- [improve] **Narrower chat column and a live welcome diagram:** In windowed mode the chat and composer stay within 82–88% width. The Editor window → Agent Window diagram is larger and richer (Chat/Files/Terminal panes); it grows on hover, highlights panes on click, and cycles by itself.
 - [improve] **Terminal and list transitions, more responsive window:** The bottom/side terminal fades and slides when opening or closing; the Chats and Done lists in the left rail expand and collapse smoothly. The chat column narrows in windowed mode and rails size progressively by container width (reduced motion respected).
 - [improve] **Bottom terminal spans under the right panel too:** When opened, the terminal now spans the full width BELOW both the chat and the right panel (Files/Changes), like VS Code; the right panel gets shorter and scrolls inside.
 - [feat] **Agent Window terminal: "…" menu and side docking:** The terminal toolbar gets a VS Code-style "…" menu: Scroll to Previous/Next Command (Ctrl+↑/↓), Clear Terminal, Run Active File, Run Selected Text, Start Dictation (local whisper; types only, never presses Enter), Go to Recent Directory (Ctrl+G) and Run Recent Command (Ctrl+Alt+R; from commands the agent ran). A new button moves the terminal from the bottom to a right side column that expands sideways; the position is remembered. Disabled rows explain why in a tooltip.

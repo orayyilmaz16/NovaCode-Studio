@@ -203,3 +203,4 @@ Ajan tabanlı: üst çubukta Sohbet/Ajan anahtarı yok (`nova:ai-mode` olayı AI
 
 Güncelleme (08.12.2026): sol şeritte Ayarlar'ın altında "Daha fazla" açılır liste (`moreOpen`, `nova.agentWin.moreOpen`): türler sayıya göre sıralı, sayı silik; satır `custGo(k)` ile pencereyi o türde açar. Tarama sahibi AgentWindow: `useScan(root, files, moreOpen || custOpen)` + `useCustomCounts` (`services/useCustomizations.ts`), pencereye prop olarak verilir. Kategori/ikon listesi `components/customizationCats.ts`.
 - Agent Window duyarlılık (08.12.2026): sol şerit `@4xl:w-52 @6xl:w-60`, sağ `@4xl:w-64 @6xl:w-80`, hero sütunu `@4xl:max-w-[760px]`; `.ai-llm` dar kapsayıcıda `--ai-w` daralır; ≤640 px'te dolgu azalır.
+- Karşılama şeması (08.12.2026): `AgentHeroDiagram.tsx` (hover büyür, tıklayınca bölme vurgusu, 2,6 sn'de bir otomatik; `.aw-hero*` CSS, jeton, reduced-motion). Sohbet sütunu `min(--ai-w, 82%)`, yazma alanı `min(--ai-w+32px, 88%)`.

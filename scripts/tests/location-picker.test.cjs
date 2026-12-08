@@ -50,7 +50,7 @@ ok(/aw\?\.pickFolder\(\)/.test(agentApp) && /aw\?\.openRecent\(p\)/.test(agentAp
 ok(/'nova:open-remote'/.test(read('src/components/AgentWindow.tsx')), 'AgentWindow: SSH penceresi olayı dinler');
 const ai = read('src/components/AIAssistant.tsx');
 ok(/<LocationPicker /.test(ai) && /onPickFolder && onOpenRecent && !session\?\.messages\.length/.test(ai), 'AIAssistant: sekme yalnız boş sohbette ve işleyiciler varken');
-ok(/@container/.test(ai) && /hidden @md:flex/.test(ai), 'şema dar panelde gizlenir (container query)');
+ok(/@container/.test(ai) && /hidden @md:flex/.test(fs.readFileSync(path.join(root, 'src/components/AgentHeroDiagram.tsx'), 'utf8')), 'şema dar panelde gizlenir (container query)');
 
 // ---------- LocationPicker ----------
 const lp = read('src/components/LocationPicker.tsx');
