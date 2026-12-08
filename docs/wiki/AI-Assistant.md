@@ -56,3 +56,5 @@ In the Agents window left rail, a collapsible **More** section under Settings li
 The Agent Window is laid out as separate rounded cards on a dark gray backdrop (left rail, chat, right panel, icon list), with a soft glide-in and a faintly lit top edge on each card. It follows your reduced-motion setting.
 
 In the Agent Window the left rail shares the top bar's surface, so it looks like one piece with it; when it closes, the chat card expands to fill the space.
+
+The right-hand icon list in the Agent Window works like the editor activity bar (Plan, Changes, Files, Browser, Terminal) with a clear active indicator and a changes badge; the panel title bar shows the icon, name and count.

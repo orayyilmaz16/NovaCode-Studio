@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Agent Window yan çubuğu editör tarzı:** Sağdaki simge listesi VS Code etkinlik çubuğu gibi oldu: daha büyük ve belirgin simgeler, etkin sekmede yan gösterge çizgisi ve vurgulu simge, Tarayıcı/Terminal öncesinde ayraç, değişiklik sayısı rozeti. Panel başlığı editör kenar çubuğu başlığı gibi (simge, büyük harfli başlık, sayı, kapat düğmesi); sekme değişince içerik yumuşakça belirir.
 - [improve] **Agent Window: üst çubuk ve sol şerit birleşik:** Sol şerit artık ayrı kart değil, üst çubukla aynı koyu gri zeminde (L biçiminde tek yüzey). Şerit açılıp kapanırken orta sohbet kartı yerini genişleyerek kaplar. Dar pencerede şerit yine kart görünümlü çekmece olur.
 - [improve] **Agent Window ayrık kart düzeni:** Pencere koyu gri zemin üstünde ayrı, yuvarlak kartlara bölündü (sol şerit, sohbet, sağ panel, simge listesi); köşeler büyüdü (kart 14 px, pencere 18 px), düğmeler daha yuvarlak. Kartların üst kenarı hafif vurgulu (düz "yansıma", degrade yok), üzerine gelince kenar belirginleşir; sohbet ve simge kartı kademeli süzülerek girer, şeritler kapanınca boşlukları da kapanır. Açık temada da uyumlu; hareket azaltma ayarına uyar.
 - [improve] **Özelleştirmeler: "Daha fazla" listesi:** Sol şeritte Ayarlar'ın altında açılır/kapanır "Daha fazla" bölümü tüm özelleştirme türlerini (ajanlar, beceriler, komutlar, yönergeler, kancalar, araçlar, MCP, eklentiler, tuvaller, otomasyonlar) gösterir; en çok olan üstte, sayısı yanda silik yazılır. Satıra tıklayınca pencere o türde açılır. Durum hatırlanır; liste kapalıyken dosya okunmaz.
@@ -56,6 +57,7 @@
 
 ### en
 
+- [improve] **Agent Window side bar, editor style:** The icon list on the right now works like the VS Code activity bar: larger, clearer icons, a side indicator and accent icon on the active tab, a divider before Browser/Terminal and a changes badge. The panel header looks like an editor side bar title (icon, uppercase title, count, close button), and content fades in when you switch tabs.
 - [improve] **Agent Window: top bar and left rail merged:** The left rail is no longer a separate card; it shares the top bar's dark gray surface (one L-shaped surface). When the rail opens or closes, the chat card grows to take its place. In narrow windows the rail is still a card-style drawer.
 - [improve] **Agent Window detached-card layout:** The window is now split into separate rounded cards on a dark gray backdrop (left rail, chat, right panel, icon list); corners are larger (cards 14 px, window 18 px) and buttons rounder. Each card has a faintly lit top edge (a flat "reflection", no gradient) that strengthens on hover; the chat and icon cards glide in one after another, and rail gaps close with the rail. Works in the light theme too and respects reduced motion.
 - [improve] **Customizations: "More" list:** Under Settings in the left rail, a collapsible "More" section lists every customization type (agents, skills, commands, instructions, hooks, tools, MCP, extensions, canvases, automations), most items first, with the count shown faintly beside each. Clicking a row opens the window on that type. The state is remembered; no files are read while the list is closed.

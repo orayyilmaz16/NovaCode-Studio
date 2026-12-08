@@ -98,3 +98,5 @@ Editör sütunu `flex-col`; sekme çubuğu (`h-[38px]`) ve yol çubuğu (`h-[22p
 `.motion-press:active { transform: scale(0.97) }`. `:active` üst öğelere de uygulanır; içinde düğme/menü olan kapsayıcıda kullanılırsa basma anında kapsayıcı küçülür, düğmeler kayar ve mouseup başka öğeye düşer (tıklama kaybolur). Sohbet listesi işlemleri bu yüzden çalışmıyordu (başlık çubuğu, AI yazı kutusu, üst çubuk grubu düzeltildi). Koruma: `scripts/tests/press-guard.test.cjs` kapsayıcı etiketlerinde sınıfı yasaklar.
 
 - Agent Window kartları (08.12.2026): `.aw-card` (koyu gri kart, üst kenar vurgusu = düz yansıma, hover'da kenar belirginleşir; `--dur-base`), `.aw-card-in` (`awCardIn`, opacity+translateY 10 px, `--dur-enter`, kademe `--stagger`; `prefers-reduced-motion`'da kapalı). Şerit kapanınca `margin-inline` de sıfırlanır (kart boşluğu kalmaz).
+
+- `.aw-act` (08.12.2026): Agent Window etkinlik çubuğu düğmesi; hover rengi/zemini `--dur-fast/--dur-base`, basınca `scale(.94)`, etkin göstergesi `::before` `scaleY` `--ease-spring`. Panel içeriği sekme değişince `aw-view` ile belirir. Hareket azaltmada kapalı.

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
   Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap, Puzzle,
   RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X,
@@ -391,11 +391,23 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <aside
             aria-label={t('agentWinSide')}
             data-open={right}
-            className={`aw-rail aw-rail-r absolute inset-y-2 end-[3.75rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
+            className={`aw-rail aw-rail-r absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
           >
             <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} flex flex-col`}>
-              <div className="flex items-center h-9 px-3 shrink-0 border-b border-white/[0.08] text-[12.5px] font-medium text-zinc-100"><span className="truncate">{PANES.find((x) => x.k === tab)?.label()}</span></div>
-              <div className={`flex-1 min-h-0 min-w-0 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
+              {(() => {
+                const cur = PANES.find((x) => x.k === tab) ?? PANES[0];
+                const n = tab === 'changes' ? changes.length : 0;
+                return (
+                  <div key={tab} className="aw-view flex items-center gap-2 h-10 ps-3 pe-1.5 shrink-0 border-b border-white/[0.08]">
+                    <cur.Icon size={15} className="shrink-0 text-indigo-300" aria-hidden />
+                    <span className="truncate text-[11.5px] font-semibold uppercase tracking-wide text-zinc-300">{cur.label()}</span>
+                    {n > 0 && <span className="shrink-0 rounded-full bg-indigo-500/20 px-1.5 text-[10.5px] tabular-nums text-indigo-100">{n}</span>}
+                    <span className="flex-1" />
+                    <button type="button" onClick={toggleRight} title={t('wcClose')} aria-label={t('wcClose')} className={`${iconBtn} shrink-0`}><X size={14} /></button>
+                  </div>
+                );
+              })()}
+              <div key={tab} className={`aw-view flex-1 min-h-0 min-w-0 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
                 {tab === 'plan' && <PlanPane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} />}
                 {tab === 'browser' && <BrowserPane suggested={term.url} />}
                 {tab === 'terminal' && <TerminalPane root={rootPath} term={term} />}
@@ -413,13 +425,16 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           </aside>
 
           {/* Sağ panelin yanında ayrı küçük simge listesi */}
-          <nav role="tablist" aria-orientation="vertical" aria-label={t('agentWinSide')} className="aw-card aw-card-in relative z-30 w-11 shrink-0 flex flex-col items-center gap-1 py-1.5 ms-2">
-            {PANES.map(({ k, Icon, label }) => {
+          <nav role="tablist" aria-orientation="vertical" aria-label={t('agentWinSide')} className="aw-card aw-card-in aw-actbar relative z-30 w-12 shrink-0 flex flex-col items-center gap-1 py-2 ms-2">
+            {PANES.map(({ k, Icon, label }, i) => {
               const n = k === 'changes' ? changes.length : 0;
               return (
-                <button key={k} type="button" role="tab" aria-selected={right && tab === k} aria-label={label()} title={label()} onClick={() => pickTab(k)} className={`relative size-8 flex items-center justify-center rounded-lg motion-press ${right && tab === k ? 'bg-white/[0.08] text-zinc-100' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200'}`}>
-                  <Icon size={16} />{n > 0 && <span className="absolute -top-0.5 -end-0.5 min-w-4 h-4 px-1 rounded-full bg-indigo-500 text-[10px] leading-4 text-center text-white">{n}</span>}
-                </button>
+                <Fragment key={k}>
+                  {i === 3 && <span className="my-1 h-px w-6 bg-white/[0.12]" role="separator" aria-hidden />}
+                  <button type="button" role="tab" aria-selected={right && tab === k} aria-label={label()} title={label()} onClick={() => pickTab(k)} className="aw-act size-10 flex items-center justify-center rounded-lg">
+                    <Icon size={19} strokeWidth={1.75} />{n > 0 && <span className="absolute top-0.5 end-0.5 min-w-4 h-4 px-1 rounded-full bg-indigo-500 text-[10px] leading-4 text-center text-white">{n}</span>}
+                  </button>
+                </Fragment>
               );
             })}
           </nav>
