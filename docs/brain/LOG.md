@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 07:08 · auto/20261207-092529
+<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
+- Alan: [[actions/testing|testing]], [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]]
+- Kod (3): `scripts/tests/agent-window.test.cjs`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`
+- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 07:03 · auto/20261207-092529
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[ui-design]]
 - Kod (4): `src/services/formatter.ts`, `src/services/problems.ts`, `src/services/prettierCore.ts`, `src/workers/prettier.worker.ts`
 - Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 06.12.2026 18:18 · auto/20261206-151129
-<!-- sig:c3JjL0FwcC50c3gsc3JjL3NlcnZpY2VzL2dpdEZv -->
-- Alan: [[ui-design]]
-- Kod (2): `src/App.tsx`, `src/services/gitFormatOnly.ts`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/git-github.md`
 - Durum: ✓ belgelendi

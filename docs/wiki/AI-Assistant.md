@@ -39,3 +39,6 @@ Remote (SSH) connections are added and opened inside the Agent Window. Use **Cus
 
 ## Location tab
 In an empty chat, the **This Computer / folder** tab above the input box opens a menu: choose a folder, reopen one of your last five folders, or connect to a remote over SSH. It works in the editor panel and the Agent Window; a folder chosen in the Agent Window also opens in the main window. Folder paths stay on your computer.
+
+## Agent Window layout
+The Agent Window is agent-based: there is no Chat/Agent switch or quick-step buttons. **Completed actions** live in the left sidebar. When you choose a folder, the right panel switches to the **Files** tab and shows that project's files.

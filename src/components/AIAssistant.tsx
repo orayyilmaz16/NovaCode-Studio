@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown, BookOpen, Bug, Check, Layers, ShieldAlert, ChevronDown, ChevronRight, ClipboardCheck, FlaskConical, Hammer, Lock, ScanSearch, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
+  ArrowDown, Check, ShieldAlert, ChevronDown, ChevronRight, Lock, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
   Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap
 } from 'lucide-react';
 import { t, getUiLang } from '../i18n/uiText';
@@ -180,18 +180,6 @@ const AgentSummary: React.FC<{ tools: ToolCard[]; rootPath?: string | null; onOp
     </div>
   );
 };
-
-// Ajan görev şablonları: derle / test / denetim / gözden geçir (etiket + ayrıntılı istem, arayüz dilinde)
-const TASKS = [
-  ['aiTaskBuild', 'aiTaskBuildP', Hammer],
-  ['aiTaskTest', 'aiTaskTestP', FlaskConical],
-  ['aiTaskCheck', 'aiTaskCheckP', ScanSearch],
-  ['aiTaskReview', 'aiTaskReviewP', ClipboardCheck],
-  ['aiTaskDebug', 'aiTaskDebugP', Bug],
-  ['aiTaskSecurity', 'aiTaskSecurityP', ShieldAlert],
-  ['aiTaskSimplify', 'aiTaskSimplifyP', Layers],
-  ['aiTaskDocs', 'aiTaskDocsP', BookOpen]
-] as const;
 
 // ---------- Ana bileşen ----------
 // Panel yalnız bu ayarlar değişince çizilir (P-13); değerler anlık görüntüdür, yalnız bu anahtarlar güvenilirdir.
@@ -680,7 +668,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       {...(llm ? { 'data-w': prefs.width, 'data-fs': prefs.size, 'data-dn': prefs.density, 'data-bub': prefs.bubbles, style: accentStyle(prefs.accent) } : {})}
     >
       {/* Başlık: sohbet seçici + eylemler (sohbet görünümünde ortalanmış sütunda) */}
-      <div className={`relative flex items-center gap-1 px-2 h-10 border-b shrink-0 ${llm ? 'ai-llm-head border-white/[0.06]' : isAgent ? 'border-indigo-500/30' : 'border-nv-border'}`}>
+      {!(llm && !session?.messages.length) && <div className={`relative flex items-center gap-1 px-2 h-10 border-b shrink-0 ${llm ? 'ai-llm-head border-white/[0.06]' : isAgent ? 'border-indigo-500/30' : 'border-nv-border'}`}>
         <div className={`size-6 rounded-md bg-indigo-500 flex items-center justify-center shrink-0`}>{isAgent ? <Zap size={13} className="text-white" /> : <Sparkles size={13} className="text-white" />}</div>
         <ChatSessions
           sessions={modeSessions}
@@ -713,7 +701,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         >{delArm ? <Check size={14} /> : <Trash2 size={14} />}</button>
         {llm && <ChatAppearance />}
         <button className={icoBtn} onClick={onOpenSettings} title={t('aiOpenSettings')} aria-label={t('aiOpenSettings')}><Cog size={15} /></button>
-      </div>
+      </div>}
 
       {/* Mod seçici */}
       <div className={`px-3 py-2 shrink-0 ${llm ? 'hidden' : ''}`}>
@@ -866,19 +854,6 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           <ChipSlider className="pb-1.5" label={t('aiModeAsk')}>
             {(['aiSelExplain', 'aiSelBugs', 'aiSelSimplify', 'aiSelDoc'] as const).map((k, i) => (
               <button key={k} type="button" style={{ '--i': i } as React.CSSProperties} onClick={() => quick(t(k))} className="ai-chip motion-rise">{t(k)}</button>
-            ))}
-          </ChipSlider>
-        )}
-        {isAgent && hasWorkspace && !busy && (
-          <ChipSlider className="pb-1.5" label={t('aiModeAgent')}>
-            <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-zinc-800 px-2 h-6 text-[11px] text-zinc-400" title={`${t('aiAutonomyLabel')}: ${autonomy === 'ask' ? t('optAutoAsk') : autonomy === 'edits' ? t('optAutoEdits') : t('optAutoFull')}`}>
-              <span className={`size-1.5 rounded-full ${autonomy === 'auto' ? 'bg-rose-400' : autonomy === 'edits' ? 'bg-amber-400' : 'bg-emerald-400'}`} />
-              {autonomy === 'ask' ? t('optAutoAsk') : autonomy === 'edits' ? t('optAutoEdits') : t('optAutoFull')}
-            </span>
-            {TASKS.map(([label, prompt, Ico]) => (
-              <button key={label} type="button" onClick={() => quick(t(prompt))} title={t(prompt)} className="shrink-0 inline-flex items-center gap-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2 h-6 text-[11px] text-indigo-100 hover:bg-indigo-500/20 motion-press">
-                <Ico size={11} />{t(label)}
-              </button>
             ))}
           </ChipSlider>
         )}

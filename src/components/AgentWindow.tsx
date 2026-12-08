@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  Check, CheckCheck, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderOpen, Globe, ListChecks, Lock, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap, Puzzle,
-  RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X, Zap,
+  Check, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap, Puzzle,
+  RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -49,14 +49,13 @@ const RIGHT_KEY = 'nova.agentWin.right';
 const TIPS_KEY = 'nova.agentWin.tips';
 const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
 const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
-type PaneTab = 'plan' | 'changes' | 'files' | 'browser' | 'terminal' | 'done';
+type PaneTab = 'plan' | 'changes' | 'files' | 'browser' | 'terminal';
 const PANES: { k: PaneTab; Icon: typeof ListChecks; label: () => string }[] = [
   { k: 'plan', Icon: ListChecks, label: () => t('agentWinPlan') },
   { k: 'changes', Icon: FileDiff, label: () => t('agentWinChanges') },
   { k: 'files', Icon: Files, label: () => t('agentWinFiles') },
   { k: 'browser', Icon: Globe, label: () => t('agentWinBrowser') },
   { k: 'terminal', Icon: SquareTerminal, label: () => t('agentWinTerminal') },
-  { k: 'done', Icon: CheckCheck, label: () => t('agentWinDone') },
 ];
 const stagger = (i: number) => ({ '--i': i } as CSSProperties);
 
@@ -126,34 +125,6 @@ function FileRow({ item, depth, onOpen }: { item: FileItem; depth: number; onOpe
  * Sol: yeni oturum, sohbetler, başlangıç adımları, özelleştirme. Orta: karşılama + sohbet (AIAssistant). Sağ: Değişiklikler / Dosyalar.
  * Dar ekranda sol ve sağ şerit çekmece olur.
  */
-/** Üst çubuğun ortasındaki Sohbet / Ajan anahtarı: kip AIAssistant'tadır, olaylarla seçilir ve geri bildirilir. */
-function ModeSwitch({ hasWorkspace }: { hasWorkspace: boolean }) {
-  const [st, setSt] = useState<{ mode: 'ask' | 'agent'; busy: boolean }>({ mode: hasWorkspace ? 'agent' : 'ask', busy: false });
-  useEffect(() => {
-    const h = (e: Event) => setSt((e as CustomEvent<{ mode: 'ask' | 'agent'; busy: boolean }>).detail);
-    window.addEventListener('nova:ai-mode-state', h);
-    return () => window.removeEventListener('nova:ai-mode-state', h);
-  }, []);
-  return (
-    <div className="ai-seg app-no-drag grid grid-cols-2 gap-0.5 p-0.5 rounded-lg bg-nv-input/60 w-[min(212px,40vw)] @md:w-[212px]" role="tablist" data-mode={st.mode} aria-label={t('agentWinMode')}>
-      {(['ask', 'agent'] as const).map((m) => {
-        const locked = m === 'agent' && !hasWorkspace;
-        return (
-          <button
-            key={m} type="button" role="tab" aria-selected={st.mode === m} aria-disabled={locked} aria-label={m === 'ask' ? t('aiModeAsk') : t('aiModeAgent')}
-            disabled={(st.busy && st.mode !== m) || locked}
-            title={locked ? t('aiAgentNeedsFolder') : undefined}
-            onClick={() => window.dispatchEvent(new CustomEvent('nova:ai-mode', { detail: m }))}
-            className={`ai-seg-btn h-7 rounded-md text-[12.5px] flex items-center justify-center gap-1.5 motion-press disabled:opacity-50 disabled:cursor-not-allowed ${st.mode === m ? (m === 'agent' ? 'text-indigo-50' : 'text-zinc-50') : 'text-zinc-400 hover:text-zinc-200'}`}
-          >
-            {m === 'ask' ? <MessageSquare size={13} /> : locked ? <Lock size={12} /> : <Zap size={13} />}<span className="hidden @md:inline truncate">{m === 'ask' ? t('aiModeAsk') : t('aiModeAgent')}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened }: Props) {
   const [remoteOpen, setRemoteOpen] = useState(false);
   useEffect(() => { const h = () => setRemoteOpen(true); window.addEventListener('nova:open-remote', h); return () => window.removeEventListener('nova:open-remote', h); }, []);
@@ -177,6 +148,12 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const [left, setLeft] = useState(() => wide && flag(LEFT_KEY, true));
   const [right, setRight] = useState(() => wide && flag(RIGHT_KEY, true));
   const [tab, setTab] = useState<PaneTab>('changes');
+  const prevRoot = useRef(rootPath);
+  useEffect(() => {
+    if (prevRoot.current === rootPath) return;
+    prevRoot.current = rootPath;
+    if (rootPath) { setTab('files'); setRight(true); save(RIGHT_KEY, true); setSeen((v) => ({ ...v, files: true })); }
+  }, [rootPath]);
   const [tips, setTips] = useState(() => flag(TIPS_KEY, true));
   const [tipsOpen, setTipsOpen] = useState(true);
   const [seen, setSeen] = useState({ changes: false, files: false });
@@ -245,17 +222,16 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           ? 'aw-page @container absolute inset-0 flex flex-col bg-nv-side overflow-hidden text-[13px] text-zinc-200'
           : 'aw-panel @container float-card pointer-events-auto absolute flex flex-col rounded-[var(--r-lg)] border border-nv-border bg-nv-side overflow-hidden text-[13px] text-zinc-200'}
       >
-        {/* Üst çubuk: solda gezinme, ortada Sohbet/Ajan anahtarı, sağda paneller ve pencere düğmeleri. Yalnız boş dolgular sürüklenir. */}
-        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center h-10 px-1.5 shrink-0 border-b border-white/[0.08]">
-          <div className="flex items-center gap-1 min-w-0 h-full">
+        {/* Üst çubuk: solda gezinme, sağda paneller ve pencere düğmeleri. Yalnız boş dolgular sürüklenir. */}
+        <div className="flex items-center h-10 px-1.5 shrink-0 border-b border-white/[0.08]">
+          <div className="flex items-center gap-1 flex-1 min-w-0 h-full">
             <button type="button" onClick={toggleLeft} title={t('agentWinRail')} aria-label={t('agentWinRail')} aria-pressed={left} className={`${iconBtn} app-no-drag shrink-0`}><PanelLeft size={15} /></button>
             <div className={`flex items-center gap-1.5 flex-1 min-w-0 h-full ps-1 ${standalone ? 'app-drag' : ''}`}>
               <img src="./agent-logo.svg" alt="" width={20} height={20} className="shrink-0 rounded-[5px]" draggable={false} />
               <span className="font-medium text-zinc-100 truncate min-w-0 hidden @xl:inline">Agent Window</span>
             </div>
           </div>
-          <div className="px-1.5"><ModeSwitch hasWorkspace={hasWorkspace} /></div>
-          <div className="flex items-center justify-end gap-1 min-w-0 h-full">
+          <div className="flex items-center justify-end gap-1 flex-1 min-w-0 h-full">
             <div className={`flex-1 min-w-0 h-full ${standalone ? 'app-drag' : ''}`} />
             {onRemoteOpened && <AgentRemote rootPath={rootPath} onManage={() => setRemoteOpen(true)} />}
             <button type="button" onClick={() => close(onDock)} title={t('agentWinDock')} aria-label={t('agentWinDock')} className={`${iconBtn} app-no-drag shrink-0`}><PanelRight size={15} /></button>
@@ -297,6 +273,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                   </li>
                 ))}
               </ul>
+            </section>
+
+            <section className="aw-in min-h-0" style={stagger(2)} aria-label={t('agentWinDone')}>
+              <div className={secTitle}>{t('agentWinDone')}</div>
+              <div className="max-h-64 overflow-y-auto -mx-1"><DonePane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} /></div>
             </section>
 
             <span className="flex-1" />
@@ -386,7 +367,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               <div className="flex items-center h-9 px-3 shrink-0 border-b border-white/[0.08] text-[12.5px] font-medium text-zinc-100"><span className="truncate">{PANES.find((x) => x.k === tab)?.label()}</span></div>
               <div className={`flex-1 min-h-0 min-w-0 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
                 {tab === 'plan' && <PlanPane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} />}
-                {tab === 'done' && <DonePane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} />}
                 {tab === 'browser' && <BrowserPane suggested={term.url} />}
                 {tab === 'terminal' && <TerminalPane root={rootPath} term={term} />}
                 {tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} />}

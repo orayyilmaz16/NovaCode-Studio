@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (Agent Window ajan tabanlı, sade)
+Kurucu isteği: Sohbet/Ajan anahtarı, boş sohbet üst çubuğu ve hızlı adım çipleri kalkar; Biten işlemler sol şeritte; klasör seçilince Dosyalar görünür. Boş sohbette görünüm ayarı/ayar düğmeleri gizlenir (ilk mesajdan sonra gelir); sol şeritteki Ayarlar ve Özelleştirmeler erişilebilir kalır.
+
 ## 08.12.2026 (Konum sekmesi işlevsel, editöre de geldi)
 Kurucu isteği: karşılama düzeni editör panelinde de; "Bu bilgisayar / klasör" sekmesi gerçekten klasör seçtirir. Ajan penceresinden klasör açma ana süreçte yalnız ajan penceresine ve (son klasör için) doğrulanmış yola açıktır; sonuç ana pencereye bildirilir. Konum sekmesi composer'a yapışık kaldı (ekran görüntüsü), "altta" isteği bu şekilde yorumlandı.
 

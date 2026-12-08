@@ -39,3 +39,6 @@ Uzak (SSH) bağlantılar Agent Window içinden eklenir ve açılır. Paletteki *
 
 ## Konum sekmesi
 Boş sohbette giriş kutusunun üstündeki **Bu bilgisayar / klasör** sekmesi bir menü açar: klasör seç, son beş klasörden birini aç ya da SSH ile uzak sunucuya bağlan. Editör panelinde ve Agent Window'da çalışır; Agent Window'da seçilen klasör ana pencerede de açılır. Klasör yolları bilgisayarında kalır.
+
+## Agent Window düzeni
+Agent Window ajan tabanlıdır: Sohbet/Ajan anahtarı ve hızlı adım düğmeleri yoktur. **Biten işlemler** sol kenar çubuğundadır. Klasör seçtiğinde sağ panel **Dosyalar** sekmesine geçer ve seçilen projenin dosyalarını gösterir.
