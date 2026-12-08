@@ -487,6 +487,33 @@ export const AGENT_WIN_TEXT = {
   agentWinBrowserEmpty: {
     tr: "Dev sunucunu terminalde başlat; adresi buraya yaz ya da önerilen adrese tıkla.", en: "Start your dev server in the terminal; type its address here or click the suggested one.", de: "Starte deinen Dev-Server im Terminal; gib die Adresse hier ein oder klicke den Vorschlag an.", ru: "Запустите dev-сервер в терминале; введите адрес здесь или нажмите на подсказку.", ar: "شغّل خادم التطوير في الطرفية؛ اكتب عنوانه هنا أو انقر على المقترح.", es: "Inicia tu servidor de desarrollo en el terminal; escribe la dirección aquí o pulsa la sugerida.", fr: "Lancez votre serveur de dev dans le terminal ; saisissez l’adresse ici ou cliquez sur la suggestion.", az: "Dev serverinizi terminalda başladın; ünvanı bura yazın və ya təklifə klikləyin.",
   },
+  agentWinTermOutput: {
+    tr: "Çıktı", en: "Output", de: "Ausgabe", ru: "Вывод", ar: "المخرجات", es: "Salida", fr: "Sortie", az: "Çıxış"
+  },
+  agentWinTermOutputNone: {
+    tr: "Henüz ajan çıktısı yok. Ajan araç çalıştırınca sonuçlar burada görünür.", en: "No agent output yet. Tool results appear here when the agent runs tools.", de: "Noch keine Agent-Ausgabe. Werkzeugergebnisse erscheinen hier, sobald der Agent Werkzeuge ausführt.", ru: "Вывода агента пока нет. Результаты инструментов появятся здесь, когда агент их запустит.", ar: "لا توجد مخرجات للوكيل بعد. تظهر نتائج الأدوات هنا عندما يشغّلها الوكيل.", es: "Aún no hay salida del agente. Los resultados de las herramientas aparecen aquí cuando el agente las ejecuta.", fr: "Pas encore de sortie de l'agent. Les résultats des outils apparaissent ici quand l'agent les exécute.", az: "Hələ agent çıxışı yoxdur. Agent alət işlədəndə nəticələr burada görünür."
+  },
+  agentWinTermNew: {
+    tr: "Yeni terminal", en: "New terminal", de: "Neues Terminal", ru: "Новый терминал", ar: "طرفية جديدة", es: "Nueva terminal", fr: "Nouveau terminal", az: "Yeni terminal"
+  },
+  agentWinTermProfiles: {
+    tr: "Profil seç ve terminal aç", en: "Choose a profile and open a terminal", de: "Profil wählen und Terminal öffnen", ru: "Выбрать профиль и открыть терминал", ar: "اختر ملفاً شخصياً وافتح طرفية", es: "Elegir perfil y abrir terminal", fr: "Choisir un profil et ouvrir un terminal", az: "Profil seç və terminal aç"
+  },
+  agentWinTermSplit: {
+    tr: "Terminali böl", en: "Split terminal", de: "Terminal teilen", ru: "Разделить терминал", ar: "تقسيم الطرفية", es: "Dividir terminal", fr: "Diviser le terminal", az: "Terminalı böl"
+  },
+  agentWinTermKill: {
+    tr: "Terminali kapat", en: "Kill terminal", de: "Terminal beenden", ru: "Закрыть терминал", ar: "إنهاء الطرفية", es: "Cerrar terminal", fr: "Fermer le terminal", az: "Terminalı bağla"
+  },
+  agentWinTermMax: {
+    tr: "Paneli büyüt", en: "Maximize panel", de: "Bereich maximieren", ru: "Развернуть панель", ar: "تكبير اللوحة", es: "Maximizar panel", fr: "Agrandir le panneau", az: "Paneli böyüt"
+  },
+  agentWinTermRestore: {
+    tr: "Paneli küçült", en: "Restore panel size", de: "Bereichsgröße wiederherstellen", ru: "Восстановить размер панели", ar: "استعادة حجم اللوحة", es: "Restaurar tamaño del panel", fr: "Restaurer la taille du panneau", az: "Paneli kiçilt"
+  },
+  agentWinTermDefault: {
+    tr: "Varsayılan profil", en: "Default profile", de: "Standardprofil", ru: "Профиль по умолчанию", ar: "الملف الشخصي الافتراضي", es: "Perfil predeterminado", fr: "Profil par défaut", az: "Susmaya görə profil"
+  },
   agentWinTermNeedFolder: {
     tr: "Terminal için önce bir klasör aç.", en: "Open a folder first to use the terminal.", de: "Öffne zuerst einen Ordner, um das Terminal zu nutzen.", ru: "Сначала откройте папку, чтобы использовать терминал.", ar: "افتح مجلدًا أولًا لاستخدام الطرفية.", es: "Abre primero una carpeta para usar el terminal.", fr: "Ouvrez d’abord un dossier pour utiliser le terminal.", az: "Terminal üçün əvvəlcə qovluq açın.",
   },

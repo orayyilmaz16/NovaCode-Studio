@@ -1,8 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { AlertTriangle, ArrowRight, Check, CheckCircle2, Circle, GitBranch, GitCommit, ListChecks, Loader2, Plus, Play, RefreshCw, RotateCw, Trash2, X, XCircle } from 'lucide-react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { AlertTriangle, ArrowRight, Check, CheckCircle2, Circle, GitBranch, GitCommit, ListChecks, Loader2, Plus, Play, RefreshCw, Trash2, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
-import { dropPty, pushPtyData, tapPty } from '../services/ptyBus';
 import {
   AUTO_LIMIT, EVERY_LIST, dueAutomation, NAME_MAX, PROMPT_MAX, addAutomation, clearRunLog, getAutomations, markRun, patchAutomation, removeAutomation, subscribeAutomations,
   type Automation, type Every,
@@ -13,8 +12,6 @@ import type { GitCommitInfo, GitFile } from '../types';
 
 // Ajan penceresi sağ paneli: Plan, Biten işlemler, Otomasyonlar, Tarayıcı, Terminal.
 // Veri yalnız bu cihazda: sohbetler (localStorage), otomasyonlar (localStorage), terminal (yerel PTY), tarayıcı (yalnız localhost).
-
-const PtyView = lazy(() => import('./PtyView'));
 
 const pad = (n: number) => String(n).padStart(2, '0');
 /** GG.AA.YYYY SS:DD */
@@ -243,68 +240,6 @@ export function AutomationsPane({ hasWorkspace }: { hasWorkspace: boolean }) {
               <li key={x.name}><button type="button" onClick={() => setForm(x)} className="w-full h-7 flex items-center gap-2 px-2 rounded-md text-[12.5px] text-zinc-300 hover:bg-white/[0.06] motion-press"><ArrowRight size={12} className="shrink-0 text-zinc-500 rtl:rotate-180" /><span className="truncate">{x.name}</span></button></li>
             ))}
           </ul>
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------- Terminal
-type TermState = 'idle' | 'starting' | 'running' | 'exited' | 'failed';
-const stripAnsi = (s: string) => s.replace(new RegExp(`${String.fromCharCode(27)}\\[[0-9;?]*[A-Za-z]`, 'g'), '');
-const LOCAL_URL = /https?:\/\/(?:localhost|127\.0\.0\.1):\d{2,5}[^\s'")\]]*/;
-
-/** Ajan penceresinin kendi PTY oturumu (çalışma klasöründe, yerel). Çıktı oturumu açan pencereye gider (electron/terminal/pty.cjs). */
-export function useAgentTerminal(root: string, shell: string) {
-  const api = typeof window !== 'undefined' ? window.electronAPI?.pty : undefined;
-  const [state, setState] = useState<TermState>('idle');
-  const [id, setId] = useState('');
-  const [url, setUrl] = useState('');
-  const idRef = useRef('');
-
-  useEffect(() => {
-    if (!api) return;
-    const offD = api.onData(({ id: i, data }: { id: string; data: string }) => { if (i === idRef.current) pushPtyData(i, data); });
-    const offX = api.onExit(({ id: i }: { id: string }) => { if (i === idRef.current) setState('exited'); });
-    const offT = tapPty((i, d) => { if (i !== idRef.current) return; const m = LOCAL_URL.exec(stripAnsi(d)); if (m) setUrl(m[0]); });
-    return () => {
-      offD?.(); offX?.(); offT();
-      if (idRef.current) { void api.stop(idRef.current); dropPty(idRef.current); idRef.current = ''; }
-    };
-  }, [api]);
-
-  const start = useCallback(async () => {
-    if (!api || !root) return;
-    if (idRef.current) { void api.stop(idRef.current); dropPty(idRef.current); }
-    const nid = `ag-${Date.now().toString(36)}`;
-    idRef.current = nid;
-    setId(nid); setState('starting');
-    let res = await api.start({ id: nid, shell: shell || 'powershell', cwd: root, cols: 80, rows: 24 }).catch(() => ({ success: false }));
-    if (!res.success && shell && shell !== 'powershell') res = await api.start({ id: nid, shell: 'powershell', cwd: root, cols: 80, rows: 24 }).catch(() => ({ success: false }));
-    if (idRef.current === nid) setState(res.success ? 'running' : 'failed');
-  }, [api, root, shell]);
-
-  return { state, id, url, start, available: !!api };
-}
-
-export function TerminalPane({ root, term }: { root: string; term: ReturnType<typeof useAgentTerminal> }) {
-  const { state, id, start, available } = term;
-  useEffect(() => { if (root && available && state === 'idle') void start(); }, [root, available, state, start]);
-  if (!root || !available) return <div className={empty}>{t('agentWinTermNeedFolder')}</div>;
-  return (
-    <div className="h-full min-h-0 flex flex-col">
-      <div className="relative flex-1 min-h-0 bg-nv-side">
-        {(state === 'starting' || state === 'idle') && <div className="flex items-center gap-2 px-3 py-2 text-[12px] text-zinc-500"><Loader2 size={13} className="animate-spin" />{t('agentWinTermStarting')}</div>}
-        {(state === 'running' || state === 'exited') && id && (
-          <Suspense fallback={null}>
-            <PtyView id={id} cwd={root} active fontSize={12.5} lineHeight={1.2} cursor="bar" scrollback={5000} />
-          </Suspense>
-        )}
-      </div>
-      {(state === 'exited' || state === 'failed') && (
-        <div className="shrink-0 flex items-center gap-2 px-3 h-8 border-t border-white/[0.08] text-[12px] text-zinc-400">
-          <XCircle size={13} className="text-rose-400 shrink-0" /><span className="truncate flex-1">{state === 'failed' ? t('agentWinTermFailed') : t('agentWinTermExited')}</span>
-          <button type="button" onClick={() => void start()} className="h-6 px-2 flex items-center gap-1 rounded text-zinc-200 hover:bg-white/10 motion-press"><RotateCw size={12} />{t('agentWinTermRestart')}</button>
         </div>
       )}
     </div>

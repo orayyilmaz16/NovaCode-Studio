@@ -6,7 +6,8 @@ import {
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
-import { AutomationsPane, BrowserPane, ChangesPane, countFinishedTools, DonePane, PlanPane, TerminalPane, useAgentTerminal, useAutomationScheduler, type GitSummary } from './AgentSidePanes';
+import { TerminalDock, useAgentTerminals } from './AgentTerminal';
+import { AutomationsPane, BrowserPane, ChangesPane, countFinishedTools, DonePane, PlanPane, useAutomationScheduler, type GitSummary } from './AgentSidePanes';
 import { AgentRemote } from './AgentRemote';
 import { RailSection } from './RailSection';
 import { CATS, type Cat } from './customizationCats';
@@ -158,7 +159,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const [tab, setTab] = useState<PaneTab>('changes');
   // Alt terminal: üst çubuktaki düğmeyle aşağı doğru açılır; bir kez açılınca oturum bağlı kalır
   const [termOpen, setTermOpen] = useState(() => flag('nova.aw.term', false));
-  const toggleTerm = () => setTermOpen((v) => { save('nova.aw.term', !v); return !v; });
+  const [termSeen, setTermSeen] = useState(termOpen);
+  const toggleTerm = () => setTermOpen((v) => { save('nova.aw.term', !v); if (!v) setTermSeen(true); return !v; });
   const prevRoot = useRef(rootPath);
   useEffect(() => {
     if (prevRoot.current === rootPath) return;
@@ -183,7 +185,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const chats = useAgentChats();
   const hasChat = chats.length > 0;
   const shell = String(useSettingValue('defaultShell') || 'powershell');
-  const term = useAgentTerminal(rootPath, shell);
+  const term = useAgentTerminals(rootPath, shell);
+  const [termMax, setTermMax] = useState(false);
   const autos = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   useAutomationScheduler(hasWorkspace);
   const openChatFromPane = (id: string) => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id })); };
@@ -388,8 +391,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
             <div className={`flex-1 min-h-0 flex-col ${view !== 'chat' ? 'hidden' : 'flex'}`}>
             <div className={showHero ? 'flex-1 min-h-0 flex flex-col w-full max-w-[860px] mx-auto' : 'flex-1 min-h-0 flex flex-col'}>{children}</div>
             </div>
-            <div className="aw-term shrink-0 overflow-hidden border-white/[0.08] transition-[height] duration-(--dur-slow) ease-(--ease-out-soft)" style={{ height: termOpen ? 'min(16rem, 45%)' : 0, borderTopWidth: termOpen ? 1 : 0 }} aria-hidden={!termOpen}>
-              {termOpen && <TerminalPane root={rootPath} term={term} />}
+            <div className="aw-term shrink-0 overflow-hidden border-white/[0.08] transition-[height] duration-(--dur-slow) ease-(--ease-out-soft)" style={{ height: termOpen ? (termMax ? '75%' : 'min(18rem, 45%)') : 0, borderTopWidth: termOpen ? 1 : 0 }} aria-hidden={!termOpen}>
+              {termSeen && <TerminalDock root={rootPath} term={term} chats={chats} open={termOpen} maxed={termMax} onMax={() => setTermMax((v) => !v)} onClose={toggleTerm} />}
             </div>
           </main>
 

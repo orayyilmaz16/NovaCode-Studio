@@ -226,7 +226,9 @@ Agent Window üst çubuğu: yalnız boş dolgular `app-drag`; düğmeler hiçbir
 
 Agent Window şeritleri: `.aw-rail[data-open]` genişlik+opacity+visibility (gecikmeli) geçişi, `.aw-rail-in` sabit genişlik (içerik sıkışmaz), `.aw-rail .aw-in` açılışta yeniden oynar; dar pencerede (`@container <896px`) translateX çekmece. Süreler `--dur-*`/`--ease-*` jetonları; azaltılmış harekette kapalı.
 
-Agent Window üst çubuk (09.12.2026 değil, 08.12.2026): sağ panel düğmesi `PanelRightOpen`; yanında Terminal düğmesi sohbet kartının altında `aw-term` çekmecesini (yükseklik geçişi, `nova.aw.term` anahtarı) açar; `terminal` sağ panel sekmesi kaldırıldı (tek `TerminalPane`).
+Agent Window alt terminal (`AgentTerminal.tsx`, 08.12.2026): `useAgentTerminals` oturum gruplarını (sekme) ve bölünmüş panelleri yönetir (en çok 8 grup, grup başına 4 panel; yan etkiler `groupsRef` ile güncelleyici dışında). `TerminalDock`: Terminal/Çıktı sekmeleri, + / profil menüsü (`pty:profiles`, `checked` ile varsayılan, `nova.aw.term.shell`), böl, kapat, büyüt. Çıktı = sohbetlerdeki araç kartları (yalnız bu cihaz). Pencere kapanınca tüm PTY'ler durur; yol/kabuk doğrulaması ana süreçte (`pty.cjs`) aynen geçerli, yeni IPC yok.
+
+Agent Window üst çubuk (08.12.2026): sağ panel düğmesi `PanelRightOpen`; yanında Terminal düğmesi sohbet kartının altında `aw-term` çekmecesini (yükseklik geçişi, `nova.aw.term` anahtarı) açar; `terminal` sağ panel sekmesi kaldırıldı (tek `TerminalPane`).
 
 Üst çubuk Agent Window düğmesi her zaman görünür (klasör şartı 08.12.2026'da kalktı); yalnız `aiButtonVisible` ve `agentWinButton` ayarları gizler (`agentButtonVisible`). Palet girişi ve kısayol da bağımsız.
 

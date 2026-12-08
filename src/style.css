@@ -1407,3 +1407,8 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 @media (prefers-reduced-motion: reduce) {
   .hdr-ai-btn, .hdr-ai-label { transition: none; }
 }
+
+/* Agent Window alt terminal: sekme/oturum değişince içerik yumuşakça belirir */
+@keyframes awTermIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.aw-term-in { animation: awTermIn var(--dur-base) var(--ease-out-soft) both; }
+@media (prefers-reduced-motion: reduce) { .aw-term-in { animation: none !important; } }

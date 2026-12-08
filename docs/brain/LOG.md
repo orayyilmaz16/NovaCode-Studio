@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 12:12 · auto/20261207-092529
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRTaWRlUGFuZXMu -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]], [[actions/terminal|terminal]]
+- Kod (5): `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/style.css`, `src/components/AgentTerminal.tsx`
+- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 12:05 · auto/20261207-092529
 <!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
@@ -275,10 +282,3 @@
 - Kod (5): `src/App.tsx`, `src/i18n/uiTextTheme.ts`, `src/services/settingsSchema.json`, `scripts/tests/layout-menu.test.cjs`, `src/components/LayoutMenu.tsx`
 - Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/settings.md`, `docs/wiki/Editor-and-Explorer.md`, `docs/wiki/Editor-ve-Gezgin.md`
 - Durum: ✓ belgelendi
-
-## 07.12.2026 10:42 · auto/20261206-174824
-<!-- sig:c2NyaXB0cy9jaGVjay12ZXJzaW9uLm1qcyxzcmMv -->
-- Alan: [[actions/versioning|versioning]], [[actions/ui-design|ui-design]]
-- Kod (3): `scripts/check-version.mjs`, `src/services/monacoShim.ts`, `src/types.ts`
-- Belge (2): `AGENT.md`, `docs/brain/DECISIONS.md`
-- Durum: ⚠ eksik belge: CHANGELOG.md

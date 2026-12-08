@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Agent Window terminali VS Code paneli gibi:** Alt terminal artık Terminal ve Çıktı sekmeli bir panel. Birden çok terminal açılır (+), yan yana bölünür (en çok 4), tek tek kapatılır; birden fazla oturum varsa sağda oturum listesi çıkar. Açılır menüden kurulu kabuk profili seçilir (PowerShell, CMD, Git Bash, WSL…) ve varsayılan profil belirlenir. Çıktı sekmesi ajanın araç çağrılarını ve sonuçlarını gösterir. Panel büyütülüp küçültülebilir; kapanan oturum yeniden başlatılır.
 - [improve] **Agent Window: kenar çubuğu simgesi ve alt terminal:** Üst çubukta sağ panel düğmesi artık kenar çubuğu simgesi taşır. Yanına Terminal düğmesi eklendi: sohbetin altında aşağı doğru yumuşakça açılır, oturum kapatılıp açılsa da sürer. Terminal sağ panel sekmelerinden çıktı.
 - [improve] **Agent Window düğmesi her zaman görünür:** Üst çubuktaki Agent Window düğmesi için klasör açma şartı kalktı; klasör açılmadan da görünür ve açılır. Düğme yine ayarlardan gizlenebilir.
 - [improve] **Agent Window yan çubuğu editör tarzı:** Sağdaki simge listesi VS Code etkinlik çubuğu gibi oldu: daha büyük ve belirgin simgeler, etkin sekmede yan gösterge çizgisi ve vurgulu simge, Tarayıcı/Terminal öncesinde ayraç, değişiklik sayısı rozeti. Panel başlığı editör kenar çubuğu başlığı gibi (simge, büyük harfli başlık, sayı, kapat düğmesi); sekme değişince içerik yumuşakça belirir.
@@ -59,6 +60,7 @@
 
 ### en
 
+- [feat] **Agent Window terminal works like the VS Code panel:** The bottom terminal is now a panel with Terminal and Output tabs. Open several terminals (+), split them side by side (up to 4) and close them one by one; with more than one session a session list appears on the right. A dropdown picks an installed shell profile (PowerShell, CMD, Git Bash, WSL…) and sets the default profile. The Output tab shows the agent's tool calls and results. The panel can be maximized and restored; an exited session can be restarted.
 - [improve] **Agent Window: sidebar icon and bottom terminal:** The right panel button in the top bar now uses a sidebar icon. A new Terminal button next to it opens a terminal that slides down below the chat; the session survives closing and reopening. Terminal is no longer a right panel tab.
 - [improve] **Agent Window button always visible:** The Agent Window button in the title bar no longer requires an open folder; it shows and opens without one. It can still be hidden in settings.
 - [improve] **Agent Window side bar, editor style:** The icon list on the right now works like the VS Code activity bar: larger, clearer icons, a side indicator and accent icon on the active tab, a divider before Browser/Terminal and a changes badge. The panel header looks like an editor side bar title (icon, uppercase title, count, close button), and content fades in when you switch tabs.

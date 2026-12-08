@@ -32,6 +32,9 @@ Başlıktaki robot düğmesi (ya da komut paleti) **Agent Window** adlı ayrı b
 ### Agent Window sağ panel
 Sağ panelin yanındaki simge listesinden Plan (ajanın canlı adımları), Değişiklikler, Dosyalar, Tarayıcı (yalnız localhost/127.0.0.1), Terminal ve Biten işlemler sekmeleri seçilir. Otomasyonlar sol kenar çubuğundadır ve kayıtlı ajan istemleridir; elle, pencere açılınca, 15 dakikada, saatte ya da günde bir çalışır. Normal ajan sohbeti açılır ve onay kuralların aynen geçerlidir. Veriler yalnız bu cihazda tutulur.
 
+### Agent Window terminali
+Üst çubuktaki **Terminal** düğmesi sohbetin altında **Terminal** ve **Çıktı** sekmeli bir panel açar. **+** ile birden çok terminal açılır, yan yana bölünür (en çok 4) ve tek tek kapatılır. **+** yanındaki ok bilgisayarda kurulu kabukları (PowerShell, CMD, Git Bash, WSL…) listeler ve varsayılan profili belirler. **Çıktı** ajanın araç çağrılarını ve sonuçlarını gösterir. Oturumlar yalnız bu bilgisayarda, çalışma klasöründe çalışır; pencere kapanınca durdurulur.
+
 Otomasyonlar sol şeritteki ayrı düğmeyle ortada açılır. **Değişiklikler** sekmesi dalı, push edilmemiş commit sayısını, hangi dosyaların eklendiğini/silindiğini/değiştiğini, hazırlanıp hazırlanmadığını ve son commitleri gösterir. Üst çubuktaki **Uzak bağlantılar** düğmesi kayıtlı SSH sunucularının durumunu listeler (adres ve kullanıcı gösterilmez); bağlanmak için "Bağlantıları yönet" ana pencerede Uzak Sunucu penceresini açar.
 
 ## Agent Window: SSH ve sohbet özelleştirme

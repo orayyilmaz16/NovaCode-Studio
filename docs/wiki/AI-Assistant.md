@@ -32,6 +32,9 @@ The robot button in the title bar (or the command palette) opens a separate **Ag
 ### Agent Window right panel
 A vertical icon list beside the right panel switches between Plan (live agent steps), Changes, Files, Browser (localhost/127.0.0.1 only), Terminal and Completed. Automations live in the left sidebar and are saved agent prompts that run manually, on window open, every 15 minutes, hourly or daily. A normal agent chat opens and your approval rules apply unchanged. Data stays on this device.
 
+### Agent Window terminal
+The **Terminal** button in the top bar opens a panel below the chat with **Terminal** and **Output** tabs. Open several terminals with **+**, split them side by side (up to 4), and close them one by one. The arrow next to **+** lists the shells installed on your computer (PowerShell, CMD, Git Bash, WSL…) and sets the default profile. **Output** shows the agent's tool calls and results. Sessions run only on your computer, in the working folder, and stop when the window closes.
+
 Automations opens in the center from its own button in the left rail. The **Changes** tab shows the branch, unpushed commit count, which files were added/deleted/modified, staged state and recent commits. The **Remote connections** button in the top bar lists saved SSH servers and their state (address and user are not shown); to connect, "Manage connections" opens the Remote Server dialog in the main window.
 
 ## Agent Window: SSH and chat customization
