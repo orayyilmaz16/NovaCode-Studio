@@ -133,7 +133,7 @@
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |
 | `src/components/LayoutMenu.tsx` | 168 |
-| `src/components/LocationPicker.tsx` | 143 |
+| `src/components/LocationPicker.tsx` | 151 |
 | `src/components/Logo.tsx` | 36 |
 | `src/components/Markdown.tsx` | 73 |
 | `src/components/McpActivity.tsx` | 29 |

@@ -38,7 +38,9 @@ const ITEM = 'w-full flex items-center gap-2 px-2.5 h-8 text-start text-[12px] o
  */
 export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl }) => {
   const api = typeof window !== 'undefined' ? window.electronAPI : undefined;
-  const [open, setOpen] = useState(false);
+  const [menuKind, setMenuKind] = useState<'env' | 'folder' | null>(null);
+  const open = menuKind !== null;
+  const setOpen = (v: boolean) => { if (!v) setMenuKind(null); };
   const [recent, setRecent] = useState<RecentFolder[]>([]);
   const [distros, setDistros] = useState<string[]>([]);
   const [repoFullName, setRepoFullName] = useState<string | null>(null);
@@ -93,49 +95,55 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
 
   const others = recent.filter((r) => !rootPath || !same(r.path, rootPath)).slice(0, 5);
 
+  const BTN = 'inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 border-zinc-700/80 bg-nv-input/50 px-3 h-8 text-[12px] text-zinc-400 hover:text-zinc-200 motion-press';
+  const toggle = (k: 'env' | 'folder') => setMenuKind((v) => (v === k ? null : k));
+  const MENU = 'absolute start-0 bottom-full mb-1 z-40 w-[min(320px,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto rounded-lg border border-zinc-700 bg-zinc-900 float-card py-1';
+
   return (
-    <div ref={wrap} className="relative mb-[-1px] ms-2 inline-block max-w-[calc(100%-1rem)]">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-haspopup="menu" aria-expanded={open} title={rootPath || t('aiLocPick')}
-        className="inline-flex max-w-full items-center gap-3 rounded-t-lg border border-b-0 border-zinc-700/80 bg-nv-input/50 px-3 h-8 text-[12px] text-zinc-400 hover:text-zinc-200 motion-press"
-      >
-        <span className="inline-flex items-center gap-1.5 shrink-0"><Monitor size={13} />{t('aiThisComputer')}</span>
-        <span className="inline-flex items-center gap-1.5 min-w-0"><FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootPath ? baseName(rootPath) : t('aiLocNone')}</span></span>
-        <ChevronRight size={13} className={`shrink-0 transition-transform ${open ? 'rotate-90' : ''}`} />
+    <div ref={wrap} className="relative mb-[-1px] ms-2 flex max-w-[calc(100%-1rem)] items-end gap-1">
+      <button type="button" onClick={() => toggle('env')} aria-haspopup="menu" aria-expanded={menuKind === 'env'} title={t('aiThisComputer')} className={`${BTN} shrink-0`}>
+        <Monitor size={13} />{t('aiThisComputer')}
+        <ChevronRight size={13} className={`shrink-0 transition-transform ${menuKind === 'env' ? 'rotate-90' : ''}`} />
       </button>
-      {open && (
-        <div ref={menu} role="menu" onKeyDown={onMenuKey} className="absolute start-0 bottom-full mb-1 z-40 w-[min(320px,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto rounded-lg border border-zinc-700 bg-zinc-900 float-card py-1">
-          <div className="flex items-center gap-2 px-2.5 h-7 text-[10.5px] uppercase tracking-wide text-zinc-500" role="presentation"><Monitor size={12} />{t('aiThisComputer')}</div>
-          {rootPath && (
-            <div className="flex items-center gap-2 px-2.5 h-8 text-[12px] text-zinc-100 min-w-0" role="presentation" title={rootPath}>
-              <Check size={13} className="shrink-0 text-indigo-300" /><span className="truncate">{baseName(rootPath)}</span>
-            </div>
+      <button type="button" onClick={() => toggle('folder')} aria-haspopup="menu" aria-expanded={menuKind === 'folder'} title={rootPath || t('aiLocPick')} className={`${BTN} min-w-0`}>
+        <FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootPath ? baseName(rootPath) : t('aiLocNone')}</span>
+        <ChevronRight size={13} className={`shrink-0 transition-transform ${menuKind === 'folder' ? 'rotate-90' : ''}`} />
+      </button>
+      {menuKind && (
+        <div ref={menu} role="menu" onKeyDown={onMenuKey} className={MENU}>
+          {menuKind === 'folder' ? (
+            <>
+              {rootPath && (
+                <div className="flex items-center gap-2 px-2.5 h-8 text-[12px] text-zinc-100 min-w-0" role="presentation" title={rootPath}>
+                  <Check size={13} className="shrink-0 text-indigo-300" /><span className="truncate">{baseName(rootPath)}</span>
+                </div>
+              )}
+              {others.map((r) => (
+                <button key={r.path} type="button" role="menuitem" title={r.path} className={`${ITEM} text-zinc-300`} onClick={() => pick(() => onOpenRecent(r.path))}>
+                  <FolderOpen size={13} className="shrink-0 text-zinc-500" /><span className="truncate">{r.name}</span>
+                </button>
+              ))}
+              <div className="my-1 border-t border-zinc-800" role="separator" />
+              <button type="button" role="menuitem" className={`${ITEM} text-zinc-300`} onClick={() => pick(onPickFolder)}>
+                <FolderOpen size={13} className="shrink-0 text-zinc-500" />{t('aiLocPick')}
+              </button>
+            </>
+          ) : (
+            items.map((it) => (
+              <button
+                key={it.id} type="button" role="menuitem"
+                aria-disabled={it.disabled ? true : undefined} disabled={!!it.disabled}
+                title={it.disabled ? t(disabledKey(it.disabled)) : undefined}
+                className={`${ITEM} ${it.disabled ? 'text-zinc-600 cursor-default' : 'text-zinc-300'}`}
+                onClick={() => pick(() => run(it))}
+              >
+                <span className={`shrink-0 ${it.disabled ? '' : 'text-zinc-500'}`}>{ICONS[it.action]}</span>
+                <span className="truncate">{it.labelKey ? t(it.labelKey) : it.label}</span>
+                {it.disabled === 'soon' && <span className="ms-auto shrink-0 text-[11px]">{t('rwSoon')}</span>}
+                {!it.disabled && it.external && <ExternalLink size={10} className="ms-auto shrink-0 text-zinc-500" />}
+              </button>
+            ))
           )}
-          {others.map((r) => (
-            <button key={r.path} type="button" role="menuitem" title={r.path} className={`${ITEM} text-zinc-300`} onClick={() => pick(() => onOpenRecent(r.path))}>
-              <FolderOpen size={13} className="shrink-0 text-zinc-500" /><span className="truncate">{r.name}</span>
-            </button>
-          ))}
-          <button type="button" role="menuitem" className={`${ITEM} text-zinc-300`} onClick={() => pick(onPickFolder)}>
-            <FolderOpen size={13} className="shrink-0 text-zinc-500" />{t('aiLocPick')}
-          </button>
-          <div className="my-1 border-t border-zinc-800" role="separator" />
-          {items.map((it) => (
-            <button
-              key={it.id} type="button" role="menuitem"
-              aria-disabled={it.disabled ? true : undefined} disabled={!!it.disabled}
-              title={it.disabled ? t(disabledKey(it.disabled)) : undefined}
-              className={`${ITEM} ${it.disabled ? 'text-zinc-600 cursor-default' : 'text-zinc-300'}`}
-              onClick={() => pick(() => run(it))}
-            >
-              <span className={`shrink-0 ${it.disabled ? '' : 'text-zinc-500'}`}>{ICONS[it.action]}</span>
-              <span className="truncate">{it.labelKey ? t(it.labelKey) : it.label}</span>
-              {it.disabled === 'soon' && <span className="ms-auto shrink-0 text-[11px]">{t('rwSoon')}</span>}
-              {!it.disabled && it.external && <ExternalLink size={10} className="ms-auto shrink-0 text-zinc-500" />}
-            </button>
-          ))}
         </div>
       )}
     </div>

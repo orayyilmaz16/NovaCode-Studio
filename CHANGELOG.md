@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Konum sekmesi iki düğme:** "Bu bilgisayar" (ortamlar: WSL, SSH, bulut) ve klasör düğmesi (açık klasör, son klasörler, klasör seç) artık ayrı düğmeler ve ayrı menüler.
 - [feat] **Konum menüsü: ortamlar:** "Bu bilgisayar" sekmesi artık VS Code gibi ortam menüsü açar: açık klasör, son klasörler, klasör seç; ardından Bulut (Codespaces), GitHub ortamı (github.dev), Tünel (yakında), WSL dağıtımları (Windows'ta kuruluysa, WSL içinden klasör açılır), SSH ve uzak ortamları yönet. Yalnız mevcut olanlar etkin, olmayan platform satırı hiç çıkmaz; ok tuşlarıyla gezilir.
 - [improve] **Sol şeritte açılır/kapanır Sohbetler ve Biten işlemler:** Başlığa tıklayınca kapanır, sayı rozeti gösterir, durum hatırlanır; Biten işlemler varsayılan kapalıdır (daha az yer kaplar).
 - [fix] **github.dev adresi yol kaçışı:** `..` gibi parçalar içeren depo adı artık reddedilir. Yapay zekâ düğmesi CSS testi, sonradan eklenen bölümleri yanlış saymıyordu; sınırı düzeltildi.
@@ -49,6 +50,7 @@
 
 ### en
 
+- [improve] **Location tab split into two buttons:** "This Computer" (environments: WSL, SSH, cloud) and the folder button (open folder, recent folders, pick folder) are now separate buttons with separate menus.
 - [feat] **Location menu: environments:** The "This Computer" tab now opens a VS Code-style environment menu: current folder, recent folders, choose folder; then Cloud (Codespaces), GitHub environment (github.dev), Tunnel (soon), WSL distributions (when installed on Windows; opens a folder from inside WSL), SSH and manage remote environments. Only available entries are enabled, platform-specific rows are omitted, and arrow keys navigate.
 - [improve] **Collapsible Chats and Completed actions in the left rail:** Click the header to collapse; a count badge shows; the state is remembered. Completed actions start collapsed (less space).
 - [fix] **github.dev URL path escape:** repo names with parts like `..` are now rejected. The AI-button CSS test counted later sections by mistake; its bounds were fixed.
