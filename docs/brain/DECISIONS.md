@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (Konum menüsü ortamları; yalnız gerçekten çalışanlar etkin)
+Kurucu isteği: "Bu bilgisayar" menüsü VS Code uzak ortam seçicisi gibi. Mevcut olanlar etkin: Bulut/GitHub (tarayıcı), WSL (gerçek klasör açma), SSH (RemoteDialog). Olmayan: Dev Tunnels → pasif "Yakında" (var olan `rwTunnel` kararıyla aynı). WSL yoksa satır çıkmaz. Mantık saf modülde (`environments.ts`) tutuldu ki UI olmadan test edilsin. Biten işlemler sol şeritte varsayılan kapalı (yer tasarrufu).
+
 ## 08.12.2026 (Agent Window ajan tabanlı, sade)
 Kurucu isteği: Sohbet/Ajan anahtarı, boş sohbet üst çubuğu ve hızlı adım çipleri kalkar; Biten işlemler sol şeritte; klasör seçilince Dosyalar görünür. Boş sohbette görünüm ayarı/ayar düğmeleri gizlenir (ilk mesajdan sonra gelir); sol şeritteki Ayarlar ve Özelleştirmeler erişilebilir kalır.
 

@@ -6,8 +6,9 @@ import {
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
-import { AutomationsPane, BrowserPane, ChangesPane, DonePane, PlanPane, TerminalPane, useAgentTerminal, useAutomationScheduler, type GitSummary } from './AgentSidePanes';
+import { AutomationsPane, BrowserPane, ChangesPane, countFinishedTools, DonePane, PlanPane, TerminalPane, useAgentTerminal, useAutomationScheduler, type GitSummary } from './AgentSidePanes';
 import { AgentRemote } from './AgentRemote';
+import { RailSection } from './RailSection';
 const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
 import { allPlugins, cfgOf, getPluginState, subscribePlugins } from '../services/agentPlugins';
@@ -261,10 +262,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                 </button>
             </div>
 
-            <section className="aw-in min-h-0" style={stagger(1)}>
-              <div className={secTitle}>{t('agentWinChats')}</div>
+            <RailSection title={t('agentWinChats')} count={chats.length} storageKey="nova.agentWin.chatsOpen" className="aw-in" style={stagger(1)}>
               {!hasChat && <div className="px-2 text-[12px] text-zinc-500">{t('agentWinChatsNone')}</div>}
-              <ul className="space-y-0.5 max-h-56 overflow-y-auto">
+              <ul className="space-y-0.5">
                 {chats.slice(0, 30).map((s, i) => (
                   <li key={s.id} className="aw-in" style={stagger(i + 2)}>
                     <button type="button" onClick={() => openChat(s.id)} title={s.title} className={navBtn}>
@@ -273,12 +273,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                   </li>
                 ))}
               </ul>
-            </section>
+            </RailSection>
 
-            <section className="aw-in min-h-0" style={stagger(2)} aria-label={t('agentWinDone')}>
-              <div className={secTitle}>{t('agentWinDone')}</div>
-              <div className="max-h-64 overflow-y-auto -mx-1"><DonePane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} /></div>
-            </section>
+            <RailSection title={t('agentWinDone')} count={countFinishedTools(chats)} storageKey="nova.agentWin.doneOpen" defaultOpen={false} maxHeightClass="max-h-64" className="aw-in" style={stagger(2)}>
+              <div className="-mx-1"><DonePane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} /></div>
+            </RailSection>
 
             <span className="flex-1" />
 

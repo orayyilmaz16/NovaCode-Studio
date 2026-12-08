@@ -42,3 +42,8 @@ Boş sohbette giriş kutusunun üstündeki **Bu bilgisayar / klasör** sekmesi b
 
 ## Agent Window düzeni
 Agent Window ajan tabanlıdır: Sohbet/Ajan anahtarı ve hızlı adım düğmeleri yoktur. **Biten işlemler** sol kenar çubuğundadır. Klasör seçtiğinde sağ panel **Dosyalar** sekmesine geçer ve seçilen projenin dosyalarını gösterir.
+
+## Ortam menüsü
+**Bu bilgisayar / klasör** sekmesi bir ortam menüsü açar: açık klasör, son klasörler ve klasör seç; ardından Bulut (GitHub Codespaces), GitHub ortamı (github.dev, bağlı depo varsa), Tünel (yakında), WSL dağıtımları (Windows'ta kuruluysa; WSL içinden klasör açılır), SSH ve uzak ortamları yönet. Ok tuşlarıyla gezebilirsin.
+
+Agent Window'un sol şeridinde **Sohbetler** ve **Biten işlemler** başlığa tıklayınca açılıp kapanır; durum hatırlanır.

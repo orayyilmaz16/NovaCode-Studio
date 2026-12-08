@@ -112,6 +112,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/components/RailSection.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/components/ResizableBody.tsx",
    "n": 1,
    "sev": "düşük"

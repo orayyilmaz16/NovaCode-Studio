@@ -606,6 +606,28 @@ ipcMain.handle('agent:open-recent', async (e, folderPath) => {
   }
 });
 
+// WSL (yalnız Windows): kurulu dağıtımlar ve dağıtım içinden klasör seçimi. Renderer yalnız ad verir; ad listeyle doğrulanır, diyalog UNC köküne açılır.
+const fromAgent = (e) => agentWindow && !agentWindow.isDestroyed() && e.sender === agentWindow.webContents;
+ipcMain.handle('workspace:wsl-distros', async (e) => ((fromMain(e) || fromAgent(e)) ? ptyModule.wslDistros() : []));
+ipcMain.handle('workspace:pick-wsl', async (e, distro) => {
+  const agent = fromAgent(e);
+  if (!agent && !fromMain(e)) return { error: 'forbidden' };
+  try {
+    if (!wslPaths.isValidDistro(distro) || !(await ptyModule.wslDistros()).includes(distro)) return { error: 'unknown-distro' };
+    let defaultPath;
+    for (const root of wslPaths.wslRoots(distro)) {
+      try { if ((await fs.promises.stat(root)).isDirectory()) { defaultPath = root; break; } } catch { /* bu kök yok: sıradaki */ }
+    }
+    const r = await dialog.showOpenDialog((agent ? agentWindow : mainWindow) || undefined, { properties: ['openDirectory'], title: 'WSL klasörü seçin', defaultPath });
+    if (r.canceled || !r.filePaths.length) return null;
+    const res = await openWorkspace(r.filePaths[0]);
+    if (agent) { announceWorkspace(res); return { rootPath: res.rootPath, rootName: res.rootName }; }
+    return res;
+  } catch (err) {
+    return { error: err.message || 'Klasör açılamadı.' };
+  }
+});
+
 // Son açılan klasörler: yalnız kullanıcının seçtiği klasör yolları, yerelde (userData) saklanır; hiçbir yere gönderilmez.
 // Okuma tek seferde yapılır ve kısa süre paylaşılır (iki bileşenin aynı anda istemesi tek disk turu olur).
 const RECENT_MAX = 8;
@@ -984,6 +1006,7 @@ const termModule = require('./electron/terminal/term.cjs');
 termModule.register({ getWindow: () => mainWindow, isValidPath: withinWorkspace });
 // Gerçek terminal (PTY, xterm.js ile): çalışma klasörü dışında oturum açılamaz (electron/terminal/pty.cjs)
 const ptyModule = require('./electron/terminal/pty.cjs');
+const wslPaths = require('./electron/workspace/wsl.cjs');
 ptyModule.register({ getWindow: () => mainWindow, isValidPath: withinWorkspace, ssh });
 ssh.register();
 

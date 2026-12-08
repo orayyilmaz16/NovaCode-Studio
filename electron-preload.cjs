@@ -257,6 +257,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
       return () => ipcRenderer.removeListener('agent:request', h);
     }
   },
+  // WSL (yalnız Windows): kurulu dağıtımlar ve dağıtımdan klasör seç (ana pencere + ajan penceresi)
+  wsl: {
+    distros: () => ipcRenderer.invoke('workspace:wsl-distros'),
+    pickFolder: (distro) => ipcRenderer.invoke('workspace:pick-wsl', distro),
+  },
   openFolderDialog: () => ipcRenderer.invoke('dialog:openFolder'),
   recentFolders: () => ipcRenderer.invoke('workspace:recent'),
   openRecentFolder: (folderPath) => ipcRenderer.invoke('workspace:open', folderPath),

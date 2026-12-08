@@ -4,6 +4,9 @@
 
 ### tr
 
+- [feat] **Konum menüsü: ortamlar:** "Bu bilgisayar" sekmesi artık VS Code gibi ortam menüsü açar: açık klasör, son klasörler, klasör seç; ardından Bulut (Codespaces), GitHub ortamı (github.dev), Tünel (yakında), WSL dağıtımları (Windows'ta kuruluysa, WSL içinden klasör açılır), SSH ve uzak ortamları yönet. Yalnız mevcut olanlar etkin, olmayan platform satırı hiç çıkmaz; ok tuşlarıyla gezilir.
+- [improve] **Sol şeritte açılır/kapanır Sohbetler ve Biten işlemler:** Başlığa tıklayınca kapanır, sayı rozeti gösterir, durum hatırlanır; Biten işlemler varsayılan kapalıdır (daha az yer kaplar).
+- [fix] **github.dev adresi yol kaçışı:** `..` gibi parçalar içeren depo adı artık reddedilir. Yapay zekâ düğmesi CSS testi, sonradan eklenen bölümleri yanlış saymıyordu; sınırı düzeltildi.
 - [improve] **Agent Window sadeleşti, ajan tabanlı:** Üstteki Sohbet/Ajan anahtarı kalktı; boş sohbette "Yeni sohbet" üst çubuğu gizlenir; "Derle ve düzelt" gibi hızlı adım çipleri kaldırıldı. Biten işlemler sağ sekmeden sol kenar çubuğuna taşındı. Klasör seçince (ya da başka yerden değişince) sağ panel Dosyalar sekmesine geçer ve yeni projenin dosyaları görünür.
 - [feat] **Konum sekmesi: Bu bilgisayar / klasör:** Boş sohbette giriş kutusunun üstündeki sekmeden klasör seçilir, son klasörler açılır ve SSH ile uzak sunucuya bağlanılır. Hem editördeki YZ panelinde hem Agent Window'da çalışır; Agent Window'da seçilen klasör ana pencerede de açılır. "Editör penceresi → Agent Window" şeması editör panelinde de görünür (dar panelde gizlenir).
 - [improve] **Agent Window karşılama düzeni:** Boş sohbette üstte "Editör penceresi → Agent Window" şeması, altında "Hadi üretelim" başlığı; giriş kutusunun üstünde "Bu bilgisayar / klasör" sekmesi görünür.
@@ -46,6 +49,9 @@
 
 ### en
 
+- [feat] **Location menu: environments:** The "This Computer" tab now opens a VS Code-style environment menu: current folder, recent folders, choose folder; then Cloud (Codespaces), GitHub environment (github.dev), Tunnel (soon), WSL distributions (when installed on Windows; opens a folder from inside WSL), SSH and manage remote environments. Only available entries are enabled, platform-specific rows are omitted, and arrow keys navigate.
+- [improve] **Collapsible Chats and Completed actions in the left rail:** Click the header to collapse; a count badge shows; the state is remembered. Completed actions start collapsed (less space).
+- [fix] **github.dev URL path escape:** repo names with parts like `..` are now rejected. The AI-button CSS test counted later sections by mistake; its bounds were fixed.
 - [improve] **Simpler, agent-based Agent Window:** The Chat/Agent switch is gone; the "New chat" top bar is hidden in an empty chat; quick-step chips such as "Build and fix" were removed. Completed actions moved from the right tab to the left sidebar. When the folder changes, the right panel switches to the Files tab and shows the new project's files.
 - [feat] **Location tab: This Computer / folder:** In an empty chat, the tab above the input box lets you choose a folder, reopen a recent one, or connect to a remote over SSH. It works in the editor AI panel and in the Agent Window; a folder chosen in the Agent Window also opens in the main window. The "Editor window → Agent Window" sketch now shows in the editor panel too (hidden in narrow panels).
 - [improve] **Agent Window welcome layout:** An empty chat shows the "Editor window → Agent Window" sketch on top, the "Let’s cook" title below it, and a "This Computer / folder" tab above the input box.

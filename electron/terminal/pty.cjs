@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
 const { killTree, killTreeSync } = require('../security/paths.cjs');
+const { parseDistroList } = require('../workspace/wsl.cjs');
 
 let lib = null; // null: denenmedi, false: yok
 const loadLib = () => {
@@ -66,11 +67,7 @@ function wslDistros() {
     if (process.platform !== 'win32') return resolve([]);
     execFile('wsl.exe', ['-l', '-q'], { encoding: 'buffer', timeout: 4000, windowsHide: true }, (err, out) => {
       if (err || !out || !out.length) return resolve([]);
-      const utf16 = out.subarray(0, 40).includes(0);
-      const text = out.toString(utf16 ? 'utf16le' : 'utf8').replace(/\uFEFF/g, '');
-      const names = text.split(/\r?\n/).map((l) => l.replace(/\0/g, '').trim())
-        .filter((n) => /^[A-Za-z0-9][\w.-]{0,63}$/.test(n) && !/^docker-desktop/i.test(n)); // boşluklu satır = hata/yardım metni
-      resolve([...new Set(names)].slice(0, 12));
+      resolve(parseDistroList(out));
     });
   });
 }
@@ -237,4 +234,4 @@ function stopAll() {
   sessions.clear();
 }
 
-module.exports = { register, stopAll };
+module.exports = { register, stopAll, wslDistros };

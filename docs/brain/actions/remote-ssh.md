@@ -63,3 +63,6 @@ Durum çubuğundaki sol alt düğme artık doğrudan RemoteDialog'u değil, önc
 
 ## Ajan penceresinde bağlantı (08.12.2026)
 Bağlanma, parola, parmak izi onayı ve klasör seçimi artık Ajan penceresinde (`RemoteDialog`) yapılır; IDE'ye yönlendirme yok. `ssh.cjs` `guarded` ana + ajan penceresini kabul eder; `ssh:event` ve anahtar seçme diyaloğu çağrıyı yapan pencereye gider. Parola yalnız o diyaloğun geçici durumunda ve ana süreçte kalır (değişmedi). Klasör açılınca ajan penceresi `agent:to-main 'remote-opened'` yollar; ana pencere `ssh.status()` ile etkin kökü okuyup `applyWorkspace` çağırır (odak çalmaz). Uzak klasör açıkken yerel çalışma klasörü boştur, bu yüzden ajan penceresinde Ajan kipi kilitlidir (güvenli varsayılan, değişmedi).
+
+## Konum menüsü bağlantısı (08.12.2026)
+Sohbet kutusu üstündeki konum menüsü SSH ve "Uzak ortamları yönet" satırlarından `RemoteDialog`'u açar (editör: `setShowRemote`, Agent Window: `nova:open-remote` olayı). WSL ayrı çalışır: yerel UNC klasörü olarak açılır (SSH oturumu değildir).

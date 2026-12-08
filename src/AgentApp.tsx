@@ -78,6 +78,7 @@ export default function AgentApp() {
         onPickFolder={() => void aw?.pickFolder().then((r) => { if (r && !('error' in r)) void refresh(); })}
         onOpenRecent={(p) => void aw?.openRecent(p).then((r) => { if (!('error' in r)) void refresh(); })}
         onOpenRemote={() => window.dispatchEvent(new Event('nova:open-remote'))}
+        onOpenWsl={(d) => void api?.wsl?.pickFolder(d).then((r) => { if (r && !('error' in r)) void refresh(); })}
       />
     </AgentWindow>
   );

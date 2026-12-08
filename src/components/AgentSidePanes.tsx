@@ -80,6 +80,13 @@ export function PlanPane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]
 }
 
 // ---------------------------------------------------------------- Biten işlemler
+/** Bitmiş (çalışmayan) araç adımı sayısı: sol şerit başlığındaki rozet. */
+export function countFinishedTools(chats: AiSession[]): number {
+  let n = 0;
+  for (const s of chats) for (const m of s.messages) for (const c of m.tools ?? []) if (c.status !== 'running') n++;
+  return n;
+}
+
 export function DonePane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]; onOpenFile: (p: string) => void; onOpenChat: (id: string) => void }) {
   const auto = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   const rows: { c: ToolCard; sid: string; title: string; at: number }[] = [];

@@ -42,3 +42,8 @@ In an empty chat, the **This Computer / folder** tab above the input box opens a
 
 ## Agent Window layout
 The Agent Window is agent-based: there is no Chat/Agent switch or quick-step buttons. **Completed actions** live in the left sidebar. When you choose a folder, the right panel switches to the **Files** tab and shows that project's files.
+
+## Environment menu
+The **This Computer / folder** tab opens an environment menu: current folder, recent folders and choose folder; then Cloud (GitHub Codespaces), GitHub environment (github.dev, when a repo is connected), Tunnel (soon), WSL distributions (when installed on Windows; opens a folder from inside WSL), SSH and manage remote environments. Arrow keys navigate.
+
+In the Agent Window left rail, **Chats** and **Completed actions** collapse and expand by clicking the header; the state is remembered.

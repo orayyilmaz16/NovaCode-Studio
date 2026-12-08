@@ -569,6 +569,11 @@ export interface ElectronBridge {
     openRecent: (folderPath: string) => Promise<{ rootPath: string; rootName: string } | { error: string }>;
     onRequest: (cb: (kind: string, data?: unknown) => void) => () => void;
   };
+  /** WSL (yalnız Windows). Ana pencerede tam sonuç (applyWorkspace), ajan penceresinde özet döner (ana pencereye ayrıca bildirilir). İptal = null. */
+  wsl?: {
+    distros: () => Promise<string[]>;
+    pickFolder: (distro: string) => Promise<{ rootPath: string; rootName: string; trusted?: boolean; tree?: FileItem[] } | { error: string } | null>;
+  };
   windowControls?: {
     minimize: () => Promise<void>;
     toggleMaximize: () => Promise<boolean>;

@@ -893,6 +893,22 @@ export function App() {
     }
   };
 
+  // WSL dağıtımından klasör seç (yalnız Windows): sonuç diğer klasör açma yollarıyla aynı akıştan geçer
+  const handleOpenWsl = async (distro: string) => {
+    const pick = window.electronAPI?.wsl?.pickFolder;
+    if (!pick) return;
+    setIsLoadingProject(true);
+    try {
+      const result = await pick(distro);
+      if (result && 'error' in result) { addLog('error', t('appFolderOpenFail').replace('{e}', result.error)); return; }
+      if (result && 'rootPath' in result && result.tree) applyWorkspace(result as Parameters<typeof applyWorkspace>[0]);
+    } catch (err) {
+      addLog('error', t('appFolderOpenFail').replace('{e}', String(err)));
+    } finally {
+      setIsLoadingProject(false);
+    }
+  };
+
   const handleOpenRecent = async (folderPath: string) => {
     if (!window.electronAPI?.openRecentFolder) return;
     setIsLoadingProject(true);
@@ -2821,6 +2837,7 @@ export function App() {
               onPickFolder={handleOpenFolderDialog}
               onOpenRecent={(p) => void handleOpenRecent(p)}
               onOpenRemote={() => setShowRemote(true)}
+              onOpenWsl={(d) => void handleOpenWsl(d)}
             />
             </LazyPanel>
           </div>
@@ -2855,6 +2872,7 @@ export function App() {
               onPickFolder={handleOpenFolderDialog}
               onOpenRecent={(p) => void handleOpenRecent(p)}
               onOpenRemote={() => window.dispatchEvent(new Event('nova:open-remote'))}
+              onOpenWsl={(d) => void handleOpenWsl(d)}
             />
           </AgentWindow>
         </LazyPanel>

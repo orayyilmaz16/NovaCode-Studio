@@ -101,6 +101,15 @@ export const AI_TEXT = {
   aiLocNone: {
     tr: "Klasör seçilmedi", en: "No folder", de: "Kein Ordner", ru: "Папка не выбрана", ar: "لم يتم اختيار مجلد", es: "Sin carpeta", fr: "Aucun dossier", az: "Qovluq seçilməyib",
   },
+  aiEnvCloud: {
+    tr: "Bulut (GitHub Codespaces)", en: "Cloud (GitHub Codespaces)", de: "Cloud (GitHub Codespaces)", ru: "Облако (GitHub Codespaces)", ar: "السحابة (GitHub Codespaces)", es: "Nube (GitHub Codespaces)", fr: "Cloud (GitHub Codespaces)", az: "Bulud (GitHub Codespaces)",
+  },
+  aiEnvGithub: {
+    tr: "GitHub ortamı (github.dev)", en: "GitHub environment (github.dev)", de: "GitHub-Umgebung (github.dev)", ru: "Среда GitHub (github.dev)", ar: "بيئة GitHub (github.dev)", es: "Entorno de GitHub (github.dev)", fr: "Environnement GitHub (github.dev)", az: "GitHub mühiti (github.dev)",
+  },
+  aiEnvManage: {
+    tr: "Uzak ortamları yönet…", en: "Manage remote environments…", de: "Remote-Umgebungen verwalten…", ru: "Управление удалёнными средами…", ar: "إدارة البيئات البعيدة…", es: "Administrar entornos remotos…", fr: "Gérer les environnements distants…", az: "Uzaq mühitləri idarə et…",
+  },
   aiPlaceholderAsk: {
     tr: "Bir şey sor… (/ komutlar, Enter gönderir)", en: "Ask something… (/ commands, Enter sends)", de: "Frag etwas… (/ Befehle, Enter sendet)", ru: "Спроси что-нибудь… (/ команды, Enter — отправить)", ar: "اسأل شيئاً… (/ أوامر، Enter للإرسال)", es: "Pregunta algo… (/ comandos, Enter envía)", fr: "Pose une question… (/ commandes, Entrée envoie)", az: "Nəsə soruş… (/ komandalar, Enter göndərir)",
   },

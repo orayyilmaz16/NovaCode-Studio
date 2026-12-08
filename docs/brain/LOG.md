@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 07:18 · auto/20261207-092529
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/terminal|terminal]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
+- Kod (16): `electron-main.cjs`, `electron-preload.cjs`, `electron/terminal/pty.cjs`, `scripts/tests/ai-button.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/components/LocationPicker.tsx`, `src/i18n/uiTextAi.ts`, `src/types.ts` … (+4)
+- Belge (8): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/remote-ssh.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 07:08 · auto/20261207-092529
 <!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
 - Alan: [[actions/testing|testing]], [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[ui-design]], [[i18n]], [[settings]], [[testing]]
 - Kod (7): `src/App.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextTheme.ts`, `src/services/settingsSchema.json`, `scripts/tests/whats-new.test.cjs`, `src/components/WhatsNew.tsx`, `src/services/whatsNew.ts`
 - Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/updates.md`, `docs/wiki/Installation.md`, `docs/wiki/Kurulum.md`
-- Durum: ✓ belgelendi
-
-## 06.12.2026 18:22 · auto/20261206-151839
-<!-- sig:c3JjL3NlcnZpY2VzL2Zvcm1hdHRlci50cyxzcmMv -->
-- Alan: [[ui-design]]
-- Kod (4): `src/services/formatter.ts`, `src/services/problems.ts`, `src/services/prettierCore.ts`, `src/workers/prettier.worker.ts`
-- Belge (2): `AGENT.md`, `CHANGELOG.md`
 - Durum: ✓ belgelendi
