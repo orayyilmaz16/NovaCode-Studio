@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 21:05 · fix/agent-window-hide-dock
+<!-- sig:c2NyaXB0cy90ZXN0cy9lbnZpcm9ubWVudHMudGVz -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/terminal|terminal]]
+- Kod (6): `scripts/tests/environments.test.cjs`, `src/components/AgentSidePanes.tsx`, `src/components/AgentTerminal.tsx`, `src/components/AgentWindow.tsx`, `src/services/agentPaneUtils.ts`, `src/services/agentTerminals.ts`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/terminal.md`, `docs/brain/actions/ui-design.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 21:00 · feat/agent-window-ui-polish
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ai-assistant|ai-assistant]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
 - Kod (9): `electron/ai/ai.cjs`, `scripts/tests/layout-menu.test.cjs`, `src/App.tsx`, `src/components/AIAssistant.tsx`, `src/i18n/uiText.ts`, `src/style.css`, `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`
 - Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 07.12.2026 13:20 · auto/20261207-092529
-<!-- sig:c3JjL2NvbXBvbmVudHMvQ29tbWFuZFBhbGV0dGUu -->
-- Alan: [[actions/search-palette|search-palette]], [[actions/motion|motion]]
-- Kod (2): `src/components/CommandPalette.tsx`, `src/style.css`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/search-palette.md`
 - Durum: ✓ belgelendi

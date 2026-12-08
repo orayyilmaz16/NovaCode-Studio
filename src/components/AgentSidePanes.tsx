@@ -3,19 +3,17 @@ import { AlertTriangle, ArrowRight, Check, CheckCircle2, Circle, GitBranch, GitC
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import {
-  AUTO_LIMIT, EVERY_LIST, dueAutomation, NAME_MAX, PROMPT_MAX, addAutomation, clearRunLog, getAutomations, markRun, patchAutomation, removeAutomation, subscribeAutomations,
+  AUTO_LIMIT, EVERY_LIST, NAME_MAX, PROMPT_MAX, addAutomation, clearRunLog, getAutomations, markRun, patchAutomation, removeAutomation, subscribeAutomations,
   type Automation, type Every,
 } from '../services/agentAutomations';
 import { FileTypeIcon } from './FileTypeIcon';
+import { fmtTime, localUrlOf, sendToAgent } from '../services/agentPaneUtils';
 import type { AiSession, ToolCard } from '../services/aiClient';
 import type { GitCommitInfo, GitFile } from '../types';
 
 // Ajan penceresi sağ paneli: Plan, Biten işlemler, Otomasyonlar, Tarayıcı, Terminal.
 // Veri yalnız bu cihazda: sohbetler (localStorage), otomasyonlar (localStorage), terminal (yerel PTY), tarayıcı (yalnız localhost).
 
-const pad = (n: number) => String(n).padStart(2, '0');
-/** GG.AA.YYYY SS:DD */
-export const fmtTime = (at: number) => { const d = new Date(at); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const FILE_TOOLS = new Set(['write_file', 'replace_in_file', 'edit_lines']);
 const stepLabel = (c: ToolCard) => {
   if (c.name.startsWith('mcp__')) { const [, server, ...rest] = c.name.split('__'); return `${server} › ${rest.join('__')}`; }
@@ -77,13 +75,6 @@ export function PlanPane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]
 }
 
 // ---------------------------------------------------------------- Biten işlemler
-/** Bitmiş (çalışmayan) araç adımı sayısı: sol şerit başlığındaki rozet. */
-export function countFinishedTools(chats: AiSession[]): number {
-  let n = 0;
-  for (const s of chats) for (const m of s.messages) for (const c of m.tools ?? []) if (c.status !== 'running') n++;
-  return n;
-}
-
 export function DonePane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]; onOpenFile: (p: string) => void; onOpenChat: (id: string) => void }) {
   const auto = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   const rows: { c: ToolCard; sid: string; title: string; at: number }[] = [];
@@ -142,37 +133,6 @@ export function DonePane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]
 const EVERY_KEY: Record<Every, 'agentWinEveryManual' | 'agentWinEveryOpen' | 'agentWinEvery15' | 'agentWinEvery60' | 'agentWinEveryDay'> = {
   manual: 'agentWinEveryManual', onOpen: 'agentWinEveryOpen', '15m': 'agentWinEvery15', '1h': 'agentWinEvery60', daily: 'agentWinEveryDay',
 };
-/** Ajana istemi yeni bir sohbette gönderir; onay/otonomi kuralları AIAssistant'ta aynen geçerlidir. */
-export const sendToAgent = (prompt: string) => window.dispatchEvent(new CustomEvent('nova:ai-send', { detail: prompt }));
-
-/** Zamanı gelen otomasyonları, ajan boştayken ve klasör açıkken tek tek çalıştırır (yalnız pencere açıkken). */
-export function useAutomationScheduler(hasWorkspace: boolean) {
-  const busy = useRef(false);
-  const ran = useRef(new Set<string>());
-  const first = useRef(true);
-  useEffect(() => {
-    const onState = (e: Event) => { busy.current = !!(e as CustomEvent<{ busy: boolean }>).detail?.busy; };
-    window.addEventListener('nova:ai-mode-state', onState);
-    return () => window.removeEventListener('nova:ai-mode-state', onState);
-  }, []);
-  useEffect(() => {
-    if (!hasWorkspace) return;
-    const tick = () => {
-      if (busy.current) return;
-      const a = dueAutomation(Date.now(), first.current, ran.current);
-      first.current = false;
-      if (!a) return;
-      ran.current.add(a.id);
-      busy.current = true; // ajanın durum olayı gelene dek ikinci bir çalıştırma başlamasın
-      markRun(a.id, 'auto');
-      sendToAgent(a.prompt);
-    };
-    const first1 = window.setTimeout(tick, 4000);
-    const iv = window.setInterval(tick, 30_000);
-    return () => { window.clearTimeout(first1); window.clearInterval(iv); };
-  }, [hasWorkspace]);
-}
-
 const field = 'w-full rounded-md bg-nv-input/60 border border-white/[0.08] px-2 text-[12.5px] text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-indigo-400/60';
 
 const EVERY_ICON: Record<Every, typeof Clock> = { manual: Play, onOpen: Zap, '15m': Clock, '1h': Clock, daily: CalendarClock };
@@ -330,18 +290,6 @@ export function AutomationsPane({ hasWorkspace }: { hasWorkspace: boolean }) {
 }
 
 // ---------------------------------------------------------------- Tarayıcı
-/** Yalnız yerel geliştirme adresleri (CSP `frame-src` ile de sınırlı). Geçersizse null. */
-export function localUrlOf(raw: string): string | null {
-  const s = raw.trim();
-  if (!s || s.length > 300) return null;
-  try {
-    const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(s) ? s : `http://${s}`);
-    if (u.protocol !== 'http:' || u.username || u.password) return null;
-    if (u.hostname !== 'localhost' && u.hostname !== '127.0.0.1') return null;
-    return u.href;
-  } catch { return null; }
-}
-
 export function BrowserPane({ suggested }: { suggested: string }) {
   const [input, setInput] = useState('');
   const [url, setUrl] = useState('');

@@ -81,7 +81,7 @@ ok(/aria-expanded=\{open\}/.test(rail) && /aria-controls=\{bodyId\}/.test(rail) 
 ok(/try \{[^}]*localStorage/.test(rail), 'RailSection: depolama kapalıysa çökmez');
 const aw = read('src/components/AgentWindow.tsx');
 ok((aw.match(/<RailSection /g) || []).length === 2 && /storageKey="nova\.agentWin\.chatsOpen"/.test(aw) && /storageKey="nova\.agentWin\.doneOpen"/.test(aw), 'AgentWindow: Sohbetler ve Biten işlemler açılır/kapanır');
-ok(/countFinishedTools\(chats\)/.test(aw) && /export function countFinishedTools/.test(read('src/components/AgentSidePanes.tsx')), 'Biten işlem sayısı rozeti');
+ok(/countFinishedTools\(chats\)/.test(aw) && /export function countFinishedTools/.test(read('src/services/agentPaneUtils.ts')), 'Biten işlem sayısı rozeti');
 
 // ---------- Metinler ----------
 const txt = read('src/i18n/uiTextAi.ts');

@@ -106,9 +106,9 @@
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
-| `src/components/AgentSidePanes.tsx` | 456 |
-| `src/components/AgentTerminal.tsx` | 390 |
-| `src/components/AgentWindow.tsx` | 538 |
+| `src/components/AgentSidePanes.tsx` | 404 |
+| `src/components/AgentTerminal.tsx` | 262 |
+| `src/components/AgentWindow.tsx` | 540 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -181,7 +181,9 @@
 |---|---|
 | `src/services/SettingsContext.tsx` | 255 |
 | `src/services/agentAutomations.ts` | 122 |
+| `src/services/agentPaneUtils.ts` | 59 |
 | `src/services/agentPlugins.ts` | 267 |
+| `src/services/agentTerminals.ts` | 132 |
 | `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 254 |
 | `src/services/aiCommitButton.ts` | 61 |

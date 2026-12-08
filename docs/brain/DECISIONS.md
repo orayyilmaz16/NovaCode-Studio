@@ -621,3 +621,6 @@ Karar: şema tek düğme yerine iki bağımsız etkileşimli karta bölündü; g
 
 ## 08.12.2026 — CSS bütçesi 180 → 220 KB
 Karar: `MAX_CSS_KB` varsayılanı 220 KB (`check-bundle.mjs`, `health-monitor.mjs`). Gerekçe: Agent Window yenilemesi (`au-*`, `rs-*`, `aw-new/nav`) ~12 KB CSS ekledi; paket 176 → 188 KB çıkınca PR #400 bütçe kapısında kaldı. Stil sınıfları tek düzen ve jetonlu olduğu için kırpmak yerine bütçe yükseltildi (önceki yükseltmelerle aynı yol). Geri dönüş: değeri 180'e çekip CSS'i sadeleştir.
+
+## 08.12.2026 — Bileşen dosyalarında yalnız bileşen dışa aktarımı
+Karar: `AgentSidePanes.tsx` ve `AgentTerminal.tsx` içindeki hook/yardımcılar `src/services/agentPaneUtils.ts` ve `agentTerminals.ts`'e taşındı. Gerekçe: geliştirme sunucusu "Could not Fast Refresh (countFinishedTools / useAgentTerminals export is incompatible)" uyarısı veriyor, her düzenlemede tam yenileme yapıyordu. Davranış değişmedi.

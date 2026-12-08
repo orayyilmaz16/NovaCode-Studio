@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Geliştirme sırasında sıcak yenileme:** Agent Window dosyaları düzenlenirken "Could not Fast Refresh" uyarısı ve tam yenileme kalktı; hook ve yardımcılar ayrı dosyalara taşındı (davranış aynı).
 - [fix] **Ayrı Agent Window'da "Yan panele al" kaldırıldı:** Düğme pencereyi kapattığı için kafa karıştırıyordu; ayrı pencerede yalnız sağ yan çubuğu aç/kapat düğmesi kalır. Yan panele alma, ana penceredeki yüzen Agent Window'da sürer.
 - [fix] **Sohbetler ve Biten işlemler hover boşluğu:** Satırın üzerine gelince kenarda kalan boş şerit kaldırıldı; hover zemini kartın tamamını doldurur.
 - [improve] **Otomasyonlar ekranı yenilendi:** Kart listesi, kaydıraçlı açma/kapama, çalıştırınca onay işareti, silerken yumuşak çıkış, kayarak açılan yeni otomasyon formu (karakter sayacı, sıklık seçimi çipleri, Esc ile kapanır) ve simgeli şablon kartları. Hareket azaltma ve açık tema desteklenir.
@@ -14,6 +15,7 @@
 
 ### en
 
+- [improve] **Hot refresh during development:** Editing Agent Window files no longer triggers the "Could not Fast Refresh" warning and full reload; hooks and helpers moved to separate files (behavior unchanged).
 - [fix] **Removed "Dock to side panel" in the standalone Agent Window:** The button closed the window, which was confusing; the standalone window now has only the right sidebar toggle. Docking still works in the floating Agent Window of the main window.
 - [fix] **Chats and Finished actions hover gap:** Removed the empty strip left at the edge when hovering a row; the hover fill now spans the full card.
 - [improve] **Automations screen redesigned:** Card list, animated on/off switch, check mark after running, soft exit on delete, a sliding new-automation form (character counters, frequency chips, closes with Esc) and icon template cards. Reduced motion and light theme supported.

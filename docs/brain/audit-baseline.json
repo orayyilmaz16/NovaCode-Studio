@@ -92,11 +92,6 @@
    "sev": "düşük"
   },
   {
-   "k": "PERF-LS-WRITE|src/components/AgentTerminal.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
    "k": "PERF-LS-WRITE|src/components/AgentWindow.tsx",
    "n": 1,
    "sev": "düşük"
@@ -154,6 +149,11 @@
   {
    "k": "PERF-LS-WRITE|src/services/agentPlugins.ts",
    "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/agentTerminals.ts",
+   "n": 1,
    "sev": "düşük"
   },
   {
@@ -357,7 +357,7 @@
    "sev": "düşük"
   },
   {
-   "k": "SEC-HTTP|src/components/AgentSidePanes.tsx",
+   "k": "SEC-HTTP|src/services/agentPaneUtils.ts",
    "n": 1,
    "sev": "düşük"
   },
