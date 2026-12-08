@@ -655,6 +655,57 @@ export const AGENT_WIN_TEXT = {
   chatPrefNormal: {
     tr: "Normal", en: "Normal", de: "Normal", ru: "Обычно", ar: "عادي", es: "Normal", fr: "Normal", az: "Normal",
   },
+  agentWinTermMore: {
+    tr: "Diğer işlemler", en: "More actions", de: "Weitere Aktionen", ru: "Ещё", ar: "المزيد", es: "Más acciones", fr: "Plus d’actions", az: "Daha çox əməliyyat",
+  },
+  agentWinTermPrevCmd: {
+    tr: "Önceki komuta kaydır", en: "Scroll to Previous Command", de: "Zum vorherigen Befehl scrollen", ru: "К предыдущей команде", ar: "التمرير إلى الأمر السابق", es: "Ir al comando anterior", fr: "Aller à la commande précédente", az: "Əvvəlki komandaya sürüşdür",
+  },
+  agentWinTermNextCmd: {
+    tr: "Sonraki komuta kaydır", en: "Scroll to Next Command", de: "Zum nächsten Befehl scrollen", ru: "К следующей команде", ar: "التمرير إلى الأمر التالي", es: "Ir al comando siguiente", fr: "Aller à la commande suivante", az: "Növbəti komandaya sürüşdür",
+  },
+  agentWinTermClear: {
+    tr: "Terminali temizle", en: "Clear Terminal", de: "Terminal leeren", ru: "Очистить терминал", ar: "مسح الطرفية", es: "Borrar terminal", fr: "Effacer le terminal", az: "Terminalı təmizlə",
+  },
+  agentWinTermRunFile: {
+    tr: "Etkin dosyayı çalıştır", en: "Run Active File", de: "Aktive Datei ausführen", ru: "Запустить активный файл", ar: "تشغيل الملف النشط", es: "Ejecutar archivo activo", fr: "Exécuter le fichier actif", az: "Aktiv faylı işlət",
+  },
+  agentWinTermRunSel: {
+    tr: "Seçili metni çalıştır", en: "Run Selected Text", de: "Ausgewählten Text ausführen", ru: "Выполнить выделенный текст", ar: "تشغيل النص المحدد", es: "Ejecutar texto seleccionado", fr: "Exécuter le texte sélectionné", az: "Seçilmiş mətni işlət",
+  },
+  agentWinTermDictStart: {
+    tr: "Dikteyi başlat", en: "Start Dictation", de: "Diktat starten", ru: "Начать диктовку", ar: "بدء الإملاء", es: "Iniciar dictado", fr: "Démarrer la dictée", az: "Diktəyə başla",
+  },
+  agentWinTermDictStop: {
+    tr: "Dikteyi durdur", en: "Stop Dictation", de: "Diktat beenden", ru: "Остановить диктовку", ar: "إيقاف الإملاء", es: "Detener dictado", fr: "Arrêter la dictée", az: "Diktəni dayandır",
+  },
+  agentWinTermRecentDir: {
+    tr: "Son klasöre git…", en: "Go to Recent Directory…", de: "Zu zuletzt verwendetem Ordner…", ru: "Перейти в недавнюю папку…", ar: "الانتقال إلى مجلد حديث…", es: "Ir a directorio reciente…", fr: "Aller au dossier récent…", az: "Son qovluğa keç…",
+  },
+  agentWinTermRecentCmd: {
+    tr: "Son komutu çalıştır…", en: "Run Recent Command…", de: "Letzten Befehl ausführen…", ru: "Выполнить недавнюю команду…", ar: "تشغيل أمر حديث…", es: "Ejecutar comando reciente…", fr: "Exécuter la commande récente…", az: "Son komandanı işlət…",
+  },
+  agentWinTermNoFile: {
+    tr: "Çalıştırılabilir etkin dosya yok (editörde bir dosya açık olmalı)", en: "No runnable active file (open a file in the editor)", de: "Keine ausführbare aktive Datei (Datei im Editor öffnen)", ru: "Нет активного файла для запуска (откройте файл в редакторе)", ar: "لا يوجد ملف نشط قابل للتشغيل (افتح ملفًا في المحرر)", es: "No hay archivo activo ejecutable (abre un archivo en el editor)", fr: "Aucun fichier actif exécutable (ouvrez un fichier dans l’éditeur)", az: "İşlədilə bilən aktiv fayl yoxdur (redaktorda fayl açın)",
+  },
+  agentWinTermNoSel: {
+    tr: "Terminalde metin seçili değil", en: "No text selected in the terminal", de: "Kein Text im Terminal ausgewählt", ru: "В терминале нет выделенного текста", ar: "لا يوجد نص محدد في الطرفية", es: "No hay texto seleccionado en el terminal", fr: "Aucun texte sélectionné dans le terminal", az: "Terminalda seçilmiş mətn yoxdur",
+  },
+  agentWinTermNoMic: {
+    tr: "Dikte yalnız masaüstü uygulamasında", en: "Dictation is desktop app only", de: "Diktat nur in der Desktop-App", ru: "Диктовка только в настольном приложении", ar: "الإملاء متاح في تطبيق سطح المكتب فقط", es: "Dictado solo en la app de escritorio", fr: "Dictée uniquement dans l’application de bureau", az: "Diktə yalnız masaüstü tətbiqində",
+  },
+  agentWinTermNoTerm: {
+    tr: "Açık terminal yok", en: "No open terminal", de: "Kein offenes Terminal", ru: "Нет открытого терминала", ar: "لا توجد طرفية مفتوحة", es: "No hay terminal abierto", fr: "Aucun terminal ouvert", az: "Açıq terminal yoxdur",
+  },
+  agentWinTermNoRecent: {
+    tr: "Kayıt yok", en: "Nothing recent", de: "Nichts Neues", ru: "Пока пусто", ar: "لا شيء حديث", es: "Nada reciente", fr: "Rien de récent", az: "Qeyd yoxdur",
+  },
+  agentWinTermDockSide: {
+    tr: "Yana al", en: "Move to side", de: "Seitlich andocken", ru: "Переместить вбок", ar: "نقل إلى الجانب", es: "Mover al lateral", fr: "Placer sur le côté", az: "Yana keçir",
+  },
+  agentWinTermDockBottom: {
+    tr: "Alta al", en: "Move to bottom", de: "Nach unten andocken", ru: "Переместить вниз", ar: "نقل إلى الأسفل", es: "Mover abajo", fr: "Placer en bas", az: "Aşağı keçir",
+  },
 } satisfies Record<string, Dict>;
 
 export type AgentWinTextKey = keyof typeof AGENT_WIN_TEXT;

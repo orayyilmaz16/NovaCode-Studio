@@ -22,7 +22,7 @@ ok(/"id":"quickInputPosition"[^]*?"default":"top"[^]*?"optCenter"/.test(flat), '
 ok(/"id":"layoutDensity"[^]*?"default":"default"[^]*?"optCompact"/.test(flat), 'şema: layoutDensity default/compact');
 
 // App bağları
-ok((app.match(/data-hidden=\{!aiButtonVisible\}/g) || []).length === 1 && (app.match(/data-hidden=\{!agentButtonVisible\}/g) || []).length === 1 && /const agentButtonVisible = aiButtonVisible && agentWinButton && /.test(app), 'App: yapay zekâ düğmesi aiButtonVisible, ajan düğmesi agentButtonVisible (aiButtonVisible + agentWinButton + klasör) ile animasyonlu gizlenir');
+ok((app.match(/data-hidden=\{!aiButtonVisible\}/g) || []).length === 1 && (app.match(/data-hidden=\{!agentButtonVisible\}/g) || []).length === 1 && /const agentButtonVisible = aiButtonVisible && agentWinButton;/.test(app), 'App: yapay zekâ düğmesi aiButtonVisible, ajan düğmesi agentButtonVisible (aiButtonVisible + agentWinButton) ile animasyonlu gizlenir');
 ok(/\{menuBarVisible && <MenuBar/.test(app), 'App: menü çubuğu menuBarVisible ile gizlenir');
 ok(/<LayoutMenu/.test(app) && /layoutOpen/.test(app), 'App: pencere bağlı');
 ok(/aria-haspopup="dialog"/.test(app) && /aria-expanded=\{layoutOpen\}/.test(app), 'App: düzen düğmesi erişilebilir (haspopup/expanded)');

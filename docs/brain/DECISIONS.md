@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (Terminal "…" menüsü; komut geçmişi tutulmaz)
+Kurucu isteği: VS Code terminal "…" menüsü özellikleri + yana genişleyen terminal. Karar: "Son komutu çalıştır" yazılan tuşlardan değil ajan araç kartlarından beslenir (terminalde yazılan parola/gizli bilgi kaydolmasın; KVKK/gizlilik). "Seçili metni çalıştır" terminal seçimini çalıştırır; "Etkin dosyayı çalıştır" yalnız editör etkin dosyası varken (ayrı Agent Window'da pasif, nedeni ipucunda). Yan konum varsayılan değil, kullanıcı seçer ve hatırlanır.
+
 ## 08.12.2026 (Agent Window ayrık kart düzeni; yansıma = düz kenar vurgusu)
 Kurucu isteği: Agent Window daha yuvarlak, koyu gri, ayrılabilir paneller; animasyon, geçiş, yansıma. Karar: paneller ayrı kartlar (`--aw-r` 14 px, kabuk 18 px, koyu gri zemin `--aw-bg`), hareket mevcut jetonlarla (`--dur-*`, `--stagger`, `--ease-out-soft`), yansıma yalnız kartın üst kenarında düz açık çizgi (`--aw-edge`). Neden: 18.11.2026 kararı (düz yüzey, degrade yok, tek katman gölge) korunur. Gerçek degrade/parlama efekti istenirse bu kararı geri alan yeni kayıt gerekir.
 ## 08.12.2026 (Özelleştirmeler penceresi; yalnız gerçek veri)

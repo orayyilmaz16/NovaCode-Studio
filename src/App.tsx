@@ -2892,6 +2892,7 @@ export function App() {
             changes={gitStatus.files ?? []}
             git={gitStatus}
             onRemoteOpened={applyWorkspace}
+            runTarget={activeView?.path ? { path: activeView.path, language: activeView.language } : null}
             files={files}
             onOpenFile={(p) => { setAgentOpen(false); void openFileAt(/^([a-zA-Z]:|[\/])/.test(p) ? p : `${currentRootPath}/${p}`); }}
           >

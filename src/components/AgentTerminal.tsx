@@ -1,9 +1,16 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Columns2, Loader2, Maximize2, Minimize2, Plus, RotateCw, ScrollText, SquareTerminal, GitBranch, Trash2, X, XCircle } from 'lucide-react';
-import { t } from '../i18n/uiText';
+import { Check, ChevronDown, Columns2, Ellipsis, Loader2, Maximize2, Minimize2, PanelBottom, PanelRight, Plus, RotateCw, ScrollText, SquareTerminal, GitBranch, Trash2, X, XCircle } from 'lucide-react';
+import { t, getUiLang } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
+import '../i18n/uiTextAi';
 import { dropPty, pushPtyData, tapPty } from '../services/ptyBus';
-import { PopupMenu } from './Menu';
+import { PopupMenu, type MenuItem } from './Menu';
+import type { PtyHandle } from './PtyView';
+import { useSettingsGetter } from '../services/SettingsContext';
+import { useDictation } from '../services/useDictation';
+import { getRecentFolders } from '../services/recentFolders';
+import { runCommandFor } from '../services/terminalBridge';
+import { buildTerminalMenu, cdCommand, recentCommands, selectionToCommand, type TermMenuDisabled, type TermMenuId } from '../services/terminalMenu';
 import type { AiSession, ToolCard } from '../services/aiClient';
 
 // Agent Window alt terminal çekmecesi (VS Code paneli gibi): Terminal ve Çıktı sekmeleri; çoklu oturum, yan yana bölme,
@@ -172,12 +179,35 @@ function OutputView({ chats }: { chats: AiSession[] }) {
   );
 }
 
-interface DockProps { root: string; term: AgentTerm; chats: AiSession[]; open: boolean; maxed: boolean; onMax: () => void; onClose: () => void }
+interface DockProps {
+  root: string; term: AgentTerm; chats: AiSession[]; open: boolean; maxed: boolean; onMax: () => void; onClose: () => void;
+  /** Terminal sağ yan sütunda mı (yana genişler) yoksa altta mı. */
+  side?: boolean;
+  onToggleSide?: () => void;
+  /** Etkin editör dosyası (Etkin dosyayı çalıştır için); ayrı Agent Window'da yoktur. */
+  runTarget?: { path: string; language?: string } | null;
+}
 
-export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose }: DockProps) {
+const WHY: Record<TermMenuDisabled, 'agentWinTermNoFile' | 'agentWinTermNoSel' | 'agentWinTermNoMic' | 'agentWinTermNoTerm'> = {
+  noFile: 'agentWinTermNoFile', noSelection: 'agentWinTermNoSel', noMic: 'agentWinTermNoMic', noTerminal: 'agentWinTermNoTerm',
+};
+const LABEL: Record<Exclude<TermMenuId, 'dictation'>, 'agentWinTermPrevCmd' | 'agentWinTermNextCmd' | 'agentWinTermClear' | 'agentWinTermRunFile' | 'agentWinTermRunSel' | 'agentWinTermRecentDir' | 'agentWinTermRecentCmd'> = {
+  prevCmd: 'agentWinTermPrevCmd', nextCmd: 'agentWinTermNextCmd', clear: 'agentWinTermClear', runFile: 'agentWinTermRunFile', runSel: 'agentWinTermRunSel', recentDir: 'agentWinTermRecentDir', recentCmd: 'agentWinTermRecentCmd',
+};
+const baseName = (p: string) => p.replace(/[\\/]+$/, '').split(/[\\/]/).pop() || p;
+
+export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, side = false, onToggleSide, runTarget }: DockProps) {
   const { groups, gid, available, profiles, shell } = term;
+  const api = typeof window !== 'undefined' ? window.electronAPI?.pty : undefined;
+  const getSettings = useSettingsGetter();
   const [tab, setTab] = useState<'term' | 'out'>('term');
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const [pop, setPop] = useState<{ x: number; y: number; items: MenuItem[] } | null>(null);
+  const [notice, setNotice] = useState('');
+  const handles = useRef(new Map<string, PtyHandle>());
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const onReady = useCallback((id: string, h: PtyHandle | null) => { if (h) handles.current.set(id, h); else handles.current.delete(id); }, []);
+  const flash = useCallback((m: string) => { setNotice(m); window.setTimeout(() => setNotice((cur) => (cur === m ? '' : cur)), 3500); }, []);
   // Açılınca hiç oturum yoksa varsayılan profille bir terminal başlat
   useEffect(() => { if (open && root && available && groups.length === 0) term.add(); }, [open, root, available, groups.length, term]);
 
@@ -188,6 +218,82 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose }:
     </button>
   );
   const cur = groups.find((g) => g.gid === gid);
+  const activePane = cur ? (cur.panes.find((p) => p.id === cur.active) ?? cur.panes[0]) : undefined;
+  const live = !!activePane && activePane.state === 'running';
+  const handleOf = () => (activePane ? handles.current.get(activePane.id) : undefined);
+
+  // Etkin terminale yazar (enter=true: satırı çalıştırır). Çok satırlı metin satır sonlarıyla gönderilir.
+  const send = (text: string, enter: boolean) => {
+    if (!activePane || !live || !api) return;
+    void api.write(activePane.id, (enter ? text.replace(/\r?\n/g, '\r') + '\r' : text));
+    handleOf()?.focus();
+  };
+
+  const dictation = useDictation({
+    lang: getSettings().aiDictationLang === 'auto' ? 'auto' : getUiLang(),
+    model: getSettings().aiDictationModel ? String(getSettings().aiDictationModel) : undefined,
+    onText: (text) => send(text, false), // dikte yalnız yazar; Enter'ı kullanıcı basar
+    onError: (code) => flash(code === 'mic' ? t('aiMicDenied') : code === 'no-whisper' ? t('aiVoiceNeedsKey') : t('aiErrGeneric')),
+  });
+
+  const runCmd = runTarget?.path ? (() => {
+    const rs = getSettings();
+    return runCommandFor(runTarget.path, runTarget.language, { node: String(rs.runCommandNode || ''), ts: String(rs.runCommandTs || ''), python: String(rs.runCommandPython || ''), go: String(rs.runCommandGo || ''), php: String(rs.runCommandPhp || '') });
+  })() : null;
+
+  const anchor = () => { const r = moreRef.current?.getBoundingClientRect(); return r ? { x: Math.max(8, r.right - 230), y: r.bottom + 4 } : { x: 80, y: 80 }; };
+
+  const openDirMenu = async () => {
+    const at = anchor();
+    const recent = await getRecentFolders(true);
+    const dirs = [...(root ? [root] : []), ...recent.map((f) => f.path).filter((d) => d !== root)].slice(0, 9);
+    const items: MenuItem[] = dirs.map((d) => {
+      const cmd = cdCommand(activePane?.shell ?? shell, d);
+      return { label: baseName(d), shortcut: undefined, disabled: !cmd, hint: d, onClick: () => { if (cmd) send(cmd, true); } };
+    });
+    setPop({ ...at, items: items.length ? items : [{ label: t('agentWinTermNoRecent'), disabled: true }] });
+  };
+
+  const openCmdMenu = () => {
+    const at = anchor();
+    const cmds = recentCommands(chats);
+    setPop({ ...at, items: cmds.length ? cmds.map((c) => ({ label: c.length > 60 ? c.slice(0, 59) + '…' : c, hint: c, onClick: () => send(c, true) })) : [{ label: t('agentWinTermNoRecent'), disabled: true }] });
+  };
+
+  const runItem = (id: TermMenuId) => {
+    const h = handleOf();
+    switch (id) {
+      case 'prevCmd': h?.scrollToCommand('prev'); break;
+      case 'nextCmd': h?.scrollToCommand('next'); break;
+      case 'clear': h?.clear(); h?.focus(); break;
+      case 'runFile': if (runCmd) send(runCmd, true); break;
+      case 'runSel': { const c = selectionToCommand(h?.getSelection() ?? ''); if (c) send(c, true); break; }
+      case 'dictation': if (dictation.state === 'recording') dictation.stop(); else void dictation.start(); break;
+      case 'recentDir': void openDirMenu(); break;
+      case 'recentCmd': openCmdMenu(); break;
+    }
+  };
+
+  const openMore = () => {
+    const at = anchor();
+    const model = buildTerminalMenu({ hasTerminal: live, canRunFile: !!runCmd, hasSelection: !!handleOf()?.getSelection(), canDictate: !!window.electronAPI?.ai, dictating: dictation.state === 'recording' });
+    const items: MenuItem[] = [];
+    for (const it of model) {
+      if (it.separatorBefore) items.push({ separator: true });
+      const label = it.id === 'dictation' ? t(it.active ? 'agentWinTermDictStop' : 'agentWinTermDictStart') : t(LABEL[it.id]);
+      items.push({ label, shortcut: it.shortcut, disabled: !!it.disabled, hint: it.disabled ? t(WHY[it.disabled]) : undefined, onClick: () => runItem(it.id) });
+    }
+    setPop({ ...at, items });
+  };
+
+  // Ctrl+G: son klasöre git; Ctrl+Alt+R: son komutu çalıştır (terminal odaktayken de çalışır)
+  const onKeys = (e: React.KeyboardEvent) => {
+    if (tab !== 'term' || !live || e.shiftKey || e.metaKey) return;
+    const k = e.key.toLowerCase();
+    if (e.ctrlKey && !e.altKey && k === 'g') { e.preventDefault(); e.stopPropagation(); void openDirMenu(); }
+    else if (e.ctrlKey && e.altKey && k === 'r') { e.preventDefault(); e.stopPropagation(); openCmdMenu(); }
+  };
+
   const profileItems = [
     ...profiles.map((p) => ({ label: p.label, icon: shellIcon(p.id), onClick: () => { setTab('term'); term.add(p.id); } })),
     { separator: true as const },
@@ -196,8 +302,8 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose }:
   ];
 
   return (
-    <div className="h-full min-h-0 flex flex-col">
-      <div className="flex items-center ps-1 pe-1.5 shrink-0 border-b border-white/[0.08]" role="tablist">
+    <div className="relative h-full min-h-0 flex flex-col" onKeyDownCapture={onKeys}>
+      <div className="flex items-center ps-1 pe-1.5 shrink-0 border-b border-white/[0.08] overflow-x-auto" role="tablist">
         {tabBtn('term', t('agentWinTerminal'), SquareTerminal)}
         {tabBtn('out', t('agentWinTermOutput'), ScrollText)}
         <span className="flex-1" />
@@ -207,9 +313,11 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose }:
             <button type="button" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMenu({ x: r.left - 140, y: r.bottom + 4 }); }} title={t('agentWinTermProfiles')} aria-label={t('agentWinTermProfiles')} className={`${hdrBtn} -ms-1.5 w-5`}><ChevronDown size={13} /></button>
             <button type="button" onClick={term.split} disabled={!cur || cur.panes.length >= MAX_SPLIT} title={t('agentWinTermSplit')} aria-label={t('agentWinTermSplit')} className={hdrBtn}><Columns2 size={14} /></button>
             <button type="button" onClick={() => term.closeGroup(gid)} disabled={!cur} title={t('agentWinTermKill')} aria-label={t('agentWinTermKill')} className={hdrBtn}><Trash2 size={14} /></button>
+            <button ref={moreRef} type="button" onClick={openMore} title={t('agentWinTermMore')} aria-label={t('agentWinTermMore')} aria-haspopup="menu" className={hdrBtn}><Ellipsis size={14} /></button>
             <span className="w-px h-4 mx-1 bg-white/10" aria-hidden />
           </>
         )}
+        {onToggleSide && <button type="button" onClick={onToggleSide} title={side ? t('agentWinTermDockBottom') : t('agentWinTermDockSide')} aria-label={side ? t('agentWinTermDockBottom') : t('agentWinTermDockSide')} className={hdrBtn}>{side ? <PanelBottom size={13} /> : <PanelRight size={13} />}</button>}
         <button type="button" onClick={onMax} title={maxed ? t('agentWinTermRestore') : t('agentWinTermMax')} aria-label={maxed ? t('agentWinTermRestore') : t('agentWinTermMax')} className={hdrBtn}>{maxed ? <Minimize2 size={13} /> : <Maximize2 size={13} />}</button>
         <button type="button" onClick={onClose} title={t('wcClose')} aria-label={t('wcClose')} className={hdrBtn}><X size={14} /></button>
       </div>
@@ -229,7 +337,7 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose }:
                       {p.state === 'starting' && <div className="flex items-center gap-2 px-3 py-2 text-[12px] text-zinc-500"><Loader2 size={13} className="animate-spin" />{t('agentWinTermStarting')}</div>}
                       {(p.state === 'running' || p.state === 'exited') && (
                         <Suspense fallback={null}>
-                          <PtyView id={p.id} cwd={root} active={shown && g.active === p.id} fontSize={12.5} lineHeight={1.2} cursor="bar" scrollback={5000} />
+                          <PtyView id={p.id} cwd={root} active={shown && g.active === p.id} fontSize={12.5} lineHeight={1.2} cursor="bar" scrollback={5000} onReady={onReady} />
                         </Suspense>
                       )}
                       {(p.state === 'exited' || p.state === 'failed') && (
@@ -251,7 +359,7 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose }:
         )}
         {tab === 'out' && <div className="flex-1 min-w-0 overflow-y-auto aw-term-in"><OutputView chats={chats} /></div>}
         {tab === 'term' && groups.length > 1 && (
-          <ul className="w-40 shrink-0 overflow-y-auto border-s border-white/[0.08] py-1" aria-label={t('agentWinTerminal')}>
+          <ul className={`${side ? 'w-32' : 'w-40'} shrink-0 overflow-y-auto border-s border-white/[0.08] py-1`} aria-label={t('agentWinTerminal')}>
             {groups.map((g) => {
               const p = g.panes.find((x) => x.id === g.active) ?? g.panes[0];
               return (
@@ -270,6 +378,12 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose }:
         )}
       </div>
       {menu && <PopupMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)} items={profileItems} />}
+      {pop && <PopupMenu x={pop.x} y={pop.y} onClose={() => setPop(null)} items={pop.items} />}
+      {(notice || dictation.state !== 'idle') && (
+        <div role="status" className="absolute bottom-2 start-3 z-10 max-w-[80%] truncate rounded-md border border-white/[0.1] bg-nv-side/95 px-2.5 py-1 text-[11.5px] text-zinc-300">
+          {notice || (dictation.state === 'recording' ? t('agentWinTermDictStop') : '…')}
+        </div>
+      )}
     </div>
   );
 }

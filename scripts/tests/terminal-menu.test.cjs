@@ -1,0 +1,110 @@
+// Terminal "…" menüsü ve yana/alta konum testi: saf mantık (terminalMenu.ts) derlenip çalıştırılır; arayüz bağlantıları sözleşme olarak denetlenir.
+// Çalıştırma: node scripts/tests/terminal-menu.test.cjs
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+let fails = 0;
+const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), m, `beklenen ${JSON.stringify(b)}, gelen ${JSON.stringify(a)}`);
+const root = path.join(__dirname, '..', '..');
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
+const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
+
+(async () => {
+  // TypeScript 7'nin JS API'si yok; projede olan rolldown'un oxc dönüştürücüsü tipleri siler.
+  const { transformSync } = await import('rolldown/experimental');
+  const out = transformSync('terminalMenu.ts', read('src/services/terminalMenu.ts'), { lang: 'ts' });
+  const js = out.code.replace(/^export \{[^}]*\};?$/gm, '').replace(/^export (const|function) /gm, '$1 ')
+    + '\nmodule.exports = { buildTerminalMenu, pickCommandLine, recentCommands, cdCommand, selectionToCommand };';
+  const mod = { exports: {} };
+  vm.runInNewContext(js, { module: mod, exports: mod.exports });
+  const { buildTerminalMenu, pickCommandLine, recentCommands, cdCommand, selectionToCommand } = mod.exports;
+
+  // ---------- Menü modeli ----------
+  const all = { hasTerminal: true, canRunFile: true, hasSelection: true, canDictate: true, dictating: false };
+  eq(buildTerminalMenu(all).map((i) => i.id), ['prevCmd', 'nextCmd', 'clear', 'runFile', 'runSel', 'dictation', 'recentDir', 'recentCmd'], 'VS Code terminal menüsündeki 8 işlem sırasıyla');
+  eq(buildTerminalMenu(all).filter((i) => i.separatorBefore).map((i) => i.id), ['runFile', 'recentDir'], 'ayırıcılar: dosya/seçim grubu ve son klasör/komut grubu öncesi');
+  ok(buildTerminalMenu(all).every((i) => !i.disabled), 'her koşul varken hiçbir satır pasif değil');
+  const sc = Object.fromEntries(buildTerminalMenu(all).filter((i) => i.shortcut).map((i) => [i.id, i.shortcut]));
+  eq(sc, { prevCmd: 'Ctrl+↑', nextCmd: 'Ctrl+↓', recentDir: 'Ctrl+G', recentCmd: 'Ctrl+Alt+R' }, 'kısayol etiketleri VS Code ile aynı');
+  const dis = (ctx, id) => buildTerminalMenu({ ...all, ...ctx }).find((i) => i.id === id).disabled;
+  ok(dis({ hasTerminal: false }, 'clear') === 'noTerminal' && buildTerminalMenu({ ...all, hasTerminal: false }).every((i) => i.disabled === 'noTerminal'), 'terminal yoksa tüm satırlar pasif (noTerminal)');
+  ok(dis({ canRunFile: false }, 'runFile') === 'noFile', 'çalıştırılabilir dosya yoksa "Etkin dosyayı çalıştır" pasif (noFile)');
+  ok(dis({ hasSelection: false }, 'runSel') === 'noSelection', 'seçim yoksa "Seçili metni çalıştır" pasif (noSelection)');
+  ok(dis({ canDictate: false }, 'dictation') === 'noMic', 'dikte yoksa pasif (noMic)');
+  ok(dis({ hasTerminal: false, canRunFile: false }, 'runFile') === 'noTerminal', 'terminal yokluğu diğer nedenden önce gelir');
+  ok(buildTerminalMenu({ ...all, dictating: true }).find((i) => i.id === 'dictation').active === true, 'kayıt sürerken dikte satırı etkin işaretli');
+
+  // ---------- Komutlar arası gezinme ----------
+  const marks = [10, 40, 25, 25, -3, NaN];
+  ok(pickCommandLine(marks, 30, 'prev') === 25, 'prev: görünüm üstünden önceki en yakın komut');
+  ok(pickCommandLine(marks, 30, 'next') === 40, 'next: sonraki en yakın komut');
+  ok(pickCommandLine(marks, 10, 'prev') === null, 'prev: öncesinde komut yoksa null');
+  ok(pickCommandLine(marks, 40, 'next') === null, 'next: sonrasında komut yoksa null (arayüz en alta iner)');
+  ok(pickCommandLine([], 5, 'prev') === null && pickCommandLine([], 5, 'next') === null, 'işaretçi yokken null');
+  ok(pickCommandLine([5, 5, 5], 6, 'prev') === 5, 'yinelenen işaretçiler tek sayılır');
+  ok(pickCommandLine([7], 7, 'prev') === null && pickCommandLine([7], 7, 'next') === null, 'tam görünüm üstündeki komut ne önceki ne sonraki');
+
+  // ---------- Son komutlar ----------
+  const card = (command) => ({ input: { command } });
+  const chat = (updatedAt, ...msgs) => ({ id: String(updatedAt), updatedAt, messages: msgs.map((tools) => ({ tools })) });
+  const chats = [
+    chat(1, [card('npm install')], [card('npm test')]),
+    chat(5, [card('git status')], [card('npm test'), card('  ls -la  ')]),
+  ];
+  eq(recentCommands(chats), ['ls -la', 'npm test', 'git status', 'npm install'], 'en yeni sohbet ve en yeni komut önce; yinelenen atılır; boşluk kırpılır');
+  eq(recentCommands(chats, 2), ['ls -la', 'npm test'], 'en çok max adet');
+  eq(recentCommands([chat(1, [card('a\nrm -rf x')], [card('')], [card('x'.repeat(501))], [{ input: { path: 'f' } }], [{ input: {} }])]), [], 'çok satırlı, boş, çok uzun ve komutsuz kartlar elenir');
+  eq(recentCommands([]), [], 'sohbet yokken boş');
+
+  // ---------- Klasör değiştirme komutu ----------
+  eq(cdCommand('cmd', 'C:\\Users\\a b\\proje'), 'cd /d "C:\\Users\\a b\\proje"', 'cmd: sürücü değiştiren cd /d');
+  eq(cdCommand('powershell', "C:\\Users\\o'neil"), "Set-Location -LiteralPath 'C:\\Users\\o''neil'", 'PowerShell: tek tırnak ikilenir');
+  eq(cdCommand('pwsh', 'D:\\x'), "Set-Location -LiteralPath 'D:\\x'", 'pwsh de PowerShell gibi');
+  eq(cdCommand('gitbash', '/c/proje'), "cd -- '/c/proje'", 'bash: cd -- tek tırnaklı');
+  eq(cdCommand('gitbash', "/tmp/it's"), "cd -- '/tmp/it'\\''s'", 'bash: tek tırnak güvenli kaçırılır');
+  ok(cdCommand('cmd', 'C:\\a"&calc') === null, 'cmd: çift tırnaklı yol reddedilir (enjeksiyon)');
+  ok(cdCommand('powershell', 'C:\\a\nrm -r x') === null && cdCommand('gitbash', '/a\r/b') === null && cdCommand('gitbash', '/a\u0007') === null, 'satır sonu/denetim karakteri reddedilir');
+  ok(cdCommand('cmd', '') === null && cdCommand('cmd', '   ') === null && cdCommand('cmd', 'x'.repeat(1025)) === null, 'boş ve aşırı uzun yol reddedilir');
+  ok(cdCommand('powershell', "a$(calc)'; calc; '") === "Set-Location -LiteralPath 'a$(calc)''; calc; '''", 'PowerShell: tek tırnaklı dizgede $() çalışmaz');
+
+  // ---------- Seçili metin ----------
+  ok(selectionToCommand('  npm run build \r\n') === 'npm run build', 'kırpılır, CRLF → LF');
+  ok(selectionToCommand('a\r\nb') === 'a\nb', 'çok satırlı seçim satırlarını korur');
+  ok(selectionToCommand('   ') === null && selectionToCommand('') === null && selectionToCommand('x'.repeat(4001)) === null && selectionToCommand('a\0b') === null, 'boş/aşırı uzun/NUL içeren seçim reddedilir');
+
+  // ---------- Arayüz bağlantıları ----------
+  const pty = read('src/components/PtyView.tsx');
+  ok(/scrollToCommand/.test(pty) && /getSelection: \(\) => x\.getSelection\(\)/.test(pty), 'PtyView: scrollToCommand ve getSelection');
+  ok(/registerMarker\(0\)/.test(pty) && /MAX_MARKS/.test(pty), 'PtyView: Enter satırı işaretlenir, işaretçi sayısı sınırlı');
+  ok(/attachCustomKeyEventHandler/.test(pty) && /e\.ctrlKey && !e\.altKey && !e\.shiftKey/.test(pty) && /return false/.test(pty), 'PtyView: yalnız Ctrl+↑/↓ yakalanır (kabuk geçmişi ↑/↓ etkilenmez)');
+  const dock = read('src/components/AgentTerminal.tsx');
+  ok(/buildTerminalMenu\(/.test(dock) && /aria-haspopup="menu"/.test(dock), 'AgentTerminal: menü modelden üretilir, aria-haspopup');
+  ok(/k === 'g'/.test(dock) && /e\.altKey && k === 'r'/.test(dock) && /onKeyDownCapture=\{onKeys\}/.test(dock), 'AgentTerminal: Ctrl+G ve Ctrl+Alt+R kısayolları');
+  ok(/useDictation\(/.test(dock) && /onText: \(text\) => send\(text, false\)/.test(dock), 'dikte yalnız yazar, Enter göndermez');
+  ok(/cdCommand\(activePane\?\.shell \?\? shell, d\)/.test(dock) && /recentCommands\(chats\)/.test(dock), 'son klasör kabuğa uygun komutla, son komutlar ajan geçmişinden');
+  ok(/selectionToCommand\(/.test(dock), 'seçili metin temizlenerek çalıştırılır');
+  ok(!/localStorage\.setItem\([^)]*history/i.test(dock), 'yazılan tuşlar/komutlar kaydedilmez (parola sızıntısı riski yok)');
+  ok(/onToggleSide/.test(dock) && /agentWinTermDockSide/.test(dock) && /agentWinTermDockBottom/.test(dock), 'AgentTerminal: yana/alta al düğmesi');
+  const aw = read('src/components/AgentWindow.tsx');
+  ok(/'nova\.aw\.term\.side'/.test(aw) && /aw-term-side/.test(aw) && /\{!termSide && \(/.test(aw) && /\{termSide && \(/.test(aw), 'AgentWindow: yan sütun ve alt çekmece karşılıklı dışlayan, konum hatırlanır');
+  ok((aw.match(/runTarget=\{runTarget\}/g) || []).length === 2, 'AgentWindow: runTarget iki konuma da iletilir');
+  ok(/runTarget=\{activeView\?\.path/.test(read('src/App.tsx')), 'App: etkin editör dosyası terminale verilir');
+  ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(dock), 'AgentTerminal: ham HTML yok');
+
+  // ---------- Metinler ----------
+  const txt = read('src/i18n/uiTextAgentWin.ts');
+  const body = txt.slice(txt.indexOf('export const AGENT_WIN_TEXT = ') + 'export const AGENT_WIN_TEXT = '.length, txt.indexOf('} satisfies')) + '}';
+  const dict = vm.runInNewContext('(' + body + ')');
+  const keys = ['agentWinTermMore', 'agentWinTermPrevCmd', 'agentWinTermNextCmd', 'agentWinTermClear', 'agentWinTermRunFile', 'agentWinTermRunSel', 'agentWinTermDictStart', 'agentWinTermDictStop', 'agentWinTermRecentDir', 'agentWinTermRecentCmd', 'agentWinTermNoFile', 'agentWinTermNoSel', 'agentWinTermNoMic', 'agentWinTermNoTerm', 'agentWinTermNoRecent', 'agentWinTermDockSide', 'agentWinTermDockBottom'];
+  for (const k of keys) {
+    const d = dict[k];
+    const miss = d ? LANGS.filter((l) => typeof d[l] !== 'string' || !d[l].trim()) : LANGS;
+    ok(d && miss.length === 0 && Object.keys(d).length === 8, `${k}: 8 dil dolu`, miss.join());
+  }
+  const used = [...dock.matchAll(/\bt\('(\w+)'\)/g)].map((m) => m[1]);
+  const other = ['uiText', 'uiTextAi', 'uiTextTheme'].map((f) => read('src/i18n/' + f + '.ts')).join(' ');
+  ok(used.every((k) => dict[k] || other.includes('  ' + k + ': {')), 'AgentTerminal: kullanılan tüm anahtarlar tanımlı', used.filter((k) => !dict[k] && !other.includes('  ' + k + ': {')).join());
+
+  console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
+})().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });

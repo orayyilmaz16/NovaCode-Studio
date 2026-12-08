@@ -3,10 +3,20 @@ import { Terminal as XTerm } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
 import { attachPty } from '../services/ptyBus';
+import { pickCommandLine } from '../services/terminalMenu';
 
 // Gerçek terminal görünümü (xterm.js). Gecikmeli yüklenir (ayrı paket parçası); oturumu Terminal.tsx başlatır, burası yalnız çizer ve girdiyi iletir.
 // Renkler uygulamanın --ansi-N değişkenlerinden okunur (koyu/açık tema uyumlu); sabit hex yok.
-export interface PtyHandle { clear: () => void; focus: () => void }
+/** Dışarıdan (terminal menüsü) kullanılan işlemler: temizle, odakla, komutlar arası gez, seçili metni oku. */
+export interface PtyHandle {
+  clear: () => void;
+  focus: () => void;
+  /** Önceki/sonraki komutun satırına kaydırır; sonraki yoksa en alta iner. Kaydırma yapıldıysa true. */
+  scrollToCommand: (dir: 'prev' | 'next') => boolean;
+  getSelection: () => string;
+}
+
+const MAX_MARKS = 500;
 
 interface Props {
   id: string;
@@ -60,7 +70,27 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, fontSize, lineHeight
     doFit();
 
     const detach = attachPty(id, (d) => x.write(d));
-    const dData = x.onData((d) => { void api.write(id, d); });
+    // Komut işaretçileri: Enter'a basılan satır işaretlenir (Ctrl+↑/↓ ile komutlar arası gezinme). Kaydırma tamponundan düşenler atılır.
+    const marks: { line: number; isDisposed: boolean }[] = [];
+    const scrollToCommand = (dir: 'prev' | 'next'): boolean => {
+      for (let i = marks.length - 1; i >= 0; i--) if (marks[i].isDisposed) marks.splice(i, 1);
+      const target = pickCommandLine(marks.map((m) => m.line), x.buffer.active.viewportY, dir);
+      if (target === null) { if (dir === 'next') { x.scrollToBottom(); return true; } return false; }
+      x.scrollToLine(target);
+      return true;
+    };
+    const dData = x.onData((d) => {
+      if (d === '\r') { const m = x.registerMarker(0); if (m) { marks.push(m); if (marks.length > MAX_MARKS) marks.shift(); } }
+      void api.write(id, d);
+    });
+    // Ctrl+↑ / Ctrl+↓ kabuğa gitmez, komutlar arasında gezdirir (kabuk geçmişi için ↑/↓ olduğu gibi çalışır)
+    x.attachCustomKeyEventHandler((e) => {
+      if (e.type === 'keydown' && e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        scrollToCommand(e.key === 'ArrowUp' ? 'prev' : 'next');
+        return false;
+      }
+      return true;
+    });
     const dResize = x.onResize(({ cols, rows }) => { void api.resize(id, cols, rows); });
     void api.resize(id, x.cols, x.rows);
 
@@ -89,7 +119,7 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, fontSize, lineHeight
     const mo = new MutationObserver(() => { x.options.theme = themeFromCss(); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
 
-    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus() });
+    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection() });
     return () => {
       onReady?.(id, null);
       ro.disconnect(); mo.disconnect(); link.dispose(); dData.dispose(); dResize.dispose(); detach();

@@ -47,6 +47,8 @@ interface Props {
   git?: GitSummary;
   /** Uzak (SSH) bağlantı penceresi Ajan penceresinin içinde açılır; klasör açılınca çağrılır. Verilmezse uzak düğmesi çıkmaz. */
   onRemoteOpened?: (r: { rootPath: string; rootName: string; trusted?: boolean; remote?: { hostId: string; name: string }; tree: FileItem[] }) => void;
+  /** Editörde açık etkin dosya: terminal menüsündeki "Etkin dosyayı çalıştır" için. Ayrı Agent Window'da verilmez (satır pasif görünür). */
+  runTarget?: { path: string; language?: string } | null;
 }
 
 const DOT = { ready: 'bg-emerald-500', starting: 'bg-amber-400', auth: 'bg-amber-400', error: 'bg-rose-500', stopped: 'bg-zinc-600' } as const;
@@ -131,7 +133,7 @@ function FileRow({ item, depth, onOpen }: { item: FileItem; depth: number; onOpe
  * Sol: yeni oturum, sohbetler, başlangıç adımları, özelleştirme. Orta: karşılama + sohbet (AIAssistant). Sağ: Değişiklikler / Dosyalar.
  * Dar ekranda sol ve sağ şerit çekmece olur.
  */
-export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened }: Props) {
+export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened, runTarget }: Props) {
   const [remoteOpen, setRemoteOpen] = useState(false);
   const [custOpen, setCustOpen] = useState(false);
   const [custCat, setCustCat] = useState<Cat>('overview');
@@ -161,6 +163,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const [termOpen, setTermOpen] = useState(() => flag('nova.aw.term', false));
   const [termSeen, setTermSeen] = useState(termOpen);
   const toggleTerm = () => setTermOpen((v) => { save('nova.aw.term', !v); if (!v) setTermSeen(true); return !v; });
+  // Terminal konumu: altta (varsayılan) ya da sağ yan sütunda (yana genişler); seçim hatırlanır
+  const [termSide, setTermSide] = useState(() => flag('nova.aw.term.side', false));
+  const toggleTermSide = () => setTermSide((v) => { save('nova.aw.term.side', !v); return !v; });
   const prevRoot = useRef(rootPath);
   useEffect(() => {
     if (prevRoot.current === rootPath) return;
@@ -391,10 +396,23 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
             <div className={`flex-1 min-h-0 flex-col ${view !== 'chat' ? 'hidden' : 'flex'}`}>
             <div className={showHero ? 'flex-1 min-h-0 flex flex-col w-full max-w-[860px] mx-auto' : 'flex-1 min-h-0 flex flex-col'}>{children}</div>
             </div>
-            <div className="aw-term shrink-0 overflow-hidden border-white/[0.08] transition-[height] duration-(--dur-slow) ease-(--ease-out-soft)" style={{ height: termOpen ? (termMax ? '75%' : 'min(18rem, 45%)') : 0, borderTopWidth: termOpen ? 1 : 0 }} aria-hidden={!termOpen}>
-              {termSeen && <TerminalDock root={rootPath} term={term} chats={chats} open={termOpen} maxed={termMax} onMax={() => setTermMax((v) => !v)} onClose={toggleTerm} />}
-            </div>
+            {!termSide && (
+              <div className="aw-term shrink-0 overflow-hidden border-white/[0.08] transition-[height] duration-(--dur-slow) ease-(--ease-out-soft)" style={{ height: termOpen ? (termMax ? '75%' : 'min(18rem, 45%)') : 0, borderTopWidth: termOpen ? 1 : 0 }} aria-hidden={!termOpen}>
+                {termSeen && <TerminalDock root={rootPath} term={term} chats={chats} open={termOpen} maxed={termMax} onMax={() => setTermMax((v) => !v)} onClose={toggleTerm} side={false} onToggleSide={toggleTermSide} runTarget={runTarget} />}
+              </div>
+            )}
           </main>
+
+          {/* Yan terminal: sağ yan sütun, yana genişler (aşağıdaki sağ panelle birlikte kayar) */}
+          {termSide && (
+            <div
+              className="aw-term-side shrink-0 min-h-0 overflow-hidden border-white/[0.08] transition-[width] duration-(--dur-slow) ease-(--ease-out-soft)"
+              style={{ width: termOpen ? (termMax ? 'min(62%, 900px)' : 'min(44%, 560px)') : 0, minWidth: termOpen ? 280 : 0, borderInlineStartWidth: termOpen ? 1 : 0 }}
+              aria-hidden={!termOpen}
+            >
+              {termSeen && <TerminalDock root={rootPath} term={term} chats={chats} open={termOpen} maxed={termMax} onMax={() => setTermMax((v) => !v)} onClose={toggleTerm} side={true} onToggleSide={toggleTermSide} runTarget={runTarget} />}
+            </div>
+          )}
 
           {/* Sağ panel: Değişiklikler / Dosyalar */}
           <aside

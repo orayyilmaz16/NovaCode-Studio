@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 08.12.2026 12:25 · auto/20261207-092529
+<!-- sig:c2NyaXB0cy90ZXN0cy9sYXlvdXQtbWVudS50ZXN0 -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/terminal|terminal]], [[actions/i18n|i18n]]
+- Kod (8): `scripts/tests/layout-menu.test.cjs`, `src/App.tsx`, `src/components/AgentTerminal.tsx`, `src/components/AgentWindow.tsx`, `src/components/PtyView.tsx`, `src/i18n/uiTextAgentWin.ts`, `scripts/tests/terminal-menu.test.cjs`, `src/services/terminalMenu.ts`
+- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/terminal.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 12:12 · auto/20261207-092529
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRTaWRlUGFuZXMu -->
 - Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]], [[actions/terminal|terminal]]
@@ -273,12 +280,5 @@
 <!-- sig:c2NyaXB0cy90ZXN0cy9sYXlvdXQtbWVudS50ZXN0 -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/search-palette|search-palette]], [[actions/i18n|i18n]], [[actions/settings|settings]], [[actions/motion|motion]]
 - Kod (7): `scripts/tests/layout-menu.test.cjs`, `src/App.tsx`, `src/components/CommandPalette.tsx`, `src/components/LayoutMenu.tsx`, `src/i18n/uiTextTheme.ts`, `src/services/settingsSchema.json`, `src/style.css`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/settings.md`, `docs/wiki/Editor-and-Explorer.md`, `docs/wiki/Editor-ve-Gezgin.md`
-- Durum: ✓ belgelendi
-
-## 07.12.2026 10:50 · auto/20261207-074257
-<!-- sig:c3JjL0FwcC50c3gsc3JjL2kxOG4vdWlUZXh0VGhl -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/settings|settings]], [[actions/testing|testing]]
-- Kod (5): `src/App.tsx`, `src/i18n/uiTextTheme.ts`, `src/services/settingsSchema.json`, `scripts/tests/layout-menu.test.cjs`, `src/components/LayoutMenu.tsx`
 - Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/settings.md`, `docs/wiki/Editor-and-Explorer.md`, `docs/wiki/Editor-ve-Gezgin.md`
 - Durum: ✓ belgelendi

@@ -61,3 +61,6 @@ Agent Window, koyu gri zemin üstünde ayrı yuvarlak kartlar olarak düzenlenir
 Agent Window'da sol şerit üst çubukla aynı zemindedir, onunla tek parça görünür; şerit kapanınca sohbet kartı genişleyip alanı kaplar.
 
 Agent Window'daki sağ simge listesi editör etkinlik çubuğu gibidir (Plan, Değişiklikler, Dosyalar, Tarayıcı, Terminal): belirgin etkin göstergesi ve değişiklik sayısı rozeti vardır; panel başlığı simgeyi, adı ve sayıyı gösterir.
+
+## Terminal menüsü ve yan konum
+Agent Window terminalinin araç çubuğundaki **…** menüsü: önceki/sonraki komuta kaydır (Ctrl+↑/↓), terminali temizle, etkin dosyayı çalıştır, seçili metni çalıştır, dikteyi başlat (yerel; yalnız yazar, Enter basmaz), son klasöre git (Ctrl+G) ve son komutu çalıştır (Ctrl+Alt+R; ajanın çalıştırdığı komutlar). Yazdığın tuşlar ve komutlar kaydedilmez. **Yana al** düğmesi terminali alttan sağ yan sütuna taşır ve yana genişletir; konum hatırlanır.

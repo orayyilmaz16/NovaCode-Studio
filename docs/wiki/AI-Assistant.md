@@ -61,3 +61,6 @@ The Agent Window is laid out as separate rounded cards on a dark gray backdrop (
 In the Agent Window the left rail shares the top bar's surface, so it looks like one piece with it; when it closes, the chat card expands to fill the space.
 
 The right-hand icon list in the Agent Window works like the editor activity bar (Plan, Changes, Files, Browser, Terminal) with a clear active indicator and a changes badge; the panel title bar shows the icon, name and count.
+
+## Terminal menu and side position
+The **…** menu in the Agent Window terminal toolbar: scroll to previous/next command (Ctrl+↑/↓), clear terminal, run active file, run selected text, start dictation (local; types only, never presses Enter), go to recent directory (Ctrl+G) and run recent command (Ctrl+Alt+R; commands the agent ran). Keys and commands you type are not recorded. **Move to side** moves the terminal from the bottom to a right side column that expands sideways; the position is remembered.
