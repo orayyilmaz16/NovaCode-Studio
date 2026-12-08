@@ -102,7 +102,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | Q-I18N-HARD | `src/App.tsx:154` | JSX içinde sabit metin olabilir (8 dil kuralı) |
-| orta | Q-I18N-HARD | `src/components/AIAssistant.tsx:394` | JSX içinde sabit metin olabilir (8 dil kuralı) |
+| orta | Q-I18N-HARD | `src/components/AIAssistant.tsx:398` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | orta | Q-I18N-HARD | `src/components/FileTree.tsx:62` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | orta | Q-I18N-HARD | `src/components/GitHistory.tsx:207` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | orta | Q-I18N-HARD | `src/components/StatusCursor.tsx:130` | JSX içinde sabit metin olabilir (8 dil kuralı) |

@@ -170,7 +170,7 @@ async function loadProfile() {
   const n = (v) => (Number.isFinite(v) ? v : 0);
   session.profile = {
     login: u.login, name: u.name || '', avatarUrl: u.avatar_url || '',
-    bio: s(u.bio, 300), location: s(u.location, 80), company: s(u.company, 80),
+    bio: s(u.bio, 300), email: s(u.email, 120), blog: s(u.blog, 120), location: s(u.location, 80), company: s(u.company, 80),
     publicRepos: n(u.public_repos), followers: n(u.followers), following: n(u.following), createdAt: s(u.created_at, 30)
   };
   return session.profile;

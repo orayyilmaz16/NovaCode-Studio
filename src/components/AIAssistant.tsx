@@ -12,6 +12,8 @@ import type { SettingsValues } from '../services/settings';
 import { getSelectedText, replaceSelection } from '../services/editorBridge';
 import { pickLangNote } from '../services/personaLang';
 import { useDictation } from '../services/useDictation';
+import { useGithubAuth } from '../services/useGithubAuth';
+import { firstName } from '../services/githubName';
 import {
   DEFAULT_CHAT_MODEL, fileToImage, loadSessions, newSession, refineTitle, saveSessions, sessionToMarkdown, smartCategory, smartTitle, splitParts, titleFrom, uid,
   type AiSession, type CategoryId, type ChatMsg, type ToolCard
@@ -189,6 +191,8 @@ const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeCont
 const pickSettings = (v: SettingsValues) => v;
 
 export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl }) => {
+  const { auth: ghAuth } = useGithubAuth();
+  const ghName = firstName(ghAuth.connected ? ghAuth.profile : null);
   const { set: setSetting } = useSettingsActions();
   const values = useSettingsSlice(AI_PANEL_KEYS, pickSettings);
   const api = window.electronAPI?.ai;
@@ -742,7 +746,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         {!session?.messages.length && (
           <div className="aw-herozone absolute inset-0 overflow-hidden flex flex-col items-center justify-end gap-6 px-3 pb-6 pointer-events-none">
             <AgentHeroDiagram />
-            <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{llm ? t('agentWinCook') : t('aiEmptyTitle')}</h2>
+            <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{llm ? (ghName ? t('agentWinCookName').replace('{n}', ghName) : t('agentWinCook')) : t('aiEmptyTitle')}</h2>
           </div>
         )}
         {session?.messages.map((m) =>

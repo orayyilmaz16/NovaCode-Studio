@@ -5,6 +5,7 @@
 ### tr
 
 - [fix] **MCP yönetimi Agent Window içinde:** Özelleştirmeler'deki MCP sekmesi artık yalnız durumu gösterir; "MCP'yi yönet" düğmesi editöre gitmeden aynı pencerenin üstünde ayrı bir MCP ayar ekranı açar (sunucu ekle/düzenle, güven, giriş).
+- [feat] **Karşılama adınla:** Boş sohbetteki "Hadi üretelim" başlığı "Hadi üretelim, <adın>" olur (GitHub'daki ilk adın). Profil penceresinde ad, kullanıcı adı, herkese açık e-posta, şirket, konum, web sitesi, depo/takipçi/takip sayıları gösterilir.
 - [feat] **GitHub profili üst çubukta:** Agent Window'un üst çubuğunda GitHub profil fotoğrafın ve yalnız adın (soyad ve kullanıcı adı yok) görünür; tıklayınca ayrı bir profil penceresi açılır (biyografi, depo/takipçi sayıları, konum, şirket, GitHub'a git, çıkış). Bağlı değilsen aynı pencereden GitHub ile giriş yapılır. Giriş/çıkış artık ana pencere ile Agent Window'a birlikte yansır.
 - [improve] **Önizleme boşalan yeri devralır:** Sağdaki panel kapanınca belge önizlemesi otomatik genişler (üst sınıra kadar), panel açılınca eski genişliğine döner.
 - [improve] **Yan paneller duyarlı ve sınırlı:** Sağ panel de sürüklenerek boyutlandırılır; iki panelin de üst sınırı vardır (önizleme 1100 px, panel 640 px, sohbete en az 360 px kalır). Önizlemenin araç çubuğu ve sekmeleri dar genişlikte sadeleşir, bölünmüş görünüm dar alanda alt alta dizilir.
@@ -16,6 +17,7 @@
 ### en
 
 - [fix] **MCP management inside the Agent Window:** The MCP tab in Customizations is now status-only; "Manage MCP" opens a separate MCP settings screen on top of the same window instead of jumping to the editor (add/edit servers, trust, sign-in).
+- [feat] **Greeting with your name:** The empty-chat "Let’s cook" heading becomes "Let’s cook, <name>" (your GitHub first name). The profile window shows name, username, public email, company, location, website and repo/follower/following counts.
 - [feat] **GitHub profile in the top bar:** The Agent Window top bar shows your GitHub avatar and first name only (no surname or username); clicking opens a separate profile window (bio, repo/follower counts, location, company, open on GitHub, sign out). If you are not connected, you sign in from the same window. Sign-in/out now propagates to both the main window and the Agent Window.
 - [improve] **Preview takes the freed space:** When the right panel closes, the document preview widens automatically (up to its cap) and returns to its previous width when the panel reopens.
 - [improve] **Responsive, capped side panes:** The right panel is now resizable too; both panes have a maximum (preview 1100 px, panel 640 px, chat keeps at least 360 px). The preview toolbar and tabs simplify at narrow widths and split view stacks vertically in tight space.

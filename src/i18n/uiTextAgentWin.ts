@@ -133,6 +133,30 @@ export const AGENT_WIN_TEXT = {
   agentWinAgentsWin: {
     tr: "Agent Window", en: "Agent Window", de: "Agent Window", ru: "Agent Window", ar: "Agent Window", es: "Agent Window", fr: "Agent Window", az: "Agent Window",
   },
+  agentWinCookName: {
+    tr: "Hadi üretelim, {n}", en: "Let’s cook, {n}", de: "Legen wir los, {n}", ru: "Давай творить, {n}", ar: "هيا نبدع، {n}", es: "Manos a la obra, {n}", fr: "On se lance, {n}", az: "Gəl yaradaq, {n}",
+  },
+  agentWinProfileEmail: {
+    tr: "E-posta (herkese açık)", en: "Email (public)", de: "E-Mail (öffentlich)", ru: "Эл. почта (публичная)", ar: "البريد الإلكتروني (عام)", es: "Correo (público)", fr: "E-mail (public)", az: "E-poçt (açıq)",
+  },
+  agentWinProfileUser: {
+    tr: "Kullanıcı adı", en: "Username", de: "Benutzername", ru: "Имя пользователя", ar: "اسم المستخدم", es: "Usuario", fr: "Nom d’utilisateur", az: "İstifadəçi adı",
+  },
+  agentWinProfileName: {
+    tr: "Ad", en: "Name", de: "Name", ru: "Имя", ar: "الاسم", es: "Nombre", fr: "Nom", az: "Ad",
+  },
+  agentWinProfileCompany: {
+    tr: "Şirket", en: "Company", de: "Firma", ru: "Компания", ar: "الشركة", es: "Empresa", fr: "Société", az: "Şirkət",
+  },
+  agentWinProfileLocation: {
+    tr: "Konum", en: "Location", de: "Standort", ru: "Местоположение", ar: "الموقع الجغرافي", es: "Ubicación", fr: "Lieu", az: "Məkan",
+  },
+  agentWinProfileBlog: {
+    tr: "Web sitesi", en: "Website", de: "Webseite", ru: "Сайт", ar: "الموقع", es: "Sitio web", fr: "Site web", az: "Veb sayt",
+  },
+  agentWinProfileHidden: {
+    tr: "Gizli", en: "Hidden", de: "Verborgen", ru: "Скрыто", ar: "مخفي", es: "Oculto", fr: "Masqué", az: "Gizli",
+  },
   agentWinCook: {
     tr: "Hadi üretelim", en: "Let’s cook", de: "Legen wir los", ru: "Давай творить", ar: "هيا نبدع", es: "Manos a la obra", fr: "On se lance", az: "Gəl yaradaq",
   },

@@ -210,6 +210,9 @@ export interface GithubProfile {
   name: string;
   avatarUrl: string;
   bio?: string;
+  /** Yalnız GitHub'da herkese açık e-posta (ek yetki istenmez); yoksa boş. */
+  email?: string;
+  blog?: string;
   location?: string;
   company?: string;
   publicRepos?: number;

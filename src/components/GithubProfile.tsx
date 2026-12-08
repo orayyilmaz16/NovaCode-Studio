@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Building2, ExternalLink, LogOut, MapPin, UserRound, X } from 'lucide-react';
+import { ExternalLink, LogOut, UserRound, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextTheme';
@@ -64,7 +64,8 @@ export function GithubProfileWindow({ onClose }: { onClose: () => void }) {
                 {p.avatarUrl
                   ? <img src={p.avatarUrl} alt="" width={96} height={96} className="size-24 rounded-full border border-white/15 object-cover" referrerPolicy="no-referrer" draggable={false} />
                   : <span className="size-24 rounded-full bg-white/[0.08] flex items-center justify-center text-zinc-400"><UserRound size={40} /></span>}
-                {firstName(p) && <h3 className="text-[18px] font-medium text-zinc-100 max-w-full truncate">{firstName(p)}</h3>}
+                <h3 className="text-[18px] font-medium text-zinc-100 max-w-full truncate">{p.name || p.login}</h3>
+                <p className="text-[12.5px] text-zinc-500 max-w-full truncate" dir="ltr">@{p.login}</p>
                 {p.bio && <p className="text-[12.5px] leading-relaxed text-zinc-400 break-words max-w-full">{p.bio}</p>}
               </div>
               <div className="flex gap-2">
@@ -72,13 +73,22 @@ export function GithubProfileWindow({ onClose }: { onClose: () => void }) {
                 <Stat n={p.followers} label={t('agentWinProfileFollowers')} />
                 <Stat n={p.following} label={t('agentWinProfileFollowing')} />
               </div>
-              {(p.location || p.company || since) && (
-                <ul className="space-y-1.5 text-[12.5px] text-zinc-400">
-                  {p.company && <li className="flex items-center gap-2 min-w-0"><Building2 size={14} className="shrink-0 text-zinc-500" /><span className="truncate">{p.company}</span></li>}
-                  {p.location && <li className="flex items-center gap-2 min-w-0"><MapPin size={14} className="shrink-0 text-zinc-500" /><span className="truncate">{p.location}</span></li>}
-                  {since && <li className="text-[12px] text-zinc-500">{t('agentWinProfileSince').replace('{d}', since)}</li>}
-                </ul>
-              )}
+              <dl className="rounded-lg bg-white/[0.03] divide-y divide-white/[0.06] text-[12.5px]">
+                {([
+                  [t('agentWinProfileName'), p.name || '—'],
+                  [t('agentWinProfileUser'), `@${p.login}`],
+                  [t('agentWinProfileEmail'), p.email || t('agentWinProfileHidden')],
+                  ...(p.company ? [[t('agentWinProfileCompany'), p.company]] : []),
+                  ...(p.location ? [[t('agentWinProfileLocation'), p.location]] : []),
+                  ...(p.blog ? [[t('agentWinProfileBlog'), p.blog]] : []),
+                ] as [string, string][]).map(([k, v]) => (
+                  <div key={k} className="flex items-baseline gap-3 px-3 py-2 min-w-0">
+                    <dt className="w-28 shrink-0 text-zinc-500 truncate">{k}</dt>
+                    <dd className={`min-w-0 flex-1 truncate text-zinc-200 ${v === t('agentWinProfileHidden') ? 'text-zinc-500' : ''}`} dir="ltr" title={v}>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {since && <p className="text-[12px] text-zinc-500">{t('agentWinProfileSince').replace('{d}', since)}</p>}
               <div className="flex gap-2">
                 <button type="button" onClick={() => void api?.openExternal(`https://github.com/${encodeURIComponent(p.login)}`)} className="flex-1 h-8 inline-flex items-center justify-center gap-1.5 rounded-md bg-indigo-500/20 text-[12.5px] text-indigo-100 hover:bg-indigo-500/30 motion-press"><ExternalLink size={13} />{t('agentWinProfileOpen')}</button>
                 <button type="button" onClick={() => void api?.logout()} className="h-8 px-3 inline-flex items-center justify-center gap-1.5 rounded-md text-[12.5px] text-zinc-300 hover:bg-white/[0.08] motion-press"><LogOut size={13} />{t('ghDisconnect')}</button>

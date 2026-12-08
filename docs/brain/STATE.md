@@ -95,12 +95,12 @@
 |---|---|
 | `src/App.tsx` | 3050 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 756 |
+| `src/types.ts` | 759 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 922 |
+| `src/components/AIAssistant.tsx` | 926 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentFileView.tsx` | 336 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
@@ -133,7 +133,7 @@
 | `src/components/GitPanel.tsx` | 1129 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
 | `src/components/GithubAccount.tsx` | 162 |
-| `src/components/GithubProfile.tsx` | 93 |
+| `src/components/GithubProfile.tsx` | 103 |
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |
@@ -263,7 +263,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 812 |
-| `src/i18n/uiTextAgentWin.ts` | 776 |
+| `src/i18n/uiTextAgentWin.ts` | 800 |
 | `src/i18n/uiTextAi.ts` | 750 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextCustom.ts` | 134 |
