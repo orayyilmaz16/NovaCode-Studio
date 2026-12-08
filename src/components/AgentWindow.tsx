@@ -6,6 +6,7 @@ import {
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
+import { GithubProfileButton } from './GithubProfile';
 import { useResizableWidth } from '../services/useResizableWidth';
 import { absOf, AgentFileView, type ViewTab } from './AgentFileView';
 import { TerminalDock } from './AgentTerminal';
@@ -18,6 +19,7 @@ import { PaneSwitcher } from './PaneSwitcher';
 import { CATS, type Cat } from './customizationCats';
 import { useCustomCounts, useScan } from '../services/useCustomizations';
 const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
+const GithubProfileWindow = lazy(() => import('./GithubProfile').then((m) => ({ default: m.GithubProfileWindow })));
 const McpWindow = lazy(() => import('./McpWindow').then((m) => ({ default: m.McpWindow })));
 const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
@@ -166,6 +168,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   const [remoteOpen, setRemoteOpen] = useState(false);
   const [custOpen, setCustOpen] = useState(false);
   const [mcpOpen, setMcpOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [mcpListOpen, setMcpListOpen] = useState(() => flag(MCP_KEY, true));
   const [custCat, setCustCat] = useState<Cat>('overview');
   const [moreOpen, setMoreOpen] = useState(() => flag(MORE_KEY, false));
@@ -334,6 +337,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
           </div>
           <div className="flex items-center justify-end gap-1 flex-1 min-w-0 h-full">
             <div className={`flex-1 min-w-0 h-full ${standalone ? 'app-drag' : ''}`} />
+            <GithubProfileButton onOpen={() => setProfileOpen(true)} />
             {onRemoteOpened && <AgentRemote rootPath={rootPath} onManage={() => setRemoteOpen(true)} />}
             {/* Ayrı pencerede "yan panele al" pencereyi kapatır; orada yalnız sağ yan çubuğu aç/kapat düğmesi kalır */}
             {!standalone && <button type="button" onClick={() => close(onDock)} title={t('agentWinDock')} aria-label={t('agentWinDock')} className={`${iconBtn} app-no-drag shrink-0`}><PanelRight size={15} /></button>}
@@ -572,6 +576,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
       {custOpen && (
         <Suspense fallback={null}>
           <CustomizationsWindow root={rootPath} scan={scan} busy={scanBusy} refresh={refreshScan} counts={custCounts} initial={custCat} onClose={() => setCustOpen(false)} onOpenFile={(p) => { setCustOpen(false); openView(p); }} onOpenMcp={() => { setCustOpen(false); setMcpOpen(true); }} onOpenSettings={() => close(onOpenSettings)} />
+        </Suspense>
+      )}
+      {profileOpen && (
+        <Suspense fallback={null}>
+          <GithubProfileWindow onClose={() => setProfileOpen(false)} />
         </Suspense>
       )}
       {mcpOpen && (

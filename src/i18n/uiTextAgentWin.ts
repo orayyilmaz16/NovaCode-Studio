@@ -550,6 +550,27 @@ export const AGENT_WIN_TEXT = {
   agentWinResize: {
     tr: "Görüntüleyici boyutunu ayarla (çift tıkla sıfırla)", en: "Resize viewer (double-click to reset)", de: "Ansichtsgröße ändern (Doppelklick zum Zurücksetzen)", ru: "Изменить размер просмотра (двойной щелчок — сброс)", ar: "تغيير حجم العارض (انقر مرتين للإعادة)", es: "Cambiar tamaño del visor (doble clic para restablecer)", fr: "Redimensionner la visionneuse (double-clic pour réinitialiser)", az: "Görüntüləyicinin ölçüsünü dəyiş (ikiqat klik sıfırlayır)",
   },
+  agentWinProfile: {
+    tr: "GitHub profili", en: "GitHub profile", de: "GitHub-Profil", ru: "Профиль GitHub", ar: "ملف GitHub الشخصي", es: "Perfil de GitHub", fr: "Profil GitHub", az: "GitHub profili",
+  },
+  agentWinProfileRepos: {
+    tr: "Genel depo", en: "Public repos", de: "Öffentliche Repos", ru: "Публичные репозитории", ar: "مستودعات عامة", es: "Repos públicos", fr: "Dépôts publics", az: "Açıq depolar",
+  },
+  agentWinProfileFollowers: {
+    tr: "Takipçi", en: "Followers", de: "Follower", ru: "Подписчики", ar: "المتابعون", es: "Seguidores", fr: "Abonnés", az: "İzləyici",
+  },
+  agentWinProfileFollowing: {
+    tr: "Takip edilen", en: "Following", de: "Folge ich", ru: "Подписки", ar: "يتابع", es: "Siguiendo", fr: "Abonnements", az: "İzlənən",
+  },
+  agentWinProfileSince: {
+    tr: "GitHub'da {d} tarihinden beri", en: "On GitHub since {d}", de: "Auf GitHub seit {d}", ru: "На GitHub с {d}", ar: "على GitHub منذ {d}", es: "En GitHub desde {d}", fr: "Sur GitHub depuis {d}", az: "GitHub-da {d} tarixindən",
+  },
+  agentWinProfileOpen: {
+    tr: "GitHub'da aç", en: "Open on GitHub", de: "Auf GitHub öffnen", ru: "Открыть на GitHub", ar: "فتح على GitHub", es: "Abrir en GitHub", fr: "Ouvrir sur GitHub", az: "GitHub-da aç",
+  },
+  agentWinProfileData: {
+    tr: "Bu bilgiler GitHub'dan kendi hesabınla okunur, yalnızca bellekte tutulur ve kaydedilmez.", en: "This info is read from GitHub with your own account, kept in memory only and never saved.", de: "Diese Angaben werden mit deinem eigenen Konto von GitHub gelesen, nur im Arbeitsspeicher gehalten und nie gespeichert.", ru: "Эти данные читаются с GitHub от имени вашего аккаунта, хранятся только в памяти и не сохраняются.", ar: "تُقرأ هذه المعلومات من GitHub بحسابك الخاص وتبقى في الذاكرة فقط ولا تُحفظ.", es: "Estos datos se leen de GitHub con tu propia cuenta, solo se guardan en memoria y nunca se almacenan.", fr: "Ces informations sont lues sur GitHub avec ton propre compte, gardées en mémoire uniquement et jamais enregistrées.", az: "Bu məlumatlar GitHub-dan öz hesabınla oxunur, yalnız yaddaşda saxlanılır və yazılmır.",
+  },
   agentWinViewer: {
     tr: "Dosya görüntüleyici", en: "File viewer", de: "Dateiansicht", ru: "Просмотр файлов", ar: "عارض الملفات", es: "Visor de archivos", fr: "Visionneuse de fichiers", az: "Fayl görüntüləyici"
   },

@@ -995,7 +995,7 @@ ipcMain.handle('ui:setTheme', async (_event, mode) => {
 });
 
 // Depo yolu = açık çalışma klasörü (veya içi); rastgele klasörde git/GitHub işlemi yapılamaz
-github.register({ getWindow: () => mainWindow, runGit: runGitCommand, isValidPath: withinWorkspace });
+github.register({ getWindow: () => mainWindow, getWindows: () => [mainWindow, agentWindow], runGit: runGitCommand, isValidPath: withinWorkspace });
 gitModule.register({ runGit: runGitCommand, github, isValidPath: withinWorkspace });
 trustModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
 

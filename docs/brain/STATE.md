@@ -63,7 +63,7 @@
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-hunks.cjs` | 121 |
 | `electron/git/git.cjs` | 646 |
-| `electron/git/github.cjs` | 423 |
+| `electron/git/github.cjs` | 431 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
@@ -95,7 +95,7 @@
 |---|---|
 | `src/App.tsx` | 3050 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 749 |
+| `src/types.ts` | 756 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -108,7 +108,7 @@
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentSidePanes.tsx` | 404 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 589 |
+| `src/components/AgentWindow.tsx` | 598 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -132,7 +132,8 @@
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1129 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
-| `src/components/GithubAccount.tsx` | 161 |
+| `src/components/GithubAccount.tsx` | 162 |
+| `src/components/GithubProfile.tsx` | 93 |
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |
@@ -212,6 +213,7 @@
 | `src/services/gitFormatOnly.ts` | 92 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
+| `src/services/githubName.ts` | 4 |
 | `src/services/habits.ts` | 304 |
 | `src/services/keybindings.ts` | 288 |
 | `src/services/lang.ts` | 26 |
@@ -261,7 +263,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 812 |
-| `src/i18n/uiTextAgentWin.ts` | 755 |
+| `src/i18n/uiTextAgentWin.ts` | 776 |
 | `src/i18n/uiTextAi.ts` | 750 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextCustom.ts` | 134 |

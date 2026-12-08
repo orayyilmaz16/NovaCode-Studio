@@ -209,6 +209,13 @@ export interface GithubProfile {
   login: string;
   name: string;
   avatarUrl: string;
+  bio?: string;
+  location?: string;
+  company?: string;
+  publicRepos?: number;
+  followers?: number;
+  following?: number;
+  createdAt?: string;
 }
 
 export interface GithubAuthStatus {

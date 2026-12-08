@@ -165,7 +165,14 @@ async function api(pathname, opts = {}) {
 
 async function loadProfile() {
   const u = await api('/user');
-  session.profile = { login: u.login, name: u.name || '', avatarUrl: u.avatar_url || '' };
+  // Ayrıntılar kullanıcının kendi token'ıyla GitHub'dan okunur, yalnız bellekte tutulur (diske yazılmaz); sınırlı uzunlukta metin.
+  const s = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+  const n = (v) => (Number.isFinite(v) ? v : 0);
+  session.profile = {
+    login: u.login, name: u.name || '', avatarUrl: u.avatar_url || '',
+    bio: s(u.bio, 300), location: s(u.location, 80), company: s(u.company, 80),
+    publicRepos: n(u.public_repos), followers: n(u.followers), following: n(u.following), createdAt: s(u.created_at, 30)
+  };
   return session.profile;
 }
 
@@ -186,10 +193,11 @@ function parseRemote(url) {
   return m ? { owner: m[1], repo: m[2] } : null;
 }
 
-function register({ getWindow, runGit, isValidPath }) {
+function register({ getWindow, getWindows, runGit, isValidPath }) {
+  // Oturum değişimi ana pencereye ve (varsa) ayrı Agent Window'a gider; böylece iki pencerede profil eşit kalır.
   const notify = (payload) => {
-    const w = getWindow();
-    if (w && !w.isDestroyed()) w.webContents.send('github:auth', payload);
+    const list = new Set([getWindow(), ...(getWindows ? getWindows() : [])]);
+    for (const w of list) if (w && !w.isDestroyed()) w.webContents.send('github:auth', payload);
   };
 
   // Uygulama açılışında kayıtlı oturumu sessizce geri yükle.
