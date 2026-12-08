@@ -106,6 +106,7 @@ function refreshSession() {
 
 function clearToken() {
   session = { token: null, refresh: null, expiresAt: 0, profile: null };
+  repoCache = { at: 0, list: [], user: '' };
   try { fs.rmSync(tokenFile(), { force: true }); } catch { /* yok */ }
 }
 
@@ -186,6 +187,33 @@ function gitAuthEnv() {
     GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
     GIT_CONFIG_VALUE_0: `Authorization: Basic ${basic}`
   };
+}
+
+const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+const num = (v) => (Number.isFinite(v) ? v : 0);
+const REPO_NAME = /^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/;
+
+// Kullanıcının erişebildiği depolar (sahip, iş birlikçi, kuruluş). Yalnız gösterim alanları döner; token ve ham yanıt renderer'a gitmez.
+// 60 sn önbellek (yalnız bellek); { refresh: true } önbelleği atlar ama 15 sn'de bir.
+let repoCache = { at: 0, list: [], user: '' };
+async function fetchRepos(force) {
+  const key = session.profile ? session.profile.login : '';
+  const age = Date.now() - repoCache.at;
+  if (repoCache.user === key && (age < 15000 || (!force && age < 60000))) return repoCache.list;
+  const raw = await api('/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator,organization_member');
+  const list = (Array.isArray(raw) ? raw : []).filter((x) => x && typeof x.full_name === 'string' && REPO_NAME.test(x.full_name) && !x.full_name.split('/').some((p) => p === '.' || p === '..')).map((x) => ({
+    fullName: x.full_name, name: str(x.name, 100), owner: str(x.owner && x.owner.login, 60), private: !!x.private, fork: !!x.fork, archived: !!x.archived,
+    description: str(x.description, 160), language: str(x.language, 40), stars: num(x.stargazers_count), pushedAt: str(x.pushed_at, 30), defaultBranch: str(x.default_branch, 60)
+  }));
+  repoCache = { at: Date.now(), list, user: key };
+  return list;
+}
+// Klonlamadan önce: ad biçimi ve kullanıcının kendi listesinde olması şart (rastgele depo klonlanamaz)
+async function findRepo(fullName) {
+  if (typeof fullName !== 'string' || !REPO_NAME.test(fullName) || !session.token) return null;
+  if (fullName.split('/').some((p) => p === '.' || p === '..')) return null; // yol kaçışı: '..' adlı klasör yok
+  const list = await fetchRepos(false).catch(() => []);
+  return list.find((r) => r.fullName === fullName) || null;
 }
 
 function parseRemote(url) {
@@ -400,6 +428,12 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
     }
   });
 
+  ipcMain.handle('github:listRepos', async (_e, opts) => {
+    if (!session.token) return { ok: false, error: 'not-connected' };
+    try { return { ok: true, repos: await fetchRepos(!!opts && opts.refresh === true) }; }
+    catch (err) { return { ok: false, error: err.status === 401 ? 'unauthorized' : 'failed' }; }
+  });
+
   ipcMain.handle('github:repoInfo', async (_e, repoPath) => {
     if (!session.token || !isValidPath(repoPath)) return { available: false };
     const remote = await runGit(['remote', 'get-url', 'origin'], repoPath);
@@ -432,4 +466,4 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
 
 const isConnected = () => !!session.token;
 
-module.exports = { register, gitAuthEnv, isConnected };
+module.exports = { register, gitAuthEnv, isConnected, findRepo };

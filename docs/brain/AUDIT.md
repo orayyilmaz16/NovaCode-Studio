@@ -7,13 +7,13 @@ Son tarama: 08.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 5 · düşük 38 |
-| Performans | kritik 0 · yüksek 0 · orta 4 · düşük 114 |
+| Performans | kritik 0 · yüksek 0 · orta 4 · düşük 115 |
 | Kalite | kritik 0 · yüksek 0 · orta 6 · düşük 12 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-LS-WRITE` src/components/AgentGithub.tsx
 - Giderilen: yok
 
 ## Güvenlik
@@ -22,16 +22,16 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | orta | SEC-HTML | `src/components/Preview.tsx:184` | Ham HTML basımı; DOMPurify ile temizlendiğini doğrula |
 | orta | SEC-OPENEXT | `electron-main.cjs:88` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
 | orta | SEC-OPENEXT | `electron/app/update.cjs:193` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
-| orta | SEC-OPENEXT | `electron/git/github.cjs:270,325` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et (2×) |
+| orta | SEC-OPENEXT | `electron/git/github.cjs:298,353` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et (2×) |
 | düşük | SEC-HTTP | `electron/ai/ai.cjs:119` | Şifresiz http:// adresi |
 | düşük | SEC-HTTP | `server/analytics-server.mjs:99` | Şifresiz http:// adresi |
 | düşük | SEC-HTTP | `src/services/agentPaneUtils.ts:53` | Şifresiz http:// adresi |
-| düşük | SEC-IPC-NOEVT | `electron-main.cjs:688,703,753` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
+| düşük | SEC-IPC-NOEVT | `electron-main.cjs:719,734,784` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/ai/ai.cjs:847,850,892…(+3)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (6×) |
 | düşük | SEC-IPC-NOEVT | `electron/app/analytics.cjs:139,141,142` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/app/update.cjs:106,121,143…(+2)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (5×) |
 | düşük | SEC-IPC-NOEVT | `electron/dev/testrun.cjs:173` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
-| düşük | SEC-IPC-NOEVT | `electron/git/github.cjs:242,248,311…(+1)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (4×) |
+| düşük | SEC-IPC-NOEVT | `electron/git/github.cjs:270,276,339…(+1)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (4×) |
 | düşük | SEC-IPC-NOEVT | `electron/mcp/mcp-host.cjs:195,197` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (2×) |
 | düşük | SEC-IPC-NOEVT | `electron/mcp/mcp.cjs:346,352,354` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/security/trust.cjs:152,157,162` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
@@ -51,7 +51,8 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-DYN-RE | `src/services/agentPlugins.ts:179` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/testParse.ts:53,62,70` | Döngüde dinamik RegExp üretimi olabilir (3×) |
 | düşük | PERF-LS-WRITE | `src/components/AgentFileView.tsx:241` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-LS-WRITE | `src/components/AgentWindow.tsx:74` | localStorage yazımı: sık tetikleniyorsa debounce et |
+| düşük | PERF-LS-WRITE | `src/components/AgentGithub.tsx:17` | localStorage yazımı: sık tetikleniyorsa debounce et |
+| düşük | PERF-LS-WRITE | `src/components/AgentWindow.tsx:75` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/ChatSessions.tsx:46` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/DiffHunks.tsx:53` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/GithubAccount.tsx:28` | localStorage yazımı: sık tetikleniyorsa debounce et |
@@ -75,7 +76,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-LS-WRITE | `src/services/settings.ts:122` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/settingsNav.ts:19` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/useResizableWidth.ts:53` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-SYNC-FS | `electron-main.cjs:379,825` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron-main.cjs:379,856` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:131,137,193…(+12)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (15×) |
 | düşük | PERF-SYNC-FS | `electron/ai/whisper.cjs:30,33,36…(+4)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (7×) |
 | düşük | PERF-SYNC-FS | `electron/app/analytics.cjs:52,69` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -115,5 +116,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:333` | Açık TODO/FIXME |
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 3051, `src/i18n/uiTextTheme.ts` 1359, `src/components/GitPanel.tsx` 1130, `electron-main.cjs` 1128, `src/components/FileTree.tsx` 1037, `electron/ai/ai.cjs` 997
-- Üretim paketi (dist varsa): toplam JS 6550 KB; en büyük: i18n-BFBqbnAQ.js 408 KB, PtyView-B27_zB5W.js 328 KB, index-741sSNn6.js 322 KB, babel-D04THiSr.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 3051, `src/i18n/uiTextTheme.ts` 1359, `electron-main.cjs` 1159, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `electron/ai/ai.cjs` 997
+- Üretim paketi (dist varsa): toplam JS 6582 KB; en büyük: i18n-bclCQ0ky.js 417 KB, PtyView-EzY0OoTQ.js 328 KB, index-CMmeDuqh.js 323 KB, babel-D04THiSr.js 312 KB

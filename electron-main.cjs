@@ -607,6 +607,37 @@ ipcMain.handle('agent:open-recent', async (e, folderPath) => {
   }
 });
 
+// GitHub deposu klonla ve klasör olarak aç (yalnız ajan penceresi). Depo adı biçim + kullanıcının kendi listesiyle doğrulanır;
+// hedef klasörü kullanıcı diyalogla seçer, git kabuksuz (execFile) çalışır, token yalnız ortam değişkeniyle gider ve diske yazılmaz.
+ipcMain.handle('agent:github-clone', async (e, fullName) => {
+  if (!agentWindow || agentWindow.isDestroyed() || e.sender !== agentWindow.webContents) return { error: 'forbidden' };
+  const repo = await github.findRepo(fullName);
+  if (!repo) return { error: 'unknown-repo' };
+  try {
+    const r = await dialog.showOpenDialog(agentWindow, { properties: ['openDirectory', 'createDirectory'], title: repo.fullName, buttonLabel: 'Buraya klonla' });
+    if (r.canceled || !r.filePaths.length) return null;
+    const parent = r.filePaths[0];
+    const dest = path.join(parent, repo.name);
+    if (!isValidPath(parent) || !isValidPath(dest) || path.basename(dest) !== repo.name) return { error: 'bad-path' };
+    if (await pathExists(dest)) {
+      const entries = await fs.promises.readdir(dest).catch(() => ['?']);
+      if (entries.length > 0) return { error: 'exists' };
+    }
+    const cloned = await new Promise((resolve) => {
+      execFile('git', [...GIT_SAFE_ARGS, 'clone', '--', `https://github.com/${repo.fullName}.git`, dest], {
+        cwd: parent, timeout: 600000, windowsHide: true, maxBuffer: 4 * 1024 * 1024,
+        env: { ...process.env, GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C', ...github.gitAuthEnv() }
+      }, (error) => resolve(!error));
+    });
+    if (!cloned) return { error: 'clone-failed' };
+    const res = await openWorkspace(dest);
+    announceWorkspace(res);
+    return { rootPath: res.rootPath, rootName: res.rootName };
+  } catch (err) {
+    return { error: 'clone-failed' };
+  }
+});
+
 // WSL (yalnız Windows): kurulu dağıtımlar ve dağıtım içinden klasör seçimi. Renderer yalnız ad verir; ad listeyle doğrulanır, diyalog UNC köküne açılır.
 const fromAgent = (e) => agentWindow && !agentWindow.isDestroyed() && e.sender === agentWindow.webContents;
 ipcMain.handle('workspace:wsl-distros', async (e) => ((fromMain(e) || fromAgent(e)) ? ptyModule.wslDistros() : []));

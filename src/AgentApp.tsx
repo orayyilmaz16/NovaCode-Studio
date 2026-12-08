@@ -44,8 +44,9 @@ export default function AgentApp() {
     const h = () => void refresh();
     const v = () => { if (document.visibilityState === 'visible') void refresh(); };
     window.addEventListener('focus', h);
+    window.addEventListener('nova:aw-workspace', h); // GitHub deposu klonlanıp açılınca klasör/dosya listesi yenilenir
     document.addEventListener('visibilitychange', v);
-    return () => { window.removeEventListener('focus', h); document.removeEventListener('visibilitychange', v); };
+    return () => { window.removeEventListener('focus', h); window.removeEventListener('nova:aw-workspace', h); document.removeEventListener('visibilitychange', v); };
   }, [refresh]);
 
   const rootName = root.split(/[\\/]/).filter(Boolean).pop() ?? '';

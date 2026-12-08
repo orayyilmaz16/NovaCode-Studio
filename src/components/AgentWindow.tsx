@@ -7,6 +7,7 @@ import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
 import { GithubProfileButton } from './GithubProfile';
+import { AgentGithub } from './AgentGithub';
 import { useResizableWidth } from '../services/useResizableWidth';
 import { absOf, AgentFileView, type ViewTab } from './AgentFileView';
 import { TerminalDock } from './AgentTerminal';
@@ -19,7 +20,7 @@ import { PaneSwitcher } from './PaneSwitcher';
 import { CATS, type Cat } from './customizationCats';
 import { useCustomCounts, useScan } from '../services/useCustomizations';
 const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
-const GithubProfileWindow = lazy(() => import('./GithubProfile').then((m) => ({ default: m.GithubProfileWindow })));
+const GithubProfileWindow = lazy(() => import('./GithubProfileWindow').then((m) => ({ default: m.GithubProfileWindow })));
 const McpWindow = lazy(() => import('./McpWindow').then((m) => ({ default: m.McpWindow })));
 const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
@@ -418,6 +419,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                 )}
               </section>
             )}
+
+            <AgentGithub rootPath={rootPath} onOpened={() => { afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} onProfile={() => setProfileOpen(true)} className="aw-in" style={stagger(3)} />
 
             <section className="aw-in" style={stagger(4)}>
               <div className={secTitle}>{t('agentWinCustom')}</div>

@@ -92,6 +92,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/components/AgentGithub.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/components/AgentWindow.tsx",
    "n": 1,
    "sev": "düşük"

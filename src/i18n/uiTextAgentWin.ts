@@ -574,6 +574,69 @@ export const AGENT_WIN_TEXT = {
   agentWinResize: {
     tr: "Görüntüleyici boyutunu ayarla (çift tıkla sıfırla)", en: "Resize viewer (double-click to reset)", de: "Ansichtsgröße ändern (Doppelklick zum Zurücksetzen)", ru: "Изменить размер просмотра (двойной щелчок — сброс)", ar: "تغيير حجم العارض (انقر مرتين للإعادة)", es: "Cambiar tamaño del visor (doble clic para restablecer)", fr: "Redimensionner la visionneuse (double-clic pour réinitialiser)", az: "Görüntüləyicinin ölçüsünü dəyiş (ikiqat klik sıfırlayır)",
   },
+  agentWinGh: {
+    tr: "GitHub", en: "GitHub", de: "GitHub", ru: "GitHub", ar: "GitHub", es: "GitHub", fr: "GitHub", az: "GitHub",
+  },
+  agentWinGhSearch: {
+    tr: "Depo ara", en: "Search repos", de: "Repos suchen", ru: "Поиск репозиториев", ar: "ابحث في المستودعات", es: "Buscar repos", fr: "Rechercher un dépôt", az: "Depo axtar",
+  },
+  agentWinGhNone: {
+    tr: "Depo bulunamadı", en: "No repositories found", de: "Keine Repositories gefunden", ru: "Репозитории не найдены", ar: "لم يُعثر على مستودعات", es: "No se encontraron repos", fr: "Aucun dépôt trouvé", az: "Depo tapılmadı",
+  },
+  agentWinGhConnect: {
+    tr: "GitHub'a bağlan", en: "Connect GitHub", de: "GitHub verbinden", ru: "Подключить GitHub", ar: "اربط GitHub", es: "Conectar GitHub", fr: "Connecter GitHub", az: "GitHub-a qoşul",
+  },
+  agentWinGhPrefs: {
+    tr: "GitHub tercihleri", en: "GitHub preferences", de: "GitHub-Einstellungen", ru: "Настройки GitHub", ar: "تفضيلات GitHub", es: "Preferencias de GitHub", fr: "Préférences GitHub", az: "GitHub seçimləri",
+  },
+  agentWinGhPrivate: {
+    tr: "Özel depolar", en: "Private repos", de: "Private Repos", ru: "Приватные репозитории", ar: "المستودعات الخاصة", es: "Repos privados", fr: "Dépôts privés", az: "Şəxsi depolar",
+  },
+  agentWinGhForks: {
+    tr: "Fork'lar", en: "Forks", de: "Forks", ru: "Форки", ar: "التفرعات", es: "Forks", fr: "Forks", az: "Fork-lar",
+  },
+  agentWinGhArchived: {
+    tr: "Arşivlenenler", en: "Archived", de: "Archiviert", ru: "Архивные", ar: "المؤرشفة", es: "Archivados", fr: "Archivés", az: "Arxivlənənlər",
+  },
+  agentWinGhSortRecent: {
+    tr: "Son güncellenen", en: "Recently updated", de: "Zuletzt aktualisiert", ru: "Недавно обновлённые", ar: "الأحدث تحديثًا", es: "Actualizados recientemente", fr: "Récemment mis à jour", az: "Son yenilənən",
+  },
+  agentWinGhSortName: {
+    tr: "Ada göre", en: "By name", de: "Nach Name", ru: "По имени", ar: "حسب الاسم", es: "Por nombre", fr: "Par nom", az: "Ada görə",
+  },
+  agentWinGhSortStars: {
+    tr: "Yıldıza göre", en: "By stars", de: "Nach Sternen", ru: "По звёздам", ar: "حسب النجوم", es: "Por estrellas", fr: "Par étoiles", az: "Ulduza görə",
+  },
+  agentWinGhCloning: {
+    tr: "Klonlanıyor…", en: "Cloning…", de: "Klonen …", ru: "Клонирование…", ar: "جارٍ الاستنساخ…", es: "Clonando…", fr: "Clonage…", az: "Klonlanır…",
+  },
+  agentWinGhCurrent: {
+    tr: "Bu proje", en: "This project", de: "Dieses Projekt", ru: "Этот проект", ar: "هذا المشروع", es: "Este proyecto", fr: "Ce projet", az: "Bu layihə",
+  },
+  agentWinGhPrs: {
+    tr: "{n} açık PR", en: "{n} open PRs", de: "{n} offene PRs", ru: "Открытых PR: {n}", ar: "{n} طلب سحب مفتوح", es: "{n} PR abiertos", fr: "{n} PR ouvertes", az: "{n} açıq PR",
+  },
+  agentWinGhIssues: {
+    tr: "{n} açık sorun", en: "{n} open issues", de: "{n} offene Issues", ru: "Открытых задач: {n}", ar: "{n} مشكلة مفتوحة", es: "{n} incidencias abiertas", fr: "{n} tickets ouverts", az: "{n} açıq problem",
+  },
+  agentWinGhErrExists: {
+    tr: "Hedef klasör dolu, başka bir klasör seç.", en: "The target folder is not empty; pick another one.", de: "Der Zielordner ist nicht leer; wähle einen anderen.", ru: "Папка не пуста, выберите другую.", ar: "المجلد الهدف غير فارغ، اختر مجلدًا آخر.", es: "La carpeta de destino no está vacía; elige otra.", fr: "Le dossier cible n’est pas vide ; choisis-en un autre.", az: "Hədəf qovluq boş deyil, başqasını seç.",
+  },
+  agentWinGhErrClone: {
+    tr: "Depo klonlanamadı.", en: "Could not clone the repository.", de: "Repository konnte nicht geklont werden.", ru: "Не удалось клонировать репозиторий.", ar: "تعذّر استنساخ المستودع.", es: "No se pudo clonar el repositorio.", fr: "Impossible de cloner le dépôt.", az: "Depo klonlana bilmədi.",
+  },
+  agentWinGhErrList: {
+    tr: "Depolar alınamadı.", en: "Could not load repositories.", de: "Repositories konnten nicht geladen werden.", ru: "Не удалось загрузить репозитории.", ar: "تعذّر تحميل المستودعات.", es: "No se pudieron cargar los repos.", fr: "Impossible de charger les dépôts.", az: "Depolar yüklənmədi.",
+  },
+  agentWinGhRefresh: {
+    tr: "Yenile", en: "Refresh", de: "Aktualisieren", ru: "Обновить", ar: "تحديث", es: "Actualizar", fr: "Actualiser", az: "Yenilə",
+  },
+  agentWinGhHint: {
+    tr: "Tıkla: klonla ve klasör olarak aç", en: "Click to clone and open as a folder", de: "Klicken: klonen und als Ordner öffnen", ru: "Нажмите: клонировать и открыть как папку", ar: "انقر للاستنساخ والفتح كمجلد", es: "Clic: clonar y abrir como carpeta", fr: "Clique pour cloner et ouvrir comme dossier", az: "Klikləyin: klonla və qovluq kimi aç",
+  },
+  agentWinGhOpenGh: {
+    tr: "GitHub'da aç", en: "Open on GitHub", de: "Auf GitHub öffnen", ru: "Открыть на GitHub", ar: "فتح على GitHub", es: "Abrir en GitHub", fr: "Ouvrir sur GitHub", az: "GitHub-da aç",
+  },
   agentWinProfile: {
     tr: "GitHub profili", en: "GitHub profile", de: "GitHub-Profil", ru: "Профиль GitHub", ar: "ملف GitHub الشخصي", es: "Perfil de GitHub", fr: "Profil GitHub", az: "GitHub profili",
   },

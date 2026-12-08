@@ -250,6 +250,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     context: () => ipcRenderer.invoke('agent:context'),
     pickFolder: () => ipcRenderer.invoke('agent:pick-folder'),
     openRecent: (folderPath) => ipcRenderer.invoke('agent:open-recent', folderPath),
+    githubClone: (fullName) => ipcRenderer.invoke('agent:github-clone', typeof fullName === 'string' ? fullName : ''),
     remoteStatus: () => ipcRenderer.invoke('ssh:statusAgent'),
     onRequest: (cb) => {
       const h = (_e, kind, data) => cb(kind, data);
@@ -351,6 +352,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     copyHash: (hash) => ipcRenderer.invoke('git:copyHash', hash),
     cancel: () => ipcRenderer.invoke('github:cancel'),
     logout: () => ipcRenderer.invoke('github:logout'),
+    listRepos: (opts) => ipcRenderer.invoke('github:listRepos', opts && opts.refresh === true ? { refresh: true } : undefined),
     repoInfo: (repoPath) => ipcRenderer.invoke('github:repoInfo', repoPath),
     createPr: (repoPath, input) => ipcRenderer.invoke('github:createPr', repoPath, input),
     publishRepo: (repoPath, input) => ipcRenderer.invoke('github:publishRepo', repoPath, input),
