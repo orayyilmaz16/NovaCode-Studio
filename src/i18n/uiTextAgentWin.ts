@@ -547,6 +547,9 @@ export const AGENT_WIN_TEXT = {
   agentWinViewCloseAll: {
     tr: "Tüm sekmeleri kapat", en: "Close all tabs", de: "Alle Tabs schließen", ru: "Закрыть все вкладки", ar: "إغلاق كل علامات التبويب", es: "Cerrar todas las pestañas", fr: "Fermer tous les onglets", az: "Bütün sekmələri bağla"
   },
+  agentWinResize: {
+    tr: "Görüntüleyici boyutunu ayarla (çift tıkla sıfırla)", en: "Resize viewer (double-click to reset)", de: "Ansichtsgröße ändern (Doppelklick zum Zurücksetzen)", ru: "Изменить размер просмотра (двойной щелчок — сброс)", ar: "تغيير حجم العارض (انقر مرتين للإعادة)", es: "Cambiar tamaño del visor (doble clic para restablecer)", fr: "Redimensionner la visionneuse (double-clic pour réinitialiser)", az: "Görüntüləyicinin ölçüsünü dəyiş (ikiqat klik sıfırlayır)",
+  },
   agentWinViewer: {
     tr: "Dosya görüntüleyici", en: "File viewer", de: "Dateiansicht", ru: "Просмотр файлов", ar: "عارض الملفات", es: "Visor de archivos", fr: "Visionneuse de fichiers", az: "Fayl görüntüləyici"
   },

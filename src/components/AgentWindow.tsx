@@ -60,6 +60,8 @@ const DOT = { ready: 'bg-emerald-500', starting: 'bg-amber-400', auth: 'bg-amber
 const LEFT_KEY = 'nova.agentWin.left';
 const RIGHT_KEY = 'nova.agentWin.right';
 const TIPS_KEY = 'nova.agentWin.tips';
+const VW_KEY = 'nova.agentWin.viewerW';
+const VW_MIN = 320;
 const MORE_KEY = 'nova.agentWin.moreOpen';
 const MCP_KEY = 'nova.agentWin.mcpOpen';
 const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
@@ -220,6 +222,32 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     if (narrow()) setRight(false);
     setVact(abs); setVnonce((n) => n + 1);
   };
+  // Görüntüleyici genişliği: sol kenar tutamağıyla sürüklenir (px, kalıcı); çift tık varsayılana döner
+  const [vw, setVw] = useState<number | null>(() => { try { const n = Number(localStorage.getItem(VW_KEY)); return n >= VW_MIN ? n : null; } catch { return null; } });
+  const [vdrag, setVdrag] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const clampVw = (n: number) => Math.round(Math.max(VW_MIN, Math.min(n, (bodyRef.current?.clientWidth ?? 1400) * 0.7)));
+  const persistVw = (n: number | null) => { try { if (n === null) localStorage.removeItem(VW_KEY); else localStorage.setItem(VW_KEY, String(n)); } catch { /* depolama kapalı */ } };
+  const startVDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const el = e.currentTarget; const rtl = getComputedStyle(el).direction === 'rtl';
+    const startX = e.clientX; const startW = el.parentElement?.getBoundingClientRect().width ?? VW_MIN;
+    el.setPointerCapture(e.pointerId); setVdrag(true);
+    const move = (ev: PointerEvent) => setVw(clampVw(startW + (rtl ? ev.clientX - startX : startX - ev.clientX)));
+    const end = () => {
+      el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', end); el.removeEventListener('pointercancel', end);
+      setVdrag(false); setVw((w) => { persistVw(w); return w; });
+    };
+    el.addEventListener('pointermove', move); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  };
+  const keyVResize = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const cur = vw ?? e.currentTarget.parentElement?.getBoundingClientRect().width ?? VW_MIN;
+    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+    const grow = (e.key === 'ArrowLeft') !== rtl;
+    const n = clampVw(cur + (grow ? 24 : -24)); setVw(n); persistVw(n);
+  };
   const closeAllViews = () => { setVtabs([]); setVact(''); };
   const closeView = (p: string) => setVtabs((v) => { const n = v.filter((x) => x.path !== p); if (vact === p) setVact(n[n.length - 1]?.path ?? ''); return n; });
   useEffect(() => {
@@ -315,7 +343,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
           </div>
         </div>
 
-        <div className="aw-body relative flex flex-1 min-h-0 p-2 pt-0">
+        <div ref={bodyRef} className="aw-body relative flex flex-1 min-h-0 p-2 pt-0">
           <div className="aw-scrim @4xl:hidden absolute inset-0 z-10 rounded-[var(--aw-r)] bg-black/40" data-show={left || right || vtabs.length > 0} onClick={() => { setLeft(false); setRight(false); closeAllViews(); }} aria-hidden />
 
           {/* Sol gezinme */}
@@ -476,9 +504,13 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
           )}
 
           {/* Dosya/fark görüntüleyici: sohbet ile sağ panel arasında editör gibi ayrı bölme; sekme açılınca genişler, kapanınca kapanır */}
-          <aside aria-label={t('agentWinViewer')} data-open={vtabs.length > 0}
+          <aside aria-label={t('agentWinViewer')} data-open={vtabs.length > 0} data-sized={vw !== null} data-drag={vdrag} style={vw !== null ? ({ '--aw-vw': `${vw}px` } as CSSProperties) : undefined}
             className="aw-rail aw-rail-r aw-viewer absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(560px,92%)] @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem] min-w-0 shrink-0 aw-card ms-2">
-            <div className="aw-rail-in h-full w-[min(560px,92vw)] max-w-full @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem]">
+            <div className="aw-rail-in relative h-full w-[min(560px,92vw)] max-w-full @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem]">
+              {vtabs.length > 0 && <div role="separator" aria-orientation="vertical" aria-label={t('agentWinResize')} title={t('agentWinResize')} tabIndex={0}
+                aria-valuemin={VW_MIN} aria-valuenow={vw ?? undefined}
+                onPointerDown={startVDrag} onKeyDown={keyVResize} onDoubleClick={() => { setVw(null); persistVw(null); }}
+                className="aw-vgrip hidden @4xl:block absolute inset-y-0 start-0 z-10 w-1.5 cursor-col-resize touch-none" />}
               {vtabs.length > 0 && <AgentFileView root={rootPath} tabs={vtabs} active={vact} nonce={vnonce} onSelect={setVact} onClose={closeView} onCloseAll={closeAllViews}
                 onMode={(p, m) => setVtabs((v) => v.map((x) => (x.path === p ? { ...x, mode: m } : x)))} onOpenEditor={(p) => { afterNav(); onOpenFile(p); }} />}
             </div>
