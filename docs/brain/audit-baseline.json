@@ -87,6 +87,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/components/AgentFileView.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/components/AgentTerminal.tsx",
    "n": 1,
    "sev": "düşük"
