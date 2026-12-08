@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Sol şerit başlıkları belirgin:** Sohbetler ve Biten işlemler başlıkları artık simgeli (vurgu renginde), daha büyük ve kalın; sayı rozeti vurgu renginde, ok sağda, üzerine gelince zemin açılır.
 - [fix] **Klasör geçişi anında:** Son klasörlerden birine geçince üst başlık, sağ yapay zekâ paneli ve dosya ağacı hemen yeni klasöre döner; ağaç arkadan yüklenir, hata olursa eski klasöre geri dönülür.
 - [improve] **Konum sekmesi iki düğme:** "Bu bilgisayar" (ortamlar: WSL, SSH, bulut) ve klasör düğmesi (açık klasör, son klasörler, klasör seç) artık ayrı düğmeler ve ayrı menüler.
 - [feat] **Konum menüsü: ortamlar:** "Bu bilgisayar" sekmesi artık VS Code gibi ortam menüsü açar: açık klasör, son klasörler, klasör seç; ardından Bulut (Codespaces), GitHub ortamı (github.dev), Tünel (yakında), WSL dağıtımları (Windows'ta kuruluysa, WSL içinden klasör açılır), SSH ve uzak ortamları yönet. Yalnız mevcut olanlar etkin, olmayan platform satırı hiç çıkmaz; ok tuşlarıyla gezilir.
@@ -51,6 +52,7 @@
 
 ### en
 
+- [improve] **More prominent sidebar headers:** The Chats and Finished actions headers now have accent-colored icons, larger medium-weight text, an accent count badge, the chevron on the right and a hover background.
 - [fix] **Instant folder switching:** Switching to a recent folder now updates the header, the AI panel on the right and the file tree immediately; the tree loads in the background and a failure rolls back to the previous folder.
 - [improve] **Location tab split into two buttons:** "This Computer" (environments: WSL, SSH, cloud) and the folder button (open folder, recent folders, pick folder) are now separate buttons with separate menus.
 - [feat] **Location menu: environments:** The "This Computer" tab now opens a VS Code-style environment menu: current folder, recent folders, choose folder; then Cloud (Codespaces), GitHub environment (github.dev), Tunnel (soon), WSL distributions (when installed on Windows; opens a folder from inside WSL), SSH and manage remote environments. Only available entries are enabled, platform-specific rows are omitted, and arrow keys navigate.

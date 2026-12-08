@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  Check, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap, Puzzle,
+  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, Play, Plus, PlugZap, Puzzle,
   RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
@@ -262,7 +262,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
                 </button>
             </div>
 
-            <RailSection title={t('agentWinChats')} count={chats.length} storageKey="nova.agentWin.chatsOpen" className="aw-in" style={stagger(1)}>
+            <RailSection title={t('agentWinChats')} icon={<MessageSquare size={15} />} count={chats.length} storageKey="nova.agentWin.chatsOpen" className="aw-in" style={stagger(1)}>
               {!hasChat && <div className="px-2 text-[12px] text-zinc-500">{t('agentWinChatsNone')}</div>}
               <ul className="space-y-0.5">
                 {chats.slice(0, 30).map((s, i) => (
@@ -275,7 +275,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               </ul>
             </RailSection>
 
-            <RailSection title={t('agentWinDone')} count={countFinishedTools(chats)} storageKey="nova.agentWin.doneOpen" defaultOpen={false} maxHeightClass="max-h-64" className="aw-in" style={stagger(2)}>
+            <RailSection title={t('agentWinDone')} icon={<CheckCircle2 size={15} />} count={countFinishedTools(chats)} storageKey="nova.agentWin.doneOpen" defaultOpen={false} maxHeightClass="max-h-64" className="aw-in" style={stagger(2)}>
               <div className="-mx-1"><DonePane chats={chats} onOpenFile={(p) => { afterNav(); onOpenFile(p); }} onOpenChat={openChatFromPane} /></div>
             </RailSection>
 

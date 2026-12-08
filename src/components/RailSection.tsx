@@ -6,6 +6,8 @@ const write = (key: string, v: boolean) => { try { localStorage.setItem(key, v ?
 
 interface Props {
   title: string;
+  /** Başlığın solundaki simge (vurgu renginde). */
+  icon?: ReactNode;
   /** Başlığın yanındaki sayı (0 ise gizli). */
   count?: number;
   /** Açık/kapalı durumunun yerel depolamadaki anahtarı. */
@@ -19,7 +21,7 @@ interface Props {
 }
 
 /** Sol şeritte açılır/kapanır bölüm: kapalıyken yalnız başlık satırı yer kaplar; durum kalıcıdır. */
-export function RailSection({ title, count = 0, storageKey, defaultOpen = true, maxHeightClass = 'max-h-56', className = '', style, children }: Props) {
+export function RailSection({ title, icon, count = 0, storageKey, defaultOpen = true, maxHeightClass = 'max-h-56', className = '', style, children }: Props) {
   const [open, setOpen] = useState(() => read(storageKey, defaultOpen));
   const bodyId = useId();
   const toggle = () => setOpen((v) => { write(storageKey, !v); return !v; });
@@ -27,11 +29,12 @@ export function RailSection({ title, count = 0, storageKey, defaultOpen = true, 
     <section className={`min-h-0 ${className}`} style={style} aria-label={title}>
       <button
         type="button" onClick={toggle} aria-expanded={open} aria-controls={bodyId}
-        className="w-full h-6 flex items-center gap-1 px-2 text-[11px] uppercase tracking-wide text-zinc-500 hover:text-zinc-300 motion-press"
+        className="w-full h-8 flex items-center gap-2 px-2 rounded-md text-[12.5px] font-medium text-zinc-300 hover:text-zinc-100 hover:bg-white/[0.06] motion-press"
       >
-        <ChevronRight size={12} className={`shrink-0 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${open ? 'rotate-90 rtl:rotate-90' : ''}`} />
+        {icon && <span className="shrink-0 text-indigo-300" aria-hidden>{icon}</span>}
         <span className="truncate">{title}</span>
-        {count > 0 && <span className="ms-auto shrink-0 rounded-full bg-white/[0.08] px-1.5 text-[10px] normal-case text-zinc-400">{count}</span>}
+        {count > 0 && <span className="shrink-0 rounded-full bg-indigo-500/20 px-1.5 text-[10.5px] font-normal text-indigo-100">{count}</span>}
+        <ChevronRight size={13} className={`ms-auto shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${open ? 'rotate-90 rtl:rotate-90' : ''}`} />
       </button>
       {open && <div id={bodyId} className={`mt-0.5 overflow-y-auto ${maxHeightClass}`}>{children}</div>}
     </section>
