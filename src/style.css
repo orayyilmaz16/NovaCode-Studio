@@ -1412,3 +1412,17 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 @keyframes awTermIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .aw-term-in { animation: awTermIn var(--dur-base) var(--ease-out-soft) both; }
 @media (prefers-reduced-motion: reduce) { .aw-term-in { animation: none !important; } }
+
+/* Agent Window: terminal ve yan şerit bölümleri açılır/kapanırken yumuşak geçer (yalnız jeton) */
+.aw-term, .aw-term-side { opacity: 0; transform: translateY(6px); transition-property: height, width, margin, opacity, transform, border-width; transition-duration: var(--dur-slow); transition-timing-function: var(--ease-out-soft); }
+.aw-term-side { transform: translateX(8px); }
+.aw-term[data-open="true"], .aw-term-side[data-open="true"] { opacity: 1; transform: none; }
+:dir(rtl) .aw-term-side { transform: translateX(-8px); }
+.rail-collapse { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--dur-slow) var(--ease-out-soft), opacity var(--dur-base) ease; }
+.rail-collapse[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.rail-collapse > * { min-height: 0; overflow: hidden; }
+.rail-collapse[data-open="true"] > * { overflow-y: auto; }
+/* Pencere kipi: sohbet sütunu dar kapsayıcıda daralır, tam ekranda genişler */
+@container (max-width: 1099px) { .ai-llm { --ai-w: min(var(--ai-w-pref, 680px), 100%); } .ai-llm .ai-scroll { padding-block: 1rem; } }
+@media (max-width: 640px) { .ai-llm .ai-composer { padding-inline: 0.5rem; } .ai-llm .ai-scroll { padding-inline: 0.75rem; } }
+@media (prefers-reduced-motion: reduce) { .aw-term, .aw-term-side, .rail-collapse { transition: none !important; } }

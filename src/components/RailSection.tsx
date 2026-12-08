@@ -36,7 +36,7 @@ export function RailSection({ title, icon, count = 0, storageKey, defaultOpen = 
         {count > 0 && <span className="shrink-0 rounded-full bg-indigo-500/20 px-1.5 text-[10.5px] font-normal text-indigo-100">{count}</span>}
         <ChevronRight size={13} className={`ms-auto shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${open ? 'rotate-90 rtl:rotate-90' : ''}`} />
       </button>
-      {open && <div id={bodyId} className={`mt-0.5 overflow-y-auto ${maxHeightClass}`}>{children}</div>}
+      <div className="rail-collapse" data-open={open}><div id={bodyId} inert={!open} aria-hidden={!open} className={`mt-0.5 overflow-y-auto ${maxHeightClass}`}>{children}</div></div>
     </section>
   );
 }

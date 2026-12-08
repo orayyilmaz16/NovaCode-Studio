@@ -110,5 +110,16 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
   const other = ['uiText', 'uiTextAi', 'uiTextTheme'].map((f) => read('src/i18n/' + f + '.ts')).join(' ');
   ok(used.every((k) => dict[k] || other.includes('  ' + k + ': {')), 'AgentTerminal: kullanılan tüm anahtarlar tanımlı', used.filter((k) => !dict[k] && !other.includes('  ' + k + ': {')).join());
 
+  {
+    const css = read('src/style.css'); const aw2 = read('src/components/AgentWindow.tsx'); const rs = read('src/components/RailSection.tsx');
+    const blk = css.slice(css.indexOf('Agent Window: terminal ve yan şerit'));
+    ok(aw2.includes("data-open={termOpen}") && blk.includes(".aw-term[data-open=\"true\"]"), 'terminal açılış/kapanış: data-open + opacity/transform geçişi');
+    ok(!/d+ms|cubic-bezier/.test(blk), 'yeni geçiş CSS: sabit ms/cubic-bezier yok (jeton)');
+    ok(/prefers-reduced-motion/.test(blk), 'yeni geçiş: azaltılmış hareket desteği');
+    ok(/rail-collapse/.test(rs) && rs.includes("inert={!open}") && /grid-template-rows: 0fr/.test(blk), 'RailSection: grid 0fr→1fr animasyonu, kapalıyken inert');
+    ok(aw2.includes("inert={!termOpen}"), 'kapalı terminal odak almaz (inert)');
+    ok(/@4xl:w-52 @6xl:w-60/.test(aw2) && aw2.includes("@4xl:max-w-[760px]"), 'responsive: sol şerit ve sohbet sütunu kapsayıcıya göre kademeli');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });

@@ -272,9 +272,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <aside
             aria-label={t('agentWinAgent')}
             data-open={left}
-            className="aw-rail aw-rail-l absolute inset-y-2 start-2 z-20 @4xl:static @4xl:z-auto w-[min(260px,85%)] @4xl:w-60 shrink-0"
+            className="aw-rail aw-rail-l absolute inset-y-2 start-2 z-20 @4xl:static @4xl:z-auto w-[min(260px,85%)] @4xl:w-52 @6xl:w-60 shrink-0"
           >
-           <div className="aw-rail-in h-full w-[260px] max-w-full @4xl:w-60 flex flex-col gap-3 overflow-y-auto overflow-x-hidden p-2 @4xl:p-0 @4xl:pb-1 @4xl:pe-2">
+           <div className="aw-rail-in h-full w-[260px] max-w-full @4xl:w-52 @6xl:w-60 flex flex-col gap-3 overflow-y-auto overflow-x-hidden p-2 @4xl:p-0 @4xl:pb-1 @4xl:pe-2">
             {rootName && <div className="aw-in flex items-center gap-1.5 px-2 min-w-0 text-[12px] text-zinc-500" style={stagger(0)} title={rootPath}><FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootName}</span></div>}
             <button type="button" onClick={newChat} className="aw-in w-full h-8 flex items-center gap-2 px-2 rounded-lg text-[13px] text-zinc-100 bg-white/[0.05] hover:bg-white/[0.09] motion-press" style={stagger(0)}>
               <Plus size={15} />{t('agentWinNew')}
@@ -397,16 +397,16 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               </div>
             )}
             <div className={`flex-1 min-h-0 flex-col ${view !== 'chat' ? 'hidden' : 'flex'}`}>
-            <div className={showHero ? 'flex-1 min-h-0 flex flex-col w-full max-w-[860px] mx-auto' : 'flex-1 min-h-0 flex flex-col'}>{children}</div>
+            <div className={showHero ? 'flex-1 min-h-0 flex flex-col w-full max-w-[860px] @4xl:max-w-[760px] @6xl:max-w-[860px] mx-auto' : 'flex-1 min-h-0 flex flex-col'}>{children}</div>
             </div>
           </main>
 
           {/* Yan terminal: sağ yan sütun, yana genişler (aşağıdaki sağ panelle birlikte kayar) */}
           {termSide && (
             <div
-              className="aw-term-side shrink-0 min-h-0 overflow-hidden border-white/[0.08] transition-[width] duration-(--dur-slow) ease-(--ease-out-soft)"
+              className="aw-term-side shrink-0 min-h-0 overflow-hidden border-white/[0.08] transition-[width] duration-(--dur-slow) ease-(--ease-out-soft)" data-open={termOpen}
               style={{ width: termOpen ? (termMax ? 'min(62%, 900px)' : 'min(44%, 560px)') : 0, minWidth: termOpen ? 280 : 0, borderInlineStartWidth: termOpen ? 1 : 0 }}
-              aria-hidden={!termOpen}
+              aria-hidden={!termOpen} inert={!termOpen}
             >
               {termSeen && <TerminalDock root={rootPath} term={term} chats={chats} open={termOpen} maxed={termMax} onMax={() => setTermMax((v) => !v)} onClose={toggleTerm} side={true} onToggleSide={toggleTermSide} runTarget={runTarget} />}
             </div>
@@ -416,9 +416,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           <aside
             aria-label={t('agentWinSide')}
             data-open={right}
-            className={`aw-rail aw-rail-r absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
+            className={`aw-rail aw-rail-r absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
           >
-            <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-72 @6xl:w-80'} flex flex-col`}>
+            <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} flex flex-col`}>
               {(() => {
                 const cur = PANES.find((x) => x.k === tab) ?? PANES[0];
                 const n = tab === 'changes' ? changes.length : 0;
@@ -465,9 +465,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           </div>
           {!termSide && (
             <div
-              className="aw-term aw-card shrink-0 overflow-hidden transition-[height,margin] duration-(--dur-slow) ease-(--ease-out-soft)"
+              className="aw-term aw-card shrink-0 overflow-hidden transition-[height,margin] duration-(--dur-slow) ease-(--ease-out-soft)" data-open={termOpen}
               style={{ height: termOpen ? (termMax ? '70%' : 'min(18rem, 42%)') : 0, marginTop: termOpen ? 8 : 0, borderWidth: termOpen ? 1 : 0 }}
-              aria-hidden={!termOpen}
+              aria-hidden={!termOpen} inert={!termOpen}
             >
               {termSeen && <TerminalDock root={rootPath} term={term} chats={chats} open={termOpen} maxed={termMax} onMax={() => setTermMax((v) => !v)} onClose={toggleTerm} side={false} onToggleSide={toggleTermSide} runTarget={runTarget} />}
             </div>
