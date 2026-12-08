@@ -99,7 +99,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 946 |
+| `src/components/AIAssistant.tsx` | 949 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
@@ -245,7 +245,7 @@
 |---|---|
 | `src/i18n/uiText.ts` | 811 |
 | `src/i18n/uiTextAgentWin.ts` | 635 |
-| `src/i18n/uiTextAi.ts` | 726 |
+| `src/i18n/uiTextAi.ts` | 729 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextDev.ts` | 529 |
 | `src/i18n/uiTextHabits.ts` | 234 |
@@ -422,7 +422,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1390 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1391 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 139 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

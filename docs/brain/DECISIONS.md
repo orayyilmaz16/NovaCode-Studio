@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (Agent Window karşılama: şema üstte, "Bu bilgisayar" sekmesi)
+Kurucu ekran görüntüsüne göre şema başlığın üstünde; composer üstünde konum sekmesi. Başlıkta kişi adı yok (veri kaynağı tanımlı değil).
+
 ## 08.12.2026 (Agent Window karşılaması kaldırıldı)
 Kurucu isteği: boş oturumda üstteki logo/başlık/son sohbet kartları olmaz, yalnız ortalanmış sohbet arayüzü.
 

@@ -108,7 +108,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-CONSOLE | `src/components/SnippetsEditor.tsx:11` | Kalan console.log |
 | düşük | Q-CONSOLE | `src/mockFiles.ts:89,91,112` | Kalan console.log (3×) |
 | düşük | Q-EMPTY-CATCH | `src/components/Preview.tsx:62` | Boş catch: hata yutuluyor |
-| düşük | Q-TODO | `src/i18n/uiTextAi.ts:309` | Açık TODO/FIXME |
+| düşük | Q-TODO | `src/i18n/uiTextAi.ts:312` | Açık TODO/FIXME |
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2993, `src/i18n/uiTextTheme.ts` 1359, `src/components/GitPanel.tsx` 1130, `electron-main.cjs` 1075, `src/components/FileTree.tsx` 1037, `electron/ai/ai.cjs` 997

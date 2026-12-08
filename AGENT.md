@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 08.12.2026 (50): Agent Window boş sohbet düzeni kurucu ekran görüntüsüne uyduruldu: üstte pencere şeması, başlık (`agentWinCook`), giriş kutusunun üstünde "Bu bilgisayar / klasör" sekmesi (`aiThisComputer` 8 dil). Şema 49'daki gibi altta değil, üstte. Başlıkta kullanıcı adı yok (kaynak yok). tsc temiz, görsel doğrulama yok.
 - 08.12.2026 (49): Boş sohbette (yalnız `llm`/Agent Window) giriş kutusunun altına "Editör penceresi → Agent Window" şeması eklendi (`AIAssistant.tsx`, yeni `aiEditorWindow` 8 dil). tsc temiz, görsel doğrulama yok.
 - 08.12.2026 (48): Agent Window orta alanındaki karşılama (logo, `agentWinCook`, son sohbet kartları) kaldırıldı; sohbet `showHero` iken tüm alanı doldurur (`AgentWindow.tsx`). `agentWinCook` anahtarı sözlükte duruyor. tsc temiz, görsel doğrulama yok.
 - 08.12.2026 (47): Sohbet boş hali sadeleşti: ortada `aiEmptyTitle` başlığı, altında giriş kutusu (`aiPlaceholderIdea`), karşılama/hızlı öneri kartları kaldırıldı (`AIAssistant.tsx`). tsc temiz, görsel doğrulama yok.

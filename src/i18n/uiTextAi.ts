@@ -86,6 +86,9 @@ export const AI_TEXT = {
   aiEditorWindow: {
     tr: "Editör penceresi", en: "Editor window", de: "Editor-Fenster", ru: "Окно редактора", ar: "نافذة المحرر", es: "Ventana del editor", fr: "Fenêtre de l’éditeur", az: "Redaktor pəncərəsi",
   },
+  aiThisComputer: {
+    tr: "Bu bilgisayar", en: "This Computer", de: "Dieser Computer", ru: "Этот компьютер", ar: "هذا الكمبيوتر", es: "Este equipo", fr: "Cet ordinateur", az: "Bu kompüter",
+  },
   aiPlaceholderAsk: {
     tr: "Bir şey sor… (/ komutlar, Enter gönderir)", en: "Ask something… (/ commands, Enter sends)", de: "Frag etwas… (/ Befehle, Enter sendet)", ru: "Спроси что-нибудь… (/ команды, Enter — отправить)", ar: "اسأل شيئاً… (/ أوامر، Enter للإرسال)", es: "Pregunta algo… (/ comandos, Enter envía)", fr: "Pose une question… (/ commandes, Entrée envoie)", az: "Nəsə soruş… (/ komandalar, Enter göndərir)",
   },

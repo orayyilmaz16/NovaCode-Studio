@@ -182,3 +182,6 @@ Agent Window orta sütununda boş oturumda üstte görünen logo + "Hadi üretel
 
 ## Pencere şeması (08.12.2026)
 Boş oturumda Agent Window'da giriş kutusunun altında Editör penceresi → Agent Window küçük şeması çıkar (VS Code gibi aşağıda; başlığın üstünde değil). "Agent Window" adı çevrilmez, "Editör penceresi" `aiEditorWindow` ile 8 dilde.
+
+## Karşılama düzeni v2 (08.12.2026)
+Agent Window (`llm`) boş oturum: şema (Editör penceresi → Agent Window) en üstte, altında `agentWinCook` başlığı, composer'ın üstüne yapışık "Bu bilgisayar / klasör adı" sekmesi. Önceki "şema altta" kararının yerini aldı (kurucu ekran görüntüsü).

@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Agent Window karşılama düzeni:** Boş sohbette üstte "Editör penceresi → Agent Window" şeması, altında "Hadi üretelim" başlığı; giriş kutusunun üstünde "Bu bilgisayar / klasör" sekmesi görünür.
 - [improve] **Agent Window: "Editör penceresi → Agent Window" örneği:** Boş sohbette giriş kutusunun altında küçük, sade bir şema gösterilir (üstte değil).
 - [improve] **Agent Window: üstteki karşılama kaldırıldı:** "Hadi üretelim" başlığı, logo ve son sohbetler kartları gitti; sohbet arayüzü ortada tek başına durur.
 - [improve] **Sohbet boş ekranı sade:** Oturum boşken ortada "Sıradaki hamle ne?" başlığı ve altında giriş kutusu görünür; hızlı öneri kartları kaldırıldı.
@@ -43,6 +44,7 @@
 
 ### en
 
+- [improve] **Agent Window welcome layout:** An empty chat shows the "Editor window → Agent Window" sketch on top, the "Let’s cook" title below it, and a "This Computer / folder" tab above the input box.
 - [improve] **Agent Window: "Editor window → Agent Window" sketch:** An empty chat shows a small, plain diagram below the input box (not above it).
 - [improve] **Agent Window: top welcome removed:** The "Let’s cook" title, logo and recent-chat cards are gone; the chat sits alone in the center.
 - [improve] **Simpler empty chat:** An empty session shows a centered "What’s the move?" title with the input box below it; quick-suggestion cards were removed.

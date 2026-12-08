@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown, BookOpen, Bug, Check, Layers, ShieldAlert, ChevronDown, ChevronRight, ClipboardCheck, FlaskConical, Hammer, Lock, ScanSearch, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
-  Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap
+  Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap, Monitor, FolderOpen
 } from 'lucide-react';
 import { t, getUiLang } from '../i18n/uiText';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
@@ -745,8 +745,15 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       <div className="relative flex-1 min-h-0">
       <div ref={scrollRef} onScroll={onScroll} className="ai-scroll absolute inset-0 overflow-y-auto overflow-x-hidden px-3 py-2 space-y-4 text-[12.5px]">
         {!session?.messages.length && (
-          <div className="absolute inset-0 flex items-end justify-center px-3 pb-6 pointer-events-none">
-            <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{t('aiEmptyTitle')}</h2>
+          <div className="absolute inset-0 flex flex-col items-center justify-end gap-6 px-3 pb-6 pointer-events-none">
+            {llm && (
+              <div className="flex items-center gap-2" aria-hidden>
+                <div className="w-40 rounded-md border border-zinc-700/70 text-[10px] text-zinc-300"><div className="px-2 py-1.5 border-b border-zinc-700/70 truncate">{t('aiEditorWindow')}</div><div className="flex gap-1 p-1"><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /></div></div>
+                <span className="text-zinc-600 text-[11px]">→</span>
+                <div className="w-56 rounded-md border border-zinc-700/70 text-[10px] text-zinc-300"><div className="px-2 py-1.5 border-b border-zinc-700/70 truncate">Agent Window</div><div className="flex gap-1 p-1"><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /><div className="flex-1 h-9 rounded-sm border border-zinc-800 bg-zinc-900/50" /></div></div>
+              </div>
+            )}
+            <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{llm ? t('agentWinCook') : t('aiEmptyTitle')}</h2>
           </div>
         )}
         {session?.messages.map((m) =>
@@ -835,6 +842,12 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); void addFiles(e.dataTransfer.files); } }}
       >
+        {llm && !session?.messages.length && (
+          <div className="mb-[-1px] ms-2 inline-flex items-center gap-3 rounded-t-lg border border-b-0 border-zinc-700/80 bg-nv-input/50 px-3 h-8 text-[12px] text-zinc-400 max-w-full">
+            <span className="inline-flex items-center gap-1.5 shrink-0"><Monitor size={13} />{t('aiThisComputer')}</span>
+            {rootPath && <span className="inline-flex items-center gap-1.5 min-w-0"><FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootPath.replace(/[\\/]+$/, '').split(/[\\/]/).pop()}</span></span>}
+          </div>
+        )}
         {values.aiContextPreview !== false && activeFile && (
           <button
             type="button" key={`${activeFile.name}:${selLines}:${ctxOn}`}
@@ -930,17 +943,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           {t('aiPrivacyLocal')}
         </p>
       </div>
-      {!session?.messages.length && (
-        <div className="flex-1 min-h-0 flex items-start justify-center px-3 pt-6 overflow-hidden" aria-hidden={!llm}>
-          {llm && (
-            <div className="flex items-center gap-2" aria-label={`${t('aiEditorWindow')} → Agent Window`}>
-              <div className="w-24 rounded-md border border-zinc-700/70 text-[9px] text-zinc-400"><div className="px-1.5 py-1 border-b border-zinc-700/70 truncate">{t('aiEditorWindow')}</div><div className="m-1 h-6 rounded-sm border border-zinc-800 bg-zinc-900/60" /></div>
-              <span className="text-zinc-600 text-[11px]">→</span>
-              <div className="w-24 rounded-md border border-zinc-700/70 text-[9px] text-zinc-400"><div className="px-1.5 py-1 border-b border-zinc-700/70 truncate">Agent Window</div><div className="m-1 h-6 rounded-sm border border-zinc-800 bg-zinc-900/60" /></div>
-            </div>
-          )}
-        </div>
-      )}
+      {!session?.messages.length && <div className="flex-1 min-h-0" aria-hidden />}
     </div>
   );
 };
