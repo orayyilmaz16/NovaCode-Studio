@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.21.0 | 08.12.2026 | minor | 13 new, 20 fix, 25 improved: Editor-style file viewer in the Agent Window | [v1.21.0](../../release-notes/v1.21.0.md) |
 | v1.20.1 | 07.12.2026 | patch | 1 improved: Dependencies updated | [v1.20.1](../../release-notes/v1.20.1.md) |
 | v1.20.0 | 07.12.2026 | minor | 1 fix, 6 improved: Title bar right group alignment | [v1.20.0](../../release-notes/v1.20.0.md) |
 | v1.19.13 | 07.12.2026 | patch | 2 improved: Formatting loads lighter | [v1.19.13](../../release-notes/v1.19.13.md) |
