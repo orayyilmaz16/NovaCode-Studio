@@ -47,3 +47,6 @@ Agent Window ajan tabanlıdır: Sohbet/Ajan anahtarı ve hızlı adım düğmele
 **Bu bilgisayar / klasör** sekmesi bir ortam menüsü açar: açık klasör, son klasörler ve klasör seç; ardından Bulut (GitHub Codespaces), GitHub ortamı (github.dev, bağlı depo varsa), Tünel (yakında), WSL dağıtımları (Windows'ta kuruluysa; WSL içinden klasör açılır), SSH ve uzak ortamları yönet. Ok tuşlarıyla gezebilirsin.
 
 Agent Window'un sol şeridinde **Sohbetler** ve **Biten işlemler** başlığa tıklayınca açılıp kapanır; durum hatırlanır.
+
+## Özelleştirmeler penceresi
+Ajanlar penceresinde **Özelleştirmeleri aç** ayrı bir pencere açar: Genel bakış, Ajanlar, Beceriler, Komutlar, Yönergeler, Kancalar, Araçlar, MCP sunucuları, Ajan eklentileri, Editör eklentileri, Tuvaller ve Otomasyonlar. Listeler gerçek proje dosyalarından (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`) ve MCP, eklenti, otomasyon ayarlarından gelir; dosyalar değişince ya da pencereye dönünce kendiliğinden yenilenir. Hiçbir yere veri gönderilmez: dosya içeriği yalnız ekranda gösterilir.

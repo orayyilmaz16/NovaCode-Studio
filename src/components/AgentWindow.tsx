@@ -10,10 +10,12 @@ import { AutomationsPane, BrowserPane, ChangesPane, countFinishedTools, DonePane
 import { AgentRemote } from './AgentRemote';
 import { RailSection } from './RailSection';
 const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
+const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
 import { allPlugins, cfgOf, getPluginState, subscribePlugins } from '../services/agentPlugins';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
+import '../i18n/uiTextCustom';
 import { useSettingValue } from '../services/SettingsContext';
 import { getMcpServers, refreshMcp, subscribeMcp, mcpAvailable } from '../services/mcpStore';
 import { loadSessions, type AiSession } from '../services/aiClient';
@@ -128,6 +130,7 @@ function FileRow({ item, depth, onOpen }: { item: FileItem; depth: number; onOpe
  */
 export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened }: Props) {
   const [remoteOpen, setRemoteOpen] = useState(false);
+  const [custOpen, setCustOpen] = useState(false);
   useEffect(() => { const h = () => setRemoteOpen(true); window.addEventListener('nova:open-remote', h); return () => window.removeEventListener('nova:open-remote', h); }, []);
   const [closing, setClosing] = useState(false);
   const timer = useRef<number>(0);
@@ -309,6 +312,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
 
             <section className="aw-in" style={stagger(4)}>
               <div className={secTitle}>{t('agentWinCustom')}</div>
+              <button type="button" onClick={() => setCustOpen(true)} className={`${navBtn} text-zinc-100`}><SlidersHorizontal size={14} className="text-indigo-300" /><span className="flex-1 truncate text-start">{t('czOpen')}</span></button>
               <button type="button" onClick={() => setOverview((o) => !o)} aria-expanded={overview} className={navBtn}><SlidersHorizontal size={14} className="text-zinc-500" />{t('agentWinOverview')}</button>
               {overview && (
                 <div className="aw-in mx-2 mb-1 mt-0.5 space-y-1.5 text-[12px]">
@@ -394,6 +398,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           </nav>
         </div>
       </div>
+      {custOpen && (
+        <Suspense fallback={null}>
+          <CustomizationsWindow root={rootPath} files={files} onClose={() => setCustOpen(false)} onOpenFile={(p) => { setCustOpen(false); afterNav(); onOpenFile(p); }} onOpenMcp={() => close(onOpenMcp)} onOpenSettings={() => close(onOpenSettings)} />
+        </Suspense>
+      )}
       {remoteOpen && onRemoteOpened && (
         <Suspense fallback={null}>
           <RemoteDialog onClose={() => setRemoteOpen(false)} onOpened={(r) => { setRemoteOpen(false); onRemoteOpened(r); }} />

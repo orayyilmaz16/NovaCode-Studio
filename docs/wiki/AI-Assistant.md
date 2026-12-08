@@ -47,3 +47,6 @@ The Agent Window is agent-based: there is no Chat/Agent switch or quick-step but
 The **This Computer / folder** tab opens an environment menu: current folder, recent folders and choose folder; then Cloud (GitHub Codespaces), GitHub environment (github.dev, when a repo is connected), Tunnel (soon), WSL distributions (when installed on Windows; opens a folder from inside WSL), SSH and manage remote environments. Arrow keys navigate.
 
 In the Agent Window left rail, **Chats** and **Completed actions** collapse and expand by clicking the header; the state is remembered.
+
+## Customizations window
+In the Agents window, **Open customizations** opens a separate window with Overview, Agents, Skills, Commands, Instructions, Hooks, Tools, MCP servers, Agent plugins, Editor extensions, Canvases and Automations. Lists come from your real project files (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`) and from the MCP, plugin and automation settings; they refresh by themselves when files change or you return to the window. Nothing is sent anywhere: file contents are only shown on screen.

@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Özelleştirmeler penceresi:** Ajanlar penceresinde "Özelleştirmeleri aç" ile ayrı bir pencere açılır: Genel bakış, Ajanlar, Beceriler, Komutlar, Yönergeler, Kancalar, Araçlar, MCP sunucuları, Ajan eklentileri, Editör eklentileri, Tuvaller ve Otomasyonlar. Hepsi gerçek kaynaktan canlı okunur (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`, MCP, eklenti ve otomasyon depoları); dosya eklenince, değişince ya da silinince ve pencereye dönünce kendiliğinden güncellenir. Arama, ayrıntı önizlemesi, "Editörde aç", MCP başlat/yeniden başlat ve eklenti/otomasyon aç-kapa vardır.
 - [improve] **Sol şerit başlıkları belirgin:** Sohbetler ve Biten işlemler başlıkları artık simgeli (vurgu renginde), daha büyük ve kalın; sayı rozeti vurgu renginde, ok sağda, üzerine gelince zemin açılır.
 - [fix] **Klasör geçişi anında:** Son klasörlerden birine geçince üst başlık, sağ yapay zekâ paneli ve dosya ağacı hemen yeni klasöre döner; ağaç arkadan yüklenir, hata olursa eski klasöre geri dönülür.
 - [improve] **Konum sekmesi iki düğme:** "Bu bilgisayar" (ortamlar: WSL, SSH, bulut) ve klasör düğmesi (açık klasör, son klasörler, klasör seç) artık ayrı düğmeler ve ayrı menüler.
@@ -52,6 +53,7 @@
 
 ### en
 
+- [feat] **Customizations window:** "Open customizations" in the Agents window opens a separate window: Overview, Agents, Skills, Commands, Instructions, Hooks, Tools, MCP servers, Agent plugins, Editor extensions, Canvases and Automations. Everything is read live from real sources (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`, the MCP, plugin and automation stores) and updates by itself when files are added, changed or removed and when you return to the window. It has search, a detail preview, "Open in editor", MCP start/restart and enable/disable switches for plugins and automations.
 - [improve] **More prominent sidebar headers:** The Chats and Finished actions headers now have accent-colored icons, larger medium-weight text, an accent count badge, the chevron on the right and a hover background.
 - [fix] **Instant folder switching:** Switching to a recent folder now updates the header, the AI panel on the right and the file tree immediately; the tree loads in the background and a failure rolls back to the previous folder.
 - [improve] **Location tab split into two buttons:** "This Computer" (environments: WSL, SSH, cloud) and the folder button (open folder, recent folders, pick folder) are now separate buttons with separate menus.

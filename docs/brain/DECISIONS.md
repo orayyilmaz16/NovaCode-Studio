@@ -2,6 +2,8 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (Özelleştirmeler penceresi; yalnız gerçek veri)
+Kurucu isteği: ayrı özelleştirme penceresi; ajanlar, kancalar, araçlar, eklentiler, tuvaller vb. gerçek zamanlı, uydurma olmadan. Karar: BrowserWindow değil, Agent Window içinde modal pencere (ana süreç/preload değişmez, tek veri yolu). Her liste gerçek kaynaktan: çalışma klasörü dosyaları (`.claude/`, `.github/`, kök yönerge dosyaları, `*.canvas`) mevcut `readDirectory`/`readFile` ile (yol doğrulaması ana süreçte), MCP/eklenti/otomasyon/uzantı depoları aboneliklerle. Dosya yoksa liste boş ve nereye eklenecek yazılı. KVKK: içerik yalnız ekranda gösterilir, 3. tarafa/AI'ya gönderilmez, saklanmaz; yeni yurt dışı aktarım yok. Sonuç: yeni özelleştirme türü = `customizations.ts`'e kaynak + `uiTextCustom.ts` metni + test.
 ## 08.12.2026 (Konum menüsü ortamları; yalnız gerçekten çalışanlar etkin)
 Kurucu isteği: "Bu bilgisayar" menüsü VS Code uzak ortam seçicisi gibi. Mevcut olanlar etkin: Bulut/GitHub (tarayıcı), WSL (gerçek klasör açma), SSH (RemoteDialog). Olmayan: Dev Tunnels → pasif "Yakında" (var olan `rwTunnel` kararıyla aynı). WSL yoksa satır çıkmaz. Mantık saf modülde (`environments.ts`) tutuldu ki UI olmadan test edilsin. Biten işlemler sol şeritte varsayılan kapalı (yer tasarrufu).
 
