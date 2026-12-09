@@ -126,7 +126,7 @@
 | `src/components/CompletionMenu.tsx` | 201 |
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
-| `src/components/ConnectorsWindow.tsx` | 352 |
+| `src/components/ConnectorsWindow.tsx` | 358 |
 | `src/components/CustomizationsWindow.tsx` | 258 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
@@ -342,7 +342,7 @@
 | `scripts/tests/autopilot.test.cjs` | 94 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
-| `scripts/tests/connectors.test.cjs` | 88 |
+| `scripts/tests/connectors.test.cjs` | 89 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |
 | `scripts/tests/debug-ai.test.cjs` | 137 |

@@ -325,7 +325,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   }, []);
   const showHero = !hasChat || emptyActive;
   const [view, setView] = useState<'chat' | 'auto'>('chat');
-  const connOn = servers.filter((s) => s.source === 'user' && s.state === 'ready').length;
+  const connOn = servers.filter((s) => s.source === 'user' && s.state === 'ready' && (!s.oauth || s.signedIn || s.target.includes('github'))).length;
 
   const runServer = (id: string, state: string) => {
     const api = window.electronAPI?.mcp;

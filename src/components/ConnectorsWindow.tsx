@@ -26,6 +26,10 @@ const errText = (code: string) => t(code === 'json' ? 'cnErrJson' : code === 'ex
 const planErr = (code: string) => t(code === 'rate-limit' ? 'cnPlgRate' : code === 'unsupported-source' ? 'cnPlgUnsupported' : 'cnMarketErr');
 const pcLabel = (c: string) => (PC_KEY[c] ? t(PC_KEY[c]) : c.slice(0, 1).toUpperCase() + c.slice(1));
 
+/** Gerçekten bağlı: sunucu hazır VE (OAuth gerekmiyor ya da giriş yapılmış ya da belirteç girdisiyle çalışıyor). Girişsiz "hazır" bağlı sayılmaz. */
+const needsLogin = (s: McpServerInfo, token?: unknown) => s.state === 'auth' || (s.state === 'ready' && s.oauth && !s.signedIn && !token);
+const isLinked = (s: McpServerInfo | undefined, token?: unknown) => !!s && s.state === 'ready' && !needsLogin(s, token);
+
 function loadMarkets(): string[] {
   try { const v = JSON.parse(localStorage.getItem(LS_MARKETS) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string' && REPO_RE.test(x)).slice(0, 10) : []; } catch { return []; }
 }
@@ -92,8 +96,8 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
   }, [user, lang]);
 
   const needle = q.trim().toLowerCase();
-  const shown = cards.filter((c) => (cat === 'all' || (cat === 'on' ? !!c.server : c.cat === cat)) && (!needle || `${c.name} ${c.desc}`.toLowerCase().includes(needle)));
-  const onCount = cards.filter((c) => c.server).length;
+  const shown = cards.filter((c) => (cat === 'all' || (cat === 'on' ? isLinked(c.server, c.token) : c.cat === cat)) && (!needle || `${c.name} ${c.desc}`.toLowerCase().includes(needle)));
+  const onCount = cards.filter((c) => isLinked(c.server, c.token)).length;
   const sideCats: { k: CatFilter; label: string; n?: number }[] = [
     { k: 'all', label: t('cnCatAll'), n: cards.length }, { k: 'on', label: t('cnCatOn'), n: onCount },
     ...CONN_CATS.map((k) => ({ k: k as CatFilter, label: t(CAT_KEY[k]), n: cards.filter((c) => c.cat === k).length })),
@@ -121,7 +125,8 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
       const id = `user:${name}`;
       const st = await api.start(id);
       await refreshMcp();
-      if (getMcpServers().find((s) => s.id === id)?.state === 'auth') { await api.login(id); await refreshMcp(); }
+      const cur = getMcpServers().find((s) => s.id === id);
+      if (cur && needsLogin(cur, token)) { await api.login(id); await refreshMcp(); }
       else if (!st.ok && !getMcpServers().find((s) => s.id === id && s.state === 'ready')) { setE(name, t('cnErrFail')); return false; }
       return true;
     } catch { setE(name, t('cnErrFail')); return false; } finally { setB(name, false); }
@@ -179,7 +184,8 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
           const id = `user:${sv.name}`;
           await api.start(id).catch(() => undefined);
           await refreshMcp();
-          if (getMcpServers().find((x) => x.id === id)?.state === 'auth') { await api.login(id).catch(() => undefined); await refreshMcp(); }
+          const cur = getMcpServers().find((x) => x.id === id);
+          if (cur && needsLogin(cur)) { await api.login(id).catch(() => undefined); await refreshMcp(); }
         }
       }
       setScan((s) => ({ ...s, [p.name]: r }));
@@ -191,7 +197,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
     const base = 'h-8 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md px-3 text-[12px] motion-press disabled:opacity-60';
     if (b || s?.state === 'starting') return <button type="button" disabled className={`${base} bg-white/[0.06] text-zinc-300`}><Loader2 size={12} className="animate-spin" />{t('cnConnecting')}</button>;
     if (!s) return <button type="button" onClick={() => void connect(c.key, c.url, c.token)} className={`${base} bg-indigo-500/25 text-indigo-100 hover:bg-indigo-500/35`}><Plug size={12} />{t('cnConnect')}</button>;
-    if (s.state === 'auth') return <button type="button" onClick={() => void signIn(s)} className={`${base} bg-indigo-500/25 text-indigo-100 hover:bg-indigo-500/35`}>{t('cnSignIn')}</button>;
+    if (needsLogin(s, c.token)) return <button type="button" onClick={() => void signIn(s)} className={`${base} bg-indigo-500/25 text-indigo-100 hover:bg-indigo-500/35`}>{t('cnSignIn')}</button>;
     if (s.state === 'error' || s.state === 'stopped') return <button type="button" onClick={() => void retry(s)} className={`${base} bg-white/[0.08] text-zinc-200 hover:bg-white/[0.14]`}><RotateCw size={12} />{t('cnRetry')}</button>;
     return <span className="inline-flex items-center gap-1 text-[12px] text-emerald-300"><Check size={13} />{t('cnConnected')}</span>;
   };
@@ -262,7 +268,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
                 <div><div className="mb-1 text-[11px] uppercase tracking-wide text-zinc-500">{t('cnAbout')}</div><p className="break-words text-[13px] leading-relaxed text-zinc-300" dir={selCard.cat === 'custom' ? 'ltr' : undefined}>{selCard.about}</p></div>
                 <div><div className="mb-1 text-[11px] uppercase tracking-wide text-zinc-500">{t('cnServer')}</div><p className="break-all text-[12px] text-zinc-400" dir="ltr">{selCard.url}</p></div>
                 <div><div className="mb-1.5 text-[11px] uppercase tracking-wide text-zinc-500">{t('cnToolsTitle')}</div>
-                  {selCard.server?.state === 'ready' && selCard.server.tools.length > 0
+                  {isLinked(selCard.server, selCard.token) && selCard.server && selCard.server.tools.length > 0
                     ? <ul className="flex flex-wrap gap-1.5">{selCard.server.tools.map((tl) => <li key={tl.name} className="rounded-md bg-white/[0.06] px-2 py-1 text-[11.5px] text-zinc-300" dir="ltr">{tl.name}</li>)}</ul>
                     : <p className="text-[12px] text-zinc-500">{t('cnToolsHint')}</p>}</div>
                 {cardErr(selCard)}
@@ -278,7 +284,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
                       <button type="button" onClick={() => setSel(c.key)} className="flex min-w-0 items-start gap-3 text-start">
                         <Logo name={c.name} brand={c.brand} />
                         <span className="min-w-0 flex-1"><span className="flex min-w-0 items-center gap-2"><span className="truncate text-[13.5px] font-medium text-zinc-100" dir="ltr">{c.name}</span>
-                          {c.server?.state === 'ready' && <span className="shrink-0 text-[11px] tabular-nums text-zinc-500">{t('agentWinTools').replace('{n}', String(c.server.tools.length))}</span>}</span>
+                          {isLinked(c.server, c.token) && c.server && <span className="shrink-0 text-[11px] tabular-nums text-zinc-500">{t('agentWinTools').replace('{n}', String(c.server.tools.length))}</span>}</span>
                           <span className="block text-[11px] text-zinc-500">{t(CAT_KEY[c.cat])}</span></span>
                       </button>
                       <p className="min-h-[3.6em] break-words text-[12px] leading-snug text-zinc-400 line-clamp-3" dir={c.cat === 'custom' ? 'ltr' : undefined}>{c.desc}</p>
