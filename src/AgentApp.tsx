@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AgentWindow } from './components/AgentWindow';
 import { AIAssistant } from './components/AIAssistant';
 
+import { t } from './i18n/uiText';
 import './i18n/uiTextAgentWin';
 import type { FileItem, GitStatus } from './types';
 
@@ -19,7 +20,7 @@ export default function AgentApp() {
   const [files, setFiles] = useState<FileItem[]>([]);
   const [git, setGit] = useState<GitStatus>(NO_GIT);
 
-  useEffect(() => { document.title = 'Agent Window'; }, []);
+  useEffect(() => { document.title = t('agentWinName'); }, [ready]);
 
   // İlk çizim yalnız klasör yoluna bağlı (tek hızlı IPC); dosya ağacı ve git durumu arkadan gelir. Eski yanıt yenisini ezmez.
   const seq = useRef(0);
@@ -51,7 +52,7 @@ export default function AgentApp() {
   }, [refresh, api]);
 
   const rootName = root.split(/[\\/]/).filter(Boolean).pop() ?? '';
-  if (!ready) return <div className="fixed inset-0 bg-nv-side" aria-busy="true" aria-label="Agent Window" />;
+  if (!ready) return <div className="fixed inset-0 bg-nv-side" aria-busy="true" aria-label={t('agentWinName')} />;
 
   return (
     <AgentWindow

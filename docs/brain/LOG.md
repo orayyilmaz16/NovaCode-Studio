@@ -3,6 +3,27 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 09.12.2026 12:49 · main
+<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
+- Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
+- Kod (11): `scripts/tests/agent-window.test.cjs`, `scripts/tests/terminal-menu.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AgentHeroDiagram.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextAgentWin.ts`, `src/i18n/uiTextAi.ts`, `src/services/useResizableWidth.ts`, `src/style.css`
+- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
+## 09.12.2026 12:38 · main
+<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
+- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]]
+- Kod (3): `scripts/tests/terminal-menu.test.cjs`, `src/components/AgentWindow.tsx`, `src/services/useResizableWidth.ts`
+- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
+## 09.12.2026 12:37 · auto/20261209-093241
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `src/components/AgentWindow.tsx`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
 ## 09.12.2026 12:32 · main
 <!-- sig:c2NyaXB0cy90ZXN0cy9sb2NhdGlvbi1waWNrZXIu -->
 - Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
@@ -260,25 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
 - Kod (4): `src/components/AgentWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/components/RailSection.tsx`, `src/style.css`
 - Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/motion.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 08:04 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (7): `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`, `src/i18n/uiText.ts`, `scripts/tests/customizations.test.cjs`, `src/components/CustomizationsWindow.tsx`, `src/i18n/uiTextCustom.ts`, `src/services/customizations.ts`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 07:53 · auto/20261207-092529
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (2): `src/components/AgentWindow.tsx`, `src/components/RailSection.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 07:48 · auto/20261207-092529
-<!-- sig:c3JjL0FwcC50c3gsfCxBR0VOVC5tZCxDSEFOR0VM -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/App.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
 - Durum: ✓ belgelendi

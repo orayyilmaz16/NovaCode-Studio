@@ -111,7 +111,7 @@
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 420 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 627 |
+| `src/components/AgentWindow.tsx` | 636 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -261,14 +261,14 @@
 | `src/services/useFocusTrap.ts` | 59 |
 | `src/services/useGithubAuth.ts` | 32 |
 | `src/services/useHabits.ts` | 5 |
-| `src/services/useResizableWidth.ts` | 92 |
+| `src/services/useResizableWidth.ts` | 94 |
 | `src/services/userSnippets.ts` | 57 |
 | `src/services/whatsNew.ts` | 84 |
 
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 812 |
+| `src/i18n/uiText.ts` | 815 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 750 |
 | `src/i18n/uiTextComp.ts` | 347 |
@@ -318,7 +318,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
-| `scripts/tests/agent-window.test.cjs` | 181 |
+| `scripts/tests/agent-window.test.cjs` | 182 |
 | `scripts/tests/ai-button.test.cjs` | 130 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
 | `scripts/tests/ai-complete.test.cjs` | 205 |
@@ -399,7 +399,7 @@
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/term.test.cjs` | 74 |
-| `scripts/tests/terminal-menu.test.cjs` | 199 |
+| `scripts/tests/terminal-menu.test.cjs` | 210 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 126 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |
@@ -452,7 +452,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1398 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1399 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 139 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
@@ -589,9 +589,9 @@
 | Yapay Zekâ | `aiAgentInstructions` | Ajan: özel yönerge | text | `""` | ≤600 karakter |
 | Yapay Zekâ | `aiDictationLang` | Dikte dili | select | `"ui"` | ui, auto |
 | Yapay Zekâ | `aiDictationAutoSend` | Dikteden sonra otomatik gönder | toggle | `false` |  |
-| Yapay Zekâ | `agentWinPrewarm` | Agent Window'u arka planda hazır tut | toggle | `true` |  |
-| Yapay Zekâ | `agentWinAlwaysOnTop` | Agent Window her zaman üstte | toggle | `false` |  |
-| Yapay Zekâ | `agentWinButton` | Agent Window düğmesini başlıkta göster | toggle | `true` |  |
+| Yapay Zekâ | `agentWinPrewarm` | Ajan Penceresi'ni arka planda hazır tut | toggle | `true` |  |
+| Yapay Zekâ | `agentWinAlwaysOnTop` | Ajan Penceresi her zaman üstte | toggle | `false` |  |
+| Yapay Zekâ | `agentWinButton` | Ajan Penceresi düğmesini başlıkta göster | toggle | `true` |  |
 | Ortak düzenleme | `collabEnabled` | Ortak düzenlemeyi aç | toggle | `false` |  |
 | Ortak düzenleme | `collabUrl` | Sunucu adresi | text | `""` | ≤200 karakter |
 | Hakkında ve yedek | `updateAutoCheck` | Açılışta güncellemeleri denetle | toggle | `true` |  |

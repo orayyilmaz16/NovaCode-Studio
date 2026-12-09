@@ -75,6 +75,10 @@ const RW_MAX = 640;
 const MORE_KEY = 'nova.agentWin.moreOpen';
 const MCP_KEY = 'nova.agentWin.mcpOpen';
 const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
+/** Seçili GitHub deposu klasör gibi kalıcıdır (yalnız `sahip/depo` adı yerelde; içerik/token yok). */
+const REPO_KEY = 'nova.agentWin.repo';
+const loadRepo = () => { try { const v = localStorage.getItem(REPO_KEY) ?? ''; return /^[\w.-]+\/[\w.-]+$/.test(v) ? v : ''; } catch { return ''; } };
+const saveRepo = (v: string) => { try { if (v) localStorage.setItem(REPO_KEY, v); else localStorage.removeItem(REPO_KEY); } catch { /* depolama kapalı */ } };
 const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
 type PaneTab = 'plan' | 'changes' | 'files' | 'browser';
 const PANES: { k: PaneTab; Icon: typeof ListChecks; label: () => string }[] = [
@@ -200,7 +204,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   const [right, setRight] = useState(() => wide && flag(RIGHT_KEY, true));
   const [tab, setTab] = useState<PaneTab>('changes');
   // GitHub deposuna klonlamadan gözat: sağ panel depo görünümüne geçer (klasör yapısı + son commit'ler); sekme seçilince kapanır
-  const [repoView, setRepoView] = useState('');
+  const [repoView, setRepoView] = useState(loadRepo);
+  const mountedAt = useRef(Date.now());
   // Alt terminal: üst çubuktaki düğmeyle aşağı doğru açılır; bir kez açılınca oturum bağlı kalır
   const [termOpen, setTermOpen] = useState(() => flag('nova.aw.term', false));
   const [termSeen, setTermSeen] = useState(termOpen);
@@ -213,7 +218,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   useEffect(() => {
     if (prevRoot.current === rootPath) return;
     prevRoot.current = rootPath;
-    setRepoView('');
+    // Açılışta geri yüklenen klasör, kullanıcının son seçtiği depoyu ezmez; sonradan klasör açılırsa depo yerine klasör gelir
+    if (rootPath && Date.now() - mountedAt.current > 2500) setRepoView('');
     if (rootPath) { setTab('files'); setRight(true); save(RIGHT_KEY, true); setSeen((v) => ({ ...v, files: true })); }
   }, [rootPath]);
   const [tips, setTips] = useState(() => flag(TIPS_KEY, true));
@@ -255,17 +261,20 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   const leftEl = useRef<HTMLElement | null>(null);
   const settled = useRef({ side: 0, view: 0, left: 0 });
   useEffect(() => {
-    const ro = new ResizeObserver(() => {
+    // Ölçüm animasyon bitince yapılır: geçiş sırasındaki ara genişlikler taban sayılırsa sonraki açılış/kapanışta görünüm yanlış boyuta atlar.
+    let timer = 0;
+    const read = () => {
       const sd = sideEl.current; const vw2 = viewEl.current; const lf = leftEl.current;
       if (sd && sd.dataset.open === 'true') settled.current.side = sd.getBoundingClientRect().width;
       if (lf && lf.dataset.open === 'true') settled.current.left = lf.getBoundingClientRect().width;
-      // Taban genişlik: sağ panel açıkken ölçülür (sol şerit açık olmak zorunda değil; görüntüleyici genişliği flex'ten değil sınıf/değişkenden gelir)
-      if (vw2 && vw2.dataset.open === 'true' && sd?.dataset.open === 'true' && vw2.dataset.drag !== 'true') settled.current.view = vw2.getBoundingClientRect().width;
-    });
+      // Taban genişlik: sağ panel açıkken ve görünüm büyütülmemişken ölçülür (sol şerit açık olmak zorunda değil)
+      if (vw2 && vw2.dataset.open === 'true' && vw2.dataset.grown !== 'true' && sd?.dataset.open === 'true' && vw2.dataset.drag !== 'true') settled.current.view = vw2.getBoundingClientRect().width;
+    };
+    const ro = new ResizeObserver(() => { window.clearTimeout(timer); timer = window.setTimeout(read, 360); });
     if (sideEl.current) ro.observe(sideEl.current);
     if (viewEl.current) ro.observe(viewEl.current);
     if (leftEl.current) ro.observe(leftEl.current);
-    return () => ro.disconnect();
+    return () => { window.clearTimeout(timer); ro.disconnect(); };
   }, []);
   const rres = useResizableWidth({ storageKey: RW_KEY, min: tab === 'browser' ? 320 : 224, cap: RW_MAX, bodyRef });
   // Sol gezinme kapanınca da görüntüleyici boşalan yeri devralır (sağ panel kapanışıyla birikir)
@@ -279,15 +288,15 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     window.addEventListener('nova:aw-view', h);
     return () => window.removeEventListener('nova:aw-view', h);
   });
-  useEffect(() => { setActiveRepo(repoView); return () => setActiveRepo(''); }, [repoView]);
+  useEffect(() => { setActiveRepo(repoView); saveRepo(repoView); return () => setActiveRepo(''); }, [repoView]);
   const toggleLeft = () => { if (narrow()) setRight(false); setLeft((v) => { save(LEFT_KEY, !v); return !v; }); };
   const toggleRight = () => { if (narrow()) setLeft(false); setRight((v) => { save(RIGHT_KEY, !v); return !v; }); };
   useEffect(() => {
-    const h = (e: Event) => { const f = (e as CustomEvent<string>).detail; if (typeof f === 'string' && f) { if (narrow()) setLeft(false); setRepoView(f); setRight(true); save(RIGHT_KEY, true); } };
+    const h = (e: Event) => { const f = (e as CustomEvent<string>).detail; if (typeof f === 'string' && f) { if (narrow()) setLeft(false); setRepoView(f); setTab('files'); setRight(true); save(RIGHT_KEY, true); } };
     window.addEventListener('nova:aw-repo', h);
     return () => window.removeEventListener('nova:aw-repo', h);
   }, []);
-  const pickTab = (k: PaneTab) => { setRepoView(''); if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
+  const pickTab = (k: PaneTab) => { if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
 
   const { scan, busy: scanBusy, refresh: refreshScan } = useScan(rootPath, files, moreOpen || custOpen || warm);
   const custCounts = useCustomCounts(scan);
@@ -346,7 +355,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
       <div
         role={standalone ? 'main' : 'dialog'}
         aria-modal="false"
-        aria-label="Agent Window"
+        aria-label={t('agentWinName')}
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => { if (e.key === 'Escape' && !e.defaultPrevented && (e.target as HTMLElement).tagName !== 'TEXTAREA') { e.stopPropagation(); close(); } }}
         className={standalone
@@ -359,7 +368,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
             <button type="button" onClick={toggleLeft} title={t('agentWinRail')} aria-label={t('agentWinRail')} aria-pressed={left} className={`${iconBtn} app-no-drag shrink-0`}><PanelLeft size={15} /></button>
             <div className={`flex items-center gap-1.5 flex-1 min-w-0 h-full ps-1 ${standalone ? 'app-drag' : ''}`}>
               <img src="./agent-logo.svg" alt="" width={20} height={20} className="shrink-0 rounded-[5px]" draggable={false} />
-              <span className="font-medium text-zinc-100 truncate min-w-0 hidden @xl:inline">Agent Window</span>
+              <span className="font-medium text-zinc-100 truncate min-w-0 hidden @xl:inline">{t('agentWinName')}</span>
             </div>
           </div>
           <div className="flex items-center justify-end gap-1 flex-1 min-w-0 h-full">
@@ -536,7 +545,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
           )}
 
           {/* Dosya/fark görüntüleyici: sohbet ile sağ panel arasında editör gibi ayrı bölme; sekme açılınca genişler, kapanınca kapanır */}
-          <aside ref={(el) => { viewEl.current = el; vres.bind(el); }} aria-label={t('agentWinViewer')} data-open={vtabs.length > 0} data-sized={vShown !== null} data-drag={vres.drag} style={vShown !== null ? ({ '--aw-vw': `${vShown}px` } as CSSProperties) : undefined}
+          <aside ref={(el) => { viewEl.current = el; vres.bind(el); }} aria-label={t('agentWinViewer')} data-open={vtabs.length > 0} data-sized={vShown !== null} data-grown={grow > 0} data-drag={vres.drag} style={vShown !== null ? ({ '--aw-vw': `${vShown}px` } as CSSProperties) : undefined}
             className="aw-rail aw-rail-r aw-viewer absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(560px,92%)] @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem] min-w-0 shrink-0 aw-card ms-2">
             <div className="aw-rail-in relative h-full w-[min(560px,92vw)] max-w-full @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem]">
               {vtabs.length > 0 && <div role="separator" aria-orientation="vertical" aria-label={t('agentWinResize')} title={t('agentWinResize')} tabIndex={0} {...vres.gripProps}
@@ -559,10 +568,10 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                 className="aw-vgrip hidden @4xl:block absolute inset-y-0 start-0 z-10 w-1.5 cursor-col-resize touch-none" />
               <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
               <div key={tab} className={`aw-view min-h-0 min-w-0 flex-1 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
-                {repoView && <AgentRepoPane canClone={!!standalone} onOpenFile={(p) => openRemote(repoView, p)} fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
-                {!repoView && tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
-                {!repoView && tab === 'browser' && <BrowserPane suggested={term.url} />}
-                {!repoView && tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} onChanged={onGitChanged} />}
+                {tab === 'files' && repoView && <AgentRepoPane canClone={!!standalone} onOpenFile={(p) => openRemote(repoView, p)} fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
+                {tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
+                {tab === 'browser' && <BrowserPane suggested={term.url} />}
+                {tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} onChanged={onGitChanged} />}
                 {!repoView && tab === 'files' && (
                   files.length === 0
                     ? <div className="px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNeedFolder')}</div>

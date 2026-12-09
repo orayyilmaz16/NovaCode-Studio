@@ -595,6 +595,9 @@ export const UI_TEXT = {
   expSugNearby: {
     tr: "Yakın dosya", en: "Nearby file", de: "Nahe Datei", ru: "Рядом", ar: "ملف قريب", es: "Archivo cercano", fr: "Fichier voisin", az: "Yaxın fayl",
   },
+  agentWinName: {
+    tr: "Ajan Penceresi", en: "Agent Window", de: "Agent-Fenster", ru: "Окно агента", ar: "نافذة الوكيل", es: "Ventana del agente", fr: "Fenêtre d'agent", az: "Agent Pəncərəsi",
+  },
   srRecent: {
     tr: "Son aramalar", en: "Recent searches", de: "Letzte Suchen", ru: "Недавние поиски", ar: "عمليات البحث الأخيرة", es: "Búsquedas recientes", fr: "Recherches récentes", az: "Son axtarışlar",
   },

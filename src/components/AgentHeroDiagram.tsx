@@ -92,7 +92,7 @@ function AgentCard({ onPulse }: { onPulse: () => void }) {
     >
       <div className="flex items-center gap-1.5 px-2.5 h-8 border-b border-zinc-700/70">
         <Bot size={12} className="text-indigo-300" />
-        <span className="truncate text-[10.5px] text-zinc-300">Agent Window</span>
+        <span className="truncate text-[10.5px] text-zinc-300">{t('agentWinName')}</span>
         <i className="aw-hero-status ms-auto block size-1.5 rounded-full" data-done={done} aria-hidden />
       </div>
       <div className="p-2 flex flex-col gap-2">

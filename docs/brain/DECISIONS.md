@@ -630,3 +630,6 @@ Karar: `AgentSidePanes.tsx` ve `AgentTerminal.tsx` içindeki hook/yardımcılar 
 
 ## 09.12.2026 — CSS bütçesi 220 → 260 KB
 Karar: `MAX_CSS_KB` varsayılanı 260 KB (`check-bundle.mjs`, `health-monitor.mjs`). Gerekçe: GitHub depo görünümü, commit çubuğu ve Agent Window ek arayüzleri sonrası en büyük CSS 191 KB ölçüldü (%87, #404 uyarısı). Tailwind + Monaco tabanı yüksek ve her özellik birkaç KB ekliyor; uyarı gürültüsü yerine bilinçli bütçe. Yeniden bakılacak eşik: 85% ≈ 221 KB.
+
+## 09.12.2026 — Genişlik sınırı ölçümü
+Karar: yan sütun üst sınırı, sütunun kendi flex satırındaki kardeşlerden hesaplanır. Gerekçe: gövde çocukları sayılınca sınır asgariye çöküyor, panel kapanınca görüntüleyici genişleyemiyordu.

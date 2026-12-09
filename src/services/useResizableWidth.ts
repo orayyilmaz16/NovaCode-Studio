@@ -28,15 +28,17 @@ export function useResizableWidth({ storageKey, min, cap, bodyRef }: Opts) {
     const body = bodyRef.current;
     const me = ref.current;
     if (!body || !me) return;
+    // Kardeşler sütunun KENDİ satırındadır (sohbet + paneller); gövdenin doğrudan çocukları sayılırsa tüm satır "diğer sütun" sanılıp üst sınır asgariye çöker
+    const row = me.parentElement ?? body;
     let others = 0;
-    for (const c of Array.from(body.children) as HTMLElement[]) {
+    for (const c of Array.from(row.children) as HTMLElement[]) {
       if (c === me || c.tagName === 'MAIN') continue;
       const cs = getComputedStyle(c);
       if (cs.position === 'absolute') continue;
       others += c.getBoundingClientRect().width + parseFloat(cs.marginInlineStart || '0') + parseFloat(cs.marginInlineEnd || '0');
     }
     const meCs = getComputedStyle(me);
-    const next = Math.max(min, Math.min(cap, Math.floor(body.clientWidth - others - CHAT_MIN - parseFloat(meCs.marginInlineStart || '0'))));
+    const next = Math.max(min, Math.min(cap, Math.floor(row.clientWidth - others - CHAT_MIN - parseFloat(meCs.marginInlineStart || '0'))));
     setMax((m) => (m === next ? m : next));
   };
   useEffect(() => {

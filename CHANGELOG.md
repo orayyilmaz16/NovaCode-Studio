@@ -4,7 +4,17 @@
 
 ### tr
 
+- [improve] **"Agent Window" artık 8 dilde:** Pencere adı seçtiğin dile çevrilir (Ajan Penceresi, Agent-Fenster, Окно агента, نافذة الوكيل, Ventana del agente, Fenêtre d'agent, Agent Pəncərəsi); başlık düğmesi, pencere başlığı, komut paleti ve ayarlar dahil.
+- [fix] **Depo klasör gibi kalır:** Açtığın GitHub deposu, kenar çubuğunda başka eylem ya da sekmeye tıklayınca artık kaybolmaz; Dosyalar sekmesinde durur ve tıpkı normal klasör gibi hatırlanır.
+- [fix] **Dosya görünümü genişlerken sıçramaz:** Panel açılıp kapanırken ara genişlikler "taban" sanılıp bir sonraki geçişi bozuyordu, iç içerik de anında son genişliğe atlıyordu. Ölçüm artık animasyon bitince yapılır, içerik dış kartı kare kare izler; geçiş akıcıdır.
+- [fix] **Sağ panel kapanınca dosya görünümü gerçekten genişler:** Genişlik üst sınırı yanlış ölçülüyordu (tüm satır "başka sütun" sayılıp sınır asgariye düşüyordu), bu yüzden hem sürükleme hem panel kapanınca genişleme kısıtlanıyordu. Artık sınır kardeş sütunlara göre doğru hesaplanır.
+
 ### en
+
+- [improve] **"Agent Window" in 8 languages:** The window name is now translated to your language (Ajan Penceresi, Agent-Fenster, Окно агента, نافذة الوكيل, Ventana del agente, Fenêtre d'agent, Agent Pəncərəsi), including the title button, window title, command palette and settings.
+- [fix] **Repo stays like a folder:** A GitHub repo you open no longer disappears when you click other sidebar actions or tabs; it shows in the Files tab and is remembered, just like a regular folder.
+- [fix] **File view no longer jumps while widening:** Intermediate widths during panel open/close were taken as the base and broke the next transition, and the inner content jumped to the final width. Measuring now waits for the animation to finish and the content follows the card frame by frame.
+- [fix] **The file view now really widens when the right panel closes:** The width cap was mis-measured (the whole row counted as "another column" so the cap collapsed to the minimum), limiting both dragging and growth on panel close. The cap is now computed from sibling columns correctly.
 
 ## 1.23.4 - 09.12.2026
 <!-- level: patch -->

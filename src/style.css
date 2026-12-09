@@ -1274,7 +1274,9 @@ button.status-item:hover {
 .aw-vgrip:hover, .aw-vgrip:focus-visible, .aw-viewer[data-drag="true"] .aw-vgrip { background: rgb(129 140 248 / 0.45); outline: none; }
 .aw-viewer[data-drag="true"], .aw-viewer[data-drag="true"] .aw-rail-in { transition: none !important; user-select: none; }
 @container (min-width: 896px) {
-  .aw-viewer[data-open="true"][data-sized="true"], .aw-viewer[data-open="true"][data-sized="true"] .aw-rail-in { width: var(--aw-vw) !important; }
+  .aw-viewer[data-open="true"][data-sized="true"] { width: var(--aw-vw) !important; }
+  /* İç içerik dış kartı kare kare izler (kart genişlerken içerik tek seferde sıçramaz) */
+  .aw-viewer[data-open="true"][data-sized="true"] .aw-rail-in { width: 100% !important; }
 }
 /* İçindeki satırlar şerit her açıldığında sırayla yukarı süzülür */
 .aw-rail .aw-in { animation: none; }
