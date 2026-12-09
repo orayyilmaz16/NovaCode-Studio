@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.23.2 | 09.12.2026 | patch | 1 fix, 3 improved: File view widens when the right panel closes | [v1.23.2](../../release-notes/v1.23.2.md) |
 | v1.23.1 | 09.12.2026 | patch | 1 improved: Simpler left rail | [v1.23.1](../../release-notes/v1.23.1.md) |
 | v1.23.0 | 09.12.2026 | minor | 9 new, 6 fix, 6 improved: Repo files open inside the Agent Window | [v1.23.0](../../release-notes/v1.23.0.md) |
 | v1.22.0 | 08.12.2026 | minor | 2 fix, 4 improved: Chats and Finished actions hover gap | [v1.22.0](../../release-notes/v1.22.0.md) |
