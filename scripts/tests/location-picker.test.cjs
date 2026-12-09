@@ -57,7 +57,7 @@ const lp = read('src/components/LocationPicker.tsx');
 ok(/aria-haspopup="menu"/.test(lp) && /aria-expanded=\{menuKind === 'env'\}/.test(lp) && /aria-expanded=\{menuKind === 'folder'\}/.test(lp) && /role="menu"/.test(lp) && /role="menuitem"/.test(lp), 'erişilebilirlik rolleri');
 ok(/Escape/.test(lp) && /mousedown/.test(lp), 'Esc ve dışarı tıklama menüyü kapatır');
 ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(lp), 'ham HTML yok');
-ok(/slice\(0, 5\)/.test(lp), 'son klasör listesi sınırlı');
+ok(/slice\(0, needle \? 12 : 5\)/.test(lp), 'son klasör listesi sınırlı');
 ok(/title=\{r\.path\}/.test(lp) && /title=\{rootPath/.test(lp), 'tam yol yalnız ipucunda');
 
 console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
