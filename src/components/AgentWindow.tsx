@@ -56,6 +56,8 @@ interface Props {
   /** Git özeti (dal, push/pull farkı): Değişiklikler sekmesi commit durumunu gösterir. */
   git?: GitSummary;
   /** Uzak (SSH) bağlantı penceresi Ajan penceresinin içinde açılır; klasör açılınca çağrılır. Verilmezse uzak düğmesi çıkmaz. */
+  /** Commit/push/sahneleme sonrası git durumunu yenile (ayrı pencerede ve editörde). */
+  onGitChanged?: () => void;
   onRemoteOpened?: (r: { rootPath: string; rootName: string; trusted?: boolean; remote?: { hostId: string; name: string }; tree: FileItem[] }) => void;
   /** Editörde açık etkin dosya: terminal menüsündeki "Etkin dosyayı çalıştır" için. Ayrı Agent Window'da verilmez (satır pasif görünür). */
   runTarget?: { path: string; language?: string } | null;
@@ -166,7 +168,7 @@ function FileRow({ item, depth, onOpen }: { item: FileItem; depth: number; onOpe
  * Sol: yeni oturum, sohbetler, başlangıç adımları, özelleştirme. Orta: karşılama + sohbet (AIAssistant). Sağ: Değişiklikler / Dosyalar.
  * Dar ekranda sol ve sağ şerit çekmece olur.
  */
-export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened, runTarget }: Props) {
+export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened, onGitChanged, runTarget }: Props) {
   const [remoteOpen, setRemoteOpen] = useState(false);
   const [custOpen, setCustOpen] = useState(false);
   const [mcpOpen, setMcpOpen] = useState(false);
@@ -543,10 +545,10 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                 className="aw-vgrip hidden @4xl:block absolute inset-y-0 start-0 z-10 w-1.5 cursor-col-resize touch-none" />
               <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
               <div key={tab} className={`aw-view min-h-0 min-w-0 flex-1 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
-                {repoView && <AgentRepoPane fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
+                {repoView && <AgentRepoPane canClone={!!standalone} fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
                 {!repoView && tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
                 {!repoView && tab === 'browser' && <BrowserPane suggested={term.url} />}
-                {!repoView && tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} />}
+                {!repoView && tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} onChanged={onGitChanged} />}
                 {!repoView && tab === 'files' && (
                   files.length === 0
                     ? <div className="px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNeedFolder')}</div>

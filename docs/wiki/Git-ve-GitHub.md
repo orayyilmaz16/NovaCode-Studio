@@ -31,3 +31,7 @@ PR aç, depoyu yayınla, açık PR ve Actions durumunu gör.
 Agent Window'da sohbet kutusunun üstünde, klasör düğmesinin yanındaki "GitHub" düğmesi bağlı GitHub hesabındaki depoları (özel dahil) listeler. Depoyu seçince seçtiğin klasöre klonlanır ve proje olarak açılır; daha önce klonladıysan doğrudan açılır. GitHub bağlı değilse menüden "GitHub'a bağlan" ile giriş yapılır.
 
 Depoya tıklayınca klonlanmaz: sağ panel depo görünümüne geçer; son commit'leri (tıklayınca değişen dosyalar, +/− satırlar) ve dosya boyutlarıyla klasör yapısını gösterir. Yerel klasör olarak açmak için panelde "Klonla ve aç"a bas.
+
+## Agent Window'da commit ve push
+
+"Değişiklikler" sekmesinde dosya kutularıyla commit'e girecekleri seç, mesajı yaz (isteğe bağlı yerel yapay zekâ önerir) ve "Commit" ya da "Commit ve push"a bas. Editöre ya da GitHub sitesine gitmen gerekmez. GitHub hesabın bağlı olmalıdır.

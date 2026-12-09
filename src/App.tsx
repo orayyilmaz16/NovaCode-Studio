@@ -2891,6 +2891,7 @@ export function App() {
             changes={gitStatus.files ?? []}
             git={gitStatus}
             onRemoteOpened={applyWorkspace}
+            onGitChanged={() => void refreshGitStatusRef.current()}
             runTarget={activeView?.path ? { path: activeView.path, language: activeView.language } : null}
             files={files}
             onOpenFile={(p) => { setAgentOpen(false); void openFileAt(/^([a-zA-Z]:|[\/])/.test(p) ? p : `${currentRootPath}/${p}`); }}
@@ -2906,6 +2907,8 @@ export function App() {
               onOpenRecent={(p) => void handleOpenRecent(p)}
               onOpenRemote={() => window.dispatchEvent(new Event('nova:open-remote'))}
               onOpenWsl={(d) => void handleOpenWsl(d)}
+              onOpenRepo={window.electronAPI?.github?.repoBrowse ? async (full) => { window.dispatchEvent(new CustomEvent('nova:aw-repo', { detail: full })); return null; } : undefined}
+              onConnectGithub={() => window.dispatchEvent(new Event('nova:open-github-profile'))}
             />
           </AgentWindow>
         </LazyPanel>

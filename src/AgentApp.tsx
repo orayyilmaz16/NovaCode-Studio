@@ -46,8 +46,9 @@ export default function AgentApp() {
     window.addEventListener('focus', h);
     window.addEventListener('nova:aw-workspace', h); // GitHub deposu klonlanıp açılınca klasör/dosya listesi yenilenir
     document.addEventListener('visibilitychange', v);
-    return () => { window.removeEventListener('focus', h); window.removeEventListener('nova:aw-workspace', h); document.removeEventListener('visibilitychange', v); };
-  }, [refresh]);
+    const offGit = api?.onGitChanged?.(() => void refresh());
+    return () => { offGit?.(); window.removeEventListener('focus', h); window.removeEventListener('nova:aw-workspace', h); document.removeEventListener('visibilitychange', v); };
+  }, [refresh, api]);
 
   const rootName = root.split(/[\\/]/).filter(Boolean).pop() ?? '';
   if (!ready) return <div className="fixed inset-0 bg-nv-side" aria-busy="true" aria-label="Agent Window" />;
@@ -60,6 +61,7 @@ export default function AgentApp() {
       onDock={() => void aw?.toMain('dock')}
       onOpenSettings={() => void aw?.toMain('open-settings')}
       onRemoteOpened={() => { void aw?.toMain('remote-opened'); void refresh(); }}
+      onGitChanged={() => void refresh()}
       git={git}
       rootName={rootName}
       rootPath={root}

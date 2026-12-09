@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronRight, ExternalLink, File as FileIcon, Folder, FolderGit2, GitCommitHorizontal, Loader2, Lock, X } from 'lucide-react';
+import { ChevronRight, ExternalLink, Folder, FolderGit2, GitCommitHorizontal, Loader2, Lock, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
+import { FileTypeIcon } from './FileTypeIcon';
 import { openGithubRepo } from '../services/agentGithubOpen';
 import type { GithubRepoBrowse } from '../types';
 
@@ -22,7 +23,7 @@ function Row({ e, depth, kids, open, toggle, url }: { e: Entry; depth: number; k
         title={e.dir ? e.path : `${e.path} · ${fmtSize(e.size)}`} style={{ paddingInlineStart: 8 + Math.min(depth, 8) * 12 }}
         className="w-full min-w-0 flex items-center gap-1.5 h-[22px] pe-2 text-start text-[12.5px] text-zinc-300 hover:bg-white/[0.06] motion-press">
         {e.dir ? <ChevronRight size={12} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${isOpen ? 'rotate-90 rtl:rotate-90' : ''}`} /> : <span className="w-3 shrink-0" />}
-        {e.dir ? <Folder size={14} className="shrink-0 text-amber-400" /> : <FileIcon size={14} className="shrink-0 text-zinc-500" />}
+        {e.dir ? <Folder size={14} className="shrink-0 text-amber-400" /> : <FileTypeIcon name={name} size={14} />}
         <span className="truncate flex-1" dir="ltr">{name}</span>
         {e.dir ? <span className="shrink-0 text-[10.5px] text-zinc-600">{children.length}</span> : <span className="shrink-0 text-[10.5px] text-zinc-500" dir="ltr">{fmtSize(e.size)}</span>}
       </button>
@@ -55,6 +56,7 @@ function CommitRow({ fullName, c, url }: { fullName: string; c: GithubRepoBrowse
           {fail && <p role="alert" className="text-[11.5px] text-rose-300">{t('agentWinRepoErr')}</p>}
           {files?.map((f) => (
             <div key={f.name} className="flex items-center gap-1.5 h-5 text-[11.5px] min-w-0" title={f.name}>
+              <FileTypeIcon name={f.name.split('/').pop() ?? f.name} size={13} />
               <span className={`shrink-0 w-3 text-center font-medium ${STATUS_CLS[f.status] ?? 'text-zinc-400'}`}>{f.status[0]?.toUpperCase()}</span>
               <span className="truncate flex-1 text-zinc-300" dir="ltr">{f.name}</span>
               <span className="shrink-0 text-emerald-400" dir="ltr">+{f.add}</span><span className="shrink-0 text-rose-400" dir="ltr">−{f.del}</span>
@@ -67,13 +69,13 @@ function CommitRow({ fullName, c, url }: { fullName: string; c: GithubRepoBrowse
   );
 }
 
-interface Props { fullName: string; onClose: () => void; onOpened: () => void }
+interface Props { fullName: string; onClose: () => void; onOpened: () => void; /** Klonlama yalnız ayrı Agent Window'da (ana süreç yetkisi); editördeki pencerede düğme gizli. */ canClone?: boolean }
 
 /**
  * Sağ panel: GitHub deposuna klonlamadan gözat. Klasör yapısı (dosya boyutlarıyla) ve son commit'ler (tıklayınca değişen dosyalar, +/−)
  * kullanıcının kendi token'ıyla ana süreçten gelir; yalnız bellekte tutulur. "Klonla ve aç" depoyu yerel klasör olarak açar.
  */
-export function AgentRepoPane({ fullName, onClose, onOpened }: Props) {
+export function AgentRepoPane({ fullName, onClose, onOpened, canClone }: Props) {
   const gh = window.electronAPI?.github;
   const [data, setData] = useState<GithubRepoBrowse | null>(null);
   const [err, setErr] = useState('');
@@ -130,9 +132,9 @@ export function AgentRepoPane({ fullName, onClose, onOpened }: Props) {
         {data && <div className="mt-0.5 text-[11px] text-zinc-500 flex items-center gap-1" dir="ltr"><GitCommitHorizontal size={11} />{data.branch}</div>}
         <div className="mt-1.5 flex items-center gap-1">
           <div role="tablist" className="flex gap-1">{tabBtn('commits', t('agentWinRepoCommits'))}{tabBtn('files', t('agentWinRepoFiles'))}</div>
-          <button type="button" onClick={() => void clone()} disabled={busy} className="ms-auto h-6 px-2 inline-flex items-center gap-1 rounded bg-indigo-500/20 text-[11.5px] text-indigo-100 hover:bg-indigo-500/30 disabled:opacity-60 motion-press">
+          {canClone && <button type="button" onClick={() => void clone()} disabled={busy} className="ms-auto h-6 px-2 inline-flex items-center gap-1 rounded bg-indigo-500/20 text-[11.5px] text-indigo-100 hover:bg-indigo-500/30 disabled:opacity-60 motion-press">
             {busy && <Loader2 size={11} className="animate-spin" aria-label={t('agentWinGhCloning')} />}{t('agentWinRepoClone')}
-          </button>
+          </button>}
         </div>
       </div>
       {err && <p role="alert" className="px-3 py-2 text-[12px] text-rose-300">{err}</p>}

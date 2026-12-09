@@ -93,7 +93,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 3050 |
+| `src/App.tsx` | 3053 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 777 |
 
@@ -102,15 +102,16 @@
 |---|---|
 | `src/components/AIAssistant.tsx` | 928 |
 | `src/components/AccordionMenu.tsx` | 187 |
+| `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 336 |
 | `src/components/AgentGithub.tsx` | 136 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
-| `src/components/AgentRepoPane.tsx` | 151 |
-| `src/components/AgentSidePanes.tsx` | 404 |
+| `src/components/AgentRepoPane.tsx` | 153 |
+| `src/components/AgentSidePanes.tsx` | 420 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 611 |
+| `src/components/AgentWindow.tsx` | 613 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
