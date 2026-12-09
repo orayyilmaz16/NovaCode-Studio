@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.23.0 | 09.12.2026 | minor | 9 new, 6 fix, 6 improved: Repo files open inside the Agent Window | [v1.23.0](../../release-notes/v1.23.0.md) |
 | v1.22.0 | 08.12.2026 | minor | 2 fix, 4 improved: Chats and Finished actions hover gap | [v1.22.0](../../release-notes/v1.22.0.md) |
 | v1.21.0 | 08.12.2026 | minor | 13 new, 20 fix, 25 improved: Editor-style file viewer in the Agent Window | [v1.21.0](../../release-notes/v1.21.0.md) |
 | v1.20.1 | 07.12.2026 | patch | 1 improved: Dependencies updated | [v1.20.1](../../release-notes/v1.20.1.md) |
