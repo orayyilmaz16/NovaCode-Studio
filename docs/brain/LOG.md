@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 09.12.2026 14:05 · auto/20261209-094923
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (3): `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/ConnectorsIcon.tsx`
+- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ui-design.md`
+- Durum: ⚠ eksik belge: README.md; docs/wiki/
+
 ## 09.12.2026 13:21 · auto/20261209-094923
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]], [[actions/motion|motion]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]], [[actions/terminal|terminal]]
 - Kod (5): `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/style.css`, `src/components/AgentTerminal.tsx`
 - Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:05 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (2): `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
 - Durum: ✓ belgelendi

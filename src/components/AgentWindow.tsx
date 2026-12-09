@@ -1,7 +1,7 @@
 import { setActiveRepo } from '../services/agentActiveRepo';
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, Plug, PlugZap,
+  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, PlugZap,
   RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
@@ -24,6 +24,7 @@ const GithubProfileWindow = lazy(() => import('./GithubProfileWindow').then((m) 
 const McpWindow = lazy(() => import('./McpWindow').then((m) => ({ default: m.McpWindow })));
 const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
+import { ConnectorsIcon } from './ConnectorsIcon';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextCustom';
@@ -466,7 +467,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                 </div>
               )}
               <button type="button" onClick={() => { afterNav(); window.dispatchEvent(new Event('nova:connectors')); }} className={navBtn}>
-                <Plug size={14} className="text-zinc-500" /><span className="flex-1 truncate text-start">{t('cnWinTitle')}</span>{connOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-emerald-500/20 text-emerald-200 tabular-nums">{connOn}</span>}
+                <ConnectorsIcon size={14} className="text-zinc-500" /><span className="flex-1 truncate text-start">{t('cnWinTitle')}</span>{connOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-emerald-500/20 text-emerald-200 tabular-nums">{connOn}</span>}
               </button>
               <div className="flex items-center gap-0.5">
                 <button type="button" onClick={() => setMcpListOpen((v) => { save(MCP_KEY, !v); return !v; })} aria-expanded={mcpListOpen} aria-controls="aw-mcp" className={`${navBtn} flex-1 min-w-0`}>

@@ -8,6 +8,7 @@ import { getMcpServers, refreshMcp, subscribeMcp } from '../services/mcpStore';
 import { CONNECTORS, CONN_CATS, type ConnCat } from '../services/connectorCatalog';
 import { addMany, addServer, removeServer, NAME_RE } from '../services/connectorConfig';
 import { BRANDS } from '../services/brandIcons';
+import { ConnectorsIcon } from './ConnectorsIcon';
 import type { McpMarketPlugin, McpPluginScan, McpServerInfo } from '../types';
 
 type Tab = 'conn' | 'plg';
@@ -204,7 +205,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-[230] flex items-center justify-center p-3 bg-black/55 backdrop-blur-md" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div role="dialog" aria-modal="true" aria-label={t('cnWinTitle')} className="animate-dialog @container relative flex w-[min(1100px,100%)] h-[min(740px,100%)] overflow-hidden rounded-2xl border border-white/[0.12] bg-nv-editor shadow-[var(--float-shadow)]">
         <aside className="hidden @2xl:flex w-60 shrink-0 flex-col gap-3 border-e border-white/[0.08] p-3 min-h-0">
-          <h2 className="flex items-center gap-2 px-1 pt-1 text-[14px] font-medium text-zinc-100"><Plug size={15} className="text-indigo-300" />{t('cnWinTitle')}</h2>
+          <h2 className="flex items-center gap-2.5 px-1 pt-1 text-[14px] font-medium text-zinc-100"><span aria-hidden className="size-7 shrink-0 flex items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-200"><ConnectorsIcon size={16} /></span>{t('cnWinTitle')}</h2>
           <div role="tablist" className="flex border-b border-white/[0.08]">
             <button type="button" role="tab" aria-selected={tab === 'conn'} data-active={tab === 'conn'} onClick={() => { setTab('conn'); setSel(null); }} className={seg}>{t('cnTabConn')}</button>
             <button type="button" role="tab" aria-selected={tab === 'plg'} data-active={tab === 'plg'} onClick={() => { setTab('plg'); setSel(null); }} className={seg}>{t('cnTabPlg')}</button>

@@ -112,7 +112,7 @@
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 420 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 633 |
+| `src/components/AgentWindow.tsx` | 634 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -125,7 +125,8 @@
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
 | `src/components/ConnectorsHost.tsx` | 15 |
-| `src/components/ConnectorsWindow.tsx` | 350 |
+| `src/components/ConnectorsIcon.tsx` | 15 |
+| `src/components/ConnectorsWindow.tsx` | 351 |
 | `src/components/CustomizationsWindow.tsx` | 258 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |

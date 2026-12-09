@@ -639,3 +639,6 @@ Karar: Agent Window'a "Bağlayıcılar" sayfası eklendi; gerçek uygulamalara b
 
 ## 09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağlayıcı/eklenti ayrı pencerede
 Kurucu kararı: eski yerel "Eklentiler" (talimat paketleri) tamamen kaldırıldı; "plugin" Türkçede Eklenti ve gerçek zamanlıdır. Kaynak: GitHub'daki Claude uyumlu `.claude-plugin/marketplace.json` pazaryerleri (varsayılan `anthropics/claude-plugins-official`, kullanıcı kendi `sahip/depo`sunu ekler); yerel klasör içe aktarma da kalktı. Okuma yalnız `api.github.com` (anonim, yönlendirme yok, 2 MB, önbellek 10 dk), depo adı/yol/ref doğrulanır, kaynak arayüzden verilemez; yalnız uzak https MCP sunucuları, kullanıcı "Ekle" deyince yazılır. Bağlayıcılar + Eklentiler Agent Window'dan bağımsız bulanık modal pencerede (`nova:connectors` olayı). Resmî logolar Simple Icons (CC0) yerelde paketli, çalışma anında ağ yok. KVKK: pazaryeri okuması kullanıcı verisi taşımaz (GitHub, yurt dışı); bağlanan hizmete araç verisi gider, hukuki sebep açık bağlama/ekleme eylemi.
+
+## 09.12.2026 — Bağlayıcılar/eklentiler için özgün simge
+Genel `Plug` simgesi kurucuya göre iyi durmadı; marka dili için tek renkli özgün SVG çizildi (`ConnectorsIcon`). Hizmet logoları değişmedi.
