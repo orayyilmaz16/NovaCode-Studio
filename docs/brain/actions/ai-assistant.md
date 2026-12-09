@@ -216,3 +216,6 @@ Güncelleme (08.12.2026): sol şeritte Ayarlar'ın altında "Daha fazla" açıl�
 - Depo arama v2 (09.12.2026): `MENU_REPO` flex sütun; `.repo-search` kaydırma dışında sabit, `.repo-list` kayar (sticky + dolgu boşluğu iç içe geçiyordu).
 - Görüntüleyici genişlemesi (09.12.2026): taban genişlik ölçümü sol şerit durumundan bağımsız (yalnız sağ panel açık + sürükleme yok).
 - Sınırlar (09.12.2026): `CHAT_MIN` 360→300, `VW_MAX` 1100→1400 (`useResizableWidth`, `AgentWindow`).
+
+- Klasör + GitHub tek çatı (09.12.2026): `LocationPicker` ayrı GitHub düğmesi kaldırıldı; GitHub depoları klasör menüsünde, "Klasör seç…" altında "GitHub" başlığı + üstte sabit arama + her satırda GitHub rozetiyle listelenir. Depolar yalnız klasör menüsü açıkken ve hesap bağlıyken çekilir. `AgentRepoPane` açık klasör/sekme durumu `paneMemo` ile Agent Window açık kaldıkça korunur.
+- Konum menüsü kategorileri (09.12.2026): klasör menüsü = sabit arama (kaydırma dışı, `MENU_COL`) + kayan `lp-body`. Bölümler: Klasörler (açık, son 5; aramada 12, Klasör seç…), GitHub · Özel / Herkese açık / Fork (arşivli gizli). Başlıklar açılır-kapanır (`aria-expanded`), aramada hepsi açık; arama klasör ve depoda süzer; ok tuşları arama kutusundan satırlara geçer. Yeni anahtarlar: `lpFolders`, `lpSearch`, `lpNoMatch`, `lpClear`, `agentWinGhPublic`.

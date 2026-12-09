@@ -46,6 +46,7 @@ Yeni geçişte sabit `ms` veya `cubic-bezier` yazma; jeton kullan. Süre 400 ms'
 - `animate-dialog`: pencere/palet girişi (`translateY(-6px) scale(.985)` → yok). Komut paleti kullanır. **Ayarlar penceresi animasyonsuzdur** (04.12.2026): arka perde, pencere, sayfa ve kategori geçişinde fade yok; açılış ve kategori değişimi anlık, titreme yapmaz.
 - Eski sınıflar durur: `animate-fade-in`, `animate-sidebar-in`, `animate-panel-up`, `animate-tab-in`, `animate-menu`, `icon-btn`, `ab-item`, `status-item`.
 
+- `lp-*` (09.12.2026): konum menüsü. `lp-row` (`lpRowIn`, opacity+translateY 4 px, gecikme `--i × --stagger / 3`, `--i` en çok 10), `lp-sec` kategori başlığı (ok `--dur-base` döner, RTL aynalı), menü `animate-menu`.
 ## Tema geçişi (koyu ↔ açık)
 `SettingsContext.applyAppearance` tema **gerçekten değişince** (ilk yükleme hariç) `<html data-theme-fading>` koyar, 320 ms sonra kaldırır. `style.css` bu özniteliğle yalnız renk özelliklerini (`background-color`, `color`, `border-color`, `fill`, `stroke`) `--dur-slow` + `--ease-inout` ile geçirir; konum/boyut animasyonlarına dokunmaz. `data-motion="off"` ve `prefers-reduced-motion` iken çalışmaz. Monaco temasını kendisi değiştirir, bu geçişe dahil değildir. Bu, kural 2'nin (yalnız transform/opacity) bilinçli istisnasıdır: kısa ömürlü ve yalnız renk.
 

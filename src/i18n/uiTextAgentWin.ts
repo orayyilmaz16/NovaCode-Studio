@@ -580,6 +580,21 @@ export const AGENT_WIN_TEXT = {
   agentWinGhSearch: {
     tr: "Depo ara", en: "Search repos", de: "Repos suchen", ru: "Поиск репозиториев", ar: "ابحث في المستودعات", es: "Buscar repos", fr: "Rechercher un dépôt", az: "Depo axtar",
   },
+  agentWinGhPublic: {
+    tr: "Herkese açık depolar", en: "Public repos", de: "Öffentliche Repos", ru: "Публичные репозитории", ar: "المستودعات العامة", es: "Repos públicos", fr: "Dépôts publics", az: "Açıq depolar",
+  },
+  lpFolders: {
+    tr: "Klasörler", en: "Folders", de: "Ordner", ru: "Папки", ar: "المجلدات", es: "Carpetas", fr: "Dossiers", az: "Qovluqlar",
+  },
+  lpSearch: {
+    tr: "Klasör ve depo ara", en: "Search folders and repos", de: "Ordner und Repos suchen", ru: "Поиск папок и репозиториев", ar: "ابحث في المجلدات والمستودعات", es: "Buscar carpetas y repos", fr: "Rechercher dossiers et dépôts", az: "Qovluq və depo axtar",
+  },
+  lpNoMatch: {
+    tr: "Eşleşen yok", en: "No matches", de: "Keine Treffer", ru: "Нет совпадений", ar: "لا توجد نتائج", es: "Sin coincidencias", fr: "Aucun résultat", az: "Uyğun nəticə yoxdur",
+  },
+  lpClear: {
+    tr: "Aramayı temizle", en: "Clear search", de: "Suche löschen", ru: "Очистить поиск", ar: "مسح البحث", es: "Borrar búsqueda", fr: "Effacer la recherche", az: "Axtarışı təmizlə",
+  },
   agentWinGhNone: {
     tr: "Depo bulunamadı", en: "No repositories found", de: "Keine Repositories gefunden", ru: "Репозитории не найдены", ar: "لم يُعثر على مستودعات", es: "No se encontraron repos", fr: "Aucun dépôt trouvé", az: "Depo tapılmadı",
   },

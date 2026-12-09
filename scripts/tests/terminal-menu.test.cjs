@@ -181,7 +181,8 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
 
   {
     const lp2 = read('src/components/LocationPicker.tsx');
-    ok(lp2.includes('repo-search shrink-0 bg-zinc-900') && lp2.includes('repo-list min-h-0 flex-1 overflow-y-auto') && lp2.includes('MENU_REPO'), 'depo arama: kaydırmanın dışında sabit, yalnız liste kayar');
+    ok(lp2.includes('MENU_COL') && lp2.includes('lp-body min-h-0 flex-1 overflow-y-auto') && lp2.includes("t('lpSearch')") && !lp2.includes("toggle('repo')") && !lp2.includes('MENU_REPO'), 'klasör+GitHub tek menü: arama kaydırmanın dışında sabit, yalnız gövde kayar, ayrı GitHub sekmesi yok');
+    ok(lp2.includes('agentWinGhPrivate') && lp2.includes('agentWinGhForks') && lp2.includes('agentWinGhPublic') && lp2.includes('aria-expanded={isOpen}'), 'GitHub depoları özel/herkese açık/fork kategorilerinde, başlıklar açılır-kapanır');
   }
 
   {
