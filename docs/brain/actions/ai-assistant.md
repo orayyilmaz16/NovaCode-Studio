@@ -210,3 +210,4 @@ Güncelleme (08.12.2026): sol şeritte Ayarlar'ın altında "Daha fazla" açıl�
 - Sağ panel başlığı (08.12.2026): `PaneSwitcher.tsx` (açılır liste + ✕ Kapat, `useExclusiveMenu`); etkin bölme seçilince panel kapanmaz.
 - Karşılama şeması v2 (08.12.2026): `AgentHeroDiagram.tsx` içinde bağımsız `EditorCard` (kod yazma, imleç, dosya seçimi) ve `AgentCard` (adım tikleri, ilerleme); `useTilt` ile CSS değişkenli eğim; her biri kendi `setInterval`; hover'da durur, reduced-motion'da statik. Yeni metin yok.
 - Karşılama bölgesi (08.12.2026): `.aw-herozone` yükseklik kapsayıcısı; `@container herozone` 270/210/160 px eşiklerinde şema `zoom` .82/.66/gizli, boşluklar daralır.
+- Konum/GitHub menüsü (09.12.2026): `LocationPicker` menü `maxHeight` = düğmelerin üstündeki görünür alan (min 96 px, en çok %70 yükseklik), `resize`'da yeniden; genişlik `100vw-1rem` ile sınırlı.

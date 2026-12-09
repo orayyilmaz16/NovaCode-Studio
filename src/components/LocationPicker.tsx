@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronRight, Cloud, Globe, ExternalLink, FolderGit2, FolderOpen, Loader2, Lock, Monitor, Network, Search, Settings2, Terminal, UserRound, Waypoints } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAi';
@@ -61,6 +61,15 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
   const [repoFullName, setRepoFullName] = useState<string | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
+  // Menü düğmelerin üstüne açılır: yükseklik, düğmelerin üstündeki görünür alanı aşmaz (kısa pencerede üstten kırpılmasın); liste içeride kayar
+  const [menuMax, setMenuMax] = useState<number | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (!menuKind) return;
+    const fit = () => { const top = wrap.current?.getBoundingClientRect().top ?? 0; setMenuMax(Math.max(96, Math.min(top - 12, window.innerHeight * 0.7))); };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [menuKind]);
 
   // Menü her açılışta tazelenir (son klasörler, WSL dağıtımları, bağlı GitHub deposu); eski yanıt kapanmış menüyü ezmez
   useEffect(() => {
@@ -131,7 +140,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
 
   const BTN = 'inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 border-zinc-700/80 bg-nv-input/50 px-3 h-8 text-[12px] text-zinc-400 hover:text-zinc-200 motion-press';
   const toggle = (k: 'env' | 'folder' | 'repo') => setMenuKind((v) => (v === k ? null : k));
-  const MENU = 'absolute start-0 bottom-full mb-1 z-40 w-[min(320px,calc(100vw-2rem))] max-h-[45vh] overflow-y-auto rounded-lg border border-zinc-700 bg-zinc-900 float-card py-1';
+  const MENU = 'absolute start-0 bottom-full mb-1 z-40 w-[min(320px,calc(100vw-1rem))] max-h-[45vh] overflow-y-auto overscroll-contain rounded-lg border border-zinc-700 bg-zinc-900 float-card py-1';
 
   return (
     <div ref={wrap} className="relative mb-[-1px] ms-2 flex max-w-[calc(100%-1rem)] items-end gap-1">
@@ -150,7 +159,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
         </button>
       )}
       {menuKind && (
-        <div ref={menu} role="menu" onKeyDown={onMenuKey} className={MENU}>
+        <div ref={menu} role="menu" onKeyDown={onMenuKey} className={MENU} style={{ maxHeight: menuMax }}>
           {menuKind === 'repo' ? (
             <>
           {!auth.connected ? (
