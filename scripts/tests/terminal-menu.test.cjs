@@ -184,5 +184,15 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(lp2.includes('repo-search shrink-0 bg-zinc-900') && lp2.includes('repo-list min-h-0 flex-1 overflow-y-auto') && lp2.includes('MENU_REPO'), 'depo arama: kaydırmanın dışında sabit, yalnız liste kayar');
   }
 
+  {
+    const aw9 = read('src/components/AgentWindow.tsx');
+    ok(!aw9.includes("sd?.dataset.open === 'true' && lf?.dataset.open === 'true' && vw2.dataset.drag"), 'görüntüleyici tabanı sol şerit kapalıyken de ölçülür (panel kapanınca genişler)');
+  }
+
+  {
+    const rw = read('src/services/useResizableWidth.ts'); const aw0 = read('src/components/AgentWindow.tsx');
+    ok(/const CHAT_MIN = 300;/.test(rw) && /const VW_MAX = 1400;/.test(aw0), 'görüntüleyici sınırı genişledi: sohbet asgarisi 300, üst sınır 1400');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });

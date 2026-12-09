@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 
-const CHAT_MIN = 360; // sohbet sütunu bunun altına sıkıştırılmaz
+const CHAT_MIN = 300; // sohbet sütunu bunun altına sıkıştırılmaz (09.12.2026: 360 → 300, görüntüleyiciye daha çok yer)
 const STEP = 24;
 
 interface Opts {

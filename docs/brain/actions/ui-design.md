@@ -38,6 +38,10 @@ Başlık çubuğu (36 px, özel; pencere düğmeleri sistemden) → etkinlik çu
 ## Agent Window sol şerit
 09.12.2026: "Özelleştirmeler"in üstündeki `AgentGithub` listesi şeritten kaldırıldı (depolar üstteki GitHub menüsünde). `AgentGithub.tsx` şu an kullanılmıyor.
 
+09.12.2026: sol gezinme kapanınca görüntüleyici boşalan yeri devralır (`AgentWindow` `settled.left`); sohbet sütunu `.aw-chat-col` (max 920px, ortalı); kod/fark satırı hover + `aw-term-in [data-row]` girişi.
+
+09.12.2026: gözatılan GitHub deposu (`repoView`) `services/agentActiveRepo.ts` deposuna yazılır; `LocationPicker` klasör düğmesi ve sol şerit başlığı klasör yerine depo adını (`FolderGit2`) gösterir. Klasör değişince / Dosyalar sekmesine dönülünce temizlenir; yalnız bellekte, veri aktarımı yok.
+
 ## Boşluk disiplini
 Gereksiz yer kaplayan öğeler yok: sürüm etiketi başlık çubuğunda değil (Hakkında/Karşılama'da), durum çubuğunda yalnız anlamlı bilgi (dal, hesap, kaydedilmedi, boşluk/kodlama/dil), terminal paneli varsayılan kapalı, tek satırlık boş durumlar.
 
