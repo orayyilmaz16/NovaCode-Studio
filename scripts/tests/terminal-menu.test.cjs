@@ -175,7 +175,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
 
   {
     const lp = read('src/components/LocationPicker.tsx');
-    ok(lp.includes('useLayoutEffect') && lp.includes('getBoundingClientRect().top') && lp.includes('maxHeight: menuMax'), 'LocationPicker: menü yüksekliği düğmelerin üstündeki görünür alana sığar');
+    ok(lp.includes('useLayoutEffect') && lp.includes('getComputedStyle(p).overflowY') && lp.includes('maxHeight: menuMax'), 'LocationPicker: menü yüksekliği düğmelerin üstündeki görünür alana sığar');
     ok(lp.includes("addEventListener('resize', fit)") && lp.includes('overscroll-contain'), 'LocationPicker: pencere boyutu değişince yeniden sığar, iç kaydırma sayfayı kaydırmaz');
   }
 

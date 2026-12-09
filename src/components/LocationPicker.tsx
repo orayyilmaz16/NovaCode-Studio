@@ -65,7 +65,13 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
   const [menuMax, setMenuMax] = useState<number | undefined>(undefined);
   useLayoutEffect(() => {
     if (!menuKind) return;
-    const fit = () => { const top = wrap.current?.getBoundingClientRect().top ?? 0; setMenuMax(Math.max(96, Math.min(top - 12, window.innerHeight * 0.7))); };
+    const fit = () => {
+      const el = wrap.current; if (!el) return;
+      // Menüyü kırpan en yakın üst öğenin (overflow ≠ visible) üst kenarına kadar olan boşluk kullanılabilir
+      let limit = 0;
+      for (let p = el.parentElement; p; p = p.parentElement) { if (getComputedStyle(p).overflowY !== 'visible') limit = Math.max(limit, p.getBoundingClientRect().top); }
+      setMenuMax(Math.max(96, Math.min(el.getBoundingClientRect().top - limit - 12, window.innerHeight * 0.7)));
+    };
     fit();
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
