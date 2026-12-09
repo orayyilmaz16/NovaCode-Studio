@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 09.12.2026 10:18 · fix/agent-window-hide-dock
+<!-- sig:ZWxlY3Ryb24vZ2l0L2dpdGh1Yi5janMsc3JjL2Nv -->
+- Alan: [[actions/git-github|git-github]], [[actions/ui-design|ui-design]]
+- Kod (2): `electron/git/github.cjs`, `src/components/LocationPicker.tsx`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
 ## 09.12.2026 10:17 · fix/agent-window-hide-dock
 <!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvQXBwLnRzeCxz -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
 - Kod (2): `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/i18n.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 06:20 · auto/20261207-092529
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24vcmVt -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/motion|motion]]
-- Kod (11): `electron-main.cjs`, `electron/remote/ssh.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/style.css`, `src/types.ts`, `src/components/ChatAppearance.tsx`, `src/services/chatPrefs.ts`
-- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/remote-ssh.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi

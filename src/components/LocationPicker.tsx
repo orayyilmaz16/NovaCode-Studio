@@ -86,7 +86,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
 
   const shownRepos = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return (repos ?? []).filter((r) => !r.archived && (!needle || r.fullName.toLowerCase().includes(needle))).slice(0, needle ? 12 : 6);
+    return (repos ?? []).filter((r) => !r.archived && (!needle || r.fullName.toLowerCase().includes(needle)));
   }, [repos, q]);
 
   const openRepo = async (r: GithubRepo) => {
@@ -161,7 +161,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
             )
           ) : (
             <>
-              <label className="mx-2 my-1 flex items-center gap-1.5 h-7 px-2 rounded-md bg-white/[0.05] focus-within:bg-white/[0.08] text-zinc-400">
+              <label className="sticky top-0 z-10 mx-2 my-1 flex items-center gap-1.5 h-7 px-2 rounded-md bg-zinc-800 focus-within:bg-zinc-700 text-zinc-400">
                 <Search size={12} className="shrink-0" />
                 <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.stopPropagation()} placeholder={t('agentWinGhSearch')} aria-label={t('agentWinGhSearch')} maxLength={80} className="flex-1 min-w-0 bg-transparent outline-none text-[12px] text-zinc-100 placeholder:text-zinc-500" />
               </label>

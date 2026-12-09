@@ -63,7 +63,7 @@
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-hunks.cjs` | 121 |
 | `electron/git/git.cjs` | 646 |
-| `electron/git/github.cjs` | 508 |
+| `electron/git/github.cjs` | 515 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |

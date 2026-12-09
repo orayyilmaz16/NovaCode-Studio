@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **GitHub listesinde tüm depolar:** Sohbetteki GitHub menüsü artık ilk 6 depoyla sınırlı değil; hepsi (en çok 500) listelenir, liste kaydırılır, arama kutusu yukarıda sabit kalır.
 - [feat] **Agent Window'da commit ve push:** "Değişiklikler" sekmesinde dosya kutularıyla neyin commit'e gireceğini seçersin (sahneleme), mesajı elle ya da yerel yapay zekâyla yazar, "Commit" veya "Commit ve push" ile GitHub'a ya da editöre gitmeden gönderirsin; bekleyen commit varsa tek düğmeyle push edersin. Hem ayrı pencerede hem editördeki Agent Window'da çalışır.
 - [feat] **Editördeki Agent Window'da GitHub depoları:** Sohbet kutusundaki GitHub düğmesi ve depo görünümü artık editörün içindeki Agent Window'da da var. Depo görünümünde dosya ve klasörler tür simgeleriyle gösterilir (commit'teki değişen dosyalar da).
 - [feat] **Depoya tıkla, kodu yan panelde gör:** Agent Window'da bir GitHub deposuna tıklayınca klonlamadan sağ panel depo görünümüne geçer: son commit'ler (tıklayınca değişen dosyalar ve +/− satır sayıları) ve dosya boyutlarıyla klasör yapısı. Dosyaya tıklayınca GitHub'da açılır. İstersen "Klonla ve aç" ile yerel klasör olarak açarsın. Veri kendi token'ınla GitHub'dan okunur, yalnız bellekte tutulur.
@@ -22,6 +23,7 @@
 
 ### en
 
+- [improve] **All repos in the GitHub list:** The chat GitHub menu is no longer capped at 6 repos; all of them (up to 500) are listed, the list scrolls and the search box stays pinned on top.
 - [feat] **Commit and push in the Agent Window:** In the "Changes" tab, tick files to choose what goes into the commit (staging), write the message by hand or with the local AI, then "Commit" or "Commit and push" without going to GitHub or the editor; with pending commits, push with one button. Works in both the standalone window and the Agent Window inside the editor.
 - [feat] **GitHub repos in the editor's Agent Window:** The GitHub button in the chat box and the repo view are now in the Agent Window inside the editor too. The repo view shows files and folders with file-type icons (also for changed files in a commit).
 - [feat] **Click a repo, see its code in the side panel:** Clicking a GitHub repo in the Agent Window no longer clones it: the right panel switches to a repo view with the latest commits (click one for changed files and +/− line counts) and the folder structure with file sizes. Clicking a file opens it on GitHub. Use "Clone and open" to open it as a local folder. Data is read from GitHub with your own token and kept in memory only.

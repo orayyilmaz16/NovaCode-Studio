@@ -200,7 +200,14 @@ async function fetchRepos(force) {
   const key = session.profile ? session.profile.login : '';
   const age = Date.now() - repoCache.at;
   if (repoCache.user === key && (age < 15000 || (!force && age < 60000))) return repoCache.list;
-  const raw = await api('/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator,organization_member');
+  // 100'lük sayfalar, en çok 5 sayfa (500 depo); ilk istek adresi aynı, sonrakilere &page=N eklenir
+  let raw = [];
+  for (let page = 1; page <= 5; page++) {
+    const chunk = await api(`/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator,organization_member${page > 1 ? `&page=${page}` : ''}`);
+    if (!Array.isArray(chunk)) break;
+    raw = raw.concat(chunk);
+    if (chunk.length < 100) break;
+  }
   const list = (Array.isArray(raw) ? raw : []).filter((x) => x && typeof x.full_name === 'string' && REPO_NAME.test(x.full_name) && !x.full_name.split('/').some((p) => p === '.' || p === '..')).map((x) => ({
     fullName: x.full_name, name: str(x.name, 100), owner: str(x.owner && x.owner.login, 60), private: !!x.private, fork: !!x.fork, archived: !!x.archived,
     description: str(x.description, 160), language: str(x.language, 40), stars: num(x.stargazers_count), pushedAt: str(x.pushed_at, 30), defaultBranch: str(x.default_branch, 60)
