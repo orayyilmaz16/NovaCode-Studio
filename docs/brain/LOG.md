@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 09.12.2026 12:19 · main
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRSZXBvUGFuZS50 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (2): `src/components/AgentRepoPane.tsx`, `src/components/AgentWindow.tsx`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
 ## 09.12.2026 11:11 · main
 <!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
 - Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/terminal|terminal]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
 - Kod (16): `electron-main.cjs`, `electron-preload.cjs`, `electron/terminal/pty.cjs`, `scripts/tests/ai-button.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/components/LocationPicker.tsx`, `src/i18n/uiTextAi.ts`, `src/types.ts` … (+4)
 - Belge (8): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/remote-ssh.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 07:08 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
-- Alan: [[actions/testing|testing]], [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]]
-- Kod (3): `scripts/tests/agent-window.test.cjs`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi

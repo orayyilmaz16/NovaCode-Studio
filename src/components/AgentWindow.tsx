@@ -8,7 +8,7 @@ import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
 import { GithubProfileButton } from './GithubProfile';
-import { AgentRepoPane } from './AgentRepoPane';
+import { AgentRepoPane, clearRepoPaneMemo } from './AgentRepoPane';
 import { useResizableWidth } from '../services/useResizableWidth';
 import { absOf, AgentFileView, type ViewTab } from './AgentFileView';
 import { TerminalDock } from './AgentTerminal';
@@ -208,6 +208,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   // Terminal konumu: altta (varsayılan) ya da sağ yan sütunda (yana genişler); seçim hatırlanır
   const [termSide, setTermSide] = useState(() => flag('nova.aw.term.side', false));
   const toggleTermSide = () => setTermSide((v) => { save('nova.aw.term.side', !v); return !v; });
+  useEffect(() => clearRepoPaneMemo, []); // pencere kapanınca açık klasör kaydı silinir
   const prevRoot = useRef(rootPath);
   useEffect(() => {
     if (prevRoot.current === rootPath) return;

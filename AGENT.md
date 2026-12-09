@@ -157,6 +157,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 09.12.2026 (92): `AgentRepoPane` açık klasör/sekme durumu modül düzeyinde `paneMemo` ile korunur; `AgentWindow` kapanınca temizlenir. tsc geçti; görsel kontrol yapılmadı.
 - 09.12.2026 (91): Seçilen GitHub deposu klasör yerine açık proje olarak gösterilir (`agentActiveRepo.ts`, `LocationPicker`, sol şerit). CHANGELOG çakışması (UU) çözüldü: 1.23.1 bölümü + Unreleased korundu. tsc geçti; görsel kontrol yapılmadı.
 - 09.12.2026 (90): Sol gezinme kapanınca görüntüleyici genişler (`settled.left`), sohbet sütunu ortalı max 920px, kod/fark satır hover+giriş (`style.css` sonu). tsc + testler geçti; görsel kontrol yapılmadı.
 - 09.12.2026 (89): Agent Window sol şeridinden `AgentGithub` listesi kaldırıldı (`AgentWindow.tsx`); dosya kullanılmıyor, silinebilir. tsc geçti; görsel kontrol yapılmadı.
