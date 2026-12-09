@@ -142,7 +142,7 @@
     "concurrent": "^0.3.2",
     "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",
-    "electron": "^45.6.1",
+    "electron": "^45.6.2",
     "electron-builder": "^26.18.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.1",
