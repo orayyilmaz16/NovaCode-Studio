@@ -250,6 +250,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     context: () => ipcRenderer.invoke('agent:context'),
     pickFolder: () => ipcRenderer.invoke('agent:pick-folder'),
     openRecent: (folderPath) => ipcRenderer.invoke('agent:open-recent', folderPath),
+    githubClone: (fullName) => ipcRenderer.invoke('agent:github-clone', typeof fullName === 'string' ? fullName : ''),
     remoteStatus: () => ipcRenderer.invoke('ssh:statusAgent'),
     onRequest: (cb) => {
       const h = (_e, kind, data) => cb(kind, data);
@@ -345,12 +346,16 @@ contextBridge.exposeInMainWorld('electronAPI', {
     return () => ipcRenderer.removeListener('git:changed', listener);
   },
   github: {
-    status: () => ipcRenderer.invoke('github:status'),
+    status: (opts) => ipcRenderer.invoke('github:status', opts && opts.refresh === true ? { refresh: true } : undefined),
     login: () => ipcRenderer.invoke('github:login'),
     copyCode: () => ipcRenderer.invoke('github:copyCode'),
     copyHash: (hash) => ipcRenderer.invoke('git:copyHash', hash),
     cancel: () => ipcRenderer.invoke('github:cancel'),
     logout: () => ipcRenderer.invoke('github:logout'),
+    listRepos: (opts) => ipcRenderer.invoke('github:listRepos', opts && opts.refresh === true ? { refresh: true } : undefined),
+    repoBrowse: (fullName) => ipcRenderer.invoke('github:repoBrowse', typeof fullName === 'string' ? fullName : ''),
+    repoFile: (fullName, filePath) => ipcRenderer.invoke('github:repoFile', typeof fullName === 'string' ? fullName : '', typeof filePath === 'string' ? filePath : ''),
+    repoCommit: (fullName, sha) => ipcRenderer.invoke('github:repoCommit', typeof fullName === 'string' ? fullName : '', typeof sha === 'string' ? sha : ''),
     repoInfo: (repoPath) => ipcRenderer.invoke('github:repoInfo', repoPath),
     createPr: (repoPath, input) => ipcRenderer.invoke('github:createPr', repoPath, input),
     publishRepo: (repoPath, input) => ipcRenderer.invoke('github:publishRepo', repoPath, input),

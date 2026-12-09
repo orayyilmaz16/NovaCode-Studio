@@ -1270,6 +1270,12 @@ button.status-item:hover {
 }
 .aw-rail[data-open="false"] { opacity: 0; visibility: hidden; pointer-events: none; transition-delay: 0s, 0s, 0s, 0s, 0s, var(--dur-slow); }
 .aw-rail-in { will-change: transform; }
+.aw-vgrip { transition: background-color var(--dur-fast) ease; }
+.aw-vgrip:hover, .aw-vgrip:focus-visible, .aw-viewer[data-drag="true"] .aw-vgrip { background: rgb(129 140 248 / 0.45); outline: none; }
+.aw-viewer[data-drag="true"], .aw-viewer[data-drag="true"] .aw-rail-in { transition: none !important; user-select: none; }
+@container (min-width: 896px) {
+  .aw-viewer[data-open="true"][data-sized="true"], .aw-viewer[data-open="true"][data-sized="true"] .aw-rail-in { width: var(--aw-vw) !important; }
+}
 /* İçindeki satırlar şerit her açıldığında sırayla yukarı süzülür */
 .aw-rail .aw-in { animation: none; }
 .aw-rail[data-open="true"] .aw-in { animation: awItemIn var(--dur-slow) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }

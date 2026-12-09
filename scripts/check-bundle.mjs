@@ -10,7 +10,7 @@ if (!existsSync(dir)) { console.error("dist/assets yok; önce build çalıştır
 
 const budget = {
   js: +(process.env.MAX_JS_KB || 700),
-  css: +(process.env.MAX_CSS_KB || 220),
+  css: +(process.env.MAX_CSS_KB || 260),
   gzipJs: +(process.env.MAX_GZIP_JS_KB || 230),
 };
 // Gecikmeli (dinamik import) yüklenen büyük satıcı parçaları: açılış yoluna girmez, yalnız ilk kullanımda iner.

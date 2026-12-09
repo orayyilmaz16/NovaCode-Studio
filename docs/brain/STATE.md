@@ -4,7 +4,7 @@
 
 ## Sürümler
 - Uygulama: **1.22.0**
-- Electron ^45.6.1 · React ^19.3.1 · Vite ^8.4.1 · TypeScript ~7.0.2 · Tailwind ^4.3.5
+- Electron ^45.6.2 · React ^19.3.1 · Vite ^8.4.1 · TypeScript ~7.0.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
 
@@ -47,8 +47,8 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 1127 |
-| `electron-preload.cjs` | 389 |
+| `electron-main.cjs` | 1158 |
+| `electron-preload.cjs` | 394 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai.cjs` | 996 |
@@ -63,7 +63,7 @@
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-hunks.cjs` | 121 |
 | `electron/git/git.cjs` | 646 |
-| `electron/git/github.cjs` | 423 |
+| `electron/git/github.cjs` | 532 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
@@ -93,22 +93,25 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 3051 |
+| `src/App.tsx` | 3053 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 749 |
+| `src/types.ts` | 778 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 922 |
+| `src/components/AIAssistant.tsx` | 928 |
 | `src/components/AccordionMenu.tsx` | 187 |
-| `src/components/AgentFileView.tsx` | 336 |
+| `src/components/AgentCommitBar.tsx` | 117 |
+| `src/components/AgentFileView.tsx` | 341 |
+| `src/components/AgentGithub.tsx` | 136 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
-| `src/components/AgentSidePanes.tsx` | 456 |
-| `src/components/AgentTerminal.tsx` | 390 |
-| `src/components/AgentWindow.tsx` | 537 |
+| `src/components/AgentRepoPane.tsx` | 151 |
+| `src/components/AgentSidePanes.tsx` | 420 |
+| `src/components/AgentTerminal.tsx` | 262 |
+| `src/components/AgentWindow.tsx` | 620 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -120,7 +123,7 @@
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
-| `src/components/CustomizationsWindow.tsx` | 283 |
+| `src/components/CustomizationsWindow.tsx` | 274 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
@@ -132,12 +135,14 @@
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1129 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
-| `src/components/GithubAccount.tsx` | 161 |
+| `src/components/GithubAccount.tsx` | 162 |
+| `src/components/GithubProfile.tsx` | 23 |
+| `src/components/GithubProfileWindow.tsx` | 94 |
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |
 | `src/components/LayoutMenu.tsx` | 168 |
-| `src/components/LocationPicker.tsx` | 153 |
+| `src/components/LocationPicker.tsx` | 237 |
 | `src/components/Logo.tsx` | 36 |
 | `src/components/Markdown.tsx` | 73 |
 | `src/components/McpActivity.tsx` | 29 |
@@ -145,6 +150,7 @@
 | `src/components/McpAskDialog.tsx` | 104 |
 | `src/components/McpPanel.tsx` | 138 |
 | `src/components/McpSettings.tsx` | 338 |
+| `src/components/McpWindow.tsx` | 38 |
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/ModelMenu.tsx` | 85 |
@@ -181,7 +187,10 @@
 |---|---|
 | `src/services/SettingsContext.tsx` | 255 |
 | `src/services/agentAutomations.ts` | 122 |
+| `src/services/agentGithubOpen.ts` | 34 |
+| `src/services/agentPaneUtils.ts` | 59 |
 | `src/services/agentPlugins.ts` | 267 |
+| `src/services/agentTerminals.ts` | 132 |
 | `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 254 |
 | `src/services/aiCommitButton.ts` | 61 |
@@ -209,6 +218,7 @@
 | `src/services/gitFormatOnly.ts` | 92 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
+| `src/services/githubName.ts` | 4 |
 | `src/services/habits.ts` | 304 |
 | `src/services/keybindings.ts` | 288 |
 | `src/services/lang.ts` | 26 |
@@ -250,6 +260,7 @@
 | `src/services/useFocusTrap.ts` | 59 |
 | `src/services/useGithubAuth.ts` | 32 |
 | `src/services/useHabits.ts` | 5 |
+| `src/services/useResizableWidth.ts` | 92 |
 | `src/services/userSnippets.ts` | 57 |
 | `src/services/whatsNew.ts` | 84 |
 
@@ -257,7 +268,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 812 |
-| `src/i18n/uiTextAgentWin.ts` | 752 |
+| `src/i18n/uiTextAgentWin.ts` | 887 |
 | `src/i18n/uiTextAi.ts` | 750 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextCustom.ts` | 134 |
@@ -341,7 +352,7 @@
 | `scripts/tests/git-primary.test.cjs` | 151 |
 | `scripts/tests/git-ui-actions.test.cjs` | 77 |
 | `scripts/tests/git.test.cjs` | 163 |
-| `scripts/tests/github.test.cjs` | 411 |
+| `scripts/tests/github.test.cjs` | 433 |
 | `scripts/tests/habits.test.cjs` | 172 |
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/i18n.test.cjs` | 100 |
@@ -387,7 +398,7 @@
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/term.test.cjs` | 74 |
-| `scripts/tests/terminal-menu.test.cjs` | 177 |
+| `scripts/tests/terminal-menu.test.cjs` | 188 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 126 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |
@@ -407,7 +418,7 @@
 ## IPC kanalları
 | Grup | Kanallar |
 |---|---|
-| agent | `agent:always-on-top`, `agent:context`, `agent:is-open`, `agent:open`, `agent:open-recent`, `agent:pick-folder`, `agent:prewarm`, `agent:to-main` |
+| agent | `agent:always-on-top`, `agent:context`, `agent:github-clone`, `agent:is-open`, `agent:open`, `agent:open-recent`, `agent:pick-folder`, `agent:prewarm`, `agent:to-main` |
 | ai | `ai:approve`, `ai:cancel`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
@@ -417,7 +428,7 @@
 | ext | `ext:checkUpdates`, `ext:details`, `ext:install`, `ext:list`, `ext:search`, `ext:uninstall` |
 | fs | `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:writeFile` |
 | git | `git:amend`, `git:applyHunks`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
-| github | `github:cancel`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoInfo`, `github:status` |
+| github | `github:cancel`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
 | mcp | `mcp:answer`, `mcp:approve`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:trust` |

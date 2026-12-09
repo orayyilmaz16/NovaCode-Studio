@@ -124,8 +124,8 @@ const section = (t) => console.log(`\n# ${t}`);
   // ---------------------------------------------------------------- kanal sözleşmesi ve bağlı değilken
   section('kanal sözleşmesi ve bağlı değilken');
   let gh = freshModule();
-  const CHANNELS = ['git:copyHash', 'github:cancel', 'github:commitAuthor', 'github:copyCode', 'github:createPr', 'github:login',
-    'github:logout', 'github:openExternal', 'github:publishRepo', 'github:repoInfo', 'github:status'];
+  const CHANNELS = ['git:copyHash', 'github:cancel', 'github:commitAuthor', 'github:copyCode', 'github:createPr', 'github:listRepos', 'github:login',
+    'github:logout', 'github:openExternal', 'github:publishRepo', 'github:repoBrowse', 'github:repoCommit', 'github:repoFile', 'github:repoInfo', 'github:status'];
   ok(JSON.stringify(Object.keys(handlers).sort()) === JSON.stringify(CHANNELS), 'kayıtlı kanallar sabit listeyle birebir aynı');
   const st0 = await handlers['github:status']({});
   ok(JSON.stringify(Object.keys(st0).sort()) === JSON.stringify(['canStoreToken', 'connected', 'hasClientId', 'profile'])
@@ -177,6 +177,28 @@ const section = (t) => console.log(`\n# ${t}`);
   ok(pollCount() === 3, 'bekleme → yavaşlatma → onay: üç yoklama yapılır');
   const stat = await handlers['github:status']({});
   ok(stat.connected === true && stat.profile.login === 'octo' && stat.canStoreToken === true, 'github:status bağlı ve profil döner');
+  // ---- profil yenileme + depo listesi
+  const REPOS = 'GET https://api.github.com/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator,organization_member';
+  table[REPOS] = res(200, [
+    { full_name: 'octo/proje', name: 'proje', owner: { login: 'octo' }, private: true, fork: false, archived: false, description: 'd', language: 'JS', stargazers_count: 3, pushed_at: '2026-01-01T00:00:00Z', default_branch: 'main', secret: 'x' },
+    { full_name: 'org/../evil', name: 'evil', owner: { login: 'org' } },
+    { full_name: 'octo/..', name: '..', owner: { login: 'octo' } },
+    { full_name: 'bad name/x', name: 'x', owner: { login: 'bad' } }
+  ]);
+  const lr = await handlers['github:listRepos']({});
+  ok(lr.ok === true && lr.repos.length === 1 && lr.repos[0].fullName === 'octo/proje' && lr.repos[0].private === true && !('secret' in lr.repos[0]) && !JSON.stringify(lr).includes(TOKEN),
+    'github:listRepos yalnız gösterim alanlarını döner; ".." ve geçersiz adlar elenir; token yok');
+  ok((await gh.findRepo('octo/proje'))?.name === 'proje', 'findRepo: kullanıcının listesindeki depo bulunur');
+  const badRepos = ['octo/baska', 'octo/..', '../octo', 'octo/proje; rm -rf', '', null, 42, 'org/../evil'];
+  ok((await Promise.all(badRepos.map((x) => gh.findRepo(x)))).every((v) => v === null), 'findRepo: listede olmayan, yol kaçışlı veya geçersiz adlar reddedilir');
+  const cN = calls.length;
+  await handlers['github:listRepos']({}); await handlers['github:listRepos']({}, { refresh: true });
+  ok(calls.length === cN, 'depo listesi 15 sn içinde önbellekten gelir (ağ isteği yok)');
+  const meN = calls.filter((c) => c.key === ME).length;
+  await handlers['github:status']({}, { refresh: true });
+  const meN2 = calls.filter((c) => c.key === ME).length;
+  await handlers['github:status']({}, { refresh: true });
+  ok(meN2 === meN + 1 && calls.filter((c) => c.key === ME).length === meN2, 'github:status { refresh } profili yeniden okur; 15 sn içinde tekrar istek atmaz');
   const raw = fs.readFileSync(tokenFile);
   ok(!raw.includes(TOKEN) && decrypt(raw).includes(TOKEN), 'token diskte şifreli: düz metin yok, şifre çözülünce var');
   if (process.platform !== 'win32') ok((fs.statSync(tokenFile).mode & 0o777) === 0o600, 'token dosyası 0600 izniyle yazılır');

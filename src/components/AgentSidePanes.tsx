@@ -2,20 +2,20 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import { AlertTriangle, ArrowRight, Check, CheckCircle2, Circle, GitBranch, GitCommit, ListChecks, Loader2, Plus, Play, RefreshCw, Trash2, X, CalendarClock, Clock, FlaskConical, Hammer, ScanSearch, ShieldCheck, Timer, Zap } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
+import '../i18n/uiTextTheme';
 import {
-  AUTO_LIMIT, EVERY_LIST, dueAutomation, NAME_MAX, PROMPT_MAX, addAutomation, clearRunLog, getAutomations, markRun, patchAutomation, removeAutomation, subscribeAutomations,
+  AUTO_LIMIT, EVERY_LIST, NAME_MAX, PROMPT_MAX, addAutomation, clearRunLog, getAutomations, markRun, patchAutomation, removeAutomation, subscribeAutomations,
   type Automation, type Every,
 } from '../services/agentAutomations';
 import { FileTypeIcon } from './FileTypeIcon';
+import { AgentCommitBar } from './AgentCommitBar';
+import { fmtTime, localUrlOf, sendToAgent } from '../services/agentPaneUtils';
 import type { AiSession, ToolCard } from '../services/aiClient';
 import type { GitCommitInfo, GitFile } from '../types';
 
 // Ajan penceresi sağ paneli: Plan, Biten işlemler, Otomasyonlar, Tarayıcı, Terminal.
 // Veri yalnız bu cihazda: sohbetler (localStorage), otomasyonlar (localStorage), terminal (yerel PTY), tarayıcı (yalnız localhost).
 
-const pad = (n: number) => String(n).padStart(2, '0');
-/** GG.AA.YYYY SS:DD */
-export const fmtTime = (at: number) => { const d = new Date(at); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const FILE_TOOLS = new Set(['write_file', 'replace_in_file', 'edit_lines']);
 const stepLabel = (c: ToolCard) => {
   if (c.name.startsWith('mcp__')) { const [, server, ...rest] = c.name.split('__'); return `${server} › ${rest.join('__')}`; }
@@ -77,13 +77,6 @@ export function PlanPane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]
 }
 
 // ---------------------------------------------------------------- Biten işlemler
-/** Bitmiş (çalışmayan) araç adımı sayısı: sol şerit başlığındaki rozet. */
-export function countFinishedTools(chats: AiSession[]): number {
-  let n = 0;
-  for (const s of chats) for (const m of s.messages) for (const c of m.tools ?? []) if (c.status !== 'running') n++;
-  return n;
-}
-
 export function DonePane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]; onOpenFile: (p: string) => void; onOpenChat: (id: string) => void }) {
   const auto = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   const rows: { c: ToolCard; sid: string; title: string; at: number }[] = [];
@@ -142,37 +135,6 @@ export function DonePane({ chats, onOpenFile, onOpenChat }: { chats: AiSession[]
 const EVERY_KEY: Record<Every, 'agentWinEveryManual' | 'agentWinEveryOpen' | 'agentWinEvery15' | 'agentWinEvery60' | 'agentWinEveryDay'> = {
   manual: 'agentWinEveryManual', onOpen: 'agentWinEveryOpen', '15m': 'agentWinEvery15', '1h': 'agentWinEvery60', daily: 'agentWinEveryDay',
 };
-/** Ajana istemi yeni bir sohbette gönderir; onay/otonomi kuralları AIAssistant'ta aynen geçerlidir. */
-export const sendToAgent = (prompt: string) => window.dispatchEvent(new CustomEvent('nova:ai-send', { detail: prompt }));
-
-/** Zamanı gelen otomasyonları, ajan boştayken ve klasör açıkken tek tek çalıştırır (yalnız pencere açıkken). */
-export function useAutomationScheduler(hasWorkspace: boolean) {
-  const busy = useRef(false);
-  const ran = useRef(new Set<string>());
-  const first = useRef(true);
-  useEffect(() => {
-    const onState = (e: Event) => { busy.current = !!(e as CustomEvent<{ busy: boolean }>).detail?.busy; };
-    window.addEventListener('nova:ai-mode-state', onState);
-    return () => window.removeEventListener('nova:ai-mode-state', onState);
-  }, []);
-  useEffect(() => {
-    if (!hasWorkspace) return;
-    const tick = () => {
-      if (busy.current) return;
-      const a = dueAutomation(Date.now(), first.current, ran.current);
-      first.current = false;
-      if (!a) return;
-      ran.current.add(a.id);
-      busy.current = true; // ajanın durum olayı gelene dek ikinci bir çalıştırma başlamasın
-      markRun(a.id, 'auto');
-      sendToAgent(a.prompt);
-    };
-    const first1 = window.setTimeout(tick, 4000);
-    const iv = window.setInterval(tick, 30_000);
-    return () => { window.clearTimeout(first1); window.clearInterval(iv); };
-  }, [hasWorkspace]);
-}
-
 const field = 'w-full rounded-md bg-nv-input/60 border border-white/[0.08] px-2 text-[12.5px] text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-indigo-400/60';
 
 const EVERY_ICON: Record<Every, typeof Clock> = { manual: Play, onOpen: Zap, '15m': Clock, '1h': Clock, daily: CalendarClock };
@@ -330,18 +292,6 @@ export function AutomationsPane({ hasWorkspace }: { hasWorkspace: boolean }) {
 }
 
 // ---------------------------------------------------------------- Tarayıcı
-/** Yalnız yerel geliştirme adresleri (CSP `frame-src` ile de sınırlı). Geçersizse null. */
-export function localUrlOf(raw: string): string | null {
-  const s = raw.trim();
-  if (!s || s.length > 300) return null;
-  try {
-    const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(s) ? s : `http://${s}`);
-    if (u.protocol !== 'http:' || u.username || u.password) return null;
-    if (u.hostname !== 'localhost' && u.hostname !== '127.0.0.1') return null;
-    return u.href;
-  } catch { return null; }
-}
-
 export function BrowserPane({ suggested }: { suggested: string }) {
   const [input, setInput] = useState('');
   const [url, setUrl] = useState('');
@@ -382,12 +332,12 @@ const stLabel = (f: GitFile, letter: string) => (f.conflict ? t('agentWinStConfl
 const stColor = (f: GitFile, letter: string) => (f.conflict ? 'text-rose-400' : letter === 'D' ? 'text-rose-400' : f.untracked || letter === 'A' ? 'text-emerald-400' : letter === 'R' || letter === 'C' ? 'text-sky-300' : 'text-amber-300');
 
 type Num = { add: number; del: number; binary: boolean };
-function ChangeRow({ f, letter, num, onOpen }: { f: GitFile; letter: string; num?: Num; onOpen: (p: string) => void }) {
+function ChangeRow({ f, letter, num, onOpen, checked, onToggle }: { f: GitFile; letter: string; num?: Num; onOpen: (p: string) => void; checked?: boolean; onToggle?: () => void }) {
   const name = f.path.split('/').pop() ?? f.path;
   const dir = f.path.slice(0, f.path.length - name.length).replace(/\/$/, '');
   const L = f.untracked ? 'U' : f.conflict ? '!' : letter;
-  return (
-    <button type="button" onClick={() => onOpen(f.path)} title={`${f.path} · ${stLabel(f, letter)}${f.orig ? ` ← ${f.orig}` : ''}`} className={`${rowBtn} h-[28px]`}>
+  const btn = (
+    <button type="button" onClick={() => onOpen(f.path)} title={`${f.path} · ${stLabel(f, letter)}${f.orig ? ` ← ${f.orig}` : ''}`} className={`${rowBtn} h-[28px] ${onToggle ? 'ps-1' : ''}`}>
       <FileTypeIcon name={name} size={15} />
       <span className="text-[13px] text-zinc-200 truncate min-w-0 max-w-[55%]">{name}</span>
       <span className="truncate min-w-0 flex-1 text-[11px] text-zinc-500" dir="ltr">{dir}</span>
@@ -400,10 +350,18 @@ function ChangeRow({ f, letter, num, onOpen }: { f: GitFile; letter: string; num
       <span className={`w-4 shrink-0 text-center text-[11px] font-medium ${stColor(f, letter)}`} aria-hidden>{L}</span>
     </button>
   );
+  if (!onToggle) return btn;
+  // Commit'e dahil et/çıkar: kutu dosyayı sahneler/sahneden alar (editöre gitmeden seçim)
+  return (
+    <div className="flex items-center min-w-0">
+      <input type="checkbox" checked={!!checked} onChange={onToggle} aria-label={`${checked ? t('gitUnstage') : t('gitStage')}: ${f.path}`} title={checked ? t('gitUnstage') : t('gitStage')} className="ms-3 shrink-0 accent-indigo-400" />
+      <div className="flex-1 min-w-0">{btn}</div>
+    </div>
+  );
 }
 
 /** Git durumu: dal, push/pull farkı, hangi dosya eklendi/silindi/değişti, hazırlandı mı, commit edildi mi + son commitler. Yalnız okur. */
-export function ChangesPane({ changes, git, root, onOpenFile }: { changes: GitFile[]; git?: GitSummary; root: string; onOpenFile: (p: string) => void }) {
+export function ChangesPane({ changes, git, root, onOpenFile, onChanged }: { changes: GitFile[]; git?: GitSummary; root: string; onOpenFile: (p: string) => void; onChanged?: () => void }) {
   const [log, setLog] = useState<GitCommitInfo[]>([]);
   const [nums, setNums] = useState<{ files: Record<string, Num>; total: { files: number; add: number; del: number } } | null>(null);
   const key = `${root}|${git?.branch ?? ''}|${changes.map((c) => `${c.path}:${c.index}${c.worktree}`).join(',')}|${git?.ahead ?? 0}`;
@@ -416,6 +374,11 @@ export function ChangesPane({ changes, git, root, onOpenFile }: { changes: GitFi
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
+  const toggle = (f: GitFile, isStaged: boolean) => {
+    const api = window.electronAPI;
+    if (!api) return;
+    void (isStaged ? api.gitUnstage(root, [f.path]) : api.gitStage(root, [f.path])).finally(() => onChanged?.());
+  };
   if (git && !git.isRepo) return <div className={empty}>{t('agentWinGitNotRepo')}</div>;
   const conflicts = changes.filter((f) => f.conflict);
   const staged = changes.filter((f) => !f.conflict && !f.untracked && f.index);
@@ -436,9 +399,10 @@ export function ChangesPane({ changes, git, root, onOpenFile }: { changes: GitFi
           </div>
         )}
       </div>
+      {git?.isRepo && onChanged && <AgentCommitBar root={root} staged={staged.length} unstaged={unstaged.length} ahead={ahead} hasRemote={git.hasRemote !== false} onChanged={onChanged} />}
       {conflicts.length > 0 && <section>{sec(t('agentWinGitConflicts'), conflicts.length)}{conflicts.map((f) => <ChangeRow key={`c-${f.path}`} f={f} letter="U" onOpen={onOpenFile} />)}</section>}
-      {staged.length > 0 && <section>{sec(t('agentWinGitStaged'), staged.length)}{staged.map((f) => <ChangeRow key={`s-${f.path}`} f={f} letter={f.index} num={nums?.files[f.path]} onOpen={onOpenFile} />)}</section>}
-      {unstaged.length > 0 && <section>{sec(t('agentWinGitUnstaged'), unstaged.length)}{unstaged.map((f) => <ChangeRow key={`u-${f.path}`} f={f} letter={f.worktree || 'M'} num={nums?.files[f.path]} onOpen={onOpenFile} />)}</section>}
+      {staged.length > 0 && <section>{sec(t('agentWinGitStaged'), staged.length)}{staged.map((f) => <ChangeRow key={`s-${f.path}`} f={f} letter={f.index} num={nums?.files[f.path]} onOpen={onOpenFile} checked onToggle={onChanged ? () => toggle(f, true) : undefined} />)}</section>}
+      {unstaged.length > 0 && <section>{sec(t('agentWinGitUnstaged'), unstaged.length)}{unstaged.map((f) => <ChangeRow key={`u-${f.path}`} f={f} letter={f.worktree || 'M'} num={nums?.files[f.path]} onOpen={onOpenFile} checked={false} onToggle={onChanged ? () => toggle(f, false) : undefined} />)}</section>}
       {log.length > 0 && (
         <section className="mt-1">
           {sec(t('agentWinGitRecent'), log.length)}

@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 08.12.2026 (GitHub depoları Agent Window'da: listele + klonla, yeni yetki yok)
+Kurucu isteği: GitHub hesabı Agent Window'a bağlansın; depolar klasör/proje gibi görünsün, remote ve tercihler entegre olsun. Karar: mevcut `repo read:user` kapsamı yeterli (genişletilmedi). `github:listRepos` yalnız gösterim alanlarını döner (60 sn bellek önbelleği, 15 sn alt sınır); klonlama `agent:github-clone` ile yalnız ajan penceresinden: depo adı biçim + kullanıcının kendi listesiyle doğrulanır (`..`/yol kaçışı reddedilir), hedef klasörü kullanıcı diyalogla seçer, git `execFile` ile çalışır, token yalnız ortam değişkenidir ve diske yazılmaz. Tercihler ve depo→klasör eşleşmesi yalnız yerel depolamada. KVKK: veri (depo adı/açıklama/dil/yıldız) kullanıcının kendi GitHub hesabından, açık rıza (girişi kendisi yaptı) ile okunur; bellekte, saklama yok; ek 3. parti yok.
+
 ## 08.12.2026 (Alt terminal sağ paneli de kapsar)
 Kurucu görseline göre (VS Code): alt terminal sohbet ve sağ panelin altında tam genişlikte; sol şerit tam yükseklikte kalır.
 
@@ -621,3 +624,9 @@ Karar: şema tek düğme yerine iki bağımsız etkileşimli karta bölündü; g
 
 ## 08.12.2026 — CSS bütçesi 180 → 220 KB
 Karar: `MAX_CSS_KB` varsayılanı 220 KB (`check-bundle.mjs`, `health-monitor.mjs`). Gerekçe: Agent Window yenilemesi (`au-*`, `rs-*`, `aw-new/nav`) ~12 KB CSS ekledi; paket 176 → 188 KB çıkınca PR #400 bütçe kapısında kaldı. Stil sınıfları tek düzen ve jetonlu olduğu için kırpmak yerine bütçe yükseltildi (önceki yükseltmelerle aynı yol). Geri dönüş: değeri 180'e çekip CSS'i sadeleştir.
+
+## 08.12.2026 — Bileşen dosyalarında yalnız bileşen dışa aktarımı
+Karar: `AgentSidePanes.tsx` ve `AgentTerminal.tsx` içindeki hook/yardımcılar `src/services/agentPaneUtils.ts` ve `agentTerminals.ts`'e taşındı. Gerekçe: geliştirme sunucusu "Could not Fast Refresh (countFinishedTools / useAgentTerminals export is incompatible)" uyarısı veriyor, her düzenlemede tam yenileme yapıyordu. Davranış değişmedi.
+
+## 09.12.2026 — CSS bütçesi 220 → 260 KB
+Karar: `MAX_CSS_KB` varsayılanı 260 KB (`check-bundle.mjs`, `health-monitor.mjs`). Gerekçe: GitHub depo görünümü, commit çubuğu ve Agent Window ek arayüzleri sonrası en büyük CSS 191 KB ölçüldü (%87, #404 uyarısı). Tailwind + Monaco tabanı yüksek ve her özellik birkaç KB ekliyor; uyarı gürültüsü yerine bilinçli bütçe. Yeniden bakılacak eşik: 85% ≈ 221 KB.

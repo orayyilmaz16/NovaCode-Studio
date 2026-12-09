@@ -133,6 +133,30 @@ export const AGENT_WIN_TEXT = {
   agentWinAgentsWin: {
     tr: "Agent Window", en: "Agent Window", de: "Agent Window", ru: "Agent Window", ar: "Agent Window", es: "Agent Window", fr: "Agent Window", az: "Agent Window",
   },
+  agentWinCookName: {
+    tr: "Hadi üretelim, {n}", en: "Let’s cook, {n}", de: "Legen wir los, {n}", ru: "Давай творить, {n}", ar: "هيا نبدع، {n}", es: "Manos a la obra, {n}", fr: "On se lance, {n}", az: "Gəl yaradaq, {n}",
+  },
+  agentWinProfileEmail: {
+    tr: "E-posta (herkese açık)", en: "Email (public)", de: "E-Mail (öffentlich)", ru: "Эл. почта (публичная)", ar: "البريد الإلكتروني (عام)", es: "Correo (público)", fr: "E-mail (public)", az: "E-poçt (açıq)",
+  },
+  agentWinProfileUser: {
+    tr: "Kullanıcı adı", en: "Username", de: "Benutzername", ru: "Имя пользователя", ar: "اسم المستخدم", es: "Usuario", fr: "Nom d’utilisateur", az: "İstifadəçi adı",
+  },
+  agentWinProfileName: {
+    tr: "Ad", en: "Name", de: "Name", ru: "Имя", ar: "الاسم", es: "Nombre", fr: "Nom", az: "Ad",
+  },
+  agentWinProfileCompany: {
+    tr: "Şirket", en: "Company", de: "Firma", ru: "Компания", ar: "الشركة", es: "Empresa", fr: "Société", az: "Şirkət",
+  },
+  agentWinProfileLocation: {
+    tr: "Konum", en: "Location", de: "Standort", ru: "Местоположение", ar: "الموقع الجغرافي", es: "Ubicación", fr: "Lieu", az: "Məkan",
+  },
+  agentWinProfileBlog: {
+    tr: "Web sitesi", en: "Website", de: "Webseite", ru: "Сайт", ar: "الموقع", es: "Sitio web", fr: "Site web", az: "Veb sayt",
+  },
+  agentWinProfileHidden: {
+    tr: "Gizli", en: "Hidden", de: "Verborgen", ru: "Скрыто", ar: "مخفي", es: "Oculto", fr: "Masqué", az: "Gizli",
+  },
   agentWinCook: {
     tr: "Hadi üretelim", en: "Let’s cook", de: "Legen wir los", ru: "Давай творить", ar: "هيا نبدع", es: "Manos a la obra", fr: "On se lance", az: "Gəl yaradaq",
   },
@@ -547,6 +571,93 @@ export const AGENT_WIN_TEXT = {
   agentWinViewCloseAll: {
     tr: "Tüm sekmeleri kapat", en: "Close all tabs", de: "Alle Tabs schließen", ru: "Закрыть все вкладки", ar: "إغلاق كل علامات التبويب", es: "Cerrar todas las pestañas", fr: "Fermer tous les onglets", az: "Bütün sekmələri bağla"
   },
+  agentWinResize: {
+    tr: "Görüntüleyici boyutunu ayarla (çift tıkla sıfırla)", en: "Resize viewer (double-click to reset)", de: "Ansichtsgröße ändern (Doppelklick zum Zurücksetzen)", ru: "Изменить размер просмотра (двойной щелчок — сброс)", ar: "تغيير حجم العارض (انقر مرتين للإعادة)", es: "Cambiar tamaño del visor (doble clic para restablecer)", fr: "Redimensionner la visionneuse (double-clic pour réinitialiser)", az: "Görüntüləyicinin ölçüsünü dəyiş (ikiqat klik sıfırlayır)",
+  },
+  agentWinGh: {
+    tr: "GitHub", en: "GitHub", de: "GitHub", ru: "GitHub", ar: "GitHub", es: "GitHub", fr: "GitHub", az: "GitHub",
+  },
+  agentWinGhSearch: {
+    tr: "Depo ara", en: "Search repos", de: "Repos suchen", ru: "Поиск репозиториев", ar: "ابحث في المستودعات", es: "Buscar repos", fr: "Rechercher un dépôt", az: "Depo axtar",
+  },
+  agentWinGhNone: {
+    tr: "Depo bulunamadı", en: "No repositories found", de: "Keine Repositories gefunden", ru: "Репозитории не найдены", ar: "لم يُعثر على مستودعات", es: "No se encontraron repos", fr: "Aucun dépôt trouvé", az: "Depo tapılmadı",
+  },
+  agentWinGhConnect: {
+    tr: "GitHub'a bağlan", en: "Connect GitHub", de: "GitHub verbinden", ru: "Подключить GitHub", ar: "اربط GitHub", es: "Conectar GitHub", fr: "Connecter GitHub", az: "GitHub-a qoşul",
+  },
+  agentWinGhPrefs: {
+    tr: "GitHub tercihleri", en: "GitHub preferences", de: "GitHub-Einstellungen", ru: "Настройки GitHub", ar: "تفضيلات GitHub", es: "Preferencias de GitHub", fr: "Préférences GitHub", az: "GitHub seçimləri",
+  },
+  agentWinGhPrivate: {
+    tr: "Özel depolar", en: "Private repos", de: "Private Repos", ru: "Приватные репозитории", ar: "المستودعات الخاصة", es: "Repos privados", fr: "Dépôts privés", az: "Şəxsi depolar",
+  },
+  agentWinGhForks: {
+    tr: "Fork'lar", en: "Forks", de: "Forks", ru: "Форки", ar: "التفرعات", es: "Forks", fr: "Forks", az: "Fork-lar",
+  },
+  agentWinGhArchived: {
+    tr: "Arşivlenenler", en: "Archived", de: "Archiviert", ru: "Архивные", ar: "المؤرشفة", es: "Archivados", fr: "Archivés", az: "Arxivlənənlər",
+  },
+  agentWinGhSortRecent: {
+    tr: "Son güncellenen", en: "Recently updated", de: "Zuletzt aktualisiert", ru: "Недавно обновлённые", ar: "الأحدث تحديثًا", es: "Actualizados recientemente", fr: "Récemment mis à jour", az: "Son yenilənən",
+  },
+  agentWinGhSortName: {
+    tr: "Ada göre", en: "By name", de: "Nach Name", ru: "По имени", ar: "حسب الاسم", es: "Por nombre", fr: "Par nom", az: "Ada görə",
+  },
+  agentWinGhSortStars: {
+    tr: "Yıldıza göre", en: "By stars", de: "Nach Sternen", ru: "По звёздам", ar: "حسب النجوم", es: "Por estrellas", fr: "Par étoiles", az: "Ulduza görə",
+  },
+  agentWinGhCloning: {
+    tr: "Klonlanıyor…", en: "Cloning…", de: "Klonen …", ru: "Клонирование…", ar: "جارٍ الاستنساخ…", es: "Clonando…", fr: "Clonage…", az: "Klonlanır…",
+  },
+  agentWinGhCurrent: {
+    tr: "Bu proje", en: "This project", de: "Dieses Projekt", ru: "Этот проект", ar: "هذا المشروع", es: "Este proyecto", fr: "Ce projet", az: "Bu layihə",
+  },
+  agentWinGhPrs: {
+    tr: "{n} açık PR", en: "{n} open PRs", de: "{n} offene PRs", ru: "Открытых PR: {n}", ar: "{n} طلب سحب مفتوح", es: "{n} PR abiertos", fr: "{n} PR ouvertes", az: "{n} açıq PR",
+  },
+  agentWinGhIssues: {
+    tr: "{n} açık sorun", en: "{n} open issues", de: "{n} offene Issues", ru: "Открытых задач: {n}", ar: "{n} مشكلة مفتوحة", es: "{n} incidencias abiertas", fr: "{n} tickets ouverts", az: "{n} açıq problem",
+  },
+  agentWinGhErrExists: {
+    tr: "Hedef klasör dolu, başka bir klasör seç.", en: "The target folder is not empty; pick another one.", de: "Der Zielordner ist nicht leer; wähle einen anderen.", ru: "Папка не пуста, выберите другую.", ar: "المجلد الهدف غير فارغ، اختر مجلدًا آخر.", es: "La carpeta de destino no está vacía; elige otra.", fr: "Le dossier cible n’est pas vide ; choisis-en un autre.", az: "Hədəf qovluq boş deyil, başqasını seç.",
+  },
+  agentWinGhErrClone: {
+    tr: "Depo klonlanamadı.", en: "Could not clone the repository.", de: "Repository konnte nicht geklont werden.", ru: "Не удалось клонировать репозиторий.", ar: "تعذّر استنساخ المستودع.", es: "No se pudo clonar el repositorio.", fr: "Impossible de cloner le dépôt.", az: "Depo klonlana bilmədi.",
+  },
+  agentWinGhErrList: {
+    tr: "Depolar alınamadı.", en: "Could not load repositories.", de: "Repositories konnten nicht geladen werden.", ru: "Не удалось загрузить репозитории.", ar: "تعذّر تحميل المستودعات.", es: "No se pudieron cargar los repos.", fr: "Impossible de charger les dépôts.", az: "Depolar yüklənmədi.",
+  },
+  agentWinGhRefresh: {
+    tr: "Yenile", en: "Refresh", de: "Aktualisieren", ru: "Обновить", ar: "تحديث", es: "Actualizar", fr: "Actualiser", az: "Yenilə",
+  },
+  agentWinGhHint: {
+    tr: "Tıkla: klonla ve klasör olarak aç", en: "Click to clone and open as a folder", de: "Klicken: klonen und als Ordner öffnen", ru: "Нажмите: клонировать и открыть как папку", ar: "انقر للاستنساخ والفتح كمجلد", es: "Clic: clonar y abrir como carpeta", fr: "Clique pour cloner et ouvrir comme dossier", az: "Klikləyin: klonla və qovluq kimi aç",
+  },
+  agentWinGhOpenGh: {
+    tr: "GitHub'da aç", en: "Open on GitHub", de: "Auf GitHub öffnen", ru: "Открыть на GitHub", ar: "فتح على GitHub", es: "Abrir en GitHub", fr: "Ouvrir sur GitHub", az: "GitHub-da aç",
+  },
+  agentWinProfile: {
+    tr: "GitHub profili", en: "GitHub profile", de: "GitHub-Profil", ru: "Профиль GitHub", ar: "ملف GitHub الشخصي", es: "Perfil de GitHub", fr: "Profil GitHub", az: "GitHub profili",
+  },
+  agentWinProfileRepos: {
+    tr: "Genel depo", en: "Public repos", de: "Öffentliche Repos", ru: "Публичные репозитории", ar: "مستودعات عامة", es: "Repos públicos", fr: "Dépôts publics", az: "Açıq depolar",
+  },
+  agentWinProfileFollowers: {
+    tr: "Takipçi", en: "Followers", de: "Follower", ru: "Подписчики", ar: "المتابعون", es: "Seguidores", fr: "Abonnés", az: "İzləyici",
+  },
+  agentWinProfileFollowing: {
+    tr: "Takip edilen", en: "Following", de: "Folge ich", ru: "Подписки", ar: "يتابع", es: "Siguiendo", fr: "Abonnements", az: "İzlənən",
+  },
+  agentWinProfileSince: {
+    tr: "GitHub'da {d} tarihinden beri", en: "On GitHub since {d}", de: "Auf GitHub seit {d}", ru: "На GitHub с {d}", ar: "على GitHub منذ {d}", es: "En GitHub desde {d}", fr: "Sur GitHub depuis {d}", az: "GitHub-da {d} tarixindən",
+  },
+  agentWinProfileOpen: {
+    tr: "GitHub'da aç", en: "Open on GitHub", de: "Auf GitHub öffnen", ru: "Открыть на GitHub", ar: "فتح على GitHub", es: "Abrir en GitHub", fr: "Ouvrir sur GitHub", az: "GitHub-da aç",
+  },
+  agentWinProfileData: {
+    tr: "Bu bilgiler GitHub'dan kendi hesabınla okunur, yalnızca bellekte tutulur ve kaydedilmez.", en: "This info is read from GitHub with your own account, kept in memory only and never saved.", de: "Diese Angaben werden mit deinem eigenen Konto von GitHub gelesen, nur im Arbeitsspeicher gehalten und nie gespeichert.", ru: "Эти данные читаются с GitHub от имени вашего аккаунта, хранятся только в памяти и не сохраняются.", ar: "تُقرأ هذه المعلومات من GitHub بحسابك الخاص وتبقى في الذاكرة فقط ولا تُحفظ.", es: "Estos datos se leen de GitHub con tu propia cuenta, solo se guardan en memoria y nunca se almacenan.", fr: "Ces informations sont lues sur GitHub avec ton propre compte, gardées en mémoire uniquement et jamais enregistrées.", az: "Bu məlumatlar GitHub-dan öz hesabınla oxunur, yalnız yaddaşda saxlanılır və yazılmır.",
+  },
   agentWinViewer: {
     tr: "Dosya görüntüleyici", en: "File viewer", de: "Dateiansicht", ru: "Просмотр файлов", ar: "عارض الملفات", es: "Visor de archivos", fr: "Visionneuse de fichiers", az: "Fayl görüntüləyici"
   },
@@ -744,6 +855,30 @@ export const AGENT_WIN_TEXT = {
   },
   agentWinTermDockBottom: {
     tr: "Alta al", en: "Move to bottom", de: "Nach unten andocken", ru: "Переместить вниз", ar: "نقل إلى الأسفل", es: "Mover abajo", fr: "Placer en bas", az: "Aşağı keçir",
+  },
+  agentWinRepoFiles: {
+    tr: "Dosyalar", en: "Files", de: "Dateien", ru: "Файлы", ar: "الملفات", es: "Archivos", fr: "Fichiers", az: "Fayllar",
+  },
+  agentWinRepoCommits: {
+    tr: "Değişiklikler", en: "Changes", de: "Änderungen", ru: "Изменения", ar: "التغييرات", es: "Cambios", fr: "Modifications", az: "Dəyişikliklər",
+  },
+  agentWinRepoClone: {
+    tr: "Klonla ve aç", en: "Clone and open", de: "Klonen und öffnen", ru: "Клонировать и открыть", ar: "استنساخ وفتح", es: "Clonar y abrir", fr: "Cloner et ouvrir", az: "Klonla və aç",
+  },
+  agentWinRepoCut: {
+    tr: "Depo çok büyük, liste kısaltıldı", en: "Large repo, list truncated", de: "Großes Repo, Liste gekürzt", ru: "Репозиторий большой, список сокращён", ar: "المستودع كبير، تم اختصار القائمة", es: "Repo grande, lista recortada", fr: "Dépôt volumineux, liste tronquée", az: "Depo böyükdür, siyahı qısaldıldı",
+  },
+  agentWinRepoErr: {
+    tr: "Depo içeriği okunamadı", en: "Could not read the repository", de: "Repository konnte nicht gelesen werden", ru: "Не удалось прочитать репозиторий", ar: "تعذّرت قراءة المستودع", es: "No se pudo leer el repositorio", fr: "Impossible de lire le dépôt", az: "Depo oxunmadı",
+  },
+  agentWinRepoEmpty: {
+    tr: "Depo boş", en: "Repository is empty", de: "Repository ist leer", ru: "Репозиторий пуст", ar: "المستودع فارغ", es: "El repositorio está vacío", fr: "Le dépôt est vide", az: "Depo boşdur",
+  },
+  agentWinRepoClose: {
+    tr: "Depo görünümünü kapat", en: "Close repository view", de: "Repository-Ansicht schließen", ru: "Закрыть просмотр репозитория", ar: "إغلاق عرض المستودع", es: "Cerrar vista del repositorio", fr: "Fermer la vue du dépôt", az: "Depo görünüşünü bağla",
+  },
+  agentWinRepoOpenGh: {
+    tr: "GitHub'da aç", en: "Open on GitHub", de: "Auf GitHub öffnen", ru: "Открыть на GitHub", ar: "افتح على GitHub", es: "Abrir en GitHub", fr: "Ouvrir sur GitHub", az: "GitHub-da aç",
   },
 } satisfies Record<string, Dict>;
 

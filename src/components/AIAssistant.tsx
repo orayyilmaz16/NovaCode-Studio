@@ -12,6 +12,8 @@ import type { SettingsValues } from '../services/settings';
 import { getSelectedText, replaceSelection } from '../services/editorBridge';
 import { pickLangNote } from '../services/personaLang';
 import { useDictation } from '../services/useDictation';
+import { useGithubAuth } from '../services/useGithubAuth';
+import { firstName } from '../services/githubName';
 import {
   DEFAULT_CHAT_MODEL, fileToImage, loadSessions, newSession, refineTitle, saveSessions, sessionToMarkdown, smartCategory, smartTitle, splitParts, titleFrom, uid,
   type AiSession, type CategoryId, type ChatMsg, type ToolCard
@@ -42,6 +44,8 @@ interface AIAssistantProps {
   onOpenRecent?: (path: string) => void;
   onOpenRemote?: () => void;
   onOpenWsl?: (distro: string) => void;
+  onOpenRepo?: (fullName: string) => Promise<string | null>;
+  onConnectGithub?: () => void;
 }
 
 type Image = { id: string; mediaType: string; data: string; url: string };
@@ -188,7 +192,9 @@ const AgentSummary: React.FC<{ tools: ToolCard[]; rootPath?: string | null; onOp
 const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
-export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl }) => {
+export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl, onOpenRepo, onConnectGithub }) => {
+  const { auth: ghAuth } = useGithubAuth();
+  const ghName = firstName(ghAuth.connected ? ghAuth.profile : null);
   const { set: setSetting } = useSettingsActions();
   const values = useSettingsSlice(AI_PANEL_KEYS, pickSettings);
   const api = window.electronAPI?.ai;
@@ -742,7 +748,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         {!session?.messages.length && (
           <div className="aw-herozone absolute inset-0 overflow-hidden flex flex-col items-center justify-end gap-6 px-3 pb-6 pointer-events-none">
             <AgentHeroDiagram />
-            <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{llm ? t('agentWinCook') : t('aiEmptyTitle')}</h2>
+            <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{llm ? (ghName ? t('agentWinCookName').replace('{n}', ghName) : t('agentWinCook')) : t('aiEmptyTitle')}</h2>
           </div>
         )}
         {session?.messages.map((m) =>
@@ -832,7 +838,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         onDrop={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); void addFiles(e.dataTransfer.files); } }}
       >
         {onPickFolder && onOpenRecent && !session?.messages.length && (
-          <LocationPicker rootPath={rootPath} onPickFolder={onPickFolder} onOpenRecent={onOpenRecent} onOpenRemote={onOpenRemote} onOpenWsl={onOpenWsl} />
+          <LocationPicker rootPath={rootPath} onPickFolder={onPickFolder} onOpenRecent={onOpenRecent} onOpenRemote={onOpenRemote} onOpenWsl={onOpenWsl} onOpenRepo={onOpenRepo} onConnectGithub={onConnectGithub} />
         )}
         {values.aiContextPreview !== false && activeFile && (
           <button

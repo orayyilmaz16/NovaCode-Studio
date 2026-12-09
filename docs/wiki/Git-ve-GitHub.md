@@ -25,3 +25,15 @@ PR aç, depoyu yayınla, açık PR ve Actions durumunu gör.
 ## Tuzaklar
 - Dosya sahneleme sırasında değişirse işlem yapılmaz; yenileyip tekrar dene.
 - Çakışma varken Commit kapalıdır; önce çakışmayı çöz.
+
+## Agent Window'da GitHub depoları
+
+Agent Window'da sohbet kutusunun üstünde, klasör düğmesinin yanındaki "GitHub" düğmesi bağlı GitHub hesabındaki depoları (özel dahil) listeler. Depoyu seçince seçtiğin klasöre klonlanır ve proje olarak açılır; daha önce klonladıysan doğrudan açılır. GitHub bağlı değilse menüden "GitHub'a bağlan" ile giriş yapılır.
+
+Depoya tıklayınca klonlanmaz: sağ panel depo görünümüne geçer; son commit'leri (tıklayınca değişen dosyalar, +/− satırlar) ve dosya boyutlarıyla klasör yapısını gösterir. Yerel klasör olarak açmak için panelde "Klonla ve aç"a bas.
+
+## Agent Window'da commit ve push
+
+"Değişiklikler" sekmesinde dosya kutularıyla commit'e girecekleri seç, mesajı yaz (isteğe bağlı yerel yapay zekâ önerir) ve "Commit" ya da "Commit ve push"a bas. Editöre ya da GitHub sitesine gitmen gerekmez. GitHub hesabın bağlı olmalıdır.
+
+Depo görünümünde bir dosyaya tıklayınca GitHub'a yönlendirmez: dosya sağdaki görüntüleyicide salt okunur sekme olarak açılır (en çok 1 MB, ikili dosyalar gösterilmez). Düzenlemek için "Klonla ve aç" kullan.

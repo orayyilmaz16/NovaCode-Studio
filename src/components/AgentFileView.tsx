@@ -9,7 +9,7 @@ import { languageFromName, languageLabel } from '../services/lang';
 // Agent Window sağ panelinin alt bölmesi: açılan dosyalar ve farklar editöre gitmeden, salt okunur sekmelerde görünür.
 // Okuma ana süreçteki `fs:readFile` (çalışma klasörü doğrulaması) ve `git:diffFile` ile yapılır; içerik yalnız bu bilgisayarda kalır.
 
-export interface ViewTab { path: string; mode: 'file' | 'diff'; staged: boolean; changed: boolean }
+export interface ViewTab { path: string; mode: 'file' | 'diff'; staged: boolean; changed: boolean; /** GitHub deposundan (klonlamadan) salt okunur dosya: `path` yalnız benzersiz anahtar, içerik ana süreçten gelir. */ remote?: { fullName: string; path: string } }
 
 const baseName = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
 export const absOf = (root: string, p: string) => (/^([a-zA-Z]:|[\\/])/.test(p) ? p : `${root.replace(/[\\/]+$/, '')}/${p}`);
@@ -140,6 +140,11 @@ function useContent(root: string, tab: ViewTab | undefined, nonce: number): Load
     const done = (v: Loaded) => { if (live) setRes({ key, v }); };
     void (async () => {
       try {
+        if (tab.remote) {
+          const r = await api?.github?.repoFile(tab.remote.fullName, tab.remote.path);
+          if (r?.ok) return done({ kind: 'text', text: r.text });
+          return done({ kind: 'err', msg: r?.error === 'binary-file' ? t('agentWinViewBinary') : r?.error === 'file-too-large' ? t('agentWinViewTooLarge') : t('agentWinViewFail') });
+        }
         if (tab.changed && api?.gitDiffFile) {
           const r = await api.gitDiffFile(root, { path: relOf(root, tab.path), staged: tab.staged });
           if (!r.success) return done({ kind: 'err', msg: t('agentWinViewFail') });
@@ -242,22 +247,22 @@ function FilePane({ root, tab, nonce, focused, onFocus, onMode, onOpenEditor }: 
   const scroller = useRef<HTMLDivElement>(null);
   const seg = (m: 'file' | 'diff', label: string) => (
     <button type="button" onClick={() => onMode(m)} aria-pressed={tab.mode === m}
-      className={`h-6 px-2 rounded text-[11.5px] motion-press ${tab.mode === m ? 'bg-white/15 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>{label}</button>
+      className={`h-6 px-2 @max-[340px]:px-1.5 rounded text-[11.5px] motion-press ${tab.mode === m ? 'bg-white/15 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>{label}</button>
   );
   const rows = data?.kind === 'diff' ? data.rows : EMPTY_ROWS;
   const adds = rows.filter((r) => r.k === '+').length;
   const dels = rows.filter((r) => r.k === '-').length;
   return (
-    <div className={`flex-1 min-w-0 min-h-0 flex flex-col ${focused ? '' : 'opacity-90'}`} onMouseDown={onFocus}>
-      <div className="flex items-center gap-1 shrink-0 h-8 ps-3 pe-1.5 border-b border-white/[0.08]">
-        <span className="flex-1 min-w-0 truncate text-[11.5px] text-zinc-500" dir="ltr" title={tab.path}>{relOf(root, tab.path)}</span>
-        {lang !== 'plaintext' && <span className="shrink-0 text-[11px] text-zinc-500" dir="ltr">{languageLabel(lang)}</span>}
-        {tab.changed && data?.kind === 'diff' && <span className="shrink-0 text-[11px] tabular-nums" dir="ltr"><span className="text-emerald-400">+{adds}</span> <span className="text-rose-400">−{dels}</span></span>}
+    <div className={`@container flex-1 min-w-0 min-h-0 flex flex-col ${focused ? '' : 'opacity-90'}`} onMouseDown={onFocus}>
+      <div className="flex items-center gap-1 shrink-0 h-8 ps-3 pe-1.5 @max-[300px]:ps-2 border-b border-white/[0.08]">
+        <span className="flex-1 min-w-0 truncate text-[11.5px] text-zinc-500" dir="ltr" title={tab.path}>{tab.remote ? `${tab.remote.fullName}/${tab.remote.path}` : relOf(root, tab.path)}</span>
+        {lang !== 'plaintext' && <span className="shrink-0 text-[11px] text-zinc-500 @max-[380px]:hidden" dir="ltr">{languageLabel(lang)}</span>}
+        {tab.changed && data?.kind === 'diff' && <span className="shrink-0 text-[11px] tabular-nums @max-[340px]:hidden" dir="ltr"><span className="text-emerald-400">+{adds}</span> <span className="text-rose-400">−{dels}</span></span>}
         {tab.changed && <div className="flex items-center gap-0.5 rounded-md bg-white/[0.06] p-0.5 shrink-0">{seg('file', t('agentWinViewFile'))}{seg('diff', t('agentWinViewDiff'))}</div>}
         <button type="button" onClick={toggleWrap} aria-pressed={wrap} title={t('agentWinViewWrap')} aria-label={t('agentWinViewWrap')}
           className={`size-6 shrink-0 flex items-center justify-center rounded hover:bg-white/10 hover:text-zinc-100 motion-press ${wrap ? 'bg-white/10 text-zinc-100' : 'text-zinc-400'}`}><WrapText size={13} /></button>
-        <button type="button" onClick={onOpenEditor} title={t('agentWinViewEditor')} aria-label={t('agentWinViewEditor')}
-          className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><ExternalLink size={13} /></button>
+        {!tab.remote && <button type="button" onClick={onOpenEditor} title={t('agentWinViewEditor')} aria-label={t('agentWinViewEditor')}
+          className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><ExternalLink size={13} /></button>}
       </div>
       <div className="relative flex-1 min-h-0 bg-nv-side">
         <div ref={scroller} key={`${tab.path}|${tab.mode}`} className="aw-term-in absolute inset-0 overflow-auto">
@@ -299,14 +304,14 @@ export function AgentFileView({ root, tabs, active, onSelect, onClose, onCloseAl
   const toggleSplit = () => { if (split) { setSplit(false); setFocus(0); return; } const o = tabs.find((x) => x.path !== cur.path); if (o) { setSec(o.path); setSplit(true); setFocus(1); } };
   const btn = 'size-7 shrink-0 flex items-center justify-center rounded-md text-zinc-400 hover:bg-white/10 hover:text-zinc-100 disabled:opacity-35 disabled:pointer-events-none motion-press';
   return (
-    <div className="h-full min-h-0 flex flex-col">
+    <div className="@container h-full min-h-0 min-w-0 flex flex-col">
       <div className="flex items-stretch shrink-0 border-b border-white/[0.08]">
         <div ref={stripRef} className="flex items-stretch flex-1 min-w-0 overflow-x-auto" role="tablist">
           {tabs.map((x) => {
             const on = x.path === cur.path; const on2 = second?.path === x.path;
             return (
               <div key={x.path} role="tab" aria-selected={on} title={x.path}
-                className={`aw-tab-in group/vt flex items-center gap-1.5 h-9 ps-2.5 pe-1 shrink-0 max-w-[12rem] text-[12px] border-b-2 cursor-pointer motion-press ${on ? 'border-indigo-400 text-zinc-100 bg-white/[0.05]' : on2 ? 'border-zinc-500 text-zinc-200 bg-white/[0.03]' : 'border-transparent text-zinc-400 hover:bg-white/[0.04]'}`}
+                className={`aw-tab-in group/vt flex items-center gap-1.5 h-9 ps-2.5 pe-1 shrink-0 max-w-[12rem] @max-[420px]:max-w-[8rem] text-[12px] border-b-2 cursor-pointer motion-press ${on ? 'border-indigo-400 text-zinc-100 bg-white/[0.05]' : on2 ? 'border-zinc-500 text-zinc-200 bg-white/[0.03]' : 'border-transparent text-zinc-400 hover:bg-white/[0.04]'}`}
                 onClick={() => pick(x.path)} onAuxClick={(e) => { if (e.button === 1) onClose(x.path); }}>
                 <FileTypeIcon name={baseName(x.path)} size={13} />
                 <span className="truncate" dir="ltr">{baseName(x.path)}</span>
@@ -317,14 +322,14 @@ export function AgentFileView({ root, tabs, active, onSelect, onClose, onCloseAl
             );
           })}
         </div>
-        <button type="button" onClick={toggleSplit} disabled={tabs.length < 2 && !split} aria-pressed={split} title={t('agentWinViewSplit')} aria-label={t('agentWinViewSplit')} className={`${btn} self-center ${split ? 'bg-white/10 text-zinc-100' : ''}`}><Columns2 size={14} /></button>
+        <button type="button" onClick={toggleSplit} disabled={tabs.length < 2 && !split} aria-pressed={split} title={t('agentWinViewSplit')} aria-label={t('agentWinViewSplit')} className={`${btn} self-center ${split ? 'bg-white/10 text-zinc-100' : '@max-[559px]:hidden'}`}><Columns2 size={14} /></button>
         <button type="button" onClick={onCloseAll} title={t('agentWinViewCloseAll')} aria-label={t('agentWinViewCloseAll')} className={`${btn} self-center me-1`}><X size={14} /></button>
       </div>
-      <div className="flex-1 min-h-0 flex">
+      <div className="flex-1 min-h-0 min-w-0 flex flex-col @[560px]:flex-row">
         <FilePane root={root} tab={cur} nonce={nonce} focused={focus === 0 || !second} onFocus={() => setFocus(0)} onMode={(m) => onMode(cur.path, m)} onOpenEditor={() => onOpenEditor(cur.path)} />
         {second && (
           <>
-            <div className="w-px shrink-0 bg-white/[0.08]" aria-hidden />
+            <div className="h-px @[560px]:h-auto @[560px]:w-px shrink-0 bg-white/[0.08]" aria-hidden />
             <div className="aw-split-in flex-1 min-w-0 min-h-0 flex">
               <FilePane root={root} tab={second} nonce={nonce} focused={focus === 1} onFocus={() => setFocus(1)} onMode={(m) => onMode(second.path, m)} onOpenEditor={() => onOpenEditor(second.path)} />
             </div>

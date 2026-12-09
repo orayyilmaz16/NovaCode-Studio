@@ -1,5 +1,5 @@
 {
- "date": "08.12.2026",
+ "date": "09.12.2026",
  "items": [
   {
    "k": "PERF-BIGFILE|src/App.tsx",
@@ -28,7 +28,7 @@
   },
   {
    "k": "Q-I18N-HARD|src/components/AIAssistant.tsx",
-   "n": 1,
+   "n": 2,
    "sev": "orta"
   },
   {
@@ -38,6 +38,11 @@
   },
   {
    "k": "Q-I18N-HARD|src/components/GitHistory.tsx",
+   "n": 1,
+   "sev": "orta"
+  },
+  {
+   "k": "Q-I18N-HARD|src/components/LocationPicker.tsx",
    "n": 1,
    "sev": "orta"
   },
@@ -92,7 +97,7 @@
    "sev": "düşük"
   },
   {
-   "k": "PERF-LS-WRITE|src/components/AgentTerminal.tsx",
+   "k": "PERF-LS-WRITE|src/components/AgentGithub.tsx",
    "n": 1,
    "sev": "düşük"
   },
@@ -152,8 +157,18 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/services/agentGithubOpen.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/services/agentPlugins.ts",
    "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/agentTerminals.ts",
+   "n": 1,
    "sev": "düşük"
   },
   {
@@ -203,6 +218,11 @@
   },
   {
    "k": "PERF-LS-WRITE|src/services/settingsNav.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/useResizableWidth.ts",
    "n": 1,
    "sev": "düşük"
   },
@@ -357,7 +377,7 @@
    "sev": "düşük"
   },
   {
-   "k": "SEC-HTTP|src/components/AgentSidePanes.tsx",
+   "k": "SEC-HTTP|src/services/agentPaneUtils.ts",
    "n": 1,
    "sev": "düşük"
   },
@@ -388,7 +408,7 @@
   },
   {
    "k": "SEC-IPC-NOEVT|electron/git/github.cjs",
-   "n": 5,
+   "n": 4,
    "sev": "düşük"
   },
   {

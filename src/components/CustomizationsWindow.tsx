@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { Blocks, ExternalLink, Play, PlugZap, Puzzle, RefreshCw, RotateCw, Search, Timer, Webhook, Wrench, X } from 'lucide-react';
+import { Blocks, ExternalLink, PlugZap, Puzzle, RefreshCw, Search, Timer, Webhook, Wrench, X } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextCustom';
 import { useFocusTrap } from '../services/useFocusTrap';
-import { getMcpServers, mcpAvailable, refreshMcp, subscribeMcp } from '../services/mcpStore';
+import { getMcpServers, mcpAvailable, subscribeMcp } from '../services/mcpStore';
 import { allPlugins, cfgOf, getPluginState, setPluginCfg, subscribePlugins } from '../services/agentPlugins';
 import { getAutomations, patchAutomation, subscribeAutomations } from '../services/agentAutomations';
 import { useExtensions } from '../services/extensionsService';
@@ -71,12 +71,6 @@ export function CustomizationsWindow({ root, scan, busy, refresh, counts, onClos
   const has = (...s: (string | undefined)[]) => !needle || s.some((x) => (x ?? '').toLowerCase().includes(needle));
   const meta = CATS.find((c) => c.k === cat)!;
   const noFolder = !root;
-
-  const runServer = (id: string, state: string) => {
-    const api = window.electronAPI?.mcp;
-    if (!api) return;
-    void (state === 'error' || state === 'ready' ? api.restart(id) : api.start(id)).then(() => refreshMcp()).catch(() => undefined);
-  };
 
   const empty = (where?: string) => <p className="px-3 py-6 text-[12.5px] text-zinc-500">{noFolder ? t('czNeedFolder') : t('czEmpty').replace('{p}', where ?? '')}</p>;
 
@@ -205,9 +199,6 @@ export function CustomizationsWindow({ root, scan, busy, refresh, counts, onClos
           <span className={`size-2 rounded-full shrink-0 ${DOT[s.state] ?? DOT.stopped}`} aria-hidden />
           <span className="min-w-0 flex-1"><span className="block truncate text-[13px] text-zinc-100" title={s.error || s.name}>{s.name}</span><span className="block truncate text-[11.5px] text-zinc-500">{s.transport} · {s.source}</span></span>
           {s.state === 'ready' && <Badge>{t('agentWinTools').replace('{n}', String(s.tools.length))}</Badge>}
-          {!s.disabled && s.trusted && s.state !== 'starting' && (
-            <button type="button" onClick={() => runServer(s.id, s.state)} title={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} aria-label={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} className="size-7 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">{s.state === 'stopped' ? <Play size={13} /> : <RotateCw size={13} />}</button>
-          )}
         </li>
       ));
       if (!mcpAvailable()) rows = <li><p className="px-3 py-6 text-[12.5px] text-zinc-500">{t('agentWinMcpNone')}</p></li>;

@@ -44,9 +44,11 @@ export default function AgentApp() {
     const h = () => void refresh();
     const v = () => { if (document.visibilityState === 'visible') void refresh(); };
     window.addEventListener('focus', h);
+    window.addEventListener('nova:aw-workspace', h); // GitHub deposu klonlanıp açılınca klasör/dosya listesi yenilenir
     document.addEventListener('visibilitychange', v);
-    return () => { window.removeEventListener('focus', h); document.removeEventListener('visibilitychange', v); };
-  }, [refresh]);
+    const offGit = api?.onGitChanged?.(() => void refresh());
+    return () => { offGit?.(); window.removeEventListener('focus', h); window.removeEventListener('nova:aw-workspace', h); document.removeEventListener('visibilitychange', v); };
+  }, [refresh, api]);
 
   const rootName = root.split(/[\\/]/).filter(Boolean).pop() ?? '';
   if (!ready) return <div className="fixed inset-0 bg-nv-side" aria-busy="true" aria-label="Agent Window" />;
@@ -57,9 +59,9 @@ export default function AgentApp() {
       hasWorkspace={!!root}
       onClose={() => void api?.windowControls?.close()}
       onDock={() => void aw?.toMain('dock')}
-      onOpenMcp={() => void aw?.toMain('open-mcp')}
       onOpenSettings={() => void aw?.toMain('open-settings')}
       onRemoteOpened={() => { void aw?.toMain('remote-opened'); void refresh(); }}
+      onGitChanged={() => void refresh()}
       git={git}
       rootName={rootName}
       rootPath={root}
@@ -79,6 +81,8 @@ export default function AgentApp() {
         onOpenRecent={(p) => void aw?.openRecent(p).then((r) => { if (!('error' in r)) void refresh(); })}
         onOpenRemote={() => window.dispatchEvent(new Event('nova:open-remote'))}
         onOpenWsl={(d) => void api?.wsl?.pickFolder(d).then((r) => { if (r && !('error' in r)) void refresh(); })}
+        onOpenRepo={api?.github?.repoBrowse ? async (full) => { window.dispatchEvent(new CustomEvent('nova:aw-repo', { detail: full })); return null; } : undefined}
+        onConnectGithub={() => window.dispatchEvent(new Event('nova:open-github-profile'))}
       />
     </AgentWindow>
   );

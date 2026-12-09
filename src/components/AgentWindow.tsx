@@ -6,15 +6,23 @@ import {
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
+import { GithubProfileButton } from './GithubProfile';
+import { AgentGithub } from './AgentGithub';
+import { AgentRepoPane } from './AgentRepoPane';
+import { useResizableWidth } from '../services/useResizableWidth';
 import { absOf, AgentFileView, type ViewTab } from './AgentFileView';
-import { TerminalDock, useAgentTerminals } from './AgentTerminal';
-import { AutomationsPane, BrowserPane, ChangesPane, countFinishedTools, DonePane, PlanPane, useAutomationScheduler, type GitSummary } from './AgentSidePanes';
+import { TerminalDock } from './AgentTerminal';
+import { useAgentTerminals } from '../services/agentTerminals';
+import { AutomationsPane, BrowserPane, ChangesPane, DonePane, PlanPane, type GitSummary } from './AgentSidePanes';
+import { countFinishedTools, useAutomationScheduler } from '../services/agentPaneUtils';
 import { AgentRemote } from './AgentRemote';
 import { RailSection } from './RailSection';
 import { PaneSwitcher } from './PaneSwitcher';
 import { CATS, type Cat } from './customizationCats';
 import { useCustomCounts, useScan } from '../services/useCustomizations';
 const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
+const GithubProfileWindow = lazy(() => import('./GithubProfileWindow').then((m) => ({ default: m.GithubProfileWindow })));
+const McpWindow = lazy(() => import('./McpWindow').then((m) => ({ default: m.McpWindow })));
 const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
 import { allPlugins, cfgOf, getPluginState, subscribePlugins } from '../services/agentPlugins';
@@ -33,7 +41,6 @@ interface Props {
   onClose: () => void;
   /** Yan panele al: pencere kapanır, sağ panelde açılır. */
   onDock: () => void;
-  onOpenMcp: () => void;
   onOpenSettings: () => void;
   /** Sağ panel verisi: çalışma klasörü adı, git değişiklikleri ve dosya ağacı. */
   rootName: string;
@@ -49,6 +56,8 @@ interface Props {
   /** Git özeti (dal, push/pull farkı): Değişiklikler sekmesi commit durumunu gösterir. */
   git?: GitSummary;
   /** Uzak (SSH) bağlantı penceresi Ajan penceresinin içinde açılır; klasör açılınca çağrılır. Verilmezse uzak düğmesi çıkmaz. */
+  /** Commit/push/sahneleme sonrası git durumunu yenile (ayrı pencerede ve editörde). */
+  onGitChanged?: () => void;
   onRemoteOpened?: (r: { rootPath: string; rootName: string; trusted?: boolean; remote?: { hostId: string; name: string }; tree: FileItem[] }) => void;
   /** Editörde açık etkin dosya: terminal menüsündeki "Etkin dosyayı çalıştır" için. Ayrı Agent Window'da verilmez (satır pasif görünür). */
   runTarget?: { path: string; language?: string } | null;
@@ -58,7 +67,13 @@ const DOT = { ready: 'bg-emerald-500', starting: 'bg-amber-400', auth: 'bg-amber
 const LEFT_KEY = 'nova.agentWin.left';
 const RIGHT_KEY = 'nova.agentWin.right';
 const TIPS_KEY = 'nova.agentWin.tips';
+const VW_KEY = 'nova.agentWin.viewerW';
+const VW_MIN = 320;
+const VW_MAX = 1100;
+const RW_KEY = 'nova.agentWin.sideW';
+const RW_MAX = 640;
 const MORE_KEY = 'nova.agentWin.moreOpen';
+const MCP_KEY = 'nova.agentWin.mcpOpen';
 const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
 const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
 type PaneTab = 'plan' | 'changes' | 'files' | 'browser';
@@ -153,13 +168,17 @@ function FileRow({ item, depth, onOpen }: { item: FileItem; depth: number; onOpe
  * Sol: yeni oturum, sohbetler, başlangıç adımları, özelleştirme. Orta: karşılama + sohbet (AIAssistant). Sağ: Değişiklikler / Dosyalar.
  * Dar ekranda sol ve sağ şerit çekmece olur.
  */
-export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened, runTarget }: Props) {
+export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSettings, rootName, rootPath, changes, files, onOpenFile, standalone, hasWorkspace, git, onRemoteOpened, onGitChanged, runTarget }: Props) {
   const [remoteOpen, setRemoteOpen] = useState(false);
   const [custOpen, setCustOpen] = useState(false);
+  const [mcpOpen, setMcpOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [mcpListOpen, setMcpListOpen] = useState(() => flag(MCP_KEY, true));
   const [custCat, setCustCat] = useState<Cat>('overview');
   const [moreOpen, setMoreOpen] = useState(() => flag(MORE_KEY, false));
   const [warm, setWarm] = useState(false); // 'Daha fazla' üzerine gelince taramayı önceden başlat (açılış gecikmesi olmasın)
   useEffect(() => { const h = () => setRemoteOpen(true); window.addEventListener('nova:open-remote', h); return () => window.removeEventListener('nova:open-remote', h); }, []);
+  useEffect(() => { const h = () => setProfileOpen(true); window.addEventListener('nova:open-github-profile', h); return () => window.removeEventListener('nova:open-github-profile', h); }, []);
   const [closing, setClosing] = useState(false);
   const timer = useRef<number>(0);
   const close = (after?: () => void) => {
@@ -180,6 +199,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   const [left, setLeft] = useState(() => wide && flag(LEFT_KEY, true));
   const [right, setRight] = useState(() => wide && flag(RIGHT_KEY, true));
   const [tab, setTab] = useState<PaneTab>('changes');
+  // GitHub deposuna klonlamadan gözat: sağ panel depo görünümüne geçer (klasör yapısı + son commit'ler); sekme seçilince kapanır
+  const [repoView, setRepoView] = useState('');
   // Alt terminal: üst çubuktaki düğmeyle aşağı doğru açılır; bir kez açılınca oturum bağlı kalır
   const [termOpen, setTermOpen] = useState(() => flag('nova.aw.term', false));
   const [termSeen, setTermSeen] = useState(termOpen);
@@ -215,6 +236,35 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
     if (narrow()) setRight(false);
     setVact(abs); setVnonce((n) => n + 1);
   };
+  // GitHub deposundaki dosya: klonlamadan, aynı görüntüleyicide (sekme, bölme, boyutlandırma) salt okunur açılır
+  const openRemote = (fullName: string, p: string) => {
+    const key = `github://${fullName}/${p}`;
+    if (narrow()) setRight(false);
+    setVtabs((v) => (v.some((x) => x.path === key) ? v : [...v, { path: key, mode: 'file', staged: false, changed: false, remote: { fullName, path: p } }]));
+    setVact(key); setVnonce((n) => n + 1);
+  };
+  // Yan sütun genişlikleri: sol kenar tutamağıyla ayarlanır, kalıcıdır, üst sınırı vardır (bkz. useResizableWidth)
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const vres = useResizableWidth({ storageKey: VW_KEY, min: VW_MIN, cap: VW_MAX, bodyRef });
+  // Sağ panel kapanınca önizleme boşalan yeri devralır (genişler); panel açılınca eski genişliğine döner.
+  // Son oturmuş genişlikler açıkken ölçülür (kapanma animasyonu sırasındaki ara değerler yok sayılır).
+  const sideEl = useRef<HTMLElement | null>(null);
+  const viewEl = useRef<HTMLElement | null>(null);
+  const settled = useRef({ side: 0, view: 0 });
+  useEffect(() => {
+    const ro = new ResizeObserver(() => {
+      const sd = sideEl.current; const vw2 = viewEl.current;
+      if (sd && sd.dataset.open === 'true') settled.current.side = sd.getBoundingClientRect().width;
+      if (vw2 && vw2.dataset.open === 'true' && sd?.dataset.open === 'true' && vw2.dataset.drag !== 'true') settled.current.view = vw2.getBoundingClientRect().width;
+    });
+    if (sideEl.current) ro.observe(sideEl.current);
+    if (viewEl.current) ro.observe(viewEl.current);
+    return () => ro.disconnect();
+  }, []);
+  const rres = useResizableWidth({ storageKey: RW_KEY, min: tab === 'browser' ? 320 : 224, cap: RW_MAX, bodyRef });
+  const grow = !right && vtabs.length > 0 && settled.current.side > 0 ? settled.current.side + 8 : 0;
+  const vBase = vres.width ?? (grow > 0 && settled.current.view > 0 ? Math.round(settled.current.view) : null);
+  const vShown = vBase === null ? null : Math.round(Math.min(vBase + grow, Math.max(vres.max, vBase)));
   const closeAllViews = () => { setVtabs([]); setVact(''); };
   const closeView = (p: string) => setVtabs((v) => { const n = v.filter((x) => x.path !== p); if (vact === p) setVact(n[n.length - 1]?.path ?? ''); return n; });
   useEffect(() => {
@@ -224,7 +274,12 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
   });
   const toggleLeft = () => { if (narrow()) setRight(false); setLeft((v) => { save(LEFT_KEY, !v); return !v; }); };
   const toggleRight = () => { if (narrow()) setLeft(false); setRight((v) => { save(RIGHT_KEY, !v); return !v; }); };
-  const pickTab = (k: PaneTab) => { if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
+  useEffect(() => {
+    const h = (e: Event) => { const f = (e as CustomEvent<string>).detail; if (typeof f === 'string' && f) { if (narrow()) setLeft(false); setRepoView(f); setRight(true); save(RIGHT_KEY, true); } };
+    window.addEventListener('nova:aw-repo', h);
+    return () => window.removeEventListener('nova:aw-repo', h);
+  }, []);
+  const pickTab = (k: PaneTab) => { setRepoView(''); if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
 
   const { scan, busy: scanBusy, refresh: refreshScan } = useScan(rootPath, files, moreOpen || custOpen || warm);
   const custCounts = useCustomCounts(scan);
@@ -301,15 +356,17 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           </div>
           <div className="flex items-center justify-end gap-1 flex-1 min-w-0 h-full">
             <div className={`flex-1 min-w-0 h-full ${standalone ? 'app-drag' : ''}`} />
+            <GithubProfileButton onOpen={() => setProfileOpen(true)} />
             {onRemoteOpened && <AgentRemote rootPath={rootPath} onManage={() => setRemoteOpen(true)} />}
-            <button type="button" onClick={() => close(onDock)} title={t('agentWinDock')} aria-label={t('agentWinDock')} className={`${iconBtn} app-no-drag shrink-0`}><PanelRight size={15} /></button>
+            {/* Ayrı pencerede "yan panele al" pencereyi kapatır; orada yalnız sağ yan çubuğu aç/kapat düğmesi kalır */}
+            {!standalone && <button type="button" onClick={() => close(onDock)} title={t('agentWinDock')} aria-label={t('agentWinDock')} className={`${iconBtn} app-no-drag shrink-0`}><PanelRight size={15} /></button>}
             <button type="button" onClick={toggleTerm} title={t('agentWinTerminal')} aria-label={t('agentWinTerminal')} aria-pressed={termOpen} className={`${iconBtn} app-no-drag shrink-0`}><SquareTerminal size={15} /></button>
             <button type="button" onClick={toggleRight} title={t('agentWinSide')} aria-label={t('agentWinSide')} aria-pressed={right} className={`${iconBtn} app-no-drag shrink-0`}><PanelRightOpen size={15} /></button>
             {standalone ? <WindowControls /> : <button type="button" onClick={() => close()} title={t('wcClose')} aria-label={t('wcClose')} className={`${iconBtn} shrink-0`}><X size={16} /></button>}
           </div>
         </div>
 
-        <div className="aw-body relative flex flex-1 min-h-0 p-2 pt-0">
+        <div ref={bodyRef} className="aw-body relative flex flex-1 min-h-0 p-2 pt-0">
           <div className="aw-scrim @4xl:hidden absolute inset-0 z-10 rounded-[var(--aw-r)] bg-black/40" data-show={left || right || vtabs.length > 0} onClick={() => { setLeft(false); setRight(false); closeAllViews(); }} aria-hidden />
 
           {/* Sol gezinme */}
@@ -381,6 +438,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               </section>
             )}
 
+            <AgentGithub rootPath={rootPath} onProfile={() => setProfileOpen(true)} className="aw-in" style={stagger(3)} />
+
             <section className="aw-in" style={stagger(4)}>
               <div className={secTitle}>{t('agentWinCustom')}</div>
               <button type="button" onClick={() => custGo('overview')} className={`${navBtn} text-zinc-100`}><SlidersHorizontal size={14} className="text-indigo-300" /><span className="flex-1 truncate text-start">{t('czOpen')}</span></button>
@@ -395,23 +454,30 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
               <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'plugins' ? 'chat' : 'plugins')); }} aria-pressed={view === 'plugins'} className={`${navBtn} ${view === 'plugins' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
                 <Puzzle size={14} className={view === 'plugins' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinPlugins')}</span>{pluginOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{pluginOn}</span>}
               </button>
-              <div className={`${navBtn} cursor-default hover:bg-transparent`}><PlugZap size={14} className="text-zinc-500" /><span className="flex-1 truncate">{t('agentWinMcp')}</span><span className="text-[11px] text-zinc-500">{servers.length}</span></div>
-              {(!mcpAvailable() || servers.length === 0) && <div className="ps-8 pe-2 pb-1 text-[12px] text-zinc-500">{t('agentWinMcpNone')}</div>}
-              <ul className="space-y-0.5">
-                {servers.map((s) => (
-                  <li key={s.id} className="flex items-center gap-2 h-7 ps-8 pe-1 rounded-md hover:bg-white/[0.06]">
-                    <span className={`size-2 rounded-full shrink-0 ${DOT[s.state] ?? DOT.stopped}`} aria-hidden />
-                    <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{s.name}</span>
-                    {s.state === 'ready' && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
-                    {!s.disabled && s.trusted && s.state !== 'starting' && (
-                      <button type="button" onClick={() => runServer(s.id, s.state)} title={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} aria-label={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
-                        {s.state === 'stopped' ? <Play size={12} /> : <RotateCw size={12} />}
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <button type="button" onClick={() => close(onOpenMcp)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinMcpManage')}</button>
+              <div className="flex items-center gap-0.5">
+                <button type="button" onClick={() => setMcpListOpen((v) => { save(MCP_KEY, !v); return !v; })} aria-expanded={mcpListOpen} aria-controls="aw-mcp" className={`${navBtn} flex-1 min-w-0`}>
+                  <ChevronRight size={14} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${mcpListOpen ? 'rotate-90 rtl:rotate-90' : ''}`} />
+                  <PlugZap size={14} className="text-zinc-500" /><span className="flex-1 truncate text-start">{t('agentWinMcp')}</span><span className="text-[11px] text-zinc-500 tabular-nums">{servers.length}</span>
+                </button>
+                <button type="button" onClick={() => setMcpOpen(true)} title={t('agentWinMcpManage')} aria-label={t('agentWinMcpManage')} className="size-7 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><Settings size={14} /></button>
+              </div>
+              <div className="rail-collapse" data-open={mcpListOpen}>
+                <ul id="aw-mcp" className="space-y-0.5" inert={!mcpListOpen}>
+                  {(!mcpAvailable() || servers.length === 0) && <li className="ps-8 pe-2 py-1 text-[12px] text-zinc-500">{t('agentWinMcpNone')}</li>}
+                  {servers.map((s) => (
+                    <li key={s.id} className="flex items-center gap-2 h-7 ps-8 pe-1 rounded-md hover:bg-white/[0.06]">
+                      <span className={`size-2 rounded-full shrink-0 ${DOT[s.state] ?? DOT.stopped}`} aria-hidden />
+                      <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{s.name}</span>
+                      {s.state === 'ready' && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
+                      {!s.disabled && s.trusted && s.state !== 'starting' && (
+                        <button type="button" onClick={() => runServer(s.id, s.state)} title={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} aria-label={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
+                          {s.state === 'stopped' ? <Play size={12} /> : <RotateCw size={12} />}
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <button type="button" onClick={() => close(onOpenSettings)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinSettings')}</button>
               <button type="button" onClick={() => setMoreOpen((v) => { save(MORE_KEY, !v); return !v; })} aria-expanded={moreOpen} aria-controls="aw-more" onPointerEnter={() => setWarm(true)} onFocus={() => setWarm(true)} className={navBtn}>
                 <ChevronRight size={14} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${moreOpen ? 'rotate-90 rtl:rotate-90' : ''}`} />
@@ -463,9 +529,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
           )}
 
           {/* Dosya/fark görüntüleyici: sohbet ile sağ panel arasında editör gibi ayrı bölme; sekme açılınca genişler, kapanınca kapanır */}
-          <aside aria-label={t('agentWinViewer')} data-open={vtabs.length > 0}
+          <aside ref={(el) => { viewEl.current = el; vres.bind(el); }} aria-label={t('agentWinViewer')} data-open={vtabs.length > 0} data-sized={vShown !== null} data-drag={vres.drag} style={vShown !== null ? ({ '--aw-vw': `${vShown}px` } as CSSProperties) : undefined}
             className="aw-rail aw-rail-r aw-viewer absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(560px,92%)] @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem] min-w-0 shrink-0 aw-card ms-2">
-            <div className="aw-rail-in h-full w-[min(560px,92vw)] max-w-full @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem]">
+            <div className="aw-rail-in relative h-full w-[min(560px,92vw)] max-w-full @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem]">
+              {vtabs.length > 0 && <div role="separator" aria-orientation="vertical" aria-label={t('agentWinResize')} title={t('agentWinResize')} tabIndex={0} {...vres.gripProps}
+                className="aw-vgrip hidden @4xl:block absolute inset-y-0 start-0 z-10 w-1.5 cursor-col-resize touch-none" />}
               {vtabs.length > 0 && <AgentFileView root={rootPath} tabs={vtabs} active={vact} nonce={vnonce} onSelect={setVact} onClose={closeView} onCloseAll={closeAllViews}
                 onMode={(p, m) => setVtabs((v) => v.map((x) => (x.path === p ? { ...x, mode: m } : x)))} onOpenEditor={(p) => { afterNav(); onOpenFile(p); }} />}
             </div>
@@ -473,17 +541,22 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
 
           {/* Sağ panel: Değişiklikler / Dosyalar */}
           <aside
+            ref={(el) => { sideEl.current = el; rres.bind(el); }}
             aria-label={t('agentWinSide')}
             data-open={right}
-            className={`aw-rail aw-rail-r absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
+            data-sized={rres.width !== null} data-drag={rres.drag} style={rres.width !== null ? ({ '--aw-vw': `${rres.width}px` } as CSSProperties) : undefined}
+            className={`aw-rail aw-rail-r aw-viewer absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(320px,88%)] ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} min-w-0 shrink-0 aw-card ms-2`}
           >
-            <div className={`aw-rail-in h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} flex flex-col`}>
+            <div className={`aw-rail-in @container relative h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} flex flex-col`}>
+              <div role="separator" aria-orientation="vertical" aria-label={t('agentWinResize')} title={t('agentWinResize')} tabIndex={0} {...rres.gripProps}
+                className="aw-vgrip hidden @4xl:block absolute inset-y-0 start-0 z-10 w-1.5 cursor-col-resize touch-none" />
               <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
               <div key={tab} className={`aw-view min-h-0 min-w-0 flex-1 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
-                {tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
-                {tab === 'browser' && <BrowserPane suggested={term.url} />}
-                {tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} />}
-                {tab === 'files' && (
+                {repoView && <AgentRepoPane canClone={!!standalone} onOpenFile={(p) => openRemote(repoView, p)} fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
+                {!repoView && tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
+                {!repoView && tab === 'browser' && <BrowserPane suggested={term.url} />}
+                {!repoView && tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} onChanged={onGitChanged} />}
+                {!repoView && tab === 'files' && (
                   files.length === 0
                     ? <div className="px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNeedFolder')}</div>
                     : <>
@@ -524,7 +597,17 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenMcp, 
       </div>
       {custOpen && (
         <Suspense fallback={null}>
-          <CustomizationsWindow root={rootPath} scan={scan} busy={scanBusy} refresh={refreshScan} counts={custCounts} initial={custCat} onClose={() => setCustOpen(false)} onOpenFile={(p) => { setCustOpen(false); openView(p); }} onOpenMcp={() => close(onOpenMcp)} onOpenSettings={() => close(onOpenSettings)} />
+          <CustomizationsWindow root={rootPath} scan={scan} busy={scanBusy} refresh={refreshScan} counts={custCounts} initial={custCat} onClose={() => setCustOpen(false)} onOpenFile={(p) => { setCustOpen(false); openView(p); }} onOpenMcp={() => { setCustOpen(false); setMcpOpen(true); }} onOpenSettings={() => close(onOpenSettings)} />
+        </Suspense>
+      )}
+      {profileOpen && (
+        <Suspense fallback={null}>
+          <GithubProfileWindow onClose={() => setProfileOpen(false)} />
+        </Suspense>
+      )}
+      {mcpOpen && (
+        <Suspense fallback={null}>
+          <McpWindow onClose={() => setMcpOpen(false)} />
         </Suspense>
       )}
       {remoteOpen && onRemoteOpened && (

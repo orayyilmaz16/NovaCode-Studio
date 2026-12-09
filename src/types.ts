@@ -209,6 +209,29 @@ export interface GithubProfile {
   login: string;
   name: string;
   avatarUrl: string;
+  bio?: string;
+  /** Yalnız GitHub'da herkese açık e-posta (ek yetki istenmez); yoksa boş. */
+  email?: string;
+  blog?: string;
+  location?: string;
+  company?: string;
+  publicRepos?: number;
+  followers?: number;
+  following?: number;
+  createdAt?: string;
+}
+
+/** Kullanıcının erişebildiği GitHub deposu (yalnız gösterim alanları; token yok). */
+export interface GithubRepo {
+  fullName: string; name: string; owner: string; private: boolean; fork: boolean; archived: boolean;
+  description: string; language: string; stars: number; pushedAt: string; defaultBranch: string;
+}
+
+/** Klonlamadan gözatılan depo: klasör yapısı (boyutlarla) ve son commit'ler. */
+export interface GithubRepoBrowse {
+  ok: true; fullName: string; branch: string; private: boolean; truncated: boolean; url: string;
+  tree: { path: string; dir: boolean; size: number }[];
+  commits: { sha: string; message: string; author: string; date: string }[];
 }
 
 export interface GithubAuthStatus {
@@ -567,6 +590,8 @@ export interface ElectronBridge {
     pickFolder: () => Promise<{ rootPath: string; rootName: string } | { error: string } | null>;
     /** Yalnız son klasörler listesindeki bir yolu aç. */
     openRecent: (folderPath: string) => Promise<{ rootPath: string; rootName: string } | { error: string }>;
+    /** GitHub deposunu klonla (hedef klasörü diyalogla seçilir) ve klasör olarak aç; iptalde null. Hata kodları: unknown-repo, bad-path, exists, clone-failed, forbidden. */
+    githubClone: (fullName: string) => Promise<{ rootPath: string; rootName: string } | { error: string } | null>;
     onRequest: (cb: (kind: string, data?: unknown) => void) => () => void;
   };
   /** WSL (yalnız Windows). Ana pencerede tam sonuç (applyWorkspace), ajan penceresinde özet döner (ana pencereye ayrıca bildirilir). İptal = null. */
@@ -667,11 +692,15 @@ export interface ElectronBridge {
   gitStashDrop: (repoPath: string, index: number) => Promise<GitResult>;
   onGitChanged: (callback: (data: { rootPath: string }) => void) => () => void;
   github: {
-    status: () => Promise<GithubAuthStatus>;
+    status: (opts?: { refresh?: boolean }) => Promise<GithubAuthStatus>;
     login: () => Promise<{ success: boolean; error?: string; userCode?: string; verificationUri?: string; expiresIn?: number }>;
     copyCode: () => Promise<{ success: boolean }>;
     cancel: () => Promise<{ success: boolean }>;
     logout: () => Promise<{ success: boolean }>;
+    listRepos: (opts?: { refresh?: boolean }) => Promise<{ ok: true; repos: GithubRepo[] } | { ok: false; error: string }>;
+    repoBrowse: (fullName: string) => Promise<GithubRepoBrowse | { ok: false; error: string }>;
+    repoFile: (fullName: string, path: string) => Promise<{ ok: true; text: string } | { ok: false; error: string }>;
+    repoCommit: (fullName: string, sha: string) => Promise<{ ok: true; files: { name: string; status: string; add: number; del: number }[] } | { ok: false; error: string }>;
     repoInfo: (repoPath: string) => Promise<GithubRepoInfo>;
     createPr: (repoPath: string, input: { title: string; body?: string; draft?: boolean }) => Promise<{ success: boolean; url?: string; number?: number; error?: string; detail?: string }>;
     publishRepo: (repoPath: string, input: { name: string; isPrivate: boolean }) => Promise<{ success: boolean; url?: string; error?: string; detail?: string }>;

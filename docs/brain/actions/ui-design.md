@@ -241,3 +241,5 @@ Agent Window (08.12.2026): kabuk koyu gri (`--aw-bg`), paneller ayrı yuvarlak k
 Agent Window sol şerit (08.12.2026): kart değil, üst çubukla aynı zeminde birleşik; yalnız orta/sağ/simge listesi kartlardır. Dar pencerede (`<896px`) şerit kart görünümlü çekmecedir.
 
 Agent Window sağ yan çubuk (08.12.2026): editör etkinlik çubuğu gibi; simge 19 px, etkin sekmede yan gösterge + vurgu rengi, panel başlığı küçük büyük harfli editör kenar çubuğu başlığı. Tek vurgu (indigo) korunur.
+
+**Fast Refresh kuralı (08.12.2026):** `.tsx` bileşen dosyası yalnız bileşen (ve tip) dışa aktarır; hook, sabit ve yardımcılar `src/services/` altına taşınır, yoksa Vite "Could not Fast Refresh (export is incompatible)" uyarısı verip sayfayı tam yeniler. Örnek: `agentPaneUtils.ts`, `agentTerminals.ts`.

@@ -12,7 +12,7 @@ const Github: React.FC<{ size?: number; className?: string }> = ({ size = 14, cl
 
 type Pending = { userCode: string; verificationUri: string } | null;
 
-export const GithubAccount: React.FC = () => {
+export const GithubAccount: React.FC<{ bare?: boolean }> = ({ bare = false }) => {
   const { auth, ready, refresh, available } = useGithubAuth();
   const api = window.electronAPI?.github;
   const [pending, setPending] = useState<Pending>(null);
@@ -79,12 +79,13 @@ export const GithubAccount: React.FC = () => {
     }
   };
 
+  const shown = bare || open;
   const btn = 'flex items-center justify-center gap-1.5 py-1.5 rounded font-medium transition-colors cursor-pointer text-xs';
 
   return (
-    <div className="border-b border-zinc-800/80 text-xs bg-nv-side py-0.5">
+    <div className={bare ? 'text-xs' : 'border-b border-zinc-800/80 text-xs bg-nv-side py-0.5'}>
       {/* Açılır başlık: diğer bölümlerle aynı stil; durum yerelde hatırlanır */}
-      <button
+      {!bare && (<button
         onClick={toggleOpen}
         aria-expanded={open}
         className="group/sec flex items-center w-full h-6 pe-2 text-[11px] text-zinc-300 font-semibold text-start hover:text-zinc-100"
@@ -92,11 +93,11 @@ export const GithubAccount: React.FC = () => {
         <ChevronRight size={13} className={`ms-1.5 shrink-0 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${open ? 'rotate-90' : ''}`} />
         <Github size={12} className="ms-1 shrink-0" />
         <span className="truncate ms-1">{t('ghTitle')}</span>
-      </button>
+      </button>)}
       <div
-        inert={!open}
-        aria-hidden={!open}
-        style={{ display: 'grid', gridTemplateRows: open ? '1fr' : '0fr', opacity: open ? 1 : 0, transition: 'grid-template-rows var(--dur-slow) var(--ease-out-soft), opacity var(--dur-base) ease' }}
+        inert={!shown}
+        aria-hidden={!shown}
+        style={{ display: 'grid', gridTemplateRows: shown ? '1fr' : '0fr', opacity: shown ? 1 : 0, transition: 'grid-template-rows var(--dur-slow) var(--ease-out-soft), opacity var(--dur-base) ease' }}
       >
       <div className="min-h-0 overflow-hidden"><div className="px-3 pb-2 pt-1">
 

@@ -173,5 +173,16 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(css8.includes('@container herozone (max-height: 270px)') && css8.includes('@container herozone (max-height: 160px)') && css8.includes('.aw-hero { display: none !important; }'), 'karşılama: kısa pencerede şema küçülür, çok kısaysa gizlenir');
   }
 
+  {
+    const lp = read('src/components/LocationPicker.tsx');
+    ok(lp.includes('useLayoutEffect') && lp.includes('getComputedStyle(p).overflowY') && lp.includes('maxHeight: menuMax'), 'LocationPicker: menü yüksekliği düğmelerin üstündeki görünür alana sığar');
+    ok(lp.includes("addEventListener('resize', fit)") && lp.includes('overscroll-contain'), 'LocationPicker: pencere boyutu değişince yeniden sığar, iç kaydırma sayfayı kaydırmaz');
+  }
+
+  {
+    const lp2 = read('src/components/LocationPicker.tsx');
+    ok(lp2.includes('repo-search shrink-0 bg-zinc-900') && lp2.includes('repo-list min-h-0 flex-1 overflow-y-auto') && lp2.includes('MENU_REPO'), 'depo arama: kaydırmanın dışında sabit, yalnız liste kayar');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });
