@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 09.12.2026 11:11 · main
+<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
+- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
+- Kod (3): `scripts/tests/terminal-menu.test.cjs`, `src/components/AgentWindow.tsx`, `src/style.css`
+- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/ui-design.md`
+- Durum: ✓ belgelendi
+
 ## 09.12.2026 11:04 · main
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/testing|testing]], [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]]
 - Kod (3): `scripts/tests/agent-window.test.cjs`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`
 - Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 07:03 · auto/20261207-092529
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
-- Kod (11): `electron-main.cjs`, `electron-preload.cjs`, `scripts/tests/agent-window.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAi.ts`, `src/types.ts`, `scripts/tests/location-picker.test.cjs`, `src/components/LocationPicker.tsx`
-- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/i18n.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi

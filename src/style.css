@@ -1622,3 +1622,10 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 
 /* Terminal / Çıktı sekmeleri arası belirgin dikey ayırıcı (08.12.2026) */
 .aw-tab-sep { align-self: center; flex: none; width: 1px; height: 18px; margin-inline: 4px; border-radius: 1px; background: color-mix(in srgb, currentColor 22%, transparent); }
+
+/* Agent Window: sohbet sütunu ortalı okunaklı genişlikte; dosya/fark görünümünde satır vurgusu ve yumuşak geçiş */
+.aw-chat-col { transition: max-width var(--dur-slow) var(--ease-out-soft); }
+.aw-term-in .tk-line { border-radius: 2px; }
+.aw-term-in .flex:hover > .tk-line { background-color: rgb(255 255 255 / 0.04); }
+.aw-term-in [data-row] { animation: awItemIn var(--dur-base) var(--ease-out-soft) both; }
+@media (prefers-reduced-motion: reduce) { .aw-chat-col { transition: none !important; } .aw-term-in [data-row] { animation: none !important; } }

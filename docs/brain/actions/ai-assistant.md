@@ -214,3 +214,5 @@ Güncelleme (08.12.2026): sol şeritte Ayarlar'ın altında "Daha fazla" açıl�
 - Konum menüsü kırpma (09.12.2026): `maxHeight` artık menüyü kırpan en yakın `overflow` atasının üst kenarına göre hesaplanır (pencere üstü yerine), böylece arama kutusu kartın dışında kalmaz.
 - Depo arama (09.12.2026): `.repo-search` sticky şerit `bg-zinc-900` tam genişlik (eski `mx-2 my-1` boşluğundan liste görünüyordu).
 - Depo arama v2 (09.12.2026): `MENU_REPO` flex sütun; `.repo-search` kaydırma dışında sabit, `.repo-list` kayar (sticky + dolgu boşluğu iç içe geçiyordu).
+- Görüntüleyici genişlemesi (09.12.2026): taban genişlik ölçümü sol şerit durumundan bağımsız (yalnız sağ panel açık + sürükleme yok).
+- Sınırlar (09.12.2026): `CHAT_MIN` 360→300, `VW_MAX` 1100→1400 (`useResizableWidth`, `AgentWindow`).

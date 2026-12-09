@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { getActiveRepo, subscribeActiveRepo } from '../services/agentActiveRepo';
 import { Check, ChevronRight, Cloud, Globe, ExternalLink, FolderGit2, FolderOpen, Loader2, Lock, Monitor, Network, Search, Settings2, Terminal, UserRound, Waypoints } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAi';
@@ -59,6 +60,8 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
   const [recent, setRecent] = useState<RecentFolder[]>([]);
   const [distros, setDistros] = useState<string[]>([]);
   const [repoFullName, setRepoFullName] = useState<string | null>(null);
+  // Gözatılan GitHub deposu varsa klasör düğmesinde açık klasörün yerine o gösterilir
+  const activeRepo = useSyncExternalStore(subscribeActiveRepo, getActiveRepo, getActiveRepo);
   const wrap = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   // Menü düğmelerin üstüne açılır: yükseklik, düğmelerin üstündeki görünür alanı aşmaz (kısa pencerede üstten kırpılmasın); liste içeride kayar
@@ -156,8 +159,8 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
         <Monitor size={13} />{t('aiThisComputer')}
         <ChevronRight size={13} className={`shrink-0 transition-transform ${menuKind === 'env' ? 'rotate-90' : ''}`} />
       </button>
-      <button type="button" onClick={() => toggle('folder')} aria-haspopup="menu" aria-expanded={menuKind === 'folder'} title={rootPath || t('aiLocPick')} className={`${BTN} min-w-0`}>
-        <FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootPath ? baseName(rootPath) : t('aiLocNone')}</span>
+      <button type="button" onClick={() => toggle('folder')} aria-haspopup="menu" aria-expanded={menuKind === 'folder'} title={activeRepo || rootPath || t('aiLocPick')} className={`${BTN} min-w-0 ${activeRepo ? 'text-zinc-100' : ''}`}>
+        {activeRepo ? <FolderGit2 size={13} className="shrink-0 text-indigo-300" /> : <FolderOpen size={13} className="shrink-0" />}<span className="truncate" dir={activeRepo ? 'ltr' : undefined}>{activeRepo ? activeRepo.split('/').pop() : rootPath ? baseName(rootPath) : t('aiLocNone')}</span>
         <ChevronRight size={13} className={`shrink-0 transition-transform ${menuKind === 'folder' ? 'rotate-90' : ''}`} />
       </button>
       {onOpenRepo && (

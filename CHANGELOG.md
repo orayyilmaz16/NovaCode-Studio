@@ -4,7 +4,17 @@
 
 ### tr
 
+- [improve] **Ortadaki dosya görünümü daha çok genişler:** Sohbet sütununun en az genişliği 360 px'ten 300 px'e indi, görünümün üst sınırı 1100 px'ten 1400 px'e çıktı; sürükleyerek ya da panel kapanınca daha geniş olabilir.
+- [fix] **Sağ panel kapanınca dosya görünümü genişler:** Sol şerit kapalıyken görüntüleyicinin taban genişliği hiç ölçülmediği için panel kapanınca genişleme olmuyordu; artık panel kadar genişler, açılınca eski genişliğine döner.
+- [improve] **Dosya/fark görünümü ve sohbet:** Sol gezinme kapanınca dosya görüntüleyici boşalan yeri devralır; sohbet sütunu ortalı okunaklı genişlikte kalır; kod/fark satırlarında üzerine gelince vurgu ve yumuşak giriş animasyonu eklendi.
+- [improve] **Seçilen GitHub deposu açık proje gibi görünür:** Depo seçilince klasör düğmesinde ve sol şeritte klasörün yerinde depo adı gösterilir.
+
 ### en
+
+- [improve] **The middle file view can grow wider:** The chat column minimum dropped from 360 px to 300 px and the view cap rose from 1100 px to 1400 px; it can be wider by dragging or when the panel closes.
+- [fix] **File view widens when the right panel closes:** With the left rail closed the viewer's base width was never measured, so closing the panel did not widen it; it now grows by the panel width and returns when it reopens.
+- [improve] **File/diff view and chat:** The file viewer takes over the space when the left rail closes; the chat column stays centered at a readable width; code/diff rows get a hover highlight and a soft entrance animation.
+- [improve] **Selected GitHub repo shows as the open project:** Picking a repo shows its name in place of the folder on the folder button and the left rail.
 
 ## 1.23.1 - 09.12.2026
 <!-- level: patch -->

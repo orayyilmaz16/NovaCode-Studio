@@ -1,6 +1,7 @@
+import { setActiveRepo } from '../services/agentActiveRepo';
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, PlugZap, Puzzle,
+  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, PlugZap, Puzzle,
   RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
@@ -68,7 +69,7 @@ const RIGHT_KEY = 'nova.agentWin.right';
 const TIPS_KEY = 'nova.agentWin.tips';
 const VW_KEY = 'nova.agentWin.viewerW';
 const VW_MIN = 320;
-const VW_MAX = 1100;
+const VW_MAX = 1400;
 const RW_KEY = 'nova.agentWin.sideW';
 const RW_MAX = 640;
 const MORE_KEY = 'nova.agentWin.moreOpen';
@@ -211,6 +212,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   useEffect(() => {
     if (prevRoot.current === rootPath) return;
     prevRoot.current = rootPath;
+    setRepoView('');
     if (rootPath) { setTab('files'); setRight(true); save(RIGHT_KEY, true); setSeen((v) => ({ ...v, files: true })); }
   }, [rootPath]);
   const [tips, setTips] = useState(() => flag(TIPS_KEY, true));
@@ -249,19 +251,24 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   // Son oturmuş genişlikler açıkken ölçülür (kapanma animasyonu sırasındaki ara değerler yok sayılır).
   const sideEl = useRef<HTMLElement | null>(null);
   const viewEl = useRef<HTMLElement | null>(null);
-  const settled = useRef({ side: 0, view: 0 });
+  const leftEl = useRef<HTMLElement | null>(null);
+  const settled = useRef({ side: 0, view: 0, left: 0 });
   useEffect(() => {
     const ro = new ResizeObserver(() => {
-      const sd = sideEl.current; const vw2 = viewEl.current;
+      const sd = sideEl.current; const vw2 = viewEl.current; const lf = leftEl.current;
       if (sd && sd.dataset.open === 'true') settled.current.side = sd.getBoundingClientRect().width;
+      if (lf && lf.dataset.open === 'true') settled.current.left = lf.getBoundingClientRect().width;
+      // Taban genişlik: sağ panel açıkken ölçülür (sol şerit açık olmak zorunda değil; görüntüleyici genişliği flex'ten değil sınıf/değişkenden gelir)
       if (vw2 && vw2.dataset.open === 'true' && sd?.dataset.open === 'true' && vw2.dataset.drag !== 'true') settled.current.view = vw2.getBoundingClientRect().width;
     });
     if (sideEl.current) ro.observe(sideEl.current);
     if (viewEl.current) ro.observe(viewEl.current);
+    if (leftEl.current) ro.observe(leftEl.current);
     return () => ro.disconnect();
   }, []);
   const rres = useResizableWidth({ storageKey: RW_KEY, min: tab === 'browser' ? 320 : 224, cap: RW_MAX, bodyRef });
-  const grow = !right && vtabs.length > 0 && settled.current.side > 0 ? settled.current.side + 8 : 0;
+  // Sol gezinme kapanınca da görüntüleyici boşalan yeri devralır (sağ panel kapanışıyla birikir)
+  const grow = vtabs.length > 0 ? (!right && settled.current.side > 0 ? settled.current.side + 8 : 0) + (!left && settled.current.left > 0 ? settled.current.left : 0) : 0;
   const vBase = vres.width ?? (grow > 0 && settled.current.view > 0 ? Math.round(settled.current.view) : null);
   const vShown = vBase === null ? null : Math.round(Math.min(vBase + grow, Math.max(vres.max, vBase)));
   const closeAllViews = () => { setVtabs([]); setVact(''); };
@@ -271,6 +278,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     window.addEventListener('nova:aw-view', h);
     return () => window.removeEventListener('nova:aw-view', h);
   });
+  useEffect(() => { setActiveRepo(repoView); return () => setActiveRepo(''); }, [repoView]);
   const toggleLeft = () => { if (narrow()) setRight(false); setLeft((v) => { save(LEFT_KEY, !v); return !v; }); };
   const toggleRight = () => { if (narrow()) setLeft(false); setRight((v) => { save(RIGHT_KEY, !v); return !v; }); };
   useEffect(() => {
@@ -370,12 +378,13 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
 
           {/* Sol gezinme */}
           <aside
+            ref={leftEl}
             aria-label={t('agentWinAgent')}
             data-open={left}
             className="aw-rail aw-rail-l absolute inset-y-2 start-2 z-20 @4xl:static @4xl:z-auto w-[min(260px,85%)] @4xl:w-52 @6xl:w-60 shrink-0"
           >
            <div className="aw-rail-in h-full w-[260px] max-w-full @4xl:w-52 @6xl:w-60 flex flex-col gap-3 overflow-y-auto overflow-x-hidden p-2 @4xl:p-0 @4xl:pb-1 @4xl:pe-2">
-            {rootName && <div className="aw-in flex items-center gap-1.5 px-2 min-w-0 text-[12px] text-zinc-500" style={stagger(0)} title={rootPath}><FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootName}</span></div>}
+            {(repoView || rootName) && <div className={`aw-in flex items-center gap-1.5 px-2 min-w-0 text-[12px] ${repoView ? 'text-zinc-200' : 'text-zinc-500'}`} style={stagger(0)} title={repoView || rootPath}>{repoView ? <FolderGit2 size={13} className="shrink-0 text-indigo-300" /> : <FolderOpen size={13} className="shrink-0" />}<span className="truncate" dir={repoView ? 'ltr' : undefined}>{repoView ? repoView.split('/').pop() : rootName}</span></div>}
             <button type="button" onClick={newChat} className="aw-in aw-new group w-full h-9 flex items-center gap-2 ps-1.5 pe-2 rounded-lg text-[13px] font-medium" style={stagger(0)}>
               <span className="aw-new-ico size-6 shrink-0 rounded-md flex items-center justify-center"><Plus size={15} strokeWidth={2.25} /></span>
               <span className="truncate flex-1 text-start">{t('agentWinNew')}</span>
@@ -510,7 +519,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
               </div>
             )}
             <div className={`flex-1 min-h-0 flex-col ${view !== 'chat' ? 'hidden' : 'flex'}`}>
-            <div className={showHero ? 'flex-1 min-h-0 flex flex-col w-full max-w-[860px] @4xl:max-w-[760px] @6xl:max-w-[860px] mx-auto' : 'flex-1 min-h-0 flex flex-col'}>{children}</div>
+            <div className={showHero ? 'flex-1 min-h-0 flex flex-col w-full max-w-[860px] @4xl:max-w-[760px] @6xl:max-w-[860px] mx-auto' : 'aw-chat-col flex-1 min-h-0 flex flex-col w-full max-w-[920px] mx-auto'}>{children}</div>
             </div>
           </main>
 
