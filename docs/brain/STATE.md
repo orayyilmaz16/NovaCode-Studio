@@ -111,7 +111,7 @@
 | `src/components/AgentRepoPane.tsx` | 151 |
 | `src/components/AgentSidePanes.tsx` | 420 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 620 |
+| `src/components/AgentWindow.tsx` | 617 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |

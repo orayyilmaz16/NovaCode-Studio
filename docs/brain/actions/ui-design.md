@@ -35,6 +35,9 @@ Başlık çubuğu (36 px, özel; pencere düğmeleri sistemden) → etkinlik çu
 ## Açılır menü ve geçişler
 `PopupMenu` (`Menu.tsx`): `animate-menu` (120 ms), ↑/↓/Enter/Esc, dışarı tıklayınca kapanır, ekrandan taşmaz. Yeni listeler/menüler bunu kullanır.
 
+## Agent Window sol şerit
+09.12.2026: "Özelleştirmeler"in üstündeki `AgentGithub` listesi şeritten kaldırıldı (depolar üstteki GitHub menüsünde). `AgentGithub.tsx` şu an kullanılmıyor.
+
 ## Boşluk disiplini
 Gereksiz yer kaplayan öğeler yok: sürüm etiketi başlık çubuğunda değil (Hakkında/Karşılama'da), durum çubuğunda yalnız anlamlı bilgi (dal, hesap, kaydedilmedi, boşluk/kodlama/dil), terminal paneli varsayılan kapalı, tek satırlık boş durumlar.
 
