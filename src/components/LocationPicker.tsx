@@ -52,7 +52,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState('');
   const [repoErr, setRepoErr] = useState('');
-  const [menuKind, setMenuKind] = useState<'env' | 'folder' | null>(null);
+  const [menuKind, setMenuKind] = useState<'env' | 'folder' | 'repo' | null>(null);
   const open = menuKind !== null;
   const setOpen = (v: boolean) => { if (!v) setMenuKind(null); };
   useExclusiveMenu(menuKind !== null, () => setMenuKind(null));
@@ -72,7 +72,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
       void api.github.repoInfo(rootPath).then((i) => { if (alive) setRepoFullName(i?.available ? (i.fullName ?? null) : null); }).catch(() => { if (alive) setRepoFullName(null); });
     } else setRepoFullName(null);
     // GitHub depoları: yalnız klasör menüsü açıkken ve hesap bağlıyken, kullanıcının kendi token'ıyla ana süreçten (token renderer'a gelmez)
-    if (menuKind === 'folder' && onOpenRepo && auth.connected && api?.github?.listRepos) {
+    if (menuKind === 'repo' && onOpenRepo && auth.connected && api?.github?.listRepos) {
       setRepoErr(''); setRepoFail(false);
       void api.github.listRepos().then((r) => { if (!alive) return; if (r.ok) setRepos(r.repos); else setRepoFail(true); }).catch(() => { if (alive) setRepoFail(true); });
     }
@@ -130,7 +130,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
   const others = recent.filter((r) => !rootPath || !same(r.path, rootPath)).slice(0, 5);
 
   const BTN = 'inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 border-zinc-700/80 bg-nv-input/50 px-3 h-8 text-[12px] text-zinc-400 hover:text-zinc-200 motion-press';
-  const toggle = (k: 'env' | 'folder') => setMenuKind((v) => (v === k ? null : k));
+  const toggle = (k: 'env' | 'folder' | 'repo') => setMenuKind((v) => (v === k ? null : k));
   const MENU = 'absolute start-0 bottom-full mb-1 z-40 w-[min(320px,calc(100vw-2rem))] max-h-[45vh] overflow-y-auto rounded-lg border border-zinc-700 bg-zinc-900 float-card py-1';
 
   return (
@@ -143,9 +143,42 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
         <FolderOpen size={13} className="shrink-0" /><span className="truncate">{rootPath ? baseName(rootPath) : t('aiLocNone')}</span>
         <ChevronRight size={13} className={`shrink-0 transition-transform ${menuKind === 'folder' ? 'rotate-90' : ''}`} />
       </button>
+      {onOpenRepo && (
+        <button type="button" onClick={() => toggle('repo')} aria-haspopup="menu" aria-expanded={menuKind === 'repo'} title={t('agentWinGh')} className={`${BTN} shrink-0`}>
+          <FolderGit2 size={13} className="shrink-0" />{t('agentWinGh')}
+          <ChevronRight size={13} className={`shrink-0 transition-transform ${menuKind === 'repo' ? 'rotate-90' : ''}`} />
+        </button>
+      )}
       {menuKind && (
         <div ref={menu} role="menu" onKeyDown={onMenuKey} className={MENU}>
-          {menuKind === 'folder' ? (
+          {menuKind === 'repo' ? (
+            <>
+          {!auth.connected ? (
+            onConnectGithub && (
+              <button type="button" role="menuitem" className={`${ITEM} text-indigo-200`} onClick={() => pick(onConnectGithub)}>
+                <UserRound size={13} className="shrink-0" />{t('agentWinGhConnect')}
+              </button>
+            )
+          ) : (
+            <>
+              <label className="mx-2 my-1 flex items-center gap-1.5 h-7 px-2 rounded-md bg-white/[0.05] focus-within:bg-white/[0.08] text-zinc-400">
+                <Search size={12} className="shrink-0" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.stopPropagation()} placeholder={t('agentWinGhSearch')} aria-label={t('agentWinGhSearch')} maxLength={80} className="flex-1 min-w-0 bg-transparent outline-none text-[12px] text-zinc-100 placeholder:text-zinc-500" />
+              </label>
+              {repoFail && <p role="alert" className="px-2.5 py-1 text-[11.5px] text-rose-300">{t('agentWinGhErrList')}</p>}
+              {repoErr && <p role="alert" className="px-2.5 py-1 text-[11.5px] text-rose-300">{repoErr}</p>}
+              {repos === null && !repoFail ? <div className="flex items-center gap-2 px-2.5 h-8 text-zinc-500"><Loader2 size={12} className="animate-spin" /></div>
+                : shownRepos.length === 0 && !repoFail ? <div className="px-2.5 h-8 flex items-center text-[12px] text-zinc-500">{t('agentWinGhNone')}</div>
+                : shownRepos.map((r) => (
+                  <button key={r.fullName} type="button" role="menuitem" disabled={!!busy} title={r.fullName} className={`${ITEM} text-zinc-300 disabled:opacity-60`} onClick={() => void openRepo(r)}>
+                    {busy === r.fullName ? <Loader2 size={13} className="shrink-0 animate-spin text-indigo-300" aria-label={t('agentWinGhCloning')} /> : r.private ? <Lock size={13} className="shrink-0 text-amber-300/80" /> : <FolderGit2 size={13} className="shrink-0 text-zinc-500" />}
+                    <span className="truncate" dir="ltr">{r.fullName}</span>
+                  </button>
+                ))}
+            </>
+          )}
+            </>
+          ) : menuKind === 'folder' ? (
             <>
               {rootPath && (
                 <div className="flex items-center gap-2 px-2.5 h-8 text-[12px] text-zinc-100 min-w-0" role="presentation" title={rootPath}>
@@ -161,36 +194,6 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
               <button type="button" role="menuitem" className={`${ITEM} text-zinc-300`} onClick={() => pick(onPickFolder)}>
                 <FolderOpen size={13} className="shrink-0 text-zinc-500" />{t('aiLocPick')}
               </button>
-              {onOpenRepo && (
-                <>
-                  <div className="my-1 border-t border-zinc-800" role="separator" />
-                  <div className="px-2.5 pt-1 pb-0.5 text-[10.5px] uppercase tracking-wide text-zinc-500" role="presentation">{t('agentWinGh')}</div>
-                  {!auth.connected ? (
-                    onConnectGithub && (
-                      <button type="button" role="menuitem" className={`${ITEM} text-indigo-200`} onClick={() => pick(onConnectGithub)}>
-                        <UserRound size={13} className="shrink-0" />{t('agentWinGhConnect')}
-                      </button>
-                    )
-                  ) : (
-                    <>
-                      <label className="mx-2 my-1 flex items-center gap-1.5 h-7 px-2 rounded-md bg-white/[0.05] focus-within:bg-white/[0.08] text-zinc-400">
-                        <Search size={12} className="shrink-0" />
-                        <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.stopPropagation()} placeholder={t('agentWinGhSearch')} aria-label={t('agentWinGhSearch')} maxLength={80} className="flex-1 min-w-0 bg-transparent outline-none text-[12px] text-zinc-100 placeholder:text-zinc-500" />
-                      </label>
-                      {repoFail && <p role="alert" className="px-2.5 py-1 text-[11.5px] text-rose-300">{t('agentWinGhErrList')}</p>}
-                      {repoErr && <p role="alert" className="px-2.5 py-1 text-[11.5px] text-rose-300">{repoErr}</p>}
-                      {repos === null && !repoFail ? <div className="flex items-center gap-2 px-2.5 h-8 text-zinc-500"><Loader2 size={12} className="animate-spin" /></div>
-                        : shownRepos.length === 0 && !repoFail ? <div className="px-2.5 h-8 flex items-center text-[12px] text-zinc-500">{t('agentWinGhNone')}</div>
-                        : shownRepos.map((r) => (
-                          <button key={r.fullName} type="button" role="menuitem" disabled={!!busy} title={r.fullName} className={`${ITEM} text-zinc-300 disabled:opacity-60`} onClick={() => void openRepo(r)}>
-                            {busy === r.fullName ? <Loader2 size={13} className="shrink-0 animate-spin text-indigo-300" aria-label={t('agentWinGhCloning')} /> : r.private ? <Lock size={13} className="shrink-0 text-amber-300/80" /> : <FolderGit2 size={13} className="shrink-0 text-zinc-500" />}
-                            <span className="truncate" dir="ltr">{r.fullName}</span>
-                          </button>
-                        ))}
-                    </>
-                  )}
-                </>
-              )}
             </>
           ) : (
             items.map((it) => (
