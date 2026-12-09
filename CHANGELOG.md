@@ -4,11 +4,17 @@
 
 ### tr
 
-- [improve] **Daha sade sol şerit:** Agent Window'da "Özelleştirmeler"in üstündeki GitHub depo listesi kaldırıldı; depolara üstteki GitHub menüsünden ulaşılır.
-
 ### en
 
-- [improve] **Simpler left rail:** The GitHub repo list above "Customizations" in the Agent Window was removed; repos are reached from the GitHub menu at the top.
+## 1.23.1 - 09.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Daha sade sol şerit:** Agent Window'da "Özelleştirmeler"in üstündeki GitHub depo listesi kaldırıldı; depolara üstteki GitHub menüsünden ulaşılır.
+
+### English
+#### Improvements
+- **Simpler left rail:** The GitHub repo list above "Customizations" in the Agent Window was removed; repos are reached from the GitHub menu at the top.
 
 ## 1.23.0 - 09.12.2026
 <!-- level: minor -->
