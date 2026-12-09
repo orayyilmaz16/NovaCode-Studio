@@ -7,7 +7,6 @@ import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
 import { GithubProfileButton } from './GithubProfile';
-import { AgentGithub } from './AgentGithub';
 import { AgentRepoPane } from './AgentRepoPane';
 import { useResizableWidth } from '../services/useResizableWidth';
 import { absOf, AgentFileView, type ViewTab } from './AgentFileView';
@@ -437,8 +436,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                 )}
               </section>
             )}
-
-            <AgentGithub rootPath={rootPath} onProfile={() => setProfileOpen(true)} className="aw-in" style={stagger(3)} />
 
             <section className="aw-in" style={stagger(4)}>
               <div className={secTitle}>{t('agentWinCustom')}</div>
