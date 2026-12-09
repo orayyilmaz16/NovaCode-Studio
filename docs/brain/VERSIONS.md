@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.23.4 | 09.12.2026 | patch | 2 improved: Folders and GitHub in one menu | [v1.23.4](../../release-notes/v1.23.4.md) |
 | v1.23.3 | 09.12.2026 | patch | 1 fix: Repo folders stay open | [v1.23.3](../../release-notes/v1.23.3.md) |
 | v1.23.2 | 09.12.2026 | patch | 1 fix, 3 improved: File view widens when the right panel closes | [v1.23.2](../../release-notes/v1.23.2.md) |
 | v1.23.1 | 09.12.2026 | patch | 1 improved: Simpler left rail | [v1.23.1](../../release-notes/v1.23.1.md) |
