@@ -222,6 +222,8 @@ export interface GithubProfile {
 }
 
 /** Kullanıcının erişebildiği GitHub deposu (yalnız gösterim alanları; token yok). */
+export interface SshTunnel { id: string; hostId: string; hostName: string; localPort: number; remoteHost: string; remotePort: number }
+
 export interface GithubRepo {
   fullName: string; name: string; owner: string; private: boolean; fork: boolean; archived: boolean;
   description: string; language: string; stars: number; pushedAt: string; defaultBranch: string;
@@ -558,6 +560,10 @@ export interface ElectronBridge {
     browse: (id: string, dir?: string) => Promise<{ success: boolean; path?: string; parent?: string | null; dirs?: string[]; error?: string }>;
     open: (id: string, dir?: string) => Promise<{ rootPath: string; rootName: string; trusted?: boolean; remote?: { hostId: string; name: string }; tree: FileItem[] } | { error: string }>;
     close: () => Promise<{ success: boolean }>;
+    /** Port tüneli (127.0.0.1 → uzak ana bilgisayar:port), bağlı SSH oturumu üzerinden. */
+    tunnelList: () => Promise<{ success: boolean; hosts?: { id: string; name: string; connected: boolean }[]; tunnels?: SshTunnel[]; error?: string }>;
+    tunnelOpen: (id: string, spec: { localPort?: number; remoteHost?: string; remotePort: number }) => Promise<{ success: boolean; tunnel?: SshTunnel; error?: string }>;
+    tunnelClose: (id: string) => Promise<{ success: boolean }>;
     onEvent: (cb: (ev: SshEvent) => void) => () => void;
   };
   trust?: {

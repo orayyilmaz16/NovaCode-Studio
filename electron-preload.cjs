@@ -70,6 +70,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
     browse: (id, dir) => ipcRenderer.invoke('ssh:browse', id, dir),
     open: (id, dir) => ipcRenderer.invoke('ssh:open', id, dir),
     close: () => ipcRenderer.invoke('ssh:close'),
+    tunnelList: () => ipcRenderer.invoke('ssh:tunnelList'),
+    tunnelOpen: (id, spec) => ipcRenderer.invoke('ssh:tunnelOpen', id, spec),
+    tunnelClose: (id) => ipcRenderer.invoke('ssh:tunnelClose', id),
     onEvent: (cb) => {
       const h = (_e, ev) => cb(ev);
       ipcRenderer.on('ssh:event', h);

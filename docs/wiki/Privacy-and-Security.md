@@ -31,3 +31,6 @@ Settings → Trust and consent.
 
 ## Reporting a vulnerability
 Do not post it in a public issue; use the `SECURITY.md` channel in the repository.
+
+## SSH port tunnel
+The "Tunnel" row opens a port of your connected SSH server on this computer, bound to `127.0.0.1` only (never the local network). Traffic goes only through your own SSH session; nothing is stored and nothing goes to a third party or abroad.

@@ -155,6 +155,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 09.12.2026 (97): SSH port tüneli kuruldu (`electron/remote/ssh-tunnel.cjs`, IPC `ssh:tunnel*`, `TunnelDialog`/`TunnelHost`, 17 yeni i18n anahtarı); "Tünel" satırı etkin. github.dev seçili depoyu kullanır (`LocationPicker`, `RemoteMenu`). tsc, build, tüm testler (yeni `ssh-tunnel.test.cjs`) geçti; gerçek SSH sunucusuyla ve arayüzde elle denenmedi. Sıradaki: Dev Container ("Yakında").
 - 09.12.2026 (96): "Agent Window" adı 8 dile çevrildi: yeni `agentWinName` (`uiText.ts`, eager) + `agentWinAgentsWin`/`grpAgentWin` + 3 ayar cümlesi; `App.tsx`, `AgentApp.tsx`, `AgentWindow.tsx`, `AgentHeroDiagram.tsx` `t()` kullanır. Yorum satırları ve `electron-main.cjs` varsayılan başlığı (renderer `document.title` ezer) dokunulmadı. CHANGELOG UU çözüldü. tsc + testler çalıştırıldı.
 - 09.12.2026 (95): Depo görünümü kalıcı: `pickTab` artık `repoView` silmiyor, depo yalnız Dosyalar sekmesinde; `nova.agentWin.repo` ile hatırlanır. tsc + testler çalıştırıldı; görsel kontrol yapılmadı.
 - 09.12.2026 (94): Konum menüsü: sabit arama + kategoriler (Klasörler, GitHub özel/açık/fork), açılır-kapanır, `lp-row` giriş animasyonu; 4 yeni i18n anahtarı (8 dil). tsc + tüm testler + obsidian:check geçti; görsel kontrol yapılmadı. CHANGELOG UU çakışması çözüldü.

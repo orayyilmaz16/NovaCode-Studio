@@ -402,6 +402,57 @@ export const DEV_TEXT = {
   rwRemoteRepo: {
     tr: "Uzak Depo", en: "Remote Repository", de: "Remote-Repository", ru: "Удалённый репозиторий", ar: "المستودع البعيد", es: "Repositorio remoto", fr: "Dépôt distant", az: "Uzaq depo",
   },
+  tnTitle: {
+    tr: "SSH port tüneli", en: "SSH port tunnel", de: "SSH-Port-Tunnel", ru: "SSH-туннель портов", ar: "نفق منافذ SSH", es: "Túnel de puertos SSH", fr: "Tunnel de ports SSH", az: "SSH port tuneli",
+  },
+  tnHint: {
+    tr: "Bağlı SSH sunucusundaki bir portu bu bilgisayarda yalnız 127.0.0.1 üzerinden açar. Trafik SSH oturumundan geçer, kaydedilmez.", en: "Opens a port from a connected SSH server on this computer, on 127.0.0.1 only. Traffic goes through the SSH session and is not stored.", de: "Öffnet einen Port eines verbundenen SSH-Servers auf diesem Computer, nur über 127.0.0.1. Der Datenverkehr läuft über die SSH-Sitzung und wird nicht gespeichert.", ru: "Открывает порт подключённого SSH-сервера на этом компьютере, только на 127.0.0.1. Трафик идёт через сеанс SSH и не сохраняется.", ar: "يفتح منفذاً من خادم SSH متصل على هذا الحاسوب عبر 127.0.0.1 فقط. تمر البيانات عبر جلسة SSH ولا تُخزَّن.", es: "Abre un puerto de un servidor SSH conectado en este equipo, solo en 127.0.0.1. El tráfico pasa por la sesión SSH y no se guarda.", fr: "Ouvre un port d'un serveur SSH connecté sur cet ordinateur, uniquement sur 127.0.0.1. Le trafic passe par la session SSH et n'est pas conservé.", az: "Qoşulu SSH serverinin portunu bu kompüterdə yalnız 127.0.0.1 üzərindən açır. Trafik SSH sessiyasından keçir və saxlanmır.",
+  },
+  tnServer: {
+    tr: "Sunucu", en: "Server", de: "Server", ru: "Сервер", ar: "الخادم", es: "Servidor", fr: "Serveur", az: "Server",
+  },
+  tnRemoteHost: {
+    tr: "Uzak adres", en: "Remote address", de: "Remote-Adresse", ru: "Удалённый адрес", ar: "العنوان البعيد", es: "Dirección remota", fr: "Adresse distante", az: "Uzaq ünvan",
+  },
+  tnRemotePort: {
+    tr: "Uzak port", en: "Remote port", de: "Remote-Port", ru: "Удалённый порт", ar: "المنفذ البعيد", es: "Puerto remoto", fr: "Port distant", az: "Uzaq port",
+  },
+  tnLocalPort: {
+    tr: "Yerel port (boş = otomatik)", en: "Local port (empty = auto)", de: "Lokaler Port (leer = automatisch)", ru: "Локальный порт (пусто = авто)", ar: "المنفذ المحلي (فارغ = تلقائي)", es: "Puerto local (vacío = automático)", fr: "Port local (vide = auto)", az: "Yerli port (boş = avtomatik)",
+  },
+  tnOpen: {
+    tr: "Tüneli aç", en: "Open tunnel", de: "Tunnel öffnen", ru: "Открыть туннель", ar: "فتح النفق", es: "Abrir túnel", fr: "Ouvrir le tunnel", az: "Tuneli aç",
+  },
+  tnActive: {
+    tr: "Açık tüneller", en: "Open tunnels", de: "Offene Tunnel", ru: "Открытые туннели", ar: "الأنفاق المفتوحة", es: "Túneles abiertos", fr: "Tunnels ouverts", az: "Açıq tunellər",
+  },
+  tnNone: {
+    tr: "Açık tünel yok", en: "No open tunnels", de: "Keine offenen Tunnel", ru: "Нет открытых туннелей", ar: "لا توجد أنفاق مفتوحة", es: "No hay túneles abiertos", fr: "Aucun tunnel ouvert", az: "Açıq tunel yoxdur",
+  },
+  tnNeedConn: {
+    tr: "Önce bir SSH sunucusuna bağlan", en: "Connect to an SSH server first", de: "Zuerst mit einem SSH-Server verbinden", ru: "Сначала подключитесь к SSH-серверу", ar: "اتصل بخادم SSH أولاً", es: "Primero conéctate a un servidor SSH", fr: "Connectez-vous d'abord à un serveur SSH", az: "Əvvəlcə SSH serverinə qoşul",
+  },
+  tnCopy: {
+    tr: "Adresi kopyala", en: "Copy address", de: "Adresse kopieren", ru: "Копировать адрес", ar: "نسخ العنوان", es: "Copiar dirección", fr: "Copier l'adresse", az: "Ünvanı kopyala",
+  },
+  tnCopied: {
+    tr: "Kopyalandı", en: "Copied", de: "Kopiert", ru: "Скопировано", ar: "تم النسخ", es: "Copiado", fr: "Copié", az: "Kopyalandı",
+  },
+  tnClose: {
+    tr: "Tüneli kapat", en: "Close tunnel", de: "Tunnel schließen", ru: "Закрыть туннель", ar: "إغلاق النفق", es: "Cerrar túnel", fr: "Fermer le tunnel", az: "Tuneli bağla",
+  },
+  tnErrBad: {
+    tr: "Geçersiz değer: uzak port 1-65535, yerel port 1024-65535 olmalı", en: "Invalid value: remote port 1-65535, local port 1024-65535", de: "Ungültiger Wert: Remote-Port 1–65535, lokaler Port 1024–65535", ru: "Неверное значение: удалённый порт 1–65535, локальный 1024–65535", ar: "قيمة غير صالحة: المنفذ البعيد 1-65535 والمحلي 1024-65535", es: "Valor no válido: puerto remoto 1-65535, local 1024-65535", fr: "Valeur invalide : port distant 1-65535, port local 1024-65535", az: "Yanlış dəyər: uzaq port 1-65535, yerli port 1024-65535",
+  },
+  tnErrBusy: {
+    tr: "Bu yerel port kullanımda", en: "This local port is in use", de: "Dieser lokale Port ist belegt", ru: "Этот локальный порт занят", ar: "هذا المنفذ المحلي مستخدم", es: "Este puerto local está en uso", fr: "Ce port local est utilisé", az: "Bu yerli port istifadədədir",
+  },
+  tnErrMany: {
+    tr: "En çok 8 tünel açılabilir", en: "At most 8 tunnels can be open", de: "Maximal 8 Tunnel gleichzeitig", ru: "Можно открыть не более 8 туннелей", ar: "يمكن فتح 8 أنفاق كحد أقصى", es: "Se pueden abrir como máximo 8 túneles", fr: "8 tunnels ouverts au maximum", az: "Ən çox 8 tunel açıla bilər",
+  },
+  tnErrFail: {
+    tr: "Tünel açılamadı", en: "Could not open the tunnel", de: "Tunnel konnte nicht geöffnet werden", ru: "Не удалось открыть туннель", ar: "تعذّر فتح النفق", es: "No se pudo abrir el túnel", fr: "Impossible d'ouvrir le tunnel", az: "Tunel açıla bilmədi",
+  },
   rwSoon: {
     tr: "Yakında", en: "Soon", de: "Bald", ru: "Скоро", ar: "قريبًا", es: "Próximamente", fr: "Bientôt", az: "Tezliklə",
   },

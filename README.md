@@ -81,7 +81,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 - Kısayol: `Ctrl+Shift+L`.
 
 ### Uzak çalışma, ortak düzenleme ve eklentiler
-- **Uzak çalışma alanı (SSH/SFTP):** sunucudaki klasörü Gezgin'de aç, düzenle, kaydet, uzak terminal. Parola hiç saklanmaz; sunucu parmak izi değişirse bağlantı reddedilir. Uzakta Git paneli, arama, yapay zekâ ajan araçları, LSP ve hata ayıklayıcı kapalıdır.
+- **Uzak çalışma alanı (SSH/SFTP):** sunucudaki klasörü Gezgin'de aç, düzenle, kaydet, uzak terminal. Parola hiç saklanmaz; sunucu parmak izi değişirse bağlantı reddedilir. Uzakta Git paneli, arama, yapay zekâ ajan araçları, LSP ve hata ayıklayıcı kapalıdır. **SSH port tüneli:** konum menüsündeki "Tünel" ile bağlı sunucudaki bir portu bu bilgisayarda yalnız `127.0.0.1` üzerinden aç (en çok 8 tünel; trafik yalnız SSH oturumundan geçer, kaydedilmez).
 - **Ortak düzenleme (Yjs):** kendi sunucunda çalıştırdığın açık kaynak senkron sunucusu ([`server/sync-server.mjs`](server/sync-server.mjs), `wss://` zorunlu, token şifreli saklanır). Docker + Caddy kurulum paketi: [`server/deploy`](server/deploy).
 - **Eklentiler:** Open VSX mağazası; yalnız **renk temaları** (kod çalıştıran eklenti desteklenmez). Yükle, güncelle, kaldır (`Ctrl+Shift+X`).
 

@@ -57,6 +57,7 @@ import { useGithubAuth } from './services/useGithubAuth';
 import { McpActivityIcon, useMcpTip } from './components/McpActivity';
 import { mcpAvailable } from './services/mcpStore';
 const SearchPanel = lazy(() => import('./components/SearchPanel').then((m) => ({ default: m.SearchPanel })));
+import { TunnelHost } from './components/TunnelHost';
 const RemoteMenu = lazy(() => import('./components/RemoteMenu').then((m) => ({ default: m.RemoteMenu })));
 const CommitHistoryMenu = lazy(() => import('./components/CommitHistoryMenu').then((m) => ({ default: m.CommitHistoryMenu })));
 const CompletionMenu = lazy(() => import('./components/CompletionMenu').then((m) => ({ default: m.CompletionMenu })));
@@ -2335,6 +2336,7 @@ export function App() {
       )}
 
       {trustState.root && !trustState.trusted && trustState.prompt && <LazyPanel><TrustDialog /></LazyPanel>}
+      <TunnelHost />
       <LazyPanel><McpApprovalDialog /></LazyPanel>
       <LazyPanel><McpAskDialog /></LazyPanel>
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}

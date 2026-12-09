@@ -133,4 +133,17 @@ function createHostStore(file) {
   };
 }
 
-module.exports = { PREFIX, ID_RE, isRemote, parseRemote, makeRemote, cleanPosix, insideRoot, shellQuote, cleanProfile, newId, fingerprint, createKnownHosts, createHostStore };
+// ---- Port tüneli (yerel yönlendirme): 127.0.0.1:<yerel> -> uzak sunucunun görebildiği <ana>:<uzak> ----
+const TUNNEL_HOST_RE = /^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$/;
+const portOk = (n, min) => Number.isInteger(n) && n >= min && n <= 65535;
+/** Tünel isteğini doğrular; geçersizse null. Yerel port 1024-65535 (0 = boş port seç), uzak ana bilgisayar adı/IP (varsayılan 127.0.0.1), uzak port 1-65535. */
+function cleanTunnel(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const localPort = raw.localPort === undefined || raw.localPort === '' ? 0 : Number(raw.localPort);
+  const remotePort = Number(raw.remotePort);
+  const remoteHost = typeof raw.remoteHost === 'string' && raw.remoteHost.trim() ? raw.remoteHost.trim() : '127.0.0.1';
+  if (!(localPort === 0 || portOk(localPort, 1024)) || !portOk(remotePort, 1) || !TUNNEL_HOST_RE.test(remoteHost)) return null;
+  return { localPort, remoteHost, remotePort };
+}
+
+module.exports = { cleanTunnel, PREFIX, ID_RE, isRemote, parseRemote, makeRemote, cleanPosix, insideRoot, shellQuote, cleanProfile, newId, fingerprint, createKnownHosts, createHostStore };

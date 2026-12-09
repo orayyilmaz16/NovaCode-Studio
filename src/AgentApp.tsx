@@ -3,6 +3,7 @@ import { AgentWindow } from './components/AgentWindow';
 import { AIAssistant } from './components/AIAssistant';
 
 import { t } from './i18n/uiText';
+import { TunnelHost } from './components/TunnelHost';
 import './i18n/uiTextAgentWin';
 import type { FileItem, GitStatus } from './types';
 
@@ -55,6 +56,7 @@ export default function AgentApp() {
   if (!ready) return <div className="fixed inset-0 bg-nv-side" aria-busy="true" aria-label={t('agentWinName')} />;
 
   return (
+    <>
     <AgentWindow
       standalone
       hasWorkspace={!!root}
@@ -86,5 +88,7 @@ export default function AgentApp() {
         onConnectGithub={() => window.dispatchEvent(new Event('nova:open-github-profile'))}
       />
     </AgentWindow>
+    <TunnelHost />
+    </>
   );
 }

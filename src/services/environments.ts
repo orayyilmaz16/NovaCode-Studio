@@ -1,7 +1,7 @@
 import type { TextKey } from '../i18n/uiText';
 
 // Konum menüsündeki "ortam" satırları (VS Code'un uzak ortam seçicisi gibi). Saf mantık: arayüz ve test aynı fonksiyonu kullanır.
-// Yalnız gerçekten çalışan eylemler etkindir; henüz olmayanlar ("Tünel") pasif ve nedeniyle gösterilir, olmayan platform satırı hiç çıkmaz (WSL).
+// Yalnız gerçekten çalışan eylemler etkindir; kullanılamayanlar pasif ve nedeniyle gösterilir, olmayan platform satırı hiç çıkmaz (WSL). Tünel = SSH port tüneli (TunnelDialog).
 
 export const CODESPACES_URL = 'https://github.com/codespaces';
 
@@ -47,7 +47,7 @@ export function buildEnvironmentItems(ctx: EnvContext): EnvItem[] {
   const items: EnvItem[] = [
     { id: 'cloud', action: 'cloud', labelKey: 'aiEnvCloud', external: true, disabled: ctx.desktop ? undefined : 'desktopOnly' },
     { id: 'githubdev', action: 'githubdev', labelKey: 'aiEnvGithub', external: true, disabled: !ctx.desktop ? 'desktopOnly' : githubDevUrl(ctx.repoFullName) ? undefined : 'needRepo' },
-    { id: 'tunnel', action: 'tunnel', labelKey: 'rwTunnel', disabled: 'soon' },
+    { id: 'tunnel', action: 'tunnel', labelKey: 'rwTunnel', disabled: ctx.desktop && ctx.canSsh ? undefined : 'desktopOnly' },
   ];
   for (const d of ctx.wslDistros) items.push({ id: `wsl:${d}`, action: 'wsl', label: `WSL: ${d}`, distro: d });
   if (ctx.canSsh) {
