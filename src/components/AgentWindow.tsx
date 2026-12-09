@@ -8,6 +8,7 @@ import { FileTypeIcon } from './FileTypeIcon';
 import { AgentPlugins } from './AgentPlugins';
 import { GithubProfileButton } from './GithubProfile';
 import { AgentGithub } from './AgentGithub';
+import { AgentRepoPane } from './AgentRepoPane';
 import { useResizableWidth } from '../services/useResizableWidth';
 import { absOf, AgentFileView, type ViewTab } from './AgentFileView';
 import { TerminalDock } from './AgentTerminal';
@@ -196,6 +197,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   const [left, setLeft] = useState(() => wide && flag(LEFT_KEY, true));
   const [right, setRight] = useState(() => wide && flag(RIGHT_KEY, true));
   const [tab, setTab] = useState<PaneTab>('changes');
+  // GitHub deposuna klonlamadan gözat: sağ panel depo görünümüne geçer (klasör yapısı + son commit'ler); sekme seçilince kapanır
+  const [repoView, setRepoView] = useState('');
   // Alt terminal: üst çubuktaki düğmeyle aşağı doğru açılır; bir kez açılınca oturum bağlı kalır
   const [termOpen, setTermOpen] = useState(() => flag('nova.aw.term', false));
   const [termSeen, setTermSeen] = useState(termOpen);
@@ -262,7 +265,12 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   });
   const toggleLeft = () => { if (narrow()) setRight(false); setLeft((v) => { save(LEFT_KEY, !v); return !v; }); };
   const toggleRight = () => { if (narrow()) setLeft(false); setRight((v) => { save(RIGHT_KEY, !v); return !v; }); };
-  const pickTab = (k: PaneTab) => { if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
+  useEffect(() => {
+    const h = (e: Event) => { const f = (e as CustomEvent<string>).detail; if (typeof f === 'string' && f) { if (narrow()) setLeft(false); setRepoView(f); setRight(true); save(RIGHT_KEY, true); } };
+    window.addEventListener('nova:aw-repo', h);
+    return () => window.removeEventListener('nova:aw-repo', h);
+  }, []);
+  const pickTab = (k: PaneTab) => { setRepoView(''); if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
 
   const { scan, busy: scanBusy, refresh: refreshScan } = useScan(rootPath, files, moreOpen || custOpen || warm);
   const custCounts = useCustomCounts(scan);
@@ -421,7 +429,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
               </section>
             )}
 
-            <AgentGithub rootPath={rootPath} onOpened={() => { afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} onProfile={() => setProfileOpen(true)} className="aw-in" style={stagger(3)} />
+            <AgentGithub rootPath={rootPath} onProfile={() => setProfileOpen(true)} className="aw-in" style={stagger(3)} />
 
             <section className="aw-in" style={stagger(4)}>
               <div className={secTitle}>{t('agentWinCustom')}</div>
@@ -535,10 +543,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                 className="aw-vgrip hidden @4xl:block absolute inset-y-0 start-0 z-10 w-1.5 cursor-col-resize touch-none" />
               <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
               <div key={tab} className={`aw-view min-h-0 min-w-0 flex-1 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
-                {tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
-                {tab === 'browser' && <BrowserPane suggested={term.url} />}
-                {tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} />}
-                {tab === 'files' && (
+                {repoView && <AgentRepoPane fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
+                {!repoView && tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
+                {!repoView && tab === 'browser' && <BrowserPane suggested={term.url} />}
+                {!repoView && tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} />}
+                {!repoView && tab === 'files' && (
                   files.length === 0
                     ? <div className="px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNeedFolder')}</div>
                     : <>

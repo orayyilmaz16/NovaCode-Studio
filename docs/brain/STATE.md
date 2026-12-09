@@ -48,7 +48,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 1158 |
-| `electron-preload.cjs` | 391 |
+| `electron-preload.cjs` | 393 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai.cjs` | 996 |
@@ -63,7 +63,7 @@
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-hunks.cjs` | 121 |
 | `electron/git/git.cjs` | 646 |
-| `electron/git/github.cjs` | 469 |
+| `electron/git/github.cjs` | 508 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
@@ -95,7 +95,7 @@
 |---|---|
 | `src/App.tsx` | 3050 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 768 |
+| `src/types.ts` | 777 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -103,13 +103,14 @@
 | `src/components/AIAssistant.tsx` | 928 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentFileView.tsx` | 336 |
-| `src/components/AgentGithub.tsx` | 148 |
+| `src/components/AgentGithub.tsx` | 136 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
+| `src/components/AgentRepoPane.tsx` | 151 |
 | `src/components/AgentSidePanes.tsx` | 404 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 602 |
+| `src/components/AgentWindow.tsx` | 611 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -266,7 +267,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 812 |
-| `src/i18n/uiTextAgentWin.ts` | 863 |
+| `src/i18n/uiTextAgentWin.ts` | 887 |
 | `src/i18n/uiTextAi.ts` | 750 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextCustom.ts` | 134 |
@@ -426,7 +427,7 @@
 | ext | `ext:checkUpdates`, `ext:details`, `ext:install`, `ext:list`, `ext:search`, `ext:uninstall` |
 | fs | `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:writeFile` |
 | git | `git:amend`, `git:applyHunks`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
-| github | `github:cancel`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoInfo`, `github:status` |
+| github | `github:cancel`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
 | mcp | `mcp:answer`, `mcp:approve`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:trust` |

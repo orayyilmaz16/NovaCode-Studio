@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 09.12.2026 10:13 · fix/agent-window-hide-dock
+<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
+- Kod (9): `electron-preload.cjs`, `electron/git/github.cjs`, `scripts/tests/github.test.cjs`, `src/AgentApp.tsx`, `src/components/AgentGithub.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/types.ts`, `src/components/AgentRepoPane.tsx`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
+- Durum: ✓ belgelendi
+
 ## 09.12.2026 10:09 · fix/agent-window-hide-dock
 <!-- sig:c3JjL2NvbXBvbmVudHMvTG9jYXRpb25QaWNrZXIu -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
 - Kod (9): `electron-preload.cjs`, `electron/git/git.cjs`, `scripts/tests/agent-window.test.cjs`, `src/components/AgentRemote.tsx`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/types.ts`, `scripts/tests/git-numstat.test.cjs`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 07.12.2026 20:57 · auto/20261207-092529
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
-- Kod (12): `electron-main.cjs`, `electron-preload.cjs`, `electron/remote/ssh.cjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/ssh-sftp.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/types.ts`, `src/components/AgentRemote.tsx`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/remote-ssh.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi

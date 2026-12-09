@@ -856,6 +856,30 @@ export const AGENT_WIN_TEXT = {
   agentWinTermDockBottom: {
     tr: "Alta al", en: "Move to bottom", de: "Nach unten andocken", ru: "Переместить вниз", ar: "نقل إلى الأسفل", es: "Mover abajo", fr: "Placer en bas", az: "Aşağı keçir",
   },
+  agentWinRepoFiles: {
+    tr: "Dosyalar", en: "Files", de: "Dateien", ru: "Файлы", ar: "الملفات", es: "Archivos", fr: "Fichiers", az: "Fayllar",
+  },
+  agentWinRepoCommits: {
+    tr: "Değişiklikler", en: "Changes", de: "Änderungen", ru: "Изменения", ar: "التغييرات", es: "Cambios", fr: "Modifications", az: "Dəyişikliklər",
+  },
+  agentWinRepoClone: {
+    tr: "Klonla ve aç", en: "Clone and open", de: "Klonen und öffnen", ru: "Клонировать и открыть", ar: "استنساخ وفتح", es: "Clonar y abrir", fr: "Cloner et ouvrir", az: "Klonla və aç",
+  },
+  agentWinRepoCut: {
+    tr: "Depo çok büyük, liste kısaltıldı", en: "Large repo, list truncated", de: "Großes Repo, Liste gekürzt", ru: "Репозиторий большой, список сокращён", ar: "المستودع كبير، تم اختصار القائمة", es: "Repo grande, lista recortada", fr: "Dépôt volumineux, liste tronquée", az: "Depo böyükdür, siyahı qısaldıldı",
+  },
+  agentWinRepoErr: {
+    tr: "Depo içeriği okunamadı", en: "Could not read the repository", de: "Repository konnte nicht gelesen werden", ru: "Не удалось прочитать репозиторий", ar: "تعذّرت قراءة المستودع", es: "No se pudo leer el repositorio", fr: "Impossible de lire le dépôt", az: "Depo oxunmadı",
+  },
+  agentWinRepoEmpty: {
+    tr: "Depo boş", en: "Repository is empty", de: "Repository ist leer", ru: "Репозиторий пуст", ar: "المستودع فارغ", es: "El repositorio está vacío", fr: "Le dépôt est vide", az: "Depo boşdur",
+  },
+  agentWinRepoClose: {
+    tr: "Depo görünümünü kapat", en: "Close repository view", de: "Repository-Ansicht schließen", ru: "Закрыть просмотр репозитория", ar: "إغلاق عرض المستودع", es: "Cerrar vista del repositorio", fr: "Fermer la vue du dépôt", az: "Depo görünüşünü bağla",
+  },
+  agentWinRepoOpenGh: {
+    tr: "GitHub'da aç", en: "Open on GitHub", de: "Auf GitHub öffnen", ru: "Открыть на GitHub", ar: "افتح على GitHub", es: "Abrir en GitHub", fr: "Ouvrir sur GitHub", az: "GitHub-da aç",
+  },
 } satisfies Record<string, Dict>;
 
 export type AgentWinTextKey = keyof typeof AGENT_WIN_TEXT;

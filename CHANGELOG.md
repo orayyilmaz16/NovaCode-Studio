@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Depoya tıkla, kodu yan panelde gör:** Agent Window'da bir GitHub deposuna tıklayınca klonlamadan sağ panel depo görünümüne geçer: son commit'ler (tıklayınca değişen dosyalar ve +/− satır sayıları) ve dosya boyutlarıyla klasör yapısı. Dosyaya tıklayınca GitHub'da açılır. İstersen "Klonla ve aç" ile yerel klasör olarak açarsın. Veri kendi token'ınla GitHub'dan okunur, yalnız bellekte tutulur.
 - [feat] **Klasör seçiminin yanında GitHub düğmesi:** Agent Window'da sohbet kutusunun üstünde, klasör düğmesinin yanında yeni "GitHub" düğmesi: hesabındaki depolar (özel dahil) listelenir; ara, tıkla, seçtiğin klasöre klonlanıp proje olarak açılır (daha önce klonladıysan doğrudan açılır). GitHub bağlı değilse "GitHub'a bağlan" ile profil penceresi açılır.
 - [fix] **MCP yönetimi Agent Window içinde:** Özelleştirmeler'deki MCP sekmesi artık yalnız durumu gösterir; "MCP'yi yönet" düğmesi editöre gitmeden aynı pencerenin üstünde ayrı bir MCP ayar ekranı açar (sunucu ekle/düzenle, güven, giriş).
 - [feat] **GitHub depoların Agent Window'da:** Sol şeritte yeni "GitHub" bölümü: bağlı hesabındaki depolar (özel dahil) klasör/proje gibi listelenir, tıklayınca seçtiğin klasöre klonlanıp proje olarak açılır (daha önce klonladıysan doğrudan açılır). Açık projenin uzak deposu (dal, yıldız, açık sorun/PR) üstte görünür. Tercihler: özel/fork/arşivlenmiş göster, sıralama. Bağlı değilsen bölümden GitHub'a bağlanırsın. Yeni izin istenmez.
@@ -19,6 +20,7 @@
 
 ### en
 
+- [feat] **Click a repo, see its code in the side panel:** Clicking a GitHub repo in the Agent Window no longer clones it: the right panel switches to a repo view with the latest commits (click one for changed files and +/− line counts) and the folder structure with file sizes. Clicking a file opens it on GitHub. Use "Clone and open" to open it as a local folder. Data is read from GitHub with your own token and kept in memory only.
 - [feat] **GitHub button next to the folder picker:** In the Agent Window, above the chat box, a new "GitHub" button sits beside the folder button: it lists the repos of your account (private included); search, click, and it is cloned into a folder you choose and opened as a project (already cloned repos open directly). If GitHub is not connected, "Connect GitHub" opens the profile window.
 - [fix] **MCP management inside the Agent Window:** The MCP tab in Customizations is now status-only; "Manage MCP" opens a separate MCP settings screen on top of the same window instead of jumping to the editor (add/edit servers, trust, sign-in).
 - [feat] **Your GitHub repos in the Agent Window:** A new "GitHub" section in the left rail lists the repos of your connected account (private included) like projects; click to clone into a folder you pick and open it as a project (already cloned repos open directly). The open project's remote (branch, stars, open issues/PRs) shows on top. Preferences: show private/forks/archived, sort order. If not connected, connect from the section. No new permission is requested.

@@ -434,6 +434,45 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
     catch (err) { return { ok: false, error: err.status === 401 ? 'unauthorized' : 'failed' }; }
   });
 
+  // Depoyu klonlamadan gözat (Agent Window sağ paneli): klasör yapısı (dosya boyutlarıyla) ve son commit'ler.
+  // Depo adı biçim + kullanıcının kendi listesiyle doğrulanır; yalnız gösterim alanları, kısaltılmış uzunluklarla döner. Hiçbir şey diske yazılmaz.
+  const fromApp = (e) => [getWindow(), ...(getWindows ? getWindows() : [])].some((w) => w && !w.isDestroyed() && w.webContents === e.sender);
+  const repoBase = (r) => { const [o, n] = r.fullName.split('/'); return `/repos/${encodeURIComponent(o)}/${encodeURIComponent(n)}`; };
+  const TREE_CAP = 6000;
+  ipcMain.handle('github:repoBrowse', async (e, fullName) => {
+    if (!fromApp(e)) return { ok: false, error: 'forbidden' };
+    const repo = await findRepo(fullName);
+    if (!repo) return { ok: false, error: 'unknown-repo' };
+    const branch = repo.defaultBranch || 'HEAD';
+    try {
+      const base = repoBase(repo);
+      const [tree, commits] = await Promise.all([
+        api(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`),
+        api(`${base}/commits?per_page=20&sha=${encodeURIComponent(branch)}`).catch(() => [])
+      ]);
+      const entries = (Array.isArray(tree && tree.tree) ? tree.tree : [])
+        .filter((x) => x && (x.type === 'blob' || x.type === 'tree') && typeof x.path === 'string' && x.path.length < 400 && !x.path.split('/').some((p) => p === '..'))
+        .slice(0, TREE_CAP).map((x) => ({ path: x.path, dir: x.type === 'tree', size: num(x.size) }));
+      return {
+        ok: true, fullName: repo.fullName, branch, private: repo.private, truncated: !!(tree && tree.truncated) || (tree && tree.tree && tree.tree.length > TREE_CAP),
+        url: `https://github.com/${repo.fullName}`, tree: entries,
+        commits: (Array.isArray(commits) ? commits : []).map((c) => ({
+          sha: str(c.sha, 40), message: str(c.commit && c.commit.message, 400).split('\n')[0].slice(0, 140),
+          author: str((c.commit && c.commit.author && c.commit.author.name) || (c.author && c.author.login), 60), date: str(c.commit && c.commit.author && c.commit.author.date, 30)
+        })).filter((c) => /^[0-9a-f]{7,40}$/.test(c.sha))
+      };
+    } catch (err) { return { ok: false, error: err.status === 404 || err.status === 409 ? 'empty' : 'failed' }; }
+  });
+  ipcMain.handle('github:repoCommit', async (e, fullName, sha) => {
+    if (!fromApp(e) || typeof sha !== 'string' || !/^[0-9a-f]{7,40}$/.test(sha)) return { ok: false, error: 'bad-input' };
+    const repo = await findRepo(fullName);
+    if (!repo) return { ok: false, error: 'unknown-repo' };
+    try {
+      const c = await api(`${repoBase(repo)}/commits/${sha}`);
+      return { ok: true, files: (Array.isArray(c.files) ? c.files : []).slice(0, 100).map((f) => ({ name: str(f.filename, 300), status: str(f.status, 20), add: num(f.additions), del: num(f.deletions) })) };
+    } catch { return { ok: false, error: 'failed' }; }
+  });
+
   ipcMain.handle('github:repoInfo', async (_e, repoPath) => {
     if (!session.token || !isValidPath(repoPath)) return { available: false };
     const remote = await runGit(['remote', 'get-url', 'origin'], repoPath);

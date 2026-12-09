@@ -29,3 +29,5 @@ Open a PR, publish a repository, see open PR and Actions status.
 ## GitHub repos in the Agent Window
 
 In the Agent Window, the "GitHub" button above the chat box, next to the folder button, lists the repos of your connected GitHub account (private included). Picking one clones it into a folder you choose and opens it as a project; already cloned repos open directly. If GitHub is not connected, use "Connect GitHub" in the menu to sign in.
+
+Clicking a repo does not clone it: the right panel switches to a repo view showing the latest commits (changed files and +/− lines on click) and the folder structure with file sizes. Press "Clone and open" in the panel to open it as a local folder.

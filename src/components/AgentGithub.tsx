@@ -3,7 +3,6 @@ import { ExternalLink, FolderGit2, Loader2, Lock, RefreshCw, Search, SlidersHori
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import { useGithubAuth } from '../services/useGithubAuth';
-import { openGithubRepo } from '../services/agentGithubOpen';
 import type { GithubRepo, GithubRepoInfo } from '../types';
 import { RailSection } from './RailSection';
 
@@ -23,25 +22,22 @@ function Check({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =>
   );
 }
 
-interface Props { rootPath: string; onOpened: () => void; onProfile: () => void; className?: string; style?: CSSProperties }
+interface Props { rootPath: string; onProfile: () => void; className?: string; style?: CSSProperties }
 
 /**
  * Agent Window sol şeridi: GitHub depoları (klasör/proje gibi), açık projenin uzak (remote) bilgisi ve tercihler.
  * Veri kullanıcının kendi token'ıyla ana süreçten gelir (renderer token görmez); yalnız bellekte tutulur. Tercihler ve
  * "depo → yerel klasör" eşleşmesi yalnız bu cihazın yerel depolamasındadır.
  */
-export function AgentGithub({ rootPath, onOpened, onProfile, className, style }: Props) {
+export function AgentGithub({ rootPath, onProfile, className, style }: Props) {
   const { auth, ready, available } = useGithubAuth();
   const gh = window.electronAPI?.github;
-  const aw = window.electronAPI?.agentWin;
   const [repos, setRepos] = useState<GithubRepo[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [info, setInfo] = useState<GithubRepoInfo | null>(null);
   const [q, setQ] = useState('');
   const [prefs, setPrefs] = useState<Prefs>(loadPrefs);
   const [prefsOpen, setPrefsOpen] = useState(false);
-  const [busy, setBusy] = useState('');
-  const [msg, setMsg] = useState('');
   const [spin, setSpin] = useState(false);
   const connected = auth.connected;
 
@@ -74,15 +70,8 @@ export function AgentGithub({ rootPath, onOpened, onProfile, className, style }:
     return out; // 'recent': ana süreç zaten son itişe göre sıralı getirir
   }, [repos, q, prefs]);
 
-  const open = async (r: GithubRepo) => {
-    if (!aw || busy) return;
-    setMsg(''); setBusy(r.fullName);
-    try {
-      const res = await openGithubRepo(r.fullName);
-      if (res === 'opened') onOpened();
-      else if (res !== 'canceled') setMsg(res.error);
-    } finally { setBusy(''); }
-  };
+  // Depoya tıklayınca klonlanmaz: sağ panel depo görünümüne (klasör yapısı + son commit'ler) geçer; klonlama oradaki düğmeyle
+  const open = (r: GithubRepo) => window.dispatchEvent(new CustomEvent('nova:aw-repo', { detail: r.fullName }));
 
   if (!available || !ready) return null;
   const sortBtn = (s: Sort, label: TextKey) => (
@@ -124,16 +113,15 @@ export function AgentGithub({ rootPath, onOpened, onProfile, className, style }:
             </div>
           )}
           {failed && <p role="alert" className="px-1 text-[11.5px] text-rose-300">{t('agentWinGhErrList')}</p>}
-          {msg && <p role="alert" className="px-1 text-[11.5px] text-rose-300">{msg}</p>}
           {repos === null && !failed ? <div className="flex items-center gap-2 px-1 py-1 text-[12px] text-zinc-500"><Loader2 size={12} className="animate-spin" /></div>
             : list.length === 0 && !failed ? <div className="px-1 py-1 text-[12px] text-zinc-500">{t('agentWinGhNone')}</div>
             : (
               <ul className="space-y-0.5">
                 {list.map((r) => (
                   <li key={r.fullName}>
-                    <button type="button" onClick={() => void open(r)} disabled={!!busy} title={`${r.fullName}${r.description ? ' — ' + r.description : ''}\n${t('agentWinGhHint')}`}
-                      className="w-full min-w-0 flex items-center gap-2 px-2 h-8 rounded-lg text-start text-[12.5px] text-zinc-300 hover:bg-white/[0.06] disabled:opacity-60 motion-press">
-                      {busy === r.fullName ? <Loader2 size={13} className="shrink-0 animate-spin text-indigo-300" aria-label={t('agentWinGhCloning')} /> : r.private ? <Lock size={13} className="shrink-0 text-amber-300/80" /> : <FolderGit2 size={13} className="shrink-0 text-zinc-500" />}
+                    <button type="button" onClick={() => open(r)} title={`${r.fullName}${r.description ? ' — ' + r.description : ''}\n${t('agentWinGhHint')}`}
+                      className="w-full min-w-0 flex items-center gap-2 px-2 h-8 rounded-lg text-start text-[12.5px] text-zinc-300 hover:bg-white/[0.06] motion-press">
+                      {r.private ? <Lock size={13} className="shrink-0 text-amber-300/80" /> : <FolderGit2 size={13} className="shrink-0 text-zinc-500" />}
                       <span className="truncate flex-1" dir="ltr">{r.name}</span>
                       {r.language && <span className="shrink-0 max-w-[5rem] truncate text-[10.5px] text-zinc-500">{r.language}</span>}
                     </button>
