@@ -67,3 +67,6 @@ Agent Window'daki sağ simge listesi editör etkinlik çubuğu gibidir (Plan, De
 
 ## Terminal menüsü ve yan konum
 Agent Window terminalinin araç çubuğundaki **…** menüsü: önceki/sonraki komuta kaydır (Ctrl+↑/↓), terminali temizle, etkin dosyayı çalıştır, seçili metni çalıştır, dikteyi başlat (yerel; yalnız yazar, Enter basmaz), son klasöre git (Ctrl+G) ve son komutu çalıştır (Ctrl+Alt+R; ajanın çalıştırdığı komutlar). Yazdığın tuşlar ve komutlar kaydedilmez. **Yana al** düğmesi terminali alttan sağ yan sütuna taşır ve yana genişletir; konum hatırlanır.
+
+## Bağlayıcılar
+Agent Window'daki **Bağlayıcılar** sayfası, ajanı gerçek uygulamalara (GitHub, Linear, Notion, Sentry, Supabase, Figma, Stripe ve diğerleri) resmi uzak MCP sunucuları üzerinden canlı bağlar. Ara, kategori seç, **Bağlan**'a bas; giriş tarayıcında açılır. Veriyi değiştiren araçlar her seferinde onayını ister, **Bağlantıyı kes** erişimi kaldırır. **Plugin'ler** sekmesi Claude uyumlu bir plugin klasörünü içe aktarır: yalnız uzak (https) sunucuları eklenir; yerel komutlar ve gizli değer taşıyanlar atlanır. Bağlıyken araç çağrıları ve yanıtları o hizmete gider (yurt dışında olabilir).

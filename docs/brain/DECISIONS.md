@@ -633,3 +633,6 @@ Karar: `MAX_CSS_KB` varsayılanı 260 KB (`check-bundle.mjs`, `health-monitor.mj
 
 ## 09.12.2026 — Genişlik sınırı ölçümü
 Karar: yan sütun üst sınırı, sütunun kendi flex satırındaki kardeşlerden hesaplanır. Gerekçe: gövde çocukları sayılınca sınır asgariye çöküyor, panel kapanınca görüntüleyici genişleyemiyordu.
+
+## 09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugin = Claude uyumlu klasör
+Karar: Agent Window'a "Bağlayıcılar" sayfası eklendi; gerçek uygulamalara bağlanma yeni bir protokol değil, mevcut MCP istemcisi + OAuth 2.1 üzerinden uzak sunucuya "Bağlan"dır. Katalog yalnız satıcının yayımladığı uzak MCP adreslerinden oluşur (uydurma/kendi tasarımı paket yok); canlı doğrulanamayan adres hata verir, kullanıcı özel bağlayıcı olarak güncelleyebilir. Plugin = `.claude-plugin/plugin.json` biçimindeki gerçek klasör: yalnız uzak https sunucuları içe aktarılır; yerel komut (rastgele kod çalıştırma) ve gizli değer taşıyan sunucular bilerek atlanır. Gerekçe: kurucunun "kendi kafana göre değil, gerçek connector/plugin tarzı" isteği; güvenlik ve KVKK (araç verisi yalnız kullanıcının bağladığı hizmete gider, yurt dışı olabilir, hukuki sebep açık bağlama eylemi; belirteçler `${input:…}` ile yalnız bellekte, diske yazılmaz).

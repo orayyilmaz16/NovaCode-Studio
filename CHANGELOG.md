@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Bağlayıcılar sayfası:** Agent Window'a ayrı bir sayfa eklendi: ajanı gerçek uygulamalara (GitHub, Linear, Notion, Sentry, Supabase, Figma, Stripe…) resmi uzak MCP sunucularıyla canlı bağla. Kategorili, aramalı, animasyonlu kartlar; tek tıkla Bağlan, giriş, bağlantıyı kes ve özel bağlayıcı ekleme. Plugin sekmesi Claude uyumlu klasörün uzak sunucularını içe aktarır.
 - [feat] **SSH port tüneli:** Konum menüsündeki "Tünel" artık çalışıyor (eskiden "Yakında"). Bağlı SSH sunucundaki bir portu bu bilgisayarda yalnız 127.0.0.1 üzerinden aç, açık tünelleri gör, adresi kopyala, kapat. En çok 8 tünel; trafik kaydedilmez.
 - [fix] **github.dev artık seçili depoyla açılır:** Agent Window'da bir GitHub deposu seçiliyken "GitHub" ortamı pasif ("bağlı depo yok") kalıyordu; seçili depo artık kullanılır (editörün Uzak menüsünde de).
 - [improve] **"Agent Window" artık 8 dilde:** Pencere adı seçtiğin dile çevrilir (Ajan Penceresi, Agent-Fenster, Окно агента, نافذة الوكيل, Ventana del agente, Fenêtre d'agent, Agent Pəncərəsi); başlık düğmesi, pencere başlığı, komut paleti ve ayarlar dahil.
@@ -13,6 +14,7 @@
 
 ### en
 
+- [feat] **Connectors page:** A new page in the Agent Window connects the agent live to real apps (GitHub, Linear, Notion, Sentry, Supabase, Figma, Stripe…) through their official remote MCP servers. Categorized, searchable, animated cards; one-click Connect, sign-in, Disconnect and custom connectors. The Plugins tab imports the remote servers of a Claude-compatible folder.
 - [feat] **SSH port tunnel:** The "Tunnel" row in the location menu now works (it used to say "Soon"). Open a port of a connected SSH server on this computer, on 127.0.0.1 only; see open tunnels, copy the address, close them. Up to 8 tunnels; traffic is not stored.
 - [fix] **github.dev now opens with the selected repo:** With a GitHub repo selected in the Agent Window, the "GitHub" environment stayed disabled ("no connected repo"); the selected repo is now used (also in the editor's Remote menu).
 - [improve] **"Agent Window" in 8 languages:** The window name is now translated to your language (Ajan Penceresi, Agent-Fenster, Окно агента, نافذة الوكيل, Ventana del agente, Fenêtre d'agent, Agent Pəncərəsi), including the title button, window title, command palette and settings.

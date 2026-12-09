@@ -13,6 +13,7 @@ import type { CompTextKey } from './uiTextComp';
 import type { ThemeTextKey } from './uiTextTheme';
 import type { McpTextKey } from './uiTextMcp';
 import type { AgentWinTextKey } from './uiTextAgentWin';
+import type { ConnectorsTextKey } from './uiTextConnectors';
 import type { CustomTextKey } from './uiTextCustom';
 
 type Dict = Record<UiLang, string>;
@@ -807,7 +808,7 @@ const EXTRA: Record<string, Dict> = {};
 export function registerTexts(extra: Record<string, Dict>): void {
   Object.assign(EXTRA, extra);
 }
-export type TextKey = UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | CustomTextKey;
+export type TextKey = UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey;
 
 export function t(key: TextKey): string {
   const e = (UI_TEXT as Record<string, Dict>)[key] ?? EXTRA[key];

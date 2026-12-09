@@ -26,6 +26,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     setOption: (name, key, value) => ipcRenderer.invoke('mcp:setOption', name, key, value),
     answer: (id, ans) => ipcRenderer.invoke('mcp:answer', id, ans),
     subscribe: (id, uri, on) => ipcRenderer.invoke('mcp:subscribe', id, uri, on),
+    pluginScan: () => ipcRenderer.invoke('mcp:pluginScan'),
     login: (id) => ipcRenderer.invoke('mcp:login', id),
     loginDevice: (id) => ipcRenderer.invoke('mcp:loginDevice', id),
     cancelDevice: (id) => ipcRenderer.invoke('mcp:cancelDevice', id),

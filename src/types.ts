@@ -494,6 +494,8 @@ export interface ElectronBridge {
     report: () => Promise<string>;
     approve: (id: string, allow: boolean) => Promise<{ ok: boolean }>;
     setOption: (name: string, key: 'sampling' | 'elicitation' | 'disabled' | 'allowPrivateNetwork', value: boolean) => Promise<{ ok: boolean; error?: string }>;
+    /** Claude uyumlu plugin klasörü seç ve tara (yalnız uzak https sunucuları önerilir; yazma yapmaz). */
+    pluginScan: () => Promise<McpPluginScan>;
     loginDevice: (id: string) => Promise<{ ok: boolean; error?: string }>;
     cancelDevice: (id: string) => Promise<{ ok: boolean }>;
     answer: (id: string, ans: { action: 'accept'; values: Record<string, string | number | boolean> } | { action: 'decline' } | null) => Promise<{ ok: boolean }>;
@@ -724,6 +726,10 @@ declare global {
   // vite.config.mts içinde package.json'dan enjekte edilir
   const __APP_VERSION__: string;
 }
+
+export type McpPluginScan =
+  | { ok: true; plugin: { name: string; description: string; version: string }; servers: { name: string; url: string }[]; skipped: { name: string; reason: 'command' | 'secrets' | 'url' | 'shape' }[] }
+  | { ok: false; error: string };
 
 export interface McpServerInfo {
   id: string;

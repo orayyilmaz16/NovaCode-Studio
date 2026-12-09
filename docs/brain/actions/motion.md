@@ -106,3 +106,5 @@ Editör sütunu `flex-col`; sekme çubuğu (`h-[38px]`) ve yol çubuğu (`h-[22p
 - `.aw-act` (08.12.2026): Agent Window etkinlik çubuğu düğmesi; hover rengi/zemini `--dur-fast/--dur-base`, basınca `scale(.94)`, etkin göstergesi `::before` `scaleY` `--ease-spring`. Panel içeriği sekme değişince `aw-view` ile belirir. Hareket azaltmada kapalı.
 
 - Agent Window geçişleri (08.12.2026): `.aw-term`/`.aw-term-side` `data-open` ile opacity+kayma+boyut; `.rail-collapse` (RailSection) `grid-template-rows 0fr→1fr`; kapalıyken `inert`. Yalnız jeton, `prefers-reduced-motion` kapatır.
+
+- `cn-*` (09.12.2026): Bağlayıcılar sayfası. `cn-card` (`cnCardIn`, opacity+translateY 8 px+scale, `--dur-slow`, gecikme `--i × --stagger / 2`, `--i` ≤ 14), `cn-pane` (sekme geçişi, `--dur-base`, RTL aynalı), `cn-chip` (`data-active`), `cn-tab` (altı çizgi `scaleX`, `--dur-base`). Kartlar `motion-card` hover kalkışını kullanır.

@@ -287,6 +287,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/mcp/mcp-plugin.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/mcp/mcp-store.cjs",
    "n": 3,
    "sev": "düşük"
@@ -418,7 +423,7 @@
   },
   {
    "k": "SEC-IPC-NOEVT|electron/mcp/mcp.cjs",
-   "n": 3,
+   "n": 4,
    "sev": "düşük"
   },
   {

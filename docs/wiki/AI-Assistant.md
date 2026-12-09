@@ -67,3 +67,6 @@ The right-hand icon list in the Agent Window works like the editor activity bar 
 
 ## Terminal menu and side position
 The **…** menu in the Agent Window terminal toolbar: scroll to previous/next command (Ctrl+↑/↓), clear terminal, run active file, run selected text, start dictation (local; types only, never presses Enter), go to recent directory (Ctrl+G) and run recent command (Ctrl+Alt+R; commands the agent ran). Keys and commands you type are not recorded. **Move to side** moves the terminal from the bottom to a right side column that expands sideways; the position is remembered.
+
+## Connectors
+The **Connectors** page in the Agent Window connects the agent live to real apps (GitHub, Linear, Notion, Sentry, Supabase, Figma, Stripe and more) through their official remote MCP servers. Search, pick a category and press **Connect**; sign-in opens in your browser. Tools that change data ask for your approval each time, and **Disconnect** removes access. The **Plugins** tab imports a Claude-compatible plugin folder: only its remote (https) servers are added; local commands and servers holding secrets are skipped. When connected, tool calls and responses go to that service (possibly abroad).

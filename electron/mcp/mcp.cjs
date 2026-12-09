@@ -11,6 +11,7 @@ const { EventEmitter } = require('events');
 const childProcess = require('child_process');
 const { DEFAULT_GUARD, SAMPLING, ELICIT, PROTOCOL, LIMITS, isObj, scrub, expand, parseConfig, fullToolName } = require('./mcp-config.cjs');
 const { McpServer } = require('./mcp-server.cjs');
+const { scanPlugin } = require('./mcp-plugin.cjs');
 
 class McpManager extends EventEmitter {
   constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null, guard = DEFAULT_GUARD, approve = null, sample = null, prompt = null, sampleVision = null } = {}) {
@@ -312,7 +313,7 @@ class McpManager extends EventEmitter {
 }
 
 // ---------- IPC ----------
-function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleVision }) {
+function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleVision, pickDir }) {
   const send = (channel, payload) => { const w = getWindow(); if (w && !w.isDestroyed()) w.webContents.send(channel, payload); };
   // Kullanıcı onayı: arayüze 'approval' olayı gider, yanıt mcp:approve ile gelir; 2 dk içinde yanıt yoksa RED. En çok 5 bekleyen istek.
   const pending = new Map();
@@ -365,6 +366,13 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleV
   });
   ipcMain.handle('mcp:subscribe', async (_e, sid, uri, on) => { try { const s = mgr.servers.get(id(sid)); if (!s) return { ok: false, error: 'unknown' }; await s.subscribe(String(uri || '').slice(0, 2000), on !== false); return { ok: true }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });
   ipcMain.handle('mcp:setOption', (_e, name, key, value) => mgr.setUserOption(String(name || '').slice(0, 80), String(key || ''), value));
+  // Claude uyumlu plugin klasörü: yalnız tarar ve uzak (https) sunucuları önerir; yazma kullanıcı onayıyla mcp:saveConfig'ten olur
+  ipcMain.handle('mcp:pluginScan', async () => {
+    if (typeof pickDir !== 'function') return { ok: false, error: 'unavailable' };
+    const dir = await pickDir();
+    if (!dir) return { ok: false, error: 'canceled' };
+    try { return scanPlugin(dir); } catch { return { ok: false, error: 'failed' }; }
+  });
   ipcMain.handle('mcp:login', (_e, sid) => mgr.login(id(sid)));
   ipcMain.handle('mcp:loginDevice', (_e, sid) => mgr.loginDevice(id(sid)));
   ipcMain.handle('mcp:cancelDevice', (_e, sid) => ({ ok: mgr.cancelDevice(id(sid)) }));

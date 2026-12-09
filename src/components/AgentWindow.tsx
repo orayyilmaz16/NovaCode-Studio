@@ -1,7 +1,7 @@
 import { setActiveRepo } from '../services/agentActiveRepo';
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, PlugZap, Puzzle,
+  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, Plug, PlugZap, Puzzle,
   RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
@@ -22,6 +22,7 @@ import { CATS, type Cat } from './customizationCats';
 import { useCustomCounts, useScan } from '../services/useCustomizations';
 const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
 const GithubProfileWindow = lazy(() => import('./GithubProfileWindow').then((m) => ({ default: m.GithubProfileWindow })));
+const ConnectorsPage = lazy(() => import('./ConnectorsPage').then((m) => ({ default: m.ConnectorsPage })));
 const McpWindow = lazy(() => import('./McpWindow').then((m) => ({ default: m.McpWindow })));
 const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
@@ -30,6 +31,7 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextCustom';
 import '../i18n/uiTextAi';
+import '../i18n/uiTextConnectors';
 import { useSettingValue } from '../services/SettingsContext';
 import { getMcpServers, refreshMcp, subscribeMcp, mcpAvailable } from '../services/mcpStore';
 import { loadSessions, type AiSession } from '../services/aiClient';
@@ -324,8 +326,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     return () => window.removeEventListener('nova:ai-session-state', h);
   }, []);
   const showHero = !hasChat || emptyActive;
-  const [view, setView] = useState<'chat' | 'plugins' | 'auto'>('chat');
+  const [view, setView] = useState<'chat' | 'plugins' | 'connectors' | 'auto'>('chat');
   const plugins = useSyncExternalStore(subscribePlugins, getPluginState, getPluginState);
+  const connOn = servers.filter((s) => s.source === 'user' && s.state === 'ready').length;
   const pluginOn = allPlugins(plugins).filter((p) => cfgOf(plugins, p.id).enabled).length;
 
   const runServer = (id: string, state: string) => {
@@ -470,6 +473,9 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
               <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'plugins' ? 'chat' : 'plugins')); }} aria-pressed={view === 'plugins'} className={`${navBtn} ${view === 'plugins' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
                 <Puzzle size={14} className={view === 'plugins' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinPlugins')}</span>{pluginOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{pluginOn}</span>}
               </button>
+              <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'connectors' ? 'chat' : 'connectors')); }} aria-pressed={view === 'connectors'} className={`${navBtn} ${view === 'connectors' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
+                <Plug size={14} className={view === 'connectors' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('cnTitle')}</span>{connOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-emerald-500/20 text-emerald-200 tabular-nums">{connOn}</span>}
+              </button>
               <div className="flex items-center gap-0.5">
                 <button type="button" onClick={() => setMcpListOpen((v) => { save(MCP_KEY, !v); return !v; })} aria-expanded={mcpListOpen} aria-controls="aw-mcp" className={`${navBtn} flex-1 min-w-0`}>
                   <ChevronRight size={14} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${mcpListOpen ? 'rotate-90 rtl:rotate-90' : ''}`} />
@@ -521,6 +527,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
           <div className="flex flex-1 min-w-0 min-h-0">
           {/* Orta: karşılama + sohbet */}
           <main className="aw-main aw-card aw-card-in flex-1 min-w-0 min-h-0 flex flex-col">
+            {view === 'connectors' && <div className="aw-view flex-1 min-h-0 flex flex-col"><Suspense fallback={null}><ConnectorsPage onClose={() => setView('chat')} /></Suspense></div>}
             {view === 'plugins' && <div className="aw-view flex-1 min-h-0 flex flex-col"><AgentPlugins root={rootPath} onClose={() => setView('chat')} /></div>}
             {view === 'auto' && (
               <div className="aw-view flex-1 min-h-0 flex flex-col">
