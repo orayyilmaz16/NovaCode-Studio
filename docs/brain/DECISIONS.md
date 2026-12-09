@@ -627,3 +627,6 @@ Karar: `MAX_CSS_KB` varsayılanı 220 KB (`check-bundle.mjs`, `health-monitor.mj
 
 ## 08.12.2026 — Bileşen dosyalarında yalnız bileşen dışa aktarımı
 Karar: `AgentSidePanes.tsx` ve `AgentTerminal.tsx` içindeki hook/yardımcılar `src/services/agentPaneUtils.ts` ve `agentTerminals.ts`'e taşındı. Gerekçe: geliştirme sunucusu "Could not Fast Refresh (countFinishedTools / useAgentTerminals export is incompatible)" uyarısı veriyor, her düzenlemede tam yenileme yapıyordu. Davranış değişmedi.
+
+## 09.12.2026 — CSS bütçesi 220 → 260 KB
+Karar: `MAX_CSS_KB` varsayılanı 260 KB (`check-bundle.mjs`, `health-monitor.mjs`). Gerekçe: GitHub depo görünümü, commit çubuğu ve Agent Window ek arayüzleri sonrası en büyük CSS 191 KB ölçüldü (%87, #404 uyarısı). Tailwind + Monaco tabanı yüksek ve her özellik birkaç KB ekliyor; uyarı gürültüsü yerine bilinçli bütçe. Yeniden bakılacak eşik: 85% ≈ 221 KB.
