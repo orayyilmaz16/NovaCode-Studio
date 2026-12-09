@@ -53,7 +53,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-LS-WRITE | `src/components/AgentGithub.tsx:15` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/AgentWindow.tsx:81,82` | localStorage yazımı: sık tetikleniyorsa debounce et (2×) |
 | düşük | PERF-LS-WRITE | `src/components/ChatSessions.tsx:46` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-LS-WRITE | `src/components/ConnectorsWindow.tsx:156` | localStorage yazımı: sık tetikleniyorsa debounce et |
+| düşük | PERF-LS-WRITE | `src/components/ConnectorsWindow.tsx:157` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/DiffHunks.tsx:53` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/GithubAccount.tsx:28` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/GitPanel.tsx:196,215,227` | localStorage yazımı: sık tetikleniyorsa debounce et (3×) |
@@ -118,4 +118,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 3058, `src/i18n/uiTextTheme.ts` 1359, `electron-main.cjs` 1159, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `electron/ai/ai.cjs` 997
-- Üretim paketi (dist varsa): toplam JS 6682 KB; en büyük: i18n-BW8LWwhc.js 447 KB, PtyView-CTkGuXql.js 328 KB, index-CNY41-Wf.js 324 KB, babel-D04THiSr.js 312 KB
+- Üretim paketi (dist varsa): toplam JS 6683 KB; en büyük: i18n-BW8LWwhc.js 447 KB, PtyView-CTkGuXql.js 328 KB, index-BUNNZWN8.js 325 KB, babel-D04THiSr.js 312 KB

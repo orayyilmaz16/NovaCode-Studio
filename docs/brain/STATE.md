@@ -126,7 +126,7 @@
 | `src/components/CompletionMenu.tsx` | 201 |
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
-| `src/components/ConnectorsWindow.tsx` | 351 |
+| `src/components/ConnectorsWindow.tsx` | 352 |
 | `src/components/CustomizationsWindow.tsx` | 258 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
@@ -202,7 +202,7 @@
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
-| `src/services/brandIcons.ts` | 25 |
+| `src/services/brandIcons.ts` | 27 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 93 |
 | `src/services/completionSchedule.ts` | 69 |

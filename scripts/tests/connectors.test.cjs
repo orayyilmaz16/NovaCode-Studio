@@ -80,7 +80,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
   ok(!fs.existsSync(path.join(root, 'src/services/agentPlugins.ts')) && !fs.existsSync(path.join(root, 'src/components/AgentPlugins.tsx')), 'eski yerel eklenti sistemi kaldırıldı');
   const bi = read('src/services/brandIcons.ts');
   ok(CONNECTORS.every((c) => c.about && LANGS.every((l) => c.about[l] && c.about[l].length > 40) && /^https:\/\//.test(c.site)), 'her bağlayıcıda 8 dilde uzun açıklama ve resmi site var');
-  ok(CONNECTORS.filter((c) => c.brand).every((c) => bi.includes(' ' + c.brand + ': {') && fs.existsSync(path.join(root, 'src/assets/brands', c.brand + '.svg'))), 'logosu olan her bağlayıcının SVG dosyası ve rengi var');
+  ok(CONNECTORS.filter((c) => c.brand).every((c) => bi.includes(c.brand + ": '#") && fs.existsSync(path.join(root, 'src/assets/brands', c.brand + '.svg'))), 'logosu olan her bağlayıcının SVG dosyası ve rengi var');
   const css = read('src/style.css');
   ok(/\.cn-card\s*\{[^}]*var\(--dur-slow\)/.test(css) && /\.cn-chip\[data-active/.test(css) && !/\.cn-[a-z-]+\s*\{[^}]*\b\d+ms\b/.test(css), 'animasyonlar hareket jetonlarıyla (sabit ms yok)');
 

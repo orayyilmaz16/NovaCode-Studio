@@ -7,7 +7,7 @@ import '../i18n/uiTextConnectors';
 import { getMcpServers, refreshMcp, subscribeMcp } from '../services/mcpStore';
 import { CONNECTORS, CONN_CATS, type ConnCat } from '../services/connectorCatalog';
 import { addMany, addServer, removeServer, NAME_RE } from '../services/connectorConfig';
-import { BRANDS } from '../services/brandIcons';
+import { BRANDS, githubAvatar } from '../services/brandIcons';
 import { ConnectorsIcon } from './ConnectorsIcon';
 import type { McpMarketPlugin, McpPluginScan, McpServerInfo } from '../types';
 
@@ -30,13 +30,14 @@ function loadMarkets(): string[] {
   try { const v = JSON.parse(localStorage.getItem(LS_MARKETS) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string' && REPO_RE.test(x)).slice(0, 10) : []; } catch { return []; }
 }
 
-/** Resmi marka işareti (yerel SVG + resmi renk, beyaz karo); logosu olmayan hizmette harf karosu. */
-function Logo({ name, brand, size = 40 }: { name: string; brand?: string; size?: number }) {
-  const b = brand ? BRANDS[brand] : undefined;
+/** Resmi marka işareti (yerel SVG, resmi renk) ya da eklentinin GitHub sahibi avatarı; yoksa/yüklenemezse harf karosu. */
+function Logo({ name, brand, src, size = 40 }: { name: string; brand?: string; src?: string | null; size?: number }) {
+  const [bad, setBad] = useState(false);
+  const url = (brand ? BRANDS[brand]?.src : undefined) ?? src ?? undefined;
   const box = { width: size, height: size } as CSSProperties;
-  if (b) {
-    const mask = { width: size * 0.56, height: size * 0.56, backgroundColor: b.hex, WebkitMaskImage: `url(${b.src})`, maskImage: `url(${b.src})`, WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' } as CSSProperties;
-    return <span aria-hidden className="shrink-0 flex items-center justify-center rounded-xl bg-white" style={box}><span style={mask} /></span>;
+  if (url && !bad) {
+    const pad = brand ? Math.round(size * 0.2) : 0;
+    return <span aria-hidden className="shrink-0 flex items-center justify-center overflow-hidden rounded-xl bg-white" style={{ ...box, padding: pad }}><img src={url} alt="" draggable={false} referrerPolicy="no-referrer" onError={() => setBad(true)} className="size-full object-contain" /></span>;
   }
   const c = `hsl(${hue(name)} 70% 68%)`;
   return <span aria-hidden className="shrink-0 flex items-center justify-center rounded-xl border text-[15px] font-semibold" style={{ ...box, color: c, background: `color-mix(in srgb, ${c} 14%, transparent)`, borderColor: `color-mix(in srgb, ${c} 32%, transparent)` }}>{name.slice(0, 1).toUpperCase()}</span>;
@@ -304,7 +305,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
                       const done = installed(p.name) || (r && r !== 'loading' && r.ok && r.servers.length > 0);
                       return (
                         <article key={p.name} style={stagger(i)} className="cn-card motion-card flex min-w-0 flex-col gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
-                          <div className="flex min-w-0 items-start gap-3"><Logo name={p.name} />
+                          <div className="flex min-w-0 items-start gap-3"><Logo name={p.name} src={githubAvatar(p.homepage)} />
                             <div className="min-w-0 flex-1"><div className="truncate text-[13.5px] font-medium text-zinc-100" dir="ltr">{p.name}{p.version && <span className="ms-2 text-[11px] text-zinc-500">v{p.version}</span>}</div>
                               <div className="truncate text-[11px] text-zinc-500">{pcLabel(p.category)}{p.author && <> · {t('cnAuthor')}: <span dir="ltr">{p.author}</span></>}</div></div></div>
                           <p className="min-h-[3.6em] break-words text-[12px] leading-snug text-zinc-400 line-clamp-3" dir="ltr">{p.description}</p>
