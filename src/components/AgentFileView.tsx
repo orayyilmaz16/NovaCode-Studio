@@ -9,7 +9,7 @@ import { languageFromName, languageLabel } from '../services/lang';
 // Agent Window sağ panelinin alt bölmesi: açılan dosyalar ve farklar editöre gitmeden, salt okunur sekmelerde görünür.
 // Okuma ana süreçteki `fs:readFile` (çalışma klasörü doğrulaması) ve `git:diffFile` ile yapılır; içerik yalnız bu bilgisayarda kalır.
 
-export interface ViewTab { path: string; mode: 'file' | 'diff'; staged: boolean; changed: boolean }
+export interface ViewTab { path: string; mode: 'file' | 'diff'; staged: boolean; changed: boolean; /** GitHub deposundan (klonlamadan) salt okunur dosya: `path` yalnız benzersiz anahtar, içerik ana süreçten gelir. */ remote?: { fullName: string; path: string } }
 
 const baseName = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
 export const absOf = (root: string, p: string) => (/^([a-zA-Z]:|[\\/])/.test(p) ? p : `${root.replace(/[\\/]+$/, '')}/${p}`);
@@ -140,6 +140,11 @@ function useContent(root: string, tab: ViewTab | undefined, nonce: number): Load
     const done = (v: Loaded) => { if (live) setRes({ key, v }); };
     void (async () => {
       try {
+        if (tab.remote) {
+          const r = await api?.github?.repoFile(tab.remote.fullName, tab.remote.path);
+          if (r?.ok) return done({ kind: 'text', text: r.text });
+          return done({ kind: 'err', msg: r?.error === 'binary-file' ? t('agentWinViewBinary') : r?.error === 'file-too-large' ? t('agentWinViewTooLarge') : t('agentWinViewFail') });
+        }
         if (tab.changed && api?.gitDiffFile) {
           const r = await api.gitDiffFile(root, { path: relOf(root, tab.path), staged: tab.staged });
           if (!r.success) return done({ kind: 'err', msg: t('agentWinViewFail') });
@@ -250,14 +255,14 @@ function FilePane({ root, tab, nonce, focused, onFocus, onMode, onOpenEditor }: 
   return (
     <div className={`@container flex-1 min-w-0 min-h-0 flex flex-col ${focused ? '' : 'opacity-90'}`} onMouseDown={onFocus}>
       <div className="flex items-center gap-1 shrink-0 h-8 ps-3 pe-1.5 @max-[300px]:ps-2 border-b border-white/[0.08]">
-        <span className="flex-1 min-w-0 truncate text-[11.5px] text-zinc-500" dir="ltr" title={tab.path}>{relOf(root, tab.path)}</span>
+        <span className="flex-1 min-w-0 truncate text-[11.5px] text-zinc-500" dir="ltr" title={tab.path}>{tab.remote ? `${tab.remote.fullName}/${tab.remote.path}` : relOf(root, tab.path)}</span>
         {lang !== 'plaintext' && <span className="shrink-0 text-[11px] text-zinc-500 @max-[380px]:hidden" dir="ltr">{languageLabel(lang)}</span>}
         {tab.changed && data?.kind === 'diff' && <span className="shrink-0 text-[11px] tabular-nums @max-[340px]:hidden" dir="ltr"><span className="text-emerald-400">+{adds}</span> <span className="text-rose-400">−{dels}</span></span>}
         {tab.changed && <div className="flex items-center gap-0.5 rounded-md bg-white/[0.06] p-0.5 shrink-0">{seg('file', t('agentWinViewFile'))}{seg('diff', t('agentWinViewDiff'))}</div>}
         <button type="button" onClick={toggleWrap} aria-pressed={wrap} title={t('agentWinViewWrap')} aria-label={t('agentWinViewWrap')}
           className={`size-6 shrink-0 flex items-center justify-center rounded hover:bg-white/10 hover:text-zinc-100 motion-press ${wrap ? 'bg-white/10 text-zinc-100' : 'text-zinc-400'}`}><WrapText size={13} /></button>
-        <button type="button" onClick={onOpenEditor} title={t('agentWinViewEditor')} aria-label={t('agentWinViewEditor')}
-          className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><ExternalLink size={13} /></button>
+        {!tab.remote && <button type="button" onClick={onOpenEditor} title={t('agentWinViewEditor')} aria-label={t('agentWinViewEditor')}
+          className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><ExternalLink size={13} /></button>}
       </div>
       <div className="relative flex-1 min-h-0 bg-nv-side">
         <div ref={scroller} key={`${tab.path}|${tab.mode}`} className="aw-term-in absolute inset-0 overflow-auto">

@@ -12,14 +12,13 @@ const fmtSize = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024
 const fmtDate = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(); };
 const STATUS_CLS: Record<string, string> = { added: 'text-emerald-400', removed: 'text-rose-400', modified: 'text-amber-300', renamed: 'text-sky-300' };
 
-function Row({ e, depth, kids, open, toggle, url }: { e: Entry; depth: number; kids: Map<string, Entry[]>; open: Set<string>; toggle: (p: string) => void; url: (p: string) => string }) {
+function Row({ e, depth, kids, open, toggle, onFile }: { e: Entry; depth: number; kids: Map<string, Entry[]>; open: Set<string>; toggle: (p: string) => void; onFile: (p: string) => void }) {
   const name = e.path.split('/').pop() ?? e.path;
   const isOpen = e.dir && open.has(e.path);
   const children = e.dir ? kids.get(e.path) ?? [] : [];
-  const gh = window.electronAPI?.github;
   return (
     <>
-      <button type="button" onClick={() => (e.dir ? toggle(e.path) : void gh?.openExternal(url(e.path)))} aria-expanded={e.dir ? isOpen : undefined}
+      <button type="button" onClick={() => (e.dir ? toggle(e.path) : onFile(e.path))} aria-expanded={e.dir ? isOpen : undefined}
         title={e.dir ? e.path : `${e.path} · ${fmtSize(e.size)}`} style={{ paddingInlineStart: 8 + Math.min(depth, 8) * 12 }}
         className="w-full min-w-0 flex items-center gap-1.5 h-[22px] pe-2 text-start text-[12.5px] text-zinc-300 hover:bg-white/[0.06] motion-press">
         {e.dir ? <ChevronRight size={12} className={`shrink-0 text-zinc-500 rtl:-scale-x-100 transition-transform duration-(--dur-base) ease-(--ease-out-soft) ${isOpen ? 'rotate-90 rtl:rotate-90' : ''}`} /> : <span className="w-3 shrink-0" />}
@@ -27,7 +26,7 @@ function Row({ e, depth, kids, open, toggle, url }: { e: Entry; depth: number; k
         <span className="truncate flex-1" dir="ltr">{name}</span>
         {e.dir ? <span className="shrink-0 text-[10.5px] text-zinc-600">{children.length}</span> : <span className="shrink-0 text-[10.5px] text-zinc-500" dir="ltr">{fmtSize(e.size)}</span>}
       </button>
-      {isOpen && children.map((c) => <Row key={c.path} e={c} depth={depth + 1} kids={kids} open={open} toggle={toggle} url={url} />)}
+      {isOpen && children.map((c) => <Row key={c.path} e={c} depth={depth + 1} kids={kids} open={open} toggle={toggle} onFile={onFile} />)}
     </>
   );
 }
@@ -69,13 +68,13 @@ function CommitRow({ fullName, c, url }: { fullName: string; c: GithubRepoBrowse
   );
 }
 
-interface Props { fullName: string; onClose: () => void; onOpened: () => void; /** Klonlama yalnız ayrı Agent Window'da (ana süreç yetkisi); editördeki pencerede düğme gizli. */ canClone?: boolean }
+interface Props { /** Dosyaya tıklanınca sağdaki görüntüleyicide açılır (GitHub'a yönlendirmez). */ onOpenFile: (path: string) => void; fullName: string; onClose: () => void; onOpened: () => void; /** Klonlama yalnız ayrı Agent Window'da (ana süreç yetkisi); editördeki pencerede düğme gizli. */ canClone?: boolean }
 
 /**
  * Sağ panel: GitHub deposuna klonlamadan gözat. Klasör yapısı (dosya boyutlarıyla) ve son commit'ler (tıklayınca değişen dosyalar, +/−)
  * kullanıcının kendi token'ıyla ana süreçten gelir; yalnız bellekte tutulur. "Klonla ve aç" depoyu yerel klasör olarak açar.
  */
-export function AgentRepoPane({ fullName, onClose, onOpened, canClone }: Props) {
+export function AgentRepoPane({ fullName, onClose, onOpened, canClone, onOpenFile }: Props) {
   const gh = window.electronAPI?.github;
   const [data, setData] = useState<GithubRepoBrowse | null>(null);
   const [err, setErr] = useState('');
@@ -106,7 +105,6 @@ export function AgentRepoPane({ fullName, onClose, onOpened, canClone }: Props) 
   }, [data]);
 
   const toggle = (p: string) => setOpen((s) => { const n = new Set(s); if (n.has(p)) n.delete(p); else n.add(p); return n; });
-  const blob = (p: string) => `${data?.url ?? `https://github.com/${fullName}`}/blob/${encodeURIComponent(data?.branch ?? 'HEAD')}/${p.split('/').map(encodeURIComponent).join('/')}`;
 
   const clone = async () => {
     if (busy) return;
@@ -141,7 +139,7 @@ export function AgentRepoPane({ fullName, onClose, onOpened, canClone }: Props) 
       {!data && !err && <div className="flex items-center gap-2 px-3 py-2 text-zinc-500"><Loader2 size={13} className="animate-spin" /></div>}
       {data && view === 'files' && (
         <div className="py-1">
-          {roots.map((e) => <Row key={e.path} e={e} depth={0} kids={kids} open={open} toggle={toggle} url={blob} />)}
+          {roots.map((e) => <Row key={e.path} e={e} depth={0} kids={kids} open={open} toggle={toggle} onFile={onOpenFile} />)}
           {data.truncated && <p className="px-3 py-1 text-[11px] text-zinc-500">{t('agentWinRepoCut')}</p>}
         </div>
       )}

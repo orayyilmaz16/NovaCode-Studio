@@ -699,6 +699,7 @@ export interface ElectronBridge {
     logout: () => Promise<{ success: boolean }>;
     listRepos: (opts?: { refresh?: boolean }) => Promise<{ ok: true; repos: GithubRepo[] } | { ok: false; error: string }>;
     repoBrowse: (fullName: string) => Promise<GithubRepoBrowse | { ok: false; error: string }>;
+    repoFile: (fullName: string, path: string) => Promise<{ ok: true; text: string } | { ok: false; error: string }>;
     repoCommit: (fullName: string, sha: string) => Promise<{ ok: true; files: { name: string; status: string; add: number; del: number }[] } | { ok: false; error: string }>;
     repoInfo: (repoPath: string) => Promise<GithubRepoInfo>;
     createPr: (repoPath: string, input: { title: string; body?: string; draft?: boolean }) => Promise<{ success: boolean; url?: string; number?: number; error?: string; detail?: string }>;

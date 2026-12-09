@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Depo dosyaları Agent Window içinde açılır:** Depo görünümünde bir dosyaya tıklayınca GitHub'a yönlendirmez; dosya sağdaki görüntüleyicide sekme olarak açılır (renkli kod, satır kaydırma, bölme, sürükleyerek genişletme/daraltma). Klonlamaya gerek yok; salt okunur, en çok 1 MB, ikili dosya gösterilmez.
 - [fix] **Depo araması listenin dışında sabit:** Arama kutusu artık kaydırılan alanın içinde değil, üstünde sabit durur; yalnız depo listesi kayar, iç içe geçme olmaz.
 - [fix] **Depo arama kutusu listeyle karışmaz:** Arama sabit, düz zeminli bir şerit içinde durur; kaydırırken depo adları kutunun çevresinden görünmez.
 - [fix] **GitHub listesi kartın üstünden taşmaz:** Menü yüksekliği artık pencere yerine menüyü kırpan kartın üst kenarına göre hesaplanır; arama kutusu ve ilk depolar kırpılmaz.
@@ -27,6 +28,7 @@
 
 ### en
 
+- [feat] **Repo files open inside the Agent Window:** Clicking a file in the repo view no longer redirects to GitHub; it opens as a tab in the right-hand viewer (syntax colors, wrapping, split view, drag to widen/narrow). No clone needed; read-only, up to 1 MB, binary files are not shown.
 - [fix] **Repo search is fixed outside the scroll area:** The search box no longer lives inside the scrolling area; it stays fixed on top and only the repo list scrolls, so nothing overlaps.
 - [fix] **Repo search no longer blends with the list:** The search box sits in a fixed solid strip, so repo names no longer show around it while scrolling.
 - [fix] **GitHub list no longer overflows the card top:** Menu height is now measured to the top of the nearest clipping card instead of the window; the search box and first repos are no longer cut off.

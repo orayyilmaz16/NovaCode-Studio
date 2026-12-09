@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 09.12.2026 10:28 · fix/agent-window-hide-dock
+<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (7): `electron-preload.cjs`, `electron/git/github.cjs`, `scripts/tests/github.test.cjs`, `src/components/AgentFileView.tsx`, `src/components/AgentRepoPane.tsx`, `src/components/AgentWindow.tsx`, `src/types.ts`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
+- Durum: ✓ belgelendi
+
 ## 09.12.2026 10:22 · fix/agent-window-hide-dock
 <!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
 - Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
 - Kod (2): `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`
 - Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/i18n.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 06:54 · auto/20261207-092529
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/components/AgentWindow.tsx`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
 - Durum: ✓ belgelendi

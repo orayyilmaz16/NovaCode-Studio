@@ -236,6 +236,13 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     if (narrow()) setRight(false);
     setVact(abs); setVnonce((n) => n + 1);
   };
+  // GitHub deposundaki dosya: klonlamadan, aynı görüntüleyicide (sekme, bölme, boyutlandırma) salt okunur açılır
+  const openRemote = (fullName: string, p: string) => {
+    const key = `github://${fullName}/${p}`;
+    if (narrow()) setRight(false);
+    setVtabs((v) => (v.some((x) => x.path === key) ? v : [...v, { path: key, mode: 'file', staged: false, changed: false, remote: { fullName, path: p } }]));
+    setVact(key); setVnonce((n) => n + 1);
+  };
   // Yan sütun genişlikleri: sol kenar tutamağıyla ayarlanır, kalıcıdır, üst sınırı vardır (bkz. useResizableWidth)
   const bodyRef = useRef<HTMLDivElement>(null);
   const vres = useResizableWidth({ storageKey: VW_KEY, min: VW_MIN, cap: VW_MAX, bodyRef });
@@ -545,7 +552,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                 className="aw-vgrip hidden @4xl:block absolute inset-y-0 start-0 z-10 w-1.5 cursor-col-resize touch-none" />
               <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
               <div key={tab} className={`aw-view min-h-0 min-w-0 flex-1 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
-                {repoView && <AgentRepoPane canClone={!!standalone} fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
+                {repoView && <AgentRepoPane canClone={!!standalone} onOpenFile={(p) => openRemote(repoView, p)} fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
                 {!repoView && tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
                 {!repoView && tab === 'browser' && <BrowserPane suggested={term.url} />}
                 {!repoView && tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} onChanged={onGitChanged} />}

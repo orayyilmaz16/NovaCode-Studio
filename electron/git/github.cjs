@@ -470,6 +470,23 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
       };
     } catch (err) { return { ok: false, error: err.status === 404 || err.status === 409 ? 'empty' : 'failed' }; }
   });
+  // Depodaki tek dosyanın metni (salt okunur görüntüleyici): yol biçim doğrulamalı, varsayılan dal, en çok 1 MB, ikili dosya reddedilir; diske yazılmaz.
+  ipcMain.handle('github:repoFile', async (e, fullName, filePath) => {
+    if (!fromApp(e)) return { ok: false, error: 'forbidden' };
+    if (typeof filePath !== 'string' || !filePath || filePath.length > 400 || filePath.includes('\0') || filePath.includes('\\') || filePath.startsWith('/')
+      || filePath.split('/').some((p) => !p || p === '.' || p === '..')) return { ok: false, error: 'bad-path' };
+    const repo = await findRepo(fullName);
+    if (!repo) return { ok: false, error: 'unknown-repo' };
+    try {
+      const enc = filePath.split('/').map(encodeURIComponent).join('/');
+      const f = await api(`${repoBase(repo)}/contents/${enc}?ref=${encodeURIComponent(repo.defaultBranch || 'HEAD')}`);
+      if (!f || Array.isArray(f) || f.type !== 'file') return { ok: false, error: 'failed' };
+      if (num(f.size) > 1048576 || f.encoding !== 'base64' || typeof f.content !== 'string') return { ok: false, error: 'file-too-large' };
+      const buf = Buffer.from(f.content, 'base64');
+      if (buf.subarray(0, 8000).includes(0)) return { ok: false, error: 'binary-file' };
+      return { ok: true, text: buf.toString('utf8') };
+    } catch { return { ok: false, error: 'failed' }; }
+  });
   ipcMain.handle('github:repoCommit', async (e, fullName, sha) => {
     if (!fromApp(e) || typeof sha !== 'string' || !/^[0-9a-f]{7,40}$/.test(sha)) return { ok: false, error: 'bad-input' };
     const repo = await findRepo(fullName);
