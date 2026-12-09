@@ -213,3 +213,4 @@ Güncelleme (08.12.2026): sol şeritte Ayarlar'ın altında "Daha fazla" açıl�
 - Konum/GitHub menüsü (09.12.2026): `LocationPicker` menü `maxHeight` = düğmelerin üstündeki görünür alan (min 96 px, en çok %70 yükseklik), `resize`'da yeniden; genişlik `100vw-1rem` ile sınırlı.
 - Konum menüsü kırpma (09.12.2026): `maxHeight` artık menüyü kırpan en yakın `overflow` atasının üst kenarına göre hesaplanır (pencere üstü yerine), böylece arama kutusu kartın dışında kalmaz.
 - Depo arama (09.12.2026): `.repo-search` sticky şerit `bg-zinc-900` tam genişlik (eski `mx-2 my-1` boşluğundan liste görünüyordu).
+- Depo arama v2 (09.12.2026): `MENU_REPO` flex sütun; `.repo-search` kaydırma dışında sabit, `.repo-list` kayar (sticky + dolgu boşluğu iç içe geçiyordu).

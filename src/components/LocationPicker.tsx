@@ -147,6 +147,8 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
   const BTN = 'inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 border-zinc-700/80 bg-nv-input/50 px-3 h-8 text-[12px] text-zinc-400 hover:text-zinc-200 motion-press';
   const toggle = (k: 'env' | 'folder' | 'repo') => setMenuKind((v) => (v === k ? null : k));
   const MENU = 'absolute start-0 bottom-full mb-1 z-40 w-[min(320px,calc(100vw-1rem))] max-h-[45vh] overflow-y-auto overscroll-contain rounded-lg border border-zinc-700 bg-zinc-900 float-card py-1';
+  // Depo menüsünde arama kutusu kaydırmanın DIŞINDA sabittir (iç içe geçme yok); yalnız liste kayar
+  const MENU_REPO = MENU.replace('overflow-y-auto', 'overflow-hidden flex flex-col').replace(' py-1', '');
 
   return (
     <div ref={wrap} className="relative mb-[-1px] ms-2 flex max-w-[calc(100%-1rem)] items-end gap-1">
@@ -165,7 +167,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
         </button>
       )}
       {menuKind && (
-        <div ref={menu} role="menu" onKeyDown={onMenuKey} className={MENU} style={{ maxHeight: menuMax }}>
+        <div ref={menu} role="menu" onKeyDown={onMenuKey} className={menuKind === 'repo' ? MENU_REPO : MENU} style={{ maxHeight: menuMax }}>
           {menuKind === 'repo' ? (
             <>
           {!auth.connected ? (
@@ -176,10 +178,11 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
             )
           ) : (
             <>
-              <div className="repo-search sticky top-0 z-10 bg-zinc-900 px-2 py-1 border-b border-zinc-800"><label className="flex items-center gap-1.5 h-7 px-2 rounded-md bg-zinc-800 focus-within:bg-zinc-700 text-zinc-400">
+              <div className="repo-search shrink-0 bg-zinc-900 px-2 py-1.5 border-b border-zinc-800"><label className="flex items-center gap-1.5 h-7 px-2 rounded-md bg-zinc-800 focus-within:bg-zinc-700 text-zinc-400">
                 <Search size={12} className="shrink-0" />
                 <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.stopPropagation()} placeholder={t('agentWinGhSearch')} aria-label={t('agentWinGhSearch')} maxLength={80} className="flex-1 min-w-0 bg-transparent outline-none text-[12px] text-zinc-100 placeholder:text-zinc-500" />
               </label></div>
+              <div className="repo-list min-h-0 flex-1 overflow-y-auto overscroll-contain py-1">
               {repoFail && <p role="alert" className="px-2.5 py-1 text-[11.5px] text-rose-300">{t('agentWinGhErrList')}</p>}
               {repoErr && <p role="alert" className="px-2.5 py-1 text-[11.5px] text-rose-300">{repoErr}</p>}
               {repos === null && !repoFail ? <div className="flex items-center gap-2 px-2.5 h-8 text-zinc-500"><Loader2 size={12} className="animate-spin" /></div>
@@ -190,6 +193,7 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
                     <span className="truncate" dir="ltr">{r.fullName}</span>
                   </button>
                 ))}
+              </div>
             </>
           )}
             </>

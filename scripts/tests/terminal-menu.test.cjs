@@ -181,7 +181,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
 
   {
     const lp2 = read('src/components/LocationPicker.tsx');
-    ok(lp2.includes('repo-search sticky top-0 z-10 bg-zinc-900'), 'depo arama: sabit, düz zeminli şerit (liste altından görünmez)');
+    ok(lp2.includes('repo-search shrink-0 bg-zinc-900') && lp2.includes('repo-list min-h-0 flex-1 overflow-y-auto') && lp2.includes('MENU_REPO'), 'depo arama: kaydırmanın dışında sabit, yalnız liste kayar');
   }
 
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');

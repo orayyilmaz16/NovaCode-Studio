@@ -4,6 +4,7 @@
 
 ### tr
 
+- [fix] **Depo araması listenin dışında sabit:** Arama kutusu artık kaydırılan alanın içinde değil, üstünde sabit durur; yalnız depo listesi kayar, iç içe geçme olmaz.
 - [fix] **Depo arama kutusu listeyle karışmaz:** Arama sabit, düz zeminli bir şerit içinde durur; kaydırırken depo adları kutunun çevresinden görünmez.
 - [fix] **GitHub listesi kartın üstünden taşmaz:** Menü yüksekliği artık pencere yerine menüyü kırpan kartın üst kenarına göre hesaplanır; arama kutusu ve ilk depolar kırpılmaz.
 - [fix] **GitHub depo listesi ve konum menüleri pencereye sığar:** Menü yüksekliği düğmelerin üstündeki görünür alana göre hesaplanır, pencere değişince yeniden sığar; uzun depo listesi üstten taşmaz, içeride kayar.
@@ -26,6 +27,7 @@
 
 ### en
 
+- [fix] **Repo search is fixed outside the scroll area:** The search box no longer lives inside the scrolling area; it stays fixed on top and only the repo list scrolls, so nothing overlaps.
 - [fix] **Repo search no longer blends with the list:** The search box sits in a fixed solid strip, so repo names no longer show around it while scrolling.
 - [fix] **GitHub list no longer overflows the card top:** Menu height is now measured to the top of the nearest clipping card instead of the window; the search box and first repos are no longer cut off.
 - [fix] **GitHub repo list and location menus fit the window:** Menu height follows the visible space above the buttons and refits on resize; a long repo list no longer overflows the top and scrolls internally.
