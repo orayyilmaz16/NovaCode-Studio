@@ -4,13 +4,19 @@
 
 ### tr
 
-- [improve] **Klasörler ve GitHub tek menüde:** Sohbetteki ayrı GitHub sekmesi kalktı; depoların klasör menüsünde, klasörlerin altında listelenir.
-- [improve] **Kategorili, aranabilir menü:** Klasörler ile GitHub depoları (özel, herkese açık, fork) açılır-kapanır kategorilerde, kademeli giriş animasyonuyla gelir. Üstteki sabit arama kutusu hem klasörlerde hem depolarda arar.
-
 ### en
 
-- [improve] **Folders and GitHub in one menu:** The separate GitHub tab in chat is gone; your repos now sit under your folders in the folder menu.
-- [improve] **Categorized, searchable menu:** Folders and GitHub repos (private, public, forks) appear in collapsible categories with a staggered entrance. A fixed search box at the top searches both folders and repos.
+## 1.23.4 - 09.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Klasörler ve GitHub tek menüde:** Sohbetteki ayrı GitHub sekmesi kalktı; depoların klasör menüsünde, klasörlerin altında listelenir.
+- **Kategorili, aranabilir menü:** Klasörler ile GitHub depoları (özel, herkese açık, fork) açılır-kapanır kategorilerde, kademeli giriş animasyonuyla gelir. Üstteki sabit arama kutusu hem klasörlerde hem depolarda arar.
+
+### English
+#### Improvements
+- **Folders and GitHub in one menu:** The separate GitHub tab in chat is gone; your repos now sit under your folders in the folder menu.
+- **Categorized, searchable menu:** Folders and GitHub repos (private, public, forks) appear in collapsible categories with a staggered entrance. A fixed search box at the top searches both folders and repos.
 
 ## 1.23.3 - 09.12.2026
 <!-- level: patch -->
