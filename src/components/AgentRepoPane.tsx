@@ -68,6 +68,10 @@ function CommitRow({ fullName, c, url }: { fullName: string; c: GithubRepoBrowse
   );
 }
 
+/** Açık klasörler ve sekme; panel kapanıp açılsa da Agent Window kapanana dek yaşar (yalnız bellekte). */
+const paneMemo = new Map<string, { open: Set<string>; view: 'files' | 'commits' }>();
+export const clearRepoPaneMemo = () => paneMemo.clear();
+
 interface Props { /** Dosyaya tıklanınca sağdaki görüntüleyicide açılır (GitHub'a yönlendirmez). */ onOpenFile: (path: string) => void; fullName: string; onClose: () => void; onOpened: () => void; /** Klonlama yalnız ayrı Agent Window'da (ana süreç yetkisi); editördeki pencerede düğme gizli. */ canClone?: boolean }
 
 /**
@@ -78,13 +82,17 @@ export function AgentRepoPane({ fullName, onClose, onOpened, canClone, onOpenFil
   const gh = window.electronAPI?.github;
   const [data, setData] = useState<GithubRepoBrowse | null>(null);
   const [err, setErr] = useState('');
-  const [view, setView] = useState<'files' | 'commits'>('commits');
-  const [open, setOpen] = useState<Set<string>>(new Set());
+  const [view, setViewState] = useState<'files' | 'commits'>(() => paneMemo.get(fullName)?.view ?? 'commits');
+  const [open, setOpenState] = useState<Set<string>>(() => paneMemo.get(fullName)?.open ?? new Set());
   const [busy, setBusy] = useState(false);
+  const remember = (o: Set<string>, v: 'files' | 'commits') => { paneMemo.set(fullName, { open: o, view: v }); };
+  const setView = (v: 'files' | 'commits') => { setViewState(v); remember(open, v); };
 
   useEffect(() => {
     let live = true;
-    setData(null); setErr(''); setOpen(new Set());
+    // Klasör/sekme durumu pencere açık kaldıkça (kenar çubuğu değişse de) korunur; yalnız depo değişince o deponun kaydı gelir.
+    const m = paneMemo.get(fullName);
+    setData(null); setErr(''); setOpenState(m?.open ?? new Set()); setViewState(m?.view ?? 'commits');
     if (!gh) { setErr(t('agentWinRepoErr')); return; }
     void gh.repoBrowse(fullName).then((r) => {
       if (!live) return;
@@ -104,7 +112,7 @@ export function AgentRepoPane({ fullName, onClose, onOpened, canClone, onOpenFil
     return { roots: top, kids: m };
   }, [data]);
 
-  const toggle = (p: string) => setOpen((s) => { const n = new Set(s); if (n.has(p)) n.delete(p); else n.add(p); return n; });
+  const toggle = (p: string) => { const n = new Set(open); if (n.has(p)) n.delete(p); else n.add(p); setOpenState(n); remember(n, view); };
 
   const clone = async () => {
     if (busy) return;
