@@ -1075,7 +1075,7 @@ function registerDeferredModules() {
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   const { McpOAuth } = require('./electron/mcp/mcp-oauth.cjs');
   const oauth = new McpOAuth({ openUrl: async (u) => openExternalSafe(u), store: require('./electron/mcp/mcp-store.cjs').createStore({ app, safeStorage }) });
-  mcpManager = require('./electron/mcp/mcp.cjs').register({ ipcMain, getWindow: aiWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth, sample: (r) => aiModule.sampleOnce(r), sampleVision: () => aiModule.sampleVision(), pickDir: async () => { const w = aiWindow(); const r = await dialog.showOpenDialog(w && !w.isDestroyed() ? w : undefined, { properties: ['openDirectory'] }); return r.canceled || !r.filePaths[0] ? null : r.filePaths[0]; } });
+  mcpManager = require('./electron/mcp/mcp.cjs').register({ ipcMain, getWindow: aiWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth, sample: (r) => aiModule.sampleOnce(r), sampleVision: () => aiModule.sampleVision() });
   mcpManager.reload();
   mcpManager.startAll().catch(() => {}); // kullanıcı + güvenilen çalışma klasörü sunucuları; hata biri diğerini durdurmaz
   perf.mark('deferred-core-loaded');

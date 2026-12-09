@@ -1,12 +1,11 @@
 import { setActiveRepo } from '../services/agentActiveRepo';
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, Plug, PlugZap, Puzzle,
+  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, Plug, PlugZap,
   RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
-import { AgentPlugins } from './AgentPlugins';
 import { GithubProfileButton } from './GithubProfile';
 import { AgentRepoPane, clearRepoPaneMemo } from './AgentRepoPane';
 import { useResizableWidth } from '../services/useResizableWidth';
@@ -22,11 +21,9 @@ import { CATS, type Cat } from './customizationCats';
 import { useCustomCounts, useScan } from '../services/useCustomizations';
 const RemoteDialog = lazy(() => import('./RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
 const GithubProfileWindow = lazy(() => import('./GithubProfileWindow').then((m) => ({ default: m.GithubProfileWindow })));
-const ConnectorsPage = lazy(() => import('./ConnectorsPage').then((m) => ({ default: m.ConnectorsPage })));
 const McpWindow = lazy(() => import('./McpWindow').then((m) => ({ default: m.McpWindow })));
 const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
-import { allPlugins, cfgOf, getPluginState, subscribePlugins } from '../services/agentPlugins';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextCustom';
@@ -326,10 +323,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     return () => window.removeEventListener('nova:ai-session-state', h);
   }, []);
   const showHero = !hasChat || emptyActive;
-  const [view, setView] = useState<'chat' | 'plugins' | 'connectors' | 'auto'>('chat');
-  const plugins = useSyncExternalStore(subscribePlugins, getPluginState, getPluginState);
+  const [view, setView] = useState<'chat' | 'auto'>('chat');
   const connOn = servers.filter((s) => s.source === 'user' && s.state === 'ready').length;
-  const pluginOn = allPlugins(plugins).filter((p) => cfgOf(plugins, p.id).enabled).length;
 
   const runServer = (id: string, state: string) => {
     const api = window.electronAPI?.mcp;
@@ -470,11 +465,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                   <p className="flex items-start gap-1.5 text-zinc-500"><ShieldCheck size={12} className="mt-0.5 shrink-0 text-emerald-400" />{t('agentWinLocal')}</p>
                 </div>
               )}
-              <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'plugins' ? 'chat' : 'plugins')); }} aria-pressed={view === 'plugins'} className={`${navBtn} ${view === 'plugins' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
-                <Puzzle size={14} className={view === 'plugins' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinPlugins')}</span>{pluginOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{pluginOn}</span>}
-              </button>
-              <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'connectors' ? 'chat' : 'connectors')); }} aria-pressed={view === 'connectors'} className={`${navBtn} ${view === 'connectors' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
-                <Plug size={14} className={view === 'connectors' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('cnTitle')}</span>{connOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-emerald-500/20 text-emerald-200 tabular-nums">{connOn}</span>}
+              <button type="button" onClick={() => { afterNav(); window.dispatchEvent(new Event('nova:connectors')); }} className={navBtn}>
+                <Plug size={14} className="text-zinc-500" /><span className="flex-1 truncate text-start">{t('cnWinTitle')}</span>{connOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-emerald-500/20 text-emerald-200 tabular-nums">{connOn}</span>}
               </button>
               <div className="flex items-center gap-0.5">
                 <button type="button" onClick={() => setMcpListOpen((v) => { save(MCP_KEY, !v); return !v; })} aria-expanded={mcpListOpen} aria-controls="aw-mcp" className={`${navBtn} flex-1 min-w-0`}>
@@ -527,8 +519,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
           <div className="flex flex-1 min-w-0 min-h-0">
           {/* Orta: karşılama + sohbet */}
           <main className="aw-main aw-card aw-card-in flex-1 min-w-0 min-h-0 flex flex-col">
-            {view === 'connectors' && <div className="aw-view flex-1 min-h-0 flex flex-col"><Suspense fallback={null}><ConnectorsPage onClose={() => setView('chat')} /></Suspense></div>}
-            {view === 'plugins' && <div className="aw-view flex-1 min-h-0 flex flex-col"><AgentPlugins root={rootPath} onClose={() => setView('chat')} /></div>}
             {view === 'auto' && (
               <div className="aw-view flex-1 min-h-0 flex flex-col">
                 <div className="flex items-center h-10 ps-4 pe-2 shrink-0 border-b border-white/[0.08]"><Timer size={15} className="text-zinc-400" /><h2 className="ms-2 flex-1 truncate text-[13px] font-medium text-zinc-100">{t('agentWinAutomations')}</h2><button type="button" onClick={() => setView('chat')} title={t('wcClose')} aria-label={t('wcClose')} className={iconBtn}><X size={15} /></button></div>

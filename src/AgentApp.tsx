@@ -4,6 +4,7 @@ import { AIAssistant } from './components/AIAssistant';
 
 import { t } from './i18n/uiText';
 import { TunnelHost } from './components/TunnelHost';
+import { ConnectorsHost } from './components/ConnectorsHost';
 import './i18n/uiTextAgentWin';
 import type { FileItem, GitStatus } from './types';
 
@@ -89,6 +90,7 @@ export default function AgentApp() {
       />
     </AgentWindow>
     <TunnelHost />
+    <ConnectorsHost />
     </>
   );
 }

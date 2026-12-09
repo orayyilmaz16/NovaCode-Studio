@@ -1,4 +1,4 @@
-// Bağlayıcılar sayfası metinleri (8 dil). Sayfa ile birlikte gecikmeli yüklenir.
+// Bağlayıcılar ve eklentiler penceresi metinleri (8 dil). Pencere ile birlikte gecikmeli yüklenir.
 import { registerTexts, type UiLang } from './uiText';
 
 type Dict = Record<UiLang, string>;
@@ -14,7 +14,7 @@ export const CONNECTORS_TEXT = {
     tr: "Bağlayıcılar", en: "Connectors", de: "Konnektoren", ru: "Коннекторы", ar: "الموصّلات", es: "Conectores", fr: "Connecteurs", az: "Konnektorlar",
   },
   cnTabPlg: {
-    tr: "Plugin'ler", en: "Plugins", de: "Plugins", ru: "Плагины", ar: "الإضافات", es: "Plugins", fr: "Plugins", az: "Plaginlər",
+    tr: "Eklentiler", en: "Plugins", de: "Plugins", ru: "Плагины", ar: "الإضافات", es: "Plugins", fr: "Plugins", az: "Plaginlər",
   },
   cnSearch: {
     tr: "Bağlayıcı ara", en: "Search connectors", de: "Konnektoren suchen", ru: "Поиск коннекторов", ar: "ابحث في الموصّلات", es: "Buscar conectores", fr: "Rechercher des connecteurs", az: "Konnektor axtar",
@@ -103,29 +103,11 @@ export const CONNECTORS_TEXT = {
   cnErrFail: {
     tr: "Bağlanılamadı", en: "Could not connect", de: "Verbindung fehlgeschlagen", ru: "Не удалось подключиться", ar: "تعذّر الاتصال", es: "No se pudo conectar", fr: "Connexion impossible", az: "Qoşulmaq alınmadı",
   },
-  cnPlgTitle: {
-    tr: "Claude uyumlu plugin klasörü", en: "Claude-compatible plugin folder", de: "Claude-kompatibler Plugin-Ordner", ru: "Папка плагина, совместимого с Claude", ar: "مجلد إضافة متوافق مع Claude", es: "Carpeta de plugin compatible con Claude", fr: "Dossier de plugin compatible Claude", az: "Claude ilə uyğun plagin qovluğu",
-  },
-  cnPlgHint: {
-    tr: "Klasördeki .claude-plugin/plugin.json okunur; içindeki uzak (https) MCP sunucuları bağlayıcı olarak eklenir. Yerel komutlar ve gizli değer taşıyanlar eklenmez.", en: "The folder's .claude-plugin/plugin.json is read; its remote (https) MCP servers are added as connectors. Local commands and servers holding secrets are not added.", de: "Die .claude-plugin/plugin.json des Ordners wird gelesen; die Remote-MCP-Server (https) werden als Konnektoren hinzugefügt. Lokale Befehle und Server mit Geheimnissen werden nicht hinzugefügt.", ru: "Читается .claude-plugin/plugin.json из папки; удалённые MCP-серверы (https) добавляются как коннекторы. Локальные команды и серверы с секретами не добавляются.", ar: "تُقرأ .claude-plugin/plugin.json في المجلد؛ وتُضاف خوادم MCP البعيدة (https) كموصّلات. لا تُضاف الأوامر المحلية ولا الخوادم التي تحتوي أسراراً.", es: "Se lee .claude-plugin/plugin.json de la carpeta; sus servidores MCP remotos (https) se añaden como conectores. No se añaden comandos locales ni servidores con secretos.", fr: "Le fichier .claude-plugin/plugin.json du dossier est lu ; ses serveurs MCP distants (https) sont ajoutés comme connecteurs. Les commandes locales et serveurs avec secrets ne sont pas ajoutés.", az: "Qovluqdakı .claude-plugin/plugin.json oxunur; uzaq (https) MCP serverləri konnektor kimi əlavə olunur. Yerli əmrlər və sirr daşıyan serverlər əlavə olunmur.",
-  },
-  cnPlgPick: {
-    tr: "Klasör seç ve tara", en: "Choose folder and scan", de: "Ordner wählen und scannen", ru: "Выбрать папку и сканировать", ar: "اختر مجلداً وافحصه", es: "Elegir carpeta y escanear", fr: "Choisir un dossier et analyser", az: "Qovluq seç və tara",
-  },
   cnPlgAdd: {
     tr: "{n} sunucuyu ekle", en: "Add {n} server(s)", de: "{n} Server hinzufügen", ru: "Добавить серверов: {n}", ar: "إضافة {n} خادم", es: "Añadir {n} servidor(es)", fr: "Ajouter {n} serveur(s)", az: "{n} serveri əlavə et",
   },
   cnPlgAdded: {
     tr: "{n} sunucu eklendi; Bağlayıcılar sekmesinden bağlan", en: "{n} server(s) added; connect them in the Connectors tab", de: "{n} Server hinzugefügt; im Tab Konnektoren verbinden", ru: "Добавлено серверов: {n}; подключи их на вкладке «Коннекторы»", ar: "تمت إضافة {n} خادم؛ اتصل بها من تبويب الموصّلات", es: "{n} servidor(es) añadido(s); conéctalos en la pestaña Conectores", fr: "{n} serveur(s) ajouté(s) ; connecte-les dans l'onglet Connecteurs", az: "{n} server əlavə olundu; Konnektorlar tabından qoşul",
-  },
-  cnPlgEmpty: {
-    tr: "Eklenebilir uzak sunucu yok", en: "No remote servers to add", de: "Keine Remote-Server zum Hinzufügen", ru: "Нет удалённых серверов для добавления", ar: "لا توجد خوادم بعيدة للإضافة", es: "No hay servidores remotos que añadir", fr: "Aucun serveur distant à ajouter", az: "Əlavə ediləcək uzaq server yoxdur",
-  },
-  cnPlgNo: {
-    tr: "Bu klasörde .claude-plugin/plugin.json yok", en: "No .claude-plugin/plugin.json in this folder", de: "Keine .claude-plugin/plugin.json in diesem Ordner", ru: "В этой папке нет .claude-plugin/plugin.json", ar: "لا يوجد .claude-plugin/plugin.json في هذا المجلد", es: "No hay .claude-plugin/plugin.json en esta carpeta", fr: "Pas de .claude-plugin/plugin.json dans ce dossier", az: "Bu qovluqda .claude-plugin/plugin.json yoxdur",
-  },
-  cnPlgErr: {
-    tr: "Plugin okunamadı", en: "Could not read the plugin", de: "Plugin konnte nicht gelesen werden", ru: "Не удалось прочитать плагин", ar: "تعذّرت قراءة الإضافة", es: "No se pudo leer el plugin", fr: "Impossible de lire le plugin", az: "Plagin oxuna bilmədi",
   },
   cnSkipCommand: {
     tr: "yerel komut, eklenmez", en: "local command, not added", de: "lokaler Befehl, nicht hinzugefügt", ru: "локальная команда, не добавлена", ar: "أمر محلي، لم يُضف", es: "comando local, no se añade", fr: "commande locale, non ajoutée", az: "yerli əmr, əlavə olunmur",
@@ -138,6 +120,114 @@ export const CONNECTORS_TEXT = {
   },
   cnSkipShape: {
     tr: "geçersiz tanım", en: "invalid definition", de: "ungültige Definition", ru: "неверное описание", ar: "تعريف غير صالح", es: "definición no válida", fr: "définition invalide", az: "yanlış təsvir",
+  },
+  cnWinTitle: {
+    tr: "Bağlayıcılar ve eklentiler", en: "Connectors & plugins", de: "Konnektoren & Plugins", ru: "Коннекторы и плагины", ar: "الموصّلات والإضافات", es: "Conectores y plugins", fr: "Connecteurs et plugins", az: "Konnektorlar və plaginlər",
+  },
+  cnSubPlg: {
+    tr: "Claude uyumlu pazaryerlerinden canlı gelen eklentiler; uzak MCP sunucuları bağlayıcı olarak eklenir.", en: "Plugins streamed live from Claude-compatible marketplaces; their remote MCP servers are added as connectors.", de: "Live aus Claude-kompatiblen Marktplätzen geladene Plugins; deren Remote-MCP-Server werden als Konnektoren hinzugefügt.", ru: "Плагины, загружаемые в реальном времени из совместимых с Claude маркетплейсов; их удалённые MCP-серверы добавляются как коннекторы.", ar: "إضافات تُجلب مباشرةً من أسواق متوافقة مع Claude؛ وتُضاف خوادم MCP البعيدة الخاصة بها كموصّلات.", es: "Plugins cargados en vivo desde marketplaces compatibles con Claude; sus servidores MCP remotos se añaden como conectores.", fr: "Plugins chargés en direct depuis des marketplaces compatibles Claude ; leurs serveurs MCP distants sont ajoutés comme connecteurs.", az: "Claude ilə uyğun marketplace-lərdən canlı gələn plaginlər; onların uzaq MCP serverləri konnektor kimi əlavə olunur.",
+  },
+  cnSearchPlg: {
+    tr: "Eklenti ara", en: "Search plugins", de: "Plugins suchen", ru: "Поиск плагинов", ar: "ابحث في الإضافات", es: "Buscar plugins", fr: "Rechercher des plugins", az: "Plagin axtar",
+  },
+  cnMarket: {
+    tr: "Pazaryeri", en: "Marketplace", de: "Marktplatz", ru: "Маркетплейс", ar: "السوق", es: "Marketplace", fr: "Marketplace", az: "Marketplace",
+  },
+  cnMarketAdd: {
+    tr: "Pazaryeri ekle (sahip/depo)", en: "Add marketplace (owner/repo)", de: "Marktplatz hinzufügen (Inhaber/Repo)", ru: "Добавить маркетплейс (владелец/репозиторий)", ar: "إضافة سوق (المالك/المستودع)", es: "Añadir marketplace (propietario/repo)", fr: "Ajouter un marketplace (propriétaire/dépôt)", az: "Marketplace əlavə et (sahib/depo)",
+  },
+  cnMarketBad: {
+    tr: "Geçersiz: sahip/depo biçiminde yaz", en: "Invalid: use the owner/repo format", de: "Ungültig: im Format Inhaber/Repo eingeben", ru: "Неверно: используй формат владелец/репозиторий", ar: "غير صالح: اكتب بصيغة المالك/المستودع", es: "No válido: usa el formato propietario/repo", fr: "Invalide : utilise le format propriétaire/dépôt", az: "Yanlışdır: sahib/depo formatında yaz",
+  },
+  cnMarketErr: {
+    tr: "Pazaryeri okunamadı: depo yok, .claude-plugin/marketplace.json yok ya da GitHub istek sınırı doldu", en: "Could not read the marketplace: no such repo, no .claude-plugin/marketplace.json, or GitHub's rate limit was reached", de: "Marktplatz nicht lesbar: Repo fehlt, keine .claude-plugin/marketplace.json oder GitHub-Limit erreicht", ru: "Не удалось прочитать маркетплейс: нет репозитория, нет .claude-plugin/marketplace.json или исчерпан лимит GitHub", ar: "تعذّرت قراءة السوق: لا يوجد المستودع أو الملف .claude-plugin/marketplace.json أو بلغ حد طلبات GitHub", es: "No se pudo leer el marketplace: el repo no existe, falta .claude-plugin/marketplace.json o se alcanzó el límite de GitHub", fr: "Impossible de lire le marketplace : dépôt absent, pas de .claude-plugin/marketplace.json ou limite GitHub atteinte", az: "Marketplace oxuna bilmədi: depo yoxdur, .claude-plugin/marketplace.json yoxdur və ya GitHub limiti dolub",
+  },
+  cnMarketRemove: {
+    tr: "Pazaryerini kaldır", en: "Remove marketplace", de: "Marktplatz entfernen", ru: "Удалить маркетплейс", ar: "إزالة السوق", es: "Quitar marketplace", fr: "Retirer le marketplace", az: "Marketplace-i sil",
+  },
+  cnMore: {
+    tr: "Daha fazla göster", en: "Show more", de: "Mehr anzeigen", ru: "Показать ещё", ar: "عرض المزيد", es: "Mostrar más", fr: "Afficher plus", az: "Daha çox göstər",
+  },
+  cnAddPlg: {
+    tr: "Ekle", en: "Add", de: "Hinzufügen", ru: "Добавить", ar: "إضافة", es: "Añadir", fr: "Ajouter", az: "Əlavə et",
+  },
+  cnAdded: {
+    tr: "Eklendi", en: "Added", de: "Hinzugefügt", ru: "Добавлено", ar: "تمت الإضافة", es: "Añadido", fr: "Ajouté", az: "Əlavə olunub",
+  },
+  cnResolving: {
+    tr: "Kontrol ediliyor…", en: "Checking…", de: "Prüfe…", ru: "Проверка…", ar: "جارٍ الفحص…", es: "Comprobando…", fr: "Vérification…", az: "Yoxlanılır…",
+  },
+  cnPlgNoServers: {
+    tr: "Bu eklenti uzak MCP sunucusu içermiyor. Komut, beceri ve kanca eklentileri bu uygulamada kullanılamaz.", en: "This plugin has no remote MCP server. Command, skill and hook plugins can't be used in this app.", de: "Dieses Plugin enthält keinen Remote-MCP-Server. Befehls-, Skill- und Hook-Plugins sind in dieser App nicht nutzbar.", ru: "В этом плагине нет удалённого MCP-сервера. Плагины с командами, навыками и хуками в этом приложении недоступны.", ar: "لا تحتوي هذه الإضافة على خادم MCP بعيد. لا يمكن استخدام إضافات الأوامر والمهارات والخطافات في هذا التطبيق.", es: "Este plugin no incluye un servidor MCP remoto. Los plugins de comandos, skills y hooks no se pueden usar en esta app.", fr: "Ce plugin n'inclut pas de serveur MCP distant. Les plugins de commandes, skills et hooks ne sont pas utilisables dans cette application.", az: "Bu plaginin uzaq MCP serveri yoxdur. Əmr, bacarıq və hook plaginləri bu tətbiqdə istifadə oluna bilməz.",
+  },
+  cnPlgUnsupported: {
+    tr: "Eklentinin kaynağı GitHub dışında: desteklenmiyor", en: "The plugin's source is not on GitHub: not supported", de: "Die Quelle des Plugins liegt nicht auf GitHub: nicht unterstützt", ru: "Источник плагина не на GitHub: не поддерживается", ar: "مصدر الإضافة ليس على GitHub: غير مدعوم", es: "El origen del plugin no está en GitHub: no compatible", fr: "La source du plugin n'est pas sur GitHub : non pris en charge", az: "Plaginin mənbəyi GitHub-da deyil: dəstəklənmir",
+  },
+  cnPlgRate: {
+    tr: "GitHub istek sınırı doldu, biraz sonra dene", en: "GitHub's rate limit was reached, try again later", de: "GitHub-Anfragelimit erreicht, versuche es später erneut", ru: "Достигнут лимит запросов GitHub, попробуй позже", ar: "بلغ حد طلبات GitHub، حاول لاحقاً", es: "Se alcanzó el límite de GitHub, inténtalo más tarde", fr: "Limite de requêtes GitHub atteinte, réessaie plus tard", az: "GitHub sorğu limiti dolub, bir az sonra yenə sına",
+  },
+  cnAbout: {
+    tr: "Hakkında", en: "About", de: "Info", ru: "О сервисе", ar: "نبذة", es: "Acerca de", fr: "À propos", az: "Haqqında",
+  },
+  cnSite: {
+    tr: "Resmi site", en: "Official site", de: "Offizielle Website", ru: "Официальный сайт", ar: "الموقع الرسمي", es: "Sitio oficial", fr: "Site officiel", az: "Rəsmi sayt",
+  },
+  cnServer: {
+    tr: "Sunucu", en: "Server", de: "Server", ru: "Сервер", ar: "الخادم", es: "Servidor", fr: "Serveur", az: "Server",
+  },
+  cnToolsTitle: {
+    tr: "Araçlar", en: "Tools", de: "Tools", ru: "Инструменты", ar: "الأدوات", es: "Herramientas", fr: "Outils", az: "Alətlər",
+  },
+  cnToolsHint: {
+    tr: "Bağlanınca ajanın kullanabileceği araçlar burada listelenir.", en: "Once connected, the tools the agent can use are listed here.", de: "Nach dem Verbinden erscheinen hier die Tools, die der Agent nutzen kann.", ru: "После подключения здесь появятся инструменты, доступные агенту.", ar: "بعد الاتصال تُعرض هنا الأدوات التي يستطيع الوكيل استخدامها.", es: "Una vez conectado, aquí aparecen las herramientas que puede usar el agente.", fr: "Une fois connecté, les outils que l'agent peut utiliser apparaissent ici.", az: "Qoşulduqdan sonra agentin istifadə edə biləcəyi alətlər burada göstərilir.",
+  },
+  cnAuthor: {
+    tr: "Yazar", en: "Author", de: "Autor", ru: "Автор", ar: "المؤلف", es: "Autor", fr: "Auteur", az: "Müəllif",
+  },
+  cnPcSecurity: {
+    tr: "Güvenlik", en: "Security", de: "Sicherheit", ru: "Безопасность", ar: "الأمان", es: "Seguridad", fr: "Sécurité", az: "Təhlükəsizlik",
+  },
+  cnPcDesign: {
+    tr: "Tasarım", en: "Design", de: "Design", ru: "Дизайн", ar: "التصميم", es: "Diseño", fr: "Design", az: "Dizayn",
+  },
+  cnPcDevelopment: {
+    tr: "Geliştirme", en: "Development", de: "Entwicklung", ru: "Разработка", ar: "التطوير", es: "Desarrollo", fr: "Développement", az: "Hazırlama",
+  },
+  cnPcProductivity: {
+    tr: "Verimlilik", en: "Productivity", de: "Produktivität", ru: "Продуктивность", ar: "الإنتاجية", es: "Productividad", fr: "Productivité", az: "Məhsuldarlıq",
+  },
+  cnPcDatabase: {
+    tr: "Veritabanı", en: "Database", de: "Datenbank", ru: "База данных", ar: "قاعدة البيانات", es: "Base de datos", fr: "Base de données", az: "Verilənlər bazası",
+  },
+  cnPcLocation: {
+    tr: "Konum", en: "Location", de: "Standort", ru: "Местоположение", ar: "الموقع", es: "Ubicación", fr: "Localisation", az: "Məkan",
+  },
+  cnPcMonitoring: {
+    tr: "İzleme", en: "Monitoring", de: "Monitoring", ru: "Мониторинг", ar: "المراقبة", es: "Monitoreo", fr: "Supervision", az: "Monitorinq",
+  },
+  cnPcMigration: {
+    tr: "Taşıma", en: "Migration", de: "Migration", ru: "Миграция", ar: "الترحيل", es: "Migración", fr: "Migration", az: "Miqrasiya",
+  },
+  cnPcDeployment: {
+    tr: "Dağıtım", en: "Deployment", de: "Bereitstellung", ru: "Развёртывание", ar: "النشر", es: "Despliegue", fr: "Déploiement", az: "Yerləşdirmə",
+  },
+  cnPcAutomation: {
+    tr: "Otomasyon", en: "Automation", de: "Automatisierung", ru: "Автоматизация", ar: "الأتمتة", es: "Automatización", fr: "Automatisation", az: "Avtomatlaşdırma",
+  },
+  cnPcLearning: {
+    tr: "Öğrenme", en: "Learning", de: "Lernen", ru: "Обучение", ar: "التعلم", es: "Aprendizaje", fr: "Apprentissage", az: "Öyrənmə",
+  },
+  cnPcTesting: {
+    tr: "Test", en: "Testing", de: "Testen", ru: "Тестирование", ar: "الاختبار", es: "Pruebas", fr: "Tests", az: "Test",
+  },
+  cnPcMath: {
+    tr: "Matematik", en: "Math", de: "Mathematik", ru: "Математика", ar: "الرياضيات", es: "Matemáticas", fr: "Mathématiques", az: "Riyaziyyat",
+  },
+  cnPcOther: {
+    tr: "Diğer", en: "Other", de: "Sonstige", ru: "Другое", ar: "أخرى", es: "Otros", fr: "Autres", az: "Digər",
+  },
+  cnLoading: {
+    tr: "Yükleniyor…", en: "Loading…", de: "Lädt…", ru: "Загрузка…", ar: "جارٍ التحميل…", es: "Cargando…", fr: "Chargement…", az: "Yüklənir…",
   },
 } satisfies Record<string, Dict>;
 

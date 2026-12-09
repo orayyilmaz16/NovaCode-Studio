@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { FileItem } from '../types';
 import { getMcpServers, subscribeMcp } from './mcpStore';
-import { allPlugins, cfgOf, getPluginState, subscribePlugins } from './agentPlugins';
 import { getAutomations, subscribeAutomations } from './agentAutomations';
 import { useExtensions } from './extensionsService';
 import { BUILTIN_TOOLS, EMPTY_SCAN, collectCanvasPaths, scanWorkspace, touchesCustomizations, type ScanResult } from './customizations';
@@ -45,7 +44,6 @@ export function useScan(root: string, tree: FileItem[], enabled: boolean) {
 /** Her özelleştirme türünün anlık sayısı (dosyalar tarama sonucundan, MCP/eklenti/otomasyon/uzantı depolarından canlı). */
 export function useCustomCounts(scan: ScanResult) {
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
-  const plugins = useSyncExternalStore(subscribePlugins, getPluginState, getPluginState);
   const autos = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   const { installed } = useExtensions();
   const ofKind = (k: string) => scan.files.filter((f) => f.kind === k).length;
@@ -54,7 +52,6 @@ export function useCustomCounts(scan: ScanResult) {
     hooks: scan.hooks.length,
     tools: BUILTIN_TOOLS.length + servers.reduce((n, s) => n + s.tools.length, 0),
     mcp: servers.length,
-    plugins: allPlugins(plugins).filter((p) => cfgOf(plugins, p.id).enabled).length,
     extensions: installed.length,
     canvases: scan.canvases.length,
     automations: autos.list.length,

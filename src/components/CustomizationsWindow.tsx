@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { Blocks, ExternalLink, PlugZap, Puzzle, RefreshCw, Search, Timer, Webhook, Wrench, X } from 'lucide-react';
+import { Blocks, ExternalLink, PlugZap, RefreshCw, Search, Timer, Webhook, Wrench, X } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextCustom';
 import { useFocusTrap } from '../services/useFocusTrap';
 import { getMcpServers, mcpAvailable, subscribeMcp } from '../services/mcpStore';
-import { allPlugins, cfgOf, getPluginState, setPluginCfg, subscribePlugins } from '../services/agentPlugins';
 import { getAutomations, patchAutomation, subscribeAutomations } from '../services/agentAutomations';
 import { useExtensions } from '../services/extensionsService';
 import { BUILTIN_TOOLS, type CustFile, type ScanResult } from '../services/customizations';
@@ -60,11 +59,9 @@ export function CustomizationsWindow({ root, scan, busy, refresh, counts, onClos
   useFocusTrap(panel, true, close);
 
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
-  const plugins = useSyncExternalStore(subscribePlugins, getPluginState, getPluginState);
   const autos = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   const { installed } = useExtensions();
 
-  const pluginList = allPlugins(plugins);
 
   const pick = (k: Cat) => { setCat(k); setSel(null); setQ(''); };
   const needle = q.trim().toLowerCase();
@@ -202,19 +199,6 @@ export function CustomizationsWindow({ root, scan, busy, refresh, counts, onClos
         </li>
       ));
       if (!mcpAvailable()) rows = <li><p className="px-3 py-6 text-[12.5px] text-zinc-500">{t('agentWinMcpNone')}</p></li>;
-    } else if (cat === 'plugins') {
-      const list = pluginList.filter((p) => has(p.nameKey ? t(p.nameKey as TextKey) : p.name, p.descKey ? t(p.descKey as TextKey) : p.desc));
-      rows = list.map((p) => {
-        const on = cfgOf(plugins, p.id).enabled;
-        const name = p.nameKey ? t(p.nameKey as TextKey) : p.name ?? '';
-        return (
-          <li key={p.id} className="flex items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-white/[0.05]">
-            <Puzzle size={14} className={`shrink-0 ${on ? 'text-indigo-300' : 'text-zinc-500'}`} />
-            <span className="min-w-0 flex-1"><span className="block truncate text-[13px] text-zinc-100">{name}</span><span className="block truncate text-[12px] text-zinc-500">{p.descKey ? t(p.descKey as TextKey) : p.desc}</span></span>
-            <Switch on={on} onChange={(v) => setPluginCfg(p.id, { enabled: v })} label={`${t('czEnabled')}: ${name}`} />
-          </li>
-        );
-      });
     } else if (cat === 'extensions') {
       const list = installed.filter((e) => has(e.displayName, e.name, e.description, e.id));
       rows = list.length === 0 ? <li><p className="px-3 py-6 text-[12.5px] text-zinc-500">{t('czExtNone')}</p></li> : list.map((e) => (

@@ -4,7 +4,7 @@
 
 ### tr
 
-- [feat] **Bağlayıcılar sayfası:** Agent Window'a ayrı bir sayfa eklendi: ajanı gerçek uygulamalara (GitHub, Linear, Notion, Sentry, Supabase, Figma, Stripe…) resmi uzak MCP sunucularıyla canlı bağla. Kategorili, aramalı, animasyonlu kartlar; tek tıkla Bağlan, giriş, bağlantıyı kes ve özel bağlayıcı ekleme. Plugin sekmesi Claude uyumlu klasörün uzak sunucularını içe aktarır.
+- [feat] **Bağlayıcılar ve Eklentiler penceresi:** Agent Window'dan bağımsız, arka planı bulanık ayrı bir pencere: solda kategoriler, sağda aramalı animasyonlu kartlar. Bağlayıcılar resmi logo ve 8 dilde ayrıntılı açıklamayla gelir, bağlanınca ajanın araçları listelenir. Eklentiler eski yerel sistemin yerine geçti: GitHub'daki Claude uyumlu pazaryerlerinden (varsayılan `anthropics/claude-plugins-official`, kendi `sahip/depo` pazaryerini de ekleyebilirsin) gerçek zamanlı okunur; eklentinin uzak MCP sunucuları tek tıkla eklenir. Eski yerel "Eklentiler" sayfası ve klasör içe aktarma kaldırıldı.
 - [feat] **SSH port tüneli:** Konum menüsündeki "Tünel" artık çalışıyor (eskiden "Yakında"). Bağlı SSH sunucundaki bir portu bu bilgisayarda yalnız 127.0.0.1 üzerinden aç, açık tünelleri gör, adresi kopyala, kapat. En çok 8 tünel; trafik kaydedilmez.
 - [fix] **github.dev artık seçili depoyla açılır:** Agent Window'da bir GitHub deposu seçiliyken "GitHub" ortamı pasif ("bağlı depo yok") kalıyordu; seçili depo artık kullanılır (editörün Uzak menüsünde de).
 - [improve] **"Agent Window" artık 8 dilde:** Pencere adı seçtiğin dile çevrilir (Ajan Penceresi, Agent-Fenster, Окно агента, نافذة الوكيل, Ventana del agente, Fenêtre d'agent, Agent Pəncərəsi); başlık düğmesi, pencere başlığı, komut paleti ve ayarlar dahil.
@@ -14,7 +14,7 @@
 
 ### en
 
-- [feat] **Connectors page:** A new page in the Agent Window connects the agent live to real apps (GitHub, Linear, Notion, Sentry, Supabase, Figma, Stripe…) through their official remote MCP servers. Categorized, searchable, animated cards; one-click Connect, sign-in, Disconnect and custom connectors. The Plugins tab imports the remote servers of a Claude-compatible folder.
+- [feat] **Connectors & Plugins window:** A separate window independent of the Agent Window, with a blurred backdrop: categories on the left, searchable animated cards on the right. Connectors come with official logos and detailed 8-language descriptions, and list the agent's tools once connected. Plugins replace the old local system: they are read live from Claude-compatible marketplaces on GitHub (default `anthropics/claude-plugins-official`, and you can add your own `owner/repo` marketplace); a plugin's remote MCP servers are added in one click. The old local "Plugins" page and folder import were removed.
 - [feat] **SSH port tunnel:** The "Tunnel" row in the location menu now works (it used to say "Soon"). Open a port of a connected SSH server on this computer, on 127.0.0.1 only; see open tunnels, copy the address, close them. Up to 8 tunnels; traffic is not stored.
 - [fix] **github.dev now opens with the selected repo:** With a GitHub repo selected in the Agent Window, the "GitHub" environment stayed disabled ("no connected repo"); the selected repo is now used (also in the editor's Remote menu).
 - [improve] **"Agent Window" in 8 languages:** The window name is now translated to your language (Ajan Penceresi, Agent-Fenster, Окно агента, نافذة الوكيل, Ventana del agente, Fenêtre d'agent, Agent Pəncərəsi), including the title button, window title, command palette and settings.

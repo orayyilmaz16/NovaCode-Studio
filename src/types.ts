@@ -494,8 +494,9 @@ export interface ElectronBridge {
     report: () => Promise<string>;
     approve: (id: string, allow: boolean) => Promise<{ ok: boolean }>;
     setOption: (name: string, key: 'sampling' | 'elicitation' | 'disabled' | 'allowPrivateNetwork', value: boolean) => Promise<{ ok: boolean; error?: string }>;
-    /** Claude uyumlu plugin klasörü seç ve tara (yalnız uzak https sunucuları önerilir; yazma yapmaz). */
-    pluginScan: () => Promise<McpPluginScan>;
+    /** Eklenti pazaryeri (GitHub `sahip/depo`, gerçek zamanlı, anonim): liste ve bir eklentinin uzak sunucuları. Yazma yapmaz. */
+    marketList: (repo: string) => Promise<McpMarketList>;
+    marketResolve: (repo: string, name: string) => Promise<McpPluginScan>;
     loginDevice: (id: string) => Promise<{ ok: boolean; error?: string }>;
     cancelDevice: (id: string) => Promise<{ ok: boolean }>;
     answer: (id: string, ans: { action: 'accept'; values: Record<string, string | number | boolean> } | { action: 'decline' } | null) => Promise<{ ok: boolean }>;
@@ -730,6 +731,9 @@ declare global {
 export type McpPluginScan =
   | { ok: true; plugin: { name: string; description: string; version: string }; servers: { name: string; url: string }[]; skipped: { name: string; reason: 'command' | 'secrets' | 'url' | 'shape' }[] }
   | { ok: false; error: string };
+
+export interface McpMarketPlugin { name: string; description: string; category: string; version: string; author: string; homepage: string; hasInline: boolean }
+export type McpMarketList = { ok: true; name: string; plugins: McpMarketPlugin[] } | { ok: false; error: string };
 
 export interface McpServerInfo {
   id: string;
