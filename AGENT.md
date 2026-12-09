@@ -4,11 +4,8 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.23.2** (patch, 09.12.2026) · notlar `release-notes/v1.23.2.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Düzeltmeler: Sağ panel kapanınca dosya görünümü genişler
-- İyileştirmeler: Ortadaki dosya görünümü daha çok genişler
-- İyileştirmeler: Dosya/fark görünümü ve sohbet
-- İyileştirmeler: Seçilen GitHub deposu açık proje gibi görünür
+**Son sürüm v1.23.3** (patch, 09.12.2026) · notlar `release-notes/v1.23.3.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: Depo klasörleri açık kalır
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)

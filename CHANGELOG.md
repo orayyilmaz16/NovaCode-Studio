@@ -4,11 +4,17 @@
 
 ### tr
 
-- [fix] **Depo klasörleri açık kalır:** Agent Window açık kaldıkça, kenar çubuğunda görevlere geçip dönsen de GitHub deposunda açtığın klasörler ve sekme kapanmaz.
-
 ### en
 
-- [fix] **Repo folders stay open:** While the Agent Window stays open, folders and the tab you opened in a GitHub repo no longer collapse when you switch sidebars.
+## 1.23.3 - 09.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Depo klasörleri açık kalır:** Agent Window açık kaldıkça, kenar çubuğunda görevlere geçip dönsen de GitHub deposunda açtığın klasörler ve sekme kapanmaz.
+
+### English
+#### Fixes
+- **Repo folders stay open:** While the Agent Window stays open, folders and the tab you opened in a GitHub repo no longer collapse when you switch sidebars.
 
 ## 1.23.2 - 09.12.2026
 <!-- level: patch -->
