@@ -100,16 +100,16 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 926 |
+| `src/components/AIAssistant.tsx` | 928 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentFileView.tsx` | 336 |
-| `src/components/AgentGithub.tsx` | 160 |
+| `src/components/AgentGithub.tsx` | 148 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentPlugins.tsx` | 286 |
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentSidePanes.tsx` | 404 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 601 |
+| `src/components/AgentWindow.tsx` | 602 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -140,7 +140,7 @@
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 190 |
 | `src/components/LayoutMenu.tsx` | 168 |
-| `src/components/LocationPicker.tsx` | 153 |
+| `src/components/LocationPicker.tsx` | 215 |
 | `src/components/Logo.tsx` | 36 |
 | `src/components/Markdown.tsx` | 73 |
 | `src/components/McpActivity.tsx` | 29 |
@@ -185,6 +185,7 @@
 |---|---|
 | `src/services/SettingsContext.tsx` | 255 |
 | `src/services/agentAutomations.ts` | 122 |
+| `src/services/agentGithubOpen.ts` | 34 |
 | `src/services/agentPaneUtils.ts` | 59 |
 | `src/services/agentPlugins.ts` | 267 |
 | `src/services/agentTerminals.ts` | 132 |

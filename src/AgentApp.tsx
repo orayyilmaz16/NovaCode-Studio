@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AgentWindow } from './components/AgentWindow';
 import { AIAssistant } from './components/AIAssistant';
 
+import { openGithubRepo } from './services/agentGithubOpen';
 import './i18n/uiTextAgentWin';
 import type { FileItem, GitStatus } from './types';
 
@@ -79,6 +80,12 @@ export default function AgentApp() {
         onOpenRecent={(p) => void aw?.openRecent(p).then((r) => { if (!('error' in r)) void refresh(); })}
         onOpenRemote={() => window.dispatchEvent(new Event('nova:open-remote'))}
         onOpenWsl={(d) => void api?.wsl?.pickFolder(d).then((r) => { if (r && !('error' in r)) void refresh(); })}
+        onOpenRepo={api?.github?.listRepos ? async (full) => {
+          const r = await openGithubRepo(full);
+          if (r === 'opened') { void refresh(); return null; }
+          return r === 'canceled' ? null : r.error;
+        } : undefined}
+        onConnectGithub={() => window.dispatchEvent(new Event('nova:open-github-profile'))}
       />
     </AgentWindow>
   );

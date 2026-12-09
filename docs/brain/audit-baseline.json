@@ -1,5 +1,5 @@
 {
- "date": "08.12.2026",
+ "date": "09.12.2026",
  "items": [
   {
    "k": "PERF-BIGFILE|src/App.tsx",
@@ -28,7 +28,7 @@
   },
   {
    "k": "Q-I18N-HARD|src/components/AIAssistant.tsx",
-   "n": 1,
+   "n": 2,
    "sev": "orta"
   },
   {
@@ -38,6 +38,11 @@
   },
   {
    "k": "Q-I18N-HARD|src/components/GitHistory.tsx",
+   "n": 1,
+   "sev": "orta"
+  },
+  {
+   "k": "Q-I18N-HARD|src/components/LocationPicker.tsx",
    "n": 1,
    "sev": "orta"
   },
@@ -149,6 +154,11 @@
   {
    "k": "PERF-LS-WRITE|src/services/agentAutomations.ts",
    "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/services/agentGithubOpen.ts",
+   "n": 1,
    "sev": "düşük"
   },
   {

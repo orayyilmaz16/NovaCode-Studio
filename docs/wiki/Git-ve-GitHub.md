@@ -25,3 +25,7 @@ PR aç, depoyu yayınla, açık PR ve Actions durumunu gör.
 ## Tuzaklar
 - Dosya sahneleme sırasında değişirse işlem yapılmaz; yenileyip tekrar dene.
 - Çakışma varken Commit kapalıdır; önce çakışmayı çöz.
+
+## Agent Window'da GitHub depoları
+
+Agent Window'da sohbet kutusunun üstündeki klasör menüsü, bağlı GitHub hesabındaki depoları (özel dahil) listeler. Depoyu seçince seçtiğin klasöre klonlanır ve proje olarak açılır; daha önce klonladıysan doğrudan açılır. GitHub bağlı değilse menüden "GitHub'a bağlan" ile giriş yapılır.

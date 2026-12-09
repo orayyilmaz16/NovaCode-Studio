@@ -175,6 +175,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   const [moreOpen, setMoreOpen] = useState(() => flag(MORE_KEY, false));
   const [warm, setWarm] = useState(false); // 'Daha fazla' üzerine gelince taramayı önceden başlat (açılış gecikmesi olmasın)
   useEffect(() => { const h = () => setRemoteOpen(true); window.addEventListener('nova:open-remote', h); return () => window.removeEventListener('nova:open-remote', h); }, []);
+  useEffect(() => { const h = () => setProfileOpen(true); window.addEventListener('nova:open-github-profile', h); return () => window.removeEventListener('nova:open-github-profile', h); }, []);
   const [closing, setClosing] = useState(false);
   const timer = useRef<number>(0);
   const close = (after?: () => void) => {

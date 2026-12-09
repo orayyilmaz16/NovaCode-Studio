@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Klasör seçiminde GitHub depoları:** Agent Window'da sohbet kutusunun üstündeki klasör menüsünde, "Klasör seç"in altında GitHub hesabındaki depolar (özel dahil) listelenir; ara, tıkla, seçtiğin klasöre klonlanıp proje olarak açılır (daha önce klonladıysan doğrudan açılır). GitHub bağlı değilse menüden "GitHub'a bağlan" ile profil penceresi açılır.
 - [fix] **MCP yönetimi Agent Window içinde:** Özelleştirmeler'deki MCP sekmesi artık yalnız durumu gösterir; "MCP'yi yönet" düğmesi editöre gitmeden aynı pencerenin üstünde ayrı bir MCP ayar ekranı açar (sunucu ekle/düzenle, güven, giriş).
 - [feat] **GitHub depoların Agent Window'da:** Sol şeritte yeni "GitHub" bölümü: bağlı hesabındaki depolar (özel dahil) klasör/proje gibi listelenir, tıklayınca seçtiğin klasöre klonlanıp proje olarak açılır (daha önce klonladıysan doğrudan açılır). Açık projenin uzak deposu (dal, yıldız, açık sorun/PR) üstte görünür. Tercihler: özel/fork/arşivlenmiş göster, sıralama. Bağlı değilsen bölümden GitHub'a bağlanırsın. Yeni izin istenmez.
 - [improve] **Profil sayıları canlı:** Profil penceresindeki takipçi, takip ve genel depo sayıları ile e-posta, pencere açılınca, odaklanınca ve açıkken dakikada bir GitHub'dan yeniden okunur (ana süreçte 15 sn sınırı); eski oturumda eksik kalan bilgi de tamamlanır.
@@ -18,6 +19,7 @@
 
 ### en
 
+- [feat] **GitHub repos in the folder picker:** In the Agent Window, the folder menu above the chat box now lists the repos of your GitHub account (private included) under "Pick folder"; search, click, and it is cloned into a folder you choose and opened as a project (already cloned repos open directly). If GitHub is not connected, "Connect GitHub" in the menu opens the profile window.
 - [fix] **MCP management inside the Agent Window:** The MCP tab in Customizations is now status-only; "Manage MCP" opens a separate MCP settings screen on top of the same window instead of jumping to the editor (add/edit servers, trust, sign-in).
 - [feat] **Your GitHub repos in the Agent Window:** A new "GitHub" section in the left rail lists the repos of your connected account (private included) like projects; click to clone into a folder you pick and open it as a project (already cloned repos open directly). The open project's remote (branch, stars, open issues/PRs) shows on top. Preferences: show private/forks/archived, sort order. If not connected, connect from the section. No new permission is requested.
 - [improve] **Live profile counts:** Followers, following and public repo counts plus email in the profile window are re-read from GitHub when the window opens, on focus and every minute while open (15 s limit in the main process); info missing from an older session is filled in too.

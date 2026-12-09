@@ -25,3 +25,7 @@ Open a PR, publish a repository, see open PR and Actions status.
 ## Pitfalls
 - If a file changes while staging, nothing is applied; refresh and retry.
 - Commit is disabled while conflicts exist; resolve them first.
+
+## GitHub repos in the Agent Window
+
+In the Agent Window, the folder menu above the chat box lists the repos of your connected GitHub account (private included). Picking one clones it into a folder you choose and opens it as a project; already cloned repos open directly. If GitHub is not connected, use "Connect GitHub" in the menu to sign in.

@@ -44,6 +44,8 @@ interface AIAssistantProps {
   onOpenRecent?: (path: string) => void;
   onOpenRemote?: () => void;
   onOpenWsl?: (distro: string) => void;
+  onOpenRepo?: (fullName: string) => Promise<string | null>;
+  onConnectGithub?: () => void;
 }
 
 type Image = { id: string; mediaType: string; data: string; url: string };
@@ -190,7 +192,7 @@ const AgentSummary: React.FC<{ tools: ToolCard[]; rootPath?: string | null; onOp
 const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
-export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl }) => {
+export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl, onOpenRepo, onConnectGithub }) => {
   const { auth: ghAuth } = useGithubAuth();
   const ghName = firstName(ghAuth.connected ? ghAuth.profile : null);
   const { set: setSetting } = useSettingsActions();
@@ -836,7 +838,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         onDrop={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); void addFiles(e.dataTransfer.files); } }}
       >
         {onPickFolder && onOpenRecent && !session?.messages.length && (
-          <LocationPicker rootPath={rootPath} onPickFolder={onPickFolder} onOpenRecent={onOpenRecent} onOpenRemote={onOpenRemote} onOpenWsl={onOpenWsl} />
+          <LocationPicker rootPath={rootPath} onPickFolder={onPickFolder} onOpenRecent={onOpenRecent} onOpenRemote={onOpenRemote} onOpenWsl={onOpenWsl} onOpenRepo={onOpenRepo} onConnectGithub={onConnectGithub} />
         )}
         {values.aiContextPreview !== false && activeFile && (
           <button

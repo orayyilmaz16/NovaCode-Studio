@@ -3,20 +3,17 @@ import { ExternalLink, FolderGit2, Loader2, Lock, RefreshCw, Search, SlidersHori
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import { useGithubAuth } from '../services/useGithubAuth';
+import { openGithubRepo } from '../services/agentGithubOpen';
 import type { GithubRepo, GithubRepoInfo } from '../types';
 import { RailSection } from './RailSection';
 
 const PREFS_KEY = 'nova.agentWin.gh.prefs';
-const PATHS_KEY = 'nova.agentWin.gh.paths';
 type Sort = 'recent' | 'name' | 'stars';
 interface Prefs { priv: boolean; forks: boolean; archived: boolean; sort: Sort }
 const DEFAULT: Prefs = { priv: true, forks: false, archived: false, sort: 'recent' };
 
 const loadPrefs = (): Prefs => { try { return { ...DEFAULT, ...(JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') as Partial<Prefs>) }; } catch { return DEFAULT; } };
-const loadPaths = (): Record<string, string> => { try { const o = JSON.parse(localStorage.getItem(PATHS_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
 const store = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* depolama kapalı */ } };
-
-const ERR: Record<string, TextKey> = { exists: 'agentWinGhErrExists', 'clone-failed': 'agentWinGhErrClone' };
 
 function Check({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
@@ -81,19 +78,10 @@ export function AgentGithub({ rootPath, onOpened, onProfile, className, style }:
     if (!aw || busy) return;
     setMsg(''); setBusy(r.fullName);
     try {
-      const paths = loadPaths();
-      let res: Awaited<ReturnType<typeof aw.githubClone>> | undefined;
-      if (paths[r.fullName]) {
-        const o = await aw.openRecent(paths[r.fullName]); // daha önce klonlanmış klasör (son klasörlerdeyse) doğrudan açılır
-        if (!('error' in o)) res = o;
-      }
-      if (!res) {
-        res = await aw.githubClone(r.fullName);
-        if (res && !('error' in res)) store(PATHS_KEY, { ...paths, [r.fullName]: res.rootPath });
-      }
-      if (res && 'error' in res) setMsg(t(ERR[res.error] ?? 'agentWinGhErrClone'));
-      else if (res) onOpened();
-    } catch { setMsg(t('agentWinGhErrClone')); } finally { setBusy(''); }
+      const res = await openGithubRepo(r.fullName);
+      if (res === 'opened') onOpened();
+      else if (res !== 'canceled') setMsg(res.error);
+    } finally { setBusy(''); }
   };
 
   if (!available || !ready) return null;

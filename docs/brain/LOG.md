@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 09.12.2026 10:08 · fix/agent-window-hide-dock
+<!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvY29tcG9uZW50 -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]]
+- Kod (6): `src/AgentApp.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentGithub.tsx`, `src/components/AgentWindow.tsx`, `src/components/LocationPicker.tsx`, `src/services/agentGithubOpen.ts`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
+- Durum: ✓ belgelendi
+
 ## 08.12.2026 22:39 · fix/agent-window-hide-dock
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
@@ -273,12 +280,5 @@
 <!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
 - Kod (2): `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 07.12.2026 20:46 · auto/20261207-092529
-<!-- sig:ZWxlY3Ryb24vdGVybWluYWwvcHR5LmNqcyxzY3Jp -->
-- Alan: [[actions/terminal|terminal]], [[actions/testing|testing]], [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (7): `electron/terminal/pty.cjs`, `scripts/tests/agent-window.test.cjs`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/components/AgentSidePanes.tsx`, `src/services/agentAutomations.ts`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi
