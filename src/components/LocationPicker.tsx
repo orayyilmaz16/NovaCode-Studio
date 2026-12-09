@@ -176,10 +176,10 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
             )
           ) : (
             <>
-              <label className="sticky top-0 z-10 mx-2 my-1 flex items-center gap-1.5 h-7 px-2 rounded-md bg-zinc-800 focus-within:bg-zinc-700 text-zinc-400">
+              <div className="repo-search sticky top-0 z-10 bg-zinc-900 px-2 py-1 border-b border-zinc-800"><label className="flex items-center gap-1.5 h-7 px-2 rounded-md bg-zinc-800 focus-within:bg-zinc-700 text-zinc-400">
                 <Search size={12} className="shrink-0" />
                 <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.stopPropagation()} placeholder={t('agentWinGhSearch')} aria-label={t('agentWinGhSearch')} maxLength={80} className="flex-1 min-w-0 bg-transparent outline-none text-[12px] text-zinc-100 placeholder:text-zinc-500" />
-              </label>
+              </label></div>
               {repoFail && <p role="alert" className="px-2.5 py-1 text-[11.5px] text-rose-300">{t('agentWinGhErrList')}</p>}
               {repoErr && <p role="alert" className="px-2.5 py-1 text-[11.5px] text-rose-300">{repoErr}</p>}
               {repos === null && !repoFail ? <div className="flex items-center gap-2 px-2.5 h-8 text-zinc-500"><Loader2 size={12} className="animate-spin" /></div>

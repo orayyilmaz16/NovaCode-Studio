@@ -179,5 +179,10 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(lp.includes("addEventListener('resize', fit)") && lp.includes('overscroll-contain'), 'LocationPicker: pencere boyutu değişince yeniden sığar, iç kaydırma sayfayı kaydırmaz');
   }
 
+  {
+    const lp2 = read('src/components/LocationPicker.tsx');
+    ok(lp2.includes('repo-search sticky top-0 z-10 bg-zinc-900'), 'depo arama: sabit, düz zeminli şerit (liste altından görünmez)');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });
