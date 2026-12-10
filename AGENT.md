@@ -4,9 +4,8 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.23.4** (patch, 09.12.2026) · notlar `release-notes/v1.23.4.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- İyileştirmeler: Klasörler ve GitHub tek menüde
-- İyileştirmeler: Kategorili, aranabilir menü
+**Son sürüm v1.23.5** (patch, 10.12.2026) · notlar `release-notes/v1.23.5.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Güvenlik: Electron 45.6.2 → 45.7.0
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)

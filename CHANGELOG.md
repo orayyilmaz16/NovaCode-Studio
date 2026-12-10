@@ -44,6 +44,16 @@
 - [fix] **File view no longer jumps while widening:** Intermediate widths during panel open/close were taken as the base and broke the next transition, and the inner content jumped to the final width. Measuring now waits for the animation to finish and the content follows the card frame by frame.
 - [fix] **The file view now really widens when the right panel closes:** The width cap was mis-measured (the whole row counted as "another column" so the cap collapsed to the minimum), limiting both dragging and growth on panel close. The cap is now computed from sibling columns correctly.
 
+## 1.23.5 - 10.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Güvenlik
+- **Electron 45.6.2 → 45.7.0:** Uygulamanın Chromium ve Node.js sürümü güncellendi (güvenlik ve performans düzeltmeleri).
+
+### English
+#### Security
+- **Electron 45.6.2 → 45.7.0:** The app's Chromium and Node.js versions are updated (security and performance fixes).
+
 ## 1.23.4 - 09.12.2026
 <!-- level: patch -->
 ### Türkçe
