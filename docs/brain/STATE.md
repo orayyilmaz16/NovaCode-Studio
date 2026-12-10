@@ -28,6 +28,7 @@
 | `docs:sync` | `node scripts/top-docs.mjs sync` |
 | `docs:check` | `node scripts/top-docs.mjs lint` |
 | `sync:main` | `node scripts/sync-main.mjs` |
+| `durum:add` | `node scripts/durum-add.mjs` |
 | `changelog:add` | `node scripts/changelog-add.mjs` |
 | `brain` | `node scripts/brain.mjs` |
 | `brain:check` | `node scripts/brain.mjs --check` |
@@ -311,7 +312,7 @@
 | `scripts/backfill-overlay.mjs` | 19 |
 | `scripts/brain.mjs` | 352 |
 | `scripts/changelog-add.mjs` | 24 |
-| `scripts/changelog-lib.mjs` | 39 |
+| `scripts/changelog-lib.mjs` | 56 |
 | `scripts/check-bundle.mjs` | 39 |
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-version.mjs` | 84 |
@@ -320,6 +321,7 @@
 | `scripts/dep-update.mjs` | 233 |
 | `scripts/doc-sync.mjs` | 216 |
 | `scripts/docker-docs.mjs` | 93 |
+| `scripts/durum-add.mjs` | 23 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
 | `scripts/make-icons.cjs` | 29 |
@@ -335,7 +337,7 @@
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
 | `scripts/sync-main.mjs` | 192 |
-| `scripts/top-docs.mjs` | 154 |
+| `scripts/top-docs.mjs` | 156 |
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
 
@@ -355,7 +357,7 @@
 | `scripts/tests/autocommit.test.cjs` | 74 |
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
-| `scripts/tests/changelog-fragments.test.cjs` | 58 |
+| `scripts/tests/changelog-fragments.test.cjs` | 74 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/connectors.test.cjs` | 89 |

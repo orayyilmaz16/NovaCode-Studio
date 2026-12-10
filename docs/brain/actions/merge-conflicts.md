@@ -34,6 +34,8 @@ Push yapmaz (`git push origin HEAD` sonra elle/otomatik). Bilinmeyen çakışmay
 ## Kökten azaltma: çakışmasız sürüm notu
 `CHANGELOG.md` `Unreleased` yerine `changelog.d/` parçaları (bkz. [[versioning]]) ve PR'a otomatik bildirim (`.github/workflows/pr-conflict.yml`: `main` ilerleyince çakışan açık PR'a `conflict` etiketi + tek yorum, çözülünce etiket kalkar; kod değiştirmez, birleştirmez).
 
+Devir notları da aynı şekilde `durum.d/` parçalarındadır ([[doc-sync]]); `AGENT.md` bloğu yeniden üretildiği için çakışırsa `sync:main` main'inkini alıp bloğu yeniden basar.
+
 ## Ne zaman çalıştır
 - PR `CONFLICTING` görününce, ya da `main` sürüm çıkardıktan sonra dalı güncellerken.
 - `auto/*` dalında Stop hook'un sürüm hazırladığı PR, başka bir PR'dan önce birleşirse: `sync:main`, ardından `git push origin HEAD`.

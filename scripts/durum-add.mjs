@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+// AGENT.md Durum notu ekler: durum.d/<zaman>-<ad>-<4hane>.md (AGENT.md'ye elle yazılmaz; blok `npm run docs:sync` ile güncellenir).
+//   npm run durum:add -- --slug kisa-ad --text "Ne yapıldı, ne DENENMEDİ, açık iş"
+// Tarih (GG.AA.YYYY) başa otomatik eklenir. En eski notlar DURUM_KEEP üstünde silinir.
+import { mkdirSync, writeFileSync, existsSync, readdirSync, unlinkSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { DURUM_DIR, DURUM_KEEP } from "./changelog-lib.mjs";
+
+const a = process.argv.slice(2);
+const val = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
+const text = (val("--text") || "").trim();
+if (!text) { console.error('Kullanım: npm run durum:add -- --slug <ad> --text "not"'); process.exit(1); }
+const slug = (val("--slug") || "not").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "not";
+const now = new Date();
+const stamp = now.toISOString().replace(/\.\d+Z$/, "").replace(/[-:]/g, "").replace("T", "-");
+const d = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}.${now.getFullYear()}`;
+mkdirSync(DURUM_DIR, { recursive: true });
+let file;
+do file = `${DURUM_DIR}/${stamp}-${slug}-${randomBytes(2).toString("hex")}.md`; while (existsSync(file));
+writeFileSync(file, `- ${d}: ${text}\n`);
+const all = readdirSync(DURUM_DIR).filter((n) => n.endsWith(".md") && !/^readme\.md$/i.test(n)).sort();
+for (const old of all.slice(0, Math.max(0, all.length - DURUM_KEEP))) unlinkSync(`${DURUM_DIR}/${old}`);
+console.log(`Yazıldı: ${file}`);

@@ -45,11 +45,13 @@ function actionList() {
   return rows.join("\n");
 }
 
+import { readDurum } from "./changelog-lib.mjs";
 const BLOCKS = [
   // Bağlantı depodaki sürüm notu dosyasına gider: sürüm PR'ında etiket henüz yokken bile ölü bağlantı oluşmaz.
   // Not dosyası yoksa (örn. ilk sürüm öncesi) son release sayfasına düşer.
   { file: "README.md", name: "latest", text: () => `Şu anki sürüm: **v${ver}**${existsSync(`release-notes/v${ver}.md`) ? ` · [sürüm notları](release-notes/v${ver}.md)` : REPO ? ` · [sürüm notları](${REPO}/releases/latest)` : ""}` },
   { file: "README.md", name: "actions", text: actionList },
+  { file: "AGENT.md", name: "durum", text: () => readDurum(".").join("\n") },
   { file: "SECURITY.md", name: "supported", text: () => `Güncel sürüm: **v${ver}**. Güvenlik düzeltmesi alan tek sürüm budur.` },
   { file: "SECURITY.md", name: "supported-en", text: () => `Current version: **v${ver}**. It is the only version that receives security fixes.` },
 ];
@@ -90,8 +92,8 @@ function lint() {
 
   // 1) İşaretli bloklar var ve güncel
   for (const b of BLOCKS) {
-    const s = b.file === "README.md" ? readme : security;
-    if (s && !new RegExp(`<!-- ${b.name}:start -->[\\s\\S]*<!-- ${b.name}:end -->`).test(s)) errors.push(`${b.file}: <!-- ${b.name}:start/end --> işareti yok`);
+    const s = { "README.md": readme, "SECURITY.md": security, "AGENT.md": agent }[b.file];
+    if (s && !new RegExp(`<!-- ${b.name}:start -->[\\s\\S]*<!-- ${b.name}:end -->`).test(s)) (b.name === "durum" ? warnings : errors).push(`${b.file}: <!-- ${b.name}:start/end --> işareti yok`);
   }
   const stale = sync(false);
   if (stale.length) errors.push(`${stale.join(", ")} güncel değil: node scripts/top-docs.mjs çalıştır`);
