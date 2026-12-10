@@ -90,3 +90,5 @@ Eklentiler sekmesi = **gerçek zamanlı GitHub pazaryeri** (`electron/mcp/mcp-ma
 Bağlı sayılma: `isLinked` = durum `ready` VE (OAuth yok / `signedIn` / belirteç girdisi); girişsiz `ready` (bazı sunucular initialize'ı girişsiz kabul eder) `needsLogin` → "Giriş yap" düğmesi, "Bağlı" filtresi/sayacı ve araç listesi gösterilmez. Logo gösterimi: `brandIcons.ts` SVG'yi `import.meta.glob(?raw)` ile alıp resmi rengi `fill` olarak gömer, data URI ile `<img>` (CSP `img-src data: https:` uyumlu). Eklenti kartında `githubAvatar(homepage)` ile GitHub sahibinin avatarı (`github.com/<sahip>.png`, anonim, `referrerPolicy=no-referrer`); yüklenemezse harf karosu.
 
 - 10.12.2026: Girişsiz (OAuth) MCP "bağlı" sayılmaz; tek kural `isMcpLinked` (mcpSummary.ts), nokta rengi `mcpDotState`, katalog logosu `McpBrandMark`.
+
+- 10.12.2026: Katalog: Atlassian (`/v1/mcp`) ve Asana (`/v2/mcp`; eski `/sse` 410 Gone) eklendi. Sunucu GitHub girişi testi: `syncserver-github.test.cjs`.

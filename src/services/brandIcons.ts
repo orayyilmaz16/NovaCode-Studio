@@ -5,7 +5,7 @@ const RAW = import.meta.glob('../assets/brands/*.svg', { query: '?raw', import: 
 
 const HEX: Record<string, string> = {
   github: '#181717', vercel: '#000000', cloudflare: '#F38020', linear: '#5E6AD2', notion: '#000000',
-  supabase: '#3FCF8E', sentry: '#362D59', figma: '#F24E1E', stripe: '#635BFF', huggingface: '#FFD21E',
+  supabase: '#3FCF8E', sentry: '#362D59', figma: '#F24E1E', stripe: '#635BFF', huggingface: '#FFD21E', atlassian: '#0052CC', asana: '#F06A6A',
 };
 
 const uri = (svg: string, hex: string) => `data:image/svg+xml;utf8,${encodeURIComponent(svg.replace('<svg ', `<svg fill="${hex}" `))}`;

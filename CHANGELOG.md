@@ -4,6 +4,7 @@
 
 ### tr
 
+- [improve] **Atlassian ve Asana bağlayıcıları:** Jira/Confluence (`mcp.atlassian.com/v1/mcp`) ve Asana (`mcp.asana.com/v2/mcp`) kataloğa eklendi, resmi logolarıyla ve 8 dilde açıklamayla. Adresler yanıt veriyor (OAuth ister); giriş akışı gerçek hesapla denenmedi.
 - [improve] **Sunucu kurulum paketinde GitHub girişi varsayılan:** `server/deploy` artık `NOVA_SYNC_GITHUB_AUTH=1` ile gelir; isteğe bağlı `NOVA_SYNC_GITHUB_USERS` ile yalnız belirli GitHub kullanıcılarına izin verilir. Mevcut kurulumlar güncellenince GitHub girişi zorunlu olur; kapatmak için `NOVA_SYNC_GITHUB_AUTH=0`.
 - [feat] **Ortak düzenleme GitHub girişi ister:** GitHub hesabına giriş yapmadan ortak düzenleme bağlanmaz ve "Bağlı" yazmaz; editör çubuğunda "GitHub girişi gerekli" çıkar, tıklayınca giriş başlar (kod panoya kopyalanır). Senkron sunucusu `NOVA_SYNC_GITHUB_AUTH=1` ile GitHub kimliğini doğrular (isteğe bağlı `NOVA_SYNC_GITHUB_USERS` izin listesi). Veri: GitHub erişim token'ı yalnız senin ayarladığın wss:// sunucuya gider; sunucu token'ı yalnız GitHub'a doğrulatır, saklamaz.
 - [improve] **Sol MCP listesinde "Giriş yap":** Girişi bekleyen OAuth'lu MCP satırında artık doğrudan "Giriş yap" düğmesi var; tarayıcıda hesabınla oturum açınca satır bağlı olur.
@@ -18,6 +19,7 @@
 
 ### en
 
+- [improve] **Atlassian and Asana connectors:** Jira/Confluence (`mcp.atlassian.com/v1/mcp`) and Asana (`mcp.asana.com/v2/mcp`) were added to the catalog with official logos and descriptions in 8 languages. The endpoints respond (they require OAuth); sign-in was not tried with a real account.
 - [improve] **GitHub sign-in is the default in the server deploy kit:** `server/deploy` now ships with `NOVA_SYNC_GITHUB_AUTH=1`; the optional `NOVA_SYNC_GITHUB_USERS` allows only specific GitHub users. Existing installs require GitHub sign-in after updating; set `NOVA_SYNC_GITHUB_AUTH=0` to turn it off.
 - [feat] **Collaborative editing requires GitHub sign-in:** Without a GitHub sign-in, collaboration does not connect and never says "Connected"; the editor bar shows "GitHub sign-in required" and clicking it starts sign-in (the code is copied). The sync server verifies the GitHub identity with `NOVA_SYNC_GITHUB_AUTH=1` (optional `NOVA_SYNC_GITHUB_USERS` allowlist). Data: the GitHub access token goes only to the wss:// server you configured; the server only has GitHub verify it and never stores it.
 - [improve] **"Sign in" in the side MCP list:** An OAuth MCP row that is waiting for sign-in now has a direct "Sign in" button; after you sign in with your account in the browser the row turns connected.
