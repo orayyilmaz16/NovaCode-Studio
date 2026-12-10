@@ -117,7 +117,7 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean; o
           )}
         </div>
         <span className="text-[11px] text-zinc-400 tabular-nums">{s.disabled ? tk('mcpDisabled') : tk(`mcpState_${s.state}`)}{s.state === 'ready' ? ` · ${s.tools.length} ${tk('mcpTools')}` : ''}</span>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
           {!s.trusted && !s.disabled && (
             <button className={btn} disabled={busy} onClick={() => run(async () => { await api?.trust(s.id, true); await api?.start(s.id); })}><ShieldCheck size={13} />{tk('mcpTrust')}</button>
           )}
@@ -132,16 +132,25 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean; o
             <button
               className={`${btn} ${rmArm ? 'border-rose-400/60 text-rose-200' : ''}`}
               disabled={busy}
-              onBlur={() => setRmArm(false)}
+              aria-expanded={rmArm}
               title={tk('mcpRemove')}
-              onClick={() => { if (!rmArm) { setRmArm(true); return; } setRmArm(false); void run(async () => { if (await removeMcpServers([s])) onRemoved(); }); }}
-            ><Trash2 size={13} />{rmArm ? tk('mcpRemoveConfirm') : tk('mcpRemove')}</button>
+              onClick={() => setRmArm((v) => !v)}
+            ><Trash2 size={13} />{tk('mcpRemove')}</button>
           )}
           <button className="icon-btn w-7! h-7!" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={tk('mcpLogs')} title={tk('mcpLogs')}>
             <ChevronDown size={14} className="transition-transform" style={{ transform: open ? 'rotate(180deg)' : undefined }} />
           </button>
         </div>
       </div>
+      {rmArm && (
+        <div role="alert" className="aw-in flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-rose-400/30 bg-rose-500/[0.07] px-4 py-2.5">
+          <p className="min-w-0 flex-1 basis-56 text-[12px] leading-snug text-zinc-200 break-words">{tk('mcpRemoveAsk').replace('{name}', s.name)}</p>
+          <div className="flex flex-wrap gap-1.5">
+            <button className={`${btn} border-rose-400/50 text-rose-100`} disabled={busy} onClick={() => { setRmArm(false); void run(async () => { if (await removeMcpServers([s])) onRemoved(); }); }}>{tk('mcpRemoveYes')}</button>
+            <button className={btn} onClick={() => setRmArm(false)}>{tk('mcpRemoveNo')}</button>
+          </div>
+        </div>
+      )}
       {open && (
         <div className="settings-pane border-t border-nv-border px-4 py-3">
           {s.tools.length > 0 && (
@@ -278,6 +287,7 @@ export const McpSettings: React.FC = () => {
   const [text, setText] = useState('');
   const [cfgPath, setCfgPath] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [rmAll, setRmAll] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const load = useCallback(async () => {
@@ -305,8 +315,8 @@ export const McpSettings: React.FC = () => {
   };
   const offList = servers.filter((s) => isRemovable(s) && isNotConnected(s));
   const removeOff = async () => {
+    setRmAll(false);
     if (offList.length === 0) { flash(false, tk('mcpRemoveNone')); return; }
-    if (!window.confirm(tk('mcpRemoveOffConfirm').replace('{n}', String(offList.length)))) return;
     const n = await removeMcpServers(offList);
     await load();
     flash(n > 0, n > 0 ? `${tk('mcpRemoved')} (${n})` : tk('mcpRemoveFail'));
@@ -327,7 +337,17 @@ export const McpSettings: React.FC = () => {
         )}
         {offList.length > 0 && (
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <button className={btn} onClick={() => void removeOff()}><Trash2 size={12} />{tk('mcpRemoveOff')} ({offList.length})</button>
+            {rmAll ? (
+              <div role="alert" className="aw-in flex w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-rose-400/30 bg-rose-500/[0.07] px-3 py-2.5">
+                <p className="min-w-0 flex-1 basis-56 text-[12px] leading-snug text-zinc-200 break-words">{tk('mcpRemoveAskMany').replace('{n}', String(offList.length))}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  <button className={`${btn} border-rose-400/50 text-rose-100`} onClick={() => void removeOff()}>{tk('mcpRemoveYes')}</button>
+                  <button className={btn} onClick={() => setRmAll(false)}>{tk('mcpRemoveNo')}</button>
+                </div>
+              </div>
+            ) : (
+              <button className={`${btn} max-w-full h-auto min-h-7 py-1 text-start`} onClick={() => setRmAll(true)}><Trash2 size={12} className="shrink-0" />{tk('mcpRemoveOff')} ({offList.length})</button>
+            )}
             {msg && <span className={`settings-count text-[12px] ${msg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>{msg.text}</span>}
           </div>
         )}

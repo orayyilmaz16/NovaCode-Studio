@@ -71,8 +71,7 @@ class McpServer extends EventEmitter {
       this.info = { name: String(res?.serverInfo?.name || this.def.name).slice(0, 80), version: String(res?.serverInfo?.version || '').slice(0, 40), protocol: String(res?.protocolVersion || ''), instructions: String(res?.instructions || '').slice(0, 2000) };
       this.caps = isObj(res?.capabilities) ? res.capabilities : {};
       await this.notify('notifications/initialized');
-      await this.refreshTools();
-      await this.refreshExtras(); // resources/prompts: yalnız sunucu destekliyorsa; hata bağlantıyı düşürmez
+      await Promise.all([this.refreshTools(), this.refreshExtras()]); // araçlar + resources/prompts paralel (bağlanma süresi kısalır); extras hatası bağlantıyı düşürmez
       if (this.def.oauth && this.mgr.oauth) this.signedIn = await this.mgr.oauth.has(this.oauthKey());
       this.setState('ready');
       this.startListen();
@@ -96,6 +95,16 @@ class McpServer extends EventEmitter {
   allowPrivate() { return this.def.allowPrivate === true || explicitPrivate(this.def.url); }
 
   fail(err) {
+    if (err && err.code === 'auth' && Array.isArray(this.def.inputs) && this.def.inputs.length > 0) {
+      // Belirteçle (${input:…}) giren sunucu 401/403 verdi: belirteç yanlış/süresi dolmuş. OAuth girişi önerilmez; önbellekteki değer silinir ki
+      // yeniden denemede yenisi sorulsun (eskiden yanlış belirteç bellekte kalıp her denemede tekrar gönderiliyordu).
+      for (const spec of this.def.inputs) this.mgr.inputVals.delete(spec.id);
+      this.wantRun = false;
+      this.log('error', 'belirteç reddedildi (401/403)');
+      this.teardown();
+      this.setState('error', 'belirteç reddedildi: yeni belirteç gir');
+      return;
+    }
     if (err && err.code === 'auth') {
       this.challenge = err.challenge || '';
       this.wantRun = false;

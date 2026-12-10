@@ -140,14 +140,8 @@ export const MCP_TEXT = {
   mcpRemove: {
     tr: "Listeden kaldır", en: "Remove from list", de: "Aus Liste entfernen", ru: "Убрать из списка", ar: "إزالة من القائمة", es: "Quitar de la lista", fr: "Retirer de la liste", az: "Siyahıdan çıxar",
   },
-  mcpRemoveConfirm: {
-    tr: "Kaldırmak için tekrar bas", en: "Click again to remove", de: "Zum Entfernen erneut klicken", ru: "Нажми ещё раз, чтобы убрать", ar: "اضغط مرة أخرى للإزالة", es: "Pulsa de nuevo para quitar", fr: "Clique encore pour retirer", az: "Çıxarmaq üçün yenidən bas",
-  },
   mcpRemoveOff: {
     tr: "Bağlı olmayanları kaldır", en: "Remove unconnected", de: "Nicht verbundene entfernen", ru: "Убрать неподключённые", ar: "إزالة غير المتصلة", es: "Quitar los no conectados", fr: "Retirer les non connectés", az: "Qoşulmayanları çıxar",
-  },
-  mcpRemoveOffConfirm: {
-    tr: "{n} sunucu yapılandırmadan silinecek (giriş bilgileri de kapatılır). Eklemek için yeniden kurman gerekir. Devam edilsin mi?", en: "{n} servers will be deleted from the configuration (sign-ins are closed too). You would have to add them again. Continue?", de: "{n} Server werden aus der Konfiguration gelöscht (Anmeldungen werden ebenfalls beendet). Du müsstest sie neu hinzufügen. Fortfahren?", ru: "{n} серверов будут удалены из конфигурации (входы тоже закрываются). Чтобы вернуть, придётся добавить заново. Продолжить?", ar: "سيتم حذف {n} خوادم من الإعدادات (وتُغلق جلسات الدخول أيضًا). ستحتاج إلى إضافتها من جديد. هل تتابع؟", es: "Se eliminarán {n} servidores de la configuración (también se cierran las sesiones). Tendrías que añadirlos de nuevo. ¿Continuar?", fr: "{n} serveurs seront supprimés de la configuration (les connexions sont aussi fermées). Il faudra les rajouter. Continuer ?", az: "{n} server konfiqurasiyadan silinəcək (girişlər də bağlanır). Yenidən əlavə etməli olacaqsan. Davam edilsin?",
   },
   mcpRemoved: {
     tr: "Kaldırıldı", en: "Removed", de: "Entfernt", ru: "Убрано", ar: "تمت الإزالة", es: "Quitado", fr: "Retiré", az: "Çıxarıldı",
@@ -157,6 +151,48 @@ export const MCP_TEXT = {
   },
   mcpRemoveFail: {
     tr: "Kaldırılamadı", en: "Could not remove", de: "Entfernen fehlgeschlagen", ru: "Не удалось убрать", ar: "تعذرت الإزالة", es: "No se pudo quitar", fr: "Retrait impossible", az: "Çıxarmaq alınmadı",
+  },
+  mcpRemoveYes: {
+    tr: "Kaldır", en: "Remove", de: "Entfernen", ru: "Убрать", ar: "إزالة", es: "Quitar", fr: "Retirer", az: "Çıxar",
+  },
+  mcpRemoveNo: {
+    tr: "Vazgeç", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Ləğv et",
+  },
+  mcpRemoveAsk: {
+    tr: "{name} kaldırılsın mı? Giriş bilgisi silinir.", en: "Remove {name}? Its sign-in is deleted.", de: "{name} entfernen? Die Anmeldung wird gelöscht.", ru: "Убрать {name}? Вход будет удалён.", ar: "هل تزيل {name}؟ سيُحذف تسجيل الدخول.", es: "¿Quitar {name}? Se borra su inicio de sesión.", fr: "Retirer {name} ? Sa connexion est supprimée.", az: "{name} çıxarılsın? Giriş məlumatı silinir.",
+  },
+  mcpRemoveAskMany: {
+    tr: "{n} sunucu kaldırılsın mı? Girişleri de silinir.", en: "Remove {n} servers? Their sign-ins are deleted too.", de: "{n} Server entfernen? Auch ihre Anmeldungen werden gelöscht.", ru: "Убрать {n} серверов? Их входы тоже будут удалены.", ar: "هل تزيل {n} خوادم؟ ستُحذف جلسات دخولها أيضًا.", es: "¿Quitar {n} servidores? También se borran sus sesiones.", fr: "Retirer {n} serveurs ? Leurs connexions sont aussi supprimées.", az: "{n} server çıxarılsın? Girişləri də silinir.",
+  },
+  mcpGuideTitle: {
+    tr: "Bu anahtar nedir, nasıl alınır?", en: "What is this key and how do I get it?", de: "Was ist dieser Schlüssel und wie bekomme ich ihn?", ru: "Что это за ключ и как его получить?", ar: "ما هذا المفتاح وكيف أحصل عليه؟", es: "¿Qué es esta clave y cómo la consigo?", fr: "Qu'est-ce que cette clé et comment l'obtenir ?", az: "Bu açar nədir və necə alınır?",
+  },
+  mcpGuideWhich: {
+    tr: "İstenen anahtar", en: "Key requested", de: "Gefragter Schlüssel", ru: "Нужный ключ", ar: "المفتاح المطلوب", es: "Clave pedida", fr: "Clé demandée", az: "İstənilən açar",
+  },
+  mcpGuideWhere: {
+    tr: "Yol", en: "Path", de: "Pfad", ru: "Путь", ar: "المسار", es: "Ruta", fr: "Chemin", az: "Yol",
+  },
+  mcpGuidePerms: {
+    tr: "Önerilen izinler", en: "Recommended permissions", de: "Empfohlene Rechte", ru: "Рекомендуемые права", ar: "الصلاحيات الموصى بها", es: "Permisos recomendados", fr: "Permissions recommandées", az: "Tövsiyə olunan icazələr",
+  },
+  mcpGuideOpen: {
+    tr: "Sayfayı aç", en: "Open page", de: "Seite öffnen", ru: "Открыть страницу", ar: "فتح الصفحة", es: "Abrir página", fr: "Ouvrir la page", az: "Səhifəni aç",
+  },
+  mcpGuideShow: {
+    tr: "Göster", en: "Show", de: "Anzeigen", ru: "Показать", ar: "إظهار", es: "Mostrar", fr: "Afficher", az: "Göstər",
+  },
+  mcpGuideHide: {
+    tr: "Gizle", en: "Hide", de: "Verbergen", ru: "Скрыть", ar: "إخفاء", es: "Ocultar", fr: "Masquer", az: "Gizlət",
+  },
+  mcpGuideFormat: {
+    tr: "Bu değer beklenen biçime benzemiyor ({p} ile başlamalı). Yine de gönderebilirsin.", en: "This doesn't look like the expected format (should start with {p}). You can still send it.", de: "Das sieht nicht nach dem erwarteten Format aus (sollte mit {p} beginnen). Du kannst es trotzdem senden.", ru: "Значение не похоже на ожидаемый формат (должно начинаться с {p}). Всё равно можно отправить.", ar: "لا تبدو هذه القيمة بالصيغة المتوقعة (يجب أن تبدأ بـ {p}). يمكنك إرسالها مع ذلك.", es: "Esto no parece el formato esperado (debe empezar por {p}). Aun así puedes enviarlo.", fr: "Cela ne ressemble pas au format attendu (doit commencer par {p}). Tu peux l'envoyer quand même.", az: "Bu dəyər gözlənilən formata oxşamır ({p} ilə başlamalıdır). Yenə də göndərə bilərsən.",
+  },
+  mcpAskWhy: {
+    tr: "Ajan, {name} hesabında senin adına işlem yapabilsin diye bu anahtarı ister. Anahtar yalnız bellekte tutulur, diske yazılmaz, günlüklerde gizlenir.", en: "The agent asks for this key so it can act on your behalf in {name}. The key is kept in memory only, never written to disk, and masked in logs.", de: "Der Agent braucht diesen Schlüssel, um in {name} in deinem Namen zu handeln. Er bleibt nur im Speicher, wird nie auf die Platte geschrieben und in Logs maskiert.", ru: "Агент запрашивает этот ключ, чтобы действовать от твоего имени в {name}. Ключ хранится только в памяти, не пишется на диск и маскируется в журналах.", ar: "يطلب الوكيل هذا المفتاح ليتصرف نيابةً عنك في {name}. يُحفظ في الذاكرة فقط ولا يُكتب على القرص ويُخفى في السجلات.", es: "El agente pide esta clave para actuar en tu nombre en {name}. Solo se guarda en memoria, nunca en disco, y se oculta en los registros.", fr: "L'agent demande cette clé pour agir en ton nom dans {name}. Elle reste en mémoire uniquement, jamais écrite sur le disque, et masquée dans les journaux.", az: "Agent {name} daxilində sənin adından işləmək üçün bu açarı istəyir. Açar yalnız yaddaşda saxlanır, diskə yazılmır, jurnallarda gizlədilir.",
+  },
+  mcpAskWaitMin: {
+    tr: "Cevap vermezsen istek 5 dakika sonra kendiliğinden iptal olur.", en: "If you don't answer, the request cancels itself after 5 minutes.", de: "Ohne Antwort wird die Anfrage nach 5 Minuten automatisch abgebrochen.", ru: "Если не ответишь, запрос отменится сам через 5 минут.", ar: "إن لم تجب، يُلغى الطلب تلقائيًا بعد 5 دقائق.", es: "Si no respondes, la solicitud se cancela sola a los 5 minutos.", fr: "Sans réponse, la demande s'annule d'elle-même après 5 minutes.", az: "Cavab verməsən, sorğu 5 dəqiqədən sonra özü ləğv olur.",
   },
   mcpAuthHint: {
     tr: "Bu sunucu oturum ister. «Giriş yap» tarayıcını açar; token şifreli saklanır ve arayüze verilmez.", en: "This server needs sign-in. “Sign in” opens your browser; the token is stored encrypted and never shown in the UI.", de: "Dieser Server verlangt eine Anmeldung. „Anmelden“ öffnet deinen Browser; das Token wird verschlüsselt gespeichert und nie in der UI angezeigt.", ru: "Сервер требует вход. «Войти» открывает браузер; токен хранится в зашифрованном виде и не показывается в интерфейсе.", ar: "يتطلب هذا الخادم تسجيل الدخول. يفتح «تسجيل الدخول» المتصفح؛ يُخزَّن الرمز مشفرًا ولا يظهر في الواجهة.", es: "Este servidor pide iniciar sesión. «Iniciar sesión» abre tu navegador; el token se guarda cifrado y no se muestra en la interfaz.", fr: "Ce serveur demande une connexion. « Se connecter » ouvre ton navigateur ; le jeton est stocké chiffré et jamais affiché.", az: "Bu server giriş tələb edir. “Daxil ol” brauzerini açır; token şifrələnmiş saxlanır və interfeysdə göstərilmir.",

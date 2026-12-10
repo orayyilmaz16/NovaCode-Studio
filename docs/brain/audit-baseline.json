@@ -77,6 +77,11 @@
    "sev": "orta"
   },
   {
+   "k": "SEC-OPENEXT|electron/mcp/mcp.cjs",
+   "n": 1,
+   "sev": "orta"
+  },
+  {
    "k": "PERF-DYN-RE|src/components/Preview.tsx",
    "n": 1,
    "sev": "düşük"

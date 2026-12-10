@@ -25,6 +25,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     approve: (id, allow) => ipcRenderer.invoke('mcp:approve', id, allow),
     setOption: (name, key, value) => ipcRenderer.invoke('mcp:setOption', name, key, value),
     answer: (id, ans) => ipcRenderer.invoke('mcp:answer', id, ans),
+    openTokenPage: (url) => ipcRenderer.invoke('mcp:openTokenPage', url),
     subscribe: (id, uri, on) => ipcRenderer.invoke('mcp:subscribe', id, uri, on),
     marketList: (repo) => ipcRenderer.invoke('mcp:marketList', repo),
     marketResolve: (repo, name) => ipcRenderer.invoke('mcp:marketResolve', repo, name),

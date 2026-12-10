@@ -500,6 +500,7 @@ export interface ElectronBridge {
     loginDevice: (id: string) => Promise<{ ok: boolean; error?: string }>;
     cancelDevice: (id: string) => Promise<{ ok: boolean }>;
     answer: (id: string, ans: { action: 'accept'; values: Record<string, string | number | boolean> } | { action: 'decline' } | null) => Promise<{ ok: boolean }>;
+    openTokenPage: (url: string) => Promise<{ ok: boolean }>;
     subscribe: (id: string, uri: string, on: boolean) => Promise<{ ok: boolean; error?: string }>;
     login: (id: string) => Promise<{ ok: boolean; error?: string }>;
     logout: (id: string) => Promise<{ ok: boolean }>;

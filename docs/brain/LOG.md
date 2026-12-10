@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 10.12.2026 07:47 · auto/20261210-043531
+<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/settings|settings]], [[actions/i18n|i18n]], [[actions/testing|testing]]
+- Kod (13): `electron-preload.cjs`, `electron/mcp/mcp-server.cjs`, `electron/mcp/mcp.cjs`, `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/McpAskDialog.tsx`, `src/components/McpSettings.tsx`, `src/i18n/uiTextMcp.ts`, `src/types.ts`, `electron/mcp/token-pages.cjs`, `scripts/tests/token-guides.test.cjs`, `src/components/TokenGuideBody.tsx` … (+1)
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ⚠ eksik belge: README.md
+
 ## 10.12.2026 07:37 · auto/20261210-043531
 <!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvY29tcG9uZW50 -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (1): `src/components/AgentWindow.tsx`
 - Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 20:58 · feat/agent-window-ui-polish
-<!-- sig:c3JjL3N0eWxlLmNzcyx8LEFHRU5ULm1kLENIQU5H -->
-- Alan: [[actions/motion|motion]]
-- Kod (1): `src/style.css`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/motion.md`
 - Durum: ✓ belgelendi

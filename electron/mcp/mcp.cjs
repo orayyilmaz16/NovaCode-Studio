@@ -12,6 +12,7 @@ const childProcess = require('child_process');
 const { DEFAULT_GUARD, SAMPLING, ELICIT, PROTOCOL, LIMITS, isObj, scrub, expand, parseConfig, fullToolName } = require('./mcp-config.cjs');
 const { McpServer } = require('./mcp-server.cjs');
 const { createMarket } = require('./mcp-market.cjs');
+const { isTokenPage } = require('./token-pages.cjs');
 
 class McpManager extends EventEmitter {
   constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null, guard = DEFAULT_GUARD, approve = null, sample = null, prompt = null, sampleVision = null } = {}) {
@@ -354,6 +355,11 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleV
   ipcMain.handle('mcp:saveConfig', (_e, text) => mgr.saveUserConfig(String(text || '').slice(0, 200000)));
   ipcMain.handle('mcp:report', () => mgr.report());
   ipcMain.handle('mcp:approve', (_e, aid, allow) => { const f = pending.get(String(aid)); if (f) f(allow === true); return { ok: !!f }; });
+  // Belirteç rehberi: yalnız sabit listedeki sayfalar (token-pages.cjs, birebir eşleşme) varsayılan tarayıcıda açılır
+  ipcMain.handle('mcp:openTokenPage', async (_e, url) => {
+    if (!isTokenPage(url)) return { ok: false };
+    try { await require('electron').shell.openExternal(url); return { ok: true }; } catch { return { ok: false }; }
+  });
   ipcMain.handle('mcp:answer', (_e, aid, ans) => {
     const f = asks.get(String(aid));
     if (!f) return { ok: false };

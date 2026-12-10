@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, ExternalLink, Loader2, Plug, Plus, RotateCw, Search, Unplug, X } from 'lucide-react';
+import { Check, ExternalLink, KeyRound, Loader2, Plug, Plus, RotateCw, Search, Unplug, X } from 'lucide-react';
 import { t, getUiLang, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextConnectors';
+import '../i18n/uiTextMcp';
+import { TokenGuideBody } from './TokenGuideBody';
 import { getMcpServers, refreshMcp, subscribeMcp } from '../services/mcpStore';
 import { CONNECTORS, CONN_CATS, type ConnCat } from '../services/connectorCatalog';
 import { addMany, addServer, removeServer, NAME_RE } from '../services/connectorConfig';
@@ -111,6 +113,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
   }, [list]);
   const pshown = (list ?? []).filter((p) => (pcat === 'all' || p.category === pcat) && (!needle || `${p.name} ${p.description}`.toLowerCase().includes(needle)));
 
+  const [unArm, setUnArm] = useState<string | null>(null);
   const setB = (k: string, v: boolean) => setBusy((b) => ({ ...b, [k]: v }));
   const setE = (k: string, v: string) => setErrs((e) => { const n = { ...e }; if (v) n[k] = v; else delete n[k]; return n; });
 
@@ -201,7 +204,16 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
     if (s.state === 'error' || s.state === 'stopped') return <button type="button" onClick={() => void retry(s)} className={`${base} bg-white/[0.08] text-zinc-200 hover:bg-white/[0.14]`}><RotateCw size={12} />{t('cnRetry')}</button>;
     return <span className="inline-flex items-center gap-1 text-[12px] text-emerald-300"><Check size={13} />{t('cnConnected')}</span>;
   };
-  const unplug = (c: Card) => c.server && !busy[c.key] ? <button type="button" onClick={() => void disconnect(c.server!)} title={t('cnDisconnect')} aria-label={t('cnDisconnect')} className="size-8 shrink-0 flex items-center justify-center rounded-md text-zinc-500 hover:bg-white/10 hover:text-rose-300 motion-press"><Unplug size={14} /></button> : null;
+  const unplug = (c: Card) => c.server && !busy[c.key] ? <button type="button" aria-expanded={unArm === c.key} onClick={() => setUnArm((a) => (a === c.key ? null : c.key))} title={t('cnDisconnect')} aria-label={t('cnDisconnect')} className="size-8 shrink-0 flex items-center justify-center rounded-md text-zinc-500 hover:bg-white/10 hover:text-rose-300 motion-press"><Unplug size={14} /></button> : null;
+  const unConfirm = (c: Card) => unArm === c.key && c.server ? (
+    <div role="alert" className="aw-in flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-rose-400/30 bg-rose-500/[0.07] p-2.5">
+      <p className="min-w-0 flex-1 basis-48 text-[12px] leading-snug text-zinc-200 break-words">{t('mcpRemoveAsk' as TextKey).replace('{name}', c.name)}</p>
+      <div className="flex flex-wrap gap-1.5">
+        <button type="button" onClick={() => { setUnArm(null); void disconnect(c.server!); }} className="min-h-8 rounded-md bg-rose-500/30 px-3 text-[12px] text-rose-50 hover:bg-rose-500/45 motion-press">{t('mcpRemoveYes' as TextKey)}</button>
+        <button type="button" onClick={() => setUnArm(null)} className="min-h-8 rounded-md bg-white/[0.08] px-3 text-[12px] text-zinc-200 hover:bg-white/[0.14] motion-press">{t('mcpRemoveNo' as TextKey)}</button>
+      </div>
+    </div>
+  ) : null;
   const cardErr = (c: Card) => (errs[c.key] || c.server?.state === 'error') ? <p role="alert" className="text-[11.5px] text-rose-300 break-words">{errs[c.key] || c.server?.error || t('cnErrFail')}</p> : null;
 
   const selCard = sel ? cards.find((c) => c.key === sel) : undefined;
@@ -272,9 +284,13 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
                     ? <ul className="flex flex-wrap gap-1.5">{selCard.server.tools.map((tl) => <li key={tl.name} className="rounded-md bg-white/[0.06] px-2 py-1 text-[11.5px] text-zinc-300" dir="ltr">{tl.name}</li>)}</ul>
                     : <p className="text-[12px] text-zinc-500">{t('cnToolsHint')}</p>}</div>
                 {cardErr(selCard)}
-                <div className="flex items-center gap-2">{action(selCard)}
+                {selCard.token && !isLinked(selCard.server, selCard.token) && (
+                  <div><div className="mb-1.5 flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-zinc-500"><KeyRound size={12} />{t('mcpGuideTitle' as TextKey)}</div><div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3"><TokenGuideBody server={selCard.key} /></div></div>
+                )}
+                <div className="flex flex-wrap items-center gap-2">{action(selCard)}
                   {selCard.site && <a href={selCard.site} target="_blank" rel="noopener noreferrer" className="h-8 inline-flex items-center gap-1.5 rounded-md px-3 text-[12px] text-zinc-300 hover:bg-white/10 motion-press"><ExternalLink size={12} />{t('cnSite')}</a>}
                   <span className="flex-1" />{unplug(selCard)}</div>
+                {unConfirm(selCard)}
               </div>
             ) : (
               <div key={`c-${cat}`} className="cn-pane min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
@@ -289,7 +305,8 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
                       </button>
                       <p className="min-h-[3.6em] break-words text-[12px] leading-snug text-zinc-400 line-clamp-3" dir={c.cat === 'custom' ? 'ltr' : undefined}>{c.desc}</p>
                       {cardErr(c)}
-                      <div className="mt-auto flex items-center gap-2">{action(c)}<span className="flex-1" />{unplug(c)}</div>
+                      <div className="mt-auto flex flex-wrap items-center gap-2">{action(c)}<span className="flex-1" />{unplug(c)}</div>
+                      {unConfirm(c)}
                     </article>
                   ))}
                   {cat !== 'on' && !needle && (
