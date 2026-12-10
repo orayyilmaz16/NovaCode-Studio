@@ -1274,7 +1274,9 @@ button.status-item:hover {
 .aw-vgrip:hover, .aw-vgrip:focus-visible, .aw-viewer[data-drag="true"] .aw-vgrip { background: rgb(129 140 248 / 0.45); outline: none; }
 .aw-viewer[data-drag="true"], .aw-viewer[data-drag="true"] .aw-rail-in { transition: none !important; user-select: none; }
 @container (min-width: 896px) {
-  .aw-viewer[data-open="true"][data-sized="true"], .aw-viewer[data-open="true"][data-sized="true"] .aw-rail-in { width: var(--aw-vw) !important; }
+  .aw-viewer[data-open="true"][data-sized="true"] { width: var(--aw-vw) !important; }
+  /* İç içerik dış kartı kare kare izler (kart genişlerken içerik tek seferde sıçramaz) */
+  .aw-viewer[data-open="true"][data-sized="true"] .aw-rail-in { width: 100% !important; }
 }
 /* İçindeki satırlar şerit her açıldığında sırayla yukarı süzülür */
 .aw-rail .aw-in { animation: none; }
@@ -1635,3 +1637,18 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 .lp-row { animation: lpRowIn var(--dur-base) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger) / 3); }
 .lp-sec { text-transform: none; letter-spacing: 0; }
 .lp-body { scrollbar-gutter: stable; }
+
+/* Bağlayıcılar sayfası (Agent Window): kategori çipleri, kademeli kart girişi, sekme çizgisi ve panel geçişi. Yalnız opacity/transform ve jetonlar. */
+@keyframes cnCardIn { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes cnPaneIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+.cn-card { animation: cnCardIn var(--dur-slow) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * var(--stagger) / 2); }
+.cn-pane { animation: cnPaneIn var(--dur-base) var(--ease-out-soft) both; }
+:dir(rtl) .cn-pane { animation-name: cnPaneInRtl; }
+@keyframes cnPaneInRtl { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.cn-chip { background: rgb(255 255 255 / 0.06); color: var(--color-zinc-400); }
+.cn-chip:hover { background: rgb(255 255 255 / 0.1); color: var(--color-zinc-100); }
+.cn-chip[data-active="true"] { background: color-mix(in srgb, var(--color-indigo-500) 28%, transparent); color: var(--color-indigo-50); }
+.cn-chips { scrollbar-width: none; }
+.cn-tab::after { content: ''; position: absolute; inset-inline: 0.75rem; bottom: -1px; height: 2px; border-radius: 2px; background: var(--color-indigo-400); transform: scaleX(0); transition: transform var(--dur-base) var(--ease-out-soft); }
+.cn-tab[data-active="true"] { color: var(--color-zinc-100); }
+.cn-tab[data-active="true"]::after { transform: scaleX(1); }

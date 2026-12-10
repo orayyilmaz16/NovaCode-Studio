@@ -124,7 +124,7 @@ const section = (t) => console.log(`\n# ${t}`);
   // ---------------------------------------------------------------- kanal sözleşmesi ve bağlı değilken
   section('kanal sözleşmesi ve bağlı değilken');
   let gh = freshModule();
-  const CHANNELS = ['git:copyHash', 'github:cancel', 'github:commitAuthor', 'github:copyCode', 'github:createPr', 'github:listRepos', 'github:login',
+  const CHANNELS = ['git:copyHash', 'github:cancel', 'github:collabProof', 'github:commitAuthor', 'github:copyCode', 'github:createPr', 'github:listRepos', 'github:login',
     'github:logout', 'github:openExternal', 'github:publishRepo', 'github:repoBrowse', 'github:repoCommit', 'github:repoFile', 'github:repoInfo', 'github:status'];
   ok(JSON.stringify(Object.keys(handlers).sort()) === JSON.stringify(CHANNELS), 'kayıtlı kanallar sabit listeyle birebir aynı');
   const st0 = await handlers['github:status']({});
@@ -426,6 +426,75 @@ const section = (t) => console.log(`\n# ${t}`);
     'Authorization başlığı (token) yalnız api.github.com isteklerinde gönderildi');
   ok(!JSON.stringify(events).includes(TOKEN) && !JSON.stringify(events).includes(TOKEN_NEW) && !JSON.stringify(events).includes(REFRESH_NEW),
     'hiçbir renderer bildirimi token veya yenileme token\'ı içermez');
+
+  // ---------------------------------------------------------------- ortak düzenleme oturum kanıtı (github:collabProof)
+  // Bu bölüm "yalnız GitHub'a" denetimlerinden SONRA çalışır: kullanıcının girdiği senkron sunucusuna giden tek istisna isteklerdir.
+  section('ortak düzenleme oturum kanıtı');
+  const sres = (status, body, hdrs = {}) => ({ ok: status >= 200 && status < 300, status, headers: { get: (k) => hdrs[String(k).toLowerCase()] ?? null }, json: async () => body });
+  const SYNC = 'https://sync.example.com';
+  let mark0 = calls.length;
+  const since = () => calls.slice(mark0);
+  const proofOf = async (url) => handlers['github:collabProof']({}, url);
+  const g1 = await connectFresh();
+  mark0 = calls.length; // bağlanma sırasındaki GitHub çağrıları sayılmaz
+  const bad = ['ws://evil.example.com/x', 'http://sync.example.com', 'https://sync.example.com', 'javascript:alert(1)', 'ws://localhost.evil.com:1', 'wss://user:pw@sync.example.com', 'ws://127.0.0.1.evil.com', '', null, 42, undefined];
+  const badRes = [];
+  for (const u of bad) badRes.push(await proofOf(u));
+  ok(badRes.every((x) => x.ok === false && x.error === 'url') && since().length === 0, 'geçersiz/güvensiz adresler (ws uzak, http, kimlik bilgili, taklit localhost, tür hatası) reddedilir ve ağa hiç gidilmez');
+
+  // GitHub modunda olmayan sunucu: token hiç gönderilmez, kanıt boş
+  table[`GET ${SYNC}/auth`] = sres(404, {});
+  let cp = await proofOf('wss://sync.example.com');
+  ok(cp.ok === true && cp.proof === '', 'GitHub modunda olmayan sunucuda kanıt boş döner');
+  ok(since().length === 1 && since().every((c) => !c.auth), 'GitHub modunda olmayan sunucuya token gönderilmedi (yalnız token\'sız yoklama)');
+
+  // GitHub modundaki sunucu: yoklama 401 + X-Nova-Auth, sonra POST /auth ile bir kez token, imzalı oturum
+  table[`GET https://gh.example.com/auth`] = sres(401, {}, { 'x-nova-auth': 'github' });
+  table[`POST https://gh.example.com/auth`] = sres(200, { session: 'payload.sig-1_x', expires: Date.now() + 12 * 3600e3 });
+  cp = await proofOf('wss://gh.example.com');
+  ok(cp.ok === true && cp.proof === 'nova-session.payload.sig-1_x', 'oturum kanıtı nova-session.<oturum> biçiminde döner');
+  const post = calls.slice(mark0).find((c) => c.key === 'POST https://gh.example.com/auth');
+  ok(!!post && post.auth === `Bearer ${TOKEN}`, 'token ana süreçten yalnız POST /auth Authorization başlığıyla gitti');
+  ok(!JSON.stringify(cp).includes(TOKEN), 'renderer\'a dönen yanıtta GitHub token\'ı yok');
+  ok(calls.slice(mark0).filter((c) => c.url.startsWith('https://gh.example.com/auth') && c.key.startsWith('GET')).every((c) => !c.auth), 'token\'sız yoklama Authorization taşımaz');
+  const before = calls.length;
+  cp = await proofOf('wss://gh.example.com');
+  ok(cp.ok && cp.proof === 'nova-session.payload.sig-1_x' && calls.length === before, 'oturum önbelleğe alınır: ikinci istek ağa gitmez');
+
+  // Yerel ws:// http tabanını kullanır
+  table['GET http://127.0.0.1:1234/auth'] = sres(401, {}, { 'x-nova-auth': 'github' });
+  table['POST http://127.0.0.1:1234/auth'] = sres(200, { session: 'a.b', expires: Date.now() + 12 * 3600e3 });
+  cp = await proofOf('ws://127.0.0.1:1234/oda');
+  ok(cp.ok && cp.proof === 'nova-session.a.b', 'yerel ws:// adresi http://…/auth üzerinden doğrulanır');
+
+  // Hata kodları
+  table['GET https://deny.example.com/auth'] = sres(401, {}, { 'x-nova-auth': 'github' });
+  table['POST https://deny.example.com/auth'] = sres(401, {});
+  ok((await proofOf('wss://deny.example.com')).error === 'denied', 'sunucu token\'ı reddederse (izin listesi/geçersiz) "denied"');
+  table['GET https://busy.example.com/auth'] = sres(401, {}, { 'x-nova-auth': 'github' });
+  table['POST https://busy.example.com/auth'] = sres(429, {});
+  ok((await proofOf('wss://busy.example.com')).error === 'busy', 'oran sınırında "busy"');
+  table['GET https://err.example.com/auth'] = sres(401, {}, { 'x-nova-auth': 'github' });
+  table['POST https://err.example.com/auth'] = sres(500, {});
+  ok((await proofOf('wss://err.example.com')).error === 'net', 'sunucu hatasında "net"');
+  table['GET https://down.example.com/auth'] = new TypeError('fetch failed');
+  ok((await proofOf('wss://down.example.com')).error === 'net', 'sunucuya ulaşılamazsa "net" (fırlatılmaz)');
+  table['GET https://weird.example.com/auth'] = sres(401, {}, { 'x-nova-auth': 'github' });
+  for (const [i, bodyOf] of [{ session: 'has space.x', expires: 1 }, { session: 'ok.x' }, { session: 'x'.repeat(601), expires: 1 }, { session: 5, expires: 1 }, null].entries()) {
+    table[`POST https://weird.example.com/auth`] = sres(200, bodyOf);
+    ok((await proofOf('wss://weird.example.com')).error === 'net', `bozuk oturum yanıtı reddedilir (${i + 1}/5)`);
+  }
+
+  // Çıkış: önbellek temizlenir, oturum yoksa signed-out
+  await handlers['github:logout']({});
+  const after = calls.length;
+  cp = await proofOf('wss://gh.example.com');
+  ok(cp.ok === false && cp.error === 'signed-out' && calls.length === after, 'çıkış yapınca önbellekteki oturum atılır ve signed-out döner (ağa gidilmez)');
+  fs.rmSync(tokenFile, { force: true });
+  freshModule();
+  cp = await proofOf('wss://sync.example.com');
+  ok(cp.ok === false && cp.error === 'signed-out', 'GitHub oturumu yokken signed-out');
+  void g1;
 
   fs.rmSync(userData, { recursive: true, force: true });
   Module._load = origLoad;

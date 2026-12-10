@@ -1,5 +1,5 @@
 {
- "date": "09.12.2026",
+ "date": "10.12.2026",
  "items": [
   {
    "k": "PERF-BIGFILE|src/App.tsx",
@@ -82,11 +82,6 @@
    "sev": "düşük"
   },
   {
-   "k": "PERF-DYN-RE|src/services/agentPlugins.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
    "k": "PERF-DYN-RE|src/services/testParse.ts",
    "n": 3,
    "sev": "düşük"
@@ -103,11 +98,16 @@
   },
   {
    "k": "PERF-LS-WRITE|src/components/AgentWindow.tsx",
-   "n": 1,
+   "n": 2,
    "sev": "düşük"
   },
   {
    "k": "PERF-LS-WRITE|src/components/ChatSessions.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-LS-WRITE|src/components/ConnectorsWindow.tsx",
    "n": 1,
    "sev": "düşük"
   },
@@ -159,11 +159,6 @@
   {
    "k": "PERF-LS-WRITE|src/services/agentGithubOpen.ts",
    "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/agentPlugins.ts",
-   "n": 2,
    "sev": "düşük"
   },
   {

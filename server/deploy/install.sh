@@ -18,7 +18,7 @@ if [ ! -f .env ]; then
     [[ "$ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "HATA: Genel IP bulunamadı; SYNC_HOST=<alan adı> ile yeniden dene."; exit 1; }
     host="${ip//./-}.sslip.io"
   fi
-  printf 'NOVA_SYNC_TOKEN=%s\nSYNC_HOST=%s\n' "$token" "$host" > .env
+  printf 'NOVA_SYNC_TOKEN=%s\nSYNC_HOST=%s\nNOVA_SYNC_GITHUB_AUTH=1\n' "$token" "$host" > .env
   chmod 600 .env
   echo ".env oluşturuldu (izin 600)."
 else

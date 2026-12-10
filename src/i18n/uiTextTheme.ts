@@ -808,6 +808,12 @@ export const THEME_TEXT = {
   set_collabEnabled: {
     tr: "Ortak düzenlemeyi aç", en: "Enable collaboration", de: "Zusammenarbeit aktivieren", ru: "Включить совместную работу", ar: "تفعيل التحرير المشترك", es: "Activar colaboración", fr: "Activer la collaboration", az: "Birgə redaktəni aktiv et",
   },
+  set_collabShowName: {
+    tr: "Adımı ortak düzenlemede göster", en: "Show my name in collaboration", de: "Meinen Namen bei der Zusammenarbeit anzeigen", ru: "Показывать моё имя при совместной работе", ar: "إظهار اسمي في التحرير المشترك", es: "Mostrar mi nombre en la colaboración", fr: "Afficher mon nom dans la collaboration", az: "Birgə redaktədə adımı göstər",
+  },
+  setDesc_collabShowName: {
+    tr: "Açıkken diğer katılımcılar imlecinde GitHub kullanıcı adını görür. Kapalıyken \"Misafir\" görünür. Avatar ve e-posta paylaşılmaz; ad yalnız oturum boyunca bellekte kalır.", en: "When on, other participants see your GitHub username on your cursor. When off, they see \"Guest\". Avatar and email are never shared; the name stays in memory only for the session.", de: "Wenn aktiviert, sehen andere Teilnehmer deinen GitHub-Benutzernamen am Cursor. Sonst erscheint \"Gast\". Avatar und E-Mail werden nie geteilt; der Name bleibt nur für die Sitzung im Speicher.", ru: "Если включено, другие участники видят твоё имя GitHub у курсора. Иначе — «Гость». Аватар и e-mail не передаются; имя хранится в памяти только на время сеанса.", ar: "عند التفعيل يرى المشاركون الآخرون اسم GitHub الخاص بك عند المؤشر، وعند الإيقاف يرون \"ضيف\". لا تتم مشاركة الصورة الرمزية أو البريد الإلكتروني، ويبقى الاسم في الذاكرة طوال الجلسة فقط.", es: "Si está activado, los demás participantes ven tu nombre de usuario de GitHub en tu cursor. Si no, ven \"Invitado\". El avatar y el correo nunca se comparten; el nombre solo queda en memoria durante la sesión.", fr: "Activé, les autres participants voient ton nom d'utilisateur GitHub sur ton curseur. Désactivé, ils voient « Invité ». L'avatar et l'e-mail ne sont jamais partagés ; le nom reste en mémoire uniquement pendant la session.", az: "Aktiv olduqda digər iştirakçılar kursorunda GitHub istifadəçi adını görür. Deaktiv olduqda \"Qonaq\" görünür. Avatar və e-poçt paylaşılmır; ad yalnız sessiya boyu yaddaşda qalır.",
+  },
   set_collabUrl: {
     tr: "Sunucu adresi", en: "Server address", de: "Server-Adresse", ru: "Адрес сервера", ar: "عنوان الخادم", es: "Dirección del servidor", fr: "Adresse du serveur", az: "Server ünvanı",
   },

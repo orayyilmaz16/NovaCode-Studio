@@ -3,6 +3,111 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 10.12.2026 07:28 · auto/20261209-094923
+<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
+- Alan: [[actions/testing|testing]]
+- Kod (1): `scripts/tests/agent-window.test.cjs`
+- Belge (2): `AGENT.md`, `docs/brain/actions/testing.md`
+- Durum: ✓ belgelendi
+
+## 10.12.2026 06:36 · auto/20261209-094923
+<!-- sig:ZWxlY3Ryb24vZ2l0L2dpdGh1Yi5janMsc2NyaXB0 -->
+- Alan: [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
+- Kod (15): `electron/git/github.cjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/syncserver-github.test.cjs`, `server/deploy/README.md`, `server/sync-server.mjs`, `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/components/EditorArea.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextConnectors.ts`, `src/services/connectorCatalog.ts` … (+3)
+- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`, `docs/brain/actions/testing.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
+- Durum: ✓ belgelendi
+
+## 10.12.2026 06:23 · auto/20261209-094923
+<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/settings|settings]]
+- Kod (6): `scripts/tests/agent-window.test.cjs`, `src/components/EditorArea.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextTheme.ts`, `src/services/collabRoom.ts`, `src/services/settingsSchema.json`
+- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
+- Durum: ✓ belgelendi
+
+## 10.12.2026 06:21 · auto/20261209-094923
+<!-- sig:c3JjL3NlcnZpY2VzL2JyYW5kSWNvbnMudHMsc3Jj -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (6): `src/services/brandIcons.ts`, `src/services/connectorCatalog.ts`, `scripts/tests/fixtures/gh-fetch-stub.mjs`, `scripts/tests/syncserver-github.test.cjs`, `src/assets/brands/asana.svg`, `src/assets/brands/atlassian.svg`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
+- Durum: ✓ belgelendi
+
+## 10.12.2026 06:17 · auto/20261209-094923
+<!-- sig:c2VydmVyL2RlcGxveS9SRUFETUUubWQsc2VydmVy -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (3): `server/deploy/README.md`, `server/deploy/docker-compose.yml`, `server/deploy/install.sh`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/sync-deploy.md`
+- Durum: ✓ belgelendi
+
+## 10.12.2026 06:16 · auto/20261209-094923
+<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
+- Kod (7): `electron-preload.cjs`, `electron/git/github.cjs`, `server/sync-server.mjs`, `src/components/EditorArea.tsx`, `src/i18n/uiText.ts`, `src/services/collabRoom.ts`, `src/types.ts`
+- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
+- Durum: ✓ belgelendi
+
+## 10.12.2026 06:13 · auto/20261209-094923
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `src/components/AgentWindow.tsx`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
+## 10.12.2026 06:11 · auto/20261209-094923
+<!-- sig:ZWxlY3Ryb24vbWNwL21jcC5janMsc3JjL2NvbXBv -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (6): `electron/mcp/mcp.cjs`, `src/components/AgentWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/services/mcpSummary.ts`, `src/types.ts`, `src/components/McpBrandMark.tsx`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
+- Durum: ✓ belgelendi
+
+## 09.12.2026 14:31 · auto/20261209-094923
+<!-- sig:c2NyaXB0cy90ZXN0cy9jb25uZWN0b3JzLnRlc3Qu -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (3): `scripts/tests/connectors.test.cjs`, `src/components/ConnectorsWindow.tsx`, `src/services/brandIcons.ts`
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
+## 09.12.2026 14:05 · auto/20261209-094923
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (3): `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/ConnectorsIcon.tsx`
+- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ui-design.md`
+- Durum: ⚠ eksik belge: README.md; docs/wiki/
+
+## 09.12.2026 13:21 · auto/20261209-094923
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]], [[actions/motion|motion]]
+- Kod (15): `electron-main.cjs`, `electron-preload.cjs`, `electron/mcp/mcp.cjs`, `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`, `src/i18n/uiText.ts`, `src/style.css`, `src/types.ts`, `electron/mcp/mcp-plugin.cjs`, `scripts/tests/connectors.test.cjs`, `scripts/tests/mcp-plugin.test.cjs`, `src/components/ConnectorsPage.tsx` … (+3)
+- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/motion.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
+- Durum: ✓ belgelendi
+
+## 09.12.2026 13:01 · auto/20261209-094923
+<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
+- Kod (16): `electron-preload.cjs`, `electron/remote/ssh-core.cjs`, `electron/remote/ssh.cjs`, `scripts/tests/environments.test.cjs`, `scripts/tests/ssh.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/LocationPicker.tsx`, `src/components/RemoteMenu.tsx`, `src/i18n/uiTextDev.ts`, `src/services/environments.ts`, `src/types.ts` … (+4)
+- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/remote-ssh.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
+- Durum: ✓ belgelendi
+
+## 09.12.2026 12:49 · main
+<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
+- Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
+- Kod (11): `scripts/tests/agent-window.test.cjs`, `scripts/tests/terminal-menu.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AgentHeroDiagram.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextAgentWin.ts`, `src/i18n/uiTextAi.ts`, `src/services/useResizableWidth.ts`, `src/style.css`
+- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
+## 09.12.2026 12:38 · main
+<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
+- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]]
+- Kod (3): `scripts/tests/terminal-menu.test.cjs`, `src/components/AgentWindow.tsx`, `src/services/useResizableWidth.ts`
+- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
+## 09.12.2026 12:37 · auto/20261209-093241
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `src/components/AgentWindow.tsx`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
+- Durum: ✓ belgelendi
+
 ## 09.12.2026 12:32 · main
 <!-- sig:c2NyaXB0cy90ZXN0cy9sb2NhdGlvbi1waWNrZXIu -->
 - Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
@@ -176,109 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
 - Kod (3): `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/style.css`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/motion.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 13:50 · auto/20261207-092529
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRGaWxlVmlldy50 -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
-- Kod (4): `src/components/AgentFileView.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/style.css`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 13:47 · auto/20261207-092529
-<!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvQXBwLnRzeCxz -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (5): `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/components/AgentFileView.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:47 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
-- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]]
-- Kod (3): `scripts/tests/terminal-menu.test.cjs`, `src/components/AgentWindow.tsx`, `src/components/PaneSwitcher.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:45 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9jdXN0b21pemF0aW9ucy50 -->
-- Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
-- Kod (5): `scripts/tests/customizations.test.cjs`, `scripts/tests/terminal-menu.test.cjs`, `src/components/AgentWindow.tsx`, `src/components/Menu.tsx`, `src/style.css`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:41 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
-- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]]
-- Kod (5): `scripts/tests/terminal-menu.test.cjs`, `src/components/LocationPicker.tsx`, `src/components/ModelMenu.tsx`, `src/components/ThinkingMenu.tsx`, `src/services/exclusiveMenu.ts`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:39 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9sb2NhdGlvbi1waWNrZXIu -->
-- Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ai-assistant|ai-assistant]], [[actions/motion|motion]], [[actions/ui-design|ui-design]]
-- Kod (5): `scripts/tests/location-picker.test.cjs`, `scripts/tests/terminal-menu.test.cjs`, `src/components/AIAssistant.tsx`, `src/style.css`, `src/components/AgentHeroDiagram.tsx`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:32 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
-- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
-- Kod (3): `scripts/tests/terminal-menu.test.cjs`, `src/components/AgentWindow.tsx`, `src/style.css`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/terminal.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:25 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9sYXlvdXQtbWVudS50ZXN0 -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/terminal|terminal]], [[actions/i18n|i18n]]
-- Kod (8): `scripts/tests/layout-menu.test.cjs`, `src/App.tsx`, `src/components/AgentTerminal.tsx`, `src/components/AgentWindow.tsx`, `src/components/PtyView.tsx`, `src/i18n/uiTextAgentWin.ts`, `scripts/tests/terminal-menu.test.cjs`, `src/services/terminalMenu.ts`
-- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/terminal.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:12 · auto/20261207-092529
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRTaWRlUGFuZXMu -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]], [[actions/terminal|terminal]]
-- Kod (5): `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/style.css`, `src/components/AgentTerminal.tsx`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:05 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (2): `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:02 · auto/20261207-092529
-<!-- sig:c3JjL0FwcC50c3gsfCxBR0VOVC5tZCxDSEFOR0VM -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/App.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 08:14 · auto/20261207-092529
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
-- Kod (4): `src/components/AgentWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/components/RailSection.tsx`, `src/style.css`
-- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/motion.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 08:04 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (7): `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`, `src/i18n/uiText.ts`, `scripts/tests/customizations.test.cjs`, `src/components/CustomizationsWindow.tsx`, `src/i18n/uiTextCustom.ts`, `src/services/customizations.ts`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 07:53 · auto/20261207-092529
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (2): `src/components/AgentWindow.tsx`, `src/components/RailSection.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 07:48 · auto/20261207-092529
-<!-- sig:c3JjL0FwcC50c3gsfCxBR0VOVC5tZCxDSEFOR0VM -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/App.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
 - Durum: ✓ belgelendi

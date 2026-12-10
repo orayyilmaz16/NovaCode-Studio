@@ -195,5 +195,16 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(/const CHAT_MIN = 300;/.test(rw) && /const VW_MAX = 1400;/.test(aw0), 'görüntüleyici sınırı genişledi: sohbet asgarisi 300, üst sınır 1400');
   }
 
+  {
+    const rw2 = read('src/services/useResizableWidth.ts');
+    ok(rw2.includes('me.parentElement') && rw2.includes('row.children') && rw2.includes('row.clientWidth - others'), 'useResizableWidth: kardeş sütunlar kendi satırından ölçülür (üst sınır asgariye çökmez)');
+  }
+
+  {
+    const aw10 = read('src/components/AgentWindow.tsx'); const css10 = read('src/style.css');
+    ok(aw10.includes('window.setTimeout(read, 360)') && aw10.includes("vw2.dataset.grown !== 'true'") && aw10.includes('data-grown={grow > 0}'), 'görüntüleyici tabanı animasyon bitince ölçülür, büyütülmüşken ölçülmez');
+    ok(css10.includes('.aw-viewer[data-open="true"][data-sized="true"] .aw-rail-in { width: 100% !important; }'), 'görüntüleyici içeriği dış kartı izler (sıçrama yok)');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm testler geçti');
 })().catch((e) => { console.log('FAIL beklenmeyen hata', e); process.exitCode = 1; });

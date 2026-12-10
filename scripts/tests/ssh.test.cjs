@@ -80,4 +80,14 @@ ok(hs2.get('h-a') && hs2.get('h-a').name === 'Yeni', 'profil diskten geri yükle
 ok(!fs.readFileSync(path.join(dir, 'hosts.json'), 'utf8').match(/password|passphrase/i), 'diskteki dosyada gizli alan yok');
 hs.remove('h-a');
 ok(hs.list().length === 0, 'profil silinir');
+// Port tüneli doğrulaması
+{
+  const c = core.cleanTunnel;
+  ok(JSON.stringify(c({ remotePort: 8080 })) === JSON.stringify({ localPort: 0, remoteHost: '127.0.0.1', remotePort: 8080 }), 'tünel: varsayılanlar (yerel port otomatik, uzak 127.0.0.1)');
+  ok(c({ localPort: 3000, remoteHost: 'db.internal', remotePort: 5432 }).localPort === 3000, 'tünel: geçerli istek');
+  ok(c({ localPort: 80, remotePort: 80 }) === null, 'tünel: ayrıcalıklı yerel port (<1024) reddedilir');
+  ok(c({ remotePort: 0 }) === null && c({ remotePort: 70000 }) === null && c({ remotePort: 'x' }) === null && c({ remotePort: 1.5 }) === null, 'tünel: uzak port aralığı');
+  ok(c({ remotePort: 80, remoteHost: 'a b' }) === null && c({ remotePort: 80, remoteHost: 'x;rm -rf' }) === null && c({ remotePort: 80, remoteHost: '-bad' }) === null && c({ remotePort: 80, remoteHost: 'a'.repeat(300) }) === null, 'tünel: uzak ana bilgisayar adı güvenli karakterlerle sınırlı');
+  ok(c(null) === null && c('x') === null, 'tünel: nesne olmayan reddedilir');
+}
 fs.rmSync(dir, { recursive: true, force: true });

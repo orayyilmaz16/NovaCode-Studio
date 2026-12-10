@@ -119,9 +119,11 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
     } finally { setBusy(''); }
   };
 
+  // github.dev için depo: gözatılan (seçili) GitHub deposu önceliklidir; yoksa açık klasörün bağlı deposu
+  const devRepo = activeRepo || repoFullName;
   const items = useMemo(
-    () => buildEnvironmentItems({ desktop: !!api?.github?.openExternal, canSsh: !!onOpenRemote, repoFullName, wslDistros: onOpenWsl ? distros : [] }),
-    [api, onOpenRemote, onOpenWsl, repoFullName, distros],
+    () => buildEnvironmentItems({ desktop: !!api?.github?.openExternal, canSsh: !!onOpenRemote, repoFullName: devRepo, wslDistros: onOpenWsl ? distros : [] }),
+    [api, onOpenRemote, onOpenWsl, devRepo, distros],
   );
 
   const pick = useCallback((fn: () => void) => { setOpen(false); fn(); }, []);
@@ -130,7 +132,8 @@ export const LocationPicker: React.FC<Props> = ({ rootPath, onPickFolder, onOpen
     if (it.disabled) return;
     switch (it.action) {
       case 'cloud': void api?.github?.openExternal(CODESPACES_URL); break;
-      case 'githubdev': { const u = githubDevUrl(repoFullName); if (u) void api?.github?.openExternal(u); break; }
+      case 'githubdev': { const u = githubDevUrl(devRepo); if (u) void api?.github?.openExternal(u); break; }
+      case 'tunnel': window.dispatchEvent(new Event('nova:tunnel')); break;
       case 'wsl': if (it.distro) onOpenWsl?.(it.distro); break;
       case 'ssh': case 'manage': onOpenRemote?.(); break;
       default: break;

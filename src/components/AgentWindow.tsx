@@ -1,12 +1,11 @@
 import { setActiveRepo } from '../services/agentActiveRepo';
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, PlugZap, Puzzle,
+  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, PlugZap,
   RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
-import { AgentPlugins } from './AgentPlugins';
 import { GithubProfileButton } from './GithubProfile';
 import { AgentRepoPane, clearRepoPaneMemo } from './AgentRepoPane';
 import { useResizableWidth } from '../services/useResizableWidth';
@@ -25,13 +24,17 @@ const GithubProfileWindow = lazy(() => import('./GithubProfileWindow').then((m) 
 const McpWindow = lazy(() => import('./McpWindow').then((m) => ({ default: m.McpWindow })));
 const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
-import { allPlugins, cfgOf, getPluginState, subscribePlugins } from '../services/agentPlugins';
+import { ConnectorsIcon } from './ConnectorsIcon';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextCustom';
 import '../i18n/uiTextAi';
+import '../i18n/uiTextConnectors';
 import { useSettingValue } from '../services/SettingsContext';
 import { getMcpServers, refreshMcp, subscribeMcp, mcpAvailable } from '../services/mcpStore';
+import { isMcpLinked, mcpDotState } from '../services/mcpSummary';
+import { McpBrandMark } from './McpBrandMark';
+import { mcpDisplayName } from '../services/connectorCatalog';
 import { loadSessions, type AiSession } from '../services/aiClient';
 import type { FileItem, GitFile } from '../types';
 
@@ -75,6 +78,10 @@ const RW_MAX = 640;
 const MORE_KEY = 'nova.agentWin.moreOpen';
 const MCP_KEY = 'nova.agentWin.mcpOpen';
 const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
+/** Seçili GitHub deposu klasör gibi kalıcıdır (yalnız `sahip/depo` adı yerelde; içerik/token yok). */
+const REPO_KEY = 'nova.agentWin.repo';
+const loadRepo = () => { try { const v = localStorage.getItem(REPO_KEY) ?? ''; return /^[\w.-]+\/[\w.-]+$/.test(v) ? v : ''; } catch { return ''; } };
+const saveRepo = (v: string) => { try { if (v) localStorage.setItem(REPO_KEY, v); else localStorage.removeItem(REPO_KEY); } catch { /* depolama kapalı */ } };
 const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
 type PaneTab = 'plan' | 'changes' | 'files' | 'browser';
 const PANES: { k: PaneTab; Icon: typeof ListChecks; label: () => string }[] = [
@@ -200,7 +207,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   const [right, setRight] = useState(() => wide && flag(RIGHT_KEY, true));
   const [tab, setTab] = useState<PaneTab>('changes');
   // GitHub deposuna klonlamadan gözat: sağ panel depo görünümüne geçer (klasör yapısı + son commit'ler); sekme seçilince kapanır
-  const [repoView, setRepoView] = useState('');
+  const [repoView, setRepoView] = useState(loadRepo);
+  const mountedAt = useRef(Date.now());
   // Alt terminal: üst çubuktaki düğmeyle aşağı doğru açılır; bir kez açılınca oturum bağlı kalır
   const [termOpen, setTermOpen] = useState(() => flag('nova.aw.term', false));
   const [termSeen, setTermSeen] = useState(termOpen);
@@ -213,7 +221,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   useEffect(() => {
     if (prevRoot.current === rootPath) return;
     prevRoot.current = rootPath;
-    setRepoView('');
+    // Açılışta geri yüklenen klasör, kullanıcının son seçtiği depoyu ezmez; sonradan klasör açılırsa depo yerine klasör gelir
+    if (rootPath && Date.now() - mountedAt.current > 2500) setRepoView('');
     if (rootPath) { setTab('files'); setRight(true); save(RIGHT_KEY, true); setSeen((v) => ({ ...v, files: true })); }
   }, [rootPath]);
   const [tips, setTips] = useState(() => flag(TIPS_KEY, true));
@@ -255,17 +264,20 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   const leftEl = useRef<HTMLElement | null>(null);
   const settled = useRef({ side: 0, view: 0, left: 0 });
   useEffect(() => {
-    const ro = new ResizeObserver(() => {
+    // Ölçüm animasyon bitince yapılır: geçiş sırasındaki ara genişlikler taban sayılırsa sonraki açılış/kapanışta görünüm yanlış boyuta atlar.
+    let timer = 0;
+    const read = () => {
       const sd = sideEl.current; const vw2 = viewEl.current; const lf = leftEl.current;
       if (sd && sd.dataset.open === 'true') settled.current.side = sd.getBoundingClientRect().width;
       if (lf && lf.dataset.open === 'true') settled.current.left = lf.getBoundingClientRect().width;
-      // Taban genişlik: sağ panel açıkken ölçülür (sol şerit açık olmak zorunda değil; görüntüleyici genişliği flex'ten değil sınıf/değişkenden gelir)
-      if (vw2 && vw2.dataset.open === 'true' && sd?.dataset.open === 'true' && vw2.dataset.drag !== 'true') settled.current.view = vw2.getBoundingClientRect().width;
-    });
+      // Taban genişlik: sağ panel açıkken ve görünüm büyütülmemişken ölçülür (sol şerit açık olmak zorunda değil)
+      if (vw2 && vw2.dataset.open === 'true' && vw2.dataset.grown !== 'true' && sd?.dataset.open === 'true' && vw2.dataset.drag !== 'true') settled.current.view = vw2.getBoundingClientRect().width;
+    };
+    const ro = new ResizeObserver(() => { window.clearTimeout(timer); timer = window.setTimeout(read, 360); });
     if (sideEl.current) ro.observe(sideEl.current);
     if (viewEl.current) ro.observe(viewEl.current);
     if (leftEl.current) ro.observe(leftEl.current);
-    return () => ro.disconnect();
+    return () => { window.clearTimeout(timer); ro.disconnect(); };
   }, []);
   const rres = useResizableWidth({ storageKey: RW_KEY, min: tab === 'browser' ? 320 : 224, cap: RW_MAX, bodyRef });
   // Sol gezinme kapanınca da görüntüleyici boşalan yeri devralır (sağ panel kapanışıyla birikir)
@@ -279,15 +291,15 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     window.addEventListener('nova:aw-view', h);
     return () => window.removeEventListener('nova:aw-view', h);
   });
-  useEffect(() => { setActiveRepo(repoView); return () => setActiveRepo(''); }, [repoView]);
+  useEffect(() => { setActiveRepo(repoView); saveRepo(repoView); return () => setActiveRepo(''); }, [repoView]);
   const toggleLeft = () => { if (narrow()) setRight(false); setLeft((v) => { save(LEFT_KEY, !v); return !v; }); };
   const toggleRight = () => { if (narrow()) setLeft(false); setRight((v) => { save(RIGHT_KEY, !v); return !v; }); };
   useEffect(() => {
-    const h = (e: Event) => { const f = (e as CustomEvent<string>).detail; if (typeof f === 'string' && f) { if (narrow()) setLeft(false); setRepoView(f); setRight(true); save(RIGHT_KEY, true); } };
+    const h = (e: Event) => { const f = (e as CustomEvent<string>).detail; if (typeof f === 'string' && f) { if (narrow()) setLeft(false); setRepoView(f); setTab('files'); setRight(true); save(RIGHT_KEY, true); } };
     window.addEventListener('nova:aw-repo', h);
     return () => window.removeEventListener('nova:aw-repo', h);
   }, []);
-  const pickTab = (k: PaneTab) => { setRepoView(''); if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
+  const pickTab = (k: PaneTab) => { if (narrow()) setLeft(false); if (right && tab === k) { setRight(false); save(RIGHT_KEY, false); return; } setTab(k); setRight(true); save(RIGHT_KEY, true); if (k === 'changes' || k === 'files') setSeen((s) => ({ ...s, [k]: true })); };
 
   const { scan, busy: scanBusy, refresh: refreshScan } = useScan(rootPath, files, moreOpen || custOpen || warm);
   const custCounts = useCustomCounts(scan);
@@ -315,21 +327,29 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     return () => window.removeEventListener('nova:ai-session-state', h);
   }, []);
   const showHero = !hasChat || emptyActive;
-  const [view, setView] = useState<'chat' | 'plugins' | 'auto'>('chat');
-  const plugins = useSyncExternalStore(subscribePlugins, getPluginState, getPluginState);
-  const pluginOn = allPlugins(plugins).filter((p) => cfgOf(plugins, p.id).enabled).length;
+  const [view, setView] = useState<'chat' | 'auto'>('chat');
+  const connOn = servers.filter((s) => s.source === 'user' && isMcpLinked(s)).length;
 
   const runServer = (id: string, state: string) => {
     const api = window.electronAPI?.mcp;
     if (!api) return;
     void (state === 'error' || state === 'ready' ? api.restart(id) : api.start(id)).then(() => refreshMcp()).catch(() => undefined);
   };
+  const [signing, setSigning] = useState<Record<string, boolean>>({});
+  const [signErr, setSignErr] = useState<Record<string, boolean>>({});
+  const signIn = (id: string) => {
+    const api = window.electronAPI?.mcp;
+    if (!api || signing[id]) return;
+    setSigning((m) => ({ ...m, [id]: true }));
+    setSignErr((m) => { const c = { ...m }; delete c[id]; return c; });
+    void api.login(id).then((r) => { if (!r.ok) setSignErr((m) => ({ ...m, [id]: true })); }).catch(() => setSignErr((m) => ({ ...m, [id]: true }))).then(() => refreshMcp()).catch(() => undefined).finally(() => setSigning((m) => { const c = { ...m }; delete c[id]; return c; }));
+  };
   const newChat = () => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-new')); };
   const openChat = (id: string) => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id })); };
 
   const steps = [
     { k: 's1', label: t('agentWinStep1'), hint: t('agentWinStep1Hint'), done: hasChat },
-    { k: 's2', label: t('agentWinStep2'), hint: t('agentWinStep2Hint'), done: servers.length > 0 },
+    { k: 's2', label: t('agentWinStep2'), hint: t('agentWinStep2Hint'), done: servers.some((s) => isMcpLinked(s)) },
     { k: 's3', label: t('agentWinStep3'), hint: t('agentWinStep3Hint'), done: seen.changes },
     { k: 's4', label: t('agentWinStep4'), hint: t('agentWinStep4Hint'), done: seen.files },
     { k: 's5', label: t('agentWinStep5'), hint: t('agentWinStep5Hint'), done: !!model },
@@ -346,7 +366,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
       <div
         role={standalone ? 'main' : 'dialog'}
         aria-modal="false"
-        aria-label="Agent Window"
+        aria-label={t('agentWinName')}
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => { if (e.key === 'Escape' && !e.defaultPrevented && (e.target as HTMLElement).tagName !== 'TEXTAREA') { e.stopPropagation(); close(); } }}
         className={standalone
@@ -359,7 +379,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
             <button type="button" onClick={toggleLeft} title={t('agentWinRail')} aria-label={t('agentWinRail')} aria-pressed={left} className={`${iconBtn} app-no-drag shrink-0`}><PanelLeft size={15} /></button>
             <div className={`flex items-center gap-1.5 flex-1 min-w-0 h-full ps-1 ${standalone ? 'app-drag' : ''}`}>
               <img src="./agent-logo.svg" alt="" width={20} height={20} className="shrink-0 rounded-[5px]" draggable={false} />
-              <span className="font-medium text-zinc-100 truncate min-w-0 hidden @xl:inline">Agent Window</span>
+              <span className="font-medium text-zinc-100 truncate min-w-0 hidden @xl:inline">{t('agentWinName')}</span>
             </div>
           </div>
           <div className="flex items-center justify-end gap-1 flex-1 min-w-0 h-full">
@@ -458,8 +478,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                   <p className="flex items-start gap-1.5 text-zinc-500"><ShieldCheck size={12} className="mt-0.5 shrink-0 text-emerald-400" />{t('agentWinLocal')}</p>
                 </div>
               )}
-              <button type="button" onClick={() => { afterNav(); setView((v) => (v === 'plugins' ? 'chat' : 'plugins')); }} aria-pressed={view === 'plugins'} className={`${navBtn} ${view === 'plugins' ? 'bg-white/[0.08] text-zinc-100' : ''}`}>
-                <Puzzle size={14} className={view === 'plugins' ? 'text-indigo-300' : 'text-zinc-500'} /><span className="flex-1 truncate text-start">{t('agentWinPlugins')}</span>{pluginOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-indigo-500/25 text-indigo-100">{pluginOn}</span>}
+              <button type="button" onClick={() => { afterNav(); window.dispatchEvent(new Event('nova:connectors')); }} className={navBtn}>
+                <ConnectorsIcon size={14} className="text-zinc-500" /><span className="flex-1 truncate text-start">{t('cnWinTitle')}</span>{connOn > 0 && <span className="text-[11px] px-1.5 rounded-full bg-emerald-500/20 text-emerald-200 tabular-nums">{connOn}</span>}
               </button>
               <div className="flex items-center gap-0.5">
                 <button type="button" onClick={() => setMcpListOpen((v) => { save(MCP_KEY, !v); return !v; })} aria-expanded={mcpListOpen} aria-controls="aw-mcp" className={`${navBtn} flex-1 min-w-0`}>
@@ -472,16 +492,23 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                 <ul id="aw-mcp" className="space-y-0.5" inert={!mcpListOpen}>
                   {(!mcpAvailable() || servers.length === 0) && <li className="ps-8 pe-2 py-1 text-[12px] text-zinc-500">{t('agentWinMcpNone')}</li>}
                   {servers.map((s) => (
-                    <li key={s.id} className="flex items-center gap-2 h-7 ps-8 pe-1 rounded-md hover:bg-white/[0.06]">
-                      <span className={`size-2 rounded-full shrink-0 ${DOT[s.state] ?? DOT.stopped}`} aria-hidden />
-                      <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{s.name}</span>
-                      {s.state === 'ready' && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
-                      {!s.disabled && s.trusted && s.state !== 'starting' && (
+                    <Fragment key={s.id}>
+                    <li className="flex items-center gap-2 h-7 ps-8 pe-1 rounded-md hover:bg-white/[0.06]">
+                      <span className={`size-2 rounded-full shrink-0 ${DOT[mcpDotState(s)] ?? DOT.stopped}`} aria-hidden />
+                      <McpBrandMark name={s.name} />
+                      <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{mcpDisplayName(s.name)}</span>
+                      {isMcpLinked(s) && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
+                      {!s.disabled && s.trusted && s.oauth && !s.signedIn && !s.authHeader && (s.state === 'auth' || s.state === 'ready') && (
+                        <button type="button" disabled={!!signing[s.id]} onClick={() => signIn(s.id)} className="h-6 shrink-0 inline-flex items-center gap-1 rounded-md bg-indigo-500/25 px-2 text-[11px] text-indigo-100 hover:bg-indigo-500/35 disabled:opacity-60 motion-press">{signing[s.id] ? <Loader2 size={11} className="animate-spin" /> : null}{t('cnSignIn')}</button>
+                      )}
+                      {!s.disabled && s.trusted && s.state !== 'starting' && !(s.oauth && !s.signedIn && !s.authHeader && (s.state === 'auth' || s.state === 'ready')) && (
                         <button type="button" onClick={() => runServer(s.id, s.state)} title={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} aria-label={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
                           {s.state === 'stopped' ? <Play size={12} /> : <RotateCw size={12} />}
                         </button>
                       )}
                     </li>
+                    {signErr[s.id] && <li role="alert" className="ps-8 pe-2 pb-1 text-[11px] leading-snug text-rose-300">{t('cnSignInFail')}</li>}
+                    </Fragment>
                   ))}
                 </ul>
               </div>
@@ -512,7 +539,6 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
           <div className="flex flex-1 min-w-0 min-h-0">
           {/* Orta: karşılama + sohbet */}
           <main className="aw-main aw-card aw-card-in flex-1 min-w-0 min-h-0 flex flex-col">
-            {view === 'plugins' && <div className="aw-view flex-1 min-h-0 flex flex-col"><AgentPlugins root={rootPath} onClose={() => setView('chat')} /></div>}
             {view === 'auto' && (
               <div className="aw-view flex-1 min-h-0 flex flex-col">
                 <div className="flex items-center h-10 ps-4 pe-2 shrink-0 border-b border-white/[0.08]"><Timer size={15} className="text-zinc-400" /><h2 className="ms-2 flex-1 truncate text-[13px] font-medium text-zinc-100">{t('agentWinAutomations')}</h2><button type="button" onClick={() => setView('chat')} title={t('wcClose')} aria-label={t('wcClose')} className={iconBtn}><X size={15} /></button></div>
@@ -536,7 +562,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
           )}
 
           {/* Dosya/fark görüntüleyici: sohbet ile sağ panel arasında editör gibi ayrı bölme; sekme açılınca genişler, kapanınca kapanır */}
-          <aside ref={(el) => { viewEl.current = el; vres.bind(el); }} aria-label={t('agentWinViewer')} data-open={vtabs.length > 0} data-sized={vShown !== null} data-drag={vres.drag} style={vShown !== null ? ({ '--aw-vw': `${vShown}px` } as CSSProperties) : undefined}
+          <aside ref={(el) => { viewEl.current = el; vres.bind(el); }} aria-label={t('agentWinViewer')} data-open={vtabs.length > 0} data-sized={vShown !== null} data-grown={grow > 0} data-drag={vres.drag} style={vShown !== null ? ({ '--aw-vw': `${vShown}px` } as CSSProperties) : undefined}
             className="aw-rail aw-rail-r aw-viewer absolute inset-y-2 end-[4rem] z-20 @4xl:static @4xl:z-auto w-[min(560px,92%)] @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem] min-w-0 shrink-0 aw-card ms-2">
             <div className="aw-rail-in relative h-full w-[min(560px,92vw)] max-w-full @4xl:w-[28rem] @6xl:w-[40rem] @7xl:w-[52rem]">
               {vtabs.length > 0 && <div role="separator" aria-orientation="vertical" aria-label={t('agentWinResize')} title={t('agentWinResize')} tabIndex={0} {...vres.gripProps}
@@ -559,10 +585,10 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                 className="aw-vgrip hidden @4xl:block absolute inset-y-0 start-0 z-10 w-1.5 cursor-col-resize touch-none" />
               <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
               <div key={tab} className={`aw-view min-h-0 min-w-0 flex-1 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
-                {repoView && <AgentRepoPane canClone={!!standalone} onOpenFile={(p) => openRemote(repoView, p)} fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
-                {!repoView && tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
-                {!repoView && tab === 'browser' && <BrowserPane suggested={term.url} />}
-                {!repoView && tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} onChanged={onGitChanged} />}
+                {tab === 'files' && repoView && <AgentRepoPane canClone={!!standalone} onOpenFile={(p) => openRemote(repoView, p)} fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
+                {tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
+                {tab === 'browser' && <BrowserPane suggested={term.url} />}
+                {tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} onChanged={onGitChanged} />}
                 {!repoView && tab === 'files' && (
                   files.length === 0
                     ? <div className="px-3 py-2 text-[12px] text-zinc-500">{t('agentWinNeedFolder')}</div>

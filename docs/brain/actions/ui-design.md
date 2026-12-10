@@ -250,3 +250,6 @@ Agent Window sol şerit (08.12.2026): kart değil, üst çubukla aynı zeminde b
 Agent Window sağ yan çubuk (08.12.2026): editör etkinlik çubuğu gibi; simge 19 px, etkin sekmede yan gösterge + vurgu rengi, panel başlığı küçük büyük harfli editör kenar çubuğu başlığı. Tek vurgu (indigo) korunur.
 
 **Fast Refresh kuralı (08.12.2026):** `.tsx` bileşen dosyası yalnız bileşen (ve tip) dışa aktarır; hook, sabit ve yardımcılar `src/services/` altına taşınır, yoksa Vite "Could not Fast Refresh (export is incompatible)" uyarısı verip sayfayı tam yeniler. Örnek: `agentPaneUtils.ts`, `agentTerminals.ts`.
+
+## Bağlayıcılar ve eklentiler simgesi (09.12.2026)
+Lucide `Plug` yerine özgün çizim `src/components/ConnectorsIcon.tsx` (uygulama karesi + bağlı eklenti parçası, tek renk, düz çizgi). Yan gezinmede ve pencere başlığında (indigo tile) kullanılır; hizmet logoları resmi marka olarak kalır.

@@ -2,11 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronsLeftRight, Cloud, Container, ExternalLink, GitFork, Globe, Network, Terminal, Waypoints } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextDev';
+import { getActiveRepo } from '../services/agentActiveRepo';
+import { githubDevUrl } from '../services/environments';
 import type { GithubRepoInfo } from '../types';
 
 // "Uzak pencere aç" seçicisi (VS Code'daki uzak pencere menüsü gibi). Yalnız gerçekten çalışan eylemler etkindir:
 // SSH satırı mevcut Uzak Sunucu penceresini (RemoteDialog, bkz. docs/brain/actions/remote-ssh.md) açar;
-// github.dev / GitHub / Codespaces tarayıcıda açılır; WSL entegre terminalde çalışır. Tünel ve Dev Container henüz yok ("Yakında").
+// github.dev / GitHub / Codespaces tarayıcıda açılır; WSL entegre terminalde çalışır. Tünel = SSH port tüneli (TunnelDialog); Dev Container henüz yok ("Yakında").
 interface Props {
   repo: string | null;
   branch?: string;
@@ -44,7 +46,8 @@ export const RemoteMenu: React.FC<Props> = ({ repo, branch, hasRemote, onRunInTe
   useEffect(() => { inputRef.current?.focus(); }, []);
 
   const open = (url: string) => { void api?.github?.openExternal(url); };
-  const fullName = info?.available ? info.fullName : undefined;
+  // Açık klasörün bağlı deposu yoksa Agent Window'da seçili GitHub deposu kullanılır
+  const fullName = (info?.available ? info.fullName : undefined) || getActiveRepo() || undefined;
 
   const items: Item[] = useMemo(() => {
     const soon = t('rwSoon');
@@ -53,10 +56,10 @@ export const RemoteMenu: React.FC<Props> = ({ repo, branch, hasRemote, onRunInTe
     const list: Item[] = [
       {
         id: 'githubdev', icon: <Globe size={14} />, label: t('rwGithubDev'), right: 'GitHub', external: true,
-        disabled: fullName ? undefined : noRepo,
-        run: () => open(`https://github.dev/${fullName}${branch && /^[\w./-]+$/.test(branch) ? `/tree/${branch}` : ''}`),
+        disabled: githubDevUrl(fullName) ? undefined : noRepo,
+        run: () => { const u = githubDevUrl(fullName, info?.available ? branch : undefined); if (u) open(u); },
       },
-      { id: 'tunnel', icon: <Waypoints size={14} />, label: t('rwTunnel'), right: soon, disabled: soon, run: () => undefined },
+      { id: 'tunnel', icon: <Waypoints size={14} />, label: t('rwTunnel'), right: 'SSH', disabled: api?.ssh?.tunnelList ? undefined : t('rwDesktopOnly'), run: () => window.dispatchEvent(new Event('nova:tunnel')) },
       { id: 'ssh', icon: <Network size={14} />, label: 'SSH', right: 'SFTP', run: () => onOpenSsh() },
       { id: 'devcontainer', icon: <Container size={14} />, label: t('rwDevContainer'), right: soon, disabled: soon, run: () => undefined },
     ];

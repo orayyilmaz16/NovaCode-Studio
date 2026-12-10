@@ -26,6 +26,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     setOption: (name, key, value) => ipcRenderer.invoke('mcp:setOption', name, key, value),
     answer: (id, ans) => ipcRenderer.invoke('mcp:answer', id, ans),
     subscribe: (id, uri, on) => ipcRenderer.invoke('mcp:subscribe', id, uri, on),
+    marketList: (repo) => ipcRenderer.invoke('mcp:marketList', repo),
+    marketResolve: (repo, name) => ipcRenderer.invoke('mcp:marketResolve', repo, name),
     login: (id) => ipcRenderer.invoke('mcp:login', id),
     loginDevice: (id) => ipcRenderer.invoke('mcp:loginDevice', id),
     cancelDevice: (id) => ipcRenderer.invoke('mcp:cancelDevice', id),
@@ -70,6 +72,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
     browse: (id, dir) => ipcRenderer.invoke('ssh:browse', id, dir),
     open: (id, dir) => ipcRenderer.invoke('ssh:open', id, dir),
     close: () => ipcRenderer.invoke('ssh:close'),
+    tunnelList: () => ipcRenderer.invoke('ssh:tunnelList'),
+    tunnelOpen: (id, spec) => ipcRenderer.invoke('ssh:tunnelOpen', id, spec),
+    tunnelClose: (id) => ipcRenderer.invoke('ssh:tunnelClose', id),
     onEvent: (cb) => {
       const h = (_e, ev) => cb(ev);
       ipcRenderer.on('ssh:event', h);
@@ -361,6 +366,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     publishRepo: (repoPath, input) => ipcRenderer.invoke('github:publishRepo', repoPath, input),
     openExternal: (url) => ipcRenderer.invoke('github:openExternal', url),
     commitAuthor: (repoPath, hash) => ipcRenderer.invoke('github:commitAuthor', repoPath, hash),
+    collabProof: (url) => ipcRenderer.invoke('github:collabProof', typeof url === 'string' ? url : ''),
     onAuth: (callback) => {
       const listener = (_event, data) => callback(data);
       ipcRenderer.on('github:auth', listener);

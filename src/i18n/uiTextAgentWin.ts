@@ -131,7 +131,7 @@ export const AGENT_WIN_TEXT = {
     tr: "Editör penceresi", en: "Editor window", de: "Editorfenster", ru: "Окно редактора", ar: "نافذة المحرر", es: "Ventana del editor", fr: "Fenêtre de l’éditeur", az: "Redaktor pəncərəsi",
   },
   agentWinAgentsWin: {
-    tr: "Agent Window", en: "Agent Window", de: "Agent Window", ru: "Agent Window", ar: "Agent Window", es: "Agent Window", fr: "Agent Window", az: "Agent Window",
+    tr: "Ajan Penceresi", en: "Agent Window", de: "Agent-Fenster", ru: "Окно агента", ar: "نافذة الوكيل", es: "Ventana del agente", fr: "Fenêtre d'agent", az: "Agent Pəncərəsi",
   },
   agentWinCookName: {
     tr: "Hadi üretelim, {n}", en: "Let’s cook, {n}", de: "Legen wir los, {n}", ru: "Давай творить, {n}", ar: "هيا نبدع، {n}", es: "Manos a la obra, {n}", fr: "On se lance, {n}", az: "Gəl yaradaq, {n}",

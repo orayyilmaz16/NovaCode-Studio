@@ -21,7 +21,6 @@ import {
 import { ChatSessions } from './ChatSessions';
 import { ChatAppearance } from './ChatAppearance';
 import { accentStyle, useChatPrefs } from '../services/chatPrefs';
-import { composePluginInstructions, livePluginContext } from '../services/agentPlugins';
 import { ChipSlider } from './ChipSlider';
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
 import { ModelMenu } from './ModelMenu';
@@ -593,13 +592,11 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     setBusy(true);
     setRunStart(Date.now());
 
-    // Canlı bağlantılar: çalışan uygulamadan (git, MCP, klasör) anlık gerçek veri, yalnız yerel modele
-    const liveCtx = await livePluginContext({ mode, root: rootPath ?? '', fileName: activeFile?.name }).catch(() => '');
     const messages = history.filter((m) => m.text).map((m, i, arr) => {
       const last = i === arr.length - 1;
       return {
         role: m.role,
-        text: last ? liveCtx + buildContext() + text : m.text,
+        text: last ? buildContext() + text : m.text,
         ...(last && sent.length ? { images: sent.map(({ mediaType, data }) => ({ mediaType, data })) } : {})
       };
     });
@@ -613,7 +610,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         level: String(values.aiPersonaLevel || 'intermediate'), profile: String(values.aiPersonaProfile || '').slice(0, 300),
         langNote: pickLangNote(String(values.aiPersonaLangNotes || ''), activeFile?.language, activeFile?.name) || undefined
       },
-      instructions: [String((isAgent ? values.aiAgentInstructions : values.aiAskInstructions) || '').slice(0, 600), composePluginInstructions({ mode, fileName: activeFile?.name }).text].filter(Boolean).join('\n\n') || undefined,
+      instructions: [String((isAgent ? values.aiAgentInstructions : values.aiAskInstructions) || '').slice(0, 600)].filter(Boolean).join('\n\n') || undefined,
       mode, lang: getUiLang(),
       autoApproveEdits: isAgent && autonomy !== 'ask',
       autoSafeCommands: isAgent && autonomy === 'auto',

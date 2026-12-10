@@ -21,6 +21,7 @@ import { useSettingValue, useSettingsEffect, useSettingsSlice } from '../service
 import { AI_COMPLETION_KEYS, EDITOR_OPTION_KEYS, applyFileSize, toMonacoEditorOptions } from '../services/settings';
 import type { FileItem } from '../types';
 import { t } from '../i18n/uiText';
+import { useGithubAuth } from '../services/useGithubAuth';
 import { DiffHunks } from './DiffHunks';
 
 export interface CollabConfig {
@@ -264,7 +265,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     if (left - pad < list.scrollLeft) list.scrollTo({ left: Math.max(0, left - pad), behavior: 'smooth' });
     else if (right + pad > list.scrollLeft + list.clientWidth) list.scrollTo({ left: right + pad - list.clientWidth, behavior: 'smooth' });
   }, [activeFileId, openFiles.length]);
-  const [collabStatus, setCollabStatus] = useState<'off' | 'connecting' | 'synced' | 'error'>('off');
+  const [collabStatus, setCollabStatus] = useState<'off' | 'connecting' | 'synced' | 'error' | 'auth' | 'denied' | 'offline'>('off');
+  const [collabRetry, setCollabRetry] = useState(0);
   const activeFile = openFiles.find((f) => f.id === activeFileId);
 
   // Açık her dosyanın modeli sekme değiştirince yaşar (Sorunlar sayacı tüm açık dosyaları görsün, geri al geçmişi korunsun);
@@ -433,13 +435,32 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
 
   // Ortak düzenleme: aktif dosya için bir Yjs odası aç ve Monaco modeline bağla.
   // Odalar dosya bazlıdır: <proje>/<dosya-yolu>. Sunucu kapalıysa editör yerel çalışmaya devam eder.
-  const collabOn = !!collab?.enabled && !!collab.url && !!collab.room && !!activeFile?.path && !!editorInstance;
+  // Ortak düzenleme GitHub oturumu ister: giriş yoksa bağlanılmaz ve "bağlı" gösterilmez.
+  const gh = useGithubAuth();
+  const ghSigned = gh.available && gh.ready && gh.auth.connected;
+  const collabOn = !!collab?.enabled && !!collab.url && !!collab.room && !!activeFile?.path && !!editorInstance && ghSigned;
+  const collabNeedsLogin = !!collab?.enabled && !ghSigned;
+  // Diğer katılımcılara yalnız GitHub kullanıcı adı gider (avatar/e-posta yok); ayar kapalıysa boş gider ve "Misafir" görünür.
+  const showCollabName = useSettingValue('collabShowName') !== false;
+  const collabName = showCollabName ? (gh.auth.profile?.login ?? '') : '';
+  // Ağ geri gelince hata/çevrimdışı durumundaki ortak düzenleme kendiliğinden yeniden dener.
+  useEffect(() => {
+    if (collabStatus !== 'error' && collabStatus !== 'offline') return;
+    const on = () => setCollabRetry((n) => n + 1);
+    window.addEventListener('online', on);
+    return () => window.removeEventListener('online', on);
+  }, [collabStatus]);
+  const collabSignIn = () => {
+    const g = window.electronAPI?.github;
+    if (!g) return;
+    void g.login().then((r) => { if (r.success) void g.copyCode(); }).catch(() => undefined);
+  };
   const activeId = activeFile?.id;
   const activePath = activeFile?.path;
   const activeContent = activeFile?.content;
   useEffect(() => {
     if (!collabOn || !collab || !activePath || !editorInstance) {
-      setCollabStatus('off');
+      setCollabStatus(collabNeedsLogin && gh.ready ? 'auth' : 'off');
       return;
     }
     const model = editorInstance.getModel();
@@ -455,12 +476,23 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       const roomName = await room.collabFileRoom(collab.room, collab.root, activePath);
       if (disposed) return;
       const doc = new Y.Doc();
+      const proof = await window.electronAPI?.github?.collabProof(collab.url).catch(() => null);
+      if (disposed) { doc.destroy(); return; }
+      if (!proof || !proof.ok) { doc.destroy(); setCollabStatus(!proof ? 'error' : proof.error === 'signed-out' ? 'auth' : proof.error === 'denied' ? 'denied' : typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error'); return; }
       const provider = new WebsocketProvider(collab.url, roomName, doc, {
-        protocols: room.collabProtocols(collab.token),
+        protocols: room.collabProtocols(collab.token, proof.proof),
         connect: true
       });
       const ytext = doc.getText('monaco');
       const binding = new MonacoBinding(ytext, model, new Set([editorInstance]), provider.awareness);
+      provider.awareness.setLocalStateField('user', { name: collabName, c: room.collabColorIndex(doc.clientID) });
+      const cursorStyle = document.createElement('style');
+      cursorStyle.dataset.collabCursors = '1';
+      document.head.appendChild(cursorStyle);
+      const guest = t('edCollabGuest');
+      const paintCursors = () => { cursorStyle.textContent = room.collabCursorCss(provider.awareness.getStates(), doc.clientID, guest); };
+      provider.awareness.on('change', paintCursors);
+      paintCursors();
 
       const onStatus = ({ status }: { status: string }) => setCollabStatus(status === 'connected' ? 'synced' : 'connecting');
       const onSync = (synced: boolean) => {
@@ -479,6 +511,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
         provider.off('status', onStatus);
         provider.off('sync', onSync);
         provider.off('connection-error', onConnErr);
+        provider.awareness.off('change', paintCursors);
+        cursorStyle.remove();
         binding.destroy();
         provider.destroy();
         doc.destroy();
@@ -491,7 +525,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     };
     // activeContent bilerek bağımlılıkta değil: her tuş vuruşunda odayı yeniden kurmamak için.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [collabOn, collab?.url, collab?.token, collab?.room, activeId, activePath, editorInstance]);
+  }, [collabOn, collabNeedsLogin, gh.ready, collabName, collabRetry, collab?.url, collab?.token, collab?.room, activeId, activePath, editorInstance]);
 
   const liveText = () => {
     const m = editorInstance?.getModel?.();
@@ -599,21 +633,24 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
         {/* Eylem düğmeleri */}
         {activeFile && !activeFile.diff && (
           <div className="flex items-center gap-0.5 pl-2 @md:pl-3 pr-2 shrink-0">
-            {collab?.enabled && (
-              <span
-                title={t('edCollabTitle')}
-                className={`hidden @md:flex items-center gap-1 text-[11px] px-2 py-0.5 rounded mr-1 ${
-                  collabStatus === 'synced'
-                    ? 'text-emerald-300 bg-emerald-500/10'
-                    : collabStatus === 'error'
-                      ? 'text-rose-300 bg-rose-500/10'
-                      : 'text-zinc-400 bg-zinc-800'
-                }`}
-              >
-                <Users size={11} />
-                <span className="hidden @lg:inline whitespace-nowrap">{collabStatus === 'synced' ? t('edCollabOn') : collabStatus === 'error' ? t('edCollabErr') : collabStatus === 'connecting' ? t('edCollabConnecting') : t('edCollabOff')}</span>
-              </span>
-            )}
+            {collab?.enabled && (() => {
+              const action = collabStatus === 'auth' ? collabSignIn : collabStatus === 'error' || collabStatus === 'offline' ? () => setCollabRetry((x) => x + 1) : undefined;
+              const label = collabStatus === 'auth' ? t('edCollabAuth') : collabStatus === 'synced' ? t('edCollabOn') : collabStatus === 'error' ? t('edCollabErr') : collabStatus === 'denied' ? t('edCollabDenied') : collabStatus === 'offline' ? t('edCollabOffline') : collabStatus === 'connecting' ? t('edCollabConnecting') : t('edCollabOff');
+              const tone = collabStatus === 'synced' ? 'text-emerald-300 bg-emerald-500/10' : collabStatus === 'auth' ? 'text-amber-300 bg-amber-500/10 hover:bg-amber-500/20' : collabStatus === 'error' || collabStatus === 'denied' ? 'text-rose-300 bg-rose-500/10 hover:bg-rose-500/20' : 'text-zinc-400 bg-zinc-800';
+              return (
+                <span
+                  title={action ? (collabStatus === 'auth' ? t('edCollabAuth') : t('edCollabRetry')) : t('edCollabTitle')}
+                  role={action ? 'button' : undefined}
+                  tabIndex={action ? 0 : undefined}
+                  onClick={action}
+                  onKeyDown={action ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(); } } : undefined}
+                  className={`hidden @md:flex items-center gap-1 text-[11px] px-2 py-0.5 rounded mr-1 ${action ? 'cursor-pointer ' : ''}${tone}`}
+                >
+                  <Users size={11} />
+                  <span className="hidden @lg:inline whitespace-nowrap">{label}</span>
+                </span>
+              );
+            })()}
             {onSaveFile && (
               <button onClick={handleSave} title={`${t('cmdSave')} (Ctrl+S)`} aria-label={t('cmdSave')} className="icon-btn hidden @md:flex">
                 {savedEffect ? <Check size={15} className="text-emerald-400" /> : <Save size={15} />}

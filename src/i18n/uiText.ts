@@ -13,6 +13,7 @@ import type { CompTextKey } from './uiTextComp';
 import type { ThemeTextKey } from './uiTextTheme';
 import type { McpTextKey } from './uiTextMcp';
 import type { AgentWinTextKey } from './uiTextAgentWin';
+import type { ConnectorsTextKey } from './uiTextConnectors';
 import type { CustomTextKey } from './uiTextCustom';
 
 type Dict = Record<UiLang, string>;
@@ -571,6 +572,21 @@ export const UI_TEXT = {
   edCollabOff: {
     tr: "Kapalı", en: "Off", de: "Aus", ru: "Выкл.", ar: "متوقف", es: "Apagado", fr: "Désactivé", az: "Söndürülüb",
   },
+  edCollabAuth: {
+    tr: "GitHub girişi gerekli", en: "GitHub sign-in required", de: "GitHub-Anmeldung erforderlich", ru: "Нужен вход в GitHub", ar: "يلزم تسجيل الدخول إلى GitHub", es: "Se requiere iniciar sesión en GitHub", fr: "Connexion GitHub requise", az: "GitHub girişi tələb olunur",
+  },
+  edCollabDenied: {
+    tr: "Bu sunucuya erişimin yok", en: "No access to this server", de: "Kein Zugriff auf diesen Server", ru: "Нет доступа к этому серверу", ar: "لا تملك صلاحية الوصول إلى هذا الخادم", es: "Sin acceso a este servidor", fr: "Pas d'accès à ce serveur", az: "Bu serverə çıxışın yoxdur",
+  },
+  edCollabOffline: {
+    tr: "Çevrimdışı", en: "Offline", de: "Offline", ru: "Нет сети", ar: "غير متصل", es: "Sin conexión", fr: "Hors ligne", az: "Oflayn",
+  },
+  edCollabRetry: {
+    tr: "Tekrar dene", en: "Try again", de: "Erneut versuchen", ru: "Повторить", ar: "أعد المحاولة", es: "Reintentar", fr: "Réessayer", az: "Yenidən cəhd et",
+  },
+  edCollabGuest: {
+    tr: "Misafir", en: "Guest", de: "Gast", ru: "Гость", ar: "ضيف", es: "Invitado", fr: "Invité", az: "Qonaq",
+  },
   mnMenu: {
     tr: "Menü", en: "Menu", de: "Menü", ru: "Меню", ar: "القائمة", es: "Menú", fr: "Menu", az: "Menyu",
   },
@@ -594,6 +610,9 @@ export const UI_TEXT = {
   },
   expSugNearby: {
     tr: "Yakın dosya", en: "Nearby file", de: "Nahe Datei", ru: "Рядом", ar: "ملف قريب", es: "Archivo cercano", fr: "Fichier voisin", az: "Yaxın fayl",
+  },
+  agentWinName: {
+    tr: "Ajan Penceresi", en: "Agent Window", de: "Agent-Fenster", ru: "Окно агента", ar: "نافذة الوكيل", es: "Ventana del agente", fr: "Fenêtre d'agent", az: "Agent Pəncərəsi",
   },
   srRecent: {
     tr: "Son aramalar", en: "Recent searches", de: "Letzte Suchen", ru: "Недавние поиски", ar: "عمليات البحث الأخيرة", es: "Búsquedas recientes", fr: "Recherches récentes", az: "Son axtarışlar",
@@ -804,7 +823,7 @@ const EXTRA: Record<string, Dict> = {};
 export function registerTexts(extra: Record<string, Dict>): void {
   Object.assign(EXTRA, extra);
 }
-export type TextKey = UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | CustomTextKey;
+export type TextKey = UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey;
 
 export function t(key: TextKey): string {
   const e = (UI_TEXT as Record<string, Dict>)[key] ?? EXTRA[key];

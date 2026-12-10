@@ -222,6 +222,8 @@ export interface GithubProfile {
 }
 
 /** Kullanıcının erişebildiği GitHub deposu (yalnız gösterim alanları; token yok). */
+export interface SshTunnel { id: string; hostId: string; hostName: string; localPort: number; remoteHost: string; remotePort: number }
+
 export interface GithubRepo {
   fullName: string; name: string; owner: string; private: boolean; fork: boolean; archived: boolean;
   description: string; language: string; stars: number; pushedAt: string; defaultBranch: string;
@@ -492,6 +494,9 @@ export interface ElectronBridge {
     report: () => Promise<string>;
     approve: (id: string, allow: boolean) => Promise<{ ok: boolean }>;
     setOption: (name: string, key: 'sampling' | 'elicitation' | 'disabled' | 'allowPrivateNetwork', value: boolean) => Promise<{ ok: boolean; error?: string }>;
+    /** Eklenti pazaryeri (GitHub `sahip/depo`, gerçek zamanlı, anonim): liste ve bir eklentinin uzak sunucuları. Yazma yapmaz. */
+    marketList: (repo: string) => Promise<McpMarketList>;
+    marketResolve: (repo: string, name: string) => Promise<McpPluginScan>;
     loginDevice: (id: string) => Promise<{ ok: boolean; error?: string }>;
     cancelDevice: (id: string) => Promise<{ ok: boolean }>;
     answer: (id: string, ans: { action: 'accept'; values: Record<string, string | number | boolean> } | { action: 'decline' } | null) => Promise<{ ok: boolean }>;
@@ -558,6 +563,10 @@ export interface ElectronBridge {
     browse: (id: string, dir?: string) => Promise<{ success: boolean; path?: string; parent?: string | null; dirs?: string[]; error?: string }>;
     open: (id: string, dir?: string) => Promise<{ rootPath: string; rootName: string; trusted?: boolean; remote?: { hostId: string; name: string }; tree: FileItem[] } | { error: string }>;
     close: () => Promise<{ success: boolean }>;
+    /** Port tüneli (127.0.0.1 → uzak ana bilgisayar:port), bağlı SSH oturumu üzerinden. */
+    tunnelList: () => Promise<{ success: boolean; hosts?: { id: string; name: string; connected: boolean }[]; tunnels?: SshTunnel[]; error?: string }>;
+    tunnelOpen: (id: string, spec: { localPort?: number; remoteHost?: string; remotePort: number }) => Promise<{ success: boolean; tunnel?: SshTunnel; error?: string }>;
+    tunnelClose: (id: string) => Promise<{ success: boolean }>;
     onEvent: (cb: (ev: SshEvent) => void) => () => void;
   };
   trust?: {
@@ -695,6 +704,8 @@ export interface ElectronBridge {
     status: (opts?: { refresh?: boolean }) => Promise<GithubAuthStatus>;
     login: () => Promise<{ success: boolean; error?: string; userCode?: string; verificationUri?: string; expiresIn?: number }>;
     copyCode: () => Promise<{ success: boolean }>;
+    /** Ortak düzenleme sunucusu oturum kanıtı (alt protokol değeri; sunucu GitHub modunda değilse boş). Hata: url | signed-out | denied | busy | net. GitHub token'ı renderer'a gelmez. */
+    collabProof: (url: string) => Promise<{ ok: true; proof: string } | { ok: false; error: string }>;
     cancel: () => Promise<{ success: boolean }>;
     logout: () => Promise<{ success: boolean }>;
     listRepos: (opts?: { refresh?: boolean }) => Promise<{ ok: true; repos: GithubRepo[] } | { ok: false; error: string }>;
@@ -719,6 +730,13 @@ declare global {
   const __APP_VERSION__: string;
 }
 
+export type McpPluginScan =
+  | { ok: true; plugin: { name: string; description: string; version: string }; servers: { name: string; url: string }[]; skipped: { name: string; reason: 'command' | 'secrets' | 'url' | 'shape' }[] }
+  | { ok: false; error: string };
+
+export interface McpMarketPlugin { name: string; description: string; category: string; version: string; author: string; homepage: string; hasInline: boolean }
+export type McpMarketList = { ok: true; name: string; plugins: McpMarketPlugin[] } | { ok: false; error: string };
+
 export interface McpServerInfo {
   id: string;
   name: string;
@@ -736,6 +754,8 @@ export interface McpServerInfo {
   prompts: { name: string; title: string; description: string; arguments: { name: string; description: string; required: boolean }[] }[];
   oauth: boolean;
   signedIn: boolean;
+  /** Yapılandırmada Authorization başlığı (belirteç) var: OAuth girişi gerekmez. */
+  authHeader?: boolean;
   sampling: boolean;
   elicitation: boolean;
   canSubscribe: boolean;

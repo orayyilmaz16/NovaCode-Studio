@@ -11,6 +11,7 @@ const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const core = require('./ssh-core.cjs');
+const { createTunnels } = require('./ssh-tunnel.cjs');
 
 let Client = null;
 const loadSsh2 = () => {
@@ -45,6 +46,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
   let lastEvent = null;               // son çağrının göndereni (anahtar diyaloğunun üst penceresi)
   let active = null;                  // { hostId, root, realRoot }
   const bom = new Set();
+  const tunnels = createTunnels({ getClient: (id) => (conns.get(id) ? conns.get(id).client : null), hostName: (id) => (conns.get(id) ? conns.get(id).profile.name : '') });
 
   // Olaylar (parmak izi onayı, kopma) bağlantıyı başlatan pencereye gider: ana pencere ya da Ajan penceresi
   let originWc = null;
@@ -112,6 +114,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     const c = conns.get(id);
     if (!c) return;
     conns.delete(id);
+    tunnels.closeForHost(id);
     for (const sh of [...c.shells.values()]) { try { sh.close(); } catch { /* kapalı */ } }
     c.shells.clear();
     try { c.client.end(); } catch { /* kapalı */ }
@@ -392,7 +395,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     };
   }
 
-  function disconnectAll() { for (const id of [...conns.keys()]) dropConn(id, 'closed'); }
+  function disconnectAll() { tunnels.closeAll(); for (const id of [...conns.keys()]) dropConn(id, 'closed'); }
   function leaveWorkspace() { if (active) dropConn(active.hostId, 'closed'); }
 
   // ---- IPC ----
@@ -468,6 +471,10 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     }));
     ipcMain.handle('ssh:open', guarded((id, dir) => (typeof id === 'string' ? openWorkspace(id, typeof dir === 'string' ? dir : '') : { error: 'unknown-host' })));
     ipcMain.handle('ssh:close', guarded(() => { leaveWorkspace(); return { success: true }; }));
+    // Port tüneli: bağlı sunucu listesi + açık tüneller (adlar ve portlar; adres/kullanıcı/anahtar dönmez)
+    ipcMain.handle('ssh:tunnelList', guarded(() => ({ success: true, hosts: hosts.list().map((h) => ({ id: h.id, name: h.name, connected: conns.has(h.id) })), tunnels: tunnels.list() })));
+    ipcMain.handle('ssh:tunnelOpen', guarded((id, spec) => (typeof id === 'string' ? tunnels.open(id, spec) : { success: false, error: 'unknown-host' })));
+    ipcMain.handle('ssh:tunnelClose', guarded((id) => { if (typeof id === 'string') tunnels.close(id); return { success: true }; }));
   }
 
   return {

@@ -11,6 +11,7 @@ const { EventEmitter } = require('events');
 const childProcess = require('child_process');
 const { DEFAULT_GUARD, SAMPLING, ELICIT, PROTOCOL, LIMITS, isObj, scrub, expand, parseConfig, fullToolName } = require('./mcp-config.cjs');
 const { McpServer } = require('./mcp-server.cjs');
+const { createMarket } = require('./mcp-market.cjs');
 
 class McpManager extends EventEmitter {
   constructor({ userDir, getRoot = () => null, spawn = childProcess.spawn, fetchImpl, env = process.env, oauth = null, guard = DEFAULT_GUARD, approve = null, sample = null, prompt = null, sampleVision = null } = {}) {
@@ -140,7 +141,7 @@ class McpManager extends EventEmitter {
       target: s.def.transport === 'stdio' ? [s.def.command, ...s.def.args].join(' ').slice(0, 300) : s.def.url,
       disabled: s.def.disabled, trusted: this.isTrusted(s.def), state: s.state, error: s.error, info: s.info,
       tools: s.tools.map((t) => ({ name: t.name, title: t.title, description: t.description, readOnly: t.readOnly, destructive: t.destructive })),
-      resources: s.resources, templates: s.templates, prompts: s.prompts, oauth: !!s.def.oauth, signedIn: !!s.signedIn, canSubscribe: !!(s.caps && s.caps.resources && s.caps.resources.subscribe), sampling: !!s.def.sampling, elicitation: !!s.def.elicitation, allowPrivate: !!s.def.allowPrivate, sse: !!s.def.sse,
+      resources: s.resources, templates: s.templates, prompts: s.prompts, oauth: !!s.def.oauth, signedIn: !!s.signedIn, authHeader: Object.keys(s.def.headers || {}).some((k) => k.toLowerCase() === 'authorization'), canSubscribe: !!(s.caps && s.caps.resources && s.caps.resources.subscribe), sampling: !!s.def.sampling, elicitation: !!s.def.elicitation, allowPrivate: !!s.def.allowPrivate, sse: !!s.def.sse,
       attempt: s.attempt
     }));
   }
@@ -365,6 +366,10 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleV
   });
   ipcMain.handle('mcp:subscribe', async (_e, sid, uri, on) => { try { const s = mgr.servers.get(id(sid)); if (!s) return { ok: false, error: 'unknown' }; await s.subscribe(String(uri || '').slice(0, 2000), on !== false); return { ok: true }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });
   ipcMain.handle('mcp:setOption', (_e, name, key, value) => mgr.setUserOption(String(name || '').slice(0, 80), String(key || ''), value));
+  // Eklenti pazaryeri (GitHub'da `.claude-plugin/marketplace.json`, gerçek zamanlı): yalnız okur; yazma kullanıcı onayıyla mcp:saveConfig'ten olur
+  const market = createMarket();
+  ipcMain.handle('mcp:marketList', (_e, repo) => market.list(String(repo || '').slice(0, 201)).catch(() => ({ ok: false, error: 'failed' })));
+  ipcMain.handle('mcp:marketResolve', (_e, repo, name) => market.resolve(String(repo || '').slice(0, 201), String(name || '').slice(0, 41)).catch(() => ({ ok: false, error: 'failed' })));
   ipcMain.handle('mcp:login', (_e, sid) => mgr.login(id(sid)));
   ipcMain.handle('mcp:loginDevice', (_e, sid) => mgr.loginDevice(id(sid)));
   ipcMain.handle('mcp:cancelDevice', (_e, sid) => ({ ok: mgr.cancelDevice(id(sid)) }));
