@@ -11,7 +11,7 @@
 
 ## Sertleştirme ve ortam
 
-- **Senkron sunucusu (Yjs):** salt-okunur kök: evet · `cap_drop: ALL`: evet · ortam değişkenleri: `NOVA_SYNC_TOKEN`, `PORT`, `NOVA_SYNC_TRUST_PROXY`
+- **Senkron sunucusu (Yjs):** salt-okunur kök: evet · `cap_drop: ALL`: evet · ortam değişkenleri: `NOVA_SYNC_TOKEN`, `PORT`, `NOVA_SYNC_GITHUB_AUTH`, `NOVA_SYNC_GITHUB_USERS`, `NOVA_SYNC_TRUST_PROXY`
 - **Anonim analitik toplayıcı:** salt-okunur kök: evet · `cap_drop: ALL`: evet · ortam değişkenleri: `ANALYTICS_TOKEN`, `PORT`, `HOST`, `ANALYTICS_DATA`, `RETENTION_DAYS`, `ANALYTICS_TRUST_PROXY`
 
 ## Boru hattı (`.github/workflows/docker.yml`)

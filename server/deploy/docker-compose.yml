@@ -9,6 +9,8 @@ services:
     environment:
       NOVA_SYNC_TOKEN: ${NOVA_SYNC_TOKEN:?NOVA_SYNC_TOKEN .env içinde tanımlı olmalı}
       PORT: "1234"
+      NOVA_SYNC_GITHUB_AUTH: ${NOVA_SYNC_GITHUB_AUTH:-1}   # istemci GitHub girişini kanıtlamak zorunda (token yalnız GitHub /user ile doğrulanır, saklanmaz)
+      NOVA_SYNC_GITHUB_USERS: ${NOVA_SYNC_GITHUB_USERS:-}  # isteğe bağlı izin listesi: ad1,ad2 (boş = giriş yapan herkes)
       NOVA_SYNC_TRUST_PROXY: "1"        # Caddy arkasında gerçek istemci IP'si (hız sınırı için)
     expose: ["1234"]                    # dışarıya yayınlanmaz; yalnız Caddy erişir
     read_only: true

@@ -15,6 +15,7 @@ Alan adın yoksa `<ip-tireli>.sslip.io` kullanılır (ücretsiz, gerçek Let's E
 
 ## Uygulamada kullanım
 - NovaCode → İşbirliği ayarları: **Adres** `wss://<adres>`, **Token** `.env` içindeki `NOVA_SYNC_TOKEN` (sunucuda `sudo grep NOVA_SYNC_TOKEN .env`).
+- **GitHub girişi:** dağıtımda `NOVA_SYNC_GITHUB_AUTH=1` varsayılandır; her istemci GitHub oturumunu kanıtlamak zorundadır (NovaCode'da GitHub'a giriş yapmış olmalı). Sunucu token'ı yalnız `api.github.com/user` ile doğrular, saklamaz. Yalnız belirli kişiler için `.env`'ye `NOVA_SYNC_GITHUB_USERS=ad1,ad2` ekle, `docker compose up -d`. Kapatmak: `NOVA_SYNC_GITHUB_AUTH=0`. Sunucudan `api.github.com`'a çıkış (443) açık olmalı.
 - Token'ı yalnız ekibine güvenli kanaldan ver; sohbete, e-postaya, commit'e yazma. Sızdıysa: `.env`'deki değeri `openssl rand -hex 32` ile değiştir, `docker compose up -d`; herkes yeni token'ı girer.
 
 ## İzleme (sağlık servisi)
