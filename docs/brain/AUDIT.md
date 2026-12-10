@@ -23,7 +23,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | orta | SEC-OPENEXT | `electron-main.cjs:88` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
 | orta | SEC-OPENEXT | `electron/app/update.cjs:193` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
 | orta | SEC-OPENEXT | `electron/git/github.cjs:333,389` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et (2×) |
-| orta | SEC-OPENEXT | `electron/mcp/mcp.cjs:363` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
+| orta | SEC-OPENEXT | `electron/mcp/mcp.cjs:365` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
 | düşük | SEC-HTTP | `electron/ai/ai.cjs:119` | Şifresiz http:// adresi |
 | düşük | SEC-HTTP | `server/analytics-server.mjs:99` | Şifresiz http:// adresi |
 | düşük | SEC-HTTP | `src/services/agentPaneUtils.ts:53` | Şifresiz http:// adresi |
@@ -34,7 +34,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | SEC-IPC-NOEVT | `electron/dev/testrun.cjs:173` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
 | düşük | SEC-IPC-NOEVT | `electron/git/github.cjs:305,311,374…(+1)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (4×) |
 | düşük | SEC-IPC-NOEVT | `electron/mcp/mcp-host.cjs:195,197` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (2×) |
-| düşük | SEC-IPC-NOEVT | `electron/mcp/mcp.cjs:350,356,358` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
+| düşük | SEC-IPC-NOEVT | `electron/mcp/mcp.cjs:352,358,360` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/security/trust.cjs:152,157,162` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/terminal/ports.cjs:108` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
 | düşük | SEC-IPC-NOEVT | `electron/terminal/pty.cjs:219` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
@@ -66,7 +66,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-LS-WRITE | `src/services/agentAutomations.ts:60,61` | localStorage yazımı: sık tetikleniyorsa debounce et (2×) |
 | düşük | PERF-LS-WRITE | `src/services/agentGithubOpen.ts:8` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/agentTerminals.ts:123` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-LS-WRITE | `src/services/aiClient.ts:132` | localStorage yazımı: sık tetikleniyorsa debounce et |
+| düşük | PERF-LS-WRITE | `src/services/aiClient.ts:138` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/chatPrefs.ts:34` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/services/collabRoom.ts:32,45,58` | localStorage yazımı: sık tetikleniyorsa debounce et (3×) |
 | düşük | PERF-LS-WRITE | `src/services/debugAi.ts:105` | localStorage yazımı: sık tetikleniyorsa debounce et |
@@ -90,7 +90,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/git/github.cjs:27,40,56…(+2)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (5×) |
 | düşük | PERF-SYNC-FS | `electron/mcp/mcp-host.cjs:52,60` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/mcp/mcp-store.cjs:17,18,29` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
-| düşük | PERF-SYNC-FS | `electron/mcp/mcp.cjs:61,113,275…(+3)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (6×) |
+| düşük | PERF-SYNC-FS | `electron/mcp/mcp.cjs:61,113,277…(+3)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (6×) |
 | düşük | PERF-SYNC-FS | `electron/remote/ssh-core.cjs:94,99,116…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/remote/ssh.cjs:108,110` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/security/paths.cjs:127` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -104,7 +104,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | Q-I18N-HARD | `src/App.tsx:157` | JSX içinde sabit metin olabilir (8 dil kuralı) |
-| orta | Q-I18N-HARD | `src/components/AIAssistant.tsx:46,399` | JSX içinde sabit metin olabilir (8 dil kuralı) (2×) |
+| orta | Q-I18N-HARD | `src/components/AIAssistant.tsx:47,405` | JSX içinde sabit metin olabilir (8 dil kuralı) (2×) |
 | orta | Q-I18N-HARD | `src/components/FileTree.tsx:62` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | orta | Q-I18N-HARD | `src/components/GitHistory.tsx:207` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | orta | Q-I18N-HARD | `src/components/LocationPicker.tsx:23` | JSX içinde sabit metin olabilir (8 dil kuralı) |
@@ -115,7 +115,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-CONSOLE | `src/components/SnippetsEditor.tsx:11` | Kalan console.log |
 | düşük | Q-CONSOLE | `src/mockFiles.ts:89,91,112` | Kalan console.log (3×) |
 | düşük | Q-EMPTY-CATCH | `src/components/Preview.tsx:62` | Boş catch: hata yutuluyor |
-| düşük | Q-TODO | `src/i18n/uiTextAi.ts:333` | Açık TODO/FIXME |
+| düşük | Q-TODO | `src/i18n/uiTextAi.ts:345` | Açık TODO/FIXME |
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 3060, `src/i18n/uiTextTheme.ts` 1365, `electron-main.cjs` 1159, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `electron/ai/ai.cjs` 997

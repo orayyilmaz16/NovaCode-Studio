@@ -257,7 +257,9 @@ class McpManager extends EventEmitter {
     }
     const { server, tool, readOnly } = d._mcp;
     if (!readOnly) {
-      const ok = approve ? await approve({ tool: 'mcp', summary: `MCP aracı: ${this.servers.get(server).def.name} › ${tool}`, preview: JSON.stringify(input || {}, null, 2).slice(0, 3000) }) : false;
+      // server/mcpTool/destructive: arayüz "bu oturumda bu araca izin ver" seçeneğini yalnız yıkıcı olmayan araçlarda sunar (izin bellekte, sohbet oturumu başına)
+      const def = this.servers.get(server).def; const tdef = this.servers.get(server).tools.find((x) => x.name === tool);
+      const ok = approve ? await approve({ tool: 'mcp', server: def.name, mcpTool: tool, destructive: !!(tdef && tdef.destructive), summary: `MCP aracı: ${def.name} › ${tool}`, preview: JSON.stringify(input || {}, null, 2).slice(0, 3000) }) : false;
       if (!ok) return 'Kullanıcı reddetti.';
     }
     const r = await this.servers.get(server).callTool(tool, input, { signal });

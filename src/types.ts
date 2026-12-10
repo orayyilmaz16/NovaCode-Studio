@@ -397,7 +397,7 @@ export type AiEvent = { runId: string } & (
   | { type: 'text'; text: string }
   | { type: 'tool'; id: string; name: string; input: Record<string, unknown> }
   | { type: 'tool_result'; id: string; ok: boolean; text: string }
-  | { type: 'approval'; id: string; tool: string; summary: string; preview: string }
+  | { type: 'approval'; id: string; tool: string; summary: string; preview: string; server?: string; mcpTool?: string; destructive?: boolean }
   | { type: 'done'; usage?: { in: number; out: number }; changed?: string[]; cancelled?: boolean }
   | { type: 'error'; error: string }
 );

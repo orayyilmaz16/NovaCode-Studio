@@ -18,6 +18,7 @@ import {
   DEFAULT_CHAT_MODEL, fileToImage, loadSessions, newSession, refineTitle, saveSessions, sessionToMarkdown, smartCategory, smartTitle, splitParts, titleFrom, uid,
   type AiSession, type CategoryId, type ChatMsg, type ToolCard
 } from '../services/aiClient';
+import { sessionAllowAdd, sessionAllowHas, sessionAllowRemove } from '../services/mcpSessionAllow';
 import { ChatSessions } from './ChatSessions';
 import { ChatAppearance } from './ChatAppearance';
 import { accentStyle, useChatPrefs } from '../services/chatPrefs';
@@ -353,7 +354,12 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       flushText(); // araç/onay/bitiş olayından önce bekleyen metin sırasıyla yazılır
       if (ev.type === 'tool') patchMsg(sessionId, msgId, (m) => ({ ...m, tools: [...(m.tools ?? []), { id: ev.id, name: ev.name, input: ev.input, status: 'running' }] }));
       else if (ev.type === 'tool_result') patchMsg(sessionId, msgId, (m) => ({ ...m, tools: (m.tools ?? []).map((c) => (c.id === ev.id ? { ...c, status: ev.ok ? 'ok' : 'error', result: ev.text } : c)) }));
-      else if (ev.type === 'approval') patchMsg(sessionId, msgId, (m) => ({ ...m, approvals: [...(m.approvals ?? []), { id: ev.id, tool: ev.tool, summary: ev.summary, preview: ev.preview }] }));
+      else if (ev.type === 'approval') {
+        // Oturum izni verilmiş yıkıcı olmayan MCP aracı: kullanıcıya sorulmadan onaylanır, kartta "otomatik" yazar ve izin geri alınabilir
+        const auto = ev.tool === 'mcp' && !!ev.server && !!ev.mcpTool && !ev.destructive && sessionAllowHas(sessionId, ev.server, ev.mcpTool);
+        if (auto && runRef.current) void api?.approve(runRef.current.runId, ev.id, true);
+        patchMsg(sessionId, msgId, (m) => ({ ...m, approvals: [...(m.approvals ?? []), { id: ev.id, tool: ev.tool, summary: ev.summary, preview: ev.preview, server: ev.server, mcpTool: ev.mcpTool, destructive: ev.destructive, ...(auto ? { decided: 'allow' as const, auto: true } : {}) }] }));
+      }
       else if (ev.type === 'error') {
         flushText();
         const code = ev.error.includes('agent-stuck') ? 'aiErrStuck' : ev.error === 'stall' ? 'aiErrStall' : 'aiErrGeneric';
@@ -628,6 +634,14 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   sendRef.current = send;
   const stop = () => { if (runRef.current) void api?.cancel(runRef.current.runId); };
 
+  const decideSession = (msgId: string, a: { id: string; server?: string; mcpTool?: string }) => {
+    if (a.server && a.mcpTool) sessionAllowAdd(session.id, a.server, a.mcpTool);
+    decide(msgId, a.id, true);
+  };
+  const revokeSession = (msgId: string, a: { id: string; server?: string; mcpTool?: string }) => {
+    if (a.server && a.mcpTool) sessionAllowRemove(session.id, a.server, a.mcpTool);
+    patchMsg(session.id, msgId, (m) => ({ ...m, approvals: (m.approvals ?? []).map((x) => (x.id === a.id ? { ...x, auto: false } : x)) }));
+  };
   const decide = (msgId: string, approvalId: string, allow: boolean) => {
     if (!runRef.current) return;
     void api?.approve(runRef.current.runId, approvalId, allow);
@@ -782,11 +796,17 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                         : a.preview}
                     </pre>
                     {a.decided ? (
-                      <div className="mt-1.5 text-[10.5px] text-zinc-400">{a.decided === 'allow' ? t('aiApproved') : t('aiDenied')}</div>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10.5px] text-zinc-400">
+                        <span>{a.decided === 'allow' ? (a.auto ? t('aiApprovedAuto') : t('aiApproved')) : t('aiDenied')}</span>
+                        {a.auto && <button type="button" className="underline decoration-dotted hover:text-zinc-200" onClick={() => revokeSession(m.id, a)}>{t('aiRevokeSession')}</button>}
+                      </div>
                     ) : (
-                      <div className="mt-2 flex gap-1.5">
-                        <button className="h-6 px-3 rounded bg-emerald-600 hover:bg-emerald-500 text-white" onClick={() => decide(m.id, a.id, true)}>{t('aiApprove')}</button>
-                        <button className="h-6 px-3 rounded bg-zinc-700 hover:bg-zinc-600" onClick={() => decide(m.id, a.id, false)}>{t('aiDeny')}</button>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        <button className="min-h-6 px-3 rounded bg-emerald-600 hover:bg-emerald-500 text-white" onClick={() => decide(m.id, a.id, true)}>{t('aiApprove')}</button>
+                        {a.tool === 'mcp' && a.server && a.mcpTool && !a.destructive && (
+                          <button className="min-h-6 px-3 rounded bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-100 text-start" title={t('aiApproveSessionTip')} onClick={() => decideSession(m.id, a)}>{t('aiApproveSession')}</button>
+                        )}
+                        <button className="min-h-6 px-3 rounded bg-zinc-700 hover:bg-zinc-600" onClick={() => decide(m.id, a.id, false)}>{t('aiDeny')}</button>
                       </div>
                     )}
                   </div>

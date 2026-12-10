@@ -28,6 +28,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 
 ### MCP (Model Context Protocol) (en yeni)
 - **İstemci:** yerel (stdio) veya uzak (Streamable HTTP / eski SSE) MCP sunucularına bağlanır; araçları yapay zekâ ajanına `mcp__<sunucu>__<araç>` adıyla verir. Kaynaklar (URI şablonlu ve canlı izlemeli) ve istemler de desteklenir. Yapılandırma VS Code biçimindedir: kullanıcı `mcp.json`, proje `.vscode/mcp.json` ve `.mcp.json`.
+- **Onay ve geri alma:** Ajanın değiştiren MCP araç çağrıları onaylıdır; istersen "bu oturumda bu araca izin ver" seçebilirsin (yalnız o sohbet ve o araç, bellekte, yıkıcı araçlarda yok, geri alınabilir). Bağlanma iptal edilebilir, sunucu kaldırma 8 saniye içinde geri alınır, bağlı bağlayıcıda "Bağlantıyı test et" vardır.
 - **Hızlı kenar çubuğu:** Etkinlik çubuğundaki MCP simgesi sunucu durumunu, tek tıkla başlat/durdur/güven/giriş eylemlerini ve araç listesini gösterir. Rozet, ilgi bekleyen veya çalışan sunucu sayısıdır. Görünüm menüsünde ve komut paletinde de vardır. Ayrıntılı yönetim: Ayarlar → MCP.
 - **Güven ve onay:** Proje sunucusu sen güvenmeden çalışmaz; komut veya adres değişirse güven düşer. Salt-okunur olmayan her araç çağrısı onayına bağlıdır. Alt sürece ana sürecin sırları geçmez, günlükler gizli değerlerden temizlenir.
 - **Uzak sunucu girişi:** OAuth 2.1 (PKCE) ve cihaz kodu. Tarayıcı kendiliğinden açılmaz, yalnız "Giriş yap"a basınca açılır. Token'lar işletim sistemi şifrelemesiyle saklanır.

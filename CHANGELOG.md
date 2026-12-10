@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Ajan araç çağrısında "bu oturumda bu araca izin ver":** Ajanın MCP araç onayı kartında yeni düğme var. İzin yalnız o sohbet oturumu, o sunucu ve o araç için geçerli; bellekte tutulur (diske yazılmaz), uygulama yenilenince ya da kapanınca sıfırlanır ve sunucunun diğer araçlarına geçmez. Yıkıcı (destructive) işaretli araçlarda düğme çıkmaz. Otomatik onaylanan çağrıda "Oturum izniyle otomatik onaylandı · İzni kaldır" yazar. 8 dilde.
 - [feat] **Bağlanmayı iptal et ve aşamaları gör:** Bağlayıcı kartında "Bağlanıyor…" yerine "Anahtar bekleniyor / Sunucuya bağlanılıyor / Araçlar alınıyor" yazar ve yanında İptal düğmesi çıkar; iptal bekleyen anahtar sorusunu da kapatır, 5 dakika beklemezsin.
 - [feat] **Kaldırmayı geri al:** Sunucu kaldırınca (tek, toplu ya da bağlantıyı kesme) 8 saniyelik "Geri al" bildirimi çıkar; geri alınca kayıt yapılandırmaya döner ve başlatılır. Çıkış yapılan hesaplara yeniden girmen gerekebilir (not olarak yazılır). Sonradan yaptığın değişikliklerin üstüne yazılmaz.
 - [feat] **Bağlantıyı test et:** Bağlı bir bağlayıcının ayrıntı sayfasında tek tuşla yanıt süresi ve araç sayısı ölçülür; 2 saniyeden yavaşsa uyarır. Sunucunun bildirdiği ad/sürüm de görünür. Hiçbir veri değiştirilmez.
@@ -38,6 +39,7 @@
 
 ### en
 
+- [feat] **"Allow this tool for this session" on agent tool calls:** the agent's MCP tool approval card has a new button. The permission applies only to that chat session, that server and that tool; it is kept in memory (never written to disk), reset when the app reloads or closes, and does not extend to the server's other tools. The button is not shown for tools marked destructive. An automatically approved call reads "Approved automatically by the session permission · Revoke permission". In 8 languages.
 - [feat] **Cancel connecting and see the stages:** the connector card now says "Waiting for key / Connecting to server / Loading tools" instead of just "Connecting…" and shows a Cancel button; cancelling also closes the pending key prompt so you do not wait 5 minutes.
 - [feat] **Undo removal:** removing a server (single, bulk or disconnect) shows an 8-second "Undo" notice; undoing restores the entry to the configuration and starts it. You may need to sign in again to accounts that were signed out (stated in the notice). Changes you made afterwards are not overwritten.
 - [feat] **Test connection:** on a connected connector's detail page one click measures response time and tool count and warns if it takes over 2 seconds. The name/version the server reports is shown too. No data is changed.
