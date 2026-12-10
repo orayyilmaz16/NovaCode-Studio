@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **Ortak düzenlemede imleç etiketleri:** Diğer katılımcıların imleci ve seçimi renkli, GitHub kullanıcı adı etiketiyle görünür. Yalnız kullanıcı adı paylaşılır (avatar ve e-posta yok), oturum boyunca bellekte kalır. Ayarlar > Ortak düzenleme > "Adımı ortak düzenlemede göster" kapatılırsa "Misafir" görünürsün. Ad kullanıcının kendi beyanıdır, doğrulanmış kimlik sayılmaz.
 - [improve] **Atlassian ve Asana bağlayıcıları:** Jira/Confluence (`mcp.atlassian.com/v1/mcp`) ve Asana (`mcp.asana.com/v2/mcp`) kataloğa eklendi, resmi logolarıyla ve 8 dilde açıklamayla. Adresler yanıt veriyor (OAuth ister); giriş akışı gerçek hesapla denenmedi.
 - [improve] **Sunucu kurulum paketinde GitHub girişi varsayılan:** `server/deploy` artık `NOVA_SYNC_GITHUB_AUTH=1` ile gelir; isteğe bağlı `NOVA_SYNC_GITHUB_USERS` ile yalnız belirli GitHub kullanıcılarına izin verilir. Mevcut kurulumlar güncellenince GitHub girişi zorunlu olur; kapatmak için `NOVA_SYNC_GITHUB_AUTH=0`.
 - [feat] **Ortak düzenleme GitHub girişi ister:** GitHub hesabına giriş yapmadan ortak düzenleme bağlanmaz ve "Bağlı" yazmaz; editör çubuğunda "GitHub girişi gerekli" çıkar, tıklayınca giriş başlar (kod panoya kopyalanır). Senkron sunucusu `NOVA_SYNC_GITHUB_AUTH=1` ile GitHub kimliğini doğrular (isteğe bağlı `NOVA_SYNC_GITHUB_USERS` izin listesi). Veri: GitHub erişim token'ı yalnız senin ayarladığın wss:// sunucuya gider; sunucu token'ı yalnız GitHub'a doğrulatır, saklamaz.
@@ -19,6 +20,7 @@
 
 ### en
 
+- [feat] **Cursor labels in collaborative editing:** Other participants' cursors and selections show in color with a GitHub username label. Only the username is shared (no avatar or email) and it stays in memory for the session. Turn off Settings > Collaboration > "Show my name in collaboration" to appear as "Guest". The name is self-declared, not a verified identity.
 - [improve] **Atlassian and Asana connectors:** Jira/Confluence (`mcp.atlassian.com/v1/mcp`) and Asana (`mcp.asana.com/v2/mcp`) were added to the catalog with official logos and descriptions in 8 languages. The endpoints respond (they require OAuth); sign-in was not tried with a real account.
 - [improve] **GitHub sign-in is the default in the server deploy kit:** `server/deploy` now ships with `NOVA_SYNC_GITHUB_AUTH=1`; the optional `NOVA_SYNC_GITHUB_USERS` allows only specific GitHub users. Existing installs require GitHub sign-in after updating; set `NOVA_SYNC_GITHUB_AUTH=0` to turn it off.
 - [feat] **Collaborative editing requires GitHub sign-in:** Without a GitHub sign-in, collaboration does not connect and never says "Connected"; the editor bar shows "GitHub sign-in required" and clicking it starts sign-in (the code is copied). The sync server verifies the GitHub identity with `NOVA_SYNC_GITHUB_AUTH=1` (optional `NOVA_SYNC_GITHUB_USERS` allowlist). Data: the GitHub access token goes only to the wss:// server you configured; the server only has GitHub verify it and never stores it.

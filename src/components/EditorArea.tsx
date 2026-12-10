@@ -439,6 +439,9 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
   const ghSigned = gh.available && gh.ready && gh.auth.connected;
   const collabOn = !!collab?.enabled && !!collab.url && !!collab.room && !!activeFile?.path && !!editorInstance && ghSigned;
   const collabNeedsLogin = !!collab?.enabled && !ghSigned;
+  // Diğer katılımcılara yalnız GitHub kullanıcı adı gider (avatar/e-posta yok); ayar kapalıysa boş gider ve "Misafir" görünür.
+  const showCollabName = useSettingValue('collabShowName') !== false;
+  const collabName = showCollabName ? (gh.auth.profile?.login ?? '') : '';
   const collabSignIn = () => {
     const g = window.electronAPI?.github;
     if (!g) return;
@@ -474,6 +477,14 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       });
       const ytext = doc.getText('monaco');
       const binding = new MonacoBinding(ytext, model, new Set([editorInstance]), provider.awareness);
+      provider.awareness.setLocalStateField('user', { name: collabName, c: room.collabColorIndex(doc.clientID) });
+      const cursorStyle = document.createElement('style');
+      cursorStyle.dataset.collabCursors = '1';
+      document.head.appendChild(cursorStyle);
+      const guest = t('edCollabGuest');
+      const paintCursors = () => { cursorStyle.textContent = room.collabCursorCss(provider.awareness.getStates(), doc.clientID, guest); };
+      provider.awareness.on('change', paintCursors);
+      paintCursors();
 
       const onStatus = ({ status }: { status: string }) => setCollabStatus(status === 'connected' ? 'synced' : 'connecting');
       const onSync = (synced: boolean) => {
@@ -492,6 +503,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
         provider.off('status', onStatus);
         provider.off('sync', onSync);
         provider.off('connection-error', onConnErr);
+        provider.awareness.off('change', paintCursors);
+        cursorStyle.remove();
         binding.destroy();
         provider.destroy();
         doc.destroy();
@@ -504,7 +517,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     };
     // activeContent bilerek bağımlılıkta değil: her tuş vuruşunda odayı yeniden kurmamak için.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [collabOn, collabNeedsLogin, gh.ready, collab?.url, collab?.token, collab?.room, activeId, activePath, editorInstance]);
+  }, [collabOn, collabNeedsLogin, gh.ready, collabName, collab?.url, collab?.token, collab?.room, activeId, activePath, editorInstance]);
 
   const liveText = () => {
     const m = editorInstance?.getModel?.();

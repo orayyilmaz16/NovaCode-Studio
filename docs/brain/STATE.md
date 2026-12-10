@@ -131,7 +131,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
-| `src/components/EditorArea.tsx` | 895 |
+| `src/components/EditorArea.tsx` | 908 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 1036 |
@@ -205,7 +205,7 @@
 | `src/services/analytics.ts` | 72 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/chatPrefs.ts` | 59 |
-| `src/services/collabRoom.ts` | 96 |
+| `src/services/collabRoom.ts` | 119 |
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
 | `src/services/connectorCatalog.ts` | 69 |
@@ -277,7 +277,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 819 |
+| `src/i18n/uiText.ts` | 822 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 750 |
 | `src/i18n/uiTextComp.ts` | 347 |
@@ -288,7 +288,7 @@
 | `src/i18n/uiTextMcp.ts` | 300 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
-| `src/i18n/uiTextTheme.ts` | 1358 |
+| `src/i18n/uiTextTheme.ts` | 1364 |
 
 ### Betikler
 | Dosya | Satır |
@@ -466,10 +466,10 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1417 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1420 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-139 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+140 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -607,6 +607,7 @@
 | Yapay Zekâ | `agentWinAlwaysOnTop` | Ajan Penceresi her zaman üstte | toggle | `false` |  |
 | Yapay Zekâ | `agentWinButton` | Ajan Penceresi düğmesini başlıkta göster | toggle | `true` |  |
 | Ortak düzenleme | `collabEnabled` | Ortak düzenlemeyi aç | toggle | `false` |  |
+| Ortak düzenleme | `collabShowName` | Adımı ortak düzenlemede göster | toggle | `true` |  |
 | Ortak düzenleme | `collabUrl` | Sunucu adresi | text | `""` | ≤200 karakter |
 | Hakkında ve yedek | `updateAutoCheck` | Açılışta güncellemeleri denetle | toggle | `true` |  |
 | Hakkında ve yedek | `updateAutoDownload` | Güncellemeyi otomatik indir | toggle | `true` |  |

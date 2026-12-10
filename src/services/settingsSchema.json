@@ -191,6 +191,7 @@
     { "id": "agentWinAlwaysOnTop", "category": "ai", "group": "grpAgentWin", "type": "toggle", "default": false, "desc": true },
     { "id": "agentWinButton", "category": "ai", "group": "grpAgentWin", "type": "toggle", "default": true, "desc": true },
     { "id": "collabEnabled", "category": "collab", "type": "toggle", "default": false },
+    { "id": "collabShowName", "category": "collab", "type": "toggle", "default": true, "desc": true },
     { "id": "collabUrl", "category": "collab", "type": "text", "default": "", "maxLength": 200, "placeholder": "wss://sunucun.example.com", "desc": true },
     { "id": "updateAutoCheck", "category": "about", "group": "grpAboutUpdate", "type": "toggle", "default": true, "desc": true },
     { "id": "updateAutoDownload", "category": "about", "group": "grpAboutUpdate", "type": "toggle", "default": true, "desc": true },

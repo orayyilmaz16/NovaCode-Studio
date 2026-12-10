@@ -575,6 +575,9 @@ export const UI_TEXT = {
   edCollabAuth: {
     tr: "GitHub girişi gerekli", en: "GitHub sign-in required", de: "GitHub-Anmeldung erforderlich", ru: "Нужен вход в GitHub", ar: "يلزم تسجيل الدخول إلى GitHub", es: "Se requiere iniciar sesión en GitHub", fr: "Connexion GitHub requise", az: "GitHub girişi tələb olunur",
   },
+  edCollabGuest: {
+    tr: "Misafir", en: "Guest", de: "Gast", ru: "Гость", ar: "ضيف", es: "Invitado", fr: "Invité", az: "Qonaq",
+  },
   mnMenu: {
     tr: "Menü", en: "Menu", de: "Menü", ru: "Меню", ar: "القائمة", es: "Menú", fr: "Menu", az: "Menyu",
   },

@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)
+Kurucu onayı verdi (10.12.2026); hukuki sebep ve gerekçe metni onun yetkilendirmesiyle yazıldı, yayın öncesi kurucu/hukuk gözden geçirmeli. Karar: katılımcıların imleci GitHub kullanıcı adıyla etiketlenir. Veri: yalnız GitHub kullanıcı adı (avatar, ad-soyad, e-posta yok) ve renk sırası. Amaç: aynı dosyada kimin nerede düzenlediğini göstermek. Hukuki sebep: KVKK m.5/2-(c), kullanıcının açıkça açtığı ortak düzenleme özelliğinin sunulması için gerekli; ek olarak ayarla kapatılabilir (kapalıyken "Misafir"), yani ret hakkı korunur. Saklama: yalnız sunucu belleğinde oturum boyunca, bağlantı kopunca silinir, diske/günlüğe yazılmaz. Aktarım: aynı odadaki katılımcılara ve kullanıcının kendi sunucusuna; yurt dışı olabilir (sunucu konumuna bağlı). Sınır: ad istemci beyanıdır, sunucu doğrulamaz; kimlik taklidi için güvenilir bir kanıt sayılmaz.
+
 ## 10.12.2026 (Ortak düzenleme GitHub girişi ister)
 Kurucu isteği: girişsiz "bağlı" gösterilmesin, girişsiz bağlanılmasın, sunucu GitHub token'ını doğrulasın. Karar: istemci GitHub oturumu yoksa bağlanmaz ('auth' durumu); oturum kanıtı ana süreçten (`github:collabProof`) yalnız wss:// ya da yerel ws:// adrese WebSocket alt protokolüyle gider, renderer saklamaz; sunucu `NOVA_SYNC_GITHUB_AUTH=1` ile token'ı yalnız `api.github.com/user` ile doğrular, SHA-256 özetini 5 dk önbelleğe alır, token/kullanıcı adı yazmaz. Neden/ödünleşim: "token renderer'a hiç gelmez" kuralı bu tek IPC için kasıtlı gevşedi (token sunucuya gitmek zorunda); GitHub token'ı kullanıcının kendi sunucusuna gider, sunucu işletmecisine güvenilmelidir. Sonuç: KVKK etkisi: veri = GitHub token + (sunucuda) giriş adı, amaç = kimlik doğrulama, hukuki sebep = açık bağlanma eylemi, saklama = yok (yalnız özet 5 dk), aktarım = sunucu ve GitHub (ABD).
 

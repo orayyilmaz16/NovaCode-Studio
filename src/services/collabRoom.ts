@@ -82,6 +82,29 @@ export async function collabFileRoom(roomId: string, rootPath: string, filePath:
   return `${encodeURIComponent(roomId)}/${digest}`;
 }
 
+// Uzak imleç etiketleri. Awareness'ta yalnız { name, c } paylaşılır (GitHub kullanıcı adı + renk sırası); avatar/e-posta yok.
+// Gelen ad doğrulanmadan CSS'e yazılmaz (yalnız GitHub kullanıcı adı biçimi), renk gelen değerden değil sabit paletten seçilir.
+export const COLLAB_COLORS = ['#f87171', '#fb923c', '#fbbf24', '#a3e635', '#34d399', '#22d3ee', '#818cf8', '#e879f9'];
+const NAME_OK = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
+export const collabColorIndex = (clientId: number, c?: unknown): number => {
+  const n = typeof c === 'number' && Number.isInteger(c) ? c : clientId;
+  return ((n % COLLAB_COLORS.length) + COLLAB_COLORS.length) % COLLAB_COLORS.length;
+};
+export function collabCursorCss(states: Map<number, unknown>, selfId: number, guest: string): string {
+  const g = guest.replace(/["\\\n]/g, '').slice(0, 20) || 'Guest';
+  let css = '';
+  states.forEach((st, id) => {
+    if (id === selfId) return;
+    const u = (st as { user?: { name?: unknown; c?: unknown } } | null)?.user;
+    const name = typeof u?.name === 'string' && NAME_OK.test(u.name) ? u.name : g;
+    const col = COLLAB_COLORS[collabColorIndex(id, u?.c)];
+    css += `.yRemoteSelection-${id}{background:${col}33}` +
+      `.yRemoteSelectionHead-${id}{position:absolute;border-left:2px solid ${col};height:100%;box-sizing:border-box}` +
+      `.yRemoteSelectionHead-${id}::after{content:"${name}";position:absolute;top:-1.4em;left:-2px;padding:0 4px;font-size:10px;line-height:1.4em;white-space:nowrap;color:#111;background:${col};border-radius:3px 3px 3px 0;pointer-events:none}`;
+  });
+  return css;
+}
+
 // Token URL yerine WebSocket alt protokolüyle gider (sunucu günlüklerine/URL'ye düşmez)
 export function collabProtocols(token: string, githubProof = ''): string[] {
   const out = ['nova-sync'];
