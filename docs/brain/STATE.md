@@ -71,7 +71,7 @@
 | `electron/mcp/mcp-oauth.cjs` | 241 |
 | `electron/mcp/mcp-server.cjs` | 641 |
 | `electron/mcp/mcp-store.cjs` | 40 |
-| `electron/mcp/mcp.cjs` | 408 |
+| `electron/mcp/mcp.cjs` | 412 |
 | `electron/mcp/token-pages.cjs` | 18 |
 | `electron/remote/ssh-core.cjs` | 149 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
