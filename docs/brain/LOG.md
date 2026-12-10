@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 11.12.2026 01:26 · auto/20261210-222214
+<!-- sig:c2NyaXB0cy9zeW5jLW1haW4ubWpzLHNjcmlwdHMv -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (2): `scripts/sync-main.mjs`, `scripts/tests/sync-main.test.cjs`
+- Belge (4): `AGENT.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/merge-conflicts.md`
+- Durum: ✓ belgelendi
+
 ## 10.12.2026 10:45 · auto/20261210-043531
 <!-- sig:c3JjL2NvbXBvbmVudHMvQ3VzdG9taXphdGlvbnNX -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -273,12 +280,5 @@
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (1): `src/components/AgentWindow.tsx`
-- Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 22:15 · fix/agent-window-hide-dock
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRGaWxlVmlldy50 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (3): `src/components/AgentFileView.tsx`, `src/components/AgentWindow.tsx`, `src/services/useResizableWidth.ts`
 - Belge (2): `AGENT.md`, `CHANGELOG.md`
 - Durum: ✓ belgelendi

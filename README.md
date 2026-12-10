@@ -202,6 +202,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`i18n`](docs/brain/actions/i18n.md): Arayüze metin eklemek (8 dil zorunlu)
 - [`lsp`](docs/brain/actions/lsp.md): Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama
 - [`mcp`](docs/brain/actions/mcp.md): MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanır, araçları AI ajanına verir
+- [`merge-conflicts`](docs/brain/actions/merge-conflicts.md): Dal ile main birleşirken sık çıkan çakışmaları dosya başına bilinen kurala göre otomatik çözmek (npm run sync:main)
 - [`monitoring`](docs/brain/actions/monitoring.md): Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir
 - [`motion`](docs/brain/actions/motion.md): Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili
 - [`obsidian`](docs/brain/actions/obsidian.md): Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları
