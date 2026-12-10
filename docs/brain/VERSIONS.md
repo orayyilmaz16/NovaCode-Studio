@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.24.0 | 10.12.2026 | minor | 4 new, 8 fix, 6 improved: Cursor labels in collaborative editing | [v1.24.0](../../release-notes/v1.24.0.md) |
 | v1.23.5 | 10.12.2026 | patch | 1 security: Electron 45.6.2 → 45.7.0 | [v1.23.5](../../release-notes/v1.23.5.md) |
 | v1.23.4 | 09.12.2026 | patch | 2 improved: Folders and GitHub in one menu | [v1.23.4](../../release-notes/v1.23.4.md) |
 | v1.23.3 | 09.12.2026 | patch | 1 fix: Repo folders stay open | [v1.23.3](../../release-notes/v1.23.3.md) |

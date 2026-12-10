@@ -4,8 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.23.5** (patch, 10.12.2026) · notlar `release-notes/v1.23.5.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Güvenlik: Electron 45.6.2 → 45.7.0
+**Son sürüm v1.24.0** (minor, 10.12.2026) · notlar `release-notes/v1.24.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Ortak düzenlemede imleç etiketleri
+- Yeni özellikler: Ortak düzenleme GitHub girişi ister
+- Yeni özellikler: Bağlayıcılar ve Eklentiler penceresi
+- Yeni özellikler: SSH port tüneli
+- Düzeltmeler: Ortak düzenleme sunucu adresi daha sıkı doğrulanır
+- … ve 13 madde daha (`release-notes/v1.24.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
