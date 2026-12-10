@@ -128,7 +128,7 @@
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 395 |
-| `src/components/CustomizationsWindow.tsx` | 262 |
+| `src/components/CustomizationsWindow.tsx` | 294 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |

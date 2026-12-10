@@ -91,6 +91,8 @@ Bağlı sayılma: `isLinked` = durum `ready` VE (OAuth yok / `signedIn` / belirt
 
 - 10.12.2026: Girişsiz (OAuth) MCP "bağlı" sayılmaz; tek kural `isMcpLinked` (mcpSummary.ts), nokta rengi `mcpDotState`, katalog logosu `McpBrandMark`.
 
+- 10.12.2026: `CustomizationsWindow` MCP sekmesi ana-detay oldu: satır `sel` seçer, sağda mevcut `McpDetail` (lazy; Genel bakış/Araçlar/Kaynaklar/İstemler/Güvenlik/Günlük) + logo/durum başlığı; `@3xl` altında liste/ayrıntı sırayla (geri oku). Yeni metin yok (mevcut anahtarlar).
+
 - 10.12.2026: Supabase kataloğa `token: { input: 'supabase_pat' }` ile belirteç bağlayıcısı oldu (OAuth tarayıcı izni hesapta organizasyon yoksa tamamlanmıyordu; hata kodu arayüzde gizli kalıyordu, `cnSignInFail` genel). Eski OAuth'lu kayıt başlıkları içermez: kaldır + yeniden bağla. Doğrulanmadı: gerçek sbp_ belirteciyle uçtan uca (kullanıcı girer).
 
 - 10.12.2026: Ajan araç çağrısı oturum izni: `McpManager.callFromAgent` onay bilgisine `server`, `mcpTool`, `destructive` ekler (`ai:approval` olayı → `Approval` tipi); renderer `src/services/mcpSessionAllow.ts` (Map<sohbetOturumu, Set<sunucu\0araç>>, bellek) ile `AIAssistant.tsx` içinde izinli + yıkıcı olmayan çağrıyı kendiliğinden onaylar (`api.approve`) ve kartta "otomatik · İzni kaldır" gösterir. Sampling/host-write onayları (`McpApprovalDialog`) kapsam DIŞI. Karar: DECISIONS.md 10.12.2026. Test: `mcp-session-allow.test.cjs`.
