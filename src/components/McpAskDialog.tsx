@@ -53,7 +53,7 @@ export const McpAskDialog: React.FC = () => {
   const btn = 'h-8 px-3 rounded-md text-[12.5px] flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors';
   const field = 'mt-1 w-full h-8 rounded-md border border-nv-border bg-nv-editor/70 px-2 text-[12.5px] text-zinc-100 outline-none focus:border-indigo-400';
   return (
-    <div className="fixed inset-0 z-[220] flex items-center justify-center bg-black/50 px-4">
+    <div className="fixed inset-0 z-[240] flex items-center justify-center bg-black/50 px-4">
       <form
         role="alertdialog"
         aria-modal="true"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AgentWindow } from './components/AgentWindow';
 import { AIAssistant } from './components/AIAssistant';
 
@@ -9,6 +9,8 @@ import './i18n/uiTextAgentWin';
 import type { FileItem, GitStatus } from './types';
 
 const NO_GIT: GitStatus = { isRepo: false, changes: [] };
+// MCP soru/form penceresi (${input:…} belirteç istemi, elicitation): olaylar görünür ajan penceresine gider, bu yüzden burada da bağlı olmalı
+const McpAskDialog = lazy(() => import('./components/McpAskDialog').then((m) => ({ default: m.McpAskDialog })));
 
 /**
  * Ayrı "Agent Window" penceresinin kökü (?window=agent). Ana pencereyle aynı paket, aynı yerel depolama (sohbetler, ayarlar, eklentiler);
@@ -91,6 +93,7 @@ export default function AgentApp() {
     </AgentWindow>
     <TunnelHost />
     <ConnectorsHost />
+    <Suspense fallback={null}><McpAskDialog /></Suspense>
     </>
   );
 }

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 10.12.2026 07:37 · auto/20261210-043531
+<!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvY29tcG9uZW50 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (2): `src/AgentApp.tsx`, `src/components/McpAskDialog.tsx`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
+- Durum: ✓ belgelendi
+
 ## 10.12.2026 07:35 · main
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
 - Alan: [[actions/ui-design|ui-design]], [[actions/settings|settings]], [[actions/i18n|i18n]]
@@ -275,10 +282,3 @@
 - Kod (1): `src/style.css`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/motion.md`
 - Durum: ✓ belgelendi
-
-## 08.12.2026 20:50 · main
-<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
-- Kod (5): `scripts/tests/agent-window.test.cjs`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/components/RailSection.tsx`, `src/style.css`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/motion.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ⚠ eksik belge: README.md
