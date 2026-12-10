@@ -24,7 +24,7 @@
 | `sync:server` | `node server/sync-server.mjs` |
 | `analytics:server` | `node server/analytics-server.mjs` |
 | `analytics:report` | `node scripts/analytics-report.mjs` |
-| `test` | `node scripts/tests/git.test.cjs && node scripts/tests/git-hunks.test.cjs && node scripts/tests/git-numstat.test.cjs && node scripts/tests/ai-commit.test.cjs && node scripts/tests/git-commitall.test.cjs && node scripts/tests/ai-button.test.cjs && node scripts/tests/git-branchops.test.cjs && node scripts/tests/git-ui-actions.test.cjs && node scripts/tests/git-primary.test.cjs && node scripts/tests/sync.test.cjs && node scripts/tests/term.test.cjs && node scripts/tests/textbuffer.test.cjs && node scripts/tests/debug.test.cjs && node scripts/tests/pty.test.cjs && node scripts/tests/lsp.test.cjs && node scripts/tests/ai-tools.test.cjs && node scripts/tests/ai-complete.test.cjs && node scripts/tests/ai-persona.test.cjs && node scripts/tests/ai-insight.test.cjs && node scripts/tests/press-guard.test.cjs && node scripts/tests/debug-ai.test.cjs && node scripts/tests/ports.test.cjs && node scripts/tests/completion-schedule.test.cjs && node scripts/tests/completion-shape.test.cjs && node scripts/tests/settings-migrate.test.cjs && node scripts/tests/palettes.test.cjs && node scripts/tests/release.test.cjs && node scripts/tests/topdocs.test.cjs && node scripts/tests/docsync.test.cjs && node scripts/tests/paths.test.cjs && node scripts/tests/ai-security.test.cjs && node scripts/tests/syncserver.test.cjs && node scripts/tests/syncserver-github.test.cjs && node scripts/tests/mcp-linked.test.cjs && node scripts/tests/services.test.cjs && node scripts/tests/settings-selectors.test.cjs && node scripts/tests/settings-search.test.cjs && node scripts/tests/mcp.test.cjs && node scripts/tests/mcp-oauth.test.cjs && node scripts/tests/mcp-host.test.cjs && node scripts/tests/netguard.test.cjs && node scripts/tests/mcp-transport.test.cjs && node scripts/tests/mcp-template.test.cjs && node scripts/tests/mcp-sidebar.test.cjs && node scripts/tests/i18n.test.cjs && node scripts/tests/electron-misc.test.cjs && node scripts/tests/replace.test.cjs && node scripts/tests/trust.test.cjs && node scripts/tests/preview-csp.test.cjs && node scripts/tests/history.test.cjs && node scripts/tests/snippets.test.cjs && node scripts/tests/keybindings.test.cjs && node scripts/tests/formatter.test.cjs && node scripts/tests/search-redos.test.cjs && node scripts/tests/ssh.test.cjs && node scripts/tests/ssh-sftp.test.cjs && node scripts/tests/ssh-tunnel.test.cjs && node scripts/tests/mcp-market.test.cjs && node scripts/tests/connectors.test.cjs && node scripts/tests/deps.test.cjs && node scripts/tests/analytics.test.cjs && node scripts/tests/autocommit.test.cjs && node scripts/tests/autopilot.test.cjs && node scripts/tests/autofix.test.cjs && node scripts/tests/fs-handlers.test.cjs && node scripts/tests/secrets.test.cjs && node scripts/tests/ipc-contract.test.cjs && node scripts/tests/update.test.cjs && node scripts/tests/github.test.cjs && node scripts/tests/preload.test.cjs && node scripts/tests/testparse.test.cjs && node scripts/tests/testrun.test.cjs && node scripts/tests/explorer-smart.test.cjs && node scripts/tests/search-panel.test.cjs && node scripts/tests/search-smart.test.cjs && node scripts/tests/ai-search.test.cjs && node scripts/tests/sidebar-responsive.test.cjs && node scripts/tests/layout-menu.test.cjs && node scripts/tests/agent-window.test.cjs && node scripts/tests/crashlog.test.cjs && node scripts/tests/triage.test.cjs && node scripts/tests/electron-layout.test.cjs && node scripts/tests/perf.test.cjs && node scripts/tests/ipc-guard.test.cjs && node scripts/tests/electron-hardening.test.cjs && node scripts/tests/habits.test.cjs && node scripts/tests/smart-welcome.test.cjs && node scripts/tests/whats-new.test.cjs && node scripts/tests/repo-meta.test.cjs && node scripts/tests/obsidian.test.cjs && node scripts/tests/tree-visibility.test.cjs && node scripts/tests/location-picker.test.cjs && node scripts/tests/environments.test.cjs && node scripts/tests/terminal-menu.test.cjs && node scripts/tests/customizations.test.cjs` |
+| `test` | `node scripts/tests/git.test.cjs && node scripts/tests/git-hunks.test.cjs && node scripts/tests/git-numstat.test.cjs && node scripts/tests/ai-commit.test.cjs && node scripts/tests/git-commitall.test.cjs && node scripts/tests/ai-button.test.cjs && node scripts/tests/git-branchops.test.cjs && node scripts/tests/git-ui-actions.test.cjs && node scripts/tests/git-primary.test.cjs && node scripts/tests/sync.test.cjs && node scripts/tests/term.test.cjs && node scripts/tests/textbuffer.test.cjs && node scripts/tests/debug.test.cjs && node scripts/tests/pty.test.cjs && node scripts/tests/lsp.test.cjs && node scripts/tests/ai-tools.test.cjs && node scripts/tests/ai-complete.test.cjs && node scripts/tests/ai-persona.test.cjs && node scripts/tests/ai-insight.test.cjs && node scripts/tests/press-guard.test.cjs && node scripts/tests/debug-ai.test.cjs && node scripts/tests/ports.test.cjs && node scripts/tests/completion-schedule.test.cjs && node scripts/tests/completion-shape.test.cjs && node scripts/tests/settings-migrate.test.cjs && node scripts/tests/palettes.test.cjs && node scripts/tests/release.test.cjs && node scripts/tests/topdocs.test.cjs && node scripts/tests/docsync.test.cjs && node scripts/tests/paths.test.cjs && node scripts/tests/ai-security.test.cjs && node scripts/tests/syncserver.test.cjs && node scripts/tests/syncserver-github.test.cjs && node scripts/tests/mcp-linked.test.cjs && node scripts/tests/services.test.cjs && node scripts/tests/settings-selectors.test.cjs && node scripts/tests/settings-search.test.cjs && node scripts/tests/mcp.test.cjs && node scripts/tests/mcp-oauth.test.cjs && node scripts/tests/mcp-host.test.cjs && node scripts/tests/netguard.test.cjs && node scripts/tests/mcp-transport.test.cjs && node scripts/tests/mcp-template.test.cjs && node scripts/tests/mcp-sidebar.test.cjs && node scripts/tests/i18n.test.cjs && node scripts/tests/electron-misc.test.cjs && node scripts/tests/replace.test.cjs && node scripts/tests/trust.test.cjs && node scripts/tests/preview-csp.test.cjs && node scripts/tests/history.test.cjs && node scripts/tests/snippets.test.cjs && node scripts/tests/keybindings.test.cjs && node scripts/tests/formatter.test.cjs && node scripts/tests/search-redos.test.cjs && node scripts/tests/ssh.test.cjs && node scripts/tests/ssh-sftp.test.cjs && node scripts/tests/ssh-tunnel.test.cjs && node scripts/tests/mcp-market.test.cjs && node scripts/tests/connectors.test.cjs && node scripts/tests/token-guides.test.cjs && node scripts/tests/mcp-undo.test.cjs && node scripts/tests/mcp-session-allow.test.cjs && node scripts/tests/deps.test.cjs && node scripts/tests/analytics.test.cjs && node scripts/tests/autocommit.test.cjs && node scripts/tests/autopilot.test.cjs && node scripts/tests/autofix.test.cjs && node scripts/tests/fs-handlers.test.cjs && node scripts/tests/secrets.test.cjs && node scripts/tests/ipc-contract.test.cjs && node scripts/tests/update.test.cjs && node scripts/tests/github.test.cjs && node scripts/tests/preload.test.cjs && node scripts/tests/testparse.test.cjs && node scripts/tests/testrun.test.cjs && node scripts/tests/explorer-smart.test.cjs && node scripts/tests/search-panel.test.cjs && node scripts/tests/search-smart.test.cjs && node scripts/tests/ai-search.test.cjs && node scripts/tests/sidebar-responsive.test.cjs && node scripts/tests/layout-menu.test.cjs && node scripts/tests/agent-window.test.cjs && node scripts/tests/crashlog.test.cjs && node scripts/tests/triage.test.cjs && node scripts/tests/electron-layout.test.cjs && node scripts/tests/perf.test.cjs && node scripts/tests/ipc-guard.test.cjs && node scripts/tests/electron-hardening.test.cjs && node scripts/tests/habits.test.cjs && node scripts/tests/smart-welcome.test.cjs && node scripts/tests/whats-new.test.cjs && node scripts/tests/repo-meta.test.cjs && node scripts/tests/obsidian.test.cjs && node scripts/tests/tree-visibility.test.cjs && node scripts/tests/location-picker.test.cjs && node scripts/tests/environments.test.cjs && node scripts/tests/terminal-menu.test.cjs && node scripts/tests/customizations.test.cjs` |
 | `docs:sync` | `node scripts/top-docs.mjs sync` |
 | `docs:check` | `node scripts/top-docs.mjs lint` |
 | `brain` | `node scripts/brain.mjs` |
@@ -48,7 +48,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 1158 |
-| `electron-preload.cjs` | 400 |
+| `electron-preload.cjs` | 403 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai.cjs` | 996 |
@@ -69,9 +69,10 @@
 | `electron/mcp/mcp-host.cjs` | 203 |
 | `electron/mcp/mcp-market.cjs` | 144 |
 | `electron/mcp/mcp-oauth.cjs` | 241 |
-| `electron/mcp/mcp-server.cjs` | 627 |
+| `electron/mcp/mcp-server.cjs` | 641 |
 | `electron/mcp/mcp-store.cjs` | 40 |
-| `electron/mcp/mcp.cjs` | 382 |
+| `electron/mcp/mcp.cjs` | 408 |
+| `electron/mcp/token-pages.cjs` | 18 |
 | `electron/remote/ssh-core.cjs` | 149 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
 | `electron/remote/ssh.cjs` | 492 |
@@ -95,14 +96,14 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 3057 |
+| `src/App.tsx` | 3059 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 798 |
+| `src/types.ts` | 803 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 925 |
+| `src/components/AIAssistant.tsx` | 945 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 341 |
@@ -112,7 +113,7 @@
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 420 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 653 |
+| `src/components/AgentWindow.tsx` | 702 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -126,8 +127,8 @@
 | `src/components/CompletionMenu.tsx` | 201 |
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
-| `src/components/ConnectorsWindow.tsx` | 358 |
-| `src/components/CustomizationsWindow.tsx` | 262 |
+| `src/components/ConnectorsWindow.tsx` | 395 |
+| `src/components/CustomizationsWindow.tsx` | 294 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
@@ -150,11 +151,13 @@
 | `src/components/Logo.tsx` | 36 |
 | `src/components/Markdown.tsx` | 73 |
 | `src/components/McpActivity.tsx` | 29 |
-| `src/components/McpApprovalDialog.tsx` | 57 |
-| `src/components/McpAskDialog.tsx` | 104 |
+| `src/components/McpApprovalDialog.tsx` | 60 |
+| `src/components/McpAskDialog.tsx` | 160 |
 | `src/components/McpBrandMark.tsx` | 14 |
+| `src/components/McpDetail.tsx` | 304 |
 | `src/components/McpPanel.tsx` | 138 |
-| `src/components/McpSettings.tsx` | 338 |
+| `src/components/McpSettings.tsx` | 279 |
+| `src/components/McpUndoToast.tsx` | 29 |
 | `src/components/McpWindow.tsx` | 38 |
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
@@ -182,6 +185,7 @@
 | `src/components/TestPanel.tsx` | 219 |
 | `src/components/ThinkingMenu.tsx` | 148 |
 | `src/components/TimelinePanel.tsx` | 151 |
+| `src/components/TokenGuideBody.tsx` | 41 |
 | `src/components/TrustDialog.tsx` | 54 |
 | `src/components/TunnelDialog.tsx` | 132 |
 | `src/components/TunnelHost.tsx` | 19 |
@@ -199,7 +203,7 @@
 | `src/services/agentPaneUtils.ts` | 59 |
 | `src/services/agentTerminals.ts` | 132 |
 | `src/services/aiBridge.ts` | 13 |
-| `src/services/aiClient.ts` | 254 |
+| `src/services/aiClient.ts` | 260 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
@@ -209,7 +213,7 @@
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
 | `src/services/connectorCatalog.ts` | 72 |
-| `src/services/connectorConfig.ts` | 60 |
+| `src/services/connectorConfig.ts` | 72 |
 | `src/services/cursorStore.ts` | 15 |
 | `src/services/customizations.ts` | 210 |
 | `src/services/debugAi.ts` | 116 |
@@ -235,6 +239,8 @@
 | `src/services/lineDiff.ts` | 71 |
 | `src/services/lspClient.ts` | 213 |
 | `src/services/lspStore.ts` | 34 |
+| `src/services/mcpRemove.ts` | 66 |
+| `src/services/mcpSessionAllow.ts` | 14 |
 | `src/services/mcpStore.ts` | 32 |
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
@@ -261,6 +267,7 @@
 | `src/services/testParse.ts` | 154 |
 | `src/services/testRunStore.ts` | 106 |
 | `src/services/timeAgo.ts` | 23 |
+| `src/services/tokenGuides.ts` | 188 |
 | `src/services/trustService.ts` | 52 |
 | `src/services/updateService.ts` | 29 |
 | `src/services/useCollabToken.ts` | 67 |
@@ -279,13 +286,14 @@
 |---|---|
 | `src/i18n/uiText.ts` | 831 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 750 |
+| `src/i18n/uiTextAi.ts` | 762 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextConnectors.ts` | 239 |
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDev.ts` | 580 |
 | `src/i18n/uiTextHabits.ts` | 234 |
-| `src/i18n/uiTextMcp.ts` | 300 |
+| `src/i18n/uiTextMcp.ts` | 408 |
+| `src/i18n/uiTextMcpDetail.ts` | 100 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTheme.ts` | 1364 |
@@ -380,9 +388,11 @@
 | `scripts/tests/mcp-market.test.cjs` | 74 |
 | `scripts/tests/mcp-mock-server.cjs` | 97 |
 | `scripts/tests/mcp-oauth.test.cjs` | 291 |
+| `scripts/tests/mcp-session-allow.test.cjs` | 42 |
 | `scripts/tests/mcp-sidebar.test.cjs` | 132 |
 | `scripts/tests/mcp-template.test.cjs` | 54 |
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
+| `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 350 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/obsidian.test.cjs` | 90 |
@@ -419,6 +429,7 @@
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 126 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |
+| `scripts/tests/token-guides.test.cjs` | 53 |
 | `scripts/tests/topdocs.test.cjs` | 148 |
 | `scripts/tests/tree-visibility.test.cjs` | 145 |
 | `scripts/tests/triage.test.cjs` | 63 |
@@ -448,7 +459,7 @@
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
-| mcp | `mcp:answer`, `mcp:approve`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:marketList`, `mcp:marketResolve`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:trust` |
+| mcp | `mcp:answer`, `mcp:approve`, `mcp:cancel`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:marketList`, `mcp:marketResolve`, `mcp:openTokenPage`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:test`, `mcp:trust` |
 | mcphost | `mcphost:enable`, `mcphost:rotate`, `mcphost:status`, `mcphost:writes` |
 | ports | `ports:kill`, `ports:list` |
 | preview | `preview:drop`, `preview:put` |
@@ -468,7 +479,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1423 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1427 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 140 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

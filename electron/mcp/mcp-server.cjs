@@ -27,6 +27,7 @@ class McpServer extends EventEmitter {
     this.buf = '';
     this.session = '';
     this.attempt = 0;
+    this.stage = ''; // bağlanma aşaması: 'input' (anahtar bekleniyor) | 'connect' | 'tools'; hazır/hata/durdu = ''
     this.timer = null;
     this.startedAt = 0;
     this.wantRun = false;
@@ -42,6 +43,7 @@ class McpServer extends EventEmitter {
 
   setState(state, error = '') {
     this.state = state;
+    if (state !== 'starting') this.stage = '';
     this.error = error;
     this.mgr.changed();
   }
@@ -53,10 +55,12 @@ class McpServer extends EventEmitter {
     this.setState('starting');
     this.startedAt = Date.now();
     try {
+      this.stage = (this.def.inputs || []).length ? 'input' : 'connect'; this.mgr.changed();
       await this.mgr.resolveInputs(this.def); // ${input:…} değerleri (yalnız gerekiyorsa, kullanıcıya sorulur)
       this.legacy = this.def.sse === true;
       this.endpoint = '';
       if (this.def.transport === 'stdio') this.spawnProc(); else { this.session = ''; if (this.legacy) await this.openSse(); }
+      this.stage = 'connect'; this.mgr.changed();
       const initParams = { protocolVersion: PROTOCOL, capabilities: { roots: { listChanged: false }, ...(this.def.sampling ? { sampling: {} } : {}), ...(this.def.elicitation && this.mgr.prompt ? { elicitation: {} } : {}) }, clientInfo: CLIENT_INFO };
       let res;
       try {
@@ -71,8 +75,8 @@ class McpServer extends EventEmitter {
       this.info = { name: String(res?.serverInfo?.name || this.def.name).slice(0, 80), version: String(res?.serverInfo?.version || '').slice(0, 40), protocol: String(res?.protocolVersion || ''), instructions: String(res?.instructions || '').slice(0, 2000) };
       this.caps = isObj(res?.capabilities) ? res.capabilities : {};
       await this.notify('notifications/initialized');
-      await this.refreshTools();
-      await this.refreshExtras(); // resources/prompts: yalnız sunucu destekliyorsa; hata bağlantıyı düşürmez
+      this.stage = 'tools'; this.mgr.changed();
+      await Promise.all([this.refreshTools(), this.refreshExtras()]); // araçlar + resources/prompts paralel (bağlanma süresi kısalır); extras hatası bağlantıyı düşürmez
       if (this.def.oauth && this.mgr.oauth) this.signedIn = await this.mgr.oauth.has(this.oauthKey());
       this.setState('ready');
       this.startListen();
@@ -96,6 +100,16 @@ class McpServer extends EventEmitter {
   allowPrivate() { return this.def.allowPrivate === true || explicitPrivate(this.def.url); }
 
   fail(err) {
+    if (err && err.code === 'auth' && Array.isArray(this.def.inputs) && this.def.inputs.length > 0) {
+      // Belirteçle (${input:…}) giren sunucu 401/403 verdi: belirteç yanlış/süresi dolmuş. OAuth girişi önerilmez; önbellekteki değer silinir ki
+      // yeniden denemede yenisi sorulsun (eskiden yanlış belirteç bellekte kalıp her denemede tekrar gönderiliyordu).
+      for (const spec of this.def.inputs) this.mgr.inputVals.delete(spec.id);
+      this.wantRun = false;
+      this.log('error', 'belirteç reddedildi (401/403)');
+      this.teardown();
+      this.setState('error', 'belirteç reddedildi (süresi dolmuş ya da izni yetmiyor olabilir): yeni belirteç gir');
+      return;
+    }
     if (err && err.code === 'auth') {
       this.challenge = err.challenge || '';
       this.wantRun = false;

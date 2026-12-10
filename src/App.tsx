@@ -44,6 +44,7 @@ import { Logo } from './components/Logo';
 const SettingsPage = lazy(() => import('./components/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const TrustDialog = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustDialog })));
 const McpApprovalDialog = lazy(() => import('./components/McpApprovalDialog').then((m) => ({ default: m.McpApprovalDialog })));
+const McpUndoToast = lazy(() => import('./components/McpUndoToast').then((m) => ({ default: m.McpUndoToast })));
 const McpAskDialog = lazy(() => import('./components/McpAskDialog').then((m) => ({ default: m.McpAskDialog })));
 const McpPanel = lazy(() => import('./components/McpPanel').then((m) => ({ default: m.McpPanel })));
 const TrustBadge = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustBadge })));
@@ -2341,6 +2342,7 @@ export function App() {
       <ConnectorsHost />
       <LazyPanel><McpApprovalDialog /></LazyPanel>
       <LazyPanel><McpAskDialog /></LazyPanel>
+      <LazyPanel><McpUndoToast /></LazyPanel>
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
       {remoteMenu && (
         <LazyPanel>

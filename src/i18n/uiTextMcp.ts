@@ -137,6 +137,114 @@ export const MCP_TEXT = {
   mcpLogout: {
     tr: "Çıkış yap", en: "Sign out", de: "Abmelden", ru: "Выйти", ar: "تسجيل الخروج", es: "Cerrar sesión", fr: "Se déconnecter", az: "Çıxış et",
   },
+  mcpRemove: {
+    tr: "Listeden kaldır", en: "Remove from list", de: "Aus Liste entfernen", ru: "Убрать из списка", ar: "إزالة من القائمة", es: "Quitar de la lista", fr: "Retirer de la liste", az: "Siyahıdan çıxar",
+  },
+  mcpRemoveOff: {
+    tr: "Bağlı olmayanları kaldır", en: "Remove unconnected", de: "Nicht verbundene entfernen", ru: "Убрать неподключённые", ar: "إزالة غير المتصلة", es: "Quitar los no conectados", fr: "Retirer les non connectés", az: "Qoşulmayanları çıxar",
+  },
+  mcpRemoved: {
+    tr: "Kaldırıldı", en: "Removed", de: "Entfernt", ru: "Убрано", ar: "تمت الإزالة", es: "Quitado", fr: "Retiré", az: "Çıxarıldı",
+  },
+  mcpRemoveNone: {
+    tr: "Kaldırılacak bağlı olmayan sunucu yok", en: "No unconnected servers to remove", de: "Keine nicht verbundenen Server zu entfernen", ru: "Нет неподключённых серверов для удаления", ar: "لا توجد خوادم غير متصلة للإزالة", es: "No hay servidores no conectados que quitar", fr: "Aucun serveur non connecté à retirer", az: "Çıxarılacaq qoşulmamış server yoxdur",
+  },
+  mcpRemoveFail: {
+    tr: "Kaldırılamadı", en: "Could not remove", de: "Entfernen fehlgeschlagen", ru: "Не удалось убрать", ar: "تعذرت الإزالة", es: "No se pudo quitar", fr: "Retrait impossible", az: "Çıxarmaq alınmadı",
+  },
+  mcpStageInput: {
+    tr: "Anahtar bekleniyor…", en: "Waiting for key…", de: "Warte auf Schlüssel…", ru: "Ожидание ключа…", ar: "بانتظار المفتاح…", es: "Esperando la clave…", fr: "En attente de la clé…", az: "Açar gözlənilir…",
+  },
+  mcpStageConnect: {
+    tr: "Sunucuya bağlanılıyor…", en: "Connecting to server…", de: "Verbinde mit Server…", ru: "Подключение к серверу…", ar: "جارٍ الاتصال بالخادم…", es: "Conectando al servidor…", fr: "Connexion au serveur…", az: "Serverə qoşulur…",
+  },
+  mcpStageTools: {
+    tr: "Araçlar alınıyor…", en: "Loading tools…", de: "Lade Werkzeuge…", ru: "Загрузка инструментов…", ar: "جارٍ تحميل الأدوات…", es: "Cargando herramientas…", fr: "Chargement des outils…", az: "Alətlər yüklənir…",
+  },
+  mcpCancelConnect: {
+    tr: "İptal", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Ləğv et",
+  },
+  mcpUndo: {
+    tr: "Geri al", en: "Undo", de: "Rückgängig", ru: "Отменить", ar: "تراجع", es: "Deshacer", fr: "Annuler", az: "Geri al",
+  },
+  mcpUndoOne: {
+    tr: "{name} kaldırıldı", en: "{name} removed", de: "{name} entfernt", ru: "{name} убран", ar: "تمت إزالة {name}", es: "{name} quitado", fr: "{name} retiré", az: "{name} çıxarıldı",
+  },
+  mcpUndoMany: {
+    tr: "{n} sunucu kaldırıldı", en: "{n} servers removed", de: "{n} Server entfernt", ru: "Убрано серверов: {n}", ar: "تمت إزالة {n} خوادم", es: "{n} servidores quitados", fr: "{n} serveurs retirés", az: "{n} server çıxarıldı",
+  },
+  mcpUndoNote: {
+    tr: "Geri alırsan giriş yapmış olduğun hesaplara yeniden girmen gerekebilir.", en: "If you undo, you may need to sign in again to accounts you were signed in to.", de: "Beim Rückgängigmachen musst du dich bei Konten eventuell neu anmelden.", ru: "После отмены может потребоваться снова войти в аккаунты.", ar: "عند التراجع قد تحتاج إلى تسجيل الدخول مجددًا إلى الحسابات.", es: "Si deshaces, quizá debas volver a iniciar sesión en tus cuentas.", fr: "En annulant, tu devras peut-être te reconnecter à tes comptes.", az: "Geri alsan, hesablara yenidən daxil olmalı ola bilərsən.",
+  },
+  mcpTokenRejected: {
+    tr: "Anahtar reddedildi: süresi dolmuş, silinmiş ya da izni yetmiyor olabilir. «Tekrar dene» deyince yenisini girebilirsin.", en: "The key was rejected: it may have expired, been deleted or lack permission. Press “Retry” to enter a new one.", de: "Der Schlüssel wurde abgelehnt: abgelaufen, gelöscht oder ohne Berechtigung. Mit „Erneut versuchen“ gibst du einen neuen ein.", ru: "Ключ отклонён: возможно, истёк, удалён или не хватает прав. Нажми «Повторить», чтобы ввести новый.", ar: "رُفض المفتاح: ربما انتهت صلاحيته أو حُذف أو تنقصه صلاحيات. اضغط «إعادة المحاولة» لإدخال مفتاح جديد.", es: "Clave rechazada: puede haber caducado, borrado o faltarle permisos. Pulsa «Reintentar» para introducir otra.", fr: "Clé refusée : elle a peut-être expiré, été supprimée ou manque de permissions. Clique sur « Réessayer » pour en saisir une nouvelle.", az: "Açar rədd edildi: müddəti bitmiş, silinmiş ya da icazəsi çatmır. “Yenidən sına” ilə yenisini daxil edə bilərsən.",
+  },
+  mcpTest: {
+    tr: "Bağlantıyı test et", en: "Test connection", de: "Verbindung testen", ru: "Проверить соединение", ar: "اختبار الاتصال", es: "Probar conexión", fr: "Tester la connexion", az: "Bağlantını yoxla",
+  },
+  mcpTesting: {
+    tr: "Test ediliyor…", en: "Testing…", de: "Teste…", ru: "Проверка…", ar: "جارٍ الاختبار…", es: "Probando…", fr: "Test en cours…", az: "Yoxlanılır…",
+  },
+  mcpTestOk: {
+    tr: "Yanıt {ms} ms · {n} araç", en: "Response {ms} ms · {n} tools", de: "Antwort {ms} ms · {n} Werkzeuge", ru: "Ответ {ms} мс · инструментов: {n}", ar: "الاستجابة {ms} مللي ثانية · {n} أدوات", es: "Respuesta {ms} ms · {n} herramientas", fr: "Réponse {ms} ms · {n} outils", az: "Cavab {ms} ms · {n} alət",
+  },
+  mcpTestSlow: {
+    tr: "Yavaş yanıt: sunucu ya da ağ yoğun olabilir.", en: "Slow response: the server or network may be busy.", de: "Langsame Antwort: Server oder Netzwerk sind evtl. ausgelastet.", ru: "Медленный ответ: сервер или сеть могут быть перегружены.", ar: "استجابة بطيئة: قد يكون الخادم أو الشبكة مشغولًا.", es: "Respuesta lenta: el servidor o la red pueden estar saturados.", fr: "Réponse lente : le serveur ou le réseau est peut-être chargé.", az: "Yavaş cavab: server və ya şəbəkə məşğul ola bilər.",
+  },
+  mcpTestFail: {
+    tr: "Test başarısız", en: "Test failed", de: "Test fehlgeschlagen", ru: "Проверка не удалась", ar: "فشل الاختبار", es: "La prueba falló", fr: "Échec du test", az: "Test uğursuz oldu",
+  },
+  mcpServerReports: {
+    tr: "Sunucunun bildirdiği", en: "Reported by the server", de: "Vom Server gemeldet", ru: "Сообщает сервер", ar: "ما أبلغ عنه الخادم", es: "Informado por el servidor", fr: "Signalé par le serveur", az: "Serverin bildirdiyi",
+  },
+  mcpDataNote: {
+    tr: "Bu bağlayıcıyı kullanırken ajanın araç çağrılarındaki veriler {name} servisine gider; servis yurt dışında olabilir. Hesabın ve verin o servisin kendi gizlilik koşullarına tabidir.", en: "When you use this connector, data in the agent’s tool calls goes to the {name} service, which may be outside your country. Your account and data are governed by that service’s own privacy terms.", de: "Bei Nutzung dieses Connectors gehen Daten aus den Werkzeugaufrufen des Agenten an den Dienst {name}, der im Ausland liegen kann. Dein Konto und deine Daten unterliegen den Datenschutzbedingungen dieses Dienstes.", ru: "При использовании этого коннектора данные вызовов инструментов агента уходят в сервис {name}, который может находиться за границей. Аккаунт и данные подчиняются условиям конфиденциальности этого сервиса.", ar: "عند استخدام هذا الموصل تُرسل بيانات استدعاءات أدوات الوكيل إلى خدمة {name} وقد تكون خارج بلدك. يخضع حسابك وبياناتك لشروط الخصوصية الخاصة بتلك الخدمة.", es: "Al usar este conector, los datos de las llamadas a herramientas del agente van al servicio {name}, que puede estar fuera de tu país. Tu cuenta y tus datos se rigen por las condiciones de privacidad de ese servicio.", fr: "En utilisant ce connecteur, les données des appels d’outils de l’agent vont au service {name}, qui peut se trouver à l’étranger. Ton compte et tes données relèvent des conditions de confidentialité de ce service.", az: "Bu bağlayıcıdan istifadə edəndə agentin alət çağırışlarındakı data {name} xidmətinə gedir; xidmət xaricdə ola bilər. Hesabın və datan həmin xidmətin gizlilik şərtlərinə tabedir.",
+  },
+  mcpSelfHostSupabase: {
+    tr: "Kendi sunucunda kurduğun (self-hosted) Supabase bu bağlayıcıyla bağlanmaz; bu adres yalnız supabase.com (Cloud) projelerini görür. Kendi sunucun için «Özel bağlayıcı ekle» ile kendi MCP adresini yaz.", en: "A self-hosted Supabase does not connect through this connector; this address only sees supabase.com (Cloud) projects. For your own server use “Add custom connector” and enter your own MCP address.", de: "Ein selbst gehostetes Supabase verbindet sich nicht über diesen Connector; diese Adresse sieht nur Projekte auf supabase.com (Cloud). Für deinen eigenen Server nutze „Eigenen Connector hinzufügen“ mit deiner MCP-Adresse.", ru: "Self-hosted Supabase через этот коннектор не подключается; адрес видит только проекты supabase.com (Cloud). Для своего сервера используй «Добавить свой коннектор» и укажи свой MCP-адрес.", ar: "لا يتصل Supabase المستضاف ذاتيًا عبر هذا الموصل؛ هذا العنوان يرى مشاريع supabase.com (السحابة) فقط. لخادمك الخاص استخدم «إضافة موصل مخصص» وأدخل عنوان MCP الخاص بك.", es: "Un Supabase autoalojado no se conecta con este conector; esta dirección solo ve proyectos de supabase.com (Cloud). Para tu propio servidor usa «Añadir conector personalizado» con tu dirección MCP.", fr: "Un Supabase auto-hébergé ne se connecte pas via ce connecteur ; cette adresse ne voit que les projets supabase.com (Cloud). Pour ton propre serveur, utilise « Ajouter un connecteur personnalisé » avec ton adresse MCP.", az: "Öz serverində qurduğun (self-hosted) Supabase bu bağlayıcı ilə qoşulmur; bu ünvan yalnız supabase.com (Cloud) layihələrini görür. Öz serverin üçün “Xüsusi bağlayıcı əlavə et” ilə öz MCP ünvanını yaz.",
+  },
+  mcpRemoveYes: {
+    tr: "Kaldır", en: "Remove", de: "Entfernen", ru: "Убрать", ar: "إزالة", es: "Quitar", fr: "Retirer", az: "Çıxar",
+  },
+  mcpRemoveNo: {
+    tr: "Vazgeç", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Ləğv et",
+  },
+  mcpRemoveAsk: {
+    tr: "{name} kaldırılsın mı? Giriş bilgisi silinir.", en: "Remove {name}? Its sign-in is deleted.", de: "{name} entfernen? Die Anmeldung wird gelöscht.", ru: "Убрать {name}? Вход будет удалён.", ar: "هل تزيل {name}؟ سيُحذف تسجيل الدخول.", es: "¿Quitar {name}? Se borra su inicio de sesión.", fr: "Retirer {name} ? Sa connexion est supprimée.", az: "{name} çıxarılsın? Giriş məlumatı silinir.",
+  },
+  mcpRemoveAskMany: {
+    tr: "{n} sunucu kaldırılsın mı? Girişleri de silinir.", en: "Remove {n} servers? Their sign-ins are deleted too.", de: "{n} Server entfernen? Auch ihre Anmeldungen werden gelöscht.", ru: "Убрать {n} серверов? Их входы тоже будут удалены.", ar: "هل تزيل {n} خوادم؟ ستُحذف جلسات دخولها أيضًا.", es: "¿Quitar {n} servidores? También se borran sus sesiones.", fr: "Retirer {n} serveurs ? Leurs connexions sont aussi supprimées.", az: "{n} server çıxarılsın? Girişləri də silinir.",
+  },
+  mcpGuideTitle: {
+    tr: "Bu anahtar nedir, nasıl alınır?", en: "What is this key and how do I get it?", de: "Was ist dieser Schlüssel und wie bekomme ich ihn?", ru: "Что это за ключ и как его получить?", ar: "ما هذا المفتاح وكيف أحصل عليه؟", es: "¿Qué es esta clave y cómo la consigo?", fr: "Qu'est-ce que cette clé et comment l'obtenir ?", az: "Bu açar nədir və necə alınır?",
+  },
+  mcpGuideWhich: {
+    tr: "İstenen anahtar", en: "Key requested", de: "Gefragter Schlüssel", ru: "Нужный ключ", ar: "المفتاح المطلوب", es: "Clave pedida", fr: "Clé demandée", az: "İstənilən açar",
+  },
+  mcpGuideWhere: {
+    tr: "Yol", en: "Path", de: "Pfad", ru: "Путь", ar: "المسار", es: "Ruta", fr: "Chemin", az: "Yol",
+  },
+  mcpGuidePerms: {
+    tr: "Önerilen izinler", en: "Recommended permissions", de: "Empfohlene Rechte", ru: "Рекомендуемые права", ar: "الصلاحيات الموصى بها", es: "Permisos recomendados", fr: "Permissions recommandées", az: "Tövsiyə olunan icazələr",
+  },
+  mcpGuideOpen: {
+    tr: "Sayfayı aç", en: "Open page", de: "Seite öffnen", ru: "Открыть страницу", ar: "فتح الصفحة", es: "Abrir página", fr: "Ouvrir la page", az: "Səhifəni aç",
+  },
+  mcpGuideShow: {
+    tr: "Göster", en: "Show", de: "Anzeigen", ru: "Показать", ar: "إظهار", es: "Mostrar", fr: "Afficher", az: "Göstər",
+  },
+  mcpGuideHide: {
+    tr: "Gizle", en: "Hide", de: "Verbergen", ru: "Скрыть", ar: "إخفاء", es: "Ocultar", fr: "Masquer", az: "Gizlət",
+  },
+  mcpGuideFormat: {
+    tr: "Bu değer beklenen biçime benzemiyor ({p} ile başlamalı). Yine de gönderebilirsin.", en: "This doesn't look like the expected format (should start with {p}). You can still send it.", de: "Das sieht nicht nach dem erwarteten Format aus (sollte mit {p} beginnen). Du kannst es trotzdem senden.", ru: "Значение не похоже на ожидаемый формат (должно начинаться с {p}). Всё равно можно отправить.", ar: "لا تبدو هذه القيمة بالصيغة المتوقعة (يجب أن تبدأ بـ {p}). يمكنك إرسالها مع ذلك.", es: "Esto no parece el formato esperado (debe empezar por {p}). Aun así puedes enviarlo.", fr: "Cela ne ressemble pas au format attendu (doit commencer par {p}). Tu peux l'envoyer quand même.", az: "Bu dəyər gözlənilən formata oxşamır ({p} ilə başlamalıdır). Yenə də göndərə bilərsən.",
+  },
+  mcpAskWhy: {
+    tr: "Ajan, {name} hesabında senin adına işlem yapabilsin diye bu anahtarı ister. Anahtar yalnız bellekte tutulur, diske yazılmaz, günlüklerde gizlenir.", en: "The agent asks for this key so it can act on your behalf in {name}. The key is kept in memory only, never written to disk, and masked in logs.", de: "Der Agent braucht diesen Schlüssel, um in {name} in deinem Namen zu handeln. Er bleibt nur im Speicher, wird nie auf die Platte geschrieben und in Logs maskiert.", ru: "Агент запрашивает этот ключ, чтобы действовать от твоего имени в {name}. Ключ хранится только в памяти, не пишется на диск и маскируется в журналах.", ar: "يطلب الوكيل هذا المفتاح ليتصرف نيابةً عنك في {name}. يُحفظ في الذاكرة فقط ولا يُكتب على القرص ويُخفى في السجلات.", es: "El agente pide esta clave para actuar en tu nombre en {name}. Solo se guarda en memoria, nunca en disco, y se oculta en los registros.", fr: "L'agent demande cette clé pour agir en ton nom dans {name}. Elle reste en mémoire uniquement, jamais écrite sur le disque, et masquée dans les journaux.", az: "Agent {name} daxilində sənin adından işləmək üçün bu açarı istəyir. Açar yalnız yaddaşda saxlanır, diskə yazılmır, jurnallarda gizlədilir.",
+  },
+  mcpAskWaitMin: {
+    tr: "Cevap vermezsen istek 5 dakika sonra kendiliğinden iptal olur.", en: "If you don't answer, the request cancels itself after 5 minutes.", de: "Ohne Antwort wird die Anfrage nach 5 Minuten automatisch abgebrochen.", ru: "Если не ответишь, запрос отменится сам через 5 минут.", ar: "إن لم تجب، يُلغى الطلب تلقائيًا بعد 5 دقائق.", es: "Si no respondes, la solicitud se cancela sola a los 5 minutos.", fr: "Sans réponse, la demande s'annule d'elle-même après 5 minutes.", az: "Cavab verməsən, sorğu 5 dəqiqədən sonra özü ləğv olur.",
+  },
   mcpAuthHint: {
     tr: "Bu sunucu oturum ister. «Giriş yap» tarayıcını açar; token şifreli saklanır ve arayüze verilmez.", en: "This server needs sign-in. “Sign in” opens your browser; the token is stored encrypted and never shown in the UI.", de: "Dieser Server verlangt eine Anmeldung. „Anmelden“ öffnet deinen Browser; das Token wird verschlüsselt gespeichert und nie in der UI angezeigt.", ru: "Сервер требует вход. «Войти» открывает браузер; токен хранится в зашифрованном виде и не показывается в интерфейсе.", ar: "يتطلب هذا الخادم تسجيل الدخول. يفتح «تسجيل الدخول» المتصفح؛ يُخزَّن الرمز مشفرًا ولا يظهر في الواجهة.", es: "Este servidor pide iniciar sesión. «Iniciar sesión» abre tu navegador; el token se guarda cifrado y no se muestra en la interfaz.", fr: "Ce serveur demande une connexion. « Se connecter » ouvre ton navigateur ; le jeton est stocké chiffré et jamais affiché.", az: "Bu server giriş tələb edir. “Daxil ol” brauzerini açır; token şifrələnmiş saxlanır və interfeysdə göstərilmir.",
   },

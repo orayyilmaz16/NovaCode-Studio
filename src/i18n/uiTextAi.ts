@@ -161,6 +161,18 @@ export const AI_TEXT = {
   aiDeny: {
     tr: "Reddet", en: "Deny", de: "Ablehnen", ru: "Отклонить", ar: "رفض", es: "Denegar", fr: "Refuser", az: "Rədd et",
   },
+  aiApproveSession: {
+    tr: "Bu oturumda bu araca izin ver", en: "Allow this tool for this session", de: "Dieses Werkzeug in dieser Sitzung erlauben", ru: "Разрешить этот инструмент в этой сессии", ar: "السماح بهذه الأداة في هذه الجلسة", es: "Permitir esta herramienta en esta sesión", fr: "Autoriser cet outil pour cette session", az: "Bu sessiyada bu alətə icazə ver",
+  },
+  aiApproveSessionTip: {
+    tr: "Yalnız bu sohbet oturumu ve yalnız bu araç için; bellekte tutulur, uygulama yenilenince ya da kapanınca sıfırlanır. Sunucunun diğer araçlarına geçmez.", en: "Only for this chat session and only this tool; kept in memory and reset when the app reloads or closes. It does not extend to the server’s other tools.", de: "Nur für diese Chat-Sitzung und nur dieses Werkzeug; im Speicher gehalten und beim Neuladen oder Schließen zurückgesetzt. Gilt nicht für andere Werkzeuge des Servers.", ru: "Только для этой сессии чата и только для этого инструмента; хранится в памяти и сбрасывается при перезагрузке или закрытии. На другие инструменты сервера не распространяется.", ar: "لهذه الجلسة وهذه الأداة فقط؛ تُحفظ في الذاكرة وتُمسح عند إعادة التحميل أو الإغلاق. لا تشمل أدوات الخادم الأخرى.", es: "Solo para esta sesión de chat y solo esta herramienta; se guarda en memoria y se borra al recargar o cerrar. No se extiende a otras herramientas del servidor.", fr: "Uniquement pour cette session de chat et cet outil ; gardé en mémoire et réinitialisé au rechargement ou à la fermeture. Ne s’étend pas aux autres outils du serveur.", az: "Yalnız bu söhbət sessiyası və yalnız bu alət üçün; yaddaşda saxlanır, tətbiq yenilənəndə və ya bağlananda sıfırlanır. Serverin digər alətlərinə keçmir.",
+  },
+  aiApprovedAuto: {
+    tr: "Oturum izniyle otomatik onaylandı", en: "Approved automatically by the session permission", de: "Durch die Sitzungsberechtigung automatisch genehmigt", ru: "Одобрено автоматически по разрешению сессии", ar: "تمت الموافقة تلقائيًا بإذن الجلسة", es: "Aprobado automáticamente por el permiso de sesión", fr: "Approuvé automatiquement par l’autorisation de session", az: "Sessiya icazəsi ilə avtomatik təsdiqləndi",
+  },
+  aiRevokeSession: {
+    tr: "İzni kaldır", en: "Revoke permission", de: "Berechtigung widerrufen", ru: "Отозвать разрешение", ar: "إلغاء الإذن", es: "Revocar permiso", fr: "Révoquer l’autorisation", az: "İcazəni ləğv et",
+  },
   aiApproved: {
     tr: "İzin verildi", en: "Allowed", de: "Erlaubt", ru: "Разрешено", ar: "تم السماح", es: "Permitido", fr: "Autorisé", az: "İcazə verildi",
   },

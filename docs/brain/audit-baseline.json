@@ -1,5 +1,5 @@
 {
- "date": "10.12.2026",
+ "date": "11.12.2026",
  "items": [
   {
    "k": "PERF-BIGFILE|src/App.tsx",
@@ -74,6 +74,11 @@
   {
    "k": "SEC-OPENEXT|electron/git/github.cjs",
    "n": 2,
+   "sev": "orta"
+  },
+  {
+   "k": "SEC-OPENEXT|electron/mcp/mcp.cjs",
+   "n": 1,
    "sev": "orta"
   },
   {

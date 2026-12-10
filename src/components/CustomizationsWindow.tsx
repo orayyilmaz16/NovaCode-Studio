@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { Blocks, ExternalLink, PlugZap, RefreshCw, Search, Timer, Webhook, Wrench, X } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { Blocks, ChevronLeft, ChevronRight, ExternalLink, PlugZap, RefreshCw, Search, Timer, Webhook, Wrench, X } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
+import '../i18n/uiTextMcp';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextCustom';
 import { useFocusTrap } from '../services/useFocusTrap';
@@ -12,6 +13,8 @@ import { getAutomations, patchAutomation, subscribeAutomations } from '../servic
 import { useExtensions } from '../services/extensionsService';
 import { BUILTIN_TOOLS, type CustFile, type ScanResult } from '../services/customizations';
 import { CATS, type Cat } from './customizationCats';
+
+const McpDetail = lazy(() => import('./McpDetail').then((m) => ({ default: m.McpDetail })));
 
 const DOT = { ready: 'bg-emerald-500', starting: 'bg-amber-400', auth: 'bg-amber-400', error: 'bg-rose-500', stopped: 'bg-zinc-600' } as const;
 const DETAIL_CATS = new Set<Cat>(['agents', 'skills', 'commands', 'instructions', 'canvases']);
@@ -162,6 +165,47 @@ export function CustomizationsWindow({ root, scan, busy, refresh, counts, onClos
         </div>
       </div>
     );
+  } else if (cat === 'mcp') {
+    const list = mcpAvailable() ? servers.filter((s) => has(s.name, s.target, s.transport)) : [];
+    const cur = servers.find((s) => s.id === sel) ?? null;
+    const stateKey = cur ? (cur.disabled ? 'mcpDisabled' : `mcpState_${cur.state}`) : '';
+    body = (
+      <div className="flex-1 min-h-0 flex flex-col @3xl:flex-row">
+        <div className={`flex-col min-h-0 min-w-0 @3xl:w-[40%] @3xl:border-e border-white/[0.08] flex-1 @3xl:flex-none ${cur ? 'hidden @3xl:flex' : 'flex'}`}>
+          {search}
+          <ul className="flex-1 min-h-0 overflow-y-auto p-2 space-y-0.5">
+            {list.length === 0 ? <li><p className="px-3 py-6 text-[12.5px] text-zinc-500">{t('agentWinMcpNone')}</p></li> : list.map((s, i) => (
+              <li key={s.id} style={{ '--i': Math.min(i, 10) } as React.CSSProperties} className="aw-in">
+                <button type="button" onClick={() => setSel(s.id)} aria-current={cur?.id === s.id} className={`${ROW} items-center ${cur?.id === s.id ? 'bg-white/[0.08]' : ''}`}>
+                  <span className={`size-2 rounded-full shrink-0 ${DOT[mcpDotState(s)] ?? DOT.stopped}`} aria-hidden />
+                  <McpBrandMark name={s.name} size={20} />
+                  <span className="min-w-0 flex-1"><span className="block truncate text-[13px] text-zinc-100" title={s.error || s.name}>{mcpDisplayName(s.name)}</span><span className="block truncate text-[11.5px] text-zinc-500">{s.transport} · {s.source}</span></span>
+                  {isMcpLinked(s) && <Badge>{t('agentWinTools').replace('{n}', String(s.tools.length))}</Badge>}
+                  <ChevronRight size={14} className="shrink-0 text-zinc-600 rtl:rotate-180" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="shrink-0 border-t border-white/[0.08] p-2"><button type="button" onClick={() => { onOpenMcp(); close(); }} className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md text-[12px] text-zinc-300 hover:bg-white/[0.08] motion-press"><PlugZap size={13} />{t('agentWinMcpManage')}</button></div>
+        </div>
+        <div className={`flex-1 min-h-0 min-w-0 flex-col ${cur ? 'flex' : 'hidden @3xl:flex'}`}>
+          {!cur ? <p className="px-4 py-6 text-[12.5px] text-zinc-500">{t('czNoSel')}</p> : (
+            <>
+              <div key={cur.id} className="aw-in shrink-0 flex items-center gap-2.5 px-4 py-3 border-b border-white/[0.08]">
+                <button type="button" onClick={() => setSel(null)} aria-label={t('wcClose')} className="@3xl:hidden size-7 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><ChevronLeft size={16} className="rtl:rotate-180" /></button>
+                <McpBrandMark name={cur.name} size={28} />
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-[14px] font-medium text-zinc-100">{mcpDisplayName(cur.name)}</h3>
+                  <p className="flex items-center gap-1.5 truncate text-[11.5px] text-zinc-500"><span className={`size-1.5 rounded-full shrink-0 ${DOT[mcpDotState(cur)] ?? DOT.stopped}`} aria-hidden />{t(stateKey as TextKey)}{cur.info ? ` · ${cur.info.name} ${cur.info.version}` : ''}</p>
+                </div>
+                <button type="button" onClick={() => { onOpenMcp(); close(); }} className="shrink-0 h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md bg-indigo-500/20 text-[12px] text-indigo-100 hover:bg-indigo-500/30 motion-press"><PlugZap size={12} />{t('agentWinMcpManage')}</button>
+              </div>
+              <div className="flex-1 min-h-0 overflow-y-auto p-4"><Suspense fallback={null}><McpDetail s={cur} /></Suspense></div>
+            </>
+          )}
+        </div>
+      </div>
+    );
   } else {
     let rows: ReactNode;
     if (cat === 'hooks') {
@@ -192,17 +236,6 @@ export function CustomizationsWindow({ root, scan, busy, refresh, counts, onClos
           {needle && b.length === 0 && groups.length === 0 && <li className="px-3 py-6 text-[12.5px] text-zinc-500">—</li>}
         </>
       );
-    } else if (cat === 'mcp') {
-      const list = servers.filter((s) => has(s.name, s.target, s.transport));
-      rows = list.length === 0 ? <li><p className="px-3 py-6 text-[12.5px] text-zinc-500">{t('agentWinMcpNone')}</p></li> : list.map((s) => (
-        <li key={s.id} className="flex items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-white/[0.05]">
-          <span className={`size-2 rounded-full shrink-0 ${DOT[mcpDotState(s)] ?? DOT.stopped}`} aria-hidden />
-          <McpBrandMark name={s.name} size={20} />
-          <span className="min-w-0 flex-1"><span className="block truncate text-[13px] text-zinc-100" title={s.error || s.name}>{mcpDisplayName(s.name)}</span><span className="block truncate text-[11.5px] text-zinc-500">{s.transport} · {s.source}</span></span>
-          {isMcpLinked(s) && <Badge>{t('agentWinTools').replace('{n}', String(s.tools.length))}</Badge>}
-        </li>
-      ));
-      if (!mcpAvailable()) rows = <li><p className="px-3 py-6 text-[12.5px] text-zinc-500">{t('agentWinMcpNone')}</p></li>;
     } else if (cat === 'extensions') {
       const list = installed.filter((e) => has(e.displayName, e.name, e.description, e.id));
       rows = list.length === 0 ? <li><p className="px-3 py-6 text-[12.5px] text-zinc-500">{t('czExtNone')}</p></li> : list.map((e) => (
@@ -227,7 +260,6 @@ export function CustomizationsWindow({ root, scan, busy, refresh, counts, onClos
       <div className="flex-1 min-h-0 flex flex-col">
         {search}
         <ul className="flex-1 min-h-0 overflow-y-auto p-2 space-y-0.5">{rows}</ul>
-        {cat === 'mcp' && <div className="shrink-0 border-t border-white/[0.08] p-2"><button type="button" onClick={() => { onOpenMcp(); close(); }} className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md text-[12px] text-zinc-300 hover:bg-white/[0.08] motion-press"><PlugZap size={13} />{t('agentWinMcpManage')}</button></div>}
         {cat === 'extensions' && <div className="shrink-0 border-t border-white/[0.08] p-2"><button type="button" onClick={() => { onOpenSettings(); close(); }} className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md text-[12px] text-zinc-300 hover:bg-white/[0.08] motion-press">{t('agentWinSettings')}</button></div>}
       </div>
     );

@@ -16,7 +16,13 @@ export interface Approval {
   tool: string;
   summary: string;
   preview: string;
+  /** MCP araç onayı: sunucu adı, araç adı ve yıkıcı mı (yıkıcı araçlara oturum izni sunulmaz). */
+  server?: string;
+  mcpTool?: string;
+  destructive?: boolean;
   decided?: 'allow' | 'deny';
+  /** Oturum izniyle otomatik onaylandı. */
+  auto?: boolean;
 }
 
 export interface ChatMsg {

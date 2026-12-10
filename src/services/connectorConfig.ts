@@ -48,6 +48,18 @@ export function removeServer(text: string, name: string): ConfigResult {
   return { ok: true, text: dump(rest, Array.isArray(cfg.raw.inputs) ? cfg.raw.inputs : undefined) };
 }
 
+/** Kaldırılan sunucuları önceki yapılandırma metninden geri koyar (var olan adlara ve sonradan yapılan değişikliklere dokunmaz). */
+export function restoreServers(currentText: string, previousText: string, names: string[]): ConfigResult {
+  const cur = load(currentText);
+  const prev = load(previousText);
+  if (!cur || !prev) return { ok: false, error: 'json' };
+  const table: Obj = { ...cur.table };
+  for (const n of names) if (!(n in table) && n in prev.table) table[n] = prev.table[n];
+  const inputs = Array.isArray(cur.raw.inputs) ? [...cur.raw.inputs] : [];
+  for (const i of Array.isArray(prev.raw.inputs) ? prev.raw.inputs : []) if (isObj(i) && !inputs.some((x) => isObj(x) && x.id === i.id)) inputs.push(i);
+  return { ok: true, text: dump(table, inputs) };
+}
+
 /** Plugin sunucularını (zaten tarayıcıdan geçmiş, yalnız https) ekler; var olan adlar atlanır. */
 export function addMany(text: string, list: { name: string; url: string }[]): { ok: true; text: string; added: number; skipped: number } | { ok: false; error: 'json' } {
   let cur = text; let added = 0; let skipped = 0;

@@ -397,7 +397,7 @@ export type AiEvent = { runId: string } & (
   | { type: 'text'; text: string }
   | { type: 'tool'; id: string; name: string; input: Record<string, unknown> }
   | { type: 'tool_result'; id: string; ok: boolean; text: string }
-  | { type: 'approval'; id: string; tool: string; summary: string; preview: string }
+  | { type: 'approval'; id: string; tool: string; summary: string; preview: string; server?: string; mcpTool?: string; destructive?: boolean }
   | { type: 'done'; usage?: { in: number; out: number }; changed?: string[]; cancelled?: boolean }
   | { type: 'error'; error: string }
 );
@@ -500,6 +500,9 @@ export interface ElectronBridge {
     loginDevice: (id: string) => Promise<{ ok: boolean; error?: string }>;
     cancelDevice: (id: string) => Promise<{ ok: boolean }>;
     answer: (id: string, ans: { action: 'accept'; values: Record<string, string | number | boolean> } | { action: 'decline' } | null) => Promise<{ ok: boolean }>;
+    test: (id: string) => Promise<{ ok: boolean; ms?: number; tools?: number; error?: string }>;
+    cancel: (id: string) => Promise<{ ok: boolean }>;
+    openTokenPage: (url: string) => Promise<{ ok: boolean }>;
     subscribe: (id: string, uri: string, on: boolean) => Promise<{ ok: boolean; error?: string }>;
     login: (id: string) => Promise<{ ok: boolean; error?: string }>;
     logout: (id: string) => Promise<{ ok: boolean }>;
@@ -762,6 +765,8 @@ export interface McpServerInfo {
   allowPrivate: boolean;
   sse: boolean;
   attempt: number;
+  /** Bağlanma aşaması (yalnız 'starting' iken): input = anahtar bekleniyor, connect = sunucuya bağlanılıyor, tools = araçlar alınıyor. */
+  stage?: 'input' | 'connect' | 'tools' | '';
 }
 
 export type McpEvent =
