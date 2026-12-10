@@ -33,7 +33,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(LANGS.every((l) => gh.perms[l] && gh.notThis[l]), 'GitHub izin ve "bu değil" notu 8 dilde');
     ok(gh.prefixes.includes('github_pat_') && gh.prefixes.includes('ghp_'), 'GitHub beklenen önekler');
     const sb = G.tokenGuideFor('supabase');
-    ok(!sb.custom && sb.url.includes('supabase.com') && LANGS.every((l) => sb.steps[l].length === 4), 'Supabase: genel şablon 8 dilde');
+    ok(!sb.custom && new URL(sb.url).hostname === 'supabase.com' && LANGS.every((l) => sb.steps[l].length === 4), 'Supabase: genel şablon 8 dilde');
     const un = G.tokenGuideFor('bilinmeyen-sunucu');
     ok(un.url === '' && un.name === 'bilinmeyen-sunucu', 'bilinmeyen sunucu: adres yok, adı korunur');
     ok(G.tokenGuideFor('github-copilot').custom, 'github- önekli ad da GitHub rehberini alır');
