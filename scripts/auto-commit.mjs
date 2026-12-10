@@ -10,7 +10,7 @@
 //  - Her turda sürüm denetimi (scripts/check-version.mjs) ve yerel kalite kapısı (tsc + beyin) çalışır; sonuç PR gövdesine yazılır.
 // Güvenlik: gizli dosyalar, build çıktıları (release/, build/) ve -force HİÇBİR ZAMAN kullanılmaz.
 // Gizli dosya bulunursa o turda hiçbir şey commit edilmez, yalnız uyarı verilir.
-import { execFileSync as execFileSyncProbe } from "node:child_process"; // conflict probe (silinecek)
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts }).trimEnd();
@@ -91,7 +91,15 @@ function mergeMainInto(branch) {
   try { git("merge", "--no-edit", "-q", "origin/main"); notes.push(`main'den ${behind} commit birleştirildi`); return true; }
   catch (e) {
     tryGit("merge", "--abort");
-    notes.push(`main ile birleştirme ÇAKIŞTI (geri alındı): ${err1(e)} — dalı elle güncelle`);
+    // Bilinen çakışmaları (CHANGELOG, sürüm blokları, Durum notları...) sync-main çözer; ağaç kirliyse sonraki turda (commit sonrası) denenir.
+    if (!tryGit("status", "--porcelain")) {
+      const r = spawnSync(process.execPath, ["scripts/sync-main.mjs"], { encoding: "utf8", timeout: 120000 });
+      if (r.status === 0) { notes.push("main ile çakışma sync-main ile çözüldü"); return true; }
+      tryGit("merge", "--abort"); // kalan çakışma elle çözülecek: yarım birleştirme bırakılmaz
+      notes.push(`main ile birleştirme ÇAKIŞTI, sync-main tümünü çözemedi (geri alındı): npm run sync:main`);
+      return false;
+    }
+    notes.push(`main ile birleştirme ÇAKIŞTI (geri alındı): ${err1(e)} — commit sonrası sonraki turda sync-main denenir ya da: npm run sync:main`);
     return false;
   }
 }

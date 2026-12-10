@@ -28,6 +28,7 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 | Aksiyon | Ne zaman kullanılır |
 |---|---|
 | [[release]] | Commit, push, elle release akışı |
+| [[merge-conflicts]] | PR/dal çakışmaları: `npm run sync:main`, dosya başına otomatik çözüm kuralı |
 | [[versioning]] | Sürümleme otomasyonu: patch/minor/major kuralı, sürüm notları, etiket, GitHub Release |
 | [[git-github]] | Git paneli, GitHub hesabı, PR, eşzamanlama |
 | [[source-control]] | Fark sekmesi, dal/etiket seçici, merge, stash, geçmiş; Sorunlar sayacı ve hata renkleri |

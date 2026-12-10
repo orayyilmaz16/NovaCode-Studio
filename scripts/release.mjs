@@ -15,7 +15,8 @@
 // sürüm notuna giren (docs hariç) madde >= 6. MAJOR otomatik çıkmaz; yalnız `--level major` (kullanıcı onayı) ile. Madde yoksa sürüm çıkmaz. `--level` yalnız yükseltir.
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { readFragments } from "./changelog-lib.mjs";
 
 const MODE = process.argv[2] || "plan";
 const ARGS = process.argv.slice(3);
@@ -62,9 +63,10 @@ const lastTagOf = () => allVersionTags()[0] || "";
 function parseUnreleased(changelog) {
   const m = /## Unreleased\n([\s\S]*?)(?=\n## |$)/.exec(changelog);
   const body = m ? m[1] : "";
+  const frag = readFragments("."); // changelog.d/ parçaları (çakışmasız yol) CHANGELOG maddeleriyle birleşir
   const bullets = (lang) => {
     const block = new RegExp(`### ${lang}\\n([\\s\\S]*?)(?=\\n### |$)`).exec(body)?.[1] ?? "";
-    return block.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("- ")).map((l) => {
+    return [...block.split("\n"), ...frag[lang]].map((l) => l.trim()).filter((l) => l.startsWith("- ")).map((l) => {
       const raw = l.slice(2);
       const t = /^\[(\w+)\]\s*/.exec(raw);
       const tag = t && t[1] in TAGS ? t[1] : "improve"; // etiketsiz madde = iyileştirme (patch)
@@ -249,6 +251,9 @@ function applyPrepare(p) {
   const section = [`## ${next} - ${date}`, `<!-- level: ${levelName} -->`, "### Türkçe", trTxt, "", "### English", enTxt].join("\n");
   const rest = raw.replace(/^# Changelog\s*/, "").replace(/## Unreleased[\s\S]*?(?=\n## |$)/, "").trim();
   writeFileSync("CHANGELOG.md", `# Changelog\n\n## Unreleased\n\n### tr\n\n### en\n\n${section}\n\n${rest}`.trimEnd() + "\n");
+
+  // Tüketilen sürüm notu parçaları silinir (maddeler artık sürüm bölümünde)
+  for (const f of readFragments(".").files) unlinkSync(f);
 
   // Beyin: sürüm geçmişi
   syncHistory();

@@ -24,9 +24,11 @@
 | `sync:server` | `node server/sync-server.mjs` |
 | `analytics:server` | `node server/analytics-server.mjs` |
 | `analytics:report` | `node scripts/analytics-report.mjs` |
-| `test` | `node scripts/tests/git.test.cjs && node scripts/tests/git-hunks.test.cjs && node scripts/tests/git-numstat.test.cjs && node scripts/tests/ai-commit.test.cjs && node scripts/tests/git-commitall.test.cjs && node scripts/tests/ai-button.test.cjs && node scripts/tests/git-branchops.test.cjs && node scripts/tests/git-ui-actions.test.cjs && node scripts/tests/git-primary.test.cjs && node scripts/tests/sync.test.cjs && node scripts/tests/term.test.cjs && node scripts/tests/textbuffer.test.cjs && node scripts/tests/debug.test.cjs && node scripts/tests/pty.test.cjs && node scripts/tests/lsp.test.cjs && node scripts/tests/ai-tools.test.cjs && node scripts/tests/ai-complete.test.cjs && node scripts/tests/ai-persona.test.cjs && node scripts/tests/ai-insight.test.cjs && node scripts/tests/press-guard.test.cjs && node scripts/tests/debug-ai.test.cjs && node scripts/tests/ports.test.cjs && node scripts/tests/completion-schedule.test.cjs && node scripts/tests/completion-shape.test.cjs && node scripts/tests/settings-migrate.test.cjs && node scripts/tests/palettes.test.cjs && node scripts/tests/release.test.cjs && node scripts/tests/topdocs.test.cjs && node scripts/tests/docsync.test.cjs && node scripts/tests/paths.test.cjs && node scripts/tests/ai-security.test.cjs && node scripts/tests/syncserver.test.cjs && node scripts/tests/syncserver-github.test.cjs && node scripts/tests/mcp-linked.test.cjs && node scripts/tests/services.test.cjs && node scripts/tests/settings-selectors.test.cjs && node scripts/tests/settings-search.test.cjs && node scripts/tests/mcp.test.cjs && node scripts/tests/mcp-oauth.test.cjs && node scripts/tests/mcp-host.test.cjs && node scripts/tests/netguard.test.cjs && node scripts/tests/mcp-transport.test.cjs && node scripts/tests/mcp-template.test.cjs && node scripts/tests/mcp-sidebar.test.cjs && node scripts/tests/i18n.test.cjs && node scripts/tests/electron-misc.test.cjs && node scripts/tests/replace.test.cjs && node scripts/tests/trust.test.cjs && node scripts/tests/preview-csp.test.cjs && node scripts/tests/history.test.cjs && node scripts/tests/snippets.test.cjs && node scripts/tests/keybindings.test.cjs && node scripts/tests/formatter.test.cjs && node scripts/tests/search-redos.test.cjs && node scripts/tests/ssh.test.cjs && node scripts/tests/ssh-sftp.test.cjs && node scripts/tests/ssh-tunnel.test.cjs && node scripts/tests/mcp-market.test.cjs && node scripts/tests/connectors.test.cjs && node scripts/tests/token-guides.test.cjs && node scripts/tests/mcp-undo.test.cjs && node scripts/tests/mcp-session-allow.test.cjs && node scripts/tests/deps.test.cjs && node scripts/tests/analytics.test.cjs && node scripts/tests/autocommit.test.cjs && node scripts/tests/autopilot.test.cjs && node scripts/tests/autofix.test.cjs && node scripts/tests/fs-handlers.test.cjs && node scripts/tests/secrets.test.cjs && node scripts/tests/ipc-contract.test.cjs && node scripts/tests/update.test.cjs && node scripts/tests/github.test.cjs && node scripts/tests/preload.test.cjs && node scripts/tests/testparse.test.cjs && node scripts/tests/testrun.test.cjs && node scripts/tests/explorer-smart.test.cjs && node scripts/tests/search-panel.test.cjs && node scripts/tests/search-smart.test.cjs && node scripts/tests/ai-search.test.cjs && node scripts/tests/sidebar-responsive.test.cjs && node scripts/tests/layout-menu.test.cjs && node scripts/tests/agent-window.test.cjs && node scripts/tests/crashlog.test.cjs && node scripts/tests/triage.test.cjs && node scripts/tests/electron-layout.test.cjs && node scripts/tests/perf.test.cjs && node scripts/tests/ipc-guard.test.cjs && node scripts/tests/electron-hardening.test.cjs && node scripts/tests/habits.test.cjs && node scripts/tests/smart-welcome.test.cjs && node scripts/tests/whats-new.test.cjs && node scripts/tests/repo-meta.test.cjs && node scripts/tests/obsidian.test.cjs && node scripts/tests/tree-visibility.test.cjs && node scripts/tests/location-picker.test.cjs && node scripts/tests/environments.test.cjs && node scripts/tests/terminal-menu.test.cjs && node scripts/tests/customizations.test.cjs` |
+| `test` | `node scripts/tests/git.test.cjs && node scripts/tests/git-hunks.test.cjs && node scripts/tests/git-numstat.test.cjs && node scripts/tests/ai-commit.test.cjs && node scripts/tests/git-commitall.test.cjs && node scripts/tests/ai-button.test.cjs && node scripts/tests/git-branchops.test.cjs && node scripts/tests/git-ui-actions.test.cjs && node scripts/tests/git-primary.test.cjs && node scripts/tests/sync.test.cjs && node scripts/tests/term.test.cjs && node scripts/tests/textbuffer.test.cjs && node scripts/tests/debug.test.cjs && node scripts/tests/pty.test.cjs && node scripts/tests/lsp.test.cjs && node scripts/tests/ai-tools.test.cjs && node scripts/tests/ai-complete.test.cjs && node scripts/tests/ai-persona.test.cjs && node scripts/tests/ai-insight.test.cjs && node scripts/tests/press-guard.test.cjs && node scripts/tests/debug-ai.test.cjs && node scripts/tests/ports.test.cjs && node scripts/tests/completion-schedule.test.cjs && node scripts/tests/completion-shape.test.cjs && node scripts/tests/settings-migrate.test.cjs && node scripts/tests/palettes.test.cjs && node scripts/tests/release.test.cjs && node scripts/tests/topdocs.test.cjs && node scripts/tests/docsync.test.cjs && node scripts/tests/paths.test.cjs && node scripts/tests/ai-security.test.cjs && node scripts/tests/syncserver.test.cjs && node scripts/tests/syncserver-github.test.cjs && node scripts/tests/mcp-linked.test.cjs && node scripts/tests/services.test.cjs && node scripts/tests/settings-selectors.test.cjs && node scripts/tests/settings-search.test.cjs && node scripts/tests/mcp.test.cjs && node scripts/tests/mcp-oauth.test.cjs && node scripts/tests/mcp-host.test.cjs && node scripts/tests/netguard.test.cjs && node scripts/tests/mcp-transport.test.cjs && node scripts/tests/mcp-template.test.cjs && node scripts/tests/mcp-sidebar.test.cjs && node scripts/tests/i18n.test.cjs && node scripts/tests/electron-misc.test.cjs && node scripts/tests/replace.test.cjs && node scripts/tests/trust.test.cjs && node scripts/tests/preview-csp.test.cjs && node scripts/tests/history.test.cjs && node scripts/tests/snippets.test.cjs && node scripts/tests/keybindings.test.cjs && node scripts/tests/formatter.test.cjs && node scripts/tests/search-redos.test.cjs && node scripts/tests/ssh.test.cjs && node scripts/tests/ssh-sftp.test.cjs && node scripts/tests/ssh-tunnel.test.cjs && node scripts/tests/mcp-market.test.cjs && node scripts/tests/connectors.test.cjs && node scripts/tests/token-guides.test.cjs && node scripts/tests/mcp-undo.test.cjs && node scripts/tests/mcp-session-allow.test.cjs && node scripts/tests/deps.test.cjs && node scripts/tests/analytics.test.cjs && node scripts/tests/autocommit.test.cjs && node scripts/tests/autopilot.test.cjs && node scripts/tests/autofix.test.cjs && node scripts/tests/fs-handlers.test.cjs && node scripts/tests/secrets.test.cjs && node scripts/tests/ipc-contract.test.cjs && node scripts/tests/update.test.cjs && node scripts/tests/github.test.cjs && node scripts/tests/preload.test.cjs && node scripts/tests/testparse.test.cjs && node scripts/tests/testrun.test.cjs && node scripts/tests/explorer-smart.test.cjs && node scripts/tests/search-panel.test.cjs && node scripts/tests/search-smart.test.cjs && node scripts/tests/ai-search.test.cjs && node scripts/tests/sidebar-responsive.test.cjs && node scripts/tests/layout-menu.test.cjs && node scripts/tests/agent-window.test.cjs && node scripts/tests/crashlog.test.cjs && node scripts/tests/triage.test.cjs && node scripts/tests/electron-layout.test.cjs && node scripts/tests/perf.test.cjs && node scripts/tests/ipc-guard.test.cjs && node scripts/tests/sync-main.test.cjs && node scripts/tests/changelog-fragments.test.cjs && node scripts/tests/electron-hardening.test.cjs && node scripts/tests/habits.test.cjs && node scripts/tests/smart-welcome.test.cjs && node scripts/tests/whats-new.test.cjs && node scripts/tests/repo-meta.test.cjs && node scripts/tests/obsidian.test.cjs && node scripts/tests/tree-visibility.test.cjs && node scripts/tests/location-picker.test.cjs && node scripts/tests/environments.test.cjs && node scripts/tests/terminal-menu.test.cjs && node scripts/tests/customizations.test.cjs` |
 | `docs:sync` | `node scripts/top-docs.mjs sync` |
 | `docs:check` | `node scripts/top-docs.mjs lint` |
+| `sync:main` | `node scripts/sync-main.mjs` |
+| `changelog:add` | `node scripts/changelog-add.mjs` |
 | `brain` | `node scripts/brain.mjs` |
 | `brain:check` | `node scripts/brain.mjs --check` |
 | `perf` | `node scripts/perf-bench.cjs fs` |
@@ -303,18 +305,20 @@
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 206 |
-| `scripts/auto-commit.mjs` | 250 |
+| `scripts/auto-commit.mjs` | 258 |
 | `scripts/auto-fix-brain.mjs` | 100 |
 | `scripts/autopilot-lib.mjs` | 278 |
 | `scripts/backfill-overlay.mjs` | 19 |
 | `scripts/brain.mjs` | 352 |
+| `scripts/changelog-add.mjs` | 24 |
+| `scripts/changelog-lib.mjs` | 39 |
 | `scripts/check-bundle.mjs` | 39 |
 | `scripts/check-hygiene.mjs` | 75 |
-| `scripts/check-version.mjs` | 82 |
+| `scripts/check-version.mjs` | 84 |
 | `scripts/dep-changelog.mjs` | 52 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 233 |
-| `scripts/doc-sync.mjs` | 208 |
+| `scripts/doc-sync.mjs` | 216 |
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
@@ -324,12 +328,13 @@
 | `scripts/perf-bench.cjs` | 107 |
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
-| `scripts/release.mjs` | 300 |
+| `scripts/release.mjs` | 305 |
 | `scripts/repo-meta-lib.mjs` | 28 |
 | `scripts/repo-meta.mjs` | 55 |
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
+| `scripts/sync-main.mjs` | 192 |
 | `scripts/top-docs.mjs` | 154 |
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
@@ -347,9 +352,10 @@
 | `scripts/tests/ai-security.test.cjs` | 84 |
 | `scripts/tests/ai-tools.test.cjs` | 73 |
 | `scripts/tests/analytics.test.cjs` | 143 |
-| `scripts/tests/autocommit.test.cjs` | 72 |
+| `scripts/tests/autocommit.test.cjs` | 74 |
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
+| `scripts/tests/changelog-fragments.test.cjs` | 58 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/connectors.test.cjs` | 89 |
@@ -421,6 +427,7 @@
 | `scripts/tests/ssh-sftp.test.cjs` | 272 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
 | `scripts/tests/ssh.test.cjs` | 93 |
+| `scripts/tests/sync-main.test.cjs` | 86 |
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver-github.test.cjs` | 157 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
@@ -646,6 +653,7 @@
 | `.github/workflows/dependabot-automerge.yml` | Dependabot güvenli güncellemeleri otomatik birleştir | `automerge` (Patch/minor ise auto-merge) |
 | `.github/workflows/docker.yml` | Docker - Derle, Test, Yayınla, Dağıt | `image` (İmaj (${{ matrix.name }})), `deploy` (Dağıt (${{ matrix.name }})), `docs` (Docker belgesi) |
 | `.github/workflows/health-monitor.yml` | Sağlık ve güvenlik izleme | `monitor` (Ölç, logla, bildir) |
+| `.github/workflows/pr-conflict.yml` | PR çakışma bildirimi | `scan` (Çakışan PR'ları işaretle) |
 | `.github/workflows/project-sync.yml` | Proje senkronu (issue ve PR → Projects) | `sync` (Kartı ve durumu güncelle) |
 | `.github/workflows/qa-sweep.yml` | Kalite taraması (otomatik) | `sweep` (Tara ve bildir) |
 | `.github/workflows/release-finalize.yml` | Sürüm etiketini tamamla | `finalize` (Etiketsiz sürüm varsa etiketle ve yayınla) |
@@ -675,6 +683,7 @@
 | [[i18n]] | `docs/brain/actions/i18n.md` | Arayüze metin eklemek (8 dil zorunlu) |
 | [[lsp]] | `docs/brain/actions/lsp.md` | Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama |
 | [[mcp]] | `docs/brain/actions/mcp.md` | MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanır, araçları AI ajanına verir |
+| [[merge-conflicts]] | `docs/brain/actions/merge-conflicts.md` | Dal ile main birleşirken sık çıkan çakışmaları dosya başına bilinen kurala göre otomatik çözmek (npm run sync:main) |
 | [[monitoring]] | `docs/brain/actions/monitoring.md` | Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir |
 | [[motion]] | `docs/brain/actions/motion.md` | Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili |
 | [[obsidian]] | `docs/brain/actions/obsidian.md` | Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları |

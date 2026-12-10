@@ -1,0 +1,44 @@
+---
+action: merge-conflicts
+purpose: Dal ile main birleşirken sık çıkan çakışmaları dosya başına bilinen kurala göre otomatik çözmek (npm run sync:main)
+reads: [CLAUDE, AGENT, CHANGELOG, versioning, doc-sync]
+writes: [DECISIONS, AGENT]
+triggers: ["çakışma", "conflict", "merge", "birleştir", "rebase", "PR çakışıyor", "CONFLICTING"]
+---
+# Aksiyon: Birleştirme çakışmaları
+
+**Sorun:** PR'lar sık `CONFLICTING` oluyordu. Neden: birkaç dosya hem dalda hem `main`'de **otomatik** yazılıyor. `main` bir sürüm çıkarınca `CHANGELOG.md` `Unreleased` maddeleri sürüm bölümüne taşınır, sürüm blokları değişir; dal da aynı dosyalara kendi notunu ekler. Çakışmalar içerik çatışması değil, **üretilen veya yalnız eklenen** alanlardır; kuralı dosya başına bellidir.
+
+## Kullanım
+```
+npm run sync:main                 # origin/main'i birleştirir, bilinenleri çözer, belgeleri yeniden üretir, merge commit atar
+npm run sync:main -- --no-commit  # çözer, commit atmaz
+npm run sync:main -- --continue   # kalanı elle çözdükten sonra bitirir
+```
+Push yapmaz (`git push origin HEAD` sonra elle/otomatik). Bilinmeyen çakışmaya dokunmaz: birleştirme açık kalır, dosyalar listelenir, çıkış kodu 2. Çözüm sonrası `brain:check` geçmezse commit atılmaz (çıkış 3).
+
+## Dosya başına kural (`scripts/sync-main.mjs`)
+| Dosya | Çözüm | Neden |
+|---|---|---|
+| `CHANGELOG.md` | main'in dosyası alınır; dalın `Unreleased` maddelerinden main'de **olmayanlar** (kalın başlık eşleşmesi) `### tr` / `### en` altına geri konur | main sürümü çıkarınca maddeleri taşır; yayımlananlar çoğalmaz, yeniler kaybolmaz |
+| `docs/brain/STATE.md`, `VERSIONS.md`, `release-notes/*` | main | koddan/etiketten üretilir |
+| `package.json`, `package-lock.json` | yalnız `"version"` satırı çakışıyorsa main; bağımlılık çakışması **elle** | sürüm artışı main'dedir |
+| `README.md`, `SECURITY.md`, `CLAUDE.md`, `AGENT.md` | `<!-- ad:start/end -->` bloğundaki çakışma main, sonra `docs:sync` yeniden üretir; blok dışı **elle** | blokları `top-docs.mjs`/`release.mjs` yazar |
+| `AGENT.md` (blok dışı, ör. **Durum**) | iki taraf korunur (union) | notlar yalnız eklenir |
+| `docs/brain/LOG.md` | union (`.gitattributes` `merge=union` ile git de yapar) | yalnız eklenen günlük |
+| Diğer her şey (kod, aksiyon belgeleri, `DECISIONS.md`) | **elle** | anlam kararı gerekir |
+
+## Stop hook'a bağlantı (11.12.2026)
+`scripts/auto-commit.mjs` `auto/*` dalında main'i birleştirirken çakışırsa birleştirmeyi geri alır; **ağaç temizse** `scripts/sync-main.mjs`'i çalıştırır. Tümü çözülürse devam eder (push o turun sonunda yine hook'tadır). Kalan çakışma varsa yarım birleştirme bırakılmaz (geri alınır), rapora `npm run sync:main` önerisi yazılır. Ağaç kirliyse (hook commit'ten önce çalışır) o tur denenmez; commit sonrası sonraki Stop'ta denenir.
+
+## Kökten azaltma: çakışmasız sürüm notu
+`CHANGELOG.md` `Unreleased` yerine `changelog.d/` parçaları (bkz. [[versioning]]) ve PR'a otomatik bildirim (`.github/workflows/pr-conflict.yml`: `main` ilerleyince çakışan açık PR'a `conflict` etiketi + tek yorum, çözülünce etiket kalkar; kod değiştirmez, birleştirmez).
+
+## Ne zaman çalıştır
+- PR `CONFLICTING` görününce, ya da `main` sürüm çıkardıktan sonra dalı güncellerken.
+- `auto/*` dalında Stop hook'un sürüm hazırladığı PR, başka bir PR'dan önce birleşirse: `sync:main`, ardından `git push origin HEAD`.
+
+## Sınırlar
+- Dal kendi `release prepare` çıktısını (`release-notes/vX.Y.Z.md`) taşıyorsa ve `main` aynı sürümü başka PR'dan çıkardıysa iki not dosyası kalabilir: dalınkini sil, `node scripts/release.mjs plan` ile yeniden hesapla.
+- Betik `--force`, rebase veya main'e doğrudan yazma yapmaz.
+- Test: `node scripts/tests/sync-main.test.cjs` (ayrıştırma, strateji, CHANGELOG, geçici depoda gerçek birleştirme).

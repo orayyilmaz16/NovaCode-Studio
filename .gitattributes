@@ -15,6 +15,9 @@ server/**/Caddyfile text eol=lf
 *.css text eol=lf
 *.svg text eol=lf
 
+# Yalnız eklenen otomatik günlük: iki tarafın satırları korunur (diğer çakışmalar için: npm run sync:main)
+docs/brain/LOG.md merge=union
+
 # İkili dosyalar dokunulmadan kalır
 *.png binary
 *.ico binary
