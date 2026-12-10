@@ -10,7 +10,7 @@
 //  - Her turda sürüm denetimi (scripts/check-version.mjs) ve yerel kalite kapısı (tsc + beyin) çalışır; sonuç PR gövdesine yazılır.
 // Güvenlik: gizli dosyalar, build çıktıları (release/, build/) ve -force HİÇBİR ZAMAN kullanılmaz.
 // Gizli dosya bulunursa o turda hiçbir şey commit edilmez, yalnız uyarı verilir.
-import { execFileSync } from "node:child_process";
+import { execFileSync as execFileSyncProbe } from "node:child_process"; // conflict probe (silinecek)
 import { existsSync, readFileSync } from "node:fs";
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts }).trimEnd();
