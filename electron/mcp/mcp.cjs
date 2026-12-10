@@ -141,7 +141,7 @@ class McpManager extends EventEmitter {
       target: s.def.transport === 'stdio' ? [s.def.command, ...s.def.args].join(' ').slice(0, 300) : s.def.url,
       disabled: s.def.disabled, trusted: this.isTrusted(s.def), state: s.state, error: s.error, info: s.info,
       tools: s.tools.map((t) => ({ name: t.name, title: t.title, description: t.description, readOnly: t.readOnly, destructive: t.destructive })),
-      resources: s.resources, templates: s.templates, prompts: s.prompts, oauth: !!s.def.oauth, signedIn: !!s.signedIn, canSubscribe: !!(s.caps && s.caps.resources && s.caps.resources.subscribe), sampling: !!s.def.sampling, elicitation: !!s.def.elicitation, allowPrivate: !!s.def.allowPrivate, sse: !!s.def.sse,
+      resources: s.resources, templates: s.templates, prompts: s.prompts, oauth: !!s.def.oauth, signedIn: !!s.signedIn, authHeader: Object.keys(s.def.headers || {}).some((k) => k.toLowerCase() === 'authorization'), canSubscribe: !!(s.caps && s.caps.resources && s.caps.resources.subscribe), sampling: !!s.def.sampling, elicitation: !!s.def.elicitation, allowPrivate: !!s.def.allowPrivate, sse: !!s.def.sse,
       attempt: s.attempt
     }));
   }

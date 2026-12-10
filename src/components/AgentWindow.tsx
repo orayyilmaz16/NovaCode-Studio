@@ -32,6 +32,8 @@ import '../i18n/uiTextAi';
 import '../i18n/uiTextConnectors';
 import { useSettingValue } from '../services/SettingsContext';
 import { getMcpServers, refreshMcp, subscribeMcp, mcpAvailable } from '../services/mcpStore';
+import { isMcpLinked, mcpDotState } from '../services/mcpSummary';
+import { McpBrandMark } from './McpBrandMark';
 import { loadSessions, type AiSession } from '../services/aiClient';
 import type { FileItem, GitFile } from '../types';
 
@@ -325,7 +327,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   }, []);
   const showHero = !hasChat || emptyActive;
   const [view, setView] = useState<'chat' | 'auto'>('chat');
-  const connOn = servers.filter((s) => s.source === 'user' && s.state === 'ready' && (!s.oauth || s.signedIn || s.target.includes('github'))).length;
+  const connOn = servers.filter((s) => s.source === 'user' && isMcpLinked(s)).length;
 
   const runServer = (id: string, state: string) => {
     const api = window.electronAPI?.mcp;
@@ -481,9 +483,10 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                   {(!mcpAvailable() || servers.length === 0) && <li className="ps-8 pe-2 py-1 text-[12px] text-zinc-500">{t('agentWinMcpNone')}</li>}
                   {servers.map((s) => (
                     <li key={s.id} className="flex items-center gap-2 h-7 ps-8 pe-1 rounded-md hover:bg-white/[0.06]">
-                      <span className={`size-2 rounded-full shrink-0 ${DOT[s.state] ?? DOT.stopped}`} aria-hidden />
+                      <span className={`size-2 rounded-full shrink-0 ${DOT[mcpDotState(s)] ?? DOT.stopped}`} aria-hidden />
+                      <McpBrandMark name={s.name} />
                       <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{s.name}</span>
-                      {s.state === 'ready' && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
+                      {isMcpLinked(s) && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
                       {!s.disabled && s.trusted && s.state !== 'starting' && (
                         <button type="button" onClick={() => runServer(s.id, s.state)} title={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} aria-label={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
                           {s.state === 'stopped' ? <Play size={12} /> : <RotateCw size={12} />}

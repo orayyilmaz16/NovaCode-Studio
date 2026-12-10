@@ -752,6 +752,8 @@ export interface McpServerInfo {
   prompts: { name: string; title: string; description: string; arguments: { name: string; description: string; required: boolean }[] }[];
   oauth: boolean;
   signedIn: boolean;
+  /** Yapılandırmada Authorization başlığı (belirteç) var: OAuth girişi gerekmez. */
+  authHeader?: boolean;
   sampling: boolean;
   elicitation: boolean;
   canSubscribe: boolean;

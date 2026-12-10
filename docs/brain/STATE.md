@@ -97,7 +97,7 @@
 |---|---|
 | `src/App.tsx` | 3057 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 794 |
+| `src/types.ts` | 796 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -112,7 +112,7 @@
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 420 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 634 |
+| `src/components/AgentWindow.tsx` | 637 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -127,7 +127,7 @@
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 358 |
-| `src/components/CustomizationsWindow.tsx` | 258 |
+| `src/components/CustomizationsWindow.tsx` | 261 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
@@ -152,6 +152,7 @@
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 57 |
 | `src/components/McpAskDialog.tsx` | 104 |
+| `src/components/McpBrandMark.tsx` | 14 |
 | `src/components/McpPanel.tsx` | 138 |
 | `src/components/McpSettings.tsx` | 338 |
 | `src/components/McpWindow.tsx` | 38 |
@@ -235,7 +236,7 @@
 | `src/services/lspClient.ts` | 213 |
 | `src/services/lspStore.ts` | 34 |
 | `src/services/mcpStore.ts` | 32 |
-| `src/services/mcpSummary.ts` | 40 |
+| `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/palettes.ts` | 168 |
