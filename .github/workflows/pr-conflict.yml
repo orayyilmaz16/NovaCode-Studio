@@ -1,0 +1,79 @@
+name: PR çakışma bildirimi
+
+# main ilerleyince açık PR'ların çakışıp çakışmadığına bakar. Çakışan PR'a `conflict` etiketi ve TEK bir çözüm yorumu koyar
+# (`npm run sync:main`); çakışma çözülünce etiket kendiliğinden kalkar. Kod değiştirmez, birleştirmez, push etmez.
+# Kural: docs/brain/actions/merge-conflicts.md
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    - cron: "43 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: pr-conflict
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: Çakışan PR'ları işaretle
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const LABEL = 'conflict';
+            const MARK = '<!-- nova-conflict -->';
+            try { await github.rest.issues.createLabel({ owner, repo, name: LABEL, color: 'e99695', description: 'Otomatik: main ile çakışıyor' }); } catch (e) { /* var */ }
+
+            const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+            // GitHub "mergeable" değerini tembel hesaplar: null ise kısa bekleyip yeniden sor
+            async function mergeable(n) {
+              for (let i = 0; i < 4; i++) {
+                const { data } = await github.rest.pulls.get({ owner, repo, pull_number: n });
+                if (data.mergeable !== null) return data;
+                await wait(4000);
+              }
+              return null;
+            }
+
+            const prs = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', base: 'main', per_page: 100 });
+            for (const p of prs) {
+              if (p.draft) continue;
+              const full = await mergeable(p.number);
+              if (!full) continue; // hesaplanamadı: sonraki çalışmada
+              const labels = (p.labels || []).map((l) => l.name);
+              const has = labels.includes(LABEL);
+              const conflicting = full.mergeable === false || full.mergeable_state === 'dirty';
+
+              if (conflicting && !has) {
+                await github.rest.issues.addLabels({ owner, repo, issue_number: p.number, labels: [LABEL] });
+                const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: p.number, per_page: 100 });
+                if (!comments.some((c) => c.body && c.body.includes(MARK))) {
+                  await github.rest.issues.createComment({ owner, repo, issue_number: p.number, body: [
+                    MARK,
+                    '⚠️ Bu PR `main` ile çakışıyor.',
+                    '',
+                    'Çözmek için dalda (`auto/*` ise genelde Stop hook kendisi dener):',
+                    '```',
+                    'git switch ' + p.head.ref,
+                    'npm run sync:main',
+                    'git push origin HEAD',
+                    '```',
+                    '`sync:main` CHANGELOG, sürüm blokları, Durum notları gibi bilinen dosyaları çözer; kalan dosyaları listeler (`-- --continue` ile bitirilir).',
+                    'Kural tablosu: `docs/brain/actions/merge-conflicts.md`. Çakışma çözülünce bu etiket kendiliğinden kalkar.'
+                  ].join('\n') });
+                }
+                core.notice(`#${p.number} çakışıyor, işaretlendi`);
+              } else if (!conflicting && has) {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: p.number, name: LABEL });
+                core.notice(`#${p.number} çakışması çözüldü, etiket kaldırıldı`);
+              }
+            }

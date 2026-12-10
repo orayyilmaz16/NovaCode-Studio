@@ -9,6 +9,12 @@ triggers: ["sürüm", "versiyon", "major", "minor", "patch", "bugfix", "etiket",
 
 **İlke:** sürüm kararı insana bırakılmaz, **belgelenmiş değişiklikten** türer. Her sürüm; `package.json`, [[CHANGELOG]], `release-notes/vX.Y.Z.md`, [[VERSIONS]], `CLAUDE.md`/`AGENT.md` blokları ve GitHub etiketi/Release olarak tek akışta, tutarlı çıkar.
 
+## Sürüm notu parçaları (`changelog.d/`, 11.12.2026)
+PR'lar `CHANGELOG.md` `Unreleased` satırlarında sürekli çakışıyordu. Artık her değişiklik **kendi dosyasına** yazar: `npm run changelog:add -- --tag fix --slug kisa-ad --tr "**Başlık:** metin" --en "**Title:** text"` → `changelog.d/<zaman>-<ad>-<4hane>.md` (`### tr` + `### en`, aynı etiket). Dosya adları benzersiz olduğundan iki dal birleşirken çakışmaz.
+- `release.mjs plan/prepare` parçaları `CHANGELOG.md` `Unreleased` maddeleriyle **birleştirir** (eski biçim çalışmaya devam eder); `prepare` sürüm bölümünü yazınca tükettiği parçaları **siler**.
+- `doc-sync` parçayı da sürüm notu sayar; `[feat]/[breaking]/[security]` parçası README ve wiki kapılarını da tetikler.
+- `sync-main`: main'de tüketilip silinmiş bir parça dalda düzenlenmişse atılır (maddeler artık sürüm bölümünde). Kod: `scripts/changelog-lib.mjs`, `changelog-add.mjs`. Test: `scripts/tests/changelog-fragments.test.cjs`.
+
 ## Düzey kuralı (SemVer; 27.11.2026 güncellemesi)
 **Varsayılan PATCH. Büyük toplu güncelleme MINOR. MAJOR otomatik çıkmaz.** Aşağıdaki tablo etiket anlamını gösterir; otomatik düzey şöyle hesaplanır: `[breaking]` var → minor; `[feat]` sayısı ≥ 2 → minor; docs hariç madde sayısı ≥ 6 → minor; aksi halde patch (tek `[feat]` dahil). MAJOR yalnız `--level major` ile (kullanıcı onayı). Eşikler `scripts/release.mjs` içinde `MINOR_FEAT_COUNT` / `MINOR_ITEM_COUNT`.
 
