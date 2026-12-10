@@ -362,7 +362,11 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleV
   // Belirteç rehberi: yalnız sabit listedeki sayfalar (token-pages.cjs, birebir eşleşme) varsayılan tarayıcıda açılır
   ipcMain.handle('mcp:openTokenPage', async (_e, url) => {
     if (!isTokenPage(url)) return { ok: false };
-    try { await require('electron').shell.openExternal(url); return { ok: true }; } catch { return { ok: false }; }
+    try {
+      if (new URL(url).protocol !== 'https:') return { ok: false };
+      await require('electron').shell.openExternal(url);
+      return { ok: true };
+    } catch { return { ok: false }; }
   });
   // Sağlık testi: bağlı sunucuya tools/list gönderir, yanıt süresini ölçer (veri değiştirmez)
   ipcMain.handle('mcp:test', async (_e, sid) => {

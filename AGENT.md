@@ -159,6 +159,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
+- 11.12.2026 (119): CI kırığı (#423): `electron-hardening` testi `mcp:openTokenPage` içindeki `shell.openExternal` öncesinde https denetimi bulamadı; `isTokenPage` izin listesi korunarak çağrı öncesine açık `protocol !== 'https:'` denetimi eklendi (`electron/mcp/mcp.cjs`). `npm test` geçti.
 - 10.12.2026 (118): Özelleştirmeler > MCP sunucuları satırı artık `McpDetail` ayrıntı ekranını açıyor (`CustomizationsWindow.tsx`). tsc geçti; arayüzde elle DENENMEDİ.
 - 10.12.2026 (118): MCP sunucu ayrıntı paneli: `McpDetail.tsx` (6 sekme: Genel/Araçlar/Kaynaklar/İstemler/Güvenlik/Günlük), `uiTextMcpDetail.ts` (8 dil), `mx-*` CSS; `McpSettings.tsx` kartı sadeleşti (anahtarlar Güvenlik sekmesine taşındı). tsc temiz.
 - 10.12.2026 (117): Supabase OAuth girişi tamamlanmıyordu → Supabase belirteç (sbp_) bağlayıcısı yapıldı (`connectorCatalog.ts`). Eski kayıt için kaldır + yeniden bağla gerekir. tsc + 4 test geçti; gerçek belirteçle DENENMEDİ. Açık: OAuth hata kodu (`mcp:login` → `error`) arayüzde hâlâ genel mesaja düşüyor.
