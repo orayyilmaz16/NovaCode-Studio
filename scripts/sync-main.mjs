@@ -154,6 +154,8 @@ function main() {
   const conflicted = tryGit("diff", "--name-only", "--diff-filter=U").split("\n").filter(Boolean);
   const done = []; const manual = [];
   for (const file of conflicted) {
+    // changelog.d parçası main'de silindi (sürümde tüketildi), dalda düzenlendi: maddeler artık sürüm bölümünde, parça atılır
+    if (/^changelog\.d\/[^/]+\.md$/.test(file) && stage(3, file) === null) { git("rm", "-q", "-f", "--", file); done.push(`${file} (main'de tüketilmiş, silindi)`); continue; }
     if (file === "CHANGELOG.md") {
       const o = stage(2, file); const t = stage(3, file);
       if (o !== null && t !== null) { writeFileSync(file, mergeChangelog(o, t)); git("add", file); done.push(`${file} (main + dalın yayımlanmamış maddeleri)`); continue; }

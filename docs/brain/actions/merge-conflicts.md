@@ -31,6 +31,9 @@ Push yapmaz (`git push origin HEAD` sonra elle/otomatik). Bilinmeyen çakışmay
 ## Stop hook'a bağlantı (11.12.2026)
 `scripts/auto-commit.mjs` `auto/*` dalında main'i birleştirirken çakışırsa birleştirmeyi geri alır; **ağaç temizse** `scripts/sync-main.mjs`'i çalıştırır. Tümü çözülürse devam eder (push o turun sonunda yine hook'tadır). Kalan çakışma varsa yarım birleştirme bırakılmaz (geri alınır), rapora `npm run sync:main` önerisi yazılır. Ağaç kirliyse (hook commit'ten önce çalışır) o tur denenmez; commit sonrası sonraki Stop'ta denenir.
 
+## Kökten azaltma: çakışmasız sürüm notu
+`CHANGELOG.md` `Unreleased` yerine `changelog.d/` parçaları (bkz. [[versioning]]) ve PR'a otomatik bildirim (`.github/workflows/pr-conflict.yml`: `main` ilerleyince çakışan açık PR'a `conflict` etiketi + tek yorum, çözülünce etiket kalkar; kod değiştirmez, birleştirmez).
+
 ## Ne zaman çalıştır
 - PR `CONFLICTING` görününce, ya da `main` sürüm çıkardıktan sonra dalı güncellerken.
 - `auto/*` dalında Stop hook'un sürüm hazırladığı PR, başka bir PR'dan önce birleşirse: `sync:main`, ardından `git push origin HEAD`.

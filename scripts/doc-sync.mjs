@@ -31,7 +31,7 @@ const RISKY = /(^|\/)(\.env(\..*)?|.*\.(pem|key|pfx|p12)|id_rsa.*|credentials.*)
 const isCode = (f) => /^(src\/|server\/|electron-[^/]+\.cjs$|electron\/|scripts\/|\.github\/)/.test(f);
 const isUi = (f) => /^(src\/|electron-[^/]+\.cjs$|electron\/|server\/)/.test(f) && !/\.test\.[cm]?[jt]sx?$/.test(f);
 const isGenerated = (f) => f === "docs/brain/STATE.md" || f === "docs/brain/AUDIT.md" || f === "docs/brain/DOCKER.md" || f === LOG;
-const isDoc = (f) => /^(CHANGELOG\.md|AGENT\.md|CLAUDE\.md|docs\/brain\/.+\.md|docs\/wiki\/.+\.md)$/.test(f) && !isGenerated(f);
+const isDoc = (f) => /^(CHANGELOG\.md|changelog\.d\/[^/]+\.md|AGENT\.md|CLAUDE\.md|docs\/brain\/.+\.md|docs\/wiki\/.+\.md)$/.test(f) && !isGenerated(f);
 const isBrainDoc = (f) => /^(AGENT\.md|CLAUDE\.md|docs\/brain\/(actions\/.+|DECISIONS|PROJECT|BRAIN)\.md)$/.test(f);
 
 // Yol → aksiyon dosyası (öneri için). İlk eşleşen kazanır.
@@ -79,6 +79,14 @@ function assess(files) {
   const safe = files.filter((f) => !RISKY.test(f));
   const code = safe.filter(isCode);
   const docs = safe.filter(isDoc);
+  // Sürüm notu: CHANGELOG.md ya da changelog.d/ parçası. [feat]/[breaking]/[security] maddeleri (README + wiki kapıları) ikisinden de sayılır.
+  const hasChangelog = docs.includes("CHANGELOG.md") || docs.some((f) => /^changelog\.d\//.test(f));
+  const addedNotable = () => {
+    const re = /^- \[(feat|breaking|security)\]/;
+    const fromDiff = tryRun("git", ["diff", "HEAD", "-U0", "--", "CHANGELOG.md"]).split("\n").filter((l) => /^\+- \[(feat|breaking|security)\]/.test(l.replace(/\r$/, "")));
+    const fromFragments = docs.filter((f) => /^changelog\.d\//.test(f)).flatMap((f) => { try { return readFileSync(f, "utf8").split("\n").filter((l) => re.test(l.replace(/\r$/, ""))); } catch { return []; } });
+    return [...fromDiff, ...fromFragments];
+  };
   const need = [];
   const areas = [...new Set(code.map(areaOf))];
   if (code.length) {
@@ -88,18 +96,18 @@ function assess(files) {
     }
     // AGENT.md "Durum" (devir notu): kod değişen her turda güncellenir (tek engelleme)
     if (!docs.includes("AGENT.md")) need.push("AGENT.md → `## Durum` bölümüne tarihli kısa devir notu yaz (en fazla 10 satır, eskileri sil)");
-    if (code.some(isUi) && !docs.includes("CHANGELOG.md")) need.push("CHANGELOG.md → `## Unreleased` altında `### tr` ve `### en` maddesi ekle (kullanıcıya görünen değişiklik)");
+    if (code.some(isUi) && !hasChangelog) need.push("Sürüm notu → `npm run changelog:add -- --tag <feat|fix|improve|...> --slug <ad> --tr \"...\" --en \"...\"` (changelog.d/ parçası; ya da CHANGELOG.md `Unreleased` tr+en; kullanıcıya görünen değişiklik)");
   }
   // README kapısı: bu turda CHANGELOG'a [feat]/[breaking]/[security] maddesi eklendiyse README.md de değişmeli (özellik anlatısı çürümesin).
   // Gürültüsüz: [fix]/[improve]/[docs] tetiklemez. Engelleme tek seferdir; README gerçekten etkilenmiyorsa bir sonraki bitirişte geçilir.
-  if (docs.includes("CHANGELOG.md") && !safe.includes("README.md")) {
-    const added = tryRun("git", ["diff", "HEAD", "-U0", "--", "CHANGELOG.md"]).split("\n").filter((l) => /^\+- \[(feat|breaking|security)\]/.test(l.replace(/\r$/, "")));
+  if (hasChangelog && !safe.includes("README.md")) {
+    const added = addedNotable();
     if (added.length) need.push(`README.md → bu turda ${added.length} yeni özellik/güvenlik maddesi var; özellik, gizlilik veya sınırlar bölümünü güncelle (etkilemiyorsa dokunma, bir sonraki bitirişte geçilir)`);
   }
   // Wiki kapısı: kullanıcıya görünen özellik/güvenlik değişikliğinde docs/wiki/ ilgili sayfa (TR + EN) güncellenmeli.
   // Yayın otomatiktir (.github/workflows/wiki-sync.yml); bu kapı yalnız kaynağın güncel kalmasını ister. Kural: docs/brain/actions/wiki.md
-  if (docs.includes("CHANGELOG.md") && !safe.some((f) => f.startsWith("docs/wiki/"))) {
-    const added = tryRun("git", ["diff", "HEAD", "-U0", "--", "CHANGELOG.md"]).split("\n").filter((l) => /^\+- \[(feat|breaking|security)\]/.test(l.replace(/\r$/, "")));
+  if (hasChangelog && !safe.some((f) => f.startsWith("docs/wiki/"))) {
+    const added = addedNotable();
     if (added.length) need.push(`docs/wiki/ → bu turda ${added.length} yeni özellik/güvenlik maddesi var; ilgili wiki sayfasını TR + EN güncelle (etkilemiyorsa dokunma, bir sonraki bitirişte geçilir)`);
   }
   return { safe, code, docs, areas, need, hidden: files.length - safe.length };

@@ -6,6 +6,7 @@
 // birleşince CI etiketi atar. Bu durumda release-notes/vX.Y.Z.md bulunmalıdır.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { readFragments } from "./changelog-lib.mjs";
 
 const quiet = process.argv.includes("--quiet");
 const errors = [];
@@ -56,11 +57,12 @@ else {
   if (!m) errors.push("CHANGELOG.md içinde '## Unreleased' bölümü yok");
   else {
     const body = m[1];
+    const fragments = readFragments(".");
     const section = (lang) => new RegExp(`### ${lang}\\n([\\s\\S]*?)(?=\\n### |$)`).exec(body);
     for (const lang of ["tr", "en"]) {
       const s = section(lang);
       if (!s) errors.push(`CHANGELOG Unreleased bölümünde '### ${lang}' yok`);
-      else if (!/^- /m.test(s[1])) notes.push(`CHANGELOG Unreleased/${lang} boş (kullanıcıya görünen değişiklik varsa madde ekle)`);
+      else if (!/^- /m.test(s[1]) && !fragments[lang].length) notes.push(`CHANGELOG Unreleased/${lang} boş (kullanıcıya görünen değişiklik varsa madde ekle)`);
       else {
         const un = s[1].split("\n").filter((l) => /^- /.test(l) && !/^- \[(feat|fix|perf|improve|security|breaking|docs)\]/.test(l)).length;
         if (un) notes.push(`${lang}: ${un} etiketsiz madde (başına [feat]/[fix]/[improve]/[perf]/[security]/[breaking]/[docs] koy; etiketsiz = patch)`);
