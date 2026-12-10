@@ -654,3 +654,7 @@ Kurucu kararı: eski yerel "Eklentiler" (talimat paketleri) tamamen kaldırıld�
 
 ## 09.12.2026 — Bağlayıcılar/eklentiler için özgün simge
 Genel `Plug` simgesi kurucuya göre iyi durmadı; marka dili için tek renkli özgün SVG çizildi (`ConnectorsIcon`). Hizmet logoları değişmedi.
+
+## 11.12.2026 — PR çakışmaları için `sync:main` (dosya başına otomatik çözüm)
+PR'lar sık çakışıyordu: sürüm/CHANGELOG/AGENT.md/STATE.md gibi dosyalar hem dalda hem `main`'de otomatik yazılıyor. Karar: elle çözmek yerine `scripts/sync-main.mjs` (`npm run sync:main`) bilinen dosyalarda kural uygular (CHANGELOG: main'in sürüm bölümü + dalın yayımlanmamış maddeleri; sürüm/STATE/VERSIONS: main; Durum notları ve LOG: iki taraf), kodda ve bilinmeyen yerde durur. Push, rebase, `--force` yok. Kural tablosu: `docs/brain/actions/merge-conflicts.md`.
+Kurucu onayıyla (11.12.2026) Stop hook'a bağlandı: `auto-commit.mjs` main birleştirmesi çakışırsa temiz ağaçta `sync-main` dener; çözülmeyeni geri alır.

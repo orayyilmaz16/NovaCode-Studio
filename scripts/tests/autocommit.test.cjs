@@ -20,6 +20,8 @@ for (const [p, risky] of Object.entries({
 
 // ---- kaynak koruması: harcanmış daldan çıkış stash'siz denenir, yedek yolda indeks sıfırlanır
 // çakışma kapısı: işaret bulunan ya da birleşmemiş dosya commit edilmez
+// main çakışması: temiz ağaçta sync-main denenir, çözemezse birleştirme geri alınır (yarım birleştirme bırakılmaz)
+ok(/scripts\/sync-main\.mjs/.test(src) && /tryGit\("merge", "--abort"\);\s*\/\/ kalan çakışma/.test(src), 'main çakışmasında sync-main denenir, çözülmeyen geri alınır');
 ok(/CONFLICT_MARK\.test\(readFileSync/.test(src) && /Auto-commit DURDU: çözülmemiş çakışma/.test(src), 'çözülmemiş çakışma commit edilmez');
 {
   const cm = /const CONFLICT_MARK = (\/.*\/m);/.exec(src);
