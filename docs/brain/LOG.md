@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 10.12.2026 06:13 · auto/20261209-094923
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `src/components/AgentWindow.tsx`
+- Belge (2): `AGENT.md`, `CHANGELOG.md`
+- Durum: ✓ belgelendi
+
 ## 10.12.2026 06:11 · auto/20261209-094923
 <!-- sig:ZWxlY3Ryb24vbWNwL21jcC5janMsc3JjL2NvbXBv -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ai-assistant|ai-assistant]], [[actions/motion|motion]], [[actions/ui-design|ui-design]]
 - Kod (5): `scripts/tests/location-picker.test.cjs`, `scripts/tests/terminal-menu.test.cjs`, `src/components/AIAssistant.tsx`, `src/style.css`, `src/components/AgentHeroDiagram.tsx`
 - Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:32 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
-- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
-- Kod (3): `scripts/tests/terminal-menu.test.cjs`, `src/components/AgentWindow.tsx`, `src/style.css`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/terminal.md`
 - Durum: ✓ belgelendi

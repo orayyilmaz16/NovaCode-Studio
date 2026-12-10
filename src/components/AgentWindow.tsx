@@ -334,6 +334,13 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     if (!api) return;
     void (state === 'error' || state === 'ready' ? api.restart(id) : api.start(id)).then(() => refreshMcp()).catch(() => undefined);
   };
+  const [signing, setSigning] = useState<Record<string, boolean>>({});
+  const signIn = (id: string) => {
+    const api = window.electronAPI?.mcp;
+    if (!api || signing[id]) return;
+    setSigning((m) => ({ ...m, [id]: true }));
+    void api.login(id).catch(() => undefined).then(() => refreshMcp()).catch(() => undefined).finally(() => setSigning((m) => { const c = { ...m }; delete c[id]; return c; }));
+  };
   const newChat = () => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-new')); };
   const openChat = (id: string) => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id })); };
 
@@ -487,7 +494,10 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                       <McpBrandMark name={s.name} />
                       <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{s.name}</span>
                       {isMcpLinked(s) && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
-                      {!s.disabled && s.trusted && s.state !== 'starting' && (
+                      {!s.disabled && s.trusted && s.oauth && !s.signedIn && !s.authHeader && (s.state === 'auth' || s.state === 'ready') && (
+                        <button type="button" disabled={!!signing[s.id]} onClick={() => signIn(s.id)} className="h-6 shrink-0 inline-flex items-center gap-1 rounded-md bg-indigo-500/25 px-2 text-[11px] text-indigo-100 hover:bg-indigo-500/35 disabled:opacity-60 motion-press">{signing[s.id] ? <Loader2 size={11} className="animate-spin" /> : null}{t('cnSignIn')}</button>
+                      )}
+                      {!s.disabled && s.trusted && s.state !== 'starting' && !(s.oauth && !s.signedIn && !s.authHeader && (s.state === 'auth' || s.state === 'ready')) && (
                         <button type="button" onClick={() => runServer(s.id, s.state)} title={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} aria-label={s.state === 'stopped' ? t('agentWinStart') : t('agentWinRestart')} className="size-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press">
                           {s.state === 'stopped' ? <Play size={12} /> : <RotateCw size={12} />}
                         </button>
