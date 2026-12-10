@@ -62,6 +62,6 @@ Güncel sürüm: **v1.25.0** (minor, 10.12.2026) · notlar: `release-notes/v1.25
 - Tek adımlık işte plan yazma. Belirsizlik varsa tek, net soru sor.
 - Çıktısı uzun komutlarda `| tail -n 30` veya `--silent` kullan.
 - Bağlam şişince `/compact` öner; görev değişince `/clear`.
-- Kararlar ve açık işler `AGENT.md` içindeki "Durum" bölümüne kısa not olarak yazılır, sohbette taşınmaz.
+- Kararlar ve açık işler Durum notu olarak yazılır (`npm run durum:add -- --slug <ad> --text "..."`, `durum.d/` → `AGENT.md` Durum bloğu), sohbette taşınmaz.
 - Döngü koruması ve md haritası: `AGENT.md` §8–9. Aynı hata iki kez tekrarlanırsa dur, raporla; yoklama/sleep döngüsü yok.
 - Güvenlik açığı bildirimi: `SECURITY.md`. Repo güvenlik ayarları: `AGENT.md` §10.

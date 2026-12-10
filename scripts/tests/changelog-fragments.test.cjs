@@ -53,6 +53,22 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
   const n = fs.readdirSync(path.join(dir, 'changelog.d')).length;
   ok(mg.status === 0 && n === 2, 'iki dalın parçaları çakışmadan birleşir', mg.stdout + mg.stderr);
 
+  // --- Durum parçaları (durum.d/): ekleme, en yeni 10, blok basma, iki dal çakışmaz ---
+  const D = path.join(dir, 'durum.d');
+  for (let i = 1; i <= 12; i++) {
+    const r = spawnSync(process.execPath, [path.join(S, 'durum-add.mjs'), '--slug', 'n' + i, '--text', 'not ' + i], { cwd: dir, encoding: 'utf8' });
+    if (r.status !== 0) ok(false, 'durum-add çalışır', r.stderr);
+    fs.utimesSync(path.join(D, fs.readdirSync(D).sort().pop()), new Date(), new Date());
+  }
+  const shown = L.readDurum(dir);
+  ok(shown.length === 10 && /^- \d{2}\.\d{2}\.\d{4}: not /.test(shown[0]), 'readDurum en yeni 10 notu tarihli satır olarak verir', JSON.stringify(shown.slice(0, 2)));
+  ok(spawnSync(process.execPath, [path.join(S, 'durum-add.mjs')], { cwd: dir }).status === 1, 'durum-add metinsiz reddeder');
+  sh('add', '-A'); sh('commit', '-qm', 'durum');
+  sh('checkout', '-qb', 'da'); spawnSync(process.execPath, [path.join(S, 'durum-add.mjs'), '--slug', 'x', '--text', 'A'], { cwd: dir }); sh('add', '-A'); sh('commit', '-qm', 'da');
+  sh('checkout', '-q', 'b'); spawnSync(process.execPath, [path.join(S, 'durum-add.mjs'), '--slug', 'x', '--text', 'B'], { cwd: dir }); sh('add', '-A'); sh('commit', '-qm', 'db');
+  const mg2 = spawnSync('git', ['merge', '--no-edit', 'da'], { cwd: dir, encoding: 'utf8' });
+  ok(mg2.status === 0, 'iki dalın Durum notları çakışmadan birleşir', mg2.stdout + mg2.stderr);
+
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(fails ? `\n${fails} denetim başarısız` : '\nTüm changelog-fragments testleri geçti');
 })();

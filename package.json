@@ -28,6 +28,7 @@
     "docs:sync": "node scripts/top-docs.mjs sync",
     "docs:check": "node scripts/top-docs.mjs lint",
     "sync:main": "node scripts/sync-main.mjs",
+    "durum:add": "node scripts/durum-add.mjs",
     "changelog:add": "node scripts/changelog-add.mjs",
     "brain": "node scripts/brain.mjs",
     "brain:check": "node scripts/brain.mjs --check",

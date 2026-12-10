@@ -37,3 +37,20 @@ export function readFragments(root = ".") {
 export function renderFragment(tag, tr, en) {
   return `### tr\n\n- [${tag}] ${tr.trim()}\n\n### en\n\n- [${tag}] ${en.trim()}\n`;
 }
+
+// ---------- AGENT.md Durum notu parçaları (durum.d/) ----------
+// Devir notları da dal başına ayrı dosyadır (AGENT.md Durum'un en üstüne eşzamanlı yazmak çakışma doğuruyordu).
+// top-docs.mjs en yeni DURUM_SHOWN notu AGENT.md içindeki <!-- durum:start/end --> bloğuna basar.
+export const DURUM_DIR = "durum.d";
+export const DURUM_SHOWN = 10;
+export const DURUM_KEEP = 30;
+export const isDurumPath = (f) => /^durum\.d\/[^/]+\.md$/.test(String(f).replace(/\\/g, "/")) && !/\/README\.md$/i.test(f);
+
+/** En yeni `limit` not satırı (ad zaman damgasıyla başlar; yeniden eskiye). */
+export function readDurum(root = ".", limit = DURUM_SHOWN) {
+  const dir = join(root, DURUM_DIR);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((n) => n.endsWith(".md") && !/^readme\.md$/i.test(n)).sort().reverse().slice(0, limit)
+    .map((n) => readFileSync(join(dir, n), "utf8").replace(/\r\n/g, "\n").trim())
+    .filter(Boolean).map((t) => (t.startsWith("- ") ? t : `- ${t}`));
+}
