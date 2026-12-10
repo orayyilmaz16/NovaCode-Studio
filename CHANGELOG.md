@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.23.5 - 10.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Güvenlik
+- **Electron 45.6.2 → 45.7.0:** Uygulamanın Chromium ve Node.js sürümü güncellendi (güvenlik ve performans düzeltmeleri).
+
+### English
+#### Security
+- **Electron 45.6.2 → 45.7.0:** The app's Chromium and Node.js versions are updated (security and performance fixes).
+
 ## 1.23.4 - 09.12.2026
 <!-- level: patch -->
 ### Türkçe
