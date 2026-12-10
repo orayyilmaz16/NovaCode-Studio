@@ -704,7 +704,7 @@ export interface ElectronBridge {
     status: (opts?: { refresh?: boolean }) => Promise<GithubAuthStatus>;
     login: () => Promise<{ success: boolean; error?: string; userCode?: string; verificationUri?: string; expiresIn?: number }>;
     copyCode: () => Promise<{ success: boolean }>;
-    /** Ortak düzenleme sunucusu için GitHub oturum kanıtı (alt protokol değeri); oturum yoksa signed-out. */
+    /** Ortak düzenleme sunucusu oturum kanıtı (alt protokol değeri; sunucu GitHub modunda değilse boş). Hata: url | signed-out | denied | busy | net. GitHub token'ı renderer'a gelmez. */
     collabProof: (url: string) => Promise<{ ok: true; proof: string } | { ok: false; error: string }>;
     cancel: () => Promise<{ success: boolean }>;
     logout: () => Promise<{ success: boolean }>;

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 10.12.2026 06:36 · auto/20261209-094923
+<!-- sig:ZWxlY3Ryb24vZ2l0L2dpdGh1Yi5janMsc2NyaXB0 -->
+- Alan: [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
+- Kod (15): `electron/git/github.cjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/syncserver-github.test.cjs`, `server/deploy/README.md`, `server/sync-server.mjs`, `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/components/EditorArea.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextConnectors.ts`, `src/services/connectorCatalog.ts` … (+3)
+- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`, `docs/brain/actions/testing.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
+- Durum: ✓ belgelendi
+
 ## 10.12.2026 06:23 · auto/20261209-094923
 <!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/settings|settings]]
@@ -273,12 +280,5 @@
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRGaWxlVmlldy50 -->
 - Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
 - Kod (4): `src/components/AgentFileView.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/style.css`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 13:47 · auto/20261207-092529
-<!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvQXBwLnRzeCxz -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (5): `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/components/AgentFileView.tsx`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi

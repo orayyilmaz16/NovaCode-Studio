@@ -22,7 +22,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | orta | SEC-HTML | `src/components/Preview.tsx:184` | Ham HTML basımı; DOMPurify ile temizlendiğini doğrula |
 | orta | SEC-OPENEXT | `electron-main.cjs:88` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
 | orta | SEC-OPENEXT | `electron/app/update.cjs:193` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et |
-| orta | SEC-OPENEXT | `electron/git/github.cjs:314,369` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et (2×) |
+| orta | SEC-OPENEXT | `electron/git/github.cjs:333,389` | openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et (2×) |
 | düşük | SEC-HTTP | `electron/ai/ai.cjs:119` | Şifresiz http:// adresi |
 | düşük | SEC-HTTP | `server/analytics-server.mjs:99` | Şifresiz http:// adresi |
 | düşük | SEC-HTTP | `src/services/agentPaneUtils.ts:53` | Şifresiz http:// adresi |
@@ -31,7 +31,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | SEC-IPC-NOEVT | `electron/app/analytics.cjs:139,141,142` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/app/update.cjs:106,121,143…(+2)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (5×) |
 | düşük | SEC-IPC-NOEVT | `electron/dev/testrun.cjs:173` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor |
-| düşük | SEC-IPC-NOEVT | `electron/git/github.cjs:286,292,355…(+1)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (4×) |
+| düşük | SEC-IPC-NOEVT | `electron/git/github.cjs:305,311,374…(+1)` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (4×) |
 | düşük | SEC-IPC-NOEVT | `electron/mcp/mcp-host.cjs:195,197` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (2×) |
 | düşük | SEC-IPC-NOEVT | `electron/mcp/mcp.cjs:347,353,355` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
 | düşük | SEC-IPC-NOEVT | `electron/security/trust.cjs:152,157,162` | IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor (3×) |
@@ -51,7 +51,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-DYN-RE | `src/services/testParse.ts:53,62,70` | Döngüde dinamik RegExp üretimi olabilir (3×) |
 | düşük | PERF-LS-WRITE | `src/components/AgentFileView.tsx:246` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/AgentGithub.tsx:15` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-LS-WRITE | `src/components/AgentWindow.tsx:83,84` | localStorage yazımı: sık tetikleniyorsa debounce et (2×) |
+| düşük | PERF-LS-WRITE | `src/components/AgentWindow.tsx:84,85` | localStorage yazımı: sık tetikleniyorsa debounce et (2×) |
 | düşük | PERF-LS-WRITE | `src/components/ChatSessions.tsx:46` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/ConnectorsWindow.tsx:162` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/DiffHunks.tsx:53` | localStorage yazımı: sık tetikleniyorsa debounce et |
@@ -110,7 +110,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | orta | Q-I18N-HARD | `src/components/StatusCursor.tsx:130` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | orta | Q-I18N-HARD | `src/components/TimelinePanel.tsx:19` | JSX içinde sabit metin olabilir (8 dil kuralı) |
 | düşük | Q-ANY | `src/App.tsx:970` | `any` kullanımı (strict tip güvenliği) |
-| düşük | Q-ANY | `src/components/EditorArea.tsx:81,165,351…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
+| düşük | Q-ANY | `src/components/EditorArea.tsx:81,165,352…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
 | düşük | Q-CONSOLE | `src/components/SnippetsEditor.tsx:11` | Kalan console.log |
 | düşük | Q-CONSOLE | `src/mockFiles.ts:89,91,112` | Kalan console.log (3×) |
 | düşük | Q-EMPTY-CATCH | `src/components/Preview.tsx:62` | Boş catch: hata yutuluyor |

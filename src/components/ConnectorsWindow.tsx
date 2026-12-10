@@ -126,7 +126,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
       const st = await api.start(id);
       await refreshMcp();
       const cur = getMcpServers().find((s) => s.id === id);
-      if (cur && needsLogin(cur, token)) { await api.login(id); await refreshMcp(); }
+      if (cur && needsLogin(cur, token)) { const lr = await api.login(id); await refreshMcp(); if (!lr.ok) { setE(name, t('cnSignInFail')); return false; } }
       else if (!st.ok && !getMcpServers().find((s) => s.id === id && s.state === 'ready')) { setE(name, t('cnErrFail')); return false; }
       return true;
     } catch { setE(name, t('cnErrFail')); return false; } finally { setB(name, false); }
@@ -145,7 +145,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
     } finally { setB(s.name, false); }
   };
   const retry = async (s: McpServerInfo) => { setB(s.name, true); setE(s.name, ''); try { await api?.restart(s.id); await refreshMcp(); } finally { setB(s.name, false); } };
-  const signIn = async (s: McpServerInfo) => { setB(s.name, true); try { await api?.login(s.id); await refreshMcp(); } finally { setB(s.name, false); } };
+  const signIn = async (s: McpServerInfo) => { setB(s.name, true); setE(s.name, ''); try { const r = await api?.login(s.id); if (r && !r.ok) setE(s.name, t('cnSignInFail')); await refreshMcp(); } catch { setE(s.name, t('cnSignInFail')); } finally { setB(s.name, false); } };
 
   const addCustom = async () => {
     if (!custom) return;

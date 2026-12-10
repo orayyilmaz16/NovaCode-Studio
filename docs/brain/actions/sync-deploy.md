@@ -44,3 +44,5 @@ Sağlık izleme: [[monitoring]]. Güvenlik denetimi: [[actions/audit|audit]].
 - 10.12.2026: `server/deploy` GitHub girişini varsayılan açar (`NOVA_SYNC_GITHUB_AUTH` compose/.env.example/install.sh, isteğe bağlı `NOVA_SYNC_GITHUB_USERS`); sunucudan api.github.com:443 çıkışı gerekir.
 
 - 10.12.2026: İmleç etiketleri `collabCursorCss` (collabRoom.ts); ad regex ile doğrulanıp CSS content olur, renk gelen değerden değil sabit paletten. Ayar `collabShowName`.
+
+- 10.12.2026: Oturum akışı: `GET/POST /auth` (`sync-server.mjs`), ana süreç `github:collabProof` (token yalnız GitHub modundaki sunucuya, bir kez), imzalı 12 sa oturum (`NOVA_SYNC_SESSION_SECRET`), awareness ad doğrulaması (`sanitizeAwareness`). Test: `syncserver-github.test.cjs`.

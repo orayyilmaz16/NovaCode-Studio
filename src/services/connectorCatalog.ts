@@ -26,6 +26,9 @@ export interface Connector {
 
 const d = (tr: string, en: string, de: string, ru: string, ar: string, es: string, fr: string, az: string): Record<UiLang, string> => ({ tr, en, de, ru, ar, es, fr, az });
 
+/** Yapılandırmadaki sunucu adı katalogdaysa gösterim adı (Supabase), değilse olduğu gibi. */
+export const mcpDisplayName = (name: string): string => CONNECTORS.find((c) => c.id === name)?.name ?? name;
+
 export const CONNECTORS: Connector[] = [
   { id: 'github', name: 'GitHub', cat: 'dev', url: 'https://api.githubcopilot.com/mcp/', token: { input: 'github_pat' },
     desc: d("Depo, issue ve PR'larını ajanın okuyup yönetmesi için bağla.", 'Let the agent read and manage your repos, issues and pull requests.', 'Lass den Agenten deine Repos, Issues und Pull Requests lesen und verwalten.', 'Позволь агенту читать и управлять репозиториями, issue и pull request.', 'اسمح للوكيل بقراءة المستودعات والمشكلات وطلبات الدمج وإدارتها.', 'Deja que el agente lea y gestione tus repos, issues y pull requests.', "Laisse l'agent lire et gérer tes dépôts, issues et pull requests.", 'Agentə depolarını, issue və pull request-lərini oxumağa və idarə etməyə icazə ver.'),

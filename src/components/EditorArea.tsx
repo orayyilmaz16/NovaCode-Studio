@@ -265,7 +265,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     if (left - pad < list.scrollLeft) list.scrollTo({ left: Math.max(0, left - pad), behavior: 'smooth' });
     else if (right + pad > list.scrollLeft + list.clientWidth) list.scrollTo({ left: right + pad - list.clientWidth, behavior: 'smooth' });
   }, [activeFileId, openFiles.length]);
-  const [collabStatus, setCollabStatus] = useState<'off' | 'connecting' | 'synced' | 'error' | 'auth'>('off');
+  const [collabStatus, setCollabStatus] = useState<'off' | 'connecting' | 'synced' | 'error' | 'auth' | 'denied' | 'offline'>('off');
+  const [collabRetry, setCollabRetry] = useState(0);
   const activeFile = openFiles.find((f) => f.id === activeFileId);
 
   // Açık her dosyanın modeli sekme değiştirince yaşar (Sorunlar sayacı tüm açık dosyaları görsün, geri al geçmişi korunsun);
@@ -442,6 +443,13 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
   // Diğer katılımcılara yalnız GitHub kullanıcı adı gider (avatar/e-posta yok); ayar kapalıysa boş gider ve "Misafir" görünür.
   const showCollabName = useSettingValue('collabShowName') !== false;
   const collabName = showCollabName ? (gh.auth.profile?.login ?? '') : '';
+  // Ağ geri gelince hata/çevrimdışı durumundaki ortak düzenleme kendiliğinden yeniden dener.
+  useEffect(() => {
+    if (collabStatus !== 'error' && collabStatus !== 'offline') return;
+    const on = () => setCollabRetry((n) => n + 1);
+    window.addEventListener('online', on);
+    return () => window.removeEventListener('online', on);
+  }, [collabStatus]);
   const collabSignIn = () => {
     const g = window.electronAPI?.github;
     if (!g) return;
@@ -470,7 +478,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       const doc = new Y.Doc();
       const proof = await window.electronAPI?.github?.collabProof(collab.url).catch(() => null);
       if (disposed) { doc.destroy(); return; }
-      if (!proof || !proof.ok) { doc.destroy(); setCollabStatus('auth'); return; }
+      if (!proof || !proof.ok) { doc.destroy(); setCollabStatus(!proof ? 'error' : proof.error === 'signed-out' ? 'auth' : proof.error === 'denied' ? 'denied' : typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error'); return; }
       const provider = new WebsocketProvider(collab.url, roomName, doc, {
         protocols: room.collabProtocols(collab.token, proof.proof),
         connect: true
@@ -517,7 +525,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     };
     // activeContent bilerek bağımlılıkta değil: her tuş vuruşunda odayı yeniden kurmamak için.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [collabOn, collabNeedsLogin, gh.ready, collabName, collab?.url, collab?.token, collab?.room, activeId, activePath, editorInstance]);
+  }, [collabOn, collabNeedsLogin, gh.ready, collabName, collabRetry, collab?.url, collab?.token, collab?.room, activeId, activePath, editorInstance]);
 
   const liveText = () => {
     const m = editorInstance?.getModel?.();
@@ -625,27 +633,24 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
         {/* Eylem düğmeleri */}
         {activeFile && !activeFile.diff && (
           <div className="flex items-center gap-0.5 pl-2 @md:pl-3 pr-2 shrink-0">
-            {collab?.enabled && (
-              <span
-                title={collabStatus === 'auth' ? t('edCollabAuth') : t('edCollabTitle')}
-                role={collabStatus === 'auth' ? 'button' : undefined}
-                tabIndex={collabStatus === 'auth' ? 0 : undefined}
-                onClick={collabStatus === 'auth' ? collabSignIn : undefined}
-                onKeyDown={collabStatus === 'auth' ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); collabSignIn(); } } : undefined}
-                className={`hidden @md:flex items-center gap-1 text-[11px] px-2 py-0.5 rounded mr-1 ${collabStatus === 'auth' ? 'cursor-pointer ' : ''}${
-                  collabStatus === 'auth'
-                    ? 'text-amber-300 bg-amber-500/10 hover:bg-amber-500/20'
-                    : collabStatus === 'synced'
-                    ? 'text-emerald-300 bg-emerald-500/10'
-                    : collabStatus === 'error'
-                      ? 'text-rose-300 bg-rose-500/10'
-                      : 'text-zinc-400 bg-zinc-800'
-                }`}
-              >
-                <Users size={11} />
-                <span className="hidden @lg:inline whitespace-nowrap">{collabStatus === 'auth' ? t('edCollabAuth') : collabStatus === 'synced' ? t('edCollabOn') : collabStatus === 'error' ? t('edCollabErr') : collabStatus === 'connecting' ? t('edCollabConnecting') : t('edCollabOff')}</span>
-              </span>
-            )}
+            {collab?.enabled && (() => {
+              const action = collabStatus === 'auth' ? collabSignIn : collabStatus === 'error' || collabStatus === 'offline' ? () => setCollabRetry((x) => x + 1) : undefined;
+              const label = collabStatus === 'auth' ? t('edCollabAuth') : collabStatus === 'synced' ? t('edCollabOn') : collabStatus === 'error' ? t('edCollabErr') : collabStatus === 'denied' ? t('edCollabDenied') : collabStatus === 'offline' ? t('edCollabOffline') : collabStatus === 'connecting' ? t('edCollabConnecting') : t('edCollabOff');
+              const tone = collabStatus === 'synced' ? 'text-emerald-300 bg-emerald-500/10' : collabStatus === 'auth' ? 'text-amber-300 bg-amber-500/10 hover:bg-amber-500/20' : collabStatus === 'error' || collabStatus === 'denied' ? 'text-rose-300 bg-rose-500/10 hover:bg-rose-500/20' : 'text-zinc-400 bg-zinc-800';
+              return (
+                <span
+                  title={action ? (collabStatus === 'auth' ? t('edCollabAuth') : t('edCollabRetry')) : t('edCollabTitle')}
+                  role={action ? 'button' : undefined}
+                  tabIndex={action ? 0 : undefined}
+                  onClick={action}
+                  onKeyDown={action ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(); } } : undefined}
+                  className={`hidden @md:flex items-center gap-1 text-[11px] px-2 py-0.5 rounded mr-1 ${action ? 'cursor-pointer ' : ''}${tone}`}
+                >
+                  <Users size={11} />
+                  <span className="hidden @lg:inline whitespace-nowrap">{label}</span>
+                </span>
+              );
+            })()}
             {onSaveFile && (
               <button onClick={handleSave} title={`${t('cmdSave')} (Ctrl+S)`} aria-label={t('cmdSave')} className="icon-btn hidden @md:flex">
                 {savedEffect ? <Check size={15} className="text-emerald-400" /> : <Save size={15} />}

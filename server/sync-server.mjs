@@ -9,11 +9,15 @@
 // (Sec-WebSocket-Protocol: nova-ghauth.<base64url(github-token)>). Sunucu token'ı yalnız GET https://api.github.com/user ile doğrular,
 // yalnız SHA-256 özetini 5 dk önbelleğe alır; token ve kullanıcı adı diske/günlüğe yazılmaz. NOVA_SYNC_GITHUB_USERS=ad1,ad2 (isteğe bağlı) yalnız bu kullanıcılara izin verir.
 // GitHub modunda NOVA_SYNC_TOKEN de tanımlıysa ikisi birden gerekir.
+// Oturum akışı (önerilen): istemci GitHub token'ını yalnız bir kez POST /auth ile (Authorization: Bearer) gönderir, sunucu 12 saatlik imzalı oturum verir;
+// WebSocket'e yalnız bu oturum gider (Sec-WebSocket-Protocol: nova-session.<oturum>), GitHub token'ı WebSocket'ten hiç geçmez. GET /auth token'sız
+// yalnız "GitHub girişi isteniyor" (401 + X-Nova-Auth: github) yanıtı verir; istemci token'ı ancak bunu görünce gönderir. İmza anahtarı NOVA_SYNC_SESSION_SECRET
+// (yoksa her başlatmada rastgele; yeniden başlatma oturumları geçersiz kılar).
 // Ek ayarlar (hepsi isteğe bağlı): NOVA_SYNC_ALLOWED_ORIGINS (virgülle ayrılmış Origin listesi; varsayılan: Origin'siz, file/null ve localhost),
 // NOVA_SYNC_MAX_CONNS, NOVA_SYNC_MAX_CONNS_PER_IP, NOVA_SYNC_MAX_ROOMS, NOVA_SYNC_ROOM_TTL_MS, NOVA_SYNC_TRUST_PROXY=1 (X-Forwarded-For).
 // İzleme: GET /metrics (Prometheus metni; Authorization: Bearer <token>), `server/deploy/status.sh` özetler. Veri yalnızca bellektedir; son bağlantı kapandıktan sonra oda silinir, istemciler dosya içeriğini yeniden gönderir.
 import http from 'node:http';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { WebSocketServer } from 'ws';
 import * as Y from 'yjs';
 import * as syncProtocol from 'y-protocols/sync';
@@ -27,6 +31,9 @@ const ALLOW_ANON = process.env.NOVA_SYNC_ALLOW_ANON === '1';
 const GH_AUTH = process.env.NOVA_SYNC_GITHUB_AUTH === '1';
 const GH_USERS = (process.env.NOVA_SYNC_GITHUB_USERS || '').split(',').map((u) => u.trim().toLowerCase()).filter(Boolean);
 const GH_PREFIX = 'nova-ghauth.';
+const SESS_PREFIX = 'nova-session.';
+const SESSION_MS = 12 * 60 * 60_000;
+const SESSION_SECRET = process.env.NOVA_SYNC_SESSION_SECRET || randomBytes(32).toString('hex');
 const GH_OK_MS = 5 * 60_000;
 const GH_BAD_MS = 60_000;
 const MAX_ROOM_NAME = 512;
@@ -129,15 +136,40 @@ function extractGithubToken(req) {
   return '';
 }
 
+// İmzalı oturum: base64url({u: kullanıcı, e: bitiş ms}).imza (HMAC-SHA256). Kullanıcı adı yalnız imzalı oturumda taşınır, saklanmaz.
+const sign = (payload) => createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+function makeSession(login) {
+  const payload = Buffer.from(JSON.stringify({ u: login, e: Date.now() + SESSION_MS })).toString('base64url');
+  return `${payload}.${sign(payload)}`;
+}
+function sessionLogin(session) {
+  const i = session.indexOf('.');
+  if (i < 1) return '';
+  const payload = session.slice(0, i);
+  const a = Buffer.from(session.slice(i + 1));
+  const b = Buffer.from(sign(payload));
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return '';
+  try {
+    const o = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!o || typeof o.u !== 'string' || typeof o.e !== 'number' || o.e < Date.now()) return '';
+    return GH_USERS.length === 0 || GH_USERS.includes(o.u.toLowerCase()) ? o.u : '';
+  } catch { return ''; }
+}
+function extractSession(req) {
+  const protos = String(req.headers['sec-websocket-protocol'] || '').split(',').map((p) => p.trim());
+  for (const p of protos) if (p.startsWith(SESS_PREFIX)) return p.slice(SESS_PREFIX.length);
+  return '';
+}
+
 // GitHub token doğrulaması: yalnız /user çağrılır; sonuç token özetiyle kısa süre önbelleğe alınır (token saklanmaz).
-const ghCache = new Map(); // sha256(token) -> { ok, exp }
+const ghCache = new Map(); // sha256(token) -> { login, exp } (login '' = reddedildi)
 setInterval(() => { const now = Date.now(); for (const [k, v] of ghCache) if (v.exp < now) ghCache.delete(k); }, 60_000).unref();
-async function githubOk(token) {
-  if (!token || token.length > 500 || !/^[\w.-]+$/.test(token)) return false;
+async function githubLogin(token) {
+  if (!token || token.length > 500 || !/^[\w.-]+$/.test(token)) return '';
   const key = createHash('sha256').update(token).digest('hex');
   const hit = ghCache.get(key);
-  if (hit && hit.exp > Date.now()) return hit.ok;
-  let ok = false;
+  if (hit && hit.exp > Date.now()) return hit.login;
+  let login = '';
   try {
     const r = await fetch('https://api.github.com/user', {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'novacode-sync-server' },
@@ -145,14 +177,14 @@ async function githubOk(token) {
     });
     if (r.ok) {
       const j = await r.json();
-      const login = j && typeof j.login === 'string' ? j.login.toLowerCase() : '';
-      ok = !!login && (GH_USERS.length === 0 || GH_USERS.includes(login));
+      const l = j && typeof j.login === 'string' && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(j.login) ? j.login : '';
+      login = l && (GH_USERS.length === 0 || GH_USERS.includes(l.toLowerCase())) ? l : '';
     } else if (r.status !== 401 && r.status !== 403) {
-      return false; // GitHub geçici hatası: sonuç önbelleğe alınmaz
+      return ''; // GitHub geçici hatası: sonuç önbelleğe alınmaz
     }
-  } catch { return false; }
-  if (ghCache.size < 5000) ghCache.set(key, { ok, exp: Date.now() + (ok ? GH_OK_MS : GH_BAD_MS) });
-  return ok;
+  } catch { return ''; }
+  if (ghCache.size < 5000) ghCache.set(key, { login, exp: Date.now() + (login ? GH_OK_MS : GH_BAD_MS) });
+  return login;
 }
 
 function reject(socket, status) {
@@ -234,6 +266,30 @@ function getDoc(name) {
   return doc;
 }
 
+// GitHub modunda imleç adı sunucuca zorlanır: awareness güncellemesindeki user.name yalnız bağlantının doğrulanmış GitHub adı ya da boş olabilir
+// (kullanıcı adını gizleyebilir, başkasının adını yazamaz). user yalnız { name, c } olarak yeniden yazılır; diğer alanlar (seçim vb.) korunur.
+function sanitizeAwareness(update, login) {
+  const dec = decoding.createDecoder(update);
+  const len = decoding.readVarUint(dec);
+  const enc = encoding.createEncoder();
+  encoding.writeVarUint(enc, len);
+  for (let i = 0; i < len; i++) {
+    const clientId = decoding.readVarUint(dec);
+    const clock = decoding.readVarUint(dec);
+    let state = null;
+    try { state = JSON.parse(decoding.readVarString(dec)); } catch { state = null; }
+    if (state && typeof state === 'object' && state.user !== undefined) {
+      const u = state.user && typeof state.user === 'object' ? state.user : {};
+      const c = Number.isInteger(u.c) && u.c >= 0 && u.c < 1_000_000 ? u.c : 0;
+      state.user = { name: login && typeof u.name === 'string' && u.name.toLowerCase() === login.toLowerCase() ? login : '', c };
+    }
+    encoding.writeVarUint(enc, clientId);
+    encoding.writeVarUint(enc, clock);
+    encoding.writeVarString(enc, JSON.stringify(state));
+  }
+  return encoding.toUint8Array(enc);
+}
+
 function handleMessage(conn, doc, message) {
   const decoder = decoding.createDecoder(message);
   const type = decoding.readVarUint(decoder);
@@ -243,7 +299,8 @@ function handleMessage(conn, doc, message) {
     syncProtocol.readSyncMessage(decoder, enc, doc, conn);
     if (encoding.length(enc) > 1) send(doc, conn, encoding.toUint8Array(enc));
   } else if (type === messageAwareness) {
-    awarenessProtocol.applyAwarenessUpdate(doc.awareness, decoding.readVarUint8Array(decoder), conn);
+    const upd = decoding.readVarUint8Array(decoder);
+    awarenessProtocol.applyAwarenessUpdate(doc.awareness, GH_AUTH ? sanitizeAwareness(upd, conn.nsLogin || '') : upd, conn);
   }
 }
 
@@ -270,8 +327,22 @@ function metricsText() {
   return lines.join('\n') + '\n';
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   const path = (req.url || '/').split('?')[0];
+  if (path === '/auth') {
+    const hdr = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+    if (!GH_AUTH) { res.writeHead(404, hdr); return res.end('{}'); }
+    // GET: token'sız yoklama. İstemci GitHub token'ını yalnız bu yanıtı görünce gönderir.
+    if (req.method === 'GET') { res.writeHead(401, { ...hdr, 'X-Nova-Auth': 'github' }); return res.end('{"auth":"github"}'); }
+    if (req.method !== 'POST') { res.writeHead(405, hdr); return res.end('{}'); }
+    const ip = clientIp(req);
+    if (isBlocked(ip)) { stats.rejects.blocked += 1; res.writeHead(429, hdr); return res.end('{}'); }
+    const h = String(req.headers.authorization || '');
+    const login = h.startsWith('Bearer ') ? await githubLogin(h.slice(7)) : '';
+    if (!login) { recordFailure(ip); stats.rejects.auth += 1; res.writeHead(401, hdr); return res.end('{}'); }
+    res.writeHead(200, hdr);
+    return res.end(JSON.stringify({ session: makeSession(login), expires: Date.now() + SESSION_MS }));
+  }
   if (path === '/metrics') {
     // Yalnız token'la (sayaçlar bile herkese açık değil); önbelleğe alınmaz
     const h = String(req.headers.authorization || '');
@@ -306,7 +377,9 @@ server.on('upgrade', async (req, socket, head) => {
       stats.rejects.auth += 1;
       return reject(socket, '401 Unauthorized');
     }
-    if (GH_AUTH && !(await githubOk(extractGithubToken(req)))) {
+    let who = '';
+    if (GH_AUTH) who = sessionLogin(extractSession(req)) || (await githubLogin(extractGithubToken(req)));
+    if (GH_AUTH && !who) {
       recordFailure(ip);
       stats.rejects.auth += 1;
       return reject(socket, '401 Unauthorized');
@@ -326,6 +399,7 @@ server.on('upgrade', async (req, socket, head) => {
       stats.connectionsTotal += 1;
       connsPerIp.set(ip, (connsPerIp.get(ip) || 0) + 1);
       conn.binaryType = 'arraybuffer';
+      conn.nsLogin = who;
       doc.conns.set(conn, new Set());
       conn.on('error', () => closeConn(doc, conn));
       conn.on('message', (msg) => {

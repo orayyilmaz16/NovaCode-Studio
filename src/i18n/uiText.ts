@@ -575,6 +575,15 @@ export const UI_TEXT = {
   edCollabAuth: {
     tr: "GitHub girişi gerekli", en: "GitHub sign-in required", de: "GitHub-Anmeldung erforderlich", ru: "Нужен вход в GitHub", ar: "يلزم تسجيل الدخول إلى GitHub", es: "Se requiere iniciar sesión en GitHub", fr: "Connexion GitHub requise", az: "GitHub girişi tələb olunur",
   },
+  edCollabDenied: {
+    tr: "Bu sunucuya erişimin yok", en: "No access to this server", de: "Kein Zugriff auf diesen Server", ru: "Нет доступа к этому серверу", ar: "لا تملك صلاحية الوصول إلى هذا الخادم", es: "Sin acceso a este servidor", fr: "Pas d'accès à ce serveur", az: "Bu serverə çıxışın yoxdur",
+  },
+  edCollabOffline: {
+    tr: "Çevrimdışı", en: "Offline", de: "Offline", ru: "Нет сети", ar: "غير متصل", es: "Sin conexión", fr: "Hors ligne", az: "Oflayn",
+  },
+  edCollabRetry: {
+    tr: "Tekrar dene", en: "Try again", de: "Erneut versuchen", ru: "Повторить", ar: "أعد المحاولة", es: "Reintentar", fr: "Réessayer", az: "Yenidən cəhd et",
+  },
   edCollabGuest: {
     tr: "Misafir", en: "Guest", de: "Gast", ru: "Гость", ar: "ضيف", es: "Invitado", fr: "Invité", az: "Qonaq",
   },

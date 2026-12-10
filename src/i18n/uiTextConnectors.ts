@@ -58,6 +58,9 @@ export const CONNECTORS_TEXT = {
   cnSignIn: {
     tr: "Giriş yap", en: "Sign in", de: "Anmelden", ru: "Войти", ar: "تسجيل الدخول", es: "Iniciar sesión", fr: "Se connecter", az: "Daxil ol",
   },
+  cnSignInFail: {
+    tr: "Giriş tamamlanamadı. Tarayıcıda izin verdiğinden emin ol, sonra tekrar dene.", en: "Sign-in did not finish. Make sure you allowed access in the browser, then try again.", de: "Anmeldung nicht abgeschlossen. Prüfe, ob du den Zugriff im Browser erlaubt hast, und versuche es erneut.", ru: "Вход не завершён. Убедись, что ты разрешил доступ в браузере, и попробуй снова.", ar: "لم يكتمل تسجيل الدخول. تأكد من السماح بالوصول في المتصفح ثم حاول مرة أخرى.", es: "No se completó el inicio de sesión. Comprueba que permitiste el acceso en el navegador e inténtalo de nuevo.", fr: "La connexion n'a pas abouti. Vérifie que tu as autorisé l'accès dans le navigateur, puis réessaie.", az: "Giriş tamamlanmadı. Brauzerdə icazə verdiyinə əmin ol, sonra yenidən cəhd et.",
+  },
   cnConnected: {
     tr: "Bağlı", en: "Connected", de: "Verbunden", ru: "Подключено", ar: "متصل", es: "Conectado", fr: "Connecté", az: "Qoşulub",
   },

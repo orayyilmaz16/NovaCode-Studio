@@ -34,6 +34,7 @@ import { useSettingValue } from '../services/SettingsContext';
 import { getMcpServers, refreshMcp, subscribeMcp, mcpAvailable } from '../services/mcpStore';
 import { isMcpLinked, mcpDotState } from '../services/mcpSummary';
 import { McpBrandMark } from './McpBrandMark';
+import { mcpDisplayName } from '../services/connectorCatalog';
 import { loadSessions, type AiSession } from '../services/aiClient';
 import type { FileItem, GitFile } from '../types';
 
@@ -335,18 +336,20 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     void (state === 'error' || state === 'ready' ? api.restart(id) : api.start(id)).then(() => refreshMcp()).catch(() => undefined);
   };
   const [signing, setSigning] = useState<Record<string, boolean>>({});
+  const [signErr, setSignErr] = useState<Record<string, boolean>>({});
   const signIn = (id: string) => {
     const api = window.electronAPI?.mcp;
     if (!api || signing[id]) return;
     setSigning((m) => ({ ...m, [id]: true }));
-    void api.login(id).catch(() => undefined).then(() => refreshMcp()).catch(() => undefined).finally(() => setSigning((m) => { const c = { ...m }; delete c[id]; return c; }));
+    setSignErr((m) => { const c = { ...m }; delete c[id]; return c; });
+    void api.login(id).then((r) => { if (!r.ok) setSignErr((m) => ({ ...m, [id]: true })); }).catch(() => setSignErr((m) => ({ ...m, [id]: true }))).then(() => refreshMcp()).catch(() => undefined).finally(() => setSigning((m) => { const c = { ...m }; delete c[id]; return c; }));
   };
   const newChat = () => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-new')); };
   const openChat = (id: string) => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id })); };
 
   const steps = [
     { k: 's1', label: t('agentWinStep1'), hint: t('agentWinStep1Hint'), done: hasChat },
-    { k: 's2', label: t('agentWinStep2'), hint: t('agentWinStep2Hint'), done: servers.length > 0 },
+    { k: 's2', label: t('agentWinStep2'), hint: t('agentWinStep2Hint'), done: servers.some((s) => isMcpLinked(s)) },
     { k: 's3', label: t('agentWinStep3'), hint: t('agentWinStep3Hint'), done: seen.changes },
     { k: 's4', label: t('agentWinStep4'), hint: t('agentWinStep4Hint'), done: seen.files },
     { k: 's5', label: t('agentWinStep5'), hint: t('agentWinStep5Hint'), done: !!model },
@@ -489,10 +492,11 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                 <ul id="aw-mcp" className="space-y-0.5" inert={!mcpListOpen}>
                   {(!mcpAvailable() || servers.length === 0) && <li className="ps-8 pe-2 py-1 text-[12px] text-zinc-500">{t('agentWinMcpNone')}</li>}
                   {servers.map((s) => (
-                    <li key={s.id} className="flex items-center gap-2 h-7 ps-8 pe-1 rounded-md hover:bg-white/[0.06]">
+                    <Fragment key={s.id}>
+                    <li className="flex items-center gap-2 h-7 ps-8 pe-1 rounded-md hover:bg-white/[0.06]">
                       <span className={`size-2 rounded-full shrink-0 ${DOT[mcpDotState(s)] ?? DOT.stopped}`} aria-hidden />
                       <McpBrandMark name={s.name} />
-                      <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{s.name}</span>
+                      <span className="truncate min-w-0 flex-1 text-[12.5px]" title={s.error || s.name}>{mcpDisplayName(s.name)}</span>
                       {isMcpLinked(s) && <span className="text-[11px] text-zinc-500 shrink-0">{t('agentWinTools').replace('{n}', String(s.tools.length))}</span>}
                       {!s.disabled && s.trusted && s.oauth && !s.signedIn && !s.authHeader && (s.state === 'auth' || s.state === 'ready') && (
                         <button type="button" disabled={!!signing[s.id]} onClick={() => signIn(s.id)} className="h-6 shrink-0 inline-flex items-center gap-1 rounded-md bg-indigo-500/25 px-2 text-[11px] text-indigo-100 hover:bg-indigo-500/35 disabled:opacity-60 motion-press">{signing[s.id] ? <Loader2 size={11} className="animate-spin" /> : null}{t('cnSignIn')}</button>
@@ -503,6 +507,8 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                         </button>
                       )}
                     </li>
+                    {signErr[s.id] && <li role="alert" className="ps-8 pe-2 pb-1 text-[11px] leading-snug text-rose-300">{t('cnSignInFail')}</li>}
+                    </Fragment>
                   ))}
                 </ul>
               </div>

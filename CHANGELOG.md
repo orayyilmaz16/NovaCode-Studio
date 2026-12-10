@@ -4,6 +4,10 @@
 
 ### tr
 
+- [fix] **Giriş hatası artık görünür:** Sol MCP listesinde ya da Bağlayıcılar penceresinde "Giriş yap" başarısız olursa (tarayıcı kapatıldı, izin verilmedi) satırda açıklayıcı hata çıkar, tekrar deneyebilirsin.
+- [fix] **"Başlarken" adımı girişsiz sunucuyu saymaz:** "MCP sunucusu bağla" adımı yalnız gerçekten bağlı (girişi yapılmış) bir sunucu varken tamamlanır. Sol listede sunucu adı katalogdaki gibi görünür (Supabase).
+- [improve] **Ortak düzenleme GitHub token'ını artık WebSocket'e koymaz:** Ana süreç token'ı sunucuya yalnız bir kez gönderir, sunucu 12 saatlik imzalı oturum verir; renderer ve WebSocket yalnız bu oturumu görür. Sunucu GitHub modunda değilse token hiç gönderilmez. Sunucu ayrıca imleçteki adı doğrular: başkasının adıyla görünemezsin, adını gizleyebilirsin.
+- [improve] **Ortak düzenleme durumları:** "Erişim yok", "Çevrimdışı" ve "Bağlantı hatası" ayrı gösterilir; hata ve çevrimdışıyken çipe tıklayıp yeniden denersin, ağ gelince kendiliğinden dener.
 - [feat] **Ortak düzenlemede imleç etiketleri:** Diğer katılımcıların imleci ve seçimi renkli, GitHub kullanıcı adı etiketiyle görünür. Yalnız kullanıcı adı paylaşılır (avatar ve e-posta yok), oturum boyunca bellekte kalır. Ayarlar > Ortak düzenleme > "Adımı ortak düzenlemede göster" kapatılırsa "Misafir" görünürsün. Ad kullanıcının kendi beyanıdır, doğrulanmış kimlik sayılmaz.
 - [improve] **Atlassian ve Asana bağlayıcıları:** Jira/Confluence (`mcp.atlassian.com/v1/mcp`) ve Asana (`mcp.asana.com/v2/mcp`) kataloğa eklendi, resmi logolarıyla ve 8 dilde açıklamayla. Adresler yanıt veriyor (OAuth ister); giriş akışı gerçek hesapla denenmedi.
 - [improve] **Sunucu kurulum paketinde GitHub girişi varsayılan:** `server/deploy` artık `NOVA_SYNC_GITHUB_AUTH=1` ile gelir; isteğe bağlı `NOVA_SYNC_GITHUB_USERS` ile yalnız belirli GitHub kullanıcılarına izin verilir. Mevcut kurulumlar güncellenince GitHub girişi zorunlu olur; kapatmak için `NOVA_SYNC_GITHUB_AUTH=0`.
@@ -20,6 +24,10 @@
 
 ### en
 
+- [fix] **Sign-in failures are now visible:** If "Sign in" fails in the side MCP list or the Connectors window (browser closed, access not granted) the row shows a clear error and you can try again.
+- [fix] **"Getting started" ignores signed-out servers:** The "Connect an MCP server" step completes only when a server is truly connected (signed in). The side list shows the catalog name (Supabase).
+- [improve] **Collaboration no longer puts the GitHub token on the WebSocket:** The main process sends the token to the server once, the server returns a 12-hour signed session, and only that session reaches the renderer and the WebSocket. If the server is not in GitHub mode the token is never sent. The server also verifies the cursor name: you cannot appear under someone else's name, but you can hide yours.
+- [improve] **Collaboration states:** "No access", "Offline" and "Connection error" are shown separately; click the chip to retry on error or offline, and it retries by itself when the network returns.
 - [feat] **Cursor labels in collaborative editing:** Other participants' cursors and selections show in color with a GitHub username label. Only the username is shared (no avatar or email) and it stays in memory for the session. Turn off Settings > Collaboration > "Show my name in collaboration" to appear as "Guest". The name is self-declared, not a verified identity.
 - [improve] **Atlassian and Asana connectors:** Jira/Confluence (`mcp.atlassian.com/v1/mcp`) and Asana (`mcp.asana.com/v2/mcp`) were added to the catalog with official logos and descriptions in 8 languages. The endpoints respond (they require OAuth); sign-in was not tried with a real account.
 - [improve] **GitHub sign-in is the default in the server deploy kit:** `server/deploy` now ships with `NOVA_SYNC_GITHUB_AUTH=1`; the optional `NOVA_SYNC_GITHUB_USERS` allows only specific GitHub users. Existing installs require GitHub sign-in after updating; set `NOVA_SYNC_GITHUB_AUTH=0` to turn it off.

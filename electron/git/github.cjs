@@ -274,13 +274,32 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
     try { clipboard.writeText(hash); return { success: true }; } catch { return { success: false }; }
   });
 
-  // Ortak düzenleme sunucusuna GitHub oturumunu kanıtlamak için alt protokol değeri. Token renderer'da saklanmaz: değer doğrudan WebSocket'e verilir.
-  // KVKK/güvenlik: token yalnız kullanıcının ayarladığı wss:// (ya da yerel ws://) sunucuya gider; sunucu yalnız GitHub /user ile doğrular.
+  // Ortak düzenleme sunucusu için oturum kanıtı. GitHub token'ı renderer'a GELMEZ: ana süreç token'ı sunucuya yalnız bir kez (POST /auth) gönderir,
+  // sunucunun verdiği 12 saatlik imzalı oturum önbelleğe alınır ve renderer yalnız bu oturumu (alt protokol değeri) alır; WebSocket'ten GitHub token'ı geçmez.
+  // Token yalnız sunucu GET /auth'a "GitHub girişi isteniyor" (401 + X-Nova-Auth: github) derse gönderilir; GitHub modunda olmayan sunucuya hiç gitmez.
+  // Adres yalnız wss:// ya da yerel ws://. Not: bu, "ağ istekleri yalnız GitHub'a" kuralının bilinçli tek istisnasıdır (kullanıcının girdiği sunucu).
+  const collabSessions = new Map(); // https tabanı -> { session, exp }
   ipcMain.handle('github:collabProof', async (_e, url) => {
-    if (typeof url !== 'string' || !/^(wss:\/\/|ws:\/\/(localhost|127\.0\.0\.1)[:/])/.test(url.trim())) return { ok: false, error: 'url' };
-    if (session.token && session.expiresAt && Date.now() > session.expiresAt - 60000) await refreshSession();
+    const m = typeof url === 'string' ? /^(wss|ws):\/\/([^/?#\s]+)/.exec(url.trim()) : null;
+    if (!m || (m[1] === 'ws' && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(m[2]))) return { ok: false, error: 'url' };
     if (!session.token) return { ok: false, error: 'signed-out' };
-    return { ok: true, proof: 'nova-ghauth.' + Buffer.from(session.token, 'utf8').toString('base64url') };
+    const base = `${m[1] === 'wss' ? 'https' : 'http'}://${m[2]}`;
+    const hit = collabSessions.get(base);
+    if (hit && hit.exp - 5 * 60000 > Date.now()) return { ok: true, proof: 'nova-session.' + hit.session };
+    try {
+      const probe = await fetch(`${base}/auth`, { method: 'GET', redirect: 'error', signal: AbortSignal.timeout(8000) });
+      if (probe.headers.get('x-nova-auth') !== 'github') return { ok: true, proof: '' }; // sunucu GitHub modunda değil: token gönderilmez
+      if (session.expiresAt && Date.now() > session.expiresAt - 60000) await refreshSession();
+      if (!session.token) return { ok: false, error: 'signed-out' };
+      const r = await fetch(`${base}/auth`, { method: 'POST', redirect: 'error', headers: { Authorization: `Bearer ${session.token}` }, signal: AbortSignal.timeout(8000) });
+      if (r.status === 401) return { ok: false, error: 'denied' };
+      if (r.status === 429) return { ok: false, error: 'busy' };
+      if (!r.ok) return { ok: false, error: 'net' };
+      const j = await r.json();
+      if (!j || typeof j.session !== 'string' || j.session.length > 600 || !/^[\w.-]+$/.test(j.session) || typeof j.expires !== 'number') return { ok: false, error: 'net' };
+      collabSessions.set(base, { session: j.session, exp: j.expires });
+      return { ok: true, proof: 'nova-session.' + j.session };
+    } catch { return { ok: false, error: 'net' }; }
   });
 
   ipcMain.handle('github:copyCode', () => {
@@ -358,6 +377,7 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
   });
 
   ipcMain.handle('github:logout', async () => {
+    collabSessions.clear();
     if (pollAbort) pollAbort.abort();
     clearToken();
     notify({ state: 'disconnected' });

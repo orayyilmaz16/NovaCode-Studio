@@ -7,6 +7,7 @@ import { useFocusTrap } from '../services/useFocusTrap';
 import { getMcpServers, mcpAvailable, subscribeMcp } from '../services/mcpStore';
 import { isMcpLinked, mcpDotState } from '../services/mcpSummary';
 import { McpBrandMark } from './McpBrandMark';
+import { mcpDisplayName } from '../services/connectorCatalog';
 import { getAutomations, patchAutomation, subscribeAutomations } from '../services/agentAutomations';
 import { useExtensions } from '../services/extensionsService';
 import { BUILTIN_TOOLS, type CustFile, type ScanResult } from '../services/customizations';
@@ -197,7 +198,7 @@ export function CustomizationsWindow({ root, scan, busy, refresh, counts, onClos
         <li key={s.id} className="flex items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-white/[0.05]">
           <span className={`size-2 rounded-full shrink-0 ${DOT[mcpDotState(s)] ?? DOT.stopped}`} aria-hidden />
           <McpBrandMark name={s.name} size={20} />
-          <span className="min-w-0 flex-1"><span className="block truncate text-[13px] text-zinc-100" title={s.error || s.name}>{s.name}</span><span className="block truncate text-[11.5px] text-zinc-500">{s.transport} · {s.source}</span></span>
+          <span className="min-w-0 flex-1"><span className="block truncate text-[13px] text-zinc-100" title={s.error || s.name}>{mcpDisplayName(s.name)}</span><span className="block truncate text-[11.5px] text-zinc-500">{s.transport} · {s.source}</span></span>
           {isMcpLinked(s) && <Badge>{t('agentWinTools').replace('{n}', String(s.tools.length))}</Badge>}
         </li>
       ));
