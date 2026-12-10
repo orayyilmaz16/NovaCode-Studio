@@ -365,7 +365,7 @@
 | `scripts/tests/git-primary.test.cjs` | 151 |
 | `scripts/tests/git-ui-actions.test.cjs` | 77 |
 | `scripts/tests/git.test.cjs` | 163 |
-| `scripts/tests/github.test.cjs` | 433 |
+| `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/i18n.test.cjs` | 100 |

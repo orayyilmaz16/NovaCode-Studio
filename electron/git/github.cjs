@@ -281,7 +281,7 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
   const collabSessions = new Map(); // https tabanı -> { session, exp }
   ipcMain.handle('github:collabProof', async (_e, url) => {
     const m = typeof url === 'string' ? /^(wss|ws):\/\/([^/?#\s]+)/.exec(url.trim()) : null;
-    if (!m || (m[1] === 'ws' && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(m[2]))) return { ok: false, error: 'url' };
+    if (!m || (m[1] === 'ws' && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(m[2])) || m[2].includes('@')) return { ok: false, error: 'url' };
     if (!session.token) return { ok: false, error: 'signed-out' };
     const base = `${m[1] === 'wss' ? 'https' : 'http'}://${m[2]}`;
     const hit = collabSessions.get(base);

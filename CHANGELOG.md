@@ -4,6 +4,7 @@
 
 ### tr
 
+- [fix] **Ortak düzenleme sunucu adresi daha sıkı doğrulanır:** `kullanici:parola@sunucu` biçimli adresler artık reddedilir; oturum kanıtı yalnız `wss://` ya da yerel `ws://` adreslerine ve yalnız GitHub modundaki sunucuya istenir.
 - [fix] **Giriş hatası artık görünür:** Sol MCP listesinde ya da Bağlayıcılar penceresinde "Giriş yap" başarısız olursa (tarayıcı kapatıldı, izin verilmedi) satırda açıklayıcı hata çıkar, tekrar deneyebilirsin.
 - [fix] **"Başlarken" adımı girişsiz sunucuyu saymaz:** "MCP sunucusu bağla" adımı yalnız gerçekten bağlı (girişi yapılmış) bir sunucu varken tamamlanır. Sol listede sunucu adı katalogdaki gibi görünür (Supabase).
 - [improve] **Ortak düzenleme GitHub token'ını artık WebSocket'e koymaz:** Ana süreç token'ı sunucuya yalnız bir kez gönderir, sunucu 12 saatlik imzalı oturum verir; renderer ve WebSocket yalnız bu oturumu görür. Sunucu GitHub modunda değilse token hiç gönderilmez. Sunucu ayrıca imleçteki adı doğrular: başkasının adıyla görünemezsin, adını gizleyebilirsin.
@@ -24,6 +25,7 @@
 
 ### en
 
+- [fix] **Collaboration server address is validated more strictly:** addresses of the form `user:password@server` are now rejected; the session proof is requested only for `wss://` or local `ws://` addresses and only from a server in GitHub mode.
 - [fix] **Sign-in failures are now visible:** If "Sign in" fails in the side MCP list or the Connectors window (browser closed, access not granted) the row shows a clear error and you can try again.
 - [fix] **"Getting started" ignores signed-out servers:** The "Connect an MCP server" step completes only when a server is truly connected (signed in). The side list shows the catalog name (Supabase).
 - [improve] **Collaboration no longer puts the GitHub token on the WebSocket:** The main process sends the token to the server once, the server returns a 12-hour signed session, and only that session reaches the renderer and the WebSocket. If the server is not in GitHub mode the token is never sent. The server also verifies the cursor name: you cannot appear under someone else's name, but you can hide yours.
