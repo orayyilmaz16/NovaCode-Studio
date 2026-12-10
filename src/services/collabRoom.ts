@@ -83,11 +83,14 @@ export async function collabFileRoom(roomId: string, rootPath: string, filePath:
 }
 
 // Token URL yerine WebSocket alt protokolüyle gider (sunucu günlüklerine/URL'ye düşmez)
-export function collabProtocols(token: string): string[] {
-  if (!token) return ['nova-sync'];
-  const bytes = new TextEncoder().encode(token);
-  let bin = '';
-  bytes.forEach((b) => { bin += String.fromCharCode(b); });
-  const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  return ['nova-sync', `nova-auth.${b64}`];
+export function collabProtocols(token: string, githubProof = ''): string[] {
+  const out = ['nova-sync'];
+  if (token) {
+    const bytes = new TextEncoder().encode(token);
+    let bin = '';
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    out.push(`nova-auth.${btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`);
+  }
+  if (githubProof) out.push(githubProof); // GitHub oturum kanıtı: ana süreçten gelir, saklanmaz
+  return out;
 }

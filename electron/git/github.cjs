@@ -274,6 +274,15 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
     try { clipboard.writeText(hash); return { success: true }; } catch { return { success: false }; }
   });
 
+  // Ortak düzenleme sunucusuna GitHub oturumunu kanıtlamak için alt protokol değeri. Token renderer'da saklanmaz: değer doğrudan WebSocket'e verilir.
+  // KVKK/güvenlik: token yalnız kullanıcının ayarladığı wss:// (ya da yerel ws://) sunucuya gider; sunucu yalnız GitHub /user ile doğrular.
+  ipcMain.handle('github:collabProof', async (_e, url) => {
+    if (typeof url !== 'string' || !/^(wss:\/\/|ws:\/\/(localhost|127\.0\.0\.1)[:/])/.test(url.trim())) return { ok: false, error: 'url' };
+    if (session.token && session.expiresAt && Date.now() > session.expiresAt - 60000) await refreshSession();
+    if (!session.token) return { ok: false, error: 'signed-out' };
+    return { ok: true, proof: 'nova-ghauth.' + Buffer.from(session.token, 'utf8').toString('base64url') };
+  });
+
   ipcMain.handle('github:copyCode', () => {
     if (!pendingUserCode) return { success: false };
     try { clipboard.writeText(pendingUserCode); return { success: true }; } catch { return { success: false }; }

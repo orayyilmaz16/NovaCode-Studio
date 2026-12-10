@@ -366,6 +366,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     publishRepo: (repoPath, input) => ipcRenderer.invoke('github:publishRepo', repoPath, input),
     openExternal: (url) => ipcRenderer.invoke('github:openExternal', url),
     commitAuthor: (repoPath, hash) => ipcRenderer.invoke('github:commitAuthor', repoPath, hash),
+    collabProof: (url) => ipcRenderer.invoke('github:collabProof', typeof url === 'string' ? url : ''),
     onAuth: (callback) => {
       const listener = (_event, data) => callback(data);
       ipcRenderer.on('github:auth', listener);

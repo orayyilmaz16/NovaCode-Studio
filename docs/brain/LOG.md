@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 10.12.2026 06:16 · auto/20261209-094923
+<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
+- Kod (7): `electron-preload.cjs`, `electron/git/github.cjs`, `server/sync-server.mjs`, `src/components/EditorArea.tsx`, `src/i18n/uiText.ts`, `src/services/collabRoom.ts`, `src/types.ts`
+- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
+- Durum: ✓ belgelendi
+
 ## 10.12.2026 06:13 · auto/20261209-094923
 <!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -273,12 +280,5 @@
 <!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
 - Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]]
 - Kod (5): `scripts/tests/terminal-menu.test.cjs`, `src/components/LocationPicker.tsx`, `src/components/ModelMenu.tsx`, `src/components/ThinkingMenu.tsx`, `src/services/exclusiveMenu.ts`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 12:39 · auto/20261207-092529
-<!-- sig:c2NyaXB0cy90ZXN0cy9sb2NhdGlvbi1waWNrZXIu -->
-- Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ai-assistant|ai-assistant]], [[actions/motion|motion]], [[actions/ui-design|ui-design]]
-- Kod (5): `scripts/tests/location-picker.test.cjs`, `scripts/tests/terminal-menu.test.cjs`, `src/components/AIAssistant.tsx`, `src/style.css`, `src/components/AgentHeroDiagram.tsx`
 - Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
 - Durum: ✓ belgelendi

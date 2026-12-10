@@ -38,3 +38,5 @@ Sağlık izleme: [[monitoring]]. Güvenlik denetimi: [[actions/audit|audit]].
 - `.dockerignore` allowlist'tir: derleme bağlamına yalnız `server/sync-server.mjs` ve `server/analytics-server.mjs` girer. Yeni dosya gerekirse buraya `!` satırı ekle.
 - Compose dosyalarında `image: ghcr.io/...` ve `build:` birlikte: sunucu `pull` ile çeker, `install.sh --build` ile yerelde de derlenir.
 - `scripts/docker-docs.mjs` DOCKER.md'yi üretir; `npm run brain` ve Stop hook yeniler, main'de eskirse `auto/docker-docs` PR'ı açılır.
+
+- **GitHub girişi (10.12.2026):** `NOVA_SYNC_GITHUB_AUTH=1` istemcinin GitHub oturumunu (`Sec-WebSocket-Protocol: nova-ghauth.<base64url token>`) zorunlu kılar; sunucu yalnız `api.github.com/user` ile doğrular (SHA-256 özeti 5 dk önbellek). `NOVA_SYNC_GITHUB_USERS=ad1,ad2` izin listesi. `NOVA_SYNC_TOKEN` da varsa ikisi gerekir; `/metrics` yine `NOVA_SYNC_TOKEN` ister. Ayrıntı: DECISIONS 10.12.2026.

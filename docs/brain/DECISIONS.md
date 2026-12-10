@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 10.12.2026 (Ortak düzenleme GitHub girişi ister)
+Kurucu isteği: girişsiz "bağlı" gösterilmesin, girişsiz bağlanılmasın, sunucu GitHub token'ını doğrulasın. Karar: istemci GitHub oturumu yoksa bağlanmaz ('auth' durumu); oturum kanıtı ana süreçten (`github:collabProof`) yalnız wss:// ya da yerel ws:// adrese WebSocket alt protokolüyle gider, renderer saklamaz; sunucu `NOVA_SYNC_GITHUB_AUTH=1` ile token'ı yalnız `api.github.com/user` ile doğrular, SHA-256 özetini 5 dk önbelleğe alır, token/kullanıcı adı yazmaz. Neden/ödünleşim: "token renderer'a hiç gelmez" kuralı bu tek IPC için kasıtlı gevşedi (token sunucuya gitmek zorunda); GitHub token'ı kullanıcının kendi sunucusuna gider, sunucu işletmecisine güvenilmelidir. Sonuç: KVKK etkisi: veri = GitHub token + (sunucuda) giriş adı, amaç = kimlik doğrulama, hukuki sebep = açık bağlanma eylemi, saklama = yok (yalnız özet 5 dk), aktarım = sunucu ve GitHub (ABD).
+
 ## 08.12.2026 (GitHub depoları Agent Window'da: listele + klonla, yeni yetki yok)
 Kurucu isteği: GitHub hesabı Agent Window'a bağlansın; depolar klasör/proje gibi görünsün, remote ve tercihler entegre olsun. Karar: mevcut `repo read:user` kapsamı yeterli (genişletilmedi). `github:listRepos` yalnız gösterim alanlarını döner (60 sn bellek önbelleği, 15 sn alt sınır); klonlama `agent:github-clone` ile yalnız ajan penceresinden: depo adı biçim + kullanıcının kendi listesiyle doğrulanır (`..`/yol kaçışı reddedilir), hedef klasörü kullanıcı diyalogla seçer, git `execFile` ile çalışır, token yalnız ortam değişkenidir ve diske yazılmaz. Tercihler ve depo→klasör eşleşmesi yalnız yerel depolamada. KVKK: veri (depo adı/açıklama/dil/yıldız) kullanıcının kendi GitHub hesabından, açık rıza (girişi kendisi yaptı) ile okunur; bellekte, saklama yok; ek 3. parti yok.
 

@@ -25,6 +25,7 @@ Full notice: `PRIVACY.md` in the repository.
 - An untrusted folder opens in restricted mode.
 - In a remote workspace, a changed server fingerprint rejects the connection.
 - Collaborative editing requires `wss://`; the server runs on your own machine.
+- Collaborative editing requires GitHub sign-in: without it, it does not connect. The GitHub access token goes only to the server you entered; the server (`NOVA_SYNC_GITHUB_AUTH=1`) only has GitHub verify it and never stores it. You must trust the server operator.
 
 ## Withdraw consent
 Settings → Trust and consent.

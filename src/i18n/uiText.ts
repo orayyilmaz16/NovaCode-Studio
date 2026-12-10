@@ -572,6 +572,9 @@ export const UI_TEXT = {
   edCollabOff: {
     tr: "Kapalı", en: "Off", de: "Aus", ru: "Выкл.", ar: "متوقف", es: "Apagado", fr: "Désactivé", az: "Söndürülüb",
   },
+  edCollabAuth: {
+    tr: "GitHub girişi gerekli", en: "GitHub sign-in required", de: "GitHub-Anmeldung erforderlich", ru: "Нужен вход в GitHub", ar: "يلزم تسجيل الدخول إلى GitHub", es: "Se requiere iniciar sesión en GitHub", fr: "Connexion GitHub requise", az: "GitHub girişi tələb olunur",
+  },
   mnMenu: {
     tr: "Menü", en: "Menu", de: "Menü", ru: "Меню", ar: "القائمة", es: "Menú", fr: "Menu", az: "Menyu",
   },

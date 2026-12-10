@@ -5,11 +5,15 @@
 // Token zorunludur: istemci WebSocket alt protokolüyle gönderir (Sec-WebSocket-Protocol: nova-sync, nova-auth.<base64url(token)>);
 // token URL'de taşınmaz, günlüğe yazılmaz. Eski istemciler için ?token= yalnız NOVA_SYNC_ALLOW_QUERY_TOKEN=1 ile kabul edilir.
 // Token'sız açmak için NOVA_SYNC_ALLOW_ANON=1 gerekir (yalnız yerel test).
+// GitHub girişi (isteğe bağlı): NOVA_SYNC_GITHUB_AUTH=1 ise istemci GitHub oturumunu kanıtlamak zorundadır
+// (Sec-WebSocket-Protocol: nova-ghauth.<base64url(github-token)>). Sunucu token'ı yalnız GET https://api.github.com/user ile doğrular,
+// yalnız SHA-256 özetini 5 dk önbelleğe alır; token ve kullanıcı adı diske/günlüğe yazılmaz. NOVA_SYNC_GITHUB_USERS=ad1,ad2 (isteğe bağlı) yalnız bu kullanıcılara izin verir.
+// GitHub modunda NOVA_SYNC_TOKEN de tanımlıysa ikisi birden gerekir.
 // Ek ayarlar (hepsi isteğe bağlı): NOVA_SYNC_ALLOWED_ORIGINS (virgülle ayrılmış Origin listesi; varsayılan: Origin'siz, file/null ve localhost),
 // NOVA_SYNC_MAX_CONNS, NOVA_SYNC_MAX_CONNS_PER_IP, NOVA_SYNC_MAX_ROOMS, NOVA_SYNC_ROOM_TTL_MS, NOVA_SYNC_TRUST_PROXY=1 (X-Forwarded-For).
 // İzleme: GET /metrics (Prometheus metni; Authorization: Bearer <token>), `server/deploy/status.sh` özetler. Veri yalnızca bellektedir; son bağlantı kapandıktan sonra oda silinir, istemciler dosya içeriğini yeniden gönderir.
 import http from 'node:http';
-import { timingSafeEqual } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { WebSocketServer } from 'ws';
 import * as Y from 'yjs';
 import * as syncProtocol from 'y-protocols/sync';
@@ -20,6 +24,11 @@ import * as decoding from 'lib0/decoding';
 const PORT = Number(process.env.PORT || 1234);
 const TOKEN = process.env.NOVA_SYNC_TOKEN || '';
 const ALLOW_ANON = process.env.NOVA_SYNC_ALLOW_ANON === '1';
+const GH_AUTH = process.env.NOVA_SYNC_GITHUB_AUTH === '1';
+const GH_USERS = (process.env.NOVA_SYNC_GITHUB_USERS || '').split(',').map((u) => u.trim().toLowerCase()).filter(Boolean);
+const GH_PREFIX = 'nova-ghauth.';
+const GH_OK_MS = 5 * 60_000;
+const GH_BAD_MS = 60_000;
 const MAX_ROOM_NAME = 512;
 const MAX_MESSAGE_BYTES = 5 * 1024 * 1024;
 const intEnv = (k, d) => { const n = Number(process.env[k]); return Number.isFinite(n) && n > 0 ? Math.floor(n) : d; };
@@ -36,8 +45,8 @@ const ALLOWED_ORIGINS = (process.env.NOVA_SYNC_ALLOWED_ORIGINS || '').split(',')
 const PROTOCOL = 'nova-sync';
 const AUTH_PREFIX = 'nova-auth.';
 
-if (!TOKEN && !ALLOW_ANON) {
-  console.error('NOVA_SYNC_TOKEN tanımlı değil. Güvenlik için sunucu başlatılmadı.');
+if (!TOKEN && !ALLOW_ANON && !GH_AUTH) {
+  console.error('NOVA_SYNC_TOKEN (ya da NOVA_SYNC_GITHUB_AUTH=1) tanımlı değil. Güvenlik için sunucu başlatılmadı.');
   process.exit(1);
 }
 
@@ -55,7 +64,7 @@ const messageAwareness = 1;
 const docs = new Map();
 
 function tokenOk(provided) {
-  if (!TOKEN) return ALLOW_ANON;
+  if (!TOKEN) return ALLOW_ANON || GH_AUTH;
   const a = Buffer.from(provided || '');
   const b = Buffer.from(TOKEN);
   return a.length === b.length && timingSafeEqual(a, b);
@@ -108,6 +117,42 @@ function extractToken(req, url) {
     }
   }
   return ALLOW_QUERY_TOKEN ? url.searchParams.get('token') : '';
+}
+
+function extractGithubToken(req) {
+  const protos = String(req.headers['sec-websocket-protocol'] || '').split(',').map((p) => p.trim());
+  for (const p of protos) {
+    if (p.startsWith(GH_PREFIX)) {
+      try { return Buffer.from(p.slice(GH_PREFIX.length), 'base64url').toString('utf8'); } catch { return ''; }
+    }
+  }
+  return '';
+}
+
+// GitHub token doğrulaması: yalnız /user çağrılır; sonuç token özetiyle kısa süre önbelleğe alınır (token saklanmaz).
+const ghCache = new Map(); // sha256(token) -> { ok, exp }
+setInterval(() => { const now = Date.now(); for (const [k, v] of ghCache) if (v.exp < now) ghCache.delete(k); }, 60_000).unref();
+async function githubOk(token) {
+  if (!token || token.length > 500 || !/^[\w.-]+$/.test(token)) return false;
+  const key = createHash('sha256').update(token).digest('hex');
+  const hit = ghCache.get(key);
+  if (hit && hit.exp > Date.now()) return hit.ok;
+  let ok = false;
+  try {
+    const r = await fetch('https://api.github.com/user', {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'novacode-sync-server' },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (r.ok) {
+      const j = await r.json();
+      const login = j && typeof j.login === 'string' ? j.login.toLowerCase() : '';
+      ok = !!login && (GH_USERS.length === 0 || GH_USERS.includes(login));
+    } else if (r.status !== 401 && r.status !== 403) {
+      return false; // GitHub geçici hatası: sonuç önbelleğe alınmaz
+    }
+  } catch { return false; }
+  if (ghCache.size < 5000) ghCache.set(key, { ok, exp: Date.now() + (ok ? GH_OK_MS : GH_BAD_MS) });
+  return ok;
 }
 
 function reject(socket, status) {
@@ -249,7 +294,7 @@ const wss = new WebSocketServer({
   handleProtocols: (protocols) => (protocols.has(PROTOCOL) ? PROTOCOL : false)
 });
 
-server.on('upgrade', (req, socket, head) => {
+server.on('upgrade', async (req, socket, head) => {
   socket.on('error', () => socket.destroy());
   try {
     const ip = clientIp(req);
@@ -261,6 +306,12 @@ server.on('upgrade', (req, socket, head) => {
       stats.rejects.auth += 1;
       return reject(socket, '401 Unauthorized');
     }
+    if (GH_AUTH && !(await githubOk(extractGithubToken(req)))) {
+      recordFailure(ip);
+      stats.rejects.auth += 1;
+      return reject(socket, '401 Unauthorized');
+    }
+    if (socket.destroyed) return;
     let room;
     try { room = decodeURIComponent(url.pathname.slice(1)); } catch { stats.rejects.badRequest += 1; return reject(socket, '400 Bad Request'); }
     // eslint-disable-next-line no-control-regex
@@ -315,5 +366,5 @@ server.on('upgrade', (req, socket, head) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`NovaCode sync server dinliyor: ws://localhost:${PORT}/<oda-kimliği>${TOKEN ? ' (token korumalı)' : ' (ANONİM — yalnız yerel test)'}`);
+  console.log(`NovaCode sync server dinliyor: ws://localhost:${PORT}/<oda-kimliği>${TOKEN ? ' (token korumalı)' : GH_AUTH ? ' (GitHub girişi zorunlu)' : ' (ANONİM — yalnız yerel test)'}`);
 });

@@ -25,6 +25,7 @@ Ayrıntılı bildirim: depodaki `PRIVACY.md`.
 - Güvenmediğin klasör kısıtlı modda açılır.
 - Uzak çalışma alanında sunucu parmak izi değişirse bağlantı reddedilir.
 - Ortak düzenleme için `wss://` zorunludur; sunucu kendi makinende çalışır.
+- Ortak düzenleme GitHub girişi ister: giriş yoksa bağlanmaz. GitHub erişim token'ı yalnız senin girdiğin sunucuya gider; sunucu (`NOVA_SYNC_GITHUB_AUTH=1`) token'ı yalnız GitHub'a doğrulatır, saklamaz. Sunucu işletmecisine güven gerekir.
 
 ## Rızaları geri alma
 Ayarlar → Güven ve rıza.

@@ -77,3 +77,8 @@ Out of scope: known, unfixed issues in third-party dependencies (please report u
 - CI fails the build on high-severity advisories (`npm audit --audit-level=high`); CodeQL and gitleaks run on every PR.
 - Every IPC channel is accepted only from the main frame of the main window or the Agents window (same app bundle) and the app's own address; cookie encryption is on in the packaged app and `NODE_OPTIONS` is ignored. Hardening settings are statically checked in CI; OSV-Scanner and Semgrep run regularly.
 - Direct pushes to `main` are not allowed; changes enter through pull requests (once the ruleset is active).
+
+## Ortak düzenleme kimlik doğrulaması / Collaboration authentication
+
+- TR: Ortak düzenleme GitHub girişi ister. GitHub erişim token'ı yalnız kullanıcının girdiği `wss://` (ya da yerel `ws://`) sunucuya WebSocket alt protokolüyle gider; renderer'da saklanmaz. Sunucu (`NOVA_SYNC_GITHUB_AUTH=1`) token'ı yalnız `api.github.com/user` ile doğrular, SHA-256 özetini 5 dk önbelleğe alır, token ve kullanıcı adını yazmaz. Sunucu işletmecisi token'ı görebilir; yalnız güvendiğin sunucuyu kullan.
+- EN: Collaboration requires GitHub sign-in. The GitHub access token goes only to the user-entered `wss://` (or local `ws://`) server via a WebSocket subprotocol and is not kept in the renderer. The server (`NOVA_SYNC_GITHUB_AUTH=1`) verifies it only via `api.github.com/user`, caches a SHA-256 digest for 5 minutes, and logs neither token nor username. The server operator can see the token; use only a server you trust.
