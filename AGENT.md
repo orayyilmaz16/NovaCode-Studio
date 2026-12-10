@@ -159,7 +159,7 @@ Kurallar:
 - `main` ruleset (PR zorunlu, `quality` check zorunlu, force push/silme yasak): PR #5 birleştikten sonra açılır.
 
 ## Durum
-- 11.12.2026 (120): PR çakışmaları için `scripts/sync-main.mjs` (`npm run sync:main`) + `scripts/tests/sync-main.test.cjs` + `docs/brain/actions/merge-conflicts.md`; `.gitattributes` LOG.md `merge=union`. Geçici depoda gerçek birleşme testi geçti; gerçek #422 benzeri çakışmada elle DENENMEDİ.
+- 11.12.2026 (120): PR çakışmaları için `scripts/sync-main.mjs` (`npm run sync:main`) + `scripts/tests/sync-main.test.cjs` + `docs/brain/actions/merge-conflicts.md`; `.gitattributes` LOG.md `merge=union`. Geçici depoda gerçek birleşme testi geçti; gerçek #422 benzeri çakışmada elle DENENMEDİ. Stop hook bağlandı: `auto-commit.mjs` `mergeMainInto` çakışmada temiz ağaçta `sync-main` çalıştırır (autocommit testine denetim eklendi).
 - 11.12.2026 (119): CI kırığı (#423): `electron-hardening` testi `mcp:openTokenPage` içindeki `shell.openExternal` öncesinde https denetimi bulamadı; `isTokenPage` izin listesi korunarak çağrı öncesine açık `protocol !== 'https:'` denetimi eklendi (`electron/mcp/mcp.cjs`). `npm test` geçti. CodeQL: `token-guides.test.cjs` adres denetimi alt dizeden `new URL().hostname` eşitliğine çevrildi.
 - 10.12.2026 (118): Özelleştirmeler > MCP sunucuları satırı artık `McpDetail` ayrıntı ekranını açıyor (`CustomizationsWindow.tsx`). tsc geçti; arayüzde elle DENENMEDİ.
 - 10.12.2026 (118): MCP sunucu ayrıntı paneli: `McpDetail.tsx` (6 sekme: Genel/Araçlar/Kaynaklar/İstemler/Güvenlik/Günlük), `uiTextMcpDetail.ts` (8 dil), `mx-*` CSS; `McpSettings.tsx` kartı sadeleşti (anahtarlar Güvenlik sekmesine taşındı). tsc temiz.
