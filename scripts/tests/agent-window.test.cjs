@@ -43,7 +43,7 @@ ok(/setShowRightPanel\(\(p\) => \(p === 'ai' \? null : p\)\)/.test(app), 'pencer
 ok(/<AgentWindow\s/.test(app) && /preferAgent/.test(app), 'pencere AIAssistant\'ı ajan modunda barındırır');
 ok(/id: 'agentWin'/.test(app), 'komut paletinde girdi var');
 ok(/label: t\('agentWinName'\)/.test(app) && /hdr-ai-label">\{t\('agentWinName'\)\}/.test(app), 'başlıktaki düğme ve komut adı seçili dile çevrilir (agentWinName, 8 dil)');
-ok(['tr','en','de','ru','ar','es','fr','az'].every((l) => new RegExp('agentWinName: \{[^}]*' + l + ': "[^"]+"').test(read('src/i18n/uiText.ts'))), 'agentWinName çekirdek sözlükte 8 dilde var');
+ok(['tr','en','de','ru','ar','es','fr','az'].every((l) => new RegExp('agentWinName: \\{[^}]*' + l + ': "[^"]+"').test(read('src/i18n/uiText.ts'))), 'agentWinName çekirdek sözlükte 8 dilde var');
 
 // ---------- CSS ----------
 const css = read('src/style.css');
