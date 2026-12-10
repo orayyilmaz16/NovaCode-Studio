@@ -137,6 +137,27 @@ export const MCP_TEXT = {
   mcpLogout: {
     tr: "Çıkış yap", en: "Sign out", de: "Abmelden", ru: "Выйти", ar: "تسجيل الخروج", es: "Cerrar sesión", fr: "Se déconnecter", az: "Çıxış et",
   },
+  mcpRemove: {
+    tr: "Listeden kaldır", en: "Remove from list", de: "Aus Liste entfernen", ru: "Убрать из списка", ar: "إزالة من القائمة", es: "Quitar de la lista", fr: "Retirer de la liste", az: "Siyahıdan çıxar",
+  },
+  mcpRemoveConfirm: {
+    tr: "Kaldırmak için tekrar bas", en: "Click again to remove", de: "Zum Entfernen erneut klicken", ru: "Нажми ещё раз, чтобы убрать", ar: "اضغط مرة أخرى للإزالة", es: "Pulsa de nuevo para quitar", fr: "Clique encore pour retirer", az: "Çıxarmaq üçün yenidən bas",
+  },
+  mcpRemoveOff: {
+    tr: "Bağlı olmayanları kaldır", en: "Remove unconnected", de: "Nicht verbundene entfernen", ru: "Убрать неподключённые", ar: "إزالة غير المتصلة", es: "Quitar los no conectados", fr: "Retirer les non connectés", az: "Qoşulmayanları çıxar",
+  },
+  mcpRemoveOffConfirm: {
+    tr: "{n} sunucu yapılandırmadan silinecek (giriş bilgileri de kapatılır). Eklemek için yeniden kurman gerekir. Devam edilsin mi?", en: "{n} servers will be deleted from the configuration (sign-ins are closed too). You would have to add them again. Continue?", de: "{n} Server werden aus der Konfiguration gelöscht (Anmeldungen werden ebenfalls beendet). Du müsstest sie neu hinzufügen. Fortfahren?", ru: "{n} серверов будут удалены из конфигурации (входы тоже закрываются). Чтобы вернуть, придётся добавить заново. Продолжить?", ar: "سيتم حذف {n} خوادم من الإعدادات (وتُغلق جلسات الدخول أيضًا). ستحتاج إلى إضافتها من جديد. هل تتابع؟", es: "Se eliminarán {n} servidores de la configuración (también se cierran las sesiones). Tendrías que añadirlos de nuevo. ¿Continuar?", fr: "{n} serveurs seront supprimés de la configuration (les connexions sont aussi fermées). Il faudra les rajouter. Continuer ?", az: "{n} server konfiqurasiyadan silinəcək (girişlər də bağlanır). Yenidən əlavə etməli olacaqsan. Davam edilsin?",
+  },
+  mcpRemoved: {
+    tr: "Kaldırıldı", en: "Removed", de: "Entfernt", ru: "Убрано", ar: "تمت الإزالة", es: "Quitado", fr: "Retiré", az: "Çıxarıldı",
+  },
+  mcpRemoveNone: {
+    tr: "Kaldırılacak bağlı olmayan sunucu yok", en: "No unconnected servers to remove", de: "Keine nicht verbundenen Server zu entfernen", ru: "Нет неподключённых серверов для удаления", ar: "لا توجد خوادم غير متصلة للإزالة", es: "No hay servidores no conectados que quitar", fr: "Aucun serveur non connecté à retirer", az: "Çıxarılacaq qoşulmamış server yoxdur",
+  },
+  mcpRemoveFail: {
+    tr: "Kaldırılamadı", en: "Could not remove", de: "Entfernen fehlgeschlagen", ru: "Не удалось убрать", ar: "تعذرت الإزالة", es: "No se pudo quitar", fr: "Retrait impossible", az: "Çıxarmaq alınmadı",
+  },
   mcpAuthHint: {
     tr: "Bu sunucu oturum ister. «Giriş yap» tarayıcını açar; token şifreli saklanır ve arayüze verilmez.", en: "This server needs sign-in. “Sign in” opens your browser; the token is stored encrypted and never shown in the UI.", de: "Dieser Server verlangt eine Anmeldung. „Anmelden“ öffnet deinen Browser; das Token wird verschlüsselt gespeichert und nie in der UI angezeigt.", ru: "Сервер требует вход. «Войти» открывает браузер; токен хранится в зашифрованном виде и не показывается в интерфейсе.", ar: "يتطلب هذا الخادم تسجيل الدخول. يفتح «تسجيل الدخول» المتصفح؛ يُخزَّن الرمز مشفرًا ولا يظهر في الواجهة.", es: "Este servidor pide iniciar sesión. «Iniciar sesión» abre tu navegador; el token se guarda cifrado y no se muestra en la interfaz.", fr: "Ce serveur demande une connexion. « Se connecter » ouvre ton navigateur ; le jeton est stocké chiffré et jamais affiché.", az: "Bu server giriş tələb edir. “Daxil ol” brauzerini açır; token şifrələnmiş saxlanır və interfeysdə göstərilmir.",
   },

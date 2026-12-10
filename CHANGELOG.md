@@ -4,6 +4,7 @@
 
 ### tr
 
+- [feat] **MCP listesinden sunucu kaldırma:** Sol MCP listesinde her kendi eklediğin sunucunun yanında çöp kutusu düğmesi var (ilk tık "Kaldırmak için tekrar bas" der, ikinci tık siler). Listenin altındaki "Bağlı olmayanları kaldır" hata veren, girişi bekleyen ve duran sunucuları tek seferde, onay sorarak siler. Ayarlar > MCP'de her sunucu kartında "Listeden kaldır" ve bölüm başında aynı toplu düğme de var. Sunucu durdurulur, oturumu kapatılır ve `mcp.json`'dan çıkarılır; çalışma alanı sunucularına dokunulmaz.
 - [fix] **Ortak düzenleme sunucu adresi daha sıkı doğrulanır:** `kullanici:parola@sunucu` biçimli adresler artık reddedilir; oturum kanıtı yalnız `wss://` ya da yerel `ws://` adreslerine ve yalnız GitHub modundaki sunucuya istenir.
 - [fix] **Giriş hatası artık görünür:** Sol MCP listesinde ya da Bağlayıcılar penceresinde "Giriş yap" başarısız olursa (tarayıcı kapatıldı, izin verilmedi) satırda açıklayıcı hata çıkar, tekrar deneyebilirsin.
 - [fix] **"Başlarken" adımı girişsiz sunucuyu saymaz:** "MCP sunucusu bağla" adımı yalnız gerçekten bağlı (girişi yapılmış) bir sunucu varken tamamlanır. Sol listede sunucu adı katalogdaki gibi görünür (Supabase).
@@ -25,6 +26,7 @@
 
 ### en
 
+- [feat] **Remove servers from the MCP list:** every server you added in the left MCP list now has a trash button (the first click says "Click again to remove", the second deletes). "Remove unconnected" under the list deletes failing, sign-in-pending and stopped servers in one go, after a confirmation. Settings > MCP has a "Remove from list" button on each server card and the same bulk button at the top of the section. The server is stopped, signed out and removed from `mcp.json`; workspace servers are left alone.
 - [fix] **Collaboration server address is validated more strictly:** addresses of the form `user:password@server` are now rejected; the session proof is requested only for `wss://` or local `ws://` addresses and only from a server in GitHub mode.
 - [fix] **Sign-in failures are now visible:** If "Sign in" fails in the side MCP list or the Connectors window (browser closed, access not granted) the row shows a clear error and you can try again.
 - [fix] **"Getting started" ignores signed-out servers:** The "Connect an MCP server" step completes only when a server is truly connected (signed in). The side list shows the catalog name (Supabase).

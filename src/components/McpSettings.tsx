@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronDown, Copy, LogIn, LogOut, Play, RotateCw, ShieldCheck, ShieldOff, Square } from 'lucide-react';
+import { ChevronDown, Copy, LogIn, LogOut, Play, RotateCw, ShieldCheck, ShieldOff, Square, Trash2 } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextMcp';
 import type { McpHostStatus, McpServerInfo } from '../types';
 import { expandTemplate, templateVars } from '../services/mcpTemplate';
+import { isNotConnected, isRemovable, removeMcpServers } from '../services/mcpRemove';
 
 const tk = (key: string) => t(key as TextKey);
 const SAMPLE = {
@@ -31,8 +32,9 @@ const TemplateRow: React.FC<{ tpl: string; name: string; onRead: (uri: string) =
   );
 };
 
-const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }> = ({ s, index, gaveUp }) => {
+const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean; onRemoved: () => void }> = ({ s, index, gaveUp, onRemoved }) => {
   const api = window.electronAPI?.mcp;
+  const [rmArm, setRmArm] = useState(false);
   const [open, setOpen] = useState(false);
   const [logs, setLogs] = useState<Log[]>([]);
   const [busy, setBusy] = useState(false);
@@ -126,6 +128,15 @@ const ServerCard: React.FC<{ s: McpServerInfo; index: number; gaveUp: boolean }>
           {running && <button className={btn} disabled={busy} onClick={() => run(() => api!.restart(s.id))}><RotateCw size={13} />{tk('mcpRestart')}</button>}
           {running && <button className={btn} disabled={busy} onClick={() => run(() => api!.stop(s.id))}><Square size={12} />{tk('mcpStop')}</button>}
           {s.source === 'workspace' && s.trusted && <button className={btn} disabled={busy} onClick={() => run(() => api!.trust(s.id, false))} title={tk('mcpRevoke')} aria-label={tk('mcpRevoke')}><ShieldOff size={13} /></button>}
+          {isRemovable(s) && (
+            <button
+              className={`${btn} ${rmArm ? 'border-rose-400/60 text-rose-200' : ''}`}
+              disabled={busy}
+              onBlur={() => setRmArm(false)}
+              title={tk('mcpRemove')}
+              onClick={() => { if (!rmArm) { setRmArm(true); return; } setRmArm(false); void run(async () => { if (await removeMcpServers([s])) onRemoved(); }); }}
+            ><Trash2 size={13} />{rmArm ? tk('mcpRemoveConfirm') : tk('mcpRemove')}</button>
+          )}
           <button className="icon-btn w-7! h-7!" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={tk('mcpLogs')} title={tk('mcpLogs')}>
             <ChevronDown size={14} className="transition-transform" style={{ transform: open ? 'rotate(180deg)' : undefined }} />
           </button>
@@ -292,6 +303,14 @@ export const McpSettings: React.FC = () => {
     const r = await api.saveConfig(text);
     if (r.ok) { flash(true, tk('mcpSaved')); await load(); } else flash(false, `${tk('mcpInvalid')}: ${r.errors.map((e) => `${e.name || '-'} (${e.error})`).join(', ')}`);
   };
+  const offList = servers.filter((s) => isRemovable(s) && isNotConnected(s));
+  const removeOff = async () => {
+    if (offList.length === 0) { flash(false, tk('mcpRemoveNone')); return; }
+    if (!window.confirm(tk('mcpRemoveOffConfirm').replace('{n}', String(offList.length)))) return;
+    const n = await removeMcpServers(offList);
+    await load();
+    flash(n > 0, n > 0 ? `${tk('mcpRemoved')} (${n})` : tk('mcpRemoveFail'));
+  };
   const copyReport = async () => { await navigator.clipboard.writeText(await api.report()); flash(true, tk('mcpCopied')); };
   const btn = 'motion-press settings-chip h-7 px-3 rounded-md border border-nv-border text-[12px] text-zinc-300 inline-flex items-center gap-1.5';
 
@@ -304,7 +323,13 @@ export const McpSettings: React.FC = () => {
         {servers.length === 0 ? (
           <p className="text-[12.5px] text-zinc-500 rounded-lg border border-dashed border-nv-border px-4 py-5">{tk('mcpNone')}</p>
         ) : (
-          <div className="space-y-2">{servers.map((s, i) => <ServerCard key={s.id} s={s} index={i} gaveUp={!!gaveUp[s.id]} />)}</div>
+          <div className="space-y-2">{servers.map((s, i) => <ServerCard key={s.id} s={s} index={i} gaveUp={!!gaveUp[s.id]} onRemoved={() => { flash(true, tk('mcpRemoved')); void load(); }} />)}</div>
+        )}
+        {offList.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <button className={btn} onClick={() => void removeOff()}><Trash2 size={12} />{tk('mcpRemoveOff')} ({offList.length})</button>
+            {msg && <span className={`settings-count text-[12px] ${msg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>{msg.text}</span>}
+          </div>
         )}
         {cfgErrors.length > 0 && (
           <p className="mt-2 text-[11.5px] text-rose-300">{tk('mcpInvalid')}: {cfgErrors.map((e) => `${e.name || e.source} (${e.error})`).join(', ')}</p>

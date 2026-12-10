@@ -91,4 +91,6 @@ Bağlı sayılma: `isLinked` = durum `ready` VE (OAuth yok / `signedIn` / belirt
 
 - 10.12.2026: Girişsiz (OAuth) MCP "bağlı" sayılmaz; tek kural `isMcpLinked` (mcpSummary.ts), nokta rengi `mcpDotState`, katalog logosu `McpBrandMark`.
 
+- 10.12.2026: Sunucu kaldırma: `src/services/mcpRemove.ts` (`removeMcpServers`: çıkış + durdur + `removeServer` ile tek `saveConfig`; yalnız `source === 'user'`, `isRemovable`; `isNotConnected` = hazır ve girişi tamam değil). Arayüz: sol liste (`AgentWindow.tsx`) satır başına çöp kutusu (iki tık onay) + "Bağlı olmayanları kaldır" (`window.confirm`), Ayarlar > MCP (`McpSettings.tsx`) kart düğmesi + toplu düğme. Metinler `uiTextMcp.ts` (`mcpRemove*`, 8 dil). Çalışma alanı sunucuları silinmez (dosyası proje içinde). Veri: yalnız yerel yapılandırma değişir, dışarı veri gitmez.
+
 - 10.12.2026: Katalog: Atlassian (`/v1/mcp`) ve Asana (`/v2/mcp`; eski `/sse` 410 Gone) eklendi. Sunucu GitHub girişi testi: `syncserver-github.test.cjs`.

@@ -112,7 +112,7 @@
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 420 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 653 |
+| `src/components/AgentWindow.tsx` | 683 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -154,7 +154,7 @@
 | `src/components/McpAskDialog.tsx` | 104 |
 | `src/components/McpBrandMark.tsx` | 14 |
 | `src/components/McpPanel.tsx` | 138 |
-| `src/components/McpSettings.tsx` | 338 |
+| `src/components/McpSettings.tsx` | 363 |
 | `src/components/McpWindow.tsx` | 38 |
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
@@ -235,6 +235,7 @@
 | `src/services/lineDiff.ts` | 71 |
 | `src/services/lspClient.ts` | 213 |
 | `src/services/lspStore.ts` | 34 |
+| `src/services/mcpRemove.ts` | 33 |
 | `src/services/mcpStore.ts` | 32 |
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
@@ -285,7 +286,7 @@
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDev.ts` | 580 |
 | `src/i18n/uiTextHabits.ts` | 234 |
-| `src/i18n/uiTextMcp.ts` | 300 |
+| `src/i18n/uiTextMcp.ts` | 321 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTheme.ts` | 1364 |

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 10.12.2026 07:35 · main
+<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/settings|settings]], [[actions/i18n|i18n]]
+- Kod (4): `src/components/AgentWindow.tsx`, `src/components/McpSettings.tsx`, `src/i18n/uiTextMcp.ts`, `src/services/mcpRemove.ts`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
+- Durum: ⚠ eksik belge: README.md; docs/wiki/
+
 ## 10.12.2026 07:28 · auto/20261209-094923
 <!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
 - Alan: [[actions/testing|testing]]
@@ -275,10 +282,3 @@
 - Kod (5): `scripts/tests/agent-window.test.cjs`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/components/RailSection.tsx`, `src/style.css`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/motion.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ⚠ eksik belge: README.md
-
-## 08.12.2026 20:45 · auto/20261207-092529
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRTaWRlUGFuZXMu -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/motion|motion]]
-- Kod (3): `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/style.css`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/motion.md`
-- Durum: ✓ belgelendi

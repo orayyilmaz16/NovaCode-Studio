@@ -2,7 +2,7 @@ import { setActiveRepo } from '../services/agentActiveRepo';
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
   Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, PlugZap,
-  RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, X,
+  RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, Trash2, X,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -25,7 +25,8 @@ const McpWindow = lazy(() => import('./McpWindow').then((m) => ({ default: m.Mcp
 const CustomizationsWindow = lazy(() => import('./CustomizationsWindow').then((m) => ({ default: m.CustomizationsWindow })));
 import { getAutomations, subscribeAutomations } from '../services/agentAutomations';
 import { ConnectorsIcon } from './ConnectorsIcon';
-import { t } from '../i18n/uiText';
+import { t, type TextKey } from '../i18n/uiText';
+import '../i18n/uiTextMcp';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextCustom';
 import '../i18n/uiTextAi';
@@ -33,6 +34,7 @@ import '../i18n/uiTextConnectors';
 import { useSettingValue } from '../services/SettingsContext';
 import { getMcpServers, refreshMcp, subscribeMcp, mcpAvailable } from '../services/mcpStore';
 import { isMcpLinked, mcpDotState } from '../services/mcpSummary';
+import { isNotConnected, isRemovable, removeMcpServers } from '../services/mcpRemove';
 import { McpBrandMark } from './McpBrandMark';
 import { mcpDisplayName } from '../services/connectorCatalog';
 import { loadSessions, type AiSession } from '../services/aiClient';
@@ -344,6 +346,24 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     setSignErr((m) => { const c = { ...m }; delete c[id]; return c; });
     void api.login(id).then((r) => { if (!r.ok) setSignErr((m) => ({ ...m, [id]: true })); }).catch(() => setSignErr((m) => ({ ...m, [id]: true }))).then(() => refreshMcp()).catch(() => undefined).finally(() => setSigning((m) => { const c = { ...m }; delete c[id]; return c; }));
   };
+  // Listeden kaldırma: tek tık "emin misin" durumuna alır, ikinci tık siler (yalnız kullanıcı yapılandırmasındaki sunucular)
+  const tm = (k: string) => t(k as TextKey);
+  const [rmArm, setRmArm] = useState<string | null>(null);
+  const [rmBusy, setRmBusy] = useState(false);
+  const removeOne = (s: (typeof servers)[number]) => {
+    if (rmBusy) return;
+    if (rmArm !== s.id) { setRmArm(s.id); return; }
+    setRmArm(null); setRmBusy(true);
+    void removeMcpServers([s]).catch(() => 0).finally(() => setRmBusy(false));
+  };
+  const removeOff = () => {
+    const list = servers.filter((s) => isRemovable(s) && isNotConnected(s));
+    if (rmBusy || list.length === 0) return;
+    if (!window.confirm(tm('mcpRemoveOffConfirm').replace('{n}', String(list.length)))) return;
+    setRmBusy(true);
+    void removeMcpServers(list).catch(() => 0).finally(() => setRmBusy(false));
+  };
+  const offCount = servers.filter((s) => isRemovable(s) && isNotConnected(s)).length;
   const newChat = () => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-new')); };
   const openChat = (id: string) => { afterNav(); setView('chat'); window.dispatchEvent(new CustomEvent('nova:ai-open', { detail: id })); };
 
@@ -506,10 +526,20 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                           {s.state === 'stopped' ? <Play size={12} /> : <RotateCw size={12} />}
                         </button>
                       )}
+                      {isRemovable(s) && (
+                        <button type="button" disabled={rmBusy} onClick={() => removeOne(s)} onBlur={() => setRmArm((a) => (a === s.id ? null : a))} title={rmArm === s.id ? tm('mcpRemoveConfirm') : tm('mcpRemove')} aria-label={rmArm === s.id ? tm('mcpRemoveConfirm') : tm('mcpRemove')} className={`h-6 shrink-0 flex items-center justify-center gap-1 rounded text-[11px] motion-press disabled:opacity-50 ${rmArm === s.id ? 'px-1.5 bg-rose-500/25 text-rose-100 hover:bg-rose-500/35' : 'size-6 text-zinc-500 hover:bg-white/10 hover:text-rose-300'}`}>
+                          <Trash2 size={12} />{rmArm === s.id ? tm('mcpRemoveConfirm') : null}
+                        </button>
+                      )}
                     </li>
                     {signErr[s.id] && <li role="alert" className="ps-8 pe-2 pb-1 text-[11px] leading-snug text-rose-300">{t('cnSignInFail')}</li>}
                     </Fragment>
                   ))}
+                  {offCount > 0 && (
+                    <li className="ps-8 pe-1 py-0.5">
+                      <button type="button" disabled={rmBusy} onClick={removeOff} className="h-6 inline-flex items-center gap-1.5 rounded-md px-2 text-[11.5px] text-zinc-400 hover:bg-white/[0.06] hover:text-rose-300 disabled:opacity-50 motion-press"><Trash2 size={12} />{tm('mcpRemoveOff')} <span className="tabular-nums text-zinc-500">{offCount}</span></button>
+                    </li>
+                  )}
                 </ul>
               </div>
               <button type="button" onClick={() => close(onOpenSettings)} className={navBtn}><Settings size={14} className="text-zinc-500" />{t('agentWinSettings')}</button>
