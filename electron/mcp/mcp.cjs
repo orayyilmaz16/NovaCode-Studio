@@ -143,7 +143,7 @@ class McpManager extends EventEmitter {
       disabled: s.def.disabled, trusted: this.isTrusted(s.def), state: s.state, error: s.error, info: s.info,
       tools: s.tools.map((t) => ({ name: t.name, title: t.title, description: t.description, readOnly: t.readOnly, destructive: t.destructive })),
       resources: s.resources, templates: s.templates, prompts: s.prompts, oauth: !!s.def.oauth, signedIn: !!s.signedIn, authHeader: Object.keys(s.def.headers || {}).some((k) => k.toLowerCase() === 'authorization'), canSubscribe: !!(s.caps && s.caps.resources && s.caps.resources.subscribe), sampling: !!s.def.sampling, elicitation: !!s.def.elicitation, allowPrivate: !!s.def.allowPrivate, sse: !!s.def.sse,
-      attempt: s.attempt
+      attempt: s.attempt, stage: s.stage || ''
     }));
   }
 
@@ -329,13 +329,15 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleV
   });
   // Soru/form penceresi (elicitation ve ${input:…}): yanıt mcp:answer ile gelir; 5 dk içinde yanıt yoksa iptal sayılır. En çok 5 bekleyen.
   const asks = new Map();
+  const askServer = new Map(); // aid → sunucu adı (bağlanma iptalinde o sunucunun bekleyen sorusunu kapatmak için)
   const promptUi = (info) => new Promise((resolve) => {
     const w = getWindow();
     if (!w || w.isDestroyed() || asks.size >= 5) return resolve(null);
     const aid = crypto.randomBytes(8).toString('hex');
     const timer = setTimeout(() => { asks.delete(aid); send('mcp:event', { type: 'prompt-end', id: aid }); resolve(null); }, ELICIT.promptMs);
     if (timer.unref) timer.unref();
-    asks.set(aid, (ans) => { clearTimeout(timer); asks.delete(aid); resolve(ans); });
+    askServer.set(aid, String(info.server || ''));
+    asks.set(aid, (ans) => { clearTimeout(timer); asks.delete(aid); askServer.delete(aid); resolve(ans); });
     send('mcp:event', { type: 'prompt', id: aid, kind: String(info.kind), server: String(info.server || '').slice(0, 80), message: String(info.message || '').slice(0, 1000), fields: (Array.isArray(info.fields) ? info.fields : []).slice(0, ELICIT.maxFields) });
   });
   const mgr = new McpManager({ userDir, getRoot, oauth, approve: approveUi, sample, prompt: promptUi, sampleVision });
@@ -359,6 +361,22 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleV
   ipcMain.handle('mcp:openTokenPage', async (_e, url) => {
     if (!isTokenPage(url)) return { ok: false };
     try { await require('electron').shell.openExternal(url); return { ok: true }; } catch { return { ok: false }; }
+  });
+  // Sağlık testi: bağlı sunucuya tools/list gönderir, yanıt süresini ölçer (veri değiştirmez)
+  ipcMain.handle('mcp:test', async (_e, sid) => {
+    const s = mgr.servers.get(id(sid));
+    if (!s || s.state !== 'ready') return { ok: false, error: 'notready' };
+    const t0 = Date.now();
+    try { await s.request('tools/list', undefined, { timeoutMs: 15000 }); return { ok: true, ms: Date.now() - t0, tools: s.tools.length }; }
+    catch (e) { return { ok: false, error: scrub(e && e.message || e, s.secrets()).slice(0, 200) }; }
+  });
+  // Bağlanmayı iptal: sunucunun bekleyen anahtar/form sorusu kapatılır (reddedilmiş sayılır) ve sunucu durdurulur
+  ipcMain.handle('mcp:cancel', (_e, sid) => {
+    const s = mgr.servers.get(id(sid));
+    if (!s) return { ok: false };
+    for (const [aid, name] of [...askServer]) if (name === s.def.name) { const f = asks.get(aid); if (f) f(null); send('mcp:event', { type: 'prompt-end', id: aid }); }
+    mgr.stop(s.def.id);
+    return { ok: true };
   });
   ipcMain.handle('mcp:answer', (_e, aid, ans) => {
     const f = asks.get(String(aid));

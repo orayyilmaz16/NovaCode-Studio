@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, ExternalLink, KeyRound, Loader2, Plug, Plus, RotateCw, Search, Unplug, X } from 'lucide-react';
+import { Activity, Check, ExternalLink, KeyRound, Loader2, Plug, Plus, RotateCw, Search, Unplug, X } from 'lucide-react';
 import { t, getUiLang, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextConnectors';
@@ -8,7 +8,8 @@ import '../i18n/uiTextMcp';
 import { TokenGuideBody } from './TokenGuideBody';
 import { getMcpServers, refreshMcp, subscribeMcp } from '../services/mcpStore';
 import { CONNECTORS, CONN_CATS, type ConnCat } from '../services/connectorCatalog';
-import { addMany, addServer, removeServer, NAME_RE } from '../services/connectorConfig';
+import { addMany, addServer, NAME_RE } from '../services/connectorConfig';
+import { removeMcpServers } from '../services/mcpRemove';
 import { BRANDS, githubAvatar } from '../services/brandIcons';
 import { ConnectorsIcon } from './ConnectorsIcon';
 import type { McpMarketPlugin, McpPluginScan, McpServerInfo } from '../types';
@@ -114,6 +115,13 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
   const pshown = (list ?? []).filter((p) => (pcat === 'all' || p.category === pcat) && (!needle || `${p.name} ${p.description}`.toLowerCase().includes(needle)));
 
   const [unArm, setUnArm] = useState<string | null>(null);
+  const [testRes, setTestRes] = useState<Record<string, 'loading' | { ok: boolean; ms?: number; tools?: number }>>({});
+  const runTest = async (sv: McpServerInfo) => {
+    if (!api || testRes[sv.id] === 'loading') return;
+    setTestRes((m) => ({ ...m, [sv.id]: 'loading' }));
+    const r = await api.test(sv.id).catch(() => ({ ok: false } as { ok: boolean; ms?: number; tools?: number }));
+    setTestRes((m) => ({ ...m, [sv.id]: r }));
+  };
   const setB = (k: string, v: boolean) => setBusy((b) => ({ ...b, [k]: v }));
   const setE = (k: string, v: string) => setErrs((e) => { const n = { ...e }; if (v) n[k] = v; else delete n[k]; return n; });
 
@@ -138,14 +146,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
   const disconnect = async (s: McpServerInfo) => {
     if (!api || busy[s.name]) return;
     setB(s.name, true); setE(s.name, '');
-    try {
-      if (s.signedIn) await api.logout(s.id).catch(() => undefined);
-      await api.stop(s.id).catch(() => undefined);
-      const cfg = await api.getConfig();
-      const r = removeServer(cfg.text, s.name);
-      if (r.ok) await api.saveConfig(r.text);
-      await refreshMcp();
-    } finally { setB(s.name, false); }
+    try { await removeMcpServers([s]); } finally { setB(s.name, false); } // çıkış + durdur + yapılandırmadan sil; 8 sn "Geri al" teklifi açılır
   };
   const retry = async (s: McpServerInfo) => { setB(s.name, true); setE(s.name, ''); try { await api?.restart(s.id); await refreshMcp(); } finally { setB(s.name, false); } };
   const signIn = async (s: McpServerInfo) => { setB(s.name, true); setE(s.name, ''); try { const r = await api?.login(s.id); if (r && !r.ok) setE(s.name, t('cnSignInFail')); await refreshMcp(); } catch { setE(s.name, t('cnSignInFail')); } finally { setB(s.name, false); } };
@@ -198,7 +199,15 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
   const action = (c: Card) => {
     const s = c.server; const b = !!busy[c.key];
     const base = 'h-8 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md px-3 text-[12px] motion-press disabled:opacity-60';
-    if (b || s?.state === 'starting') return <button type="button" disabled className={`${base} bg-white/[0.06] text-zinc-300`}><Loader2 size={12} className="animate-spin" />{t('cnConnecting')}</button>;
+    if (b || s?.state === 'starting') {
+      const stageKey = s?.stage === 'input' ? 'mcpStageInput' : s?.stage === 'tools' ? 'mcpStageTools' : s?.stage === 'connect' ? 'mcpStageConnect' : 'cnConnecting';
+      return (
+        <>
+          <button type="button" disabled className={`${base} min-w-0 max-w-full bg-white/[0.06] text-zinc-300`}><Loader2 size={12} className="shrink-0 animate-spin" /><span className="min-w-0 truncate">{t(stageKey as TextKey)}</span></button>
+          {s && <button type="button" onClick={() => void api?.cancel(s.id)} className={`${base} bg-white/[0.08] text-zinc-200 hover:bg-white/[0.14]`}>{t('mcpCancelConnect' as TextKey)}</button>}
+        </>
+      );
+    }
     if (!s) return <button type="button" onClick={() => void connect(c.key, c.url, c.token)} className={`${base} bg-indigo-500/25 text-indigo-100 hover:bg-indigo-500/35`}><Plug size={12} />{t('cnConnect')}</button>;
     if (needsLogin(s, c.token)) return <button type="button" onClick={() => void signIn(s)} className={`${base} bg-indigo-500/25 text-indigo-100 hover:bg-indigo-500/35`}>{t('cnSignIn')}</button>;
     if (s.state === 'error' || s.state === 'stopped') return <button type="button" onClick={() => void retry(s)} className={`${base} bg-white/[0.08] text-zinc-200 hover:bg-white/[0.14]`}><RotateCw size={12} />{t('cnRetry')}</button>;
@@ -214,7 +223,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
       </div>
     </div>
   ) : null;
-  const cardErr = (c: Card) => (errs[c.key] || c.server?.state === 'error') ? <p role="alert" className="text-[11.5px] text-rose-300 break-words">{errs[c.key] || c.server?.error || t('cnErrFail')}</p> : null;
+  const cardErr = (c: Card) => (errs[c.key] || c.server?.state === 'error') ? <p role="alert" className="text-[11.5px] text-rose-300 break-words">{errs[c.key] || (c.server?.error?.startsWith('belirteç reddedildi') ? t('mcpTokenRejected' as TextKey) : c.server?.error) || t('cnErrFail')}</p> : null;
 
   const selCard = sel ? cards.find((c) => c.key === sel) : undefined;
   const side = 'cn-chip w-full h-8 px-2.5 flex items-center gap-2 rounded-lg text-[12.5px] text-start motion-press';
@@ -279,6 +288,17 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
                   <div className="min-w-0"><h3 className="truncate text-[18px] font-medium text-zinc-100" dir="ltr">{selCard.name}</h3><div className="text-[12px] text-zinc-500">{t(CAT_KEY[selCard.cat])}</div></div></div>
                 <div><div className="mb-1 text-[11px] uppercase tracking-wide text-zinc-500">{t('cnAbout')}</div><p className="break-words text-[13px] leading-relaxed text-zinc-300" dir={selCard.cat === 'custom' ? 'ltr' : undefined}>{selCard.about}</p></div>
                 <div><div className="mb-1 text-[11px] uppercase tracking-wide text-zinc-500">{t('cnServer')}</div><p className="break-all text-[12px] text-zinc-400" dir="ltr">{selCard.url}</p></div>
+                {isLinked(selCard.server, selCard.token) && selCard.server && (
+                  <div className="space-y-1.5">
+                    {selCard.server.info?.name && <p className="break-words text-[11.5px] text-zinc-500" dir="ltr">{t('mcpServerReports' as TextKey)}: {selCard.server.info.name} {selCard.server.info.version}</p>}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button type="button" disabled={testRes[selCard.server.id] === 'loading'} onClick={() => void runTest(selCard.server!)} className="min-h-8 inline-flex items-center gap-1.5 rounded-md bg-white/[0.08] px-3 text-[12px] text-zinc-200 hover:bg-white/[0.14] disabled:opacity-60 motion-press">{testRes[selCard.server.id] === 'loading' ? <Loader2 size={12} className="animate-spin" /> : <Activity size={12} />}{t((testRes[selCard.server.id] === 'loading' ? 'mcpTesting' : 'mcpTest') as TextKey)}</button>
+                      {(() => { const r = testRes[selCard.server!.id]; if (!r || r === 'loading') return null; return r.ok ? <span role="status" className="text-[12px] text-emerald-300">{t('mcpTestOk' as TextKey).replace('{ms}', String(r.ms ?? 0)).replace('{n}', String(r.tools ?? 0))}{(r.ms ?? 0) > 2000 ? <span className="block text-amber-300">{t('mcpTestSlow' as TextKey)}</span> : null}</span> : <span role="alert" className="text-[12px] text-rose-300">{t('mcpTestFail' as TextKey)}</span>; })()}
+                    </div>
+                  </div>
+                )}
+                <p className="break-words text-[11.5px] leading-snug text-zinc-500">{t('mcpDataNote' as TextKey).replace('{name}', selCard.name)}</p>
+                {selCard.key === 'supabase' && <p className="break-words rounded-lg border border-amber-400/25 bg-amber-500/[0.07] p-2.5 text-[11.5px] leading-snug text-amber-200">{t('mcpSelfHostSupabase' as TextKey)}</p>}
                 <div><div className="mb-1.5 text-[11px] uppercase tracking-wide text-zinc-500">{t('cnToolsTitle')}</div>
                   {isLinked(selCard.server, selCard.token) && selCard.server && selCard.server.tools.length > 0
                     ? <ul className="flex flex-wrap gap-1.5">{selCard.server.tools.map((tl) => <li key={tl.name} className="rounded-md bg-white/[0.06] px-2 py-1 text-[11.5px] text-zinc-300" dir="ltr">{tl.name}</li>)}</ul>

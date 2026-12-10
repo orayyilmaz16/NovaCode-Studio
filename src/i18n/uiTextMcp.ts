@@ -152,6 +152,57 @@ export const MCP_TEXT = {
   mcpRemoveFail: {
     tr: "Kaldırılamadı", en: "Could not remove", de: "Entfernen fehlgeschlagen", ru: "Не удалось убрать", ar: "تعذرت الإزالة", es: "No se pudo quitar", fr: "Retrait impossible", az: "Çıxarmaq alınmadı",
   },
+  mcpStageInput: {
+    tr: "Anahtar bekleniyor…", en: "Waiting for key…", de: "Warte auf Schlüssel…", ru: "Ожидание ключа…", ar: "بانتظار المفتاح…", es: "Esperando la clave…", fr: "En attente de la clé…", az: "Açar gözlənilir…",
+  },
+  mcpStageConnect: {
+    tr: "Sunucuya bağlanılıyor…", en: "Connecting to server…", de: "Verbinde mit Server…", ru: "Подключение к серверу…", ar: "جارٍ الاتصال بالخادم…", es: "Conectando al servidor…", fr: "Connexion au serveur…", az: "Serverə qoşulur…",
+  },
+  mcpStageTools: {
+    tr: "Araçlar alınıyor…", en: "Loading tools…", de: "Lade Werkzeuge…", ru: "Загрузка инструментов…", ar: "جارٍ تحميل الأدوات…", es: "Cargando herramientas…", fr: "Chargement des outils…", az: "Alətlər yüklənir…",
+  },
+  mcpCancelConnect: {
+    tr: "İptal", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Ləğv et",
+  },
+  mcpUndo: {
+    tr: "Geri al", en: "Undo", de: "Rückgängig", ru: "Отменить", ar: "تراجع", es: "Deshacer", fr: "Annuler", az: "Geri al",
+  },
+  mcpUndoOne: {
+    tr: "{name} kaldırıldı", en: "{name} removed", de: "{name} entfernt", ru: "{name} убран", ar: "تمت إزالة {name}", es: "{name} quitado", fr: "{name} retiré", az: "{name} çıxarıldı",
+  },
+  mcpUndoMany: {
+    tr: "{n} sunucu kaldırıldı", en: "{n} servers removed", de: "{n} Server entfernt", ru: "Убрано серверов: {n}", ar: "تمت إزالة {n} خوادم", es: "{n} servidores quitados", fr: "{n} serveurs retirés", az: "{n} server çıxarıldı",
+  },
+  mcpUndoNote: {
+    tr: "Geri alırsan giriş yapmış olduğun hesaplara yeniden girmen gerekebilir.", en: "If you undo, you may need to sign in again to accounts you were signed in to.", de: "Beim Rückgängigmachen musst du dich bei Konten eventuell neu anmelden.", ru: "После отмены может потребоваться снова войти в аккаунты.", ar: "عند التراجع قد تحتاج إلى تسجيل الدخول مجددًا إلى الحسابات.", es: "Si deshaces, quizá debas volver a iniciar sesión en tus cuentas.", fr: "En annulant, tu devras peut-être te reconnecter à tes comptes.", az: "Geri alsan, hesablara yenidən daxil olmalı ola bilərsən.",
+  },
+  mcpTokenRejected: {
+    tr: "Anahtar reddedildi: süresi dolmuş, silinmiş ya da izni yetmiyor olabilir. «Tekrar dene» deyince yenisini girebilirsin.", en: "The key was rejected: it may have expired, been deleted or lack permission. Press “Retry” to enter a new one.", de: "Der Schlüssel wurde abgelehnt: abgelaufen, gelöscht oder ohne Berechtigung. Mit „Erneut versuchen“ gibst du einen neuen ein.", ru: "Ключ отклонён: возможно, истёк, удалён или не хватает прав. Нажми «Повторить», чтобы ввести новый.", ar: "رُفض المفتاح: ربما انتهت صلاحيته أو حُذف أو تنقصه صلاحيات. اضغط «إعادة المحاولة» لإدخال مفتاح جديد.", es: "Clave rechazada: puede haber caducado, borrado o faltarle permisos. Pulsa «Reintentar» para introducir otra.", fr: "Clé refusée : elle a peut-être expiré, été supprimée ou manque de permissions. Clique sur « Réessayer » pour en saisir une nouvelle.", az: "Açar rədd edildi: müddəti bitmiş, silinmiş ya da icazəsi çatmır. “Yenidən sına” ilə yenisini daxil edə bilərsən.",
+  },
+  mcpTest: {
+    tr: "Bağlantıyı test et", en: "Test connection", de: "Verbindung testen", ru: "Проверить соединение", ar: "اختبار الاتصال", es: "Probar conexión", fr: "Tester la connexion", az: "Bağlantını yoxla",
+  },
+  mcpTesting: {
+    tr: "Test ediliyor…", en: "Testing…", de: "Teste…", ru: "Проверка…", ar: "جارٍ الاختبار…", es: "Probando…", fr: "Test en cours…", az: "Yoxlanılır…",
+  },
+  mcpTestOk: {
+    tr: "Yanıt {ms} ms · {n} araç", en: "Response {ms} ms · {n} tools", de: "Antwort {ms} ms · {n} Werkzeuge", ru: "Ответ {ms} мс · инструментов: {n}", ar: "الاستجابة {ms} مللي ثانية · {n} أدوات", es: "Respuesta {ms} ms · {n} herramientas", fr: "Réponse {ms} ms · {n} outils", az: "Cavab {ms} ms · {n} alət",
+  },
+  mcpTestSlow: {
+    tr: "Yavaş yanıt: sunucu ya da ağ yoğun olabilir.", en: "Slow response: the server or network may be busy.", de: "Langsame Antwort: Server oder Netzwerk sind evtl. ausgelastet.", ru: "Медленный ответ: сервер или сеть могут быть перегружены.", ar: "استجابة بطيئة: قد يكون الخادم أو الشبكة مشغولًا.", es: "Respuesta lenta: el servidor o la red pueden estar saturados.", fr: "Réponse lente : le serveur ou le réseau est peut-être chargé.", az: "Yavaş cavab: server və ya şəbəkə məşğul ola bilər.",
+  },
+  mcpTestFail: {
+    tr: "Test başarısız", en: "Test failed", de: "Test fehlgeschlagen", ru: "Проверка не удалась", ar: "فشل الاختبار", es: "La prueba falló", fr: "Échec du test", az: "Test uğursuz oldu",
+  },
+  mcpServerReports: {
+    tr: "Sunucunun bildirdiği", en: "Reported by the server", de: "Vom Server gemeldet", ru: "Сообщает сервер", ar: "ما أبلغ عنه الخادم", es: "Informado por el servidor", fr: "Signalé par le serveur", az: "Serverin bildirdiyi",
+  },
+  mcpDataNote: {
+    tr: "Bu bağlayıcıyı kullanırken ajanın araç çağrılarındaki veriler {name} servisine gider; servis yurt dışında olabilir. Hesabın ve verin o servisin kendi gizlilik koşullarına tabidir.", en: "When you use this connector, data in the agent’s tool calls goes to the {name} service, which may be outside your country. Your account and data are governed by that service’s own privacy terms.", de: "Bei Nutzung dieses Connectors gehen Daten aus den Werkzeugaufrufen des Agenten an den Dienst {name}, der im Ausland liegen kann. Dein Konto und deine Daten unterliegen den Datenschutzbedingungen dieses Dienstes.", ru: "При использовании этого коннектора данные вызовов инструментов агента уходят в сервис {name}, который может находиться за границей. Аккаунт и данные подчиняются условиям конфиденциальности этого сервиса.", ar: "عند استخدام هذا الموصل تُرسل بيانات استدعاءات أدوات الوكيل إلى خدمة {name} وقد تكون خارج بلدك. يخضع حسابك وبياناتك لشروط الخصوصية الخاصة بتلك الخدمة.", es: "Al usar este conector, los datos de las llamadas a herramientas del agente van al servicio {name}, que puede estar fuera de tu país. Tu cuenta y tus datos se rigen por las condiciones de privacidad de ese servicio.", fr: "En utilisant ce connecteur, les données des appels d’outils de l’agent vont au service {name}, qui peut se trouver à l’étranger. Ton compte et tes données relèvent des conditions de confidentialité de ce service.", az: "Bu bağlayıcıdan istifadə edəndə agentin alət çağırışlarındakı data {name} xidmətinə gedir; xidmət xaricdə ola bilər. Hesabın və datan həmin xidmətin gizlilik şərtlərinə tabedir.",
+  },
+  mcpSelfHostSupabase: {
+    tr: "Kendi sunucunda kurduğun (self-hosted) Supabase bu bağlayıcıyla bağlanmaz; bu adres yalnız supabase.com (Cloud) projelerini görür. Kendi sunucun için «Özel bağlayıcı ekle» ile kendi MCP adresini yaz.", en: "A self-hosted Supabase does not connect through this connector; this address only sees supabase.com (Cloud) projects. For your own server use “Add custom connector” and enter your own MCP address.", de: "Ein selbst gehostetes Supabase verbindet sich nicht über diesen Connector; diese Adresse sieht nur Projekte auf supabase.com (Cloud). Für deinen eigenen Server nutze „Eigenen Connector hinzufügen“ mit deiner MCP-Adresse.", ru: "Self-hosted Supabase через этот коннектор не подключается; адрес видит только проекты supabase.com (Cloud). Для своего сервера используй «Добавить свой коннектор» и укажи свой MCP-адрес.", ar: "لا يتصل Supabase المستضاف ذاتيًا عبر هذا الموصل؛ هذا العنوان يرى مشاريع supabase.com (السحابة) فقط. لخادمك الخاص استخدم «إضافة موصل مخصص» وأدخل عنوان MCP الخاص بك.", es: "Un Supabase autoalojado no se conecta con este conector; esta dirección solo ve proyectos de supabase.com (Cloud). Para tu propio servidor usa «Añadir conector personalizado» con tu dirección MCP.", fr: "Un Supabase auto-hébergé ne se connecte pas via ce connecteur ; cette adresse ne voit que les projets supabase.com (Cloud). Pour ton propre serveur, utilise « Ajouter un connecteur personnalisé » avec ton adresse MCP.", az: "Öz serverində qurduğun (self-hosted) Supabase bu bağlayıcı ilə qoşulmur; bu ünvan yalnız supabase.com (Cloud) layihələrini görür. Öz serverin üçün “Xüsusi bağlayıcı əlavə et” ilə öz MCP ünvanını yaz.",
+  },
   mcpRemoveYes: {
     tr: "Kaldır", en: "Remove", de: "Entfernen", ru: "Убрать", ar: "إزالة", es: "Quitar", fr: "Retirer", az: "Çıxar",
   },
