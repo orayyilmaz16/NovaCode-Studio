@@ -154,8 +154,9 @@
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
 | `src/components/McpBrandMark.tsx` | 14 |
+| `src/components/McpDetail.tsx` | 304 |
 | `src/components/McpPanel.tsx` | 138 |
-| `src/components/McpSettings.tsx` | 383 |
+| `src/components/McpSettings.tsx` | 279 |
 | `src/components/McpUndoToast.tsx` | 29 |
 | `src/components/McpWindow.tsx` | 38 |
 | `src/components/Menu.tsx` | 120 |
@@ -292,6 +293,7 @@
 | `src/i18n/uiTextDev.ts` | 580 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
+| `src/i18n/uiTextMcpDetail.ts` | 100 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTheme.ts` | 1364 |
