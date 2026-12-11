@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 11.12.2026 07:46 · auto/20261211-044429
+<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1zdG9yZS5janMsfCxk -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `electron/mcp/mcp-store.cjs`
+- Belge (3): `docs/brain/actions/mcp.md`, `changelog.d/20261211-044620-mcp-depo-ezme-c55d.md`, `durum.d/20261211-044630-mcp-depo-ezme-8588.md`
+- Durum: ✓ belgelendi
+
 ## 11.12.2026 07:44 · main
 <!-- sig:ZWxlY3Ryb24vbWNwL21jcC1vYXV0aC5janMsfCxk -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
 - Kod (11): `electron-main.cjs`, `electron-preload.cjs`, `electron/git/github.cjs`, `scripts/tests/github.test.cjs`, `src/AgentApp.tsx`, `src/components/AgentWindow.tsx`, `src/components/GithubProfile.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/types.ts`, `src/components/AgentGithub.tsx`, `src/components/GithubProfileWindow.tsx`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 22:29 · fix/agent-window-hide-dock
-<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/ui-design|ui-design]]
-- Kod (5): `electron-preload.cjs`, `electron/git/github.cjs`, `src/components/GithubProfile.tsx`, `src/services/useGithubAuth.ts`, `src/types.ts`
-- Belge (2): `AGENT.md`, `CHANGELOG.md`
 - Durum: ✓ belgelendi

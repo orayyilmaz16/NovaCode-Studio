@@ -108,3 +108,4 @@ Bağlı sayılma: `isLinked` = durum `ready` VE (OAuth yok / `signedIn` / belirt
 - 10.12.2026: Katalog: Atlassian (`/v1/mcp`) ve Asana (`/v2/mcp`; eski `/sse` 410 Gone) eklendi. Sunucu GitHub girişi testi: `syncserver-github.test.cjs`.
 
 - 11.12.2026: OAuth yenilemesi (`mcp-oauth.cjs` `refresh`) yalnız invalid_grant/invalid_client/unauthorized_client/invalid_token ile kaydı siler; ağ/5xx hatasında kayıt kalır. Oturum süresi (ör. 30 gün) sunucunun refresh token ömrüne bağlıdır, istemci uzatamaz.
+- 11.12.2026: `mcp-store.cjs` okuma hatasında boş haritayı diske yazmaz (eski hata: geçici safeStorage/çözme hatası sonraki yazımda tüm oturumları siliyordu); bozuk dosya `.bak` olarak yedeklenir.
