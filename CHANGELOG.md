@@ -6,6 +6,24 @@
 
 ### en
 
+## 1.25.1 - 11.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Sohbette / ve @ seçici:** Giriş kutusuna / yazınca komutlar, @ yazınca çalışma klasörü dosyaları ve bağlı MCP araçları listelenir; ↑↓ ile gez, Enter/Tab ile ekle, Esc ile kapat. @ ile anılan dosya/araç modele ipucu olarak gider (dosya içeriği gönderilmez).
+
+#### Düzeltmeler
+- **MCP oturumu kalıcı:** Ağ kesintisi veya geçici sunucu hatası artık MCP oturumunu silmiyor; yalnız sunucu yenileme anahtarını açıkça reddederse yeniden giriş istenir. Oturum süresini sunucu belirler.
+- **MCP oturumu ertesi gün silinmiyor:** Şifreli oturum dosyası geçici olarak okunamazsa artık boş kayıtla ezilmiyor; bozuksa yedeği alınıyor.
+
+### English
+#### New features
+- **/ and @ picker in chat:** Typing / lists commands, typing @ lists workspace files and connected MCP tools; use ↑↓, Enter/Tab, Esc. Mentioned files/tools are passed to the model as a hint (file contents are not sent).
+
+#### Fixes
+- **Persistent MCP session:** A network drop or transient server error no longer deletes the MCP session; re-login is only required when the server explicitly rejects the refresh token. Session lifetime is set by the server.
+- **MCP session survives restarts:** A temporarily unreadable encrypted session file is no longer overwritten with an empty one; a corrupt file is backed up.
+
 ## 1.25.0 - 10.12.2026
 <!-- level: minor -->
 ### Türkçe
