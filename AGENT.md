@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 11.12.2026: / ve @ secici eklendi (ComposerPicker, composerPicker.ts). Acik: MCP istemleri ve kaynaklari (@) listelenmiyor; uygulamada elle denenmedi.
 - 11.12.2026: mcp-store.cjs: okunamayan sifreli dosya bos haritayla ezilmiyor, bozuksa .bak. Acik: kullanici ertesi gun oturum kaybi tekrarlarsa .bak varligina bak.
 - 11.12.2026: MCP OAuth: gecici hatada oturum silinmez; sure sunucuya bagli.
 - 11.12.2026: AGENT.md Durum notları artık `durum.d/` parçalarından (`npm run durum:add`); en yeni 10 not `docs:sync` ile AGENT.md bloğuna basılır (top-docs, doc-sync, sync-main uyumlu). Bu bloğun altındaki satırlar eski elle notlardır.
@@ -169,5 +170,4 @@ Kurallar:
 - 10.12.2026 (118): Özelleştirmeler > MCP sunucuları satırı artık `McpDetail` ayrıntı ekranını açıyor (`CustomizationsWindow.tsx`). tsc geçti; arayüzde elle DENENMEDİ.
 - 10.12.2026 (118): MCP sunucu ayrıntı paneli: `McpDetail.tsx` (6 sekme: Genel/Araçlar/Kaynaklar/İstemler/Güvenlik/Günlük), `uiTextMcpDetail.ts` (8 dil), `mx-*` CSS; `McpSettings.tsx` kartı sadeleşti (anahtarlar Güvenlik sekmesine taşındı). tsc temiz.
 - 10.12.2026 (117): Supabase OAuth girişi tamamlanmıyordu → Supabase belirteç (sbp_) bağlayıcısı yapıldı (`connectorCatalog.ts`). Eski kayıt için kaldır + yeniden bağla gerekir. tsc + 4 test geçti; gerçek belirteçle DENENMEDİ. Açık: OAuth hata kodu (`mcp:login` → `error`) arayüzde hâlâ genel mesaja düşüyor.
-- 10.12.2026 (116): Ajan MCP araç çağrısına "bu oturumda bu araca izin ver": `mcpSessionAllow.ts` (bellek, oturum+sunucu+araç), `AIAssistant.tsx` otomatik onay + "İzni kaldır", `callFromAgent` onay bilgisine server/mcpTool/destructive. Yıkıcı araçta düğme yok; sampling/host-write onayı kapsam dışı. Karar DECISIONS.md'de. tsc + 13 test geçti (yeni `mcp-session-allow`); arayüzde elle DENENMEDİ. Açık: sohbet silinince izin kaydı temizlenmiyor (bellekte küçük, yenilemede sıfırlanır); `destructiveHint` bildirmeyen sunucu yıkıcı aracı güvenli gösterebilir.
 <!-- durum:end -->

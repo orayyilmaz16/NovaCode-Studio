@@ -23,6 +23,8 @@ import { ChatSessions } from './ChatSessions';
 import { ChatAppearance } from './ChatAppearance';
 import { accentStyle, useChatPrefs } from '../services/chatPrefs';
 import { ChipSlider } from './ChipSlider';
+import { ComposerPicker, useComposerItems } from './ComposerPicker';
+import { applyPick, detectTrigger, filterItems, mentionHint, type PickItem } from '../services/composerPicker';
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
 import { ModelMenu } from './ModelMenu';
 import type { AiEvent } from '../types';
@@ -49,7 +51,6 @@ interface AIAssistantProps {
 }
 
 type Image = { id: string; mediaType: string; data: string; url: string };
-const SLASH_BUILTIN = ['new', 'ask', 'agent', 'test'] as const;
 
 // ---------- Küçük parçalar ----------
 const CodeBlock: React.FC<{ lang: string; code: string }> = ({ lang, code }) => {
@@ -602,7 +603,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       const last = i === arr.length - 1;
       return {
         role: m.role,
-        text: last ? buildContext() + text : m.text,
+        text: last ? buildContext() + mentionHint(raw, pickItems) + text : m.text,
         ...(last && sent.length ? { images: sent.map(({ mediaType, data }) => ({ mediaType, data })) } : {})
       };
     });
@@ -658,14 +659,40 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   };
 
   const quick = (prompt: string) => void send(prompt);
-  const slashList = useMemo(() => {
-    if (!input.startsWith('/') || input.includes(' ')) return [];
-    const q = input.slice(1).toLowerCase();
-    return [
-      ...SLASH_BUILTIN.map((n) => ({ name: n as string, hint: t(n === 'new' ? 'aiSlashNew' : n === 'ask' ? 'aiSlashAsk' : n === 'test' ? 'aiSlashTest' : 'aiSlashAgent') })),
-      ...custom.map((c) => ({ name: c.name, hint: '.nova/commands' }))
-    ].filter((c) => c.name.startsWith(q));
-  }, [input, custom]);
+  // "/" komut ve "@" dosya/araç seçici (klavye: ↑↓ Enter/Tab Esc)
+  const [caret, setCaret] = useState(0);
+  const [pickIdx, setPickIdx] = useState(0);
+  const [pickOff, setPickOff] = useState<string | null>(null); // Esc ile kapatılan tetikleyici (başlangıç+sorgu)
+  const trigger = useMemo(() => detectTrigger(input, caret), [input, caret]);
+  const trigKey = trigger ? `${trigger.kind}:${trigger.start}:${trigger.query}` : null;
+  const pickItems = useComposerItems({ custom, hasWorkspace, rootPath: rootPath ?? undefined, wantFiles: trigger?.kind === 'at' });
+  const KIND_RANK: Record<PickItem['kind'], number> = { command: 0, prompt: 1, file: 2, tool: 3 };
+  const pickList = useMemo(() => {
+    if (!trigger || trigKey === pickOff) return [];
+    const pool = pickItems.filter((i) => (trigger.kind === 'slash' ? i.kind === 'command' || i.kind === 'prompt' : i.kind === 'file' || i.kind === 'tool'));
+    return filterItems(pool, trigger.query, 10).sort((a, b) => KIND_RANK[a.kind] - KIND_RANK[b.kind]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trigger, trigKey, pickOff, pickItems]);
+  useEffect(() => { setPickIdx(0); }, [trigKey]);
+  const pickOpen = pickList.length > 0 || (!!trigger && trigKey !== pickOff && trigger.kind === 'at' && trigger.query.length > 0);
+  const choose = (it: PickItem) => {
+    if (!trigger) return;
+    const r = applyPick(input, trigger, it.insert);
+    setInput(r.text); setCaret(r.caret);
+    requestAnimationFrame(() => { const ta = taRef.current; if (ta) { ta.focus(); ta.setSelectionRange(r.caret, r.caret); } });
+  };
+  const onPickKey = (e: React.KeyboardEvent<HTMLTextAreaElement>): boolean => {
+    if (!pickOpen || e.nativeEvent.isComposing) return false;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setPickOff(trigKey); return true; }
+    if (!pickList.length) return false;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setPickIdx((i) => (i + (e.key === 'ArrowDown' ? 1 : -1) + pickList.length) % pickList.length); return true; }
+    if ((e.key === 'Enter' && !e.shiftKey) || e.key === 'Tab') {
+      const it = pickList[Math.min(pickIdx, pickList.length - 1)];
+      if (e.key === 'Enter' && trigger?.kind === 'slash' && it.label === trigger.query) return false; // komut zaten tam yazılı: gönder
+      e.preventDefault(); choose(it); return true;
+    }
+    return false;
+  };
 
   if (!api) {
     return (
@@ -837,16 +864,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       {/* Ajan çalışma durumu */}
       {busy && isAgent && <AgentStatus msg={session?.messages[session.messages.length - 1]} startedAt={runStart} maxSteps={maxStepsNow} onStop={stop} />}
 
-      {/* Eğik çizgi önerileri */}
-      {slashList.length > 0 && (
-        <div className="mx-3 mb-1 rounded-lg border border-zinc-700 bg-zinc-900 text-[11.5px] overflow-hidden shrink-0">
-          {slashList.slice(0, 6).map((c) => (
-            <button key={c.name} className="w-full flex justify-between gap-2 px-2.5 h-6 hover:bg-zinc-800 min-w-0" onClick={() => setInput(`/${c.name} `)}>
-              <span className="text-zinc-200 shrink-0">/{c.name}</span><span className="text-zinc-500 truncate">{c.hint}</span>
-            </button>
-          ))}
-        </div>
-      )}
+      {/* / ve @ önerileri */}
+      {pickOpen && <ComposerPicker items={pickList} index={Math.min(pickIdx, Math.max(pickList.length - 1, 0))} onPick={choose} onHover={setPickIdx} />}
 
       {/* Giriş alanı */}
       <div
@@ -891,8 +910,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             ref={taRef}
             value={input}
             rows={1}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input); } }}
+            onChange={(e) => { setInput(e.target.value); setCaret(e.target.selectionStart ?? e.target.value.length); }}
+            onSelect={(e) => setCaret(e.currentTarget.selectionStart ?? 0)}
+            onKeyDown={(e) => { if (onPickKey(e)) return; if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input); } }}
             onPaste={(e) => { const f = Array.from(e.clipboardData.files); if (f.length) { e.preventDefault(); void addFiles(f); } }}
             placeholder={!session?.messages.length ? t('aiPlaceholderIdea') : mode === 'agent' ? t('aiPlaceholderAgent') : t('aiPlaceholderAsk')}
             className="w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[12.5px] text-zinc-100 outline-none placeholder:text-zinc-500 min-h-9 max-h-42"

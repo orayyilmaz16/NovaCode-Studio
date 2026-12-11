@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 11.12.2026 11:47 · auto/20261211-044638
+<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
+- Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (5): `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`, `scripts/tests/composer-picker.test.cjs`, `src/components/ComposerPicker.tsx`, `src/services/composerPicker.ts`
+- Belge (6): `AGENT.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`, `changelog.d/20261211-084711-sohbet-slash-at-secici-425c.md`, `durum.d/20261211-084712-sohbet-secici-dbb5.md`
+- Durum: ✓ belgelendi
+
 ## 11.12.2026 07:46 · auto/20261211-044429
 <!-- sig:ZWxlY3Ryb24vbWNwL21jcC1zdG9yZS5janMsfCxk -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]]
 - Kod (6): `src/AgentApp.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentGithub.tsx`, `src/components/AgentWindow.tsx`, `src/components/LocationPicker.tsx`, `src/services/agentGithubOpen.ts`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 22:39 · fix/agent-window-hide-dock
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (11): `electron-main.cjs`, `electron-preload.cjs`, `electron/git/github.cjs`, `scripts/tests/github.test.cjs`, `src/AgentApp.tsx`, `src/components/AgentWindow.tsx`, `src/components/GithubProfile.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/types.ts`, `src/components/AgentGithub.tsx`, `src/components/GithubProfileWindow.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi
