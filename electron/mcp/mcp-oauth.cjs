@@ -228,8 +228,11 @@ class McpOAuth {
       const tok = await this.tokenRequest({ token_endpoint: rec.tokenEndpoint }, { grant_type: 'refresh_token', refresh_token: rec.refresh, client_id: rec.clientId, resource: new URL(serverUrl).origin + new URL(serverUrl).pathname }, serverUrl);
       await this.save(key, { ...rec, access: tok.access_token, refresh: typeof tok.refresh_token === 'string' ? tok.refresh_token : rec.refresh, expiresAt: tok.expires_in ? this.now() + Number(tok.expires_in) * 1000 : 0 });
       return true;
-    } catch {
-      await this.store.del(key); // yenileme reddedildi: yeniden giriş gerekir
+    } catch (e) {
+      // Oturum yalnız sunucu refresh token'ı açıkça reddederse silinir (invalid_grant vb.).
+      // Ağ kesintisi/5xx gibi geçici hatada kayıt kalır; günlerce açık oturum bir kesintide düşmez.
+      const rejected = e && e.code === 'token' && /^(invalid_grant|invalid_client|unauthorized_client|invalid_token)$/.test(e.oauthError || '');
+      if (rejected) await this.store.del(key); // yeniden giriş gerekir
       return false;
     }
   }

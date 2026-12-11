@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 11.12.2026 07:44 · main
+<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1vYXV0aC5janMsfCxk -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `electron/mcp/mcp-oauth.cjs`
+- Belge (3): `docs/brain/actions/mcp.md`, `changelog.d/20261211-044415-mcp-oturum-kalici-c295.md`, `durum.d/20261211-044420-mcp-oturum-14a5.md`
+- Durum: ✓ belgelendi
+
 ## 11.12.2026 01:35 · auto/20261210-222640
 <!-- sig:c2NyaXB0cy9jaGVjay12ZXJzaW9uLm1qcyxzY3Jp -->
 - Alan: [[actions/versioning|versioning]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/ci-cd|ci-cd]], [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/ui-design|ui-design]]
 - Kod (5): `electron-preload.cjs`, `electron/git/github.cjs`, `src/components/GithubProfile.tsx`, `src/services/useGithubAuth.ts`, `src/types.ts`
 - Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 08.12.2026 22:26 · fix/agent-window-hide-dock
-<!-- sig:ZWxlY3Ryb24vZ2l0L2dpdGh1Yi5janMsc3JjL2Nv -->
-- Alan: [[actions/git-github|git-github]], [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (5): `electron/git/github.cjs`, `src/components/AIAssistant.tsx`, `src/components/GithubProfile.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/types.ts`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi

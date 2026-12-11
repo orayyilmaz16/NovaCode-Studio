@@ -106,3 +106,5 @@ Bağlı sayılma: `isLinked` = durum `ready` VE (OAuth yok / `signedIn` / belirt
 - 10.12.2026: Sunucu kaldırma: `src/services/mcpRemove.ts` (`removeMcpServers`: çıkış + durdur + `removeServer` ile tek `saveConfig`; yalnız `source === 'user'`, `isRemovable`; `isNotConnected` = hazır ve girişi tamam değil). Arayüz: sol liste (`AgentWindow.tsx`) satır başına çöp kutusu (iki tık onay) + "Bağlı olmayanları kaldır" (`window.confirm`), Ayarlar > MCP (`McpSettings.tsx`) kart düğmesi + toplu düğme. Metinler `uiTextMcp.ts` (`mcpRemove*`, 8 dil). Çalışma alanı sunucuları silinmez (dosyası proje içinde). Veri: yalnız yerel yapılandırma değişir, dışarı veri gitmez.
 
 - 10.12.2026: Katalog: Atlassian (`/v1/mcp`) ve Asana (`/v2/mcp`; eski `/sse` 410 Gone) eklendi. Sunucu GitHub girişi testi: `syncserver-github.test.cjs`.
+
+- 11.12.2026: OAuth yenilemesi (`mcp-oauth.cjs` `refresh`) yalnız invalid_grant/invalid_client/unauthorized_client/invalid_token ile kaydı siler; ağ/5xx hatasında kayıt kalır. Oturum süresi (ör. 30 gün) sunucunun refresh token ömrüne bağlıdır, istemci uzatamaz.

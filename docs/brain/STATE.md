@@ -71,7 +71,7 @@
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
 | `electron/mcp/mcp-market.cjs` | 144 |
-| `electron/mcp/mcp-oauth.cjs` | 241 |
+| `electron/mcp/mcp-oauth.cjs` | 244 |
 | `electron/mcp/mcp-server.cjs` | 641 |
 | `electron/mcp/mcp-store.cjs` | 40 |
 | `electron/mcp/mcp.cjs` | 412 |
