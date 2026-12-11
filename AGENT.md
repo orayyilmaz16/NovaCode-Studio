@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 11.12.2026: mcp-store.cjs: okunamayan sifreli dosya bos haritayla ezilmiyor, bozuksa .bak. Acik: kullanici ertesi gun oturum kaybi tekrarlarsa .bak varligina bak.
 - 11.12.2026: MCP OAuth: gecici hatada oturum silinmez; sure sunucuya bagli.
 - 11.12.2026: AGENT.md Durum notları artık `durum.d/` parçalarından (`npm run durum:add`); en yeni 10 not `docs:sync` ile AGENT.md bloğuna basılır (top-docs, doc-sync, sync-main uyumlu). Bu bloğun altındaki satırlar eski elle notlardır.
 - 11.12.2026 (121): Çakışmaya karşı 3 öneri: (1) `changelog.d/` sürüm notu parçaları (`changelog-lib.mjs`, `changelog-add.mjs`, `release.mjs`/`doc-sync`/`check-version` uyumu, test `changelog-fragments`), (2) `.github/workflows/pr-conflict.yml` (etiket + tek yorum; Actions'ta DENENMEDİ, main'e girince `workflow_dispatch` ile dene), (3) `sync:main` gerçek depoda (v1.24→v1.25 arası dal) denendi: CHANGELOG+AGENT otomatik çözüldü.
@@ -169,5 +170,4 @@ Kurallar:
 - 10.12.2026 (118): MCP sunucu ayrıntı paneli: `McpDetail.tsx` (6 sekme: Genel/Araçlar/Kaynaklar/İstemler/Güvenlik/Günlük), `uiTextMcpDetail.ts` (8 dil), `mx-*` CSS; `McpSettings.tsx` kartı sadeleşti (anahtarlar Güvenlik sekmesine taşındı). tsc temiz.
 - 10.12.2026 (117): Supabase OAuth girişi tamamlanmıyordu → Supabase belirteç (sbp_) bağlayıcısı yapıldı (`connectorCatalog.ts`). Eski kayıt için kaldır + yeniden bağla gerekir. tsc + 4 test geçti; gerçek belirteçle DENENMEDİ. Açık: OAuth hata kodu (`mcp:login` → `error`) arayüzde hâlâ genel mesaja düşüyor.
 - 10.12.2026 (116): Ajan MCP araç çağrısına "bu oturumda bu araca izin ver": `mcpSessionAllow.ts` (bellek, oturum+sunucu+araç), `AIAssistant.tsx` otomatik onay + "İzni kaldır", `callFromAgent` onay bilgisine server/mcpTool/destructive. Yıkıcı araçta düğme yok; sampling/host-write onayı kapsam dışı. Karar DECISIONS.md'de. tsc + 13 test geçti (yeni `mcp-session-allow`); arayüzde elle DENENMEDİ. Açık: sohbet silinince izin kaydı temizlenmiyor (bellekte küçük, yenilemede sıfırlanır); `destructiveHint` bildirmeyen sunucu yıkıcı aracı güvenli gösterebilir.
-- 10.12.2026 (115): 8 öneri uygulandı: bağlanma iptali (`mcp:cancel`) + aşamalar (`stage`), kaldırmayı geri al (`mcpRemove.ts`, `McpUndoToast`), onay penceresi yenilendi (oturum boyu izin bilerek yok), belirteç süresi mesajı, bağlantı testi (`mcp:test`) + sunucu bildirimi, veri notu + Supabase self-hosted uyarısı. tsc + 16 ilgili test geçti (yeni `mcp-undo`); arayüzde elle DENENMEDİ. Açık: "hangi hesap" bilgisi yalnız sunucunun bildirdiği ad/sürüm kadar (hesap sorgusu yapılmadı); ajan araç-çağrısı onayına oturum izni eklenmedi (AI modülü, ayrı karar).
 <!-- durum:end -->
