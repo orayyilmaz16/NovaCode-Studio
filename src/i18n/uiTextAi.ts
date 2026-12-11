@@ -197,6 +197,27 @@ export const AI_TEXT = {
   aiSlashAgent: {
     tr: "Ajan moduna geç", en: "Switch to Agent mode", de: "Zum Agent-Modus wechseln", ru: "Перейти в режим агента", ar: "التبديل إلى وضع الوكيل", es: "Cambiar al modo Agente", fr: "Passer en mode Agent", az: "Agent rejiminə keç",
   },
+  aiPickGroupCmd: {
+    tr: "Komutlar", en: "Commands", de: "Befehle", ru: "Команды", ar: "الأوامر", es: "Comandos", fr: "Commandes", az: "Əmrlər",
+  },
+  aiPickGroupPrompt: {
+    tr: "MCP istemleri", en: "MCP prompts", de: "MCP-Prompts", ru: "Промпты MCP", ar: "مطالبات MCP", es: "Prompts MCP", fr: "Prompts MCP", az: "MCP promptları",
+  },
+  aiPickGroupFile: {
+    tr: "Dosyalar", en: "Files", de: "Dateien", ru: "Файлы", ar: "الملفات", es: "Archivos", fr: "Fichiers", az: "Fayllar",
+  },
+  aiPickGroupTool: {
+    tr: "MCP araçları", en: "MCP tools", de: "MCP-Tools", ru: "Инструменты MCP", ar: "أدوات MCP", es: "Herramientas MCP", fr: "Outils MCP", az: "MCP alətləri",
+  },
+  aiPickNone: {
+    tr: "Eşleşme yok", en: "No matches", de: "Keine Treffer", ru: "Нет совпадений", ar: "لا توجد نتائج", es: "Sin coincidencias", fr: "Aucun résultat", az: "Uyğunluq yoxdur",
+  },
+  aiPickKeys: {
+    tr: "↑↓ seç · Enter/Tab ekle · Esc kapat", en: "↑↓ choose · Enter/Tab insert · Esc close", de: "↑↓ wählen · Enter/Tab einfügen · Esc schließen", ru: "↑↓ выбор · Enter/Tab вставить · Esc закрыть", ar: "↑↓ اختيار · Enter/Tab إدراج · Esc إغلاق", es: "↑↓ elegir · Enter/Tab insertar · Esc cerrar", fr: "↑↓ choisir · Entrée/Tab insérer · Échap fermer", az: "↑↓ seç · Enter/Tab əlavə et · Esc bağla",
+  },
+  aiPickAria: {
+    tr: "Öneriler", en: "Suggestions", de: "Vorschläge", ru: "Подсказки", ar: "الاقتراحات", es: "Sugerencias", fr: "Suggestions", az: "Təkliflər",
+  },
   aiOllamaDown: {
     tr: "Ollama çalışmıyor. ollama.com adresinden kur ve başlat; her şey bu bilgisayarda, ücretsiz çalışır.", en: "Ollama is not running. Install and start it from ollama.com; everything runs on this computer, free of charge.", de: "Ollama läuft nicht. Installiere und starte es von ollama.com; alles läuft lokal und kostenlos auf diesem Computer.", ru: "Ollama не запущена. Установи и запусти её с ollama.com; всё работает на этом компьютере бесплатно.", ar: "Ollama لا يعمل. ثبّته وشغّله من ollama.com؛ كل شيء يعمل على هذا الحاسوب مجاناً.", es: "Ollama no está en ejecución. Instálalo e inícialo desde ollama.com; todo funciona en este equipo, gratis.", fr: "Ollama n’est pas lancé. Installe-le et démarre-le depuis ollama.com ; tout tourne sur cet ordinateur, gratuitement.", az: "Ollama işləmir. ollama.com saytından quraşdır və başlat; hər şey bu kompüterdə pulsuz işləyir.",
   },

@@ -9,6 +9,7 @@ Shortcut: `Ctrl+Shift+L`. Requirement: [Ollama installed and a model pulled](Loc
 ## Customization
 - `.nova/instructions.md`: project-specific instructions
 - `.nova/commands/*.md`: slash commands
+- `/` at the start of the input lists commands; `@` lists workspace files and connected MCP tools (↑↓, Enter/Tab, Esc). Only file paths are sent as a hint, never contents.
 - Settings → AI → Personalization: answer style (short/balanced/detailed), tone, experience level, a short profile note. These go only to the local model.
 - Thinking level and model (separate for Chat and Agent) are set in the panel.
 
