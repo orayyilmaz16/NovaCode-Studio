@@ -669,3 +669,6 @@ Aynı gün devamı: (a) PR'daki Windows `desktop-smoke` işine paketli uygulama 
 
 ## 12.12.2026 — Klasör güveninde varsayılan "Kısıtlı modda aç"
 Kurucu kararı: güvenilmeyen klasör ilk açılışta sorar; birincil düğme ve otomatik odak "Kısıtlı modda aç" ("Güvenli" etiketi), "Güven" ikincil. Önceden odak "Güven"deydi; Enter'a basmak indirilen bir projeye kod çalıştırma izni veriyordu. Seçim cihazda hatırlanır (yalnız soruyu susturur, güven vermez); açık klasör Ayarlar → Güven ve rıza'dan güvenilir yapılır ya da `trust:restrict` ile kısıtlanır. Pencere ve Ayarlar kısıtlı modda açık/kapalı yetenekleri aynı listeden gösterir.
+
+## 12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` eklentileri listeler; MCP kenar çubuğu ayrıntılı
+Kurucu isteği. `@` artık önce **eklentileri** (bağlı MCP sunucuları) gösterir; bir sunucuyu bahsetmek ajana o sunucunun tüm araçlarını kullanmasını söyler. Tek tek araçlar `/` altında sunucu başına logolu gruplarda (ya da `@sunucu/`). Yalnız bağlı sunucular listelenir: ajanın kullanamayacağı araç önerilmez. Kenar çubuğunda hata nedeni arayüzde sınıflandırılır (ana süreç değişmedi); komut/adres gösterimi maskelenir, çünkü yapılandırmadaki argümanlarda belirteç olabilir. Logo yalnız yerel pakette (çalışma anında ağ isteği yok); eşleşme yoksa baş harf karosu.

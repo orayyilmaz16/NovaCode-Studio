@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 12.12.2026 11:46 · auto/20261211-084744
+<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
+- Alan: [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/testing|testing]]
+- Kod (9): `src/components/AIAssistant.tsx`, `src/components/ComposerPicker.tsx`, `src/components/McpBrandMark.tsx`, `src/components/McpPanel.tsx`, `src/i18n/uiTextAi.ts`, `src/services/composerPicker.ts`, `scripts/tests/mcp-diagnose.test.cjs`, `src/i18n/uiTextMcpDx.ts`, `src/services/mcpDiagnose.ts`
+- Belge (8): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`, `changelog.d/20261212-084313-mcp-secici-ve-kenar-ayrinti-3c95.md`, `durum.d/20261212-084313-mcp-secici-kenar-75bf.md`
+- Durum: ✓ belgelendi
+
 ## 12.12.2026 11:20 · auto/20261211-084744
 <!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLGVs -->
 - Alan: [[actions/ci-cd|ci-cd]], [[actions/security-kvkk|security-kvkk]], [[actions/ai-assistant|ai-assistant]], [[actions/audit|audit]], [[actions/brain-maintenance|brain-maintenance]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
@@ -273,12 +280,5 @@
 <!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
 - Kod (9): `electron-preload.cjs`, `electron/git/github.cjs`, `scripts/tests/github.test.cjs`, `src/AgentApp.tsx`, `src/components/AgentGithub.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/types.ts`, `src/components/AgentRepoPane.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:09 · fix/agent-window-hide-dock
-<!-- sig:c3JjL2NvbXBvbmVudHMvTG9jYXRpb25QaWNrZXIu -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/components/LocationPicker.tsx`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
 - Durum: ✓ belgelendi

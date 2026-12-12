@@ -9,7 +9,8 @@ Kısayol: `Ctrl+Shift+L`. Gereksinim: [Ollama kurulu ve bir model indirilmiş ol
 ## Özelleştirme
 - `.nova/instructions.md`: projeye özel yönerge
 - `.nova/commands/*.md`: eğik çizgi komutları
-- `/` girişin başında komutları listeler; `@` çalışma klasörü dosyalarını ve bağlı MCP araçlarını listeler (↑↓, Enter/Tab, Esc). Modele yalnız dosya yolu ipucu gider, içerik gitmez.
+- `/` girişin başında komutları ve bağlı MCP sunucularının tüm araçlarını listeler; araçlar sunucu başına logolu başlık altında gruplanır (`/github/` yazınca yalnız o sunucunun araçları). Değiştirebilen araçlarda uyarı simgesi, yalnız okuyanlarda göz simgesi vardır.
+- `@` eklentileri (bağlı MCP sunucuları) ve çalışma klasörü dosyalarını listeler. `@github` gibi bir eklenti seçersen ajan o sunucunun araçlarını kullanır; `@github/` yazınca araçlarına inersin (↑↓, Enter/Tab, Esc). Modele yalnız dosya yolu ipucu gider, içerik gitmez.
 - Ayarlar → Yapay Zekâ → Kişiselleştirme: yanıt tarzı (kısa/dengeli/ayrıntılı), ton, deneyim seviyesi, kısa profil notu. Bunlar yalnız yerel modele gider.
 - Düşünme seviyesi ve model (Sohbet ve Ajan için ayrı) panelden ayarlanır.
 

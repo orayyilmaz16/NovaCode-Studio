@@ -13,7 +13,7 @@ Son tarama: 12.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `PERF-LS-WRITE` src/services/trustService.ts, `SEC-IPC-NOEVT` electron/security/trust.cjs
+- Yeni/artan: yok
 - Giderilen: yok
 
 ## Güvenlik
@@ -118,8 +118,8 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-CONSOLE | `src/components/SnippetsEditor.tsx:11` | Kalan console.log |
 | düşük | Q-CONSOLE | `src/mockFiles.ts:89,91,112` | Kalan console.log (3×) |
 | düşük | Q-EMPTY-CATCH | `src/components/Preview.tsx:62` | Boş catch: hata yutuluyor |
-| düşük | Q-TODO | `src/i18n/uiTextAi.ts:366` | Açık TODO/FIXME |
+| düşük | Q-TODO | `src/i18n/uiTextAi.ts:378` | Açık TODO/FIXME |
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 3060, `src/i18n/uiTextTheme.ts` 1413, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `src/components/SettingsPage.tsx` 1000, `src/components/AIAssistant.tsx` 966
-- Üretim paketi (dist varsa): toplam JS 6854 KB; en büyük: i18n-BFQtDTQm.js 505 KB, index-RbJ5Cypf.js 329 KB, PtyView-B1DVU2by.js 328 KB, babel-D04THiSr.js 312 KB
+- Üretim paketi (dist varsa): toplam JS 6891 KB; en büyük: i18n-CG-vYF0z.js 528 KB, index-DL5plUlD.js 329 KB, PtyView-B1DVU2by.js 328 KB, babel-D04THiSr.js 312 KB

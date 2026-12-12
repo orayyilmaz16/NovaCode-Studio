@@ -24,7 +24,7 @@ import { ChatAppearance } from './ChatAppearance';
 import { accentStyle, useChatPrefs } from '../services/chatPrefs';
 import { ChipSlider } from './ChipSlider';
 import { ComposerPicker, useComposerItems } from './ComposerPicker';
-import { applyPick, detectTrigger, filterItems, mentionHint, type PickItem } from '../services/composerPicker';
+import { applyPick, buildPickGroups, detectTrigger, flattenGroups, mentionHint, type PickItem } from '../services/composerPicker';
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
 import { ModelMenu } from './ModelMenu';
 import type { AiEvent } from '../types';
@@ -666,13 +666,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const trigger = useMemo(() => detectTrigger(input, caret), [input, caret]);
   const trigKey = trigger ? `${trigger.kind}:${trigger.start}:${trigger.query}` : null;
   const pickItems = useComposerItems({ custom, hasWorkspace, rootPath: rootPath ?? undefined, wantFiles: trigger?.kind === 'at' });
-  const KIND_RANK: Record<PickItem['kind'], number> = { command: 0, prompt: 1, file: 2, tool: 3 };
-  const pickList = useMemo(() => {
+  // Gruplu liste: "/" komutlar + MCP sunucusuna göre araçlar, "@" eklentiler (MCP) + dosyalar (composerPicker.buildPickGroups)
+  const pickGroups = useMemo(() => {
     if (!trigger || trigKey === pickOff) return [];
-    const pool = pickItems.filter((i) => (trigger.kind === 'slash' ? i.kind === 'command' || i.kind === 'prompt' : i.kind === 'file' || i.kind === 'tool'));
-    return filterItems(pool, trigger.query, 10).sort((a, b) => KIND_RANK[a.kind] - KIND_RANK[b.kind]);
+    return buildPickGroups(pickItems, trigger);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trigger, trigKey, pickOff, pickItems]);
+  const pickList = useMemo(() => flattenGroups(pickGroups), [pickGroups]);
   useEffect(() => { setPickIdx(0); }, [trigKey]);
   const pickOpen = pickList.length > 0 || (!!trigger && trigKey !== pickOff && trigger.kind === 'at' && trigger.query.length > 0);
   const choose = (it: PickItem) => {
@@ -688,7 +688,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setPickIdx((i) => (i + (e.key === 'ArrowDown' ? 1 : -1) + pickList.length) % pickList.length); return true; }
     if ((e.key === 'Enter' && !e.shiftKey) || e.key === 'Tab') {
       const it = pickList[Math.min(pickIdx, pickList.length - 1)];
-      if (e.key === 'Enter' && trigger?.kind === 'slash' && it.label === trigger.query) return false; // komut zaten tam yazılı: gönder
+      if (e.key === 'Enter' && trigger?.kind === 'slash' && it.kind === 'command' && it.label === trigger.query) return false; // komut zaten tam yazılı: gönder
       e.preventDefault(); choose(it); return true;
     }
     return false;
@@ -865,7 +865,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       {busy && isAgent && <AgentStatus msg={session?.messages[session.messages.length - 1]} startedAt={runStart} maxSteps={maxStepsNow} onStop={stop} />}
 
       {/* / ve @ önerileri */}
-      {pickOpen && <ComposerPicker items={pickList} index={Math.min(pickIdx, Math.max(pickList.length - 1, 0))} onPick={choose} onHover={setPickIdx} />}
+      {pickOpen && <ComposerPicker groups={pickGroups} index={Math.min(pickIdx, Math.max(pickList.length - 1, 0))} onPick={choose} onHover={setPickIdx} />}
 
       {/* Giriş alanı */}
       <div

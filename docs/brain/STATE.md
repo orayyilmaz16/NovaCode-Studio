@@ -135,7 +135,7 @@
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
-| `src/components/ComposerPicker.tsx` | 72 |
+| `src/components/ComposerPicker.tsx` | 107 |
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 395 |
@@ -164,9 +164,9 @@
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
-| `src/components/McpBrandMark.tsx` | 14 |
+| `src/components/McpBrandMark.tsx` | 30 |
 | `src/components/McpDetail.tsx` | 304 |
-| `src/components/McpPanel.tsx` | 138 |
+| `src/components/McpPanel.tsx` | 254 |
 | `src/components/McpSettings.tsx` | 279 |
 | `src/components/McpUndoToast.tsx` | 29 |
 | `src/components/McpWindow.tsx` | 38 |
@@ -223,7 +223,7 @@
 | `src/services/collabRoom.ts` | 119 |
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
-| `src/services/composerPicker.ts` | 90 |
+| `src/services/composerPicker.ts` | 144 |
 | `src/services/connectorCatalog.ts` | 72 |
 | `src/services/connectorConfig.ts` | 72 |
 | `src/services/cursorStore.ts` | 15 |
@@ -251,6 +251,7 @@
 | `src/services/lineDiff.ts` | 71 |
 | `src/services/lspClient.ts` | 213 |
 | `src/services/lspStore.ts` | 34 |
+| `src/services/mcpDiagnose.ts` | 137 |
 | `src/services/mcpRemove.ts` | 66 |
 | `src/services/mcpSessionAllow.ts` | 14 |
 | `src/services/mcpStore.ts` | 32 |
@@ -298,7 +299,7 @@
 |---|---|
 | `src/i18n/uiText.ts` | 831 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 783 |
+| `src/i18n/uiTextAi.ts` | 795 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextConnectors.ts` | 239 |
 | `src/i18n/uiTextCustom.ts` | 134 |
@@ -306,6 +307,7 @@
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
+| `src/i18n/uiTextMcpDx.ts` | 58 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTheme.ts` | 1412 |
@@ -407,6 +409,7 @@
 | `scripts/tests/layout-menu.test.cjs` | 75 |
 | `scripts/tests/location-picker.test.cjs` | 63 |
 | `scripts/tests/lsp.test.cjs` | 104 |
+| `scripts/tests/mcp-diagnose.test.cjs` | 179 |
 | `scripts/tests/mcp-host.test.cjs` | 177 |
 | `scripts/tests/mcp-linked.test.cjs` | 56 |
 | `scripts/tests/mcp-market.test.cjs` | 74 |
@@ -506,7 +509,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1450 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1454 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 140 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

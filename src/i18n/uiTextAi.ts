@@ -209,6 +209,18 @@ export const AI_TEXT = {
   aiPickGroupTool: {
     tr: "MCP araçları", en: "MCP tools", de: "MCP-Tools", ru: "Инструменты MCP", ar: "أدوات MCP", es: "Herramientas MCP", fr: "Outils MCP", az: "MCP alətləri",
   },
+  aiPickGroupServer: {
+    tr: "Eklentiler (MCP)", en: "Plugins (MCP)", de: "Plugins (MCP)", ru: "Плагины (MCP)", ar: "الإضافات (MCP)", es: "Plugins (MCP)", fr: "Plugins (MCP)", az: "Plaginlər (MCP)",
+  },
+  aiPickTools: {
+    tr: "{n} araç", en: "{n} tools", de: "{n} Tools", ru: "Инструментов: {n}", ar: "{n} أداة", es: "{n} herramientas", fr: "{n} outils", az: "{n} alət",
+  },
+  aiPickDanger: {
+    tr: "Değiştirebilir ya da silebilir: onay ister", en: "Can change or delete: asks for approval", de: "Kann ändern oder löschen: fragt nach Zustimmung", ru: "Может изменять или удалять: требует подтверждения", ar: "قد يغيّر أو يحذف: يطلب الموافقة", es: "Puede modificar o borrar: pide aprobación", fr: "Peut modifier ou supprimer : demande ton accord", az: "Dəyişə və ya silə bilər: təsdiq istəyir",
+  },
+  aiPickReadOnly: {
+    tr: "Yalnız okur", en: "Read-only", de: "Nur lesend", ru: "Только чтение", ar: "للقراءة فقط", es: "Solo lectura", fr: "Lecture seule", az: "Yalnız oxuyur",
+  },
   aiPickNone: {
     tr: "Eşleşme yok", en: "No matches", de: "Keine Treffer", ru: "Нет совпадений", ar: "لا توجد نتائج", es: "Sin coincidencias", fr: "Aucun résultat", az: "Uyğunluq yoxdur",
   },
