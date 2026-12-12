@@ -4,6 +4,7 @@ purpose: Özel metin tamponu (piece table) ve ajanın edit_lines aracı
 reads: [CLAUDE, PROJECT, security-kvkk]
 writes: [CHANGELOG, DECISIONS, testing]
 triggers: ["text buffer", "piece table", "edit_lines", "satır düzenleme"]
+type: aksiyon
 ---
 # Aksiyon: Metin tamponu
 

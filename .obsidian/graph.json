@@ -8,17 +8,31 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "file:MAP",
+      "query": "[type:harita]",
       "color": {
         "a": 1,
         "rgb": 16777215
       }
     },
     {
-      "query": "path:docs/brain/actions",
+      "query": "[type:aksiyon]",
       "color": {
         "a": 1,
         "rgb": 6513407
+      }
+    },
+    {
+      "query": "[type:ayrinti]",
+      "color": {
+        "a": 1,
+        "rgb": 9684477
+      }
+    },
+    {
+      "query": "[type:karar] OR file:DECISIONS",
+      "color": {
+        "a": 1,
+        "rgb": 16436245
       }
     },
     {
@@ -81,6 +95,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 0.36288736930119675,
+  "scale": 0.36288736930119075,
   "close": false
 }

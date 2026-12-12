@@ -4,6 +4,7 @@ purpose: QA ve çevik süreç: iş akışı, Hazır/Bitti tanımları, test sevi
 reads: [CLAUDE, AGENT, BACKLOG, testing, QA]
 writes: [QA, SMOKE, CHARTERS, SPRINTS, DECISIONS, AGENT]
 triggers: ["qa", "test planı", "sprint", "issue", "project", "duman testi", "kabul", "regresyon", "keşif"]
+type: aksiyon
 ---
 # Aksiyon: QA ve çevik süreç
 

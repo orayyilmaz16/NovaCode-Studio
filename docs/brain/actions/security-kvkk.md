@@ -4,6 +4,7 @@ purpose: IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliği
 reads: [CLAUDE, AGENT, PROJECT, SECURITY]
 writes: [DECISIONS, CHANGELOG]
 triggers: ["ipc", "güvenlik", "kvkk", "token", "kişisel veri", "3. parti"]
+type: aksiyon
 ---
 # Aksiyon: Güvenlik ve KVKK kapısı
 

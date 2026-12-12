@@ -4,6 +4,7 @@ purpose: Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çok
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
 triggers: ["terminal", "powershell", "cmd", "istem", "ansi", "panel"]
+type: aksiyon
 ---
 # Aksiyon: Terminal
 

@@ -4,6 +4,7 @@ purpose: MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ai-assistant, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, testing]
 triggers: ["mcp", "model context protocol", "mcp sunucu", "araç sunucusu", "mcp.json"]
+type: aksiyon
 ---
 # Aksiyon: MCP istemcisi (04.12.2026)
 

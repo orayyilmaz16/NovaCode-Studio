@@ -4,6 +4,7 @@ purpose: Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili
 reads: [CLAUDE, ui-design]
 writes: [CHANGELOG, DECISIONS]
 triggers: ["animasyon", "geçiş", "hover", "gecikme", "efekt", "hareket", "transition"]
+type: aksiyon
 ---
 # Aksiyon: Hareket ve etkileşim
 

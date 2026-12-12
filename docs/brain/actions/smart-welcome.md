@@ -4,6 +4,7 @@ purpose: Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öner
 reads: [BRAIN, security-kvkk, explorer, ui-design, motion]
 writes: [DECISIONS, AGENT]
 triggers: ["karşılama", "akıllı karşılama", "öneri", "alışkanlık", "tahmin", "info card", "habits", "smart welcome"]
+type: aksiyon
 ---
 # Aksiyon: Akıllı karşılama
 

@@ -4,6 +4,7 @@ purpose: Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayar
 reads: [BRAIN, PROJECT, brain-maintenance, security-kvkk]
 writes: [DECISIONS, STATE]
 triggers: ["obsidian", "kasa", "vault", "grafik görünümü", "geri bağlantı", "wikilink"]
+type: aksiyon
 ---
 # Aksiyon: Obsidian kasası
 
@@ -14,20 +15,22 @@ Depo kökü bir **Obsidian kasası**dır. Proje beyni ve belgeler zaten wikilink
 2. Obsidian → **Open folder as vault** → bu deponun kök klasörünü seç (ör. `NovaCode-Studio`). Kasa adı serbest.
 3. İlk açılışta "Trust author and enable plugins" sorusuna **gerek yok**: yalnız çekirdek eklentiler kullanılır; topluluk eklentisi kurma (kurarsan `.obsidian/plugins/` git'e girmez ama eklenti dışarıya veri gönderebilir).
 4. Başlangıç notu: `docs/brain/BRAIN.md` (okuma sırası + aksiyon haritası). Sol şeritten **Graph view** ile bilgi haritası, sağ panelden **Backlinks** ve **Properties** (ön yazı: `reads`, `writes`, `triggers`) görülür.
-5. Ayarlar → *Files and links* içinde "Excluded files" listesinin dolu olduğunu gör (`node_modules/`, `dist/`, `release/`, `.git/` …): bu yüzden Obsidian yavaşlamaz. Wiki, sunucu ve diğer her şey kasada görünür; yalnız gizli dosyalar (`.env*`, anahtar/sertifika, `secrets.*`, `github-token.bin`) regex filtreyle gizlenir. Desteklenmeyen dosyalar da listelenir (`showUnsupportedFiles`).
+5. Ayarlar → *Files and links* içinde "Excluded files" listesinin dolu olduğunu gör (`node_modules/`, `dist/`, `release/`, `.git/` …): bu yüzden Obsidian yavaşlamaz. Wiki, sunucu ve diğer her şey kasada görünür; yalnız gizli dosyalar (`.env*`, anahtar/sertifika, `secrets.*`, `github-token.bin`) regex filtreyle gizlenir. Kod ve JSON dosyaları gezgini doldurmaz (`showUnsupportedFiles` kapalı, 12.12.2026); notlardaki bağlantıları yine açılır.
 
 ## Hazır ayarlar (`.obsidian/`, git'te)
 | Dosya | İçerik |
 |---|---|
-| `app.json` | çift köşeli parantezli bağlantı (wikilink) biçimi, en kısa yol, bağlantı güncelleme, kasa dışı klasörler (`userIgnoreFilters`) |
+| `app.json` | çift köşeli parantezli bağlantı (wikilink) biçimi, en kısa yol, bağlantı güncelleme, kasa dışı klasörler (`userIgnoreFilters`), desteklenmeyen dosyalar gizli, yeni not `docs/brain/notlar/` (gelen kutusu), ekler `docs/brain/ekler/` |
+| `templates.json` | Şablon klasörü `docs/brain/sablonlar/` (aksiyon, ayrıntı, karar şablonları), tarih biçimi GG.AA.YYYY |
 | `core-plugins.json` | Dosya gezgini, arama, geri bağlantı, giden bağlantı, grafik, özellikler, anahat, yer imi açık; **Sync ve Publish kapalı** (veri buluta gitmez) |
-| `graph.json` | Grafik filtresi (sürüm notları, LOG, STATE gizli) ve renk grupları: aksiyonlar mavi, karar/proje/beyin sarı, kök belgeler yeşil |
+| `graph.json` | Filtresiz tam görünüm ve renk grupları (`scripts/vault.mjs` yönetir, aşağıda) |
 Git'e girmeyenler (`.gitignore`): `workspace*.json` (pencere düzeni), `cache`, `plugins/`, `themes/`, `hotkeys.json`, `appearance.json`, `bookmarks.json`, `.trash/`.
 
 ## Kurallar
 - **Üretilen dosyalara elle yazma:** `STATE`, `LOG`, `AUDIT`, `VERSIONS`, `DOCKER` otomatik üretilir; Obsidian'da düzenlenirse sonraki turda ezilir. Elle yazılanlar: `PROJECT`, `DECISIONS`, `BACKLOG`, `actions/*`, `AGENT`, `CLAUDE`.
 - **Bağlantı biçimi:** çift köşeli parantez içinde dosya adı. Aynı ada (büyük/küçük harf yok sayılarak) sahip iki dosya varsa Obsidian hangisini açacağını bilemez; bu durumda **yol nitelikli** yaz: `[[actions/audit|audit]]` (aksiyon) ve `[[brain/AUDIT|AUDIT]]` (rapor). Üreticiler (`brain.mjs`, `doc-sync.mjs`) bunu kendileri yapar.
-- **Yeni not:** belge kuralına uy: aksiyon dosyası `docs/brain/actions/<ad>.md` (ön yazı: `action`, `purpose`, `reads`, `writes`) ve [[BRAIN]] tablosuna satır. Obsidian'da "yeni not" kök klasörde açar; taşı.
+- **Yeni not:** Obsidian yeni notu [[Gelen-kutusu|gelen kutusuna]] (`docs/brain/notlar/`) açar; olgunlaşınca taşı. Aksiyon için şablon `sablon-aksiyon` (ön yazı: `action`, `purpose`, `reads`, `writes`) ve [[BRAIN]] tablosuna satır. Taşınmamış not haritada "Diğer notlar" altında görünür.
+- **Büyüyen aksiyon:** ~20 KB'ı aşan aksiyonun konu bölümleri `docs/brain/details/<ad>.md` ayrıntı notuna taşınır (ön yazı `parent: <aksiyon>`, şablon `sablon-ayrinti`); kural ve güvenlik sınırı üst aksiyonda kalır, bağlantıları üretici kurar. İlk bölme 12.12.2026: `ai-assistant` 55→16 KB, `ui-design` 40→12 KB.
 - **Obsidian Git eklentisini kurma:** commit/push zaten Stop hook'u (`scripts/auto-commit.mjs`) ile otomatiktir; ikisi çakışır. Obsidian'da yaptığın `.md` değişikliği bir sonraki Claude turu sonunda otomatik commit'e girer (belge kuralları aynı).
 - **Wiki** (`docs/wiki/`) kasadadır; TR/EN çift sayfa aynı adlı olduğundan bağlantılar yol nitelikli wikilink olarak yazılır.
 
@@ -42,12 +45,20 @@ Amaç: kasadaki **her** not tek, bağlı bir grafikte olsun ve yeni not kendili�
 | Sürüm notu dizini | `changelog.d/README.md` `vault:index` | `etiket · başlık` → ilgili aksiyonlar |
 | Wiki dil geçişi | her çiftli wiki sayfasının sonunda `vault:lang` | `🌐 [English](Sayfa)` / `🌐 [Türkçe](Sayfa)`; GitHub wiki biçimi, yorum işaretleri wikide görünmez (`WIKI_PAIRS`) |
 | Grafik renkleri | `.obsidian/graph.json` | yalnız `colorGroups`, `search` (boş: her şey görünür), `showOrphans`, `hideUnresolved`, `showTags` yönetilir; yakınlaştırma/kuvvetler kullanıcıda kalır |
+| Not türü | ön yazı `type` | `aksiyon`, `ayrinti`, `karar`, `harita`; renkler ve tablolar klasöre değil türe bakar (taşıyınca bozulmaz). Ön yazısız notlara (wiki, devir/sürüm parçaları) eklenmez |
+| Ayrıntı bağları | `details/*.md` ve üst aksiyon `vault:links` | ayrıntı → üst aksiyon + kardeşler; aksiyon → ayrıntı notları |
+| Karar arşivi | [[DECISIONS]] `vault:archive` + `docs/brain/decisions/karar-YYYY-MM.md` | günlükte en yeni 30 kayıt kalır (yeniden eskiye sıralı); eskiler aylık arşive **taşınır, silinmez**. Yeni karar yine günlüğe yazılır, alışkanlık değişmez |
+| Tuval | `docs/brain/MAP.canvas` | katman kutuları (giriş, beyin, aksiyonlar, ayrıntı/arşiv, sürüm/devir, wiki) ve akış okları; hafif metin düğümleri. Yalnız anlam değişince yazılır; elle taşınan kutu sonraki turda yerine döner |
+| Hazır grafik süzgeçleri | [[MAP]] "Grafik görünümleri" | yalnız beyin, aksiyon+ayrıntı, wiki, sürüm notları hariç, devir+aksiyon; süzgeç kutusuna yapıştırılır (kişisel yer imleri git dışı) |
+| Yoksa oluşturulan | `docs/brain/bases/*.base`, `sablonlar/`, `notlar/Gelen-kutusu.md` | Bases tabloları (aksiyonlar, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları), şablonlar, gelen kutusu. **Var olan dosyaya dokunulmaz**: Obsidian'da eklenen görünüm ve sütun korunur |
 
-Renkler (ilk eşleşen kazanır): harita beyaz · aksiyonlar mavi · QA pembe · beyin turuncu-sarı · wiki camgöbeği · sürüm notları gri · devir notları mor · sürüm notu parçaları turuncu · kök belgeler yeşil.
+Renkler (ilk eşleşen kazanır): harita beyaz · aksiyonlar mavi · ayrıntı notları açık mavi · kararlar sarı · QA pembe · beyin turuncu-sarı · wiki camgöbeği · sürüm notları gri · devir notları mor · sürüm notu parçaları turuncu · kök belgeler yeşil.
+
+**Devir notu eşleşmesi:** `npm run durum:add -- --slug <ad> --text "..." --area mcp,ui-design` notu kesin aksiyona bağlar (görünmez `<!-- alan: … -->`; bilinmeyen ad hata). Alan yoksa içerik tetikleyicilerle eşlenir: 3 harfli tetikleyici yalnız tam sözcük (`ses` ≠ `sessiz`), kümedeki notların %35'inden fazlasında geçen tetikleyici (ör. `claude`) ayırt edici sayılmaz. Önce `ai-assistant` her nota bağlanıyordu.
 
 **Kurallar:** `<!-- vault:* -->` bloklarına ve [[MAP]]'e elle yazma (sonraki turda ezilir); blok dışındaki metin serbest. Yeni wiki sayfası = `WIKI_PAIRS`'e TR/EN çifti; yeni aksiyonun kullanıcı sayfası varsa `ACTION_WIKI`. Durum notu metnine tarih yazma (`durum-add` ekler; yazılırsa artık ikinci kez eklenmez). Obsidian açıkken grafik ayarını kendi belleğinden geri yazabilir: renkler eski görünürse `npm run brain`, sonra Obsidian'da komut paleti → **Reload app without saving**.
 
-**Denetim (`brain:check`, CI):** üretilen bloklar güncel değilse, grafik birden çok parçaya bölünmüşse, yetim not, çözülemeyen ya da belirsiz bağlantı varsa hata; `graph.json` farkı ve "Diğer notlar"daki not uyarıdır. `npm run vault -- --stats` özet verir. Test: `scripts/tests/vault.test.cjs` (sahte kasada uçtan uca, idempotentlik, CRLF, gerçek depo tek parça).
+**Denetim (`brain:check`, CI):** üretilen bloklar güncel değilse, grafik birden çok parçaya bölünmüşse, yetim not, çözülemeyen ya da belirsiz bağlantı varsa hata; `graph.json`/tuval farkı, bekleyen karar arşivi taşıması, eksik ilk kurulum dosyası ve "Diğer notlar"daki not uyarıdır. `npm run vault -- --stats` özet verir. Test: `scripts/tests/vault.test.cjs` (sahte kasada uçtan uca, idempotentlik, CRLF, gerçek depo tek parça).
 
 ## Denetim
 `npm run obsidian:check` (`scripts/obsidian-check.mjs`): çözülemeyen/belirsiz bağlantı, kapanmayan ön yazı, `.obsidian/app.json` kasa dışı listesi, `.gitignore` kişisel dosya satırları, git'te izlenen kişisel dosya. `brain:check` bağlantıları yol/takma ad biçimleriyle de doğrular. Test: `scripts/tests/obsidian.test.cjs` (geçici git deposunda bozuk durumları da dener).

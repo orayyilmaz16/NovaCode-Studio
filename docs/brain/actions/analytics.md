@@ -4,6 +4,7 @@ purpose: Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir
 reads: [CLAUDE, security-kvkk, settings, i18n, monitoring]
 writes: [DECISIONS, CHANGELOG, security-kvkk]
 triggers: ["analitik", "analytics", "kullanım istatistiği", "telemetri", "metrik", "sayaç"]
+type: aksiyon
 ---
 # Aksiyon: Anonim kullanım analitiği
 

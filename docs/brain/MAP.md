@@ -1,5 +1,6 @@
 ---
 tags: [harita]
+type: harita
 ---
 # Kasa haritası
 
@@ -23,3 +24,19 @@ tags: [harita]
 - **Sürümler:** [[VERSIONS]] · [[v1.25.1]] · [[v1.25.0]] · [[v1.24.0]] (tümü VERSIONS içinde, 83 sürüm)
 - **Yayımlanmamış sürüm notları:** [[changelog.d/README|changelog.d]] · [[CHANGELOG]]
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
+
+## Çalışma alanı
+- **Ayrıntı notları:** [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-git-panel]] · [[ui-responsive]]
+- **Karar arşivi:** [[karar-2026-12]] · [[karar-2026-11]]
+- **Şablonlar:** [[README-sablonlar]] · [[sablon-aksiyon]] · [[sablon-ayrinti]] · [[sablon-karar]]
+- **Gelen kutusu:** [[Gelen-kutusu]]
+- **Tablolar (Bases):** `docs/brain/bases/` (aksiyonlar, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları)
+- **Tuval:** `docs/brain/MAP.canvas` (katmanlar ve akış, tek bakışta)
+
+## Grafik görünümleri
+Grafik görünümünde süzgeç kutusuna yapıştır (renkler türe göre kalır):
+- Yalnız beyin (aksiyon, ayrıntı, karar): `path:docs/brain`
+- Aksiyonlar ve ayrıntıları: `[type:aksiyon] OR [type:ayrinti] OR [type:harita]`
+- Kullanıcı belgeleri: `path:docs/wiki`
+- Sürüm notları hariç (sade grafik): `-path:release-notes -path:changelog.d -path:docs/brain/decisions`
+- Devir notları ve aksiyonlar: `path:durum.d OR [type:aksiyon]`

@@ -4,6 +4,7 @@ purpose: GitHub Actions, audit, bundle bütçesi ve yayın hattı
 reads: [CLAUDE, AGENT, STATE, release]
 writes: [AGENT, DECISIONS, CHANGELOG]
 triggers: ["ci", "actions", "workflow", "audit", "pipeline", "deploy"]
+type: aksiyon
 ---
 # Aksiyon: CI/CD
 

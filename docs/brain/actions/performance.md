@@ -4,6 +4,7 @@ purpose: Performans ölçümü ve sertleştirme: açılış/kapanış süresi, d
 reads: [BRAIN, monitoring, audit, security-kvkk]
 writes: [DECISIONS, AGENT]
 triggers: ["performans", "açılış süresi", "kapanış", "yavaş", "hız", "bench", "fuses", "ipc guard", "osv", "semgrep"]
+type: aksiyon
 ---
 # Aksiyon: Performans ölçümü ve sertleştirme
 

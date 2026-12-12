@@ -4,6 +4,7 @@ purpose: Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri
 reads: [CLAUDE, AGENT, STATE]
 writes: [AGENT]
 triggers: ["test", "doğrula", "build", "tsc"]
+type: aksiyon
 ---
 # Aksiyon: Doğrulama
 

@@ -4,6 +4,7 @@ purpose: Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n]
 writes: [CHANGELOG, DECISIONS, testing]
 triggers: ["git", "github", "commit", "pull", "push", "pr", "sync", "fetch"]
+type: aksiyon
 ---
 # Aksiyon: Git ve GitHub
 

@@ -22,7 +22,11 @@ ok(r && r.tracked.every((f) => !/workspace|cache|plugins\//.test(f)), 'izlenen .
 
 // 2) ayar dosyaları
 const app = JSON.parse(fs.readFileSync(path.join(root, '.obsidian', 'app.json'), 'utf8'));
-ok(app.showUnsupportedFiles === true, 'app.json: showUnsupportedFiles açık');
+ok(app.showUnsupportedFiles === false, 'app.json: kod/JSON dosyaları gezgini doldurmaz (showUnsupportedFiles kapalı)');
+ok(app.newFileLocation === 'folder' && app.newFileFolderPath === 'docs/brain/notlar' && fs.existsSync(path.join(root, app.newFileFolderPath)), 'app.json: yeni not gelen kutusuna düşer (klasör var)');
+ok(fs.existsSync(path.join(root, app.attachmentFolderPath, '.gitkeep')), 'app.json: ek klasörü var');
+const tpl = JSON.parse(fs.readFileSync(path.join(root, '.obsidian', 'templates.json'), 'utf8'));
+ok(fs.existsSync(path.join(root, tpl.folder, 'sablon-aksiyon.md')), 'templates.json: şablon klasörü dolu');
 for (const must of ['node_modules/', 'dist/', 'release/', '.git/']) ok(app.userIgnoreFilters.includes(must), `app.json: ${must} kasa dışı`);
 ok(app.useMarkdownLinks === false && app.newLinkFormat === 'shortest', 'app.json: [[wikilink]] ve en kısa yol');
 const core = JSON.parse(fs.readFileSync(path.join(root, '.obsidian', 'core-plugins.json'), 'utf8'));

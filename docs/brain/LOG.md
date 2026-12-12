@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 12.12.2026 12:35 · auto/20261211-084744
+<!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy9k -->
+- Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (6): `scripts/doc-sync.mjs`, `scripts/durum-add.mjs`, `scripts/tests/obsidian.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`, `scripts/vault.mjs`
+- Belge (60): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md` … (+52)
+- Durum: ✓ belgelendi
+
 ## 12.12.2026 11:58 · auto/20261211-084744
 <!-- sig:c2NyaXB0cy9icmFpbi5tanMsc2NyaXB0cy9kb2Mt -->
 - Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/git-github|git-github]], [[actions/ui-design|ui-design]]
 - Kod (2): `electron/git/github.cjs`, `src/components/LocationPicker.tsx`
 - Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:17 · fix/agent-window-hide-dock
-<!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvQXBwLnRzeCxz -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (6): `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AgentRepoPane.tsx`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/components/AgentCommitBar.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
 - Durum: ✓ belgelendi

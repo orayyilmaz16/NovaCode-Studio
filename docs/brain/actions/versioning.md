@@ -4,6 +4,7 @@ purpose: SemVer sürümleme otomasyonu: patch/minor/major kararı, sürüm notla
 reads: [CLAUDE, AGENT, CHANGELOG, release, ci-cd]
 writes: [CHANGELOG, VERSIONS, DECISIONS, AGENT]
 triggers: ["sürüm", "versiyon", "major", "minor", "patch", "bugfix", "etiket", "tag", "release", "changelog"]
+type: aksiyon
 ---
 # Aksiyon: Sürümleme
 

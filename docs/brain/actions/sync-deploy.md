@@ -4,6 +4,7 @@ purpose: Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docke
 reads: [BRAIN, security-kvkk, monitoring]
 writes: [DECISIONS, AGENT]
 triggers: ["senkron sunucusu", "sync server", "wss", "tls", "alan adı", "domain", "ortak düzenleme", "işbirliği sunucusu"]
+type: aksiyon
 ---
 # Aksiyon: Senkron sunucusu dağıtımı
 

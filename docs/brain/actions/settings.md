@@ -4,6 +4,7 @@ purpose: Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışl
 reads: [CLAUDE, PROJECT, STATE, i18n, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE]
 triggers: ["ayar", "tema", "light", "dark", "yazı tipi", "font", "ayarlar sayfası"]
+type: aksiyon
 ---
 # Aksiyon: Ayarlar
 

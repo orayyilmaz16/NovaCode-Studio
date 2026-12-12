@@ -4,6 +4,7 @@ purpose: Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve s
 reads: [BRAIN, AUDIT, audit, ci-cd, security-kvkk]
 writes: [DECISIONS, AGENT]
 triggers: ["izleme", "monitor", "sağlık", "health", "servis çalışıyor mu", "performans metrik", "zaafiyet takibi"]
+type: aksiyon
 ---
 # Aksiyon: Sağlık ve güvenlik izleme
 

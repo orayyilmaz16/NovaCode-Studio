@@ -4,6 +4,7 @@ purpose: Sürekli denetim: güvenlik açıkları, performans kayıpları, hatala
 reads: [BRAIN, AUDIT, BACKLOG, security-kvkk]
 writes: [BACKLOG, DECISIONS, AGENT]
 triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "bugfix", "audit"]
+type: aksiyon
 ---
 # Aksiyon: Sürekli denetim
 

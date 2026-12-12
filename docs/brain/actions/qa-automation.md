@@ -4,6 +4,7 @@ purpose: Otomatik arayüz/çökme kalite sistemi: duman testi ve dil/boyut matri
 reads: [BRAIN, qa-agile, autopilot, monitoring, testing, security-kvkk]
 writes: [qa-agile, SMOKE, DECISIONS, AGENT, CHANGELOG]
 triggers: ["smoke", "duman testi", "arayüz çökmesi", "ui testi", "qa otomasyonu", "konsol hatası", "açılış süresi", "ErrorBoundary"]
+type: aksiyon
 ---
 # Aksiyon: QA otomasyonu (arayüz ve çökme)
 

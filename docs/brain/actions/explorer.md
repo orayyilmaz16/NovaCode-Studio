@@ -4,6 +4,7 @@ purpose: Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bır
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
 triggers: ["gezgin", "explorer", "dosya ağacı", "filtre", "sürükle", "taşı", "sırala", "gizli dosya", "klasör sıkıştır", "simge stili"]
+type: aksiyon
 ---
 # Aksiyon: Gezgin
 

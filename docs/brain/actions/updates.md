@@ -4,6 +4,7 @@ purpose: Uygulama güncelleme sistemi: denetle, indir (yüzde), yeniden başlat 
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ci-cd, release, i18n, settings]
 writes: [CHANGELOG, DECISIONS, STATE, ci-cd]
 triggers: ["güncelleme", "update", "electron-updater", "latest.yml", "sürüm notları", "yeniden başlat", "release"]
+type: aksiyon
 ---
 # Aksiyon: Güncelleme sistemi
 

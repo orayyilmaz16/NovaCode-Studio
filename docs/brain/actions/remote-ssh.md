@@ -4,6 +4,7 @@ purpose: Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya b
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, terminal, explorer]
 writes: [CHANGELOG, DECISIONS, security-kvkk, testing, AGENT]
 triggers: ["ssh", "uzak", "remote", "sftp", "sunucuya bağlan", "uzak klasör"]
+type: aksiyon
 ---
 # Aksiyon: Uzak çalışma alanı (SSH)
 

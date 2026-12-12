@@ -4,6 +4,7 @@ purpose: GitHub Wiki içeriği: kaynak docs/wiki/ klasöründe (TR + EN), wiki d
 reads: [BRAIN, PROJECT, security-kvkk]
 writes: [DECISIONS, CHANGELOG]
 triggers: ["wiki", "kullanım kılavuzu", "rehber", "yardım sayfası", "dokümantasyon sitesi"]
+type: aksiyon
 ---
 # Aksiyon: GitHub Wiki
 

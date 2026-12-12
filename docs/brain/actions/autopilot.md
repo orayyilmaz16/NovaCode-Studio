@@ -4,6 +4,7 @@ purpose: Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma v
 reads: [CLAUDE, AGENT, qa-agile, ci-cd, monitoring, testing, doc-sync, QA]
 writes: [qa-agile, QA, SPRINTS, DECISIONS, AGENT]
 triggers: ["otomasyon", "autopilot", "workflow", "sprint", "kalite taraması", "qa-sweep", "bot", "proje senkron", "auto-fix"]
+type: aksiyon
 ---
 # Aksiyon: Otopilot (sprint, proje ve kalite otomasyonu)
 

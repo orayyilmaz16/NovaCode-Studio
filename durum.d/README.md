@@ -11,9 +11,10 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261212-093316-obsidian-verimlilik-1c1d|12.12.2026 · obsidian-verimlilik]] → [[obsidian]] · [[brain-maintenance]]
 - [[20261212-085511-obsidian-bagli-grafik-9cea|12.12.2026 · obsidian-bagli-grafik]] → [[obsidian]] · [[ci-cd]] · [[versioning]]
 - [[20261212-084313-mcp-secici-kenar-75bf|12.12.2026 · mcp-secici-kenar]] → [[mcp]] · [[ui-design]] · [[extensions]]
-- [[20261212-082823-guven-varsayilan-kisitli-0c3e|12.12.2026 · guven-varsayilan-kisitli]] → [[updates]] · [[settings]] · [[testing]]
+- [[20261212-082823-guven-varsayilan-kisitli-0c3e|12.12.2026 · guven-varsayilan-kisitli]] → [[updates]] · [[settings]]
 - [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]] → [[analytics]] · [[docs/brain/actions/audit|audit]] · [[git-github]]
 - [[20261211-084712-sohbet-secici-dbb5|11.12.2026 · sohbet-secici]] → [[mcp]] · [[terminal]]
 - [[20261211-044630-mcp-depo-ezme-8588|11.12.2026 · mcp-depo-ezme]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]]
@@ -21,13 +22,13 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261210-224156-durum-parcalari-8d46|10.12.2026 · durum-parcalari]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[git-github]]
 - [[20261210-000008-eski-08-aaaa|10.12.2026 · eski-08]] → [[versioning]] · [[ci-cd]] · [[merge-conflicts]]
 - [[20261210-000007-eski-07-aaaa|10.12.2026 · eski-07]] → [[docs/brain/actions/audit|audit]] · [[merge-conflicts]] · [[preview]]
-- [[20261210-000006-eski-06-aaaa|10.12.2026 · eski-06]] → [[docs/brain/actions/audit|audit]] · [[testing]]
-- [[20261210-000005-eski-05-aaaa|10.12.2026 · eski-05]] → [[mcp]] · [[ui-design]] · [[search-palette]]
+- [[20261210-000006-eski-06-aaaa|10.12.2026 · eski-06]] → [[docs/brain/actions/audit|audit]]
+- [[20261210-000005-eski-05-aaaa|10.12.2026 · eski-05]] → [[mcp]] · [[ui-design]] · [[testing]]
 - [[20261210-000004-eski-04-aaaa|10.12.2026 · eski-04]] → [[mcp]] · [[security-kvkk]] · [[terminal]]
-- [[20261210-000003-eski-03-aaaa|10.12.2026 · eski-03]] → [[testing]] · [[ui-design]] · [[search-palette]]
-- [[20261210-000002-eski-02-aaaa|10.12.2026 · eski-02]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] · [[testing]]
-- [[20261210-000001-eski-01-aaaa|10.12.2026 · eski-01]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[testing]] · [[ui-design]]
-- [[20261210-000000-eski-00-aaaa|10.12.2026 · eski-00]] → [[testing]] · [[git-github]] · [[i18n]]
+- [[20261210-000003-eski-03-aaaa|10.12.2026 · eski-03]] → [[ui-design]] · [[testing]]
+- [[20261210-000002-eski-02-aaaa|10.12.2026 · eski-02]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] · [[ui-design]]
+- [[20261210-000001-eski-01-aaaa|10.12.2026 · eski-01]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[ui-design]] · [[smart-welcome]]
+- [[20261210-000000-eski-00-aaaa|10.12.2026 · eski-00]] → [[i18n]] · [[testing]] · [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

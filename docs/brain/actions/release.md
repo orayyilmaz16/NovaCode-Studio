@@ -4,6 +4,7 @@ purpose: Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle
 reads: [CLAUDE, AGENT, CHANGELOG, ci-cd, versioning]
 writes: [CHANGELOG, AGENT, DECISIONS]
 triggers: ["sürüm yükselt", "commitle", "push et", "release hazırla"]
+type: aksiyon
 ---
 # Aksiyon: Sürüm ve yayın
 

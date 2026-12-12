@@ -166,19 +166,47 @@ export function frontmatter(text) {
 }
 
 /** Metnin ilgili olduğu aksiyonlar: aksiyonun tetikleyici sözcükleri (büyük/küçük harf ve Türkçe İ/ı duyarsız) metinde geçiyorsa. */
-export function matchActions(text, actions, limit = 3) {
-  const low = (s) => String(s).toLocaleLowerCase("tr");
-  const t = low(stripNonLinks(text));
+const lowTr = (s) => String(s).toLocaleLowerCase("tr");
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Tetikleyici sözcük regex'i: sözcük başında; 3 harfli tam sözcük ("ses" ≠ "sessiz"), uzunlar ek alabilir ("ajanı"). */
+function triggerRe(w) {
+  return new RegExp(`(^|[^\\p{L}\\p{N}])${escRe(w)}${w.length <= 3 ? "(?![\\p{L}\\p{N}])" : ""}`, "u");
+}
+const usable = (trg) => { const w = lowTr(trg).trim(); return w.length >= 3 ? w : null; };
+
+/** Metni aksiyonlarla eşler: tetikleyici sözcükleri (aksiyon ön yazısı `triggers`) puanlanır; en iyi `limit` aksiyon adı. skip: yok sayılan tetikleyiciler. */
+export function matchActions(text, actions, limit = 3, skip = new Set()) {
+  const t = lowTr(stripNonLinks(text));
   const scored = [];
   for (const a of actions) {
     let score = 0;
     for (const trg of a.triggers) {
-      const w = low(trg).trim();
-      if (w.length < 3) continue;
-      const re = new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "u");
-      if (re.test(t)) score += w.length > 5 ? 2 : 1;
+      const w = usable(trg);
+      if (!w || skip.has(w)) continue;
+      if (triggerRe(w).test(t)) score += w.length > 5 ? 2 : 1;
     }
     if (score) scored.push({ name: a.name, score });
   }
   return scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)).slice(0, limit).map((x) => x.name);
+}
+
+/**
+ * Bir not kümesi için eşleyici: kümenin çoğunda geçen tetikleyiciler (ör. "claude", "oturum") ayırt edici değildir, yok sayılır
+ * (belge sıklığı > maxShare, küme en az 8 not). Aksiyon adı tetikleyicisi her zaman kalır. Dönen: (metin) → aksiyon adları.
+ */
+export function actionMatcher(actions, corpus, { limit = 3, maxShare = 0.35 } = {}) {
+  const skip = new Set();
+  if (corpus.length >= 8) {
+    const texts = corpus.map((x) => lowTr(stripNonLinks(x)));
+    const names = new Set(actions.map((a) => lowTr(a.name.replace(/-/g, " "))));
+    for (const w of new Set(actions.flatMap((a) => a.triggers.map(usable).filter(Boolean)))) {
+      if (names.has(w)) continue;
+      const re = triggerRe(w);
+      const df = texts.filter((t) => re.test(t)).length;
+      if (df / texts.length > maxShare) skip.add(w);
+    }
+  }
+  const fn = (text) => matchActions(text, actions, limit, skip);
+  fn.skipped = skip;
+  return fn;
 }

@@ -4,6 +4,7 @@ purpose: Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller iç
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
 triggers: ["lsp", "dil sunucusu", "language server", "pyright", "rust-analyzer", "gopls", "clangd"]
+type: aksiyon
 ---
 # Aksiyon: Dil sunucuları (LSP)
 

@@ -4,6 +4,7 @@ purpose: HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) 
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
 triggers: ["önizleme", "preview", "localhost", "F5", "çalıştır", "iframe", "sandbox"]
+type: aksiyon
 ---
 # Aksiyon: Önizleme ve Çalıştır
 

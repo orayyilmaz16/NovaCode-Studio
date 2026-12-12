@@ -13,7 +13,7 @@ Bu klasör, projeyi çalıştıran her ajanın (Claude Code, alt ajanlar, CI bot
 |---|---|---|
 | [[MAP]] | Kasa haritası: tüm katmanlar (beyin, kök belgeler, wiki TR/EN, sürümler, devir ve sürüm notu parçaları) tek girişte; Obsidian grafiğinin merkezi | `scripts/vault.mjs` (otomatik) |
 | [[PROJECT]] | Ürün, mimari, süreçler, veri akışları | Elle (mimari değişince) |
-| [[DECISIONS]] | Neden böyle yaptık (tarihli karar günlüğü) | Elle (karar alınınca) |
+| [[DECISIONS]] | Neden böyle yaptık (tarihli karar günlüğü; en yeni 30 kayıt, eskiler aylık arşivde `decisions/karar-YYYY-MM`) | Elle en üste (karar alınınca); arşive taşıma `scripts/vault.mjs` |
 | [[STATE]] | Sürüm, dosya haritası, IPC, i18n, CI | `scripts/brain.mjs` (otomatik) |
 | [[VERSIONS]] | Sürüm geçmişi: her etiket, tür (major/minor/patch), özet, notlar | `scripts/release.mjs` (otomatik) |
 | [[brain/AUDIT|AUDIT]] | Otomatik sezgisel denetim raporu (güvenlik, performans, kalite; önceki taramaya göre fark) | `scripts/audit-scan.mjs` (otomatik) |

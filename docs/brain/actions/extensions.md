@@ -4,6 +4,7 @@ purpose: Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma;
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, STATE]
 triggers: ["eklenti", "extension", "marketplace", "mağaza", "vsix", "open vsx", "tema yükle"]
+type: aksiyon
 ---
 # Aksiyon: Eklenti mağazası
 

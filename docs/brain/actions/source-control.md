@@ -4,6 +4,7 @@ purpose: Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash,
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, git-github]
 writes: [CHANGELOG, DECISIONS, testing]
 triggers: ["fark", "diff", "dal seçici", "branch", "merge", "birleştir", "stash", "etiket", "tag", "sorunlar", "hata sayacı", "problems"]
+type: aksiyon
 ---
 # Aksiyon: Kaynak denetimi ve Sorunlar
 

@@ -79,6 +79,8 @@ const root = path.join(__dirname, '..', '..');
   W('release-notes/v1.0.0.md', '# v1.0.0\n');
   W('server/deploy/README.md', '# Dağıtım\n');
   W('notlar/yeni-fikir.md', '# Yeni fikir\n');
+  W('docs/brain/details/mcp-ayrinti.md', '---\nparent: mcp\npurpose: ayrıntı\n---\n# MCP ayrıntı\n');
+  W('durum.d/20261212-090000-alanli-beef.md', '- 12.12.2026: MCP sunucusu düzeldi. <!-- alan: i18n -->\n');
   const list = () => {
     const out = [];
     (function walk(d) { for (const e of fs.readdirSync(path.join(tmp, d), { withFileTypes: true })) { const p = d ? `${d}/${e.name}` : e.name; if (e.isDirectory()) walk(p); else if (p.endsWith('.md')) out.push(p); } })('');
@@ -104,6 +106,24 @@ const root = path.join(__dirname, '..', '..');
   ok(/vault:links:start/.test(rd('docs/brain/actions/i18n.md')) && /\r\n/.test(rd('docs/brain/actions/i18n.md')) && !/[^\r]\n<!-- vault/.test(rd('docs/brain/actions/i18n.md')), 'CRLF dosyada satır sonu korunur');
   ok(/🌐 \[English\]\(Installation\)/.test(rd('docs/wiki/Kurulum.md')) && /🌐 \[Türkçe\]\(Kurulum\)/.test(rd('docs/wiki/Installation.md')), 'wiki TR ↔ EN dil geçişi (GitHub wiki biçimi)');
   ok(/\*\*Kullanıcı belgesi:\*\* \[\[Home\]\] · \[\[Home-EN\]\]/.test(rd('docs/brain/actions/wiki.md')), 'aksiyon → ilgili wiki sayfaları (çiftiyle)');
+  // Ayrıntı notu ↔ üst aksiyon, not türü
+  ok(/\*\*Ayrıntı notları:\*\* \[\[mcp-ayrinti\]\]/.test(mcp) && /\*\*Üst aksiyon:\*\* \[\[mcp\]\]/.test(rd('docs/brain/details/mcp-ayrinti.md')), 'ayrıntı notu üst aksiyona, aksiyon ayrıntı notuna bağlanır');
+  ok(/^---\naction: mcp[\s\S]*\ntype: aksiyon\n---\n# MCP/.test(mcp) && /\ntype: ayrinti\n---\n/.test(rd('docs/brain/details/mcp-ayrinti.md')), 'ön yazıya tür eklenir (kapanış satırı bozulmaz)', mcp.slice(0, 160));
+  ok(/\r\ntype: aksiyon\r\n---\r\n/.test(rd('docs/brain/actions/i18n.md')) || /\ntype: aksiyon\n---\r\n/.test(rd('docs/brain/actions/i18n.md')), 'CRLF aksiyonda tür satırı eklenir');
+  ok(/alanli\]\] → \[\[i18n\]\]$/m.test(rd('durum.d/README.md')), 'açık alan (<!-- alan: … -->) tahmini geçersiz kılar (MCP geçse de i18n)', rd('durum.d/README.md'));
+  // Tuval, ilk kurulum dosyaları, harita bölümleri
+  const cv = JSON.parse(rd(V.CANVAS_FILE));
+  const ids = new Set(cv.nodes.map((n) => n.id));
+  ok(cv.nodes.length >= 5 && cv.edges.every((e) => ids.has(e.fromNode) && ids.has(e.toNode)) && cv.nodes.every((n) => n.type === 'text'), 'tuval: geçerli JSON Canvas, oklar var olan düğümlere, hafif metin düğümleri');
+  ok(cv.nodes.some((n) => /\[\[mcp\]\]/.test(n.text)) && cv.nodes.some((n) => /\[\[mcp-ayrinti\]\]/.test(n.text)), 'tuval aksiyon ve ayrıntı notlarını bağlar');
+  for (const f of Object.keys(V.SEED_FILES)) ok(fs.existsSync(path.join(tmp, f)), `ilk kurulum dosyası: ${f}`);
+  ok(/filters:[\s\S]*file\.inFolder\("docs\/brain\/actions"\)[\s\S]*views:\n  - type: table/.test(rd('docs/brain/bases/Aksiyonlar.base')), 'Bases tablosu: klasör süzgeci ve tablo görünümü');
+  ok(/## Çalışma alanı[\s\S]*\[\[sablon-aksiyon\]\][\s\S]*\[\[Gelen-kutusu\]\][\s\S]*## Grafik görünümleri/.test(rd('docs/brain/MAP.md')), 'harita: şablonlar, gelen kutusu ve hazır grafik süzgeçleri');
+  ok(!Object.keys(V.SEED_FILES).filter((f) => f.endsWith('.md')).some((f) => /\[\[/.test(V.SEED_FILES[f])), 'şablonlarda bağlantı yok (kopyalanınca çözülemeyen bağlantı üretmez)');
+  // Kullanıcı değişikliği korunur: tuvalin biçimi (girinti) ve Bases tablosu ezilmez
+  W(V.CANVAS_FILE, JSON.stringify(cv, null, 2));
+  W('docs/brain/bases/Aksiyonlar.base', rd('docs/brain/bases/Aksiyonlar.base') + '  - type: cards\n    name: Kartlar\n');
+  ok(run().writes.size === 0, 'tuvalin yalnız biçimi değişince ve kullanıcı Bases görünümü ekleyince yeniden yazılmaz');
   // Yeni not eklenince sistem kendini günceller
   W('durum.d/20261213-000000-ceviri-notu-abcd.md', '- 13.12.2026: çeviri anahtarları eklendi.\n');
   const p3 = run();
@@ -121,9 +141,44 @@ const root = path.join(__dirname, '..', '..');
   const pg = V.plan({ root: tmp2, files: ['a.md'], read: (f) => fs.readFileSync(path.join(tmp2, f), 'utf8') });
   const gj = JSON.parse(pg.writes.get('.obsidian/graph.json'));
   ok(gj.scale === 0.5 && gj.repelStrength === 3 && gj.search === '' && gj.colorGroups.length === V.GRAPH_MANAGED.colorGroups.length, 'graph.json: renk grupları/filtre yönetilir, yakınlaştırma ve kuvvetler korunur');
-  ok(gj.colorGroups[0].query === 'file:MAP' && gj.colorGroups.findIndex((c) => c.query === 'path:docs/brain/actions') < gj.colorGroups.findIndex((c) => c.query === 'path:docs/brain'), 'renk grubu sırası: özel önce (ilk eşleşen kazanır)');
+  ok(gj.colorGroups[0].query === '[type:harita]' && gj.colorGroups.findIndex((c) => c.query === '[type:aksiyon]') < gj.colorGroups.findIndex((c) => c.query === 'path:docs/brain'), 'renk grubu sırası: özel önce (ilk eşleşen kazanır), türe göre');
   ok(!V.problems(pg).some((e) => /graph\.json/.test(e)), 'grafik ayarı farkı hata değil uyarı (Obsidian açıkken geri yazabilir)');
   fs.rmSync(tmp2, { recursive: true, force: true });
+
+  // ---- karar günlüğü arşivi
+  const tmp4 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-d-'));
+  const W4 = (f, t) => { fs.mkdirSync(path.join(tmp4, path.dirname(f)), { recursive: true }); fs.writeFileSync(path.join(tmp4, f), t); };
+  const K = V.DECISIONS_KEEP;
+  const ent = [];
+  for (let i = 0; i < K + 6; i++) { const d = i < K ? `${String(1 + (i % 10)).padStart(2, '0')}.12.2026` : `${String(10 + i - K).padStart(2, '0')}.11.2026`; ent.push(`## ${d} — Karar ${i}\nNeden ${i}.`); }
+  ent.push('## 15.12.2026 — En yeni (sona eklenmiş)\nNeden yeni.');
+  W4('docs/brain/DECISIONS.md', `# Karar günlüğü\n\nYeni karar en üste.\n\n${ent.join('\n\n')}\n`);
+  const list4 = () => { const out = []; (function walk(d) { for (const e of fs.readdirSync(path.join(tmp4, d), { withFileTypes: true })) { const q = d ? `${d}/${e.name}` : e.name; if (e.isDirectory()) walk(q); else if (q.endsWith('.md')) out.push(q); } })(''); return out.sort(); };
+  const run4 = () => V.plan({ root: tmp4, files: list4(), read: (f) => fs.readFileSync(path.join(tmp4, f), 'utf8') });
+  const d1 = run4();
+  ok(V.problems(d1).every((e) => !/DECISIONS|decisions\//.test(e)), 'karar arşivi bekleyişi hata değil (uyarı)', V.problems(d1).join(' | '));
+  ok(V.softPending(d1).includes('docs/brain/DECISIONS.md'), 'karar arşivi bekleyişi uyarı olarak raporlanır');
+  V.apply(d1, tmp4);
+  const dec = fs.readFileSync(path.join(tmp4, 'docs/brain/DECISIONS.md'), 'utf8');
+  const arc = fs.readFileSync(path.join(tmp4, 'docs/brain/decisions/karar-2026-11.md'), 'utf8');
+  const heads = (t) => (t.match(/^## \d{2}\./gm) || []).length;
+  const arc12 = fs.readFileSync(path.join(tmp4, 'docs/brain/decisions/karar-2026-12.md'), 'utf8');
+  ok(heads(dec) === K && heads(arc) === 6 && heads(dec) + heads(arc) + heads(arc12) === ent.length, `karar günlüğü: en yeni ${K} kalır, eskiler aylık arşive; kayıt kaybı yok`, `${heads(dec)}+${heads(arc)}+${heads(arc12)}`);
+  ok(/^# Karar günlüğü\n\nYeni karar en üste\.\n\n## 15\.12\.2026 — En yeni/.test(dec), 'baş metin korunur, sona eklenen yeni kayıt en üste sıralanır');
+  ok(/\ntype: karar\nmonth: 2026-11\n/.test(arc) && /\[\[DECISIONS\|/.test(arc) && /\[\[karar-2026-11\|Kasım 2026\]\] \(6\)/.test(dec), 'arşiv türlü ve günlüğe bağlı; günlük arşivi sayısıyla listeler');
+  ok(run4().writes.size === 0, 'karar arşivi idempotent', [...run4().writes.keys()].join());
+  W4('docs/brain/DECISIONS.md', dec.replace('# Karar günlüğü\n\nYeni karar en üste.\n\n', '# Karar günlüğü\n\nYeni karar en üste.\n\n## 16.12.2026 — Daha yeni\nNeden.\n\n'));
+  const d2 = run4(); V.apply(d2, tmp4);
+  const arc2 = fs.readFileSync(path.join(tmp4, 'docs/brain/decisions/karar-2026-12.md'), 'utf8');
+  ok(heads(fs.readFileSync(path.join(tmp4, 'docs/brain/DECISIONS.md'), 'utf8')) === K && heads(arc2) === heads(arc12) + 1 && heads(fs.readFileSync(path.join(tmp4, 'docs/brain/decisions/karar-2026-11.md'), 'utf8')) === 6, 'yeni kayıt eklenince en eski aralık kaydı arşive geçer, kasım arşivi aynen kalır');
+  fs.rmSync(tmp4, { recursive: true, force: true });
+
+  // ---- eşleyici: kısa tetikleyici tam sözcük, kümede çok yaygın tetikleyici ayırt edici değil
+  const A2 = [{ name: 'ai-assistant', triggers: ['ai assistant', 'ses', 'claude'] }, { name: 'mcp', triggers: ['mcp', 'sunucu'] }];
+  ok(L.matchActions('sessiz mod', A2).length === 0 && L.matchActions('ses kaydı', A2).join() === 'ai-assistant', '3 harfli tetikleyici yalnız tam sözcük ("ses" ≠ "sessiz")');
+  const corpus = Array.from({ length: 10 }, (_, i) => (i < 6 ? `Claude turu ${i}` : `mcp sunucusu ${i}`));
+  const mm = L.actionMatcher(A2, corpus);
+  ok(mm.skipped.has('claude') && mm('Claude turu bitti').length === 0 && mm('mcp sunucusu').join() === 'mcp', 'kümenin çoğunda geçen tetikleyici yok sayılır (her nota aynı aksiyon bağlanmaz)', [...mm.skipped].join());
 
   // ---- wiki eşleşmeleri tutarlı
   const pages = new Set(fs.readdirSync(path.join(root, 'docs/wiki')).filter((n) => n.endsWith('.md')).map((n) => n.slice(0, -3)));
@@ -139,6 +194,13 @@ const root = path.join(__dirname, '..', '..');
   execFileSync(process.execPath, [path.join(root, 'scripts/durum-add.mjs'), '--slug', 'x', '--text', '01.02.2026: deneme notu'], { cwd: tmp3, stdio: 'ignore' });
   const note = fs.readFileSync(path.join(tmp3, 'durum.d', fs.readdirSync(path.join(tmp3, 'durum.d'))[0]), 'utf8');
   ok(/^- \d{2}\.\d{2}\.\d{4}: deneme notu\n$/.test(note), 'durum-add: metindeki tarih ikinci kez eklenmez', note);
+  const acts3 = path.join(tmp3, 'acts'); fs.mkdirSync(acts3); fs.writeFileSync(path.join(acts3, 'mcp.md'), '# m\n');
+  const env3 = { ...process.env, NOVA_ACTIONS_DIR: acts3 };
+  execFileSync(process.execPath, [path.join(root, 'scripts/durum-add.mjs'), '--slug', 'y', '--text', 'alanlı not', '--area', 'mcp'], { cwd: tmp3, stdio: 'ignore', env: env3 });
+  const notes3 = fs.readdirSync(path.join(tmp3, 'durum.d')).map((n) => fs.readFileSync(path.join(tmp3, 'durum.d', n), 'utf8'));
+  ok(notes3.some((t) => /alanlı not <!-- alan: mcp -->\n$/.test(t)), 'durum-add --area: görünmez alan işareti yazılır');
+  let bad = 0; try { execFileSync(process.execPath, [path.join(root, 'scripts/durum-add.mjs'), '--slug', 'z', '--text', 'x', '--area', 'yok'], { cwd: tmp3, stdio: 'ignore', env: env3 }); } catch (e) { bad = e.status; }
+  ok(bad === 1, 'durum-add --area: bilinmeyen aksiyon hata verir (yazım yanlışı sessiz kaybolmaz)');
   fs.rmSync(tmp3, { recursive: true, force: true });
   ok(fs.readFileSync(path.join(root, 'scripts/doc-sync.mjs'), 'utf8').includes('/^durum\\.d\\//.test(f) && !/\\/README\\.md$/i.test(f)'), 'doc-sync: üretilen durum.d/README durum notu sayılmaz');
 

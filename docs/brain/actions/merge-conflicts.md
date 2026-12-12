@@ -4,6 +4,7 @@ purpose: Dal ile main birleşirken sık çıkan çakışmaları dosya başına b
 reads: [CLAUDE, AGENT, CHANGELOG, versioning, doc-sync]
 writes: [DECISIONS, AGENT]
 triggers: ["çakışma", "conflict", "merge", "birleştir", "rebase", "PR çakışıyor", "CONFLICTING"]
+type: aksiyon
 ---
 # Aksiyon: Birleştirme çakışmaları
 

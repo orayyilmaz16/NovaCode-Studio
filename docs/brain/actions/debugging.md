@@ -4,6 +4,7 @@ purpose: Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değ
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
 triggers: ["debug", "hata ayıklama", "kesme noktası", "breakpoint", "F5", "inspector"]
+type: aksiyon
 ---
 # Aksiyon: Hata ayıklama
 

@@ -4,6 +4,7 @@ purpose: Proje beynini (docs/brain) güncel ve tutarlı tutmak
 reads: [BRAIN, AGENT, STATE]
 writes: [BRAIN, STATE, DECISIONS, AGENT]
 triggers: ["beyin", "md güncelle", "bağlam", "dokümantasyon"]
+type: aksiyon
 ---
 # Aksiyon: Beyin bakımı
 
