@@ -3,6 +3,7 @@ action: obsidian
 purpose: Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları
 reads: [BRAIN, PROJECT, brain-maintenance, security-kvkk]
 writes: [DECISIONS, STATE]
+watches: [scripts/vault.mjs, scripts/vault-lib.mjs, .obsidian/]
 triggers: ["obsidian", "kasa", "vault", "grafik görünümü", "geri bağlantı", "wikilink"]
 type: aksiyon
 ---
@@ -30,7 +31,7 @@ Git'e girmeyenler (`.gitignore`): `workspace*.json` (pencere düzeni), `cache`, 
 - **Üretilen dosyalara elle yazma:** `STATE`, `LOG`, `AUDIT`, `VERSIONS`, `DOCKER` otomatik üretilir; Obsidian'da düzenlenirse sonraki turda ezilir. Elle yazılanlar: `PROJECT`, `DECISIONS`, `BACKLOG`, `actions/*`, `AGENT`, `CLAUDE`.
 - **Bağlantı biçimi:** çift köşeli parantez içinde dosya adı. Aynı ada (büyük/küçük harf yok sayılarak) sahip iki dosya varsa Obsidian hangisini açacağını bilemez; bu durumda **yol nitelikli** yaz: `[[actions/audit|audit]]` (aksiyon) ve `[[brain/AUDIT|AUDIT]]` (rapor). Üreticiler (`brain.mjs`, `doc-sync.mjs`) bunu kendileri yapar.
 - **Yeni not:** Obsidian yeni notu [[Gelen-kutusu|gelen kutusuna]] (`docs/brain/notlar/`) açar; olgunlaşınca taşı. Aksiyon için şablon `sablon-aksiyon` (ön yazı: `action`, `purpose`, `reads`, `writes`) ve [[BRAIN]] tablosuna satır. Taşınmamış not haritada "Diğer notlar" altında görünür.
-- **Büyüyen aksiyon:** ~20 KB'ı aşan aksiyonun konu bölümleri `docs/brain/details/<ad>.md` ayrıntı notuna taşınır (ön yazı `parent: <aksiyon>`, şablon `sablon-ayrinti`); kural ve güvenlik sınırı üst aksiyonda kalır, bağlantıları üretici kurar. İlk bölme 12.12.2026: `ai-assistant` 55→16 KB, `ui-design` 40→12 KB.
+- **Büyüyen aksiyon:** ~20 KB'ı aşan aksiyonun konu bölümleri `docs/brain/details/<ad>.md` ayrıntı notuna taşınır (ön yazı `parent: <aksiyon>`, şablon `sablon-ayrinti`); kural ve güvenlik sınırı üst aksiyonda kalır, bağlantıları üretici kurar. İlk bölme 12.12.2026: `ai-assistant` 55→19 KB, `ui-design` 40→12 KB; ikinci tur: `git-github` 25→2, `mcp` 23→4, `settings` 20→6 KB, `ai-agent-window` ayrıntısı ikiye.
 - **Obsidian Git eklentisini kurma:** commit/push zaten Stop hook'u (`scripts/auto-commit.mjs`) ile otomatiktir; ikisi çakışır. Obsidian'da yaptığın `.md` değişikliği bir sonraki Claude turu sonunda otomatik commit'e girer (belge kuralları aynı).
 - **Wiki** (`docs/wiki/`) kasadadır; TR/EN çift sayfa aynı adlı olduğundan bağlantılar yol nitelikli wikilink olarak yazılır.
 
@@ -58,6 +59,10 @@ Renkler (ilk eşleşen kazanır): harita beyaz · aksiyonlar mavi · ayrıntı n
 
 **Kurallar:** `<!-- vault:* -->` bloklarına ve [[MAP]]'e elle yazma (sonraki turda ezilir); blok dışındaki metin serbest. Yeni wiki sayfası = `WIKI_PAIRS`'e TR/EN çifti; yeni aksiyonun kullanıcı sayfası varsa `ACTION_WIKI`. Durum notu metnine tarih yazma (`durum-add` ekler; yazılırsa artık ikinci kez eklenmez). Obsidian açıkken grafik ayarını kendi belleğinden geri yazabilir: renkler eski görünürse `npm run brain`, sonra Obsidian'da komut paleti → **Reload app without saving**.
 
+**İzlenen kod (`watches`):** aksiyonun ön yazısında isteğe bağlı `watches: [yol, dizin/, ...]` (kod dosyaları/dizinleri). AUDIT "Kasa sağlığı" izlenen kod aksiyon + ayrıntı notlarından 14 günden fazla sonra commit edilmişse "kod notun önüne geçti" der (tek `git log`; kodla birlikte güncellenen not temiz sayılır). Var olmayan yol `brain:check`'te kırık referans (hata): dosya taşınınca/silinince not da güncellenir. Bağlantı bloğunda "İzlediği kod" satırı olarak görünür. İlk atama 26 aksiyona yapıldı (Stop hook'taki `areaOf` regex'i ile uyumlu seçildi); yeni aksiyonda ön yazıya ekle.
+
+**Karar arşivi konuları:** her `karar-YYYY-MM.md` ön yazısına `tags: [...]` (en çok 8 konu; Obsidian etiket panelinden süzülür) ve kayıtlardan önce `vault:topics` konu dizini (konu başına sayı ve ilk 3 başlık) yazılır. Konu **tahmindir** (aksiyon tetikleyicileri, ortak sözcükler elenir); kayıt metnine dokunulmaz.
+
 **Kasa sağlığı:** `npm run audit` ([[brain/AUDIT|AUDIT]] "Kasa sağlığı") aksiyon/ayrıntı notlarından ≥ 20 KB olanı "bölme zamanı", ≥ 16 KB olanı "yaklaşan" diye listeler; `vault:check` aynı bölme uyarısını verir. Ayrıca 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası (kod değiştiyse içerik güncel mi?). Bölme zamanı gelince konu bölümlerini `details/` notuna taşı (yukarıdaki "Büyüyen aksiyon" kuralı).
 
 **Denetim (`brain:check`, CI):** üretilen bloklar güncel değilse, aksiyon ön yazısındaki `reads`/`writes` ya da `ACTION_WIKI`/`ACTION_NOTES` eşlemesi var olmayan nota işaret ediyorsa (kırık referans), grafik birden çok parçaya bölünmüşse, yetim not, çözülemeyen ya da belirsiz bağlantı varsa hata; `graph.json`/tuval farkı, bekleyen karar arşivi taşıması, eksik ilk kurulum dosyası ve "Diğer notlar"daki not uyarıdır. `npm run vault -- --stats` özet verir. Test: `scripts/tests/vault.test.cjs` (sahte kasada uçtan uca, idempotentlik, CRLF, gerçek depo tek parça).
@@ -73,5 +78,6 @@ Kasa tamamen yereldir; ağa gidilmez. Belgelerde kişisel veri, anahtar, token y
 
 - **Okur:** [[BRAIN]] · [[PROJECT]] · [[brain-maintenance]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[STATE]]
+- **İzlediği kod:** `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `.obsidian/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

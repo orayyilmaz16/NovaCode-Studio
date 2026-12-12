@@ -183,6 +183,7 @@ const vaultHealth = [
   `- Bölme zamanı (aksiyon/ayrıntı ≥ ${HEALTH.splitKb} KB): ${vh.split.length ? kbList(vh.split) + " → konu bölümlerini \`docs/brain/details/\` ayrıntı notuna taşı" : "yok"}`,
   `- Yaklaşan (≥ ${HEALTH.warnKb} KB): ${vh.near.length ? kbList(vh.near) : "yok"}`,
   `- Diğer büyük notlar: ${vh.big.length ? vh.big.map((r) => `\`${r.f}\` ${r.kb} KB`).join(", ") : "yok"}`,
+  `- Kod notun önüne geçti (izlenen kod, aksiyon notundan >${HEALTH.driftDays} gün sonra değişti; ön yazı \`watches\`): ${vh.drift.length ? vh.drift.slice(0, 8).map((d) => `[[actions/${d.action}|${d.action}]] (${d.days} gün; \`${d.file}\` ${d.code}, not ${d.doc})`).join(", ") + (vh.drift.length > 8 ? ` …(+${vh.drift.length - 8})` : "") : "yok"}`,
   `- ${HEALTH.staleDays} günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: ${vh.stale.length ? vh.stale.slice(0, 12).map((x) => `\`${x.f.split("/").pop().replace(/\.md$/, "")}\` (${x.d})`).join(", ") + (vh.stale.length > 12 ? ` …(+${vh.stale.length - 12})` : "") : "yok"} (kod değiştiyse içerik güncel mi bak)`,
   "",
 ].join("\n");

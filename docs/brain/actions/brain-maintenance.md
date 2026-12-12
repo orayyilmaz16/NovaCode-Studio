@@ -3,6 +3,7 @@ action: brain-maintenance
 purpose: Proje beynini (docs/brain) güncel ve tutarlı tutmak
 reads: [BRAIN, AGENT, STATE]
 writes: [BRAIN, STATE, DECISIONS, AGENT]
+watches: [scripts/brain.mjs, scripts/vault.mjs, scripts/vault-lib.mjs]
 triggers: ["beyin", "md güncelle", "bağlam", "dokümantasyon"]
 type: aksiyon
 ---
@@ -34,5 +35,6 @@ Baştaki alanlar: `action`, `purpose`, `reads`, `writes`, `triggers`. Gövde: ö
 
 - **Okur:** [[BRAIN]] · [[AGENT]] · [[STATE]]
 - **Yazar:** [[BRAIN]] · [[STATE]] · [[DECISIONS]] · [[AGENT]]
+- **İzlediği kod:** `scripts/brain.mjs`, `scripts/vault.mjs`, `scripts/vault-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

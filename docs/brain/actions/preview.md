@@ -3,6 +3,7 @@ action: preview
 purpose: HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
+watches: [src/components/Preview.tsx]
 triggers: ["önizleme", "preview", "localhost", "F5", "çalıştır", "iframe", "sandbox"]
 type: aksiyon
 ---
@@ -34,5 +35,6 @@ Bağlantı açma yalnız gerçek tıklamadan (`isTrusted`), 1,5 sn hız sınırl
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[settings]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
+- **İzlediği kod:** `src/components/Preview.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

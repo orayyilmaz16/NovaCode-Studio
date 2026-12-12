@@ -54,6 +54,6 @@ Arama sekmesinin AI modu `electron/ai/ai-search.cjs` ile doğal dil sorgusunu ar
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
-- **Kardeş notlar:** [[ai-agent-window]] · [[ai-completion]]
+- **Kardeş notlar:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-completion]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

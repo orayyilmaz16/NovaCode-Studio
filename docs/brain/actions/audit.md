@@ -3,6 +3,7 @@ action: audit
 purpose: Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri
 reads: [BRAIN, AUDIT, BACKLOG, security-kvkk]
 writes: [BACKLOG, DECISIONS, AGENT]
+watches: [scripts/audit-scan.mjs]
 triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "bugfix", "audit"]
 type: aksiyon
 ---
@@ -34,5 +35,6 @@ type: aksiyon
 
 - **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[BACKLOG]] · [[security-kvkk]]
 - **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
+- **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

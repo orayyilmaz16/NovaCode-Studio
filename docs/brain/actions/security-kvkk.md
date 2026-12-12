@@ -3,6 +3,7 @@ action: security-kvkk
 purpose: IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı
 reads: [CLAUDE, AGENT, PROJECT, SECURITY]
 writes: [DECISIONS, CHANGELOG]
+watches: [electron/security/, electron-main.cjs, electron-preload.cjs]
 triggers: ["ipc", "güvenlik", "kvkk", "token", "kişisel veri", "3. parti"]
 type: aksiyon
 ---
@@ -109,5 +110,6 @@ IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[PROJECT]] · [[SECURITY]]
 - **Yazar:** [[DECISIONS]] · [[CHANGELOG]]
 - **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
+- **İzlediği kod:** `electron/security/`, `electron-main.cjs`, `electron-preload.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

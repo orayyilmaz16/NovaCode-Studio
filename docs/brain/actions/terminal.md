@@ -3,6 +3,7 @@ action: terminal
 purpose: Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
+watches: [electron/terminal/, src/components/Terminal.tsx]
 triggers: ["terminal", "powershell", "cmd", "istem", "ansi", "panel"]
 type: aksiyon
 ---
@@ -118,5 +119,6 @@ Agent Window PTY oturum hook'u (`useAgentTerminals`, grup/panel tipleri, `MAX_SP
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
+- **İzlediği kod:** `electron/terminal/`, `src/components/Terminal.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

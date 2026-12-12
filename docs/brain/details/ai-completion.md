@@ -24,6 +24,6 @@ purpose: AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarlar�
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
-- **Kardeş notlar:** [[ai-agent-window]] · [[ai-chat]]
+- **Kardeş notlar:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

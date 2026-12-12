@@ -3,6 +3,7 @@ action: doc-sync
 purpose: Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
 reads: [CLAUDE, AGENT, BRAIN, brain-maintenance]
 writes: [DECISIONS, AGENT, LOG, PROJECT]
+watches: [scripts/doc-sync.mjs]
 triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon", "kural"]
 type: aksiyon
 ---
@@ -61,5 +62,6 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[BRAIN]] · [[brain-maintenance]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]] · [[LOG]] · [[PROJECT]]
+- **İzlediği kod:** `scripts/doc-sync.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

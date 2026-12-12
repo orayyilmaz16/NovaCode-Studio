@@ -33,7 +33,7 @@
 		{
 			"id": "ayrinti",
 			"type": "text",
-			"text": "## Ayrıntı ve arşiv\n\n**Ayrıntı:** [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-git-panel]] · [[ui-responsive]]\n\n**Karar arşivi:** [[karar-2026-12]] · [[karar-2026-11]]",
+			"text": "## Ayrıntı ve arşiv\n\n**Ayrıntı:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[git-commit-akisi]] · [[git-gecmis-dallar]] · [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]] · [[settings-bicimlendirme]] · [[settings-tema]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-git-panel]] · [[ui-responsive]]\n\n**Karar arşivi:** [[karar-2026-12]] · [[karar-2026-11]]",
 			"x": 560,
 			"y": 380,
 			"width": 460,

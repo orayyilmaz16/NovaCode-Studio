@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatasını gösterdi; koşucuya "kararsız" raporu
+Tam koşuda `mcp` testi aralıklı düşüyordu. Yeniden denemeyi gizleyen bir çözüm yerine nedeni arandı (koşucu artık `FAIL` satırlarını ayrıca basar). Bulunanlar, ikisi de kullanıcıya görünür: (1) bağlanırken "durdur" bekleyen isteği reddettirip durumu `error` yapıyordu (`start()` `catch`); (2) çöken sunucuda `fail()` iki yoldan çağrılıp öncekini iptal etmeden zamanlayıcı kuruyordu, sızan zamanlayıcı sunucuyu durdurulduktan sonra yeniden başlatıyordu. Çözüm: `gen` sayacı + zamanlayıcıda `wantRun`/`gen` denetimi; üç yeni test düzeltme olmadan düşer. `testrun` testi sabit 700 ms beklemek yerine çıktıyı bekler. Koşucuya tek yeniden deneme ve `≈ kararsız` raporu eklendi: düşen test ikincide geçerse CI yeşil kalır ama rapor ve `FAIL` satırı görünür (yeniden denemeye güvenilmez; kararsızlık görülünce kök neden aranır). Aynı tur: `git-github`, `mcp`, `settings` ve `ai-agent-window` ayrıntıya bölündü (20 KB eşiği); aksiyonlara `watches` (kod notun önüne geçerse AUDIT uyarır) ve karar arşivlerine tahmini konu etiketi eklendi. Wiki'ye tür eklenmedi (yukarıdaki karar).
+
 ## 12.12.2026 — Obsidian kasası: büyük notlar bölündü, karar günlüğü arşivlenir, not türü ve çalışma araçları
 Kurucu isteği ("önerdiklerinin hepsi"). (1) Büyük notlar: `ai-assistant` (55 KB) ve `ui-design` (40 KB) konu bölümleri `docs/brain/details/` ayrıntı notlarına taşındı (içerik aynen; kural/güvenlik üst aksiyonda). (2) Karar günlüğü 125 KB'tı: tek dosyayı aylara bölmek "günlüğe ekle" alışkanlığını ve tüm [[DECISIONS]] bağlantılarını bozardı; onun yerine günlük en yeni 30 kaydı tutar, eskiler `scripts/vault.mjs` ile aylık arşive **taşınır** (silinmez, sıra yeniden eskiye). (3) Ön yazıya `type` (aksiyon/ayrinti/karar/harita): grafik renkleri ve Bases tabloları klasör yerine türe bakar; wiki ve devir/sürüm parçalarına ön yazı eklenmez (GitHub wiki tablo gösterir, parçaları betikler okur). (4) Obsidian: desteklenmeyen dosyalar gizli (637 kod/JSON dosyası gezgini dolduruyordu), yeni not gelen kutusuna, şablonlar ve Bases tabloları çekirdek eklentiyle; topluluk eklentisi (Dataview, Obsidian Git) ve Sync/Publish önerilmez (ağ/otomatik commit çakışması, KVKK). (5) Tuval `MAP.canvas` metin düğümlü (dosya düğümü büyük notları önizler, yavaşlatır). (6) Devir notu eşleşmesi: `durum:add --area` kesin bağ; tahminde 3 harfli tetikleyici tam sözcük, kümenin %35'inden fazlasında geçen tetikleyici yok sayılır. Sonradan: kırık `reads`/`writes`/eşleme referansı hata oldu; kasa sağlığı (boyut ve 90 gün) AUDIT raporuna girdi, bölme otomatik değil uyarıdır (neyin nereye bölüneceği içerik kararı). Wiki'ye tür eklenmedi: wiki klasörü zaten tek renk grubu (`path:docs/wiki`) ve GitHub wiki ön yazıyı tablo gösterir. Yan bulgu: `ai-assistant.md` içinde `\0` yerine gerçek NUL baytı vardı, git dosyayı ikili sayıyordu; düzeltildi.
 
@@ -92,11 +95,8 @@ Karar: SSH bağlantısı IDE'ye yönlendirmeden Ajan penceresinde yapılır; soh
 ## 08.12.2026 — Agent Window geçişleri ve duyarlılık
 Karar: terminal ve şerit bölümleri jeton tabanlı açılıp kapanır (`data-open`, grid 0fr→1fr, `inert`); düzen pencere/tablet/tam ekran için kapsayıcı sorgularıyla kademelenir. Gerekçe: dar pencerede sohbet sütunu yer kaplıyordu, ani açılış kopuk görünüyordu.
 
-## 08.12.2026 — Sohbet sütunu yüzde tavanı, canlı şema
-Karar: pencere modunda sohbet/yazma alanı piksel yerine yüzde tavanıyla daralır; karşılama şeması etkileşimli ayrı bileşen oldu. Yeni metin yok (i18n etkilenmez).
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (73) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (74) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

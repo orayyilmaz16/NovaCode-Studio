@@ -80,7 +80,7 @@
 | `electron/mcp/mcp-host.cjs` | 203 |
 | `electron/mcp/mcp-market.cjs` | 144 |
 | `electron/mcp/mcp-oauth.cjs` | 244 |
-| `electron/mcp/mcp-server.cjs` | 641 |
+| `electron/mcp/mcp-server.cjs` | 652 |
 | `electron/mcp/mcp-store.cjs` | 53 |
 | `electron/mcp/mcp.cjs` | 412 |
 | `electron/mcp/token-pages.cjs` | 18 |
@@ -318,7 +318,7 @@
 | Dosya | Satır |
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 220 |
+| `scripts/audit-scan.mjs` | 221 |
 | `scripts/auto-commit-lib.mjs` | 39 |
 | `scripts/auto-commit.mjs` | 259 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -348,7 +348,7 @@
 | `scripts/release.mjs` | 305 |
 | `scripts/repo-meta-lib.mjs` | 28 |
 | `scripts/repo-meta.mjs` | 55 |
-| `scripts/run-tests.mjs` | 127 |
+| `scripts/run-tests.mjs` | 147 |
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
@@ -357,7 +357,7 @@
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-lib.mjs` | 212 |
-| `scripts/vault.mjs` | 558 |
+| `scripts/vault.mjs` | 621 |
 
 ### Testler
 | Dosya | Satır |
@@ -424,7 +424,7 @@
 | `scripts/tests/mcp-template.test.cjs` | 54 |
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
-| `scripts/tests/mcp.test.cjs` | 350 |
+| `scripts/tests/mcp.test.cjs` | 386 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/obsidian.test.cjs` | 94 |
 | `scripts/tests/palettes.test.cjs` | 75 |
@@ -438,7 +438,7 @@
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/replace.test.cjs` | 71 |
 | `scripts/tests/repo-meta.test.cjs` | 56 |
-| `scripts/tests/run-tests.test.cjs` | 41 |
+| `scripts/tests/run-tests.test.cjs` | 47 |
 | `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
 | `scripts/tests/search-smart.test.cjs` | 103 |
@@ -460,7 +460,7 @@
 | `scripts/tests/term.test.cjs` | 74 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
 | `scripts/tests/testparse.test.cjs` | 73 |
-| `scripts/tests/testrun.test.cjs` | 126 |
+| `scripts/tests/testrun.test.cjs` | 132 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |
 | `scripts/tests/token-guides.test.cjs` | 53 |
 | `scripts/tests/topdocs.test.cjs` | 157 |
@@ -469,7 +469,7 @@
 | `scripts/tests/trust-dialog.test.cjs` | 135 |
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
-| `scripts/tests/vault.test.cjs` | 235 |
+| `scripts/tests/vault.test.cjs` | 261 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 
 ### Sunucu
@@ -740,9 +740,17 @@
 | [[DECISIONS]] | `docs/brain/DECISIONS.md` | Karar günlüğü |
 | [[karar-2026-11]] | `docs/brain/decisions/karar-2026-11.md` | Karar arşivi: Kasım 2026 |
 | [[karar-2026-12]] | `docs/brain/decisions/karar-2026-12.md` | Karar arşivi: Aralık 2026 |
+| [[ai-agent-ozellestirme]] | `docs/brain/details/ai-agent-ozellestirme.md` | Özelleştirmeler penceresi, konum sekmesi, ortam menüsü ve sadeleştirme ayrıntıları |
 | [[ai-agent-window]] | `docs/brain/details/ai-agent-window.md` | Ayrı Ajanlar penceresi (Agent Window): düzen, sağ panel sekmeleri, konum, ortam menüsü, özelleştirmeler ve canlı eklenti bağlantıları |
 | [[ai-chat]] | `docs/brain/details/ai-chat.md` | Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları |
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |
+| [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |
+| [[git-gecmis-dallar]] | `docs/brain/details/git-gecmis-dallar.md` | Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları |
+| [[mcp-baglayicilar]] | `docs/brain/details/mcp-baglayicilar.md` | Bağlayıcılar (eklentiler) sayfası, katalog, plugin içe aktarma ayrıntıları |
+| [[mcp-gecmis]] | `docs/brain/details/mcp-gecmis.md` | Hızlı kenar çubuğu ile 04.12.2026 boşluk kapatma turları ve dayanıklılık eklemeleri |
+| [[mcp-protokol]] | `docs/brain/details/mcp-protokol.md` | Kaynaklar/istemler, OAuth 2.1, sampling, NovaCode'u MCP sunucusu olarak açma, yazma araçları ve ağ koruması ayrıntıları |
+| [[settings-bicimlendirme]] | `docs/brain/details/settings-bicimlendirme.md` | Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları |
+| [[settings-tema]] | `docs/brain/details/settings-tema.md` | Renk temaları (palet ekleme), yazı tipleri, tema/görünüm ayarı ayrıntıları |
 | [[ui-agent-window]] | `docs/brain/details/ui-agent-window.md` | Ajanlar penceresinin (Agent Window) görsel düzeni ve sol şerit tasarımı |
 | [[ui-bars]] | `docs/brain/details/ui-bars.md` | Menü çubuğu, başlık çubuğu, üst çubuk bölgeleri, sekme çubuğu ve etkinlik çubuğu tasarım ayrıntıları |
 | [[ui-git-panel]] | `docs/brain/details/ui-git-panel.md` | Git paneli, commit satırı, git grafı, fark renkleri ve durum çubuğu menülerinin tasarım ayrıntıları |

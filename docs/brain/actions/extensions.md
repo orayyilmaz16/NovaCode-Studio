@@ -3,6 +3,7 @@ action: extensions
 purpose: Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, STATE]
+watches: [src/services/extensionsService.ts]
 triggers: ["eklenti", "extension", "marketplace", "mağaza", "vsix", "open vsx", "tema yükle"]
 type: aksiyon
 ---
@@ -50,5 +51,6 @@ Kenar çubuğunda **Eklentiler** (`Ctrl+Shift+X`, yapboz simgesi). İki sekme: *
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
+- **İzlediği kod:** `src/services/extensionsService.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

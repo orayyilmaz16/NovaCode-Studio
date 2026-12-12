@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 12.12.2026: mcp testi kararsızlığının kök nedeni 2 gerçek hataydı (bağlanırken durdur → error; çöken sunucu durdurulunca zamanlayıcı sızıp yeniden başlıyordu): gen sayacı + clearTimeout. Koşucu: tek yeniden deneme + '≈ kararsız' raporu + FAIL satırları. testrun sabit bekleme yerine çıktıyı bekler. git-github/mcp/settings/ai-agent-window bölündü; 26 aksiyona watches (AUDIT 'kod notun önüne geçti'); karar arşivlerine tags + konu dizini. Açık: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi. <!-- alan: mcp, testing, obsidian -->
 - 12.12.2026: Kasa sağlığı: AUDIT 'Kasa sağlığı' bölümü (>=20 KB bölme zamanı, >=16 KB yaklaşan, 90 gün dokunulmayan) + vault:check uyarısı; kırık reads/writes/ACTION_* referansı hata. Wiki türlemesi bilerek yapılmadı. Açık: git-github (25 KB), mcp (23 KB), settings, ai-agent-window ayrıntı notu eşik üstünde, bölünmedi. <!-- alan: obsidian -->
 - 12.12.2026: Obsidian verimlilik paketi: ai-assistant/ui-design docs/brain/details/'e bölündü, DECISIONS en yeni 30 kayıt + docs/brain/decisions/ aylık arşiv (vault.mjs taşır), ön yazı type, MAP.canvas, Bases tabloları, şablonlar, gelen kutusu, showUnsupportedFiles kapalı, durum:add --area. Obsidian'da gözle denenmedi (Bases/tuval/şablon görünümü, [type:x] renk sorgusu); kullanıcı Reload app without saving yapmalı. <!-- alan: obsidian, brain-maintenance -->
 - 12.12.2026: Obsidian bağlantı sistemi: scripts/vault.mjs (+vault-lib.mjs) npm run brain içinde; docs/brain/MAP.md, actions vault:links, durum.d/changelog.d dizinleri, wiki TR↔EN, graph.json renkleri. brain:check grafik tek parça/yetim yok denetler. 189 not, 1 parça, 0 yetim. Obsidian açıkken graph.json'u geri yazıyor: kullanıcı Reload app without saving yapmalı. Obsidian'da gözle denenmedi.
@@ -166,5 +167,4 @@ Kurallar:
 - 11.12.2026: / ve @ secici eklendi (ComposerPicker, composerPicker.ts). Acik: MCP istemleri ve kaynaklari (@) listelenmiyor; uygulamada elle denenmedi.
 - 11.12.2026: mcp-store.cjs: okunamayan sifreli dosya bos haritayla ezilmiyor, bozuksa .bak. Acik: kullanici ertesi gun oturum kaybi tekrarlarsa .bak varligina bak.
 - 11.12.2026: MCP OAuth: gecici hatada oturum silinmez; sure sunucuya bagli.
-- 11.12.2026: AGENT.md Durum notları artık `durum.d/` parçalarından (`npm run durum:add`); en yeni 10 not `docs:sync` ile AGENT.md bloğuna basılır (top-docs, doc-sync, sync-main uyumlu). Bu bloğun altındaki satırlar eski elle notlardır.
 <!-- durum:end -->

@@ -3,6 +3,7 @@ action: release
 purpose: Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle
 reads: [CLAUDE, AGENT, CHANGELOG, ci-cd, versioning]
 writes: [CHANGELOG, AGENT, DECISIONS]
+watches: [scripts/release.mjs]
 triggers: ["sürüm yükselt", "commitle", "push et", "release hazırla"]
 type: aksiyon
 ---
@@ -40,5 +41,6 @@ Secret tanımsızken `CSC_LINK` boş string olarak gelir ve electron-builder (ma
 - **Yazar:** [[CHANGELOG]] · [[AGENT]] · [[DECISIONS]]
 - **İlgili notlar:** [[SKILL|nova-release becerisi]]
 - **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
+- **İzlediği kod:** `scripts/release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

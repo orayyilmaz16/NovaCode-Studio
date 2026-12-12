@@ -23,6 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261212-100803-kasa-bolme-watches-fe88|docs · Belgeler]] → [[docs/brain/actions/audit|audit]] · [[ci-cd]] · [[doc-sync]]
+- [[20261212-100802-mcp-durdur-yeniden-baslama-4b9c|fix · MCP sunucusu durdurma]] → [[mcp]]
 - [[20261212-094027-kasa-saglik-0811|docs · Kasa sağlığı raporu]] → [[docs/brain/actions/audit|audit]] · [[monitoring]] · [[obsidian]]
 - [[20261212-093318-obsidian-verimlilik-1665|docs · Belgeler Obsidian'da daha düzenli]] → [[obsidian]] · [[doc-sync]]
 - [[20261212-085512-wiki-dil-gecisi-115f|docs · Wiki'de dil geçişi]] → [[wiki]] · [[i18n]] · [[motion]]

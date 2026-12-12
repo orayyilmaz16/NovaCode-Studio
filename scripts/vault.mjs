@@ -134,6 +134,16 @@ export function ensureType(text, type) {
   return text.slice(0, m.index + m[0].length - 5) + `\ntype: ${type}` + text.slice(m.index + m[0].length - 5);
 }
 
+/** Ön yazıda `key: value` satırını ayarlar (varsa değiştirir, yoksa kapanıştan önce ekler). Ön yazısız metin aynen döner. LF metin. */
+export function setField(text, key, value) {
+  const m = /^\uFEFF?---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!m) return text;
+  const line = `${key}: ${value}`;
+  const re = new RegExp(`^${key}:.*$`, "m");
+  const fm = re.test(m[1]) ? m[1].replace(re, line) : `${m[1]}\n${line}`;
+  return text.slice(0, m.index) + text.slice(m.index, m.index + m[0].length).replace(m[1], fm) + text.slice(m.index + m[0].length);
+}
+
 // ---- karar günlüğü: kayıtlar "## GG.AA.YYYY …" başlığıyla başlar
 const decKey = (entry) => { const m = /^## (\d{2})\.(\d{2})\.(\d{4})/.exec(entry); return m ? Number(m[3] + m[2] + m[1]) : 99999999; };
 const monthOf = (entry) => { const m = /^## \d{2}\.(\d{2})\.(\d{4})/.exec(entry); return m ? `${m[2]}-${m[1]}` : null; };
@@ -275,10 +285,27 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   const actions = actionFiles.map((f) => {
     const fm = frontmatter(read(f));
     const name = basename(f, ".md");
-    return { file: f, name, reads: fm.reads || [], writes: fm.writes || [], triggers: [name.replace(/-/g, " "), ...(fm.triggers || [])], purpose: fm.purpose || "" };
+    return { file: f, name, reads: fm.reads || [], writes: fm.writes || [], watches: fm.watches || [], triggers: [name.replace(/-/g, " "), ...(fm.triggers || [])], purpose: fm.purpose || "" };
   });
   const actLink = (name) => { const a = actions.find((x) => x.name === name); return a ? wl(a.file, name) : null; };
   const details = all.filter((f) => f.startsWith(DETAILS_DIR + "/")).map((f) => ({ file: f, parent: frontmatter(cur(f)).parent || "" }));
+
+  // ---- karar arşivleri: konu etiketi (ön yazı tags) ve konu dizini. Kayıtların metnine dokunulmaz; konu tahmindir (aksiyon tetikleyicileri)
+  {
+    const archFiles = all.filter((f) => f.startsWith(`${DECISIONS_DIR}/karar-`));
+    for (const f of archFiles) {
+      const entries = splitDecisions(toLf(cur(f))).entries;
+      const match = actionMatcher(actions, entries);
+      const byTopic = new Map();
+      for (const e of entries) for (const n of match(e)) { if (!byTopic.has(n)) byTopic.set(n, []); byTopic.get(n).push(e.split("\n")[0].replace(/^## /, "").replace(/\s+/g, " ").slice(0, 70)); }
+      const topics = [...byTopic].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+      const tags = topics.filter(([, t]) => t.length >= 2).slice(0, 8).map(([n]) => n);
+      const lines = ["**Konular (tahmini, aksiyon tetikleyicilerine göre):**", ""];
+      for (const [n, t] of topics.slice(0, 12)) lines.push(`- **${n}** (${t.length}): ${t.slice(0, 3).join("; ")}${t.length > 3 ? ` …(+${t.length - 3})` : ""}`);
+      if (!topics.length) lines.push("_Eşleşen konu yok._");
+      edit(f, (t) => upsertBlock(setField(t, "tags", `[${tags.join(", ")}]`), "vault:topics", lines.join("\n"), (txt, block) => { const k = txt.search(/^## /m); return k < 0 ? txt + "\n" + block + "\n" : txt.slice(0, k) + block + "\n\n" + txt.slice(k); }));
+    }
+  }
 
   // ---- ayrıntı notları: üst aksiyon ve kardeşler
   for (const d of details) {
@@ -308,6 +335,8 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     if (wiki.length) lines.push(`- **Kullanıcı belgesi:** ${wiki.map((f) => wl(f)).join(" · ")}`);
     const kids = details.filter((d) => d.parent === a.name);
     if (kids.length) lines.push(`- **Ayrıntı notları:** ${kids.map((d) => wl(d.file)).join(" · ")}`);
+    for (const w of a.watches) if (!exists(w)) broken.push(`${a.file}: watches içindeki '${w}' yok (dosya taşındı/silindi mi?)`);
+    if (a.watches.length) lines.push(`- **İzlediği kod:** ${a.watches.map((w) => `\`${w}\``).join(", ")} (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)`);
     lines.push(`- **Harita:** ${wl(MAP_FILE, "MAP")}`);
     edit(a.file, (t) => upsertBlock(ensureType(t, "aksiyon"), "vault:links", lines.join("\n")));
   }
@@ -477,7 +506,7 @@ function buildCanvas({ wl, has, actions, details, archives, releases }) {
 }
 
 /** Kasa sağlığı (AUDIT raporu için): büyüyen notlar ve uzun süredir dokunulmayanlar. Salt okunur; ağ yok. */
-export const HEALTH = { splitKb: 20, warnKb: 16, decisionsKb: 40, anyKb: 60, staleDays: 90 };
+export const HEALTH = { splitKb: 20, warnKb: 16, decisionsKb: 40, anyKb: 60, staleDays: 90, driftDays: 14 };
 export function health(root = ROOT, files = listNotes(root), now = new Date()) {
   const kb = (f) => Math.round(readFileSync(join(root, f)).length / 1024);
   const generated = (f) => /^(CHANGELOG|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP))\.md$|^release-notes\/|^durum\.d\/|^changelog\.d\/|^docs\/brain\/decisions\//.test(f);
@@ -492,8 +521,42 @@ export function health(root = ROOT, files = listNotes(root), now = new Date()) {
     let d = "";
     for (const line of out.split(/\r?\n/)) { if (line.startsWith("#")) d = line.slice(1); else if (line && !last.has(line)) last.set(line, d); }
   } catch { /* git yok */ }
+  const drift = watchDrift(root, files, now);
   const stale = [...last].filter(([f, d]) => files.includes(f) && (now - new Date(d)) / 864e5 > HEALTH.staleDays).map(([f, d]) => ({ f, d })).sort((a, b) => a.d.localeCompare(b.d));
-  return { split, near, big, stale };
+  return { split, near, big, stale, drift };
+}
+
+/**
+ * Kod notun önüne geçti mi: aksiyonun `watches` yolları, aksiyon + ayrıntı notlarından HEALTH.driftDays günden fazla sonra
+ * commit edilmişse eskimiş olabilir. Tek `git log` çağrısı; git yoksa boş.
+ */
+export function watchDrift(root, files, now = new Date()) {
+  const acts = files.filter((f) => /^docs\/brain\/actions\/[^/]+\.md$/.test(f)).map((f) => {
+    const name = basename(f, ".md");
+    const fm = frontmatter(readFileSync(join(root, f), "utf8"));
+    const notes = [f, ...files.filter((d) => d.startsWith(DETAILS_DIR + "/") && frontmatter(readFileSync(join(root, d), "utf8")).parent === name)];
+    return { name, watches: fm.watches || [], notes };
+  }).filter((a) => a.watches.length);
+  if (!acts.length) return [];
+  const spec = [...new Set(acts.flatMap((a) => [...a.watches, ...a.notes]))];
+  const ts = new Map(); // yol → en yeni commit zamanı (sn)
+  try {
+    const out = execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=#%ct", "--name-only", "--", ...spec], { cwd: root, encoding: "utf8", maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] });
+    let t = 0;
+    for (const line of out.split(/\r?\n/)) { if (line.startsWith("#")) t = Number(line.slice(1)); else if (line && !ts.has(line)) ts.set(line, t); }
+  } catch { return []; }
+  const under = (path, w) => path === w || path.startsWith(w.endsWith("/") ? w : w + "/");
+  const out = [];
+  for (const a of acts) {
+    let code = 0, doc = 0, codeFile = "";
+    for (const [path, t] of ts) {
+      if (a.notes.includes(path)) doc = Math.max(doc, t);
+      else if (a.watches.some((w) => under(path, w)) && t > code) { code = t; codeFile = path; }
+    }
+    const days = Math.floor((code - doc) / 86400);
+    if (code && days > HEALTH.driftDays) out.push({ action: a.name, days, file: codeFile, code: new Date(code * 1000).toISOString().slice(0, 10), doc: doc ? new Date(doc * 1000).toISOString().slice(0, 10) : "—" });
+  }
+  return out.sort((x, y) => y.days - x.days);
 }
 
 export function stats(p) {

@@ -3,6 +3,7 @@ action: ci-cd
 purpose: GitHub Actions, audit, bundle bütçesi ve yayın hattı
 reads: [CLAUDE, AGENT, STATE, release]
 writes: [AGENT, DECISIONS, CHANGELOG]
+watches: [.github/workflows/]
 triggers: ["ci", "actions", "workflow", "audit", "pipeline", "deploy"]
 type: aksiyon
 ---
@@ -96,5 +97,6 @@ Kaynak: `.github/repo-meta.json` (Türkçe açıklama, 16 konu etiketi, varsayı
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[STATE]] · [[release]]
 - **Yazar:** [[AGENT]] · [[DECISIONS]] · [[CHANGELOG]]
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
+- **İzlediği kod:** `.github/workflows/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

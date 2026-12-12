@@ -3,6 +3,7 @@ action: sync-deploy
 purpose: Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izleme
 reads: [BRAIN, security-kvkk, monitoring]
 writes: [DECISIONS, AGENT]
+watches: [server/sync-server.mjs]
 triggers: ["senkron sunucusu", "sync server", "wss", "tls", "alan adı", "domain", "ortak düzenleme", "işbirliği sunucusu"]
 type: aksiyon
 ---
@@ -54,5 +55,6 @@ Sağlık izleme: [[monitoring]]. Güvenlik denetimi: [[actions/audit|audit]].
 - **Okur:** [[BRAIN]] · [[security-kvkk]] · [[monitoring]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **İlgili notlar:** [[server/deploy/README|server/deploy/README]]
+- **İzlediği kod:** `server/sync-server.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

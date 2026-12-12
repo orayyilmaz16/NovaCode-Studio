@@ -149,7 +149,31 @@ const root = path.join(__dirname, '..', '..');
   ok(hr.split.every((r) => !/ai-assistant|ui-design/.test(r.f)), 'sağlık: bölünen ai-assistant/ui-design artık eşik altında');
   const audit = fs.readFileSync(path.join(root, 'docs/brain/AUDIT.md'), 'utf8');
   ok(/## Kasa sağlığı/.test(audit) && !/\[\[ai-assistant\]\]/.test(audit), 'AUDIT raporunda kasa sağlığı bölümü var, aksiyon bağlantıları yol nitelikli');
+  W5('docs/brain/actions/izle.md', '---\naction: izle\npurpose: p\nreads: [BRAIN]\nwrites: []\nwatches: [src/yok.ts]\n---\n# İ\n');
+  const p5b = V.plan({ root: tmp5, files: [...f5, 'docs/brain/actions/izle.md'], read: (f) => fs.readFileSync(path.join(tmp5, f), 'utf8') });
+  ok(V.problems(p5b).some((e) => /izle\.md: watches içindeki 'src\/yok\.ts' yok/.test(e)), 'var olmayan watches yolu hata verir');
+  W5('src/var.ts', 'x'); W5('docs/brain/actions/izle.md', '---\naction: izle\npurpose: p\nreads: [BRAIN]\nwrites: []\nwatches: [src/var.ts]\n---\n# İ\n');
+  const p5c = V.plan({ root: tmp5, files: [...f5, 'docs/brain/actions/izle.md', 'src/var.ts'], read: (f) => fs.readFileSync(path.join(tmp5, f), 'utf8') });
+  ok(/\*\*İzlediği kod:\*\* `src\/var\.ts`/.test(p5c.writes.get('docs/brain/actions/izle.md')) && !V.problems(p5c).some((e) => /watches/.test(e)), 'geçerli watches: bağlantı bloğunda "İzlediği kod" satırı, hata yok');
   fs.rmSync(tmp5, { recursive: true, force: true });
+
+  // ---- kod notun önüne geçti (git geçmişi, sahte tarihlerle)
+  const tmp6 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-w-'));
+  const W6 = (f, t) => { fs.mkdirSync(path.join(tmp6, path.dirname(f)), { recursive: true }); fs.writeFileSync(path.join(tmp6, f), t); };
+  const git6 = (date, ...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...a], { cwd: tmp6, stdio: 'ignore', env: { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date } });
+  git6('2026-01-01T00:00:00Z', 'init', '-q');
+  W6('docs/brain/actions/eski.md', '---\naction: eski\npurpose: p\nreads: []\nwrites: []\nwatches: [src/a/]\n---\n# E\n');
+  W6('docs/brain/actions/taze.md', '---\naction: taze\npurpose: p\nreads: []\nwrites: []\nwatches: [src/b.ts]\n---\n# T\n');
+  W6('src/a/x.ts', '1'); W6('src/b.ts', '1');
+  git6('2026-01-01T00:00:00Z', 'add', '-A'); git6('2026-01-01T00:00:00Z', 'commit', '-q', '-m', 'ilk');
+  W6('src/a/x.ts', '2'); git6('2026-03-01T00:00:00Z', 'add', '-A'); git6('2026-03-01T00:00:00Z', 'commit', '-q', '-m', 'kod');
+  W6('src/b.ts', '2'); W6('docs/brain/actions/taze.md', fs.readFileSync(path.join(tmp6, 'docs/brain/actions/taze.md'), 'utf8') + 'not\n');
+  git6('2026-03-02T00:00:00Z', 'add', '-A'); git6('2026-03-02T00:00:00Z', 'commit', '-q', '-m', 'ikisi');
+  const dr = V.watchDrift(tmp6, ['docs/brain/actions/eski.md', 'docs/brain/actions/taze.md']);
+  ok(dr.length === 1 && dr[0].action === 'eski' && dr[0].days === 59 && dr[0].file === 'src/a/x.ts', 'kod 59 gün sonra değişen aksiyon "eskimiş olabilir"; kodla birlikte güncellenen taze sayılır', JSON.stringify(dr));
+  fs.rmSync(tmp6, { recursive: true, force: true });
+
+  ok(V.setField('---\na: 1\n---\n# x\n', 'tags', '[b]') === '---\na: 1\ntags: [b]\n---\n# x\n' && V.setField('---\ntags: [z]\n---\n# x\n', 'tags', '[b]') === '---\ntags: [b]\n---\n# x\n' && V.setField('# ön yazısız\n', 'tags', '[b]') === '# ön yazısız\n', 'setField: ekler, değiştirir, ön yazısız metne dokunmaz');
 
   // ---- grafik ayarı (yönetilen anahtarlar, kullanıcı ayarı korunur)
   const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-g-'));
@@ -170,6 +194,7 @@ const root = path.join(__dirname, '..', '..');
   const ent = [];
   for (let i = 0; i < K + 6; i++) { const d = i < K ? `${String(1 + (i % 10)).padStart(2, '0')}.12.2026` : `${String(10 + i - K).padStart(2, '0')}.11.2026`; ent.push(`## ${d} — Karar ${i}\nNeden ${i}.`); }
   ent.push('## 15.12.2026 — En yeni (sona eklenmiş)\nNeden yeni.');
+  W4('docs/brain/actions/karar.md', '---\naction: karar\npurpose: p\nreads: []\nwrites: []\n---\n# K\n');
   W4('docs/brain/DECISIONS.md', `# Karar günlüğü\n\nYeni karar en üste.\n\n${ent.join('\n\n')}\n`);
   const list4 = () => { const out = []; (function walk(d) { for (const e of fs.readdirSync(path.join(tmp4, d), { withFileTypes: true })) { const q = d ? `${d}/${e.name}` : e.name; if (e.isDirectory()) walk(q); else if (q.endsWith('.md')) out.push(q); } })(''); return out.sort(); };
   const run4 = () => V.plan({ root: tmp4, files: list4(), read: (f) => fs.readFileSync(path.join(tmp4, f), 'utf8') });
@@ -184,6 +209,7 @@ const root = path.join(__dirname, '..', '..');
   ok(heads(dec) === K && heads(arc) === 6 && heads(dec) + heads(arc) + heads(arc12) === ent.length, `karar günlüğü: en yeni ${K} kalır, eskiler aylık arşive; kayıt kaybı yok`, `${heads(dec)}+${heads(arc)}+${heads(arc12)}`);
   ok(/^# Karar günlüğü\n\nYeni karar en üste\.\n\n## 15\.12\.2026 — En yeni/.test(dec), 'baş metin korunur, sona eklenen yeni kayıt en üste sıralanır');
   ok(/\ntype: karar\nmonth: 2026-11\n/.test(arc) && /\[\[DECISIONS\|/.test(arc) && /\[\[karar-2026-11\|Kasım 2026\]\] \(6\)/.test(dec), 'arşiv türlü ve günlüğe bağlı; günlük arşivi sayısıyla listeler');
+  ok(/\ntags: \[karar\]\n/.test(arc) && /<!-- vault:topics:start -->\n\*\*Konular[\s\S]*- \*\*karar\*\* \(6\):/.test(arc) && arc.indexOf('vault:topics:end') < arc.indexOf('## 1'), 'arşiv: konu etiketi (tags) ve konu dizini, kayıtlardan önce', arc.slice(0, 420));
   ok(run4().writes.size === 0, 'karar arşivi idempotent', [...run4().writes.keys()].join());
   W4('docs/brain/DECISIONS.md', dec.replace('# Karar günlüğü\n\nYeni karar en üste.\n\n', '# Karar günlüğü\n\nYeni karar en üste.\n\n## 16.12.2026 — Daha yeni\nNeden.\n\n'));
   const d2 = run4(); V.apply(d2, tmp4);

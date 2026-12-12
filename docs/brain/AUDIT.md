@@ -121,9 +121,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:378` | Açık TODO/FIXME |
 
 ## Kasa sağlığı (Obsidian notları)
-- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/git-github|git-github]] 25 KB, [[actions/mcp|mcp]] 23 KB, [[actions/settings|settings]] 20 KB, [[details/ai-agent-window|ai-agent-window]] 20 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
-- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 18 KB, [[actions/motion|motion]] 16 KB, [[actions/security-kvkk|security-kvkk]] 16 KB, [[actions/terminal|terminal]] 17 KB
+- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
+- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/motion|motion]] 16 KB, [[actions/security-kvkk|security-kvkk]] 16 KB, [[actions/terminal|terminal]] 17 KB, [[actions/testing|testing]] 16 KB, [[details/git-commit-akisi|git-commit-akisi]] 16 KB
 - Diğer büyük notlar: yok
+- Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 
 ## Ölçümler

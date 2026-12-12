@@ -14,6 +14,12 @@ const ok = (c, m) => { assert.ok(c, m); console.log('ok   ' + m); };
   ok(r.parseArgs([], 64).jobs === 8, 'iş sayısı 8 ile sınırlı');
   ok(r.parseArgs(['--serial'], 8).jobs === 1, '--serial sıralı çalıştırır');
   ok(r.parseArgs(['-j', '2', 'Git', 'mcp'], 8).jobs === 2, '-j iş sayısını ayarlar');
+  ok(r.parseArgs([], 4).retries === 1 && r.parseArgs(['--retries', '0'], 4).retries === 0 && r.parseArgs(['--retries', '2'], 4).retries === 2, '--retries: varsayılan 1, 0 kapatır');
+  let badRetry = false; try { r.parseArgs(['--retries', '-1'], 4); } catch { badRetry = true; }
+  ok(badRetry, '--retries negatif sayıyı reddeder');
+  const fl = r.failLines('ok   a\nFAIL b kırıldı\nok   c\nzaman aşımı (180 sn)\n  Error: x\nok   d');
+  ok(fl.length === 3 && fl[0].startsWith('FAIL b') && /zaman aşımı/.test(fl[1]), 'failLines: FAIL, zaman aşımı ve hata satırlarını ayıklar', fl.join('|'));
+  ok(r.failLines('ok   FAIL sözcüğü ortada').length === 0, 'failLines: "ok" satırındaki FAIL sözcüğü sayılmaz');
   ok(r.parseArgs(['Git', 'mcp']).filters.join() === 'git,mcp', 'filtreler küçük harfe çevrilir');
   ok(r.parseArgs(['--timeout', '5']).timeoutMs === 5000, '--timeout saniye alır');
   assert.throws(() => r.parseArgs(['-j', '0'])); console.log('ok   -j 0 reddedilir');

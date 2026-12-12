@@ -5,6 +5,7 @@
 //   npm test -- git mcp              adında "git" veya "mcp" geçenler
 //   npm test -- --serial | -j 2      sıralı / iş sayısı
 //   npm test -- --verbose            geçen testlerin çıktısını da bas
+//   npm test -- --retries 0          yeniden denemeyi kapat (varsayılan 1: yük altında bir kez daha dener, geçse de "kararsız" diye raporlar)
 //   npm test -- --list               yalnız listele
 // Saf yardımcılar dışa açıktır (scripts/tests/run-tests.test.cjs).
 import { spawn } from "node:child_process";
@@ -18,7 +19,7 @@ const TEST_DIR = join(ROOT, "scripts", "tests");
 export const TEST_RE = /\.test\.(c|m)?js$/;
 
 export function parseArgs(argv, cpus = 4) {
-  const o = { filters: [], jobs: Math.max(1, Math.min(8, cpus - 1)), verbose: false, list: false, timeoutMs: 180_000, tail: 60 };
+  const o = { filters: [], jobs: Math.max(1, Math.min(8, cpus - 1)), verbose: false, list: false, timeoutMs: 180_000, tail: 60, retries: 1 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const num = () => {
@@ -31,6 +32,7 @@ export function parseArgs(argv, cpus = 4) {
     else if (a === "--verbose" || a === "-v") o.verbose = true;
     else if (a === "--list") o.list = true;
     else if (a === "--timeout") o.timeoutMs = num() * 1000;
+    else if (a === "--retries") { const n = Number(argv[++i]); if (!Number.isInteger(n) || n < 0) throw new Error("--retries 0 veya pozitif tam sayı ister"); o.retries = n; }
     else if (a.startsWith("-")) throw new Error(`bilinmeyen seçenek: ${a}`);
     else o.filters.push(a.toLowerCase());
   }
@@ -41,6 +43,11 @@ export function selectTests(files, filters = []) {
   const all = files.filter((f) => TEST_RE.test(f)).sort();
   if (!filters.length) return all;
   return all.filter((f) => filters.some((q) => f.toLowerCase().includes(q)));
+}
+
+/** Başarısız satırlar (FAIL, hata, zaman aşımı): kısaltılan kuyrukta kaybolmasın diye ayrıca basılır. */
+export function failLines(text) {
+  return text.split(/\r?\n/).filter((l) => !/^ok\s/.test(l.trim()) && /^(FAIL|✗|Error|TypeError|AssertionError)|zaman aşımı|ECONNRESET|EADDRINUSE|EPERM/.test(l.trim())).slice(0, 20);
 }
 
 export function tailLines(text, n) {
@@ -106,18 +113,31 @@ async function main() {
   console.log(`${tests.length} test, ${opts.jobs} paralel iş`);
   const t0 = Date.now();
   const results = await runPool(tests, opts.jobs, async (file) => {
-    const r = await runOne(file, opts.timeoutMs);
-    console.log(`${r.ok ? "✓" : "✗"} ${file.replace(TEST_RE, "")} (${fmt(r.ms)})`);
+    let r = await runOne(file, opts.timeoutMs);
+    // Yük altında kararsız testler: bir kez daha dene; geçse bile "kararsız" diye kaydedilir ki sorun gizlenmesin
+    for (let k = 0; !r.ok && k < opts.retries; k++) {
+      const first = r;
+      console.log(`↻ ${file.replace(TEST_RE, "")} ilk denemede düştü (${fmt(first.ms)}), yeniden deneniyor`);
+      r = await runOne(file, opts.timeoutMs);
+      r.flaky = r.ok ? failLines(first.out).join(" | ") || `çıkış ${first.code}` : "";
+      if (!r.ok) r.firstOut = first.out;
+    }
+    console.log(`${r.ok ? (r.flaky ? "≈" : "✓") : "✗"} ${file.replace(TEST_RE, "")} (${fmt(r.ms)})`);
     if (opts.verbose && r.ok) console.log(r.out.trimEnd());
     return r;
   });
   const failed = results.filter((r) => !r.ok);
+  const flaky = results.filter((r) => r.flaky !== undefined && r.ok);
   for (const r of failed) {
     console.log(`\n── ${r.file} (çıkış ${r.code}) ──`);
+    const fl = failLines(r.out);
+    if (fl.length) console.log(`başarısız satırlar:\n  ${fl.join("\n  ")}\n`);
     console.log(tailLines(r.out, opts.tail));
+    if (r.firstOut) { const f1 = failLines(r.firstOut); if (f1.length) console.log(`ilk denemedeki başarısız satırlar:\n  ${f1.join("\n  ")}`); }
   }
+  if (flaky.length) console.log(`\n≈ kararsız (ilk denemede düştü, ikincide geçti): ${flaky.map((r) => `${r.file.replace(TEST_RE, "")} [${r.flaky}]`).join("; ")}`);
   const slow = [...results].sort((a, b) => b.ms - a.ms).slice(0, 3).map((r) => `${r.file.replace(TEST_RE, "")} ${fmt(r.ms)}`);
-  console.log(`\n${results.length - failed.length}/${results.length} geçti, ${fmt(Date.now() - t0)} · en yavaş: ${slow.join(", ")}`);
+  console.log(`\n${results.length - failed.length}/${results.length} geçti${flaky.length ? ` (${flaky.length} kararsız)` : ""}, ${fmt(Date.now() - t0)} · en yavaş: ${slow.join(", ")}`);
   if (failed.length) {
     console.log(`kırılan: ${failed.map((r) => r.file).join(", ")}`);
     process.exit(1);
