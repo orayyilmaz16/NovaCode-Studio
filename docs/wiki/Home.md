@@ -23,3 +23,8 @@ Yerel yapay zekâ destekli, VS Code çizgisinde modern bir kod editörü. Masaü
 - [Sorun bildir](https://github.com/orayyilmaz16/NovaCode-Studio/issues)
 - Güvenlik açığı bildirimi: depodaki `SECURITY.md`
 - Lisans: MIT
+
+<!-- vault:lang:start -->
+---
+🌐 [English](Home-EN)
+<!-- vault:lang:end -->

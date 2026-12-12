@@ -3,7 +3,9 @@ action: release
 purpose: Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle
 reads: [CLAUDE, AGENT, CHANGELOG, ci-cd, versioning]
 writes: [CHANGELOG, AGENT, DECISIONS]
+watches: [scripts/release.mjs]
 triggers: ["sürüm yükselt", "commitle", "push et", "release hazırla"]
+type: aksiyon
 ---
 # Aksiyon: Sürüm ve yayın
 
@@ -31,3 +33,14 @@ Actions → *Eski sürümlere macOS ve Linux paketi ekle* elle çalıştırılı
 
 ## Bilinen tuzak: boş CSC_LINK
 Secret tanımsızken `CSC_LINK` boş string olarak gelir ve electron-builder (macOS) "not a file" ile düşer. `ci-cd.yml` build adımı boşsa `CSC_LINK`/`CSC_KEY_PASSWORD`'ü `unset` eder (26.11.2026, v1.9.0 macOS hatası).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[CHANGELOG]] · [[ci-cd]] · [[versioning]]
+- **Yazar:** [[CHANGELOG]] · [[AGENT]] · [[DECISIONS]]
+- **İlgili notlar:** [[SKILL|nova-release becerisi]]
+- **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
+- **İzlediği kod:** `scripts/release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -3,7 +3,9 @@ action: autopilot
 purpose: Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma ve kapatma, proje durumu, sprint devri, mekanik düzeltme PR'ı; hepsi CI ile birlikte izlenir
 reads: [CLAUDE, AGENT, qa-agile, ci-cd, monitoring, testing, doc-sync, QA]
 writes: [qa-agile, QA, SPRINTS, DECISIONS, AGENT]
+watches: [scripts/auto-commit.mjs, scripts/auto-commit-lib.mjs]
 triggers: ["otomasyon", "autopilot", "workflow", "sprint", "kalite taraması", "qa-sweep", "bot", "proje senkron", "auto-fix"]
+type: aksiyon
 ---
 # Aksiyon: Otopilot (sprint, proje ve kalite otomasyonu)
 
@@ -143,3 +145,12 @@ Secret'lar repoya kod olarak yazılmaz. Değer yapıştırmak için:
 - Sprint raporu: milestone açıklaması.
 - Proje durumu: Projects #2 kartının Status alanı.
 - Düzeltme: `auto-fix` koşusu ve açılan PR.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[qa-agile]] · [[ci-cd]] · [[monitoring]] · [[testing]] · [[doc-sync]] · [[QA]]
+- **Yazar:** [[qa-agile]] · [[QA]] · [[SPRINTS]] · [[DECISIONS]] · [[AGENT]]
+- **İzlediği kod:** `scripts/auto-commit.mjs`, `scripts/auto-commit-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

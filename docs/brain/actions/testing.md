@@ -3,19 +3,22 @@ action: testing
 purpose: Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma
 reads: [CLAUDE, AGENT, STATE]
 writes: [AGENT]
+watches: [scripts/run-tests.mjs]
 triggers: ["test", "doğrula", "build", "tsc"]
+type: aksiyon
 ---
 # Aksiyon: Doğrulama
 
 ## Sıra (en fazla 3 tur)
 1. `npx tsc --noEmit` — tip kontrolü (build tipleri denetlemez).
-2. `npm test` — `ssh.test.cjs` (uzak yol/profil/parmak izi çekirdeği) ve `ssh-sftp.test.cjs` (sahte SSH/SFTP sunucusuyla uçtan uca; `ssh2` yoksa atlanır), `git.test.cjs` (durum, sahneleme, commit, dallar, kilit, yol güvenliği, diff, merge/çakışma, stash, etiket, amend/undo), `release.test.cjs` (sürüm düzeyi patch/minor/major, hazırlama çıktıları, bekleyen sürüm, etiket kararı, ata olmayan etiket; geçici git depolarında), `palettes.test.cjs` (renk temaları: hex geçerliliği, WCAG kontrast kapısı, şema↔tablo birebirliği, vurgu/yazı tipi yığınları), `sync.test.cjs` (yerel bare depoyla fetch/pull/push, ayrışma), `term.test.cjs` (terminal süzgeci, kimlik reddi, gerçek PowerShell/CMD turu), `textbuffer.test.cjs`, `debug.test.cjs` (gerçek Node süreci), `pty.test.cjs` (gerçek ConPTY), `lsp.test.cjs` (güvenlik + PATH'te pyright varsa gerçek sunucu; `NOVA_TEST_PATH`), `ai-tools.test.cjs` (ajan araçları), `ai-complete.test.cjs` (AI kod tamamlama, sahte Ollama).
+2. `npm test` — `scripts/run-tests.mjs` `scripts/tests/*.test.{cjs,mjs}` dosyalarını **kendisi bulur** ve paralel çalıştırır (12.12.2026: 143 sn → ~50 sn). Yalnız kırılan testin çıktısını (son 60 satır; `FAIL` satırları kısaltmada kaybolmasın diye ayrıca) ve en yavaş üç testi basar. **Kararsız test:** düşen test bir kez yeniden denenir (`--retries 0` kapatır); ikincide geçerse `≈ kararsız` diye raporlanır (hata gizlenmez, ilk denemenin `FAIL` satırı yazılır). Yük altında düşen test genelde gerçek bir yarış hatasıdır: yeniden denemeye güvenme, nedenini bul (12.12.2026: `mcp` testindeki `stopAll` düşmesi sunucu kodundaki iki gerçek hatayı gösterdi, bkz. [[mcp]]); zamanlama gerektiren testte sabit `sleep` yerine koşulu bekle (`testrun` testinde `waitOut`); bir test kırılırsa diğerleri yine çalışır, çıkış kodu 1 olur. Seçenekler: `npm test -- git mcp` (ada göre süz), `--serial` / `npm run test:serial`, `-j 2`, `--verbose`, `--list`, `--timeout <sn>` (varsayılan 180). Kapsam örnekleri: `ssh.test.cjs` (uzak yol/profil/parmak izi çekirdeği) ve `ssh-sftp.test.cjs` (sahte SSH/SFTP sunucusuyla uçtan uca; `ssh2` yoksa atlanır), `git.test.cjs` (durum, sahneleme, commit, dallar, kilit, yol güvenliği, diff, merge/çakışma, stash, etiket, amend/undo), `release.test.cjs` (sürüm düzeyi patch/minor/major, hazırlama çıktıları, bekleyen sürüm, etiket kararı, ata olmayan etiket; geçici git depolarında), `palettes.test.cjs` (renk temaları: hex geçerliliği, WCAG kontrast kapısı, şema↔tablo birebirliği, vurgu/yazı tipi yığınları), `sync.test.cjs` (yerel bare depoyla fetch/pull/push, ayrışma), `term.test.cjs` (terminal süzgeci, kimlik reddi, gerçek PowerShell/CMD turu), `textbuffer.test.cjs`, `debug.test.cjs` (gerçek Node süreci), `pty.test.cjs` (gerçek ConPTY), `lsp.test.cjs` (güvenlik + PATH'te pyright varsa gerçek sunucu; `NOVA_TEST_PATH`), `ai-tools.test.cjs` (ajan araçları), `ai-complete.test.cjs` (AI kod tamamlama, sahte Ollama).
 3. `npm run brain:check` — md bağlantıları, aksiyon başlıkları, IPC eşleşmesi, i18n 8 dil.
 4. `npm run build` + `node scripts/check-bundle.mjs` — bütçe: JS 700 KB (gzip 230), CSS 150 KB. Biçimlendirici TS/TSX için `babel-ts` ayrıştırıcısını kullanır (2 MB'lık `typescript` eklentisi yüklenmez; çıktı 124 dosyada aynı doğrulandı, #308).
 5. `npm audit --omit=dev --audit-level=moderate`.
 6. Uygulamayı çalıştır: Vite (`npx vite --port 5173 --strictPort`) + `electron .` (`NODE_ENV=development`). Sayfa durumu için `--remote-debugging-port` yalnız geçici kullanılır, iş bitince kapatılır.
 
 ## Test yazarken
+- **Yeni test = yalnız dosya ekle:** `scripts/tests/<ad>.test.cjs` (adı `.test.cjs` ile bitmeli; `fixtures/`, `mcp-mock-server.cjs` gibi yardımcılar çalıştırılmaz). `package.json`'a elle ekleme yok. Testler paralel koşar: sabit port ya da depo içine yazma yerine `mkdtemp` ve rastgele port kullan.
 - Electron'u taklit eden yardımcı: testler `electron`'u `Module._load` ile taklit eder; gerçek `git` ve geçici dizinler kullanılır.
 - Her yeni IPC kanalı için en az bir test ve bir "yetkisiz/bozuk girdi reddedilir" testi.
 - **Gizli pencere:** test örneğini `NOVA_HEADLESS=1` ile başlat (pencere ekran dışında ve odaksız açılır; render sürer, kullanıcı görmez ve karışmaz). `electron . --user-data-dir=<dizin> --remote-debugging-port=<port>` ile birlikte kullan; `recent-folders.json`'u profile önceden yazarak gerçek bir proje klasörünü diyalog olmadan açabilirsin.
@@ -31,7 +34,11 @@ Ayrı profille Electron: `NOVA_HEADLESS=1 npx electron . --remote-debugging-port
 
 **RegExp dizesi:** `new RegExp('...')` içinde ters bölü çiftlenir (`'\\{'`); tek `\{` dize kaçışıdır ve CodeQL `js/useless-regexp-character-escape` (yüksek) üretir, PR'ı bloke eder.
 
-**Push öncesi:** her zaman tam `npm test` (CI aynı zinciri çalıştırır; tek tek test seçmek `github.test.cjs` gibi sabit liste testlerini kaçırır). `github.test.cjs` ayrıca `github:collabProof` (ortak düzenleme oturum kanıtı) davranışını sınar.
+**Push öncesi:** her zaman tam `npm test` (CI aynı koşucuyu çalıştırır; `npm test -- <süzgeç>` yalnız geliştirirken hızlı tur içindir, `github.test.cjs` gibi testleri kaçırabilir). Sıra bağımlılığından şüphelenirsen `npm run test:serial` ile karşılaştır. `github.test.cjs` ayrıca `github:collabProof` (ortak düzenleme oturum kanıtı) davranışını sınar.
+
+**Paketli açılış denetimi:** `npm run boot:check` (`scripts/boot-check.cjs`): `electron-builder --dir` çıktısını geçici profille gizli açar, ana sürecin tüm aşamalarını ve temiz kapanışı doğrular. CI'da Windows `desktop-smoke` işinde çalışır ([[ci-cd]]). Geliştirme ağacını (paketsiz) yalıtılmış denemek için `app.setPath('userData', <geçici>)` yapan küçük bir başlatıcıyla `electron-main.cjs` yüklenebilir; çalışan `electron:dev` oturumu tek örnek kilidini tutar.
+
+**Bileşen testi (SSR):** `.tsx` bileşenleri `vite.ssrLoadModule` + `react-dom/server` `renderToStaticMarkup` ile yeni bağımlılık olmadan çizilir (örnekler: `trust-dialog.test.cjs`, `git-primary.test.cjs`). `useSyncExternalStore` kullanan servisler üçüncü parametreyi (`getServerSnapshot`) vermeli, yoksa SSR'de hata fırlar.
 
 **Duman testi:** `npm run smoke:ui` (`scripts/ui-smoke.cjs`): Electron'u ayrı profille ekran dışında açıp CDP ile Ajan Penceresi + Bağlayıcılar penceresini sürer (katalog logoları, girişsiz OAuth sunucusu sarı nokta + "Giriş yap", Başlarken adımı); vite 5173'te yoksa kendisi başlatır; ekran görüntülerini verilen dizine yazar. `npm test` zincirinde DEĞİL (Electron gerekir). Kapsamı: editör penceresi (ortak düzenleme çipi, imleç etiketi) henüz yok.
 
@@ -79,3 +86,13 @@ Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp öz
 
 ## Agent Window testleri (07.12.2026)
 `scripts/tests/agent-window.test.cjs`: ayrı pencere, IPC beyaz listesi, simge dosyaları, eklenti bütçesi, sabit "Agent Window" adı denetlenir.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[STATE]]
+- **Yazar:** [[AGENT]]
+- **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
+- **İzlediği kod:** `scripts/run-tests.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

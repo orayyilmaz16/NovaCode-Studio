@@ -9,7 +9,8 @@ Shortcut: `Ctrl+Shift+L`. Requirement: [Ollama installed and a model pulled](Loc
 ## Customization
 - `.nova/instructions.md`: project-specific instructions
 - `.nova/commands/*.md`: slash commands
-- `/` at the start of the input lists commands; `@` lists workspace files and connected MCP tools (↑↓, Enter/Tab, Esc). Only file paths are sent as a hint, never contents.
+- `/` at the start of the input lists commands and every tool of your connected MCP servers, grouped under each server's logo and name (type `/github/` to see only that server's tools). Tools that can change things show a warning icon, read-only tools an eye icon.
+- `@` lists plugins (connected MCP servers) and workspace files. Pick a plugin such as `@github` and the agent uses that server's tools; type `@github/` to drill into its tools (↑↓, Enter/Tab, Esc). Only file paths are sent as a hint, never contents.
 - Settings → AI → Personalization: answer style (short/balanced/detailed), tone, experience level, a short profile note. These go only to the local model.
 - Thinking level and model (separate for Chat and Agent) are set in the panel.
 
@@ -73,3 +74,8 @@ The **…** menu in the Agent Window terminal toolbar: scroll to previous/next c
 
 ## Connectors
 The **Connectors & Plugins** window (opened from the Agent Window's left nav; a separate window with a blurred backdrop) connects the agent live to real apps (GitHub, Linear, Notion, Sentry, Supabase, Figma, Stripe and more) through their official remote MCP servers. Search, pick a category, click a card to read about it, press **Connect**; sign-in opens in your browser, and "Connected" is not shown until you are signed in (a **Sign in** button appears instead). Tools that change data ask for your approval every time, and **Disconnect** removes access. The **Plugins** tab reads Claude-compatible marketplaces on GitHub live (the official one by default; you can add your own `owner/repo` marketplace); only a plugin's remote (https) servers are added, local commands and secret-bearing ones are skipped. Reading a marketplace and plugin logos (the repo's GitHub avatar) are requested anonymously, but your IP is visible to GitHub (outside Türkiye); while connected, tool calls and replies go to that service (possibly abroad).
+
+<!-- vault:lang:start -->
+---
+🌐 [Türkçe](Yapay-Zeka-Asistani)
+<!-- vault:lang:end -->

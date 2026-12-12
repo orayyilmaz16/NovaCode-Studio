@@ -1,24 +1,80 @@
 {
   "collapse-filter": false,
-  "search": "-path:release-notes -file:LOG -file:STATE",
-  "showTags": true,
+  "search": "",
+  "showTags": false,
   "showAttachments": false,
-  "hideUnresolved": true,
+  "hideUnresolved": false,
   "showOrphans": true,
   "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "path:docs/brain/actions",
+      "query": "[type:harita]",
       "color": {
         "a": 1,
-        "rgb": 6513151
+        "rgb": 16777215
       }
     },
     {
-      "query": "file:DECISIONS OR file:PROJECT OR file:BRAIN OR file:BACKLOG",
+      "query": "[type:aksiyon]",
+      "color": {
+        "a": 1,
+        "rgb": 6513407
+      }
+    },
+    {
+      "query": "[type:ayrinti]",
+      "color": {
+        "a": 1,
+        "rgb": 9684477
+      }
+    },
+    {
+      "query": "[type:karar] OR file:DECISIONS",
+      "color": {
+        "a": 1,
+        "rgb": 16436245
+      }
+    },
+    {
+      "query": "path:docs/brain/qa",
+      "color": {
+        "a": 1,
+        "rgb": 15485081
+      }
+    },
+    {
+      "query": "path:docs/brain",
       "color": {
         "a": 1,
         "rgb": 16757575
+      }
+    },
+    {
+      "query": "path:docs/wiki",
+      "color": {
+        "a": 1,
+        "rgb": 1357990
+      }
+    },
+    {
+      "query": "path:release-notes",
+      "color": {
+        "a": 1,
+        "rgb": 7368816
+      }
+    },
+    {
+      "query": "path:durum.d",
+      "color": {
+        "a": 1,
+        "rgb": 10980346
+      }
+    },
+    {
+      "query": "path:changelog.d",
+      "color": {
+        "a": 1,
+        "rgb": 16347926
       }
     },
     {
@@ -39,6 +95,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 0.7132754626224311,
+  "scale": 0.25883865621814295,
   "close": false
 }

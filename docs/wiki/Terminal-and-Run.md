@@ -15,3 +15,8 @@ HTML, SVG and Markdown get a separate-origin sandbox preview. Localhost preview 
 
 ## Restricted mode
 A folder you do not trust opens **restricted**: language servers and the debugger are off, Git is read-only. Grant or revoke trust in Settings → Trust and consent.
+
+<!-- vault:lang:start -->
+---
+🌐 [Türkçe](Terminal-ve-Calistirma)
+<!-- vault:lang:end -->

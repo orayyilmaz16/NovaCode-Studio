@@ -1,5 +1,5 @@
 {
- "date": "11.12.2026",
+ "date": "12.12.2026",
  "items": [
   {
    "k": "PERF-BIGFILE|src/App.tsx",
@@ -222,18 +222,28 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/services/trustService.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/services/useResizableWidth.ts",
    "n": 1,
    "sev": "düşük"
   },
   {
-   "k": "PERF-SYNC-FS|electron-main.cjs",
-   "n": 2,
+   "k": "PERF-SYNC-FS|electron/ai/ai-prompts.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/ai/ai-tools.cjs",
+   "n": 12,
    "sev": "düşük"
   },
   {
    "k": "PERF-SYNC-FS|electron/ai/ai.cjs",
-   "n": 15,
+   "n": 2,
    "sev": "düşük"
   },
   {
@@ -337,6 +347,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/workspace/fs-ipc.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
    "k": "Q-ANY|src/App.tsx",
    "n": 1,
    "sev": "düşük"
@@ -367,7 +382,7 @@
    "sev": "düşük"
   },
   {
-   "k": "SEC-HTTP|electron/ai/ai.cjs",
+   "k": "SEC-HTTP|electron/ai/ai-provider.cjs",
    "n": 1,
    "sev": "düşük"
   },
@@ -379,11 +394,6 @@
   {
    "k": "SEC-HTTP|src/services/agentPaneUtils.ts",
    "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron-main.cjs",
-   "n": 3,
    "sev": "düşük"
   },
   {
@@ -423,7 +433,7 @@
   },
   {
    "k": "SEC-IPC-NOEVT|electron/security/trust.cjs",
-   "n": 3,
+   "n": 4,
    "sev": "düşük"
   },
   {
@@ -439,6 +449,11 @@
   {
    "k": "SEC-IPC-NOEVT|electron/workspace/ext.cjs",
    "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-IPC-NOEVT|electron/workspace/fs-ipc.cjs",
+   "n": 3,
    "sev": "düşük"
   },
   {

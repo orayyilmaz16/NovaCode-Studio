@@ -3,7 +3,9 @@ action: search-palette
 purpose: Komut paleti (Ctrl+P / >), proje araması, satıra git
 reads: [CLAUDE, PROJECT, STATE, i18n, settings]
 writes: [CHANGELOG, STATE]
+watches: [src/components/CommandPalette.tsx]
 triggers: ["palet", "komut paleti", "ara", "arama", "ctrl+p", "satıra git", "hızlı aç"]
+type: aksiyon
 ---
 # Aksiyon: Arama ve komut paleti
 
@@ -62,3 +64,13 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 **Sürükleme alanı (07.12.2026):** Palet perde ve paneli `app-no-drag` taşır; başlık çubuğunun `app-drag` bölgesi üstüne bindiği için aksi halde X/tıklama yutulur.
 
 **Sürükleme (düzeltme, 07.12.2026):** `app-no-drag` tek başına yetmedi; palet ve LayoutMenu açıkken `<html data-overlay-open>` konur, `:root[data-overlay-open] .app-drag` no-drag olur. Yeni üst katman başlığa biniyorsa aynısını yap.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[i18n]] · [[settings]]
+- **Yazar:** [[CHANGELOG]] · [[STATE]]
+- **Kullanıcı belgesi:** [[Kisayollar]] · [[Shortcuts]]
+- **İzlediği kod:** `src/components/CommandPalette.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -1,0 +1,621 @@
+#!/usr/bin/env node
+// Obsidian kasası bağlantı sistemi: tüm md notlarını tek, bağlı bir grafikte tutar ve her turda kendini günceller.
+//   node scripts/vault.mjs            → üretilen blokları yazar (yalnız değişen dosyalar; Obsidian gereksiz yeniden indekslemez)
+//   node scripts/vault.mjs --check    → bloklar güncel mi, grafik tek parça mı, yetim/çözülemeyen/belirsiz bağlantı var mı (çıkış 1)
+//   node scripts/vault.mjs --stats    → grafik özeti (JSON)
+// Ürettikleri (elle düzenleme; işaretli bloklar dışı serbest):
+//   docs/brain/MAP.md                    kasa haritası: tüm katmanların girişi + haritadan erişilemeyen notlar kendiliğinden listelenir
+//   durum.d/README.md       vault:index  devir notları (yeniden eskiye) → içeriğine göre ilgili aksiyonlar (aksiyon tetikleyicileri)
+//   changelog.d/README.md   vault:index  sürüm notu parçaları (etiket + başlık) → ilgili aksiyonlar
+//   docs/brain/actions/*.md vault:links  ön yazıdaki reads/writes gerçek bağlantı olur + ilgili kullanıcı (wiki) sayfaları
+//   docs/wiki/*.md          vault:lang   TR ↔ EN dil geçişi (GitHub wiki biçimi [metin](Sayfa); yorum işaretleri wikide görünmez)
+//   docs/brain/details/*.md vault:links  ayrıntı notu ↔ üst aksiyon (ön yazı parent)
+//   docs/brain/DECISIONS.md vault:archive en yeni DECISIONS_KEEP kayıt kalır, eskiler aylık docs/brain/decisions/karar-YYYY-MM.md'ye taşınır
+//   ön yazı `type`          aksiyon / ayrinti / karar / harita (grafik renkleri ve Bases tabloları türe göre süzer)
+//   docs/brain/MAP.canvas   kasa tuvali (katmanlar ve akış); yalnız anlam değişince yazılır
+//   yoksa oluşturulanlar    Bases tabloları (docs/brain/bases/*.base), şablonlar (docs/brain/sablonlar/), gelen kutusu (docs/brain/notlar/)
+// Çağıran: scripts/brain.mjs (üretim ve --check), dolayısıyla Stop hook ve CI. Ağ yok. Kural: docs/brain/actions/obsidian.md
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { makeIgnore } from "./obsidian-lib.mjs";
+import { actionMatcher, buildGraph, frontmatter, reachable, removeBlock, upsertBlock } from "./vault-lib.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+export const MAP_FILE = "docs/brain/MAP.md";
+export const CANVAS_FILE = "docs/brain/MAP.canvas";
+export const DECISIONS_FILE = "docs/brain/DECISIONS.md";
+export const DECISIONS_DIR = "docs/brain/decisions";
+export const DECISIONS_KEEP = 30;
+export const DETAILS_DIR = "docs/brain/details";
+export const TEMPLATES_DIR = "docs/brain/sablonlar";
+export const INBOX_DIR = "docs/brain/notlar";
+export const BASES_DIR = "docs/brain/bases";
+const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+
+// Kullanıcı belgesi (wiki) eşleşmeleri: TR ↔ EN çiftleri ve aksiyon → wiki sayfaları
+export const WIKI_PAIRS = [
+  ["Home", "Home-EN"], ["Kurulum", "Installation"], ["Yerel-Yapay-Zeka", "Local-AI"], ["Editor-ve-Gezgin", "Editor-and-Explorer"],
+  ["Terminal-ve-Calistirma", "Terminal-and-Run"], ["Git-ve-GitHub", "Git-and-GitHub"], ["Yapay-Zeka-Asistani", "AI-Assistant"],
+  ["Kisayollar", "Shortcuts"], ["Gizlilik-ve-Guvenlik", "Privacy-and-Security"], ["SSS", "FAQ"],
+];
+const WIKI_META = new Set(["_Sidebar", "_Footer"]);
+export const ACTION_WIKI = {
+  "ai-assistant": ["Yapay-Zeka-Asistani", "Yerel-Yapay-Zeka"], mcp: ["Yapay-Zeka-Asistani"], explorer: ["Editor-ve-Gezgin"],
+  "text-buffer": ["Editor-ve-Gezgin"], preview: ["Editor-ve-Gezgin"], terminal: ["Terminal-ve-Calistirma"], debugging: ["Terminal-ve-Calistirma"],
+  testing: ["Terminal-ve-Calistirma"], "git-github": ["Git-ve-GitHub"], "source-control": ["Git-ve-GitHub"], "merge-conflicts": ["Git-ve-GitHub"],
+  "search-palette": ["Kisayollar"], "security-kvkk": ["Gizlilik-ve-Guvenlik"], analytics: ["Gizlilik-ve-Guvenlik"], updates: ["Kurulum"],
+  release: ["Kurulum"], "remote-ssh": ["Terminal-ve-Calistirma"], wiki: ["Home", "SSS", "_Sidebar"], settings: ["Kisayollar"],
+};
+
+// Wiki dışı, aksiyona ait notlar (beceri, şablon, sunucu README'leri): aksiyonun bağlantı bloğunda listelenir
+export const ACTION_NOTES = {
+  release: [".claude/skills/nova-release/SKILL.md"], versioning: [".claude/skills/nova-release/SKILL.md"],
+  "ci-cd": [".github/pull_request_template.md"], "qa-agile": [".github/pull_request_template.md"],
+  "sync-deploy": ["server/deploy/README.md"], analytics: ["server/analytics-deploy/README.md"],
+  "ui-design": ["src/assets/brands/README.md"], mcp: ["src/assets/brands/README.md"],
+};
+
+// Obsidian grafik görünümü: katman renkleri (ilk eşleşen grup kazanır) ve filtresiz tam görünüm. Yalnız bu anahtarlar yönetilir;
+// yakınlaştırma, kuvvetler ve düğüm boyutu kullanıcıda kalır (Obsidian açıkken onları kendisi yazar).
+const C = (hex) => ({ a: 1, rgb: parseInt(hex, 16) });
+export const GRAPH_MANAGED = {
+  search: "",
+  showOrphans: true,
+  hideUnresolved: false,
+  showTags: false,
+  colorGroups: [
+    { query: "[type:harita]", color: C("ffffff") }, // harita (merkez)
+    { query: "[type:aksiyon]", color: C("6362ff") }, // aksiyonlar
+    { query: "[type:ayrinti]", color: C("93c5fd") }, // aksiyon ayrıntı notları
+    { query: "[type:karar] OR file:DECISIONS", color: C("facc15") }, // karar günlüğü ve arşivi
+    { query: "path:docs/brain/qa", color: C("ec4899") }, // kalite
+    { query: "path:docs/brain", color: C("ffb347") }, // beyin (karar, proje, durum, sürümler)
+    { query: "path:docs/wiki", color: C("14b8a6") }, // kullanıcı belgeleri
+    { query: "path:release-notes", color: C("707070") }, // sürüm notları
+    { query: "path:durum.d", color: C("a78bfa") }, // devir notları
+    { query: "path:changelog.d", color: C("f97316") }, // yayımlanmamış sürüm notları
+    { query: "file:CLAUDE OR file:AGENT OR file:README OR file:SECURITY OR file:PRIVACY OR file:CHANGELOG", color: C("4caf50") }, // kök belgeler
+  ],
+};
+const GRAPH_FILE = ".obsidian/graph.json";
+
+const LANG_LABEL = { tr: "English", en: "Türkçe" };
+const pairOf = (name) => { for (const [tr, en] of WIKI_PAIRS) { if (name === tr) return { other: en, lang: "tr" }; if (name === en) return { other: tr, lang: "en" }; } return null; };
+
+/** Kasadaki md notları (git'te izlenen + izlenmeyen, .gitignore ve Obsidian "Excluded files" hariç). */
+export function listNotes(root = ROOT) {
+  let filters = [];
+  try { filters = JSON.parse(readFileSync(join(root, ".obsidian/app.json"), "utf8")).userIgnoreFilters ?? []; } catch { /* ayar yok */ }
+  const ig = makeIgnore(filters);
+  const out = execFileSync("git", ["-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "--", "*.md"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
+  return [...new Set(out.split(/\r?\n/).filter(Boolean))].filter((f) => !ig(f) && existsSync(join(root, f))).sort();
+}
+
+/**
+ * Benzersiz bağlantı: ad tek ise [[ad|etiket]], değilse yol nitelikli [[yol/ad|etiket]]. Kökteki dosyanın adı başka klasörlerde de varsa
+ * (README) yol nitelikli wikilink de belirsiz kalır: kaynağa göre göreli markdown bağlantısı yazılır.
+ */
+function linker(files) {
+  const count = new Map();
+  for (const f of files) { const n = basename(f, ".md").toLowerCase(); count.set(n, (count.get(n) || 0) + 1); }
+  return (file, label, from = "") => {
+    const n = basename(file, ".md");
+    if (count.get(n.toLowerCase()) === 1) return label && label !== n ? `[[${n}|${label}]]` : `[[${n}]]`;
+    if (!file.includes("/")) {
+      const up = from.includes("/") ? "../".repeat(from.split("/").length - 1) : "";
+      return `[${label || n}](${up}${file.replace(/ /g, "%20")})`;
+    }
+    return `[[${file.replace(/\.md$/i, "")}|${label || n}]]`;
+  };
+}
+
+/** Ön yazıdaki ad → dosya: tam harf eşleşmesi önce (AUDIT ≠ audit), sonra tek eşleşen. */
+function nameResolver(files) {
+  return (name) => {
+    const exact = files.filter((f) => basename(f, ".md") === name);
+    if (exact.length === 1) return exact[0];
+    const ci = files.filter((f) => basename(f, ".md").toLowerCase() === String(name).toLowerCase());
+    return ci.length === 1 ? ci[0] : null;
+  };
+}
+
+const stampDate = (name) => { const m = /^(\d{4})(\d{2})(\d{2})-/.exec(name); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
+const slugOf = (name) => name.replace(/\.md$/, "").replace(/^\d{8}-\d{6}-/, "").replace(/-[0-9a-f]{4}$/, "");
+const NL = (s) => (s.includes("\r\n") ? "\r\n" : "\n");
+const toLf = (s) => s.replace(/\r\n/g, "\n");
+const back = (s, nl) => (nl === "\n" ? s : s.replace(/\n/g, nl));
+
+/** Ön yazıya `type: x` ekler (yoksa; varsa dokunmaz). Ön yazısız metin aynen döner. LF metin. */
+export function ensureType(text, type) {
+  const m = /^﻿?---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!m || /^type:/m.test(m[1])) return text;
+  return text.slice(0, m.index + m[0].length - 5) + `\ntype: ${type}` + text.slice(m.index + m[0].length - 5);
+}
+
+/** Ön yazıda `key: value` satırını ayarlar (varsa değiştirir, yoksa kapanıştan önce ekler). Ön yazısız metin aynen döner. LF metin. */
+export function setField(text, key, value) {
+  const m = /^\uFEFF?---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!m) return text;
+  const line = `${key}: ${value}`;
+  const re = new RegExp(`^${key}:.*$`, "m");
+  const fm = re.test(m[1]) ? m[1].replace(re, line) : `${m[1]}\n${line}`;
+  return text.slice(0, m.index) + text.slice(m.index, m.index + m[0].length).replace(m[1], fm) + text.slice(m.index + m[0].length);
+}
+
+// ---- karar günlüğü: kayıtlar "## GG.AA.YYYY …" başlığıyla başlar
+const decKey = (entry) => { const m = /^## (\d{2})\.(\d{2})\.(\d{4})/.exec(entry); return m ? Number(m[3] + m[2] + m[1]) : 99999999; };
+const monthOf = (entry) => { const m = /^## \d{2}\.(\d{2})\.(\d{4})/.exec(entry); return m ? `${m[2]}-${m[1]}` : null; };
+/** Metni { head, entries } olarak ayırır (vault:archive bloğu ve ön yazı başa dahil değil). LF metin. */
+export function splitDecisions(text) {
+  const body = removeBlock(text, "vault:archive");
+  const i = body.search(/^## /m);
+  if (i < 0) return { head: body.replace(/\s*$/, "\n"), entries: [] };
+  const entries = body.slice(i).split(/^(?=## )/m).map((e) => e.replace(/\s+$/, "")).filter(Boolean);
+  return { head: body.slice(0, i), entries };
+}
+/** Yeniden eskiye kararlı sıralama (aynı gün: mevcut sıra korunur). */
+const sortDecisions = (entries) => entries.map((e, i) => [e, i]).sort((a, b) => decKey(b[0]) - decKey(a[0]) || a[1] - b[1]).map(([e]) => e);
+const archiveName = (ym) => `${DECISIONS_DIR}/karar-${ym}.md`;
+const archiveTitle = (ym) => { const [y, m] = ym.split("-"); return `${MONTHS[Number(m) - 1]} ${y}`; };
+
+// ---- yoksa oluşturulan dosyalar (kullanıcı Obsidian'da değiştirirse korunur)
+const BASE = (folderFilter, name, order, sortProp, dir = "DESC", extra = "") => `filters:
+  and:
+    - ${folderFilter}
+    - file.ext == "md"
+    - file.basename != "README"
+${extra}views:
+  - type: table
+    name: ${name}
+    order:
+${order.map((o) => `      - ${o}`).join("\n")}
+    sort:
+      - property: ${sortProp}
+        direction: ${dir}
+`;
+export const SEED_FILES = {
+  [`${BASES_DIR}/Aksiyonlar.base`]: BASE('file.inFolder("docs/brain/actions")', "Aksiyonlar", ["file.name", "purpose", "triggers", "reads", "writes", "file.mtime"], "file.name", "ASC"),
+  [`${BASES_DIR}/Ayrintilar.base`]: BASE('file.inFolder("docs/brain/details")', "Ayrıntı notları", ["file.name", "parent", "purpose", "file.size", "file.mtime"], "parent", "ASC"),
+  [`${BASES_DIR}/Kararlar.base`]: BASE('file.inFolder("docs/brain/decisions")', "Karar arşivi", ["file.name", "month", "file.size", "file.mtime"], "file.name"),
+  [`${BASES_DIR}/Devir-notlari.base`]: BASE('file.inFolder("durum.d")', "Devir notları", ["file.name", "file.ctime"], "file.name"),
+  [`${BASES_DIR}/Surum-parcalari.base`]: BASE('file.inFolder("changelog.d")', "Sürüm notu parçaları", ["file.name", "file.ctime"], "file.name"),
+  [`${TEMPLATES_DIR}/sablon-aksiyon.md`]: `---
+action: {{title}}
+purpose: Bu aksiyon neyi yapar, bir cümle
+reads: [BRAIN]
+writes: [DECISIONS]
+triggers: ["anahtar sözcük"]
+type: aksiyon
+---
+# Aksiyon: {{title}}
+
+Dosya adı = \`action\` alanı. Ekledikten sonra BRAIN aksiyon tablosuna satır yaz; bağlantı bloğunu \`npm run brain\` üretir.
+
+## Ne zaman
+
+## Adımlar
+1.
+
+## Doğrulama
+`,
+  [`${TEMPLATES_DIR}/sablon-ayrinti.md`]: `---
+type: ayrinti
+parent: ai-assistant
+purpose: Bu ayrıntı notu neyi anlatır, bir cümle
+---
+# {{title}}
+
+> Üst aksiyonu \`parent\` alanına yaz (aksiyon dosya adı). Kural üst aksiyona, ayrıntı buraya.
+
+## {{date}} — Başlık
+`,
+  [`${TEMPLATES_DIR}/sablon-karar.md`]: `## {{date}} — Kısa başlık
+Karar: ne seçildi. Neden: hangi seçenekler, neden bu. Sonuç: neyi değiştirir, nasıl geri alınır.
+`,
+  [`${TEMPLATES_DIR}/README-sablonlar.md`]: `# Şablonlar
+
+Obsidian **Templates** çekirdek eklentisi bu klasörü kullanır (\`.obsidian/templates.json\`). Komut paleti → *Templates: Insert template*.
+
+- \`sablon-aksiyon\`: yeni aksiyon oyun kitabı (\`docs/brain/actions/<ad>.md\`); denetimin istediği ön yazı alanları hazır.
+- \`sablon-ayrinti\`: büyüyen aksiyonun ayrıntı notu (\`docs/brain/details/\`).
+- \`sablon-karar\`: karar günlüğüne (DECISIONS) en üste eklenecek kayıt.
+
+Şablonlara bağlantı yazılmaz (kopyalanınca çözülemeyen bağlantı üretmesin).
+`,
+  [`${INBOX_DIR}/Gelen-kutusu.md`]: `# Gelen kutusu
+
+Obsidian'da açılan yeni notlar buraya düşer (\`.obsidian/app.json\` → \`newFileFolderPath\`); ekler \`docs/brain/ekler/\` klasörüne. Not olgunlaşınca yerine taşı: aksiyon → \`docs/brain/actions/\`, ayrıntı → \`docs/brain/details/\`, karar → karar günlüğüne kayıt. Taşınmamış notlar kasa haritasında "Diğer notlar" altında görünür, kopuk kalmaz.
+`,
+};
+
+/**
+ * Tüm üretimi bellekte yapar. Dönen: { writes: Map<dosya, yeni içerik>, files, graph, warnings }.
+ * read: dosya içeriği (test için değiştirilebilir).
+ */
+export function plan({ root = ROOT, files = listNotes(root), read = (f) => readFileSync(join(root, f), "utf8") } = {}) {
+  const writes = new Map();
+  const warnings = [];
+  const broken = []; // aksiyon ön yazısı / eşleme tablosu kırık referansları: hata (sessizce kaybolmasın)
+  const exists = (f) => files.includes(f) || existsSync(join(root, f));
+  const cur = (f) => (writes.has(f) ? writes.get(f) : exists(f) ? read(f) : "");
+  const set = (f, text) => { if (text !== cur(f)) writes.set(f, text); };
+  const edit = (f, fn) => { const raw = cur(f); set(f, back(fn(toLf(raw)), raw ? NL(raw) : "\n")); };
+
+  // ---- yoksa oluşturulanlar (Bases, şablonlar, gelen kutusu): kullanıcı değiştirirse ezilmez
+  for (const [f, text] of Object.entries(SEED_FILES)) if (!exists(f)) writes.set(f, text);
+
+  // ---- karar günlüğü: en yeni DECISIONS_KEEP kayıt kalır, eskiler aylık arşive taşınır (silinmez)
+  let dec = null;
+  if (exists(DECISIONS_FILE)) {
+    const { head, entries } = splitDecisions(toLf(cur(DECISIONS_FILE)));
+    const sorted = sortDecisions(entries);
+    const kept = sorted.slice(0, DECISIONS_KEEP);
+    const moved = new Map();
+    for (const e of sorted.slice(DECISIONS_KEEP)) {
+      const ym = monthOf(e);
+      if (!ym) { kept.push(e); continue; }
+      if (!moved.has(ym)) moved.set(ym, []);
+      moved.get(ym).push(e);
+    }
+    for (const [ym, list] of moved) {
+      const f = archiveName(ym);
+      const old = exists(f) ? splitDecisions(toLf(cur(f))).entries : [];
+      const merged = sortDecisions([...list, ...old.filter((e) => !list.includes(e))]);
+      edit(f, () => `---\ntype: karar\nmonth: ${ym}\n---\n# Karar arşivi: ${archiveTitle(ym)}\n\n> [[DECISIONS|Karar günlüğünden]] taşınan eski kayıtlar (\`scripts/vault.mjs\`; en yeni ${DECISIONS_KEEP} kayıt ana günlükte kalır). Kayıtlar değişmez; kararı geri almak = ana günlüğe yeni kayıt.\n\n${merged.join("\n\n")}\n`);
+    }
+    dec = { head, kept };
+  }
+
+  const newMd = [...writes.keys()].filter((f) => f.endsWith(".md"));
+  const all = [...new Set([...files, MAP_FILE, ...newMd])].sort();
+  const wl = linker(all);
+  const byName = nameResolver(all);
+
+  if (dec) {
+    const archives = all.filter((f) => f.startsWith(`${DECISIONS_DIR}/karar-`)).sort().reverse();
+    const list = archives.map((f) => `${wl(f, archiveTitle(basename(f, ".md").slice(6)))} (${splitDecisions(toLf(cur(f))).entries.length})`).join(" · ");
+    const block = `## Arşiv (otomatik)\n\nEn yeni ${DECISIONS_KEEP} kayıt burada, eskiler aylık arşivde: ${list || "_henüz yok_"}. Yeni kaydı en üste yaz; taşıma \`npm run brain\` ile kendiliğinden olur.`;
+    edit(DECISIONS_FILE, () => upsertBlock(dec.head.replace(/\s*$/, "\n\n") + dec.kept.join("\n\n") + "\n", "vault:archive", block));
+  }
+
+  // ---- aksiyonlar (ön yazı)
+  const actionFiles = all.filter((f) => /^docs\/brain\/actions\/[^/]+\.md$/.test(f));
+  const actions = actionFiles.map((f) => {
+    const fm = frontmatter(read(f));
+    const name = basename(f, ".md");
+    return { file: f, name, reads: fm.reads || [], writes: fm.writes || [], watches: fm.watches || [], triggers: [name.replace(/-/g, " "), ...(fm.triggers || [])], purpose: fm.purpose || "" };
+  });
+  const actLink = (name) => { const a = actions.find((x) => x.name === name); return a ? wl(a.file, name) : null; };
+  const details = all.filter((f) => f.startsWith(DETAILS_DIR + "/")).map((f) => ({ file: f, parent: frontmatter(cur(f)).parent || "" }));
+
+  // ---- karar arşivleri: konu etiketi (ön yazı tags) ve konu dizini. Kayıtların metnine dokunulmaz; konu tahmindir (aksiyon tetikleyicileri)
+  {
+    const archFiles = all.filter((f) => f.startsWith(`${DECISIONS_DIR}/karar-`));
+    for (const f of archFiles) {
+      const entries = splitDecisions(toLf(cur(f))).entries;
+      const match = actionMatcher(actions, entries);
+      const byTopic = new Map();
+      for (const e of entries) for (const n of match(e)) { if (!byTopic.has(n)) byTopic.set(n, []); byTopic.get(n).push(e.split("\n")[0].replace(/^## /, "").replace(/\s+/g, " ").slice(0, 70)); }
+      const topics = [...byTopic].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+      const tags = topics.filter(([, t]) => t.length >= 2).slice(0, 8).map(([n]) => n);
+      const lines = ["**Konular (tahmini, aksiyon tetikleyicilerine göre):**", ""];
+      for (const [n, t] of topics.slice(0, 12)) lines.push(`- **${n}** (${t.length}): ${t.slice(0, 3).join("; ")}${t.length > 3 ? ` …(+${t.length - 3})` : ""}`);
+      if (!topics.length) lines.push("_Eşleşen konu yok._");
+      edit(f, (t) => upsertBlock(setField(t, "tags", `[${tags.join(", ")}]`), "vault:topics", lines.join("\n"), (txt, block) => { const k = txt.search(/^## /m); return k < 0 ? txt + "\n" + block + "\n" : txt.slice(0, k) + block + "\n\n" + txt.slice(k); }));
+    }
+  }
+
+  // ---- ayrıntı notları: üst aksiyon ve kardeşler
+  for (const d of details) {
+    const lines = ["## Bağlantılar (otomatik)", ""];
+    const p = actLink(d.parent);
+    if (p) lines.push(`- **Üst aksiyon:** ${p}`);
+    else warnings.push(`${d.file}: parent '${d.parent}' bir aksiyona çözülmüyor`);
+    const sib = details.filter((x) => x !== d && x.parent === d.parent);
+    if (sib.length) lines.push(`- **Kardeş notlar:** ${sib.map((x) => wl(x.file)).join(" · ")}`);
+    lines.push(`- **Harita:** ${wl(MAP_FILE, "MAP")}`);
+    edit(d.file, (t) => upsertBlock(ensureType(t, "ayrinti"), "vault:links", lines.join("\n")));
+  }
+
+  // ---- aksiyon blokları: reads/writes → bağlantı, wiki sayfaları
+  for (const a of actions) {
+    const refs = (list) => list.map((n) => { const f = byName(n); if (!f) broken.push(`${a.file}: ${a.reads.includes(n) ? "reads" : "writes"} içindeki '${n}' bir nota çözülmüyor`); return f ? wl(f, n) : null; }).filter(Boolean);
+    const lines = ["## Bağlantılar (otomatik)", ""];
+    const r = refs(a.reads); const w = refs(a.writes);
+    if (r.length) lines.push(`- **Okur:** ${r.join(" · ")}`);
+    if (w.length) lines.push(`- **Yazar:** ${w.join(" · ")}`);
+    const wiki = (ACTION_WIKI[a.name] || []).flatMap((tr) => { const p = pairOf(tr); return p ? [tr, p.other] : [tr]; })
+      .map((n) => all.find((f) => f === `docs/wiki/${n}.md`)).filter(Boolean);
+    for (const f of root === ROOT ? ACTION_NOTES[a.name] || [] : []) if (!all.includes(f)) broken.push(`scripts/vault.mjs ACTION_NOTES: ${a.name} → ${f} yok`);
+    for (const n of root === ROOT ? ACTION_WIKI[a.name] || [] : []) if (!all.includes(`docs/wiki/${n}.md`)) broken.push(`scripts/vault.mjs ACTION_WIKI: ${a.name} → docs/wiki/${n}.md yok`);
+    const extra = (ACTION_NOTES[a.name] || []).filter((f) => all.includes(f));
+    if (extra.length) lines.push(`- **İlgili notlar:** ${extra.map((f) => wl(f, f.startsWith(".claude/") ? "nova-release becerisi" : f.startsWith(".github/") ? "PR şablonu" : dirname(f) + "/README")).join(" · ")}`);
+    if (wiki.length) lines.push(`- **Kullanıcı belgesi:** ${wiki.map((f) => wl(f)).join(" · ")}`);
+    const kids = details.filter((d) => d.parent === a.name);
+    if (kids.length) lines.push(`- **Ayrıntı notları:** ${kids.map((d) => wl(d.file)).join(" · ")}`);
+    for (const w of a.watches) if (!exists(w)) broken.push(`${a.file}: watches içindeki '${w}' yok (dosya taşındı/silindi mi?)`);
+    if (a.watches.length) lines.push(`- **İzlediği kod:** ${a.watches.map((w) => `\`${w}\``).join(", ")} (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)`);
+    lines.push(`- **Harita:** ${wl(MAP_FILE, "MAP")}`);
+    edit(a.file, (t) => upsertBlock(ensureType(t, "aksiyon"), "vault:links", lines.join("\n")));
+  }
+
+  // ---- dizinler: durum.d ve changelog.d
+  const indexOf = (dir, title, describe) => {
+    const readme = `${dir}/README.md`;
+    if (!all.includes(readme)) return;
+    const notes = all.filter((f) => f.startsWith(dir + "/") && !/\/README\.md$/i.test(f)).sort().reverse();
+    const lines = [`## ${title} (otomatik)`, ""];
+    if (!notes.length) lines.push("_Şu an parça yok._");
+    const match = actionMatcher(actions, notes.map(cur));
+    for (const f of notes) {
+      const text = cur(f);
+      // Açık alan (durum:add --area): <!-- alan: mcp, ui-design --> tahmini geçersiz kılar
+      const area = /<!--\s*alan:\s*([^>]*?)\s*-->/.exec(text);
+      const named = area ? area[1].split(/[,\s]+/).filter((n) => actions.some((a) => a.name === n)) : [];
+      const rel = (named.length ? named : match(text)).map(actLink).filter(Boolean);
+      lines.push(`- ${wl(f, describe(f, text))}${rel.length ? ` → ${rel.join(" · ")}` : ""}`);
+    }
+    lines.push("", `Bağlam: ${wl(MAP_FILE, "MAP")}`);
+    const raw = cur(readme);
+    set(readme, back(upsertBlock(toLf(raw), "vault:index", lines.join("\n")), NL(raw)));
+  };
+  indexOf("durum.d", "Notlar", (f) => `${stampDate(basename(f))} · ${slugOf(basename(f))}`);
+  indexOf("changelog.d", "Parçalar", (f, text) => {
+    const m = /^- \[(\w+)\]\s*\*\*([^*]+?):?\*\*/m.exec(text);
+    return m ? `${m[1]} · ${m[2].replace(/[[\]|]/g, "").trim()}` : slugOf(basename(f));
+  });
+
+  // ---- wiki dil geçişi (yalnız çiftli sayfalar; Home ↔ Home-EN zaten bağlıdır ama tutarlılık için onlar da)
+  for (const f of all.filter((x) => /^docs\/wiki\/[^/]+\.md$/.test(x))) {
+    const n = basename(f, ".md");
+    if (WIKI_META.has(n)) continue;
+    const p = pairOf(n);
+    if (!p) { warnings.push(`${f}: TR/EN çifti tanımlı değil (scripts/vault.mjs WIKI_PAIRS)`); continue; }
+    if (!all.includes(`docs/wiki/${p.other}.md`)) { warnings.push(`${f}: karşılık sayfa yok (${p.other})`); continue; }
+    const raw = read(f);
+    set(f, back(upsertBlock(toLf(raw), "vault:lang", `---\n🌐 [${LANG_LABEL[p.lang]}](${p.other})`), NL(raw)));
+  }
+
+  // ---- MAP: katman girişleri + haritadan erişilemeyen notlar (yeni dosyalar kendiliğinden bağlanır)
+  const archives = all.filter((f) => f.startsWith(`${DECISIONS_DIR}/karar-`)).sort().reverse();
+  const templates = all.filter((f) => f.startsWith(TEMPLATES_DIR + "/"));
+  const inbox = all.filter((f) => f.startsWith(INBOX_DIR + "/"));
+  const has = (f) => all.includes(f);
+  const L = (f, label) => (has(f) ? wl(f, label, MAP_FILE) : null);
+  const join2 = (xs) => xs.filter(Boolean).join(" · ");
+  const rootDocs = ["README.md", "AGENT.md", "CLAUDE.md", "SECURITY.md", "PRIVACY.md", "CHANGELOG.md"].map((f) => L(f, basename(f, ".md")));
+  const brain = ["BRAIN", "PROJECT", "DECISIONS", "BACKLOG", "STATE", "LOG", "AUDIT", "VERSIONS", "DOCKER"].map((n) => L(`docs/brain/${n}.md`, n));
+  const qa = all.filter((f) => f.startsWith("docs/brain/qa/")).map((f) => wl(f));
+  const wikiTr = WIKI_PAIRS.map(([tr]) => L(`docs/wiki/${tr}.md`));
+  const wikiEn = WIKI_PAIRS.map(([, en]) => L(`docs/wiki/${en}.md`));
+  const wikiMeta = [...WIKI_META].map((n) => L(`docs/wiki/${n}.md`));
+  const releases = all.filter((f) => /^release-notes\/v\d+\.\d+\.\d+\.md$/.test(f))
+    .sort((a, b) => { const v = (s) => basename(s, ".md").slice(1).split(".").map(Number); const x = v(a), y = v(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; });
+  const head = [
+    "---",
+    "tags: [harita]",
+    "type: harita",
+    "---",
+    "# Kasa haritası",
+    "",
+    "> `scripts/vault.mjs` üretir (`npm run brain` / Stop hook); **elle düzenleme**. Her not bu haritadan en çok birkaç adımda erişilir; erişilemeyen yeni notlar en altta kendiliğinden listelenir. Kural: " + (actLink("obsidian") || "obsidian") + ".",
+    "",
+    "## Beyin",
+    `- **Başla:** ${join2(brain.slice(0, 4))}`,
+    `- **Üretilen:** ${join2(brain.slice(4))}`,
+    `- **Aksiyonlar:** ${actions.length} oyun kitabı, liste ${L("docs/brain/BRAIN.md", "BRAIN")} içinde`,
+    qa.length ? `- **Kalite (QA):** ${qa.join(" · ")}` : null,
+    "",
+    "## Kök belgeler",
+    `- ${join2(rootDocs)}`,
+    "",
+    "## Kullanıcı belgeleri (wiki)",
+    `- **Türkçe:** ${join2(wikiTr)}`,
+    `- **English:** ${join2(wikiEn)}`,
+    wikiMeta.some(Boolean) ? `- **Wiki çerçevesi:** ${join2(wikiMeta)}` : null,
+    "",
+    "## Sürüm ve devir",
+    `- **Sürümler:** ${join2([L("docs/brain/VERSIONS.md", "VERSIONS"), ...releases.slice(0, 3).map((f) => wl(f))])}${releases.length > 3 ? ` (tümü VERSIONS içinde, ${releases.length} sürüm)` : ""}`,
+    `- **Yayımlanmamış sürüm notları:** ${join2([L("changelog.d/README.md", "changelog.d"), L("CHANGELOG.md", "CHANGELOG")])}`,
+    `- **Devir notları:** ${join2([L("durum.d/README.md", "durum.d"), L("AGENT.md", "AGENT")])}`,
+    "",
+    "## Çalışma alanı",
+    details.length ? `- **Ayrıntı notları:** ${join2(details.map((d) => wl(d.file)))}` : null,
+    archives.length ? `- **Karar arşivi:** ${join2(archives.map((f) => wl(f)))}` : null,
+    templates.length ? `- **Şablonlar:** ${join2(templates.map((f) => wl(f)))}` : null,
+    inbox.length ? `- **Gelen kutusu:** ${join2(inbox.map((f) => wl(f)))}` : null,
+    `- **Tablolar (Bases):** \`${BASES_DIR}/\` (aksiyonlar, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları)`,
+    `- **Tuval:** \`${CANVAS_FILE}\` (katmanlar ve akış, tek bakışta)`,
+    "",
+    "## Grafik görünümleri",
+    "Grafik görünümünde süzgeç kutusuna yapıştır (renkler türe göre kalır):",
+    ...GRAPH_VIEWS.map(([label, q]) => `- ${label}: \`${q}\``),
+  ].filter((x) => x !== null);
+
+  // Erişilebilirlik: üretilen blokları da hesaba katmak için grafiği yazılacak içerikle kur
+  const readPlanned = (f) => (f === MAP_FILE ? head.join("\n") : cur(f));
+  const g0 = buildGraph(all, readPlanned);
+  const seen = reachable(g0, [MAP_FILE]);
+  const loose = all.filter((f) => !seen.has(f) && f !== MAP_FILE);
+  const body = [...head];
+  if (loose.length) {
+    body.push("", "## Diğer notlar", "", "_Haritadaki katmanlardan erişilemeyen notlar (yeni belge, şablon, alt klasör README'si). Uygun aksiyondan ya da belgeden bağlantı verilirse buradan kalkar._", "");
+    const byDir = new Map();
+    for (const f of loose) { const d = f.includes("/") ? f.slice(0, f.lastIndexOf("/")) : "(kök)"; if (!byDir.has(d)) byDir.set(d, []); byDir.get(d).push(f); }
+    for (const [d, fs] of [...byDir].sort()) body.push(`- \`${d}\`: ${fs.map((f) => wl(f)).join(" · ")}`);
+  }
+  const mapText = body.join("\n") + "\n";
+  const oldMap = existsSync(join(root, MAP_FILE)) ? read(MAP_FILE) : "";
+  if (toLf(oldMap) !== mapText) writes.set(MAP_FILE, back(mapText, oldMap ? NL(oldMap) : "\n"));
+
+  // ---- tuval: katmanlar ve akış (anlam değişmedikçe yazılmaz; Obsidian'ın biçim farkı sayılmaz)
+  const canvas = buildCanvas({ wl, has, actions, details, archives, releases });
+  let oldCanvas = null;
+  try { oldCanvas = exists(CANVAS_FILE) ? JSON.stringify(JSON.parse(read(CANVAS_FILE))) : null; } catch { /* bozuk: yeniden yazılır */ }
+  if (oldCanvas !== JSON.stringify(canvas)) writes.set(CANVAS_FILE, JSON.stringify(canvas, null, "\t") + "\n");
+
+  // ---- grafik görünümü (yönetilen anahtarlar; geri kalan kullanıcı ayarı korunur)
+  if (existsSync(join(root, GRAPH_FILE))) {
+    let g = {};
+    try { g = JSON.parse(read(GRAPH_FILE)); } catch { warnings.push(`${GRAPH_FILE} geçersiz JSON; yeniden yazılıyor`); }
+    const same = Object.entries(GRAPH_MANAGED).every(([k, v]) => JSON.stringify(g[k]) === JSON.stringify(v));
+    if (!same) writes.set(GRAPH_FILE, JSON.stringify({ ...g, ...GRAPH_MANAGED }, null, 2) + "\n");
+  }
+
+  const finalRead = (f) => (writes.has(f) ? writes.get(f) : read(f));
+  const graph = buildGraph(all, finalRead);
+  if (loose.length) warnings.push(`haritadan doğrudan erişilemeyen ${loose.length} not "Diğer notlar" altında: ${loose.join(", ")}`);
+  return { writes, files: all, graph, warnings, loose, broken };
+}
+
+// Hazır grafik süzgeçleri (MAP'te listelenir): [etiket, Obsidian arama sorgusu]
+export const GRAPH_VIEWS = [
+  ["Yalnız beyin (aksiyon, ayrıntı, karar)", "path:docs/brain"],
+  ["Aksiyonlar ve ayrıntıları", "[type:aksiyon] OR [type:ayrinti] OR [type:harita]"],
+  ["Kullanıcı belgeleri", "path:docs/wiki"],
+  ["Sürüm notları hariç (sade grafik)", "-path:release-notes -path:changelog.d -path:docs/brain/decisions"],
+  ["Devir notları ve aksiyonlar", "path:durum.d OR [type:aksiyon]"],
+];
+
+/** JSON Canvas (Obsidian .canvas): katman kutuları (metin düğümleri, hafif) ve akış okları. */
+function buildCanvas({ wl, has, actions, details, archives, releases }) {
+  const L = (f, label) => (has(f) ? wl(f, label) : null);
+  const list = (xs) => xs.filter(Boolean).join(" · ");
+  const W = 460;
+  const node = (id, x, y, h, color, title, body) => ({ id, type: "text", text: `## ${title}\n\n${body}`, x, y, width: W, height: h, color });
+  const nodes = [
+    node("giris", 0, 0, 200, "6", "Giriş", `${list([L(MAP_FILE, "MAP"), L("docs/brain/BRAIN.md", "BRAIN"), L("CLAUDE.md", "CLAUDE"), L("AGENT.md", "AGENT")])}\n\nÖnce harita, sonra okuma sırası.`),
+    node("beyin", 560, 0, 260, "2", "Beyin", `**Elle:** ${list(["PROJECT", "DECISIONS", "BACKLOG"].map((n) => L(`docs/brain/${n}.md`, n)))}\n\n**Üretilen:** ${list(["STATE", "LOG", "AUDIT", "VERSIONS", "DOCKER"].map((n) => L(`docs/brain/${n}.md`, n)))}`),
+    node("aksiyon", 0, 320, 520, "5", `Aksiyonlar (${actions.length})`, list(actions.map((a) => wl(a.file, a.name)))),
+    node("ayrinti", 560, 380, 260, "5", "Ayrıntı ve arşiv", `**Ayrıntı:** ${list(details.map((d) => wl(d.file))) || "—"}\n\n**Karar arşivi:** ${list(archives.map((f) => wl(f))) || "—"}`),
+    node("surum", 0, 920, 240, "3", "Sürüm ve devir", `${list([L("changelog.d/README.md", "changelog.d"), L("CHANGELOG.md", "CHANGELOG"), L("docs/brain/VERSIONS.md", "VERSIONS")])}\n\n**Son sürümler:** ${list(releases.slice(0, 3).map((f) => wl(f))) || "—"}\n\n**Devir:** ${list([L("durum.d/README.md", "durum.d"), L("AGENT.md", "AGENT")])}`),
+    node("wiki", 560, 740, 200, "4", "Kullanıcı belgeleri", `${list([L("docs/wiki/Home.md", "Home (TR)"), L("docs/wiki/Home-EN.md", "Home (EN)"), L("README.md", "README")])}\n\nTR ↔ EN her sayfanın sonunda.`),
+  ];
+  const edge = (from, fromSide, to, toSide, label) => ({ id: `${from}-${to}`, fromNode: from, fromSide, toNode: to, toSide, label });
+  const edges = [
+    edge("giris", "right", "beyin", "left", "okuma sırası"),
+    edge("giris", "bottom", "aksiyon", "top", "işe uygun aksiyon"),
+    edge("aksiyon", "right", "ayrinti", "left", "ayrıntı / karar"),
+    edge("aksiyon", "bottom", "surum", "top", "her tur: sürüm notu + devir notu"),
+    edge("surum", "right", "wiki", "left", "kullanıcıya görünen değişiklik"),
+    edge("beyin", "bottom", "ayrinti", "top", "eski kararlar"),
+  ];
+  return { nodes, edges };
+}
+
+/** Kasa sağlığı (AUDIT raporu için): büyüyen notlar ve uzun süredir dokunulmayanlar. Salt okunur; ağ yok. */
+export const HEALTH = { splitKb: 20, warnKb: 16, decisionsKb: 40, anyKb: 60, staleDays: 90, driftDays: 14 };
+export function health(root = ROOT, files = listNotes(root), now = new Date()) {
+  const kb = (f) => Math.round(readFileSync(join(root, f)).length / 1024);
+  const generated = (f) => /^(CHANGELOG|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP))\.md$|^release-notes\/|^durum\.d\/|^changelog\.d\/|^docs\/brain\/decisions\//.test(f);
+  const rows = files.filter((f) => !generated(f)).map((f) => ({ f, kb: kb(f) }));
+  const split = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.splitKb);
+  const near = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.warnKb && r.kb < HEALTH.splitKb);
+  const big = rows.filter((r) => !/^docs\/brain\/(actions|details)\//.test(r.f) && (r.f === DECISIONS_FILE ? r.kb >= HEALTH.decisionsKb : r.kb >= HEALTH.anyKb));
+  // Son değişiklik tarihi: tek git çağrısı (yeniden eskiye; her dosyanın ilk görüldüğü tarih = son commit)
+  const last = new Map();
+  try {
+    const out = execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=#%cs", "--name-only", "--", "docs/brain/actions", "docs/brain/details", "docs/wiki"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
+    let d = "";
+    for (const line of out.split(/\r?\n/)) { if (line.startsWith("#")) d = line.slice(1); else if (line && !last.has(line)) last.set(line, d); }
+  } catch { /* git yok */ }
+  const drift = watchDrift(root, files, now);
+  const stale = [...last].filter(([f, d]) => files.includes(f) && (now - new Date(d)) / 864e5 > HEALTH.staleDays).map(([f, d]) => ({ f, d })).sort((a, b) => a.d.localeCompare(b.d));
+  return { split, near, big, stale, drift };
+}
+
+/**
+ * Kod notun önüne geçti mi: aksiyonun `watches` yolları, aksiyon + ayrıntı notlarından HEALTH.driftDays günden fazla sonra
+ * commit edilmişse eskimiş olabilir. Tek `git log` çağrısı; git yoksa boş.
+ */
+export function watchDrift(root, files, now = new Date()) {
+  const acts = files.filter((f) => /^docs\/brain\/actions\/[^/]+\.md$/.test(f)).map((f) => {
+    const name = basename(f, ".md");
+    const fm = frontmatter(readFileSync(join(root, f), "utf8"));
+    const notes = [f, ...files.filter((d) => d.startsWith(DETAILS_DIR + "/") && frontmatter(readFileSync(join(root, d), "utf8")).parent === name)];
+    return { name, watches: fm.watches || [], notes };
+  }).filter((a) => a.watches.length);
+  if (!acts.length) return [];
+  const spec = [...new Set(acts.flatMap((a) => [...a.watches, ...a.notes]))];
+  const ts = new Map(); // yol → en yeni commit zamanı (sn)
+  try {
+    const out = execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=#%ct", "--name-only", "--", ...spec], { cwd: root, encoding: "utf8", maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] });
+    let t = 0;
+    for (const line of out.split(/\r?\n/)) { if (line.startsWith("#")) t = Number(line.slice(1)); else if (line && !ts.has(line)) ts.set(line, t); }
+  } catch { return []; }
+  const under = (path, w) => path === w || path.startsWith(w.endsWith("/") ? w : w + "/");
+  const out = [];
+  for (const a of acts) {
+    let code = 0, doc = 0, codeFile = "";
+    for (const [path, t] of ts) {
+      if (a.notes.includes(path)) doc = Math.max(doc, t);
+      else if (a.watches.some((w) => under(path, w)) && t > code) { code = t; codeFile = path; }
+    }
+    const days = Math.floor((code - doc) / 86400);
+    if (code && days > HEALTH.driftDays) out.push({ action: a.name, days, file: codeFile, code: new Date(code * 1000).toISOString().slice(0, 10), doc: doc ? new Date(doc * 1000).toISOString().slice(0, 10) : "—" });
+  }
+  return out.sort((x, y) => y.days - x.days);
+}
+
+export function stats(p) {
+  const g = p.graph;
+  return { notes: p.files.length, links: g.links, edges: g.edges, components: g.components.length, orphans: g.orphans.length, unresolved: g.unresolved.length, ambiguous: g.ambiguous.length, loose: p.loose.length };
+}
+
+/** Bekleyen ama hata sayılmayan yazımlar: Obsidian'ın geri yazabildiği ayarlar, karar arşivi taşıması, eksik ilk kurulum dosyaları. */
+const isSoft = (f) => f === GRAPH_FILE || f === CANVAS_FILE || f === DECISIONS_FILE || f.startsWith(DECISIONS_DIR + "/") || f in SEED_FILES;
+export function softPending(p) { return [...p.writes.keys()].filter((f) => isSoft(f) && f !== GRAPH_FILE); }
+export function graphDrift(p) { return p.writes.has(GRAPH_FILE); }
+
+/** Planı diske yazar (eksik klasörleri açar). */
+export function apply(p, root = ROOT) {
+  for (const [f, text] of p.writes) { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), text); }
+}
+
+/** Denetim hataları (boş = tamam). */
+
+export function problems(p) {
+  const errors = [];
+  for (const f of p.writes.keys()) {
+    if (isSoft(f)) continue; // grafik/tuval ayarı, karar arşivi ve ilk kurulum dosyaları: uyarı (softPending), hata değil
+    errors.push(`üretilen bağlantı bloğu eski: ${f} (npm run brain ya da node scripts/vault.mjs)`);
+  }
+  for (const b of p.broken || []) errors.push(`kırık referans: ${b}`);
+  const g = p.graph;
+  if (g.components.length > 1) errors.push(`kasa grafiği ${g.components.length} parçaya bölünmüş; ana parça dışı: ${g.components.slice(1).map((c) => c.join("+")).join(" | ")}`);
+  for (const o of g.orphans) errors.push(`yetim not (hiç bağlantı yok): ${o}`);
+  for (const u of g.unresolved) errors.push(`çözülemeyen bağlantı: ${u.from} → [[${u.target}]]`);
+  for (const a of g.ambiguous) errors.push(`belirsiz bağlantı: ${a.from} → ${a.target} (${a.hits.join(" | ")})`);
+  return errors;
+}
+
+// ---------- komut satırı
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const args = new Set(process.argv.slice(2));
+  const quiet = args.has("--quiet");
+  const t0 = Date.now();
+  const p = plan();
+  if (args.has("--stats")) { console.log(JSON.stringify({ ...stats(p), pending: [...p.writes.keys()], warnings: p.warnings }, null, 2)); process.exit(0); }
+  if (args.has("--check")) {
+    for (const w of p.warnings) console.log(`uyarı: ${w}`);
+    for (const b of p.broken) console.log(`uyarı: ${b}`);
+    const h = health();
+    for (const r of h.split) console.log(`uyarı: ${r.f} ${r.kb} KB: bölme zamanı (ayrıntı notuna taşı, eşik ${HEALTH.splitKb} KB)`);
+    const soft = softPending(p);
+    if (soft.length) console.log(`uyarı: üretim bekliyor (npm run brain): ${soft.join(", ")}`);
+    if (graphDrift(p)) console.log(`uyarı: ${GRAPH_FILE} renk grupları/filtresi beklenenden farklı (Obsidian açıkken eski ayarı geri yazmış olabilir): npm run brain, sonra Obsidian'da "Reload app without saving"`);
+    const errs = problems(p);
+    for (const e of errs) console.error(`HATA: ${e}`);
+    const s = stats(p);
+    if (!quiet || errs.length) console.log(`Kasa grafiği: ${s.notes} not, ${s.edges} bağlantı, ${s.components} parça, ${s.orphans} yetim (${Date.now() - t0} ms)`);
+    process.exit(errs.length ? 1 : 0);
+  }
+  apply(p);
+  const s = stats(p);
+  if (!quiet) {
+    console.log(`Kasa grafiği: ${s.notes} not, ${s.edges} bağlantı, ${s.components} parça, ${s.orphans} yetim; ${p.writes.size} dosya güncellendi (${Date.now() - t0} ms)`);
+    for (const w of p.warnings) console.log(`  uyarı: ${w}`);
+  }
+}

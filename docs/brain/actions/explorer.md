@@ -3,14 +3,16 @@ action: explorer
 purpose: Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
+watches: [src/components/FileTree.tsx, src/services/explorerSmart.ts]
 triggers: ["gezgin", "explorer", "dosya ağacı", "filtre", "sürükle", "taşı", "sırala", "gizli dosya", "klasör sıkıştır", "simge stili"]
+type: aksiyon
 ---
 # Aksiyon: Gezgin
 
 `src/components/FileTree.tsx` (kenar çubuğu → Gezgin). Veriyi App'ten alır (`files`, `openFiles`, Git işaretleri); düzenleme işlemleri App'e geri döner (`onCreate`, `onRename`, `onMove`, `onDelete`, `onCloseAll`, `onOpenInTerminal`, `onOpenRecent`).
 
 ## Gizli ve takip dışı öğeler
-`electron-main.cjs` `scanDirectory`: `IGNORED_DIRS` (node_modules, .git, .venv, dist…) ve `.gitignore` eşleşenleri atlanmaz; `ignored:true` + `lazy:true` ile boş döner, FileTree soluk çizer (`expIgnoredTip`) ve açılınca `onLoadChildren` → `fs:readDir {shallow:true}` ile tek seviye yükler (`@scope` klasörleri dahil). Ağaç üst sınırı 5000 öğe; sınır aşılınca klasör lazy olur. Ignored öğeler palet dosya dizinine girmez. SSH uzak ağaç değişmedi. Test: `tree-visibility.test.cjs`.
+`electron/workspace/fs-ipc.cjs` `scanDirectory` (12.12.2026'da `electron-main.cjs`'den ayrıldı): `IGNORED_DIRS` (node_modules, .git, .venv, dist…) ve `.gitignore` eşleşenleri atlanmaz; `ignored:true` + `lazy:true` ile boş döner, FileTree soluk çizer (`expIgnoredTip`) ve açılınca `onLoadChildren` → `fs:readDir {shallow:true}` ile tek seviye yükler (`@scope` klasörleri dahil). Ağaç üst sınırı 5000 öğe; sınır aşılınca klasör lazy olur. Ignored öğeler palet dosya dizinine girmez. SSH uzak ağaç değişmedi. Test: `tree-visibility.test.cjs`.
 
 ## Özellikler
 - **Araç çubuğu (başlıkta, hep görünür):** Yeni dosya, Yeni klasör, Yenile, Filtrele, Görünüm seçenekleri (…). Klasör yokken soluk (`aria-disabled`) ve ipucu "Önce bir klasör aç" ([[ui-design]] kapalı düğme kuralı).
@@ -24,7 +26,7 @@ triggers: ["gezgin", "explorer", "dosya ağacı", "filtre", "sürükle", "taşı
 - Çalışma alanı başlığı **yapışkan** (uzun ağaçta kayarken görünür).
 
 ## Güvenlik (bozulmaz)
-Ana süreçteki dosya IPC'leri yolu doğrular (`electron-main.cjs`): `fs:renameItem` (taşıma dahil), `fs:createFile`, `fs:createFolder`, `fs:deleteItem` yalnız **açık çalışma klasörünün içinde** çalışır; kök klasörün kendisi silinemez/taşınamaz; hedef varsa **üzerine yazılmaz**; klasör kendi içine taşınamaz. `fs:writeFile` çalışma klasörü içinde ya da kullanıcının "Dosya Aç" diyaloğuyla seçtiği dosyalara yazar. `app:reveal` yalnız çalışma klasörü içindeki var olan yolları gösterir. `cd` komutu tırnak/kabuk metakarakteri içeren yolu reddeder.
+Ana süreçteki dosya IPC'leri yolu doğrular (`electron/workspace/fs-ipc.cjs`; korumalar `electron/security/paths.cjs`, testi `fs-handlers.test.cjs`): `fs:renameItem` (taşıma dahil), `fs:createFile`, `fs:createFolder`, `fs:deleteItem` yalnız **açık çalışma klasörünün içinde** çalışır; kök klasörün kendisi silinemez/taşınamaz; hedef varsa **üzerine yazılmaz**; klasör kendi içine taşınamaz. `fs:writeFile` çalışma klasörü içinde ya da kullanıcının "Dosya Aç" diyaloğuyla seçtiği dosyalara yazar. `app:reveal` yalnız çalışma klasörü içindeki var olan yolları gösterir. `cd` komutu tırnak/kabuk metakarakteri içeren yolu reddeder.
 
 ## Ayarlar (kategori: Dosyalar ve kayıt)
 `treeSort`, `treeShowHidden`, `treeCompactFolders`, `treeIconStyle`, `treeAutoReveal`, `treeDensity` (3 değer), `treeIndentGuides`, `showOpenEditors`, `showGitDecorations`. Yeni seçenek = şemaya satır + [[i18n]] `set_<id>` (8 dil) + `FileTree.tsx` içinde okuma + görünüm menüsüne öğe.
@@ -53,3 +55,13 @@ Silme önce çöp kutusuna (`shell.trashItem`); başarısızsa onayla kalıcı s
 
 ## Geliştirme modunda donma (04.12.2026)
 Belirti: `npm run electron:dev` ile IDE açıkken (özellikle NovaCode-Studio klasörü açıkken) dosyalar değişince takılma. Depoda `.claude/worktrees` (ajan çalışma ağaçları, ~3.400 dosya, kaynak ağacından fazla) var; Vite'ın izleyicisi ve ana süreç izleyicisi bunları da izliyordu. Önlem: `vite.config.ts` `server.watch.ignored` (`.claude`, `.venv`, `dist`, `release`, `health-out`, `docs`, `scripts`, `*.md`), `electron-main.cjs` izleyicisi `.claude/worktrees` yolunu atlar (`isAgentWorktree`). **Not:** neden ölçülerek kanıtlanmadı (çalışan uygulamada profil alınmadı); donma sürerse DevTools Performance kaydı al.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]] · [[ui-design]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
+- **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
+- **İzlediği kod:** `src/components/FileTree.tsx`, `src/services/explorerSmart.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

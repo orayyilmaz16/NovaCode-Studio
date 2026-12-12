@@ -3,7 +3,9 @@ action: analytics
 purpose: Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir, nerede toplanır, KVKK ve geri alma
 reads: [CLAUDE, security-kvkk, settings, i18n, monitoring]
 writes: [DECISIONS, CHANGELOG, security-kvkk]
+watches: [src/services/analytics.ts, server/analytics-deploy/]
 triggers: ["analitik", "analytics", "kullanım istatistiği", "telemetri", "metrik", "sayaç"]
+type: aksiyon
 ---
 # Aksiyon: Anonim kullanım analitiği
 
@@ -65,3 +67,14 @@ Veri sorumlusu: NovaCode Studio. **İşlenen veri:** uygulama sürümü, işleti
 
 ## Test ve doğrulama
 `scripts/tests/analytics.test.cjs`: rıza yokken sayılmaz, izin listesi, yük yalnız 5 alan, günde bir, ağ hatasında korunur, geri almada silinir, adres yokken tamamen kapalı; sunucuda fazla alan/kimlik reddi, hız sınırı, jetonsuz `stats` 401, diskte IP yok. Ayarlar: `analyticsEnabled` (Hakkında). Sözlük: `uiTextComp` (`analytics*`), `uiTextTheme` (`set_/setDesc_analyticsEnabled`).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[security-kvkk]] · [[settings]] · [[i18n]] · [[monitoring]]
+- **Yazar:** [[DECISIONS]] · [[CHANGELOG]] · [[security-kvkk]]
+- **İlgili notlar:** [[server/analytics-deploy/README|server/analytics-deploy/README]]
+- **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
+- **İzlediği kod:** `src/services/analytics.ts`, `server/analytics-deploy/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

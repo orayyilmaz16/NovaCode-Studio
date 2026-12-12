@@ -43,9 +43,15 @@ tr.register({
 });
 const start = (l) => handlers.get('testrun:start')({}, l);
 const cancel = () => handlers.get('testrun:cancel')({});
-const waitExit = (id, ms = 20000) => new Promise((res) => {
+// Yük altında `npm run` başlatmak saniyeler sürebilir: sabit bekleme yerine koşulu bekler, üst sınır cömert
+const waitExit = (id, ms = 40000) => new Promise((res) => {
   const t0 = Date.now();
   const tick = () => { const e = events.find((x) => x.runId === id && x.type === 'exit'); if (e) res(e); else if (Date.now() - t0 > ms) res(null); else setTimeout(tick, 25); };
+  tick();
+});
+const waitOut = (id, re, ms = 40000) => new Promise((res) => {
+  const t0 = Date.now();
+  const tick = () => { if (re.test(events.filter((e) => e.runId === id && e.type === 'out').map((e) => e.text).join(''))) res(true); else if (Date.now() - t0 > ms) res(false); else setTimeout(tick, 25); };
   tick();
 });
 const textOf = (id) => events.filter((e) => e.runId === id && e.type === 'out').map((e) => e.text).join('');
@@ -106,16 +112,16 @@ const textOf = (id) => events.filter((e) => e.runId === id && e.type === 'out').
 
   // İptal
   const h = await start('npm run test:hang');
-  await new Promise((r) => setTimeout(r, 700));
+  ok(await waitOut(h.runId, /basladi/), 'asılı koşu başladı (çıktı geldi)');
   ok(cancel().success, 'iptal kabul edildi');
-  const eh = await waitExit(h.runId, 15000);
+  const eh = await waitExit(h.runId, 40000);
   ok(eh && eh.cancelled === true, 'iptal edilen koşu cancelled=true ile biter', JSON.stringify(eh));
   ok(!tr._test.running(), 'iptalden sonra koşu yok');
   ok(!cancel().success, 'koşu yokken iptal başarısız döner');
 
   // Çıktı sınırı
   const g = await start('npm run test:big');
-  const eg = await waitExit(g.runId, 30000);
+  const eg = await waitExit(g.runId, 60000);
   ok(eg && events.some((e) => e.runId === g.runId && e.type === 'truncated'), 'aşırı çıktı kesilir (truncated)');
   ok(textOf(g.runId).length <= 2_000_000, 'gönderilen çıktı sınırı aşmaz', String(textOf(g.runId).length));
 

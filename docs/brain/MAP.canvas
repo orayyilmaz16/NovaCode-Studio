@@ -1,0 +1,114 @@
+{
+	"nodes": [
+		{
+			"id": "giris",
+			"type": "text",
+			"text": "## Giriş\n\n[[MAP]] · [[BRAIN]] · [[CLAUDE]] · [[AGENT]]\n\nÖnce harita, sonra okuma sırası.",
+			"x": 0,
+			"y": 0,
+			"width": 460,
+			"height": 200,
+			"color": "6"
+		},
+		{
+			"id": "beyin",
+			"type": "text",
+			"text": "## Beyin\n\n**Elle:** [[PROJECT]] · [[DECISIONS]] · [[BACKLOG]]\n\n**Üretilen:** [[STATE]] · [[LOG]] · [[docs/brain/AUDIT|AUDIT]] · [[VERSIONS]] · [[DOCKER]]",
+			"x": 560,
+			"y": 0,
+			"width": 460,
+			"height": 260,
+			"color": "2"
+		},
+		{
+			"id": "aksiyon",
+			"type": "text",
+			"text": "## Aksiyonlar (37)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[ci-cd]] · [[debugging]] · [[doc-sync]] · [[explorer]] · [[extensions]] · [[git-github]] · [[i18n]] · [[lsp]] · [[mcp]] · [[merge-conflicts]] · [[monitoring]] · [[motion]] · [[obsidian]] · [[performance]] · [[preview]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[smart-welcome]] · [[source-control]] · [[sync-deploy]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]] · [[versioning]] · [[wiki]]",
+			"x": 0,
+			"y": 320,
+			"width": 460,
+			"height": 520,
+			"color": "5"
+		},
+		{
+			"id": "ayrinti",
+			"type": "text",
+			"text": "## Ayrıntı ve arşiv\n\n**Ayrıntı:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[git-commit-akisi]] · [[git-gecmis-dallar]] · [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]] · [[settings-bicimlendirme]] · [[settings-tema]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-git-panel]] · [[ui-responsive]]\n\n**Karar arşivi:** [[karar-2026-12]] · [[karar-2026-11]]",
+			"x": 560,
+			"y": 380,
+			"width": 460,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "surum",
+			"type": "text",
+			"text": "## Sürüm ve devir\n\n[[changelog.d/README|changelog.d]] · [[CHANGELOG]] · [[VERSIONS]]\n\n**Son sürümler:** [[v1.25.1]] · [[v1.25.0]] · [[v1.24.0]]\n\n**Devir:** [[durum.d/README|durum.d]] · [[AGENT]]",
+			"x": 0,
+			"y": 920,
+			"width": 460,
+			"height": 240,
+			"color": "3"
+		},
+		{
+			"id": "wiki",
+			"type": "text",
+			"text": "## Kullanıcı belgeleri\n\n[[Home|Home (TR)]] · [[Home-EN|Home (EN)]] · [README](README.md)\n\nTR ↔ EN her sayfanın sonunda.",
+			"x": 560,
+			"y": 740,
+			"width": 460,
+			"height": 200,
+			"color": "4"
+		}
+	],
+	"edges": [
+		{
+			"id": "giris-beyin",
+			"fromNode": "giris",
+			"fromSide": "right",
+			"toNode": "beyin",
+			"toSide": "left",
+			"label": "okuma sırası"
+		},
+		{
+			"id": "giris-aksiyon",
+			"fromNode": "giris",
+			"fromSide": "bottom",
+			"toNode": "aksiyon",
+			"toSide": "top",
+			"label": "işe uygun aksiyon"
+		},
+		{
+			"id": "aksiyon-ayrinti",
+			"fromNode": "aksiyon",
+			"fromSide": "right",
+			"toNode": "ayrinti",
+			"toSide": "left",
+			"label": "ayrıntı / karar"
+		},
+		{
+			"id": "aksiyon-surum",
+			"fromNode": "aksiyon",
+			"fromSide": "bottom",
+			"toNode": "surum",
+			"toSide": "top",
+			"label": "her tur: sürüm notu + devir notu"
+		},
+		{
+			"id": "surum-wiki",
+			"fromNode": "surum",
+			"fromSide": "right",
+			"toNode": "wiki",
+			"toSide": "left",
+			"label": "kullanıcıya görünen değişiklik"
+		},
+		{
+			"id": "beyin-ayrinti",
+			"fromNode": "beyin",
+			"fromSide": "bottom",
+			"toNode": "ayrinti",
+			"toSide": "top",
+			"label": "eski kararlar"
+		}
+	]
+}

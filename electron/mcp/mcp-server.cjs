@@ -31,6 +31,7 @@ class McpServer extends EventEmitter {
     this.timer = null;
     this.startedAt = 0;
     this.wantRun = false;
+    this.gen = 0; // stop() artırır: durdurulan ya da yenilenen başlatma denemesinin geç gelen sonucu yok sayılır
   }
 
   log(kind, text) {
@@ -51,12 +52,14 @@ class McpServer extends EventEmitter {
   async start() {
     if (this.state === 'starting' || this.state === 'ready') return;
     this.wantRun = true;
+    const gen = this.gen;
     clearTimeout(this.timer);
     this.setState('starting');
     this.startedAt = Date.now();
     try {
       this.stage = (this.def.inputs || []).length ? 'input' : 'connect'; this.mgr.changed();
       await this.mgr.resolveInputs(this.def); // ${input:…} değerleri (yalnız gerekiyorsa, kullanıcıya sorulur)
+      if (gen !== this.gen) return; // giriş beklerken durduruldu: süreç açma
       this.legacy = this.def.sse === true;
       this.endpoint = '';
       if (this.def.transport === 'stdio') this.spawnProc(); else { this.session = ''; if (this.legacy) await this.openSse(); }
@@ -78,12 +81,15 @@ class McpServer extends EventEmitter {
       this.stage = 'tools'; this.mgr.changed();
       await Promise.all([this.refreshTools(), this.refreshExtras()]); // araçlar + resources/prompts paralel (bağlanma süresi kısalır); extras hatası bağlantıyı düşürmez
       if (this.def.oauth && this.mgr.oauth) this.signedIn = await this.mgr.oauth.has(this.oauthKey());
+      if (gen !== this.gen) return; // bağlanırken durduruldu: 'hazır' yazma
       this.setState('ready');
       this.startListen();
       for (const uri of [...this.subs]) this.request('resources/subscribe', { uri }).catch(() => this.subs.delete(uri));
       this.log('info', `hazır: ${this.info.name} ${this.info.version} (${this.tools.length} araç, ${this.resources.length} kaynak, ${this.prompts.length} istem)`);
       this.armStable();
     } catch (err) {
+      // Bağlanırken kullanıcı durdurdu (ya da durdurup yeniden başlattı): bekleyen isteğin reddedilmesi hata değildir
+      if (gen !== this.gen) return;
       this.fail(err);
     }
   }
@@ -126,7 +132,11 @@ class McpServer extends EventEmitter {
     if (this.wantRun && this.attempt < BACKOFF.length) {
       const delay = BACKOFF[this.attempt++];
       this.log('info', `${delay / 1000} sn sonra yeniden denenecek (${this.attempt}/${BACKOFF.length})`);
-      this.timer = setTimeout(() => { this.state = 'stopped'; this.start(); }, delay);
+      // Çöken sunucuda fail() iki yoldan (süreç 'exit' + start() catch) gelebilir: öncekini iptal et, yoksa sızan zamanlayıcı
+      // kullanıcı durdurduktan sonra sunucuyu yeniden başlatır. Geri çağrı durdurulmuşsa hiçbir şey yapmaz.
+      clearTimeout(this.timer);
+      const gen = this.gen;
+      this.timer = setTimeout(() => { if (gen !== this.gen || !this.wantRun) return; this.state = 'stopped'; this.start(); }, delay);
       if (this.timer.unref) this.timer.unref();
     } else if (this.wantRun) {
       this.wantRun = false;
@@ -627,6 +637,7 @@ class McpServer extends EventEmitter {
   }
 
   stop() {
+    this.gen++;
     this.wantRun = false;
     clearTimeout(this.timer);
     this.teardown();

@@ -4,6 +4,7 @@ purpose: Dal ile main birleşirken sık çıkan çakışmaları dosya başına b
 reads: [CLAUDE, AGENT, CHANGELOG, versioning, doc-sync]
 writes: [DECISIONS, AGENT]
 triggers: ["çakışma", "conflict", "merge", "birleştir", "rebase", "PR çakışıyor", "CONFLICTING"]
+type: aksiyon
 ---
 # Aksiyon: Birleştirme çakışmaları
 
@@ -44,3 +45,12 @@ Devir notları da aynı şekilde `durum.d/` parçalarındadır ([[doc-sync]]); `
 - Dal kendi `release prepare` çıktısını (`release-notes/vX.Y.Z.md`) taşıyorsa ve `main` aynı sürümü başka PR'dan çıkardıysa iki not dosyası kalabilir: dalınkini sil, `node scripts/release.mjs plan` ile yeniden hesapla.
 - Betik `--force`, rebase veya main'e doğrudan yazma yapmaz.
 - Test: `node scripts/tests/sync-main.test.cjs` (ayrıştırma, strateji, CHANGELOG, geçici depoda gerçek birleştirme).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[CHANGELOG]] · [[versioning]] · [[doc-sync]]
+- **Yazar:** [[DECISIONS]] · [[AGENT]]
+- **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

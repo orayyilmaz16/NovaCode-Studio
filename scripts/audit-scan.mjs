@@ -6,6 +6,7 @@
 // Ağa çıkmaz, yapay zekâ çağrısı yok; saniyeler sürer. Değer/sır yazdırmaz, yalnız dosya:satır.
 // Derin (elle/ajan) bulgular docs/brain/BACKLOG.md içinde tutulur. Kural: docs/brain/actions/audit.md
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { health, HEALTH } from "./vault.mjs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
@@ -57,7 +58,7 @@ function rule(files, re, id, sev, cat, msg, { skip, once } = {}) {
 }
 
 // ---------- Güvenlik ----------
-rule(["electron-main.cjs"], /sandbox:\s*false/, "SEC-SANDBOX", "yüksek", "güvenlik", "BrowserWindow sandbox kapalı (renderer ele geçirilirse etki büyür)");
+rule(["electron-main.cjs", "electron/app/agent-window.cjs"], /sandbox:\s*false/, "SEC-SANDBOX", "yüksek", "güvenlik", "BrowserWindow sandbox kapalı (renderer ele geçirilirse etki büyür)");
 rule(MAIN, /nodeIntegration:\s*true|contextIsolation:\s*false|webSecurity:\s*false|allowRunningInsecureContent:\s*true/, "SEC-WEBPREFS", "kritik", "güvenlik", "Tehlikeli webPreferences ayarı");
 rule(ALL_CODE, /\beval\s*\(|new Function\s*\(/, "SEC-EVAL", "yüksek", "güvenlik", "eval / new Function kullanımı");
 rule(SRC, /dangerouslySetInnerHTML|\.innerHTML\s*=|insertAdjacentHTML/, "SEC-HTML", "orta", "güvenlik", "Ham HTML basımı; DOMPurify ile temizlendiğini doğrula", { skip: /DOMPurify|sanitize/i });
@@ -175,6 +176,18 @@ const section = (title, cat) => {
 };
 const cnt = (cat) => { const t = T[cat]; return `kritik ${t.kritik} · yüksek ${t.yüksek} · orta ${t.orta} · düşük ${t.düşük}`; };
 
+const vh = health();
+// Aksiyon adları wiki sayfalarıyla çakışabilir (ai-assistant ↔ AI-Assistant): yol nitelikli bağlantı
+const kbList = (rows) => rows.map((r) => { const n = r.f.split("/").pop().replace(/\.md$/, ""); return `[[${r.f.replace(/^docs\/brain\//, "").replace(/\.md$/, "")}|${n}]] ${r.kb} KB`; }).join(", ");
+const vaultHealth = [
+  `- Bölme zamanı (aksiyon/ayrıntı ≥ ${HEALTH.splitKb} KB): ${vh.split.length ? kbList(vh.split) + " → konu bölümlerini \`docs/brain/details/\` ayrıntı notuna taşı" : "yok"}`,
+  `- Yaklaşan (≥ ${HEALTH.warnKb} KB): ${vh.near.length ? kbList(vh.near) : "yok"}`,
+  `- Diğer büyük notlar: ${vh.big.length ? vh.big.map((r) => `\`${r.f}\` ${r.kb} KB`).join(", ") : "yok"}`,
+  `- Kod notun önüne geçti (izlenen kod, aksiyon notundan >${HEALTH.driftDays} gün sonra değişti; ön yazı \`watches\`): ${vh.drift.length ? vh.drift.slice(0, 8).map((d) => `[[actions/${d.action}|${d.action}]] (${d.days} gün; \`${d.file}\` ${d.code}, not ${d.doc})`).join(", ") + (vh.drift.length > 8 ? ` …(+${vh.drift.length - 8})` : "") : "yok"}`,
+  `- ${HEALTH.staleDays} günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: ${vh.stale.length ? vh.stale.slice(0, 12).map((x) => `\`${x.f.split("/").pop().replace(/\.md$/, "")}\` (${x.d})`).join(", ") + (vh.stale.length > 12 ? ` …(+${vh.stale.length - 12})` : "") : "yok"} (kod değiştiyse içerik güncel mi bak)`,
+  "",
+].join("\n");
+
 const md = `<!-- Bu dosya scripts/audit-scan.mjs tarafından otomatik üretilir; elle düzenleme. -->
 # Denetim raporu (otomatik)
 
@@ -196,6 +209,8 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ${section("Güvenlik", "güvenlik")}
 ${section("Performans", "performans")}
 ${section("Kalite ve arayüz", "kalite")}
+## Kasa sağlığı (Obsidian notları)
+${vaultHealth}
 ## Ölçümler
 - En büyük kaynak dosyalar: ${sizes.slice(0, 6).map((s) => `\`${s.f}\` ${s.n}`).join(", ")}
 - Üretim paketi (dist varsa): ${distAssets.length ? `toplam JS ${initialKb} KB; en büyük: ${distAssets.slice(0, 4).map((a) => `${a.f} ${a.kb} KB`).join(", ")}` : "dist yok (\`npm run build\` sonrası dolar)"}

@@ -3,7 +3,9 @@ action: doc-sync
 purpose: Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
 reads: [CLAUDE, AGENT, BRAIN, brain-maintenance]
 writes: [DECISIONS, AGENT, LOG, PROJECT]
+watches: [scripts/doc-sync.mjs]
 triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon", "kural"]
+type: aksiyon
 ---
 # Aksiyon: Belge otomasyonu
 
@@ -24,7 +26,7 @@ triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon"
 - `STATE.md` ve `LOG.md` otomatiktir, sayılmaz ve elle yazılmaz.
 
 ## Devir notu parçaları (`durum.d/`, 11.12.2026)
-`AGENT.md` Durum notu artık dosya başınadır: `npm run durum:add -- --slug <ad> --text "..."` → `durum.d/<zaman>-<ad>-<4hane>.md`. En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `top-docs.mjs` ile basılır (Stop hook, `docs:sync`, `sync:main` çalıştırır; `docs:check` güncel mi denetler). Doc-sync parçayı AGENT.md notu sayar. Bloğun altındaki eski elle notlar zamanla budanır; blok elle düzenlenmez.
+`AGENT.md` Durum notu artık dosya başınadır: `npm run durum:add -- --slug <ad> --text "..." [--area <aksiyon,...>]` → `durum.d/<zaman>-<ad>-<4hane>.md`. En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `top-docs.mjs` ile basılır (Stop hook, `docs:sync`, `sync:main` çalıştırır; `docs:check` güncel mi denetler). Doc-sync parçayı AGENT.md notu sayar. Bloğun altındaki eski elle notlar zamanla budanır; blok elle düzenlenmez.
 
 ## Güvenlik ve döngü koruması
 - Engelleme **tek sefer**: Claude ikinci kez bitirirse (`stop_hook_active`) engellenmez, eksik [[LOG]]'a `⚠ eksik belge` olarak yazılır. Döngü olmaz ([[AGENT]] §8).
@@ -54,3 +56,12 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 - **Wiki:** bu turda `CHANGELOG.md`'ye `[feat]`, `[breaking]` ya da `[security]` maddesi eklendiyse ve `docs/wiki/` altında hiçbir dosya değişmediyse tek sefer engeller. `[fix]`/`[improve]`/`[docs]` tetiklemez; wiki etkilenmiyorsa dokunma, ikinci bitirişte geçilir.
 - `docs/wiki/*.md` değişiklikleri belge sayılır (günlükte "Belge" listesinde görünür).
 - Yayın hook'ta değil bulutta: `.github/workflows/wiki-sync.yml` ([[wiki]]).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[BRAIN]] · [[brain-maintenance]]
+- **Yazar:** [[DECISIONS]] · [[AGENT]] · [[LOG]] · [[PROJECT]]
+- **İzlediği kod:** `scripts/doc-sync.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

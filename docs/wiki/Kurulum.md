@@ -27,3 +27,8 @@ Web sürümü yalnız geliştirme ve deneme içindir; dosya sistemi, Git, termin
 
 ## Sıradaki adım
 [Yerel Yapay Zekâ](Yerel-Yapay-Zeka) sayfasından Ollama'yı kur.
+
+<!-- vault:lang:start -->
+---
+🌐 [English](Installation)
+<!-- vault:lang:end -->

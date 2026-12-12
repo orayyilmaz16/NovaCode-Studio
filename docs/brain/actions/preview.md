@@ -3,7 +3,9 @@ action: preview
 purpose: HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
+watches: [src/components/Preview.tsx]
 triggers: ["önizleme", "preview", "localhost", "F5", "çalıştır", "iframe", "sandbox"]
+type: aksiyon
 ---
 # Aksiyon: Önizleme ve Çalıştır
 
@@ -26,3 +28,13 @@ Bağlantı açma yalnız gerçek tıklamadan (`isTrusted`), 1,5 sn hız sınırl
 
 ## Denetim düzeltmeleri, ikinci dalga (17.11.2026)
 Önizleme içeriği `preview:put` ile ana süreçte kısa ömürlü (128 bit rastgele kimlik, en çok 16 kayıt, 1 saat, 8 MB) bellek deposuna konur ve `nova-preview://<kimlik>/` ile sunulur; `preview:drop` siler. Yanıt başlıkları: gevşek önizleme CSP'si, `no-store`, `nosniff`, `no-referrer`. Yalnız `localhost` ve `127.0.0.1` URL kipi (`[::1]` CSP'de geçersiz olduğu için kalktı). Electron dışında eski `srcDoc` yoluna düşer (yalnız salt tarayıcı dev). Test: `preview-csp.test.cjs`.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[settings]] · [[i18n]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
+- **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
+- **İzlediği kod:** `src/components/Preview.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

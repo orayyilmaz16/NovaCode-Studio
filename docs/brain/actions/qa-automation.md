@@ -4,6 +4,7 @@ purpose: Otomatik arayüz/çökme kalite sistemi: duman testi ve dil/boyut matri
 reads: [BRAIN, qa-agile, autopilot, monitoring, testing, security-kvkk]
 writes: [qa-agile, SMOKE, DECISIONS, AGENT, CHANGELOG]
 triggers: ["smoke", "duman testi", "arayüz çökmesi", "ui testi", "qa otomasyonu", "konsol hatası", "açılış süresi", "ErrorBoundary"]
+type: aksiyon
 ---
 # Aksiyon: QA otomasyonu (arayüz ve çökme)
 
@@ -51,3 +52,11 @@ Sağlık raporu, duman testi, QA kapıları ve statik denetim temel çizgisini *
 - Matris yalnız açılış ekranını gezer; Ayarlar, Git paneli gibi ekranlar için ayrı rota/tıklama senaryosu yok.
 - Çökme günlüğü yalnız yakalanan hataları görür; işletim sistemi düzeyinde sert çökmede (ör. bellek yetersizliği) ana süreç kayıt yazamaz, bir sonraki açılışta iz kalmaz.
 - Skor sezgiseldir: ağırlıklar `scripts/triage.mjs` başındadır; yanlış önceliklendirme görürsen ağırlığı testle birlikte ayarla.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[qa-agile]] · [[autopilot]] · [[monitoring]] · [[testing]] · [[security-kvkk]]
+- **Yazar:** [[qa-agile]] · [[SMOKE]] · [[DECISIONS]] · [[AGENT]] · [[CHANGELOG]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

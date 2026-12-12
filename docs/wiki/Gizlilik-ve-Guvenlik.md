@@ -22,7 +22,7 @@ Ayrıntılı bildirim: depodaki `PRIVACY.md`.
 ## Güvenlik modeli
 - `contextIsolation` ve `sandbox` açık; arayüz sürecinde Node erişimi yok.
 - IPC girdileri ve dosya yolları ana süreçte doğrulanır.
-- Güvenmediğin klasör kısıtlı modda açılır.
+- Güvenmediğin klasör kısıtlı modda açılır. Bir klasörü ilk açtığında uygulama sorar; varsayılan (Enter) **Kısıtlı modda aç (Güvenli)**. Pencere kısıtlı modda neyin açık (düzenleme, arama, git durumu, onaylı yapay zekâ sohbeti) ve neyin kapalı (dil sunucuları, hata ayıklayıcı, görevler, git yazma, ajanın onaysız komutları) olduğunu gösterir. Seçimin hatırlanır, aynı klasör bir daha sormaz. Sonradan durum çubuğundaki **Kısıtlı mod** rozetinden ya da **Ayarlar → Güven ve rıza → Açık klasör** bölümünden güvenebilir veya **Kısıtlı moda al** ile güveni kaldırabilirsin. Hatırlanan seçim yalnız bu cihazda tutulur.
 - Uzak çalışma alanında sunucu parmak izi değişirse bağlantı reddedilir.
 - Ortak düzenleme için `wss://` zorunludur; sunucu kendi makinende çalışır.
 - Ortak düzenleme GitHub girişi ister: giriş yoksa bağlanmaz. GitHub erişim token'ı arayüze hiç gelmez; uygulama onu yalnız senin girdiğin ve GitHub modundaki sunucuya bir kez gönderir, sunucu token'ı yalnız GitHub'a doğrulatır, saklamaz ve 12 saatlik oturum verir. Sunucu işletmecisine güven gerekir.
@@ -36,3 +36,8 @@ Açığı herkese açık issue'da yazma; depodaki `SECURITY.md` kanalını kulla
 
 ## SSH port tüneli
 "Tünel" satırı, bağlı SSH sunucundaki bir portu bu bilgisayarda yalnız `127.0.0.1` üzerinden açar (yerel ağa açılmaz). Trafik yalnız kendi SSH oturumundan geçer; hiçbir şey saklanmaz, 3. tarafa ya da yurt dışına gitmez.
+
+<!-- vault:lang:start -->
+---
+🌐 [English](Privacy-and-Security)
+<!-- vault:lang:end -->

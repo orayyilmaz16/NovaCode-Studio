@@ -3,7 +3,9 @@ action: lsp
 purpose: Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
+watches: [src/services/lspClient.ts, src/services/lspStore.ts]
 triggers: ["lsp", "dil sunucusu", "language server", "pyright", "rust-analyzer", "gopls", "clangd"]
+type: aksiyon
 ---
 # Aksiyon: Dil sunucuları (LSP)
 
@@ -34,3 +36,12 @@ Sunucu `textDocumentSync` türüne göre artımlı `didChange` (`lsp:start` sonu
 
 ## Denetim düzeltmeleri, ikinci dalga (17.11.2026)
 Güvenilmeyen klasörde `lsp:start` `trust-required` döner, `lsp:status` `restricted: true`. Arayüzde ayrı "kısıtlı" durum metni yok (açık iş).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
+- **İzlediği kod:** `src/services/lspClient.ts`, `src/services/lspStore.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

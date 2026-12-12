@@ -178,6 +178,12 @@ jobs:
         name: Paketle (kurulum üretmeden)
         shell: bash
         run: npx vite build && npx electron-builder ${{ matrix.flag }} --dir --publish never
+      # Paketli uygulamayı gerçekten açıp kapatır (geçici profil, gizli pencere): birim testlerin taklit ettiği ana süreçteki
+      # bozuk require / açılış hatası burada yakalanır. Şimdilik yalnız Windows (yerelde doğrulandı); macOS/Linux sonra.
+      - if: steps.chg.outputs.run == 'true' && runner.os == 'Windows'
+        name: Açılış denetimi (paketli uygulama)
+        shell: bash
+        run: node scripts/boot-check.cjs --timeout 120
 
   # 3) Windows, macOS ve Linux paketleri paralel derlenir; tek bir iş hepsini aynı GitHub Release'e yükler (yarış yok)
   # Kalite kapısını beklemez: etiketli commit PR'da ve main push'unda zaten kalite denetiminden geçti; paketleme (en uzun adım)

@@ -1,0 +1,209 @@
+// Ajan araçları (ai.cjs'den ayrıldı): araç tanımları (TOOLS), araç çalıştırıcı (runTool), yol ve komut güvenliği, gizli bilgi temizleme.
+// Güvenlik:
+// - Her yol resolveInRoot'tan geçer: çalışma klasörü içi, sembolik bağ kaçışı yok, gizli dosya yok, .git altına yazma yok.
+// - Yazma araçları onay ister ("otomatik onay" açıksa sormaz); komut her zaman onay ister, otonom modda yalnız isSafeCommand kalıpları
+//   ve bu çalıştırmada derlemeyi etkileyen dosya (isRiskyPath) değişmediyse onaysız çalışır.
+// Testler: scripts/tests/ai-tools.test.cjs, ai-security.test.cjs (ai.cjs `_test` üzerinden).
+const path = require('path');
+const fs = require('fs');
+const { exec, spawn } = require('child_process');
+const search = require('../workspace/search.cjs');
+const { TextBuffer } = require('../workspace/textbuffer.cjs');
+const { SECRET_FILE } = require('../security/secret-files.cjs');
+
+const MAX_READ = 200 * 1024;
+const MAX_OUT = 20 * 1024;
+
+// Komut ağacını öldür (kabuk + torunlar): Windows'ta taskkill /T, diğerlerinde süreç grubu.
+function killTree(child) {
+  if (!child || !child.pid) return;
+  try {
+    if (process.platform === 'win32') spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }).on('error', () => {});
+    else { try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); } }
+  } catch { /* çoktan bitti */ }
+}
+
+// Uzak sağlayıcıya giden bağlam metninde anahtar/gizli kalıplarını temizle (ana süreç; renderer'a güvenilmez).
+const PRIVATE_KEY_BLOCK = /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g;
+const TOKEN_LIKE = /\b(?:sk-ant-[\w-]{16,}|sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|xox[baprs]-[\w-]{10,}|AIza[0-9A-Za-z_-]{35})\b/g;
+const SECRET_ASSIGN = /\b((?:password|passwd|secret|api[_-]?key|access[_-]?key|auth[_-]?token|token)\w*\s*[:=]\s*["']?)(?=[A-Za-z0-9+\/_=.-]*\d)[A-Za-z0-9+\/_=.-]{12,}/gi;
+function scrubSecrets(text) {
+  return String(text).replace(PRIVATE_KEY_BLOCK, '<REDACTED>').replace(TOKEN_LIKE, '<REDACTED>').replace(SECRET_ASSIGN, '$1<REDACTED>');
+}
+
+// ---------- Çalışma klasörü ve araçlar ----------
+function resolveInRoot(root, p, forWrite = false) {
+  if (!root) throw new Error('Açık çalışma klasörü yok.');
+  if (typeof p !== 'string' || !p || p.includes('\0')) throw new Error('Geçersiz yol.');
+  // Küçük modeller yolun başına klasör adını ekleyebilir ("proje/src/a.ts"): kök adı varsa ve gerçek öğe yoksa soy
+  let rp = p;
+  const base = path.basename(root);
+  const norm = p.split('\\').join('/');
+  if (norm.startsWith(base + '/') && !fs.existsSync(path.resolve(root, p))) rp = norm.slice(base.length + 1);
+  const abs = path.resolve(root, rp);
+  const rel = path.relative(root, abs);
+  if (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel)) throw new Error('Yol çalışma klasörü dışında.');
+  // Sembolik bağ kaçışı: var olan en yakın üst öğenin gerçek yolu da kök içinde olmalı
+  let probe = abs;
+  while (!fs.existsSync(probe) && probe !== path.dirname(probe)) probe = path.dirname(probe);
+  const real = fs.realpathSync(probe);
+  const realRoot = fs.realpathSync(root);
+  const r2 = path.relative(realRoot, real);
+  if (r2 === '..' || r2.startsWith('..' + path.sep) || path.isAbsolute(r2)) throw new Error('Yol çalışma klasörü dışına işaret ediyor.');
+  if (SECRET_FILE.test(abs)) throw new Error('Gizli dosyalara erişim engelli.');
+  // .git altına yazma yok: hook/config ile kod çalıştırma yolunu kapatır
+  if (forWrite && rel.split(/[\\/]/).some((seg) => seg.toLowerCase() === '.git')) throw new Error('.git klasörüne yazılamaz.');
+  return abs;
+}
+
+const TOOLS = [
+  { name: 'list_dir', description: 'Bir klasörün içeriğini listeler (çalışma klasörüne göre yol; "." kök).', input_schema: { type: 'object', properties: { path: { type: 'string' } }, required: ['path'] } },
+  { name: 'read_file', description: 'Dosya içeriğini okur (satır numaralı). İsteğe bağlı start_line/end_line.', input_schema: { type: 'object', properties: { path: { type: 'string' }, start_line: { type: 'integer' }, end_line: { type: 'integer' } }, required: ['path'] } },
+  { name: 'search_text', description: 'Projede metin arar (büyük/küçük harf duyarsız). Eşleşen dosya:satır döner.', input_schema: { type: 'object', properties: { query: { type: 'string' }, regex: { type: 'boolean' } }, required: ['query'] } },
+  { name: 'write_file', description: 'Dosyayı tamamen yazar/oluşturur. Kullanıcı onayı gerekir.', input_schema: { type: 'object', properties: { path: { type: 'string' }, content: { type: 'string' } }, required: ['path', 'content'] } },
+  { name: 'edit_lines', description: 'Dosyada satır aralıklarını değiştirir. Satır numaraları read_file çıktısındaki gibidir (1 tabanlı, uçlar dahil). Birden çok düzenleme ÖZGÜN numaralara göre atomik uygulanır (biri geçersizse hiçbiri uygulanmaz). Araya ekleme için end_line = start_line - 1; silmek için text boş. Çok satırlı değişiklikte replace_in_file yerine bunu tercih et. Kullanıcı onayı gerekir.', input_schema: { type: 'object', properties: { path: { type: 'string' }, edits: { type: 'array', items: { type: 'object', properties: { start_line: { type: 'integer' }, end_line: { type: 'integer' }, text: { type: 'string' } }, required: ['start_line', 'end_line', 'text'] } } }, required: ['path', 'edits'] } },
+  { name: 'replace_in_file', description: 'Dosyada tek bir benzersiz metni değiştirir (old, dosyada tam bir kez geçmeli). Kullanıcı onayı gerekir.', input_schema: { type: 'object', properties: { path: { type: 'string' }, old: { type: 'string' }, new: { type: 'string' } }, required: ['path', 'old', 'new'] } },
+  { name: 'run_command', description: 'Çalışma klasöründe kabuk komutu çalıştırır (60 sn; derleme/test komutlarında 180 sn sınır). Kullanıcı onayı gerekir; otonom modda yalnız güvenli derleme/test/lint komutları (npm run build|test|lint, npx tsc --noEmit, cargo/go/dotnet build|test, pytest) onaysız çalışır. Her komutu ayrı çağır, && | ; kullanma.', input_schema: { type: 'object', properties: { command: { type: 'string' } }, required: ['command'] } }
+];
+
+// ---------- Otonom mod: yalnız güvenli derleme/test/lint komutları onaysız çalışır ----------
+// Kabuk birleştirme, yönlendirme ve değiştirme karakterleri yasak; yalnız bilinen komut kalıpları ve argümansız (veya yalnız yol alan) biçimleri.
+const SHELL_META = /[;&|<>`$(){}\\^%!\r\n"'*?~]/;
+const SAFE_CMDS = [
+  /^npm (?:run )?(?:test|build|lint|typecheck|type-check|check|compile)(?::[\w-]+)?$/,
+  /^npx tsc --noEmit(?: -p [\w.\/-]+)?$/,
+  /^node --check [\w.\/-]+$/,
+  /^cargo (?:build|check|test|clippy)(?: --release)?$/,
+  /^go (?:build|vet|test) [\w.\/-]+$/,
+  /^dotnet (?:build|test)(?: [\w.\/-]+)?$/,
+  /^(?:python -m )?pytest(?: [\w.\/][\w.\/-]*)?$/
+];
+function isSafeCommand(cmd) {
+  return cmd.length <= 200 && !SHELL_META.test(cmd) && SAFE_CMDS.some((re) => re.test(cmd));
+}
+// Derleme sırasında kod çalıştırabilen dosyalar: bu çalıştırmada değiştirildiyse güvenli komutlar bile onay ister
+// (ajanın package.json'a kötü bir betik yazıp sonra "npm run build" ile tetiklemesini engeller).
+const RISKY_NAME = new Set(['package.json', 'package-lock.json', '.npmrc', 'makefile', 'cargo.toml', 'build.rs', 'go.mod', 'pom.xml', 'build.gradle', '.env']);
+const RISKY_EXT = new Set(['.sh', '.bat', '.cmd', '.ps1', '.csproj', '.sln', '.targets', '.props']);
+function isRiskyPath(root, file) {
+  const rel = path.relative(root, file).split(path.sep).join('/').toLowerCase();
+  const base = path.basename(rel);
+  return RISKY_NAME.has(base) || /(^|\/)\.git(\/|$)/.test(rel) || RISKY_EXT.has(path.extname(base)) || /^(scripts|\.github|\.husky|node_modules)\//.test(rel)
+    || /(^|\/)(vite|webpack|rollup|esbuild|tsup|next|nuxt|svelte|babel|jest|vitest|eslint|postcss|tailwind)\.config\./.test(rel) || base.startsWith('.babelrc');
+}
+
+const FILE_EDIT_TOOLS = new Set(['write_file', 'replace_in_file', 'edit_lines']);
+const clip = (s, n = MAX_OUT) => (s.length > n ? s.slice(0, n) + `\n…(${s.length - n} karakter kesildi)` : s);
+
+async function runTool(name, input, ctx) {
+  const { root, approve, autoApproveEdits, allowCommands } = ctx;
+  input = input && typeof input === 'object' ? input : {};
+  switch (name) {
+    case 'list_dir': {
+      const dir = resolveInRoot(root, input.path || '.');
+      const ents = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => !search.IGNORED.has(e.name)).slice(0, 300);
+      return ents.map((e) => (e.isDirectory() ? e.name + '/' : e.name)).join('\n') || '(boş)';
+    }
+    case 'read_file': {
+      const file = resolveInRoot(root, input.path);
+      const st = fs.statSync(file);
+      if (!st.isFile()) throw new Error('Dosya değil.');
+      if (st.size > MAX_READ * 5) throw new Error('Dosya çok büyük.');
+      const lines = fs.readFileSync(file, 'utf8').split('\n');
+      const a = Math.max(1, Number(input.start_line) || 1);
+      const b = Math.min(lines.length, Number(input.end_line) || lines.length);
+      return clip(lines.slice(a - 1, b).map((l, i) => `${a + i}: ${l}`).join('\n'), MAX_READ);
+    }
+    case 'search_text': {
+      if (!root) throw new Error('Açık çalışma klasörü yok.');
+      const res = await search.searchText(root, { query: String(input.query || ''), regex: !!input.regex, caseSensitive: false, maxResults: 80 });
+      return res.results.map((r) => `${r.rel}:${r.line}: ${r.text}`).join('\n') || 'Eşleşme yok.';
+    }
+    case 'write_file': {
+      const file = resolveInRoot(root, input.path, true);
+      if (typeof input.content !== 'string' || input.content.length > 2 * 1024 * 1024) throw new Error('İçerik geçersiz veya çok büyük.');
+      const existed = fs.existsSync(file);
+      const ok = autoApproveEdits || (await approve({ tool: name, summary: `${existed ? 'Üzerine yaz' : 'Oluştur'}: ${path.relative(root, file)}`, preview: clip(input.content, 4000) }));
+      if (!ok) return 'Kullanıcı reddetti.';
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, input.content, 'utf8');
+      ctx.changed.add(file);
+      search.invalidateFileList(root);
+      if (isRiskyPath(root, file)) ctx.riskyTouched = true;
+      return `Yazıldı: ${path.relative(root, file)}`;
+    }
+    case 'edit_lines': {
+      const file = resolveInRoot(root, input.path, true);
+      const rawEdits = Array.isArray(input.edits) ? input.edits.slice(0, 50) : [];
+      if (!rawEdits.length) throw new Error('edits boş olamaz.');
+      const st = fs.statSync(file);
+      if (!st.isFile() || st.size > 2 * 1024 * 1024) throw new Error('Dosya değil veya çok büyük.');
+      const src = fs.readFileSync(file, 'utf8');
+      const edits = rawEdits.map((e) => ({ startLine: Number(e.start_line), endLine: Number(e.end_line), text: String(e.text ?? '') }));
+      const orig = new TextBuffer(src);
+      const buf = new TextBuffer(src);
+      try { buf.applyLineEdits(edits); } catch (err) { throw new Error(err.message); } // geçersiz/çakışan düzenleme: dosya değişmez
+      const rel = path.relative(root, file);
+      const sorted = [...edits].sort((a, b) => a.startLine - b.startLine);
+      const preview = sorted.map((e) => {
+        const old = [];
+        for (let n = e.startLine; n <= e.endLine; n++) old.push('- ' + orig.getLine(n));
+        const neu = e.text === '' ? [] : e.text.split(/\r\n|\r|\n/).map((l) => '+ ' + l);
+        return `@@ satır ${e.startLine}${e.endLine >= e.startLine ? '-' + e.endLine : ' (öncesine ekleme)'} @@\n${[...old, ...neu].join('\n')}`;
+      }).join('\n');
+      const ok = autoApproveEdits || (await approve({ tool: name, summary: `Satır düzenle: ${rel} (${edits.length} düzenleme)`, preview: clip(preview, 4000) }));
+      if (!ok) return 'Kullanıcı reddetti.';
+      fs.writeFileSync(file, buf.getText(), 'utf8');
+      ctx.changed.add(file);
+      search.invalidateFileList(root);
+      if (isRiskyPath(root, file)) ctx.riskyTouched = true;
+      // Doğrulama için ilk düzenlemenin yeni satır numaralarıyla çevresini göster (model sonucu kontrol edebilsin)
+      const first = sorted[0];
+      const newCount = first.text === '' ? 0 : first.text.split(/\r\n|\r|\n/).length;
+      const from = Math.max(1, first.startLine - 2);
+      const to = Math.min(buf.lineCount, first.startLine + Math.max(newCount, 1) + 1);
+      const ctxLines = [];
+      for (let n = from; n <= to; n++) ctxLines.push(`${n}: ${buf.getLine(n)}`);
+      return `Düzenlendi: ${rel} — ${edits.length} düzenleme, ${orig.lineCount} → ${buf.lineCount} satır.\n${clip(ctxLines.join('\n'), 1200)}`;
+    }
+    case 'replace_in_file': {
+      const file = resolveInRoot(root, input.path, true);
+      const src = fs.readFileSync(file, 'utf8');
+      const old = String(input.old ?? '');
+      if (!old) throw new Error('old boş olamaz.');
+      const count = src.split(old).length - 1;
+      if (count !== 1) throw new Error(`old dosyada ${count} kez geçiyor; tam bir kez geçmeli.`);
+      const ok = autoApproveEdits || (await approve({ tool: name, summary: `Düzenle: ${path.relative(root, file)}`, preview: `- ${clip(old, 1500)}\n+ ${clip(String(input.new ?? ''), 1500)}` }));
+      if (!ok) return 'Kullanıcı reddetti.';
+      fs.writeFileSync(file, src.replace(old, () => String(input.new ?? '')), 'utf8');
+      ctx.changed.add(file);
+      search.invalidateFileList(root);
+      if (isRiskyPath(root, file)) ctx.riskyTouched = true;
+      return `Düzenlendi: ${path.relative(root, file)}`;
+    }
+    case 'run_command': {
+      if (!allowCommands) return 'Komut çalıştırma ayarlardan kapalı.';
+      const cmd = String(input.command || '').trim();
+      if (!cmd || cmd.length > 2000) throw new Error('Komut geçersiz.');
+      // Otonom mod: güvenli derleme/test komutu ve bu çalıştırmada derlemeyi etkileyen dosya değişmediyse onaysız
+      let safe = !!ctx.autoSafeCommands && !ctx.riskyTouched && isSafeCommand(cmd);
+      // Güvenilmeyen klasörde onaysız çalıştırma yok: önce klasör güveni istenir (tek sefer; ret = her komut onay ister)
+      if (safe && ctx.trusted === false) safe = ctx.requestTrust ? await ctx.requestTrust() : false;
+      const ok = safe || (await approve({ tool: name, summary: ctx.riskyTouched && ctx.autoSafeCommands ? 'Komut çalıştır (derlemeyi etkileyen dosya değişti)' : 'Komut çalıştır', preview: cmd }));
+      if (!ok) return 'Kullanıcı reddetti.';
+      return await new Promise((resolve) => {
+        const child = exec(cmd, { cwd: root, timeout: safe || isSafeCommand(cmd) ? 180000 : 60000, maxBuffer: 1024 * 1024, windowsHide: true, detached: process.platform !== 'win32', env: { ...process.env, NOVA_AI_AGENT: '1' } }, (err, stdout, stderr) => {
+          if (ctx.procs) ctx.procs.delete(child);
+          if (err && err.killed) killTree(child); // zaman aşımı: torunlar da gitsin
+          resolve(clip(`${err ? `çıkış hatası: ${err.code ?? err.message}\n` : ''}${stdout}${stderr ? `\n[stderr]\n${stderr}` : ''}`.trim() || '(çıktı yok)'));
+        });
+        if (ctx.procs) ctx.procs.add(child);
+      });
+    }
+    default:
+      if (name.startsWith('mcp__') && ctx.mcp) return clip(await ctx.mcp.callFromAgent(name, input, { approve, signal: ctx.signal }));
+      throw new Error('Bilinmeyen araç: ' + name);
+  }
+}
+
+module.exports = { MAX_READ, MAX_OUT, TOOLS, FILE_EDIT_TOOLS, killTree, scrubSecrets, resolveInRoot, isSafeCommand, isRiskyPath, clip, runTool };

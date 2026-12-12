@@ -36,3 +36,8 @@ Dosya sürümleri bu cihazda tutulur. Ayarlardan kapatılabilir; kapatınca sili
 
 ## Düzeni özelleştir
 Başlıktaki düzen düğmesi (veya Görünüm menüsü ve komut paleti) VS Code benzeri bir pencere açar; ok tuşları ve Enter ile gezilir. Menü, etkinlik, kenar, ikincil (yapay zekâ), panel ve durum çubuğunu aç/kapat; kenar çubuğunu sola/sağa al; komut paletinin konumunu ve düzen yoğunluğunu seç; tam ekran (`F11`), Zen modu (`Ctrl+K Z`, çıkış `Esc Esc`) ve ortalanmış düzeni aç. Sol üstteki geri düğmesi her şeyi varsayılana döndürür.
+
+<!-- vault:lang:start -->
+---
+🌐 [English](Editor-and-Explorer)
+<!-- vault:lang:end -->

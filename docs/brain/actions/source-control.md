@@ -4,6 +4,7 @@ purpose: Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash,
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, git-github]
 writes: [CHANGELOG, DECISIONS, testing]
 triggers: ["fark", "diff", "dal seçici", "branch", "merge", "birleştir", "stash", "etiket", "tag", "sorunlar", "hata sayacı", "problems"]
+type: aksiyon
 ---
 # Aksiyon: Kaynak denetimi ve Sorunlar
 
@@ -67,3 +68,12 @@ Kenar ve kaydırma işaretleri yalnız mavi (`#58a6ff`): eklenen ve değişen sa
 
 ### Commit açılışı (28.11.2026)
 Dosya listesi `GitHistory`'de `grid-template-rows 0fr↔1fr` + opaklık (`--dur-slow`, `--ease-out-soft`), kapalıyken `inert`. Dosya satırı 26 px, durum harfi `bg-white/[0.07]` etiket, `gap-2`.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[git-github]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
+- **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -17,10 +17,10 @@ Güncel sürüm: **v1.25.1** (patch, 11.12.2026) · notlar: `release-notes/v1.25
 - **Proje beyni:** `docs/brain/BRAIN.md` — okuma sırası, aksiyon oyun kitapları (`docs/brain/actions/`), karar günlüğü; `docs/brain/STATE.md` koddan otomatik üretilir (`npm run brain`, doğrulama `npm run brain:check`). İşe başlarken uygun aksiyon dosyasını oku, bitince `writes` listesini güncelle.
 - `electron-main.cjs` (ana süreç, pencere, IPC kaydı) ve `electron-preload.cjs` (köprü) **kökte**; modüller `electron/<konu>/` altında (yeni modül = doğru konu klasörü, `package.json` `build.files` glob'u `electron/**/*.cjs` kapsar, listeye elle ekleme yok; `scripts/tests/electron-layout.test.cjs` denetler):
   - `ai/` (AI motoru + ajan araçları, commit, arama) · `git/` (git, blok sahneleme, GitHub, .gitignore) · `mcp/` (MCP istemci, host, OAuth, depo) · `remote/` (SSH/SFTP)
-  - `terminal/` (boru terminali, PTY, bağlantı noktaları) · `dev/` (hata ayıklayıcı, LSP, test çalıştırma) · `workspace/` (arama, yerel geçmiş, snippet, metin tamponu, önizleme, eklenti mağazası/Open VSX)
-  - `security/` (yol doğrulama, sırlar, gizli dosyalar, güven, ağ koruması) · `app/` (güncelleme, analitik, yerel çökme günlüğü)
+  - `terminal/` (boru terminali, PTY, bağlantı noktaları) · `dev/` (hata ayıklayıcı, LSP, test çalıştırma) · `workspace/` (dosya sistemi IPC `fs-ipc.cjs`, arama, yerel geçmiş, snippet, metin tamponu, önizleme, eklenti mağazası/Open VSX)
+  - `security/` (yol doğrulama, sırlar, gizli dosyalar, güven, ağ koruması) · `app/` (Ajanlar penceresi `agent-window.cjs`, güncelleme, analitik, yerel çökme günlüğü)
   - ayrıntı: `docs/brain/actions/ai-assistant.md`, `extensions.md`, `search-palette.md`
-- **Obsidian:** depo kökü Obsidian kasasıdır (`.obsidian/`, kurulum ve kurallar `docs/brain/actions/obsidian.md`, denetim `npm run obsidian:check`). Aynı adlı md dosyaları yol nitelikli `[[klasör/ad|ad]]` ile bağlanır.
+- **Obsidian:** depo kökü Obsidian kasasıdır (`.obsidian/`, kurulum ve kurallar `docs/brain/actions/obsidian.md`, denetim `npm run obsidian:check`). Aynı adlı md dosyaları yol nitelikli `[[klasör/ad|ad]]` ile bağlanır. Bağlantı sistemi `scripts/vault.mjs` (`npm run brain` içinde): giriş `docs/brain/MAP.md` (+ `MAP.canvas`), `<!-- vault:* -->` bloklarına elle yazılmaz; grafik tek parça olmalı (`brain:check`). Büyüyen aksiyonun ayrıntısı `docs/brain/details/` (ön yazı `parent`); karar günlüğü en yeni 30 kaydı tutar, eskileri `docs/brain/decisions/` arşivine kendiliğinden taşınır.
 - `src/App.tsx` — kabuk, durum yönetimi
 - `src/components/` — EditorArea, FileTree, GitPanel, Terminal, AIAssistant, Preview, LandingPage, SplashScreen
 - `server/sync-server.mjs` — açık kaynak Yjs senkron sunucusu (kendi sunucunda, `NOVA_SYNC_TOKEN` zorunlu, `npm run sync:server`)
@@ -62,6 +62,6 @@ Güncel sürüm: **v1.25.1** (patch, 11.12.2026) · notlar: `release-notes/v1.25
 - Tek adımlık işte plan yazma. Belirsizlik varsa tek, net soru sor.
 - Çıktısı uzun komutlarda `| tail -n 30` veya `--silent` kullan.
 - Bağlam şişince `/compact` öner; görev değişince `/clear`.
-- Kararlar ve açık işler Durum notu olarak yazılır (`npm run durum:add -- --slug <ad> --text "..."`, `durum.d/` → `AGENT.md` Durum bloğu), sohbette taşınmaz.
+- Kararlar ve açık işler Durum notu olarak yazılır (`npm run durum:add -- --slug <ad> --text "..." --area <aksiyon>`, `durum.d/` → `AGENT.md` Durum bloğu), sohbette taşınmaz.
 - Döngü koruması ve md haritası: `AGENT.md` §8–9. Aynı hata iki kez tekrarlanırsa dur, raporla; yoklama/sleep döngüsü yok.
 - Güvenlik açığı bildirimi: `SECURITY.md`. Repo güvenlik ayarları: `AGENT.md` §10.

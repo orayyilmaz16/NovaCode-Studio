@@ -15,3 +15,8 @@ HTML, SVG ve Markdown için ayrı köken sandbox önizlemesi vardır. Localhost 
 
 ## Güvenli mod
 Güvenmediğin bir klasör **kısıtlı** açılır: dil sunucuları ve hata ayıklayıcı kapalı, Git salt okunur. Güveni Ayarlar → Güven ve rıza bölümünden verir ya da geri alırsın.
+
+<!-- vault:lang:start -->
+---
+🌐 [English](Terminal-and-Run)
+<!-- vault:lang:end -->

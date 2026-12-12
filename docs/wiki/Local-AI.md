@@ -31,3 +31,8 @@ Uses local Whisper (whisper.cpp); the app starts and stops the server. A `ggml-*
 - **Empty model list:** is Ollama running and have you pulled at least one model?
 - **Agent forgets context:** raise `OLLAMA_CONTEXT_LENGTH` as above.
 - More in the [FAQ](FAQ).
+
+<!-- vault:lang:start -->
+---
+🌐 [Türkçe](Yerel-Yapay-Zeka)
+<!-- vault:lang:end -->

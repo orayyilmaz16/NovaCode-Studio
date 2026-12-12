@@ -31,3 +31,8 @@ Yerel Whisper (whisper.cpp) kullanır; sunucuyu uygulama başlatır ve durdurur.
 - **Model listesi boş:** Ollama çalışıyor mu ve en az bir model indirdin mi?
 - **Ajan bağlamı unutuyor:** `OLLAMA_CONTEXT_LENGTH` değerini yukarıdaki gibi büyüt.
 - Daha fazlası için [SSS](SSS).
+
+<!-- vault:lang:start -->
+---
+🌐 [English](Local-AI)
+<!-- vault:lang:end -->

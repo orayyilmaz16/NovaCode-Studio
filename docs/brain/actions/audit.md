@@ -3,7 +3,9 @@ action: audit
 purpose: Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri
 reads: [BRAIN, AUDIT, BACKLOG, security-kvkk]
 writes: [BACKLOG, DECISIONS, AGENT]
+watches: [scripts/audit-scan.mjs]
 triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "bugfix", "audit"]
+type: aksiyon
 ---
 # Aksiyon: Sürekli denetim
 
@@ -27,3 +29,12 @@ triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "
 2. Performans: açılış (ana süreç senkron işler, tembel yükleme, paket bölme), kapanış (alt süreç temizliği), editör etkileşimi (her tuşta iş, debounce, gereksiz render), ayarlar (tüm uygulamanın yeniden render olması), dosya ağacı/watcher/arama, bellek sızıntısı.
 3. Hata, arayüz, özellik: yarış koşulları, veri kaybı, i18n boşlukları, erişilebilirlik, [[ui-design]] kural ihlalleri, VS Code'a göre eksik özellikler, test boşlukları.
 4. Bulguları önem sırasıyla [[BACKLOG]]'a yaz (kimlik, önem, dosya:satır, sorun, çözüm, durum).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[BACKLOG]] · [[security-kvkk]]
+- **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
+- **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->
