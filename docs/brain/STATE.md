@@ -318,7 +318,7 @@
 | Dosya | Satır |
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 206 |
+| `scripts/audit-scan.mjs` | 220 |
 | `scripts/auto-commit-lib.mjs` | 39 |
 | `scripts/auto-commit.mjs` | 259 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -357,7 +357,7 @@
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-lib.mjs` | 212 |
-| `scripts/vault.mjs` | 531 |
+| `scripts/vault.mjs` | 558 |
 
 ### Testler
 | Dosya | Satır |
@@ -469,7 +469,7 @@
 | `scripts/tests/trust-dialog.test.cjs` | 135 |
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
-| `scripts/tests/vault.test.cjs` | 217 |
+| `scripts/tests/vault.test.cjs` | 235 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 
 ### Sunucu

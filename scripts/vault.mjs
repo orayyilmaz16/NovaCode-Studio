@@ -227,6 +227,7 @@ Obsidian'da açılan yeni notlar buraya düşer (\`.obsidian/app.json\` → \`ne
 export function plan({ root = ROOT, files = listNotes(root), read = (f) => readFileSync(join(root, f), "utf8") } = {}) {
   const writes = new Map();
   const warnings = [];
+  const broken = []; // aksiyon ön yazısı / eşleme tablosu kırık referansları: hata (sessizce kaybolmasın)
   const exists = (f) => files.includes(f) || existsSync(join(root, f));
   const cur = (f) => (writes.has(f) ? writes.get(f) : exists(f) ? read(f) : "");
   const set = (f, text) => { if (text !== cur(f)) writes.set(f, text); };
@@ -293,13 +294,15 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
 
   // ---- aksiyon blokları: reads/writes → bağlantı, wiki sayfaları
   for (const a of actions) {
-    const refs = (list) => list.map((n) => { const f = byName(n); if (!f) warnings.push(`${a.file}: '${n}' bir nota çözülmüyor`); return f ? wl(f, n) : null; }).filter(Boolean);
+    const refs = (list) => list.map((n) => { const f = byName(n); if (!f) broken.push(`${a.file}: ${a.reads.includes(n) ? "reads" : "writes"} içindeki '${n}' bir nota çözülmüyor`); return f ? wl(f, n) : null; }).filter(Boolean);
     const lines = ["## Bağlantılar (otomatik)", ""];
     const r = refs(a.reads); const w = refs(a.writes);
     if (r.length) lines.push(`- **Okur:** ${r.join(" · ")}`);
     if (w.length) lines.push(`- **Yazar:** ${w.join(" · ")}`);
     const wiki = (ACTION_WIKI[a.name] || []).flatMap((tr) => { const p = pairOf(tr); return p ? [tr, p.other] : [tr]; })
       .map((n) => all.find((f) => f === `docs/wiki/${n}.md`)).filter(Boolean);
+    for (const f of root === ROOT ? ACTION_NOTES[a.name] || [] : []) if (!all.includes(f)) broken.push(`scripts/vault.mjs ACTION_NOTES: ${a.name} → ${f} yok`);
+    for (const n of root === ROOT ? ACTION_WIKI[a.name] || [] : []) if (!all.includes(`docs/wiki/${n}.md`)) broken.push(`scripts/vault.mjs ACTION_WIKI: ${a.name} → docs/wiki/${n}.md yok`);
     const extra = (ACTION_NOTES[a.name] || []).filter((f) => all.includes(f));
     if (extra.length) lines.push(`- **İlgili notlar:** ${extra.map((f) => wl(f, f.startsWith(".claude/") ? "nova-release becerisi" : f.startsWith(".github/") ? "PR şablonu" : dirname(f) + "/README")).join(" · ")}`);
     if (wiki.length) lines.push(`- **Kullanıcı belgesi:** ${wiki.map((f) => wl(f)).join(" · ")}`);
@@ -435,7 +438,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   const finalRead = (f) => (writes.has(f) ? writes.get(f) : read(f));
   const graph = buildGraph(all, finalRead);
   if (loose.length) warnings.push(`haritadan doğrudan erişilemeyen ${loose.length} not "Diğer notlar" altında: ${loose.join(", ")}`);
-  return { writes, files: all, graph, warnings, loose };
+  return { writes, files: all, graph, warnings, loose, broken };
 }
 
 // Hazır grafik süzgeçleri (MAP'te listelenir): [etiket, Obsidian arama sorgusu]
@@ -473,6 +476,26 @@ function buildCanvas({ wl, has, actions, details, archives, releases }) {
   return { nodes, edges };
 }
 
+/** Kasa sağlığı (AUDIT raporu için): büyüyen notlar ve uzun süredir dokunulmayanlar. Salt okunur; ağ yok. */
+export const HEALTH = { splitKb: 20, warnKb: 16, decisionsKb: 40, anyKb: 60, staleDays: 90 };
+export function health(root = ROOT, files = listNotes(root), now = new Date()) {
+  const kb = (f) => Math.round(readFileSync(join(root, f)).length / 1024);
+  const generated = (f) => /^(CHANGELOG|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP))\.md$|^release-notes\/|^durum\.d\/|^changelog\.d\/|^docs\/brain\/decisions\//.test(f);
+  const rows = files.filter((f) => !generated(f)).map((f) => ({ f, kb: kb(f) }));
+  const split = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.splitKb);
+  const near = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.warnKb && r.kb < HEALTH.splitKb);
+  const big = rows.filter((r) => !/^docs\/brain\/(actions|details)\//.test(r.f) && (r.f === DECISIONS_FILE ? r.kb >= HEALTH.decisionsKb : r.kb >= HEALTH.anyKb));
+  // Son değişiklik tarihi: tek git çağrısı (yeniden eskiye; her dosyanın ilk görüldüğü tarih = son commit)
+  const last = new Map();
+  try {
+    const out = execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=#%cs", "--name-only", "--", "docs/brain/actions", "docs/brain/details", "docs/wiki"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
+    let d = "";
+    for (const line of out.split(/\r?\n/)) { if (line.startsWith("#")) d = line.slice(1); else if (line && !last.has(line)) last.set(line, d); }
+  } catch { /* git yok */ }
+  const stale = [...last].filter(([f, d]) => files.includes(f) && (now - new Date(d)) / 864e5 > HEALTH.staleDays).map(([f, d]) => ({ f, d })).sort((a, b) => a.d.localeCompare(b.d));
+  return { split, near, big, stale };
+}
+
 export function stats(p) {
   const g = p.graph;
   return { notes: p.files.length, links: g.links, edges: g.edges, components: g.components.length, orphans: g.orphans.length, unresolved: g.unresolved.length, ambiguous: g.ambiguous.length, loose: p.loose.length };
@@ -496,6 +519,7 @@ export function problems(p) {
     if (isSoft(f)) continue; // grafik/tuval ayarı, karar arşivi ve ilk kurulum dosyaları: uyarı (softPending), hata değil
     errors.push(`üretilen bağlantı bloğu eski: ${f} (npm run brain ya da node scripts/vault.mjs)`);
   }
+  for (const b of p.broken || []) errors.push(`kırık referans: ${b}`);
   const g = p.graph;
   if (g.components.length > 1) errors.push(`kasa grafiği ${g.components.length} parçaya bölünmüş; ana parça dışı: ${g.components.slice(1).map((c) => c.join("+")).join(" | ")}`);
   for (const o of g.orphans) errors.push(`yetim not (hiç bağlantı yok): ${o}`);
@@ -513,6 +537,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (args.has("--stats")) { console.log(JSON.stringify({ ...stats(p), pending: [...p.writes.keys()], warnings: p.warnings }, null, 2)); process.exit(0); }
   if (args.has("--check")) {
     for (const w of p.warnings) console.log(`uyarı: ${w}`);
+    for (const b of p.broken) console.log(`uyarı: ${b}`);
+    const h = health();
+    for (const r of h.split) console.log(`uyarı: ${r.f} ${r.kb} KB: bölme zamanı (ayrıntı notuna taşı, eşik ${HEALTH.splitKb} KB)`);
     const soft = softPending(p);
     if (soft.length) console.log(`uyarı: üretim bekliyor (npm run brain): ${soft.join(", ")}`);
     if (graphDrift(p)) console.log(`uyarı: ${GRAPH_FILE} renk grupları/filtresi beklenenden farklı (Obsidian açıkken eski ayarı geri yazmış olabilir): npm run brain, sonra Obsidian'da "Reload app without saving"`);

@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 12.12.2026: Kasa sağlığı: AUDIT 'Kasa sağlığı' bölümü (>=20 KB bölme zamanı, >=16 KB yaklaşan, 90 gün dokunulmayan) + vault:check uyarısı; kırık reads/writes/ACTION_* referansı hata. Wiki türlemesi bilerek yapılmadı. Açık: git-github (25 KB), mcp (23 KB), settings, ai-agent-window ayrıntı notu eşik üstünde, bölünmedi. <!-- alan: obsidian -->
 - 12.12.2026: Obsidian verimlilik paketi: ai-assistant/ui-design docs/brain/details/'e bölündü, DECISIONS en yeni 30 kayıt + docs/brain/decisions/ aylık arşiv (vault.mjs taşır), ön yazı type, MAP.canvas, Bases tabloları, şablonlar, gelen kutusu, showUnsupportedFiles kapalı, durum:add --area. Obsidian'da gözle denenmedi (Bases/tuval/şablon görünümü, [type:x] renk sorgusu); kullanıcı Reload app without saving yapmalı. <!-- alan: obsidian, brain-maintenance -->
 - 12.12.2026: Obsidian bağlantı sistemi: scripts/vault.mjs (+vault-lib.mjs) npm run brain içinde; docs/brain/MAP.md, actions vault:links, durum.d/changelog.d dizinleri, wiki TR↔EN, graph.json renkleri. brain:check grafik tek parça/yetim yok denetler. 189 not, 1 parça, 0 yetim. Obsidian açıkken graph.json'u geri yazıyor: kullanıcı Reload app without saving yapmalı. Obsidian'da gözle denenmedi.
 - 12.12.2026: Sohbet seçicisi '/' = komut + MCP araçları sunucuya göre gruplu, '@' = eklentiler (MCP sunucuları) + dosyalar (composerPicker.buildPickGroups). MCP kenar çubuğu ayrıntılı (McpRow, services/mcpDiagnose.ts: 21 neden, logo eşleştirme, hedef maskeleme; i18n uiTextMcpDx.ts). Test: mcp-diagnose.test.cjs. Arayüz gerçek uygulamada gözle denenmedi.
@@ -166,5 +167,4 @@ Kurallar:
 - 11.12.2026: mcp-store.cjs: okunamayan sifreli dosya bos haritayla ezilmiyor, bozuksa .bak. Acik: kullanici ertesi gun oturum kaybi tekrarlarsa .bak varligina bak.
 - 11.12.2026: MCP OAuth: gecici hatada oturum silinmez; sure sunucuya bagli.
 - 11.12.2026: AGENT.md Durum notları artık `durum.d/` parçalarından (`npm run durum:add`); en yeni 10 not `docs:sync` ile AGENT.md bloğuna basılır (top-docs, doc-sync, sync-main uyumlu). Bu bloğun altındaki satırlar eski elle notlardır.
-- 11.12.2026 (121): Çakışmaya karşı 3 öneri: (1) `changelog.d/` sürüm notu parçaları (`changelog-lib.mjs`, `changelog-add.mjs`, `release.mjs`/`doc-sync`/`check-version` uyumu, test `changelog-fragments`), (2) `.github/workflows/pr-conflict.yml` (etiket + tek yorum; Actions'ta DENENMEDİ, main'e girince `workflow_dispatch` ile dene), (3) `sync:main` gerçek depoda (v1.24→v1.25 arası dal) denendi: CHANGELOG+AGENT otomatik çözüldü.
 <!-- durum:end -->

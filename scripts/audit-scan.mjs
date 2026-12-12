@@ -6,6 +6,7 @@
 // Ağa çıkmaz, yapay zekâ çağrısı yok; saniyeler sürer. Değer/sır yazdırmaz, yalnız dosya:satır.
 // Derin (elle/ajan) bulgular docs/brain/BACKLOG.md içinde tutulur. Kural: docs/brain/actions/audit.md
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { health, HEALTH } from "./vault.mjs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
@@ -175,6 +176,17 @@ const section = (title, cat) => {
 };
 const cnt = (cat) => { const t = T[cat]; return `kritik ${t.kritik} · yüksek ${t.yüksek} · orta ${t.orta} · düşük ${t.düşük}`; };
 
+const vh = health();
+// Aksiyon adları wiki sayfalarıyla çakışabilir (ai-assistant ↔ AI-Assistant): yol nitelikli bağlantı
+const kbList = (rows) => rows.map((r) => { const n = r.f.split("/").pop().replace(/\.md$/, ""); return `[[${r.f.replace(/^docs\/brain\//, "").replace(/\.md$/, "")}|${n}]] ${r.kb} KB`; }).join(", ");
+const vaultHealth = [
+  `- Bölme zamanı (aksiyon/ayrıntı ≥ ${HEALTH.splitKb} KB): ${vh.split.length ? kbList(vh.split) + " → konu bölümlerini \`docs/brain/details/\` ayrıntı notuna taşı" : "yok"}`,
+  `- Yaklaşan (≥ ${HEALTH.warnKb} KB): ${vh.near.length ? kbList(vh.near) : "yok"}`,
+  `- Diğer büyük notlar: ${vh.big.length ? vh.big.map((r) => `\`${r.f}\` ${r.kb} KB`).join(", ") : "yok"}`,
+  `- ${HEALTH.staleDays} günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: ${vh.stale.length ? vh.stale.slice(0, 12).map((x) => `\`${x.f.split("/").pop().replace(/\.md$/, "")}\` (${x.d})`).join(", ") + (vh.stale.length > 12 ? ` …(+${vh.stale.length - 12})` : "") : "yok"} (kod değiştiyse içerik güncel mi bak)`,
+  "",
+].join("\n");
+
 const md = `<!-- Bu dosya scripts/audit-scan.mjs tarafından otomatik üretilir; elle düzenleme. -->
 # Denetim raporu (otomatik)
 
@@ -196,6 +208,8 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ${section("Güvenlik", "güvenlik")}
 ${section("Performans", "performans")}
 ${section("Kalite ve arayüz", "kalite")}
+## Kasa sağlığı (Obsidian notları)
+${vaultHealth}
 ## Ölçümler
 - En büyük kaynak dosyalar: ${sizes.slice(0, 6).map((s) => `\`${s.f}\` ${s.n}`).join(", ")}
 - Üretim paketi (dist varsa): ${distAssets.length ? `toplam JS ${initialKb} KB; en büyük: ${distAssets.slice(0, 4).map((a) => `${a.f} ${a.kb} KB`).join(", ")}` : "dist yok (\`npm run build\` sonrası dolar)"}

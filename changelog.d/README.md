@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261212-094027-kasa-saglik-0811|docs · Kasa sağlığı raporu]] → [[docs/brain/actions/audit|audit]] · [[monitoring]] · [[obsidian]]
 - [[20261212-093318-obsidian-verimlilik-1665|docs · Belgeler Obsidian'da daha düzenli]] → [[obsidian]] · [[doc-sync]]
 - [[20261212-085512-wiki-dil-gecisi-115f|docs · Wiki'de dil geçişi]] → [[wiki]] · [[i18n]] · [[motion]]
 - [[20261212-084313-mcp-secici-ve-kenar-ayrinti-3c95|feat · MCP araçları ve eklentileri sohbette]] → [[mcp]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[extensions]]

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 12.12.2026 12:49 · auto/20261211-084744
+<!-- sig:c2NyaXB0cy9hdWRpdC1zY2FuLm1qcyxzY3JpcHRz -->
+- Alan: [[actions/audit|audit]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (3): `scripts/audit-scan.mjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`
+- Belge (7): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/obsidian.md`, `durum.d/README.md`, `changelog.d/20261212-094027-kasa-saglik-0811.md`, `durum.d/20261212-094026-kasa-saglik-cebd.md`
+- Durum: ✓ belgelendi
+
 ## 12.12.2026 12:35 · auto/20261211-084744
 <!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy9k -->
 - Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]]
 - Kod (2): `scripts/tests/terminal-menu.test.cjs`, `src/components/LocationPicker.tsx`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:18 · fix/agent-window-hide-dock
-<!-- sig:ZWxlY3Ryb24vZ2l0L2dpdGh1Yi5janMsc3JjL2Nv -->
-- Alan: [[actions/git-github|git-github]], [[actions/ui-design|ui-design]]
-- Kod (2): `electron/git/github.cjs`, `src/components/LocationPicker.tsx`
-- Belge (2): `AGENT.md`, `CHANGELOG.md`
 - Durum: ✓ belgelendi

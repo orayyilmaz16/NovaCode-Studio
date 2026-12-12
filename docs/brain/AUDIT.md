@@ -120,6 +120,12 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-EMPTY-CATCH | `src/components/Preview.tsx:62` | Boş catch: hata yutuluyor |
 | düşük | Q-TODO | `src/i18n/uiTextAi.ts:378` | Açık TODO/FIXME |
 
+## Kasa sağlığı (Obsidian notları)
+- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/git-github|git-github]] 25 KB, [[actions/mcp|mcp]] 23 KB, [[actions/settings|settings]] 20 KB, [[details/ai-agent-window|ai-agent-window]] 20 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
+- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 18 KB, [[actions/motion|motion]] 16 KB, [[actions/security-kvkk|security-kvkk]] 16 KB, [[actions/terminal|terminal]] 17 KB
+- Diğer büyük notlar: yok
+- 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
+
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 3060, `src/i18n/uiTextTheme.ts` 1413, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `src/components/SettingsPage.tsx` 1000, `src/components/AIAssistant.tsx` 966
 - Üretim paketi (dist varsa): toplam JS 6891 KB; en büyük: i18n-CG-vYF0z.js 528 KB, index-DL5plUlD.js 329 KB, PtyView-B1DVU2by.js 328 KB, babel-D04THiSr.js 312 KB

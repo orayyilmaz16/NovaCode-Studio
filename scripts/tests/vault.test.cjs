@@ -133,6 +133,24 @@ const root = path.join(__dirname, '..', '..');
   ok(V.problems(run()).some((e) => /eski: docs\/brain\/actions\/mcp\.md/.test(e)), 'elle bozulan blok denetimde hata verir');
   fs.rmSync(tmp, { recursive: true, force: true });
 
+  // ---- kırık referans hata, kasa sağlığı
+  const tmp5 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-h-'));
+  const W5 = (f, t) => { fs.mkdirSync(path.join(tmp5, path.dirname(f)), { recursive: true }); fs.writeFileSync(path.join(tmp5, f), t); };
+  W5('docs/brain/BRAIN.md', '# B\n');
+  W5('docs/brain/actions/a.md', '---\naction: a\npurpose: p\nreads: [BRAIN, YOK_NOT]\nwrites: []\n---\n# A\n');
+  W5('docs/brain/actions/buyuk.md', '---\naction: buyuk\npurpose: p\nreads: [BRAIN]\nwrites: []\n---\n# B\n' + 'x'.repeat(21 * 1024));
+  W5('docs/brain/actions/yaklasan.md', '---\naction: yaklasan\npurpose: p\nreads: [BRAIN]\nwrites: []\n---\n# Y\n' + 'x'.repeat(17 * 1024));
+  const f5 = ['docs/brain/BRAIN.md', 'docs/brain/actions/a.md', 'docs/brain/actions/buyuk.md', 'docs/brain/actions/yaklasan.md'];
+  const p5 = V.plan({ root: tmp5, files: f5, read: (f) => fs.readFileSync(path.join(tmp5, f), 'utf8') });
+  ok(V.problems(p5).some((e) => /kırık referans: docs\/brain\/actions\/a\.md: reads içindeki 'YOK_NOT'/.test(e)), 'aksiyon reads/writes kırık referansı artık hata (uyarı değil)', V.problems(p5).join(' | '));
+  const h5 = V.health(tmp5, f5);
+  ok(h5.split.map((r) => r.f).join() === 'docs/brain/actions/buyuk.md' && h5.near.map((r) => r.f).join() === 'docs/brain/actions/yaklasan.md', 'sağlık: 20 KB üstü "bölme zamanı", 16 KB üstü "yaklaşan"', JSON.stringify(h5));
+  const hr = V.health(root);
+  ok(hr.split.every((r) => !/ai-assistant|ui-design/.test(r.f)), 'sağlık: bölünen ai-assistant/ui-design artık eşik altında');
+  const audit = fs.readFileSync(path.join(root, 'docs/brain/AUDIT.md'), 'utf8');
+  ok(/## Kasa sağlığı/.test(audit) && !/\[\[ai-assistant\]\]/.test(audit), 'AUDIT raporunda kasa sağlığı bölümü var, aksiyon bağlantıları yol nitelikli');
+  fs.rmSync(tmp5, { recursive: true, force: true });
+
   // ---- grafik ayarı (yönetilen anahtarlar, kullanıcı ayarı korunur)
   const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-g-'));
   fs.mkdirSync(path.join(tmp2, '.obsidian'));
