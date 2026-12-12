@@ -6,9 +6,10 @@ const os = require('os');
 const path = require('path');
 
 const origLoad = Module._load;
+const handlers = {};
 const lenient = new Proxy(function () {}, { get: () => lenient, apply: () => lenient });
 Module._load = function (req, ...rest) {
-  if (req === 'electron') return new Proxy({ ipcMain: { handle: () => {}, on: () => {} } }, { get: (t, k) => (k in t ? t[k] : lenient) });
+  if (req === 'electron') return new Proxy({ ipcMain: { handle: (ch, fn) => { handlers[ch] = fn; }, on: () => {} } }, { get: (t, k) => (k in t ? t[k] : lenient) });
   return origLoad.call(this, req, ...rest);
 };
 const trust = require(path.join(__dirname, '..', '..', 'electron/security/trust.cjs'));
@@ -69,6 +70,26 @@ ok(joined.includes('credential.helper=') && joined.includes('core.fsmonitor=fals
 ok(gate.args[gate.args.length - 1] === '--cached', 'özgün argümanlar korunur');
 const st = trust.gateGit(['status', '--porcelain=v2'], path.join(proj, 'yok'), false);
 ok(st.allow && !st.args.some((a) => a.startsWith('filter.')), 'depo olmayan klasörde filtre geçersiz kılma yok');
+
+// trust:restrict: yalnız açık klasörün güvenini kaldırır (renderer yol gönderemez), olay yayınlanır
+{
+  let openRoot = '';
+  const sent = [];
+  const win = { isDestroyed: () => false, webContents: { send: (ch, d) => sent.push([ch, d]) } };
+  trust.register({ getWindow: () => win, getRoot: () => openRoot });
+  ok(typeof handlers['trust:restrict'] === 'function', 'trust:restrict kanalı kayıtlı');
+  ok(handlers['trust:restrict']({}).success === false, 'klasör yokken kısıtlama başarısız (yol yok)');
+  const a = path.join(proj, 'kisit-a'); const b = path.join(proj, 'kisit-b');
+  fs.mkdirSync(a, { recursive: true }); fs.mkdirSync(b, { recursive: true });
+  trust.trustFolder(a); trust.trustFolder(b);
+  openRoot = a;
+  const r = handlers['trust:restrict']({}, b); // renderer'ın gönderdiği yol yok sayılır
+  ok(r.success === true && r.trusted === false, 'açık klasör kısıtlı moda alındı');
+  ok(!trust.isTrusted(a) && trust.isTrusted(b), 'yalnız açık klasör etkilenir, argümandaki yol yok sayılır');
+  ok(sent.some(([ch, d]) => ch === 'trust:changed' && d.trusted === false), 'trust:changed olayı gönderilir');
+  ok(handlers['trust:restrict']({}).success === true && !trust.isTrusted(a), 'zaten kısıtlıyken tekrar çağrı güvenli');
+  ok(handlers['trust:grant']({}).trusted === true && trust.isTrusted(a), 'sonra yeniden güven verilebilir');
+}
 
 fs.rmSync(dir, { recursive: true, force: true });
 fs.rmSync(proj, { recursive: true, force: true });

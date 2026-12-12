@@ -1,0 +1,140 @@
+// İstem ve metin yardımcıları (ai.cjs'den ayrıldı): sistem istemi, proje yönergeleri, düşünme düzeyi, kişiselleştirme,
+// açıklama istemi, model çıktısı temizleme (başlık/öneri ayrıştırma). Ağ ve IPC yok; yalnız proje yönergesi dosyası okunur.
+// Güvenlik: kullanıcı/model metni beyaz liste ve kontrol karakteri süzgecinden geçer (istem enjeksiyonu ve HTML yok).
+// Testler: scripts/tests/ai-persona.test.cjs, ai-insight.test.cjs, debug-ai.test.cjs (ai.cjs `_test` üzerinden).
+const path = require('path');
+const fs = require('fs');
+
+// ---------- Sistem istemi ----------
+function loadProjectInstructions(root) {
+  if (!root) return '';
+  for (const rel of ['.nova/instructions.md', 'AGENTS.md']) {
+    try {
+      const f = path.join(root, rel);
+      if (fs.statSync(f).isFile()) return `\n\n# Proje yönergeleri (${rel})\n` + fs.readFileSync(f, 'utf8').slice(0, 8000);
+    } catch { /* yok */ }
+  }
+  return '';
+}
+
+// ---------- Düşünme seviyesi (mod başına ayar) ----------
+// Yerel model (qwen2.5-coder) yerleşik "düşünme modu" sunmaz; seviye sıcaklığı ve sistem istemindeki çalışma biçimini değiştirir.
+const THINKING = {
+  fast: { temp: { ask: 0.5, agent: 0.3 }, text: 'Düşünme düzeyi: HIZLI. Doğrudan ve kısa yanıtla; gerekmedikçe uzun açıklama yazma.' },
+  balanced: { temp: { ask: 0.35, agent: 0.2 }, text: 'Düşünme düzeyi: DENGELİ. Gerekirse kısa bir plan yap, sonra net yanıtla.' },
+  deep: {
+    temp: { ask: 0.2, agent: 0.1 },
+    text: 'Düşünme düzeyi: DERİN. Yanıtlamadan önce sorunu adım adım düşün; uç durumları, olası hataları ve alternatifleri kontrol et; sonra sonucu ve kısa gerekçeyi ver. Düşünce sürecini uzun uzun yazma.',
+    agent: 'Derin çalışma: değişiklikten önce ilgili tüm dosyaları oku, etkilenen yerleri ara, sonra değiştir ve mümkünse sonucu doğrula (derleme/test).'
+  }
+};
+const thinkingOf = (x) => THINKING[x] || THINKING.balanced;
+
+// Kullanıcının mod başına özel yönergesi (Ayarlar → Yapay Zekâ): kısa düz metin; sistem istemine eklenir.
+function cleanInstructions(x) {
+  const t = String(x || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, 1500);
+  return t ? `\n\n# Kullanıcı yönergeleri\n${t}` : '';
+}
+
+// Kişiselleştirme: yalnız beyaz listedeki değerler kabul edilir (enjeksiyon yok); profil düz metin, ≤300 karakter.
+const PERSONA = {
+  style: { concise: 'Çok kısa yanıtla: önce sonuç, gereksiz giriş ve tekrar yok.', balanced: '', detailed: 'Ayrıntılı yanıtla: gerekçeyi, alternatifleri ve olası tuzakları kısaca açıkla.' },
+  tone: { friendly: 'Samimi ve destekleyici bir dil kullan.', neutral: '', formal: 'Resmi ve ölçülü bir dil kullan.' },
+  level: { beginner: 'Kullanıcı yeni başlıyor: terimleri kısaca açıkla, adım adım ilerle.', intermediate: '', expert: 'Kullanıcı deneyimli: temel bilgileri anlatma, doğrudan teknik ayrıntıya gir.' }
+};
+function cleanPersona(p) {
+  if (!p || typeof p !== 'object') return '';
+  const pick = (k) => (Object.prototype.hasOwnProperty.call(PERSONA[k], String(p[k])) ? PERSONA[k][String(p[k])] : '');
+  const profile = String(p.profile || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const rules = [pick('style'), pick('tone'), pick('level')].filter(Boolean);
+  if (!rules.length && !profile && !String(p.langNote || '').trim()) return '';
+  const langNote = String(p.langNote || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+  return '\n\n# Kişiselleştirme\n' + rules.join(' ') + (profile ? `\nKullanıcı hakkında (tercihlerine uy): ${profile}` : '') + (langNote ? `\nAçık dosyanın diline özel tercih: ${langNote}` : '');
+}
+
+// Akıllı başlık + takip önerileri (yerel Ollama, ek istek). Girdi: ilk kullanıcı iletisi (≤600) ve yanıt (≤1200), scrubSecrets'ten geçer.
+// Çıktı model tarafından üretilen metindir: JSON ayrıştırılır, kontrol karakteri/satır sonu atılır, uzunluk ve adet sınırlanır.
+const INSIGHT_MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,99}$/;
+// HTML etiketlerini regex yerine karakter taramasıyla atar (çok karakterli kalıplar yeniden oluşamaz; CodeQL js/incomplete-multi-character-sanitization).
+function stripTags(s) {
+  let out = '';
+  let inTag = false;
+  for (const ch of String(s)) {
+    if (ch === '<') inTag = true;
+    else if (ch === '>' && inTag) inTag = false;
+    else if (!inTag) out += ch;
+  }
+  return out;
+}
+function cleanLine(x, max) {
+  return stripTags(x == null ? '' : x).replace(/[\u0000-\u001f\u007f<>`]/g, ' ').replace(/\s+/g, ' ').replace(/^(?:\d{1,2}[.)]\s+|["'“”‘’\-•*\s])+|["'“”‘’.,;:!\s]+$/g, '').trim().slice(0, max);
+}
+function parseInsight(text) {
+  let obj = null;
+  const raw = String(text || '');
+  try { obj = JSON.parse(raw); } catch {
+    const m = /\{[\s\S]*\}/.exec(raw);
+    if (m) { try { obj = JSON.parse(m[0]); } catch { /* geçersiz */ } }
+  }
+  if (!obj || typeof obj !== 'object') return null;
+  const t0 = cleanLine(obj.title, 60);
+  const title = ECHO_RE.test(t0) ? '' : t0;
+  const followups = (Array.isArray(obj.followups) ? obj.followups : []).map((f) => cleanLine(f, 80)).filter((f) => f.length >= 3 && !ECHO_RE.test(f));
+  const uniq = [...new Set(followups)].slice(0, 3);
+  if (!title && !uniq.length) return null;
+  return { title, followups: uniq };
+}
+
+const EXPLAIN_MAX_CONTEXT = 6000;
+const EXPLAIN_LANGS = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'русский', ar: 'العربية', es: 'español', fr: 'français', az: 'azərbaycanca' };
+// Küçük yerel modeller için kısa, yapılandırılmış yönerge: neden, nerede, nasıl düzeltilir. Uydurma yasak.
+function buildExplainPrompt(kind, lang) {
+  const name = EXPLAIN_LANGS[lang] || 'Türkçe';
+  const what = kind === 'test'
+    ? 'Başarısız testlerin çıktısını incelersin: her başarısızlığın olası nedenini ve düzeltme yolunu söyle.'
+    : 'Hata ayıklayıcının durduğu anı (kesme noktası/hata, çağrı yığını, yerel değişkenler, konsol) incelersin: neden bu noktada olduğunu, şüpheli değişken veya satırı ve ne denemesi gerektiğini söyle.';
+  return `Sen deneyimli bir hata ayıklama yardımcısısın. ${what} Yalnız verilen bilgiye dayan; bilmediğini uydurma, emin değilsen "emin değilim" de. Dil: ${name}. En çok 6 kısa madde: Neden, Nerede, Çözüm başlıkları altında. Gereksiz giriş yazma.`;
+}
+// Model çıktısı: kontrol karakterleri atılır, uzunluk sınırlanır (renderer düz metin gösterir)
+const cleanExplain = (s) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').replace(/\r\n/g, '\n').trim().slice(0, 3000);
+const isTinyModel = (name) => {
+  const mm = /(?:^|[:\-_ ])(\d+(?:\.\d+)?)b(?:$|[\-_:.])/i.exec(String(name));
+  return !!mm && parseFloat(mm[1]) <= 1.5;
+};
+// Yer tutucu/yönerge yankısı: model istem metnini geri yazdıysa sonuç sayılmaz
+const ECHO_RE = /sözcüklük|sohbet başlığı|devam sorusu|sorabileceği|^\.{3}$|^…$/i;
+
+function buildSystem({ root, lang, agent, project, extra = '', thinking, autonomy }) {
+  const th = thinkingOf(thinking);
+  // Otonomi: edits = düzenlemeler onaysız; auto = ek olarak güvenli derleme/test komutları onaysız (bkz. isSafeCommand)
+  // Küçük yerel modeller için somut, adım adım yönerge (komut listesi vermek modeli dosyalarda komut aramaya itiyordu)
+  const auto = autonomy === 'auto' || autonomy === 'edits'
+    ? ' OTONOM ÇALIŞ: görevi bitirene kadar kendin ilerle, kullanıcıya hangi komutu veya dosyayı istediğini SORMA (yalnız gerçekten belirsizse tek kısa soru).'
+      + (autonomy === 'auto'
+        ? ' Derleme/test adımları: 1) read_file ile package.json oku ve "scripts" bölümünden build/test komutunu bul (package.json yoksa: Cargo.toml → "cargo build", go.mod → "go build ./...", .csproj → "dotnet build", pyproject.toml/pytest → "pytest"). 2) Komutu ARAMA, doğrudan run_command ile ÇALIŞTIR (örn. "npm run build"). Bu tür derleme/test komutları onaysız çalışır. 3) Çıktıda hata varsa hata mesajındaki dosyayı read_file ile oku ve replace_in_file ile düzelt. 4) Aynı komutu yeniden çalıştır; başarılı olana kadar 3-4. adımları tekrarla. 5) Sonunda ne yaptığını iki cümleyle özetle. Her komutu ayrı çağır (&&, |, ; kullanma). package.json veya yapı betiklerini değiştirirsen sonraki komut onay ister.'
+        : ' Dosya düzenlemeleri onaysızdır; komut çalıştırmak için onay gerekir.')
+    : '';
+  const langName = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'русский', ar: 'العربية', es: 'español', fr: 'français', az: 'azərbaycanca' }[lang] || 'Türkçe';
+  // Türkçe duyarlılığı: doğal dil, dikteyle gelen hatalı yazımı anlama, teknik terim dengesi
+  const trNote = lang === 'tr' ? [
+    'TÜRKÇE KURALLARI: Doğal, akıcı ve doğru Türkçe yaz (ünlü uyumu, ekler, noktalama; ç ğ ı İ ö ş ü harflerini eksiksiz kullan). Çeviri kokan kalıplardan kaçın, kısa ve net cümleler kur. Kullanıcı "sen" diyorsa sen, "siz" diyorsa siz de. Kod, komut ve dosya adlarını olduğu gibi bırak; yaygın teknik terimleri (commit, branch, API, bileşen, fonksiyon) gerektiğinde İngilizce kullan.',
+    'Kullanıcının mesajı sesli dikteyle yazılmış olabilir: noktalama, büyük/küçük harf ve ses benzerliğinden doğan yanlış sözcükleri (örn. "komit" = commit, "riakt" = React, "tayp skript" = TypeScript) bağlama göre anla. Emin değilsen tek kısa soruyla netleştir, tahmin yürütüp kod değiştirme.'
+  ] : [];
+  return [
+    'Sen NovaCode Studio kod editörünün yapay zekâ asistanısın. Kısa, net ve doğru yanıt ver; emin olmadığını kesinmiş gibi sunma.',
+    `Kullanıcının arayüz dili: ${langName}. Aksi istenmedikçe bu dilde yanıtla. Kodu uygun dil etiketli kod bloğuna koy.`,
+    ...trNote,
+    th.text + (agent && th.agent ? ' ' + th.agent : '') + (agent ? auto : ''),
+    root ? `Çalışma klasörü: ${path.basename(root)}` : 'Açık çalışma klasörü yok.',
+    agent
+      ? 'AGENT modundasın: görevi bitirmek için araçları kullan (önce oku/ara, sonra değiştir). Değişikliklerden önce ilgili dosyayı oku. Çok satırlı değişiklikte edit_lines aracını (read_file çıktısındaki satır numaralarıyla), tek benzersiz metin değişikliğinde replace_in_file aracını kullan; düzenlemeden sonra dönen satırlarla sonucu kontrol et. Yazma ve komut araçları kullanıcı onayı ister; reddedilirse alternatif öner. Bitirince ne yaptığını kısaca özetle.'
+      : 'ASK modundasın: araç yok; verilen bağlamdan yanıtla ve gerekirse kod öner.',
+    'Gizli bilgileri (anahtar, token, şifre) yanıtlarında tekrar etme; .env gibi dosyalara dokunma.'
+  ].join('\n') + project + extra;
+}
+
+module.exports = {
+  loadProjectInstructions, THINKING, thinkingOf, cleanInstructions, PERSONA, cleanPersona,
+  INSIGHT_MODEL_RE, stripTags, cleanLine, parseInsight, ECHO_RE, isTinyModel,
+  EXPLAIN_MAX_CONTEXT, EXPLAIN_LANGS, buildExplainPrompt, cleanExplain, buildSystem,
+};

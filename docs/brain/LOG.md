@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 12.12.2026 11:20 · auto/20261211-084744
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLGVs -->
+- Alan: [[actions/ci-cd|ci-cd]], [[actions/security-kvkk|security-kvkk]], [[actions/ai-assistant|ai-assistant]], [[actions/audit|audit]], [[actions/brain-maintenance|brain-maintenance]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (27): `.github/workflows/ci-cd.yml`, `electron-main.cjs`, `electron/ai/ai.cjs`, `scripts/audit-scan.mjs`, `scripts/auto-commit.mjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/customizations.test.cjs`, `scripts/tests/electron-hardening.test.cjs`, `scripts/tests/environments.test.cjs`, `scripts/tests/location-picker.test.cjs`, `scripts/tests/mcp-session-allow.test.cjs`, `scripts/tests/topdocs.test.cjs` … (+15)
+- Belge (12): `AGENT.md`, `CLAUDE.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/mcp.md` … (+4)
+- Durum: ✓ belgelendi
+
 ## 11.12.2026 11:47 · auto/20261211-044638
 <!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
 - Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
@@ -273,12 +280,5 @@
 <!-- sig:c3JjL2NvbXBvbmVudHMvTG9jYXRpb25QaWNrZXIu -->
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (1): `src/components/LocationPicker.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:08 · fix/agent-window-hide-dock
-<!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvY29tcG9uZW50 -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]]
-- Kod (6): `src/AgentApp.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentGithub.tsx`, `src/components/AgentWindow.tsx`, `src/components/LocationPicker.tsx`, `src/services/agentGithubOpen.ts`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
 - Durum: ✓ belgelendi

@@ -1,0 +1,1 @@
+- 12.12.2026: 12.12.2026: Güven penceresinde varsayılan Kısıtlı modda aç (Güvenli), seçim localStorage nova.trust.restricted ile hatırlanır; Ayarlar → Güven ve rıza → Açık klasör (Güven / Kısıtlı moda al, trust:restrict). Testler: trust.test (restrict IPC), trust-dialog.test (odak, erişim listesi, hatırlama). Ana süreç değişti: electron:dev yeniden başlatılmalı.

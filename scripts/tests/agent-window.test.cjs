@@ -56,10 +56,12 @@ ok(/\.aw-panel\s*\{[^}]*var\(--ease-spring\)/.test(css), 'hareket jetonları kul
 console.log(fails ? `\n${fails} test başarısız` : '\nAjan penceresi testleri geçti');
 
 // ---------- Ayrı pencere (görev çubuğunda kendi öğesi), eklentiler ----------
-const main = read('electron-main.cjs');
+// Ana süreç: giriş dosyası + ayrılmış ajan penceresi modülü (electron/app/agent-window.cjs)
+const mainOnly = read('electron-main.cjs');
+const main = mainOnly + '\n' + read('electron/app/agent-window.cjs');
 const pre = read('electron-preload.cjs');
 ok(/function createAgentWindow/.test(main) && /setAppDetails\(\{ appId: AGENT_APP_ID/.test(main), 'ana süreç ayrı AppUserModelID ile ajan penceresi açar');
-ok(/getWindows: \(\) => \[mainWindow, agentWindow\]/.test(main), 'IPC koruması yalnız ana + ajan penceresini güvenilir sayar');
+ok(/getWindows: \(\) => \[mainWindow, agentWindow\(\)\]/.test(mainOnly) && /require\('\.\/electron\/security\/ipc-guard\.cjs'\)\.install/.test(mainOnly), 'IPC koruması yalnız ana + ajan penceresini güvenilir sayar');
 ok(/AGENT_TO_MAIN = new Set\(\['open-file', 'open-settings', 'open-mcp', 'open-remote', 'remote-opened', 'dock']\)/.test(main) && /withinWorkspace\(abs\)/.test(main), 'ajan->ana istekleri beyaz listeli, dosya yolu klasör içinde');
 ok(/agentWin: \{/.test(pre) && /agent:to-main/.test(pre), 'preload agentWin köprüsü var');
 ok(!/nodeIntegration: true|sandbox: false/.test(main), 'ajan penceresi sandbox + contextIsolation korur');
@@ -87,8 +89,8 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   ok(/grpAgentWin/.test(aiSrc), 'grup çevirisi uiTextAi içinde');
   // Ana süreç: ön ısıtma + gizleme + doğrulama
   ok(/ipcMain\.handle\('agent:prewarm'/.test(main) && /typeof on !== 'boolean'/.test(main) && /ipcMain\.handle\('agent:always-on-top'/.test(main), 'agent:prewarm ve agent:always-on-top yalnız ana pencereden, boolean doğrulamalı');
-  ok(/w\.on\('close', \(ev\) => \{[\s\S]*?if \(quitting \|\| !agentPrewarm \|\| !agentReady\) return;[\s\S]*?ev\.preventDefault\(\);[\s\S]*?w\.hide\(\)/.test(main), 'ön ısıtma açıkken kapatma = gizleme; çıkışta ve kapalıyken gerçekten kapanır');
-  ok(/mainWindow\.on\('closed'[\s\S]*?agentWindow\.destroy\(\)/.test(main), 'ana pencere kapanınca gizli ajan penceresi yok edilir (süreç sızmaz)');
+  ok(/w\.on\('close', \(ev\) => \{[\s\S]*?if \(ctx\.isQuitting\(\) \|\| !agentPrewarm \|\| !agentReady\) return;[\s\S]*?ev\.preventDefault\(\);[\s\S]*?w\.hide\(\)/.test(main) && /isQuitting: \(\) => quitting/.test(mainOnly), 'ön ısıtma açıkken kapatma = gizleme; çıkışta ve kapalıyken gerçekten kapanır');
+  ok(/mainWindow\.on\('closed'[\s\S]*?agentMod\.destroy\(\)/.test(mainOnly) && /destroy: \(\) => \{ if \(agentLive\(\)\) agentWindow\.destroy\(\); \}/.test(main), 'ana pencere kapanınca gizli ajan penceresi yok edilir (süreç sızmaz)');
   ok(/function revealAgent[\s\S]*?if \(!agentReady/.test(main) && /once\('ready-to-show', \(\) => \{ agentReady = true; if \(agentWantShow\)/.test(main), 'hazır değilken istek hatırlanır, ilk kare gelince gösterilir');
   ok(/'agent:is-open', \(e\) => \(fromMain\(e\) \? agentVisible\(\)/.test(main), 'isOpen gizli (ısıtılmış) pencereyi açık saymaz');
   ok(/agent:state', open\)/.test(main) && !/webContents\.send\('agent:state', true\);\s*\n\}/.test(main), 'durum olayı pencere gösterilince/gizlenince gider (yüklenirken değil)');
@@ -127,7 +129,7 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   ok(!/const TASKS = /.test(ai0) && !/TASKS.map/.test(ai0), 'AIAssistant: hızlı adım çipleri (Derle ve düzelt vb.) yok');
   ok(/!\(llm && !session\?\.messages\.length\) && <div/.test(ai0), 'AIAssistant: boş sohbette Yeni sohbet üst çubuğu gizli');
   const mainSrc = read('electron-main.cjs'); const sshSrc = read('electron/remote/ssh.cjs');
-  ok(/const aiWindow = \(\) => \(agentWindow && !agentWindow\.isDestroyed\(\) && agentWindow\.isVisible\(\)/.test(mainSrc), 'AI olayları gizli (ön ısıtılmış) ajan penceresine gitmez');
+  ok(/const aiWindow = \(\) => \{ const a = agentWindow\(\); return a && !a\.isDestroyed\(\) && a\.isVisible\(\) \? a : mainWindow; \}/.test(mainSrc), 'AI olayları gizli (ön ısıtılmış) ajan penceresine gitmez');
   ok(/const wc = originWc;/.test(sshSrc) && /verifyHostKey\(profile, wc\)/.test(sshSrc) && /\}, c\.wc\)/.test(sshSrc), 'SSH olayları bağlantıyı başlatan pencereye gider (eşzamanlı istekte ezilmez)');
   ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(panes + auto), 'paneller ham HTML basmaz');
   ok(/u\.hostname !== 'localhost' && u\.hostname !== '127\.0\.0\.1'/.test(panes) && /u\.protocol !== 'http:'/.test(panes), 'Tarayıcı yalnız localhost/127.0.0.1 (http) açar');

@@ -57,7 +57,7 @@ function rule(files, re, id, sev, cat, msg, { skip, once } = {}) {
 }
 
 // ---------- Güvenlik ----------
-rule(["electron-main.cjs"], /sandbox:\s*false/, "SEC-SANDBOX", "yüksek", "güvenlik", "BrowserWindow sandbox kapalı (renderer ele geçirilirse etki büyür)");
+rule(["electron-main.cjs", "electron/app/agent-window.cjs"], /sandbox:\s*false/, "SEC-SANDBOX", "yüksek", "güvenlik", "BrowserWindow sandbox kapalı (renderer ele geçirilirse etki büyür)");
 rule(MAIN, /nodeIntegration:\s*true|contextIsolation:\s*false|webSecurity:\s*false|allowRunningInsecureContent:\s*true/, "SEC-WEBPREFS", "kritik", "güvenlik", "Tehlikeli webPreferences ayarı");
 rule(ALL_CODE, /\beval\s*\(|new Function\s*\(/, "SEC-EVAL", "yüksek", "güvenlik", "eval / new Function kullanımı");
 rule(SRC, /dangerouslySetInnerHTML|\.innerHTML\s*=|insertAdjacentHTML/, "SEC-HTML", "orta", "güvenlik", "Ham HTML basımı; DOMPurify ile temizlendiğini doğrula", { skip: /DOMPurify|sanitize/i });

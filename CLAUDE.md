@@ -17,8 +17,8 @@ Güncel sürüm: **v1.25.1** (patch, 11.12.2026) · notlar: `release-notes/v1.25
 - **Proje beyni:** `docs/brain/BRAIN.md` — okuma sırası, aksiyon oyun kitapları (`docs/brain/actions/`), karar günlüğü; `docs/brain/STATE.md` koddan otomatik üretilir (`npm run brain`, doğrulama `npm run brain:check`). İşe başlarken uygun aksiyon dosyasını oku, bitince `writes` listesini güncelle.
 - `electron-main.cjs` (ana süreç, pencere, IPC kaydı) ve `electron-preload.cjs` (köprü) **kökte**; modüller `electron/<konu>/` altında (yeni modül = doğru konu klasörü, `package.json` `build.files` glob'u `electron/**/*.cjs` kapsar, listeye elle ekleme yok; `scripts/tests/electron-layout.test.cjs` denetler):
   - `ai/` (AI motoru + ajan araçları, commit, arama) · `git/` (git, blok sahneleme, GitHub, .gitignore) · `mcp/` (MCP istemci, host, OAuth, depo) · `remote/` (SSH/SFTP)
-  - `terminal/` (boru terminali, PTY, bağlantı noktaları) · `dev/` (hata ayıklayıcı, LSP, test çalıştırma) · `workspace/` (arama, yerel geçmiş, snippet, metin tamponu, önizleme, eklenti mağazası/Open VSX)
-  - `security/` (yol doğrulama, sırlar, gizli dosyalar, güven, ağ koruması) · `app/` (güncelleme, analitik, yerel çökme günlüğü)
+  - `terminal/` (boru terminali, PTY, bağlantı noktaları) · `dev/` (hata ayıklayıcı, LSP, test çalıştırma) · `workspace/` (dosya sistemi IPC `fs-ipc.cjs`, arama, yerel geçmiş, snippet, metin tamponu, önizleme, eklenti mağazası/Open VSX)
+  - `security/` (yol doğrulama, sırlar, gizli dosyalar, güven, ağ koruması) · `app/` (Ajanlar penceresi `agent-window.cjs`, güncelleme, analitik, yerel çökme günlüğü)
   - ayrıntı: `docs/brain/actions/ai-assistant.md`, `extensions.md`, `search-palette.md`
 - **Obsidian:** depo kökü Obsidian kasasıdır (`.obsidian/`, kurulum ve kurallar `docs/brain/actions/obsidian.md`, denetim `npm run obsidian:check`). Aynı adlı md dosyaları yol nitelikli `[[klasör/ad|ad]]` ile bağlanır.
 - `src/App.tsx` — kabuk, durum yönetimi

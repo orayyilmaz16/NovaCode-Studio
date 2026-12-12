@@ -157,6 +157,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 12.12.2026: 12.12.2026: Güven penceresinde varsayılan Kısıtlı modda aç (Güvenli), seçim localStorage nova.trust.restricted ile hatırlanır; Ayarlar → Güven ve rıza → Açık klasör (Güven / Kısıtlı moda al, trust:restrict). Testler: trust.test (restrict IPC), trust-dialog.test (odak, erişim listesi, hatırlama). Ana süreç değişti: electron:dev yeniden başlatılmalı.
+- 12.12.2026: npm test artık scripts/run-tests.mjs (otomatik keşif, paralel, ~50 sn; npm test -- <süzgeç>, --serial). electron-main.cjs → electron/workspace/fs-ipc.cjs + electron/app/agent-window.cjs; electron/ai/ai.cjs → ai-tools/ai-provider/ai-prompts. 103/103 test, gerçek Electron açılışı (yalıtılmış profil) temiz. top-docs.mjs 'npm test' denetimindeki \b hatası düzeltildi. Ek: boot-check (paketli açılış, CI Windows), auto-commit konusu alanları söyler, TrustDialog SSR testi. Açık: boot-check macOS/Linux CI adımı, analitik ENDPOINT (kurucu alan adı), TrustDialog varsayılan odağı "Güven" düğmesinde (kurucu kararı).
 - 11.12.2026: / ve @ secici eklendi (ComposerPicker, composerPicker.ts). Acik: MCP istemleri ve kaynaklari (@) listelenmiyor; uygulamada elle denenmedi.
 - 11.12.2026: mcp-store.cjs: okunamayan sifreli dosya bos haritayla ezilmiyor, bozuksa .bak. Acik: kullanici ertesi gun oturum kaybi tekrarlarsa .bak varligina bak.
 - 11.12.2026: MCP OAuth: gecici hatada oturum silinmez; sure sunucuya bagli.
@@ -165,6 +167,4 @@ Kurallar:
 - 11.12.2026 (120): PR çakışmaları için `scripts/sync-main.mjs` (`npm run sync:main`) + `scripts/tests/sync-main.test.cjs` + `docs/brain/actions/merge-conflicts.md`; `.gitattributes` LOG.md `merge=union`. Geçici depoda gerçek birleşme testi geçti; gerçek #422 benzeri çakışmada elle DENENMEDİ. Stop hook bağlandı: `auto-commit.mjs` `mergeMainInto` çakışmada temiz ağaçta `sync-main` çalıştırır (autocommit testine denetim eklendi).
 - 11.12.2026 (119): CI kırığı (#423): `electron-hardening` testi `mcp:openTokenPage` içindeki `shell.openExternal` öncesinde https denetimi bulamadı; `isTokenPage` izin listesi korunarak çağrı öncesine açık `protocol !== 'https:'` denetimi eklendi (`electron/mcp/mcp.cjs`). `npm test` geçti. CodeQL: `token-guides.test.cjs` adres denetimi alt dizeden `new URL().hostname` eşitliğine çevrildi.
 - 10.12.2026 (118): Özelleştirmeler > MCP sunucuları satırı artık `McpDetail` ayrıntı ekranını açıyor (`CustomizationsWindow.tsx`). tsc geçti; arayüzde elle DENENMEDİ.
-- 10.12.2026 (118): MCP sunucu ayrıntı paneli: `McpDetail.tsx` (6 sekme: Genel/Araçlar/Kaynaklar/İstemler/Güvenlik/Günlük), `uiTextMcpDetail.ts` (8 dil), `mx-*` CSS; `McpSettings.tsx` kartı sadeleşti (anahtarlar Güvenlik sekmesine taşındı). tsc temiz.
-- 10.12.2026 (117): Supabase OAuth girişi tamamlanmıyordu → Supabase belirteç (sbp_) bağlayıcısı yapıldı (`connectorCatalog.ts`). Eski kayıt için kaldır + yeniden bağla gerekir. tsc + 4 test geçti; gerçek belirteçle DENENMEDİ. Açık: OAuth hata kodu (`mcp:login` → `error`) arayüzde hâlâ genel mesaja düşüyor.
 <!-- durum:end -->

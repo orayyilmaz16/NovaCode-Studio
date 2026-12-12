@@ -89,7 +89,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 - **Eklentiler:** Open VSX mağazası; yalnız **renk temaları** (kod çalıştıran eklenti desteklenmez). Yükle, güncelle, kaldır (`Ctrl+Shift+X`).
 
 ### Güvenlik, güncelleme ve ayarlar
-- **Güven ve kısıtlı mod:** güvenmediğin klasör kısıtlı açılır (LSP ve hata ayıklayıcı kapalı, git salt okunur). Güven ve rızalar Ayarlar → Güven ve rıza'dan geri alınır.
+- **Güven ve kısıtlı mod:** güvenmediğin klasör kısıtlı açılır (LSP ve hata ayıklayıcı kapalı, git salt okunur). İlk açılışta sorar; varsayılan seçim "Kısıtlı modda aç (Güvenli)", seçim hatırlanır. Açık klasör Ayarlar → Güven ve rıza'dan güvenilir yapılır ya da kısıtlı moda alınır; güven ve rızalar oradan geri alınır.
 - **Güncelleme:** GitHub Releases üzerinden, indirme yüzdesi ve sürüm notlarıyla. Açılışta denetim açık, otomatik indirme kapalı, kurulum onayınla: "İndir ve güncelle" sihirbazsız, çubuk dolunca arka planda kurar ve editörü yeni sürümle açar; ilk açılışta "Yenilikler" penceresi sürüm notlarını gösterir (notlar uygulamanın içindedir, ağ isteği yok).
 - **Çökme günlüğü:** Ayarlar → Hakkında'da yerel çökme kaydını görürsün; hata bildirirken kopyalayıp paylaşabilir ya da silebilirsin.
 - **Ayarlar** (`Ctrl+,`): arama ve canlı önizlemeli tam sayfa. Kategoriler: Görünüm, Editör, Dosyalar, Çalıştır, Terminal, Git, Eklentiler, MCP, Yapay Zekâ, Ortak düzenleme, Güven ve rıza, Kısayollar, Hakkında/yedek (ayarları JSON olarak dışa/içe aktar). Tam liste şemadan üretilir: [`docs/brain/STATE.md`](docs/brain/STATE.md).

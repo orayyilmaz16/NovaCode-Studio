@@ -22,7 +22,7 @@ Full notice: `PRIVACY.md` in the repository.
 ## Security model
 - `contextIsolation` and `sandbox` are on; no Node access in the renderer.
 - IPC input and file paths are validated in the main process.
-- An untrusted folder opens in restricted mode.
+- An untrusted folder opens in restricted mode. The first time you open a folder the app asks; the default (Enter) is **Open in restricted mode (Safe)**. The dialog shows what stays available in restricted mode (editing, search, git status, AI chat with approval) and what is off (language servers, debugger, tasks, git writes, the agent's unattended commands). Your choice is remembered, so the same folder does not ask again. Later you can trust it from the **Restricted mode** badge in the status bar or from **Settings → Trust and consent → Open folder**, or remove trust with **Switch to restricted mode**. The remembered choice stays on this device only.
 - In a remote workspace, a changed server fingerprint rejects the connection.
 - Collaborative editing requires `wss://`; the server runs on your own machine.
 - Collaborative editing requires GitHub sign-in: without it, it does not connect. The GitHub access token never reaches the interface; the app sends it once, and only to the server you entered when that server is in GitHub mode. The server only has GitHub verify it, never stores it, and issues a 12-hour session. You must trust the server operator.

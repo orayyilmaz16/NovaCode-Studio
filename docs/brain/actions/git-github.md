@@ -10,7 +10,7 @@ triggers: ["git", "github", "commit", "pull", "push", "pr", "sync", "fetch"]
 ## Dosyalar
 - `electron/git/git.cjs` — durum, sahneleme, commit, dallar, geçmiş, eşzamanlama, `init`.
 - `electron/git/github.cjs` — Device Flow girişi, token saklama, repo bilgisi, PR, depo yayınlama.
-- `electron-main.cjs` — `runGitCommand` (tek giriş noktası), izleyiciler (`fs:watch-change`, `git:changed`).
+- `electron-main.cjs` — `runGitCommand` (tek giriş noktası). İzleyiciler (`fs:watch-change`, `git:changed`): `electron/workspace/fs-ipc.cjs` `startFileWatcher`.
 - Arayüz: `src/components/GitPanel.tsx`, `GithubAccount.tsx`, `src/services/useGithubAuth.ts`.
 
 ## Değişmez kurallar

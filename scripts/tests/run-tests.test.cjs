@@ -1,0 +1,41 @@
+// scripts/run-tests.mjs saf yardımcıları: argüman ayrıştırma, test seçimi, havuz, çıktı kısaltma.
+const assert = require('assert');
+const path = require('path');
+const { pathToFileURL } = require('url');
+
+const ok = (c, m) => { assert.ok(c, m); console.log('ok   ' + m); };
+
+(async () => {
+  const r = await import(pathToFileURL(path.join(__dirname, '..', 'run-tests.mjs')).href);
+
+  const d = r.parseArgs([], 4);
+  ok(d.jobs === 3 && d.filters.length === 0 && !d.verbose && !d.list, 'varsayılan: cpu-1 iş, filtre yok');
+  ok(r.parseArgs([], 1).jobs === 1, 'tek çekirdekte en az 1 iş');
+  ok(r.parseArgs([], 64).jobs === 8, 'iş sayısı 8 ile sınırlı');
+  ok(r.parseArgs(['--serial'], 8).jobs === 1, '--serial sıralı çalıştırır');
+  ok(r.parseArgs(['-j', '2', 'Git', 'mcp'], 8).jobs === 2, '-j iş sayısını ayarlar');
+  ok(r.parseArgs(['Git', 'mcp']).filters.join() === 'git,mcp', 'filtreler küçük harfe çevrilir');
+  ok(r.parseArgs(['--timeout', '5']).timeoutMs === 5000, '--timeout saniye alır');
+  assert.throws(() => r.parseArgs(['-j', '0'])); console.log('ok   -j 0 reddedilir');
+  assert.throws(() => r.parseArgs(['-j'])); console.log('ok   değersiz -j reddedilir');
+  assert.throws(() => r.parseArgs(['--bilinmeyen'])); console.log('ok   bilinmeyen seçenek reddedilir');
+
+  const files = ['b.test.cjs', 'a.test.cjs', 'fixtures', 'mcp-mock-server.cjs', 'c.test.mjs', 'git-x.test.cjs'];
+  ok(r.selectTests(files).join() === 'a.test.cjs,b.test.cjs,c.test.mjs,git-x.test.cjs', 'yalnız *.test dosyaları, sıralı');
+  ok(r.selectTests(files, ['git']).join() === 'git-x.test.cjs', 'filtre ada göre seçer');
+  ok(r.selectTests(files, ['zzz']).length === 0, 'eşleşmeyen filtre boş döner');
+
+  ok(r.tailLines('a\nb\nc\n', 5) === 'a\nb\nc', 'kısa çıktı olduğu gibi kalır');
+  const t = r.tailLines('1\n2\n3\n4\n5', 2);
+  ok(t.endsWith('4\n5') && t.includes('3 satır kısaltıldı'), 'uzun çıktı sondan kısaltılır');
+
+  let live = 0, peak = 0;
+  const res = await r.runPool([1, 2, 3, 4, 5, 6], 2, async (x) => {
+    live++; peak = Math.max(peak, live);
+    await new Promise((s) => setTimeout(s, 5));
+    live--; return x * 10;
+  });
+  ok(res.join() === '10,20,30,40,50,60', 'havuz sırayı korur');
+  ok(peak === 2, 'havuz eşzamanlılık sınırına uyar');
+  ok((await r.runPool([], 4, async () => 1)).length === 0, 'boş liste');
+})().catch((e) => { console.error(e); process.exit(1); });
