@@ -253,3 +253,12 @@ Agent Window sağ yan çubuk (08.12.2026): editör etkinlik çubuğu gibi; simge
 
 ## Bağlayıcılar ve eklentiler simgesi (09.12.2026)
 Lucide `Plug` yerine özgün çizim `src/components/ConnectorsIcon.tsx` (uygulama karesi + bağlı eklenti parçası, tek renk, düz çizgi). Yan gezinmede ve pencere başlığında (indigo tile) kullanılır; hizmet logoları resmi marka olarak kalır.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[i18n]] · [[settings]] · [[motion]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]]
+- **İlgili notlar:** [[src/assets/brands/README|src/assets/brands/README]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -226,3 +226,12 @@ Güncelleme (08.12.2026): sol şeritte Ayarlar'ın altında "Daha fazla" açıl�
 ## / ve @ seçici (11.12.2026)
 **Güncelleme 12.12.2026 (kurucu isteği):** `/` = komutlar + bağlı (`isMcpLinked`) MCP sunucularının araçları, sunucu başına grup (`buildPickGroups`, başlıkta `McpBrandMark` logo/baş harf, araç sayısı; `/sunucu/sorgu` daraltır, sorgusuz sunucunun kendi araç sırası, en çok 80 araç). Araç seçilince `@sunucu/araç` yazılır (ipucu mantığı aynı). `@` = **eklentiler** (bağlı MCP sunucuları, `kind:'server'`) + dosyalar; `@sunucu/` o sunucunun araçlarına iner; `@sunucu` bahsetmesi modele `mcp__sunucu__*` ipucu verir. Araç işaretleri: yıkıcı (uyarı), salt okunur (göz). Durmuş ya da girişsiz sunucular listelenmez. Test: `mcp-diagnose.test.cjs`.
 Sohbet girişi (Ajan penceresi ve panel aynı `AIAssistant.tsx`): `/` yalnız girişin başında komut (yerleşik + `.nova/commands`), `@` boşluktan sonra dosya (`search:files`, yalnız yol, ilk 5000) ve hazır MCP sunucularının araçları (`@sunucu/araç`). Mantık `src/services/composerPicker.ts` (saf; test `composer-picker.test.cjs`), görünüm + veri `ComposerPicker.tsx`. Klavye: ↑↓ gez, Enter/Tab ekle, Esc kapat; komut tam yazılıysa Enter gönderir. Gönderirken bilinen `@` bahsetmeleri modele `[Referenced files…|use these tools…]` ipucu olarak eklenir (görünen ileti değişmez, dosya içeriği gitmez; veri yerel Ollama'dan çıkmaz). Açık: MCP istemleri (`prompts`) henüz listelenmiyor, `aiPickGroupPrompt` anahtarı bunun için hazır.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
+- **Kullanıcı belgesi:** [[Yapay-Zeka-Asistani]] · [[docs/wiki/AI-Assistant|AI-Assistant]] · [[Yerel-Yapay-Zeka]] · [[Local-AI]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

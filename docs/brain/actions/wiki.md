@@ -25,3 +25,12 @@ Kaynak gerçek **`docs/wiki/`** klasörüdür (sürüm kontrolünde, PR ile ince
 - Gereksinim: repoda Wiki özelliği açık ve en az bir sayfa var (ilk kurulum 06.12.2026'da yapıldı).
 - Geri dönüş: wiki deposunda `git revert <sha>` ya da kaynakta düzeltip main'e gönder.
 - Otomasyon zinciri: kod değişir → Stop hook [[doc-sync]] wiki + AGENT.md + beyin kapısını denetler → auto-commit/PR → main → `wiki-sync.yml` yayınlar.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[PROJECT]] · [[security-kvkk]]
+- **Yazar:** [[DECISIONS]] · [[CHANGELOG]]
+- **Kullanıcı belgesi:** [[Home]] · [[Home-EN]] · [[SSS]] · [[FAQ]] · [[_Sidebar]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

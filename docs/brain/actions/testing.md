@@ -84,3 +84,12 @@ Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp öz
 
 ## Agent Window testleri (07.12.2026)
 `scripts/tests/agent-window.test.cjs`: ayrı pencere, IPC beyaz listesi, simge dosyaları, eklenti bütçesi, sabit "Agent Window" adı denetlenir.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[STATE]]
+- **Yazar:** [[AGENT]]
+- **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

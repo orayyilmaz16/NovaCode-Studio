@@ -27,3 +27,11 @@ Baştaki alanlar: `action`, `purpose`, `reads`, `writes`, `triggers`. Gövde: ö
 
 ## Kontrol
 `npm run brain:check` — hata varsa düzelt; `npm run brain` — [[STATE]]'i yeniden üret.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[AGENT]] · [[STATE]]
+- **Yazar:** [[BRAIN]] · [[STATE]] · [[DECISIONS]] · [[AGENT]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

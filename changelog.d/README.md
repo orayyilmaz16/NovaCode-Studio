@@ -19,3 +19,15 @@ Dosya biçimi (`<zaman>-<ad>.md`):
 ```
 
 Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm hazırlanırken (`scripts/release.mjs prepare`) parçalar `CHANGELOG.md`'deki yayımlanmamış maddelerle birleşir ve **silinir**. Kural: `docs/brain/actions/versioning.md`.
+
+<!-- vault:index:start -->
+## Parçalar (otomatik)
+
+- [[20261212-085512-wiki-dil-gecisi-115f|docs · Wiki'de dil geçişi]] → [[wiki]] · [[i18n]] · [[motion]]
+- [[20261212-084313-mcp-secici-ve-kenar-ayrinti-3c95|feat · MCP araçları ve eklentileri sohbette]] → [[mcp]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[extensions]]
+- [[20261212-082822-guven-varsayilan-kisitli-48a2|security · Klasör güveni varsayılanı güvenli]] → [[settings]]
+- [[20261212-082028-ic-yapi-ve-acilis-denetimi-7ca0|improve · İç yapı ve güvenilirlik]] → [[versioning]] · [[release]] · [[updates]]
+- [[20261211-084711-sohbet-slash-at-secici-425c|feat · Sohbette / ve @ seçici]] → [[mcp]] · [[search-palette]]
+
+Bağlam: [[MAP]]
+<!-- vault:index:end -->

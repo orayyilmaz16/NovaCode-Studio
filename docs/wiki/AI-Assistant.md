@@ -74,3 +74,8 @@ The **…** menu in the Agent Window terminal toolbar: scroll to previous/next c
 
 ## Connectors
 The **Connectors & Plugins** window (opened from the Agent Window's left nav; a separate window with a blurred backdrop) connects the agent live to real apps (GitHub, Linear, Notion, Sentry, Supabase, Figma, Stripe and more) through their official remote MCP servers. Search, pick a category, click a card to read about it, press **Connect**; sign-in opens in your browser, and "Connected" is not shown until you are signed in (a **Sign in** button appears instead). Tools that change data ask for your approval every time, and **Disconnect** removes access. The **Plugins** tab reads Claude-compatible marketplaces on GitHub live (the official one by default; you can add your own `owner/repo` marketplace); only a plugin's remote (https) servers are added, local commands and secret-bearing ones are skipped. Reading a marketplace and plugin logos (the repo's GitHub avatar) are requested anonymously, but your IP is visible to GitHub (outside Türkiye); while connected, tool calls and replies go to that service (possibly abroad).
+
+<!-- vault:lang:start -->
+---
+🌐 [Türkçe](Yapay-Zeka-Asistani)
+<!-- vault:lang:end -->

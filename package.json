@@ -13,6 +13,8 @@
   "scripts": {
     "dev": "vite",
     "obsidian:check": "node scripts/obsidian-check.mjs",
+    "vault": "node scripts/vault.mjs",
+    "vault:check": "node scripts/vault.mjs --check",
     "repo:meta": "node scripts/repo-meta.mjs",
     "repo:meta:check": "node scripts/repo-meta.mjs --check",
     "build": "vite build",

@@ -62,3 +62,12 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 **Sürükleme alanı (07.12.2026):** Palet perde ve paneli `app-no-drag` taşır; başlık çubuğunun `app-drag` bölgesi üstüne bindiği için aksi halde X/tıklama yutulur.
 
 **Sürükleme (düzeltme, 07.12.2026):** `app-no-drag` tek başına yetmedi; palet ve LayoutMenu açıkken `<html data-overlay-open>` konur, `:root[data-overlay-open] .app-drag` no-drag olur. Yeni üst katman başlığa biniyorsa aynısını yap.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[i18n]] · [[settings]]
+- **Yazar:** [[CHANGELOG]] · [[STATE]]
+- **Kullanıcı belgesi:** [[Kisayollar]] · [[Shortcuts]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

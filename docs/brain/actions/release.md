@@ -31,3 +31,13 @@ Actions → *Eski sürümlere macOS ve Linux paketi ekle* elle çalıştırılı
 
 ## Bilinen tuzak: boş CSC_LINK
 Secret tanımsızken `CSC_LINK` boş string olarak gelir ve electron-builder (macOS) "not a file" ile düşer. `ci-cd.yml` build adımı boşsa `CSC_LINK`/`CSC_KEY_PASSWORD`'ü `unset` eder (26.11.2026, v1.9.0 macOS hatası).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[CHANGELOG]] · [[ci-cd]] · [[versioning]]
+- **Yazar:** [[CHANGELOG]] · [[AGENT]] · [[DECISIONS]]
+- **İlgili notlar:** [[SKILL|nova-release becerisi]]
+- **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

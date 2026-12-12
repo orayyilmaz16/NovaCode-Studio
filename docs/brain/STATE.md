@@ -13,6 +13,8 @@
 |---|---|
 | `dev` | `vite` |
 | `obsidian:check` | `node scripts/obsidian-check.mjs` |
+| `vault` | `node scripts/vault.mjs` |
+| `vault:check` | `node scripts/vault.mjs --check` |
 | `repo:meta` | `node scripts/repo-meta.mjs` |
 | `repo:meta:check` | `node scripts/repo-meta.mjs --check` |
 | `build` | `vite build` |
@@ -323,7 +325,7 @@
 | `scripts/autopilot-lib.mjs` | 278 |
 | `scripts/backfill-overlay.mjs` | 19 |
 | `scripts/boot-check.cjs` | 95 |
-| `scripts/brain.mjs` | 352 |
+| `scripts/brain.mjs` | 367 |
 | `scripts/changelog-add.mjs` | 24 |
 | `scripts/changelog-lib.mjs` | 56 |
 | `scripts/check-bundle.mjs` | 39 |
@@ -334,7 +336,7 @@
 | `scripts/dep-update.mjs` | 233 |
 | `scripts/doc-sync.mjs` | 216 |
 | `scripts/docker-docs.mjs` | 93 |
-| `scripts/durum-add.mjs` | 23 |
+| `scripts/durum-add.mjs` | 24 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
 | `scripts/make-icons.cjs` | 29 |
@@ -354,6 +356,8 @@
 | `scripts/top-docs.mjs` | 156 |
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
+| `scripts/vault-lib.mjs` | 184 |
+| `scripts/vault.mjs` | 301 |
 
 ### Testler
 | Dosya | Satır |
@@ -465,6 +469,7 @@
 | `scripts/tests/trust-dialog.test.cjs` | 135 |
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
+| `scripts/tests/vault.test.cjs` | 155 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 
 ### Sunucu
@@ -735,6 +740,7 @@
 | [[DECISIONS]] | `docs/brain/DECISIONS.md` | Karar günlüğü |
 | [[DOCKER]] | `docs/brain/DOCKER.md` | Docker (otomatik üretilir) |
 | [[LOG]] | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |
+| [[MAP]] | `docs/brain/MAP.md` | Kasa haritası |
 | [[PROJECT]] | `docs/brain/PROJECT.md` | Proje: NovaCode Studio |
 | [[CHARTERS]] | `docs/brain/qa/CHARTERS.md` | Keşif test oturumları (charter) |
 | [[QA]] | `docs/brain/qa/QA.md` | QA altyapısı |

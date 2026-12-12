@@ -95,7 +95,7 @@ function assess(files) {
       need.push(`ilgili aksiyon dosyasını güncelle (${targets.length ? targets.join(", ") : "docs/brain/actions/*"}) ve karar varsa docs/brain/DECISIONS.md'ye tarihli kayıt ekle`);
     }
     // AGENT.md "Durum" (devir notu): kod değişen her turda güncellenir (tek engelleme)
-    if (!docs.includes("AGENT.md") && !docs.some((f) => /^durum\.d\//.test(f))) need.push("AGENT.md Durum notu → `npm run durum:add -- --slug <ad> --text \"...\"` (durum.d/ parçası; AGENT.md Durum bloğunu docs:sync basar)");
+    if (!docs.includes("AGENT.md") && !docs.some((f) => /^durum\.d\//.test(f) && !/\/README\.md$/i.test(f))) need.push("AGENT.md Durum notu → `npm run durum:add -- --slug <ad> --text \"...\"` (durum.d/ parçası; AGENT.md Durum bloğunu docs:sync basar)");
     if (code.some(isUi) && !hasChangelog) need.push("Sürüm notu → `npm run changelog:add -- --tag <feat|fix|improve|...> --slug <ad> --tr \"...\" --en \"...\"` (changelog.d/ parçası; ya da CHANGELOG.md `Unreleased` tr+en; kullanıcıya görünen değişiklik)");
   }
   // README kapısı: bu turda CHANGELOG'a [feat]/[breaking]/[security] maddesi eklendiyse README.md de değişmeli (özellik anlatısı çürümesin).

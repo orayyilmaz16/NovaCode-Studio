@@ -34,3 +34,11 @@ Sunucu `textDocumentSync` türüne göre artımlı `didChange` (`lsp:start` sonu
 
 ## Denetim düzeltmeleri, ikinci dalga (17.11.2026)
 Güvenilmeyen klasörde `lsp:start` `trust-required` döner, `lsp:status` `restricted: true`. Arayüzde ayrı "kısıtlı" durum metni yok (açık iş).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -159,3 +159,12 @@ Yeni issue'ları Project'e otomatik eklemek için bir workflow gerekir; `PROJECT
 
 ## Durum (AGENT'a yazılır)
 Süreç ve md altyapısı yazıldı. Project alanları, sütunlar ve otomasyonlar bekliyor (token kapsamı). Açık kararlar Bölüm 11'de.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[BACKLOG]] · [[testing]] · [[QA]]
+- **Yazar:** [[QA]] · [[SMOKE]] · [[CHARTERS]] · [[SPRINTS]] · [[DECISIONS]] · [[AGENT]]
+- **İlgili notlar:** [[pull_request_template|PR şablonu]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

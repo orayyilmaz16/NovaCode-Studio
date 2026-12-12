@@ -143,3 +143,11 @@ Secret'lar repoya kod olarak yazılmaz. Değer yapıştırmak için:
 - Sprint raporu: milestone açıklaması.
 - Proje durumu: Projects #2 kartının Status alanı.
 - Düzeltme: `auto-fix` koşusu ve açılan PR.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[qa-agile]] · [[ci-cd]] · [[monitoring]] · [[testing]] · [[doc-sync]] · [[QA]]
+- **Yazar:** [[qa-agile]] · [[QA]] · [[SPRINTS]] · [[DECISIONS]] · [[AGENT]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

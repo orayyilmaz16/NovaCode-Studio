@@ -110,3 +110,13 @@ Bağlı sayılma: `isLinked` = durum `ready` VE (OAuth yok / `signedIn` / belirt
 
 - 11.12.2026: OAuth yenilemesi (`mcp-oauth.cjs` `refresh`) yalnız invalid_grant/invalid_client/unauthorized_client/invalid_token ile kaydı siler; ağ/5xx hatasında kayıt kalır. Oturum süresi (ör. 30 gün) sunucunun refresh token ömrüne bağlıdır, istemci uzatamaz.
 - 11.12.2026: `mcp-store.cjs` okuma hatasında boş haritayı diske yazmaz (eski hata: geçici safeStorage/çözme hatası sonraki yazımda tüm oturumları siliyordu); bozuk dosya `.bak` olarak yedeklenir.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[settings]] · [[i18n]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[testing]]
+- **İlgili notlar:** [[src/assets/brands/README|src/assets/brands/README]]
+- **Kullanıcı belgesi:** [[Yapay-Zeka-Asistani]] · [[docs/wiki/AI-Assistant|AI-Assistant]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

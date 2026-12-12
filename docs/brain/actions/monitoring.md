@@ -59,3 +59,11 @@ Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). De
 
 ## Önceliklendirme (06.12.2026)
 `health-monitor.yml` ölçümden sonra `scripts/triage.mjs` çalıştırır: sağlık bulguları ve statik denetim temel çizgisi tek sıralı, skorlu listeye girer; önceki koşuya göre yeni/kalıcı/kötüleşti/giderildi işaretlenir. Çıktı Actions özetinde ve `health-report` artifact'ındadır; issue gövdesi değişmez. Skor kuralları ve gizlilik: [[qa-automation]].
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]] · [[security-kvkk]]
+- **Yazar:** [[DECISIONS]] · [[AGENT]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

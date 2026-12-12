@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 12.12.2026 11:58 · auto/20261211-084744
+<!-- sig:c2NyaXB0cy9icmFpbi5tanMsc2NyaXB0cy9kb2Mt -->
+- Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (6): `scripts/brain.mjs`, `scripts/doc-sync.mjs`, `scripts/durum-add.mjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`, `scripts/vault.mjs`
+- Belge (68): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md`, `docs/brain/actions/audit.md` … (+60)
+- Durum: ✓ belgelendi
+
 ## 12.12.2026 11:46 · auto/20261211-084744
 <!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
 - Alan: [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/testing|testing]]
@@ -273,12 +280,5 @@
 <!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvQXBwLnRzeCxz -->
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (6): `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AgentRepoPane.tsx`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/components/AgentCommitBar.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:13 · fix/agent-window-hide-dock
-<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (9): `electron-preload.cjs`, `electron/git/github.cjs`, `scripts/tests/github.test.cjs`, `src/AgentApp.tsx`, `src/components/AgentGithub.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/types.ts`, `src/components/AgentRepoPane.tsx`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
 - Durum: ✓ belgelendi

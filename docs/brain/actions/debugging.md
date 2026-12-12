@@ -44,3 +44,12 @@ Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `tr
 - İzleme: `dbg:evaluate` `watch:true` ile `throwOnSideEffect` kullanır; liste `nova.debug.watches` (en çok 20 ifade, 200 karakter). Duraklayınca yenilenir.
 - YZ açıklaması: `ai:explain` (yerel Ollama, loopback; bağlam `scrubSecrets`, 6000 karakter, saklanmaz, yurt dışı aktarım yok). Bağlam: `src/services/debugAi.ts`; arayüz: `AiExplain.tsx` (debug paneli + başarısız testler).
 - Test: `scripts/tests/debug-ai.test.cjs`.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
+- **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

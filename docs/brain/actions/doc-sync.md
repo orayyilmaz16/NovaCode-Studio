@@ -54,3 +54,11 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 - **Wiki:** bu turda `CHANGELOG.md`'ye `[feat]`, `[breaking]` ya da `[security]` maddesi eklendiyse ve `docs/wiki/` altında hiçbir dosya değişmediyse tek sefer engeller. `[fix]`/`[improve]`/`[docs]` tetiklemez; wiki etkilenmiyorsa dokunma, ikinci bitirişte geçilir.
 - `docs/wiki/*.md` değişiklikleri belge sayılır (günlükte "Belge" listesinde görünür).
 - Yayın hook'ta değil bulutta: `.github/workflows/wiki-sync.yml` ([[wiki]]).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[BRAIN]] · [[brain-maintenance]]
+- **Yazar:** [[DECISIONS]] · [[AGENT]] · [[LOG]] · [[PROJECT]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

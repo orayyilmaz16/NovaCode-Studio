@@ -53,3 +53,12 @@ Silme önce çöp kutusuna (`shell.trashItem`); başarısızsa onayla kalıcı s
 
 ## Geliştirme modunda donma (04.12.2026)
 Belirti: `npm run electron:dev` ile IDE açıkken (özellikle NovaCode-Studio klasörü açıkken) dosyalar değişince takılma. Depoda `.claude/worktrees` (ajan çalışma ağaçları, ~3.400 dosya, kaynak ağacından fazla) var; Vite'ın izleyicisi ve ana süreç izleyicisi bunları da izliyordu. Önlem: `vite.config.ts` `server.watch.ignored` (`.claude`, `.venv`, `dist`, `release`, `health-out`, `docs`, `scripts`, `*.md`), `electron-main.cjs` izleyicisi `.claude/worktrees` yolunu atlar (`isAgentWorktree`). **Not:** neden ölçülerek kanıtlanmadı (çalışan uygulamada profil alınmadı); donma sürerse DevTools Performance kaydı al.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]] · [[ui-design]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
+- **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

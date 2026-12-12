@@ -8,7 +8,8 @@ import { DURUM_DIR, DURUM_KEEP } from "./changelog-lib.mjs";
 
 const a = process.argv.slice(2);
 const val = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
-const text = (val("--text") || "").trim();
+// Metin zaten "GG.AA.YYYY:" ile başlıyorsa tarih ikinci kez eklenmez (eskiden "12.12.2026: 12.12.2026: …" oluyordu)
+const text = (val("--text") || "").trim().replace(/^\d{2}\.\d{2}\.\d{4}:\s*/, "");
 if (!text) { console.error('Kullanım: npm run durum:add -- --slug <ad> --text "not"'); process.exit(1); }
 const slug = (val("--slug") || "not").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "not";
 const now = new Date();

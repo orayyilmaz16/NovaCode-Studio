@@ -110,3 +110,11 @@ Editör sütunu `flex-col`; sekme çubuğu (`h-[38px]`) ve yol çubuğu (`h-[22p
 - `cn-*` (09.12.2026): Bağlayıcılar sayfası. `cn-card` (`cnCardIn`, opacity+translateY 8 px+scale, `--dur-slow`, gecikme `--i × --stagger / 2`, `--i` ≤ 14), `cn-pane` (sekme geçişi, `--dur-base`, RTL aynalı), `cn-chip` (`data-active`), `cn-tab` (altı çizgi `scaleX`, `--dur-base`). Kartlar `motion-card` hover kalkışını kullanır.
 
 - `mx-*` (10.12.2026): MCP sunucu ayrıntı paneli (`McpDetail.tsx`, Ayarlar → MCP). Panel `rail-collapse` ile kayarak açılır/kapanır (kapanınca 320 ms sonra bileşen kaldırılır); sekmeler `cn-tab` + `cn-pane`, satırlar `aw-in` (`--i` ≤ 10), araç/istem kartları `mx-tool` (`rail-collapse` ile ayrıntı, `mx-chev` döner), sayaç kartı `mx-stat` (hover kalkışı), `mx-switch`+`mx-thumb` (`--ease-spring`, RTL aynalı), `mx-kind`/`mx-badge` (yeşil=salt okunur, sarı=onay ister, kırmızı=geri alınamaz). Yalnız transform/opacity/renk; azaltılmış hareket kapatır.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[ui-design]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

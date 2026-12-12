@@ -26,3 +26,12 @@ Bağlantı açma yalnız gerçek tıklamadan (`isTrusted`), 1,5 sn hız sınırl
 
 ## Denetim düzeltmeleri, ikinci dalga (17.11.2026)
 Önizleme içeriği `preview:put` ile ana süreçte kısa ömürlü (128 bit rastgele kimlik, en çok 16 kayıt, 1 saat, 8 MB) bellek deposuna konur ve `nova-preview://<kimlik>/` ile sunulur; `preview:drop` siler. Yanıt başlıkları: gevşek önizleme CSP'si, `no-store`, `nosniff`, `no-referrer`. Yalnız `localhost` ve `127.0.0.1` URL kipi (`[::1]` CSP'de geçersiz olduğu için kalktı). Electron dışında eski `srcDoc` yoluna düşer (yalnız salt tarayıcı dev). Test: `preview-csp.test.cjs`.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[settings]] · [[i18n]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
+- **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

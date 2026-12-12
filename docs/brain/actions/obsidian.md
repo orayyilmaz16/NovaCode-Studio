@@ -31,8 +31,34 @@ Git'e girmeyenler (`.gitignore`): `workspace*.json` (pencere düzeni), `cache`, 
 - **Obsidian Git eklentisini kurma:** commit/push zaten Stop hook'u (`scripts/auto-commit.mjs`) ile otomatiktir; ikisi çakışır. Obsidian'da yaptığın `.md` değişikliği bir sonraki Claude turu sonunda otomatik commit'e girer (belge kuralları aynı).
 - **Wiki** (`docs/wiki/`) kasadadır; TR/EN çift sayfa aynı adlı olduğundan bağlantılar yol nitelikli wikilink olarak yazılır.
 
+## Bağlantı sistemi (12.12.2026, kurucu isteği)
+Amaç: kasadaki **her** not tek, bağlı bir grafikte olsun ve yeni not kendiliğinden bağlansın. Üretici `scripts/vault.mjs` (saf grafik kütüphanesi `scripts/vault-lib.mjs`; Obsidian çözümüne uyar: wikilink, markdown bağlantısı, göreli yol, uzantısız ad, `%20`; kod, satır içi kod ve HTML yorumu sayılmaz). `npm run brain` (dolayısıyla Stop hook) her turda çalıştırır; yalnız değişen dosyayı yazar, Obsidian gereksiz yeniden indekslemez (~0,5 sn).
+
+| Üretilen | Yer | İçerik |
+|---|---|---|
+| Kasa haritası | [[MAP]] (tümü üretilir) | Beyin, kök belgeler, wiki TR/EN, sürümler (son 3 + [[VERSIONS]]), devir ve sürüm notu dizinleri; **haritadan erişilemeyen not "Diğer notlar" altına kendiliğinden düşer** |
+| Aksiyon bağlantıları | her `actions/*.md` sonunda `vault:links` | ön yazıdaki `reads`/`writes` gerçek bağlantı olur (büyük harf `AUDIT` rapor, küçük `audit` aksiyon), ilgili notlar (`ACTION_NOTES`: beceri, PR şablonu, sunucu README'leri), kullanıcı belgesi (`ACTION_WIKI`, TR+EN çiftiyle), harita |
+| Devir notu dizini | `durum.d/README.md` `vault:index` | yeniden eskiye `tarih · ad` → içeriği aksiyonun `triggers` sözcükleriyle eşleşen en çok 3 aksiyon |
+| Sürüm notu dizini | `changelog.d/README.md` `vault:index` | `etiket · başlık` → ilgili aksiyonlar |
+| Wiki dil geçişi | her çiftli wiki sayfasının sonunda `vault:lang` | `🌐 [English](Sayfa)` / `🌐 [Türkçe](Sayfa)`; GitHub wiki biçimi, yorum işaretleri wikide görünmez (`WIKI_PAIRS`) |
+| Grafik renkleri | `.obsidian/graph.json` | yalnız `colorGroups`, `search` (boş: her şey görünür), `showOrphans`, `hideUnresolved`, `showTags` yönetilir; yakınlaştırma/kuvvetler kullanıcıda kalır |
+
+Renkler (ilk eşleşen kazanır): harita beyaz · aksiyonlar mavi · QA pembe · beyin turuncu-sarı · wiki camgöbeği · sürüm notları gri · devir notları mor · sürüm notu parçaları turuncu · kök belgeler yeşil.
+
+**Kurallar:** `<!-- vault:* -->` bloklarına ve [[MAP]]'e elle yazma (sonraki turda ezilir); blok dışındaki metin serbest. Yeni wiki sayfası = `WIKI_PAIRS`'e TR/EN çifti; yeni aksiyonun kullanıcı sayfası varsa `ACTION_WIKI`. Durum notu metnine tarih yazma (`durum-add` ekler; yazılırsa artık ikinci kez eklenmez). Obsidian açıkken grafik ayarını kendi belleğinden geri yazabilir: renkler eski görünürse `npm run brain`, sonra Obsidian'da komut paleti → **Reload app without saving**.
+
+**Denetim (`brain:check`, CI):** üretilen bloklar güncel değilse, grafik birden çok parçaya bölünmüşse, yetim not, çözülemeyen ya da belirsiz bağlantı varsa hata; `graph.json` farkı ve "Diğer notlar"daki not uyarıdır. `npm run vault -- --stats` özet verir. Test: `scripts/tests/vault.test.cjs` (sahte kasada uçtan uca, idempotentlik, CRLF, gerçek depo tek parça).
+
 ## Denetim
 `npm run obsidian:check` (`scripts/obsidian-check.mjs`): çözülemeyen/belirsiz bağlantı, kapanmayan ön yazı, `.obsidian/app.json` kasa dışı listesi, `.gitignore` kişisel dosya satırları, git'te izlenen kişisel dosya. `brain:check` bağlantıları yol/takma ad biçimleriyle de doğrular. Test: `scripts/tests/obsidian.test.cjs` (geçici git deposunda bozuk durumları da dener).
 
 ## KVKK ve güvenlik
 Kasa tamamen yereldir; ağa gidilmez. Belgelerde kişisel veri, anahtar, token yoktur (kural: `<API_KEY>` yer tutucu). Obsidian Sync/Publish kapalıdır; açılırsa notlar Obsidian sunucularına (yurt dışı) gider, bunu açmadan önce karar günlüğüne yaz. Topluluk eklentileri kasanın tüm içeriğini okuyabilir: yalnız güvendiklerini kur. `.env`, anahtar dosyaları `.md` değildir ve kasada görünmez; yine de gizli bilgiyi `.md` dosyasına yazma.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[PROJECT]] · [[brain-maintenance]] · [[security-kvkk]]
+- **Yazar:** [[DECISIONS]] · [[STATE]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -74,3 +74,8 @@ Agent Window terminalinin araç çubuğundaki **…** menüsü: önceki/sonraki 
 
 ## Bağlayıcılar
 **Bağlayıcılar ve Eklentiler** penceresi (Agent Window'daki sol gezinmeden açılır, arka planı bulanık, ayrı pencere) ajanı gerçek uygulamalara (GitHub, Linear, Notion, Sentry, Supabase, Figma, Stripe ve diğerleri) resmi uzak MCP sunucuları üzerinden canlı bağlar. Ara, kategori seç, karta tıklayıp açıklamayı oku, **Bağlan**'a bas; giriş tarayıcında açılır; giriş yapmadıkça "Bağlandı" yazmaz, **Giriş yap** görünür. Veriyi değiştiren araçlar her seferinde onayını ister, **Bağlantıyı kes** erişimi kaldırır. **Eklentiler** sekmesi GitHub'daki Claude uyumlu pazaryerlerinden (varsayılan resmi pazaryeri; kendi `sahip/depo` pazaryerini de ekleyebilirsin) gerçek zamanlı okunur; eklentinin yalnız uzak (https) sunucuları eklenir, yerel komutlar ve gizli değer taşıyanlar atlanır. Pazaryeri okuması ve eklenti logoları (deponun GitHub avatarı) anonim istenir, IP'n GitHub'a görünür (yurt dışı); bağlıyken araç çağrıları ve yanıtları o hizmete gider (yurt dışında olabilir).
+
+<!-- vault:lang:start -->
+---
+🌐 [English](AI-Assistant)
+<!-- vault:lang:end -->

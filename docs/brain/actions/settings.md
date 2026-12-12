@@ -103,3 +103,12 @@ Her kategori özellik başına bölmelere ayrılır: şemada `group` (i18n anaht
 
 ## Gelişmiş ayar araması (04.12.2026)
 `services/settingsSearch.ts` (saf, testli): dizin sayfa açılışında bir kez kurulur (başlık, açıklama, camelCase kimlik kelimeleri, grup, kategori). `fold` uzunluğu koruyan katlamadır (küçük harf + aksan atma + ı/İ/ß…), böylece `<mark>` vurgu aralıkları özgün metne oturur. Her sorgu kelimesi eşleşmeli (VE); puan: başlık başı 100 > başlık kelime başı 80 > başlık içi 60 > kimlik 45 > grup/kategori 35 > açıklama 25/15 > sıralı harf (3+ harf) 8; tüm sorgu başlıkta aynen geçerse +30, kısa başlık hafif önde. `useDeferredValue` ile yazma takılmaz. Sonuçlar kategoriye göre kutulanır, üstte kategori filtre çipleri (sayaçlı), eşleşen kelimeler vurgulanır, ayarın grubu etiket olarak görünür. Kısayollar: `/` aramaya odaklanır, `Esc` temizler, `Enter` ilk sonucun kategorisini açıp satırı vurgular (`setFocus`). Koşula bağlı gizli ayarlar sonuçta çıkmaz. Test: `settings-search.test.cjs`.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[i18n]] · [[ui-design]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
+- **Kullanıcı belgesi:** [[Kisayollar]] · [[Shortcuts]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

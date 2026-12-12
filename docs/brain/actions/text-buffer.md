@@ -18,3 +18,12 @@ Satır aralığı değiştirme; onay önizlemesi (diff) gösterir; `riskyTouched
 
 ## Test
 `scripts/tests/textbuffer.test.cjs` (rastgele 60×120 düzenleme, saf modele karşı), `scripts/tests/ai-tools.test.cjs` (edit_lines, yol geçişi, güvenli komut izin listesi). `electron/workspace/textbuffer.cjs` `package.json` → `build.files` içinde. Bkz. [[testing]].
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
+- **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -46,3 +46,12 @@ Sağlık izleme: [[monitoring]]. Güvenlik denetimi: [[actions/audit|audit]].
 - 10.12.2026: İmleç etiketleri `collabCursorCss` (collabRoom.ts); ad regex ile doğrulanıp CSS content olur, renk gelen değerden değil sabit paletten. Ayar `collabShowName`.
 
 - 10.12.2026: Oturum akışı: `GET/POST /auth` (`sync-server.mjs`), ana süreç `github:collabProof` (token yalnız GitHub modundaki sunucuya, bir kez), imzalı 12 sa oturum (`NOVA_SYNC_SESSION_SECRET`), awareness ad doğrulaması (`sanitizeAwareness`). Test: `syncserver-github.test.cjs`.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[security-kvkk]] · [[monitoring]]
+- **Yazar:** [[DECISIONS]] · [[AGENT]]
+- **İlgili notlar:** [[server/deploy/README|server/deploy/README]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

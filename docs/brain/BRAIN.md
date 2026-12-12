@@ -11,6 +11,7 @@ Bu klasör, projeyi çalıştıran her ajanın (Claude Code, alt ajanlar, CI bot
 ## Bilgi haritası
 | Dosya | Ne tutar | Kim yazar |
 |---|---|---|
+| [[MAP]] | Kasa haritası: tüm katmanlar (beyin, kök belgeler, wiki TR/EN, sürümler, devir ve sürüm notu parçaları) tek girişte; Obsidian grafiğinin merkezi | `scripts/vault.mjs` (otomatik) |
 | [[PROJECT]] | Ürün, mimari, süreçler, veri akışları | Elle (mimari değişince) |
 | [[DECISIONS]] | Neden böyle yaptık (tarihli karar günlüğü) | Elle (karar alınınca) |
 | [[STATE]] | Sürüm, dosya haritası, IPC, i18n, CI | `scripts/brain.mjs` (otomatik) |
@@ -71,4 +72,5 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 - Yeni aksiyon = `docs/brain/actions/<ad>.md` + bu tabloya satır. Tutarlılığı `npm run brain:check` denetler.
 - **Her değişiklik belgelenir:** kod değişen tur, ilgili aksiyon/karar/CHANGELOG güncellenmeden bitmez; `Stop` hook denetler ([[doc-sync]]). [[LOG]] otomatik yazılır.
 - [[STATE]] elle düzenlenmez; `npm run brain` (veya her Claude turu sonundaki hook) yeniden üretir.
+- **Bağlantılar kendiliğinden kurulur** ([[obsidian]]): aksiyonun ön yazısındaki `reads`/`writes` alt bölümde gerçek bağlantı olur, yeni durum ve sürüm notu parçaları içeriklerine göre ilgili aksiyona bağlanır, wiki sayfaları TR ↔ EN birbirine ve aksiyonlarına bağlanır, haritadan erişilemeyen not [[MAP]] altına düşer. Kasa grafiği tek parça olmalı; `npm run brain:check` (CI) yetim ve kopuk notu hata sayar.
 

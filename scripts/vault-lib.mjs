@@ -1,0 +1,184 @@
+// Obsidian kasası bağlantı grafiği (saf, ağsız; test: scripts/tests/vault.test.cjs).
+// Obsidian'ın çözümüne uyar: [[ad]], [[yol/ad|takma]], [[ad#başlık]], ![[gömme]] ve markdown [metin](yol) bağlantıları
+// (göreli yol, kasa kökü yolu ya da tek eşleşen dosya adı; .md uzantısı isteğe bağlı; %20 çözülür). Kod blokları,
+// satır içi kod ve HTML yorumları atlanır; http/mailto/# bağlantıları dış bağlantıdır. Ön yazıdaki "[[...]]" değerleri de sayılır.
+// Kullanan: scripts/vault.mjs (üretici + denetim), scripts/obsidian-check.mjs.
+import { posix } from "node:path";
+
+const base = (p) => posix.basename(p).replace(/\.md$/i, "").toLowerCase();
+
+/** Bağlantı aranırken yok sayılan bölümler (uzunluk korunmaz; yalnız eşleşme için). */
+export function stripNonLinks(text) {
+  return String(text)
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/~~~[\s\S]*?~~~/g, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/`[^`\n]*`/g, "");
+}
+
+/** Bir notun ham bağlantı hedefleri: { kind: 'wiki'|'md', target } (başlık/blok/takma ad ayıklanmış). */
+export function extractLinks(text) {
+  const t = stripNonLinks(text);
+  const out = [];
+  for (const m of t.matchAll(/!?\[\[([^\]\n]+)\]\]/g)) {
+    const target = m[1].split("|")[0].split("#")[0].split("^")[0].trim();
+    if (target) out.push({ kind: "wiki", target });
+  }
+  // [metin](hedef) — resim ![..](..) dahil; hedefte boşluk yoksa ya da <...> içindeyse
+  for (const m of t.matchAll(/!?\[(?:[^\]\n]|\][^(\n])*?\]\((<[^>\n]+>|[^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+    let target = m[1].replace(/^<|>$/g, "");
+    if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith("#")) continue; // dış bağlantı ya da aynı dosya
+    target = target.split("#")[0].split("?")[0];
+    try { target = decodeURIComponent(target); } catch { /* bozuk kodlama: olduğu gibi */ }
+    if (target) out.push({ kind: "md", target });
+  }
+  return out;
+}
+
+/** Kasa dizini: dosya listesinden ad ve yol eşlemeleri. files: kasa köküne göre "/" ayraçlı .md yolları. */
+export function makeIndex(files) {
+  const byName = new Map();
+  const byPath = new Map();
+  for (const f of files) {
+    const n = base(f);
+    if (!byName.has(n)) byName.set(n, []);
+    byName.get(n).push(f);
+    byPath.set(f.replace(/\.md$/i, "").toLowerCase(), f);
+  }
+  return { files, byName, byPath };
+}
+
+/**
+ * Hedefi bir nota çözer. Dönen: { file } | { unresolved: true } | { ambiguous: [...] } | { asset: true } (md olmayan ek).
+ * Sıra (Obsidian): yol içeriyorsa önce kaynağa göre göreli, sonra kasa kökü, sonra yol soneki; yalnız ad ise tek eşleşen dosya.
+ */
+export function resolveLink(idx, from, link) {
+  let t = link.target.replace(/\\/g, "/");
+  if (/\.(png|jpe?g|gif|svg|webp|pdf|mp4|webm|mp3|canvas|base|json|ya?ml|cjs|mjs|js|ts|tsx|css|html|txt|ico|zip)$/i.test(t)) return { asset: true };
+  t = t.replace(/\.md$/i, "");
+  if (t.startsWith("/")) t = t.slice(1);
+  const key = t.toLowerCase();
+  if (t.includes("/") || link.kind === "md") {
+    const rel = posix.normalize(posix.join(posix.dirname(from), t)).toLowerCase();
+    if (!rel.startsWith("..") && idx.byPath.has(rel)) return { file: idx.byPath.get(rel) };
+    if (idx.byPath.has(key)) return { file: idx.byPath.get(key) };
+    if (t.includes("/")) {
+      const hits = idx.files.filter((f) => f.replace(/\.md$/i, "").toLowerCase().endsWith("/" + key.replace(/^(\.\.\/)+/, "")));
+      if (hits.length === 1) return { file: hits[0] };
+      if (hits.length > 1) return { ambiguous: hits };
+      return { unresolved: true };
+    }
+  }
+  const hit = idx.byName.get(key);
+  if (!hit) return { unresolved: true };
+  if (hit.length > 1) return { ambiguous: hit };
+  return { file: hit[0] };
+}
+
+/**
+ * Grafik: read(file) içeriği verir. Dönen: out/in kenar kümeleri, çözülemeyen ve belirsiz bağlantılar, bağlı bileşenler (yönsüz), yetimler.
+ */
+export function buildGraph(files, read) {
+  const idx = makeIndex(files);
+  const out = new Map(files.map((f) => [f, new Set()]));
+  const inn = new Map(files.map((f) => [f, new Set()]));
+  const unresolved = [];
+  const ambiguous = [];
+  let links = 0;
+  for (const f of files) {
+    for (const l of extractLinks(read(f))) {
+      const r = resolveLink(idx, f, l);
+      if (r.asset) continue;
+      links++;
+      if (r.unresolved) { if (l.kind === "wiki") unresolved.push({ from: f, target: l.target }); continue; } // md bağlantısı kasa dışı kaynak olabilir
+      if (r.ambiguous) { ambiguous.push({ from: f, target: l.target, hits: r.ambiguous }); continue; }
+      if (r.file !== f) { out.get(f).add(r.file); inn.get(r.file).add(f); }
+    }
+  }
+  const seen = new Set();
+  const components = [];
+  for (const f of files) {
+    if (seen.has(f)) continue;
+    const stack = [f];
+    const comp = [];
+    seen.add(f);
+    while (stack.length) {
+      const x = stack.pop();
+      comp.push(x);
+      for (const y of [...out.get(x), ...inn.get(x)]) if (!seen.has(y)) { seen.add(y); stack.push(y); }
+    }
+    components.push(comp.sort());
+  }
+  components.sort((a, b) => b.length - a.length);
+  const orphans = files.filter((f) => out.get(f).size === 0 && inn.get(f).size === 0);
+  const edges = [...out.values()].reduce((a, s) => a + s.size, 0);
+  return { idx, out, inn, unresolved, ambiguous, components, orphans, links, edges };
+}
+
+/** Kökten (ör. MAP) yönlü erişilebilen notlar. */
+export function reachable(graph, roots) {
+  const seen = new Set();
+  const stack = roots.filter((r) => graph.out.has(r));
+  for (const r of stack) seen.add(r);
+  while (stack.length) {
+    const x = stack.pop();
+    for (const y of graph.out.get(x)) if (!seen.has(y)) { seen.add(y); stack.push(y); }
+  }
+  return seen;
+}
+
+/** İşaretli bloğu (<!-- ad:start --> … <!-- ad:end -->) değiştirir; yoksa sona (ya da `where` işlevinin verdiği konuma) ekler. */
+export function upsertBlock(text, name, body, where) {
+  const start = `<!-- ${name}:start -->`;
+  const end = `<!-- ${name}:end -->`;
+  const block = `${start}\n${body.replace(/\s+$/, "")}\n${end}`;
+  const i = text.indexOf(start);
+  const j = text.indexOf(end);
+  if (i >= 0 && j > i) return text.slice(0, i) + block + text.slice(j + end.length);
+  if (where) return where(text, block);
+  return text.replace(/\s*$/, "") + "\n\n" + block + "\n";
+}
+
+/** Bloğu kaldırır (yoksa metin aynen döner). */
+export function removeBlock(text, name) {
+  const start = `<!-- ${name}:start -->`;
+  const end = `<!-- ${name}:end -->`;
+  const i = text.indexOf(start);
+  const j = text.indexOf(end);
+  if (i < 0 || j < i) return text;
+  return (text.slice(0, i).replace(/\s*$/, "") + "\n" + text.slice(j + end.length).replace(/^\s*/, "\n")).replace(/\n{3,}/g, "\n\n");
+}
+
+/** Ön yazı (YAML) içinden basit alanlar: tek satır dizi [a, b] ya da metin. */
+export function frontmatter(text) {
+  const m = /^﻿?---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  const fm = {};
+  if (!m) return fm;
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(line);
+    if (!kv) continue;
+    const v = kv[2].trim();
+    if (v.startsWith("[") && v.endsWith("]")) {
+      fm[kv[1]] = v.slice(1, -1).split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+    } else fm[kv[1]] = v.replace(/^["']|["']$/g, "");
+  }
+  return fm;
+}
+
+/** Metnin ilgili olduğu aksiyonlar: aksiyonun tetikleyici sözcükleri (büyük/küçük harf ve Türkçe İ/ı duyarsız) metinde geçiyorsa. */
+export function matchActions(text, actions, limit = 3) {
+  const low = (s) => String(s).toLocaleLowerCase("tr");
+  const t = low(stripNonLinks(text));
+  const scored = [];
+  for (const a of actions) {
+    let score = 0;
+    for (const trg of a.triggers) {
+      const w = low(trg).trim();
+      if (w.length < 3) continue;
+      const re = new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "u");
+      if (re.test(t)) score += w.length > 5 ? 2 : 1;
+    }
+    if (score) scored.push({ name: a.name, score });
+  }
+  return scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)).slice(0, limit).map((x) => x.name);
+}

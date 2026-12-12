@@ -119,3 +119,12 @@ Açık commit'in altındaki dal şeritleri artık SVG `line` yerine `div` (`abso
 **Donma düzeltmesi 2 (06.12.2026):** `gitFormatOnly.ts` `MAX_CHARS` 150 KB → 40 KB; iki sürüm `Promise.all` yerine sıralı + `yieldUi()`. Ölçüm (Prettier, ana iş parçacığı): `App.tsx` 145 KB ≈ 1,3 sn/sürüm (≈2,6 sn donma), `GitPanel.tsx` 58 KB ≈ 0,4 sn, 47 KB ≈ 0,25 sn. 40 KB üstü dosya gerçek değişiklik sayılır (gizlenmez). Kalıcı çözüm adayı: Prettier'ı Web Worker'a taşımak.
 
 **Donma düzeltmesi 3 (06.12.2026, dışarıdan sürekli yazım):** Claude/derleyici dosyaları sürekli yazarken izleyici → `refreshGitStatus` → `dropFormatOnly` zinciri art arda dönüp arayüzü Prettier'a kilitliyordu (tur başına ≤1,2 sn, aralıksız). Önlem: yenileme döngüsü turlar arasında 1 sn bekler ve istekleri birleştirir; `gitFormatOnly` bütçe 300 ms, en çok 5 aday, Prettier arası 2,5 sn bekleme (`COOLDOWN_MS`). Bütçe/bekleme dışında kalan dosya geçici olarak gerçek değişiklik görünür. Not: neden koddan ve ölçümden çıkarıldı, canlı oturumda yeniden üretilmedi; sürerse `NOVA_PERF=1` ile ölç. Kalıcı çözüm: Prettier'ı Web Worker'a taşımak.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
+- **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

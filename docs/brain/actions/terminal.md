@@ -110,3 +110,12 @@ Alt terminal `main` kartının içinden çıkarıldı: `aw-body` içinde sütun 
 - Menü konumu (08.12.2026): `Menu.tsx` `PopupMenu` ölçüyü `scrollHeight` ile alır (getBoundingClientRect scale animasyonunda küçük çıkıyordu), `resize`'da yeniden yerleşir, `maxHeight` görünür alana eşitlenir.
 
 Agent Window PTY oturum hook'u (`useAgentTerminals`, grup/panel tipleri, `MAX_SPLIT` vb.) 08.12.2026'da `src/services/agentTerminals.ts` dosyasına taşındı; `AgentTerminal.tsx` yalnız `TerminalDock` bileşenini dışa aktarır (Fast Refresh uyumu).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
+- **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

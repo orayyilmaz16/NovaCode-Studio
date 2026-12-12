@@ -101,3 +101,12 @@ Veri: hata türü, zaman, sürüm, işletim sistemi, kısaltılmış ileti ve y�
 
 ## İkinci pencere (07.12.2026)
 IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan->ana istekleri beyaz listeli (`agent:to-main`), dosya yolu çalışma klasörü içinde olmalı. Eklenti yönergeleri yalnız yerel modele gider.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[PROJECT]] · [[SECURITY]]
+- **Yazar:** [[DECISIONS]] · [[CHANGELOG]]
+- **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->
