@@ -23,9 +23,11 @@ const root = path.join(__dirname, '..', '..');
     'Kısaltılmış: https://github.com/orayy…/x',
   ].join('\n');
   const u = L.extractUrls(txt);
-  ok(u.includes('https://obsidian.md/download') && u.includes('https://ollama.com/library') && u.some((x) => x.startsWith('https://open-vsx.org/?q=a')), 'adres: düz, parantezli ve Markdown bağlantıdaki adresler çıkar');
-  ok(u.includes('https://github.com/a/b/releases') && !u.some((x) => /releases\.$/.test(x)), 'adres: sondaki noktalama kırpılır');
-  ok(u.filter((x) => x === 'https://obsidian.md/download').length === 1, 'adres: tekrar eden adres tek sayılır');
+  const set = new Set(u);
+  const hostOf = (x) => new URL(x).hostname;
+  ok(set.has('https://obsidian.md/download') && set.has('https://ollama.com/library') && u.some((x) => hostOf(x) === 'open-vsx.org' && new URL(x).search === '?q=a'), 'adres: düz, parantezli ve Markdown bağlantıdaki adresler çıkar');
+  ok(set.has('https://github.com/a/b/releases') && !u.some((x) => /releases\.$/.test(x)), 'adres: sondaki noktalama kırpılır');
+  ok(u.filter((x) => x === 'https://obsidian.md/download').length === 1 && set.size === u.length, 'adres: tekrar eden adres tek sayılır');
   ok(!u.some((x) => /[<{$]/.test(x) || /example\.|localhost|127\.|192\.168|\.local|…/.test(x)), 'adres: yer tutucu, örnek alan adı, yerel/özel adres ve kısaltılmış adres atlanır', u.join(' '));
   ok(L.extractUrls('https://a.com/x#frag')[0] === undefined || L.extractUrls('https://docs.real.dev/x#frag')[0] === 'https://docs.real.dev/x', 'adres: parça (#bölüm) atılır');
 
