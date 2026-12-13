@@ -177,6 +177,11 @@ const root = path.join(__dirname, '..', '..');
   ok(V.problems(fake).some((e) => /koddaki belge yolu yok: src\/a\.ts → docs\/brain\/details\/yok\.md/.test(e)), 'koddaki kırık belge yolu denetimde hata verir');
   fs.rmSync(tmp7, { recursive: true, force: true });
   ok(V.docRefs(root, V.codeFiles(root)).length === 0, 'gerçek depo: koddaki tüm belge yolları var', JSON.stringify(V.docRefs(root, V.codeFiles(root))));
+  // testsiz aksiyon: hata (yalnız gerçek kasada); gerçek depoda her aksiyon bir testle bağlı
+  const un = V.problems({ ...fake, refErrors: [], unenforced: ['yeni-aksiyon'] });
+  ok(un.length === 1 && /aksiyonda denetleyen test yok: docs\/brain\/actions\/yeni-aksiyon\.md/.test(un[0]), 'testsiz aksiyon brain:check hatası üretir', JSON.stringify(un));
+  const realPlan = V.plan();
+  ok(realPlan.unenforced.length === 0, 'gerçek depo: her aksiyonun denetleyen testi var', realPlan.unenforced.join(', '));
 
   // ---- wiki TR↔EN kayması ve kural→test bağı (git geçmişi, sahte tarihlerle)
   const tmp8 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-k-'));

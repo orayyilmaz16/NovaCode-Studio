@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 13.12.2026 — Her aksiyonun testi zorunlu; boot-check macOS/Linux bilgilendirici
+Kurucu isteği ("açık kalanları yap"). Testsiz kalan 6 aksiyona gerçek test yazıldı (yalnız bağ eklemek yerine: eklentilerde ZIP bombası/yol kaçışı sınırları, denetimde CI kapısı, wiki'de çift bütünlüğü). `enforcedBy` artık 37/37 ve eksiği `brain:check` **hatası**: yeni aksiyon testsiz doğamaz. Bedel: yeni test dosyası ilgili aksiyona eklenmezse AUDIT "sahipsiz test" der (uyarı, hata değil; her test bir aksiyona ait olmak zorunda değil). Test yazarken `lineDiff.deletedAt` yorumunun davranışla çeliştiği görüldü (davranış doğru, yorum düzeltildi). `boot-check` macOS/Linux'ta yerelde denenemediği için **zorunlu yapılmadı**: `continue-on-error` ile bilgilendirici; birkaç yeşil koşudan sonra zorunlu yapılır. Reddedilen: denenmemiş bir adımı doğrudan zorunlu yapıp release hattını kırma riski.
+
 ## 13.12.2026 — Kasa: senkron (sync:main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak
 Kurucu isteği ("ilk üç, ardından 4-5-6"). (1) Koddaki `docs/…md` yolları `brain:check`'te doğrulanır: bölme/taşıma kırık referansı bırakmaz. (2) `sync:main` kasa üretimi dosyalarını tanır (MAP, dizinler, AUDIT, graph.json: main + yeniden üretim); karar günlüğü iki tarafın kaydını korur, aylık arşiv **birleştirilir** (main'i almak bir dalın kararını silerdi). Gerçek git birleştirmesiyle uçtan uca test edildi. (3) Wiki TR↔EN kayması AUDIT'e. (4) Devir notundaki `Açık:` cümleleri haritaya toplanır: devir notu sohbetsiz de açık işi taşır; liste yalnız en yeni 10 notu gösterir, giderilen iş notta `Açık: yok` yapılır (kendiliğinden kapanmaz; bu turda eski bir notun bayat açık işi böyle bulundu). (5) `enforcedBy`: aksiyon → denetleyen test bağı, 31/37 aksiyon, 2 sahipsiz test. (6) Taslak: yalnız dosya yolları (KVKK: içerik/sohbet yok), `<…>` doldurulmadan onaylanmaz, git dışı; **Stop hook taslağı kendisi üretmez**: hook testleri geçici depolarda çalışır ve üretilen dosya `git status`'u değiştirirdi, ayrıca onaysız dosya yazmak otomasyonu sessiz yan etkiye açardı. Hatırlatma metni komutu gösterir. Reddedilen: Obsidian Sync/Publish (KVKK), taslağı onaysız otomatik commit.
 
@@ -92,11 +95,8 @@ Kurucu isteği: boş oturumda üstteki logo/başlık/son sohbet kartları olmaz,
 ## 08.12.2026 (Boş sohbet sade: başlık + giriş kutusu)
 Kurucu ekran görüntüsüne göre boş sohbet yalnız ortalanmış başlık ve giriş kutusu gösterir; hızlı öneri kartları kaldırıldı. Üst yol çubuğu ve simge şeridi kapsam dışı.
 
-## 08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)
-Karar: SSH bağlantısı IDE'ye yönlendirmeden Ajan penceresinde yapılır; sohbet yönetimi ve görünüm ayarları merkeze alındı. Gerekçe: pencere ayrı çalışıyor, kullanıcıyı ana pencereye atmak akışı bozuyordu. Güvenlik: yalnız ajan penceresi `ssh:*` kanallarına eklendi (ipc-guard zaten güvenilir sayıyordu), sır saklama kuralı aynı.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (75) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (76) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

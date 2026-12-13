@@ -4,7 +4,7 @@ purpose: Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışl
 reads: [CLAUDE, PROJECT, STATE, i18n, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE]
 watches: [src/services/settings.ts, src/components/SettingsPage.tsx]
-enforcedBy: [scripts/tests/settings-migrate.test.cjs, scripts/tests/settings-search.test.cjs, scripts/tests/settings-selectors.test.cjs, scripts/tests/formatter.test.cjs, scripts/tests/keybindings.test.cjs]
+enforcedBy: [scripts/tests/settings-migrate.test.cjs, scripts/tests/settings-search.test.cjs, scripts/tests/settings-selectors.test.cjs, scripts/tests/formatter.test.cjs, scripts/tests/keybindings.test.cjs, scripts/tests/services.test.cjs]
 triggers: ["ayar", "tema", "light", "dark", "yazı tipi", "font", "ayarlar sayfası"]
 type: aksiyon
 ---
@@ -74,7 +74,7 @@ Yeni ayarlar: `localHistory` (varsayılan açık), `localHistoryMax` (5-30). Kul
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Kisayollar]] · [[Shortcuts]]
 - **Ayrıntı notları:** [[settings-bicimlendirme]] · [[settings-tema]]
-- **Denetleyen testler:** `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`
+- **Denetleyen testler:** `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`
 - **İzlediği kod:** `src/services/settings.ts`, `src/components/SettingsPage.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

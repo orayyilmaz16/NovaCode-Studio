@@ -360,7 +360,7 @@
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-lib.mjs` | 212 |
-| `scripts/vault.mjs` | 681 |
+| `scripts/vault.mjs` | 684 |
 
 ### Testler
 | Dosya | Satır |
@@ -376,6 +376,7 @@
 | `scripts/tests/ai-security.test.cjs` | 84 |
 | `scripts/tests/ai-tools.test.cjs` | 73 |
 | `scripts/tests/analytics.test.cjs` | 143 |
+| `scripts/tests/audit.test.cjs` | 62 |
 | `scripts/tests/autocommit-subject.test.cjs` | 32 |
 | `scripts/tests/autocommit.test.cjs` | 74 |
 | `scripts/tests/autofix.test.cjs` | 41 |
@@ -398,6 +399,7 @@
 | `scripts/tests/electron-misc.test.cjs` | 138 |
 | `scripts/tests/environments.test.cjs` | 101 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
+| `scripts/tests/extensions.test.cjs` | 86 |
 | `scripts/tests/formatter.test.cjs` | 158 |
 | `scripts/tests/fs-handlers.test.cjs` | 234 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
@@ -454,6 +456,7 @@
 | `scripts/tests/sidebar-responsive.test.cjs` | 106 |
 | `scripts/tests/smart-welcome.test.cjs` | 88 |
 | `scripts/tests/snippets.test.cjs` | 22 |
+| `scripts/tests/source-control.test.cjs` | 44 |
 | `scripts/tests/ssh-sftp.test.cjs` | 272 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
 | `scripts/tests/ssh.test.cjs` | 93 |
@@ -473,8 +476,9 @@
 | `scripts/tests/trust-dialog.test.cjs` | 135 |
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
-| `scripts/tests/vault.test.cjs` | 300 |
+| `scripts/tests/vault.test.cjs` | 305 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
+| `scripts/tests/wiki.test.cjs` | 65 |
 
 ### Sunucu
 | Dosya | Satır |

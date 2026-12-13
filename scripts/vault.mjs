@@ -481,7 +481,9 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   const finalRead = (f) => (writes.has(f) ? writes.get(f) : read(f));
   const graph = buildGraph(all, finalRead);
   if (loose.length) warnings.push(`haritadan doğrudan erişilemeyen ${loose.length} not "Diğer notlar" altında: ${loose.join(", ")}`);
-  return { writes, files: all, graph, warnings, loose, broken, refErrors };
+  // Her aksiyon kuralını koruyan en az bir test bağlar (yalnız gerçek kasada; sahte kasalar ön yazı taşımaz)
+  const unenforced = root === ROOT ? actionMeta(root, files).filter((a) => !(a.fm.enforcedBy || []).length).map((a) => a.name) : [];
+  return { writes, files: all, graph, warnings, loose, broken, refErrors, unenforced };
 }
 
 // Hazır grafik süzgeçleri (MAP'te listelenir): [etiket, Obsidian arama sorgusu]
@@ -642,6 +644,7 @@ export function problems(p) {
     errors.push(`üretilen bağlantı bloğu eski: ${f} (npm run brain ya da node scripts/vault.mjs)`);
   }
   for (const b of p.broken || []) errors.push(`kırık referans: ${b}`);
+  for (const a of p.unenforced || []) errors.push(`aksiyonda denetleyen test yok: docs/brain/actions/${a}.md (ön yazıya enforcedBy: [scripts/tests/….test.cjs] ekle; kural testsiz kalmasın)`);
   for (const r of p.refErrors || []) errors.push(`koddaki belge yolu yok: ${r.file} → ${r.ref} (belge taşındı/bölündü mü? yolu güncelle)`);
   const g = p.graph;
   if (g.components.length > 1) errors.push(`kasa grafiği ${g.components.length} parçaya bölünmüş; ana parça dışı: ${g.components.slice(1).map((c) => c.join("+")).join(" | ")}`);

@@ -4,7 +4,7 @@ purpose: Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayar
 reads: [BRAIN, PROJECT, brain-maintenance, security-kvkk]
 writes: [DECISIONS, STATE]
 watches: [scripts/vault.mjs, scripts/vault-lib.mjs, .obsidian/]
-enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs]
+enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs]
 triggers: ["obsidian", "kasa", "vault", "grafik görünümü", "geri bağlantı", "wikilink"]
 type: aksiyon
 ---
@@ -66,7 +66,7 @@ Renkler (ilk eşleşen kazanır): harita beyaz · aksiyonlar mavi · ayrıntı n
 
 **Koddaki belge yolları (13.12.2026):** kodda, yorumda ya da betikte geçen `docs/brain|wiki/….md` yolu var olmalı (`brain:check`, test dışı kaynaklar; `YYYY` yer tutucusu ve `*`/`<…>` hariç). Bölme ya da taşıma sonrası kırık yolu yakalar (ilk bulgu: `palettes.ts` yorumu).
 
-**Kural → test bağı (`enforcedBy`):** aksiyonun ön yazısında `enforcedBy: [scripts/tests/….test.cjs]` o aksiyonun kurallarını koruyan testleri sayar; var olmayan yol hata, bağlantı bloğunda "Denetleyen testler". AUDIT: kaç aksiyonda tanımlı, testsiz aksiyonlar, hiçbir aksiyonda anılmayan testler. İlk atama 31 aksiyona yapıldı; yeni test eklerken ilgili aksiyona ekle.
+**Kural → test bağı (`enforcedBy`):** aksiyonun ön yazısında `enforcedBy: [scripts/tests/….test.cjs]` o aksiyonun kurallarını koruyan testleri sayar; var olmayan yol hata, bağlantı bloğunda "Denetleyen testler". AUDIT: kaç aksiyonda tanımlı, testsiz aksiyonlar, hiçbir aksiyonda anılmayan testler. Artık **37/37 aksiyon** bağlı ve testsiz aksiyon `brain:check` hatasıdır (yeni aksiyon eklerken ön yazıya `enforcedBy` yaz; yeni test eklerken ilgili aksiyona ekle, aksi halde AUDIT "sahipsiz test" der).
 
 **Wiki TR↔EN kayması:** çiftin bir sayfası güncellenip karşılığı 7 günden fazla geride kalırsa AUDIT "Kasa sağlığı" söyler (çift aynı commit'te güncellenmişse temiz).
 
@@ -89,7 +89,7 @@ Kasa tamamen yereldir; ağa gidilmez. Belgelerde kişisel veri, anahtar, token y
 
 - **Okur:** [[BRAIN]] · [[PROJECT]] · [[brain-maintenance]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[STATE]]
-- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`
+- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`
 - **İzlediği kod:** `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `.obsidian/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

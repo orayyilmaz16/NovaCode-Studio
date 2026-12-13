@@ -3,6 +3,8 @@ action: source-control
 purpose: Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, git-github]
 writes: [CHANGELOG, DECISIONS, testing]
+watches: [src/services/lineDiff.ts, src/services/problems.ts]
+enforcedBy: [scripts/tests/source-control.test.cjs, scripts/tests/git.test.cjs, scripts/tests/git-branchops.test.cjs, scripts/tests/git-hunks.test.cjs, scripts/tests/git-ui-actions.test.cjs]
 triggers: ["fark", "diff", "dal seçici", "branch", "merge", "birleştir", "stash", "etiket", "tag", "sorunlar", "hata sayacı", "problems"]
 type: aksiyon
 ---
@@ -75,5 +77,7 @@ Dosya listesi `GitHistory`'de `grid-template-rows 0fr↔1fr` + opaklık (`--dur-
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[git-github]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
+- **Denetleyen testler:** `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs`
+- **İzlediği kod:** `src/services/lineDiff.ts`, `src/services/problems.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

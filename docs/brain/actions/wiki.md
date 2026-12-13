@@ -3,6 +3,8 @@ action: wiki
 purpose: GitHub Wiki içeriği: kaynak docs/wiki/ klasöründe (TR + EN), wiki deposuna yayınlama ve güncel tutma
 reads: [BRAIN, PROJECT, security-kvkk]
 writes: [DECISIONS, CHANGELOG]
+watches: [docs/wiki/, .github/workflows/wiki-sync.yml]
+enforcedBy: [scripts/tests/wiki.test.cjs, scripts/tests/obsidian.test.cjs]
 triggers: ["wiki", "kullanım kılavuzu", "rehber", "yardım sayfası", "dokümantasyon sitesi"]
 type: aksiyon
 ---
@@ -33,5 +35,7 @@ Kaynak gerçek **`docs/wiki/`** klasörüdür (sürüm kontrolünde, PR ile ince
 - **Okur:** [[BRAIN]] · [[PROJECT]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[CHANGELOG]]
 - **Kullanıcı belgesi:** [[Home]] · [[Home-EN]] · [[SSS]] · [[FAQ]] · [[_Sidebar]]
+- **Denetleyen testler:** `wiki.test.cjs`, `obsidian.test.cjs`
+- **İzlediği kod:** `docs/wiki/`, `.github/workflows/wiki-sync.yml` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
