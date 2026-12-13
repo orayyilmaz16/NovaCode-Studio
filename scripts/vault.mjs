@@ -339,7 +339,9 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     const push = (map, key, item, max) => { const l = map.get(key) || []; if (l.length < max) { l.push(item); map.set(key, l); } };
     // açık işler: tüm devir notları, en yeni önce (alan işareti varsa o, yoksa içerik eşleşmesi)
     const durumFiles = all.filter((f) => f.startsWith("durum.d/") && !/\/README\.md$/i.test(f)).sort().reverse();
-    const openText = (raw) => { const body = raw.replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").trim(); const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body); const x = m ? m[1].replace(/[[\]|]/g, "").trim() : ""; return !x || /^(yok|—|-|none)\b/i.test(x) ? "" : x; };
+    // HTML yorumu: iç içe/parçalı işaretler tek geçişte kalmasın diye değişmeyene dek tekrarlanır
+    const stripComments = (str) => { let prev; do { prev = str; str = str.replace(/<!--[\s\S]*?-->/g, ""); } while (str !== prev); return str; };
+    const openText = (raw) => { const body = stripComments(raw).replace(/\s+/g, " ").trim(); const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body); const x = m ? m[1].replace(/[[\]|]/g, "").trim() : ""; return !x || /^(yok|—|-|none)\b/i.test(x) ? "" : x; };
     // eşleşme metni: not adı + açık cümle (tüm not metni değil: gürültüyü azaltır)
     const probe = (f) => `${slugOf(basename(f)).replace(/-/g, " ")}. ${openText(cur(f))}`;
     const dMatch = actionMatcher(actions, durumFiles.map(probe));

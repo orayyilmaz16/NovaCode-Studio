@@ -363,7 +363,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 214 |
-| `scripts/vault.mjs` | 783 |
+| `scripts/vault.mjs` | 785 |
 
 ### Testler
 | Dosya | Satır |
@@ -386,7 +386,7 @@
 | `scripts/tests/autopilot.test.cjs` | 94 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
 | `scripts/tests/changelog-fragments.test.cjs` | 74 |
-| `scripts/tests/check-links.test.cjs` | 98 |
+| `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/composer-picker.test.cjs` | 38 |

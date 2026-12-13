@@ -1,0 +1,1 @@
+- 13.12.2026: CodeQL'in PR #438'de bulduğu 4 yüksek uyarı giderildi (vault.mjs yorum temizleme, check-links testi adres karşılaştırması). Testler ve denetimler yeşil. Açık: düzeltme PR'ında CodeQL yeşili görülecek. <!-- alan: testing, ui-design -->
