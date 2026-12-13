@@ -3,11 +3,11 @@
 //   npm run durum:add -- --slug kisa-ad --text "Ne yapıldı, ne DENENMEDİ, açık iş" [--area mcp,ui-design]
 // --area: ilgili aksiyon(lar) (docs/brain/actions/<ad>.md). Nota görünmez <!-- alan: … --> olarak yazılır; kasa dizini (scripts/vault.mjs)
 // notu tahmin yerine bu aksiyonlara bağlar. Bilinmeyen ad hatadır (yazım yanlışı sessizce kaybolmasın).
-// Tarih (GG.AA.YYYY) başa otomatik eklenir. En eski notlar DURUM_KEEP üstünde silinir.
-import { mkdirSync, writeFileSync, existsSync, readdirSync, unlinkSync } from "node:fs";
+// Tarih (GG.AA.YYYY) başa otomatik eklenir. En eski notlar DURUM_KEEP üstünde silinir; açık maddeli (`Açık: …`) notlar DURUM_HARD_MAX'e kadar korunur.
+import { mkdirSync, writeFileSync, existsSync, readdirSync, readFileSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { randomBytes } from "node:crypto";
-import { DURUM_DIR, DURUM_KEEP } from "./changelog-lib.mjs";
+import { DURUM_DIR, durumToPrune } from "./changelog-lib.mjs";
 
 const a = process.argv.slice(2);
 const val = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
@@ -27,5 +27,5 @@ let file;
 do file = `${DURUM_DIR}/${stamp}-${slug}-${randomBytes(2).toString("hex")}.md`; while (existsSync(file));
 writeFileSync(file, `- ${d}: ${text}${areas.length ? ` <!-- alan: ${[...new Set(areas)].join(", ")} -->` : ""}\n`);
 const all = readdirSync(DURUM_DIR).filter((n) => n.endsWith(".md") && !/^readme\.md$/i.test(n)).sort();
-for (const old of all.slice(0, Math.max(0, all.length - DURUM_KEEP))) unlinkSync(`${DURUM_DIR}/${old}`);
+for (const old of durumToPrune(all, (n) => readFileSync(`${DURUM_DIR}/${n}`, "utf8"))) unlinkSync(`${DURUM_DIR}/${old}`);
 console.log(`Yazıldı: ${file}`);

@@ -34,5 +34,6 @@ Graphify, repoya kurulu bir **GitHub App'i** (`graphify-labs[bot]`); uygulamanı
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[security-kvkk]]
+- **Kardeş notlar:** [[security-dis-istekler]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

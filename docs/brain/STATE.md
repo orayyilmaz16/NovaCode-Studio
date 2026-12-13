@@ -37,6 +37,9 @@
 | `brain` | `node scripts/brain.mjs` |
 | `brain:check` | `node scripts/brain.mjs --check` |
 | `links:check` | `node scripts/check-links.mjs` |
+| `kasa:bekci` | `node scripts/kasa-bekci.mjs` |
+| `docs:secrets` | `node scripts/doc-secrets.mjs` |
+| `egress:check` | `node scripts/egress-scan.mjs` |
 | `perf` | `node scripts/perf-bench.cjs fs` |
 | `perf:check` | `node scripts/perf-bench.cjs fs --check` |
 | `perf:startup` | `node scripts/perf-bench.cjs startup --check` |
@@ -331,7 +334,7 @@
 | `scripts/boot-check.cjs` | 95 |
 | `scripts/brain.mjs` | 367 |
 | `scripts/changelog-add.mjs` | 24 |
-| `scripts/changelog-lib.mjs` | 56 |
+| `scripts/changelog-lib.mjs` | 75 |
 | `scripts/check-bundle.mjs` | 39 |
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-links.mjs` | 123 |
@@ -339,12 +342,15 @@
 | `scripts/dep-changelog.mjs` | 52 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 233 |
+| `scripts/doc-secrets.mjs` | 101 |
 | `scripts/doc-sync.mjs` | 240 |
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 31 |
+| `scripts/egress-scan.mjs` | 83 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
+| `scripts/kasa-bekci.mjs` | 100 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
@@ -364,7 +370,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 235 |
-| `scripts/vault.mjs` | 783 |
+| `scripts/vault.mjs` | 784 |
 
 ### Testler
 | Dosya | Satır |
@@ -386,7 +392,7 @@
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
-| `scripts/tests/changelog-fragments.test.cjs` | 74 |
+| `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
@@ -397,8 +403,10 @@
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
+| `scripts/tests/doc-secrets.test.cjs` | 62 |
 | `scripts/tests/docsync.test.cjs` | 84 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
+| `scripts/tests/egress.test.cjs` | 45 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
@@ -420,6 +428,7 @@
 | `scripts/tests/i18n.test.cjs` | 100 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
+| `scripts/tests/kasa-bekci.test.cjs` | 78 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
 | `scripts/tests/layout-menu.test.cjs` | 75 |
 | `scripts/tests/location-picker.test.cjs` | 63 |
@@ -695,6 +704,7 @@
 | `.github/workflows/dependabot-automerge.yml` | Dependabot güvenli güncellemeleri otomatik birleştir | `automerge` (Patch/minor ise auto-merge) |
 | `.github/workflows/docker.yml` | Docker - Derle, Test, Yayınla, Dağıt | `image` (İmaj (${{ matrix.name }})), `deploy` (Dağıt (${{ matrix.name }})), `docs` (Docker belgesi) |
 | `.github/workflows/health-monitor.yml` | Sağlık ve güvenlik izleme | `monitor` (Ölç, logla, bildir) |
+| `.github/workflows/kasa-bekci.yml` | Kasa bekçisi | `bekci` (Haftalık kasa raporu) |
 | `.github/workflows/link-check.yml` | Dış bağlantı denetimi | `links` (Dış adresleri doğrula) |
 | `.github/workflows/pr-conflict.yml` | PR çakışma bildirimi | `scan` (Çakışan PR'ları işaretle) |
 | `.github/workflows/project-sync.yml` | Proje senkronu (issue ve PR → Projects) | `sync` (Kartı ve durumu güncelle) |
@@ -765,7 +775,10 @@
 | [[mcp-baglayicilar]] | `docs/brain/details/mcp-baglayicilar.md` | Bağlayıcılar (eklentiler) sayfası, katalog, plugin içe aktarma ayrıntıları |
 | [[mcp-gecmis]] | `docs/brain/details/mcp-gecmis.md` | Hızlı kenar çubuğu ile 04.12.2026 boşluk kapatma turları ve dayanıklılık eklemeleri |
 | [[mcp-protokol]] | `docs/brain/details/mcp-protokol.md` | Kaynaklar/istemler, OAuth 2.1, sampling, NovaCode'u MCP sunucusu olarak açma, yazma araçları ve ağ koruması ayrıntıları |
+| [[obsidian-baglanti-sistemi]] | `docs/brain/details/obsidian-baglanti-sistemi.md` | Bağlantı sistemi ayrıntısı: üretilen bloklar, eşleşme kuralları, bağlam bağlantıları, dış bağlantı denetimi, kod ve sürüm haritaları |
+| [[obsidian-bekci]] | `docs/brain/details/obsidian-bekci.md` | Haftalık kasa bekçisi: bayat belge, boyut bütçesi + bölme taslağı, karar yaşlanması, belge gizli bilgi taraması, dış istek envanteri |
 | [[security-denetim-gecmisi]] | `docs/brain/details/security-denetim-gecmisi.md` | 17.11 denetim düzeltmeleri (iki dalga), bağımlılık override'ları ve Graphify GitHub App süreci |
+| [[security-dis-istekler]] | `docs/brain/details/security-dis-istekler.md` | Kodda geçen dış konakların (hostname) makine okunur izin listesi; yeni dış adres bu listeye yazılmadan CI geçmez |
 | [[settings-bicimlendirme]] | `docs/brain/details/settings-bicimlendirme.md` | Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları |
 | [[settings-tema]] | `docs/brain/details/settings-tema.md` | Renk temaları (palet ekleme), yazı tipleri, tema/görünüm ayarı ayrıntıları |
 | [[terminal-sekmeler-ve-gecmis]] | `docs/brain/details/terminal-sekmeler-ve-gecmis.md` | Alt panel sekmeleri, Test sekmesi, başlatma hatası, bağlantı noktaları, sekme çubuğu düzeni, Agent Window menüsü |

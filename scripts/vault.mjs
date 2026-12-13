@@ -180,6 +180,7 @@ ${order.map((o) => `      - ${o}`).join("\n")}
 export const SEED_FILES = {
   [`${BASES_DIR}/Aksiyonlar.base`]: BASE('file.inFolder("docs/brain/actions")', "Aksiyonlar", ["file.name", "purpose", "triggers", "reads", "writes", "watches", "enforcedBy", "file.mtime"], "file.name", "ASC"),
   [`${BASES_DIR}/Test-kapsami.base`]: BASE('file.inFolder("docs/brain/actions")', "Test kapsamı (aksiyon → denetleyen test, izlenen kod)", ["file.name", "enforcedBy", "watches", "file.mtime"], "file.name", "ASC"),
+  [`${BASES_DIR}/Bayat-notlar.base`]: BASE('file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")', "Bayat notlar (en uzun süredir değişmeyen üstte; haftalık bekçi raporuyla birlikte bak)", ["file.name", "type", "file.mtime", "file.size"], "file.mtime", "ASC"),
   [`${BASES_DIR}/Bakim.base`]: BASE('file.inFolder("docs/brain")', "Bakım (büyükten küçüğe; ≥ 16 KB bölünmeye yaklaşır)", ["file.name", "type", "file.size", "file.mtime"], "file.size"),
   [`${BASES_DIR}/Ayrintilar.base`]: BASE('file.inFolder("docs/brain/details")', "Ayrıntı notları", ["file.name", "parent", "purpose", "file.size", "file.mtime"], "parent", "ASC"),
   [`${BASES_DIR}/Kararlar.base`]: BASE('file.inFolder("docs/brain/decisions")', "Karar arşivi", ["file.name", "month", "file.size", "file.mtime"], "file.name"),
@@ -339,7 +340,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     const push = (map, key, item, max) => { const l = map.get(key) || []; if (l.length < max) { l.push(item); map.set(key, l); } };
     // açık işler: tüm devir notları, en yeni önce (alan işareti varsa o, yoksa içerik eşleşmesi)
     const durumFiles = all.filter((f) => f.startsWith("durum.d/") && !/\/README\.md$/i.test(f)).sort().reverse();
-    const openText = (raw) => { const body = stripHtmlComments(raw).replace(/\s+/g, " ").trim(); const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body); const x = m ? m[1].replace(/[[\]|]/g, "").trim() : ""; return !x || /^(yok|—|-|none)\b/i.test(x) ? "" : x; };
+    const openText = (raw) => { const body = stripHtmlComments(raw).replace(/\s+/g, " ").trim(); const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body); const x = m ? m[1].replace(/[[\]|]/g, "").trim() : ""; return !x || /^(yok|—|-|none)(?![\p{L}\p{N}])/iu.test(x) ? "" : x; };
     // eşleşme metni: not adı + açık cümle (tüm not metni değil: gürültüyü azaltır)
     const probe = (f) => `${slugOf(basename(f)).replace(/-/g, " ")}. ${openText(cur(f))}`;
     const dMatch = actionMatcher(actions, durumFiles.map(probe));

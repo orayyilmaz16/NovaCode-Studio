@@ -122,11 +122,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Kasa sağlığı (Obsidian notları)
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/motion|motion]] 17 KB, [[actions/obsidian|obsidian]] 19 KB, [[actions/testing|testing]] 18 KB, [[actions/ui-design|ui-design]] 16 KB, [[details/git-commit-akisi|git-commit-akisi]] 16 KB
+- Yaklaşan (≥ 16 KB): [[actions/motion|motion]] 17 KB, [[actions/testing|testing]] 18 KB, [[actions/ui-design|ui-design]] 16 KB, [[details/git-commit-akisi|git-commit-akisi]] 16 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
-- Kural→test bağı (`enforcedBy`): 37/37 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/115
+- Kural→test bağı (`enforcedBy`): 37/37 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/118
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 
 ## Ölçümler

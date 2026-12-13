@@ -1,0 +1,56 @@
+name: Kasa bekçisi
+
+# Haftalık, otonom: bayat belge, kod kayması, wiki kayması, boyut bütçesi (+ bölme taslağı), karar yaşlanması,
+# belge gizli bilgi şüphesi ve dış istek (KVKK) envanteri sapması tek raporda toplanır; bakılacak iş varsa TEK issue açılır/güncellenir,
+# kalmayınca kendiliğinden kapanır. Bekçi hiçbir dosyayı değiştirmez, CI'ı kırmaz. Kural: docs/brain/details/obsidian-bekci.md
+on:
+  schedule:
+    - cron: "43 5 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: kasa-bekci
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  bekci:
+    name: Haftalık kasa raporu
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0 # bayat/kayma hesabı git geçmişine bakar
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: Raporu üret
+        run: node scripts/kasa-bekci.mjs --out kasa-bekci-rapor.md
+      - name: Issue aç / güncelle / kapat
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('kasa-bekci-rapor.md', 'utf8');
+            const count = Number((/kasa-bekci:sayi=(\d+)/.exec(body) || [])[1] || 0);
+            const { owner, repo } = context.repo;
+            const title = 'Kasa bekçisi: haftalık rapor';
+            const label = 'kasa-bekci';
+            try { await github.rest.issues.createLabel({ owner, repo, name: label, color: '0e8a16', description: 'Otomatik: haftalık kasa raporu' }); } catch (e) { /* etiket zaten var */ }
+            const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: label, per_page: 100 });
+            const existing = open.find((i) => i.title === title);
+            if (count === 0) {
+              if (existing) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: '✅ Bakılacak iş kalmadı; bekçi issue\'yu kapatıyor.' });
+                await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed', state_reason: 'completed' });
+              }
+              core.info('Bakılacak iş yok.');
+              return;
+            }
+            if (existing) await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+            else await github.rest.issues.create({ owner, repo, title, body, labels: [label] });

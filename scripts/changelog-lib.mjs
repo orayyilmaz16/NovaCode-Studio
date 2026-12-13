@@ -3,6 +3,7 @@
 // Biçim ve kural: docs/brain/actions/versioning.md (Sürüm notu parçaları)
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { stripHtmlComments } from "./vault-lib.mjs";
 
 export const FRAGMENT_DIR = "changelog.d";
 export const isFragmentPath = (f) => /^changelog\.d\/[^/]+\.md$/.test(String(f).replace(/\\/g, "/")) && !/\/README\.md$/i.test(f);
@@ -44,6 +45,24 @@ export function renderFragment(tag, tr, en) {
 export const DURUM_DIR = "durum.d";
 export const DURUM_SHOWN = 10;
 export const DURUM_KEEP = 30;
+/** Açık maddeli notlar silinmez; yine de toplam bu sayıyı aşarsa en eskiler (açık olsa da) gider (sınırsız büyümesin). */
+export const DURUM_HARD_MAX = 60;
+/** Not metninde çözülmemiş "Açık: …" maddesi var mı ("Açık: yok / — / -" çözülmüş sayılır; vault.mjs ile aynı ayrıştırma). */
+export function hasOpenItem(text) {
+  const body = stripHtmlComments(text).replace(/\s+/g, " ").trim();
+  const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body);
+  const x = m ? m[1].replace(/[[\]|]/g, "").trim() : "";
+  return !!x && !/^(yok|—|-|none)(?![\p{L}\p{N}])/iu.test(x);
+}
+/** Silinecek not adları (eskiden yeniye sıralı `names`, içerik `read(name)`): KEEP üstündekilerden açık maddeli olmayanlar; HARD_MAX aşılırsa en eskiler. */
+export function durumToPrune(names, read) {
+  const sorted = [...names].sort();
+  const over = sorted.slice(0, Math.max(0, sorted.length - DURUM_KEEP));
+  const drop = new Set(over.filter((n) => !hasOpenItem(read(n))));
+  const kept = sorted.filter((n) => !drop.has(n));
+  for (const n of kept.slice(0, Math.max(0, kept.length - DURUM_HARD_MAX))) drop.add(n);
+  return [...drop];
+}
 export const isDurumPath = (f) => /^durum\.d\/[^/]+\.md$/.test(String(f).replace(/\\/g, "/")) && !/\/README\.md$/i.test(f);
 
 /** En yeni `limit` not satırı (ad zaman damgasıyla başlar; yeniden eskiye). */

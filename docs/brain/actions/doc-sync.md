@@ -29,6 +29,7 @@ type: aksiyon
 
 ## Devir notu parçaları (`durum.d/`, 11.12.2026)
 `AGENT.md` Durum notu artık dosya başınadır: `npm run durum:add -- --slug <ad> --text "..." [--area <aksiyon,...>]` (ya da `npm run taslak` → doldur → `npm run taslak:onayla`, bkz. [[obsidian]]) → `durum.d/<zaman>-<ad>-<4hane>.md`. En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `top-docs.mjs` ile basılır (Stop hook, `docs:sync`, `sync:main` çalıştırır; `docs:check` güncel mi denetler). Doc-sync parçayı AGENT.md notu sayar. Bloğun altındaki eski elle notlar zamanla budanır; blok elle düzenlenmez.
+**Budama (14.12.2026):** `durum:add` 30 notun üstündeki en eskileri siler, ama **açık maddeli (`Açık: …`) notlar korunur** (tavan 60, `DURUM_HARD_MAX`); `Açık: yok/—` çözülmüş sayılır. Açık iş silinip kaybolmasın diye (`eski-00` böyle silinmişti). Test: `changelog-fragments.test.cjs`.
 
 ## Güvenlik ve döngü koruması
 - Engelleme **tek sefer**: Claude ikinci kez bitirirse (`stop_hook_active`) engellenmez, eksik [[LOG]]'a `⚠ eksik belge` olarak yazılır. Döngü olmaz ([[AGENT]] §8).
