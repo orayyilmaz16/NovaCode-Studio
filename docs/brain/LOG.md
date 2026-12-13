@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 13.12.2026 03:36 · auto/20261211-084744
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsc2NyaXB0cy90ZXN0 -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]]
+- Kod (2): `electron-main.cjs`, `scripts/tests/boot-check.test.cjs`
+- Belge (10): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/testing.md`, `durum.d/20261212-080855-test-kosucu-ve-bolme-a54e.md`, `durum.d/20261213-003116-kasa-testler-ve-ci-6483.md`, `durum.d/README.md` … (+2)
+- Durum: ✓ belgelendi
+
 ## 13.12.2026 03:32 · auto/20261211-084744
 <!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLHNj -->
 - Alan: [[actions/ci-cd|ci-cd]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/source-control|source-control]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (2): `src/components/AgentRepoPane.tsx`, `src/components/AgentWindow.tsx`
 - Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 11:11 · main
-<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
-- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
-- Kod (3): `scripts/tests/terminal-menu.test.cjs`, `src/components/AgentWindow.tsx`, `src/style.css`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/ui-design.md`
 - Durum: ✓ belgelendi

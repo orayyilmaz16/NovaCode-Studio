@@ -152,8 +152,12 @@ function createWindow() {
   mainWindow.on('maximize', sendMax);
   mainWindow.on('unmaximize', sendMax);
 
+  // Ölçüm turunda kapanış: yük bitti VE ilk kare çizildi (ready-to-show); yazılım çizimli sanal ekranda (Linux CI) ilk kare yüklemeden geç gelir.
+  let loadedForExit = false, paintedForExit = false;
+  const exitWhenReady = () => { if (loadedForExit && paintedForExit) setTimeout(() => app.quit(), 400); };
   mainWindow.once('ready-to-show', () => {
     perf.mark('ready-to-show');
+    paintedForExit = true; exitWhenReady();
     // NOVA_HEADLESS=1: otomatik testler için pencere ekran dışında, odaksız açılır (render sürer, kullanıcı görmez/etkilemez).
     if (process.env.NOVA_HEADLESS === '1') {
       mainWindow.setPosition(-3200, -3200);
@@ -179,7 +183,10 @@ function createWindow() {
     perf.mark('did-finish-load');
     perf.flush();
     // Ölçüm turu (scripts/perf-bench.cjs): yük bitip ağır modüller yüklenince kendiliğinden kapanır; normal kullanımda etkisiz.
-    if (perfOn && process.env.NOVA_PERF_EXIT === '1') setTimeout(() => app.quit(), 400);
+    if (perfOn && process.env.NOVA_PERF_EXIT === '1') {
+      loadedForExit = true; exitWhenReady();
+      setTimeout(() => app.quit(), 15000).unref(); // ilk kare hiç gelmezse takılma: boot-check eksik aşamayı raporlar
+    }
   });
 
   // Kapanış: kaydedilmemiş değişiklik denetimi renderer'dadır (app:close-request → app:close-response).

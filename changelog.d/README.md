@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261213-003448-boot-check-ilk-kare-16a0|fix · Açılış denetimi]] → [[docs/brain/actions/audit|audit]] · [[performance]]
 - [[20261213-003117-kasa-testler-8439|docs · Kalite]] → [[extensions]] · [[docs/brain/actions/audit|audit]] · [[source-control]]
 - [[20261213-002348-kasa-senkron-taslak-4223|docs · Belge akışı]] → [[autopilot]] · [[ci-cd]] · [[merge-conflicts]]
 - [[20261212-100803-kasa-bolme-watches-fe88|docs · Belgeler]] → [[docs/brain/actions/audit|audit]] · [[ci-cd]] · [[doc-sync]]

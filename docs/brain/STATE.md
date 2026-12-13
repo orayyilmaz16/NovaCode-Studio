@@ -56,7 +56,7 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 489 |
+| `electron-main.cjs` | 496 |
 | `electron-preload.cjs` | 404 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
@@ -381,7 +381,7 @@
 | `scripts/tests/autocommit.test.cjs` | 74 |
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
-| `scripts/tests/boot-check.test.cjs` | 35 |
+| `scripts/tests/boot-check.test.cjs` | 43 |
 | `scripts/tests/changelog-fragments.test.cjs` | 74 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |

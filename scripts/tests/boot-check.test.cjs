@@ -33,3 +33,11 @@ try {
   ok(B.findExe(undefined, tmp) === exe, 'release/win-unpacked altındaki exe bulunur');
   ok(B.findExe(path.join(tmp, 'yok.exe'), tmp) === null, 'verilen yol yoksa null');
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+
+// Ölçüm turu kapanışı: yük bitti ve ilk kare çizildi (ready-to-show) olmadan kapanmaz; ilk kare hiç gelmezse 15 sn tavan var.
+// (Linux CI'da yazılım çizimli sanal ekranda ilk kare yüklemeden geç gelir; sabit 400 ms ready-to-show'u kaçırıyordu.)
+{
+  const main = fs.readFileSync(path.join(__dirname, '..', '..', 'electron-main.cjs'), 'utf8');
+  ok(/exitWhenReady/.test(main) && /loadedForExit && paintedForExit/.test(main), 'ölçüm kapanışı yük + ilk kare ikisini bekler');
+  ok(/NOVA_PERF_EXIT === '1'[\s\S]{0,200}setTimeout\(\(\) => app\.quit\(\), 15000\)\.unref\(\)/.test(main), 'ilk kare hiç gelmezse 15 sn tavanla kapanır (takılma yok)');
+}
