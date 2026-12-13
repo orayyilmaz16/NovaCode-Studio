@@ -60,7 +60,6 @@ Devir notları da aynı şekilde `durum.d/` parçalarındadır ([[doc-sync]]); `
 - **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
 - **Denetleyen testler:** `sync-main.test.cjs`
 - **İzlediği kod:** `scripts/sync-main.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261213-111037-kasa-baglam-baglantilari-5bc5|13.12.2026 · kasa-baglam-baglantilari]]: link-check.yml ilk haftalık koşuda doğrulanacak; eşleşme gürültüsü görülürse ilgili aksiy…
 - **İlgili kararlar (tahmini):** [[DECISIONS#11.12.2026 — PR çakışmaları için `sync main` (dosya başına otomatik çözüm)|11.12.2026 — PR çakışmaları için `sync:main` (dosya baş…]] · [[DECISIONS#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-11#25.11.2026 — Dependabot auto-merge kapsamı genişledi|25.11.2026 — Dependabot auto-merge kapsamı genişledi]]
 - **Son sürümler (tahmini):** [[v1.12.0]]
 - **Harita:** [[MAP]]

@@ -93,6 +93,7 @@ IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan
 - **Ayrıntı notları:** [[security-denetim-gecmisi]]
 - **Denetleyen testler:** `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`
 - **İzlediği kod:** `electron/security/`, `electron-main.cjs`, `electron-preload.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]]: CodeQL uyarılarının main'de kapandığı PR birleşince panelden görülecek; eski-00 (gerçek G…
 - **İlgili kararlar (tahmini):** [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]] · [[karar-2026-11#28.11.2026 (GitHub oturumu yenileme token'ı)|28.11.2026 (GitHub oturumu: yenileme token'ı)]]
 - **Son sürümler (tahmini):** [[v1.19.4]]
 - **Harita:** [[MAP]]

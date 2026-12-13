@@ -526,7 +526,9 @@ class McpServer extends EventEmitter {
           description: String(t.description || '').slice(0, LIMITS.desc),
           inputSchema: isObj(t.inputSchema) ? t.inputSchema : { type: 'object', properties: {} },
           readOnly: !!(t.annotations && t.annotations.readOnlyHint === true),
-          destructive: !!(t.annotations && t.annotations.destructiveHint === true)
+          destructive: !!(t.annotations && t.annotations.destructiveHint === true),
+          // MCP şartnamesi: salt-okunur değilse ve destructiveHint=false demiyorsa araç yıkıcı sayılmalı; sunucu bildirmediyse "güvenli" varsayılmaz
+          unannotated: !(t.annotations && (t.annotations.readOnlyHint === true || t.annotations.destructiveHint === false))
         });
       }
       cursor = res && res.nextCursor;

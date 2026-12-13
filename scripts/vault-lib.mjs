@@ -7,13 +7,34 @@ import { posix } from "node:path";
 
 const base = (p) => posix.basename(p).replace(/\.md$/i, "").toLowerCase();
 
+/**
+ * HTML yorumlarını (`<!-- … -->`, HTML şartnamesi gibi `--!>` ile de kapanır) tarayıcıyla çıkarır; regex zinciri yerine tek geçişli tarama:
+ * iç içe/parçalı işaretler ("<!-<!---->-->") geride yorum başlangıcı bırakmaz, kapanmamış yorum metnin sonuna kadar yorum sayılır.
+ */
+export function stripHtmlComments(text) {
+  const once = (s) => {
+    let out = "", i = 0;
+    for (;;) {
+      const a = s.indexOf("<!--", i);
+      if (a < 0) return out + s.slice(i);
+      out += s.slice(i, a);
+      const e1 = s.indexOf("-->", a + 4), e2 = s.indexOf("--!>", a + 4);
+      const e = e1 < 0 ? e2 : e2 < 0 ? e1 : Math.min(e1, e2);
+      if (e < 0) return out; // kapanmamış yorum: gerisi yorum
+      i = e + (s.startsWith("--!>", e) ? 4 : 3);
+    }
+  };
+  // çıkarma yeni bir "<!--" birleştirebilir ("<!-" + "-->" kalıntısı): başlangıç kalmayana dek tekrarla (her turda metin kısalır, biter)
+  let s = String(text);
+  while (s.includes("<!--")) { const next = once(s); if (next === s) break; s = next; }
+  return s;
+}
+
 /** Bağlantı aranırken yok sayılan bölümler (uzunluk korunmaz; yalnız eşleşme için). */
 export function stripNonLinks(text) {
-  return String(text)
-    .replace(/```[\s\S]*?```/g, "")
-    .replace(/~~~[\s\S]*?~~~/g, "")
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/`[^`\n]*`/g, "");
+  const noFence = String(text).replace(/```[\s\S]*?```/g, "").replace(/~~~[\s\S]*?~~~/g, "");
+  // çit temizliği yorum işaretini açığa çıkarabilir ("<!-```x```-" gibi): yorumlar çitlerden SONRA ve tarayıcıyla temizlenir
+  return stripHtmlComments(noFence).replace(/`[^`\n]*`/g, "");
 }
 
 /** Bir notun ham bağlantı hedefleri: { kind: 'wiki'|'md', target } (başlık/blok/takma ad ayıklanmış). */

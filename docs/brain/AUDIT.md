@@ -52,9 +52,9 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-DYN-RE | `src/services/testParse.ts:53,62,70` | Döngüde dinamik RegExp üretimi olabilir (3×) |
 | düşük | PERF-LS-WRITE | `src/components/AgentFileView.tsx:246` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/AgentGithub.tsx:15` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-LS-WRITE | `src/components/AgentWindow.tsx:86,87` | localStorage yazımı: sık tetikleniyorsa debounce et (2×) |
+| düşük | PERF-LS-WRITE | `src/components/AgentWindow.tsx:88,89` | localStorage yazımı: sık tetikleniyorsa debounce et (2×) |
 | düşük | PERF-LS-WRITE | `src/components/ChatSessions.tsx:46` | localStorage yazımı: sık tetikleniyorsa debounce et |
-| düşük | PERF-LS-WRITE | `src/components/ConnectorsWindow.tsx:166` | localStorage yazımı: sık tetikleniyorsa debounce et |
+| düşük | PERF-LS-WRITE | `src/components/ConnectorsWindow.tsx:167` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/DiffHunks.tsx:53` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/GithubAccount.tsx:28` | localStorage yazımı: sık tetikleniyorsa debounce et |
 | düşük | PERF-LS-WRITE | `src/components/GitPanel.tsx:196,215,227` | localStorage yazımı: sık tetikleniyorsa debounce et (3×) |
@@ -130,5 +130,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 3060, `src/i18n/uiTextTheme.ts` 1413, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `src/components/SettingsPage.tsx` 1000, `src/components/AIAssistant.tsx` 966
+- En büyük kaynak dosyalar: `src/App.tsx` 3060, `src/i18n/uiTextTheme.ts` 1413, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `src/components/SettingsPage.tsx` 1000, `src/components/AIAssistant.tsx` 967
 - Üretim paketi (dist varsa): toplam JS 6891 KB; en büyük: i18n-CG-vYF0z.js 528 KB, index-DL5plUlD.js 329 KB, PtyView-B1DVU2by.js 328 KB, babel-D04THiSr.js 312 KB

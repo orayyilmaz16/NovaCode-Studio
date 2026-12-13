@@ -11,6 +11,8 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261213-112602-codeql-yorum-tarayici-c5de|13.12.2026 · codeql-yorum-tarayici]] → [[obsidian]] · [[testing]]
+- [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]] → [[mcp]] · [[security-kvkk]] · [[testing]]
 - [[20261213-111647-codeql-baglanti-duzeltme-f96e|13.12.2026 · codeql-baglanti-duzeltme]] → [[testing]] · [[ui-design]]
 - [[20261213-111037-kasa-baglam-baglantilari-5bc5|13.12.2026 · kasa-baglam-baglantilari]] → [[obsidian]] · [[merge-conflicts]]
 - [[20261213-102456-ci-test-tasinabilirlik-8013|13.12.2026 · ci-test-tasinabilirlik]] → [[testing]]
@@ -35,7 +37,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261210-000006-eski-06-aaaa|10.12.2026 · eski-06]] → [[docs/brain/actions/audit|audit]]
 - [[20261210-000005-eski-05-aaaa|10.12.2026 · eski-05]] → [[mcp]] · [[ui-design]] · [[testing]]
 - [[20261210-000004-eski-04-aaaa|10.12.2026 · eski-04]] → [[mcp]] · [[security-kvkk]] · [[terminal]]
-- [[20261210-000003-eski-03-aaaa|10.12.2026 · eski-03]] → [[ui-design]] · [[testing]]
+- [[20261210-000003-eski-03-aaaa|10.12.2026 · eski-03]] → [[docs/brain/actions/audit|audit]] · [[terminal]] · [[testing]]
 - [[20261210-000002-eski-02-aaaa|10.12.2026 · eski-02]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] · [[ui-design]]
 - [[20261210-000001-eski-01-aaaa|10.12.2026 · eski-01]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[ui-design]] · [[smart-welcome]]
 - [[20261210-000000-eski-00-aaaa|10.12.2026 · eski-00]] → [[i18n]] · [[testing]] · [[git-github]]

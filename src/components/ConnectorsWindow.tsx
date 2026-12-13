@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
+import { signInErrorKey } from '../services/mcpSignInError';
 import { Activity, Check, ExternalLink, KeyRound, Loader2, Plug, Plus, RotateCw, Search, Unplug, X } from 'lucide-react';
 import { t, getUiLang, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
@@ -149,7 +150,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
     try { await removeMcpServers([s]); } finally { setB(s.name, false); } // çıkış + durdur + yapılandırmadan sil; 8 sn "Geri al" teklifi açılır
   };
   const retry = async (s: McpServerInfo) => { setB(s.name, true); setE(s.name, ''); try { await api?.restart(s.id); await refreshMcp(); } finally { setB(s.name, false); } };
-  const signIn = async (s: McpServerInfo) => { setB(s.name, true); setE(s.name, ''); try { const r = await api?.login(s.id); if (r && !r.ok) setE(s.name, t('cnSignInFail')); await refreshMcp(); } catch { setE(s.name, t('cnSignInFail')); } finally { setB(s.name, false); } };
+  const signIn = async (s: McpServerInfo) => { setB(s.name, true); setE(s.name, ''); try { const r = await api?.login(s.id); if (r && !r.ok) setE(s.name, t(signInErrorKey(r.error))); await refreshMcp(); } catch { setE(s.name, t('cnSignInFail')); } finally { setB(s.name, false); } };
 
   const addCustom = async () => {
     if (!custom) return;

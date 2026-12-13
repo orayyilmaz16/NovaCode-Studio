@@ -18,7 +18,7 @@ import {
   DEFAULT_CHAT_MODEL, fileToImage, loadSessions, newSession, refineTitle, saveSessions, sessionToMarkdown, smartCategory, smartTitle, splitParts, titleFrom, uid,
   type AiSession, type CategoryId, type ChatMsg, type ToolCard
 } from '../services/aiClient';
-import { sessionAllowAdd, sessionAllowHas, sessionAllowRemove } from '../services/mcpSessionAllow';
+import { sessionAllowAdd, sessionAllowClear, sessionAllowHas, sessionAllowRemove } from '../services/mcpSessionAllow';
 import { ChatSessions } from './ChatSessions';
 import { ChatAppearance } from './ChatAppearance';
 import { accentStyle, useChatPrefs } from '../services/chatPrefs';
@@ -500,6 +500,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const deleteById = (id: string) => {
     // Yanıtı akan sohbet silinecekse önce durdurulur (takılı/yavaş yanıt silmeyi engellemesin)
     if (runRef.current?.sessionId === id) { void api?.cancel(runRef.current.runId); runRef.current = null; setBusy(false); }
+    sessionAllowClear(id); // silinen sohbetin oturum izinleri bellekte kalmasın
     const m = sessions.find((s) => s.id === id)?.mode ?? mode;
     const rest = sessions.filter((s) => s.id !== id);
     const sameMode = rest.filter((s) => s.mode === m).sort((a, b) => b.updatedAt - a.updatedAt);
