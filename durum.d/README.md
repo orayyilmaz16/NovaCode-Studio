@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261213-004130-kasa-siralama-bolme-taslak-f0df|13.12.2026 · kasa-siralama-bolme-taslak]] → [[obsidian]] · [[testing]] · [[brain-maintenance]]
 - [[20261213-003448-boot-check-linux-f427|13.12.2026 · boot-check-linux]] → [[testing]] · [[ci-cd]]
 - [[20261213-003116-kasa-testler-ve-ci-6483|13.12.2026 · kasa-testler-ve-ci]] → [[testing]] · [[docs/brain/actions/audit|audit]] · [[extensions]] · [[wiki]] · [[source-control]] · [[qa-agile]] · [[qa-automation]] · [[obsidian]] · [[ci-cd]]
 - [[20261213-002347-kasa-senkron-taslak-5351|13.12.2026 · kasa-senkron-taslak]] → [[obsidian]] · [[merge-conflicts]] · [[doc-sync]]

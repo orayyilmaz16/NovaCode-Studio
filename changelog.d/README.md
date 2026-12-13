@@ -23,10 +23,11 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261213-003448-boot-check-ilk-kare-16a0|fix · Açılış denetimi]] → [[docs/brain/actions/audit|audit]] · [[performance]]
+- [[20261213-004209-kasa-siralama-boot-a10c|docs · Geliştirici deneyimi]] → [[terminal]] · [[security-kvkk]] · [[performance]]
+- [[20261213-003448-boot-check-ilk-kare-16a0|fix · Açılış denetimi]] → [[performance]]
 - [[20261213-003117-kasa-testler-8439|docs · Kalite]] → [[extensions]] · [[docs/brain/actions/audit|audit]] · [[source-control]]
 - [[20261213-002348-kasa-senkron-taslak-4223|docs · Belge akışı]] → [[autopilot]] · [[ci-cd]] · [[merge-conflicts]]
-- [[20261212-100803-kasa-bolme-watches-fe88|docs · Belgeler]] → [[docs/brain/actions/audit|audit]] · [[ci-cd]] · [[doc-sync]]
+- [[20261212-100803-kasa-bolme-watches-fe88|docs · Belgeler]] → [[ci-cd]] · [[docs/brain/actions/audit|audit]] · [[doc-sync]]
 - [[20261212-100802-mcp-durdur-yeniden-baslama-4b9c|fix · MCP sunucusu durdurma]] → [[mcp]]
 - [[20261212-094027-kasa-saglik-0811|docs · Kasa sağlığı raporu]] → [[docs/brain/actions/audit|audit]] · [[monitoring]] · [[obsidian]]
 - [[20261212-093318-obsidian-verimlilik-1665|docs · Belgeler Obsidian'da daha düzenli]] → [[obsidian]] · [[doc-sync]]

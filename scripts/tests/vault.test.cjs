@@ -46,6 +46,12 @@ const root = path.join(__dirname, '..', '..');
   // ---- blok ve ön yazı
   const once = L.upsertBlock('Metin\n', 'x', 'gövde 1');
   ok(/<!-- x:start -->\ngövde 1\n<!-- x:end -->/.test(once) && L.upsertBlock(once, 'x', 'gövde 1') === once, 'blok ekleme idempotent');
+  // yetim bitiş/başlangıç işareti: temizlenir, tekrar üretimde blok birikmez
+  const orphan = 'Metin\n<!-- x:end -->\n';
+  const fixed = L.upsertBlock(orphan, 'x', 'gövde');
+  ok((fixed.match(/x:start/g) || []).length === 1 && (fixed.match(/x:end/g) || []).length === 1 && L.upsertBlock(fixed, 'x', 'gövde') === fixed, 'yetim bitiş işareti temizlenir, blok tek kalır ve idempotent');
+  const orphan2 = L.upsertBlock('A\n<!-- x:start -->\nyarım\n', 'x', 'gövde');
+  ok((orphan2.match(/x:start/g) || []).length === 1 && !orphan2.includes('yarım\n<!--') , 'yetim başlangıç işareti de temizlenir');
   ok(L.upsertBlock(once, 'x', 'gövde 2').includes('gövde 2') && !L.upsertBlock(once, 'x', 'gövde 2').includes('gövde 1'), 'blok yerinde değişir');
   ok(L.removeBlock(once, 'x').trim() === 'Metin', 'blok kaldırma');
   const fm = L.frontmatter('---\naction: mcp\nreads: [BRAIN, "STATE"]\ntriggers: ["mcp", "bağlayıcı"]\n---\n# x');

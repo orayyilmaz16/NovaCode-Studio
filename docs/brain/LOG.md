@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 13.12.2026 03:43 · auto/20261211-084744
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLHNj -->
+- Alan: [[actions/ci-cd|ci-cd]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (5): `.github/workflows/ci-cd.yml`, `scripts/run-tests.mjs`, `scripts/tests/run-tests.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`
+- Belge (15): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/security-kvkk.md`, `docs/brain/actions/terminal.md`, `docs/brain/actions/testing.md`, `docs/brain/decisions/karar-2026-12.md` … (+7)
+- Durum: ✓ belgelendi
+
 ## 13.12.2026 03:36 · auto/20261211-084744
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsc2NyaXB0cy90ZXN0 -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]]
 - Kod (2): `scripts/tests/terminal-menu.test.cjs`, `src/components/LocationPicker.tsx`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 12:19 · main
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRSZXBvUGFuZS50 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (2): `src/components/AgentRepoPane.tsx`, `src/components/AgentWindow.tsx`
-- Belge (2): `AGENT.md`, `CHANGELOG.md`
 - Durum: ✓ belgelendi

@@ -9,7 +9,7 @@
 //   npm test -- --list               yalnız listele
 // Saf yardımcılar dışa açıktır (scripts/tests/run-tests.test.cjs).
 import { spawn } from "node:child_process";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,6 +46,19 @@ export function selectTests(files, filters = []) {
 }
 
 /** Başarısız satırlar (FAIL, hata, zaman aşımı): kısaltılan kuyrukta kaybolmasın diye ayrıca basılır. */
+/**
+ * Çalıştırma sırası: en uzun süren test önce (kuyruğun sonunda tek uzun test kalıp havuzu boşta bırakmasın).
+ * Süresi bilinmeyen (yeni) testler en başa konur: ne kadar süreceği bilinmez. Bilinenler yavaştan hızlıya; eşitlik ada göre.
+ */
+export function orderBySlowest(tests, durations = {}) {
+  const known = (t) => Number.isFinite(durations[t]);
+  return [...tests].sort((a, b) => (known(a) === known(b) ? (known(a) ? durations[b] - durations[a] : 0) || a.localeCompare(b) : known(a) ? 1 : -1));
+}
+
+const TIMES_FILE = join(ROOT, "node_modules", ".cache", "nova-test-times.json");
+const loadTimes = () => { try { return JSON.parse(readFileSync(TIMES_FILE, "utf8")); } catch { return {}; } };
+const saveTimes = (t) => { try { mkdirSync(dirname(TIMES_FILE), { recursive: true }); writeFileSync(TIMES_FILE, JSON.stringify(t)); } catch { /* önbellek yazılamadı: sıra bir dahaki sefere eski kalır */ } };
+
 export function failLines(text) {
   return text.split(/\r?\n/).filter((l) => !/^ok\s/.test(l.trim()) && /^(FAIL|✗|Error|TypeError|AssertionError)|zaman aşımı|ECONNRESET|EADDRINUSE|EPERM/.test(l.trim())).slice(0, 20);
 }
@@ -112,7 +125,9 @@ async function main() {
   }
   console.log(`${tests.length} test, ${opts.jobs} paralel iş`);
   const t0 = Date.now();
-  const results = await runPool(tests, opts.jobs, async (file) => {
+  const times = loadTimes();
+  const ordered = opts.jobs > 1 ? orderBySlowest(tests, times) : tests;
+  const results = await runPool(ordered, opts.jobs, async (file) => {
     let r = await runOne(file, opts.timeoutMs);
     // Yük altında kararsız testler: bir kez daha dene; geçse bile "kararsız" diye kaydedilir ki sorun gizlenmesin
     for (let k = 0; !r.ok && k < opts.retries; k++) {
@@ -126,6 +141,9 @@ async function main() {
     if (opts.verbose && r.ok) console.log(r.out.trimEnd());
     return r;
   });
+  // Yalnız geçen koşuların süresi yazılır (çöken test kısa sürer, sırayı bozmasın); filtreli koşu yalnız kendi testlerini günceller
+  for (const r of results) if (r.ok) times[r.file] = Math.round(r.ms);
+  saveTimes(times);
   const failed = results.filter((r) => !r.ok);
   const flaky = results.filter((r) => r.flaky !== undefined && r.ok);
   for (const r of failed) {

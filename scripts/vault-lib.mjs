@@ -135,6 +135,8 @@ export function upsertBlock(text, name, body, where) {
   const i = text.indexOf(start);
   const j = text.indexOf(end);
   if (i >= 0 && j > i) return text.slice(0, i) + block + text.slice(j + end.length);
+  // Yetim işaret (bölme/taşıma sırasında bloğun yarısı kopmuş): temizlenmezse her üretimde yeni blok birikir (idempotent olmaz)
+  text = text.split(end).join("").split(start).join("");
   if (where) return where(text, block);
   return text.replace(/\s*$/, "") + "\n\n" + block + "\n";
 }

@@ -179,17 +179,11 @@ jobs:
         shell: bash
         run: npx vite build && npx electron-builder ${{ matrix.flag }} --dir --publish never
       # Paketli uygulamayı gerçekten açıp kapatır (geçici profil, gizli pencere): birim testlerin taklit ettiği ana süreçteki
-      # bozuk require / açılış hatası burada yakalanır. Windows zorunlu (yerelde doğrulandı); macOS/Linux bilgilendirici.
-      - if: steps.chg.outputs.run == 'true' && runner.os == 'Windows'
+      # bozuk require / açılış hatası burada yakalanır. Üç platformda zorunlu (13.12.2026: üçü de gerçek CI'da geçti);
+      # Linux'ta sanal ekran (xvfb-run) gerekir.
+      - if: steps.chg.outputs.run == 'true'
         name: Açılış denetimi (paketli uygulama)
         shell: bash
-        run: node scripts/boot-check.cjs --timeout 120
-      # macOS/Linux: yerelde denenemedi, bu yüzden bilgilendirici (continue-on-error): sonucu Actions'ta görünür, paketlemeyi kırmaz.
-      # Birkaç koşuda yeşil görülünce `continue-on-error` kaldırılıp adım zorunlu yapılır (docs/brain/actions/testing.md).
-      - if: steps.chg.outputs.run == 'true' && runner.os != 'Windows'
-        name: Açılış denetimi (paketli uygulama, bilgilendirici)
-        shell: bash
-        continue-on-error: true
         run: |
           if [ "$RUNNER_OS" = "Linux" ] && command -v xvfb-run >/dev/null 2>&1; then
             xvfb-run -a node scripts/boot-check.cjs --timeout 120

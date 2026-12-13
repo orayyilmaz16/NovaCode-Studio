@@ -44,4 +44,9 @@ const ok = (c, m) => { assert.ok(c, m); console.log('ok   ' + m); };
   ok(res.join() === '10,20,30,40,50,60', 'havuz sırayı korur');
   ok(peak === 2, 'havuz eşzamanlılık sınırına uyar');
   ok((await r.runPool([], 4, async () => 1)).length === 0, 'boş liste');
+  // sıralama: en yavaş önce, süresi bilinmeyen (yeni) en başta, eşitlikte ada göre
+  const ord = r.orderBySlowest(['a.test.cjs', 'b.test.cjs', 'c.test.cjs', 'd.test.cjs', 'e.test.cjs'], { 'a.test.cjs': 1000, 'b.test.cjs': 9000, 'd.test.cjs': 1000 });
+  ok(ord.join() === 'c.test.cjs,e.test.cjs,b.test.cjs,a.test.cjs,d.test.cjs', 'sıra: bilinmeyenler önce, sonra yavaştan hızlıya', ord.join());
+  ok(r.orderBySlowest(['x', 'y']).join() === 'x,y' && r.orderBySlowest([]).length === 0, 'sıra: süre yoksa ada göre, boş liste');
+  ok(r.orderBySlowest(['x', 'y'], { x: 'bozuk', y: null }).join() === 'x,y', 'sıra: bozuk önbellek değeri yok sayılır');
 })().catch((e) => { console.error(e); process.exit(1); });
