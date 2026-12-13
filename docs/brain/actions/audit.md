@@ -38,5 +38,7 @@ type: aksiyon
 - **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `audit.test.cjs`, `obsidian.test.cjs`
 - **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → aksiyon ba…]] · [[DECISIONS#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki belge y…]] · [[karar-2026-12#06.12.2026 — Performans ölçümü ve sertleştirme paketi|06.12.2026 — Performans ölçümü ve sertleştirme paketi]] · [[karar-2026-12#06.12.2026 — Biçim-farkı denetimi sınırı|06.12.2026 — Biçim-farkı denetimi sınırı]] · [[karar-2026-12#06.12.2026 — Obsidian kasası (kurucu isteği)|06.12.2026 — Obsidian kasası (kurucu isteği)]]
+- **Son sürümler (tahmini):** [[v1.26.0]] · [[v1.7.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

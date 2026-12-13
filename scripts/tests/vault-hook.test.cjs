@@ -17,7 +17,7 @@ const script = path.join(root, 'scripts', 'vault-hook.mjs');
   const g = (ti) => H.guardVerdict({ tool_input: ti }, R);
 
   // ---- guard: üretilen dosyalar ve bloklar
-  for (const f of ['docs/brain/LOG.md', 'docs/brain/STATE.md', 'docs/brain/MAP.md', 'docs/brain/AUDIT.md', 'docs/brain/MAP.canvas', 'durum.d/README.md', 'changelog.d/README.md', '.obsidian/graph.json', 'docs/brain/KOD-HARITASI.md']) {
+  for (const f of ['docs/brain/LOG.md', 'docs/brain/STATE.md', 'docs/brain/MAP.md', 'docs/brain/AUDIT.md', 'docs/brain/MAP.canvas', 'durum.d/README.md', 'changelog.d/README.md', '.obsidian/graph.json', 'docs/brain/KOD-HARITASI.md', 'docs/brain/SURUM-HARITASI.md']) {
     ok(/üretilen bir dosyadır/.test(g({ file_path: `${R}/${f}` }) || ''), `guard: ${f} üretilen dosya uyarısı`);
   }
   ok(g({ file_path: `${R}/docs/brain/actions/mcp.md`, old_string: 'x' , new_string: 'y' }) === null, 'guard: normal not düzenlemesi sessiz');

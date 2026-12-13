@@ -81,5 +81,6 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Denetleyen testler:** `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`
 - **İzlediği kod:** `electron/remote/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[karar-2026-12#08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)|08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kur…]] · [[karar-2026-11#23.11.2026 (uzak çalışma alanı)|23.11.2026 (uzak çalışma alanı)]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

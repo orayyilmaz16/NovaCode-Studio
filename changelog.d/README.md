@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261213-111037-kasa-baglam-baglantilari-d5e2|docs · Belge akışı]] → [[versioning]] · [[docs/brain/actions/audit|audit]] · [[autopilot]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

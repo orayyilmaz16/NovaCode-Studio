@@ -3,8 +3,8 @@ action: obsidian
 purpose: Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları
 reads: [BRAIN, PROJECT, brain-maintenance, security-kvkk]
 writes: [DECISIONS, STATE]
-watches: [scripts/vault.mjs, scripts/vault-lib.mjs, scripts/vault-hook.mjs, .obsidian/]
-enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs, scripts/tests/vault-hook.test.cjs]
+watches: [scripts/vault.mjs, scripts/vault-lib.mjs, scripts/vault-hook.mjs, scripts/check-links.mjs, .github/workflows/link-check.yml, .obsidian/]
+enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs, scripts/tests/vault-hook.test.cjs, scripts/tests/check-links.test.cjs]
 triggers: ["obsidian", "kasa", "vault", "grafik görünümü", "geri bağlantı", "wikilink"]
 type: aksiyon
 ---
@@ -80,6 +80,14 @@ Renkler (ilk eşleşen kazanır): harita beyaz · aksiyonlar mavi · ayrıntı n
 | `PostToolUse` (Edit/Write/MultiEdit) | Kasa belgesi yazılınca kasayı **bellekte** denetler; yalnız gerçek sorunları (kırık/belirsiz bağlantı, yetim, koddaki belge yolu, testsiz aksiyon) bildirir, aynı küme tekrar bildirilmez |
 Hook'lar **hiçbir kasa dosyası yazmaz**: arka planda not yeniden yazılırsa Claude'un sonraki `Edit`'i "okunduktan sonra değişti" diye düşebilir; bağlantı blokları tur sonunda üretilir (`auto-commit` `brain` çalıştırır). Hepsi `NOVA_VAULTHOOK=off` ile kapanır. Tur sonu kapısı [[doc-sync]]'te.
 
+**Bağlam bağlantıları (14.12.2026):** her aksiyon notunun üretilen bloğuna üç satır eklenir, hepsi **tahmini** olduğundan etiketlidir; not metnine dokunulmaz.
+- **Açık işler:** devir notundaki `Açık: …` cümlesi, `alan` işaretliyse o aksiyona, işaretsizse not adı + açık cümleden eşleşen en çok 2 aksiyona bağlanır. MAP "Açık işler" satırları da ilgili aksiyona bağlı olur.
+- **İlgili kararlar:** karar günlüğü ve aylık arşivlerdeki kayıtlar **yalnız başlığa** göre (tüm metin çok gürültülüydü: her kayıt birçok alandan söz eder) ve metinde `` `ad` `` ya da `actions/ad.md` diye açıkça anılan aksiyona göre eşleşir; Obsidian başlık bağlantısıyla (`[[DECISIONS#başlık|…]]`) verilir. Ters yönde `DECISIONS.md`'de `vault:topics` konu dizini aksiyona bağlanır.
+- **Son sürümler:** sürüm notunun kalın başlıklarına göre (her sürümde geçen "Patch sürümü / patch release" kalıbı hariç); tüm sürümler [[SURUM-HARITASI]]'nda. Kamuya açık `release-notes/` dosyalarına **dokunulmaz** (GitHub Release gövdesi olarak yayımlanır, iç aksiyon adları sızmasın).
+Eşleşme kaynağı aksiyon `triggers`'ıdır; yanlış eşleşme görürsen `triggers`'ı daralt. `[[KOD-HARITASI]]`'nda ayrıca **Test → aksiyon** tablosu vardır (yeni test hangi aksiyonun `enforcedBy`'ına yazılacak).
+
+**Dış bağlantı denetimi (`npm run links:check`, `link-check.yml`):** belgelerdeki dış http(s) adreslerini (README, SECURITY, wiki, docs/brain; LOG/STATE/AUDIT ve karar arşivi hariç) haftada bir (Pazartesi) ve elle tetiklenince dener. 404/410/DNS yok = **kırık** (iş kırmızı, `ci-failure-issue` tek issue açar); bot engeli, 5xx ve zaman aşımı **uyarı** (iş özetinde, kırmaz); giriş gerektiren GitHub sayfalarının anonim 404'ü kırık sayılmaz. İç bağlantılar `brain:check`'te. KVKK: yalnız halka açık adreslere genel User-Agent'la HEAD/GET gider, depo içeriği ya da kişisel veri gitmez, uygulamada değil yalnız CI'da çalışır.
+
 **Kod → aksiyon haritası ([[KOD-HARITASI]]):** `watches`/`enforcedBy`'dan üretilir; "bu dosyayı değiştirdim, hangi notu ve testi gözden geçirmeliyim" tablosu. **Tablolar (Bases):** `Test-kapsami` (aksiyon → test, izlenen kod) ve `Bakim` (boyuta göre) eklendi; `Aksiyonlar` tablosuna `watches`/`enforcedBy` sütunu. Var olan `.base` dosyasına dokunulmaz (Obsidian'da eklenen görünüm korunur): yeni sütunlar yalnız yeni kurulumda gelir. Bu depodaki `Aksiyonlar.base` elle güncellendi. Tablo sözdizimi Obsidian'da gözle denenmedi.
 
 **Taslak (`npm run taslak`):** değişen dosya yollarından (içerik ve sohbet yok) `docs/brain/notlar/taslaklar/` altına (git dışı) devir/karar notu taslağı yazar; alanlar `watches`+`enforcedBy`'dan gelir. "Ne yapıldı / DENENMEDİ / Açık" alanları `<…>` yer tutucusudur: doldurulmadan `npm run taslak:onayla -- <dosya> --slug <ad>` reddeder; onayda `durum.d` notu (alan işaretiyle) ve doluysa karar günlüğü kaydı yazılır. Stop hook taslağı kendisi **üretmez** (yan etkisiz kalsın); eksik devir notu uyarısı komutu hatırlatır.
@@ -99,7 +107,10 @@ Kasa tamamen yereldir; ağa gidilmez. Belgelerde kişisel veri, anahtar, token y
 
 - **Okur:** [[BRAIN]] · [[PROJECT]] · [[brain-maintenance]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[STATE]]
-- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`
-- **İzlediği kod:** `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `scripts/vault-hook.mjs`, `.obsidian/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`
+- **İzlediği kod:** `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `scripts/vault-hook.mjs`, `scripts/check-links.mjs`, `.github/workflows/link-check.yml`, `.obsidian/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261213-111037-kasa-baglam-baglantilari-5bc5|13.12.2026 · kasa-baglam-baglantilari]]: link-check.yml ilk haftalık koşuda doğrulanacak; eşleşme gürültüsü görülürse ilgili aksiy… · [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: 10.12.2026 tarihli eski-00…03 notlarındaki 4 açık madde bayat olabilir, tek tek bakılıp A… · [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]]: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi.
+- **İlgili kararlar (tahmini):** [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → aksiyon ba…]] · [[DECISIONS#13.12.2026 — Kasa hook'ları, kod→aksiyon haritası, Bases; "Açık işler" sınırı kaldırıldı|13.12.2026 — Kasa hook'ları, kod→aksiyon haritası, Base…]] · [[DECISIONS#12.12.2026 — Obsidian kasası büyük notlar bölündü, karar günlüğü arşivlenir, not türü ve çalışma araçları|12.12.2026 — Obsidian kasası: büyük notlar bölündü, kar…]] · [[DECISIONS#12.12.2026 — Obsidian kasası tek bağlı grafik ve kendi kendini bağlayan notlar|12.12.2026 — Obsidian kasası: tek bağlı grafik ve kendi…]] · [[karar-2026-12#06.12.2026 — Obsidian kasası (kurucu isteği)|06.12.2026 — Obsidian kasası (kurucu isteği)]]
+- **Son sürümler (tahmini):** [[v1.26.0]] · [[v1.19.10]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

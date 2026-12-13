@@ -36,6 +36,7 @@
 | `changelog:add` | `node scripts/changelog-add.mjs` |
 | `brain` | `node scripts/brain.mjs` |
 | `brain:check` | `node scripts/brain.mjs --check` |
+| `links:check` | `node scripts/check-links.mjs` |
 | `perf` | `node scripts/perf-bench.cjs fs` |
 | `perf:check` | `node scripts/perf-bench.cjs fs --check` |
 | `perf:startup` | `node scripts/perf-bench.cjs startup --check` |
@@ -332,6 +333,7 @@
 | `scripts/changelog-lib.mjs` | 56 |
 | `scripts/check-bundle.mjs` | 39 |
 | `scripts/check-hygiene.mjs` | 75 |
+| `scripts/check-links.mjs` | 123 |
 | `scripts/check-version.mjs` | 84 |
 | `scripts/dep-changelog.mjs` | 52 |
 | `scripts/dep-review.mjs` | 56 |
@@ -361,7 +363,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 214 |
-| `scripts/vault.mjs` | 701 |
+| `scripts/vault.mjs` | 783 |
 
 ### Testler
 | Dosya | Satır |
@@ -384,6 +386,7 @@
 | `scripts/tests/autopilot.test.cjs` | 94 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
 | `scripts/tests/changelog-fragments.test.cjs` | 74 |
+| `scripts/tests/check-links.test.cjs` | 98 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/composer-picker.test.cjs` | 38 |
@@ -478,7 +481,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 334 |
+| `scripts/tests/vault.test.cjs` | 376 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 
@@ -691,6 +694,7 @@
 | `.github/workflows/dependabot-automerge.yml` | Dependabot güvenli güncellemeleri otomatik birleştir | `automerge` (Patch/minor ise auto-merge) |
 | `.github/workflows/docker.yml` | Docker - Derle, Test, Yayınla, Dağıt | `image` (İmaj (${{ matrix.name }})), `deploy` (Dağıt (${{ matrix.name }})), `docs` (Docker belgesi) |
 | `.github/workflows/health-monitor.yml` | Sağlık ve güvenlik izleme | `monitor` (Ölç, logla, bildir) |
+| `.github/workflows/link-check.yml` | Dış bağlantı denetimi | `links` (Dış adresleri doğrula) |
 | `.github/workflows/pr-conflict.yml` | PR çakışma bildirimi | `scan` (Çakışan PR'ları işaretle) |
 | `.github/workflows/project-sync.yml` | Proje senkronu (issue ve PR → Projects) | `sync` (Kartı ve durumu güncelle) |
 | `.github/workflows/qa-sweep.yml` | Kalite taraması (otomatik) | `sweep` (Tara ve bildir) |
@@ -783,6 +787,7 @@
 | [[sablon-ayrinti]] | `docs/brain/sablonlar/sablon-ayrinti.md` | Bu ayrıntı notu neyi anlatır, bir cümle |
 | [[sablon-karar]] | `docs/brain/sablonlar/sablon-karar.md` | sablon-karar |
 | [[STATE]] | `docs/brain/STATE.md` | Proje durumu (otomatik üretilir) |
+| [[SURUM-HARITASI]] | `docs/brain/SURUM-HARITASI.md` | Sürüm → aksiyon haritası |
 | [[VERSIONS]] | `docs/brain/VERSIONS.md` | Sürüm geçmişi (otomatik) |
 | [[PRIVACY]] | `PRIVACY.md` | Gizlilik Politikası / Privacy Policy |
 | [README](README.md) | `README.md` | NovaCode Studio |

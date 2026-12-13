@@ -1,0 +1,96 @@
+---
+tags: [harita]
+type: harita
+---
+# Sürüm → aksiyon haritası
+
+> `scripts/vault.mjs` üretir; **elle düzenleme**. Aksiyon eşleşmesi sürüm notunun metnine göre **tahminidir** (aksiyon tetikleyicileri); kamuya açık `release-notes/` dosyalarına dokunulmaz. Bağlam: [[MAP]].
+
+84 sürüm.
+
+| Sürüm | Etkilenen aksiyonlar (tahmini) |
+|---|---|
+| [[v1.26.0]] | [[obsidian]] · [[mcp]] · [[docs/brain/actions/audit|audit]] |
+| [[v1.25.1]] | [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] |
+| [[v1.25.0]] | [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] · [[testing]] |
+| [[v1.24.0]] | [[ci-cd]] · [[extensions]] · [[git-github]] |
+| [[v1.23.5]] | — |
+| [[v1.23.4]] | [[git-github]] |
+| [[v1.23.3]] | — |
+| [[v1.23.2]] | [[git-github]] · [[qa-agile]] · [[source-control]] |
+| [[v1.23.1]] | — |
+| [[v1.23.0]] | [[preview]] · [[git-github]] · [[mcp]] |
+| [[v1.22.0]] | [[terminal]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[autopilot]] |
+| [[v1.21.0]] | [[search-palette]] · [[motion]] · [[terminal]] |
+| [[v1.20.1]] | [[updates]] |
+| [[v1.20.0]] | [[motion]] · [[search-palette]] · [[ui-design]] |
+| [[v1.19.13]] | [[settings]] |
+| [[v1.19.12]] | — |
+| [[v1.19.11]] | — |
+| [[v1.19.10]] | [[explorer]] · [[obsidian]] |
+| [[v1.19.9]] | [[smart-welcome]] |
+| [[v1.19.8]] | — |
+| [[v1.19.7]] | [[updates]] |
+| [[v1.19.6]] | [[smart-welcome]] |
+| [[v1.19.5]] | — |
+| [[v1.19.4]] | [[security-kvkk]] · [[performance]] |
+| [[v1.19.3]] | [[search-palette]] |
+| [[v1.19.2]] | [[qa-automation]] · [[autopilot]] · [[doc-sync]] |
+| [[v1.19.1]] | — |
+| [[v1.19.0]] | [[explorer]] · [[motion]] · [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| [[v1.18.6]] | [[terminal]] |
+| [[v1.18.5]] | [[terminal]] |
+| [[v1.18.4]] | [[terminal]] |
+| [[v1.18.3]] | [[motion]] · [[terminal]] · [[testing]] |
+| [[v1.18.2]] | [[testing]] |
+| [[v1.18.1]] | [[testing]] |
+| [[v1.18.0]] | [[debugging]] · [[monitoring]] · [[terminal]] |
+| [[v1.17.3]] | — |
+| [[v1.17.2]] | [[ci-cd]] |
+| [[v1.17.1]] | — |
+| [[v1.17.0]] | [[preview]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[brain-maintenance]] |
+| [[v1.16.1]] | [[mcp]] |
+| [[v1.16.0]] | [[mcp]] |
+| [[v1.15.0]] | [[mcp]] |
+| [[v1.14.0]] | [[mcp]] |
+| [[v1.13.10]] | [[mcp]] · [[terminal]] |
+| [[v1.13.9]] | [[mcp]] |
+| [[v1.13.8]] | [[settings]] · [[search-palette]] |
+| [[v1.13.7]] | [[settings]] · [[search-palette]] |
+| [[v1.13.6]] | [[motion]] · [[settings]] |
+| [[v1.13.5]] | [[settings]] |
+| [[v1.13.4]] | [[git-github]] · [[source-control]] |
+| [[v1.13.3]] | — |
+| [[v1.13.2]] | — |
+| [[v1.13.1]] | — |
+| [[v1.13.0]] | [[settings]] |
+| [[v1.12.4]] | [[source-control]] |
+| [[v1.12.3]] | — |
+| [[v1.12.2]] | [[updates]] |
+| [[v1.12.1]] | — |
+| [[v1.12.0]] | [[source-control]] · [[merge-conflicts]] |
+| [[v1.11.1]] | — |
+| [[v1.11.0]] | [[git-github]] |
+| [[v1.10.4]] | [[git-github]] |
+| [[v1.10.3]] | [[settings]] |
+| [[v1.10.2]] | [[settings]] |
+| [[v1.10.1]] | [[debugging]] |
+| [[v1.10.0]] | [[git-github]] · [[ui-design]] · [[source-control]] |
+| [[v1.9.4]] | [[analytics]] |
+| [[v1.9.3]] | [[updates]] |
+| [[v1.9.2]] | [[monitoring]] · [[sync-deploy]] · [[versioning]] |
+| [[v1.9.1]] | [[monitoring]] · [[versioning]] · [[release]] |
+| [[v1.9.0]] | [[versioning]] |
+| [[v1.8.0]] | — |
+| [[v1.7.2]] | [[updates]] |
+| [[v1.7.1]] | — |
+| [[v1.7.0]] | [[updates]] · [[docs/brain/actions/audit|audit]] |
+| [[v1.6.1]] | — |
+| [[v1.6.0]] | [[explorer]] · [[git-github]] · [[settings]] |
+| [[v1.5.1]] | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| [[v1.5.0]] | [[preview]] · [[terminal]] · [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| [[v1.4.2]] | [[preview]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[performance]] |
+| [[v1.4.1]] | [[i18n]] |
+| [[v1.4.0]] | [[source-control]] · [[updates]] · [[preview]] |
+| [[v1.1.1]] | — |
+| [[v1.1.0]] | — |

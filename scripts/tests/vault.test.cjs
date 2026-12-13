@@ -280,7 +280,7 @@ const root = path.join(__dirname, '..', '..');
   const heads = (t) => (t.match(/^## \d{2}\./gm) || []).length;
   const arc12 = fs.readFileSync(path.join(tmp4, 'docs/brain/decisions/karar-2026-12.md'), 'utf8');
   ok(heads(dec) === K && heads(arc) === 6 && heads(dec) + heads(arc) + heads(arc12) === ent.length, `karar günlüğü: en yeni ${K} kalır, eskiler aylık arşive; kayıt kaybı yok`, `${heads(dec)}+${heads(arc)}+${heads(arc12)}`);
-  ok(/^# Karar günlüğü\n\nYeni karar en üste\.\n\n## 15\.12\.2026 — En yeni/.test(dec), 'baş metin korunur, sona eklenen yeni kayıt en üste sıralanır');
+  ok(/^# Karar günlüğü\n\nYeni karar en üste\.\n\n(<!-- vault:topics:start -->[\s\S]*?<!-- vault:topics:end -->\n\n)?## 15\.12\.2026 — En yeni/.test(dec), 'baş metin korunur (konu bloğu araya girebilir), sona eklenen yeni kayıt en üste sıralanır');
   ok(/\ntype: karar\nmonth: 2026-11\n/.test(arc) && /\[\[DECISIONS\|/.test(arc) && /\[\[karar-2026-11\|Kasım 2026\]\] \(6\)/.test(dec), 'arşiv türlü ve günlüğe bağlı; günlük arşivi sayısıyla listeler');
   ok(/\ntags: \[karar\]\n/.test(arc) && /<!-- vault:topics:start -->\n\*\*Konular[\s\S]*- \*\*karar\*\* \(6\):/.test(arc) && arc.indexOf('vault:topics:end') < arc.indexOf('## 1'), 'arşiv: konu etiketi (tags) ve konu dizini, kayıtlardan önce', arc.slice(0, 420));
   ok(run4().writes.size === 0, 'karar arşivi idempotent', [...run4().writes.keys()].join());
@@ -330,5 +330,47 @@ const root = path.join(__dirname, '..', '..');
   ok(Date.now() - t0 < 10000, `gerçek depo denetimi hızlı (${Date.now() - t0} ms)`);
   ok(/vault\.mjs/.test(fs.readFileSync(path.join(root, 'scripts/brain.mjs'), 'utf8')), 'brain.mjs üretimde ve --check\'te kasayı çalıştırır (Stop hook + CI)');
 
-  console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm kasa testleri geçti');
+    // ---- bağlam bağlantıları: açık iş / karar / sürüm → aksiyon, karar konu dizini, sürüm haritası
+  {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-c-'));
+    const W6 = (f, t6) => { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.writeFileSync(path.join(d, f), t6); };
+    W6('docs/brain/BRAIN.md', '# B\n');
+    W6('docs/brain/actions/mcp.md', '---\naction: mcp\npurpose: MCP\nreads: [BRAIN]\nwrites: [DECISIONS]\ntriggers: ["mcp", "bağlayıcı"]\n---\n# MCP\n');
+    W6('docs/brain/actions/obsidian.md', '---\naction: obsidian\npurpose: kasa\nreads: [BRAIN]\nwrites: [DECISIONS]\ntriggers: ["obsidian", "kasa"]\n---\n# Kasa\n');
+    W6('docs/brain/DECISIONS.md', '# Karar günlüğü\n\nGiriş.\n\n## 13.12.2026 — mcp sunucu durdurma düzeltildi\nKarar: x. Neden: y.\n\n## 12.12.2026 — Obsidian kasası bölündü\nKarar: z.\n');
+    W6('durum.d/20261213-100000-mcp-isi-aaaa.md', '- 13.12.2026: iş. Açık: sunucu zaman aşımı izlenecek. <!-- alan: mcp -->\n');
+    W6('durum.d/20261212-100000-kasa-isi-bbbb.md', '- 12.12.2026: obsidian kasası işi. Açık: gözle denenmedi.\n');
+    W6('durum.d/20261211-100000-kapali-cccc.md', '- 11.12.2026: bitti. Açık: yok.\n');
+    W6('durum.d/README.md', '# Devir\n');
+    W6('release-notes/v1.0.0.md', '## Sürüm\n**Patch sürümü / patch release**\n- **MCP bağlayıcı düzeltmesi:** metin\n');
+    const f6 = ['docs/brain/BRAIN.md', 'docs/brain/actions/mcp.md', 'docs/brain/actions/obsidian.md', 'docs/brain/DECISIONS.md', 'durum.d/20261213-100000-mcp-isi-aaaa.md', 'durum.d/20261212-100000-kasa-isi-bbbb.md', 'durum.d/20261211-100000-kapali-cccc.md', 'durum.d/README.md', 'release-notes/v1.0.0.md'];
+    const run6 = (extra = []) => V.plan({ root: d, files: [...new Set([...f6, ...extra])], read: (f) => fs.readFileSync(path.join(d, f), 'utf8') });
+    const p6 = run6();
+    const mcp6 = p6.writes.get('docs/brain/actions/mcp.md') || '';
+    ok(/\*\*Açık işler:\*\* \[\[20261213-100000-mcp-isi-aaaa\|13\.12\.2026 · mcp-isi\]\]: sunucu zaman aşımı izlenecek\./.test(mcp6) && !/kapali/.test(mcp6), 'aksiyon: alan işaretli açık iş bağlanır, "Açık: yok" notu bağlanmaz', mcp6);
+    ok(/\*\*İlgili kararlar \(tahmini\):\*\* \[\[DECISIONS#13\.12\.2026 — mcp sunucu durdurma düzeltildi\|13\.12\.2026 — mcp sunucu durdurma düzeltildi\]\]/.test(mcp6), 'aksiyon: başlığı eşleşen karar, başlık bağlantısıyla listelenir', mcp6);
+    ok(/\*\*Son sürümler \(tahmini\):\*\* \[\[v1\.0\.0\]\]/.test(mcp6), 'aksiyon: kalın başlığı eşleşen sürüm notu listelenir', mcp6);
+    const obs6 = p6.writes.get('docs/brain/actions/obsidian.md') || '';
+    ok(/\*\*Açık işler:\*\* \[\[20261212-100000-kasa-isi-bbbb\|12\.12\.2026 · kasa-isi\]\]/.test(obs6) && !/mcp-isi/.test(obs6), 'aksiyon: alan işaretsiz açık iş ad+açık cümleden eşleşir, başka aksiyona sızmaz', obs6);
+    const map6 = p6.writes.get('docs/brain/MAP.md') || '';
+    ok(/mcp-isi\]\]: sunucu zaman aşımı izlenecek\. → \[\[mcp\]\]/.test(map6), 'harita: açık iş satırı ilgili aksiyona bağlanır', map6);
+    const dec6 = p6.writes.get('docs/brain/DECISIONS.md') || '';
+    ok(/<!-- vault:topics:start -->[\s\S]*\[\[mcp\]\] \(1\): \[\[DECISIONS#13\.12\.2026/.test(dec6) && dec6.indexOf('vault:topics:end') < dec6.indexOf('## 13.12.2026'), 'karar günlüğü: konu dizini ilk kayıttan önce, aksiyona bağlı', dec6);
+    const sm6 = p6.writes.get('docs/brain/SURUM-HARITASI.md') || '';
+    ok(/\| \[\[v1\.0\.0\]\] \| \[\[mcp\]\] \|/.test(sm6) && /^---\ntags: \[harita\]\ntype: harita/.test(sm6) && !/Patch sürümü/.test(sm6), 'SURUM-HARITASI: sürüm → aksiyon satırı, "Patch sürümü" kalıbı eşleşmeye girmez', sm6);
+    ok(/\[\[SURUM-HARITASI\]\]/.test(map6), 'SURUM-HARITASI haritadan bağlanır');
+    for (const [f7, t7] of p6.writes) W6(f7, t7);
+    const p6b = run6([...p6.writes.keys()].filter((k) => k.endsWith('.md')));
+    ok(p6b.writes.size === 0 && V.problems(p6b).length === 0, 'bağlam blokları idempotent, kasa hatasız', [...p6b.writes.keys()].join() + V.problems(p6b).join(' | '));
+    // kayıt içermeyen karar günlüğü: konu bloğu arşiv bloğunun İÇİNE girmez
+    W6('docs/brain/DECISIONS.md', '# Kararlar\n');
+    const e6 = run6(['docs/brain/DECISIONS.md']).writes.get('docs/brain/DECISIONS.md') || '';
+    ok(e6.indexOf('vault:topics:end') < e6.indexOf('vault:archive:start'), 'boş karar günlüğünde konu bloğu arşiv bloğunun dışında kalır', e6);
+    // KOD-HARITASI: test → aksiyon tablosu (gerçek depo)
+    const km = fs.readFileSync(path.join(root, 'docs/brain/KOD-HARITASI.md'), 'utf8');
+    ok(/## Test → aksiyon/.test(km) && /\| `vault\.test\.cjs` \| \[\[obsidian\]\]/.test(km), 'KOD-HARITASI: test → aksiyon tablosu');
+    fs.rmSync(d, { recursive: true, force: true });
+  }
+
+console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm kasa testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });
