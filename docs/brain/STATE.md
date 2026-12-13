@@ -394,7 +394,7 @@
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
 | `scripts/tests/docsync.test.cjs` | 84 |
-| `scripts/tests/draft-notes.test.cjs` | 85 |
+| `scripts/tests/draft-notes.test.cjs` | 86 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |

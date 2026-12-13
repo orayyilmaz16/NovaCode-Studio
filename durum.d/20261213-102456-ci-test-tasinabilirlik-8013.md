@@ -1,0 +1,1 @@
+- 13.12.2026: PR #435 CI'sı iki test hatası yüzünden kırmızıydı: vault-hook testi Windows'a özgü yol (C:/proje) varsayıyordu (Linux'ta mutlak değil), draft-notes testindeki sahte TOKEN değeri gitleaks'e takıldı. İkisi de düzeltildi (os.tmpdir, çalışma anında birleştirme); kural testing.md'ye yazıldı. Linux CI'da yeniden koşuda doğrulanacak. Açık: yok. <!-- alan: testing -->

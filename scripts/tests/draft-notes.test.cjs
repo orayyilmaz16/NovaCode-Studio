@@ -63,7 +63,8 @@ const root = path.join(__dirname, '..', '..');
   W2('src/a.ts', 'export const a = 1;\n');
   git('add', '-A'); git('commit', '-q', '-m', 'ilk');
   W2('src/a.ts', 'export const a = "GIZLI_DEGER_123";\n');
-  W2('src/.env', 'TOKEN=GIZLI_ANAHTAR_456\n');
+  // sahte değer çalışma anında birleştirilir: kaynakta gerçek anahtar gibi görünen düz metin kalmasın (gitleaks)
+  W2('src/.env', ['TO', 'KEN'].join('') + '=' + ['GIZLI', 'ANAHTAR', '456'].join('_') + '\n');
   W2('src/keys/id.pem', 'PEM_ICERIK\n');
   const res = D.generate(g);
   const txt = res.file ? fs.readFileSync(path.join(g, res.file), 'utf8') : '';

@@ -13,7 +13,7 @@ const script = path.join(root, 'scripts', 'vault-hook.mjs');
 
 (async () => {
   const H = await import(pathToFileURL(script).href);
-  const R = 'C:/proje';
+  const R = path.join(os.tmpdir(), 'nova-proje').split('\\').join('/'); // platformdan bağımsız mutlak kök (Windows ve Linux)
   const g = (ti) => H.guardVerdict({ tool_input: ti }, R);
 
   // ---- guard: üretilen dosyalar ve bloklar
@@ -24,7 +24,7 @@ const script = path.join(root, 'scripts', 'vault-hook.mjs');
   ok(/bloğunun içi üretilir/.test(g({ file_path: `${R}/docs/brain/actions/mcp.md`, old_string: '<!-- vault:links:start -->\nx' }) || ''), 'guard: vault bloğu içini düzenlemek uyarılır');
   ok(/bloğunun içi/.test(g({ file_path: `${R}/docs/brain/actions/mcp.md`, edits: [{ old_string: 'a', new_string: 'b' }, { old_string: 'c', new_string: '<!-- vault:index:end -->' }] }) || ''), 'guard: MultiEdit içindeki blok işareti yakalanır');
   ok(g({ file_path: `${R}/src/App.tsx`, old_string: '<!-- vault:x -->' }) === null, 'guard: md olmayan dosyada blok işareti uyarı çıkarmaz');
-  ok(g({ file_path: 'C:/baska/docs/brain/LOG.md' }) === null && g({}) === null, 'guard: depo dışı yol ve boş girdi sessiz');
+  ok(g({ file_path: path.join(os.tmpdir(), 'baska', 'docs/brain/LOG.md') }) === null && g({}) === null, 'guard: depo dışı yol ve boş girdi sessiz');
 
   // ---- post: yalnız kasa belgelerinde ve üretilen olmayanlarda denetim
   const c = (f) => H.shouldCheck({ tool_input: { file_path: `${R}/${f}` } }, R);
