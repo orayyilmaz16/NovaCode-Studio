@@ -1,0 +1,17 @@
+filters:
+  and:
+    - file.inFolder("docs/brain/details")
+    - file.ext == "md"
+    - file.basename != "README"
+views:
+  - type: table
+    name: Ayrıntı notları
+    order:
+      - file.name
+      - parent
+      - purpose
+      - file.size
+      - file.mtime
+    sort:
+      - property: parent
+        direction: ASC

@@ -575,6 +575,8 @@ export interface ElectronBridge {
   trust?: {
     status: () => Promise<{ root: string; trusted: boolean }>;
     grant: () => Promise<{ success: boolean; trusted: boolean }>;
+    /** Açık klasörün güvenini kaldırır (kısıtlı mod). Yalnız açık klasör; yol gönderilmez. */
+    restrict: () => Promise<{ success: boolean; trusted: boolean }>;
     list: () => Promise<{ folders: { key: string; label: string }[]; consent: string[]; bases: string[] }>;
     revoke: (kind: 'folders' | 'consent' | 'bases', value: string) => Promise<{ success: boolean }>;
     onChange: (callback: (s: { root: string; trusted: boolean }) => void) => () => void;

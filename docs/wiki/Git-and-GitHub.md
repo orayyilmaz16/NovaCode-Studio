@@ -37,3 +37,8 @@ Clicking a repo does not clone it: the right panel switches to a repo view showi
 In the "Changes" tab, tick the files to include, write the message (optionally suggested by the local AI) and press "Commit" or "Commit and push". No need to go to the editor or the GitHub site. Your GitHub account must be connected.
 
 Clicking a file in the repo view does not redirect to GitHub: it opens as a read-only tab in the right-hand viewer (up to 1 MB, binary files are not shown). Use "Clone and open" to edit.
+
+<!-- vault:lang:start -->
+---
+🌐 [Türkçe](Git-ve-GitHub)
+<!-- vault:lang:end -->

@@ -213,6 +213,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   trust: {
     status: () => ipcRenderer.invoke('trust:status'),
     grant: () => ipcRenderer.invoke('trust:grant'),
+    restrict: () => ipcRenderer.invoke('trust:restrict'),
     list: () => ipcRenderer.invoke('trust:list'),
     revoke: (kind, value) => ipcRenderer.invoke('trust:revoke', kind, value),
     onChange: (callback) => {

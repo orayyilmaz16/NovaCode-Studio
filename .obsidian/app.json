@@ -3,7 +3,7 @@
   "newLinkFormat": "shortest",
   "alwaysUpdateLinks": true,
   "promptDelete": true,
-  "showUnsupportedFiles": true,
+  "showUnsupportedFiles": false,
   "userIgnoreFilters": [
     "node_modules/",
     "dist/",
@@ -19,5 +19,8 @@
     "/\\.(pem|key|pfx|p12|keystore|jks|enc)$/",
     "/(^|\\/)(secrets?|credentials?)\\./i",
     "/github-token\\.bin$/"
-  ]
+  ],
+  "newFileLocation": "folder",
+  "newFileFolderPath": "docs/brain/notlar",
+  "attachmentFolderPath": "docs/brain/ekler"
 }

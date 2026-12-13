@@ -103,7 +103,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
   eq((await m.scanWorkspace(R, [])).files, [], 'API yoksa boş sonuç, çökmez');
 
   // ---- sözleşme: yerleşik araçlar ana süreçle aynı ----
-  const ai = read('electron/ai/ai.cjs');
+  const ai = read('electron/ai/ai-tools.cjs'); // TOOLS ajan araçları modülünde (ai.cjs'den ayrıldı)
   const mainTools = [...ai.slice(ai.indexOf('const TOOLS = [')).matchAll(/^\s*\{ name: '([a-z_]+)', description/gm)].map((x) => x[1]);
   eq(m.BUILTIN_TOOLS.map((x) => x.name), mainTools, 'BUILTIN_TOOLS adları ai.cjs TOOLS ile aynı');
   const approvalInMain = mainTools.filter((n) => new RegExp(`name: '${n}', description: '[^\\n]*Kullanıcı onayı gerekir`).test(ai));

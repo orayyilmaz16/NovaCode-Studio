@@ -17,3 +17,8 @@ On macOS use `⌘` instead of `Ctrl`. All can be changed in Settings → Shortcu
 | Trigger completion manually | `Alt+\` |
 | Commit | `Ctrl+Enter` (in the commit box) |
 | Open path/link in terminal | `Ctrl+Click` |
+
+<!-- vault:lang:start -->
+---
+🌐 [Türkçe](Kisayollar)
+<!-- vault:lang:end -->

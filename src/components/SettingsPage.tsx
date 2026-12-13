@@ -40,6 +40,8 @@ const KeybindingsEditor = lazy(() => import('./KeybindingsEditor').then((m) => (
 import { BUILTIN_THEMES, extThemeName, listExtThemes, uninstallExt, useActiveEditorTheme, useExtensions, setMonacoForExtensions } from '../services/extensionsService';
 import { saveCollabToken, useCollabToken } from '../services/useCollabToken';
 import { getCollabRoomId, regenerateCollabRoomId, setCollabRoomId } from '../services/collabRoom';
+import { grantTrust, restrictTrust, useTrust } from '../services/trustService';
+import { TrustAccess } from './TrustDialog';
 import { defineNovaThemes } from '../services/editorTheme';
 import {
   ACCENTS,
@@ -619,6 +621,32 @@ const TrustGroup: React.FC<{ title: string; desc: string; items: { value: string
   </div>
 );
 
+// Açık klasörün güven durumu: kısıtlı ↔ güvenilir geçişi ve kısıtlı modda neyin kapalı olduğu.
+const CurrentFolderTrust: React.FC = () => {
+  const { root, trusted } = useTrust();
+  const [busy, setBusy] = useState(false);
+  if (!root) return <p className="py-3 border-b border-nv-border/70 text-[12px] text-zinc-500">{tk('trNoFolder')}</p>;
+  const name = root.split(/[\\/]/).filter(Boolean).pop() || root;
+  const run = async (fn: () => Promise<unknown>) => { setBusy(true); try { await fn(); } finally { setBusy(false); } };
+  return (
+    <div className="py-3 border-b border-nv-border/70">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="text-[13px] text-zinc-100">{tk('trCurFolder')}</div>
+        <span className="text-[12.5px] font-mono text-zinc-300 truncate max-w-[320px]" title={root}>{name}</span>
+        <span data-trust-state={trusted ? 'trusted' : 'restricted'} className={`text-[10.5px] px-1.5 py-0.5 rounded-full whitespace-nowrap ${trusted ? 'bg-emerald-500/20 text-emerald-200' : 'bg-amber-500/20 text-amber-200'}`}>{trusted ? tk('trStateTrusted') : tk('trBadge')}</span>
+        <div className="ml-auto">
+          {trusted ? (
+            <button disabled={busy} onClick={() => { if (window.confirm(tk('trRestrictConfirm'))) void run(restrictTrust); }} className="h-7 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[12px] motion-press disabled:opacity-50">{tk('trMakeRestricted')}</button>
+          ) : (
+            <button disabled={busy} onClick={() => void run(grantTrust)} className="h-7 px-3 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[12px] motion-press disabled:opacity-50">{tk('trTrust')}</button>
+          )}
+        </div>
+      </div>
+      <div className="mt-3"><TrustAccess trusted={trusted} /></div>
+    </div>
+  );
+};
+
 const TrustSettings: React.FC = () => {
   const { list, root, reload } = useTrustList();
   if (!window.electronAPI?.trust) return <p className="text-[12px] text-zinc-500">{tk('trWebOnly')}</p>;
@@ -627,6 +655,7 @@ const TrustSettings: React.FC = () => {
   return (
     <div>
       <p className="text-[12px] text-zinc-500 leading-relaxed max-w-[560px]">{tk('trLocalNote')}</p>
+      <CurrentFolderTrust />
       <TrustGroup
         title={tk('trSetFolders')}
         desc={tk('trSetFoldersDesc')}

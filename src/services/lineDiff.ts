@@ -5,7 +5,7 @@ export interface LineDiff {
   added: number[];
   /** Eski satırların yerine geçen değişen satırlar */
   modified: number[];
-  /** Silinen satırların konumu: yeni metinde bu satırdan önce silinmiş (1 tabanlı) */
+  /** Silinen satırların konumu: yeni metinde bu satırdan SONRA silinmiş (1 tabanlı; işaret satırın altına çizilir, en az 1) */
   deletedAt: number[];
 }
 

@@ -3,6 +3,83 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 13.12.2026 13:22 · auto/20261211-084744
+<!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy90 -->
+- Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (6): `scripts/doc-sync.mjs`, `scripts/tests/docsync.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `scripts/tests/vault-hook.test.cjs`, `scripts/vault-hook.mjs`
+- Belge (11): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/obsidian.md`, `docs/brain/decisions/karar-2026-12.md` … (+3)
+- Durum: ✓ belgelendi
+
+## 13.12.2026 03:43 · auto/20261211-084744
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLHNj -->
+- Alan: [[actions/ci-cd|ci-cd]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (5): `.github/workflows/ci-cd.yml`, `scripts/run-tests.mjs`, `scripts/tests/run-tests.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`
+- Belge (15): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/security-kvkk.md`, `docs/brain/actions/terminal.md`, `docs/brain/actions/testing.md`, `docs/brain/decisions/karar-2026-12.md` … (+7)
+- Durum: ✓ belgelendi
+
+## 13.12.2026 03:36 · auto/20261211-084744
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsc2NyaXB0cy90ZXN0 -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]]
+- Kod (2): `electron-main.cjs`, `scripts/tests/boot-check.test.cjs`
+- Belge (10): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/testing.md`, `durum.d/20261212-080855-test-kosucu-ve-bolme-a54e.md`, `durum.d/20261213-003116-kasa-testler-ve-ci-6483.md`, `durum.d/README.md` … (+2)
+- Durum: ✓ belgelendi
+
+## 13.12.2026 03:32 · auto/20261211-084744
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLHNj -->
+- Alan: [[actions/ci-cd|ci-cd]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/source-control|source-control]]
+- Kod (8): `.github/workflows/ci-cd.yml`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `src/services/lineDiff.ts`, `scripts/tests/audit.test.cjs`, `scripts/tests/extensions.test.cjs`, `scripts/tests/source-control.test.cjs`, `scripts/tests/wiki.test.cjs`
+- Belge (20): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/extensions.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/obsidian.md` … (+12)
+- Durum: ✓ belgelendi
+
+## 13.12.2026 03:25 · auto/20261211-084744
+<!-- sig:c2NyaXB0cy9hdWRpdC1zY2FuLm1qcyxzY3JpcHRz -->
+- Alan: [[actions/audit|audit]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (8): `scripts/audit-scan.mjs`, `scripts/doc-sync.mjs`, `scripts/sync-main.mjs`, `scripts/tests/sync-main.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `scripts/draft-notes.mjs`, `scripts/tests/draft-notes.test.cjs`
+- Belge (46): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md`, `docs/brain/actions/autopilot.md` … (+38)
+- Durum: ✓ belgelendi
+
+## 12.12.2026 13:11 · auto/20261211-084744
+<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1zZXJ2ZXIuY2pzLHNj -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/audit|audit]], [[actions/testing|testing]]
+- Kod (9): `electron/mcp/mcp-server.cjs`, `scripts/audit-scan.mjs`, `scripts/run-tests.mjs`, `scripts/tests/mcp.test.cjs`, `scripts/tests/run-tests.test.cjs`, `scripts/tests/testrun.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `src/services/palettes.ts`
+- Belge (47): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/autopilot.md` … (+39)
+- Durum: ✓ belgelendi
+
+## 12.12.2026 12:49 · auto/20261211-084744
+<!-- sig:c2NyaXB0cy9hdWRpdC1zY2FuLm1qcyxzY3JpcHRz -->
+- Alan: [[actions/audit|audit]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (3): `scripts/audit-scan.mjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`
+- Belge (7): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/obsidian.md`, `durum.d/README.md`, `changelog.d/20261212-094027-kasa-saglik-0811.md`, `durum.d/20261212-094026-kasa-saglik-cebd.md`
+- Durum: ✓ belgelendi
+
+## 12.12.2026 12:35 · auto/20261211-084744
+<!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy9k -->
+- Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (6): `scripts/doc-sync.mjs`, `scripts/durum-add.mjs`, `scripts/tests/obsidian.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`, `scripts/vault.mjs`
+- Belge (60): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md` … (+52)
+- Durum: ✓ belgelendi
+
+## 12.12.2026 11:58 · auto/20261211-084744
+<!-- sig:c2NyaXB0cy9icmFpbi5tanMsc2NyaXB0cy9kb2Mt -->
+- Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (6): `scripts/brain.mjs`, `scripts/doc-sync.mjs`, `scripts/durum-add.mjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`, `scripts/vault.mjs`
+- Belge (68): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md`, `docs/brain/actions/audit.md` … (+60)
+- Durum: ✓ belgelendi
+
+## 12.12.2026 11:46 · auto/20261211-084744
+<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
+- Alan: [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/testing|testing]]
+- Kod (9): `src/components/AIAssistant.tsx`, `src/components/ComposerPicker.tsx`, `src/components/McpBrandMark.tsx`, `src/components/McpPanel.tsx`, `src/i18n/uiTextAi.ts`, `src/services/composerPicker.ts`, `scripts/tests/mcp-diagnose.test.cjs`, `src/i18n/uiTextMcpDx.ts`, `src/services/mcpDiagnose.ts`
+- Belge (8): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`, `changelog.d/20261212-084313-mcp-secici-ve-kenar-ayrinti-3c95.md`, `durum.d/20261212-084313-mcp-secici-kenar-75bf.md`
+- Durum: ✓ belgelendi
+
+## 12.12.2026 11:20 · auto/20261211-084744
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLGVs -->
+- Alan: [[actions/ci-cd|ci-cd]], [[actions/security-kvkk|security-kvkk]], [[actions/ai-assistant|ai-assistant]], [[actions/audit|audit]], [[actions/brain-maintenance|brain-maintenance]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (27): `.github/workflows/ci-cd.yml`, `electron-main.cjs`, `electron/ai/ai.cjs`, `scripts/audit-scan.mjs`, `scripts/auto-commit.mjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/customizations.test.cjs`, `scripts/tests/electron-hardening.test.cjs`, `scripts/tests/environments.test.cjs`, `scripts/tests/location-picker.test.cjs`, `scripts/tests/mcp-session-allow.test.cjs`, `scripts/tests/topdocs.test.cjs` … (+15)
+- Belge (12): `AGENT.md`, `CLAUDE.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/mcp.md` … (+4)
+- Durum: ✓ belgelendi
+
 ## 11.12.2026 11:47 · auto/20261211-044638
 <!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
 - Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
@@ -204,81 +281,4 @@
 - Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
 - Kod (5): `scripts/tests/location-picker.test.cjs`, `scripts/tests/terminal-menu.test.cjs`, `src/components/LocationPicker.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/style.css`
 - Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/motion.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 12:24 · auto/20261209-091947
-<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
-- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]]
-- Kod (2): `scripts/tests/terminal-menu.test.cjs`, `src/components/LocationPicker.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 12:19 · main
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRSZXBvUGFuZS50 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (2): `src/components/AgentRepoPane.tsx`, `src/components/AgentWindow.tsx`
-- Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 11:11 · main
-<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
-- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/motion|motion]]
-- Kod (3): `scripts/tests/terminal-menu.test.cjs`, `src/components/AgentWindow.tsx`, `src/style.css`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 11:04 · main
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/components/AgentWindow.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:28 · fix/agent-window-hide-dock
-<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (7): `electron-preload.cjs`, `electron/git/github.cjs`, `scripts/tests/github.test.cjs`, `src/components/AgentFileView.tsx`, `src/components/AgentRepoPane.tsx`, `src/components/AgentWindow.tsx`, `src/types.ts`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:22 · fix/agent-window-hide-dock
-<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
-- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]]
-- Kod (2): `scripts/tests/terminal-menu.test.cjs`, `src/components/LocationPicker.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:18 · fix/agent-window-hide-dock
-<!-- sig:ZWxlY3Ryb24vZ2l0L2dpdGh1Yi5janMsc3JjL2Nv -->
-- Alan: [[actions/git-github|git-github]], [[actions/ui-design|ui-design]]
-- Kod (2): `electron/git/github.cjs`, `src/components/LocationPicker.tsx`
-- Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:17 · fix/agent-window-hide-dock
-<!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvQXBwLnRzeCxz -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (6): `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AgentRepoPane.tsx`, `src/components/AgentSidePanes.tsx`, `src/components/AgentWindow.tsx`, `src/components/AgentCommitBar.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:13 · fix/agent-window-hide-dock
-<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (9): `electron-preload.cjs`, `electron/git/github.cjs`, `scripts/tests/github.test.cjs`, `src/AgentApp.tsx`, `src/components/AgentGithub.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/types.ts`, `src/components/AgentRepoPane.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:09 · fix/agent-window-hide-dock
-<!-- sig:c3JjL2NvbXBvbmVudHMvTG9jYXRpb25QaWNrZXIu -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/components/LocationPicker.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:08 · fix/agent-window-hide-dock
-<!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvY29tcG9uZW50 -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]]
-- Kod (6): `src/AgentApp.tsx`, `src/components/AIAssistant.tsx`, `src/components/AgentGithub.tsx`, `src/components/AgentWindow.tsx`, `src/components/LocationPicker.tsx`, `src/services/agentGithubOpen.ts`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
 - Durum: ✓ belgelendi

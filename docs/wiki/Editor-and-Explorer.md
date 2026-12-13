@@ -36,3 +36,8 @@ Open with `Ctrl+,`: a full page with search and live preview. Theme (dark/light/
 
 ## Customize layout
 The layout button in the title bar (or the View menu and command palette) opens a VS Code-like window, navigable with arrow keys and Enter. Toggle menu, activity, side, secondary (AI), panel and status bars; move the sidebar left/right; pick the command palette position and layout density; turn on full screen (`F11`), Zen mode (`Ctrl+K Z`, exit with `Esc Esc`) and centered layout. The undo button at the top resets everything.
+
+<!-- vault:lang:start -->
+---
+🌐 [Türkçe](Editor-ve-Gezgin)
+<!-- vault:lang:end -->

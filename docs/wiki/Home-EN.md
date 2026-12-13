@@ -17,3 +17,8 @@ A modern, VS Code-style code editor with local AI. It runs fully as a desktop ap
 | Common questions | [FAQ](FAQ) |
 
 Links: [Latest release](https://github.com/orayyilmaz16/NovaCode-Studio/releases/latest) · [Report an issue](https://github.com/orayyilmaz16/NovaCode-Studio/issues) · License: MIT
+
+<!-- vault:lang:start -->
+---
+🌐 [Türkçe](Home)
+<!-- vault:lang:end -->

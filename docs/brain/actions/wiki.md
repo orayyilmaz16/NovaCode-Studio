@@ -3,7 +3,10 @@ action: wiki
 purpose: GitHub Wiki içeriği: kaynak docs/wiki/ klasöründe (TR + EN), wiki deposuna yayınlama ve güncel tutma
 reads: [BRAIN, PROJECT, security-kvkk]
 writes: [DECISIONS, CHANGELOG]
+watches: [docs/wiki/, .github/workflows/wiki-sync.yml]
+enforcedBy: [scripts/tests/wiki.test.cjs, scripts/tests/obsidian.test.cjs]
 triggers: ["wiki", "kullanım kılavuzu", "rehber", "yardım sayfası", "dokümantasyon sitesi"]
+type: aksiyon
 ---
 # Aksiyon: GitHub Wiki
 
@@ -25,3 +28,14 @@ Kaynak gerçek **`docs/wiki/`** klasörüdür (sürüm kontrolünde, PR ile ince
 - Gereksinim: repoda Wiki özelliği açık ve en az bir sayfa var (ilk kurulum 06.12.2026'da yapıldı).
 - Geri dönüş: wiki deposunda `git revert <sha>` ya da kaynakta düzeltip main'e gönder.
 - Otomasyon zinciri: kod değişir → Stop hook [[doc-sync]] wiki + AGENT.md + beyin kapısını denetler → auto-commit/PR → main → `wiki-sync.yml` yayınlar.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[PROJECT]] · [[security-kvkk]]
+- **Yazar:** [[DECISIONS]] · [[CHANGELOG]]
+- **Kullanıcı belgesi:** [[Home]] · [[Home-EN]] · [[SSS]] · [[FAQ]] · [[_Sidebar]]
+- **Denetleyen testler:** `wiki.test.cjs`, `obsidian.test.cjs`
+- **İzlediği kod:** `docs/wiki/`, `.github/workflows/wiki-sync.yml` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

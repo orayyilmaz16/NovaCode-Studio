@@ -64,3 +64,5 @@ chrome.pftrace
 .obsidian/appearance.json
 .obsidian/bookmarks.json
 .trash/
+# Devir/karar notu taslakları (scripts/draft-notes.mjs): onaylanana kadar git dışı
+docs/brain/notlar/taslaklar/

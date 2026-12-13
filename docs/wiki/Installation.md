@@ -26,3 +26,8 @@ npm run electron:build    # Windows installer (release/)
 The web build is for development and trying things out; file system, Git, terminal, AI and SSH do not work there.
 
 Next: install Ollama on the [Local AI](Local-AI) page.
+
+<!-- vault:lang:start -->
+---
+🌐 [Türkçe](Kurulum)
+<!-- vault:lang:end -->

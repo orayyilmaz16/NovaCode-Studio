@@ -123,7 +123,43 @@ const MOCK = path.join(__dirname, 'mcp-mock-server.cjs');
 
   m.stopAll();
   await sleep(100);
-  ok(m.list().every((x) => x.state === 'stopped'), 'stopAll hepsini durdurur');
+  // stopAll geç gelen olaylarla bozulmamalı: durum eşzamanlı 'stopped', sonradan değişmez (yük altında kararsızlık buradan geliyordu)
+  const settled = await (async () => { for (let i = 0; i < 40; i++) { if (m.list().every((x) => x.state === 'stopped')) return true; await sleep(100); } return false; })();
+  ok(settled, 'stopAll hepsini durdurur', JSON.stringify(m.list().map((x) => [x.id, x.state])));
+
+  // Bağlanırken durdurma hata değildir (eskiden bekleyen initialize reddedilince durum 'error' oluyordu)
+  const dirH = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-mcp-h-'));
+  const mh0 = new McpManager({ userDir: path.join(dirH, 'user'), getRoot: () => ws, env: { PATH: process.env.PATH, Path: process.env.Path, SystemRoot: process.env.SystemRoot } });
+  ok(mh0.saveUserConfig(JSON.stringify({ servers: { sessiz: { command: process.execPath, args: ['-e', 'setInterval(()=>{},1000)'] } } })).ok, 'yanıtsız sunucu tanımı kaydedilir');
+  const pend = mh0.start('user:sessiz');
+  await sleep(300);
+  ok(mh0.servers.get('user:sessiz').state === 'starting', 'yanıtsız sunucu bağlanıyor durumunda bekler');
+  mh0.stop('user:sessiz');
+  await pend.catch(() => {});
+  await sleep(300);
+  const st0 = mh0.servers.get('user:sessiz');
+  ok(st0.state === 'stopped' && !st0.error, 'bağlanırken durdurulan sunucu "durdu" kalır, hataya düşmez', `${st0.state} ${st0.error || ''}`);
+  const pend2 = mh0.start('user:sessiz');
+  await sleep(200);
+  mh0.stop('user:sessiz');
+  const pend3 = mh0.start('user:sessiz');
+  await sleep(500);
+  ok(mh0.servers.get('user:sessiz').state === 'starting' && mh0.servers.get('user:sessiz').wantRun, 'durdur→yeniden başlat: eski denemenin geç sonucu yeni çalışmayı bozmaz');
+  mh0.stopAll();
+  await Promise.allSettled([pend2, pend3]);
+  fs.rmSync(dirH, { recursive: true, force: true });
+  // Çöken sunucu + durdur: sızan yeniden-deneme zamanlayıcısı sunucuyu geri getirmemeli (fail() iki yoldan gelir)
+  const dirD = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-mcp-d-'));
+  const mD = new McpManager({ userDir: path.join(dirD, 'user'), getRoot: () => ws, env: { PATH: process.env.PATH, Path: process.env.Path, SystemRoot: process.env.SystemRoot } });
+  mD.saveUserConfig(JSON.stringify({ servers: { ol: { command: process.execPath, args: ['-e', 'process.exit(3)'] } } }));
+  await mD.start('user:ol');
+  mD.stop('user:ol');
+  const timersAtStop = mD.servers.get('user:ol').attempt;
+  await sleep(2500); // ilk geri çekilme süresinden uzun
+  const sD = mD.servers.get('user:ol');
+  ok(sD.state === 'stopped' && sD.attempt === timersAtStop, 'çöken sunucu durdurulunca yeniden başlamaz (sızan zamanlayıcı yok)', `${sD.state} deneme ${timersAtStop}→${sD.attempt}`);
+  mD.stopAll();
+  fs.rmSync(dirD, { recursive: true, force: true });
 
   // ---- Streamable HTTP ----
   const seen = [];

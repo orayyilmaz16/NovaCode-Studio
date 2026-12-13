@@ -3,7 +3,10 @@ action: brain-maintenance
 purpose: Proje beynini (docs/brain) güncel ve tutarlı tutmak
 reads: [BRAIN, AGENT, STATE]
 writes: [BRAIN, STATE, DECISIONS, AGENT]
+watches: [scripts/brain.mjs, scripts/vault.mjs, scripts/vault-lib.mjs]
+enforcedBy: [scripts/tests/topdocs.test.cjs, scripts/tests/electron-layout.test.cjs]
 triggers: ["beyin", "md güncelle", "bağlam", "dokümantasyon"]
+type: aksiyon
 ---
 # Aksiyon: Beyin bakımı
 
@@ -27,3 +30,13 @@ Baştaki alanlar: `action`, `purpose`, `reads`, `writes`, `triggers`. Gövde: ö
 
 ## Kontrol
 `npm run brain:check` — hata varsa düzelt; `npm run brain` — [[STATE]]'i yeniden üret.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[AGENT]] · [[STATE]]
+- **Yazar:** [[BRAIN]] · [[STATE]] · [[DECISIONS]] · [[AGENT]]
+- **Denetleyen testler:** `topdocs.test.cjs`, `electron-layout.test.cjs`
+- **İzlediği kod:** `scripts/brain.mjs`, `scripts/vault.mjs`, `scripts/vault-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

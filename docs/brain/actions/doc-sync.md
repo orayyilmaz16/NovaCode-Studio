@@ -3,7 +3,10 @@ action: doc-sync
 purpose: Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
 reads: [CLAUDE, AGENT, BRAIN, brain-maintenance]
 writes: [DECISIONS, AGENT, LOG, PROJECT]
+watches: [scripts/doc-sync.mjs, scripts/draft-notes.mjs]
+enforcedBy: [scripts/tests/docsync.test.cjs]
 triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon", "kural"]
+type: aksiyon
 ---
 # Aksiyon: Belge otomasyonu
 
@@ -14,6 +17,7 @@ triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon"
 |---|---|---|
 | Her kullanıcı istemi (`UserPromptSubmit`) | `doc-sync.mjs prompt` | Claude'un bağlamına belgeleme kuralını ekler. İstem metni **okunmaz/saklanmaz**. |
 | Her tur sonu (`Stop`) | `doc-sync.mjs stop` | 1) Commit edilmemiş değişiklikleri sınıflar. 2) Kod var, belge eksikse turu **bir kez** engeller (`decision: block`), eksikleri söyler. 3) Değilse [[LOG]]'a kayıt yazar. 4) Belge tamamsa `scripts/release.mjs prepare` ile **sürümü hazırlar** ([[versioning]]). 5) `scripts/auto-commit.mjs`'i çalıştırır (brain + commit + PR). |
+| Tur sonu kapısı (`Stop`, kasa) | `brainGate` | Belge tamamsa `brain` üretir ve `brain --check` çalıştırır; hata varsa tur **bir kez** durdurulur (`reason`'da ilk 5 hata), ikinci seferde (`stop_hook_active`) durdurmaz ve commit gider, CI yakalar. Commit'i engellemez (işi yarım bırakmaz). `NOVA_BRAINGATE=off` kapatır; `scripts/brain.mjs` olmayan depoda atlanır |
 | Elle | `node scripts/doc-sync.mjs check` | Yalnız denetim: eksik varsa çıkış kodu 1. |
 
 ## Ne "eksik" sayılır
@@ -24,7 +28,7 @@ triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon"
 - `STATE.md` ve `LOG.md` otomatiktir, sayılmaz ve elle yazılmaz.
 
 ## Devir notu parçaları (`durum.d/`, 11.12.2026)
-`AGENT.md` Durum notu artık dosya başınadır: `npm run durum:add -- --slug <ad> --text "..."` → `durum.d/<zaman>-<ad>-<4hane>.md`. En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `top-docs.mjs` ile basılır (Stop hook, `docs:sync`, `sync:main` çalıştırır; `docs:check` güncel mi denetler). Doc-sync parçayı AGENT.md notu sayar. Bloğun altındaki eski elle notlar zamanla budanır; blok elle düzenlenmez.
+`AGENT.md` Durum notu artık dosya başınadır: `npm run durum:add -- --slug <ad> --text "..." [--area <aksiyon,...>]` (ya da `npm run taslak` → doldur → `npm run taslak:onayla`, bkz. [[obsidian]]) → `durum.d/<zaman>-<ad>-<4hane>.md`. En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `top-docs.mjs` ile basılır (Stop hook, `docs:sync`, `sync:main` çalıştırır; `docs:check` güncel mi denetler). Doc-sync parçayı AGENT.md notu sayar. Bloğun altındaki eski elle notlar zamanla budanır; blok elle düzenlenmez.
 
 ## Güvenlik ve döngü koruması
 - Engelleme **tek sefer**: Claude ikinci kez bitirirse (`stop_hook_active`) engellenmez, eksik [[LOG]]'a `⚠ eksik belge` olarak yazılır. Döngü olmaz ([[AGENT]] §8).
@@ -54,3 +58,13 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 - **Wiki:** bu turda `CHANGELOG.md`'ye `[feat]`, `[breaking]` ya da `[security]` maddesi eklendiyse ve `docs/wiki/` altında hiçbir dosya değişmediyse tek sefer engeller. `[fix]`/`[improve]`/`[docs]` tetiklemez; wiki etkilenmiyorsa dokunma, ikinci bitirişte geçilir.
 - `docs/wiki/*.md` değişiklikleri belge sayılır (günlükte "Belge" listesinde görünür).
 - Yayın hook'ta değil bulutta: `.github/workflows/wiki-sync.yml` ([[wiki]]).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[BRAIN]] · [[brain-maintenance]]
+- **Yazar:** [[DECISIONS]] · [[AGENT]] · [[LOG]] · [[PROJECT]]
+- **Denetleyen testler:** `docsync.test.cjs`
+- **İzlediği kod:** `scripts/doc-sync.mjs`, `scripts/draft-notes.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -106,6 +106,15 @@ const rd = (d, f) => fs.readFileSync(path.join(d, f), 'utf8');
   ok(/'npm run olmayan-komut' package\.json'da yok/.test(r.out), 'lint: olmayan npm komutu');
 }
 {
+  // Regresyon: `npm ${b}\b` template içinde backspace'e dönüşüyordu, denetim hiç çalışmıyordu
+  const d = repo(); run(d, 'sync');
+  fs.writeFileSync(path.join(d, 'README.md'), rd(d, 'README.md') + '\nTestler: `npm test`.\n');
+  const r = run(d, 'lint');
+  ok(r.code === 1 && /'npm test' anılıyor ama package\.json'da tanımlı değil/.test(r.out), 'lint: tanımsız npm test anılırsa yakalanır', r.out);
+  fs.writeFileSync(path.join(d, 'README.md'), rd(d, 'README.md').replace('`npm test`', '`npm testing-x`'));
+  ok(!/'npm test' anılıyor/.test(run(d, 'lint').out), 'lint: kelime sınırı (npm testing-x eşleşmez)');
+}
+{
   const d = repo(); run(d, 'sync');
   fs.writeFileSync(path.join(d, 'README.md'), rd(d, 'README.md').replace('(tr, en, de, ru, ar, es, fr, az)', '(tr, en)'));
   ok(/dil listesi/.test(run(d, 'lint').out), 'lint: eksik dil listesi');

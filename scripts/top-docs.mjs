@@ -118,7 +118,7 @@ function lint() {
       if (!(m[1] in scripts)) errors.push(`${file}: 'npm run ${m[1]}' package.json'da yok`);
     }
     for (const b of ["test", "start"]) {
-      if (new RegExp(`npm ${b}\b`).test(s) && !(b in scripts)) errors.push(`${file}: 'npm ${b}' anılıyor ama package.json'da tanımlı değil`);
+      if (new RegExp(`npm ${b}\\b`).test(s) && !(b in scripts)) errors.push(`${file}: 'npm ${b}' anılıyor ama package.json'da tanımlı değil`);
     }
   }
 

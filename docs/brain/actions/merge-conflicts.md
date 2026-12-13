@@ -3,7 +3,10 @@ action: merge-conflicts
 purpose: Dal ile main birleşirken sık çıkan çakışmaları dosya başına bilinen kurala göre otomatik çözmek (npm run sync:main)
 reads: [CLAUDE, AGENT, CHANGELOG, versioning, doc-sync]
 writes: [DECISIONS, AGENT]
+watches: [scripts/sync-main.mjs]
+enforcedBy: [scripts/tests/sync-main.test.cjs]
 triggers: ["çakışma", "conflict", "merge", "birleştir", "rebase", "PR çakışıyor", "CONFLICTING"]
+type: aksiyon
 ---
 # Aksiyon: Birleştirme çakışmaları
 
@@ -25,6 +28,10 @@ Push yapmaz (`git push origin HEAD` sonra elle/otomatik). Bilinmeyen çakışmay
 | `package.json`, `package-lock.json` | yalnız `"version"` satırı çakışıyorsa main; bağımlılık çakışması **elle** | sürüm artışı main'dedir |
 | `README.md`, `SECURITY.md`, `CLAUDE.md`, `AGENT.md` | `<!-- ad:start/end -->` bloğundaki çakışma main, sonra `docs:sync` yeniden üretir; blok dışı **elle** | blokları `top-docs.mjs`/`release.mjs` yazar |
 | `AGENT.md` (blok dışı, ör. **Durum**) | iki taraf korunur (union) | notlar yalnız eklenir |
+| Kasa üretimi: `docs/brain/MAP.md`, `MAP.canvas`, `AUDIT.md`, `audit-baseline.json`, `durum.d/README.md`, `changelog.d/README.md`, `.obsidian/graph.json` (13.12.2026) | main | `scripts/vault.mjs`/`audit-scan` baştan üretir; `sync:main` birleştirdikten sonra ikisini de çalıştırır |
+| `docs/brain/DECISIONS.md` | iki tarafın kararı korunur (union); `vault:archive` bloğu main | karar elle eklenir, iki dal de en üste yazar; `vault.mjs` sıralar ve eskileri arşive taşır |
+| `docs/brain/decisions/karar-*.md` (aylık arşiv) | iki tarafın kayıtları **birleşir** (tekrarsız, yeniden eskiye); başlık main | iki dal aynı aya kayıt taşıyabilir; "theirs" alınsaydı bir tarafın kararı kaybolurdu |
+| `docs/**` içindeki `<!-- vault:* -->` blokları | main | bağlantı blokları yeniden üretilir; bloğun dışındaki elle yazılan metin elle çözülür |
 | `docs/brain/LOG.md` | union (`.gitattributes` `merge=union` ile git de yapar) | yalnız eklenen günlük |
 | Diğer her şey (kod, aksiyon belgeleri, `DECISIONS.md`) | **elle** | anlam kararı gerekir |
 
@@ -44,3 +51,14 @@ Devir notları da aynı şekilde `durum.d/` parçalarındadır ([[doc-sync]]); `
 - Dal kendi `release prepare` çıktısını (`release-notes/vX.Y.Z.md`) taşıyorsa ve `main` aynı sürümü başka PR'dan çıkardıysa iki not dosyası kalabilir: dalınkini sil, `node scripts/release.mjs plan` ile yeniden hesapla.
 - Betik `--force`, rebase veya main'e doğrudan yazma yapmaz.
 - Test: `node scripts/tests/sync-main.test.cjs` (ayrıştırma, strateji, CHANGELOG, geçici depoda gerçek birleştirme).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[CHANGELOG]] · [[versioning]] · [[doc-sync]]
+- **Yazar:** [[DECISIONS]] · [[AGENT]]
+- **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
+- **Denetleyen testler:** `sync-main.test.cjs`
+- **İzlediği kod:** `scripts/sync-main.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

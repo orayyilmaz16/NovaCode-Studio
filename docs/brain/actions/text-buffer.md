@@ -3,7 +3,9 @@ action: text-buffer
 purpose: Özel metin tamponu (piece table) ve ajanın edit_lines aracı
 reads: [CLAUDE, PROJECT, security-kvkk]
 writes: [CHANGELOG, DECISIONS, testing]
+enforcedBy: [scripts/tests/textbuffer.test.cjs, scripts/tests/history.test.cjs, scripts/tests/snippets.test.cjs]
 triggers: ["text buffer", "piece table", "edit_lines", "satır düzenleme"]
+type: aksiyon
 ---
 # Aksiyon: Metin tamponu
 
@@ -18,3 +20,13 @@ Satır aralığı değiştirme; onay önizlemesi (diff) gösterir; `riskyTouched
 
 ## Test
 `scripts/tests/textbuffer.test.cjs` (rastgele 60×120 düzenleme, saf modele karşı), `scripts/tests/ai-tools.test.cjs` (edit_lines, yol geçişi, güvenli komut izin listesi). `electron/workspace/textbuffer.cjs` `package.json` → `build.files` içinde. Bkz. [[testing]].
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
+- **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
+- **Denetleyen testler:** `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs`
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

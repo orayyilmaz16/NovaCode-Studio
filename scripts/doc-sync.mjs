@@ -30,9 +30,9 @@ const RISKY = /(^|\/)(\.env(\..*)?|.*\.(pem|key|pfx|p12)|id_rsa.*|credentials.*)
 // ---------- Sınıflandırma ----------
 const isCode = (f) => /^(src\/|server\/|electron-[^/]+\.cjs$|electron\/|scripts\/|\.github\/)/.test(f);
 const isUi = (f) => /^(src\/|electron-[^/]+\.cjs$|electron\/|server\/)/.test(f) && !/\.test\.[cm]?[jt]sx?$/.test(f);
-const isGenerated = (f) => f === "docs/brain/STATE.md" || f === "docs/brain/AUDIT.md" || f === "docs/brain/DOCKER.md" || f === LOG;
+const isGenerated = (f) => f === "docs/brain/STATE.md" || f === "docs/brain/AUDIT.md" || f === "docs/brain/DOCKER.md" || f === "docs/brain/KOD-HARITASI.md" || f === LOG;
 const isDoc = (f) => /^(CHANGELOG\.md|changelog\.d\/[^/]+\.md|durum\.d\/[^/]+\.md|AGENT\.md|CLAUDE\.md|docs\/brain\/.+\.md|docs\/wiki\/.+\.md)$/.test(f) && !isGenerated(f);
-const isBrainDoc = (f) => /^(AGENT\.md|CLAUDE\.md|docs\/brain\/(actions\/.+|DECISIONS|PROJECT|BRAIN)\.md)$/.test(f);
+const isBrainDoc = (f) => /^(AGENT\.md|CLAUDE\.md|docs\/brain\/(actions\/.+|details\/.+|DECISIONS|PROJECT|BRAIN)\.md)$/.test(f);
 
 // Yol → aksiyon dosyası (öneri için). İlk eşleşen kazanır.
 const AREAS = [
@@ -95,7 +95,7 @@ function assess(files) {
       need.push(`ilgili aksiyon dosyasını güncelle (${targets.length ? targets.join(", ") : "docs/brain/actions/*"}) ve karar varsa docs/brain/DECISIONS.md'ye tarihli kayıt ekle`);
     }
     // AGENT.md "Durum" (devir notu): kod değişen her turda güncellenir (tek engelleme)
-    if (!docs.includes("AGENT.md") && !docs.some((f) => /^durum\.d\//.test(f))) need.push("AGENT.md Durum notu → `npm run durum:add -- --slug <ad> --text \"...\"` (durum.d/ parçası; AGENT.md Durum bloğunu docs:sync basar)");
+    if (!docs.includes("AGENT.md") && !docs.some((f) => /^durum\.d\//.test(f) && !/\/README\.md$/i.test(f))) need.push("AGENT.md Durum notu → `npm run durum:add -- --slug <ad> --text \"...\"` (ya da `npm run taslak` ile yoldan taslak üret, doldur, `npm run taslak:onayla`; durum.d/ parçası; AGENT.md Durum bloğunu docs:sync basar)");
     if (code.some(isUi) && !hasChangelog) need.push("Sürüm notu → `npm run changelog:add -- --tag <feat|fix|improve|...> --slug <ad> --tr \"...\" --en \"...\"` (changelog.d/ parçası; ya da CHANGELOG.md `Unreleased` tr+en; kullanıcıya görünen değişiklik)");
   }
   // README kapısı: bu turda CHANGELOG'a [feat]/[breaking]/[security] maddesi eklendiyse README.md de değişmeli (özellik anlatısı çürümesin).
@@ -153,6 +153,22 @@ function writeLog(a, status) {
   return true;
 }
 
+// ---------- Kasa kapısı ----------
+/**
+ * Tur sonu kasa denetimi: önce üretilenleri yeniler (brain), sonra `brain --check`. Hata satırları döner (boş = temiz).
+ * `scripts/brain.mjs` yoksa (başka depo/test) atlanır. Commit'i ENGELLEMEZ: yalnız tur bir kez durdurulup Claude'a söylenir (döngü yok);
+ * ikinci seferde commit gider ve CI yakalar. NOVA_BRAINGATE=off ile kapanır.
+ */
+function brainGate(cwd = process.cwd()) {
+  if (process.env.NOVA_BRAINGATE === "off" || !existsSync(`${cwd}/scripts/brain.mjs`)) return [];
+  try { execFileSync(process.execPath, ["scripts/brain.mjs", "--quiet"], { cwd, stdio: "ignore", timeout: 40000 }); } catch { /* üretim hatası denetimde görünür */ }
+  try { execFileSync(process.execPath, ["scripts/brain.mjs", "--check"], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 40000 }); return []; }
+  catch (e) {
+    const lines = `${e.stdout || ""}\n${e.stderr || ""}`.split(/\r?\n/).map((l) => l.trim()).filter((l) => /^(HATA|kırık|✗)/i.test(l));
+    return lines.length ? lines : ["brain:check başarısız (ayrıntı: npm run brain:check)"];
+  }
+}
+
 // ---------- Kipler ----------
 const out = (o) => process.stdout.write(JSON.stringify(o));
 
@@ -197,6 +213,14 @@ if (MODE === "stop") {
         ". Sonra `npm run brain` çalıştır. (docs/brain/LOG.md ve STATE.md otomatik; elle yazma.) Kural: docs/brain/actions/doc-sync.md",
     });
     process.exit(0); // auto-commit çalışmaz: yarım belgeli commit çıkmasın
+  }
+  // Kasa kapısı: tur sonunda üretilenler yenilenir, denetim hatası varsa tur BİR KEZ durdurulur (belge kuralıyla aynı desen)
+  if (!a.need.length) {
+    const bad = brainGate();
+    if (bad.length && !input.stop_hook_active) {
+      out({ decision: "block", reason: `Kasa denetimi (brain:check) ${bad.length} hata verdi; commit öncesi düzelt: ${bad.slice(0, 5).map((x, i) => `${i + 1}) ${x.slice(0, 220)}`).join("; ")}${bad.length > 5 ? ` … +${bad.length - 5}` : ""}. Sonra \`npm run brain\` çalıştır. (Kapatmak: NOVA_BRAINGATE=off)` });
+      process.exit(0);
+    }
   }
   let status = a.need.length ? `⚠ eksik belge: ${a.need.map((x) => x.split(" (")[0].split(" →")[0]).join("; ")}` : a.code.length ? "✓ belgelendi" : "✓ yalnız belge değişti";
   // Sürüm hazırlığı: belge tamamsa CHANGELOG Unreleased maddelerinden sürümü hazırlar (package.json, CHANGELOG, release-notes, VERSIONS.md,

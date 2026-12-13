@@ -3,7 +3,9 @@ action: smart-welcome
 purpose: Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uyumlu, kapatılabilir
 reads: [BRAIN, security-kvkk, explorer, ui-design, motion]
 writes: [DECISIONS, AGENT]
+enforcedBy: [scripts/tests/smart-welcome.test.cjs]
 triggers: ["karşılama", "akıllı karşılama", "öneri", "alışkanlık", "tahmin", "info card", "habits", "smart welcome"]
+type: aksiyon
 ---
 # Aksiyon: Akıllı karşılama
 
@@ -43,3 +45,12 @@ Düz yüzey, tek vurgu, gölge yalnız `motion-card` kartlarında; geçişler `m
 
 ## Bilinçli yapılmadı
 Ayarlar sayfasında ayrı anahtar (kontrol kartın içinde, tek tıkla), dosya adı/yol düzeyinde izleme (KVKK riski, gerek yok), uzaktan model eğitimi, ağır ML kütüphanesi (yeni bağımlılık, paket boyutu).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[security-kvkk]] · [[explorer]] · [[ui-design]] · [[motion]]
+- **Yazar:** [[DECISIONS]] · [[AGENT]]
+- **Denetleyen testler:** `smart-welcome.test.cjs`
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

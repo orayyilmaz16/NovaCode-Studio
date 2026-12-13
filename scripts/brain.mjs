@@ -301,7 +301,9 @@ function check() {
 
   for (const p of brainMd) {
     for (const m of read(p).matchAll(link)) {
-      if (!mdIndex.has(m[1].trim().split("/").pop())) errors.push(`${p}: [[${m[1]}]] bağlantısı çözülmüyor`);
+      // Beyin dışı kasa notları (wiki, sürüm notları, devir/sürüm parçaları) da geçerli hedeftir; tam Obsidian çözümü ve belirsizlik: vault.mjs --check
+      const last = m[1].trim().split("/").pop();
+      if (!mdIndex.has(last) && !allMdNames.has(last.toLowerCase())) errors.push(`${p}: [[${m[1]}]] bağlantısı çözülmüyor`);
     }
   }
 
@@ -324,6 +326,15 @@ function check() {
     if (errors.length === before) errors.push(`top-docs lint beklenmedik şekilde çöktü (çıkış ${e.status ?? "?"}): ${String(e.stderr || e.message).trim().split(String.fromCharCode(10))[0]}`); // sessiz geçmesin
   }
   if (current !== state) warnings.push("STATE.md güncel değil (npm run brain ile yenile)");
+  // Obsidian kasa grafiği (scripts/vault.mjs): üretilen bağlantı blokları güncel, tek parça, yetim/çözülemeyen/belirsiz bağlantı yok
+  try {
+    const o = execFileSync(process.execPath, [join(ROOT, "scripts", "vault.mjs"), "--check", "--quiet"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    for (const l of o.split(String.fromCharCode(10)).map((x) => x.trim())) if (l.startsWith("uyarı: ")) warnings.push(l.slice(7));
+  } catch (e) {
+    const before = errors.length;
+    for (const l of String(e.stderr || "").split(String.fromCharCode(10)).map((x) => x.trim())) if (l.startsWith("HATA: ")) errors.push(`kasa: ${l.slice(6)}`);
+    if (errors.length === before) errors.push(`vault --check beklenmedik şekilde çöktü: ${String(e.stderr || e.message).trim().split(String.fromCharCode(10))[0]}`);
+  }
 }
 
 // ---------- Çalıştır ----------
@@ -349,4 +360,8 @@ if (args.has("--check")) {
   try {
     execFileSync(process.execPath, [join(ROOT, "scripts", "docker-docs.mjs")], { stdio: quiet ? "ignore" : "inherit" });
   } catch { /* belge üretimi başarısızsa sonraki turda yeniden denenir */ }
+  // Kasa bağlantı blokları ve MAP.md (STATE'ten sonra: STATE'in bağlantıları da hesaba katılır); hata hook'u engellemez
+  try {
+    execFileSync(process.execPath, [join(ROOT, "scripts", "vault.mjs"), ...(quiet ? ["--quiet"] : [])], { cwd: ROOT, stdio: quiet ? "ignore" : "inherit" });
+  } catch { /* sonraki turda yeniden denenir; --check yakalar */ }
 }

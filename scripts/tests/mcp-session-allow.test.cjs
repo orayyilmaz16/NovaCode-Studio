@@ -35,7 +35,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
   ok(/ev\.tool === 'mcp' && !!ev\.server && !!ev\.mcpTool && !ev\.destructive && sessionAllowHas/.test(ui), 'otomatik onay yalnız izin verilmiş yıkıcı olmayan MCP aracı için');
   ok(!/localStorage[^;]*sessionAllow|sessionAllow[^;]*localStorage/.test(read('src', 'services', 'mcpSessionAllow.ts')), 'izin depolamaya yazılmaz');
   ok(/aiRevokeSession/.test(ui), 'otomatik onaylanan çağrıda "izni kaldır" var');
-  const ai = read('electron', 'ai', 'ai.cjs');
+  const ai = read('electron', 'ai', 'ai-tools.cjs'); // runTool ajan araçları modülünde (ai.cjs'den ayrıldı)
   ok(/mcp\.callFromAgent\(name, input, \{ approve/.test(ai), 'onay akışı hâlâ ai:approve üzerinden (ana süreç atlanmaz)');
 
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm oturum izni testleri geçti');

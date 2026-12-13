@@ -91,6 +91,54 @@ export const THEME_TEXT = {
   trRestrictedBtn: {
     tr: "Kısıtlı modda aç", en: "Open in restricted mode", de: "Im eingeschränkten Modus öffnen", ru: "Открыть в ограниченном режиме", ar: "فتح في الوضع المقيّد", es: "Abrir en modo restringido", fr: "Ouvrir en mode restreint", az: "Məhdud rejimdə aç",
   },
+  trSafeTag: {
+    tr: "Güvenli", en: "Safe", de: "Sicher", ru: "Безопасно", ar: "آمن", es: "Seguro", fr: "Sûr", az: "Təhlükəsiz",
+  },
+  trAccessOn: {
+    tr: "Kısıtlı modda açık", en: "Available in restricted mode", de: "Im eingeschränkten Modus verfügbar", ru: "Доступно в ограниченном режиме", ar: "متاح في الوضع المقيّد", es: "Disponible en modo restringido", fr: "Disponible en mode restreint", az: "Məhdud rejimdə açıqdır",
+  },
+  trAccessOff: {
+    tr: "Güvenene kadar kapalı", en: "Off until you trust", de: "Aus, bis du vertraust", ru: "Отключено до подтверждения доверия", ar: "متوقف حتى تثق", es: "Desactivado hasta que confíes", fr: "Désactivé jusqu'à ce que tu fasses confiance", az: "Etibar edənə qədər bağlıdır",
+  },
+  trCapEdit: {
+    tr: "Düzenleme, arama ve önizleme", en: "Editing, search and preview", de: "Bearbeiten, Suche und Vorschau", ru: "Редактирование, поиск и предпросмотр", ar: "التحرير والبحث والمعاينة", es: "Edición, búsqueda y vista previa", fr: "Édition, recherche et aperçu", az: "Redaktə, axtarış və önizləmə",
+  },
+  trCapGitRead: {
+    tr: "Git durumu, geçmiş ve farklar", en: "Git status, history and diffs", de: "Git-Status, Verlauf und Diffs", ru: "Статус Git, история и различия", ar: "حالة Git والسجل والفروقات", es: "Estado de Git, historial y diferencias", fr: "Statut Git, historique et différences", az: "Git vəziyyəti, tarixçə və fərqlər",
+  },
+  trCapChat: {
+    tr: "Yapay zekâ sohbeti (komutlar onayla)", en: "AI chat (commands need approval)", de: "KI-Chat (Befehle nur mit Bestätigung)", ru: "Чат с ИИ (команды с подтверждением)", ar: "دردشة الذكاء الاصطناعي (الأوامر بموافقة)", es: "Chat de IA (comandos con aprobación)", fr: "Chat IA (commandes avec approbation)", az: "Süni intellekt söhbəti (əmrlər təsdiqlə)",
+  },
+  trCapLsp: {
+    tr: "Dil sunucuları (tanıma git, tanılar)", en: "Language servers (go to definition, diagnostics)", de: "Sprachserver (Gehe zu Definition, Diagnosen)", ru: "Языковые серверы (переход к определению, диагностика)", ar: "خوادم اللغة (الانتقال إلى التعريف، التشخيصات)", es: "Servidores de lenguaje (ir a la definición, diagnósticos)", fr: "Serveurs de langage (aller à la définition, diagnostics)", az: "Dil serverləri (tərifə keçid, diaqnostika)",
+  },
+  trCapDebug: {
+    tr: "Hata ayıklayıcı ve test çalıştırma", en: "Debugger and test runs", de: "Debugger und Testläufe", ru: "Отладчик и запуск тестов", ar: "مصحح الأخطاء وتشغيل الاختبارات", es: "Depurador y ejecución de pruebas", fr: "Débogueur et exécution des tests", az: "Sazlayıcı və test icrası",
+  },
+  trCapTasks: {
+    tr: "Görevler ve proje betikleri", en: "Tasks and project scripts", de: "Aufgaben und Projektskripte", ru: "Задачи и скрипты проекта", ar: "المهام وسكربتات المشروع", es: "Tareas y scripts del proyecto", fr: "Tâches et scripts du projet", az: "Tapşırıqlar və layihə skriptləri",
+  },
+  trCapGitWrite: {
+    tr: "Git yazma (commit, push, kancalar)", en: "Git writes (commit, push, hooks)", de: "Git-Schreibvorgänge (Commit, Push, Hooks)", ru: "Запись в Git (commit, push, хуки)", ar: "عمليات الكتابة في Git (commit وpush والخطافات)", es: "Escritura en Git (commit, push, hooks)", fr: "Écritures Git (commit, push, hooks)", az: "Git yazma (commit, push, hook-lar)",
+  },
+  trCapAgentAuto: {
+    tr: "Ajanın onaysız derleme/test komutları", en: "Agent's unattended build/test commands", de: "Unbestätigte Build-/Testbefehle des Agenten", ru: "Команды сборки/тестов агента без подтверждения", ar: "أوامر البناء/الاختبار للوكيل دون موافقة", es: "Comandos de compilación/prueba del agente sin aprobación", fr: "Commandes de build/test de l'agent sans approbation", az: "Agentin təsdiqsiz build/test əmrləri",
+  },
+  trCurFolder: {
+    tr: "Açık klasör", en: "Open folder", de: "Geöffneter Ordner", ru: "Открытая папка", ar: "المجلد المفتوح", es: "Carpeta abierta", fr: "Dossier ouvert", az: "Açıq qovluq",
+  },
+  trStateTrusted: {
+    tr: "Güvenilir", en: "Trusted", de: "Vertrauenswürdig", ru: "Доверенная", ar: "موثوق", es: "De confianza", fr: "Approuvé", az: "Etibarlı",
+  },
+  trMakeRestricted: {
+    tr: "Kısıtlı moda al", en: "Switch to restricted mode", de: "In eingeschränkten Modus wechseln", ru: "Перевести в ограниченный режим", ar: "التحويل إلى الوضع المقيّد", es: "Pasar a modo restringido", fr: "Passer en mode restreint", az: "Məhdud rejimə keç",
+  },
+  trRestrictConfirm: {
+    tr: "Bu klasörün güveni kaldırılsın mı? Dil sunucuları, hata ayıklayıcı ve git yazma komutları kapanır.", en: "Remove trust from this folder? Language servers, the debugger and git write commands will be turned off.", de: "Vertrauen für diesen Ordner entfernen? Sprachserver, Debugger und Git-Schreibbefehle werden deaktiviert.", ru: "Отменить доверие к этой папке? Языковые серверы, отладчик и команды записи Git будут отключены.", ar: "إزالة الثقة من هذا المجلد؟ سيتم إيقاف خوادم اللغة ومصحح الأخطاء وأوامر الكتابة في Git.", es: "¿Quitar la confianza de esta carpeta? Se desactivarán los servidores de lenguaje, el depurador y los comandos de escritura de Git.", fr: "Retirer la confiance de ce dossier ? Les serveurs de langage, le débogueur et les commandes d'écriture Git seront désactivés.", az: "Bu qovluğa etibar ləğv edilsin? Dil serverləri, sazlayıcı və Git yazma əmrləri bağlanacaq.",
+  },
+  trNoFolder: {
+    tr: "Açık klasör yok.", en: "No folder is open.", de: "Kein Ordner geöffnet.", ru: "Папка не открыта.", ar: "لا يوجد مجلد مفتوح.", es: "No hay ninguna carpeta abierta.", fr: "Aucun dossier ouvert.", az: "Açıq qovluq yoxdur.",
+  },
   trBadge: {
     tr: "Kısıtlı mod", en: "Restricted mode", de: "Eingeschränkter Modus", ru: "Ограниченный режим", ar: "الوضع المقيّد", es: "Modo restringido", fr: "Mode restreint", az: "Məhdud rejim",
   },

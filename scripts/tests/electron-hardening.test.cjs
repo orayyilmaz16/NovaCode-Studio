@@ -24,10 +24,17 @@ ok(/setWindowOpenHandler\([\s\S]{0,200}action:\s*'deny'/.test(main), "pencere a�
 ok(/on\('will-navigate'[\s\S]{0,200}preventDefault\(\)/.test(main), 'will-navigate yabancı adresi engeller');
 ok(/will-attach-webview[\s\S]{0,80}preventDefault/.test(main), 'webview eklenemez');
 
-// IPC gönderen koruması, ilk kanal kaydından ÖNCE kurulmalı (sonradan eklenen kanal da korunur)
+// Ajanlar penceresi (electron/app/agent-window.cjs) aynı kurallara uyar
+const agent = read('electron/app/agent-window.cjs');
+const awp = (agent.match(/webPreferences:\s*\{[^}]*\}/) || [''])[0];
+ok(/contextIsolation:\s*true/.test(awp) && /nodeIntegration:\s*false/.test(awp) && /sandbox:\s*true/.test(awp) && /webSecurity:\s*true/.test(awp), 'ajan penceresi webPreferences: contextIsolation/sandbox/webSecurity açık, nodeIntegration kapalı');
+ok(/setWindowOpenHandler\([\s\S]{0,200}action:\s*'deny'/.test(agent) && /on\('will-navigate'[\s\S]{0,200}preventDefault\(\)/.test(agent) && /will-attach-webview[\s\S]{0,80}preventDefault/.test(agent), 'ajan penceresi: pencere açma, yabancı gezinme ve webview engelli');
+
+// IPC gönderen koruması, ilk kanal kaydından ÖNCE kurulmalı (sonradan eklenen kanal da korunur).
+// İşleyicilerini create() içinde kaydeden ayrılmış modüller de korumadan sonra oluşturulmalı.
 const guardAt = main.indexOf("ipc-guard.cjs').install(");
-const firstReg = main.search(/ipcMain\.(handle|on)\(/);
-ok(guardAt > 0 && firstReg > guardAt, 'ipc-guard ilk ipcMain kaydından önce kurulu');
+const firstReg = main.search(/ipcMain\.(handle|on)\(|\/(fs-ipc|agent-window)\.cjs'\)\.create\(/);
+ok(guardAt > 0 && firstReg > guardAt, 'ipc-guard ilk ipcMain kaydından (ve fs-ipc/agent-window create çağrısından) önce kurulu');
 
 // shell.openExternal: her çağrıdan önceki 500 karakterde https ya da izin listesi doğrulaması bulunmalı (ham adres açılmaz)
 let unguarded = 0;

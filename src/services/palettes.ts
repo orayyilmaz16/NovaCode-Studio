@@ -1,7 +1,7 @@
 // Renk temaları (uygulama yüzeyleri + Monaco): her tema koyu ya da açık bir moda bağlıdır.
 // Yüzey değişkenleri (zinc-*, nv-*) bu tablodan türetilir ve <html> üzerine satır içi yazılır (SettingsContext.applyAppearance);
 // "auto" seçiliyse hiçbir şey yazılmaz, style.css'teki Nova Dark/Light geçerli olur. Vurgu rengi ayrıdır (ACCENTS) ve tema üzerine biner.
-// Yeni tema = PALETTES'e kayıt + şemada seçenek + i18n (pal_<id>). Ayrıntı: docs/brain/actions/settings.md → Renk temaları.
+// Yeni tema = PALETTES'e kayıt + şemada seçenek + i18n (pal_<id>). Ayrıntı: docs/brain/details/settings-tema.md → Renk temaları.
 
 export type PaletteMode = 'dark' | 'light';
 

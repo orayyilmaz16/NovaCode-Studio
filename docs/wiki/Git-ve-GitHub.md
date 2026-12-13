@@ -37,3 +37,8 @@ Depoya tıklayınca klonlanmaz: sağ panel depo görünümüne geçer; son commi
 "Değişiklikler" sekmesinde dosya kutularıyla commit'e girecekleri seç, mesajı yaz (isteğe bağlı yerel yapay zekâ önerir) ve "Commit" ya da "Commit ve push"a bas. Editöre ya da GitHub sitesine gitmen gerekmez. GitHub hesabın bağlı olmalıdır.
 
 Depo görünümünde bir dosyaya tıklayınca GitHub'a yönlendirmez: dosya sağdaki görüntüleyicide salt okunur sekme olarak açılır (en çok 1 MB, ikili dosyalar gösterilmez). Düzenlemek için "Klonla ve aç" kullan.
+
+<!-- vault:lang:start -->
+---
+🌐 [English](Git-and-GitHub)
+<!-- vault:lang:end -->

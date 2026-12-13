@@ -3,7 +3,10 @@ action: qa-agile
 purpose: QA ve çevik süreç: iş akışı, Hazır/Bitti tanımları, test seviyeleri, sprint takvimi, GitHub Project ve etiketler
 reads: [CLAUDE, AGENT, BACKLOG, testing, QA]
 writes: [QA, SMOKE, CHARTERS, SPRINTS, DECISIONS, AGENT]
+watches: [scripts/autopilot-lib.mjs, scripts/project-sync.mjs, .github/pull_request_template.md]
+enforcedBy: [scripts/tests/autopilot.test.cjs, scripts/tests/repo-meta.test.cjs]
 triggers: ["qa", "test planı", "sprint", "issue", "project", "duman testi", "kabul", "regresyon", "keşif"]
+type: aksiyon
 ---
 # Aksiyon: QA ve çevik süreç
 
@@ -159,3 +162,14 @@ Yeni issue'ları Project'e otomatik eklemek için bir workflow gerekir; `PROJECT
 
 ## Durum (AGENT'a yazılır)
 Süreç ve md altyapısı yazıldı. Project alanları, sütunlar ve otomasyonlar bekliyor (token kapsamı). Açık kararlar Bölüm 11'de.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[AGENT]] · [[BACKLOG]] · [[testing]] · [[QA]]
+- **Yazar:** [[QA]] · [[SMOKE]] · [[CHARTERS]] · [[SPRINTS]] · [[DECISIONS]] · [[AGENT]]
+- **İlgili notlar:** [[pull_request_template|PR şablonu]]
+- **Denetleyen testler:** `autopilot.test.cjs`, `repo-meta.test.cjs`
+- **İzlediği kod:** `scripts/autopilot-lib.mjs`, `scripts/project-sync.mjs`, `.github/pull_request_template.md` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

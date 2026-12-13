@@ -82,5 +82,54 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
   ok(fs.existsSync(path.join(dir, '.git', 'MERGE_HEAD')), 'bilinmeyen çakışma: birleştirme açık bırakılır');
   fs.rmSync(dir, { recursive: true, force: true });
 
+  // --- kasa üretimi dosyaları: strateji ve karar arşivi birleştirme ---
+  const H = (ours, theirs, inBlock = null) => ({ ours, theirs, inBlock });
+  for (const f of ['docs/brain/MAP.md', 'docs/brain/MAP.canvas', 'docs/brain/AUDIT.md', 'durum.d/README.md', 'changelog.d/README.md', '.obsidian/graph.json']) {
+    ok(M.strategyFor(f, H(['a'], ['b'])) === 'theirs', `${f}: üretilen dosya, main alınır (sonra yeniden üretilir)`);
+  }
+  ok(M.strategyFor('docs/brain/DECISIONS.md', H(['## 12.12.2026 — a'], ['## 12.12.2026 — b'])) === 'union', 'DECISIONS: iki tarafın kararı da korunur');
+  ok(M.strategyFor('docs/brain/DECISIONS.md', H(['x'], ['y'], 'vault:archive')) === 'theirs', 'DECISIONS: arşiv bloğu üretimdir, main alınır');
+  ok(M.strategyFor('docs/brain/actions/mcp.md', H(['a'], ['b'], 'vault:links')) === 'theirs' && M.strategyFor('docs/wiki/Kurulum.md', H(['a'], ['b'], 'vault:lang')) === 'theirs', 'aksiyon/wiki vault:* blokları: main alınır');
+  ok(M.strategyFor('docs/brain/actions/mcp.md', H(['elle'], ['başka'])) === null, 'aksiyon notunun elle yazılan kısmı hâlâ elle çözülür');
+  const E = (d, t) => `## ${d} — ${t}\nNeden ${t}.`;
+  const archHead = '---\ntype: karar\nmonth: 2026-11\n---\n# Karar arşivi\n\n> giriş\n\n';
+  const mo = archHead + [E('05.11.2026', 'ortak'), E('20.11.2026', 'bizim')].join('\n\n') + '\n';
+  const mt = archHead.replace('giriş', 'giriş main') + [E('05.11.2026', 'ortak'), E('25.11.2026', 'onların')].join('\n\n') + '\n';
+  const ma = M.mergeArchive(mo, mt);
+  const hs = (ma.match(/^## .*$/gm) || []).map((x) => x.slice(3, 13) + x.slice(16));
+  ok(hs.length === 3 && ma.includes('bizim') && ma.includes('onların') && ma.indexOf('onların') < ma.indexOf('bizim') && ma.indexOf('bizim') < ma.indexOf('ortak'), 'karar arşivi: iki taraf birleşir, tekrar yok, yeniden eskiye', ma);
+  ok(ma.includes('giriş main') && /^---\ntype: karar/.test(ma), 'karar arşivi: başlık main\'den');
+
+  // --- gerçek birleştirme: kasa üretimi dosyaları aynı anda çakışır, elle çözüm gerekmez ---
+  const d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-sync-vault-'));
+  const sh2 = (...a) => execFileSync('git', a, { cwd: d2, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const w2 = (f, t) => { fs.mkdirSync(path.dirname(path.join(d2, f)), { recursive: true }); fs.writeFileSync(path.join(d2, f), t); };
+  const DEC = (...e) => `# Karar günlüğü\n\nGiriş.\n\n${e.join('\n\n')}\n`;
+  const old = '## 01.12.2026 — eski\nNeden eski.';
+  const ARCH = (...e) => `---\ntype: karar\nmonth: 2026-11\n---\n# Arşiv\n\n${e.join('\n\n')}\n`;
+  const files0 = { 'docs/brain/MAP.md': 'harita 0\n', 'durum.d/README.md': 'dizin 0\n', 'docs/brain/DECISIONS.md': DEC(old), 'docs/brain/decisions/karar-2026-11.md': ARCH('## 05.11.2026 — a\nx') };
+  sh2('init', '-q', '-b', 'main'); sh2('config', 'user.email', 't@example.com'); sh2('config', 'user.name', 't'); sh2('config', 'commit.gpgsign', 'false');
+  for (const [f, t] of Object.entries(files0)) w2(f, t);
+  sh2('add', '-A'); sh2('commit', '-qm', 'base'); sh2('remote', 'add', 'origin', d2);
+  sh2('checkout', '-qb', 'auto/y');
+  w2('docs/brain/MAP.md', 'harita dal\n'); w2('durum.d/README.md', 'dizin dal\n');
+  w2('docs/brain/DECISIONS.md', DEC('## 13.12.2026 — dal kararı\nNeden dal.', old));
+  w2('docs/brain/decisions/karar-2026-11.md', ARCH('## 20.11.2026 — dal arşivi\ny', '## 05.11.2026 — a\nx'));
+  sh2('commit', '-qam', 'dal');
+  sh2('checkout', '-q', 'main');
+  w2('docs/brain/MAP.md', 'harita main\n'); w2('durum.d/README.md', 'dizin main\n');
+  w2('docs/brain/DECISIONS.md', DEC('## 14.12.2026 — main kararı\nNeden main.', old));
+  w2('docs/brain/decisions/karar-2026-11.md', ARCH('## 25.11.2026 — main arşivi\nz', '## 05.11.2026 — a\nx'));
+  sh2('commit', '-qam', 'main');
+  sh2('checkout', '-q', 'auto/y');
+  const r3 = spawnSync(process.execPath, [SCRIPT], { cwd: d2, encoding: 'utf8' });
+  ok(r3.status === 0, 'kasa üretimi çakışmaları (harita, dizin, karar günlüğü, arşiv) elle çözüm istemeden çözülür', r3.stdout + r3.stderr);
+  const dec2 = fs.readFileSync(path.join(d2, 'docs/brain/DECISIONS.md'), 'utf8');
+  ok(dec2.includes('dal kararı') && dec2.includes('main kararı') && !/<<<<<<<|>>>>>>>/.test(dec2), 'karar günlüğü: iki tarafın kararı da var, çakışma işareti yok', dec2);
+  const arc2 = fs.readFileSync(path.join(d2, 'docs/brain/decisions/karar-2026-11.md'), 'utf8');
+  ok(arc2.includes('dal arşivi') && arc2.includes('main arşivi') && (arc2.match(/— a$/gm) || []).length === 1 && !/<<<<<<<|>>>>>>>/.test(arc2), 'arşiv: iki taraf birleşir, ortak kayıt tek', arc2);
+  ok(fs.readFileSync(path.join(d2, 'docs/brain/MAP.md'), 'utf8') === 'harita main\n' && sh2('log', '-1', '--pretty=%P').split(' ').length === 2, 'harita/dizin: main alınır, merge commit atıldı');
+  fs.rmSync(d2, { recursive: true, force: true });
+
   console.log(fails ? `\n${fails} denetim başarısız` : '\nTüm sync-main testleri geçti');
 })();

@@ -1,14 +1,21 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { FileCode, Plug, SquareSlash, Wrench } from 'lucide-react';
+import { FileCode, Plug, ShieldAlert, SquareSlash, Wrench, Eye } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAi';
 import { getMcpServers, subscribeMcp } from '../services/mcpStore';
-import type { PickItem, PickKind } from '../services/composerPicker';
+import { isMcpLinked } from '../services/mcpSummary';
+import type { PickGroup, PickItem, PickKind } from '../services/composerPicker';
+import { McpBrandMark } from './McpBrandMark';
 
 const BUILTIN = ['new', 'ask', 'agent', 'test'] as const;
 const clean = (s: string) => s.replace(/[^A-Za-z0-9_-]/g, '_');
+const tx = (k: string) => t(k as Parameters<typeof t>[0]);
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_m, k: string) => String(v[k] ?? ''));
 
-/** Seçici öğeleri: yerleşik + özel komutlar, hazır MCP sunucularının araç/istemleri, çalışma klasörü dosyaları (yalnız yol; içerik gitmez). */
+/**
+ * Seçici öğeleri: yerleşik + özel komutlar, bağlı MCP sunucuları (eklenti) ve araçları, çalışma klasörü dosyaları (yalnız yol; içerik gitmez).
+ * Yalnız bağlı (hazır + gerekiyorsa girişli) sunucular listelenir: ajan diğerlerinin araçlarını kullanamaz.
+ */
 export function useComposerItems(opts: { custom: { name: string }[]; hasWorkspace: boolean; rootPath?: string; wantFiles: boolean }): PickItem[] {
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
   const [files, setFiles] = useState<string[]>([]);
@@ -28,43 +35,71 @@ export function useComposerItems(opts: { custom: { name: string }[]; hasWorkspac
     for (const n of BUILTIN) out.push({ id: `c:${n}`, kind: 'command', label: n, insert: `/${n}`, hint: hintOf(n) });
     for (const c of opts.custom) out.push({ id: `c:${c.name}`, kind: 'command', label: c.name, insert: `/${c.name}`, hint: '.nova/commands' });
     for (const s of servers) {
-      if (s.state !== 'ready' || s.disabled) continue;
-      for (const tl of s.tools) out.push({ id: `t:${s.id}:${tl.name}`, kind: 'tool', label: `${s.name}/${tl.name}`, insert: `@${s.name}/${tl.name}`.replace(/\s+/g, '_'), hint: (tl.title || tl.description || '').slice(0, 80), toolName: `mcp__${clean(s.name)}__${clean(tl.name)}`.slice(0, 64) });
+      if (s.disabled || !isMcpLinked(s)) continue;
+      const srv = { id: s.id, name: s.name, target: s.target, transport: s.transport, tools: s.tools.length };
+      const ins = `@${s.name}`.replace(/\s+/g, '_');
+      out.push({ id: `s:${s.id}`, kind: 'server', label: s.name, insert: ins, hint: fill(tx('aiPickTools'), { n: s.tools.length }), toolName: `mcp__${clean(s.name)}__`, server: srv });
+      for (const tl of s.tools) {
+        out.push({
+          id: `t:${s.id}:${tl.name}`, kind: 'tool', label: `${s.name}/${tl.name}`, insert: `@${s.name}/${tl.name}`.replace(/\s+/g, '_'),
+          hint: (tl.title || tl.description || '').slice(0, 80), toolName: `mcp__${clean(s.name)}__${clean(tl.name)}`.slice(0, 64), server: srv,
+          flag: tl.destructive ? 'danger' : tl.readOnly ? 'ro' : undefined,
+        });
+      }
     }
     for (const f of files) out.push({ id: `f:${f}`, kind: 'file', label: f, insert: `@${f}`, hint: '' });
     return out;
   }, [opts.custom, servers, files]);
 }
 
-const ICON: Record<PickKind, typeof Wrench> = { command: SquareSlash, prompt: SquareSlash, file: FileCode, tool: Plug };
-const GROUP: Record<PickKind, 'aiPickGroupCmd' | 'aiPickGroupPrompt' | 'aiPickGroupFile' | 'aiPickGroupTool'> = { command: 'aiPickGroupCmd', prompt: 'aiPickGroupPrompt', file: 'aiPickGroupFile', tool: 'aiPickGroupTool' };
+const ICON: Record<PickKind, typeof Wrench> = { command: SquareSlash, prompt: SquareSlash, file: FileCode, tool: Wrench, server: Plug };
+const GROUP: Record<PickKind, string> = { command: 'aiPickGroupCmd', prompt: 'aiPickGroupPrompt', file: 'aiPickGroupFile', tool: 'aiPickGroupTool', server: 'aiPickGroupServer' };
 
-export function ComposerPicker({ items, index, onPick, onHover }: { items: PickItem[]; index: number; onPick: (it: PickItem) => void; onHover: (i: number) => void }) {
+/** Gruplu seçici: komutlar, eklentiler (logolu), her MCP sunucusunun araçları kendi başlığı altında, dosyalar. */
+export function ComposerPicker({ groups, index, onPick, onHover }: { groups: PickGroup[]; index: number; onPick: (it: PickItem) => void; onHover: (i: number) => void }) {
   const listRef = useRef<HTMLDivElement>(null);
   useEffect(() => { listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }); }, [index]);
+  let n = -1;
   return (
     <div className="mx-3 mb-1 rounded-lg border border-zinc-700 bg-zinc-900 text-[11.5px] overflow-hidden shrink-0 motion-rise">
-      <div ref={listRef} role="listbox" aria-label={t('aiPickAria')} className="max-h-56 overflow-y-auto py-0.5">
-        {items.length === 0 && <div className="px-2.5 h-6 flex items-center text-zinc-500">{t('aiPickNone')}</div>}
-        {items.map((it, i) => {
-          const Ico = ICON[it.kind];
-          const head = i === 0 || items[i - 1].kind !== it.kind;
-          return (
-            <div key={it.id}>
-              {head && <div className="px-2.5 pt-1 pb-0.5 text-[10px] uppercase tracking-wide text-zinc-500">{t(GROUP[it.kind])}</div>}
-              <button
-                type="button" role="option" aria-selected={i === index}
-                onMouseDown={(e) => e.preventDefault()} // odak textarea'da kalsın
-                onMouseEnter={() => onHover(i)} onClick={() => onPick(it)}
-                className={`w-full flex items-center gap-2 px-2.5 h-6 min-w-0 text-start ${i === index ? 'bg-zinc-800' : 'hover:bg-zinc-800'}`}
-              >
-                <Ico size={12} className="shrink-0 text-zinc-500" />
-                <span className="text-zinc-200 truncate" dir="ltr">{it.kind === 'command' || it.kind === 'prompt' ? '/' : ''}{it.label}</span>
-                {it.hint && <span className="text-zinc-500 truncate ms-auto ps-2">{it.hint}</span>}
-              </button>
+      <div ref={listRef} role="listbox" aria-label={t('aiPickAria')} className="max-h-72 overflow-y-auto py-0.5">
+        {groups.length === 0 && <div className="px-2.5 h-6 flex items-center text-zinc-500">{t('aiPickNone')}</div>}
+        {groups.map((g) => (
+          <div key={g.key} role="group" aria-label={g.kind === 'tool' && g.server ? g.server.name : tx(GROUP[g.kind])}>
+            <div className="sticky top-0 z-[1] bg-zinc-900 px-2.5 pt-1.5 pb-0.5 flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-zinc-500">
+              {g.kind === 'tool' && g.server ? (
+                <>
+                  <McpBrandMark name={g.server.name} target={g.server.target ?? ''} transport={g.server.transport} size={12} fallback />
+                  <span className="normal-case tracking-normal text-[10.5px] text-zinc-300 truncate" dir="ltr">{g.server.name}</span>
+                  <span className="ms-auto normal-case tracking-normal tabular-nums">{fill(tx('aiPickTools'), { n: g.server.tools ?? g.items.length })}</span>
+                </>
+              ) : tx(GROUP[g.kind])}
             </div>
-          );
-        })}
+            {g.items.map((it) => {
+              n++;
+              const i = n;
+              const Ico = ICON[it.kind];
+              const name = it.kind === 'tool' && it.server ? it.label.slice(it.server.name.length + 1) : it.label;
+              return (
+                <button
+                  key={it.id}
+                  type="button" role="option" aria-selected={i === index}
+                  onMouseDown={(e) => e.preventDefault()} // odak textarea'da kalsın
+                  onMouseEnter={() => onHover(i)} onClick={() => onPick(it)}
+                  className={`w-full flex items-center gap-2 px-2.5 h-6 min-w-0 text-start ${it.kind === 'tool' ? 'ps-5' : ''} ${i === index ? 'bg-zinc-800' : 'hover:bg-zinc-800'}`}
+                >
+                  {it.kind === 'server' && it.server
+                    ? <McpBrandMark name={it.server.name} target={it.server.target ?? ''} transport={it.server.transport} size={14} fallback />
+                    : <Ico size={12} className="shrink-0 text-zinc-500" />}
+                  <span className="text-zinc-200 truncate" dir="ltr">{it.kind === 'command' || it.kind === 'prompt' ? '/' : it.kind === 'server' ? '@' : ''}{name}</span>
+                  {it.flag === 'danger' && <ShieldAlert size={11} className="shrink-0 text-amber-400" aria-label={tx('aiPickDanger')} />}
+                  {it.flag === 'ro' && <Eye size={11} className="shrink-0 text-zinc-500" aria-label={tx('aiPickReadOnly')} />}
+                  {it.hint && <span className="text-zinc-500 truncate ms-auto ps-2">{it.hint}</span>}
+                </button>
+              );
+            })}
+          </div>
+        ))}
       </div>
       <div className="px-2.5 h-5 flex items-center border-t border-zinc-800 text-[10px] text-zinc-500">{t('aiPickKeys')}</div>
     </div>

@@ -12,6 +12,7 @@
 // Gizli dosya bulunursa o turda hiçbir şey commit edilmez, yalnız uyarı verilir.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { commitSubject } from "./auto-commit-lib.mjs";
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts }).trimEnd();
 const git = (...a) => run("git", ["-c", "core.quotepath=off", ...a]);
@@ -188,7 +189,7 @@ try {
     list = git("diff", "--cached", "--name-only").split("\n").filter(Boolean);
     if (list.length) {
       stat = git("diff", "--cached", "--shortstat").trim();
-      subject = `chore(auto): save session changes (${list.length} files)`;
+      subject = commitSubject(list); // ör. "chore(auto): 16 files · electron, tests, ai, docs"
       git("commit", "-q", "-m", subject, "-m", list.join("\n"));
     }
   }

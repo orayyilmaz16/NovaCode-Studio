@@ -159,6 +159,14 @@ function register({ getWindow, getRoot }) {
     if (!root) return { success: false, trusted: false };
     return { success: trustFolder(root), trusted: true };
   });
+  // Açık klasörü kısıtlı moda al (güveni kaldır). Yalnız açık çalışma klasörü; renderer yol göndermez.
+  ipcMain.handle('trust:restrict', () => {
+    const root = getRoot();
+    if (!root) return { success: false, trusted: true };
+    const key = folderKey(root);
+    if (loadStore().folders.includes(key)) removeFromStore('folders', key);
+    return { success: true, trusted: isTrusted(root) };
+  });
   ipcMain.handle('trust:list', () => listStore());
   ipcMain.handle('trust:revoke', (_e, kind, value) => ({ success: removeFromStore(String(kind), String(value)) }));
 }

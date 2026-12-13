@@ -8,3 +8,5 @@ b59f667f7f6f81125e8e5d17f85e4afa601fb375:scripts/tests/ai-security.test.cjs:gene
 3fc53a95187ffee1f5ddcf871be5d87c98593171:public/vs/editor-BdtEMBbM.js:generic-api-key:54
 # ai-commit testi: gizli dosya algılamayı denemek için geçici .env'e yazılan sahte "SECRET..." değeri (gerçek sır yok).
 afd5cf4023519391294b08b03951d191aea1e79f:scripts/tests/ai-commit.test.cjs:generic-api-key:55
+# draft-notes testi: gizli dosya içeriğinin taslağa sızmadığını denemek için yazılan SAHTE değer (gerçek sır yok); sonraki commit'te çalışma anında birleştirmeye çevrildi, geçmişte kalan satır bu parmak izidir.
+ba882de60da701ba6c44f6aa5c1e5ff3dbc06ebd:scripts/tests/draft-notes.test.cjs:generic-api-key:66

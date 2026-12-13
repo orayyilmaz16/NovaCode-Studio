@@ -9,7 +9,8 @@ Kısayol: `Ctrl+Shift+L`. Gereksinim: [Ollama kurulu ve bir model indirilmiş ol
 ## Özelleştirme
 - `.nova/instructions.md`: projeye özel yönerge
 - `.nova/commands/*.md`: eğik çizgi komutları
-- `/` girişin başında komutları listeler; `@` çalışma klasörü dosyalarını ve bağlı MCP araçlarını listeler (↑↓, Enter/Tab, Esc). Modele yalnız dosya yolu ipucu gider, içerik gitmez.
+- `/` girişin başında komutları ve bağlı MCP sunucularının tüm araçlarını listeler; araçlar sunucu başına logolu başlık altında gruplanır (`/github/` yazınca yalnız o sunucunun araçları). Değiştirebilen araçlarda uyarı simgesi, yalnız okuyanlarda göz simgesi vardır.
+- `@` eklentileri (bağlı MCP sunucuları) ve çalışma klasörü dosyalarını listeler. `@github` gibi bir eklenti seçersen ajan o sunucunun araçlarını kullanır; `@github/` yazınca araçlarına inersin (↑↓, Enter/Tab, Esc). Modele yalnız dosya yolu ipucu gider, içerik gitmez.
 - Ayarlar → Yapay Zekâ → Kişiselleştirme: yanıt tarzı (kısa/dengeli/ayrıntılı), ton, deneyim seviyesi, kısa profil notu. Bunlar yalnız yerel modele gider.
 - Düşünme seviyesi ve model (Sohbet ve Ajan için ayrı) panelden ayarlanır.
 
@@ -73,3 +74,8 @@ Agent Window terminalinin araç çubuğundaki **…** menüsü: önceki/sonraki 
 
 ## Bağlayıcılar
 **Bağlayıcılar ve Eklentiler** penceresi (Agent Window'daki sol gezinmeden açılır, arka planı bulanık, ayrı pencere) ajanı gerçek uygulamalara (GitHub, Linear, Notion, Sentry, Supabase, Figma, Stripe ve diğerleri) resmi uzak MCP sunucuları üzerinden canlı bağlar. Ara, kategori seç, karta tıklayıp açıklamayı oku, **Bağlan**'a bas; giriş tarayıcında açılır; giriş yapmadıkça "Bağlandı" yazmaz, **Giriş yap** görünür. Veriyi değiştiren araçlar her seferinde onayını ister, **Bağlantıyı kes** erişimi kaldırır. **Eklentiler** sekmesi GitHub'daki Claude uyumlu pazaryerlerinden (varsayılan resmi pazaryeri; kendi `sahip/depo` pazaryerini de ekleyebilirsin) gerçek zamanlı okunur; eklentinin yalnız uzak (https) sunucuları eklenir, yerel komutlar ve gizli değer taşıyanlar atlanır. Pazaryeri okuması ve eklenti logoları (deponun GitHub avatarı) anonim istenir, IP'n GitHub'a görünür (yurt dışı); bağlıyken araç çağrıları ve yanıtları o hizmete gider (yurt dışında olabilir).
+
+<!-- vault:lang:start -->
+---
+🌐 [English](AI-Assistant)
+<!-- vault:lang:end -->

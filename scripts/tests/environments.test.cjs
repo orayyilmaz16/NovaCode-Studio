@@ -56,7 +56,7 @@ eq(wsl.parseDistroList(Buffer.alloc(0)), [], 'boş çıktı = boş liste');
 eq(wsl.parseDistroList(Buffer.from(Array.from({ length: 30 }, (_, i) => `d${i}`).join('\n'))).length, 12, 'en çok 12 dağıtım');
 
 // ---------- Ana süreç / preload ----------
-const main = read('electron-main.cjs');
+const main = read('electron/app/agent-window.cjs'); // WSL klasör seçimi ajan penceresi modülünde (electron-main.cjs'den ayrıldı)
 for (const ch of ['workspace:wsl-distros', 'workspace:pick-wsl']) ok(main.includes(`ipcMain.handle('${ch}'`), `${ch} kayıtlı`);
 const pw = main.slice(main.indexOf("ipcMain.handle('workspace:pick-wsl'"), main.indexOf("ipcMain.handle('workspace:pick-wsl'") + 1400);
 ok(/!agent && !fromMain\(e\)/.test(pw), 'pick-wsl: yalnız ana ve ajan penceresi');

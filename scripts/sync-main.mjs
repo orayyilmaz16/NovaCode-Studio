@@ -8,10 +8,11 @@
 // Push YAPMAZ. Bilinmeyen çakışmaya dokunmaz: birleştirme açık kalır, dosyalar listelenir, çıkış kodu 2.
 //
 // Neden çakışır? Birkaç dosya hem dalda hem main'de otomatik yazılır (sürüm blokları, CHANGELOG Unreleased → sürüm bölümü,
-// AGENT.md Durum notları, STATE.md, LOG.md). İçerikleri birbirinden türetilir ya da yalnız eklenir; çözüm kuralı dosya başına bellidir.
+// AGENT.md Durum notları, STATE.md, LOG.md, kasa üretimi: MAP, dizinler, aksiyon blokları, karar arşivi, AUDIT). İçerikleri birbirinden türetilir ya da yalnız eklenir; çözüm kuralı dosya başına bellidir.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { splitDecisions, sortDecisions } from "./vault.mjs";
 
 // ---------- Çakışma bloğu ayrıştırma ----------
 /** Metni parçalara böler: { text } düz metin, { ours, theirs, inBlock } çakışma bloğu. diff3 taban bölümü atılır. */
@@ -50,6 +51,12 @@ export function strategyFor(file, hunk) {
   const f = file.replace(/\\/g, "/");
   if (f === "docs/brain/STATE.md" || f === "docs/brain/VERSIONS.md" || /^release-notes\//.test(f)) return "theirs";
   if (f === "docs/brain/LOG.md") return "union";
+  // Kasa üretimi (scripts/vault.mjs, audit-scan): içerik her turda baştan üretilir, çakışmada main'in sürümü alınıp sonra yeniden üretilir
+  if (["docs/brain/MAP.md", "docs/brain/MAP.canvas", "docs/brain/AUDIT.md", "docs/brain/audit-baseline.json", ".obsidian/graph.json", "durum.d/README.md", "changelog.d/README.md"].includes(f)) return "theirs";
+  // Karar günlüğü elle yazılır (iki taraf da en üste kayıt eklemiş olabilir): ikisi de korunur, arşiv bloğu üretimdir
+  if (f === "docs/brain/DECISIONS.md") return isGenBlock(hunk) ? "theirs" : "union";
+  // Aksiyon/ayrıntı/wiki dosyalarındaki üretilen vault:* blokları: main'in bloğu, sonra yeniden üretilir
+  if (/^(docs\/|durum\.d\/|changelog\.d\/)/.test(f) && isGenBlock(hunk)) return "theirs";
   if (f === "package.json" || f === "package-lock.json") {
     // yalnız "version" satırları çakışıyorsa (sürüm artışı): main'in sürümü geçerli
     return [...hunk.ours, ...hunk.theirs].every((l) => /^\s*"version":/.test(l)) ? "theirs" : null;
@@ -60,6 +67,15 @@ export function strategyFor(file, hunk) {
     return null;
   }
   return null;
+}
+
+/** Karar arşivi (aylık): iki tarafın kayıtları birleşir (tekrar yok), yeniden eskiye sıralanır; başlık ve konu bloğu main'den (sonra yeniden üretilir). */
+export function mergeArchive(oursText, theirsText) {
+  const o = splitDecisions(oursText);
+  const t = splitDecisions(theirsText);
+  const seen = new Set(t.entries);
+  const merged = sortDecisions([...t.entries, ...o.entries.filter((e) => !seen.has(e))]);
+  return t.head.replace(/\s*$/, "\n\n") + merged.join("\n\n") + "\n";
 }
 
 export function resolveText(file, text) {
@@ -156,6 +172,10 @@ function main() {
   for (const file of conflicted) {
     // changelog.d parçası main'de silindi (sürümde tüketildi), dalda düzenlendi: maddeler artık sürüm bölümünde, parça atılır
     if (/^changelog\.d\/[^/]+\.md$/.test(file) && stage(3, file) === null) { git("rm", "-q", "-f", "--", file); done.push(`${file} (main'de tüketilmiş, silindi)`); continue; }
+    if (/^docs\/brain\/decisions\/karar-\d{4}-\d{2}\.md$/.test(file)) {
+      const o = stage(2, file); const t = stage(3, file);
+      if (o !== null && t !== null) { writeFileSync(file, mergeArchive(o, t)); git("add", file); done.push(`${file} (iki tarafın kararları birleşti)`); continue; }
+    }
     if (file === "CHANGELOG.md") {
       const o = stage(2, file); const t = stage(3, file);
       if (o !== null && t !== null) { writeFileSync(file, mergeChangelog(o, t)); git("add", file); done.push(`${file} (main + dalın yayımlanmamış maddeleri)`); continue; }
@@ -174,7 +194,7 @@ function main() {
   }
 
   // Üretilen belgeleri yeniden üret (STATE.md, README/SECURITY blokları, sürüm blokları)
-  for (const cmd of [["scripts/top-docs.mjs", "sync"], ["scripts/brain.mjs", "--quiet"]]) {
+  for (const cmd of [["scripts/top-docs.mjs", "sync"], ["scripts/brain.mjs", "--quiet"], ["scripts/audit-scan.mjs", "--quiet"]]) {
     if (!existsSync(cmd[0])) continue;
     const r = spawnSync(process.execPath, cmd, { encoding: "utf8" });
     if (r.status !== 0) { say(`Uyarı: node ${cmd.join(" ")} çıkış kodu ${r.status}\n${(r.stdout || "") + (r.stderr || "")}`.trim()); }

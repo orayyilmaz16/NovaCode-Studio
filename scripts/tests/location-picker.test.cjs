@@ -22,7 +22,7 @@ for (const k of ['aiThisComputer', 'aiLocPick', 'aiLocRecent', 'aiLocRemote', 'a
 }
 
 // ---------- Ana süreç ----------
-const main = read('electron-main.cjs');
+const main = read('electron/app/agent-window.cjs'); // agent:* kanalları (electron-main.cjs'den ayrıldı)
 for (const ch of ['agent:pick-folder', 'agent:open-recent']) {
   const i = main.indexOf(`ipcMain.handle('${ch}'`);
   ok(i > 0, `${ch} kayıtlı`);
