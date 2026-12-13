@@ -4,10 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.25.1** (patch, 11.12.2026) · notlar `release-notes/v1.25.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+**Son sürüm v1.26.0** (minor, 13.12.2026) · notlar `release-notes/v1.26.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
 - Yeni özellikler: Sohbette / ve @ seçici
-- Düzeltmeler: MCP oturumu kalıcı
-- Düzeltmeler: MCP oturumu ertesi gün silinmiyor
+- Yeni özellikler: MCP araçları ve eklentileri sohbette
+- Düzeltmeler: MCP sunucusu durdurma
+- Düzeltmeler: Açılış denetimi
+- Güvenlik: Klasör güveni varsayılanı güvenli
+- … ve 9 madde daha (`release-notes/v1.26.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
