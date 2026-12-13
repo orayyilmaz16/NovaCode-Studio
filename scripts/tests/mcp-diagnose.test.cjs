@@ -141,7 +141,7 @@ const tool = (name, o = {}) => ({ name, title: '', description: name + ' açıkl
     ok(/data-cause="notFound"/.test(errRow) && /role="alert"/.test(errRow), 'hata satırı: neden sınıfı ve uyarı rolü');
     ok(/data-fix="settings"/.test(errRow), 'komut bulunamadı → "Ayarlarda düzelt" eylemi');
     ok(!/gizliDeger123/.test(errRow) && /--token=•••/.test(errRow), 'hedefteki belirteç arayüze çıkmaz');
-    ok(!/<script>/.test(errRow) && /&lt;script&gt;/.test(errRow), 'hata metni kaçışlı');
+    ok(!errRow.toLowerCase().includes('<script') && errRow.includes('&lt;script&gt;'), 'hata metni kaçışlı (büyük/küçük harf fark etmez)');
     const T = await vite.ssrLoadModule('/src/i18n/uiText.ts');
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
     ok(errRow.includes(esc(T.t('mdx_notFound'))), 'neden açıklaması gösterilir');
