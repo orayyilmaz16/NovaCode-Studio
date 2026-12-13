@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 13.12.2026 — Kasa: senkron (sync:main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak
+Kurucu isteği ("ilk üç, ardından 4-5-6"). (1) Koddaki `docs/…md` yolları `brain:check`'te doğrulanır: bölme/taşıma kırık referansı bırakmaz. (2) `sync:main` kasa üretimi dosyalarını tanır (MAP, dizinler, AUDIT, graph.json: main + yeniden üretim); karar günlüğü iki tarafın kaydını korur, aylık arşiv **birleştirilir** (main'i almak bir dalın kararını silerdi). Gerçek git birleştirmesiyle uçtan uca test edildi. (3) Wiki TR↔EN kayması AUDIT'e. (4) Devir notundaki `Açık:` cümleleri haritaya toplanır: devir notu sohbetsiz de açık işi taşır; liste yalnız en yeni 10 notu gösterir, giderilen iş notta `Açık: yok` yapılır (kendiliğinden kapanmaz; bu turda eski bir notun bayat açık işi böyle bulundu). (5) `enforcedBy`: aksiyon → denetleyen test bağı, 31/37 aksiyon, 2 sahipsiz test. (6) Taslak: yalnız dosya yolları (KVKK: içerik/sohbet yok), `<…>` doldurulmadan onaylanmaz, git dışı; **Stop hook taslağı kendisi üretmez**: hook testleri geçici depolarda çalışır ve üretilen dosya `git status`'u değiştirirdi, ayrıca onaysız dosya yazmak otomasyonu sessiz yan etkiye açardı. Hatırlatma metni komutu gösterir. Reddedilen: Obsidian Sync/Publish (KVKK), taslağı onaysız otomatik commit.
+
 ## 12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatasını gösterdi; koşucuya "kararsız" raporu
 Tam koşuda `mcp` testi aralıklı düşüyordu. Yeniden denemeyi gizleyen bir çözüm yerine nedeni arandı (koşucu artık `FAIL` satırlarını ayrıca basar). Bulunanlar, ikisi de kullanıcıya görünür: (1) bağlanırken "durdur" bekleyen isteği reddettirip durumu `error` yapıyordu (`start()` `catch`); (2) çöken sunucuda `fail()` iki yoldan çağrılıp öncekini iptal etmeden zamanlayıcı kuruyordu, sızan zamanlayıcı sunucuyu durdurulduktan sonra yeniden başlatıyordu. Çözüm: `gen` sayacı + zamanlayıcıda `wantRun`/`gen` denetimi; üç yeni test düzeltme olmadan düşer. `testrun` testi sabit 700 ms beklemek yerine çıktıyı bekler. Koşucuya tek yeniden deneme ve `≈ kararsız` raporu eklendi: düşen test ikincide geçerse CI yeşil kalır ama rapor ve `FAIL` satırı görünür (yeniden denemeye güvenilmez; kararsızlık görülünce kök neden aranır). Aynı tur: `git-github`, `mcp`, `settings` ve `ai-agent-window` ayrıntıya bölündü (20 KB eşiği); aksiyonlara `watches` (kod notun önüne geçerse AUDIT uyarır) ve karar arşivlerine tahmini konu etiketi eklendi. Wiki'ye tür eklenmedi (yukarıdaki karar).
 
@@ -92,11 +95,8 @@ Kurucu ekran görüntüsüne göre boş sohbet yalnız ortalanmış başlık ve 
 ## 08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)
 Karar: SSH bağlantısı IDE'ye yönlendirmeden Ajan penceresinde yapılır; sohbet yönetimi ve görünüm ayarları merkeze alındı. Gerekçe: pencere ayrı çalışıyor, kullanıcıyı ana pencereye atmak akışı bozuyordu. Güvenlik: yalnız ajan penceresi `ssh:*` kanallarına eklendi (ipc-guard zaten güvenilir sayıyordu), sır saklama kuralı aynı.
 
-## 08.12.2026 — Agent Window geçişleri ve duyarlılık
-Karar: terminal ve şerit bölümleri jeton tabanlı açılıp kapanır (`data-open`, grid 0fr→1fr, `inert`); düzen pencere/tablet/tam ekran için kapsayıcı sorgularıyla kademelenir. Gerekçe: dar pencerede sohbet sütunu yer kaplıyordu, ani açılış kopuk görünüyordu.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (74) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (75) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

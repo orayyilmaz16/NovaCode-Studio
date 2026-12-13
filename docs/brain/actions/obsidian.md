@@ -4,6 +4,7 @@ purpose: Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayar
 reads: [BRAIN, PROJECT, brain-maintenance, security-kvkk]
 writes: [DECISIONS, STATE]
 watches: [scripts/vault.mjs, scripts/vault-lib.mjs, .obsidian/]
+enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs]
 triggers: ["obsidian", "kasa", "vault", "grafik görünümü", "geri bağlantı", "wikilink"]
 type: aksiyon
 ---
@@ -63,6 +64,16 @@ Renkler (ilk eşleşen kazanır): harita beyaz · aksiyonlar mavi · ayrıntı n
 
 **Karar arşivi konuları:** her `karar-YYYY-MM.md` ön yazısına `tags: [...]` (en çok 8 konu; Obsidian etiket panelinden süzülür) ve kayıtlardan önce `vault:topics` konu dizini (konu başına sayı ve ilk 3 başlık) yazılır. Konu **tahmindir** (aksiyon tetikleyicileri, ortak sözcükler elenir); kayıt metnine dokunulmaz.
 
+**Koddaki belge yolları (13.12.2026):** kodda, yorumda ya da betikte geçen `docs/brain|wiki/….md` yolu var olmalı (`brain:check`, test dışı kaynaklar; `YYYY` yer tutucusu ve `*`/`<…>` hariç). Bölme ya da taşıma sonrası kırık yolu yakalar (ilk bulgu: `palettes.ts` yorumu).
+
+**Kural → test bağı (`enforcedBy`):** aksiyonun ön yazısında `enforcedBy: [scripts/tests/….test.cjs]` o aksiyonun kurallarını koruyan testleri sayar; var olmayan yol hata, bağlantı bloğunda "Denetleyen testler". AUDIT: kaç aksiyonda tanımlı, testsiz aksiyonlar, hiçbir aksiyonda anılmayan testler. İlk atama 31 aksiyona yapıldı; yeni test eklerken ilgili aksiyona ekle.
+
+**Wiki TR↔EN kayması:** çiftin bir sayfası güncellenip karşılığı 7 günden fazla geride kalırsa AUDIT "Kasa sağlığı" söyler (çift aynı commit'te güncellenmişse temiz).
+
+**Açık işler:** devir notunda `Açık: …` cümlesi yazılırsa [[MAP]] "Açık işler" bölümüne (en yeni 10 not) düşer; `Açık: yok` düşmez. Giderilince notu `Açık: yok` yap ya da yeni devir notu yaz; liste kendiliğinden temizlenmez, yalnız en yeni 10 notu gösterir.
+
+**Taslak (`npm run taslak`):** değişen dosya yollarından (içerik ve sohbet yok) `docs/brain/notlar/taslaklar/` altına (git dışı) devir/karar notu taslağı yazar; alanlar `watches`+`enforcedBy`'dan gelir. "Ne yapıldı / DENENMEDİ / Açık" alanları `<…>` yer tutucusudur: doldurulmadan `npm run taslak:onayla -- <dosya> --slug <ad>` reddeder; onayda `durum.d` notu (alan işaretiyle) ve doluysa karar günlüğü kaydı yazılır. Stop hook taslağı kendisi **üretmez** (yan etkisiz kalsın); eksik devir notu uyarısı komutu hatırlatır.
+
 **Kasa sağlığı:** `npm run audit` ([[brain/AUDIT|AUDIT]] "Kasa sağlığı") aksiyon/ayrıntı notlarından ≥ 20 KB olanı "bölme zamanı", ≥ 16 KB olanı "yaklaşan" diye listeler; `vault:check` aynı bölme uyarısını verir. Ayrıca 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası (kod değiştiyse içerik güncel mi?). Bölme zamanı gelince konu bölümlerini `details/` notuna taşı (yukarıdaki "Büyüyen aksiyon" kuralı).
 
 **Denetim (`brain:check`, CI):** üretilen bloklar güncel değilse, aksiyon ön yazısındaki `reads`/`writes` ya da `ACTION_WIKI`/`ACTION_NOTES` eşlemesi var olmayan nota işaret ediyorsa (kırık referans), grafik birden çok parçaya bölünmüşse, yetim not, çözülemeyen ya da belirsiz bağlantı varsa hata; `graph.json`/tuval farkı, bekleyen karar arşivi taşıması, eksik ilk kurulum dosyası ve "Diğer notlar"daki not uyarıdır. `npm run vault -- --stats` özet verir. Test: `scripts/tests/vault.test.cjs` (sahte kasada uçtan uca, idempotentlik, CRLF, gerçek depo tek parça).
@@ -78,6 +89,7 @@ Kasa tamamen yereldir; ağa gidilmez. Belgelerde kişisel veri, anahtar, token y
 
 - **Okur:** [[BRAIN]] · [[PROJECT]] · [[brain-maintenance]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[STATE]]
+- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`
 - **İzlediği kod:** `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `.obsidian/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

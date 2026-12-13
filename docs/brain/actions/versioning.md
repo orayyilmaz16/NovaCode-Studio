@@ -4,6 +4,7 @@ purpose: SemVer sürümleme otomasyonu: patch/minor/major kararı, sürüm notla
 reads: [CLAUDE, AGENT, CHANGELOG, release, ci-cd]
 writes: [CHANGELOG, VERSIONS, DECISIONS, AGENT]
 watches: [scripts/release.mjs]
+enforcedBy: [scripts/tests/release.test.cjs, scripts/tests/changelog-fragments.test.cjs]
 triggers: ["sürüm", "versiyon", "major", "minor", "patch", "bugfix", "etiket", "tag", "release", "changelog"]
 type: aksiyon
 ---
@@ -101,6 +102,7 @@ Kapatmak: `NOVA_RELEASE=off` (yalnız sürüm hazırlığı), `NOVA_DOCSYNC=off`
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[CHANGELOG]] · [[release]] · [[ci-cd]]
 - **Yazar:** [[CHANGELOG]] · [[VERSIONS]] · [[DECISIONS]] · [[AGENT]]
 - **İlgili notlar:** [[SKILL|nova-release becerisi]]
+- **Denetleyen testler:** `release.test.cjs`, `changelog-fragments.test.cjs`
 - **İzlediği kod:** `scripts/release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

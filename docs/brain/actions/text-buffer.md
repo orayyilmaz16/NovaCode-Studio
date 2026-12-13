@@ -3,6 +3,7 @@ action: text-buffer
 purpose: Özel metin tamponu (piece table) ve ajanın edit_lines aracı
 reads: [CLAUDE, PROJECT, security-kvkk]
 writes: [CHANGELOG, DECISIONS, testing]
+enforcedBy: [scripts/tests/textbuffer.test.cjs, scripts/tests/history.test.cjs, scripts/tests/snippets.test.cjs]
 triggers: ["text buffer", "piece table", "edit_lines", "satır düzenleme"]
 type: aksiyon
 ---
@@ -26,5 +27,6 @@ Satır aralığı değiştirme; onay önizlemesi (diff) gösterir; `riskyTouched
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
+- **Denetleyen testler:** `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs`
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

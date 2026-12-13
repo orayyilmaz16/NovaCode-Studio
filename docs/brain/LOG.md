@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 13.12.2026 03:25 · auto/20261211-084744
+<!-- sig:c2NyaXB0cy9hdWRpdC1zY2FuLm1qcyxzY3JpcHRz -->
+- Alan: [[actions/audit|audit]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (8): `scripts/audit-scan.mjs`, `scripts/doc-sync.mjs`, `scripts/sync-main.mjs`, `scripts/tests/sync-main.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `scripts/draft-notes.mjs`, `scripts/tests/draft-notes.test.cjs`
+- Belge (46): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md`, `docs/brain/actions/autopilot.md` … (+38)
+- Durum: ✓ belgelendi
+
 ## 12.12.2026 13:11 · auto/20261211-084744
 <!-- sig:ZWxlY3Ryb24vbWNwL21jcC1zZXJ2ZXIuY2pzLHNj -->
 - Alan: [[actions/ui-design|ui-design]], [[actions/audit|audit]], [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (1): `src/components/AgentWindow.tsx`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ui-design.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 10:28 · fix/agent-window-hide-dock
-<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (7): `electron-preload.cjs`, `electron/git/github.cjs`, `scripts/tests/github.test.cjs`, `src/components/AgentFileView.tsx`, `src/components/AgentRepoPane.tsx`, `src/components/AgentWindow.tsx`, `src/types.ts`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/Git-and-GitHub.md`, `docs/wiki/Git-ve-GitHub.md`
 - Durum: ✓ belgelendi

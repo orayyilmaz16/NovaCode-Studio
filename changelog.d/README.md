@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261213-002348-kasa-senkron-taslak-4223|docs · Belge akışı]] → [[autopilot]] · [[ci-cd]] · [[merge-conflicts]]
 - [[20261212-100803-kasa-bolme-watches-fe88|docs · Belgeler]] → [[docs/brain/actions/audit|audit]] · [[ci-cd]] · [[doc-sync]]
 - [[20261212-100802-mcp-durdur-yeniden-baslama-4b9c|fix · MCP sunucusu durdurma]] → [[mcp]]
 - [[20261212-094027-kasa-saglik-0811|docs · Kasa sağlığı raporu]] → [[docs/brain/actions/audit|audit]] · [[monitoring]] · [[obsidian]]

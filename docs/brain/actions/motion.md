@@ -4,6 +4,7 @@ purpose: Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili
 reads: [CLAUDE, ui-design]
 writes: [CHANGELOG, DECISIONS]
 watches: [src/style.css]
+enforcedBy: [scripts/tests/press-guard.test.cjs]
 triggers: ["animasyon", "geçiş", "hover", "gecikme", "efekt", "hareket", "transition"]
 type: aksiyon
 ---
@@ -118,6 +119,7 @@ Editör sütunu `flex-col`; sekme çubuğu (`h-[38px]`) ve yol çubuğu (`h-[22p
 
 - **Okur:** [[CLAUDE]] · [[ui-design]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]]
+- **Denetleyen testler:** `press-guard.test.cjs`
 - **İzlediği kod:** `src/style.css` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

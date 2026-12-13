@@ -4,6 +4,7 @@ purpose: Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri
 reads: [CLAUDE, AGENT, STATE]
 writes: [AGENT]
 watches: [scripts/run-tests.mjs]
+enforcedBy: [scripts/tests/run-tests.test.cjs, scripts/tests/testrun.test.cjs, scripts/tests/testparse.test.cjs, scripts/tests/boot-check.test.cjs]
 triggers: ["test", "doğrula", "build", "tsc"]
 type: aksiyon
 ---
@@ -93,6 +94,7 @@ Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp öz
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[STATE]]
 - **Yazar:** [[AGENT]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
+- **Denetleyen testler:** `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs`
 - **İzlediği kod:** `scripts/run-tests.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

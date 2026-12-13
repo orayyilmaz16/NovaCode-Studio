@@ -4,6 +4,7 @@ purpose: Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değ
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
 watches: [electron/dev/, src/services/debugStore.ts]
+enforcedBy: [scripts/tests/debug.test.cjs, scripts/tests/debug-ai.test.cjs]
 triggers: ["debug", "hata ayıklama", "kesme noktası", "breakpoint", "F5", "inspector"]
 type: aksiyon
 ---
@@ -53,6 +54,7 @@ Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `tr
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
+- **Denetleyen testler:** `debug.test.cjs`, `debug-ai.test.cjs`
 - **İzlediği kod:** `electron/dev/`, `src/services/debugStore.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

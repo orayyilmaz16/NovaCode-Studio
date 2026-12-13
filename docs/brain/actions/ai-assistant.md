@@ -4,12 +4,13 @@ purpose: Yapay zekâ asistanı: çoklu sağlayıcı, Ask/Agent modları, araçla
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, STATE]
 watches: [electron/ai/, src/components/AIAssistant.tsx, src/services/aiClient.ts, src/services/aiCompletion.ts, src/services/composerPicker.ts]
+enforcedBy: [scripts/tests/ai-button.test.cjs, scripts/tests/ai-complete.test.cjs, scripts/tests/ai-insight.test.cjs, scripts/tests/ai-persona.test.cjs, scripts/tests/ai-search.test.cjs, scripts/tests/ai-tools.test.cjs, scripts/tests/ai-commit.test.cjs, scripts/tests/composer-picker.test.cjs, scripts/tests/completion-schedule.test.cjs, scripts/tests/completion-shape.test.cjs, scripts/tests/agent-window.test.cjs, scripts/tests/agent-window-ipc.test.cjs, scripts/tests/customizations.test.cjs, scripts/tests/environments.test.cjs, scripts/tests/habits.test.cjs, scripts/tests/ai-security.test.cjs]
 triggers: ["yapay zeka", "ai", "asistan", "agent", "ajan", "dikte", "ses", "claude", "ollama", "openai", "oturum"]
 type: aksiyon
 ---
 # Aksiyon: Yapay zekâ asistanı
 
-> **Ayrıntı notları (12.12.2026'da bölündü):** [[ai-completion]] (kod tamamlama), [[ai-chat]] (sohbet yönetimi), [[ai-agent-window]] (Ajanlar penceresi). Kural, güvenlik sınırı ve doğrulama burada; konu ayrıntısı ayrıntı notunda.
+> **Ayrıntı notları (12.12.2026'da bölündü):** [[ai-completion]] (kod tamamlama), [[ai-chat]] (sohbet yönetimi), [[ai-agent-window]] (Ajanlar penceresi), [[ai-saglayici-ve-secici]] (sağlayıcılar, Ollama, / ve @ seçici, commit mesajı). Kural, güvenlik sınırı ve doğrulama burada; konu ayrıntısı ayrıntı notunda.
 
 Sağ panel; **üst çubukta, VS Code komut merkezi gibi arama hapının içinde en sağdaki ayrı bölmedeki yıldız simgesiyle** (`App.tsx` başlık, sol kenarlıkla ayrılır, açıkken indigo zeminli) (veya `Ctrl+Shift+L`) açılıp kapanır (`App.tsx` → `toggleAI`, `aiOpen`); sol etkinlik çubuğunda AI düğmesi yoktur. Yalnız masaüstü uygulamasında çalışır (yerel Ollama/Whisper gerekir): web sürümünde panel bilgi mesajı gösterir.
 
@@ -36,21 +37,6 @@ Ajan satır aralığını `edit_lines` ile değiştirebilir (piece table, atomik
 - **Dikte tamamen otomatik ve yerel:** mikrofona basılınca `ai:transcribe` sunucu kapalıysa **uygulama kendisi başlatır** (`ensureWhisper`) ve kapanışta durdurur (`stopWhisper`, `will-quit`). Adres süreç başına rastgele yerel port; renderer adres/yol belirleyemez (SSRF yok), model kurulu `ggml-*.bin` dosyalarından **adla** seçilir. Bileşenler `%LOCALAPPDATA%\NovaWhisper\` (`bin\Release\whisper-server.exe`, `models\`, `ffmpeg\bin`; `NOVA_WHISPER_DIR` ile değişir); yoksa `no-whisper` hatası ve kurulum yolu mesajı. Ses cihazdan çıkmaz (KVKK: 3. parti ve yurt dışı aktarım yok), bu yüzden **rıza ayarı yoktur** (`aiVoiceEnabled` 18.11.2026'da kaldırıldı; mikrofon izni sistem/Electron düzeyinde). Ayarlar → Yapay Zekâ → Ses: **Dikte dili** (`aiDictationLang`: arayüz dili [varsayılan] / otomatik algıla) ve **Dikteden sonra otomatik gönder** (`aiDictationAutoSend`, varsayılan kapalı: metin kutuya yazılır). İstekle `temperature=0`, `response_format=json` ve dile göre teknik sözcük ipucu (`prompt`) gider. Sunucu `--convert`, `--no-gpu` (ekran kartı Ollama'ya kalır), `-bs 5`, `--threads` = çekirdek/2 (≤8).
 - **Türkçe duyarlılığı:** arayüz dili `tr` ise sistem istemine Türkçe kuralları (ek/noktalama/harfler, sen–siz uyumu, teknik terim dengesi) ve "mesaj dikteyle yazılmış olabilir, hatalı yazımı bağlamdan anla" notu eklenir.
 - **Boş sohbet:** hiçbir şey yazılmamış sohbet ne listede görünür ne `localStorage`'a yazılır (`loadSessions`/`saveSessions` boşları atar; başka sohbete geçince bellekten silinir; "yeni" etkin sohbet zaten boşsa yenisini açmaz). Sohbet ve Ajan listeleri ayrıdır (aşağıya bak).
-
-## Sağlayıcı ve modeller (18.11.2026)
-- **Tek sağlayıcı: yerel Ollama.** Yerleşik model (`node-llama-cpp`, `electron-llm.cjs`), Anthropic ve OpenAI kodu, API anahtarı alanları (`aiKey_*`), `llm:*` IPC kanalları ve ilgili metinler **silindi**. `electron/ai/ai.cjs` taban adresi sabittir (`safeBase('ollama')`), renderer adres veya sağlayıcı belirleyemez. Uzak adres için rıza/`scrubSecrets` koruması savunma amaçlı motorda ve testlerde durur (renderer bu yola hiç girmez).
-- **Model seçimi panelden** (`ModelMenu.tsx`, giriş kutusunun altında model etiketi): Sohbet ve Ajan için **ayrı** model (`aiAskModel`, `aiAgentModel`, varsayılan `qwen2.5-coder:7b`); liste `ai:ollamaModels` ile yerelde kurulu modellerdir, her satırda Hızlı/Güçlü ipucu (≤1,5B hızlı). Seçili model kurulu değilse `ollama pull` ipucu çıkar. Menü her açılışta listeyi yeniden okur. **Ayarlar'da model seçimi yoktur** (şemadaki `hidden` anahtarlar yalnız saklama içindir).
-- **Dikte modeli de aynı menüden** (`aiDictationModel`, varsayılan `ggml-small.bin`): `ai:whisperModels` `%LOCALAPPDATA%\NovaWhisper\models` altındaki `ggml-*.bin` dosyalarını (VAD/test hariç) ad ve boyutla listeler; istemci yalnız ad yollar, yol veremez. Model değişince `ensureWhisper(modelId)` sunucuyu yeni modelle yeniden başlatır (medium/large için yükleme bekleme süresi ~72 sn). Bu makinede kurulu: `small` (488 MB), `medium-q5_0` (539 MB; bu CPU'da `small`'dan çok yavaş).
-- **Tamamlama modeli varsayılanı** `qwen2.5-coder:0.5b` (hız; `aiCompletionModel`). `settings.ts` v4 geçişi yalnız eski varsayılanda (7b) kalmış kaydı 0.5b'ye taşır; v4 ve sonrası kayıtta bilinçli 7b seçimine dokunmaz. Sohbet/ajan modeli bundan bağımsızdır.
-
-## Ollama kurulumu
-**Ollama** anahtarsızdır; kurulu modeller panelden seçilir.
-1. [ollama.com](https://ollama.com)'dan Ollama'yı kur ve başlat.
-2. Terminalde bir model indir. Kod için öneri: `ollama pull qwen2.5-coder:7b` (zayıf bilgisayarda `qwen2.5-coder:3b`). Görsel için görüntü destekli model (ör. `llama3.2-vision`, `qwen2.5vl`).
-3. Panel `ai:ollamaModels` ile çalışıp çalışmadığını ve yüklü modelleri algılar; model giriş kutusunun altındaki model menüsünden seçilir. Çalışmıyorsa/model yoksa panelde kurulum ipucu çıkar.
-4. **Bağlam uzunluğu:** Ollama varsayılanı kısadır (~4K); Ajan modu için `OLLAMA_CONTEXT_LENGTH=16384` ortam değişkeniyle başlat. OpenAI uyumlu uç nokta istek başına bağlam ayarı kabul etmez.
-5. Araç çağırma (Ajan modu) modele bağlıdır; araç desteklemeyen modelde Sor modunu kullan.
-6. **Dikte** tamamen yerel ve otomatiktir (aşağıya bak); elle sunucu adresi yoktur.
 
 ## Modlar
 - **Sor (ask):** araç yok; açık dosya/seçim bağlam olarak gider (`aiIncludeContext`).
@@ -83,27 +69,14 @@ Hiçbir veri bilgisayardan çıkmaz: sohbet, kod ve ses yerel Ollama ve yerel Wh
 ## Doğrulama
 `npx tsc --noEmit`, `npm run brain:check`. Motoru Electron dışında sınamak için `electron` modülünü taklit edip sahte OpenAI uyumlu sunucuya karşı `ai:run` çağır (araç turu, yol kaçışı, gizli dosya, onay, https dışı adres). Gerçek sağlayıcıyla deneme için ayarlardan anahtar gir.
 
-## Denetim düzeltmeleri (17.11.2026)
-Otonom komut yalnız güvenilen klasörde onaysız çalışır; ilk komutta "güveniyor musun" kartı. `.git` altına yazma ve ek gizli dosya kalıpları (`.pypirc`, `.docker/config.json`, `.aws/*`, `.ssh/*`, `.kube/config`) engelli. Uzak sağlayıcıda ilk gönderimde kalıcı rıza, mesajlar `scrubSecrets` ile temizlenir (görseller taranamaz). Tamamlama istemi renderer'da yalnız son `prefixChars`/ilk `suffixChars` kadar alır. Kapanışta ajan komutları ve whisper durdurulur; dikte rastgele yerel portta, whisper ikilisi ilk kullanımda hash ile sabitlenir. Test: `ai-security.test.cjs`.
-
-**Ayar çizimi (P-13):** `useSettings()` kaldırıldı; tüketiciler `useSettingValue` / `useSettingsSlice(KEYS, select)` / `useSettingsActions` / `useResolvedMode` kullanır.
-
-## Commit mesajı üretimi (29.11.2026)
-Git panelindeki ✦ düğmesi sahnelenen değişikliklerden commit mesajı yazar; yerel Ollama; model sohbet ayarından bağımsız, kurulu modellerden otomatik seçilir (en güçlü, ≤ 9B). Ayrıntı, KVKK etkisi ve sınırlar: [[git-github]] (bölüm "Yapay zekâ ile commit mesajı"). Kod: `electron/ai/ai-commit.cjs`, kanallar `ai:commitMessage` / `ai:commitMessageCancel`.
-
-**MCP araçları (04.12.2026):** ajan modunda hazır MCP sunucularının araçları `mcp__<sunucu>__<araç>` adıyla `TOOLS`'a eklenir; salt-okunur olmayanlar onay ister. Ayrıntı: [[mcp]].
-
-## / ve @ seçici (11.12.2026)
-**Güncelleme 12.12.2026 (kurucu isteği):** `/` = komutlar + bağlı (`isMcpLinked`) MCP sunucularının araçları, sunucu başına grup (`buildPickGroups`, başlıkta `McpBrandMark` logo/baş harf, araç sayısı; `/sunucu/sorgu` daraltır, sorgusuz sunucunun kendi araç sırası, en çok 80 araç). Araç seçilince `@sunucu/araç` yazılır (ipucu mantığı aynı). `@` = **eklentiler** (bağlı MCP sunucuları, `kind:'server'`) + dosyalar; `@sunucu/` o sunucunun araçlarına iner; `@sunucu` bahsetmesi modele `mcp__sunucu__*` ipucu verir. Araç işaretleri: yıkıcı (uyarı), salt okunur (göz). Durmuş ya da girişsiz sunucular listelenmez. Test: `mcp-diagnose.test.cjs`.
-Sohbet girişi (Ajan penceresi ve panel aynı `AIAssistant.tsx`): `/` yalnız girişin başında komut (yerleşik + `.nova/commands`), `@` boşluktan sonra dosya (`search:files`, yalnız yol, ilk 5000) ve hazır MCP sunucularının araçları (`@sunucu/araç`). Mantık `src/services/composerPicker.ts` (saf; test `composer-picker.test.cjs`), görünüm + veri `ComposerPicker.tsx`. Klavye: ↑↓ gez, Enter/Tab ekle, Esc kapat; komut tam yazılıysa Enter gönderir. Gönderirken bilinen `@` bahsetmeleri modele `[Referenced files…|use these tools…]` ipucu olarak eklenir (görünen ileti değişmez, dosya içeriği gitmez; veri yerel Ollama'dan çıkmaz). Açık: MCP istemleri (`prompts`) henüz listelenmiyor, `aiPickGroupPrompt` anahtarı bunun için hazır.
-
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Yapay-Zeka-Asistani]] · [[docs/wiki/AI-Assistant|AI-Assistant]] · [[Yerel-Yapay-Zeka]] · [[Local-AI]]
-- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]]
+- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-saglayici-ve-secici]]
+- **Denetleyen testler:** `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`
 - **İzlediği kod:** `electron/ai/`, `src/components/AIAssistant.tsx`, `src/services/aiClient.ts`, `src/services/aiCompletion.ts`, `src/services/composerPicker.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

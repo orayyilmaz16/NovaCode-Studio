@@ -3,6 +3,7 @@ action: ui-design
 purpose: Arayüz, tema, logo ve animasyon değişiklikleri
 reads: [CLAUDE, PROJECT, i18n, settings, motion]
 writes: [CHANGELOG, DECISIONS]
+enforcedBy: [scripts/tests/sidebar-responsive.test.cjs, scripts/tests/layout-menu.test.cjs, scripts/tests/location-picker.test.cjs, scripts/tests/palettes.test.cjs]
 triggers: ["tasarım", "tema", "logo", "renk", "animasyon", "arayüz"]
 type: aksiyon
 ---
@@ -118,5 +119,6 @@ Lucide `Plug` yerine özgün çizim `src/components/ConnectorsIcon.tsx` (uygulam
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]]
 - **İlgili notlar:** [[src/assets/brands/README|src/assets/brands/README]]
 - **Ayrıntı notları:** [[ui-agent-window]] · [[ui-bars]] · [[ui-git-panel]] · [[ui-responsive]]
+- **Denetleyen testler:** `sidebar-responsive.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

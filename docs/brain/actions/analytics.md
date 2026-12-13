@@ -4,6 +4,7 @@ purpose: Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir
 reads: [CLAUDE, security-kvkk, settings, i18n, monitoring]
 writes: [DECISIONS, CHANGELOG, security-kvkk]
 watches: [src/services/analytics.ts, server/analytics-deploy/]
+enforcedBy: [scripts/tests/analytics.test.cjs]
 triggers: ["analitik", "analytics", "kullanım istatistiği", "telemetri", "metrik", "sayaç"]
 type: aksiyon
 ---
@@ -75,6 +76,7 @@ Veri sorumlusu: NovaCode Studio. **İşlenen veri:** uygulama sürümü, işleti
 - **Yazar:** [[DECISIONS]] · [[CHANGELOG]] · [[security-kvkk]]
 - **İlgili notlar:** [[server/analytics-deploy/README|server/analytics-deploy/README]]
 - **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
+- **Denetleyen testler:** `analytics.test.cjs`
 - **İzlediği kod:** `src/services/analytics.ts`, `server/analytics-deploy/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -4,6 +4,7 @@ purpose: Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docke
 reads: [BRAIN, security-kvkk, monitoring]
 writes: [DECISIONS, AGENT]
 watches: [server/sync-server.mjs]
+enforcedBy: [scripts/tests/sync.test.cjs, scripts/tests/syncserver.test.cjs, scripts/tests/syncserver-github.test.cjs]
 triggers: ["senkron sunucusu", "sync server", "wss", "tls", "alan adı", "domain", "ortak düzenleme", "işbirliği sunucusu"]
 type: aksiyon
 ---
@@ -55,6 +56,7 @@ Sağlık izleme: [[monitoring]]. Güvenlik denetimi: [[actions/audit|audit]].
 - **Okur:** [[BRAIN]] · [[security-kvkk]] · [[monitoring]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **İlgili notlar:** [[server/deploy/README|server/deploy/README]]
+- **Denetleyen testler:** `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`
 - **İzlediği kod:** `server/sync-server.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

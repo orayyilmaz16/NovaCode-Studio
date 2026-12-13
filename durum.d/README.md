@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261213-002347-kasa-senkron-taslak-5351|13.12.2026 · kasa-senkron-taslak]] → [[obsidian]] · [[merge-conflicts]] · [[doc-sync]]
 - [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]] → [[mcp]] · [[testing]] · [[obsidian]]
 - [[20261212-094026-kasa-saglik-cebd|12.12.2026 · kasa-saglik]] → [[obsidian]]
 - [[20261212-093316-obsidian-verimlilik-1c1d|12.12.2026 · obsidian-verimlilik]] → [[obsidian]] · [[brain-maintenance]]

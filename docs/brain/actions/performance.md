@@ -3,6 +3,7 @@ action: performance
 purpose: Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması
 reads: [BRAIN, monitoring, audit, security-kvkk]
 writes: [DECISIONS, AGENT]
+enforcedBy: [scripts/tests/perf.test.cjs]
 triggers: ["performans", "açılış süresi", "kapanış", "yavaş", "hız", "bench", "fuses", "ipc guard", "osv", "semgrep"]
 type: aksiyon
 ---
@@ -52,5 +53,6 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
+- **Denetleyen testler:** `perf.test.cjs`
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -54,6 +54,6 @@ Agent Window (`llm`) boş oturum: şema (Editör penceresi → Agent Window) en 
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
-- **Kardeş notlar:** [[ai-agent-ozellestirme]] · [[ai-chat]] · [[ai-completion]]
+- **Kardeş notlar:** [[ai-agent-ozellestirme]] · [[ai-chat]] · [[ai-completion]] · [[ai-saglayici-ve-secici]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

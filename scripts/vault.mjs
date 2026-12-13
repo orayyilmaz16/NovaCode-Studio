@@ -156,7 +156,7 @@ export function splitDecisions(text) {
   return { head: body.slice(0, i), entries };
 }
 /** Yeniden eskiye kararlı sıralama (aynı gün: mevcut sıra korunur). */
-const sortDecisions = (entries) => entries.map((e, i) => [e, i]).sort((a, b) => decKey(b[0]) - decKey(a[0]) || a[1] - b[1]).map(([e]) => e);
+export const sortDecisions = (entries) => entries.map((e, i) => [e, i]).sort((a, b) => decKey(b[0]) - decKey(a[0]) || a[1] - b[1]).map(([e]) => e);
 const archiveName = (ym) => `${DECISIONS_DIR}/karar-${ym}.md`;
 const archiveTitle = (ym) => { const [y, m] = ym.split("-"); return `${MONTHS[Number(m) - 1]} ${y}`; };
 
@@ -237,6 +237,7 @@ Obsidian'da açılan yeni notlar buraya düşer (\`.obsidian/app.json\` → \`ne
 export function plan({ root = ROOT, files = listNotes(root), read = (f) => readFileSync(join(root, f), "utf8") } = {}) {
   const writes = new Map();
   const warnings = [];
+  const refErrors = docRefs(root, codeFiles(root), (f) => files.includes(f) || existsSync(join(root, f)));
   const broken = []; // aksiyon ön yazısı / eşleme tablosu kırık referansları: hata (sessizce kaybolmasın)
   const exists = (f) => files.includes(f) || existsSync(join(root, f));
   const cur = (f) => (writes.has(f) ? writes.get(f) : exists(f) ? read(f) : "");
@@ -285,7 +286,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   const actions = actionFiles.map((f) => {
     const fm = frontmatter(read(f));
     const name = basename(f, ".md");
-    return { file: f, name, reads: fm.reads || [], writes: fm.writes || [], watches: fm.watches || [], triggers: [name.replace(/-/g, " "), ...(fm.triggers || [])], purpose: fm.purpose || "" };
+    return { file: f, name, reads: fm.reads || [], writes: fm.writes || [], watches: fm.watches || [], enforcedBy: fm.enforcedBy || [], triggers: [name.replace(/-/g, " "), ...(fm.triggers || [])], purpose: fm.purpose || "" };
   });
   const actLink = (name) => { const a = actions.find((x) => x.name === name); return a ? wl(a.file, name) : null; };
   const details = all.filter((f) => f.startsWith(DETAILS_DIR + "/")).map((f) => ({ file: f, parent: frontmatter(cur(f)).parent || "" }));
@@ -336,6 +337,8 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     const kids = details.filter((d) => d.parent === a.name);
     if (kids.length) lines.push(`- **Ayrıntı notları:** ${kids.map((d) => wl(d.file)).join(" · ")}`);
     for (const w of a.watches) if (!exists(w)) broken.push(`${a.file}: watches içindeki '${w}' yok (dosya taşındı/silindi mi?)`);
+    for (const t of a.enforcedBy) if (!exists(t)) broken.push(`${a.file}: enforcedBy içindeki '${t}' yok (test taşındı/silindi mi?)`);
+    if (a.enforcedBy.length) lines.push(`- **Denetleyen testler:** ${a.enforcedBy.map((t) => `\`${t.replace(/^scripts\/tests\//, "")}\``).join(", ")}`);
     if (a.watches.length) lines.push(`- **İzlediği kod:** ${a.watches.map((w) => `\`${w}\``).join(", ")} (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)`);
     lines.push(`- **Harita:** ${wl(MAP_FILE, "MAP")}`);
     edit(a.file, (t) => upsertBlock(ensureType(t, "aksiyon"), "vault:links", lines.join("\n")));
@@ -379,6 +382,14 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   }
 
   // ---- MAP: katman girişleri + haritadan erişilemeyen notlar (yeni dosyalar kendiliğinden bağlanır)
+  // Devir notlarındaki "Açık: …" cümleleri (en yeni 10 not): devir notu sohbetsiz de açık işi taşısın
+  const openItems = all.filter((f) => f.startsWith("durum.d/") && !/\/README\.md$/i.test(f)).sort().reverse().slice(0, 10).flatMap((f) => {
+    const body = cur(f).replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").trim();
+    const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body);
+    const text = m ? m[1].replace(/[[\]|]/g, "").trim() : "";
+    if (!text || /^(yok|—|-|none)\b/i.test(text)) return [];
+    return [`- ${wl(f, `${stampDate(basename(f))} · ${slugOf(basename(f))}`)}: ${text.length > 220 ? text.slice(0, 217) + "…" : text}`];
+  });
   const archives = all.filter((f) => f.startsWith(`${DECISIONS_DIR}/karar-`)).sort().reverse();
   const templates = all.filter((f) => f.startsWith(TEMPLATES_DIR + "/"));
   const inbox = all.filter((f) => f.startsWith(INBOX_DIR + "/"));
@@ -420,6 +431,9 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     `- **Sürümler:** ${join2([L("docs/brain/VERSIONS.md", "VERSIONS"), ...releases.slice(0, 3).map((f) => wl(f))])}${releases.length > 3 ? ` (tümü VERSIONS içinde, ${releases.length} sürüm)` : ""}`,
     `- **Yayımlanmamış sürüm notları:** ${join2([L("changelog.d/README.md", "changelog.d"), L("CHANGELOG.md", "CHANGELOG")])}`,
     `- **Devir notları:** ${join2([L("durum.d/README.md", "durum.d"), L("AGENT.md", "AGENT")])}`,
+    "",
+    "## Açık işler (devir notlarından)",
+    ...(openItems.length ? openItems : ["_En yeni devir notlarında açık iş yok._"]),
     "",
     "## Çalışma alanı",
     details.length ? `- **Ayrıntı notları:** ${join2(details.map((d) => wl(d.file)))}` : null,
@@ -467,7 +481,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   const finalRead = (f) => (writes.has(f) ? writes.get(f) : read(f));
   const graph = buildGraph(all, finalRead);
   if (loose.length) warnings.push(`haritadan doğrudan erişilemeyen ${loose.length} not "Diğer notlar" altında: ${loose.join(", ")}`);
-  return { writes, files: all, graph, warnings, loose, broken };
+  return { writes, files: all, graph, warnings, loose, broken, refErrors };
 }
 
 // Hazır grafik süzgeçleri (MAP'te listelenir): [etiket, Obsidian arama sorgusu]
@@ -505,8 +519,28 @@ function buildCanvas({ wl, has, actions, details, archives, releases }) {
   return { nodes, edges };
 }
 
+/** Koddaki (yorum, ileti, betik) `docs/brain|wiki/….md` yolları var mı. Bölme/taşıma sonrası kırık referansı yakalar. */
+export function codeFiles(root = ROOT) {
+  try {
+    const out = execFileSync("git", ["-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "--", "src", "electron", "server", "scripts", ".github", "electron-main.cjs", "electron-preload.cjs", "package.json"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
+    return [...new Set(out.split(/\r?\n/).filter((f) => /\.(tsx?|[cm]?js|json|ya?ml|css)$/.test(f) && !/^scripts\/tests\//.test(f)))];
+  } catch { return []; }
+}
+export function docRefs(root, files, exists = (f) => existsSync(join(root, f))) {
+  const seen = new Set(); const bad = [];
+  for (const f of files) {
+    let t; try { t = readFileSync(join(root, f), "utf8"); } catch { continue; }
+    for (const m of t.matchAll(/docs\/(?:brain|wiki)\/[A-Za-z0-9_./-]+\.md/g)) {
+      const k = `${f}|${m[0]}`;
+      if (seen.has(k) || /YYYY/.test(m[0]) || exists(m[0])) continue; // YYYY: yer tutucu (karar-YYYY-MM.md)
+      seen.add(k); bad.push({ file: f, ref: m[0] });
+    }
+  }
+  return bad;
+}
+
 /** Kasa sağlığı (AUDIT raporu için): büyüyen notlar ve uzun süredir dokunulmayanlar. Salt okunur; ağ yok. */
-export const HEALTH = { splitKb: 20, warnKb: 16, decisionsKb: 40, anyKb: 60, staleDays: 90, driftDays: 14 };
+export const HEALTH = { splitKb: 20, warnKb: 16, decisionsKb: 40, anyKb: 60, staleDays: 90, driftDays: 14, wikiDriftDays: 7 };
 export function health(root = ROOT, files = listNotes(root), now = new Date()) {
   const kb = (f) => Math.round(readFileSync(join(root, f)).length / 1024);
   const generated = (f) => /^(CHANGELOG|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP))\.md$|^release-notes\/|^durum\.d\/|^changelog\.d\/|^docs\/brain\/decisions\//.test(f);
@@ -514,16 +548,49 @@ export function health(root = ROOT, files = listNotes(root), now = new Date()) {
   const split = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.splitKb);
   const near = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.warnKb && r.kb < HEALTH.splitKb);
   const big = rows.filter((r) => !/^docs\/brain\/(actions|details)\//.test(r.f) && (r.f === DECISIONS_FILE ? r.kb >= HEALTH.decisionsKb : r.kb >= HEALTH.anyKb));
-  // Son değişiklik tarihi: tek git çağrısı (yeniden eskiye; her dosyanın ilk görüldüğü tarih = son commit)
-  const last = new Map();
-  try {
-    const out = execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=#%cs", "--name-only", "--", "docs/brain/actions", "docs/brain/details", "docs/wiki"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
-    let d = "";
-    for (const line of out.split(/\r?\n/)) { if (line.startsWith("#")) d = line.slice(1); else if (line && !last.has(line)) last.set(line, d); }
-  } catch { /* git yok */ }
+  // Son değişiklik zamanı (sn): tek git çağrısı
+  const last = lastCommit(root, ["docs/brain/actions", "docs/brain/details", "docs/wiki"]);
   const drift = watchDrift(root, files, now);
-  const stale = [...last].filter(([f, d]) => files.includes(f) && (now - new Date(d)) / 864e5 > HEALTH.staleDays).map(([f, d]) => ({ f, d })).sort((a, b) => a.d.localeCompare(b.d));
-  return { split, near, big, stale, drift };
+  const iso = (t) => new Date(t * 1000).toISOString().slice(0, 10);
+  const stale = [...last].filter(([f, t]) => files.includes(f) && (now / 1000 - t) / 86400 > HEALTH.staleDays).map(([f, t]) => ({ f, d: iso(t) })).sort((a, b) => a.d.localeCompare(b.d));
+  // Wiki TR↔EN kayması: çiftin bir sayfası güncellenmiş, karşılığı HEALTH.wikiDriftDays günden fazla geride
+  const wiki = WIKI_PAIRS.map(([tr, en]) => {
+    const a = last.get(`docs/wiki/${tr}.md`), b = last.get(`docs/wiki/${en}.md`);
+    if (!a || !b) return null;
+    const days = Math.floor(Math.abs(a - b) / 86400);
+    return days > HEALTH.wikiDriftDays ? { tr, en, days, behind: a < b ? tr : en } : null;
+  }).filter(Boolean).sort((x, y) => y.days - x.days);
+  return { split, near, big, stale, drift, wiki, enforce: enforcement(root, files) };
+}
+
+/** Aksiyon ön yazıları (bir kez okunur): [{ name, file, fm }] */
+function actionMeta(root, files) {
+  return files.filter((f) => /^docs\/brain\/actions\/[^/]+\.md$/.test(f)).map((f) => {
+    let fm = {};
+    try { fm = frontmatter(readFileSync(join(root, f), "utf8")); } catch { /* okunamadı */ }
+    return { name: basename(f, ".md"), file: f, fm };
+  });
+}
+
+/** Yollar için en yeni commit zamanı (sn): tek `git log`; git yoksa boş Map. */
+export function lastCommit(root, spec) {
+  const ts = new Map();
+  if (!spec.length) return ts;
+  try {
+    const out = execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=#%ct", "--name-only", "--", ...spec], { cwd: root, encoding: "utf8", maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] });
+    let t = 0;
+    for (const line of out.split(/\r?\n/)) { if (line.startsWith("#")) t = Number(line.slice(1)); else if (line && !ts.has(line)) ts.set(line, t); }
+  } catch { /* git yok */ }
+  return ts;
+}
+
+/** Kural → denetleyen test bağı (`enforcedBy`): testi olmayan aksiyonlar ve hiçbir aksiyonda anılmayan testler. */
+export function enforcement(root, files) {
+  const acts = actionMeta(root, files);
+  const referenced = new Set(acts.flatMap((a) => a.fm.enforcedBy || []));
+  let tests = [];
+  try { tests = execFileSync("git", ["-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "--", "scripts/tests/*.test.cjs", "scripts/tests/*.test.mjs"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split(/\r?\n/).filter(Boolean); } catch { /* git yok */ }
+  return { actions: acts.length, covered: acts.filter((a) => (a.fm.enforcedBy || []).length).length, uncovered: acts.filter((a) => !(a.fm.enforcedBy || []).length).map((a) => a.name), tests: tests.length, orphanTests: tests.filter((t) => !referenced.has(t)) };
 }
 
 /**
@@ -531,20 +598,12 @@ export function health(root = ROOT, files = listNotes(root), now = new Date()) {
  * commit edilmişse eskimiş olabilir. Tek `git log` çağrısı; git yoksa boş.
  */
 export function watchDrift(root, files, now = new Date()) {
-  const acts = files.filter((f) => /^docs\/brain\/actions\/[^/]+\.md$/.test(f)).map((f) => {
-    const name = basename(f, ".md");
-    const fm = frontmatter(readFileSync(join(root, f), "utf8"));
-    const notes = [f, ...files.filter((d) => d.startsWith(DETAILS_DIR + "/") && frontmatter(readFileSync(join(root, d), "utf8")).parent === name)];
-    return { name, watches: fm.watches || [], notes };
-  }).filter((a) => a.watches.length);
+  const acts = actionMeta(root, files).filter((a) => (a.fm.watches || []).length).map((a) => {
+    const notes = [a.file, ...files.filter((d) => d.startsWith(DETAILS_DIR + "/") && frontmatter(readFileSync(join(root, d), "utf8")).parent === a.name)];
+    return { name: a.name, watches: a.fm.watches, notes };
+  });
   if (!acts.length) return [];
-  const spec = [...new Set(acts.flatMap((a) => [...a.watches, ...a.notes]))];
-  const ts = new Map(); // yol → en yeni commit zamanı (sn)
-  try {
-    const out = execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=#%ct", "--name-only", "--", ...spec], { cwd: root, encoding: "utf8", maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] });
-    let t = 0;
-    for (const line of out.split(/\r?\n/)) { if (line.startsWith("#")) t = Number(line.slice(1)); else if (line && !ts.has(line)) ts.set(line, t); }
-  } catch { return []; }
+  const ts = lastCommit(root, [...new Set(acts.flatMap((a) => [...a.watches, ...a.notes]))]);
   const under = (path, w) => path === w || path.startsWith(w.endsWith("/") ? w : w + "/");
   const out = [];
   for (const a of acts) {
@@ -583,6 +642,7 @@ export function problems(p) {
     errors.push(`üretilen bağlantı bloğu eski: ${f} (npm run brain ya da node scripts/vault.mjs)`);
   }
   for (const b of p.broken || []) errors.push(`kırık referans: ${b}`);
+  for (const r of p.refErrors || []) errors.push(`koddaki belge yolu yok: ${r.file} → ${r.ref} (belge taşındı/bölündü mü? yolu güncelle)`);
   const g = p.graph;
   if (g.components.length > 1) errors.push(`kasa grafiği ${g.components.length} parçaya bölünmüş; ana parça dışı: ${g.components.slice(1).map((c) => c.join("+")).join(" | ")}`);
   for (const o of g.orphans) errors.push(`yetim not (hiç bağlantı yok): ${o}`);

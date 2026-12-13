@@ -3,6 +3,7 @@ action: monitoring
 purpose: Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir
 reads: [BRAIN, AUDIT, audit, ci-cd, security-kvkk]
 writes: [DECISIONS, AGENT]
+enforcedBy: [scripts/tests/crashlog.test.cjs]
 triggers: ["izleme", "monitor", "sağlık", "health", "servis çalışıyor mu", "performans metrik", "zaafiyet takibi"]
 type: aksiyon
 ---
@@ -66,5 +67,6 @@ Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). De
 
 - **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
+- **Denetleyen testler:** `crashlog.test.cjs`
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

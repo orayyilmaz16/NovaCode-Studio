@@ -4,6 +4,7 @@ purpose: Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bır
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
 watches: [src/components/FileTree.tsx, src/services/explorerSmart.ts]
+enforcedBy: [scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs]
 triggers: ["gezgin", "explorer", "dosya ağacı", "filtre", "sürükle", "taşı", "sırala", "gizli dosya", "klasör sıkıştır", "simge stili"]
 type: aksiyon
 ---
@@ -62,6 +63,7 @@ Belirti: `npm run electron:dev` ile IDE açıkken (özellikle NovaCode-Studio kl
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]] · [[ui-design]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
+- **Denetleyen testler:** `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`
 - **İzlediği kod:** `src/components/FileTree.tsx`, `src/services/explorerSmart.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

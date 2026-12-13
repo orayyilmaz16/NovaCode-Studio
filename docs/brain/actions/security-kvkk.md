@@ -4,6 +4,7 @@ purpose: IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliği
 reads: [CLAUDE, AGENT, PROJECT, SECURITY]
 writes: [DECISIONS, CHANGELOG]
 watches: [electron/security/, electron-main.cjs, electron-preload.cjs]
+enforcedBy: [scripts/tests/electron-hardening.test.cjs, scripts/tests/ipc-guard.test.cjs, scripts/tests/ipc-contract.test.cjs, scripts/tests/netguard.test.cjs, scripts/tests/paths.test.cjs, scripts/tests/secrets.test.cjs, scripts/tests/trust.test.cjs, scripts/tests/trust-dialog.test.cjs, scripts/tests/preload.test.cjs, scripts/tests/electron-misc.test.cjs]
 triggers: ["ipc", "güvenlik", "kvkk", "token", "kişisel veri", "3. parti"]
 type: aksiyon
 ---
@@ -110,6 +111,7 @@ IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[PROJECT]] · [[SECURITY]]
 - **Yazar:** [[DECISIONS]] · [[CHANGELOG]]
 - **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
+- **Denetleyen testler:** `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`
 - **İzlediği kod:** `electron/security/`, `electron-main.cjs`, `electron-preload.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

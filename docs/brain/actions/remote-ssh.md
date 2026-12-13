@@ -4,6 +4,7 @@ purpose: Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya b
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, terminal, explorer]
 writes: [CHANGELOG, DECISIONS, security-kvkk, testing, AGENT]
 watches: [electron/remote/]
+enforcedBy: [scripts/tests/ssh.test.cjs, scripts/tests/ssh-sftp.test.cjs, scripts/tests/ssh-tunnel.test.cjs]
 triggers: ["ssh", "uzak", "remote", "sftp", "sunucuya bağlan", "uzak klasör"]
 type: aksiyon
 ---
@@ -78,6 +79,7 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[terminal]] · [[explorer]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[security-kvkk]] · [[testing]] · [[AGENT]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
+- **Denetleyen testler:** `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`
 - **İzlediği kod:** `electron/remote/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

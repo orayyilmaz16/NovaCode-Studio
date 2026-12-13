@@ -4,6 +4,7 @@ purpose: Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma v
 reads: [CLAUDE, AGENT, qa-agile, ci-cd, monitoring, testing, doc-sync, QA]
 writes: [qa-agile, QA, SPRINTS, DECISIONS, AGENT]
 watches: [scripts/auto-commit.mjs, scripts/auto-commit-lib.mjs]
+enforcedBy: [scripts/tests/autopilot.test.cjs, scripts/tests/autocommit.test.cjs, scripts/tests/autocommit-subject.test.cjs, scripts/tests/autofix.test.cjs, scripts/tests/triage.test.cjs]
 triggers: ["otomasyon", "autopilot", "workflow", "sprint", "kalite taraması", "qa-sweep", "bot", "proje senkron", "auto-fix"]
 type: aksiyon
 ---
@@ -151,6 +152,7 @@ Secret'lar repoya kod olarak yazılmaz. Değer yapıştırmak için:
 
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[qa-agile]] · [[ci-cd]] · [[monitoring]] · [[testing]] · [[doc-sync]] · [[QA]]
 - **Yazar:** [[qa-agile]] · [[QA]] · [[SPRINTS]] · [[DECISIONS]] · [[AGENT]]
+- **Denetleyen testler:** `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`
 - **İzlediği kod:** `scripts/auto-commit.mjs`, `scripts/auto-commit-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

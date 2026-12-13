@@ -4,6 +4,7 @@ purpose: GitHub Actions, audit, bundle bütçesi ve yayın hattı
 reads: [CLAUDE, AGENT, STATE, release]
 writes: [AGENT, DECISIONS, CHANGELOG]
 watches: [.github/workflows/]
+enforcedBy: [scripts/tests/repo-meta.test.cjs, scripts/tests/deps.test.cjs]
 triggers: ["ci", "actions", "workflow", "audit", "pipeline", "deploy"]
 type: aksiyon
 ---
@@ -97,6 +98,7 @@ Kaynak: `.github/repo-meta.json` (Türkçe açıklama, 16 konu etiketi, varsayı
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[STATE]] · [[release]]
 - **Yazar:** [[AGENT]] · [[DECISIONS]] · [[CHANGELOG]]
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
+- **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`
 - **İzlediği kod:** `.github/workflows/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

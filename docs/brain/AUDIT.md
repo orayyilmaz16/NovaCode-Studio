@@ -122,9 +122,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Kasa sağlığı (Obsidian notları)
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/motion|motion]] 16 KB, [[actions/security-kvkk|security-kvkk]] 16 KB, [[actions/terminal|terminal]] 17 KB, [[actions/testing|testing]] 16 KB, [[details/git-commit-akisi|git-commit-akisi]] 16 KB
+- Yaklaşan (≥ 16 KB): [[actions/motion|motion]] 16 KB, [[actions/security-kvkk|security-kvkk]] 17 KB, [[actions/terminal|terminal]] 18 KB, [[actions/testing|testing]] 16 KB, [[details/git-commit-akisi|git-commit-akisi]] 16 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
+- Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
+- Kural→test bağı (`enforcedBy`): 31/37 aksiyonda tanımlı; testsiz: audit, extensions, qa-agile, qa-automation, source-control, wiki; hiçbir aksiyonda anılmayan test: 3/109
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 
 ## Ölçümler

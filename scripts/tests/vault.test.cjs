@@ -80,6 +80,8 @@ const root = path.join(__dirname, '..', '..');
   W('server/deploy/README.md', '# Dağıtım\n');
   W('notlar/yeni-fikir.md', '# Yeni fikir\n');
   W('docs/brain/details/mcp-ayrinti.md', '---\nparent: mcp\npurpose: ayrıntı\n---\n# MCP ayrıntı\n');
+  W('durum.d/20261212-090500-acik-1111.md', '- 12.12.2026: x yapıldı. Açık: Obsidian\'da denenmedi. <!-- alan: mcp -->\n');
+  W('durum.d/20261212-090600-kapali-2222.md', '- 12.12.2026: y yapıldı. Açık: yok.\n');
   W('durum.d/20261212-090000-alanli-beef.md', '- 12.12.2026: MCP sunucusu düzeldi. <!-- alan: i18n -->\n');
   const list = () => {
     const out = [];
@@ -98,6 +100,7 @@ const root = path.join(__dirname, '..', '..');
   ok(/\[README\]\(\.\.\/\.\.\/README\.md\)/.test(map), 'haritada kök README göreli bağlantıyla (aynı adlı README\'ler belirsiz kalmaz)');
   ok(/## Diğer notlar[\s\S]*\[\[yeni-fikir\]\]/.test(map), 'haritadan erişilemeyen yeni not "Diğer notlar" altına kendiliğinden düşer');
   ok(/\[\[v1\.0\.0\]\]/.test(map) && /\[\[Home\]\]/.test(map) && /\[\[Home-EN\]\]/.test(map), 'harita sürümleri ve wiki TR/EN girişlerini bağlar');
+  ok(/## Açık işler[\s\S]*\[\[20261212-090500-acik-1111\|12\.12\.2026 · acik\]\]: Obsidian'da denenmedi\./.test(map) && !/kapali/.test(map.slice(map.indexOf('## Açık işler'), map.indexOf('## Çalışma alanı'))), 'harita: devir notundaki "Açık:" iş listelenir, "Açık: yok" listelenmez');
   const durum = rd('durum.d/README.md');
   ok(/Açıklama\./.test(durum) && /\[\[20261212-084313-mcp-kenar-75bf\|12\.12\.2026 · mcp-kenar\]\] → \[\[mcp\]\]/.test(durum), 'durum dizini: elle metin korunur, not tarih·ad ile ve ilgili aksiyona bağlı', durum);
   ok(/fix · Çeviri düzeltmesi\]\] → \[\[i18n\]\]/.test(rd('changelog.d/README.md')), 'changelog dizini: etiket · başlık, tetikleyiciyle ilgili aksiyon');
@@ -155,7 +158,43 @@ const root = path.join(__dirname, '..', '..');
   W5('src/var.ts', 'x'); W5('docs/brain/actions/izle.md', '---\naction: izle\npurpose: p\nreads: [BRAIN]\nwrites: []\nwatches: [src/var.ts]\n---\n# İ\n');
   const p5c = V.plan({ root: tmp5, files: [...f5, 'docs/brain/actions/izle.md', 'src/var.ts'], read: (f) => fs.readFileSync(path.join(tmp5, f), 'utf8') });
   ok(/\*\*İzlediği kod:\*\* `src\/var\.ts`/.test(p5c.writes.get('docs/brain/actions/izle.md')) && !V.problems(p5c).some((e) => /watches/.test(e)), 'geçerli watches: bağlantı bloğunda "İzlediği kod" satırı, hata yok');
+  W5('scripts/tests/var.test.cjs', ''); 
+  W5('docs/brain/actions/izle.md', '---\naction: izle\npurpose: p\nreads: [BRAIN]\nwrites: []\nenforcedBy: [scripts/tests/yok.test.cjs]\n---\n# İ\n');
+  const p5d = V.plan({ root: tmp5, files: [...f5, 'docs/brain/actions/izle.md'], read: (f) => fs.readFileSync(path.join(tmp5, f), 'utf8') });
+  ok(V.problems(p5d).some((e) => /izle\.md: enforcedBy içindeki 'scripts\/tests\/yok\.test\.cjs' yok/.test(e)), 'var olmayan enforcedBy testi hata verir');
+  W5('docs/brain/actions/izle.md', '---\naction: izle\npurpose: p\nreads: [BRAIN]\nwrites: []\nenforcedBy: [scripts/tests/var.test.cjs]\n---\n# İ\n');
+  const p5e = V.plan({ root: tmp5, files: [...f5, 'docs/brain/actions/izle.md', 'scripts/tests/var.test.cjs'], read: (f) => fs.readFileSync(path.join(tmp5, f), 'utf8') });
+  ok(/\*\*Denetleyen testler:\*\* `var\.test\.cjs`/.test(p5e.writes.get('docs/brain/actions/izle.md')) && !V.problems(p5e).some((e) => /enforcedBy/.test(e)), 'geçerli enforcedBy: bağlantı bloğunda "Denetleyen testler" satırı');
   fs.rmSync(tmp5, { recursive: true, force: true });
+
+  // ---- koddaki belge yolları
+  const tmp7 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-r-'));
+  fs.mkdirSync(path.join(tmp7, 'src'));
+  fs.writeFileSync(path.join(tmp7, 'src/a.ts'), '// bkz docs/brain/actions/var.md ve docs/brain/details/yok.md; docs/brain/decisions/karar-YYYY-MM.md; docs/wiki/*.md; docs/brain/actions/<ad>.md\n');
+  const bad7 = V.docRefs(tmp7, ['src/a.ts'], (f) => f === 'docs/brain/actions/var.md');
+  ok(bad7.length === 1 && bad7[0].file === 'src/a.ts' && bad7[0].ref === 'docs/brain/details/yok.md', 'koddaki belge yolu: yalnız var olmayan gerçek yol hata (yer tutucu ve joker değil)', JSON.stringify(bad7));
+  const fake = { writes: new Map(), graph: { components: [], orphans: [], unresolved: [], ambiguous: [] }, broken: [], refErrors: bad7 };
+  ok(V.problems(fake).some((e) => /koddaki belge yolu yok: src\/a\.ts → docs\/brain\/details\/yok\.md/.test(e)), 'koddaki kırık belge yolu denetimde hata verir');
+  fs.rmSync(tmp7, { recursive: true, force: true });
+  ok(V.docRefs(root, V.codeFiles(root)).length === 0, 'gerçek depo: koddaki tüm belge yolları var', JSON.stringify(V.docRefs(root, V.codeFiles(root))));
+
+  // ---- wiki TR↔EN kayması ve kural→test bağı (git geçmişi, sahte tarihlerle)
+  const tmp8 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-k-'));
+  const W8 = (f, t) => { fs.mkdirSync(path.join(tmp8, path.dirname(f)), { recursive: true }); fs.writeFileSync(path.join(tmp8, f), t); };
+  const git8 = (date, ...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...a], { cwd: tmp8, stdio: 'ignore', env: { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date } });
+  git8('2026-01-01T00:00:00Z', 'init', '-q');
+  W8('docs/wiki/Home.md', '# a'); W8('docs/wiki/Home-EN.md', '# a'); W8('docs/wiki/Kurulum.md', '# k'); W8('docs/wiki/Installation.md', '# k');
+  git8('2026-01-01T00:00:00Z', 'add', '-A'); git8('2026-01-01T00:00:00Z', 'commit', '-q', '-m', 'ilk');
+  W8('docs/wiki/Home.md', '# b'); git8('2026-03-01T00:00:00Z', 'add', '-A'); git8('2026-03-01T00:00:00Z', 'commit', '-q', '-m', 'tr');
+  W8('docs/wiki/Kurulum.md', '# k2'); W8('docs/wiki/Installation.md', '# k2'); git8('2026-03-02T00:00:00Z', 'add', '-A'); git8('2026-03-02T00:00:00Z', 'commit', '-q', '-m', 'ikisi');
+  W8('scripts/tests/a.test.cjs', ''); W8('scripts/tests/b.test.cjs', '');
+  W8('docs/brain/actions/x.md', '---\naction: x\npurpose: p\nreads: []\nwrites: []\nenforcedBy: [scripts/tests/a.test.cjs]\n---\n# X\n');
+  W8('docs/brain/actions/y.md', '---\naction: y\npurpose: p\nreads: []\nwrites: []\n---\n# Y\n');
+  const wf = ['docs/wiki/Home.md', 'docs/wiki/Home-EN.md', 'docs/wiki/Kurulum.md', 'docs/wiki/Installation.md', 'docs/brain/actions/x.md', 'docs/brain/actions/y.md'];
+  const h8 = V.health(tmp8, wf, new Date('2026-03-03T00:00:00Z'));
+  ok(h8.wiki.length === 1 && h8.wiki[0].tr === 'Home' && h8.wiki[0].behind === 'Home-EN' && h8.wiki[0].days === 59, 'wiki kayması: TR güncellenmiş, EN 59 gün geride; birlikte güncellenen çift temiz', JSON.stringify(h8.wiki));
+  ok(h8.enforce.actions === 2 && h8.enforce.covered === 1 && h8.enforce.uncovered.join() === 'y' && h8.enforce.orphanTests.join() === 'scripts/tests/b.test.cjs', 'kural→test bağı: testsiz aksiyon ve hiçbir aksiyonda anılmayan test bulunur', JSON.stringify(h8.enforce));
+  fs.rmSync(tmp8, { recursive: true, force: true });
 
   // ---- kod notun önüne geçti (git geçmişi, sahte tarihlerle)
   const tmp6 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-w-'));

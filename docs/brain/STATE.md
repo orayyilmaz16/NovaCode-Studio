@@ -15,6 +15,8 @@
 | `obsidian:check` | `node scripts/obsidian-check.mjs` |
 | `vault` | `node scripts/vault.mjs` |
 | `vault:check` | `node scripts/vault.mjs --check` |
+| `taslak` | `node scripts/draft-notes.mjs` |
+| `taslak:onayla` | `node scripts/draft-notes.mjs --approve` |
 | `repo:meta` | `node scripts/repo-meta.mjs` |
 | `repo:meta:check` | `node scripts/repo-meta.mjs --check` |
 | `build` | `vite build` |
@@ -318,7 +320,7 @@
 | Dosya | Satır |
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 221 |
+| `scripts/audit-scan.mjs` | 223 |
 | `scripts/auto-commit-lib.mjs` | 39 |
 | `scripts/auto-commit.mjs` | 259 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -336,6 +338,7 @@
 | `scripts/dep-update.mjs` | 233 |
 | `scripts/doc-sync.mjs` | 216 |
 | `scripts/docker-docs.mjs` | 93 |
+| `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 31 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
@@ -352,12 +355,12 @@
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
-| `scripts/sync-main.mjs` | 192 |
+| `scripts/sync-main.mjs` | 212 |
 | `scripts/top-docs.mjs` | 156 |
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-lib.mjs` | 212 |
-| `scripts/vault.mjs` | 621 |
+| `scripts/vault.mjs` | 681 |
 
 ### Testler
 | Dosya | Satır |
@@ -389,6 +392,7 @@
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
 | `scripts/tests/docsync.test.cjs` | 64 |
+| `scripts/tests/draft-notes.test.cjs` | 85 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
@@ -453,7 +457,7 @@
 | `scripts/tests/ssh-sftp.test.cjs` | 272 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
 | `scripts/tests/ssh.test.cjs` | 93 |
-| `scripts/tests/sync-main.test.cjs` | 86 |
+| `scripts/tests/sync-main.test.cjs` | 135 |
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver-github.test.cjs` | 157 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
@@ -469,7 +473,7 @@
 | `scripts/tests/trust-dialog.test.cjs` | 135 |
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
-| `scripts/tests/vault.test.cjs` | 261 |
+| `scripts/tests/vault.test.cjs` | 300 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 
 ### Sunucu
@@ -744,6 +748,7 @@
 | [[ai-agent-window]] | `docs/brain/details/ai-agent-window.md` | Ayrı Ajanlar penceresi (Agent Window): düzen, sağ panel sekmeleri, konum, ortam menüsü, özelleştirmeler ve canlı eklenti bağlantıları |
 | [[ai-chat]] | `docs/brain/details/ai-chat.md` | Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları |
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |
+| [[ai-saglayici-ve-secici]] | `docs/brain/details/ai-saglayici-ve-secici.md` | AI sağlayıcıları ve modeller, Ollama kurulumu, / ve @ seçici, commit mesajı üretimi ve denetim düzeltmeleri ayrıntıları |
 | [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |
 | [[git-gecmis-dallar]] | `docs/brain/details/git-gecmis-dallar.md` | Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları |
 | [[mcp-baglayicilar]] | `docs/brain/details/mcp-baglayicilar.md` | Bağlayıcılar (eklentiler) sayfası, katalog, plugin içe aktarma ayrıntıları |

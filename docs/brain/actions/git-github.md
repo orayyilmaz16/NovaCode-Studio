@@ -4,6 +4,7 @@ purpose: Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n]
 writes: [CHANGELOG, DECISIONS, testing]
 watches: [electron/git/, src/components/GitPanel.tsx]
+enforcedBy: [scripts/tests/git.test.cjs, scripts/tests/git-branchops.test.cjs, scripts/tests/git-commitall.test.cjs, scripts/tests/git-hunks.test.cjs, scripts/tests/git-numstat.test.cjs, scripts/tests/git-primary.test.cjs, scripts/tests/git-ui-actions.test.cjs, scripts/tests/github.test.cjs]
 triggers: ["git", "github", "commit", "pull", "push", "pr", "sync", "fetch"]
 type: aksiyon
 ---
@@ -42,6 +43,7 @@ Terminaldeki `git` komutları kullanıcının kendi kabuğudur; kilit yalnız uy
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
 - **Ayrıntı notları:** [[git-commit-akisi]] · [[git-gecmis-dallar]]
+- **Denetleyen testler:** `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`
 - **İzlediği kod:** `electron/git/`, `src/components/GitPanel.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

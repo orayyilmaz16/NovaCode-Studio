@@ -3,6 +3,7 @@ action: updates
 purpose: Uygulama güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; sürüm notları; yayın hattı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ci-cd, release, i18n, settings]
 writes: [CHANGELOG, DECISIONS, STATE, ci-cd]
+enforcedBy: [scripts/tests/update.test.cjs, scripts/tests/whats-new.test.cjs]
 triggers: ["güncelleme", "update", "electron-updater", "latest.yml", "sürüm notları", "yeniden başlat", "release"]
 type: aksiyon
 ---
@@ -89,5 +90,6 @@ Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mant
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[ci-cd]] · [[release]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[ci-cd]]
 - **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
+- **Denetleyen testler:** `update.test.cjs`, `whats-new.test.cjs`
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

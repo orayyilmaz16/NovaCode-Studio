@@ -4,6 +4,7 @@ purpose: MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ai-assistant, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, testing]
 watches: [electron/mcp/, src/components/McpPanel.tsx, src/services/mcpStore.ts]
+enforcedBy: [scripts/tests/mcp.test.cjs, scripts/tests/mcp-diagnose.test.cjs, scripts/tests/mcp-host.test.cjs, scripts/tests/mcp-linked.test.cjs, scripts/tests/mcp-market.test.cjs, scripts/tests/mcp-oauth.test.cjs, scripts/tests/mcp-session-allow.test.cjs, scripts/tests/mcp-sidebar.test.cjs, scripts/tests/mcp-template.test.cjs, scripts/tests/mcp-transport.test.cjs, scripts/tests/mcp-undo.test.cjs, scripts/tests/token-guides.test.cjs]
 triggers: ["mcp", "model context protocol", "mcp sunucu", "araç sunucusu", "mcp.json"]
 type: aksiyon
 ---
@@ -55,6 +56,7 @@ Sampling'de ses içeriği (yerel Ollama modelleri ses almıyor; açıkça redded
 - **İlgili notlar:** [[src/assets/brands/README|src/assets/brands/README]]
 - **Kullanıcı belgesi:** [[Yapay-Zeka-Asistani]] · [[docs/wiki/AI-Assistant|AI-Assistant]]
 - **Ayrıntı notları:** [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]]
+- **Denetleyen testler:** `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`
 - **İzlediği kod:** `electron/mcp/`, `src/components/McpPanel.tsx`, `src/services/mcpStore.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

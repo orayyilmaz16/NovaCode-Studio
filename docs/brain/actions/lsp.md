@@ -4,6 +4,7 @@ purpose: Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller iç
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
 watches: [src/services/lspClient.ts, src/services/lspStore.ts]
+enforcedBy: [scripts/tests/lsp.test.cjs]
 triggers: ["lsp", "dil sunucusu", "language server", "pyright", "rust-analyzer", "gopls", "clangd"]
 type: aksiyon
 ---
@@ -42,6 +43,7 @@ Güvenilmeyen klasörde `lsp:start` `trust-required` döner, `lsp:status` `restr
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
+- **Denetleyen testler:** `lsp.test.cjs`
 - **İzlediği kod:** `src/services/lspClient.ts`, `src/services/lspStore.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
