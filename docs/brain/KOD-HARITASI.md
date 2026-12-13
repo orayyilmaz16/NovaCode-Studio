@@ -6,14 +6,15 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-55 izlenen yol, 31 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+57 izlenen yol, 31 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
 | `.github/pull_request_template.md` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
 | `.github/workflows/` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs` |
+| `.github/workflows/link-check.yml` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs` |
 | `.github/workflows/wiki-sync.yml` | [[wiki]] | `wiki.test.cjs`, `obsidian.test.cjs` |
-| `.obsidian/` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs` |
+| `.obsidian/` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs` |
 | `docs/wiki/` | [[wiki]] | `wiki.test.cjs`, `obsidian.test.cjs` |
 | `electron-main.cjs` | [[security-kvkk]] | `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs` |
 | `electron-preload.cjs` | [[security-kvkk]] | `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs` |
@@ -30,6 +31,7 @@ type: harita
 | `scripts/auto-commit.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs` |
 | `scripts/autopilot-lib.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
 | `scripts/brain.mjs` | [[brain-maintenance]] | `topdocs.test.cjs`, `electron-layout.test.cjs` |
+| `scripts/check-links.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs` |
 | `scripts/doc-sync.mjs` | [[doc-sync]] | `docsync.test.cjs` |
 | `scripts/draft-notes.mjs` | [[doc-sync]] | `docsync.test.cjs` |
 | `scripts/project-sync.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
@@ -37,9 +39,9 @@ type: harita
 | `scripts/run-tests.mjs` | [[testing]] | `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs` |
 | `scripts/sync-main.mjs` | [[merge-conflicts]] | `sync-main.test.cjs` |
 | `scripts/triage.mjs` | [[qa-automation]] | `triage.test.cjs`, `crashlog.test.cjs` |
-| `scripts/vault-hook.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs` |
-| `scripts/vault-lib.mjs` | [[brain-maintenance]] · [[obsidian]] | `topdocs.test.cjs`, `electron-layout.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs` |
-| `scripts/vault.mjs` | [[brain-maintenance]] · [[obsidian]] | `topdocs.test.cjs`, `electron-layout.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs` |
+| `scripts/vault-hook.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs` |
+| `scripts/vault-lib.mjs` | [[brain-maintenance]] · [[obsidian]] | `topdocs.test.cjs`, `electron-layout.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs` |
+| `scripts/vault.mjs` | [[brain-maintenance]] · [[obsidian]] | `topdocs.test.cjs`, `electron-layout.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs` |
 | `server/analytics-deploy/` | [[analytics]] | `analytics.test.cjs` |
 | `server/sync-server.mjs` | [[sync-deploy]] | `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs` |
 | `src/components/AIAssistant.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
@@ -65,3 +67,125 @@ type: harita
 | `src/services/problems.ts` | [[source-control]] | `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs` |
 | `src/services/settings.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
 | `src/style.css` | [[motion]] | `press-guard.test.cjs` |
+
+## Test → aksiyon
+
+Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını gösterir; hiçbir aksiyonda anılmayan test AUDIT'te "sahipsiz" çıkar.
+
+| Test | Koruduğu aksiyon |
+|---|---|
+| `agent-window-ipc.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `agent-window.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `ai-button.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `ai-commit.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `ai-complete.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `ai-insight.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `ai-persona.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `ai-search.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `ai-security.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `ai-tools.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `analytics.test.cjs` | [[analytics]] |
+| `audit.test.cjs` | [[docs/brain/actions/audit|audit]] |
+| `autocommit-subject.test.cjs` | [[autopilot]] |
+| `autocommit.test.cjs` | [[autopilot]] |
+| `autofix.test.cjs` | [[autopilot]] |
+| `autopilot.test.cjs` | [[autopilot]] · [[qa-agile]] |
+| `boot-check.test.cjs` | [[testing]] |
+| `changelog-fragments.test.cjs` | [[versioning]] |
+| `check-links.test.cjs` | [[obsidian]] |
+| `completion-schedule.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `completion-shape.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `composer-picker.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `connectors.test.cjs` | [[mcp]] |
+| `crashlog.test.cjs` | [[monitoring]] · [[qa-automation]] |
+| `customizations.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `debug-ai.test.cjs` | [[debugging]] |
+| `debug.test.cjs` | [[debugging]] |
+| `deps.test.cjs` | [[ci-cd]] |
+| `docsync.test.cjs` | [[doc-sync]] |
+| `draft-notes.test.cjs` | [[obsidian]] |
+| `electron-hardening.test.cjs` | [[security-kvkk]] |
+| `electron-layout.test.cjs` | [[brain-maintenance]] |
+| `electron-misc.test.cjs` | [[security-kvkk]] |
+| `environments.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `explorer-smart.test.cjs` | [[explorer]] |
+| `extensions.test.cjs` | [[extensions]] |
+| `formatter.test.cjs` | [[settings]] |
+| `fs-handlers.test.cjs` | [[explorer]] |
+| `git-branchops.test.cjs` | [[git-github]] · [[source-control]] |
+| `git-commitall.test.cjs` | [[git-github]] |
+| `git-hunks.test.cjs` | [[git-github]] · [[source-control]] |
+| `git-numstat.test.cjs` | [[git-github]] |
+| `git-primary.test.cjs` | [[git-github]] |
+| `git-ui-actions.test.cjs` | [[git-github]] · [[source-control]] |
+| `git.test.cjs` | [[git-github]] · [[source-control]] |
+| `github.test.cjs` | [[git-github]] |
+| `habits.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| `history.test.cjs` | [[text-buffer]] |
+| `i18n.test.cjs` | [[i18n]] |
+| `ipc-contract.test.cjs` | [[security-kvkk]] |
+| `ipc-guard.test.cjs` | [[security-kvkk]] |
+| `keybindings.test.cjs` | [[settings]] |
+| `layout-menu.test.cjs` | [[ui-design]] |
+| `location-picker.test.cjs` | [[ui-design]] |
+| `lsp.test.cjs` | [[lsp]] |
+| `mcp-diagnose.test.cjs` | [[mcp]] |
+| `mcp-host.test.cjs` | [[mcp]] |
+| `mcp-linked.test.cjs` | [[mcp]] |
+| `mcp-market.test.cjs` | [[mcp]] |
+| `mcp-oauth.test.cjs` | [[mcp]] |
+| `mcp-session-allow.test.cjs` | [[mcp]] |
+| `mcp-sidebar.test.cjs` | [[mcp]] |
+| `mcp-template.test.cjs` | [[mcp]] |
+| `mcp-transport.test.cjs` | [[mcp]] |
+| `mcp-undo.test.cjs` | [[mcp]] |
+| `mcp.test.cjs` | [[mcp]] |
+| `netguard.test.cjs` | [[security-kvkk]] |
+| `obsidian.test.cjs` | [[docs/brain/actions/audit|audit]] · [[obsidian]] · [[wiki]] |
+| `palettes.test.cjs` | [[ui-design]] |
+| `paths.test.cjs` | [[security-kvkk]] |
+| `perf.test.cjs` | [[performance]] |
+| `ports.test.cjs` | [[terminal]] |
+| `preload.test.cjs` | [[security-kvkk]] |
+| `press-guard.test.cjs` | [[motion]] |
+| `preview-csp.test.cjs` | [[preview]] |
+| `pty.test.cjs` | [[terminal]] |
+| `release.test.cjs` | [[release]] · [[versioning]] |
+| `replace.test.cjs` | [[search-palette]] |
+| `repo-meta.test.cjs` | [[ci-cd]] · [[qa-agile]] |
+| `run-tests.test.cjs` | [[testing]] |
+| `search-panel.test.cjs` | [[search-palette]] |
+| `search-redos.test.cjs` | [[search-palette]] |
+| `search-smart.test.cjs` | [[search-palette]] |
+| `secrets.test.cjs` | [[security-kvkk]] |
+| `services.test.cjs` | [[settings]] |
+| `settings-migrate.test.cjs` | [[settings]] |
+| `settings-search.test.cjs` | [[settings]] |
+| `settings-selectors.test.cjs` | [[settings]] |
+| `sidebar-responsive.test.cjs` | [[ui-design]] |
+| `smart-welcome.test.cjs` | [[smart-welcome]] |
+| `snippets.test.cjs` | [[text-buffer]] |
+| `source-control.test.cjs` | [[source-control]] |
+| `ssh-sftp.test.cjs` | [[remote-ssh]] |
+| `ssh-tunnel.test.cjs` | [[remote-ssh]] |
+| `ssh.test.cjs` | [[remote-ssh]] |
+| `sync-main.test.cjs` | [[merge-conflicts]] |
+| `sync.test.cjs` | [[sync-deploy]] |
+| `syncserver-github.test.cjs` | [[sync-deploy]] |
+| `syncserver.test.cjs` | [[sync-deploy]] |
+| `term.test.cjs` | [[terminal]] |
+| `terminal-menu.test.cjs` | [[terminal]] |
+| `testparse.test.cjs` | [[testing]] |
+| `testrun.test.cjs` | [[testing]] |
+| `textbuffer.test.cjs` | [[text-buffer]] |
+| `token-guides.test.cjs` | [[mcp]] |
+| `topdocs.test.cjs` | [[brain-maintenance]] |
+| `tree-visibility.test.cjs` | [[explorer]] |
+| `triage.test.cjs` | [[autopilot]] · [[qa-automation]] |
+| `trust-dialog.test.cjs` | [[security-kvkk]] |
+| `trust.test.cjs` | [[security-kvkk]] |
+| `update.test.cjs` | [[updates]] |
+| `vault-hook.test.cjs` | [[obsidian]] |
+| `vault.test.cjs` | [[obsidian]] |
+| `whats-new.test.cjs` | [[updates]] |
+| `wiki.test.cjs` | [[wiki]] |

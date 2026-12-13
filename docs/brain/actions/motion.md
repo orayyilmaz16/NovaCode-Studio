@@ -121,5 +121,7 @@ Editör sütunu `flex-col`; sekme çubuğu (`h-[38px]`) ve yol çubuğu (`h-[22p
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]]
 - **Denetleyen testler:** `press-guard.test.cjs`
 - **İzlediği kod:** `src/style.css` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[karar-2026-12#08.12.2026 — Agent Window geçişleri ve duyarlılık|08.12.2026 — Agent Window geçişleri ve duyarlılık]] · [[karar-2026-12#04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz|04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç …]] · [[karar-2026-12#04.12.2026 — Prettier TypeScript eklentisi için gecikmeli parça bütçesi|04.12.2026 — Prettier TypeScript eklentisi için gecikme…]] · [[karar-2026-12#04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıldı|04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıl…]] · [[karar-2026-12#03.12.2026 — Ayara doğrudan yönlendirme, tüm dosya biçimlendirme, animasyonsuz gösterge|03.12.2026 — Ayara doğrudan yönlendirme, tüm dosya biçi…]]
+- **Son sürümler (tahmini):** [[v1.21.0]] · [[v1.20.0]] · [[v1.19.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

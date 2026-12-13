@@ -56,5 +56,7 @@ Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `tr
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Denetleyen testler:** `debug.test.cjs`, `debug-ai.test.cjs`
 - **İzlediği kod:** `electron/dev/`, `src/services/debugStore.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[karar-2026-12#04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel model|04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel m…]] · [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
+- **Son sürümler (tahmini):** [[v1.18.0]] · [[v1.10.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

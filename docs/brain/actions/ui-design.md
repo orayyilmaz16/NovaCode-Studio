@@ -120,5 +120,8 @@ Lucide `Plug` yerine özgün çizim `src/components/ConnectorsIcon.tsx` (uygulam
 - **İlgili notlar:** [[src/assets/brands/README|src/assets/brands/README]]
 - **Ayrıntı notları:** [[ui-agent-window]] · [[ui-bars]] · [[ui-git-panel]] · [[ui-responsive]]
 - **Denetleyen testler:** `sidebar-responsive.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`
+- **Açık işler:** [[20261210-000003-eski-03-aaaa|10.12.2026 · eski-03]]: OAuth hata kodu (`mcp:login` → `error`) arayüzde hâlâ genel mesaja düşüyor.
+- **İlgili kararlar (tahmini):** [[DECISIONS#12.12.2026 — Obsidian kasası büyük notlar bölündü, karar günlüğü arşivlenir, not türü ve çalışma araçları|12.12.2026 — Obsidian kasası: büyük notlar bölündü, kar…]] · [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]] · [[karar-2026-12#04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz|04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç …]] · [[karar-2026-12#03.12.2026 — Ayara doğrudan yönlendirme, tüm dosya biçimlendirme, animasyonsuz gösterge|03.12.2026 — Ayara doğrudan yönlendirme, tüm dosya biçi…]] · [[karar-2026-11#18.11.2026 (yüzen arayüz)|18.11.2026 (yüzen arayüz)]]
+- **Son sürümler (tahmini):** [[v1.20.0]] · [[v1.10.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

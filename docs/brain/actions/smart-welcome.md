@@ -52,5 +52,7 @@ Ayarlar sayfasında ayrı anahtar (kontrol kartın içinde, tek tıkla), dosya a
 - **Okur:** [[BRAIN]] · [[security-kvkk]] · [[explorer]] · [[ui-design]] · [[motion]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `smart-welcome.test.cjs`
+- **İlgili kararlar (tahmini):** [[karar-2026-12#08.12.2026 (Agent Window karşılama şema üstte, "Bu bilgisayar" sekmesi)|08.12.2026 (Agent Window karşılama: şema üstte, "Bu bil…]] · [[karar-2026-12#08.12.2026 (Agent Window karşılaması kaldırıldı)|08.12.2026 (Agent Window karşılaması kaldırıldı)]] · [[karar-2026-12#06.12.2026 — Akıllı karşılama (cihaz içi alışkanlık modeli)|06.12.2026 — Akıllı karşılama (cihaz içi alışkanlık mod…]] · [[karar-2026-12#06.12.2026 — Akıllı karşılama hukuki sebebi onaylandı|06.12.2026 — Akıllı karşılama hukuki sebebi onaylandı]] · [[karar-2026-12#06.12.2026 — Güncelleme sonrası Yenilikler karşılaması|06.12.2026 — Güncelleme sonrası Yenilikler karşılaması]]
+- **Son sürümler (tahmini):** [[v1.19.9]] · [[v1.19.6]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

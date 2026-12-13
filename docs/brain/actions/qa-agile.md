@@ -171,5 +171,7 @@ Süreç ve md altyapısı yazıldı. Project alanları, sütunlar ve otomasyonla
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
 - **Denetleyen testler:** `autopilot.test.cjs`, `repo-meta.test.cjs`
 - **İzlediği kod:** `scripts/autopilot-lib.mjs`, `scripts/project-sync.mjs`, `.github/pull_request_template.md` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]] · [[karar-2026-11#29.11.2026 (S-20 giderildi, S-27 kabul)|29.11.2026 (S-20 giderildi, S-27 kabul)]] · [[karar-2026-11#28.11.2026 ( 169 App ayar seçicisine geçti; kabul kriteri henüz tam değil)|28.11.2026 (#169: App ayar seçicisine geçti; kabul krit…]] · [[karar-2026-11#28.11.2026 (Issue kararları ve kapanışlar 164 kabul, 165 varsayılan İngilizce)|28.11.2026 (Issue kararları ve kapanışlar: #164 kabul, …]] · [[karar-2026-11#28.11.2026 (Otopilot zamanlanmış tarama, sprint devri, proje senkronu, mekanik düzeltme)|28.11.2026 (Otopilot: zamanlanmış tarama, sprint devri,…]]
+- **Son sürümler (tahmini):** [[v1.23.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

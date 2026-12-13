@@ -45,5 +45,6 @@ Güvenilmeyen klasörde `lsp:start` `trust-required` döner, `lsp:status` `restr
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Denetleyen testler:** `lsp.test.cjs`
 - **İzlediği kod:** `src/services/lspClient.ts`, `src/services/lspStore.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

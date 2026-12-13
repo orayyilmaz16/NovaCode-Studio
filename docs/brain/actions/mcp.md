@@ -58,5 +58,8 @@ Sampling'de ses içeriği (yerel Ollama modelleri ses almıyor; açıkça redded
 - **Ayrıntı notları:** [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]]
 - **Denetleyen testler:** `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs`
 - **İzlediği kod:** `electron/mcp/`, `src/components/McpPanel.tsx`, `src/services/mcpStore.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]]: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi.
+- **İlgili kararlar (tahmini):** [[DECISIONS#12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatasını gösterdi; koşucuya "kararsız" raporu|12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatası…]] · [[DECISIONS#12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` eklentileri listeler; MCP kenar çubuğu ayrıntılı|12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` e…]] · [[DECISIONS#10.12.2026 (Ajan MCP araç çağrısında "bu oturumda bu araca izin ver")|10.12.2026 (Ajan MCP araç çağrısında "bu oturumda bu ar…]] · [[DECISIONS#09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugin = Claude uyumlu klasör|09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugi…]] · [[karar-2026-12#04.12.2026 — MCP istemcisi eklendi|04.12.2026 — MCP istemcisi eklendi]]
+- **Son sürümler (tahmini):** [[v1.26.0]] · [[v1.25.1]] · [[v1.25.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -63,5 +63,7 @@ Klasik terminal `cwd` çalışma klasörüyle sınırlı; PowerShell `RemoteSign
 - **Ayrıntı notları:** [[terminal-sekmeler-ve-gecmis]]
 - **Denetleyen testler:** `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`
 - **İzlediği kod:** `electron/terminal/`, `src/components/Terminal.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[DECISIONS#09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugin = Claude uyumlu klasör|09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugi…]] · [[DECISIONS#08.12.2026 (Alt terminal sağ paneli de kapsar)|08.12.2026 (Alt terminal sağ paneli de kapsar)]] · [[DECISIONS#08.12.2026 (Terminal "…" menüsü; komut geçmişi tutulmaz)|08.12.2026 (Terminal "…" menüsü; komut geçmişi tutulmaz)]] · [[karar-2026-12#04.12.2026 — MCP istemcisi eklendi|04.12.2026 — MCP istemcisi eklendi]] · [[karar-2026-12#04.12.2026 — MCP kaynaklar/istemler, OAuth, sunucu olarak açma|04.12.2026 — MCP: kaynaklar/istemler, OAuth, sunucu ola…]]
+- **Son sürümler (tahmini):** [[v1.22.0]] · [[v1.21.0]] · [[v1.18.6]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

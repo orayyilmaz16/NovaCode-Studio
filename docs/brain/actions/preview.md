@@ -38,5 +38,7 @@ Bağlantı açma yalnız gerçek tıklamadan (`isTrusted`), 1,5 sn hız sınırl
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `preview-csp.test.cjs`
 - **İzlediği kod:** `src/components/Preview.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
+- **Son sürümler (tahmini):** [[v1.23.0]] · [[v1.17.0]] · [[v1.5.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

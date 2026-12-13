@@ -54,5 +54,7 @@ Kenar çubuğunda **Eklentiler** (`Ctrl+Shift+X`, yapboz simgesi). İki sekme: *
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
 - **Denetleyen testler:** `extensions.test.cjs`
 - **İzlediği kod:** `src/services/extensionsService.ts`, `electron/workspace/ext.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[DECISIONS#12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` eklentileri listeler; MCP kenar çubuğu ayrıntılı|12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` e…]] · [[DECISIONS#09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağlayıcı/eklenti ayrı pencerede|09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağla…]] · [[DECISIONS#09.12.2026 — Bağlayıcılar/eklentiler için özgün simge|09.12.2026 — Bağlayıcılar/eklentiler için özgün simge]] · [[karar-2026-12#07.12.2026 — Eklentiler gerçek canlı veriye bağlanır (kurucu isteği)|07.12.2026 — Eklentiler gerçek canlı veriye bağlanır (k…]] · [[karar-2026-12#04.12.2026 — Prettier TypeScript eklentisi için gecikmeli parça bütçesi|04.12.2026 — Prettier TypeScript eklentisi için gecikme…]]
+- **Son sürümler (tahmini):** [[v1.24.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

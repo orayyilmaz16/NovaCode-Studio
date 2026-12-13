@@ -38,5 +38,7 @@ Baştaki alanlar: `action`, `purpose`, `reads`, `writes`, `triggers`. Gövde: ö
 - **Yazar:** [[BRAIN]] · [[STATE]] · [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `topdocs.test.cjs`, `electron-layout.test.cjs`
 - **İzlediği kod:** `scripts/brain.mjs`, `scripts/vault.mjs`, `scripts/vault-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[karar-2026-12#04.12.2026 — AI asistanı kişiselleştirme ve bağlam şeffaflığı|04.12.2026 — AI asistanı: kişiselleştirme ve bağlam şef…]]
+- **Son sürümler (tahmini):** [[v1.17.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

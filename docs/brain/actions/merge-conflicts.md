@@ -28,7 +28,7 @@ Push yapmaz (`git push origin HEAD` sonra elle/otomatik). Bilinmeyen çakışmay
 | `package.json`, `package-lock.json` | yalnız `"version"` satırı çakışıyorsa main; bağımlılık çakışması **elle** | sürüm artışı main'dedir |
 | `README.md`, `SECURITY.md`, `CLAUDE.md`, `AGENT.md` | `<!-- ad:start/end -->` bloğundaki çakışma main, sonra `docs:sync` yeniden üretir; blok dışı **elle** | blokları `top-docs.mjs`/`release.mjs` yazar |
 | `AGENT.md` (blok dışı, ör. **Durum**) | iki taraf korunur (union) | notlar yalnız eklenir |
-| Kasa üretimi: `docs/brain/MAP.md`, `MAP.canvas`, `AUDIT.md`, `audit-baseline.json`, `durum.d/README.md`, `changelog.d/README.md`, `.obsidian/graph.json` (13.12.2026) | main | `scripts/vault.mjs`/`audit-scan` baştan üretir; `sync:main` birleştirdikten sonra ikisini de çalıştırır |
+| Kasa üretimi: `docs/brain/MAP.md`, `MAP.canvas`, `KOD-HARITASI.md`, `SURUM-HARITASI.md`, `AUDIT.md`, `audit-baseline.json`, `durum.d/README.md`, `changelog.d/README.md`, `.obsidian/graph.json` (13.12.2026) | main | `scripts/vault.mjs`/`audit-scan` baştan üretir; `sync:main` birleştirdikten sonra ikisini de çalıştırır |
 | `docs/brain/DECISIONS.md` | iki tarafın kararı korunur (union); `vault:archive` bloğu main | karar elle eklenir, iki dal de en üste yazar; `vault.mjs` sıralar ve eskileri arşive taşır |
 | `docs/brain/decisions/karar-*.md` (aylık arşiv) | iki tarafın kayıtları **birleşir** (tekrarsız, yeniden eskiye); başlık main | iki dal aynı aya kayıt taşıyabilir; "theirs" alınsaydı bir tarafın kararı kaybolurdu |
 | `docs/**` içindeki `<!-- vault:* -->` blokları | main | bağlantı blokları yeniden üretilir; bloğun dışındaki elle yazılan metin elle çözülür |
@@ -60,5 +60,8 @@ Devir notları da aynı şekilde `durum.d/` parçalarındadır ([[doc-sync]]); `
 - **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
 - **Denetleyen testler:** `sync-main.test.cjs`
 - **İzlediği kod:** `scripts/sync-main.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261213-111037-kasa-baglam-baglantilari-5bc5|13.12.2026 · kasa-baglam-baglantilari]]: link-check.yml ilk haftalık koşuda doğrulanacak; eşleşme gürültüsü görülürse ilgili aksiy…
+- **İlgili kararlar (tahmini):** [[DECISIONS#11.12.2026 — PR çakışmaları için `sync main` (dosya başına otomatik çözüm)|11.12.2026 — PR çakışmaları için `sync:main` (dosya baş…]] · [[DECISIONS#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-11#25.11.2026 — Dependabot auto-merge kapsamı genişledi|25.11.2026 — Dependabot auto-merge kapsamı genişledi]]
+- **Son sürümler (tahmini):** [[v1.12.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

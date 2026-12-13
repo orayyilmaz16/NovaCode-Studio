@@ -25,6 +25,7 @@ import { actionMatcher, buildGraph, frontmatter, reachable, removeBlock, upsertB
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const MAP_FILE = "docs/brain/MAP.md";
 export const CODE_MAP_FILE = "docs/brain/KOD-HARITASI.md";
+export const RELEASE_MAP_FILE = "docs/brain/SURUM-HARITASI.md";
 export const CANVAS_FILE = "docs/brain/MAP.canvas";
 export const DECISIONS_FILE = "docs/brain/DECISIONS.md";
 export const DECISIONS_DIR = "docs/brain/decisions";
@@ -273,7 +274,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   }
 
   const newMd = [...writes.keys()].filter((f) => f.endsWith(".md"));
-  const all = [...new Set([...files, MAP_FILE, CODE_MAP_FILE, ...newMd])].sort();
+  const all = [...new Set([...files, MAP_FILE, CODE_MAP_FILE, RELEASE_MAP_FILE, ...newMd])].sort();
   const wl = linker(all);
   const byName = nameResolver(all);
 
@@ -296,11 +297,17 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     const byPath = new Map();
     for (const a of actions) for (const w of a.watches) { if (!byPath.has(w)) byPath.set(w, []); byPath.get(w).push(a); }
     const rows = [...byPath].sort(([x], [y]) => x.localeCompare(y)).map(([p, as]) => `| \`${p}\` | ${as.map((a) => wl(a.file, a.name)).join(" · ")} | ${[...new Set(as.flatMap((a) => a.enforcedBy))].map((t) => `\`${basename(t)}\``).join(", ") || "—"} |`);
+    const byTest = new Map();
+    for (const a of actions) for (const x of a.enforcedBy) { if (!byTest.has(x)) byTest.set(x, []); byTest.get(x).push(a); }
+    const testRows = [...byTest].sort(([x], [y]) => x.localeCompare(y)).map(([x, as]) => `| \`${basename(x)}\` | ${as.map((a) => wl(a.file, a.name)).join(" · ")} |`);
     const text = [
       "---", "tags: [harita]", "type: harita", "---", "# Kod → aksiyon haritası", "",
       `> \`scripts/vault.mjs\` üretir (aksiyon ön yazısındaki \`watches\` ve \`enforcedBy\`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: ${wl(MAP_FILE, "MAP")}.`, "",
       `${rows.length} izlenen yol, ${new Set([...byPath.values()].flat().map((a) => a.name)).size} aksiyon. Klasör yolu (\`/\` ile biten) altındaki her dosyayı kapsar.`, "",
       "| Kod yolu | Aksiyon | Denetleyen test |", "|---|---|---|", ...rows,
+      "", "## Test → aksiyon", "",
+      "Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını gösterir; hiçbir aksiyonda anılmayan test AUDIT'te \"sahipsiz\" çıkar.", "",
+      "| Test | Koruduğu aksiyon |", "|---|---|", ...testRows,
     ].join("\n") + "\n";
     const old = exists(CODE_MAP_FILE) ? read(CODE_MAP_FILE) : "";
     if (toLf(old) !== text) writes.set(CODE_MAP_FILE, back(text, old ? NL(old) : "\n"));
@@ -323,6 +330,81 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
       if (!topics.length) lines.push("_Eşleşen konu yok._");
       edit(f, (t) => upsertBlock(setField(t, "tags", `[${tags.join(", ")}]`), "vault:topics", lines.join("\n"), (txt, block) => { const k = txt.search(/^## /m); return k < 0 ? txt + "\n" + block + "\n" : txt.slice(0, k) + block + "\n\n" + txt.slice(k); }));
     }
+  }
+
+  // ---- bağlam eşlemeleri (tahmini): açık işler, kararlar ve sürümler → aksiyon. Not metnine dokunulmaz; yalnız aksiyon notlarına üretilen blok.
+  const ctx = (() => {
+    const names = new Set(actions.map((a) => a.name));
+    const areasOf = (text, match) => { const m = /<!--\s*alan:\s*([^>]*?)\s*-->/.exec(text); const named = m ? m[1].split(/[,\s]+/).filter((n) => names.has(n)) : []; return named.length ? named : match(text).slice(0, 2); }; // işaretsiz notta en çok 2 tahmin (gürültüyü sınırla)
+    const push = (map, key, item, max) => { const l = map.get(key) || []; if (l.length < max) { l.push(item); map.set(key, l); } };
+    // açık işler: tüm devir notları, en yeni önce (alan işareti varsa o, yoksa içerik eşleşmesi)
+    const durumFiles = all.filter((f) => f.startsWith("durum.d/") && !/\/README\.md$/i.test(f)).sort().reverse();
+    const openText = (raw) => { const body = raw.replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").trim(); const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body); const x = m ? m[1].replace(/[[\]|]/g, "").trim() : ""; return !x || /^(yok|—|-|none)\b/i.test(x) ? "" : x; };
+    // eşleşme metni: not adı + açık cümle (tüm not metni değil: gürültüyü azaltır)
+    const probe = (f) => `${slugOf(basename(f)).replace(/-/g, " ")}. ${openText(cur(f))}`;
+    const dMatch = actionMatcher(actions, durumFiles.map(probe));
+    const open = [];
+    for (const f of durumFiles) {
+      const raw = cur(f);
+      const text = openText(raw);
+      if (!text) continue;
+      open.push({ file: f, label: `${stampDate(basename(f))} · ${slugOf(basename(f))}`, text, areas: areasOf(raw, () => dMatch(probe(f))) });
+    }
+    const openBy = new Map();
+    for (const o of open) for (const n of o.areas) push(openBy, n, o, 5);
+    // kararlar: canlı günlük + aylık arşivler, en yeni önce; bağlantı başlığa (Obsidian başlık bağlantısı)
+    const isEntry = (e) => /^## .*(\d{2}\.\d{2}\.\d{4}|\d{4}-\d{2}-\d{2})/.test(e.split("\n")[0]);
+    const decList = [];
+    if (dec) for (const e of dec.kept) if (isEntry(e)) decList.push({ file: DECISIONS_FILE, e });
+    for (const f of all.filter((x) => x.startsWith(`${DECISIONS_DIR}/karar-`)).sort().reverse()) for (const e of sortDecisions(splitDecisions(toLf(cur(f))).entries)) if (isEntry(e)) decList.push({ file: f, e });
+    // eşleşme: yalnız başlık (tüm metin çok gürültülü: her kayıt birçok alandan söz eder) + metinde açıkça anılan aksiyon (`ad` ya da actions/ad.md)
+    const decTitle = (e) => e.split("\n")[0].replace(/^## /, "");
+    const titleMatch = actionMatcher(actions, decList.map((x) => decTitle(x.e)));
+    const decMatch = (e) => [...new Set([...titleMatch(decTitle(e)), ...actions.filter((a) => e.includes("`" + a.name + "`") || e.includes(`actions/${a.name}.md`)).map((a) => a.name)])].slice(0, 3);
+    const heading = (e) => e.split("\n")[0].replace(/^## /, "").replace(/\s+/g, " ").trim();
+    const anchor = (h) => h.replace(/[#|^:%?[\]]/g, " ").replace(/\s+/g, " ").trim();
+    const decLink = ({ file, e }, max = 56) => { const h = heading(e); const tgt = wl(file).replace(/^\[\[|\]\]$/g, ""); const label = h.length > max ? h.slice(0, max - 1) + "…" : h; return tgt.includes("](") ? label : `[[${tgt}#${anchor(h)}|${label.replace(/[|\]]/g, " ")}]]`; };
+    const decBy = new Map();
+    const decAreas = decList.map((x) => decMatch(x.e));
+    decList.forEach((x, i) => { for (const n of decAreas[i]) push(decBy, n, x, 5); });
+    // sürümler: son sürüm notları (içerik eşleşmesi)
+    const relFiles = all.filter((f) => /^release-notes\/v\d+\.\d+\.\d+\.md$/.test(f))
+      .sort((a, b) => { const q = (x) => basename(x, ".md").slice(1).split(".").map(Number); const p1 = q(a), p2 = q(b); return p2[0] - p1[0] || p2[1] - p1[1] || p2[2] - p1[2]; });
+    // eşleşme: kalın başlıklar ("Patch sürümü / patch release" kalıbı hariç: her sürümde var, anlam taşımaz)
+    const relTitles = (f) => [...cur(f).matchAll(/\*\*([^*\n]{3,80}?)\*\*/g)].map((m) => m[1]).filter((x) => !/sürümü\s*\/\s*\w+ release/i.test(x)).join(" . ");
+    const rMatch = actionMatcher(actions, relFiles.map(relTitles));
+    const relAreas = relFiles.map((f) => rMatch(relTitles(f)));
+    const relBy = new Map();
+    relFiles.forEach((f, i) => { for (const n of relAreas[i]) push(relBy, n, f, 3); });
+    return { open, openBy, decList, decAreas, decBy, decLink, relFiles, relAreas, relBy, heading, anchor };
+  })();
+  // sürüm → aksiyon haritası (üretilen dosya; kamuya açık sürüm notlarına dokunmaz)
+  {
+    const rows = ctx.relFiles.map((f, i) => `| ${wl(f)} | ${ctx.relAreas[i].map(actLink).filter(Boolean).join(" · ") || "—"} |`);
+    const text = [
+      "---", "tags: [harita]", "type: harita", "---", "# Sürüm → aksiyon haritası", "",
+      `> \`scripts/vault.mjs\` üretir; **elle düzenleme**. Aksiyon eşleşmesi sürüm notunun metnine göre **tahminidir** (aksiyon tetikleyicileri); kamuya açık \`release-notes/\` dosyalarına dokunulmaz. Bağlam: ${wl(MAP_FILE, "MAP")}.`, "",
+      `${ctx.relFiles.length} sürüm.`, "",
+      "| Sürüm | Etkilenen aksiyonlar (tahmini) |", "|---|---|", ...rows,
+    ].join("\n") + "\n";
+    const old = exists(RELEASE_MAP_FILE) ? read(RELEASE_MAP_FILE) : "";
+    if (toLf(old) !== text) writes.set(RELEASE_MAP_FILE, back(text, old ? NL(old) : "\n"));
+  }
+
+  // ---- karar günlüğü: konu dizini (canlı kayıtlar → aksiyon). Kayıt metnine dokunulmaz; aksiyon notunda "İlgili kararlar" ters yönü verir
+  if (dec) {
+    const byTopic = new Map();
+    ctx.decList.forEach((x, i) => { if (x.file !== DECISIONS_FILE) return; for (const n of ctx.decAreas[i]) { if (!byTopic.has(n)) byTopic.set(n, []); byTopic.get(n).push(x); } });
+    const topics = [...byTopic].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 14);
+    const lines = ["**Konular (tahmini, aksiyon tetikleyicilerine göre):**", ""];
+    for (const [n, xs] of topics) lines.push(`- ${actLink(n)} (${xs.length}): ${xs.slice(0, 3).map((x) => ctx.decLink(x, 48)).join(" · ")}${xs.length > 3 ? ` …(+${xs.length - 3})` : ""}`);
+    if (!topics.length) lines.push("_Eşleşen konu yok._");
+    // yerleşim: ilk kayıttan önce; kayıt yoksa arşiv bloğunun (kendi "## Arşiv" başlığı var) DIŞINDA, önünde
+    edit(DECISIONS_FILE, (tx) => upsertBlock(tx, "vault:topics", lines.join("\n"), (txt, block) => {
+      const arch = txt.indexOf("<!-- vault:archive:start -->"); let k = txt.search(/^## /m);
+      if (arch >= 0 && (k < 0 || k > arch)) k = arch;
+      return k < 0 ? txt.replace(/\s*$/, "") + "\n\n" + block + "\n" : txt.slice(0, k) + block + "\n\n" + txt.slice(k);
+    }));
   }
 
   // ---- ayrıntı notları: üst aksiyon ve kardeşler
@@ -357,6 +439,12 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     for (const t of a.enforcedBy) if (!exists(t)) broken.push(`${a.file}: enforcedBy içindeki '${t}' yok (test taşındı/silindi mi?)`);
     if (a.enforcedBy.length) lines.push(`- **Denetleyen testler:** ${a.enforcedBy.map((t) => `\`${t.replace(/^scripts\/tests\//, "")}\``).join(", ")}`);
     if (a.watches.length) lines.push(`- **İzlediği kod:** ${a.watches.map((w) => `\`${w}\``).join(", ")} (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)`);
+    const ctxOpen = ctx.openBy.get(a.name) || [];
+    if (ctxOpen.length) lines.push(`- **Açık işler:** ${ctxOpen.map((o) => `${wl(o.file, o.label)}: ${o.text.length > 90 ? o.text.slice(0, 89) + "…" : o.text}`).join(" · ")}`);
+    const ctxDec = ctx.decBy.get(a.name) || [];
+    if (ctxDec.length) lines.push(`- **İlgili kararlar (tahmini):** ${ctxDec.map((x) => ctx.decLink(x)).join(" · ")}`);
+    const ctxRel = ctx.relBy.get(a.name) || [];
+    if (ctxRel.length) lines.push(`- **Son sürümler (tahmini):** ${ctxRel.map((f) => wl(f)).join(" · ")}`);
     lines.push(`- **Harita:** ${wl(MAP_FILE, "MAP")}`);
     edit(a.file, (t) => upsertBlock(ensureType(t, "aksiyon"), "vault:links", lines.join("\n")));
   }
@@ -399,14 +487,8 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   }
 
   // ---- MAP: katman girişleri + haritadan erişilemeyen notlar (yeni dosyalar kendiliğinden bağlanır)
-  // Devir notlarındaki "Açık: …" cümleleri (tüm notlar, en yeni önce, en çok 25 madde): açık iş yaşlandı diye kaybolmasın; giderilince not `Açık: yok` yapılır
-  const openItems = all.filter((f) => f.startsWith("durum.d/") && !/\/README\.md$/i.test(f)).sort().reverse().flatMap((f) => {
-    const body = cur(f).replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").trim();
-    const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body);
-    const text = m ? m[1].replace(/[[\]|]/g, "").trim() : "";
-    if (!text || /^(yok|—|-|none)\b/i.test(text)) return [];
-    return [`- ${wl(f, `${stampDate(basename(f))} · ${slugOf(basename(f))}`)}: ${text.length > 220 ? text.slice(0, 217) + "…" : text}`];
-  }).slice(0, 25);
+  // Devir notlarındaki "Açık: …" cümleleri (ctx.open: tüm notlar, en yeni önce, en çok 25 madde): açık iş yaşlandı diye kaybolmasın; giderilince not `Açık: yok` yapılır
+  const openItems = ctx.open.slice(0, 25).map((o) => { const rel = o.areas.map(actLink).filter(Boolean); return `- ${wl(o.file, o.label)}: ${o.text.length > 220 ? o.text.slice(0, 217) + "…" : o.text}${rel.length ? ` → ${rel.join(" · ")}` : ""}`; });
   const archives = all.filter((f) => f.startsWith(`${DECISIONS_DIR}/karar-`)).sort().reverse();
   const templates = all.filter((f) => f.startsWith(TEMPLATES_DIR + "/"));
   const inbox = all.filter((f) => f.startsWith(INBOX_DIR + "/"));
@@ -433,7 +515,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     "## Beyin",
     `- **Başla:** ${join2(brain.slice(0, 4))}`,
     `- **Üretilen:** ${join2(brain.slice(4))}`,
-    `- **Aksiyonlar:** ${actions.length} oyun kitabı, liste ${L("docs/brain/BRAIN.md", "BRAIN")} içinde; kod → aksiyon: ${L(CODE_MAP_FILE, "KOD-HARITASI")}`,
+    `- **Aksiyonlar:** ${actions.length} oyun kitabı, liste ${L("docs/brain/BRAIN.md", "BRAIN")} içinde; kod → aksiyon: ${L(CODE_MAP_FILE, "KOD-HARITASI")}; sürüm → aksiyon: ${L(RELEASE_MAP_FILE, "SURUM-HARITASI")}`,
     qa.length ? `- **Kalite (QA):** ${qa.join(" · ")}` : null,
     "",
     "## Kök belgeler",

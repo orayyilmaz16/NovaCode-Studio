@@ -30,7 +30,7 @@ const RISKY = /(^|\/)(\.env(\..*)?|.*\.(pem|key|pfx|p12)|id_rsa.*|credentials.*)
 // ---------- Sınıflandırma ----------
 const isCode = (f) => /^(src\/|server\/|electron-[^/]+\.cjs$|electron\/|scripts\/|\.github\/)/.test(f);
 const isUi = (f) => /^(src\/|electron-[^/]+\.cjs$|electron\/|server\/)/.test(f) && !/\.test\.[cm]?[jt]sx?$/.test(f);
-const isGenerated = (f) => f === "docs/brain/STATE.md" || f === "docs/brain/AUDIT.md" || f === "docs/brain/DOCKER.md" || f === "docs/brain/KOD-HARITASI.md" || f === LOG;
+const isGenerated = (f) => f === "docs/brain/STATE.md" || f === "docs/brain/AUDIT.md" || f === "docs/brain/DOCKER.md" || f === "docs/brain/KOD-HARITASI.md" || f === "docs/brain/SURUM-HARITASI.md" || f === LOG;
 const isDoc = (f) => /^(CHANGELOG\.md|changelog\.d\/[^/]+\.md|durum\.d\/[^/]+\.md|AGENT\.md|CLAUDE\.md|docs\/brain\/.+\.md|docs\/wiki\/.+\.md)$/.test(f) && !isGenerated(f);
 const isBrainDoc = (f) => /^(AGENT\.md|CLAUDE\.md|docs\/brain\/(actions\/.+|details\/.+|DECISIONS|PROJECT|BRAIN)\.md)$/.test(f);
 

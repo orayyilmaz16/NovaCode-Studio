@@ -68,5 +68,7 @@ Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). De
 - **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `crashlog.test.cjs`
+- **İlgili kararlar (tahmini):** [[karar-2026-12#02.12.2026 — İzleme GitHub alert'lerini de okur|02.12.2026 — İzleme GitHub alert'lerini de okur]] · [[karar-2026-11#27.11.2026 (izleme kapsamı ayrıntılı değil, kimliksiz)|27.11.2026 (izleme kapsamı: ayrıntılı değil, kimliksiz)]] · [[karar-2026-11#27.11.2026 — Sürekli sağlık, güvenlik ve performans izleme|27.11.2026 — Sürekli sağlık, güvenlik ve performans izl…]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/…]]
+- **Son sürümler (tahmini):** [[v1.18.0]] · [[v1.9.2]] · [[v1.9.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
