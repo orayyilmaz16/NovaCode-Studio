@@ -100,6 +100,6 @@ Kaynak: `.github/repo-meta.json` (Türkçe açıklama, 16 konu etiketi, varsayı
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
 - **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`
 - **İzlediği kod:** `.github/workflows/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Son sürümler (tahmini):** [[v1.24.0]] · [[v1.17.2]]
+- **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.24.0]] · [[v1.17.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

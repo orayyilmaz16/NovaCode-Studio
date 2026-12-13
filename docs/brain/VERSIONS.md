@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.26.1 | 13.12.2026 | patch | 1 fix: MCP | [v1.26.1](../../release-notes/v1.26.1.md) |
 | v1.26.0 | 13.12.2026 | minor | 2 new, 2 fix, 1 improved, 1 security: / and @ picker in chat | [v1.26.0](../../release-notes/v1.26.0.md) |
 | v1.25.1 | 11.12.2026 | patch | 1 new, 2 fix: / and @ picker in chat | [v1.25.1](../../release-notes/v1.25.1.md) |
 | v1.25.0 | 10.12.2026 | minor | 12 new, 11 fix, 12 improved: Customizations > MCP servers: detail view | [v1.25.0](../../release-notes/v1.25.0.md) |

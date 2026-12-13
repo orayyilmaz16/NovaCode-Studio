@@ -23,9 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261213-114158-kasa-bekci-1e5d|docs · Belge bakımı]] → [[docs/brain/actions/audit|audit]] · [[obsidian]]
-- [[20261213-112119-mcp-izin-ve-giris-hatasi-8071|fix · MCP]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] · [[docs/brain/actions/audit|audit]]
-- [[20261213-111037-kasa-baglam-baglantilari-d5e2|docs · Belge akışı]] → [[versioning]] · [[docs/brain/actions/audit|audit]] · [[autopilot]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
