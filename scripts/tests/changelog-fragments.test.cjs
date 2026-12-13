@@ -60,6 +60,15 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     if (r.status !== 0) ok(false, 'durum-add çalışır', r.stderr);
     fs.utimesSync(path.join(D, fs.readdirSync(D).sort().pop()), new Date(), new Date());
   }
+  // açık maddeli not budanmaz (DURUM_KEEP üstünde bile); çözülmüş ("Açık: yok") ve açıksız eski notlar budanır; HARD_MAX aşılırsa en eskiler gider
+  ok(L.hasOpenItem('- 10.12.2026: iş. Açık: gerçek deneme gerekli <!-- alan: mcp -->') && L.hasOpenItem('x Açık işler: bir şey') && !L.hasOpenItem('iş. Açık: yok (giderildi)') && !L.hasOpenItem('açıksız not') && !L.hasOpenItem('Açık: — ') && !L.hasOpenItem('<!-- Açık: gizli --> bitti'), 'hasOpenItem: açık madde, "yok/—" çözülmüş, yorum içindeki sayılmaz');
+  const names = Array.from({ length: 40 }, (_, i) => `2026${String(i).padStart(4, '0')}-n.md`);
+  const body = (n) => (n === names[0] ? 'iş. Açık: eski ama açık' : n === names[1] ? 'bitti. Açık: yok' : 'not');
+  const pr = L.durumToPrune(names, body);
+  ok(!pr.includes(names[0]) && pr.includes(names[1]) && pr.length === 9, 'budama: KEEP (30) üstündeki notlardan yalnız açık maddesizler silinir (açık olan en eski not korunur)', pr.length + ' ' + pr.slice(0, 3));
+  const many = Array.from({ length: 80 }, (_, i) => `2026${String(i).padStart(4, '0')}-n.md`);
+  const pr2 = L.durumToPrune(many, () => 'iş. Açık: hepsi açık');
+  ok(pr2.length === 80 - L.DURUM_HARD_MAX && pr2.includes(many[0]) && !pr2.includes(many[79]), 'budama: hepsi açık olsa da toplam DURUM_HARD_MAX\'ı aşmaz (en eskiler gider)', String(pr2.length));
   const shown = L.readDurum(dir);
   ok(shown.length === 10 && /^- \d{2}\.\d{2}\.\d{4}: not /.test(shown[0]), 'readDurum en yeni 10 notu tarihli satır olarak verir', JSON.stringify(shown.slice(0, 2)));
   ok(spawnSync(process.execPath, [path.join(S, 'durum-add.mjs')], { cwd: dir }).status === 1, 'durum-add metinsiz reddeder');

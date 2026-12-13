@@ -160,6 +160,9 @@ npm run electron:build:linux   # Linux AppImage + .deb (Linux makinesinde)
 | `npm test` | Tüm testler (gerçek git ve geçici depolar, sahte Ollama dahil) |
 | `npm run vault` / `npm run vault:check` | Obsidian bağlantı sistemi: kasa haritası (`docs/brain/MAP.md`), aksiyon bağlantı blokları, durum/sürüm notu dizinleri, wiki TR↔EN geçişi, grafik renkleri (not türüne göre), kasa tuvali (`MAP.canvas`), karar günlüğü aylık arşivi ve Bases tabloları/şablonlar üretilir; denetim tüm notların tek, bağlı bir grafikte olduğunu doğrular (`brain` ve `brain:check` ikisini de çalıştırır) |
 | `npm run taslak` / `npm run taslak:onayla` | Devir/karar notu taslağı: değişen dosya yollarından (içerik yok) git dışı taslak üretir; `<…>` alanları doldurulmadan onaylanmaz, onayda `durum.d` notu ve karar günlüğü kaydı yazılır |
+| `npm run kasa:bekci` | Haftalık kasa raporu (bayat belge, boyut bütçesi + bölme taslağı, karar yaşlanması, gizli bilgi şüphesi, dış istek envanteri); hiçbir dosyayı değiştirmez, CI'da haftalık tek issue açar |
+| `npm run docs:secrets` | Belgelerde API anahtarı/IP/e-posta/UUID taraması (değer raporlanmaz); `--strict` bulguda çıkış 1 |
+| `npm run egress:check` | Koddaki dış konakları KVKK envanteriyle karşılaştırır; listede olmayan konak hata |
 | `npm run links:check` | Belgelerdeki dış http(s) adreslerinin yaşadığını doğrular (README, SECURITY, wiki, docs/brain); CI'da haftalık çalışır. Yalnız halka açık adreslere genel User-Agent'la gider, kişisel veri gitmez |
 | `npm run obsidian:check` | Obsidian kasası denetimi: depo kökü kasa olarak açılır (`.obsidian/`), bağlantılar ve kasa ayarı doğrulanır; kurulum: [`docs/brain/actions/obsidian.md`](docs/brain/actions/obsidian.md) |
 | `npm run brain` / `npm run brain:check` | Proje beynini üret / tutarlılığı denetle (md bağlantıları, IPC, i18n, ayar şeması, README/SECURITY/CLAUDE/AGENT/LICENSE tutarlılığı) |

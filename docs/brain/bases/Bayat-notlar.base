@@ -1,0 +1,16 @@
+filters:
+  and:
+    - file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")
+    - file.ext == "md"
+    - file.basename != "README"
+views:
+  - type: table
+    name: Bayat notlar (en uzun süredir değişmeyen üstte; haftalık bekçi raporuyla birlikte bak)
+    order:
+      - file.name
+      - type
+      - file.mtime
+      - file.size
+    sort:
+      - property: file.mtime
+        direction: ASC
