@@ -331,7 +331,10 @@ const root = path.join(__dirname, '..', '..');
   ok(/vault\.mjs/.test(fs.readFileSync(path.join(root, 'scripts/brain.mjs'), 'utf8')), 'brain.mjs üretimde ve --check\'te kasayı çalıştırır (Stop hook + CI)');
 
     // iç içe HTML yorumu tek geçişte kalmaz (CodeQL js/incomplete-multi-character-sanitization)
-  ok(!/<!--|-->/.test(V.stripNonLinks ? V.stripNonLinks('a <!-<!---->-> [[x]]') : 'a'), 'stripNonLinks: iç içe yorum işareti geride kalmaz');
+  const sn = L.stripNonLinks('a <!-<!---->-> [[x]] b');
+  ok(!sn.includes('<!--'), 'stripNonLinks: iç içe yorum işareti geride yorum başlangıcı bırakmaz', sn);
+  ok(L.stripHtmlComments('a<!-- x --!>b<!-- y -->c<!-- açık') === 'abc', 'stripHtmlComments: --> ve --!> kapanır, kapanmamış yorum sona kadar yorum sayılır', L.stripHtmlComments('a<!-- x --!>b<!-- y -->c<!-- açık'));
+  ok(!L.stripHtmlComments('<!-<!---->-->z').includes('<!--') && L.stripHtmlComments('önce <!-- yorum --> sonra') === 'önce  sonra', 'stripHtmlComments: iç içe işaret yeni yorum başlangıcı üretmez, düz yorum kalkar');
   // ---- bağlam bağlantıları: açık iş / karar / sürüm → aksiyon, karar konu dizini, sürüm haritası
   {
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-c-'));

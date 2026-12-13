@@ -363,8 +363,8 @@
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
-| `scripts/vault-lib.mjs` | 216 |
-| `scripts/vault.mjs` | 785 |
+| `scripts/vault-lib.mjs` | 235 |
+| `scripts/vault.mjs` | 783 |
 
 ### Testler
 | Dosya | Satır |
@@ -482,7 +482,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 378 |
+| `scripts/tests/vault.test.cjs` | 381 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 
