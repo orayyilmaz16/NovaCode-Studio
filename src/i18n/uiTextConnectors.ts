@@ -232,6 +232,15 @@ export const CONNECTORS_TEXT = {
   cnLoading: {
     tr: "Yükleniyor…", en: "Loading…", de: "Lädt…", ru: "Загрузка…", ar: "جارٍ التحميل…", es: "Cargando…", fr: "Chargement…", az: "Yüklənir…",
   },
+  cnSignInTimeout: {
+    tr: "Giriş süresi doldu. Tarayıcıda izni tamamlayıp tekrar dene.", en: "Sign-in timed out. Finish the approval in the browser and try again.", de: "Zeitüberschreitung bei der Anmeldung. Schließe die Freigabe im Browser ab und versuche es erneut.", ru: "Время входа истекло. Завершите подтверждение в браузере и попробуйте снова.", ar: "انتهت مهلة تسجيل الدخول. أكمل الموافقة في المتصفح ثم حاول مرة أخرى.", es: "Se agotó el tiempo de inicio de sesión. Completa la autorización en el navegador e inténtalo de nuevo.", fr: "La connexion a expiré. Termine l'autorisation dans le navigateur, puis réessaie.", az: "Giriş vaxtı bitdi. Brauzerdə icazəni tamamla və yenidən sına.",
+  },
+  cnSignInBrowser: {
+    tr: "Tarayıcı açılamadı. Varsayılan tarayıcını kontrol edip tekrar dene.", en: "The browser could not be opened. Check your default browser and try again.", de: "Der Browser konnte nicht geöffnet werden. Prüfe deinen Standardbrowser und versuche es erneut.", ru: "Не удалось открыть браузер. Проверьте браузер по умолчанию и попробуйте снова.", ar: "تعذّر فتح المتصفح. تحقق من المتصفح الافتراضي ثم حاول مرة أخرى.", es: "No se pudo abrir el navegador. Revisa tu navegador predeterminado e inténtalo de nuevo.", fr: "Impossible d'ouvrir le navigateur. Vérifie ton navigateur par défaut, puis réessaie.", az: "Brauzer açıla bilmədi. Defolt brauzerini yoxla və yenidən sına.",
+  },
+  cnSignInNoClient: {
+    tr: "Bu sunucu tarayıcıyla girişi otomatik kurmuyor. Bağlayıcıda belirteçle bağlanmayı dene.", en: "This server does not set up browser sign-in automatically. Try connecting with a token instead.", de: "Dieser Server richtet die Browser-Anmeldung nicht automatisch ein. Verbinde dich stattdessen mit einem Token.", ru: "Этот сервер не настраивает вход через браузер автоматически. Попробуйте подключиться с помощью токена.", ar: "لا يُعدّ هذا الخادم تسجيل الدخول عبر المتصفح تلقائيًا. جرّب الاتصال باستخدام رمز.", es: "Este servidor no configura el inicio de sesión por navegador automáticamente. Prueba a conectarte con un token.", fr: "Ce serveur ne configure pas automatiquement la connexion par navigateur. Essaie de te connecter avec un jeton.", az: "Bu server brauzerlə girişi avtomatik qurmur. Əvəzinə token ilə qoşulmağa çalış.",
+  },
 } satisfies Record<string, Dict>;
 
 export type ConnectorsTextKey = keyof typeof CONNECTORS_TEXT;

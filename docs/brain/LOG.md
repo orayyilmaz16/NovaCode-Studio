@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 13.12.2026 14:22 · auto/20261213-codeql-duzeltme
+<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1zZXJ2ZXIuY2pzLGVs -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
+- Kod (10): `electron/mcp/mcp-server.cjs`, `electron/mcp/mcp.cjs`, `scripts/tests/mcp-session-allow.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/i18n/uiTextConnectors.ts`, `src/services/mcpSignInError.ts`
+- Belge (17): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/merge-conflicts.md`, `docs/brain/actions/obsidian.md`, `docs/brain/actions/security-kvkk.md` … (+9)
+- Durum: ✓ belgelendi
+
 ## 13.12.2026 14:16 · auto/20261213-codeql-duzeltme
 <!-- sig:c2NyaXB0cy90ZXN0cy9jaGVjay1saW5rcy50ZXN0 -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]]
 - Kod (3): `scripts/tests/terminal-menu.test.cjs`, `src/components/AgentWindow.tsx`, `src/services/useResizableWidth.ts`
 - Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 12:37 · auto/20261209-093241
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/components/AgentWindow.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
 - Durum: ✓ belgelendi

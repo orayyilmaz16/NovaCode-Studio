@@ -29,7 +29,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
   } finally { await vite.close(); }
 
   const mcp = read('electron', 'mcp', 'mcp.cjs');
-  ok(/destructive: !!\(tdef && tdef\.destructive\)/.test(mcp) && /mcpTool: tool/.test(mcp) && /server: def\.name/.test(mcp), 'ana süreç onay bilgisine sunucu, araç ve yıkıcı bayrağını ekler');
+  ok(/destructive: !!\(tdef && \(tdef\.destructive \|\| tdef\.unannotated\)\)/.test(mcp) && /mcpTool: tool/.test(mcp) && /server: def\.name/.test(mcp), 'ana süreç onay bilgisine sunucu, araç ve yıkıcı bayrağını ekler');
   const ui = read('src', 'components', 'AIAssistant.tsx');
   ok(/a\.tool === 'mcp' && a\.server && a\.mcpTool && !a\.destructive/.test(ui), 'oturum izni düğmesi yalnız yıkıcı olmayan MCP araçlarında');
   ok(/ev\.tool === 'mcp' && !!ev\.server && !!ev\.mcpTool && !ev\.destructive && sessionAllowHas/.test(ui), 'otomatik onay yalnız izin verilmiş yıkıcı olmayan MCP aracı için');
@@ -37,6 +37,22 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
   ok(/aiRevokeSession/.test(ui), 'otomatik onaylanan çağrıda "izni kaldır" var');
   const ai = read('electron', 'ai', 'ai-tools.cjs'); // runTool ajan araçları modülünde (ai.cjs'den ayrıldı)
   ok(/mcp\.callFromAgent\(name, input, \{ approve/.test(ai), 'onay akışı hâlâ ai:approve üzerinden (ana süreç atlanmaz)');
+
+  const srvSrc = read('electron', 'mcp', 'mcp-server.cjs');
+  ok(/unannotated: !\(t\.annotations && \(t\.annotations\.readOnlyHint === true \|\| t\.annotations\.destructiveHint === false\)\)/.test(srvSrc), 'destructiveHint bildirmeyen araç yıkıcı sayılır (oturum izni sunulmaz; MCP şartnamesi varsayılanı)');
+  // sohbet silinince izin kaydı temizlenir (kaynak denetimi: deleteById sessionAllowClear çağırır)
+  ok(/const deleteById = \(id: string\) => \{[\s\S]{0,400}sessionAllowClear\(id\)/.test(ui), 'sohbet silinince o sohbetin oturum izinleri temizlenir');
+
+  // OAuth hata kodu → anlamlı arayüz mesajı (bilinmeyen kod genel mesaja düşer)
+  const vite2 = await (await import('vite')).createServer({ root, configFile: false, logLevel: 'silent', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+  try {
+    const S = await vite2.ssrLoadModule('/src/services/mcpSignInError.ts');
+    const C = (await vite2.ssrLoadModule('/src/i18n/uiTextConnectors.ts')).CONNECTORS_TEXT;
+    ok(S.signInErrorKey('timeout') === 'cnSignInTimeout' && S.signInErrorKey('browser') === 'cnSignInBrowser' && S.signInErrorKey('no-client') === 'cnSignInNoClient', 'giriş hatası: bilinen kodlar kendi mesajına eşlenir');
+    ok(S.signInErrorKey('state') === 'cnSignInFail' && S.signInErrorKey(undefined) === 'cnSignInFail' && S.signInErrorKey('<script>') === 'cnSignInFail', 'giriş hatası: bilinmeyen/boş kod genel mesaja düşer, sunucu metni sızmaz');
+    const L = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
+    ok(['cnSignInTimeout', 'cnSignInBrowser', 'cnSignInNoClient'].every((k) => L.every((l) => C[k] && typeof C[k][l] === 'string' && C[k][l].length > 5)), 'giriş hatası mesajları 8 dilde tam');
+  } finally { await vite2.close(); }
 
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm oturum izni testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });

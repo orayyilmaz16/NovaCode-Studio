@@ -9,11 +9,13 @@ const base = (p) => posix.basename(p).replace(/\.md$/i, "").toLowerCase();
 
 /** Bağlantı aranırken yok sayılan bölümler (uzunluk korunmaz; yalnız eşleşme için). */
 export function stripNonLinks(text) {
-  return String(text)
-    .replace(/```[\s\S]*?```/g, "")
-    .replace(/~~~[\s\S]*?~~~/g, "")
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/`[^`\n]*`/g, "");
+  // değişmeyene dek tekrarla: iç içe/parçalı işaretler (ör. "<!-<!---->-->") tek geçişte kalmasın (CodeQL js/incomplete-multi-character-sanitization)
+  let s = String(text), prev;
+  do {
+    prev = s;
+    s = s.replace(/```[\s\S]*?```/g, "").replace(/~~~[\s\S]*?~~~/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/`[^`\n]*`/g, "");
+  } while (s !== prev);
+  return s;
 }
 
 /** Bir notun ham bağlantı hedefleri: { kind: 'wiki'|'md', target } (başlık/blok/takma ad ayıklanmış). */

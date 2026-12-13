@@ -1,4 +1,6 @@
 import { setActiveRepo } from '../services/agentActiveRepo';
+import { signInErrorKey } from '../services/mcpSignInError';
+import type { ConnectorsTextKey } from '../i18n/uiTextConnectors';
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
   Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, PlugZap,
@@ -338,13 +340,13 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
     void (state === 'error' || state === 'ready' ? api.restart(id) : api.start(id)).then(() => refreshMcp()).catch(() => undefined);
   };
   const [signing, setSigning] = useState<Record<string, boolean>>({});
-  const [signErr, setSignErr] = useState<Record<string, boolean>>({});
+  const [signErr, setSignErr] = useState<Record<string, string>>({});
   const signIn = (id: string) => {
     const api = window.electronAPI?.mcp;
     if (!api || signing[id]) return;
     setSigning((m) => ({ ...m, [id]: true }));
     setSignErr((m) => { const c = { ...m }; delete c[id]; return c; });
-    void api.login(id).then((r) => { if (!r.ok) setSignErr((m) => ({ ...m, [id]: true })); }).catch(() => setSignErr((m) => ({ ...m, [id]: true }))).then(() => refreshMcp()).catch(() => undefined).finally(() => setSigning((m) => { const c = { ...m }; delete c[id]; return c; }));
+    void api.login(id).then((r) => { if (!r.ok) setSignErr((m) => ({ ...m, [id]: signInErrorKey(r.error) })); }).catch(() => setSignErr((m) => ({ ...m, [id]: 'cnSignInFail' }))).then(() => refreshMcp()).catch(() => undefined).finally(() => setSigning((m) => { const c = { ...m }; delete c[id]; return c; }));
   };
   // Listeden kaldırma: tek tık "emin misin" durumuna alır, ikinci tık siler (yalnız kullanıcı yapılandırmasındaki sunucular)
   const tm = (k: string) => t(k as TextKey);
@@ -541,7 +543,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
                         </div>
                       </li>
                     )}
-                    {signErr[s.id] && <li role="alert" className="ps-8 pe-2 pb-1 text-[11px] leading-snug text-rose-300">{t('cnSignInFail')}</li>}
+                    {signErr[s.id] && <li role="alert" className="ps-8 pe-2 pb-1 text-[11px] leading-snug text-rose-300">{t(signErr[s.id] as ConnectorsTextKey)}</li>}
                     </Fragment>
                   ))}
                   {offCount > 0 && (

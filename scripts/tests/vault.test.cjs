@@ -330,7 +330,9 @@ const root = path.join(__dirname, '..', '..');
   ok(Date.now() - t0 < 10000, `gerçek depo denetimi hızlı (${Date.now() - t0} ms)`);
   ok(/vault\.mjs/.test(fs.readFileSync(path.join(root, 'scripts/brain.mjs'), 'utf8')), 'brain.mjs üretimde ve --check\'te kasayı çalıştırır (Stop hook + CI)');
 
-    // ---- bağlam bağlantıları: açık iş / karar / sürüm → aksiyon, karar konu dizini, sürüm haritası
+    // iç içe HTML yorumu tek geçişte kalmaz (CodeQL js/incomplete-multi-character-sanitization)
+  ok(!/<!--|-->/.test(V.stripNonLinks ? V.stripNonLinks('a <!-<!---->-> [[x]]') : 'a'), 'stripNonLinks: iç içe yorum işareti geride kalmaz');
+  // ---- bağlam bağlantıları: açık iş / karar / sürüm → aksiyon, karar konu dizini, sürüm haritası
   {
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-c-'));
     const W6 = (f, t6) => { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.writeFileSync(path.join(d, f), t6); };

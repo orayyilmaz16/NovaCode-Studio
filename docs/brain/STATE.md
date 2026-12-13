@@ -83,7 +83,7 @@
 | `electron/mcp/mcp-host.cjs` | 203 |
 | `electron/mcp/mcp-market.cjs` | 144 |
 | `electron/mcp/mcp-oauth.cjs` | 244 |
-| `electron/mcp/mcp-server.cjs` | 652 |
+| `electron/mcp/mcp-server.cjs` | 654 |
 | `electron/mcp/mcp-store.cjs` | 53 |
 | `electron/mcp/mcp.cjs` | 412 |
 | `electron/mcp/token-pages.cjs` | 18 |
@@ -118,7 +118,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 965 |
+| `src/components/AIAssistant.tsx` | 966 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 341 |
@@ -128,7 +128,7 @@
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 420 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 702 |
+| `src/components/AgentWindow.tsx` | 704 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -143,7 +143,7 @@
 | `src/components/ComposerPicker.tsx` | 107 |
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
-| `src/components/ConnectorsWindow.tsx` | 395 |
+| `src/components/ConnectorsWindow.tsx` | 396 |
 | `src/components/CustomizationsWindow.tsx` | 294 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
@@ -259,6 +259,7 @@
 | `src/services/mcpDiagnose.ts` | 137 |
 | `src/services/mcpRemove.ts` | 66 |
 | `src/services/mcpSessionAllow.ts` | 14 |
+| `src/services/mcpSignInError.ts` | 11 |
 | `src/services/mcpStore.ts` | 32 |
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
@@ -306,7 +307,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 795 |
 | `src/i18n/uiTextComp.ts` | 347 |
-| `src/i18n/uiTextConnectors.ts` | 239 |
+| `src/i18n/uiTextConnectors.ts` | 248 |
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDev.ts` | 580 |
 | `src/i18n/uiTextHabits.ts` | 234 |
@@ -362,7 +363,7 @@
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
-| `scripts/vault-lib.mjs` | 214 |
+| `scripts/vault-lib.mjs` | 216 |
 | `scripts/vault.mjs` | 785 |
 
 ### Testler
@@ -429,7 +430,7 @@
 | `scripts/tests/mcp-market.test.cjs` | 74 |
 | `scripts/tests/mcp-mock-server.cjs` | 97 |
 | `scripts/tests/mcp-oauth.test.cjs` | 291 |
-| `scripts/tests/mcp-session-allow.test.cjs` | 42 |
+| `scripts/tests/mcp-session-allow.test.cjs` | 58 |
 | `scripts/tests/mcp-sidebar.test.cjs` | 132 |
 | `scripts/tests/mcp-template.test.cjs` | 54 |
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
@@ -481,7 +482,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 376 |
+| `scripts/tests/vault.test.cjs` | 378 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 
