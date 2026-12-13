@@ -3,8 +3,8 @@ action: obsidian
 purpose: Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları
 reads: [BRAIN, PROJECT, brain-maintenance, security-kvkk]
 writes: [DECISIONS, STATE]
-watches: [scripts/vault.mjs, scripts/vault-lib.mjs, .obsidian/]
-enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs]
+watches: [scripts/vault.mjs, scripts/vault-lib.mjs, scripts/vault-hook.mjs, .obsidian/]
+enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs, scripts/tests/vault-hook.test.cjs]
 triggers: ["obsidian", "kasa", "vault", "grafik görünümü", "geri bağlantı", "wikilink"]
 type: aksiyon
 ---
@@ -70,7 +70,17 @@ Renkler (ilk eşleşen kazanır): harita beyaz · aksiyonlar mavi · ayrıntı n
 
 **Wiki TR↔EN kayması:** çiftin bir sayfası güncellenip karşılığı 7 günden fazla geride kalırsa AUDIT "Kasa sağlığı" söyler (çift aynı commit'te güncellenmişse temiz).
 
-**Açık işler:** devir notunda `Açık: …` cümlesi yazılırsa [[MAP]] "Açık işler" bölümüne (en yeni 10 not) düşer; `Açık: yok` düşmez. Giderilince notu `Açık: yok` yap ya da yeni devir notu yaz; liste kendiliğinden temizlenmez, yalnız en yeni 10 notu gösterir.
+**Açık işler:** devir notunda `Açık: …` cümlesi yazılırsa [[MAP]] "Açık işler" bölümüne düşer (tüm devir notları taranır, en çok 25 madde; ilk sürüm yalnız en yeni 10 nota bakıyordu ve eski açık iş sessizce kayboldu, 13.12.2026); `Açık: yok` düşmez. Giderilince notu `Açık: yok` yap ya da yeni devir notu yaz; liste kendiliğinden temizlenmez (giderilen işi notta `Açık: yok` yap).
+
+**Kasa hook'ları (`scripts/vault-hook.mjs`, 13.12.2026; `.claude/settings.json`):**
+| Hook | Ne yapar |
+|---|---|
+| `SessionStart` | MAP "Açık işler" + AUDIT "Kasa sağlığı" (yalnız sorunlu satırlar) özetini bağlama ekler (≤ 15 satır / 1500 karakter) |
+| `PreToolUse` (Edit/Write/MultiEdit) | Üretilen dosyaya (`LOG`, `STATE`, `MAP`, `AUDIT`, `KOD-HARITASI`, `MAP.canvas`, `graph.json`, dizin README'leri) yazmayı ve `<!-- vault:* -->` bloğunun içini düzenlemeyi **uyarır**; `NOVA_VAULTGUARD=block` ile engeller |
+| `PostToolUse` (Edit/Write/MultiEdit) | Kasa belgesi yazılınca kasayı **bellekte** denetler; yalnız gerçek sorunları (kırık/belirsiz bağlantı, yetim, koddaki belge yolu, testsiz aksiyon) bildirir, aynı küme tekrar bildirilmez |
+Hook'lar **hiçbir kasa dosyası yazmaz**: arka planda not yeniden yazılırsa Claude'un sonraki `Edit`'i "okunduktan sonra değişti" diye düşebilir; bağlantı blokları tur sonunda üretilir (`auto-commit` `brain` çalıştırır). Hepsi `NOVA_VAULTHOOK=off` ile kapanır. Tur sonu kapısı [[doc-sync]]'te.
+
+**Kod → aksiyon haritası ([[KOD-HARITASI]]):** `watches`/`enforcedBy`'dan üretilir; "bu dosyayı değiştirdim, hangi notu ve testi gözden geçirmeliyim" tablosu. **Tablolar (Bases):** `Test-kapsami` (aksiyon → test, izlenen kod) ve `Bakim` (boyuta göre) eklendi; `Aksiyonlar` tablosuna `watches`/`enforcedBy` sütunu. Var olan `.base` dosyasına dokunulmaz (Obsidian'da eklenen görünüm korunur): yeni sütunlar yalnız yeni kurulumda gelir. Bu depodaki `Aksiyonlar.base` elle güncellendi. Tablo sözdizimi Obsidian'da gözle denenmedi.
 
 **Taslak (`npm run taslak`):** değişen dosya yollarından (içerik ve sohbet yok) `docs/brain/notlar/taslaklar/` altına (git dışı) devir/karar notu taslağı yazar; alanlar `watches`+`enforcedBy`'dan gelir. "Ne yapıldı / DENENMEDİ / Açık" alanları `<…>` yer tutucusudur: doldurulmadan `npm run taslak:onayla -- <dosya> --slug <ad>` reddeder; onayda `durum.d` notu (alan işaretiyle) ve doluysa karar günlüğü kaydı yazılır. Stop hook taslağı kendisi **üretmez** (yan etkisiz kalsın); eksik devir notu uyarısı komutu hatırlatır.
 
@@ -89,7 +99,7 @@ Kasa tamamen yereldir; ağa gidilmez. Belgelerde kişisel veri, anahtar, token y
 
 - **Okur:** [[BRAIN]] · [[PROJECT]] · [[brain-maintenance]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[STATE]]
-- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`
-- **İzlediği kod:** `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `.obsidian/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`
+- **İzlediği kod:** `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `scripts/vault-hook.mjs`, `.obsidian/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

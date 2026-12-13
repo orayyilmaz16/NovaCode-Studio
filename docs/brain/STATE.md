@@ -336,7 +336,7 @@
 | `scripts/dep-changelog.mjs` | 52 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 233 |
-| `scripts/doc-sync.mjs` | 216 |
+| `scripts/doc-sync.mjs` | 240 |
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 31 |
@@ -359,8 +359,9 @@
 | `scripts/top-docs.mjs` | 156 |
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
+| `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 214 |
-| `scripts/vault.mjs` | 684 |
+| `scripts/vault.mjs` | 701 |
 
 ### Testler
 | Dosya | Satır |
@@ -392,7 +393,7 @@
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 41 |
-| `scripts/tests/docsync.test.cjs` | 64 |
+| `scripts/tests/docsync.test.cjs` | 84 |
 | `scripts/tests/draft-notes.test.cjs` | 85 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
@@ -476,7 +477,8 @@
 | `scripts/tests/trust-dialog.test.cjs` | 135 |
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
-| `scripts/tests/vault.test.cjs` | 311 |
+| `scripts/tests/vault-hook.test.cjs` | 86 |
+| `scripts/tests/vault.test.cjs` | 334 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 
@@ -767,6 +769,7 @@
 | [[ui-git-panel]] | `docs/brain/details/ui-git-panel.md` | Git paneli, commit satırı, git grafı, fark renkleri ve durum çubuğu menülerinin tasarım ayrıntıları |
 | [[ui-responsive]] | `docs/brain/details/ui-responsive.md` | Telefon, tablet ve masaüstü kırılımları, duyarlı kenar çubuğu ve duyarlılık kuralları |
 | [[DOCKER]] | `docs/brain/DOCKER.md` | Docker (otomatik üretilir) |
+| [[KOD-HARITASI]] | `docs/brain/KOD-HARITASI.md` | Kod → aksiyon haritası |
 | [[LOG]] | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |
 | [[MAP]] | `docs/brain/MAP.md` | Kasa haritası |
 | [[Gelen-kutusu]] | `docs/brain/notlar/Gelen-kutusu.md` | Gelen kutusu |

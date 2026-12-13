@@ -12,6 +12,8 @@ views:
       - triggers
       - reads
       - writes
+      - watches
+      - enforcedBy
       - file.mtime
     sort:
       - property: file.name

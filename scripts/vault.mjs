@@ -24,6 +24,7 @@ import { actionMatcher, buildGraph, frontmatter, reachable, removeBlock, upsertB
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const MAP_FILE = "docs/brain/MAP.md";
+export const CODE_MAP_FILE = "docs/brain/KOD-HARITASI.md";
 export const CANVAS_FILE = "docs/brain/MAP.canvas";
 export const DECISIONS_FILE = "docs/brain/DECISIONS.md";
 export const DECISIONS_DIR = "docs/brain/decisions";
@@ -176,7 +177,9 @@ ${order.map((o) => `      - ${o}`).join("\n")}
         direction: ${dir}
 `;
 export const SEED_FILES = {
-  [`${BASES_DIR}/Aksiyonlar.base`]: BASE('file.inFolder("docs/brain/actions")', "Aksiyonlar", ["file.name", "purpose", "triggers", "reads", "writes", "file.mtime"], "file.name", "ASC"),
+  [`${BASES_DIR}/Aksiyonlar.base`]: BASE('file.inFolder("docs/brain/actions")', "Aksiyonlar", ["file.name", "purpose", "triggers", "reads", "writes", "watches", "enforcedBy", "file.mtime"], "file.name", "ASC"),
+  [`${BASES_DIR}/Test-kapsami.base`]: BASE('file.inFolder("docs/brain/actions")', "Test kapsamı (aksiyon → denetleyen test, izlenen kod)", ["file.name", "enforcedBy", "watches", "file.mtime"], "file.name", "ASC"),
+  [`${BASES_DIR}/Bakim.base`]: BASE('file.inFolder("docs/brain")', "Bakım (büyükten küçüğe; ≥ 16 KB bölünmeye yaklaşır)", ["file.name", "type", "file.size", "file.mtime"], "file.size"),
   [`${BASES_DIR}/Ayrintilar.base`]: BASE('file.inFolder("docs/brain/details")', "Ayrıntı notları", ["file.name", "parent", "purpose", "file.size", "file.mtime"], "parent", "ASC"),
   [`${BASES_DIR}/Kararlar.base`]: BASE('file.inFolder("docs/brain/decisions")', "Karar arşivi", ["file.name", "month", "file.size", "file.mtime"], "file.name"),
   [`${BASES_DIR}/Devir-notlari.base`]: BASE('file.inFolder("durum.d")', "Devir notları", ["file.name", "file.ctime"], "file.name"),
@@ -270,7 +273,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   }
 
   const newMd = [...writes.keys()].filter((f) => f.endsWith(".md"));
-  const all = [...new Set([...files, MAP_FILE, ...newMd])].sort();
+  const all = [...new Set([...files, MAP_FILE, CODE_MAP_FILE, ...newMd])].sort();
   const wl = linker(all);
   const byName = nameResolver(all);
 
@@ -288,6 +291,20 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     const name = basename(f, ".md");
     return { file: f, name, reads: fm.reads || [], writes: fm.writes || [], watches: fm.watches || [], enforcedBy: fm.enforcedBy || [], triggers: [name.replace(/-/g, " "), ...(fm.triggers || [])], purpose: fm.purpose || "" };
   });
+  // ---- kod → aksiyon ters haritası (watches'tan): "bu dosyayı değiştirdim, hangi notu güncellemeliyim"
+  {
+    const byPath = new Map();
+    for (const a of actions) for (const w of a.watches) { if (!byPath.has(w)) byPath.set(w, []); byPath.get(w).push(a); }
+    const rows = [...byPath].sort(([x], [y]) => x.localeCompare(y)).map(([p, as]) => `| \`${p}\` | ${as.map((a) => wl(a.file, a.name)).join(" · ")} | ${[...new Set(as.flatMap((a) => a.enforcedBy))].map((t) => `\`${basename(t)}\``).join(", ") || "—"} |`);
+    const text = [
+      "---", "tags: [harita]", "type: harita", "---", "# Kod → aksiyon haritası", "",
+      `> \`scripts/vault.mjs\` üretir (aksiyon ön yazısındaki \`watches\` ve \`enforcedBy\`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: ${wl(MAP_FILE, "MAP")}.`, "",
+      `${rows.length} izlenen yol, ${new Set([...byPath.values()].flat().map((a) => a.name)).size} aksiyon. Klasör yolu (\`/\` ile biten) altındaki her dosyayı kapsar.`, "",
+      "| Kod yolu | Aksiyon | Denetleyen test |", "|---|---|---|", ...rows,
+    ].join("\n") + "\n";
+    const old = exists(CODE_MAP_FILE) ? read(CODE_MAP_FILE) : "";
+    if (toLf(old) !== text) writes.set(CODE_MAP_FILE, back(text, old ? NL(old) : "\n"));
+  }
   const actLink = (name) => { const a = actions.find((x) => x.name === name); return a ? wl(a.file, name) : null; };
   const details = all.filter((f) => f.startsWith(DETAILS_DIR + "/")).map((f) => ({ file: f, parent: frontmatter(cur(f)).parent || "" }));
 
@@ -382,14 +399,14 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   }
 
   // ---- MAP: katman girişleri + haritadan erişilemeyen notlar (yeni dosyalar kendiliğinden bağlanır)
-  // Devir notlarındaki "Açık: …" cümleleri (en yeni 10 not): devir notu sohbetsiz de açık işi taşısın
-  const openItems = all.filter((f) => f.startsWith("durum.d/") && !/\/README\.md$/i.test(f)).sort().reverse().slice(0, 10).flatMap((f) => {
+  // Devir notlarındaki "Açık: …" cümleleri (tüm notlar, en yeni önce, en çok 25 madde): açık iş yaşlandı diye kaybolmasın; giderilince not `Açık: yok` yapılır
+  const openItems = all.filter((f) => f.startsWith("durum.d/") && !/\/README\.md$/i.test(f)).sort().reverse().flatMap((f) => {
     const body = cur(f).replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").trim();
     const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body);
     const text = m ? m[1].replace(/[[\]|]/g, "").trim() : "";
     if (!text || /^(yok|—|-|none)\b/i.test(text)) return [];
     return [`- ${wl(f, `${stampDate(basename(f))} · ${slugOf(basename(f))}`)}: ${text.length > 220 ? text.slice(0, 217) + "…" : text}`];
-  });
+  }).slice(0, 25);
   const archives = all.filter((f) => f.startsWith(`${DECISIONS_DIR}/karar-`)).sort().reverse();
   const templates = all.filter((f) => f.startsWith(TEMPLATES_DIR + "/"));
   const inbox = all.filter((f) => f.startsWith(INBOX_DIR + "/"));
@@ -416,7 +433,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     "## Beyin",
     `- **Başla:** ${join2(brain.slice(0, 4))}`,
     `- **Üretilen:** ${join2(brain.slice(4))}`,
-    `- **Aksiyonlar:** ${actions.length} oyun kitabı, liste ${L("docs/brain/BRAIN.md", "BRAIN")} içinde`,
+    `- **Aksiyonlar:** ${actions.length} oyun kitabı, liste ${L("docs/brain/BRAIN.md", "BRAIN")} içinde; kod → aksiyon: ${L(CODE_MAP_FILE, "KOD-HARITASI")}`,
     qa.length ? `- **Kalite (QA):** ${qa.join(" · ")}` : null,
     "",
     "## Kök belgeler",
@@ -433,14 +450,14 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     `- **Devir notları:** ${join2([L("durum.d/README.md", "durum.d"), L("AGENT.md", "AGENT")])}`,
     "",
     "## Açık işler (devir notlarından)",
-    ...(openItems.length ? openItems : ["_En yeni devir notlarında açık iş yok._"]),
+    ...(openItems.length ? openItems : ["_Devir notlarında açık iş yok._"]),
     "",
     "## Çalışma alanı",
     details.length ? `- **Ayrıntı notları:** ${join2(details.map((d) => wl(d.file)))}` : null,
     archives.length ? `- **Karar arşivi:** ${join2(archives.map((f) => wl(f)))}` : null,
     templates.length ? `- **Şablonlar:** ${join2(templates.map((f) => wl(f)))}` : null,
     inbox.length ? `- **Gelen kutusu:** ${join2(inbox.map((f) => wl(f)))}` : null,
-    `- **Tablolar (Bases):** \`${BASES_DIR}/\` (aksiyonlar, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları)`,
+    `- **Tablolar (Bases):** \`${BASES_DIR}/\` (aksiyonlar, test kapsamı, bakım, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları)`,
     `- **Tuval:** \`${CANVAS_FILE}\` (katmanlar ve akış, tek bakışta)`,
     "",
     "## Grafik görünümleri",

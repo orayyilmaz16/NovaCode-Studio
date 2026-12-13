@@ -17,6 +17,7 @@ type: aksiyon
 |---|---|---|
 | Her kullanıcı istemi (`UserPromptSubmit`) | `doc-sync.mjs prompt` | Claude'un bağlamına belgeleme kuralını ekler. İstem metni **okunmaz/saklanmaz**. |
 | Her tur sonu (`Stop`) | `doc-sync.mjs stop` | 1) Commit edilmemiş değişiklikleri sınıflar. 2) Kod var, belge eksikse turu **bir kez** engeller (`decision: block`), eksikleri söyler. 3) Değilse [[LOG]]'a kayıt yazar. 4) Belge tamamsa `scripts/release.mjs prepare` ile **sürümü hazırlar** ([[versioning]]). 5) `scripts/auto-commit.mjs`'i çalıştırır (brain + commit + PR). |
+| Tur sonu kapısı (`Stop`, kasa) | `brainGate` | Belge tamamsa `brain` üretir ve `brain --check` çalıştırır; hata varsa tur **bir kez** durdurulur (`reason`'da ilk 5 hata), ikinci seferde (`stop_hook_active`) durdurmaz ve commit gider, CI yakalar. Commit'i engellemez (işi yarım bırakmaz). `NOVA_BRAINGATE=off` kapatır; `scripts/brain.mjs` olmayan depoda atlanır |
 | Elle | `node scripts/doc-sync.mjs check` | Yalnız denetim: eksik varsa çıkış kodu 1. |
 
 ## Ne "eksik" sayılır

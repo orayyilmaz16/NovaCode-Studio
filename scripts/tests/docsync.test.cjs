@@ -54,6 +54,26 @@ const touchCode = ({ d, w }) => { w('src/a.ts', 'export const a = 2;\n'); w('doc
   ok(c.eksik.some((x) => x.startsWith('README.md')), 'CHANGELOG [feat] varsa kod olmasa da README beklenir (özellik notu README\'siz kalmaz)', c.raw);
 }
 
+// Kasa kapısı (stop): brain:check hata verirse tur BİR KEZ durdurulur; ikinci seferde (stop_hook_active) durdurmaz; kapatılabilir.
+// Geçici depoda sahte scripts/brain.mjs kullanılır; auto-commit.mjs yoktur, yani hiçbir şey commit/push edilmez.
+{
+  const stop = (cwd, input, extra = {}) => { const r = spawnSync(process.execPath, [SCRIPT, 'stop'], { cwd, input: JSON.stringify(input), encoding: 'utf8', env: { ...env, ...extra } }); let j = null; try { j = JSON.parse(r.stdout); } catch { /* engel yok */ } return { j, raw: r.stdout + r.stderr }; };
+  const stub = (r, failing) => { r.w('scripts/brain.mjs', `const a = process.argv.slice(2);\nif (a.includes('--check') && ${failing}) { console.log('HATA: kasa: kırık referans: docs/x.md → [[yok]]'); console.log('HATA: kasa: yetim not (hiç bağlantı yok): y.md'); process.exit(1); }\n`);
+    sh(r.d, ['add', '-A']); sh(r.d, ['commit', '-qm', 'stub']); // sahte betik değişiklik sayılmasın
+  };
+  const bad = repo(); stub(bad, true);
+  const s1 = stop(bad.d, {});
+  ok(s1.j && s1.j.decision === 'block' && /brain:check\) 2 hata/.test(s1.j.reason) && /kırık referans/.test(s1.j.reason), 'kasa kapısı: brain:check hatası tur sonunda bir kez engellenir ve hata satırları iletilir', s1.raw);
+  const s2 = stop(bad.d, { stop_hook_active: true });
+  ok(!s2.j || s2.j.decision !== 'block', 'kasa kapısı: ikinci seferde engellemez (döngü yok)', s2.raw);
+  const s3 = stop(bad.d, {}, { NOVA_BRAINGATE: 'off' });
+  ok(!s3.j || s3.j.decision !== 'block', 'kasa kapısı: NOVA_BRAINGATE=off ile kapanır', s3.raw);
+  const good = repo(); stub(good, false);
+  ok(!(stop(good.d, {}).j || {}).decision, 'kasa kapısı: temiz kasada engellemez');
+  const none = repo();
+  ok(!(stop(none.d, {}).j || {}).decision, 'kasa kapısı: scripts/brain.mjs olmayan depoda atlanır');
+}
+
 console.log(fails ? `\n${fails} test başarısız` : '\ntüm testler geçti');
 {
   const r = repo(); r.w('src/a.ts', 'export const a = 3;\n'); r.w('docs/brain/actions/ui-design.md', '---\naction: ui-design\n---\nguncel\n');

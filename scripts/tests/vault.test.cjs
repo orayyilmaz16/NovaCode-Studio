@@ -140,6 +140,11 @@ const root = path.join(__dirname, '..', '..');
   // Eski blok denetimde hata
   W('docs/brain/actions/mcp.md', mcp.replace('[[i18n]]', 'eski'));
   ok(V.problems(run()).some((e) => /eski: docs\/brain\/actions\/mcp\.md/.test(e)), 'elle bozulan blok denetimde hata verir');
+  // açık iş yaşlanınca kaybolmaz: eski nottaki "Açık:" araya çok yeni not girse de haritada kalır (ilk sürüm yalnız en yeni 10 notu tarıyordu)
+  W('durum.d/20261201-000000-eski-acik-2222.md', '- 01.12.2026: eski iş. Açık: eski işin kalanı. <!-- alan: mcp -->\n');
+  for (let n = 0; n < 14; n++) W(`durum.d/202612${String(2 + n).padStart(2, '0')}-000000-yeni${n}-3333.md`, `- 0${n % 9 + 1}.12.2026: yeni iş ${n}. Açık: yok.\n`);
+  const mapOld = run().writes.get('docs/brain/MAP.md') || rd('docs/brain/MAP.md');
+  ok(/\[\[20261201-000000-eski-acik-2222\|01\.12\.2026 · eski-acik\]\]: eski işin kalanı\./.test(mapOld), 'açık iş 14 yeni not sonra da haritada kalır (yaşlanınca kaybolmaz)');
   fs.rmSync(tmp, { recursive: true, force: true });
 
   // ---- kırık referans hata, kasa sağlığı
@@ -171,6 +176,24 @@ const root = path.join(__dirname, '..', '..');
   W5('docs/brain/actions/izle.md', '---\naction: izle\npurpose: p\nreads: [BRAIN]\nwrites: []\nenforcedBy: [scripts/tests/var.test.cjs]\n---\n# İ\n');
   const p5e = V.plan({ root: tmp5, files: [...f5, 'docs/brain/actions/izle.md', 'scripts/tests/var.test.cjs'], read: (f) => fs.readFileSync(path.join(tmp5, f), 'utf8') });
   ok(/\*\*Denetleyen testler:\*\* `var\.test\.cjs`/.test(p5e.writes.get('docs/brain/actions/izle.md')) && !V.problems(p5e).some((e) => /enforcedBy/.test(e)), 'geçerli enforcedBy: bağlantı bloğunda "Denetleyen testler" satırı');
+  // kod → aksiyon ters haritası: watches + enforcedBy'dan üretilir, MAP'ten bağlanır, idempotent
+  W5('src/var.ts', 'x');
+  W5('docs/brain/actions/izle.md', '---\naction: izle\npurpose: p\nreads: [BRAIN]\nwrites: []\nwatches: [src/var.ts]\nenforcedBy: [scripts/tests/var.test.cjs]\n---\n# İ\n');
+  const p5g = V.plan({ root: tmp5, files: [...f5, 'docs/brain/actions/izle.md', 'scripts/tests/var.test.cjs', 'src/var.ts'], read: (f) => fs.readFileSync(path.join(tmp5, f), 'utf8') });
+  const kodMap = p5g.writes.get('docs/brain/KOD-HARITASI.md') || '';
+  ok(/^---\ntags: \[harita\]\ntype: harita\n---\n# Kod → aksiyon haritası/.test(kodMap), 'KOD-HARITASI: harita tipinde üretilir');
+  ok(/\| `src\/var\.ts` \| \[\[izle\]\] \| `var\.test\.cjs` \|/.test(kodMap) && /1 izlenen yol, 1 aksiyon/.test(kodMap), 'KOD-HARITASI: izlenen yol → aksiyon → denetleyen test satırı', kodMap);
+  ok(/\[\[KOD-HARITASI\]\]/.test(p5g.writes.get('docs/brain/MAP.md') || ''), 'KOD-HARITASI haritadan bağlanır (yetim değil)');
+  for (const [f2, t2] of p5g.writes) { fs.mkdirSync(path.join(tmp5, path.dirname(f2)), { recursive: true }); fs.writeFileSync(path.join(tmp5, f2), t2); }
+  const f5b = [...f5, 'docs/brain/actions/izle.md', 'scripts/tests/var.test.cjs', 'src/var.ts', ...[...p5g.writes.keys()].filter((k) => k.endsWith('.md') && !f5.includes(k))];
+  const p5f = V.plan({ root: tmp5, files: [...new Set(f5b)], read: (f) => fs.readFileSync(path.join(tmp5, f), 'utf8') });
+  ok(!p5f.writes.has('docs/brain/KOD-HARITASI.md'), 'KOD-HARITASI: ikinci üretim aynı (idempotent)');
+  // Base tohumları: test kapsamı ve bakım tabloları, aksiyon tablosunda watches/enforcedBy sütunu
+  const SF = V.SEED_FILES;
+  ok(/enforcedBy[\s\S]*watches/.test(SF['docs/brain/bases/Test-kapsami.base'] || '') && /file\.inFolder\("docs\/brain\/actions"\)/.test(SF['docs/brain/bases/Test-kapsami.base'] || ''), 'Base: Test kapsamı tablosu (enforcedBy, watches)');
+  ok(/file\.size[\s\S]*property: file\.size\n\s+direction: DESC/.test(SF['docs/brain/bases/Bakim.base'] || ''), 'Base: Bakım tablosu boyuta göre büyükten küçüğe');
+  ok(/- watches\n\s+- enforcedBy/.test(SF['docs/brain/bases/Aksiyonlar.base']), 'Base: Aksiyonlar tablosunda watches ve enforcedBy sütunu');
+  ok(['Aksiyonlar', 'Test-kapsami', 'Bakim', 'Ayrintilar', 'Kararlar', 'Devir-notlari', 'Surum-parcalari'].every((n) => fs.existsSync(path.join(root, `docs/brain/bases/${n}.base`))), 'gerçek depoda tüm Base dosyaları var');
   fs.rmSync(tmp5, { recursive: true, force: true });
 
   // ---- koddaki belge yolları

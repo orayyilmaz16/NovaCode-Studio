@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261213-102119-kasa-hook-kod-haritasi-86af|docs · Belge akışı]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[autopilot]] · [[brain-maintenance]]
 - [[20261213-004209-kasa-siralama-boot-a10c|docs · Geliştirici deneyimi]] → [[terminal]] · [[security-kvkk]] · [[performance]]
 - [[20261213-003448-boot-check-ilk-kare-16a0|fix · Açılış denetimi]] → [[performance]]
 - [[20261213-003117-kasa-testler-8439|docs · Kalite]] → [[extensions]] · [[docs/brain/actions/audit|audit]] · [[source-control]]

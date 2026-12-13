@@ -2,6 +2,9 @@
 
 Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kararı geri almak = yeni kayıt (eskisini silme).
 
+## 13.12.2026 — Kasa hook'ları, kod→aksiyon haritası, Bases; "Açık işler" sınırı kaldırıldı
+Kurucu isteği ("hepsini yap sırayla"). (1) **`PostToolUse` yazmaz, denetler:** arka planda not yeniden yazmak Claude'un sonraki `Edit`'ini "okunduktan sonra değişti" diye düşürebilir; bu yüzden bellekte denetler, yalnız gerçek sorunları bildirir (bayat üretim bloğu hata sayılmaz, tur sonunda üretilir). (2) **`PreToolUse` varsayılan UYARIR**, `NOVA_VAULTGUARD=block` ile engeller: yanlış pozitif yasal bir düzenlemeyi durdurmasın. (3) `SessionStart` açık işleri ve kasa sağlığını bağlama taşır. (4) **Tur sonu kapısı** (`brainGate`): `brain:check` hatasında tur bir kez durdurulur, commit engellenmez (PR + CI zaten korur; commit'i bloklamak işi yarım bırakırdı); `auto-commit` zaten `brain` üretiyordu, hata yalnız commit mesajında "beyin ✗" idi. (5) `KOD-HARITASI.md` (watches→aksiyon→test) üretilir. (6) Base: `Test-kapsami`, `Bakim`; var olan `.base` dosyasına dokunulmaz. **Yapılmayanlar:** `aliases` (Obsidian takma adla yazılmış bağlantıyı çözmez; üretici Obsidian'dan ayrışırdı); "Açık işler" Base'i (devir notları ön yazısız tek satır, özellik yok; `AGENT.md` Durum bloğunu bozmamak için ön yazı eklenmedi, açık işler MAP'te). **Hata düzeltildi:** "Açık işler" yalnız en yeni 10 devir notunu tarıyordu, eski açık iş (analitik ENDPOINT, 10.12 tarihli 4 madde) sessizce kayboluyordu; artık tüm notlar (en çok 25 madde).
+
 ## 13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi
 Kurucu isteği ("hepsini yap, sırayla"). Test koşucusu süreleri `node_modules/.cache` altında tutup en yavaşı önce başlatır (yeni testler en başta; önbellek bozuksa ada göre): tek makinede iki koşu ~54 → ~39 sn, CI'da ölçülmedi; kök neden süreç başlatma doygunluğu olduğundan tek tek testleri değiştirmek yerine zamanlama seçildi. `terminal` (18→5 KB) ve `security-kvkk` (17→10 KB) ayrıntı notlarına bölündü. Bölme sırasında bağlantı bloğunun başlangıç işareti ayrıntıya gitti, yetim bitiş işareti her üretimde yeni blok biriktirdi (kasa idempotent değildi, brain:check yakaladı): `upsertBlock` yetim işaretleri temizler, testli. `npm run taslak` gerçek turda uçtan uca çalıştı (yer tutucu doldurma → onay → durum notu). Hâlâ yaklaşan: motion, testing, git-commit-akisi (16 KB).
 
@@ -92,11 +95,8 @@ Kurucu isteği: karşılama düzeni editör panelinde de; "Bu bilgisayar / klas�
 ## 08.12.2026 (Agent Window karşılama: şema üstte, "Bu bilgisayar" sekmesi)
 Kurucu ekran görüntüsüne göre şema başlığın üstünde; composer üstünde konum sekmesi. Başlıkta kişi adı yok (veri kaynağı tanımlı değil).
 
-## 08.12.2026 (Agent Window karşılaması kaldırıldı)
-Kurucu isteği: boş oturumda üstteki logo/başlık/son sohbet kartları olmaz, yalnız ortalanmış sohbet arayüzü.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (77) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (78) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

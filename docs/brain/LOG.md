@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 13.12.2026 13:22 · auto/20261211-084744
+<!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy90 -->
+- Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (6): `scripts/doc-sync.mjs`, `scripts/tests/docsync.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `scripts/tests/vault-hook.test.cjs`, `scripts/vault-hook.mjs`
+- Belge (11): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/obsidian.md`, `docs/brain/decisions/karar-2026-12.md` … (+3)
+- Durum: ✓ belgelendi
+
 ## 13.12.2026 03:43 · auto/20261211-084744
 <!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLHNj -->
 - Alan: [[actions/ci-cd|ci-cd]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
 - Kod (5): `scripts/tests/location-picker.test.cjs`, `scripts/tests/terminal-menu.test.cjs`, `src/components/LocationPicker.tsx`, `src/i18n/uiTextAgentWin.ts`, `src/style.css`
 - Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/motion.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 12:24 · auto/20261209-091947
-<!-- sig:c2NyaXB0cy90ZXN0cy90ZXJtaW5hbC1tZW51LnRl -->
-- Alan: [[actions/terminal|terminal]], [[actions/ui-design|ui-design]]
-- Kod (2): `scripts/tests/terminal-menu.test.cjs`, `src/components/LocationPicker.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/ai-assistant.md`
 - Durum: ✓ belgelendi
