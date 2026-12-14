@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261214-102900-graph-gurultu-7d64|fix · Otomatik commit]] → [[obsidian]] · [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

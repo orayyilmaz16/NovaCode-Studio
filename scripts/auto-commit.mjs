@@ -12,7 +12,7 @@
 // Gizli dosya bulunursa o turda hiçbir şey commit edilmez, yalnız uyarı verilir.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { commitSubject } from "./auto-commit-lib.mjs";
+import { commitSubject, GRAPH_FILE, graphViewOnly } from "./auto-commit-lib.mjs";
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts }).trimEnd();
 const git = (...a) => run("git", ["-c", "core.quotepath=off", ...a]);
@@ -172,7 +172,9 @@ try {
 
   const held = paths.filter((p) => NEEDS_APPROVAL.test(p));
   if (held.length) say(`Onay bekliyor, commit edilmedi: ${held.join(", ")} (kurucu onayı gerekir)`);
-  const files = paths.filter((p) => !EXCLUDE.test(p) && !NEEDS_APPROVAL.test(p));
+  // Obsidian'ın yakınlaştırma/kuvvet yazımı tek başına commit/PR açmasın (yönetilen anahtarlar aynıysa atla)
+  const graphNoise = paths.includes(GRAPH_FILE) && existsSync(GRAPH_FILE) && graphViewOnly(tryGit("show", `HEAD:${GRAPH_FILE}`) || "", readFileSync(GRAPH_FILE, "utf8"));
+  const files = paths.filter((p) => !EXCLUDE.test(p) && !NEEDS_APPROVAL.test(p) && !(graphNoise && p === GRAPH_FILE));
   let subject = "";
   let list = [];
   let stat = "";

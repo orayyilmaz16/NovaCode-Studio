@@ -25,6 +25,12 @@ const ok = (c, m) => { assert.ok(c, m); console.log('ok   ' + m); };
   const many = L.commitSubject(['a.bin', 'electron/ai/a.cjs', 'electron/git/a.cjs', 'electron/mcp/a.cjs', 'src/App.tsx', 'docs/a.md']);
   ok(/· [a-z]+, [a-z]+, [a-z]+, [a-z]+, …$/.test(many), 'en çok 4 alan, fazlası "…": ' + many);
 
+  // Obsidian yakınlaştırması tek başına commit sebebi olmaz; renk grupları değişirse olur
+  const g = (o) => JSON.stringify({ search: '', showOrphans: true, colorGroups: [{ query: 'a' }], scale: 0.3, ...o });
+  ok(L.graphViewOnly(g({}), g({ scale: 0.5, repelStrength: 9 })) === true, 'graph.json: yalnız scale/kuvvet değişimi gürültü');
+  ok(L.graphViewOnly(g({}), g({ colorGroups: [{ query: 'b' }] })) === false, 'graph.json: renk grubu değişimi commit edilir');
+  ok(L.graphViewOnly('', g({})) === false && L.graphViewOnly(g({}), '{bozuk') === false, 'graph.json: okunamazsa commit edilir');
+
   // auto-release.yml "chore(auto): release" önekli commit'i atlar: konu asla bu önekle başlamamalı
   const rel = L.commitSubject(['scripts/release.mjs', 'release-notes/v1.md', 'CHANGELOG.md']);
   ok(!rel.startsWith('chore(auto): release') && /^chore\(auto\): \d+ /.test(rel), 'konu sayıyla başlar, release önekiyle karışmaz: ' + rel);
