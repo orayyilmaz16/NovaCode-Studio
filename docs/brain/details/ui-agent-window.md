@@ -43,6 +43,6 @@ Agent Window sağ yan çubuk (08.12.2026): editör etkinlik çubuğu gibi; simge
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ui-design]]
-- **Kardeş notlar:** [[ui-bars]] · [[ui-git-panel]] · [[ui-responsive]]
+- **Kardeş notlar:** [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-responsive]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

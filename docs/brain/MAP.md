@@ -26,18 +26,19 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]]: eski-00 (gerçek GitHub belirteciyle uçtan uca deneme) ve eski-01 (hesap sorgusu) kullanıcı girdisi bekliyor. → [[testing]]
 - [[20261213-114159-kasa-bekci-4415|13.12.2026 · kasa-bekci]]: kasa-bekci.yml ilk koşuda (workflow_dispatch) issue açma/kapama akışı doğrulanacak; gizli bilgi taraması IP/e-posta/UUID uyarılarında yanlış alarm görülürse eşikler daraltılacak. → [[obsidian]] · [[security-kvkk]] · [[testing]]
 - [[20261213-112602-codeql-yorum-tarayici-c5de|13.12.2026 · codeql-yorum-tarayici]]: düzeltme PR'ı birleşince CodeQL'in main'de uyarıyı kapattığı panelden görülecek. → [[obsidian]] · [[testing]]
 - [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]]: CodeQL uyarılarının main'de kapandığı PR birleşince panelden görülecek; eski-00 (gerçek GitHub belirteci) ve eski-01 (hesap sorgusu) kullanıcı girdisi gerektirir. → [[mcp]] · [[security-kvkk]] · [[testing]]
 - [[20261213-111647-codeql-baglanti-duzeltme-f96e|13.12.2026 · codeql-baglanti-duzeltme]]: düzeltme PR'ında CodeQL yeşili görülecek. → [[testing]] · [[ui-design]]
-- [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: 10.12.2026 tarihli eski-00…03 notlarındaki 4 açık madde bayat olabilir, tek tek bakılıp Açık: yok yapılacak; analitik ENDPOINT için kurucu alan adı gerekli. → [[obsidian]] · [[doc-sync]]
+- [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: analitik ENDPOINT için kurucu alan adı gerekli (14.12.2026: eski-02/03 zaten kapalıydı, eski-00/01 gerçek kullanıcı girdisi bekliyor, bayat değil). → [[obsidian]] · [[doc-sync]]
 - [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]]: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi. → [[mcp]] · [[testing]] · [[obsidian]]
 - [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]]: analitik ENDPOINT (kurucu alan adı). → [[analytics]] · [[sync-deploy]]
-- [[20261210-000001-eski-01-aaaa|10.12.2026 · eski-01]]: "hangi hesap" bilgisi yalnız sunucunun bildirdiği ad/sürüm kadar (hesap sorgusu yapılmadı); ajan araç-çağrısı onayına oturum izni eklenmedi (AI modülü, ayrı karar). → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[versioning]]
+- [[20261210-000001-eski-01-aaaa|10.12.2026 · eski-01]]: "hangi hesap" bilgisi yalnız sunucunun bildirdiği ad/sürüm kadar (hesap sorgusu yapılmadı) (14.12.2026: oturum izni sonradan eklendi, bkz. eski-02). → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[versioning]]
 - [[20261210-000000-eski-00-aaaa|10.12.2026 · eski-00]]: gerçek GitHub belirteciyle uçtan uca deneme (kullanıcı girer), Supabase vb. rehber adresleri satıcı sayfalarına karşı elle doğrulanmadı (adres değişirse `tokenGuides.ts` + `token-pages.cjs`). → [[git-github]] · [[testing]]
 
 ## Çalışma alanı
-- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-saglayici-ve-secici]] · [[git-commit-akisi]] · [[git-gecmis-dallar]] · [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[settings-bicimlendirme]] · [[settings-tema]] · [[terminal-sekmeler-ve-gecmis]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-git-panel]] · [[ui-responsive]]
+- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-saglayici-ve-secici]] · [[git-commit-akisi]] · [[git-gecmis-dallar]] · [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]] · [[motion-gecmis]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[settings-bicimlendirme]] · [[settings-tema]] · [[terminal-sekmeler-ve-gecmis]] · [[testing-gecmis]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-responsive]]
 - **Karar arşivi:** [[karar-2026-12]] · [[karar-2026-11]]
 - **Şablonlar:** [[README-sablonlar]] · [[sablon-aksiyon]] · [[sablon-ayrinti]] · [[sablon-karar]]
 - **Gelen kutusu:** [[Gelen-kutusu]]

@@ -69,6 +69,6 @@ Kapalı (`disabled`) menü öğeleri, kısayolları ve tamamı kapalı kategori 
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ui-design]]
-- **Kardeş notlar:** [[ui-agent-window]] · [[ui-git-panel]] · [[ui-responsive]]
+- **Kardeş notlar:** [[ui-agent-window]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-responsive]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
