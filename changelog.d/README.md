@@ -23,7 +23,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261214-112837-mcp-bagli-hesap-18e6|feat · MCP bağlı hesap]] → [[mcp]] · [[terminal]]
 - [[20261214-102900-graph-gurultu-7d64|fix · Otomatik commit]] → [[obsidian]] · [[git-github]]
 
 Bağlam: [[MAP]]

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 14.12.2026 14:51 · auto/20261214-103858
+<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1hY2NvdW50LmNqcyxl -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
+- Kod (7): `electron/mcp/mcp-account.cjs`, `electron/mcp/mcp-server.cjs`, `scripts/tests/mcp-account.test.cjs`, `scripts/tests/mcp-mock-server.cjs`, `src/components/McpDetail.tsx`, `src/i18n/uiTextMcpDetail.ts`, `src/types.ts`
+- Belge (12): `AGENT.md`, `changelog.d/20261214-112837-mcp-bagli-hesap-18e6.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md` … (+4)
+- Durum: ✓ belgelendi
+
 ## 14.12.2026 14:47 · auto/20261214-103858
 <!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL01BUC5tZCxk -->
 - Alan: —
@@ -275,10 +282,3 @@
 - Kod (3): `scripts/tests/connectors.test.cjs`, `src/components/ConnectorsWindow.tsx`, `src/services/brandIcons.ts`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi
-
-## 09.12.2026 14:05 · auto/20261209-094923
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (3): `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/ConnectorsIcon.tsx`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ui-design.md`
-- Durum: ⚠ eksik belge: README.md; docs/wiki/

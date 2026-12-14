@@ -26,8 +26,6 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
-- [[20261214-114653-mcp-gercek-belirtec-497f|14.12.2026 · mcp-gercek-belirtec]]: ayrıntı panelinde Bağlı hesap satırının gerçek GitHub sunucusunda göründüğünü bir kez gözle doğrula; görünmezse mcp-account.cjs alan adlarını gerçek çıktıya göre düzelt. → [[mcp]]
-- [[20261214-112846-mcp-bagli-hesap-6c5c|14.12.2026 · mcp-bagli-hesap]]: gerçek GitHub belirteciyle uçtan uca deneme (eski-00) kullanıcıda; gerçek GitHub MCP sunucusunda get_me çıktısı elle görülmedi, yalnız sahte sunucuyla test edildi. → [[mcp]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]]: eski-00 (gerçek GitHub belirteciyle uçtan uca deneme) ve eski-01 (hesap sorgusu) kullanıcı girdisi bekliyor. → [[testing]]
 - [[20261213-114159-kasa-bekci-4415|13.12.2026 · kasa-bekci]]: kasa-bekci.yml ilk koşuda (workflow_dispatch) issue açma/kapama akışı doğrulanacak; gizli bilgi taraması IP/e-posta/UUID uyarılarında yanlış alarm görülürse eşikler daraltılacak. → [[obsidian]] · [[security-kvkk]] · [[testing]]
 - [[20261213-112602-codeql-yorum-tarayici-c5de|13.12.2026 · codeql-yorum-tarayici]]: düzeltme PR'ı birleşince CodeQL'in main'de uyarıyı kapattığı panelden görülecek. → [[obsidian]] · [[testing]]

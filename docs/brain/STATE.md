@@ -82,12 +82,11 @@
 | `electron/git/git.cjs` | 646 |
 | `electron/git/github.cjs` | 561 |
 | `electron/git/gitignore.cjs` | 65 |
-| `electron/mcp/mcp-account.cjs` | 37 |
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
 | `electron/mcp/mcp-market.cjs` | 144 |
 | `electron/mcp/mcp-oauth.cjs` | 244 |
-| `electron/mcp/mcp-server.cjs` | 668 |
+| `electron/mcp/mcp-server.cjs` | 654 |
 | `electron/mcp/mcp-store.cjs` | 53 |
 | `electron/mcp/mcp.cjs` | 412 |
 | `electron/mcp/token-pages.cjs` | 18 |
@@ -174,7 +173,7 @@
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
 | `src/components/McpBrandMark.tsx` | 30 |
-| `src/components/McpDetail.tsx` | 305 |
+| `src/components/McpDetail.tsx` | 304 |
 | `src/components/McpPanel.tsx` | 254 |
 | `src/components/McpSettings.tsx` | 279 |
 | `src/components/McpUndoToast.tsx` | 29 |
@@ -316,7 +315,7 @@
 | `src/i18n/uiTextDev.ts` | 580 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
-| `src/i18n/uiTextMcpDetail.ts` | 102 |
+| `src/i18n/uiTextMcpDetail.ts` | 100 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
@@ -434,12 +433,11 @@
 | `scripts/tests/layout-menu.test.cjs` | 75 |
 | `scripts/tests/location-picker.test.cjs` | 63 |
 | `scripts/tests/lsp.test.cjs` | 104 |
-| `scripts/tests/mcp-account.test.cjs` | 55 |
 | `scripts/tests/mcp-diagnose.test.cjs` | 179 |
 | `scripts/tests/mcp-host.test.cjs` | 177 |
 | `scripts/tests/mcp-linked.test.cjs` | 56 |
 | `scripts/tests/mcp-market.test.cjs` | 74 |
-| `scripts/tests/mcp-mock-server.cjs` | 99 |
+| `scripts/tests/mcp-mock-server.cjs` | 97 |
 | `scripts/tests/mcp-oauth.test.cjs` | 291 |
 | `scripts/tests/mcp-session-allow.test.cjs` | 58 |
 | `scripts/tests/mcp-sidebar.test.cjs` | 132 |

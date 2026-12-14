@@ -11,8 +11,8 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261214-114956-mcp-bagli-hesap-kaldirildi-1db4|14.12.2026 · mcp-bagli-hesap-kaldirildi]] → [[mcp]]
 - [[20261214-114653-mcp-gercek-belirtec-497f|14.12.2026 · mcp-gercek-belirtec]] → [[mcp]]
-- [[20261214-112846-mcp-bagli-hesap-6c5c|14.12.2026 · mcp-bagli-hesap]] → [[mcp]]
 - [[20261214-112110-windows-kurulum-denemesi-8438|14.12.2026 · windows-kurulum-denemesi]] → [[testing]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]] → [[testing]]
 - [[20261213-114159-kasa-bekci-4415|13.12.2026 · kasa-bekci]] → [[obsidian]] · [[security-kvkk]] · [[testing]]
