@@ -26,6 +26,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261214-120532-performans-butunluk-turu-8a5d|14.12.2026 · performans-butunluk-turu]]: App.tsx bölmeye devam (oturum kalıcılığı, menusRaw; arayüz çalıştırılarak doğrulanmalı); açılış sözlüklerini dile göre bölme; kasa-bekci ilk zamanlanmış koşusu (pazartesi 05:43 UTC) gözle bakılacak. → [[docs/brain/actions/audit|audit]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]]: eski-00 (gerçek GitHub belirteciyle uçtan uca deneme) ve eski-01 (hesap sorgusu) kullanıcı girdisi bekliyor. → [[testing]]
 - [[20261213-114159-kasa-bekci-4415|13.12.2026 · kasa-bekci]]: kasa-bekci.yml ilk koşuda (workflow_dispatch) issue açma/kapama akışı doğrulanacak; gizli bilgi taraması IP/e-posta/UUID uyarılarında yanlış alarm görülürse eşikler daraltılacak. → [[obsidian]] · [[security-kvkk]] · [[testing]]
 - [[20261213-112602-codeql-yorum-tarayici-c5de|13.12.2026 · codeql-yorum-tarayici]]: düzeltme PR'ı birleşince CodeQL'in main'de uyarıyı kapattığı panelden görülecek. → [[obsidian]] · [[testing]]
@@ -36,7 +37,7 @@ type: harita
 - [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]]: analitik ENDPOINT (kurucu alan adı). → [[analytics]] · [[sync-deploy]]
 
 ## Çalışma alanı
-- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-saglayici-ve-secici]] · [[git-commit-akisi]] · [[git-gecmis-dallar]] · [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]] · [[motion-gecmis]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[settings-bicimlendirme]] · [[settings-tema]] · [[terminal-sekmeler-ve-gecmis]] · [[testing-gecmis]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-responsive]]
+- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-saglayici-ve-secici]] · [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-dallar]] · [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]] · [[motion-gecmis]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[settings-bicimlendirme]] · [[settings-tema]] · [[terminal-sekmeler-ve-gecmis]] · [[testing-gecmis]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-responsive]]
 - **Karar arşivi:** [[karar-2026-12]] · [[karar-2026-11]]
 - **Şablonlar:** [[README-sablonlar]] · [[sablon-aksiyon]] · [[sablon-ayrinti]] · [[sablon-karar]]
 - **Gelen kutusu:** [[Gelen-kutusu]]

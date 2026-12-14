@@ -121,7 +121,8 @@ const tool = (n) => ({ name: n, description: n });
     ok((app.match(/'debug' \| 'mcp'/g) || []).length === 3, 'App: kenar çubuğu sekme türü üç yerde "mcp" içerir');
     ok(/pickSidebar\('mcp'\)/.test(app) && /McpActivityIcon/.test(app) && /activeSidebarTab === 'mcp'/.test(app), 'App: etkinlik çubuğu düğmesi ve panel dalı var');
     ok(/L\.pickSidebarForce\('mcp'\)/.test(app) && /id: 'mcp'/.test(app), 'App: Görünüm menüsü ve komut paleti girdisi var');
-    ok(/activeSidebarTab !== 'mcp'/.test(app), 'App: "mcp" izinli analitik olayı olmadığı için sayılmaz');
+    const usage = fs.readFileSync(path.join(root, 'src/services/useUsageTracking.ts'), 'utf8'); // App.tsx'ten ayrıldı (14.12.2026)
+    ok(/activeSidebarTab !== 'mcp'/.test(usage), 'useUsageTracking: "mcp" izinli analitik olayı olmadığı için sayılmaz');
     const analytics = fs.readFileSync(path.join(root, 'electron/app/analytics.cjs'), 'utf8');
     ok(!/panel_mcp/.test(analytics), 'analitik: izinli olay listesi değişmedi (KVKK kapsamı genişlemedi)');
   } finally {

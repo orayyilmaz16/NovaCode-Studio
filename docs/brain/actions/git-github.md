@@ -42,7 +42,7 @@ Terminaldeki `git` komutları kullanıcının kendi kabuğudur; kilit yalnız uy
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
-- **Ayrıntı notları:** [[git-commit-akisi]] · [[git-gecmis-dallar]]
+- **Ayrıntı notları:** [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-dallar]]
 - **Denetleyen testler:** `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`
 - **İzlediği kod:** `electron/git/`, `src/components/GitPanel.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[DECISIONS#12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatasını gösterdi; koşucuya "kararsız" raporu|12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatası…]] · [[DECISIONS#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[DECISIONS#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]] · [[DECISIONS#09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağlayıcı/eklenti ayrı pencerede|09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağla…]] · [[DECISIONS#08.12.2026 (GitHub depoları Agent Window'da listele + klonla, yeni yetki yok)|08.12.2026 (GitHub depoları Agent Window'da: listele + …]]

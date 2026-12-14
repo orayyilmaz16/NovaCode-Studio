@@ -9,6 +9,7 @@
 //   veya "açılışta denetle" ayarı açıksa yapılır. İndirme kullanıcı onayıyla başlar (otomatik indirme ayarı varsayılan kapalı).
 // - Sürüm notları GitHub API'den MARKDOWN olarak alınır (HTML basılmaz); arayüz güvenli biçimde çizer.
 const { app, ipcMain, net, shell } = require('electron');
+const { safeHttpsUrl } = require('../security/external-url.cjs');
 
 const OWNER = 'orayyilmaz16';
 const REPO = 'NovaCode-Studio';
@@ -188,9 +189,9 @@ function register({ getWindow, timing }) {
   // Kullanıcı tıklamasıyla dış bağlantı (yalnız https; kimlik bilgisi içeren adres reddedilir)
   ipcMain.handle('app:openLink', async (_e, url) => {
     try {
-      const u = new URL(String(url));
-      if (u.protocol !== 'https:' || u.username || u.password) return { success: false };
-      await shell.openExternal(u.toString());
+      const safe = safeHttpsUrl(url);
+      if (!safe) return { success: false };
+      await shell.openExternal(safe);
       return { success: true };
     } catch { return { success: false }; }
   });

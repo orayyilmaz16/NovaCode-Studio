@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261214-120532-performans-butunluk-turu-8a5d|14.12.2026 · performans-butunluk-turu]] → [[docs/brain/actions/audit|audit]]
 - [[20261214-114956-mcp-bagli-hesap-kaldirildi-1db4|14.12.2026 · mcp-bagli-hesap-kaldirildi]] → [[mcp]]
 - [[20261214-114653-mcp-gercek-belirtec-497f|14.12.2026 · mcp-gercek-belirtec]] → [[mcp]]
 - [[20261214-112110-windows-kurulum-denemesi-8438|14.12.2026 · windows-kurulum-denemesi]] → [[testing]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261210-000008-eski-08-aaaa|10.12.2026 · eski-08]] → [[versioning]] · [[ci-cd]] · [[merge-conflicts]]
 - [[20261210-000007-eski-07-aaaa|10.12.2026 · eski-07]] → [[docs/brain/actions/audit|audit]] · [[merge-conflicts]] · [[preview]]
 - [[20261210-000006-eski-06-aaaa|10.12.2026 · eski-06]] → [[docs/brain/actions/audit|audit]]
-- [[20261210-000005-eski-05-aaaa|10.12.2026 · eski-05]] → [[mcp]] · [[ui-design]] · [[testing]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

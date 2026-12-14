@@ -7,6 +7,7 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 const path = require('path');
+const { safeHttpsUrl } = require('./electron/security/external-url.cjs');
 const { pathToFileURL } = require('url');
 const { execFile } = require('child_process');
 // V8 kod önbelleği: paketli uygulamada ana süreç modüllerinin derlemesi ikinci açılıştan itibaren atlanır (Node 22.1+).
@@ -90,9 +91,9 @@ function isAppUrl(raw) {
 // Dış bağlantı: yalnız https, kimlik bilgisi içermeyen adres
 function openExternalSafe(raw) {
   try {
-    const u = new URL(String(raw));
-    if (u.protocol !== 'https:' || u.username || u.password) return false;
-    void shell.openExternal(u.toString());
+    const safe = safeHttpsUrl(raw);
+    if (!safe) return false;
+    void shell.openExternal(safe);
     return true;
   } catch {
     return false;

@@ -60,8 +60,30 @@ export const ResizeHandle: React.FC<ResizeHandleProps> = ({ direction, onResize,
   );
 };
 
-/** Localstorage'da saklanan sayıyı güvenle okur; hata olursa varsayılanı döner. */
+// Sürüklerken genişlik her karede değişir; localStorage yazımı eşzamanlı ve pahalıdır. Yazım anahtar başına geciktirilir
+// (son değer kazanır), okuma bekleyen değeri görür, pencere gizlenirken/kapanırken bekleyenler hemen yazılır (veri kaybı yok).
+const WRITE_DELAY_MS = 250;
+const pendingWrites = new Map<string, { value: number; timer: number }>();
+let flushHooked = false;
+
+function writeNow(key: string, value: number): void {
+  try {
+    window.localStorage.setItem(key, String(value));
+  } catch {
+    /* depolama kapalıysa sessizce geç */
+  }
+}
+
+/** Bekleyen tüm yazımları hemen uygular (pencere gizlenirken/kapanırken ve testlerde). */
+export function flushStoredNumbers(): void {
+  for (const [key, p] of pendingWrites) { window.clearTimeout(p.timer); writeNow(key, p.value); }
+  pendingWrites.clear();
+}
+
+/** Localstorage'da saklanan sayıyı güvenle okur; hata olursa varsayılanı döner. Bekleyen (henüz yazılmamış) değer önceliklidir. */
 export function loadStoredNumber(key: string, fallback: number): number {
+  const pending = pendingWrites.get(key);
+  if (pending) return pending.value;
   try {
     const raw = window.localStorage.getItem(key);
     const n = raw === null ? NaN : Number(raw);
@@ -72,11 +94,15 @@ export function loadStoredNumber(key: string, fallback: number): number {
 }
 
 export function saveStoredNumber(key: string, value: number): void {
-  try {
-    window.localStorage.setItem(key, String(value));
-  } catch {
-    /* depolama kapalıysa sessizce geç */
+  if (!flushHooked && typeof window !== 'undefined') {
+    flushHooked = true;
+    window.addEventListener('pagehide', flushStoredNumbers);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushStoredNumbers(); });
   }
+  const prev = pendingWrites.get(key);
+  if (prev) window.clearTimeout(prev.timer);
+  const timer = window.setTimeout(() => { pendingWrites.delete(key); writeNow(key, value); }, WRITE_DELAY_MS);
+  pendingWrites.set(key, { value, timer });
 }
 
 export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));

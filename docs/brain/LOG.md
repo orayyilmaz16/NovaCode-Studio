@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 14.12.2026 15:11 · auto/20261214-103858
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24vYXBw -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/updates|updates]], [[actions/git-github|git-github]], [[actions/ui-design|ui-design]], [[actions/audit|audit]], [[actions/testing|testing]], [[actions/i18n|i18n]]
+- Kod (17): `electron-main.cjs`, `electron/app/update.cjs`, `electron/git/github.cjs`, `electron/mcp/mcp.cjs`, `scripts/audit-scan.mjs`, `scripts/tests/electron-hardening.test.cjs`, `scripts/tests/mcp-sidebar.test.cjs`, `src/App.tsx`, `src/components/ResizeHandle.tsx`, `electron/security/external-url.cjs`, `scripts/tests/external-url.test.cjs`, `scripts/tests/i18n-chunks.test.cjs` … (+5)
+- Belge (23): `AGENT.md`, `changelog.d/README.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/i18n.md` … (+15)
+- Durum: ✓ belgelendi
+
 ## 14.12.2026 14:51 · auto/20261214-103858
 <!-- sig:ZWxlY3Ryb24vbWNwL21jcC1hY2NvdW50LmNqcyxl -->
 - Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (6): `electron/mcp/mcp.cjs`, `src/components/AgentWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/services/mcpSummary.ts`, `src/types.ts`, `src/components/McpBrandMark.tsx`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 14:31 · auto/20261209-094923
-<!-- sig:c2NyaXB0cy90ZXN0cy9jb25uZWN0b3JzLnRlc3Qu -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (3): `scripts/tests/connectors.test.cjs`, `src/components/ConnectorsWindow.tsx`, `src/services/brandIcons.ts`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi

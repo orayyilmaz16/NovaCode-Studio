@@ -41,10 +41,10 @@ let unguarded = 0;
 for (const f of all) {
   const t = read(f);
   for (const m of t.matchAll(/shell\.openExternal\(/g)) {
-    if (!/protocol\s*!==\s*'https:'|ALLOWED_OPEN/.test(t.slice(Math.max(0, m.index - 500), m.index))) { unguarded++; console.log('  doğrulamasız:', f); }
+    if (!/safeHttpsUrl\(|protocol\s*!==\s*'https:'/.test(t.slice(Math.max(0, m.index - 500), m.index))) { unguarded++; console.log('  doğrulamasız:', f); }
   }
 }
-ok(unguarded === 0, 'shell.openExternal çağrıları doğrulamalı (https / izin listesi)');
+ok(unguarded === 0, 'shell.openExternal çağrıları doğrulamalı (safeHttpsUrl / https)');
 
 // Paket sigortaları
 const fuses = JSON.parse(read('package.json')).build.electronFuses || {};

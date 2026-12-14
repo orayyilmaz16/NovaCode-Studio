@@ -5,12 +5,13 @@
 // - Ağ istekleri yalnız github.com ve api.github.com adreslerine yapılır.
 const { app, clipboard, ipcMain, safeStorage, shell } = require('electron');
 const path = require('path');
+const { safeHttpsUrl } = require('../security/external-url.cjs');
 const fs = require('fs');
 
 // Kapsam notu (S-18): 'repo', özel depolara git push/clone (HTTPS) ve özel depo listesi için GitHub OAuth'unun sunduğu TEK kapsamdır;
 // 'public_repo' özel depoları bozar. Daha dar yetki yalnız ince ayarlı GitHub App kurulumuyla mümkündür (ayrı bir ürün kararı), bu yüzden düşürülmedi.
 const GITHUB_SCOPES = 'repo read:user';
-const ALLOWED_OPEN = ['https://github.com/', 'https://docs.github.com/', 'https://github.dev/'];
+const ALLOWED_OPEN_HOSTS = ['github.com', 'docs.github.com', 'github.dev'];
 
 // token: erişim token'ı; refresh: yenileme token'ı (süreli token verilirse); expiresAt: erişim token'ının bitiş zamanı (ms, 0 = süresiz)
 let session = { token: null, refresh: null, expiresAt: 0, profile: null };
@@ -330,7 +331,8 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
       // Kodu otomatik panoya kopyala (tarayıcı odağı alınca renderer panoya yazamaz, bu yüzden ana süreçte).
       pendingUserCode = String(d.user_code || '');
       try { clipboard.writeText(d.user_code); } catch { /* pano yoksa kod ekranda görünür */ }
-      shell.openExternal(target.toString()).catch(() => {});
+      const safeTarget = safeHttpsUrl(target.toString(), ['github.com']);
+      if (safeTarget) shell.openExternal(safeTarget).catch(() => {});
 
       (async () => {
         let interval = Math.max(5, d.interval || 5);
@@ -385,11 +387,10 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
   });
 
   ipcMain.handle('github:openExternal', async (_e, url) => {
-    if (typeof url === 'string' && ALLOWED_OPEN.some((p) => url.startsWith(p))) {
-      await shell.openExternal(url);
-      return { success: true };
-    }
-    return { success: false };
+    const safe = safeHttpsUrl(url, ALLOWED_OPEN_HOSTS);
+    if (!safe) return { success: false };
+    await shell.openExternal(safe);
+    return { success: true };
   });
 
   const NOT_CONNECTED = { success: false, error: 'github-required' };

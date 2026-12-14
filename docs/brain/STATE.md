@@ -60,7 +60,7 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 496 |
+| `electron-main.cjs` | 497 |
 | `electron-preload.cjs` | 404 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
@@ -74,13 +74,13 @@
 | `electron/app/analytics.cjs` | 152 |
 | `electron/app/crashlog.cjs` | 111 |
 | `electron/app/perf.cjs` | 50 |
-| `electron/app/update.cjs` | 199 |
+| `electron/app/update.cjs` | 200 |
 | `electron/dev/debug.cjs` | 250 |
 | `electron/dev/lsp.cjs` | 301 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-hunks.cjs` | 121 |
 | `electron/git/git.cjs` | 646 |
-| `electron/git/github.cjs` | 561 |
+| `electron/git/github.cjs` | 562 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
@@ -88,11 +88,12 @@
 | `electron/mcp/mcp-oauth.cjs` | 244 |
 | `electron/mcp/mcp-server.cjs` | 654 |
 | `electron/mcp/mcp-store.cjs` | 53 |
-| `electron/mcp/mcp.cjs` | 412 |
+| `electron/mcp/mcp.cjs` | 414 |
 | `electron/mcp/token-pages.cjs` | 18 |
 | `electron/remote/ssh-core.cjs` | 149 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
 | `electron/remote/ssh.cjs` | 492 |
+| `electron/security/external-url.cjs` | 23 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
 | `electron/security/paths.cjs` | 134 |
@@ -114,7 +115,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 3059 |
+| `src/App.tsx` | 2978 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 805 |
 
@@ -191,7 +192,7 @@
 | `src/components/RemoteDialog.tsx` | 313 |
 | `src/components/RemoteMenu.tsx` | 162 |
 | `src/components/ResizableBody.tsx` | 139 |
-| `src/components/ResizeHandle.tsx` | 82 |
+| `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SearchPanel.tsx` | 631 |
 | `src/components/SettingsPage.tsx` | 999 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -292,7 +293,9 @@
 | `src/services/tokenGuides.ts` | 188 |
 | `src/services/trustService.ts` | 94 |
 | `src/services/updateService.ts` | 29 |
+| `src/services/useBackgroundUpdates.ts` | 28 |
 | `src/services/useCollabToken.ts` | 67 |
+| `src/services/useConsoleLogs.ts` | 43 |
 | `src/services/useCustomizations.ts` | 59 |
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
@@ -300,6 +303,8 @@
 | `src/services/useGithubAuth.ts` | 32 |
 | `src/services/useHabits.ts` | 5 |
 | `src/services/useResizableWidth.ts` | 94 |
+| `src/services/useUsageTracking.ts` | 35 |
+| `src/services/useWindowLayout.ts` | 34 |
 | `src/services/userSnippets.ts` | 57 |
 | `src/services/whatsNew.ts` | 84 |
 
@@ -325,7 +330,7 @@
 | Dosya | Satır |
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 223 |
+| `scripts/audit-scan.mjs` | 255 |
 | `scripts/auto-commit-lib.mjs` | 52 |
 | `scripts/auto-commit.mjs` | 261 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -413,6 +418,7 @@
 | `scripts/tests/environments.test.cjs` | 101 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
 | `scripts/tests/extensions.test.cjs` | 86 |
+| `scripts/tests/external-url.test.cjs` | 15 |
 | `scripts/tests/formatter.test.cjs` | 158 |
 | `scripts/tests/fs-handlers.test.cjs` | 234 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
@@ -425,6 +431,7 @@
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
 | `scripts/tests/history.test.cjs` | 66 |
+| `scripts/tests/i18n-chunks.test.cjs` | 24 |
 | `scripts/tests/i18n.test.cjs` | 100 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
@@ -440,7 +447,7 @@
 | `scripts/tests/mcp-mock-server.cjs` | 97 |
 | `scripts/tests/mcp-oauth.test.cjs` | 291 |
 | `scripts/tests/mcp-session-allow.test.cjs` | 58 |
-| `scripts/tests/mcp-sidebar.test.cjs` | 132 |
+| `scripts/tests/mcp-sidebar.test.cjs` | 133 |
 | `scripts/tests/mcp-template.test.cjs` | 54 |
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
@@ -474,6 +481,7 @@
 | `scripts/tests/ssh-sftp.test.cjs` | 272 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
 | `scripts/tests/ssh.test.cjs` | 93 |
+| `scripts/tests/stored-number.test.cjs` | 47 |
 | `scripts/tests/sync-main.test.cjs` | 135 |
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver-github.test.cjs` | 157 |
@@ -771,6 +779,7 @@
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |
 | [[ai-saglayici-ve-secici]] | `docs/brain/details/ai-saglayici-ve-secici.md` | AI sağlayıcıları ve modeller, Ollama kurulumu, / ve @ seçici, commit mesajı üretimi ve denetim düzeltmeleri ayrıntıları |
 | [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |
+| [[git-commit-dugmeleri]] | `docs/brain/details/git-commit-dugmeleri.md` | Commit kutusundaki yapay zekâ düğmesi, akıllı ana düğme ve biçim farkı sayımı ayrıntıları |
 | [[git-gecmis-dallar]] | `docs/brain/details/git-gecmis-dallar.md` | Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları |
 | [[mcp-baglayicilar]] | `docs/brain/details/mcp-baglayicilar.md` | Bağlayıcılar (eklentiler) sayfası, katalog, plugin içe aktarma ayrıntıları |
 | [[mcp-gecmis]] | `docs/brain/details/mcp-gecmis.md` | Hızlı kenar çubuğu ile 04.12.2026 boşluk kapatma turları ve dayanıklılık eklemeleri |
