@@ -1,0 +1,1 @@
+- 14.12.2026: v1.26.1 Windows NSIS kurulumu temiz Windows Sandbox'ta elle denendi: kurulum, açılış, klasör açma, dosya kaydetme, terminal, dil değiştirme, sürüm göstergesi ve kaldırma sorunsuz çalıştı (kurucu doğrulaması). Denenmeyenler: ağ gerektiren özellikler (MCP, yapay zekâ, GitHub girişi), otomatik güncelleme. <!-- alan: testing -->
