@@ -326,8 +326,8 @@
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 223 |
-| `scripts/auto-commit-lib.mjs` | 39 |
-| `scripts/auto-commit.mjs` | 259 |
+| `scripts/auto-commit-lib.mjs` | 52 |
+| `scripts/auto-commit.mjs` | 261 |
 | `scripts/auto-fix-brain.mjs` | 100 |
 | `scripts/autopilot-lib.mjs` | 278 |
 | `scripts/backfill-overlay.mjs` | 19 |
@@ -387,7 +387,7 @@
 | `scripts/tests/ai-tools.test.cjs` | 73 |
 | `scripts/tests/analytics.test.cjs` | 143 |
 | `scripts/tests/audit.test.cjs` | 62 |
-| `scripts/tests/autocommit-subject.test.cjs` | 32 |
+| `scripts/tests/autocommit-subject.test.cjs` | 38 |
 | `scripts/tests/autocommit.test.cjs` | 74 |
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |

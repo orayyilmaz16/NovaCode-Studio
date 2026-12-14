@@ -21,6 +21,19 @@ const AREAS = [
   [/^(docs\/|durum\.d\/|changelog\.d\/|release-notes\/)|\.md$/, "docs"],
 ];
 
+// Obsidian grafiği: vault.mjs yalnız bu anahtarları yönetir; yakınlaştırma/kuvvetler kullanıcıda kalır ve her oturumda değişir.
+export const GRAPH_FILE = ".obsidian/graph.json";
+const GRAPH_MANAGED_KEYS = ["search", "showOrphans", "hideUnresolved", "showTags", "colorGroups"];
+
+/** Yalnız görünüm ayarı (scale, kuvvetler...) değiştiyse true: commit/PR gürültüsü, yönetilen anahtarlar aynı. Okunamazsa false (commit edilir). */
+export function graphViewOnly(headText, workText) {
+  try {
+    const a = JSON.parse(headText);
+    const b = JSON.parse(workText);
+    return GRAPH_MANAGED_KEYS.every((k) => JSON.stringify(a[k]) === JSON.stringify(b[k]));
+  } catch { return false; }
+}
+
 export function areaOf(file) {
   const p = String(file).replace(/\\/g, "/");
   for (const [re, name] of AREAS) if (re.test(p)) return name;
