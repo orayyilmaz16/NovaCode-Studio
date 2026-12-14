@@ -13,7 +13,7 @@ const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 <<
 const ignoreFilters = (() => { try { return JSON.parse(readFileSync(".obsidian/app.json", "utf8")).userIgnoreFilters ?? []; } catch { return []; } })();
 const isIgnored = makeIgnore(ignoreFilters);
 const files = git("-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "--", "*.md")
-  .split(/\r?\n/).filter(Boolean).filter((f) => !isIgnored(f));
+  .split(/\r?\n/).filter(Boolean).filter((f) => !isIgnored(f) && existsSync(f)); // git'te kayıtlı ama diskten silinmiş (arşivlenen durum notu) dosya okunmaz
 
 // Kasa ayarı: çıkarılması gereken klasörler (Obsidian onları indekslemesin)
 const MUST_IGNORE = ["node_modules/", "dist/", "release/", ".git/", "dist-electron/"];

@@ -4,6 +4,7 @@ const os = require('os');
 const path = require('path');
 const { EventEmitter } = require('events');
 const { explicitPrivate } = require('../security/netguard.cjs');
+const { pickWhoamiTool, extractAccount } = require('./mcp-account.cjs');
 const { PROTOCOL, CLIENT_INFO, SAMPLING, ELICIT, LIMITS, BASE_ENV, BACKOFF, sha, isObj, scrub, expand } = require('./mcp-config.cjs');
 
 class McpServer extends EventEmitter {
@@ -83,6 +84,7 @@ class McpServer extends EventEmitter {
       if (this.def.oauth && this.mgr.oauth) this.signedIn = await this.mgr.oauth.has(this.oauthKey());
       if (gen !== this.gen) return; // bağlanırken durduruldu: 'hazır' yazma
       this.setState('ready');
+      this.loadAccount(gen);
       this.startListen();
       for (const uri of [...this.subs]) this.request('resources/subscribe', { uri }).catch(() => this.subs.delete(uri));
       this.log('info', `hazır: ${this.info.name} ${this.info.version} (${this.tools.length} araç, ${this.resources.length} kaynak, ${this.prompts.length} istem)`);
@@ -92,6 +94,18 @@ class McpServer extends EventEmitter {
       if (gen !== this.gen) return;
       this.fail(err);
     }
+  }
+
+  /** Bağlanınca bir kez, arka planda: sunucunun salt-okunur 'ben kimim' aracı varsa kullanıcı adını al (hata bağlantıyı etkilemez, günlüğe yazılmaz). */
+  loadAccount(gen) {
+    const tool = pickWhoamiTool(this.tools);
+    if (!tool || !this.info) return;
+    const info = this.info;
+    this.callTool(tool, {}, { timeoutMs: 8000 }).then((r) => {
+      if (gen !== this.gen || this.info !== info || r.isError) return;
+      const account = extractAccount(r.text);
+      if (account) { info.account = account; this.mgr.changed(); }
+    }).catch(() => { /* hesap bilgisi isteğe bağlıdır */ });
   }
 
   armStable() {
