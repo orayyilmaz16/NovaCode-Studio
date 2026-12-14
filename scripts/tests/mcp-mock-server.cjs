@@ -15,7 +15,8 @@ const tools = [
   { name: 'ask', description: 'İstemciden model yanıtı ister (sampling)', inputSchema: { type: 'object', properties: {} } },
   { name: 'grow', description: 'Listeye araç ekler ve list_changed yollar', inputSchema: { type: 'object', properties: {} } }
 ];
-let extra = [];
+// MOCK_WHOAMI=login|yok: salt-okunur get_me aracı ekler (bağlı hesap testi); 'yok' = araç hata döner
+let extra = process.env.MOCK_WHOAMI ? [{ name: 'get_me', description: 'Kim olduğunu söyler', inputSchema: { type: 'object', properties: {} }, annotations: { readOnlyHint: true } }] : [];
 let clientCaps = {};
 const subscribed = [];
 const waiting = new Map(); // sampling istek kimliği → asıl tools/call kimliği
@@ -49,6 +50,7 @@ rl.on('line', (line) => {
     }
     case 'tools/call': {
       const n = m.params.name;
+      if (n === 'get_me') return process.env.MOCK_WHOAMI === 'yok' ? reply({ isError: true, content: [{ type: 'text', text: 'yetki yok' }] }) : reply({ content: [{ type: 'text', text: JSON.stringify({ login: process.env.MOCK_WHOAMI, email: 'gizli@ornek.com' }) }] });
       if (n === 'echo') return reply({ content: [{ type: 'text', text: 'yankı: ' + String((m.params.arguments || {}).text) }] });
       if (n === 'write') return reply({ content: [{ type: 'text', text: 'yazıldı' }] });
       if (n === 'fail') return reply({ isError: true, content: [{ type: 'text', text: 'bozuk' }] });

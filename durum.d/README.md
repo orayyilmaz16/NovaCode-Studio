@@ -11,6 +11,8 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261214-112846-mcp-bagli-hesap-6c5c|14.12.2026 · mcp-bagli-hesap]] → [[mcp]]
+- [[20261214-112110-windows-kurulum-denemesi-8438|14.12.2026 · windows-kurulum-denemesi]] → [[testing]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]] → [[testing]]
 - [[20261213-114159-kasa-bekci-4415|13.12.2026 · kasa-bekci]] → [[obsidian]] · [[security-kvkk]] · [[testing]]
 - [[20261213-112602-codeql-yorum-tarayici-c5de|13.12.2026 · codeql-yorum-tarayici]] → [[obsidian]] · [[testing]]
@@ -39,9 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261210-000006-eski-06-aaaa|10.12.2026 · eski-06]] → [[docs/brain/actions/audit|audit]]
 - [[20261210-000005-eski-05-aaaa|10.12.2026 · eski-05]] → [[mcp]] · [[ui-design]] · [[testing]]
 - [[20261210-000004-eski-04-aaaa|10.12.2026 · eski-04]] → [[mcp]] · [[security-kvkk]] · [[terminal]]
-- [[20261210-000003-eski-03-aaaa|10.12.2026 · eski-03]] → [[docs/brain/actions/audit|audit]] · [[terminal]] · [[testing]]
-- [[20261210-000002-eski-02-aaaa|10.12.2026 · eski-02]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] · [[ui-design]]
-- [[20261210-000001-eski-01-aaaa|10.12.2026 · eski-01]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[ui-design]] · [[smart-welcome]]
 - [[20261210-000000-eski-00-aaaa|10.12.2026 · eski-00]] → [[i18n]] · [[testing]] · [[git-github]]
 
 Bağlam: [[MAP]]

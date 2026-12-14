@@ -3,6 +3,20 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 14.12.2026 14:32 · auto/20261214-103858
+<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1zZXJ2ZXIuY2pzLHNj -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
+- Kod (8): `electron/mcp/mcp-server.cjs`, `scripts/obsidian-check.mjs`, `scripts/tests/mcp-mock-server.cjs`, `src/components/McpDetail.tsx`, `src/i18n/uiTextMcpDetail.ts`, `src/types.ts`, `electron/mcp/mcp-account.cjs`, `scripts/tests/mcp-account.test.cjs`
+- Belge (17): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/versioning.md` … (+9)
+- Durum: ✓ belgelendi
+
+## 14.12.2026 14:21 · auto/20261214-103858
+<!-- sig:fCxBR0VOVC5tZCxkdXJ1bS5kLzIwMjYxMjEwLTAw -->
+- Alan: —
+- Kod (0): —
+- Belge (4): `AGENT.md`, `durum.d/20261210-000002-eski-02-aaaa.md`, `durum.d/README.md`, `durum.d/20261214-112110-windows-kurulum-denemesi-8438.md`
+- Durum: ✓ yalnız belge değişti
+
 ## 14.12.2026 13:38 · main
 <!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL01BUC5tZCxk -->
 - Alan: —
@@ -267,18 +281,4 @@
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]], [[actions/motion|motion]]
 - Kod (15): `electron-main.cjs`, `electron-preload.cjs`, `electron/mcp/mcp.cjs`, `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`, `src/i18n/uiText.ts`, `src/style.css`, `src/types.ts`, `electron/mcp/mcp-plugin.cjs`, `scripts/tests/connectors.test.cjs`, `scripts/tests/mcp-plugin.test.cjs`, `src/components/ConnectorsPage.tsx` … (+3)
 - Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/motion.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 13:01 · auto/20261209-094923
-<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
-- Kod (16): `electron-preload.cjs`, `electron/remote/ssh-core.cjs`, `electron/remote/ssh.cjs`, `scripts/tests/environments.test.cjs`, `scripts/tests/ssh.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/LocationPicker.tsx`, `src/components/RemoteMenu.tsx`, `src/i18n/uiTextDev.ts`, `src/services/environments.ts`, `src/types.ts` … (+4)
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/remote-ssh.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 12:49 · main
-<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
-- Alan: [[actions/testing|testing]], [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/motion|motion]]
-- Kod (11): `scripts/tests/agent-window.test.cjs`, `scripts/tests/terminal-menu.test.cjs`, `src/AgentApp.tsx`, `src/App.tsx`, `src/components/AgentHeroDiagram.tsx`, `src/components/AgentWindow.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextAgentWin.ts`, `src/i18n/uiTextAi.ts`, `src/services/useResizableWidth.ts`, `src/style.css`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`
 - Durum: ✓ belgelendi
