@@ -47,6 +47,6 @@ Terminaldeki `git` komutları kullanıcının kendi kabuğudur; kilit yalnız uy
 - **İzlediği kod:** `electron/git/`, `src/components/GitPanel.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261210-000000-eski-00-aaaa|10.12.2026 · eski-00]]: gerçek GitHub belirteciyle uçtan uca deneme (kullanıcı girer), rehber adresleri 14.12.202…
 - **İlgili kararlar (tahmini):** [[DECISIONS#12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatasını gösterdi; koşucuya "kararsız" raporu|12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatası…]] · [[DECISIONS#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[DECISIONS#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]] · [[DECISIONS#09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağlayıcı/eklenti ayrı pencerede|09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağla…]] · [[DECISIONS#08.12.2026 (GitHub depoları Agent Window'da listele + klonla, yeni yetki yok)|08.12.2026 (GitHub depoları Agent Window'da: listele + …]]
-- **Son sürümler (tahmini):** [[v1.24.0]] · [[v1.23.4]] · [[v1.23.2]]
+- **Son sürümler (tahmini):** [[v1.26.2]] · [[v1.24.0]] · [[v1.23.4]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
