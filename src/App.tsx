@@ -61,7 +61,7 @@ import { useBackgroundUpdates } from './services/useBackgroundUpdates';
 import { useUsageTracking } from './services/useUsageTracking';
 import { McpActivityIcon, useMcpTip } from './components/McpActivity';
 import { mcpAvailable } from './services/mcpStore';
-import { buildAppMenus } from './services/appMenus';
+import { buildAppMenus, buildPaletteCommands } from './services/appMenus';
 const SearchPanel = lazy(() => import('./components/SearchPanel').then((m) => ({ default: m.SearchPanel })));
 import { TunnelHost } from './components/TunnelHost';
 import { ConnectorsHost } from './components/ConnectorsHost';
@@ -93,7 +93,7 @@ import { sendTerminal, sendTerminalWhenReady, runCommandFor } from './services/t
 import { baseName, languageFromName, languageLabel } from './services/lang';
 import { LayoutMenu } from './components/LayoutMenu';
 import { ResizeHandle, clamp, loadStoredNumber, saveStoredNumber } from './components/ResizeHandle';
-import { splitInto, moveToGroup, removeFromGroup, selectInGroup, focusGroup, normalizeSplit, neighborIn, otherGroup, savedToSplit, activeOf, type SplitState, type GroupId, type SplitDir } from './services/splitLayout';
+import { splitInto, moveToGroup, removeFromGroup, selectInGroup, focusGroup, normalizeSplit, neighborIn, otherGroup, activeOf, type SplitState, type GroupId, type SplitDir } from './services/splitLayout';
 import { getBindings, getOverrides, subscribeBindings, commandForEvent, comboFromEvent, shadowedEditorDefaults, remapShortcutLabel, getCommand } from './services/keybindings';
 import { t, getUiLang } from './i18n/uiText';
 import { previewKind } from './services/previewKind';
@@ -114,7 +114,8 @@ import { decide, loadNotes, markSeen, readSeen, type WhatsNewEntry } from './ser
 import { getRecentFolders, invalidateRecentFolders } from './services/recentFolders';
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
 import { reloadSnippets } from './services/userSnippets';
-import { loadSession, saveSession, clearSession, isRestorable, rememberClosed, popClosed, type Session } from './services/session';
+import { rememberClosed, popClosed } from './services/session';
+import { useSessionPersistence } from './services/useSessionPersistence';
 
 interface ReadResult { ok: boolean; text: string; error: string; reason?: 'large' | 'binary' }
 /** fs:readFile sonucunu (metin veya {success:false,error}) tek biçime çevirir. */
@@ -1736,108 +1737,10 @@ export function App() {
   // Oturum kalıcılığı (B-14), kapanış denetimi (B-02), web'de çıkış uyarısı
   // Veri yalnız bu bilgisayarda (localStorage) tutulur; sonraki açılışta kullanıcıya geri yükleme sorulur, onaysız hiçbir şey açılmaz.
   // ----------------------------------------------------
-  const [restoreOffer, setRestoreOffer] = useState<Session | null>(null);
-  const sessionLive = useRef(false);
-  const activeIdRef = useRef<string | null>(null);
-  activeIdRef.current = activeFileId;
-  const rootNameRef = useRef('');
-  rootNameRef.current = currentRootName;
-  useEffect(() => {
-    const s = loadSession();
-    if (isRestorable(s)) setRestoreOffer(s);
-    else sessionLive.current = true;
-  }, []);
-  const persistSession = (withDrafts = true, flush = false) => {
-    if (flush) flushEditorChanges();
-    if (remoteRef.current) return; // uzak oturum kaydedilmez: bağlantısız açılışta ssh:// yolları geri yüklenemez, yerel oturum da ezilmesin
-    saveSession({
-      root: rootPathRef.current,
-      rootName: rootNameRef.current,
-      activeId: activeIdRef.current,
-      files: openFilesRef.current,
-      getContent: (id) => liveContent.current.get(id) ?? openFilesRef.current.find((f) => f.id === id)?.content,
-      withDrafts,
-      split: splitRef.current
-    });
-  };
-  useEffect(() => {
-    if (!sessionLive.current) return;
-    const id = window.setTimeout(() => persistSession(), 800);
-    return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openFiles, activeFileId, currentRootPath, liveTick, restoreOffer, split]);
-  useEffect(() => {
-    const onHide = () => { if (sessionLive.current) persistSession(true, true); };
-    // Tarayıcıda (Electron dışı) kaydedilmemiş değişiklik varken sekme kapatılırsa tarayıcı uyarısı
-    const onBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (window.electronAPI?.onCloseRequest) return;
-      flushEditorChanges();
-      if (openFilesRef.current.some((f) => f.isModified && !f.diff)) { e.preventDefault(); e.returnValue = ''; }
-    };
-    window.addEventListener('pagehide', onHide);
-    window.addEventListener('beforeunload', onBeforeUnload);
-    return () => { window.removeEventListener('pagehide', onHide); window.removeEventListener('beforeunload', onBeforeUnload); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const restoreSession = async (s: Session) => {
-    setRestoreOffer(null);
-    sessionLive.current = true;
-    const api = window.electronAPI;
-    if (s.root && api?.openRecentFolder) {
-      setIsLoadingProject(true);
-      try {
-        const r = await api.openRecentFolder(s.root);
-        if ('error' in r) addLog('error', t('appFolderOpenFail').replace('{e}', r.error));
-        else applyWorkspace(r);
-      } catch (err) {
-        addLog('error', t('appFolderOpenFail').replace('{e}', String(err)));
-      } finally {
-        setIsLoadingProject(false);
-      }
-    }
-    const items: FileItem[] = [];
-    const idByTab: Record<number, string> = {};
-    let activeId: string | null = null;
-    for (let i = 0; i < s.tabs.length; i++) {
-      const tab = s.tabs[i];
-      let item: FileItem | null = null;
-      if (tab.path) {
-        item = { id: tab.path, name: tab.name, path: tab.path, type: 'file', language: tab.language ?? languageFromName(tab.name) };
-        const r: ReadResult = api?.readFile ? await readText(tab.path) : { ok: false, text: '', error: 'no-api' };
-        if (r.ok) item.content = r.text;
-        else if (tab.draft !== undefined) { item.content = ''; item.missing = /ENOENT|no such file/i.test(r.error); }
-        else continue;
-        if (tab.draft !== undefined && tab.draft !== item.content) {
-          liveContent.current.set(item.id, tab.draft);
-          item.isModified = true;
-        }
-      } else if (tab.draft) {
-        untitledCounter.current += 1;
-        item = { id: `untitled-${Date.now()}-${i}`, name: tab.name, type: 'file', language: tab.language ?? 'plaintext', content: tab.draft, isModified: true };
-      }
-      if (!item) continue;
-      if (i === s.active) activeId = item.id;
-      idByTab[i] = item.id;
-      items.push(item);
-    }
-    if (items.length > 0) {
-      setOpenFiles((prev) => {
-        const ids = new Set(prev.map((f) => f.id));
-        return [...prev, ...items.filter((f) => !ids.has(f.id))];
-      });
-      const restoredSplit = savedToSplit(s.split, (i) => idByTab[i]);
-      setSplitRaw(restoredSplit);
-      setActiveFileId(restoredSplit ? activeOf(restoredSplit, restoredSplit.focus) ?? activeId ?? items[0].id : activeId ?? items[0].id);
-      setShowLanding(false);
-      setShowSettings(false);
-    }
-  };
-  const dismissRestore = () => {
-    setRestoreOffer(null);
-    sessionLive.current = true;
-    clearSession();
-  };
+  const { restoreOffer, persistSession, restoreSession, dismissRestore } = useSessionPersistence({
+    activeFileId, currentRootName, currentRootPath, openFiles, liveTick, split, remoteRef, rootPathRef, openFilesRef, splitRef, liveContent, untitledCounter,
+    addLog, applyWorkspace, readText, setIsLoadingProject, setOpenFiles, setSplitRaw, setActiveFileId, setShowLanding, setShowSettings
+  });
 
   // Pencere kapatılmak istenince (X, Alt+F4, Ctrl+Q): kaydedilmemiş değişiklik varsa Kaydet/Kaydetme/İptal sorulur
   const onCloseRequest = useEvent(async () => {
@@ -1980,8 +1883,9 @@ export function App() {
   const dbgIdle = dbgStatus === 'idle';
   const fewTabs = openFiles.length < 2;
   const isSplit = !!split;
+  const menuCtx = { L, hasFile, hasRoot, canPreview, canDebug, dbgIdle, fewTabs, isSplit, setShowRightPanel, setShowRemote, setRemoteMenu, setPalette, setSidebarVisible, setShowBottomTerminal, setLayoutOpen, setShowSettings, setShowLanding, setUpdateDlg, setSetting, toggleZen, toggleFullScreen, stopDebug };
   const menusRaw: MenuGroup[] = useMemo(
-    () => buildAppMenus({ L, hasFile, hasRoot, canPreview, canDebug, dbgIdle, fewTabs, isSplit, setShowRightPanel, setShowRemote, setPalette, setSidebarVisible, setShowBottomTerminal, setLayoutOpen, setShowSettings, setShowLanding, setUpdateDlg, setSetting, toggleZen, toggleFullScreen, stopDebug }),
+    () => buildAppMenus(menuCtx),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [uiLang, extraTexts, hasFile, hasRoot, canPreview, canDebug, dbgIdle, fewTabs, isSplit]
   );
@@ -1991,55 +1895,11 @@ export function App() {
     [menusRaw, kbBindings]
   );
 
-  const paletteCommandsRaw: PaletteCommand[] = useMemo(() => {
-    const plain = (s: string) => s.replace(/\s*\([^)]*\)\s*$/, '');
-    return [
-    { id: 'themePicker', label: t('mnThemePicker'), run: L.openThemePicker },
-    { id: 'quickOpen', label: t('cmdQuickOpen'), shortcut: 'Ctrl+P', run: () => setPalette('') },
-    { id: 'goLine', label: t('cmdGoToLine'), shortcut: 'Ctrl+G', run: () => setPalette(':') },
-    { id: 'goSymbol', label: t('cmdGoToSymbol'), run: () => runEditorAction('editor.action.quickOutline') },
-    { id: 'findInFiles', label: t('cmdFindInFiles'), shortcut: 'Ctrl+Shift+F', run: () => L.pickSidebarForce('search') },
-    { id: 'timeline', label: t('cmdTimeline'), run: L.openTimeline },
-    { id: 'snippets', label: t('cmdSnippets'), run: L.openSnippets },
-    { id: 'find', label: t('cmdFind'), shortcut: 'Ctrl+F', run: () => runEditorAction('actions.find') },
-    { id: 'replace', label: t('cmdReplace'), shortcut: 'Ctrl+H', run: () => runEditorAction('editor.action.startFindReplace') },
-    { id: 'format', label: t('cmdFormat'), run: () => runEditorAction('editor.action.formatDocument') },
-    { id: 'newFile', label: t('newFile'), shortcut: 'Ctrl+N', run: L.handleNewUntitled },
-    { id: 'openFolder', label: t('openFolder'), shortcut: 'Ctrl+O', run: () => void L.handleOpenFolderDialog() },
-    { id: 'closeFolder', label: t('expCloseFolder'), run: () => void L.handleCloseFolder() },
-    { id: 'remoteConnect', label: t('rmConnect'), run: () => setShowRemote(true) },
-    { id: 'remoteWindow', label: t('rwTitle'), run: () => setRemoteMenu(true) },
-    { id: 'save', label: t('cmdSave'), shortcut: 'Ctrl+S', run: L.saveActive },
-    { id: 'closeTab', label: t('cmdCloseTab'), shortcut: 'Ctrl+W', run: L.closeActive },
-    { id: 'reopenTab', label: t('appReopenTab'), shortcut: 'Ctrl+Shift+T', run: () => void L.reopenClosedTab() },
-    { id: 'sidebar', label: plain(t('tbSidebar')), shortcut: 'Ctrl+B', run: () => setSidebarVisible((v) => !v) },
-    { id: 'layoutCustomize', label: t('layoutCustomize'), run: () => setLayoutOpen(true) },
-    { id: 'zenMode', label: t('layoutZen'), run: toggleZen },
-    { id: 'fullScreen', label: t('layoutFullScreen'), shortcut: 'F11', run: toggleFullScreen },
-    { id: 'terminal', label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', run: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
-    { id: 'git', label: t('actGit'), run: () => L.pickSidebarForce('git') },
-    { id: 'gitBranch', label: t('scmBranchTip'), run: L.openGitBranch },
-    { id: 'problems', label: t('prbTab'), shortcut: 'Ctrl+Shift+M', run: L.openProblems },
-    { id: 'extensions', label: t('extTitle'), run: () => L.pickSidebarForce('extensions') },
-    ...(mcpAvailable() ? [{ id: 'mcp', label: t('actMcp'), run: () => L.pickSidebarForce('mcp') }] : []),
-    { id: 'ai', label: t('cmdOpenAI'), shortcut: 'Ctrl+Shift+L', run: L.openAi },
-    { id: 'agentWin', label: t('agentWinName'), run: L.toggleAgent },
-    { id: 'settings', label: t('actSettings'), shortcut: 'Ctrl+,', run: L.openSettings },
-    { id: 'themeToggle', label: t('cmdToggleTheme'), run: L.toggleThemeMode },
-    { id: 'runTask', label: t('taskRun'), run: L.openTaskPicker },
-    { id: 'runTests', label: t('cmdRunTests'), run: L.runTestsInPanel },
-    { id: 'addNextMatch', label: t('mnNextMatch'), shortcut: 'Ctrl+D', run: () => runEditorAction('editor.action.addSelectionToNextFindMatch') },
-    { id: 'selectMatches', label: t('mnSelectMatches'), run: () => runEditorAction('editor.action.selectHighlights') },
-    { id: 'cursorAbove', label: t('mnCursorAbove'), shortcut: 'Ctrl+Alt+↑', run: () => runEditorAction('editor.action.insertCursorAbove') },
-    { id: 'cursorBelow', label: t('mnCursorBelow'), shortcut: 'Ctrl+Alt+↓', run: () => runEditorAction('editor.action.insertCursorBelow') },
-    { id: 'splitRight', label: t('cmdSplitRight'), shortcut: 'Ctrl+\\', run: L.splitRight },
-    { id: 'splitDown', label: t('cmdSplitDown'), shortcut: 'Ctrl+Alt+\\', run: L.splitDown },
-    { id: 'focusOtherGroup', label: t('cmdFocusOtherGroup'), run: L.focusOtherGroup },
-    { id: 'closeSplit', label: t('cmdCloseSplit'), run: L.closeSplitView },
-    { id: 'keybindings', label: t('kbOpen'), run: L.openKeybindings }
-    ];
+  const paletteCommandsRaw: PaletteCommand[] = useMemo(
+    () => buildPaletteCommands(menuCtx),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [uiLang, extraTexts]);
+    [uiLang, extraTexts]
+  );
   // Paletteki sabit kısayol metinleri kullanıcının atadığı kısayola çevrilir (F-04)
   const paletteCommands: PaletteCommand[] = useMemo(
     () => paletteCommandsRaw.map((c) => (c.shortcut ? { ...c, shortcut: remapShortcutLabel(c.shortcut, kbBindings) || undefined } : c)),

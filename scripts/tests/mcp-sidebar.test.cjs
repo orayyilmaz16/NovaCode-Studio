@@ -117,7 +117,7 @@ const tool = (n) => ({ name: n, description: n });
     ok(/actMcp: \{\s*tr: "[^"]+", en: "[^"]+", de: "[^"]+", ru: "[^"]+", ar: "[^"]+", es: "[^"]+", fr: "[^"]+", az: "[^"]+"/.test(act), 'metin: actMcp 8 dilde (açılışta gerekir, ana sözlükte)');
 
     // ---- App entegrasyonu kayma koruması
-    const app = fs.readFileSync(path.join(root, 'src/App.tsx'), 'utf8');
+    const app = fs.readFileSync(path.join(root, 'src/App.tsx'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/appMenus.ts'), 'utf8'); // menü ve palet tanımı appMenus.ts'e taşındı (15.12.2026)
     ok((app.match(/'debug' \| 'mcp'/g) || []).length === 3, 'App: kenar çubuğu sekme türü üç yerde "mcp" içerir');
     ok(/pickSidebar\('mcp'\)/.test(app) && /McpActivityIcon/.test(app) && /activeSidebarTab === 'mcp'/.test(app), 'App: etkinlik çubuğu düğmesi ve panel dalı var');
     ok(/L\.pickSidebarForce\('mcp'\)/.test(app) && /id: 'mcp'/.test(app), 'App: Görünüm menüsü ve komut paleti girdisi var');

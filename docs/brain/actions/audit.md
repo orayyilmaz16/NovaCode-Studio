@@ -28,8 +28,8 @@ type: aksiyon
 - Rapor değer/sır içermez, yalnız `dosya:satır` verir. Gerçek üye verisi ile çalışma ([[security-kvkk]]).
 
 ## Açık yönler
-- `App.tsx` (~2980 satır) bölünmeye devam: `menusRaw` 15.12.2026'da `src/services/appMenus.ts` içine (`buildAppMenus`, saf kurucu; ~2978 → 2862 satır) taşındı. Sıradaki aday oturum kalıcılığı + kapanış denetimi (`persistSession`, `restoreSession`, ~140 satır; ~20 durum/ref'e bağlı, arayüz çalıştırılarak doğrulanmalı). Kural: her adımda `tsc` + tam test + elle açılış denemesi.
-- Açılış sözlüklerini dile göre bölmek (7/8 kullanılmıyor, ~100 KB gzip) ayrı iş: sözlük biçimi anahtar→dil olduğundan tip ve çağrı yerleri değişir.
+- `App.tsx` (2722 satır, 15.12.2026) bölünmeye devam: `menusRaw` + komut paleti `src/services/appMenus.ts` içine (`buildAppMenus`, `buildPaletteCommands`), oturum kalıcılığı `src/services/useSessionPersistence.ts` içine taşındı (gövde aynı; `tsc` + 121 test + paketli açılış denetimi geçti, geri yükleme akışı elle denenmedi). Kapanış denetimi (`onCloseRequest`) `askUnsaved`/`handleSaveFileRef`'e bağlı olduğundan App'te kaldı. Kural: her adımda `tsc` + tam test + elle açılış denemesi.
+- Açılış sözlüklerini dile göre bölmek (7/8 kullanılmıyor, ~100 KB gzip): **bilinçli ertelendi (15.12.2026, [[DECISIONS]])**: masaüstünde ayrıştırma ~10–15 ms (açılış ~277 ms), kazanç yalnız web indirme boyutunda; web ana kanal olursa yeniden aç.
 
 ## Derin tarama nasıl yapılır
 1. Güvenlik: IPC yol doğrulama, komut enjeksiyonu, BrowserWindow ayarları, CSP, preload yüzeyi, token saklama, güncelleme bütünlüğü, VSIX zip-slip, Preview sandbox, sync sunucusu kimlik doğrulaması, AI'ya giden veri (KVKK).
@@ -44,7 +44,7 @@ type: aksiyon
 - **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `audit.test.cjs`, `obsidian.test.cjs`
 - **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261215-132024-menu-kurucu-tasima-dc6f|15.12.2026 · menu-kurucu-tasima]]: oturum kalıcılığı (persistSession/restoreSession) bölünmeli, arayüz çalıştırılarak doğrul… · [[20261214-120532-performans-butunluk-turu-8a5d|14.12.2026 · performans-butunluk-turu]]: App.tsx bölmeye devam (oturum kalıcılığı, menusRaw; arayüz çalıştırılarak doğrulanmalı); …
+- **Açık işler:** [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: oturum geri yükleme akışı arayüzde elle denenmeli (taşıma sonrası); eski-00 ve eski-01 ku… · [[20261215-132024-menu-kurucu-tasima-dc6f|15.12.2026 · menu-kurucu-tasima]]: oturum kalıcılığı (persistSession/restoreSession) bölünmeli, arayüz çalıştırılarak doğrul… · [[20261214-120532-performans-butunluk-turu-8a5d|14.12.2026 · performans-butunluk-turu]]: App.tsx bölmeye devam (oturum kalıcılığı, menusRaw; arayüz çalıştırılarak doğrulanmalı); …
 - **İlgili kararlar (tahmini):** [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#14.12.2026 — CodeQL HTML yorum temizleme regex yerine tarayıcıyla (`stripHtmlComments`)|14.12.2026 — CodeQL: HTML yorum temizleme regex yerine …]] · [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → aksiyon ba…]] · [[DECISIONS#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki belge y…]]
 - **Son sürümler (tahmini):** [[v1.26.0]] · [[v1.7.0]]
 - **Harita:** [[MAP]]

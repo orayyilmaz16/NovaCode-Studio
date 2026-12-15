@@ -7,7 +7,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };
 
-const app = read('src/App.tsx');
+const app = read('src/App.tsx') + '\n' + read('src/services/appMenus.ts'); // menü ve palet tanımı appMenus.ts'e taşındı (15.12.2026)
 const menu = read('src/components/LayoutMenu.tsx');
 const pal = read('src/components/CommandPalette.tsx');
 const css = read('src/style.css');
