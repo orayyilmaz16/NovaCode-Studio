@@ -59,10 +59,12 @@ function benchStartup() {
   const exe = opt('--exe') || ['release/win-unpacked/NovaCode Studio.exe', 'release/linux-unpacked/novacode-studio', 'release/mac/NovaCode Studio.app/Contents/MacOS/NovaCode Studio'].map((p) => path.join(__dirname, '..', p)).find((p) => fs.existsSync(p));
   if (!exe || !fs.existsSync(exe)) { console.log('Paketli uygulama bulunamadı. Önce `npm run electron:build` çalıştır ya da --exe <yol> ver. Atlandı.'); return null; }
   const runs = [];
+  // Ayrı userData: açık bir NovaCode örneği tek örnek kilidini tutarken ölçüm örneği hemen çıkıyordu (ölçüm yazılmıyordu); kullanıcı verisine de dokunulmaz.
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-perf-ud-'));
   for (let i = 0; i < 3; i++) { // ilk çalışma soğuk (disk önbelleği, V8 önbelleği boş); en iyi ve ilk ayrı raporlanır
     const file = path.join(os.tmpdir(), `nova-perf-${process.pid}-${i}.json`);
     const t = process.hrtime.bigint();
-    spawnSync(exe, [], { env: { ...process.env, NOVA_PERF: '1', NOVA_PERF_EXIT: '1', NOVA_HEADLESS: '1', NOVA_PERF_FILE: file }, timeout: 60000, stdio: 'ignore' });
+    spawnSync(exe, [`--user-data-dir=${userData}`], { env: { ...process.env, NOVA_PERF: '1', NOVA_PERF_EXIT: '1', NOVA_HEADLESS: '1', NOVA_PERF_FILE: file }, timeout: 60000, stdio: 'ignore' });
     const total = ms(t);
     let rep = null;
     try { rep = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* ölçüm yazılmadı */ }
@@ -76,6 +78,7 @@ function benchStartup() {
       process_total_ms: total,
     });
   }
+  try { fs.rmSync(userData, { recursive: true, force: true }); } catch { /* geçici klasör */ }
   if (!runs.length) return null;
   const best = (k) => Math.min(...runs.map((r) => r[k]).filter((v) => v != null));
   return { cold: runs[0], best: { to_ready_ms: best('to_ready_ms'), to_loaded_ms: best('to_loaded_ms'), deferred_ms: best('deferred_ms'), quit_hooks_ms: best('quit_hooks_ms'), process_total_ms: best('process_total_ms') } };

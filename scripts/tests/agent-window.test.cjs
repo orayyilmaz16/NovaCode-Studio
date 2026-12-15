@@ -36,7 +36,7 @@ ok(/Escape/.test(comp) && /TEXTAREA/.test(comp), 'Esc kapatır ama mesaj kutusun
 ok(/pointer-events-none/.test(comp), 'pencere kalıcı (arka plan etkileşimli)');
 
 // ---------- App bağlantısı ----------
-const app = read('src/App.tsx');
+const app = read('src/App.tsx') + '\n' + read('src/services/appMenus.ts'); // menü ve palet tanımı appMenus.ts'e taşındı (15.12.2026)
 ok(/const toggleAgent = /.test(app) && /agentOpen/.test(app), 'App: toggleAgent ve agentOpen var');
 ok(/showRightPanel === 'ai'\) setAgentOpen\(false\)/.test(app), 'yan panel AI açılınca ajan penceresi kapanır (sohbet deposu çakışmaz)');
 ok(/setShowRightPanel\(\(p\) => \(p === 'ai' \? null : p\)\)/.test(app), 'pencere açılınca yan panel AI kapanır');

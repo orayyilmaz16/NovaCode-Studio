@@ -1,4 +1,5 @@
 import { type MenuGroup } from '../components/MenuBar';
+import type { PaletteCommand } from '../components/CommandPalette';
 import { t } from '../i18n/uiText';
 import { runEditorAction, copySelection, pasteClipboard } from './editorBridge';
 import { recordHabit } from './habits';
@@ -12,6 +13,7 @@ export interface MenuActions {
   pickSidebarForce(tab: string): void; toggleAI(): void; splitRight(): void; splitDown(): void; focusOtherGroup(): void; closeSplitView(): void;
   zoomBy(d: number): void; openThemePicker(): void; toggleThemeMode(): void; cycleTab(d: number): void;
   handleRunCode(): void; openTaskPicker(): void; runTestsInPanel(): void; startDebugActive(): void; openSettingsAt(tab: string): void;
+  openTimeline(): void; openSnippets(): void; openGitBranch(): void; openProblems(): void; openAi(): void; toggleAgent(): void; openKeybindings(): void;
   newTerminal(): void; clearTerminal(): void; runActiveFile(): void; openDocs(path: string): void; checkUpdatesNow(): void;
 }
 type Setter<V> = (v: V | ((p: V) => V)) => void;
@@ -27,6 +29,7 @@ export interface MenuContext {
   setShowSettings: Setter<boolean>;
   setShowLanding: Setter<boolean>;
   setUpdateDlg: Setter<null | 'update' | 'notes'>;
+  setRemoteMenu: Setter<boolean>;
   setSetting: (key: 'uiZoom', value: number) => void;
   toggleZen(): void; toggleFullScreen(): void; stopDebug(): unknown;
 }
@@ -152,5 +155,56 @@ export function buildAppMenus(c: MenuContext): MenuGroup[] {
     { separator: true },
     { label: t('mnAbout'), onClick: () => L.openSettingsAt('about') }
   ] }
+  ];
+}
+
+// Komut paleti listesi (App.tsx'ten taşındı; menüyle aynı bağlamı kullanır).
+export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
+  const { L, setPalette, setShowRemote, setRemoteMenu, setSidebarVisible, setShowBottomTerminal, setLayoutOpen, toggleZen, toggleFullScreen } = c;
+  const plain = (s: string) => s.replace(/\s*\([^)]*\)\s*$/, '');
+  return [
+  { id: 'themePicker', label: t('mnThemePicker'), run: L.openThemePicker },
+  { id: 'quickOpen', label: t('cmdQuickOpen'), shortcut: 'Ctrl+P', run: () => setPalette('') },
+  { id: 'goLine', label: t('cmdGoToLine'), shortcut: 'Ctrl+G', run: () => setPalette(':') },
+  { id: 'goSymbol', label: t('cmdGoToSymbol'), run: () => runEditorAction('editor.action.quickOutline') },
+  { id: 'findInFiles', label: t('cmdFindInFiles'), shortcut: 'Ctrl+Shift+F', run: () => L.pickSidebarForce('search') },
+  { id: 'timeline', label: t('cmdTimeline'), run: L.openTimeline },
+  { id: 'snippets', label: t('cmdSnippets'), run: L.openSnippets },
+  { id: 'find', label: t('cmdFind'), shortcut: 'Ctrl+F', run: () => runEditorAction('actions.find') },
+  { id: 'replace', label: t('cmdReplace'), shortcut: 'Ctrl+H', run: () => runEditorAction('editor.action.startFindReplace') },
+  { id: 'format', label: t('cmdFormat'), run: () => runEditorAction('editor.action.formatDocument') },
+  { id: 'newFile', label: t('newFile'), shortcut: 'Ctrl+N', run: L.handleNewUntitled },
+  { id: 'openFolder', label: t('openFolder'), shortcut: 'Ctrl+O', run: () => void L.handleOpenFolderDialog() },
+  { id: 'closeFolder', label: t('expCloseFolder'), run: () => void L.handleCloseFolder() },
+  { id: 'remoteConnect', label: t('rmConnect'), run: () => setShowRemote(true) },
+  { id: 'remoteWindow', label: t('rwTitle'), run: () => setRemoteMenu(true) },
+  { id: 'save', label: t('cmdSave'), shortcut: 'Ctrl+S', run: L.saveActive },
+  { id: 'closeTab', label: t('cmdCloseTab'), shortcut: 'Ctrl+W', run: L.closeActive },
+  { id: 'reopenTab', label: t('appReopenTab'), shortcut: 'Ctrl+Shift+T', run: () => void L.reopenClosedTab() },
+  { id: 'sidebar', label: plain(t('tbSidebar')), shortcut: 'Ctrl+B', run: () => setSidebarVisible((v) => !v) },
+  { id: 'layoutCustomize', label: t('layoutCustomize'), run: () => setLayoutOpen(true) },
+  { id: 'zenMode', label: t('layoutZen'), run: toggleZen },
+  { id: 'fullScreen', label: t('layoutFullScreen'), shortcut: 'F11', run: toggleFullScreen },
+  { id: 'terminal', label: plain(t('tbTerminal')), shortcut: 'Ctrl+`', run: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
+  { id: 'git', label: t('actGit'), run: () => L.pickSidebarForce('git') },
+  { id: 'gitBranch', label: t('scmBranchTip'), run: L.openGitBranch },
+  { id: 'problems', label: t('prbTab'), shortcut: 'Ctrl+Shift+M', run: L.openProblems },
+  { id: 'extensions', label: t('extTitle'), run: () => L.pickSidebarForce('extensions') },
+  ...(mcpAvailable() ? [{ id: 'mcp', label: t('actMcp'), run: () => L.pickSidebarForce('mcp') }] : []),
+  { id: 'ai', label: t('cmdOpenAI'), shortcut: 'Ctrl+Shift+L', run: L.openAi },
+  { id: 'agentWin', label: t('agentWinName'), run: L.toggleAgent },
+  { id: 'settings', label: t('actSettings'), shortcut: 'Ctrl+,', run: L.openSettings },
+  { id: 'themeToggle', label: t('cmdToggleTheme'), run: L.toggleThemeMode },
+  { id: 'runTask', label: t('taskRun'), run: L.openTaskPicker },
+  { id: 'runTests', label: t('cmdRunTests'), run: L.runTestsInPanel },
+  { id: 'addNextMatch', label: t('mnNextMatch'), shortcut: 'Ctrl+D', run: () => runEditorAction('editor.action.addSelectionToNextFindMatch') },
+  { id: 'selectMatches', label: t('mnSelectMatches'), run: () => runEditorAction('editor.action.selectHighlights') },
+  { id: 'cursorAbove', label: t('mnCursorAbove'), shortcut: 'Ctrl+Alt+↑', run: () => runEditorAction('editor.action.insertCursorAbove') },
+  { id: 'cursorBelow', label: t('mnCursorBelow'), shortcut: 'Ctrl+Alt+↓', run: () => runEditorAction('editor.action.insertCursorBelow') },
+  { id: 'splitRight', label: t('cmdSplitRight'), shortcut: 'Ctrl+\\', run: L.splitRight },
+  { id: 'splitDown', label: t('cmdSplitDown'), shortcut: 'Ctrl+Alt+\\', run: L.splitDown },
+  { id: 'focusOtherGroup', label: t('cmdFocusOtherGroup'), run: L.focusOtherGroup },
+  { id: 'closeSplit', label: t('cmdCloseSplit'), run: L.closeSplitView },
+  { id: 'keybindings', label: t('kbOpen'), run: L.openKeybindings }
   ];
 }

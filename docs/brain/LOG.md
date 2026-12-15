@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 15.12.2026 16:33 · auto/20261215-132115
+<!-- sig:c2NyaXB0cy9wZXJmLWJlbmNoLmNqcyxzY3JpcHRz -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (7): `scripts/perf-bench.cjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/layout-menu.test.cjs`, `scripts/tests/mcp-sidebar.test.cjs`, `src/App.tsx`, `src/services/appMenus.ts`, `src/services/useSessionPersistence.ts`
+- Belge (15): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/performance.md` … (+7)
+- Durum: ✓ belgelendi
+
 ## 15.12.2026 16:21 · auto/20261215-032522
 <!-- sig:c3JjL0FwcC50c3gsc3JjL3NlcnZpY2VzL2FwcE1l -->
 - Alan: [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
 - Kod (7): `electron-preload.cjs`, `electron/git/github.cjs`, `server/sync-server.mjs`, `src/components/EditorArea.tsx`, `src/i18n/uiText.ts`, `src/services/collabRoom.ts`, `src/types.ts`
 - Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
-- Durum: ✓ belgelendi
-
-## 10.12.2026 06:13 · auto/20261209-094923
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/components/AgentWindow.tsx`
-- Belge (2): `AGENT.md`, `CHANGELOG.md`
 - Durum: ✓ belgelendi

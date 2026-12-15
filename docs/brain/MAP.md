@@ -26,6 +26,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: oturum geri yükleme akışı arayüzde elle denenmeli (taşıma sonrası); eski-00 ve eski-01 kullanıcı girdisi bekliyor. → [[docs/brain/actions/audit|audit]]
 - [[20261215-132024-menu-kurucu-tasima-dc6f|15.12.2026 · menu-kurucu-tasima]]: oturum kalıcılığı (persistSession/restoreSession) bölünmeli, arayüz çalıştırılarak doğrulanmalı; paketli uygulama açılış ölçümü (perf:startup) güncel sürümle yeniden alınmalı: ölçüm dosyası yazılmıyor, release/ içinde… → [[docs/brain/actions/audit|audit]]
 - [[20261214-120532-performans-butunluk-turu-8a5d|14.12.2026 · performans-butunluk-turu]]: App.tsx bölmeye devam (oturum kalıcılığı, menusRaw; arayüz çalıştırılarak doğrulanmalı); açılış sözlüklerini dile göre bölme; kasa-bekci ilk zamanlanmış koşusu (pazartesi 05:43 UTC) gözle bakılacak. → [[docs/brain/actions/audit|audit]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]]: eski-00 (gerçek GitHub belirteciyle uçtan uca deneme) ve eski-01 (hesap sorgusu) kullanıcı girdisi bekliyor. → [[testing]]

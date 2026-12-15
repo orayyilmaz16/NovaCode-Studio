@@ -115,7 +115,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2862 |
+| `src/App.tsx` | 2722 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 805 |
 
@@ -227,7 +227,7 @@
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
-| `src/services/appMenus.ts` | 156 |
+| `src/services/appMenus.ts` | 210 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 119 |
@@ -304,6 +304,7 @@
 | `src/services/useGithubAuth.ts` | 32 |
 | `src/services/useHabits.ts` | 5 |
 | `src/services/useResizableWidth.ts` | 94 |
+| `src/services/useSessionPersistence.ts` | 143 |
 | `src/services/useUsageTracking.ts` | 35 |
 | `src/services/useWindowLayout.ts` | 34 |
 | `src/services/userSnippets.ts` | 57 |
@@ -360,7 +361,7 @@
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
-| `scripts/perf-bench.cjs` | 107 |
+| `scripts/perf-bench.cjs` | 110 |
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release.mjs` | 305 |
