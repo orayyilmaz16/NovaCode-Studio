@@ -752,7 +752,7 @@ export interface McpServerInfo {
   trusted: boolean;
   state: 'stopped' | 'starting' | 'ready' | 'error' | 'auth';
   error: string;
-  info: { name: string; version: string; protocol: string; instructions: string; account?: string } | null;
+  info: { name: string; version: string; protocol: string; instructions: string } | null;
   tools: { name: string; title: string; description: string; readOnly: boolean; destructive: boolean }[];
   resources: { uri: string; name: string; description: string; mimeType: string }[];
   templates: { uriTemplate: string; name: string; description: string }[];

@@ -1,0 +1,1 @@
+- 14.12.2026: Gerçek GitHub belirteciyle (7 gün, tek depo, salt okunur) MCP bağlantısı uçtan uca denendi: bağlandı, belirteç silindi (kurucu doğrulaması). Açık: yok. <!-- alan: mcp -->

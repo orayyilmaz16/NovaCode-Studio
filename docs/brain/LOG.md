@@ -3,6 +3,27 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 14.12.2026 15:11 · auto/20261214-103858
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24vYXBw -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/updates|updates]], [[actions/git-github|git-github]], [[actions/ui-design|ui-design]], [[actions/audit|audit]], [[actions/testing|testing]], [[actions/i18n|i18n]]
+- Kod (17): `electron-main.cjs`, `electron/app/update.cjs`, `electron/git/github.cjs`, `electron/mcp/mcp.cjs`, `scripts/audit-scan.mjs`, `scripts/tests/electron-hardening.test.cjs`, `scripts/tests/mcp-sidebar.test.cjs`, `src/App.tsx`, `src/components/ResizeHandle.tsx`, `electron/security/external-url.cjs`, `scripts/tests/external-url.test.cjs`, `scripts/tests/i18n-chunks.test.cjs` … (+5)
+- Belge (23): `AGENT.md`, `changelog.d/README.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/i18n.md` … (+15)
+- Durum: ✓ belgelendi
+
+## 14.12.2026 14:51 · auto/20261214-103858
+<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1hY2NvdW50LmNqcyxl -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
+- Kod (7): `electron/mcp/mcp-account.cjs`, `electron/mcp/mcp-server.cjs`, `scripts/tests/mcp-account.test.cjs`, `scripts/tests/mcp-mock-server.cjs`, `src/components/McpDetail.tsx`, `src/i18n/uiTextMcpDetail.ts`, `src/types.ts`
+- Belge (12): `AGENT.md`, `changelog.d/20261214-112837-mcp-bagli-hesap-18e6.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md` … (+4)
+- Durum: ✓ belgelendi
+
+## 14.12.2026 14:47 · auto/20261214-103858
+<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL01BUC5tZCxk -->
+- Alan: —
+- Kod (0): —
+- Belge (8): `AGENT.md`, `docs/brain/MAP.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/mcp.md`, `durum.d/20261210-000000-eski-00-aaaa.md`, `durum.d/20261210-000004-eski-04-aaaa.md`, `durum.d/README.md`, `durum.d/20261214-114653-mcp-gercek-belirtec-497f.md`
+- Durum: ✓ yalnız belge değişti
+
 ## 14.12.2026 14:32 · auto/20261214-103858
 <!-- sig:ZWxlY3Ryb24vbWNwL21jcC1zZXJ2ZXIuY2pzLHNj -->
 - Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
@@ -260,25 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (6): `electron/mcp/mcp.cjs`, `src/components/AgentWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/services/mcpSummary.ts`, `src/types.ts`, `src/components/McpBrandMark.tsx`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 14:31 · auto/20261209-094923
-<!-- sig:c2NyaXB0cy90ZXN0cy9jb25uZWN0b3JzLnRlc3Qu -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (3): `scripts/tests/connectors.test.cjs`, `src/components/ConnectorsWindow.tsx`, `src/services/brandIcons.ts`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 09.12.2026 14:05 · auto/20261209-094923
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (3): `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/ConnectorsIcon.tsx`
-- Belge (4): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ui-design.md`
-- Durum: ⚠ eksik belge: README.md; docs/wiki/
-
-## 09.12.2026 13:21 · auto/20261209-094923
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]], [[actions/motion|motion]]
-- Kod (15): `electron-main.cjs`, `electron-preload.cjs`, `electron/mcp/mcp.cjs`, `scripts/tests/agent-window.test.cjs`, `src/components/AgentWindow.tsx`, `src/i18n/uiText.ts`, `src/style.css`, `src/types.ts`, `electron/mcp/mcp-plugin.cjs`, `scripts/tests/connectors.test.cjs`, `scripts/tests/mcp-plugin.test.cjs`, `src/components/ConnectorsPage.tsx` … (+3)
-- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/motion.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi

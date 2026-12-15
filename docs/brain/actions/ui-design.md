@@ -3,7 +3,7 @@ action: ui-design
 purpose: Arayüz, tema, logo ve animasyon değişiklikleri
 reads: [CLAUDE, PROJECT, i18n, settings, motion]
 writes: [CHANGELOG, DECISIONS]
-enforcedBy: [scripts/tests/sidebar-responsive.test.cjs, scripts/tests/layout-menu.test.cjs, scripts/tests/location-picker.test.cjs, scripts/tests/palettes.test.cjs]
+enforcedBy: [scripts/tests/sidebar-responsive.test.cjs, scripts/tests/stored-number.test.cjs, scripts/tests/layout-menu.test.cjs, scripts/tests/location-picker.test.cjs, scripts/tests/palettes.test.cjs]
 triggers: ["tasarım", "tema", "logo", "renk", "animasyon", "arayüz"]
 type: aksiyon
 ---
@@ -99,7 +99,7 @@ Tarihli düzeltmeler (17.11–09.12.2026: denetim dalgaları, yüzen arayüz, ay
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]]
 - **İlgili notlar:** [[src/assets/brands/README|src/assets/brands/README]]
 - **Ayrıntı notları:** [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-responsive]]
-- **Denetleyen testler:** `sidebar-responsive.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`
+- **Denetleyen testler:** `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`
 - **Açık işler:** [[20261213-111647-codeql-baglanti-duzeltme-f96e|13.12.2026 · codeql-baglanti-duzeltme]]: düzeltme PR'ında CodeQL yeşili görülecek.
 - **İlgili kararlar (tahmini):** [[DECISIONS#12.12.2026 — Obsidian kasası büyük notlar bölündü, karar günlüğü arşivlenir, not türü ve çalışma araçları|12.12.2026 — Obsidian kasası: büyük notlar bölündü, kar…]] · [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]] · [[karar-2026-12#04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz|04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç …]] · [[karar-2026-12#03.12.2026 — Ayara doğrudan yönlendirme, tüm dosya biçimlendirme, animasyonsuz gösterge|03.12.2026 — Ayara doğrudan yönlendirme, tüm dosya biçi…]] · [[karar-2026-11#18.11.2026 (yüzen arayüz)|18.11.2026 (yüzen arayüz)]]
 - **Son sürümler (tahmini):** [[v1.20.0]] · [[v1.10.0]]

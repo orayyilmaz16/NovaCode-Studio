@@ -4,7 +4,7 @@ purpose: IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliği
 reads: [CLAUDE, AGENT, PROJECT, SECURITY]
 writes: [DECISIONS, CHANGELOG]
 watches: [electron/security/, electron-main.cjs, electron-preload.cjs, scripts/egress-scan.mjs, scripts/doc-secrets.mjs]
-enforcedBy: [scripts/tests/electron-hardening.test.cjs, scripts/tests/ipc-guard.test.cjs, scripts/tests/ipc-contract.test.cjs, scripts/tests/netguard.test.cjs, scripts/tests/paths.test.cjs, scripts/tests/secrets.test.cjs, scripts/tests/trust.test.cjs, scripts/tests/trust-dialog.test.cjs, scripts/tests/preload.test.cjs, scripts/tests/electron-misc.test.cjs, scripts/tests/egress.test.cjs, scripts/tests/doc-secrets.test.cjs]
+enforcedBy: [scripts/tests/external-url.test.cjs, scripts/tests/electron-hardening.test.cjs, scripts/tests/ipc-guard.test.cjs, scripts/tests/ipc-contract.test.cjs, scripts/tests/netguard.test.cjs, scripts/tests/paths.test.cjs, scripts/tests/secrets.test.cjs, scripts/tests/trust.test.cjs, scripts/tests/trust-dialog.test.cjs, scripts/tests/preload.test.cjs, scripts/tests/electron-misc.test.cjs, scripts/tests/egress.test.cjs, scripts/tests/doc-secrets.test.cjs]
 triggers: ["ipc", "güvenlik", "kvkk", "token", "kişisel veri", "3. parti"]
 type: aksiyon
 ---
@@ -86,6 +86,10 @@ Veri: hata türü, zaman, sürüm, işletim sistemi, kısaltılmış ileti ve y�
 ## İkinci pencere (07.12.2026)
 IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan->ana istekleri beyaz listeli (`agent:to-main`), dosya yolu çalışma klasörü içinde olmalı. Eklenti yönergeleri yalnız yerel modele gider.
 
+## Dış bağlantı ve IPC doğrulaması (14.12.2026)
+- **`shell.openExternal`:** adres tek yerde (`electron/security/external-url.cjs` → `safeHttpsUrl`) ayrıştırılır: yalnız `https`, kimlik bilgisi yok, kontrol karakteri/ters bölü yok, `hosts` verilirse ana makine birebir listede (alt alan adı ya da benzer ad geçmez). Tarayıcıya ham metin değil NORMALLEŞMİŞ adres verilir. Beş çağrı yeri (ana süreç, güncelleme, GitHub, MCP belirteç sayfası) bunu kullanır; `electron-hardening.test.cjs` her `openExternal` öncesinde `safeHttpsUrl(` arar. GitHub `github:openExternal` önceden ham `startsWith` ile denetliyordu.
+- **IPC gönderen:** `ipc-guard.cjs` `ipcMain.handle/on/once`'ı sarar, her kanalda ana çerçeve + uygulama adresi doğrulanır (tek yerde, ilk kayıttan önce). `audit-scan` bu yüzden işleyici başına `SEC-IPC-NOEVT` bildirmez; guard kurulu değilse bildirir.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -93,7 +97,7 @@ IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan
 - **Yazar:** [[DECISIONS]] · [[CHANGELOG]]
 - **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
 - **Ayrıntı notları:** [[security-denetim-gecmisi]] · [[security-dis-istekler]]
-- **Denetleyen testler:** `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`
+- **Denetleyen testler:** `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`
 - **İzlediği kod:** `electron/security/`, `electron-main.cjs`, `electron-preload.cjs`, `scripts/egress-scan.mjs`, `scripts/doc-secrets.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261213-114159-kasa-bekci-4415|13.12.2026 · kasa-bekci]]: kasa-bekci.yml ilk koşuda (workflow_dispatch) issue açma/kapama akışı doğrulanacak; gizli… · [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]]: CodeQL uyarılarının main'de kapandığı PR birleşince panelden görülecek; eski-00 (gerçek G…
 - **İlgili kararlar (tahmini):** [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]] · [[karar-2026-11#28.11.2026 (GitHub oturumu yenileme token'ı)|28.11.2026 (GitHub oturumu: yenileme token'ı)]]

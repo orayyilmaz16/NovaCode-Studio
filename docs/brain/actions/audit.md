@@ -23,7 +23,13 @@ type: aksiyon
 - `audit:check`, **temel çizgiye göre yeni** yüksek/kritik bulgu çıkarsa CI'ı durdurur. Bilinçli kabul edilen bulgu için neden [[DECISIONS]]'a yazılır, sonra `npm run audit` ile temel çizgi güncellenir.
 - Bir bulgu giderilince [[BACKLOG]] satırı `Durum: giderildi (tarih, sürüm)` olur; silinmez, ay sonunda arşive düşer.
 - Yeni tarama kuralı = `scripts/audit-scan.mjs` içine `rule(...)` satırı; bu dosyadaki tabloyu güncelle.
+- **Gürültü azaltma (14.12.2026):** `PERF-LS-WRITE` yalnız sık tetiklenen yolda (effect/işaretçi/giriş/kaydırma, yakında zamanlayıcı yok), `PERF-SYNC-FS` `existsSync` hariç; `SEC-OPENEXT` dosyada `safeHttpsUrl` yoksa, `SEC-IPC-NOEVT` `ipc-guard` kurulu değilse bildirir. Düşük performans bulgusu 116 → 66.
+- **Doğrulanmış yanlış pozitif** (14.12.2026): kodda elle doğrulanan bulgu `audit-scan.mjs` içindeki `VERIFIED` listesine `{ id, file, on, why }` ile eklenir; gizlenmez, raporun "Doğrulanmış yanlış pozitifler" bölümünde gerekçesiyle durur ve sayıma girmez. Aynı dosyada başka kural yine görünür. Gerekçesiz giriş eklenmez.
 - Rapor değer/sır içermez, yalnız `dosya:satır` verir. Gerçek üye verisi ile çalışma ([[security-kvkk]]).
+
+## Açık yönler
+- `App.tsx` (~2980 satır) bölünmeye devam: sıradaki adaylar oturum kalıcılığı + kapanış denetimi (`persistSession`, `restoreSession`, ~140 satır; ~20 durum/ref'e bağlı, arayüz çalıştırılarak doğrulanmalı) ve `menusRaw` (~180 satır). Kural: her adımda `tsc` + tam test + elle açılış denemesi.
+- Açılış sözlüklerini dile göre bölmek (7/8 kullanılmıyor, ~100 KB gzip) ayrı iş: sözlük biçimi anahtar→dil olduğundan tip ve çağrı yerleri değişir.
 
 ## Derin tarama nasıl yapılır
 1. Güvenlik: IPC yol doğrulama, komut enjeksiyonu, BrowserWindow ayarları, CSP, preload yüzeyi, token saklama, güncelleme bütünlüğü, VSIX zip-slip, Preview sandbox, sync sunucusu kimlik doğrulaması, AI'ya giden veri (KVKK).
@@ -38,7 +44,8 @@ type: aksiyon
 - **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `audit.test.cjs`, `obsidian.test.cjs`
 - **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **İlgili kararlar (tahmini):** [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#14.12.2026 — CodeQL HTML yorum temizleme regex yerine tarayıcıyla (`stripHtmlComments`)|14.12.2026 — CodeQL: HTML yorum temizleme regex yerine …]] · [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → aksiyon ba…]] · [[DECISIONS#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki belge y…]] · [[karar-2026-12#06.12.2026 — Performans ölçümü ve sertleştirme paketi|06.12.2026 — Performans ölçümü ve sertleştirme paketi]]
+- **Açık işler:** [[20261214-120532-performans-butunluk-turu-8a5d|14.12.2026 · performans-butunluk-turu]]: App.tsx bölmeye devam (oturum kalıcılığı, menusRaw; arayüz çalıştırılarak doğrulanmalı); …
+- **İlgili kararlar (tahmini):** [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#14.12.2026 — CodeQL HTML yorum temizleme regex yerine tarayıcıyla (`stripHtmlComments`)|14.12.2026 — CodeQL: HTML yorum temizleme regex yerine …]] · [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → aksiyon ba…]] · [[DECISIONS#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki belge y…]]
 - **Son sürümler (tahmini):** [[v1.26.0]] · [[v1.7.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

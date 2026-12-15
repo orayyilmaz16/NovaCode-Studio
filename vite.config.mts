@@ -43,7 +43,10 @@ export default defineConfig({
         manualChunks(id: string) {
           const i18n = /[\/]src[\/]i18n[\/](uiTextTheme|uiTextAi)\.ts$/.exec(id);
           if (i18n) return 'i18n-' + i18n[1].replace('uiText', '').toLowerCase();
-          if (/[\/]src[\/]i18n[\/]/.test(id)) return 'i18n';
+          // Açılışta gereken sözlükler (App.tsx statik içe aktarır) tek parçada; geri kalanı (Agent Window, MCP, bağlayıcılar, özelleştirmeler, alışkanlıklar)
+          // yalnız ilgili gecikmeli ekran açılınca iner. Hepsini tek parçaya koymak açılışta ~250 KB gereksiz gzip indiriyordu.
+          if (/[\/]src[\/]i18n[\/](uiText|uiTextDev|uiTextRemote|uiTextScm|uiTextComp)\.ts$/.test(id)) return 'i18n';
+          if (/[\/]src[\/]i18n[\/]/.test(id)) return 'i18n-later';
           if (!id.includes('node_modules')) return undefined;
           if (/node_modules\/(yjs|lib0|y-protocols|y-websocket|y-monaco)\//.test(id)) return 'collab-vendor';
           if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react-vendor';
