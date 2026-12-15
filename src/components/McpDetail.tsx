@@ -140,7 +140,6 @@ export const McpDetail: React.FC<{ s: McpServerInfo }> = ({ s }) => {
               <Row i={6} label={tk('mxLblSource')} value={user ? tk('mcpSrcUser') : tk('mcpSrcWs')} hint={tk(`mxSrc_${s.source}`)} />
               <Row i={7} label={tk('mxLblTarget')} value={<code className="break-all text-[12px]">{s.target}</code>} />
               <Row i={8} label={tk('mxLblServer')} value={s.info ? `${s.info.name} ${s.info.version}` : undefined} />
-              {s.info?.account && <Row i={9} label={tk('mxLblAccount')} value={<span dir="ltr">{s.info.account}</span>} hint={tk('mxAccountHint')} />}
               <Row i={9} label={tk('mxLblProtocol')} value={s.info?.protocol || undefined} hint={s.info?.protocol ? tk('mxProtoHint') : undefined} />
               {(s.attempt > 0 || s.state === 'error') && <Row i={10} label={tk('mxLblRetry')} value={`${s.attempt}/5`} hint={tk('mxRetryHint')} />}
               {s.state === 'starting' && s.stage && <Row i={10} label={tk('mxLblStage')} value={tk(`mxStage_${s.stage}`)} />}

@@ -55,6 +55,10 @@ import { useCollabToken } from './services/useCollabToken';
 import { getCollabRoomId } from './services/collabRoom';
 import { loadSettings } from './services/settings';
 import { useGithubAuth } from './services/useGithubAuth';
+import { useConsoleLogs } from './services/useConsoleLogs';
+import { useWindowLayout } from './services/useWindowLayout';
+import { useBackgroundUpdates } from './services/useBackgroundUpdates';
+import { useUsageTracking } from './services/useUsageTracking';
 import { McpActivityIcon, useMcpTip } from './components/McpActivity';
 import { mcpAvailable } from './services/mcpStore';
 const SearchPanel = lazy(() => import('./components/SearchPanel').then((m) => ({ default: m.SearchPanel })));
@@ -83,7 +87,7 @@ import './i18n/uiTextRemote'; // uzak sunucu (SSH) metinleri (menü, komut ve du
 import { getDebugState, initDebug, isDebuggable, resumeDebug, setLocationHandler, startDebug, stepInto, stepOut, stepOver, stopDebug, subscribeDebug } from './services/debugStore';
 import { UpdateDialog, UpdateIndicator } from './components/UpdateDialog';
 import { checkForUpdates } from './services/updateService';
-import { BUILTIN_THEMES, autoUpdateExtensions, listExtThemes, useExtensions } from './services/extensionsService';
+import { BUILTIN_THEMES, listExtThemes, useExtensions } from './services/extensionsService';
 import { sendTerminal, sendTerminalWhenReady, runCommandFor } from './services/terminalBridge';
 import { baseName, languageFromName, languageLabel } from './services/lang';
 import { LayoutMenu } from './components/LayoutMenu';
@@ -92,14 +96,14 @@ import { splitInto, moveToGroup, removeFromGroup, selectInGroup, focusGroup, nor
 import { getBindings, getOverrides, subscribeBindings, commandForEvent, comboFromEvent, shadowedEditorDefaults, remapShortcutLabel, getCommand } from './services/keybindings';
 import { t, getUiLang } from './i18n/uiText';
 import { previewKind } from './services/previewKind';
-import type { FileItem, ConsoleLog, GitStatus } from './types';
+import type { FileItem, GitStatus } from './types';
 import type { PickerMode } from './components/BranchPicker';
 import { normPath } from './services/problems';
 import './i18n/uiTextScm';
 import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta gerekir)
 import { LazyPanel } from './components/ErrorBoundary';
 import { UnsavedDialog, RestoreSessionDialog, AnalyticsConsentDialog, type UnsavedChoice } from './components/AppDialogs';
-import { track, langEvent, useAnalytics } from './services/analytics';
+import { track } from './services/analytics';
 import { timeAgo } from './services/timeAgo';
 import { StatusProblems, StatusCursor, StatusCompletion, StatusLsp, StatusFormatter } from './components/StatusCursor';
 import { useEvent } from './services/useEvent';
@@ -137,8 +141,6 @@ const setNodeContent = (items: FileItem[], id: string, content: string): FileIte
 const useDebugStatus = () => useSyncExternalStore(subscribeDebug, () => getDebugState().status, () => getDebugState().status);
 // Ayar anahtar grupları (P-13): modül düzeyinde sabit; useSettingsEffect bu dizilere göre yeniden kurulur.
 const LOCAL_HISTORY_KEYS = ['localHistory', 'localHistoryMax'] as const;
-const EXT_UPDATE_KEYS = ['extAutoUpdate'] as const;
-const UPDATE_CHECK_KEYS = ['updateAutoCheck', 'updateAutoDownload'] as const;
 const AUTOSAVE_KEYS = ['autoSave', 'autoSaveDelay'] as const;
 const AUTOSAVE_MODE_KEYS = ['autoSave'] as const;
 
@@ -241,30 +243,8 @@ export function App() {
   const [sidebarWidth, setSidebarWidth] = useState(() => loadStoredNumber('nova.sidebarWidth', 256));
   const [terminalHeight, setTerminalHeight] = useState(() => loadStoredNumber('nova.terminalHeight', 208));
   const [previewWidth, setPreviewWidth] = useState(() => loadStoredNumber('nova.previewWidth', 560));
-  // Pencere genişliği: dar ekranda paneller editörü ezmesin (sağ paneller üstüne biner, kenar çubuğu daralır)
-  const [vw, setVw] = useState(() => window.innerWidth);
-  // Tam ekran/büyütülmüş değilse (pencereli/sekme görünümü) üst çubuk kompakt olur: <html data-win="windowed"> (style.css)
-  const markWindowed = () => {
-    const windowed = !document.fullscreenElement && window.outerWidth < window.screen.availWidth - 8;
-    document.documentElement.dataset.win = windowed ? 'windowed' : 'full';
-    setWindowed((cur) => (cur === windowed ? cur : windowed));
-  };
-  const [windowed, setWindowed] = useState(() => window.outerWidth < window.screen.availWidth - 8);
-  useEffect(markWindowed, []); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    let raf = 0;
-    const on = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        setVw((cur) => (cur === window.innerWidth ? cur : window.innerWidth));
-        markWindowed();
-      });
-    };
-    window.addEventListener('resize', on);
-    document.addEventListener('fullscreenchange', on);
-    return () => { window.removeEventListener('resize', on); document.removeEventListener('fullscreenchange', on); if (raf) cancelAnimationFrame(raf); };
-  }, []);
+  // Pencere genişliği ve pencereli görünüm: useWindowLayout (src/services/useWindowLayout.ts)
+  const { vw, windowed } = useWindowLayout();
   const compactMenu = vw < 1340 || windowed; // dar pencerede menü başlıkları tek "Menü" düğmesine toplanır
   // Telefon/dar tablet: kenar çubuğu editörü ezmez, üstüne biner (sağ paneller gibi); dışına dokunmak veya dosya seçmek kapatır
   const compactLeft = vw < 760;
@@ -351,47 +331,12 @@ export function App() {
   }, []);
   const collabUrlValid = /^(wss:\/\/|ws:\/\/(localhost|127\.0\.0\.1)[:/])/.test(collabUrl.trim());
 
-  // Terminal Logları (en çok 500 satır; yoğun yazımda kare başına tek güncelleme: P-12)
-  const [logs, setLogs] = useState<ConsoleLog[]>(() => [
-    {
-      id: '0',
-      type: 'info',
-      text: t('appBootLog').replace('{v}', __APP_VERSION__),
-      time: new Date().toLocaleTimeString()
-    }
-  ]);
-  const logBuf = useRef<ConsoleLog[]>([]);
-  const logRaf = useRef(0);
-  const logSeq = useRef(0);
-  const pushLog = (type: ConsoleLog['type'], text: string) => {
-    logBuf.current.push({ id: `${Date.now()}-${++logSeq.current}`, type, text, time: new Date().toLocaleTimeString() });
-    if (logRaf.current) return;
-    logRaf.current = requestAnimationFrame(() => {
-      logRaf.current = 0;
-      const batch = logBuf.current;
-      logBuf.current = [];
-      setLogs((prev) => [...prev, ...batch].slice(-500));
-    });
-  };
+  // Terminal Logları + iframe konsol iletileri: useConsoleLogs (src/services/useConsoleLogs.ts)
+  const { logs, setLogs, pushLog } = useConsoleLogs();
 
   const [sidebarVisible, setSidebarVisible] = useState(() => window.innerWidth >= 760); // telefonda kapalı başlar (üstüne biner)
   const sbInitial = useRef(true);
   const { auth, ready: authReady } = useGithubAuth();
-
-  // Iframe console dinleyicisi: yalnız sayfadaki bir iframe'den gelen iletiler kabul edilir (S-28)
-  useEffect(() => {
-    const handleMessage = (event: MessageEvent) => {
-      if (event.data?.type !== 'CONSOLE_LOG') return;
-      if (!event.source || event.source === window) return;
-      const fromFrame = Array.from(document.querySelectorAll('iframe')).some((f) => f.contentWindow === event.source);
-      if (!fromFrame) return;
-      const level = ['log', 'info', 'warn', 'error'].includes(event.data.level) ? event.data.level : 'log';
-      pushLog(level, String(event.data.message ?? '').slice(0, 2000));
-    };
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // Gerçek Zamanlı Disk Değişikliği Dinleyicisi (File Watcher)
   // Ağaç yenilemesi birleştirilir (B-11): bir okuma sürerken gelen olaylar tek bir ek okumaya indirilir, eski sonuç yeniyi ezmez.
@@ -583,14 +528,8 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [showSettings, palette, updateDlg]);
 
-  // Eklentileri açılıştan kısa süre sonra ve 6 saatte bir sessizce güncelle (ayar: extAutoUpdate)
-  useSettingsEffect(EXT_UPDATE_KEYS, (s) => {
-    if (!window.electronAPI?.ext || s.extAutoUpdate === false) return;
-    const run = () => void autoUpdateExtensions();
-    const first = window.setTimeout(run, 12000);
-    const every = window.setInterval(run, 6 * 60 * 60 * 1000);
-    return () => { window.clearTimeout(first); window.clearInterval(every); };
-  });
+  // Eklenti ve uygulama güncellemelerinin sessiz denetimi: useBackgroundUpdates
+  useBackgroundUpdates();
 
   // Terminal çıktısında yakalanan yerel sunucu adresi (http://localhost:PORT): önizleme panelinde tek tıkla açılır
   useEffect(() => {
@@ -598,15 +537,6 @@ export function App() {
     window.addEventListener('nova:localhost', on);
     return () => window.removeEventListener('nova:localhost', on);
   }, []);
-
-  // Güncelleme: açılıştan kısa süre sonra ve 6 saatte bir sessizce denetle (ayar açıksa; indirme yalnız ayarla otomatik)
-  useSettingsEffect(UPDATE_CHECK_KEYS, (s) => {
-    if (!window.electronAPI?.update || s.updateAutoCheck === false) return;
-    const run = () => void checkForUpdates(s.updateAutoDownload === true);
-    const first = window.setTimeout(run, 8000);
-    const every = window.setInterval(run, 6 * 60 * 60 * 1000);
-    return () => { window.clearTimeout(first); window.clearInterval(every); };
-  });
 
   // Kısayol tuşları. Dinleyici tek sefer kurulur; her render'da güncel işleyiciye yönlenir.
   // Hata ayıklama: durum deposu, kesme noktaları çalışma klasörüne göre yüklenir; durunca dosya ve satır açılır
@@ -2039,22 +1969,11 @@ export function App() {
   gitRepoRef.current = gitStatus.isRepo;
 
   const uiLang = getUiLang();
-  // Anonim kullanım sayacı: rıza ayarı ana sürece eşitlenir, ilk açılışta tek seferlik soru (docs/brain/actions/analytics.md)
-  const analytics = useAnalytics(analyticsEnabled, uiLang);
-  useEffect(() => { if (sidebarVisible && activeSidebarTab !== 'mcp') track(('panel_' + activeSidebarTab) as Parameters<typeof track>[0]); }, [activeSidebarTab, sidebarVisible]); // 'mcp' izinli analitik olayı değildir: sayılmaz
-  useEffect(() => { if (showBottomTerminal) track('panel_terminal'); }, [showBottomTerminal]);
-  useEffect(() => { if (showSettings) track('panel_settings'); }, [showSettings]);
-  // Dil dağılımı: aktif dosya değişince yalnız dilin kimliği sayılır (içerik/ad/yol yok)
-  const analyticsFileId = activeFile?.id;
-  const analyticsFileLang = activeFile?.language;
-  useEffect(() => { if (analyticsFileId && analyticsFileLang) track(langEvent(analyticsFileLang)); }, [analyticsFileId]); // eslint-disable-line react-hooks/exhaustive-deps
-  // GitHub oturumu: yalnız giriş/çıkış GEÇİŞİ sayılır (hesap adı yok; açılışta kayıtlı oturumun yüklenmesi giriş sayılmaz)
-  const prevGhConnected = useRef<boolean | null>(null);
-  useEffect(() => {
-    if (!authReady) return;
-    if (prevGhConnected.current !== null && prevGhConnected.current !== auth.connected) track(auth.connected ? 'github_login' : 'github_logout');
-    prevGhConnected.current = auth.connected;
-  }, [authReady, auth.connected]);
+  // Anonim kullanım sayacı (rıza ayarı, panel/dil/GitHub geçiş olayları): useUsageTracking (docs/brain/actions/analytics.md)
+  const analytics = useUsageTracking({
+    enabled: analyticsEnabled, uiLang: getUiLang(), sidebarVisible, activeSidebarTab, showBottomTerminal, showSettings,
+    activeFileId: activeFile?.id, activeFileLanguage: activeFile?.language, githubConnected: auth.connected, githubReady: authReady
+  });
   const hasFile = !!activeFile;
   const hasRoot = !!currentRootPath;
   const dbgIdle = dbgStatus === 'idle';

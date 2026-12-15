@@ -5,6 +5,7 @@
 // değişirse güven sıfırlanır. Alt süreç ortamı süzülür (yalnız gerekli değişkenler + sunucuya açıkça verilenler). Günlükler gizli değerlerden
 // temizlenir. Ayrıntı: docs/brain/actions/mcp.md
 const fs = require('fs');
+const { safeHttpsUrl } = require('../security/external-url.cjs');
 const path = require('path');
 const crypto = require('crypto');
 const { EventEmitter } = require('events');
@@ -363,8 +364,9 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleV
   ipcMain.handle('mcp:openTokenPage', async (_e, url) => {
     if (!isTokenPage(url)) return { ok: false };
     try {
-      if (new URL(url).protocol !== 'https:') return { ok: false };
-      await require('electron').shell.openExternal(url);
+      const safe = safeHttpsUrl(url);
+      if (!safe) return { ok: false };
+      await require('electron').shell.openExternal(safe);
       return { ok: true };
     } catch { return { ok: false }; }
   });

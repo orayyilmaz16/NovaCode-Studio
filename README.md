@@ -11,7 +11,7 @@ Yerel yapay zekâ destekli, VS Code çizgisinde modern bir kod editörü. **Masa
 Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/orayyilmaz16/NovaCode-Studio/releases/latest)**. Sürüm notları Türkçe ve İngilizce yazılır.
 
 <!-- latest:start -->
-Şu anki sürüm: **v1.26.1** · [sürüm notları](release-notes/v1.26.1.md)
+Şu anki sürüm: **v1.26.2** · [sürüm notları](release-notes/v1.26.2.md)
 <!-- latest:end -->
 
 | İşletim sistemi | Dosya |
@@ -30,7 +30,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 - **İstemci:** yerel (stdio) veya uzak (Streamable HTTP / eski SSE) MCP sunucularına bağlanır; araçları yapay zekâ ajanına `mcp__<sunucu>__<araç>` adıyla verir. Kaynaklar (URI şablonlu ve canlı izlemeli) ve istemler de desteklenir. Yapılandırma VS Code biçimindedir: kullanıcı `mcp.json`, proje `.vscode/mcp.json` ve `.mcp.json`.
 - **Onay ve geri alma:** Ajanın değiştiren MCP araç çağrıları onaylıdır; istersen "bu oturumda bu araca izin ver" seçebilirsin (yalnız o sohbet ve o araç, bellekte, yıkıcı araçlarda yok, geri alınabilir). Bağlanma iptal edilebilir, sunucu kaldırma 8 saniye içinde geri alınır, bağlı bağlayıcıda "Bağlantıyı test et" vardır.
 - **Hızlı kenar çubuğu:** Etkinlik çubuğundaki MCP simgesi sunucu durumunu, tek tıkla başlat/durdur/güven/giriş eylemlerini ve araç listesini gösterir. Her sunucu logosuyla görünür; açınca sorunun nedeni ve ne yapılacağı (komut bulunamadı, belirteç reddedildi, özel ağ engeli…), sunucu sürümü, bağlantı, maskelenmiş komut/adres, araç/kaynak/istem sayıları, günlük ve bağlantı testi gelir. Sohbette `/` araçları sunucuya göre gruplar, `@` eklentileri (MCP sunucuları) listeler. Rozet, ilgi bekleyen veya çalışan sunucu sayısıdır. Görünüm menüsünde ve komut paletinde de vardır. Ayrıntılı yönetim: Ayarlar → MCP.
-- **Sunucu ayrıntı paneli:** Ayarlar → MCP'de sunucu satırı kayarak açılır; Genel, Araçlar (salt okunur / onay ister / geri alınamaz rozetli), Kaynaklar, İstemler, Güvenlik ve Günlük sekmeleri her alanı açıklar. Güvenlik sekmesi güveni, kimlik doğrulamayı ve verinin yerel programa mı uzak adrese mi (yurt dışı olabilir) gittiğini gösterir. Sunucu salt okunur bir "ben kimim" aracı (`get_me`, `whoami`) sunuyorsa Genel sekmesinde **bağlı hesap** (yalnız kullanıcı adı) görünür; bağlanınca bir kez okunur, yalnız bellekte tutulur, kaydedilmez ve yapay zekâya gönderilmez. Yeni veri akışı yoktur; her şey cihazda gösterilir.
+- **Sunucu ayrıntı paneli:** Ayarlar → MCP'de sunucu satırı kayarak açılır; Genel, Araçlar (salt okunur / onay ister / geri alınamaz rozetli), Kaynaklar, İstemler, Güvenlik ve Günlük sekmeleri her alanı açıklar. Güvenlik sekmesi güveni, kimlik doğrulamayı ve verinin yerel programa mı uzak adrese mi (yurt dışı olabilir) gittiğini gösterir. Yeni veri akışı yoktur; her şey cihazda gösterilir.
 - **Güven ve onay:** Proje sunucusu sen güvenmeden çalışmaz; komut veya adres değişirse güven düşer. Salt-okunur olmayan her araç çağrısı onayına bağlıdır. Alt sürece ana sürecin sırları geçmez, günlükler gizli değerlerden temizlenir.
 - **Uzak sunucu girişi:** OAuth 2.1 (PKCE) ve cihaz kodu. Tarayıcı kendiliğinden açılmaz, yalnız "Giriş yap"a basınca açılır. Token'lar işletim sistemi şifrelemesiyle saklanır.
 - **Varsayılan kapalı, sunucu başına açılan yetenekler:** sampling (yerel modelden yanıt, her istek onaylı) ve elicitation (sunucunun sana form göstermesi; parola/anahtar alanları reddedilir).

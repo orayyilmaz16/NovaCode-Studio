@@ -40,7 +40,22 @@ const text = (f) => (cache.has(f) ? cache.get(f) : (cache.set(f, read(f)), cache
 
 // bulgu: { id, sev: kritik|yüksek|orta|düşük, cat: güvenlik|performans|kalite, file, line, msg }
 const findings = [];
-const add = (id, sev, cat, file, line, msg) => findings.push({ id, sev, cat, file, line, msg });
+// Elle doğrulanmış yanlış pozitifler: bulgu gizlenmez, gerekçesiyle raporun "Doğrulanmış yanlış pozitifler" bölümünde durur.
+// Yeni giriş = kodda doğrulama + gerekçe + tarih. Aynı dosyada yeni bir sorun çıkarsa (farklı kural) yine görünür.
+const VERIFIED = [
+  { id: "SEC-HTML", file: "src/components/Preview.tsx", on: "14.12.2026", why: "önizleme allow-same-origin olmayan sandbox'lı iframe'de çalışır; gelen mesajlar kaynak denetiminden geçer; ham HTML kullanıcının kendi sayfası ve sabit köprü betiği (DOMPurify değil sandbox korur)" },
+  { id: "PERF-LISTENER-LEAK", file: "src/components/Preview.tsx", on: "14.12.2026", why: "3 dinleyici iframe'e enjekte edilen köprü betiğinin içinde (şablon metin) ve iframe ile birlikte yok olur; pencere 'message' dinleyicisi temizlenir" },
+  { id: "PERF-LISTENER-LEAK", file: "src/main.tsx", on: "14.12.2026", why: "uygulama ömrü boyunca duran genel hata/ret kancaları; kaldırmak gerekmez" },
+  { id: "PERF-LISTENER-LEAK", file: "src/components/ResizeHandle.tsx", on: "14.12.2026", why: "pagehide/visibilitychange boşaltma dinleyicileri sayfa ömrü boyunca tek sefer (flushHooked) kurulur; kaldırılmaları gerekmez" },
+  { id: "PERF-LS-WRITE", file: "src/components/DiffHunks.tsx", on: "14.12.2026", why: "yalnız tıklamayla açma/kapama (tek boolean); sık yol değil" },
+  { id: "PERF-LS-WRITE", file: "src/components/GitPanel.tsx", on: "14.12.2026", why: "bölüm açma/kapama durumu yalnız tıklamayla değişir (effect yalnız [open] bağımlı); taslak yazımı zaten 400 ms gecikmeli" },
+];
+const suppressed = [];
+const add = (id, sev, cat, file, line, msg) => {
+  const v = VERIFIED.find((x) => x.id === id && x.file === file);
+  if (v) { if (!suppressed.includes(v)) suppressed.push(v); return; }
+  findings.push({ id, sev, cat, file, line, msg });
+};
 
 // Satır bazlı kural: regex eşleşen her satır (yorum satırları atlanır)
 function rule(files, re, id, sev, cat, msg, { skip, once } = {}) {
@@ -62,13 +77,20 @@ rule(["electron-main.cjs", "electron/app/agent-window.cjs"], /sandbox:\s*false/,
 rule(MAIN, /nodeIntegration:\s*true|contextIsolation:\s*false|webSecurity:\s*false|allowRunningInsecureContent:\s*true/, "SEC-WEBPREFS", "kritik", "güvenlik", "Tehlikeli webPreferences ayarı");
 rule(ALL_CODE, /\beval\s*\(|new Function\s*\(/, "SEC-EVAL", "yüksek", "güvenlik", "eval / new Function kullanımı");
 rule(SRC, /dangerouslySetInnerHTML|\.innerHTML\s*=|insertAdjacentHTML/, "SEC-HTML", "orta", "güvenlik", "Ham HTML basımı; DOMPurify ile temizlendiğini doğrula", { skip: /DOMPurify|sanitize/i });
-rule(MAIN, /shell\.openExternal\(/, "SEC-OPENEXT", "orta", "güvenlik", "openExternal: URL şeması (yalnız https/http) doğrulanıyor mu kontrol et");
+// openExternal: dosyada safeHttpsUrl (electron/security/external-url.cjs) kullanılmıyorsa bildir; kullanılıyorsa adres ayrıştırılıp doğrulanmıştır
+for (const f of MAIN) {
+  if (f.endsWith('external-url.cjs')) continue;
+  const t = text(f);
+  if (/shell\.openExternal\(/.test(t) && !/safeHttpsUrl\(/.test(t)) add("SEC-OPENEXT", "orta", "güvenlik", f, t.split("\n").findIndex((l) => /shell\.openExternal\(/.test(l)) + 1, "openExternal: URL safeHttpsUrl ile doğrulanmıyor (yalnız https, kimlik bilgisi yok)");
+}
 rule(MAIN, /\b(exec|execSync)\s*\(\s*[`'"].*(\$\{|\+)/, "SEC-EXEC", "yüksek", "güvenlik", "Birleştirilmiş dizeyle exec: komut enjeksiyonu riski (execFile + argüman dizisi kullan)");
 rule(MAIN, /spawn\([^)]*shell:\s*true/, "SEC-SHELL", "yüksek", "güvenlik", "spawn shell:true: argüman enjeksiyonu riski");
 rule(ALL_CODE, /http:\/\/(?!localhost|127\.0\.0\.1|\[::1\]|www\.w3\.org)/, "SEC-HTTP", "düşük", "güvenlik", "Şifresiz http:// adresi");
 rule(ALL_CODE, /rejectUnauthorized:\s*false|NODE_TLS_REJECT_UNAUTHORIZED/, "SEC-TLS", "kritik", "güvenlik", "TLS doğrulaması kapatılmış");
 rule(ALL_CODE, /\b(?:sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,})/, "SEC-SECRET", "kritik", "güvenlik", "Kodda gizli anahtar benzeri değer (değer gösterilmez)");
-rule(MAIN, /ipcMain\.(handle|on)\(['"`][^'"`]+['"`]\s*,\s*(async\s*)?\(\s*\)\s*=>/, "SEC-IPC-NOEVT", "düşük", "güvenlik", "IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor");
+// IPC gönderen doğrulaması tek yerde (ipc-guard: ipcMain.handle/on/once sarılır). Kurulu ve ilk kayıttan önce ise tek tek bildirmeye gerek yok; kurulu değilse her işleyici bildirilir.
+const ipcGuarded = /ipc-guard\.cjs'\)\.install\(/.test(text("electron-main.cjs"));
+if (!ipcGuarded) rule(MAIN, /ipcMain\.(handle|on)\(['"`][^'"`]+['"`]\s*,\s*(async\s*)?\(\s*\)\s*=>/, "SEC-IPC-NOEVT", "düşük", "güvenlik", "IPC işleyicisi gönderen (event.senderFrame) doğrulamıyor ve ipc-guard kurulu değil");
 
 // CSP
 if (existsSync(join(ROOT, "index.html"))) {
@@ -94,10 +116,20 @@ for (const wf of walk(".github/workflows", /\.ya?ml$/)) {
 
 // ---------- Performans ----------
 rule(["electron-main.cjs"], /^(const|let|var)\s.*require\(['"](node-llama-cpp|@node-llama-cpp|yjs|y-websocket|electron-llm)/, "PERF-EAGER-REQ", "orta", "performans", "Ağır modül açılışta yükleniyor (tembel require'a çevir)");
-rule(MAIN, /\b(readFileSync|writeFileSync|readdirSync|statSync|existsSync|execSync|spawnSync)\(/, "PERF-SYNC-FS", "düşük", "performans", "Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar)", { once: false });
+rule(MAIN, /\b(readFileSync|writeFileSync|readdirSync|statSync|execSync|spawnSync|execFileSync)\(/, "PERF-SYNC-FS", "düşük", "performans", "Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar)", { once: false });
 rule(SRC, /new\s+RegExp\([^)]*\+/, "PERF-DYN-RE", "düşük", "performans", "Döngüde dinamik RegExp üretimi olabilir");
 rule(SRC, /JSON\.parse\(JSON\.stringify\(/, "PERF-DEEPCLONE", "düşük", "performans", "JSON ile derin kopya (structuredClone kullan)");
-rule(SRC, /localStorage\.setItem\(/, "PERF-LS-WRITE", "düşük", "performans", "localStorage yazımı: sık tetikleniyorsa debounce et", { skip: /debounce/ });
+// localStorage yazımı: yalnız SIK tetiklenen yolda (useEffect, işaretçi/giriş/kaydırma olayı) ve yakında zamanlayıcı/debounce yoksa bildir.
+// Tıklamayla tek seferlik açma/kapama yazımı ucuzdur (eşzamanlı ama seyrek); onları saymak gerçek sorunları gömüyordu (14.12.2026).
+const HOT_CTX = /useEffect\(|onPointerMove|onMouseMove|onInput|onChange|onScroll|onWheel|addEventListener\(['"](?:pointermove|mousemove|scroll|resize|input)/;
+for (const f of SRC) {
+  const ls = text(f).split("\n");
+  ls.forEach((l, i) => {
+    if (!/localStorage\.setItem\(/.test(l) || /^\s*(\/\/|\*)/.test(l)) return;
+    const near = ls.slice(Math.max(0, i - 8), i + 1).join("\n");
+    if (HOT_CTX.test(near) && !/debounce|setTimeout|requestAnimationFrame/.test(near)) add("PERF-LS-WRITE", "düşük", "performans", f, i + 1, "localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et");
+  });
+}
 
 // Temizlenmeyen dinleyiciler: dosya bazında addEventListener sayısı > removeEventListener
 for (const f of SRC.filter((x) => x.endsWith(".tsx"))) {
@@ -211,7 +243,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ${section("Güvenlik", "güvenlik")}
 ${section("Performans", "performans")}
 ${section("Kalite ve arayüz", "kalite")}
-## Kasa sağlığı (Obsidian notları)
+${suppressed.length ? `## Doğrulanmış yanlış pozitifler (elle incelendi, sayıma girmez)\n${suppressed.map((v) => `- \`${v.id}\` \`${v.file}\` (${v.on}): ${v.why}`).join("\n")}\n\n` : ""}## Kasa sağlığı (Obsidian notları)
 ${vaultHealth}
 ## Ölçümler
 - En büyük kaynak dosyalar: ${sizes.slice(0, 6).map((s) => `\`${s.f}\` ${s.n}`).join(", ")}

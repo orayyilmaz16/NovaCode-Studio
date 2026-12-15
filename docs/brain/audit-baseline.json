@@ -12,16 +12,6 @@
    "sev": "orta"
   },
   {
-   "k": "PERF-LISTENER-LEAK|src/components/Preview.tsx",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
-   "k": "PERF-LISTENER-LEAK|src/main.tsx",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
    "k": "Q-I18N-HARD|src/App.tsx",
    "n": 1,
    "sev": "orta"
@@ -57,31 +47,6 @@
    "sev": "orta"
   },
   {
-   "k": "SEC-HTML|src/components/Preview.tsx",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
-   "k": "SEC-OPENEXT|electron-main.cjs",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
-   "k": "SEC-OPENEXT|electron/app/update.cjs",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
-   "k": "SEC-OPENEXT|electron/git/github.cjs",
-   "n": 2,
-   "sev": "orta"
-  },
-  {
-   "k": "SEC-OPENEXT|electron/mcp/mcp.cjs",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
    "k": "PERF-DYN-RE|src/components/Preview.tsx",
    "n": 1,
    "sev": "düşük"
@@ -92,153 +57,13 @@
    "sev": "düşük"
   },
   {
-   "k": "PERF-LS-WRITE|src/components/AgentFileView.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/AgentGithub.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/AgentWindow.tsx",
-   "n": 2,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/ChatSessions.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/ConnectorsWindow.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/DiffHunks.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/GithubAccount.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/GitPanel.tsx",
-   "n": 3,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/RailSection.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/ResizableBody.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/ResizeHandle.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/SearchPanel.tsx",
-   "n": 2,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/components/SidebarSection.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/agentAutomations.ts",
-   "n": 2,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/agentGithubOpen.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/agentTerminals.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/aiClient.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/chatPrefs.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/collabRoom.ts",
-   "n": 3,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/debugAi.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/debugStore.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/keybindings.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/panelSections.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/session.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/settings.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/settingsNav.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/trustService.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-LS-WRITE|src/services/useResizableWidth.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
    "k": "PERF-SYNC-FS|electron/ai/ai-prompts.cjs",
    "n": 1,
    "sev": "düşük"
   },
   {
    "k": "PERF-SYNC-FS|electron/ai/ai-tools.cjs",
-   "n": 12,
+   "n": 9,
    "sev": "düşük"
   },
   {
@@ -248,7 +73,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/ai/whisper.cjs",
-   "n": 7,
+   "n": 5,
    "sev": "düşük"
   },
   {
@@ -283,12 +108,12 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/git/git.cjs",
-   "n": 3,
+   "n": 2,
    "sev": "düşük"
   },
   {
    "k": "PERF-SYNC-FS|electron/git/github.cjs",
-   "n": 5,
+   "n": 4,
    "sev": "düşük"
   },
   {
@@ -298,7 +123,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/mcp/mcp-store.cjs",
-   "n": 3,
+   "n": 2,
    "sev": "düşük"
   },
   {
@@ -323,7 +148,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/security/secrets.cjs",
-   "n": 5,
+   "n": 3,
    "sev": "düşük"
   },
   {
@@ -333,7 +158,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/terminal/pty.cjs",
-   "n": 6,
+   "n": 2,
    "sev": "düşük"
   },
   {
@@ -348,7 +173,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/workspace/fs-ipc.cjs",
-   "n": 2,
+   "n": 1,
    "sev": "düşük"
   },
   {
@@ -393,71 +218,6 @@
   },
   {
    "k": "SEC-HTTP|src/services/agentPaneUtils.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/ai/ai.cjs",
-   "n": 6,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/app/analytics.cjs",
-   "n": 3,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/app/update.cjs",
-   "n": 5,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/dev/testrun.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/git/github.cjs",
-   "n": 4,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/mcp/mcp-host.cjs",
-   "n": 2,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/mcp/mcp.cjs",
-   "n": 3,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/security/trust.cjs",
-   "n": 4,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/terminal/ports.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/terminal/pty.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/workspace/ext.cjs",
-   "n": 2,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/workspace/fs-ipc.cjs",
-   "n": 3,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-IPC-NOEVT|electron/workspace/search.cjs",
    "n": 1,
    "sev": "düşük"
   }
