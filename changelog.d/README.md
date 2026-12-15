@@ -26,7 +26,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 - [[20261214-120531-panel-boyutu-akici-1b70|improve · Daha akıcı panel boyutlandırma]] → [[terminal]] · [[explorer]] · [[docs/brain/actions/audit|audit]]
 - [[20261214-115834-dis-baglanti-dogrulama-5d88|fix · Dış bağlantılar]] → [[git-github]] · [[testing]] · [[docs/brain/actions/audit|audit]]
 - [[20261214-115834-acilis-dil-paketi-b96b|improve · Daha hızlı açılış]] → [[mcp]] · [[search-palette]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
-- [[20261214-102900-graph-gurultu-7d64|fix · Otomatik commit]] → [[obsidian]] · [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
