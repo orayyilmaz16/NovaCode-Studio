@@ -1,7 +1,7 @@
 <!-- Bu dosya scripts/audit-scan.mjs tarafından otomatik üretilir; elle düzenleme. -->
 # Denetim raporu (otomatik)
 
-Son tarama: 14.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da haftalık/her push'ta) · Derin/elle bulgular: [[BACKLOG]] · Kural: [[actions/audit|audit]]
+Son tarama: 15.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da haftalık/her push'ta) · Derin/elle bulgular: [[BACKLOG]] · Kural: [[actions/audit|audit]]
 
 ## Özet
 | Alan | Bulgu |
@@ -91,4 +91,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2979, `src/i18n/uiTextTheme.ts` 1413, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `src/components/SettingsPage.tsx` 1000, `src/components/AIAssistant.tsx` 967
-- Üretim paketi (dist varsa): toplam JS 6903 KB; en büyük: index-OTeF3bs0.js 330 KB, PtyView-B1DVU2by.js 328 KB, babel-D04THiSr.js 312 KB, babel-D3trObIe.js 311 KB
+- Üretim paketi (dist varsa): toplam JS 6906 KB; en büyük: index-Da7CpnlU.js 330 KB, PtyView-BudOEFHB.js 328 KB, babel-BXtJ2snD.js 312 KB, babel-CQhvk6aA.js 312 KB
