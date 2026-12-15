@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 15.12.2026 16:21 · auto/20261215-032522
+<!-- sig:c3JjL0FwcC50c3gsc3JjL3NlcnZpY2VzL2FwcE1l -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (2): `src/App.tsx`, `src/services/appMenus.ts`
+- Belge (8): `AGENT.md`, `changelog.d/README.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `durum.d/20261210-000006-eski-06-aaaa.md`, `durum.d/README.md`, `changelog.d/20261215-132053-menu-kurucu-tasima-b364.md`, `durum.d/20261215-132024-menu-kurucu-tasima-dc6f.md`
+- Durum: ✓ belgelendi
+
 ## 14.12.2026 15:11 · auto/20261214-103858
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24vYXBw -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/updates|updates]], [[actions/git-github|git-github]], [[actions/ui-design|ui-design]], [[actions/audit|audit]], [[actions/testing|testing]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (1): `src/components/AgentWindow.tsx`
 - Belge (2): `AGENT.md`, `CHANGELOG.md`
-- Durum: ✓ belgelendi
-
-## 10.12.2026 06:11 · auto/20261209-094923
-<!-- sig:ZWxlY3Ryb24vbWNwL21jcC5janMsc3JjL2NvbXBv -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (6): `electron/mcp/mcp.cjs`, `src/components/AgentWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/services/mcpSummary.ts`, `src/types.ts`, `src/components/McpBrandMark.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
 - Durum: ✓ belgelendi

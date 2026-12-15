@@ -115,7 +115,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2978 |
+| `src/App.tsx` | 2862 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 805 |
 
@@ -227,6 +227,7 @@
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
+| `src/services/appMenus.ts` | 156 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 119 |
