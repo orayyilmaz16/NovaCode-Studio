@@ -1,0 +1,1 @@
+- 15.12.2026: Tam performans denemesi: dosya işleme (3 koşu), paketli açılış (7 koşu), paket bütçesi hepsi bütçe içinde; açılışta gerileme yok (taban 697 ms, ölçülen 527–769 ms; 2 koşuda makine yükü gürültüsü). Açık: ölçüm yüksüz makinede (Chrome/VS Code kapalıyken) bir kez daha alınabilir. <!-- alan: performance -->
