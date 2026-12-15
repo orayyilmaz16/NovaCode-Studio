@@ -12,6 +12,8 @@ type: aksiyon
 Ölçmeden hızlandırma tahmindir. Bu aksiyon önce ölçer, sonra bütçeyle korur. Paket boyutu bütçesi ve 6 saatlik izleme [[monitoring]]'dedir; kod içi sezgisel tarama [[actions/audit|audit]]'tedir.
 
 ## Ölçüm
+- **Ölçüm 15.12.2026 (paketli, 7 koşu, makine %40 yük: Chrome + VS Code açık):** pencere hazır en iyi 527–769 ms (taban 697, tavan 2093), sayfa yükü 279–411 ms (tavan 1049), ertelenmiş modüller 107–122 ms, kapanış kancaları <2 ms; 2 koşuda sistem yükü yüzünden toplam süre 4–8 sn'ye çıktı (uygulama aşamaları aynı kaldı, gürültü). Dosya işleme (3 koşu): 10 MB okuma 22–25 ms, gezinme 36–112 ms, arama 218–270 ms (tavanlar 85/127/773). Paket bütçesi: ana JS 332 KB (gzip 102), açılış i18n 280 KB (gzip 99), CSS 201 KB; tüm parçalar bütçe içinde.
+
 | Ne | Nasıl | Çıktı |
 |---|---|---|
 | Açılış/kapanış aşamaları | `NOVA_PERF=1` ya da `--nova-perf`: `electron/app/perf.cjs` işaretleri (`main-start`, `app-ready`, `window-created`, `ready-to-show`, `did-finish-load`, `deferred-modules-done`, `will-quit`, `quit-hooks-done`) ve kapanış kancası başına süre (`quit:<ad>`) | `userData/perf-startup.json` (ya da `NOVA_PERF_FILE`) |
@@ -54,6 +56,7 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `perf.test.cjs`
+- **Açık işler:** [[20261215-133601-performans-denemesi-3ade|15.12.2026 · performans-denemesi]]: ölçüm yüksüz makinede (Chrome/VS Code kapalıyken) bir kez daha alınabilir.
 - **İlgili kararlar (tahmini):** [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]] · [[karar-2026-12#06.12.2026 — Performans ölçümü ve sertleştirme paketi|06.12.2026 — Performans ölçümü ve sertleştirme paketi]] · [[karar-2026-12#06.12.2026 — Git durum yenilemesi hız sınırı|06.12.2026 — Git durum yenilemesi hız sınırı]] · [[karar-2026-11#28.11.2026 ( 168 kapanış yöntemi; 163 sertifika beklemesi)|28.11.2026 (#168 kapanış yöntemi; #163 sertifika beklem…]]
 - **Son sürümler (tahmini):** [[v1.19.4]] · [[v1.4.2]]
 - **Harita:** [[MAP]]
