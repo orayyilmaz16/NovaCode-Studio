@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.27.2 - 16.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Performans ve güvenlik:** Karşılama sayfası ilgisiz durum değişimlerinde yeniden çizilmiyor (yeniden boyutlamada çizim yaklaşık yarıya indi). Denetime yerel sunucu path-injection kuralı, IPC girdi doğrulama raporu ve kararsız test geçmişi eklendi.
+
+### English
+#### Improvements
+- **Performance and security:** The welcome page no longer re-renders on unrelated state changes (resize rendering roughly halved). Added a local-server path-injection audit rule, an IPC input-validation report and flaky-test history.
+
 ## 1.27.1 - 16.12.2026
 <!-- level: patch -->
 ### Türkçe
