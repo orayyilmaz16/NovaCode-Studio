@@ -46,6 +46,6 @@ type: aksiyon
 - **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da se…
 - **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Denetim yanlış alarmları gerekçeyle işaretlendi, `ci-cd.md` bölündü|16.12.2026 — Denetim yanlış alarmları gerekçeyle işaret…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#14.12.2026 — CodeQL HTML yorum temizleme regex yerine tarayıcıyla (`stripHtmlComments`)|14.12.2026 — CodeQL: HTML yorum temizleme regex yerine …]] · [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → aksiyon ba…]]
-- **Son sürümler (tahmini):** [[v1.26.0]] · [[v1.7.0]]
+- **Son sürümler (tahmini):** [[v1.27.1]] · [[v1.26.0]] · [[v1.7.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
