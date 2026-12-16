@@ -1,0 +1,1 @@
+- 16.12.2026: Semgrep ruleset'te zorunlu kontrol oldu; auto-fix/auto-release/docker security.yml'i de tetikliyor. pr-review.yml hazır ama ANTHROPIC_API_KEY repo gizli anahtarı tanımsız (atlıyor). Açık: yok (otomatik doğrulandı 16.12.2026). <!-- alan: ci-cd, autopilot --> <!-- doğrula: içerir:.github/workflows/pr-review.yml=ANTHROPIC_API_KEY -->

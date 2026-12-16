@@ -92,4 +92,5 @@ jobs:
             --body "$(printf 'Closes #%s\n\nOtomatik düzeltici (deterministik, LLM yok) çözülmeyen [[bağlantı]]ları onardı. Yazım benzeri adlar en yakın dosyaya bağlandı; eşleşmeyenler düz metne çevrildi. Doğrulama: npm run brain:check geçti.\n\nBirleştirme insan işidir.' "$ISSUE")"
           # GITHUB_TOKEN ile açılan PR ve push, pull_request/push CI'ını tetiklemez; kaliteyi bu dalda elle koştur.
           gh workflow run ci-cd.yml --ref "$branch"
+          gh workflow run security.yml --ref "$branch" # Semgrep zorunlu kontrol: GITHUB_TOKEN PR'ında kendiliğinden başlamaz
           echo "PR ve CI tetiklendi: $branch"

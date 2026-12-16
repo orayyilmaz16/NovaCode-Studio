@@ -1,0 +1,60 @@
+name: PR otomatik kod incelemesi
+
+# Bilgi amaçlı ve ENGELLEMEZ: PR farkı Anthropic API'sine gönderilir, yalnız yüksek güvenli orta+ bulgular PR yorumu olur.
+# KVKK etkisi ve veri akışı: docs/brain/actions/ci-cd.md → "PR otomatik kod incelemesi". Anahtar (ANTHROPIC_API_KEY) tanımlı değilse hiçbir şey yapmaz.
+# Güvenlik: betik PR'ın değil TABAN dalın kopyasından çalışır (PR, anahtarı çalacak kod ekleyemesin); fork PR'ı ve Dependabot atlanır.
+on:
+  pull_request:
+    branches: ["main"]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Otomatik inceleme (bilgi)
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    continue-on-error: true
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Anahtar var mı?
+        id: key
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then echo "has=true" >> "$GITHUB_OUTPUT"; else echo "ANTHROPIC_API_KEY tanımlı değil: inceleme atlandı."; echo "has=false" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.key.outputs.has == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - if: steps.key.outputs.has == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: Farkı al, incele
+        if: steps.key.outputs.has == 'true'
+        run: |
+          gh pr diff "$PR" > "$RUNNER_TEMP/pr.diff"
+          rm -f "$RUNNER_TEMP/review.md"
+          node scripts/pr-review.mjs "$RUNNER_TEMP/pr.diff" "$RUNNER_TEMP/review.md"
+      - name: Yorumu yaz, güncelle ya da sil
+        if: steps.key.outputs.has == 'true'
+        run: |
+          cid=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --jq '.[] | select(.body | contains("<!-- nova-pr-review -->")) | .id' | tail -n 1)
+          if [ -s "$RUNNER_TEMP/review.md" ]; then
+            if [ -n "$cid" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$cid" -F "body=@$RUNNER_TEMP/review.md" > /dev/null
+            else gh pr comment "$PR" --body-file "$RUNNER_TEMP/review.md"; fi
+          elif [ -n "$cid" ]; then
+            gh api -X DELETE "repos/$REPO/issues/comments/$cid"
+          fi
