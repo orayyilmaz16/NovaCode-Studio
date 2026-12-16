@@ -100,6 +100,7 @@ Kaynak: `.github/repo-meta.json` (Türkçe açıklama, 16 konu etiketi, varsayı
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
 - **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`
 - **İzlediği kod:** `.github/workflows/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261216-114850-guvenlik-performans-turu-e304|16.12.2026 · guvenlik-performans-turu]]: bu dal main'e girince #461/#464/#462 issue'ları kendiliğinden kapanmalı, kapanmazsa bak.
 - **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.24.0]] · [[v1.17.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

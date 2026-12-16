@@ -80,8 +80,8 @@ jobs:
 
   osv-scanner:
     name: Açık taraması (OSV, package-lock)
-    # npm audit'in kaçırdığı kayıtları da (OSV.dev veri tabanı) tarar. İlk dönemde bilgilendirir (fail-on-vuln: false), sonuç Code scanning'e gider.
-    # Temiz taban oluşunca fail-on-vuln'u true yap (docs/brain/actions/performance.md § Güvenlik taraması).
+    # npm audit'in kaçırdığı kayıtları da (OSV.dev veri tabanı) tarar; sonuç Code scanning'e gider.
+    # Temiz taban oluştu (16.12.2026, 0 bulgu): bulgu varsa koşu kırılır (docs/brain/actions/performance.md § Güvenlik taraması).
     if: github.event_name == 'schedule' || github.event_name == 'push'
     permissions:
       actions: read
@@ -91,14 +91,13 @@ jobs:
     with:
       scan-args: |-
         --lockfile=package-lock.json
-      fail-on-vuln: false
+      fail-on-vuln: true
 
   semgrep:
     name: Statik kod taraması (Semgrep)
-    # Kural kayıtları indirilir; kodunuz ve sonuçlar Semgrep'e gönderilmez (--metrics=off). Bilgilendirir: bulgu temizlenince blokaj yapılır.
+    # Kural kayıtları indirilir; kodunuz ve sonuçlar Semgrep'e gönderilmez (--metrics=off). Temiz taban oluştu (16.12.2026, 0 bulgu): ERROR düzeyi bulgu koşuyu kırar.
     if: github.event_name == 'schedule' || github.event_name == 'push'
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

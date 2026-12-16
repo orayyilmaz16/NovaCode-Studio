@@ -332,7 +332,7 @@
 | Dosya | Satır |
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 255 |
+| `scripts/audit-scan.mjs` | 256 |
 | `scripts/auto-commit-lib.mjs` | 52 |
 | `scripts/auto-commit.mjs` | 261 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -473,6 +473,7 @@
 | `scripts/tests/search-smart.test.cjs` | 103 |
 | `scripts/tests/secrets.test.cjs` | 146 |
 | `scripts/tests/services.test.cjs` | 140 |
+| `scripts/tests/session-restore.test.cjs` | 128 |
 | `scripts/tests/settings-migrate.test.cjs` | 80 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 168 |

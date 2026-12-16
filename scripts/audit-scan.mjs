@@ -159,7 +159,8 @@ rule(SRC, /\bconsole\.(log|debug)\(/, "Q-CONSOLE", "düşük", "kalite", "Kalan 
 rule(SRC, /\btransition[^;]*\b\d{2,4}ms|animation[^;]*\b\d{2,4}ms/, "Q-HARDMS", "düşük", "kalite", "Sabit ms (CLAUDE.md kural 9: motion jetonları kullan)");
 
 // i18n: görünür sabit metin kuşkusu (JSX içinde düz Türkçe/İngilizce kelime)
-rule(SRC.filter((f) => f.endsWith(".tsx")), />\s*[A-ZÇĞİÖŞÜ][a-zçğıöşü]{3,}(\s+[a-zçğıöşü]+){0,4}\s*</, "Q-I18N-HARD", "orta", "kalite", "JSX içinde sabit metin olabilir (8 dil kuralı)", { skip: /t\(|\{/ });
+// skip: `=>` TypeScript tip satırlarını (`=> Promise<void>`), "Prettier" marka adını eler (16.12.2026: 8 yanlış alarm); `{` içeren JSX satırları zaten atlanır.
+rule(SRC.filter((f) => f.endsWith(".tsx")), />\s*[A-ZÇĞİÖŞÜ][a-zçğıöşü]{3,}(\s+[a-zçğıöşü]+){0,4}\s*</, "Q-I18N-HARD", "orta", "kalite", "JSX içinde sabit metin olabilir (8 dil kuralı)", { skip: /t\(|\{|=>|>Prettier</ });
 
 // Erişilebilirlik: etiketsiz simge düğmesi
 rule(SRC.filter((f) => f.endsWith(".tsx")), /<button(?![^>]*(aria-label|title))[^>]*>\s*<(svg|Icon|[A-Z]\w*Icon)/, "Q-A11Y-BTN", "orta", "kalite", "Etiketsiz simge düğmesi (aria-label/title yok)");

@@ -4,7 +4,7 @@ purpose: Sürekli denetim: güvenlik açıkları, performans kayıpları, hatala
 reads: [BRAIN, AUDIT, BACKLOG, security-kvkk]
 writes: [BACKLOG, DECISIONS, AGENT]
 watches: [scripts/audit-scan.mjs]
-enforcedBy: [scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs]
+enforcedBy: [scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs]
 triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "bugfix", "audit"]
 type: aksiyon
 ---
@@ -28,7 +28,7 @@ type: aksiyon
 - Rapor değer/sır içermez, yalnız `dosya:satır` verir. Gerçek üye verisi ile çalışma ([[security-kvkk]]).
 
 ## Açık yönler
-- `App.tsx` (2722 satır, 15.12.2026) bölünmeye devam: `menusRaw` + komut paleti `src/services/appMenus.ts` içine (`buildAppMenus`, `buildPaletteCommands`), oturum kalıcılığı `src/services/useSessionPersistence.ts` içine taşındı (gövde aynı; `tsc` + 121 test + paketli açılış denetimi geçti, geri yükleme akışı elle denenmedi). Kapanış denetimi (`onCloseRequest`) `askUnsaved`/`handleSaveFileRef`'e bağlı olduğundan App'te kaldı. Kural: her adımda `tsc` + tam test + elle açılış denemesi.
+- `App.tsx` (2722 satır, 15.12.2026) bölünmeye devam: `menusRaw` + komut paleti `src/services/appMenus.ts` içine (`buildAppMenus`, `buildPaletteCommands`), oturum kalıcılığı `src/services/useSessionPersistence.ts` içine taşındı (gövde aynı; `tsc` + 121 test + paketli açılış denetimi geçti, geri yükleme akışı o gün elle denenmedi; 16.12.2026'da `session-restore.test.cjs` ile otomatik sınandı: React kancaları taklitle değiştirilip gerçek `restoreSession`/`persistSession`/`dismissRestore` 19 denetimle çalışır). Kapanış denetimi (`onCloseRequest`) `askUnsaved`/`handleSaveFileRef`'e bağlı olduğundan App'te kaldı. Kural: her adımda `tsc` + tam test + elle açılış denemesi.
 - Açılış sözlüklerini dile göre bölmek (7/8 kullanılmıyor, ~100 KB gzip): **bilinçli ertelendi (15.12.2026, [[DECISIONS]])**: masaüstünde ayrıştırma ~10–15 ms (açılış ~277 ms), kazanç yalnız web indirme boyutunda; web ana kanal olursa yeniden aç.
 
 ## Derin tarama nasıl yapılır
@@ -42,10 +42,10 @@ type: aksiyon
 
 - **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[BACKLOG]] · [[security-kvkk]]
 - **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `audit.test.cjs`, `obsidian.test.cjs`
+- **Denetleyen testler:** `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`
 - **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: oturum geri yükleme akışı arayüzde elle denenmeli (taşıma sonrası); eski-00 ve eski-01 ku… · [[20261215-132024-menu-kurucu-tasima-dc6f|15.12.2026 · menu-kurucu-tasima]]: oturum kalıcılığı (persistSession/restoreSession) bölünmeli, arayüz çalıştırılarak doğrul… · [[20261214-120532-performans-butunluk-turu-8a5d|14.12.2026 · performans-butunluk-turu]]: App.tsx bölmeye devam (oturum kalıcılığı, menusRaw; arayüz çalıştırılarak doğrulanmalı); …
-- **İlgili kararlar (tahmini):** [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#14.12.2026 — CodeQL HTML yorum temizleme regex yerine tarayıcıyla (`stripHtmlComments`)|14.12.2026 — CodeQL: HTML yorum temizleme regex yerine …]] · [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → aksiyon ba…]] · [[DECISIONS#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki belge y…]]
+- **Açık işler:** [[20261216-114850-guvenlik-performans-turu-e304|16.12.2026 · guvenlik-performans-turu]]: bu dal main'e girince #461/#464/#462 issue'ları kendiliğinden kapanmalı, kapanmazsa bak. · [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da se…
+- **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi; denetim yanlış alarmı|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#14.12.2026 — CodeQL HTML yorum temizleme regex yerine tarayıcıyla (`stripHtmlComments`)|14.12.2026 — CodeQL: HTML yorum temizleme regex yerine …]] · [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → aksiyon ba…]]
 - **Son sürümler (tahmini):** [[v1.26.0]] · [[v1.7.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

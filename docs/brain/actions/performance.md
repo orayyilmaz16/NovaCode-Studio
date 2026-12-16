@@ -12,6 +12,7 @@ type: aksiyon
 Ölçmeden hızlandırma tahmindir. Bu aksiyon önce ölçer, sonra bütçeyle korur. Paket boyutu bütçesi ve 6 saatlik izleme [[monitoring]]'dedir; kod içi sezgisel tarama [[actions/audit|audit]]'tedir.
 
 ## Ölçüm
+- **Ölçüm 16.12.2026 (paketli, 3 koşu, Chrome + VS Code açık, işlemci %13):** pencere hazır en iyi 499 ms (soğuk 1230), sayfa yükü 248 ms, ertelenmiş modüller 101 ms, kapanış kancaları <1 ms; `perf-baseline.json` tabanı bu ölçümle yazıldı (tavan = 3 katı: 1498 / 744 / 302 ms).
 - **Ölçüm 15.12.2026 (paketli, 7 koşu, makine %40 yük: Chrome + VS Code açık):** pencere hazır en iyi 527–769 ms (taban 697, tavan 2093), sayfa yükü 279–411 ms (tavan 1049), ertelenmiş modüller 107–122 ms, kapanış kancaları <2 ms; 2 koşuda sistem yükü yüzünden toplam süre 4–8 sn'ye çıktı (uygulama aşamaları aynı kaldı, gürültü). Dosya işleme (3 koşu): 10 MB okuma 22–25 ms, gezinme 36–112 ms, arama 218–270 ms (tavanlar 85/127/773). Paket bütçesi: ana JS 332 KB (gzip 102), açılış i18n 280 KB (gzip 99), CSS 201 KB; tüm parçalar bütçe içinde.
 
 | Ne | Nasıl | Çıktı |
@@ -38,7 +39,7 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 - **IPC gönderen koruması** (`electron/security/ipc-guard.cjs`): `ipcMain.handle/on/once` kayıttan önce sarılır; ana pencerenin ana çerçevesi ve uygulamanın kendi adresi dışından gelen her kanal reddedilir (invoke hata, send sessiz, sendSync null). Reddedilen kanalın yalnız adı günlüğe gider.
 - **Fuses:** `onlyLoadAppFromAsar`, ASAR bütünlük doğrulaması, `enableCookieEncryption`, `enableNodeOptionsEnvironmentVariable:false`. **Bilinçli istisna:** `runAsNode` ve `enableNodeCliInspectArguments` açık kalır; hata ayıklayıcı (`dev/debug.cjs`) `process.execPath`'i `ELECTRON_RUN_AS_NODE` + `--inspect-brk` ile başlatır.
 - **Statik denetim:** `scripts/tests/electron-hardening.test.cjs` (`npm run harden:check`, `npm test` içinde): webPreferences, yasak ayarlar, pencere/gezinme kısıtı, ipc-guard sırası, `shell.openExternal` doğrulaması, fuses, CSP.
-- **Güvenlik taraması** (`security.yml`, push + haftalık): OSV-Scanner (`package-lock.json`, SARIF → Code scanning) ve Semgrep (ERROR düzeyi, `--metrics=off`). **İkisi de başlangıçta bilgilendirir, build'i durdurmaz**; ilk bulgular temizlenince OSV'de `fail-on-vuln: true`, Semgrep'te `continue-on-error` kaldırılır.
+- **Güvenlik taraması** (`security.yml`, push + haftalık): OSV-Scanner (`package-lock.json`, SARIF → Code scanning) ve Semgrep (ERROR düzeyi, `--metrics=off`). **16.12.2026'dan beri ikisi de bloklar** (OSV `fail-on-vuln: true`, Semgrep `continue-on-error` yok): önceki koşularda OSV "No issues found", Semgrep 24 kural / 0 bulgu, Code scanning açık uyarı 0 olduğu için. Bu iki iş yalnız `push`/`schedule`'da çalışır (PR'da değil), yani `main`'e girdikten sonra kırılırsa `ci-failure` issue'su açılır.
 - Electronegativity eklenmedi: kapsadığı ayarların çoğunu `electron-hardening.test.cjs` denetliyor; yarım bakımlı bir araç ek gürültü olur.
 
 ## KVKK
@@ -46,7 +47,8 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 
 ## Açık / sonraki
 - `perf:startup` için ilk taban: paketli sürümde bir kez `npm run perf:startup -- --write-baseline` çalıştırıp `perf-baseline.json`'a işle.
-- Semgrep/OSV ilk bulgu turu: bulguları triyaj et, temizleyince blokajı aç.
+- Açık iş kalmadı. İzleme: OSV/Semgrep blokajı ilk gerçek yeni bulguda nasıl davrandığı (yanlış pozitif çıkarsa Semgrep kuralı `--exclude-rule` ile daraltılır, blokaj kapatılmaz).
+- **Bağımlılık (16.12.2026):** `semver` ReDoS (GHSA-rfgr-cjwv-66j6, 7.0.0–7.8.5) `electron-updater` ve `app-builder-lib` içindeydi; `npm audit fix --force` `electron-updater`'ı geriye (6.6.8) çekiyordu. Çözüm: `package.json` `overrides` içinde `"semver@^7": "^7.8.6"`. Bu açık CI'ı (`npm audit --omit=dev --audit-level=moderate`) kırıp v1.27.0 sürüm PR'ını da durdurmuştu. Yeni `overrides` satırı eklerken `npm install --ignore-scripts` ile `node_modules`'ı da eşitle (kilit güncel, `node_modules` eski kalınca `npm ls` "invalid" der).
 
 **Paket bütçesi: Prettier worker (06.12.2026):** `prettier.worker-*.js` (~1,3 MB, gzip ~393 KB) gecikmeli yüklenen Web Worker parçasıdır (ilk biçimlendirmede iner, açılış yoluna girmez); `scripts/check-bundle.mjs` bu parça için ham 1500 KB / gzip 450 KB tavan uygular (`MAX_LAZY_WORKER_KB`, `MAX_LAZY_WORKER_GZIP_KB`), diğer parçalar 700 / 230 KB.
 
@@ -56,8 +58,8 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `perf.test.cjs`
-- **Açık işler:** [[20261215-133601-performans-denemesi-3ade|15.12.2026 · performans-denemesi]]: ölçüm yüksüz makinede (Chrome/VS Code kapalıyken) bir kez daha alınabilir.
-- **İlgili kararlar (tahmini):** [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]] · [[karar-2026-12#06.12.2026 — Performans ölçümü ve sertleştirme paketi|06.12.2026 — Performans ölçümü ve sertleştirme paketi]] · [[karar-2026-12#06.12.2026 — Git durum yenilemesi hız sınırı|06.12.2026 — Git durum yenilemesi hız sınırı]] · [[karar-2026-11#28.11.2026 ( 168 kapanış yöntemi; 163 sertifika beklemesi)|28.11.2026 (#168 kapanış yöntemi; #163 sertifika beklem…]]
+- **Açık işler:** [[20261216-114850-guvenlik-performans-turu-e304|16.12.2026 · guvenlik-performans-turu]]: bu dal main'e girince #461/#464/#462 issue'ları kendiliğinden kapanmalı, kapanmazsa bak. · [[20261215-133601-performans-denemesi-3ade|15.12.2026 · performans-denemesi]]: ölçüm yüksüz makinede (Chrome/VS Code kapalıyken) bir kez daha alınabilir.
+- **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi; denetim yanlış alarmı|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]] · [[karar-2026-12#06.12.2026 — Performans ölçümü ve sertleştirme paketi|06.12.2026 — Performans ölçümü ve sertleştirme paketi]] · [[karar-2026-12#06.12.2026 — Git durum yenilemesi hız sınırı|06.12.2026 — Git durum yenilemesi hız sınırı]]
 - **Son sürümler (tahmini):** [[v1.19.4]] · [[v1.4.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

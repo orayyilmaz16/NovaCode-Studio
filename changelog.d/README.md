@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261216-114826-semver-acigi-yamasi-1d44|fix · Güvenlik]] → [[updates]] · [[versioning]] · [[release]]
 - [[20261215-133257-oturum-palet-tasima-245f|improve · Oturum ve komut paleti kodu ayrıldı]] → [[search-palette]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[merge-conflicts]]
 - [[20261215-132053-menu-kurucu-tasima-b364|improve · Menü kodu ayrıldı]] → [[explorer]]
 - [[20261214-120531-panel-boyutu-akici-1b70|improve · Daha akıcı panel boyutlandırma]] → [[terminal]] · [[explorer]] · [[docs/brain/actions/audit|audit]]
