@@ -23,9 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261216-124243-renderer-olcum-terminal-memo-0047|improve · Performans]] → [[performance]] · [[terminal]] · [[docs/brain/actions/audit|audit]]
-- [[20261216-122348-otonom-sikilastirma-0be7|docs · Otonom sistem]] → [[performance]] · [[source-control]] · [[git-github]]
-- [[20261216-120658-denetim-temizligi-3f54|docs · Denetim ve belgeler]] → [[docs/brain/actions/audit|audit]] · [[doc-sync]] · [[ci-cd]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

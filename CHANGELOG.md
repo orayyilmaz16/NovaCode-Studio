@@ -6,6 +6,24 @@
 
 ### en
 
+## 1.27.1 - 16.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Performans:** Gizli terminal paneli, palet açma ve yeniden boyutlama gibi ilgisiz durum değişimlerinde artık yeniden çizilmiyor. Renderer çizim sayımı ölçümü (`npm run perf:render`) ve açılış süresi CI tabanı eklendi.
+
+#### Belgeler
+- **Denetim ve belgeler:** Denetimdeki yanlış alarmlar gerekçeyle işaretlendi, `ci-cd` notu bölündü, dosya seçici tipi düzeltildi.
+- **Otonom sistem:** Bağımlılık açığı otomatik yama akışı, PR'da Semgrep/OSV taraması, birleşmiş dalda sonradan eklenen commit'lerin yeni dala taşınması, açık iş doğrulayıcı, CI açılış ölçümü ve `npm run test:changed` eklendi.
+
+### English
+#### Improvements
+- **Performance:** The hidden terminal panel no longer re-renders on unrelated state changes such as opening the palette or resizing. Added renderer render-count measurement (`npm run perf:render`) and a CI startup baseline.
+
+#### Documentation
+- **Audit and docs:** Audit false positives were marked with reasons, the `ci-cd` note was split, and the file picker typing was fixed.
+- **Automation:** Added an automatic dependency-advisory fix flow, Semgrep/OSV scans on PRs, rehoming of commits added after a merged branch, an open-item verifier, CI startup measurement and `npm run test:changed`.
+
 ## 1.27.0 - 16.12.2026
 <!-- level: minor -->
 ### Türkçe
