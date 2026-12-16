@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261216-132007-semgrep-zorunlu-pr-inceleme-b746|improve · Otomasyon]] → [[autopilot]] · [[ci-cd]] · [[doc-sync]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
