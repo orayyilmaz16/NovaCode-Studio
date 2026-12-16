@@ -17,19 +17,19 @@
   },
   "startup": {
     "measured": {
-      "to_ready_ms": 697.5,
-      "to_loaded_ms": 349.8,
-      "deferred_ms": 122.3,
-      "quit_hooks_ms": 0.30000000000000004,
-      "process_total_ms": 1098.6
+      "to_ready_ms": 499.2,
+      "to_loaded_ms": 247.9,
+      "deferred_ms": 100.7,
+      "quit_hooks_ms": 0.5,
+      "process_total_ms": 1197.5
     },
     "ceiling_ms": {
-      "to_ready_ms": 2093,
-      "to_loaded_ms": 1049,
-      "deferred_ms": 367,
+      "to_ready_ms": 1498,
+      "to_loaded_ms": 744,
+      "deferred_ms": 302,
       "quit_hooks_ms": 50,
-      "process_total_ms": 3296
+      "process_total_ms": 3593
     },
-    "at": "2026-12-06"
+    "at": "2026-12-16"
   }
 }

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 16.12.2026 14:50 · auto/20261216-114146
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3Mvc2VjdXJpdHkueW1s -->
+- Alan: [[actions/ci-cd|ci-cd]], [[actions/audit|audit]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (4): `.github/workflows/security.yml`, `scripts/audit-scan.mjs`, `scripts/perf-baseline.json`, `scripts/tests/session-restore.test.cjs`
+- Belge (21): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/git-github.md` … (+13)
+- Durum: ✓ belgelendi
+
 ## 15.12.2026 16:36 · auto/20261215-133333
 <!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL01BUC5tZCxk -->
 - Alan: —
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]]
 - Kod (6): `src/services/brandIcons.ts`, `src/services/connectorCatalog.ts`, `scripts/tests/fixtures/gh-fetch-stub.mjs`, `scripts/tests/syncserver-github.test.cjs`, `src/assets/brands/asana.svg`, `src/assets/brands/atlassian.svg`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
-- Durum: ✓ belgelendi
-
-## 10.12.2026 06:17 · auto/20261209-094923
-<!-- sig:c2VydmVyL2RlcGxveS9SRUFETUUubWQsc2VydmVy -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (3): `server/deploy/README.md`, `server/deploy/docker-compose.yml`, `server/deploy/install.sh`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/sync-deploy.md`
 - Durum: ✓ belgelendi

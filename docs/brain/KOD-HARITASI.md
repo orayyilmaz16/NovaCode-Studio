@@ -26,7 +26,7 @@ type: harita
 | `electron/security/` | [[security-kvkk]] | `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs` |
 | `electron/terminal/` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `electron/workspace/ext.cjs` | [[extensions]] | `extensions.test.cjs` |
-| `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `audit.test.cjs`, `obsidian.test.cjs` |
+| `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs` |
 | `scripts/auto-commit-lib.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs` |
 | `scripts/auto-commit.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs` |
 | `scripts/autopilot-lib.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
@@ -166,6 +166,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `search-smart.test.cjs` | [[search-palette]] |
 | `secrets.test.cjs` | [[security-kvkk]] |
 | `services.test.cjs` | [[settings]] |
+| `session-restore.test.cjs` | [[docs/brain/actions/audit|audit]] |
 | `settings-migrate.test.cjs` | [[settings]] |
 | `settings-search.test.cjs` | [[settings]] |
 | `settings-selectors.test.cjs` | [[settings]] |
