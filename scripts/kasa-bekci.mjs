@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { DECISIONS_DIR, DECISIONS_FILE, HEALTH, health, splitDecisions } from "./vault.mjs";
 import { scanDocs } from "./doc-secrets.mjs";
 import { scan as egressScan } from "./egress-scan.mjs";
+import { scan as openScan, OPEN_STALE_DAYS } from "./open-items.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const BEKCI = { decisionDays: 180, splitTargetKb: 14, listMax: 12 };
@@ -61,11 +62,11 @@ export function splitPlan(text, name, targetKb = BEKCI.splitTargetKb) {
 /** Rapor verisi (saf; `h` = vault.health sonucu). */
 export function collect({ root = ROOT, now = new Date(), h = health(root, undefined, now) } = {}) {
   const plans = h.split.map((r) => splitPlan(readFileSync(join(root, r.f), "utf8"), r.f.replace(/^.*\//, "").replace(/\.md$/, "")));
-  return { h, plans, aged: agedDecisions(allDecisions(root), now), secrets: scanDocs(root), egress: egressScan(root) };
+  return { h, plans, aged: agedDecisions(allDecisions(root), now), secrets: scanDocs(root), egress: egressScan(root), open: openScan(root, now) };
 }
 
 export function actionable(d) {
-  return d.h.stale.length + d.h.drift.length + d.h.wiki.length + d.h.split.length + d.h.big.length + d.aged.length + d.secrets.length + d.egress.unknown.length + (d.h.enforce.uncovered || []).length;
+  return d.h.stale.length + d.h.drift.length + d.h.wiki.length + d.h.split.length + d.h.big.length + d.aged.length + d.secrets.length + d.egress.unknown.length + (d.h.enforce.uncovered || []).length + (d.open || []).filter((o) => o.state === "kapanabilir" || o.stale).length;
 }
 
 const cap = (a, n = BEKCI.listMax) => (a.length > n ? [...a.slice(0, n), null] : a);
@@ -83,6 +84,11 @@ export function toMarkdown(d, now = new Date()) {
   sec(`Karar yaşlanması (${BEKCI.decisionDays}+ gün; hâlâ geçerliyse kayda \`Gözden geçirildi: GG.AA.YYYY\` yaz, kalıcıysa başlığa \`[sabit]\`)`, [...d.aged.slice(0, BEKCI.listMax).map((x) => `- ${x.date} (${x.age} gün): ${x.title}`), ...more(d.aged)], "_Yok._");
   sec("Belgelerde gizli bilgi şüphesi (değer yazılmaz)", d.secrets.slice(0, BEKCI.listMax).map((x) => `- \`${x.file}:${x.line}\` ${x.kind} (${x.level}) ${x.hint}`).concat(more(d.secrets)), "_Şüphe yok._");
   sec("Dış istek envanteri (KVKK)", [...d.egress.unknown.map((u) => `- **Envanterde yok:** \`${u.host}\` (${u.files.slice(0, 2).join(", ")})`), ...d.egress.stale.map((s) => `- Bayat satır: \`${s}\``)], "_Kodla envanter uyumlu._");
+  const oi = d.open || [];
+  sec(`Açık işler (devir notları; ${OPEN_STALE_DAYS}+ gün koşulsuz açık = bayat)`, [
+    ...oi.filter((o) => o.state === "kapanabilir").map((o) => `- **Kapanabilir** (koşullar sağlandı): \`${o.file}\`: kapatmak için \`npm run durum:dogrula -- --kapat\``),
+    ...oi.filter((o) => o.stale).map((o) => `- **Bayat** (${o.age} gün, koşulsuz): \`${o.file}\`: bitti mi? Bittiyse notta \`Açık: yok\`; sürüyorsa \`--dogrula\` koşulu ekle`),
+  ], "_Kapanabilir ya da bayat açık iş yok._");
   sec("Kural → test bağı (enforcedBy)", (h.enforce.uncovered || []).map((a) => `- Testi olmayan aksiyon: \`${a}\``), "_Tüm aksiyonlar testle bağlı._");
   L.push(`<!-- kasa-bekci:sayi=${actionable(d)} -->`);
   return L.join("\n");

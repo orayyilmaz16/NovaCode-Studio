@@ -66,7 +66,7 @@ Denetim ve notlar `github.com` / `api.github.com`'a gider: IP, uygulama sürüm�
 - Test: `scripts/tests/deps.test.cjs` (sınıflandırma, semver, başlık ayrıştırma). Elle deneme: `node scripts/dep-update.mjs report` (salt okunur).
 - KVKK: yalnız paket adı/sürümü npm kayıt defterine gider; kişisel veri yok. Gerekli ayar: Actions → "Allow GitHub Actions to create and approve pull requests".
 
-## Bağımlılık otopilotu (27.11.2026)
+## Bağımlılık otopilotu: ayrıntılar (27.11.2026)
 Dependabot (günlük) ve `runtime-watch.yml` (Electron) üzerine biner; çakışmaz: Electron yığını otopilot dışıdır (`.github/dep-autopilot.json` → `ignore`).
 
 - **`dep-autopilot.yml`** (pazartesi 04:17 UTC + elle), `scripts/dep-update.mjs`: temizlik (main'de karşılanmış Dependabot PR'ı ve eski `auto/deps-*` PR'ı kapanır) → rapor (`npm outdated` + `npm audit`; tek "Bağımlılık durumu (otopilot)" issue'su) → güvenli (patch/minor) güncelleme, tek PR `auto/deps-<yıl>-w<hafta>`.
@@ -74,15 +74,19 @@ Dependabot (günlük) ve `runtime-watch.yml` (Electron) üzerine biner; çakış
 - **Major:** otomatik uygulanmaz, issue'da listelenir. Actions → Bağımlılık otopilotu → Run workflow → `major=<paket>`: tek paketlik PR (`auto/deps-major-<paket>`, etiket `major-review`); doğrulama düşerse taslak PR, auto-merge yok.
 - **`dep-review.yml`:** Dependabot/otopilot/Electron PR'larında `package.json` farkını (patch/minor/major, çalışma zamanı mı geliştirme mi) yapışkan yorum olarak yazar, `safe-update` / `major-review` etiketler. `pull_request_target` kullanır ama PR kodunu çıkış yapmaz ve çalıştırmaz (yalnız API ile `package.json` okur).
 - **Bildirim:** yeni issue ve içerik (parmak izi) değişince issue yorumu e-posta olarak gider; `auto/*` CI hatası zaten `ci-failure-issue.yml` ile issue açar. Bekleyen kalmayınca issue kendiliğinden kapanır.
-- Çalışma zamanı `dependencies` yükselince birleşme sonrası `auto-release.yml` → `dep-changelog.mjs` sürüm notu ve patch sürüm üretir; yalnız geliştirme araçları sürüm çıkarmaz.
-- Test: `scripts/tests/deps.test.cjs`. Elle deneme: `node scripts/dep-update.mjs report` (salt okunur).
-- KVKK: yalnız paket adı/sürümü npm kayıt defterine gider; kişisel veri yok. Gerekli ayar: Actions → "Allow GitHub Actions to create and approve pull requests".
 - GITHUB_TOKEN ile açılan PR `pull_request_target`/`pull_request` iş akışlarını tetiklemez; bu yüzden otopilot PR gövdesine ek olarak `dep-review.mjs` yorumunu kendisi yazar. `dep-review.yml` Dependabot PR'ları için çalışır. gitleaks tam geçmiş taramasında Monaco derlenmiş dosyası yanlış alarmı `.gitleaksignore` ile dar izinlidir (27.11.2026).
 ## Sessiz yerinde güncelleme (06.12.2026)
 `update:download` kullanıcı "İndir ve güncelle"ye basınca `installAfterDownload` kurar; indirme bitince (`ready`, %100) `startInstall` durumu `installing` yapar ve kısa bekleyişten (1,5 sn) sonra `quitAndInstall(true, true)` çağırır: NSIS `/S --updated --force-run` ile sihirbazsız kurar, yeni sürümü açar. Arka plan otomatik indirmesi `ready`de kullanıcı onayını bekler (`update:install` aynı yolu çalıştırır). 45 sn gözcü: uygulama kapanmadıysa `ready`ye döner, yeniden denenebilir; `quitAndInstall` hata verirse `error/failed`. Kaydedilmemiş sekmeler oturum taslağından (`persistSession`) geri gelir. Sınır: kurulum makine başınaysa Windows yine UAC isteyebilir; gerçek paketli doğrulama yeni bir yayın gerektirir. Test: `scripts/tests/update.test.cjs`.
 
 ## Yenilikler karşılaması (06.12.2026)
 Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mantık `src/services/whatsNew.ts`: `nova.lastSeenVersion` (yerel depo) ile `__APP_VERSION__` karşılaştırılır; `decide` → `first` (ilk kurulum: yalnız kaydet, gösterme), `show`, `same` (aynı/geri giden sürüm). Notlar derlemede gömülür (`import.meta.glob('release-notes/v*.md', ?raw)`, tembel parçalar): **ağ isteği yok**, çevrimdışı çalışır. İki dilli dosyadan arayüz diline göre bölüm seçilir (tr/az → Türkçe, diğerleri English). (önceki görülen, güncel] aralığındaki en çok 5 sürüm gösterilir; en yeni açık, eskiler katlanır. Önce `markSeen`, sonra notlar yüklenir: çökme/yeniden açılışta tekrarlanmaz. Çözümleme penceresi (oturum geri yükleme, analitik onayı, güncelleme penceresi) açıkken bekler. Ayar: `whatsNewOnUpdate` (varsayılan açık; pencerede onay kutusu + Ayarlar → Hakkında). Yalnız masaüstü uygulamasında (`window.electronAPI`). KVKK: saklanan tek veri son görülen sürüm numarası (cihazda, kişisel veri değil, ağa gitmez). Test: `scripts/tests/whats-new.test.cjs`. Not: geliştirme sunucusunda StrictMode efekti iki kez çalıştırır; yükleme sonucu iptal bayrağıyla atılmaz (aksi halde pencere hiç çıkmazdı).
+
+## Açık yamalama (advisory, 16.12.2026)
+`dep-advisory.yml` (günlük 03:41 UTC + elle + `ci-failure-issue`/`health-monitor` tetiklemesi) ve `dep-update.mjs advisory`. Neden: yeni npm açığı `npm audit` adımını ve tüm PR'ları kırar (16.12.2026 `semver` olayı); `npm audit fix --force` kırıcı sıçrama önerir (`electron-updater` geri sürüme), kullanılmaz.
+- **Plan** (`planOverrides`, saf, testli): moderate+ danışmanlıkta, kilitte kurulu etkilenen sürümün **aynı major**'ında yamalı sürüm varsa `overrides` (`"semver@^7": "^7.8.6"`). Yamalı sürüm yoksa, paket doğrudan bağımlılıksa ya da aynı ada düz override varsa **atlanır**, elle bırakılır.
+- **Doğrulama:** `npm install` → `npm audit` etkilenen sayıyı düşürmeli → `tsc` + `npm test` + `npm run build`; düşmezse hepsi geri alınır.
+- **Sonuç:** doğrulandıysa `auto/deps-advisory-<tarih>` PR'ı + `ci-cd`/`security` elle tetikleme + auto-merge; çözülemezse tek issue "Bağımlılık açığı (otopilot): elle müdahale gerekli" (açık kalmayınca kapanır). `housekeeping` yalnız haftalık dalları (`auto/deps-2026-wNN`) kapatır.
+- Uçtan uca denendi (override kaldırıldı, 6 → 0, 122 test + build geçti, sonuç aynı). Test: `deps.test.cjs`. KVKK: yalnız paket adı/sürümü npm'e gider.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
@@ -91,6 +95,7 @@ Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mant
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[ci-cd]]
 - **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
 - **Denetleyen testler:** `update.test.cjs`, `whats-new.test.cjs`
+- **Açık işler:** [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]]: ilk CI açılış ölçümünden sonra scripts/perf-baseline.json içine startup_ci tabanı yazılma…
 - **İlgili kararlar (tahmini):** [[DECISIONS#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-12#06.12.2026 — Sessiz yerinde güncelleme|06.12.2026 — Sessiz yerinde güncelleme]] · [[karar-2026-12#06.12.2026 — Güncelleme sonrası Yenilikler karşılaması|06.12.2026 — Güncelleme sonrası Yenilikler karşılaması]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]]
 - **Son sürümler (tahmini):** [[v1.26.2]] · [[v1.20.1]] · [[v1.19.7]]
 - **Harita:** [[MAP]]

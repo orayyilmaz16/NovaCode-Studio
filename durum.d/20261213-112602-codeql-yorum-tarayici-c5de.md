@@ -1,1 +1,1 @@
-- 13.12.2026: CodeQL'in açık kalan 2 uyarısı (vault-lib stripNonLinks, vault.test regex) giderildi: stripHtmlComments tarayıcı + test includes. vault testleri geçti. Açık: düzeltme PR'ı birleşince CodeQL'in main'de uyarıyı kapattığı panelden görülecek. <!-- alan: obsidian, testing -->
+- 13.12.2026: CodeQL'in açık kalan 2 uyarısı (vault-lib stripNonLinks, vault.test regex) giderildi: stripHtmlComments tarayıcı + test includes. vault testleri geçti. Açık: yok (16.12.2026: Code scanning API'sinde main için açık uyarı 0). <!-- alan: obsidian, testing -->

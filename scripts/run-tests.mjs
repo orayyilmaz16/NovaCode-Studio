@@ -7,11 +7,12 @@
 //   npm test -- --verbose            geçen testlerin çıktısını da bas
 //   npm test -- --retries 0          yeniden denemeyi kapat (varsayılan 1: yük altında bir kez daha dener, geçse de "kararsız" diye raporlar)
 //   npm test -- --list               yalnız listele
+//   npm test -- --changed [--base R] değişen dosyalara başvuran testler (hızlı ön kontrol; tam koşu CI'da). Eşlenemeyen değişiklikte hepsi koşar
 // Saf yardımcılar dışa açıktır (scripts/tests/run-tests.test.cjs).
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { availableParallelism } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -19,7 +20,7 @@ const TEST_DIR = join(ROOT, "scripts", "tests");
 export const TEST_RE = /\.test\.(c|m)?js$/;
 
 export function parseArgs(argv, cpus = 4) {
-  const o = { filters: [], jobs: Math.max(1, Math.min(8, cpus - 1)), verbose: false, list: false, timeoutMs: 180_000, tail: 60, retries: 1 };
+  const o = { filters: [], jobs: Math.max(1, Math.min(8, cpus - 1)), verbose: false, list: false, timeoutMs: 180_000, tail: 60, retries: 1, changed: false, base: "origin/main" };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const num = () => {
@@ -31,6 +32,8 @@ export function parseArgs(argv, cpus = 4) {
     else if (a === "-j" || a === "--jobs") o.jobs = num();
     else if (a === "--verbose" || a === "-v") o.verbose = true;
     else if (a === "--list") o.list = true;
+    else if (a === "--changed") o.changed = true;
+    else if (a === "--base") { const v = argv[++i]; if (!v || v.startsWith("-")) throw new Error("--base bir git ref ister"); o.base = v; o.changed = true; }
     else if (a === "--timeout") o.timeoutMs = num() * 1000;
     else if (a === "--retries") { const n = Number(argv[++i]); if (!Number.isInteger(n) || n < 0) throw new Error("--retries 0 veya pozitif tam sayı ister"); o.retries = n; }
     else if (a.startsWith("-")) throw new Error(`bilinmeyen seçenek: ${a}`);
@@ -43,6 +46,58 @@ export function selectTests(files, filters = []) {
   const all = files.filter((f) => TEST_RE.test(f)).sort();
   if (!filters.length) return all;
   return all.filter((f) => filters.some((q) => f.toLowerCase().includes(q)));
+}
+
+// ---------- --changed: değişen dosyalara başvuran testler (saf, testli: scripts/tests/run-tests.test.cjs) ----------
+const DOC_PATH = /^(docs\/|changelog\.d\/|durum\.d\/|release-notes\/|\.obsidian\/|CHANGELOG\.md$|README\.md$|SECURITY\.md$|AGENT\.md$|CLAUDE\.md$|LICENSE)|\.md$/;
+const DOC_TESTS = /vault|obsidian|docsync|doc-|wiki|changelog|durum|brain|top-docs|open-items|kasa|egress|release|triage|audit/;
+const ALL_PATH = /^(package-lock\.json|scripts\/run-tests\.mjs|vite\.config\.[mc]?[jt]s|tsconfig.*\.json)$/;
+/**
+ * Değişen dosya listesinden çalıştırılacak testleri seçer. Güvenli taraf: bir dosyanın hiçbir teste bağı kanıtlanamıyorsa `all: true`.
+ *   changed   değişen yollar (depo köküne göre, `/` ayraçlı)
+ *   tests     [{ file, text }] test dosyaları ve metinleri (başvurdukları yolları aramak için)
+ *   actions   [{ watches: [], enforcedBy: [] }] aksiyon ön yazıları (watches → enforcedBy testleri)
+ * Eşleşme: test metni dosyanın tam yolunu ya da adını (uzantıyla) içeriyorsa; ayrıca aksiyonun `watches` yolu altındaysa onun `enforcedBy` testleri.
+ */
+export function selectChanged(changed, tests, actions = []) {
+  const picked = new Set(), why = [];
+  let all = false, allReason = "";
+  const norm = (p) => String(p).replace(/\\/g, "/");
+  const under = (p, w) => p === w || p.startsWith(w.endsWith("/") ? w : w + "/");
+  for (const raw of changed) {
+    const f = norm(raw);
+    if (!f) continue;
+    if (TEST_RE.test(f) && f.startsWith("scripts/tests/")) { picked.add(basename(f)); why.push(`${f}: kendisi`); continue; }
+    if (ALL_PATH.test(f)) { all = true; allReason = `${f}: tüm testleri etkiler`; break; }
+    if (DOC_PATH.test(f)) { for (const t of tests) if (DOC_TESTS.test(t.file)) picked.add(t.file); why.push(`${f}: belge`); continue; }
+    const name = basename(f);
+    const direct = tests.filter((t) => t.text.includes(f) || t.text.includes(name)).map((t) => t.file);
+    const viaAction = actions.filter((a) => (a.watches || []).some((w) => under(f, norm(w)))).flatMap((a) => (a.enforcedBy || []).map((x) => basename(norm(x))));
+    const hit = [...new Set([...direct, ...viaAction])].filter((x) => tests.some((t) => t.file === x));
+    if (!hit.length) { all = true; allReason = `${f}: hiçbir test başvurmuyor (bağ kanıtlanamadı)`; break; }
+    hit.forEach((x) => picked.add(x));
+    why.push(`${f}: ${hit.length} test`);
+  }
+  return { all, allReason, tests: [...picked].sort(), why };
+}
+/** git ile değişen dosyalar: base...HEAD + çalışma ağacı + izlenmeyenler. Base yoksa null (çağıran hepsini koşar). */
+export function gitChanged(base, cwd = ROOT) {
+  const g = (...a) => execFileSync("git", ["-c", "core.quotepath=off", ...a], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  try {
+    g("rev-parse", "--verify", "-q", base);
+    const out = [g("diff", "--name-only", `${base}...HEAD`), g("diff", "--name-only", "HEAD"), g("ls-files", "-o", "--exclude-standard")].join("\n");
+    return [...new Set(out.split("\n").map((x) => x.trim()).filter(Boolean))];
+  } catch { return null; }
+}
+function loadActions() {
+  const dir = join(ROOT, "docs", "brain", "actions");
+  try {
+    return readdirSync(dir).filter((n) => n.endsWith(".md")).map((n) => {
+      const m = /^﻿?---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(join(dir, n), "utf8"));
+      const list = (k) => { const l = m && new RegExp(`^${k}:\\s*\\[(.*)\\]\\s*$`, "m").exec(m[1]); return l ? l[1].split(",").map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean) : []; };
+      return { watches: list("watches"), enforcedBy: list("enforcedBy") };
+    });
+  } catch { return []; }
 }
 
 /** Başarısız satırlar (FAIL, hata, zaman aşımı): kısaltılan kuyrukta kaybolmasın diye ayrıca basılır. */
@@ -114,7 +169,20 @@ async function main() {
     console.error(`run-tests: ${e.message}`);
     process.exit(2);
   }
-  const tests = selectTests(readdirSync(TEST_DIR), opts.filters);
+  let tests = selectTests(readdirSync(TEST_DIR), opts.filters);
+  if (opts.changed) {
+    const ch = gitChanged(opts.base);
+    if (!ch) console.log(`--changed: '${opts.base}' bulunamadı; tüm testler koşuyor.`);
+    else if (!ch.length) { console.log("--changed: değişiklik yok; koşacak test yok."); return; }
+    else {
+      const sel = selectChanged(ch, tests.map((f) => ({ file: f, text: readFileSync(join(TEST_DIR, f), "utf8") })), loadActions());
+      if (sel.all) console.log(`--changed: ${sel.allReason}; tüm testler koşuyor.`);
+      else {
+        tests = tests.filter((f) => sel.tests.includes(f));
+        console.log(`--changed: ${ch.length} değişen dosya → ${tests.length} test (hızlı ön kontrol; tam koşu: npm test).`);
+      }
+    }
+  }
   if (!tests.length) {
     console.error(`run-tests: eşleşen test yok${opts.filters.length ? ` (${opts.filters.join(", ")})` : ""}`);
     process.exit(1);

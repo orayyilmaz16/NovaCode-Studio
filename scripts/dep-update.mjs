@@ -9,6 +9,7 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -210,13 +211,15 @@ function modeApply(majorName) {
   console.log(md);
 }
 
+// Yalnız haftalık güncelleme dalları (auto/deps-2026-w51): `auto/deps-advisory-*` (açık yaması) ve `auto/deps-major-*` kapatılmaz
+export const WEEKLY_BRANCH = /^auto\/deps-\d{4}-w\d{2}$/;
 function modeHousekeeping() {
   const base = JSON.parse(readFileSync("package.json", "utf8"));
   const have = { ...base.devDependencies, ...base.dependencies };
   const list = run("gh", ["pr", "list", "--state", "open", "--json", "number,title,headRefName", "--limit", "100"]);
   let prs = []; try { prs = JSON.parse(list.out); } catch { console.log("PR listesi okunamadı."); return; }
   const close = (n, why) => { run("gh", ["pr", "close", String(n), "--delete-branch", "--comment", why]); console.log(`#${n} kapatıldı: ${why}`); };
-  const autos = prs.filter((p) => /^auto\/deps-/.test(p.headRefName)).sort((a, b) => b.headRefName.localeCompare(a.headRefName));
+  const autos = prs.filter((p) => WEEKLY_BRANCH.test(p.headRefName)).sort((a, b) => b.headRefName.localeCompare(a.headRefName));
   autos.slice(1).forEach((p) => close(p.number, "Otopilot: daha yeni bir haftalık güncelleme PR'ı açıldığı için bu PR kapatıldı."));
   for (const p of prs.filter((x) => /^dependabot\//.test(x.headRefName))) {
     const t = parseBumpTitle(p.title);
@@ -224,10 +227,110 @@ function modeHousekeeping() {
   }
 }
 
+// ---------- Açık yamalama (advisory): saf planlayıcı, testli ----------
+const SEV_RANK = { low: 1, moderate: 2, high: 3, critical: 4 };
+/**
+ * `npm audit --json` çıktısından `overrides` planı çıkarır.
+ *   ctx.semver   → `semver` modülü (enjekte edilir; test ve CI'da gerçeği)
+ *   ctx.versions → (ad) => kayıt defterindeki tüm sürümler
+ *   ctx.installed → (ad) => kilitte kurulu sürümler
+ *   ctx.direct   → package.json'daki doğrudan bağımlılık adları (Set): override çakışır, bunlar apply akışına bırakılır
+ *   ctx.overrides → mevcut `overrides` nesnesi
+ * Kural: yalnız AYNI major içinde yamalı sürüm varsa override yazılır (kırıcı sıçrama yok); yoksa `skipped` (elle).
+ */
+export function planOverrides(audit, ctx, minSeverity = "moderate") {
+  const { semver: sv, versions, installed, direct = new Set(), overrides = {} } = ctx;
+  const plan = [], skipped = [], seen = new Set();
+  for (const v of Object.values((audit && audit.vulnerabilities) || {})) {
+    for (const via of v.via || []) {
+      if (!via || typeof via !== "object" || !via.range || !via.name) continue;
+      if ((SEV_RANK[via.severity] || 0) < SEV_RANK[minSeverity]) continue;
+      const id = `${via.name}|${via.range}`;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const meta = { name: via.name, range: via.range, severity: via.severity, title: via.title || "", url: via.url || "" };
+      if (direct.has(via.name)) { skipped.push({ ...meta, why: "doğrudan bağımlılık (apply akışı ya da elle)" }); continue; }
+      if (Object.prototype.hasOwnProperty.call(overrides, via.name)) { skipped.push({ ...meta, why: "bu ad için düz override zaten var (elle gözden geçir)" }); continue; }
+      const stable = (versions(via.name) || []).filter((x) => sv.valid(x) && !sv.prerelease(x));
+      const vulnInstalled = (installed(via.name) || []).filter((x) => sv.valid(x) && sv.satisfies(x, via.range));
+      if (!vulnInstalled.length) continue; // kurulu sürüm etkilenmiyor (başka dal/dev ağacı)
+      for (const major of [...new Set(vulnInstalled.map((x) => sv.major(x)))]) {
+        const safe = stable.filter((x) => sv.major(x) === major && !sv.satisfies(x, via.range));
+        const maxVuln = stable.filter((x) => sv.major(x) === major && sv.satisfies(x, via.range)).sort(sv.compare).pop();
+        const fix = safe.filter((x) => !maxVuln || sv.gt(x, maxVuln)).sort(sv.compare).pop();
+        if (!fix) { skipped.push({ ...meta, why: `${major}.x içinde yamalı sürüm yok (major sıçrama gerekir)` }); continue; }
+        plan.push({ ...meta, key: `${via.name}@^${major}`, to: `^${fix}` });
+      }
+    }
+  }
+  return { plan, skipped };
+}
+/** package.json nesnesine planı yazar (anahtar sırası korunur; mevcut aynı anahtar güncellenir). */
+export function withOverrides(pkg, plan) {
+  const next = { ...pkg, overrides: { ...(pkg.overrides || {}) } };
+  for (const p of plan) next.overrides[p.key] = p.to;
+  return next;
+}
+const auditJson = () => { const r = run("npm", ["audit", "--json"]); try { return JSON.parse(r.out.slice(r.out.indexOf("{"))); } catch { return null; } };
+const countAt = (audit, min = "moderate") => Object.values((audit && audit.vulnerabilities) || {}).filter((x) => (SEV_RANK[x.severity] || 0) >= SEV_RANK[min]).length;
+function lockInstalled() {
+  const out = new Map();
+  try {
+    const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
+    for (const [k, v] of Object.entries(lock.packages || {})) {
+      const i = k.lastIndexOf("node_modules/");
+      if (i < 0 || !v.version) continue;
+      const name = k.slice(i + "node_modules/".length);
+      if (!out.has(name)) out.set(name, new Set());
+      out.get(name).add(v.version);
+    }
+  } catch { /* kilit okunamadı */ }
+  return (n) => [...(out.get(n) || [])];
+}
+function registryVersions(name) {
+  const r = run("npm", ["view", name, "versions", "--json"]);
+  try { const j = JSON.parse(r.out); return Array.isArray(j) ? j : [j]; } catch { return []; }
+}
+function modeAdvisory() {
+  const cfg = config();
+  const before = auditJson();
+  const n0 = countAt(before);
+  if (!before || n0 === 0) { console.log("Açık (moderate+) yok."); ghOut({ advisory_count: 0, failed_count: 0, verified: "true" }); return; }
+  const require = createRequire(import.meta.url);
+  let semver; try { semver = require("semver"); } catch { console.error("semver modülü bulunamadı (npm ci çalıştı mı?)."); ghOut({ advisory_count: 0, failed_count: 1, verified: "false" }); return; }
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  const { plan, skipped } = planOverrides(before, { semver, versions: registryVersions, installed: lockInstalled(), direct: new Set([...Object.keys(pkg.dependencies || {}), ...Object.keys(pkg.devDependencies || {})]), overrides: pkg.overrides || {} });
+  const lines = (list, f) => list.map(f).join("\n");
+  const head = `### Bağımlılık açığı yaması (npm audit: ${n0} etkilenen paket)\n`;
+  const skipMd = skipped.length ? `\n**Otomatik çözülemeyen (elle gerekir):**\n${lines(skipped, (x) => `- \`${x.name}\` ${x.range} (${x.severity}): ${x.why} ${x.url ? `[${x.title || "ayrıntı"}](${x.url})` : ""}`)}\n` : "";
+  if (!plan.length) {
+    save("pr-body.md", head + "\nOtomatik yama planı çıkarılamadı." + skipMd); save("advisory.json", { plan, skipped });
+    ghOut({ advisory_count: 0, failed_count: skipped.length || 1, verified: "false", body_file: join(OUT, "pr-body.md") });
+    console.log(head + skipMd); return;
+  }
+  const snap = snapshot();
+  writeFileSync("package.json", JSON.stringify(withOverrides(pkg, plan), null, 2) + "\n");
+  const inst = run("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund"]);
+  const after = inst.ok ? auditJson() : null;
+  const n1 = countAt(after);
+  let verified = false, note = "";
+  if (!inst.ok) note = `\`npm install\` düştü:\n\`\`\`\n${tail(inst.out, 8)}\n\`\`\``;
+  else if (n1 >= n0) note = `Override açığı gidermedi (etkilenen paket ${n0} → ${n1}).`;
+  else { const v = verify(cfg); verified = v.ok; if (!v.ok) note = `Doğrulama başarısız (\`${v.step}\`):\n\`\`\`\n${v.log}\n\`\`\``; }
+  if (!inst.ok || n1 >= n0) { restore(snap); }
+  const md = [head, "| Paket | Override | Önem | Açık |", "|---|---|---|---|", lines(plan, (p) => `| \`${p.name}\` | \`${p.key}\` → \`${p.to}\` | ${p.severity} | ${p.url ? `[${p.title || "ayrıntı"}](${p.url})` : p.title} |`), skipMd,
+    verified ? `\nSonuç: etkilenen paket ${n0} → ${n1}.` : `\n> **Uygulanamadı:** ${note}`,
+    "\nYöntem: `npm audit fix --force` kırıcı sıçrama önerdiği için yalnız aynı major içinde yamalı sürüme `overrides` yazıldı. Doğrulama: tip kontrolü, `npm test`, `npm run build`."].join("\n");
+  save("pr-body.md", md); save("advisory.json", { plan, skipped, before: n0, after: n1, verified });
+  ghOut({ advisory_count: verified ? plan.length : 0, failed_count: verified ? skipped.length : 1, verified: String(verified), body_file: join(OUT, "pr-body.md"), date: new Date().toISOString().slice(0, 10).replace(/-/g, "") });
+  console.log(md);
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   const [mode, flag, name] = process.argv.slice(2);
   if (mode === "report") modeReport();
   else if (mode === "apply") modeApply(flag === "--major" ? name : "");
   else if (mode === "housekeeping") modeHousekeeping();
-  else { console.error("Kullanım: dep-update.mjs report | apply [--major <paket>] | housekeeping"); process.exit(2); }
+  else if (mode === "advisory") modeAdvisory();
+  else { console.error("Kullanım: dep-update.mjs report | apply [--major <paket>] | advisory | housekeeping"); process.exit(2); }
 }

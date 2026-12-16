@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261216-122348-otonom-sikilastirma-0be7|docs · Otonom sistem]] → [[performance]] · [[source-control]] · [[git-github]]
 - [[20261216-120658-denetim-temizligi-3f54|docs · Denetim ve belgeler]] → [[docs/brain/actions/audit|audit]] · [[doc-sync]] · [[ci-cd]]
 
 Bağlam: [[MAP]]

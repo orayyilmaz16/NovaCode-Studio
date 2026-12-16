@@ -50,3 +50,51 @@ export function commitSubject(files, maxAreas = 4) {
   const shown = areas.slice(0, maxAreas).join(", ") + (areas.length > maxAreas ? ", …" : "");
   return `chore(auto): ${n} ${n === 1 ? "file" : "files"}${shown ? ` · ${shown}` : ""}`;
 }
+
+/**
+ * Birleşmiş (squash) bir auto/ dalında, birleşmeden SONRA eklenen commit'leri `origin/main`'den açılan YENİ dala taşır
+ * (16.12.2026: harcanmış dalda devam etmek, değişikliğin PR'sız kalmasına ya da başka bir PR'a karışmasına yol açıyordu).
+ *   git      (...args) => çıktı; hata fırlatır; çalışma klasörünü çağıran bağlar
+ *   branch   harcanmış yerel dal (şu an çıkış yapılmış)
+ *   mergedAt PR'ın birleşme zamanı (ISO)
+ *   newBranch açılacak yeni dalın adı
+ * Kural: yalnız birleşmeden sonraki, birleştirme olmayan VE `origin/main`'de eşi bulunmayan commit'ler taşınır (`git cherry`);
+ * çakışırsa her şey geri alınır (`{ ok:false, reason:"conflict" }`), kirli ağaç stash ile taşınır ve geri açılır. `--force` yok.
+ */
+export function rehomeAfterMerge({ git, branch, mergedAt, newBranch, base = "origin/main" }) {
+  const lines = (s) => String(s || "").split("\n").map((x) => x.trim()).filter(Boolean);
+  let mergedBase = "";
+  try { mergedBase = git("rev-list", "-1", `--before=${mergedAt}`, "HEAD").trim(); } catch { /* geçmiş okunamadı */ }
+  if (!mergedBase) return { ok: false, reason: "no-base" };
+  const afterMerge = new Set(lines(git("rev-list", "--reverse", "--no-merges", `${mergedBase}..HEAD`)));
+  const needed = lines(git("cherry", base, "HEAD")).filter((l) => l.startsWith("+")).map((l) => l.split(/\s+/)[1]);
+  const commits = lines(git("rev-list", "--reverse", "--no-merges", `${mergedBase}..HEAD`)).filter((c) => afterMerge.has(c) && needed.some((n) => c.startsWith(n) || n.startsWith(c)));
+
+  const dirty = !!git("status", "--porcelain").trim();
+  let stashed = false;
+  if (dirty) { try { git("reset", "-q"); } catch { /* indeks zaten temiz */ } git("stash", "push", "-u", "-q", "-m", "nova-rehome"); stashed = true; }
+  const back = (why) => {
+    try { git("cherry-pick", "--abort"); } catch { /* sürüyor değildi */ }
+    try { git("switch", "-q", branch); } catch { /* dal değişmemişti */ }
+    try { git("branch", "-D", newBranch); } catch { /* oluşmamıştı */ }
+    if (stashed) { try { git("stash", "pop", "-q"); } catch { /* stash 'nova-rehome' olarak saklı */ } }
+    return { ok: false, reason: why };
+  };
+  try { git("switch", "-q", "-c", newBranch, base); } catch { return back("switch"); }
+  for (const c of commits) {
+    try { git("cherry-pick", c); }
+    catch {
+      // Taşınan commit main'de zaten varsa (boş kalır) atla; gerçek çakışmada hepsini geri al
+      let clean = false;
+      try { clean = !git("status", "--porcelain").trim(); } catch { /* okunamadı */ }
+      if (clean) { try { git("cherry-pick", "--skip"); continue; } catch { /* atlanamadı */ } }
+      return back("conflict");
+    }
+  }
+  if (stashed) {
+    try { git("stash", "pop", "-q"); }
+    catch { return { ok: true, branch: newBranch, moved: commits.length, warn: "stash geri açılamadı (çakışma): değişiklikler 'nova-rehome' stash'inde saklı" }; }
+  }
+  try { git("branch", "-D", branch); } catch { /* silinemedi: zararsız */ }
+  return { ok: true, branch: newBranch, moved: commits.length };
+}

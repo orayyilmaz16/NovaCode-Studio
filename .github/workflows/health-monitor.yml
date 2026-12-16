@@ -9,6 +9,10 @@ name: Sağlık ve güvenlik izleme
 on:
   schedule:
     - cron: "23 */6 * * *"
+  # Bağımlılık dosyaları main'de değişince (ör. otomatik açık yaması birleşince) hemen yeniden ölç: giderilen bulgunun issue'su 6 saat beklemeden kapanır
+  push:
+    branches: ["main"]
+    paths: ["package.json", "package-lock.json"]
   workflow_dispatch:
 
 concurrency:
@@ -19,6 +23,8 @@ permissions:
   contents: read
   issues: write
   security-events: read
+  actions: write # bağımlılık açığı bulunursa dep-advisory.yml'i tetikler
+  pull-requests: read
 
 jobs:
   monitor:
@@ -70,6 +76,20 @@ jobs:
             health-out/triage.*
           retention-days: 30
           if-no-files-found: ignore
+
+      # Önce kendisi düzelt, olmazsa bildir (16.12.2026): bağımlılık açığı varsa ve henüz yama PR'ı ya da "elle gerekli" issue'su yoksa
+      # otomatik yama akışını (dep-advisory.yml) tetikler. Çözemezse o akış kendi issue'sunu açar; burada yinelenen tetikleme olmaz.
+      - name: Bağımlılık açığı varsa otomatik yamayı tetikle
+        if: always() && steps.health.outputs.status != '' && steps.health.outputs.status != 'ok'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if npm audit --audit-level=moderate >/dev/null 2>&1; then echo "npm audit temiz; yama gerekmiyor."; exit 0; fi
+          open_pr=$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("auto/deps-advisory-"))] | length')
+          manual=$(gh issue list --state open --label dependencies --search "Bağımlılık açığı (otopilot) in:title" --json number --jq 'length')
+          if [ "$open_pr" != "0" ] || [ "$manual" != "0" ]; then echo "Yama zaten sürüyor ya da elle müdahale bekleniyor (PR: $open_pr, issue: $manual)."; exit 0; fi
+          gh workflow run dep-advisory.yml --ref main
+          echo "dep-advisory.yml tetiklendi."
 
       - name: Issue aç / güncelle / kapat
         if: always() && steps.health.outputs.status != ''

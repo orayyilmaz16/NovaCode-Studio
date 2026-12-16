@@ -60,6 +60,9 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 - `docs/wiki/*.md` değişiklikleri belge sayılır (günlükte "Belge" listesinde görünür).
 - Yayın hook'ta değil bulutta: `.github/workflows/wiki-sync.yml` ([[wiki]]).
 
+## Açık iş doğrulayıcı (16.12.2026)
+Devir notlarındaki `Açık: …` maddeleri elle "yok"a çevriliyordu; bu yüzden eskiyen/bitmiş maddeler listede kalıyordu (bir turda 4 bayat madde kapatıldı). `scripts/open-items.mjs` (`npm run durum:dogrula`): nota gömülü koşulları (`<!-- doğrula: dosya:<yol>; içerir:<yol>=<metin>; yok:<yol> -->`, `npm run durum:add -- --dogrula "…"` ekler) değerlendirir. Tümü sağlanırsa madde **kapanabilir**; `-- --kapat` notta `Açık: yok (otomatik doğrulandı GG.AA.YYYY)` yazar (yorumlar korunur). Koşulsuz madde 14 günden eskiyse **bayat** sayılır. Yalnız depo içi göreli yollar okunur (`..`/mutlak reddedilir), ağ ve komut yok. Kasa bekçisi haftalık raporunda "Kapanabilir" ve "Bayat" açık işleri listeler (bekçi dosya değiştirmez; kapatmayı `--kapat` yapar). Test: `open-items.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -67,7 +70,7 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 - **Yazar:** [[DECISIONS]] · [[AGENT]] · [[LOG]] · [[PROJECT]]
 - **Denetleyen testler:** `docsync.test.cjs`
 - **İzlediği kod:** `scripts/doc-sync.mjs`, `scripts/draft-notes.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: analitik ENDPOINT için kurucu alan adı gerekli (14.12.2026: eski-02/03 zaten kapalıydı, e…
+- **Açık işler:** [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]]: ilk CI açılış ölçümünden sonra scripts/perf-baseline.json içine startup_ci tabanı yazılma… · [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: analitik ENDPOINT için kurucu alan adı gerekli (14.12.2026: eski-02/03 zaten kapalıydı, e…
 - **İlgili kararlar (tahmini):** [[DECISIONS#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki belge y…]] · [[karar-2026-12#03.12.2026 — Üst belgeler tutarlılık denetimiyle bağlandı|03.12.2026 — Üst belgeler tutarlılık denetimiyle bağlan…]] · [[karar-2026-11#17.11.2026 (Sürümleme otomasyonu ve main koruması)|17.11.2026 (Sürümleme otomasyonu ve main koruması)]] · [[karar-2026-11#17.11.2026 (Belge otomasyonu)|17.11.2026 (Belge otomasyonu)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

@@ -12,7 +12,7 @@
 // Gizli dosya bulunursa o turda hiçbir şey commit edilmez, yalnız uyarı verilir.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { commitSubject, GRAPH_FILE, graphViewOnly } from "./auto-commit-lib.mjs";
+import { commitSubject, GRAPH_FILE, graphViewOnly, rehomeAfterMerge } from "./auto-commit-lib.mjs";
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts }).trimEnd();
 const git = (...a) => run("git", ["-c", "core.quotepath=off", ...a]);
@@ -34,6 +34,7 @@ const DRY = process.env.NOVA_AUTO_DRY === "1"; // kuru çalıştırma: karar ver
 const notes = [];
 const dry = (label) => { if (DRY) notes.push(`[kuru] ${label}`); return DRY; };
 const say = (msg) => process.stdout.write(JSON.stringify({ systemMessage: [msg, ...notes].filter(Boolean).join(" | ") }));
+const stampNow = () => new Date().toISOString().replace(/\.\d+Z$/, "").replace(/[-:]/g, "").replace("T", "-");
 const err1 = (e) => String(e.stderr || e.message || e).split("\n").find(Boolean) || "bilinmeyen hata";
 
 // ---------- Kalite kapısı + sürüm (bilgilendirici: push'u engellemez, CI zaten engeller) ----------
@@ -141,6 +142,12 @@ try {
         if (dry(`${startBranch} birleşmiş, main'e dönülecek`)) process.exit(finishDry());
         leaveSpentBranch(startBranch);
         startBranch = "main";
+      } else {
+        // Birleşmeden SONRA commit eklenmiş: harcanmış dalda devam etmek değişikliği PR'sız bırakır. Yeni dalı origin/main'den aç, o commit'leri taşı.
+        if (dry(`${startBranch} birleşmiş, ${after} yeni commit var: origin/main'den yeni dala taşınacak`)) process.exit(finishDry());
+        const r = rehomeAfterMerge({ git, branch: startBranch, mergedAt: pr.mergedAt, newBranch: `auto/${stampNow()}` });
+        if (r.ok) { notes.push(`${startBranch} birleşmişti; ${r.moved} yeni commit ${r.branch} dalına taşındı (origin/main'den)${r.warn ? ` — ${r.warn}` : ""}`); startBranch = r.branch; }
+        else notes.push(`${startBranch} birleşmişti ama yeni dala taşınamadı (${r.reason}); aynı dalda devam ediliyor`);
       }
     }
   }
@@ -206,8 +213,7 @@ try {
   let branch = startBranch;
   if (DRY) { dry(`dal: ${startBranch}, ${onMain ? "yeni auto/ dalı açılacak" : onAuto ? "aynı dalda devam" : "auto/ değil"}`); }
   if (onMain && !DRY) {
-    const stamp = new Date().toISOString().replace(/\.\d+Z$/, "").replace(/[-:]/g, "").replace("T", "-");
-    branch = `auto/${stamp}`;
+    branch = `auto/${stampNow()}`;
     git("switch", "-q", "-c", branch);
     git("branch", "-f", "main", "origin/main");
   } else if (onAuto) {

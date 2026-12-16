@@ -62,6 +62,9 @@ Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). De
 ## Önceliklendirme (06.12.2026)
 `health-monitor.yml` ölçümden sonra `scripts/triage.mjs` çalıştırır: sağlık bulguları ve statik denetim temel çizgisi tek sıralı, skorlu listeye girer; önceki koşuya göre yeni/kalıcı/kötüleşti/giderildi işaretlenir. Çıktı Actions özetinde ve `health-report` artifact'ındadır; issue gövdesi değişmez. Skor kuralları ve gizlilik: [[qa-automation]].
 
+## Önce kendisi düzelt, olmazsa bildir (16.12.2026)
+`health-monitor.yml` artık `main`'de `package.json`/`package-lock.json` değişince de koşar (giderilen bulgunun issue'su 6 saat beklemeden kapanır) ve bağımlılık açığı bulursa, yama PR'ı ya da "elle müdahale gerekli" issue'su yoksa `dep-advisory.yml`'i tetikler ([[updates]]). Çözemezse o akış kendi issue'sunu açar (yinelenen tetikleme yok). Böylece açık → yama PR'ı → birleşme → izleme yeşil → issue kapanır zinciri insansız işler; yalnız çözülemeyen durum (yama yok, doğrudan bağımlılık, doğrulama düştü) kurucuya iner.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

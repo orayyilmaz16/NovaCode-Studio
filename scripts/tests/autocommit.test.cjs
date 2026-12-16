@@ -71,4 +71,68 @@ try {
   ok(fs.readFileSync(path.join(tmp, 'a.txt'), 'utf8') === 'a\nb\n' && fs.existsSync(path.join(tmp, 'yeni.sh')), 'git switch değişiklikleri stash\'siz taşır');
 } catch (e) { ok(false, 'git senaryosu', String(e.stderr || e.message)); }
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log(fails ? `\n${fails} başarısız` : '\ntüm testler geçti');
+
+// ---- birleşmiş dalda sonradan eklenen commit'ler origin/main'den yeni dala taşınır (rehomeAfterMerge), gerçek git ile
+ok(/rehomeAfterMerge\(\{ git, branch: startBranch, mergedAt: pr\.mergedAt/.test(src), 'auto-commit.mjs birleşmeden sonraki commit için rehomeAfterMerge çağırır');
+(async () => {
+  const { pathToFileURL } = require('url');
+  const lib = await import(pathToFileURL(path.join(__dirname, '..', 'auto-commit-lib.mjs')).href);
+  const mkRepo = () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-ac-rh-'));
+    const run = (cwd, env, ...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.autocrlf=false', ...a], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...env } });
+    const origin = path.join(root, 'origin.git'); fs.mkdirSync(origin);
+    run(origin, {}, 'init', '-q', '--bare', '-b', 'main');
+    const w = path.join(root, 'w'); run(root, {}, 'clone', '-q', origin, 'w');
+    const at = (iso) => ({ GIT_AUTHOR_DATE: iso, GIT_COMMITTER_DATE: iso });
+    const g = (...a) => run(w, {}, ...a);
+    const rd = (f) => fs.readFileSync(path.join(w, f), 'utf8').replace(/\r\n/g, '\n');
+    const commit = (iso, msg) => run(w, at(iso), 'commit', '-q', '-am', msg);
+    fs.writeFileSync(path.join(w, 'a.txt'), '1\n'); g('add', '.'); run(w, at('2026-12-16T09:00:00Z'), 'commit', '-q', '-m', 'ilk'); g('push', '-q', 'origin', 'HEAD:main'); g('branch', '-q', '-M', 'main'); g('branch', '-q', '--set-upstream-to=origin/main', 'main');
+    // PR dalı: 10:00'da commit, push
+    g('switch', '-q', '-c', 'auto/x'); fs.writeFileSync(path.join(w, 'a.txt'), '2\n'); commit('2026-12-16T10:00:00Z', 'pr commit'); g('push', '-q', 'origin', 'auto/x');
+    return { root, g, rd, w, at, commit, run, cleanup: () => fs.rmSync(root, { recursive: true, force: true }) };
+  };
+  // squash-merge benzetimi: main'e aynı içerikli TEK commit (farklı kimlik/patch-id), 10:30'da
+  const squash = (r, content) => { r.g('switch', '-q', 'main'); fs.writeFileSync(path.join(r.w, 'a.txt'), content); r.run(r.w, r.at('2026-12-16T10:30:00Z'), 'commit', '-q', '-am', 'squash (#1)'); r.g('push', '-q', 'origin', 'main'); r.g('switch', '-q', 'auto/x'); r.g('fetch', '-q', 'origin'); };
+
+  { // başarılı taşıma + kirli ağaç korunur
+    const r = mkRepo();
+    try {
+      squash(r, '2\n');
+      fs.writeFileSync(path.join(r.w, 'b.txt'), 'b\n'); r.g('add', 'b.txt'); r.commit('2026-12-16T12:00:00Z', 'birleşmeden sonra'); // b.txt: yeni dosya
+      fs.writeFileSync(path.join(r.w, 'kirli.txt'), 'k\n'); // izlenmeyen, kirli ağaç
+      const res = lib.rehomeAfterMerge({ git: r.g, branch: 'auto/x', mergedAt: '2026-12-16T10:30:00Z', newBranch: 'auto/yeni' });
+      ok(res.ok && res.branch === 'auto/yeni' && res.moved === 1, 'rehome: birleşmeden sonraki 1 commit taşındı', JSON.stringify(res));
+      ok(r.g('rev-parse', '--abbrev-ref', 'HEAD').trim() === 'auto/yeni', 'rehome: yeni dala geçildi');
+      ok(r.g('rev-list', '--count', 'origin/main..HEAD').trim() === '1', 'rehome: yeni dal origin/main\'in yalnız 1 commit önünde (birleşmiş PR commit\'i tekrar taşınmadı)');
+      ok(r.rd('a.txt') === '2\n' && r.rd('b.txt') === 'b\n', 'rehome: main içeriği + yeni commit içeriği var');
+      ok(fs.existsSync(path.join(r.w, 'kirli.txt')), 'rehome: kirli ağaç (stash) korunur');
+      ok(!r.g('branch', '--list', 'auto/x').trim(), 'rehome: harcanmış yerel dal silindi');
+    } catch (e) { ok(false, 'rehome başarılı senaryo', String(e.stderr || e.message)); }
+    r.cleanup();
+  }
+  { // çakışma: her şey geri alınır, eski dalda kalınır
+    const r = mkRepo();
+    try {
+      squash(r, '9\n'); // main'de a.txt farklı
+      fs.writeFileSync(path.join(r.w, 'a.txt'), '3\n'); r.commit('2026-12-16T12:00:00Z', 'çakışacak');
+      fs.writeFileSync(path.join(r.w, 'kirli.txt'), 'k\n');
+      const res = lib.rehomeAfterMerge({ git: r.g, branch: 'auto/x', mergedAt: '2026-12-16T10:30:00Z', newBranch: 'auto/yeni' });
+      ok(!res.ok && res.reason === 'conflict', 'rehome: çakışmada ok=false, neden conflict', JSON.stringify(res));
+      ok(r.g('rev-parse', '--abbrev-ref', 'HEAD').trim() === 'auto/x' && !r.g('branch', '--list', 'auto/yeni').trim(), 'rehome: çakışmada eski dala dönülür, yeni dal kalmaz');
+      ok(r.rd('a.txt') === '3\n' && fs.existsSync(path.join(r.w, 'kirli.txt')), 'rehome: çakışmada commit ve kirli ağaç aynen korunur');
+      ok(!r.g('status', '--porcelain').includes('UU'), 'rehome: yarım cherry-pick bırakılmaz');
+    } catch (e) { ok(false, 'rehome çakışma senaryosu', String(e.stderr || e.message)); }
+    r.cleanup();
+  }
+  { // birleşmeden sonra commit yoksa: taşınacak bir şey yok (ok, moved 0)
+    const r = mkRepo();
+    try {
+      squash(r, '2\n');
+      const res = lib.rehomeAfterMerge({ git: r.g, branch: 'auto/x', mergedAt: '2026-12-16T10:30:00Z', newBranch: 'auto/yeni' });
+      ok(res.ok && res.moved === 0, 'rehome: taşınacak commit yoksa moved=0', JSON.stringify(res));
+    } catch (e) { ok(false, 'rehome boş senaryo', String(e.stderr || e.message)); }
+    r.cleanup();
+  }
+  console.log(fails ? `\n${fails} başarısız` : '\ntüm testler geçti');
+})();
