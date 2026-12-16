@@ -110,6 +110,15 @@ export function orderBySlowest(tests, durations = {}) {
   return [...tests].sort((a, b) => (known(a) === known(b) ? (known(a) ? durations[b] - durations[a] : 0) || a.localeCompare(b) : known(a) ? 1 : -1));
 }
 
+/** Kararsız test geçmişi (yerel, node_modules/.cache): son `keep` koşu; kasa bekçisi tekrar eden kararsızları listeler. Saf: testli. */
+export function recordRun(history, entry, keep = 100) { return [...(Array.isArray(history) ? history : []), entry].slice(-keep); }
+export function flakyStats(history, minCount = 2) {
+  const c = new Map();
+  for (const h of Array.isArray(history) ? history : []) for (const t of h.flaky || []) c.set(t, (c.get(t) || 0) + 1);
+  return [...c.entries()].filter(([, n]) => n >= minCount).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([test, count]) => ({ test, count }));
+}
+const FLAKY_FILE = join(ROOT, "node_modules", ".cache", "nova-test-flaky.json");
+const saveRun = (entry) => { try { let h = []; try { h = JSON.parse(readFileSync(FLAKY_FILE, "utf8")); } catch { /* ilk koşu */ } mkdirSync(dirname(FLAKY_FILE), { recursive: true }); writeFileSync(FLAKY_FILE, JSON.stringify(recordRun(h, entry))); } catch { /* geçmiş yazılamadı: test sonucunu etkilemez */ } };
 const TIMES_FILE = join(ROOT, "node_modules", ".cache", "nova-test-times.json");
 const loadTimes = () => { try { return JSON.parse(readFileSync(TIMES_FILE, "utf8")); } catch { return {}; } };
 const saveTimes = (t) => { try { mkdirSync(dirname(TIMES_FILE), { recursive: true }); writeFileSync(TIMES_FILE, JSON.stringify(t)); } catch { /* önbellek yazılamadı: sıra bir dahaki sefere eski kalır */ } };
@@ -214,6 +223,7 @@ async function main() {
   saveTimes(times);
   const failed = results.filter((r) => !r.ok);
   const flaky = results.filter((r) => r.flaky !== undefined && r.ok);
+  if (!opts.changed && !opts.filters.length) saveRun({ at: new Date().toISOString().slice(0, 10), ran: results.length, flaky: flaky.map((r) => r.file.replace(TEST_RE, "")), failed: failed.map((r) => r.file.replace(TEST_RE, "")) });
   for (const r of failed) {
     console.log(`\n── ${r.file} (çıkış ${r.code}) ──`);
     const fl = failLines(r.out);

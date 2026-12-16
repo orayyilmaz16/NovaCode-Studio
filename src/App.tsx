@@ -1914,6 +1914,16 @@ export function App() {
   const eSelectA = useEvent((id: string) => selectInGroupTab(id, 'a'));
   const eSelectB = useEvent((id: string) => selectInGroupTab(id, 'b'));
   // Terminal paneli React.memo: kararlı callback'ler, ilgisiz durum değişince gizli terminalin yeniden çizilmesini önler
+  // Karşılama sayfası React.memo: kararlı callback'ler (yeniden boyutlama/palet gibi ilgisiz durumda yeniden çizilmez)
+  const eLpNewFile = useEvent(() => handleNewUntitled());
+  const eLpOpenFiles = useEvent(() => { void handleOpenFileDialog(); });
+  const eLpRemote = useEvent(() => setShowRemote(true));
+  const eLpGit = useEvent(() => pickSidebar('git'));
+  const eLpAI = useEvent(() => { setShowLanding(false); setShowSettings(false); setShowRightPanel('ai'); });
+  const eLpTerminal = useEvent(() => { setShowLanding(false); setShowSettings(false); setShowBottomTerminal(true); });
+  const eLpRecent = useEvent((p: string) => { void handleOpenRecent(p); });
+  const eLpHabit = useEvent((a: HabitAction) => runHabit(a));
+  const eLpStartup = useEvent((v: boolean) => setSetting('welcomeOnStartup', v));
   const eClearLogs = useEvent(() => setLogs([]));
   const eToggleTermMax = useEvent(() => setTerminalMaximized((v) => !v));
   const eCloseTerm = useEvent(() => { setShowBottomTerminal(false); setTerminalMaximized(false); });
@@ -2381,28 +2391,20 @@ export function App() {
           <div className="flex-1 min-h-0 flex flex-col min-w-0">
             {showLanding ? (
           <LazyPanel><LandingPage
-            onNewFile={handleNewUntitled}
-            onOpenFiles={handleOpenFileDialog}
-            onOpenFolder={handleOpenFolderDialog}
-            onOpenRemote={() => setShowRemote(true)}
-            onOpenGit={() => pickSidebar('git')}
-            onOpenAI={() => {
-              setShowLanding(false);
-    setShowSettings(false);
-              setShowRightPanel('ai');
-            }}
-            onOpenTerminal={() => {
-              setShowLanding(false);
-    setShowSettings(false);
-              setShowBottomTerminal(true);
-            }}
-            onOpenRecent={handleOpenRecent}
+            onNewFile={eLpNewFile}
+            onOpenFiles={eLpOpenFiles}
+            onOpenFolder={eOpenFolderDialog}
+            onOpenRemote={eLpRemote}
+            onOpenGit={eLpGit}
+            onOpenAI={eLpAI}
+            onOpenTerminal={eLpTerminal}
+            onOpenRecent={eLpRecent}
             recentFolders={recentFolders}
             hasFolder={!!currentRootPath}
-            onSmartAction={runHabit}
+            onSmartAction={eLpHabit}
             githubLogin={auth.connected ? auth.profile?.login : null}
             showOnStartup={welcomeOnStartup}
-            onToggleStartup={(v) => setSetting('welcomeOnStartup', v)}
+            onToggleStartup={eLpStartup}
           /></LazyPanel>
             ) : (
               <div ref={groupsRef} className={`flex flex-1 min-h-0 min-w-0 ${stackCol ? 'flex-col' : 'flex-row'} ${centeredLayout && !split ? 'w-full max-w-[1000px] mx-auto' : ''}`}>

@@ -86,6 +86,24 @@ rule(["electron-main.cjs", "electron/app/agent-window.cjs"], /sandbox:\s*false/,
 rule(MAIN, /nodeIntegration:\s*true|contextIsolation:\s*false|webSecurity:\s*false|allowRunningInsecureContent:\s*true/, "SEC-WEBPREFS", "kritik", "güvenlik", "Tehlikeli webPreferences ayarı");
 rule(ALL_CODE, /\beval\s*\(|new Function\s*\(/, "SEC-EVAL", "yüksek", "güvenlik", "eval / new Function kullanımı");
 rule(SRC, /dangerouslySetInnerHTML|\.innerHTML\s*=|insertAdjacentHTML/, "SEC-HTML", "orta", "güvenlik", "Ham HTML basımı; DOMPurify ile temizlendiğini doğrula", { skip: /DOMPurify|sanitize/i });
+// Yerel HTTP sunucusu istek yolundan dosya yolu kuruyorsa (CodeQL js/path-injection): istekten türeyen değişken join/resolve/normalize'a girmemeli;
+// yol önceden indekslenmiş tablodan sunulmalı (render-bench `indexDir`, 16.12.2026). Saf yardımcı: scripts/tests/audit.test.cjs.
+function srvPathHit(t) {
+  if (!/\breq\.url\b/.test(t)) return 0;
+  const tainted = new Set(["req.url"]);
+  for (const m of t.matchAll(/(?:let|const|var)\s+(\w+)\s*=\s*[^;\n]*(?:req\.url|decodeURIComponent|\.pathname)/g)) tainted.add(m[1]);
+  const lines = t.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const m = /\b(?:join|resolve|normalize)\(([^)]*)\)/.exec(lines[i]);
+    const args = m ? m[1].replace(/(["'`])(?:\\.|(?!\1).)*\1/g, '""') : ""; // dize sabitleri değişken sayılmaz
+    if (m && [...tainted].some((v) => new RegExp("(^|[^\\w.])" + v.replace(".", "\\.") + "([^\\w]|$)").test(args))) return i + 1;
+  }
+  return 0;
+}
+for (const f of [...SERVER, ...walk("scripts", /\.(mjs|cjs)$/).filter((f) => !/audit\.test\.cjs$/.test(f))]) {
+  const line = srvPathHit(text(f));
+  if (line) add("SEC-SRV-PATH", "yüksek", "güvenlik", f, line, "Yerel sunucu istek yolundan dosya yolu kuruyor (path traversal / CodeQL js/path-injection); yolu önceden indekslenmiş tablodan sun");
+}
 // openExternal: dosyada safeHttpsUrl (electron/security/external-url.cjs) kullanılmıyorsa bildir; kullanılıyorsa adres ayrıştırılıp doğrulanmıştır
 for (const f of MAIN) {
   if (f.endsWith('external-url.cjs')) continue;

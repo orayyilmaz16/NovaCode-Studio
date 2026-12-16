@@ -46,6 +46,7 @@
 | `perf:check` | `node scripts/perf-bench.cjs fs --check` |
 | `perf:startup` | `node scripts/perf-bench.cjs startup --check` |
 | `perf:render` | `node scripts/render-bench.mjs --check` |
+| `ipc:girdi` | `node scripts/ipc-input-report.mjs` |
 | `boot:check` | `node scripts/boot-check.cjs` |
 | `smoke:ui` | `electron scripts/smoke-ui.cjs` |
 | `harden:check` | `node scripts/tests/electron-hardening.test.cjs` |
@@ -118,7 +119,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2724 |
+| `src/App.tsx` | 2726 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 805 |
 
@@ -168,7 +169,7 @@
 | `src/components/GithubProfileWindow.tsx` | 94 |
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
-| `src/components/LandingPage.tsx` | 190 |
+| `src/components/LandingPage.tsx` | 193 |
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
@@ -335,7 +336,7 @@
 | Dosya | Satır |
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 265 |
+| `scripts/audit-scan.mjs` | 283 |
 | `scripts/auto-commit-lib.mjs` | 100 |
 | `scripts/auto-commit.mjs` | 267 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -360,7 +361,8 @@
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
-| `scripts/kasa-bekci.mjs` | 106 |
+| `scripts/ipc-input-report.mjs` | 59 |
+| `scripts/kasa-bekci.mjs` | 113 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
@@ -369,10 +371,10 @@
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release.mjs` | 305 |
-| `scripts/render-bench.mjs` | 233 |
+| `scripts/render-bench.mjs` | 234 |
 | `scripts/repo-meta-lib.mjs` | 28 |
 | `scripts/repo-meta.mjs` | 55 |
-| `scripts/run-tests.mjs` | 233 |
+| `scripts/run-tests.mjs` | 243 |
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
@@ -398,7 +400,7 @@
 | `scripts/tests/ai-security.test.cjs` | 84 |
 | `scripts/tests/ai-tools.test.cjs` | 73 |
 | `scripts/tests/analytics.test.cjs` | 143 |
-| `scripts/tests/audit.test.cjs` | 62 |
+| `scripts/tests/audit.test.cjs` | 71 |
 | `scripts/tests/autocommit-subject.test.cjs` | 38 |
 | `scripts/tests/autocommit.test.cjs` | 138 |
 | `scripts/tests/autofix.test.cjs` | 41 |
@@ -442,6 +444,7 @@
 | `scripts/tests/i18n.test.cjs` | 100 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
+| `scripts/tests/ipc-input-report.test.cjs` | 22 |
 | `scripts/tests/kasa-bekci.test.cjs` | 78 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
 | `scripts/tests/layout-menu.test.cjs` | 75 |
@@ -474,7 +477,7 @@
 | `scripts/tests/render-bench.test.cjs` | 32 |
 | `scripts/tests/replace.test.cjs` | 71 |
 | `scripts/tests/repo-meta.test.cjs` | 56 |
-| `scripts/tests/run-tests.test.cjs` | 85 |
+| `scripts/tests/run-tests.test.cjs` | 88 |
 | `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
 | `scripts/tests/search-smart.test.cjs` | 103 |
@@ -485,7 +488,7 @@
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 168 |
 | `scripts/tests/sidebar-responsive.test.cjs` | 106 |
-| `scripts/tests/smart-welcome.test.cjs` | 88 |
+| `scripts/tests/smart-welcome.test.cjs` | 89 |
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/source-control.test.cjs` | 44 |
 | `scripts/tests/ssh-sftp.test.cjs` | 272 |

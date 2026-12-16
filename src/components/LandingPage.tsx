@@ -60,7 +60,7 @@ const Tip: React.FC<{ label: string; keys: string; index: number }> = ({ label, 
   </li>
 );
 
-export const LandingPage: React.FC<LandingPageProps> = ({
+const LandingPageImpl: React.FC<LandingPageProps> = ({
   onNewFile,
   onOpenFiles,
   onOpenFolder,
@@ -188,3 +188,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     </div>
   );
 };
+
+// memo: karşılama sayfası ilgisiz App durumunda (yeniden boyutlama, palet) yeniden çizilmesin; App kararlı callback geçer.
+export const LandingPage = React.memo(LandingPageImpl);

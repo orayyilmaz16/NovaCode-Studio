@@ -37,6 +37,11 @@ type: aksiyon
 3. Hata, arayüz, özellik: yarış koşulları, veri kaybı, i18n boşlukları, erişilebilirlik, [[ui-design]] kural ihlalleri, VS Code'a göre eksik özellikler, test boşlukları.
 4. Bulguları önem sırasıyla [[BACKLOG]]'a yaz (kimlik, önem, dosya:satır, sorun, çözüm, durum).
 
+## Betik/sunucu path-injection kuralı ve IPC girdi raporu (16.12.2026)
+- **`SEC-SRV-PATH`** (`audit-scan.mjs`, yüksek): `server/` ve `scripts/` altında `req.url`'den türeyen değişken `join/resolve/normalize`'a girerse bildirir (CodeQL `js/path-injection`; olay: `render-bench.mjs` 3 uyarı). Doğru kalıp: dizini önceden tarayıp URL→dosya tablosundan sunmak (`indexDir`). Dize sabitleri değişken sayılmaz; kendi test dosyası taranmaz. Test: `audit.test.cjs`.
+- **`npm run ipc:girdi`** (`scripts/ipc-input-report.mjs`, yalnız rapor, çıkış 0): 210 `ipcMain.handle` için argüman var mı, gövdede doğrulama işareti var mı, yol adlı argüman yol doğrulayıcısına (`isValidPath`, `guard`, `writable`, `safeRelPaths`, `cleanPosix`…) giriyor mu. İlk koşu: 24 aday, 2'ye indi, ikisi de elle okundu ve doğrulanıyor (`ssh:browse/open` → `cleanPosix`); **gerçek bir yol doğrulama açığı bulunmadı.** Sezgiseldir: işaretsiz = aday, açık değil; `guard(...)` sarmalı işleyicilerde ilk argüman (`repoPath`) listeye girmez. Test: `ipc-input-report.test.cjs`.
+- Ders: `-->` için `replace(/-->/g, "")` yetmez (`--!>`); `<`/`>` tümden atılır (`durum-add.mjs`, CodeQL `js/bad-tag-filter`, 16.12.2026). Bu uyarı birleşme sonrası `main` taramasında çıktı ve sağlık izleme issue açtı (#470).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -44,7 +49,7 @@ type: aksiyon
 - **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`
 - **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da se…
+- **Açık işler:** [[20261216-130826-app-render-ipc-4aec|16.12.2026 · app-render-ipc]]: App.tsx bölmesi hâlâ yapılmadı (kalan çizim yükü sarmalayıcılar). · [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da se…
 - **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Denetim yanlış alarmları gerekçeyle işaretlendi, `ci-cd.md` bölündü|16.12.2026 — Denetim yanlış alarmları gerekçeyle işaret…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#14.12.2026 — CodeQL HTML yorum temizleme regex yerine tarayıcıyla (`stripHtmlComments`)|14.12.2026 — CodeQL: HTML yorum temizleme regex yerine …]] · [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → aksiyon ba…]]
 - **Son sürümler (tahmini):** [[v1.27.1]] · [[v1.26.0]] · [[v1.7.0]]
 - **Harita:** [[MAP]]

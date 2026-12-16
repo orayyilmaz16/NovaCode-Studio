@@ -33,7 +33,7 @@ const d = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1
 mkdirSync(DURUM_DIR, { recursive: true });
 let file;
 do file = `${DURUM_DIR}/${stamp}-${slug}-${randomBytes(2).toString("hex")}.md`; while (existsSync(file));
-writeFileSync(file, `- ${d}: ${text}${areas.length ? ` <!-- alan: ${[...new Set(areas)].join(", ")} -->` : ""}${dogrula ? ` <!-- doğrula: ${dogrula.replace(/-->/g, "")} -->` : ""}\n`);
+writeFileSync(file, `- ${d}: ${text}${areas.length ? ` <!-- alan: ${[...new Set(areas)].join(", ").replace(/[<>]/g, "")} -->` : ""}${dogrula ? ` <!-- doğrula: ${dogrula.replace(/[<>]/g, "")} -->` : ""}\n`);
 const all = readdirSync(DURUM_DIR).filter((n) => n.endsWith(".md") && !/^readme\.md$/i.test(n)).sort();
 for (const old of durumToPrune(all, (n) => readFileSync(`${DURUM_DIR}/${n}`, "utf8"))) unlinkSync(`${DURUM_DIR}/${old}`);
 console.log(`Yazıldı: ${file}`);
