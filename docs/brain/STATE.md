@@ -332,7 +332,7 @@
 | Dosya | Satır |
 |---|---|
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 256 |
+| `scripts/audit-scan.mjs` | 265 |
 | `scripts/auto-commit-lib.mjs` | 52 |
 | `scripts/auto-commit.mjs` | 261 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -781,6 +781,7 @@
 | [[ai-chat]] | `docs/brain/details/ai-chat.md` | Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları |
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |
 | [[ai-saglayici-ve-secici]] | `docs/brain/details/ai-saglayici-ve-secici.md` | AI sağlayıcıları ve modeller, Ollama kurulumu, / ve @ seçici, commit mesajı üretimi ve denetim düzeltmeleri ayrıntıları |
+| [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |
 | [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |
 | [[git-commit-dugmeleri]] | `docs/brain/details/git-commit-dugmeleri.md` | Commit kutusundaki yapay zekâ düğmesi, akıllı ana düğme ve biçim farkı sayımı ayrıntıları |
 | [[git-gecmis-dallar]] | `docs/brain/details/git-gecmis-dallar.md` | Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları |

@@ -12,16 +12,6 @@
    "sev": "orta"
   },
   {
-   "k": "PERF-DYN-RE|src/components/Preview.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "PERF-DYN-RE|src/services/testParse.ts",
-   "n": 3,
-   "sev": "düşük"
-  },
-  {
    "k": "PERF-SYNC-FS|electron/ai/ai-prompts.cjs",
    "n": 1,
    "sev": "düşük"
@@ -142,48 +132,8 @@
    "sev": "düşük"
   },
   {
-   "k": "Q-ANY|src/App.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
    "k": "Q-ANY|src/components/EditorArea.tsx",
    "n": 5,
-   "sev": "düşük"
-  },
-  {
-   "k": "Q-CONSOLE|src/components/SnippetsEditor.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "Q-CONSOLE|src/mockFiles.ts",
-   "n": 3,
-   "sev": "düşük"
-  },
-  {
-   "k": "Q-EMPTY-CATCH|src/components/Preview.tsx",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "Q-TODO|src/i18n/uiTextAi.ts",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-HTTP|electron/ai/ai-provider.cjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-HTTP|server/analytics-server.mjs",
-   "n": 1,
-   "sev": "düşük"
-  },
-  {
-   "k": "SEC-HTTP|src/services/agentPaneUtils.ts",
-   "n": 1,
    "sev": "düşük"
   }
  ]

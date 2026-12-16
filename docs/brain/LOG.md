@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 16.12.2026 15:07 · auto/20261216-genel-iyilestirme
+<!-- sig:c2NyaXB0cy9hdWRpdC1zY2FuLm1qcyxzcmMvQXBw -->
+- Alan: [[actions/audit|audit]], [[actions/ui-design|ui-design]]
+- Kod (2): `scripts/audit-scan.mjs`, `src/App.tsx`
+- Belge (13): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/extensions.md`, `docs/brain/decisions/karar-2026-12.md` … (+5)
+- Durum: ✓ belgelendi
+
 ## 16.12.2026 14:50 · auto/20261216-114146
 <!-- sig:LmdpdGh1Yi93b3JrZmxvd3Mvc2VjdXJpdHkueW1s -->
 - Alan: [[actions/ci-cd|ci-cd]], [[actions/audit|audit]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/settings|settings]]
 - Kod (6): `scripts/tests/agent-window.test.cjs`, `src/components/EditorArea.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextTheme.ts`, `src/services/collabRoom.ts`, `src/services/settingsSchema.json`
 - Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
-- Durum: ✓ belgelendi
-
-## 10.12.2026 06:21 · auto/20261209-094923
-<!-- sig:c3JjL3NlcnZpY2VzL2JyYW5kSWNvbnMudHMsc3Jj -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]]
-- Kod (6): `src/services/brandIcons.ts`, `src/services/connectorCatalog.ts`, `scripts/tests/fixtures/gh-fetch-stub.mjs`, `scripts/tests/syncserver-github.test.cjs`, `src/assets/brands/asana.svg`, `src/assets/brands/atlassian.svg`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
 - Durum: ✓ belgelendi

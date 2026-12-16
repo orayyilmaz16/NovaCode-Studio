@@ -49,6 +49,15 @@ const VERIFIED = [
   { id: "PERF-LISTENER-LEAK", file: "src/components/ResizeHandle.tsx", on: "14.12.2026", why: "pagehide/visibilitychange boşaltma dinleyicileri sayfa ömrü boyunca tek sefer (flushHooked) kurulur; kaldırılmaları gerekmez" },
   { id: "PERF-LS-WRITE", file: "src/components/DiffHunks.tsx", on: "14.12.2026", why: "yalnız tıklamayla açma/kapama (tek boolean); sık yol değil" },
   { id: "PERF-LS-WRITE", file: "src/components/GitPanel.tsx", on: "14.12.2026", why: "bölüm açma/kapama durumu yalnız tıklamayla değişir (effect yalnız [open] bağımlı); taslak yazımı zaten 400 ms gecikmeli" },
+  { id: "SEC-HTTP", file: "electron/ai/ai-provider.cjs", on: "16.12.2026", why: "http:// yalnız localhost/127.0.0.1/[::1] için kabul edilir, başka adres https:// zorunlu (satır 21 denetimi)" },
+  { id: "SEC-HTTP", file: "server/analytics-server.mjs", on: "16.12.2026", why: "`new URL(req.url, \"http://x\")` yalnız göreli yolu ayrıştırmak için sahte taban; ağa istek gitmez" },
+  { id: "SEC-HTTP", file: "src/services/agentPaneUtils.ts", on: "16.12.2026", why: "şemasız girdiye http:// eklenir ama yalnız localhost/127.0.0.1 kabul edilir, kullanıcı bilgisi reddedilir" },
+  { id: "PERF-DYN-RE", file: "src/components/Preview.tsx", on: "16.12.2026", why: "köprü betiği başına tek sefer kurulan sabit desen; döngüde değil" },
+  { id: "PERF-DYN-RE", file: "src/services/testParse.ts", on: "16.12.2026", why: "test çıktısı ayrıştırmada çalıştırıcı başına birkaç kez; desen yalnız sabit sözcük içerir (kullanıcı girdisi yok)" },
+  { id: "Q-EMPTY-CATCH", file: "src/components/Preview.tsx", on: "16.12.2026", why: "satır, iframe'e gömülen köprü betiği şablon metninin içinde; önizleme sayfasında postMessage hatası bilerek yutulur" },
+  { id: "Q-TODO", file: "src/i18n/uiTextAi.ts", on: "16.12.2026", why: "arayüz metni (\"TODO notlarını bul\" hızlı komutu), gerçek yapılacak iş değil" },
+  { id: "Q-CONSOLE", file: "src/components/SnippetsEditor.tsx", on: "16.12.2026", why: "kullanıcıya gösterilen kod parçası örneği (metin), gerçek console.log çağrısı değil" },
+  { id: "Q-CONSOLE", file: "src/mockFiles.ts", on: "16.12.2026", why: "örnek dosya içeriği (metin), uygulama kodu değil" },
 ];
 const suppressed = [];
 const add = (id, sev, cat, file, line, msg) => {

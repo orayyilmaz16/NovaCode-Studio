@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261216-120658-denetim-temizligi-3f54|docs · Denetim ve belgeler]] → [[docs/brain/actions/audit|audit]] · [[doc-sync]] · [[ci-cd]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

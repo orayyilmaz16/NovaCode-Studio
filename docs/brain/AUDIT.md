@@ -6,9 +6,9 @@ Son tarama: 16.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 ## Özet
 | Alan | Bulgu |
 |---|---|
-| Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 3 |
-| Performans | kritik 0 · yüksek 0 · orta 2 · düşük 66 |
-| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 12 |
+| Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
+| Performans | kritik 0 · yüksek 0 · orta 2 · düşük 62 |
+| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 5 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
@@ -19,17 +19,13 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| düşük | SEC-HTTP | `electron/ai/ai-provider.cjs:21` | Şifresiz http:// adresi |
-| düşük | SEC-HTTP | `server/analytics-server.mjs:99` | Şifresiz http:// adresi |
-| düşük | SEC-HTTP | `src/services/agentPaneUtils.ts:53` | Şifresiz http:// adresi |
+| — | — | — | Bulgu yok |
 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | PERF-BIGFILE | `src/App.tsx:1` | 2723 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1413 satır: bölünmeli / memo ile ayrıştırılmalı |
-| düşük | PERF-DYN-RE | `src/components/Preview.tsx:58` | Döngüde dinamik RegExp üretimi olabilir |
-| düşük | PERF-DYN-RE | `src/services/testParse.ts:53,62,70` | Döngüde dinamik RegExp üretimi olabilir (3×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:104,109,112…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:446,448` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -58,25 +54,29 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kalite ve arayüz
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| düşük | Q-ANY | `src/App.tsx:903` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/components/EditorArea.tsx:81,165,352…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
-| düşük | Q-CONSOLE | `src/components/SnippetsEditor.tsx:11` | Kalan console.log |
-| düşük | Q-CONSOLE | `src/mockFiles.ts:89,91,112` | Kalan console.log (3×) |
-| düşük | Q-EMPTY-CATCH | `src/components/Preview.tsx:62` | Boş catch: hata yutuluyor |
-| düşük | Q-TODO | `src/i18n/uiTextAi.ts:378` | Açık TODO/FIXME |
 
 ## Doğrulanmış yanlış pozitifler (elle incelendi, sayıma girmez)
 - `SEC-HTML` `src/components/Preview.tsx` (14.12.2026): önizleme allow-same-origin olmayan sandbox'lı iframe'de çalışır; gelen mesajlar kaynak denetiminden geçer; ham HTML kullanıcının kendi sayfası ve sabit köprü betiği (DOMPurify değil sandbox korur)
+- `SEC-HTTP` `electron/ai/ai-provider.cjs` (16.12.2026): http:// yalnız localhost/127.0.0.1/[::1] için kabul edilir, başka adres https:// zorunlu (satır 21 denetimi)
+- `SEC-HTTP` `src/services/agentPaneUtils.ts` (16.12.2026): şemasız girdiye http:// eklenir ama yalnız localhost/127.0.0.1 kabul edilir, kullanıcı bilgisi reddedilir
+- `SEC-HTTP` `server/analytics-server.mjs` (16.12.2026): `new URL(req.url, "http://x")` yalnız göreli yolu ayrıştırmak için sahte taban; ağa istek gitmez
+- `PERF-DYN-RE` `src/components/Preview.tsx` (16.12.2026): köprü betiği başına tek sefer kurulan sabit desen; döngüde değil
+- `PERF-DYN-RE` `src/services/testParse.ts` (16.12.2026): test çıktısı ayrıştırmada çalıştırıcı başına birkaç kez; desen yalnız sabit sözcük içerir (kullanıcı girdisi yok)
 - `PERF-LS-WRITE` `src/components/DiffHunks.tsx` (14.12.2026): yalnız tıklamayla açma/kapama (tek boolean); sık yol değil
 - `PERF-LS-WRITE` `src/components/GitPanel.tsx` (14.12.2026): bölüm açma/kapama durumu yalnız tıklamayla değişir (effect yalnız [open] bağımlı); taslak yazımı zaten 400 ms gecikmeli
 - `PERF-LISTENER-LEAK` `src/components/Preview.tsx` (14.12.2026): 3 dinleyici iframe'e enjekte edilen köprü betiğinin içinde (şablon metin) ve iframe ile birlikte yok olur; pencere 'message' dinleyicisi temizlenir
 - `PERF-LISTENER-LEAK` `src/components/ResizeHandle.tsx` (14.12.2026): pagehide/visibilitychange boşaltma dinleyicileri sayfa ömrü boyunca tek sefer (flushHooked) kurulur; kaldırılmaları gerekmez
 - `PERF-LISTENER-LEAK` `src/main.tsx` (14.12.2026): uygulama ömrü boyunca duran genel hata/ret kancaları; kaldırmak gerekmez
+- `Q-EMPTY-CATCH` `src/components/Preview.tsx` (16.12.2026): satır, iframe'e gömülen köprü betiği şablon metninin içinde; önizleme sayfasında postMessage hatası bilerek yutulur
+- `Q-TODO` `src/i18n/uiTextAi.ts` (16.12.2026): arayüz metni ("TODO notlarını bul" hızlı komutu), gerçek yapılacak iş değil
+- `Q-CONSOLE` `src/components/SnippetsEditor.tsx` (16.12.2026): kullanıcıya gösterilen kod parçası örneği (metin), gerçek console.log çağrısı değil
+- `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/ci-cd|ci-cd]] 16 KB
-- Diğer büyük notlar: yok
+- Yaklaşan (≥ 16 KB): yok
+- Diğer büyük notlar: `docs/brain/DECISIONS.md` 41 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Kural→test bağı (`enforcedBy`): 37/37 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/122
