@@ -45,6 +45,7 @@
 | `perf` | `node scripts/perf-bench.cjs fs` |
 | `perf:check` | `node scripts/perf-bench.cjs fs --check` |
 | `perf:startup` | `node scripts/perf-bench.cjs startup --check` |
+| `perf:render` | `node scripts/render-bench.mjs --check` |
 | `boot:check` | `node scripts/boot-check.cjs` |
 | `smoke:ui` | `electron scripts/smoke-ui.cjs` |
 | `harden:check` | `node scripts/tests/electron-hardening.test.cjs` |
@@ -117,7 +118,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2722 |
+| `src/App.tsx` | 2724 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 805 |
 
@@ -203,7 +204,7 @@
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 160 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 730 |
+| `src/components/Terminal.tsx` | 733 |
 | `src/components/TestPanel.tsx` | 219 |
 | `src/components/ThinkingMenu.tsx` | 148 |
 | `src/components/TimelinePanel.tsx` | 151 |
@@ -368,6 +369,7 @@
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release.mjs` | 305 |
+| `scripts/render-bench.mjs` | 221 |
 | `scripts/repo-meta-lib.mjs` | 28 |
 | `scripts/repo-meta.mjs` | 55 |
 | `scripts/run-tests.mjs` | 233 |
@@ -469,6 +471,7 @@
 | `scripts/tests/preview-csp.test.cjs` | 66 |
 | `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/release.test.cjs` | 161 |
+| `scripts/tests/render-bench.test.cjs` | 25 |
 | `scripts/tests/replace.test.cjs` | 71 |
 | `scripts/tests/repo-meta.test.cjs` | 56 |
 | `scripts/tests/run-tests.test.cjs` | 85 |

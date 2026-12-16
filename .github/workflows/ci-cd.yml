@@ -82,6 +82,10 @@ jobs:
       - name: Dosya işleme performansı (gezinme, arama, 10 MB okuma; tavan scripts/perf-baseline.json)
         run: npm run perf:check
 
+      - name: Renderer çizim sayımı (bilgi; tavan scripts/render-baseline.json, aşım yayını durdurmaz)
+        continue-on-error: true
+        run: node scripts/render-bench.mjs --check --summary
+
   # 2) Etiket (PR'da hazırlanan sürüm için; yalnız main push)
   version:
     name: Otomatik Sürümleme

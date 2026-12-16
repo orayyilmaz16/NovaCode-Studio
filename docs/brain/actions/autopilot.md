@@ -157,7 +157,6 @@ Secret'lar repoya kod olarak yazılmaz. Değer yapıştırmak için:
 - **Yazar:** [[qa-agile]] · [[QA]] · [[SPRINTS]] · [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`
 - **İzlediği kod:** `scripts/auto-commit.mjs`, `scripts/auto-commit-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]]: ilk CI açılış ölçümünden sonra scripts/perf-baseline.json içine startup_ci tabanı yazılma…
 - **İlgili kararlar (tahmini):** [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]] · [[karar-2026-11#28.11.2026 (Otopilot zamanlanmış tarama, sprint devri, proje senkronu, mekanik düzeltme)|28.11.2026 (Otopilot: zamanlanmış tarama, sprint devri,…]] · [[karar-2026-11#28.11.2026 (Milestone yapısı sprint ve karar)|28.11.2026 (Milestone yapısı: sprint ve karar)]] · [[karar-2026-11#28.11.2026 (Sprint 1 onayı ve backlog issue'ları)|28.11.2026 (Sprint 1 onayı ve backlog issue'ları)]] · [[karar-2026-11#27.11.2026 — Etiket tamamlayıcı (`release-finalize.yml`); bot PR onayı otomatikleştirilmedi|27.11.2026 — Etiket tamamlayıcı (`release-finalize.yml`…]]
 - **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.22.0]] · [[v1.19.2]]
 - **Harita:** [[MAP]]

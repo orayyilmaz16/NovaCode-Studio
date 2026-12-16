@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 16.12.2026 15:46 · auto/20261216-maksimum-optimizasyon
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLHNj -->
+- Alan: [[actions/ci-cd|ci-cd]], [[actions/ui-design|ui-design]], [[actions/terminal|terminal]], [[actions/testing|testing]]
+- Kod (7): `.github/workflows/ci-cd.yml`, `scripts/perf-baseline.json`, `src/App.tsx`, `src/components/Terminal.tsx`, `scripts/render-baseline.json`, `scripts/render-bench.mjs`, `scripts/tests/render-bench.test.cjs`
+- Belge (18): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/autopilot.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/i18n.md` … (+10)
+- Durum: ✓ belgelendi
+
 ## 16.12.2026 15:28 · auto/20261216-otonom-sertlestirme
 <!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLC5n -->
 - Alan: [[actions/ci-cd|ci-cd]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/testing|testing]]
 - Kod (1): `scripts/tests/agent-window.test.cjs`
 - Belge (2): `AGENT.md`, `docs/brain/actions/testing.md`
-- Durum: ✓ belgelendi
-
-## 10.12.2026 06:36 · auto/20261209-094923
-<!-- sig:ZWxlY3Ryb24vZ2l0L2dpdGh1Yi5janMsc2NyaXB0 -->
-- Alan: [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (15): `electron/git/github.cjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/syncserver-github.test.cjs`, `server/deploy/README.md`, `server/sync-server.mjs`, `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/components/EditorArea.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextConnectors.ts`, `src/services/connectorCatalog.ts` … (+3)
-- Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`, `docs/brain/actions/testing.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
 - Durum: ✓ belgelendi

@@ -1913,6 +1913,11 @@ export function App() {
   const eOpenPath = useEvent((p: string) => void openFileAt(p));
   const eSelectA = useEvent((id: string) => selectInGroupTab(id, 'a'));
   const eSelectB = useEvent((id: string) => selectInGroupTab(id, 'b'));
+  // Terminal paneli React.memo: kararlı callback'ler, ilgisiz durum değişince gizli terminalin yeniden çizilmesini önler
+  const eClearLogs = useEvent(() => setLogs([]));
+  const eToggleTermMax = useEvent(() => setTerminalMaximized((v) => !v));
+  const eCloseTerm = useEvent(() => { setShowBottomTerminal(false); setTerminalMaximized(false); });
+  const eOpenFolderDialog = useEvent(() => { void handleOpenFolderDialog(); });
   const eCloseTab = useEvent((id: string) => void handleCloseTab(id)); // Açık Editörler listesi: dosyayı her yerden kapatır
   const eCloseA = useEvent((id: string) => closeInGroup(id, 'a'));
   const eCloseB = useEvent((id: string) => closeInGroup(id, 'b'));
@@ -2488,17 +2493,14 @@ export function App() {
           >
             <LazyPanel><Terminal
               logs={logs}
-              onClear={() => setLogs([])}
+              onClear={eClearLogs}
               cwd={currentRootPath}
               branch={gitStatus.isRepo && terminalShowBranch ? gitStatus.branch : null}
               visible={showBottomTerminal}
               maximized={terminalMaximized}
-              onToggleMaximize={() => setTerminalMaximized((v) => !v)}
-              onClose={() => {
-                setShowBottomTerminal(false);
-                setTerminalMaximized(false);
-              }}
-              onOpenFolder={handleOpenFolderDialog}
+              onToggleMaximize={eToggleTermMax}
+              onClose={eCloseTerm}
+              onOpenFolder={eOpenFolderDialog}
             /></LazyPanel>
           </div>
         </div>

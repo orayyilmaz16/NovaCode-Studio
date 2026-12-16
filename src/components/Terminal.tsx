@@ -89,7 +89,7 @@ const Output: React.FC<{ text: string }> = React.memo(({ text }) => {
   );
 });
 
-export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, visible, maximized, onToggleMaximize, onClose, onOpenFolder }) => {
+const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, visible, maximized, onToggleMaximize, onClose, onOpenFolder }) => {
   const wantShell = String(useSettingValue('defaultShell') || 'powershell');
   const colorInput = useSettingValue('terminalColorInput') !== false;
   const fontSize = Number(useSettingValue('terminalFontSize')) || 12;
@@ -728,3 +728,6 @@ export const Terminal: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, 
     </div>
   );
 };
+
+// memo: gizli terminal paneli, ilgisiz App durumu (palet, yeniden boyutlama) değişince yeniden çizilmesin (16.12.2026, render-bench ölçümü).
+export const Terminal = React.memo(TerminalImpl);
