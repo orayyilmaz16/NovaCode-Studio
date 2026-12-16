@@ -92,6 +92,6 @@ Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mant
 - **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
 - **Denetleyen testler:** `update.test.cjs`, `whats-new.test.cjs`
 - **İlgili kararlar (tahmini):** [[DECISIONS#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-12#06.12.2026 — Sessiz yerinde güncelleme|06.12.2026 — Sessiz yerinde güncelleme]] · [[karar-2026-12#06.12.2026 — Güncelleme sonrası Yenilikler karşılaması|06.12.2026 — Güncelleme sonrası Yenilikler karşılaması]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]]
-- **Son sürümler (tahmini):** [[v1.26.2]] · [[v1.20.1]] · [[v1.19.7]]
+- **Son sürümler (tahmini):** [[v1.27.0]] · [[v1.26.2]] · [[v1.20.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

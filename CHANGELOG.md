@@ -6,6 +6,30 @@
 
 ### en
 
+## 1.27.0 - 16.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Düzeltmeler
+- **Dış bağlantılar:** Tarayıcıda açılan adresler tek yerde ayrıştırılıp doğrulanıyor (yalnız https, kimlik bilgisi yok); GitHub bağlantıları artık ham metinle değil normalleştirilmiş adresle açılıyor.
+
+#### İyileştirmeler
+- **Bağımlılıklar güncellendi:** @types/react 19.3.3 → 19.3.4, lib0 0.2.120 → 0.2.121, lucide-react 1.90.0 → 1.91.0, prettier 3.10.2 → 3.10.3.
+- **Daha hızlı açılış:** Açılışta indirilen dil metinleri yarıya yakın küçüldü (gzip 194 KB → 102 KB); Agent Window, MCP ve bağlayıcı metinleri yalnız ilgili ekran açılınca yüklenir.
+- **Daha akıcı panel boyutlandırma:** Kenar çubuğu, terminal ve yan panel genişliği sürüklenirken tarayıcı depolamasına her karede yazılmıyor; değer bırakınca bir kez kaydediliyor.
+- **Menü kodu ayrıldı:** Üst menü tanımı App.tsx'ten ayrı modüle taşındı (davranış aynı, ana dosya 116 satır küçüldü).
+- **Oturum ve komut paleti kodu ayrıldı:** Oturum geri yükleme ve komut paleti tanımı App.tsx'ten ayrı modüllere taşındı (davranış aynı, ana dosya 2722 satıra indi); açılış ölçümü açık uygulamayla çakışmadan çalışır.
+
+### English
+#### Fixes
+- **External links:** Addresses opened in the browser are parsed and validated in one place (https only, no credentials); GitHub links now open with a normalized address instead of the raw text.
+
+#### Improvements
+- **Dependencies updated:** @types/react 19.3.3 → 19.3.4, lib0 0.2.120 → 0.2.121, lucide-react 1.90.0 → 1.91.0, prettier 3.10.2 → 3.10.3.
+- **Faster startup:** The language text downloaded at startup is almost halved (gzip 194 KB → 102 KB); Agent Window, MCP and connector texts load only when that screen opens.
+- **Smoother panel resizing:** Dragging the sidebar, terminal or side panel width no longer writes to browser storage on every frame; the value is saved once when you let go.
+- **Menu code split out:** The top menu definition moved out of App.tsx into its own module (same behavior, main file 116 lines smaller).
+- **Session and command palette code split out:** Session restore and the command palette definition moved out of App.tsx into their own modules (same behavior, main file down to 2722 lines); startup measurement no longer clashes with a running app.
+
 ## 1.26.2 - 14.12.2026
 <!-- level: patch -->
 ### Türkçe
