@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261216-124244-renderer-olcum-2173|16.12.2026 · renderer-olcum]] → [[performance]] · [[testing]] · [[ci-cd]]
 - [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]] → [[ci-cd]] · [[updates]] · [[autopilot]] · [[testing]] · [[doc-sync]] · [[performance]]
 - [[20261216-120509-denetim-temizligi-2567|16.12.2026 · denetim-temizligi]] → [[docs/brain/actions/audit|audit]] · [[ci-cd]]
 - [[20261216-114850-guvenlik-performans-turu-e304|16.12.2026 · guvenlik-performans-turu]] → [[performance]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261212-084313-mcp-secici-kenar-75bf|12.12.2026 · mcp-secici-kenar]] → [[mcp]] · [[ui-design]] · [[extensions]]
 - [[20261212-082823-guven-varsayilan-kisitli-0c3e|12.12.2026 · guven-varsayilan-kisitli]] → [[updates]] · [[settings]]
 - [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]] → [[analytics]] · [[docs/brain/actions/audit|audit]] · [[git-github]]
-- [[20261211-084712-sohbet-secici-dbb5|11.12.2026 · sohbet-secici]] → [[mcp]] · [[terminal]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

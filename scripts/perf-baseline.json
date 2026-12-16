@@ -31,5 +31,23 @@
       "process_total_ms": 3593
     },
     "at": "2026-12-16"
+  },
+  "startup_ci": {
+    "measured": {
+      "to_ready_ms": 261.3,
+      "to_loaded_ms": 259.5,
+      "deferred_ms": 95.7,
+      "quit_hooks_ms": 0.8,
+      "process_total_ms": 1209.7
+    },
+    "ceiling_ms": {
+      "to_ready_ms": 784,
+      "to_loaded_ms": 779,
+      "deferred_ms": 287,
+      "quit_hooks_ms": 50,
+      "process_total_ms": 3629
+    },
+    "at": "2026-12-16",
+    "source": "GitHub Actions windows-latest, PR #467 duman testi (1 koşu, 3 çalışma, en iyi)"
   }
 }

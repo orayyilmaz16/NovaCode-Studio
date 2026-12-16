@@ -90,7 +90,6 @@ Kaynak: `.github/repo-meta.json` (Türkçe açıklama, 16 konu etiketi, varsayı
 - **Ayrıntı notları:** [[ci-cd-gecmis]]
 - **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`
 - **İzlediği kod:** `.github/workflows/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]]: ilk CI açılış ölçümünden sonra scripts/perf-baseline.json içine startup_ci tabanı yazılma…
 - **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.24.0]] · [[v1.17.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
