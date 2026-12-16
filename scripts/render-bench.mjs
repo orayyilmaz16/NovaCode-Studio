@@ -11,9 +11,9 @@
 // KVKK: yalnız sayılar; yerel geçici klasör ve yerel sunucu (127.0.0.1); dış servise veri gitmez, kullanıcı verisi okunmaz.
 import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
-import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, extname, join, normalize, resolve, sep } from "node:path";
+import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -69,13 +69,25 @@ export const HOOK_SOURCE = `(() => {
 
 // ---------- altyapı ----------
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff": "font/woff", ".woff2": "font/woff2", ".ttf": "font/ttf", ".wasm": "application/wasm", ".map": "application/json" };
+/** Derleme klasörünü önceden tarar: URL yolu → dosya tablosu. İstek yolu hiçbir zaman dosya yoluna eklenmez (path traversal yok). */
+export function indexDir(dir) {
+  const map = new Map();
+  const walk = (d, prefix) => {
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      if (e.isDirectory()) walk(join(d, e.name), `${prefix}${e.name}/`);
+      else if (e.isFile()) map.set(`${prefix}${e.name}`, join(d, e.name));
+    }
+  };
+  walk(dir, "/");
+  return map;
+}
 function serve(dir) {
+  const files = indexDir(dir);
   const srv = createServer((req, res) => {
-    let p = decodeURIComponent((req.url || "/").split("?")[0]);
+    let p = (req.url || "/").split("?")[0];
+    try { p = decodeURIComponent(p); } catch { res.writeHead(400); res.end(); return; }
     if (p.endsWith("/")) p += "index.html";
-    const file = normalize(join(dir, p));
-    if (!file.startsWith(dir + sep) && file !== dir) { res.writeHead(403); res.end(); return; }
-    const target = existsSync(file) && statSync(file).isFile() ? file : join(dir, "index.html");
+    const target = files.get(p) || files.get("/index.html");
     res.writeHead(200, { "content-type": MIME[extname(target)] || "application/octet-stream", "cache-control": "no-store" });
     res.end(readFileSync(target));
   });
