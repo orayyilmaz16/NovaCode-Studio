@@ -182,11 +182,12 @@ async function measure() {
       await evalJs("(document.querySelector('.monaco-editor textarea') || document.querySelector('.monaco-editor .inputarea')).focus(), true");
       await settle(800, 8000);
       const a = await snap();
-      for (let i = 0; i < 40; i++) { await S("Input.insertText", { text: "a" }); await sleep(25); }
+      for (let i = 0; i < 40; i++) { await S("Input.dispatchKeyEvent", { type: "keyDown", key: "a", code: "KeyA", text: "a", unmodifiedText: "a", windowsVirtualKeyCode: 65 }); await S("Input.dispatchKeyEvent", { type: "keyUp", key: "a", code: "KeyA", windowsVirtualKeyCode: 65 }); await sleep(25); }
       await settle(800, 8000);
       typing = diff(a, await snap());
       typing.per_key_renders = Math.round((typing.renders / 40) * 10) / 10;
       // Doğrulama: metin gerçekten editöre girdi mi (girmediyse 0 çizim yanıltıcı olurdu)
+      if (process.env.RB_DEBUG) console.log("debug:", await evalJs("JSON.stringify({ active: document.activeElement && (document.activeElement.tagName + '.' + document.activeElement.className), editors: document.querySelectorAll('.monaco-editor').length, ta: (document.querySelector('.monaco-editor textarea')||{}).value, lines: (document.querySelector('.monaco-editor .view-lines')||{}).textContent, landing: !!document.querySelector('[data-landing], .landing') })"));
       const typed = await evalJs("(document.querySelector('.monaco-editor .view-lines')?.textContent || '').replace(/\\u00a0/g, ' ').split('a').length - 1");
       typing.typed_chars = typed;
       if (typed < 30) typing = { skipped: `metin editöre girmedi (${typed}/40)` };

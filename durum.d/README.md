@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261216-130826-app-render-ipc-4aec|16.12.2026 · app-render-ipc]] → [[performance]] · [[testing]] · [[docs/brain/actions/audit|audit]]
 - [[20261216-125437-codeql-render-bench-ddab|16.12.2026 · codeql-render-bench]] → [[performance]] · [[ci-cd]]
 - [[20261216-124244-renderer-olcum-2173|16.12.2026 · renderer-olcum]] → [[performance]] · [[testing]] · [[ci-cd]]
 - [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]] → [[ci-cd]] · [[updates]] · [[autopilot]] · [[testing]] · [[doc-sync]] · [[performance]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261212-093316-obsidian-verimlilik-1c1d|12.12.2026 · obsidian-verimlilik]] → [[obsidian]] · [[brain-maintenance]]
 - [[20261212-085511-obsidian-bagli-grafik-9cea|12.12.2026 · obsidian-bagli-grafik]] → [[obsidian]] · [[ci-cd]] · [[versioning]]
 - [[20261212-084313-mcp-secici-kenar-75bf|12.12.2026 · mcp-secici-kenar]] → [[mcp]] · [[ui-design]] · [[extensions]]
-- [[20261212-082823-guven-varsayilan-kisitli-0c3e|12.12.2026 · guven-varsayilan-kisitli]] → [[updates]] · [[settings]]
 - [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]] → [[analytics]] · [[docs/brain/actions/audit|audit]] · [[git-github]]
 
 Bağlam: [[MAP]]

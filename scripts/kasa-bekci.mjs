@@ -11,6 +11,7 @@ import { DECISIONS_DIR, DECISIONS_FILE, HEALTH, health, splitDecisions } from ".
 import { scanDocs } from "./doc-secrets.mjs";
 import { scan as egressScan } from "./egress-scan.mjs";
 import { scan as openScan, OPEN_STALE_DAYS } from "./open-items.mjs";
+import { flakyStats } from "./run-tests.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const BEKCI = { decisionDays: 180, splitTargetKb: 14, listMax: 12 };
@@ -59,10 +60,15 @@ export function splitPlan(text, name, targetKb = BEKCI.splitTargetKb) {
   return { name, totalKb: Math.round((Buffer.byteLength(t) / 1024) * 10) / 10, afterKb: Math.round(total * 10) / 10, move: move.reverse().map((s) => ({ title: s.title, kb: Math.round(s.kb * 10) / 10, target: `docs/brain/details/${name}-${slug(s.title)}.md` })) };
 }
 
+/** Yerel kararsız test geçmişi (run-tests yazar; node_modules/.cache, yalnız bu makine). Yoksa boş. */
+function flakyHistory(root) {
+  try { return flakyStats(JSON.parse(readFileSync(join(root, "node_modules", ".cache", "nova-test-flaky.json"), "utf8"))); } catch { return []; }
+}
+
 /** Rapor verisi (saf; `h` = vault.health sonucu). */
 export function collect({ root = ROOT, now = new Date(), h = health(root, undefined, now) } = {}) {
   const plans = h.split.map((r) => splitPlan(readFileSync(join(root, r.f), "utf8"), r.f.replace(/^.*\//, "").replace(/\.md$/, "")));
-  return { h, plans, aged: agedDecisions(allDecisions(root), now), secrets: scanDocs(root), egress: egressScan(root), open: openScan(root, now) };
+  return { h, plans, aged: agedDecisions(allDecisions(root), now), secrets: scanDocs(root), egress: egressScan(root), open: openScan(root, now), flaky: flakyHistory(root) };
 }
 
 export function actionable(d) {
@@ -89,6 +95,7 @@ export function toMarkdown(d, now = new Date()) {
     ...oi.filter((o) => o.state === "kapanabilir").map((o) => `- **Kapanabilir** (koşullar sağlandı): \`${o.file}\`: kapatmak için \`npm run durum:dogrula -- --kapat\``),
     ...oi.filter((o) => o.stale).map((o) => `- **Bayat** (${o.age} gün, koşulsuz): \`${o.file}\`: bitti mi? Bittiyse notta \`Açık: yok\`; sürüyorsa \`--dogrula\` koşulu ekle`),
   ], "_Kapanabilir ya da bayat açık iş yok._");
+  sec("Kararsız testler (yerel koşu geçmişi, ≥ 2 kez; bilgi, sayıya girmez)", (d.flaky || []).slice(0, BEKCI.listMax).map((x) => `- \`${x.test}\`: ${x.count} koşuda ilk denemede düştü`), "_Tekrarlayan kararsız test yok (geçmiş yalnız bu makinede tutulur)._");
   sec("Kural → test bağı (enforcedBy)", (h.enforce.uncovered || []).map((a) => `- Testi olmayan aksiyon: \`${a}\``), "_Tüm aksiyonlar testle bağlı._");
   L.push(`<!-- kasa-bekci:sayi=${actionable(d)} -->`);
   return L.join("\n");

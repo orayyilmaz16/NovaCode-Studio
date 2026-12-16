@@ -58,5 +58,14 @@ W('electron-main.cjs', "const fs = require('fs'); fs.readFileSync('x');\n");
 r = run('--check');
 ok(r.status === 0, 'düşük/orta önemli yeni bulgu CI kapısını kırmaz', r.stdout);
 
+// yerel sunucu: istek yolu dosya yoluna eklenirse yüksek bulgu (CodeQL js/path-injection sınıfı); tablo araması güvenli
+W('scripts/bad-srv.mjs', "import { createServer } from 'node:http'; import { join } from 'node:path'; import { readFileSync } from 'node:fs';\ncreateServer((req, res) => { const p = decodeURIComponent(req.url); res.end(readFileSync(join('/dist', p))); });\n");
+r = run('--check');
+ok(r.status === 1 && /SEC-SRV-PATH/.test(r.stdout), 'istek yolundan join ile dosya yolu kurmak yakalanır', r.stdout);
+W('scripts/bad-srv.mjs', "import { createServer } from 'node:http'; import { join } from 'node:path'; import { readFileSync } from 'node:fs';\nconst files = new Map([['/a', join('/dist', 'a')]]);\ncreateServer((req, res) => { const p = req.url; res.end(readFileSync(files.get(p) || join('/dist', 'u'))); });\n");
+r = run('--check');
+ok(r.status === 0 && !/SEC-SRV-PATH/.test(r.stdout), 'tablo araması ve dize sabitleri bulgu üretmez', r.stdout);
+fs.rmSync(path.join(tmp, 'scripts/bad-srv.mjs'));
+
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm denetim testleri geçti');

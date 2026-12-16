@@ -73,7 +73,8 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     const block = (app.match(/const runHabit = [\s\S]*?\n  };/) || [''])[0];
     ok(block.length > 0, 'App: runHabit tanımlı');
     for (const a of H.SUGGESTABLE) ok(new RegExp(`case '${a}'`).test(block), `App: runHabit '${a}' eylemini karşılıyor`);
-    ok(/onSmartAction=\{runHabit\}/.test(app) && /hasFolder=\{!!currentRootPath\}/.test(app), 'App: karşılamaya runHabit ve hasFolder geçiriliyor');
+    // LandingPage React.memo olduğundan App kararlı sarmalayıcı (useEvent) geçer; sarmalayıcı runHabit'i çağırmalı
+    ok(/onSmartAction=\{eLpHabit\}/.test(app) && /const eLpHabit = useEvent\(\(a: HabitAction\) => runHabit\(a\)\)/.test(app) && /hasFolder=\{!!currentRootPath\}/.test(app), 'App: karşılamaya runHabit (kararlı sarmalayıcıyla) ve hasFolder geçiriliyor');
     ok(/<SmartWelcome hasFolder=\{hasFolder\} onAction=\{onSmartAction\} \/>/.test(read('src/components/LandingPage.tsx')), 'LandingPage: SmartWelcome çiziliyor');
     // sayım noktaları: her biri kapalı listedeki kimliği kullanıyor
     const ids = [...app.matchAll(/recordHabit\('(\w+)'\)/g)].map((m) => m[1]);

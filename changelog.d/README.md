@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261216-130826-karsilama-memo-denetim-4a4a|improve · Performans ve güvenlik]] → [[docs/brain/actions/audit|audit]] · [[performance]] · [[testing]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
