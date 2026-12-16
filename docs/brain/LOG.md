@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 16.12.2026 15:57 · auto/20261216-maksimum-optimizasyon
+<!-- sig:fCxBR0VOVC5tZCxkdXJ1bS5kL1JFQURNRS5tZCxk -->
+- Alan: —
+- Kod (0): —
+- Belge (3): `AGENT.md`, `durum.d/README.md`, `durum.d/20261216-125437-codeql-render-bench-ddab.md`
+- Durum: ✓ yalnız belge değişti
+
 ## 16.12.2026 15:46 · auto/20261216-maksimum-optimizasyon
 <!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLHNj -->
 - Alan: [[actions/ci-cd|ci-cd]], [[actions/ui-design|ui-design]], [[actions/terminal|terminal]], [[actions/testing|testing]]
@@ -275,10 +282,3 @@
 - Kod (4): `src/components/AgentWindow.tsx`, `src/components/McpSettings.tsx`, `src/i18n/uiTextMcp.ts`, `src/services/mcpRemove.ts`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
 - Durum: ⚠ eksik belge: README.md; docs/wiki/
-
-## 10.12.2026 07:28 · auto/20261209-094923
-<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
-- Alan: [[actions/testing|testing]]
-- Kod (1): `scripts/tests/agent-window.test.cjs`
-- Belge (2): `AGENT.md`, `docs/brain/actions/testing.md`
-- Durum: ✓ belgelendi

@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261216-125437-codeql-render-bench-ddab|16.12.2026 · codeql-render-bench]] → [[performance]] · [[ci-cd]]
 - [[20261216-124244-renderer-olcum-2173|16.12.2026 · renderer-olcum]] → [[performance]] · [[testing]] · [[ci-cd]]
 - [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]] → [[ci-cd]] · [[updates]] · [[autopilot]] · [[testing]] · [[doc-sync]] · [[performance]]
 - [[20261216-120509-denetim-temizligi-2567|16.12.2026 · denetim-temizligi]] → [[docs/brain/actions/audit|audit]] · [[ci-cd]]

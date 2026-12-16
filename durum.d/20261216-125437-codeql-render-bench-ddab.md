@@ -1,0 +1,1 @@
+- 16.12.2026: render-bench statik sunucusu CodeQL js/path-injection (3 yüksek) verdi; istek yolu artık dosya yoluna eklenmeden önce indekslenmiş tablodan sunuluyor (indexDir). Açık: yok <!-- alan: performance, ci-cd -->
