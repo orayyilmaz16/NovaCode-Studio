@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.27.0 | 16.12.2026 | minor | 2 fix, 5 improved: External links | [v1.27.0](../../release-notes/v1.27.0.md) |
 | v1.26.2 | 14.12.2026 | patch | 1 new, 1 fix, 1 improved: MCP connected account | [v1.26.2](../../release-notes/v1.26.2.md) |
 | v1.26.1 | 13.12.2026 | patch | 1 fix: MCP | [v1.26.1](../../release-notes/v1.26.1.md) |
 | v1.26.0 | 13.12.2026 | minor | 2 new, 2 fix, 1 improved, 1 security: / and @ picker in chat | [v1.26.0](../../release-notes/v1.26.0.md) |
