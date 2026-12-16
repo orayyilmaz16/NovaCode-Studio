@@ -101,6 +101,6 @@ IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan
 - **İzlediği kod:** `electron/security/`, `electron-main.cjs`, `electron-preload.cjs`, `scripts/egress-scan.mjs`, `scripts/doc-secrets.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]]: eski-00 (gerçek GitHub belirteci) ve eski-01 (hesap sorgusu) kullanıcı girdisi gerektirir…
 - **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]] · [[karar-2026-11#28.11.2026 (GitHub oturumu yenileme token'ı)|28.11.2026 (GitHub oturumu: yenileme token'ı)]]
-- **Son sürümler (tahmini):** [[v1.27.0]] · [[v1.19.4]]
+- **Son sürümler (tahmini):** [[v1.27.2]] · [[v1.27.0]] · [[v1.19.4]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
