@@ -4,10 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.26.2** (patch, 14.12.2026) · notlar `release-notes/v1.26.2.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: MCP bağlı hesap
-- Düzeltmeler: Otomatik commit
+**Son sürüm v1.27.0** (minor, 16.12.2026) · notlar `release-notes/v1.27.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: Dış bağlantılar
+- Düzeltmeler: Güvenlik
 - İyileştirmeler: Bağımlılıklar güncellendi
+- İyileştirmeler: Daha hızlı açılış
+- İyileştirmeler: Daha akıcı panel boyutlandırma
+- … ve 2 madde daha (`release-notes/v1.27.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
