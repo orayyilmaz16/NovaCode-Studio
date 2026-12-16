@@ -190,6 +190,13 @@ jobs:
           else
             node scripts/boot-check.cjs --timeout 120
           fi
+      # Açılış süresi (yalnız Windows, bilgi amaçlı; PR'ı engellemez): iş özetine yazılır. Tavan `scripts/perf-baseline.json` → `startup_ci`
+      # (CI runner'ı yerel makineden yavaş ve gürültülü; ayrı taban). Taban yoksa yalnız ölçer.
+      - if: steps.chg.outputs.run == 'true' && matrix.label == 'Windows'
+        name: Açılış süresi ölçümü (paketli uygulama, bilgi)
+        shell: bash
+        continue-on-error: true
+        run: node scripts/perf-bench.cjs startup --key startup_ci --summary --check
 
   # 3) Windows, macOS ve Linux paketleri paralel derlenir; tek bir iş hepsini aynı GitHub Release'e yükler (yarış yok)
   # Kalite kapısını beklemez: etiketli commit PR'da ve main push'unda zaten kalite denetiminden geçti; paketleme (en uzun adım)
@@ -211,6 +218,7 @@ jobs:
     timeout-minutes: 40
     permissions:
       contents: read
+      issues: write # açılış süresi gerileme issue'su (yalnız Windows adımı)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -243,6 +251,33 @@ jobs:
           CSC_LINK: ${{ secrets.CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ secrets.CSC_LINK != '' && 'true' || 'false' }}
+      # Açılış süresi gerilemesi (16.12.2026): derlenen Windows uygulaması açılıp ölçülür (3 çalışma, en iyisi). Tavan aşılırsa yayın
+      # DURMAZ (runner gürültüsü yanlış alarm verebilir) ama tek bir issue açılır/güncellenir; temiz ölçümde kendiliğinden kapanır.
+      - name: Açılış süresi ölçümü (paketli uygulama)
+        id: perf
+        if: matrix.label == 'Windows'
+        shell: bash
+        continue-on-error: true
+        run: node scripts/perf-bench.cjs startup --key startup_ci --summary --check
+      - name: Açılış süresi gerileme issue'su
+        if: matrix.label == 'Windows' && (steps.perf.outcome == 'failure' || steps.perf.outcome == 'success')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUTCOME: ${{ steps.perf.outcome }}
+          RELEASE_REF: ${{ needs.version.outputs.version || github.sha }}
+        run: |
+          title="Performans gerilemesi: paketli uygulama açılışı"
+          num=$(gh issue list --state open --label performance --search "$title in:title" --json number,title --jq "[.[] | select(.title==\"$title\")][0].number // empty")
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if [ "$OUTCOME" = "failure" ]; then
+            gh label create performance --color fbca04 --description "Performans" --force
+            body="Paketli Windows uygulamasının açılış süresi \`scripts/perf-baseline.json\` → \`startup_ci\` tavanını aştı (sürüm/ref: ${RELEASE_REF}). Ölçüm tablosu: ${run_url}. Runner gürültüsü olabilir; aynı sürümde tekrarlanıyorsa gerçek gerilemedir (docs/brain/actions/performance.md)."
+            if [ -z "$num" ]; then gh issue create --title "$title" --label performance --body "$body"
+            else gh issue comment "$num" --body "Yine aşıldı: ${RELEASE_REF} ${run_url}"; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Açılış süresi tavan içinde (${RELEASE_REF}): ${run_url}"
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: NovaCode-Studio-${{ matrix.artifact }}

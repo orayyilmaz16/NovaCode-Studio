@@ -49,4 +49,37 @@ const ok = (c, m) => { assert.ok(c, m); console.log('ok   ' + m); };
   ok(ord.join() === 'c.test.cjs,e.test.cjs,b.test.cjs,a.test.cjs,d.test.cjs', 'sıra: bilinmeyenler önce, sonra yavaştan hızlıya', ord.join());
   ok(r.orderBySlowest(['x', 'y']).join() === 'x,y' && r.orderBySlowest([]).length === 0, 'sıra: süre yoksa ada göre, boş liste');
   ok(r.orderBySlowest(['x', 'y'], { x: 'bozuk', y: null }).join() === 'x,y', 'sıra: bozuk önbellek değeri yok sayılır');
+  // --changed: değişen dosyalara başvuran testler; bağ kanıtlanamazsa hepsi
+  ok(r.parseArgs(['--changed'], 4).changed === true && r.parseArgs([], 4).changed === false, '--changed bayrağı');
+  const pb = r.parseArgs(['--base', 'main'], 4);
+  ok(pb.changed === true && pb.base === 'main' && r.parseArgs(['--changed'], 4).base === 'origin/main', '--base ref verir ve --changed\'i açar');
+  let baseErr = false; try { r.parseArgs(['--base'], 4); } catch { baseErr = true; }
+  ok(baseErr, '--base değersiz hata verir');
+  const T = [
+    { file: 'session.test.cjs', text: "ssrLoadModule('/src/services/session.ts')" },
+    { file: 'git.test.cjs', text: "require('../../electron/git/git.cjs')" },
+    { file: 'vault.test.cjs', text: 'vault' },
+    { file: 'deps.test.cjs', text: "import('../dep-update.mjs')" },
+    { file: 'misc.test.cjs', text: 'x' },
+  ];
+  const A = [{ watches: ['src/components/FileTree.tsx'], enforcedBy: ['scripts/tests/misc.test.cjs'] }];
+  let s = r.selectChanged(['src/services/session.ts'], T, A);
+  ok(!s.all && s.tests.join() === 'session.test.cjs', 'seçim: kaynak dosya → ona başvuran test', JSON.stringify(s));
+  s = r.selectChanged(['electron/git/git.cjs', 'scripts/dep-update.mjs'], T, A);
+  ok(!s.all && s.tests.join() === 'deps.test.cjs,git.test.cjs', 'seçim: birden çok dosya → birleşim', JSON.stringify(s));
+  s = r.selectChanged(['scripts/tests/misc.test.cjs'], T, A);
+  ok(!s.all && s.tests.join() === 'misc.test.cjs', 'seçim: değişen test kendisi koşar');
+  s = r.selectChanged(['src/components/FileTree.tsx'], T, A);
+  ok(!s.all && s.tests.join() === 'misc.test.cjs', 'seçim: aksiyonun watches yolu → enforcedBy testi');
+  s = r.selectChanged(['src/bilinmeyen.ts'], T, A);
+  ok(s.all && /bağ kanıtlanamadı/.test(s.allReason), 'seçim: hiçbir testin başvurmadığı dosya → güvenli taraf: hepsi');
+  s = r.selectChanged(['package-lock.json'], T, A);
+  ok(s.all, 'seçim: kilit dosyası tüm testleri etkiler');
+  s = r.selectChanged(['docs/brain/x.md', 'durum.d/a.md'], T, A);
+  ok(!s.all && s.tests.join() === 'vault.test.cjs', 'seçim: yalnız belge → belge/kasa testleri');
+  s = r.selectChanged(['src\\services\\session.ts'], T, A);
+  ok(!s.all && s.tests.join() === 'session.test.cjs', 'seçim: Windows ayraçlı yol normalize edilir');
+  ok(r.selectChanged([], T, A).tests.length === 0 && !r.selectChanged([], T, A).all, 'seçim: değişiklik yoksa boş');
+  const g = r.gitChanged('olmayan-bir-ref-xyz');
+  ok(g === null, 'gitChanged: ref yoksa null (çağıran hepsini koşar)');
 })().catch((e) => { console.error(e); process.exit(1); });

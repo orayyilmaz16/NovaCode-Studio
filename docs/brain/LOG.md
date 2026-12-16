@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 16.12.2026 15:28 · auto/20261216-otonom-sertlestirme
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLC5n -->
+- Alan: [[actions/ci-cd|ci-cd]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (17): `.github/workflows/ci-cd.yml`, `.github/workflows/ci-failure-issue.yml`, `.github/workflows/health-monitor.yml`, `.github/workflows/security.yml`, `scripts/auto-commit-lib.mjs`, `scripts/auto-commit.mjs`, `scripts/dep-update.mjs`, `scripts/durum-add.mjs`, `scripts/kasa-bekci.mjs`, `scripts/perf-bench.cjs`, `scripts/run-tests.mjs`, `scripts/tests/autocommit.test.cjs` … (+5)
+- Belge (28): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/autopilot.md`, `docs/brain/actions/ci-cd.md` … (+20)
+- Durum: ✓ belgelendi
+
 ## 16.12.2026 15:07 · auto/20261216-genel-iyilestirme
 <!-- sig:c2NyaXB0cy9hdWRpdC1zY2FuLm1qcyxzcmMvQXBw -->
 - Alan: [[actions/audit|audit]], [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
 - Kod (15): `electron/git/github.cjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/syncserver-github.test.cjs`, `server/deploy/README.md`, `server/sync-server.mjs`, `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/CustomizationsWindow.tsx`, `src/components/EditorArea.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextConnectors.ts`, `src/services/connectorCatalog.ts` … (+3)
 - Belge (7): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`, `docs/brain/actions/testing.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
-- Durum: ✓ belgelendi
-
-## 10.12.2026 06:23 · auto/20261209-094923
-<!-- sig:c2NyaXB0cy90ZXN0cy9hZ2VudC13aW5kb3cudGVz -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/settings|settings]]
-- Kod (6): `scripts/tests/agent-window.test.cjs`, `src/components/EditorArea.tsx`, `src/i18n/uiText.ts`, `src/i18n/uiTextTheme.ts`, `src/services/collabRoom.ts`, `src/services/settingsSchema.json`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/sync-deploy.md`, `docs/wiki/Gizlilik-ve-Guvenlik.md`, `docs/wiki/Privacy-and-Security.md`
 - Durum: ✓ belgelendi

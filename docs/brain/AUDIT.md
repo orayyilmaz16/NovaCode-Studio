@@ -76,12 +76,12 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kasa sağlığı (Obsidian notları)
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
 - Yaklaşan (≥ 16 KB): yok
-- Diğer büyük notlar: `docs/brain/DECISIONS.md` 41 KB
+- Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
-- Kural→test bağı (`enforcedBy`): 37/37 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/122
+- Kural→test bağı (`enforcedBy`): 37/37 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 1/123
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2723, `src/i18n/uiTextTheme.ts` 1413, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `src/components/SettingsPage.tsx` 1000, `src/components/AIAssistant.tsx` 967
-- Üretim paketi (dist varsa): toplam JS 6908 KB; en büyük: index-TC3Jmwm2.js 332 KB, PtyView-BudOEFHB.js 328 KB, babel-BXtJ2snD.js 312 KB, babel-CQhvk6aA.js 312 KB
+- Üretim paketi (dist varsa): toplam JS 6911 KB; en büyük: index-ChM63Twq.js 332 KB, PtyView-BudOEFHB.js 328 KB, babel-BXtJ2snD.js 312 KB, babel-CQhvk6aA.js 312 KB

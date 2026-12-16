@@ -3,6 +3,8 @@
 //   node scripts/perf-bench.cjs fs [--check]        dosya işleme: gezinme, arama, 10 MB okuma (yalnız Node; CI'da çalışır)
 //   node scripts/perf-bench.cjs startup --exe <yol> [--check]   paketli uygulamanın açılış/kapanış süresi (yerel; pencere ekran dışında açılır)
 // --check: scripts/perf-baseline.json tavanlarını aşarsa 1 ile çıkar. --write-baseline: ölçümü taban olarak yazar (tavan = ölçüm x 3, CI gürültüsü için).
+// --key <ad>: taban bölümü (varsayılan: mod adı). CI'daki yavaş runner için `startup_ci` ayrıdır, yerel `startup` tabanı bozulmaz.
+// --summary: GITHUB_STEP_SUMMARY varsa ölçümü iş özetine tablo olarak yazar (CI).
 // KVKK: yalnız süreler; sentetik geçici dosyalar kullanılır, gerçek proje/kullanıcı verisi okunmaz.
 const fs = require('fs');
 const os = require('os');
@@ -15,6 +17,7 @@ const args = process.argv.slice(2);
 const mode = args[0] === 'startup' ? 'startup' : 'fs';
 const flag = (n) => args.includes(n);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : ''; };
+const key = opt('--key') || mode;
 const ms = (t0) => Math.round(Number(process.hrtime.bigint() - t0) / 1e5) / 10;
 
 async function benchFs() {
@@ -90,17 +93,22 @@ function benchStartup() {
   console.log(JSON.stringify(result, null, 2));
   let base = {};
   try { base = JSON.parse(fs.readFileSync(BASE_FILE, 'utf8')); } catch { /* taban yok */ }
+  if (flag('--summary') && process.env.GITHUB_STEP_SUMMARY && mode === 'startup') {
+    const flatS = result.best, c = (base[key] && base[key].ceiling_ms) || {};
+    const rows = Object.keys(flatS).map((k) => `| ${k} | ${flatS[k]} | ${result.cold[k]} | ${c[k] != null ? c[k] : '—'} |`);
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, ['', `### Açılış süresi (paketli uygulama, taban: \`${key}\`)`, '', '| ölçü | en iyi (ms) | soğuk (ms) | tavan (ms) |', '|---|---|---|---|', ...rows, ''].join('\n'));
+  }
   if (flag('--write-baseline')) {
     const flat = mode === 'fs' ? result : result.best;
     const ceil = {};
     for (const [k, v] of Object.entries(flat)) if (k.endsWith('_ms')) ceil[k] = Math.max(50, Math.round(v * 3));
-    base[mode] = { measured: flat, ceiling_ms: ceil, at: new Date().toISOString().slice(0, 10) };
+    base[key] = { measured: flat, ceiling_ms: ceil, at: new Date().toISOString().slice(0, 10) };
     fs.writeFileSync(BASE_FILE, JSON.stringify(base, null, 2) + '\n');
     console.log('Taban yazıldı:', BASE_FILE);
     return;
   }
   if (flag('--check')) {
-    const ceil = base[mode] && base[mode].ceiling_ms;
+    const ceil = base[key] && base[key].ceiling_ms;
     if (!ceil) { console.log('Taban yok (--write-baseline ile oluştur); denetim atlandı.'); return; }
     const flat = mode === 'fs' ? result : result.best;
     const bad = Object.entries(ceil).filter(([k, c]) => flat[k] != null && flat[k] > c);

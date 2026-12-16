@@ -4,12 +4,13 @@ name: CI hata bildirimi (otomatik issue)
 # aynı dal sonradan yeşil olunca issue kendiliğinden kapanır. İnsan müdahalesi gerekmez.
 on:
   workflow_run:
-    workflows: ["CI/CD - Kalite, Güvenlik, Sürüm, Masaüstü Release", "Otomatik sürüm hazırlığı", "Dış bağlantı denetimi"]
+    workflows: ["CI/CD - Kalite, Güvenlik, Sürüm, Masaüstü Release", "Güvenlik Taraması", "Otomatik sürüm hazırlığı", "Dış bağlantı denetimi"]
     types: [completed]
 
 permissions:
   contents: read
   issues: write
+  actions: write # bağımlılık kaynaklı CI kırığında dep-advisory.yml'i tetikler
 
 jobs:
   report:
@@ -25,7 +26,9 @@ jobs:
             const branch = run.head_branch;
             // Sürüm otomasyonu (auto-release) ayrı bir issue başlığı kullanır; CI ile karışmaz
             const isCi = run.name === "CI/CD - Kalite, Güvenlik, Sürüm, Masaüstü Release";
-            const title = isCi ? `CI başarısız: ${branch}` : `Otomasyon başarısız: ${run.name}`;
+            // Güvenlik Taraması (CodeQL, gitleaks, OSV, Semgrep) dal başına ayrı issue: OSV/Semgrep blokaj olduğu için kırılırsa kimse habersiz kalmasın (16.12.2026)
+            const isSec = run.name === "Güvenlik Taraması";
+            const title = isCi ? `CI başarısız: ${branch}` : isSec ? `Güvenlik taraması başarısız: ${branch}` : `Otomasyon başarısız: ${run.name}`;
             const label = 'ci-failure';
             const { owner, repo } = context.repo;
 
@@ -45,18 +48,36 @@ jobs:
             if (run.conclusion !== 'failure' && run.conclusion !== 'timed_out') return; // iptal/atlama: sessiz geç
 
             const body = [
-              `**CI başarısız oldu.**`,
+              isSec ? `**Güvenlik taraması başarısız oldu** (CodeQL, gitleaks, OSV ya da Semgrep).` : `**CI başarısız oldu.**`,
               ``,
               `- Dal: \`${branch}\``,
               `- Commit: ${run.head_sha.slice(0, 7)}`,
               `- Koşu: ${run.html_url}`,
               ``,
-              `Bu issue, aynı dalda CI yeşile dönünce otomatik kapanır. Ayrıntı için koşu günlüğüne bak; ` +
-              `en sık nedenler: tip hatası, \`npm audit\` (high+), paket boyutu bütçesi, beyin/i18n tutarlılığı.`,
+              `Bu issue, aynı dalda koşu yeşile dönünce otomatik kapanır. Ayrıntı için koşu günlüğüne bak; ` +
+              (isSec ? `en sık nedenler: yeni bağımlılık açığı (OSV), Semgrep ERROR bulgusu, CodeQL uyarısı, gizli anahtar.` : `en sık nedenler: tip hatası, \`npm audit\` (high+), paket boyutu bütçesi, beyin/i18n tutarlılığı.`),
             ].join('\n');
 
+            let issueNo = existing && existing.number;
             if (existing) {
               await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: `Yine başarısız: ${run.html_url} (${run.head_sha.slice(0, 7)})` });
             } else {
-              await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+              issueNo = (await github.rest.issues.create({ owner, repo, title, body, labels: [label] })).data.number;
+            }
+
+            // Önce kendisi düzelt (16.12.2026): kırılan adım bağımlılık/npm audit ise otomatik açık yamasını (dep-advisory.yml) tetikle.
+            // Son 60 dakikada zaten koşmuş ya da koşuyorsa tekrar tetikleme (yineleme ve gürültü yok). Çözemezse o akış kendi issue'sunu açar.
+            if (isCi) {
+              try {
+                const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, { owner, repo, run_id: run.id, per_page: 100 });
+                const depFail = jobs.some((j) => (j.steps || []).some((s) => s.conclusion === 'failure' && /Güvenlik açığı taraması|bağımlılıkları/.test(s.name)));
+                if (depFail) {
+                  const runs = await github.rest.actions.listWorkflowRuns({ owner, repo, workflow_id: 'dep-advisory.yml', per_page: 5 });
+                  const recent = runs.data.workflow_runs.some((w) => w.status !== 'completed' || Date.now() - new Date(w.created_at).getTime() < 60 * 60 * 1000);
+                  if (!recent) {
+                    await github.rest.actions.createWorkflowDispatch({ owner, repo, workflow_id: 'dep-advisory.yml', ref: 'main' });
+                    await github.rest.issues.createComment({ owner, repo, issue_number: issueNo, body: 'Kırılan adım bağımlılık kaynaklı: otomatik açık yaması (`dep-advisory.yml`) tetiklendi.' });
+                  }
+                }
+              } catch (e) { /* tetikleme başarısız: issue zaten açık, insan görür */ }
             }

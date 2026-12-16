@@ -52,14 +52,17 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 
 **Paket bütçesi: Prettier worker (06.12.2026):** `prettier.worker-*.js` (~1,3 MB, gzip ~393 KB) gecikmeli yüklenen Web Worker parçasıdır (ilk biçimlendirmede iner, açılış yoluna girmez); `scripts/check-bundle.mjs` bu parça için ham 1500 KB / gzip 450 KB tavan uygular (`MAX_LAZY_WORKER_KB`, `MAX_LAZY_WORKER_GZIP_KB`), diğer parçalar 700 / 230 KB.
 
+## CI açılış ölçümü (16.12.2026)
+`perf-bench.cjs startup` artık `--key <ad>` (taban bölümü) ve `--summary` (GITHUB_STEP_SUMMARY tablosu) alır. Yerel tavan `startup` (geliştirici makinesi), CI için ayrı `startup_ci` (GitHub Windows runner'ı yavaş ve gürültülü; tavan = en iyi ölçümün 3 katı). `startup_ci` bölümü yoksa `--check` yalnız ölçer ve atlar; ilk birkaç CI ölçümünden sonra `node scripts/perf-bench.cjs startup --key startup_ci --write-baseline` ile yazılır (yalnız CI'dan alınan sayılarla, yerel sayıyla değil). Aşım yayını durdurmaz, `performance` issue'su açar ([[ci-cd]]).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `perf.test.cjs`
-- **Açık işler:** [[20261216-114850-guvenlik-performans-turu-e304|16.12.2026 · guvenlik-performans-turu]]: bu dal main'e girince #461/#464/#462 issue'ları kendiliğinden kapanmalı, kapanmazsa bak. · [[20261215-133601-performans-denemesi-3ade|15.12.2026 · performans-denemesi]]: ölçüm yüksüz makinede (Chrome/VS Code kapalıyken) bir kez daha alınabilir.
-- **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi; denetim yanlış alarmı|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]] · [[karar-2026-12#06.12.2026 — Performans ölçümü ve sertleştirme paketi|06.12.2026 — Performans ölçümü ve sertleştirme paketi]] · [[karar-2026-12#06.12.2026 — Git durum yenilemesi hız sınırı|06.12.2026 — Git durum yenilemesi hız sınırı]]
+- **Açık işler:** [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]]: ilk CI açılış ölçümünden sonra scripts/perf-baseline.json içine startup_ci tabanı yazılma… · [[20261215-133601-performans-denemesi-3ade|15.12.2026 · performans-denemesi]]: ölçüm yüksüz makinede (Chrome/VS Code kapalıyken) bir kez daha alınabilir.
+- **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[DECISIONS#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]] · [[karar-2026-12#06.12.2026 — Performans ölçümü ve sertleştirme paketi|06.12.2026 — Performans ölçümü ve sertleştirme paketi]]
 - **Son sürümler (tahmini):** [[v1.19.4]] · [[v1.4.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

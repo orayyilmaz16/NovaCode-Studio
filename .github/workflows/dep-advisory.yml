@@ -1,0 +1,95 @@
+name: Bağımlılık açığı otopilotu
+
+# Günlük (03:41 UTC) ve istenince çalışır. Kural ve akış: docs/brain/actions/updates.md → "Açık yamalama (advisory)".
+# Neden: yeni bir npm açığı yayımlanınca `npm audit` adımı tüm PR'ları kırar (16.12.2026'daki `semver` olayı). Bu iş:
+#   1) `npm audit` (moderate+) temizse hiçbir şey yapmaz; önceki "elle gerekli" issue'su varsa kapatır.
+#   2) Açık varsa AYNI major içindeki yamalı sürüme `overrides` yazar (`npm audit fix --force` kırıcı sıçrama önerir, kullanılmaz),
+#      tsc + test + build geçerse PR açar, ci-cd ve güvenlik taramasını tetikler, zorunlu kontroller yeşil olunca auto-merge.
+#   3) Çözemezse (yama yok, doğrudan bağımlılık, doğrulama düştü) PR açmaz; tek bir issue açar/günceller (e-posta gider).
+# KVKK: yalnız paket adı/sürümü npm kayıt defterine gider; kişisel veri yok.
+# GEREKLİ AYAR: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" açık olmalı.
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: dep-autopilot # haftalık güncelleme ile aynı grup: package.json üzerinde yarış olmaz
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+jobs:
+  advisory:
+    name: Açık yama, PR aç
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NPM_CONFIG_FUND: "false"
+      NPM_CONFIG_AUDIT: "false"
+      DEP_OUT: .dep-autopilot
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+
+      - name: Açık yama planı ve doğrulama
+        id: fix
+        run: node scripts/dep-update.mjs advisory
+
+      - name: Açık yok, eski issue'yu kapat
+        if: steps.fix.outputs.advisory_count == '0' && steps.fix.outputs.failed_count == '0'
+        run: |
+          num=$(gh issue list --state open --label dependencies --search "Bağımlılık açığı (otopilot) in:title" --json number,title --jq '[.[] | select(.title=="Bağımlılık açığı (otopilot): elle müdahale gerekli")][0].number // empty')
+          [ -n "$num" ] && gh issue close "$num" --comment "Açık kalmadı (npm audit moderate+ temiz)." || true
+
+      - name: Dal, PR, CI ve auto-merge
+        if: steps.fix.outputs.advisory_count != '0' && steps.fix.outputs.advisory_count != '' && steps.fix.outputs.verified == 'true'
+        env:
+          BODY: ${{ steps.fix.outputs.body_file }}
+          DATE: ${{ steps.fix.outputs.date }}
+        run: |
+          branch="auto/deps-advisory-${DATE}"
+          title="fix(deps): patch npm advisories via overrides (${DATE})"
+          if [ -n "$(gh pr list --state open --head "$branch" --json number --jq '.[0].number // empty')" ]; then
+            echo "Açık PR var ($branch); atlanıyor."; exit 0
+          fi
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            echo "Dal zaten var ($branch); atlanıyor."; exit 0
+          fi
+          git config user.name "novacode-bot"
+          git config user.email "novacode-bot@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add package.json package-lock.json
+          git commit -m "$title"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "$title" --body-file "$BODY" --label dependencies --label safe-update
+          # GITHUB_TOKEN ile açılan PR'da iş akışları kendiliğinden başlamaz: zorunlu kontroller elle tetiklenir
+          gh workflow run ci-cd.yml --ref "$branch"
+          gh workflow run security.yml --ref "$branch"
+          gh pr merge --auto --squash "$branch"
+
+      - name: Çözülemedi, issue aç/güncelle
+        if: steps.fix.outputs.failed_count != '0' && steps.fix.outputs.failed_count != ''
+        run: |
+          title="Bağımlılık açığı (otopilot): elle müdahale gerekli"
+          gh label create security --color b60205 --description "Güvenlik" --force
+          gh label create dependencies --color 0366d6 --description "Bağımlılık güncellemesi" --force
+          body="$(cat "$DEP_OUT/pr-body.md" 2>/dev/null || echo 'Ayrıntı için son koşu günlüğüne bak.')"
+          body="$body"$'\n\n'"Koşu: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          num=$(gh issue list --state open --label dependencies --search "Bağımlılık açığı (otopilot) in:title" --json number,title --jq "[.[] | select(.title==\"$title\")][0].number // empty")
+          if [ -z "$num" ]; then
+            gh issue create --title "$title" --label dependencies --label security --body "$body"
+          else
+            gh issue comment "$num" --body "Hâlâ çözülemedi. ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          fi
