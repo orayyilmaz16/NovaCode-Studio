@@ -81,11 +81,11 @@ Tarihli denetim, PR #66 inceleme ve masaüstü derleme güvenilirliği düzeltme
 - **`ci-failure-issue.yml`:** "Güvenlik Taraması" da izlenir (dal başına `Güvenlik taraması başarısız: <dal>`); bloklayıcı OSV/Semgrep `main`'de kırılırsa kimse habersiz kalmaz. Kırılan adım bağımlılık/`npm audit` ise `dep-advisory.yml` otomatik tetiklenir (son 60 dk içinde koşmuşsa tetiklenmez).
 - **Açılış süresi:** `desktop-smoke` (Windows, bilgi) ve `build-desktop` (Windows, release) paketli uygulamayı `perf-bench.cjs startup --key startup_ci --summary --check` ile ölçer; iş özetine tablo yazar. Release işinde tavan (`perf-baseline.json` → `startup_ci`) aşılırsa yayın **durmaz**, tek bir `performance` issue'su açılır/güncellenir, temiz ölçümde kapanır. Ayrıntı: [[performance]].
 
-## PR otomatik kod incelemesi (16.12.2026, kurucu onayıyla)
-`pr-review.yml` + `scripts/pr-review.mjs`: PR farkını Anthropic API'sine (`claude-sonnet-5-5`, `REVIEW_MODEL` ile değişir) gönderir, **yalnız yüksek güvenli ve orta+ önemli** bulguyu (en çok 5) PR yorumuna yazar. Bilgi amaçlıdır: kapı değildir, `continue-on-error`, hata/zaman aşımı birleşmeyi etkilemez. `ANTHROPIC_API_KEY` repo gizli anahtarı yoksa tümüyle atlar (şu an **tanımsız**: etkinleştirmek için kurucu `gh secret set ANTHROPIC_API_KEY` ile ekler, sohbete yapıştırılmaz).
-- **Güvenlik:** betik PR'ın değil **taban dalın** kopyasından çalışır (PR anahtarı çalacak kod ekleyemesin); fork PR'ı, taslak PR ve Dependabot atlanır; istem enjeksiyonuna karşı sistem istemi fark metnini "veri" sayar; yorum yalnız metin basar.
-- **KVKK:** *veri* yalnız PR farkı (kaynak kod; kişisel veri beklenmez); gönderilmeden önce gizli dosyalar (`.env*`, anahtar/sertifika, kilit dosyası, üretilmiş belgeler) elenir, anahtar/e-posta/dış IP benzeri değerler `<API_KEY>`/`<EMAIL>`/`<IP>` olur, 60 KB sınırı vardır. *Amaç* hata ve güvenlik açığı yakalamak. *Hukuki sebep* meşru menfaat (kod güvenliği); kişisel veri işlenmesi hedeflenmez. *Saklama* Anthropic API koşullarına tabidir (güncel süreyi sözleşmeden doğrula). **Yurt dışı aktarım var** (ABD).
-- **Test:** `pr-review.test.cjs` (eleme, maskeleme, sınır, ayrıştırma, seçim; ağ yok). Geri alma: iş akışı dosyasını sil ya da gizli anahtarı kaldır.
+## PR özeti (16.12.2026, anahtarsız)
+`pr-summary.yml` + `scripts/pr-summary.mjs`: PR farkını **kurallarla** inceler, projeye özgü riskleri tek PR yorumunda (`<!-- nova-pr-summary -->`, her push'ta güncellenir, madde kalmazsa silinir) özetler. **Bilgi amaçlıdır, engellemez** (`continue-on-error`). LLM, API anahtarı, ücret ve dış servis yok; yalnız `gh pr diff` çıktısı yerelde okunur (**KVKK: hiçbir veri dışarı çıkmaz**). Betik PR'ın değil **taban dalın** kopyasından çalışır; fork, taslak ve Dependabot PR'ı atlanır.
+- **Kurallar:** SHA'ya sabitlenmemiş `uses:` (uyarı), workflow başına toplu yazma izni ve `write-all`, `continue-on-error`, `run:` içinde PR başlığı/gövdesi enjeksiyonu (uyarı), sert kapı belirteçlerinin (`fail-on-vuln`, `--error`, `exit 1`, `--audit-level`) eklenenden fazla silinmesi (uyarı), yeni bağımlılık satırı, yeni `ipcMain.handle` kanalı (yalnız ana süreç kodu), ≥ 3 kod dosyası değişip test değişmemesi, 40+ dosyalık PR.
+- Tarayıcıların (CodeQL, Semgrep, OSV) görmediği sınıflara bakar; onların yerine geçmez. Gerçek 4 PR üzerinde denendi, gürültü azaltıldı (#467: 10 madde → 6). Test: `pr-summary.test.cjs`.
+- **Neden LLM değil (16.12.2026):** önce Anthropic API'li bir sürüm yazılmıştı (`ANTHROPIC_API_KEY` gerektiriyordu); ücret, kodun ABD'ye gitmesi (KVKK) ve mevcut 5 taramanın zaten gerçek hataları yakalaması nedeniyle kurucu kararıyla kaldırıldı. Gerekirse git geçmişinde (#474).
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
@@ -96,7 +96,7 @@ Tarihli denetim, PR #66 inceleme ve masaüstü derleme güvenilirliği düzeltme
 - **Ayrıntı notları:** [[ci-cd-gecmis]]
 - **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`
 - **İzlediği kod:** `.github/workflows/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; PR otomatik kod incelemesi (anahtar bekliyor)|16.12.2026 — Semgrep zorunlu kontrol; PR otomatik kod i…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]]
 - **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.24.0]] · [[v1.17.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

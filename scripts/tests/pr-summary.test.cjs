@@ -1,0 +1,35 @@
+// pr-summary.mjs: fark ayrıştırma ve kural tabanlı analiz (saf; ağ, API anahtarı ve LLM yok).
+const assert = require('node:assert/strict');
+const { pathToFileURL } = require('node:url');
+const path = require('node:path');
+(async () => {
+  const m = await import(pathToFileURL(path.join(__dirname, '..', 'pr-summary.mjs')).href);
+  let n = 0; const ok = (c, msg) => { assert.ok(c, msg); n++; };
+  const D = (file, lines, start = 1) => `diff --git a/${file} b/${file}\n--- a/${file}\n+++ b/${file}\n@@ -1,1 +${start},${lines.length} @@\n${lines.map((l) => '+' + l).join('\n')}\n`;
+  const p = m.parseDiff(D('a.txt', ['x', 'y'], 10));
+  ok(p.length === 1 && p[0].path === 'a.txt' && p[0].added[1].n === 11, 'satır numaraları yeni dosyaya göre');
+  let r = m.analyze(D('.github/workflows/x.yml', ['      - uses: actions/checkout@v4', '      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7', '      - uses: ./local']));
+  ok(r.length === 1 && r[0].level === 'uyarı' && /SHA/.test(r[0].title) && r[0].where === '.github/workflows/x.yml:1', 'yalnız sabitlenmemiş action uyarılır; SHA ve yerel action geçer');
+  r = m.analyze(D('.github/workflows/x.yml', ['  contents: read', '  pull-requests: write', '    continue-on-error: true']));
+  ok(r.length === 2 && r.every((i) => i.level === 'bilgi') && /pull-requests: write/.test(r[0].detail), 'yazma izni ve continue-on-error dosya başına tek bilgi maddesi; okuma izni bildirilmez');
+  r = m.analyze(D('.github/workflows/x.yml', ['  actions: write', '  contents: write', '  issues: write']));
+  ok(r.length === 1, 'aynı dosyada birden çok izin tek maddede toplanır');
+  const gate = 'diff --git a/.github/workflows/s.yml b/.github/workflows/s.yml\n--- a/.github/workflows/s.yml\n+++ b/.github/workflows/s.yml\n@@ -1,2 +1,1 @@\n-          fail-on-vuln: true\n+          fail-on-vuln: false\n';
+  ok(m.analyze(gate).some((i) => /gevşetil/.test(i.title)), 'fail-on-vuln true → false uyarılır');
+  const gate2 = gate.replace('+          fail-on-vuln: false\n', '');
+  ok(m.analyze(gate2).some((i) => /gevşetil/.test(i.title)), 'sert kapı belirteci tümüyle silinirse de uyarılır');
+  r = m.analyze(D('.github/workflows/x.yml', ['        run: echo "${{ github.event.pull_request.title }}"']));
+  ok(r.some((i) => /enjekte|doğrudan/.test(i.title)), 'PR başlığı run içinde uyarılır');
+  r = m.analyze(D('package.json', ['    "yeni-paket": "^1.2.3",', '    "version": "1.0.0",']));
+  ok(r.length === 1 && /yeni-paket/.test(r[0].detail) && !/version/.test(r[0].detail), 'yeni bağımlılık bildirilir, sürüm alanı değil');
+  r = m.analyze(D('electron/x/y.cjs', ["  ipcMain.handle('ab:cd', async () => 1);"]));
+  ok(r.length === 1 && /IPC/.test(r[0].title) && /ab:cd/.test(r[0].detail), 'yeni IPC kanalı bildirilir');
+  ok(m.analyze(D('scripts/tests/t.test.cjs', ["ipcMain.handle('ab:cd', () => 1);"])).length === 0, 'test fixture içindeki IPC dizgisi sayılmaz');
+  const many = ['a', 'b', 'c'].map((x) => D(`src/${x}.ts`, ['const x = 1;'])).join('');
+  ok(m.analyze(many).some((i) => /test/.test(i.title)), '3+ kod dosyası ve test yoksa bildirilir');
+  ok(!m.analyze(many + D('scripts/tests/t.test.cjs', ['x'])).some((i) => /test değişmedi/.test(i.title)), 'test değişmişse bildirilmez');
+  ok(m.analyze(D('docs/brain/x.md', ['metin'])).length === 0 && m.analyze('').length === 0, 'belge değişimi ve boş fark sessiz');
+  const md = m.format(r, 1);
+  ok(md.startsWith(m.MARK) && /engellemez/.test(md) && /LLM/.test(md), 'yorum işaretçi ve engellemediği notuyla biçimlenir');
+  console.log(`pr-summary: ${n} denetim geçti`);
+})().catch((e) => { console.error(e); process.exit(1); });
