@@ -368,7 +368,7 @@
 | `scripts/obsidian-lib.mjs` | 10 |
 | `scripts/open-items.mjs` | 123 |
 | `scripts/perf-bench.cjs` | 118 |
-| `scripts/pr-review.mjs` | 92 |
+| `scripts/pr-summary.mjs` | 88 |
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release.mjs` | 305 |
@@ -470,7 +470,7 @@
 | `scripts/tests/paths.test.cjs` | 88 |
 | `scripts/tests/perf.test.cjs` | 42 |
 | `scripts/tests/ports.test.cjs` | 101 |
-| `scripts/tests/pr-review.test.cjs` | 37 |
+| `scripts/tests/pr-summary.test.cjs` | 35 |
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
@@ -731,7 +731,7 @@
 | `.github/workflows/kasa-bekci.yml` | Kasa bekçisi | `bekci` (Haftalık kasa raporu) |
 | `.github/workflows/link-check.yml` | Dış bağlantı denetimi | `links` (Dış adresleri doğrula) |
 | `.github/workflows/pr-conflict.yml` | PR çakışma bildirimi | `scan` (Çakışan PR'ları işaretle) |
-| `.github/workflows/pr-review.yml` | PR otomatik kod incelemesi | `review` (Otomatik inceleme (bilgi)) |
+| `.github/workflows/pr-summary.yml` | PR özeti | `summary` (PR özeti (bilgi)) |
 | `.github/workflows/project-sync.yml` | Proje senkronu (issue ve PR → Projects) | `sync` (Kartı ve durumu güncelle) |
 | `.github/workflows/qa-sweep.yml` | Kalite taraması (otomatik) | `sweep` (Tara ve bildir) |
 | `.github/workflows/release-finalize.yml` | Sürüm etiketini tamamla | `finalize` (Etiketsiz sürüm varsa etiketle ve yayınla) |
