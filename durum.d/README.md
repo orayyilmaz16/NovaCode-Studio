@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261216-120509-denetim-temizligi-2567|16.12.2026 · denetim-temizligi]] → [[docs/brain/actions/audit|audit]] · [[ci-cd]]
 - [[20261216-114850-guvenlik-performans-turu-e304|16.12.2026 · guvenlik-performans-turu]] → [[performance]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]]
 - [[20261215-133601-performans-denemesi-3ade|15.12.2026 · performans-denemesi]] → [[performance]]
 - [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]] → [[docs/brain/actions/audit|audit]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]] → [[analytics]] · [[docs/brain/actions/audit|audit]] · [[git-github]]
 - [[20261211-084712-sohbet-secici-dbb5|11.12.2026 · sohbet-secici]] → [[mcp]] · [[terminal]]
 - [[20261211-044630-mcp-depo-ezme-8588|11.12.2026 · mcp-depo-ezme]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]]
-- [[20261211-044420-mcp-oturum-14a5|11.12.2026 · mcp-oturum]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

@@ -900,8 +900,8 @@ export function App() {
     const input = document.createElement('input');
     input.type = 'file';
     input.multiple = true;
-    input.onchange = async (e: any) => {
-      const fileList = e.target.files as FileList;
+    input.onchange = async (e: Event) => {
+      const fileList = (e.target as HTMLInputElement).files;
       if (!fileList || fileList.length === 0) return;
 
       const newItems: FileItem[] = [];
