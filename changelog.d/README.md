@@ -24,6 +24,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20261217-121242-test-onarim-dongusu-fb31|improve · Testleri YZ ile onar]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[monitoring]] · [[testing]]
+- [[20261217-121043-bagimlilik-guncelleme-ee70|improve · Bağımlılıklar]] → [[testing]] · [[updates]] · [[versioning]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

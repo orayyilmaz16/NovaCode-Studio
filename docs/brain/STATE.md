@@ -4,7 +4,7 @@
 
 ## Sürümler
 - Uygulama: **1.29.0**
-- Electron ^45.8.1 · React ^19.3.1 · Vite ^8.4.3 · TypeScript ~7.0.2 · Tailwind ^4.3.5
+- Electron ^45.8.1 · React ^19.3.1 · Vite ^8.4.4 · TypeScript ~7.0.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
 
@@ -856,7 +856,7 @@
 | [[sablon-aksiyon]] | `docs/brain/sablonlar/sablon-aksiyon.md` | Bu aksiyon neyi yapar, bir cümle |
 | [[sablon-ayrinti]] | `docs/brain/sablonlar/sablon-ayrinti.md` | Bu ayrıntı notu neyi anlatır, bir cümle |
 | [[sablon-karar]] | `docs/brain/sablonlar/sablon-karar.md` | sablon-karar |
-| [[STATE]] | `docs/brain/STATE.md` | Proje durumu (otomatik üretilir) |
+| [[brain/STATE|STATE]] | `docs/brain/STATE.md` | Proje durumu (otomatik üretilir) |
 | [[SURUM-HARITASI]] | `docs/brain/SURUM-HARITASI.md` | Sürüm → aksiyon haritası |
 | [[VERSIONS]] | `docs/brain/VERSIONS.md` | Sürüm geçmişi (otomatik) |
 | [[PRIVACY]] | `PRIVACY.md` | Gizlilik Politikası / Privacy Policy |
