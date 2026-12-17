@@ -350,7 +350,7 @@
 ### Betikler
 | Dosya | Satır |
 |---|---|
-| `scripts/a11y-scan.cjs` | 113 |
+| `scripts/a11y-scan.cjs` | 115 |
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 283 |
 | `scripts/auto-commit-lib.mjs` | 100 |
@@ -379,7 +379,7 @@
 | `scripts/health-monitor.mjs` | 679 |
 | `scripts/ipc-input-report.mjs` | 59 |
 | `scripts/kasa-bekci.mjs` | 113 |
-| `scripts/live-check.cjs` | 144 |
+| `scripts/live-check.cjs` | 146 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |

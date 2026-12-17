@@ -69,3 +69,5 @@ Tarihli denetim düzeltmeleri, Test sekmesi, #168 ana süreç modülleri, render
 - **Son sürümler (tahmini):** [[v1.25.0]] · [[v1.18.3]] · [[v1.18.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+- **CDP betiklerinde koda değer gömme (CodeQL `js/bad-code-sanitization`, 17.12.2026):** `Runtime.evaluate` metnine yol/ad gömerken `JSON.stringify` yetmez; `live-check.cjs` ve `a11y-scan.cjs` içindeki `lit()` yardımcısını kullan (`<`, `>`, `/`, U+2028/2029 kaçırılır). Aksi halde PR'da çözülmemiş inceleme konusu açılır ve `main-koruma` (konu çözümü zorunlu) birleşmeyi engeller.

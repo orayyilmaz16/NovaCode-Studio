@@ -18,6 +18,8 @@ const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-live-profile-'));
 const ws0 = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'nova-live-ws-')));
 fs.writeFileSync(path.join(profile, 'recent-folders.json'), JSON.stringify([ws0])); // klasör yalnız "son klasörler" listesinden açılabilir (güvenlik kuralı)
 const PORT = 9633 + Math.floor(Math.random() * 300);
+// Koda gömülecek değer: JSON + HTML/JS'te sorun çıkaran karakterler kaçırılır (CodeQL js/bad-code-sanitization)
+const lit = (v) => JSON.stringify(v).replace(/[<>/\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) fails++; console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
@@ -74,12 +76,12 @@ const hasPython = ['python', 'python3', 'py'].some((c) => { try { return spawnSy
     await send('Runtime.enable'); await send('Page.enable');
     ok(await waitFor('!!window.electronAPI && !!window.electronAPI.notebook && !!window.electronAPI.sqlite && !!window.electronAPI.httpClient && document.body.innerText.length > 50', 40000), 'uygulama açıldı, notebook/sqlite/httpClient köprüleri var');
 
-    const wsJson = JSON.stringify(ws0);
+    const wsJson = lit(ws0);
     const opened = await ev(`(async () => { const r = await window.electronAPI.openRecentFolder(${wsJson}); let g = null; try { g = await window.electronAPI.trust.grant(); } catch (e) { g = String(e); } return JSON.stringify({ err: r && r.error, keys: Object.keys(r || {}), g }); })()`);
     const od = JSON.parse(opened);
     console.log('     klasör açma:', opened);
     ok(!od.err, 'geçici çalışma klasörü açıldı');
-    const openFile = (f) => ev(`window.dispatchEvent(new CustomEvent('nova:open-file', { detail: { path: ${JSON.stringify(path.join(ws0, f))} } })); true`);
+    const openFile = (f) => ev(`window.dispatchEvent(new CustomEvent('nova:open-file', { detail: { path: ${lit(path.join(ws0, f))} } })); true`);
 
     // 1) Notebook + Mermaid (defter içindeki markdown hücresinde)
     await openFile('demo.ipynb');

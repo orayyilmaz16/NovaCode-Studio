@@ -24,6 +24,8 @@ fs.writeFileSync(path.join(ws0, 'n.ipynb'), JSON.stringify({ cells: [{ cell_type
 fs.writeFileSync(path.join(ws0, 'r.http'), 'GET http://127.0.0.1:1/x\n');
 try { const { DatabaseSync } = require('node:sqlite'); const d = new DatabaseSync(path.join(ws0, 'v.db')); d.exec('create table t(a); insert into t values (1);'); d.close(); } catch { /* sqlite yok */ }
 const PORT = 9933 + Math.floor(Math.random() * 300);
+// Koda gömülecek değer: JSON + HTML/JS'te sorun çıkaran karakterler kaçırılır (CodeQL js/bad-code-sanitization)
+const lit = (v) => JSON.stringify(v).replace(/[<>/\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const listening = (port) => new Promise((res) => { const s = net.connect(port, '127.0.0.1'); s.on('connect', () => { s.destroy(); res(true); }); s.on('error', () => res(false)); });
 
@@ -86,9 +88,9 @@ const SCAN = `(() => {
     await waitFor('!!window.electronAPI && document.body.innerText.length > 50', 40000);
     await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
     const scan = async (name) => { await sleep(900); report[name] = await ev(SCAN); };
-    const openFile = (f) => ev(`window.dispatchEvent(new CustomEvent('nova:open-file', { detail: { path: ${JSON.stringify(path.join(ws0, f))} } })); true`);
+    const openFile = (f) => ev(`window.dispatchEvent(new CustomEvent('nova:open-file', { detail: { path: ${lit(path.join(ws0, f))} } })); true`);
     await scan('karsilama');
-    await ev(`(async () => { await window.electronAPI.openRecentFolder(${JSON.stringify(ws0)}); await window.electronAPI.trust.grant(); return true; })()`);
+    await ev(`(async () => { await window.electronAPI.openRecentFolder(${lit(ws0)}); await window.electronAPI.trust.grant(); return true; })()`);
     await openFile('a.js'); await waitFor(`!!document.querySelector('.monaco-editor')`, 20000); await scan('editor');
     await openFile('n.ipynb'); await waitFor(`document.querySelectorAll('textarea').length >= 1`, 15000); await scan('defter');
     if (fs.existsSync(path.join(ws0, 'v.db'))) { await openFile('v.db'); await waitFor(`[...document.querySelectorAll('td')].length > 0`, 15000); await scan('sqlite'); }
