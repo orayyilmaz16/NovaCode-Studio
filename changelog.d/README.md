@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261217-121043-bagimlilik-guncelleme-ee70|improve · Bağımlılıklar]] → [[testing]] · [[updates]] · [[versioning]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
