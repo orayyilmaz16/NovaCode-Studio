@@ -10,7 +10,7 @@ let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
 
 const app = read('src/App.tsx');
-ok(/style=\{\{ width: sbW \}\} className="@container\/sp /.test(app), 'App: kenar çubuğu iç kapsayıcısı @container/sp (tüm paneller genişliğe göre uyar)');
+ok(/style=\{\{ width: sbCss \}\} className="@container\/sp /.test(app), 'App: kenar çubuğu iç kapsayıcısı @container/sp (tüm paneller genişliğe göre uyar)');
 ok(/onReset=\{\(\) => setSidebarWidth\(256\)\}/.test(app), 'App: kenar çubuğu tutamacı çift tıkla 256 px varsayılana döner');
 ok(/clamp\(sidebarRight \? w - d : w \+ d, 180, 560\)/.test(app), 'App: genişlik 180–560 px ile sınırlı');
 

@@ -4,7 +4,7 @@
 //   node scripts/render-bench.mjs [--check] [--write-baseline] [--no-build] [--browser <yol>] [--json]
 //   npm run perf:render [-- --check]
 // Senaryolar (yalnız web sürümü; electron yok): load (açılış), idle (3 sn etkileşimsiz), sidebar (Ctrl+B ×10), palette (Ctrl+Shift+P/Esc ×5),
-// mouse (150 fare hareketi), resize (10 yeniden boyutlama), typing (Ctrl+N ile yeni dosya, 40 tuş vuruşu; editör açılamazsa atlanır).
+// mouse (150 fare hareketi), resize (10 yeniden boyutlama), drag (40 ara boyutlu sürükleme), typing (Ctrl+N ile yeni dosya, 40 tuş vuruşu; editör açılamazsa atlanır).
 // Metrikler: commit sayısı ve bileşen çizimi (PerformedWork); ayrıca açılışta inen JS/CSS (ham bayt, sıkıştırmasız) ve parça listesi.
 // Yöntem notu: bir fiber, önceki commit'teki ağaçta YOKSA bu commit'te yeniden kurulmuş sayılır (bayrağı eski kalan fiber'lar çift sayılmaz).
 // Çizim sayıları tahmindir (bayrak tabanlı); amaç mutlak değer değil, taban (scripts/render-baseline.json) karşısında GERİLEMEYİ yakalamaktır.
@@ -173,6 +173,8 @@ async function measure() {
     await run("palette", async () => { for (let i = 0; i < 5; i++) { await press("p", 2 | 8); await sleep(250); await press("Escape"); await sleep(150); } });
     await run("mouse", async () => { for (let i = 0; i < 150; i++) { await S("Input.dispatchMouseEvent", { type: "mouseMoved", x: 100 + ((i * 7) % 1000), y: 80 + ((i * 5) % 640) }); await sleep(5); } });
     await run("resize", async () => { for (let i = 0; i < 10; i++) { await S("Emulation.setDeviceMetricsOverride", { width: i % 2 ? 1280 : 1100, height: 800, deviceScaleFactor: 1, mobile: false }); await sleep(120); } });
+    // drag: sürükleyerek yeniden boyutlama (2 px adımlı 40 ara boyut): her pikselde değil adım eşiklerinde çizilmeli (useWindowLayout VW_STEP)
+    await run("drag", async () => { for (let i = 0; i < 40; i++) { await S("Emulation.setDeviceMetricsOverride", { width: 1100 + i * 2, height: 800, deviceScaleFactor: 1, mobile: false }); await sleep(40); } });
     // typing: yeni dosya aç, editörün gelmesini bekle, 40 tuş vuruşu
     let typing = { skipped: "editör açılamadı" };
     await press("n", 2); await sleep(500);

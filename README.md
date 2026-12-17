@@ -11,7 +11,7 @@ Yerel yapay zekâ destekli, VS Code çizgisinde modern bir kod editörü. **Masa
 Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/orayyilmaz16/NovaCode-Studio/releases/latest)**. Sürüm notları Türkçe ve İngilizce yazılır.
 
 <!-- latest:start -->
-Şu anki sürüm: **v1.27.3** · [sürüm notları](release-notes/v1.27.3.md)
+Şu anki sürüm: **v1.28.0** · [sürüm notları](release-notes/v1.28.0.md)
 <!-- latest:end -->
 
 | İşletim sistemi | Dosya |
@@ -205,12 +205,14 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`explorer`](docs/brain/actions/explorer.md): Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları
 - [`extensions`](docs/brain/actions/extensions.md): Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı
 - [`git-github`](docs/brain/actions/git-github.md): Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip
+- [`http-client`](docs/brain/actions/http-client.md): .http / .rest istemcisi (editörde "İsteği gönder"), Markdown içinde Mermaid diyagramı
 - [`i18n`](docs/brain/actions/i18n.md): Arayüze metin eklemek (8 dil zorunlu)
 - [`lsp`](docs/brain/actions/lsp.md): Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama
 - [`mcp`](docs/brain/actions/mcp.md): MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanır, araçları AI ajanına verir
 - [`merge-conflicts`](docs/brain/actions/merge-conflicts.md): Dal ile main birleşirken sık çıkan çakışmaları dosya başına bilinen kurala göre otomatik çözmek (npm run sync:main)
 - [`monitoring`](docs/brain/actions/monitoring.md): Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir
 - [`motion`](docs/brain/actions/motion.md): Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili
+- [`notebook`](docs/brain/actions/notebook.md): Jupyter defteri (.ipynb) görünümü ve Jupyter gerektirmeyen yerel Python çekirdeği
 - [`obsidian`](docs/brain/actions/obsidian.md): Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları
 - [`performance`](docs/brain/actions/performance.md): Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması
 - [`preview`](docs/brain/actions/preview.md): HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
@@ -223,6 +225,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`settings`](docs/brain/actions/settings.md): Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler
 - [`smart-welcome`](docs/brain/actions/smart-welcome.md): Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uyumlu, kapatılabilir
 - [`source-control`](docs/brain/actions/source-control.md): Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri
+- [`sqlite-viewer`](docs/brain/actions/sqlite-viewer.md): SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu
 - [`sync-deploy`](docs/brain/actions/sync-deploy.md): Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izleme
 - [`terminal`](docs/brain/actions/terminal.md): Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı
 - [`testing`](docs/brain/actions/testing.md): Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma

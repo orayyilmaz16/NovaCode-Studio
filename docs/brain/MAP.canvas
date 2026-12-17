@@ -23,7 +23,7 @@
 		{
 			"id": "aksiyon",
 			"type": "text",
-			"text": "## Aksiyonlar (37)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[ci-cd]] · [[debugging]] · [[doc-sync]] · [[explorer]] · [[extensions]] · [[git-github]] · [[i18n]] · [[lsp]] · [[mcp]] · [[merge-conflicts]] · [[monitoring]] · [[motion]] · [[obsidian]] · [[performance]] · [[preview]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[smart-welcome]] · [[source-control]] · [[sync-deploy]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]] · [[versioning]] · [[wiki]]",
+			"text": "## Aksiyonlar (40)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[ci-cd]] · [[debugging]] · [[doc-sync]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[i18n]] · [[lsp]] · [[mcp]] · [[merge-conflicts]] · [[monitoring]] · [[motion]] · [[notebook]] · [[obsidian]] · [[performance]] · [[preview]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[sync-deploy]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]] · [[versioning]] · [[wiki]]",
 			"x": 0,
 			"y": 320,
 			"width": 460,
@@ -43,7 +43,7 @@
 		{
 			"id": "surum",
 			"type": "text",
-			"text": "## Sürüm ve devir\n\n[[changelog.d/README|changelog.d]] · [[CHANGELOG]] · [[VERSIONS]]\n\n**Son sürümler:** [[v1.27.3]] · [[v1.27.2]] · [[v1.27.1]]\n\n**Devir:** [[durum.d/README|durum.d]] · [[AGENT]]",
+			"text": "## Sürüm ve devir\n\n[[changelog.d/README|changelog.d]] · [[CHANGELOG]] · [[VERSIONS]]\n\n**Son sürümler:** [[v1.28.0]] · [[v1.27.3]] · [[v1.27.2]]\n\n**Devir:** [[durum.d/README|durum.d]] · [[AGENT]]",
 			"x": 0,
 			"y": 920,
 			"width": 460,

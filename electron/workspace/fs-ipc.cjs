@@ -145,7 +145,7 @@ function create(ctx) {
       cs: 'csharp', php: 'php', rb: 'ruby', lua: 'lua',
       md: 'markdown', markdown: 'markdown', py: 'python', rs: 'rust', go: 'go',
       c: 'cpp', cpp: 'cpp', h: 'cpp', hpp: 'cpp', java: 'java', sql: 'sql',
-      sh: 'shell', bash: 'shell', zsh: 'shell', ps1: 'shell', yaml: 'yaml', yml: 'yaml'
+      sh: 'shell', bash: 'shell', zsh: 'shell', ps1: 'shell', yaml: 'yaml', yml: 'yaml', http: 'http', rest: 'http'
     };
     return map[ext] || 'plaintext';
   }
@@ -542,7 +542,10 @@ function create(ctx) {
     }
   });
 
-  return { IGNORED_DIRS, TMP_PREFIX, MAX_TREE_NODES, languageFromExt, scanDirectory, startFileWatcher, stopFileWatcher, openWorkspace, readRecent, pathExists };
+  // Çalışma klasörü içi ya da diyalogla onaylı dosya mı (salt okunur görüntüleyiciler için)
+  const isAllowedFile = (p) => isValidPath(p) && (insideWorkspace(p) || approvedFiles.has(approvalKey(p)));
+
+  return { isAllowedFile, IGNORED_DIRS, TMP_PREFIX, MAX_TREE_NODES, languageFromExt, scanDirectory, startFileWatcher, stopFileWatcher, openWorkspace, readRecent, pathExists };
 }
 
 module.exports = { create };

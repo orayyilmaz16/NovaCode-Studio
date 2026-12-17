@@ -3,7 +3,7 @@
 > Bu dosya `scripts/brain.mjs` tarafından koddan üretilir; **elle düzenleme**. Yenilemek için `npm run brain`. Bkz. [[BRAIN]].
 
 ## Sürümler
-- Uygulama: **1.27.3**
+- Uygulama: **1.28.0**
 - Electron ^45.7.0 · React ^19.3.1 · Vite ^8.4.3 · TypeScript ~7.0.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
@@ -59,13 +59,15 @@
 | `sync` | `node scripts/auto-commit.mjs` |
 | `icons:gen` | `node scripts/gen-file-icons.mjs` |
 | `test:serial` | `node scripts/run-tests.mjs --serial` |
+| `live:check` | `node scripts/live-check.cjs` |
+| `a11y:scan` | `node scripts/a11y-scan.cjs` |
 
 ## Dosya haritası
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 497 |
-| `electron-preload.cjs` | 404 |
+| `electron-main.cjs` | 500 |
+| `electron-preload.cjs` | 417 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -80,7 +82,9 @@
 | `electron/app/perf.cjs` | 50 |
 | `electron/app/update.cjs` | 200 |
 | `electron/dev/debug.cjs` | 250 |
+| `electron/dev/http-client.cjs` | 93 |
 | `electron/dev/lsp.cjs` | 301 |
+| `electron/dev/notebook-kernel.cjs` | 178 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-hunks.cjs` | 121 |
 | `electron/git/git.cjs` | 646 |
@@ -108,20 +112,21 @@
 | `electron/terminal/pty.cjs` | 237 |
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/ext.cjs` | 341 |
-| `electron/workspace/fs-ipc.cjs` | 548 |
+| `electron/workspace/fs-ipc.cjs` | 551 |
 | `electron/workspace/history.cjs` | 171 |
 | `electron/workspace/preview.cjs` | 78 |
 | `electron/workspace/search.cjs` | 397 |
 | `electron/workspace/snippets.cjs` | 106 |
+| `electron/workspace/sqlite.cjs` | 139 |
 | `electron/workspace/textbuffer.cjs` | 309 |
 | `electron/workspace/wsl.cjs` | 26 |
 
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2726 |
+| `src/App.tsx` | 2612 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 805 |
+| `src/types.ts` | 824 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -153,10 +158,11 @@
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
 | `src/components/CustomizationsWindow.tsx` | 294 |
+| `src/components/DbView.tsx` | 86 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
-| `src/components/EditorArea.tsx` | 913 |
+| `src/components/EditorArea.tsx` | 921 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 1036 |
@@ -173,7 +179,7 @@
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
-| `src/components/Markdown.tsx` | 73 |
+| `src/components/Markdown.tsx` | 76 |
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
@@ -185,7 +191,9 @@
 | `src/components/McpWindow.tsx` | 38 |
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
+| `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
+| `src/components/NotebookView.tsx` | 155 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
 | `src/components/PortsPanel.tsx` | 152 |
@@ -260,6 +268,8 @@
 | `src/services/gitPrimaryAction.ts` | 72 |
 | `src/services/githubName.ts` | 4 |
 | `src/services/habits.ts` | 304 |
+| `src/services/httpClient.ts` | 63 |
+| `src/services/httpFile.ts` | 75 |
 | `src/services/keybindings.ts` | 288 |
 | `src/services/lang.ts` | 26 |
 | `src/services/lineDiff.ts` | 71 |
@@ -273,6 +283,7 @@
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
 | `src/services/monacoShim.ts` | 28 |
+| `src/services/notebook.ts` | 128 |
 | `src/services/palettes.ts` | 168 |
 | `src/services/panelSections.ts` | 51 |
 | `src/services/personaLang.ts` | 30 |
@@ -305,36 +316,41 @@
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
 | `src/services/useFocusTrap.ts` | 59 |
+| `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
 | `src/services/useHabits.ts` | 5 |
 | `src/services/useResizableWidth.ts` | 94 |
 | `src/services/useSessionPersistence.ts` | 143 |
+| `src/services/useTreeSync.ts` | 107 |
 | `src/services/useUsageTracking.ts` | 35 |
-| `src/services/useWindowLayout.ts` | 34 |
+| `src/services/useWindowLayout.ts` | 39 |
 | `src/services/userSnippets.ts` | 57 |
 | `src/services/whatsNew.ts` | 84 |
 
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 831 |
+| `src/i18n/uiText.ts` | 833 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 795 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextConnectors.ts` | 248 |
 | `src/i18n/uiTextCustom.ts` | 134 |
+| `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 580 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
+| `src/i18n/uiTextNotebook.ts` | 92 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
-| `src/i18n/uiTextTheme.ts` | 1412 |
+| `src/i18n/uiTextTheme.ts` | 1451 |
 
 ### Betikler
 | Dosya | Satır |
 |---|---|
+| `scripts/a11y-scan.cjs` | 115 |
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 283 |
 | `scripts/auto-commit-lib.mjs` | 100 |
@@ -363,6 +379,7 @@
 | `scripts/health-monitor.mjs` | 679 |
 | `scripts/ipc-input-report.mjs` | 59 |
 | `scripts/kasa-bekci.mjs` | 113 |
+| `scripts/live-check.cjs` | 146 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
@@ -372,7 +389,7 @@
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release.mjs` | 305 |
-| `scripts/render-bench.mjs` | 234 |
+| `scripts/render-bench.mjs` | 236 |
 | `scripts/repo-meta-lib.mjs` | 28 |
 | `scripts/repo-meta.mjs` | 55 |
 | `scripts/run-tests.mjs` | 243 |
@@ -441,6 +458,7 @@
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
 | `scripts/tests/history.test.cjs` | 66 |
+| `scripts/tests/http-client.test.cjs` | 80 |
 | `scripts/tests/i18n-chunks.test.cjs` | 24 |
 | `scripts/tests/i18n.test.cjs` | 100 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
@@ -464,6 +482,7 @@
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 386 |
 | `scripts/tests/netguard.test.cjs` | 91 |
+| `scripts/tests/notebook.test.cjs` | 111 |
 | `scripts/tests/obsidian.test.cjs` | 94 |
 | `scripts/tests/open-items.test.cjs` | 87 |
 | `scripts/tests/palettes.test.cjs` | 75 |
@@ -493,6 +512,7 @@
 | `scripts/tests/smart-welcome.test.cjs` | 89 |
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/source-control.test.cjs` | 44 |
+| `scripts/tests/sqlite-viewer.test.cjs` | 89 |
 | `scripts/tests/ssh-sftp.test.cjs` | 272 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
 | `scripts/tests/ssh.test.cjs` | 93 |
@@ -508,7 +528,7 @@
 | `scripts/tests/textbuffer.test.cjs` | 135 |
 | `scripts/tests/token-guides.test.cjs` | 53 |
 | `scripts/tests/topdocs.test.cjs` | 157 |
-| `scripts/tests/tree-visibility.test.cjs` | 145 |
+| `scripts/tests/tree-visibility.test.cjs` | 146 |
 | `scripts/tests/triage.test.cjs` | 63 |
 | `scripts/tests/trust-dialog.test.cjs` | 135 |
 | `scripts/tests/trust.test.cjs` | 95 |
@@ -539,15 +559,18 @@
 | git | `git:amend`, `git:applyHunks`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
+| http | `http:send` |
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
 | mcp | `mcp:answer`, `mcp:approve`, `mcp:cancel`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:marketList`, `mcp:marketResolve`, `mcp:openTokenPage`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:test`, `mcp:trust` |
 | mcphost | `mcphost:enable`, `mcphost:rotate`, `mcphost:status`, `mcphost:writes` |
+| nb | `nb:restart`, `nb:run`, `nb:status`, `nb:stop` |
 | ports | `ports:kill`, `ports:list` |
 | preview | `preview:drop`, `preview:put` |
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:start`, `pty:stop`, `pty:write` |
 | search | `search:cancel`, `search:files`, `search:replace`, `search:smart`, `search:text` |
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
 | snippets | `snippets:load`, `snippets:read`, `snippets:save` |
+| sql | `sql:query`, `sql:tables` |
 | ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent`, `ssh:tunnelClose`, `ssh:tunnelList`, `ssh:tunnelOpen` |
 | term | `term:input`, `term:start`, `term:stop` |
 | testrun | `testrun:cancel`, `testrun:start` |
@@ -560,7 +583,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1454 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1456 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 140 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
@@ -758,12 +781,14 @@
 | [[explorer]] | `docs/brain/actions/explorer.md` | Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları |
 | [[extensions]] | `docs/brain/actions/extensions.md` | Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı |
 | [[git-github]] | `docs/brain/actions/git-github.md` | Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip |
+| [[http-client]] | `docs/brain/actions/http-client.md` | .http / .rest istemcisi (editörde "İsteği gönder"), Markdown içinde Mermaid diyagramı |
 | [[i18n]] | `docs/brain/actions/i18n.md` | Arayüze metin eklemek (8 dil zorunlu) |
 | [[lsp]] | `docs/brain/actions/lsp.md` | Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama |
 | [[mcp]] | `docs/brain/actions/mcp.md` | MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanır, araçları AI ajanına verir |
 | [[merge-conflicts]] | `docs/brain/actions/merge-conflicts.md` | Dal ile main birleşirken sık çıkan çakışmaları dosya başına bilinen kurala göre otomatik çözmek (npm run sync:main) |
 | [[monitoring]] | `docs/brain/actions/monitoring.md` | Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir |
 | [[motion]] | `docs/brain/actions/motion.md` | Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili |
+| [[notebook]] | `docs/brain/actions/notebook.md` | Jupyter defteri (.ipynb) görünümü ve Jupyter gerektirmeyen yerel Python çekirdeği |
 | [[obsidian]] | `docs/brain/actions/obsidian.md` | Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları |
 | [[performance]] | `docs/brain/actions/performance.md` | Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması |
 | [[preview]] | `docs/brain/actions/preview.md` | HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları |
@@ -776,6 +801,7 @@
 | [[settings]] | `docs/brain/actions/settings.md` | Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler |
 | [[smart-welcome]] | `docs/brain/actions/smart-welcome.md` | Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uyumlu, kapatılabilir |
 | [[source-control]] | `docs/brain/actions/source-control.md` | Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri |
+| [[sqlite-viewer]] | `docs/brain/actions/sqlite-viewer.md` | SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu |
 | [[sync-deploy]] | `docs/brain/actions/sync-deploy.md` | Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izleme |
 | [[terminal]] | `docs/brain/actions/terminal.md` | Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı |
 | [[testing]] | `docs/brain/actions/testing.md` | Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma |

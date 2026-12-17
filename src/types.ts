@@ -534,6 +534,25 @@ export interface ElectronBridge {
     cancel: () => Promise<{ success: boolean }>;
     onEvent: (cb: (ev: TestRunEvent) => void) => () => void;
   };
+  /** SQLite görüntüleyici: salt okunur, ayrı iş parçacığı, 5 sn / 500 satır sınırı. */
+  sqlite?: {
+    tables: (file: string) => Promise<{ ok: true; tables: { name: string; type: string; columns: { name: string; type: string; pk: boolean }[] }[] } | { ok: false; error: string; message?: string }>;
+    query: (file: string, sql: string) => Promise<{ ok: true; columns: string[]; rows: unknown[][]; truncated: boolean } | { ok: false; error: string; message?: string }>;
+  };
+  /** Notebook çekirdeği (Python): yalnız güvenilen klasörde, kullanıcı tıklayınca çalışır; durum hücreler arasında kalır. */
+  notebook?: {
+    run: (code: string) => Promise<{ ok: true; outputs: unknown[]; count: number } | { ok: false; error: string }>;
+    restart: () => Promise<{ ok: boolean }>;
+    stop: () => Promise<{ ok: boolean }>;
+    status: () => Promise<{ running: boolean }>;
+  };
+  /** .http istemcisi: istek ana süreçte korumalı gider (netguard); yanıt boyutu/süre sınırlı. */
+  httpClient?: {
+    send: (req: { method: string; url: string; headers: Record<string, string>; body: string }) => Promise<
+      | { ok: true; status: number; statusText: string; headers: Record<string, string>; body: string; binary: boolean; truncated: boolean; bytes: number; ms: number }
+      | { ok: false; error: string; detail?: string }
+    >;
+  };
   ports?: {
     list: () => Promise<{ success: boolean; ports: PortInfo[]; error?: string }>;
     kill: (pid: number, port: number) => Promise<{ success: boolean; error?: 'invalid' | 'self' | 'gone' }>;

@@ -77,7 +77,7 @@ const ExtensionsPanel = lazy(() => import('./components/ExtensionsPanel').then((
 import type { PaletteCommand } from './components/CommandPalette';
 const CommandPalette = lazy(() => import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
 import { requestSettingsTarget } from './services/settingsNav';
-import { dropFormatOnly, invalidateFormatOnly } from './services/gitFormatOnly';
+import { invalidateFormatOnly } from './services/gitFormatOnly';
 import { goToLine, runEditorAction, formatActiveDocument, flushEditorChanges, registerFormatSettings } from './services/editorBridge';
 import { MenuBar, type MenuGroup } from './components/MenuBar';
 import { WindowControls } from './components/WindowControls';
@@ -100,6 +100,8 @@ import { previewKind } from './services/previewKind';
 import type { FileItem, GitStatus } from './types';
 import type { PickerMode } from './components/BranchPicker';
 import { normPath } from './services/problems';
+import { useTreeSync } from './services/useTreeSync';
+import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
 import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta gerekir)
 import { LazyPanel } from './components/ErrorBoundary';
@@ -129,6 +131,7 @@ async function readText(path: string): Promise<ReadResult> {
     return { ok: false, text: '', error: e instanceof Error ? e.message : String(e) };
   }
 }
+const isSqliteName = (n: string) => /\.(db|sqlite3?|db3)$/i.test(n);
 const sepOf = (p: string) => (p.includes('\\') ? '\\' : '/');
 /** Yolu (ayırıcı ve büyük/küçük harf farkı gözetmeden) from → to taşır; etkilenmezse aynısını döner (B-10). */
 function remapPath(p: string, from: string, to: string): string {
@@ -250,6 +253,8 @@ export function App() {
   const compactMenu = vw < 1340 || windowed; // dar pencerede menü başlıkları tek "Menü" düğmesine toplanır
   // Telefon/dar tablet: kenar çubuğu editörü ezmez, üstüne biner (sağ paneller gibi); dışına dokunmak veya dosya seçmek kapatır
   const compactLeft = vw < 760;
+  // Sürekli genişlik CSS'te (vw her pikselde değil 16 px adımlarla gelir); sbW yalnız eşik hesabı için sayısal karşılığı
+  const sbCss = compactLeft ? `max(200px, min(${sidebarWidth}px, 320px, calc(100vw - 96px)))` : `min(${sidebarWidth}px, max(180px, 34vw))`;
   const sbW = compactLeft ? Math.max(200, Math.min(sidebarWidth, 320, vw - 96)) : Math.min(sidebarWidth, Math.max(180, Math.round(vw * 0.34)));
   const [aiWidth, setAiWidth] = useState(() => loadStoredNumber('nova.aiWidth', 380));
 
@@ -340,100 +345,8 @@ export function App() {
   const sbInitial = useRef(true);
   const { auth, ready: authReady } = useGithubAuth();
 
-  // Gerçek Zamanlı Disk Değişikliği Dinleyicisi (File Watcher)
-  // Ağaç yenilemesi birleştirilir (B-11): bir okuma sürerken gelen olaylar tek bir ek okumaya indirilir, eski sonuç yeniyi ezmez.
-  const watchBusy = useRef(false);
-  const watchQueued = useRef(false);
-  const treeSeq = useRef(0);
-  const loadTree = async (root: string) => {
-    const api = window.electronAPI;
-    if (!api) return;
-    const n = ++treeSeq.current;
-    const tree = await api.readDirectory(root);
-    if (n === treeSeq.current && root === rootPathRef.current) setFiles(tree);
-  };
-  // P-04: izleyici değişen yolları verir; yalnız o klasörler yeniden okunup ağaca yamanır (az sayıdaysa), aksi halde tam okuma.
-  const watchDirs = useRef<Set<string> | null>(null); // null = tam yenileme gerekli
-  const dirOf = (p: string) => p.replace(/[\\/][^\\/]*$/, '');
-  const patchDirs = async (root: string, dirs: Set<string>): Promise<boolean> => {
-    const api = window.electronAPI;
-    if (!api) return true;
-    const rootN = normPath(root);
-    const known = new Set<string>();
-    const collect = (items: FileItem[]) => { for (const it of items) if (it.type === 'folder') { known.add(normPath(it.path ?? it.id)); if (it.children) collect(it.children); } };
-    collect(filesRef.current);
-    // Ağaçta olmayan klasör: bilinen en yakın üst klasöre çıkılır; kök çıkarsa tam okuma
-    const targets = new Map<string, string>();
-    for (const d of dirs) {
-      let cur = d;
-      while (normPath(cur) !== rootN && !known.has(normPath(cur))) {
-        const up = dirOf(cur);
-        if (!up || up === cur) return false;
-        cur = up;
-      }
-      if (normPath(cur) === rootN) return false;
-      targets.set(normPath(cur), cur);
-    }
-    // Başka bir hedefin altındaki hedefler gereksizdir
-    const keys = [...targets.keys()];
-    const list = keys.filter((k) => !keys.some((o) => o !== k && k.startsWith(o + '/'))).map((k) => targets.get(k) as string);
-    if (list.length === 0 || list.length > 6) return false;
-    const read = await Promise.all(list.map((d) => api.readDirectory(d)));
-    if (root !== rootPathRef.current) return true;
-    const byDir = new Map(list.map((d, i) => [normPath(d), read[i]]));
-    const mergeOpen = (fresh: FileItem[], old: FileItem[] = []): FileItem[] => {
-      const prev = new Map(old.map((o) => [o.id, o]));
-      return fresh.map((f) => {
-        if (f.type !== 'folder') return f;
-        const o = prev.get(f.id);
-        // Yenisi içi okunmamış (lazy), eskisinde yüklenmiş alt ağaç varsa onu koru (gizli klasör açıkken izleyici yamasında boşalmasın)
-        if (f.lazy && o && !o.lazy) return { ...f, lazy: false, isOpen: o.isOpen ?? false, children: o.children ?? [] };
-        return { ...f, isOpen: o?.isOpen ?? false, children: mergeOpen(f.children ?? [], o?.children) };
-      });
-    };
-    const apply = (items: FileItem[]): FileItem[] =>
-      items.map((it) => {
-        if (it.type !== 'folder') return it;
-        const hit = byDir.get(normPath(it.path ?? it.id));
-        if (hit) return { ...it, children: mergeOpen(hit, it.children) };
-        return it.children ? { ...it, children: apply(it.children) } : it;
-      });
-    treeSeq.current++; // uçuştaki eski tam okuma bu yamayı ezmesin
-    setFiles((prev) => apply(prev));
-    return true;
-  };
-  // Gizli/izlenmeyen/derin klasör (node_modules, .git, .venv, dist…) açılınca içi tek düzey okunup ağaca işlenir (FileTree onLoadChildren)
-  const loadLazyChildren = async (item: FileItem) => {
-    const api = window.electronAPI;
-    const root = rootPathRef.current;
-    if (!api || !item.path || !root) return;
-    const children = await api.readDirectory(item.path, { shallow: true });
-    if (root !== rootPathRef.current) return;
-    treeSeq.current++; // uçuştaki eski tam okuma bu yamayı ezmesin
-    const upd = (items: FileItem[]): FileItem[] =>
-      items.map((it) => (it.id === item.id ? { ...it, children, lazy: false } : it.children ? { ...it, children: upd(it.children) } : it));
-    setFiles((prev) => upd(prev));
-  };
-  const scheduleTreeReload = async (root: string, changed?: string[]) => {
-    if (!changed || changed.length === 0 || changed.length >= 200) watchDirs.current = null;
-    else {
-      watchDirs.current ??= new Set();
-      for (const p of changed) watchDirs.current.add(dirOf(p));
-      if (watchDirs.current.size > 6) watchDirs.current = null;
-    }
-    if (watchBusy.current) { watchQueued.current = true; return; }
-    watchBusy.current = true;
-    try {
-      do {
-        watchQueued.current = false;
-        const dirs = watchDirs.current;
-        watchDirs.current = new Set();
-        if (!dirs || dirs.size === 0 || !(await patchDirs(root, dirs))) await loadTree(root);
-      } while (watchQueued.current && root === rootPathRef.current);
-    } finally {
-      watchBusy.current = false;
-    }
-  };
+  // Gerçek Zamanlı Disk Değişikliği Dinleyicisi (File Watcher): ağaç eşitleme useTreeSync'te (src/services/useTreeSync.ts)
+  const { loadTree, loadLazyChildren, scheduleTreeReload, treeSeq } = useTreeSync({ setFiles, filesRef, rootPathRef });
   useEffect(() => {
     const api = window.electronAPI;
     if (!api?.onFileChanged) return;
@@ -947,38 +860,8 @@ export function App() {
   // ----------------------------------------------------
   // Gerçek Git Entegrasyonu
   // ----------------------------------------------------
-  // Tek uçuş: yenileme sürerken gelen istekler (izleyici, yoklama, git olayı) birleşir ve bitince yalnız BİR kez daha çalışır.
-  // Eskiden her olay ayrı bir git + Prettier turu başlatıyordu ve büyük depoda arayüz donuyordu.
-  const gitRefresh = useRef<{ busy: boolean; again: string | null; p: Promise<void> | null }>({ busy: false, again: null, p: null });
-  const refreshGitStatus = (repoPath?: string): Promise<void> => {
-    const target = repoPath || currentRootPath;
-    if (!window.electronAPI?.getGitStatus || !target) return Promise.resolve();
-    const st = gitRefresh.current;
-    if (st.busy) { st.again = target; return st.p ?? Promise.resolve(); }
-    st.busy = true;
-    st.p = (async () => {
-      let next: string | null = target;
-      try {
-        while (next) {
-          const t0: string = next;
-          st.again = null;
-          let status = await window.electronAPI!.getGitStatus(t0);
-          // Yalnız biçim farkı olan dosyalar (içerikte ekleme/silme yok) değişiklik sayılmaz; ayar: gitIgnoreFormatOnly
-          if (getSettings().gitIgnoreFormatOnly !== false && status.isRepo && status.files?.length) status = await dropFormatOnly(status, t0);
-          // İçerik aynıysa durumu bırak: gitDecor/ağaç boşuna yeniden hesaplanmaz (P-17)
-          setGitStatus((prev) => (JSON.stringify(prev) === JSON.stringify(status) ? prev : status));
-          next = st.again;
-          // Olay seli (dışarıdan sürekli dosya yazılırken): art arda tam tur yerine ≥1 sn bekle, bu sürede gelen istekler birleşir
-          if (next) await new Promise<void>((r) => setTimeout(r, 1000));
-          if (next) next = st.again ?? next;
-        }
-      } finally {
-        st.busy = false;
-        st.p = null;
-      }
-    })();
-    return st.p;
-  };
+  // Git durum yenilemesi: src/services/useGitRefresh.ts (tek uçuş, birleşen istekler)
+  const refreshGitStatus = useGitRefresh(currentRootPath, setGitStatus, getSettings);
 
   refreshGitStatusRef.current = refreshGitStatus;
 
@@ -999,8 +882,10 @@ export function App() {
       return;
     }
     let targetFile = file;
+    // SQLite dosyaları metin değildir: içerik okunmaz, görüntüleyici dosyayı ana süreçten salt okunur açar (içerik hiç düzenlenmez/kaydedilmez)
+    if (file.path && isSqliteName(file.name)) targetFile = { ...file, content: '' };
     // Disktedki bir dosyaysa ve içeriği henüz okunmadıysa doğrudan diskten oku
-    if (file.path && file.content === undefined && window.electronAPI?.readFile) {
+    if (file.path && targetFile.content === undefined && window.electronAPI?.readFile) {
       const r = await readText(file.path);
       if (!r.ok) {
         logReadFail(r, file.name);
@@ -1063,6 +948,7 @@ export function App() {
   // manual=false: otomatik kayıt/çalıştırma öncesi kayıt; yazarken biçimlendirme yapılmaz (yalnız Ctrl+S, menü, düğme, palet)
   const handleSaveFile = async (file: FileItem, manual = true, formatToo = manual): Promise<boolean> => {
     if (file.diff) return true; // fark sekmesi salt okunur
+    if (isSqliteName(file.name)) return true; // SQLite görüntüleyici salt okunur: dosya asla yeniden yazılmaz
     if (manual) { track('file_save'); recordHabit('save'); }
     flushEditorChanges();
     const cur = openFilesRef.current.find((f) => f.id === file.id) ?? file;
@@ -2315,10 +2201,10 @@ export function App() {
           className={`sidebar-shell h-full shrink-0 overflow-hidden ${compactLeft ? 'absolute z-30 top-[var(--frame)] bottom-0' : ''}`}
           data-open={sidebarShown}
           data-side={sidebarRight ? 'right' : 'left'}
-          style={{ width: sidebarShown ? sbW : 0, ...(compactLeft ? { [sidebarRight ? 'right' : 'left']: `calc(var(--frame) + ${activityBarVisible ? 50 : 0}px)` } : {}) }}
+          style={{ width: sidebarShown ? sbCss : 0, ...(compactLeft ? { [sidebarRight ? 'right' : 'left']: `calc(var(--frame) + ${activityBarVisible ? 50 : 0}px)` } : {}) }}
         >
           {(sbMounted || sidebarShown) && (
-            <div style={{ width: sbW }} className="@container/sp h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden">
+            <div style={{ width: sbCss }} className="@container/sp h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden">
               {activeSidebarTab === 'files' && (
                 <div key="files" className="animate-sidebar-in h-full">
                   <FileTree
@@ -2513,7 +2399,7 @@ export function App() {
           {compactRight && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setShowRightPanel(null)} aria-hidden />}
           <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex max-w-[calc(100%-var(--frame))]' : 'contents'}>
             <ResizeHandle direction="horizontal" title={t('tbPreview')} onResize={(d) => setPreviewWidth((w) => clamp(w - d, 320, 1200))} />
-            <div style={{ width: Math.min(previewWidth, compactRight ? vw - 56 : Math.round(vw * 0.5)) }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden shrink-0 min-w-0">
+            <div style={{ width: compactRight ? `min(${previewWidth}px, calc(100vw - 56px))` : `min(${previewWidth}px, 50vw)` }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden shrink-0 min-w-0">
               <LazyPanel><Preview
                 file={activeView}
                 rootPath={currentRootPath}
@@ -2532,7 +2418,7 @@ export function App() {
           {compactRight && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setShowRightPanel(null)} aria-hidden />}
           <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex max-w-[calc(100%-var(--frame))]' : 'contents'}>
           <ResizeHandle direction="horizontal" title={t('aiTitle')} onResize={(d) => setAiWidth((w) => clamp(w - d, 300, 720))} />
-          <div style={{ width: Math.min(aiWidth, compactRight ? vw - 56 : Math.round(vw * 0.4)) }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border overflow-hidden shrink-0 min-w-0">
+          <div style={{ width: compactRight ? `min(${aiWidth}px, calc(100vw - 56px))` : `min(${aiWidth}px, 40vw)` }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border overflow-hidden shrink-0 min-w-0">
             <LazyPanel>
             <AIAssistant
               activeFile={activeView}

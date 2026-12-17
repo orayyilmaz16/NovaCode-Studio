@@ -12,7 +12,9 @@
     "mouse_renders": 0,
     "resize_commits": 10,
     "resize_renders": 820,
-    "startup_js_kb": 6527
+    "startup_js_kb": 6527,
+    "drag_commits": 12,
+    "drag_renders": 492
   },
   "ceiling": {
     "load_commits": 22,
@@ -27,7 +29,9 @@
     "mouse_renders": 10,
     "resize_commits": 25,
     "resize_renders": 1240,
-    "startup_js_kb": 8179
+    "startup_js_kb": 8179,
+    "drag_commits": 28,
+    "drag_renders": 748
   },
   "at": "2026-12-16",
   "startup_chunks": [

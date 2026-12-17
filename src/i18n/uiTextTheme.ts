@@ -1333,6 +1333,45 @@ export const THEME_TEXT = {
   pvBuildFailed: {
     tr: "Önizleme hazırlanamadı. Dosyayı kaydedip yenilemeyi dene.", en: "The preview could not be built. Try saving the file and refreshing.", de: "Die Vorschau konnte nicht erstellt werden. Speichere die Datei und aktualisiere.", ru: "Не удалось подготовить предпросмотр. Сохраните файл и обновите.", ar: "تعذّر إعداد المعاينة. احفظ الملف وحدّث.", es: "No se pudo preparar la vista previa. Guarda el archivo y actualiza.", fr: "L’aperçu n’a pas pu être préparé. Enregistre le fichier et actualise.", az: "Önizləmə hazırlanmadı. Faylı saxla və yenilə.",
   },
+  pvDiagramLoading: {
+    tr: "Diyagram çiziliyor…", en: "Drawing diagram…", de: "Diagramm wird gezeichnet…", ru: "Рисуется диаграмма…", ar: "جارٍ رسم المخطط…", es: "Dibujando diagrama…", fr: "Dessin du diagramme…", az: "Diaqram çəkilir…",
+  },
+  pvDiagramFail: {
+    tr: "Diyagram çizilemedi", en: "Could not draw the diagram", de: "Diagramm konnte nicht gezeichnet werden", ru: "Не удалось нарисовать диаграмму", ar: "تعذّر رسم المخطط", es: "No se pudo dibujar el diagrama", fr: "Le diagramme n’a pas pu être dessiné", az: "Diaqram çəkilmədi",
+  },
+  'httpSend': {
+    tr: "İsteği gönder", en: "Send request", de: "Anfrage senden", ru: "Отправить запрос", ar: "إرسال الطلب", es: "Enviar solicitud", fr: "Envoyer la requête", az: "Sorğunu göndər",
+  },
+  'httpBinary': {
+    tr: "Yanıt ikili veri; gösterilmiyor.", en: "The response is binary data and is not shown.", de: "Die Antwort enthält Binärdaten und wird nicht angezeigt.", ru: "Ответ содержит двоичные данные и не показывается.", ar: "الاستجابة بيانات ثنائية ولا تُعرض.", es: "La respuesta es binaria y no se muestra.", fr: "La réponse est binaire et n’est pas affichée.", az: "Cavab ikili verilənlərdir, göstərilmir.",
+  },
+  'httpTruncated': {
+    tr: "Yanıt 2 MB'ta kesildi.", en: "The response was cut at 2 MB.", de: "Die Antwort wurde bei 2 MB abgeschnitten.", ru: "Ответ обрезан на 2 МБ.", ar: "تم اقتطاع الاستجابة عند 2 ميغابايت.", es: "La respuesta se cortó a 2 MB.", fr: "La réponse a été coupée à 2 Mo.", az: "Cavab 2 MB-da kəsildi.",
+  },
+  'httpErr_private': {
+    tr: "Özel ağ adresi engellendi. Yerel adres için adresi doğrudan localhost ya da IP olarak yaz.", en: "Private network address blocked. For a local server, write the address as localhost or an IP.", de: "Adresse im privaten Netz blockiert. Für lokale Server schreibe localhost oder eine IP.", ru: "Адрес частной сети заблокирован. Для локального сервера укажите localhost или IP.", ar: "تم حظر عنوان الشبكة الخاصة. للخادم المحلي اكتب localhost أو عنوان IP.", es: "Dirección de red privada bloqueada. Para un servidor local escribe localhost o una IP.", fr: "Adresse de réseau privé bloquée. Pour un serveur local, écris localhost ou une IP.", az: "Özəl şəbəkə ünvanı bloklandı. Yerli server üçün localhost və ya IP yaz.",
+  },
+  'httpErr_dns': {
+    tr: "Alan adı çözülemedi.", en: "The host name could not be resolved.", de: "Der Hostname konnte nicht aufgelöst werden.", ru: "Не удалось определить адрес хоста.", ar: "تعذّر حلّ اسم المضيف.", es: "No se pudo resolver el nombre del host.", fr: "Le nom d’hôte n’a pas pu être résolu.", az: "Host adı həll edilmədi.",
+  },
+  'httpErr_bad-url': {
+    tr: "Adres geçersiz. Yalnız http ve https kullanılır.", en: "Invalid address. Only http and https are supported.", de: "Ungültige Adresse. Nur http und https werden unterstützt.", ru: "Неверный адрес. Поддерживаются только http и https.", ar: "عنوان غير صالح. يُدعم http وhttps فقط.", es: "Dirección no válida. Solo se admiten http y https.", fr: "Adresse invalide. Seuls http et https sont pris en charge.", az: "Ünvan yanlışdır. Yalnız http və https dəstəklənir.",
+  },
+  'httpErr_timeout': {
+    tr: "İstek 30 saniyede yanıt almadı.", en: "The request got no response in 30 seconds.", de: "Die Anfrage blieb 30 Sekunden ohne Antwort.", ru: "Нет ответа на запрос за 30 секунд.", ar: "لم يصل رد على الطلب خلال 30 ثانية.", es: "La solicitud no obtuvo respuesta en 30 segundos.", fr: "La requête est restée sans réponse pendant 30 secondes.", az: "Sorğu 30 saniyədə cavab almadı.",
+  },
+  'httpErr_network': {
+    tr: "Bağlantı kurulamadı.", en: "Could not connect.", de: "Verbindung fehlgeschlagen.", ru: "Не удалось подключиться.", ar: "تعذّر الاتصال.", es: "No se pudo conectar.", fr: "Connexion impossible.", az: "Bağlantı qurulmadı.",
+  },
+  'httpErr_bad-header': {
+    tr: "Başlık geçersiz.", en: "A header is invalid.", de: "Ein Header ist ungültig.", ru: "Недопустимый заголовок.", ar: "ترويسة غير صالحة.", es: "Un encabezado no es válido.", fr: "Un en-tête est invalide.", az: "Başlıq yanlışdır.",
+  },
+  'httpErr_body-too-large': {
+    tr: "Gövde 1 MB sınırını aşıyor.", en: "The body exceeds the 1 MB limit.", de: "Der Body überschreitet das 1-MB-Limit.", ru: "Тело запроса больше 1 МБ.", ar: "النص يتجاوز حد 1 ميغابايت.", es: "El cuerpo supera el límite de 1 MB.", fr: "Le corps dépasse la limite de 1 Mo.", az: "Gövdə 1 MB həddini aşır.",
+  },
+  'httpErr_bad-method': {
+    tr: "Yöntem desteklenmiyor.", en: "The method is not supported.", de: "Die Methode wird nicht unterstützt.", ru: "Метод не поддерживается.", ar: "الطريقة غير مدعومة.", es: "El método no es compatible.", fr: "La méthode n’est pas prise en charge.", az: "Metod dəstəklənmir.",
+  },
   pvLocalServer: {
     tr: "Çalışan sunucu", en: "Running server", de: "Laufender Server", ru: "Запущенный сервер", ar: "الخادم قيد التشغيل", es: "Servidor en ejecución", fr: "Serveur en cours", az: "İşləyən server",
   },
