@@ -9,7 +9,7 @@ type: harita
 ## Beyin
 - **Başla:** [[BRAIN]] · [[PROJECT]] · [[DECISIONS]] · [[BACKLOG]]
 - **Üretilen:** [[STATE]] · [[LOG]] · [[docs/brain/AUDIT|AUDIT]] · [[VERSIONS]] · [[DOCKER]]
-- **Aksiyonlar:** 38 oyun kitabı, liste [[BRAIN]] içinde; kod → aksiyon: [[KOD-HARITASI]]; sürüm → aksiyon: [[SURUM-HARITASI]]
+- **Aksiyonlar:** 40 oyun kitabı, liste [[BRAIN]] içinde; kod → aksiyon: [[KOD-HARITASI]]; sürüm → aksiyon: [[SURUM-HARITASI]]
 - **Kalite (QA):** [[CHARTERS]] · [[QA]] · [[SMOKE]] · [[SPRINTS]]
 
 ## Kök belgeler
@@ -26,6 +26,8 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261217-113319-canli-denetim-perf-81a9|17.12.2026 · canli-denetim-perf]]: Dev Container (Docker doğrulanamadı), çoklu ajan panosu, canlı paylaşım daveti, başlangıç şablonları, Mermaid kurulum boyutu ölçümü → [[performance]] · [[testing]]
+- [[20261217-110618-notebook-sqlite-b70f|17.12.2026 · notebook-sqlite]]: electron:dev ile canlı doğrulama; notebook dış değişiklikte yenilenmiyor; sıradaki: çoklu ajan panosu, test onarım döngüsü, Dev Container, erişilebilirlik turu → [[explorer]] · [[testing]]
 - [[20261217-104835-http-mermaid-892d|17.12.2026 · http-mermaid]]: kurulum boyutu ölçülmeli (electron:build), CodeLens canlı doğrulanmalı → [[preview]]
 - [[20261217-101815-app-bolme-agac-6bff|17.12.2026 · app-bolme-agac]]: App.tsx bölmesi sürüyor (kalan: git yenileme, dosya işlemleri, kenar çubuğu/paneller) → [[performance]]
 - [[20261216-130826-app-render-ipc-4aec|16.12.2026 · app-render-ipc]]: App.tsx bölmesi hâlâ yapılmadı (kalan çizim yükü sarmalayıcılar). → [[performance]] · [[testing]] · [[docs/brain/actions/audit|audit]]

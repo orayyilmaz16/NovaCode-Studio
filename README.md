@@ -212,6 +212,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`merge-conflicts`](docs/brain/actions/merge-conflicts.md): Dal ile main birleşirken sık çıkan çakışmaları dosya başına bilinen kurala göre otomatik çözmek (npm run sync:main)
 - [`monitoring`](docs/brain/actions/monitoring.md): Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir
 - [`motion`](docs/brain/actions/motion.md): Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili
+- [`notebook`](docs/brain/actions/notebook.md): Jupyter defteri (.ipynb) görünümü ve Jupyter gerektirmeyen yerel Python çekirdeği
 - [`obsidian`](docs/brain/actions/obsidian.md): Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları
 - [`performance`](docs/brain/actions/performance.md): Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması
 - [`preview`](docs/brain/actions/preview.md): HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
@@ -224,6 +225,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`settings`](docs/brain/actions/settings.md): Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler
 - [`smart-welcome`](docs/brain/actions/smart-welcome.md): Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uyumlu, kapatılabilir
 - [`source-control`](docs/brain/actions/source-control.md): Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri
+- [`sqlite-viewer`](docs/brain/actions/sqlite-viewer.md): SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu
 - [`sync-deploy`](docs/brain/actions/sync-deploy.md): Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izleme
 - [`terminal`](docs/brain/actions/terminal.md): Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı
 - [`testing`](docs/brain/actions/testing.md): Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma

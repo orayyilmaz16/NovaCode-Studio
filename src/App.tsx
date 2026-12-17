@@ -131,6 +131,7 @@ async function readText(path: string): Promise<ReadResult> {
     return { ok: false, text: '', error: e instanceof Error ? e.message : String(e) };
   }
 }
+const isSqliteName = (n: string) => /\.(db|sqlite3?|db3)$/i.test(n);
 const sepOf = (p: string) => (p.includes('\\') ? '\\' : '/');
 /** Yolu (ayırıcı ve büyük/küçük harf farkı gözetmeden) from → to taşır; etkilenmezse aynısını döner (B-10). */
 function remapPath(p: string, from: string, to: string): string {
@@ -252,6 +253,8 @@ export function App() {
   const compactMenu = vw < 1340 || windowed; // dar pencerede menü başlıkları tek "Menü" düğmesine toplanır
   // Telefon/dar tablet: kenar çubuğu editörü ezmez, üstüne biner (sağ paneller gibi); dışına dokunmak veya dosya seçmek kapatır
   const compactLeft = vw < 760;
+  // Sürekli genişlik CSS'te (vw her pikselde değil 16 px adımlarla gelir); sbW yalnız eşik hesabı için sayısal karşılığı
+  const sbCss = compactLeft ? `max(200px, min(${sidebarWidth}px, 320px, calc(100vw - 96px)))` : `min(${sidebarWidth}px, max(180px, 34vw))`;
   const sbW = compactLeft ? Math.max(200, Math.min(sidebarWidth, 320, vw - 96)) : Math.min(sidebarWidth, Math.max(180, Math.round(vw * 0.34)));
   const [aiWidth, setAiWidth] = useState(() => loadStoredNumber('nova.aiWidth', 380));
 
@@ -879,8 +882,10 @@ export function App() {
       return;
     }
     let targetFile = file;
+    // SQLite dosyaları metin değildir: içerik okunmaz, görüntüleyici dosyayı ana süreçten salt okunur açar (içerik hiç düzenlenmez/kaydedilmez)
+    if (file.path && isSqliteName(file.name)) targetFile = { ...file, content: '' };
     // Disktedki bir dosyaysa ve içeriği henüz okunmadıysa doğrudan diskten oku
-    if (file.path && file.content === undefined && window.electronAPI?.readFile) {
+    if (file.path && targetFile.content === undefined && window.electronAPI?.readFile) {
       const r = await readText(file.path);
       if (!r.ok) {
         logReadFail(r, file.name);
@@ -943,6 +948,7 @@ export function App() {
   // manual=false: otomatik kayıt/çalıştırma öncesi kayıt; yazarken biçimlendirme yapılmaz (yalnız Ctrl+S, menü, düğme, palet)
   const handleSaveFile = async (file: FileItem, manual = true, formatToo = manual): Promise<boolean> => {
     if (file.diff) return true; // fark sekmesi salt okunur
+    if (isSqliteName(file.name)) return true; // SQLite görüntüleyici salt okunur: dosya asla yeniden yazılmaz
     if (manual) { track('file_save'); recordHabit('save'); }
     flushEditorChanges();
     const cur = openFilesRef.current.find((f) => f.id === file.id) ?? file;
@@ -2195,10 +2201,10 @@ export function App() {
           className={`sidebar-shell h-full shrink-0 overflow-hidden ${compactLeft ? 'absolute z-30 top-[var(--frame)] bottom-0' : ''}`}
           data-open={sidebarShown}
           data-side={sidebarRight ? 'right' : 'left'}
-          style={{ width: sidebarShown ? sbW : 0, ...(compactLeft ? { [sidebarRight ? 'right' : 'left']: `calc(var(--frame) + ${activityBarVisible ? 50 : 0}px)` } : {}) }}
+          style={{ width: sidebarShown ? sbCss : 0, ...(compactLeft ? { [sidebarRight ? 'right' : 'left']: `calc(var(--frame) + ${activityBarVisible ? 50 : 0}px)` } : {}) }}
         >
           {(sbMounted || sidebarShown) && (
-            <div style={{ width: sbW }} className="@container/sp h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden">
+            <div style={{ width: sbCss }} className="@container/sp h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden">
               {activeSidebarTab === 'files' && (
                 <div key="files" className="animate-sidebar-in h-full">
                   <FileTree
@@ -2393,7 +2399,7 @@ export function App() {
           {compactRight && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setShowRightPanel(null)} aria-hidden />}
           <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex max-w-[calc(100%-var(--frame))]' : 'contents'}>
             <ResizeHandle direction="horizontal" title={t('tbPreview')} onResize={(d) => setPreviewWidth((w) => clamp(w - d, 320, 1200))} />
-            <div style={{ width: Math.min(previewWidth, compactRight ? vw - 56 : Math.round(vw * 0.5)) }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden shrink-0 min-w-0">
+            <div style={{ width: compactRight ? `min(${previewWidth}px, calc(100vw - 56px))` : `min(${previewWidth}px, 50vw)` }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden shrink-0 min-w-0">
               <LazyPanel><Preview
                 file={activeView}
                 rootPath={currentRootPath}
@@ -2412,7 +2418,7 @@ export function App() {
           {compactRight && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setShowRightPanel(null)} aria-hidden />}
           <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex max-w-[calc(100%-var(--frame))]' : 'contents'}>
           <ResizeHandle direction="horizontal" title={t('aiTitle')} onResize={(d) => setAiWidth((w) => clamp(w - d, 300, 720))} />
-          <div style={{ width: Math.min(aiWidth, compactRight ? vw - 56 : Math.round(vw * 0.4)) }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border overflow-hidden shrink-0 min-w-0">
+          <div style={{ width: compactRight ? `min(${aiWidth}px, calc(100vw - 56px))` : `min(${aiWidth}px, 40vw)` }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border overflow-hidden shrink-0 min-w-0">
             <LazyPanel>
             <AIAssistant
               activeFile={activeView}

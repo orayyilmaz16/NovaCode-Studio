@@ -58,7 +58,9 @@
     "version:check": "node scripts/check-version.mjs",
     "sync": "node scripts/auto-commit.mjs",
     "icons:gen": "node scripts/gen-file-icons.mjs",
-    "test:serial": "node scripts/run-tests.mjs --serial"
+    "test:serial": "node scripts/run-tests.mjs --serial",
+    "live:check": "node scripts/live-check.cjs",
+    "a11y:scan": "node scripts/a11y-scan.cjs"
   },
   "build": {
     "appId": "com.orayyilmaz.novacode",

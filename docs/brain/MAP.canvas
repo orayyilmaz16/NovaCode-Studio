@@ -23,7 +23,7 @@
 		{
 			"id": "aksiyon",
 			"type": "text",
-			"text": "## Aksiyonlar (38)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[ci-cd]] · [[debugging]] · [[doc-sync]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[i18n]] · [[lsp]] · [[mcp]] · [[merge-conflicts]] · [[monitoring]] · [[motion]] · [[obsidian]] · [[performance]] · [[preview]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[smart-welcome]] · [[source-control]] · [[sync-deploy]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]] · [[versioning]] · [[wiki]]",
+			"text": "## Aksiyonlar (40)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[ci-cd]] · [[debugging]] · [[doc-sync]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[i18n]] · [[lsp]] · [[mcp]] · [[merge-conflicts]] · [[monitoring]] · [[motion]] · [[notebook]] · [[obsidian]] · [[performance]] · [[preview]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[sync-deploy]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]] · [[versioning]] · [[wiki]]",
 			"x": 0,
 			"y": 320,
 			"width": 460,

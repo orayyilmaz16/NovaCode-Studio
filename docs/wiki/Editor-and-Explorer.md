@@ -7,6 +7,10 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 
 **REST client:** in `.http` / `.rest` files each request gets a "Send request" line above it. Separate requests with `###`, define variables with `@name = value` and use `{{name}}`. The request is sent only when you click; the response opens in a new tab. Limits: 30 s, 1 MB request body, 2 MB response, redirects are not followed. Public addresses work; for a local server write `localhost` or an IP address directly.
 
+**Jupyter notebooks (`.ipynb`):** notebook files open in a cell view; add, move and run code and text cells. Python cells run **on this computer** in the workspace folder (no Jupyter install needed; a `.venv` in the folder is used if present) and nothing is sent anywhere. Code runs only when you click Run and only in a **folder you trust**. Outputs are shown as text and images only; HTML/JavaScript outputs are never rendered. Outputs are written to the notebook file when you save.
+
+**SQLite viewer:** `.db`, `.sqlite`, `.sqlite3` and `.db3` files open with a table list and a results grid. The view is **read-only**: only `SELECT`, `WITH` and `EXPLAIN` run and the database cannot be changed. Queries are stopped after 5 seconds, at most 500 rows are shown and binary (BLOB) content is not displayed. The file is read only on this computer and is never sent anywhere.
+
 **Language servers (LSP):** work for Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua and YAML. You install the servers yourself (found on PATH); the app does not. For JS, TS, JSON, CSS and HTML Monaco itself is enough.
 
 ## Explorer

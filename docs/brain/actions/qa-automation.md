@@ -66,3 +66,7 @@ Sağlık raporu, duman testi, QA kapıları ve statik denetim temel çizgisini *
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Canlı denetim ve erişilebilirlik taraması (17.12.2026)
+- `npm run live:check` (`scripts/live-check.cjs`): gerçek Electron + CDP ile notebook, SQLite, .http ve Mermaid akışlarını sürer; ayrıntı [[testing]] ve [[notebook]].
+- `npm run a11y:scan` (`scripts/a11y-scan.cjs`, `-- --warn-only` ile çıkış kodu 0): karşılama, editör, defter, SQLite, .http, komut paleti ve ayarlar ekranlarında adsız düğme, etiketsiz form alanı, alt'sız görsel, adsız iletişim kutusu, pozitif tabindex, yinelenen id ve html lang kurallarını sayar (yeni bağımlılık yok, axe değil). Son tarama: 0 bulgu (yeni defter/SQLite alanlarındaki 2 etiket eksiği aynı turda düzeltildi). Kapsam dışı: renk karşıtlığı ve ekran okuyucuyla elle deneme.

@@ -10,6 +10,10 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 
 **REST istemcisi:** `.http` / `.rest` dosyalarında her isteğin üstünde "İsteği gönder" satırı çıkar. İstekleri `###` ile ayır, değişkeni `@ad = değer` ile tanımla, `{{ad}}` ile kullan. İstek yalnız sen tıklayınca gider, yanıt yeni sekmede açılır. Sınırlar: 30 sn, 1 MB istek gövdesi, 2 MB yanıt, yönlendirme izlenmez. Genel adresler çalışır; yerel sunucu için adresi doğrudan `localhost` ya da IP olarak yaz.
 
+**Jupyter defteri (`.ipynb`):** defter dosyaları hücre görünümüyle açılır; kod ve metin hücresi ekleyebilir, taşıyabilir, çalıştırabilirsin. Python hücreleri **bu bilgisayarda**, çalışma klasöründe çalışır (Jupyter kurmana gerek yok; klasördeki `.venv` varsa o kullanılır) ve hiçbir yere gönderilmez. Kod yalnız sen çalıştır'a tıklayınca ve **güvendiğin klasörde** çalışır. Çıktılar yalnız metin ve görsel olarak gösterilir; HTML/JavaScript çıktıları çizilmez. Çıktılar sen kaydedince defter dosyasına yazılır.
+
+**SQLite görüntüleyici:** `.db`, `.sqlite`, `.sqlite3`, `.db3` dosyaları tablo listesi ve sonuç tablosuyla açılır. Görünüm **salt okunurdur**: yalnız `SELECT`, `WITH`, `EXPLAIN` çalışır, veritabanı değiştirilemez. Sorgular 5 saniyede durdurulur, en çok 500 satır gösterilir, ikili (BLOB) içerik gösterilmez. Dosya yalnız bu bilgisayarda okunur, hiçbir yere gönderilmez.
+
 ## Gezgin
 - Satır içi dosya oluşturma ve yeniden adlandırma
 - Sürükle-bırak ile taşıma

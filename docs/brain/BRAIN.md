@@ -41,6 +41,8 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 | [[terminal]] | Entegre terminal (gerçek PTY + klasik, PowerShell/CMD) |
 | [[remote-ssh]] | Uzak çalışma alanı: SSH/SFTP ile sunucuda klasör aç/düzenle, uzak terminal, parmak izi onayı |
 | [[debugging]] | Hata ayıklayıcı (Node/JS): kesme noktası, adım, değişkenler |
+| [[sqlite-viewer]] | SQLite dosyası görüntüleyici (salt okunur sorgu, ayrı süreç) |
+| [[notebook]] | Jupyter defteri (.ipynb) görünümü ve yerel Python çekirdeği |
 | [[http-client]] | .http/.rest REST istemcisi ve Markdown içinde Mermaid diyagramı |
 | [[lsp]] | Dil sunucuları (Python, Rust, Go, C/C++ ...): tamamlama, hover, tanım, tanılama |
 | [[text-buffer]] | Piece table metin tamponu ve ajan `edit_lines` aracı |

@@ -542,7 +542,10 @@ function create(ctx) {
     }
   });
 
-  return { IGNORED_DIRS, TMP_PREFIX, MAX_TREE_NODES, languageFromExt, scanDirectory, startFileWatcher, stopFileWatcher, openWorkspace, readRecent, pathExists };
+  // Çalışma klasörü içi ya da diyalogla onaylı dosya mı (salt okunur görüntüleyiciler için)
+  const isAllowedFile = (p) => isValidPath(p) && (insideWorkspace(p) || approvedFiles.has(approvalKey(p)));
+
+  return { isAllowedFile, IGNORED_DIRS, TMP_PREFIX, MAX_TREE_NODES, languageFromExt, scanDirectory, startFileWatcher, stopFileWatcher, openWorkspace, readRecent, pathExists };
 }
 
 module.exports = { create };

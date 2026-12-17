@@ -11,6 +11,8 @@ import type { GroupId } from '../services/splitLayout';
 import { setCursor } from '../services/cursorStore';
 import { setCompletionConfig, setCompletionMonaco } from '../services/aiCompletion';
 import { setHttpMonaco } from '../services/httpClient';
+import { NotebookView } from './NotebookView';
+import { DbView } from './DbView';
 import { setMonacoForExtensions, useActiveEditorTheme } from '../services/extensionsService';
 import { diffLines } from '../services/lineDiff';
 import { TriangleAlert, X, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, ChevronRight, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis } from 'lucide-react';
@@ -776,6 +778,10 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               )}
             </div>
           </div>
+        ) : activeFile?.path && /\.(db|sqlite3?|db3)$/i.test(activeFile.name) ? (
+          <DbView key={activeFile.id} file={activeFile.path} />
+        ) : activeFile && /\.ipynb$/i.test(activeFile.name) ? (
+          <NotebookView key={activeFile.id} initial={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''} onChange={(txt) => cb.current.onChangeContent(activeFile.id, txt)} />
         ) : activeFile ? (
           <div className="animate-editor-in h-full">
           <Editor

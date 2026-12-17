@@ -2,6 +2,11 @@
  "date": "17.12.2026",
  "items": [
   {
+   "k": "SEC-EVAL|electron/dev/notebook-kernel.cjs",
+   "n": 1,
+   "sev": "yüksek"
+  },
+  {
    "k": "PERF-BIGFILE|src/App.tsx",
    "n": 1,
    "sev": "orta"
@@ -53,6 +58,11 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/dev/lsp.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/dev/notebook-kernel.cjs",
    "n": 1,
    "sev": "düşük"
   },
@@ -128,6 +138,11 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/workspace/fs-ipc.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/workspace/sqlite.cjs",
    "n": 1,
    "sev": "düşük"
   },
