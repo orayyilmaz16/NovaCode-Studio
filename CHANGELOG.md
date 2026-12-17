@@ -6,6 +6,32 @@
 
 ### en
 
+## 1.29.0 - 17.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Jupyter defteri:** `.ipynb` dosyaları hücre görünümüyle açılır; Python hücreleri bu bilgisayarda (Jupyter kurmadan) çalışır, çıktılar metin ve görsel olarak gösterilir.
+- **SQLite görüntüleyici:** `.db`, `.sqlite`, `.sqlite3` dosyaları tablo listesi ve salt okunur sorguyla açılır (veritabanı değiştirilemez, hiçbir yere gönderilmez).
+
+#### İyileştirmeler
+- **Daha akıcı yeniden boyutlama:** pencereyi sürükleyerek boyutlandırırken arayüz yaklaşık %85 daha az çizim yapıyor; kenar çubuğu ve paneller aynı görünür.
+- **Erişilebilirlik:** defter ve SQLite alanlarına ekran okuyucu etiketleri eklendi; görsel çıktılara açıklama (alt) eklendi.
+
+#### Belgeler
+- **Test betikleri:** CDP betiklerinde koda gömülen değerler kaçırılıyor (CodeQL uyarısı giderildi).
+
+### English
+#### New features
+- **Jupyter notebooks:** `.ipynb` files open in a cell view; Python cells run on this computer (no Jupyter install) and outputs are shown as text and images.
+- **SQLite viewer:** `.db`, `.sqlite` and `.sqlite3` files open with a table list and read-only queries (the database cannot be changed and nothing is sent anywhere).
+
+#### Improvements
+- **Smoother resizing:** dragging the window edge now triggers about 85% fewer renders; the sidebar and panels look the same.
+- **Accessibility:** notebook and SQLite fields now have screen-reader labels, and image outputs have descriptions (alt).
+
+#### Documentation
+- **Test scripts:** values embedded in CDP script code are now escaped (CodeQL alert fixed).
+
 ## 1.28.0 - 17.12.2026
 <!-- level: minor -->
 ### Türkçe

@@ -37,5 +37,6 @@ Yazma yok (bilinçli); dışa aktarma (CSV) yok; büyük tablolarda sayfalama yo
 - **Denetleyen testler:** `sqlite-viewer.test.cjs`
 - **İzlediği kod:** `electron/workspace/sqlite.cjs`, `src/components/DbView.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[DECISIONS#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
+- **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
