@@ -23,9 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261217-104706-mermaid-diyagram-1e7f|feat · Mermaid diyagramları]] → [[preview]] · [[http-client]]
-- [[20261217-104705-http-istemci-91b9|feat · REST istemcisi]] → [[http-client]] · [[terminal]]
-- [[20261217-101842-app-bolme-agac-6745|improve · Altyapı]] → [[explorer]] · [[git-github]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
