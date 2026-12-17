@@ -23,7 +23,10 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261217-113318-erisilebilirlik-3425|improve · Erişilebilirlik]] → [[notebook]] · [[source-control]] · [[sqlite-viewer]]
+- [[20261217-113317-yeniden-boyutlama-a69d|perf · Daha akıcı yeniden boyutlama]] → [[explorer]] · [[ui-design]] · [[terminal]]
+- [[20261217-110239-sqlite-goruntuleyici-efc9|feat · SQLite görüntüleyici]] → [[sqlite-viewer]]
+- [[20261217-105644-notebook-6704|feat · Jupyter defteri]] → [[notebook]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

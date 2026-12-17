@@ -25,7 +25,8 @@ type: aksiyon
 
 ## Doğrulama
 - `scripts/tests/http-client.test.cjs`: ayrıştırıcı, doğrulama, yerel sunucuyla uçtan uca (yönlendirme izlenmez, 2 MB kesme, ikili, özel ağ reddi).
-- Mermaid: gerçek Electron penceresinde çizim ve DOMPurify sonrası etiketlerin korunduğu elle denendi (17.12.2026).
+- Mermaid: gerçek Electron penceresinde çizim ve DOMPurify sonrası etiketlerin korunduğu denendi (17.12.2026).
+- `npm run live:check` (gerçek Electron + CDP): `.http` dosyasında CodeLens görünür; Monaco CodeLens tıklamayı `mousedown/mouseup/click` dizisiyle alır; yanıt `response-200.http` sekmesinde JSON girintili açılır.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)

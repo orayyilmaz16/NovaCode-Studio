@@ -113,6 +113,16 @@ contextBridge.exposeInMainWorld('electronAPI', {
       return () => ipcRenderer.removeListener('testrun:event', h);
     }
   },
+  sqlite: {
+    tables: (file) => ipcRenderer.invoke('sql:tables', String(file)),
+    query: (file, sql) => ipcRenderer.invoke('sql:query', String(file), String(sql))
+  },
+  notebook: {
+    run: (code) => ipcRenderer.invoke('nb:run', String(code)),
+    restart: () => ipcRenderer.invoke('nb:restart'),
+    stop: () => ipcRenderer.invoke('nb:stop'),
+    status: () => ipcRenderer.invoke('nb:status')
+  },
   httpClient: {
     send: (req) => ipcRenderer.invoke('http:send', req)
   },
