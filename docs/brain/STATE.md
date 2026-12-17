@@ -856,7 +856,7 @@
 | [[sablon-aksiyon]] | `docs/brain/sablonlar/sablon-aksiyon.md` | Bu aksiyon neyi yapar, bir cümle |
 | [[sablon-ayrinti]] | `docs/brain/sablonlar/sablon-ayrinti.md` | Bu ayrıntı notu neyi anlatır, bir cümle |
 | [[sablon-karar]] | `docs/brain/sablonlar/sablon-karar.md` | sablon-karar |
-| [[brain/STATE|STATE]] | `docs/brain/STATE.md` | Proje durumu (otomatik üretilir) |
+| [[STATE]] | `docs/brain/STATE.md` | Proje durumu (otomatik üretilir) |
 | [[SURUM-HARITASI]] | `docs/brain/SURUM-HARITASI.md` | Sürüm → aksiyon haritası |
 | [[VERSIONS]] | `docs/brain/VERSIONS.md` | Sürüm geçmişi (otomatik) |
 | [[PRIVACY]] | `PRIVACY.md` | Gizlilik Politikası / Privacy Policy |
