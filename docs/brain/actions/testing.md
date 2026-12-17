@@ -71,3 +71,5 @@ Tarihli denetim düzeltmeleri, Test sekmesi, #168 ana süreç modülleri, render
 <!-- vault:links:end -->
 
 - **CDP betiklerinde koda değer gömme (CodeQL `js/bad-code-sanitization`, 17.12.2026):** `Runtime.evaluate` metnine yol/ad gömerken `JSON.stringify` yetmez; `live-check.cjs` ve `a11y-scan.cjs` içindeki `lit()` yardımcısını kullan (`<`, `>`, `/`, U+2028/2029 kaçırılır). Aksi halde PR'da çözülmemiş inceleme konusu açılır ve `main-koruma` (konu çözümü zorunlu) birleşmeyi engeller.
+
+- **Onarım döngüsü (17.12.2026):** Test panelinde "YZ ile düzelt" (ajan kipi, başarısız testin bağlamıyla) artık **izleme kipini de açar**; ajan dosyaları düzenledikçe testler kendiliğinden yeniden koşar ve sonuç aynı panele yansır. Döngü: başarısız test → Düzelt → ajan düzenler → izleme yeniden koşar → yeşil olunca durur. Ajanın bittiğini bildiren ayrı bir olay yoktur (bilinçli: izleme yeterli).

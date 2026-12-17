@@ -105,9 +105,13 @@ export const TestPanel: React.FC<Props> = ({ root, clearKey, onOpenFolder }) => 
         <div className="flex-1" />
         {!running && failNames.length > 0 && summary && (
           <button
-            onClick={() => askAssistant(`${t('pnlTestFixPrompt')}
+            onClick={() => {
+              // Onarım döngüsü: ajan dosyaları düzenlerken testler izleme kipiyle kendiliğinden yeniden koşar (sonuç paneline yansır)
+              if (!run.watch) setTestWatch(true);
+              askAssistant(`${t('pnlTestFixPrompt')}
 
-${buildTestContext(text, summary, run.label)}`, 'agent')}
+${buildTestContext(text, summary, run.label)}`, 'agent');
+            }}
             className={chip(false)}
           ><Bot size={12} className="text-indigo-300" />{t('pnlTestFixAi')}</button>
         )}
