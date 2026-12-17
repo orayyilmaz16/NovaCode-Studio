@@ -10,6 +10,7 @@ import { getBindings, formatCombo } from '../services/keybindings';
 import type { GroupId } from '../services/splitLayout';
 import { setCursor } from '../services/cursorStore';
 import { setCompletionConfig, setCompletionMonaco } from '../services/aiCompletion';
+import { setHttpMonaco } from '../services/httpClient';
 import { setMonacoForExtensions, useActiveEditorTheme } from '../services/extensionsService';
 import { diffLines } from '../services/lineDiff';
 import { TriangleAlert, X, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, ChevronRight, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis } from 'lucide-react';
@@ -789,6 +790,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               setLspMonaco(monaco);
               setProblemsMonaco(monaco);
               setCompletionMonaco(monaco);
+              setHttpMonaco(monaco);
             }}
             language={activeFile.language || 'plaintext'}
             defaultValue={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''}

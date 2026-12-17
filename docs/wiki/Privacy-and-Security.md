@@ -18,6 +18,7 @@ Full notice: `PRIVACY.md` in the repository.
 | The `wss://` address you enter | collaborative editing |
 | The SSH address you enter | remote workspace |
 | MCP servers you define | tool calls |
+| The address in a `.http` file you send | REST client (only when you click "Send request") |
 
 ## Security model
 - `contextIsolation` and `sandbox` are on; no Node access in the renderer.

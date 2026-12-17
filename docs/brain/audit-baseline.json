@@ -135,6 +135,11 @@
    "k": "Q-ANY|src/components/EditorArea.tsx",
    "n": 5,
    "sev": "düşük"
+  },
+  {
+   "k": "Q-ANY|src/services/httpClient.ts",
+   "n": 1,
+   "sev": "düşük"
   }
  ]
 }

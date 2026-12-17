@@ -128,14 +128,15 @@ const find = (items, name) => (items || []).find((e) => e.name === name);
   // renderer bağları
   const ft = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'components', 'FileTree.tsx'), 'utf8');
   const app = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'App.tsx'), 'utf8');
+  const treeSync = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'services', 'useTreeSync.ts'), 'utf8'); // ağaç eşitleme kancası
   const ui = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'i18n', 'uiText.ts'), 'utf8');
   const pre = fs.readFileSync(path.join(__dirname, '..', '..', 'electron-preload.cjs'), 'utf8');
   ok(/!it\.lazy \|\| !isOpen\(it\)/.test(ft) && /onLoadChildren\(it\)/.test(ft), 'FileTree: açık lazy klasör içini yükler');
   ok(/if \(!onLoadChildren \|\| filtering\) return/.test(ft), 'FileTree: filtre yazarken lazy klasörler açılmaz (node_modules patlamaz)');
   ok(/item\.ignored && !selected \? 'opacity-55'/.test(ft) && /expIgnoredTip/.test(ft), 'FileTree: ignored satır soluk + ipucu');
   ok(/!it\.ignored/.test(ft) && /filter\(\(f\) => !f\.ignored\)/.test(app), 'ignored dosyalar öneri ve hızlı açma dizinine girmez');
-  ok(/onLoadChildren=\{loadLazyChildren\}/.test(app) && /readDirectory\(item\.path, \{ shallow: true \}\)/.test(app), 'App: lazy yükleme bağlı');
-  ok(/f\.lazy && o && !o\.lazy/.test(app), 'App: izleyici yamasında yüklenmiş alt ağaç korunur');
+  ok(/onLoadChildren=\{loadLazyChildren\}/.test(app) && /readDirectory\(item\.path, \{ shallow: true \}\)/.test(treeSync), 'App: lazy yükleme bağlı');
+  ok(/f\.lazy && o && !o\.lazy/.test(treeSync), 'App: izleyici yamasında yüklenmiş alt ağaç korunur');
   ok(/'fs:readDir', dirPath, opts && opts\.shallow === true/.test(pre), 'preload: yalnız shallow:true iletilir');
   ok(/expIgnoredTip: \{[^}]*tr:[^}]*en:[^}]*de:[^}]*ru:[^}]*ar:[^}]*es:[^}]*fr:[^}]*az:/.test(ui), 'expIgnoredTip 8 dilde');
 

@@ -113,6 +113,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
       return () => ipcRenderer.removeListener('testrun:event', h);
     }
   },
+  httpClient: {
+    send: (req) => ipcRenderer.invoke('http:send', req)
+  },
   ports: {
     list: () => ipcRenderer.invoke('ports:list'),
     kill: (pid, port) => ipcRenderer.invoke('ports:kill', { pid: Number(pid), port: Number(port) })

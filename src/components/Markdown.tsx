@@ -1,4 +1,5 @@
 import React from 'react';
+import { MermaidBlock } from './MermaidBlock';
 
 // Güvenli mini markdown çizici: HTML basmaz (yalnız React öğeleri), görselleri çizmez, bağlantıyı yalnız https'e izin vererek açar.
 // Desteklenen: başlıklar, kod çiti, satır içi kod, kalın/italik, bağlantı, madde/numaralı liste, alıntı, yatay çizgi.
@@ -37,10 +38,12 @@ export const Markdown: React.FC<{ source: string; compact?: boolean }> = ({ sour
   while (i < lines.length) {
     const line = lines[i];
     if (/^```/.test(line)) {
+      const lang = line.replace(/^```\s*/, '').trim().toLowerCase();
       const code: string[] = [];
       i++;
       while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]);
       i++;
+      if (lang === 'mermaid') { blocks.push(<MermaidBlock key={key++} code={code.join('\n')} />); continue; }
       blocks.push(<pre key={key++} className="my-2 p-2 rounded bg-zinc-900/80 border border-zinc-800 overflow-x-auto text-[11px] font-mono text-zinc-200">{code.join('\n')}</pre>);
     } else if (/^#{1,6}\s/.test(line)) {
       const level = line.match(/^#+/)![0].length;

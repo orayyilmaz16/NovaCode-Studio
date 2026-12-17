@@ -11,6 +11,8 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261217-104835-http-mermaid-892d|17.12.2026 · http-mermaid]] → [[preview]]
+- [[20261217-101815-app-bolme-agac-6bff|17.12.2026 · app-bolme-agac]] → [[performance]]
 - [[20261216-132008-semgrep-pr-inceleme-a4e5|16.12.2026 · semgrep-pr-inceleme]] → [[ci-cd]] · [[autopilot]]
 - [[20261216-130826-app-render-ipc-4aec|16.12.2026 · app-render-ipc]] → [[performance]] · [[testing]] · [[docs/brain/actions/audit|audit]]
 - [[20261216-125437-codeql-render-bench-ddab|16.12.2026 · codeql-render-bench]] → [[performance]] · [[ci-cd]]
@@ -39,8 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261213-002347-kasa-senkron-taslak-5351|13.12.2026 · kasa-senkron-taslak]] → [[obsidian]] · [[merge-conflicts]] · [[doc-sync]]
 - [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]] → [[mcp]] · [[testing]] · [[obsidian]]
 - [[20261212-094026-kasa-saglik-cebd|12.12.2026 · kasa-saglik]] → [[obsidian]]
-- [[20261212-093316-obsidian-verimlilik-1c1d|12.12.2026 · obsidian-verimlilik]] → [[obsidian]] · [[brain-maintenance]]
-- [[20261212-085511-obsidian-bagli-grafik-9cea|12.12.2026 · obsidian-bagli-grafik]] → [[obsidian]] · [[ci-cd]] · [[versioning]]
 - [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]] → [[analytics]] · [[docs/brain/actions/audit|audit]] · [[git-github]]
 
 Bağlam: [[MAP]]
