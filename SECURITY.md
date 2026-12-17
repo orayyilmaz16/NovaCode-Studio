@@ -36,6 +36,7 @@ Kapsam dışında: üçüncü taraf bağımlılıklarındaki bilinen ve henüz d
 - Secret scanning ve push protection açık; gizli anahtar içeren commit reddedilir.
 - CI'da `npm audit --audit-level=high` ile yüksek şiddetli açıklar build'i durdurur; CodeQL ve gitleaks her PR'da çalışır.
 - Her IPC kanalı yalnız ana pencerenin ya da Ajanlar penceresinin (aynı uygulama paketi) ana çerçevesinden ve uygulamanın kendi adresinden kabul edilir; paketli uygulamada çerez şifreleme açık, `NODE_OPTIONS` yok sayılır. Sertleştirme ayarları CI'da statik denetlenir; OSV-Scanner ve Semgrep düzenli çalışır.
+- `.http` istemcisi istekleri ana süreçte `netguard` ile gönderir (alan adı çözülüp adrese sabitlenir, yönlendirme izlenmez, yerel/özel ağ yalnız adres açıkça `localhost`/IP yazıldıysa, 30 sn / 1 MB / 2 MB sınırı); yalnız kullanıcı tıklayınca çalışır.
 - `main` dalına doğrudan yazılamaz; değişiklikler PR ile girer (ruleset kurulduktan sonra).
 
 ---
@@ -76,6 +77,7 @@ Out of scope: known, unfixed issues in third-party dependencies (please report u
 - Secret scanning and push protection are enabled; commits containing secrets are blocked.
 - CI fails the build on high-severity advisories (`npm audit --audit-level=high`); CodeQL and gitleaks run on every PR.
 - Every IPC channel is accepted only from the main frame of the main window or the Agents window (same app bundle) and the app's own address; cookie encryption is on in the packaged app and `NODE_OPTIONS` is ignored. Hardening settings are statically checked in CI; OSV-Scanner and Semgrep run regularly.
+- The `.http` client sends requests from the main process through `netguard` (host resolved and pinned, redirects not followed, local/private networks only when the address is explicitly `localhost`/an IP, 30 s / 1 MB / 2 MB limits); it runs only on a user click.
 - Direct pushes to `main` are not allowed; changes enter through pull requests (once the ruleset is active).
 
 ## Ortak düzenleme kimlik doğrulaması / Collaboration authentication

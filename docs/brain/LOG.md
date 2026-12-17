@@ -3,6 +3,20 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 17.12.2026 13:49 · main
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
+- Kod (17): `electron-main.cjs`, `electron-preload.cjs`, `electron/workspace/fs-ipc.cjs`, `scripts/tests/tree-visibility.test.cjs`, `src/App.tsx`, `src/components/EditorArea.tsx`, `src/components/Markdown.tsx`, `src/i18n/uiTextTheme.ts`, `src/services/lang.ts`, `src/types.ts`, `electron/dev/http-client.cjs`, `scripts/tests/http-client.test.cjs` … (+5)
+- Belge (24): `AGENT.md`, `changelog.d/README.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/performance.md`, `docs/brain/actions/preview.md` … (+16)
+- Durum: ✓ belgelendi
+
+## 17.12.2026 13:18 · auto/20261217-101559
+<!-- sig:c2NyaXB0cy90ZXN0cy90cmVlLXZpc2liaWxpdHku -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (3): `scripts/tests/tree-visibility.test.cjs`, `src/App.tsx`, `src/services/useTreeSync.ts`
+- Belge (8): `AGENT.md`, `changelog.d/README.md`, `docs/brain/MAP.md`, `docs/brain/actions/performance.md`, `durum.d/20261212-085511-obsidian-bagli-grafik-9cea.md`, `durum.d/README.md`, `changelog.d/20261217-101842-app-bolme-agac-6745.md`, `durum.d/20261217-101815-app-bolme-agac-6bff.md`
+- Durum: ✓ belgelendi
+
 ## 16.12.2026 15:57 · auto/20261216-maksimum-optimizasyon
 <!-- sig:fCxBR0VOVC5tZCxkdXJ1bS5kL1JFQURNRS5tZCxk -->
 - Alan: —
@@ -268,17 +282,3 @@
 - Kod (13): `electron-preload.cjs`, `electron/mcp/mcp-server.cjs`, `electron/mcp/mcp.cjs`, `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/McpAskDialog.tsx`, `src/components/McpSettings.tsx`, `src/i18n/uiTextMcp.ts`, `src/types.ts`, `electron/mcp/token-pages.cjs`, `scripts/tests/token-guides.test.cjs`, `src/components/TokenGuideBody.tsx` … (+1)
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ⚠ eksik belge: README.md
-
-## 10.12.2026 07:37 · auto/20261210-043531
-<!-- sig:c3JjL0FnZW50QXBwLnRzeCxzcmMvY29tcG9uZW50 -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (2): `src/AgentApp.tsx`, `src/components/McpAskDialog.tsx`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
-- Durum: ✓ belgelendi
-
-## 10.12.2026 07:35 · main
-<!-- sig:c3JjL2NvbXBvbmVudHMvQWdlbnRXaW5kb3cudHN4 -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/settings|settings]], [[actions/i18n|i18n]]
-- Kod (4): `src/components/AgentWindow.tsx`, `src/components/McpSettings.tsx`, `src/i18n/uiTextMcp.ts`, `src/services/mcpRemove.ts`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
-- Durum: ⚠ eksik belge: README.md; docs/wiki/

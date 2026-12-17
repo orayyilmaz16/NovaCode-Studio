@@ -409,6 +409,7 @@ function registerDeferredModules() {
   testrunModule.register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, isTrusted: () => trustModule.isTrusted(workspaceRoot) });
   debugModule = require('./electron/dev/debug.cjs');
   debugModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
+  require('./electron/dev/http-client.cjs').register({ ipcMain }); // .http istemcisi (docs/brain/actions/http-client.md)
   require('./electron/terminal/ports.cjs').register(); // Bağlantı noktaları sekmesi (yerel dinleyen portlar)
   lspModule = require('./electron/dev/lsp.cjs');
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });

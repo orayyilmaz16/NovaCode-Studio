@@ -9,7 +9,7 @@ type: harita
 ## Beyin
 - **Başla:** [[BRAIN]] · [[PROJECT]] · [[DECISIONS]] · [[BACKLOG]]
 - **Üretilen:** [[STATE]] · [[LOG]] · [[docs/brain/AUDIT|AUDIT]] · [[VERSIONS]] · [[DOCKER]]
-- **Aksiyonlar:** 37 oyun kitabı, liste [[BRAIN]] içinde; kod → aksiyon: [[KOD-HARITASI]]; sürüm → aksiyon: [[SURUM-HARITASI]]
+- **Aksiyonlar:** 38 oyun kitabı, liste [[BRAIN]] içinde; kod → aksiyon: [[KOD-HARITASI]]; sürüm → aksiyon: [[SURUM-HARITASI]]
 - **Kalite (QA):** [[CHARTERS]] · [[QA]] · [[SMOKE]] · [[SPRINTS]]
 
 ## Kök belgeler
@@ -26,6 +26,8 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261217-104835-http-mermaid-892d|17.12.2026 · http-mermaid]]: kurulum boyutu ölçülmeli (electron:build), CodeLens canlı doğrulanmalı → [[preview]]
+- [[20261217-101815-app-bolme-agac-6bff|17.12.2026 · app-bolme-agac]]: App.tsx bölmesi sürüyor (kalan: git yenileme, dosya işlemleri, kenar çubuğu/paneller) → [[performance]]
 - [[20261216-130826-app-render-ipc-4aec|16.12.2026 · app-render-ipc]]: App.tsx bölmesi hâlâ yapılmadı (kalan çizim yükü sarmalayıcılar). → [[performance]] · [[testing]] · [[docs/brain/actions/audit|audit]]
 - [[20261215-133601-performans-denemesi-3ade|15.12.2026 · performans-denemesi]]: ölçüm yüksüz makinede (Chrome/VS Code kapalıyken) bir kez daha alınabilir. → [[performance]]
 - [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da session-restore.test.cjs ile sınandı). → [[docs/brain/actions/audit|audit]]

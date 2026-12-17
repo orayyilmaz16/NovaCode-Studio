@@ -534,6 +534,13 @@ export interface ElectronBridge {
     cancel: () => Promise<{ success: boolean }>;
     onEvent: (cb: (ev: TestRunEvent) => void) => () => void;
   };
+  /** .http istemcisi: istek ana süreçte korumalı gider (netguard); yanıt boyutu/süre sınırlı. */
+  httpClient?: {
+    send: (req: { method: string; url: string; headers: Record<string, string>; body: string }) => Promise<
+      | { ok: true; status: number; statusText: string; headers: Record<string, string>; body: string; binary: boolean; truncated: boolean; bytes: number; ms: number }
+      | { ok: false; error: string; detail?: string }
+    >;
+  };
   ports?: {
     list: () => Promise<{ success: boolean; ports: PortInfo[]; error?: string }>;
     kill: (pid: number, port: number) => Promise<{ success: boolean; error?: 'invalid' | 'self' | 'gone' }>;

@@ -5,6 +5,11 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 
 **Dil sunucuları (LSP):** Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua ve YAML için çalışır. Sunucuları sen kurarsın (PATH'ten bulunur), uygulama kurmaz. JS, TS, JSON, CSS ve HTML için Monaco'nun kendisi yeterlidir.
 
+## Mermaid diyagramları ve REST istemcisi
+**Mermaid:** Markdown dosyasındaki ```` ```mermaid ```` bloğu önizlemede diyagram olarak çizilir. Kütüphane ilk kullanımda iner, cihazında çalışır ve ağ isteği yapmaz; çıktı temizlenir ve görsel olarak gösterilir, içindeki hiçbir şey çalışmaz.
+
+**REST istemcisi:** `.http` / `.rest` dosyalarında her isteğin üstünde "İsteği gönder" satırı çıkar. İstekleri `###` ile ayır, değişkeni `@ad = değer` ile tanımla, `{{ad}}` ile kullan. İstek yalnız sen tıklayınca gider, yanıt yeni sekmede açılır. Sınırlar: 30 sn, 1 MB istek gövdesi, 2 MB yanıt, yönlendirme izlenmez. Genel adresler çalışır; yerel sunucu için adresi doğrudan `localhost` ya da IP olarak yaz.
+
 ## Gezgin
 - Satır içi dosya oluşturma ve yeniden adlandırma
 - Sürükle-bırak ile taşıma

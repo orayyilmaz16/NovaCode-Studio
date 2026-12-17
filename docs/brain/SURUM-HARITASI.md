@@ -17,7 +17,7 @@ type: harita
 | [[v1.26.2]] | [[git-github]] · [[mcp]] · [[updates]] |
 | [[v1.26.1]] | [[autopilot]] · [[ci-cd]] · [[mcp]] |
 | [[v1.26.0]] | [[obsidian]] · [[mcp]] · [[docs/brain/actions/audit|audit]] |
-| [[v1.25.1]] | [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] |
+| [[v1.25.1]] | [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] · [[http-client]] |
 | [[v1.25.0]] | [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] · [[testing]] |
 | [[v1.24.0]] | [[ci-cd]] · [[extensions]] · [[git-github]] |
 | [[v1.23.5]] | — |
@@ -57,7 +57,7 @@ type: harita
 | [[v1.17.0]] | [[preview]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[brain-maintenance]] |
 | [[v1.16.1]] | [[mcp]] |
 | [[v1.16.0]] | [[mcp]] |
-| [[v1.15.0]] | [[mcp]] |
+| [[v1.15.0]] | [[mcp]] · [[http-client]] |
 | [[v1.14.0]] | [[mcp]] |
 | [[v1.13.10]] | [[mcp]] · [[terminal]] |
 | [[v1.13.9]] | [[mcp]] |

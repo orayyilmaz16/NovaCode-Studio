@@ -3,6 +3,10 @@
 ## Editor
 The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, split editor, Problems panel, user snippets and a keybinding editor. Format on save exists but is off by default.
 
+**Mermaid diagrams:** a ```` ```mermaid ```` block in a Markdown file is drawn in the preview as a diagram. The library downloads on first use, runs on your device and makes no network calls; the output is sanitized and shown as an image, so nothing inside it can run.
+
+**REST client:** in `.http` / `.rest` files each request gets a "Send request" line above it. Separate requests with `###`, define variables with `@name = value` and use `{{name}}`. The request is sent only when you click; the response opens in a new tab. Limits: 30 s, 1 MB request body, 2 MB response, redirects are not followed. Public addresses work; for a local server write `localhost` or an IP address directly.
+
 **Language servers (LSP):** work for Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua and YAML. You install the servers yourself (found on PATH); the app does not. For JS, TS, JSON, CSS and HTML Monaco itself is enough.
 
 ## Explorer
