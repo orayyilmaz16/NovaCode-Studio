@@ -6,6 +6,24 @@
 
 ### en
 
+## 1.29.1 - 17.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Güvenlik
+- **Electron 45.7.0 → 45.8.1:** Uygulamanın Chromium ve Node.js sürümü güncellendi (güvenlik ve performans düzeltmeleri).
+
+#### İyileştirmeler
+- **Bağımlılıklar güncellendi:** lucide-react 1.91.0 → 1.94.0, ws 8.23.2 → 8.23.3.
+- **Bağımlılıklar:** vite 8.4.4, lucide-react 1.94.0 ve ws 8.23.3 sürümlerine güncellendi (tip kontrolü, 129 test ve build geçti).
+
+### English
+#### Security
+- **Electron 45.7.0 → 45.8.1:** The app's Chromium and Node.js versions are updated (security and performance fixes).
+
+#### Improvements
+- **Dependencies updated:** lucide-react 1.91.0 → 1.94.0, ws 8.23.2 → 8.23.3.
+- **Dependencies:** updated vite 8.4.4, lucide-react 1.94.0 and ws 8.23.3 (type check, 129 tests and build pass).
+
 ## 1.29.0 - 17.12.2026
 <!-- level: minor -->
 ### Türkçe
