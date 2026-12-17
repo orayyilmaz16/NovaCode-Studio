@@ -4,7 +4,7 @@
 
 ## Sürümler
 - Uygulama: **1.29.0**
-- Electron ^45.7.0 · React ^19.3.1 · Vite ^8.4.3 · TypeScript ~7.0.2 · Tailwind ^4.3.5
+- Electron ^45.8.1 · React ^19.3.1 · Vite ^8.4.3 · TypeScript ~7.0.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
 
@@ -214,7 +214,7 @@
 | `src/components/StatusCursor.tsx` | 160 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 733 |
-| `src/components/TestPanel.tsx` | 219 |
+| `src/components/TestPanel.tsx` | 223 |
 | `src/components/ThinkingMenu.tsx` | 148 |
 | `src/components/TimelinePanel.tsx` | 151 |
 | `src/components/TokenGuideBody.tsx` | 41 |

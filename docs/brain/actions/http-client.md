@@ -39,3 +39,6 @@ type: aksiyon
 - **Son sürümler (tahmini):** [[v1.28.0]] · [[v1.25.1]] · [[v1.15.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Boyut ölçümü (17.12.2026)
+- Mermaid'siz/Mermaid'li aynı yapılandırmayla `vite build`: `dist` 33,2 MB → 35,8 MB, yani Mermaid payı **2,6 MB (222 dosya, ≈%7,8)**; ana paket (`index`) değişmez, parçalar yalnız ilk diyagramda iner. Elektron paketine aynen girer.
