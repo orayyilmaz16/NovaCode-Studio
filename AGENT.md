@@ -4,12 +4,10 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.29.0** (minor, 17.12.2026) · notlar `release-notes/v1.29.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Jupyter defteri
-- Yeni özellikler: SQLite görüntüleyici
-- İyileştirmeler: Daha akıcı yeniden boyutlama
-- İyileştirmeler: Erişilebilirlik
-- Belgeler: Test betikleri
+**Son sürüm v1.29.1** (patch, 17.12.2026) · notlar `release-notes/v1.29.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Güvenlik: Electron 45.7.0 → 45.8.1
+- İyileştirmeler: Bağımlılıklar güncellendi
+- İyileştirmeler: Bağımlılıklar
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
