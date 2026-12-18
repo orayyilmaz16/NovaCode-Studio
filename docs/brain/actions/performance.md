@@ -3,7 +3,7 @@ action: performance
 purpose: Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması
 reads: [BRAIN, monitoring, audit, security-kvkk]
 writes: [DECISIONS, AGENT]
-enforcedBy: [scripts/tests/perf.test.cjs]
+enforcedBy: [scripts/tests/perf.test.cjs, scripts/tests/render-bench.test.cjs]
 triggers: ["performans", "açılış süresi", "kapanış", "yavaş", "hız", "bench", "fuses", "ipc guard", "osv", "semgrep"]
 type: aksiyon
 ---
@@ -70,7 +70,7 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `perf.test.cjs`
+- **Denetleyen testler:** `perf.test.cjs`, `render-bench.test.cjs`
 - **Açık işler:** [[20261218-083315-olculu-turu-5c5f|18.12.2026 · olculu-turu]]: Docker kapalı olduğundan Dev Container gerçek kapsayıcıda denenmedi; 8 eski nova-auto-car… · [[20261217-113319-canli-denetim-perf-81a9|17.12.2026 · canli-denetim-perf]]: Dev Container (Docker doğrulanamadı), çoklu ajan panosu, canlı paylaşım daveti, başlangıç… · [[20261217-101815-app-bolme-agac-6bff|17.12.2026 · app-bolme-agac]]: App.tsx bölmesi sürüyor (kalan: git yenileme, dosya işlemleri, kenar çubuğu/paneller) · [[20261216-130826-app-render-ipc-4aec|16.12.2026 · app-render-ipc]]: App.tsx bölmesi hâlâ yapılmadı (kalan çizim yükü sarmalayıcılar). · [[20261215-133601-performans-denemesi-3ade|15.12.2026 · performans-denemesi]]: ölçüm yüksüz makinede (Chrome/VS Code kapalıyken) bir kez daha alınabilir.
 - **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[DECISIONS#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[DECISIONS#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]]
 - **Son sürümler (tahmini):** [[v1.27.2]] · [[v1.27.1]] · [[v1.19.4]]
@@ -85,3 +85,6 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 
 ## Komut paleti memo denemesi (18.12.2026, geri alındı)
 Satırları `memo` ile ayırmak ölçüldü: yeni `nav` senaryosu (20 ok tuşu) 361 → 446 çizim (kötüleşti), çünkü eski kod zaten `useMemo` ile aynı JSX öğelerini yeniden kullanıp React'in eleme yolundan yararlanıyor. Değişiklik geri alındı; `nav` senaryosu bekçi olarak kaldı (taban: 23 commit / 361 çizim). Ders: ölçmeden `memo` ekleme. Statik "ölü kod" taraması CommonJS/yerel çağrılarda 1.693 yanlış pozitif verdi, kopya fonksiyon taraması (AST) boş çıktı: ikisi de eyleme dönüşmedi.
+
+## Monaco dil paketi ayıklama ölçümü (18.12.2026): yapılmaz
+`public/vs` 25 MB: `ts.worker` 7,0 MB, `editor` çekirdeği 2,5 MB, `toggleHighContrast` 1,3 MB, `css/html/json.worker` 2,2 MB; tek tek dil dosyaları (`basic-languages`: python, go, rust, sql, …) birkaç KB. Ayıklanabilir ve kullanıcı için anlamlı pay yok (TypeScript işçisi JS/TS desteği için şart), tek tek dil silmek yalnız işlev kaybettirir. Karar: dokunulmaz; açık iş kapatıldı. Bkz [[testing]].

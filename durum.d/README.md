@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261218-090211-react-flask-vault-3756|18.12.2026 · react-flask-vault]] → [[templates]]
 - [[20261218-085124-optimizasyon-turu-b832|18.12.2026 · optimizasyon-turu]] → [[testing]]
 - [[20261218-083913-docker-dogrulama-stash-91a5|18.12.2026 · docker-dogrulama-stash]] → [[devcontainer]]
 - [[20261218-083315-olculu-turu-5c5f|18.12.2026 · olculu-turu]] → [[performance]]

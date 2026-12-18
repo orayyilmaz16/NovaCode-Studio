@@ -13,13 +13,16 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[security-kvkk]] (4): [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]] · [[DECISIONS#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık y…]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapo…]] …(+1)
 - [[docs/brain/actions/ai-assistant|ai-assistant]] (3): [[DECISIONS#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi|16.12.2026 — semver açığı (CI kırığı) overrides…]] · [[DECISIONS#15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açılış sözlüğü bölünmesinin ertelenmesi|15.12.2026 — App.tsx bölme (menü, palet, oturum…]] · [[DECISIONS#12.12.2026 — Obsidian kasası büyük notlar bölündü, karar günlüğü arşivlenir, not türü ve çalışma araçları|12.12.2026 — Obsidian kasası: büyük notlar bölü…]]
 - [[doc-sync]] (3): [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerin…]] · [[DECISIONS#16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — App/Landing memo, SEC-SRV-PATH kur…]] · [[DECISIONS#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki…]]
-- [[agent-board]] (1): [[DECISIONS#11.12.2026 — PR çakışmaları için `sync main` (dosya başına otomatik çözüm)|11.12.2026 — PR çakışmaları için `sync:main` (d…]]
+- [[templates]] (2): [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco …]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
 - [[ci-cd]] (1): [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerin…]]
 - [[devcontainer]] (1): [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
 - [[extensions]] (1): [[DECISIONS#12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` eklentileri listeler; MCP kenar çubuğu ayrıntılı|12.12.2026 — Sohbette `/` araçları sunucuya gör…]]
 - [[git-github]] (1): [[DECISIONS#12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatasını gösterdi; koşucuya "kararsız" raporu|12.12.2026 — Kararsız `mcp` testi iki gerçek MC…]]
 - [[http-client]] (1): [[DECISIONS#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.ts…]]
 <!-- vault:topics:end -->
+
+## 18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz
+- Şablonlar 9'a çıktı. `react`/`flask` bağımlılık bildirir ama oluştururken kurulum YAPILMAZ (kullanıcı kendi terminalinde); dev sunucuları yalnız 127.0.0.1. Monaco `public/vs` 25 MB'ın %90'ı TS işçisi + çekirdek; dil dosyası ayıklamak kazanç sağlamaz, vazgeçildi.
 
 ## 18.12.2026 — IPC girdi kapısı; ölçülü optimizasyon sonuçları
 - IPC işleyicilerinde elle inceleme sonucu gerçek açık yok; ancak "işaretsiz işleyici" artık testte kapı: `scripts/ipc-reviewed.json` nedenli liste zorunlu. Palet `memo` denemesi ölçümle çürütüldü ve geri alındı; test süresinde güvenli kazanç yok (gerçek git/süreç). Ajan yazma kilidi: sahibi çalışan ajan dosyaya yazdıysa ikinci ajanın yazması reddedilir.
@@ -116,12 +119,8 @@ Kurucu isteği. `@` artık önce **eklentileri** (bağlı MCP sunucuları) göst
 ## 12.12.2026 — Obsidian kasası: tek bağlı grafik ve kendi kendini bağlayan notlar
 Kurucu isteği. Ölçüm (Obsidian'ın bağlantı çözümüyle): 188 not 29 parçaya bölünmüştü, 27 yetim (durum ve sürüm notu parçaları, alt klasör README'leri), wiki ayrı bir adaydı. Çözüm elle bağlantı değil üreticidir (`scripts/vault.mjs`, `npm run brain` içinde): kasa haritası [[MAP]] + aksiyonların `reads`/`writes` alanlarının gerçek bağlantıya dönmesi + durum/sürüm notu dizinlerinin içerikten (aksiyon tetikleyicileri) ilgili aksiyona bağlanması + wiki TR↔EN geçişi + grafik renk katmanları. Erişilemeyen yeni not haritaya kendiliğinden düşer, bu yüzden "tek parça, yetim yok" `brain:check`'te hatadır. Bağlantılar dosyanın içine işaretli bloklarla yazılır (Obsidian'ın ön yazı bağlantı desteğine ve eklentiye güvenilmez; topluluk eklentisi yok, ağ yok). `release-notes/` dosyalarına dokunulmaz (GitHub Release gövdesi); onlara [[VERSIONS]] bağlanır. Sonuç: 189 not, 1 parça, 0 yetim.
 
-## 11.12.2026 — PR çakışmaları için `sync:main` (dosya başına otomatik çözüm)
-PR'lar sık çakışıyordu: sürüm/CHANGELOG/AGENT.md/STATE.md gibi dosyalar hem dalda hem `main`'de otomatik yazılıyor. Karar: elle çözmek yerine `scripts/sync-main.mjs` (`npm run sync:main`) bilinen dosyalarda kural uygular (CHANGELOG: main'in sürüm bölümü + dalın yayımlanmamış maddeleri; sürüm/STATE/VERSIONS: main; Durum notları ve LOG: iki taraf), kodda ve bilinmeyen yerde durur. Push, rebase, `--force` yok. Kural tablosu: `docs/brain/actions/merge-conflicts.md`.
-Kurucu onayıyla (11.12.2026) Stop hook'a bağlandı: `auto-commit.mjs` main birleştirmesi çakışırsa temiz ağaçta `sync-main` dener; çözülmeyeni geri alır.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (97) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (98) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

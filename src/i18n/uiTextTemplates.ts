@@ -76,6 +76,18 @@ export const TPL_TEXT = {
   'tplNotesD': {
     tr: "README ve not dosyası; Mermaid diyagram örneğiyle.", en: "README and a note file, with a Mermaid diagram example.", de: "README und eine Notizdatei, mit Mermaid-Diagrammbeispiel.", ru: "README и файл заметки, с примером диаграммы Mermaid.", ar: "ملف README وملف ملاحظات مع مثال مخطط Mermaid.", es: "README y un archivo de notas, con un ejemplo de diagrama Mermaid.", fr: "README et un fichier de notes, avec un exemple de diagramme Mermaid.", az: "README və qeyd faylı, Mermaid diaqram nümunəsi ilə.",
   },
+  'tplReact': {
+    tr: "React + Vite", en: "React + Vite", de: "React + Vite", ru: "React + Vite", ar: "React + Vite", es: "React + Vite", fr: "React + Vite", az: "React + Vite",
+  },
+  'tplReactD': {
+    tr: "Küçük React uygulaması; npm install gerekir, yalnız yerel adreste sunar.", en: "Small React app; needs npm install, serves on localhost only.", de: "Kleine React-App; benötigt npm install, nur lokal erreichbar.", ru: "Небольшое приложение React; нужен npm install, доступно только локально.", ar: "تطبيق React صغير؛ يتطلب npm install ويعمل على العنوان المحلي فقط.", es: "Pequeña app de React; requiere npm install y solo sirve en localhost.", fr: "Petite appli React ; nécessite npm install, sert uniquement en local.", az: "Kiçik React tətbiqi; npm install tələb edir, yalnız lokal ünvanda işləyir.",
+  },
+  'tplFlask': {
+    tr: "Python Flask API", en: "Python Flask API", de: "Python-Flask-API", ru: "API на Python Flask", ar: "واجهة Python Flask", es: "API de Python Flask", fr: "API Python Flask", az: "Python Flask API",
+  },
+  'tplFlaskD': {
+    tr: "Tek dosyalık Flask sunucusu; pip gerekir, yalnız yerel adreste dinler.", en: "Single-file Flask server; needs pip, listens on localhost only.", de: "Flask-Server in einer Datei; benötigt pip, hört nur lokal.", ru: "Сервер Flask в одном файле; нужен pip, слушает только локально.", ar: "خادم Flask في ملف واحد؛ يتطلب pip ويستمع محليًا فقط.", es: "Servidor Flask de un solo archivo; requiere pip y escucha solo en localhost.", fr: "Serveur Flask en un fichier ; nécessite pip, écoute uniquement en local.", az: "Tək fayllı Flask serveri; pip tələb edir, yalnız lokal ünvanı dinləyir.",
+  },
 } satisfies Record<string, Dict>;
 
 export type TplTextKey = keyof typeof TPL_TEXT;
