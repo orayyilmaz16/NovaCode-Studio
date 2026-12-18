@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261218-083913-docker-dogrulama-stash-91a5|18.12.2026 · docker-dogrulama-stash]] → [[devcontainer]]
 - [[20261218-083315-olculu-turu-5c5f|18.12.2026 · olculu-turu]] → [[performance]]
 - [[20261218-080418-sablon-davet-pano-devcontainer-d4fe|18.12.2026 · sablon-davet-pano-devcontainer]] → [[templates]]
 - [[20261217-113319-canli-denetim-perf-81a9|17.12.2026 · canli-denetim-perf]] → [[performance]] · [[testing]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261213-102456-ci-test-tasinabilirlik-8013|13.12.2026 · ci-test-tasinabilirlik]] → [[testing]]
 - [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]] → [[obsidian]] · [[doc-sync]]
 - [[20261213-004130-kasa-siralama-bolme-taslak-f0df|13.12.2026 · kasa-siralama-bolme-taslak]] → [[obsidian]] · [[testing]] · [[brain-maintenance]]
-- [[20261213-003448-boot-check-linux-f427|13.12.2026 · boot-check-linux]] → [[testing]] · [[ci-cd]]
 - [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]] → [[mcp]] · [[testing]] · [[obsidian]]
 - [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]] → [[analytics]] · [[docs/brain/actions/audit|audit]] · [[git-github]]
 

@@ -1,0 +1,1 @@
+- 18.12.2026: Dev Container komutu gerçek Docker'da doğrulandı (bağlama, NoNewPrivs, soket yok, 127.0.0.1 port). 8 eski nova-auto-carry stash'i kullanıcı onayıyla silindi (yedek yama dosyaları oturum geçici klasöründeydi). Açık: App.tsx'te dosya oluşturma/silme ve paneller içeride (yüksek bağlaşım, ayrı oturumda). <!-- alan: devcontainer -->

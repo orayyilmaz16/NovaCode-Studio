@@ -38,6 +38,10 @@ Yerel dosya + yerel Docker. İmaj ilk kullanımda kayıt defterinden (Docker Hub
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
 - **Denetleyen testler:** `devcontainer.test.cjs`
 - **İzlediği kod:** `src/services/devContainer.ts`, `src/services/useDevContainer.ts`, `src/i18n/uiTextDevContainer.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261218-083913-docker-dogrulama-stash-91a5|18.12.2026 · docker-dogrulama-stash]]: App.tsx'te dosya oluşturma/silme ve paneller içeride (yüksek bağlaşım, ayrı oturumda).
 - **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]] · [[karar-2026-12#04.12.2026 — `motion-press` kapsayıcılarda yasak|04.12.2026 — `motion-press` kapsayıcılarda yasak]] · [[karar-2026-11#27.11.2026 (Docker boru hattı)|27.11.2026 (Docker boru hattı)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + Caddy, sslip.io)|27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + …]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Gerçek Docker doğrulaması (18.12.2026, Docker 29.10.2)
+Üretici ile kurulan komut (`alpine:3` imajıyla) gerçek kapsayıcıda çalıştırıldı: çalışma klasörü `/workspace` olarak bağlandı ve içine yazılabildi, `NoNewPrivs: 1`, kapsayıcıda `/var/run/docker.sock` YOK, `-p 127.0.0.1:3999:3999` yalnız 127.0.0.1'e bağlandı (`docker port`). Node/Python imajlarıyla uçtan uca terminal oturumu elle denenmedi.
