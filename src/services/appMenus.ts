@@ -4,6 +4,8 @@ import { t } from '../i18n/uiText';
 import { runEditorAction, copySelection, pasteClipboard } from './editorBridge';
 import { recordHabit } from './habits';
 import { mcpAvailable } from './mcpStore';
+import { openNewProject } from './newProject';
+import { runDevContainer } from './useDevContainer';
 
 // Üst menü tanımı (App.tsx'ten taşındı). Saf bir kurucu: durum ve eylemleri bağlam olarak alır; yeni davranış yok.
 // Eylem imzaları yöntem sözdizimiyle yazıldı: App'teki gerçek işlevler (daha dar parametre) atanabilsin.
@@ -48,6 +50,7 @@ export function buildAppMenus(c: MenuContext): MenuGroup[] {
   { id: 'file', label: t('mnFile'), items: [
     { label: t('newFile'), shortcut: 'Ctrl+N', onClick: L.handleNewUntitled },
     { label: t('openFolder'), shortcut: 'Ctrl+O', onClick: () => void L.handleOpenFolderDialog() },
+    { label: t('tplMenu'), onClick: openNewProject },
     { label: t('openFiles'), shortcut: 'Ctrl+Shift+O', onClick: () => void L.handleOpenFileDialog() },
     { label: t('rmConnect'), onClick: () => setShowRemote(true) },
     { label: t('expCloseFolder'), ...D, onClick: () => void L.handleCloseFolder() },
@@ -175,6 +178,9 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'format', label: t('cmdFormat'), run: () => runEditorAction('editor.action.formatDocument') },
   { id: 'newFile', label: t('newFile'), shortcut: 'Ctrl+N', run: L.handleNewUntitled },
   { id: 'openFolder', label: t('openFolder'), shortcut: 'Ctrl+O', run: () => void L.handleOpenFolderDialog() },
+  { id: 'newProject', label: t('tplMenu'), run: openNewProject },
+  { id: 'devContainerInit', label: t('dcInit'), run: () => runDevContainer('init') },
+  { id: 'devContainerOpen', label: t('dcOpen'), run: () => runDevContainer('open') },
   { id: 'closeFolder', label: t('expCloseFolder'), run: () => void L.handleCloseFolder() },
   { id: 'remoteConnect', label: t('rmConnect'), run: () => setShowRemote(true) },
   { id: 'remoteWindow', label: t('rwTitle'), run: () => setRemoteMenu(true) },

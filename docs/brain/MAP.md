@@ -9,7 +9,7 @@ type: harita
 ## Beyin
 - **Başla:** [[BRAIN]] · [[PROJECT]] · [[DECISIONS]] · [[BACKLOG]]
 - **Üretilen:** [[STATE]] · [[LOG]] · [[docs/brain/AUDIT|AUDIT]] · [[VERSIONS]] · [[DOCKER]]
-- **Aksiyonlar:** 40 oyun kitabı, liste [[BRAIN]] içinde; kod → aksiyon: [[KOD-HARITASI]]; sürüm → aksiyon: [[SURUM-HARITASI]]
+- **Aksiyonlar:** 44 oyun kitabı, liste [[BRAIN]] içinde; kod → aksiyon: [[KOD-HARITASI]]; sürüm → aksiyon: [[SURUM-HARITASI]]
 - **Kalite (QA):** [[CHARTERS]] · [[QA]] · [[SMOKE]] · [[SPRINTS]]
 
 ## Kök belgeler
@@ -26,6 +26,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261218-080418-sablon-davet-pano-devcontainer-d4fe|18.12.2026 · sablon-davet-pano-devcontainer]]: Dev Container tam uzaktan geliştirme (sunucu ajanı) yapılmadı; ajan panosunda kilit yok yalnız uyarı; şablon sayısı 5. → [[templates]]
 - [[20261217-113319-canli-denetim-perf-81a9|17.12.2026 · canli-denetim-perf]]: Dev Container (Docker doğrulanamadı), çoklu ajan panosu, canlı paylaşım daveti, başlangıç şablonları, Mermaid kurulum boyutu ölçümü → [[performance]] · [[testing]]
 - [[20261217-110618-notebook-sqlite-b70f|17.12.2026 · notebook-sqlite]]: electron:dev ile canlı doğrulama; notebook dış değişiklikte yenilenmiyor; sıradaki: çoklu ajan panosu, test onarım döngüsü, Dev Container, erişilebilirlik turu → [[explorer]] · [[testing]]
 - [[20261217-104835-http-mermaid-892d|17.12.2026 · http-mermaid]]: kurulum boyutu ölçülmeli (electron:build), CodeLens canlı doğrulanmalı → [[preview]]

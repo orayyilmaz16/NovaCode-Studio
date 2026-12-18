@@ -42,3 +42,5 @@ type: aksiyon
 
 ## Boyut ölçümü (17.12.2026)
 - Mermaid'siz/Mermaid'li aynı yapılandırmayla `vite build`: `dist` 33,2 MB → 35,8 MB, yani Mermaid payı **2,6 MB (222 dosya, ≈%7,8)**; ana paket (`index`) değişmez, parçalar yalnız ilk diyagramda iner. Elektron paketine aynen girer.
+
+**Bkz:** [[templates]] (REST şablonu hazır `requests.http` ile başlar).

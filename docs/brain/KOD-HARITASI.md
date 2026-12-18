@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-68 izlenen yol, 34 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+80 izlenen yol, 38 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -19,6 +19,8 @@ type: harita
 | `electron-main.cjs` | [[security-kvkk]] | `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs` |
 | `electron-preload.cjs` | [[security-kvkk]] | `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs` |
 | `electron/ai/` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
+| `electron/ai/ai.cjs` | [[agent-board]] | `agent-board.test.cjs` |
+| `electron/ai/run-board.cjs` | [[agent-board]] | `agent-board.test.cjs` |
 | `electron/dev/` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `electron/dev/http-client.cjs` | [[http-client]] | `http-client.test.cjs` |
 | `electron/dev/notebook-kernel.cjs` | [[notebook]] | `notebook.test.cjs` |
@@ -29,6 +31,7 @@ type: harita
 | `electron/terminal/` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `electron/workspace/ext.cjs` | [[extensions]] | `extensions.test.cjs` |
 | `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs` |
+| `electron/workspace/templates.cjs` | [[templates]] | `templates.test.cjs` |
 | `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs` |
 | `scripts/auto-commit-lib.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs` |
 | `scripts/auto-commit.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs` |
@@ -49,6 +52,7 @@ type: harita
 | `scripts/vault.mjs` | [[brain-maintenance]] · [[obsidian]] | `topdocs.test.cjs`, `electron-layout.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs` |
 | `server/analytics-deploy/` | [[analytics]] | `analytics.test.cjs` |
 | `server/sync-server.mjs` | [[sync-deploy]] | `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs` |
+| `src/components/AgentBoardPane.tsx` | [[agent-board]] | `agent-board.test.cjs` |
 | `src/components/AIAssistant.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
 | `src/components/CommandPalette.tsx` | [[search-palette]] | `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs` |
 | `src/components/DbView.tsx` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs` |
@@ -56,16 +60,23 @@ type: harita
 | `src/components/GitPanel.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs` |
 | `src/components/McpPanel.tsx` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/components/MermaidBlock.tsx` | [[http-client]] | `http-client.test.cjs` |
+| `src/components/NewProjectDialog.tsx` | [[templates]] | `templates.test.cjs` |
 | `src/components/NotebookView.tsx` | [[notebook]] | `notebook.test.cjs` |
 | `src/components/Preview.tsx` | [[preview]] | `preview-csp.test.cjs` |
-| `src/components/SettingsPage.tsx` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
+| `src/components/SettingsPage.tsx` | [[collab-invite]] · [[settings]] | `collab-invite.test.cjs`, `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
 | `src/components/Terminal.tsx` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `src/i18n/` | [[i18n]] | `i18n.test.cjs`, `i18n-chunks.test.cjs` |
+| `src/i18n/uiTextCollabInvite.ts` | [[collab-invite]] | `collab-invite.test.cjs` |
+| `src/i18n/uiTextDevContainer.ts` | [[devcontainer]] | `devcontainer.test.cjs` |
+| `src/i18n/uiTextTemplates.ts` | [[templates]] | `templates.test.cjs` |
+| `src/services/agentRuns.ts` | [[agent-board]] | `agent-board.test.cjs` |
 | `src/services/aiClient.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
 | `src/services/aiCompletion.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
 | `src/services/analytics.ts` | [[analytics]] | `analytics.test.cjs` |
+| `src/services/collabRoom.ts` | [[collab-invite]] | `collab-invite.test.cjs` |
 | `src/services/composerPicker.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
 | `src/services/debugStore.ts` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
+| `src/services/devContainer.ts` | [[devcontainer]] | `devcontainer.test.cjs` |
 | `src/services/explorerSmart.ts` | [[explorer]] | `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs` |
 | `src/services/extensionsService.ts` | [[extensions]] | `extensions.test.cjs` |
 | `src/services/httpClient.ts` | [[http-client]] | `http-client.test.cjs` |
@@ -77,6 +88,7 @@ type: harita
 | `src/services/notebook.ts` | [[notebook]] | `notebook.test.cjs` |
 | `src/services/problems.ts` | [[source-control]] | `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs` |
 | `src/services/settings.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
+| `src/services/useDevContainer.ts` | [[devcontainer]] | `devcontainer.test.cjs` |
 | `src/style.css` | [[motion]] | `press-guard.test.cjs` |
 
 ## Test → aksiyon
@@ -85,6 +97,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 
 | Test | Koruduğu aksiyon |
 |---|---|
+| `agent-board.test.cjs` | [[agent-board]] |
 | `agent-window-ipc.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
 | `agent-window.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
 | `ai-button.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
@@ -104,6 +117,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `boot-check.test.cjs` | [[testing]] |
 | `changelog-fragments.test.cjs` | [[versioning]] |
 | `check-links.test.cjs` | [[obsidian]] |
+| `collab-invite.test.cjs` | [[collab-invite]] |
 | `completion-schedule.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
 | `completion-shape.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
 | `composer-picker.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
@@ -113,6 +127,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `debug-ai.test.cjs` | [[debugging]] |
 | `debug.test.cjs` | [[debugging]] |
 | `deps.test.cjs` | [[ci-cd]] |
+| `devcontainer.test.cjs` | [[devcontainer]] |
 | `doc-secrets.test.cjs` | [[security-kvkk]] |
 | `docsync.test.cjs` | [[doc-sync]] |
 | `draft-notes.test.cjs` | [[obsidian]] |
@@ -194,6 +209,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `sync.test.cjs` | [[sync-deploy]] |
 | `syncserver-github.test.cjs` | [[sync-deploy]] |
 | `syncserver.test.cjs` | [[sync-deploy]] |
+| `templates.test.cjs` | [[templates]] |
 | `term.test.cjs` | [[terminal]] |
 | `terminal-menu.test.cjs` | [[terminal]] |
 | `testparse.test.cjs` | [[testing]] |

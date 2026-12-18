@@ -611,6 +611,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
     const res = await api.run({
       runId, provider: 'ollama', model,
+      label: isAgent ? String(session.title || '').slice(0, 60) : undefined,
       thinking: thinkingLevel,
       maxTokens: maxTokensNow,
       persona: {

@@ -362,8 +362,15 @@ export type DebugEvent =
   | { type: 'exited'; code: number }
   | { type: 'error'; message: string };
 
+export interface AgentRunInfo {
+  runId: string; label: string; status: 'running' | 'approval' | 'done' | 'error' | 'cancelled';
+  step: number; startedAt: number; endedAt: number; files: string[]; conflicts: string[]; error: string;
+}
+
 export interface AiRunRequest {
   runId: string;
+  /** Çoklu ajan panosu için kısa etiket (sohbet başlığı, ≤60 karakter); istem metni değildir. */
+  label?: string;
   provider: AiProvider;
   model: string;
   maxTokens?: number;
@@ -475,6 +482,10 @@ export interface ElectronBridge {
     explain?: (req: { kind: 'debug' | 'test'; context: string; lang: string }) => Promise<{ success: boolean; text?: string; model?: string; error?: 'empty' | 'aborted' | 'no-model' | 'failed' }>;
     explainCancel?: () => Promise<{ success: boolean }>;
     onEvent: (callback: (ev: AiEvent) => void) => () => void;
+    /** Çoklu ajan panosu: etkin/biten ajan çalıştırmaları ve dosya çakışmaları (yalnız bellekte). */
+    runs?: () => Promise<AgentRunInfo[]>;
+    runsClear?: () => Promise<{ success: boolean }>;
+    onRuns?: (callback: (runs: AgentRunInfo[]) => void) => () => void;
   };
   mcpHost?: {
     status: () => Promise<McpHostStatus>;
@@ -545,6 +556,11 @@ export interface ElectronBridge {
     restart: () => Promise<{ ok: boolean }>;
     stop: () => Promise<{ ok: boolean }>;
     status: () => Promise<{ running: boolean }>;
+  };
+  /** Başlangıç şablonları: üst klasörü işletim sistemi diyaloğu seçtirir, yeni proje klasörü oluşturup açar (üzerine yazmaz). */
+  templates?: {
+    list: () => Promise<{ id: string; files: number }[]>;
+    create: (id: string, name: string) => Promise<{ ok: true; workspace: { rootPath: string; rootName: string; trusted?: boolean; tree: FileItem[] } } | { ok: false; error: string }>;
   };
   /** .http istemcisi: istek ana süreçte korumalı gider (netguard); yanıt boyutu/süre sınırlı. */
   httpClient?: {

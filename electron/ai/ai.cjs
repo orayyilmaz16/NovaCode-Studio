@@ -24,6 +24,7 @@ const {
 const MAX_STEPS = 20;
 const MAX_AUDIO = 25 * 1024 * 1024;
 
+const board = require('./run-board.cjs').createBoard(); // çoklu ajan panosu: durum + dosya çakışması (docs/brain/actions/agent-board.md)
 const runs = new Map(); // runId -> { abort: AbortController, pending: Map<id, resolve>, procs: Set<ChildProcess> }
 
 function abortRun(run) {
@@ -143,10 +144,12 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     const emit = (ev) => send('ai:event', { runId, ...ev });
     const run = { abort: new AbortController(), pending: new Map(), procs: new Set() };
     runs.set(runId, run);
+    if (req.mode === 'agent') { board.start(runId, { label: req.label, root: getRoot() }); send('ai:runs', board.snapshot()); }
     insightAbort?.abort(); // arka plandaki başlık üretimi yeni yanıtın önünü tıkamasın
     const approve = (info) => new Promise((resolve) => {
       const id = Math.random().toString(36).slice(2, 10);
-      run.pending.set(id, resolve);
+      run.pending.set(id, (v) => { board.setStatus(runId, 'running'); send('ai:runs', board.snapshot()); resolve(v); });
+      board.setStatus(runId, 'approval'); send('ai:runs', board.snapshot());
       emit({ type: 'approval', id, ...info });
     });
     const uiLang = typeof req.lang === 'string' ? req.lang : 'tr';
@@ -253,6 +256,8 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
           if (u.name === 'run_command') lastCmdFailed = cmdFailed; // başarısız komuttan sonra model durursa "düzelt" uyarısı gider
           else if (FILE_EDIT_TOOLS.has(u.name) && !isError) lastCmdFailed = false;
           emit({ type: 'tool_result', id: u.id, ok: !isError && !cmdFailed, text: clip(out, 1500) });
+          for (const f of ctx.changed) board.touch(runId, f);
+          board.step(runId, step + 1); send('ai:runs', board.snapshot());
           results.push({ type: 'tool_result', tool_use_id: u.id, content: clean(out), ...(isError ? { is_error: true } : {}) });
         }
         if (run.abort.signal.aborted) break;
@@ -260,18 +265,25 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
         if (step === maxSteps - 1) emit({ type: 'text', text: '\n\n_(Adım sınırına ulaşıldı.)_' });
       }
       emit({ type: 'done', usage: total, changed: [...ctx.changed] });
+      board.setStatus(runId, 'done');
       return { success: true };
     } catch (err) {
-      if (run.abort.signal.aborted) { emit({ type: 'done', cancelled: true }); return { success: true }; }
+      if (run.abort.signal.aborted) { emit({ type: 'done', cancelled: true }); board.setStatus(runId, 'cancelled'); return { success: true }; }
       const msg = String(err && err.message || err);
       emit({ type: 'error', error: msg.replace(/sk-[\w-]{8,}/g, '<API_KEY>').slice(0, 400) });
+      board.setStatus(runId, 'error', { error: msg.replace(/sk-[\w-]{8,}/g, '<API_KEY>') });
       return { success: false, error: 'failed' };
     } finally {
       for (const resolve of run.pending.values()) resolve(false);
       for (const c of run.procs) killTree(c);
       runs.delete(runId);
+      board.setStatus(runId, 'cancelled'); // bitiş yolu atlandıysa kayıt asılı kalmasın (bitmişse dokunmaz)
+      send('ai:runs', board.snapshot());
     }
   });
+
+  ipcMain.handle('ai:runs', () => board.snapshot());
+  ipcMain.handle('ai:runsClear', () => { board.clearFinished(); send('ai:runs', board.snapshot()); return { success: true }; });
 
   ipcMain.handle('ai:complete', async (_e, req) => {
     const id = String(req && req.id || '');

@@ -42,6 +42,10 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 | [[remote-ssh]] | Uzak çalışma alanı: SSH/SFTP ile sunucuda klasör aç/düzenle, uzak terminal, parmak izi onayı |
 | [[debugging]] | Hata ayıklayıcı (Node/JS): kesme noktası, adım, değişkenler |
 | [[sqlite-viewer]] | SQLite dosyası görüntüleyici (salt okunur sorgu, ayrı süreç) |
+| [[templates]] | Başlangıç şablonları (yeni proje klasörü, üzerine yazmaz) |
+| [[collab-invite]] | Ortak çalışma daveti (oda + sunucu, belirteçsiz, onaylı katılım) |
+| [[agent-board]] | Çoklu ajan panosu (eşzamanlı ajan durumu, dosya çakışması uyarısı) |
+| [[devcontainer]] | Dev Container (yapılandırma üret, terminali güvenli kapsayıcıda aç) |
 | [[notebook]] | Jupyter defteri (.ipynb) görünümü ve yerel Python çekirdeği |
 | [[http-client]] | .http/.rest REST istemcisi ve Markdown içinde Mermaid diyagramı |
 | [[lsp]] | Dil sunucuları (Python, Rust, Go, C/C++ ...): tamamlama, hover, tanım, tanılama |

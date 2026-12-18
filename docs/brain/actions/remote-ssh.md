@@ -84,3 +84,5 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **İlgili kararlar (tahmini):** [[karar-2026-12#08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)|08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kur…]] · [[karar-2026-11#23.11.2026 (uzak çalışma alanı)|23.11.2026 (uzak çalışma alanı)]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+**Bkz:** [[devcontainer]] (Docker kapsayıcısında terminal).

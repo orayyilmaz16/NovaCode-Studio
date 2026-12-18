@@ -1,0 +1,39 @@
+---
+action: collab-invite
+purpose: Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez
+reads: [CLAUDE, PROJECT, STATE, security-kvkk, sync-deploy, settings, i18n]
+writes: [CHANGELOG, DECISIONS, STATE, i18n]
+watches: [src/services/collabRoom.ts, src/components/SettingsPage.tsx, src/i18n/uiTextCollabInvite.ts]
+enforcedBy: [scripts/tests/collab-invite.test.cjs]
+triggers: ["davet", "invite", "ortak düzenleme", "oda", "collab", "paylaşım"]
+type: aksiyon
+---
+# Aksiyon: Ortak çalışma daveti
+
+## Akış
+- Ayarlar → Ortak çalışma: "Davet bağlantısını kopyala" `nova-collab://join?v=1&room=<kimlik>&server=<wss adresi>` üretir (`buildCollabInvite`). Sunucu adresi geçerli değilse uyarır.
+- "Davet yapıştır": `parseCollabInvite` doğrular; geçerliyse **sunucu adı gösterilir ve onay istenir** (dosya içeriği o sunucuya gidecek). "Katıl" ile oda kimliği ve `collabUrl` ayarı değişir. Davet ayrıştırılınca hiçbir şey kendiliğinden uygulanmaz.
+- Belirteç (token) davete GİRMEZ; davet eden kişi onu ayrı bir kanaldan iletir, alan kişi Ayarlar'daki belirteç alanına girer.
+
+## Güvenlik
+1. Şema `nova-collab://join`, tam üç parametre (`v=1`, `room`, `server`); ek parametre (token, parola…) olan davet reddedilir.
+2. Oda `[A-Za-z0-9-]{8,128}`; sunucu yalnız `wss://` (şifresiz `ws://` yalnız localhost/127.0.0.1), kullanıcı bilgisi (`@`) ve özel karakter yok, ≤ 200 karakter; davet ≤ 600 karakter.
+3. Yabancı bir davetin sunucuyu değiştirmesi bir veri akışı kararıdır: ana makine adı onay metninde gösterilir (8 dil).
+
+## KVKK
+Davet panoya yalnız kullanıcı tıklayınca yazılır; sunucuya/analitiğe gönderilmez. Katılınca ortak düzenlenen dosyaların içeriği kullanıcının onayladığı sunucuya gider (Yjs, ayrıntı [[sync-deploy]]); yurt dışı aktarım o sunucunun konumuna bağlıdır, kurucu kendi sunucusunu kullanır.
+
+## Test
+`scripts/tests/collab-invite.test.cjs`: gidiş-dönüş, 12 saldırgan davet, ws:// reddi, arayüzde otomatik uygulama yok, 8 dil.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[sync-deploy]] · [[settings]] · [[i18n]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
+- **Denetleyen testler:** `collab-invite.test.cjs`
+- **İzlediği kod:** `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]]
+- **Son sürümler (tahmini):** [[v1.25.0]] · [[v1.24.0]] · [[v1.4.2]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

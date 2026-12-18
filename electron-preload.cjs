@@ -123,6 +123,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
     stop: () => ipcRenderer.invoke('nb:stop'),
     status: () => ipcRenderer.invoke('nb:status')
   },
+  templates: {
+    list: () => ipcRenderer.invoke('tpl:list'),
+    create: (id, name) => ipcRenderer.invoke('tpl:create', String(id), String(name))
+  },
   httpClient: {
     send: (req) => ipcRenderer.invoke('http:send', req)
   },
@@ -216,6 +220,13 @@ contextBridge.exposeInMainWorld('electronAPI', {
     commitMessageCancel: () => ipcRenderer.invoke('ai:commitMessageCancel'),
     searchExpand: (query) => ipcRenderer.invoke('ai:searchExpand', query),
     searchExpandCancel: () => ipcRenderer.invoke('ai:searchExpandCancel'),
+    runs: () => ipcRenderer.invoke('ai:runs'),
+    runsClear: () => ipcRenderer.invoke('ai:runsClear'),
+    onRuns: (callback) => {
+      const listener = (_event, data) => callback(data);
+      ipcRenderer.on('ai:runs', listener);
+      return () => ipcRenderer.removeListener('ai:runs', listener);
+    },
     onEvent: (callback) => {
       const listener = (_event, data) => callback(data);
       ipcRenderer.on('ai:event', listener);

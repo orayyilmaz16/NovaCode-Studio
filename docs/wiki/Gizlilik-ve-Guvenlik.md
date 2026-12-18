@@ -42,3 +42,7 @@ Açığı herkese açık issue'da yazma; depodaki `SECURITY.md` kanalını kulla
 ---
 🌐 [English](Privacy-and-Security)
 <!-- vault:lang:end -->
+
+## Ortak çalışma daveti ve ajan panosu
+- Davet bağlantısı oda kimliği ve sunucu adresini taşır, **belirteci taşımaz**. Başkasından gelen davet sunucu ayarını ancak sunucu adını görüp onaylarsan değiştirir (ortak düzenlemede dosya içeriği o sunucuya gider).
+- Ajan panosu istemlerini ve dosya içeriğini tutmaz; yalnız etiket, durum ve göreli dosya yolları bellekte durur.

@@ -139,6 +139,16 @@ const hasPython = ['python', 'python3', 'py'].some((c) => { try { return spawnSy
       if (txt) { ok(/HTTP 200/.test(txt) && /"merhaba": "dünya"/.test(txt), 'yanıt gövdesi JSON girintili ve doğru', txt.slice(0, 200)); }
       else console.log('     (yanıt metni Monaco modelinden okunamadı; ekran görüntüsüne bak)');
     }
+    // Şablondan yeni proje penceresi: açılır, beş şablon var, geçersiz ad hata verir (yerel diyalog açılmaz)
+    await ev(`window.dispatchEvent(new CustomEvent('nova:new-project')); true`);
+    ok(await waitFor(`!!document.querySelector('[role="dialog"] [role="radiogroup"]')`, 15000), 'şablon penceresi açıldı');
+    ok((await ev(`document.querySelectorAll('[role="dialog"] [role="radio"]').length`)) === 5, 'beş şablon listelendi');
+    ok((await ev(`document.querySelector('[role="dialog"] button.bg-indigo-500').disabled`)) === true, 'ad boşken "Oluştur" kapalı');
+    await ev(`(() => { const i = document.getElementById('tpl-name'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, '../kotu'); i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+    ok((await ev(`document.querySelector('[role="dialog"] button.bg-indigo-500').disabled`)) === true, 'geçersiz ad ("../kotu") reddedildi, düğme kapalı');
+    await shot('04-yeni-proje');
+    await ev(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true`);
+    ok(await waitFor(`!document.querySelector('[role="dialog"] [role="radiogroup"]')`, 8000), 'Esc ile pencere kapandı');
     ws.close();
   } finally { cleanup(); }
   console.log(fails ? `\n${fails} canlı denetim BAŞARISIZ (ekran görüntüleri: ${outDir})` : `\nCanlı denetimler geçti (ekran görüntüleri: ${outDir})`);

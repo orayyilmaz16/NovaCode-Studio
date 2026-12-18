@@ -409,6 +409,7 @@ function registerDeferredModules() {
   testrunModule.register({ ipcMain, getWindow: () => mainWindow, getRoot: () => workspaceRoot, isTrusted: () => trustModule.isTrusted(workspaceRoot) });
   debugModule = require('./electron/dev/debug.cjs');
   debugModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
+  require('./electron/workspace/templates.cjs').register({ ipcMain, dialog: require('electron').dialog, getWindow: () => mainWindow, openWorkspace: fsIpc.openWorkspace }); // başlangıç şablonları (docs/brain/actions/templates.md)
   require('./electron/workspace/sqlite.cjs').register({ ipcMain, isAllowed: fsIpc.isAllowedFile }); // SQLite görüntüleyici (docs/brain/actions/sqlite-viewer.md)
   require('./electron/dev/notebook-kernel.cjs').register({ ipcMain, getRoot: () => workspaceRoot, isTrusted: () => trustModule.isTrusted(workspaceRoot) }); // .ipynb çekirdeği (docs/brain/actions/notebook.md)
   require('./electron/dev/http-client.cjs').register({ ipcMain }); // .http istemcisi (docs/brain/actions/http-client.md)

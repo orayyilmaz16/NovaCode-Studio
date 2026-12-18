@@ -39,7 +39,8 @@ import { McpSettings } from './McpSettings';
 const KeybindingsEditor = lazy(() => import('./KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
 import { BUILTIN_THEMES, extThemeName, listExtThemes, uninstallExt, useActiveEditorTheme, useExtensions, setMonacoForExtensions } from '../services/extensionsService';
 import { saveCollabToken, useCollabToken } from '../services/useCollabToken';
-import { getCollabRoomId, regenerateCollabRoomId, setCollabRoomId } from '../services/collabRoom';
+import { buildCollabInvite, getCollabRoomId, parseCollabInvite, regenerateCollabRoomId, setCollabRoomId, type CollabInvite } from '../services/collabRoom';
+import '../i18n/uiTextCollabInvite';
 import { grantTrust, restrictTrust, useTrust } from '../services/trustService';
 import { TrustAccess } from './TrustDialog';
 import { defineNovaThemes } from '../services/editorTheme';
@@ -670,6 +671,58 @@ const TrustSettings: React.FC = () => {
 };
 
 // ---------- Ortak düzenleme oda kimliği (S-14): yerel yol sunucuya gitmez, kimlik yerelde tutulur ----------
+// Davet: oda kimliği + sunucu adresi tek satırda paylaşılır; belirteç davete girmez. Katılmadan önce sunucu adı gösterilip onay istenir.
+const InviteField: React.FC = () => {
+  const { set } = useSettingsActions();
+  const collabUrl = String(useSettingValue('collabUrl'));
+  const [root, setRoot] = useState<string | null>(null);
+  const [text, setText] = useState('');
+  const [pending, setPending] = useState<CollabInvite | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  useEffect(() => {
+    let live = true;
+    void (async () => { const r = (await window.electronAPI?.trust?.status())?.root ?? ''; if (live) setRoot(r); })();
+    return () => { live = false; };
+  }, []);
+  const none = !root;
+  const copy = async () => {
+    const invite = buildCollabInvite(getCollabRoomId(root ?? ''), collabUrl);
+    if (!invite) { setMsg({ ok: false, text: tk('ciNeedServer') }); return; }
+    try { await navigator.clipboard.writeText(invite); setMsg({ ok: true, text: tk('ciCopied') }); } catch { setMsg({ ok: false, text: invite }); }
+  };
+  const check = (v: string) => {
+    setText(v); setMsg(null);
+    if (!v.trim()) { setPending(null); return; }
+    const p = parseCollabInvite(v);
+    setPending(p);
+    if (!p) setMsg({ ok: false, text: tk('ciInvalid') });
+  };
+  const join = () => {
+    if (!pending || !root) return;
+    setCollabRoomId(root, pending.roomId);
+    set('collabUrl', pending.server);
+    setPending(null); setText('');
+    setMsg({ ok: true, text: tk('ciJoined') });
+  };
+  return (
+    <div className="flex flex-col gap-2 py-3 border-b border-nv-border/70">
+      <div className="flex flex-wrap items-center gap-2">
+        <button disabled={none} onClick={() => void copy()}
+          className="h-7 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[12px] transition-colors disabled:opacity-50">{tk('ciCopy')}</button>
+        <input aria-label={tk('ciPaste')} placeholder={tk('ciPaste')} value={text} disabled={none} onChange={(e) => check(e.target.value)}
+          maxLength={600} spellCheck={false} autoComplete="off" dir="ltr" className={`${field} w-[320px] max-w-full font-mono`} />
+      </div>
+      {pending && (
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-[12px] text-amber-300 max-w-[520px] leading-relaxed">{tk('ciConfirm').replace('{host}', pending.host)}</p>
+          <button onClick={join} className="h-7 px-3 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[12px] transition-colors">{tk('ciJoin')}</button>
+        </div>
+      )}
+      {msg && <p role={msg.ok ? 'status' : 'alert'} className={`text-[12px] break-all ${msg.ok ? 'text-emerald-400' : 'text-rose-400'}`}>{msg.text}</p>}
+    </div>
+  );
+};
+
 const RoomIdField: React.FC = () => {
   const [root, setRoot] = useState<string | null>(null);
   const [value, setValue] = useState('');
@@ -979,6 +1032,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                   <>
                     <TokenField />
                     <RoomIdField />
+                    <InviteField />
                     {collabUrl && !/^(wss:\/\/|ws:\/\/(localhost|127\.0\.0\.1)[:/])/.test(collabUrl.trim()) && (
                       <p className="mt-2 text-[12px] text-rose-400">{t('setCollabUrlInvalid')}</p>
                     )}

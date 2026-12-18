@@ -117,3 +117,36 @@ export function collabProtocols(token: string, githubProof = ''): string[] {
   if (githubProof) out.push(githubProof); // GitHub oturum kanıtı: ana süreçten gelir, saklanmaz
   return out;
 }
+
+// ---- Davet: oda kimliği + sunucu adresi tek satırlık metin olur. BELİRTEÇ (token) davete ASLA girmez: ayrı kanaldan paylaşılır. ----
+// Biçim: nova-collab://join?v=1&room=<kimlik>&server=<wss adresi>. Davet yalnız ayrıştırılır; sunucu ayarı kullanıcı onayı olmadan değişmez.
+const ROOM_OK = /^[A-Za-z0-9-]{8,128}$/;
+const SERVER_OK = /^(wss:\/\/[a-z0-9.-]+(:\d{1,5})?(\/[A-Za-z0-9._~\/-]*)?|ws:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?(\/[A-Za-z0-9._~\/-]*)?)$/i;
+
+export function isValidCollabServer(url: string): boolean {
+  return typeof url === 'string' && url.length <= 200 && SERVER_OK.test(url.trim());
+}
+
+export function buildCollabInvite(roomId: string, serverUrl: string): string | null {
+  const room = String(roomId || '').trim();
+  const server = String(serverUrl || '').trim().replace(/\/+$/, '');
+  if (!ROOM_OK.test(room) || !isValidCollabServer(server)) return null;
+  return `nova-collab://join?v=1&room=${encodeURIComponent(room)}&server=${encodeURIComponent(server)}`;
+}
+
+export interface CollabInvite { roomId: string; server: string; host: string }
+
+/** Daveti doğrular; geçersizse null. Ek parametre (token, parola, kullanıcı bilgisi) içeren davet reddedilir. */
+export function parseCollabInvite(text: string): CollabInvite | null {
+  const raw = String(text || '').trim();
+  if (raw.length > 600 || !raw.startsWith('nova-collab://join?')) return null;
+  let q: URLSearchParams;
+  try { q = new URLSearchParams(raw.slice('nova-collab://join?'.length)); } catch { return null; }
+  const keys = [...q.keys()];
+  if (keys.length !== 3 || !['v', 'room', 'server'].every((k) => keys.includes(k)) || q.get('v') !== '1') return null;
+  const roomId = q.get('room') || '';
+  const server = (q.get('server') || '').trim().replace(/\/+$/, '');
+  if (!ROOM_OK.test(roomId) || !isValidCollabServer(server) || /@/.test(server)) return null;
+  const host = server.replace(/^wss?:\/\//i, '').split('/')[0];
+  return { roomId, server, host };
+}

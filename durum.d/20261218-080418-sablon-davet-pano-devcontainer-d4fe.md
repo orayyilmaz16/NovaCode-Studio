@@ -1,0 +1,1 @@
+- 18.12.2026: Şablonlar, ortak çalışma daveti, ajan panosu ve Dev Container eklendi (dar kapsam, güvenlik öncelikli). Açık: Dev Container tam uzaktan geliştirme (sunucu ajanı) yapılmadı; ajan panosunda kilit yok yalnız uyarı; şablon sayısı 5. <!-- alan: templates -->

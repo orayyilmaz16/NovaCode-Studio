@@ -50,3 +50,9 @@ Başlıktaki düzen düğmesi (veya Görünüm menüsü ve komut paleti) VS Code
 ---
 🌐 [English](Editor-and-Explorer)
 <!-- vault:lang:end -->
+
+## Şablondan yeni proje
+**Dosya → Şablondan yeni proje…** (ya da komut paleti): web sayfası, Node.js, Python, REST (.http) veya Python defteri şablonunu seç, proje adını yaz; üst klasörü sistem penceresinden seçersin. Var olan bir klasörün üzerine **asla yazılmaz**. Komut çalışmaz, ağa çıkılmaz.
+
+## Dev Container
+Komut paletinden **Dev Container yapılandırması oluştur**, sonra **Terminali Dev Container'da aç**. Docker kurulu olmalı. Yalnız hazır `image` ve portlar okunur; kapsayıcı ayrıcalıksız çalışır, yalnız çalışma klasörün bağlanır, yalnız güvendiğin klasörde ve komutu onaylayınca açılır.
