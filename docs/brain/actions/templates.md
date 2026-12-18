@@ -4,7 +4,7 @@ purpose: Başlangıç şablonları: seçilen üst klasörün altında yeni proje
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, explorer, http-client, notebook, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
 watches: [electron/workspace/templates.cjs, src/components/NewProjectDialog.tsx, src/i18n/uiTextTemplates.ts]
-enforcedBy: [scripts/tests/templates.test.cjs]
+enforcedBy: [scripts/tests/templates.test.cjs, scripts/tests/template-fresh.test.cjs]
 triggers: ["şablon", "template", "yeni proje", "new project", "başlangıç"]
 type: aksiyon
 ---
@@ -33,10 +33,12 @@ Veri yalnız yerel dosya sistemine yazılır; hiçbir şey gönderilmez ve anali
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[explorer]] · [[http-client]] · [[notebook]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `templates.test.cjs`
+- **Denetleyen testler:** `templates.test.cjs`, `template-fresh.test.cjs`
 - **İzlediği kod:** `electron/workspace/templates.cjs`, `src/components/NewProjectDialog.tsx`, `src/i18n/uiTextTemplates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261218-090211-react-flask-vault-3756|18.12.2026 · react-flask-vault]]: App.tsx dosya oluşturma/silme ve paneller (önce davranış testi); analitik ENDPOINT alan a… · [[20261218-080418-sablon-davet-pano-devcontainer-d4fe|18.12.2026 · sablon-davet-pano-devcontainer]]: Dev Container tam uzaktan geliştirme (sunucu ajanı) yapılmadı; ajan panosunda kilit yok y…
-- **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco ayıklanm…]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon güncell…]] · [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco ayıklanm…]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]]
 - **Son sürümler (tahmini):** [[v1.30.0]] · [[v1.16.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Şablon güncelliği (18.12.2026)
+`scripts/template-fresh.mjs` + `.github/workflows/template-fresh.yml` (haftalık, pazartesi): react şablonunun npm aralıkları `npm view`, flask'ın `requirements.txt` aralığı `pip index versions` ile sorulur; karşılayan yayımlanmış sürüm yoksa iş kırmızı olur ve "CI hata bildirimi" tek issue açar. Betikte URL yoktur (egress envanteri değişmez); depo içeriği ve kişisel veri gönderilmez, yalnız paket adı + aralık sorulur. Aralık/ayrıştırma saftır: `template-fresh.test.cjs`. Yerel çalıştırmada sanal ortamda pip yoksa Flask satırı "sürüm listesi alınamadı" der (CI'da python3 pip ile gelir).

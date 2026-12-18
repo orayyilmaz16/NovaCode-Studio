@@ -367,7 +367,7 @@
 |---|---|
 | `scripts/a11y-scan.cjs` | 121 |
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 284 |
+| `scripts/audit-scan.mjs` | 289 |
 | `scripts/auto-commit-lib.mjs` | 100 |
 | `scripts/auto-commit.mjs` | 267 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -412,16 +412,18 @@
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
 | `scripts/sync-main.mjs` | 212 |
+| `scripts/template-fresh.mjs` | 88 |
 | `scripts/top-docs.mjs` | 156 |
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
-| `scripts/vault-lib.mjs` | 235 |
+| `scripts/vault-lib.mjs` | 249 |
 | `scripts/vault.mjs` | 784 |
 
 ### Testler
 | Dosya | Satır |
 |---|---|
+| `scripts/tests/accept-review.test.cjs` | 23 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
 | `scripts/tests/agent-window.test.cjs` | 177 |
@@ -541,6 +543,7 @@
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver-github.test.cjs` | 157 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
+| `scripts/tests/template-fresh.test.cjs` | 27 |
 | `scripts/tests/templates.test.cjs` | 91 |
 | `scripts/tests/term.test.cjs` | 74 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
@@ -784,6 +787,7 @@
 | `.github/workflows/runtime-watch.yml` | Electron, Chromium ve Node.js izleyici | `watch` (Yeni Electron varsa yükselt ve tara) |
 | `.github/workflows/security.yml` | Güvenlik Taraması | `codeql` (CodeQL), `secrets` (Gizli anahtar taraması (gitleaks)), `dependency-review` (Bağımlılık incelemesi), `audit-scan` (Sürekli denetim raporu), `audit-weekly` (Haftalık npm audit), `osv-scanner` (Açık taraması (OSV, package-lock)), `osv-scanner-pr` (Açık taraması (OSV, PR farkı)), `semgrep` (Statik kod taraması (Semgrep)) |
 | `.github/workflows/sprint-cadence.yml` | Sprint otomasyonu (haftalık) | `cadence` (Sprint takvimi ve devir) |
+| `.github/workflows/template-fresh.yml` | Şablon güncelliği | `fresh` (Şablon aralıklarını doğrula) |
 | `.github/workflows/wiki-sync.yml` | Wiki yayınla | `publish` (Wiki deposuna aynala) |
 
 ## Md haritası

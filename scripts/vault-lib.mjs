@@ -233,3 +233,17 @@ export function actionMatcher(actions, corpus, { limit = 3, maxShare = 0.35 } = 
   fn.skipped = skip;
   return fn;
 }
+
+/** Kabul edilmiş (elle incelenmiş) kayıtlardan yeniden inceleme zamanı gelenler. Girdi: [{ label, on: "GG.AA.YYYY" }]; tarihi okunamayan kayıt da "geçersiz" sayılıp döner. */
+export const ACCEPT_REVIEW_DAYS = 180;
+export function dueForReview(entries, now = new Date(), days = ACCEPT_REVIEW_DAYS) {
+  const out = [];
+  for (const e of entries) {
+    const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(e.on || ""));
+    if (!m) { out.push({ label: e.label, on: e.on ?? "", age: null }); continue; }
+    const t = Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+    const age = Math.floor((now.getTime() - t) / 86400000);
+    if (!Number.isFinite(age) || age > days) out.push({ label: e.label, on: e.on, age });
+  }
+  return out;
+}

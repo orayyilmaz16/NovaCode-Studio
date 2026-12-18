@@ -1,1 +1,1 @@
-- 18.12.2026: fileOps.ts servisi + file-ops testi, Electron 45.8.2, live-check CodeLens kararsızlığı giderildi. Açık: App.tsx panel dilimleri (ayrı oturum, önce test); analitik ENDPOINT alan adı bekliyor. <!-- alan: explorer -->
+- 18.12.2026: fileOps.ts servisi + file-ops testi, Electron 45.8.2, live-check CodeLens kararsızlığı giderildi. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: explorer -->

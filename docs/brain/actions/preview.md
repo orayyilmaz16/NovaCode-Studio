@@ -38,7 +38,6 @@ Bağlantı açma yalnız gerçek tıklamadan (`isTrusted`), 1,5 sn hız sınırl
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `preview-csp.test.cjs`
 - **İzlediği kod:** `src/components/Preview.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261217-104835-http-mermaid-892d|17.12.2026 · http-mermaid]]: kurulum boyutu ölçülmeli (electron:build), CodeLens canlı doğrulanmalı
 - **İlgili kararlar (tahmini):** [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
 - **Son sürümler (tahmini):** [[v1.23.0]] · [[v1.17.0]] · [[v1.5.0]]
 - **Harita:** [[MAP]]

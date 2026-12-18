@@ -58,7 +58,6 @@ Sağlık izleme: [[monitoring]]. Güvenlik denetimi: [[actions/audit|audit]].
 - **İlgili notlar:** [[server/deploy/README|server/deploy/README]]
 - **Denetleyen testler:** `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`
 - **İzlediği kod:** `server/sync-server.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]]: analitik ENDPOINT (kurucu alan adı).
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + Caddy, sslip.io)|27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + …]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/…]]
 - **Son sürümler (tahmini):** [[v1.9.2]]
 - **Harita:** [[MAP]]

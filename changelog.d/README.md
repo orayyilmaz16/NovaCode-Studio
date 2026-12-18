@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261218-190429-kabul-sablon-denetim-9eab|improve · Denetim]] → [[templates]] · [[docs/brain/actions/audit|audit]] · [[qa-agile]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

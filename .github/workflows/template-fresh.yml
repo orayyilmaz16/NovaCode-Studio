@@ -1,0 +1,31 @@
+name: Şablon güncelliği
+
+# Yeni proje şablonlarındaki (React + Vite, Flask) bağımlılık aralıklarının hâlâ yayımlanmış bir sürümle karşılandığını haftada bir doğrular.
+# Kırık aralık işi kırmızı yapar: "CI hata bildirimi" iş akışı tek bir issue açar. Depo içeriği/kişisel veri gönderilmez; yalnız paket adı + aralık sorulur.
+# Kural: docs/brain/actions/templates.md
+on:
+  schedule:
+    - cron: "29 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: template-fresh
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  fresh:
+    name: Şablon aralıklarını doğrula
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: Aralıkları dene
+        run: node scripts/template-fresh.mjs

@@ -33,3 +33,6 @@ Panoda istem, yanıt veya dosya İÇERİĞİ yoktur; yalnız etiket, durum, adı
 - **Son sürümler (tahmini):** [[v1.30.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Karar: geçmiş diske yazılmaz, okuma kilidi yok (18.12.2026)
+Pano süre (`mm:ss`) ve biten koşuları (son 20) zaten gösterir, ama yalnız bellekte. Diske kalıcı geçmiş KASITLI eklenmedi: etiket sohbet başlığından türer (kullanıcı metni olabilir), kalıcılık yeni bir kişisel veri deposu ve saklama süresi sorusu açar; getirisi düşük. İhtiyaç doğarsa önce saklama süresi ve silme düğmesi tasarlanır. Okuma kilidi de eklenmedi: okuma zararsızdır, gerçek çakışma yazmadır (yazma kilidi var).
