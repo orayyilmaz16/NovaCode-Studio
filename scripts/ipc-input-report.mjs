@@ -10,7 +10,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SIGNS = /\b(isValidPath|createGuards|guards?\.|relInside|realpathNearest|resolveIn\w*|safeHttpsUrl|typeof\s|Array\.isArray|Number\.(?:isFinite|isInteger)|instanceof|validate\w*|assert\w*|sanitize\w*|allow\w*|\.has\(|\.test\(|new URL\(|safeId|clamp\w*|Math\.(?:min|max)\()/;
+const SIGNS = /\b(isValidPath|createGuards|guards?\.|relInside|realpathNearest|resolveIn\w*|safeHttpsUrl|typeof\s|Array\.isArray|Number\.(?:isFinite|isInteger)|instanceof|validate\w*|assert\w*|sanitize\w*|allow\w*|\.has\(|\.test\(|new URL\(|safeId|clamp\w*|Math\.(?:min|max)\(|branchOk|refOk|tagOk|safeRelPaths|applyCommit|fromMain\(|guard\(e\b|\bid\(\w+\)|=== (?:true|false)|String\([^)]*\)\.slice\()/;
 const PATH_SIGNS = /\b(isValidPath|guards?\b|guard\(|writable\(|readable\(|safeRelPaths|cleanPosix|safeRel\w*|relInside|realpathNearest|resolveIn\w*|assertInside|insideRoot|checkPath|inWorkspace|isRemote|\.startsWith\()/;
 const PATHY = /^(?:p|path|paths?|file|files|filePath|dir|dirPath|folder|folderPath|cwd|root|rootPath|rel|relPath)$/i;
 
@@ -34,6 +34,17 @@ export function classify(text, file = "?") {
   return out;
 }
 
+/** Saf: incelenmiş listede olmayan işaretsiz işleyiciler (bekleyenler) ve listede olup artık var olmayan kanallar (bayat). */
+export function pending(noCheck, allRows, reviewed) {
+  const known = new Set(Object.keys(reviewed).filter((k) => !k.startsWith("_")));
+  const exist = new Set(allRows.map((r) => r.channel));
+  return { pending: noCheck.filter((r) => !known.has(r.channel)), stale: [...known].filter((k) => !exist.has(k)) };
+}
+
+function loadReviewed() {
+  try { return JSON.parse(readFileSync(join(ROOT, "scripts", "ipc-reviewed.json"), "utf8")); } catch { return {}; }
+}
+
 function walk(dir, out = []) {
   for (const e of readdirSync(join(ROOT, dir))) {
     const rel = `${dir}/${e}`;
@@ -47,9 +58,12 @@ function main() {
   const files = [...readdirSync(ROOT).filter((f) => /^electron-(?!preload).*\.cjs$/.test(f)), ...walk("electron")];
   const rows = files.flatMap((f) => classify(readFileSync(join(ROOT, f), "utf8"), f));
   const withArgs = rows.filter((r) => r.args.length);
-  const noCheck = withArgs.filter((r) => r.validated === false);
+  const noCheckAll = withArgs.filter((r) => r.validated === false);
+  const reviewed = loadReviewed();
+  const { pending: noCheck, stale } = pending(noCheckAll, rows, reviewed);
   const pathNo = withArgs.filter((r) => r.pathChecked === false);
   if (process.argv.includes("--json")) { console.log(JSON.stringify({ toplam: rows.length, argumanli: withArgs.length, doğrulamasız: noCheck, yolDoğrulamasız: pathNo }, null, 2)); return; }
+  console.log(`İnceleme: ${noCheckAll.length - noCheck.length} işleyici elle incelenmiş (scripts/ipc-reviewed.json)${stale.length ? `, bayat kayıt: ${stale.join(", ")}` : ""}`);
   console.log(`IPC işleyici: ${rows.length}; argüman alan: ${withArgs.length}; gövdede hiç doğrulama işareti olmayan: ${noCheck.length}; yol adlı argüman alıp yol doğrulayıcısı görünmeyen: ${pathNo.length}`);
   const show = (title, list) => { if (!list.length) return; console.log(`\n${title}`); for (const r of list) console.log(`  ${r.channel.padEnd(34)} ${r.file}:${r.line}  (${r.args.join(", ")})`); };
   show("Yol adlı argüman, yol doğrulayıcısı görünmüyor (önce bunlara bak):", pathNo);

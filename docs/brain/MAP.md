@@ -26,6 +26,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261218-085124-optimizasyon-turu-b832|18.12.2026 · optimizasyon-turu]]: Monaco kullanılmayan dil paketlerini ayıklama (kurulum boyutu) ölçülmedi; analitik ENDPOINT alan adı bekliyor. → [[testing]]
 - [[20261218-083913-docker-dogrulama-stash-91a5|18.12.2026 · docker-dogrulama-stash]]: App.tsx'te dosya oluşturma/silme ve paneller içeride (yüksek bağlaşım, ayrı oturumda). → [[devcontainer]]
 - [[20261218-083315-olculu-turu-5c5f|18.12.2026 · olculu-turu]]: Docker kapalı olduğundan Dev Container gerçek kapsayıcıda denenmedi; 8 eski nova-auto-carry stash'i kaynak kod içerdiği için silinmedi (kullanıcı kararı); App.tsx'te dosya oluşturma/silme ve paneller hâlâ içeride. → [[performance]]
 - [[20261218-080418-sablon-davet-pano-devcontainer-d4fe|18.12.2026 · sablon-davet-pano-devcontainer]]: Dev Container tam uzaktan geliştirme (sunucu ajanı) yapılmadı; ajan panosunda kilit yok yalnız uyarı; şablon sayısı 5. → [[templates]]
