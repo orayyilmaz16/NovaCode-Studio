@@ -51,7 +51,7 @@ The layout button in the title bar (or the View menu and command palette) opens 
 <!-- vault:lang:end -->
 
 ## New project from template
-**File → New project from template…** (or the command palette): pick a web page, Node.js, Python, REST (.http) or Python notebook template and type a project name; you choose the parent folder in the system dialog. An existing folder is **never overwritten**. No commands run and no network is used.
+**File → New project from template…** (or the command palette): pick a web page, Node.js, Python, REST (.http), Python notebook, Node API, Markdown notes, React + Vite or Flask template (for React and Flask you run `npm install` / `pip install` yourself in your terminal) and type a project name; you choose the parent folder in the system dialog. An existing folder is **never overwritten**. No commands run and no network is used.
 
 ## Dev Container
 From the command palette run **Create Dev Container configuration**, then **Open terminal in Dev Container**. Docker must be installed. Only a prebuilt `image` and ports are read; the container runs unprivileged, mounts only your workspace, and starts only in a folder you trust after you confirm the command.

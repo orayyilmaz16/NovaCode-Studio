@@ -4,7 +4,7 @@ purpose: Her istem ve değişiklikte proje beyninin otomatik güncel tutulması 
 reads: [CLAUDE, AGENT, BRAIN, brain-maintenance]
 writes: [DECISIONS, AGENT, LOG, PROJECT]
 watches: [scripts/doc-sync.mjs, scripts/draft-notes.mjs]
-enforcedBy: [scripts/tests/docsync.test.cjs]
+enforcedBy: [scripts/tests/docsync.test.cjs, scripts/tests/open-items.test.cjs]
 triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon", "kural"]
 type: aksiyon
 ---
@@ -68,7 +68,7 @@ Devir notlarındaki `Açık: …` maddeleri elle "yok"a çevriliyordu; bu yüzde
 
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[BRAIN]] · [[brain-maintenance]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]] · [[LOG]] · [[PROJECT]]
-- **Denetleyen testler:** `docsync.test.cjs`
+- **Denetleyen testler:** `docsync.test.cjs`, `open-items.test.cjs`
 - **İzlediği kod:** `scripts/doc-sync.mjs`, `scripts/draft-notes.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: analitik ENDPOINT için kurucu alan adı gerekli (14.12.2026: eski-02/03 zaten kapalıydı, e…
 - **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[DECISIONS#16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC…]] · [[DECISIONS#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki belge y…]] · [[karar-2026-12#03.12.2026 — Üst belgeler tutarlılık denetimiyle bağlandı|03.12.2026 — Üst belgeler tutarlılık denetimiyle bağlan…]] · [[karar-2026-11#17.11.2026 (Sürümleme otomasyonu ve main koruması)|17.11.2026 (Sürümleme otomasyonu ve main koruması)]]

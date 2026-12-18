@@ -4,7 +4,7 @@ purpose: IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliği
 reads: [CLAUDE, AGENT, PROJECT, SECURITY]
 writes: [DECISIONS, CHANGELOG]
 watches: [electron/security/, electron-main.cjs, electron-preload.cjs, scripts/egress-scan.mjs, scripts/doc-secrets.mjs]
-enforcedBy: [scripts/tests/external-url.test.cjs, scripts/tests/electron-hardening.test.cjs, scripts/tests/ipc-guard.test.cjs, scripts/tests/ipc-contract.test.cjs, scripts/tests/netguard.test.cjs, scripts/tests/paths.test.cjs, scripts/tests/secrets.test.cjs, scripts/tests/trust.test.cjs, scripts/tests/trust-dialog.test.cjs, scripts/tests/preload.test.cjs, scripts/tests/electron-misc.test.cjs, scripts/tests/egress.test.cjs, scripts/tests/doc-secrets.test.cjs]
+enforcedBy: [scripts/tests/external-url.test.cjs, scripts/tests/electron-hardening.test.cjs, scripts/tests/ipc-guard.test.cjs, scripts/tests/ipc-contract.test.cjs, scripts/tests/netguard.test.cjs, scripts/tests/paths.test.cjs, scripts/tests/secrets.test.cjs, scripts/tests/trust.test.cjs, scripts/tests/trust-dialog.test.cjs, scripts/tests/preload.test.cjs, scripts/tests/electron-misc.test.cjs, scripts/tests/egress.test.cjs, scripts/tests/doc-secrets.test.cjs, scripts/tests/ipc-input-report.test.cjs]
 triggers: ["ipc", "güvenlik", "kvkk", "token", "kişisel veri", "3. parti"]
 type: aksiyon
 ---
@@ -97,7 +97,7 @@ IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan
 - **Yazar:** [[DECISIONS]] · [[CHANGELOG]]
 - **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
 - **Ayrıntı notları:** [[security-denetim-gecmisi]] · [[security-dis-istekler]]
-- **Denetleyen testler:** `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`
+- **Denetleyen testler:** `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs`
 - **İzlediği kod:** `electron/security/`, `electron-main.cjs`, `electron-preload.cjs`, `scripts/egress-scan.mjs`, `scripts/doc-secrets.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]]: eski-00 (gerçek GitHub belirteci) ve eski-01 (hesap sorgusu) kullanıcı girdisi gerektirir…
 - **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]] · [[DECISIONS#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]] · [[karar-2026-11#28.11.2026 (GitHub oturumu yenileme token'ı)|28.11.2026 (GitHub oturumu: yenileme token'ı)]]

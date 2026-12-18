@@ -81,6 +81,27 @@ const TEMPLATES = [
       'notes/first.md': '# First note\n\n- [ ] Write something\n',
     },
   },
+  {
+    id: 'react',
+    files: {
+      'package.json': '{\n  "name": "{{name}}",\n  "private": true,\n  "type": "module",\n  "scripts": { "dev": "vite", "build": "vite build" },\n  "dependencies": { "react": "^19.3.1", "react-dom": "^19.3.1" },\n  "devDependencies": { "@vitejs/plugin-react": "^6.3.1", "vite": "^8.4.4" }\n}\n',
+      'vite.config.js': "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({ plugins: [react()], server: { host: '127.0.0.1' } });\n",
+      'index.html': '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1" />\n  <title>{{name}}</title>\n</head>\n<body>\n  <div id="root"></div>\n  <script type="module" src="/src/main.jsx"></script>\n</body>\n</html>\n',
+      'src/main.jsx': "import { createRoot } from 'react-dom/client';\nimport App from './App.jsx';\n\ncreateRoot(document.getElementById('root')).render(<App />);\n",
+      'src/App.jsx': "import { useState } from 'react';\n\nexport default function App() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>Clicked {n} times</button>;\n}\n",
+      '.gitignore': 'node_modules\ndist\n',
+      'README.md': '# {{name}}\n\nReact + Vite starter. Run `npm install`, then `npm run dev` (serves on 127.0.0.1 only).\n',
+    },
+  },
+  {
+    id: 'flask',
+    files: {
+      'requirements.txt': 'Flask>=3.1,<4\n',
+      'app.py': "from flask import Flask, jsonify\n\napp = Flask(__name__)\n\n\n@app.get('/')\ndef index():\n    return jsonify(message='Hello from {{name}}')\n\n\nif __name__ == '__main__':\n    # Only listens on this machine.\n    app.run(host='127.0.0.1', port=5000)\n",
+      '.gitignore': '.venv\n__pycache__\n',
+      'README.md': '# {{name}}\n\nFlask starter. Create a venv, `pip install -r requirements.txt`, then `python app.py` (127.0.0.1:5000 only).\n',
+    },
+  },
 ];
 
 const byId = new Map(TEMPLATES.map((t) => [t.id, t]));

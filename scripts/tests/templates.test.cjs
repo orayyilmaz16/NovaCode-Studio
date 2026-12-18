@@ -40,6 +40,12 @@ const mod = require(path.join(ROOT, 'electron', 'workspace', 'templates.cjs'));
   ok(/127\.0\.0\.1/.test(api) && !/0\.0\.0\.0/.test(api), 'api: yalnız yerel adreste dinler');
   ok(/mermaid/.test(fs.readFileSync(path.join(tmp, 'p-notes', 'README.md'), 'utf8')), 'notes: Mermaid örneği var');
 
+  const rp = JSON.parse(fs.readFileSync(path.join(tmp, 'p-react', 'package.json'), 'utf8'));
+  ok(rp.name === 'demo' && rp.dependencies.react && rp.devDependencies.vite && !/postinstall|preinstall/.test(JSON.stringify(rp.scripts)), 'react: ad yerleşir, yaşam döngüsü betiği yok');
+  ok(/127\.0\.0\.1/.test(fs.readFileSync(path.join(tmp, 'p-react', 'vite.config.js'), 'utf8')), 'react: geliştirme sunucusu yalnız yerel adreste');
+  const fl = fs.readFileSync(path.join(tmp, 'p-flask', 'app.py'), 'utf8');
+  ok(/host='127\.0\.0\.1'/.test(fl) && !/0\.0\.0\.0|debug=True/.test(fl), 'flask: yalnız yerel adreste, debug kapalı');
+
   // 3) Kötü girdiler
   let e1 = null; try { await mod.writeTemplate('yok', path.join(tmp, 'x1'), 'demo'); } catch (e) { e1 = e; }
   ok(e1 && e1.message === 'bad-template' && !fs.existsSync(path.join(tmp, 'x1')), 'bilinmeyen şablon: hiçbir şey oluşmaz');

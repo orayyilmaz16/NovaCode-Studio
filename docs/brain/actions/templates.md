@@ -13,7 +13,7 @@ type: aksiyon
 ## Akış
 - Dosya menüsü ve komut paleti → "Şablondan yeni proje…" (`src/services/newProject.ts` olayı) → `NewProjectDialog` (tembel yüklenir): şablon + proje adı.
 - "Oluştur ve aç": ana süreç işletim sistemi diyaloğuyla ÜST klasörü seçtirir, `üst/ad` klasörünü oluşturur, dosyaları yazar, `fsIpc.openWorkspace` ile açar (son klasörlere yazılır, izleyici kurulur). Yeni klasör güvenilmez başlar: güven penceresi normal akıştan gelir.
-- Şablonlar (7): `web`, `node`, `python`, `http` (.http istemcisi örneği), `notebook` (.ipynb), `api` (bağımlılıksız Node HTTP sunucusu, YALNIZ 127.0.0.1'de dinler), `notes` (Markdown + Mermaid). Hiçbir şablon sürüm sabitli bağımlılık içermez (kurulum yok). İçerik `electron/workspace/templates.cjs` içinde sabittir.
+- Şablonlar (9): `web`, `node`, `python`, `http` (.http istemcisi örneği), `notebook` (.ipynb), `api` (bağımlılıksız Node HTTP sunucusu, YALNIZ 127.0.0.1'de dinler), `notes` (Markdown + Mermaid), `react` (React + Vite, `npm install` gerekir; dev sunucusu yalnız 127.0.0.1; yaşam döngüsü betiği yok), `flask` (tek dosya Flask, `pip install -r requirements.txt`; yalnız 127.0.0.1:5000, debug kapalı). `react` ve `flask` bağımlılık bildirir ama proje oluştururken HİÇBİR kurulum yapılmaz; kurulumu kullanıcı kendi terminalinde çalıştırır (ağ erişimi uygulamadan değil kullanıcının komutundan gelir; KVKK: uygulama veri göndermez). Sürümler depodaki kendi package.json sürümleriyle uyumlu aralıklardır (`^`), Flask `>=3.1,<4`. İçerik `electron/workspace/templates.cjs` içinde sabittir.
 - Kanallar: `tpl:list`, `tpl:create` (preload `templates`).
 
 ## Güvenlik
@@ -35,8 +35,8 @@ Veri yalnız yerel dosya sistemine yazılır; hiçbir şey gönderilmez ve anali
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
 - **Denetleyen testler:** `templates.test.cjs`
 - **İzlediği kod:** `electron/workspace/templates.cjs`, `src/components/NewProjectDialog.tsx`, `src/i18n/uiTextTemplates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261218-080418-sablon-davet-pano-devcontainer-d4fe|18.12.2026 · sablon-davet-pano-devcontainer]]: Dev Container tam uzaktan geliştirme (sunucu ajanı) yapılmadı; ajan panosunda kilit yok y…
-- **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]]
+- **Açık işler:** [[20261218-090211-react-flask-vault-3756|18.12.2026 · react-flask-vault]]: App.tsx dosya oluşturma/silme ve paneller (önce davranış testi); analitik ENDPOINT alan a… · [[20261218-080418-sablon-davet-pano-devcontainer-d4fe|18.12.2026 · sablon-davet-pano-devcontainer]]: Dev Container tam uzaktan geliştirme (sunucu ajanı) yapılmadı; ajan panosunda kilit yok y…
+- **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco ayıklanm…]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]]
 - **Son sürümler (tahmini):** [[v1.16.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

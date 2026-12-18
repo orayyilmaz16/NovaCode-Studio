@@ -4,7 +4,7 @@ purpose: Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma v
 reads: [CLAUDE, AGENT, qa-agile, ci-cd, monitoring, testing, doc-sync, QA]
 writes: [qa-agile, QA, SPRINTS, DECISIONS, AGENT]
 watches: [scripts/auto-commit.mjs, scripts/auto-commit-lib.mjs]
-enforcedBy: [scripts/tests/autopilot.test.cjs, scripts/tests/autocommit.test.cjs, scripts/tests/autocommit-subject.test.cjs, scripts/tests/autofix.test.cjs, scripts/tests/triage.test.cjs]
+enforcedBy: [scripts/tests/autopilot.test.cjs, scripts/tests/autocommit.test.cjs, scripts/tests/autocommit-subject.test.cjs, scripts/tests/autofix.test.cjs, scripts/tests/triage.test.cjs, scripts/tests/pr-summary.test.cjs]
 triggers: ["otomasyon", "autopilot", "workflow", "sprint", "kalite taraması", "qa-sweep", "bot", "proje senkron", "auto-fix"]
 type: aksiyon
 ---
@@ -155,7 +155,7 @@ Secret'lar repoya kod olarak yazılmaz. Değer yapıştırmak için:
 
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[qa-agile]] · [[ci-cd]] · [[monitoring]] · [[testing]] · [[doc-sync]] · [[QA]]
 - **Yazar:** [[qa-agile]] · [[QA]] · [[SPRINTS]] · [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`
+- **Denetleyen testler:** `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs`
 - **İzlediği kod:** `scripts/auto-commit.mjs`, `scripts/auto-commit-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]] · [[karar-2026-11#28.11.2026 (Otopilot zamanlanmış tarama, sprint devri, proje senkronu, mekanik düzeltme)|28.11.2026 (Otopilot: zamanlanmış tarama, sprint devri,…]] · [[karar-2026-11#28.11.2026 (Milestone yapısı sprint ve karar)|28.11.2026 (Milestone yapısı: sprint ve karar)]] · [[karar-2026-11#28.11.2026 (Sprint 1 onayı ve backlog issue'ları)|28.11.2026 (Sprint 1 onayı ve backlog issue'ları)]] · [[karar-2026-11#27.11.2026 — Etiket tamamlayıcı (`release-finalize.yml`); bot PR onayı otomatikleştirilmedi|27.11.2026 — Etiket tamamlayıcı (`release-finalize.yml`…]]
 - **Son sürümler (tahmini):** [[v1.27.3]] · [[v1.26.1]] · [[v1.22.0]]
