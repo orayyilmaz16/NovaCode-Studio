@@ -36,6 +36,10 @@ const mod = require(path.join(ROOT, 'electron', 'workspace', 'templates.cjs'));
   const http = fs.readFileSync(path.join(tmp, 'p-http', 'requests.http'), 'utf8');
   ok(/\{\{host\}\}/.test(http) && /"hello": "demo"/.test(http), 'http: {{host}} korunur, ad yerleşir');
 
+  const api = fs.readFileSync(path.join(tmp, 'p-api', 'server.js'), 'utf8');
+  ok(/127\.0\.0\.1/.test(api) && !/0\.0\.0\.0/.test(api), 'api: yalnız yerel adreste dinler');
+  ok(/mermaid/.test(fs.readFileSync(path.join(tmp, 'p-notes', 'README.md'), 'utf8')), 'notes: Mermaid örneği var');
+
   // 3) Kötü girdiler
   let e1 = null; try { await mod.writeTemplate('yok', path.join(tmp, 'x1'), 'demo'); } catch (e) { e1 = e; }
   ok(e1 && e1.message === 'bad-template' && !fs.existsSync(path.join(tmp, 'x1')), 'bilinmeyen şablon: hiçbir şey oluşmaz');
@@ -72,7 +76,7 @@ const mod = require(path.join(ROOT, 'electron', 'workspace', 'templates.cjs'));
   ok(/'tpl:list'/.test(pre) && /'tpl:create'/.test(pre), 'preload iki kanalı köprüler');
   const i18n = fs.readFileSync(path.join(ROOT, 'src', 'i18n', 'uiTextTemplates.ts'), 'utf8');
   const keys = [...i18n.matchAll(/^  '(\w+)': \{\n    (.+),\n  \},/gm)];
-  ok(keys.length >= 15, 'metin anahtarları var (' + keys.length + ')');
+  ok(keys.length >= 19, 'metin anahtarları var (' + keys.length + ')');
   const miss = keys.filter((m) => !['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp('\\b' + l + ': "').test(m[2]))).map((m) => m[1]);
   ok(miss.length === 0, 'her anahtar 8 dilde', miss.join(','));
 

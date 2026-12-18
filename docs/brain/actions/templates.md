@@ -13,7 +13,7 @@ type: aksiyon
 ## Akış
 - Dosya menüsü ve komut paleti → "Şablondan yeni proje…" (`src/services/newProject.ts` olayı) → `NewProjectDialog` (tembel yüklenir): şablon + proje adı.
 - "Oluştur ve aç": ana süreç işletim sistemi diyaloğuyla ÜST klasörü seçtirir, `üst/ad` klasörünü oluşturur, dosyaları yazar, `fsIpc.openWorkspace` ile açar (son klasörlere yazılır, izleyici kurulur). Yeni klasör güvenilmez başlar: güven penceresi normal akıştan gelir.
-- Şablonlar: `web`, `node`, `python`, `http` (.http istemcisi örneği), `notebook` (.ipynb). İçerik `electron/workspace/templates.cjs` içinde sabittir.
+- Şablonlar (7): `web`, `node`, `python`, `http` (.http istemcisi örneği), `notebook` (.ipynb), `api` (bağımlılıksız Node HTTP sunucusu, YALNIZ 127.0.0.1'de dinler), `notes` (Markdown + Mermaid). Hiçbir şablon sürüm sabitli bağımlılık içermez (kurulum yok). İçerik `electron/workspace/templates.cjs` içinde sabittir.
 - Kanallar: `tpl:list`, `tpl:create` (preload `templates`).
 
 ## Güvenlik

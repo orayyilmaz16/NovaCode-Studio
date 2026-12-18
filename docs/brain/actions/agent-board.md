@@ -13,7 +13,7 @@ type: aksiyon
 ## Akış
 - `ai:run` (ajan kipi) başlayınca `run-board.cjs` kayıt açar; durum `running` → `approval` (onay beklerken) → `done/error/cancelled`. Her araç sonucundan sonra değişen dosyalar (`ctx.changed`) ve adım sayısı panoya işlenir.
 - Ana süreç her değişiklikte `ai:runs` olayını yayınlar (YOKLAMA YOK); Ajanlar penceresinde sağ panelde "Ajan panosu" sekmesi (`AgentBoardPane`) çizer, sekme rozeti çalışan sayısını gösterir. Durdur düğmesi `ai:cancel` kullanır. Bitenler "Bitenleri temizle" ile silinir (en çok 20 tutulur).
-- **Çakışma:** iki çalıştırma aynı dosyaya dokunduysa (en az biri hâlâ çalışırken) iki kartta da sarı uyarı çıkar: biri diğerinin değişikliğini ezebilir. Ajanlar zaten her yazmadan önce dosyayı okur/onay ister; pano görünürlük katar, kilitlemez.
+- **Çakışma:** iki çalıştırma aynı dosyaya dokunduysa (en az biri hâlâ çalışırken) iki kartta da sarı uyarı çıkar: biri diğerinin değişikliğini ezebilir. **Yazma kilidi (18.12.2026):** başka ÇALIŞAN bir ajan bir dosyayı değiştirdiyse, ikinci ajanın o dosyaya yazması araç katmanında reddedilir (`fileLocked` mesajı, 8 dil; model bekleyip başka dosyayla sürer). Sahip ajan bitince/durunca kilit kalkar. Okuma serbesttir.
 - Kanallar: `ai:runs`, `ai:runsClear` (+ olay `ai:runs`). Sohbet başlığı etiket olarak gider (`label`, ≤60 karakter).
 
 ## Gizlilik / KVKK

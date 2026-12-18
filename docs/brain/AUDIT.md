@@ -24,11 +24,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 2625 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2595 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1452 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:104,109,112…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
-| düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:458,460` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:462,464` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/ai/whisper.cjs:30,33,36…(+2)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (5×) |
 | düşük | PERF-SYNC-FS | `electron/app/analytics.cjs:52,69` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/app/crashlog.cjs:87,90` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -86,5 +86,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2625, `src/i18n/uiTextTheme.ts` 1452, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1054, `src/components/FileTree.tsx` 1037, `src/components/AIAssistant.tsx` 968
-- Üretim paketi (dist varsa): toplam JS 9530 KB; en büyük: index-B8ptaxZA.js 380 KB, PtyView-y2mO9L-W.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2595, `src/i18n/uiTextTheme.ts` 1452, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1054, `src/components/FileTree.tsx` 1037, `src/components/AIAssistant.tsx` 968
+- Üretim paketi (dist varsa): toplam JS 9530 KB; en büyük: index-D2EuoY9k.js 380 KB, PtyView-y2mO9L-W.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB

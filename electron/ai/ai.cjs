@@ -62,6 +62,7 @@ const MSG = {
     fr: 'Dans un dossier de confiance, l’agent exécute sans demander les commandes sûres de build/test (npm run build, pytest, etc.). Les scripts du projet peuvent exécuter du code sur ton ordinateur ; n’autorise que les dossiers dont tu connais la source. Le choix est conservé sur cet ordinateur.',
     az: 'Etibarlı qovluqda agent təhlükəsiz build/test əmrlərini (npm run build, pytest və s.) soruşmadan icra edir. Layihədəki skriptlər kompüterində kod işlədə bilər; yalnız mənbəyinə etibar etdiyin qovluqlara icazə ver. Seçim bu kompüterdə saxlanır.'
   },
+  fileLocked: { tr: 'Bu dosya şu anda başka bir ajan ({agent}) tarafından değiştiriliyor; yazma reddedildi. O ajan bitince yeniden dene ya da başka bir dosyayla devam et.', en: 'This file is currently being changed by another agent ({agent}); the write was refused. Retry when that agent finishes, or continue with another file.', de: 'Diese Datei wird gerade von einem anderen Agenten ({agent}) geändert; das Schreiben wurde abgelehnt. Versuche es erneut, wenn er fertig ist, oder arbeite an einer anderen Datei weiter.', ru: 'Этот файл сейчас изменяет другой агент ({agent}); запись отклонена. Повторите, когда он завершит работу, или продолжайте с другим файлом.', ar: 'يقوم وكيل آخر ({agent}) بتعديل هذا الملف حاليًا؛ رُفضت الكتابة. أعد المحاولة بعد انتهائه أو تابع بملف آخر.', es: 'Otro agente ({agent}) está modificando este archivo; se rechazó la escritura. Reintenta cuando termine o continúa con otro archivo.', fr: 'Un autre agent ({agent}) modifie ce fichier ; l\'écriture est refusée. Réessaie quand il aura fini ou continue avec un autre fichier.', az: 'Bu faylı hazırda başqa agent ({agent}) dəyişir; yazma rədd edildi. O bitəndə yenidən cəhd et və ya başqa faylla davam et.' },
   consentTitle: { tr: 'Veriler {host} adresine gönderilecek', en: 'Data will be sent to {host}', de: 'Daten werden an {host} gesendet', ru: 'Данные будут отправлены на {host}', ar: 'ستُرسل البيانات إلى {host}', es: 'Los datos se enviarán a {host}', fr: 'Les données seront envoyées à {host}', az: 'Məlumatlar {host} ünvanına göndəriləcək' },
   consentBody: {
     tr: 'Mesajların, eklediğin kod/dosya bağlamı ve görseller yanıt üretmek için bu harici sağlayıcıya (yurt dışında olabilir) gönderilir. Anahtar ve gizli dosya kalıpları göndermeden önce temizlenir. Reddedersen hiçbir şey gönderilmez. Onay bu bilgisayarda saklanır.',
@@ -250,7 +251,10 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
           if (run.abort.signal.aborted) break;
           emit({ type: 'tool', id: u.id, name: u.name, input: u.name === 'write_file' ? { path: u.input.path, bytes: String(u.input.content || '').length } : u.name === 'edit_lines' ? { path: u.input.path, edits: Array.isArray(u.input.edits) ? u.input.edits.length : 0 } : u.input });
           let out; let isError = false;
-          try { out = await runTool(u.name, u.input, ctx); } catch (err) { out = 'Hata: ' + err.message; isError = true; }
+          // Yazma kilidi: başka bir ajan bu dosyayı bu çalıştırma sürerken değiştirdiyse yazma reddedilir (üst üste ezme olmasın)
+          const held = FILE_EDIT_TOOLS.has(u.name) && typeof u.input.path === 'string' ? board.holder(runId, path.resolve(root || '', u.input.path)) : null;
+          if (held) { out = tx('fileLocked', uiLang).replace('{agent}', held); isError = true; }
+          else try { out = await runTool(u.name, u.input, ctx); } catch (err) { out = 'Hata: ' + err.message; isError = true; }
           // Komut hata koduyla bittiyse (derleme/test başarısız) kart kırmızı görünsün; model çıktıyı yine okur
           const cmdFailed = u.name === 'run_command' && /^çıkış hatası:/.test(out);
           if (u.name === 'run_command') lastCmdFailed = cmdFailed; // başarısız komuttan sonra model durursa "düzelt" uyarısı gider

@@ -63,9 +63,15 @@ function createBoard({ now = () => Date.now(), keepFinished = 20 } = {}) {
       };
     });
   }
+  /** Başka ÇALIŞAN bir ajan bu dosyayı zaten değiştirdiyse onun etiketini döndürür (yazma kilidi); yoksa null. */
+  function holder(runId, file) {
+    const key = norm(rel((runs.get(String(runId)) || {}).root, file));
+    for (const o of runs.values()) if (o.runId !== String(runId) && !o.endedAt && o.files.has(key)) return o.label || o.runId;
+    return null;
+  }
   const active = () => [...runs.values()].filter((r) => !r.endedAt).length;
   function clearFinished() { for (const [id, r] of runs) if (r.endedAt) runs.delete(id); }
-  return { start, setStatus, step, touch, snapshot, active, clearFinished };
+  return { start, setStatus, step, touch, holder, snapshot, active, clearFinished };
 }
 
 module.exports = { createBoard, MAX_LABEL, MAX_FILES };

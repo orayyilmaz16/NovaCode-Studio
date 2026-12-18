@@ -26,6 +26,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261218-083315-olculu-turu-5c5f|18.12.2026 · olculu-turu]]: Docker kapalı olduğundan Dev Container gerçek kapsayıcıda denenmedi; 8 eski nova-auto-carry stash'i kaynak kod içerdiği için silinmedi (kullanıcı kararı); App.tsx'te dosya oluşturma/silme ve paneller hâlâ içeride. → [[performance]]
 - [[20261218-080418-sablon-davet-pano-devcontainer-d4fe|18.12.2026 · sablon-davet-pano-devcontainer]]: Dev Container tam uzaktan geliştirme (sunucu ajanı) yapılmadı; ajan panosunda kilit yok yalnız uyarı; şablon sayısı 5. → [[templates]]
 - [[20261217-113319-canli-denetim-perf-81a9|17.12.2026 · canli-denetim-perf]]: Dev Container (Docker doğrulanamadı), çoklu ajan panosu, canlı paylaşım daveti, başlangıç şablonları, Mermaid kurulum boyutu ölçümü → [[performance]] · [[testing]]
 - [[20261217-110618-notebook-sqlite-b70f|17.12.2026 · notebook-sqlite]]: electron:dev ile canlı doğrulama; notebook dış değişiklikte yenilenmiyor; sıradaki: çoklu ajan panosu, test onarım döngüsü, Dev Container, erişilebilirlik turu → [[explorer]] · [[testing]]

@@ -37,6 +37,20 @@ b.setStatus('b', 'done');
 ok(b.snapshot().every((x) => x.conflicts.length === 0), 'ikisi de bitince çakışma uyarısı kalkar');
 ok(b.setStatus('a', 'running') === false, 'biten kayıt geri açılmaz');
 
+// 2b) Yazma kilidi
+const lk = createBoard({ now: () => ++t });
+lk.start('x', { label: 'Ajan X', root: R }); lk.start('y', { label: 'Ajan Y', root: R });
+lk.touch('x', f('src', 'a.ts'));
+ok(lk.holder('y', f('src', 'a.ts')) === 'Ajan X', 'kilit: dosyayı değiştiren çalışan ajan sahibi sayılır');
+ok(lk.holder('x', f('src', 'a.ts')) === null, 'kilit: sahibi kendini engellemez');
+ok(lk.holder('y', f('src', 'b.ts')) === null, 'kilit: dokunulmamış dosya serbest');
+lk.setStatus('x', 'done');
+ok(lk.holder('y', f('src', 'a.ts')) === null, 'kilit: sahip bitince kalkar');
+const aiSrc = fs.readFileSync(path.join(ROOT, 'electron', 'ai', 'ai.cjs'), 'utf8');
+ok(/board\.holder\(runId/.test(aiSrc) && /fileLocked/.test(aiSrc) && aiSrc.indexOf('board.holder(runId') < aiSrc.indexOf('await runTool(u.name'), 'ai.cjs: kilit denetimi araç çalışmadan ÖNCE');
+const lockMsg = aiSrc.match(/^\s*fileLocked: (.*)$/m);
+ok(lockMsg && ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp('\\b' + l + ': \'').test(lockMsg[1])), 'kilit mesajı 8 dilde');
+
 // 3) Gizlilik ve sınırlar
 b.start('c', { label: 'x'.repeat(500) + '\u0007\n', root: R });
 ok(b.snapshot().find((x) => x.runId === 'c').label.length <= MAX_LABEL && !/[\u0000-\u001f]/.test(b.snapshot().find((x) => x.runId === 'c').label), 'etiket kısaltılır, denetim karakterleri temizlenir');

@@ -73,9 +73,9 @@
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-tools.cjs` | 209 |
-| `electron/ai/ai.cjs` | 504 |
+| `electron/ai/ai.cjs` | 508 |
 | `electron/ai/completion.cjs` | 182 |
-| `electron/ai/run-board.cjs` | 71 |
+| `electron/ai/run-board.cjs` | 77 |
 | `electron/ai/whisper.cjs` | 90 |
 | `electron/app/agent-window.cjs` | 235 |
 | `electron/app/analytics.cjs` | 152 |
@@ -119,14 +119,14 @@
 | `electron/workspace/search.cjs` | 397 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 139 |
-| `electron/workspace/templates.cjs` | 127 |
+| `electron/workspace/templates.cjs` | 144 |
 | `electron/workspace/textbuffer.cjs` | 309 |
 | `electron/workspace/wsl.cjs` | 26 |
 
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2624 |
+| `src/App.tsx` | 2594 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 840 |
 
@@ -196,7 +196,7 @@
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
-| `src/components/NewProjectDialog.tsx` | 89 |
+| `src/components/NewProjectDialog.tsx` | 91 |
 | `src/components/NotebookView.tsx` | 155 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
@@ -323,6 +323,7 @@
 | `src/services/useDevContainer.ts` | 53 |
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
+| `src/services/useFileMoves.ts` | 48 |
 | `src/services/useFocusTrap.ts` | 59 |
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
@@ -356,7 +357,7 @@
 | `src/i18n/uiTextNotebook.ts` | 92 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
-| `src/i18n/uiTextTemplates.ts` | 71 |
+| `src/i18n/uiTextTemplates.ts` | 83 |
 | `src/i18n/uiTextTheme.ts` | 1451 |
 
 ### Betikler
@@ -419,7 +420,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
-| `scripts/tests/agent-board.test.cjs` | 67 |
+| `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
 | `scripts/tests/agent-window.test.cjs` | 177 |
 | `scripts/tests/ai-button.test.cjs` | 130 |
@@ -536,7 +537,7 @@
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver-github.test.cjs` | 157 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
-| `scripts/tests/templates.test.cjs` | 81 |
+| `scripts/tests/templates.test.cjs` | 85 |
 | `scripts/tests/term.test.cjs` | 74 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
 | `scripts/tests/testparse.test.cjs` | 73 |

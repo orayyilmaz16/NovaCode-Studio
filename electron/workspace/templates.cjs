@@ -64,6 +64,23 @@ const TEMPLATES = [
       '.gitignore': GITIGNORE_PY,
     },
   },
+  {
+    id: 'api',
+    files: {
+      'server.js': "import { createServer } from 'node:http';\n\nconst port = Number(process.env.PORT) || 3000;\nconst server = createServer((req, res) => {\n  if (req.method === 'GET' && req.url === '/') {\n    res.writeHead(200, { 'Content-Type': 'application/json' });\n    res.end(JSON.stringify({ name: '{{name}}', ok: true }));\n    return;\n  }\n  res.writeHead(404, { 'Content-Type': 'application/json' });\n  res.end(JSON.stringify({ error: 'not found' }));\n});\n// Listen on localhost only; change the host on purpose if you need to expose it.\nserver.listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}`));\n",
+      'package.json': '{\n  "name": "{{name}}",\n  "version": "0.1.0",\n  "private": true,\n  "type": "module",\n  "scripts": { "start": "node server.js" }\n}\n',
+      'requests.http': '@host = http://127.0.0.1:3000\n\n### Health\nGET {{host}}/ HTTP/1.1\nAccept: application/json\n',
+      '.gitignore': GITIGNORE_NODE,
+      'README.md': '# {{name}}\n\nDependency-free Node.js HTTP API. `npm start`, then send the request in `requests.http`.\n',
+    },
+  },
+  {
+    id: 'notes',
+    files: {
+      'README.md': '# {{name}}\n\nMarkdown notes. Open the preview to see the diagram below.\n\n```mermaid\nflowchart LR\n  Idea --> Draft --> Done\n```\n',
+      'notes/first.md': '# First note\n\n- [ ] Write something\n',
+    },
+  },
 ];
 
 const byId = new Map(TEMPLATES.map((t) => [t.id, t]));
