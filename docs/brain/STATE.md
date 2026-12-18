@@ -412,7 +412,7 @@
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
 | `scripts/sync-main.mjs` | 212 |
-| `scripts/template-fresh.mjs` | 88 |
+| `scripts/template-fresh.mjs` | 94 |
 | `scripts/top-docs.mjs` | 156 |
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
