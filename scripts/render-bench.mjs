@@ -171,6 +171,8 @@ async function measure() {
     await run("idle", () => sleep(3000), 100);
     await run("sidebar", async () => { for (let i = 0; i < 10; i++) { await press("b", 2); await sleep(120); } });
     await run("palette", async () => { for (let i = 0; i < 5; i++) { await press("p", 2 | 8); await sleep(250); await press("Escape"); await sleep(150); } });
+    // nav: palet açıkken 20 ok tuşu gezinmesi (yalnız seçili satır değişir; 50 satırın tamamı çizilmemeli)
+    await run("nav", async () => { await press("p", 2 | 8); await sleep(400); for (let i = 0; i < 20; i++) { await press("ArrowDown"); await sleep(40); } await press("Escape"); await sleep(150); });
     await run("mouse", async () => { for (let i = 0; i < 150; i++) { await S("Input.dispatchMouseEvent", { type: "mouseMoved", x: 100 + ((i * 7) % 1000), y: 80 + ((i * 5) % 640) }); await sleep(5); } });
     await run("resize", async () => { for (let i = 0; i < 10; i++) { await S("Emulation.setDeviceMetricsOverride", { width: i % 2 ? 1280 : 1100, height: 800, deviceScaleFactor: 1, mobile: false }); await sleep(120); } });
     // drag: sürükleyerek yeniden boyutlama (2 px adımlı 40 ara boyut): her pikselde değil adım eşiklerinde çizilmeli (useWindowLayout VW_STEP)

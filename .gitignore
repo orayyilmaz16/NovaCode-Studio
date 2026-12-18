@@ -66,3 +66,6 @@ chrome.pftrace
 .trash/
 # Devir/karar notu taslakları (scripts/draft-notes.mjs): onaylanana kadar git dışı
 docs/brain/notlar/taslaklar/
+
+# Kod gezgini araç önbelleği (yerel yol içerir, commit edilmez)
+.token-savior-cache.json

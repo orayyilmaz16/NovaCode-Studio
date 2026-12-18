@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261218-085124-ipc-girdi-kapisi-1aea|improve · IPC güvenliği]] → [[testing]]
 - [[20261218-083915-dev-container-docker-dogrulama-faac|docs · Dev Container]] → [[devcontainer]] · [[testing]]
 - [[20261218-083314-app-bolme-yeniden-adlandir-0510|perf · Kod düzeni]] → [[explorer]]
 - [[20261218-083313-sablon-api-notlar-f877|improve · Yeni şablonlar]] → [[templates]] · [[http-client]] · [[preview]]
