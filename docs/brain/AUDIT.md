@@ -1,7 +1,7 @@
 <!-- Bu dosya scripts/audit-scan.mjs tarafından otomatik üretilir; elle düzenleme. -->
 # Denetim raporu (otomatik)
 
-Son tarama: 17.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da haftalık/her push'ta) · Derin/elle bulgular: [[BACKLOG]] · Kural: [[actions/audit|audit]]
+Son tarama: 18.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da haftalık/her push'ta) · Derin/elle bulgular: [[BACKLOG]] · Kural: [[actions/audit|audit]]
 
 ## Özet
 | Alan | Bulgu |
@@ -24,11 +24,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 2613 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2625 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1452 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:104,109,112…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
-| düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:446,448` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:458,460` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/ai/whisper.cjs:30,33,36…(+2)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (5×) |
 | düşük | PERF-SYNC-FS | `electron/app/analytics.cjs:52,69` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/app/crashlog.cjs:87,90` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -80,11 +80,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
 - Yaklaşan (≥ 16 KB): yok
 - Diğer büyük notlar: yok
-- Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
+- Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): [[actions/agent-board|agent-board]] (20800 gün; `electron/ai/ai.cjs` 2026-12-13, not —), [[actions/collab-invite|collab-invite]] (20800 gün; `src/components/SettingsPage.tsx` 2026-12-13, not —)
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
-- Kural→test bağı (`enforcedBy`): 40/40 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 4/129
+- Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 4/133
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2613, `src/i18n/uiTextTheme.ts` 1452, `src/components/GitPanel.tsx` 1130, `src/components/FileTree.tsx` 1037, `src/components/SettingsPage.tsx` 1000, `src/components/AIAssistant.tsx` 967
-- Üretim paketi (dist varsa): toplam JS 9490 KB; en büyük: index-_t2z890s.js 375 KB, PtyView-B_KF9sPP.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2625, `src/i18n/uiTextTheme.ts` 1452, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1054, `src/components/FileTree.tsx` 1037, `src/components/AIAssistant.tsx` 968
+- Üretim paketi (dist varsa): toplam JS 9530 KB; en büyük: index-B8ptaxZA.js 380 KB, PtyView-y2mO9L-W.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB

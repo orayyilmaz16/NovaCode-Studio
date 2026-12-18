@@ -99,6 +99,12 @@ const SCAN = `(() => {
     await scan('ayarlar-kisayol');
     await ev(`window.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', ctrlKey: true, bubbles: true })); true`);
     await scan('komut-paleti');
+    await ev(`(document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); true`);
+    await sleep(500);
+    await ev(`window.dispatchEvent(new CustomEvent('nova:new-project')); true`);
+    if (!(await waitFor(`!!document.getElementById('tpl-name')`, 20000))) throw new Error('şablon penceresi açılmadı');
+    await ev(`(() => { const i = document.getElementById('tpl-name'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, 'a b'); i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+    await scan('yeni-proje');
     ws.close();
   } finally { cleanup(); }
   fs.writeFileSync(path.join(outDir, 'a11y.json'), JSON.stringify(report, null, 2));

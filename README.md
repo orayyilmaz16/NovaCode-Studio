@@ -194,13 +194,16 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 <summary>Aksiyon oyun kitapları (otomatik liste)</summary>
 
 <!-- actions:start -->
+- [`agent-board`](docs/brain/actions/agent-board.md): Çoklu ajan panosu: eşzamanlı ajan çalıştırmalarının durumu ve dosya çakışması uyarısı
 - [`ai-assistant`](docs/brain/actions/ai-assistant.md): Yapay zekâ asistanı: çoklu sağlayıcı, Ask/Agent modları, araçlar, oturumlar, görsel girdi, sesli dikte, özel komutlar
 - [`analytics`](docs/brain/actions/analytics.md): Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir, nerede toplanır, KVKK ve geri alma
 - [`audit`](docs/brain/actions/audit.md): Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri
 - [`autopilot`](docs/brain/actions/autopilot.md): Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma ve kapatma, proje durumu, sprint devri, mekanik düzeltme PR'ı; hepsi CI ile birlikte izlenir
 - [`brain-maintenance`](docs/brain/actions/brain-maintenance.md): Proje beynini (docs/brain) güncel ve tutarlı tutmak
 - [`ci-cd`](docs/brain/actions/ci-cd.md): GitHub Actions, audit, bundle bütçesi ve yayın hattı
+- [`collab-invite`](docs/brain/actions/collab-invite.md): Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez
 - [`debugging`](docs/brain/actions/debugging.md): Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını
+- [`devcontainer`](docs/brain/actions/devcontainer.md): Dev Container desteği: yapılandırma üretme ve terminali güvenli kapsayıcıda açma (Docker)
 - [`doc-sync`](docs/brain/actions/doc-sync.md): Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
 - [`explorer`](docs/brain/actions/explorer.md): Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları
 - [`extensions`](docs/brain/actions/extensions.md): Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı
@@ -227,6 +230,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`source-control`](docs/brain/actions/source-control.md): Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri
 - [`sqlite-viewer`](docs/brain/actions/sqlite-viewer.md): SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu
 - [`sync-deploy`](docs/brain/actions/sync-deploy.md): Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izleme
+- [`templates`](docs/brain/actions/templates.md): Başlangıç şablonları: seçilen üst klasörün altında yeni proje klasörü oluşturup açar
 - [`terminal`](docs/brain/actions/terminal.md): Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı
 - [`testing`](docs/brain/actions/testing.md): Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma
 - [`text-buffer`](docs/brain/actions/text-buffer.md): Özel metin tamponu (piece table) ve ajanın edit_lines aracı

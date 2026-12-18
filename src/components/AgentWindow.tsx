@@ -3,13 +3,16 @@ import { signInErrorKey } from '../services/mcpSignInError';
 import type { ConnectorsTextKey } from '../i18n/uiTextConnectors';
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import {
-  Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, PlugZap,
+  Check, CheckCircle2, LayoutDashboard, ChevronDown, ChevronRight, Circle, Loader2, FileDiff, Files, Folder, FolderGit2, FolderOpen, Globe, ListChecks, MessageSquare, PanelLeft, PanelRight, PanelRightOpen, Play, Plus, PlugZap,
   RotateCw, Settings, ShieldCheck, SlidersHorizontal, SquareTerminal, Timer, Trash2, X,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
 import { FileTypeIcon } from './FileTypeIcon';
 import { GithubProfileButton } from './GithubProfile';
 import { AgentRepoPane, clearRepoPaneMemo } from './AgentRepoPane';
+import { AgentBoardPane } from './AgentBoardPane';
+import { activeRunCount, useAgentRuns } from '../services/agentRuns';
+import '../i18n/uiTextAgentBoard';
 import { useResizableWidth } from '../services/useResizableWidth';
 import { absOf, AgentFileView, type ViewTab } from './AgentFileView';
 import { TerminalDock } from './AgentTerminal';
@@ -87,9 +90,10 @@ const REPO_KEY = 'nova.agentWin.repo';
 const loadRepo = () => { try { const v = localStorage.getItem(REPO_KEY) ?? ''; return /^[\w.-]+\/[\w.-]+$/.test(v) ? v : ''; } catch { return ''; } };
 const saveRepo = (v: string) => { try { if (v) localStorage.setItem(REPO_KEY, v); else localStorage.removeItem(REPO_KEY); } catch { /* depolama kapalı */ } };
 const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
-type PaneTab = 'plan' | 'changes' | 'files' | 'browser';
+type PaneTab = 'plan' | 'board' | 'changes' | 'files' | 'browser';
 const PANES: { k: PaneTab; Icon: typeof ListChecks; label: () => string }[] = [
   { k: 'plan', Icon: ListChecks, label: () => t('agentWinPlan') },
+  { k: 'board', Icon: LayoutDashboard, label: () => t('abTitle' as TextKey) },
   { k: 'changes', Icon: FileDiff, label: () => t('agentWinChanges') },
   { k: 'files', Icon: Files, label: () => t('agentWinFiles') },
   { k: 'browser', Icon: Globe, label: () => t('agentWinBrowser') },
@@ -210,6 +214,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   const [left, setLeft] = useState(() => wide && flag(LEFT_KEY, true));
   const [right, setRight] = useState(() => wide && flag(RIGHT_KEY, true));
   const [tab, setTab] = useState<PaneTab>('changes');
+  const agentRuns = useAgentRuns();
   // GitHub deposuna klonlamadan gözat: sağ panel depo görünümüne geçer (klasör yapısı + son commit'ler); sekme seçilince kapanır
   const [repoView, setRepoView] = useState(loadRepo);
   const mountedAt = useRef(Date.now());
@@ -634,9 +639,10 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
             <div className={`aw-rail-in @container relative h-full w-[320px] max-w-full ${wideTab ? '@4xl:w-[26rem] @6xl:w-[32rem]' : '@4xl:w-64 @6xl:w-80'} flex flex-col`}>
               <div role="separator" aria-orientation="vertical" aria-label={t('agentWinResize')} title={t('agentWinResize')} tabIndex={0} {...rres.gripProps}
                 className="aw-vgrip hidden @4xl:block absolute inset-y-0 start-0 z-10 w-1.5 cursor-col-resize touch-none" />
-              <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
+              <PaneSwitcher items={PANES.map((x) => ({ k: x.k, Icon: x.Icon, label: x.label(), count: x.k === 'changes' ? changes.length : x.k === 'board' ? activeRunCount(agentRuns) : 0 }))} active={tab} onPick={(k) => { if (k !== tab) pickTab(k); }} onClose={toggleRight} />
               <div key={tab} className={`aw-view min-h-0 min-w-0 flex-1 ${wideTab ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden py-1'}`} role="tabpanel">
                 {tab === 'files' && repoView && <AgentRepoPane canClone={!!standalone} onOpenFile={(p) => openRemote(repoView, p)} fullName={repoView} onClose={() => setRepoView('')} onOpened={() => { setRepoView(''); afterNav(); window.dispatchEvent(new Event('nova:aw-workspace')); }} />}
+                {tab === 'board' && <AgentBoardPane runs={agentRuns} />}
                 {tab === 'plan' && <PlanPane chats={chats} onOpenFile={openView} onOpenChat={openChatFromPane} />}
                 {tab === 'browser' && <BrowserPane suggested={term.url} />}
                 {tab === 'changes' && <ChangesPane changes={changes} git={git} root={rootPath} onOpenFile={openView} onChanged={onGitChanged} />}
@@ -655,10 +661,10 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
           {/* Sağ panelin yanında ayrı küçük simge listesi */}
           <nav role="tablist" aria-orientation="vertical" aria-label={t('agentWinSide')} className="aw-card aw-card-in aw-actbar relative z-30 w-12 shrink-0 flex flex-col items-center gap-1 py-2 ms-2">
             {PANES.map(({ k, Icon, label }, i) => {
-              const n = k === 'changes' ? changes.length : 0;
+              const n = k === 'changes' ? changes.length : k === 'board' ? activeRunCount(agentRuns) : 0;
               return (
                 <Fragment key={k}>
-                  {i === 3 && <span className="my-1 h-px w-6 bg-white/[0.12]" role="separator" aria-hidden />}
+                  {i === 4 && <span className="my-1 h-px w-6 bg-white/[0.12]" role="separator" aria-hidden />}
                   <button type="button" role="tab" aria-selected={right && tab === k} aria-label={label()} title={label()} onClick={() => pickTab(k)} className="aw-act size-10 flex items-center justify-center rounded-lg">
                     <Icon size={19} strokeWidth={1.75} />{n > 0 && <span className="absolute top-0.5 end-0.5 min-w-4 h-4 px-1 rounded-full bg-indigo-500 text-[10px] leading-4 text-center text-white">{n}</span>}
                   </button>

@@ -67,3 +67,5 @@ Klasik terminal `cwd` çalışma klasörüyle sınırlı; PowerShell `RemoteSign
 - **Son sürümler (tahmini):** [[v1.28.0]] · [[v1.22.0]] · [[v1.21.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+**Bkz:** [[devcontainer]] (kapsayıcıda terminal açma).

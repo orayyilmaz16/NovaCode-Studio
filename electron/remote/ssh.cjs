@@ -469,7 +469,12 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       dirs.sort((a, b) => a.localeCompare(b));
       return { success: true, path: rp, parent: rp === '/' ? null : path.posix.dirname(rp), dirs };
     }));
-    ipcMain.handle('ssh:open', guarded((id, dir) => (typeof id === 'string' ? openWorkspace(id, typeof dir === 'string' ? dir : '') : { error: 'unknown-host' })));
+    ipcMain.handle('ssh:open', guarded((id, dir) => {
+      if (typeof id !== 'string') return { error: 'unknown-host' };
+      const want = typeof dir === 'string' ? dir : '';
+      if (want && !core.cleanPosix(want)) return { error: 'bad-path' }; // geçersiz uzak yol sessizce profil köküne düşmesin
+      return openWorkspace(id, want);
+    }));
     ipcMain.handle('ssh:close', guarded(() => { leaveWorkspace(); return { success: true }; }));
     // Port tüneli: bağlı sunucu listesi + açık tüneller (adlar ve portlar; adres/kullanıcı/anahtar dönmez)
     ipcMain.handle('ssh:tunnelList', guarded(() => ({ success: true, hosts: hosts.list().map((h) => ({ id: h.id, name: h.name, connected: conns.has(h.id) })), tunnels: tunnels.list() })));

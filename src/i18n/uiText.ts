@@ -17,6 +17,10 @@ import type { ConnectorsTextKey } from './uiTextConnectors';
 import type { CustomTextKey } from './uiTextCustom';
 import type { NotebookTextKey } from './uiTextNotebook';
 import type { DbTextKey } from './uiTextDb';
+import type { TplTextKey } from './uiTextTemplates';
+import type { CiTextKey } from './uiTextCollabInvite';
+import type { AbTextKey } from './uiTextAgentBoard';
+import type { DcTextKey } from './uiTextDevContainer';
 
 type Dict = Record<UiLang, string>;
 
@@ -825,7 +829,7 @@ const EXTRA: Record<string, Dict> = {};
 export function registerTexts(extra: Record<string, Dict>): void {
   Object.assign(EXTRA, extra);
 }
-export type TextKey = UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey | NotebookTextKey | DbTextKey;
+export type TextKey = UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey | NotebookTextKey | DbTextKey | TplTextKey | CiTextKey | AbTextKey | DcTextKey;
 
 export function t(key: TextKey): string {
   const e = (UI_TEXT as Record<string, Dict>)[key] ?? EXTRA[key];

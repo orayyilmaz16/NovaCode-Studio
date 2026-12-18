@@ -66,15 +66,16 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 500 |
-| `electron-preload.cjs` | 417 |
+| `electron-main.cjs` | 501 |
+| `electron-preload.cjs` | 428 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-tools.cjs` | 209 |
-| `electron/ai/ai.cjs` | 492 |
+| `electron/ai/ai.cjs` | 504 |
 | `electron/ai/completion.cjs` | 182 |
+| `electron/ai/run-board.cjs` | 71 |
 | `electron/ai/whisper.cjs` | 90 |
 | `electron/app/agent-window.cjs` | 235 |
 | `electron/app/analytics.cjs` | 152 |
@@ -100,7 +101,7 @@
 | `electron/mcp/token-pages.cjs` | 18 |
 | `electron/remote/ssh-core.cjs` | 149 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
-| `electron/remote/ssh.cjs` | 492 |
+| `electron/remote/ssh.cjs` | 497 |
 | `electron/security/external-url.cjs` | 23 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
@@ -118,21 +119,23 @@
 | `electron/workspace/search.cjs` | 397 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 139 |
+| `electron/workspace/templates.cjs` | 127 |
 | `electron/workspace/textbuffer.cjs` | 309 |
 | `electron/workspace/wsl.cjs` | 26 |
 
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2612 |
+| `src/App.tsx` | 2624 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 824 |
+| `src/types.ts` | 840 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 966 |
+| `src/components/AIAssistant.tsx` | 967 |
 | `src/components/AccordionMenu.tsx` | 187 |
+| `src/components/AgentBoardPane.tsx` | 76 |
 | `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 341 |
 | `src/components/AgentGithub.tsx` | 136 |
@@ -141,7 +144,7 @@
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 420 |
 | `src/components/AgentTerminal.tsx` | 262 |
-| `src/components/AgentWindow.tsx` | 704 |
+| `src/components/AgentWindow.tsx` | 710 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 81 |
@@ -193,6 +196,7 @@
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
+| `src/components/NewProjectDialog.tsx` | 89 |
 | `src/components/NotebookView.tsx` | 155 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
@@ -206,7 +210,7 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SearchPanel.tsx` | 631 |
-| `src/components/SettingsPage.tsx` | 999 |
+| `src/components/SettingsPage.tsx` | 1053 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
 | `src/components/SnippetsEditor.tsx` | 83 |
@@ -233,16 +237,17 @@
 | `src/services/agentAutomations.ts` | 122 |
 | `src/services/agentGithubOpen.ts` | 34 |
 | `src/services/agentPaneUtils.ts` | 59 |
+| `src/services/agentRuns.ts` | 18 |
 | `src/services/agentTerminals.ts` | 132 |
 | `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 260 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
-| `src/services/appMenus.ts` | 210 |
+| `src/services/appMenus.ts` | 216 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/chatPrefs.ts` | 59 |
-| `src/services/collabRoom.ts` | 119 |
+| `src/services/collabRoom.ts` | 152 |
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
 | `src/services/composerPicker.ts` | 144 |
@@ -253,6 +258,7 @@
 | `src/services/debugAi.ts` | 116 |
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
+| `src/services/devContainer.ts` | 79 |
 | `src/services/editorBridge.ts` | 198 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/environments.ts` | 63 |
@@ -283,6 +289,7 @@
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
 | `src/services/monacoShim.ts` | 28 |
+| `src/services/newProject.ts` | 3 |
 | `src/services/notebook.ts` | 128 |
 | `src/services/palettes.ts` | 168 |
 | `src/services/panelSections.ts` | 51 |
@@ -313,6 +320,7 @@
 | `src/services/useCollabToken.ts` | 67 |
 | `src/services/useConsoleLogs.ts` | 43 |
 | `src/services/useCustomizations.ts` | 59 |
+| `src/services/useDevContainer.ts` | 53 |
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
 | `src/services/useFocusTrap.ts` | 59 |
@@ -330,14 +338,17 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 833 |
+| `src/i18n/uiText.ts` | 837 |
+| `src/i18n/uiTextAgentBoard.ts` | 53 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 795 |
+| `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 347 |
 | `src/i18n/uiTextConnectors.ts` | 248 |
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 580 |
+| `src/i18n/uiTextDevContainer.ts` | 41 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
@@ -345,12 +356,13 @@
 | `src/i18n/uiTextNotebook.ts` | 92 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
+| `src/i18n/uiTextTemplates.ts` | 71 |
 | `src/i18n/uiTextTheme.ts` | 1451 |
 
 ### Betikler
 | Dosya | Satır |
 |---|---|
-| `scripts/a11y-scan.cjs` | 115 |
+| `scripts/a11y-scan.cjs` | 121 |
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 283 |
 | `scripts/auto-commit-lib.mjs` | 100 |
@@ -379,7 +391,7 @@
 | `scripts/health-monitor.mjs` | 679 |
 | `scripts/ipc-input-report.mjs` | 59 |
 | `scripts/kasa-bekci.mjs` | 113 |
-| `scripts/live-check.cjs` | 146 |
+| `scripts/live-check.cjs` | 156 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
@@ -407,6 +419,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
+| `scripts/tests/agent-board.test.cjs` | 67 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
 | `scripts/tests/agent-window.test.cjs` | 177 |
 | `scripts/tests/ai-button.test.cjs` | 130 |
@@ -426,6 +439,7 @@
 | `scripts/tests/boot-check.test.cjs` | 43 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/check-links.test.cjs` | 100 |
+| `scripts/tests/collab-invite.test.cjs` | 62 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/composer-picker.test.cjs` | 38 |
@@ -435,6 +449,7 @@
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 69 |
+| `scripts/tests/devcontainer.test.cjs` | 66 |
 | `scripts/tests/doc-secrets.test.cjs` | 62 |
 | `scripts/tests/docsync.test.cjs` | 84 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
@@ -521,6 +536,7 @@
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver-github.test.cjs` | 157 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
+| `scripts/tests/templates.test.cjs` | 81 |
 | `scripts/tests/term.test.cjs` | 74 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
 | `scripts/tests/testparse.test.cjs` | 73 |
@@ -548,7 +564,7 @@
 | Grup | Kanallar |
 |---|---|
 | agent | `agent:always-on-top`, `agent:context`, `agent:github-clone`, `agent:is-open`, `agent:open`, `agent:open-recent`, `agent:pick-folder`, `agent:prewarm`, `agent:to-main` |
-| ai | `ai:approve`, `ai:cancel`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels` |
+| ai | `ai:approve`, `ai:cancel`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
 | crashlog | `crashlog:clear`, `crashlog:count`, `crashlog:text` |
@@ -574,13 +590,14 @@
 | ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent`, `ssh:tunnelClose`, `ssh:tunnelList`, `ssh:tunnelOpen` |
 | term | `term:input`, `term:start`, `term:stop` |
 | testrun | `testrun:cancel`, `testrun:start` |
+| tpl | `tpl:create`, `tpl:list` |
 | trust | `trust:grant`, `trust:list`, `trust:restrict`, `trust:revoke`, `trust:status` |
 | ui | `ui:setTheme` |
 | update | `update:check`, `update:download`, `update:install`, `update:releases`, `update:runtime-latest`, `update:state` |
 | win | `win:close`, `win:is-maximized`, `win:minimize`, `win:toggle-maximize` |
 | workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:wsl-distros` |
 
-**Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
+**Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
 - 1456 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
@@ -770,13 +787,16 @@
 | [[AGENT]] | `AGENT.md` | AGENT.md — NovaCode Studio ajan sözleşmesi |
 | [[CHANGELOG]] | `CHANGELOG.md` | Changelog |
 | [[CLAUDE]] | `CLAUDE.md` | NovaCode Studio |
+| [[agent-board]] | `docs/brain/actions/agent-board.md` | Çoklu ajan panosu: eşzamanlı ajan çalıştırmalarının durumu ve dosya çakışması uyarısı |
 | [[brain/actions/ai-assistant|ai-assistant]] | `docs/brain/actions/ai-assistant.md` | Yapay zekâ asistanı: çoklu sağlayıcı, Ask/Agent modları, araçlar, oturumlar, görsel girdi, sesli dikte, özel komutlar |
 | [[analytics]] | `docs/brain/actions/analytics.md` | Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir, nerede toplanır, KVKK ve geri alma |
 | [[brain/actions/audit|audit]] | `docs/brain/actions/audit.md` | Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri |
 | [[autopilot]] | `docs/brain/actions/autopilot.md` | Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma ve kapatma, proje durumu, sprint devri, mekanik düzeltme PR'ı; hepsi CI ile birlikte izlenir |
 | [[brain-maintenance]] | `docs/brain/actions/brain-maintenance.md` | Proje beynini (docs/brain) güncel ve tutarlı tutmak |
 | [[ci-cd]] | `docs/brain/actions/ci-cd.md` | GitHub Actions, audit, bundle bütçesi ve yayın hattı |
+| [[collab-invite]] | `docs/brain/actions/collab-invite.md` | Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez |
 | [[debugging]] | `docs/brain/actions/debugging.md` | Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını |
+| [[devcontainer]] | `docs/brain/actions/devcontainer.md` | Dev Container desteği: yapılandırma üretme ve terminali güvenli kapsayıcıda açma (Docker) |
 | [[doc-sync]] | `docs/brain/actions/doc-sync.md` | Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü) |
 | [[explorer]] | `docs/brain/actions/explorer.md` | Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları |
 | [[extensions]] | `docs/brain/actions/extensions.md` | Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı |
@@ -803,6 +823,7 @@
 | [[source-control]] | `docs/brain/actions/source-control.md` | Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri |
 | [[sqlite-viewer]] | `docs/brain/actions/sqlite-viewer.md` | SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu |
 | [[sync-deploy]] | `docs/brain/actions/sync-deploy.md` | Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izleme |
+| [[templates]] | `docs/brain/actions/templates.md` | Başlangıç şablonları: seçilen üst klasörün altında yeni proje klasörü oluşturup açar |
 | [[terminal]] | `docs/brain/actions/terminal.md` | Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı |
 | [[testing]] | `docs/brain/actions/testing.md` | Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma |
 | [[text-buffer]] | `docs/brain/actions/text-buffer.md` | Özel metin tamponu (piece table) ve ajanın edit_lines aracı |

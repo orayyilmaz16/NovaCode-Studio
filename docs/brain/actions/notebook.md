@@ -39,3 +39,5 @@ type: aksiyon
 - **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+**Bkz:** [[templates]] (Python defteri şablonu).

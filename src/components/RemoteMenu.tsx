@@ -4,6 +4,7 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextDev';
 import { getActiveRepo } from '../services/agentActiveRepo';
 import { githubDevUrl } from '../services/environments';
+import { runDevContainer } from '../services/useDevContainer';
 import type { GithubRepoInfo } from '../types';
 
 // "Uzak pencere aç" seçicisi (VS Code'daki uzak pencere menüsü gibi). Yalnız gerçekten çalışan eylemler etkindir:
@@ -50,7 +51,6 @@ export const RemoteMenu: React.FC<Props> = ({ repo, branch, hasRemote, onRunInTe
   const fullName = (info?.available ? info.fullName : undefined) || getActiveRepo() || undefined;
 
   const items: Item[] = useMemo(() => {
-    const soon = t('rwSoon');
     const noRepo = t('rwNeedRepo');
     const noFolder = t('rwNeedFolder');
     const list: Item[] = [
@@ -61,7 +61,7 @@ export const RemoteMenu: React.FC<Props> = ({ repo, branch, hasRemote, onRunInTe
       },
       { id: 'tunnel', icon: <Waypoints size={14} />, label: t('rwTunnel'), right: 'SSH', disabled: api?.ssh?.tunnelList ? undefined : t('rwDesktopOnly'), run: () => window.dispatchEvent(new Event('nova:tunnel')) },
       { id: 'ssh', icon: <Network size={14} />, label: 'SSH', right: 'SFTP', run: () => onOpenSsh() },
-      { id: 'devcontainer', icon: <Container size={14} />, label: t('rwDevContainer'), right: soon, disabled: soon, run: () => undefined },
+      { id: 'devcontainer', icon: <Container size={14} />, label: t('rwDevContainer'), right: 'Docker', disabled: api ? (repo ? undefined : noFolder) : t('rwDesktopOnly'), run: () => runDevContainer('open') },
     ];
     if (isWin) {
       list.push({

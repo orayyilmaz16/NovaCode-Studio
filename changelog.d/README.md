@@ -23,6 +23,11 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261218-080404-ssh-open-yol-0712|fix · SSH güvenliği]] → [[remote-ssh]]
+- [[20261218-080403-ortak-calisma-daveti-d0c4|improve · Ortak çalışma daveti]] → [[collab-invite]] · [[security-kvkk]]
+- [[20261218-080402-dev-container-a341|feat · Dev Container]] → [[devcontainer]] · [[terminal]]
+- [[20261218-080402-ajan-panosu-f99f|feat · Ajan panosu]] → [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[merge-conflicts]]
+- [[20261218-080401-sablon-yeni-proje-bb3b|feat · Şablondan yeni proje]] → [[templates]] · [[notebook]] · [[search-palette]]
 - [[20261217-121242-test-onarim-dongusu-fb31|improve · Testleri YZ ile onar]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[monitoring]] · [[testing]]
 
 Bağlam: [[MAP]]

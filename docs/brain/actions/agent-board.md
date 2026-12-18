@@ -1,0 +1,34 @@
+---
+action: agent-board
+purpose: Çoklu ajan panosu: eşzamanlı ajan çalıştırmalarının durumu ve dosya çakışması uyarısı
+reads: [CLAUDE, PROJECT, STATE, security-kvkk, ai-assistant, i18n]
+writes: [CHANGELOG, DECISIONS, STATE, i18n]
+watches: [electron/ai/run-board.cjs, electron/ai/ai.cjs, src/components/AgentBoardPane.tsx, src/services/agentRuns.ts]
+enforcedBy: [scripts/tests/agent-board.test.cjs]
+triggers: ["pano", "board", "çoklu ajan", "multi agent", "çakışma", "eşzamanlı"]
+type: aksiyon
+---
+# Aksiyon: Çoklu ajan panosu
+
+## Akış
+- `ai:run` (ajan kipi) başlayınca `run-board.cjs` kayıt açar; durum `running` → `approval` (onay beklerken) → `done/error/cancelled`. Her araç sonucundan sonra değişen dosyalar (`ctx.changed`) ve adım sayısı panoya işlenir.
+- Ana süreç her değişiklikte `ai:runs` olayını yayınlar (YOKLAMA YOK); Ajanlar penceresinde sağ panelde "Ajan panosu" sekmesi (`AgentBoardPane`) çizer, sekme rozeti çalışan sayısını gösterir. Durdur düğmesi `ai:cancel` kullanır. Bitenler "Bitenleri temizle" ile silinir (en çok 20 tutulur).
+- **Çakışma:** iki çalıştırma aynı dosyaya dokunduysa (en az biri hâlâ çalışırken) iki kartta da sarı uyarı çıkar: biri diğerinin değişikliğini ezebilir. Ajanlar zaten her yazmadan önce dosyayı okur/onay ister; pano görünürlük katar, kilitlemez.
+- Kanallar: `ai:runs`, `ai:runsClear` (+ olay `ai:runs`). Sohbet başlığı etiket olarak gider (`label`, ≤60 karakter).
+
+## Gizlilik / KVKK
+Panoda istem, yanıt veya dosya İÇERİĞİ yoktur; yalnız etiket, durum, adım, süre ve çalışma klasörüne GÖRELİ yollar. Klasör dışı dosya yalnız adıyla görünür (tam yol sızmaz). Yalnız bellekte durur, diske yazılmaz, uygulama kapanınca silinir; analitiğe gönderilmez.
+
+## Test
+`scripts/tests/agent-board.test.cjs`: durum makinesi, çakışma (aynı/farklı dosya, bitince kalkar), etiket/hata/dosya sınırları, göreli yol, ai.cjs ve preload entegrasyonu, 8 dil.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[i18n]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
+- **Denetleyen testler:** `agent-board.test.cjs`
+- **İzlediği kod:** `electron/ai/run-board.cjs`, `electron/ai/ai.cjs`, `src/components/AgentBoardPane.tsx`, `src/services/agentRuns.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İlgili kararlar (tahmini):** [[DECISIONS#11.12.2026 — PR çakışmaları için `sync main` (dosya başına otomatik çözüm)|11.12.2026 — PR çakışmaları için `sync:main` (dosya baş…]] · [[DECISIONS#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

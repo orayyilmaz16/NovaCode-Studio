@@ -42,6 +42,7 @@ const GitPanel = lazy(() => import('./components/GitPanel').then((m) => ({ defau
 const GithubAccount = lazy(() => import('./components/GithubAccount').then((m) => ({ default: m.GithubAccount })));
 import { Logo } from './components/Logo';
 const SettingsPage = lazy(() => import('./components/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const NewProjectDialog = lazy(() => import('./components/NewProjectDialog').then((m) => ({ default: m.NewProjectDialog })));
 const TrustDialog = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustDialog })));
 const McpApprovalDialog = lazy(() => import('./components/McpApprovalDialog').then((m) => ({ default: m.McpApprovalDialog })));
 const McpUndoToast = lazy(() => import('./components/McpUndoToast').then((m) => ({ default: m.McpUndoToast })));
@@ -115,6 +116,8 @@ import { WhatsNew } from './components/WhatsNew';
 import { decide, loadNotes, markSeen, readSeen, type WhatsNewEntry } from './services/whatsNew';
 import { getRecentFolders, invalidateRecentFolders } from './services/recentFolders';
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
+import { NEW_PROJECT_EVENT } from './services/newProject';
+import { useDevContainer } from './services/useDevContainer';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
 import { useSessionPersistence } from './services/useSessionPersistence';
@@ -748,6 +751,14 @@ export function App() {
     invalidateRecentFolders();
     loadRecent(true);
   };
+
+  useDevContainer({ getRoot: () => rootPathRef.current, getRootFiles: () => filesRef.current.map((f) => f.name), isTrusted: () => trustState.trusted, log: (type, text) => addLog(type, text) });
+  const [npOpen, setNpOpen] = useState(false);
+  useEffect(() => {
+    const on = () => setNpOpen(true);
+    window.addEventListener(NEW_PROJECT_EVENT, on);
+    return () => window.removeEventListener(NEW_PROJECT_EVENT, on);
+  }, []);
 
   const handleOpenFolderDialog = async () => {
     recordHabit('openFolder');
@@ -1901,6 +1912,7 @@ export function App() {
         />
       )}
 
+      {npOpen && <LazyPanel><NewProjectDialog onClose={() => setNpOpen(false)} onCreated={applyWorkspace} /></LazyPanel>}
       {trustState.root && !trustState.trusted && trustState.prompt && <LazyPanel><TrustDialog /></LazyPanel>}
       <TunnelHost />
       <ConnectorsHost />
