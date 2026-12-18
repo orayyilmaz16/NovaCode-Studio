@@ -30,5 +30,6 @@ Panoda istem, yanıt veya dosya İÇERİĞİ yoktur; yalnız etiket, durum, adı
 - **Denetleyen testler:** `agent-board.test.cjs`
 - **İzlediği kod:** `electron/ai/run-board.cjs`, `electron/ai/ai.cjs`, `src/components/AgentBoardPane.tsx`, `src/services/agentRuns.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — PR çakışmaları için `sync main` (dosya başına otomatik çözüm)|11.12.2026 — PR çakışmaları için `sync:main` (dosya baş…]] · [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]]
+- **Son sürümler (tahmini):** [[v1.30.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

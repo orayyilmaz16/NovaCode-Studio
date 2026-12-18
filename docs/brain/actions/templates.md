@@ -37,6 +37,6 @@ Veri yalnız yerel dosya sistemine yazılır; hiçbir şey gönderilmez ve anali
 - **İzlediği kod:** `electron/workspace/templates.cjs`, `src/components/NewProjectDialog.tsx`, `src/i18n/uiTextTemplates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261218-090211-react-flask-vault-3756|18.12.2026 · react-flask-vault]]: App.tsx dosya oluşturma/silme ve paneller (önce davranış testi); analitik ENDPOINT alan a… · [[20261218-080418-sablon-davet-pano-devcontainer-d4fe|18.12.2026 · sablon-davet-pano-devcontainer]]: Dev Container tam uzaktan geliştirme (sunucu ajanı) yapılmadı; ajan panosunda kilit yok y…
 - **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco ayıklanm…]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]]
-- **Son sürümler (tahmini):** [[v1.16.0]]
+- **Son sürümler (tahmini):** [[v1.30.0]] · [[v1.16.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

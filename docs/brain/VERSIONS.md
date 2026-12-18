@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.30.0 | 18.12.2026 | minor | 4 new, 1 fix, 7 improved, 1 security: New project from template | [v1.30.0](../../release-notes/v1.30.0.md) |
 | v1.29.1 | 17.12.2026 | patch | 2 improved, 1 security: Electron 45.7.0 → 45.8.1 | [v1.29.1](../../release-notes/v1.29.1.md) |
 | v1.29.0 | 17.12.2026 | minor | 2 new, 2 improved: Jupyter notebooks | [v1.29.0](../../release-notes/v1.29.0.md) |
 | v1.28.0 | 17.12.2026 | minor | 2 new, 1 improved: REST client | [v1.28.0](../../release-notes/v1.28.0.md) |

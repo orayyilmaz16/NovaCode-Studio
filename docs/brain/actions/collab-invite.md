@@ -34,6 +34,6 @@ Davet panoya yalnız kullanıcı tıklayınca yazılır; sunucuya/analitiğe gö
 - **Denetleyen testler:** `collab-invite.test.cjs`
 - **İzlediği kod:** `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]]
-- **Son sürümler (tahmini):** [[v1.25.0]] · [[v1.24.0]] · [[v1.4.2]]
+- **Son sürümler (tahmini):** [[v1.30.0]] · [[v1.25.0]] · [[v1.24.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
