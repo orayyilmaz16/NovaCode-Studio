@@ -83,8 +83,9 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
-- Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/135
+- Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/137
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
+- Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2560, `src/i18n/uiTextTheme.ts` 1452, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1054, `src/components/FileTree.tsx` 1037, `src/components/AIAssistant.tsx` 968

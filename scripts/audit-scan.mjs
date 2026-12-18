@@ -7,6 +7,7 @@
 // Derin (elle/ajan) bulgular docs/brain/BACKLOG.md içinde tutulur. Kural: docs/brain/actions/audit.md
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { health, HEALTH } from "./vault.mjs";
+import { dueForReview, ACCEPT_REVIEW_DAYS } from "./vault-lib.mjs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
@@ -238,6 +239,9 @@ const section = (title, cat) => {
 const cnt = (cat) => { const t = T[cat]; return `kritik ${t.kritik} · yüksek ${t.yüksek} · orta ${t.orta} · düşük ${t.düşük}`; };
 
 const vh = health();
+// Kabul listeleri (VERIFIED + ipc-reviewed.json) 180 günde bir yeniden incelenir: eski kayıt sessizce kalıcılaşmasın
+let ipcReviewedOn = ""; try { ipcReviewedOn = JSON.parse(readFileSync(join(ROOT, "scripts", "ipc-reviewed.json"), "utf8"))._inceleme ?? ""; } catch { /* dosya yok */ }
+const accDue = dueForReview([...VERIFIED.map((v) => ({ label: `${v.id} ${v.file}`, on: v.on })), { label: "scripts/ipc-reviewed.json", on: ipcReviewedOn }]);
 // Aksiyon adları wiki sayfalarıyla çakışabilir (ai-assistant ↔ AI-Assistant): yol nitelikli bağlantı
 const kbList = (rows) => rows.map((r) => { const n = r.f.split("/").pop().replace(/\.md$/, ""); return `[[${r.f.replace(/^docs\/brain\//, "").replace(/\.md$/, "")}|${n}]] ${r.kb} KB`; }).join(", ");
 const vaultHealth = [
@@ -248,6 +252,7 @@ const vaultHealth = [
   `- Wiki TR↔EN kayması (çiftin biri >${HEALTH.wikiDriftDays} gün geride): ${vh.wiki.length ? vh.wiki.map((w) => `\`${w.behind}\` geride (${w.days} gün; çift ${w.tr} / ${w.en})`).join(", ") : "yok"}`,
   `- Kural→test bağı (\`enforcedBy\`): ${vh.enforce.covered}/${vh.enforce.actions} aksiyonda tanımlı${vh.enforce.uncovered.length ? `; testsiz: ${vh.enforce.uncovered.slice(0, 12).join(", ")}${vh.enforce.uncovered.length > 12 ? ` …(+${vh.enforce.uncovered.length - 12})` : ""}` : ""}; hiçbir aksiyonda anılmayan test: ${vh.enforce.orphanTests.length}/${vh.enforce.tests}`,
   `- ${HEALTH.staleDays} günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: ${vh.stale.length ? vh.stale.slice(0, 12).map((x) => `\`${x.f.split("/").pop().replace(/\.md$/, "")}\` (${x.d})`).join(", ") + (vh.stale.length > 12 ? ` …(+${vh.stale.length - 12})` : "") : "yok"} (kod değiştiyse içerik güncel mi bak)`,
+  `- Kabul listesi yeniden inceleme (>${ACCEPT_REVIEW_DAYS} gün): ${accDue.length ? accDue.slice(0, 8).map((x) => `\`${x.label}\` (${x.on || "tarihsiz"})`).join(", ") : "yok"}`,
   "",
 ].join("\n");
 

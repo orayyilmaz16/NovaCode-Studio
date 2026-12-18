@@ -31,8 +31,8 @@ type: harita
 | `electron/terminal/` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `electron/workspace/ext.cjs` | [[extensions]] | `extensions.test.cjs` |
 | `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs` |
-| `electron/workspace/templates.cjs` | [[templates]] | `templates.test.cjs` |
-| `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs` |
+| `electron/workspace/templates.cjs` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
+| `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs` |
 | `scripts/auto-commit-lib.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
 | `scripts/auto-commit.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
 | `scripts/autopilot-lib.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
@@ -60,7 +60,7 @@ type: harita
 | `src/components/GitPanel.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs` |
 | `src/components/McpPanel.tsx` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/components/MermaidBlock.tsx` | [[http-client]] | `http-client.test.cjs` |
-| `src/components/NewProjectDialog.tsx` | [[templates]] | `templates.test.cjs` |
+| `src/components/NewProjectDialog.tsx` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
 | `src/components/NotebookView.tsx` | [[notebook]] | `notebook.test.cjs` |
 | `src/components/Preview.tsx` | [[preview]] | `preview-csp.test.cjs` |
 | `src/components/SettingsPage.tsx` | [[collab-invite]] · [[settings]] | `collab-invite.test.cjs`, `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
@@ -68,7 +68,7 @@ type: harita
 | `src/i18n/` | [[i18n]] | `i18n.test.cjs`, `i18n-chunks.test.cjs` |
 | `src/i18n/uiTextCollabInvite.ts` | [[collab-invite]] | `collab-invite.test.cjs` |
 | `src/i18n/uiTextDevContainer.ts` | [[devcontainer]] | `devcontainer.test.cjs` |
-| `src/i18n/uiTextTemplates.ts` | [[templates]] | `templates.test.cjs` |
+| `src/i18n/uiTextTemplates.ts` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
 | `src/services/agentRuns.ts` | [[agent-board]] | `agent-board.test.cjs` |
 | `src/services/aiClient.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
 | `src/services/aiCompletion.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
@@ -97,6 +97,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 
 | Test | Koruduğu aksiyon |
 |---|---|
+| `accept-review.test.cjs` | [[docs/brain/actions/audit|audit]] |
 | `agent-board.test.cjs` | [[agent-board]] |
 | `agent-window-ipc.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
 | `agent-window.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
@@ -215,6 +216,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `sync.test.cjs` | [[sync-deploy]] |
 | `syncserver-github.test.cjs` | [[sync-deploy]] |
 | `syncserver.test.cjs` | [[sync-deploy]] |
+| `template-fresh.test.cjs` | [[templates]] |
 | `templates.test.cjs` | [[templates]] |
 | `term.test.cjs` | [[terminal]] |
 | `terminal-menu.test.cjs` | [[terminal]] |

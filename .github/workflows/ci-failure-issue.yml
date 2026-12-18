@@ -4,7 +4,7 @@ name: CI hata bildirimi (otomatik issue)
 # aynı dal sonradan yeşil olunca issue kendiliğinden kapanır. İnsan müdahalesi gerekmez.
 on:
   workflow_run:
-    workflows: ["CI/CD - Kalite, Güvenlik, Sürüm, Masaüstü Release", "Güvenlik Taraması", "Otomatik sürüm hazırlığı", "Dış bağlantı denetimi"]
+    workflows: ["CI/CD - Kalite, Güvenlik, Sürüm, Masaüstü Release", "Güvenlik Taraması", "Otomatik sürüm hazırlığı", "Dış bağlantı denetimi", "Şablon güncelliği"]
     types: [completed]
 
 permissions:

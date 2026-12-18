@@ -78,7 +78,6 @@ Veri sorumlusu: NovaCode Studio. **İşlenen veri:** uygulama sürümü, işleti
 - **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
 - **Denetleyen testler:** `analytics.test.cjs`
 - **İzlediği kod:** `src/services/analytics.ts`, `server/analytics-deploy/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]]: analitik ENDPOINT (kurucu alan adı).
 - **İlgili kararlar (tahmini):** [[karar-2026-11#27.11.2026 (anonim analitik)|27.11.2026 (anonim analitik)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/…]]
 - **Son sürümler (tahmini):** [[v1.9.4]]
 - **Harita:** [[MAP]]

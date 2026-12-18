@@ -1,4 +1,5 @@
 {
+  "_inceleme": "18.12.2026",
   "_not": "Elle incelenmiş IPC işleyicileri (18.12.2026): gövdede işaret yok ama doğrulama yardımcı işlevde ya da girdi tehlikesiz. Yeni işaretsiz işleyici bu listeye NEDENİYLE eklenmeden testi geçemez.",
   "ai:complete": "gövdede id uzunluk/boşluk denetimi; istek içeriği completeCode içinde sınırlanır",
   "ai:completeWarm": "model adı pickModel ile izinli listeden seçilir; adres sabit loopback",
