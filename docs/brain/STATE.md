@@ -390,7 +390,7 @@
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
-| `scripts/ipc-input-report.mjs` | 59 |
+| `scripts/ipc-input-report.mjs` | 73 |
 | `scripts/kasa-bekci.mjs` | 113 |
 | `scripts/live-check.cjs` | 156 |
 | `scripts/make-icons.cjs` | 29 |
@@ -402,7 +402,7 @@
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release.mjs` | 305 |
-| `scripts/render-bench.mjs` | 236 |
+| `scripts/render-bench.mjs` | 238 |
 | `scripts/repo-meta-lib.mjs` | 28 |
 | `scripts/repo-meta.mjs` | 55 |
 | `scripts/run-tests.mjs` | 243 |
@@ -479,7 +479,7 @@
 | `scripts/tests/i18n.test.cjs` | 100 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
-| `scripts/tests/ipc-input-report.test.cjs` | 22 |
+| `scripts/tests/ipc-input-report.test.cjs` | 39 |
 | `scripts/tests/kasa-bekci.test.cjs` | 78 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
 | `scripts/tests/layout-menu.test.cjs` | 75 |

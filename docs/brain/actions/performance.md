@@ -82,3 +82,6 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 - 17.12.2026 (perf): `useWindowLayout` vw değerini 16 px adımlarla verir; kenar çubuğu/önizleme/YZ genişlikleri CSS `min()`/`vw` ile yazıldı (görünüm sıçramaz). Yeni `drag` senaryosu (40 ara boyutlu sürükleme): commit 40 → 12, çizim 3280 → 492 (−
 
 - 17.12.2026 (perf): `useWindowLayout` vw değerini 16 px adımlarla verir; kenar çubuğu/önizleme/YZ genişlikleri CSS `min()`/`vw` ile yazıldı (görünüm sıçramaz). Yeni `drag` senaryosu (40 ara boyutlu sürükleme): commit 40 → 12, çizim 3280 → 492 (yaklaşık %85 az); taban ve tavan güncellendi. Eşik kararları (vw < 760 vb.) artık ±8 px yuvarlamayla verilir.
+
+## Komut paleti memo denemesi (18.12.2026, geri alındı)
+Satırları `memo` ile ayırmak ölçüldü: yeni `nav` senaryosu (20 ok tuşu) 361 → 446 çizim (kötüleşti), çünkü eski kod zaten `useMemo` ile aynı JSX öğelerini yeniden kullanıp React'in eleme yolundan yararlanıyor. Değişiklik geri alındı; `nav` senaryosu bekçi olarak kaldı (taban: 23 commit / 361 çizim). Ders: ölçmeden `memo` ekleme. Statik "ölü kod" taraması CommonJS/yerel çağrılarda 1.693 yanlış pozitif verdi, kopya fonksiyon taraması (AST) boş çıktı: ikisi de eyleme dönüşmedi.
