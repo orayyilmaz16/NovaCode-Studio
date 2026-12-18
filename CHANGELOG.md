@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.30.1 - 18.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Kararlılık:** kenar çubuğu, Zen modu ve YZ paneli yerleşim kararları ayrı, testli bir servise taşındı; davranış değişmedi.
+
+### English
+#### Improvements
+- **Stability:** sidebar, Zen mode and AI panel layout decisions moved into a separate, tested service; behavior unchanged.
+
 ## 1.30.0 - 18.12.2026
 <!-- level: minor -->
 ### Türkçe
