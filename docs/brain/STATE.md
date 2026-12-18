@@ -126,7 +126,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2577 |
+| `src/App.tsx` | 2559 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 840 |
 
@@ -265,7 +265,7 @@
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
 | `src/services/extensionsService.ts` | 222 |
-| `src/services/fileOps.ts` | 83 |
+| `src/services/fileOps.ts` | 84 |
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 89 |
@@ -293,6 +293,7 @@
 | `src/services/newProject.ts` | 3 |
 | `src/services/notebook.ts` | 128 |
 | `src/services/palettes.ts` | 168 |
+| `src/services/panelLayout.ts` | 51 |
 | `src/services/panelSections.ts` | 51 |
 | `src/services/personaLang.ts` | 30 |
 | `src/services/ports.ts` | 24 |
@@ -366,7 +367,7 @@
 |---|---|
 | `scripts/a11y-scan.cjs` | 121 |
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 283 |
+| `scripts/audit-scan.mjs` | 284 |
 | `scripts/auto-commit-lib.mjs` | 100 |
 | `scripts/auto-commit.mjs` | 267 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -504,6 +505,7 @@
 | `scripts/tests/obsidian.test.cjs` | 94 |
 | `scripts/tests/open-items.test.cjs` | 87 |
 | `scripts/tests/palettes.test.cjs` | 75 |
+| `scripts/tests/panel-layout.test.cjs` | 59 |
 | `scripts/tests/paths.test.cjs` | 88 |
 | `scripts/tests/perf.test.cjs` | 42 |
 | `scripts/tests/ports.test.cjs` | 101 |

@@ -39,7 +39,7 @@ ok(/pointer-events-none/.test(comp), 'pencere kalıcı (arka plan etkileşimli)'
 const app = read('src/App.tsx') + '\n' + read('src/services/appMenus.ts'); // menü ve palet tanımı appMenus.ts'e taşındı (15.12.2026)
 ok(/const toggleAgent = /.test(app) && /agentOpen/.test(app), 'App: toggleAgent ve agentOpen var');
 ok(/showRightPanel === 'ai'\) setAgentOpen\(false\)/.test(app), 'yan panel AI açılınca ajan penceresi kapanır (sohbet deposu çakışmaz)');
-ok(/setShowRightPanel\(\(p\) => \(p === 'ai' \? null : p\)\)/.test(app), 'pencere açılınca yan panel AI kapanır');
+ok(/setShowRightPanel\(closeInlineAi\)/.test(app) && /p === 'ai' \? null : p/.test(read('src/services/panelLayout.ts')), 'pencere açılınca yan panel AI kapanır (closeInlineAi: yalnız ai kapanır, önizleme kalır)');
 ok(/<AgentWindow\s/.test(app) && /preferAgent/.test(app), 'pencere AIAssistant\'ı ajan modunda barındırır');
 ok(/id: 'agentWin'/.test(app), 'komut paletinde girdi var');
 ok(/label: t\('agentWinName'\)/.test(app) && /hdr-ai-label">\{t\('agentWinName'\)\}/.test(app), 'başlıktaki düğme ve komut adı seçili dile çevrilir (agentWinName, 8 dil)');

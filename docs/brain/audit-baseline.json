@@ -2,11 +2,6 @@
  "date": "18.12.2026",
  "items": [
   {
-   "k": "SEC-EVAL|electron/dev/notebook-kernel.cjs",
-   "n": 1,
-   "sev": "yüksek"
-  },
-  {
    "k": "PERF-BIGFILE|src/App.tsx",
    "n": 1,
    "sev": "orta"
@@ -149,11 +144,6 @@
   {
    "k": "Q-ANY|src/components/EditorArea.tsx",
    "n": 5,
-   "sev": "düşük"
-  },
-  {
-   "k": "Q-ANY|src/services/fileOps.ts",
-   "n": 1,
    "sev": "düşük"
   },
   {

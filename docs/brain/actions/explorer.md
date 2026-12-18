@@ -4,7 +4,7 @@ purpose: Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bır
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
 watches: [src/components/FileTree.tsx, src/services/explorerSmart.ts]
-enforcedBy: [scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs]
+enforcedBy: [scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs]
 triggers: ["gezgin", "explorer", "dosya ağacı", "filtre", "sürükle", "taşı", "sırala", "gizli dosya", "klasör sıkıştır", "simge stili"]
 type: aksiyon
 ---
@@ -63,9 +63,9 @@ Belirti: `npm run electron:dev` ile IDE açıkken (özellikle NovaCode-Studio kl
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]] · [[ui-design]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Denetleyen testler:** `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`
+- **Denetleyen testler:** `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`
 - **İzlediği kod:** `src/components/FileTree.tsx`, `src/services/explorerSmart.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261218-091950-fileops-electron-0f0b|18.12.2026 · fileops-electron]]: App.tsx panel dilimleri (ayrı oturum, önce test); analitik ENDPOINT alan adı bekliyor. · [[20261217-110618-notebook-sqlite-b70f|17.12.2026 · notebook-sqlite]]: electron:dev ile canlı doğrulama; notebook dış değişiklikte yenilenmiyor; sıradaki: çoklu…
+- **Açık işler:** [[20261218-093019-panel-yerlesim-b694|18.12.2026 · panel-yerlesim]]: analitik ENDPOINT alan adı bekliyor. · [[20261218-091950-fileops-electron-0f0b|18.12.2026 · fileops-electron]]: App.tsx panel dilimleri (ayrı oturum, önce test); analitik ENDPOINT alan adı bekliyor. · [[20261217-110618-notebook-sqlite-b70f|17.12.2026 · notebook-sqlite]]: electron:dev ile canlı doğrulama; notebook dış değişiklikte yenilenmiyor; sıradaki: çoklu…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı|06.12.2026 — Electron modülleri `electron/<konu>/` altı…]] · [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]] · [[karar-2026-12#06.12.2026 — Gezgin gizli klasörleri gösterir; kasada her şey görünür (kurucu isteği)|06.12.2026 — Gezgin gizli klasörleri gösterir; kasada h…]] · [[karar-2026-12#04.12.2026 — Gezgin ve Arama yerel akıllı özellikler, AI öneri yok|04.12.2026 — Gezgin ve Arama: yerel akıllı özellikler, …]] · [[karar-2026-11#12.11.2026 (Ayarlar penceresi, Gezgin)|12.11.2026 (Ayarlar penceresi, Gezgin)]]
 - **Son sürümler (tahmini):** [[v1.19.10]] · [[v1.19.0]] · [[v1.6.0]]
 - **Harita:** [[MAP]]
@@ -75,4 +75,7 @@ Belirti: `npm run electron:dev` ile IDE açıkken (özellikle NovaCode-Studio kl
 
 ## Dosya oluşturma/silme servisi (18.12.2026)
 `src/services/fileOps.ts` (`createOnDisk`, `deleteOnDisk`, `buildTargetPath`, `tabIdsUnder`): App.tsx'ten taşındı, davranış aynı (App.tsx 2594 → 2577 satır). Bağımlılıklar dışarıdan verilir; `scripts/tests/file-ops.test.cjs` ayırıcı/iç içe yol, kardeş klasör ("src" ≠ "srcx") eşlemesi, hata yolunda sekmenin kapanmaması (B-03), çöp kutusu başarısız + onay → kalıcı silme akışını sınar. Mock (klasörsüz) yolu App.tsx'te kaldı. Güvenlik ana süreçte (`fs:createFile/createFolder/deleteItem`) denetlenir; servis yetki vermez.
+
+## Panel yerleşim kararları (18.12.2026)
+`src/services/panelLayout.ts` (saf): `pickSidebarTab` (etkin sekmeye tekrar basınca kapat; `force` kısayolda kapatmaz, git'i çağıran yeniler), `zenToggle` (düzen kopyası saklanır/geri gelir), `closeInlineAi`, `aiToggleAction` (ajan penceresi açıksa odaklan), `isRightPanelOverlay` (editöre ≥300 px kalmıyorsa sağ panel üstüne biner). App.tsx yalnız durumu yazar ve yan etkileri (alışkanlık sayımı, git yenileme) tetikler; `scripts/tests/panel-layout.test.cjs` 21 denetimle sınar. Ölçüm: Ctrl+B senaryosu taşıma öncesi ve sonrası aynı (16 commit / 815 çizim). Panellerin JSX'i (LazyPanel sarmalayıcıları) bilinçli olarak App.tsx'te: prop yüzeyi çok geniş, saf mantık yok, getirisi düşük.
 

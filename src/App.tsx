@@ -102,6 +102,7 @@ import type { FileItem, GitStatus } from './types';
 import type { PickerMode } from './components/BranchPicker';
 import { normPath } from './services/problems';
 import { createOnDisk, deleteOnDisk } from './services/fileOps';
+import { pickSidebarTab, zenToggle, closeInlineAi, aiToggleAction, isRightPanelOverlay, type SidebarTab, type ZenSnap } from './services/panelLayout';
 import { useTreeSync } from './services/useTreeSync';
 import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
@@ -238,7 +239,7 @@ export function App() {
   }, [lastCommit?.ts]);
 
   // Paneller
-  const [activeSidebarTab, setActiveSidebarTab] = useState<'files' | 'search' | 'git' | 'extensions' | 'debug' | 'mcp'>('files');
+  const [activeSidebarTab, setActiveSidebarTab] = useState<SidebarTab>('files');
   // Önizleme varsayılan olarak kapalı; yalnız HTML dosyasında düğmesi görünür.
   const [showRightPanel, setShowRightPanel] = useState<'preview' | 'ai' | null>(null);
   // Ajan penceresi: yan panelle aynı sohbet deposunu paylaştığı için ikisi birlikte açık kalmaz
@@ -315,7 +316,7 @@ export function App() {
   const menuBarVisible = menuBarSetting && !zen;
   const aiButtonVisible = useSettingValue('aiButtonVisible') !== false;  const [layoutOpen, setLayoutOpen] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(() => !!document.fullscreenElement);
-  const zenSnap = useRef<{ sidebar: boolean; terminal: boolean; right: 'preview' | 'ai' | null } | null>(null);
+  const zenSnap = useRef<ZenSnap | null>(null);
   const treeDensity = useSettingValue('treeDensity');
   const treeIndentGuides = useSettingValue('treeIndentGuides') !== false;
   const showOpenEditors = useSettingValue('showOpenEditors') !== false;
@@ -1335,7 +1336,7 @@ export function App() {
   const toggleAgent = () => {
     const aw = window.electronAPI?.agentWin;
     if (aw) {
-      setShowRightPanel((p) => (p === 'ai' ? null : p));
+      setShowRightPanel(closeInlineAi);
       setAgentOpen(false);
       recordHabit('ai');
       void aw.open();
@@ -1344,13 +1345,14 @@ export function App() {
     if (agentOpen) { setAgentOpen(false); return; }
     setShowLanding(false);
     setShowSettings(false);
-    setShowRightPanel((p) => (p === 'ai' ? null : p));
+    setShowRightPanel(closeInlineAi);
     setAgentOpen(true);
     recordHabit('ai');
   };
   const toggleAI = () => {
-    if (agentWinOpen) { void window.electronAPI?.agentWin?.open(); return; } // sohbet deposu tek pencerede akar: ajan penceresine odaklan
-    if (aiOpen) { setShowRightPanel(null); return; }
+    const act = aiToggleAction(agentWinOpen, aiOpen);
+    if (act === 'focus-agent') { void window.electronAPI?.agentWin?.open(); return; } // sohbet deposu tek pencerede akar: ajan penceresine odaklan
+    if (act === 'close') { setShowRightPanel(null); return; }
     setShowLanding(false);
     setShowSettings(false);
     setShowRightPanel('ai');
@@ -1360,9 +1362,7 @@ export function App() {
   // Kenar çubuğu (Gezgin) ana sayfada da açık kalır; yalnız kullanıcı kapatırsa kapanır
   const sidebarShown = sidebarVisible;
   // Sağ panel (YZ/önizleme): editöre en az 300 px kalıyorsa yanına dizilir (editör ezilmez, geçiş akıcı); kalmıyorsa üstüne biner
-  const rightPanelW = showRightPanel === 'preview' ? previewWidth : aiWidth;
-  const dockedNeed = (activityBarVisible ? 56 : 0) + (sidebarShown && !compactLeft ? sbW + 10 : 0) + Math.min(rightPanelW, Math.round(vw * 0.4)) + 300 + 24;
-  const compactRight = compactLeft || vw < dockedNeed;
+  const compactRight = isRightPanelOverlay({ compactLeft, vw, activityBarVisible, sidebarShown, sidebarWidth: sbW, rightPanel: showRightPanel, previewWidth, aiWidth });
 
   // Düzeni özelleştir: tam ekran, Zen modu, yoğunluk
   const toggleFullScreen = () => {
@@ -1370,18 +1370,11 @@ export function App() {
     else void document.documentElement.requestFullscreen().catch(() => undefined);
   };
   const toggleZen = () => {
-    if (!zen) {
-      zenSnap.current = { sidebar: sidebarVisible, terminal: showBottomTerminal, right: showRightPanel };
-      setSidebarVisible(false);
-      setShowBottomTerminal(false);
-      setShowRightPanel(null);
-      setZen(true);
-    } else {
-      const sn = zenSnap.current;
-      zenSnap.current = null;
-      if (sn) { setSidebarVisible(sn.sidebar); setShowBottomTerminal(sn.terminal); setShowRightPanel(sn.right); }
-      setZen(false);
-    }
+    const d = zenToggle(zen, { sidebar: sidebarVisible, terminal: showBottomTerminal, right: showRightPanel }, zenSnap.current);
+    zenSnap.current = d.snap;
+    // Çıkışta saklı düzen yoksa mevcut düzene dokunulmaz (apply = mevcut)
+    setSidebarVisible(d.apply.sidebar); setShowBottomTerminal(d.apply.terminal); setShowRightPanel(d.apply.right);
+    setZen(d.zen);
   };
   const zenToggleRef = useRef(toggleZen);
   zenToggleRef.current = toggleZen;
@@ -1430,27 +1423,16 @@ export function App() {
   const canPreview = previewable || !!localUrl; // yerel sunucu adresi yakalandıysa dosya olmasa da önizlenebilir
 
   // Etkinlik çubuğu: etkin sekmeye tekrar basmak kenar çubuğunu kapatır (VS Code davranışı)
-  const pickSidebar = (tab: 'files' | 'search' | 'git' | 'extensions' | 'debug' | 'mcp') => {
-    if (activeSidebarTab === tab && sidebarVisible) {
-      setSidebarVisible(false);
-      return;
-    }
-    setShowLanding(false);
-    setShowSettings(false);
-    setActiveSidebarTab(tab);
-    setSidebarVisible(true);
-    if (tab !== 'files') recordHabit(tab);
-    if (tab === 'git') refreshGitStatus();
+  const applySidebarPick = (d: ReturnType<typeof pickSidebarTab>) => {
+    if (d.leaveSurfaces) { setShowLanding(false); setShowSettings(false); setActiveSidebarTab(d.tab); }
+    setSidebarVisible(d.visible);
+    if (d.recordHabit && d.tab !== 'files') recordHabit(d.tab);
+    if (d.refreshGit) refreshGitStatus();
   };
+  const pickSidebar = (tab: SidebarTab) => applySidebarPick(pickSidebarTab({ tab: activeSidebarTab, visible: sidebarVisible }, tab));
 
   // Kısayoldan açılışta (ör. Ctrl+Shift+F) sekme zaten açıksa kapatmaz
-  const pickSidebarForce = (tab: 'files' | 'search' | 'git' | 'extensions' | 'debug' | 'mcp') => {
-    setShowLanding(false);
-    setShowSettings(false);
-    setActiveSidebarTab(tab);
-    setSidebarVisible(true);
-    if (tab !== 'files') recordHabit(tab);
-  };
+  const pickSidebarForce = (tab: SidebarTab) => applySidebarPick(pickSidebarTab({ tab: activeSidebarTab, visible: sidebarVisible }, tab, true));
 
   // Akıllı karşılama: öneri kartına dokunuldu. Her eylem mevcut işleyiciyi kullanır; sayım çift tetikte (1,5 sn) tekrarlanmaz.
   const runHabit = (a: HabitAction) => {
