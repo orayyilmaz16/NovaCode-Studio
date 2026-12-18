@@ -35,9 +35,15 @@ export function satisfiesPip(range, version) {
 /** requirements.txt metninden { paket: aralık }. Yorum/boş satır atılır. */
 export function parseRequirements(text) {
   const out = {};
-  for (const line of text.split(/\r?\n/)) {
-    const m = /^([A-Za-z0-9_.-]+)\s*((?:[<>=~!]=?\s*[\d.]+\s*,?\s*)+)$/.exec(line.replace(/#.*/, "").trim());
-    if (m) out[m[1]] = m[2].replace(/\s+/g, "");
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.split("#")[0].trim();
+    const at = line.search(/[<>=~!]/);
+    if (at <= 0) continue;
+    const name = line.slice(0, at).trim();
+    if (!/^[A-Za-z0-9_.-]+$/.test(name)) continue;
+    // Dallanmasız denetim: her virgüllü parça tek işleç + sürüm (iç içe niceleyici yok, ReDoS'a açık değil)
+    const clauses = line.slice(at).split(",").map((c) => c.replace(/\s+/g, ""));
+    if (clauses.every((c) => /^(?:>=|<=|==|~=|!=|>|<)\d+(?:\.\d+)*$/.test(c))) out[name] = clauses.join(",");
   }
   return out;
 }
