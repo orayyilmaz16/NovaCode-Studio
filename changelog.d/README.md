@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261218-191839-devcontainer-docker-dogrulama-ccb1|improve · Dev Container]] → [[devcontainer]] · [[notebook]] · [[testing]]
 - [[20261218-190429-kabul-sablon-denetim-9eab|improve · Denetim]] → [[templates]] · [[docs/brain/actions/audit|audit]] · [[qa-agile]]
 
 Bağlam: [[MAP]]

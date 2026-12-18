@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261218-191840-docker-node-python-0528|18.12.2026 · docker-node-python]] → [[devcontainer]]
 - [[20261218-190430-kabul-sablon-denetim-7751|18.12.2026 · kabul-sablon-denetim]] → [[docs/brain/actions/audit|audit]]
 - [[20261218-093019-panel-yerlesim-b694|18.12.2026 · panel-yerlesim]] → [[explorer]]
 - [[20261218-091950-fileops-electron-0f0b|18.12.2026 · fileops-electron]] → [[explorer]]

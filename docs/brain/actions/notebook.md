@@ -41,3 +41,6 @@ type: aksiyon
 <!-- vault:links:end -->
 
 **Bkz:** [[templates]] (Python defteri şablonu).
+
+## Grafik çıktısı testi (18.12.2026)
+Çekirdeğin `figs()` yolu (matplotlib açık figürleri → PNG base64 `display_data`, sonra `close('all')`) matplotlib kurulu olmasa da sahte `matplotlib.pyplot` ile sınanır (`notebook.test.cjs`): her açık figür tek görsel olur, baytlar çıktıya taşınır, sonraki hücrede tekrar edilmez. Görüntüleme tarafı zaten `image/png` için katı base64 denetimi yapar. Matplotlib yalnız hücre `import` ettiyse (`sys.modules`) devreye girer; ek içe aktarma maliyeti yoktur.
