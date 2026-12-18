@@ -49,6 +49,7 @@ const VERIFIED = [
   { id: "PERF-LISTENER-LEAK", file: "src/components/ResizeHandle.tsx", on: "14.12.2026", why: "pagehide/visibilitychange boşaltma dinleyicileri sayfa ömrü boyunca tek sefer (flushHooked) kurulur; kaldırılmaları gerekmez" },
   { id: "PERF-LS-WRITE", file: "src/components/DiffHunks.tsx", on: "14.12.2026", why: "yalnız tıklamayla açma/kapama (tek boolean); sık yol değil" },
   { id: "PERF-LS-WRITE", file: "src/components/GitPanel.tsx", on: "14.12.2026", why: "bölüm açma/kapama durumu yalnız tıklamayla değişir (effect yalnız [open] bağımlı); taslak yazımı zaten 400 ms gecikmeli" },
+  { id: "SEC-EVAL", file: "electron/dev/notebook-kernel.cjs", on: "18.12.2026", why: "eval JavaScript'te değil, çekirdeğe gömülü Python metnindedir (hücrenin son ifadesinin değerini hesaplar). Çalıştırma yalnız kullanıcı \"Çalıştır\"a tıklayınca ve GÜVENİLEN klasörde olur; hücre kodu zaten kullanıcı kodudur (terminal ile aynı güven modeli, notebook.md)" },
   { id: "SEC-HTTP", file: "electron/ai/ai-provider.cjs", on: "16.12.2026", why: "http:// yalnız localhost/127.0.0.1/[::1] için kabul edilir, başka adres https:// zorunlu (satır 21 denetimi)" },
   { id: "SEC-HTTP", file: "server/analytics-server.mjs", on: "16.12.2026", why: "`new URL(req.url, \"http://x\")` yalnız göreli yolu ayrıştırmak için sahte taban; ağa istek gitmez" },
   { id: "SEC-HTTP", file: "src/services/agentPaneUtils.ts", on: "16.12.2026", why: "şemasız girdiye http:// eklenir ama yalnız localhost/127.0.0.1 kabul edilir, kullanıcı bilgisi reddedilir" },

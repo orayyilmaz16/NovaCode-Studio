@@ -2,9 +2,10 @@
 // sekme işlemleri dışarıdan verilir, böylece `scripts/tests/file-ops.test.cjs` gerçek arayüz olmadan sınar.
 // Güvenlik ana süreçte de denetlenir (fs:createFile/createFolder/deleteItem: çalışma klasörü kapsamı, kök silinemez).
 import type { FileItem } from '../types';
+import type { TextKey } from '../i18n/uiText';
 
 type Log = (type: 'info' | 'log' | 'warn' | 'error', text: string) => void;
-type Tr = (key: any) => string;
+type Tr = (key: TextKey) => string;
 
 const sepOf = (p: string) => (p.includes('\\') ? '\\' : '/');
 const norm = (p: string) => p.split('\\').join('/').toLowerCase();

@@ -26,6 +26,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261218-093019-panel-yerlesim-b694|18.12.2026 · panel-yerlesim]]: analitik ENDPOINT alan adı bekliyor. → [[explorer]]
 - [[20261218-091950-fileops-electron-0f0b|18.12.2026 · fileops-electron]]: App.tsx panel dilimleri (ayrı oturum, önce test); analitik ENDPOINT alan adı bekliyor. → [[explorer]]
 - [[20261218-090211-react-flask-vault-3756|18.12.2026 · react-flask-vault]]: App.tsx dosya oluşturma/silme ve paneller (önce davranış testi); analitik ENDPOINT alan adı bekliyor. → [[templates]]
 - [[20261218-085124-optimizasyon-turu-b832|18.12.2026 · optimizasyon-turu]]: Monaco kullanılmayan dil paketlerini ayıklama (kurulum boyutu) ölçülmedi; analitik ENDPOINT alan adı bekliyor. → [[testing]]

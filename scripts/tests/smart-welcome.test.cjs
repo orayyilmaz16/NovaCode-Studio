@@ -80,7 +80,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     const ids = [...app.matchAll(/recordHabit\('(\w+)'\)/g)].map((m) => m[1]);
     ok(ids.length >= 12 && ids.every((i) => H.isHabitAction(i)), `App: ${ids.length} sayım noktasının hepsi geçerli kimlik`, ids.filter((i) => !H.isHabitAction(i)).join());
     for (const a of ['openFolder', 'newFile', 'quickOpen', 'palette', 'terminal', 'settings', 'ai', 'run', 'save']) ok(ids.includes(a), `App: '${a}' için sayım noktası var`);
-    ok(/if \(tab !== 'files'\) recordHabit\(tab\)/.test(app), 'App: kenar çubuğu sekmeleri (git/search/extensions/debug/mcp) merkezi sayılıyor');
+    ok(/d\.recordHabit && d\.tab !== 'files'\) recordHabit\(d\.tab\)/.test(app) && /recordHabit: tab !== 'files'/.test(read('src/services/panelLayout.ts')), 'App: kenar çubuğu sekmeleri (git/search/extensions/debug/mcp) merkezi sayılıyor (karar panelLayout.ts, sayım App.tsx)');
     // gizlilik: bileşen ağa/IPC'ye çıkmaz, HTML basmaz
     const src = read('src/components/SmartWelcome.tsx');
     ok(!/fetch\(|electronAPI|dangerouslySetInnerHTML|innerHTML/.test(src), 'gizlilik/güvenlik: bileşen ağ, IPC ve ham HTML kullanmaz');

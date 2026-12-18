@@ -29,7 +29,7 @@ ok(/aria-haspopup="dialog"/.test(app) && /aria-expanded=\{layoutOpen\}/.test(app
 ok((app.match(/layoutCustomize/g) || []).length >= 3, 'App: düğme, Görünüm menüsü ve palette girişi var');
 ok(/e\.key === 'F11' && !e\.shiftKey/.test(app) && /requestFullscreen/.test(app) && /fullscreenchange/.test(app), 'App: F11 tam ekranı açıp kapatır ve durumu dinler (hata ayıklama F11 öncelikli kalır)');
 ok(app.indexOf("e.key === 'F11' && dbgStatus === 'paused'") < app.indexOf("e.key === 'F11' && !e.shiftKey"), 'App: duraklamış hata ayıklamada F11 hâlâ "içine gir"');
-ok(/zenSnap/.test(app) && /sn\.sidebar/.test(app) && /sn\.terminal/.test(app) && /sn\.right/.test(app), 'Zen: çıkışta kenar çubuğu/terminal/sağ panel eski haline döner');
+ok(/zenSnap/.test(app) && /zenToggle\(zen,/.test(app) && /d\.apply\.sidebar/.test(app) && /d\.apply\.terminal/.test(app) && /d\.apply\.right/.test(app), 'Zen: çıkışta kenar çubuğu/terminal/sağ panel eski haline döner (karar panelLayout.ts, davranış panel-layout.test.cjs)');
 ok(/k === 'k'/.test(app) && /k === 'z'/.test(app) && /now - escAt < 600/.test(app), 'Zen: Ctrl+K Z ve Esc Esc');
 ok(/const activityBarVisible = activityBarSetting && !zen/.test(app) && /const statusBarVisible = statusBarSetting && !zen/.test(app), 'Zen: çubuklar kalıcı ayara dokunmadan gizlenir');
 ok(/centeredLayout && !split \? 'w-full max-w-\[1000px\] mx-auto'/.test(app), 'Ortalanmış düzen: bölünmüş görünümde uygulanmaz');
@@ -47,7 +47,7 @@ ok(/aria-checked/.test(menu) && /prev\.current/.test(menu), 'LayoutMenu: tik dur
 ok(/!flat\[i\]\.disabled/.test(menu), 'LayoutMenu: pasif satırlar atlanır');
 
 // Sağ panel duyarlılığı: yanına dizilir ya da üstüne biner; biner modda arka perde ve çerçeveden taşmayan genişlik
-ok(/const compactRight = compactLeft \|\| vw < dockedNeed/.test(app) && /const dockedNeed =/.test(app), 'Sağ panel: yer varsa yanına dizilir, yoksa üstüne biner (sabit 1100 px eşiği yok)');
+ok(/const compactRight = isRightPanelOverlay\(/.test(app) && /return d\.compactLeft \|\| d\.vw < need/.test(read('src/services/panelLayout.ts')), 'Sağ panel: yer varsa yanına dizilir, yoksa üstüne biner (sabit 1100 px eşiği yok; hesap panelLayout.ts)');
 ok((app.match(/\{compactRight && <div className="absolute inset-0 z-20 bg-black\/30 animate-fade-in" onClick=\{\(\) => setShowRightPanel\(null\)\}/g) || []).length === 2, 'Sağ panel: biner modda arka perde (dışına tıkla kapat), YZ ve önizlemede');
 ok(!/z-30 flex border-s border-nv-border/.test(app) && /max-w-\[calc\(100%-var\(--frame\)\)\]/.test(app), 'Sağ panel: biner kap taşmaz, kenar çizgisi yok');
 
