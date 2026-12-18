@@ -118,6 +118,7 @@ import { getRecentFolders, invalidateRecentFolders } from './services/recentFold
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
 import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
+import { createFileMoves } from './services/useFileMoves';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
 import { useSessionPersistence } from './services/useSessionPersistence';
@@ -1121,38 +1122,7 @@ export function App() {
     });
   };
 
-  const handleRename = async (item: FileItem, newName: string) => {
-    if (!item.path || !window.electronAPI?.renameItem) return;
-    const oldPath = item.path;
-    const sep = sepOf(oldPath);
-    const next = oldPath.slice(0, Math.max(oldPath.lastIndexOf('\\'), oldPath.lastIndexOf('/'))) + sep + newName;
-    const res = await window.electronAPI.renameItem(oldPath, next);
-    if (!res.success) {
-      addLog('error', t('appRenameFail').replace('{e}', res.error ?? newName));
-      return;
-    }
-    // Açık sekmeleri yeni yola taşı (klasör adı değiştiyse içindeki dosyalar da)
-    remapTabs(oldPath, next, newName);
-    await refreshTree();
-    addLog('info', t('appRenamed').replace('{a}', item.name).replace('{b}', newName));
-  };
-
-  // Sürükle-bırak taşıma (Gezgin): kaynak, çalışma klasörü içindeki hedef klasöre taşınır; açık sekmeler yeni yola geçer.
-  // Güvenlik ana süreçte de denetlenir (fs:renameItem: kapsam + üzerine yazmama).
-  const handleMove = async (srcPath: string, targetDir: string) => {
-    if (!window.electronAPI?.renameItem) return;
-    const sep = sepOf(srcPath);
-    const name = srcPath.slice(Math.max(srcPath.lastIndexOf('\\'), srcPath.lastIndexOf('/')) + 1);
-    const next = targetDir.replace(/[\\/]+$/, '') + sep + name;
-    const res = await window.electronAPI.renameItem(srcPath, next);
-    if (!res.success) {
-      addLog('error', t('appMoveFail').replace('{e}', res.error ?? name));
-      return;
-    }
-    remapTabs(srcPath, next);
-    await refreshTree();
-    addLog('info', t('appMoved').replace('{a}', name).replace('{b}', targetDir));
-  };
+  const { handleRename, handleMove } = createFileMoves({ addLog, remapTabs, refreshTree });
 
   const handleCloseAll = async () => {
     flushEditorChanges();

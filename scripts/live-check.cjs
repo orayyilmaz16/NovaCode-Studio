@@ -142,7 +142,7 @@ const hasPython = ['python', 'python3', 'py'].some((c) => { try { return spawnSy
     // Şablondan yeni proje penceresi: açılır, beş şablon var, geçersiz ad hata verir (yerel diyalog açılmaz)
     await ev(`window.dispatchEvent(new CustomEvent('nova:new-project')); true`);
     ok(await waitFor(`!!document.querySelector('[role="dialog"] [role="radiogroup"]')`, 15000), 'şablon penceresi açıldı');
-    ok((await ev(`document.querySelectorAll('[role="dialog"] [role="radio"]').length`)) === 5, 'beş şablon listelendi');
+    ok((await ev(`document.querySelectorAll('[role="dialog"] [role="radio"]').length`)) === 7, 'yedi şablon listelendi');
     ok((await ev(`document.querySelector('[role="dialog"] button.bg-indigo-500').disabled`)) === true, 'ad boşken "Oluştur" kapalı');
     await ev(`(() => { const i = document.getElementById('tpl-name'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, '../kotu'); i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
     ok((await ev(`document.querySelector('[role="dialog"] button.bg-indigo-500').disabled`)) === true, 'geçersiz ad ("../kotu") reddedildi, düğme kapalı');

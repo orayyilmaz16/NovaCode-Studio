@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FileCode2, Globe, Notebook, Send, SquareTerminal, X } from 'lucide-react';
+import { FileCode2, Globe, Notebook, NotebookText, Send, Server, SquareTerminal, X } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextTemplates';
 import type { FileItem } from '../types';
@@ -15,6 +15,8 @@ const TEMPLATES: { id: string; icon: React.ReactNode; title: TextKey; desc: Text
   { id: 'python', icon: <FileCode2 size={16} />, title: 'tplPython', desc: 'tplPythonD' },
   { id: 'http', icon: <Send size={16} />, title: 'tplHttp', desc: 'tplHttpD' },
   { id: 'notebook', icon: <Notebook size={16} />, title: 'tplNotebook', desc: 'tplNotebookD' },
+  { id: 'api', icon: <Server size={16} />, title: 'tplApi', desc: 'tplApiD' },
+  { id: 'notes', icon: <NotebookText size={16} />, title: 'tplNotes', desc: 'tplNotesD' },
 ];
 const NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 

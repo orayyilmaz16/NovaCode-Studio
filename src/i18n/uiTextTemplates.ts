@@ -64,6 +64,18 @@ export const TPL_TEXT = {
   'tplNotebookD': {
     tr: "Metin ve kod hücreleri; Python gerekir.", en: "Text and code cells; requires Python.", de: "Text- und Codezellen; erfordert Python.", ru: "Текстовые и кодовые ячейки; нужен Python.", ar: "خلايا نصية وبرمجية؛ يتطلب Python.", es: "Celdas de texto y código; requiere Python.", fr: "Cellules de texte et de code ; nécessite Python.", az: "Mətn və kod xanaları; Python tələb edir.",
   },
+  'tplApi': {
+    tr: "Node.js API (bağımlılıksız)", en: "Node.js API (no dependencies)", de: "Node.js-API (ohne Abhängigkeiten)", ru: "API на Node.js (без зависимостей)", ar: "واجهة API بـ Node.js (بلا اعتماديات)", es: "API de Node.js (sin dependencias)", fr: "API Node.js (sans dépendances)", az: "Node.js API (asılılıqsız)",
+  },
+  'tplApiD': {
+    tr: "Yalnız yerel adreste dinleyen küçük HTTP sunucusu ve .http örneği.", en: "Small HTTP server listening on localhost only, with a .http example.", de: "Kleiner HTTP-Server, der nur auf localhost lauscht, mit .http-Beispiel.", ru: "Небольшой HTTP-сервер, слушающий только localhost, с примером .http.", ar: "خادم HTTP صغير يستمع إلى localhost فقط مع مثال .http.", es: "Pequeño servidor HTTP que escucha solo en localhost, con un ejemplo .http.", fr: "Petit serveur HTTP écoutant uniquement sur localhost, avec un exemple .http.", az: "Yalnız localhost-da dinləyən kiçik HTTP server və .http nümunəsi.",
+  },
+  'tplNotes': {
+    tr: "Markdown notları", en: "Markdown notes", de: "Markdown-Notizen", ru: "Заметки Markdown", ar: "ملاحظات Markdown", es: "Notas en Markdown", fr: "Notes Markdown", az: "Markdown qeydləri",
+  },
+  'tplNotesD': {
+    tr: "README ve not dosyası; Mermaid diyagram örneğiyle.", en: "README and a note file, with a Mermaid diagram example.", de: "README und eine Notizdatei, mit Mermaid-Diagrammbeispiel.", ru: "README и файл заметки, с примером диаграммы Mermaid.", ar: "ملف README وملف ملاحظات مع مثال مخطط Mermaid.", es: "README y un archivo de notas, con un ejemplo de diagrama Mermaid.", fr: "README et un fichier de notes, avec un exemple de diagramme Mermaid.", az: "README və qeyd faylı, Mermaid diaqram nümunəsi ilə.",
+  },
 } satisfies Record<string, Dict>;
 
 export type TplTextKey = keyof typeof TPL_TEXT;
