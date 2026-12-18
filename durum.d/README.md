@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261218-091950-fileops-electron-0f0b|18.12.2026 · fileops-electron]] → [[explorer]]
 - [[20261218-090211-react-flask-vault-3756|18.12.2026 · react-flask-vault]] → [[templates]]
 - [[20261218-085124-optimizasyon-turu-b832|18.12.2026 · optimizasyon-turu]] → [[testing]]
 - [[20261218-083913-docker-dogrulama-stash-91a5|18.12.2026 · docker-dogrulama-stash]] → [[devcontainer]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]] → [[mcp]] · [[security-kvkk]] · [[testing]]
 - [[20261213-111647-codeql-baglanti-duzeltme-f96e|13.12.2026 · codeql-baglanti-duzeltme]] → [[testing]] · [[ui-design]]
 - [[20261213-111037-kasa-baglam-baglantilari-5bc5|13.12.2026 · kasa-baglam-baglantilari]] → [[obsidian]] · [[merge-conflicts]]
-- [[20261213-102456-ci-test-tasinabilirlik-8013|13.12.2026 · ci-test-tasinabilirlik]] → [[testing]]
 - [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]] → [[obsidian]] · [[doc-sync]]
 - [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]] → [[mcp]] · [[testing]] · [[obsidian]]
 - [[20261212-080855-test-kosucu-ve-bolme-a54e|12.12.2026 · test-kosucu-ve-bolme]] → [[analytics]] · [[docs/brain/actions/audit|audit]] · [[git-github]]
