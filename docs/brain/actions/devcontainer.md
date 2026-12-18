@@ -38,6 +38,7 @@ Yerel dosya + yerel Docker. İmaj ilk kullanımda kayıt defterinden (Docker Hub
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
 - **Denetleyen testler:** `devcontainer.test.cjs`
 - **İzlediği kod:** `src/services/devContainer.ts`, `src/services/useDevContainer.ts`, `src/i18n/uiTextDevContainer.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261218-191840-docker-node-python-0528|18.12.2026 · docker-node-python]]: analitik ENDPOINT alan adı bekliyor.
 - **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]] · [[karar-2026-12#04.12.2026 — `motion-press` kapsayıcılarda yasak|04.12.2026 — `motion-press` kapsayıcılarda yasak]] · [[karar-2026-11#27.11.2026 (Docker boru hattı)|27.11.2026 (Docker boru hattı)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + Caddy, sslip.io)|27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + …]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
@@ -47,3 +48,6 @@ Yerel dosya + yerel Docker. İmaj ilk kullanımda kayıt defterinden (Docker Hub
 
 ## Tasarım taslağı: Dockerfile/compose desteği (uygulanmadı, 18.12.2026)
 Bugünkü güvenlik modeli yalnız hazır `image` + `forwardPorts` okur ve kullanıcı tam komutu görüp onaylar. `dockerFile`/`build` eklemek yerel Docker'a **kullanıcı kodu derletmek** demektir (derleme sırasında ağ, `RUN` komutları). Eklenirse zorunlu şartlar: (1) yalnız çalışma klasörü içindeki Dockerfile (yol doğrulama, `..` yok); (2) derleme komutu da tam metniyle onaya sunulur, ayrı onay; (3) `--network=none` derleme varsayılanı değil seçenek (paket kurulumu ağ ister, bu yüzden uyarı metni); (4) `features`, `postCreateCommand`, `mounts`, `runArgs` HÂLÂ yok sayılır; (5) compose desteklenmez (çok kapsayıcı, ağ/volume yüzeyi). Gerçek Docker doğrulaması Node/Python imajlarıyla henüz yapılmadı (Docker kapalıydı).
+
+## Gerçek Docker doğrulaması: Node ve Python imajları (18.12.2026)
+Docker 29.10.2'de, uygulamanın ürettiği komutla (`generateDevContainer` → `readDevContainer` → `buildDockerRun`, Windows yolu `C:\...` ile) uçtan uca denendi: **`node:22-bookworm`** (Node v22.24.0) ve **`python:3.13-bookworm`** (Python 3.13.18). Her ikisinde: çalışma klasörü `/workspace` olarak bağlanır ve okunur; kapsayıcıdan yazılan dosya ana makinede görünür; `NoNewPrivs: 1`; `/var/run/docker.sock` YOK; port yalnız `127.0.0.1:3999` ( `docker port` → `127.0.0.1:3999`, curl 200). Bu doğrulama elle yapıldı (Docker CI'da yok); komut üretimi `devcontainer.test.cjs` ile otomatik sınanır. İnteraktif `-it` terminal oturumu uygulama içinden elle açılmadı.

@@ -102,6 +102,14 @@ const ROOT = path.join(__dirname, '..', '..');
     ok(k.status().running === false, 'durdurma sonrası çekirdek kapalı');
     const h = await k.run('try:\n    x\nexcept NameError:\n    print("temiz")');
     ok(h.ok && h.outputs[0].text === 'temiz\n', 'durdurma sonrası yeni çekirdek, durum sıfır');
+    // Grafik: matplotlib kurulu olmasa da çekirdeğin figs() yolu sahte matplotlib.pyplot ile sınanır (PNG → display_data, sonra figürler kapanır)
+    const fake = 'import sys, types\nm = types.ModuleType("matplotlib.pyplot")\nm.open = [1, 2]\nm.get_fignums = lambda: list(m.open)\nclass F:\n    def savefig(self, b, format=None, bbox_inches=None): b.write(b"\\x89PNG-" + str(len(m.open)).encode())\nm.figure = lambda n: F()\ndef _close(w): m.open.clear()\nm.close = _close\nsys.modules["matplotlib.pyplot"] = m\nprint("çiz")';
+    const fg = await k.run(fake);
+    const imgs = fg.outputs.filter((o) => o.output_type === 'display_data');
+    ok(fg.ok && imgs.length === 2 && imgs.every((o) => /^[A-Za-z0-9+/]+=*$/.test(o.data['image/png'])), 'açık her figür PNG display_data olur (base64, ek metin yok)', JSON.stringify(fg.outputs).slice(0, 200));
+    ok(Buffer.from(imgs[0].data['image/png'], 'base64').toString('latin1').includes('PNG-2'), 'figür baytları gerçekten çıktıya taşınır');
+    const fg2 = await k.run('print("sonra")');
+    ok(fg2.outputs.every((o) => o.output_type !== 'display_data'), 'figürler kapatıldı: sonraki hücrede görsel tekrarlanmaz');
     k.stop();
   }
   const ch = [];

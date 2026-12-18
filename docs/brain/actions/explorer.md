@@ -65,7 +65,6 @@ Belirti: `npm run electron:dev` ile IDE açıkken (özellikle NovaCode-Studio kl
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`
 - **İzlediği kod:** `src/components/FileTree.tsx`, `src/services/explorerSmart.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261218-093019-panel-yerlesim-b694|18.12.2026 · panel-yerlesim]]: analitik ENDPOINT alan adı bekliyor; Dev Container Node/Python imajlarıyla gerçek Docker'…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı|06.12.2026 — Electron modülleri `electron/<konu>/` altı…]] · [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]] · [[karar-2026-12#06.12.2026 — Gezgin gizli klasörleri gösterir; kasada her şey görünür (kurucu isteği)|06.12.2026 — Gezgin gizli klasörleri gösterir; kasada h…]] · [[karar-2026-12#04.12.2026 — Gezgin ve Arama yerel akıllı özellikler, AI öneri yok|04.12.2026 — Gezgin ve Arama: yerel akıllı özellikler, …]] · [[karar-2026-11#12.11.2026 (Ayarlar penceresi, Gezgin)|12.11.2026 (Ayarlar penceresi, Gezgin)]]
 - **Son sürümler (tahmini):** [[v1.19.10]] · [[v1.19.0]] · [[v1.6.0]]
 - **Harita:** [[MAP]]
