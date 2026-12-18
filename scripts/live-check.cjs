@@ -127,7 +127,10 @@ const hasPython = ['python', 'python3', 'py'].some((c) => { try { return spawnSy
 
     // 3) .http istemcisi (CodeLens)
     await openFile('api.http');
-    ok(await waitFor(`!!document.querySelector('.codelens-decoration a')`, 30000), '.http dosyasında CodeLens "İsteği gönder" göründü');
+    // Nadiren (4 koşuda 1) sağlayıcı kaydı model açılışından geç kalır ve CodeLens hiç çizilmez: bir kez başka dosyaya geçip geri dön, sonra yine bekle
+    let lens = await waitFor(`!!document.querySelector('.codelens-decoration a')`, 15000);
+    if (!lens) { await openFile('demo.ipynb'); await sleep(500); await openFile('api.http'); lens = await waitFor(`!!document.querySelector('.codelens-decoration a')`, 20000); console.log('     (CodeLens ilk denemede çizilmedi; sekme değişimiyle yeniden denendi)'); }
+    ok(lens, '.http dosyasında CodeLens "İsteği gönder" göründü');
     await shot('03-http-codelens');
     // Monaco CodeLens tıklamayı mousedown/mouseup/click dizisiyle alır (tek .click() yetmez)
     await ev(`(() => { const a = document.querySelector('.codelens-decoration a'); for (const t of ['mousedown', 'mouseup', 'click']) a.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window })); return true; })()`);

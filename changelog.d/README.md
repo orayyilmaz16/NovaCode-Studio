@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261218-091949-dosya-islemleri-servisi-b061|improve · Kararlılık]] → [[explorer]] · [[testing]] · [[versioning]]
 - [[20261218-090210-react-flask-sablon-7cc9|feat · Yeni şablonlar]] → [[templates]] · [[preview]] · [[qa-agile]]
 - [[20261218-085124-ipc-girdi-kapisi-1aea|improve · IPC güvenliği]] → [[testing]]
 - [[20261218-083915-dev-container-docker-dogrulama-faac|docs · Dev Container]] → [[devcontainer]] · [[testing]]

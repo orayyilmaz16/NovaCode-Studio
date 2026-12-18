@@ -101,6 +101,7 @@ import { previewKind } from './services/previewKind';
 import type { FileItem, GitStatus } from './types';
 import type { PickerMode } from './components/BranchPicker';
 import { normPath } from './services/problems';
+import { createOnDisk, deleteOnDisk } from './services/fileOps';
 import { useTreeSync } from './services/useTreeSync';
 import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
@@ -1054,22 +1055,14 @@ export function App() {
 
   const handleCreateFile = async (name: string, isFolder: boolean, parentDir?: string) => {
     if (currentRootPath && window.electronAPI) {
-      const baseDir = parentDir || currentRootPath;
-      // Klasörün kendi ayırıcısını kullan (Windows'ta '\', diğerlerinde '/')
-      const sep = sepOf(baseDir);
-      const relative = name.split(/[\\/]+/).filter(Boolean).join(sep);
-      const targetPath = baseDir.replace(/[\\/]+$/, '') + sep + relative;
-      const res = isFolder ? await window.electronAPI.createFolder(targetPath) : await window.electronAPI.createFile(targetPath);
-      if (res && res.success === false) {
-        addLog('error', t('appCreateFail').replace('{e}', res.error ?? name));
-        return;
-      }
-      await refreshTree();
-      addLog('info', t(isFolder ? 'appCreatedFolder' : 'appCreatedFile').replace('{n}', name));
-      if (!isFolder) {
-        const created = getAllFiles(await window.electronAPI.readDirectory(currentRootPath)).find((f) => f.path === targetPath);
-        if (created) void handleSelectFile(created);
-      }
+      const api = window.electronAPI;
+      await createOnDisk({
+        api, rootPath: currentRootPath, parentDir, name, isFolder, addLog, t, refreshTree,
+        openCreated: async (targetPath) => {
+          const created = getAllFiles(await api.readDirectory(currentRootPath)).find((f) => f.path === targetPath);
+          if (created) void handleSelectFile(created);
+        },
+      });
       return;
     }
 
@@ -1159,25 +1152,15 @@ export function App() {
   const handleDeleteFile = async (id: string) => {
     const file = openFilesRef.current.find(f => f.id === id) || findItem(files, id);
     if (file?.path && window.electronAPI?.deleteItem) {
-      // Önce çöp kutusu (B-04); taşınamazsa kullanıcıya sorulur, onaylarsa kalıcı silinir
-      let res = await window.electronAPI.deleteItem(file.path);
-      if (!res?.success && res?.trashFailed && window.confirm(t('appDeletePermanentConfirm'))) {
-        res = await window.electronAPI.deleteItem(file.path, { permanent: true });
-      }
-      // Silme başarısızsa sekme kapanmaz, "Silindi" yazılmaz (B-03)
-      if (!res?.success) {
-        addLog('error', t('appDeleteFail').replace('{e}', res?.error ?? file.name));
-        return;
-      }
-      // Klasör silindiyse içindeki açık dosyaların sekmeleri de kapanır (B-04); kaydedilmemiş düzenleme silinen dosyaya ait olduğundan sorulmaz
-      const gone = normPath(file.path);
-      const ids = openFilesRef.current
-        .filter((f) => f.path && (normPath(f.path) === gone || normPath(f.path).startsWith(gone + '/')))
-        .map((f) => f.id);
-      if (ids.length > 0) closeTabsNow(ids, false);
-      if (currentRootPath) await loadTree(currentRootPath);
-      addLog('warn', t('appDeleted').replace('{n}', file.name));
-      refreshGitStatus();
+      const api = window.electronAPI;
+      await deleteOnDisk({
+        api: { deleteItem: api.deleteItem }, file: { name: file.name, path: file.path }, openFiles: openFilesRef.current,
+        confirm: (m) => window.confirm(m), addLog, t,
+        // kaydedilmemiş düzenleme silinen dosyaya ait olduğundan sorulmaz
+        closeTabs: (ids) => closeTabsNow(ids, false),
+        reloadTree: async () => { if (currentRootPath) await loadTree(currentRootPath); },
+        refreshGit: refreshGitStatus,
+      });
       return;
     }
 

@@ -4,7 +4,7 @@
 
 ## Sürümler
 - Uygulama: **1.29.1**
-- Electron ^45.8.1 · React ^19.3.1 · Vite ^8.4.4 · TypeScript ~7.0.2 · Tailwind ^4.3.5
+- Electron ^45.8.2 · React ^19.3.1 · Vite ^8.4.4 · TypeScript ~7.0.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
 
@@ -126,7 +126,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2594 |
+| `src/App.tsx` | 2577 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 840 |
 
@@ -265,6 +265,7 @@
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
 | `src/services/extensionsService.ts` | 222 |
+| `src/services/fileOps.ts` | 83 |
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 89 |
@@ -392,7 +393,7 @@
 | `scripts/health-monitor.mjs` | 679 |
 | `scripts/ipc-input-report.mjs` | 73 |
 | `scripts/kasa-bekci.mjs` | 113 |
-| `scripts/live-check.cjs` | 156 |
+| `scripts/live-check.cjs` | 159 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
@@ -462,6 +463,7 @@
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
 | `scripts/tests/extensions.test.cjs` | 86 |
 | `scripts/tests/external-url.test.cjs` | 15 |
+| `scripts/tests/file-ops.test.cjs` | 71 |
 | `scripts/tests/formatter.test.cjs` | 158 |
 | `scripts/tests/fs-handlers.test.cjs` | 234 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
