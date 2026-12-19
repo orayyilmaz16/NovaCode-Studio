@@ -39,6 +39,7 @@ Yerel dosya + yerel Docker. İmaj ilk kullanımda kayıt defterinden (Docker Hub
 - **Denetleyen testler:** `devcontainer.test.cjs`
 - **İzlediği kod:** `src/services/devContainer.ts`, `src/services/useDevContainer.ts`, `src/i18n/uiTextDevContainer.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]] · [[karar-2026-12#04.12.2026 — `motion-press` kapsayıcılarda yasak|04.12.2026 — `motion-press` kapsayıcılarda yasak]] · [[karar-2026-11#27.11.2026 (Docker boru hattı)|27.11.2026 (Docker boru hattı)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + Caddy, sslip.io)|27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + …]]
+- **Son sürümler (tahmini):** [[v1.30.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
