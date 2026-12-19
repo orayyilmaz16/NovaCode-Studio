@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.30.2 | 19.12.2026 | patch | 2 improved: Audit | [v1.30.2](../../release-notes/v1.30.2.md) |
 | v1.30.1 | 18.12.2026 | patch | 1 improved: Stability | [v1.30.1](../../release-notes/v1.30.1.md) |
 | v1.30.0 | 18.12.2026 | minor | 4 new, 1 fix, 7 improved, 1 security: New project from template | [v1.30.0](../../release-notes/v1.30.0.md) |
 | v1.29.1 | 17.12.2026 | patch | 2 improved, 1 security: Electron 45.7.0 → 45.8.1 | [v1.29.1](../../release-notes/v1.29.1.md) |
