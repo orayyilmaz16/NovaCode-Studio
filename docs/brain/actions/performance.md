@@ -71,7 +71,7 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `perf.test.cjs`, `render-bench.test.cjs`
-- **Açık işler:** [[20261215-133601-performans-denemesi-3ade|15.12.2026 · performans-denemesi]]: ölçüm yüksüz makinede (Chrome/VS Code kapalıyken) bir kez daha alınabilir.
+- **Açık işler:** [[20261219-031856-perf-olcum-tekrar-329f|19.12.2026 · perf-olcum-tekrar]]: analitik ENDPOINT alan adı bekliyor.
 - **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[DECISIONS#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[DECISIONS#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]]
 - **Son sürümler (tahmini):** [[v1.27.2]] · [[v1.27.1]] · [[v1.19.4]]
 - **Harita:** [[MAP]]
@@ -88,3 +88,7 @@ Satırları `memo` ile ayırmak ölçüldü: yeni `nav` senaryosu (20 ok tuşu) 
 
 ## Monaco dil paketi ayıklama ölçümü (18.12.2026): yapılmaz
 `public/vs` 25 MB: `ts.worker` 7,0 MB, `editor` çekirdeği 2,5 MB, `toggleHighContrast` 1,3 MB, `css/html/json.worker` 2,2 MB; tek tek dil dosyaları (`basic-languages`: python, go, rust, sql, …) birkaç KB. Ayıklanabilir ve kullanıcı için anlamlı pay yok (TypeScript işçisi JS/TS desteği için şart), tek tek dil silmek yalnız işlev kaybettirir. Karar: dokunulmaz; açık iş kapatıldı. Bkz [[testing]].
+
+## Ölçüm tekrarı (19.12.2026)
+`render-bench` çizim/commit SAYAR (süre ölçmez), bu yüzden "makine yüksüzken tekrar al" ihtiyacı yoktur: 37 Chrome/VS Code işlemi açıkken alınan sonuç tabanla birebir aynı (load 8/548, sidebar 16/815, palette 9/1098, nav 23/361, resize 10/820, drag 12/492; idle ve mouse 0). Açılış JS'i 6.704 KB (tavan 8.179, taban 6.527: +%2,7, yeni servis/şablon kodu), ana paket bütçesi içinde. Süre ölçümü gerektiren iş çıkarsa (ör. açılış ms) ayrıca yüksüz makine şartı konur.
+

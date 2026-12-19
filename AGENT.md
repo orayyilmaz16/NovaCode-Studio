@@ -155,7 +155,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
-- 18.12.2026: Dev Container Node ve Python imajlarıyla gerçek Docker'da doğrulandı; notebook figs() yolu sahte matplotlib ile test edildi (grafik zaten varmış). Açık: analitik ENDPOINT alan adı bekliyor. <!-- alan: devcontainer -->
+- 19.12.2026: Render ölçümü yüklü makinede tekrarlandı, tabanla aynı; yüksüz makine açık işi kapatıldı. Açık: analitik ENDPOINT alan adı bekliyor.<!-- alan: performance -->
+- 18.12.2026: Dev Container Node ve Python imajlarıyla gerçek Docker'da doğrulandı; notebook figs() yolu sahte matplotlib ile test edildi (grafik zaten varmış). Açık: yok (analitik ENDPOINT maddesi en yeni notta, 19.12.2026). <!-- alan: devcontainer -->
 - 18.12.2026: Kabul listesi 180 gün yeniden inceleme, template-fresh haftalık iş akışı, bayat açık işler temizlendi (eski-00/01 ve gözle doğrulamalar açık bırakıldı), pano geçmişi/okuma kilidi bilinçli yapılmadı, Dockerfile tasarım taslağı. Açık: yok (analitik ENDPOINT maddesi en yeni notta tutulur, 18.12.2026).; <!-- alan: audit -->
 - 18.12.2026: panelLayout.ts + panel-layout testi (App.tsx 2559 satır), SEC-EVAL yanlış pozitifi kabul listesinde, fileOps Q-ANY giderildi. Panel JSX'i bilinçli olarak App.tsx'te. Açık: yok (analitik ENDPOINT maddesi en yeni notta tutulur, 18.12.2026). <!-- alan: explorer -->
 - 18.12.2026: fileOps.ts servisi + file-ops testi, Electron 45.8.2, live-check CodeLens kararsızlığı giderildi. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: explorer -->
@@ -164,5 +165,4 @@ Kurallar:
 - 18.12.2026: Dev Container komutu gerçek Docker'da doğrulandı (bağlama, NoNewPrivs, soket yok, 127.0.0.1 port). 8 eski nova-auto-carry stash'i kullanıcı onayıyla silindi (yedek yama dosyaları oturum geçici klasöründeydi). Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: devcontainer -->
 - 18.12.2026: Ajan yazma kilidi, 7 şablon, rename/move App'ten ayrıldı (App 2594 satır), kurulum 152,5 MB ölçüldü. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: performance -->
 - 18.12.2026: Şablonlar, ortak çalışma daveti, ajan panosu ve Dev Container eklendi (dar kapsam, güvenlik öncelikli). Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: templates -->
-- 17.12.2026: Canlı denetim (live:check, gerçek Electron+CDP): notebook/Mermaid/SQLite/.http geçti, notebook dışarıdan değişikliği yeniliyor. a11y:scan 0 bulgu (2 etiket düzeltildi). Performans: vw 16 px adımlı + CSS genişlikler, drag senaryosu commit 40→12, çizim 3280→492. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: performance, testing --> <!-- alan: performance -->
 <!-- durum:end -->
