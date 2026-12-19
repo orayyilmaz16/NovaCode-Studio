@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261219-031856-perf-olcum-tekrar-329f|19.12.2026 · perf-olcum-tekrar]] → [[performance]]
 - [[20261218-191840-docker-node-python-0528|18.12.2026 · docker-node-python]] → [[devcontainer]]
 - [[20261218-190430-kabul-sablon-denetim-7751|18.12.2026 · kabul-sablon-denetim]] → [[docs/brain/actions/audit|audit]]
 - [[20261218-093019-panel-yerlesim-b694|18.12.2026 · panel-yerlesim]] → [[explorer]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261214-112110-windows-kurulum-denemesi-8438|14.12.2026 · windows-kurulum-denemesi]] → [[testing]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]] → [[testing]]
 - [[20261213-114159-kasa-bekci-4415|13.12.2026 · kasa-bekci]] → [[obsidian]] · [[security-kvkk]] · [[testing]]
-- [[20261213-112602-codeql-yorum-tarayici-c5de|13.12.2026 · codeql-yorum-tarayici]] → [[obsidian]] · [[testing]]
 - [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]] → [[mcp]] · [[security-kvkk]] · [[testing]]
 - [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]] → [[obsidian]] · [[doc-sync]]
 - [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]] → [[mcp]] · [[testing]] · [[obsidian]]
