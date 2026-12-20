@@ -1,0 +1,176 @@
+{
+	"nodes": [
+		{
+			"id": "sg",
+			"type": "group",
+			"label": "Son sürümler (eskiden yeniye)",
+			"x": -24,
+			"y": -64,
+			"width": 2148,
+			"height": 340,
+			"color": "5"
+		},
+		{
+			"id": "s0",
+			"type": "file",
+			"file": "release-notes/v1.29.1.md",
+			"x": 0,
+			"y": 0,
+			"width": 420,
+			"height": 252,
+			"color": "5"
+		},
+		{
+			"id": "s1",
+			"type": "file",
+			"file": "release-notes/v1.30.0.md",
+			"x": 560,
+			"y": 0,
+			"width": 420,
+			"height": 252,
+			"color": "5"
+		},
+		{
+			"id": "s2",
+			"type": "file",
+			"file": "release-notes/v1.30.1.md",
+			"x": 1120,
+			"y": 0,
+			"width": 420,
+			"height": 252,
+			"color": "5"
+		},
+		{
+			"id": "s3",
+			"type": "file",
+			"file": "release-notes/v1.30.2.md",
+			"x": 1680,
+			"y": 0,
+			"width": 420,
+			"height": 252,
+			"color": "5"
+		},
+		{
+			"id": "hg",
+			"type": "group",
+			"label": "Yayın hattı",
+			"x": -24,
+			"y": 340,
+			"width": 2168,
+			"height": 260,
+			"color": "2"
+		},
+		{
+			"id": "parca",
+			"type": "text",
+			"text": "## Sürüm notu parçası\n\n`changelog.d/` altında tr+en çift; etiket düzeyi belirler. [[versioning]]",
+			"x": 0,
+			"y": 400,
+			"width": 360,
+			"height": 136,
+			"color": "2"
+		},
+		{
+			"id": "duzey",
+			"type": "text",
+			"text": "## Düzey hesabı\n\nVarsayılan patch; `[feat]` ≥ 2 ya da ≥ 6 madde minor; major yalnız elle; `[docs]` sürüm çıkarmaz.",
+			"x": 440,
+			"y": 400,
+			"width": 360,
+			"height": 160,
+			"color": "2"
+		},
+		{
+			"id": "hazir",
+			"type": "text",
+			"text": "## Sürüm PR'ı\n\n`release.mjs prepare`: `package.json`, `CHANGELOG`, `release-notes/`, `VERSIONS`, üst belgeler.",
+			"x": 880,
+			"y": 400,
+			"width": 360,
+			"height": 160,
+			"color": "2"
+		},
+		{
+			"id": "etiket",
+			"type": "text",
+			"text": "## Etiket ve Release\n\nCI açıklamalı `vX.Y.Z` etiketini atar, Release'i Türkçe + İngilizce çıkarır. [[release]] · [[ci-cd]]",
+			"x": 1320,
+			"y": 400,
+			"width": 360,
+			"height": 160,
+			"color": "2"
+		},
+		{
+			"id": "wiki",
+			"type": "text",
+			"text": "## Wiki yansıtma\n\n`main`'e girince wiki TR+EN GitHub Wiki'ye aynalanır. [[wiki]]",
+			"x": 1760,
+			"y": 400,
+			"width": 360,
+			"height": 136,
+			"color": "2"
+		}
+	],
+	"edges": [
+		{
+			"id": "s0-s1",
+			"fromNode": "s0",
+			"fromSide": "right",
+			"toNode": "s1",
+			"toSide": "left",
+			"label": "sonraki"
+		},
+		{
+			"id": "s1-s2",
+			"fromNode": "s1",
+			"fromSide": "right",
+			"toNode": "s2",
+			"toSide": "left",
+			"label": "sonraki"
+		},
+		{
+			"id": "s2-s3",
+			"fromNode": "s2",
+			"fromSide": "right",
+			"toNode": "s3",
+			"toSide": "left",
+			"label": "sonraki"
+		},
+		{
+			"id": "parca-duzey",
+			"fromNode": "parca",
+			"fromSide": "right",
+			"toNode": "duzey",
+			"toSide": "left"
+		},
+		{
+			"id": "duzey-hazir",
+			"fromNode": "duzey",
+			"fromSide": "right",
+			"toNode": "hazir",
+			"toSide": "left"
+		},
+		{
+			"id": "hazir-etiket",
+			"fromNode": "hazir",
+			"fromSide": "right",
+			"toNode": "etiket",
+			"toSide": "left"
+		},
+		{
+			"id": "etiket-wiki",
+			"fromNode": "etiket",
+			"fromSide": "right",
+			"toNode": "wiki",
+			"toSide": "left"
+		},
+		{
+			"id": "hat-surum",
+			"fromNode": "hg",
+			"fromSide": "top",
+			"toNode": "sg",
+			"toSide": "bottom",
+			"label": "çıktısı"
+		}
+	]
+}

@@ -1,0 +1,197 @@
+{
+	"nodes": [
+		{
+			"id": "kat-0",
+			"type": "group",
+			"label": "1 · İstem",
+			"x": -24,
+			"y": -64,
+			"width": 468,
+			"height": 424,
+			"color": "6"
+		},
+		{
+			"id": "istem",
+			"type": "text",
+			"text": "## İstem gelir\n\n`UserPromptSubmit` kancası belge kuralını hatırlatır; istem metni hiçbir yere kaydedilmez. [[doc-sync]]",
+			"x": 0,
+			"y": 0,
+			"width": 420,
+			"height": 160,
+			"color": "6"
+		},
+		{
+			"id": "oku",
+			"type": "text",
+			"text": "## Önce harita\n\n[[MAP]] → [[BRAIN]] okuma sırası → işe uygun aksiyon notu. Tüm repo taranmaz.",
+			"x": 0,
+			"y": 200,
+			"width": 420,
+			"height": 136,
+			"color": "6"
+		},
+		{
+			"id": "kat-1",
+			"type": "group",
+			"label": "2 · Çalışma",
+			"x": 616,
+			"y": -64,
+			"width": 468,
+			"height": 424,
+			"color": "4"
+		},
+		{
+			"id": "kod",
+			"type": "text",
+			"text": "## Kod ve ayar\n\nÖnce `Grep`/`Glob`, sonra gereken satırlar; IPC'de yol doğrulama; her yeni metin 8 dilde. [[security-kvkk]] · [[i18n]]",
+			"x": 640,
+			"y": 0,
+			"width": 420,
+			"height": 160,
+			"color": "4"
+		},
+		{
+			"id": "test",
+			"type": "text",
+			"text": "## Doğrulama\n\n`npm test`, `tsc`, `perf:render`, `live:check`, `obsidian:live`. [[testing]] · [[performance]]",
+			"x": 640,
+			"y": 200,
+			"width": 420,
+			"height": 136,
+			"color": "4"
+		},
+		{
+			"id": "kat-2",
+			"type": "group",
+			"label": "3 · Belgeleme",
+			"x": 1256,
+			"y": -64,
+			"width": 468,
+			"height": 400,
+			"color": "3"
+		},
+		{
+			"id": "belge",
+			"type": "text",
+			"text": "## Aksiyon ve karar\n\nİlgili aksiyon notu, tarihli [[DECISIONS]] kaydı; bağlantıları `npm run brain` üretir. [[obsidian]]",
+			"x": 1280,
+			"y": 0,
+			"width": 420,
+			"height": 136,
+			"color": "3"
+		},
+		{
+			"id": "surumnotu",
+			"type": "text",
+			"text": "## Sürüm ve devir notu\n\n`changelog.d/` parçası (tr+en), Durum notu, wiki TR+EN. [[versioning]] · [[wiki]]",
+			"x": 1280,
+			"y": 176,
+			"width": 420,
+			"height": 136,
+			"color": "3"
+		},
+		{
+			"id": "kat-3",
+			"type": "group",
+			"label": "4 · Gönderim",
+			"x": 1896,
+			"y": -64,
+			"width": 468,
+			"height": 600,
+			"color": "2"
+		},
+		{
+			"id": "stop",
+			"type": "text",
+			"text": "## Stop kancası\n\nBelge eksikse turu bir kez durdurur; sonra günlüğe işler, `brain:check` ve otomatik commit. [[autopilot]]",
+			"x": 1920,
+			"y": 0,
+			"width": 420,
+			"height": 160,
+			"color": "2"
+		},
+		{
+			"id": "pr",
+			"type": "text",
+			"text": "## PR ve CI\n\n`auto/` dalı → PR → CI yeşilse auto-merge. Yeşil olmadan \"yayında\" denmez. [[ci-cd]]",
+			"x": 1920,
+			"y": 200,
+			"width": 420,
+			"height": 136,
+			"color": "2"
+		},
+		{
+			"id": "yayin",
+			"type": "text",
+			"text": "## Sürüm\n\nPR içinde hazırlanır; birleşince etiket ve GitHub Release (tr+en). [[release]]",
+			"x": 1920,
+			"y": 376,
+			"width": 420,
+			"height": 136,
+			"color": "2"
+		}
+	],
+	"edges": [
+		{
+			"id": "g1-2",
+			"fromNode": "kat-0",
+			"fromSide": "right",
+			"toNode": "kat-1",
+			"toSide": "left",
+			"label": "işe başla"
+		},
+		{
+			"id": "g2-3",
+			"fromNode": "kat-1",
+			"fromSide": "right",
+			"toNode": "kat-2",
+			"toSide": "left",
+			"label": "yaz"
+		},
+		{
+			"id": "g3-4",
+			"fromNode": "kat-2",
+			"fromSide": "right",
+			"toNode": "kat-3",
+			"toSide": "left",
+			"label": "gönder"
+		},
+		{
+			"id": "istem-oku",
+			"fromNode": "istem",
+			"fromSide": "bottom",
+			"toNode": "oku",
+			"toSide": "top"
+		},
+		{
+			"id": "kod-test",
+			"fromNode": "kod",
+			"fromSide": "bottom",
+			"toNode": "test",
+			"toSide": "top",
+			"label": "değişince"
+		},
+		{
+			"id": "belge-surum",
+			"fromNode": "belge",
+			"fromSide": "bottom",
+			"toNode": "surumnotu",
+			"toSide": "top"
+		},
+		{
+			"id": "stop-pr",
+			"fromNode": "stop",
+			"fromSide": "bottom",
+			"toNode": "pr",
+			"toSide": "top"
+		},
+		{
+			"id": "pr-yayin",
+			"fromNode": "pr",
+			"fromSide": "bottom",
+			"toNode": "yayin",
+			"toSide": "top",
+			"label": "birleşince"
+		}
+	]
+}

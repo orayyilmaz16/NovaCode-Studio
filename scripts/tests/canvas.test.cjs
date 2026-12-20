@@ -30,7 +30,7 @@ const TYPES = ['text', 'file', 'link', 'group'];
   const paths = new Set(md.map((f) => f.replace(/\.md$/i, '').toLowerCase()));
 
   const canvases = git('ls-files', '-co', '--exclude-standard', '--', '*.canvas').split(/\r?\n/).filter(Boolean).filter((f) => fs.existsSync(path.join(ROOT, f)));
-  ok(canvases.length >= 2, `tuvaller bulundu (${canvases.join(', ')})`);
+  ok(canvases.length >= 5, `tuvaller bulundu (${canvases.join(', ')})`);
   for (const f of canvases) {
     let c; try { c = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); } catch (e) { ok(false, `${f} geçerli JSON`, e.message); continue; }
     const tag = path.basename(f);
@@ -57,7 +57,9 @@ const TYPES = ['text', 'file', 'link', 'group'];
     ok(over.length === 0, `${tag}: kutular çakışmaz`, over.join(', '));
     // her düğüm bir oka bağlı (kopuk kutu okunurluğu bozar); başlık/giriş kutuları dahil
     const linked = new Set(c.edges.flatMap((e) => [e.fromNode, e.toNode]));
-    const lonely = c.nodes.filter((n) => !linked.has(n.id) && !String(n.id).startsWith('alan-'));
+    // grup içindeki kutu, grubu bir okla bağlıysa bağlı sayılır
+    const inLinkedGroup = (n) => c.nodes.some((g) => g.type === 'group' && linked.has(g.id) && n.x >= g.x && n.y >= g.y && n.x + n.width <= g.x + g.width && n.y + n.height <= g.y + g.height);
+    const lonely = c.nodes.filter((n) => !linked.has(n.id) && !inLinkedGroup(n) && !String(n.id).startsWith('alan-'));
     ok(lonely.length === 0, `${tag}: kopuk üst düzey kutu yok`, lonely.map((n) => n.id).join(', '));
     // metin sığar
     const tight = c.nodes.filter((n) => n.type === 'text' && n.height < lib.nodeHeight(n.text, n.width, { min: 0 }));

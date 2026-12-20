@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261220-094515-obsidian-canli-tuvaller-cf84|20.12.2026 · obsidian-canli-tuvaller]] → [[obsidian]]
 - [[20261220-092243-tuval-okunurluk-085d|20.12.2026 · tuval-okunurluk]] → [[obsidian]]
 - [[20261220-091303-kasa-kod-tuvali-9ad1|20.12.2026 · kasa-kod-tuvali]] → [[obsidian]]
 - [[20261220-090542-pencere-bolme-6404|20.12.2026 · pencere-bolme]] → [[performance]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261215-132024-menu-kurucu-tasima-dc6f|15.12.2026 · menu-kurucu-tasima]] → [[docs/brain/actions/audit|audit]]
 - [[20261214-120532-performans-butunluk-turu-8a5d|14.12.2026 · performans-butunluk-turu]] → [[docs/brain/actions/audit|audit]]
 - [[20261214-114956-mcp-bagli-hesap-kaldirildi-1db4|14.12.2026 · mcp-bagli-hesap-kaldirildi]] → [[mcp]]
-- [[20261214-114653-mcp-gercek-belirtec-497f|14.12.2026 · mcp-gercek-belirtec]] → [[mcp]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]] → [[testing]]
 - [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]] → [[mcp]] · [[security-kvkk]] · [[testing]]
 - [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]] → [[obsidian]] · [[doc-sync]]

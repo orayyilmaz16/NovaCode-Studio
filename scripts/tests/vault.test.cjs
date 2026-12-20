@@ -128,9 +128,9 @@ const root = path.join(__dirname, '..', '..');
   // Kod tuvali: watches ön yazısından üretilir; geçerli JSON Canvas, oklar var olan düğümlere
   const kc = JSON.parse(rd(V.CODE_CANVAS_FILE));
   const kids = new Set(kc.nodes.map((n) => n.id));
-  ok(kc.nodes.length >= 3 && kc.nodes.every((n) => n.type === 'text') && kc.edges.every((e) => kids.has(e.fromNode) && kids.has(e.toNode)), 'kod tuvali: geçerli JSON Canvas, oklar var olan düğümlere');
+  ok(kc.nodes.length >= 3 && kc.nodes.every((n) => n.type === 'text' || n.type === 'group') && kc.edges.every((e) => kids.has(e.fromNode) && kids.has(e.toNode)), 'kod tuvali: geçerli JSON Canvas, oklar var olan düğümlere');
   ok(V.codeArea('electron/mcp/mcp.cjs') === 'electron/mcp' && V.codeArea('electron-main.cjs') === 'electron-köprü' && V.codeArea('src/services/a.ts') === 'src/services' && V.codeArea('.github/workflows/x.yml') === '.github' && V.codeArea('README.md') === 'diğer', 'codeArea: yol → alan eşlemesi');
-  const linked = [...new Set(kc.nodes.flatMap((n) => [...n.text.matchAll(/\[\[([^\]|]+)/g)].map((m) => m[1])))];
+  const linked = [...new Set(kc.nodes.filter((n) => n.type === 'text').flatMap((n) => [...n.text.matchAll(/\[\[([^\]|]+)/g)].map((m) => m[1])))];
   ok(linked.every((l) => fs.existsSync(path.join(tmp, 'docs/brain/actions', `${l.split('/').pop()}.md`))), 'kod tuvali: bağladığı her aksiyon notu var', linked.join());
   for (const f of Object.keys(V.SEED_FILES)) ok(fs.existsSync(path.join(tmp, f)), `ilk kurulum dosyası: ${f}`);
   ok(/filters:[\s\S]*file\.inFolder\("docs\/brain\/actions"\)[\s\S]*views:\n  - type: table/.test(rd('docs/brain/bases/Aksiyonlar.base')), 'Bases tablosu: klasör süzgeci ve tablo görünümü');

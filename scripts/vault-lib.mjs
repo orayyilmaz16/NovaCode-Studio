@@ -255,16 +255,17 @@ export function renderedText(md) {
 
 /**
  * Tuval metin kutusu için yükseklik tahmini (px). Obsidian taşan metni kırpar, bu yüzden kutu metne göre büyür.
- * Varsayım: ~16 px yazı (≈8,5 px/karakter), satır 26 px, kelime kaydırma payı %10, boş satır = yarım satır, başlık 1,4 satır.
+ * Parametreler gerçek Obsidian 1.15 ölçümüyle uyduruldu (`npm run obsidian:live`): 16 px yazı, ~8 px/karakter, gövde satırı 24 px,
+ * başlık satırı 32 px, boş satır yarım satır, kelime kaydırma payı %5, alt+üst iç boşluk 44 px. Ölçülen en dar pay +7 px.
  */
-export function nodeHeight(text, width, { charW = 8.5, lineH = 26, pad = 44, min = 100 } = {}) {
-  const cpl = Math.max(8, Math.floor(((width - 40) / charW) * 0.9));
-  let lines = 0;
+export function nodeHeight(text, width, { charW = 8, lineH = 24, headH = 32, pad = 44, min = 100 } = {}) {
+  const cpl = Math.max(8, Math.floor(((width - 40) / charW) * 0.95));
+  let body = 0, head = 0;
   for (const raw of String(text).split("\n")) {
-    const heading = /^#+\s/.test(raw);
     const t = renderedText(raw);
-    if (t.trim() === "") { lines += 0.5; continue; }
-    lines += Math.ceil(t.length / cpl) * (heading ? 1.4 : 1);
+    if (t.trim() === "") { body += 0.5; continue; }
+    const n = Math.ceil(t.length / cpl);
+    if (/^#+\s/.test(raw)) head += n; else body += n;
   }
-  return Math.max(min, Math.ceil(lines * lineH + pad));
+  return Math.max(min, Math.ceil(body * lineH + head * headH + pad));
 }
