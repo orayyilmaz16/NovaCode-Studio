@@ -399,7 +399,7 @@
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
-| `scripts/obsidian-live.mjs` | 78 |
+| `scripts/obsidian-live.mjs` | 85 |
 | `scripts/open-items.mjs` | 123 |
 | `scripts/perf-bench.cjs` | 118 |
 | `scripts/pr-summary.mjs` | 88 |

@@ -48,6 +48,12 @@ let seq = 0; const pend = new Map();
 ws.on("message", (m) => { const d = JSON.parse(m); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } });
 const send = (method, params = {}) => new Promise((r) => { const i = ++seq; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async (expression) => { const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
+const call = async (fn, ...args) => {
+  const win = await send("Runtime.evaluate", { expression: "window" });
+  const r = await send("Runtime.callFunctionOn", { objectId: win.result.result.objectId, functionDeclaration: fn, arguments: args.map((value) => ({ value })), awaitPromise: true, returnByValue: true });
+  if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300));
+  return r.result.result.value;
+};
 for (let i = 0; i < 60; i++) { if (await ev("!!(window.app && app.vault && app.vault.getFiles().length > 10)")) break; await sleep(1000); }
 for (let i = 0; i < 60; i++) { if (await ev("!!(app.workspace.layoutReady && app.workspace.rootSplit && app.workspace.getLeavesOfType('empty').length + app.workspace.getLeavesOfType('markdown').length + app.workspace.getLeavesOfType('file-explorer').length > 0)")) break; await sleep(1000); }
 await sleep(1500);
@@ -56,7 +62,8 @@ await send("Emulation.setDeviceMetricsOverride", { width: 1600, height: 1000, de
 const canvases = tracked.filter((f) => f.endsWith(".canvas") && existsSync(f));
 let clipped = 0; const report = [];
 for (const f of canvases) {
-  await ev(`(async()=>{window.__l=app.workspace.getLeaf(true);await window.__l.openFile(app.vault.getAbstractFileByPath(${JSON.stringify(f)}));app.workspace.setActiveLeaf(window.__l,{focus:true});})()`);
+  // Dosya yolu koda GÖMÜLMEZ (CodeQL js/bad-code-sanitization): sabit işlev + argüman olarak geçer
+  await call("async function (f) { window.__l = app.workspace.getLeaf(true); await window.__l.openFile(app.vault.getAbstractFileByPath(f)); app.workspace.setActiveLeaf(window.__l, { focus: true }); }", f);
   await sleep(2500);
   await ev("(()=>{const c=window.__l.view.canvas; if(c&&c.zoomToFit)c.zoomToFit();})()"); await sleep(1200);
   // Gerçek ölçüm: kutunun içindeki son çocuğun alt kenarı, kutu yüksekliğine göre (tuval ölçeği hesaba katılır). İçerik = ilk çocuğun üstünden son çocuğun altına.
