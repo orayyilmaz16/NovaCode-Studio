@@ -6,6 +6,30 @@
 
 ### en
 
+## 1.30.3 - 20.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Pencere bölme:** Windows'ta pencereyi ekranın yarısına alınca komşu pencereyle çakışma giderildi (en küçük genişlik 980 → 640 px).
+
+#### İyileştirmeler
+- **Proje beyni:** gerçek Obsidian'da tuval doğrulaması (npm run obsidian:live), yeni AKIS, SURUM ve GUVEN tuvalleri, KOD tuvalinde katman grupları ve okunur oklar.
+
+#### Belgeler
+- **Proje beyni:** kod katmanlarını ve aksiyonları gösteren yeni tuval (KOD.canvas), her electron modülünü bir aksiyona bağlayan kapsam testi, Mimari ve Sözlük rehber notları.
+- **Proje beyni:** harita tuvallerinde kırpılan kutular düzeltildi (yükseklik metne göre hesaplanır), KOD.canvas okları sadeleşti, tuval/Bases/Obsidian ayarı için yeni biçim testi.
+
+### English
+#### Fixes
+- **Window snapping:** fixed overlap with the neighbouring window when snapping to half the screen on Windows (minimum width 980 → 640 px).
+
+#### Improvements
+- **Project brain:** real-Obsidian canvas verification (npm run obsidian:live), new AKIS, SURUM and GUVEN canvases, layer groups and readable arrows on the code canvas.
+
+#### Documentation
+- **Project brain:** new canvas showing code layers and actions (KOD.canvas), a coverage test tying every electron module to an action, and Architecture and Glossary guide notes.
+- **Project brain:** fixed clipped boxes on the map canvases (height now derived from text), simplified KOD.canvas arrows, added a format test for canvases, Bases and Obsidian settings.
+
 ## 1.30.2 - 19.12.2026
 <!-- level: patch -->
 ### Türkçe

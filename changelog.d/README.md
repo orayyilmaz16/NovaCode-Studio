@@ -23,10 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261220-094513-obsidian-canl-tuvaller-bd79|improve · Proje beyni]] → [[obsidian]] · [[qa-agile]] · [[testing]]
-- [[20261220-092242-tuval-okunurluk-1eb3|docs · Proje beyni]] → [[obsidian]] · [[settings]] · [[qa-agile]]
-- [[20261220-091302-kasa-kod-tuvali-750a|docs · Proje beyni]] → [[ci-cd]] · [[qa-agile]] · [[wiki]]
-- [[20261220-090538-pencere-bolme-cakisma-4d7c|fix · Pencere bölme]] → [[agent-board]] · [[merge-conflicts]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
