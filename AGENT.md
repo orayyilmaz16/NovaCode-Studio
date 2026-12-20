@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 20.12.2026: Gerçek Obsidian 1.15.1'de (yalıtılmış profil) 5 tuval, 50 metin kutusu ölçüldü: kırpılan 0. obsidian:live aracı, nodeHeight kalibrasyonu, AKIS/SURUM/GUVEN tuvalleri, KOD tuvalinde group katmanlar. Obsidian'da gözle kontrol artık gerekmiyor. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. <!-- alan: obsidian -->
 - 20.12.2026: Tuval kutuları metne göre boyutlanır (nodeHeight), KOD.canvas oklar katman başlıklarına indirildi, canvas.test.cjs eklendi (şema, çakışma, sığma, bağlantı, Bases, .obsidian). Chrome ile görüntü alınıp gözle bakıldı. Açık: Obsidian uygulamasında son görsel kontrol sende; analitik ENDPOINT alan adı bekliyor. <!-- alan: obsidian -->
 - 20.12.2026: KOD.canvas (üretilen), watch-coverage testi (12 izlenmeyen modül bağlandı), MIMARI ve SOZLUK notları, son kararlara Bkz bağları, performance/testing notları ayrıntıya bölündü. Çakışmış nova-auto-carry stash'i (min pencere 640x480) korundu, stash silinmedi. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi; Obsidian'da MAP.canvas/KOD.canvas gözle kontrolü. <!-- alan: obsidian -->
 - 20.12.2026: Ana pencere minWidth 980→640, minHeight 660→480 (yarım ekran bölme çakışması). Ana süreç değişti: electron:dev yeniden başlatılmalı. <!-- alan: performance -->
@@ -166,5 +167,4 @@ Kurallar:
 - 18.12.2026: panelLayout.ts + panel-layout testi (App.tsx 2559 satır), SEC-EVAL yanlış pozitifi kabul listesinde, fileOps Q-ANY giderildi. Panel JSX'i bilinçli olarak App.tsx'te. Açık: yok (analitik ENDPOINT maddesi en yeni notta tutulur, 18.12.2026). <!-- alan: explorer -->
 - 18.12.2026: fileOps.ts servisi + file-ops testi, Electron 45.8.2, live-check CodeLens kararsızlığı giderildi. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: explorer -->
 - 18.12.2026: React+Vite ve Flask şablonları eklendi (9 şablon), 4 test vault'ta aksiyonlara bağlandı, Monaco ayıklama ölçülüp vazgeçildi. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: templates -->
-- 18.12.2026: IPC girdi kapısı eklendi (ipc-reviewed.json), render bench'e nav senaryosu eklendi, palet memo denemesi ölçümle geri alındı, test süresinde güvenli kazanç yok. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: testing -->
 <!-- durum:end -->

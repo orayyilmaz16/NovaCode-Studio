@@ -1,0 +1,178 @@
+{
+	"nodes": [
+		{
+			"id": "kat-0",
+			"type": "group",
+			"label": "Güvenilmeyen: arayüz",
+			"x": -24,
+			"y": -64,
+			"width": 468,
+			"height": 448,
+			"color": "1"
+		},
+		{
+			"id": "renderer",
+			"type": "text",
+			"text": "## Renderer\n\nReact + Monaco. Node erişimi yok, `contextIsolation` açık; HTML basılan her yerde `dompurify`. [[MIMARI]]",
+			"x": 0,
+			"y": 0,
+			"width": 420,
+			"height": 160,
+			"color": "1"
+		},
+		{
+			"id": "preload",
+			"type": "text",
+			"text": "## Preload köprüsü\n\nYalnız adlandırılmış işlevler (`window.electronAPI`); her biri bir `ipcMain.handle` kanalına gider.",
+			"x": 0,
+			"y": 200,
+			"width": 420,
+			"height": 160,
+			"color": "1"
+		},
+		{
+			"id": "kat-1",
+			"type": "group",
+			"label": "Kapılar: ana süreç",
+			"x": 636,
+			"y": -64,
+			"width": 468,
+			"height": 824,
+			"color": "3"
+		},
+		{
+			"id": "yol",
+			"type": "text",
+			"text": "## Yol doğrulama\n\nDosya IPC'si çalışma klasörü kapsamında; doğrulamasız işleyici testte \"bekleyen\". [[security-kvkk]]",
+			"x": 660,
+			"y": 0,
+			"width": 420,
+			"height": 160,
+			"color": "3"
+		},
+		{
+			"id": "guven",
+			"type": "text",
+			"text": "## Klasör güveni\n\nTerminal, test, notebook ve Dev Container yalnız güvenilen klasörde ve kullanıcı eylemiyle çalışır.",
+			"x": 660,
+			"y": 200,
+			"width": 420,
+			"height": 160,
+			"color": "3"
+		},
+		{
+			"id": "ag",
+			"type": "text",
+			"text": "## Ağ koruması\n\nDış istekler `netguard` üzerinden; her konak `egress` envanterinde olmalı (`egress:check`).",
+			"x": 660,
+			"y": 400,
+			"width": 420,
+			"height": 136,
+			"color": "3"
+		},
+		{
+			"id": "riza",
+			"type": "text",
+			"text": "## Rıza\n\nAnalitik ve ticari ileti yalnız onayla; yönetici adına rıza verilmez. Şu an analitik adresi tanımsız. [[analytics]]",
+			"x": 660,
+			"y": 576,
+			"width": 420,
+			"height": 160,
+			"color": "3"
+		},
+		{
+			"id": "kat-2",
+			"type": "group",
+			"label": "Dış dünya",
+			"x": 1296,
+			"y": -64,
+			"width": 468,
+			"height": 776,
+			"color": "4"
+		},
+		{
+			"id": "ollama",
+			"type": "text",
+			"text": "## Yerel Ollama\n\nAI, tamamlama, arama ve dikte yalnız bu makinede; bağlam makineden çıkmaz.",
+			"x": 1320,
+			"y": 0,
+			"width": 420,
+			"height": 136,
+			"color": "4"
+		},
+		{
+			"id": "github",
+			"type": "text",
+			"text": "## GitHub (ABD)\n\nGiriş, depo/PR işlemleri; güncelleme denetiminde IP, sürüm, platform.",
+			"x": 1320,
+			"y": 176,
+			"width": 420,
+			"height": 136,
+			"color": "4"
+		},
+		{
+			"id": "vsx",
+			"type": "text",
+			"text": "## Open VSX\n\nEklenti arama sözcüğü ve IP; kullanıcı verisi yok.",
+			"x": 1320,
+			"y": 352,
+			"width": 420,
+			"height": 136,
+			"color": "4"
+		},
+		{
+			"id": "sunucu",
+			"type": "text",
+			"text": "## Senin sunucuların\n\nOrtak düzenleme (`wss://`), SSH/SFTP ve MCP sunucuları: yalnız sen kurup açarsan, girdiğin adrese.",
+			"x": 1320,
+			"y": 528,
+			"width": 420,
+			"height": 160,
+			"color": "4"
+		},
+		{
+			"id": "gizlilik",
+			"type": "text",
+			"text": "## Hukuki dayanak\n\nVeri, amaç, saklama ve yurt dışı aktarım: [[PRIVACY]] · [[SECURITY]]",
+			"x": 660,
+			"y": -228,
+			"width": 420,
+			"height": 136,
+			"color": "6"
+		}
+	],
+	"edges": [
+		{
+			"id": "r-p",
+			"fromNode": "renderer",
+			"fromSide": "bottom",
+			"toNode": "preload",
+			"toSide": "top",
+			"label": "çağrı"
+		},
+		{
+			"id": "g-ren",
+			"fromNode": "kat-0",
+			"fromSide": "right",
+			"toNode": "kat-1",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "g-dis",
+			"fromNode": "kat-1",
+			"fromSide": "right",
+			"toNode": "kat-2",
+			"toSide": "left",
+			"label": "yalnız kapıdan geçen"
+		},
+		{
+			"id": "g-priv",
+			"fromNode": "gizlilik",
+			"fromSide": "right",
+			"toNode": "kat-2",
+			"toSide": "top",
+			"label": "veri akışı"
+		}
+	]
+}

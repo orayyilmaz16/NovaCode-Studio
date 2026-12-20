@@ -27,6 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261220-094515-obsidian-canli-tuvaller-cf84|20.12.2026 · obsidian-canli-tuvaller]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. → [[obsidian]]
 - [[20261220-092243-tuval-okunurluk-085d|20.12.2026 · tuval-okunurluk]]: Obsidian uygulamasında son görsel kontrol sende; analitik ENDPOINT alan adı bekliyor. → [[obsidian]]
 - [[20261220-091303-kasa-kod-tuvali-9ad1|20.12.2026 · kasa-kod-tuvali]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi; Obsidian'da MAP.canvas/KOD.canvas gözle kontrolü. → [[obsidian]]
 - [[20261219-031856-perf-olcum-tekrar-329f|19.12.2026 · perf-olcum-tekrar]]: analitik ENDPOINT alan adı bekliyor. → [[performance]]
@@ -44,6 +45,9 @@ type: harita
 - **Tablolar (Bases):** `docs/brain/bases/` (aksiyonlar, test kapsamı, bakım, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları)
 - **Tuval:** `docs/brain/MAP.canvas` (katmanlar ve akış, tek bakışta)
 - **Kod tuvali:** `docs/brain/KOD.canvas` (arayüz → köprü → ana süreç modülleri; her alanı izleyen aksiyonlar, `watches` ön yazısından üretilir)
+- **AKIS tuvali:** `docs/brain/AKIS.canvas` (bir turun yaşam döngüsü: istem → çalışma → belgeleme → gönderim)
+- **SURUM tuvali:** `docs/brain/SURUM.canvas` (son sürümler ve yayın hattı (changelog parçasından GitHub Release'e))
+- **GUVEN tuvali:** `docs/brain/GUVEN.canvas` (güvenlik kapıları ve dışarıya veri giden yollar)
 
 ## Grafik görünümleri
 Grafik görünümünde süzgeç kutusuna yapıştır (renkler türe göre kalır):

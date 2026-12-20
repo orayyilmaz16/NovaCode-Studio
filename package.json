@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "vite",
     "obsidian:check": "node scripts/obsidian-check.mjs",
+    "obsidian:live": "node scripts/obsidian-live.mjs",
     "vault": "node scripts/vault.mjs",
     "vault:check": "node scripts/vault.mjs --check",
     "taslak": "node scripts/draft-notes.mjs",

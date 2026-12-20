@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+// Gerçek Obsidian ile tuval doğrulaması (yerel; CI'da koşmaz). Kasanın GEÇİCİ kopyasını ayrı profille ikinci bir Obsidian'da açar,
+// her .canvas'ı çizdirir, kutulardaki gerçek içerik yüksekliğini ölçer (kırpılma / fazla boşluk) ve ekran görüntüsü alır.
+// Senin açık Obsidian'ına, kasana ve ayarlarına dokunmaz; yalnız kendi başlattığı süreci kapatır. Ağ ve yapay zekâ yok.
+// Kullanım: node scripts/obsidian-live.mjs [--out <klasör>] [--keep] [--tol <px>]    (npm run obsidian:live)
+// Çıkış 1: kırpılan kutu var. Obsidian bulunamazsa 0 ile atlar (yerel araç). Kural: docs/brain/actions/obsidian.md
+import { execFileSync, spawn } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import WebSocket from "ws";
+
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const OUT = arg("--out", join(tmpdir(), "nova-obsidian-live"));
+const TOL = Number(arg("--tol", "6"));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function findObsidian() {
+  const c = [process.env.OBSIDIAN_PATH, "C:/Program Files/Obsidian/Obsidian.exe", join(process.env.LOCALAPPDATA || "", "Programs/Obsidian/Obsidian.exe"), "/Applications/Obsidian.app/Contents/MacOS/Obsidian", "/usr/bin/obsidian", "/opt/Obsidian/obsidian"];
+  return c.find((p) => p && existsSync(p));
+}
+const exe = findObsidian();
+if (!exe) { console.log("Obsidian bulunamadı (OBSIDIAN_PATH ile yol ver); gerçek çizim denetimi atlandı."); process.exit(0); }
+
+const work = mkdtempSync(join(tmpdir(), "nova-obs-"));
+const vault = join(work, "vault");
+const profile = join(work, "profile");
+mkdirSync(vault, { recursive: true }); mkdirSync(profile, { recursive: true }); mkdirSync(OUT, { recursive: true });
+// Yalnız izlenen not/tuval/base/ayar dosyaları kopyalanır (gizli dosya, node_modules, .git yok)
+const tracked = execFileSync("git", ["-c", "core.quotepath=off", "ls-files", "-z", "-co", "--exclude-standard", "--", "*.md", "*.canvas", "*.base", ".obsidian"], { encoding: "utf8", maxBuffer: 1 << 28 }).split("\0").filter(Boolean);
+for (const f of tracked) { if (!existsSync(f) || f === ".obsidian/workspace.json") continue; mkdirSync(dirname(join(vault, f)), { recursive: true }); cpSync(f, join(vault, f)); }
+writeFileSync(join(profile, "obsidian.json"), JSON.stringify({ vaults: { novalive0000001: { path: vault, ts: Date.now(), open: true } } }));
+
+const port = 9300 + Math.floor(Math.random() * 500);
+const child = spawn(exe, [`--user-data-dir=${profile}`, `--remote-debugging-port=${port}`], { stdio: "ignore", detached: false });
+const cleanup = () => { try { child.kill(); } catch { /* kapanmış */ } if (process.platform === "win32" && child.pid) { try { execFileSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" }); } catch { /* yok */ } } try { rmSync(work, { recursive: true, force: true }); } catch { /* kilit */ } };
+process.on("exit", cleanup);
+
+let page;
+for (let i = 0; i < 60 && !page; i++) {
+  try { const l = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); page = l.find((t) => t.type === "page" && /index\.html/.test(t.url)); } catch { /* henüz açılmadı */ }
+  if (!page) await sleep(1000);
+}
+if (!page) { console.error("HATA: kasa penceresi açılmadı"); process.exit(2); }
+const ws = new WebSocket(page.webSocketDebuggerUrl);
+await new Promise((r) => ws.on("open", r));
+let seq = 0; const pend = new Map();
+ws.on("message", (m) => { const d = JSON.parse(m); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } });
+const send = (method, params = {}) => new Promise((r) => { const i = ++seq; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const ev = async (expression) => { const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
+const call = async (fn, ...args) => {
+  const win = await send("Runtime.evaluate", { expression: "window" });
+  const r = await send("Runtime.callFunctionOn", { objectId: win.result.result.objectId, functionDeclaration: fn, arguments: args.map((value) => ({ value })), awaitPromise: true, returnByValue: true });
+  if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300));
+  return r.result.result.value;
+};
+for (let i = 0; i < 60; i++) { if (await ev("!!(window.app && app.vault && app.vault.getFiles().length > 10)")) break; await sleep(1000); }
+for (let i = 0; i < 60; i++) { if (await ev("!!(app.workspace.layoutReady && app.workspace.rootSplit && app.workspace.getLeavesOfType('empty').length + app.workspace.getLeavesOfType('markdown').length + app.workspace.getLeavesOfType('file-explorer').length > 0)")) break; await sleep(1000); }
+await sleep(1500);
+await send("Emulation.setDeviceMetricsOverride", { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
+
+const canvases = tracked.filter((f) => f.endsWith(".canvas") && existsSync(f));
+let clipped = 0; const report = [];
+for (const f of canvases) {
+  // Dosya yolu koda GÖMÜLMEZ (CodeQL js/bad-code-sanitization): sabit işlev + argüman olarak geçer
+  await call("async function (f) { window.__l = app.workspace.getLeaf(true); await window.__l.openFile(app.vault.getAbstractFileByPath(f)); app.workspace.setActiveLeaf(window.__l, { focus: true }); }", f);
+  await sleep(2500);
+  await ev("(()=>{const c=window.__l.view.canvas; if(c&&c.zoomToFit)c.zoomToFit();})()"); await sleep(1200);
+  // Gerçek ölçüm: kutunun içindeki son çocuğun alt kenarı, kutu yüksekliğine göre (tuval ölçeği hesaba katılır). İçerik = ilk çocuğun üstünden son çocuğun altına.
+  const rows = await ev(`(()=>{const cv=window.__l.view.canvas;return [...cv.nodes.entries()].filter(([id,nd])=>nd.getData().type==='text').map(([id,nd])=>{const n=nd.nodeEl;const box=n.getBoundingClientRect();const w=document.createTreeWalker(n.querySelector('.canvas-node-content')||n,NodeFilter.SHOW_TEXT);let bottom=box.top,t;while((t=w.nextNode())){if(!t.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(t);for(const q of r.getClientRects())if(q.height>0)bottom=Math.max(bottom,q.bottom);}const sc=n.offsetHeight?box.height/n.offsetHeight:1;return {id,h:n.offsetHeight,used:Math.round((bottom-box.top)/sc)+14,text:id}})})()`);
+  const want = JSON.parse(readFileSync(f, "utf8")).nodes.filter((n) => n.type === "text").length;
+  if (rows.length !== want) { console.error(`HATA: ${f}: ${want} metin kutusu beklenirken ${rows.length} ölçüldü (Obsidian arayüzü değişmiş olabilir)`); process.exit(2); }
+
+  const bad = rows.filter((r) => r.used > r.h + TOL);
+  clipped += bad.length;
+  const slack = rows.map((r) => r.h - r.used).filter((s) => s > 0);
+  report.push({ canvas: f, nodes: rows.length, clipped: bad.length, avgSlack: slack.length ? Math.round(slack.reduce((a, b) => a + b, 0) / slack.length) : 0, rows });
+  const shot = await send("Page.captureScreenshot", { format: "png" });
+  writeFileSync(join(OUT, `${f.split("/").pop()}.png`), Buffer.from(shot.result.data, "base64"));
+  console.log(`${bad.length ? "KIRPILIR" : "tamam   "} ${f}: ${rows.length} kutu, kırpılan ${bad.length}, ortalama boşluk ${report.at(-1).avgSlack}px${bad.length ? " → " + bad.map((r) => `"${r.text.trim()}" ${r.used}>${r.h}`).join("; ") : ""}`);
+}
+writeFileSync(join(OUT, "rapor.json"), JSON.stringify(report, null, 1));
+console.log(`Görüntüler ve rapor: ${OUT}`);
+ws.close();
+process.exit(clipped ? 1 : 0);

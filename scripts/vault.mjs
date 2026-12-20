@@ -28,6 +28,12 @@ export const CODE_MAP_FILE = "docs/brain/KOD-HARITASI.md";
 export const RELEASE_MAP_FILE = "docs/brain/SURUM-HARITASI.md";
 export const CANVAS_FILE = "docs/brain/MAP.canvas";
 export const CODE_CANVAS_FILE = "docs/brain/KOD.canvas";
+/** Üretilen tema tuvalleri: dosya → [üretici adı, MAP.md'deki açıklama]. Hepsi anlam değişmedikçe yeniden yazılmaz. */
+export const THEME_CANVASES = {
+  "docs/brain/AKIS.canvas": ["buildFlowCanvas", "bir turun yaşam döngüsü: istem → çalışma → belgeleme → gönderim"],
+  "docs/brain/SURUM.canvas": ["buildReleaseCanvas", "son sürümler ve yayın hattı (changelog parçasından GitHub Release'e)"],
+  "docs/brain/GUVEN.canvas": ["buildTrustCanvas", "güvenlik kapıları ve dışarıya veri giden yollar"],
+};
 export const DECISIONS_FILE = "docs/brain/DECISIONS.md";
 export const DECISIONS_DIR = "docs/brain/decisions";
 export const DECISIONS_KEEP = 30;
@@ -546,6 +552,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     `- **Tablolar (Bases):** \`${BASES_DIR}/\` (aksiyonlar, test kapsamı, bakım, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları)`,
     `- **Tuval:** \`${CANVAS_FILE}\` (katmanlar ve akış, tek bakışta)`,
     `- **Kod tuvali:** \`${CODE_CANVAS_FILE}\` (arayüz → köprü → ana süreç modülleri; her alanı izleyen aksiyonlar, \`watches\` ön yazısından üretilir)`,
+    ...Object.entries(THEME_CANVASES).map(([f, [, d]]) => `- **${f.split("/").pop().replace(".canvas", "")} tuvali:** \`${f}\` (${d})`),
     "",
     "## Grafik görünümleri",
     "Grafik görünümünde süzgeç kutusuna yapıştır (renkler türe göre kalır):",
@@ -579,6 +586,15 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   try { oldCode = exists(CODE_CANVAS_FILE) ? JSON.stringify(JSON.parse(read(CODE_CANVAS_FILE))) : null; } catch { /* bozuk: yeniden yazılır */ }
   if (oldCode !== JSON.stringify(codeCanvas)) writes.set(CODE_CANVAS_FILE, JSON.stringify(codeCanvas, null, "\t") + "\n");
 
+  // ---- tema tuvalleri (akış, sürüm, güvenlik)
+  const builders = { buildFlowCanvas, buildReleaseCanvas, buildTrustCanvas };
+  for (const [file, [fn]] of Object.entries(THEME_CANVASES)) {
+    const cv = builders[fn]({ wl, has, releases });
+    let old = null;
+    try { old = exists(file) ? JSON.stringify(JSON.parse(read(file))) : null; } catch { /* bozuk: yeniden yazılır */ }
+    if (old !== JSON.stringify(cv)) writes.set(file, JSON.stringify(cv, null, "\t") + "\n");
+  }
+
   // ---- grafik görünümü (yönetilen anahtarlar; geri kalan kullanıcı ayarı korunur)
   if (existsSync(join(root, GRAPH_FILE))) {
     let g = {};
@@ -610,7 +626,7 @@ function buildCanvas({ wl, has, actions, details, archives, releases }) {
   const list = (xs) => xs.filter(Boolean).join(" · ");
   const W = 460;
   // Yükseklik metne göre hesaplanır; her sütunda kutular alt alta dizilir (boşluk 40 px), çakışma ve kırpılma olmaz.
-  const col = { 0: 0, 560: 0 };
+  const col = { 0: 0, 680: 0 };
   const node = (id, x, _y, _h, color, title, body) => {
     const text = `## ${title}\n\n${body}`;
     const height = nodeHeight(text, W);
@@ -620,20 +636,138 @@ function buildCanvas({ wl, has, actions, details, archives, releases }) {
   };
   const nodes = [
     node("giris", 0, 0, 200, "6", "Giriş", `${list([L(MAP_FILE, "MAP"), L("docs/brain/BRAIN.md", "BRAIN"), L("CLAUDE.md", "CLAUDE"), L("AGENT.md", "AGENT")])}\n\nÖnce harita, sonra okuma sırası.`),
-    node("beyin", 560, 0, 260, "2", "Beyin", `**Elle:** ${list(["PROJECT", "DECISIONS", "BACKLOG"].map((n) => L(`docs/brain/${n}.md`, n)))}\n\n**Üretilen:** ${list(["STATE", "LOG", "AUDIT", "VERSIONS", "DOCKER"].map((n) => L(`docs/brain/${n}.md`, n)))}`),
+    node("beyin", 680, 0, 260, "2", "Beyin", `**Elle:** ${list(["PROJECT", "DECISIONS", "BACKLOG"].map((n) => L(`docs/brain/${n}.md`, n)))}\n\n**Üretilen:** ${list(["STATE", "LOG", "AUDIT", "VERSIONS", "DOCKER"].map((n) => L(`docs/brain/${n}.md`, n)))}`),
     node("aksiyon", 0, 320, 520, "5", `Aksiyonlar (${actions.length})`, list(actions.map((a) => wl(a.file, a.name)))),
-    node("ayrinti", 560, 380, 260, "5", "Ayrıntı ve arşiv", `**Ayrıntı:** ${list(details.map((d) => wl(d.file))) || "—"}\n\n**Karar arşivi:** ${list(archives.map((f) => wl(f))) || "—"}`),
+    node("ayrinti", 680, 380, 260, "5", "Ayrıntı ve arşiv", `**Ayrıntı:** ${list(details.map((d) => wl(d.file))) || "—"}\n\n**Karar arşivi:** ${list(archives.map((f) => wl(f))) || "—"}`),
     node("surum", 0, 920, 240, "3", "Sürüm ve devir", `${list([L("changelog.d/README.md", "changelog.d"), L("CHANGELOG.md", "CHANGELOG"), L("docs/brain/VERSIONS.md", "VERSIONS")])}\n\n**Son sürümler:** ${list(releases.slice(0, 3).map((f) => wl(f))) || "—"}\n\n**Devir:** ${list([L("durum.d/README.md", "durum.d"), L("AGENT.md", "AGENT")])}`),
-    node("wiki", 560, 740, 200, "4", "Kullanıcı belgeleri", `${list([L("docs/wiki/Home.md", "Home (TR)"), L("docs/wiki/Home-EN.md", "Home (EN)"), L("README.md", "README")])}\n\nTR ↔ EN her sayfanın sonunda.`),
+    node("wiki", 680, 740, 200, "4", "Kullanıcı belgeleri", `${list([L("docs/wiki/Home.md", "Home (TR)"), L("docs/wiki/Home-EN.md", "Home (EN)"), L("README.md", "README")])}\n\nTR ↔ EN her sayfanın sonunda.`),
   ];
   const edge = (from, fromSide, to, toSide, label) => ({ id: `${from}-${to}`, fromNode: from, fromSide, toNode: to, toSide, label });
   const edges = [
     edge("giris", "right", "beyin", "left", "okuma sırası"),
     edge("giris", "bottom", "aksiyon", "top", "işe uygun aksiyon"),
-    edge("aksiyon", "right", "ayrinti", "left", "ayrıntı / karar"),
-    edge("aksiyon", "bottom", "surum", "top", "her tur: sürüm notu + devir notu"),
-    edge("surum", "right", "wiki", "left", "kullanıcıya görünen değişiklik"),
+    edge("aksiyon", "right", "ayrinti", "left", "ayrıntı"),
+    edge("aksiyon", "bottom", "surum", "top", "her tur: sürüm ve devir notu"),
+    edge("surum", "right", "wiki", "left", "kullanıcıya görünen"),
     edge("beyin", "bottom", "ayrinti", "top", "eski kararlar"),
+  ];
+  return { nodes, edges };
+}
+
+// ---- tema tuvalleri -------------------------------------------------------------------------------------------------
+// Ortak yerleşim: sütunlar (x), her sütunda kutular alt alta (yükseklik metinden), her sütun bir group; oklar group'lar ve kutular arası.
+function layoutColumns(cols, { W = 420, step = 640, labelOf = (c) => c.title } = {}) {
+  const nodes = [], gid = (i) => `kat-${i}`;
+  cols.forEach((c, i) => {
+    const x = i * step; let y = 0;
+    const g = { id: gid(i), type: "group", label: c.title, x: x - 24, y: -64, width: W + 48, height: 0, color: c.color };
+    nodes.push(g);
+    for (const it of c.items) {
+      if (it.file) { nodes.push({ id: it.id, type: "file", file: it.file, x, y, width: W, height: it.height ?? 260, color: c.color }); y += (it.height ?? 260) + 40; continue; }
+      const text = `## ${it.title}\n\n${it.body}`; const h = nodeHeight(text, W);
+      nodes.push({ id: it.id, type: "text", text, x, y, width: W, height: h, color: c.color }); y += h + 40;
+    }
+    g.height = y - 40 + 64 + 24;
+  });
+  return { nodes, gid };
+}
+const edgeOf = (id, from, fs, to, ts, label) => ({ id, fromNode: from, fromSide: fs, toNode: to, toSide: ts, ...(label ? { label } : {}) });
+
+/** Bir turun yaşam döngüsü: istem → çalışma → belgeleme → gönderim. */
+function buildFlowCanvas({ wl, has }) {
+  const lk = (f, label) => (has(f) ? wl(f, label) : label);
+  const A = (n) => lk(`docs/brain/actions/${n}.md`, n);
+  const cols = [
+    { title: "1 · İstem", color: "6", items: [
+      { id: "istem", title: "İstem gelir", body: `\`UserPromptSubmit\` kancası belge kuralını hatırlatır; istem metni hiçbir yere kaydedilmez. ${A("doc-sync")}` },
+      { id: "oku", title: "Önce harita", body: `${lk("docs/brain/MAP.md", "MAP")} → ${lk("docs/brain/BRAIN.md", "BRAIN")} okuma sırası → işe uygun aksiyon notu. Tüm repo taranmaz.` },
+    ] },
+    { title: "2 · Çalışma", color: "4", items: [
+      { id: "kod", title: "Kod ve ayar", body: `Önce \`Grep\`/\`Glob\`, sonra gereken satırlar; IPC'de yol doğrulama; her yeni metin 8 dilde. ${A("security-kvkk")} · ${A("i18n")}` },
+      { id: "test", title: "Doğrulama", body: `\`npm test\`, \`tsc\`, \`perf:render\`, \`live:check\`, \`obsidian:live\`. ${A("testing")} · ${A("performance")}` },
+    ] },
+    { title: "3 · Belgeleme", color: "3", items: [
+      { id: "belge", title: "Aksiyon ve karar", body: `İlgili aksiyon notu, tarihli ${lk("docs/brain/DECISIONS.md", "DECISIONS")} kaydı; bağlantıları \`npm run brain\` üretir. ${A("obsidian")}` },
+      { id: "surumnotu", title: "Sürüm ve devir notu", body: `\`changelog.d/\` parçası (tr+en), Durum notu, wiki TR+EN. ${A("versioning")} · ${A("wiki")}` },
+    ] },
+    { title: "4 · Gönderim", color: "2", items: [
+      { id: "stop", title: "Stop kancası", body: `Belge eksikse turu bir kez durdurur; sonra günlüğe işler, \`brain:check\` ve otomatik commit. ${A("autopilot")}` },
+      { id: "pr", title: "PR ve CI", body: `\`auto/\` dalı → PR → CI yeşilse auto-merge. Yeşil olmadan "yayında" denmez. ${A("ci-cd")}` },
+      { id: "yayin", title: "Sürüm", body: `PR içinde hazırlanır; birleşince etiket ve GitHub Release (tr+en). ${A("release")}` },
+    ] },
+  ];
+  const { nodes, gid } = layoutColumns(cols);
+  const edges = [
+    edgeOf("g1-2", gid(0), "right", gid(1), "left", "işe başla"),
+    edgeOf("g2-3", gid(1), "right", gid(2), "left", "yaz"),
+    edgeOf("g3-4", gid(2), "right", gid(3), "left", "gönder"),
+    edgeOf("istem-oku", "istem", "bottom", "oku", "top", ""),
+    edgeOf("kod-test", "kod", "bottom", "test", "top", "değişince"),
+    edgeOf("belge-surum", "belge", "bottom", "surumnotu", "top", ""),
+    edgeOf("stop-pr", "stop", "bottom", "pr", "top", ""),
+    edgeOf("pr-yayin", "pr", "bottom", "yayin", "top", "birleşince"),
+  ];
+  return { nodes, edges };
+}
+
+/** Son sürümler (release-notes dosya düğümleri) ve yayın hattı. */
+function buildReleaseCanvas({ wl, has, releases }) {
+  const lk = (f, label) => (has(f) ? wl(f, label) : label);
+  const A = (n) => lk(`docs/brain/actions/${n}.md`, n);
+  const last = releases.slice(0, 4).reverse(); // eskiden yeniye, soldan sağa
+  const W = 420, step = 560;
+  const nodes = [], edges = [];
+  nodes.push({ id: "sg", type: "group", label: "Son sürümler (eskiden yeniye)", x: -24, y: -64, width: last.length * step - (step - W) + 48, height: 340, color: "5" });
+  last.forEach((f, i) => { nodes.push({ id: `s${i}`, type: "file", file: f, x: i * step, y: 0, width: W, height: 252, color: "5" }); if (i) edges.push(edgeOf(`s${i - 1}-s${i}`, `s${i - 1}`, "right", `s${i}`, "left", "sonraki")); });
+  const stages = [
+    ["parca", "Sürüm notu parçası", `\`changelog.d/\` altında tr+en çift; etiket düzeyi belirler. ${A("versioning")}`],
+    ["duzey", "Düzey hesabı", "Varsayılan patch; `[feat]` ≥ 2 ya da ≥ 6 madde minor; major yalnız elle; `[docs]` sürüm çıkarmaz."],
+    ["hazir", "Sürüm PR'ı", "`release.mjs prepare`: `package.json`, `CHANGELOG`, `release-notes/`, `VERSIONS`, üst belgeler."],
+    ["etiket", "Etiket ve Release", `CI açıklamalı \`vX.Y.Z\` etiketini atar, Release'i Türkçe + İngilizce çıkarır. ${A("release")} · ${A("ci-cd")}`],
+    ["wiki", "Wiki yansıtma", `\`main\`'e girince wiki TR+EN GitHub Wiki'ye aynalanır. ${A("wiki")}`],
+  ];
+  const sw = 360, sstep = 440; let h2 = 0;
+  nodes.push({ id: "hg", type: "group", label: "Yayın hattı", x: -24, y: 340, width: stages.length * sstep - (sstep - sw) + 48, height: 0, color: "2" });
+  stages.forEach(([id, title, body], i) => {
+    const text = `## ${title}\n\n${body}`; const h = nodeHeight(text, sw); h2 = Math.max(h2, h);
+    nodes.push({ id, type: "text", text, x: i * sstep, y: 400, width: sw, height: h, color: "2" });
+    if (i) edges.push(edgeOf(`${stages[i - 1][0]}-${id}`, stages[i - 1][0], "right", id, "left", ""));
+  });
+  nodes.find((n) => n.id === "hg").height = 60 + h2 + 40;
+  if (last.length) edges.push(edgeOf("hat-surum", "hg", "top", "sg", "bottom", "çıktısı"));
+  return { nodes, edges };
+}
+
+/** Güvenlik kapıları ve dışarıya veri giden yollar (PRIVACY ile uyumlu özet; ayrıntı orada). */
+function buildTrustCanvas({ wl, has }) {
+  const lk = (f, label) => (has(f) ? wl(f, label) : label);
+  const A = (n) => lk(`docs/brain/actions/${n}.md`, n);
+  const P = lk("PRIVACY.md", "PRIVACY");
+  const cols = [
+    { title: "Güvenilmeyen: arayüz", color: "1", items: [
+      { id: "renderer", title: "Renderer", body: `React + Monaco. Node erişimi yok, \`contextIsolation\` açık; HTML basılan her yerde \`dompurify\`. ${lk("docs/brain/MIMARI.md", "MIMARI")}` },
+      { id: "preload", title: "Preload köprüsü", body: "Yalnız adlandırılmış işlevler (`window.electronAPI`); her biri bir `ipcMain.handle` kanalına gider." },
+    ] },
+    { title: "Kapılar: ana süreç", color: "3", items: [
+      { id: "yol", title: "Yol doğrulama", body: `Dosya IPC'si çalışma klasörü kapsamında; doğrulamasız işleyici testte "bekleyen". ${A("security-kvkk")}` },
+      { id: "guven", title: "Klasör güveni", body: "Terminal, test, notebook ve Dev Container yalnız güvenilen klasörde ve kullanıcı eylemiyle çalışır." },
+      { id: "ag", title: "Ağ koruması", body: "Dış istekler `netguard` üzerinden; her konak `egress` envanterinde olmalı (`egress:check`)." },
+      { id: "riza", title: "Rıza", body: `Analitik ve ticari ileti yalnız onayla; yönetici adına rıza verilmez. Şu an analitik adresi tanımsız. ${A("analytics")}` },
+    ] },
+    { title: "Dış dünya", color: "4", items: [
+      { id: "ollama", title: "Yerel Ollama", body: "AI, tamamlama, arama ve dikte yalnız bu makinede; bağlam makineden çıkmaz." },
+      { id: "github", title: "GitHub (ABD)", body: "Giriş, depo/PR işlemleri; güncelleme denetiminde IP, sürüm, platform." },
+      { id: "vsx", title: "Open VSX", body: "Eklenti arama sözcüğü ve IP; kullanıcı verisi yok." },
+      { id: "sunucu", title: "Senin sunucuların", body: "Ortak düzenleme (`wss://`), SSH/SFTP ve MCP sunucuları: yalnız sen kurup açarsan, girdiğin adrese." },
+    ] },
+  ];
+  const { nodes, gid } = layoutColumns(cols, { step: 660 });
+  nodes.push({ id: "gizlilik", type: "text", text: `## Hukuki dayanak\n\nVeri, amaç, saklama ve yurt dışı aktarım: ${P} · ${lk("SECURITY.md", "SECURITY")}`, x: 660, y: -64 - 24 - 140, width: 420, height: nodeHeight(`## Hukuki dayanak\n\nVeri, amaç, saklama ve yurt dışı aktarım: ${P} · ${lk("SECURITY.md", "SECURITY")}`, 420), color: "6" });
+  const edges = [
+    edgeOf("r-p", "renderer", "bottom", "preload", "top", "çağrı"),
+    edgeOf("g-ren", gid(0), "right", gid(1), "left", "IPC kanalı"),
+    edgeOf("g-dis", gid(1), "right", gid(2), "left", "yalnız kapıdan geçen"),
+    edgeOf("g-priv", "gizlilik", "right", gid(2), "top", "veri akışı"),
   ];
   return { nodes, edges };
 }
@@ -665,14 +799,15 @@ export function buildCodeCanvas({ wl, actions }) {
   const layers = [
     // [anahtarlar, x, renk, başlık]
     [["src/components", "src/services", "src/i18n", "src"], 0, "4", "Arayüz (renderer)"],
-    [["electron-köprü"], 480, "6", "Köprü ve ana süreç"],
-    [["electron/ai", "electron/git", "electron/mcp", "electron/remote", "electron/terminal", "electron/dev", "electron/workspace", "electron/security", "electron/app"], 960, "2", "Ana süreç modülleri"],
-    [["scripts", ".github", "server", "docs", "diğer"], 1440, "3", "Betik, CI ve belge"],
+    [["electron-köprü"], 640, "6", "Köprü ve ana süreç"],
+    [["electron/ai", "electron/git", "electron/mcp", "electron/remote", "electron/terminal", "electron/dev", "electron/workspace", "electron/security", "electron/app"], 1280, "2", "Ana süreç modülleri"],
+    [["scripts", ".github", "server", "docs", "diğer"], 1920, "3", "Betik, CI ve belge"],
   ];
   const nodes = [];
   const present = new Set();
   for (const [keys, x, color, title] of layers) {
-    nodes.push({ id: `kat-${x}`, type: "text", text: `# ${title}`, x, y: -140, width: W, height: nodeHeight(`# ${title}`, W, { min: 0 }), color });
+    const groupAt = nodes.length; // katman kutusu (group): başlık etiketi, içindeki alanları çerçeveler; boyutu içeriğe göre sonra yazılır
+    nodes.push({ id: `kat-${x}`, type: "group", label: title, x: x - 24, y: -64, width: W + 48, height: 0, color });
     let y = 0;
     for (const k of keys) {
       const set = byArea.get(k);
@@ -685,14 +820,15 @@ export function buildCodeCanvas({ wl, actions }) {
       present.add(id);
       y += h + 40;
     }
+    nodes[groupAt].height = y - 40 + 64 + 24;
   }
   // Oklar katman başlıkları arasında (okunur, birbirine girmez); alan içi iki bağ ayrıca
   const hdr = (x) => `kat-${x}`;
   const edge = (id, from, fs, to, ts, label) => ({ id, fromNode: from, fromSide: fs, toNode: to, toSide: ts, label });
   const edges = [
-    edge("kat-ui-kopru", hdr(0), "right", hdr(480), "left", "window.electronAPI (preload köprüsü)"),
-    edge("kat-kopru-ana", hdr(480), "right", hdr(960), "left", "IPC kanalı (ipcMain.handle)"),
-    edge("kat-ana-betik", hdr(960), "right", hdr(1440), "left", "testler ve CI bunları sınar"),
+    edge("kat-ui-kopru", hdr(0), "right", hdr(640), "left", "preload köprüsü"),
+    edge("kat-kopru-ana", hdr(640), "right", hdr(1280), "left", "IPC kanalı"),
+    edge("kat-ana-betik", hdr(1280), "right", hdr(1920), "left", "testler ve CI"),
   ];
   const idOf = (k) => `alan-${k.replace(/[^a-z0-9]+/gi, "-")}`;
   if (present.has(idOf("src/components")) && present.has(idOf("src/services"))) edges.push(edge("comp-serv", idOf("src/components"), "bottom", idOf("src/services"), "top", "durum ve servis"));
@@ -805,7 +941,7 @@ export function stats(p) {
 }
 
 /** Bekleyen ama hata sayılmayan yazımlar: Obsidian'ın geri yazabildiği ayarlar, karar arşivi taşıması, eksik ilk kurulum dosyaları. */
-const isSoft = (f) => f === GRAPH_FILE || f === CANVAS_FILE || f === CODE_CANVAS_FILE || f === DECISIONS_FILE || f.startsWith(DECISIONS_DIR + "/") || f in SEED_FILES;
+const isSoft = (f) => f === GRAPH_FILE || f === CANVAS_FILE || f === CODE_CANVAS_FILE || f in THEME_CANVASES || f === DECISIONS_FILE || f.startsWith(DECISIONS_DIR + "/") || f in SEED_FILES;
 export function softPending(p) { return [...p.writes.keys()].filter((f) => isSoft(f) && f !== GRAPH_FILE); }
 export function graphDrift(p) { return p.writes.has(GRAPH_FILE); }
 

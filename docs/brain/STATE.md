@@ -13,6 +13,7 @@
 |---|---|
 | `dev` | `vite` |
 | `obsidian:check` | `node scripts/obsidian-check.mjs` |
+| `obsidian:live` | `node scripts/obsidian-live.mjs` |
 | `vault` | `node scripts/vault.mjs` |
 | `vault:check` | `node scripts/vault.mjs --check` |
 | `taslak` | `node scripts/draft-notes.mjs` |
@@ -398,6 +399,7 @@
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
+| `scripts/obsidian-live.mjs` | 85 |
 | `scripts/open-items.mjs` | 123 |
 | `scripts/perf-bench.cjs` | 118 |
 | `scripts/pr-summary.mjs` | 88 |
@@ -417,8 +419,8 @@
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
-| `scripts/vault-lib.mjs` | 270 |
-| `scripts/vault.mjs` | 863 |
+| `scripts/vault-lib.mjs` | 271 |
+| `scripts/vault.mjs` | 999 |
 
 ### Testler
 | Dosya | Satır |
@@ -442,7 +444,7 @@
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
-| `scripts/tests/canvas.test.cjs` | 101 |
+| `scripts/tests/canvas.test.cjs` | 103 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/collab-invite.test.cjs` | 62 |
