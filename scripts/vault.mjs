@@ -20,7 +20,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeIgnore } from "./obsidian-lib.mjs";
-import { actionMatcher, buildGraph, frontmatter, reachable, removeBlock, stripHtmlComments, upsertBlock } from "./vault-lib.mjs";
+import { actionMatcher, buildGraph, frontmatter, nodeHeight, reachable, removeBlock, stripHtmlComments, upsertBlock } from "./vault-lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const MAP_FILE = "docs/brain/MAP.md";
@@ -609,7 +609,15 @@ function buildCanvas({ wl, has, actions, details, archives, releases }) {
   const L = (f, label) => (has(f) ? wl(f, label) : null);
   const list = (xs) => xs.filter(Boolean).join(" · ");
   const W = 460;
-  const node = (id, x, y, h, color, title, body) => ({ id, type: "text", text: `## ${title}\n\n${body}`, x, y, width: W, height: h, color });
+  // Yükseklik metne göre hesaplanır; her sütunda kutular alt alta dizilir (boşluk 40 px), çakışma ve kırpılma olmaz.
+  const col = { 0: 0, 560: 0 };
+  const node = (id, x, _y, _h, color, title, body) => {
+    const text = `## ${title}\n\n${body}`;
+    const height = nodeHeight(text, W);
+    const y = col[x];
+    col[x] = y + height + 40;
+    return { id, type: "text", text, x, y, width: W, height, color };
+  };
   const nodes = [
     node("giris", 0, 0, 200, "6", "Giriş", `${list([L(MAP_FILE, "MAP"), L("docs/brain/BRAIN.md", "BRAIN"), L("CLAUDE.md", "CLAUDE"), L("AGENT.md", "AGENT")])}\n\nÖnce harita, sonra okuma sırası.`),
     node("beyin", 560, 0, 260, "2", "Beyin", `**Elle:** ${list(["PROJECT", "DECISIONS", "BACKLOG"].map((n) => L(`docs/brain/${n}.md`, n)))}\n\n**Üretilen:** ${list(["STATE", "LOG", "AUDIT", "VERSIONS", "DOCKER"].map((n) => L(`docs/brain/${n}.md`, n)))}`),
@@ -663,31 +671,32 @@ export function buildCodeCanvas({ wl, actions }) {
   ];
   const nodes = [];
   const present = new Set();
-  const hi = (n) => Math.max(120, 80 + Math.ceil(n / 4) * 26);
   for (const [keys, x, color, title] of layers) {
-    nodes.push({ id: `kat-${x}`, type: "text", text: `# ${title}`, x, y: -140, width: W, height: 70, color });
+    nodes.push({ id: `kat-${x}`, type: "text", text: `# ${title}`, x, y: -140, width: W, height: nodeHeight(`# ${title}`, W, { min: 0 }), color });
     let y = 0;
     for (const k of keys) {
       const set = byArea.get(k);
       if (!set || !set.size) continue;
       const list = [...set.values()].sort((a, b) => a.name.localeCompare(b.name));
-      const h = hi(list.length);
       const id = `alan-${k.replace(/[^a-z0-9]+/gi, "-")}`;
-      nodes.push({ id, type: "text", text: `## \`${k}\` (${list.length})\n\n${list.map((a) => wl(a.file, a.name)).join(" · ")}`, x, y, width: W, height: h, color });
+      const text = `## \`${k}\` (${list.length})\n\n${list.map((a) => wl(a.file, a.name)).join(" · ")}`;
+      const h = nodeHeight(text, W);
+      nodes.push({ id, type: "text", text, x, y, width: W, height: h, color });
       present.add(id);
       y += h + 40;
     }
   }
-  const edge = (from, to, label) => ({ id: `${from}-${to}`, fromNode: from, fromSide: "right", toNode: to, toSide: "left", label });
+  // Oklar katman başlıkları arasında (okunur, birbirine girmez); alan içi iki bağ ayrıca
+  const hdr = (x) => `kat-${x}`;
+  const edge = (id, from, fs, to, ts, label) => ({ id, fromNode: from, fromSide: fs, toNode: to, toSide: ts, label });
+  const edges = [
+    edge("kat-ui-kopru", hdr(0), "right", hdr(480), "left", "window.electronAPI (preload köprüsü)"),
+    edge("kat-kopru-ana", hdr(480), "right", hdr(960), "left", "IPC kanalı (ipcMain.handle)"),
+    edge("kat-ana-betik", hdr(960), "right", hdr(1440), "left", "testler ve CI bunları sınar"),
+  ];
   const idOf = (k) => `alan-${k.replace(/[^a-z0-9]+/gi, "-")}`;
-  const edges = [];
-  const first = ["src/components", "src/services", "src/i18n", "src"].map(idOf).find((i) => present.has(i));
-  if (first && present.has(idOf("electron-köprü"))) edges.push(edge(first, idOf("electron-köprü"), "window.electronAPI (preload köprüsü)"));
-  if (present.has(idOf("src/components")) && present.has(idOf("src/services"))) edges.push({ id: "comp-serv", fromNode: idOf("src/components"), fromSide: "bottom", toNode: idOf("src/services"), toSide: "top", label: "durum ve servis" });
-  for (const k of ["electron/ai", "electron/git", "electron/mcp", "electron/remote", "electron/terminal", "electron/dev", "electron/workspace", "electron/security", "electron/app"]) {
-    if (present.has(idOf(k)) && present.has(idOf("electron-köprü"))) edges.push(edge(idOf("electron-köprü"), idOf(k), "IPC kanalı"));
-  }
-  if (present.has(idOf("scripts")) && present.has(idOf(".github"))) edges.push({ id: "scr-gh", fromNode: idOf("scripts"), fromSide: "bottom", toNode: idOf(".github"), toSide: "top", label: "CI'da koşar" });
+  if (present.has(idOf("src/components")) && present.has(idOf("src/services"))) edges.push(edge("comp-serv", idOf("src/components"), "bottom", idOf("src/services"), "top", "durum ve servis"));
+  if (present.has(idOf("scripts")) && present.has(idOf(".github"))) edges.push(edge("scr-gh", idOf("scripts"), "bottom", idOf(".github"), "top", "CI'da koşar"));
   return { nodes, edges };
 }
 

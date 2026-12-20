@@ -4,7 +4,7 @@ purpose: Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayar
 reads: [BRAIN, PROJECT, brain-maintenance, security-kvkk]
 writes: [DECISIONS, STATE]
 watches: [scripts/vault.mjs, scripts/vault-lib.mjs, scripts/vault-hook.mjs, scripts/check-links.mjs, .github/workflows/link-check.yml, .obsidian/]
-enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs, scripts/tests/vault-hook.test.cjs, scripts/tests/check-links.test.cjs, scripts/tests/kasa-bekci.test.cjs, scripts/tests/watch-coverage.test.cjs]
+enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs, scripts/tests/vault-hook.test.cjs, scripts/tests/check-links.test.cjs, scripts/tests/kasa-bekci.test.cjs, scripts/tests/watch-coverage.test.cjs, scripts/tests/canvas.test.cjs]
 triggers: ["obsidian", "kasa", "vault", "grafik görünümü", "geri bağlantı", "wikilink"]
 type: aksiyon
 ---
@@ -51,9 +51,9 @@ Kasa tamamen yereldir; ağa gidilmez. Belgelerde kişisel veri, anahtar, token y
 - **Okur:** [[BRAIN]] · [[PROJECT]] · [[brain-maintenance]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[STATE]]
 - **Ayrıntı notları:** [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]]
-- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`
+- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`
 - **İzlediği kod:** `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `scripts/vault-hook.mjs`, `scripts/check-links.mjs`, `.github/workflows/link-check.yml`, `.obsidian/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261220-091303-kasa-kod-tuvali-9ad1|20.12.2026 · kasa-kod-tuvali]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi; Obsidian'da MAP.can… · [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: analitik ENDPOINT için kurucu alan adı gerekli (14.12.2026: eski-02/03 zaten kapalıydı, e… · [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]]: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi.
+- **Açık işler:** [[20261220-092243-tuval-okunurluk-085d|20.12.2026 · tuval-okunurluk]]: Obsidian uygulamasında son görsel kontrol sende; analitik ENDPOINT alan adı bekliyor. · [[20261220-091303-kasa-kod-tuvali-9ad1|20.12.2026 · kasa-kod-tuvali]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi; Obsidian'da MAP.can… · [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: analitik ENDPOINT için kurucu alan adı gerekli (14.12.2026: eski-02/03 zaten kapalıydı, e… · [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]]: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi.
 - **İlgili kararlar (tahmini):** [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → aksiyon ba…]] · [[DECISIONS#13.12.2026 — Kasa hook'ları, kod→aksiyon haritası, Bases; "Açık işler" sınırı kaldırıldı|13.12.2026 — Kasa hook'ları, kod→aksiyon haritası, Base…]] · [[karar-2026-12#12.12.2026 — Obsidian kasası büyük notlar bölündü, karar günlüğü arşivlenir, not türü ve çalışma araçları|12.12.2026 — Obsidian kasası: büyük notlar bölündü, kar…]] · [[karar-2026-12#12.12.2026 — Obsidian kasası tek bağlı grafik ve kendi kendini bağlayan notlar|12.12.2026 — Obsidian kasası: tek bağlı grafik ve kendi…]]
 - **Son sürümler (tahmini):** [[v1.26.0]] · [[v1.19.10]]
 - **Harita:** [[MAP]]
@@ -65,3 +65,9 @@ Kasa tamamen yereldir; ağa gidilmez. Belgelerde kişisel veri, anahtar, token y
 - **Rehber notlar** (elle yazılır, MAP "Anlamak için" satırında): [[MIMARI]] (üç katman, modül ↔ aksiyon tablosu, güvenlik sınırları, veri akışı özeti) ve [[SOZLUK]] (proje terimleri). Sayılar ve listeler bu notlara yazılmaz; üretilen notlara ([[STATE]], [[KOD-HARITASI]]) bağlanır ki bayatlamasın.
 - **Karar bağları:** yeni kayıtların sonuna "Bkz:" ile başlayan, aksiyon notlarına yol nitelikli bağlantılar (ve ilgili test adı) içeren bir satır eklenir; kasa bunu geri bağlantı olarak da gösterir.
 - **Boyut disiplini:** `performance` ve `testing` 15 KB'ı geçmeden tarihli bölümler `details/performance-olcumler` ve `testing-gecmis` notlarına taşındı (eşik: 16 KB uyarı, 20 KB bölme).
+
+## Tuval ve Bases doğrulaması (20.12.2026)
+- **`canvas.test.cjs`** Obsidian'ı açmadan yakalanabilenleri denetler: JSON Canvas şeması (tekil kimlik, tür, ok uçları, taraf/renk), kutu çakışması, **metnin kutuya sığması** (`nodeHeight` tahmini; Obsidian taşan metni kırpar), kopuk kutu, tuval metnindeki wikilink bağlantılarının çözülmesi, `.base` filtre klasörlerinin varlığı ve `.obsidian/*.json` ayrıştırması, grafik renk gruplarının var olan `type` değerlerine bakması.
+- **Kutu boyutu:** `vault.mjs` kutu yüksekliğini sabit yazmaz, `vault-lib.mjs` `nodeHeight(metin, genişlik)` ile hesaplar; MAP.canvas sütunlarında kutular alt alta dizilir (40 px boşluk), KOD.canvas başlıkları da aynı hesabı kullanır. Bu düzeltme önceden kırpılan 11 kutuyu (ör. "Ayrıntı ve arşiv", `src/components`) kapattı.
+- **KOD.canvas okları** yalnız katman başlıkları arasındadır (köprü, IPC kanalı, testler/CI) ve iki alan içi bağ; her alana ayrı ok çizmek 10 oku üst üste bindirip okunmaz kılıyordu (ekran görüntüsüyle görüldü).
+- **Gözle kontrol yöntemi:** tuvali HTML'e çevirip Chrome ile görüntü alarak yerleşim bakılabilir; gerçek Obsidian çizimi yine de aynı olmayabilir (yazı boyutu ve kaydırma payı tahmindir, bu yüzden `nodeHeight` %10 pay bırakır).
