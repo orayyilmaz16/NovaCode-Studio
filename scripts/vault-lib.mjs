@@ -247,3 +247,24 @@ export function dueForReview(entries, now = new Date(), days = ACCEPT_REVIEW_DAY
   }
   return out;
 }
+
+/** Markdown'dan görünen metin (tuval kutusunda çizilen): bağlantı sözdizimi, kalın/kod işaretleri ve başlık # işaretleri atılır. */
+export function renderedText(md) {
+  return String(md).replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, "$2").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/[*`]/g, "").replace(/^#+\s*/gm, "");
+}
+
+/**
+ * Tuval metin kutusu için yükseklik tahmini (px). Obsidian taşan metni kırpar, bu yüzden kutu metne göre büyür.
+ * Varsayım: ~16 px yazı (≈8,5 px/karakter), satır 26 px, kelime kaydırma payı %10, boş satır = yarım satır, başlık 1,4 satır.
+ */
+export function nodeHeight(text, width, { charW = 8.5, lineH = 26, pad = 44, min = 100 } = {}) {
+  const cpl = Math.max(8, Math.floor(((width - 40) / charW) * 0.9));
+  let lines = 0;
+  for (const raw of String(text).split("\n")) {
+    const heading = /^#+\s/.test(raw);
+    const t = renderedText(raw);
+    if (t.trim() === "") { lines += 0.5; continue; }
+    lines += Math.ceil(t.length / cpl) * (heading ? 1.4 : 1);
+  }
+  return Math.max(min, Math.ceil(lines * lineH + pad));
+}

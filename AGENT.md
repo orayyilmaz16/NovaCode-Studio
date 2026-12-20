@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 20.12.2026: Tuval kutuları metne göre boyutlanır (nodeHeight), KOD.canvas oklar katman başlıklarına indirildi, canvas.test.cjs eklendi (şema, çakışma, sığma, bağlantı, Bases, .obsidian). Chrome ile görüntü alınıp gözle bakıldı. Açık: Obsidian uygulamasında son görsel kontrol sende; analitik ENDPOINT alan adı bekliyor. <!-- alan: obsidian -->
 - 20.12.2026: KOD.canvas (üretilen), watch-coverage testi (12 izlenmeyen modül bağlandı), MIMARI ve SOZLUK notları, son kararlara Bkz bağları, performance/testing notları ayrıntıya bölündü. Çakışmış nova-auto-carry stash'i (min pencere 640x480) korundu, stash silinmedi. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi; Obsidian'da MAP.canvas/KOD.canvas gözle kontrolü. <!-- alan: obsidian -->
 - 20.12.2026: Ana pencere minWidth 980→640, minHeight 660→480 (yarım ekran bölme çakışması). Ana süreç değişti: electron:dev yeniden başlatılmalı. <!-- alan: performance -->
 - 19.12.2026: Render ölçümü yüklü makinede tekrarlandı, tabanla aynı; yüksüz makine açık işi kapatıldı. Açık: analitik ENDPOINT alan adı bekliyor.<!-- alan: performance -->
@@ -166,5 +167,4 @@ Kurallar:
 - 18.12.2026: fileOps.ts servisi + file-ops testi, Electron 45.8.2, live-check CodeLens kararsızlığı giderildi. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: explorer -->
 - 18.12.2026: React+Vite ve Flask şablonları eklendi (9 şablon), 4 test vault'ta aksiyonlara bağlandı, Monaco ayıklama ölçülüp vazgeçildi. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: templates -->
 - 18.12.2026: IPC girdi kapısı eklendi (ipc-reviewed.json), render bench'e nav senaryosu eklendi, palet memo denemesi ölçümle geri alındı, test süresinde güvenli kazanç yok. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: testing -->
-- 18.12.2026: Dev Container komutu gerçek Docker'da doğrulandı (bağlama, NoNewPrivs, soket yok, 127.0.0.1 port). 8 eski nova-auto-carry stash'i kullanıcı onayıyla silindi (yedek yama dosyaları oturum geçici klasöründeydi). Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: devcontainer -->
 <!-- durum:end -->
