@@ -66,7 +66,7 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 501 |
+| `electron-main.cjs` | 502 |
 | `electron-preload.cjs` | 428 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
@@ -418,7 +418,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 249 |
-| `scripts/vault.mjs` | 784 |
+| `scripts/vault.mjs` | 854 |
 
 ### Testler
 | Dosya | Satır |
@@ -558,7 +558,8 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 381 |
+| `scripts/tests/vault.test.cjs` | 389 |
+| `scripts/tests/watch-coverage.test.cjs` | 25 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 
@@ -861,6 +862,7 @@
 | [[motion-gecmis]] | `docs/brain/details/motion-gecmis.md` | Hareket aksiyonunun tarihli düzeltmeleri: etkinlik çubuğu, kenar çubuğu, sekme, alt panel, ayarlar geçişleri |
 | [[obsidian-baglanti-sistemi]] | `docs/brain/details/obsidian-baglanti-sistemi.md` | Bağlantı sistemi ayrıntısı: üretilen bloklar, eşleşme kuralları, bağlam bağlantıları, dış bağlantı denetimi, kod ve sürüm haritaları |
 | [[obsidian-bekci]] | `docs/brain/details/obsidian-bekci.md` | Haftalık kasa bekçisi: bayat belge, boyut bütçesi + bölme taslağı, karar yaşlanması, belge gizli bilgi taraması, dış istek envanteri |
+| [[performance-olcumler]] | `docs/brain/details/performance-olcumler.md` | Performans aksiyonunun tarihli ölçüm kayıtları: komut paleti memo denemesi, Monaco ayıklama kararı, ölçüm tekrarı |
 | [[security-denetim-gecmisi]] | `docs/brain/details/security-denetim-gecmisi.md` | 17.11 denetim düzeltmeleri (iki dalga), bağımlılık override'ları ve Graphify GitHub App süreci |
 | [[security-dis-istekler]] | `docs/brain/details/security-dis-istekler.md` | Kodda geçen dış konakların (hostname) makine okunur izin listesi; yeni dış adres bu listeye yazılmadan CI geçmez |
 | [[settings-bicimlendirme]] | `docs/brain/details/settings-bicimlendirme.md` | Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları |
@@ -876,6 +878,7 @@
 | [[KOD-HARITASI]] | `docs/brain/KOD-HARITASI.md` | Kod → aksiyon haritası |
 | [[LOG]] | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |
 | [[MAP]] | `docs/brain/MAP.md` | Kasa haritası |
+| [[MIMARI]] | `docs/brain/MIMARI.md` | Mimari genel bakış |
 | [[Gelen-kutusu]] | `docs/brain/notlar/Gelen-kutusu.md` | Gelen kutusu |
 | [[PROJECT]] | `docs/brain/PROJECT.md` | Proje: NovaCode Studio |
 | [[CHARTERS]] | `docs/brain/qa/CHARTERS.md` | Keşif test oturumları (charter) |
@@ -886,6 +889,7 @@
 | [[sablon-aksiyon]] | `docs/brain/sablonlar/sablon-aksiyon.md` | Bu aksiyon neyi yapar, bir cümle |
 | [[sablon-ayrinti]] | `docs/brain/sablonlar/sablon-ayrinti.md` | Bu ayrıntı notu neyi anlatır, bir cümle |
 | [[sablon-karar]] | `docs/brain/sablonlar/sablon-karar.md` | sablon-karar |
+| [[SOZLUK]] | `docs/brain/SOZLUK.md` | Sözlük |
 | [[STATE]] | `docs/brain/STATE.md` | Proje durumu (otomatik üretilir) |
 | [[SURUM-HARITASI]] | `docs/brain/SURUM-HARITASI.md` | Sürüm → aksiyon haritası |
 | [[VERSIONS]] | `docs/brain/VERSIONS.md` | Sürüm geçmişi (otomatik) |

@@ -3,7 +3,7 @@ action: qa-automation
 purpose: Otomatik arayüz/çökme kalite sistemi: duman testi ve dil/boyut matrisi (smoke:ui/matrix), yerel çökme günlüğü, bulgu önceliklendirme skoru (triage), günlük QA kapısı ve sınırlar
 reads: [BRAIN, qa-agile, autopilot, monitoring, testing, security-kvkk]
 writes: [qa-agile, SMOKE, DECISIONS, AGENT, CHANGELOG]
-watches: [scripts/triage.mjs]
+watches: [scripts/triage.mjs, electron/app/crashlog.cjs]
 enforcedBy: [scripts/tests/triage.test.cjs, scripts/tests/crashlog.test.cjs]
 triggers: ["smoke", "duman testi", "arayüz çökmesi", "ui testi", "qa otomasyonu", "konsol hatası", "açılış süresi", "ErrorBoundary"]
 type: aksiyon
@@ -61,7 +61,7 @@ Sağlık raporu, duman testi, QA kapıları ve statik denetim temel çizgisini *
 - **Okur:** [[BRAIN]] · [[qa-agile]] · [[autopilot]] · [[monitoring]] · [[testing]] · [[security-kvkk]]
 - **Yazar:** [[qa-agile]] · [[SMOKE]] · [[DECISIONS]] · [[AGENT]] · [[CHANGELOG]]
 - **Denetleyen testler:** `triage.test.cjs`, `crashlog.test.cjs`
-- **İzlediği kod:** `scripts/triage.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

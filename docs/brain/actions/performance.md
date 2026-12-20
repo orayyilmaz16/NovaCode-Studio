@@ -3,6 +3,7 @@ action: performance
 purpose: Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması
 reads: [BRAIN, monitoring, audit, security-kvkk]
 writes: [DECISIONS, AGENT]
+watches: [electron/app/perf.cjs, scripts/render-bench.mjs, scripts/check-bundle.mjs]
 enforcedBy: [scripts/tests/perf.test.cjs, scripts/tests/render-bench.test.cjs]
 triggers: ["performans", "açılış süresi", "kapanış", "yavaş", "hız", "bench", "fuses", "ipc guard", "osv", "semgrep"]
 type: aksiyon
@@ -70,9 +71,11 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
+- **Ayrıntı notları:** [[performance-olcumler]]
 - **Denetleyen testler:** `perf.test.cjs`, `render-bench.test.cjs`
+- **İzlediği kod:** `electron/app/perf.cjs`, `scripts/render-bench.mjs`, `scripts/check-bundle.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261219-031856-perf-olcum-tekrar-329f|19.12.2026 · perf-olcum-tekrar]]: analitik ENDPOINT alan adı bekliyor.
-- **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[DECISIONS#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[DECISIONS#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar]] · [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[DECISIONS#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[DECISIONS#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]]
 - **Son sürümler (tahmini):** [[v1.30.2]] · [[v1.27.2]] · [[v1.27.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
@@ -83,12 +86,5 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 
 - 17.12.2026 (perf): `useWindowLayout` vw değerini 16 px adımlarla verir; kenar çubuğu/önizleme/YZ genişlikleri CSS `min()`/`vw` ile yazıldı (görünüm sıçramaz). Yeni `drag` senaryosu (40 ara boyutlu sürükleme): commit 40 → 12, çizim 3280 → 492 (yaklaşık %85 az); taban ve tavan güncellendi. Eşik kararları (vw < 760 vb.) artık ±8 px yuvarlamayla verilir.
 
-## Komut paleti memo denemesi (18.12.2026, geri alındı)
-Satırları `memo` ile ayırmak ölçüldü: yeni `nav` senaryosu (20 ok tuşu) 361 → 446 çizim (kötüleşti), çünkü eski kod zaten `useMemo` ile aynı JSX öğelerini yeniden kullanıp React'in eleme yolundan yararlanıyor. Değişiklik geri alındı; `nav` senaryosu bekçi olarak kaldı (taban: 23 commit / 361 çizim). Ders: ölçmeden `memo` ekleme. Statik "ölü kod" taraması CommonJS/yerel çağrılarda 1.693 yanlış pozitif verdi, kopya fonksiyon taraması (AST) boş çıktı: ikisi de eyleme dönüşmedi.
-
-## Monaco dil paketi ayıklama ölçümü (18.12.2026): yapılmaz
-`public/vs` 25 MB: `ts.worker` 7,0 MB, `editor` çekirdeği 2,5 MB, `toggleHighContrast` 1,3 MB, `css/html/json.worker` 2,2 MB; tek tek dil dosyaları (`basic-languages`: python, go, rust, sql, …) birkaç KB. Ayıklanabilir ve kullanıcı için anlamlı pay yok (TypeScript işçisi JS/TS desteği için şart), tek tek dil silmek yalnız işlev kaybettirir. Karar: dokunulmaz; açık iş kapatıldı. Bkz [[testing]].
-
-## Ölçüm tekrarı (19.12.2026)
-`render-bench` çizim/commit SAYAR (süre ölçmez), bu yüzden "makine yüksüzken tekrar al" ihtiyacı yoktur: 37 Chrome/VS Code işlemi açıkken alınan sonuç tabanla birebir aynı (load 8/548, sidebar 16/815, palette 9/1098, nav 23/361, resize 10/820, drag 12/492; idle ve mouse 0). Açılış JS'i 6.704 KB (tavan 8.179, taban 6.527: +%2,7, yeni servis/şablon kodu), ana paket bütçesi içinde. Süre ölçümü gerektiren iş çıkarsa (ör. açılış ms) ayrıca yüksüz makine şartı konur.
-
+## 18.12–19.12.2026 ölçümleri
+Komut paleti `memo` denemesi (ölçümle geri alındı), Monaco dil paketi ayıklama (yapılmaz) ve yüklü makinede ölçüm tekrarı: ayrıntı ve sayılar [[performance-olcumler]] içinde. Ders: ölçmeden `memo` ekleme; render ölçümü çizim SAYAR, makine yükünden bağımsızdır.

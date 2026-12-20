@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 20.12.2026 12:06 · auto/20261220-090241
+<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsfCxjaGFuZ2Vsb2cu -->
+- Alan: [[actions/security-kvkk|security-kvkk]]
+- Kod (1): `electron-main.cjs`
+- Belge (8): `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/security-kvkk.md`, `docs/brain/decisions/karar-2026-12.md`, `durum.d/20261213-114159-kasa-bekci-4415.md`, `durum.d/README.md`, `changelog.d/20261220-090538-pencere-bolme-cakisma-4d7c.md`, `durum.d/20261220-090542-pencere-bolme-6404.md`
+- Durum: ✓ belgelendi
+
 ## 17.12.2026 13:49 · main
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24tcHJl -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
@@ -275,10 +282,3 @@
 - Kod (7): `electron/mcp/mcp.cjs`, `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`, `src/services/aiClient.ts`, `src/types.ts`, `scripts/tests/mcp-session-allow.test.cjs`, `src/services/mcpSessionAllow.ts`
 - Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi
-
-## 10.12.2026 07:47 · auto/20261210-043531
-<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/ui-design|ui-design]], [[actions/settings|settings]], [[actions/i18n|i18n]], [[actions/testing|testing]]
-- Kod (13): `electron-preload.cjs`, `electron/mcp/mcp-server.cjs`, `electron/mcp/mcp.cjs`, `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/components/McpAskDialog.tsx`, `src/components/McpSettings.tsx`, `src/i18n/uiTextMcp.ts`, `src/types.ts`, `electron/mcp/token-pages.cjs`, `scripts/tests/token-guides.test.cjs`, `src/components/TokenGuideBody.tsx` … (+1)
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ⚠ eksik belge: README.md

@@ -1,0 +1,332 @@
+{
+	"nodes": [
+		{
+			"id": "kat-0",
+			"type": "text",
+			"text": "# Arayüz (renderer)",
+			"x": 0,
+			"y": -140,
+			"width": 400,
+			"height": 70,
+			"color": "4"
+		},
+		{
+			"id": "alan-src-components",
+			"type": "text",
+			"text": "## `src/components` (15)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[explorer]] · [[git-github]] · [[http-client]] · [[mcp]] · [[notebook]] · [[preview]] · [[search-palette]] · [[settings]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[text-buffer]]",
+			"x": 0,
+			"y": 0,
+			"width": 400,
+			"height": 184,
+			"color": "4"
+		},
+		{
+			"id": "alan-src-services",
+			"type": "text",
+			"text": "## `src/services` (14)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[collab-invite]] · [[debugging]] · [[devcontainer]] · [[explorer]] · [[extensions]] · [[http-client]] · [[lsp]] · [[mcp]] · [[notebook]] · [[settings]] · [[source-control]]",
+			"x": 0,
+			"y": 224,
+			"width": 400,
+			"height": 184,
+			"color": "4"
+		},
+		{
+			"id": "alan-src-i18n",
+			"type": "text",
+			"text": "## `src/i18n` (4)\n\n[[collab-invite]] · [[devcontainer]] · [[i18n]] · [[templates]]",
+			"x": 0,
+			"y": 448,
+			"width": 400,
+			"height": 120,
+			"color": "4"
+		},
+		{
+			"id": "alan-src",
+			"type": "text",
+			"text": "## `src` (1)\n\n[[motion]]",
+			"x": 0,
+			"y": 608,
+			"width": 400,
+			"height": 120,
+			"color": "4"
+		},
+		{
+			"id": "kat-480",
+			"type": "text",
+			"text": "# Köprü ve ana süreç",
+			"x": 480,
+			"y": -140,
+			"width": 400,
+			"height": 70,
+			"color": "6"
+		},
+		{
+			"id": "alan-electron-k-pr-",
+			"type": "text",
+			"text": "## `electron-köprü` (1)\n\n[[security-kvkk]]",
+			"x": 480,
+			"y": 0,
+			"width": 400,
+			"height": 120,
+			"color": "6"
+		},
+		{
+			"id": "kat-960",
+			"type": "text",
+			"text": "# Ana süreç modülleri",
+			"x": 960,
+			"y": -140,
+			"width": 400,
+			"height": 70,
+			"color": "2"
+		},
+		{
+			"id": "alan-electron-ai",
+			"type": "text",
+			"text": "## `electron/ai` (2)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]]",
+			"x": 960,
+			"y": 0,
+			"width": 400,
+			"height": 120,
+			"color": "2"
+		},
+		{
+			"id": "alan-electron-git",
+			"type": "text",
+			"text": "## `electron/git` (1)\n\n[[git-github]]",
+			"x": 960,
+			"y": 160,
+			"width": 400,
+			"height": 120,
+			"color": "2"
+		},
+		{
+			"id": "alan-electron-mcp",
+			"type": "text",
+			"text": "## `electron/mcp` (1)\n\n[[mcp]]",
+			"x": 960,
+			"y": 320,
+			"width": 400,
+			"height": 120,
+			"color": "2"
+		},
+		{
+			"id": "alan-electron-remote",
+			"type": "text",
+			"text": "## `electron/remote` (1)\n\n[[remote-ssh]]",
+			"x": 960,
+			"y": 480,
+			"width": 400,
+			"height": 120,
+			"color": "2"
+		},
+		{
+			"id": "alan-electron-terminal",
+			"type": "text",
+			"text": "## `electron/terminal` (1)\n\n[[terminal]]",
+			"x": 960,
+			"y": 640,
+			"width": 400,
+			"height": 120,
+			"color": "2"
+		},
+		{
+			"id": "alan-electron-dev",
+			"type": "text",
+			"text": "## `electron/dev` (3)\n\n[[debugging]] · [[http-client]] · [[notebook]]",
+			"x": 960,
+			"y": 800,
+			"width": 400,
+			"height": 120,
+			"color": "2"
+		},
+		{
+			"id": "alan-electron-workspace",
+			"type": "text",
+			"text": "## `electron/workspace` (8)\n\n[[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[sqlite-viewer]] · [[templates]] · [[text-buffer]]",
+			"x": 960,
+			"y": 960,
+			"width": 400,
+			"height": 132,
+			"color": "2"
+		},
+		{
+			"id": "alan-electron-security",
+			"type": "text",
+			"text": "## `electron/security` (1)\n\n[[security-kvkk]]",
+			"x": 960,
+			"y": 1132,
+			"width": 400,
+			"height": 120,
+			"color": "2"
+		},
+		{
+			"id": "alan-electron-app",
+			"type": "text",
+			"text": "## `electron/app` (5)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[performance]] · [[qa-automation]] · [[updates]]",
+			"x": 960,
+			"y": 1292,
+			"width": 400,
+			"height": 132,
+			"color": "2"
+		},
+		{
+			"id": "kat-1440",
+			"type": "text",
+			"text": "# Betik, CI ve belge",
+			"x": 1440,
+			"y": -140,
+			"width": 400,
+			"height": 70,
+			"color": "3"
+		},
+		{
+			"id": "alan-scripts",
+			"type": "text",
+			"text": "## `scripts` (13)\n\n[[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[doc-sync]] · [[merge-conflicts]] · [[obsidian]] · [[performance]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[security-kvkk]] · [[testing]] · [[versioning]]",
+			"x": 1440,
+			"y": 0,
+			"width": 400,
+			"height": 184,
+			"color": "3"
+		},
+		{
+			"id": "alan--github",
+			"type": "text",
+			"text": "## `.github` (4)\n\n[[ci-cd]] · [[obsidian]] · [[qa-agile]] · [[wiki]]",
+			"x": 1440,
+			"y": 224,
+			"width": 400,
+			"height": 120,
+			"color": "3"
+		},
+		{
+			"id": "alan-server",
+			"type": "text",
+			"text": "## `server` (2)\n\n[[analytics]] · [[sync-deploy]]",
+			"x": 1440,
+			"y": 384,
+			"width": 400,
+			"height": 120,
+			"color": "3"
+		},
+		{
+			"id": "alan-docs",
+			"type": "text",
+			"text": "## `docs` (1)\n\n[[wiki]]",
+			"x": 1440,
+			"y": 544,
+			"width": 400,
+			"height": 120,
+			"color": "3"
+		},
+		{
+			"id": "alan-di-er",
+			"type": "text",
+			"text": "## `diğer` (1)\n\n[[obsidian]]",
+			"x": 1440,
+			"y": 704,
+			"width": 400,
+			"height": 120,
+			"color": "3"
+		}
+	],
+	"edges": [
+		{
+			"id": "alan-src-components-alan-electron-k-pr-",
+			"fromNode": "alan-src-components",
+			"fromSide": "right",
+			"toNode": "alan-electron-k-pr-",
+			"toSide": "left",
+			"label": "window.electronAPI (preload köprüsü)"
+		},
+		{
+			"id": "comp-serv",
+			"fromNode": "alan-src-components",
+			"fromSide": "bottom",
+			"toNode": "alan-src-services",
+			"toSide": "top",
+			"label": "durum ve servis"
+		},
+		{
+			"id": "alan-electron-k-pr--alan-electron-ai",
+			"fromNode": "alan-electron-k-pr-",
+			"fromSide": "right",
+			"toNode": "alan-electron-ai",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "alan-electron-k-pr--alan-electron-git",
+			"fromNode": "alan-electron-k-pr-",
+			"fromSide": "right",
+			"toNode": "alan-electron-git",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "alan-electron-k-pr--alan-electron-mcp",
+			"fromNode": "alan-electron-k-pr-",
+			"fromSide": "right",
+			"toNode": "alan-electron-mcp",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "alan-electron-k-pr--alan-electron-remote",
+			"fromNode": "alan-electron-k-pr-",
+			"fromSide": "right",
+			"toNode": "alan-electron-remote",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "alan-electron-k-pr--alan-electron-terminal",
+			"fromNode": "alan-electron-k-pr-",
+			"fromSide": "right",
+			"toNode": "alan-electron-terminal",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "alan-electron-k-pr--alan-electron-dev",
+			"fromNode": "alan-electron-k-pr-",
+			"fromSide": "right",
+			"toNode": "alan-electron-dev",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "alan-electron-k-pr--alan-electron-workspace",
+			"fromNode": "alan-electron-k-pr-",
+			"fromSide": "right",
+			"toNode": "alan-electron-workspace",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "alan-electron-k-pr--alan-electron-security",
+			"fromNode": "alan-electron-k-pr-",
+			"fromSide": "right",
+			"toNode": "alan-electron-security",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "alan-electron-k-pr--alan-electron-app",
+			"fromNode": "alan-electron-k-pr-",
+			"fromSide": "right",
+			"toNode": "alan-electron-app",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "scr-gh",
+			"fromNode": "alan-scripts",
+			"fromSide": "bottom",
+			"toNode": "alan--github",
+			"toSide": "top",
+			"label": "CI'da koşar"
+		}
+	]
+}

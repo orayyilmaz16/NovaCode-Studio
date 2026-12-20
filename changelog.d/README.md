@@ -23,7 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261220-091302-kasa-kod-tuvali-750a|docs · Proje beyni]] → [[ci-cd]] · [[qa-agile]] · [[wiki]]
+- [[20261220-090538-pencere-bolme-cakisma-4d7c|fix · Pencere bölme]] → [[agent-board]] · [[merge-conflicts]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
