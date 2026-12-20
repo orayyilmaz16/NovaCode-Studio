@@ -27,6 +27,7 @@ export const MAP_FILE = "docs/brain/MAP.md";
 export const CODE_MAP_FILE = "docs/brain/KOD-HARITASI.md";
 export const RELEASE_MAP_FILE = "docs/brain/SURUM-HARITASI.md";
 export const CANVAS_FILE = "docs/brain/MAP.canvas";
+export const CODE_CANVAS_FILE = "docs/brain/KOD.canvas";
 export const DECISIONS_FILE = "docs/brain/DECISIONS.md";
 export const DECISIONS_DIR = "docs/brain/decisions";
 export const DECISIONS_KEEP = 30;
@@ -498,6 +499,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   const join2 = (xs) => xs.filter(Boolean).join(" · ");
   const rootDocs = ["README.md", "AGENT.md", "CLAUDE.md", "SECURITY.md", "PRIVACY.md", "CHANGELOG.md"].map((f) => L(f, basename(f, ".md")));
   const brain = ["BRAIN", "PROJECT", "DECISIONS", "BACKLOG", "STATE", "LOG", "AUDIT", "VERSIONS", "DOCKER"].map((n) => L(`docs/brain/${n}.md`, n));
+  const guide = ["MIMARI", "SOZLUK"].map((n) => L(`docs/brain/${n}.md`, n)).filter(Boolean);
   const qa = all.filter((f) => f.startsWith("docs/brain/qa/")).map((f) => wl(f));
   const wikiTr = WIKI_PAIRS.map(([tr]) => L(`docs/wiki/${tr}.md`));
   const wikiEn = WIKI_PAIRS.map(([, en]) => L(`docs/wiki/${en}.md`));
@@ -516,6 +518,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     "## Beyin",
     `- **Başla:** ${join2(brain.slice(0, 4))}`,
     `- **Üretilen:** ${join2(brain.slice(4))}`,
+    guide.length ? `- **Anlamak için:** ${guide.join(" · ")}` : null,
     `- **Aksiyonlar:** ${actions.length} oyun kitabı, liste ${L("docs/brain/BRAIN.md", "BRAIN")} içinde; kod → aksiyon: ${L(CODE_MAP_FILE, "KOD-HARITASI")}; sürüm → aksiyon: ${L(RELEASE_MAP_FILE, "SURUM-HARITASI")}`,
     qa.length ? `- **Kalite (QA):** ${qa.join(" · ")}` : null,
     "",
@@ -542,6 +545,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     inbox.length ? `- **Gelen kutusu:** ${join2(inbox.map((f) => wl(f)))}` : null,
     `- **Tablolar (Bases):** \`${BASES_DIR}/\` (aksiyonlar, test kapsamı, bakım, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları)`,
     `- **Tuval:** \`${CANVAS_FILE}\` (katmanlar ve akış, tek bakışta)`,
+    `- **Kod tuvali:** \`${CODE_CANVAS_FILE}\` (arayüz → köprü → ana süreç modülleri; her alanı izleyen aksiyonlar, \`watches\` ön yazısından üretilir)`,
     "",
     "## Grafik görünümleri",
     "Grafik görünümünde süzgeç kutusuna yapıştır (renkler türe göre kalır):",
@@ -569,6 +573,11 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   let oldCanvas = null;
   try { oldCanvas = exists(CANVAS_FILE) ? JSON.stringify(JSON.parse(read(CANVAS_FILE))) : null; } catch { /* bozuk: yeniden yazılır */ }
   if (oldCanvas !== JSON.stringify(canvas)) writes.set(CANVAS_FILE, JSON.stringify(canvas, null, "\t") + "\n");
+  // ---- kod tuvali: katmanlar ↔ aksiyonlar (watches ön yazısından)
+  const codeCanvas = buildCodeCanvas({ wl, actions });
+  let oldCode = null;
+  try { oldCode = exists(CODE_CANVAS_FILE) ? JSON.stringify(JSON.parse(read(CODE_CANVAS_FILE))) : null; } catch { /* bozuk: yeniden yazılır */ }
+  if (oldCode !== JSON.stringify(codeCanvas)) writes.set(CODE_CANVAS_FILE, JSON.stringify(codeCanvas, null, "\t") + "\n");
 
   // ---- grafik görünümü (yönetilen anahtarlar; geri kalan kullanıcı ayarı korunur)
   if (existsSync(join(root, GRAPH_FILE))) {
@@ -618,6 +627,67 @@ function buildCanvas({ wl, has, actions, details, archives, releases }) {
     edge("surum", "right", "wiki", "left", "kullanıcıya görünen değişiklik"),
     edge("beyin", "bottom", "ayrinti", "top", "eski kararlar"),
   ];
+  return { nodes, edges };
+}
+
+/** Kod alanı → bu alanı izleyen (ön yazı `watches`) aksiyonlar. Alan: electron/<konu>, electron-köprü, src/<katman>, scripts, .github, server, docs, diğer. */
+export function codeArea(p) {
+  const x = String(p).replace(/\\/g, "/");
+  let m = /^electron\/([^/]+)\//.exec(x);
+  if (m) return `electron/${m[1]}`;
+  if (/^electron-(main|preload)\.cjs$/.test(x)) return "electron-köprü";
+  m = /^src\/(components|services|i18n)\b/.exec(x);
+  if (m) return `src/${m[1]}`;
+  if (/^src\//.test(x)) return "src";
+  m = /^(scripts|server|docs)\b/.exec(x);
+  if (m) return m[1];
+  if (/^\.github\//.test(x)) return ".github";
+  return "diğer";
+}
+
+/** JSON Canvas: kod katmanları (arayüz → köprü → ana süreç modülleri; betik/CI) ve her alanı izleyen aksiyonlar. `watches` ön yazısından üretilir. */
+export function buildCodeCanvas({ wl, actions }) {
+  const byArea = new Map();
+  for (const a of actions) for (const w of a.watches) {
+    const k = codeArea(w);
+    if (!byArea.has(k)) byArea.set(k, new Map());
+    byArea.get(k).set(a.name, a);
+  }
+  const W = 400;
+  const layers = [
+    // [anahtarlar, x, renk, başlık]
+    [["src/components", "src/services", "src/i18n", "src"], 0, "4", "Arayüz (renderer)"],
+    [["electron-köprü"], 480, "6", "Köprü ve ana süreç"],
+    [["electron/ai", "electron/git", "electron/mcp", "electron/remote", "electron/terminal", "electron/dev", "electron/workspace", "electron/security", "electron/app"], 960, "2", "Ana süreç modülleri"],
+    [["scripts", ".github", "server", "docs", "diğer"], 1440, "3", "Betik, CI ve belge"],
+  ];
+  const nodes = [];
+  const present = new Set();
+  const hi = (n) => Math.max(120, 80 + Math.ceil(n / 4) * 26);
+  for (const [keys, x, color, title] of layers) {
+    nodes.push({ id: `kat-${x}`, type: "text", text: `# ${title}`, x, y: -140, width: W, height: 70, color });
+    let y = 0;
+    for (const k of keys) {
+      const set = byArea.get(k);
+      if (!set || !set.size) continue;
+      const list = [...set.values()].sort((a, b) => a.name.localeCompare(b.name));
+      const h = hi(list.length);
+      const id = `alan-${k.replace(/[^a-z0-9]+/gi, "-")}`;
+      nodes.push({ id, type: "text", text: `## \`${k}\` (${list.length})\n\n${list.map((a) => wl(a.file, a.name)).join(" · ")}`, x, y, width: W, height: h, color });
+      present.add(id);
+      y += h + 40;
+    }
+  }
+  const edge = (from, to, label) => ({ id: `${from}-${to}`, fromNode: from, fromSide: "right", toNode: to, toSide: "left", label });
+  const idOf = (k) => `alan-${k.replace(/[^a-z0-9]+/gi, "-")}`;
+  const edges = [];
+  const first = ["src/components", "src/services", "src/i18n", "src"].map(idOf).find((i) => present.has(i));
+  if (first && present.has(idOf("electron-köprü"))) edges.push(edge(first, idOf("electron-köprü"), "window.electronAPI (preload köprüsü)"));
+  if (present.has(idOf("src/components")) && present.has(idOf("src/services"))) edges.push({ id: "comp-serv", fromNode: idOf("src/components"), fromSide: "bottom", toNode: idOf("src/services"), toSide: "top", label: "durum ve servis" });
+  for (const k of ["electron/ai", "electron/git", "electron/mcp", "electron/remote", "electron/terminal", "electron/dev", "electron/workspace", "electron/security", "electron/app"]) {
+    if (present.has(idOf(k)) && present.has(idOf("electron-köprü"))) edges.push(edge(idOf("electron-köprü"), idOf(k), "IPC kanalı"));
+  }
+  if (present.has(idOf("scripts")) && present.has(idOf(".github"))) edges.push({ id: "scr-gh", fromNode: idOf("scripts"), fromSide: "bottom", toNode: idOf(".github"), toSide: "top", label: "CI'da koşar" });
   return { nodes, edges };
 }
 
@@ -726,7 +796,7 @@ export function stats(p) {
 }
 
 /** Bekleyen ama hata sayılmayan yazımlar: Obsidian'ın geri yazabildiği ayarlar, karar arşivi taşıması, eksik ilk kurulum dosyaları. */
-const isSoft = (f) => f === GRAPH_FILE || f === CANVAS_FILE || f === DECISIONS_FILE || f.startsWith(DECISIONS_DIR + "/") || f in SEED_FILES;
+const isSoft = (f) => f === GRAPH_FILE || f === CANVAS_FILE || f === CODE_CANVAS_FILE || f === DECISIONS_FILE || f.startsWith(DECISIONS_DIR + "/") || f in SEED_FILES;
 export function softPending(p) { return [...p.writes.keys()].filter((f) => isSoft(f) && f !== GRAPH_FILE); }
 export function graphDrift(p) { return p.writes.has(GRAPH_FILE); }
 

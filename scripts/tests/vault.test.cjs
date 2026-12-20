@@ -125,6 +125,13 @@ const root = path.join(__dirname, '..', '..');
   const ids = new Set(cv.nodes.map((n) => n.id));
   ok(cv.nodes.length >= 5 && cv.edges.every((e) => ids.has(e.fromNode) && ids.has(e.toNode)) && cv.nodes.every((n) => n.type === 'text'), 'tuval: geçerli JSON Canvas, oklar var olan düğümlere, hafif metin düğümleri');
   ok(cv.nodes.some((n) => /\[\[mcp\]\]/.test(n.text)) && cv.nodes.some((n) => /\[\[mcp-ayrinti\]\]/.test(n.text)), 'tuval aksiyon ve ayrıntı notlarını bağlar');
+  // Kod tuvali: watches ön yazısından üretilir; geçerli JSON Canvas, oklar var olan düğümlere
+  const kc = JSON.parse(rd(V.CODE_CANVAS_FILE));
+  const kids = new Set(kc.nodes.map((n) => n.id));
+  ok(kc.nodes.length >= 3 && kc.nodes.every((n) => n.type === 'text') && kc.edges.every((e) => kids.has(e.fromNode) && kids.has(e.toNode)), 'kod tuvali: geçerli JSON Canvas, oklar var olan düğümlere');
+  ok(V.codeArea('electron/mcp/mcp.cjs') === 'electron/mcp' && V.codeArea('electron-main.cjs') === 'electron-köprü' && V.codeArea('src/services/a.ts') === 'src/services' && V.codeArea('.github/workflows/x.yml') === '.github' && V.codeArea('README.md') === 'diğer', 'codeArea: yol → alan eşlemesi');
+  const linked = [...new Set(kc.nodes.flatMap((n) => [...n.text.matchAll(/\[\[([^\]|]+)/g)].map((m) => m[1])))];
+  ok(linked.every((l) => fs.existsSync(path.join(tmp, 'docs/brain/actions', `${l.split('/').pop()}.md`))), 'kod tuvali: bağladığı her aksiyon notu var', linked.join());
   for (const f of Object.keys(V.SEED_FILES)) ok(fs.existsSync(path.join(tmp, f)), `ilk kurulum dosyası: ${f}`);
   ok(/filters:[\s\S]*file\.inFolder\("docs\/brain\/actions"\)[\s\S]*views:\n  - type: table/.test(rd('docs/brain/bases/Aksiyonlar.base')), 'Bases tablosu: klasör süzgeci ve tablo görünümü');
   ok(/## Çalışma alanı[\s\S]*\[\[sablon-aksiyon\]\][\s\S]*\[\[Gelen-kutusu\]\][\s\S]*## Grafik görünümleri/.test(rd('docs/brain/MAP.md')), 'harita: şablonlar, gelen kutusu ve hazır grafik süzgeçleri');
@@ -133,6 +140,7 @@ const root = path.join(__dirname, '..', '..');
   W(V.CANVAS_FILE, JSON.stringify(cv, null, 2));
   W('docs/brain/bases/Aksiyonlar.base', rd('docs/brain/bases/Aksiyonlar.base') + '  - type: cards\n    name: Kartlar\n');
   ok(run().writes.size === 0, 'tuvalin yalnız biçimi değişince ve kullanıcı Bases görünümü ekleyince yeniden yazılmaz');
+  ok(!run().writes.has(V.CODE_CANVAS_FILE), 'kod tuvali: anlam değişmedikçe yeniden yazılmaz');
   // Yeni not eklenince sistem kendini günceller
   W('durum.d/20261213-000000-ceviri-notu-abcd.md', '- 13.12.2026: çeviri anahtarları eklendi.\n');
   const p3 = run();

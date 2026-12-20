@@ -113,8 +113,9 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1360,
     height: 860,
-    minWidth: 980,
-    minHeight: 660,
+    // Windows'ta 1920 px ekranın yarısı 960 px: minWidth bunun altında olmalı, yoksa pencere yan yana bölününce komşuya taşar.
+    minWidth: 640,
+    minHeight: 480,
     backgroundColor: '#181818',
     title: 'NovaCode Studio',
     // Uygulama simgesi: geliştirmede public/, paketli uygulamada dist/ içinden

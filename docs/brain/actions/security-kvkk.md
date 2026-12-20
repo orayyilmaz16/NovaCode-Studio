@@ -90,6 +90,10 @@ IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan
 - **`shell.openExternal`:** adres tek yerde (`electron/security/external-url.cjs` → `safeHttpsUrl`) ayrıştırılır: yalnız `https`, kimlik bilgisi yok, kontrol karakteri/ters bölü yok, `hosts` verilirse ana makine birebir listede (alt alan adı ya da benzer ad geçmez). Tarayıcıya ham metin değil NORMALLEŞMİŞ adres verilir. Beş çağrı yeri (ana süreç, güncelleme, GitHub, MCP belirteç sayfası) bunu kullanır; `electron-hardening.test.cjs` her `openExternal` öncesinde `safeHttpsUrl(` arar. GitHub `github:openExternal` önceden ham `startsWith` ile denetliyordu.
 - **IPC gönderen:** `ipc-guard.cjs` `ipcMain.handle/on/once`'ı sarar, her kanalda ana çerçeve + uygulama adresi doğrulanır (tek yerde, ilk kayıttan önce). `audit-scan` bu yüzden işleyici başına `SEC-IPC-NOEVT` bildirmez; guard kurulu değilse bildirir.
 
+## Ana pencere (20.12.2026)
+
+`BrowserWindow` en küçük boyutu 640×480 (yarım ekran bölme). Güvenlik ayarları (`sandbox`, `contextIsolation`, `nodeIntegration:false`) değişmedi.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

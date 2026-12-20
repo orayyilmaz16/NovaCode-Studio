@@ -1,0 +1,24 @@
+---
+type: ayrinti
+parent: performance
+purpose: Performans aksiyonunun tarihli ölçüm kayıtları: komut paleti memo denemesi, Monaco ayıklama kararı, ölçüm tekrarı
+---
+# Performans: tarihli ölçümler (Aralık 2026)
+
+> Üst aksiyon: [[actions/performance|performance]] (bütçeler ve kurallar orada). Bu not tarihli ölçüm ve kararların kaydıdır; yeni kural üst aksiyona yazılır. Karar günlüğü: [[DECISIONS]]. Bekçi testleri: `perf.test.cjs`, `render-bench.test.cjs`.
+
+## Komut paleti memo denemesi (18.12.2026, geri alındı)
+Satırları `memo` ile ayırmak ölçüldü: yeni `nav` senaryosu (20 ok tuşu) 361 → 446 çizim (kötüleşti), çünkü eski kod zaten `useMemo` ile aynı JSX öğelerini yeniden kullanıp React'in eleme yolundan yararlanıyor. Değişiklik geri alındı; `nav` senaryosu bekçi olarak kaldı (taban: 23 commit / 361 çizim). Ders: ölçmeden `memo` ekleme. Statik "ölü kod" taraması CommonJS/yerel çağrılarda 1.693 yanlış pozitif verdi, kopya fonksiyon taraması (AST) boş çıktı: ikisi de eyleme dönüşmedi.
+
+## Monaco dil paketi ayıklama ölçümü (18.12.2026): yapılmaz
+`public/vs` 25 MB: `ts.worker` 7,0 MB, `editor` çekirdeği 2,5 MB, `toggleHighContrast` 1,3 MB, `css/html/json.worker` 2,2 MB; tek tek dil dosyaları (`basic-languages`: python, go, rust, sql, …) birkaç KB. Ayıklanabilir ve kullanıcı için anlamlı pay yok (TypeScript işçisi JS/TS desteği için şart), tek tek dil silmek yalnız işlev kaybettirir. Karar: dokunulmaz; açık iş kapatıldı. Bkz [[testing]].
+
+## Ölçüm tekrarı (19.12.2026)
+`render-bench` çizim/commit SAYAR (süre ölçmez), bu yüzden "makine yüksüzken tekrar al" ihtiyacı yoktur: 37 Chrome/VS Code işlemi açıkken alınan sonuç tabanla birebir aynı (load 8/548, sidebar 16/815, palette 9/1098, nav 23/361, resize 10/820, drag 12/492; idle ve mouse 0). Açılış JS'i 6.704 KB (tavan 8.179, taban 6.527: +%2,7, yeni servis/şablon kodu), ana paket bütçesi içinde. Süre ölçümü gerektiren iş çıkarsa (ör. açılış ms) ayrıca yüksüz makine şartı konur.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Üst aksiyon:** [[performance]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -3,6 +3,7 @@ action: updates
 purpose: Uygulama güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; sürüm notları; yayın hattı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ci-cd, release, i18n, settings]
 writes: [CHANGELOG, DECISIONS, STATE, ci-cd]
+watches: [electron/app/update.cjs]
 enforcedBy: [scripts/tests/update.test.cjs, scripts/tests/whats-new.test.cjs]
 triggers: ["güncelleme", "update", "electron-updater", "latest.yml", "sürüm notları", "yeniden başlat", "release"]
 type: aksiyon
@@ -95,6 +96,7 @@ Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mant
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[ci-cd]]
 - **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
 - **Denetleyen testler:** `update.test.cjs`, `whats-new.test.cjs`
+- **İzlediği kod:** `electron/app/update.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-12#06.12.2026 — Sessiz yerinde güncelleme|06.12.2026 — Sessiz yerinde güncelleme]] · [[karar-2026-12#06.12.2026 — Güncelleme sonrası Yenilikler karşılaması|06.12.2026 — Güncelleme sonrası Yenilikler karşılaması]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]]
 - **Son sürümler (tahmini):** [[v1.29.1]] · [[v1.26.2]] · [[v1.20.1]]
 - **Harita:** [[MAP]]
