@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.31.0 | 21.12.2026 | minor | 2 new: Dev Container Dockerfile support | [v1.31.0](../../release-notes/v1.31.0.md) |
 | v1.30.4 | 21.12.2026 | patch | 2 improved: Project brain | [v1.30.4](../../release-notes/v1.30.4.md) |
 | v1.30.3 | 20.12.2026 | patch | 1 fix, 1 improved: Window snapping | [v1.30.3](../../release-notes/v1.30.3.md) |
 | v1.30.2 | 19.12.2026 | patch | 2 improved: Audit | [v1.30.2](../../release-notes/v1.30.2.md) |
