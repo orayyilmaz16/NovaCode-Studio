@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 21.12.2026: AUDIT Kasa sağlığına 'az bağlı notlar' ve 'komşusu olmayan aksiyon' satırları eklendi (linkHealth, salt okunur, testli). <!-- alan: obsidian -->
 - 21.12.2026: Güven sayfasına salt okunur Veri akışı özeti eklendi (8 dil; yeni veri yok). Test data-flow-summary.test.cjs. <!-- alan: security-kvkk -->
 - 21.12.2026: Palet '>' modu boş sorguda son 8 komutu öne alır (yalnız komut kimliği, yerel; recentCommands.ts + test). <!-- alan: search-palette -->
 - 21.12.2026: Palette 'TODO ve FIXME ara' eklendi (mevcut arama paneline hazır regex tohumu; yeni veri yok). Test todo-search.test.cjs. <!-- alan: search-palette -->
@@ -166,5 +167,4 @@ Kurallar:
 - 21.12.2026: Dockerfile'lı Dev Container başlangıç komutu eklendi ve gerçek Docker'da doğrulandı. Not: en büyük paket parçaları uygulama 394 kB ve sözlük 287 kB (8 dilin hepsi aynı parçada); dile göre bölmek metin kayıt yapısını değiştirir, ayrı tasarım ister. <!-- alan: devcontainer -->
 - 21.12.2026: usePanelSizes kancası (App.tsx 2554 satır), isteğe bağlı push öncesi Obsidian kancası (hooks:install, NOVA_PREPUSH_LIVE=1) eklendi; palet sanallaştırma gereksiz bulundu (en çok 50 satır). Açık: App.tsx bölmesi sürüyor (açık/kapalı panel bayrakları, dosya işlemleri). <!-- alan: performance -->
 - 21.12.2026: Dev Container Dockerfile derlemesi (ayrı onay, FROM/yol doğrulama, --pull=never) ve isteğe bağlı ajan geçmişi (varsayılan kapalı, 30 gün, yerel) eklendi. Gerçek docker build + run zinciri Docker 29.10.2'de doğrulandı (21.12.2026). <!-- alan: devcontainer -->
-- 21.12.2026: Hata döngüsü bekçisi (PostToolUse Bash, karma imza), watch:owner raporu (3 dosya taşındı), not:dogrula işareti, kabul kayıtlarında by alanı, palet son açılanlar (yerel, 30 yol), palet memo denemesi ölçümle geri alındı. Yapılmadı: ajan panosu geçmişi (gizlilik tasarımı gerekir), Dockerfile desteği (docker build keyfi RUN çalıştırır, güven kapısı tasarımı gerekir), push öncesi obsidian kancası. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. <!-- alan: search-palette -->
 <!-- durum:end -->

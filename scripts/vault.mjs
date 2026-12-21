@@ -910,10 +910,35 @@ export function health(root = ROOT, files = listNotes(root), now = new Date()) {
     const days = Math.floor(Math.abs(a - b) / 86400);
     return days > HEALTH.wikiDriftDays ? { tr, en, days, behind: a < b ? tr : en } : null;
   }).filter(Boolean).sort((x, y) => y.days - x.days);
-  return { split, near, big, stale, drift, wiki, enforce: enforcement(root, files) };
+  return { split, near, big, stale, drift, wiki, enforce: enforcement(root, files), links: linkHealth(root, files) };
+}
+
+/**
+ * Bağıntı sağlığı: en az bağlı elle yazılan notlar (üretilen ve toplu dizinler hariç) ve komşusu olmayan aksiyonlar.
+ * Salt okunur; amaç "bu not grafikte neden yalnız?" sorusuna erken cevap vermek. Eşik: toplam bağ (giden + gelen) ≤ 4.
+ */
+export function linkHealth(root, files, { weakMax = 4, top = 8 } = {}) {
+  const md = files.filter((f) => f.endsWith(".md"));
+  const read = (f) => { try { return readFileSync(join(root, f), "utf8"); } catch { return ""; } };
+  const g = buildGraph(md, read);
+  const skip = /^(CHANGELOG\.md|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|KOD-HARITASI|SURUM-HARITASI|DOCKER)\.md|release-notes\/|durum\.d\/|changelog\.d\/|docs\/brain\/decisions\/|docs\/brain\/sablonlar\/|docs\/wiki\/_)/;
+  const weak = md.filter((f) => !skip.test(f)).map((f) => ({ f, n: g.out.get(f).size + g.inn.get(f).size })).filter((x) => x.n <= weakMax)
+    .sort((a, b) => a.n - b.n || a.f.localeCompare(b.f));
+  const acts = actionMeta(root, files).map((a) => ({ name: a.name, watches: a.fm.watches || [], enforcedBy: a.fm.enforcedBy || [] }));
+  const nb = neighbourActions(acts);
+  const lonely = acts.filter((a) => !nb.has(a.name)).map((a) => a.name);
+  return { weak: weak.slice(0, top), weakTotal: weak.length, lonely };
 }
 
 /** Aksiyon ön yazıları (bir kez okunur): [{ name, file, fm }] */
+function actionMeta(root, files) {
+  return files.filter((f) => /^docs\/brain\/actions\/[^/]+\.md$/.test(f)).map((f) => {
+    let fm = {};
+    try { fm = frontmatter(readFileSync(join(root, f), "utf8")); } catch { /* okunamadı */ }
+    return { name: basename(f, ".md"), file: f, fm };
+  });
+}
+
 /**
  * Komşu aksiyonlar: iki aksiyon aynı `watches` yolunu (ya da biri diğerinin klasörünü) ya da aynı `enforcedBy` testini
  * paylaşıyorsa birbirine bağlanır. Çok aksiyonda geçen ortak test/kod (kapsam kapıları gibi) ayırt edici değildir, sayılmaz.
@@ -940,14 +965,6 @@ export function neighbourActions(actions, { common = 6, limit = 4 } = {}) {
     if (list.length) res.set(a.name, list.slice(0, limit));
   }
   return res;
-}
-
-function actionMeta(root, files) {
-  return files.filter((f) => /^docs\/brain\/actions\/[^/]+\.md$/.test(f)).map((f) => {
-    let fm = {};
-    try { fm = frontmatter(readFileSync(join(root, f), "utf8")); } catch { /* okunamadı */ }
-    return { name: basename(f, ".md"), file: f, fm };
-  });
 }
 
 /** Yollar için en yeni commit zamanı (sn): tek `git log`; git yoksa boş Map. */

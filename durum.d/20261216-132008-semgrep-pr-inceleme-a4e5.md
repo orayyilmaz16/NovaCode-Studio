@@ -1,1 +1,0 @@
-- 16.12.2026: Semgrep ruleset'te zorunlu kontrol oldu; auto-fix/auto-release/docker security.yml'i de tetikliyor. LLM'li pr-review kaldırıldı (kurucu: anahtarsız/ücretsiz), yerine kural tabanlı pr-summary.yml (anahtar, ücret, dış aktarım yok). Açık: yok <!-- alan: ci-cd, autopilot -->
