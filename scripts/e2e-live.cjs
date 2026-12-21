@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// Gerçek uygulamayla uçtan uca sınama: gerçek ana süreç + gerçek preload, derlenmiş arayüz (dist/), Chrome DevTools Protokolü ile sürülür.
+// Kapsam: (1) Markdown önizlemesinden "HTML olarak dışa aktar" (indirme, betik yok, CSP, anlamsal başlık),
+// (2) Snippet içe aktarma (geçerli / bozuk / >256 KB), kaydetme (diske yazılır), dışa aktarma (içerik aynı).
+// Çalıştırma: npm run build && npm run e2e:live      (yerel; CI'da çalışmaz: ekran/Electron gerekir)
+// Gizlilik ve güvenlik: geçici kullanıcı profili ve geçici klasörler (gerçek veriye dokunmaz); yalnız 127.0.0.1'e bağlanır; dışarı ağ isteği yok;
+// iş bitince kendi başlattığı süreçleri (sunucu, uygulama) kapatır ve geçici dosyaları siler. Yeni bağımlılık yok (ws ve electron zaten var).
+// Kural: docs/brain/actions/qa-automation.md
+const { spawn, execFileSync } = require('child_process');
+const fs = require('fs');
+const http = require('http');
+const os = require('os');
+const path = require('path');
+const WebSocket = require('ws');
+
+const ROOT = path.join(__dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.wasm': 'application/wasm' };
+let fails = 0;
+const ok = (c, m, x) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (x || '')); };
+
+/** dist/ klasörünü yalnız 127.0.0.1:5173'te sunar (uygulama paketsizken bu kaynağa gider); yol dışına çıkış reddedilir. */
+function serveDist() {
+  const srv = http.createServer((req, res) => {
+    const u = decodeURIComponent((req.url || '/').split('?')[0]);
+    const f = path.normalize(path.join(DIST, u === '/' ? 'index.html' : u));
+    if (!f.startsWith(DIST + path.sep) && f !== DIST) { res.writeHead(403); return res.end(); }
+    fs.readFile(f, (e, buf) => {
+      if (e) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); res.end(buf);
+    });
+  });
+  return new Promise((resolve, reject) => { srv.once('error', reject); srv.listen(5173, '127.0.0.1', () => resolve(srv)); });
+}
+
+/** Geçici klasörü siler; kapanan Electron tutamaçlarını bırakana dek kısa süre yeniden dener. */
+const rmTmp = (p) => { try { fs.rmSync(p, { recursive: true, force: true, maxRetries: 8, retryDelay: 400 }); } catch { /* sonraki temizlikte silinir */ } };
+
+async function launch(recent = []) {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-'));
+  if (recent.length) fs.writeFileSync(path.join(profile, 'recent-folders.json'), JSON.stringify(recent)); // ana süreç açılışta okur
+  const port = 9600 + Math.floor(Math.random() * 300);
+  const child = spawn(require('electron'), [ROOT, `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`], { stdio: 'ignore', env: { ...process.env, NOVA_HEADLESS: '1' }, cwd: ROOT });
+  let page;
+  for (let i = 0; i < 80 && !page; i++) {
+    try { const l = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); page = l.find((t) => t.type === 'page' && /localhost:5173/.test(t.url)); } catch { /* henüz yok */ }
+    if (!page) await sleep(500);
+  }
+  const exited = new Promise((r) => child.once('exit', r));
+  const close = async () => {
+    try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { try { child.kill(); } catch { /* kapalı */ } }
+    await Promise.race([exited, sleep(8000)]); await sleep(1500); // bir sonraki açılış çakışmasın, tutamaçlar bıraksın
+  };
+  if (!page) { close(); throw new Error('uygulama penceresi açılmadı (npm run build yapıldı mı?)'); }
+  const ws = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((r) => ws.on('open', r));
+  let seq = 0; const pend = new Map();
+  ws.on('message', (m) => { const d = JSON.parse(m); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } });
+  const send = (method, params = {}) => new Promise((r) => { const i = ++seq; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+  const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
+  const realClick = async (x, y) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); };
+  /** Metne ya da aria-label/title'a göre öğeyi bulur, GERÇEK fare olayıyla tıklar (düz click() ağaç/pano öğelerinde yetmez). */
+  const click = async (txt) => {
+    const pos = await ev(`(()=>{const e=[...document.querySelectorAll('button,[role=button],[role=treeitem],div,span')].find(x=>x.children.length<4&&!x.disabled&&((x.innerText||'').trim()===${JSON.stringify(txt)}||x.getAttribute('aria-label')===${JSON.stringify(txt)}||x.title===${JSON.stringify(txt)}));if(!e)return null;const r=e.getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})()`);
+    if (!pos) return false; await realClick(pos.x, pos.y); return true;
+  };
+  const key = async (k, mods = 0, code = k) => { for (const type of ['rawKeyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, modifiers: mods, key: k, code, windowsVirtualKeyCode: k.length === 1 ? k.toUpperCase().charCodeAt(0) : 13 }); };
+  await send('Page.enable'); await send('Runtime.enable'); await send('DOM.enable');
+  return { send, ev, click, key, profile, close: async () => { try { ws.close(); } catch { /* kapalı */ } await close(); } };
+}
+
+async function markdownExport() {
+  console.log('\n== Markdown HTML dışa aktarma ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-ws-'));
+  const dl = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-dl-'));
+  fs.writeFileSync(path.join(wsDir, 'notes.md'), '# Başlık\n\nMerhaba **dünya** needle.\n\n[bağlantı](https://example.com/x)\n\n<script>window.__pwned=1</script>\n\n<img src=x onerror="window.__pwned=2">\n');
+  const dir = path.basename(wsDir);
+  const app = await launch([wsDir]);
+  try {
+    await sleep(4000);
+    await app.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dl });
+    ok(await app.click(dir), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    await app.click('Kısıtlı modda aç\nGüvenli'); await sleep(1500); // kalıcı güven vermez
+    ok(await app.click('notes.md'), 'dosya açıldı'); await sleep(2500);
+    ok(await app.click('HTML önizleme'), 'önizleme açıldı'); await sleep(3000);
+    ok(await app.ev(`document.body.innerText.includes('Merhaba dünya')`), 'önizleme içeriği çizildi');
+    ok(await app.click('HTML olarak dışa aktar'), 'dışa aktar tıklandı'); await sleep(3000);
+    const files = fs.readdirSync(dl);
+    ok(files.length === 1 && /\.html$/.test(files[0]), 'tek .html dosyası indi', JSON.stringify(files));
+    const h = files[0] ? fs.readFileSync(path.join(dl, files[0]), 'utf8') : '';
+    ok(/needle/.test(h) && /<strong>dünya<\/strong>/.test(h), 'içerik ve biçim korundu');
+    ok(/<h1[^>]*>Başlık/.test(h), 'başlık anlamsal <h1>');
+    ok(!/<script/i.test(h) && !/<img[^>]*onerror/i.test(h), 'betik ve etkin onerror yok (yalnız kaçışlı metin)');
+    ok(/Content-Security-Policy" content="default-src 'none'/.test(h), "sayfada CSP default-src 'none'");
+    ok((await app.ev('String(window.__pwned)')) === 'undefined', 'uygulamada betik çalışmadı');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(dl); rmTmp(app.profile); }
+}
+
+async function snippets() {
+  console.log('\n== Snippet içe/dışa aktarma ==');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-sn-'));
+  const good = path.join(tmp, 'iyi.json'), bad = path.join(tmp, 'kotu.json'), big = path.join(tmp, 'buyuk.json'), dl = path.join(tmp, 'indir');
+  fs.mkdirSync(dl);
+  const goodTxt = '{"Log":{"prefix":"clg","body":["console.log($1);","$0"],"description":"d","language":"js"}}';
+  fs.writeFileSync(good, goodTxt); fs.writeFileSync(bad, 'bu json degil'); fs.writeFileSync(big, '{"a":"' + 'x'.repeat(300 * 1024) + '"}');
+  const app = await launch();
+  const status = () => app.ev(`(document.querySelector('[role=status]')||{}).innerText||''`);
+  const area = () => app.ev(`(document.querySelector('textarea[data-autofocus]')||{}).value||''`);
+  const upload = async (file) => {
+    const doc = await app.send('DOM.getDocument', { depth: 1 });
+    const q = await app.send('DOM.querySelector', { nodeId: doc.result.root.nodeId, selector: 'input[type=file][hidden]' });
+    await app.send('DOM.setFileInputFiles', { nodeId: q.result.nodeId, files: [file] }); await sleep(800);
+  };
+  try {
+    await app.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dl });
+    await sleep(3500);
+    await app.key('p', 2, 'KeyP'); await sleep(800);
+    await app.send('Input.insertText', { text: '>Snippet ekle' }); await sleep(800); await app.key('Enter'); await sleep(2000);
+    ok(await app.ev(`!!document.querySelector('[role=dialog][aria-label="Snippet\\'ler"]')`), 'düzenleyici komut paletinden açıldı');
+    await upload(good);
+    ok(/Dosya yüklendi/.test(await status()) && (await area()) === goodTxt, 'geçerli dosya içe aktarıldı', await status());
+    ok(await app.click('Kaydet'), 'Kaydet tıklandı'); await sleep(1500);
+    ok(/Kaydedildi: 1 snippet/.test(await status()), 'kaydedildi: 1 snippet', await status());
+    const sf = path.join(app.profile, 'snippets.json');
+    ok(fs.existsSync(sf) && /clg/.test(fs.readFileSync(sf, 'utf8')), 'snippets.json profilde diske yazıldı');
+    await upload(bad); ok(/geçerli bir snippet JSON/.test(await status()) && (await area()) === goodTxt, 'bozuk dosya reddedildi, mevcut metin korundu', await status());
+    await upload(big); ok(/çok büyük/.test(await status()), 'büyük dosya (>256 KB) reddedildi', await status());
+    ok(await app.click('Dışa aktar'), 'Dışa aktar tıklandı'); await sleep(2000);
+    const f = fs.readdirSync(dl);
+    ok(f.length === 1 && fs.readFileSync(path.join(dl, f[0]), 'utf8') === goodTxt, 'dışa aktarılan dosya içerikle aynı', JSON.stringify(f));
+  } finally { await app.close(); rmTmp(tmp); rmTmp(app.profile); }
+}
+
+(async () => {
+  if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
+  const srv = await serveDist().catch(() => { console.error('127.0.0.1:5173 dolu (geliştirme sunucusu açık olabilir); kapatıp yeniden dene'); process.exit(1); });
+  const only = process.env.E2E_ONLY; // 'md' | 'snippets': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'snippets') await snippets(); }
+  finally { srv.close(); }
+  console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
+})().catch((e) => { console.error('HATA', e.message); process.exit(1); });

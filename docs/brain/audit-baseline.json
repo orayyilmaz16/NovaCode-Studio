@@ -2,6 +2,11 @@
  "date": "21.12.2026",
  "items": [
   {
+   "k": "SEC-SRV-PATH|scripts/e2e-live.cjs",
+   "n": 1,
+   "sev": "yüksek"
+  },
+  {
    "k": "PERF-BIGFILE|src/App.tsx",
    "n": 1,
    "sev": "orta"
