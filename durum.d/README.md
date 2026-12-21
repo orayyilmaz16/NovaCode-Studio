@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261221-151921-coklu-imlec-linked-d84f|21.12.2026 · coklu-imlec-linked]] → [[settings]]
 - [[20261221-151414-ajan-gecmis-arama-8bd1|21.12.2026 · ajan-gecmis-arama]] → [[agent-board]]
 - [[20261221-150142-kasa-bekci-boyut-3f8b|21.12.2026 · kasa-bekci-boyut]] → [[obsidian]]
 - [[20261221-145710-katki-rehberi-1e78|21.12.2026 · katki-rehberi]] → [[git-github]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261218-083913-docker-dogrulama-stash-91a5|18.12.2026 · docker-dogrulama-stash]] → [[devcontainer]]
 - [[20261218-083315-olculu-turu-5c5f|18.12.2026 · olculu-turu]] → [[performance]]
 - [[20261218-080418-sablon-davet-pano-devcontainer-d4fe|18.12.2026 · sablon-davet-pano-devcontainer]] → [[templates]]
-- [[20261217-113319-canli-denetim-perf-81a9|17.12.2026 · canli-denetim-perf]] → [[performance]] · [[testing]]
 - [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]] → [[docs/brain/actions/audit|audit]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]] → [[testing]]
 - [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]] → [[mcp]] · [[security-kvkk]] · [[testing]]

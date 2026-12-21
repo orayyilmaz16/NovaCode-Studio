@@ -276,7 +276,7 @@ export const MONACO_KEYS = {
   font: ['fontFamily', 'fontFamilyCustom', 'fontSize', 'lineHeight', 'fontWeight', 'letterSpacing', 'fontLigatures'],
   editing: ['tabSize', 'insertSpaces', 'autoClosingBrackets', 'formatOnPaste', 'formatOnType'],
   view: ['wordWrap', 'lineNumbers', 'minimap', 'renderWhitespace', 'renderLineHighlight', 'folding', 'stickyScroll', 'scrollBeyondLastLine', 'bracketColorization', 'indentGuides', 'rulers'],
-  cursor: ['cursorStyle', 'cursorBlinking', 'smoothCaret'],
+  cursor: ['cursorStyle', 'cursorBlinking', 'smoothCaret', 'multiCursorModifier', 'linkedEditing'],
   scroll: ['smoothScrolling'],
   suggest: ['quickSuggestions', 'suggestOnTriggerCharacters', 'parameterHints', 'hover'],
   inlineSuggest: ['aiCompletion', 'aiCompletionToolbar']
@@ -346,7 +346,9 @@ export function monacoCursorOptions(v: SettingsValues): Record<string, unknown> 
   return {
     cursorStyle: String(v.cursorStyle),
     cursorBlinking: String(v.cursorBlinking),
-    cursorSmoothCaretAnimation: isOn(v, 'smoothCaret') ? 'on' : 'off'
+    cursorSmoothCaretAnimation: isOn(v, 'smoothCaret') ? 'on' : 'off',
+    multiCursorModifier: v.multiCursorModifier === 'ctrlCmd' ? 'ctrlCmd' : 'alt',
+    linkedEditing: isOn(v, 'linkedEditing')
   };
 }
 

@@ -16,7 +16,7 @@ function legacyToMonacoOptions(St, v) {
     letterSpacing: Number(v.letterSpacing), fontLigatures: b('fontLigatures'), tabSize: Number(v.tabSize), insertSpaces: b('insertSpaces'),
     wordWrap: String(v.wordWrap), lineNumbers: String(v.lineNumbers), minimap: { enabled: b('minimap'), renderCharacters: false },
     renderWhitespace: String(v.renderWhitespace), cursorStyle: String(v.cursorStyle), cursorBlinking: String(v.cursorBlinking),
-    cursorSmoothCaretAnimation: b('smoothCaret') ? 'on' : 'off', smoothScrolling: b('smoothScrolling'),
+    cursorSmoothCaretAnimation: b('smoothCaret') ? 'on' : 'off', multiCursorModifier: v.multiCursorModifier === 'ctrlCmd' ? 'ctrlCmd' : 'alt', linkedEditing: b('linkedEditing'), smoothScrolling: b('smoothScrolling'),
     bracketPairColorization: { enabled: b('bracketColorization') }, guides: { bracketPairs: b('bracketColorization'), indentation: b('indentGuides') },
     renderLineHighlight: String(v.renderLineHighlight), folding: b('folding'), stickyScroll: { enabled: b('stickyScroll') },
     scrollBeyondLastLine: b('scrollBeyondLastLine'), formatOnPaste: b('formatOnPaste'), formatOnType: b('formatOnType'),
@@ -161,6 +161,11 @@ const TEXT_SAMPLES = {
     const noText = groups.filter((g) => !(T.t(g) && T.t(g) !== g));
     ok(noText.length === 0, 'tüm grup başlıkları metin sözlüğünde var (' + groups.length + ' grup)', noText.join(','));
     ok(['appearance', 'editor', 'files', 'run', 'terminal', 'git', 'about'].every((c) => new Set(schema.settings.filter((s) => s.category === c).map((s) => s.group)).size >= 2), 'çok ayarlı kategoriler en az iki bölmeye ayrılmış');
+    // Çoklu imleç tuşu ve bağlı düzenleme (21.12.2026): şemada, varsayılanlar Monaco'nun varsayılanıyla aynı, 8 dilde
+    const sid = (id) => schema.settings.find((s) => s.id === id);
+    ok(sid('multiCursorModifier') && sid('multiCursorModifier').default === 'alt' && sid('linkedEditing') && sid('linkedEditing').default === false, 'multiCursorModifier (alt) ve linkedEditing (kapalı) şemada, Monaco varsayılanıyla aynı');
+    for (const id of ['multiCursorModifier', 'linkedEditing']) ok(T.t('set_' + id) && T.t('set_' + id) !== 'set_' + id, 'set_' + id + ' metni var');
+    ok(isDeepStrictEqual(St.monacoCursorOptions({ ...DEFAULTS, multiCursorModifier: 'bozuk' }).multiCursorModifier, 'alt'), 'bozuk multiCursorModifier değeri alt\'a düşer');
   } finally {
     await vite.close();
   }

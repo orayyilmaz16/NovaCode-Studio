@@ -312,7 +312,7 @@
 | `src/services/recentFolders.ts` | 28 |
 | `src/services/searchSmart.ts` | 300 |
 | `src/services/session.ts` | 103 |
-| `src/services/settings.ts` | 459 |
+| `src/services/settings.ts` | 461 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
 | `src/services/splitLayout.ts` | 135 |
@@ -372,7 +372,7 @@
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
-| `src/i18n/uiTextTheme.ts` | 1451 |
+| `src/i18n/uiTextTheme.ts` | 1457 |
 
 ### Betikler
 | Dosya | Satır |
@@ -556,7 +556,7 @@
 | `scripts/tests/session-restore.test.cjs` | 128 |
 | `scripts/tests/settings-migrate.test.cjs` | 80 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
-| `scripts/tests/settings-selectors.test.cjs` | 168 |
+| `scripts/tests/settings-selectors.test.cjs` | 173 |
 | `scripts/tests/sidebar-responsive.test.cjs` | 106 |
 | `scripts/tests/smart-welcome.test.cjs` | 89 |
 | `scripts/tests/snippets.test.cjs` | 22 |
@@ -637,10 +637,10 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1457 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1459 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-140 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+142 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -685,6 +685,8 @@
 | Editör | `cursorStyle` | İmleç stili | select | `"line"` | line, block, underline, line-thin, block-outline, underline-thin |
 | Editör | `cursorBlinking` | İmleç yanıp sönmesi | select | `"smooth"` | blink, smooth, phase, expand, solid |
 | Editör | `smoothCaret` | Yumuşak imleç animasyonu | toggle | `true` |  |
+| Editör | `multiCursorModifier` | Çoklu imleç için tuş | select | `"alt"` | alt, ctrlCmd |
+| Editör | `linkedEditing` | Bağlı düzenleme (eşleşen etiketi birlikte yeniden adlandır) | toggle | `false` |  |
 | Editör | `smoothScrolling` | Yumuşak kaydırma | toggle | `true` |  |
 | Editör | `autoClosingBrackets` | Parantezleri otomatik kapat | select | `"languageDefined"` | languageDefined, always, beforeWhitespace, never |
 | Editör | `quickSuggestions` | Yazarken öneri göster | toggle | `true` |  |
