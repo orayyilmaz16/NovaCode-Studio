@@ -1,0 +1,1 @@
+- 21.12.2026: usePanelSizes kancası (App.tsx 2554 satır), isteğe bağlı push öncesi Obsidian kancası (hooks:install, NOVA_PREPUSH_LIVE=1) eklendi; palet sanallaştırma gereksiz bulundu (en çok 50 satır). Açık: App.tsx bölmesi sürüyor (açık/kapalı panel bayrakları, dosya işlemleri). <!-- alan: performance -->
