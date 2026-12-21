@@ -5,6 +5,7 @@ import '../i18n/uiTextAgentBoard';
 import type { AgentRunInfo } from '../types';
 import { useAgentHistory } from '../services/agentRuns';
 import { filterHistory, HISTORY_SEARCH_MIN } from '../services/historyFilter';
+import { buildTimeline, TIMELINE_MIN } from '../services/agentTimeline';
 
 // Çoklu ajan panosu: aynı anda çalışan ajanların durumu ve dosya çakışması uyarısı. Kural: docs/brain/actions/agent-board.md
 const tk = (k: string) => t(k as TextKey);
@@ -16,6 +17,7 @@ const STATUS: Record<AgentRunInfo['status'], { key: string; icon: React.ReactNod
   error: { key: 'abError', icon: <XCircle size={13} />, tone: 'text-rose-400' },
   cancelled: { key: 'abCancelled', icon: <CircleSlash size={13} />, tone: 'text-zinc-400' },
 };
+const BAR_TONE: Record<string, string> = { done: 'bg-emerald-400', error: 'bg-rose-400', cancelled: 'bg-zinc-400', approval: 'bg-amber-300', running: 'bg-indigo-300' };
 const ddmmyyyy = (ms: number) => { const d = new Date(ms); const p = (n: number) => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`; };
 const mmss = (ms: number) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
@@ -86,6 +88,7 @@ function HistorySection({ hist }: { hist: ReturnType<typeof useAgentHistory> }) 
   const [q, setQ] = useState('');
   if (!d) return null;
   const shown = filterHistory(d.entries, q);
+  const timeline = buildTimeline(d.entries);
   return (
     <details className="mx-2 mb-2 rounded-lg border border-nv-border p-2.5 text-[12px] text-zinc-400">
       <summary className="cursor-pointer select-none">{tk('abHistory')}{d.enabled ? ` (${d.entries.length})` : ''}</summary>
@@ -100,6 +103,18 @@ function HistorySection({ hist }: { hist: ReturnType<typeof useAgentHistory> }) 
               className="mt-2 w-full rounded-md bg-transparent border border-nv-border px-2 py-1 text-[12px] text-zinc-200 outline-none focus:border-[var(--accent)]" />
           )}
           {q && shown.length === 0 && <p className="mt-2 text-zinc-500">{tk('abHistoryNoMatch')}</p>}
+          {timeline.length >= TIMELINE_MIN && (
+            <div className="mt-2">
+              <p className="text-zinc-500">{tk('abTimeline')}</p>
+              <ul className="mt-1 flex flex-col gap-[3px]" aria-label={tk('abTimeline')}>
+                {timeline.map((b) => (
+                  <li key={b.runId} className="relative h-[7px] rounded-sm bg-white/5" title={`${b.label || tk('abUntitled')} · ${mmss(b.ms)}`}>
+                    <span className={`absolute top-0 h-full rounded-sm ${BAR_TONE[b.status] ?? 'bg-zinc-500'}`} style={{ left: `${b.left}%`, width: `${b.width}%` }} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <ul className="mt-2 max-h-48 overflow-y-auto flex flex-col gap-1">
             {shown.map((h) => (
               <li key={h.runId} className="flex items-center gap-2">

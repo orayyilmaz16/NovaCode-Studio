@@ -143,7 +143,7 @@
 |---|---|
 | `src/components/AIAssistant.tsx` | 967 |
 | `src/components/AccordionMenu.tsx` | 187 |
-| `src/components/AgentBoardPane.tsx` | 117 |
+| `src/components/AgentBoardPane.tsx` | 132 |
 | `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 341 |
 | `src/components/AgentGithub.tsx` | 136 |
@@ -247,6 +247,7 @@
 | `src/services/agentPaneUtils.ts` | 59 |
 | `src/services/agentRuns.ts` | 35 |
 | `src/services/agentTerminals.ts` | 132 |
+| `src/services/agentTimeline.ts` | 25 |
 | `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 260 |
 | `src/services/aiCommitButton.ts` | 61 |
@@ -358,7 +359,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 840 |
-| `src/i18n/uiTextAgentBoard.ts` | 74 |
+| `src/i18n/uiTextAgentBoard.ts` | 77 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 795 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
@@ -447,6 +448,7 @@
 |---|---|
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
+| `scripts/tests/agent-timeline.test.cjs` | 31 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
 | `scripts/tests/agent-window.test.cjs` | 177 |
 | `scripts/tests/ai-button.test.cjs` | 130 |

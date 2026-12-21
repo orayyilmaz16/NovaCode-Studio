@@ -1,0 +1,31 @@
+// Ajan çalışma çizelgesi (src/services/agentTimeline.ts): yalnız mevcut geçmiş alanlarından hesap; sınırlar, sıra, geçersiz veri, arayüz bağı, 8 dil.
+const fs = require('fs');
+const path = require('path');
+let fails = 0;
+const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
+const ROOT = path.join(__dirname, '..', '..');
+(async () => {
+  const file = path.join(ROOT, 'src', 'services', 'agentTimeline.ts');
+  const { transformWithOxc } = await import('vite');
+  const out = await transformWithOxc(fs.readFileSync(file, 'utf8'), file, { lang: 'ts' });
+  const m = await import('data:text/javascript;base64,' + Buffer.from(out.code).toString('base64'));
+  const e = (id, s, d, st = 'done') => ({ runId: id, label: 'L' + id, status: st, startedAt: s, endedAt: s + d });
+  const b = m.buildTimeline([e('b', 5000, 5000), e('a', 1000, 2000)]);
+  ok(b.length === 2 && b[0].runId === 'a' && b[1].runId === 'b', 'eski çalıştırma solda (zaman sırası)');
+  ok(b[0].left === 0 && b[1].left > 0 && b[1].left + b[1].width <= 100.0001, 'yüzdeler 0–100 içinde');
+  ok(m.buildTimeline([]).length === 0 && m.buildTimeline([e('x', 0, 5), e('y', NaN, 1), { runId: 'z', startedAt: 9, endedAt: 3 }]).length === 0, 'boş ya da geçersiz zaman damgası atlanır, hata vermez');
+  const many = Array.from({ length: 30 }, (_, i) => e('r' + i, 1000 + i * 100, 50));
+  const t = m.buildTimeline(many);
+  ok(t.length === m.TIMELINE_MAX && t.at(-1).runId === 'r29' && t[0].runId === 'r18', 'en yeni 12 kayıt alınır');
+  ok(m.buildTimeline([e('s', 1000, 1), e('l', 1001, 100000)]).every((x) => x.width >= 2), 'çok kısa çalışma da görünür (en az %2)');
+  ok(m.buildTimeline([e('one', 1000, 0)]).length === 1 && m.buildTimeline([e('one', 1000, 0)])[0].width >= 2, 'tek ve süresiz kayıt bölme hatası vermez');
+  ok(m.TIMELINE_MIN === 2, 'çizelge en az 2 kayıtla gösterilir');
+  const pane = fs.readFileSync(path.join(ROOT, 'src/components/AgentBoardPane.tsx'), 'utf8');
+  ok(/buildTimeline\(d\.entries\)/.test(pane) && /timeline\.length >= TIMELINE_MIN/.test(pane), 'panel çizelgeyi yalnız geçmiş girdilerinden çizer');
+  const svc = fs.readFileSync(file, 'utf8');
+  ok(!/fetch\(|localStorage|electronAPI|XMLHttp/.test(svc), 'servis veri okumaz/yazmaz/göndermez (saf hesap)');
+  const txt = fs.readFileSync(path.join(ROOT, 'src/i18n/uiTextAgentBoard.ts'), 'utf8');
+  const bl = /'abTimeline': \{([\s\S]*?)\n  \},/.exec(txt);
+  ok(bl && ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}: "`).test(bl[1])), 'abTimeline: 8 dilde');
+  console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm çizelge testleri geçti');
+})();

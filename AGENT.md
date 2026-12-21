@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 21.12.2026: Ajan geçmişine zaman çizelgesi eklendi (agentTimeline.ts, yalnız mevcut alanlar, yeni veri yok, testli). Adım düzeyi çizelge yapılmadı: gizlilik sınırını genişletir, kurucu kararı. Gerçek pencerede görsel olarak denenmedi. <!-- alan: agent-board -->
 - 21.12.2026: Uzak (SSH) klasörde düz metin arama eklendi: ssh-search.cjs, bütçeli SFTP gezintisi, regex kapalı, yeni IPC yok; sahte SFTP testli. Açık: gerçek SSH sunucusunda elle denenmedi. <!-- alan: remote-ssh -->
 - 21.12.2026: obsidian:live artık 8 Base tablosunu gerçek Obsidian'da açıp satır çizimini denetliyor (8/8 tamam). Formül sonucu ölçülemedi (bozuk formül de aynı çıktı), bu yüzden formüllü Base eklenmedi (DECISIONS). <!-- alan: obsidian -->
 - 21.12.2026: watches dağıtımı gözden geçirildi: 238 src dosyasının tümü bir aksiyonda (yalnız vite-env.d.ts dizin kapsamında), hiçbiri 3+ aksiyonda değil; tek yanlış eşleşme ComposerPicker.tsx (ui-design → ai-assistant, yalnız AIAssistant kullanıyor) düzeltildi. v1.33.0 Release'inde sbom.cdx.json ekli, 110 bileşen, geliştirme bağımlılığı yok (gözle doğrulandı). IPC.canvas gerçek Obsidian'da 13 kutu, kırpılan 0. <!-- alan: ui-design -->
@@ -166,5 +167,4 @@ Kurallar:
 - 21.12.2026: Markdown önizlemesinden HTML dışa aktarma eklendi (Blob indirmesi, DOMPurify, CSP'li betiksiz sayfa; yeni IPC yok). Temizleme jsdom ile gerçek DOM'da sınandı; gerçek Electron penceresinde indirme düğmesi elle denenmedi (bu makinede Electron/Chrome sayfa yükleyemedi). <!-- alan: preview -->
 - 21.12.2026: npm run sbom eklendi (CycloneDX, yalnız üretim bağımlılıkları, git dışı). Açık: Release'e ek dosya olarak bağlamak ve imzalamak CI değişikliği, kurucu onayıyla ayrı PR. <!-- alan: audit -->
 - 21.12.2026: İki yeni editör ayarı: multiCursorModifier (alt|ctrlCmd) ve linkedEditing (kapalı); 8 dilde, testli. <!-- alan: settings -->
-- 21.12.2026: Ajan geçmişine arama eklendi (historyFilter.ts + test). Ayrıca iyileştirme listesi ölçülüp elendi: sözlük bölme, bağlam göstergesi, KOD-HARITASI bölme, IPC daraltma yapılmadı (DECISIONS 21.12.2026). <!-- alan: agent-board -->
 <!-- durum:end -->
