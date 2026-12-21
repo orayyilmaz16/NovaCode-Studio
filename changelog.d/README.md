@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261221-091837-devcontainer-dockerfile-baslangic-f753|feat · Dockerfile'lı Dev Container başlangıcı]] → [[devcontainer]] · [[search-palette]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

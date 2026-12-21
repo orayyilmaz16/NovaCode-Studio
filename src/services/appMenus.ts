@@ -180,6 +180,7 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'openFolder', label: t('openFolder'), shortcut: 'Ctrl+O', run: () => void L.handleOpenFolderDialog() },
   { id: 'newProject', label: t('tplMenu'), run: openNewProject },
   { id: 'devContainerInit', label: t('dcInit'), run: () => runDevContainer('init') },
+  { id: 'devContainerInitDockerfile', label: t('dcInitDockerfile'), run: () => runDevContainer('init-docker') },
   { id: 'devContainerOpen', label: t('dcOpen'), run: () => runDevContainer('open') },
   { id: 'devContainerBuild', label: t('dcBuild'), run: () => runDevContainer('build') },
   { id: 'closeFolder', label: t('expCloseFolder'), run: () => void L.handleCloseFolder() },

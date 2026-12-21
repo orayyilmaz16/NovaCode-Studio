@@ -52,6 +52,9 @@ export const DC_TEXT = {
   'dcBuildFirst': {
     tr: "Bu yapılandırma Dockerfile kullanıyor. İmaj henüz derlenmediyse önce \"Dev Container imajını derle\"yi çalıştır.", en: "This configuration uses a Dockerfile. If the image is not built yet, run \"Build Dev Container image\" first.", de: "Diese Konfiguration nutzt ein Dockerfile. Ist das Image noch nicht gebaut, führe zuerst \"Dev-Container-Image bauen\" aus.", ru: "Эта конфигурация использует Dockerfile. Если образ ещё не собран, сначала выберите «Собрать образ Dev Container».", ar: "يستخدم هذا الإعداد ملف Dockerfile. إن لم تُبنَ الصورة بعد فشغّل \"بناء صورة Dev Container\" أولًا.", es: "Esta configuración usa un Dockerfile. Si la imagen aún no está compilada, ejecuta primero \"Compilar la imagen del Dev Container\".", fr: "Cette configuration utilise un Dockerfile. Si l'image n'est pas encore construite, lance d'abord \"Construire l'image du Dev Container\".", az: "Bu konfiqurasiya Dockerfile istifadə edir. İmic hələ yığılmayıbsa əvvəlcə \"Dev Container imicini yığ\"ı işə sal.",
   },
+  'dcInitDockerfile': {
+    tr: "Dev Container yapılandırması oluştur (Dockerfile ile)", en: "Create Dev Container configuration (with Dockerfile)", de: "Dev-Container-Konfiguration erstellen (mit Dockerfile)", ru: "Создать конфигурацию Dev Container (с Dockerfile)", ar: "إنشاء إعداد Dev Container (مع Dockerfile)", es: "Crear configuración de Dev Container (con Dockerfile)", fr: "Créer la configuration Dev Container (avec Dockerfile)", az: "Dev Container konfiqurasiyası yarat (Dockerfile ilə)",
+  },
 } satisfies Record<string, Dict>;
 
 export type DcTextKey = keyof typeof DC_TEXT;
