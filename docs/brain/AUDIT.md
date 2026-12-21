@@ -14,7 +14,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Önceki taramaya göre
 - Yeni/artan: yok
-- Giderilen: `SEC-SRV-PATH scripts/e2e-live.cjs`
+- Giderilen: yok
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
