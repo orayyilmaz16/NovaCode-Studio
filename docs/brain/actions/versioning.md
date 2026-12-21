@@ -106,6 +106,6 @@ Kapatmak: `NOVA_RELEASE=off` (yalnız sürüm hazırlığı), `NOVA_DOCSYNC=off`
 - **İzlediği kod:** `scripts/release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[release]] (kod ×1, test ×1)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Depo About ve etiketleri (kurucu isteği)|06.12.2026 — Depo About ve etiketleri (kurucu isteği)]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]] · [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]] · [[karar-2026-11#27.11.2026 — Sürüm düzeyi küçük = patch, büyük toplu = minor|27.11.2026 — Sürüm düzeyi: küçük = patch, büyük toplu =…]]
-- **Son sürümler (tahmini):** [[v1.9.2]] · [[v1.9.1]] · [[v1.9.0]]
+- **Son sürümler (tahmini):** [[v1.33.0]] · [[v1.9.2]] · [[v1.9.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
