@@ -73,6 +73,6 @@ Eşleşme kaynağı aksiyon `triggers`'ıdır; yanlış eşleşme görürsen `tr
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[obsidian]]
-- **Kardeş notlar:** [[obsidian-bekci]]
+- **Kardeş notlar:** [[obsidian-bekci]] · [[obsidian-gecmis]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

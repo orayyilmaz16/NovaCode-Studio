@@ -84,8 +84,8 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kasa sağlığı (Obsidian notları)
 - Kabul listesi inceleyeni: agent 16 (agent incelemesi kurucu onayı yerine geçmez; kurucu gözden geçirince kayda `by: "kurucu"` yaz)
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/obsidian|obsidian]] 17 KB
-- Diğer büyük notlar: `docs/brain/KOD-HARITASI.md` 69 KB
+- Yaklaşan (≥ 16 KB): yok
+- Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 7 not): `server/analytics-deploy/README.md` (1), `.claude/skills/nova-release/SKILL.md` (2), `.github/pull_request_template.md` (2), `server/deploy/README.md` (2), `src/assets/brands/README.md` (2), `CONTRIBUTING.md` (3), `docs/brain/notlar/Gelen-kutusu.md` (3)
