@@ -23,7 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261221-083047-ajan-gecmisi-istege-bagli-f451|feat · İsteğe bağlı ajan geçmişi]] → [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
+- [[20261221-083046-devcontainer-dockerfile-84c2|feat · Dev Container Dockerfile desteği]] → [[devcontainer]] · [[testing]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

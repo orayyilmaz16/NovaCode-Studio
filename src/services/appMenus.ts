@@ -181,6 +181,7 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'newProject', label: t('tplMenu'), run: openNewProject },
   { id: 'devContainerInit', label: t('dcInit'), run: () => runDevContainer('init') },
   { id: 'devContainerOpen', label: t('dcOpen'), run: () => runDevContainer('open') },
+  { id: 'devContainerBuild', label: t('dcBuild'), run: () => runDevContainer('build') },
   { id: 'closeFolder', label: t('expCloseFolder'), run: () => void L.handleCloseFolder() },
   { id: 'remoteConnect', label: t('rmConnect'), run: () => setShowRemote(true) },
   { id: 'remoteWindow', label: t('rwTitle'), run: () => setRemoteMenu(true) },

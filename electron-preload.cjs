@@ -222,6 +222,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
     searchExpandCancel: () => ipcRenderer.invoke('ai:searchExpandCancel'),
     runs: () => ipcRenderer.invoke('ai:runs'),
     runsClear: () => ipcRenderer.invoke('ai:runsClear'),
+    history: () => ipcRenderer.invoke('ai:history'),
+    historyEnable: (on) => ipcRenderer.invoke('ai:historyEnable', on === true),
+    historyClear: () => ipcRenderer.invoke('ai:historyClear'),
     onRuns: (callback) => {
       const listener = (_event, data) => callback(data);
       ipcRenderer.on('ai:runs', listener);

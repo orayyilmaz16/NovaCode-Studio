@@ -70,15 +70,16 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 502 |
-| `electron-preload.cjs` | 428 |
+| `electron-preload.cjs` | 431 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-tools.cjs` | 209 |
-| `electron/ai/ai.cjs` | 508 |
+| `electron/ai/ai.cjs` | 514 |
 | `electron/ai/completion.cjs` | 182 |
-| `electron/ai/run-board.cjs` | 77 |
+| `electron/ai/run-board.cjs` | 79 |
+| `electron/ai/run-history.cjs` | 65 |
 | `electron/ai/whisper.cjs` | 90 |
 | `electron/app/agent-window.cjs` | 235 |
 | `electron/app/analytics.cjs` | 152 |
@@ -131,14 +132,14 @@
 |---|---|
 | `src/App.tsx` | 2561 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 840 |
+| `src/types.ts` | 845 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
 | `src/components/AIAssistant.tsx` | 967 |
 | `src/components/AccordionMenu.tsx` | 187 |
-| `src/components/AgentBoardPane.tsx` | 76 |
+| `src/components/AgentBoardPane.tsx` | 109 |
 | `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 341 |
 | `src/components/AgentGithub.tsx` | 136 |
@@ -240,14 +241,14 @@
 | `src/services/agentAutomations.ts` | 122 |
 | `src/services/agentGithubOpen.ts` | 34 |
 | `src/services/agentPaneUtils.ts` | 59 |
-| `src/services/agentRuns.ts` | 18 |
+| `src/services/agentRuns.ts` | 35 |
 | `src/services/agentTerminals.ts` | 132 |
 | `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 260 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
-| `src/services/appMenus.ts` | 216 |
+| `src/services/appMenus.ts` | 217 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 152 |
@@ -261,7 +262,7 @@
 | `src/services/debugAi.ts` | 116 |
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
-| `src/services/devContainer.ts` | 79 |
+| `src/services/devContainer.ts` | 130 |
 | `src/services/editorBridge.ts` | 198 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/environments.ts` | 63 |
@@ -326,7 +327,7 @@
 | `src/services/useCollabToken.ts` | 67 |
 | `src/services/useConsoleLogs.ts` | 43 |
 | `src/services/useCustomizations.ts` | 59 |
-| `src/services/useDevContainer.ts` | 53 |
+| `src/services/useDevContainer.ts` | 69 |
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
 | `src/services/useFileMoves.ts` | 48 |
@@ -346,7 +347,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 837 |
-| `src/i18n/uiTextAgentBoard.ts` | 53 |
+| `src/i18n/uiTextAgentBoard.ts` | 68 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 795 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
@@ -355,7 +356,7 @@
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 580 |
-| `src/i18n/uiTextDevContainer.ts` | 41 |
+| `src/i18n/uiTextDevContainer.ts` | 59 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
@@ -463,7 +464,7 @@
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 69 |
-| `scripts/tests/devcontainer.test.cjs` | 66 |
+| `scripts/tests/devcontainer.test.cjs` | 100 |
 | `scripts/tests/doc-secrets.test.cjs` | 62 |
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
@@ -532,6 +533,7 @@
 | `scripts/tests/render-bench.test.cjs` | 32 |
 | `scripts/tests/replace.test.cjs` | 71 |
 | `scripts/tests/repo-meta.test.cjs` | 56 |
+| `scripts/tests/run-history.test.cjs` | 79 |
 | `scripts/tests/run-tests.test.cjs` | 88 |
 | `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
@@ -585,7 +587,7 @@
 | Grup | Kanallar |
 |---|---|
 | agent | `agent:always-on-top`, `agent:context`, `agent:github-clone`, `agent:is-open`, `agent:open`, `agent:open-recent`, `agent:pick-folder`, `agent:prewarm`, `agent:to-main` |
-| ai | `ai:approve`, `ai:cancel`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels` |
+| ai | `ai:approve`, `ai:cancel`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
 | crashlog | `crashlog:clear`, `crashlog:count`, `crashlog:text` |

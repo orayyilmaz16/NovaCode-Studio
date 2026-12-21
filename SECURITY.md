@@ -40,8 +40,8 @@ Kapsam dışında: üçüncü taraf bağımlılıklarındaki bilinen ve henüz d
 - Notebook çekirdeği (Python) yalnız kullanıcı Çalıştır'a tıklayınca ve güvenilen klasörde çalışır; defterdeki `html`/`javascript`/`svg` çıktıları çizilmez (yalnız metin ve doğrulanmış png/jpeg).
 - Başlangıç şablonları üst klasörü yalnız işletim sistemi diyaloğundan alır, proje adını sıkı desenle doğrular ve var olan klasör/dosyanın üzerine yazmaz; komut çalıştırmaz, ağa çıkmaz.
 - Ortak çalışma daveti belirteç içermez; yabancı bir davet sunucu ayarını kullanıcı onayı (ana makine adı gösterilerek) olmadan değiştirmez.
-- Ajan panosu istem/içerik tutmaz (etiket, durum, göreli yollar; yalnız bellekte).
-- Dev Container yalnız hazır `image` ve `forwardPorts` okur; `postCreateCommand`, `mounts`, `runArgs`, `features` yok sayılır. Kapsayıcı ayrıcalıksız çalışır, yalnız çalışma klasörü bağlanır, portlar 127.0.0.1'e açılır; yalnız güvenilen klasörde ve tam komut onaylanınca çalışır.
+- Ajan panosu istem/içerik tutmaz (etiket, durum, göreli yollar; varsayılan yalnız bellekte). İsteğe bağlı geçmiş varsayılan kapalıdır; açılırsa yalnız bu bilgisayarda 30 gün saklanır, kapatmak ve "Geçmişi sil" kayıtları siler.
+- Dev Container yalnız hazır `image`, çalışma klasöründeki `Dockerfile` yolu (`build.dockerfile`) ve `forwardPorts` okur; `postCreateCommand`, `mounts`, `runArgs`, `features`, `build.args/target/options` yok sayılır. Dockerfile derlemesi ayrı onay ister (tam komut + FROM/RUN özeti, güvensiz FROM reddedilir), derlenen imaj yerel adla ve `--pull=never` ile çalışır. Kapsayıcı ayrıcalıksız çalışır, yalnız çalışma klasörü bağlanır, portlar 127.0.0.1'e açılır; yalnız güvenilen klasörde ve tam komut onaylanınca çalışır.
 - SQLite görüntüleyici salt okunur açar (`readOnly` + yalnız SELECT/WITH/EXPLAIN, ATTACH/VACUUM/PRAGMA yasak), yalnız çalışma klasörü/onaylı dosya, sorgu ayrı süreçte 5 sn'de öldürülür.
 - `main` dalına doğrudan yazılamaz; değişiklikler PR ile girer (ruleset kurulduktan sonra).
 
@@ -87,8 +87,8 @@ Out of scope: known, unfixed issues in third-party dependencies (please report u
 - The notebook kernel (Python) runs only when the user clicks Run and only in a trusted folder; `html`/`javascript`/`svg` notebook outputs are never rendered (only text and validated png/jpeg).
 - Starter templates take the parent folder only from the OS dialog, validate the project name with a strict pattern and never overwrite an existing folder/file; they run no commands and make no network calls.
 - Collaboration invites contain no token; an invite from someone else never changes the server setting without user confirmation (the host name is shown).
-- The agent board keeps no prompts/content (label, status, relative paths; in memory only).
-- Dev Container reads only a prebuilt `image` and `forwardPorts`; `postCreateCommand`, `mounts`, `runArgs` and `features` are ignored. The container runs unprivileged, mounts only the workspace, binds ports to 127.0.0.1, and runs only in a trusted folder after the full command is confirmed.
+- The agent board keeps no prompts/content (label, status, relative paths; in memory by default). The optional history is off by default; when enabled it is kept only on this computer for 30 days, and turning it off or "Delete history" removes the records.
+- Dev Container reads only a prebuilt `image`, a Dockerfile path inside the workspace (`build.dockerfile`) and `forwardPorts`; `postCreateCommand`, `mounts`, `runArgs`, `features` and `build.args/target/options` are ignored. A Dockerfile build needs its own confirmation (full command plus a FROM/RUN summary; unsafe FROM is rejected), and the built image runs under a local name with `--pull=never`. The container runs unprivileged, mounts only the workspace, binds ports to 127.0.0.1, and runs only in a trusted folder after the full command is confirmed.
 - The SQLite viewer opens databases read-only (`readOnly` + only SELECT/WITH/EXPLAIN; ATTACH/VACUUM/PRAGMA blocked), only workspace/approved files, and a query runs in a separate process killed after 5 s.
 - Direct pushes to `main` are not allowed; changes enter through pull requests (once the ruleset is active).
 

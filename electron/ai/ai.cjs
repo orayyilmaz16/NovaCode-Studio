@@ -24,7 +24,9 @@ const {
 const MAX_STEPS = 20;
 const MAX_AUDIO = 25 * 1024 * 1024;
 
-const board = require('./run-board.cjs').createBoard(); // çoklu ajan panosu: durum + dosya çakışması (docs/brain/actions/agent-board.md)
+const board = require('./run-board.cjs').createBoard();
+let history = null; // isteğe bağlı kalıcı geçmiş (varsayılan kapalı): ilk kullanımda userData/agent-history.json
+const getHistory = () => history || (history = require('./run-history.cjs').createHistory({ file: require('path').join(require('electron').app.getPath('userData'), 'agent-history.json') })); // çoklu ajan panosu: durum + dosya çakışması (docs/brain/actions/agent-board.md)
 const runs = new Map(); // runId -> { abort: AbortController, pending: Map<id, resolve>, procs: Set<ChildProcess> }
 
 function abortRun(run) {
@@ -282,11 +284,15 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
       for (const c of run.procs) killTree(c);
       runs.delete(runId);
       board.setStatus(runId, 'cancelled'); // bitiş yolu atlandıysa kayıt asılı kalmasın (bitmişse dokunmaz)
+      if (req.mode === 'agent') { const fin = board.get(runId); if (fin) getHistory().record(fin); } // ayar kapalıysa hiçbir şey yazılmaz
       send('ai:runs', board.snapshot());
     }
   });
 
   ipcMain.handle('ai:runs', () => board.snapshot());
+  ipcMain.handle('ai:history', () => getHistory().list());
+  ipcMain.handle('ai:historyEnable', (_e, on) => ({ success: getHistory().setEnabled(on === true) }));
+  ipcMain.handle('ai:historyClear', () => ({ success: getHistory().clear() }));
   ipcMain.handle('ai:runsClear', () => { board.clearFinished(); send('ai:runs', board.snapshot()); return { success: true }; });
 
   ipcMain.handle('ai:complete', async (_e, req) => {

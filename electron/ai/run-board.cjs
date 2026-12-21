@@ -71,7 +71,9 @@ function createBoard({ now = () => Date.now(), keepFinished = 20 } = {}) {
   }
   const active = () => [...runs.values()].filter((r) => !r.endedAt).length;
   function clearFinished() { for (const [id, r] of runs) if (r.endedAt) runs.delete(id); }
-  return { start, setStatus, step, touch, holder, snapshot, active, clearFinished };
+  /** Tek çalıştırmanın anlık görüntüsü (geçmişe yazmak için); yoksa null. */
+  const get = (runId) => snapshot().find((r) => r.runId === String(runId)) || null;
+  return { start, setStatus, step, touch, holder, snapshot, active, clearFinished, get };
 }
 
 module.exports = { createBoard, MAX_LABEL, MAX_FILES };
