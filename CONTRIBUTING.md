@@ -72,3 +72,5 @@ Do not open a public issue; follow [SECURITY.md](SECURITY.md).
 
 ### License
 Your contribution is released under the project's [MIT license](LICENSE).
+
+İlgili: [[docs/brain/actions/testing|testing]] · [[docs/brain/actions/versioning|versioning]] · [[docs/brain/actions/doc-sync|doc-sync]] · [[docs/brain/BRAIN|BRAIN]]

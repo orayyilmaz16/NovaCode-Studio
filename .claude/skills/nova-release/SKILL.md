@@ -42,3 +42,5 @@ Stop hook, belge tamamsa `node scripts/release.mjs prepare` çalıştırır → 
 - main korumalıdır: CI **commit atmaz**, yalnız etiket atar. Sürüm dosyalarını elle düzenleme; `release.mjs` yazar.
 - `VERSIONS.md`, `LOG.md`, `STATE.md` ve `CLAUDE.md`/`AGENT.md` içindeki `<!-- version/release:start -->` blokları otomatiktir; elle yazma.
 - Belgeler Türkçe, commit mesajları İngilizce; sürüm notu TR + EN birlikte.
+
+İlgili: [[docs/brain/actions/versioning|versioning]] · [[docs/brain/actions/release|release]] · [[docs/brain/actions/ci-cd|ci-cd]]
