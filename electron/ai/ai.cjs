@@ -254,6 +254,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
           emit({ type: 'tool', id: u.id, name: u.name, input: u.name === 'write_file' ? { path: u.input.path, bytes: String(u.input.content || '').length } : u.name === 'edit_lines' ? { path: u.input.path, edits: Array.isArray(u.input.edits) ? u.input.edits.length : 0 } : u.input });
           let out; let isError = false;
           // Yazma kilidi: başka bir ajan bu dosyayı bu çalıştırma sürerken değiştirdiyse yazma reddedilir (üst üste ezme olmasın)
+          const toolT0 = Date.now();
           const held = FILE_EDIT_TOOLS.has(u.name) && typeof u.input.path === 'string' ? board.holder(runId, path.resolve(root || '', u.input.path)) : null;
           if (held) { out = tx('fileLocked', uiLang).replace('{agent}', held); isError = true; }
           else try { out = await runTool(u.name, u.input, ctx); } catch (err) { out = 'Hata: ' + err.message; isError = true; }
@@ -262,6 +263,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
           if (u.name === 'run_command') lastCmdFailed = cmdFailed; // başarısız komuttan sonra model durursa "düzelt" uyarısı gider
           else if (FILE_EDIT_TOOLS.has(u.name) && !isError) lastCmdFailed = false;
           emit({ type: 'tool_result', id: u.id, ok: !isError && !cmdFailed, text: clip(out, 1500) });
+          board.tool(runId, u.name, toolT0, Date.now() - toolT0, !isError && !cmdFailed); // yalnız ad + süre + başarı (girdi/çıktı yok)
           for (const f of ctx.changed) board.touch(runId, f);
           board.step(runId, step + 1); send('ai:runs', board.snapshot());
           results.push({ type: 'tool_result', tool_use_id: u.id, content: clean(out), ...(isError ? { is_error: true } : {}) });

@@ -3,12 +3,17 @@
 // Saf durum makinesi (Electron'a bağlı değil, testli): ai.cjs başlangıç/durum/dosya/bitiş olaylarını buraya bildirir, pano anlık görüntü üretir.
 // Gizlilik: kullanıcının istemi/yanıtı burada TUTULMAZ; yalnız kısa etiket (sohbet başlığı, ≤60 karakter), durum, adım sayısı ve
 // ÇALIŞMA KLASÖRÜNE GÖRELİ değişen dosya yolları. Yalnız bellekte durur, diske yazılmaz, oturum bitince silinir.
+// Adım çizelgesi (21.12.2026): her araç çağrısı için YALNIZ araç adı (güvenli ad kalıbı; MCP araçları 'mcp'), başlangıç kayması, süre, başarı.
+// Araç girdisi/çıktısı, yol ve içerik tutulmaz. Canlı anlık görüntüde (snapshot) görünmez; yalnız get() ile geçmişe yazılırken verilir.
 // Ayrıntı: docs/brain/actions/agent-board.md
 const path = require('path');
 
 const MAX_LABEL = 60;
 const MAX_FILES = 200;
 const STATUSES = new Set(['running', 'approval', 'done', 'error', 'cancelled']);
+const MAX_TOOLS = 60;
+/** Güvenli araç adı: küçük harf/rakam/alt çizgi, ≤32; MCP araçları sunucu adını sızdırmasın diye 'mcp'; başka her şey 'other'. */
+const toolName = (n) => { const s = String(n == null ? '' : n); if (/^mcp/i.test(s)) return 'mcp'; return /^[a-z][a-z0-9_]{0,31}$/.test(s) ? s : 'other'; };
 const norm = (p) => (process.platform === 'win32' ? String(p).toLowerCase() : String(p));
 
 function createBoard({ now = () => Date.now(), keepFinished = 20 } = {}) {
@@ -20,7 +25,7 @@ function createBoard({ now = () => Date.now(), keepFinished = 20 } = {}) {
   const label = (v) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, MAX_LABEL);
 
   function start(runId, { label: l = '', root = '' } = {}) {
-    runs.set(String(runId), { runId: String(runId), label: label(l), root, status: 'running', step: 0, startedAt: now(), endedAt: 0, files: new Map(), error: '' });
+    runs.set(String(runId), { runId: String(runId), label: label(l), root, status: 'running', step: 0, startedAt: now(), endedAt: 0, files: new Map(), error: '', tools: [] });
     prune();
   }
   function setStatus(runId, status, extra = {}) {
@@ -35,6 +40,12 @@ function createBoard({ now = () => Date.now(), keepFinished = 20 } = {}) {
     if (typeof extra.error === 'string') r.error = extra.error.slice(0, 200);
     if (ending) prune();
     return true;
+  }
+  /** Bir araç çağrısını çizelgeye ekler: t0 = çağrı başlangıç saati (ms), ms = süre, ok = başarılı mı. */
+  function tool(runId, name, t0, ms, ok) {
+    const r = runs.get(String(runId));
+    if (!r || r.endedAt || r.tools.length >= MAX_TOOLS) return;
+    r.tools.push({ name: toolName(name), at: Math.max(0, (Number(t0) || 0) - r.startedAt), ms: Math.max(0, Number(ms) || 0), ok: ok === true });
   }
   function step(runId, n) { const r = runs.get(String(runId)); if (r && !r.endedAt) r.step = Math.max(r.step, n | 0); }
   /** Çalıştırmanın bir dosyayı değiştirdiğini bildirir; başka ÇALIŞAN bir çalıştırma da dokunduysa çakışma doğar. */
@@ -72,8 +83,8 @@ function createBoard({ now = () => Date.now(), keepFinished = 20 } = {}) {
   const active = () => [...runs.values()].filter((r) => !r.endedAt).length;
   function clearFinished() { for (const [id, r] of runs) if (r.endedAt) runs.delete(id); }
   /** Tek çalıştırmanın anlık görüntüsü (geçmişe yazmak için); yoksa null. */
-  const get = (runId) => snapshot().find((r) => r.runId === String(runId)) || null;
-  return { start, setStatus, step, touch, holder, snapshot, active, clearFinished, get };
+  const get = (runId) => { const s = snapshot().find((r) => r.runId === String(runId)); const r = runs.get(String(runId)); return s ? { ...s, steps: r ? r.tools.map((x) => ({ ...x })) : [] } : null; };
+  return { start, setStatus, step, tool, touch, holder, snapshot, active, clearFinished, get };
 }
 
-module.exports = { createBoard, MAX_LABEL, MAX_FILES };
+module.exports = { createBoard, MAX_LABEL, MAX_FILES, MAX_TOOLS, toolName };

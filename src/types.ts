@@ -362,10 +362,14 @@ export type DebugEvent =
   | { type: 'exited'; code: number }
   | { type: 'error'; message: string };
 
-export interface AgentHistory { enabled: boolean; retentionDays: number; entries: Array<Pick<AgentRunInfo, 'runId' | 'label' | 'status' | 'step' | 'startedAt' | 'endedAt' | 'files' | 'error'>> }
+export interface AgentHistory { enabled: boolean; retentionDays: number; entries: Array<Pick<AgentRunInfo, 'runId' | 'label' | 'status' | 'step' | 'startedAt' | 'endedAt' | 'files' | 'error' | 'steps'>> }
+/** Geçmişe yazılan adım: yalnız güvenli araç adı, çalıştırma başından kayma (ms), süre (ms), başarı. Girdi/çıktı/yol yoktur. */
+export interface AgentStep { name: string; at: number; ms: number; ok: boolean }
 export interface AgentRunInfo {
   runId: string; label: string; status: 'running' | 'approval' | 'done' | 'error' | 'cancelled';
   step: number; startedAt: number; endedAt: number; files: string[]; conflicts: string[]; error: string;
+  /** Yalnız geçmişte (ayar açıksa) dolu gelir; canlı panoda yoktur. */
+  steps?: AgentStep[];
 }
 
 export interface AiRunRequest {

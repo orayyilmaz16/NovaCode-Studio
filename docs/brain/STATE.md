@@ -79,10 +79,10 @@
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-tools.cjs` | 209 |
-| `electron/ai/ai.cjs` | 514 |
+| `electron/ai/ai.cjs` | 516 |
 | `electron/ai/completion.cjs` | 182 |
-| `electron/ai/run-board.cjs` | 79 |
-| `electron/ai/run-history.cjs` | 65 |
+| `electron/ai/run-board.cjs` | 90 |
+| `electron/ai/run-history.cjs` | 74 |
 | `electron/ai/whisper.cjs` | 90 |
 | `electron/app/agent-window.cjs` | 235 |
 | `electron/app/analytics.cjs` | 152 |
@@ -137,14 +137,14 @@
 |---|---|
 | `src/App.tsx` | 2551 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 845 |
+| `src/types.ts` | 849 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
 | `src/components/AIAssistant.tsx` | 967 |
 | `src/components/AccordionMenu.tsx` | 187 |
-| `src/components/AgentBoardPane.tsx` | 132 |
+| `src/components/AgentBoardPane.tsx` | 147 |
 | `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 341 |
 | `src/components/AgentGithub.tsx` | 136 |
@@ -248,7 +248,7 @@
 | `src/services/agentPaneUtils.ts` | 59 |
 | `src/services/agentRuns.ts` | 35 |
 | `src/services/agentTerminals.ts` | 132 |
-| `src/services/agentTimeline.ts` | 25 |
+| `src/services/agentTimeline.ts` | 43 |
 | `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 260 |
 | `src/services/aiCommitButton.ts` | 61 |
@@ -360,7 +360,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 840 |
-| `src/i18n/uiTextAgentBoard.ts` | 77 |
+| `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 795 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
@@ -450,6 +450,7 @@
 |---|---|
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
+| `scripts/tests/agent-steps.test.cjs` | 85 |
 | `scripts/tests/agent-timeline.test.cjs` | 31 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
 | `scripts/tests/agent-window.test.cjs` | 177 |

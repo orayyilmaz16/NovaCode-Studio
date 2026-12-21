@@ -10,6 +10,8 @@ Ayrıntılı bildirim: depodaki `PRIVACY.md`.
 - GitHub ve senkron token'ları işletim sistemi şifrelemesiyle (`safeStorage`) saklanır. Parolalar hiç saklanmaz.
 - **Kullanım analitiği şu an kapalıdır:** toplama adresi tanımlı değildir. İleride açılırsa yalnız rızanla, kimliksiz ve anonim sayaçlar olarak çalışır.
 
+**Ajan geçmişi (varsayılan kapalı):** Açarsan biten ajanların başlığı, durumu, süresi, değiştirdiği dosya yolları ve adım çizelgesi (yalnız araç adı, süre, sonuç) bu bilgisayarda 30 gün saklanır. İstem, yanıt, araç girdisi/çıktısı ve dosya içeriği saklanmaz; kapatınca ya da "Geçmişi sil" deyince hepsi silinir.
+
 ## Uygulamanın bağlandığı adresler
 | Adres | Neden |
 |---|---|
