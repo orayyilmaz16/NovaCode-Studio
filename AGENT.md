@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 21.12.2026: Release iş akışına SBOM adımı eklendi (npm sbom --package-lock-only, continue-on-error; release/sbom.cdx.json). Açık: imzalama/provenans kurucu kararı, ek izin ister. Gerçek Release koşusunda ilk sürümde gözle doğrulanmalı. <!-- alan: audit -->
 - 21.12.2026: IPC.canvas eklendi: preload → electron/<konu> kanal sayıları (koddan, 238 kanal / 10 alan) → kapılar; güncellik testli. Gerçek Obsidian'da (obsidian:live) çizim denenmedi (bu makinede Electron/Chrome sayfa yükleyemedi); kutu sığması canvas.test.cjs tahminiyle sınandı. <!-- alan: obsidian -->
 - 21.12.2026: Snippet düzenleyicisine dışa/içe aktarma eklendi (Blob + dosya seçici, yeni IPC yok; kaydederken ana süreç doğrular). Test snippets-io.test.cjs. <!-- alan: text-buffer -->
 - 21.12.2026: Markdown önizlemesinden HTML dışa aktarma eklendi (Blob indirmesi, DOMPurify, CSP'li betiksiz sayfa; yeni IPC yok). Temizleme jsdom ile gerçek DOM'da sınandı; gerçek Electron penceresinde indirme düğmesi elle denenmedi (bu makinede Electron/Chrome sayfa yükleyemedi). <!-- alan: preview -->
@@ -169,5 +170,4 @@ Kurallar:
 - 21.12.2026: Bekçi boyut uyarıları giderildi: obsidian.md tarihli bölümleri details/obsidian-gecmis'e taşındı (17→12 KB); üretilen KOD-HARITASI ve SURUM-HARITASI elle yazılan not boyut bütçesine girmez. <!-- alan: obsidian -->
 - 21.12.2026: CONTRIBUTING.md (TR+EN) eklendi, README'ye Katkı bölümü bağlandı; kurallar CLAUDE.md ve SECURITY.md ile uyumlu. <!-- alan: git-github -->
 - 21.12.2026: AUDIT Kasa sağlığına 'az bağlı notlar' ve 'komşusu olmayan aksiyon' satırları eklendi (linkHealth, salt okunur, testli). <!-- alan: obsidian -->
-- 21.12.2026: Güven sayfasına salt okunur Veri akışı özeti eklendi (8 dil; yeni veri yok). Test data-flow-summary.test.cjs. <!-- alan: security-kvkk -->
 <!-- durum:end -->
