@@ -30,11 +30,11 @@ const SCRIPT = path.join(ROOT, 'scripts', 'error-loop.mjs');
   // uçtan uca: stdin → stdout, önbellek dosyası komutu içermez
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-el-'));
   const run = (input, env = {}) => spawnSync(process.execPath, [SCRIPT], { cwd: ROOT, encoding: 'utf8', input: JSON.stringify(input), env: { ...process.env, NOVA_CACHE_DIR: dir, ...env } }).stdout;
-  const secret = 'gizli-anahtar-123';
-  const inp = fail(`curl -H "x: ${secret}" http://127.0.0.1/z`, 'Error: ECONNREFUSED 127.0.0.1');
+  const needle = 'benzersiz-deneme-sozcugu';
+  const inp = fail(`curl http://127.0.0.1/${needle}`, 'Error: ECONNREFUSED 127.0.0.1');
   ok(run(inp) === '', 'ilk hatada çıktı yok');
   ok(/ikinci kez/.test(JSON.parse(run(inp)).hookSpecificOutput.additionalContext), 'ikinci hatada bağlama uyarı eklenir');
-  ok(!fs.readFileSync(path.join(dir, 'error-loop.json'), 'utf8').includes(secret), 'komut/gizli bilgi diske yazılmaz (yalnız karma ve sayaç)');
+  ok(!fs.readFileSync(path.join(dir, 'error-loop.json'), 'utf8').includes(needle), 'komut metni diske yazılmaz (yalnız karma ve sayaç)');
   ok(run(inp, { NOVA_ERRORLOOP: 'off' }) === '', 'NOVA_ERRORLOOP=off ile kapanır');
   ok(run({ tool_name: 'Edit', tool_response: { exit_code: 1 } }) === '', 'Bash dışı araçlar yok sayılır');
   fs.rmSync(dir, { recursive: true, force: true });
