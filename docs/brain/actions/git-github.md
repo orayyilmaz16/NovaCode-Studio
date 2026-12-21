@@ -3,7 +3,7 @@ action: git-github
 purpose: Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [electron/git/, src/components/GitPanel.tsx]
+watches: [electron/git/, src/components/GitPanel.tsx, src/components/BranchPicker.tsx, src/components/CommitHistoryMenu.tsx, src/components/GitHistory.tsx, src/components/GithubAccount.tsx, src/components/GithubProfile.tsx, src/components/GithubProfileWindow.tsx, src/components/GitPrimaryButton.tsx, src/services/gitFormatOnly.ts, src/services/gitGraph.ts, src/services/githubName.ts, src/services/gitPrimaryAction.ts, src/services/useGithubAuth.ts, src/services/useGitRefresh.ts]
 enforcedBy: [scripts/tests/git.test.cjs, scripts/tests/git-branchops.test.cjs, scripts/tests/git-commitall.test.cjs, scripts/tests/git-hunks.test.cjs, scripts/tests/git-numstat.test.cjs, scripts/tests/git-primary.test.cjs, scripts/tests/git-ui-actions.test.cjs, scripts/tests/github.test.cjs]
 triggers: ["git", "github", "commit", "pull", "push", "pr", "sync", "fetch"]
 type: aksiyon
@@ -44,7 +44,7 @@ Terminaldeki `git` komutları kullanıcının kendi kabuğudur; kilit yalnız uy
 - **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
 - **Ayrıntı notları:** [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-dallar]]
 - **Denetleyen testler:** `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`
-- **İzlediği kod:** `electron/git/`, `src/components/GitPanel.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `electron/git/`, `src/components/GitPanel.tsx`, `src/components/BranchPicker.tsx`, `src/components/CommitHistoryMenu.tsx`, `src/components/GitHistory.tsx`, `src/components/GithubAccount.tsx`, `src/components/GithubProfile.tsx`, `src/components/GithubProfileWindow.tsx`, `src/components/GitPrimaryButton.tsx`, `src/services/gitFormatOnly.ts`, `src/services/gitGraph.ts`, `src/services/githubName.ts`, `src/services/gitPrimaryAction.ts`, `src/services/useGithubAuth.ts`, `src/services/useGitRefresh.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatasını gösterdi; koşucuya "kararsız" raporu|12.12.2026 — Kararsız `mcp` testi iki gerçek MCP hatası…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]] · [[karar-2026-12#09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağlayıcı/eklenti ayrı pencerede|09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağla…]] · [[karar-2026-12#08.12.2026 (GitHub depoları Agent Window'da listele + klonla, yeni yetki yok)|08.12.2026 (GitHub depoları Agent Window'da: listele + …]]
 - **Son sürümler (tahmini):** [[v1.26.2]] · [[v1.23.4]] · [[v1.23.2]]
 - **Harita:** [[MAP]]

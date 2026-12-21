@@ -80,7 +80,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kasa sağlığı (Obsidian notları)
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
 - Yaklaşan (≥ 16 KB): yok
-- Diğer büyük notlar: yok
+- Diğer büyük notlar: `docs/brain/KOD-HARITASI.md` 65 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/139

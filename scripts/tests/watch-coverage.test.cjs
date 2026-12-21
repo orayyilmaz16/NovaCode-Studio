@@ -20,6 +20,11 @@ ok(mods.length > 40, `electron modülleri bulundu (${mods.length})`);
 ok(missing.length === 0, 'her electron modülü bir aksiyonun watches alanında', missing.join(', '));
 for (const f of ['electron-main.cjs', 'electron-preload.cjs']) ok(watched(f), `${f} izleniyor`);
 // izlenen yol gerçekten var mı (silinen/taşınan dosya bayat kayıt bırakmasın)
+// src/ tarafı da aynı kuralla: her .ts/.tsx (tip bildirimi ve test hariç) bir aksiyonda izlenir (KOD.canvas ve doc-sync sahipliği buna dayanır)
+const srcFiles = walk('src').filter((f) => /\.(ts|tsx)$/.test(f) && !/\.d\.ts$/.test(f) && !/\.test\./.test(f));
+const srcMissing = srcFiles.filter((f) => !watched(f));
+ok(srcFiles.length > 150, `src dosyaları bulundu (${srcFiles.length})`);
+ok(srcMissing.length === 0, 'her src dosyası bir aksiyonun watches alanında', srcMissing.slice(0, 8).join(', ') + (srcMissing.length > 8 ? ` … (+${srcMissing.length - 8})` : ''));
 const stale = [...new Set(watches)].filter((w) => !fs.existsSync(path.join(ROOT, w)));
 ok(stale.length === 0, 'watches kayıtlarının hepsi var olan yola işaret eder', stale.join(', '));
 console.log(fails ? `\n${fails} hata` : '\nwatch-coverage testleri geçti');

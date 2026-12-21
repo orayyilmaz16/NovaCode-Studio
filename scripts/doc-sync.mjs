@@ -15,7 +15,7 @@
 //  - Belge tamamsa sürüm de hazırlanır (varsayılan KAPALI: bulutta auto-release.yml hazırlar; yerelde istersen NOVA_RELEASE=local).
 // Kapatmak için: NOVA_DOCSYNC=off
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const MODE = process.argv[2] || "check";
@@ -61,6 +61,37 @@ const AREAS = [
 ];
 const areaOf = (f) => AREAS.find(([re]) => re.test(f))[1];
 
+// Kod → aksiyon sahipliği: aksiyon notlarının `watches` ön yazısı (regex tahmininden kesin); `enforcedBy` testleri öneri olarak döner.
+const listOf = (txt, key) => { const m = new RegExp(`^${key}: \\[(.*)\\]`, "m").exec(txt); return m ? m[1].split(",").map((x) => x.trim()).filter(Boolean) : []; };
+export function loadOwners(dir = "docs/brain/actions") {
+  const out = [];
+  try {
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith(".md")) continue;
+      const txt = readFileSync(`${dir}/${f}`, "utf8").slice(0, 3000);
+      out.push({ name: f.replace(/\.md$/, ""), file: `${dir}/${f}`, watches: listOf(txt, "watches"), tests: listOf(txt, "enforcedBy"), triggers: listOf(txt, "triggers").map((t) => t.replace(/^["']|["']$/g, "").toLocaleLowerCase("tr")) });
+    }
+  } catch { /* aksiyon klasörü yok: regex tahminine düşer */ }
+  return out;
+}
+export const ownersOf = (file, owners) => owners.filter((o) => o.watches.some((w) => w === file || (w.endsWith("/") && file.startsWith(w))));
+
+/**
+ * İstem → olası aksiyonlar: aksiyonun `triggers` sözcükleri istemde geçiyorsa puanlanır (en çok 2). Yalnız bellekte çalışır; istem metni
+ * hiçbir yere yazılmaz (KVKK/gizli bilgi). Kısa/genel sözcükler (<4 harf) sayılmaz; aksiyon adı geçmesi 2 puan.
+ */
+export function suggestActions(prompt, owners, max = 2) {
+  const t = String(prompt || "").toLocaleLowerCase("tr");
+  if (t.length < 8) return [];
+  const scored = owners.map((o) => {
+    let n = 0;
+    if (t.includes(o.name.replace(/-/g, " ")) || t.includes(o.name)) n += 2;
+    for (const w of o.triggers || []) if (w.length >= 4 && t.includes(w)) n += 1;
+    return { o, n };
+  }).filter((x) => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, max);
+  return scored.map((x) => x.o.name);
+}
+
 // ---------- Değişiklikler (commit edilmemiş: bu turun işi) ----------
 function changedFiles() {
   const out = tryRun("git", ["-c", "core.quotepath=off", "status", "--porcelain", "-uall"]);
@@ -88,11 +119,21 @@ function assess(files) {
     return [...fromDiff, ...fromFragments];
   };
   const need = [];
-  const areas = [...new Set(code.map(areaOf))];
+  // Sahiplik: önce `watches` (kesin), izlenmeyen dosya için regex tahmini
+  const owners = loadOwners();
+  const owned = code.map((f) => ({ f, o: ownersOf(f, owners) }));
+  const areas = [...new Set(owned.flatMap(({ f, o }) => (o.length ? o.map((x) => x.name) : [areaOf(f)])))];
+  const unwatched = owned.filter(({ f, o }) => !o.length && /^(src\/|electron\/)/.test(f) && !/\.test\./.test(f)).map(({ f }) => f);
+  const tests = [...new Set(owned.flatMap(({ o }) => o.flatMap((x) => x.tests)))].filter((t) => existsSync(t));
   if (code.length) {
     if (!docs.some(isBrainDoc)) {
       const targets = areas.map((a) => (existsSync(`docs/brain/actions/${a}.md`) ? `docs/brain/actions/${a}.md` : null)).filter(Boolean);
       need.push(`ilgili aksiyon dosyasını güncelle (${targets.length ? targets.join(", ") : "docs/brain/actions/*"}) ve karar varsa docs/brain/DECISIONS.md'ye tarihli kayıt ekle`);
+    } else {
+      // Bir beyin belgesi değişti ama dokunulan kodun SAHİBİ aksiyon değişmedi (ör. yalnız başka alanın notu güncellendi): hatırlat
+      const touched = owned.filter(({ o }) => o.length).filter(({ o }) => !o.some((x) => docs.includes(x.file)));
+      const names = [...new Set(touched.flatMap(({ o }) => o.map((x) => x.name)))];
+      if (touched.length && names.length) need.push(`kodun sahibi aksiyon notu güncellenmedi: ${names.slice(0, 4).map((n) => `docs/brain/actions/${n}.md`).join(", ")}`);
     }
     // AGENT.md "Durum" (devir notu): kod değişen her turda güncellenir (tek engelleme)
     if (!docs.includes("AGENT.md") && !docs.some((f) => /^durum\.d\//.test(f) && !/\/README\.md$/i.test(f))) need.push("AGENT.md Durum notu → `npm run durum:add -- --slug <ad> --text \"...\"` (ya da `npm run taslak` ile yoldan taslak üret, doldur, `npm run taslak:onayla`; durum.d/ parçası; AGENT.md Durum bloğunu docs:sync basar)");
@@ -110,7 +151,7 @@ function assess(files) {
     const added = addedNotable();
     if (added.length) need.push(`docs/wiki/ → bu turda ${added.length} yeni özellik/güvenlik maddesi var; ilgili wiki sayfasını TR + EN güncelle (etkilemiyorsa dokunma, bir sonraki bitirişte geçilir)`);
   }
-  return { safe, code, docs, areas, need, hidden: files.length - safe.length };
+  return { safe, code, docs, areas, need, tests, unwatched, hidden: files.length - safe.length };
 }
 
 // ---------- Günlük (docs/brain/LOG.md) ----------
@@ -182,11 +223,12 @@ if (OFF) {
 }
 
 if (MODE === "prompt") {
-  readStdin(); // istem metni okunur ama saklanmaz/yazılmaz
+  const picked = suggestActions(readStdin().prompt, loadOwners()); // istem metni yalnız eşleştirmede kullanılır, saklanmaz/yazılmaz
   out({
     hookSpecificOutput: {
       hookEventName: "UserPromptSubmit",
       additionalContext:
+        (picked.length ? `Olası aksiyon notu: ${picked.map((n) => `docs/brain/actions/${n}.md`).join(", ")} (önce oku; tüm repoyu tarama). ` : "") +
         "Belgeleme kuralı (otomatik, docs/brain/actions/doc-sync.md): bu istemde kod/ayar/davranış değişirse turu bitirmeden önce " +
         "(1) ilgili docs/brain/actions/<alan>.md, (2) karar varsa docs/brain/DECISIONS.md (tarihli), (3) kullanıcıya görünen değişiklikte CHANGELOG.md `Unreleased` tr+en, " +
         "(4) yeni metinse 8 dil i18n güncelle. (5) Değişiklik README.md veya SECURITY.md içeriğini etkiliyorsa (özellik, komut, kurulum, güvenlik modeli, veri akışı) bunları da otonom güncelle; (6) Kullanıcıya görünen özellik/kısayol/gizlilik değişikliğinde docs/wiki/ ilgili sayfayı TR + EN güncelle (main'e girince wiki-sync.yml wikiyi kendisi yayınlar). (7) Kod değiştiyse AGENT.md `## Durum` devir notunu güncelle. LICENSE'a yalnız kurucu onayıyla dokun. Stop hook eksikse turu bir kez engeller. docs/brain/LOG.md ve STATE.md otomatiktir, elle yazma.",
@@ -199,7 +241,7 @@ const files = changedFiles();
 const a = assess(files);
 
 if (MODE === "check") {
-  console.log(JSON.stringify({ code: a.code.length, docs: a.docs.length, areas: a.areas, eksik: a.need, gizliAtlandi: a.hidden }, null, 2));
+  console.log(JSON.stringify({ code: a.code.length, docs: a.docs.length, areas: a.areas, eksik: a.need, onerilenTestler: a.tests, izlenmeyen: a.unwatched, gizliAtlandi: a.hidden }, null, 2));
   process.exit(a.need.length ? 1 : 0);
 }
 
@@ -210,7 +252,10 @@ if (MODE === "stop") {
       decision: "block",
       reason:
         "Belge otomasyonu: kod değişti ama beyin güncellenmedi. Bitirmeden önce: " + a.need.map((x, i) => `${i + 1}) ${x}`).join("; ") +
-        ". Sonra `npm run brain` çalıştır. (docs/brain/LOG.md ve STATE.md otomatik; elle yazma.) Kural: docs/brain/actions/doc-sync.md",
+        ". Sonra `npm run brain` çalıştır. (docs/brain/LOG.md ve STATE.md otomatik; elle yazma.)" +
+        (a.tests.length ? ` Dokunduğun alanların testleri: ${a.tests.slice(0, 6).map((t) => t.replace(/^scripts\/tests\//, "")).join(", ")}${a.tests.length > 6 ? ` … (+${a.tests.length - 6})` : ""}.` : "") +
+        (a.unwatched.length ? ` Hiçbir aksiyonun watches alanında olmayan dosya: ${a.unwatched.slice(0, 3).join(", ")} (ilgili aksiyonun watches satırına ekle).` : "") +
+        " Kural: docs/brain/actions/doc-sync.md",
     });
     process.exit(0); // auto-commit çalışmaz: yarım belgeli commit çıkmasın
   }

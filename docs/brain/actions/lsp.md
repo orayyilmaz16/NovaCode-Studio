@@ -3,7 +3,7 @@ action: lsp
 purpose: Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [src/services/lspClient.ts, src/services/lspStore.ts]
+watches: [src/services/lspClient.ts, src/services/lspStore.ts, src/components/HoverTip.tsx]
 enforcedBy: [scripts/tests/lsp.test.cjs]
 triggers: ["lsp", "dil sunucusu", "language server", "pyright", "rust-analyzer", "gopls", "clangd"]
 type: aksiyon
@@ -44,7 +44,7 @@ Güvenilmeyen klasörde `lsp:start` `trust-required` döner, `lsp:status` `restr
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Denetleyen testler:** `lsp.test.cjs`
-- **İzlediği kod:** `src/services/lspClient.ts`, `src/services/lspStore.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `src/services/lspClient.ts`, `src/services/lspStore.ts`, `src/components/HoverTip.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

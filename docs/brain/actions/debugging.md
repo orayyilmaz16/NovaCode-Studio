@@ -3,7 +3,7 @@ action: debugging
 purpose: Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [electron/dev/, src/services/debugStore.ts]
+watches: [electron/dev/, src/services/debugStore.ts, src/components/DebugConsolePanel.tsx, src/components/DebugPanel.tsx, src/services/debugAi.ts, src/services/debugEditor.ts]
 enforcedBy: [scripts/tests/debug.test.cjs, scripts/tests/debug-ai.test.cjs]
 triggers: ["debug", "hata ayıklama", "kesme noktası", "breakpoint", "F5", "inspector"]
 type: aksiyon
@@ -55,7 +55,7 @@ Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `tr
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Denetleyen testler:** `debug.test.cjs`, `debug-ai.test.cjs`
-- **İzlediği kod:** `electron/dev/`, `src/services/debugStore.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `electron/dev/`, `src/services/debugStore.ts`, `src/components/DebugConsolePanel.tsx`, `src/components/DebugPanel.tsx`, `src/services/debugAi.ts`, `src/services/debugEditor.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel model|04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel m…]] · [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
 - **Son sürümler (tahmini):** [[v1.18.0]] · [[v1.10.1]]
 - **Harita:** [[MAP]]

@@ -40,6 +40,6 @@ Git panelindeki ✦ düğmesi sahnelenen değişikliklerden commit mesajı yazar
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
-- **Kardeş notlar:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]]
+- **Kardeş notlar:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-karar-tek-saglayici]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

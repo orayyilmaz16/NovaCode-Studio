@@ -29,6 +29,13 @@
       }
     },
     {
+      "query": "[type:rehber]",
+      "color": {
+        "a": 1,
+        "rgb": 3462041
+      }
+    },
+    {
       "query": "[type:karar] OR file:DECISIONS",
       "color": {
         "a": 1,
@@ -95,6 +102,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 0.3628873693011716,
+  "scale": 0.25883865621813124,
   "close": false
 }

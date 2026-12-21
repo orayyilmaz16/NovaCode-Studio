@@ -3,7 +3,7 @@ action: source-control
 purpose: Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, git-github]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [src/services/lineDiff.ts, src/services/problems.ts]
+watches: [src/services/lineDiff.ts, src/services/problems.ts, src/components/DiffHunks.tsx, src/components/ProblemsPanel.tsx]
 enforcedBy: [scripts/tests/source-control.test.cjs, scripts/tests/git.test.cjs, scripts/tests/git-branchops.test.cjs, scripts/tests/git-hunks.test.cjs, scripts/tests/git-ui-actions.test.cjs]
 triggers: ["fark", "diff", "dal seçici", "branch", "merge", "birleştir", "stash", "etiket", "tag", "sorunlar", "hata sayacı", "problems"]
 type: aksiyon
@@ -78,7 +78,7 @@ Dosya listesi `GitHistory`'de `grid-template-rows 0fr↔1fr` + opaklık (`--dur-
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
 - **Denetleyen testler:** `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs`
-- **İzlediği kod:** `src/services/lineDiff.ts`, `src/services/problems.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `src/services/lineDiff.ts`, `src/services/problems.ts`, `src/components/DiffHunks.tsx`, `src/components/ProblemsPanel.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#06.12.2026 — Biçim-farkı denetimi sınırı|06.12.2026 — Biçim-farkı denetimi sınırı]] · [[karar-2026-12#06.12.2026 — Depo About ve etiketleri (kurucu isteği)|06.12.2026 — Depo About ve etiketleri (kurucu isteği)]] · [[karar-2026-12#04.12.2026 — Yalnız biçim farkı Git değişikliği sayılmaz; CI sağlamlaştırma|04.12.2026 — Yalnız biçim farkı Git değişikliği sayılma…]] · [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]]
 - **Son sürümler (tahmini):** [[v1.23.2]] · [[v1.13.4]] · [[v1.12.4]]
 - **Harita:** [[MAP]]

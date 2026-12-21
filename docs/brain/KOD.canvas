@@ -7,27 +7,27 @@
 			"x": -24,
 			"y": -64,
 			"width": 448,
-			"height": 872,
+			"height": 1016,
 			"color": "4"
 		},
 		{
 			"id": "alan-src-components",
 			"type": "text",
-			"text": "## `src/components` (15)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[explorer]] · [[git-github]] · [[http-client]] · [[mcp]] · [[notebook]] · [[preview]] · [[search-palette]] · [[settings]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[text-buffer]]",
+			"text": "## `src/components` (24)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[debugging]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[lsp]] · [[mcp]] · [[notebook]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
 			"x": 0,
 			"y": 0,
 			"width": 400,
-			"height": 208,
+			"height": 280,
 			"color": "4"
 		},
 		{
 			"id": "alan-src-services",
 			"type": "text",
-			"text": "## `src/services` (14)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[collab-invite]] · [[debugging]] · [[devcontainer]] · [[explorer]] · [[extensions]] · [[http-client]] · [[lsp]] · [[mcp]] · [[notebook]] · [[settings]] · [[source-control]]",
+			"text": "## `src/services` (23)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[collab-invite]] · [[debugging]] · [[devcontainer]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[i18n]] · [[lsp]] · [[mcp]] · [[notebook]] · [[preview]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[source-control]] · [[terminal]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
 			"x": 0,
-			"y": 248,
+			"y": 320,
 			"width": 400,
-			"height": 208,
+			"height": 256,
 			"color": "4"
 		},
 		{
@@ -35,7 +35,7 @@
 			"type": "text",
 			"text": "## `src/i18n` (4)\n\n[[collab-invite]] · [[devcontainer]] · [[i18n]] · [[templates]]",
 			"x": 0,
-			"y": 496,
+			"y": 616,
 			"width": 400,
 			"height": 136,
 			"color": "4"
@@ -43,11 +43,11 @@
 		{
 			"id": "alan-src",
 			"type": "text",
-			"text": "## `src` (1)\n\n[[motion]]",
+			"text": "## `src` (5)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]] · [[motion]] · [[text-buffer]] · [[ui-design]]",
 			"x": 0,
-			"y": 672,
+			"y": 792,
 			"width": 400,
-			"height": 112,
+			"height": 136,
 			"color": "4"
 		},
 		{

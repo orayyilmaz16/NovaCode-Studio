@@ -78,6 +78,7 @@ export const GRAPH_MANAGED = {
     { query: "[type:harita]", color: C("ffffff") }, // harita (merkez)
     { query: "[type:aksiyon]", color: C("6362ff") }, // aksiyonlar
     { query: "[type:ayrinti]", color: C("93c5fd") }, // aksiyon ayrıntı notları
+    { query: "[type:rehber]", color: C("34d399") }, // rehber notlar (mimari, sözlük)
     { query: "[type:karar] OR file:DECISIONS", color: C("facc15") }, // karar günlüğü ve arşivi
     { query: "path:docs/brain/qa", color: C("ec4899") }, // kalite
     { query: "path:docs/brain", color: C("ffb347") }, // beyin (karar, proje, durum, sürümler)
@@ -352,11 +353,16 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     const probe = (f) => `${slugOf(basename(f)).replace(/-/g, " ")}. ${openText(cur(f))}`;
     const dMatch = actionMatcher(actions, durumFiles.map(probe));
     const open = [];
+    const seenOpen = new Set();
+    const openKey = (c) => c.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().slice(0, 40);
     for (const f of durumFiles) {
       const raw = cur(f);
       const text = openText(raw);
       if (!text) continue;
-      open.push({ file: f, label: `${stampDate(basename(f))} · ${slugOf(basename(f))}`, text, areas: areasOf(raw, () => dMatch(probe(f))) });
+      // Aynı cümle birden çok notta tekrarlanıyorsa yalnız EN YENİ nottakini göster (notlar en yeni önce gelir); açık iş listesi şişmesin
+      const fresh = text.split(/\s*;\s*/).filter((c) => { const k = openKey(c); if (!k || seenOpen.has(k)) return false; seenOpen.add(k); return true; });
+      if (!fresh.length) continue;
+      open.push({ file: f, label: `${stampDate(basename(f))} · ${slugOf(basename(f))}`, text: fresh.join("; "), areas: areasOf(raw, () => dMatch(probe(f))) });
     }
     const openBy = new Map();
     for (const o of open) for (const n of o.areas) push(openBy, n, o, 5);
@@ -505,7 +511,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   const join2 = (xs) => xs.filter(Boolean).join(" · ");
   const rootDocs = ["README.md", "AGENT.md", "CLAUDE.md", "SECURITY.md", "PRIVACY.md", "CHANGELOG.md"].map((f) => L(f, basename(f, ".md")));
   const brain = ["BRAIN", "PROJECT", "DECISIONS", "BACKLOG", "STATE", "LOG", "AUDIT", "VERSIONS", "DOCKER"].map((n) => L(`docs/brain/${n}.md`, n));
-  const guide = ["MIMARI", "SOZLUK"].map((n) => L(`docs/brain/${n}.md`, n)).filter(Boolean);
+  const guide = ["MIMARI", "SOZLUK", "ONBOARDING"].map((n) => L(`docs/brain/${n}.md`, n)).filter(Boolean);
   const qa = all.filter((f) => f.startsWith("docs/brain/qa/")).map((f) => wl(f));
   const wikiTr = WIKI_PAIRS.map(([tr]) => L(`docs/wiki/${tr}.md`));
   const wikiEn = WIKI_PAIRS.map(([, en]) => L(`docs/wiki/${en}.md`));
@@ -618,6 +624,9 @@ export const GRAPH_VIEWS = [
   ["Kullanıcı belgeleri", "path:docs/wiki"],
   ["Sürüm notları hariç (sade grafik)", "-path:release-notes -path:changelog.d -path:docs/brain/decisions"],
   ["Devir notları ve aksiyonlar", "path:durum.d OR [type:aksiyon]"],
+  ["Rehberler (mimari, sözlük)", "[type:rehber] OR file:BRAIN OR file:MAP"],
+  ["Karar günlüğü", "[type:karar] OR file:DECISIONS"],
+  ["Güvenlik ve gizlilik", "[type:aksiyon] path:docs/brain/actions/security OR file:SECURITY OR file:PRIVACY"],
 ];
 
 /** JSON Canvas (Obsidian .canvas): katman kutuları (metin düğümleri, hafif) ve akış okları. */

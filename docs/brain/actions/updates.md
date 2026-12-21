@@ -3,7 +3,7 @@ action: updates
 purpose: Uygulama güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; sürüm notları; yayın hattı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ci-cd, release, i18n, settings]
 writes: [CHANGELOG, DECISIONS, STATE, ci-cd]
-watches: [electron/app/update.cjs]
+watches: [electron/app/update.cjs, src/components/UpdateDialog.tsx, src/services/updateService.ts, src/services/useBackgroundUpdates.ts]
 enforcedBy: [scripts/tests/update.test.cjs, scripts/tests/whats-new.test.cjs]
 triggers: ["güncelleme", "update", "electron-updater", "latest.yml", "sürüm notları", "yeniden başlat", "release"]
 type: aksiyon
@@ -41,41 +41,6 @@ Denetim ve notlar `github.com` / `api.github.com`'a gider: IP, uygulama sürüm�
 - `channel`: paketli uygulama = `stable` (electron-updater, gerçek güncelleme); geliştirme = `dev` (GitHub `/releases/latest` ile `semverGt` karşılaştırması, `releaseUrl` ile yayın sayfası açılır). `none` → "Son sürümdesiniz (v{v})".
 - `updateAutoDownload` varsayılanı artık **açık**; kurulum yine kullanıcı onayıyla. Menüden denetim aşamaları (denetleniyor → bulundu → indiriyor) pencerede görünür.
 
-## Denetim düzeltmeleri (17.11.2026)
-`NOVA_UPDATE_FEED` yalnız paketlenmemiş uygulamada geçerli.
-
-**Geliştirme kanalında denetim yok (25.11.2026):** `electron/app/update.cjs` `update:check`: kanal `dev` (paketli değil ve NOVA_UPDATE_FEED yok) ise ağ isteği yapmaz, durum `unsupported` olur; eski "son yayınla karşılaştır" ve "yayın sayfasını aç" kaldırıldı. Kurulu (`stable`) uygulama: denetle → bulursa indir (varsayılan otomatik, kurulum kullanıcı onayıyla) → yoksa "güncelsin". `updDevNote` 8 dilde yenilendi. `update:releases` (Sürüm notları sekmesi) kullanıcı tıklamasıyla çalışmaya devam eder.
-
-**Hakkında: son Electron/Chromium/Node.js (25.11.2026):** `update:runtime-latest` (`electron/app/update.cjs`) kurulu uygulamada `https://electronjs.org/headers/index.json` dizininden en yüksek kararlı Electron sürümünü ve onun `chrome`/`node` değerlerini döndürür (6 saat önbellek; 26.11.2026 itibarıyla geliştirme modunda da çalışır, yalnız sürüm bilgisi okunur). `SettingsPage.tsx` Hakkında satırında çalışan sürümün yanına `son: X` ekler (`aboutLatest`, 8 dil). KVKK: yalnız IP gider, kişisel veri yok; Hakkında açılınca tek istek.
-
-
-
-**Otomatik Electron izleyici (26.11.2026):** `.github/workflows/runtime-watch.yml` günde 2 kez (03:37 ve 15:37 UTC) `scripts/runtime-watch.mjs` ile resmî dizinden son kararlı Electron sürümünü okur. package.json geride ise `auto/electron-X` dalında yükseltir, PR açar, `ci-cd.yml` ve `security.yml` (workflow_dispatch) tetiklenir, yeşilse auto-merge. Açık PR (Dependabot) varsa atlar. Chromium ve Node.js ayrı yükseltilemez; Electron ile gelir. Ayar: Actions → "Allow GitHub Actions to create and approve pull requests" açık olmalı.
-
-**macOS/Linux (26.11.2026):** electron-updater `latest-mac.yml` (zip) ve `latest-linux.yml` (AppImage) kullanır. macOS'ta güncelleme için uygulama imzalı olmalı; imzasızsa denetim çalışır ama kurulum başarısız olabilir. .deb kurulumu otomatik güncellenmez.
-
-## Bağımlılık otopilotu (27.11.2026)
-Üç katman, Dependabot (günlük) ve `runtime-watch.yml` (Electron) üzerine biner; çakışmaz: Electron yığını otopilot dışıdır (`.github/dep-autopilot.json` → `ignore`).
-| Parça | Görev |
-|---|---|
-| `dep-autopilot.yml` (pzt 04:17 UTC + elle) | `scripts/dep-update.mjs`: **temizlik** (main'de zaten karşılanmış Dependabot PR'ı ve eski `auto/deps-*` PR'ı kapatılır) → **rapor** (`npm outdated` + `npm audit`; tek "Bağımlılık durumu (otopilot)" issue'su) → **güvenli güncelleme** (patch/minor, tek PR `auto/deps-<yıl>-w<hafta>`) |
-| Doğrulama | `tsc --noEmit` + `npm test` + `npm run build`. Toplu düşerse paketler tek tek denenir, geçmeyen geri alınır ve raporlanır; hiçbiri geçmezse PR açılmaz. Geçerse `ci-cd.yml`+`security.yml` elle tetiklenir ve `gh pr merge --auto --squash` açılır (birleşmeyi zorunlu kontroller belirler) |
-| Major | Otomatik uygulanmaz, issue'da listelenir. Actions → Bağımlılık otopilotu → Run workflow → `major=<paket>`: tek paketlik PR (`auto/deps-major-<paket>`, etiket `major-review`); doğrulama düşerse **taslak** PR, auto-merge yok |
-| `dep-review.yml` (`pull_request`; Dependabot PR'ında yorum yerine iş özeti) | Dependabot/otopilot/Electron PR'larında `package.json` farkını (patch/minor/major, çalışma zamanı mı geliştirme mi) yapışkan yorum olarak yazar, `safe-update` / `major-review` etiketler. `pull_request_target` kullanır ama PR kodunu **çıkış yapmaz, çalıştırmaz** (yalnız API ile `package.json` okur) |
-| Bildirim | Yeni issue ve içerik (parmak izi) değişince issue yorumu e-posta olarak gider; `auto/*` CI hatası zaten `ci-failure-issue.yml` ile issue açar. Bekleyen kalmayınca issue kendiliğinden kapanır |
-- Çalışma zamanı `dependencies` yükselince birleşme `auto-release.yml` → `dep-changelog.mjs` ile sürüm notu ve patch sürüm üretir; yalnız geliştirme araçları sürüm çıkarmaz.
-- Test: `scripts/tests/deps.test.cjs` (sınıflandırma, semver, başlık ayrıştırma). Elle deneme: `node scripts/dep-update.mjs report` (salt okunur).
-- KVKK: yalnız paket adı/sürümü npm kayıt defterine gider; kişisel veri yok. Gerekli ayar: Actions → "Allow GitHub Actions to create and approve pull requests".
-
-## Bağımlılık otopilotu: ayrıntılar (27.11.2026)
-Dependabot (günlük) ve `runtime-watch.yml` (Electron) üzerine biner; çakışmaz: Electron yığını otopilot dışıdır (`.github/dep-autopilot.json` → `ignore`).
-
-- **`dep-autopilot.yml`** (pazartesi 04:17 UTC + elle), `scripts/dep-update.mjs`: temizlik (main'de karşılanmış Dependabot PR'ı ve eski `auto/deps-*` PR'ı kapanır) → rapor (`npm outdated` + `npm audit`; tek "Bağımlılık durumu (otopilot)" issue'su) → güvenli (patch/minor) güncelleme, tek PR `auto/deps-<yıl>-w<hafta>`.
-- **Doğrulama:** `tsc --noEmit` + `npm test` + `npm run build`. Toplu düşerse paketler tek tek denenir, geçmeyen geri alınır ve raporlanır; hiçbiri geçmezse PR açılmaz. Geçerse `ci-cd.yml` + `security.yml` elle tetiklenir ve `gh pr merge --auto --squash` açılır (birleşmeyi zorunlu kontroller belirler).
-- **Major:** otomatik uygulanmaz, issue'da listelenir. Actions → Bağımlılık otopilotu → Run workflow → `major=<paket>`: tek paketlik PR (`auto/deps-major-<paket>`, etiket `major-review`); doğrulama düşerse taslak PR, auto-merge yok.
-- **`dep-review.yml`:** Dependabot/otopilot/Electron PR'larında `package.json` farkını (patch/minor/major, çalışma zamanı mı geliştirme mi) yapışkan yorum olarak yazar, `safe-update` / `major-review` etiketler. `pull_request_target` kullanır ama PR kodunu çıkış yapmaz ve çalıştırmaz (yalnız API ile `package.json` okur).
-- **Bildirim:** yeni issue ve içerik (parmak izi) değişince issue yorumu e-posta olarak gider; `auto/*` CI hatası zaten `ci-failure-issue.yml` ile issue açar. Bekleyen kalmayınca issue kendiliğinden kapanır.
-- GITHUB_TOKEN ile açılan PR `pull_request_target`/`pull_request` iş akışlarını tetiklemez; bu yüzden otopilot PR gövdesine ek olarak `dep-review.mjs` yorumunu kendisi yazar. `dep-review.yml` Dependabot PR'ları için çalışır. gitleaks tam geçmiş taramasında Monaco derlenmiş dosyası yanlış alarmı `.gitleaksignore` ile dar izinlidir (27.11.2026).
 ## Sessiz yerinde güncelleme (06.12.2026)
 `update:download` kullanıcı "İndir ve güncelle"ye basınca `installAfterDownload` kurar; indirme bitince (`ready`, %100) `startInstall` durumu `installing` yapar ve kısa bekleyişten (1,5 sn) sonra `quitAndInstall(true, true)` çağırır: NSIS `/S --updated --force-run` ile sihirbazsız kurar, yeni sürümü açar. Arka plan otomatik indirmesi `ready`de kullanıcı onayını bekler (`update:install` aynı yolu çalıştırır). 45 sn gözcü: uygulama kapanmadıysa `ready`ye döner, yeniden denenebilir; `quitAndInstall` hata verirse `error/failed`. Kaydedilmemiş sekmeler oturum taslağından (`persistSession`) geri gelir. Sınır: kurulum makine başınaysa Windows yine UAC isteyebilir; gerçek paketli doğrulama yeni bir yayın gerektirir. Test: `scripts/tests/update.test.cjs`.
 
@@ -95,8 +60,9 @@ Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mant
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[ci-cd]] · [[release]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[ci-cd]]
 - **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
+- **Ayrıntı notları:** [[updates-gecmis]]
 - **Denetleyen testler:** `update.test.cjs`, `whats-new.test.cjs`
-- **İzlediği kod:** `electron/app/update.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `electron/app/update.cjs`, `src/components/UpdateDialog.tsx`, `src/services/updateService.ts`, `src/services/useBackgroundUpdates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-12#06.12.2026 — Sessiz yerinde güncelleme|06.12.2026 — Sessiz yerinde güncelleme]] · [[karar-2026-12#06.12.2026 — Güncelleme sonrası Yenilikler karşılaması|06.12.2026 — Güncelleme sonrası Yenilikler karşılaması]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]]
 - **Son sürümler (tahmini):** [[v1.29.1]] · [[v1.26.2]] · [[v1.20.1]]
 - **Harita:** [[MAP]]
