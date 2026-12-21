@@ -35,6 +35,7 @@ type: aksiyon
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
 - **Denetleyen testler:** `http-client.test.cjs`
 - **İzlediği kod:** `electron/dev/http-client.cjs`, `src/services/httpClient.ts`, `src/services/httpFile.ts`, `src/components/MermaidBlock.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[debugging]] (kod ×1)
 - **İlgili kararlar (tahmini):** [[DECISIONS#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmes…]]
 - **Son sürümler (tahmini):** [[v1.28.0]] · [[v1.25.1]] · [[v1.15.0]]
 - **Harita:** [[MAP]]

@@ -81,7 +81,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kasa sağlığı (Obsidian notları)
 - Kabul listesi inceleyeni: agent 16 (agent incelemesi kurucu onayı yerine geçmez; kurucu gözden geçirince kayda `by: "kurucu"` yaz)
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/obsidian|obsidian]] 16 KB
+- Yaklaşan (≥ 16 KB): [[actions/obsidian|obsidian]] 17 KB
 - Diğer büyük notlar: `docs/brain/KOD-HARITASI.md` 68 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
