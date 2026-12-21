@@ -207,7 +207,7 @@
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
 | `src/components/PortsPanel.tsx` | 152 |
-| `src/components/Preview.tsx` | 372 |
+| `src/components/Preview.tsx` | 385 |
 | `src/components/ProblemsPanel.tsx` | 87 |
 | `src/components/PtyView.tsx` | 152 |
 | `src/components/RailSection.tsx` | 51 |
@@ -296,6 +296,7 @@
 | `src/services/mcpStore.ts` | 32 |
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
+| `src/services/mdExport.ts` | 62 |
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/newProject.ts` | 3 |
 | `src/services/notebook.ts` | 128 |
@@ -373,7 +374,7 @@
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
-| `src/i18n/uiTextTheme.ts` | 1457 |
+| `src/i18n/uiTextTheme.ts` | 1460 |
 
 ### Betikler
 | Dosya | Satır |
@@ -524,6 +525,7 @@
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 386 |
+| `scripts/tests/md-export.test.cjs` | 28 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 119 |
@@ -639,7 +641,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1459 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1460 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 142 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

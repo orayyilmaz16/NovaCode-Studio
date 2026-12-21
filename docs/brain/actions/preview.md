@@ -3,8 +3,8 @@ action: preview
 purpose: HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
-watches: [src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts]
-enforcedBy: [scripts/tests/preview-csp.test.cjs]
+watches: [src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts]
+enforcedBy: [scripts/tests/md-export.test.cjs, scripts/tests/preview-csp.test.cjs]
 triggers: ["önizleme", "preview", "localhost", "F5", "çalıştır", "iframe", "sandbox"]
 type: aksiyon
 ---
@@ -36,9 +36,15 @@ Bağlantı açma yalnız gerçek tıklamadan (`isTrusted`), 1,5 sn hız sınırl
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[settings]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Denetleyen testler:** `preview-csp.test.cjs`
-- **İzlediği kod:** `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `md-export.test.cjs`, `preview-csp.test.cjs`
+- **İzlediği kod:** `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Son devir notları:** [[20261221-154033-md-html-aktar-7187|21.12.2026 · md-html-aktar]]
 - **İlgili kararlar (tahmini):** [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
 - **Son sürümler (tahmini):** [[v1.23.0]] · [[v1.17.0]] · [[v1.5.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Markdown'ı HTML olarak dışa aktar (21.12.2026)
+- **Ne:** Markdown önizlemesinin araç çubuğundaki indir düğmesi, çizilmiş önizleme DOM'unu kopyalar (Mermaid SVG dahil), `https` bağlantı düğmelerini gerçek `<a>`'ya çevirir, DOMPurify ile temizler ve **betiksiz, CSP'li (`default-src 'none'; style-src 'unsafe-inline'; img-src data:`) tek dosya HTML** olarak indirir (Blob; yeni IPC ve yeni bağımlılık yok, DOMPurify tembel yüklenir). PDF için tarayıcıdaki "Yazdır → PDF" kullanılır (yazdırma biçimi dahil).
+- **Güvenlik:** `EXPORT_PURIFY` betik, çerçeve, form, düğme, `foreignObject`, `base/meta`, `class/style/id` atar; yalnız `https` ve `data:image` bağlantısı kalır. Gerçek DOM ile sınandı (jsdom, proje dışı geçici kurulum): betik, olay işleyicisi, `javascript:` ve `data:text/html` bağlantısı temizlendi. Uzak `https` görseli kalsa da CSP `img-src data:` yüklemeyi engeller; önizleme zaten görsel çizmez.
+- **KVKK:** veri = kullanıcının kendi Markdown dosyası; amaç = dışa aktarma; hukuki sebep = kullanıcının açık eylemi; hiçbir yere gönderilmez, uygulama saklamaz (dosyayı kullanıcı kaydeder). Test: `md-export.test.cjs`.
