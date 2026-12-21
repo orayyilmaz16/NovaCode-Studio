@@ -11,6 +11,8 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261221-200605-release-provenans-dogrulandi-92f4|21.12.2026 · release-provenans-dogrulandi]] → [[docs/brain/actions/audit|audit]]
+- [[20261221-200122-md-koruma-ve-baglanti-0f0c|21.12.2026 · md-koruma-ve-baglanti]] → [[obsidian]]
 - [[20261221-193840-e2e-live-betigi-6494|21.12.2026 · e2e-live-betigi]] → [[qa-automation]]
 - [[20261221-191702-gercek-uygulama-e2e-ve-app-bolme-cf72|21.12.2026 · gercek-uygulama-e2e-ve-app-bolme]] → [[preview]]
 - [[20261221-185939-cizelge-son-cubuk-ve-arayuz-dogrulama-0b96|21.12.2026 · cizelge-son-cubuk-ve-arayuz-dogrulama]] → [[agent-board]]
@@ -40,7 +42,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261221-123940-ssh2-v2-78a8|21.12.2026 · ssh2-v2]] → [[remote-ssh]]
 - [[20261221-091838-devcontainer-dockerfile-baslangic-bf2e|21.12.2026 · devcontainer-dockerfile-baslangic]] → [[devcontainer]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
-- [[20261221-083048-dockerfile-ve-ajan-gecmisi-4794|21.12.2026 · dockerfile-ve-ajan-gecmisi]] → [[devcontainer]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]
 - [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]] → [[doc-sync]]
 - [[20261220-094515-obsidian-canli-tuvaller-cf84|20.12.2026 · obsidian-canli-tuvaller]] → [[obsidian]]

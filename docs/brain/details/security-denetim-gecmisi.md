@@ -30,6 +30,8 @@ Graphify, repoya kurulu bir **GitHub App'i** (`graphify-labs[bot]`); uygulamanı
 - **Kural:** private repoya veya gerçek kişisel veri içeren dosyaya App izni verilmez; App izinleri yalnız bu repo ve en az gerekli (PR okuma + yorum/check yazma). Gizli bir değer yanlışlıkla commit edilirse önce anahtar yenilenir. Copilot incelemesi kota dolunca atlanır (hata değil); Graphify incelemesi geçerli kalır. Bu bir inceleme yardımıdır, insan onayının yerine geçmez.
 - `PRIVACY.md` değişmez: o metin uygulamanın veri akışını anlatır, geliştirme aracı değil.
 
+İlgili: [[docs/brain/actions/audit|audit]] · [[docs/brain/actions/ci-cd|ci-cd]]
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

@@ -26,3 +26,5 @@ Keşif testi süreli ve amaçlıdır. Her oturumun bir charter'ı (görevi) vard
 | CH-003 | planlandı | area:security | Ajan araçlarının sınırları, `.git/` ve gizli dosyalar | S-05, S-06, S-25 | — | — |
 | CH-004 | planlandı | area:ui | Gezgin ve paneller klavye ile | U-01, U-03, B-15 | — | — |
 | CH-005 | planlandı | area:i18n | 8 dil, RTL düzen, sabit metinler | I-01, I-02, I-03 | — | — |
+
+İlgili: [[docs/brain/actions/qa-automation|qa-automation]] · [[docs/brain/actions/qa-agile|qa-agile]] · [[docs/brain/actions/testing|testing]]

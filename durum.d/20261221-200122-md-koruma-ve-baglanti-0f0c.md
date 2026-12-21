@@ -1,0 +1,1 @@
+- 21.12.2026: Kasa: vault:links bloğuna elle yazılan bölümler artık silinmez (keepForeign, test + gerçek not üzerinde sınandı). 15 nota anlamlı İlgili bağları eklendi (bağlantı 1863→1903, zayıf not ≤8: 31→23; kalanlar çoğunlukla wiki sayfaları: GitHub Wiki'ye aynalandığı için [[ ]] eklenmedi). PR şablonuna bilerek dokunulmadı. <!-- alan: obsidian -->

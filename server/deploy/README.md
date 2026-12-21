@@ -53,4 +53,4 @@ Bulut sağlayıcıda (Hetzner/AWS/DigitalOcean/Azure…): firewall / security gr
 - **Sürekli grafik istersen (isteğe bağlı):** Prometheus/Grafana'da `/metrics`'i `bearer_token_file` ile çek; ayrı kurulum gerekir, pakete dahil değil.
 - **Alarm eşikleri (`status.sh`):** bağlantı/oda kapasitenin %80'i, bellek 400 MB (limit 512), sunucu hatası > 0, başarısız kimlik denemesi ≥ 50 (saldırı işareti), sertifika < 14 gün.
 
-İlgili: [[docs/brain/actions/sync-deploy|sync-deploy]] · [[docs/brain/actions/security-kvkk|security-kvkk]] · [[docs/brain/actions/monitoring|monitoring]] · [[docs/brain/BRAIN|BRAIN]]
+İlgili: [[docs/brain/actions/sync-deploy|sync-deploy]] · [[docs/brain/actions/security-kvkk|security-kvkk]] · [[docs/brain/actions/monitoring|monitoring]] · [[docs/brain/BRAIN|BRAIN]] · [[docs/brain/actions/ci-cd|ci-cd]] · [[docs/brain/actions/release|release]]

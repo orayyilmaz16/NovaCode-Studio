@@ -29,6 +29,8 @@ Her kategori özellik başına bölmelere ayrılır: şemada `group` (i18n anaht
 - **Ölçüm (28.11.2026):** üretim derlemesi (bileşen adları korunmuş), Edge CDP, React DevTools kancası; 16 adımlık `fontSize` sürüklemesi. App çizimi **16 → 0**; EditorArea 0 → 0 (ayar Monaco'ya yan etki olarak uygulanır). Ham toplam çizim 6294 → 6230: maliyetin büyük kısmı ayar modalının satırlarından gelir (`Row`, `Control`, `Toggle`). Yöntem: [[testing]] → *Render sayımı*.
 - **Açık kalan (#169 kabul kriteri):** `SettingsPage` satırları (en büyük kalem: modal her ayar değişiminde tüm satırları yeniden çizer) ve `useSettings()` kullanan `FileTree`, `Terminal`, `GitPanel`, `AIAssistant`, `ExtensionsPanel`, `CompletionMenu`.
 
+İlgili: [[docs/brain/actions/ui-design|ui-design]] · [[docs/brain/actions/i18n|i18n]]
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

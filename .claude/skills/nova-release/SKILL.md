@@ -43,4 +43,4 @@ Stop hook, belge tamamsa `node scripts/release.mjs prepare` çalıştırır → 
 - `VERSIONS.md`, `LOG.md`, `STATE.md` ve `CLAUDE.md`/`AGENT.md` içindeki `<!-- version/release:start -->` blokları otomatiktir; elle yazma.
 - Belgeler Türkçe, commit mesajları İngilizce; sürüm notu TR + EN birlikte.
 
-İlgili: [[docs/brain/actions/versioning|versioning]] · [[docs/brain/actions/release|release]] · [[docs/brain/actions/ci-cd|ci-cd]]
+İlgili: [[docs/brain/actions/versioning|versioning]] · [[docs/brain/actions/release|release]] · [[docs/brain/actions/ci-cd|ci-cd]] · [[docs/brain/actions/updates|updates]] · [[docs/brain/actions/wiki|wiki]] · [[docs/brain/actions/testing|testing]]

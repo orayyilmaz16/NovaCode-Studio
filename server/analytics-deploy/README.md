@@ -42,4 +42,4 @@ Uygulamadan gelen **kimliksiz, günlük toplu sayaçları** toplar. IP, kullanı
 | 80/tcp | Let's Encrypt doğrulaması ve HTTPS yönlendirme |
 | 22/tcp | SSH (mümkünse yalnız kendi IP'n) |
 
-İlgili: [[docs/brain/actions/analytics|analytics]] · [[docs/brain/actions/security-kvkk|security-kvkk]] · [[docs/brain/actions/sync-deploy|sync-deploy]] · [[docs/brain/BRAIN|BRAIN]]
+İlgili: [[docs/brain/actions/analytics|analytics]] · [[docs/brain/actions/security-kvkk|security-kvkk]] · [[docs/brain/actions/sync-deploy|sync-deploy]] · [[docs/brain/BRAIN|BRAIN]] · [[docs/brain/actions/monitoring|monitoring]] · [[docs/brain/actions/audit|audit]]
