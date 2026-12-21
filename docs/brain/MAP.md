@@ -56,5 +56,7 @@ Grafik görünümünde süzgeç kutusuna yapıştır (renkler türe göre kalır
 - Sürüm notları hariç (sade grafik): `-path:release-notes -path:changelog.d -path:docs/brain/decisions`
 - Devir notları ve aksiyonlar: `path:durum.d OR [type:aksiyon]`
 - Rehberler (mimari, sözlük): `[type:rehber] OR file:BRAIN OR file:MAP`
+- Aksiyon ağı (yalnız aksiyonlar, komşu bağlarıyla): `[type:aksiyon]`
+- Sürüm hattı: `path:release-notes OR file:VERSIONS OR file:SURUM-HARITASI`
 - Karar günlüğü: `[type:karar] OR file:DECISIONS`
 - Güvenlik ve gizlilik: `[type:aksiyon] path:docs/brain/actions/security OR file:SECURITY OR file:PRIVACY`

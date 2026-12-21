@@ -29,6 +29,7 @@ Panoda istem, yanıt veya dosya İÇERİĞİ yoktur; yalnız etiket, durum, adı
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
 - **Denetleyen testler:** `agent-board.test.cjs`, `run-history.test.cjs`
 - **İzlediği kod:** `electron/ai/run-board.cjs`, `electron/ai/run-history.cjs`, `electron/ai/ai.cjs`, `src/components/AgentBoardPane.tsx`, `src/services/agentRuns.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[docs/brain/actions/ai-assistant|ai-assistant]] (kod ×3)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — PR çakışmaları için `sync main` (dosya başına otomatik çözüm)|11.12.2026 — PR çakışmaları için `sync:main` (dosya baş…]] · [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]]
 - **Son sürümler (tahmini):** [[v1.30.0]]
 - **Harita:** [[MAP]]

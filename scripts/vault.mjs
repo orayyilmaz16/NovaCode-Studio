@@ -366,6 +366,12 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     }
     const openBy = new Map();
     for (const o of open) for (const n of o.areas) push(openBy, n, o, 5);
+    // son devir notları: yalnız açıkça `<!-- alan: ad -->` ile işaretli notlar (tahmin yok), en yeni önce; kapalı işler de aksiyona bağlanır
+    const notesBy = new Map();
+    for (const f of durumFiles) {
+      const m = /<!--\s*alan:\s*([^>]*?)\s*-->/.exec(cur(f));
+      for (const n of m ? m[1].split(/[,\s]+/).filter((x) => names.has(x)) : []) push(notesBy, n, f, 3);
+    }
     // kararlar: canlı günlük + aylık arşivler, en yeni önce; bağlantı başlığa (Obsidian başlık bağlantısı)
     const isEntry = (e) => /^## .*(\d{2}\.\d{2}\.\d{4}|\d{4}-\d{2}-\d{2})/.test(e.split("\n")[0]);
     const decList = [];
@@ -390,7 +396,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     const relAreas = relFiles.map((f) => rMatch(relTitles(f)));
     const relBy = new Map();
     relFiles.forEach((f, i) => { for (const n of relAreas[i]) push(relBy, n, f, 3); });
-    return { open, openBy, decList, decAreas, decBy, decLink, relFiles, relAreas, relBy, heading, anchor };
+    return { open, openBy, notesBy, decList, decAreas, decBy, decLink, relFiles, relAreas, relBy, heading, anchor };
   })();
   // sürüm → aksiyon haritası (üretilen dosya; kamuya açık sürüm notlarına dokunmaz)
   {
@@ -433,6 +439,8 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     edit(d.file, (t) => upsertBlock(ensureType(t, "ayrinti"), "vault:links", lines.join("\n")));
   }
 
+  // ---- komşu aksiyonlar: aynı kodu ya da aynı testi paylaşan aksiyonlar (gerçek ön yazı verisinden, tahmin yok)
+  const neighbours = neighbourActions(actions);
   // ---- aksiyon blokları: reads/writes → bağlantı, wiki sayfaları
   for (const a of actions) {
     const refs = (list) => list.map((n) => { const f = byName(n); if (!f) broken.push(`${a.file}: ${a.reads.includes(n) ? "reads" : "writes"} içindeki '${n}' bir nota çözülmüyor`); return f ? wl(f, n) : null; }).filter(Boolean);
@@ -453,8 +461,12 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     for (const t of a.enforcedBy) if (!exists(t)) broken.push(`${a.file}: enforcedBy içindeki '${t}' yok (test taşındı/silindi mi?)`);
     if (a.enforcedBy.length) lines.push(`- **Denetleyen testler:** ${a.enforcedBy.map((t) => `\`${t.replace(/^scripts\/tests\//, "")}\``).join(", ")}`);
     if (a.watches.length) lines.push(`- **İzlediği kod:** ${a.watches.map((w) => `\`${w}\``).join(", ")} (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)`);
+    const nb = neighbours.get(a.name) || [];
+    if (nb.length) lines.push(`- **Komşu aksiyonlar:** ${nb.map((n) => `${actLink(n.name)} (${n.why})`).join(" · ")}`);
     const ctxOpen = ctx.openBy.get(a.name) || [];
     if (ctxOpen.length) lines.push(`- **Açık işler:** ${ctxOpen.map((o) => `${wl(o.file, o.label)}: ${o.text.length > 90 ? o.text.slice(0, 89) + "…" : o.text}`).join(" · ")}`);
+    const recent = (ctx.notesBy.get(a.name) || []).filter((f) => !ctxOpen.some((o) => o.file === f));
+    if (recent.length) lines.push(`- **Son devir notları:** ${recent.map((f) => wl(f, `${stampDate(basename(f))} · ${slugOf(basename(f))}`)).join(" · ")}`);
     const ctxDec = ctx.decBy.get(a.name) || [];
     if (ctxDec.length) lines.push(`- **İlgili kararlar (tahmini):** ${ctxDec.map((x) => ctx.decLink(x)).join(" · ")}`);
     const ctxRel = ctx.relBy.get(a.name) || [];
@@ -625,6 +637,8 @@ export const GRAPH_VIEWS = [
   ["Sürüm notları hariç (sade grafik)", "-path:release-notes -path:changelog.d -path:docs/brain/decisions"],
   ["Devir notları ve aksiyonlar", "path:durum.d OR [type:aksiyon]"],
   ["Rehberler (mimari, sözlük)", "[type:rehber] OR file:BRAIN OR file:MAP"],
+  ["Aksiyon ağı (yalnız aksiyonlar, komşu bağlarıyla)", "[type:aksiyon]"],
+  ["Sürüm hattı", "path:release-notes OR file:VERSIONS OR file:SURUM-HARITASI"],
   ["Karar günlüğü", "[type:karar] OR file:DECISIONS"],
   ["Güvenlik ve gizlilik", "[type:aksiyon] path:docs/brain/actions/security OR file:SECURITY OR file:PRIVACY"],
 ];
@@ -900,6 +914,34 @@ export function health(root = ROOT, files = listNotes(root), now = new Date()) {
 }
 
 /** Aksiyon ön yazıları (bir kez okunur): [{ name, file, fm }] */
+/**
+ * Komşu aksiyonlar: iki aksiyon aynı `watches` yolunu (ya da biri diğerinin klasörünü) ya da aynı `enforcedBy` testini
+ * paylaşıyorsa birbirine bağlanır. Çok aksiyonda geçen ortak test/kod (kapsam kapıları gibi) ayırt edici değildir, sayılmaz.
+ * Dönen: ad → [{ name, why, score }] (en çok 4, ağırlığa göre).
+ */
+export function neighbourActions(actions, { common = 6, limit = 4 } = {}) {
+  const under = (dir, p) => dir.endsWith("/") && p.startsWith(dir) && p !== dir;
+  const spread = (key) => { const m = new Map(); for (const a of actions) for (const x of new Set(a[key] || [])) m.set(x, (m.get(x) || 0) + 1); return m; };
+  const wSpread = spread("watches");
+  const tSpread = spread("enforcedBy");
+  const res = new Map();
+  for (const a of actions) {
+    const list = [];
+    for (const b of actions) {
+      if (b === a) continue;
+      const tests = (a.enforcedBy || []).filter((t) => (b.enforcedBy || []).includes(t) && (tSpread.get(t) || 0) <= common);
+      const code = (a.watches || []).filter((w) => (wSpread.get(w) || 0) <= common && (b.watches || []).some((v) => v === w || under(v, w) || under(w, v)));
+      const score = tests.length * 2 + code.length;
+      if (!score) continue;
+      const why = [code.length ? `kod ×${code.length}` : "", tests.length ? `test ×${tests.length}` : ""].filter(Boolean).join(", ");
+      list.push({ name: b.name, why, score });
+    }
+    list.sort((x, y) => y.score - x.score || x.name.localeCompare(y.name));
+    if (list.length) res.set(a.name, list.slice(0, limit));
+  }
+  return res;
+}
+
 function actionMeta(root, files) {
   return files.filter((f) => /^docs\/brain\/actions\/[^/]+\.md$/.test(f)).map((f) => {
     let fm = {};

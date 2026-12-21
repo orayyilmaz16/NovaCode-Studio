@@ -63,6 +63,7 @@ Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mant
 - **Ayrıntı notları:** [[updates-gecmis]]
 - **Denetleyen testler:** `update.test.cjs`, `whats-new.test.cjs`
 - **İzlediği kod:** `electron/app/update.cjs`, `src/components/UpdateDialog.tsx`, `src/services/updateService.ts`, `src/services/useBackgroundUpdates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Son devir notları:** [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-12#06.12.2026 — Sessiz yerinde güncelleme|06.12.2026 — Sessiz yerinde güncelleme]] · [[karar-2026-12#06.12.2026 — Güncelleme sonrası Yenilikler karşılaması|06.12.2026 — Güncelleme sonrası Yenilikler karşılaması]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]]
 - **Son sürümler (tahmini):** [[v1.31.1]] · [[v1.29.1]] · [[v1.26.2]]
 - **Harita:** [[MAP]]

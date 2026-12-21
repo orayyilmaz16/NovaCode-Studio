@@ -382,7 +382,26 @@ const root = path.join(__dirname, '..', '..');
     // KOD-HARITASI: test → aksiyon tablosu (gerçek depo)
     const km = fs.readFileSync(path.join(root, 'docs/brain/KOD-HARITASI.md'), 'utf8');
     ok(/## Test → aksiyon/.test(km) && /\| `vault\.test\.cjs` \| \[\[obsidian\]\]/.test(km), 'KOD-HARITASI: test → aksiyon tablosu');
+    const pf = fs.readFileSync(path.join(root, 'docs/brain/actions/performance.md'), 'utf8');
+    ok(/\*\*Komşu aksiyonlar:\*\*/.test(fs.readFileSync(path.join(root, 'docs/brain/actions/obsidian.md'), 'utf8')) && /\*\*Son devir notları:\*\*/.test(pf), 'gerçek depo: aksiyonlarda komşu aksiyonlar ve son devir notları bloğu');
     fs.rmSync(d, { recursive: true, force: true });
+  }
+
+  // ---- komşu aksiyonlar: ortak kod/test bağı, çok paylaşılan (kapsam kapısı gibi) ortaklar sayılmaz
+  {
+    const A = (name, watches, enforcedBy) => ({ name, watches, enforcedBy });
+    const acts = [
+      A('a', ['src/x.ts', 'electron/z/'], ['t1.test.cjs', 'gate.test.cjs']),
+      A('b', ['src/x.ts'], ['gate.test.cjs']),
+      A('c', ['electron/z/k.cjs'], ['t1.test.cjs', 'gate.test.cjs']),
+      A('d', ['src/y.ts'], ['gate.test.cjs']),
+    ];
+    const n = V.neighbourActions(acts, { common: 3 });
+    const names = (k) => (n.get(k) || []).map((x) => x.name);
+    ok(names('a').join() === 'c,b', 'komşu: ortak test + klasör altı kod en yüksek ağırlık', names('a').join());
+    ok(names('b').join() === 'a', 'komşu: aynı dosyayı izleyen bağlanır, ortak kapı testi sayılmaz', names('b').join());
+    ok(!n.has('d') && !names('a').includes('d'), 'komşu: yalnız çok paylaşılan kapı testini paylaşan aksiyon bağlanmaz');
+    ok(V.neighbourActions(acts, { common: 3, limit: 1 }).get('a').length === 1, 'komşu: sınır uygulanır');
   }
 
 console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm kasa testleri geçti');

@@ -62,6 +62,7 @@ Sağlık raporu, duman testi, QA kapıları ve statik denetim temel çizgisini *
 - **Yazar:** [[qa-agile]] · [[SMOKE]] · [[DECISIONS]] · [[AGENT]] · [[CHANGELOG]]
 - **Denetleyen testler:** `triage.test.cjs`, `crashlog.test.cjs`
 - **İzlediği kod:** `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]
