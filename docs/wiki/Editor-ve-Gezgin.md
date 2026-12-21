@@ -31,6 +31,7 @@ Karşılama sayfasında **Senin için** bölümü vardır: kullanımına göre s
 | Satıra git | `Ctrl+G` |
 | Snippet | `$` |
 | Projede ara ve değiştir | `Ctrl+Shift+F` |
+| Projedeki TODO ve FIXME satırları | Komut paleti → "TODO ve FIXME ara" |
 
 **Akıllı arama** üç moddadır: Tam, Akıllı ve AI. Akıllı mod terim genişletme (Türkçe→İngilizce, eş anlamlılar) ve ilgi sıralaması yapar. AI modu yalnız sorgu metnini yerel modele gönderir; dosya adları ve içerik modele gitmez.
 

@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261221-143522-todo-ara-74e8|feat · TODO ve FIXME ara]] → [[search-palette]] · [[terminal]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

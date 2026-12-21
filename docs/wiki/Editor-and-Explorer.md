@@ -30,6 +30,7 @@ The welcome page shows a **For you** section: three suggestion cards ranked by h
 | Go to line | `Ctrl+G` |
 | Snippet | `$` |
 | Search and replace in project | `Ctrl+Shift+F` |
+| TODO and FIXME lines in the project | Command palette → "Find TODO and FIXME" |
 
 **Smart search** has three modes: Full, Smart and AI. Smart expands terms (Turkish→English, synonyms) and ranks by relevance. AI mode sends only the query text to the local model; file names and contents are not sent.
 

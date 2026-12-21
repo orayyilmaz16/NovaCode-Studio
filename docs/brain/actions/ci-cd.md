@@ -97,7 +97,7 @@ Tarihli denetim, PR #66 inceleme ve masaüstü derleme güvenilirliği düzeltme
 - **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`
 - **İzlediği kod:** `.github/workflows/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[obsidian]] (kod ×1) · [[wiki]] (kod ×1)
-- **Son devir notları:** [[20261216-132008-semgrep-pr-inceleme-a4e5|16.12.2026 · semgrep-pr-inceleme]] · [[20261216-125437-codeql-render-bench-ddab|16.12.2026 · codeql-render-bench]] · [[20261216-124244-renderer-olcum-2173|16.12.2026 · renderer-olcum]]
+- **Son devir notları:** [[20261216-132008-semgrep-pr-inceleme-a4e5|16.12.2026 · semgrep-pr-inceleme]] · [[20261216-125437-codeql-render-bench-ddab|16.12.2026 · codeql-render-bench]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]]
 - **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.24.0]] · [[v1.17.2]]
 - **Harita:** [[MAP]]

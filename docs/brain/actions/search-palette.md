@@ -3,8 +3,8 @@ action: search-palette
 purpose: Komut paleti (Ctrl+P / >), proje araması, satıra git
 reads: [CLAUDE, PROJECT, STATE, i18n, settings]
 writes: [CHANGELOG, STATE]
-watches: [src/components/CommandPalette.tsx, electron/workspace/search.cjs, src/components/SearchPanel.tsx, src/services/searchSmart.ts, src/services/recentFiles.ts]
-enforcedBy: [scripts/tests/search-panel.test.cjs, scripts/tests/search-redos.test.cjs, scripts/tests/search-smart.test.cjs, scripts/tests/replace.test.cjs, scripts/tests/recent-files.test.cjs]
+watches: [src/services/todoSearch.ts, src/components/CommandPalette.tsx, electron/workspace/search.cjs, src/components/SearchPanel.tsx, src/services/searchSmart.ts, src/services/recentFiles.ts]
+enforcedBy: [scripts/tests/todo-search.test.cjs, scripts/tests/search-panel.test.cjs, scripts/tests/search-redos.test.cjs, scripts/tests/search-smart.test.cjs, scripts/tests/replace.test.cjs, scripts/tests/recent-files.test.cjs]
 triggers: ["palet", "komut paleti", "ara", "arama", "ctrl+p", "satıra git", "hızlı aç"]
 type: aksiyon
 ---
@@ -72,9 +72,10 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Kisayollar]] · [[Shortcuts]]
-- **Denetleyen testler:** `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`
-- **İzlediği kod:** `src/components/CommandPalette.tsx`, `electron/workspace/search.cjs`, `src/components/SearchPanel.tsx`, `src/services/searchSmart.ts`, `src/services/recentFiles.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`
+- **İzlediği kod:** `src/services/todoSearch.ts`, `src/components/CommandPalette.tsx`, `electron/workspace/search.cjs`, `src/components/SearchPanel.tsx`, `src/services/searchSmart.ts`, `src/services/recentFiles.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi.
+- **Son devir notları:** [[20261221-143523-todo-ara-4dfb|21.12.2026 · todo-ara]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açılış sözlüğü bölünmesinin ertelenmesi|15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açı…]] · [[karar-2026-12#04.12.2026 — Ayar araması yeniden yazıldı|04.12.2026 — Ayar araması yeniden yazıldı]] · [[karar-2026-12#04.12.2026 — Ayar arama çubuğu küçük hap biçimine alındı|04.12.2026 — Ayar arama çubuğu küçük hap biçimine alındı]] · [[karar-2026-12#04.12.2026 — Gezgin ve Arama yerel akıllı özellikler, AI öneri yok|04.12.2026 — Gezgin ve Arama: yerel akıllı özellikler, …]] · [[karar-2026-12#04.12.2026 — AI arama yalnız yerel model, yalnız sorgu metni|04.12.2026 — AI arama: yalnız yerel model, yalnız sorgu…]]
 - **Son sürümler (tahmini):** [[v1.30.4]] · [[v1.27.0]] · [[v1.21.0]]
 - **Harita:** [[MAP]]
@@ -84,3 +85,7 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 - **Ne:** komut paleti **boş sorguda** son açılan dosyaları öne alır (sorgu yazılınca puanlama aynı). Dosya açan her yol (`handleSelectFile`) kaydeder; saf çekirdek `src/services/recentFiles.ts` (`pushPath`, `orderByRecent`), test `recent-files.test.cjs`.
 - **KVKK:** veri = açılan dosyanın yolu; amaç = kolay erişim; hukuki sebep = kullanıcının kendi cihazında işlenen yerel tercih (aktarım yok); yer = yalnız yerel tarayıcı deposu (`nova.recentFiles`); saklama = en çok 30 yol, depo silinince ya da `clearRecent` ile gider; yurt dışı aktarım yok, analitiğe/AI'a gitmez.
 - **Çizim ölçümü:** palet satırlarının `memo`'lanması da denendi ve geri alındı (satırlar yeniden kuruluyor, yeniden çizilmiyor): [[performance-olcumler]].
+
+## TODO ve FIXME ara (21.12.2026)
+- **Ne:** komut paleti ve Dosya menüsünde "TODO ve FIXME ara": proje aramasını hazır `\b(TODO|FIXME|HACK|XXX)\b` düzenli ifadesiyle açar (yeni panel yok). `src/services/todoSearch.ts` sorguyu ve tohum sayacını verir; `SearchPanel` `seed` özelliğiyle tam modda, büyük/küçük harf duyarlı, tam kelime kapalı uygular. Klasör açık değilse çalışmaz. Test: `todo-search.test.cjs`.
+- **KVKK:** yeni veri yok; arama yalnız yerel dosyalarda yapılır, hiçbir yere gönderilmez.

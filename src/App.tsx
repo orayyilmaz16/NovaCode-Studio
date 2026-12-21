@@ -96,6 +96,7 @@ import { LayoutMenu } from './components/LayoutMenu';
 import { ResizeHandle, clamp, loadStoredNumber, saveStoredNumber } from './components/ResizeHandle';
 import { usePanelSizes } from './services/usePanelSizes';
 import { usePanelState } from './services/usePanelState';
+import { nextTodoSeed, type SearchSeed } from './services/todoSearch';
 import { splitInto, moveToGroup, removeFromGroup, selectInGroup, focusGroup, normalizeSplit, neighborIn, otherGroup, activeOf, type SplitState, type GroupId, type SplitDir } from './services/splitLayout';
 import { getBindings, getOverrides, subscribeBindings, commandForEvent, comboFromEvent, shadowedEditorDefaults, remapShortcutLabel, getCommand } from './services/keybindings';
 import { t, getUiLang } from './i18n/uiText';
@@ -250,6 +251,7 @@ export function App() {
   const [isLoadingProject, setIsLoadingProject] = useState(false);
 
   // Sürüklenebilir panel boyutları (tercihler tarayıcıda saklanır)
+  const [searchSeed, setSearchSeed] = useState<SearchSeed | null>(null);
   const { sidebarWidth, setSidebarWidth, terminalHeight, setTerminalHeight, previewWidth, setPreviewWidth, aiWidth, setAiWidth } = usePanelSizes(); // src/services/usePanelSizes.ts
   // Pencere genişliği ve pencereli görünüm: useWindowLayout (src/services/useWindowLayout.ts)
   const { vw, windowed } = useWindowLayout();
@@ -1681,6 +1683,7 @@ export function App() {
     openSettings: () => { recordHabit('settings'); setShowLanding(false); setShowSettings(true); },
     openTimeline: () => setDevDlg('timeline'),
     openSnippets: () => setDevDlg('snippets'),
+    findTodos: () => { if (!rootRef.current) return; setSearchSeed(nextTodoSeed); pickSidebarForce('search'); },
   };
   const liveActions = useRef(actions);
   liveActions.current = actions;
@@ -2178,7 +2181,7 @@ export function App() {
               )}
               {activeSidebarTab === 'search' && (
                 <div key="search" className="animate-sidebar-in h-full">
-                  <LazyPanel><SearchPanel hasFolder={!!currentRootPath} rootPath={currentRootPath} onOpenResult={(p, line) => void openFileAt(p, line)} dirtyPaths={openFiles.filter((f) => f.isModified && f.path).map((f) => f.path as string)} /></LazyPanel>
+                  <LazyPanel><SearchPanel hasFolder={!!currentRootPath} rootPath={currentRootPath} seed={searchSeed} onOpenResult={(p, line) => void openFileAt(p, line)} dirtyPaths={openFiles.filter((f) => f.isModified && f.path).map((f) => f.path as string)} /></LazyPanel>
                 </div>
               )}
               {activeSidebarTab === 'git' && (

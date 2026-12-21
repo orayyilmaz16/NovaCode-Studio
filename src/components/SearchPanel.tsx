@@ -6,6 +6,7 @@ import { SidebarSection } from './SidebarSection';
 import type { ReplaceHit, SearchHit, SmartSearchResult } from '../types';
 import { analyzeQuery, buildMatcher, buildTermMatcher, expandTerms, rankResults, suggestRecent, type HintId, type RankedGroup } from '../services/searchSmart';
 import { frecency, loadHistory as loadOpenHistory } from '../services/explorerSmart';
+import type { SearchSeed } from '../services/todoSearch';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 
@@ -16,6 +17,8 @@ interface Props {
   dirtyPaths?: string[];
   /** Açık çalışma klasörü (sık açılan dosyalara göre sıralama için; yalnız yerel). */
   rootPath?: string | null;
+  /** Dışarıdan hazır sorgu (ör. "TODO ve FIXME ara"): `n` değişince uygulanır. */
+  seed?: SearchSeed | null;
 }
 
 type Mode = 'exact' | 'smart' | 'ai';
@@ -69,7 +72,7 @@ const Collapse: React.FC<{ open: boolean; children: React.ReactNode }> = ({ open
   </div>
 );
 
-export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPaths = [], rootPath = null }) => {
+export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPaths = [], rootPath = null, seed = null }) => {
   const [query, setQuery] = useState('');
   const [caseSensitive, setCase] = useState(false);
   const [regex, setRegex] = useState(false);
@@ -98,6 +101,11 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
   const aiBusyRef = useRef(false);
   const seq = useRef(0);
   const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!seed) return;
+    setModeRaw('exact'); setPreview(null); setNote(null); setSmart(null); setAi({ state: 'idle' });
+    setQuery(seed.query); setRegex(seed.regex); setWholeWord(false); setCase(true);
+  }, [seed?.n]); // eslint-disable-line react-hooks/exhaustive-deps
   const setMode = (m: Mode) => {
     setModeRaw(m); setPreview(null); setNote(null); setSmart(null); setAi({ state: 'idle' });
     try { localStorage.setItem(MODE_KEY, m); } catch { /* kota/özel mod */ }
