@@ -126,34 +126,11 @@ import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
 import { createFileMoves } from './services/useFileMoves';
 import { findItem, getAllFiles } from './services/fileTreeUtils';
+import { readText, isSqliteName, remapPath, setNodeContent, customRunCommands, type ReadResult } from './services/appHelpers';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
 import { useSessionPersistence } from './services/useSessionPersistence';
 
-interface ReadResult { ok: boolean; text: string; error: string; reason?: 'large' | 'binary' }
-/** fs:readFile sonucunu (metin veya {success:false,error}) tek biçime çevirir. */
-async function readText(path: string): Promise<ReadResult> {
-  try {
-    const r = await window.electronAPI!.readFile(path);
-    if (typeof r === 'string') return { ok: true, text: r, error: '' };
-    if (r && r.success === false) return { ok: false, text: '', error: r.error, reason: r.error === 'file-too-large' ? 'large' : r.error === 'binary-file' ? 'binary' : undefined };
-    return { ok: false, text: '', error: 'unknown' };
-  } catch (e) {
-    return { ok: false, text: '', error: e instanceof Error ? e.message : String(e) };
-  }
-}
-const isSqliteName = (n: string) => /\.(db|sqlite3?|db3)$/i.test(n);
-const sepOf = (p: string) => (p.includes('\\') ? '\\' : '/');
-/** Yolu (ayırıcı ve büyük/küçük harf farkı gözetmeden) from → to taşır; etkilenmezse aynısını döner (B-10). */
-function remapPath(p: string, from: string, to: string): string {
-  const a = normPath(p);
-  const b = normPath(from);
-  if (a === b) return to;
-  if (a.startsWith(b + '/')) return to + p.slice(from.length).replace(/[\\/]/g, sepOf(to));
-  return p;
-}
-const setNodeContent = (items: FileItem[], id: string, content: string): FileItem[] =>
-  items.map((it) => (it.id === id ? { ...it, content, isModified: false } : it.children ? { ...it, children: setNodeContent(it.children, id, content) } : it));
 const useDebugStatus = () => useSyncExternalStore(subscribeDebug, () => getDebugState().status, () => getDebugState().status);
 // Ayar anahtar grupları (P-13): modül düzeyinde sabit; useSettingsEffect bu dizilere göre yeniden kurulur.
 const LOCAL_HISTORY_KEYS = ['localHistory', 'localHistoryMax'] as const;
@@ -1531,7 +1508,7 @@ export function App() {
     const f = openFiles.find((x) => x.id === activeFileId);
     if (!f?.path) { addLog('warn', t('mnRunNoFile')); setShowBottomTerminal(true); return; }
     const rs = getSettings();
-    const custom = { node: String(rs.runCommandNode || ''), ts: String(rs.runCommandTs || ''), python: String(rs.runCommandPython || ''), go: String(rs.runCommandGo || ''), php: String(rs.runCommandPhp || '') };
+    const custom = customRunCommands(rs);
     const cmd = runCommandFor(f.path, f.language, custom);
     if (!cmd) { addLog('warn', t('mnRunNoRunner')); setShowBottomTerminal(true); return; }
     if (f.isModified && rs.runSaveBefore !== false) void handleSaveFile(f, false);
