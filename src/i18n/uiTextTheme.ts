@@ -1159,6 +1159,9 @@ export const THEME_TEXT = {
   searchCount: {
     tr: "{f} dosyada {n} sonuç", en: "{n} results in {f} files", de: "{n} Treffer in {f} Dateien", ru: "{n} результатов в {f} файлах", ar: "{n} نتيجة في {f} ملفات", es: "{n} resultados en {f} archivos", fr: "{n} résultats dans {f} fichiers", az: "{f} faylda {n} nəticə",
   },
+  searchRemoteLimit: {
+    tr: "Uzak arama: yalnız düz metin; büyük klasörlerde sonuçlar kısmi olabilir", en: "Remote search: plain text only; results may be partial in large folders", de: "Remote-Suche: nur Klartext; in großen Ordnern können Ergebnisse unvollständig sein", ru: "Удалённый поиск: только простой текст; в больших папках результаты могут быть неполными", ar: "البحث عن بُعد: نص عادي فقط؛ قد تكون النتائج جزئية في المجلدات الكبيرة", es: "Búsqueda remota: solo texto plano; en carpetas grandes los resultados pueden ser parciales", fr: "Recherche distante : texte brut uniquement ; résultats possiblement partiels dans les gros dossiers", az: "Uzaq axtarış: yalnız sadə mətn; böyük qovluqlarda nəticələr qismən ola bilər"
+  },
   searchTruncated: {
     tr: "liste kısaltıldı", en: "list truncated", de: "Liste gekürzt", ru: "список сокращён", ar: "تم اختصار القائمة", es: "lista recortada", fr: "liste tronquée", az: "siyahı qısaldıldı",
   },

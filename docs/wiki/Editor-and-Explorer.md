@@ -37,6 +37,8 @@ The welcome page shows a **For you** section: three suggestion cards ranked by h
 
 **Smart search** has three modes: Full, Smart and AI. Smart expands terms (Turkish→English, synonyms) and ranks by relevance. AI mode sends only the query text to the local model; file names and contents are not sent.
 
+- **Search in a remote folder (SSH):** with a remote folder open, Ctrl+Shift+F searches plain text only (regex is off). It runs over SFTP within file, folder, size and time limits; in large folders results may be partial and the panel says so. `.env`, keys, binary files and symlinks are skipped. File contents never leave this machine.
+
 ## Local history
 File versions are kept on this device. You can turn it off in settings; turning it off deletes them.
 

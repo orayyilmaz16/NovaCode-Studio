@@ -383,7 +383,7 @@ ptyModule.register({ getWindow: () => mainWindow, isValidPath: withinWorkspace, 
 ssh.register();
 
 // Arama (Ctrl+P / Ctrl+Shift+F)
-require('./electron/workspace/search.cjs').register({ getRoot: () => workspaceRoot });
+require('./electron/workspace/search.cjs').register({ getRoot: () => workspaceRoot, getSsh: () => ssh });
 
 // Kullanıcı snippet'leri (F-06): çalışma klasörü .nova/snippets.json + genel dosya (userData)
 require('./electron/workspace/snippets.cjs').register({ getRoot: () => workspaceRoot, userDataDir: app.getPath('userData'), isInside: insideWorkspace, fromMain });

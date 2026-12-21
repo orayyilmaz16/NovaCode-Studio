@@ -27,6 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261221-165550-uzak-arama-457f|21.12.2026 · uzak-arama]]: gerçek SSH sunucusunda elle denenmedi. → [[remote-ssh]]
 - [[20261221-161807-sbom-release-f0b2|21.12.2026 · sbom-release]]: imzalama/provenans kurucu kararı, ek izin ister. Gerçek Release koşusunda ilk sürümde gözle doğrulanmalı. → [[docs/brain/actions/audit|audit]]
 - [[20261221-152423-sbom-betigi-ce12|21.12.2026 · sbom-betigi]]: Release'e ek dosya olarak bağlamak ve imzalamak CI değişikliği, kurucu onayıyla ayrı PR. → [[docs/brain/actions/audit|audit]]
 - [[20261221-123940-ssh2-v2-78a8|21.12.2026 · ssh2-v2]]: gerçek bir uzak SSH sunucusuna karşı elle bağlantı denemesi yapılmadı (kullanıcı ortamı gerekir). → [[remote-ssh]]

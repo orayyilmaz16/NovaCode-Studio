@@ -84,6 +84,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
   const [off, setOff] = useState<Set<string>>(new Set()); // hariç tutulan "yol\0satır" anahtarları
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const [remoteNote, setRemoteNote] = useState(false); // uzak arama: kısmi sonuç ya da regex desteklenmiyor
   const [rerun, setRerun] = useState(0);
   const [results, setResults] = useState<SearchHit[]>([]);
   const [truncated, setTruncated] = useState(false);
@@ -118,7 +119,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
   useEffect(() => {
     const api = window.electronAPI?.search;
     if (!api || !hasFolder || query.trim().length < 2 || preview || mode !== 'exact') {
-      setResults([]); setTruncated(false); setBad(false);
+      setResults([]); setTruncated(false); setBad(false); setRemoteNote(false);
       if (mode === 'exact') setLoading(false);
       return;
     }
@@ -128,7 +129,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
     const id = setTimeout(() => {
       void api.text({ query, regex, caseSensitive, wholeWord, id: reqId }).then((r) => {
         if (seq.current !== my || r.cancelled) return;
-        setResults(r.results); setTruncated(r.truncated); setBad(r.error === 'regex'); setLoading(false); setClosed(new Set());
+        setResults(r.results); setTruncated(r.truncated); setRemoteNote(!!r.partial || r.error === 'remote-regex'); setBad(r.error === 'regex'); setLoading(false); setClosed(new Set());
       }).catch(() => { if (seq.current === my) setLoading(false); });
     }, 300);
     return () => { clearTimeout(id); void api.cancel?.(reqId); };
@@ -606,6 +607,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
               );
             })}
             {truncated && <p className="px-2 pt-1 text-[11px] text-zinc-500">{t('searchTruncated')}</p>}
+            {remoteNote && <p className="px-2 pt-1 text-[11px] text-zinc-500">{t('searchRemoteLimit')}</p>}
           </>
         ) : recent.length > 0 ? (
           <SidebarSection

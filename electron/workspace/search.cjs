@@ -3,12 +3,10 @@ const { ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { createGuards } = require('../security/paths.cjs');
+const { IGNORED, BINARY_EXT, SECRET } = require('./search-rules.cjs');
 
-const IGNORED = new Set(['.git', 'node_modules', 'dist', 'release', '.vscode', '.idea', '.venv', '__pycache__', '.next', 'coverage']);
 const MAX_FILES = 20000;
 const MAX_FILE_SIZE = 1024 * 1024;
-const BINARY_EXT = /\.(png|jpe?g|gif|webp|ico|bmp|pdf|zip|gz|7z|rar|exe|dll|bin|woff2?|ttf|otf|mp[34]|mov|avi|wasm|node|lock)$/i;
-const SECRET = /(^|[\\/])(\.env(\..*)?|.*\.(pem|key|p12|pfx)|id_(rsa|ed25519|ecdsa)|\.npmrc|\.netrc|\.pypirc|\.git-credentials|\.docker[\\/]config\.json|\.aws[\\/].*|\.ssh[\\/].*)$/i;
 const PARALLEL = 12; // aynı anda okunan dosya sayısı
 const LIST_TTL_MS = 10000; // dosya listesi önbelleği (izleyici olmadığı için kısa ömürlü)
 
@@ -334,7 +332,7 @@ async function applyReplace(root, o, guards) {
   return { success: true, files, lines, skipped, failed };
 }
 
-function register({ getRoot }) {
+function register({ getRoot, getSsh }) {
   ipcMain.handle('search:files', async () => {
     const root = getRoot();
     return root ? { root, files: await listFiles(root) } : { root: '', files: [] };
@@ -343,13 +341,20 @@ function register({ getRoot }) {
   const active = new Map(); // id -> AbortController
   ipcMain.handle('search:text', async (_e, opts) => {
     const root = getRoot();
-    if (!root || !opts || typeof opts !== 'object') return { results: [], truncated: false };
+    const ssh = !root && typeof getSsh === 'function' ? getSsh() : null;
+    const remote = !!(ssh && ssh.fs && ssh.fs.searchText && ssh.activeHostId && ssh.activeHostId());
+    if ((!root && !remote) || !opts || typeof opts !== 'object') return { results: [], truncated: false };
     const id = typeof opts.id === 'string' && opts.id.length <= 40 ? opts.id : '';
     for (const a of active.values()) a.abort();
     active.clear();
     const ac = new AbortController();
     if (id) active.set(id, ac);
     try {
+      // Uzak çalışma alanı: yalnız düz metin (regex uzak içerikte kapalı), bütçeli SFTP gezintisi (ssh-search.cjs)
+      if (remote) {
+        if (opts.regex) return { results: [], truncated: false, error: 'remote-regex' };
+        return await ssh.fs.searchText({ query: opts.query, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, signal: ac.signal });
+      }
       return await searchText(root, { query: opts.query, regex: !!opts.regex, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, maxResults: 300, signal: ac.signal });
     } finally {
       if (active.get(id) === ac) active.delete(id);
