@@ -158,7 +158,7 @@ Secret'lar repoya kod olarak yazılmaz. Değer yapıştırmak için:
 - **Denetleyen testler:** `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs`
 - **İzlediği kod:** `scripts/auto-commit.mjs`, `scripts/auto-commit-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[qa-automation]] (test ×1)
-- **Son devir notları:** [[20261216-132008-semgrep-pr-inceleme-a4e5|16.12.2026 · semgrep-pr-inceleme]] · [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]]
+- **Son devir notları:** [[20261216-132008-semgrep-pr-inceleme-a4e5|16.12.2026 · semgrep-pr-inceleme]]
 - **İlgili kararlar (tahmini):** [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]] · [[karar-2026-11#28.11.2026 (Otopilot zamanlanmış tarama, sprint devri, proje senkronu, mekanik düzeltme)|28.11.2026 (Otopilot: zamanlanmış tarama, sprint devri,…]] · [[karar-2026-11#28.11.2026 (Milestone yapısı sprint ve karar)|28.11.2026 (Milestone yapısı: sprint ve karar)]] · [[karar-2026-11#28.11.2026 (Sprint 1 onayı ve backlog issue'ları)|28.11.2026 (Sprint 1 onayı ve backlog issue'ları)]] · [[karar-2026-11#27.11.2026 — Etiket tamamlayıcı (`release-finalize.yml`); bot PR onayı otomatikleştirilmedi|27.11.2026 — Etiket tamamlayıcı (`release-finalize.yml`…]]
 - **Son sürümler (tahmini):** [[v1.27.3]] · [[v1.26.1]] · [[v1.22.0]]
 - **Harita:** [[MAP]]

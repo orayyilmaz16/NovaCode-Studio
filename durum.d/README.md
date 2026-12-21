@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261221-142908-app-panel-durumu-484f|21.12.2026 · app-panel-durumu]] → [[performance]]
 - [[20261221-142029-kasa-baginti-komsu-d134|21.12.2026 · kasa-baginti-komsu]] → [[obsidian]]
 - [[20261221-123940-ssh2-v2-78a8|21.12.2026 · ssh2-v2]] → [[remote-ssh]]
 - [[20261221-091838-devcontainer-dockerfile-baslangic-bf2e|21.12.2026 · devcontainer-dockerfile-baslangic]] → [[devcontainer]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261216-130826-app-render-ipc-4aec|16.12.2026 · app-render-ipc]] → [[performance]] · [[testing]] · [[docs/brain/actions/audit|audit]]
 - [[20261216-125437-codeql-render-bench-ddab|16.12.2026 · codeql-render-bench]] → [[performance]] · [[ci-cd]]
 - [[20261216-124244-renderer-olcum-2173|16.12.2026 · renderer-olcum]] → [[performance]] · [[testing]] · [[ci-cd]]
-- [[20261216-122349-otonom-sikilastirma-578e|16.12.2026 · otonom-sikilastirma]] → [[ci-cd]] · [[updates]] · [[autopilot]] · [[testing]] · [[doc-sync]] · [[performance]]
 - [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]] → [[docs/brain/actions/audit|audit]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]] → [[testing]]
 - [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]] → [[mcp]] · [[security-kvkk]] · [[testing]]
