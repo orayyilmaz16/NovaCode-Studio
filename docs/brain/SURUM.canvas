@@ -13,7 +13,7 @@
 		{
 			"id": "s0",
 			"type": "file",
-			"file": "release-notes/v1.30.2.md",
+			"file": "release-notes/v1.30.3.md",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -23,7 +23,7 @@
 		{
 			"id": "s1",
 			"type": "file",
-			"file": "release-notes/v1.30.3.md",
+			"file": "release-notes/v1.30.4.md",
 			"x": 560,
 			"y": 0,
 			"width": 420,
@@ -33,7 +33,7 @@
 		{
 			"id": "s2",
 			"type": "file",
-			"file": "release-notes/v1.30.4.md",
+			"file": "release-notes/v1.31.0.md",
 			"x": 1120,
 			"y": 0,
 			"width": 420,
@@ -43,7 +43,7 @@
 		{
 			"id": "s3",
 			"type": "file",
-			"file": "release-notes/v1.31.0.md",
+			"file": "release-notes/v1.31.1.md",
 			"x": 1680,
 			"y": 0,
 			"width": 420,
