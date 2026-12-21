@@ -14,7 +14,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Önceki taramaya göre
 - Yeni/artan: yok
-- Giderilen: yok
+- Giderilen: `SEC-SRV-PATH scripts/e2e-live.cjs`
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
@@ -90,7 +90,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 1 not): `.github/pull_request_template.md` (2)
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, explorer, extensions, lsp, mcp, merge-conflicts, motion, performance, preview, remote-ssh, search-palette, smart-welcome, sqlite-viewer, sync-deploy, terminal, testing, text-buffer, ui-design, updates
-- Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/157
+- Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/158
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

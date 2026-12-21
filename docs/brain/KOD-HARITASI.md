@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-299 izlenen yol, 43 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+300 izlenen yol, 43 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -34,7 +34,7 @@ type: harita
 | `electron/ai/run-history.cjs` | [[agent-board]] | `agent-steps.test.cjs`, `agent-timeline.test.cjs`, `history-filter.test.cjs`, `agent-board.test.cjs`, `run-history.test.cjs` |
 | `electron/app/agent-window.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
 | `electron/app/analytics.cjs` | [[analytics]] | `analytics.test.cjs` |
-| `electron/app/crashlog.cjs` | [[qa-automation]] | `triage.test.cjs`, `crashlog.test.cjs` |
+| `electron/app/crashlog.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `electron/app/perf.cjs` | [[performance]] | `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs` |
 | `electron/app/update.cjs` | [[updates]] | `update.test.cjs`, `whats-new.test.cjs` |
 | `electron/dev/` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
@@ -66,6 +66,7 @@ type: harita
 | `scripts/doc-secrets.mjs` | [[security-kvkk]] | `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `scripts/doc-sync.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs` |
 | `scripts/draft-notes.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs` |
+| `scripts/e2e-live.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `scripts/egress-scan.mjs` | [[security-kvkk]] | `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `scripts/error-loop.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs` |
 | `scripts/not-dogrula.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
@@ -77,7 +78,7 @@ type: harita
 | `scripts/run-tests.mjs` | [[testing]] | `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs` |
 | `scripts/ssh-live.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs` |
 | `scripts/sync-main.mjs` | [[merge-conflicts]] | `sync-main.test.cjs` |
-| `scripts/triage.mjs` | [[qa-automation]] | `triage.test.cjs`, `crashlog.test.cjs` |
+| `scripts/triage.mjs` | [[qa-automation]] | `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `scripts/vault-hook.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/vault-lib.mjs` | [[brain-maintenance]] · [[obsidian]] | `topdocs.test.cjs`, `electron-layout.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/vault.mjs` | [[brain-maintenance]] · [[obsidian]] | `topdocs.test.cjs`, `electron-layout.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
@@ -356,6 +357,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `doc-secrets.test.cjs` | [[security-kvkk]] |
 | `docsync.test.cjs` | [[doc-sync]] |
 | `draft-notes.test.cjs` | [[obsidian]] |
+| `e2e-live.test.cjs` | [[qa-automation]] |
 | `egress.test.cjs` | [[security-kvkk]] |
 | `electron-hardening.test.cjs` | [[security-kvkk]] |
 | `electron-layout.test.cjs` | [[brain-maintenance]] |

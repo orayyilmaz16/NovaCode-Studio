@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261221-193840-e2e-live-betigi-6494|21.12.2026 · e2e-live-betigi]] → [[qa-automation]]
 - [[20261221-191702-gercek-uygulama-e2e-ve-app-bolme-cf72|21.12.2026 · gercek-uygulama-e2e-ve-app-bolme]] → [[preview]]
 - [[20261221-185939-cizelge-son-cubuk-ve-arayuz-dogrulama-0b96|21.12.2026 · cizelge-son-cubuk-ve-arayuz-dogrulama]] → [[agent-board]]
 - [[20261221-183941-duzeltme-electron-smoke-d70e|21.12.2026 · duzeltme-electron-smoke]] → [[testing]]

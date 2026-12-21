@@ -22,6 +22,7 @@ purpose: Otomatik testin göremediği şeyler için adım adım elle deneme rehb
 3. **Görmeli:** sonuçlar listelenir, birine tıklayınca dosya açılır. Regex düğmesini aç: sonuç boş ve "yalnız düz metin" notu çıkar. Çok büyük klasörde "kısmi olabilir" notu çıkar. `.env` içindeki bir sözcük bulunmaz.
 
 ## 2. Markdown → HTML dışa aktarma
+(Otomatik: `npm run build && npm run e2e:live` bu adımı ve 3'ü gerçek uygulamada sürer; elle bakmak istersen aşağıdaki adımlar.)
 1. Bir `.md` aç, önizlemeyi aç, indir düğmesine bas.
 2. **Görmeli:** `.html` iner; tarayıcıda açınca biçim bozulmaz, bağlantılar "metin (adres)" düz yazı, betik çalışmaz. Mermaid şeması varsa çizili gelir.
 
