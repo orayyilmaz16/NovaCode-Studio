@@ -5,7 +5,7 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 <!-- vault:topics:start -->
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
-- [[testing]] (10): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]] · [[DECISIONS#16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — App/Landing memo, SEC-SRV-PATH kur…]] …(+7)
+- [[testing]] (9): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]] · [[DECISIONS#16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — App/Landing memo, SEC-SRV-PATH kur…]] …(+6)
 - [[docs/brain/actions/audit|audit]] (6): [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]] · [[DECISIONS#16.12.2026 — Denetim yanlış alarmları gerekçeyle işaretlendi, `ci-cd.md` bölündü|16.12.2026 — Denetim yanlış alarmları gerekçeyl…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış b…]] …(+3)
 - [[performance]] (6): [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]] · [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerin…]] · [[DECISIONS#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık y…]] …(+3)
 - [[obsidian]] (4): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapo…]] · [[DECISIONS#14.12.2026 — Kasa açık iş / karar / sürüm → aksiyon bağlantıları, sürüm ve test haritaları, dış bağlantı denetimi|14.12.2026 — Kasa: açık iş / karar / sürüm → ak…]] …(+1)
@@ -20,6 +20,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[http-client]] (1): [[DECISIONS#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.ts…]]
 - [[i18n]] (1): [[DECISIONS#16.12.2026 — Renderer çizim ölçümü eklendi; açılış/ports/Dependabot/IPC maddeleri incelenip değiştirilmedi|16.12.2026 — Renderer çizim ölçümü eklendi; açı…]]
 <!-- vault:topics:end -->
+
+## 21.12.2026 — Ölçerek optimizasyon, hata döngüsü bekçisi, inceleyen kaydı
+- Palet satırı `memo` denemesi ölçümle geri alındı (satırlar yeniden kuruluyor). Bunun yerine boş sorguda son açılanlar öne alındı (yerel, 30 yol). Aynı hatanın tekrarını hook sayar (karma imza, metin saklanmaz). Kabul kayıtlarında inceleyen (agent/kurucu) ayrıştırıldı: agent incelemesi kurucu onayı sayılmaz.
+
+Bkz: [[actions/search-palette|search-palette]] · [[actions/doc-sync|doc-sync]] · [[actions/audit|audit]] · [[performance-olcumler]] · test: `recent-files.test.cjs`, `error-loop.test.cjs`, `not-dogrula.test.cjs`
 
 ## 21.12.2026 — Agent hook'ları watches'a dayanır; src kapsamı zorunlu
 - Hook'lar sahipliği regex tahmini yerine aksiyonların `watches` alanından alır; bunun için `src/` de kapsama girdi (173 dosya bağlandı, test zorunlu). İstem eşleştirme yalnız bellekte; açık iş cümleleri tekilleştirilir. Hook testleri koşmaz, yalnız önerir (süre ve yan etki).
@@ -131,11 +136,8 @@ Kurucu isteği ("hepsini yap sırayla"). (1) **`PostToolUse` yazmaz, denetler:**
 ## 13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi
 Kurucu isteği ("hepsini yap, sırayla"). Test koşucusu süreleri `node_modules/.cache` altında tutup en yavaşı önce başlatır (yeni testler en başta; önbellek bozuksa ada göre): tek makinede iki koşu ~54 → ~39 sn, CI'da ölçülmedi; kök neden süreç başlatma doygunluğu olduğundan tek tek testleri değiştirmek yerine zamanlama seçildi. `terminal` (18→5 KB) ve `security-kvkk` (17→10 KB) ayrıntı notlarına bölündü. Bölme sırasında bağlantı bloğunun başlangıç işareti ayrıntıya gitti, yetim bitiş işareti her üretimde yeni blok biriktirdi (kasa idempotent değildi, brain:check yakaladı): `upsertBlock` yetim işaretleri temizler, testli. `npm run taslak` gerçek turda uçtan uca çalıştı (yer tutucu doldurma → onay → durum notu). Hâlâ yaklaşan: motion, testing, git-commit-akisi (16 KB).
 
-## 13.12.2026 — Her aksiyonun testi zorunlu; boot-check macOS/Linux bilgilendirici
-Kurucu isteği ("açık kalanları yap"). Testsiz kalan 6 aksiyona gerçek test yazıldı (yalnız bağ eklemek yerine: eklentilerde ZIP bombası/yol kaçışı sınırları, denetimde CI kapısı, wiki'de çift bütünlüğü). `enforcedBy` artık 37/37 ve eksiği `brain:check` **hatası**: yeni aksiyon testsiz doğamaz. Bedel: yeni test dosyası ilgili aksiyona eklenmezse AUDIT "sahipsiz test" der (uyarı, hata değil; her test bir aksiyona ait olmak zorunda değil). Test yazarken `lineDiff.deletedAt` yorumunun davranışla çeliştiği görüldü (davranış doğru, yorum düzeltildi). `boot-check` macOS/Linux'ta yerelde denenemediği için **zorunlu yapılmadı**: `continue-on-error` ile bilgilendirici; birkaç yeşil koşudan sonra zorunlu yapılır. Reddedilen: denenmemiş bir adımı doğrudan zorunlu yapıp release hattını kırma riski. Aynı gün ilk Linux koşusu gerçek bir sorunu yakaladı (sanal ekranda ilk kare yüklemeden geç gelir, ana süreç 400 ms sonra kapanıyordu): kapanış artık ilk kareyi bekler; Düzeltme sonrası koşuda üç platform da geçti (Linux `ready-to-show` 1603 ms), adım aynı gün **zorunlu** yapıldı (tek koşuya dayanır: kararsızlık görülürse `--retries`/zaman aşımı gözden geçirilir). TrustDialog "Güven" odağı açık işi bayattı (odak zaten "Kısıtlı modda aç" düğmesinde), kapatıldı.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (105) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (106) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

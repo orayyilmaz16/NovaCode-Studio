@@ -158,6 +158,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 21.12.2026: Hata döngüsü bekçisi (PostToolUse Bash, karma imza), watch:owner raporu (3 dosya taşındı), not:dogrula işareti, kabul kayıtlarında by alanı, palet son açılanlar (yerel, 30 yol), palet memo denemesi ölçümle geri alındı. Yapılmadı: ajan panosu geçmişi (gizlilik tasarımı gerekir), Dockerfile desteği (docker build keyfi RUN çalıştırır, güven kapısı tasarımı gerekir), push öncesi obsidian kancası. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. <!-- alan: search-palette -->
 - 21.12.2026: doc-sync watches tabanlı sahiplik + test önerisi + istem eşleştirme (bellekte), açık iş tekilleştirme, src 173 dosya aksiyonlara bağlandı, ONBOARDING notu, rehber grafik rengi, üç büyük aksiyon ayrıntıya bölündü. Yapılmadı: tekrarlanan hata sayacı (durumsuz hook), komut paleti profili. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. <!-- alan: doc-sync -->
 - 20.12.2026: Gerçek Obsidian 1.15.1'de (yalıtılmış profil) 5 tuval, 50 metin kutusu ölçüldü: kırpılan 0. obsidian:live aracı, nodeHeight kalibrasyonu, AKIS/SURUM/GUVEN tuvalleri, KOD tuvalinde group katmanlar. Obsidian'da gözle kontrol artık gerekmiyor. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. <!-- alan: obsidian -->
 - 20.12.2026: Tuval kutuları metne göre boyutlanır (nodeHeight), KOD.canvas oklar katman başlıklarına indirildi, canvas.test.cjs eklendi (şema, çakışma, sığma, bağlantı, Bases, .obsidian). Chrome ile görüntü alınıp gözle bakıldı. Açık: analitik ENDPOINT alan adı bekliyor. <!-- alan: obsidian -->
@@ -167,5 +168,4 @@ Kurallar:
 - 18.12.2026: Dev Container Node ve Python imajlarıyla gerçek Docker'da doğrulandı; notebook figs() yolu sahte matplotlib ile test edildi (grafik zaten varmış). Açık: yok (analitik ENDPOINT maddesi en yeni notta, 19.12.2026). <!-- alan: devcontainer -->
 - 18.12.2026: Kabul listesi 180 gün yeniden inceleme, template-fresh haftalık iş akışı, bayat açık işler temizlendi (eski-00/01 ve gözle doğrulamalar açık bırakıldı), pano geçmişi/okuma kilidi bilinçli yapılmadı, Dockerfile tasarım taslağı. Açık: yok (analitik ENDPOINT maddesi en yeni notta tutulur, 18.12.2026).; <!-- alan: audit -->
 - 18.12.2026: panelLayout.ts + panel-layout testi (App.tsx 2559 satır), SEC-EVAL yanlış pozitifi kabul listesinde, fileOps Q-ANY giderildi. Panel JSX'i bilinçli olarak App.tsx'te. Açık: yok (analitik ENDPOINT maddesi en yeni notta tutulur, 18.12.2026). <!-- alan: explorer -->
-- 18.12.2026: fileOps.ts servisi + file-ops testi, Electron 45.8.2, live-check CodeLens kararsızlığı giderildi. Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: explorer -->
 <!-- durum:end -->

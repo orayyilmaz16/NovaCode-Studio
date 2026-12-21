@@ -69,3 +69,4 @@ docs/brain/notlar/taslaklar/
 
 # Kod gezgini araç önbelleği (yerel yol içerir, commit edilmez)
 .token-savior-cache.json
+.nova-cache/

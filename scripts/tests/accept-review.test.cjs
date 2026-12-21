@@ -19,5 +19,12 @@ const ROOT = path.join(__dirname, '..', '..');
   // gerçek depo: ipc-reviewed.json inceleme tarihi geçerli biçimde
   const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'ipc-reviewed.json'), 'utf8'));
   ok(/^\d{2}\.\d{2}\.\d{4}$/.test(j._inceleme || ''), 'ipc-reviewed.json "_inceleme" tarihi GG.AA.YYYY biçiminde');
-  console.log(fails ? `\n${fails} hata` : '\naccept-review testleri geçti');
+  // Her kabul kaydı inceleyenini bildirir (agent ya da kurucu); biri yoksa "kim onayladı" belirsiz kalır
+{
+  const src = fs.readFileSync(path.join(ROOT, 'scripts', 'audit-scan.mjs'), 'utf8');
+  const block = src.slice(src.indexOf('const VERIFIED = ['), src.indexOf('];', src.indexOf('const VERIFIED = [')));
+  const rows = block.split('\n').filter((l) => /\{ id: "/.test(l));
+  ok(rows.length >= 10 && rows.every((l) => /by: "(agent|kurucu)"/.test(l)), `kabul kayıtlarının hepsi inceleyeni bildirir (${rows.length})`, rows.filter((l) => !/by: "(agent|kurucu)"/.test(l)).join(' | ').slice(0, 160));
+}
+console.log(fails ? `\n${fails} hata` : '\naccept-review testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });

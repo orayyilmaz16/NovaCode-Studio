@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { loadRecent, orderByRecent } from '../services/recentFiles';
 import { Palette, ChevronRight, Hash, Search as SearchIcon, Terminal, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { baseName } from '../services/lang';
@@ -97,7 +98,9 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
       const n = parseInt(q, 10);
       return [{ key: 'line', icon: <Hash size={13} />, label: Number.isFinite(n) ? t('cpGoLineN').replace('{n}', String(n)) : t('cpGoLineHint'), run: () => { if (Number.isFinite(n)) onGoToLine(n); } }];
     }
-    return files
+    // Boş sorguda son açılanlar önde (sıralama değişmez, yalnız başa alınır); sorgu varsa puanlama aynı kalır
+    const pool = q ? files : orderByRecent(files, loadRecent());
+    return pool
       .map((f) => ({ f, s: score(rel(f), q) + (score(baseName(f), q) > 0 ? 3 : 0) }))
       .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 50)
       .map(({ f }) => ({ key: f, icon: <FileTypeIcon name={baseName(f)} size={14} />, label: baseName(f), detail: rel(f), run: () => onOpenFile(f) }));

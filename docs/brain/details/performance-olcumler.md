@@ -22,3 +22,8 @@ Satırları `memo` ile ayırmak ölçüldü: yeni `nav` senaryosu (20 ok tuşu) 
 - **Üst aksiyon:** [[performance]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Komut paleti: satır memo'su denemesi (21.12.2026, geri alındı)
+- **Profil (`render-bench --json`, palette senaryosu: 9 commit, 1.098 çizim):** en çok çizilen `Anonymous` (ikon sarmalayıcıları) 446, `Terminal` (palet komut satırı ikonu) 180, `ErrorBoundary`/`LazyPanel` 44. 180 = ~20 komut satırı × 9 commit.
+- **Deneme:** satır ayrı `memo` bileşene çıkarıldı (kararlı işleyiciler, görünen alanlara göre karşılaştırma). Sonuç **kötüleşti**: 1.098 → 1.278 (+180 `PaletteRow`), `Terminal` 180 aynı kaldı.
+- **Çıkarım:** satırlar yeniden çizilmiyor, her açılışta **yeniden kuruluyor** (palet koşullu bağlanıyor; `memo` yalnız aynı fiber'ın yeniden çizimini keser). Gerçek kazanç ancak açılışta çizilen satır sayısını azaltmakla gelir (görünür pencere sanallaştırma: ~10 satır görünür, 20–50 çiziliyor). Kazanç ~%50 olurdu ama kaydırma/seçim davranışı riski var; bütçe içinde olduğu için yapılmadı. Geri alındı, kod değişmedi.

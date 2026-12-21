@@ -117,6 +117,7 @@ import { useFocusTrap } from './services/useFocusTrap';
 import { WhatsNew } from './components/WhatsNew';
 import { decide, loadNotes, markSeen, readSeen, type WhatsNewEntry } from './services/whatsNew';
 import { getRecentFolders, invalidateRecentFolders } from './services/recentFolders';
+import { pushRecent } from './services/recentFiles';
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
 import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
@@ -890,6 +891,7 @@ export function App() {
 
   const handleSelectFile = async (file: FileItem) => {
     if (file.type === 'folder') return;
+    if (file.path) pushRecent(file.path); // komut paleti boş sorguda son açılanları öne alır (yerel)
     // Zaten açıksa yalnız etkinleştir: kaydedilmemiş düzenlemenin üzerine yazılmaz
     if (openFilesRef.current.some((f) => f.id === file.id)) {
       setActiveFileId(file.id);

@@ -14,6 +14,8 @@
     "dev": "vite",
     "obsidian:check": "node scripts/obsidian-check.mjs",
     "obsidian:live": "node scripts/obsidian-live.mjs",
+    "watch:owner": "node scripts/watch-owner-check.mjs",
+    "not:dogrula": "node scripts/not-dogrula.mjs",
     "vault": "node scripts/vault.mjs",
     "vault:check": "node scripts/vault.mjs --check",
     "taslak": "node scripts/draft-notes.mjs",

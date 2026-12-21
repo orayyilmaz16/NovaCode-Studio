@@ -59,3 +59,6 @@ type: aksiyon
 
 ## Kabul listesi yeniden incelemesi (18.12.2026)
 `audit-scan.mjs` içindeki `VERIFIED` ve `scripts/ipc-reviewed.json` (`_inceleme` tarihi) kayıtları **180 günde bir** yeniden incelenir: `vault-lib.mjs` `dueForReview` eski, tarihsiz ya da bozuk tarihli kaydı AUDIT.md "Kabul listesi yeniden inceleme" satırına düşürür (SessionStart'ta görünür). Yeniden incelenen kaydın tarihi güncellenir; gerekçesi artık geçerli değilse kayıt silinir. Test: `accept-review.test.cjs`. Sürüm kapısı değil bilgi satırıdır (tarihe bağlı CI kırılması olmasın).
+
+## Kabul kaydı inceleyeni (21.12.2026)
+- Her `VERIFIED` kaydı `by: "agent"` (oturum incelemesi) ya da `by: "kurucu"` (kurucu onayı) taşır; AUDIT "Kasa sağlığı" bunu sayar. Agent incelemesi kurucu onayı yerine geçmez; kurucu gözden geçirince kayıt `by: "kurucu"` yapılır. Test: `accept-review.test.cjs`.
