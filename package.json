@@ -55,6 +55,7 @@
     "smoke:ui": "electron scripts/smoke-ui.cjs",
     "harden:check": "node scripts/tests/electron-hardening.test.cjs",
     "audit": "node scripts/audit-scan.mjs",
+    "ssh:live": "node scripts/ssh-live.cjs",
     "sbom": "npm sbom --package-lock-only --sbom-format cyclonedx --omit dev --sbom-type application > sbom.cdx.json",
     "smoke:matrix": "electron scripts/smoke-ui.cjs --matrix",
     "triage": "node scripts/triage.mjs",

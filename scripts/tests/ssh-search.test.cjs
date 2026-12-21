@@ -74,6 +74,12 @@ const run = (tree, o = {}, log) => searchRemote({ call: fake(tree, log), root: '
   const ui = fs.readFileSync(path.join(ROOT, 'src/components/SearchPanel.tsx'), 'utf8');
   ok(/setRemoteNote\(!!r\.partial \|\| r\.error === 'remote-regex'\)/.test(ui) && /searchRemoteLimit/.test(ui), 'arayüz kısmi sonuç / regex notunu gösterir');
 
+  const live = fs.readFileSync(path.join(ROOT, 'scripts/ssh-live.cjs'), 'utf8');
+  ok(/127\.0\.0\.1::2222/.test(live) && /crypto\.randomBytes\(12\)/.test(live) && /process\.on\('exit', cleanup\)/.test(live) && /rm', '-f', name/.test(live), 'ssh:live yalnız 127.0.0.1 e açar, rastgele parola kullanır, kapsayıcıyı çıkışta siler');
+  ok(!/console\.log\([^)]*\bpass\b/.test(live) && /Docker çalışmıyor[\s\S]*process\.exit\(0\)/.test(live), 'ssh:live parolayı yazdırmaz, Docker kapalıysa 0 ile atlar');
+  ok(/"ssh:live": "node scripts\/ssh-live\.cjs"/.test(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')), 'ssh:live npm betiği tanımlı');
+  const rs = fs.readFileSync(path.join(ROOT, 'docs/brain/actions/remote-ssh.md'), 'utf8');
+  ok(/## Uzak klasörde arama/.test(rs) && rs.indexOf('## Uzak klasörde arama') < rs.indexOf('vault:links:start'), 'remote-ssh notunda arama bölümü üretilen bloğun dışında (brain silmez)');
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm uzak arama testleri geçti');
   process.exit(fails ? 1 : 0);
 })();

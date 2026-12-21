@@ -182,6 +182,12 @@ const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
 
   const R = (p) => `ssh://${id}${p}`;
   // 7) okuma
+  // Uzak arama (gerçek SSH/SFTP protokolü üstünden): eşleşir, symlink/NUL/node_modules atlanır, kökün dışına çıkmaz
+  const sr = await require_fs().searchText({ query: 'merhaba' });
+  ok(sr.results.length === 1 && sr.results[0].rel === 'a.txt' && sr.results[0].line === 1 && sr.results[0].path === R('/home/u/proj/a.txt'), 'uzak arama: SFTP üzerinden eşleşir, sonuç sanal yol');
+  ok((await require_fs().searchText({ query: 'console' })).results.map((h) => h.rel).join() === 'src/b.js', 'uzak arama: alt klasördeki dosya bulunur');
+  ok((await require_fs().searchText({ query: 'root' })).results.length === 0, 'uzak arama: symlink ile kök dışındaki /etc/passwd taranmaz');
+  ok((await require_fs().searchText({ query: 'cd' })).results.length === 0 && (await require_fs().searchText({ query: 'x' })).results.length === 0, 'uzak arama: NUL içeren dosya ve node_modules atlanır');
   const a = await require_fs().readFile(R('/home/u/proj/a.txt'));
   ok(a === 'merhaba', 'dosya okunur');
   const bin = await require_fs().readFile(R('/home/u/proj/bin.dat'));

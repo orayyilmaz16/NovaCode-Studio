@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 21.12.2026: Elle test rehberi (details/elle-test-rehberi) ve npm run ssh:live (gerçek OpenSSH, Docker) eklendi; uzak arama ssh-sftp testine de bağlandı (gerçek SSH protokolü). Açık: ssh:live Docker kapalı olduğundan henüz koşulmadı; ilk koşu sonucu remote-ssh notuna işlenmeli. <!-- alan: testing -->
 - 21.12.2026: Ajan geçmişine zaman çizelgesi eklendi (agentTimeline.ts, yalnız mevcut alanlar, yeni veri yok, testli). Adım düzeyi çizelge yapılmadı: gizlilik sınırını genişletir, kurucu kararı. Gerçek pencerede görsel olarak denenmedi. <!-- alan: agent-board -->
 - 21.12.2026: Uzak (SSH) klasörde düz metin arama eklendi: ssh-search.cjs, bütçeli SFTP gezintisi, regex kapalı, yeni IPC yok; sahte SFTP testli. Açık: gerçek SSH sunucusunda elle denenmedi. <!-- alan: remote-ssh -->
 - 21.12.2026: obsidian:live artık 8 Base tablosunu gerçek Obsidian'da açıp satır çizimini denetliyor (8/8 tamam). Formül sonucu ölçülemedi (bozuk formül de aynı çıktı), bu yüzden formüllü Base eklenmedi (DECISIONS). <!-- alan: obsidian -->
@@ -166,5 +167,4 @@ Kurallar:
 - 21.12.2026: Snippet düzenleyicisine dışa/içe aktarma eklendi (Blob + dosya seçici, yeni IPC yok; kaydederken ana süreç doğrular). Test snippets-io.test.cjs. <!-- alan: text-buffer -->
 - 21.12.2026: Markdown önizlemesinden HTML dışa aktarma eklendi (Blob indirmesi, DOMPurify, CSP'li betiksiz sayfa; yeni IPC yok). Temizleme jsdom ile gerçek DOM'da sınandı; gerçek Electron penceresinde indirme düğmesi elle denenmedi (bu makinede Electron/Chrome sayfa yükleyemedi). <!-- alan: preview -->
 - 21.12.2026: npm run sbom eklendi (CycloneDX, yalnız üretim bağımlılıkları, git dışı). Açık: Release'e ek dosya olarak bağlamak ve imzalamak CI değişikliği, kurucu onayıyla ayrı PR. <!-- alan: audit -->
-- 21.12.2026: İki yeni editör ayarı: multiCursorModifier (alt|ctrlCmd) ve linkedEditing (kapalı); 8 dilde, testli. <!-- alan: settings -->
 <!-- durum:end -->

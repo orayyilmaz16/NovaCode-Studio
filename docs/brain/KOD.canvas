@@ -177,17 +177,17 @@
 			"x": 1896,
 			"y": -64,
 			"width": 448,
-			"height": 880,
+			"height": 904,
 			"color": "3"
 		},
 		{
 			"id": "alan-scripts",
 			"type": "text",
-			"text": "## `scripts` (13)\n\n[[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[doc-sync]] · [[merge-conflicts]] · [[obsidian]] · [[performance]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[security-kvkk]] · [[testing]] · [[versioning]]",
+			"text": "## `scripts` (14)\n\n[[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[doc-sync]] · [[merge-conflicts]] · [[obsidian]] · [[performance]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[security-kvkk]] · [[testing]] · [[versioning]]",
 			"x": 1920,
 			"y": 0,
 			"width": 400,
-			"height": 184,
+			"height": 208,
 			"color": "3"
 		},
 		{
@@ -195,7 +195,7 @@
 			"type": "text",
 			"text": "## `.github` (4)\n\n[[ci-cd]] · [[obsidian]] · [[qa-agile]] · [[wiki]]",
 			"x": 1920,
-			"y": 224,
+			"y": 248,
 			"width": 400,
 			"height": 112,
 			"color": "3"
@@ -205,7 +205,7 @@
 			"type": "text",
 			"text": "## `server` (2)\n\n[[analytics]] · [[sync-deploy]]",
 			"x": 1920,
-			"y": 376,
+			"y": 400,
 			"width": 400,
 			"height": 112,
 			"color": "3"
@@ -215,7 +215,7 @@
 			"type": "text",
 			"text": "## `docs` (2)\n\n[[obsidian]] · [[wiki]]",
 			"x": 1920,
-			"y": 528,
+			"y": 552,
 			"width": 400,
 			"height": 112,
 			"color": "3"
@@ -225,7 +225,7 @@
 			"type": "text",
 			"text": "## `diğer` (2)\n\n[[doc-sync]] · [[obsidian]]",
 			"x": 1920,
-			"y": 680,
+			"y": 704,
 			"width": 400,
 			"height": 112,
 			"color": "3"
