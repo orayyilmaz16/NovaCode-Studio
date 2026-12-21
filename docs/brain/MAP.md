@@ -27,11 +27,9 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
-- [[20261221-171213-elle-test-rehberi-32dc|21.12.2026 · elle-test-rehberi]]: ssh:live Docker kapalı olduğundan henüz koşulmadı; ilk koşu sonucu remote-ssh notuna işlenmeli. → [[testing]]
-- [[20261221-165550-uzak-arama-457f|21.12.2026 · uzak-arama]]: gerçek SSH sunucusunda elle denenmedi. → [[remote-ssh]]
-- [[20261221-161807-sbom-release-f0b2|21.12.2026 · sbom-release]]: imzalama/provenans kurucu kararı, ek izin ister. Gerçek Release koşusunda ilk sürümde gözle doğrulanmalı. → [[docs/brain/actions/audit|audit]]
+- [[20261221-172715-release-provenans-6a84|21.12.2026 · release-provenans]]: ilk gerçek imza sonraki sürümde gh attestation verify ile doğrulanmalı (iş akışı yerelde sınanamaz). → [[docs/brain/actions/audit|audit]]
+- [[20261221-161807-sbom-release-f0b2|21.12.2026 · sbom-release]]: imzalama/provenans kurucu kararı, ek izin ister. (v1.33.0 Release'inde sbom.cdx.json ekli, 110 bileşen: doğrulandı.) → [[docs/brain/actions/audit|audit]]
 - [[20261221-152423-sbom-betigi-ce12|21.12.2026 · sbom-betigi]]: Release'e ek dosya olarak bağlamak ve imzalamak CI değişikliği, kurucu onayıyla ayrı PR. → [[docs/brain/actions/audit|audit]]
-- [[20261221-123940-ssh2-v2-78a8|21.12.2026 · ssh2-v2]]: gerçek bir uzak SSH sunucusuna karşı elle bağlantı denemesi yapılmadı (kullanıcı ortamı gerekir). → [[remote-ssh]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]]: App.tsx bölmesi sürüyor (açık/kapalı panel bayrakları, dosya işlemleri). → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. → [[search-palette]]
 - [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da session-restore.test.cjs ile sınandı). → [[docs/brain/actions/audit|audit]]

@@ -21,6 +21,8 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 | Linux (x64) | `NovaCode-Studio-<sürüm>-linux-x64.AppImage` veya `.deb` |
 
 > **İmza durumu:** Windows, macOS ve Linux paketlerinin hiçbiri imzalı değildir. Windows'ta SmartScreen uyarısı çıkabilir, macOS ilk açılışta "yine de aç" onayı ister. İmzasız macOS'ta otomatik güncelleme çalışmaz; yeni sürümü elle indir. Güncelleme dosyaları SHA-512 ile doğrulanır.
+>
+> **Kaynak doğrulaması:** kod imzası olmasa da Release dosyalarının bu depodan, bu iş akışıyla üretildiğini doğrulayabilirsin: `gh attestation verify <dosya> -R orayyilmaz16/NovaCode-Studio` (SLSA provenans, Sigstore; ayrıca Release ekinde `sbom.cdx.json`).
 
 ---
 

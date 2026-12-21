@@ -434,7 +434,7 @@
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
-| `scripts/ssh-live.cjs` | 84 |
+| `scripts/ssh-live.cjs` | 108 |
 | `scripts/sync-main.mjs` | 212 |
 | `scripts/template-fresh.mjs` | 94 |
 | `scripts/top-docs.mjs` | 156 |
@@ -558,7 +558,7 @@
 | `scripts/tests/repo-meta.test.cjs` | 56 |
 | `scripts/tests/run-history.test.cjs` | 79 |
 | `scripts/tests/run-tests.test.cjs` | 88 |
-| `scripts/tests/sbom.test.cjs` | 20 |
+| `scripts/tests/sbom.test.cjs` | 24 |
 | `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
 | `scripts/tests/search-smart.test.cjs` | 103 |
