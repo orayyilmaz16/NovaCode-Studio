@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261221-145710-katki-rehberi-1e78|21.12.2026 · katki-rehberi]] → [[git-github]]
 - [[20261221-145117-kasa-baglanti-sagligi-047f|21.12.2026 · kasa-baglanti-sagligi]] → [[obsidian]]
 - [[20261221-144627-veri-akisi-ozeti-dfb2|21.12.2026 · veri-akisi-ozeti]] → [[security-kvkk]]
 - [[20261221-144040-palet-son-komutlar-0114|21.12.2026 · palet-son-komutlar]] → [[search-palette]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261217-113319-canli-denetim-perf-81a9|17.12.2026 · canli-denetim-perf]] → [[performance]] · [[testing]]
 - [[20261217-110618-notebook-sqlite-b70f|17.12.2026 · notebook-sqlite]] → [[explorer]] · [[testing]]
 - [[20261217-104835-http-mermaid-892d|17.12.2026 · http-mermaid]] → [[preview]]
-- [[20261217-101815-app-bolme-agac-6bff|17.12.2026 · app-bolme-agac]] → [[performance]]
 - [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]] → [[docs/brain/actions/audit|audit]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]] → [[testing]]
 - [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]] → [[mcp]] · [[security-kvkk]] · [[testing]]
