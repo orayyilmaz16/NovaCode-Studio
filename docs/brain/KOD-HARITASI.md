@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-288 izlenen yol, 43 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+289 izlenen yol, 43 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -48,7 +48,7 @@ type: harita
 | `electron/workspace/fs-ipc.cjs` | [[explorer]] | `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs` |
 | `electron/workspace/history.cjs` | [[text-buffer]] | `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `electron/workspace/preview.cjs` | [[preview]] | `preview-csp.test.cjs` |
-| `electron/workspace/search.cjs` | [[search-palette]] | `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
+| `electron/workspace/search.cjs` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
 | `electron/workspace/snippets.cjs` | [[text-buffer]] | `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs` |
 | `electron/workspace/templates.cjs` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
@@ -102,7 +102,7 @@ type: harita
 | `src/components/ChatAppearance.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
 | `src/components/ChatSessions.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
 | `src/components/ChipSlider.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/components/CommandPalette.tsx` | [[search-palette]] | `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
+| `src/components/CommandPalette.tsx` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
 | `src/components/CommitHistoryMenu.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs` |
 | `src/components/CompletionIcon.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
 | `src/components/CompletionMenu.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs` |
@@ -160,7 +160,7 @@ type: harita
 | `src/components/RemoteMenu.tsx` | [[remote-ssh]] | `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs` |
 | `src/components/ResizableBody.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/ResizeHandle.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/components/SearchPanel.tsx` | [[search-palette]] | `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
+| `src/components/SearchPanel.tsx` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
 | `src/components/SettingsPage.tsx` | [[collab-invite]] · [[settings]] | `collab-invite.test.cjs`, `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
 | `src/components/SidebarSection.tsx` | [[explorer]] | `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs` |
 | `src/components/SmartWelcome.tsx` | [[smart-welcome]] | `smart-welcome.test.cjs` |
@@ -254,9 +254,10 @@ type: harita
 | `src/services/previewKind.ts` | [[preview]] | `preview-csp.test.cjs` |
 | `src/services/problems.ts` | [[source-control]] | `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs` |
 | `src/services/ptyBus.ts` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
-| `src/services/recentFiles.ts` | [[search-palette]] | `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
+| `src/services/recentCommands.ts` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
+| `src/services/recentFiles.ts` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
 | `src/services/recentFolders.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/services/searchSmart.ts` | [[search-palette]] | `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
+| `src/services/searchSmart.ts` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
 | `src/services/session.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/settings.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
 | `src/services/SettingsContext.tsx` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
@@ -270,7 +271,7 @@ type: harita
 | `src/services/testParse.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/testRunStore.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/timeAgo.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/services/todoSearch.ts` | [[search-palette]] | `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
+| `src/services/todoSearch.ts` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
 | `src/services/tokenGuides.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/trustService.ts` | [[security-kvkk]] | `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `src/services/updateService.ts` | [[updates]] | `update.test.cjs`, `whats-new.test.cjs` |
@@ -402,6 +403,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `press-guard.test.cjs` | [[motion]] |
 | `preview-csp.test.cjs` | [[preview]] |
 | `pty.test.cjs` | [[terminal]] |
+| `recent-commands.test.cjs` | [[search-palette]] |
 | `recent-files.test.cjs` | [[search-palette]] |
 | `release.test.cjs` | [[release]] · [[versioning]] |
 | `render-bench.test.cjs` | [[performance]] |

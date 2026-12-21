@@ -27,7 +27,7 @@ Karşılama sayfasında **Senin için** bölümü vardır: kullanımına göre s
 | Ne | Nasıl |
 |---|---|
 | Dosya aç | `Ctrl+P` |
-| Komut paleti | `Ctrl+Shift+P` |
+| Komut paleti (boş sorguda son kullandığın komutlar önde) | `Ctrl+Shift+P` |
 | Satıra git | `Ctrl+G` |
 | Snippet | `$` |
 | Projede ara ve değiştir | `Ctrl+Shift+F` |

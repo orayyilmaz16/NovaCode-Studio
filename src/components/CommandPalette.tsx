@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { loadRecent, orderByRecent } from '../services/recentFiles';
+import { loadRecentCommands, orderCommands, pushRecentCommand } from '../services/recentCommands';
 import { Palette, ChevronRight, Hash, Search as SearchIcon, Terminal, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { baseName } from '../services/lang';
@@ -89,10 +90,10 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
         .map(({ th }) => ({ key: th.id, icon: <Palette size={13} />, label: th.label, detail: th.ext, right: th.id === currentTheme ? '✓' : '', run: () => { committed.current = true; onThemePreview?.(th.id); } }));
     }
     if (mode === '>') {
-      return commands
+      return (q ? commands : orderCommands(commands, loadRecentCommands()))
         .map((c) => ({ c, s: score(c.label, q) }))
         .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 50)
-        .map(({ c }) => ({ key: c.id, icon: <Terminal size={13} />, label: c.label, right: c.shortcut, run: c.run }));
+        .map(({ c }) => ({ key: c.id, icon: <Terminal size={13} />, label: c.label, right: c.shortcut, run: () => { pushRecentCommand(c.id); c.run(); } }));
     }
     if (mode === ':') {
       const n = parseInt(q, 10);

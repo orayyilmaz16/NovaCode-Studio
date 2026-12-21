@@ -26,7 +26,7 @@ The welcome page shows a **For you** section: three suggestion cards ranked by h
 | What | How |
 |---|---|
 | Open file | `Ctrl+P` |
-| Command palette | `Ctrl+Shift+P` |
+| Command palette (your most recent commands come first on an empty query) | `Ctrl+Shift+P` |
 | Go to line | `Ctrl+G` |
 | Snippet | `$` |
 | Search and replace in project | `Ctrl+Shift+F` |
