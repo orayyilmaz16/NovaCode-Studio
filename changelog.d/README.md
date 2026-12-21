@@ -23,8 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261221-123939-ssh2-v2-96ce|improve · SSH kütüphanesi güncellendi]] → [[remote-ssh]] · [[updates]] · [[testing]]
-- [[20261221-091837-devcontainer-dockerfile-baslangic-f753|feat · Dockerfile'lı Dev Container başlangıcı]] → [[devcontainer]] · [[search-palette]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
