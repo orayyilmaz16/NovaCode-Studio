@@ -249,7 +249,7 @@
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
-| `src/services/appMenus.ts` | 217 |
+| `src/services/appMenus.ts` | 218 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 152 |
@@ -263,7 +263,7 @@
 | `src/services/debugAi.ts` | 116 |
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
-| `src/services/devContainer.ts` | 130 |
+| `src/services/devContainer.ts` | 134 |
 | `src/services/editorBridge.ts` | 198 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/environments.ts` | 63 |
@@ -328,7 +328,7 @@
 | `src/services/useCollabToken.ts` | 67 |
 | `src/services/useConsoleLogs.ts` | 43 |
 | `src/services/useCustomizations.ts` | 59 |
-| `src/services/useDevContainer.ts` | 69 |
+| `src/services/useDevContainer.ts` | 78 |
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
 | `src/services/useFileMoves.ts` | 48 |
@@ -358,7 +358,7 @@
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 580 |
-| `src/i18n/uiTextDevContainer.ts` | 59 |
+| `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
@@ -467,7 +467,7 @@
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 69 |
-| `scripts/tests/devcontainer.test.cjs` | 100 |
+| `scripts/tests/devcontainer.test.cjs` | 109 |
 | `scripts/tests/doc-secrets.test.cjs` | 62 |
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |

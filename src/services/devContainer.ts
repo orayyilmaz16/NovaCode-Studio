@@ -120,11 +120,15 @@ export function detectKind(rootFiles: string[]): DevKind {
 }
 
 /** Başlangıç devcontainer.json içeriği (yalnız güvenli alanlar). */
-export function generateDevContainer(kind: DevKind, name: string): string {
+export function generateDevContainer(kind: DevKind, name: string, withDockerfile = false): string {
   const safe = String(name || 'workspace').replace(/[^A-Za-z0-9._ -]/g, '').slice(0, 60) || 'workspace';
-  const cfg: Record<string, unknown> = { name: safe, image: BASE[kind] };
+  const cfg: Record<string, unknown> = withDockerfile ? { name: safe, build: { dockerfile: 'Dockerfile', context: '..' } } : { name: safe, image: BASE[kind] };
   if (PORTS[kind].length) cfg.forwardPorts = PORTS[kind];
   return JSON.stringify(cfg, null, 2) + '\n';
 }
 
+/** Başlangıç Dockerfile'ı: yalnız güvenli bir FROM; RUN eklemeyi kullanıcıya bırakır (derleme onayı o zaman anlamlı olur). */
+export const generateDockerfile = (kind: DevKind): string => `FROM ${BASE[kind]}\n# Gerekli paketleri burada RUN ile kur; derlemeden önce NovaCode tam komutu ve bu dosyanın özetini onaya sunar.\n`;
+
+export const DOCKERFILE_PATH = '.devcontainer/Dockerfile';
 export const DEVCONTAINER_PATH = '.devcontainer/devcontainer.json';

@@ -12,7 +12,7 @@ const ROOT = path.join(__dirname, '..', '..');
   const { transformWithOxc } = await import('vite');
   const out = await transformWithOxc(fs.readFileSync(file, 'utf8'), file, { lang: 'ts' });
   const m = await import('data:text/javascript;base64,' + Buffer.from(out.code).toString('base64'));
-  const { parseJsonc, readDevContainer, buildDockerRun, buildDockerBuild, devImageTag, lintDockerfile, isSafeRel, detectKind, generateDevContainer, isSafeImage } = m;
+  const { generateDockerfile, parseJsonc, readDevContainer, buildDockerRun, buildDockerBuild, devImageTag, lintDockerfile, isSafeRel, detectKind, generateDevContainer, isSafeImage } = m;
 
   // JSONC
   const j = parseJsonc('{\n // yorum\n "image": "node:22", /* blok */ "url": "http://a//b", "x": [1,2,],\n}');
@@ -81,13 +81,22 @@ const ROOT = path.join(__dirname, '..', '..');
     ok(!readDevContainer(generateDevContainer(k, 'a')).error, k + ': üretilen dosya kendi okuyucumuzdan geçer');
   }
 
+  // Dockerfile'lı başlangıç yapılandırması: kendi okuyucumuzdan ve FROM denetiminden geçer, RUN içermez
+  for (const k of ['node', 'python', 'generic']) {
+    const g = readDevContainer(generateDevContainer(k, 'a', true));
+    const lint = lintDockerfile(generateDockerfile(k));
+    ok(!g.error && g.build && g.build.dockerfile === '.devcontainer/Dockerfile' && g.build.context === '.' && lint.ok && lint.runs === 0 && lint.froms.length === 1, k + ': Dockerfile başlangıcı geçerli, RUN yok');
+    ok(!/image/.test(generateDevContainer(k, 'a', true)), k + ': Dockerfile yapılandırmasında image yok (belirsizlik yok)');
+  }
+
   // Bağlantılar ve arayüz güvenceleri
   const hook = fs.readFileSync(path.join(ROOT, 'src', 'services', 'useDevContainer.ts'), 'utf8');
   ok(/isTrusted\(\)/.test(hook) && /window\.confirm\(/.test(hook), 'çalıştırmadan önce güven denetimi ve kullanıcı onayı');
   ok(/dcNeedTrust[\s\S]{0,200}return/.test(hook) && hook.indexOf('isTrusted()') < hook.indexOf("action: 'run'"), 'güven denetimi komut gönderiminden ÖNCE');
   ok(/dcExists/.test(hook) && /if \(has\)/.test(hook), 'init var olan yapılandırmanın üzerine yazmaz');
+  ok(/typeof dfOld === 'string'[\s\S]{0,120}return;[\s\S]{0,200}writeFile\(dfPath/.test(hook), 'init-docker var olan Dockerfile üzerine yazmaz (yazmadan önce denetler)');
   const menus = fs.readFileSync(path.join(ROOT, 'src', 'services', 'appMenus.ts'), 'utf8');
-  ok(/devContainerInit/.test(menus) && /devContainerOpen/.test(menus) && /devContainerBuild/.test(menus), 'komut paletinde üç komut var');
+  ok(/devContainerInit/.test(menus) && /devContainerOpen/.test(menus) && /devContainerBuild/.test(menus) && /devContainerInitDockerfile/.test(menus), 'komut paletinde dört komut var');
   ok(/lintDockerfile\(df\)/.test(hook) && hook.indexOf('lintDockerfile(df)') < hook.indexOf('window.confirm(tk(\'dcBuildConfirm\')') && hook.indexOf('isTrusted()') < hook.indexOf('lintDockerfile(df)'), 'derleme: güven → Dockerfile özeti → AYRI onay sırası');
   ok(/dcBuildConfirm[\s\S]{0,240}return;[\s\S]{0,80}action: 'run', command: bcmd/.test(hook), 'derleme komutu yalnız onaydan sonra terminale gider');
   const rm = fs.readFileSync(path.join(ROOT, 'src', 'components', 'RemoteMenu.tsx'), 'utf8');
@@ -95,6 +104,6 @@ const ROOT = path.join(__dirname, '..', '..');
   const i18n = fs.readFileSync(path.join(ROOT, 'src', 'i18n', 'uiTextDevContainer.ts'), 'utf8');
   const keys = [...i18n.matchAll(/^  '(\w+)': \{\n    (.+),\n  \},/gm)];
   const miss = keys.filter((x) => !['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp('\\b' + l + ': "').test(x[2]))).map((x) => x[1]);
-  ok(keys.length === 16 && miss.length === 0, 'metinler 8 dilde (' + keys.length + ')', miss.join(','));
+  ok(keys.length === 17 && miss.length === 0, 'metinler 8 dilde (' + keys.length + ')', miss.join(','));
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm Dev Container testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });

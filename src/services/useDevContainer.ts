@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextDevContainer';
-import { DEVCONTAINER_PATH, buildDockerBuild, buildDockerRun, detectKind, generateDevContainer, lintDockerfile, readDevContainer } from './devContainer';
+import { DEVCONTAINER_PATH, DOCKERFILE_PATH, buildDockerBuild, generateDockerfile, buildDockerRun, detectKind, generateDevContainer, lintDockerfile, readDevContainer } from './devContainer';
 import { sendTerminalWhenReady } from './terminalBridge';
 
 // Dev Container eylemleri (olayla tetiklenir: menü/palet). Kural ve güvenlik: docs/brain/actions/devcontainer.md
 export const DEVCONTAINER_EVENT = 'nova:devcontainer';
-export const runDevContainer = (action: 'init' | 'open' | 'build'): void => { window.dispatchEvent(new CustomEvent(DEVCONTAINER_EVENT, { detail: action })); };
+export const runDevContainer = (action: 'init' | 'init-docker' | 'open' | 'build'): void => { window.dispatchEvent(new CustomEvent(DEVCONTAINER_EVENT, { detail: action })); };
 
 interface Deps { getRoot: () => string | null; getRootFiles: () => string[]; isTrusted: () => boolean; log: (type: 'info' | 'warn' | 'error', text: string) => void }
 const tk = (k: string) => t(k as TextKey);
@@ -26,12 +26,21 @@ export function useDevContainer(current: Deps): void {
       void (async () => {
         const existing = await api.readFile(cfgPath, { maxBytes: 64 * 1024, optional: true }).catch(() => null);
         const has = typeof existing === 'string';
-        if (action === 'init') {
+        if (action === 'init' || action === 'init-docker') {
           if (has) { deps.log('warn', tk('dcExists')); return; }
           const kind = detectKind(deps.getRootFiles());
           const name = root.split(/[\\/]/).filter(Boolean).pop() || 'workspace';
           await api.createFolder(join(root, '.devcontainer'));
-          const r = await api.writeFile(cfgPath, generateDevContainer(kind, name));
+          const withDf = action === 'init-docker';
+          if (withDf) {
+            const dfPath = join(root, DOCKERFILE_PATH);
+            const dfOld = await api.readFile(dfPath, { maxBytes: 1024, optional: true }).catch(() => null);
+            if (typeof dfOld === 'string') { deps.log('warn', tk('dcExists')); return; } // var olan Dockerfile'ın üzerine yazılmaz
+            await api.createFolder(join(root, '.devcontainer'));
+            const d = await api.writeFile(dfPath, generateDockerfile(kind));
+            if (!d.success) { deps.log('error', String(d.error || '')); return; }
+          }
+          const r = await api.writeFile(cfgPath, generateDevContainer(kind, name, withDf));
           if (r.success) deps.log('info', tk('dcCreated').replace('{kind}', kind));
           else deps.log('error', String(r.error || ''));
           return;
