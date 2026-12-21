@@ -16,7 +16,7 @@
 //   yoksa oluşturulanlar    Bases tabloları (docs/brain/bases/*.base), şablonlar (docs/brain/sablonlar/), gelen kutusu (docs/brain/notlar/)
 // Çağıran: scripts/brain.mjs (üretim ve --check), dolayısıyla Stop hook ve CI. Ağ yok. Kural: docs/brain/actions/obsidian.md
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeIgnore } from "./obsidian-lib.mjs";
@@ -33,6 +33,7 @@ export const THEME_CANVASES = {
   "docs/brain/AKIS.canvas": ["buildFlowCanvas", "bir turun yaşam döngüsü: istem → çalışma → belgeleme → gönderim"],
   "docs/brain/SURUM.canvas": ["buildReleaseCanvas", "son sürümler ve yayın hattı (changelog parçasından GitHub Release'e)"],
   "docs/brain/GUVEN.canvas": ["buildTrustCanvas", "güvenlik kapıları ve dışarıya veri giden yollar"],
+  "docs/brain/IPC.canvas": ["buildIpcCanvas", "preload köprüsü → ana süreç konularındaki IPC kanalları ve onları izleyen aksiyonlar (koddan sayılır)"],
 };
 export const DECISIONS_FILE = "docs/brain/DECISIONS.md";
 export const DECISIONS_DIR = "docs/brain/decisions";
@@ -605,9 +606,11 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   if (oldCode !== JSON.stringify(codeCanvas)) writes.set(CODE_CANVAS_FILE, JSON.stringify(codeCanvas, null, "\t") + "\n");
 
   // ---- tema tuvalleri (akış, sürüm, güvenlik)
-  const builders = { buildFlowCanvas, buildReleaseCanvas, buildTrustCanvas };
+  const builders = { buildFlowCanvas, buildReleaseCanvas, buildTrustCanvas, buildIpcCanvas };
+  const ipc = root === ROOT ? ipcCounts(root) : { total: 0, byArea: new Map() }; // sahte kasalarda electron/ yok: IPC tuvali üretilmez
   for (const [file, [fn]] of Object.entries(THEME_CANVASES)) {
-    const cv = builders[fn]({ wl, has, releases });
+    if (fn === "buildIpcCanvas" && !ipc.total) continue;
+    const cv = builders[fn]({ wl, has, releases, actions, ipc });
     let old = null;
     try { old = exists(file) ? JSON.stringify(JSON.parse(read(file))) : null; } catch { /* bozuk: yeniden yazılır */ }
     if (old !== JSON.stringify(cv)) writes.set(file, JSON.stringify(cv, null, "\t") + "\n");
@@ -762,6 +765,54 @@ function buildReleaseCanvas({ wl, has, releases }) {
 }
 
 /** Güvenlik kapıları ve dışarıya veri giden yollar (PRIVACY ile uyumlu özet; ayrıntı orada). */
+/** IPC kanalları: electron/ ve electron-main.cjs içindeki `ipcMain.handle/on('kanal')` kayıtları, kod alanına (electron/<konu>) göre. Salt okunur. */
+export function ipcCounts(root = ROOT) {
+  const files = [];
+  const walk = (d) => { let es = []; try { es = readdirSync(join(root, d), { withFileTypes: true }); } catch { return; } for (const e of es) { const p = `${d}/${e.name}`; if (e.isDirectory()) walk(p); else if (e.name.endsWith(".cjs")) files.push(p); } };
+  walk("electron");
+  if (existsSync(join(root, "electron-main.cjs"))) files.push("electron-main.cjs");
+  const byArea = new Map();
+  let total = 0;
+  for (const f of files) {
+    let src = "";
+    try { src = readFileSync(join(root, f), "utf8"); } catch { continue; }
+    const area = codeArea(f);
+    for (const m of src.matchAll(/ipcMain\.(?:handle|on)\(\s*['"]([\w:.-]+)['"]/g)) {
+      const a = byArea.get(area) || { n: 0, prefixes: new Map() };
+      a.n++; total++;
+      const pre = m[1].includes(":") ? m[1].split(":")[0] : "(öneksiz)";
+      a.prefixes.set(pre, (a.prefixes.get(pre) || 0) + 1);
+      byArea.set(area, a);
+    }
+  }
+  return { total, byArea };
+}
+
+/** IPC tuvali: preload köprüsü → ana süreç konuları (kanal sayısı, önekler, izleyen aksiyonlar) → kapılar. */
+export function buildIpcCanvas({ wl, has, actions, ipc }) {
+  const lk = (f, label) => (has(f) ? wl(f, label) : label);
+  const watchers = (area) => actions.filter((a) => a.watches.some((w) => codeArea(w) === area)).map((a) => a.name);
+  const areas = [...ipc.byArea].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
+  const items = areas.map(([area, a], i) => {
+    const pre = [...a.prefixes].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).slice(0, 4).map(([p, n]) => `\`${p}\` ${n}`).join(" · ");
+    const ws = watchers(area).slice(0, 4).map((n) => lk(`docs/brain/actions/${n}.md`, n));
+    return { id: `ipc-${i}`, title: `${area} (${a.n} kanal)`, body: `Önekler: ${pre}\n\nİzleyen aksiyonlar: ${ws.length ? ws.join(" · ") : "—"}` };
+  });
+  const cols = [
+    { title: "Köprü", color: "1", items: [
+      { id: "preload", title: "electron-preload.cjs", body: `Renderer'a yalnız adlandırılmış işlevler verir (\`window.electronAPI\`); her biri bir kanala gider. Toplam **${ipc.total}** kanal kaydı, ${areas.length} kod alanında.` },
+    ] },
+    { title: "Ana süreç: kanallar (koddan sayılır)", color: "4", items },
+    { title: "Kapılar", color: "3", items: [
+      { id: "kapi-guard", title: "Çağıran doğrulaması", body: "`security/ipc-guard.cjs`: kanal yalnız ana pencere ya da Ajanlar penceresinden çağrılabilir (`fromMain`)." },
+      { id: "kapi-inc", title: "Girdi incelemesi", body: `Doğrulama işareti olmayan işleyiciler \`scripts/ipc-reviewed.json\` içinde gerekçeyle listelenir (\`npm run ipc:girdi\`). ${lk("docs/brain/actions/security-kvkk.md", "security-kvkk")}` },
+    ] },
+  ];
+  const { nodes, gid } = layoutColumns(cols, { step: 660 });
+  const edges = [edgeOf("i-pre", gid(0), "right", gid(1), "left", "IPC kanalı"), edgeOf("i-kapi", gid(1), "right", gid(2), "left", "kapıdan geçen")];
+  return { nodes, edges };
+}
+
 function buildTrustCanvas({ wl, has }) {
   const lk = (f, label) => (has(f) ? wl(f, label) : label);
   const A = (n) => lk(`docs/brain/actions/${n}.md`, n);

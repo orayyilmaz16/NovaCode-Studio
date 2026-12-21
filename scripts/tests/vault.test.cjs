@@ -412,5 +412,17 @@ const root = path.join(__dirname, '..', '..');
     ok(Array.isArray(lh.lonely) && lh.lonely.every((n) => !V.neighbourActions([{ name: n, watches: [], enforcedBy: [] }]).has(n)), 'bağıntı sağlığı: komşusuz aksiyon listesi biçimi');
   }
 
+  // ---- IPC tuvali (21.12.2026): kanal sayısı koddan sayılır, her alan bir aksiyonla eşleşir, sahte kasada üretilmez
+  {
+    const ic = V.ipcCounts(root);
+    ok(ic.total > 100 && ic.byArea.size >= 5 && [...ic.byArea.keys()].every((a) => /^electron\/|^electron-köprü$/.test(a)), 'ipcCounts: gerçek depoda yüzlerce kanal, electron/ alanlarına bölünür', String(ic.total));
+    const ipcCv = JSON.parse(fs.readFileSync(path.join(root, 'docs/brain/IPC.canvas'), 'utf8'));
+    ok(ipcCv.nodes.some((n) => n.type === 'text' && n.text.includes(`**${ic.total}** kanal kaydı`)), 'IPC.canvas: toplam kanal sayısı koddan gelen sayıyla aynı (güncel)');
+    ok(/IPC\.canvas/.test(fs.readFileSync(path.join(root, 'docs/brain/MAP.md'), 'utf8')), 'IPC.canvas haritada listeli');
+    const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'ipc-'));
+    ok(V.ipcCounts(sandbox).total === 0, 'ipcCounts: electron/ olmayan kasada 0 (tuval üretilmez)');
+    fs.rmSync(sandbox, { recursive: true, force: true });
+  }
+
 console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm kasa testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });
