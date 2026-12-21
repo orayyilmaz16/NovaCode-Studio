@@ -266,6 +266,9 @@ export const UI_TEXT = {
   cmdFindInFiles: {
     tr: "Projede ara", en: "Search in project", de: "Im Projekt suchen", ru: "Поиск по проекту", ar: "بحث في المشروع", es: "Buscar en el proyecto", fr: "Rechercher dans le projet", az: "Layihədə axtar",
   },
+  cmdFindTodos: {
+    tr: "TODO ve FIXME ara", en: "Find TODO and FIXME", de: "TODO und FIXME suchen", ru: "Найти TODO и FIXME", ar: "البحث عن TODO وFIXME", es: "Buscar TODO y FIXME", fr: "Rechercher TODO et FIXME", az: "TODO və FIXME axtar",
+  },
   cmdFind: {
     tr: "Dosyada bul", en: "Find in file", de: "In Datei suchen", ru: "Найти в файле", ar: "بحث في الملف", es: "Buscar en el archivo", fr: "Rechercher dans le fichier", az: "Faylda tap",
   },

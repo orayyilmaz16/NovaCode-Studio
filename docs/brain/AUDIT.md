@@ -7,13 +7,13 @@ Son tarama: 21.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
-| Performans | kritik 0 · yüksek 0 · orta 2 · düşük 66 |
-| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 6 |
+| Performans | kritik 0 · yüksek 0 · orta 2 · düşük 67 |
+| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 8 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-LS-WRITE` src/components/SearchPanel.tsx, `Q-TODO` src/i18n/uiText.ts, `Q-TODO` src/services/todoSearch.ts
 - Giderilen: yok
 
 ## Güvenlik
@@ -24,8 +24,9 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 2549 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2552 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1452 satır: bölünmeli / memo ile ayrıştırılmalı |
+| düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:111` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:104,109,112…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:468,470` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -59,6 +60,8 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 |---|---|---|---|
 | düşük | Q-ANY | `src/components/EditorArea.tsx:84,168,355…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
 | düşük | Q-ANY | `src/services/httpClient.ts:52` | `any` kullanımı (strict tip güvenliği) |
+| düşük | Q-TODO | `src/i18n/uiText.ts:270` | Açık TODO/FIXME |
+| düşük | Q-TODO | `src/services/todoSearch.ts:2` | Açık TODO/FIXME |
 
 ## Doğrulanmış yanlış pozitifler (elle incelendi, sayıma girmez)
 - `SEC-EVAL` `electron/dev/notebook-kernel.cjs` (18.12.2026): eval JavaScript'te değil, çekirdeğe gömülü Python metnindedir (hücrenin son ifadesinin değerini hesaplar). Çalıştırma yalnız kullanıcı "Çalıştır"a tıklayınca ve GÜVENİLEN klasörde olur; hücre kodu zaten kullanıcı kodudur (terminal ile aynı güven modeli, notebook.md)
@@ -85,10 +88,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Diğer büyük notlar: `docs/brain/KOD-HARITASI.md` 68 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
-- Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/145
+- Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/146
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2549, `src/i18n/uiTextTheme.ts` 1452, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1054, `src/components/FileTree.tsx` 1037, `src/components/AIAssistant.tsx` 968
+- En büyük kaynak dosyalar: `src/App.tsx` 2552, `src/i18n/uiTextTheme.ts` 1452, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1054, `src/components/FileTree.tsx` 1037, `src/components/AIAssistant.tsx` 968
 - Üretim paketi (dist varsa): toplam JS 9562 KB; en büyük: index-CJ2XlUHB.js 386 KB, PtyView-BSN4xqi5.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB

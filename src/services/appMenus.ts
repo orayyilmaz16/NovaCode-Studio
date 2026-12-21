@@ -12,7 +12,7 @@ import { runDevContainer } from './useDevContainer';
 export interface MenuActions {
   handleNewUntitled(): void; handleOpenFolderDialog(): unknown; handleOpenFileDialog(): unknown; handleCloseFolder(): unknown;
   saveActive(): void; closeActive(): void; reopenClosedTab(): unknown; openSettings(): void;
-  pickSidebarForce(tab: string): void; toggleAI(): void; splitRight(): void; splitDown(): void; focusOtherGroup(): void; closeSplitView(): void;
+  findTodos(): void; pickSidebarForce(tab: string): void; toggleAI(): void; splitRight(): void; splitDown(): void; focusOtherGroup(): void; closeSplitView(): void;
   zoomBy(d: number): void; openThemePicker(): void; toggleThemeMode(): void; cycleTab(d: number): void;
   handleRunCode(): void; openTaskPicker(): void; runTestsInPanel(): void; startDebugActive(): void; openSettingsAt(tab: string): void;
   openTimeline(): void; openSnippets(): void; openGitBranch(): void; openProblems(): void; openAi(): void; toggleAgent(): void; openKeybindings(): void;
@@ -72,6 +72,7 @@ export function buildAppMenus(c: MenuContext): MenuGroup[] {
     { label: t('cmdFind'), shortcut: 'Ctrl+F', ...F, onClick: () => act('actions.find') },
     { label: t('cmdReplace'), shortcut: 'Ctrl+H', ...F, onClick: () => act('editor.action.startFindReplace') },
     { label: t('cmdFindInFiles'), shortcut: 'Ctrl+Shift+F', ...D, onClick: () => L.pickSidebarForce('search') },
+    { label: t('cmdFindTodos'), ...D, onClick: L.findTodos },
     { separator: true },
     { label: t('mnComment'), shortcut: 'Ctrl+/', ...F, onClick: () => act('editor.action.commentLine') },
     { label: t('cmdFormat'), shortcut: 'Shift+Alt+F', ...F, onClick: () => act('editor.action.formatDocument') }
@@ -171,6 +172,7 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'goLine', label: t('cmdGoToLine'), shortcut: 'Ctrl+G', run: () => setPalette(':') },
   { id: 'goSymbol', label: t('cmdGoToSymbol'), run: () => runEditorAction('editor.action.quickOutline') },
   { id: 'findInFiles', label: t('cmdFindInFiles'), shortcut: 'Ctrl+Shift+F', run: () => L.pickSidebarForce('search') },
+  { id: 'findTodos', label: t('cmdFindTodos'), run: L.findTodos },
   { id: 'timeline', label: t('cmdTimeline'), run: L.openTimeline },
   { id: 'snippets', label: t('cmdSnippets'), run: L.openSnippets },
   { id: 'find', label: t('cmdFind'), shortcut: 'Ctrl+F', run: () => runEditorAction('actions.find') },
