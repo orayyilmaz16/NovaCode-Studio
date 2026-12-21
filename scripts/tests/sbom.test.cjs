@@ -11,5 +11,10 @@ ok(/npm sbom/.test(s) && /--sbom-format cyclonedx/.test(s) && /--omit dev/.test(
 ok(/> sbom\.cdx\.json$/.test(s), 'çıktı sbom.cdx.json dosyasına yazılır');
 ok(/^sbom\.cdx\.json$/m.test(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8')), 'çıktı .gitignore içinde (depoya girmez)');
 ok(/npm run sbom/.test(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8')), 'README komutu anlatır');
+const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci-cd.yml'), 'utf8');
+const rel = /release-desktop:[\s\S]*$/.exec(wf)[0];
+ok(/--package-lock-only/.test(s) && /--package-lock-only/.test(rel), 'SBOM kilit dosyasından üretilir (kurulum ve ağ gerekmez), betik ve CI aynı');
+ok(/- name: SBOM üret\n\s+continue-on-error: true/.test(rel) && /release\/sbom\.cdx\.json/.test(rel), 'Release iş akışı SBOM üretir, adım düşse de sürüm engellenmez (continue-on-error)');
+ok(/setup-node@[0-9a-f]{40}/.test(/setup-node[\s\S]*?SBOM üret/.exec(rel)[0]), 'SBOM için setup-node tam SHA ile sabitli');
 console.log(fails ? `\n${fails} test başarısız` : '\nTüm SBOM testleri geçti');
 process.exit(fails ? 1 : 0);

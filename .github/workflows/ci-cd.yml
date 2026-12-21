@@ -318,6 +318,14 @@ jobs:
           pattern: NovaCode-Studio-*
           path: release
           merge-multiple: true
+      # SBOM (CycloneDX, yalnız üretim bağımlılıkları; package-lock.json'dan, ağ yok). Sürümü ASLA engellemez: adım düşerse Release SBOM'suz çıkar.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        continue-on-error: true
+        with:
+          node-version: 24
+      - name: SBOM üret
+        continue-on-error: true
+        run: npm sbom --package-lock-only --sbom-format cyclonedx --omit dev --sbom-type application > release/sbom.cdx.json
       - name: GitHub Release
         uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
@@ -333,5 +341,6 @@ jobs:
             release/*.deb
             release/*.blockmap
             release/latest*.yml
+            release/sbom.cdx.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
