@@ -1,0 +1,1 @@
+- 21.12.2026: Adım düzeyi ajan çizelgesi eklendi (kurucu onayı): run-board.tool, run-history steps beyaz listesi {name,at,ms,ok}, AgentBoardPane adım çubukları, 8 dil, PRIVACY.md. Girdi/çıktı/yol yok, MCP adı 'mcp', canlı panoya gitmez. agent-steps testi (mutasyonla doğrulandı). Gerçek pencerede görsel olarak denenmedi. <!-- alan: agent-board -->

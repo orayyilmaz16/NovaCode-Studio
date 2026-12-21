@@ -21,5 +21,23 @@ export function buildTimeline(entries: TimelineInput[], max = TIMELINE_MAX): Tim
   });
 }
 
+export interface StepInput { name?: string; at?: number; ms?: number; ok?: boolean }
+export interface StepBar { name: string; ok: boolean; left: number; width: number; ms: number }
+export const STEP_MAX = 60;
+
+/** Tek çalıştırmanın adımlarını kendi süresi üzerinde yerleştirir (yüzde). Bozuk sayılar 0'a çekilir; en çok 60 adım. */
+export function buildSteps(steps: StepInput[] | undefined, totalMs?: number): StepBar[] {
+  const list = (Array.isArray(steps) ? steps : []).slice(0, STEP_MAX).map((s) => ({
+    name: typeof s?.name === 'string' && s.name ? s.name : 'other', ok: s?.ok === true,
+    at: Number.isFinite(s?.at) ? Math.max(0, s!.at as number) : 0, ms: Number.isFinite(s?.ms) ? Math.max(0, s!.ms as number) : 0,
+  }));
+  if (!list.length) return [];
+  const span = Math.max(1, totalMs && totalMs > 0 ? totalMs : 0, ...list.map((s) => s.at + s.ms));
+  return list.map((s) => {
+    const left = Math.min(100 - MIN_WIDTH, (s.at / span) * 100);
+    return { name: s.name, ok: s.ok, left, width: Math.min(100 - left, Math.max(MIN_WIDTH, (s.ms / span) * 100)), ms: s.ms };
+  });
+}
+
 /** Çizelge en az 2 kayıtla anlamlıdır. */
 export const TIMELINE_MIN = 2;

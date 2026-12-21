@@ -10,6 +10,8 @@ Full notice: `PRIVACY.md` in the repository.
 - GitHub and sync tokens are stored with OS encryption (`safeStorage`). Passwords are never stored.
 - **Usage analytics is currently off:** no collection address is defined. If enabled later, it will run only with your consent, as anonymous counters without identity.
 
+**Agent history (off by default):** if you turn it on, the title, status, duration, changed file paths and step timeline (tool name, duration and result only) of finished agents are kept on this computer for 30 days. Prompts, replies, tool input/output and file content are never stored; turning it off or choosing "Delete history" removes everything.
+
 ## Addresses the app connects to
 | Address | Why |
 |---|---|

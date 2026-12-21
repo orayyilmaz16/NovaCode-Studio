@@ -4,7 +4,7 @@ purpose: Çoklu ajan panosu: eşzamanlı ajan çalıştırmalarının durumu ve 
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ai-assistant, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
 watches: [src/services/agentTimeline.ts, src/services/historyFilter.ts, electron/ai/run-board.cjs, electron/ai/run-history.cjs, electron/ai/ai.cjs, src/components/AgentBoardPane.tsx, src/services/agentRuns.ts]
-enforcedBy: [scripts/tests/agent-timeline.test.cjs, scripts/tests/history-filter.test.cjs, scripts/tests/agent-board.test.cjs, scripts/tests/run-history.test.cjs]
+enforcedBy: [scripts/tests/agent-steps.test.cjs, scripts/tests/agent-timeline.test.cjs, scripts/tests/history-filter.test.cjs, scripts/tests/agent-board.test.cjs, scripts/tests/run-history.test.cjs]
 triggers: ["pano", "board", "çoklu ajan", "multi agent", "çakışma", "eşzamanlı"]
 type: aksiyon
 ---
@@ -24,17 +24,20 @@ Panoda istem, yanıt veya dosya İÇERİĞİ yoktur; yalnız etiket, durum, adı
 
 ## Çalışma çizelgesi (21.12.2026)
 - Geçmiş bölümü, ≥ 2 kayıt varsa son 12 çalıştırmayı zaman ekseninde çubuk olarak gösterir (`src/services/agentTimeline.ts` `buildTimeline`; renk = durum, ipucu = başlık · süre).
-- **Veri sınırı değişmedi:** yalnız geçmişte zaten saklanan `label`, `status`, `startedAt`, `endedAt` kullanılır; yeni alan toplanmaz/saklanmaz, adım içeriği ya da araç argümanı yoktur. Servis saf hesaptır (okuma/yazma/ağ yok, testle denetlenir). Adım düzeyinde çizelge bilinçle yapılmadı: geçmişin dar veri sınırını genişletir (kurucu gizlilik kararı gerekir).
+- **Veri sınırı (mevcut alanlar):** çalışma çizelgesi (üst grafik) yalnız geçmişte zaten saklanan `label`, `status`, `startedAt`, `endedAt` kullanır; servis saf hesaptır (okuma/yazma/ağ yok, testle denetlenir).
+- **Adım düzeyi çizelge (21.12.2026, kurucu onayıyla):** her çalıştırmanın altında "N adım" açılır; her araç çağrısı bir çubuk (yeşil = başarılı, kırmızı = hata; ipucu = araç adı · süre). **Yeni veri ve sınırı:** yalnız `{name, at, ms, ok}`: güvenli araç adı (`^[a-z][a-z0-9_]{0,31}$`, MCP araçları yalnız `mcp` olarak, bozuk ad `other`), çalıştırma başından kayma, süre, başarı; en çok 60 adım, süreler 24 saatle sınırlı. **Araç girdisi/çıktısı, yol ve içerik asla tutulmaz.** Adımlar canlı panoya (`ai:runs` anlık görüntüsü) gitmez; `run-board.tool()` ile bellekte toplanır, yalnız geçmiş açıksa (`record`) beyaz listeden geçirilip yazılır. Rıza, 30 gün/100 kayıt saklama, "Geçmişi sil" ve kapatınca silme kuralları aynen geçerlidir. Eski kayıtlar (adımsız) boş adımla okunur.
+- **KVKK:** veri = araç adı + süre + sonuç (kişisel veri değil, ancak çalışma alışkanlığı gösterebilir); amaç = kullanıcının kendi çalıştırmasını incelemesi; hukuki sebep = açık rıza (varsayılan kapalı geçmiş ayarı); saklama = mevcut 30 gün; yurt dışına/analitiğe aktarım yok. Ayar metni (`abHistoryInfo`, 8 dil) ve `PRIVACY.md` (TR+EN) güncellendi.
+- Test: `scripts/tests/agent-steps.test.cjs` (bilerek bozulan beyaz liste ve MCP gizleme testlerce yakalandı).
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `agent-timeline.test.cjs`, `history-filter.test.cjs`, `agent-board.test.cjs`, `run-history.test.cjs`
+- **Denetleyen testler:** `agent-steps.test.cjs`, `agent-timeline.test.cjs`, `history-filter.test.cjs`, `agent-board.test.cjs`, `run-history.test.cjs`
 - **İzlediği kod:** `src/services/agentTimeline.ts`, `src/services/historyFilter.ts`, `electron/ai/run-board.cjs`, `electron/ai/run-history.cjs`, `electron/ai/ai.cjs`, `src/components/AgentBoardPane.tsx`, `src/services/agentRuns.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/ai-assistant|ai-assistant]] (kod ×3)
-- **Son devir notları:** [[20261221-170058-ajan-cizelge-4463|21.12.2026 · ajan-cizelge]] · [[20261221-151414-ajan-gecmis-arama-8bd1|21.12.2026 · ajan-gecmis-arama]]
+- **Son devir notları:** [[20261221-175112-ajan-adim-cizelgesi-764d|21.12.2026 · ajan-adim-cizelgesi]] · [[20261221-170058-ajan-cizelge-4463|21.12.2026 · ajan-cizelge]] · [[20261221-151414-ajan-gecmis-arama-8bd1|21.12.2026 · ajan-gecmis-arama]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — PR çakışmaları için `sync main` (dosya başına otomatik çözüm)|11.12.2026 — PR çakışmaları için `sync:main` (dosya baş…]] · [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]]
 - **Son sürümler (tahmini):** [[v1.30.0]]
 - **Harita:** [[MAP]]

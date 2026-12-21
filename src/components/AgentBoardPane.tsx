@@ -5,7 +5,7 @@ import '../i18n/uiTextAgentBoard';
 import type { AgentRunInfo } from '../types';
 import { useAgentHistory } from '../services/agentRuns';
 import { filterHistory, HISTORY_SEARCH_MIN } from '../services/historyFilter';
-import { buildTimeline, TIMELINE_MIN } from '../services/agentTimeline';
+import { buildSteps, buildTimeline, TIMELINE_MIN } from '../services/agentTimeline';
 
 // Çoklu ajan panosu: aynı anda çalışan ajanların durumu ve dosya çakışması uyarısı. Kural: docs/brain/actions/agent-board.md
 const tk = (k: string) => t(k as TextKey);
@@ -117,10 +117,25 @@ function HistorySection({ hist }: { hist: ReturnType<typeof useAgentHistory> }) 
           )}
           <ul className="mt-2 max-h-48 overflow-y-auto flex flex-col gap-1">
             {shown.map((h) => (
-              <li key={h.runId} className="flex items-center gap-2">
-                <span className={STATUS[h.status as AgentRunInfo['status']]?.tone}>{STATUS[h.status as AgentRunInfo['status']]?.icon}</span>
-                <span className="min-w-0 flex-1 truncate text-zinc-300" title={h.label}>{h.label || tk('abUntitled')}</span>
-                <span className="shrink-0 text-zinc-500">{ddmmyyyy(h.endedAt)} · {mmss(h.endedAt - h.startedAt)}</span>
+              <li key={h.runId}>
+                <div className="flex items-center gap-2">
+                  <span className={STATUS[h.status as AgentRunInfo['status']]?.tone}>{STATUS[h.status as AgentRunInfo['status']]?.icon}</span>
+                  <span className="min-w-0 flex-1 truncate text-zinc-300" title={h.label}>{h.label || tk('abUntitled')}</span>
+                  <span className="shrink-0 text-zinc-500">{ddmmyyyy(h.endedAt)} · {mmss(h.endedAt - h.startedAt)}</span>
+                </div>
+                {h.steps && h.steps.length > 0 && (
+                  <details className="ms-5 mt-0.5">
+                    <summary className="cursor-pointer select-none text-[11px] text-zinc-500">{fill(tk('abSteps'), h.steps.length)}</summary>
+                    <ul className="mt-1 flex flex-col gap-[3px]" aria-label={tk('abSteps')}>
+                      {buildSteps(h.steps, h.endedAt - h.startedAt).map((b, i) => (
+                        <li key={i} className="relative h-[7px] rounded-sm bg-white/5" title={`${b.name} · ${mmss(b.ms)} · ${b.ok ? '✓' : '✗'}`}>
+                          <span className={`absolute top-0 h-full rounded-sm ${b.ok ? 'bg-emerald-400' : 'bg-rose-400'}`} style={{ left: `${b.left}%`, width: `${b.width}%` }} />
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-1 text-[10.5px] leading-snug text-zinc-600">{tk('abStepsNote')}</p>
+                  </details>
+                )}
               </li>
             ))}
           </ul>
