@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261221-073336-agent-sahiplik-src-kapsam-d01b|improve · Proje beyni]] → [[monitoring]] · [[qa-agile]] · [[wiki]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

@@ -3,7 +3,7 @@ action: settings
 purpose: Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler
 reads: [CLAUDE, PROJECT, STATE, i18n, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE]
-watches: [src/services/settings.ts, src/components/SettingsPage.tsx]
+watches: [src/services/settings.ts, src/components/SettingsPage.tsx, src/components/KeybindingsEditor.tsx, src/services/editorTheme.ts, src/services/keybindings.ts, src/services/SettingsContext.tsx, src/services/settingsNav.ts, src/services/settingsSearch.ts]
 enforcedBy: [scripts/tests/settings-migrate.test.cjs, scripts/tests/settings-search.test.cjs, scripts/tests/settings-selectors.test.cjs, scripts/tests/formatter.test.cjs, scripts/tests/keybindings.test.cjs, scripts/tests/services.test.cjs]
 triggers: ["ayar", "tema", "light", "dark", "yazı tipi", "font", "ayarlar sayfası"]
 type: aksiyon
@@ -75,7 +75,7 @@ Yeni ayarlar: `localHistory` (varsayılan açık), `localHistoryMax` (5-30). Kul
 - **Kullanıcı belgesi:** [[Kisayollar]] · [[Shortcuts]]
 - **Ayrıntı notları:** [[settings-bicimlendirme]] · [[settings-tema]]
 - **Denetleyen testler:** `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`
-- **İzlediği kod:** `src/services/settings.ts`, `src/components/SettingsPage.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `src/services/settings.ts`, `src/components/SettingsPage.tsx`, `src/components/KeybindingsEditor.tsx`, `src/services/editorTheme.ts`, `src/services/keybindings.ts`, `src/services/SettingsContext.tsx`, `src/services/settingsNav.ts`, `src/services/settingsSearch.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]] · [[karar-2026-12#04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz|04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç …]] · [[karar-2026-12#04.12.2026 — Ayarlar kategori içinde özellik bölmelerine ayrıldı|04.12.2026 — Ayarlar kategori içinde özellik bölmelerin…]] · [[karar-2026-12#04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıldı|04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıl…]] · [[karar-2026-12#04.12.2026 — Ayar araması yeniden yazıldı|04.12.2026 — Ayar araması yeniden yazıldı]]
 - **Son sürümler (tahmini):** [[v1.19.13]] · [[v1.13.8]] · [[v1.13.7]]
 - **Harita:** [[MAP]]

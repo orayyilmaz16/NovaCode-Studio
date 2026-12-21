@@ -386,7 +386,7 @@
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 336 |
 | `scripts/doc-secrets.mjs` | 101 |
-| `scripts/doc-sync.mjs` | 240 |
+| `scripts/doc-sync.mjs` | 285 |
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
@@ -420,7 +420,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 271 |
-| `scripts/vault.mjs` | 999 |
+| `scripts/vault.mjs` | 1008 |
 
 ### Testler
 | Dosya | Satır |
@@ -459,7 +459,7 @@
 | `scripts/tests/deps.test.cjs` | 69 |
 | `scripts/tests/devcontainer.test.cjs` | 66 |
 | `scripts/tests/doc-secrets.test.cjs` | 62 |
-| `scripts/tests/docsync.test.cjs` | 84 |
+| `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
 | `scripts/tests/egress.test.cjs` | 45 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
@@ -562,7 +562,7 @@
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 389 |
-| `scripts/tests/watch-coverage.test.cjs` | 25 |
+| `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 
@@ -854,6 +854,7 @@
 | [[ai-agent-window]] | `docs/brain/details/ai-agent-window.md` | Ayrı Ajanlar penceresi (Agent Window): düzen, sağ panel sekmeleri, konum, ortam menüsü, özelleştirmeler ve canlı eklenti bağlantıları |
 | [[ai-chat]] | `docs/brain/details/ai-chat.md` | Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları |
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |
+| [[ai-karar-tek-saglayici]] | `docs/brain/details/ai-karar-tek-saglayici.md` | AI asistanı: tek sağlayıcı, tek model kararının gerekçesi ve sonuçları |
 | [[ai-saglayici-ve-secici]] | `docs/brain/details/ai-saglayici-ve-secici.md` | AI sağlayıcıları ve modeller, Ollama kurulumu, / ve @ seçici, commit mesajı üretimi ve denetim düzeltmeleri ayrıntıları |
 | [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |
 | [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |
@@ -877,12 +878,14 @@
 | [[ui-design-gecmis]] | `docs/brain/details/ui-design-gecmis.md` | Arayüz tasarımı aksiyonunun tarihli düzeltmeleri: denetim dalgaları, yüzen arayüz, kenar çubuğu boşluğu, ayarlar bölmeleri |
 | [[ui-git-panel]] | `docs/brain/details/ui-git-panel.md` | Git paneli, commit satırı, git grafı, fark renkleri ve durum çubuğu menülerinin tasarım ayrıntıları |
 | [[ui-responsive]] | `docs/brain/details/ui-responsive.md` | Telefon, tablet ve masaüstü kırılımları, duyarlı kenar çubuğu ve duyarlılık kuralları |
+| [[updates-gecmis]] | `docs/brain/details/updates-gecmis.md` | Güncelleme: denetim düzeltmeleri ve bağımlılık otopilotu ayrıntıları |
 | [[DOCKER]] | `docs/brain/DOCKER.md` | Docker (otomatik üretilir) |
 | [[KOD-HARITASI]] | `docs/brain/KOD-HARITASI.md` | Kod → aksiyon haritası |
 | [[LOG]] | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |
 | [[MAP]] | `docs/brain/MAP.md` | Kasa haritası |
 | [[MIMARI]] | `docs/brain/MIMARI.md` | Mimari genel bakış |
 | [[Gelen-kutusu]] | `docs/brain/notlar/Gelen-kutusu.md` | Gelen kutusu |
+| [[ONBOARDING]] | `docs/brain/ONBOARDING.md` | Yeni katkıcı rehberi |
 | [[PROJECT]] | `docs/brain/PROJECT.md` | Proje: NovaCode Studio |
 | [[CHARTERS]] | `docs/brain/qa/CHARTERS.md` | Keşif test oturumları (charter) |
 | [[QA]] | `docs/brain/qa/QA.md` | QA altyapısı |

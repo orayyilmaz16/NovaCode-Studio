@@ -10,7 +10,7 @@ let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
 const sh = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const env = { ...process.env }; delete env.NOVA_DOCSYNC;
-const check = (cwd) => { const r = spawnSync(process.execPath, [SCRIPT, 'check'], { cwd, encoding: 'utf8', env }); let j = {}; try { j = JSON.parse(r.stdout); } catch { /* çıktı JSON değil */ } return { code: r.status, eksik: j.eksik || [], raw: r.stdout + r.stderr }; };
+const check = (cwd) => { const r = spawnSync(process.execPath, [SCRIPT, 'check'], { cwd, encoding: 'utf8', env }); let j = {}; try { j = JSON.parse(r.stdout); } catch { /* çıktı JSON değil */ } return { code: r.status, eksik: j.eksik || [], areas: j.areas || [], onerilenTestler: j.onerilenTestler || [], izlenmeyen: j.izlenmeyen || [], raw: r.stdout + r.stderr }; };
 
 const CL = (tr) => `# Changelog\n\n## Unreleased\n\n### tr\n${tr.map((x) => `- ${x}`).join('\n')}\n\n### en\n\n`;
 function repo() {
@@ -74,6 +74,34 @@ const touchCode = ({ d, w }) => { w('src/a.ts', 'export const a = 2;\n'); w('doc
   ok(!(stop(none.d, {}).j || {}).decision, 'kasa kapısı: scripts/brain.mjs olmayan depoda atlanır');
 }
 
+// Sahiplik: aksiyonun `watches` alanı kodun sahibini belirler; sahibi güncellenmediyse hatırlatır, testleri ve izlenmeyen dosyayı önerir
+{
+  const r = repo();
+  r.w('docs/brain/actions/alpha.md', '---\naction: alpha\nwatches: [src/a.ts]\nenforcedBy: [scripts/tests/alpha.test.cjs]\n---\n');
+  r.w('docs/brain/actions/beta.md', '---\naction: beta\nwatches: [src/b/]\n---\n');
+  r.w('scripts/tests/alpha.test.cjs', '// t\n'); r.w('src/orphan.ts', 'export {};\n'); r.w('src/b/x.ts', 'export {};\n');
+  sh(r.d, ['add', '-A']); sh(r.d, ['commit', '-qm', 'owners']);
+  r.w('src/a.ts', 'export const a = 9;\n'); r.w('src/orphan.ts', 'export const o = 1;\n'); r.w('docs/brain/actions/beta.md', '---\naction: beta\nwatches: [src/b/]\n---\nguncel\n'); r.w('AGENT.md', '# a\n## Durum\n- n\n');
+  const c = check(r.d);
+  ok(c.areas.includes('alpha'), 'sahip aksiyon watches ile bulunur', c.raw);
+  ok(c.eksik.some((x) => x.includes('sahibi aksiyon') && x.includes('alpha.md')), 'sahibi güncellenmedi → hatırlatma', c.raw);
+  ok((c.onerilenTestler || []).includes('scripts/tests/alpha.test.cjs'), 'enforcedBy testi önerilir', c.raw);
+  ok((c.izlenmeyen || []).includes('src/orphan.ts'), 'hiçbir watches alanında olmayan dosya bildirilir', c.raw);
+  r.w('docs/brain/actions/alpha.md', '---\naction: alpha\nwatches: [src/a.ts]\nenforcedBy: [scripts/tests/alpha.test.cjs]\n---\nguncel\n');
+  ok(!check(r.d).eksik.some((x) => x.includes('sahibi aksiyon')), 'sahibi güncellenince hatırlatma kapanır');
+}
+// İstem → olası aksiyon (UserPromptSubmit): triggers eşleşmesi; istem metni hiçbir yere yazılmaz
+{
+  const r = repo();
+  r.w('docs/brain/actions/gezgin.md', '---\naction: gezgin\ntriggers: ["gezgin", "dosya ağacı", "sürükle"]\n---\n');
+  sh(r.d, ['add', '-A']); sh(r.d, ['commit', '-qm', 'gezgin']);
+  const prompt = (text) => { const x = spawnSync(process.execPath, [SCRIPT, 'prompt'], { cwd: r.d, encoding: 'utf8', env, input: JSON.stringify({ prompt: text }) }); try { return JSON.parse(x.stdout).hookSpecificOutput.additionalContext; } catch { return x.stdout + x.stderr; } };
+  const c1 = prompt('gezgin dosya ağacında sürükle bırak hatası var');
+  ok(c1.includes('docs/brain/actions/gezgin.md'), 'istem tetikleyicilerle eşleşirse olası aksiyon önerilir', c1.slice(0, 120));
+  ok(!prompt('tamam').includes('Olası aksiyon'), 'kısa/ilgisiz istemde öneri yok');
+  ok(!fs.readdirSync(r.d, { recursive: true }).some((f) => /gezgin dosya/.test(String(f))), 'istem metni diske yazılmaz');
+  ok(!/sürükle bırak hatası/.test(fs.existsSync(path.join(r.d, 'docs/brain/LOG.md')) ? fs.readFileSync(path.join(r.d, 'docs/brain/LOG.md'), 'utf8') : ''), 'istem günlüğe girmez');
+}
 console.log(fails ? `\n${fails} test başarısız` : '\ntüm testler geçti');
 {
   const r = repo(); r.w('src/a.ts', 'export const a = 3;\n'); r.w('docs/brain/actions/ui-design.md', '---\naction: ui-design\n---\nguncel\n');

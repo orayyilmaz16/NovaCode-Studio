@@ -3,7 +3,7 @@ action: search-palette
 purpose: Komut paleti (Ctrl+P / >), proje araması, satıra git
 reads: [CLAUDE, PROJECT, STATE, i18n, settings]
 writes: [CHANGELOG, STATE]
-watches: [src/components/CommandPalette.tsx, electron/workspace/search.cjs]
+watches: [src/components/CommandPalette.tsx, electron/workspace/search.cjs, src/components/SearchPanel.tsx, src/services/palettes.ts, src/services/searchSmart.ts]
 enforcedBy: [scripts/tests/search-panel.test.cjs, scripts/tests/search-redos.test.cjs, scripts/tests/search-smart.test.cjs, scripts/tests/replace.test.cjs]
 triggers: ["palet", "komut paleti", "ara", "arama", "ctrl+p", "satıra git", "hızlı aç"]
 type: aksiyon
@@ -73,7 +73,7 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 - **Yazar:** [[CHANGELOG]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Kisayollar]] · [[Shortcuts]]
 - **Denetleyen testler:** `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`
-- **İzlediği kod:** `src/components/CommandPalette.tsx`, `electron/workspace/search.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `src/components/CommandPalette.tsx`, `electron/workspace/search.cjs`, `src/components/SearchPanel.tsx`, `src/services/palettes.ts`, `src/services/searchSmart.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[DECISIONS#15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açılış sözlüğü bölünmesinin ertelenmesi|15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açı…]] · [[karar-2026-12#04.12.2026 — Ayar araması yeniden yazıldı|04.12.2026 — Ayar araması yeniden yazıldı]] · [[karar-2026-12#04.12.2026 — Ayar arama çubuğu küçük hap biçimine alındı|04.12.2026 — Ayar arama çubuğu küçük hap biçimine alındı]] · [[karar-2026-12#04.12.2026 — Gezgin ve Arama yerel akıllı özellikler, AI öneri yok|04.12.2026 — Gezgin ve Arama: yerel akıllı özellikler, …]] · [[karar-2026-12#04.12.2026 — AI arama yalnız yerel model, yalnız sorgu metni|04.12.2026 — AI arama: yalnız yerel model, yalnız sorgu…]]
 - **Son sürümler (tahmini):** [[v1.27.0]] · [[v1.21.0]] · [[v1.20.0]]
 - **Harita:** [[MAP]]
