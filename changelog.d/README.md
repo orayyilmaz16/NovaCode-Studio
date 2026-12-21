@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261221-152422-sbom-betigi-24c3|docs · SBOM betiği]]
 - [[20261221-151920-coklu-imlec-linked-08c6|feat · Çoklu imleç tuşu ve bağlı düzenleme]] → [[settings]] · [[source-control]] · [[versioning]]
 - [[20261221-151413-ajan-gecmis-arama-799a|improve · Ajan geçmişinde arama]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[search-palette]]
 - [[20261221-144626-veri-akisi-ozeti-2eb3|improve · Veri akışı özeti]] → [[updates]] · [[settings]] · [[docs/brain/actions/audit|audit]]

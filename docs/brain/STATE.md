@@ -55,6 +55,7 @@
 | `smoke:ui` | `electron scripts/smoke-ui.cjs` |
 | `harden:check` | `node scripts/tests/electron-hardening.test.cjs` |
 | `audit` | `node scripts/audit-scan.mjs` |
+| `sbom` | `npm sbom --sbom-format cyclonedx --omit dev --sbom-type application > sbom.cdx.json` |
 | `smoke:matrix` | `electron scripts/smoke-ui.cjs --matrix` |
 | `triage` | `node scripts/triage.mjs` |
 | `audit:check` | `node scripts/audit-scan.mjs --check` |
@@ -548,6 +549,7 @@
 | `scripts/tests/repo-meta.test.cjs` | 56 |
 | `scripts/tests/run-history.test.cjs` | 79 |
 | `scripts/tests/run-tests.test.cjs` | 88 |
+| `scripts/tests/sbom.test.cjs` | 15 |
 | `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
 | `scripts/tests/search-smart.test.cjs` | 103 |

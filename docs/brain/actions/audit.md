@@ -4,7 +4,7 @@ purpose: Sürekli denetim: güvenlik açıkları, performans kayıpları, hatala
 reads: [BRAIN, AUDIT, BACKLOG, security-kvkk]
 writes: [BACKLOG, DECISIONS, AGENT]
 watches: [scripts/audit-scan.mjs]
-enforcedBy: [scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs, scripts/tests/accept-review.test.cjs]
+enforcedBy: [scripts/tests/sbom.test.cjs, scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs, scripts/tests/accept-review.test.cjs]
 triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "bugfix", "audit"]
 type: aksiyon
 ---
@@ -47,10 +47,10 @@ type: aksiyon
 
 - **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[BACKLOG]] · [[security-kvkk]]
 - **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`
+- **Denetleyen testler:** `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`
 - **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[obsidian]] (test ×1) · [[wiki]] (test ×1)
-- **Açık işler:** [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da se…
+- **Açık işler:** [[20261221-152423-sbom-betigi-ce12|21.12.2026 · sbom-betigi]]: Release'e ek dosya olarak bağlamak ve imzalamak CI değişikliği, kurucu onayıyla ayrı PR. · [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da se…
 - **Son devir notları:** [[20261218-190430-kabul-sablon-denetim-7751|18.12.2026 · kabul-sablon-denetim]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bulguları]] · [[DECISIONS#16.12.2026 — Denetim yanlış alarmları gerekçeyle işaretlendi, `ci-cd.md` bölündü|16.12.2026 — Denetim yanlış alarmları gerekçeyle işaret…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#14.12.2026 — CodeQL HTML yorum temizleme regex yerine tarayıcıyla (`stripHtmlComments`)|14.12.2026 — CodeQL: HTML yorum temizleme regex yerine …]]
 - **Son sürümler (tahmini):** [[v1.30.2]] · [[v1.27.2]] · [[v1.27.1]]
@@ -64,3 +64,7 @@ type: aksiyon
 
 ## Kabul kaydı inceleyeni (21.12.2026)
 - Her `VERIFIED` kaydı `by: "agent"` (oturum incelemesi) ya da `by: "kurucu"` (kurucu onayı) taşır; AUDIT "Kasa sağlığı" bunu sayar. Agent incelemesi kurucu onayı yerine geçmez; kurucu gözden geçirince kayıt `by: "kurucu"` yapılır. Test: `accept-review.test.cjs`.
+
+## SBOM (21.12.2026)
+- `npm run sbom` üretim bağımlılıklarının CycloneDX 1.5 SBOM'unu `sbom.cdx.json` dosyasına yazar (`npm sbom --omit dev`; `package-lock.json`'dan, ağ yok; çıktı `.gitignore`'da). Amaç: tedarik zinciri şeffaflığı, sürümde incelemek isteyenler için. Test: `sbom.test.cjs`.
+- **Açık:** sürüm hattına (CI'da Release'e ek dosya) bağlamak ve imzalamak yerelde sınanamayan iş akışı değişikliğidir; kurucu onayıyla ayrı PR'da yapılır.

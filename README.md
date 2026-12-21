@@ -168,6 +168,7 @@ npm run electron:build:linux   # Linux AppImage + .deb (Linux makinesinde)
 | `npm run brain` / `npm run brain:check` | Proje beynini üret / tutarlılığı denetle (md bağlantıları, IPC, i18n, ayar şeması, README/SECURITY/CLAUDE/AGENT/LICENSE tutarlılığı) |
 | `npm run docs:sync` / `npm run docs:check` | README ve SECURITY'deki otomatik blokları (sürüm, aksiyon listesi) güncelle / güncel mi denetle |
 | `npm run audit:check` | Sezgisel güvenlik ve performans denetimi |
+| `npm run sbom` | Üretim bağımlılıklarının CycloneDX SBOM'u (`sbom.cdx.json`, git'e girmez; ağ yok, `package-lock.json`'dan üretilir) |
 | `npm run sync:server` | Ortak düzenleme sunucusunu çalıştır |
 | `npm run smoke:ui` | Arayüz duman testi (gerçek Electron, ayrı profil, ekran dışı pencere) |
 | `npx electron scripts/make-icons.cjs` | Uygulama simgesini `public/logo.svg`'den üret |

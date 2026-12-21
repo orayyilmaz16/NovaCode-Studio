@@ -1,1 +1,0 @@
-- 18.12.2026: Şablonlar, ortak çalışma daveti, ajan panosu ve Dev Container eklendi (dar kapsam, güvenlik öncelikli). Açık: yok (sonraki notlarda kapatıldı ya da yenilendi, 18.12.2026). <!-- alan: templates -->
