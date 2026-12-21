@@ -667,6 +667,12 @@ export const THEME_TEXT = {
   set_cursorBlinking: {
     tr: "İmleç yanıp sönmesi", en: "Cursor blinking", de: "Cursor-Blinken", ru: "Мигание курсора", ar: "وميض المؤشر", es: "Parpadeo del cursor", fr: "Clignotement du curseur", az: "Kursor yanıb-sönməsi",
   },
+  set_multiCursorModifier: {
+    tr: "Çoklu imleç için tuş", en: "Multi-cursor modifier", de: "Taste für mehrere Cursor", ru: "Клавиша для нескольких курсоров", ar: "مفتاح المؤشرات المتعددة", es: "Tecla para varios cursores", fr: "Touche pour plusieurs curseurs", az: "Çoxlu kursor düyməsi",
+  },
+  set_linkedEditing: {
+    tr: "Bağlı düzenleme (eşleşen etiketi birlikte yeniden adlandır)", en: "Linked editing (rename matching tags together)", de: "Verknüpftes Bearbeiten (passende Tags gemeinsam umbenennen)", ru: "Связанное редактирование (переименование парных тегов)", ar: "التحرير المرتبط (إعادة تسمية الوسوم المتطابقة معًا)", es: "Edición vinculada (renombrar etiquetas emparejadas)", fr: "Édition liée (renommer ensemble les balises appariées)", az: "Bağlı redaktə (uyğun teqləri birlikdə adlandır)",
+  },
   set_smoothCaret: {
     tr: "Yumuşak imleç animasyonu", en: "Smooth caret animation", de: "Sanfte Cursor-Animation", ru: "Плавная анимация курсора", ar: "حركة مؤشر سلسة", es: "Animación suave del cursor", fr: "Animation fluide du curseur", az: "Yumşaq kursor animasiyası",
   },

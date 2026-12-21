@@ -25,7 +25,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | PERF-BIGFILE | `src/App.tsx:1` | 2552 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1452 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1458 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:111` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:104,109,112…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
@@ -95,5 +95,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2552, `src/i18n/uiTextTheme.ts` 1452, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/FileTree.tsx` 1037, `src/components/AIAssistant.tsx` 968
+- En büyük kaynak dosyalar: `src/App.tsx` 2552, `src/i18n/uiTextTheme.ts` 1458, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/FileTree.tsx` 1037, `src/components/AIAssistant.tsx` 968
 - Üretim paketi (dist varsa): toplam JS 9562 KB; en büyük: index-CJ2XlUHB.js 386 KB, PtyView-BSN4xqi5.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB
