@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261221-171213-elle-test-rehberi-32dc|21.12.2026 · elle-test-rehberi]] → [[testing]]
 - [[20261221-170058-ajan-cizelge-4463|21.12.2026 · ajan-cizelge]] → [[agent-board]]
 - [[20261221-165550-uzak-arama-457f|21.12.2026 · uzak-arama]] → [[remote-ssh]]
 - [[20261221-165237-bases-canli-87fd|21.12.2026 · bases-canli]] → [[obsidian]]

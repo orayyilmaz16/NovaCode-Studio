@@ -1,0 +1,1 @@
+- 21.12.2026: Elle test rehberi (details/elle-test-rehberi) ve npm run ssh:live (gerçek OpenSSH, Docker) eklendi; uzak arama ssh-sftp testine de bağlandı (gerçek SSH protokolü). Açık: ssh:live Docker kapalı olduğundan henüz koşulmadı; ilk koşu sonucu remote-ssh notuna işlenmeli. <!-- alan: testing -->

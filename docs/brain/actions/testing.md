@@ -61,10 +61,10 @@ Tarihli denetim düzeltmeleri, Test sekmesi, #168 ana süreç modülleri, render
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[STATE]]
 - **Yazar:** [[AGENT]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
-- **Ayrıntı notları:** [[testing-gecmis]]
+- **Ayrıntı notları:** [[elle-test-rehberi]] · [[testing-gecmis]]
 - **Denetleyen testler:** `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs`
 - **İzlediği kod:** `scripts/run-tests.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]]: eski-00 (gerçek GitHub belirteciyle uçtan uca deneme) ve eski-01 (hesap sorgusu) kullanıc… · [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]]: eski-00 (gerçek GitHub belirteci) ve eski-01 (hesap sorgusu) kullanıcı girdisi gerektirir… · [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]]: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi.
+- **Açık işler:** [[20261221-171213-elle-test-rehberi-32dc|21.12.2026 · elle-test-rehberi]]: ssh:live Docker kapalı olduğundan henüz koşulmadı; ilk koşu sonucu remote-ssh notuna işle… · [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]]: eski-00 (gerçek GitHub belirteciyle uçtan uca deneme) ve eski-01 (hesap sorgusu) kullanıc… · [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]]: eski-00 (gerçek GitHub belirteci) ve eski-01 (hesap sorgusu) kullanıcı girdisi gerektirir… · [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]]: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi.
 - **İlgili kararlar (tahmini):** [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar]] · [[DECISIONS#16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC…]] · [[DECISIONS#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[DECISIONS#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]]
 - **Son sürümler (tahmini):** [[v1.29.0]] · [[v1.18.3]] · [[v1.18.2]]
 - **Harita:** [[MAP]]
@@ -74,3 +74,5 @@ Tarihli denetim düzeltmeleri, Test sekmesi, #168 ana süreç modülleri, render
 
 - **Onarım döngüsü (17.12.2026):** Test panelinde "YZ ile düzelt" (ajan kipi, başarısız testin bağlamıyla) artık **izleme kipini de açar**; ajan dosyaları düzenledikçe testler kendiliğinden yeniden koşar ve sonuç aynı panele yansır. Döngü: başarısız test → Düzelt → ajan düzenler → izleme yeniden koşar → yeşil olunca durur. Ajanın bittiğini bildiren ayrı bir olay yoktur (bilinçli: izleme yeterli).
 
+## Elle test rehberi (21.12.2026)
+Otomatik testin göremediği şeyler (gerçek pencere, gerçek SSH, Release) için adım adım liste: [[details/elle-test-rehberi|elle-test-rehberi]]. Gerçek OpenSSH denetimi: `npm run ssh:live` (Docker gerekir, kapalıysa atlar).

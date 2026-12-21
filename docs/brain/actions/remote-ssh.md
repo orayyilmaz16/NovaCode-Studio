@@ -3,7 +3,7 @@ action: remote-ssh
 purpose: Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya bağlan, uzak klasörü Gezgin'de aç/düzenle/kaydet (SFTP), uzak terminal
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, terminal, explorer]
 writes: [CHANGELOG, DECISIONS, security-kvkk, testing, AGENT]
-watches: [electron/remote/, electron/workspace/wsl.cjs, src/components/RemoteDialog.tsx, src/components/RemoteMenu.tsx]
+watches: [scripts/ssh-live.cjs, electron/remote/, electron/workspace/wsl.cjs, src/components/RemoteDialog.tsx, src/components/RemoteMenu.tsx]
 enforcedBy: [scripts/tests/ssh-search.test.cjs, scripts/tests/ssh.test.cjs, scripts/tests/ssh-sftp.test.cjs, scripts/tests/ssh-tunnel.test.cjs]
 triggers: ["ssh", "uzak", "remote", "sftp", "sunucuya bağlan", "uzak klasör"]
 type: aksiyon
@@ -73,6 +73,13 @@ Sohbet kutusu üstündeki konum menüsü SSH ve "Uzak ortamları yönet" satırl
 ## SSH port tüneli (09.12.2026)
 Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `TunnelHost` → `TunnelDialog` (portal, lazy) açar. Ana süreç `electron/remote/ssh-tunnel.cjs` (`createTunnels`, sahte istemciyle test edilir: `scripts/tests/ssh-tunnel.test.cjs`); IPC `ssh:tunnelList/tunnelOpen/tunnelClose` (`ssh.cjs`, ana + Agent penceresi, preload `ssh.tunnel*`). Yerel yönlendirme: `127.0.0.1:<yerel>` → bağlı oturumdan `forwardOut` ile `<uzak ana>:<uzak port>`. Kurallar: yalnız 127.0.0.1 dinler, yerel port 1024-65535 (0 = otomatik), uzak ana bilgisayar adı güvenli karakter kümesi (`core.cleanTunnel`), en çok 8 tünel / tünel başına 64 soket, sunucu kopunca tüneller kapanır, hiçbir şey diske yazılmaz. KVKK: 3. parti ve yurt dışı aktarım yok; trafik yalnız kullanıcının kendi SSH sunucusuna gider. Seçilmeyen alternatif: vscode.dev uzak tüneli (Microsoft aktarma sunucusu = yurt dışı aktarım).
 
+## Uzak klasörde arama (21.12.2026)
+- `search:text` kökü boşsa ve uzak çalışma alanı açıksa `ssh.fs.searchText` → `electron/remote/ssh-search.cjs` (`searchRemote`) çalışır. **Yeni IPC yok** (mevcut kanal, `ipc-reviewed.json` değişmedi).
+- **Güvenlik:** yalnız düz metin (regex `remote-regex` ile reddedilir: uzak içerikte ReDoS/CPU); yalnız etkin klasörün altı, adlarla inilir (`..` ve `/` içeren ad atlanır), sembolik bağ ve özel dosya izlenmez/okunmaz; `search-rules.cjs` ile yerel arama kuralları ortak (`IGNORED`, `BINARY_EXT`, `SECRET`).
+- **Bütçe:** 1500 dosya, 800 klasör, dosya başına 256 KB, toplam 12 MB, 20 sn, 4 paralel; aşılırsa `partial: true` ve panelde "kısmi olabilir" notu (`searchRemoteLimit`, 8 dil). Yeni arama eskisini iptal eder (`AbortSignal`).
+- **KVKK:** veri = kullanıcının kendi uzak sunucusundaki dosya içeriği; amaç = kullanıcının istediği arama; hukuki sebep = kullanıcı eylemi; saklama yok (yalnız bellek, eşleşen satır ≤200 karakter arayüze); 3. tarafa ve yurt dışına aktarım yok (kullanıcının zaten kurduğu SSH bağlantısı dışında yeni bağlantı yok).
+- **Test:** `ssh-search.test.cjs` (sahte SFTP), `ssh-sftp.test.cjs` (gerçek SSH/SFTP protokolü, ssh2 sunucusu: arama, symlink, NUL, node_modules). **Gerçek OpenSSH:** `npm run ssh:live` (`scripts/ssh-live.cjs`): Docker açıksa tek kullanımlık kapsayıcı (yalnız 127.0.0.1, rastgele parola, bitince silinir) üstünde bağlantı, parmak izi, okuma/yazma (posix-rename), arama, symlink kaçışı, ad değiştirme, silme sınanır; Docker kapalıysa 0 ile atlar. Betik yazıldığında Docker kapalıydı: **gerçek koşusu henüz yapılmadı**, ilk koşu sonucu bu nota işlenmeli. Elle adımlar: [[details/elle-test-rehberi|elle-test-rehberi]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -80,7 +87,7 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[security-kvkk]] · [[testing]] · [[AGENT]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Denetleyen testler:** `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`
-- **İzlediği kod:** `electron/remote/`, `electron/workspace/wsl.cjs`, `src/components/RemoteDialog.tsx`, `src/components/RemoteMenu.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `scripts/ssh-live.cjs`, `electron/remote/`, `electron/workspace/wsl.cjs`, `src/components/RemoteDialog.tsx`, `src/components/RemoteMenu.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261221-165550-uzak-arama-457f|21.12.2026 · uzak-arama]]: gerçek SSH sunucusunda elle denenmedi. · [[20261221-123940-ssh2-v2-78a8|21.12.2026 · ssh2-v2]]: gerçek bir uzak SSH sunucusuna karşı elle bağlantı denemesi yapılmadı (kullanıcı ortamı g…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)|08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kur…]] · [[karar-2026-11#23.11.2026 (uzak çalışma alanı)|23.11.2026 (uzak çalışma alanı)]]
 - **Son sürümler (tahmini):** [[v1.31.1]]

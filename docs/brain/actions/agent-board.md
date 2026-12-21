@@ -22,6 +22,10 @@ Panoda istem, yanıt veya dosya İÇERİĞİ yoktur; yalnız etiket, durum, adı
 ## Test
 `scripts/tests/agent-board.test.cjs`: durum makinesi, çakışma (aynı/farklı dosya, bitince kalkar), etiket/hata/dosya sınırları, göreli yol, ai.cjs ve preload entegrasyonu, 8 dil.
 
+## Çalışma çizelgesi (21.12.2026)
+- Geçmiş bölümü, ≥ 2 kayıt varsa son 12 çalıştırmayı zaman ekseninde çubuk olarak gösterir (`src/services/agentTimeline.ts` `buildTimeline`; renk = durum, ipucu = başlık · süre).
+- **Veri sınırı değişmedi:** yalnız geçmişte zaten saklanan `label`, `status`, `startedAt`, `endedAt` kullanılır; yeni alan toplanmaz/saklanmaz, adım içeriği ya da araç argümanı yoktur. Servis saf hesaptır (okuma/yazma/ağ yok, testle denetlenir). Adım düzeyinde çizelge bilinçle yapılmadı: geçmişin dar veri sınırını genişletir (kurucu gizlilik kararı gerekir).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

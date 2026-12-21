@@ -61,5 +61,6 @@ Alt paneldeki Test sekmesi kullanıcı projesinin testlerini çalıştırıp öz
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[testing]]
+- **Kardeş notlar:** [[elle-test-rehberi]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
