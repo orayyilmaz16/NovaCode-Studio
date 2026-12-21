@@ -44,6 +44,18 @@ const root = path.join(__dirname, '..', '..');
   ok([...L.reachable(g, ['a.md'])].sort().join() === 'a.md,b.md,c.md', 'yönlü erişilebilirlik');
 
   // ---- blok ve ön yazı
+  { // md koruma: blok içine elle yazılan "## " bölümü silinmez, bloğun önüne taşınır; üretilen satırlar yeniden yazılır; idempotent
+    const body = '## Bağlantılar (otomatik)\n\n- **Harita:** [[MAP]]';
+    const doc = 'Önsöz\n\n<!-- y:start -->\n## Bağlantılar (otomatik)\n\n- eski satır\n\n## Elle bölüm\nÖnemli metin\n\n## İkinci\nSon\n<!-- y:end -->\nSon not\n';
+    let n = 0;
+    const r1 = L.upsertBlock(doc, 'y', body, undefined, { keepForeign: true, onKept: (k) => { n = k; } });
+    ok(n === 2 && /## Elle bölüm\nÖnemli metin/.test(r1) && /## İkinci\nSon/.test(r1) && !/eski satır/.test(r1), 'upsertBlock keepForeign: elle bölümler kurtarılır, eski üretilen satır gider');
+    const blockPart = r1.slice(r1.indexOf('<!-- y:start -->'), r1.indexOf('<!-- y:end -->'));
+    ok(!/Elle bölüm|Önemli metin/.test(blockPart) && r1.indexOf('Önemli metin') < r1.indexOf('<!-- y:start -->'), 'kurtarılan bölüm bloğun DIŞINDA ve önünde');
+    ok(L.upsertBlock(r1, 'y', body, undefined, { keepForeign: true }) === r1, 'ikinci üretim aynı sonucu verir (idempotent, bölüm çoğalmaz)');
+    ok(!/Elle bölüm/.test(L.upsertBlock(doc, 'y', body)), 'keepForeign kapalıyken eski davranış (blok içi silinir): yalnız açık kullanımda koruma');
+    ok(/Son not/.test(r1) && /Önsöz/.test(r1), 'bloğun dışındaki metne dokunulmaz');
+  }
   const once = L.upsertBlock('Metin\n', 'x', 'gövde 1');
   ok(/<!-- x:start -->\ngövde 1\n<!-- x:end -->/.test(once) && L.upsertBlock(once, 'x', 'gövde 1') === once, 'blok ekleme idempotent');
   // yetim bitiş/başlangıç işareti: temizlenir, tekrar üretimde blok birikmez

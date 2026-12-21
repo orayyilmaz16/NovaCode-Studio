@@ -45,6 +45,8 @@ purpose: Otomatik testin göremediği şeyler için adım adım elle deneme rehb
 ## Hâlâ açık (senin kararın/girdin gerekir)
 - Analitik ENDPOINT için alan adı. Eski-00/01 için gerçek GitHub girişi (belirteci sohbete yapıştırma). Ajan geçmişi kabul listesindeki `by: "agent"` 16 kayıt. SBOM imzalama (ek izin ister).
 
+İlgili: [[docs/brain/actions/qa-automation|qa-automation]] · [[docs/brain/actions/ci-cd|ci-cd]] · [[docs/brain/actions/release|release]] · [[docs/brain/actions/remote-ssh|remote-ssh]] · [[docs/brain/actions/preview|preview]] · [[docs/brain/actions/agent-board|agent-board]]
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

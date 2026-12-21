@@ -69,6 +69,8 @@ Alt terminal `main` kartının içinden çıkarıldı: `aw-body` içinde sütun 
 
 Agent Window PTY oturum hook'u (`useAgentTerminals`, grup/panel tipleri, `MAX_SPLIT` vb.) 08.12.2026'da `src/services/agentTerminals.ts` dosyasına taşındı; `AgentTerminal.tsx` yalnız `TerminalDock` bileşenini dışa aktarır (Fast Refresh uyumu).
 
+İlgili: [[docs/brain/actions/settings|settings]] · [[docs/brain/actions/testing|testing]]
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

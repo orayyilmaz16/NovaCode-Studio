@@ -50,6 +50,8 @@ vercel.com | tıklama | Vercel belirteç sayfası
 example.com | örnek | Arayüzde örnek adres metni
 <!-- egress:end -->
 
+İlgili: [[docs/brain/actions/analytics|analytics]] · [[docs/brain/actions/mcp|mcp]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[docs/brain/actions/updates|updates]]
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

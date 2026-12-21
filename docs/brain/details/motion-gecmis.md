@@ -40,6 +40,8 @@ Editör sütunu `flex-col`; sekme çubuğu (`h-[38px]`) ve yol çubuğu (`h-[22p
 
 **Arama çubuğu hap biçimi (04.12.2026):** `.settings-search` küçük başlar (220 px), odakta ya da içi doluyken 340 px'e `max-width` ile genişler (`--dur-slow`; tek küçük öğe için bilinçli istisna, içerik düzenini etkilemez). Girdi tam yuvarlak (`border-radius: 9999px`), kenarlıksız yumuşak zemin; üzerine gelince koyulaşır, odakta editör zeminine ve vurgu kenarlığına geçer. Hepsi jeton süresi; reduced-motion/`data-motion=off`'ta anlık.
 
+İlgili: [[docs/brain/actions/ui-design|ui-design]] · [[docs/brain/actions/performance|performance]]
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

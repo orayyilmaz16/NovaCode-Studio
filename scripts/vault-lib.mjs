@@ -148,14 +148,39 @@ export function reachable(graph, roots) {
   return seen;
 }
 
-/** İşaretli bloğu (<!-- ad:start --> … <!-- ad:end -->) değiştirir; yoksa sona (ya da `where` işlevinin verdiği konuma) ekler. */
-export function upsertBlock(text, name, body, where) {
+/**
+ * Bloğun eski içinden, üretecin yazmadığı elle yazılmış `## ` bölümlerini ayırır (md koruma): blok yeniden üretilirken bu bölümler
+ * silinmesin diye bloğun önüne taşınır. Bir bölüm = yeni gövdede olmayan `## ` başlığından sonraki başlığa/bloğun sonuna kadar olan satırlar.
+ * Yalnız bu başlık biçiminde yabancı metin kurtarılır; üretilen satırlar (`- ` maddeleri vb.) her zaman yeniden yazılır.
+ */
+export function foreignSections(oldInner, newBody) {
+  const keep = [];
+  const lines = oldInner.split("\n");
+  const fresh = new Set(newBody.split("\n").map((l) => l.trim()));
+  let cur = null;
+  for (const l of lines) {
+    if (/^## /.test(l)) { cur = fresh.has(l.trim()) ? null : [l]; if (cur) keep.push(cur); continue; }
+    if (cur) cur.push(l);
+  }
+  return keep.map((sec) => sec.join("\n").replace(/\s+$/, "")).filter((x) => x.split("\n").length > 1);
+}
+
+/** İşaretli bloğu (<!-- ad:start --> … <!-- ad:end -->) değiştirir; yoksa sona (ya da `where` işlevinin verdiği konuma) ekler.
+ *  opts.keepForeign: blok içine elle yazılmış `## ` bölümlerini silmek yerine bloğun önüne taşır (opts.onKept(bölümSayısı) çağrılır). */
+export function upsertBlock(text, name, body, where, opts = {}) {
   const start = `<!-- ${name}:start -->`;
   const end = `<!-- ${name}:end -->`;
   const block = `${start}\n${body.replace(/\s+$/, "")}\n${end}`;
   const i = text.indexOf(start);
   const j = text.indexOf(end);
-  if (i >= 0 && j > i) return text.slice(0, i) + block + text.slice(j + end.length);
+  if (i >= 0 && j > i) {
+    let head = text.slice(0, i);
+    if (opts.keepForeign) {
+      const kept = foreignSections(text.slice(i + start.length, j), body);
+      if (kept.length) { head = head.replace(/\s*$/, "") + "\n\n" + kept.join("\n\n") + "\n\n"; if (opts.onKept) opts.onKept(kept.length); }
+    }
+    return head + block + text.slice(j + end.length);
+  }
   // Yetim işaret (bölme/taşıma sırasında bloğun yarısı kopmuş): temizlenmezse her üretimde yeni blok birikir (idempotent olmaz)
   text = text.split(end).join("").split(start).join("");
   if (where) return where(text, block);

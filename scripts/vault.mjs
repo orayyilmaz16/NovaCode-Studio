@@ -437,7 +437,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     const sib = details.filter((x) => x !== d && x.parent === d.parent);
     if (sib.length) lines.push(`- **Kardeş notlar:** ${sib.map((x) => wl(x.file)).join(" · ")}`);
     lines.push(`- **Harita:** ${wl(MAP_FILE, "MAP")}`);
-    edit(d.file, (t) => upsertBlock(ensureType(t, "ayrinti"), "vault:links", lines.join("\n")));
+    edit(d.file, (t) => upsertBlock(ensureType(t, "ayrinti"), "vault:links", lines.join("\n"), undefined, { keepForeign: true, onKept: (n) => console.warn(`Korundu: ${d.file} bloğundaki ${n} elle yazılmış bölüm blok dışına taşındı (üretilen bloğa elle yazma).`) }));
   }
 
   // ---- komşu aksiyonlar: aynı kodu ya da aynı testi paylaşan aksiyonlar (gerçek ön yazı verisinden, tahmin yok)
@@ -473,7 +473,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     const ctxRel = ctx.relBy.get(a.name) || [];
     if (ctxRel.length) lines.push(`- **Son sürümler (tahmini):** ${ctxRel.map((f) => wl(f)).join(" · ")}`);
     lines.push(`- **Harita:** ${wl(MAP_FILE, "MAP")}`);
-    edit(a.file, (t) => upsertBlock(ensureType(t, "aksiyon"), "vault:links", lines.join("\n")));
+    edit(a.file, (t) => upsertBlock(ensureType(t, "aksiyon"), "vault:links", lines.join("\n"), undefined, { keepForeign: true, onKept: (n) => console.warn(`Korundu: ${a.file} bloğundaki ${n} elle yazılmış bölüm blok dışına taşındı (üretilen bloğa elle yazma).`) }));
   }
 
   // ---- dizinler: durum.d ve changelog.d

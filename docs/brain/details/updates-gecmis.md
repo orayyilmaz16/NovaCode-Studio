@@ -43,6 +43,8 @@ Dependabot (günlük) ve `runtime-watch.yml` (Electron) üzerine biner; çakış
 - **Bildirim:** yeni issue ve içerik (parmak izi) değişince issue yorumu e-posta olarak gider; `auto/*` CI hatası zaten `ci-failure-issue.yml` ile issue açar. Bekleyen kalmayınca issue kendiliğinden kapanır.
 - GITHUB_TOKEN ile açılan PR `pull_request_target`/`pull_request` iş akışlarını tetiklemez; bu yüzden otopilot PR gövdesine ek olarak `dep-review.mjs` yorumunu kendisi yazar. `dep-review.yml` Dependabot PR'ları için çalışır. gitleaks tam geçmiş taramasında Monaco derlenmiş dosyası yanlış alarmı `.gitleaksignore` ile dar izinlidir (27.11.2026).
 
+İlgili: [[docs/brain/actions/release|release]] · [[docs/brain/actions/ci-cd|ci-cd]] · [[docs/brain/actions/versioning|versioning]]
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

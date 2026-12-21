@@ -22,6 +22,8 @@ Tüm 3. parti action'lar tam commit SHA'ya sabit (yanında sürüm yorumu). Rele
 - Elle yeniden deneme: Actions → CI/CD → Run workflow → `release_tag` (ör. v1.5.1). Derlenen kod, workflow'un çalıştırıldığı dal/commit’tir (etiket eski kodda kalmış olabilir); etiket yalnız Release adı ve notu içindir. Kalite işi yeşilse kurulum ve Release üretilir.
 - Hız: `NPM_CONFIG_{FUND,AUDIT}=false`, `PREFER_OFFLINE`, electron/electron-builder önbelleği (SHA sabitli `actions/cache`); eski PR koşuları iptal edilir, main koşuları iptal edilmez.
 
+İlgili: [[docs/brain/actions/release|release]] · [[docs/brain/actions/testing|testing]] · [[docs/brain/actions/security-kvkk|security-kvkk]]
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
