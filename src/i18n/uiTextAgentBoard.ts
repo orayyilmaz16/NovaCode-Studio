@@ -61,6 +61,12 @@ export const AB_TEXT = {
   'abHistoryEmpty': {
     tr: "Kayıtlı çalıştırma yok.", en: "No saved runs.", de: "Keine gespeicherten Läufe.", ru: "Нет сохранённых запусков.", ar: "لا توجد عمليات محفوظة.", es: "No hay ejecuciones guardadas.", fr: "Aucune exécution enregistrée.", az: "Saxlanmış icra yoxdur.",
   },
+  'abHistorySearch': {
+    tr: "Geçmişte ara", en: "Search history", de: "Im Verlauf suchen", ru: "Поиск в истории", ar: "البحث في السجل", es: "Buscar en el historial", fr: "Rechercher dans l'historique", az: "Tarixçədə axtar",
+  },
+  'abHistoryNoMatch': {
+    tr: "Eşleşen kayıt yok.", en: "No matching runs.", de: "Keine passenden Läufe.", ru: "Совпадений нет.", ar: "لا توجد سجلات مطابقة.", es: "Sin coincidencias.", fr: "Aucun résultat.", az: "Uyğun qeyd yoxdur.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AbTextKey = keyof typeof AB_TEXT;

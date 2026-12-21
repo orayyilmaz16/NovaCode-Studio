@@ -4,6 +4,7 @@ import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentBoard';
 import type { AgentRunInfo } from '../types';
 import { useAgentHistory } from '../services/agentRuns';
+import { filterHistory, HISTORY_SEARCH_MIN } from '../services/historyFilter';
 
 // Çoklu ajan panosu: aynı anda çalışan ajanların durumu ve dosya çakışması uyarısı. Kural: docs/brain/actions/agent-board.md
 const tk = (k: string) => t(k as TextKey);
@@ -82,7 +83,9 @@ export function AgentBoardPane({ runs }: { runs: AgentRunInfo[] }) {
 /** İsteğe bağlı geçmiş: varsayılan kapalı; açıkça açılınca yerelde 30 gün saklanır, silme düğmesi vardır. */
 function HistorySection({ hist }: { hist: ReturnType<typeof useAgentHistory> }) {
   const d = hist.data;
+  const [q, setQ] = useState('');
   if (!d) return null;
+  const shown = filterHistory(d.entries, q);
   return (
     <details className="mx-2 mb-2 rounded-lg border border-nv-border p-2.5 text-[12px] text-zinc-400">
       <summary className="cursor-pointer select-none">{tk('abHistory')}{d.enabled ? ` (${d.entries.length})` : ''}</summary>
@@ -92,8 +95,13 @@ function HistorySection({ hist }: { hist: ReturnType<typeof useAgentHistory> }) 
       <p className="mt-1 leading-snug text-zinc-500">{fill(tk('abHistoryInfo'), d.retentionDays)}</p>
       {d.enabled && (d.entries.length === 0 ? <p className="mt-2 text-zinc-500">{tk('abHistoryEmpty')}</p> : (
         <>
+          {d.entries.length >= HISTORY_SEARCH_MIN && (
+            <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={80} placeholder={tk('abHistorySearch')} aria-label={tk('abHistorySearch')}
+              className="mt-2 w-full rounded-md bg-transparent border border-nv-border px-2 py-1 text-[12px] text-zinc-200 outline-none focus:border-[var(--accent)]" />
+          )}
+          {q && shown.length === 0 && <p className="mt-2 text-zinc-500">{tk('abHistoryNoMatch')}</p>}
           <ul className="mt-2 max-h-48 overflow-y-auto flex flex-col gap-1">
-            {d.entries.map((h) => (
+            {shown.map((h) => (
               <li key={h.runId} className="flex items-center gap-2">
                 <span className={STATUS[h.status as AgentRunInfo['status']]?.tone}>{STATUS[h.status as AgentRunInfo['status']]?.icon}</span>
                 <span className="min-w-0 flex-1 truncate text-zinc-300" title={h.label}>{h.label || tk('abUntitled')}</span>

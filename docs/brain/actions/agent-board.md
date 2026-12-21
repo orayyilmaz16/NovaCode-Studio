@@ -3,8 +3,8 @@ action: agent-board
 purpose: Çoklu ajan panosu: eşzamanlı ajan çalıştırmalarının durumu ve dosya çakışması uyarısı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ai-assistant, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
-watches: [electron/ai/run-board.cjs, electron/ai/run-history.cjs, electron/ai/ai.cjs, src/components/AgentBoardPane.tsx, src/services/agentRuns.ts]
-enforcedBy: [scripts/tests/agent-board.test.cjs, scripts/tests/run-history.test.cjs]
+watches: [src/services/historyFilter.ts, electron/ai/run-board.cjs, electron/ai/run-history.cjs, electron/ai/ai.cjs, src/components/AgentBoardPane.tsx, src/services/agentRuns.ts]
+enforcedBy: [scripts/tests/history-filter.test.cjs, scripts/tests/agent-board.test.cjs, scripts/tests/run-history.test.cjs]
 triggers: ["pano", "board", "çoklu ajan", "multi agent", "çakışma", "eşzamanlı"]
 type: aksiyon
 ---
@@ -27,9 +27,10 @@ Panoda istem, yanıt veya dosya İÇERİĞİ yoktur; yalnız etiket, durum, adı
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `agent-board.test.cjs`, `run-history.test.cjs`
-- **İzlediği kod:** `electron/ai/run-board.cjs`, `electron/ai/run-history.cjs`, `electron/ai/ai.cjs`, `src/components/AgentBoardPane.tsx`, `src/services/agentRuns.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `history-filter.test.cjs`, `agent-board.test.cjs`, `run-history.test.cjs`
+- **İzlediği kod:** `src/services/historyFilter.ts`, `electron/ai/run-board.cjs`, `electron/ai/run-history.cjs`, `electron/ai/ai.cjs`, `src/components/AgentBoardPane.tsx`, `src/services/agentRuns.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/ai-assistant|ai-assistant]] (kod ×3)
+- **Son devir notları:** [[20261221-151414-ajan-gecmis-arama-8bd1|21.12.2026 · ajan-gecmis-arama]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — PR çakışmaları için `sync main` (dosya başına otomatik çözüm)|11.12.2026 — PR çakışmaları için `sync:main` (dosya baş…]] · [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]]
 - **Son sürümler (tahmini):** [[v1.30.0]]
 - **Harita:** [[MAP]]
@@ -44,3 +45,7 @@ Panoda istem, yanıt veya dosya İÇERİĞİ yoktur; yalnız etiket, durum, adı
 
 ## Karar: geçmiş varsayılan olarak diske yazılmaz, okuma kilidi yok (18.12.2026; geçmiş 21.12.2026'da isteğe bağlı eklendi)
 Pano süre (`mm:ss`) ve biten koşuları (son 20) zaten gösterir, ama yalnız bellekte. Diske kalıcı geçmiş KASITLI eklenmedi: etiket sohbet başlığından türer (kullanıcı metni olabilir), kalıcılık yeni bir kişisel veri deposu ve saklama süresi sorusu açar; getirisi düşük. İhtiyaç doğarsa önce saklama süresi ve silme düğmesi tasarlanır. Okuma kilidi de eklenmedi: okuma zararsızdır, gerçek çakışma yazmadır (yazma kilidi var).
+
+## Geçmişte arama (21.12.2026)
+- **Ne:** geçmiş en az 6 kayıt olunca üstünde arama kutusu çıkar; boşlukla ayrılmış sözcüklerin hepsi başlıkta ya da durumda geçmeli (büyük/küçük harf ve Türkçe İ/i yok sayılır). Yalnız ekrandaki liste süzülür: `src/services/historyFilter.ts` (saf), test `history-filter.test.cjs`.
+- **KVKK:** yeni veri yok; geçmiş hâlâ varsayılan kapalı, yalnız yerelde, 30 gün. Arama metni saklanmaz ve hiçbir yere gönderilmez.
