@@ -39,7 +39,7 @@ Yerel dosya + yerel Docker. İmaj ilk kullanımda kayıt defterinden (Docker Hub
 - **Denetleyen testler:** `devcontainer.test.cjs`
 - **İzlediği kod:** `src/services/devContainer.ts`, `src/services/useDevContainer.ts`, `src/i18n/uiTextDevContainer.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[i18n]] (kod ×1)
-- **Son devir notları:** [[20261221-091838-devcontainer-dockerfile-baslangic-bf2e|21.12.2026 · devcontainer-dockerfile-baslangic]] · [[20261221-083048-dockerfile-ve-ajan-gecmisi-4794|21.12.2026 · dockerfile-ve-ajan-gecmisi]] · [[20261218-191840-docker-node-python-0528|18.12.2026 · docker-node-python]]
+- **Son devir notları:** [[20261221-091838-devcontainer-dockerfile-baslangic-bf2e|21.12.2026 · devcontainer-dockerfile-baslangic]] · [[20261221-083048-dockerfile-ve-ajan-gecmisi-4794|21.12.2026 · dockerfile-ve-ajan-gecmisi]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği ve isteğe…]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]] · [[karar-2026-12#04.12.2026 — `motion-press` kapsayıcılarda yasak|04.12.2026 — `motion-press` kapsayıcılarda yasak]] · [[karar-2026-11#27.11.2026 (Docker boru hattı)|27.11.2026 (Docker boru hattı)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + Caddy, sslip.io)|27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + …]]
 - **Son sürümler (tahmini):** [[v1.31.1]] · [[v1.31.0]] · [[v1.30.2]]
 - **Harita:** [[MAP]]

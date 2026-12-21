@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261221-170057-ajan-cizelge-d9ff|improve · Ajan çalışma çizelgesi]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[preview]] · [[ui-design]]
 - [[20261221-165549-uzak-arama-4376|feat · Uzak klasörde arama]] → [[remote-ssh]] · [[search-palette]] · [[terminal]]
 
 Bağlam: [[MAP]]

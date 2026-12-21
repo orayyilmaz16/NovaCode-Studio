@@ -67,6 +67,9 @@ export const AB_TEXT = {
   'abHistoryNoMatch': {
     tr: "Eşleşen kayıt yok.", en: "No matching runs.", de: "Keine passenden Läufe.", ru: "Совпадений нет.", ar: "لا توجد سجلات مطابقة.", es: "Sin coincidencias.", fr: "Aucun résultat.", az: "Uyğun qeyd yoxdur.",
   },
+  'abTimeline': {
+    tr: "Zaman çizelgesi (son çalıştırmalar)", en: "Timeline (recent runs)", de: "Zeitleiste (letzte Läufe)", ru: "Временная шкала (последние запуски)", ar: "الجدول الزمني (آخر التشغيلات)", es: "Cronología (ejecuciones recientes)", fr: "Chronologie (exécutions récentes)", az: "Zaman xətti (son işə salmalar)"
+  },
 } satisfies Record<string, Dict>;
 
 export type AbTextKey = keyof typeof AB_TEXT;
