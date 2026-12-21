@@ -34,20 +34,16 @@ export function buildExportHtml(cleanBody: string, title: string, lang = 'en'): 
 }
 
 /**
- * Önizleme kökünü dışa aktarmaya hazırlar: bağlantı düğmeleri (https) gerçek <a> olur, kalan düğmeler atılır, sonra temizlenir.
+ * Önizleme kökünü dışa aktarmaya hazırlar: https bağlantı düğmeleri "metin (adres)" düz metnine çevrilir (DOM'dan okunan metin
+ * hiçbir zaman href/HTML olarak yazılmaz; yazdırılınca da adres görünür), kalan düğmeler atılır, sonra temizlenir.
  * `sanitize` DOMPurify'ı (EXPORT_PURIFY ile) çağırır; enjekte edilir ki bu modül ağır bağımlılık çekmesin.
  */
 export function previewToBody(root: HTMLElement, sanitize: (html: string) => string): string {
   const clone = root.cloneNode(true) as HTMLElement;
   clone.querySelectorAll('button').forEach((b) => {
     const url = b.getAttribute('title') ?? '';
-    if (/^https:\/\//i.test(url)) {
-      const a = document.createElement('a');
-      a.setAttribute('href', url);
-      a.setAttribute('rel', 'noopener noreferrer');
-      a.textContent = b.textContent;
-      b.replaceWith(a);
-    } else b.remove();
+    if (/^https:\/\//i.test(url)) b.replaceWith(document.createTextNode(`${b.textContent ?? ''} (${url})`));
+    else b.remove();
   });
   return sanitize(clone.innerHTML);
 }

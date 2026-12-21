@@ -20,6 +20,8 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
   const P = m.EXPORT_PURIFY;
   ok(['script', 'iframe', 'form', 'button', 'foreignObject', 'base', 'meta'].every((x) => P.FORBID_TAGS.includes(x)), 'temizleme: betik, çerçeve, form, düğme, foreignObject, base/meta yasak');
   ok(P.ALLOWED_URI_REGEXP.test('https://a.example') && P.ALLOWED_URI_REGEXP.test('data:image/png;base64,AA') && !P.ALLOWED_URI_REGEXP.test('http://a.example') && !P.ALLOWED_URI_REGEXP.test('javascript:alert(1)') && !P.ALLOWED_URI_REGEXP.test('data:text/html,x'), 'temizleme: yalnız https ve data:image bağlantısı');
+  const srcTs = rd('src/services/mdExport.ts');
+  ok(!/setAttribute\('href'|\.href\s*=\s*(?!url\b)/.test(srcTs.replace(/a\.href = url; a\.download/, '')) && /createTextNode\(`\$\{b\.textContent \?\? ''\} \(\$\{url\}\)`\)/.test(srcTs), 'DOM metni href olarak yazılmaz: bağlantı "metin (adres)" düz metnine çevrilir (CodeQL xss-through-dom)');
   const pv = rd('src/components/Preview.tsx');
   ok(/kind === 'md' && !urlMode && \(/.test(pv) && /exportMd/.test(pv) && /import\('dompurify'\)/.test(pv) && /ref=\{mdRef\}/.test(pv), 'önizleme: düğme yalnız Markdown önizlemesinde, DOMPurify tembel yüklenir');
   const tx = /pvExportHtml: \{([\s\S]*?)\n  \},/.exec(rd('src/i18n/uiTextTheme.ts'));

@@ -296,7 +296,7 @@
 | `src/services/mcpStore.ts` | 32 |
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
-| `src/services/mdExport.ts` | 62 |
+| `src/services/mdExport.ts` | 58 |
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/newProject.ts` | 3 |
 | `src/services/notebook.ts` | 128 |
@@ -525,7 +525,7 @@
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 386 |
-| `scripts/tests/md-export.test.cjs` | 28 |
+| `scripts/tests/md-export.test.cjs` | 30 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 119 |
