@@ -168,7 +168,7 @@
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "typescript": "~7.1.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vite-plugin-monaco-editor": "^1.1.0",
     "wait-on": "^9.5.1"
   },
@@ -192,7 +192,7 @@
     "react-dom": "^19.3.1",
     "ssh2": "^1.17.0",
     "tailwindcss": "^4.3.5",
-    "ws": "8.23.3",
+    "ws": "8.23.4",
     "y-monaco": "0.1.6",
     "y-protocols": "1.0.7",
     "y-websocket": "3.1.0",
