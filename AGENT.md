@@ -4,10 +4,10 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.33.0** (minor, 21.12.2026) · notlar `release-notes/v1.33.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Markdown'ı HTML olarak dışa aktar
-- Yeni özellikler: Snippet dışa ve içe aktarma
-- İyileştirmeler: SBOM her sürümde
+**Son sürüm v1.33.1** (patch, 21.12.2026) · notlar `release-notes/v1.33.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Uzak klasörde arama
+- İyileştirmeler: Ajan çalışma çizelgesi
+- Belgeler: Elle test rehberi ve gerçek SSH denetimi
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
