@@ -88,6 +88,8 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Diğer büyük notlar: `docs/brain/KOD-HARITASI.md` 69 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
+- Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 6 not): `server/analytics-deploy/README.md` (1), `.claude/skills/nova-release/SKILL.md` (2), `.github/pull_request_template.md` (2), `server/deploy/README.md` (2), `src/assets/brands/README.md` (2), `docs/brain/notlar/Gelen-kutusu.md` (3)
+- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, explorer, extensions, lsp, mcp, merge-conflicts, motion, performance, preview, remote-ssh, search-palette, smart-welcome, sqlite-viewer, sync-deploy, terminal, testing, text-buffer, ui-design, updates
 - Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/148
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok

@@ -404,5 +404,13 @@ const root = path.join(__dirname, '..', '..');
     ok(V.neighbourActions(acts, { common: 3, limit: 1 }).get('a').length === 1, 'komşu: sınır uygulanır');
   }
 
+  // ---- bağıntı sağlığı (AUDIT): az bağlı notlar ve komşusuz aksiyonlar, gerçek depoda biçim ve eşik
+  {
+    const lh = V.linkHealth(root, V.listNotes(root));
+    ok(Array.isArray(lh.weak) && lh.weak.length <= 8 && lh.weak.every((x) => x.n <= 4 && typeof x.f === 'string'), 'bağıntı sağlığı: az bağlı notlar eşiğin altında ve en çok 8', JSON.stringify(lh.weak));
+    ok(!lh.weak.some((x) => /^(release-notes|durum\.d|changelog\.d)\//.test(x.f)), 'bağıntı sağlığı: üretilen/toplu dizinler hariç');
+    ok(Array.isArray(lh.lonely) && lh.lonely.every((n) => !V.neighbourActions([{ name: n, watches: [], enforcedBy: [] }]).has(n)), 'bağıntı sağlığı: komşusuz aksiyon listesi biçimi');
+  }
+
 console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm kasa testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });
