@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.32.0 | 21.12.2026 | minor | 2 new, 3 improved: Find TODO and FIXME | [v1.32.0](../../release-notes/v1.32.0.md) |
 | v1.31.1 | 21.12.2026 | patch | 1 new, 2 improved: Dev Container starter with a Dockerfile | [v1.31.1](../../release-notes/v1.31.1.md) |
 | v1.31.0 | 21.12.2026 | minor | 2 new: Dev Container Dockerfile support | [v1.31.0](../../release-notes/v1.31.0.md) |
 | v1.30.4 | 21.12.2026 | patch | 2 improved: Project brain | [v1.30.4](../../release-notes/v1.30.4.md) |
