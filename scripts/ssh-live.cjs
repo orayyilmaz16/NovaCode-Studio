@@ -13,19 +13,23 @@ const Module = require('module');
 const sh = (args, opts = {}) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000, ...opts }).trim();
 try { sh(['version', '--format', '{{.Server.Version}}']); } catch { console.log('Docker çalışmıyor (Docker Desktop\'ı aç); gerçek SSH denetimi atlandı.'); process.exit(0); }
 
+const keyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-ssh-key-'));
 const name = 'nova-ssh-live-' + crypto.randomBytes(3).toString('hex');
 const pass = crypto.randomBytes(12).toString('hex');
-const cleanup = () => { try { sh(['rm', '-f', name]); } catch { /* yok */ } };
+const cleanup = () => { try { sh(['rm', '-f', name]); } catch { /* yok */ } try { fs.rmSync(keyDir, { recursive: true, force: true }); } catch { /* yok */ } };
 process.on('exit', cleanup);
 process.on('SIGINT', () => process.exit(130));
 
 let failed = 0;
+let keyFile2 = null;
 const ok = (c, m) => { if (!c) { failed++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 (async () => {
+  const keyFile = path.join(keyDir, 'k');
+  execFileSync('ssh-keygen', ['-q', '-t', 'ed25519', '-N', '', '-C', 'nova-live', '-f', keyFile]); // tek kullanımlık, yalnız bu denemede
   console.log('OpenSSH kapsayıcısı başlatılıyor (ilk seferde imaj iner)…');
-  sh(['run', '-d', '--name', name, '-p', '127.0.0.1::2222', '-e', 'PUID=1000', '-e', 'PGID=1000', '-e', 'PASSWORD_ACCESS=true', '-e', 'USER_NAME=nova', '-e', 'USER_PASSWORD=' + pass, 'lscr.io/linuxserver/openssh-server:latest'], { timeout: 300000 });
+  sh(['run', '-d', '--name', name, '-p', '127.0.0.1::2222', '-e', 'PUID=1000', '-e', 'PGID=1000', '-e', 'PASSWORD_ACCESS=true', '-e', 'USER_NAME=nova', '-e', 'USER_PASSWORD=' + pass, '-e', 'PUBLIC_KEY=' + fs.readFileSync(keyFile + '.pub', 'utf8').trim(), 'lscr.io/linuxserver/openssh-server:latest'], { timeout: 300000 });
   const port = Number(/:(\d+)\s*$/m.exec(sh(['port', name, '2222/tcp']))[1]);
   const dx = (cmd) => sh(['exec', name, 'sh', '-c', cmd]);
   for (let i = 0; i < 40; i++) { try { dx('test -d /config'); break; } catch { await sleep(1000); } }
@@ -35,7 +39,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const handlers = new Map(); const events = [];
   const fakeWin = { isDestroyed: () => false, webContents: { send: (_c, p) => events.push(p) } };
   const orig = Module._load;
-  Module._load = function (req, ...rest) { if (req === 'electron') return { ipcMain: { handle: (ch, fn) => handlers.set(ch, fn) }, dialog: {} }; return orig.call(this, req, ...rest); };
+  Module._load = function (req, ...rest) { if (req === 'electron') return { ipcMain: { handle: (ch, fn) => handlers.set(ch, fn) }, dialog: { showOpenDialog: async () => ({ canceled: false, filePaths: [keyFile2 || keyFile] }) }, BrowserWindow: { fromWebContents: () => null } }; return orig.call(this, req, ...rest); };
   const ipc = (ch, ...a) => handlers.get(ch)({ sender: 'main' }, ...a);
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-ssh-live-'));
   const mod = require(path.join(__dirname, '..', 'electron/remote/ssh.cjs')).create({
@@ -75,8 +79,28 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(rels === 'a.txt,src/b.js,yeni.txt', 'uzak arama: bulunanlar a.txt, src/b.js, yeni.txt (node_modules, ikili, symlink atlanır): ' + rels);
   ok((await f.searchText({ query: 'root:' })).results.length === 0, 'uzak arama symlink ile /etc içine girmez');
   ok((await f.renameItem(R('/config/proj/yeni.txt'), R('/config/proj/yeni2.txt'))).success, 'yeniden adlandırılır');
-  ok((await f.deleteItem(R('/config/proj/yeni2.txt'), {})).success && dx('test ! -e /config/proj/yeni2.txt && echo yok') === 'yok', 'silinir');
+  ok((await f.deleteItem(R('/config/proj/yeni2.txt'), {})).error === 'no-trash-remote', 'uzakta kalıcı silme onaysız reddedilir (çöp kutusu yok)');
+  ok((await f.deleteItem(R('/config/proj/yeni2.txt'), { permanent: true })).success && dx('test ! -e /config/proj/yeni2.txt && echo yok') === 'yok', 'silinir');
   await ipc('ssh:disconnect', id);
+
+  // ---- anahtar dosyasıyla giriş (anahtar yolu yalnız diyalogdan kabul edilir; diyalog taklit edilir) ----
+  const pk = await ipc('ssh:pickKey');
+  ok(pk.success && pk.path === keyFile, 'anahtar diyalogdan seçilir');
+  const kh = await ipc('ssh:hostSave', { name: 'live-key', host: '127.0.0.1', port, user: 'nova', auth: 'key', keyPath: pk.path, root: '/config/proj' });
+  ok(kh.success, 'anahtar profili kaydedilir');
+  const kc = await ipc('ssh:connect', kh.host.id, '');
+  ok(kc.success, 'anahtar dosyasıyla gerçek OpenSSH\'e bağlanır' + (kc.success ? '' : ': ' + kc.error));
+  if (kc.success) {
+    const kws = await ipc('ssh:open', kh.host.id, '/config/proj');
+    ok(kws.tree && kws.tree.some((n) => n.name === 'a.txt'), 'anahtarla klasör açılır');
+    await ipc('ssh:disconnect', kh.host.id);
+  }
+  const wrongKey = path.join(keyDir, 'k2');
+  execFileSync('ssh-keygen', ['-q', '-t', 'ed25519', '-N', '', '-f', wrongKey]);
+  const pk2 = await (async () => { keyFile2 = wrongKey; const r = await ipc('ssh:pickKey'); keyFile2 = null; return r; })();
+  const kw = await ipc('ssh:hostSave', { name: 'live-wrongkey', host: '127.0.0.1', port, user: 'nova', auth: 'key', keyPath: pk2.path, root: '/config/proj' });
+  const kwc = await ipc('ssh:connect', kw.host.id, '');
+  ok(!kwc.success && kwc.error === 'auth-failed', 'sunucuya tanıtılmamış anahtar reddedilir: ' + kwc.error);
   fs.rmSync(userDataDir, { recursive: true, force: true });
 })().catch((e) => { console.error('betik çöktü:', e.message); process.exitCode = 1; }).finally(() => {
   console.log(failed ? `\n${failed} denetim BAŞARISIZ` : '\nGerçek OpenSSH denetimi tamam');

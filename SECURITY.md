@@ -14,6 +14,9 @@ Güncel sürüm: **v1.33.1**. Güvenlik düzeltmesi alan tek sürüm budur.
 | En son release | Evet |
 | Eski release'ler | Hayır, güncelleyin |
 
+### Sürüm doğrulaması
+Release dosyaları kod imzalı değildir ama yapı sağlayıcı imzası (SLSA provenans) taşır: `gh attestation verify <dosya> -R orayyilmaz16/NovaCode-Studio`. Release ekindeki `sbom.cdx.json` üretim bağımlılıklarının CycloneDX listesidir.
+
 ### Açık bildirme
 Bir güvenlik açığı bulduysanız **herkese açık issue açmayın**. Bunun yerine:
 
@@ -60,6 +63,9 @@ Current version: **v1.33.1**. It is the only version that receives security fixe
 |---|---|
 | Latest release | Yes |
 | Older releases | No, please update |
+
+### Release verification
+Release files are not code-signed but carry a build provenance attestation (SLSA): `gh attestation verify <file> -R orayyilmaz16/NovaCode-Studio`. The `sbom.cdx.json` attached to each release is a CycloneDX list of production dependencies.
 
 ### Reporting a vulnerability
 If you find a security issue, **please do not open a public issue**. Instead:
