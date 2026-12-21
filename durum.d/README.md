@@ -11,6 +11,8 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261221-165550-uzak-arama-457f|21.12.2026 · uzak-arama]] → [[remote-ssh]]
+- [[20261221-165237-bases-canli-87fd|21.12.2026 · bases-canli]] → [[obsidian]]
 - [[20261221-164229-watches-gozden-gecirme-02a8|21.12.2026 · watches-gozden-gecirme]] → [[ui-design]]
 - [[20261221-161807-sbom-release-f0b2|21.12.2026 · sbom-release]] → [[docs/brain/actions/audit|audit]]
 - [[20261221-161147-ipc-tuvali-1887|21.12.2026 · ipc-tuvali]] → [[obsidian]]
@@ -39,8 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261220-090542-pencere-bolme-6404|20.12.2026 · pencere-bolme]] → [[performance]]
 - [[20261219-031856-perf-olcum-tekrar-329f|19.12.2026 · perf-olcum-tekrar]] → [[performance]]
 - [[20261218-191840-docker-node-python-0528|18.12.2026 · docker-node-python]] → [[devcontainer]]
-- [[20261218-190430-kabul-sablon-denetim-7751|18.12.2026 · kabul-sablon-denetim]] → [[docs/brain/actions/audit|audit]]
-- [[20261218-093019-panel-yerlesim-b694|18.12.2026 · panel-yerlesim]] → [[explorer]]
 - [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]] → [[docs/brain/actions/audit|audit]]
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]] → [[testing]]
 - [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]] → [[mcp]] · [[security-kvkk]] · [[testing]]

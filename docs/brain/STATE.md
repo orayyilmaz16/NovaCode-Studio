@@ -106,8 +106,9 @@
 | `electron/mcp/mcp.cjs` | 414 |
 | `electron/mcp/token-pages.cjs` | 18 |
 | `electron/remote/ssh-core.cjs` | 149 |
+| `electron/remote/ssh-search.cjs` | 72 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
-| `electron/remote/ssh.cjs` | 497 |
+| `electron/remote/ssh.cjs` | 506 |
 | `electron/security/external-url.cjs` | 23 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
@@ -122,7 +123,8 @@
 | `electron/workspace/fs-ipc.cjs` | 551 |
 | `electron/workspace/history.cjs` | 171 |
 | `electron/workspace/preview.cjs` | 78 |
-| `electron/workspace/search.cjs` | 397 |
+| `electron/workspace/search-rules.cjs` | 7 |
+| `electron/workspace/search.cjs` | 402 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 139 |
 | `electron/workspace/templates.cjs` | 165 |
@@ -215,7 +217,7 @@
 | `src/components/RemoteMenu.tsx` | 162 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
-| `src/components/SearchPanel.tsx` | 639 |
+| `src/components/SearchPanel.tsx` | 641 |
 | `src/components/SettingsPage.tsx` | 1081 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
@@ -375,7 +377,7 @@
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
-| `src/i18n/uiTextTheme.ts` | 1460 |
+| `src/i18n/uiTextTheme.ts` | 1463 |
 
 ### Betikler
 | Dosya | Satır |
@@ -415,7 +417,7 @@
 | `scripts/not-dogrula.mjs` | 30 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
-| `scripts/obsidian-live.mjs` | 85 |
+| `scripts/obsidian-live.mjs` | 97 |
 | `scripts/open-items.mjs` | 123 |
 | `scripts/perf-bench.cjs` | 118 |
 | `scripts/pr-summary.mjs` | 88 |
@@ -568,6 +570,7 @@
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/source-control.test.cjs` | 44 |
 | `scripts/tests/sqlite-viewer.test.cjs` | 89 |
+| `scripts/tests/ssh-search.test.cjs` | 79 |
 | `scripts/tests/ssh-sftp.test.cjs` | 272 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
 | `scripts/tests/ssh.test.cjs` | 93 |
@@ -643,7 +646,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1465 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1466 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 142 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

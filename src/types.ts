@@ -421,7 +421,7 @@ export interface ElectronBridge {
   };
   search: {
     files: () => Promise<{ root: string; files: string[] }>;
-    text: (opts: { query: string; regex?: boolean; caseSensitive?: boolean; wholeWord?: boolean; id?: string }) => Promise<{ results: SearchHit[]; truncated: boolean; error?: string; cancelled?: boolean }>;
+    text: (opts: { query: string; regex?: boolean; caseSensitive?: boolean; wholeWord?: boolean; id?: string }) => Promise<{ results: SearchHit[]; truncated: boolean; error?: string; partial?: boolean; cancelled?: boolean }>;
     /** Çok terimli akıllı arama (en çok 8 düz terim): isabetler hangi terimleri içerdiğini (t) taşır; names = yol/dosya adı eşleşmeleri. */
     smart: (opts: { terms: string[]; caseSensitive?: boolean; id?: string }) => Promise<SmartSearchResult>;
     cancel: (id: string) => Promise<{ success: boolean }>;

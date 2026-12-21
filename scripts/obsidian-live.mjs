@@ -79,7 +79,19 @@ for (const f of canvases) {
   writeFileSync(join(OUT, `${f.split("/").pop()}.png`), Buffer.from(shot.result.data, "base64"));
   console.log(`${bad.length ? "KIRPILIR" : "tamam   "} ${f}: ${rows.length} kutu, kırpılan ${bad.length}, ortalama boşluk ${report.at(-1).avgSlack}px${bad.length ? " → " + bad.map((r) => `"${r.text.trim()}" ${r.used}>${r.h}`).join("; ") : ""}`);
 }
+// Bases: her .base dosyası açılır; tablo satır çizmeli ve hata göstermemeli (satır çizimi ve görünür hata gerçek Obsidian'da sınanır; formül sonucu sınanmaz)
+const bases = tracked.filter((f) => f.endsWith(".base") && existsSync(f));
+let baseBad = 0;
+for (const f of bases) {
+  await call("async function (f) { window.__b = app.workspace.getLeaf(true); await window.__b.openFile(app.vault.getAbstractFileByPath(f)); app.workspace.setActiveLeaf(window.__b, { focus: true }); }", f);
+  await sleep(2500);
+  const r = await ev(`(()=>{const c=window.__b.view.containerEl;const rows=c.querySelectorAll('.bases-tr, tr.bases-tr, .bases-table-row, tbody tr').length;const eEl=[...c.querySelectorAll('.bases-error, .mod-error, .bases-view-error')];const err=eEl.filter((e)=>e.innerText.trim()&&e.offsetParent!==null).length;return {rows,err,eInfo:eEl.map((e)=>e.className+'|'+e.innerText.slice(0,60)).join(' ; '),text:(c.querySelector('.bases-table-container, .bases-view')||c).innerText.slice(0,160)}})()`);
+  // Ölçülen: tablo en az 1 satır çizer ve görünür hata kutusu yok. ÖLÇÜLMEZ: formül sonuçları (bozuk formül de aynı çıktıyı verdi, 21.12.2026 denendi); bu yüzden kasada formüllü Base yok.
+  const bad = r.err > 0 || r.rows < 1;
+  if (bad) baseBad++;
+  console.log(`${bad ? "BOZUK   " : "tamam   "} ${f}: ${r.rows} satır${r.err ? `, ${r.err} hata [${r.eInfo}]` : ""}`);
+}
 writeFileSync(join(OUT, "rapor.json"), JSON.stringify(report, null, 1));
 console.log(`Görüntüler ve rapor: ${OUT}`);
 ws.close();
-process.exit(clipped ? 1 : 0);
+process.exit(clipped || baseBad ? 1 : 0);

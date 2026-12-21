@@ -38,6 +38,8 @@ Karşılama sayfasında **Senin için** bölümü vardır: kullanımına göre s
 
 **Akıllı arama** üç moddadır: Tam, Akıllı ve AI. Akıllı mod terim genişletme (Türkçe→İngilizce, eş anlamlılar) ve ilgi sıralaması yapar. AI modu yalnız sorgu metnini yerel modele gönderir; dosya adları ve içerik modele gitmez.
 
+- **Uzak klasörde arama (SSH):** Uzak bir klasör açıkken Ctrl+Shift+F yalnız düz metin arar (regex kapalı). Arama SFTP ile, dosya/klasör/boyut/süre sınırları içinde yapılır; büyük klasörlerde sonuç kısmi olabilir ve panel bunu söyler. `.env`, anahtar, ikili dosya ve sembolik bağlar atlanır. İçerik bu makineden dışarı gitmez.
+
 ## Yerel geçmiş
 Dosya sürümleri bu cihazda tutulur. Ayarlardan kapatılabilir; kapatınca silinir.
 

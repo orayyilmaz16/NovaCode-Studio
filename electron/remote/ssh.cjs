@@ -12,6 +12,7 @@ const path = require('path');
 const crypto = require('crypto');
 const core = require('./ssh-core.cjs');
 const { createTunnels } = require('./ssh-tunnel.cjs');
+const { searchRemote } = require('./ssh-search.cjs');
 
 let Client = null;
 const loadSsh2 = () => {
@@ -243,6 +244,14 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
 
   // ---- dosya işlemleri (electron-main fs:* işleyicileri uzak yolda buraya yönlenir) ----
   const fsOps = {
+    // Uzak klasörde düz metin arama (bütçeli, yalnız etkin klasörün altı; kurallar ssh-search.cjs)
+    async searchText(opts) {
+      if (!active) return { results: [], truncated: false };
+      const c = conns.get(active.hostId);
+      if (!c || !opts || typeof opts !== 'object') return { results: [], truncated: false };
+      const hostId = active.hostId;
+      return searchRemote({ call: (m, ...a) => call(c.sftp, m, ...a), root: active.root, virtualPath: (p) => core.makeRemote(hostId, p), query: opts.query, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, signal: opts.signal });
+    },
     async readDir(p) {
       try {
         const { c, path: rp } = await authorize(p);
