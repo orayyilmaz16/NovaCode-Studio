@@ -6,6 +6,18 @@
 
 ### en
 
+## 1.30.4 - 21.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Proje beyni:** agent hook'ları kodun sahibini aksiyon izleme listesinden bulur, test önerir ve istemle eşleşen aksiyonu hatırlatır; src dosyalarının hepsi bir aksiyona bağlandı; yeni Onboarding rehberi ve grafik renk grubu.
+- **Komut paleti:** boş sorguda son açtığın dosyalar en üstte çıkar (yalnız bu bilgisayarda, en çok 30 yol saklanır).
+
+### English
+#### Improvements
+- **Project brain:** agent hooks find a file's owning action from the watch list, suggest tests and surface the matching action for a prompt; every src file is now tied to an action; new Onboarding guide and graph colour group.
+- **Command palette:** with an empty query, the files you opened most recently come first (stored only on this computer, at most 30 paths).
+
 ## 1.30.3 - 20.12.2026
 <!-- level: patch -->
 ### Türkçe

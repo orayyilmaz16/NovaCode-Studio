@@ -23,8 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261221-080403-palet-son-acilanlar-c54c|improve · Komut paleti]] → [[search-palette]]
-- [[20261221-073336-agent-sahiplik-src-kapsam-d01b|improve · Proje beyni]] → [[monitoring]] · [[qa-agile]] · [[wiki]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

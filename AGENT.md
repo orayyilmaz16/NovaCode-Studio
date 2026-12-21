@@ -4,11 +4,9 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.30.3** (patch, 20.12.2026) · notlar `release-notes/v1.30.3.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Düzeltmeler: Pencere bölme
+**Son sürüm v1.30.4** (patch, 21.12.2026) · notlar `release-notes/v1.30.4.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
 - İyileştirmeler: Proje beyni
-- Belgeler: Proje beyni
-- Belgeler: Proje beyni
+- İyileştirmeler: Komut paleti
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)

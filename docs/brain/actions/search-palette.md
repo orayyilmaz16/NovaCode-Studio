@@ -76,7 +76,7 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 - **İzlediği kod:** `src/components/CommandPalette.tsx`, `electron/workspace/search.cjs`, `src/components/SearchPanel.tsx`, `src/services/searchSmart.ts`, `src/services/recentFiles.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi.
 - **İlgili kararlar (tahmini):** [[DECISIONS#15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açılış sözlüğü bölünmesinin ertelenmesi|15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açı…]] · [[karar-2026-12#04.12.2026 — Ayar araması yeniden yazıldı|04.12.2026 — Ayar araması yeniden yazıldı]] · [[karar-2026-12#04.12.2026 — Ayar arama çubuğu küçük hap biçimine alındı|04.12.2026 — Ayar arama çubuğu küçük hap biçimine alındı]] · [[karar-2026-12#04.12.2026 — Gezgin ve Arama yerel akıllı özellikler, AI öneri yok|04.12.2026 — Gezgin ve Arama: yerel akıllı özellikler, …]] · [[karar-2026-12#04.12.2026 — AI arama yalnız yerel model, yalnız sorgu metni|04.12.2026 — AI arama: yalnız yerel model, yalnız sorgu…]]
-- **Son sürümler (tahmini):** [[v1.27.0]] · [[v1.21.0]] · [[v1.20.0]]
+- **Son sürümler (tahmini):** [[v1.30.4]] · [[v1.27.0]] · [[v1.21.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
