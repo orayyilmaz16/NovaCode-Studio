@@ -125,6 +125,7 @@ import { recordHabit, type HabitAction } from './services/habits'; // akıllı k
 import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
 import { createFileMoves } from './services/useFileMoves';
+import { findItem, getAllFiles } from './services/fileTreeUtils';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
 import { useSessionPersistence } from './services/useSessionPersistence';
@@ -1076,15 +1077,6 @@ export function App() {
     }
   };
 
-  const findItem = (items: FileItem[], id: string): FileItem | undefined => {
-    for (const it of items) {
-      if (it.id === id) return it;
-      const hit = it.children && findItem(it.children, id);
-      if (hit) return hit;
-    }
-    return undefined;
-  };
-
   /** Açık sekmeleri (ve bellekteki düzenlemeleri) taşınan/yeniden adlandırılan yola çevirir (B-10: ayırıcıdan bağımsız eşleşme). */
   const remapTabs = (from: string, to: string, newName?: string) => {
     for (const f of openFilesRef.current) {
@@ -1250,15 +1242,6 @@ export function App() {
       addLog('warn', t('mnRunNoFile'));
       setShowBottomTerminal(true);
     }
-  };
-
-  const getAllFiles = (items: FileItem[]): FileItem[] => {
-    let result: FileItem[] = [];
-    for (const item of items) {
-      if (item.type === 'file') result.push(item);
-      if (item.children) result = result.concat(getAllFiles(item.children));
-    }
-    return result;
   };
 
   const activeFile = openFiles.find((f) => f.id === activeFileId);

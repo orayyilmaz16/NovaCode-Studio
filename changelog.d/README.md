@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261221-185938-cizelge-son-cubuk-17dc|fix · Ajan çizelgesi]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[preview]]
 - [[20261221-175111-ajan-adim-cizelgesi-e6b2|feat · Ajan adım çizelgesi]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[preview]] · [[settings]]
 - [[20261221-172715-release-provenans-5724|improve · Release doğrulaması]] → [[testing]] · [[docs/brain/actions/audit|audit]] · [[release]]
 

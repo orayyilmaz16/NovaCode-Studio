@@ -135,7 +135,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2551 |
+| `src/App.tsx` | 2534 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 849 |
 
@@ -248,7 +248,7 @@
 | `src/services/agentPaneUtils.ts` | 59 |
 | `src/services/agentRuns.ts` | 35 |
 | `src/services/agentTerminals.ts` | 132 |
-| `src/services/agentTimeline.ts` | 43 |
+| `src/services/agentTimeline.ts` | 44 |
 | `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 260 |
 | `src/services/aiCommitButton.ts` | 61 |
@@ -276,6 +276,7 @@
 | `src/services/explorerSmart.ts` | 257 |
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/fileOps.ts` | 84 |
+| `src/services/fileTreeUtils.ts` | 25 |
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 89 |
@@ -451,7 +452,7 @@
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
-| `scripts/tests/agent-timeline.test.cjs` | 31 |
+| `scripts/tests/agent-timeline.test.cjs` | 35 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
 | `scripts/tests/agent-window.test.cjs` | 177 |
 | `scripts/tests/ai-button.test.cjs` | 130 |
@@ -497,6 +498,7 @@
 | `scripts/tests/extensions.test.cjs` | 86 |
 | `scripts/tests/external-url.test.cjs` | 15 |
 | `scripts/tests/file-ops.test.cjs` | 71 |
+| `scripts/tests/file-tree-utils.test.cjs` | 25 |
 | `scripts/tests/formatter.test.cjs` | 158 |
 | `scripts/tests/fs-handlers.test.cjs` | 234 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
