@@ -6,6 +6,36 @@
 
 ### en
 
+## 1.33.2 - 21.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Ajan adım çizelgesi:** Ajanlar geçmişinde (ayar açıksa) her çalıştırmanın araç çağrıları süreleriyle çubuk olarak görünür. Yalnız araç adı, süre ve sonuç saklanır; girdi, çıktı ve dosya içeriği saklanmaz.
+
+#### Düzeltmeler
+- **Ajan çizelgesi:** zaman ekseninin sonundaki kısa çalıştırmaların çubuğu fazla daralıyordu; artık en az %2 genişlikte görünür.
+- **Markdown önizleme:** başlıklar artık anlamsal başlık (h1-h6) olarak çiziliyor; ekran okuyucuyla gezinme ve dışa aktarılan HTML'deki başlık biçimi düzeldi.
+
+#### İyileştirmeler
+- **Release doğrulaması:** kurulum dosyaları ve SBOM artık yapı sağlayıcı imzası (SLSA provenans) taşır; `gh attestation verify` ile bu depodan üretildiği doğrulanır. Ayrıca gerçek OpenSSH'e karşı `npm run ssh:live` denetimi eklendi.
+
+#### Belgeler
+- **Uçtan uca sınama:** npm run e2e:live gerçek uygulamada Markdown HTML dışa aktarma ve snippet içe/dışa aktarmayı sürer (20 denetim).
+
+### English
+#### New features
+- **Agent step timeline:** with history enabled, each run in the agent history shows its tool calls as bars with durations. Only tool name, duration and result are stored; never input, output or file content.
+
+#### Fixes
+- **Agent timeline:** bars for short runs at the end of the time axis were rendered too thin; they now keep a minimum 2% width.
+- **Markdown preview:** headings are now rendered as semantic headings (h1-h6); screen reader navigation and heading styles in exported HTML are fixed.
+
+#### Improvements
+- **Release verification:** installers and the SBOM now carry a build provenance attestation (SLSA); verify with `gh attestation verify`. Also added a real-OpenSSH check, `npm run ssh:live`.
+
+#### Documentation
+- **End-to-end check:** npm run e2e:live drives Markdown HTML export and snippet import/export in the real app (20 checks).
+
 ## 1.33.1 - 21.12.2026
 <!-- level: patch -->
 ### Türkçe
