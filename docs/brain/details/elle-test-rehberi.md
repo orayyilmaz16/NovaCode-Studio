@@ -11,6 +11,9 @@ purpose: Otomatik testin göremediği şeyler için adım adım elle deneme rehb
 1. Çalışan masaüstü uygulamayı kapat, sonra `npm run electron:dev`.
 2. Gerçek veri kullanma: deneme klasörü olarak depo içindeki bir klasör ya da boş bir klasör aç.
 
+## 0b. Otomatik arayüz denetimi (önce bunu çalıştır)
+`npm run build && npm run smoke:ui` gizli bir Electron penceresinde uygulamayı açar: çökme, konsol hatası, hata ekranı, boş arayüz, yatay taşma ve ilk render süresi. `npm run smoke:matrix` aynısını 8 dil × 3 pencere boyutunda (24 kombinasyon, Arapçada RTL dahil) yapar. 21.12.2026: ikisi de bulgusuz geçti (ilk render ~0,5–1 sn). Aşağıdaki maddeler bunun göremediği **etkileşimlerdir** (düğmeye basma, dosya indirme, gerçek sunucu).
+
 ## 1. Uzak klasörde arama (SSH)
 **Otomatik:** `npm test` içindeki `ssh-sftp` (sahte sunucu, gerçek SSH protokolü) ve `ssh-search` testleri. Gerçek OpenSSH için: Docker Desktop'ı aç → `npm run ssh:live` (tek kullanımlık kapsayıcı, yalnız 127.0.0.1, bitince silinir; Docker kapalıysa atlar).
 **Elle (kendi sunucunla):**
