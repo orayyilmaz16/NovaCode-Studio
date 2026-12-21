@@ -70,3 +70,6 @@ docs/brain/notlar/taslaklar/
 # Kod gezgini araç önbelleği (yerel yol içerir, commit edilmez)
 .token-savior-cache.json
 .nova-cache/
+
+# Yerel SBOM çıktısı (npm run sbom); depoya girmez
+sbom.cdx.json

@@ -36,7 +36,7 @@ Veri yalnız yerel dosya sistemine yazılır; hiçbir şey gönderilmez ve anali
 - **Denetleyen testler:** `templates.test.cjs`, `template-fresh.test.cjs`
 - **İzlediği kod:** `electron/workspace/templates.cjs`, `src/components/NewProjectDialog.tsx`, `src/i18n/uiTextTemplates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[i18n]] (kod ×1)
-- **Son devir notları:** [[20261218-090211-react-flask-vault-3756|18.12.2026 · react-flask-vault]] · [[20261218-080418-sablon-davet-pano-devcontainer-d4fe|18.12.2026 · sablon-davet-pano-devcontainer]]
+- **Son devir notları:** [[20261218-090211-react-flask-vault-3756|18.12.2026 · react-flask-vault]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon güncell…]] · [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco ayıklanm…]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]]
 - **Son sürümler (tahmini):** [[v1.30.0]] · [[v1.16.0]]
 - **Harita:** [[MAP]]
