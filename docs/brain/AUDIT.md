@@ -91,4 +91,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2555, `src/i18n/uiTextTheme.ts` 1452, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1054, `src/components/FileTree.tsx` 1037, `src/components/AIAssistant.tsx` 968
-- Üretim paketi (dist varsa): toplam JS 9561 KB; en büyük: index-B8CqcsJP.js 385 KB, PtyView-BSN4xqi5.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB
+- Üretim paketi (dist varsa): toplam JS 9562 KB; en büyük: index-CJ2XlUHB.js 386 KB, PtyView-BSN4xqi5.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB
