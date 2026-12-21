@@ -140,7 +140,7 @@
 |---|---|
 | `src/components/AIAssistant.tsx` | 967 |
 | `src/components/AccordionMenu.tsx` | 187 |
-| `src/components/AgentBoardPane.tsx` | 109 |
+| `src/components/AgentBoardPane.tsx` | 117 |
 | `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 341 |
 | `src/components/AgentGithub.tsx` | 136 |
@@ -280,6 +280,7 @@
 | `src/services/gitPrimaryAction.ts` | 72 |
 | `src/services/githubName.ts` | 4 |
 | `src/services/habits.ts` | 304 |
+| `src/services/historyFilter.ts` | 15 |
 | `src/services/httpClient.ts` | 63 |
 | `src/services/httpFile.ts` | 75 |
 | `src/services/keybindings.ts` | 288 |
@@ -352,7 +353,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 840 |
-| `src/i18n/uiTextAgentBoard.ts` | 68 |
+| `src/i18n/uiTextAgentBoard.ts` | 74 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 795 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
@@ -497,6 +498,7 @@
 | `scripts/tests/git.test.cjs` | 163 |
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
+| `scripts/tests/history-filter.test.cjs` | 27 |
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/http-client.test.cjs` | 80 |
 | `scripts/tests/i18n-chunks.test.cjs` | 24 |

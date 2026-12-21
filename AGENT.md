@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 21.12.2026: Ajan geçmişine arama eklendi (historyFilter.ts + test). Ayrıca iyileştirme listesi ölçülüp elendi: sözlük bölme, bağlam göstergesi, KOD-HARITASI bölme, IPC daraltma yapılmadı (DECISIONS 21.12.2026). <!-- alan: agent-board -->
 - 21.12.2026: Bekçi boyut uyarıları giderildi: obsidian.md tarihli bölümleri details/obsidian-gecmis'e taşındı (17→12 KB); üretilen KOD-HARITASI ve SURUM-HARITASI elle yazılan not boyut bütçesine girmez. <!-- alan: obsidian -->
 - 21.12.2026: CONTRIBUTING.md (TR+EN) eklendi, README'ye Katkı bölümü bağlandı; kurallar CLAUDE.md ve SECURITY.md ile uyumlu. <!-- alan: git-github -->
 - 21.12.2026: AUDIT Kasa sağlığına 'az bağlı notlar' ve 'komşusu olmayan aksiyon' satırları eklendi (linkHealth, salt okunur, testli). <!-- alan: obsidian -->
@@ -166,5 +167,4 @@ Kurallar:
 - 21.12.2026: App.tsx bölmesi 2. dilim: panel açık/kapalı bayrakları usePanelState kancasına taşındı (2561→2548 satır, davranış aynı, testle sabitlendi). Sırada dosya işlemleri. <!-- alan: performance -->
 - 21.12.2026: Kasa bağıntısı güçlendi: aksiyonlar ortak kod/test üzerinden 'Komşu aksiyonlar' ile, alan işaretli devir notları 'Son devir notları' ile bağlandı; grafik süzgeçlerine Aksiyon ağı ve Sürüm hattı eklendi (1.754 → 1.804 bağlantı, tek parça, 0 yetim). <!-- alan: obsidian -->
 - 21.12.2026: ssh2 1.17 → 2.0.0 yükseltildi; yerel SSH/SFTP testi (ssh2 sunucusuna karşı) ve 145 test geçti. Açık: gerçek bir uzak SSH sunucusuna karşı elle bağlantı denemesi yapılmadı (kullanıcı ortamı gerekir). <!-- alan: remote-ssh -->
-- 21.12.2026: Dockerfile'lı Dev Container başlangıç komutu eklendi ve gerçek Docker'da doğrulandı. Not: en büyük paket parçaları uygulama 394 kB ve sözlük 287 kB (8 dilin hepsi aynı parçada); dile göre bölmek metin kayıt yapısını değiştirir, ayrı tasarım ister. <!-- alan: devcontainer -->
 <!-- durum:end -->
