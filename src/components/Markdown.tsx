@@ -47,7 +47,9 @@ export const Markdown: React.FC<{ source: string; compact?: boolean }> = ({ sour
       blocks.push(<pre key={key++} className="my-2 p-2 rounded bg-zinc-900/80 border border-zinc-800 overflow-x-auto text-[11px] font-mono text-zinc-200">{code.join('\n')}</pre>);
     } else if (/^#{1,6}\s/.test(line)) {
       const level = line.match(/^#+/)![0].length;
-      blocks.push(<div key={key++} className={`mt-3 mb-1 font-semibold text-zinc-100 ${level <= 2 ? 'text-[14px]' : 'text-[12.5px]'}`}>{inline(line.replace(/^#+\s*/, ''), `h${key}`)}</div>);
+      // Anlamsal başlık (h1-h6): ekran okuyucu gezinmesi ve dışa aktarılan HTML'in h1-h3 stilleri için; görünüm sınıflarla aynı kalır
+      const Heading = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+      blocks.push(<Heading key={key++} className={`mt-3 mb-1 font-semibold text-zinc-100 ${level <= 2 ? 'text-[14px]' : 'text-[12.5px]'}`}>{inline(line.replace(/^#+\s*/, ''), `h${key}`)}</Heading>);
       i++;
     } else if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
       const items: React.ReactNode[] = [];

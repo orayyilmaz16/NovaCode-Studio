@@ -135,7 +135,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2534 |
+| `src/App.tsx` | 2511 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 849 |
 
@@ -191,7 +191,7 @@
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
-| `src/components/Markdown.tsx` | 76 |
+| `src/components/Markdown.tsx` | 78 |
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
@@ -254,6 +254,7 @@
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/analytics.ts` | 72 |
+| `src/services/appHelpers.ts` | 35 |
 | `src/services/appMenus.ts` | 220 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/chatPrefs.ts` | 59 |
@@ -464,6 +465,7 @@
 | `scripts/tests/ai-security.test.cjs` | 84 |
 | `scripts/tests/ai-tools.test.cjs` | 73 |
 | `scripts/tests/analytics.test.cjs` | 143 |
+| `scripts/tests/app-helpers.test.cjs` | 36 |
 | `scripts/tests/audit.test.cjs` | 71 |
 | `scripts/tests/autocommit-subject.test.cjs` | 38 |
 | `scripts/tests/autocommit.test.cjs` | 138 |
@@ -535,7 +537,7 @@
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 386 |
-| `scripts/tests/md-export.test.cjs` | 30 |
+| `scripts/tests/md-export.test.cjs` | 32 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 119 |

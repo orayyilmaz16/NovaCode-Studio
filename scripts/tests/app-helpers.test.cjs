@@ -1,0 +1,36 @@
+// App kabuğundan ayrılan yardımcılar (src/services/appHelpers.ts): yol taşıma (B-10), sqlite adı, ağaç içerik güncelleme, readText biçimleri.
+const fs = require('fs');
+const path = require('path');
+let fails = 0;
+const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
+const ROOT = path.join(__dirname, '..', '..');
+(async () => {
+  const file = path.join(ROOT, 'src', 'services', 'appHelpers.ts');
+  const src = fs.readFileSync(file, 'utf8').replace("import { normPath } from './problems';", "const normPath = (p) => p.split('\\\\').join('/').toLowerCase();");
+  const { transformWithOxc } = await import('vite');
+  const out = await transformWithOxc(src, file, { lang: 'ts' });
+  const m = await import('data:text/javascript;base64,' + Buffer.from(out.code).toString('base64'));
+  ok(m.isSqliteName('a.DB') && m.isSqliteName('x.sqlite3') && m.isSqliteName('x.db3') && !m.isSqliteName('db.txt') && !m.isSqliteName('adb'), 'isSqliteName: uzantıya göre, büyük/küçük harfsiz');
+  ok(m.sepOf('C:\\a\\b') === '\\' && m.sepOf('/a/b') === '/' && m.sepOf('dosya') === '/', 'sepOf: ayırıcıyı yoldan çıkarır');
+  ok(m.remapPath('C:\\p\\src\\a.ts', 'C:\\p\\src', 'C:\\p\\lib') === 'C:\\p\\lib\\a.ts', 'remapPath: klasör taşınınca alt yol güncellenir (Windows)');
+  ok(m.remapPath('/p/src/a/b.ts', '/p/src', '/p/lib') === '/p/lib/a/b.ts', 'remapPath: alt klasör (POSIX)');
+  ok(m.remapPath('C:\\P\\Src\\a.ts', 'c:/p/src', 'c:/p/yeni') === 'c:/p/yeni/a.ts', 'remapPath: ayırıcı ve büyük/küçük harf farkı gözetmez (B-10)');
+  ok(m.remapPath('/p/src', '/p/src', '/p/x') === '/p/x', 'remapPath: yolun kendisi taşınır');
+  ok(m.remapPath('/p/srcx/a.ts', '/p/src', '/p/x') === '/p/srcx/a.ts' && m.remapPath('/baska/a.ts', '/p/src', '/p/x') === '/baska/a.ts', 'remapPath: önek benzeri/ilgisiz yol değişmez');
+  const tree = [{ id: 'a', content: 'x', isModified: true }, { id: 'd', children: [{ id: 'b', content: 'y', isModified: true }] }];
+  const t2 = m.setNodeContent(tree, 'b', 'YENI');
+  ok(t2[1].children[0].content === 'YENI' && t2[1].children[0].isModified === false && t2[0] === tree[0], 'setNodeContent: iç içe düğümü günceller, ötekilere dokunmaz');
+  ok(tree[1].children[0].content === 'y' && tree[1].children[0].isModified === true, 'setNodeContent: özgün ağaç değişmez (değişmezlik)');
+  ok(m.setNodeContent(tree, 'yok', 'z')[0].content === 'x', 'setNodeContent: bulunamazsa aynı içerik');
+  const run = async (api) => { global.window = { electronAPI: api }; return m.readText('/x'); };
+  const a = await run({ readFile: async () => 'merhaba' }); ok(a.ok && a.text === 'merhaba' && a.error === '', 'readText: düz metin');
+  const b = await run({ readFile: async () => ({ success: false, error: 'file-too-large' }) }); ok(!b.ok && b.reason === 'large', 'readText: büyük dosya → reason large');
+  const c = await run({ readFile: async () => ({ success: false, error: 'binary-file' }) }); ok(!c.ok && c.reason === 'binary', 'readText: ikili dosya → reason binary');
+  const d = await run({ readFile: async () => ({ success: false, error: 'EACCES' }) }); ok(!d.ok && d.error === 'EACCES' && d.reason === undefined, 'readText: başka hata metni korunur');
+  const e = await run({ readFile: async () => { throw new Error('köprü koptu'); } }); ok(!e.ok && e.error === 'köprü koptu', 'readText: fırlatılan hata yakalanır');
+  const f = await run({ readFile: async () => null }); ok(!f.ok && f.error === 'unknown', 'readText: beklenmeyen yanıt → unknown');
+  ok(JSON.stringify(m.customRunCommands({ runCommandNode: 'bun', runCommandGo: 0, runCommandPhp: null })) === JSON.stringify({ node: 'bun', ts: '', python: '', go: '', php: '' }) && m.customRunCommands({}).python === '', 'customRunCommands: boş/eksik/sayı ayarı → boş metin, doldurulan korunur');
+  const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
+  ok(/from '\.\/services\/appHelpers'/.test(app) && !/function remapPath|const setNodeContent|async function readText|const isSqliteName/.test(app), 'App.tsx yardımcıları servisten alır, yerel kopya yok');
+  console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm appHelpers testleri geçti');
+})();

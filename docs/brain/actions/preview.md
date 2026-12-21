@@ -30,6 +30,9 @@ Bağlantı açma yalnız gerçek tıklamadan (`isTrusted`), 1,5 sn hız sınırl
 ## Denetim düzeltmeleri, ikinci dalga (17.11.2026)
 Önizleme içeriği `preview:put` ile ana süreçte kısa ömürlü (128 bit rastgele kimlik, en çok 16 kayıt, 1 saat, 8 MB) bellek deposuna konur ve `nova-preview://<kimlik>/` ile sunulur; `preview:drop` siler. Yanıt başlıkları: gevşek önizleme CSP'si, `no-store`, `nosniff`, `no-referrer`. Yalnız `localhost` ve `127.0.0.1` URL kipi (`[::1]` CSP'de geçersiz olduğu için kalktı). Electron dışında eski `srcDoc` yoluna düşer (yalnız salt tarayıcı dev). Test: `preview-csp.test.cjs`.
 
+## Gerçek uygulamada doğrulama (21.12.2026)
+Markdown önizlemesinden "HTML olarak dışa aktar" gerçek Electron'da (yalıtılmış profil, CDP, geçici klasör) sürüldü: dosya iniyor, `<script>` yok, `onerror` yalnız kaçışlı metin, CSP `default-src 'none'`. Bu sırada başlıkların `<div>` çizildiği bulundu; `Markdown.tsx` artık anlamsal `h1`-`h6` üretir (dışa aktarılan HTML'in `h1-h3` stilleri de işler). Snippet içe/dışa aktarma yerel dosya seçici gerektirdiğinden otomatik sürülemedi.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -38,7 +41,7 @@ Bağlantı açma yalnız gerçek tıklamadan (`isTrusted`), 1,5 sn hız sınırl
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `md-export.test.cjs`, `preview-csp.test.cjs`
 - **İzlediği kod:** `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Son devir notları:** [[20261221-154033-md-html-aktar-7187|21.12.2026 · md-html-aktar]]
+- **Son devir notları:** [[20261221-191702-gercek-uygulama-e2e-ve-app-bolme-cf72|21.12.2026 · gercek-uygulama-e2e-ve-app-bolme]] · [[20261221-154033-md-html-aktar-7187|21.12.2026 · md-html-aktar]]
 - **İlgili kararlar (tahmini):** [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
 - **Son sürümler (tahmini):** [[v1.23.0]] · [[v1.17.0]] · [[v1.5.0]]
 - **Harita:** [[MAP]]
