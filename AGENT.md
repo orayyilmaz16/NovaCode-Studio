@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 21.12.2026: watches dağıtımı gözden geçirildi: 238 src dosyasının tümü bir aksiyonda (yalnız vite-env.d.ts dizin kapsamında), hiçbiri 3+ aksiyonda değil; tek yanlış eşleşme ComposerPicker.tsx (ui-design → ai-assistant, yalnız AIAssistant kullanıyor) düzeltildi. v1.33.0 Release'inde sbom.cdx.json ekli, 110 bileşen, geliştirme bağımlılığı yok (gözle doğrulandı). IPC.canvas gerçek Obsidian'da 13 kutu, kırpılan 0. <!-- alan: ui-design -->
 - 21.12.2026: Release iş akışına SBOM adımı eklendi (npm sbom --package-lock-only, continue-on-error; release/sbom.cdx.json). Açık: imzalama/provenans kurucu kararı, ek izin ister. Gerçek Release koşusunda ilk sürümde gözle doğrulanmalı. <!-- alan: audit -->
 - 21.12.2026: IPC.canvas eklendi: preload → electron/<konu> kanal sayıları (koddan, 238 kanal / 10 alan) → kapılar; güncellik testli. Gerçek Obsidian'da (obsidian:live) çizim denenmedi (bu makinede Electron/Chrome sayfa yükleyemedi); kutu sığması canvas.test.cjs tahminiyle sınandı. <!-- alan: obsidian -->
 - 21.12.2026: Snippet düzenleyicisine dışa/içe aktarma eklendi (Blob + dosya seçici, yeni IPC yok; kaydederken ana süreç doğrular). Test snippets-io.test.cjs. <!-- alan: text-buffer -->
@@ -166,5 +167,4 @@ Kurallar:
 - 21.12.2026: Ajan geçmişine arama eklendi (historyFilter.ts + test). Ayrıca iyileştirme listesi ölçülüp elendi: sözlük bölme, bağlam göstergesi, KOD-HARITASI bölme, IPC daraltma yapılmadı (DECISIONS 21.12.2026). <!-- alan: agent-board -->
 - 21.12.2026: Bekçi boyut uyarıları giderildi: obsidian.md tarihli bölümleri details/obsidian-gecmis'e taşındı (17→12 KB); üretilen KOD-HARITASI ve SURUM-HARITASI elle yazılan not boyut bütçesine girmez. <!-- alan: obsidian -->
 - 21.12.2026: CONTRIBUTING.md (TR+EN) eklendi, README'ye Katkı bölümü bağlandı; kurallar CLAUDE.md ve SECURITY.md ile uyumlu. <!-- alan: git-github -->
-- 21.12.2026: AUDIT Kasa sağlığına 'az bağlı notlar' ve 'komşusu olmayan aksiyon' satırları eklendi (linkHealth, salt okunur, testli). <!-- alan: obsidian -->
 <!-- durum:end -->
