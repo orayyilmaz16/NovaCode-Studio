@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 21.12.2026: CONTRIBUTING.md (TR+EN) eklendi, README'ye Katkı bölümü bağlandı; kurallar CLAUDE.md ve SECURITY.md ile uyumlu. <!-- alan: git-github -->
 - 21.12.2026: AUDIT Kasa sağlığına 'az bağlı notlar' ve 'komşusu olmayan aksiyon' satırları eklendi (linkHealth, salt okunur, testli). <!-- alan: obsidian -->
 - 21.12.2026: Güven sayfasına salt okunur Veri akışı özeti eklendi (8 dil; yeni veri yok). Test data-flow-summary.test.cjs. <!-- alan: security-kvkk -->
 - 21.12.2026: Palet '>' modu boş sorguda son 8 komutu öne alır (yalnız komut kimliği, yerel; recentCommands.ts + test). <!-- alan: search-palette -->
@@ -166,5 +167,4 @@ Kurallar:
 - 21.12.2026: ssh2 1.17 → 2.0.0 yükseltildi; yerel SSH/SFTP testi (ssh2 sunucusuna karşı) ve 145 test geçti. Açık: gerçek bir uzak SSH sunucusuna karşı elle bağlantı denemesi yapılmadı (kullanıcı ortamı gerekir). <!-- alan: remote-ssh -->
 - 21.12.2026: Dockerfile'lı Dev Container başlangıç komutu eklendi ve gerçek Docker'da doğrulandı. Not: en büyük paket parçaları uygulama 394 kB ve sözlük 287 kB (8 dilin hepsi aynı parçada); dile göre bölmek metin kayıt yapısını değiştirir, ayrı tasarım ister. <!-- alan: devcontainer -->
 - 21.12.2026: usePanelSizes kancası (App.tsx 2554 satır), isteğe bağlı push öncesi Obsidian kancası (hooks:install, NOVA_PREPUSH_LIVE=1) eklendi; palet sanallaştırma gereksiz bulundu (en çok 50 satır). Açık: App.tsx bölmesi sürüyor (açık/kapalı panel bayrakları, dosya işlemleri). <!-- alan: performance -->
-- 21.12.2026: Dev Container Dockerfile derlemesi (ayrı onay, FROM/yol doğrulama, --pull=never) ve isteğe bağlı ajan geçmişi (varsayılan kapalı, 30 gün, yerel) eklendi. Gerçek docker build + run zinciri Docker 29.10.2'de doğrulandı (21.12.2026). <!-- alan: devcontainer -->
 <!-- durum:end -->

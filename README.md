@@ -248,6 +248,10 @@ Bu sayfadaki sürüm bilgisi ve aksiyon listesi `scripts/top-docs.mjs` ile `pack
 
 SemVer; tek kaynak `package.json`. Sürüm düzeyini `CHANGELOG.md` içindeki "Unreleased" maddeleri belirler. Bir bot sürüm PR'ı açar; PR birleşince CI etiketi atar ve Windows, macOS, Linux paketleriyle GitHub Release'i Türkçe ve İngilizce notlarla yayınlar. Ayrıntı: [`docs/brain/actions/versioning.md`](docs/brain/actions/versioning.md), [`docs/brain/actions/ci-cd.md`](docs/brain/actions/ci-cd.md).
 
+## Katkı
+
+Katkı kuralları, PR akışı ve kontrol listesi: [CONTRIBUTING.md](CONTRIBUTING.md) (TR + EN).
+
 ## Lisans
 
 [MIT](LICENSE)
