@@ -46,6 +46,21 @@ export const AB_TEXT = {
   'abActive': {
     tr: "{n} ajan çalışıyor", en: "{n} agents running", de: "{n} Agenten aktiv", ru: "Работает агентов: {n}", ar: "{n} وكلاء قيد التشغيل", es: "{n} agentes en ejecución", fr: "{n} agents en cours", az: "{n} agent işləyir",
   },
+  'abHistory': {
+    tr: "Geçmiş", en: "History", de: "Verlauf", ru: "История", ar: "السجل", es: "Historial", fr: "Historique", az: "Tarixçə",
+  },
+  'abHistoryOn': {
+    tr: "Geçmişi bu bilgisayarda sakla", en: "Keep history on this computer", de: "Verlauf auf diesem Computer speichern", ru: "Хранить историю на этом компьютере", ar: "حفظ السجل على هذا الكمبيوتر", es: "Guardar el historial en este equipo", fr: "Conserver l'historique sur cet ordinateur", az: "Tarixçəni bu kompüterdə saxla",
+  },
+  'abHistoryInfo': {
+    tr: "Kapalıyken hiçbir şey kaydedilmez. Açılınca biten ajanların başlığı, durumu, süresi ve değiştirdiği dosya yolları yalnız bu bilgisayarda {n} gün saklanır; istem ve yanıt metni saklanmaz. Kapatınca kayıtlar silinir.", en: "Nothing is saved while this is off. When on, the title, status, duration and changed file paths of finished agents are kept only on this computer for {n} days; prompts and replies are not stored. Turning it off deletes the records.", de: "Solange dies aus ist, wird nichts gespeichert. Wenn aktiv, werden Titel, Status, Dauer und geänderte Dateipfade beendeter Agenten {n} Tage nur auf diesem Computer gespeichert; Prompts und Antworten nicht. Beim Ausschalten werden die Einträge gelöscht.", ru: "Пока выключено, ничего не сохраняется. При включении название, статус, длительность и пути изменённых файлов завершённых агентов хранятся только на этом компьютере {n} дн.; запросы и ответы не сохраняются. При выключении записи удаляются.", ar: "لا يُحفَظ شيء أثناء الإيقاف. عند التفعيل يُحفَظ عنوان الوكلاء المنتهين وحالتهم ومدتهم ومسارات الملفات المعدَّلة على هذا الكمبيوتر فقط لمدة {n} يومًا؛ ولا تُحفَظ الأوامر ولا الردود. إيقاف الخيار يحذف السجلات.", es: "Mientras esté desactivado no se guarda nada. Al activarlo, el título, estado, duración y rutas de archivos modificados de los agentes terminados se guardan solo en este equipo durante {n} días; no se guardan instrucciones ni respuestas. Al desactivarlo se borran los registros.", fr: "Tant que c'est désactivé, rien n'est enregistré. Une fois activé, le titre, l'état, la durée et les chemins des fichiers modifiés des agents terminés sont conservés uniquement sur cet ordinateur pendant {n} jours ; les requêtes et réponses ne sont pas stockées. La désactivation supprime les enregistrements.", az: "Söndürülü olduqda heç nə saxlanmır. Açılanda bitmiş agentlərin başlığı, statusu, müddəti və dəyişdirdiyi fayl yolları yalnız bu kompüterdə {n} gün saxlanır; sorğu və cavab mətni saxlanmır. Söndürəndə qeydlər silinir.",
+  },
+  'abHistoryClear': {
+    tr: "Geçmişi sil", en: "Delete history", de: "Verlauf löschen", ru: "Удалить историю", ar: "حذف السجل", es: "Borrar historial", fr: "Supprimer l'historique", az: "Tarixçəni sil",
+  },
+  'abHistoryEmpty': {
+    tr: "Kayıtlı çalıştırma yok.", en: "No saved runs.", de: "Keine gespeicherten Läufe.", ru: "Нет сохранённых запусков.", ar: "لا توجد عمليات محفوظة.", es: "No hay ejecuciones guardadas.", fr: "Aucune exécution enregistrée.", az: "Saxlanmış icra yoxdur.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AbTextKey = keyof typeof AB_TEXT;

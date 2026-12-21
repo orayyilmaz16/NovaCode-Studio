@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextDevContainer';
-import { DEVCONTAINER_PATH, buildDockerRun, detectKind, generateDevContainer, readDevContainer } from './devContainer';
+import { DEVCONTAINER_PATH, buildDockerBuild, buildDockerRun, detectKind, generateDevContainer, lintDockerfile, readDevContainer } from './devContainer';
 import { sendTerminalWhenReady } from './terminalBridge';
 
 // Dev Container eylemleri (olayla tetiklenir: menü/palet). Kural ve güvenlik: docs/brain/actions/devcontainer.md
 export const DEVCONTAINER_EVENT = 'nova:devcontainer';
-export const runDevContainer = (action: 'init' | 'open'): void => { window.dispatchEvent(new CustomEvent(DEVCONTAINER_EVENT, { detail: action })); };
+export const runDevContainer = (action: 'init' | 'open' | 'build'): void => { window.dispatchEvent(new CustomEvent(DEVCONTAINER_EVENT, { detail: action })); };
 
 interface Deps { getRoot: () => string | null; getRootFiles: () => string[]; isTrusted: () => boolean; log: (type: 'info' | 'warn' | 'error', text: string) => void }
 const tk = (k: string) => t(k as TextKey);
@@ -36,11 +36,27 @@ export function useDevContainer(current: Deps): void {
           else deps.log('error', String(r.error || ''));
           return;
         }
-        if (action !== 'open') return;
+        if (action !== 'open' && action !== 'build') return;
         if (!has) { deps.log('warn', tk('dcNoConfig')); return; }
         if (!deps.isTrusted()) { deps.log('warn', tk('dcNeedTrust')); return; }
         const cfg = readDevContainer(existing);
         if ('error' in cfg) { deps.log('error', tk('dcInvalid').replace('{e}', cfg.error)); return; }
+        if (action === 'build') {
+          // Dockerfile = kullanıcı kodu: ayrı ve tam metinli onay; FROM imajları güvenli olmalı; derleme komutu terminale gider
+          if (!cfg.build) { deps.log('warn', tk('dcInvalid').replace('{e}', 'no-dockerfile')); return; }
+          const df = await api.readFile(join(root, cfg.build.dockerfile), { maxBytes: 64 * 1024, optional: true }).catch(() => null);
+          if (typeof df !== 'string') { deps.log('error', tk('dcBadDockerfile').replace('{e}', 'unreadable')); return; }
+          const sum = lintDockerfile(df);
+          if (!sum.ok) { deps.log('error', tk('dcBadDockerfile').replace('{e}', sum.bad[0] || 'no-from')); return; }
+          const bcmd = buildDockerBuild(cfg, root);
+          if (!bcmd) { deps.log('error', tk('dcBadPath')); return; }
+          const summary = tk('dcBuildSummary').replace('{from}', sum.froms.join(', ')).replace('{runs}', String(sum.runs)).replace('{adds}', String(sum.remoteAdds));
+          if (!window.confirm(tk('dcBuildConfirm').replace('{cmd}', bcmd).replace('{summary}', summary))) return;
+          void sendTerminalWhenReady({ action: 'run', command: bcmd });
+          deps.log('info', tk('dcBuildSent'));
+          return;
+        }
+        if (cfg.build) deps.log('info', tk('dcBuildFirst'));
         const cmd = buildDockerRun(cfg, root);
         if (!cmd) { deps.log('error', tk('dcBadPath')); return; }
         if (!window.confirm(tk('dcConfirm').replace('{cmd}', cmd))) return; // komutu çalıştırmadan önce kullanıcıya TAM metin gösterilir

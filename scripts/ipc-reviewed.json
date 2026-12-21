@@ -4,6 +4,7 @@
   "ai:complete": "gövdede id uzunluk/boşluk denetimi; istek içeriği completeCode içinde sınırlanır",
   "ai:completeWarm": "model adı pickModel ile izinli listeden seçilir; adres sabit loopback",
   "ai:completeCancel": "String(id) ile harita araması; yoksa etkisiz",
+  "ai:historyEnable": "yalnız `on === true` karşılaştırması: boolean dışı her değer kapalı sayılır; yol/komut girdisi yok",
   "ai:cancel": "String(runId) ile harita araması; yoksa etkisiz",
   "analytics:set-consent": "boolean'a çevrilir; yönetici adına rıza verilemez (yalnız kullanıcı penceresi)",
   "update:check": "opts yalnız boolean bayrak okunur; geliştirme kanalında ağ yok",

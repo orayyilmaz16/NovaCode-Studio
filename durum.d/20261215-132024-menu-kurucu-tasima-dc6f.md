@@ -1,1 +1,0 @@
-- 15.12.2026: App.tsx'ten menusRaw ayrı modüle (src/services/appMenus.ts, buildAppMenus) taşındı (2978 → 2862 satır); davranış aynı, tsc + 121 test + build geçti. Açık: yok (16.12.2026: oturum kalıcılığı taşınmıştı ve session-restore.test.cjs ile sınandı; perf:startup yeniden alındı, taban yazıldı). <!-- alan: audit -->

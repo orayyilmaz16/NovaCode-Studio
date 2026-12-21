@@ -27,6 +27,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/ai/run-history.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/ai/whisper.cjs",
    "n": 5,
    "sev": "düşük"

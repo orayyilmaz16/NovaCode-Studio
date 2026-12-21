@@ -3,6 +3,7 @@ import { AlertTriangle, CheckCircle2, CircleSlash, Loader2, ShieldQuestion, Squa
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentBoard';
 import type { AgentRunInfo } from '../types';
+import { useAgentHistory } from '../services/agentRuns';
 
 // Çoklu ajan panosu: aynı anda çalışan ajanların durumu ve dosya çakışması uyarısı. Kural: docs/brain/actions/agent-board.md
 const tk = (k: string) => t(k as TextKey);
@@ -14,6 +15,7 @@ const STATUS: Record<AgentRunInfo['status'], { key: string; icon: React.ReactNod
   error: { key: 'abError', icon: <XCircle size={13} />, tone: 'text-rose-400' },
   cancelled: { key: 'abCancelled', icon: <CircleSlash size={13} />, tone: 'text-zinc-400' },
 };
+const ddmmyyyy = (ms: number) => { const d = new Date(ms); const p = (n: number) => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`; };
 const mmss = (ms: number) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
 export function AgentBoardPane({ runs }: { runs: AgentRunInfo[] }) {
@@ -25,7 +27,8 @@ export function AgentBoardPane({ runs }: { runs: AgentRunInfo[] }) {
     return () => window.clearInterval(id);
   }, [active]);
   const finished = runs.some((r) => r.endedAt);
-  if (!runs.length) return <div className="px-3 py-3 text-[12px] leading-snug text-zinc-500">{tk('abEmpty')}</div>;
+  const hist = useAgentHistory(runs.filter((r) => r.endedAt).length);
+  if (!runs.length) return <div className="flex flex-col gap-2"><div className="px-3 py-3 text-[12px] leading-snug text-zinc-500">{tk('abEmpty')}</div><HistorySection hist={hist} /></div>;
   return (
     <div className="px-2 py-1 flex flex-col gap-2">
       <div className="flex items-center justify-between px-1 text-[12px] text-zinc-400">
@@ -71,6 +74,36 @@ export function AgentBoardPane({ runs }: { runs: AgentRunInfo[] }) {
           </section>
         );
       })}
+      <HistorySection hist={hist} />
     </div>
+  );
+}
+
+/** İsteğe bağlı geçmiş: varsayılan kapalı; açıkça açılınca yerelde 30 gün saklanır, silme düğmesi vardır. */
+function HistorySection({ hist }: { hist: ReturnType<typeof useAgentHistory> }) {
+  const d = hist.data;
+  if (!d) return null;
+  return (
+    <details className="mx-2 mb-2 rounded-lg border border-nv-border p-2.5 text-[12px] text-zinc-400">
+      <summary className="cursor-pointer select-none">{tk('abHistory')}{d.enabled ? ` (${d.entries.length})` : ''}</summary>
+      <label className="mt-2 flex items-center gap-2 text-zinc-200">
+        <input type="checkbox" checked={d.enabled} onChange={(e) => hist.setEnabled(e.target.checked)} />{tk('abHistoryOn')}
+      </label>
+      <p className="mt-1 leading-snug text-zinc-500">{fill(tk('abHistoryInfo'), d.retentionDays)}</p>
+      {d.enabled && (d.entries.length === 0 ? <p className="mt-2 text-zinc-500">{tk('abHistoryEmpty')}</p> : (
+        <>
+          <ul className="mt-2 max-h-48 overflow-y-auto flex flex-col gap-1">
+            {d.entries.map((h) => (
+              <li key={h.runId} className="flex items-center gap-2">
+                <span className={STATUS[h.status as AgentRunInfo['status']]?.tone}>{STATUS[h.status as AgentRunInfo['status']]?.icon}</span>
+                <span className="min-w-0 flex-1 truncate text-zinc-300" title={h.label}>{h.label || tk('abUntitled')}</span>
+                <span className="shrink-0 text-zinc-500">{ddmmyyyy(h.endedAt)} · {mmss(h.endedAt - h.startedAt)}</span>
+              </li>
+            ))}
+          </ul>
+          <button onClick={hist.clear} className="mt-2 inline-flex items-center gap-1 text-zinc-400 hover:text-rose-300 motion-press"><Trash2 size={12} />{tk('abHistoryClear')}</button>
+        </>
+      ))}
+    </details>
   );
 }

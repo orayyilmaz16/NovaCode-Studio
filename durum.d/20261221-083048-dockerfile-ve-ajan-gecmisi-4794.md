@@ -1,0 +1,1 @@
+- 21.12.2026: Dev Container Dockerfile derlemesi (ayrı onay, FROM/yol doğrulama, --pull=never) ve isteğe bağlı ajan geçmişi (varsayılan kapalı, 30 gün, yerel) eklendi. Açık: gerçek docker build + run zinciri Docker motoru kapalı olduğu için elle denenmedi; Docker açıkken bir deneme projesiyle doğrulanmalı. <!-- alan: devcontainer -->

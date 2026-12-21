@@ -362,6 +362,7 @@ export type DebugEvent =
   | { type: 'exited'; code: number }
   | { type: 'error'; message: string };
 
+export interface AgentHistory { enabled: boolean; retentionDays: number; entries: Array<Pick<AgentRunInfo, 'runId' | 'label' | 'status' | 'step' | 'startedAt' | 'endedAt' | 'files' | 'error'>> }
 export interface AgentRunInfo {
   runId: string; label: string; status: 'running' | 'approval' | 'done' | 'error' | 'cancelled';
   step: number; startedAt: number; endedAt: number; files: string[]; conflicts: string[]; error: string;
@@ -485,6 +486,10 @@ export interface ElectronBridge {
     /** Çoklu ajan panosu: etkin/biten ajan çalıştırmaları ve dosya çakışmaları (yalnız bellekte). */
     runs?: () => Promise<AgentRunInfo[]>;
     runsClear?: () => Promise<{ success: boolean }>;
+    /** Ajan geçmişi (isteğe bağlı, varsayılan kapalı, yalnız yerel, 30 gün). */
+    history?: () => Promise<AgentHistory>;
+    historyEnable?: (on: boolean) => Promise<{ success: boolean }>;
+    historyClear?: () => Promise<{ success: boolean }>;
     onRuns?: (callback: (runs: AgentRunInfo[]) => void) => () => void;
   };
   mcpHost?: {
