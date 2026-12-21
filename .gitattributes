@@ -24,3 +24,4 @@ docs/brain/LOG.md merge=union
 *.icns binary
 *.woff binary
 *.woff2 binary
+.githooks/* text eol=lf

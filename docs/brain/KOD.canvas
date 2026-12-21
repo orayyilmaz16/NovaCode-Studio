@@ -23,7 +23,7 @@
 		{
 			"id": "alan-src-services",
 			"type": "text",
-			"text": "## `src/services` (23)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[collab-invite]] · [[debugging]] · [[devcontainer]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[i18n]] · [[lsp]] · [[mcp]] · [[notebook]] · [[preview]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[source-control]] · [[terminal]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
+			"text": "## `src/services` (24)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[collab-invite]] · [[debugging]] · [[devcontainer]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[i18n]] · [[lsp]] · [[mcp]] · [[notebook]] · [[performance]] · [[preview]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[source-control]] · [[terminal]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
 			"x": 0,
 			"y": 320,
 			"width": 400,

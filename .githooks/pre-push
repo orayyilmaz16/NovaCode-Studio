@@ -1,0 +1,3 @@
+#!/bin/sh
+# NovaCode Studio: push öncesi isteğe bağlı Obsidian denetimi (NOVA_PREPUSH_LIVE=1). Ayrıntı: scripts/pre-push.mjs
+exec node "$(git rev-parse --show-toplevel)/scripts/pre-push.mjs"

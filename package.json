@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "vite",
     "obsidian:check": "node scripts/obsidian-check.mjs",
+    "hooks:install": "git config core.hooksPath .githooks",
     "obsidian:live": "node scripts/obsidian-live.mjs",
     "watch:owner": "node scripts/watch-owner-check.mjs",
     "not:dogrula": "node scripts/not-dogrula.mjs",

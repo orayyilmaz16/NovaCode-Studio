@@ -23,6 +23,9 @@ Satırları `memo` ile ayırmak ölçüldü: yeni `nav` senaryosu (20 ok tuşu) 
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
+## Komut paleti sanallaştırma: gerekmiyor (21.12.2026)
+Önceki notta "görünür pencere sanallaştırma ~%50 kazanç" tahmini vardı; kodu okuyunca yanlış çıktı: palet sonuçları zaten `slice(0, 50)` ile en çok **50 satır** çiziyor (satır yüksekliği 28 px), boş sorguda da aynı sınır. Sanallaştırılacak uzun liste yok; 1.098 çizimin kaynağı satır sayısı değil, açılışta kurulan ağaç (ikon sarmalayıcıları + `Terminal` simgesi). Sanallaştırma eklenmedi; kaydırma/klavye seçimi riski alınmadı.
+
 ## Komut paleti: satır memo'su denemesi (21.12.2026, geri alındı)
 - **Profil (`render-bench --json`, palette senaryosu: 9 commit, 1.098 çizim):** en çok çizilen `Anonymous` (ikon sarmalayıcıları) 446, `Terminal` (palet komut satırı ikonu) 180, `ErrorBoundary`/`LazyPanel` 44. 180 = ~20 komut satırı × 9 commit.
 - **Deneme:** satır ayrı `memo` bileşene çıkarıldı (kararlı işleyiciler, görünen alanlara göre karşılaştırma). Sonuç **kötüleşti**: 1.098 → 1.278 (+180 `PaletteRow`), `Terminal` 180 aynı kaldı.

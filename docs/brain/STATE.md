@@ -13,6 +13,7 @@
 |---|---|
 | `dev` | `vite` |
 | `obsidian:check` | `node scripts/obsidian-check.mjs` |
+| `hooks:install` | `git config core.hooksPath .githooks` |
 | `obsidian:live` | `node scripts/obsidian-live.mjs` |
 | `watch:owner` | `node scripts/watch-owner-check.mjs` |
 | `not:dogrula` | `node scripts/not-dogrula.mjs` |
@@ -130,7 +131,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2561 |
+| `src/App.tsx` | 2554 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 845 |
 
@@ -335,6 +336,7 @@
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
 | `src/services/useHabits.ts` | 5 |
+| `src/services/usePanelSizes.ts` | 25 |
 | `src/services/useResizableWidth.ts` | 94 |
 | `src/services/useSessionPersistence.ts` | 143 |
 | `src/services/useTreeSync.ts` | 107 |
@@ -409,6 +411,7 @@
 | `scripts/open-items.mjs` | 123 |
 | `scripts/perf-bench.cjs` | 118 |
 | `scripts/pr-summary.mjs` | 88 |
+| `scripts/pre-push.mjs` | 34 |
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release.mjs` | 305 |
@@ -520,10 +523,12 @@
 | `scripts/tests/open-items.test.cjs` | 87 |
 | `scripts/tests/palettes.test.cjs` | 75 |
 | `scripts/tests/panel-layout.test.cjs` | 59 |
+| `scripts/tests/panel-sizes.test.cjs` | 16 |
 | `scripts/tests/paths.test.cjs` | 88 |
 | `scripts/tests/perf.test.cjs` | 42 |
 | `scripts/tests/ports.test.cjs` | 101 |
 | `scripts/tests/pr-summary.test.cjs` | 35 |
+| `scripts/tests/pre-push.test.cjs` | 25 |
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |

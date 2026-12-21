@@ -94,6 +94,7 @@ import { sendTerminal, sendTerminalWhenReady, runCommandFor } from './services/t
 import { baseName, languageFromName, languageLabel } from './services/lang';
 import { LayoutMenu } from './components/LayoutMenu';
 import { ResizeHandle, clamp, loadStoredNumber, saveStoredNumber } from './components/ResizeHandle';
+import { usePanelSizes } from './services/usePanelSizes';
 import { splitInto, moveToGroup, removeFromGroup, selectInGroup, focusGroup, normalizeSplit, neighborIn, otherGroup, activeOf, type SplitState, type GroupId, type SplitDir } from './services/splitLayout';
 import { getBindings, getOverrides, subscribeBindings, commandForEvent, comboFromEvent, shadowedEditorDefaults, remapShortcutLabel, getCommand } from './services/keybindings';
 import { t, getUiLang } from './i18n/uiText';
@@ -252,9 +253,7 @@ export function App() {
   const [isLoadingProject, setIsLoadingProject] = useState(false);
 
   // Sürüklenebilir panel boyutları (tercihler tarayıcıda saklanır)
-  const [sidebarWidth, setSidebarWidth] = useState(() => loadStoredNumber('nova.sidebarWidth', 256));
-  const [terminalHeight, setTerminalHeight] = useState(() => loadStoredNumber('nova.terminalHeight', 208));
-  const [previewWidth, setPreviewWidth] = useState(() => loadStoredNumber('nova.previewWidth', 560));
+  const { sidebarWidth, setSidebarWidth, terminalHeight, setTerminalHeight, previewWidth, setPreviewWidth, aiWidth, setAiWidth } = usePanelSizes(); // src/services/usePanelSizes.ts
   // Pencere genişliği ve pencereli görünüm: useWindowLayout (src/services/useWindowLayout.ts)
   const { vw, windowed } = useWindowLayout();
   const compactMenu = vw < 1340 || windowed; // dar pencerede menü başlıkları tek "Menü" düğmesine toplanır
@@ -263,12 +262,6 @@ export function App() {
   // Sürekli genişlik CSS'te (vw her pikselde değil 16 px adımlarla gelir); sbW yalnız eşik hesabı için sayısal karşılığı
   const sbCss = compactLeft ? `max(200px, min(${sidebarWidth}px, 320px, calc(100vw - 96px)))` : `min(${sidebarWidth}px, max(180px, 34vw))`;
   const sbW = compactLeft ? Math.max(200, Math.min(sidebarWidth, 320, vw - 96)) : Math.min(sidebarWidth, Math.max(180, Math.round(vw * 0.34)));
-  const [aiWidth, setAiWidth] = useState(() => loadStoredNumber('nova.aiWidth', 380));
-
-  useEffect(() => { saveStoredNumber('nova.sidebarWidth', sidebarWidth); }, [sidebarWidth]);
-  useEffect(() => { saveStoredNumber('nova.terminalHeight', terminalHeight); }, [terminalHeight]);
-  useEffect(() => { saveStoredNumber('nova.previewWidth', previewWidth); }, [previewWidth]);
-  useEffect(() => { saveStoredNumber('nova.aiWidth', aiWidth); }, [aiWidth]);
 
   // Ortak düzenleme (kendi sunucun, açık kaynak Yjs). Ayarlar tarayıcıda saklanır.
   // Ayarlar (gerçek zamanlı, tek kaynak: SettingsContext). Her ayar kendi aboneliğiyle okunur (P-13): yalnız çizimde kullanılanlar
