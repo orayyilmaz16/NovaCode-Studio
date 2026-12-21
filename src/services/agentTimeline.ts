@@ -15,9 +15,10 @@ export function buildTimeline(entries: TimelineInput[], max = TIMELINE_MAX): Tim
   const t1 = Math.max(...recent.map((e) => e.endedAt));
   const span = Math.max(1, t1 - t0);
   return recent.map((e) => {
-    const left = ((e.startedAt - t0) / span) * 100;
+    // Önce sola yaslama sınırlanır, genişlik SINIRLANMIŞ konumdan hesaplanır (sondaki kısa çalışma %2'den dar kalmasın)
+    const left = Math.max(0, Math.min(100 - MIN_WIDTH, ((e.startedAt - t0) / span) * 100));
     const width = Math.min(100 - left, Math.max(MIN_WIDTH, ((e.endedAt - e.startedAt) / span) * 100));
-    return { runId: e.runId, label: e.label ?? '', status: e.status ?? '', left: Math.max(0, Math.min(100 - MIN_WIDTH, left)), width, ms: e.endedAt - e.startedAt };
+    return { runId: e.runId, label: e.label ?? '', status: e.status ?? '', left, width, ms: e.endedAt - e.startedAt };
   });
 }
 

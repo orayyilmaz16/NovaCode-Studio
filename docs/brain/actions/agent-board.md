@@ -37,7 +37,7 @@ Panoda istem, yanıt veya dosya İÇERİĞİ yoktur; yalnız etiket, durum, adı
 - **Denetleyen testler:** `agent-steps.test.cjs`, `agent-timeline.test.cjs`, `history-filter.test.cjs`, `agent-board.test.cjs`, `run-history.test.cjs`
 - **İzlediği kod:** `src/services/agentTimeline.ts`, `src/services/historyFilter.ts`, `electron/ai/run-board.cjs`, `electron/ai/run-history.cjs`, `electron/ai/ai.cjs`, `src/components/AgentBoardPane.tsx`, `src/services/agentRuns.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/ai-assistant|ai-assistant]] (kod ×3)
-- **Son devir notları:** [[20261221-175112-ajan-adim-cizelgesi-764d|21.12.2026 · ajan-adim-cizelgesi]] · [[20261221-170058-ajan-cizelge-4463|21.12.2026 · ajan-cizelge]] · [[20261221-151414-ajan-gecmis-arama-8bd1|21.12.2026 · ajan-gecmis-arama]]
+- **Son devir notları:** [[20261221-185939-cizelge-son-cubuk-ve-arayuz-dogrulama-0b96|21.12.2026 · cizelge-son-cubuk-ve-arayuz-dogrulama]] · [[20261221-175112-ajan-adim-cizelgesi-764d|21.12.2026 · ajan-adim-cizelgesi]] · [[20261221-170058-ajan-cizelge-4463|21.12.2026 · ajan-cizelge]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — PR çakışmaları için `sync main` (dosya başına otomatik çözüm)|11.12.2026 — PR çakışmaları için `sync:main` (dosya baş…]] · [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]]
 - **Son sürümler (tahmini):** [[v1.30.0]]
 - **Harita:** [[MAP]]

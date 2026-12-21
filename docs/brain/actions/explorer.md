@@ -3,8 +3,8 @@ action: explorer
 purpose: Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
-watches: [src/components/FileTree.tsx, src/services/explorerSmart.ts, electron/workspace/fs-ipc.cjs, src/components/FileTypeIcon.tsx, src/components/SidebarSection.tsx, src/data/fileIconLoaders.ts, src/mockFiles.ts, src/services/brandIcons.ts, src/services/fileOps.ts, src/services/useFileMoves.ts]
-enforcedBy: [scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs]
+watches: [src/services/fileTreeUtils.ts, src/components/FileTree.tsx, src/services/explorerSmart.ts, electron/workspace/fs-ipc.cjs, src/components/FileTypeIcon.tsx, src/components/SidebarSection.tsx, src/data/fileIconLoaders.ts, src/mockFiles.ts, src/services/brandIcons.ts, src/services/fileOps.ts, src/services/useFileMoves.ts]
+enforcedBy: [scripts/tests/file-tree-utils.test.cjs, scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs]
 triggers: ["gezgin", "explorer", "dosya ağacı", "filtre", "sürükle", "taşı", "sırala", "gizli dosya", "klasör sıkıştır", "simge stili"]
 type: aksiyon
 ---
@@ -57,14 +57,17 @@ Silme önce çöp kutusuna (`shell.trashItem`); başarısızsa onayla kalıcı s
 ## Geliştirme modunda donma (04.12.2026)
 Belirti: `npm run electron:dev` ile IDE açıkken (özellikle NovaCode-Studio klasörü açıkken) dosyalar değişince takılma. Depoda `.claude/worktrees` (ajan çalışma ağaçları, ~3.400 dosya, kaynak ağacından fazla) var; Vite'ın izleyicisi ve ana süreç izleyicisi bunları da izliyordu. Önlem: `vite.config.ts` `server.watch.ignored` (`.claude`, `.venv`, `dist`, `release`, `health-out`, `docs`, `scripts`, `*.md`), `electron-main.cjs` izleyicisi `.claude/worktrees` yolunu atlar (`isAgentWorktree`). **Not:** neden ölçülerek kanıtlanmadı (çalışan uygulamada profil alınmadı); donma sürerse DevTools Performance kaydı al.
 
+## Ağaç yardımcıları (21.12.2026)
+`findItem` ve `getAllFiles` `App.tsx`'ten `src/services/fileTreeUtils.ts`'e taşındı (saf işlev, derinlik sınırı 200, `file-tree-utils.test.cjs`). `App.tsx` 2551 → 2534 satır; kalan bölme adayları (`remapTabs`, panel açma/kapama işleyicileri) bileşen durumuna sıkı bağlı olduğundan ayrı, arayüz denetimli adımlara bırakıldı. Regresyon ağı: `npm run smoke:ui` / `smoke:matrix` (24 kombinasyon).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]] · [[ui-design]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Denetleyen testler:** `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`
-- **İzlediği kod:** `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`
+- **İzlediği kod:** `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı|06.12.2026 — Electron modülleri `electron/<konu>/` altı…]] · [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]] · [[karar-2026-12#06.12.2026 — Gezgin gizli klasörleri gösterir; kasada her şey görünür (kurucu isteği)|06.12.2026 — Gezgin gizli klasörleri gösterir; kasada h…]] · [[karar-2026-12#04.12.2026 — Gezgin ve Arama yerel akıllı özellikler, AI öneri yok|04.12.2026 — Gezgin ve Arama: yerel akıllı özellikler, …]] · [[karar-2026-11#12.11.2026 (Ayarlar penceresi, Gezgin)|12.11.2026 (Ayarlar penceresi, Gezgin)]]
 - **Son sürümler (tahmini):** [[v1.19.10]] · [[v1.19.0]] · [[v1.6.0]]
 - **Harita:** [[MAP]]
