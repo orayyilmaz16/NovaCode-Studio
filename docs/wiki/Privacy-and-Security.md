@@ -30,7 +30,7 @@ Full notice: `PRIVACY.md` in the repository.
 - In collaborative editing, other participants see only your GitHub username on your cursor (no avatar or email; it stays in memory for the session). Turn it off in Settings to appear as "Guest".
 
 ## Withdraw consent
-Settings → Trust and consent.
+Settings → Trust and consent. The **Data flow summary** at the top of the page shows, based on your current settings, where data can go (anonymous counter, shared editing, update check, local history, AI) at a glance; it is read-only and changes no setting.
 
 ## Reporting a vulnerability
 Do not post it in a public issue; use the `SECURITY.md` channel in the repository.

@@ -215,7 +215,7 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SearchPanel.tsx` | 639 |
-| `src/components/SettingsPage.tsx` | 1053 |
+| `src/components/SettingsPage.tsx` | 1081 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
 | `src/components/SnippetsEditor.tsx` | 83 |
@@ -367,6 +367,7 @@
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
 | `src/i18n/uiTextNotebook.ts` | 92 |
+| `src/i18n/uiTextPrivacy.ts` | 65 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 531 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
@@ -467,6 +468,7 @@
 | `scripts/tests/connectors.test.cjs` | 89 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |
+| `scripts/tests/data-flow-summary.test.cjs` | 26 |
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 69 |

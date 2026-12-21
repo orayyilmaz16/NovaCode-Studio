@@ -51,7 +51,7 @@ type: aksiyon
 - **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[obsidian]] (test ×1) · [[wiki]] (test ×1)
 - **Açık işler:** [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da se…
-- **Son devir notları:** [[20261218-190430-kabul-sablon-denetim-7751|18.12.2026 · kabul-sablon-denetim]] · [[20261216-130826-app-render-ipc-4aec|16.12.2026 · app-render-ipc]]
+- **Son devir notları:** [[20261218-190430-kabul-sablon-denetim-7751|18.12.2026 · kabul-sablon-denetim]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bulguları]] · [[DECISIONS#16.12.2026 — Denetim yanlış alarmları gerekçeyle işaretlendi, `ci-cd.md` bölündü|16.12.2026 — Denetim yanlış alarmları gerekçeyle işaret…]] · [[DECISIONS#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[DECISIONS#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[DECISIONS#14.12.2026 — CodeQL HTML yorum temizleme regex yerine tarayıcıyla (`stripHtmlComments`)|14.12.2026 — CodeQL: HTML yorum temizleme regex yerine …]]
 - **Son sürümler (tahmini):** [[v1.30.2]] · [[v1.27.2]] · [[v1.27.1]]
 - **Harita:** [[MAP]]

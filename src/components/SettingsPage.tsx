@@ -30,6 +30,7 @@ import '../i18n/uiTextTheme'; // renk teması, ek vurgu ve yazı tipi metinleri
 import '../i18n/uiTextMcp'; // MCP sunucu ayarları metinleri
 import '../i18n/uiTextDev'; // hata ayıklama/terminal ayar metinleri (gecikmeli yüklenen ek sözlük)
 import { useSettingValue, useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
+import '../i18n/uiTextPrivacy'; // veri akışı özeti metinleri (gecikmeli sözlük)
 import { getPalette } from '../services/palettes';
 import { peekSettingsTarget, clearSettingsTarget, SETTINGS_GOTO_EVENT } from '../services/settingsNav';
 import { buildIndex, searchIndex, tokenize, highlightRanges } from '../services/settingsSearch';
@@ -648,13 +649,40 @@ const CurrentFolderTrust: React.FC = () => {
   );
 };
 
+/** Veri akışı özeti: açık ayarlara göre verinin nereye gidebileceği (yalnız okur, ayar değiştirmez). */
+const DataFlowSummary: React.FC = () => {
+  const analytics = useSettingValue('analyticsEnabled') === true;
+  const collab = useSettingValue('collabEnabled') === true;
+  const update = useSettingValue('updateAutoCheck') !== false;
+  const history = useSettingValue('localHistory') !== false;
+  const rows: { k: string; on: boolean; hint?: string }[] = [
+    { k: 'dfAnalytics', on: analytics }, { k: 'dfCollab', on: collab }, { k: 'dfUpdate', on: update }, { k: 'dfHistory', on: history },
+  ];
+  return (
+    <section aria-label={tk('dfTitle')} className="mb-5 max-w-[560px]">
+      <h3 className="text-[12.5px] font-semibold text-zinc-200">{tk('dfTitle')}</h3>
+      <p className="text-[12px] text-zinc-500 leading-relaxed mt-0.5">{tk('dfNote')}</p>
+      <ul className="mt-2 divide-y divide-white/5 text-[12px]">
+        {rows.map((r) => (
+          <li key={r.k} className="py-1.5 flex gap-2">
+            <span className="w-[150px] shrink-0 text-zinc-300">{tk(r.k)} <span className={r.on ? 'text-[var(--accent)]' : 'text-zinc-500'}>· {tk(r.on ? 'dfOn' : 'dfOff')}</span></span>
+            <span className="text-zinc-500">{tk(r.on ? r.k + 'On' : r.k + 'Off')}</span>
+          </li>
+        ))}
+        <li className="py-1.5 flex gap-2"><span className="w-[150px] shrink-0 text-zinc-300">{tk('dfAi')}</span><span className="text-zinc-500">{tk('dfAiText')}</span></li>
+      </ul>
+    </section>
+  );
+};
+
 const TrustSettings: React.FC = () => {
   const { list, root, reload } = useTrustList();
-  if (!window.electronAPI?.trust) return <p className="text-[12px] text-zinc-500">{tk('trWebOnly')}</p>;
+  if (!window.electronAPI?.trust) return <div><DataFlowSummary /><p className="text-[12px] text-zinc-500">{tk('trWebOnly')}</p></div>;
   if (!list) return null;
   const rootLabel = root.toLowerCase();
   return (
     <div>
+      <DataFlowSummary />
       <p className="text-[12px] text-zinc-500 leading-relaxed max-w-[560px]">{tk('trLocalNote')}</p>
       <CurrentFolderTrust />
       <TrustGroup

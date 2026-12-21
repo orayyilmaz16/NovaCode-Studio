@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261221-144626-veri-akisi-ozeti-2eb3|improve · Veri akışı özeti]] → [[updates]] · [[settings]] · [[docs/brain/actions/audit|audit]]
 - [[20261221-144039-palet-son-komutlar-ba2f|improve · Komut paleti son komutları öne alır]] → [[search-palette]] · [[preview]]
 - [[20261221-143522-todo-ara-74e8|feat · TODO ve FIXME ara]] → [[search-palette]] · [[terminal]]
 
