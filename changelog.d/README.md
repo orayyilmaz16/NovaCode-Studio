@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261221-172715-release-provenans-5724|improve · Release doğrulaması]] → [[testing]] · [[docs/brain/actions/audit|audit]] · [[release]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
