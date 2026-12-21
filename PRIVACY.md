@@ -24,6 +24,7 @@ Uygulamanın geliştiricisi Oray Yılmaz'dır. Uygulama verini kendi sunucuları
 | Ortak düzenleme anahtarı | Kendi sunucuna bağlanmak | Cihazda, şifreli | Ayarlardan değiştirilebilir |
 | SSH profilleri (sunucu adı/adresi/portu, kullanıcı adı, anahtar dosya yolu, sunucu parmak izi) | Uzak çalışma alanı | Yerel `userData` klasörü | Profili sil |
 | AI sohbet oturumları | Sohbet geçmişi | Yerel uygulama verisi (`localStorage`) | Sohbeti sil |
+| Son açılan dosyalar (yalnız dosya yolu, en çok 30) | Komut paletinde kolay erişim | Yerel uygulama verisi (`localStorage`) | Uygulamayı kaldır ya da tarayıcı verisini temizle; hiçbir yere gönderilmez |
 | MCP yapılandırması (sunucu adı, komut, adres, senin yazdığın başlık/ortam değerleri) | MCP sunucularına bağlanmak | Yerel `userData` klasöründeki `mcp.json`; proje sunucuları projenin kendi `.vscode/mcp.json` / `.mcp.json` dosyasında | Ayarlar → MCP'den sil ya da dosyayı sil |
 | MCP güven kararları | Proje sunucusunun senin onayın olmadan çalışmaması | Yerel `userData` klasörü (`mcp-trust.json`) | Güveni kaldır ya da dosyayı sil |
 | MCP OAuth erişim ve yenileme anahtarları | Uzak MCP sunucusuna girişin sürmesi | Cihazda, `safeStorage` ile şifreli; şifreleme yoksa diske yazılmaz, yalnız bellekte tutulur | "Çıkış yap" ile silinir |
@@ -93,6 +94,7 @@ The app is developed by Oray Yılmaz. Since the app does not collect your data o
 | Collaboration token | Connecting to your own server | On device, encrypted | Replaceable in Settings |
 | SSH profiles (host, port, username, key file path, host fingerprint) | Remote workspace | Local `userData` folder | Delete the profile |
 | AI chat sessions | Chat history | Local app storage (`localStorage`) | Delete the chat |
+| Recently opened files (file path only, at most 30) | Quick access in the command palette | Local app storage (`localStorage`) | Uninstall or clear browser data; never sent anywhere |
 | MCP configuration (server name, command, address, header/environment values you wrote) | Connecting to MCP servers | `mcp.json` in the local `userData` folder; project servers live in the project's own `.vscode/mcp.json` / `.mcp.json` | Delete in Settings → MCP, or delete the file |
 | MCP trust decisions | Keeping project servers from running without your approval | Local `userData` folder (`mcp-trust.json`) | Revoke trust or delete the file |
 | MCP OAuth access and refresh tokens | Keeping you signed in to a remote MCP server | On device, encrypted with `safeStorage`; if encryption is unavailable they are never written to disk and stay in memory only | Removed on "Sign out" |

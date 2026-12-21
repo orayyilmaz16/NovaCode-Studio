@@ -3,8 +3,8 @@ action: doc-sync
 purpose: Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
 reads: [CLAUDE, AGENT, BRAIN, brain-maintenance]
 writes: [DECISIONS, AGENT, LOG, PROJECT]
-watches: [scripts/doc-sync.mjs, scripts/draft-notes.mjs]
-enforcedBy: [scripts/tests/docsync.test.cjs, scripts/tests/open-items.test.cjs]
+watches: [scripts/doc-sync.mjs, scripts/draft-notes.mjs, scripts/error-loop.mjs, .claude/settings.json]
+enforcedBy: [scripts/tests/docsync.test.cjs, scripts/tests/open-items.test.cjs, scripts/tests/error-loop.test.cjs]
 triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon", "kural"]
 type: aksiyon
 ---
@@ -68,9 +68,9 @@ Devir notlarındaki `Açık: …` maddeleri elle "yok"a çevriliyordu; bu yüzde
 
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[BRAIN]] · [[brain-maintenance]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]] · [[LOG]] · [[PROJECT]]
-- **Denetleyen testler:** `docsync.test.cjs`, `open-items.test.cjs`
-- **İzlediği kod:** `scripts/doc-sync.mjs`, `scripts/draft-notes.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. · [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: analitik ENDPOINT için kurucu alan adı gerekli (14.12.2026: eski-02/03 zaten kapalıydı, e…
+- **Denetleyen testler:** `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs`
+- **İzlediği kod:** `scripts/doc-sync.mjs`, `scripts/draft-notes.mjs`, `scripts/error-loop.mjs`, `.claude/settings.json` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: analitik ENDPOINT için kurucu alan adı gerekli (14.12.2026: eski-02/03 zaten kapalıydı, e…
 - **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[DECISIONS#16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC…]] · [[karar-2026-12#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki belge y…]] · [[karar-2026-12#03.12.2026 — Üst belgeler tutarlılık denetimiyle bağlandı|03.12.2026 — Üst belgeler tutarlılık denetimiyle bağlan…]] · [[karar-2026-11#17.11.2026 (Sürümleme otomasyonu ve main koruması)|17.11.2026 (Sürümleme otomasyonu ve main koruması)]]
 - **Son sürümler (tahmini):** [[v1.27.3]] · [[v1.27.1]] · [[v1.19.2]]
 - **Harita:** [[MAP]]
@@ -83,3 +83,8 @@ Devir notlarındaki `Açık: …` maddeleri elle "yok"a çevriliyordu; bu yüzde
 - **İstem → olası aksiyon (UserPromptSubmit):** aksiyonların `triggers` sözcükleri istemde geçiyorsa en çok 2 aksiyon notu bağlama eklenir ("önce oku, repoyu tarama"). Eşleştirme yalnız bellekte yapılır; istem metni hiçbir yere yazılmaz (KVKK). Test: `docsync.test.cjs`.
 - **Açık iş tekilleştirme:** haritadaki "Açık işler" aynı cümleyi (`;` ile ayrılmış) yalnız en yeni notta gösterir; bitmiş maddeler eski notlarda şişmez.
 - **Yapılmadı:** "aynı hata iki kez tekrarlandı" sayacı; hook'lar durumsuz çalıştığı için kalıcı sayaç ister, kuralı agent talimatında kaldı.
+
+## Hata döngüsü bekçisi ve sahip kontrolü (21.12.2026)
+- **`scripts/error-loop.mjs`** (PostToolUse, Bash): aynı komut aynı hatayla (sayı/yol/zaman atılarak kararlı imza) 20 dk içinde ikinci kez başarısız olursa bağlama "nedeni bul / raporla", üçüncüde "DUR" notu eklenir. Hiçbir şeyi engellemez. **KVKK:** komut ve hata metni diske yazılmaz; `.nova-cache/error-loop.json` yalnız kısa karma ve sayaç tutar (gitignore'da, 24 saatte süzülür). Kapatma: `NOVA_ERRORLOOP=off`. Test: `error-loop.test.cjs`.
+- **`npm run watch:owner`** (`scripts/watch-owner-check.mjs`): import grafiğine bakıp dosyası başka aksiyonun dosyalarıyla belirgin daha çok bağlı olan `src/` dosyaları için taşıma önerir (bilgi raporu; `ui-design`/`i18n` hedef olmaz). İlk koşuda 3 dosya taşındı (`PtyView`→terminal, `palettes`→settings, `formatter`→text-buffer).
+- **`npm run not:dogrula -- <not.md>`**: içeriği gerçekten okuyup doğruladıktan sonra nota `<!-- doğrulandı: GG.AA.YYYY -->` yazar; bekçinin bayatlık sayacı git tarihi ile bu tarihin yenisinden başlar (aksiyon/ayrıntı/wiki).

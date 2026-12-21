@@ -14,6 +14,8 @@
 | `dev` | `vite` |
 | `obsidian:check` | `node scripts/obsidian-check.mjs` |
 | `obsidian:live` | `node scripts/obsidian-live.mjs` |
+| `watch:owner` | `node scripts/watch-owner-check.mjs` |
+| `not:dogrula` | `node scripts/not-dogrula.mjs` |
 | `vault` | `node scripts/vault.mjs` |
 | `vault:check` | `node scripts/vault.mjs --check` |
 | `taslak` | `node scripts/draft-notes.mjs` |
@@ -127,7 +129,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2559 |
+| `src/App.tsx` | 2561 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 840 |
 
@@ -153,7 +155,7 @@
 | `src/components/ChatAppearance.tsx` | 61 |
 | `src/components/ChatSessions.tsx` | 340 |
 | `src/components/ChipSlider.tsx` | 58 |
-| `src/components/CommandPalette.tsx` | 176 |
+| `src/components/CommandPalette.tsx` | 179 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
@@ -302,6 +304,7 @@
 | `src/services/previewKind.ts` | 11 |
 | `src/services/problems.ts` | 165 |
 | `src/services/ptyBus.ts` | 37 |
+| `src/services/recentFiles.ts` | 34 |
 | `src/services/recentFolders.ts` | 28 |
 | `src/services/searchSmart.ts` | 300 |
 | `src/services/session.ts` | 103 |
@@ -368,7 +371,7 @@
 |---|---|
 | `scripts/a11y-scan.cjs` | 121 |
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 289 |
+| `scripts/audit-scan.mjs` | 291 |
 | `scripts/auto-commit-lib.mjs` | 100 |
 | `scripts/auto-commit.mjs` | 267 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -391,12 +394,14 @@
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
 | `scripts/egress-scan.mjs` | 83 |
+| `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
 | `scripts/ipc-input-report.mjs` | 73 |
 | `scripts/kasa-bekci.mjs` | 113 |
 | `scripts/live-check.cjs` | 159 |
 | `scripts/make-icons.cjs` | 29 |
+| `scripts/not-dogrula.mjs` | 30 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
 | `scripts/obsidian-live.mjs` | 85 |
@@ -420,12 +425,13 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 271 |
-| `scripts/vault.mjs` | 1008 |
+| `scripts/vault.mjs` | 1018 |
+| `scripts/watch-owner-check.mjs` | 62 |
 
 ### Testler
 | Dosya | Satır |
 |---|---|
-| `scripts/tests/accept-review.test.cjs` | 23 |
+| `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
 | `scripts/tests/agent-window.test.cjs` | 177 |
@@ -466,6 +472,7 @@
 | `scripts/tests/electron-layout.test.cjs` | 48 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
 | `scripts/tests/environments.test.cjs` | 101 |
+| `scripts/tests/error-loop.test.cjs` | 46 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
 | `scripts/tests/extensions.test.cjs` | 86 |
 | `scripts/tests/external-url.test.cjs` | 15 |
@@ -506,6 +513,7 @@
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 386 |
 | `scripts/tests/netguard.test.cjs` | 91 |
+| `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 119 |
 | `scripts/tests/obsidian.test.cjs` | 94 |
 | `scripts/tests/open-items.test.cjs` | 87 |
@@ -519,6 +527,7 @@
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
 | `scripts/tests/pty.test.cjs` | 117 |
+| `scripts/tests/recent-files.test.cjs` | 37 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/render-bench.test.cjs` | 32 |
 | `scripts/tests/replace.test.cjs` | 71 |

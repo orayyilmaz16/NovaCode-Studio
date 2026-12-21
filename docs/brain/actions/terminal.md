@@ -3,7 +3,7 @@ action: terminal
 purpose: Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [electron/terminal/, src/components/Terminal.tsx, src/services/ptyBus.ts, src/services/terminalBridge.ts, src/services/terminalMenu.ts, src/services/terminalText.ts]
+watches: [electron/terminal/, src/components/Terminal.tsx, src/services/ptyBus.ts, src/services/terminalBridge.ts, src/services/terminalMenu.ts, src/services/terminalText.ts, src/components/PtyView.tsx]
 enforcedBy: [scripts/tests/term.test.cjs, scripts/tests/terminal-menu.test.cjs, scripts/tests/pty.test.cjs, scripts/tests/ports.test.cjs]
 triggers: ["terminal", "powershell", "cmd", "istem", "ansi", "panel"]
 type: aksiyon
@@ -62,7 +62,7 @@ Klasik terminal `cwd` çalışma klasörüyle sınırlı; PowerShell `RemoteSign
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Ayrıntı notları:** [[terminal-sekmeler-ve-gecmis]]
 - **Denetleyen testler:** `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`
-- **İzlediği kod:** `electron/terminal/`, `src/components/Terminal.tsx`, `src/services/ptyBus.ts`, `src/services/terminalBridge.ts`, `src/services/terminalMenu.ts`, `src/services/terminalText.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `electron/terminal/`, `src/components/Terminal.tsx`, `src/services/ptyBus.ts`, `src/services/terminalBridge.ts`, `src/services/terminalMenu.ts`, `src/services/terminalText.ts`, `src/components/PtyView.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bulguları]] · [[DECISIONS#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmes…]] · [[karar-2026-12#09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugin = Claude uyumlu klasör|09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugi…]] · [[karar-2026-12#08.12.2026 (Alt terminal sağ paneli de kapsar)|08.12.2026 (Alt terminal sağ paneli de kapsar)]] · [[karar-2026-12#08.12.2026 (Terminal "…" menüsü; komut geçmişi tutulmaz)|08.12.2026 (Terminal "…" menüsü; komut geçmişi tutulmaz)]]
 - **Son sürümler (tahmini):** [[v1.28.0]] · [[v1.22.0]] · [[v1.21.0]]
 - **Harita:** [[MAP]]

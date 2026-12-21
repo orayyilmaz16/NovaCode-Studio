@@ -867,6 +867,14 @@ export function docRefs(root, files, exists = (f) => existsSync(join(root, f))) 
 
 /** Kasa sağlığı (AUDIT raporu için): büyüyen notlar ve uzun süredir dokunulmayanlar. Salt okunur; ağ yok. */
 export const HEALTH = { splitKb: 20, warnKb: 16, decisionsKb: 40, anyKb: 60, staleDays: 90, driftDays: 14, wikiDriftDays: 7 };
+/** Notta `<!-- doğrulandı: GG.AA.YYYY -->` varsa o günün UTC saniyesi; yoksa 0. */
+export function verifiedAt(root, f) {
+  try {
+    const m = /<!--\s*doğrulandı:\s*(\d{2})\.(\d{2})\.(\d{4})\s*-->/u.exec(readFileSync(join(root, f), "utf8"));
+    return m ? Date.UTC(+m[3], +m[2] - 1, +m[1]) / 1000 : 0;
+  } catch { return 0; }
+}
+
 export function health(root = ROOT, files = listNotes(root), now = new Date()) {
   const kb = (f) => Math.round(readFileSync(join(root, f)).length / 1024);
   const generated = (f) => /^(CHANGELOG|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP))\.md$|^release-notes\/|^durum\.d\/|^changelog\.d\/|^docs\/brain\/decisions\//.test(f);
@@ -876,6 +884,8 @@ export function health(root = ROOT, files = listNotes(root), now = new Date()) {
   const big = rows.filter((r) => !/^docs\/brain\/(actions|details)\//.test(r.f) && (r.f === DECISIONS_FILE ? r.kb >= HEALTH.decisionsKb : r.kb >= HEALTH.anyKb));
   // Son değişiklik zamanı (sn): tek git çağrısı
   const last = lastCommit(root, ["docs/brain/actions", "docs/brain/details", "docs/wiki"]);
+  // "Doğrulandı" işareti: içeriği elle gözden geçiren kişi `<!-- doğrulandı: GG.AA.YYYY -->` bırakır (npm run not:dogrula); bayatlık sayacı git tarihi ile bu tarihin yenisinden başlar
+  for (const [f, t] of last) { const v = verifiedAt(root, f); if (v > t) last.set(f, v); }
   const drift = watchDrift(root, files, now);
   const iso = (t) => new Date(t * 1000).toISOString().slice(0, 10);
   const stale = [...last].filter(([f, t]) => files.includes(f) && (now / 1000 - t) / 86400 > HEALTH.staleDays).map(([f, t]) => ({ f, d: iso(t) })).sort((a, b) => a.d.localeCompare(b.d));

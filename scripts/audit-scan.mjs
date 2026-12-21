@@ -44,22 +44,22 @@ const findings = [];
 // Elle doğrulanmış yanlış pozitifler: bulgu gizlenmez, gerekçesiyle raporun "Doğrulanmış yanlış pozitifler" bölümünde durur.
 // Yeni giriş = kodda doğrulama + gerekçe + tarih. Aynı dosyada yeni bir sorun çıkarsa (farklı kural) yine görünür.
 const VERIFIED = [
-  { id: "SEC-HTML", file: "src/components/Preview.tsx", on: "14.12.2026", why: "önizleme allow-same-origin olmayan sandbox'lı iframe'de çalışır; gelen mesajlar kaynak denetiminden geçer; ham HTML kullanıcının kendi sayfası ve sabit köprü betiği (DOMPurify değil sandbox korur)" },
-  { id: "PERF-LISTENER-LEAK", file: "src/components/Preview.tsx", on: "14.12.2026", why: "3 dinleyici iframe'e enjekte edilen köprü betiğinin içinde (şablon metin) ve iframe ile birlikte yok olur; pencere 'message' dinleyicisi temizlenir" },
-  { id: "PERF-LISTENER-LEAK", file: "src/main.tsx", on: "14.12.2026", why: "uygulama ömrü boyunca duran genel hata/ret kancaları; kaldırmak gerekmez" },
-  { id: "PERF-LISTENER-LEAK", file: "src/components/ResizeHandle.tsx", on: "14.12.2026", why: "pagehide/visibilitychange boşaltma dinleyicileri sayfa ömrü boyunca tek sefer (flushHooked) kurulur; kaldırılmaları gerekmez" },
-  { id: "PERF-LS-WRITE", file: "src/components/DiffHunks.tsx", on: "14.12.2026", why: "yalnız tıklamayla açma/kapama (tek boolean); sık yol değil" },
-  { id: "PERF-LS-WRITE", file: "src/components/GitPanel.tsx", on: "14.12.2026", why: "bölüm açma/kapama durumu yalnız tıklamayla değişir (effect yalnız [open] bağımlı); taslak yazımı zaten 400 ms gecikmeli" },
-  { id: "SEC-EVAL", file: "electron/dev/notebook-kernel.cjs", on: "18.12.2026", why: "eval JavaScript'te değil, çekirdeğe gömülü Python metnindedir (hücrenin son ifadesinin değerini hesaplar). Çalıştırma yalnız kullanıcı \"Çalıştır\"a tıklayınca ve GÜVENİLEN klasörde olur; hücre kodu zaten kullanıcı kodudur (terminal ile aynı güven modeli, notebook.md)" },
-  { id: "SEC-HTTP", file: "electron/ai/ai-provider.cjs", on: "16.12.2026", why: "http:// yalnız localhost/127.0.0.1/[::1] için kabul edilir, başka adres https:// zorunlu (satır 21 denetimi)" },
-  { id: "SEC-HTTP", file: "server/analytics-server.mjs", on: "16.12.2026", why: "`new URL(req.url, \"http://x\")` yalnız göreli yolu ayrıştırmak için sahte taban; ağa istek gitmez" },
-  { id: "SEC-HTTP", file: "src/services/agentPaneUtils.ts", on: "16.12.2026", why: "şemasız girdiye http:// eklenir ama yalnız localhost/127.0.0.1 kabul edilir, kullanıcı bilgisi reddedilir" },
-  { id: "PERF-DYN-RE", file: "src/components/Preview.tsx", on: "16.12.2026", why: "köprü betiği başına tek sefer kurulan sabit desen; döngüde değil" },
-  { id: "PERF-DYN-RE", file: "src/services/testParse.ts", on: "16.12.2026", why: "test çıktısı ayrıştırmada çalıştırıcı başına birkaç kez; desen yalnız sabit sözcük içerir (kullanıcı girdisi yok)" },
-  { id: "Q-EMPTY-CATCH", file: "src/components/Preview.tsx", on: "16.12.2026", why: "satır, iframe'e gömülen köprü betiği şablon metninin içinde; önizleme sayfasında postMessage hatası bilerek yutulur" },
-  { id: "Q-TODO", file: "src/i18n/uiTextAi.ts", on: "16.12.2026", why: "arayüz metni (\"TODO notlarını bul\" hızlı komutu), gerçek yapılacak iş değil" },
-  { id: "Q-CONSOLE", file: "src/components/SnippetsEditor.tsx", on: "16.12.2026", why: "kullanıcıya gösterilen kod parçası örneği (metin), gerçek console.log çağrısı değil" },
-  { id: "Q-CONSOLE", file: "src/mockFiles.ts", on: "16.12.2026", why: "örnek dosya içeriği (metin), uygulama kodu değil" },
+  { id: "SEC-HTML", file: "src/components/Preview.tsx", on: "14.12.2026", by: "agent", why: "önizleme allow-same-origin olmayan sandbox'lı iframe'de çalışır; gelen mesajlar kaynak denetiminden geçer; ham HTML kullanıcının kendi sayfası ve sabit köprü betiği (DOMPurify değil sandbox korur)" },
+  { id: "PERF-LISTENER-LEAK", file: "src/components/Preview.tsx", on: "14.12.2026", by: "agent", why: "3 dinleyici iframe'e enjekte edilen köprü betiğinin içinde (şablon metin) ve iframe ile birlikte yok olur; pencere 'message' dinleyicisi temizlenir" },
+  { id: "PERF-LISTENER-LEAK", file: "src/main.tsx", on: "14.12.2026", by: "agent", why: "uygulama ömrü boyunca duran genel hata/ret kancaları; kaldırmak gerekmez" },
+  { id: "PERF-LISTENER-LEAK", file: "src/components/ResizeHandle.tsx", on: "14.12.2026", by: "agent", why: "pagehide/visibilitychange boşaltma dinleyicileri sayfa ömrü boyunca tek sefer (flushHooked) kurulur; kaldırılmaları gerekmez" },
+  { id: "PERF-LS-WRITE", file: "src/components/DiffHunks.tsx", on: "14.12.2026", by: "agent", why: "yalnız tıklamayla açma/kapama (tek boolean); sık yol değil" },
+  { id: "PERF-LS-WRITE", file: "src/components/GitPanel.tsx", on: "14.12.2026", by: "agent", why: "bölüm açma/kapama durumu yalnız tıklamayla değişir (effect yalnız [open] bağımlı); taslak yazımı zaten 400 ms gecikmeli" },
+  { id: "SEC-EVAL", file: "electron/dev/notebook-kernel.cjs", on: "18.12.2026", by: "agent", why: "eval JavaScript'te değil, çekirdeğe gömülü Python metnindedir (hücrenin son ifadesinin değerini hesaplar). Çalıştırma yalnız kullanıcı \"Çalıştır\"a tıklayınca ve GÜVENİLEN klasörde olur; hücre kodu zaten kullanıcı kodudur (terminal ile aynı güven modeli, notebook.md)" },
+  { id: "SEC-HTTP", file: "electron/ai/ai-provider.cjs", on: "16.12.2026", by: "agent", why: "http:// yalnız localhost/127.0.0.1/[::1] için kabul edilir, başka adres https:// zorunlu (satır 21 denetimi)" },
+  { id: "SEC-HTTP", file: "server/analytics-server.mjs", on: "16.12.2026", by: "agent", why: "`new URL(req.url, \"http://x\")` yalnız göreli yolu ayrıştırmak için sahte taban; ağa istek gitmez" },
+  { id: "SEC-HTTP", file: "src/services/agentPaneUtils.ts", on: "16.12.2026", by: "agent", why: "şemasız girdiye http:// eklenir ama yalnız localhost/127.0.0.1 kabul edilir, kullanıcı bilgisi reddedilir" },
+  { id: "PERF-DYN-RE", file: "src/components/Preview.tsx", on: "16.12.2026", by: "agent", why: "köprü betiği başına tek sefer kurulan sabit desen; döngüde değil" },
+  { id: "PERF-DYN-RE", file: "src/services/testParse.ts", on: "16.12.2026", by: "agent", why: "test çıktısı ayrıştırmada çalıştırıcı başına birkaç kez; desen yalnız sabit sözcük içerir (kullanıcı girdisi yok)" },
+  { id: "Q-EMPTY-CATCH", file: "src/components/Preview.tsx", on: "16.12.2026", by: "agent", why: "satır, iframe'e gömülen köprü betiği şablon metninin içinde; önizleme sayfasında postMessage hatası bilerek yutulur" },
+  { id: "Q-TODO", file: "src/i18n/uiTextAi.ts", on: "16.12.2026", by: "agent", why: "arayüz metni (\"TODO notlarını bul\" hızlı komutu), gerçek yapılacak iş değil" },
+  { id: "Q-CONSOLE", file: "src/components/SnippetsEditor.tsx", on: "16.12.2026", by: "agent", why: "kullanıcıya gösterilen kod parçası örneği (metin), gerçek console.log çağrısı değil" },
+  { id: "Q-CONSOLE", file: "src/mockFiles.ts", on: "16.12.2026", by: "agent", why: "örnek dosya içeriği (metin), uygulama kodu değil" },
 ];
 const suppressed = [];
 const add = (id, sev, cat, file, line, msg) => {
@@ -241,10 +241,12 @@ const cnt = (cat) => { const t = T[cat]; return `kritik ${t.kritik} · yüksek $
 const vh = health();
 // Kabul listeleri (VERIFIED + ipc-reviewed.json) 180 günde bir yeniden incelenir: eski kayıt sessizce kalıcılaşmasın
 let ipcReviewedOn = ""; try { ipcReviewedOn = JSON.parse(readFileSync(join(ROOT, "scripts", "ipc-reviewed.json"), "utf8"))._inceleme ?? ""; } catch { /* dosya yok */ }
+const accBy = VERIFIED.reduce((m, v) => (m[v.by] = (m[v.by] || 0) + 1, m), {}); // inceleyen: "agent" (oturum incelemesi) ya da "kurucu" (kurucu onayı)
 const accDue = dueForReview([...VERIFIED.map((v) => ({ label: `${v.id} ${v.file}`, on: v.on })), { label: "scripts/ipc-reviewed.json", on: ipcReviewedOn }]);
 // Aksiyon adları wiki sayfalarıyla çakışabilir (ai-assistant ↔ AI-Assistant): yol nitelikli bağlantı
 const kbList = (rows) => rows.map((r) => { const n = r.f.split("/").pop().replace(/\.md$/, ""); return `[[${r.f.replace(/^docs\/brain\//, "").replace(/\.md$/, "")}|${n}]] ${r.kb} KB`; }).join(", ");
 const vaultHealth = [
+  `- Kabul listesi inceleyeni: ${Object.entries(accBy).map(([k, c]) => `${k} ${c}`).join(", ")}${accBy.agent ? " (agent incelemesi kurucu onayı yerine geçmez; kurucu gözden geçirince kayda `by: \"kurucu\"` yaz)" : ""}`,
   `- Bölme zamanı (aksiyon/ayrıntı ≥ ${HEALTH.splitKb} KB): ${vh.split.length ? kbList(vh.split) + " → konu bölümlerini \`docs/brain/details/\` ayrıntı notuna taşı" : "yok"}`,
   `- Yaklaşan (≥ ${HEALTH.warnKb} KB): ${vh.near.length ? kbList(vh.near) : "yok"}`,
   `- Diğer büyük notlar: ${vh.big.length ? vh.big.map((r) => `\`${r.f}\` ${r.kb} KB`).join(", ") : "yok"}`,
