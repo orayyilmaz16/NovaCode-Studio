@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 21.12.2026: Snippet düzenleyicisine dışa/içe aktarma eklendi (Blob + dosya seçici, yeni IPC yok; kaydederken ana süreç doğrular). Test snippets-io.test.cjs. <!-- alan: text-buffer -->
 - 21.12.2026: Markdown önizlemesinden HTML dışa aktarma eklendi (Blob indirmesi, DOMPurify, CSP'li betiksiz sayfa; yeni IPC yok). Temizleme jsdom ile gerçek DOM'da sınandı; gerçek Electron penceresinde indirme düğmesi elle denenmedi (bu makinede Electron/Chrome sayfa yükleyemedi). <!-- alan: preview -->
 - 21.12.2026: npm run sbom eklendi (CycloneDX, yalnız üretim bağımlılıkları, git dışı). Açık: Release'e ek dosya olarak bağlamak ve imzalamak CI değişikliği, kurucu onayıyla ayrı PR. <!-- alan: audit -->
 - 21.12.2026: İki yeni editör ayarı: multiCursorModifier (alt|ctrlCmd) ve linkedEditing (kapalı); 8 dilde, testli. <!-- alan: settings -->
@@ -169,5 +170,4 @@ Kurallar:
 - 21.12.2026: AUDIT Kasa sağlığına 'az bağlı notlar' ve 'komşusu olmayan aksiyon' satırları eklendi (linkHealth, salt okunur, testli). <!-- alan: obsidian -->
 - 21.12.2026: Güven sayfasına salt okunur Veri akışı özeti eklendi (8 dil; yeni veri yok). Test data-flow-summary.test.cjs. <!-- alan: security-kvkk -->
 - 21.12.2026: Palet '>' modu boş sorguda son 8 komutu öne alır (yalnız komut kimliği, yerel; recentCommands.ts + test). <!-- alan: search-palette -->
-- 21.12.2026: Palette 'TODO ve FIXME ara' eklendi (mevcut arama paneline hazır regex tohumu; yeni veri yok). Test todo-search.test.cjs. <!-- alan: search-palette -->
 <!-- durum:end -->

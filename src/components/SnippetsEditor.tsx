@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextDev';
 import { useFocusTrap } from '../services/useFocusTrap';
+import { checkImportText, downloadJson, MAX_IMPORT_BYTES, snippetsExportName } from '../services/snippetsIo';
 
 type Scope = 'user' | 'workspace';
 
@@ -24,6 +25,7 @@ export const SnippetsEditor: React.FC<{ hasFolder: boolean; onSaved: () => void;
   const [text, setText] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setMsg(null);
@@ -50,6 +52,14 @@ export const SnippetsEditor: React.FC<{ hasFolder: boolean; onSaved: () => void;
     }
   };
 
+  const exportJson = () => { if (text.trim()) downloadJson(text, snippetsExportName(scope)); };
+  const importFile = async (f: File | undefined) => {
+    if (!f) return;
+    if (f.size > MAX_IMPORT_BYTES) { setMsg({ ok: false, text: t('snImportBig') }); return; }
+    const r = checkImportText(await f.text());
+    if (r.ok) { setText(r.text); setMsg({ ok: true, text: t('snImported') }); }
+    else setMsg({ ok: false, text: t(r.error === 'too-large' ? 'snImportBig' : 'snImportBad') });
+  };
   const scopeBtn = (id: Scope, label: string) => (
     <button onClick={() => setScope(id)} className={`motion-fade px-3 h-7 rounded text-[12px] ${scope === id ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>{label}</button>
   );
@@ -74,6 +84,9 @@ export const SnippetsEditor: React.FC<{ hasFolder: boolean; onSaved: () => void;
         />
         <div className="mt-3 flex items-center justify-end gap-2">
           {msg && <span className={`me-auto text-[12px] ${msg.ok ? 'text-zinc-400' : 'text-red-400'}`} role="status">{msg.text}</span>}
+          <input ref={fileRef} type="file" accept=".json,application/json" hidden aria-label={t('snImport')} onChange={(e) => { void importFile(e.target.files?.[0]); e.target.value = ''; }} />
+          <button className="btn-ghost" disabled={!api || (scope === 'workspace' && !hasFolder)} onClick={() => fileRef.current?.click()}>{t('snImport')}</button>
+          <button className="btn-ghost" disabled={!text.trim()} onClick={exportJson}>{t('snExport')}</button>
           <button className="btn-ghost" onClick={onClose}>{t('snClose')}</button>
           <button className="btn-primary" disabled={busy || !api || (scope === 'workspace' && !hasFolder)} onClick={() => void save()}>{t('snSave')}</button>
         </div>

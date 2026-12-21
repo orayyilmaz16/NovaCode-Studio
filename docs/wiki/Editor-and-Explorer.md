@@ -29,6 +29,7 @@ The welcome page shows a **For you** section: three suggestion cards ranked by h
 | Command palette (your most recent commands come first on an empty query) | `Ctrl+Shift+P` |
 | Go to line | `Ctrl+G` |
 | Snippet | `$` |
+| Back up / move snippets | Export and Import in the snippets editor (JSON file, 256 KB at most) |
 | Search and replace in project | `Ctrl+Shift+F` |
 | Save Markdown as HTML | Download button in the preview bar (single script-free file; use Print to get a PDF) |
 | Multiple cursors | `Alt` + click (can be switched to `Ctrl/Cmd` in Settings → Editor → Cursor) |
