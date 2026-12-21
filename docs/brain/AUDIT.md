@@ -85,10 +85,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi inceleyeni: agent 16 (agent incelemesi kurucu onayı yerine geçmez; kurucu gözden geçirince kayda `by: "kurucu"` yaz)
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
 - Yaklaşan (≥ 16 KB): [[actions/obsidian|obsidian]] 17 KB
-- Diğer büyük notlar: `docs/brain/KOD-HARITASI.md` 68 KB
+- Diğer büyük notlar: `docs/brain/KOD-HARITASI.md` 69 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
-- Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/146
+- Kural→test bağı (`enforcedBy`): 44/44 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/147
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

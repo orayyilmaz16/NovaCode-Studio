@@ -157,7 +157,7 @@
 | `src/components/ChatAppearance.tsx` | 61 |
 | `src/components/ChatSessions.tsx` | 340 |
 | `src/components/ChipSlider.tsx` | 58 |
-| `src/components/CommandPalette.tsx` | 179 |
+| `src/components/CommandPalette.tsx` | 180 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
@@ -306,6 +306,7 @@
 | `src/services/previewKind.ts` | 11 |
 | `src/services/problems.ts` | 165 |
 | `src/services/ptyBus.ts` | 37 |
+| `src/services/recentCommands.ts` | 34 |
 | `src/services/recentFiles.ts` | 34 |
 | `src/services/recentFolders.ts` | 28 |
 | `src/services/searchSmart.ts` | 300 |
@@ -535,6 +536,7 @@
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
 | `scripts/tests/pty.test.cjs` | 117 |
+| `scripts/tests/recent-commands.test.cjs` | 31 |
 | `scripts/tests/recent-files.test.cjs` | 37 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/render-bench.test.cjs` | 32 |
