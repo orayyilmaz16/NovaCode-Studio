@@ -90,7 +90,7 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **İzlediği kod:** `scripts/ssh-live.cjs`, `electron/remote/`, `electron/workspace/wsl.cjs`, `src/components/RemoteDialog.tsx`, `src/components/RemoteMenu.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261221-165550-uzak-arama-457f|21.12.2026 · uzak-arama]]: gerçek SSH sunucusunda elle denenmedi. · [[20261221-123940-ssh2-v2-78a8|21.12.2026 · ssh2-v2]]: gerçek bir uzak SSH sunucusuna karşı elle bağlantı denemesi yapılmadı (kullanıcı ortamı g…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)|08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kur…]] · [[karar-2026-11#23.11.2026 (uzak çalışma alanı)|23.11.2026 (uzak çalışma alanı)]]
-- **Son sürümler (tahmini):** [[v1.31.1]]
+- **Son sürümler (tahmini):** [[v1.33.1]] · [[v1.31.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

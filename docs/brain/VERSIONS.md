@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.33.1 | 21.12.2026 | patch | 1 new, 1 improved: Search in remote folders | [v1.33.1](../../release-notes/v1.33.1.md) |
 | v1.33.0 | 21.12.2026 | minor | 2 new, 1 improved: Export Markdown as HTML | [v1.33.0](../../release-notes/v1.33.0.md) |
 | v1.32.0 | 21.12.2026 | minor | 2 new, 3 improved: Find TODO and FIXME | [v1.32.0](../../release-notes/v1.32.0.md) |
 | v1.31.1 | 21.12.2026 | patch | 1 new, 2 improved: Dev Container starter with a Dockerfile | [v1.31.1](../../release-notes/v1.31.1.md) |
