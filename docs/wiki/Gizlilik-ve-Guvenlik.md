@@ -30,7 +30,7 @@ Ayrıntılı bildirim: depodaki `PRIVACY.md`.
 - Ortak düzenlemede diğer katılımcılar imlecinde yalnız GitHub kullanıcı adını görür (avatar ve e-posta paylaşılmaz; oturum boyunca bellekte kalır). Ayarlardan kapatırsan "Misafir" görünürsün.
 
 ## Rızaları geri alma
-Ayarlar → Güven ve rıza.
+Ayarlar → Güven ve rıza. Sayfanın üstündeki **Veri akışı özeti**, açık ayarlarına göre verinin nereye gidebileceğini (anonim sayaç, ortak düzenleme, güncelleme denetimi, yerel geçmiş, yapay zekâ) tek bakışta gösterir; yalnız okur, ayarları değiştirmez.
 
 ## Güvenlik açığı bildirimi
 Açığı herkese açık issue'da yazma; depodaki `SECURITY.md` kanalını kullan.

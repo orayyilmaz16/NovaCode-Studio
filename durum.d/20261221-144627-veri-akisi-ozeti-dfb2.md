@@ -1,0 +1,1 @@
+- 21.12.2026: Güven sayfasına salt okunur Veri akışı özeti eklendi (8 dil; yeni veri yok). Test data-flow-summary.test.cjs. <!-- alan: security-kvkk -->
