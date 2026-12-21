@@ -6,6 +6,24 @@
 
 ### en
 
+## 1.33.0 - 21.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Markdown'ı HTML olarak dışa aktar:** Markdown önizlemesindeki indir düğmesi, belgeyi betiksiz ve tek dosyalık bir HTML sayfası olarak kaydeder (Mermaid şemaları dahil).
+- **Snippet dışa ve içe aktarma:** Snippet düzenleyicisinde snippet'lerini JSON dosyası olarak yedekleyebilir ya da başka bilgisayardan yükleyebilirsin (en çok 256 KB; kaydetmeden önce doğrulanır).
+
+#### İyileştirmeler
+- **SBOM her sürümde:** GitHub Release artık üretim bağımlılıklarının CycloneDX listesini (`sbom.cdx.json`) ek dosya olarak içerir.
+
+### English
+#### New features
+- **Export Markdown as HTML:** the download button in the Markdown preview saves the document as a single script-free HTML page (Mermaid diagrams included).
+- **Snippet export and import:** in the snippets editor you can back up your snippets as a JSON file or load them from another computer (256 KB at most; validated before saving).
+
+#### Improvements
+- **SBOM with every release:** each GitHub Release now includes a CycloneDX bill of materials (`sbom.cdx.json`) for production dependencies.
+
 ## 1.32.0 - 21.12.2026
 <!-- level: minor -->
 ### Türkçe
