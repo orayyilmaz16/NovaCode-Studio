@@ -6,20 +6,20 @@ Son tarama: 21.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 ## Özet
 | Alan | Bulgu |
 |---|---|
-| Güvenlik | kritik 0 · yüksek 1 · orta 0 · düşük 0 |
+| Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
 | Performans | kritik 0 · yüksek 0 · orta 2 · düşük 67 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 8 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `SEC-SRV-PATH` scripts/e2e-live.cjs
-- Giderilen: yok
+- Yeni/artan: yok
+- Giderilen: `SEC-SRV-PATH scripts/e2e-live.cjs`
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| yüksek | SEC-SRV-PATH | `scripts/e2e-live.cjs:27` | Yerel sunucu istek yolundan dosya yolu kuruyor (path traversal / CodeQL js/path-injection); yolu önceden indekslenmiş tablodan sun |
+| — | — | — | Bulgu yok |
 
 ## Performans
 | Önem | Kural | Konum | Sorun |

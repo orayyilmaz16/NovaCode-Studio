@@ -20,12 +20,24 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 let fails = 0;
 const ok = (c, m, x) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (x || '')); };
 
-/** dist/ klasörünü yalnız 127.0.0.1:5173'te sunar (uygulama paketsizken bu kaynağa gider); yol dışına çıkış reddedilir. */
+/** dist/ içindeki dosyaların URL → mutlak yol tablosu (açılışta taranır); istekteki metin hiçbir zaman dosya yolu olarak kullanılmaz. */
+function distTable(dir = DIST, base = '') {
+  const t = new Map();
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) for (const [k, v] of distTable(path.join(dir, e.name), `${base}/${e.name}`)) t.set(k, v);
+    else if (e.isFile()) t.set(`${base}/${e.name}`, path.join(dir, e.name));
+  }
+  return t;
+}
+
+/** dist/ klasörünü yalnız 127.0.0.1:5173'te sunar; tabloda olmayan istek 404 alır (yol dışına çıkış mümkün değil). */
 function serveDist() {
+  const table = distTable();
   const srv = http.createServer((req, res) => {
-    const u = decodeURIComponent((req.url || '/').split('?')[0]);
-    const f = path.normalize(path.join(DIST, u === '/' ? 'index.html' : u));
-    if (!f.startsWith(DIST + path.sep) && f !== DIST) { res.writeHead(403); return res.end(); }
+    let u = '/';
+    try { u = decodeURIComponent((req.url || '/').split('?')[0]); } catch { res.writeHead(400); return res.end(); }
+    const f = table.get(u === '/' ? '/index.html' : u);
+    if (!f) { res.writeHead(404); return res.end(); }
     fs.readFile(f, (e, buf) => {
       if (e) { res.writeHead(404); return res.end(); }
       res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); res.end(buf);
@@ -60,9 +72,17 @@ async function launch(recent = []) {
   const send = (method, params = {}) => new Promise((r) => { const i = ++seq; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
   const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
   const realClick = async (x, y) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); };
+  /** Sayfada işlev çalıştırır; argümanlar koda GÖMÜLMEZ, değer olarak geçer (kod enjeksiyonu yok). */
+  let globalId = null;
+  const call = async (fn, ...args) => {
+    if (!globalId) globalId = (await send('Runtime.evaluate', { expression: 'globalThis' })).result.result.objectId;
+    const r = await send('Runtime.callFunctionOn', { objectId: globalId, functionDeclaration: fn, arguments: args.map((value) => ({ value })), returnByValue: true, awaitPromise: true });
+    if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300));
+    return r.result.result.value;
+  };
   /** Metne ya da aria-label/title'a göre öğeyi bulur, GERÇEK fare olayıyla tıklar (düz click() ağaç/pano öğelerinde yetmez). */
   const click = async (txt) => {
-    const pos = await ev(`(()=>{const e=[...document.querySelectorAll('button,[role=button],[role=treeitem],div,span')].find(x=>x.children.length<4&&!x.disabled&&((x.innerText||'').trim()===${JSON.stringify(txt)}||x.getAttribute('aria-label')===${JSON.stringify(txt)}||x.title===${JSON.stringify(txt)}));if(!e)return null;const r=e.getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})()`);
+    const pos = await call(`function (txt) { const e = [...document.querySelectorAll('button,[role=button],[role=treeitem],div,span')].find((x) => x.children.length < 4 && !x.disabled && ((x.innerText || '').trim() === txt || x.getAttribute('aria-label') === txt || x.title === txt)); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; }`, txt);
     if (!pos) return false; await realClick(pos.x, pos.y); return true;
   };
   const key = async (k, mods = 0, code = k) => { for (const type of ['rawKeyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, modifiers: mods, key: k, code, windowsVirtualKeyCode: k.length === 1 ? k.toUpperCase().charCodeAt(0) : 13 }); };
