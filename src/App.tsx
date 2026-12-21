@@ -95,6 +95,7 @@ import { baseName, languageFromName, languageLabel } from './services/lang';
 import { LayoutMenu } from './components/LayoutMenu';
 import { ResizeHandle, clamp, loadStoredNumber, saveStoredNumber } from './components/ResizeHandle';
 import { usePanelSizes } from './services/usePanelSizes';
+import { usePanelState } from './services/usePanelState';
 import { splitInto, moveToGroup, removeFromGroup, selectInGroup, focusGroup, normalizeSplit, neighborIn, otherGroup, activeOf, type SplitState, type GroupId, type SplitDir } from './services/splitLayout';
 import { getBindings, getOverrides, subscribeBindings, commandForEvent, comboFromEvent, shadowedEditorDefaults, remapShortcutLabel, getCommand } from './services/keybindings';
 import { t, getUiLang } from './i18n/uiText';
@@ -240,15 +241,11 @@ export function App() {
     return () => window.clearInterval(id);
   }, [lastCommit?.ts]);
 
-  // Paneller
-  const [activeSidebarTab, setActiveSidebarTab] = useState<SidebarTab>('files');
-  // Önizleme varsayılan olarak kapalı; yalnız HTML dosyasında düğmesi görünür.
-  const [showRightPanel, setShowRightPanel] = useState<'preview' | 'ai' | null>(null);
-  // Ajan penceresi: yan panelle aynı sohbet deposunu paylaştığı için ikisi birlikte açık kalmaz
-  const [agentOpen, setAgentOpen] = useState(false);
-  useEffect(() => { if (showRightPanel === 'ai') setAgentOpen(false); }, [showRightPanel]);
-  const [showBottomTerminal, setShowBottomTerminal] = useState(false);
-  const [terminalMaximized, setTerminalMaximized] = useState(false);
+  // Paneller (src/services/usePanelState.ts)
+  const {
+    activeSidebarTab, setActiveSidebarTab, showRightPanel, setShowRightPanel, agentOpen, setAgentOpen,
+    showBottomTerminal, setShowBottomTerminal, terminalMaximized, setTerminalMaximized, zen, setZen, sidebarVisible, setSidebarVisible,
+  } = usePanelState();
   const [sbMounted, setSbMounted] = useState(true);
   const [isLoadingProject, setIsLoadingProject] = useState(false);
 
@@ -303,8 +300,6 @@ export function App() {
   const centeredLayout = useSettingValue('centeredLayout') === true;
   const quickInputCenter = useSettingValue('quickInputPosition') === 'center';
   const layoutDensity = useSettingValue('layoutDensity') === 'compact' ? 'compact' : 'default';
-  // Zen modu: çubukları geçici gizler (kalıcı ayarı değiştirmez; yeniden açılışta kapalı başlar)
-  const [zen, setZen] = useState(false);
   const activityBarVisible = activityBarSetting && !zen;
   const statusBarVisible = statusBarSetting && !zen;
   const menuBarVisible = menuBarSetting && !zen;
@@ -341,7 +336,6 @@ export function App() {
   // Terminal Logları + iframe konsol iletileri: useConsoleLogs (src/services/useConsoleLogs.ts)
   const { logs, setLogs, pushLog } = useConsoleLogs();
 
-  const [sidebarVisible, setSidebarVisible] = useState(() => window.innerWidth >= 760); // telefonda kapalı başlar (üstüne biner)
   const sbInitial = useRef(true);
   const { auth, ready: authReady } = useGithubAuth();
 

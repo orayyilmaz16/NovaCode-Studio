@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 21.12.2026: App.tsx bölmesi 2. dilim: panel açık/kapalı bayrakları usePanelState kancasına taşındı (2561→2548 satır, davranış aynı, testle sabitlendi). Sırada dosya işlemleri. <!-- alan: performance -->
 - 21.12.2026: Kasa bağıntısı güçlendi: aksiyonlar ortak kod/test üzerinden 'Komşu aksiyonlar' ile, alan işaretli devir notları 'Son devir notları' ile bağlandı; grafik süzgeçlerine Aksiyon ağı ve Sürüm hattı eklendi (1.754 → 1.804 bağlantı, tek parça, 0 yetim). <!-- alan: obsidian -->
 - 21.12.2026: ssh2 1.17 → 2.0.0 yükseltildi; yerel SSH/SFTP testi (ssh2 sunucusuna karşı) ve 145 test geçti. Açık: gerçek bir uzak SSH sunucusuna karşı elle bağlantı denemesi yapılmadı (kullanıcı ortamı gerekir). <!-- alan: remote-ssh -->
 - 21.12.2026: Dockerfile'lı Dev Container başlangıç komutu eklendi ve gerçek Docker'da doğrulandı. Not: en büyük paket parçaları uygulama 394 kB ve sözlük 287 kB (8 dilin hepsi aynı parçada); dile göre bölmek metin kayıt yapısını değiştirir, ayrı tasarım ister. <!-- alan: devcontainer -->
@@ -166,5 +167,4 @@ Kurallar:
 - 21.12.2026: doc-sync watches tabanlı sahiplik + test önerisi + istem eşleştirme (bellekte), açık iş tekilleştirme, src 173 dosya aksiyonlara bağlandı, ONBOARDING notu, rehber grafik rengi, üç büyük aksiyon ayrıntıya bölündü. Yapılmadı: tekrarlanan hata sayacı (durumsuz hook), komut paleti profili. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. <!-- alan: doc-sync -->
 - 20.12.2026: Gerçek Obsidian 1.15.1'de (yalıtılmış profil) 5 tuval, 50 metin kutusu ölçüldü: kırpılan 0. obsidian:live aracı, nodeHeight kalibrasyonu, AKIS/SURUM/GUVEN tuvalleri, KOD tuvalinde group katmanlar. Obsidian'da gözle kontrol artık gerekmiyor. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. <!-- alan: obsidian -->
 - 20.12.2026: Tuval kutuları metne göre boyutlanır (nodeHeight), KOD.canvas oklar katman başlıklarına indirildi, canvas.test.cjs eklendi (şema, çakışma, sığma, bağlantı, Bases, .obsidian). Chrome ile görüntü alınıp gözle bakıldı. Açık: analitik ENDPOINT alan adı bekliyor. <!-- alan: obsidian -->
-- 20.12.2026: KOD.canvas (üretilen), watch-coverage testi (12 izlenmeyen modül bağlandı), MIMARI ve SOZLUK notları, son kararlara Bkz bağları, performance/testing notları ayrıntıya bölündü. Çakışmış nova-auto-carry stash'i (min pencere 640x480) korundu, stash silinmedi. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. <!-- alan: obsidian -->
 <!-- durum:end -->

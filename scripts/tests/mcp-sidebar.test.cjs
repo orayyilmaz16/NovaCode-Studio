@@ -117,7 +117,7 @@ const tool = (n) => ({ name: n, description: n });
     ok(/actMcp: \{\s*tr: "[^"]+", en: "[^"]+", de: "[^"]+", ru: "[^"]+", ar: "[^"]+", es: "[^"]+", fr: "[^"]+", az: "[^"]+"/.test(act), 'metin: actMcp 8 dilde (açılışta gerekir, ana sözlükte)');
 
     // ---- App entegrasyonu kayma koruması
-    const app = fs.readFileSync(path.join(root, 'src/App.tsx'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/appMenus.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/panelLayout.ts'), 'utf8'); // menü/palet appMenus.ts'e (15.12.2026), sekme türü ve karar mantığı panelLayout.ts'e taşındı (18.12.2026)
+    const app = fs.readFileSync(path.join(root, 'src/App.tsx'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/appMenus.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/panelLayout.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/usePanelState.ts'), 'utf8'); // menü/palet appMenus.ts'e (15.12.2026), sekme türü ve karar mantığı panelLayout.ts'e taşındı (18.12.2026)
     ok((app.match(/'debug' \| 'mcp'/g) || []).length === 1 && /useState<SidebarTab>\('files'\)/.test(app), 'App: kenar çubuğu sekme türü tek yerde (SidebarTab) tanımlı, "mcp" içerir ve durum onu kullanır');
     ok(/pickSidebar\('mcp'\)/.test(app) && /McpActivityIcon/.test(app) && /activeSidebarTab === 'mcp'/.test(app), 'App: etkinlik çubuğu düğmesi ve panel dalı var');
     ok(/L\.pickSidebarForce\('mcp'\)/.test(app) && /id: 'mcp'/.test(app), 'App: Görünüm menüsü ve komut paleti girdisi var');
