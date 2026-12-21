@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-291 izlenen yol, 43 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+292 izlenen yol, 43 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -47,7 +47,7 @@ type: harita
 | `electron/workspace/ext.cjs` | [[extensions]] | `extensions.test.cjs` |
 | `electron/workspace/fs-ipc.cjs` | [[explorer]] | `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs` |
 | `electron/workspace/history.cjs` | [[text-buffer]] | `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
-| `electron/workspace/preview.cjs` | [[preview]] | `preview-csp.test.cjs` |
+| `electron/workspace/preview.cjs` | [[preview]] | `md-export.test.cjs`, `preview-csp.test.cjs` |
 | `electron/workspace/search.cjs` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
 | `electron/workspace/snippets.cjs` | [[text-buffer]] | `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs` |
@@ -133,7 +133,7 @@ type: harita
 | `src/components/LayoutMenu.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/LocationPicker.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/Logo.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/components/Markdown.tsx` | [[preview]] | `preview-csp.test.cjs` |
+| `src/components/Markdown.tsx` | [[preview]] | `md-export.test.cjs`, `preview-csp.test.cjs` |
 | `src/components/McpActivity.tsx` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/components/McpApprovalDialog.tsx` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/components/McpAskDialog.tsx` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
@@ -152,7 +152,7 @@ type: harita
 | `src/components/OutputPanel.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/PaneSwitcher.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/PortsPanel.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/components/Preview.tsx` | [[preview]] | `preview-csp.test.cjs` |
+| `src/components/Preview.tsx` | [[preview]] | `md-export.test.cjs`, `preview-csp.test.cjs` |
 | `src/components/ProblemsPanel.tsx` | [[source-control]] | `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs` |
 | `src/components/PtyView.tsx` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `src/components/RailSection.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
@@ -244,6 +244,7 @@ type: harita
 | `src/services/mcpStore.ts` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/services/mcpSummary.ts` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/services/mcpTemplate.ts` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
+| `src/services/mdExport.ts` | [[preview]] | `md-export.test.cjs`, `preview-csp.test.cjs` |
 | `src/services/monacoShim.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/newProject.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/notebook.ts` | [[notebook]] | `notebook.test.cjs` |
@@ -253,7 +254,7 @@ type: harita
 | `src/services/personaLang.ts` | [[i18n]] | `i18n.test.cjs`, `i18n-chunks.test.cjs` |
 | `src/services/ports.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/prettierCore.ts` | [[text-buffer]] | `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
-| `src/services/previewKind.ts` | [[preview]] | `preview-csp.test.cjs` |
+| `src/services/previewKind.ts` | [[preview]] | `md-export.test.cjs`, `preview-csp.test.cjs` |
 | `src/services/problems.ts` | [[source-control]] | `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs` |
 | `src/services/ptyBus.ts` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `src/services/recentCommands.ts` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs` |
@@ -390,6 +391,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `mcp-transport.test.cjs` | [[mcp]] |
 | `mcp-undo.test.cjs` | [[mcp]] |
 | `mcp.test.cjs` | [[mcp]] |
+| `md-export.test.cjs` | [[preview]] |
 | `netguard.test.cjs` | [[security-kvkk]] |
 | `not-dogrula.test.cjs` | [[obsidian]] |
 | `notebook.test.cjs` | [[notebook]] |

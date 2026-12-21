@@ -31,6 +31,7 @@ Karşılama sayfasında **Senin için** bölümü vardır: kullanımına göre s
 | Satıra git | `Ctrl+G` |
 | Snippet | `$` |
 | Projede ara ve değiştir | `Ctrl+Shift+F` |
+| Markdown'ı HTML olarak kaydet | Önizleme çubuğundaki indir düğmesi (betiksiz tek dosya; PDF için tarayıcıdan Yazdır) |
 | Çoklu imleç | `Alt` + tık (Ayarlar → Düzenleyici → İmleç'ten `Ctrl/Cmd` yapılabilir) |
 | Projedeki TODO ve FIXME satırları | Komut paleti → "TODO ve FIXME ara" |
 

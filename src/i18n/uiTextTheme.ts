@@ -1330,6 +1330,9 @@ export const THEME_TEXT = {
   pvClear: {
     tr: "Temizle", en: "Clear", de: "Leeren", ru: "Очистить", ar: "مسح", es: "Borrar", fr: "Effacer", az: "Təmizlə",
   },
+  pvExportHtml: {
+    tr: "HTML olarak dışa aktar", en: "Export as HTML", de: "Als HTML exportieren", ru: "Экспорт в HTML", ar: "تصدير بصيغة HTML", es: "Exportar como HTML", fr: "Exporter en HTML", az: "HTML kimi ixrac et",
+  },
   pvNoPreview: {
     tr: "Bu dosya türü için önizleme yok. HTML, SVG ve Markdown dosyaları önizlenir.", en: "No preview for this file type. HTML, SVG and Markdown files can be previewed.", de: "Für diesen Dateityp gibt es keine Vorschau. HTML-, SVG- und Markdown-Dateien lassen sich anzeigen.", ru: "Для этого типа файла предпросмотра нет. Доступны HTML, SVG и Markdown.", ar: "لا توجد معاينة لهذا النوع من الملفات. تُعاين ملفات HTML وSVG وMarkdown.", es: "No hay vista previa para este tipo de archivo. Se pueden previsualizar HTML, SVG y Markdown.", fr: "Pas d’aperçu pour ce type de fichier. HTML, SVG et Markdown sont prévisualisables.", az: "Bu fayl növü üçün önizləmə yoxdur. HTML, SVG və Markdown fayllarına baxmaq olar.",
   },

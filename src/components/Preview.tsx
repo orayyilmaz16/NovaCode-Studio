@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, ArrowLeft, Globe, Loader2, Play, RefreshCw, Terminal as TermIcon, Trash2, X } from 'lucide-react';
-import { t } from '../i18n/uiText';
+import { AlertTriangle, ArrowLeft, Download, Globe, Loader2, Play, RefreshCw, Terminal as TermIcon, Trash2, X } from 'lucide-react';
+import { t, getUiLang } from '../i18n/uiText';
 import { Markdown } from './Markdown';
 import { previewKind } from '../services/previewKind';
+import { buildExportHtml, downloadHtml, exportFileName, EXPORT_PURIFY, previewToBody } from '../services/mdExport';
 import '../i18n/uiTextTheme'; // köprü hata metinleri (pvBridge*) ve simge düğmesi etiketleri
 
 // Önizleme: localhost veya sunucu gerekmeden HTML / SVG / Markdown dosyalarını uygulama içinde gösterir.
@@ -82,6 +83,15 @@ function safeExternalUrl(raw: string): string | null {
 export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl, onClose, onOpenFile }) => {
   const kind = previewKind(file?.name);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const mdRef = useRef<HTMLDivElement>(null);
+  // Markdown'ı tek dosyalık HTML olarak indirir (DOMPurify tembel yüklenir; betik ve etkileşimli öğeler atılır)
+  const exportMd = async () => {
+    const root = mdRef.current;
+    if (!root) return;
+    const { default: DOMPurify } = await import('dompurify');
+    const body = previewToBody(root, (h) => DOMPurify.sanitize(h, EXPORT_PURIFY as never) as unknown as string);
+    downloadHtml(buildExportHtml(body, file?.name ?? 'document', getUiLang()), exportFileName(file?.name));
+  };
   const [srcDoc, setSrcDoc] = useState('');
   const [srcUrl, setSrcUrl] = useState(''); // nova-preview://<kimlik>/ (Electron); boşsa srcDoc
   const previewId = useRef<string | null>(null);
@@ -300,6 +310,9 @@ export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl
         <span className="text-[12.5px] font-medium text-zinc-100 truncate min-w-0 flex-1" title={title}>{title}</span>
         {building && <Loader2 size={13} className="animate-spin text-zinc-500 shrink-0" />}
         {urlMode && <button className={btn} onClick={() => setUrlMode(null)} title={t('pvBackToFile')} aria-label={t('pvBackToFile')}><ArrowLeft size={14} /></button>}
+        {kind === 'md' && !urlMode && (
+          <button className={btn} onClick={() => void exportMd()} title={t('pvExportHtml')} aria-label={t('pvExportHtml')}><Download size={14} /></button>
+        )}
         <button className={btn} onClick={() => { setTick((n) => n + 1); if (urlMode && iframeRef.current) iframeRef.current.src = urlMode; }} title={t('pvRefresh')} aria-label={t('pvRefresh')}><RefreshCw size={14} /></button>
         <button className={`${btn} ${showConsole ? 'text-zinc-100! bg-nv-hover' : ''} relative`} onClick={() => setShowConsole((v) => !v)} title={t('pvConsole')} aria-label={t('pvConsole')}>
           <TermIcon size={14} />
@@ -343,7 +356,7 @@ export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl
             <img alt={file?.name} src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(fileContent)}`} className="max-w-full max-h-full" />
           </div>
         ) : kind === 'md' ? (
-          <div className="absolute inset-0 overflow-y-auto overflow-x-hidden px-4 py-3"><Markdown source={fileContent} /></div>
+          <div ref={mdRef} className="absolute inset-0 overflow-y-auto overflow-x-hidden px-4 py-3"><Markdown source={fileContent} /></div>
         ) : (
           <div className="p-4 text-[12.5px] text-zinc-400">{t('pvNoPreview')}</div>
         )}

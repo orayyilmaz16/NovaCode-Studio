@@ -30,6 +30,7 @@ The welcome page shows a **For you** section: three suggestion cards ranked by h
 | Go to line | `Ctrl+G` |
 | Snippet | `$` |
 | Search and replace in project | `Ctrl+Shift+F` |
+| Save Markdown as HTML | Download button in the preview bar (single script-free file; use Print to get a PDF) |
 | Multiple cursors | `Alt` + click (can be switched to `Ctrl/Cmd` in Settings → Editor → Cursor) |
 | TODO and FIXME lines in the project | Command palette → "Find TODO and FIXME" |
 
