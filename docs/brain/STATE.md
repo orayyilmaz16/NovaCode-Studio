@@ -437,7 +437,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 271 |
-| `scripts/vault.mjs` | 1077 |
+| `scripts/vault.mjs` | 1128 |
 | `scripts/watch-owner-check.mjs` | 62 |
 
 ### Testler
@@ -592,7 +592,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 416 |
+| `scripts/tests/vault.test.cjs` | 428 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |

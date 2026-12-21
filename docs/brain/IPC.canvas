@@ -1,0 +1,182 @@
+{
+	"nodes": [
+		{
+			"id": "kat-0",
+			"type": "group",
+			"label": "Köprü",
+			"x": -24,
+			"y": -64,
+			"width": 468,
+			"height": 272,
+			"color": "1"
+		},
+		{
+			"id": "preload",
+			"type": "text",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **238** kanal kaydı, 10 kod alanında.",
+			"x": 0,
+			"y": 0,
+			"width": 420,
+			"height": 184,
+			"color": "1"
+		},
+		{
+			"id": "kat-1",
+			"type": "group",
+			"label": "Ana süreç: kanallar (koddan sayılır)",
+			"x": 636,
+			"y": -64,
+			"width": 468,
+			"height": 2048,
+			"color": "4"
+		},
+		{
+			"id": "ipc-0",
+			"type": "text",
+			"text": "## electron/git (58 kanal)\n\nÖnekler: `git` 43 · `github` 15\n\nİzleyen aksiyonlar: [[git-github]]",
+			"x": 660,
+			"y": 0,
+			"width": 420,
+			"height": 148,
+			"color": "4"
+		},
+		{
+			"id": "ipc-1",
+			"type": "text",
+			"text": "## electron/workspace (38 kanal)\n\nÖnekler: `fs` 8 · `ext` 6 · `history` 5 · `search` 5\n\nİzleyen aksiyonlar: [[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]]",
+			"x": 660,
+			"y": 188,
+			"width": 420,
+			"height": 172,
+			"color": "4"
+		},
+		{
+			"id": "ipc-2",
+			"type": "text",
+			"text": "## electron/mcp (28 kanal)\n\nÖnekler: `mcp` 24 · `mcphost` 4\n\nİzleyen aksiyonlar: [[mcp]]",
+			"x": 660,
+			"y": 400,
+			"width": 420,
+			"height": 148,
+			"color": "4"
+		},
+		{
+			"id": "ipc-3",
+			"type": "text",
+			"text": "## electron/app (24 kanal)\n\nÖnekler: `agent` 9 · `analytics` 6 · `update` 6 · `workspace` 2\n\nİzleyen aksiyonlar: [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[performance]] · [[qa-automation]]",
+			"x": 660,
+			"y": 588,
+			"width": 420,
+			"height": 196,
+			"color": "4"
+		},
+		{
+			"id": "ipc-4",
+			"type": "text",
+			"text": "## electron/ai (22 kanal)\n\nÖnekler: `ai` 22\n\nİzleyen aksiyonlar: [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]]",
+			"x": 660,
+			"y": 824,
+			"width": 420,
+			"height": 172,
+			"color": "4"
+		},
+		{
+			"id": "ipc-5",
+			"type": "text",
+			"text": "## electron/dev (22 kanal)\n\nÖnekler: `dbg` 11 · `lsp` 4 · `nb` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[http-client]] · [[notebook]]",
+			"x": 660,
+			"y": 1036,
+			"width": 420,
+			"height": 172,
+			"color": "4"
+		},
+		{
+			"id": "ipc-6",
+			"type": "text",
+			"text": "## electron/remote (15 kanal)\n\nÖnekler: `ssh` 15\n\nİzleyen aksiyonlar: [[remote-ssh]]",
+			"x": 660,
+			"y": 1248,
+			"width": 420,
+			"height": 148,
+			"color": "4"
+		},
+		{
+			"id": "ipc-7",
+			"type": "text",
+			"text": "## electron-köprü (12 kanal)\n\nÖnekler: `crashlog` 4 · `win` 4 · `app` 3 · `ui` 1\n\nİzleyen aksiyonlar: [[security-kvkk]]",
+			"x": 660,
+			"y": 1436,
+			"width": 420,
+			"height": 148,
+			"color": "4"
+		},
+		{
+			"id": "ipc-8",
+			"type": "text",
+			"text": "## electron/terminal (11 kanal)\n\nÖnekler: `pty` 6 · `term` 3 · `ports` 2\n\nİzleyen aksiyonlar: [[terminal]]",
+			"x": 660,
+			"y": 1624,
+			"width": 420,
+			"height": 148,
+			"color": "4"
+		},
+		{
+			"id": "ipc-9",
+			"type": "text",
+			"text": "## electron/security (8 kanal)\n\nÖnekler: `trust` 5 · `secrets` 3\n\nİzleyen aksiyonlar: [[security-kvkk]]",
+			"x": 660,
+			"y": 1812,
+			"width": 420,
+			"height": 148,
+			"color": "4"
+		},
+		{
+			"id": "kat-2",
+			"type": "group",
+			"label": "Kapılar",
+			"x": 1296,
+			"y": -64,
+			"width": 468,
+			"height": 448,
+			"color": "3"
+		},
+		{
+			"id": "kapi-guard",
+			"type": "text",
+			"text": "## Çağıran doğrulaması\n\n`security/ipc-guard.cjs`: kanal yalnız ana pencere ya da Ajanlar penceresinden çağrılabilir (`fromMain`).",
+			"x": 1320,
+			"y": 0,
+			"width": 420,
+			"height": 160,
+			"color": "3"
+		},
+		{
+			"id": "kapi-inc",
+			"type": "text",
+			"text": "## Girdi incelemesi\n\nDoğrulama işareti olmayan işleyiciler `scripts/ipc-reviewed.json` içinde gerekçeyle listelenir (`npm run ipc:girdi`). [[security-kvkk]]",
+			"x": 1320,
+			"y": 200,
+			"width": 420,
+			"height": 160,
+			"color": "3"
+		}
+	],
+	"edges": [
+		{
+			"id": "i-pre",
+			"fromNode": "kat-0",
+			"fromSide": "right",
+			"toNode": "kat-1",
+			"toSide": "left",
+			"label": "IPC kanalı"
+		},
+		{
+			"id": "i-kapi",
+			"fromNode": "kat-1",
+			"fromSide": "right",
+			"toNode": "kat-2",
+			"toSide": "left",
+			"label": "kapıdan geçen"
+		}
+	]
+}
