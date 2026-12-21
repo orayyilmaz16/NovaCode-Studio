@@ -219,7 +219,7 @@
 | `src/components/SettingsPage.tsx` | 1081 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
-| `src/components/SnippetsEditor.tsx` | 83 |
+| `src/components/SnippetsEditor.tsx` | 96 |
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 160 |
 | `src/components/TaskPicker.tsx` | 80 |
@@ -317,6 +317,7 @@
 | `src/services/settings.ts` | 461 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
+| `src/services/snippetsIo.ts` | 28 |
 | `src/services/splitLayout.ts` | 135 |
 | `src/services/tasks.ts` | 88 |
 | `src/services/terminalBridge.ts` | 54 |
@@ -363,7 +364,7 @@
 | `src/i18n/uiTextConnectors.ts` | 248 |
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDb.ts` | 59 |
-| `src/i18n/uiTextDev.ts` | 580 |
+| `src/i18n/uiTextDev.ts` | 595 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
@@ -563,6 +564,7 @@
 | `scripts/tests/settings-selectors.test.cjs` | 173 |
 | `scripts/tests/sidebar-responsive.test.cjs` | 106 |
 | `scripts/tests/smart-welcome.test.cjs` | 89 |
+| `scripts/tests/snippets-io.test.cjs` | 28 |
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/source-control.test.cjs` | 44 |
 | `scripts/tests/sqlite-viewer.test.cjs` | 89 |
@@ -641,7 +643,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1460 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1465 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 142 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

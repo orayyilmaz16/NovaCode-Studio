@@ -30,6 +30,7 @@ Karşılama sayfasında **Senin için** bölümü vardır: kullanımına göre s
 | Komut paleti (boş sorguda son kullandığın komutlar önde) | `Ctrl+Shift+P` |
 | Satıra git | `Ctrl+G` |
 | Snippet | `$` |
+| Snippet'leri yedekle / taşı | Snippet düzenleyicisinde Dışa aktar ve İçe aktar (JSON dosyası, en çok 256 KB) |
 | Projede ara ve değiştir | `Ctrl+Shift+F` |
 | Markdown'ı HTML olarak kaydet | Önizleme çubuğundaki indir düğmesi (betiksiz tek dosya; PDF için tarayıcıdan Yazdır) |
 | Çoklu imleç | `Alt` + tık (Ayarlar → Düzenleyici → İmleç'ten `Ctrl/Cmd` yapılabilir) |

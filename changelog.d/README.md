@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261221-160213-snippet-aktar-f4b4|feat · Snippet dışa ve içe aktarma]] → [[testing]]
 - [[20261221-154032-md-html-aktar-aa14|feat · Markdown'ı HTML olarak dışa aktar]] → [[preview]] · [[http-client]]
 
 Bağlam: [[MAP]]

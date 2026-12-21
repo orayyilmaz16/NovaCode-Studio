@@ -3,8 +3,8 @@ action: text-buffer
 purpose: Özel metin tamponu (piece table) ve ajanın edit_lines aracı
 reads: [CLAUDE, PROJECT, security-kvkk]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [electron/workspace/textbuffer.cjs, electron/workspace/history.cjs, electron/workspace/snippets.cjs, src/components/TimelinePanel.tsx, src/components/SnippetsEditor.tsx, src/components/EditorArea.tsx, src/services/editorBridge.ts, src/services/prettierCore.ts, src/services/userSnippets.ts, src/workers/prettier.worker.ts, src/services/formatter.ts]
-enforcedBy: [scripts/tests/textbuffer.test.cjs, scripts/tests/history.test.cjs, scripts/tests/snippets.test.cjs]
+watches: [src/services/snippetsIo.ts, electron/workspace/textbuffer.cjs, electron/workspace/history.cjs, electron/workspace/snippets.cjs, src/components/TimelinePanel.tsx, src/components/SnippetsEditor.tsx, src/components/EditorArea.tsx, src/services/editorBridge.ts, src/services/prettierCore.ts, src/services/userSnippets.ts, src/workers/prettier.worker.ts, src/services/formatter.ts]
+enforcedBy: [scripts/tests/snippets-io.test.cjs, scripts/tests/textbuffer.test.cjs, scripts/tests/history.test.cjs, scripts/tests/snippets.test.cjs]
 triggers: ["text buffer", "piece table", "edit_lines", "satır düzenleme"]
 type: aksiyon
 ---
@@ -28,7 +28,12 @@ Satır aralığı değiştirme; onay önizlemesi (diff) gösterir; `riskyTouched
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Denetleyen testler:** `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs`
-- **İzlediği kod:** `electron/workspace/textbuffer.cjs`, `electron/workspace/history.cjs`, `electron/workspace/snippets.cjs`, `src/components/TimelinePanel.tsx`, `src/components/SnippetsEditor.tsx`, `src/components/EditorArea.tsx`, `src/services/editorBridge.ts`, `src/services/prettierCore.ts`, `src/services/userSnippets.ts`, `src/workers/prettier.worker.ts`, `src/services/formatter.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs`
+- **İzlediği kod:** `src/services/snippetsIo.ts`, `electron/workspace/textbuffer.cjs`, `electron/workspace/history.cjs`, `electron/workspace/snippets.cjs`, `src/components/TimelinePanel.tsx`, `src/components/SnippetsEditor.tsx`, `src/components/EditorArea.tsx`, `src/services/editorBridge.ts`, `src/services/prettierCore.ts`, `src/services/userSnippets.ts`, `src/workers/prettier.worker.ts`, `src/services/formatter.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Son devir notları:** [[20261221-160214-snippet-aktar-a89c|21.12.2026 · snippet-aktar]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Snippet dışa/içe aktarma (21.12.2026)
+- **Ne:** Snippet düzenleyicisinde **Dışa aktar** (kutudaki JSON'u `nova-snippets.json` olarak indirir) ve **İçe aktar** (seçilen `.json` dosyasını kutuya yükler; en çok 256 KB, düz nesne olarak ayrışmalı). İçe aktarılan metin yalnız kutuya yazılır; kullanıcı **Kaydet**'e basınca ana süreç `snippets:save` ile doğrular. Yeni IPC yok: `src/services/snippetsIo.ts` (saf denetim + Blob indirmesi). Test: `snippets-io.test.cjs`.
+- **KVKK:** veri = kullanıcının kendi snippet dosyası (kişisel veri beklenmez, ama kullanıcı ne yazarsa dosyadadır); amaç = yedekleme/taşıma; hukuki sebep = kullanıcının açık eylemi; hiçbir yere gönderilmez, uygulama kopya saklamaz.

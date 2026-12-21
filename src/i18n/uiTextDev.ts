@@ -216,6 +216,21 @@ export const DEV_TEXT = {
   snSave: {
     tr: "Kaydet", en: "Save", de: "Speichern", ru: "Сохранить", ar: "حفظ", es: "Guardar", fr: "Enregistrer", az: "Yadda saxla",
   },
+  snImport: {
+    tr: "İçe aktar", en: "Import", de: "Importieren", ru: "Импорт", ar: "استيراد", es: "Importar", fr: "Importer", az: "İdxal et",
+  },
+  snExport: {
+    tr: "Dışa aktar", en: "Export", de: "Exportieren", ru: "Экспорт", ar: "تصدير", es: "Exportar", fr: "Exporter", az: "İxrac et",
+  },
+  snImported: {
+    tr: "Dosya yüklendi. Kullanmak için Kaydet'e bas.", en: "File loaded. Press Save to use it.", de: "Datei geladen. Zum Verwenden auf Speichern klicken.", ru: "Файл загружен. Нажми «Сохранить», чтобы использовать.", ar: "تم تحميل الملف. اضغط حفظ لاستخدامه.", es: "Archivo cargado. Pulsa Guardar para usarlo.", fr: "Fichier chargé. Appuie sur Enregistrer pour l'utiliser.", az: "Fayl yükləndi. İstifadə üçün Saxla düyməsinə bas.",
+  },
+  snImportBig: {
+    tr: "Dosya çok büyük (en çok 256 KB).", en: "The file is too large (256 KB at most).", de: "Die Datei ist zu groß (höchstens 256 KB).", ru: "Файл слишком большой (не более 256 КБ).", ar: "الملف كبير جدًا (256 كيلوبايت كحد أقصى).", es: "El archivo es demasiado grande (máximo 256 KB).", fr: "Le fichier est trop volumineux (256 Ko au maximum).", az: "Fayl çox böyükdür (ən çox 256 KB).",
+  },
+  snImportBad: {
+    tr: "Bu dosya geçerli bir snippet JSON dosyası değil.", en: "This is not a valid snippets JSON file.", de: "Das ist keine gültige Snippet-JSON-Datei.", ru: "Это не допустимый JSON-файл сниппетов.", ar: "هذا ليس ملف JSON صالحًا للمقتطفات.", es: "No es un archivo JSON de fragmentos válido.", fr: "Ce n'est pas un fichier JSON de snippets valide.", az: "Bu, etibarlı snippet JSON faylı deyil.",
+  },
   snClose: {
     tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
   },
