@@ -920,6 +920,7 @@
 | [[obsidian-baglanti-sistemi]] | `docs/brain/details/obsidian-baglanti-sistemi.md` | Bağlantı sistemi ayrıntısı: üretilen bloklar, eşleşme kuralları, bağlam bağlantıları, dış bağlantı denetimi, kod ve sürüm haritaları |
 | [[obsidian-bekci]] | `docs/brain/details/obsidian-bekci.md` | Haftalık kasa bekçisi: bayat belge, boyut bütçesi + bölme taslağı, karar yaşlanması, belge gizli bilgi taraması, dış istek envanteri |
 | [[obsidian-gecmis]] | `docs/brain/details/obsidian-gecmis.md` | Obsidian kasası tarihli bölümleri: kod tuvali, kapsam kapısı, tuval ve Bases doğrulaması, gerçek Obsidian doğrulaması, tema tuvalleri, src kapsamı |
+| [[obsidian-gorunum-ve-dogrulama]] | `docs/brain/details/obsidian-gorunum-ve-dogrulama.md` | Kasa görünümü ve doğrulama ayrıntıları: tuvaller, Bases, pano, rapor merkezi, sağlık skoru, canlı Obsidian denetimi |
 | [[performance-olcumler]] | `docs/brain/details/performance-olcumler.md` | Performans aksiyonunun tarihli ölçüm kayıtları: komut paleti memo denemesi, Monaco ayıklama kararı, ölçüm tekrarı |
 | [[security-denetim-gecmisi]] | `docs/brain/details/security-denetim-gecmisi.md` | 17.11 denetim düzeltmeleri (iki dalga), bağımlılık override'ları ve Graphify GitHub App süreci |
 | [[security-dis-istekler]] | `docs/brain/details/security-dis-istekler.md` | Kodda geçen dış konakların (hostname) makine okunur izin listesi; yeni dış adres bu listeye yazılmadan CI geçmez |

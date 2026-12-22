@@ -41,6 +41,6 @@ purpose: Obsidian kasası tarihli bölümleri: kod tuvali, kapsam kapısı, tuva
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[obsidian]]
-- **Kardeş notlar:** [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]]
+- **Kardeş notlar:** [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gorunum-ve-dogrulama]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

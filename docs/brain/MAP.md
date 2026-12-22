@@ -27,10 +27,6 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
-- [[20261222-095558-app-bolme-kabuk-dinleyicileri-9bb9|22.12.2026 · app-bolme-kabuk-dinleyicileri]]: build, smoke:ui ve e2e:live sonucu yazılacak; kalan gövde (~2470 satır) duruma sıkı bağlı. → [[ui-design]]
-- [[20261222-083430-pano-olcum-siniri-5cdd|22.12.2026 · pano-olcum-siniri]]: tüm gömmeleri güvenilir ölçecek yöntem (örn. Base'i PANO'dan ayrı açıp aynı gömme kabuğunu sınamak). → [[obsidian]]
-- [[20261221-172715-release-provenans-6a84|21.12.2026 · release-provenans]]: ilk gerçek imza sonraki sürümde gh attestation verify ile doğrulanmalı (iş akışı yerelde sınanamaz). → [[docs/brain/actions/audit|audit]]
-- [[20261221-161807-sbom-release-f0b2|21.12.2026 · sbom-release]]: (imzalama/provenans 21.12.2026'da eklendi, #560.) (v1.33.0 Release'inde sbom.cdx.json ekli, 110 bileşen: doğrulandı.) → [[docs/brain/actions/audit|audit]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]]: App.tsx bölmesi sürüyor (açık/kapalı panel bayrakları, dosya işlemleri). → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. → [[search-palette]]
 - [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da session-restore.test.cjs ile sınandı). → [[docs/brain/actions/audit|audit]]
@@ -40,7 +36,7 @@ type: harita
 - [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]]: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi. → [[mcp]] · [[testing]] · [[obsidian]]
 
 ## Çalışma alanı
-- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ci-cd-gecmis]] · [[elle-test-rehberi]] · [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-dallar]] · [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]] · [[motion-gecmis]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[performance-olcumler]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[settings-bicimlendirme]] · [[settings-tema]] · [[terminal-sekmeler-ve-gecmis]] · [[testing-gecmis]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-responsive]] · [[updates-gecmis]]
+- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ci-cd-gecmis]] · [[elle-test-rehberi]] · [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-dallar]] · [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]] · [[motion-gecmis]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[performance-olcumler]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[settings-bicimlendirme]] · [[settings-tema]] · [[terminal-sekmeler-ve-gecmis]] · [[testing-gecmis]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-responsive]] · [[updates-gecmis]]
 - **Karar arşivi:** [[karar-2026-12]] · [[karar-2026-11]]
 - **Şablonlar:** [[README-sablonlar]] · [[sablon-aksiyon]] · [[sablon-ayrinti]] · [[sablon-karar]]
 - **Gelen kutusu:** [[Gelen-kutusu]]

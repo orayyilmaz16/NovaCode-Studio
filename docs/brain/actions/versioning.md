@@ -96,6 +96,9 @@ Kapatmak: `NOVA_RELEASE=off` (yalnız sürüm hazırlığı), `NOVA_DOCSYNC=off`
 ## Sürüm PR'ı token'ı (29.11.2026)
 `auto-release.yml`, `RELEASE_TOKEN` secret'ı varsa dalı ve PR'ı onunla açar (kontroller kendiliğinden başlar); yoksa `GITHUB_TOKEN` + elle `ci-cd.yml` tetikleme. Token kapsamı: yalnız bu repo, contents + pull requests yazma. Ayrıntı: [[DECISIONS]].
 
+## PR şablonu ve sürüm notu
+[[.github/pull_request_template|PR şablonu]] birleşince CI'ın otomatik patch sürüm ve release ürettiğini hatırlatır (`feat!:` ya da BREAKING ise major); sürüm notu yine `npm run changelog:add` ile yazılır.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
