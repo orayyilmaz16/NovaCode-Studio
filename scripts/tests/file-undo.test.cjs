@@ -26,6 +26,8 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
   ok(m.planUndo({ kind: 'move', from: '/w/a.txt', to: '/w/sub/a.txt' }).op === 'rename', 'planUndo: taşıma geri taşınır');
   const cp = m.planUndo({ kind: 'copy', to: '/w/a copy.txt' });
   ok(cp.op === 'trash' && cp.path === '/w/a copy.txt', 'planUndo: kopya çöp kutusuna gider (kalıcı silme planı yok)');
+  const cr = m.planUndo({ kind: 'create', to: '/w/yeni.txt' });
+  ok(cr.op === 'trash' && cr.path === '/w/yeni.txt', 'planUndo: yeni oluşturulan çöp kutusuna gider');
   ok(m.baseName('C:\\w\\sub\\a.txt') === 'a.txt' && m.baseName('/w/sub/a.txt') === 'a.txt' && m.baseName('a.txt') === 'a.txt', 'baseName: iki ayırıcı');
 
   // Kaynak bağları: kayıt noktaları, geri alma işleyicisi, tuş ve menü, App bağı
@@ -35,6 +37,7 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
   ok(/record\(\{ kind: 'copy', to: dest \}\)/.test(ops), 'çoğalt/yapıştır (kopya) geri alma yığınına yazılır');
   ok(/api\.deleteItem\(plan\.path\)/.test(ops) && !/permanent/.test(ops.slice(ops.indexOf('handleUndo'))), 'geri alma kopyayı çöp kutusuna taşır, kalıcı silme istemez');
   ok(/\[currentRootPath\]\);/.test(ops) && /undoRef\.current = \[\]/.test(ops), 'çalışma klasörü değişince yığın sıfırlanır');
+  ok(/existed = await api\.readDirectory\(parent\)/.test(ops) && /if \(made && !existed\) record\(\{ kind: 'create'/.test(ops), 'oluştur: yalnız önceden olmayan öğe geri alma yığınına yazılır (var olan dosya çöpe gitmez)');
   const tree = rd('src/components/FileTree.tsx');
   ok(/e\.key\.toLowerCase\(\) === 'z'/.test(tree) && /closest\?\.\('input, textarea'\)/.test(tree) && /t\('expUndo'\)/.test(tree), 'Ctrl+Z (giriş alanında devre dışı) ve menü satırı var');
   ok(/onUndo=\{eUndo\}/.test(rd('src/App.tsx')) && /canUndo=\{undoCount > 0\}/.test(rd('src/App.tsx')), 'App geri almayı gezgine bağlar');

@@ -6,7 +6,7 @@ import type { FileItem } from '../types';
 import { t } from '../i18n/uiText';
 import { languageFromName } from './lang';
 import { normPath } from './problems';
-import { createOnDisk, deleteOnDisk } from './fileOps';
+import { buildTargetPath, createOnDisk, deleteOnDisk } from './fileOps';
 import { createFileMoves } from './useFileMoves';
 import { baseName, planUndo, pushUndo, type UndoEntry } from './fileUndo';
 import { dropNested, duplicateName, findItem, getAllFiles } from './fileTreeUtils';
@@ -39,13 +39,17 @@ export function useFileOperations(d: FileOperationsDeps) {
   const handleCreateFile = async (name: string, isFolder: boolean, parentDir?: string) => {
     if (currentRootPath && window.electronAPI) {
       const api = window.electronAPI;
-      await createOnDisk({
+      // Geri al yalnız gerçekten yeni oluşan öğeyi kaydeder: fs:createFile var olan dosyaya dokunmadan başarı döner, onu çöpe atmamak için önceden bakılır
+      const parent = parentDir || currentRootPath;
+      const existed = await api.readDirectory(parent).then((l) => l.some((x) => x.name.toLowerCase() === name.split(/[\\/]/)[0].toLowerCase()), () => true);
+      const made = await createOnDisk({
         api, rootPath: currentRootPath, parentDir, name, isFolder, addLog, t, refreshTree,
         openCreated: async (targetPath) => {
           const created = getAllFiles(await api.readDirectory(currentRootPath)).find((f) => f.path === targetPath);
           if (created) void handleSelectFile(created);
         },
       });
+      if (made && !existed) record({ kind: 'create', to: buildTargetPath(parent, name) });
       return;
     }
 

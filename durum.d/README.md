@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261222-181315-gezgin-olustur-geri-al-klavye-a11y-0c56|22.12.2026 · gezgin-olustur-geri-al-klavye-a11y]] → [[explorer]]
 - [[20261222-173031-kaydetme-kancasi-c663|22.12.2026 · kaydetme-kancasi]] → [[performance]]
 - [[20261222-172401-gezgin-geri-al-coklu-secim-b4f3|22.12.2026 · gezgin-geri-al-coklu-secim]] → [[explorer]]
 - [[20261222-170108-gezgin-ctrl-surukle-e2e-a2d6|22.12.2026 · gezgin-ctrl-surukle-e2e]] → [[explorer]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261221-191702-gercek-uygulama-e2e-ve-app-bolme-cf72|21.12.2026 · gercek-uygulama-e2e-ve-app-bolme]] → [[preview]]
 - [[20261221-185939-cizelge-son-cubuk-ve-arayuz-dogrulama-0b96|21.12.2026 · cizelge-son-cubuk-ve-arayuz-dogrulama]] → [[agent-board]]
 - [[20261221-183941-duzeltme-electron-smoke-d70e|21.12.2026 · duzeltme-electron-smoke]] → [[testing]]
-- [[20261221-175112-ajan-adim-cizelgesi-764d|21.12.2026 · ajan-adim-cizelgesi]] → [[agent-board]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]
 - [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]] → [[doc-sync]]

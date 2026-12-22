@@ -1,10 +1,11 @@
 // Gezgin geri alma: son işlemleri tutan küçük yığın ve her kaydın tersini üreten saf işlevler (src/services/useFileOperations.ts kullanır).
-// Kapsam bilinçli dar: yeniden adlandırma, taşıma ve kopyalama/çoğaltma geri alınır. Silme zaten çöp kutusuna gider (oradan geri yüklenir),
-// oluşturma ise "Sil" ile geri alınır. Geri alma hiçbir zaman kalıcı silme yapmaz; kopyayı yalnız çöp kutusuna taşır.
+// Kapsam bilinçli dar: yeniden adlandırma, taşıma, kopyalama/çoğaltma ve yeni dosya/klasör oluşturma geri alınır. Silme zaten çöp kutusuna gider
+// (oradan geri yüklenir). Geri alma hiçbir zaman kalıcı silme yapmaz; kopyayı ve yeni oluşturulanı yalnız çöp kutusuna taşır.
+// Önemli: "oluştur" yalnız öğe önceden YOKSA kaydedilir (fs:createFile var olan dosyaya dokunmadan başarı döner; var olanı çöpe atmamak için).
 
 export type UndoEntry =
   | { kind: 'rename' | 'move'; from: string; to: string }
-  | { kind: 'copy'; to: string };
+  | { kind: 'copy' | 'create'; to: string };
 
 /** Geri alınabilir işlem sayısı sınırı (bellekte tutulur, oturum boyunca; çalışma klasörü değişince sıfırlanır). */
 export const UNDO_LIMIT = 30;
@@ -22,7 +23,8 @@ export function baseName(p: string): string {
 
 export type UndoPlan = { op: 'rename'; from: string; to: string } | { op: 'trash'; path: string };
 
-/** Bir kaydın tersi: taşıma/yeniden adlandırma geri taşınır, kopya çöp kutusuna gider. */
+/** Bir kaydın tersi: taşıma/yeniden adlandırma geri taşınır, kopya ve yeni oluşturulan çöp kutusuna gider. */
 export function planUndo(entry: UndoEntry): UndoPlan {
-  return entry.kind === 'copy' ? { op: 'trash', path: entry.to } : { op: 'rename', from: entry.to, to: entry.from };
+  if ('from' in entry) return { op: 'rename', from: entry.to, to: entry.from };
+  return { op: 'trash', path: entry.to };
 }

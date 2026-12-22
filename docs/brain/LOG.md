@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 21:13 · auto/test-kararlilik-gezgin-iyilestirme
+<!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc2NyaXB0cy90 -->
+- Alan: [[actions/qa-automation|qa-automation]], [[actions/testing|testing]], [[actions/explorer|explorer]]
+- Kod (6): `scripts/e2e-live.cjs`, `scripts/tests/file-undo.test.cjs`, `scripts/tests/vault.test.cjs`, `src/components/FileTree.tsx`, `src/services/fileUndo.ts`, `src/services/useFileOperations.ts`
+- Belge (16): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/agent-board.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/qa-automation.md`, `docs/brain/actions/sqlite-viewer.md`, `docs/brain/actions/testing.md` … (+8)
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 20:30 · auto/kaydetme-kancasi
 <!-- sig:c2NyaXB0cy90ZXN0cy9hcHAtc2l6ZS50ZXN0LmNq -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/performance|performance]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ci-cd|ci-cd]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/source-control|source-control]]
 - Kod (8): `.github/workflows/ci-cd.yml`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `src/services/lineDiff.ts`, `scripts/tests/audit.test.cjs`, `scripts/tests/extensions.test.cjs`, `scripts/tests/source-control.test.cjs`, `scripts/tests/wiki.test.cjs`
 - Belge (20): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/extensions.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/obsidian.md` … (+12)
-- Durum: ✓ belgelendi
-
-## 13.12.2026 03:25 · auto/20261211-084744
-<!-- sig:c2NyaXB0cy9hdWRpdC1zY2FuLm1qcyxzY3JpcHRz -->
-- Alan: [[actions/audit|audit]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
-- Kod (8): `scripts/audit-scan.mjs`, `scripts/doc-sync.mjs`, `scripts/sync-main.mjs`, `scripts/tests/sync-main.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `scripts/draft-notes.mjs`, `scripts/tests/draft-notes.test.cjs`
-- Belge (46): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md`, `docs/brain/actions/autopilot.md` … (+38)
 - Durum: ✓ belgelendi

@@ -64,6 +64,9 @@ Kaynak Denetimi paneli GitHub hesabı bağlanmadan değişiklikleri göstermez (
 ## e2e:live gezgin senaryosu (22.12.2026)
 `E2E_ONLY=explorer`: sağ tık menüsünden Kopyala/Kes/Yapıştır/Çoğalt/Geri al, Ctrl+tık çoklu seçim ve Ctrl'lu/Ctrl'suz sürükle-bırak gerçek uygulamada denenir, sonuçlar dosya sisteminden doğrulanır. Ağaç öğeleri tam yola (`title`) göre seçilir; sayfa koduna değerler `app.call(fn, ...args)` ile **değer olarak** geçer (koda gömülmez, CodeQL `js/bad-code-sanitization` bunu ister). `E2E_DEBUG=1` sayfa konsolunu yansıtır. Ayrıntı: testing.
 
+## e2e gezgin senaryosu: sağlamlaştırma ve kapsam (22.12.2026)
+Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1 copy.txt`), Shift+tık aralık seçimi ve erişilebilirlik özniteliklerini (`aria-multiselectable`, `aria-selected`, `aria-live` duyuru bölgesi) de sınar (28 denetim). `rightClickPick` menü öğesini bekler, satır animasyonu bittikten sonra konumu yeniden ölçer ve bir kez yeniden dener: animasyon sırasında ölçülen konum kayık olduğundan adımlar rastgele düşüyordu; düzeltmeden sonra 4 ardışık koşu temiz.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
