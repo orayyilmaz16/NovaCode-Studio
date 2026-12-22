@@ -136,7 +136,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2511 |
+| `src/App.tsx` | 2476 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 849 |
 
@@ -353,6 +353,7 @@
 | `src/services/usePanelState.ts` | 23 |
 | `src/services/useResizableWidth.ts` | 94 |
 | `src/services/useSessionPersistence.ts` | 143 |
+| `src/services/useShellListeners.ts` | 63 |
 | `src/services/useTreeSync.ts` | 107 |
 | `src/services/useUsageTracking.ts` | 35 |
 | `src/services/useWindowLayout.ts` | 39 |
@@ -411,7 +412,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 243 |
+| `scripts/e2e-live.cjs` | 224 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -526,7 +527,7 @@
 | `scripts/tests/ipc-input-report.test.cjs` | 39 |
 | `scripts/tests/kasa-bekci.test.cjs` | 78 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
-| `scripts/tests/layout-menu.test.cjs` | 75 |
+| `scripts/tests/layout-menu.test.cjs` | 76 |
 | `scripts/tests/location-picker.test.cjs` | 63 |
 | `scripts/tests/lsp.test.cjs` | 104 |
 | `scripts/tests/mcp-diagnose.test.cjs` | 179 |

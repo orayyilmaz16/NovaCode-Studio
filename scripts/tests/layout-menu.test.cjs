@@ -8,6 +8,7 @@ let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };
 
 const app = read('src/App.tsx') + '\n' + read('src/services/appMenus.ts'); // menü ve palet tanımı appMenus.ts'e taşındı (15.12.2026)
+const shell = read('src/services/useShellListeners.ts'); // Zen, tam ekran, yoğunluk dinleyicileri App.tsx'ten buraya taşındı
 const menu = read('src/components/LayoutMenu.tsx');
 const pal = read('src/components/CommandPalette.tsx');
 const css = read('src/style.css');
@@ -27,13 +28,13 @@ ok(/\{menuBarVisible && <MenuBar/.test(app), 'App: menü çubuğu menuBarVisible
 ok(/<LayoutMenu/.test(app) && /layoutOpen/.test(app), 'App: pencere bağlı');
 ok(/aria-haspopup="dialog"/.test(app) && /aria-expanded=\{layoutOpen\}/.test(app), 'App: düzen düğmesi erişilebilir (haspopup/expanded)');
 ok((app.match(/layoutCustomize/g) || []).length >= 3, 'App: düğme, Görünüm menüsü ve palette girişi var');
-ok(/e\.key === 'F11' && !e\.shiftKey/.test(app) && /requestFullscreen/.test(app) && /fullscreenchange/.test(app), 'App: F11 tam ekranı açıp kapatır ve durumu dinler (hata ayıklama F11 öncelikli kalır)');
+ok(/e\.key === 'F11' && !e\.shiftKey/.test(app) && /requestFullscreen/.test(app) && /fullscreenchange/.test(shell), 'App: F11 tam ekranı açıp kapatır ve durumu dinler (hata ayıklama F11 öncelikli kalır)');
 ok(app.indexOf("e.key === 'F11' && dbgStatus === 'paused'") < app.indexOf("e.key === 'F11' && !e.shiftKey"), 'App: duraklamış hata ayıklamada F11 hâlâ "içine gir"');
 ok(/zenSnap/.test(app) && /zenToggle\(zen,/.test(app) && /d\.apply\.sidebar/.test(app) && /d\.apply\.terminal/.test(app) && /d\.apply\.right/.test(app), 'Zen: çıkışta kenar çubuğu/terminal/sağ panel eski haline döner (karar panelLayout.ts, davranış panel-layout.test.cjs)');
-ok(/k === 'k'/.test(app) && /k === 'z'/.test(app) && /now - escAt < 600/.test(app), 'Zen: Ctrl+K Z ve Esc Esc');
+ok(/k === 'k'/.test(shell) && /k === 'z'/.test(shell) && /now - escAt < 600/.test(shell) && /useZenShortcuts\(/.test(app), 'Zen: Ctrl+K Z ve Esc Esc');
 ok(/const activityBarVisible = activityBarSetting && !zen/.test(app) && /const statusBarVisible = statusBarSetting && !zen/.test(app), 'Zen: çubuklar kalıcı ayara dokunmadan gizlenir');
 ok(/centeredLayout && !split \? 'w-full max-w-\[1000px\] mx-auto'/.test(app), 'Ortalanmış düzen: bölünmüş görünümde uygulanmaz');
-ok(/dataset\.density = layoutDensity/.test(app) && /data-density="compact"/.test(css), 'Yoğunluk: html[data-density] ve CSS');
+ok(/dataset\.density = density/.test(shell) && /useDensityAttribute\(layoutDensity\)/.test(app) && /data-density="compact"/.test(css), 'Yoğunluk: html[data-density] ve CSS');
 ok(/centered=\{quickInputCenter\}/.test(app) && /centered \? 'top-\[28vh\]' : 'top-\[calc\(var\(--frame\)\+4px\)\]'/.test(pal), 'Hızlı giriş konumu palete bağlı');
 ok(/onReset=\{\(\) => \{[\s\S]*?'sidebarPosition', 'left'[\s\S]*?'menuBarVisible', true[\s\S]*?'layoutDensity', 'default'/.test(app), 'Sıfırla tüm düzen ayarlarını varsayılana döndürür');
 ok(/setSetting\('sidebarPosition', 'left'\)/.test(app) && /setSetting\('sidebarPosition', 'right'\)/.test(app), 'Kenar çubuğu konumu sol/sağ');

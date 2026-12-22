@@ -155,6 +155,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 22.12.2026: e2e:live Kaynak Denetimi senaryosu GitHub girişi gerektirdiğinden kaldırıldı (bir an main'e girmişti, tam koşuyu kırıyordu). Açık: yok. <!-- alan: qa-automation -->
+- 22.12.2026: App.tsx'ten 5 küçük etki src/services/useShellListeners.ts'e taşındı (davranış birebir). Açık: build, smoke:ui ve e2e:live sonucu yazılacak; kalan gövde (~2470 satır) duruma sıkı bağlı. <!-- alan: ui-design -->
 - 22.12.2026: scripts/release-verify.mjs + ci-cd.yml verify-release işi eklendi (sürümü engellemez, başarısızlıkta issue); v1.33.3'ün 8 imzalı dosyası yerelde doğrulandı. Git paneli e2e'si GitHub girişi gerektirdiğinden yapılamadı (eski-00). Açık: yok.<!-- alan: audit -->
 - 22.12.2026: kasa sağlık skoru, .obsidian/types.json, nova-kasa.css eklendi; 16 kabul kaydı by: kurucu oldu. Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: RAPORLAR.md ve RAPOR.canvas eklendi; 43 yerel ve 1 uzak birleşmiş auto/* dalı silindi (uçları birleşmiş PR ucuyla aynıydı). Açık: yok. <!-- alan: obsidian -->
@@ -163,6 +165,4 @@ Kurallar:
 - 22.12.2026: Kasa: TEST.canvas (aksiyon↔test kapsamı, koddan), grafik okunabilirlik tohumu (damgalı, bir kez; kullanıcı ayarı korunur), 2 yeni renk grubu + 2 görünüm, auto-commit damga kuralı, obsidian:live 'çizilene dek bekle' düzeltmesi (h:0 sahte kırpılma). 7 tuval gerçek Obsidian'da kırpılansız. <!-- alan: obsidian -->
 - 22.12.2026: Wiki: 9 TR + 9 EN sayfaya 'Ayrıca bak' / 'See also' bölümü eklendi (GitHub Wiki biçimli düz bağlantılar, [[ ]] yok; her iki dil aynı anda). Kasa bağlantısı 1899→1951, az bağlı not (≤8) 23→9. Kalan: PR şablonu (bilerek, GitHub formunda ham görünür). <!-- alan: wiki -->
 - 22.12.2026: e2e:live 20→29 denetim: çalışma alanı araması ve düzenle-Ctrl+S kaydet eklendi (App'ten ayrılan readText yolunu da sınar). Aralıklı kararsızlığın kök nedeni güven penceresinin geç çıkması (tıklama boşa gidip pencere girdileri yutuyordu): dismissTrust + waitFor ile giderildi, art arda 2 tam koşu temiz. Kapandı: e2e-live-kararsizlik. <!-- alan: qa-automation -->
-- 22.12.2026: plist açığı (GHSA-rwwr-mcmf-whxp, yüksek; derleme zinciri) package.json overrides ile 5.2.2'ye yükseltildi: npm audit 0, electron-builder --dir + boot:check geçti. Otopilotun 'elle müdahale' issue'su (#572), güvenlik taraması (#570) ve sağlık izleme (#568) issue'ları aynı nedenden; CI yeşil dönünce kapanması beklenir, kapanmazsa elle kapat. macOS/Linux paketleme denetimi PR'da koşar. <!-- alan: audit -->
-- 21.12.2026: Kapandı: release-provenans. v1.33.2 (ilk imzalı sürüm) gh attestation verify ile doğrulandı: Windows kurulum dosyası ve sbom.cdx.json imzası geçerli (ci-cd.yml@main, GitHub OIDC, şeffaflık kaydı); kurcalanmış kopya reddedildi (negatif kontrol). latest.yml imzalanan kümede değil (beklenen). Kapandı: sbom-release (v1.33.2'de sbom.cdx.json ekli, CycloneDX 1.5, 110 bileşen). Doğrulanamayan: ssh-agent ile giriş (Windows ssh-agent servisi devre dışı; etkinleştirmek yönetici/sistem ayarı). <!-- alan: audit -->
 <!-- durum:end -->

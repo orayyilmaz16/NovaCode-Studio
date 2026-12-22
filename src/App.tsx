@@ -59,6 +59,7 @@ import { useGithubAuth } from './services/useGithubAuth';
 import { useConsoleLogs } from './services/useConsoleLogs';
 import { useWindowLayout } from './services/useWindowLayout';
 import { useBackgroundUpdates } from './services/useBackgroundUpdates';
+import { useFullscreenState, useDensityAttribute, useZenShortcuts, useLocalhostUrl, useEscClose } from './services/useShellListeners';
 import { useUsageTracking } from './services/useUsageTracking';
 import { McpActivityIcon, useMcpTip } from './components/McpActivity';
 import { mcpAvailable } from './services/mcpStore';
@@ -408,24 +409,13 @@ export function App() {
   }, [activeFileId]);
 
   // Ayarlar penceresi: Esc ile kapanır (palet veya güncelleme penceresi açıksa onlar önce kapanır)
-  useEffect(() => {
-    if (!showSettings) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && palette === null && updateDlg === null) setShowSettings(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [showSettings, palette, updateDlg]);
+  useEscClose(showSettings, palette !== null || updateDlg !== null, () => setShowSettings(false));
 
   // Eklenti ve uygulama güncellemelerinin sessiz denetimi: useBackgroundUpdates
   useBackgroundUpdates();
 
   // Terminal çıktısında yakalanan yerel sunucu adresi (http://localhost:PORT): önizleme panelinde tek tıkla açılır
-  useEffect(() => {
-    const on = (e: Event) => setLocalUrl(String((e as CustomEvent).detail || '') || null);
-    window.addEventListener('nova:localhost', on);
-    return () => window.removeEventListener('nova:localhost', on);
-  }, []);
+  useLocalhostUrl(setLocalUrl);
 
   // Kısayol tuşları. Dinleyici tek sefer kurulur; her render'da güncel işleyiciye yönlenir.
   // Hata ayıklama: durum deposu, kesme noktaları çalışma klasörüne göre yüklenir; durunca dosya ve satır açılır
@@ -1331,34 +1321,9 @@ export function App() {
   zenToggleRef.current = toggleZen;
   const zenActiveRef = useRef(zen);
   zenActiveRef.current = zen;
-  useEffect(() => {
-    const onFs = () => setIsFullScreen(!!document.fullscreenElement);
-    document.addEventListener('fullscreenchange', onFs);
-    return () => document.removeEventListener('fullscreenchange', onFs);
-  }, []);
-  useEffect(() => { document.documentElement.dataset.density = layoutDensity; }, [layoutDensity]);
-  // Ctrl+K sonra Z: Zen modu (VS Code ile aynı); Zen'de Esc'e iki kez basmak çıkar
-  useEffect(() => {
-    let kAt = 0;
-    let escAt = 0;
-    const onKey = (e: KeyboardEvent) => {
-      const k = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && k === 'k') { kAt = Date.now(); return; }
-      if (kAt && Date.now() - kAt < 1500 && k === 'z' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const el = e.target as HTMLElement | null;
-        const textInput = el && (el.tagName === 'INPUT' || (el.tagName === 'TEXTAREA' && !el.classList.contains('inputarea')) || el.isContentEditable);
-        kAt = 0;
-        if (!textInput) { e.preventDefault(); e.stopPropagation(); zenToggleRef.current(); }
-        return;
-      }
-      if (e.key === 'Escape' && zenActiveRef.current) {
-        const now = Date.now();
-        if (now - escAt < 600) { escAt = 0; zenToggleRef.current(); } else escAt = now;
-      }
-    };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, []);
+  useFullscreenState(setIsFullScreen);
+  useDensityAttribute(layoutDensity);
+  useZenShortcuts(zenToggleRef, zenActiveRef); // Ctrl+K sonra Z; Zen'de Esc'e iki kez basmak çıkar
 
   // Kenar çubuğu kapanırken içerik genişlik animasyonu bitene kadar bağlı kalır
   useEffect(() => {
