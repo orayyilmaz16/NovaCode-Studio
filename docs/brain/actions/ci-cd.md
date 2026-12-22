@@ -103,7 +103,7 @@ Her PR açıklaması [[.github/pull_request_template|PR şablonunu]] izler (değ
 - **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`
 - **İzlediği kod:** `.github/workflows/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[obsidian]] (kod ×1) · [[wiki]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]]
+- **İlgili kararlar (tahmini):** [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]]
 - **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.24.0]] · [[v1.17.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

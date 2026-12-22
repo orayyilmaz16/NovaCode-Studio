@@ -25,7 +25,7 @@ const ROOT = path.join(__dirname, '..', '..');
   ok(m.duplicateName('.env', ['.env']) === '.env copy' && m.duplicateName('arşiv.tar.gz', []) === 'arşiv.tar copy.gz', 'duplicateName: nokta ile başlayan dosya ve çift uzantı');
   ok(m.duplicateName('A.TXT', ['a copy.txt', 'A.TXT']) === 'A copy 2.TXT', 'duplicateName: büyük/küçük harfe duyarsız çakışma');
   const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
-  ok(/import \{ findItem, getAllFiles \} from '\.\/services\/fileTreeUtils'/.test(app) && !/const findItem = /.test(app) && !/const getAllFiles = /.test(app), 'App.tsx yardımcıları servisten alır, yerel kopya yok');
+  ok(/import \{ getAllFiles \} from '\.\/services\/fileTreeUtils'/.test(app) && !/const findItem = /.test(app) && !/const getAllFiles = /.test(app), 'App.tsx yardımcıları servisten alır, yerel kopya yok');
   // Çoğalt: menü satırı, App bağı, köprü ve 8 dilli metin
   const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
   ok(/expDuplicate'\)[^\n]*onDuplicate\?\.\(item\)/.test(rd('src/components/FileTree.tsx')) && /onDuplicate=\{eDuplicate\}/.test(app), 'Çoğalt: bağlam menüsü satırı App\'e bağlı');

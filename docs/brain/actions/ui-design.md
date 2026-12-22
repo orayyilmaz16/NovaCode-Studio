@@ -91,6 +91,9 @@ Bağlam menüsüne `Copy`, `Scissors`, `ClipboardPaste` simgeli üç satır (Ctr
 ## Gezgin: çoklu seçim görünümü ve Geri al (22.12.2026)
 Seçili satırlar mevcut etkin-dosya vurgusunu kullanır (`bg-nv-active` + sol iç çizgi), `aria-selected` işaretlenir; ek renk/gölge yok. Menüde `Undo2` simgeli "Son işlemi geri al" (Ctrl+Z); çoklu seçimde menü kısalır ve başlık satırı "{n} öğe seçili" gösterir.
 
+## App.tsx bölmesi tamamlandı (22.12.2026)
+Etkinlik çubuğu `ActivityBar.tsx`, panel eylemleri `usePanelActions.ts`, dosya işlemleri `useFileOperations.ts`, çalışma alanı açma `useWorkspaceOpen.ts`, kaydetme/otomatik kayıt `useSaveFile.ts` dosyalarına taşındı (App.tsx 2511 → ~2097 satır, bütçe `app-size.test.cjs`). Arayüz davranışı ve görünümü değişmedi.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

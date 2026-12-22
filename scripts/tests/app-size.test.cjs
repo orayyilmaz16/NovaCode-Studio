@@ -7,15 +7,15 @@ let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
 const lines = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').split(/\r?\n/).length;
 
-const BUDGET = 2200; // 22.12.2026: 2177 satır (başlangıç 2511); her bölmede aşağı çekilir
+const BUDGET = 2110; // 22.12.2026: 2097 satır (başlangıç 2511); her bölmede aşağı çekilir
 const n = lines('src/App.tsx');
 ok(n <= BUDGET, `App.tsx ${n} satır, bütçe ${BUDGET}`, `bütçe aşıldı: yeni mantığı src/services/use*.ts kancasına ya da src/components/ bileşenine taşı`);
 
 // Çıkarılan modüller gerçekten App.tsx'ten kullanılıyor (ölü dosya bırakılmaz)
 const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
-for (const [file, sym] of [['src/components/ActivityBar.tsx', 'ActivityBar'], ['src/services/usePanelActions.ts', 'usePanelActions'], ['src/services/useShellListeners.ts', 'useZenShortcuts'], ['src/services/useFileOperations.ts', 'useFileOperations'], ['src/services/useWorkspaceOpen.ts', 'useWorkspaceOpen']]) {
+for (const [file, sym] of [['src/components/ActivityBar.tsx', 'ActivityBar'], ['src/services/usePanelActions.ts', 'usePanelActions'], ['src/services/useShellListeners.ts', 'useZenShortcuts'], ['src/services/useFileOperations.ts', 'useFileOperations'], ['src/services/useWorkspaceOpen.ts', 'useWorkspaceOpen'], ['src/services/useSaveFile.ts', 'useSaveFile']]) {
   ok(fs.existsSync(path.join(ROOT, file)) && new RegExp(`\\b${sym}\\b`).test(app), `${file} App.tsx'ten kullanılıyor (${sym})`);
 }
 // Çıkarılan dosyalar da makul boyutta kalır
-for (const f of ['src/components/ActivityBar.tsx', 'src/services/usePanelActions.ts', 'src/services/useShellListeners.ts', 'src/services/useFileOperations.ts', 'src/services/useWorkspaceOpen.ts']) ok(lines(f) <= 400, `${f} ≤ 400 satır`, String(lines(f)));
+for (const f of ['src/components/ActivityBar.tsx', 'src/services/usePanelActions.ts', 'src/services/useShellListeners.ts', 'src/services/useFileOperations.ts', 'src/services/useWorkspaceOpen.ts', 'src/services/useSaveFile.ts']) ok(lines(f) <= 400, `${f} ≤ 400 satır`, String(lines(f)));
 console.log(fails ? `${fails} başarısız` : 'app-size tamam');

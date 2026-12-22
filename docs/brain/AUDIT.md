@@ -24,7 +24,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 2183 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2098 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1464 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:112` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -82,10 +82,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 94/100** (ceza: yaklaşan boyut −6)
+- **Kasa sağlık skoru: 92/100** (ceza: yaklaşan boyut −8)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/explorer|explorer]] 16 KB, [[actions/performance|performance]] 16 KB, [[actions/testing|testing]] 16 KB
+- Yaklaşan (≥ 16 KB): [[actions/explorer|explorer]] 16 KB, [[actions/performance|performance]] 16 KB, [[actions/testing|testing]] 16 KB, [[actions/ui-design|ui-design]] 16 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
@@ -96,5 +96,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2183, `src/i18n/uiTextTheme.ts` 1464, `src/components/FileTree.tsx` 1146, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/AIAssistant.tsx` 968
-- Üretim paketi (dist varsa): toplam JS 9610 KB; en büyük: index-DshieCIL.js 366 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-B0qLocof.js 316 KB, babel-1v-hkW-n.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2098, `src/i18n/uiTextTheme.ts` 1464, `src/components/FileTree.tsx` 1146, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/AIAssistant.tsx` 968
+- Üretim paketi (dist varsa): toplam JS 9611 KB; en büyük: index-DVd92rg_.js 367 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-B0qLocof.js 316 KB, babel-1v-hkW-n.js 312 KB

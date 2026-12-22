@@ -75,8 +75,7 @@ const ExtensionsPanel = lazy(() => import('./components/ExtensionsPanel').then((
 import type { PaletteCommand } from './components/CommandPalette';
 const CommandPalette = lazy(() => import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
 import { requestSettingsTarget } from './services/settingsNav';
-import { invalidateFormatOnly } from './services/gitFormatOnly';
-import { goToLine, runEditorAction, formatActiveDocument, flushEditorChanges, registerFormatSettings } from './services/editorBridge';
+import { goToLine, runEditorAction, flushEditorChanges, registerFormatSettings } from './services/editorBridge';
 import { MenuBar, type MenuGroup } from './components/MenuBar';
 import { WindowControls } from './components/WindowControls';
 import { runDefaultTests } from './services/testRunStore';
@@ -106,6 +105,7 @@ import { useTreeSync } from './services/useTreeSync';
 import { usePanelActions } from './services/usePanelActions';
 import { useFileOperations } from './services/useFileOperations';
 import { useWorkspaceOpen } from './services/useWorkspaceOpen';
+import { useSaveFile } from './services/useSaveFile';
 import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
 import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta gerekir)
@@ -123,8 +123,8 @@ import { pushRecent } from './services/recentFiles';
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
 import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
-import { findItem, getAllFiles } from './services/fileTreeUtils';
-import { readText, isSqliteName, setNodeContent, customRunCommands, type ReadResult } from './services/appHelpers';
+import { getAllFiles } from './services/fileTreeUtils';
+import { readText, isSqliteName, customRunCommands, type ReadResult } from './services/appHelpers';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
 import { useSessionPersistence } from './services/useSessionPersistence';
@@ -132,8 +132,6 @@ import { useSessionPersistence } from './services/useSessionPersistence';
 const useDebugStatus = () => useSyncExternalStore(subscribeDebug, () => getDebugState().status, () => getDebugState().status);
 // Ayar anahtar grupları (P-13): modül düzeyinde sabit; useSettingsEffect bu dizilere göre yeniden kurulur.
 const LOCAL_HISTORY_KEYS = ['localHistory', 'localHistoryMax'] as const;
-const AUTOSAVE_KEYS = ['autoSave', 'autoSaveDelay'] as const;
-const AUTOSAVE_MODE_KEYS = ['autoSave'] as const;
 
 export function App() {
   const [showSplash, setShowSplash] = useState(true);
@@ -808,92 +806,9 @@ export function App() {
     setLiveTick((n) => n + 1);
   };
 
-  // manual=false: otomatik kayıt/çalıştırma öncesi kayıt; yazarken biçimlendirme yapılmaz (yalnız Ctrl+S, menü, düğme, palet)
-  const handleSaveFile = async (file: FileItem, manual = true, formatToo = manual): Promise<boolean> => {
-    if (file.diff) return true; // fark sekmesi salt okunur
-    if (isSqliteName(file.name)) return true; // SQLite görüntüleyici salt okunur: dosya asla yeniden yazılmaz
-    if (manual) { track('file_save'); recordHabit('save'); }
-    flushEditorChanges();
-    const cur = openFilesRef.current.find((f) => f.id === file.id) ?? file;
-    let content = getContent(cur);
-    // Kayıtta biçimlendir (Ctrl+S, menü, düğme, pencere odağı kaybı): yalnız etkin sekme (düzenleyici o dosyayı tutar), makul boyutta dosyalar.
-    // Diskte olmayan/adsız dosyalarda da çalışır. Aynı metin zaten biçimlendirildiyse tekrar çalışmaz; bozulduysa (metin değiştiyse) sonraki kayıtta yeniden denenir.
-    // Sözdizimi hatası/zaman aşımında dosya olduğu gibi kaydedilir. Yazarken çalışan zamanlı otomatik kayıt biçimlendirmez (imleç altındaki metin kaymasın).
-    if (formatToo && getSettings().formatOnSave === true && cur.id === activeFileId && content.length <= 1_000_000) {
-      const formatted = await formatActiveDocument();
-      if (formatted !== null) content = formatted;
-    }
-    if (cur.path && window.electronAPI?.writeFile) {
-      const edited = content; // dönüşümlerden önceki, editördeki sürüm
-      // Ayarlara göre kayıt dönüşümleri
-      if (getSettings().trimTrailingWhitespace === true) content = content.replace(/[ \t]+$/gm, '');
-      if (getSettings().insertFinalNewline === true && content && !content.endsWith('\n')) content += '\n';
-      recentSaves.current.set(cur.id, Date.now());
-      const res = await window.electronAPI.writeFile(cur.path, content);
-      recentSaves.current.set(cur.id, Date.now());
-      if (!res.success) {
-        addLog('error', t('appSaveFail').replace('{e}', res.error ?? ''));
-        return false;
-      }
-      // Yazma sürerken kullanıcı yazdıysa yeni yazılanın üzerine dokunma (B-06): yalnız temel sürüm güncellenir
-      flushEditorChanges();
-      const now = liveContent.current.get(cur.id);
-      const typedMeanwhile = now !== undefined && now !== edited;
-      if (!typedMeanwhile) liveContent.current.delete(cur.id);
-      setOpenFiles((prev) =>
-        prev.map((f) => (f.id === cur.id ? { ...f, content, isModified: typedMeanwhile, missing: false, externalChange: false } : f))
-      );
-      addLog('info', t('appSaved').replace('{n}', cur.name));
-      window.dispatchEvent(new Event('nova:file-saved')); // Test paneli "kaydedince yeniden çalıştır" için dinler
-      invalidateFormatOnly(); // kayıttan sonra durum hemen yeniden hesaplanır
-      refreshGitStatus();
-      return true;
-    }
-    // Diskte olmayan dosya
-    if (findItem(files, cur.id)) {
-      setFiles((prev) => setNodeContent(prev, cur.id, content));
-      liveContent.current.delete(cur.id);
-      setOpenFiles((prev) => prev.map((f) => (f.id === cur.id ? { ...f, content, isModified: false } : f)));
-      addLog('info', t('appSavedLocal').replace('{n}', cur.name));
-      return true;
-    }
-    // Adsız dosya: farklı kaydet penceresi olmadığı için bilgisayara indirilir
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = cur.name;
-    link.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
-    liveContent.current.delete(cur.id);
-    setOpenFiles((prev) => prev.map((f) => (f.id === cur.id ? { ...f, content, isModified: false } : f)));
-    addLog('info', t('appDownloaded').replace('{n}', cur.name));
-    return true;
-  };
-
-  handleSaveFileRef.current = handleSaveFile;
-
-  // Otomatik kayıt: gecikmeyle (yazmayı bırakınca) veya pencere odağını kaybedince
-  // (diskte değişmiş/silinmiş dosyalar sessizce ezilmez). Zamanlayıcı; dosya/yazma veya autoSave/autoSaveDelay değişince yeniden kurulur.
-  // Gecikme kaydırıcısı App'i yeniden çizmeden zamanlayıcıyı günceller (P-13).
-  const autoSaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const armAutoSaveRef = useRef<() => void>(() => {});
-  armAutoSaveRef.current = () => {
-    clearTimeout(autoSaveTimer.current);
-    const cfg = getSettings();
-    if (String(cfg.autoSave) !== 'afterDelay') return;
-    const dirty = openFilesRef.current.filter((f) => f.isModified && f.path && !f.externalChange && !f.missing);
-    if (dirty.length === 0) return;
-    autoSaveTimer.current = setTimeout(() => dirty.forEach((f) => void handleSaveFileRef.current(f, false)), Number(cfg.autoSaveDelay));
-  };
-  useEffect(() => { armAutoSaveRef.current(); }, [openFiles, liveTick]);
-  useSettingsEffect(AUTOSAVE_KEYS, () => armAutoSaveRef.current());
-  useEffect(() => () => clearTimeout(autoSaveTimer.current), []);
-  useSettingsEffect(AUTOSAVE_MODE_KEYS, (s) => {
-    if (String(s.autoSave) !== 'onFocusChange') return;
-    const onBlur = () => openFilesRef.current.filter((f) => f.isModified && f.path && !f.externalChange && !f.missing).forEach((f) => void handleSaveFileRef.current(f, false, true));
-    window.addEventListener('blur', onBlur);
-    return () => window.removeEventListener('blur', onBlur);
+  const { handleSaveFile } = useSaveFile({
+    files, setFiles, setOpenFiles, openFiles, liveTick, activeFileId, openFilesRef, liveContent, recentSaves, handleSaveFileRef, getContent, getSettings, addLog,
+    refreshGit: () => refreshGitStatus(),
   });
 
   const { refreshTree, handleCreateFile, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, undoCount } = useFileOperations({
