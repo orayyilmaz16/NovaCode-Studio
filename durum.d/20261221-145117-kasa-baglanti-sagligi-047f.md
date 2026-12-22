@@ -1,1 +1,0 @@
-- 21.12.2026: AUDIT Kasa sağlığına 'az bağlı notlar' ve 'komşusu olmayan aksiyon' satırları eklendi (linkHealth, salt okunur, testli). <!-- alan: obsidian -->

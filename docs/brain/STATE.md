@@ -389,7 +389,7 @@
 |---|---|
 | `scripts/a11y-scan.cjs` | 121 |
 | `scripts/analytics-report.mjs` | 53 |
-| `scripts/audit-scan.mjs` | 293 |
+| `scripts/audit-scan.mjs` | 295 |
 | `scripts/auto-commit-lib.mjs` | 105 |
 | `scripts/auto-commit.mjs` | 267 |
 | `scripts/auto-fix-brain.mjs` | 100 |
@@ -446,7 +446,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 296 |
-| `scripts/vault.mjs` | 1306 |
+| `scripts/vault.mjs` | 1330 |
 | `scripts/watch-owner-check.mjs` | 62 |
 
 ### Testler
@@ -607,7 +607,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 471 |
+| `scripts/tests/vault.test.cjs` | 485 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
