@@ -56,7 +56,7 @@ Sağlık raporu, duman testi, QA kapıları ve statik denetim temel çizgisini *
 - Skor sezgiseldir: ağırlıklar `scripts/triage.mjs` başındadır; yanlış önceliklendirme görürsen ağırlığı testle birlikte ayarla.
 
 ## Gerçek uygulamayla uçtan uca (`npm run e2e:live`, 21.12.2026)
-`npm run build && npm run e2e:live`: gerçek ana süreç + preload, derlenmiş arayüz `127.0.0.1:5173`'te bağımlılıksız sunulur, Chrome DevTools Protokolü ile gerçek fare/klavye olayları gönderilir. Kapsam: Markdown HTML dışa aktarma (indirme, betik yok, CSP, `h1`) ve snippet içe aktarma (geçerli/bozuk/>256 KB), kaydetme (diske yazılır), dışa aktarma (içerik aynı) = 20 denetim. `E2E_ONLY=md|snippets` tek bölüm koşar. Geçici profil/klasör, kısıtlı mod (güven verilmez), iş bitince kendi süreçlerini kapatır. CI'da koşmaz (ekran gerekir). Tuzaklar: uygulama paketsizken `localhost:5173`'e gider, açılış öncesi `recent-folders.json` yazılmalı, düz `click()` ağaç öğelerinde yetmez (gerçek fare), ikinci açılıştan önce birincinin çıkışı beklenmeli.
+`npm run build && npm run e2e:live`: gerçek ana süreç + preload, derlenmiş arayüz `127.0.0.1:5173`'te bağımlılıksız sunulur, Chrome DevTools Protokolü ile gerçek fare/klavye olayları gönderilir. Kapsam (29 denetim): Markdown HTML dışa aktarma (indirme, betik yok, CSP, `h1`); çalışma alanı araması (eşleşen/eşleşmeyen dosya) ve sonuçtan dosya açıp düzenleyip Ctrl+S ile diske kaydetme (`readText`/`appHelpers` yolunu da sınar); snippet içe aktarma (geçerli/bozuk/>256 KB), kaydetme, dışa aktarma. `E2E_ONLY=md|search|snippets` tek bölüm koşar. Geçici profil/klasör, kısıtlı mod (güven verilmez), iş bitince kendi süreçlerini kapatır. CI'da koşmaz (ekran gerekir). **Kararsızlık kök nedeni (22.12.2026):** "Bu klasöre güveniyor musun?" penceresi geç çıkarsa sabit beklemeli tıklama boşa gider ve pencere sonraki tüm girdileri yutar; çözüm `dismissTrust` (pencereyi bekle, kısıtlı modu seç, kapandığını doğrula) ve sabit `sleep` yerine sınırlı `waitFor`. Düzeltmeden sonra art arda iki tam koşu 29/29. Tuzaklar: uygulama paketsizken `localhost:5173`'e gider, açılış öncesi `recent-folders.json` yazılmalı, düz `click()` ağaç öğelerinde yetmez (gerçek fare), ikinci açılıştan önce birincinin çıkışı beklenmeli.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
@@ -66,7 +66,7 @@ Sağlık raporu, duman testi, QA kapıları ve statik denetim temel çizgisini *
 - **Denetleyen testler:** `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
-- **Son devir notları:** [[20261221-193840-e2e-live-betigi-6494|21.12.2026 · e2e-live-betigi]]
+- **Son devir notları:** [[20261222-073836-e2e-live-arama-kaydet-2e19|22.12.2026 · e2e-live-arama-kaydet]] · [[20261221-193840-e2e-live-betigi-6494|21.12.2026 · e2e-live-betigi]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

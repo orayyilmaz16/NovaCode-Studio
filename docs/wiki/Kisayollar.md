@@ -18,6 +18,10 @@ macOS'ta `Ctrl` yerine `⌘` kullanılır. Hepsini Ayarlar → Kısayollar'dan d
 | Commit | `Ctrl+Enter` (commit kutusunda) |
 | Terminalde yol/bağlantı aç | `Ctrl+Tık` |
 
+## Ayrıca bak
+
+[Editör ve Gezgin](Editor-ve-Gezgin) · [Terminal ve Çalıştırma](Terminal-ve-Calistirma) · [Yapay Zekâ Asistanı](Yapay-Zeka-Asistani)
+
 <!-- vault:lang:start -->
 ---
 🌐 [English](Shortcuts)

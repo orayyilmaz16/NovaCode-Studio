@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Gerçek uygulamayla uçtan uca sınama: gerçek ana süreç + gerçek preload, derlenmiş arayüz (dist/), Chrome DevTools Protokolü ile sürülür.
 // Kapsam: (1) Markdown önizlemesinden "HTML olarak dışa aktar" (indirme, betik yok, CSP, anlamsal başlık),
-// (2) Snippet içe aktarma (geçerli / bozuk / >256 KB), kaydetme (diske yazılır), dışa aktarma (içerik aynı).
+// (2) Çalışma alanı araması + düzenle/Ctrl+S ile kaydet (gerçek dosya sistemi), (3) Snippet içe aktarma (geçerli / bozuk / >256 KB), kaydetme (diske yazılır), dışa aktarma (içerik aynı).
 // Çalıştırma: npm run build && npm run e2e:live      (yerel; CI'da çalışmaz: ekran/Electron gerekir)
 // Gizlilik ve güvenlik: geçici kullanıcı profili ve geçici klasörler (gerçek veriye dokunmaz); yalnız 127.0.0.1'e bağlanır; dışarı ağ isteği yok;
 // iş bitince kendi başlattığı süreçleri (sunucu, uygulama) kapatır ve geçici dosyaları siler. Yeni bağımlılık yok (ws ve electron zaten var).
@@ -46,6 +46,18 @@ function serveDist() {
   return new Promise((resolve, reject) => { srv.once('error', reject); srv.listen(5173, '127.0.0.1', () => resolve(srv)); });
 }
 
+/** Koşul sağlanana dek (en çok `ms`) 250 ms aralıkla bekler; sabit sleep yerine kullanılır (yük altında kararsızlığı önler). */
+const waitFor = async (fn, ms = 8000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch { /* henüz hazır değil */ } await sleep(250); } return false; };
+
+/** "Bu klasöre güveniyor musun?" penceresini bekler ve KISITLI modu seçer (kalıcı güven verilmez); pencerenin kapandığını doğrular.
+ *  Sabit bekleme yetmez: pencere geç çıkarsa tıklama boşa gider ve sonraki tüm girdileri yutar (gerçek uygulamada görülen kararsızlık). */
+async function dismissTrust(app) {
+  const open = () => app.ev(`[...document.querySelectorAll('[role=dialog],[role=alertdialog]')].some((d) => /güveniyor musun/i.test(d.innerText))`);
+  if (!(await waitFor(open, 10000))) return true; // pencere hiç çıkmadıysa (güven önceden verilmiş) sorun yok
+  for (let i = 0; i < 3 && (await open()); i++) { await app.click('Kısıtlı modda aç\nGüvenli'); await waitFor(async () => !(await open()), 4000); }
+  return !(await open());
+}
+
 /** Geçici klasörü siler; kapanan Electron tutamaçlarını bırakana dek kısa süre yeniden dener. */
 const rmTmp = (p) => { try { fs.rmSync(p, { recursive: true, force: true, maxRetries: 8, retryDelay: 400 }); } catch { /* sonraki temizlikte silinir */ } };
 
@@ -85,9 +97,14 @@ async function launch(recent = []) {
     const pos = await call(`function (txt) { const e = [...document.querySelectorAll('button,[role=button],[role=treeitem],div,span')].find((x) => x.children.length < 4 && !x.disabled && ((x.innerText || '').trim() === txt || x.getAttribute('aria-label') === txt || x.title === txt)); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; }`, txt);
     if (!pos) return false; await realClick(pos.x, pos.y); return true;
   };
+  /** Metni İÇEREN en küçük (yaprağa en yakın) görünür öğeye gerçek fare ile tıklar; argüman koda gömülmez. */
+  const clickContaining = async (txt) => {
+    const pos = await call(`function (txt) { let best = null; for (const e of document.querySelectorAll('div,span,button,li,[role=treeitem]')) { const t = (e.innerText || ''); if (!t.includes(txt)) continue; const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue; if (!best || t.length < best.t) best = { t: t.length, x: Math.round(r.x + Math.min(r.width / 2, 120)), y: Math.round(r.y + r.height / 2) }; } return best ? { x: best.x, y: best.y } : null; }`, txt);
+    if (!pos) return false; await realClick(pos.x, pos.y); return true;
+  };
   const key = async (k, mods = 0, code = k) => { for (const type of ['rawKeyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, modifiers: mods, key: k, code, windowsVirtualKeyCode: k.length === 1 ? k.toUpperCase().charCodeAt(0) : 13 }); };
   await send('Page.enable'); await send('Runtime.enable'); await send('DOM.enable');
-  return { send, ev, click, key, profile, close: async () => { try { ws.close(); } catch { /* kapalı */ } await close(); } };
+  return { send, ev, click, clickContaining, key, profile, close: async () => { try { ws.close(); } catch { /* kapalı */ } await close(); } };
 }
 
 async function markdownExport() {
@@ -101,7 +118,7 @@ async function markdownExport() {
     await sleep(4000);
     await app.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dl });
     ok(await app.click(dir), 'son açılanlardan klasör açıldı'); await sleep(2500);
-    await app.click('Kısıtlı modda aç\nGüvenli'); await sleep(1500); // kalıcı güven vermez
+    ok(await dismissTrust(app), 'güven penceresi kısıtlı modla kapatıldı (kalıcı güven verilmedi)');
     ok(await app.click('notes.md'), 'dosya açıldı'); await sleep(2500);
     ok(await app.click('HTML önizleme'), 'önizleme açıldı'); await sleep(3000);
     ok(await app.ev(`document.body.innerText.includes('Merhaba dünya')`), 'önizleme içeriği çizildi');
@@ -115,6 +132,46 @@ async function markdownExport() {
     ok(/Content-Security-Policy" content="default-src 'none'/.test(h), "sayfada CSP default-src 'none'");
     ok((await app.ev('String(window.__pwned)')) === 'undefined', 'uygulamada betik çalışmadı');
   } finally { await app.close(); rmTmp(wsDir); rmTmp(dl); rmTmp(app.profile); }
+}
+
+async function searchAndSave() {
+  console.log('\n== Çalışma alanı araması ve düzenle-kaydet ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-ws-'));
+  const file = path.join(wsDir, 'notes.md');
+  fs.writeFileSync(file, 'ilk satir\nsaman needle burada\n');
+  fs.writeFileSync(path.join(wsDir, 'baska.txt'), 'bunda aranan kelime yok\n');
+  const app = await launch([wsDir]);
+  try {
+    await sleep(4000);
+    await app.click(path.basename(wsDir)); await sleep(2500);
+    ok(await dismissTrust(app), 'güven penceresi kısıtlı modla kapatıldı (kalıcı güven verilmedi)');
+    await app.key('f', 10, 'KeyF'); await sleep(1200); // Ctrl+Shift+F
+    await app.send('Input.insertText', { text: 'needle' }); await app.key('Enter');
+    await waitFor(() => app.ev(`document.body.innerText.includes('saman needle burada')`));
+    const txt = await app.ev('document.body.innerText');
+    ok(/saman needle burada/.test(txt), 'aramada eşleşen satır görünür (gerçek dosya sistemi IPC)');
+    ok(!/bunda aranan kelime yok/.test(txt), 'eşleşmeyen dosyanın satırı sonuçta yok');
+    ok(await app.clickContaining('saman needle burada'), 'sonuca tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('.monaco-editor .view-lines')`), 12000), 'editör (Monaco) açıldı');
+    await waitFor(() => app.ev(`document.querySelector('.monaco-editor .view-lines').innerText.includes('needle')`), 8000);
+    ok(await app.ev(`document.body.innerText.includes('notes.md')`), 'sekme/ad görünür');
+    const ed = await app.ev(`(()=>{const e=document.querySelector('.monaco-editor .view-lines');if(!e)return null;const r=e.getBoundingClientRect();return {x:Math.round(r.x+40),y:Math.round(r.y+8)}})()`);
+    ok(!!ed, 'editör satır alanı bulundu');
+    if (ed) for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: ed.x, y: ed.y, button: 'left', clickCount: 1 }); // odak editöre
+    await sleep(400);
+    await app.key('End', 2, 'End'); await sleep(300); // Ctrl+End
+    await app.send('Input.insertText', { text: ' EKLENDI' }); await sleep(600);
+    await app.key('s', 2, 'KeyS'); // Ctrl+S
+    await waitFor(() => /EKLENDI/.test(fs.readFileSync(file, 'utf8')), 8000);
+    const disk = fs.readFileSync(file, 'utf8');
+    if (!/EKLENDI/.test(disk)) { // teşhis: neden kaydedilmedi?
+      console.log('  teşhis editör:', JSON.stringify(await app.ev(`(document.querySelector('.monaco-editor .view-lines')||{}).innerText`)));
+      console.log('  teşhis odak:', await app.ev(`document.activeElement ? document.activeElement.tagName + '.' + String(document.activeElement.className).slice(0, 40) : '-'`));
+      console.log('  teşhis diyalog:', JSON.stringify(await app.ev(`[...document.querySelectorAll('[role=dialog],[role=alertdialog]')].map((d) => d.innerText.slice(0, 120))`)));
+      console.log('  teşhis sekme değişti işareti:', await app.ev(`/●|Kaydedilmedi|unsaved/i.test(document.body.innerText)`));
+    }
+    ok(/EKLENDI/.test(disk) && /ilk satir/.test(disk), 'Ctrl+S düzenlemeyi diske yazdı, özgün içerik korundu', JSON.stringify(disk));
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
 async function snippets() {
@@ -135,9 +192,14 @@ async function snippets() {
   try {
     await app.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dl });
     await sleep(3500);
-    await app.key('p', 2, 'KeyP'); await sleep(800);
-    await app.send('Input.insertText', { text: '>Snippet ekle' }); await sleep(800); await app.key('Enter'); await sleep(2000);
-    ok(await app.ev(`!!document.querySelector('[role=dialog][aria-label="Snippet\\'ler"]')`), 'düzenleyici komut paletinden açıldı');
+    const dlgOpen = () => app.ev(`!!document.querySelector('[role=dialog][aria-label="Snippet\\'ler"]')`);
+    for (let deneme = 0; deneme < 2 && !(await dlgOpen()); deneme++) {
+      await app.key('p', 2, 'KeyP'); await sleep(800);
+      await app.send('Input.insertText', { text: '>Snippet ekle' }); await sleep(800); await app.key('Enter');
+      await waitFor(dlgOpen, 5000);
+      if (!(await dlgOpen())) await app.key('Escape');
+    }
+    ok(await dlgOpen(), 'düzenleyici komut paletinden açıldı');
     await upload(good);
     ok(/Dosya yüklendi/.test(await status()) && (await area()) === goodTxt, 'geçerli dosya içe aktarıldı', await status());
     ok(await app.click('Kaydet'), 'Kaydet tıklandı'); await sleep(1500);
@@ -155,8 +217,8 @@ async function snippets() {
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error('127.0.0.1:5173 dolu (geliştirme sunucusu açık olabilir); kapatıp yeniden dene'); process.exit(1); });
-  const only = process.env.E2E_ONLY; // 'md' | 'snippets': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'snippets') await snippets(); }
+  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

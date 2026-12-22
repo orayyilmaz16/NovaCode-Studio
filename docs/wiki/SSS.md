@@ -24,6 +24,10 @@
 
 **Uygulama çöktü, ne yapmalıyım?** Ayarlar → Hakkında → Çökme günlüğü'nden kaydı kopyala ve bir [issue](https://github.com/orayyilmaz16/NovaCode-Studio/issues) içine ekle. Kayıt yalnız cihazında durur; yollar dosya adına indirilir, kişisel veri içermez. İstemezsen paylaşma, "Günlüğü sil" ile silebilirsin.
 
+## Ayrıca bak
+
+[Kurulum](Kurulum) · [Kısayollar](Kisayollar) · [Editör ve Gezgin](Editor-ve-Gezgin)
+
 <!-- vault:lang:start -->
 ---
 🌐 [English](FAQ)

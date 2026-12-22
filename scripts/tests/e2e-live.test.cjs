@@ -13,6 +13,7 @@ ok(/distTable\(\)/.test(src) && /table\.get\(/.test(src) && !/path\.join\(DIST, 
 ok(/callFunctionOn/.test(src) && !/\$\{JSON\.stringify\(txt\)\}/.test(src), 'sayfaya argümanlar koda gömülmeden geçer (CodeQL bad-code-sanitization)');
 ok(/mkdtempSync\(path\.join\(os\.tmpdir\(\)/.test(src) && /--user-data-dir=/.test(src), 'yalıtılmış geçici profil kullanılır (gerçek kullanıcı verisine dokunmaz)');
 ok(!/https?:\/\/(?!127\.0\.0\.1|localhost)/.test(src.replace(/https:\/\/example\.com\/x/g, '')), 'dış ağ adresi yok (yalnız yerel)');
+ok(/ok\(await dismissTrust\(app\)/.test(src) && /waitFor/.test(src), 'güven penceresi sabit bekleme yerine beklenerek kapatılır (kararsızlık kök nedeni)');
 ok(/Kısıtlı modda aç/.test(src) && !/click\('Güven'\)/.test(src), 'çalışma alanı güveni verilmez (kısıtlı mod seçilir)');
 ok(/taskkill/.test(src) && /rmTmp\(app\.profile\)/.test(src) && /srv\.close\(\)/.test(src), 'kendi başlattığı süreçleri kapatır, geçici dosyaları siler');
 ok(!/dotenv|\.env['"`]|token|password|secret/i.test(src), 'betikte gizli bilgi anahtar sözcüğü yok');

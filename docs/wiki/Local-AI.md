@@ -32,6 +32,10 @@ Uses local Whisper (whisper.cpp); the app starts and stops the server. A `ggml-*
 - **Agent forgets context:** raise `OLLAMA_CONTEXT_LENGTH` as above.
 - More in the [FAQ](FAQ).
 
+## See also
+
+[AI Assistant](AI-Assistant) · [Privacy and Security](Privacy-and-Security) · [Installation](Installation)
+
 <!-- vault:lang:start -->
 ---
 🌐 [Türkçe](Yerel-Yapay-Zeka)

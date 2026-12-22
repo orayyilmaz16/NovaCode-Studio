@@ -38,6 +38,10 @@ Depoya tıklayınca klonlanmaz: sağ panel depo görünümüne geçer; son commi
 
 Depo görünümünde bir dosyaya tıklayınca GitHub'a yönlendirmez: dosya sağdaki görüntüleyicide salt okunur sekme olarak açılır (en çok 1 MB, ikili dosyalar gösterilmez). Düzenlemek için "Klonla ve aç" kullan.
 
+## Ayrıca bak
+
+[Editör ve Gezgin](Editor-ve-Gezgin) · [Gizlilik ve Güvenlik](Gizlilik-ve-Guvenlik) · [Kısayollar](Kisayollar)
+
 <!-- vault:lang:start -->
 ---
 🌐 [English](Git-and-GitHub)

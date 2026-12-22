@@ -11,6 +11,8 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261222-074120-wiki-ayrica-bak-56c9|22.12.2026 · wiki-ayrica-bak]] → [[wiki]]
+- [[20261222-073836-e2e-live-arama-kaydet-2e19|22.12.2026 · e2e-live-arama-kaydet]] → [[qa-automation]]
 - [[20261222-072139-plist-yama-3ea5|22.12.2026 · plist-yama]] → [[docs/brain/actions/audit|audit]]
 - [[20261221-200605-release-provenans-dogrulandi-92f4|21.12.2026 · release-provenans-dogrulandi]] → [[docs/brain/actions/audit|audit]]
 - [[20261221-200122-md-koruma-ve-baglanti-0f0c|21.12.2026 · md-koruma-ve-baglanti]] → [[obsidian]]
@@ -39,8 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261221-144040-palet-son-komutlar-0114|21.12.2026 · palet-son-komutlar]] → [[search-palette]]
 - [[20261221-143523-todo-ara-4dfb|21.12.2026 · todo-ara]] → [[search-palette]]
 - [[20261221-142908-app-panel-durumu-484f|21.12.2026 · app-panel-durumu]] → [[performance]]
-- [[20261221-142029-kasa-baginti-komsu-d134|21.12.2026 · kasa-baginti-komsu]] → [[obsidian]]
-- [[20261221-123940-ssh2-v2-78a8|21.12.2026 · ssh2-v2]] → [[remote-ssh]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]
 - [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]] → [[doc-sync]]

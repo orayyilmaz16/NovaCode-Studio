@@ -40,6 +40,10 @@ Açığı herkese açık issue'da yazma; depodaki `SECURITY.md` kanalını kulla
 ## SSH port tüneli
 "Tünel" satırı, bağlı SSH sunucundaki bir portu bu bilgisayarda yalnız `127.0.0.1` üzerinden açar (yerel ağa açılmaz). Trafik yalnız kendi SSH oturumundan geçer; hiçbir şey saklanmaz, 3. tarafa ya da yurt dışına gitmez.
 
+## Ayrıca bak
+
+[Yapay Zekâ Asistanı](Yapay-Zeka-Asistani) · [Yerel Yapay Zekâ](Yerel-Yapay-Zeka) · [Sık Sorulan Sorular](SSS)
+
 <!-- vault:lang:start -->
 ---
 🌐 [English](Privacy-and-Security)
