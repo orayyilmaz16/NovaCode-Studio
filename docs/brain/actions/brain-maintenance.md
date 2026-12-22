@@ -31,6 +31,9 @@ Baştaki alanlar: `action`, `purpose`, `reads`, `writes`, `triggers`. Gövde: ö
 ## Kontrol
 `npm run brain:check` — hata varsa düzelt; `npm run brain` — [[STATE]]'i yeniden üret.
 
+## Pano üretimi (22.12.2026)
+`docs/brain/PANO.md` kasa üreticisinin (`scripts/vault.mjs`) ürünüdür: elle yazılmaz, `npm run brain` yeniler; `brain.mjs` denetimi `.base`/`.canvas` hedefli bağları md olmayan ek sayar.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

@@ -26,6 +26,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const MAP_FILE = "docs/brain/MAP.md";
 export const CODE_MAP_FILE = "docs/brain/KOD-HARITASI.md";
 export const RELEASE_MAP_FILE = "docs/brain/SURUM-HARITASI.md";
+export const PANO_FILE = "docs/brain/PANO.md";
 export const CANVAS_FILE = "docs/brain/MAP.canvas";
 export const CODE_CANVAS_FILE = "docs/brain/KOD.canvas";
 /** Üretilen tema tuvalleri: dosya → [üretici adı, MAP.md'deki açıklama]. Hepsi anlam değişmedikçe yeniden yazılmaz. */
@@ -199,7 +200,40 @@ ${order.map((o) => `      - ${o}`).join("\n")}
       - property: ${sortProp}
         direction: ${dir}
 `;
+/** Çok görünümlü Base: görünüm başına süzgeç ve gruplama (tek dosyada tüm tablolar; gömülü ya da sekmeyle gezilir). */
+const VIEW = (name, filter, order, sort, dir = "ASC", { type = "table", groupBy = null, groupDir = "ASC" } = {}) => `  - type: ${type}
+    name: ${name}
+    filters:
+      and:
+        - ${filter}
+    order:
+${order.map((o) => `      - ${o}`).join("\n")}
+${groupBy ? `    groupBy:
+      property: ${groupBy}
+      direction: ${groupDir}
+` : ""}    sort:
+      - property: ${sort}
+        direction: ${dir}
+`;
+export const KASA_BASE = `filters:
+  and:
+    - file.ext == "md"
+    - file.basename != "README"
+views:
+${[
+  VIEW("Aksiyonlar", 'file.inFolder("docs/brain/actions")', ["file.name", "purpose", "triggers", "writes", "file.mtime"], "file.name"),
+  VIEW("Aksiyon kartları", 'file.inFolder("docs/brain/actions")', ["file.name", "purpose"], "file.name", "ASC", { type: "cards" }),
+  VIEW("Test kapsamı", 'file.inFolder("docs/brain/actions")', ["file.name", "enforcedBy", "watches", "file.mtime"], "file.name"),
+  VIEW("Ayrıntılar (üst aksiyona göre)", 'file.inFolder("docs/brain/details")', ["file.name", "purpose", "file.size", "file.mtime"], "file.name", "ASC", { groupBy: "parent" }),
+  VIEW("Karar arşivi (aya göre)", 'file.inFolder("docs/brain/decisions")', ["file.name", "file.size", "file.mtime"], "file.name", "DESC", { groupBy: "month", groupDir: "DESC" }),
+  VIEW("Wiki sayfaları", 'file.inFolder("docs/wiki")', ["file.name", "file.size", "file.mtime"], "file.mtime", "DESC"),
+  VIEW("Devir notları", 'file.inFolder("durum.d")', ["file.name", "file.ctime"], "file.ctime", "DESC"),
+  VIEW("Sürüm notu parçaları", 'file.inFolder("changelog.d")', ["file.name", "file.ctime"], "file.ctime", "DESC"),
+  VIEW("Bayat notlar (en eski üstte)", 'file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")', ["file.name", "type", "file.mtime", "file.size"], "file.mtime"),
+  VIEW("Bakım (büyükten küçüğe)", 'file.inFolder("docs/brain")', ["file.name", "type", "file.size", "file.mtime"], "file.size", "DESC"),
+].join("")}`;
 export const SEED_FILES = {
+  [`${BASES_DIR}/Kasa.base`]: KASA_BASE,
   [`${BASES_DIR}/Aksiyonlar.base`]: BASE('file.inFolder("docs/brain/actions")', "Aksiyonlar", ["file.name", "purpose", "triggers", "reads", "writes", "watches", "enforcedBy", "file.mtime"], "file.name", "ASC"),
   [`${BASES_DIR}/Test-kapsami.base`]: BASE('file.inFolder("docs/brain/actions")', "Test kapsamı (aksiyon → denetleyen test, izlenen kod)", ["file.name", "enforcedBy", "watches", "file.mtime"], "file.name", "ASC"),
   [`${BASES_DIR}/Bayat-notlar.base`]: BASE('file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")', "Bayat notlar (en uzun süredir değişmeyen üstte; haftalık bekçi raporuyla birlikte bak)", ["file.name", "type", "file.mtime", "file.size"], "file.mtime", "ASC"),
@@ -297,7 +331,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   }
 
   const newMd = [...writes.keys()].filter((f) => f.endsWith(".md"));
-  const all = [...new Set([...files, MAP_FILE, CODE_MAP_FILE, RELEASE_MAP_FILE, ...newMd])].sort();
+  const all = [...new Set([...files, MAP_FILE, CODE_MAP_FILE, RELEASE_MAP_FILE, PANO_FILE, ...newMd])].sort();
   const wl = linker(all);
   const byName = nameResolver(all);
 
@@ -581,7 +615,8 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     archives.length ? `- **Karar arşivi:** ${join2(archives.map((f) => wl(f)))}` : null,
     templates.length ? `- **Şablonlar:** ${join2(templates.map((f) => wl(f)))}` : null,
     inbox.length ? `- **Gelen kutusu:** ${join2(inbox.map((f) => wl(f)))}` : null,
-    `- **Tablolar (Bases):** \`${BASES_DIR}/\` (aksiyonlar, test kapsamı, bakım, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları)`,
+    `- **Pano:** ${L(PANO_FILE, "PANO") ?? "PANO"} (tüm Bases tabloları tek notta gömülü ve canlı; tuvaller; ajan okuma sırası)`,
+    `- **Tablolar (Bases):** \`${BASES_DIR}/\` (çok görünümlü [[Kasa.base|Kasa]] + aksiyonlar, test kapsamı, bakım, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları)`,
     `- **Tuval:** \`${CANVAS_FILE}\` (katmanlar ve akış, tek bakışta)`,
     `- **Kod tuvali:** \`${CODE_CANVAS_FILE}\` (arayüz → köprü → ana süreç modülleri; her alanı izleyen aksiyonlar, \`watches\` ön yazısından üretilir)`,
     ...Object.entries(THEME_CANVASES).map(([f, [, d]]) => `- **${f.split("/").pop().replace(".canvas", "")} tuvali:** \`${f}\` (${d})`),
@@ -629,6 +664,17 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     let old = null;
     try { old = exists(file) ? JSON.stringify(JSON.parse(read(file))) : null; } catch { /* bozuk: yeniden yazılır */ }
     if (old !== JSON.stringify(cv)) writes.set(file, JSON.stringify(cv, null, "\t") + "\n");
+  }
+
+  // ---- kasa panosu: tüm Bases tabloları tek notta gömülü (canlı), tuvaller ve ajan okuma sırası; MAP'ten bağlanır
+  {
+    let bases = [];
+    try { bases = readdirSync(join(root, BASES_DIR)).filter((f) => f.endsWith(".base")); } catch { /* klasör henüz yok */ }
+    for (const f of Object.keys(SEED_FILES)) if (f.startsWith(`${BASES_DIR}/`) && f.endsWith(".base")) bases.push(f.slice(BASES_DIR.length + 1));
+    const canvases = [CANVAS_FILE, CODE_CANVAS_FILE, ...Object.keys(THEME_CANVASES)].filter((f) => f === CANVAS_FILE || f === CODE_CANVAS_FILE || exists(f) || writes.has(f));
+    const text = buildPano({ wl, has: (f) => all.includes(f), actions, bases: [...new Set(bases)], canvases, themes: THEME_CANVASES });
+    const old = exists(PANO_FILE) ? read(PANO_FILE) : "";
+    if (toLf(old) !== text) writes.set(PANO_FILE, back(text, old ? NL(old) : "\n"));
   }
 
   // ---- grafik görünümü (yönetilen anahtarlar; geri kalan kullanıcı ayarı korunur)
@@ -823,6 +869,33 @@ export function testCoverage(root, actions) {
   return { total: tests.length, byTest, orphan: [...byTest].filter(([, v]) => !v.length).map(([t]) => t) };
 }
 
+const BASE_TITLES = { "Kasa.base": "Kasa: tüm görünümler tek dosyada (sekmelerle gez)", "Aksiyonlar.base": "Aksiyonlar", "Test-kapsami.base": "Test kapsamı: aksiyon → denetleyen test", "Bayat-notlar.base": "Bayat notlar", "Bakim.base": "Bakım: büyükten küçüğe", "Ayrintilar.base": "Ayrıntı notları", "Kararlar.base": "Karar arşivi", "Devir-notlari.base": "Devir notları", "Surum-parcalari.base": "Sürüm notu parçaları" };
+
+/** Kasa panosu (docs/brain/PANO.md): Bases tabloları gömülü, tuval bağlantıları ve ajan okuma sırası. Üretilir; elle yazılmaz. */
+export function buildPano({ wl, has, actions, bases, canvases, themes }) {
+  const L = (f, label) => (has(f) ? wl(f, label) : label);
+  const order = (b) => (b === "Kasa.base" ? "0" : "1") + b;
+  const sorted = [...bases].sort((a, b) => order(a).localeCompare(order(b)));
+  const baseTitle = (b) => BASE_TITLES[b] || b.replace(/\.base$/, "").replace(/-/g, " ");
+  const canvasDesc = (f) => (f === CANVAS_FILE ? "katmanlar ve akış, tek bakışta" : f === CODE_CANVAS_FILE ? "arayüz → köprü → ana süreç modülleri" : themes[f] ? themes[f][1] : "");
+  return [
+    "---", "tags: [harita]", "type: harita", "---", "# Kasa panosu", "",
+    `> \`scripts/vault.mjs\` üretir; **elle düzenleme**. Aşağıdaki tablolar Obsidian Bases ile **canlı** gömülüdür (not açıkken güncel kalır). Giriş: ${L(MAP_FILE, "MAP")} · ${L("docs/brain/BRAIN.md", "BRAIN")}.`, "",
+    `**${actions.length}** aksiyon · **${sorted.length}** tablo · **${canvases.length}** tuval.`, "",
+    "## Ajan için okuma sırası",
+    `1. ${L("docs/brain/BRAIN.md", "BRAIN")}: okuma sırası ve aksiyon listesi`,
+    `2. ${L(MAP_FILE, "MAP")}: kasanın girişi (türe göre katmanlar, açık işler)`,
+    `3. İlgili aksiyon notu (\`docs/brain/actions/\`): ön yazıdaki \`watches\` (izlenen kod) ve \`enforcedBy\` (koruyan test)`,
+    `4. ${L("AGENT.md", "AGENT")}: devir notu (Durum) · ${L("docs/brain/DECISIONS.md", "DECISIONS")}: karar günlüğü`,
+    "", "## Tablolar (canlı)", "",
+    ...sorted.flatMap((b) => [`### ${baseTitle(b)}`, `![[${b}]]`, ""]),
+    "## Tuvaller",
+    ...canvases.map((f) => `- [[${f.split("/").pop()}|${f.split("/").pop().replace(".canvas", "")}]]: ${canvasDesc(f)}`),
+    "", "## Grafik görünümü",
+    `Süzgeç görünümleri ve renk grupları ${L(MAP_FILE, "MAP")} içinde listelenir; okunabilirlik ayarları \`.obsidian/nova-graph-seed.json\` damgasıyla bir kez uygulanır.`,
+  ].join("\n") + "\n";
+}
+
 /** Test tuvali: özet + aksiyonlar (alfabetik, üç sütun) ve her birini koruyan testler. */
 export function buildTestCanvas({ wl, has, actions, testcov }) {
   const lk = (f, label) => (has(f) ? wl(f, label) : label);
@@ -1007,7 +1080,7 @@ export function verifiedAt(root, f) {
 
 export function health(root = ROOT, files = listNotes(root), now = new Date()) {
   const kb = (f) => Math.round(readFileSync(join(root, f)).length / 1024);
-  const generated = (f) => /^(CHANGELOG|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|KOD-HARITASI|SURUM-HARITASI))\.md$|^release-notes\/|^durum\.d\/|^changelog\.d\/|^docs\/brain\/decisions\//.test(f);
+  const generated = (f) => /^(CHANGELOG|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|PANO|KOD-HARITASI|SURUM-HARITASI))\.md$|^release-notes\/|^durum\.d\/|^changelog\.d\/|^docs\/brain\/decisions\//.test(f);
   const rows = files.filter((f) => !generated(f)).map((f) => ({ f, kb: kb(f) }));
   const split = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.splitKb);
   const near = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.warnKb && r.kb < HEALTH.splitKb);
@@ -1037,7 +1110,7 @@ export function linkHealth(root, files, { weakMax = 4, top = 8 } = {}) {
   const md = files.filter((f) => f.endsWith(".md"));
   const read = (f) => { try { return readFileSync(join(root, f), "utf8"); } catch { return ""; } };
   const g = buildGraph(md, read);
-  const skip = /^(CHANGELOG\.md|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|KOD-HARITASI|SURUM-HARITASI|DOCKER)\.md|release-notes\/|durum\.d\/|changelog\.d\/|docs\/brain\/decisions\/|docs\/brain\/sablonlar\/|docs\/wiki\/_)/;
+  const skip = /^(CHANGELOG\.md|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|PANO|KOD-HARITASI|SURUM-HARITASI|DOCKER)\.md|release-notes\/|durum\.d\/|changelog\.d\/|docs\/brain\/decisions\/|docs\/brain\/sablonlar\/|docs\/wiki\/_)/;
   const weak = md.filter((f) => !skip.test(f)).map((f) => ({ f, n: g.out.get(f).size + g.inn.get(f).size })).filter((x) => x.n <= weakMax)
     .sort((a, b) => a.n - b.n || a.f.localeCompare(b.f));
   const acts = actionMeta(root, files).map((a) => ({ name: a.name, watches: a.fm.watches || [], enforcedBy: a.fm.enforcedBy || [] }));

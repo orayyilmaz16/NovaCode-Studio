@@ -396,7 +396,7 @@
 | `scripts/autopilot-lib.mjs` | 278 |
 | `scripts/backfill-overlay.mjs` | 19 |
 | `scripts/boot-check.cjs` | 95 |
-| `scripts/brain.mjs` | 367 |
+| `scripts/brain.mjs` | 368 |
 | `scripts/changelog-add.mjs` | 24 |
 | `scripts/changelog-lib.mjs` | 75 |
 | `scripts/check-bundle.mjs` | 39 |
@@ -423,7 +423,7 @@
 | `scripts/not-dogrula.mjs` | 30 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
-| `scripts/obsidian-live.mjs` | 107 |
+| `scripts/obsidian-live.mjs` | 142 |
 | `scripts/open-items.mjs` | 123 |
 | `scripts/perf-bench.cjs` | 118 |
 | `scripts/pr-summary.mjs` | 88 |
@@ -446,7 +446,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 296 |
-| `scripts/vault.mjs` | 1193 |
+| `scripts/vault.mjs` | 1266 |
 | `scripts/watch-owner-check.mjs` | 62 |
 
 ### Testler
@@ -607,7 +607,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 461 |
+| `scripts/tests/vault.test.cjs` | 469 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
@@ -937,6 +937,7 @@
 | [[MIMARI]] | `docs/brain/MIMARI.md` | Mimari genel bakış |
 | [[Gelen-kutusu]] | `docs/brain/notlar/Gelen-kutusu.md` | Gelen kutusu |
 | [[ONBOARDING]] | `docs/brain/ONBOARDING.md` | Yeni katkıcı rehberi |
+| [[PANO]] | `docs/brain/PANO.md` | Kasa panosu |
 | [[PROJECT]] | `docs/brain/PROJECT.md` | Proje: NovaCode Studio |
 | [[CHARTERS]] | `docs/brain/qa/CHARTERS.md` | Keşif test oturumları (charter) |
 | [[QA]] | `docs/brain/qa/QA.md` | QA altyapısı |

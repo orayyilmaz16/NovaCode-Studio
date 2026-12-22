@@ -12,7 +12,7 @@ import { createHash } from "node:crypto";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const GENERATED = /^(docs\/brain\/(LOG|STATE|MAP|AUDIT|DOCKER|KOD-HARITASI|SURUM-HARITASI)\.md|docs\/brain\/MAP\.canvas|durum\.d\/README\.md|changelog\.d\/README\.md|\.obsidian\/graph\.json|docs\/brain\/audit-baseline\.json)$/;
+export const GENERATED = /^(docs\/brain\/(LOG|STATE|MAP|AUDIT|DOCKER|KOD-HARITASI|SURUM-HARITASI|PANO)\.md|docs\/brain\/MAP\.canvas|durum\.d\/README\.md|changelog\.d\/README\.md|\.obsidian\/graph\.json|docs\/brain\/audit-baseline\.json)$/;
 export const VAULT_DOC = /^(docs\/(brain|wiki)\/.+\.md|durum\.d\/.+\.md|changelog\.d\/.+\.md|AGENT\.md|CLAUDE\.md|README\.md|SECURITY\.md)$/;
 export const STALE_BLOCK = /^üretilen bağlantı bloğu eski/;
 const BLOCK_MARK = "<!-- vault:";

@@ -1,0 +1,134 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.basename != "README"
+views:
+  - type: table
+    name: Aksiyonlar
+    filters:
+      and:
+        - file.inFolder("docs/brain/actions")
+    order:
+      - file.name
+      - purpose
+      - triggers
+      - writes
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: Aksiyon kartları
+    filters:
+      and:
+        - file.inFolder("docs/brain/actions")
+    order:
+      - file.name
+      - purpose
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Test kapsamı
+    filters:
+      and:
+        - file.inFolder("docs/brain/actions")
+    order:
+      - file.name
+      - enforcedBy
+      - watches
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Ayrıntılar (üst aksiyona göre)
+    filters:
+      and:
+        - file.inFolder("docs/brain/details")
+    order:
+      - file.name
+      - purpose
+      - file.size
+      - file.mtime
+    groupBy:
+      property: parent
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Karar arşivi (aya göre)
+    filters:
+      and:
+        - file.inFolder("docs/brain/decisions")
+    order:
+      - file.name
+      - file.size
+      - file.mtime
+    groupBy:
+      property: month
+      direction: DESC
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Wiki sayfaları
+    filters:
+      and:
+        - file.inFolder("docs/wiki")
+    order:
+      - file.name
+      - file.size
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Devir notları
+    filters:
+      and:
+        - file.inFolder("durum.d")
+    order:
+      - file.name
+      - file.ctime
+    sort:
+      - property: file.ctime
+        direction: DESC
+  - type: table
+    name: Sürüm notu parçaları
+    filters:
+      and:
+        - file.inFolder("changelog.d")
+    order:
+      - file.name
+      - file.ctime
+    sort:
+      - property: file.ctime
+        direction: DESC
+  - type: table
+    name: Bayat notlar (en eski üstte)
+    filters:
+      and:
+        - file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")
+    order:
+      - file.name
+      - type
+      - file.mtime
+      - file.size
+    sort:
+      - property: file.mtime
+        direction: ASC
+  - type: table
+    name: Bakım (büyükten küçüğe)
+    filters:
+      and:
+        - file.inFolder("docs/brain")
+    order:
+      - file.name
+      - type
+      - file.size
+      - file.mtime
+    sort:
+      - property: file.size
+        direction: DESC
