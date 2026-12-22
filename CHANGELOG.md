@@ -6,6 +6,68 @@
 
 ### en
 
+## 1.34.0 - 22.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Gezgin: Çoğalt:** sağ tık menüsünden dosya ya da klasör aynı yerde "ad copy.uzantı" olarak kopyalanır (var olan ezilmez, yalnız çalışma klasörü içinde).
+- **Gezgin: Kopyala, Kes, Yapıştır:** sağ tık menüsü ve Ctrl+C / Ctrl+X / Ctrl+V ile dosya ve klasörleri kopyala ya da taşı (uygulama içi pano, çalışma klasörü içinde, var olanı ezmez).
+- **Gezgin: Ctrl ile sürükle kopyala:** Ctrl (macOS'ta Option) basılıyken sürükleyip bırakmak dosya ya da klasörü taşımak yerine kopyalar.
+- **Gezgin: Geri al:** Ctrl+Z ya da menüden son taşıma, yeniden adlandırma ve kopyalama geri alınır (kopya çöp kutusuna gider, kalıcı silme yok).
+- **Gezgin: çoklu seçim:** Ctrl+tık, Shift+tık ve Ctrl+A ile birden fazla öğe seç; kopyala, kes, yapıştır, sürükle ve sil toplu çalışır (silme tek onayla çöp kutusuna).
+- **Gezgin:** sağ tık menüsünde Özellikler (boyut, tarih, öğe sayısı), Adı kopyala ve çoklu seçimde Yolları kopyala; Alt+Enter ve Shift+Alt+C kısayolları.
+
+#### İyileştirmeler
+- **Gezgin:** Geri al artık yeni dosya/klasör oluşturmayı da kapsar (var olan dosya asla çöpe gitmez); Shift+ok ve Ctrl+Boşluk ile klavyeyle çoklu seçim, seçim sayısı ekran okuyucuya duyurulur.
+
+#### Belgeler
+- **Uçtan uca sınama:** e2e:live artık çalışma alanı araması ve düzenle/kaydet akışını da sürüyor (29 denetim); güven penceresi zamanlaması kaynaklı kararsızlık giderildi.
+- **Proje beyni:** aksiyon-test kapsamını gösteren TEST tuvali, grafik okunabilirlik ayarları (bir kerelik), yeni renk grupları ve görünümler.
+- **Proje beyni panosu:** Obsidian'da tüm tablolar (aksiyonlar, test kapsamı, bakım, karar arşivi vb.) tek `PANO` notunda canlı gömülü; tek dosyada 10 görünümlü `Kasa.base` ve ajan okuma sırası eklendi.
+- **Rapor merkezi:** rapor üreten 6 araç tek notta (`RAPORLAR`) ve grafik tuvalinde (`RAPOR.canvas`) bağlandı.
+- **Kasa sağlık skoru ve özellik şeması:** AUDIT'te 0-100 sağlık skoru, Obsidian Özellikler türleri ve okunabilirlik CSS parçası eklendi; denetim kabul listesi kurucu onayına geçti.
+- **Yayın imzası doğrulama:** yayın sonrası imzaları sınayan iş eklendi (sürümü engellemez).
+- **Kod düzeni:** App.tsx'ten kabuk dinleyicileri (Zen, tam ekran, yoğunluk, Esc) ayrı modüle taşındı; davranış değişmedi.
+- **Kasa düzeni:** Obsidian aksiyon notu ayrıntı notuna bölündü, PR şablonu aksiyonlara bağlandı, tamamlanan açık işler kapatıldı.
+- **Kasa şablonları ve tuvaller:** şablonlar tamamlandı (devir notu, sürüm parçası), tuvallere gezinti kutusu ve kenar renkleri, grafik görünümlerine yeni süzgeçler eklendi; etkinlik çubuğu ayrı bileşene taşındı.
+- **App.tsx bölmesi:** panel eylemleri ayrı kancaya taşındı, App.tsx için boyut bütçesi testi eklendi.
+- **App.tsx bölmesi:** dosya işlemleri ayrı kancaya taşındı, bütçe 2300 satıra çekildi.
+- **App.tsx bölmesi:** çalışma alanı açma ayrı kancaya taşındı, bütçe 2200 satıra çekildi.
+- **e2e:** gezgin Kopyala/Kes/Yapıştır/Çoğalt ve Ctrl+sürükle için gerçek arayüz senaryosu eklendi.
+- **App.tsx bölmesi tamamlandı:** kaydetme ve otomatik kayıt ayrı kancaya taşındı; App.tsx 2511 satırdan ~2100'e indi.
+- **Testler:** vault hız eşiği yük dalgalanmasına dayanır, e2e gezgin senaryosu menü animasyonuna karşı sağlamlaştırıldı (4 ardışık koşu 28/28).
+- **App.tsx bölmesi:** bölme ve sekme grubu eylemleri ayrı kancaya taşındı; App.tsx ~2050 satıra indi.
+
+### English
+#### New features
+- **Explorer: Duplicate:** right-click to copy a file or folder next to the original as "name copy.ext" (never overwrites, workspace only).
+- **Explorer: Copy, Cut, Paste:** copy or move files and folders from the context menu or Ctrl+C / Ctrl+X / Ctrl+V (in-app clipboard, workspace only, never overwrites).
+- **Explorer: Ctrl-drag to copy:** holding Ctrl (Option on macOS) while dragging copies the file or folder instead of moving it.
+- **Explorer: Undo:** Ctrl+Z or the menu undoes the last move, rename and copy (a copy goes to the trash, never permanently deleted).
+- **Explorer: multi-select:** pick several items with Ctrl+click, Shift+click and Ctrl+A; copy, cut, paste, drag and delete work in bulk (delete asks once and uses the trash).
+- **Explorer:** context menu gains Properties (size, date, item count), Copy name and, for multi-select, Copy paths; Alt+Enter and Shift+Alt+C shortcuts.
+
+#### Improvements
+- **Explorer:** Undo now also covers creating new files/folders (an existing file never goes to the trash); keyboard multi-select with Shift+arrows and Ctrl+Space, selection count announced to screen readers.
+
+#### Documentation
+- **End-to-end check:** e2e:live now also drives workspace search and the edit/save flow (29 checks); a trust-dialog timing flake is fixed.
+- **Project brain:** a TEST canvas showing action-to-test coverage, one-time graph readability settings, new colour groups and views.
+- **Project brain dashboard:** all Obsidian tables (actions, test coverage, upkeep, decision archive, etc.) are embedded live in one `PANO` note; added a 10-view `Kasa.base` and an agent reading order.
+- **Report hub:** the 6 report-producing tools are linked in one note (`RAPORLAR`) and a graph canvas (`RAPOR.canvas`).
+- **Vault health score and property schema:** a 0-100 health score in AUDIT, Obsidian property types and a readability CSS snippet were added; the audit accept list moved to founder approval.
+- **Release signature check:** a post-release signature verification job was added (never blocks a release).
+- **Code layout:** shell listeners (Zen, fullscreen, density, Esc) moved out of App.tsx into their own module; behavior is unchanged.
+- **Vault layout:** the Obsidian action note was split into a detail note, the PR template was linked from actions, and completed open items were closed.
+- **Vault templates and canvases:** templates completed (handoff note, release fragment), canvases got a navigation box and edge colors, the graph got new filters; the activity bar moved to its own component.
+- **App.tsx split:** panel actions moved into their own hook; added a size-budget test for App.tsx.
+- **App.tsx split:** file operations moved into their own hook; budget lowered to 2300 lines.
+- **App.tsx split:** workspace opening moved into its own hook; budget lowered to 2200 lines.
+- **e2e:** added a real-UI scenario for explorer copy/cut/paste/duplicate and Ctrl-drag.
+- **App.tsx split complete:** saving and auto-save moved into their own hook; App.tsx went from 2511 to about 2100 lines.
+- **Tests:** vault speed threshold tolerates load spikes; the explorer e2e scenario is hardened against menu animation (4 consecutive runs 28/28).
+- **App.tsx split:** split-view and tab-group actions moved into their own hook; App.tsx is down to about 2050 lines.
+
 ## 1.33.3 - 22.12.2026
 <!-- level: patch -->
 ### Türkçe
