@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 20:30 · auto/kaydetme-kancasi
+<!-- sig:c2NyaXB0cy90ZXN0cy9hcHAtc2l6ZS50ZXN0LmNq -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/performance|performance]]
+- Kod (5): `scripts/tests/app-size.test.cjs`, `scripts/tests/file-tree-utils.test.cjs`, `scripts/tests/smart-welcome.test.cjs`, `src/App.tsx`, `src/services/useSaveFile.ts`
+- Belge (12): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/performance.md`, `docs/brain/actions/ui-design.md`, `docs/brain/decisions/karar-2026-12.md` … (+4)
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 20:24 · auto/gezgin-geri-al
 <!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc2NyaXB0cy90 -->
 - Alan: [[actions/qa-automation|qa-automation]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/explorer|explorer]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/audit|audit]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
 - Kod (8): `scripts/audit-scan.mjs`, `scripts/doc-sync.mjs`, `scripts/sync-main.mjs`, `scripts/tests/sync-main.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `scripts/draft-notes.mjs`, `scripts/tests/draft-notes.test.cjs`
 - Belge (46): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md`, `docs/brain/actions/autopilot.md` … (+38)
-- Durum: ✓ belgelendi
-
-## 12.12.2026 13:11 · auto/20261211-084744
-<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1zZXJ2ZXIuY2pzLHNj -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/audit|audit]], [[actions/testing|testing]]
-- Kod (9): `electron/mcp/mcp-server.cjs`, `scripts/audit-scan.mjs`, `scripts/run-tests.mjs`, `scripts/tests/mcp.test.cjs`, `scripts/tests/run-tests.test.cjs`, `scripts/tests/testrun.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `src/services/palettes.ts`
-- Belge (47): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/autopilot.md` … (+39)
 - Durum: ✓ belgelendi

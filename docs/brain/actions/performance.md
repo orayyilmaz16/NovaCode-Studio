@@ -3,7 +3,7 @@ action: performance
 purpose: Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması
 reads: [BRAIN, monitoring, audit, security-kvkk]
 writes: [DECISIONS, AGENT]
-watches: [src/services/appHelpers.ts, src/services/usePanelState.ts, electron/app/perf.cjs, scripts/render-bench.mjs, scripts/check-bundle.mjs, src/services/usePanelSizes.ts, src/services/useShellListeners.ts, src/services/usePanelActions.ts]
+watches: [src/services/appHelpers.ts, src/services/usePanelState.ts, electron/app/perf.cjs, scripts/render-bench.mjs, scripts/check-bundle.mjs, src/services/usePanelSizes.ts, src/services/useShellListeners.ts, src/services/usePanelActions.ts, src/services/useSaveFile.ts]
 enforcedBy: [scripts/tests/app-helpers.test.cjs, scripts/tests/perf.test.cjs, scripts/tests/render-bench.test.cjs, scripts/tests/panel-sizes.test.cjs, scripts/tests/app-size.test.cjs]
 triggers: ["performans", "açılış süresi", "kapanış", "yavaş", "hız", "bench", "fuses", "ipc guard", "osv", "semgrep"]
 type: aksiyon
@@ -70,7 +70,7 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 `readText`, `isSqliteName`, `sepOf`, `remapPath`, `setNodeContent`, `customRunCommands` bileşenden `src/services/appHelpers.ts`'e, `findItem`/`getAllFiles` `fileTreeUtils.ts`'e taşındı (2551 → 2511 satır; testler `app-helpers.test.cjs`, `file-tree-utils.test.cjs`). Kalan: ~750 satırlık JSX gövdesi ve oturum/kapanış işleyicileri; bunlar bileşen durumuna sıkı bağlı, kancaya çıkarmak ancak `smoke:ui`/`smoke:matrix` ile yapılmalı (son koşu: 24/24 bulgusuz).
 
 ## App.tsx bölmesi ve boyut bütçesi (22.12.2026)
-Panel eylemleri (ajan/YZ paneli, tam ekran, Zen, kenar çubuğu seçimi) `src/services/usePanelActions.ts` kancasına taşındı (davranış aynı; durum App.tsx'te kalır). `scripts/tests/app-size.test.cjs` App.tsx'i 2200 satırla (dosya işlemleri `useFileOperations.ts`'e, çalışma alanı açma `useWorkspaceOpen.ts`'e taşındı) sınırlar ve çıkarılan modüllerin kullanıldığını denetler; bütçe elle yükseltilmez, yeni mantık önce kancaya/bileşene taşınır. Kaynak-metin testleri (layout-menu, mcp-sidebar) taşınan dosyaları da okur.
+Panel eylemleri (ajan/YZ paneli, tam ekran, Zen, kenar çubuğu seçimi) `src/services/usePanelActions.ts` kancasına taşındı (davranış aynı; durum App.tsx'te kalır). `scripts/tests/app-size.test.cjs` App.tsx'i 2110 satırla (dosya işlemleri `useFileOperations.ts`'e, çalışma alanı açma `useWorkspaceOpen.ts`'e, kaydetme ve otomatik kayıt `useSaveFile.ts`'e taşındı) sınırlar ve çıkarılan modüllerin kullanıldığını denetler; bütçe elle yükseltilmez, yeni mantık önce kancaya/bileşene taşınır. Kaynak-metin testleri (layout-menu, mcp-sidebar) taşınan dosyaları da okur.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
@@ -79,10 +79,10 @@ Panel eylemleri (ajan/YZ paneli, tam ekran, Zen, kenar çubuğu seçimi) `src/se
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **Ayrıntı notları:** [[performance-olcumler]]
 - **Denetleyen testler:** `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`
-- **İzlediği kod:** `src/services/appHelpers.ts`, `src/services/usePanelState.ts`, `electron/app/perf.cjs`, `scripts/render-bench.mjs`, `scripts/check-bundle.mjs`, `src/services/usePanelSizes.ts`, `src/services/useShellListeners.ts`, `src/services/usePanelActions.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `src/services/appHelpers.ts`, `src/services/usePanelState.ts`, `electron/app/perf.cjs`, `scripts/render-bench.mjs`, `scripts/check-bundle.mjs`, `src/services/usePanelSizes.ts`, `src/services/useShellListeners.ts`, `src/services/usePanelActions.ts`, `src/services/useSaveFile.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261222-155926-panel-eylemleri-kancasi-2820|22.12.2026 · panel-eylemleri-kancasi]]: kalan panel bayrakları ve dosya işlemleri (app-panel-boyutlari-prepush). · [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]]: App.tsx bölmesi sürüyor (açık/kapalı panel bayrakları, dosya işlemleri).
-- **Son devir notları:** [[20261219-031856-perf-olcum-tekrar-329f|19.12.2026 · perf-olcum-tekrar]]
-- **İlgili kararlar (tahmini):** [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar]] · [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[karar-2026-12#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[karar-2026-12#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]] · [[karar-2026-12#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]]
+- **Son devir notları:** [[20261222-173031-kaydetme-kancasi-c663|22.12.2026 · kaydetme-kancasi]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar]] · [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[karar-2026-12#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[karar-2026-12#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]] · [[karar-2026-12#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]]
 - **Son sürümler (tahmini):** [[v1.30.2]] · [[v1.27.2]] · [[v1.27.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 22.12.2026: useSaveFile.ts (kaydet + otomatik kayıt), App.tsx 2177 → 2097, bütçe 2110. Açık: yok (kapandı 22.12.2026: App.tsx bölmesi tamamlandı; kalan gövde sekme/bölme yönetimi isteğe bağlı). <!-- alan: performance -->
 - 22.12.2026: gezgin Geri al (fileUndo.ts, Ctrl+Z) ve çoklu seçim (Ctrl/Shift+tık, Ctrl+A, toplu kopyala/kes/yapıştır/sürükle/sil); e2e explorer senaryosu genişledi. Açık: yok. <!-- alan: explorer -->
 - 22.12.2026: Ctrl+sürükle kopyalama ve e2e:live explorer senaryosu (menü Kopyala/Kes/Yapıştır/Çoğalt, sürükle-bırak; tam yola göre seçim). Açık: yok. <!-- alan: explorer -->
 - 22.12.2026: useWorkspaceOpen.ts (App.tsx 2283 → 2177) ve gezgin Kopyala/Kes/Yapıştır (Ctrl+C/X/V, uygulama içi pano). Açık: yok (App.tsx'te kalan gövde isteğe bağlı: kaydetme/handleSaveFile ve sekme kapatma dilimi). <!-- alan: explorer -->
@@ -164,5 +165,4 @@ Kurallar:
 - 22.12.2026: canvas testi tuval dosyasını küçük harfe çevirip arıyordu; Windows'ta geçip CI'daki Linux'ta kırıldı. Orijinal adla aranıyor. Ders: dosya varlığı denetimi büyük/küçük harf korunarak yapılır. Açık: yok. <!-- alan: testing -->
 - 22.12.2026: obsidian:live ölçüm penceresi örtülü/arka planda çizimi durduruyordu (h:0, donan ekran görüntüsü); çizim bayrakları eklendi, 28/28 temiz. Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: mcp-sidebar testi ActivityBar.tsx'i de okuyacak şekilde güncellendi (etkinlik çubuğu taşındı). Açık: yok. <!-- alan: testing -->
-- 22.12.2026: şablonlar, tuval gezintisi/kenar renkleri, grafik görünümleri ve ActivityBar.tsx (App.tsx 2476 → 2416). Açık: yok (build, smoke:ui 0 bulgu, e2e:live 29/29). <!-- alan: obsidian -->
 <!-- durum:end -->
