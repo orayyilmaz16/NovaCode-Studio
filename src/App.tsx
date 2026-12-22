@@ -93,7 +93,7 @@ import { ResizeHandle, clamp, loadStoredNumber, saveStoredNumber } from './compo
 import { usePanelSizes } from './services/usePanelSizes';
 import { usePanelState } from './services/usePanelState';
 import { nextTodoSeed, type SearchSeed } from './services/todoSearch';
-import { splitInto, moveToGroup, removeFromGroup, selectInGroup, focusGroup, normalizeSplit, neighborIn, otherGroup, activeOf, type SplitState, type GroupId, type SplitDir } from './services/splitLayout';
+import { normalizeSplit, type SplitState, type GroupId } from './services/splitLayout';
 import { getBindings, getOverrides, subscribeBindings, commandForEvent, comboFromEvent, shadowedEditorDefaults, remapShortcutLabel, getCommand } from './services/keybindings';
 import { t, getUiLang } from './i18n/uiText';
 import { previewKind } from './services/previewKind';
@@ -106,6 +106,7 @@ import { usePanelActions } from './services/usePanelActions';
 import { useFileOperations } from './services/useFileOperations';
 import { useWorkspaceOpen } from './services/useWorkspaceOpen';
 import { useSaveFile } from './services/useSaveFile';
+import { useTabGroups } from './services/useTabGroups';
 import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
 import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta gerekir)
@@ -439,57 +440,9 @@ export function App() {
     return () => window.clearTimeout(id);
   }, [splitRatio]);
 
-  const doSplit = (dir: SplitDir) => {
-    const next = splitInto(splitRef.current, openFilesRef.current.map((f) => f.id), activeFileId, dir);
-    if (!next || next === splitRef.current) return;
-    setSplitRaw(next);
-    setActiveFileId(activeOf(next, next.focus));
-  };
-  const closeSplitView = () => setSplitRaw(null);
-  const focusGroupId = (g: GroupId) => {
-    const s0 = splitRef.current;
-    if (!s0 || s0.focus === g) return;
-    setSplitRaw(focusGroup(s0, g));
-    const id = activeOf(s0, g);
-    if (id) setActiveFileId(id);
-  };
-  const focusOtherGroup = () => { const s0 = splitRef.current; if (s0) focusGroupId(otherGroup(s0.focus)); };
-  /** Sekmeyi bir gruptan kapatır: dosya öteki grupta da açıksa yalnız bu gruptan çıkar, değilse normal kapatma (kirli onayı dahil). */
-  const closeInGroup = (id: string, g: GroupId) => {
-    const s0 = splitRef.current;
-    if (!s0) { void handleCloseTab(id); return; }
-    const here = g === 'a' ? s0.a : s0.b;
-    const there = g === 'a' ? s0.b : s0.a;
-    if (there.includes(id)) {
-      const next = removeFromGroup(s0, id, g);
-      setSplitRaw(next);
-      if (s0.focus === g && activeFileId === id) { const n = activeOf(next, g); if (n) setActiveFileId(n); }
-      return;
-    }
-    closeNextHint.current = neighborIn(here, id);
-    void handleCloseTab(id).finally(() => { closeNextHint.current = null; });
-  };
-  const selectInGroupTab = (id: string, g: GroupId) => {
-    const s0 = splitRef.current;
-    if (s0) setSplitRaw(selectInGroup(s0, g, id));
-    setActiveFileId(id);
-  };
-  const dropTab = (id: string, from: GroupId, to: GroupId | 'new-right' | 'new-down') => {
-    const s0 = splitRef.current;
-    const pool = openFilesRef.current.map((f) => f.id);
-    if (!pool.includes(id)) return;
-    if (to === 'new-right' || to === 'new-down') {
-      if (s0) return;
-      const base = splitInto(null, pool, id, to === 'new-right' ? 'row' : 'col');
-      if (!base) return;
-      setSplitRaw(pool.length > 1 ? removeFromGroup(base, id, 'a') : base);
-      setActiveFileId(id);
-      return;
-    }
-    if (!s0) return;
-    setSplitRaw(moveToGroup(s0, id, from, to));
-    setActiveFileId(id);
-  };
+  const { doSplit, closeSplitView, focusGroupId, focusOtherGroup, closeInGroup, selectInGroupTab, dropTab } = useTabGroups({
+    splitRef, openFilesRef, closeNextHint, activeFileId, setSplitRaw, setActiveFileId, closeTab: (id) => handleCloseTab(id),
+  });
 
   const shortcutHandler = useRef<(e: KeyboardEvent) => void>(() => {});
   useEffect(() => {

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 21:26 · auto/sekme-bolme-kancasi
+<!-- sig:c2NyaXB0cy90ZXN0cy9hcHAtc2l6ZS50ZXN0LmNq -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
+- Kod (3): `scripts/tests/app-size.test.cjs`, `src/App.tsx`, `src/services/useTabGroups.ts`
+- Belge (6): `AGENT.md`, `docs/brain/actions/performance.md`, `docs/brain/actions/ui-design.md`, `durum.d/20261221-183941-duzeltme-electron-smoke-d70e.md`, `changelog.d/20261222-182641-sekme-bolme-kancasi-ae45.md`, `durum.d/20261222-182642-sekme-bolme-kancasi-887f.md`
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 21:13 · auto/test-kararlilik-gezgin-iyilestirme
 <!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc2NyaXB0cy90 -->
 - Alan: [[actions/qa-automation|qa-automation]], [[actions/testing|testing]], [[actions/explorer|explorer]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]]
 - Kod (2): `electron-main.cjs`, `scripts/tests/boot-check.test.cjs`
 - Belge (10): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/testing.md`, `durum.d/20261212-080855-test-kosucu-ve-bolme-a54e.md`, `durum.d/20261213-003116-kasa-testler-ve-ci-6483.md`, `durum.d/README.md` … (+2)
-- Durum: ✓ belgelendi
-
-## 13.12.2026 03:32 · auto/20261211-084744
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLHNj -->
-- Alan: [[actions/ci-cd|ci-cd]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/source-control|source-control]]
-- Kod (8): `.github/workflows/ci-cd.yml`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `src/services/lineDiff.ts`, `scripts/tests/audit.test.cjs`, `scripts/tests/extensions.test.cjs`, `scripts/tests/source-control.test.cjs`, `scripts/tests/wiki.test.cjs`
-- Belge (20): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/extensions.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/obsidian.md` … (+12)
 - Durum: ✓ belgelendi
