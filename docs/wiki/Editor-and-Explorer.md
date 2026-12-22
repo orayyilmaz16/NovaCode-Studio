@@ -17,6 +17,7 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - Inline create and rename
 - Drag-and-drop move
 - **Copy / Cut / Paste** (right-click or Ctrl+C / Ctrl+X / Ctrl+V): uses an in-app clipboard; pasting a copy duplicates, pasting a cut moves
+- **Ctrl (Option on macOS) held while dragging** copies instead of moving
 - **Duplicate** (right-click): copies a file or folder next to the original as "name copy.ext"; never overwrites, works only inside the local workspace
 - Fuzzy filter and sorting
 - Local **Suggested** section: frequently opened, co-opened and Git-changed files (data stays on device)

@@ -96,5 +96,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2180, `src/i18n/uiTextTheme.ts` 1464, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/FileTree.tsx` 1063, `src/components/AIAssistant.tsx` 968
-- Üretim paketi (dist varsa): toplam JS 9606 KB; en büyük: index-CTPLlDsM.js 363 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-N7MQ4Gvz.js 316 KB, babel-1v-hkW-n.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2180, `src/i18n/uiTextTheme.ts` 1464, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/FileTree.tsx` 1066, `src/components/AIAssistant.tsx` 968
+- Üretim paketi (dist varsa): toplam JS 9606 KB; en büyük: index-CLLpWqvV.js 363 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-N7MQ4Gvz.js 316 KB, babel-1v-hkW-n.js 312 KB
