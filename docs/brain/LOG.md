@@ -282,3 +282,10 @@
 - Kod (4): `src/components/McpSettings.tsx`, `src/style.css`, `src/components/McpDetail.tsx`, `src/i18n/uiTextMcpDetail.ts`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/motion.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi
+
+## 10.12.2026 10:29 · auto/20261210-043531
+<!-- sig:c3JjL3NlcnZpY2VzL2Nvbm5lY3RvckNhdGFsb2cu -->
+- Alan: [[actions/ui-design|ui-design]]
+- Kod (1): `src/services/connectorCatalog.ts`
+- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
+- Durum: ✓ belgelendi
