@@ -4,8 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.33.3** (patch, 22.12.2026) · notlar `release-notes/v1.33.3.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Düzeltmeler: Güvenlik
+**Son sürüm v1.34.0** (minor, 22.12.2026) · notlar `release-notes/v1.34.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Gezgin: Çoğalt
+- Yeni özellikler: Gezgin: Kopyala, Kes, Yapıştır
+- Yeni özellikler: Gezgin: Ctrl ile sürükle kopyala
+- Yeni özellikler: Gezgin: Geri al
+- Yeni özellikler: Gezgin: çoklu seçim
+- … ve 18 madde daha (`release-notes/v1.34.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
