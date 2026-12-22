@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20261222-073837-e2e-live-genisletme-72eb|docs · Uçtan uca sınama]] → [[docs/brain/actions/audit|audit]] · [[search-palette]]
-- [[20261222-071833-plist-yama-f397|fix · Güvenlik]] → [[docs/brain/actions/audit|audit]] · [[security-kvkk]] · [[versioning]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
