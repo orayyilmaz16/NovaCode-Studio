@@ -136,7 +136,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2476 |
+| `src/App.tsx` | 2416 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 849 |
 
@@ -145,6 +145,7 @@
 |---|---|
 | `src/components/AIAssistant.tsx` | 967 |
 | `src/components/AccordionMenu.tsx` | 187 |
+| `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
 | `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 341 |
@@ -448,7 +449,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 296 |
-| `scripts/vault.mjs` | 1330 |
+| `scripts/vault.mjs` | 1366 |
 | `scripts/watch-owner-check.mjs` | 62 |
 
 ### Testler
@@ -476,7 +477,7 @@
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
-| `scripts/tests/canvas.test.cjs` | 103 |
+| `scripts/tests/canvas.test.cjs` | 104 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/collab-invite.test.cjs` | 62 |
@@ -610,7 +611,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 485 |
+| `scripts/tests/vault.test.cjs` | 496 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
@@ -951,7 +952,9 @@
 | [[README-sablonlar]] | `docs/brain/sablonlar/README-sablonlar.md` | Şablonlar |
 | [[sablon-aksiyon]] | `docs/brain/sablonlar/sablon-aksiyon.md` | Bu aksiyon neyi yapar, bir cümle |
 | [[sablon-ayrinti]] | `docs/brain/sablonlar/sablon-ayrinti.md` | Bu ayrıntı notu neyi anlatır, bir cümle |
+| [[sablon-devir-notu]] | `docs/brain/sablonlar/sablon-devir-notu.md` | sablon-devir-notu |
 | [[sablon-karar]] | `docs/brain/sablonlar/sablon-karar.md` | sablon-karar |
+| [[sablon-surum-parcasi]] | `docs/brain/sablonlar/sablon-surum-parcasi.md` | sablon-surum-parcasi |
 | [[SOZLUK]] | `docs/brain/SOZLUK.md` | Sözlük |
 | [[STATE]] | `docs/brain/STATE.md` | Proje durumu (otomatik üretilir) |
 | [[SURUM-HARITASI]] | `docs/brain/SURUM-HARITASI.md` | Sürüm → aksiyon haritası |

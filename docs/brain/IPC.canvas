@@ -159,6 +159,15 @@
 			"width": 420,
 			"height": 160,
 			"color": "3"
+		},
+		{
+			"id": "nav-tuvaller",
+			"type": "text",
+			"text": "## Tuvaller\n\n[[MAP.canvas|MAP]] · [[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[RAPOR.canvas|RAPOR]]",
+			"x": -24,
+			"y": -200,
+			"width": 520,
+			"height": 112
 		}
 	],
 	"edges": [
@@ -168,7 +177,8 @@
 			"fromSide": "right",
 			"toNode": "kat-1",
 			"toSide": "left",
-			"label": "IPC kanalı"
+			"label": "IPC kanalı",
+			"color": "4"
 		},
 		{
 			"id": "i-kapi",
@@ -176,7 +186,8 @@
 			"fromSide": "right",
 			"toNode": "kat-2",
 			"toSide": "left",
-			"label": "kapıdan geçen"
+			"label": "kapıdan geçen",
+			"color": "3"
 		}
 	]
 }

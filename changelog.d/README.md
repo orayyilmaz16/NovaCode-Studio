@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261222-152741-sablon-tuval-etkinlik-cubugu-7693|docs · Kasa şablonları ve tuvaller]] → [[templates]] · [[versioning]] · [[obsidian]]
 - [[20261222-151430-kasa-bolme-bagli-not-ce6c|docs · Kasa düzeni]] → [[obsidian]] · [[templates]] · [[ci-cd]]
 - [[20261222-095557-app-bolme-kabuk-dinleyicileri-04b0|docs · Kod düzeni]] → [[explorer]]
 - [[20261222-093415-yayin-imza-git-e2e-103f|docs · Yayın imzası doğrulama]] → [[versioning]] · [[release]] · [[testing]]

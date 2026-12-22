@@ -1,10 +1,10 @@
 ---
 type: ayrinti
-parent: ai-assistant
+parent: aksiyon-adi
 purpose: Bu ayrıntı notu neyi anlatır, bir cümle
 ---
 # {{title}}
 
-> Üst aksiyonu `parent` alanına yaz (aksiyon dosya adı). Kural üst aksiyona, ayrıntı buraya.
+> `parent` alanına üst aksiyonun dosya adını yaz (ör. `ai-assistant`); yanlış kalırsa `brain:check` yakalar. Kural üst aksiyona, ayrıntı buraya. Not 16 KB'a yaklaşınca konu bölümlerini buraya taşı.
 
 ## {{date}} — Başlık

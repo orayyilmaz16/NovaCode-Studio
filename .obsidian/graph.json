@@ -64,6 +64,13 @@
       }
     },
     {
+      "query": "path:docs/brain/sablonlar",
+      "color": {
+        "a": 1,
+        "rgb": 10741301
+      }
+    },
+    {
       "query": "path:docs/brain",
       "color": {
         "a": 1,
@@ -116,6 +123,6 @@
   "repelStrength": 12,
   "linkStrength": 1,
   "linkDistance": 200,
-  "scale": 0.1846232622585563,
+  "scale": 0.18462326225855594,
   "close": false
 }

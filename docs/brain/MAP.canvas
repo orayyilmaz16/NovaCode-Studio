@@ -59,6 +59,15 @@
 			"width": 460,
 			"height": 148,
 			"color": "4"
+		},
+		{
+			"id": "nav-tuvaller",
+			"type": "text",
+			"text": "## Tuvaller\n\n[[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]]",
+			"x": 0,
+			"y": -136,
+			"width": 520,
+			"height": 112
 		}
 	],
 	"edges": [
@@ -68,7 +77,8 @@
 			"fromSide": "right",
 			"toNode": "beyin",
 			"toSide": "left",
-			"label": "okuma sırası"
+			"label": "okuma sırası",
+			"color": "2"
 		},
 		{
 			"id": "giris-aksiyon",
@@ -76,7 +86,8 @@
 			"fromSide": "bottom",
 			"toNode": "aksiyon",
 			"toSide": "top",
-			"label": "işe uygun aksiyon"
+			"label": "işe uygun aksiyon",
+			"color": "5"
 		},
 		{
 			"id": "aksiyon-ayrinti",
@@ -84,7 +95,8 @@
 			"fromSide": "right",
 			"toNode": "ayrinti",
 			"toSide": "left",
-			"label": "ayrıntı"
+			"label": "ayrıntı",
+			"color": "5"
 		},
 		{
 			"id": "aksiyon-surum",
@@ -92,7 +104,8 @@
 			"fromSide": "bottom",
 			"toNode": "surum",
 			"toSide": "top",
-			"label": "her tur: sürüm ve devir notu"
+			"label": "her tur: sürüm ve devir notu",
+			"color": "3"
 		},
 		{
 			"id": "surum-wiki",
@@ -100,7 +113,8 @@
 			"fromSide": "right",
 			"toNode": "wiki",
 			"toSide": "left",
-			"label": "kullanıcıya görünen"
+			"label": "kullanıcıya görünen",
+			"color": "4"
 		},
 		{
 			"id": "beyin-ayrinti",
@@ -108,7 +122,8 @@
 			"fromSide": "bottom",
 			"toNode": "ayrinti",
 			"toSide": "top",
-			"label": "eski kararlar"
+			"label": "eski kararlar",
+			"color": "5"
 		}
 	]
 }

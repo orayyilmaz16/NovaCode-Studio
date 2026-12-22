@@ -229,6 +229,15 @@
 			"width": 400,
 			"height": 112,
 			"color": "3"
+		},
+		{
+			"id": "nav-tuvaller",
+			"type": "text",
+			"text": "## Tuvaller\n\n[[MAP.canvas|MAP]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]]",
+			"x": -24,
+			"y": -200,
+			"width": 520,
+			"height": 112
 		}
 	],
 	"edges": [
@@ -238,7 +247,8 @@
 			"fromSide": "right",
 			"toNode": "kat-640",
 			"toSide": "left",
-			"label": "preload köprüsü"
+			"label": "preload köprüsü",
+			"color": "6"
 		},
 		{
 			"id": "kat-kopru-ana",
@@ -246,7 +256,8 @@
 			"fromSide": "right",
 			"toNode": "kat-1280",
 			"toSide": "left",
-			"label": "IPC kanalı"
+			"label": "IPC kanalı",
+			"color": "2"
 		},
 		{
 			"id": "kat-ana-betik",
@@ -254,7 +265,8 @@
 			"fromSide": "right",
 			"toNode": "kat-1920",
 			"toSide": "left",
-			"label": "testler ve CI"
+			"label": "testler ve CI",
+			"color": "3"
 		},
 		{
 			"id": "comp-serv",
@@ -262,7 +274,8 @@
 			"fromSide": "bottom",
 			"toNode": "alan-src-services",
 			"toSide": "top",
-			"label": "durum ve servis"
+			"label": "durum ve servis",
+			"color": "4"
 		},
 		{
 			"id": "scr-gh",
@@ -270,7 +283,8 @@
 			"fromSide": "bottom",
 			"toNode": "alan--github",
 			"toSide": "top",
-			"label": "CI'da koşar"
+			"label": "CI'da koşar",
+			"color": "3"
 		}
 	]
 }

@@ -1,12 +1,8 @@
 import React, { lazy, useState, useEffect, useRef, useMemo, useSyncExternalStore } from 'react';
 import {
-  Files,
-  Bug,
   Settings,
   Sparkles,
-  Puzzle,
   Columns,
-  House,
   GitBranch,
   GitCommitHorizontal,
   FolderOpen,
@@ -61,8 +57,8 @@ import { useWindowLayout } from './services/useWindowLayout';
 import { useBackgroundUpdates } from './services/useBackgroundUpdates';
 import { useFullscreenState, useDensityAttribute, useZenShortcuts, useLocalhostUrl, useEscClose } from './services/useShellListeners';
 import { useUsageTracking } from './services/useUsageTracking';
-import { McpActivityIcon, useMcpTip } from './components/McpActivity';
-import { mcpAvailable } from './services/mcpStore';
+import { useMcpTip } from './components/McpActivity';
+import { ActivityBar } from './components/ActivityBar';
 import { buildAppMenus, buildPaletteCommands } from './services/appMenus';
 const SearchPanel = lazy(() => import('./components/SearchPanel').then((m) => ({ default: m.SearchPanel })));
 import { TunnelHost } from './components/TunnelHost';
@@ -1719,8 +1715,7 @@ export function App() {
   useFocusTrap(settingsRef, showSettings);
 
   const mcpTip = useMcpTip(t('actMcp'));
-  const barBtn = (active: boolean) => ({ 'data-active': active, className: 'ab-item' }) as const;
-
+  
   return (
     <div className="flex flex-col h-dvh w-screen overflow-hidden bg-nv-side text-zinc-300 font-sans relative">
       {/* Açılış animasyonu */}
@@ -1995,68 +1990,13 @@ export function App() {
       <div className={`relative flex flex-1 min-h-0 overflow-hidden px-[var(--frame)] pt-[var(--frame)] ${!statusBarVisible ? 'pb-[var(--frame)]' : ''} ${sidebarRight ? 'flex-row-reverse' : ''}`}>
         {/* Etkinlik çubuğu */}
         {activityBarVisible && (
-        <nav aria-label={t('appActivityBar')} className={`w-[48px] float-card bg-nv-side rounded-[var(--frame-r)] border border-nv-border ${sidebarRight ? 'ml-0.5' : 'mr-0.5'} py-1 flex flex-col items-center justify-between select-none shrink-0`}>
-          <div className="flex flex-col">
-            <button {...barBtn(sidebarShown && activeSidebarTab === 'files')} data-tip={t('actExplorer')} aria-label={t('actExplorer')} onClick={() => pickSidebar('files')}>
-              <Files size={24} strokeWidth={1.5} />
-            </button>
-            <button {...barBtn(sidebarShown && activeSidebarTab === 'search')} {...(!currentRootPath ? { 'aria-disabled': true, 'data-disabled': true } : {})} data-tip={currentRootPath ? `${t('actSearch')} (Ctrl+Shift+F)` : `${t('actSearch')} — ${t('mnHintNoFolder')}`} aria-label={t('actSearch')} onClick={() => { if (currentRootPath) pickSidebar('search'); }}>
-              <Search size={24} strokeWidth={1.5} />
-            </button>
-            <button {...barBtn(sidebarShown && activeSidebarTab === 'extensions')} data-tip={t('extTitle')} aria-label={t('extTitle')} onClick={() => pickSidebar('extensions')}>
-              <Puzzle size={24} strokeWidth={1.5} />
-            </button>
-            {mcpAvailable() && (
-              <button {...barBtn(sidebarShown && activeSidebarTab === 'mcp')} data-tip={mcpTip} aria-label={t('actMcp')} aria-pressed={sidebarShown && activeSidebarTab === 'mcp'} onClick={() => pickSidebar('mcp')}>
-                <McpActivityIcon label={t('actMcp')} />
-              </button>
-            )}
-            <button {...barBtn(sidebarShown && activeSidebarTab === 'git')} data-tip={t('actGit')} aria-label={t('actGit')} onClick={() => pickSidebar('git')}>
-              <GitBranch size={24} strokeWidth={1.5} />
-              {changeCount > 0 && (
-                <span className="absolute bottom-1 right-0.5 min-w-4 h-4 px-1 rounded-full bg-indigo-500 text-white text-[10px] leading-4 text-center font-semibold">
-                  {changeCount > 99 ? '99+' : changeCount}
-                </span>
-              )}
-            </button>
-            <button {...barBtn(sidebarShown && activeSidebarTab === 'debug')} data-tip={t('dbgTitle')} aria-label={t('dbgTitle')} onClick={() => pickSidebar('debug')}>
-              <Bug size={24} strokeWidth={1.5} />
-              {dbgStatus === 'paused' && <span className="absolute bottom-2 right-2 size-2 rounded-full bg-amber-400" />}
-            </button>
-          </div>
-
-          <div className="flex flex-col">
-            <button {...barBtn(showLanding)} data-tip={t('actHome')} aria-label={t('actHome')} onClick={() => {
-              setShowSettings(false);
-              setShowLanding(!showLanding);
-            }}>
-              <House size={24} strokeWidth={1.5} />
-            </button>
-            <button
-              {...barBtn(false)}
-              data-tip={auth.connected && auth.profile ? `@${auth.profile.login}` : t('actAccountOff')}
-              aria-label={auth.connected && auth.profile ? `@${auth.profile.login}` : t('actAccountOff')}
-              onClick={() => pickSidebar('git')}
-            >
-              {auth.connected && auth.profile?.avatarUrl ? (
-                <img src={auth.profile.avatarUrl} alt="" referrerPolicy="no-referrer" className="size-6 rounded-full ring-1 ring-zinc-700" />
-              ) : (
-                <UserRound size={24} strokeWidth={1.5} />
-              )}
-            </button>
-            <button
-              {...barBtn(showSettings)}
-              data-tip={`${t('actSettings')} (Ctrl+,)`}
-              aria-label={t('actSettings')}
-              onClick={() => {
-                setShowLanding(false);
-                recordHabit('settings'); setShowSettings((v) => !v);
-              }}
-            >
-              <Settings size={24} strokeWidth={1.5} />
-            </button>
-          </div>
-        </nav>
+          <ActivityBar
+            sidebarRight={sidebarRight} sidebarShown={sidebarShown} activeSidebarTab={activeSidebarTab} hasFolder={!!currentRootPath}
+            changeCount={changeCount} debugPaused={dbgStatus === 'paused'} mcpTip={mcpTip} showLanding={showLanding} showSettings={showSettings} auth={auth}
+            onPick={pickSidebar}
+            onHome={() => { setShowSettings(false); setShowLanding(!showLanding); }}
+            onSettings={() => { setShowLanding(false); recordHabit('settings'); setShowSettings((v) => !v); }}
+          />
         )}
 
         {/* Kenar çubuğu (kapanırken genişlik animasyonla daralır) */}

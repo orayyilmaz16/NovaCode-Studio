@@ -34,6 +34,9 @@ Baştaki alanlar: `action`, `purpose`, `reads`, `writes`, `triggers`. Gövde: ö
 ## Pano üretimi (22.12.2026)
 `docs/brain/PANO.md` kasa üreticisinin (`scripts/vault.mjs`) ürünüdür: elle yazılmaz, `npm run brain` yeniler; `brain.mjs` denetimi `.base`/`.canvas` hedefli bağları md olmayan ek sayar.
 
+## Şablon ve tuval üretimi (22.12.2026)
+Şablonlar (`sablonlar/`) ve tuval gezinti kutusu `scripts/vault.mjs` üreticisinden gelir (şablon yoksa oluşturulur, `decorateCanvas` tuvale gezinti ve kenar rengi ekler); elle düzenlenen şablon ezilmez. Ayrıntı: [[details/obsidian-gorunum-ve-dogrulama|obsidian-gorunum-ve-dogrulama]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

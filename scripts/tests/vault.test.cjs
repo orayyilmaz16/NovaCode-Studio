@@ -142,7 +142,8 @@ const root = path.join(__dirname, '..', '..');
   const kids = new Set(kc.nodes.map((n) => n.id));
   ok(kc.nodes.length >= 3 && kc.nodes.every((n) => n.type === 'text' || n.type === 'group') && kc.edges.every((e) => kids.has(e.fromNode) && kids.has(e.toNode)), 'kod tuvali: geçerli JSON Canvas, oklar var olan düğümlere');
   ok(V.codeArea('electron/mcp/mcp.cjs') === 'electron/mcp' && V.codeArea('electron-main.cjs') === 'electron-köprü' && V.codeArea('src/services/a.ts') === 'src/services' && V.codeArea('.github/workflows/x.yml') === '.github' && V.codeArea('README.md') === 'diğer', 'codeArea: yol → alan eşlemesi');
-  const linked = [...new Set(kc.nodes.filter((n) => n.type === 'text').flatMap((n) => [...n.text.matchAll(/\[\[([^\]|]+)/g)].map((m) => m[1])))];
+  const linked = [...new Set(kc.nodes.filter((n) => n.type === 'text' && n.id !== 'nav-tuvaller').flatMap((n) => [...n.text.matchAll(/\[\[([^\]|]+)/g)].map((m) => m[1])))]; // nav-tuvaller: tuvaller arası gezinti, aksiyon bağı değil
+  ok(kc.nodes.some((n) => n.id === 'nav-tuvaller' && /\[\[MAP\.canvas\|MAP\]\]/.test(n.text) && !/\[\[KOD\.canvas/.test(n.text)), 'kod tuvali: gezinti kutusu diğer tuvallere bağlar, kendine bağlamaz');
   ok(linked.every((l) => fs.existsSync(path.join(tmp, 'docs/brain/actions', `${l.split('/').pop()}.md`))), 'kod tuvali: bağladığı her aksiyon notu var', linked.join());
   for (const f of Object.keys(V.SEED_FILES)) ok(fs.existsSync(path.join(tmp, f)), `ilk kurulum dosyası: ${f}`);
   ok(/filters:[\s\S]*file\.inFolder\("docs\/brain\/actions"\)[\s\S]*views:\n  - type: table/.test(rd('docs/brain/bases/Aksiyonlar.base')), 'Bases tablosu: klasör süzgeci ve tablo görünümü');
@@ -153,6 +154,16 @@ const root = path.join(__dirname, '..', '..');
   W('docs/brain/bases/Aksiyonlar.base', rd('docs/brain/bases/Aksiyonlar.base') + '  - type: cards\n    name: Kartlar\n');
   ok(run().writes.size === 0, 'tuvalin yalnız biçimi değişince ve kullanıcı Bases görünümü ekleyince yeniden yazılmaz');
   ok(!run().writes.has(V.CODE_CANVAS_FILE), 'kod tuvali: anlam değişmedikçe yeniden yazılmaz');
+  // Şablonlar: denetimin istediği alanlar hazır, yer tutucu gerçek bir nota bağlanmaz, devir/sürüm parçası biçimi doğru
+  {
+    const T = (n) => V.SEED_FILES[`docs/brain/sablonlar/${n}.md`] || '';
+    const act = T('sablon-aksiyon');
+    ok(['action', 'purpose', 'reads', 'writes', 'watches', 'enforcedBy', 'triggers', 'type'].every((k) => new RegExp(`^${k}:`, 'm').test(act)), 'şablon: aksiyon ön yazısında denetimin istediği tüm alanlar var');
+    ok(!/^parent: ai-assistant$/m.test(T('sablon-ayrinti')) && /^parent: aksiyon-adi$/m.test(T('sablon-ayrinti')), 'şablon: ayrıntı notu yer tutucusu gerçek bir aksiyona benzemez');
+    ok(/^- \{\{date\}\}: .* Açık: yok\. <!-- alan: [\w-]+ -->$/m.test(T('sablon-devir-notu')), 'şablon: devir notu biçimi (tarih, Açık:, alan işareti)');
+    ok(/^### tr\n[\s\S]*\n### en\n/m.test(T('sablon-surum-parcasi')) && (T('sablon-surum-parcasi').match(/^- \[improve\]/gm) || []).length === 2, 'şablon: sürüm parçası tr+en aynı etiketle');
+    ok(/sablon-devir-notu/.test(T('README-sablonlar')) && /sablon-surum-parcasi/.test(T('README-sablonlar')), 'şablon README yeni şablonları listeler');
+  }
   // Özellik şeması: gerçek kasadaki her ön yazı anahtarı PROPERTY_TYPES'ta tanımlı, liste alanları multitext
   {
     const seen = new Map();

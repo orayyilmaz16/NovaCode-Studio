@@ -59,7 +59,7 @@ const TYPES = ['text', 'file', 'link', 'group'];
     const linked = new Set(c.edges.flatMap((e) => [e.fromNode, e.toNode]));
     // grup içindeki kutu, grubu bir okla bağlıysa bağlı sayılır
     const inLinkedGroup = (n) => c.nodes.some((g) => g.type === 'group' && linked.has(g.id) && n.x >= g.x && n.y >= g.y && n.x + n.width <= g.x + g.width && n.y + n.height <= g.y + g.height);
-    const lonely = c.nodes.filter((n) => !linked.has(n.id) && !inLinkedGroup(n) && !String(n.id).startsWith('alan-'));
+    const lonely = c.nodes.filter((n) => !linked.has(n.id) && !inLinkedGroup(n) && !String(n.id).startsWith('alan-') && n.id !== 'nav-tuvaller'); // nav-tuvaller: tuvaller arası gezinti kutusu, okla bağlanmaz
     ok(lonely.length === 0, `${tag}: kopuk üst düzey kutu yok`, lonely.map((n) => n.id).join(', '));
     // metin sığar
     const tight = c.nodes.filter((n) => n.type === 'text' && n.height < lib.nodeHeight(n.text, n.width, { min: 0 }));
@@ -71,6 +71,7 @@ const TYPES = ['text', 'file', 'link', 'group'];
       if (n.type !== 'text') continue;
       for (const m of n.text.matchAll(/\[\[([^\]|#^]+)/g)) {
         const t = m[1].trim().toLowerCase().replace(/\.md$/, '');
+        if (/\.canvas$/.test(t)) { if (!fs.existsSync(path.join(ROOT, 'docs/brain', t))) dead.push(`${n.id}→${m[1]} (tuval dosyası yok)`); continue; } // tuvaller arası gezinti: dosya var mı
         if (!(names.has(t) || paths.has(t) || names.has(path.basename(t)) && paths.has(t))) dead.push(`${n.id}→${m[1]}`);
       }
     }

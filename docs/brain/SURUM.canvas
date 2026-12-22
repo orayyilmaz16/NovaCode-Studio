@@ -109,6 +109,15 @@
 			"width": 360,
 			"height": 136,
 			"color": "2"
+		},
+		{
+			"id": "nav-tuvaller",
+			"type": "text",
+			"text": "## Tuvaller\n\n[[MAP.canvas|MAP]] · [[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]]",
+			"x": -24,
+			"y": -200,
+			"width": 520,
+			"height": 112
 		}
 	],
 	"edges": [
@@ -118,7 +127,8 @@
 			"fromSide": "right",
 			"toNode": "s1",
 			"toSide": "left",
-			"label": "sonraki"
+			"label": "sonraki",
+			"color": "5"
 		},
 		{
 			"id": "s1-s2",
@@ -126,7 +136,8 @@
 			"fromSide": "right",
 			"toNode": "s2",
 			"toSide": "left",
-			"label": "sonraki"
+			"label": "sonraki",
+			"color": "5"
 		},
 		{
 			"id": "s2-s3",
@@ -134,35 +145,40 @@
 			"fromSide": "right",
 			"toNode": "s3",
 			"toSide": "left",
-			"label": "sonraki"
+			"label": "sonraki",
+			"color": "5"
 		},
 		{
 			"id": "parca-duzey",
 			"fromNode": "parca",
 			"fromSide": "right",
 			"toNode": "duzey",
-			"toSide": "left"
+			"toSide": "left",
+			"color": "2"
 		},
 		{
 			"id": "duzey-hazir",
 			"fromNode": "duzey",
 			"fromSide": "right",
 			"toNode": "hazir",
-			"toSide": "left"
+			"toSide": "left",
+			"color": "2"
 		},
 		{
 			"id": "hazir-etiket",
 			"fromNode": "hazir",
 			"fromSide": "right",
 			"toNode": "etiket",
-			"toSide": "left"
+			"toSide": "left",
+			"color": "2"
 		},
 		{
 			"id": "etiket-wiki",
 			"fromNode": "etiket",
 			"fromSide": "right",
 			"toNode": "wiki",
-			"toSide": "left"
+			"toSide": "left",
+			"color": "2"
 		},
 		{
 			"id": "hat-surum",
@@ -170,7 +186,8 @@
 			"fromSide": "top",
 			"toNode": "sg",
 			"toSide": "bottom",
-			"label": "çıktısı"
+			"label": "çıktısı",
+			"color": "5"
 		}
 	]
 }

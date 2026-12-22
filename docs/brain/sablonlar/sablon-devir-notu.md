@@ -1,0 +1,1 @@
+- {{date}}: Ne yapıldı, bir iki cümle. Açık: yok. <!-- alan: aksiyon-adi -->

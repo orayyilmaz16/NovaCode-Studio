@@ -87,6 +87,7 @@ export const GRAPH_MANAGED = {
     { query: "path:docs/brain/qa", color: C("ec4899") }, // kalite
     { query: "path:docs/brain/notlar", color: C("c084fc") }, // elle yazılan notlar (gelen kutusu, taslaklar)
     { query: "path:server OR path:.claude OR path:.github", color: C("94a3b8") }, // altyapı: sunucu, beceri, şablonlar
+    { query: "path:docs/brain/sablonlar", color: C("a3e635") }, // şablonlar (kopyalanıp doldurulur)
     { query: "path:docs/brain", color: C("ffb347") }, // beyin (karar, proje, durum, sürümler)
     { query: "path:docs/wiki", color: C("14b8a6") }, // kullanıcı belgeleri
     { query: "path:release-notes", color: C("707070") }, // sürüm notları
@@ -252,33 +253,50 @@ action: {{title}}
 purpose: Bu aksiyon neyi yapar, bir cümle
 reads: [BRAIN]
 writes: [DECISIONS]
+watches: []
+enforcedBy: []
 triggers: ["anahtar sözcük"]
 type: aksiyon
 ---
 # Aksiyon: {{title}}
 
 Dosya adı = \`action\` alanı. Ekledikten sonra BRAIN aksiyon tablosuna satır yaz; bağlantı bloğunu \`npm run brain\` üretir.
+**Doldur:** \`watches\` = bu aksiyonun izlediği kod yolları (ör. \`src/services/x.ts\`); \`enforcedBy\` = kuralı koruyan test (\`scripts/tests/x.test.cjs\`). Boş bırakılırsa denetim "denetleyen test yok" der.
 
 ## Ne zaman
 
 ## Adımlar
 1.
 
+## Sınırlar (güvenlik, KVKK)
+- Kişisel veriye dokunuyorsa: veri, amaç, hukuki sebep, saklama, yurt dışı aktarım.
+
 ## Doğrulama
 `,
   [`${TEMPLATES_DIR}/sablon-ayrinti.md`]: `---
 type: ayrinti
-parent: ai-assistant
+parent: aksiyon-adi
 purpose: Bu ayrıntı notu neyi anlatır, bir cümle
 ---
 # {{title}}
 
-> Üst aksiyonu \`parent\` alanına yaz (aksiyon dosya adı). Kural üst aksiyona, ayrıntı buraya.
+> \`parent\` alanına üst aksiyonun dosya adını yaz (ör. \`ai-assistant\`); yanlış kalırsa \`brain:check\` yakalar. Kural üst aksiyona, ayrıntı buraya. Not 16 KB'a yaklaşınca konu bölümlerini buraya taşı.
 
 ## {{date}} — Başlık
 `,
   [`${TEMPLATES_DIR}/sablon-karar.md`]: `## {{date}} — Kısa başlık
-Karar: ne seçildi. Neden: hangi seçenekler, neden bu. Sonuç: neyi değiştirir, nasıl geri alınır.
+Karar: ne seçildi. Neden: hangi seçenekler, neden bu. Sonuç: neyi değiştirir. Geri dönüş: nasıl geri alınır.
+KVKK/güvenlik etkisi: yok ya da veri, amaç, hukuki sebep, saklama.
+`,
+  [`${TEMPLATES_DIR}/sablon-devir-notu.md`]: `- {{date}}: Ne yapıldı, bir iki cümle. Açık: yok. <!-- alan: aksiyon-adi -->
+`,
+  [`${TEMPLATES_DIR}/sablon-surum-parcasi.md`]: `### tr
+
+- [improve] **Başlık:** kullanıcıya görünen değişiklik, Türkçe.
+
+### en
+
+- [improve] **Title:** user-visible change, English.
 `,
   [`${TEMPLATES_DIR}/README-sablonlar.md`]: `# Şablonlar
 
@@ -287,6 +305,8 @@ Obsidian **Templates** çekirdek eklentisi bu klasörü kullanır (\`.obsidian/t
 - \`sablon-aksiyon\`: yeni aksiyon oyun kitabı (\`docs/brain/actions/<ad>.md\`); denetimin istediği ön yazı alanları hazır.
 - \`sablon-ayrinti\`: büyüyen aksiyonun ayrıntı notu (\`docs/brain/details/\`).
 - \`sablon-karar\`: karar günlüğüne (DECISIONS) en üste eklenecek kayıt.
+- \`sablon-devir-notu\`: \`durum.d/\` devir notu satırı; açık iş için \`Açık: …\` yaz. Normalde \`npm run durum:add\` kullan, bu şablon elle yazarken biçimi hatırlatır.
+- \`sablon-surum-parcasi\`: \`changelog.d/\` parçası (tr+en aynı etiketle); normalde \`npm run changelog:add\`. Etiketler: feat, fix, improve, docs, breaking.
 
 Şablonlara bağlantı yazılmaz (kopyalanınca çözülemeyen bağlantı üretmesin).
 `,
@@ -648,12 +668,13 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   if (toLf(oldMap) !== mapText) writes.set(MAP_FILE, back(mapText, oldMap ? NL(oldMap) : "\n"));
 
   // ---- tuval: katmanlar ve akış (anlam değişmedikçe yazılmaz; Obsidian'ın biçim farkı sayılmaz)
-  const canvas = buildCanvas({ wl, has, actions, details, archives, releases });
+  const allCanvases = [CANVAS_FILE, CODE_CANVAS_FILE, ...Object.keys(THEME_CANVASES)];
+  const canvas = decorateCanvas(buildCanvas({ wl, has, actions, details, archives, releases }), CANVAS_FILE, allCanvases);
   let oldCanvas = null;
   try { oldCanvas = exists(CANVAS_FILE) ? JSON.stringify(JSON.parse(read(CANVAS_FILE))) : null; } catch { /* bozuk: yeniden yazılır */ }
   if (oldCanvas !== JSON.stringify(canvas)) writes.set(CANVAS_FILE, JSON.stringify(canvas, null, "\t") + "\n");
   // ---- kod tuvali: katmanlar ↔ aksiyonlar (watches ön yazısından)
-  const codeCanvas = buildCodeCanvas({ wl, actions });
+  const codeCanvas = decorateCanvas(buildCodeCanvas({ wl, actions }), CODE_CANVAS_FILE, allCanvases);
   let oldCode = null;
   try { oldCode = exists(CODE_CANVAS_FILE) ? JSON.stringify(JSON.parse(read(CODE_CANVAS_FILE))) : null; } catch { /* bozuk: yeniden yazılır */ }
   if (oldCode !== JSON.stringify(codeCanvas)) writes.set(CODE_CANVAS_FILE, JSON.stringify(codeCanvas, null, "\t") + "\n");
@@ -665,7 +686,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   for (const [file, [fn]] of Object.entries(THEME_CANVASES)) {
     if (fn === "buildIpcCanvas" && !ipc.total) continue;
     if (fn === "buildTestCanvas" && !testcov.total) continue;
-    const cv = builders[fn]({ wl, has, releases, actions, ipc, testcov });
+    const cv = decorateCanvas(builders[fn]({ wl, has, releases, actions, ipc, testcov }), file, allCanvases);
     let old = null;
     try { old = exists(file) ? JSON.stringify(JSON.parse(read(file))) : null; } catch { /* bozuk: yeniden yazılır */ }
     if (old !== JSON.stringify(cv)) writes.set(file, JSON.stringify(cv, null, "\t") + "\n");
@@ -717,6 +738,8 @@ export const GRAPH_VIEWS = [
   ["Altyapı: sunucu, beceri, şablonlar", "path:server OR path:.claude OR path:.github OR [type:aksiyon]"],
   ["Kalite ve test (aksiyonlar + qa)", "path:docs/brain/qa OR path:docs/brain/actions/testing OR path:docs/brain/actions/qa-automation OR path:docs/brain/actions/qa-agile"],
   ["Raporlar (üreticiler ve sahibi aksiyonlar)", "file:RAPORLAR OR file:PANO OR file:monitoring OR file:autopilot OR file:audit OR file:analytics OR file:obsidian OR file:AUDIT"],
+  ["Şablonlar ve gelen kutusu", "path:docs/brain/sablonlar OR path:docs/brain/notlar OR file:MAP"],
+  ["Sağlık ve denetim", "file:AUDIT OR file:STATE OR file:BACKLOG OR file:monitoring OR file:audit OR file:RAPORLAR"],
   ["Güvenlik ve gizlilik", "[type:aksiyon] path:docs/brain/actions/security OR file:SECURITY OR file:PRIVACY"],
 ];
 
@@ -770,6 +793,19 @@ function layoutColumns(cols, { W = 420, step = 640, labelOf = (c) => c.title } =
     g.height = y - 40 + 64 + 24;
   });
   return { nodes, gid };
+}
+/** Tuvaller arası gezinti kutusu (sol üst) ve kenar renkleri: kenar, hedef düğümün rengini alır. Anlam değişmez, yalnız okunabilirlik. */
+function decorateCanvas(cv, selfFile, others) {
+  const nodes = cv.nodes.map((n) => ({ ...n }));
+  const color = new Map(nodes.filter((n) => n.color).map((n) => [n.id, n.color]));
+  const edges = cv.edges.map((e) => (e.color || !color.has(e.toNode) ? e : { ...e, color: color.get(e.toNode) }));
+  if (nodes.length) {
+    const minX = Math.min(...nodes.map((n) => n.x)), minY = Math.min(...nodes.map((n) => n.y));
+    const links = others.filter((f) => f !== selfFile).map((f) => `[[${f.split("/").pop()}|${f.split("/").pop().replace(".canvas", "")}]]`).join(" · ");
+    const text = `## Tuvaller\n\n${links}`;
+    nodes.push({ id: "nav-tuvaller", type: "text", text, x: minX, y: minY - 24 - nodeHeight(text, 520), width: 520, height: nodeHeight(text, 520) });
+  }
+  return { nodes, edges };
 }
 const edgeOf = (id, from, fs, to, ts, label) => ({ id, fromNode: from, fromSide: fs, toNode: to, toSide: ts, ...(label ? { label } : {}) });
 
