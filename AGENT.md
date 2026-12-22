@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 22.12.2026: obsidian:live ölçüm penceresi örtülü/arka planda çizimi durduruyordu (h:0, donan ekran görüntüsü); çizim bayrakları eklendi, 28/28 temiz. Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: mcp-sidebar testi ActivityBar.tsx'i de okuyacak şekilde güncellendi (etkinlik çubuğu taşındı). Açık: yok. <!-- alan: testing -->
 - 22.12.2026: şablonlar, tuval gezintisi/kenar renkleri, grafik görünümleri ve ActivityBar.tsx (App.tsx 2476 → 2416). Açık: yok (build, smoke:ui 0 bulgu, e2e:live 29/29). <!-- alan: obsidian -->
 - 22.12.2026: obsidian.md 17,7 → 9,8 KB (tarihli bölümler details/obsidian-gorunum-ve-dogrulama.md); PR şablonu 3 aksiyon ve CONTRIBUTING'ten bağlandı (sağlık skoru 100/100 hedefi); 4 bayat açık iş kapatıldı. Otopilot overrides önerisi, açılış bütçesi ve taslak geri yükleme testinin zaten var olduğu doğrulandı. Açık: yok. <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 22.12.2026: kasa sağlık skoru, .obsidian/types.json, nova-kasa.css eklendi; 16 kabul kaydı by: kurucu oldu. Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: RAPORLAR.md ve RAPOR.canvas eklendi; 43 yerel ve 1 uzak birleşmiş auto/* dalı silindi (uçları birleşmiş PR ucuyla aynıydı). Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: obsidian:live PANO denetimi ilk gömülü Base'in veri çizdiğini ve hata kutusu olmadığını ölçer; ekran dışı gömmeler tembel çizildiğinden kaydırmayla 9/9 ölçülemedi (iki denemede 3/9, ekran görüntüsünde çizim doğru). Her Base ayrıca sınanır. Açık: yok (kapandı 22.12.2026: 3/9 yük kaynaklıydı, yüksüz koşuda 9/9; kural obsidian ayrıntı notunda). <!-- alan: obsidian -->
-- 22.12.2026: PANO.md (gömülü canlı Bases, tuvaller, ajan okuma sırası) ve çok görünümlü Kasa.base eklendi; obsidian:live görünüm ve PANO'yu sınar. Açık: yok. <!-- alan: obsidian -->
 <!-- durum:end -->
