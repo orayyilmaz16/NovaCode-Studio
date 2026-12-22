@@ -1,0 +1,19 @@
+/* NovaCode kasası: okunabilirlik parçası. Ayarlar > Görünüm > CSS parçaları'ndan aç/kapat.
+   Not: grafik düğümlerinin şekli CSS ile değişmez (canvas çizimi); yalnız renk değişkenleri etkilenir.
+   Üretilmez; elle düzenleyebilirsin (kasa üreticisi dokunmaz). */
+
+/* Grafik: çizgi ve düğüm renkleri daha okunur */
+.graph-view.color-line { color: var(--text-faint); }
+.graph-view.color-text { color: var(--text-normal); }
+.graph-view.color-fill-highlight { color: var(--interactive-accent); }
+
+/* Tuval: kart metni biraz büyük, satır aralığı rahat */
+.canvas-node-content .markdown-preview-view { font-size: 0.95em; line-height: 1.45; }
+.canvas-node-label { font-weight: 600; }
+
+/* Bases (tablo ve kart): sıkı, taranabilir satırlar */
+.bases-table-container .bases-td, .bases-table-container .bases-th { padding-block: 4px; }
+.bases-table-container .bases-th { position: sticky; top: 0; }
+
+/* Özellikler paneli: ön yazı yoğun notlarda daha az yer kaplar */
+.metadata-container { --metadata-label-width: 8em; }

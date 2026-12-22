@@ -233,7 +233,11 @@ ${[
   VIEW("Bayat notlar (en eski üstte)", 'file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")', ["file.name", "type", "file.mtime", "file.size"], "file.mtime"),
   VIEW("Bakım (büyükten küçüğe)", 'file.inFolder("docs/brain")', ["file.name", "type", "file.size", "file.mtime"], "file.size", "DESC"),
 ].join("")}`;
+/** Obsidian Özellikler (Properties) türleri: ön yazı alanları panelde doğru türle (liste/metin/etiket) görünür. Kasadaki her ön yazı anahtarı burada tanımlı olmalı (vault.test.cjs denetler). */
+export const PROPERTY_TYPES = { action: "text", purpose: "text", type: "text", parent: "text", month: "text", reads: "multitext", writes: "multitext", watches: "multitext", enforcedBy: "multitext", triggers: "multitext", tags: "tags" };
+export const TYPES_FILE = ".obsidian/types.json";
 export const SEED_FILES = {
+  [TYPES_FILE]: JSON.stringify({ types: PROPERTY_TYPES }, null, 2) + "\n",
   [`${BASES_DIR}/Kasa.base`]: KASA_BASE,
   [`${BASES_DIR}/Aksiyonlar.base`]: BASE('file.inFolder("docs/brain/actions")', "Aksiyonlar", ["file.name", "purpose", "triggers", "reads", "writes", "watches", "enforcedBy", "file.mtime"], "file.name", "ASC"),
   [`${BASES_DIR}/Test-kapsami.base`]: BASE('file.inFolder("docs/brain/actions")', "Test kapsamı (aksiyon → denetleyen test, izlenen kod)", ["file.name", "enforcedBy", "watches", "file.mtime"], "file.name", "ASC"),
@@ -1140,6 +1144,26 @@ export function health(root = ROOT, files = listNotes(root), now = new Date()) {
     return days > HEALTH.wikiDriftDays ? { tr, en, days, behind: a < b ? tr : en } : null;
   }).filter(Boolean).sort((x, y) => y.days - x.days);
   return { split, near, big, stale, drift, wiki, enforce: enforcement(root, files), links: linkHealth(root, files) };
+}
+
+/**
+ * Kasa sağlık skoru (0-100, yüksek iyi). Salt okunur özet: her kalem tavanlı ceza düşer, tek sorun skoru yıkmaz.
+ * Kalemler: bölünmesi gereken not (5), yaklaşan boyut (2), kod notun önüne geçti (1, en çok 10), bayat (1, en çok 10),
+ * wiki kayması (2), testsiz aksiyon (4), anılmayan test (2), az bağlı not (1, en çok 10). Dönen: { score, parts:[[etiket, ceza]] }.
+ */
+export function healthScore(h) {
+  const cap = (n, per, max) => Math.min(max, n * per);
+  const parts = [
+    ["bölünmesi gereken not", cap(h.split.length, 5, 25)],
+    ["yaklaşan boyut", cap(h.near.length, 2, 10)],
+    ["kod notun önüne geçti", cap(h.drift.length, 1, 10)],
+    ["bayat not", cap(h.stale.length, 1, 10)],
+    ["wiki TR↔EN kayması", cap(h.wiki.length, 2, 10)],
+    ["testsiz aksiyon", cap(h.enforce.uncovered.length, 4, 20)],
+    ["hiçbir aksiyonda anılmayan test", cap((h.enforce.orphanTests || h.enforce.unreferenced || []).length, 2, 10)],
+    ["az bağlı not", cap(h.links.weakTotal, 1, 10)],
+  ].filter(([, p]) => p > 0);
+  return { score: Math.max(0, 100 - parts.reduce((n, [, p]) => n + p, 0)), parts };
 }
 
 /**

@@ -153,6 +153,20 @@ const root = path.join(__dirname, '..', '..');
   W('docs/brain/bases/Aksiyonlar.base', rd('docs/brain/bases/Aksiyonlar.base') + '  - type: cards\n    name: Kartlar\n');
   ok(run().writes.size === 0, 'tuvalin yalnız biçimi değişince ve kullanıcı Bases görünümü ekleyince yeniden yazılmaz');
   ok(!run().writes.has(V.CODE_CANVAS_FILE), 'kod tuvali: anlam değişmedikçe yeniden yazılmaz');
+  // Özellik şeması: gerçek kasadaki her ön yazı anahtarı PROPERTY_TYPES'ta tanımlı, liste alanları multitext
+  {
+    const seen = new Map();
+    const walk = (d) => { for (const e of fs.readdirSync(path.join(root, d), { withFileTypes: true })) { const p = d + '/' + e.name; if (e.isDirectory()) { if (!/^(node_modules|\.git|dist|release)$/.test(e.name)) walk(p); } else if (e.name.endsWith('.md')) { const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fs.readFileSync(path.join(root, p), 'utf8')); if (m) for (const l of m[1].split(/\r?\n/)) { const k = /^([A-Za-z][\w-]*):(.*)$/.exec(l); if (k) seen.set(k[1], (seen.get(k[1]) || false) || k[2].trim().startsWith('[')); } } } };
+    for (const d of ['docs', 'durum.d', 'changelog.d']) walk(d);
+    const missing = [...seen.keys()].filter((k) => !(k in V.PROPERTY_TYPES));
+    ok(missing.length === 0, 'ön yazı anahtarı PROPERTY_TYPES\'ta yok: ' + missing.join(','));
+    ok([...seen].filter(([, list]) => list).every(([k]) => ['multitext', 'tags'].includes(V.PROPERTY_TYPES[k])), 'liste alanları multitext/tags türünde');
+  }
+  // Kasa sağlık skoru: tavanlı cezalar, 0-100
+  const hs0 = V.healthScore({ split: [], near: [], drift: [], stale: [], wiki: [], enforce: { uncovered: [], orphanTests: [] }, links: { weakTotal: 0 } });
+  const hs1 = V.healthScore({ split: [1, 2], near: [1], drift: new Array(40).fill(0), stale: [], wiki: [], enforce: { uncovered: ['x'], orphanTests: [] }, links: { weakTotal: 3 } });
+  ok(hs0.score === 100 && hs0.parts.length === 0, 'sağlık skoru: ceza yoksa 100');
+  ok(hs1.score === 100 - 10 - 2 - 10 - 4 - 3 && hs1.parts.some(([k, p]) => k === 'kod notun önüne geçti' && p === 10), 'sağlık skoru: cezalar kalem başına tavanlı');
   // Rapor merkezi tuvali kayıtlı ve üretici bağlantılı
   ok('docs/brain/RAPOR.canvas' in V.THEME_CANVASES && V.THEME_CANVASES['docs/brain/RAPOR.canvas'][0] === 'buildReportCanvas', 'RAPOR tuvali kayıtlı');
   // Pano ve çok görünümlü Kasa.base

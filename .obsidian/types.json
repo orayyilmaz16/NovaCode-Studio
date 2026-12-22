@@ -1,0 +1,15 @@
+{
+  "types": {
+    "action": "text",
+    "purpose": "text",
+    "type": "text",
+    "parent": "text",
+    "month": "text",
+    "reads": "multitext",
+    "writes": "multitext",
+    "watches": "multitext",
+    "enforcedBy": "multitext",
+    "triggers": "multitext",
+    "tags": "tags"
+  }
+}
