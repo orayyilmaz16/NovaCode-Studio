@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 18:29 · auto/sablon-tuval-iyilestirme
+<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL01BUC5tZCxk -->
+- Alan: —
+- Kod (0): —
+- Belge (4): `AGENT.md`, `docs/brain/MAP.md`, `docs/brain/actions/obsidian.md`, `durum.d/20261222-152742-sablon-tuval-etkinlik-cubugu-fe10.md`
+- Durum: ✓ yalnız belge değişti
+
 ## 22.12.2026 18:28 · auto/sablon-tuval-iyilestirme
 <!-- sig:c2NyaXB0cy90ZXN0cy9jYW52YXMudGVzdC5janMs -->
 - Alan: [[actions/testing|testing]], [[actions/brain-maintenance|brain-maintenance]], [[actions/obsidian|obsidian]], [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ci-cd|ci-cd]], [[actions/security-kvkk|security-kvkk]], [[actions/ai-assistant|ai-assistant]], [[actions/audit|audit]], [[actions/brain-maintenance|brain-maintenance]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
 - Kod (27): `.github/workflows/ci-cd.yml`, `electron-main.cjs`, `electron/ai/ai.cjs`, `scripts/audit-scan.mjs`, `scripts/auto-commit.mjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/customizations.test.cjs`, `scripts/tests/electron-hardening.test.cjs`, `scripts/tests/environments.test.cjs`, `scripts/tests/location-picker.test.cjs`, `scripts/tests/mcp-session-allow.test.cjs`, `scripts/tests/topdocs.test.cjs` … (+15)
 - Belge (12): `AGENT.md`, `CLAUDE.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/mcp.md` … (+4)
-- Durum: ✓ belgelendi
-
-## 11.12.2026 11:47 · auto/20261211-044638
-<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
-- Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (5): `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`, `scripts/tests/composer-picker.test.cjs`, `src/components/ComposerPicker.tsx`, `src/services/composerPicker.ts`
-- Belge (6): `AGENT.md`, `docs/brain/actions/ai-assistant.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`, `changelog.d/20261211-084711-sohbet-slash-at-secici-425c.md`, `durum.d/20261211-084712-sohbet-secici-dbb5.md`
 - Durum: ✓ belgelendi
