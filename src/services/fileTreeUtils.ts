@@ -39,3 +39,17 @@ export function duplicateName(name: string, taken: readonly string[], isFolder =
   }
   return `${stem} copy ${Date.now()}${ext}`;
 }
+
+/**
+ * Çoklu seçimde iç içe kayıtları eler: seçilen bir klasörün içindeki öğe ayrıca işlenmez (klasör zaten onu kapsar).
+ * Yol karşılaştırması ayırıcıdan ve büyük/küçük harften bağımsızdır; yolu olmayan öğeler atılır, sıra korunur.
+ */
+export function dropNested<T extends { path?: string }>(items: readonly T[]): T[] {
+  const norm = (p: string) => p.split('\\').join('/').replace(/\/+$/, '').toLowerCase();
+  const paths = items.filter((i) => i.path).map((i) => norm(i.path as string));
+  return items.filter((i) => {
+    if (!i.path) return false;
+    const me = norm(i.path);
+    return !paths.some((p) => p !== me && me.startsWith(p + '/'));
+  });
+}

@@ -23,6 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261222-172400-gezgin-coklu-secim-d23c|feat · Gezgin: çoklu seçim]] → [[explorer]]
+- [[20261222-172359-gezgin-geri-al-eebb|feat · Gezgin: Geri al]] → [[explorer]]
 - [[20261222-170107-e2e-gezgin-panosu-a1d6|docs · e2e]] → [[explorer]] · [[ui-design]]
 - [[20261222-170106-gezgin-ctrl-surukle-kopya-cea0|feat · Gezgin: Ctrl ile sürükle kopyala]] → [[explorer]]
 - [[20261222-163435-calisma-alani-kancasi-5b1e|docs · App.tsx bölmesi]]

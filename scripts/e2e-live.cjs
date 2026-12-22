@@ -178,11 +178,13 @@ async function searchAndSave() {
 }
 
 async function explorerClipboard() {
-  console.log('\n== Gezgin: Kopyala, Kes, Yapıştır, Çoğalt, Ctrl+sürükle ==');
+  console.log('\n== Gezgin: Kopyala, Kes, Yapıştır, Çoğalt, Ctrl+sürükle, Geri al ==');
   const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-ws-'));
   fs.writeFileSync(path.join(wsDir, 'a.txt'), 'AAA');
   fs.writeFileSync(path.join(wsDir, 'b.txt'), 'BBB');
   fs.writeFileSync(path.join(wsDir, 'c.txt'), 'CCC');
+  fs.writeFileSync(path.join(wsDir, 'd.txt'), 'DDD');
+  fs.writeFileSync(path.join(wsDir, 'e.txt'), 'EEE');
   fs.mkdirSync(path.join(wsDir, 'sub'));
   const app = await launch([wsDir]);
   const at = (...p) => path.join(wsDir, ...p);
@@ -213,6 +215,19 @@ async function explorerClipboard() {
     ok(await rightClickPick('a.txt', 'Çoğalt'), 'a.txt çoğaltıldı (menü)');
     ok(await waitFor(() => fs.existsSync(at('a copy.txt')), 6000) && fs.readFileSync(at('a copy.txt'), 'utf8') === 'AAA', '"a copy.txt" oluştu');
 
+    // Çoklu seçim: Ctrl+tıkla d.txt ve e.txt seçilir; menüden Kes → sub'a Yapıştır ikisini birden taşır
+    const clickWithCtrl = async (name) => {
+      const pos = await app.call(`function (pth) { const e = [...document.querySelectorAll('[role=treeitem]')].find((x) => x.getAttribute('title') === pth); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + Math.min(r.width / 2, 60)), y: Math.round(r.y + r.height / 2) }; }`, at(name));
+      if (!pos) return false;
+      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', buttons: 1, clickCount: 1, modifiers: 2 });
+      await sleep(300);
+      return true;
+    };
+    ok(await clickWithCtrl('d.txt') && await clickWithCtrl('e.txt'), 'Ctrl+tıkla d.txt ve e.txt seçildi');
+    ok(await app.call(`function () { return document.querySelectorAll('[role=treeitem][aria-selected=true]').length >= 2; }`), 'iki öğe seçili görünür (aria-selected)');
+    ok(await rightClickPick('e.txt', 'Kes') && await rightClickPick('sub', 'Yapıştır'), 'seçili iki öğe kesilip sub\'a yapıştırıldı');
+    ok(await waitFor(() => fs.existsSync(at('sub', 'd.txt')) && fs.existsSync(at('sub', 'e.txt')) && !fs.existsSync(at('d.txt')) && !fs.existsSync(at('e.txt')), 8000), 'çoklu seçim: d.txt ve e.txt birlikte sub\'a taşındı');
+
     // Ctrl basılı sürükle-bırak: sub içinde a.txt zaten var, kopya "a copy.txt" adıyla gelir; özgün kök dosya yerinde kalır
     const dragTo = (srcPath, dstPath, copy) => app.call(`function (srcPath, dstPath, copy) {
       const items = [...document.querySelectorAll('[role=treeitem]')];
@@ -235,6 +250,12 @@ async function explorerClipboard() {
     const move = await dragTo(at('c.txt'), at('sub'), false);
     ok(move === true, 'Ctrl\'suz sürükle-bırak olayları gönderildi');
     ok(await waitFor(() => fs.existsSync(at('sub', 'c.txt')) && !fs.existsSync(at('c.txt')), 6000) && fs.readFileSync(at('sub', 'c.txt'), 'utf8') === 'CCC', 'Ctrl\'suz sürükle taşıdı: sub/c.txt var, kökteki c.txt yok');
+
+    // Geri al (menü): son iki işlem sırayla tersine döner (taşıma, sonra Ctrl+sürükle kopyası → çöp kutusu)
+    ok(await rightClickPick('sub', 'Son işlemi geri al'), 'son işlem geri alındı (menü)');
+    ok(await waitFor(() => fs.existsSync(at('c.txt')) && !fs.existsSync(at('sub', 'c.txt')), 6000), 'geri al: c.txt kök klasöre döndü');
+    ok(await rightClickPick('sub', 'Son işlemi geri al'), 'bir önceki işlem geri alındı (menü)');
+    ok(await waitFor(() => !fs.existsSync(at('sub', 'a copy.txt')), 8000) && fs.existsSync(at('a.txt')), 'geri al: Ctrl+sürükle kopyası çöp kutusuna gitti, özgün a.txt yerinde');
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 

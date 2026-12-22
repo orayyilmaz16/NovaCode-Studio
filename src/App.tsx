@@ -896,7 +896,7 @@ export function App() {
     return () => window.removeEventListener('blur', onBlur);
   });
 
-  const { refreshTree, handleCreateFile, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste } = useFileOperations({
+  const { refreshTree, handleCreateFile, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, undoCount } = useFileOperations({
     currentRootPath, files, setFiles, setOpenFiles, setActiveFileId, openFilesRef, liveContent, loadTree, refreshGitStatus, addLog, handleSelectFile, closeTabsNow,
   });
 
@@ -1468,7 +1468,8 @@ export function App() {
   const eRecent = useEvent((p: string) => void handleOpenRecent(p));
   const eRename = useEvent((item: FileItem, name: string) => void handleRename(item, name));
   const eDuplicate = useEvent((item: FileItem) => void handleDuplicate(item));
-  const ePaste = useEvent((item: FileItem, mode: 'copy' | 'cut', dir: string) => void handlePaste(item, mode, dir));
+  const eUndo = useEvent(() => void handleUndo());
+  const ePaste = useEvent((items: FileItem[], mode: 'copy' | 'cut', dir: string) => void handlePaste(items, mode, dir));
   const eDelete = useEvent((id: string) => void handleDeleteFile(id));
   const eRefresh = useEvent(() => void refreshTree());
   const collabCfg = useMemo(() => ({ enabled: collabEnabled && collabUrlValid, url: collabUrl.trim(), token: collabToken, room: collabEnabled && currentRootPath ? getCollabRoomId(currentRootPath) : '', root: currentRootPath || '' }), [collabEnabled, collabUrlValid, collabUrl, collabToken, currentRootPath]);
@@ -1794,6 +1795,8 @@ export function App() {
                     onRename={eRename}
                     onDuplicate={eDuplicate}
                     onPaste={ePaste}
+                    canUndo={undoCount > 0}
+                    onUndo={eUndo}
                     onDelete={eDelete}
                     onRefresh={eRefresh}
                     onLoadChildren={loadLazyChildren}

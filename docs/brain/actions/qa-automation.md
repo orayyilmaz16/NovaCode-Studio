@@ -61,6 +61,9 @@ Sağlık raporu, duman testi, QA kapıları ve statik denetim temel çizgisini *
 ## e2e:live sınırı: Kaynak Denetimi (22.12.2026)
 Kaynak Denetimi paneli GitHub hesabı bağlanmadan değişiklikleri göstermez ("önce GitHub hesabınızı bağlayın"); bu yüzden git paneli uçtan uca sınanamaz. Gerçek giriş gerekir (açık iş: eski-00). Denenen git senaryosu bu yüzden `e2e-live.cjs`'ten kaldırıldı (otomatik commit onu bir an main'e sokmuştu). Git işlemleri `scripts/tests/git-*.test.cjs` ile gerçek depolarda sınanır.
 
+## e2e:live gezgin senaryosu (22.12.2026)
+`E2E_ONLY=explorer`: sağ tık menüsünden Kopyala/Kes/Yapıştır/Çoğalt/Geri al, Ctrl+tık çoklu seçim ve Ctrl'lu/Ctrl'suz sürükle-bırak gerçek uygulamada denenir, sonuçlar dosya sisteminden doğrulanır. Ağaç öğeleri tam yola (`title`) göre seçilir; sayfa koduna değerler `app.call(fn, ...args)` ile **değer olarak** geçer (koda gömülmez, CodeQL `js/bad-code-sanitization` bunu ister). `E2E_DEBUG=1` sayfa konsolunu yansıtır. Ayrıntı: testing.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

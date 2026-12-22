@@ -1,5 +1,6 @@
 import { t } from '../i18n/uiText';
 import type { FileItem } from '../types';
+import type { UndoEntry } from './fileUndo';
 
 // Gezgin'de yeniden adlandırma ve sürükle-bırak taşıma: App.tsx'ten taşındı, gövde aynı (yeni davranış yok).
 // Güvenlik ana süreçte de denetlenir (fs:renameItem: kapsam + üzerine yazmama).
@@ -9,9 +10,11 @@ interface Deps {
   addLog: (type: 'info' | 'log' | 'warn' | 'error', text: string) => void;
   remapTabs: (from: string, to: string, newName?: string) => void;
   refreshTree: () => Promise<void>;
+  /** Başarılı işlemi geri alma yığınına yazar (isteğe bağlı). */
+  record?: (e: UndoEntry) => void;
 }
 
-export function createFileMoves({ addLog, remapTabs, refreshTree }: Deps) {
+export function createFileMoves({ addLog, remapTabs, refreshTree, record }: Deps) {
   const handleRename = async (item: FileItem, newName: string) => {
     if (!item.path || !window.electronAPI?.renameItem) return;
     const oldPath = item.path;
@@ -24,6 +27,7 @@ export function createFileMoves({ addLog, remapTabs, refreshTree }: Deps) {
     }
     // Açık sekmeleri yeni yola taşı (klasör adı değiştiyse içindeki dosyalar da)
     remapTabs(oldPath, next, newName);
+    record?.({ kind: 'rename', from: oldPath, to: next });
     await refreshTree();
     addLog('info', t('appRenamed').replace('{a}', item.name).replace('{b}', newName));
   };
@@ -40,6 +44,7 @@ export function createFileMoves({ addLog, remapTabs, refreshTree }: Deps) {
       return;
     }
     remapTabs(srcPath, next);
+    record?.({ kind: 'move', from: srcPath, to: next });
     await refreshTree();
     addLog('info', t('appMoved').replace('{a}', name).replace('{b}', targetDir));
   };

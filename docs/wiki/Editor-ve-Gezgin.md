@@ -17,6 +17,8 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 ## Gezgin
 - Satır içi dosya oluşturma ve yeniden adlandırma
 - Sürükle-bırak ile taşıma
+- **Çoklu seçim:** Ctrl+tık ekler/çıkarır, Shift+tık aralık seçer, Ctrl+A tümünü seçer, Esc temizler; kopyala, kes, sürükle ve sil toplu çalışır
+- **Geri al (Ctrl+Z):** son taşıma, yeniden adlandırma ve kopyalamayı geri alır (kopya çöp kutusuna gider, kalıcı silme yok)
 - **Kopyala / Kes / Yapıştır** (sağ tık ya da Ctrl+C / Ctrl+X / Ctrl+V): uygulama içi panoyla çalışır; kopya yapıştırınca çoğalır, kes yapıştırınca taşınır
 - **Ctrl (macOS'ta Option) basılı sürükle-bırak** kopyalar, basılı değilse taşır
 - **Çoğalt** (sağ tık): dosya ya da klasörü aynı yerde "ad copy.uzantı" olarak kopyalar; var olanı ezmez, yalnız yerel çalışma klasörü içinde çalışır
