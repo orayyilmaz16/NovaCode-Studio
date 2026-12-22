@@ -254,6 +254,24 @@ export const UI_TEXT = {
   expCopyRelPath: {
     tr: "Göreli yolu kopyala", en: "Copy relative path", de: "Relativen Pfad kopieren", ru: "Копировать относительный путь", ar: "نسخ المسار النسبي", es: "Copiar ruta relativa", fr: "Copier le chemin relatif", az: "Nisbi yolu kopyala",
   },
+  expCopyName: {
+    tr: "Adı kopyala", en: "Copy name", de: "Namen kopieren", ru: "Копировать имя", ar: "نسخ الاسم", es: "Copiar nombre", fr: "Copier le nom", az: "Adı kopyala",
+  },
+  expCopyPaths: {
+    tr: "Yolları kopyala", en: "Copy paths", de: "Pfade kopieren", ru: "Копировать пути", ar: "نسخ المسارات", es: "Copiar rutas", fr: "Copier les chemins", az: "Yolları kopyala",
+  },
+  expCopyRelPaths: {
+    tr: "Göreli yolları kopyala", en: "Copy relative paths", de: "Relative Pfade kopieren", ru: "Копировать относительные пути", ar: "نسخ المسارات النسبية", es: "Copiar rutas relativas", fr: "Copier les chemins relatifs", az: "Nisbi yolları kopyala",
+  },
+  expProperties: {
+    tr: "Özellikler", en: "Properties", de: "Eigenschaften", ru: "Свойства", ar: "الخصائص", es: "Propiedades", fr: "Propriétés", az: "Xüsusiyyətlər",
+  },
+  expPropsFile: {
+    tr: "{name}: {size}, son değişiklik {date}", en: "{name}: {size}, modified {date}", de: "{name}: {size}, geändert {date}", ru: "{name}: {size}, изменён {date}", ar: "{name}: {size}، آخر تعديل {date}", es: "{name}: {size}, modificado {date}", fr: "{name} : {size}, modifié le {date}", az: "{name}: {size}, son dəyişiklik {date}",
+  },
+  expPropsFolder: {
+    tr: "{name}: klasör, {n} öğe, son değişiklik {date}", en: "{name}: folder, {n} items, modified {date}", de: "{name}: Ordner, {n} Elemente, geändert {date}", ru: "{name}: папка, элементов: {n}, изменена {date}", ar: "{name}: مجلد، {n} عنصر، آخر تعديل {date}", es: "{name}: carpeta, {n} elementos, modificada {date}", fr: "{name} : dossier, {n} éléments, modifié le {date}", az: "{name}: qovluq, {n} element, son dəyişiklik {date}",
+  },
   expNoFolder: {
     tr: "Henüz bir klasör açmadınız.", en: "You have not opened a folder yet.", de: "Sie haben noch keinen Ordner geöffnet.", ru: "Вы ещё не открыли папку.", ar: "لم تفتح مجلدًا بعد.", es: "Aún no has abierto una carpeta.", fr: "Vous n’avez pas encore ouvert de dossier.", az: "Hələ qovluq açmamısınız.",
   },

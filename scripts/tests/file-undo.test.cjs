@@ -39,6 +39,8 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
   ok(/\[currentRootPath\]\);/.test(ops) && /undoRef\.current = \[\]/.test(ops), 'çalışma klasörü değişince yığın sıfırlanır');
   ok(/existed = await api\.readDirectory\(parent\)/.test(ops) && /if \(made && !existed\) record\(\{ kind: 'create'/.test(ops), 'oluştur: yalnız önceden olmayan öğe geri alma yığınına yazılır (var olan dosya çöpe gitmez)');
   const tree = rd('src/components/FileTree.tsx');
+  ok(/expCopyName/.test(rd('src/components/FileTree.tsx')) && /expCopyPaths/.test(rd('src/components/FileTree.tsx')) && /expProperties/.test(rd('src/components/FileTree.tsx')), 'gezgin menüsü: adı kopyala, yolları kopyala (çoklu seçim) ve Özellikler var');
+  ok(/e\.altKey && !e\.shiftKey[^\n]*'Enter'[^\n]*onProperties/.test(rd('src/components/FileTree.tsx')) && /e\.altKey && e\.shiftKey[^\n]*'c'/.test(rd('src/components/FileTree.tsx')), 'gezgin klavyesi: Alt+Enter Özellikler, Shift+Alt+C yolu kopyalar');
   ok(/e\.key\.toLowerCase\(\) === 'z'/.test(tree) && /closest\?\.\('input, textarea'\)/.test(tree) && /t\('expUndo'\)/.test(tree), 'Ctrl+Z (giriş alanında devre dışı) ve menü satırı var');
   ok(/onUndo=\{eUndo\}/.test(rd('src/App.tsx')) && /canUndo=\{undoCount > 0\}/.test(rd('src/App.tsx')), 'App geri almayı gezgine bağlar');
   const ui = rd('src/i18n/uiText.ts');

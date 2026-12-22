@@ -694,6 +694,7 @@ export interface ElectronBridge {
   };
   renameItem: (oldPath: string, newPath: string) => Promise<{ success: boolean; error?: string }>;
   copyItem: (srcPath: string, destPath: string) => Promise<{ success: boolean; error?: string }>;
+  statItem: (target: string) => Promise<{ success: boolean; error?: string; isDir?: boolean; isLink?: boolean; size?: number; mtimeMs?: number; entries?: number }>;
   getGitStatus: (repoPath: string) => Promise<GitStatus>;
   gitCommit: (repoPath: string, message: string) => Promise<{ success: boolean; stdout?: string; stderr?: string }>;
   gitPush: (repoPath: string) => Promise<{ success: boolean; stdout?: string; stderr?: string }>;

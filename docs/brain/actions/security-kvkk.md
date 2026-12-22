@@ -97,6 +97,9 @@ IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan
 ## Yeni IPC kanalı: fs:copyItem (22.12.2026)
 Gezgin "Çoğalt" için `fs:copyItem`: yalnız yerel, kaynak ve hedef çalışma klasörü içinde (dışarıdan veri çekilemez, dışarıya yazılamaz), var olanı ezmez, kök ve üst düzey sembolik bağ reddedilir, klasör içi bağlar bağın kendisi olarak kopyalanır. Veri cihazdan çıkmaz; yeni saklama, 3. parti ya da yurt dışı aktarım yok (KVKK etkisi yok). Ayrıntı: explorer, DECISIONS 22.12.2026.
 
+## fs:statItem (22.12.2026)
+Özellikler menüsü için eklenen `fs:statItem` yalnız üst veri döndürür (boyut, tarih, klasörde öğe sayısı); çalışma klasörü dışı ve uzak yollar reddedilir, içerik okunmaz, yeni 3. parti yok. Testi `fs-handlers.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

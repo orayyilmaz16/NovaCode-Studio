@@ -97,6 +97,9 @@ Etkinlik çubuğu `ActivityBar.tsx`, panel eylemleri `usePanelActions.ts`, dosya
 ## Sekme grupları kancası (22.12.2026)
 Bölme aç/kapat, gruba odaklan, sekmeyi gruptan kapat/seç ve sürükleyip bırak eylemleri `src/services/useTabGroups.ts` kancasına taşındı (karar mantığı `splitLayout.ts`'te kaldı; App.tsx ~2050 satır). Davranış aynı.
 
+## Gezgin menüsü ek öğeleri (22.12.2026)
+Yeni menü öğeleri mevcut `MenuItem` biçimini ve `lucide` simgelerini kullanır (Info); yeni yüzey, renk, gölge ya da iletişim kutusu yok: Özellikler sonucu çıktı paneline yazılır. Çoklu seçim menüsüne yolları kopyala öğeleri eklendi.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

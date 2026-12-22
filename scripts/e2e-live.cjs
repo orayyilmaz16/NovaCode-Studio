@@ -244,6 +244,10 @@ async function explorerClipboard() {
     ok(await rightClickPick('f1.txt', 'Kopyala') && await rightClickPick('f2.txt', 'Yapıştır'), 'f1.txt kopyalanıp aynı klasöre (f2.txt üzerinden) yapıştırıldı');
     ok(await waitFor(() => fs.existsSync(at('f1 copy.txt')) && fs.readFileSync(at('f1 copy.txt'), 'utf8') === 'f1', 8000), 'aynı klasöre yapıştırınca "f1 copy.txt" oluştu (ad çakışması)');
 
+    // Yeni menü öğeleri: tıklanabilir bulunur ve tıklayınca arayüz çökmeden ağaç ayakta kalır
+    ok(await rightClickPick('f2.txt', 'Özellikler') && await rightClickPick('f2.txt', 'Adı kopyala'), 'menüde Özellikler ve Adı kopyala var, tıklanır');
+    ok(await app.call(`function () { return document.querySelectorAll('[role=treeitem]').length > 3; }`), 'Özellikler sonrası ağaç ayakta');
+
     // Shift+tık aralık seçimi ve erişilebilirlik öznitelikleri
     ok(await clickWithMods('f1.txt', 0) && await clickWithMods('f3.txt', 8), 'f1.txt tıklandı, Shift+tık f3.txt');
     const sel = await app.call(`function (p1, p2, p3) { const g = (p) => document.querySelector('[role=treeitem][title="' + p.replace(/\\\\/g, '\\\\\\\\') + '"]'); return [p1, p2, p3].map((p) => g(p) && g(p).getAttribute('aria-selected')).join(','); }`, at('f1.txt'), at('f2.txt'), at('f3.txt'));

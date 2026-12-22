@@ -17,9 +17,12 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[testing]] (2): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
 - [[http-client]] (1): [[DECISIONS#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.ts…]]
 - [[mcp]] (1): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]]
-- [[notebook]] (1): [[DECISIONS#17.12.2026 — Notebook (.ipynb) Jupyter gerektirmeyen yerel çekirdek|17.12.2026 — Notebook (.ipynb): Jupyter gerekti…]]
 - [[performance]] (1): [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
+- [[security-kvkk]] (1): [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
 <!-- vault:topics:end -->
+
+## 22.12.2026 — Özellikler için ayrı salt okunur IPC (`fs:statItem`)
+Özellikler menüsü mevcut kanallarla yapılamazdı (`readDir` ağacı doldurur, `readFile` içerik okur). Yalnız `lstat` + klasörde `readdir` sayısı döndüren tek amaçlı kanal eklendi; çalışma klasörü ve uzak yol denetimi `copyItem` ile aynı. Sonuç arayüzde çıktı paneline yazılır (yeni pencere/iletişim kutusu yok, arayüz sade kalır).
 
 ## 22.12.2026 — Geri al: oluşturma yalnız yeni öğeyse kaydedilir
 `fs:createFile`/`fs:createFolder` var olan öğeye dokunmadan başarı döner (idempotent). Geri alma "oluştur"u çöp kutusuna taşıdığı için, var olan bir dosyayla aynı ad girildiğinde kayıt alınırsa kullanıcının mevcut dosyası çöpe giderdi. Karar: oluşturma kaydı yalnız öğe işlemden önce yoksa yazılır (önceden `readDirectory` ile bakılır; bakılamazsa kayıt alınmaz). Ters işlem hâlâ yalnız çöp kutusu, kalıcı silme yok. Ayrıca `vault.test.cjs` hız eşiği 30 sn'ye çıkarıldı (yük dalgalanması).
@@ -140,11 +143,8 @@ Bkz: [[actions/security-kvkk|security-kvkk]] · [[actions/testing|testing]] · [
 - Yeni bağımlılık `mermaid` (tembel yüklenir, ana paket aynı; çıktı strict + DOMPurify + `<img data:>`). Neden: standart sözdizimi, elle alt küme yazmaya göre bakım yükü düşük.
 - App.tsx: git yenileme `useGitRefresh`, ağaç eşitleme `useTreeSync` kancalarına taşındı (davranış aynı).
 
-## 17.12.2026 — Notebook (.ipynb): Jupyter gerektirmeyen yerel çekirdek
-- Defter görünümü + gömülü Python çalıştırıcısı (`nb:*` kanalları). Karar: Jupyter/ipykernel bağımlılığı YOK (kurulum yükü ve ZMQ/ağ yüzeyi yok); bedeli: yalnız Python, kesme sinyali yok (Durdur = süreci öldür). Güvenlik: yalnız tıklayınca + güvenilen klasörde; html/js/svg çıktı çizilmez.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (123) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (124) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

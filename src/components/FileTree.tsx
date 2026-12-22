@@ -26,6 +26,7 @@ import {
   Scissors,
   ClipboardPaste,
   Undo2,
+  Info,
 } from 'lucide-react';
 import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
@@ -63,6 +64,7 @@ export interface FileTreeProps {
   onPaste?: (items: FileItem[], mode: 'copy' | 'cut', targetDir: string) => void;
   canUndo?: boolean;
   onUndo?: () => void;
+  onProperties?: (item: FileItem) => void;
   /** Sürükle-bırak: mutlak kaynak yolu çalışma klasörü içindeki hedef klasöre taşınır. */
   onMove?: (srcPath: string, targetDir: string) => void;
   onDelete: (id: string) => void;
@@ -182,6 +184,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   onPaste,
   canUndo,
   onUndo,
+  onProperties,
   onMove,
   onDelete,
   onRefresh,
@@ -538,12 +541,16 @@ export const FileTree: React.FC<FileTreeProps> = ({
     }
     if (picked.size > 1 && picked.has(item.id)) {
       const many = pickedItems();
+      const paths = many.map((i) => i.path).filter((p): p is string => !!p);
       return [
         { label: t('expSelectedCount').replace('{n}', String(many.length)), disabled: true },
         { separator: true },
         { label: t('expCopy'), icon: <Copy size={13} />, shortcut: 'Ctrl+C', onClick: () => setClip({ items: many, mode: 'copy' }) },
         { label: t('expCut'), icon: <Scissors size={13} />, shortcut: 'Ctrl+X', onClick: () => setClip({ items: many, mode: 'cut' }) },
         { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(targetDir(item)) },
+        { separator: true },
+        { label: t('expCopyPaths'), icon: <Copy size={13} />, disabled: !paths.length, onClick: () => copy(paths.join('\n')) },
+        { label: t('expCopyRelPaths'), icon: <Copy size={13} />, disabled: !paths.length, onClick: () => copy(paths.map(relPath).join('\n')) },
         { separator: true },
         { label: t('expDelete'), icon: <Trash2 size={13} />, shortcut: 'Del', danger: true, onClick: () => askDelete(many) },
       ];
@@ -562,6 +569,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
       { separator: true },
       { label: t('expCopyPath'), icon: <Copy size={13} />, disabled: !item.path, onClick: () => item.path && copy(item.path) },
       { label: t('expCopyRelPath'), icon: <Copy size={13} />, disabled: !item.path, onClick: () => item.path && copy(relPath(item.path)) },
+      { label: t('expCopyName'), icon: <Copy size={13} />, onClick: () => copy(item.name) },
+      { label: t('expProperties'), icon: <Info size={13} />, disabled: !item.path || !onProperties, onClick: () => onProperties?.(item) },
       { separator: true },
       { label: t('expReveal'), icon: <ExternalLink size={13} />, disabled: !item.path, onClick: () => item.path && void window.electronAPI?.revealInFolder(item.path) },
       { label: t('expOpenInTerminal'), icon: <SquareTerminal size={13} />, disabled: !dir || !onOpenInTerminal, onClick: () => dir && onOpenInTerminal?.(dir) }
@@ -625,6 +634,9 @@ export const FileTree: React.FC<FileTreeProps> = ({
       if (canUndo && onUndo) { e.preventDefault(); onUndo(); }
       return;
     }
+    // Alt+Enter: Özellikler; Shift+Alt+C: yolu kopyala (Ctrl ile göreli yol) — VS Code / Windows alışkanlığı
+    if (e.altKey && !e.shiftKey && !e.ctrlKey && !e.metaKey && e.key === 'Enter' && cur?.node.item.path && onProperties) { e.preventDefault(); onProperties(cur.node.item); return; }
+    if (e.altKey && e.shiftKey && !e.metaKey && e.key.toLowerCase() === 'c' && cur?.node.item.path) { e.preventDefault(); copy(e.ctrlKey ? relPath(cur.node.item.path) : cur.node.item.path); return; }
     const focus = (i: number, extend = false) => {
       const r = visible[Math.max(0, Math.min(visible.length - 1, i))];
       if (!r) return;

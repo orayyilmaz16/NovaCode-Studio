@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261222-183929-gezgin-ozellikler-kopyala-a57b|feat · Gezgin]] → [[explorer]]
 - [[20261222-182641-sekme-bolme-kancasi-ae45|docs · App.tsx bölmesi]] → [[ci-cd]]
 - [[20261222-181314-test-kararlilik-79e3|docs · Testler]] → [[explorer]] · [[motion]] · [[ui-design]]
 - [[20261222-181313-gezgin-geri-al-olustur-klavye-ec6a|improve · Gezgin]] → [[explorer]]
