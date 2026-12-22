@@ -80,7 +80,7 @@ Simge düğmelerine `aria-label`/`title`; odak halkası `:focus-visible`; kontra
 Tarihli düzeltmeler (17.11–09.12.2026: denetim dalgaları, yüzen arayüz, ayarlar bölmeleri, bağlayıcı simgesi): [[details/ui-design-gecmis|ui-design-gecmis]].
 
 ## App.tsx bölmesi: kabuk dinleyicileri (22.12.2026)
-Tam ekran, yoğunluk özniteliği, Zen kısayolları (Ctrl+K Z, Esc Esc), yerel sunucu adresi olayı ve Ayarlar Esc kapatma etkileri `src/services/useShellListeners.ts`'e taşındı (davranış birebir; App.tsx 2511 → ~2476 satır). Etkinlik çubuğu (sol şerit, ~75 satır JSX) `src/components/ActivityBar.tsx` bileşenine taşındı (saf sunum, durum App.tsx'te; App.tsx ~2416 satır). Kalan gövde duruma sıkı bağlı; her adım `tsc`, `smoke:ui` ve `e2e:live` ile doğrulanır.
+Tam ekran, yoğunluk özniteliği, Zen kısayolları (Ctrl+K Z, Esc Esc), yerel sunucu adresi olayı ve Ayarlar Esc kapatma etkileri `src/services/useShellListeners.ts`'e taşındı (davranış birebir; App.tsx 2511 → ~2476 satır). Etkinlik çubuğu (sol şerit, ~75 satır JSX) `src/components/ActivityBar.tsx` bileşenine taşındı; panel eylemleri (ajan/YZ paneli, tam ekran, Zen, kenar çubuğu seçimi) `src/services/usePanelActions.ts` kancasına taşındı (App.tsx ~2369 satır, bütçe testi `app-size.test.cjs`) (saf sunum, durum App.tsx'te; App.tsx ~2416 satır). Kalan gövde duruma sıkı bağlı; her adım `tsc`, `smoke:ui` ve `e2e:live` ile doğrulanır.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)

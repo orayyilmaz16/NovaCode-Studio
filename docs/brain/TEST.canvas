@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**44** aksiyon, **159** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **44/44**. Birden çok aksiyonun paylaştığı test: **10**.",
+			"text": "## Kural → test bağı\n\n**44** aksiyon, **160** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **44/44**. Birden çok aksiyonun paylaştığı test: **10**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -207,7 +207,7 @@
 			"x": 1016,
 			"y": -64,
 			"width": 488,
-			"height": 2940,
+			"height": 2964,
 			"color": "6"
 		},
 		{
@@ -293,11 +293,11 @@
 		{
 			"id": "t-performance",
 			"type": "text",
-			"text": "## performance (4 test)\n\n[[performance]]\n\n`app-helpers` · `perf` · `render-bench` · `panel-sizes`",
+			"text": "## performance (5 test)\n\n[[performance]]\n\n`app-helpers` · `perf` · `render-bench` · `panel-sizes` · `app-size`",
 			"x": 1040,
 			"y": 1552,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "6"
 		},
 		{
@@ -305,7 +305,7 @@
 			"type": "text",
 			"text": "## preview (2 test)\n\n[[preview]]\n\n`md-export` · `preview-csp`",
 			"x": 1040,
-			"y": 1740,
+			"y": 1764,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -315,7 +315,7 @@
 			"type": "text",
 			"text": "## qa-agile (2 test)\n\n[[qa-agile]]\n\n`autopilot` · `repo-meta`",
 			"x": 1040,
-			"y": 1928,
+			"y": 1952,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -325,7 +325,7 @@
 			"type": "text",
 			"text": "## qa-automation (3 test)\n\n[[qa-automation]]\n\n`e2e-live` · `triage` · `crashlog`",
 			"x": 1040,
-			"y": 2116,
+			"y": 2140,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -335,7 +335,7 @@
 			"type": "text",
 			"text": "## release (1 test)\n\n[[release]]\n\n`release`",
 			"x": 1040,
-			"y": 2304,
+			"y": 2328,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -345,7 +345,7 @@
 			"type": "text",
 			"text": "## remote-ssh (4 test)\n\n[[remote-ssh]]\n\n`ssh-search` · `ssh` · `ssh-sftp` · `ssh-tunnel`",
 			"x": 1040,
-			"y": 2492,
+			"y": 2516,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -355,7 +355,7 @@
 			"type": "text",
 			"text": "## search-palette (7 test)\n\n[[search-palette]]\n\n`recent-commands` · `todo-search` · `search-panel` · `search-redos` · `search-smart` · `replace` · +1",
 			"x": 1040,
-			"y": 2680,
+			"y": 2704,
 			"width": 440,
 			"height": 172,
 			"color": "6"

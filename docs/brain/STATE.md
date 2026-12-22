@@ -136,7 +136,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2416 |
+| `src/App.tsx` | 2369 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 849 |
 
@@ -350,6 +350,7 @@
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
 | `src/services/useHabits.ts` | 5 |
+| `src/services/usePanelActions.ts` | 81 |
 | `src/services/usePanelSizes.ts` | 25 |
 | `src/services/usePanelState.ts` | 23 |
 | `src/services/useResizableWidth.ts` | 94 |
@@ -471,6 +472,7 @@
 | `scripts/tests/ai-tools.test.cjs` | 73 |
 | `scripts/tests/analytics.test.cjs` | 143 |
 | `scripts/tests/app-helpers.test.cjs` | 36 |
+| `scripts/tests/app-size.test.cjs` | 21 |
 | `scripts/tests/audit.test.cjs` | 71 |
 | `scripts/tests/autocommit-subject.test.cjs` | 39 |
 | `scripts/tests/autocommit.test.cjs` | 138 |
