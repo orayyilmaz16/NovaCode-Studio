@@ -50,6 +50,20 @@
       }
     },
     {
+      "query": "path:docs/brain/notlar",
+      "color": {
+        "a": 1,
+        "rgb": 12616956
+      }
+    },
+    {
+      "query": "path:server OR path:.claude OR path:.github",
+      "color": {
+        "a": 1,
+        "rgb": 9741240
+      }
+    },
+    {
       "query": "path:docs/brain",
       "color": {
         "a": 1,
@@ -94,14 +108,14 @@
   ],
   "collapse-display": true,
   "showArrow": false,
-  "textFadeMultiplier": 0,
-  "nodeSizeMultiplier": 1,
-  "lineSizeMultiplier": 1,
+  "textFadeMultiplier": -0.6,
+  "nodeSizeMultiplier": 1.15,
+  "lineSizeMultiplier": 0.7,
   "collapse-forces": true,
-  "centerStrength": 0.518713248970312,
-  "repelStrength": 10,
+  "centerStrength": 0.45,
+  "repelStrength": 12,
   "linkStrength": 1,
-  "linkDistance": 250,
+  "linkDistance": 200,
   "scale": 0.25883865621813124,
   "close": false
 }

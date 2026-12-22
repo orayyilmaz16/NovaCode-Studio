@@ -272,12 +272,33 @@ const root = path.join(__dirname, '..', '..');
   const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-g-'));
   fs.mkdirSync(path.join(tmp2, '.obsidian'));
   fs.writeFileSync(path.join(tmp2, '.obsidian/graph.json'), JSON.stringify({ scale: 0.5, repelStrength: 3, search: '-path:x', colorGroups: [] }));
+  fs.writeFileSync(path.join(tmp2, V.GRAPH_SEED_FILE), JSON.stringify({ version: V.GRAPH_SEED.version })); // damgalı kasa: tohum uygulanmaz, kullanıcı ayarı korunur
   fs.writeFileSync(path.join(tmp2, 'a.md'), '# a\n');
   const pg = V.plan({ root: tmp2, files: ['a.md'], read: (f) => fs.readFileSync(path.join(tmp2, f), 'utf8') });
   const gj = JSON.parse(pg.writes.get('.obsidian/graph.json'));
   ok(gj.scale === 0.5 && gj.repelStrength === 3 && gj.search === '' && gj.colorGroups.length === V.GRAPH_MANAGED.colorGroups.length, 'graph.json: renk grupları/filtre yönetilir, yakınlaştırma ve kuvvetler korunur');
   ok(gj.colorGroups[0].query === '[type:harita]' && gj.colorGroups.findIndex((c) => c.query === '[type:aksiyon]') < gj.colorGroups.findIndex((c) => c.query === 'path:docs/brain'), 'renk grubu sırası: özel önce (ilk eşleşen kazanır), türe göre');
   ok(!V.problems(pg).some((e) => /graph\.json/.test(e)), 'grafik ayarı farkı hata değil uyarı (Obsidian açıkken geri yazabilir)');
+  ok(!pg.writes.has(V.GRAPH_SEED_FILE), 'damga güncelse tohum yeniden yazılmaz');
+  { // okunabilirlik tohumu: damga yokken BİR kez uygulanır, kullanıcı değerlerini ezer; sonra korunur; sürüm artınca yeniden
+    const tmp5 = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-vault-s-'));
+    fs.mkdirSync(path.join(tmp5, '.obsidian'));
+    fs.writeFileSync(path.join(tmp5, '.obsidian/graph.json'), JSON.stringify({ scale: 0.3, repelStrength: 3, lineSizeMultiplier: 1, colorGroups: [] }));
+    fs.writeFileSync(path.join(tmp5, 'a.md'), '# a\n');
+    const rd5 = (f) => fs.readFileSync(path.join(tmp5, f), 'utf8');
+    const p1 = V.plan({ root: tmp5, files: ['a.md'], read: rd5 });
+    const g1 = JSON.parse(p1.writes.get('.obsidian/graph.json'));
+    ok(g1.lineSizeMultiplier === V.GRAPH_SEED.values.lineSizeMultiplier && g1.repelStrength === V.GRAPH_SEED.values.repelStrength && g1.scale === 0.3, 'tohum: ilk seferde okunabilirlik değerleri yazılır, yakınlaştırma (scale) korunur');
+    ok(JSON.parse(p1.writes.get(V.GRAPH_SEED_FILE)).version === V.GRAPH_SEED.version, 'tohum: damga dosyası yazılır');
+    fs.writeFileSync(path.join(tmp5, '.obsidian/graph.json'), JSON.stringify({ ...g1, lineSizeMultiplier: 2, repelStrength: 5 }));
+    fs.writeFileSync(path.join(tmp5, V.GRAPH_SEED_FILE), p1.writes.get(V.GRAPH_SEED_FILE));
+    const p2 = V.plan({ root: tmp5, files: ['a.md'], read: rd5 });
+    ok(!p2.writes.has(V.GRAPH_SEED_FILE) && (!p2.writes.has('.obsidian/graph.json') || JSON.parse(p2.writes.get('.obsidian/graph.json')).lineSizeMultiplier === 2), 'tohum: ikinci seferde kullanıcı değişikliği (çizgi kalınlığı 2) ezilmez');
+    fs.writeFileSync(path.join(tmp5, V.GRAPH_SEED_FILE), JSON.stringify({ version: 0 }));
+    ok(V.plan({ root: tmp5, files: ['a.md'], read: rd5 }).writes.has(V.GRAPH_SEED_FILE), 'tohum: damga sürümü eskiyse yeniden uygulanır');
+    ok(V.GRAPH_SEED.values.textFadeMultiplier < 0 && V.GRAPH_SEED.values.lineSizeMultiplier < 1 && V.GRAPH_SEED.values.nodeSizeMultiplier > 1, 'tohum değerleri okunabilirlik yönünde (etiket erken, ince çizgi, büyük düğüm)');
+    fs.rmSync(tmp5, { recursive: true, force: true });
+  }
   fs.rmSync(tmp2, { recursive: true, force: true });
 
   // ---- karar günlüğü arşivi

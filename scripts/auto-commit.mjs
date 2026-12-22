@@ -180,7 +180,7 @@ try {
   const held = paths.filter((p) => NEEDS_APPROVAL.test(p));
   if (held.length) say(`Onay bekliyor, commit edilmedi: ${held.join(", ")} (kurucu onayı gerekir)`);
   // Obsidian'ın yakınlaştırma/kuvvet yazımı tek başına commit/PR açmasın (yönetilen anahtarlar aynıysa atla)
-  const graphNoise = paths.includes(GRAPH_FILE) && existsSync(GRAPH_FILE) && graphViewOnly(tryGit("show", `HEAD:${GRAPH_FILE}`) || "", readFileSync(GRAPH_FILE, "utf8"));
+  const graphNoise = paths.includes(GRAPH_FILE) && existsSync(GRAPH_FILE) && graphViewOnly(tryGit("show", `HEAD:${GRAPH_FILE}`) || "", readFileSync(GRAPH_FILE, "utf8"), paths);
   const files = paths.filter((p) => !EXCLUDE.test(p) && !NEEDS_APPROVAL.test(p) && !(graphNoise && p === GRAPH_FILE));
   let subject = "";
   let list = [];

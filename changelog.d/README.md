@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261222-075803-test-tuvali-grafik-7a62|docs · Proje beyni]] → [[settings]] · [[qa-agile]] · [[testing]]
 - [[20261222-073837-e2e-live-genisletme-72eb|docs · Uçtan uca sınama]] → [[docs/brain/actions/audit|audit]] · [[search-palette]]
 
 Bağlam: [[MAP]]

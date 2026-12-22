@@ -28,6 +28,7 @@ const ok = (c, m) => { assert.ok(c, m); console.log('ok   ' + m); };
   // Obsidian yakınlaştırması tek başına commit sebebi olmaz; renk grupları değişirse olur
   const g = (o) => JSON.stringify({ search: '', showOrphans: true, colorGroups: [{ query: 'a' }], scale: 0.3, ...o });
   ok(L.graphViewOnly(g({}), g({ scale: 0.5, repelStrength: 9 })) === true, 'graph.json: yalnız scale/kuvvet değişimi gürültü');
+  ok(L.graphViewOnly(g({}), g({ scale: 0.5 }), ['.obsidian/nova-graph-seed.json']) === false && L.graphViewOnly(g({}), g({ scale: 0.5 }), ['x.md']) === true, 'graph.json: tohum damgası değiştiyse görünüm değerleri gürültü sayılmaz, damgasızken sayılır');
   ok(L.graphViewOnly(g({}), g({ colorGroups: [{ query: 'b' }] })) === false, 'graph.json: renk grubu değişimi commit edilir');
   ok(L.graphViewOnly('', g({})) === false && L.graphViewOnly(g({}), '{bozuk') === false, 'graph.json: okunamazsa commit edilir');
 
