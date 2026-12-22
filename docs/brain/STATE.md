@@ -179,7 +179,7 @@
 | `src/components/EditorArea.tsx` | 921 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1145 |
+| `src/components/FileTree.tsx` | 1161 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1129 |
@@ -280,7 +280,7 @@
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/fileOps.ts` | 84 |
 | `src/services/fileTreeUtils.ts` | 55 |
-| `src/services/fileUndo.ts` | 28 |
+| `src/services/fileUndo.ts` | 30 |
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 89 |
@@ -347,7 +347,7 @@
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
 | `src/services/useFileMoves.ts` | 53 |
-| `src/services/useFileOperations.ts` | 201 |
+| `src/services/useFileOperations.ts` | 205 |
 | `src/services/useFocusTrap.ts` | 59 |
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
@@ -418,7 +418,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 309 |
+| `scripts/e2e-live.cjs` | 332 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -513,7 +513,7 @@
 | `scripts/tests/external-url.test.cjs` | 15 |
 | `scripts/tests/file-ops.test.cjs` | 71 |
 | `scripts/tests/file-tree-utils.test.cjs` | 48 |
-| `scripts/tests/file-undo.test.cjs` | 44 |
+| `scripts/tests/file-undo.test.cjs` | 47 |
 | `scripts/tests/formatter.test.cjs` | 158 |
 | `scripts/tests/fs-handlers.test.cjs` | 248 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
@@ -618,7 +618,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 496 |
+| `scripts/tests/vault.test.cjs` | 497 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |

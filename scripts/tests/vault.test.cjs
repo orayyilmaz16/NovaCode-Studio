@@ -403,7 +403,8 @@ const root = path.join(__dirname, '..', '..');
   let code = 0;
   try { real = execFileSync(process.execPath, [path.join(root, 'scripts/vault.mjs'), '--check'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { code = e.status; real = String(e.stdout) + String(e.stderr); }
   ok(code === 0 && /1 parça, 0 yetim/.test(real), 'gerçek depo: kasa grafiği tek parça, yetim yok, bloklar güncel', real.slice(-600));
-  ok(Date.now() - t0 < 10000, `gerçek depo denetimi hızlı (${Date.now() - t0} ms)`);
+  // Tek başına ~2 sn sürer; tam test paketi paralel koşarken 20 sn'ye çıktığı görüldü (22.12.2026, iki kez ilk denemede düştü). Eşik yük dalgalanmasına dayanır, O(n²) gerilemesini yine yakalar.
+  ok(Date.now() - t0 < 30000, `gerçek depo denetimi hızlı (${Date.now() - t0} ms; tek başına ~2 sn, bütçe 30 sn)`);
   ok(/vault\.mjs/.test(fs.readFileSync(path.join(root, 'scripts/brain.mjs'), 'utf8')), 'brain.mjs üretimde ve --check\'te kasayı çalıştırır (Stop hook + CI)');
 
     // iç içe HTML yorumu tek geçişte kalmaz (CodeQL js/incomplete-multi-character-sanitization)

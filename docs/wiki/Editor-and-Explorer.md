@@ -17,7 +17,8 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - Inline create and rename
 - Drag-and-drop move
 - **Multi-select:** Ctrl+click adds/removes, Shift+click selects a range, Ctrl+A selects all, Esc clears; copy, cut, drag and delete work in bulk
-- **Undo (Ctrl+Z):** undoes the last move, rename and copy (a copy goes to the trash, never permanently deleted)
+- **Keyboard selection:** Shift+Up/Down selects a range, Ctrl+Space adds/removes the focused item; the selection count is announced to screen readers
+- **Undo (Ctrl+Z):** undoes the last move, rename, copy and new file/folder creation (a copy goes to the trash, never permanently deleted)
 - **Copy / Cut / Paste** (right-click or Ctrl+C / Ctrl+X / Ctrl+V): uses an in-app clipboard; pasting a copy duplicates, pasting a cut moves
 - **Ctrl (Option on macOS) held while dragging** copies instead of moving
 - **Duplicate** (right-click): copies a file or folder next to the original as "name copy.ext"; never overwrites, works only inside the local workspace

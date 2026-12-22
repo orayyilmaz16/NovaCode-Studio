@@ -21,6 +21,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[performance]] (1): [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
 <!-- vault:topics:end -->
 
+## 22.12.2026 — Geri al: oluşturma yalnız yeni öğeyse kaydedilir
+`fs:createFile`/`fs:createFolder` var olan öğeye dokunmadan başarı döner (idempotent). Geri alma "oluştur"u çöp kutusuna taşıdığı için, var olan bir dosyayla aynı ad girildiğinde kayıt alınırsa kullanıcının mevcut dosyası çöpe giderdi. Karar: oluşturma kaydı yalnız öğe işlemden önce yoksa yazılır (önceden `readDirectory` ile bakılır; bakılamazsa kayıt alınmaz). Ters işlem hâlâ yalnız çöp kutusu, kalıcı silme yok. Ayrıca `vault.test.cjs` hız eşiği 30 sn'ye çıkarıldı (yük dalgalanması).
+
 ## 22.12.2026 — App.tsx bölmesi tamamlandı (2511 → ~2100 satır)
 Kaydetme ve otomatik kayıt `useSaveFile.ts`'e taşındı; önceki dilimlerle birlikte `App.tsx` 2511'den ~2097 satıra indi (ActivityBar, usePanelActions, useFileOperations, useWorkspaceOpen, useSaveFile, useShellListeners). Davranış aynı; boyut bütçesi `app-size.test.cjs` ile 2110 satırda tutulur (bütçe elle yükseltilmez, yeni mantık önce kancaya taşınır). Kalan gövde (sekme/bölme yönetimi, menü ve palet bağları) duruma sıkı bağlı; yeni dilim gerekirse ayrı karar.
 
@@ -140,11 +143,8 @@ Bkz: [[actions/security-kvkk|security-kvkk]] · [[actions/testing|testing]] · [
 ## 17.12.2026 — Notebook (.ipynb): Jupyter gerektirmeyen yerel çekirdek
 - Defter görünümü + gömülü Python çalıştırıcısı (`nb:*` kanalları). Karar: Jupyter/ipykernel bağımlılığı YOK (kurulum yükü ve ZMQ/ağ yüzeyi yok); bedeli: yalnız Python, kesme sinyali yok (Durdur = süreci öldür). Güvenlik: yalnız tıklayınca + güvenilen klasörde; html/js/svg çıktı çizilmez.
 
-## 17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağımlılık yok
-- Yerleşik `node:sqlite` (Electron 45) kullanıldı. Karar: sorgu `worker_threads` yerine AYRI SÜREÇTE (ELECTRON_RUN_AS_NODE) koşar; sebep: denemede `worker.terminate()` sonsuz recursive sorguda asılı kaldı (yerel çağrı kesilemiyor), süreç öldürme tek güvenilir yol. Yazma bilinçli olarak yok.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (122) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (123) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

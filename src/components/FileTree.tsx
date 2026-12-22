@@ -625,18 +625,32 @@ export const FileTree: React.FC<FileTreeProps> = ({
       if (canUndo && onUndo) { e.preventDefault(); onUndo(); }
       return;
     }
-    const focus = (i: number) => {
+    const focus = (i: number, extend = false) => {
       const r = visible[Math.max(0, Math.min(visible.length - 1, i))];
-      if (r) setFocusedId(r.node.item.id);
+      if (!r) return;
+      if (extend) { // Shift+ok: bağlantı noktasından odaklanan satıra aralık seçer (klavyeyle çoklu seçim)
+        const from = anchorId.current ?? focusedId ?? r.node.item.id;
+        anchorId.current = from;
+        const a = visible.findIndex((x) => x.node.item.id === from);
+        const b = visible.indexOf(r);
+        if (a >= 0 && b >= 0) setPicked(new Set(visible.slice(Math.min(a, b), Math.max(a, b) + 1).map((x) => x.node.item.id)));
+      }
+      setFocusedId(r.node.item.id);
     };
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
-        focus(idx + 1);
+        focus(idx + 1, e.shiftKey);
         break;
       case 'ArrowUp':
         e.preventDefault();
-        focus(idx < 0 ? 0 : idx - 1);
+        focus(idx < 0 ? 0 : idx - 1, e.shiftKey);
+        break;
+      case ' ':
+        if (cur && (e.ctrlKey || e.metaKey)) { // Ctrl+Boşluk: odaktaki satırı seçime ekler/çıkarır
+          e.preventDefault();
+          clickPick({ ctrlKey: true, metaKey: false, shiftKey: false }, cur.node.item);
+        }
         break;
       case 'Home':
         e.preventDefault();
@@ -920,9 +934,11 @@ ${t('expIgnoredTip')}` : item.path}
         </div>
       )}
 
+      <div aria-live="polite" className="sr-only">{picked.size > 1 ? t('expSelectedCount').replace('{n}', String(picked.size)) : ''}</div>
       <div
         ref={treeRef}
         role="tree"
+        aria-multiselectable="true"
         tabIndex={0}
         onKeyDown={onKeyDown}
         onContextMenu={(e) => {

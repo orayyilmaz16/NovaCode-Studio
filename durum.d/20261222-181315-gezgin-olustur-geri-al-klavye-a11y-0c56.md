@@ -1,0 +1,1 @@
+- 22.12.2026: Geri al oluşturmayı kapsar (yalnız yeni öğe), Shift+ok/Ctrl+Boşluk seçimi, aria-multiselectable + canlı bölge, e2e genişledi (klasör kopya, ad çakışması, Shift+tık) ve sağlamlaştırıldı, vault hız eşiği 30 sn. Açık: yok. <!-- alan: explorer -->

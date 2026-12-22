@@ -185,20 +185,30 @@ async function explorerClipboard() {
   fs.writeFileSync(path.join(wsDir, 'c.txt'), 'CCC');
   fs.writeFileSync(path.join(wsDir, 'd.txt'), 'DDD');
   fs.writeFileSync(path.join(wsDir, 'e.txt'), 'EEE');
+  for (const n of ['f1', 'f2', 'f3']) fs.writeFileSync(path.join(wsDir, `${n}.txt`), n);
+  fs.mkdirSync(path.join(wsDir, 'dir'));
+  fs.writeFileSync(path.join(wsDir, 'dir', 'in.txt'), 'IN');
   fs.mkdirSync(path.join(wsDir, 'sub'));
   const app = await launch([wsDir]);
   const at = (...p) => path.join(wsDir, ...p);
   /** Ağaç öğesine (ad tam eşleşir) GERÇEK sağ tık atar; menüde etiketi seçer. */
   const rightClickPick = async (name, label) => {
-    const pos = await app.call(`function (pth) { const e = [...document.querySelectorAll('[role=treeitem]')].find((x) => x.getAttribute('title') === pth); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + Math.min(r.width / 2, 60)), y: Math.round(r.y + r.height / 2) }; }`, at(name));
-    if (!pos) return false;
-    for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'right', buttons: 2, clickCount: 1 });
-    await sleep(400);
-    const mi = await app.call(`function (label) { const e = [...document.querySelectorAll('[role=menuitem]')].find((x) => (x.innerText || '').split('\\n')[0].trim() === label); if (!e || e.getAttribute('aria-disabled') === 'true') return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; }`, label);
-    if (!mi) return false;
-    for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: mi.x, y: mi.y, button: 'left', buttons: 1, clickCount: 1 });
-    await sleep(600);
-    return true;
+    // Menü animasyonlu açılır ve ağaç yeniden çizilirken öğe kısa süre bulunamayabilir: menü öğesi beklenir, olmazsa Esc ile kapatıp bir kez daha denenir
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const pos = await app.call(`function (pth) { const e = [...document.querySelectorAll('[role=treeitem]')].find((x) => x.getAttribute('title') === pth); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + Math.min(r.width / 2, 60)), y: Math.round(r.y + r.height / 2) }; }`, at(name));
+      if (!pos) { await sleep(500); continue; }
+      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'right', buttons: 2, clickCount: 1 });
+      let mi = null;
+      await waitFor(async () => { mi = await app.call(`function (label) { const e = [...document.querySelectorAll('[role=menuitem]')].find((x) => (x.innerText || '').split('\\n')[0].trim() === label); if (!e || e.getAttribute('aria-disabled') === 'true') return null; const r = e.getBoundingClientRect(); return r.height > 0 ? { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) } : null; }`, label); return !!mi; }, 2500);
+      if (!mi) { await app.key('Escape', 0, 'Escape'); await sleep(300); continue; }
+      await sleep(350); // satır animasyonu otursun, sonra konum yeniden ölçülür (animasyon sırasındaki konum kayıktır)
+      mi = await app.call(`function (label) { const e = [...document.querySelectorAll('[role=menuitem]')].find((x) => (x.innerText || '').split('\\n')[0].trim() === label); if (!e || e.getAttribute('aria-disabled') === 'true') return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; }`, label);
+      if (!mi) { await app.key('Escape', 0, 'Escape'); await sleep(300); continue; }
+      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: mi.x, y: mi.y, button: 'left', buttons: 1, clickCount: 1 });
+      await sleep(600);
+      return true;
+    }
+    return false;
   };
   try {
     await sleep(4000);
@@ -216,17 +226,30 @@ async function explorerClipboard() {
     ok(await waitFor(() => fs.existsSync(at('a copy.txt')), 6000) && fs.readFileSync(at('a copy.txt'), 'utf8') === 'AAA', '"a copy.txt" oluştu');
 
     // Çoklu seçim: Ctrl+tıkla d.txt ve e.txt seçilir; menüden Kes → sub'a Yapıştır ikisini birden taşır
-    const clickWithCtrl = async (name) => {
+    const clickWithMods = async (name, modifiers) => {
       const pos = await app.call(`function (pth) { const e = [...document.querySelectorAll('[role=treeitem]')].find((x) => x.getAttribute('title') === pth); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + Math.min(r.width / 2, 60)), y: Math.round(r.y + r.height / 2) }; }`, at(name));
       if (!pos) return false;
-      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', buttons: 1, clickCount: 1, modifiers: 2 });
+      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', buttons: 1, clickCount: 1, modifiers });
       await sleep(300);
       return true;
     };
-    ok(await clickWithCtrl('d.txt') && await clickWithCtrl('e.txt'), 'Ctrl+tıkla d.txt ve e.txt seçildi');
+    ok(await clickWithMods('d.txt', 2) && await clickWithMods('e.txt', 2), 'Ctrl+tıkla d.txt ve e.txt seçildi');
     ok(await app.call(`function () { return document.querySelectorAll('[role=treeitem][aria-selected=true]').length >= 2; }`), 'iki öğe seçili görünür (aria-selected)');
     ok(await rightClickPick('e.txt', 'Kes') && await rightClickPick('sub', 'Yapıştır'), 'seçili iki öğe kesilip sub\'a yapıştırıldı');
     ok(await waitFor(() => fs.existsSync(at('sub', 'd.txt')) && fs.existsSync(at('sub', 'e.txt')) && !fs.existsSync(at('d.txt')) && !fs.existsSync(at('e.txt')), 8000), 'çoklu seçim: d.txt ve e.txt birlikte sub\'a taşındı');
+
+    // Klasör kopyalama (içeriğiyle) ve aynı klasöre yapıştırınca ad çakışması
+    ok(await rightClickPick('dir', 'Kopyala') && await rightClickPick('sub', 'Yapıştır'), 'dir klasörü kopyalanıp sub\'a yapıştırıldı');
+    ok(await waitFor(() => fs.existsSync(at('sub', 'dir', 'in.txt')) && fs.existsSync(at('dir', 'in.txt')), 8000) && fs.readFileSync(at('sub', 'dir', 'in.txt'), 'utf8') === 'IN', 'klasör içeriğiyle kopyalandı, özgün yerinde');
+    ok(await rightClickPick('f1.txt', 'Kopyala') && await rightClickPick('f2.txt', 'Yapıştır'), 'f1.txt kopyalanıp aynı klasöre (f2.txt üzerinden) yapıştırıldı');
+    ok(await waitFor(() => fs.existsSync(at('f1 copy.txt')) && fs.readFileSync(at('f1 copy.txt'), 'utf8') === 'f1', 8000), 'aynı klasöre yapıştırınca "f1 copy.txt" oluştu (ad çakışması)');
+
+    // Shift+tık aralık seçimi ve erişilebilirlik öznitelikleri
+    ok(await clickWithMods('f1.txt', 0) && await clickWithMods('f3.txt', 8), 'f1.txt tıklandı, Shift+tık f3.txt');
+    const sel = await app.call(`function (p1, p2, p3) { const g = (p) => document.querySelector('[role=treeitem][title="' + p.replace(/\\\\/g, '\\\\\\\\') + '"]'); return [p1, p2, p3].map((p) => g(p) && g(p).getAttribute('aria-selected')).join(','); }`, at('f1.txt'), at('f2.txt'), at('f3.txt'));
+    ok(sel === 'true,true,true', 'Shift+tık f1–f3 aralığını seçti (aria-selected)', sel);
+    ok(await app.call(`function () { const t = document.querySelector('[role=tree]'); return !!t && t.getAttribute('aria-multiselectable') === 'true'; }`), 'ağaç aria-multiselectable işaretli');
+    ok(await app.call(`function () { const l = document.querySelector('[aria-live=polite].sr-only'); return !!l && /3/.test(l.textContent || ''); }`), 'seçim sayısı ekran okuyucuya duyurulur (canlı bölge)');
 
     // Ctrl basılı sürükle-bırak: sub içinde a.txt zaten var, kopya "a copy.txt" adıyla gelir; özgün kök dosya yerinde kalır
     const dragTo = (srcPath, dstPath, copy) => app.call(`function (srcPath, dstPath, copy) {
