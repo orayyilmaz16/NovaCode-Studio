@@ -136,7 +136,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2511 |
+| `src/App.tsx` | 2476 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 849 |
 
@@ -353,6 +353,7 @@
 | `src/services/usePanelState.ts` | 23 |
 | `src/services/useResizableWidth.ts` | 94 |
 | `src/services/useSessionPersistence.ts` | 143 |
+| `src/services/useShellListeners.ts` | 63 |
 | `src/services/useTreeSync.ts` | 107 |
 | `src/services/useUsageTracking.ts` | 35 |
 | `src/services/useWindowLayout.ts` | 39 |

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 12:56 · auto/app-bolme-oturum
+<!-- sig:c3JjL0FwcC50c3gsc3JjL3NlcnZpY2VzL3VzZVNo -->
+- Alan: [[actions/ui-design|ui-design]], [[actions/performance|performance]]
+- Kod (2): `src/App.tsx`, `src/services/useShellListeners.ts`
+- Belge (5): `docs/brain/actions/performance.md`, `docs/brain/actions/ui-design.md`, `durum.d/20261221-150142-kasa-bekci-boyut-3f8b.md`, `changelog.d/20261222-095557-app-bolme-kabuk-dinleyicileri-04b0.md`, `durum.d/20261222-095558-app-bolme-kabuk-dinleyicileri-9bb9.md`
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 12:51 · auto/release-dogrulama
 <!-- sig:fCxBR0VOVC5tZCxjaGFuZ2Vsb2cuZC8yMDI2MTIy -->
 - Alan: —
@@ -274,11 +281,4 @@
 - Alan: [[actions/versioning|versioning]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/ci-cd|ci-cd]], [[actions/testing|testing]]
 - Kod (8): `scripts/check-version.mjs`, `scripts/doc-sync.mjs`, `scripts/release.mjs`, `scripts/sync-main.mjs`, `.github/workflows/pr-conflict.yml`, `scripts/changelog-add.mjs`, `scripts/changelog-lib.mjs`, `scripts/tests/changelog-fragments.test.cjs`
 - Belge (6): `AGENT.md`, `CLAUDE.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/merge-conflicts.md`, `docs/brain/actions/versioning.md`, `changelog.d/README.md`
-- Durum: ✓ belgelendi
-
-## 11.12.2026 01:27 · auto/20261210-222640
-<!-- sig:c2NyaXB0cy9hdXRvLWNvbW1pdC5tanMsc2NyaXB0 -->
-- Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/testing|testing]]
-- Kod (2): `scripts/auto-commit.mjs`, `scripts/tests/autocommit.test.cjs`
-- Belge (3): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/merge-conflicts.md`
 - Durum: ✓ belgelendi
