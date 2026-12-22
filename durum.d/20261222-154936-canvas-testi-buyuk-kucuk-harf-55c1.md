@@ -1,0 +1,1 @@
+- 22.12.2026: canvas testi tuval dosyasını küçük harfe çevirip arıyordu; Windows'ta geçip CI'daki Linux'ta kırıldı. Orijinal adla aranıyor. Ders: dosya varlığı denetimi büyük/küçük harf korunarak yapılır. Açık: yok. <!-- alan: testing -->

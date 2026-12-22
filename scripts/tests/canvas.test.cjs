@@ -71,7 +71,7 @@ const TYPES = ['text', 'file', 'link', 'group'];
       if (n.type !== 'text') continue;
       for (const m of n.text.matchAll(/\[\[([^\]|#^]+)/g)) {
         const t = m[1].trim().toLowerCase().replace(/\.md$/, '');
-        if (/\.canvas$/.test(t)) { if (!fs.existsSync(path.join(ROOT, 'docs/brain', t))) dead.push(`${n.id}→${m[1]} (tuval dosyası yok)`); continue; } // tuvaller arası gezinti: dosya var mı
+        if (/\.canvas$/.test(t)) { if (!fs.existsSync(path.join(ROOT, 'docs/brain', m[1].trim()))) dead.push(`${n.id}→${m[1]} (tuval dosyası yok)`); continue; } // tuvaller arası gezinti: dosya var mı
         if (!(names.has(t) || paths.has(t) || names.has(path.basename(t)) && paths.has(t))) dead.push(`${n.id}→${m[1]}`);
       }
     }
