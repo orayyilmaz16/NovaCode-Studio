@@ -24,7 +24,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 2370 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2284 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1464 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:112` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -60,7 +60,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 |---|---|---|---|
 | düşük | Q-ANY | `src/components/EditorArea.tsx:84,168,355…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
 | düşük | Q-ANY | `src/services/httpClient.ts:52` | `any` kullanımı (strict tip güvenliği) |
-| düşük | Q-TODO | `src/i18n/uiText.ts:270` | Açık TODO/FIXME |
+| düşük | Q-TODO | `src/i18n/uiText.ts:279` | Açık TODO/FIXME |
 | düşük | Q-TODO | `src/services/todoSearch.ts:2` | Açık TODO/FIXME |
 
 ## Doğrulanmış yanlış pozitifler (elle incelendi, sayıma girmez)
@@ -96,5 +96,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2370, `src/i18n/uiTextTheme.ts` 1464, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/FileTree.tsx` 1037, `src/components/AIAssistant.tsx` 968
-- Üretim paketi (dist varsa): toplam JS 9600 KB; en büyük: index-CQsrcVAg.js 359 KB, PtyView-BSN4xqi5.js 327 KB, i18n-later-BllCKGLG.js 316 KB, babel-1v-hkW-n.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2284, `src/i18n/uiTextTheme.ts` 1464, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/FileTree.tsx` 1041, `src/components/AIAssistant.tsx` 968
+- Üretim paketi (dist varsa): toplam JS 9603 KB; en büyük: index-BAjyYQHL.js 361 KB, PtyView-BSN4xqi5.js 327 KB, i18n-later-DiRbgkqt.js 316 KB, babel-1v-hkW-n.js 312 KB

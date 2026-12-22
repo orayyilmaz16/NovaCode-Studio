@@ -530,6 +530,26 @@ function create(ctx) {
     }
   });
 
+  // Çoğalt (gezgin bağlam menüsü): yalnız yerel, çalışma klasörü içinde; var olanı ezmez, klasörü kendi içine kopyalamaz.
+  // Üst düzey sembolik bağ kopyalanmaz; klasör içindeki bağlar olduğu gibi (içeriği değil bağın kendisi) kopyalanır, böylece çalışma klasörü dışı veri sızmaz.
+  ipcMain.handle('fs:copyItem', async (_event, srcPath, destPath) => {
+    try {
+      if (ctx.getSsh().isRemote(srcPath) || ctx.getSsh().isRemote(destPath)) return { success: false, error: 'Uzak sunucuda kopyalama desteklenmiyor.' };
+      if (typeof srcPath !== 'string' || typeof destPath !== 'string') return { success: false, error: 'Geçersiz yol.' };
+      if (!insideWorkspace(srcPath) || !insideWorkspace(destPath)) return OUTSIDE;
+      const src = path.resolve(srcPath);
+      const dest = path.resolve(destPath);
+      const lo = (p) => p.toLowerCase();
+      if (lo(dest) === lo(src) || lo(dest).startsWith(lo(src) + path.sep)) return { success: false, error: 'Klasör kendi içine kopyalanamaz.' };
+      if (await pathExists(dest)) return { success: false, error: 'Aynı adlı bir öğe zaten var.' };
+      if ((await fs.promises.lstat(src)).isSymbolicLink()) return { success: false, error: 'Sembolik bağ kopyalanamaz.' };
+      await fs.promises.cp(src, dest, { recursive: true, errorOnExist: true, force: false, verbatimSymlinks: true });
+      return { success: true };
+    } catch (err) {
+      return { success: false, error: err.message };
+    }
+  });
+
   // Dosya gezgininde göster (Windows Gezgini / Finder): yalnız çalışma klasörü içindeki var olan yollar
   ipcMain.handle('app:reveal', async (_event, target) => {
     try {

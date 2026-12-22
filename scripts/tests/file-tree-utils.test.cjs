@@ -19,7 +19,18 @@ const ROOT = path.join(__dirname, '..', '..');
   let deep = f('derin'); for (let i = 0; i < 400; i++) deep = d('k' + i, deep);
   ok(m.findItem([deep], 'derin') === undefined && m.getAllFiles([deep]).length === 0, 'aşırı derin ağaçta derinlik sınırı çalışır (taşma yok)');
   const same = tree[0]; ok(m.findItem(tree, 'src') === same, 'findItem: aynı nesneyi döndürür (kopya değil)');
+  ok(m.duplicateName('a.txt', ['a.txt']) === 'a copy.txt', 'duplicateName: uzantı korunur ("a copy.txt")');
+  ok(m.duplicateName('a.txt', ['a.txt', 'a copy.txt']) === 'a copy 2.txt' && m.duplicateName('a.txt', ['a.txt', 'a copy.txt', 'a copy 2.txt']) === 'a copy 3.txt', 'duplicateName: çakışınca sayaç artar');
+  ok(m.duplicateName('dir.v2', ['dir.v2'], true) === 'dir.v2 copy', 'duplicateName: klasörde uzantı aranmaz');
+  ok(m.duplicateName('.env', ['.env']) === '.env copy' && m.duplicateName('arşiv.tar.gz', []) === 'arşiv.tar copy.gz', 'duplicateName: nokta ile başlayan dosya ve çift uzantı');
+  ok(m.duplicateName('A.TXT', ['a copy.txt', 'A.TXT']) === 'A copy 2.TXT', 'duplicateName: büyük/küçük harfe duyarsız çakışma');
   const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
   ok(/import \{ findItem, getAllFiles \} from '\.\/services\/fileTreeUtils'/.test(app) && !/const findItem = /.test(app) && !/const getAllFiles = /.test(app), 'App.tsx yardımcıları servisten alır, yerel kopya yok');
+  // Çoğalt: menü satırı, App bağı, köprü ve 8 dilli metin
+  const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+  ok(/expDuplicate'\)[^\n]*onDuplicate\?\.\(item\)/.test(rd('src/components/FileTree.tsx')) && /onDuplicate=\{eDuplicate\}/.test(app), 'Çoğalt: bağlam menüsü satırı App\'e bağlı');
+  ok(/copyItem: \(srcPath, destPath\) => ipcRenderer\.invoke\('fs:copyItem'/.test(rd('electron-preload.cjs')) && /copyItem: \(srcPath: string/.test(rd('src/types.ts')), 'Çoğalt: köprü ve tür tanımlı');
+  const ui = rd('src/i18n/uiText.ts');
+  ok(['expDuplicate', 'expDuplicateDone', 'expDuplicateFail'].every((k) => new RegExp(`${k}: \\{\\n\\s+tr: [^\\n]*en: [^\\n]*de: [^\\n]*ru: [^\\n]*ar: [^\\n]*es: [^\\n]*fr: [^\\n]*az: `).test(ui)), 'Çoğalt: metinler 8 dilde');
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm ağaç yardımcısı testleri geçti');
 })();

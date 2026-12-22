@@ -329,6 +329,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     save: (scope, text) => ipcRenderer.invoke('snippets:save', scope, text)
   },
   renameItem: (oldPath, newPath) => ipcRenderer.invoke('fs:renameItem', oldPath, newPath),
+  copyItem: (srcPath, destPath) => ipcRenderer.invoke('fs:copyItem', srcPath, destPath),
   getGitStatus: (repoPath) => ipcRenderer.invoke('git:status', repoPath),
   gitCommit: (repoPath, message) => ipcRenderer.invoke('git:commit', repoPath, message),
   gitPush: (repoPath) => ipcRenderer.invoke('git:push', repoPath),

@@ -23,3 +23,19 @@ export function getAllFiles<T extends TreeNode>(items: T[], depth = 0): T[] {
   }
   return result;
 }
+
+/**
+ * Çoğaltılan öğe için çakışmayan ad üretir: "a.txt" → "a copy.txt" → "a copy 2.txt"; klasör ve noktayla başlayan dosyada ("dir", ".env") uzantı aranmaz.
+ * Karşılaştırma büyük/küçük harfe duyarsızdır (Windows ve macOS'ta "A.txt" ile "a.txt" aynı öğedir).
+ */
+export function duplicateName(name: string, taken: readonly string[], isFolder = false): string {
+  const used = new Set(taken.map((n) => n.toLowerCase()));
+  const dot = isFolder ? -1 : name.lastIndexOf('.');
+  const stem = dot > 0 ? name.slice(0, dot) : name;
+  const ext = dot > 0 ? name.slice(dot) : '';
+  for (let i = 1; i < 10000; i++) {
+    const cand = `${stem} copy${i > 1 ? ` ${i}` : ''}${ext}`;
+    if (!used.has(cand.toLowerCase())) return cand;
+  }
+  return `${stem} copy ${Date.now()}${ext}`;
+}

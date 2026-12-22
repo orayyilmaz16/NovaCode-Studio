@@ -21,7 +21,8 @@ import {
   SquareTerminal,
   Search as SearchIcon,
   History,
-  House
+  House,
+  CopyPlus,
 } from 'lucide-react';
 import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
@@ -54,6 +55,7 @@ export interface FileTreeProps {
   onCloseFolder?: () => void;
   onCreate: (name: string, isFolder: boolean, parentDir?: string) => void;
   onRename: (item: FileItem, newName: string) => void;
+  onDuplicate?: (item: FileItem) => void;
   /** Sürükle-bırak: mutlak kaynak yolu çalışma klasörü içindeki hedef klasöre taşınır. */
   onMove?: (srcPath: string, targetDir: string) => void;
   onDelete: (id: string) => void;
@@ -169,6 +171,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   onCloseFolder,
   onCreate,
   onRename,
+  onDuplicate,
   onMove,
   onDelete,
   onRefresh,
@@ -475,6 +478,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       ...base,
       { separator: true },
       { label: t('expRename'), icon: <Pencil size={13} />, shortcut: 'F2', onClick: () => startRename(item) },
+      { label: t('expDuplicate'), icon: <CopyPlus size={13} />, disabled: !item.path || !onDuplicate, onClick: () => onDuplicate?.(item) },
       { label: t('expDelete'), icon: <Trash2 size={13} />, shortcut: 'Del', danger: true, onClick: () => askDelete(item) },
       { separator: true },
       { label: t('expCopyPath'), icon: <Copy size={13} />, disabled: !item.path, onClick: () => item.path && copy(item.path) },
