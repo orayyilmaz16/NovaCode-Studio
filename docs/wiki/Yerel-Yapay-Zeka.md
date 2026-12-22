@@ -32,6 +32,10 @@ Yerel Whisper (whisper.cpp) kullanır; sunucuyu uygulama başlatır ve durdurur.
 - **Ajan bağlamı unutuyor:** `OLLAMA_CONTEXT_LENGTH` değerini yukarıdaki gibi büyüt.
 - Daha fazlası için [SSS](SSS).
 
+## Ayrıca bak
+
+[Yapay Zekâ Asistanı](Yapay-Zeka-Asistani) · [Gizlilik ve Güvenlik](Gizlilik-ve-Guvenlik) · [Kurulum](Kurulum)
+
 <!-- vault:lang:start -->
 ---
 🌐 [English](Local-AI)

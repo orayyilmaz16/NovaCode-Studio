@@ -18,6 +18,10 @@ On macOS use `⌘` instead of `Ctrl`. All can be changed in Settings → Shortcu
 | Commit | `Ctrl+Enter` (in the commit box) |
 | Open path/link in terminal | `Ctrl+Click` |
 
+## See also
+
+[Editor and Explorer](Editor-and-Explorer) · [Terminal and Run](Terminal-and-Run) · [AI Assistant](AI-Assistant)
+
 <!-- vault:lang:start -->
 ---
 🌐 [Türkçe](Kisayollar)

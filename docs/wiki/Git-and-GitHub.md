@@ -38,6 +38,10 @@ In the "Changes" tab, tick the files to include, write the message (optionally s
 
 Clicking a file in the repo view does not redirect to GitHub: it opens as a read-only tab in the right-hand viewer (up to 1 MB, binary files are not shown). Use "Clone and open" to edit.
 
+## See also
+
+[Editor and Explorer](Editor-and-Explorer) · [Privacy and Security](Privacy-and-Security) · [Shortcuts](Shortcuts)
+
 <!-- vault:lang:start -->
 ---
 🌐 [Türkçe](Git-ve-GitHub)

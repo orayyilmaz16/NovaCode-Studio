@@ -27,6 +27,10 @@ The web build is for development and trying things out; file system, Git, termin
 
 Next: install Ollama on the [Local AI](Local-AI) page.
 
+## See also
+
+[Shortcuts](Shortcuts) · [Local AI](Local-AI) · [FAQ](FAQ)
+
 <!-- vault:lang:start -->
 ---
 🌐 [Türkçe](Kurulum)
