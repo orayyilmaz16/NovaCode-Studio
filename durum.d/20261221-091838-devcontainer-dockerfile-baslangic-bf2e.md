@@ -1,1 +1,0 @@
-- 21.12.2026: Dockerfile'lı Dev Container başlangıç komutu eklendi ve gerçek Docker'da doğrulandı. Not: en büyük paket parçaları uygulama 394 kB ve sözlük 287 kB (8 dilin hepsi aynı parçada); dile göre bölmek metin kayıt yapısını değiştirir, ayrı tasarım ister. <!-- alan: devcontainer -->
