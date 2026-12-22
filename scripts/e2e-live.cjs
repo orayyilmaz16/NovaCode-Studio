@@ -174,6 +174,25 @@ async function searchAndSave() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
+async function gitPanel() {
+  console.log('\n== Kaynak Denetimi paneli (gerçek git deposu) ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-git-'));
+  const git = (...args) => require('child_process').execFileSync('git', ['-c', 'user.name=e2e', '-c', 'user.email=e2e@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd: wsDir, stdio: 'ignore' });
+  git('init', '-q'); fs.writeFileSync(path.join(wsDir, 'temiz.txt'), 'degismez\n'); fs.writeFileSync(path.join(wsDir, 'degisen.txt'), 'bir\n');
+  git('add', '.'); git('commit', '-q', '-m', 'ilk');
+  fs.writeFileSync(path.join(wsDir, 'degisen.txt'), 'bir\niki\n'); fs.writeFileSync(path.join(wsDir, 'yeni-dosya.txt'), 'yeni\n');
+  const app = await launch([wsDir]);
+  try {
+    await sleep(4000);
+    await app.click(path.basename(wsDir)); await sleep(2500);
+    ok(await dismissTrust(app), 'güven penceresi kısıtlı modla kapatıldı (kalıcı güven verilmedi)');
+    ok(await app.click('Kaynak Denetimi'), 'Kaynak Denetimi sekmesi tıklandı');
+    ok(await waitFor(() => app.ev(`document.body.innerText.includes('degisen.txt') && document.body.innerText.includes('yeni-dosya.txt')`), 15000), 'değişen ve izlenmeyen dosya panelde listelenir (gerçek git durumu)');
+    const txt = await app.ev('document.body.innerText');
+    ok(!/temiz\.txt/.test(txt.split(/Kaynak Denetimi/i).slice(-1)[0] || ''), 'değişmeyen dosya değişiklik listesinde yok');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
+}
+
 async function snippets() {
   console.log('\n== Snippet içe/dışa aktarma ==');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-sn-'));
@@ -217,8 +236,8 @@ async function snippets() {
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error('127.0.0.1:5173 dolu (geliştirme sunucusu açık olabilir); kapatıp yeniden dene'); process.exit(1); });
-  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); }
+  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'git' | 'snippets': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'git') await gitPanel(); if (!only || only === 'snippets') await snippets(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

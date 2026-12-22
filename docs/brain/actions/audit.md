@@ -3,8 +3,8 @@ action: audit
 purpose: Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri
 reads: [BRAIN, AUDIT, BACKLOG, security-kvkk]
 writes: [BACKLOG, DECISIONS, AGENT]
-watches: [scripts/audit-scan.mjs]
-enforcedBy: [scripts/tests/sbom.test.cjs, scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs, scripts/tests/accept-review.test.cjs]
+watches: [scripts/audit-scan.mjs, scripts/release-verify.mjs]
+enforcedBy: [scripts/tests/sbom.test.cjs, scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs, scripts/tests/accept-review.test.cjs, scripts/tests/release-verify.test.cjs]
 triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "bugfix", "audit"]
 type: aksiyon
 ---
@@ -48,15 +48,19 @@ v1.33.2: `gh attestation verify <dosya> -R orayyilmaz16/NovaCode-Studio` Windows
 ## plist açığı ve otopilot sınırı (22.12.2026)
 Yeni bildirim (GHSA-rwwr-mcmf-whxp) `plist` 3.x için yama sunmadı; bağımlılık otopilotu "elle müdahale" issue'su açtı (yalnız aynı major içindeki yamaları uygular). Elle çözüm `overrides` (kararlar: 22.12.2026). Yeni alt-bağımlılık açıklarında önce `npm ls <paket>` ile kimin çektiğine bak, açık yalnız derleme zincirindeyse override + paketleme denemesi yeterli.
 
+## Yayın imzası doğrulaması (22.12.2026)
+- `scripts/release-verify.mjs vX.Y.Z`: Release'teki kurulum dosyalarını (`.exe .dmg .zip .AppImage .deb`) ve `sbom.cdx.json`'u indirip `gh attestation verify` ile sınar; `latest*.yml` ve `.blockmap` bilerek imzasızdır, atlanır. Etiket `^v\d+\.\d+\.\d+$` ile sınırlıdır (komut enjeksiyonu yok), dosya başına 8 dk sınır.
+- `ci-cd.yml` `verify-release` işi Release çıktıktan sonra çalışır, sürümü **engellemez**; başarısızlıkta "Yayın imzası doğrulanamadı: vX.Y.Z" başlıklı tek issue açar ya da yorum ekler. Test: `scripts/tests/release-verify.test.cjs` (saf işlevler; ağ kısmı CI'da).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[BACKLOG]] · [[security-kvkk]]
 - **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`
-- **İzlediği kod:** `scripts/audit-scan.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs`
+- **İzlediği kod:** `scripts/audit-scan.mjs`, `scripts/release-verify.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[obsidian]] (test ×1) · [[wiki]] (test ×1)
-- **Açık işler:** [[20261221-172715-release-provenans-6a84|21.12.2026 · release-provenans]]: ilk gerçek imza sonraki sürümde gh attestation verify ile doğrulanmalı (iş akışı yerelde … · [[20261221-161807-sbom-release-f0b2|21.12.2026 · sbom-release]]: (imzalama/provenans 21.12.2026'da eklendi, #560.) (v1.33.0 Release'inde sbom.cdx.json ekl… · [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da se…
+- **Açık işler:** [[20261222-093416-yayin-imza-git-e2e-a665|22.12.2026 · yayin-imza-git-e2e]]: e2e:live git senaryosu ve v1.33.3 tam imza doğrulaması koşulup sonucu yazılacak. · [[20261221-172715-release-provenans-6a84|21.12.2026 · release-provenans]]: ilk gerçek imza sonraki sürümde gh attestation verify ile doğrulanmalı (iş akışı yerelde … · [[20261221-161807-sbom-release-f0b2|21.12.2026 · sbom-release]]: (imzalama/provenans 21.12.2026'da eklendi, #560.) (v1.33.0 Release'inde sbom.cdx.json ekl… · [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]]: eski-00 ve eski-01 kullanıcı girdisi bekliyor (oturum geri yükleme akışı 16.12.2026'da se…
 - **Son devir notları:** [[20261222-072139-plist-yama-3ea5|22.12.2026 · plist-yama]] · [[20261221-200605-release-provenans-dogrulandi-92f4|21.12.2026 · release-provenans-dogrulandi]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt kurucu ona…]] · [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bulguları]] · [[DECISIONS#16.12.2026 — Denetim yanlış alarmları gerekçeyle işaretlendi, `ci-cd.md` bölündü|16.12.2026 — Denetim yanlış alarmları gerekçeyle işaret…]] · [[karar-2026-12#14.12.2026 — Performans ve bütünlük turu dış bağlantı yardımcısı, denetimde doğrulanmış yanlış pozitifler, açılış dil paketi|14.12.2026 — Performans ve bütünlük turu: dış bağlantı …]] · [[karar-2026-12#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]]
 - **Son sürümler (tahmini):** [[v1.33.1]] · [[v1.30.2]] · [[v1.27.2]]

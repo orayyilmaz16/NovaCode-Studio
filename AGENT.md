@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 22.12.2026: scripts/release-verify.mjs + ci-cd.yml verify-release işi (sürümü engellemez, başarısızlıkta issue) ve e2e:live git senaryosu eklendi. Açık: e2e:live git senaryosu ve v1.33.3 tam imza doğrulaması koşulup sonucu yazılacak. <!-- alan: audit -->
 - 22.12.2026: kasa sağlık skoru, .obsidian/types.json, nova-kasa.css eklendi; 16 kabul kaydı by: kurucu oldu. Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: RAPORLAR.md ve RAPOR.canvas eklendi; 43 yerel ve 1 uzak birleşmiş auto/* dalı silindi (uçları birleşmiş PR ucuyla aynıydı). Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: obsidian:live PANO denetimi ilk gömülü Base'in veri çizdiğini ve hata kutusu olmadığını ölçer; ekran dışı gömmeler tembel çizildiğinden kaydırmayla 9/9 ölçülemedi (iki denemede 3/9, ekran görüntüsünde çizim doğru). Her Base ayrıca sınanır. Açık: tüm gömmeleri güvenilir ölçecek yöntem (örn. Base'i PANO'dan ayrı açıp aynı gömme kabuğunu sınamak). <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 22.12.2026: e2e:live 20→29 denetim: çalışma alanı araması ve düzenle-Ctrl+S kaydet eklendi (App'ten ayrılan readText yolunu da sınar). Aralıklı kararsızlığın kök nedeni güven penceresinin geç çıkması (tıklama boşa gidip pencere girdileri yutuyordu): dismissTrust + waitFor ile giderildi, art arda 2 tam koşu temiz. Kapandı: e2e-live-kararsizlik. <!-- alan: qa-automation -->
 - 22.12.2026: plist açığı (GHSA-rwwr-mcmf-whxp, yüksek; derleme zinciri) package.json overrides ile 5.2.2'ye yükseltildi: npm audit 0, electron-builder --dir + boot:check geçti. Otopilotun 'elle müdahale' issue'su (#572), güvenlik taraması (#570) ve sağlık izleme (#568) issue'ları aynı nedenden; CI yeşil dönünce kapanması beklenir, kapanmazsa elle kapat. macOS/Linux paketleme denetimi PR'da koşar. <!-- alan: audit -->
 - 21.12.2026: Kapandı: release-provenans. v1.33.2 (ilk imzalı sürüm) gh attestation verify ile doğrulandı: Windows kurulum dosyası ve sbom.cdx.json imzası geçerli (ci-cd.yml@main, GitHub OIDC, şeffaflık kaydı); kurcalanmış kopya reddedildi (negatif kontrol). latest.yml imzalanan kümede değil (beklenen). Kapandı: sbom-release (v1.33.2'de sbom.cdx.json ekli, CycloneDX 1.5, 110 bileşen). Doğrulanamayan: ssh-agent ile giriş (Windows ssh-agent servisi devre dışı; etkinleştirmek yönetici/sistem ayarı). <!-- alan: audit -->
-- 21.12.2026: Kasa: vault:links bloğuna elle yazılan bölümler artık silinmez (keepForeign, test + gerçek not üzerinde sınandı). 15 nota anlamlı İlgili bağları eklendi (bağlantı 1863→1903, zayıf not ≤8: 31→23; kalanlar çoğunlukla wiki sayfaları: GitHub Wiki'ye aynalandığı için [[ ]] eklenmedi). PR şablonuna bilerek dokunulmadı. <!-- alan: obsidian -->
 <!-- durum:end -->

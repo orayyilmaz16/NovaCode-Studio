@@ -27,6 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261222-093416-yayin-imza-git-e2e-a665|22.12.2026 · yayin-imza-git-e2e]]: e2e:live git senaryosu ve v1.33.3 tam imza doğrulaması koşulup sonucu yazılacak. → [[docs/brain/actions/audit|audit]]
 - [[20261222-083430-pano-olcum-siniri-5cdd|22.12.2026 · pano-olcum-siniri]]: tüm gömmeleri güvenilir ölçecek yöntem (örn. Base'i PANO'dan ayrı açıp aynı gömme kabuğunu sınamak). → [[obsidian]]
 - [[20261221-172715-release-provenans-6a84|21.12.2026 · release-provenans]]: ilk gerçek imza sonraki sürümde gh attestation verify ile doğrulanmalı (iş akışı yerelde sınanamaz). → [[docs/brain/actions/audit|audit]]
 - [[20261221-161807-sbom-release-f0b2|21.12.2026 · sbom-release]]: (imzalama/provenans 21.12.2026'da eklendi, #560.) (v1.33.0 Release'inde sbom.cdx.json ekli, 110 bileşen: doğrulandı.) → [[docs/brain/actions/audit|audit]]

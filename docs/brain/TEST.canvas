@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**44** aksiyon, **158** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **44/44**. Birden çok aksiyonun paylaştığı test: **10**.",
+			"text": "## Kural → test bağı\n\n**44** aksiyon, **159** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **44/44**. Birden çok aksiyonun paylaştığı test: **10**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -83,7 +83,7 @@
 		{
 			"id": "t-audit",
 			"type": "text",
-			"text": "## audit (5 test)\n\n[[docs/brain/actions/audit|audit]]\n\n`sbom` · `audit` · `obsidian` · `session-restore` · `accept-review`",
+			"text": "## audit (6 test)\n\n[[docs/brain/actions/audit|audit]]\n\n`sbom` · `audit` · `obsidian` · `session-restore` · `accept-review` · `release-verify`",
 			"x": 520,
 			"y": 612,
 			"width": 440,
