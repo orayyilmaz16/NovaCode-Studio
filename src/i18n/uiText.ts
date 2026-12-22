@@ -212,6 +212,15 @@ export const UI_TEXT = {
   expRename: {
     tr: "Yeniden adlandır", en: "Rename", de: "Umbenennen", ru: "Переименовать", ar: "إعادة تسمية", es: "Cambiar nombre", fr: "Renommer", az: "Adını dəyiş",
   },
+  expCopy: {
+    tr: "Kopyala", en: "Copy", de: "Kopieren", ru: "Копировать", ar: "نسخ", es: "Copiar", fr: "Copier", az: "Kopyala",
+  },
+  expCut: {
+    tr: "Kes", en: "Cut", de: "Ausschneiden", ru: "Вырезать", ar: "قص", es: "Cortar", fr: "Couper", az: "Kəs",
+  },
+  expPaste: {
+    tr: "Yapıştır", en: "Paste", de: "Einfügen", ru: "Вставить", ar: "لصق", es: "Pegar", fr: "Coller", az: "Yapışdır",
+  },
   expDuplicate: {
     tr: "Çoğalt", en: "Duplicate", de: "Duplizieren", ru: "Дублировать", ar: "تكرار", es: "Duplicar", fr: "Dupliquer", az: "Çoxalt",
   },

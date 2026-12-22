@@ -10,16 +10,19 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[docs/brain/actions/audit|audit]] (3): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#22.12.2026 — e2e live Kaynak Denetimi senaryosu yapılmadı|22.12.2026 — e2e:live: Kaynak Denetimi senaryos…]] · [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]]
 - [[templates]] (3): [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]] · [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco …]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
 - [[testing]] (3): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]] · [[DECISIONS#16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — App/Landing memo, SEC-SRV-PATH kur…]]
+- [[agent-board]] (2): [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] · [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]]
 - [[devcontainer]] (2): [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
 - [[doc-sync]] (2): [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerin…]] · [[DECISIONS#16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — App/Landing memo, SEC-SRV-PATH kur…]]
+- [[explorer]] (2): [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` k…]]
 - [[performance]] (2): [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]] · [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerin…]]
 - [[qa-agile]] (2): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]]
 - [[terminal]] (2): [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]] · [[DECISIONS#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.ts…]]
-- [[agent-board]] (1): [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]]
 - [[ci-cd]] (1): [[DECISIONS#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerin…]]
-- [[explorer]] (1): [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` k…]]
 - [[http-client]] (1): [[DECISIONS#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.ts…]]
 <!-- vault:topics:end -->
+
+## 22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla
+Kopyala/Kes/Yapıştır sistem panosunu kullanmaz, FileTree içinde tutulan uygulama içi panoyla çalışır (dosya yolu başka uygulamaya sızmaz, yeni izin yok). Kopya `fs:copyItem` ile, kes mevcut taşıma (`onMove`) ile yapıştırılır; yeni IPC kanalı eklenmedi, güvenlik sınırları aynı (çalışma klasörü içi, ezmez). Geri dönüş: menü satırları ve Ctrl+C/X/V işleyicisi kaldırılır. KVKK etkisi yok (veri cihazdan çıkmaz).
 
 ## 22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` kanalı
 Gezgin bağlam menüsüne **Çoğalt** eklendi. Ana süreçte yeni `fs:copyItem` IPC kanalı: yalnız yerel, hem kaynak hem hedef çalışma klasörü içinde (kaynağın dışarıdan veri çekmesi de engellenir), hedef varsa ezilmez, klasör kendi içine kopyalanamaz, kök klasör ve üst düzey sembolik bağ kopyalanmaz, klasör içi bağlar `verbatimSymlinks` ile bağın kendisi olarak kopyalanır (içerik sızmaz). Uzak (SSH) kopyalama desteklenmez, açık hata döner. Ad üretimi renderer'da saf `duplicateName` ile (büyük/küçük harfe duyarsız). Geri dönüş: kanalı ve menü satırını kaldırmak yeter (veri modeli değişmedi). KVKK: veri cihazdan çıkmaz, yeni saklama ya da 3. parti yok.
@@ -140,11 +143,8 @@ Kurucu onayıyla `main-koruma`'ya `Statik kod taraması (Semgrep)` eklendi (geri
 ## 16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi
 `LandingPage` memo + `useEvent`: yeniden boyutlama çizimi %46 düştü (hedef %50, tutmadı; kalıcı çözüm App bölmesi). Yazma ölçümü 3 yöntemle çalışmadı, bırakıldı. `SEC-SRV-PATH` kuralı (ilk sürüm 3 yanlış alarm verdi, daraltıldı), `ipc:girdi` raporu (gerçek açık yok), kararsız test geçmişi (yerel), `durum-add.mjs` `js/bad-tag-filter` düzeltildi. Ayrıntı: [[actions/audit|audit]], [[performance]].
 
-## 16.12.2026 — Renderer çizim ölçümü eklendi; açılış/ports/Dependabot/IPC maddeleri incelenip değiştirilmedi
-`startup_ci` tabanı CI'dan yazıldı; `render-bench.mjs` (taban `render-baseline.json`, CI'da bilgi amaçlı); `Terminal` memo. Darboğaz: `App.tsx` ham `vw` durumu, kalıcı çözüm App bölmesi. **Değiştirilmeyenler:** Monaco/`i18n` açılış yolu (bilerek), `ports` yavaşlığı (Windows `netstat`), Dependabot (Actions zaten var), IPC gönderen doğrulaması (testli). Ayrıntı: [[performance]].
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (119) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (120) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

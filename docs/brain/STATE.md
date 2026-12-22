@@ -136,7 +136,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2283 |
+| `src/App.tsx` | 2179 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 850 |
 
@@ -179,7 +179,7 @@
 | `src/components/EditorArea.tsx` | 921 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1040 |
+| `src/components/FileTree.tsx` | 1062 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1129 |
@@ -346,7 +346,7 @@
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
 | `src/services/useFileMoves.ts` | 48 |
-| `src/services/useFileOperations.ts` | 145 |
+| `src/services/useFileOperations.ts` | 163 |
 | `src/services/useFocusTrap.ts` | 59 |
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
@@ -360,13 +360,14 @@
 | `src/services/useTreeSync.ts` | 107 |
 | `src/services/useUsageTracking.ts` | 35 |
 | `src/services/useWindowLayout.ts` | 39 |
+| `src/services/useWorkspaceOpen.ts` | 154 |
 | `src/services/userSnippets.ts` | 57 |
 | `src/services/whatsNew.ts` | 84 |
 
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 849 |
+| `src/i18n/uiText.ts` | 858 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 795 |
@@ -509,7 +510,7 @@
 | `scripts/tests/extensions.test.cjs` | 86 |
 | `scripts/tests/external-url.test.cjs` | 15 |
 | `scripts/tests/file-ops.test.cjs` | 71 |
-| `scripts/tests/file-tree-utils.test.cjs` | 36 |
+| `scripts/tests/file-tree-utils.test.cjs` | 39 |
 | `scripts/tests/formatter.test.cjs` | 158 |
 | `scripts/tests/fs-handlers.test.cjs` | 248 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
@@ -665,7 +666,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1469 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1472 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 142 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

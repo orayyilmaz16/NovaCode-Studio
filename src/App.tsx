@@ -46,7 +46,7 @@ const McpAskDialog = lazy(() => import('./components/McpAskDialog').then((m) => 
 const McpPanel = lazy(() => import('./components/McpPanel').then((m) => ({ default: m.McpPanel })));
 const TrustBadge = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustBadge })));
 const RemoteDialog = lazy(() => import('./components/RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
-import { trustOnOpen, useTrust } from './services/trustService';
+import { useTrust } from './services/trustService';
 import { useSettingValue, useSettingsActions, useSettingsEffect, useSettingsGetter } from './services/SettingsContext';
 import { useCollabToken } from './services/useCollabToken';
 import { getCollabRoomId } from './services/collabRoom';
@@ -105,6 +105,7 @@ import { isRightPanelOverlay, type ZenSnap } from './services/panelLayout';
 import { useTreeSync } from './services/useTreeSync';
 import { usePanelActions } from './services/usePanelActions';
 import { useFileOperations } from './services/useFileOperations';
+import { useWorkspaceOpen } from './services/useWorkspaceOpen';
 import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
 import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta gerekir)
@@ -117,7 +118,7 @@ import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
 import { WhatsNew } from './components/WhatsNew';
 import { decide, loadNotes, markSeen, readSeen, type WhatsNewEntry } from './services/whatsNew';
-import { getRecentFolders, invalidateRecentFolders } from './services/recentFolders';
+import { getRecentFolders } from './services/recentFolders';
 import { pushRecent } from './services/recentFiles';
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
 import { NEW_PROJECT_EVENT } from './services/newProject';
@@ -655,59 +656,12 @@ export function App() {
   const trustState = useTrust();
   // Son klasöre geçişte arayüz anında yeni klasöre döner; ağaç ana süreçten gelince applyWorkspace tamamlar.
   const switchFrom = useRef<string | null>(null);
-  const previewWorkspace = (folderPath: string) => {
-    if (rootPathRef.current === folderPath) return null;
-    const prev = { path: rootPathRef.current, name: currentRootName, remote: remoteRef.current, files };
-    switchFrom.current = rootPathRef.current;
-    rootPathRef.current = folderPath;
-    treeSeq.current++;
-    setCurrentRootPath(folderPath);
-    setCurrentRootName(folderPath.split(/[\\/]/).filter(Boolean).pop() ?? folderPath);
-    setRemoteHost(null);
-    setFiles([]);
-    setShowLanding(false);
-    setShowSettings(false);
-    setActiveSidebarTab('files');
-    setSidebarVisible(true);
-    return prev;
-  };
-  const revertPreview = (prev: ReturnType<typeof previewWorkspace>) => {
-    if (!prev) return;
-    switchFrom.current = null;
-    rootPathRef.current = prev.path;
-    treeSeq.current++;
-    setCurrentRootPath(prev.path);
-    setCurrentRootName(prev.name);
-    setRemoteHost(prev.remote);
-    setFiles(prev.files);
-  };
-  const applyWorkspace = (result: { rootPath: string; rootName: string; trusted?: boolean; remote?: { hostId: string; name: string }; tree: FileItem[] }) => {
-    trustOnOpen(result.rootPath, result.trusted); // güvenilmeyen klasör: güven penceresi + kısıtlı mod rozeti
-    // Başka bir klasöre geçilirken eski projenin kaydedilmiş sekmeleri kapanır (kaydedilmemişler korunur).
-    const from = switchFrom.current ?? rootPathRef.current;
-    switchFrom.current = null;
-    if (from && from !== result.rootPath) {
-      const kept = openFilesRef.current.filter((f) => f.isModified || !f.path);
-      const keptIds = new Set(kept.map((f) => f.id));
-      for (const k of [...liveContent.current.keys()]) if (!keptIds.has(k)) liveContent.current.delete(k);
-      setOpenFiles(kept);
-      setActiveFileId((cur) => (kept.some((f) => f.id === cur) ? cur : kept[0]?.id ?? null));
-    }
-    rootPathRef.current = result.rootPath;
-    treeSeq.current++;
-    setCurrentRootPath(result.rootPath);
-    setCurrentRootName(result.rootName);
-    setRemoteHost(result.remote ?? null);
-    setFiles(result.tree);
-    setShowLanding(false);
-    setShowSettings(false);
-    setActiveSidebarTab('files');
-    setSidebarVisible(true);
-    addLog('info', t('appWorkspaceOpened').replace('{p}', result.rootPath));
-    refreshGitStatus(result.rootPath);
-    invalidateRecentFolders();
-    loadRecent(true);
-  };
+  const { applyWorkspace, handleOpenFolderDialog, handleOpenWsl, handleOpenRecent } = useWorkspaceOpen({
+    rootPathRef, remoteRef, switchFrom, treeSeq, openFilesRef, liveContent, files, currentRootName,
+    setCurrentRootPath, setCurrentRootName, setRemoteHost, setFiles, setOpenFiles, setActiveFileId, setShowLanding, setShowSettings,
+    setActiveSidebarTab, setSidebarVisible, setIsLoadingProject, addLog, loadRecent,
+    refreshGit: (root) => refreshGitStatus(root), openFilesViaInput: () => handleOpenFilesViaInput(),
+  });
 
   useDevContainer({ getRoot: () => rootPathRef.current, getRootFiles: () => filesRef.current.map((f) => f.name), isTrusted: () => trustState.trusted, log: (type, text) => addLog(type, text) });
   const [npOpen, setNpOpen] = useState(false);
@@ -716,66 +670,6 @@ export function App() {
     window.addEventListener(NEW_PROJECT_EVENT, on);
     return () => window.removeEventListener(NEW_PROJECT_EVENT, on);
   }, []);
-
-  const handleOpenFolderDialog = async () => {
-    recordHabit('openFolder');
-    if (window.electronAPI?.openFolderDialog) {
-      setIsLoadingProject(true);
-      try {
-        const result = await window.electronAPI.openFolderDialog();
-        if (result && 'error' in result) {
-          addLog('error', t('appFolderOpenFail').replace('{e}', result.error));
-          return;
-        }
-        if (result && 'rootPath' in result) applyWorkspace(result);
-      } catch (err) {
-        addLog('error', t('appFolderOpenFail').replace('{e}', String(err)));
-      } finally {
-        setIsLoadingProject(false);
-      }
-    } else {
-      // Web fallback dosya yükleme
-      handleOpenFilesViaInput();
-    }
-  };
-
-  // WSL dağıtımından klasör seç (yalnız Windows): sonuç diğer klasör açma yollarıyla aynı akıştan geçer
-  const handleOpenWsl = async (distro: string) => {
-    const pick = window.electronAPI?.wsl?.pickFolder;
-    if (!pick) return;
-    setIsLoadingProject(true);
-    try {
-      const result = await pick(distro);
-      if (result && 'error' in result) { addLog('error', t('appFolderOpenFail').replace('{e}', result.error)); return; }
-      if (result && 'rootPath' in result && result.tree) applyWorkspace(result as Parameters<typeof applyWorkspace>[0]);
-    } catch (err) {
-      addLog('error', t('appFolderOpenFail').replace('{e}', String(err)));
-    } finally {
-      setIsLoadingProject(false);
-    }
-  };
-
-  const handleOpenRecent = async (folderPath: string) => {
-    if (!window.electronAPI?.openRecentFolder) return;
-    setIsLoadingProject(true);
-    const prev = previewWorkspace(folderPath);
-    try {
-      const result = await window.electronAPI.openRecentFolder(folderPath);
-      if ('error' in result) {
-        revertPreview(prev);
-        addLog('error', t('appFolderOpenFail').replace('{e}', result.error));
-        invalidateRecentFolders();
-        loadRecent(true);
-        return;
-      }
-      applyWorkspace(result);
-    } catch (err) {
-      revertPreview(prev);
-      addLog('error', t('appFolderOpenFail').replace('{e}', String(err)));
-    } finally {
-      setIsLoadingProject(false);
-    }
-  };
 
   const handleOpenFilesViaInput = () => {
     const input = document.createElement('input');
@@ -1002,7 +896,7 @@ export function App() {
     return () => window.removeEventListener('blur', onBlur);
   });
 
-  const { refreshTree, handleCreateFile, handleRename, handleMove, handleDeleteFile, handleDuplicate } = useFileOperations({
+  const { refreshTree, handleCreateFile, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste } = useFileOperations({
     currentRootPath, files, setFiles, setOpenFiles, setActiveFileId, openFilesRef, liveContent, loadTree, refreshGitStatus, addLog, handleSelectFile, closeTabsNow,
   });
 
@@ -1574,6 +1468,7 @@ export function App() {
   const eRecent = useEvent((p: string) => void handleOpenRecent(p));
   const eRename = useEvent((item: FileItem, name: string) => void handleRename(item, name));
   const eDuplicate = useEvent((item: FileItem) => void handleDuplicate(item));
+  const ePaste = useEvent((item: FileItem, mode: 'copy' | 'cut', dir: string) => void handlePaste(item, mode, dir));
   const eDelete = useEvent((id: string) => void handleDeleteFile(id));
   const eRefresh = useEvent(() => void refreshTree());
   const collabCfg = useMemo(() => ({ enabled: collabEnabled && collabUrlValid, url: collabUrl.trim(), token: collabToken, room: collabEnabled && currentRootPath ? getCollabRoomId(currentRootPath) : '', root: currentRootPath || '' }), [collabEnabled, collabUrlValid, collabUrl, collabToken, currentRootPath]);
@@ -1898,6 +1793,7 @@ export function App() {
                     onOpenRecent={eRecent}
                     onRename={eRename}
                     onDuplicate={eDuplicate}
+                    onPaste={ePaste}
                     onDelete={eDelete}
                     onRefresh={eRefresh}
                     onLoadChildren={loadLazyChildren}

@@ -70,7 +70,7 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 `readText`, `isSqliteName`, `sepOf`, `remapPath`, `setNodeContent`, `customRunCommands` bileşenden `src/services/appHelpers.ts`'e, `findItem`/`getAllFiles` `fileTreeUtils.ts`'e taşındı (2551 → 2511 satır; testler `app-helpers.test.cjs`, `file-tree-utils.test.cjs`). Kalan: ~750 satırlık JSX gövdesi ve oturum/kapanış işleyicileri; bunlar bileşen durumuna sıkı bağlı, kancaya çıkarmak ancak `smoke:ui`/`smoke:matrix` ile yapılmalı (son koşu: 24/24 bulgusuz).
 
 ## App.tsx bölmesi ve boyut bütçesi (22.12.2026)
-Panel eylemleri (ajan/YZ paneli, tam ekran, Zen, kenar çubuğu seçimi) `src/services/usePanelActions.ts` kancasına taşındı (davranış aynı; durum App.tsx'te kalır). `scripts/tests/app-size.test.cjs` App.tsx'i 2300 satırla (dosya işlemleri de `useFileOperations.ts`'e taşındı) sınırlar ve çıkarılan modüllerin kullanıldığını denetler; bütçe elle yükseltilmez, yeni mantık önce kancaya/bileşene taşınır. Kaynak-metin testleri (layout-menu, mcp-sidebar) taşınan dosyaları da okur.
+Panel eylemleri (ajan/YZ paneli, tam ekran, Zen, kenar çubuğu seçimi) `src/services/usePanelActions.ts` kancasına taşındı (davranış aynı; durum App.tsx'te kalır). `scripts/tests/app-size.test.cjs` App.tsx'i 2200 satırla (dosya işlemleri `useFileOperations.ts`'e, çalışma alanı açma `useWorkspaceOpen.ts`'e taşındı) sınırlar ve çıkarılan modüllerin kullanıldığını denetler; bütçe elle yükseltilmez, yeni mantık önce kancaya/bileşene taşınır. Kaynak-metin testleri (layout-menu, mcp-sidebar) taşınan dosyaları da okur.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
