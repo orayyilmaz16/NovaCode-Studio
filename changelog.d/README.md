@@ -23,6 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261222-162552-gezgin-cogalt-0030|feat · Gezgin: Çoğalt]] → [[explorer]]
+- [[20261222-162552-dosya-islemleri-kancasi-8991|docs · App.tsx bölmesi]] → [[explorer]]
 - [[20261222-155926-panel-eylemleri-kancasi-f1e5|docs · App.tsx bölmesi]] → [[ci-cd]] · [[explorer]] · [[terminal]]
 - [[20261222-152741-sablon-tuval-etkinlik-cubugu-7693|docs · Kasa şablonları ve tuvaller]] → [[templates]] · [[versioning]] · [[obsidian]]
 - [[20261222-151430-kasa-bolme-bagli-not-ce6c|docs · Kasa düzeni]] → [[obsidian]] · [[templates]] · [[ci-cd]]

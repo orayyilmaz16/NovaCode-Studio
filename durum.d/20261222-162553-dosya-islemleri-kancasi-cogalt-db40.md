@@ -1,0 +1,1 @@
+- 22.12.2026: useFileOperations.ts (App.tsx 2369 → ~2290), gezgin Çoğalt (fs:copyItem, duplicateName, 8 dil, testler). Açık: yok (kapandı 22.12.2026: app-panel-boyutlari-prepush; panel bayrakları ve dosya işlemleri taşındı). İsteğe bağlı sonraki dilim: çalışma alanı açma ve kaydetme gövdesi. <!-- alan: explorer -->

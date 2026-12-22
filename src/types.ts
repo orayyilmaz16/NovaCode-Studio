@@ -693,6 +693,7 @@ export interface ElectronBridge {
     save: (scope: 'workspace' | 'user', text: string) => Promise<{ success: boolean; error?: string; errors?: string[]; count?: number }>;
   };
   renameItem: (oldPath: string, newPath: string) => Promise<{ success: boolean; error?: string }>;
+  copyItem: (srcPath: string, destPath: string) => Promise<{ success: boolean; error?: string }>;
   getGitStatus: (repoPath: string) => Promise<GitStatus>;
   gitCommit: (repoPath: string, message: string) => Promise<{ success: boolean; stdout?: string; stderr?: string }>;
   gitPush: (repoPath: string) => Promise<{ success: boolean; stdout?: string; stderr?: string }>;

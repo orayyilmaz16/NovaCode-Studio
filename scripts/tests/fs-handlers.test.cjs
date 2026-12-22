@@ -76,7 +76,7 @@ function makeLink(target, linkPath, type) {
 
 (async () => {
   // ---- Kayıt: beklenen kanallar ana süreçte yakalanmış mı ----
-  const channels = ['fs:readDataUrl', 'fs:readDir', 'fs:readFile', 'fs:writeFile', 'fs:createFile', 'fs:createFolder', 'fs:deleteItem', 'fs:renameItem', 'app:reveal', 'dialog:openFiles', 'dialog:openFolder'];
+  const channels = ['fs:readDataUrl', 'fs:readDir', 'fs:readFile', 'fs:writeFile', 'fs:createFile', 'fs:createFolder', 'fs:deleteItem', 'fs:renameItem', 'fs:copyItem', 'app:reveal', 'dialog:openFiles', 'dialog:openFolder'];
   ok(channels.every((c) => typeof handlers[c] === 'function'), 'fs:* ve app:reveal işleyicileri kayıtlı');
 
   // ---- Çalışma klasörü açılmadan hiçbir yol geçerli değildir ----
@@ -106,6 +106,20 @@ function makeLink(target, linkPath, type) {
   const proj = path.join(root, 'klasor');
   fs.mkdirSync(proj);
   ok(refused(await settle(() => h('fs:renameItem', proj, path.join(proj, 'ic')))) && fs.existsSync(proj), 'klasör kendi içine taşınamaz');
+
+  // ---- Çoğalt (fs:copyItem) ----
+  const cp1 = path.join(root, 'src', 'b copy.txt');
+  ok((await h('fs:copyItem', b, cp1)).success === true && fs.readFileSync(cp1, 'utf8') === fs.readFileSync(b, 'utf8') && fs.existsSync(b), 'çoğalt: dosya kopyalanır, özgün yerinde kalır');
+  ok(refused(await settle(() => h('fs:copyItem', b, cp1))) && fs.existsSync(cp1), 'çoğalt: hedef varsa ezilmez');
+  fs.mkdirSync(path.join(proj, 'alt'));
+  fs.writeFileSync(path.join(proj, 'alt', 'x.txt'), 'x');
+  const projCopy = path.join(root, 'klasor copy');
+  ok((await h('fs:copyItem', proj, projCopy)).success === true && fs.readFileSync(path.join(projCopy, 'alt', 'x.txt'), 'utf8') === 'x', 'çoğalt: klasör içeriğiyle birlikte kopyalanır');
+  ok(refused(await settle(() => h('fs:copyItem', proj, path.join(proj, 'alt', 'ic')))) && !fs.existsSync(path.join(proj, 'alt', 'ic')), 'çoğalt: klasör kendi içine kopyalanamaz');
+  ok(refused(await settle(() => h('fs:copyItem', b, path.join(outside, 'sizdi.txt')))) && !fs.existsSync(path.join(outside, 'sizdi.txt')), 'çoğalt: hedef çalışma klasörü dışında reddedilir');
+  ok(refused(await settle(() => h('fs:copyItem', path.join(outside, 'secret.txt'), path.join(root, 'iceri.txt')))) && !fs.existsSync(path.join(root, 'iceri.txt')), 'çoğalt: kaynak çalışma klasörü dışında reddedilir (dışarıdan veri çekilemez)');
+  ok(refused(await settle(() => h('fs:copyItem', root, path.join(root, 'kok copy')))) && !fs.existsSync(path.join(root, 'kok copy')), 'çoğalt: kök klasörün kendisi kopyalanamaz');
+  ok(refused(await settle(() => h('fs:copyItem', 42, null))), 'çoğalt: geçersiz bağımsız değişken reddedilir');
 
   // ---- Kök klasörün kendisi değiştirilemez ----
   ok(refused(await settle(() => h('fs:deleteItem', root, { permanent: true }))) && fs.existsSync(b), 'kök klasör kalıcı silinemez');

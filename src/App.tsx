@@ -101,10 +101,10 @@ import { previewKind } from './services/previewKind';
 import type { FileItem, GitStatus } from './types';
 import type { PickerMode } from './components/BranchPicker';
 import { normPath } from './services/problems';
-import { createOnDisk, deleteOnDisk } from './services/fileOps';
 import { isRightPanelOverlay, type ZenSnap } from './services/panelLayout';
 import { useTreeSync } from './services/useTreeSync';
 import { usePanelActions } from './services/usePanelActions';
+import { useFileOperations } from './services/useFileOperations';
 import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
 import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta gerekir)
@@ -122,9 +122,8 @@ import { pushRecent } from './services/recentFiles';
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
 import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
-import { createFileMoves } from './services/useFileMoves';
 import { findItem, getAllFiles } from './services/fileTreeUtils';
-import { readText, isSqliteName, remapPath, setNodeContent, customRunCommands, type ReadResult } from './services/appHelpers';
+import { readText, isSqliteName, setNodeContent, customRunCommands, type ReadResult } from './services/appHelpers';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
 import { useSessionPersistence } from './services/useSessionPersistence';
@@ -1003,67 +1002,9 @@ export function App() {
     return () => window.removeEventListener('blur', onBlur);
   });
 
-  const refreshTree = async () => {
-    if (currentRootPath && window.electronAPI) {
-      await loadTree(currentRootPath);
-      refreshGitStatus();
-    }
-  };
-
-  const handleCreateFile = async (name: string, isFolder: boolean, parentDir?: string) => {
-    if (currentRootPath && window.electronAPI) {
-      const api = window.electronAPI;
-      await createOnDisk({
-        api, rootPath: currentRootPath, parentDir, name, isFolder, addLog, t, refreshTree,
-        openCreated: async (targetPath) => {
-          const created = getAllFiles(await api.readDirectory(currentRootPath)).find((f) => f.path === targetPath);
-          if (created) void handleSelectFile(created);
-        },
-      });
-      return;
-    }
-
-    // Mock fallback
-    const newItem: FileItem = {
-      id: Date.now().toString(),
-      name,
-      type: isFolder ? 'folder' : 'file',
-      language: languageFromName(name),
-      content: isFolder ? undefined : `// ${name}\n`,
-      children: isFolder ? [] : undefined,
-      isOpen: true
-    };
-
-    setFiles((prev) => [...prev, newItem]);
-    if (!isFolder) {
-      setOpenFiles((prev) => [...prev, newItem]);
-      setActiveFileId(newItem.id);
-    }
-  };
-
-  /** Açık sekmeleri (ve bellekteki düzenlemeleri) taşınan/yeniden adlandırılan yola çevirir (B-10: ayırıcıdan bağımsız eşleşme). */
-  const remapTabs = (from: string, to: string, newName?: string) => {
-    for (const f of openFilesRef.current) {
-      if (!f.path) continue;
-      const np = remapPath(f.path, from, to);
-      if (np === f.path) continue;
-      const live = liveContent.current.get(f.id);
-      if (live !== undefined) { liveContent.current.set(np, live); liveContent.current.delete(f.id); }
-    }
-    setOpenFiles((prev) =>
-      prev.map((f) => {
-        if (!f.path) return f;
-        const np = remapPath(f.path, from, to);
-        return np === f.path ? f : { ...f, id: np, path: np, name: normPath(np) === normPath(to) && newName ? newName : f.name };
-      })
-    );
-    setActiveFileId((cur) => {
-      const f = cur ? openFilesRef.current.find((x) => x.id === cur) : undefined;
-      return f?.path ? remapPath(f.path, from, to) : cur;
-    });
-  };
-
-  const { handleRename, handleMove } = createFileMoves({ addLog, remapTabs, refreshTree });
+  const { refreshTree, handleCreateFile, handleRename, handleMove, handleDeleteFile, handleDuplicate } = useFileOperations({
+    currentRootPath, files, setFiles, setOpenFiles, setActiveFileId, openFilesRef, liveContent, loadTree, refreshGitStatus, addLog, handleSelectFile, closeTabsNow,
+  });
 
   const handleCloseAll = async () => {
     flushEditorChanges();
@@ -1095,35 +1036,6 @@ export function App() {
   const handleOpenInTerminal = (dir: string) => {
     setShowBottomTerminal(true);
     void sendTerminalWhenReady({ action: 'cd', dir });
-  };
-
-  const handleDeleteFile = async (id: string) => {
-    const file = openFilesRef.current.find(f => f.id === id) || findItem(files, id);
-    if (file?.path && window.electronAPI?.deleteItem) {
-      const api = window.electronAPI;
-      await deleteOnDisk({
-        api: { deleteItem: api.deleteItem }, file: { name: file.name, path: file.path }, openFiles: openFilesRef.current,
-        confirm: (m) => window.confirm(m), addLog, t,
-        // kaydedilmemiş düzenleme silinen dosyaya ait olduğundan sorulmaz
-        closeTabs: (ids) => closeTabsNow(ids, false),
-        reloadTree: async () => { if (currentRootPath) await loadTree(currentRootPath); },
-        refreshGit: refreshGitStatus,
-      });
-      return;
-    }
-
-    const deleteRecursive = (items: FileItem[]): FileItem[] => {
-      return items
-        .filter((item) => item.id !== id)
-        .map((item) => {
-          if (item.children) {
-            return { ...item, children: deleteRecursive(item.children) };
-          }
-          return item;
-        });
-    };
-    setFiles((prev) => deleteRecursive(prev));
-    closeTabsNow([id], false);
   };
 
   // Disk değişti uyarısı: diskten yükle (düzenlemeler atılır) veya benimkini koru (kayıtta disk ezilir)
@@ -1661,6 +1573,7 @@ export function App() {
   const eTerm = useEvent((dir: string) => handleOpenInTerminal(dir));
   const eRecent = useEvent((p: string) => void handleOpenRecent(p));
   const eRename = useEvent((item: FileItem, name: string) => void handleRename(item, name));
+  const eDuplicate = useEvent((item: FileItem) => void handleDuplicate(item));
   const eDelete = useEvent((id: string) => void handleDeleteFile(id));
   const eRefresh = useEvent(() => void refreshTree());
   const collabCfg = useMemo(() => ({ enabled: collabEnabled && collabUrlValid, url: collabUrl.trim(), token: collabToken, room: collabEnabled && currentRootPath ? getCollabRoomId(currentRootPath) : '', root: currentRootPath || '' }), [collabEnabled, collabUrlValid, collabUrl, collabToken, currentRootPath]);
@@ -1984,6 +1897,7 @@ export function App() {
                     onOpenInTerminal={eTerm}
                     onOpenRecent={eRecent}
                     onRename={eRename}
+                    onDuplicate={eDuplicate}
                     onDelete={eDelete}
                     onRefresh={eRefresh}
                     onLoadChildren={loadLazyChildren}

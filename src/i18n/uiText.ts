@@ -212,6 +212,15 @@ export const UI_TEXT = {
   expRename: {
     tr: "Yeniden adlandır", en: "Rename", de: "Umbenennen", ru: "Переименовать", ar: "إعادة تسمية", es: "Cambiar nombre", fr: "Renommer", az: "Adını dəyiş",
   },
+  expDuplicate: {
+    tr: "Çoğalt", en: "Duplicate", de: "Duplizieren", ru: "Дублировать", ar: "تكرار", es: "Duplicar", fr: "Dupliquer", az: "Çoxalt",
+  },
+  expDuplicateDone: {
+    tr: "Çoğaltıldı: {n}", en: "Duplicated: {n}", de: "Dupliziert: {n}", ru: "Дублировано: {n}", ar: "تم التكرار: {n}", es: "Duplicado: {n}", fr: "Dupliqué : {n}", az: "Çoxaldıldı: {n}",
+  },
+  expDuplicateFail: {
+    tr: "Çoğaltılamadı: {e}", en: "Could not duplicate: {e}", de: "Duplizieren fehlgeschlagen: {e}", ru: "Не удалось дублировать: {e}", ar: "تعذّر التكرار: {e}", es: "No se pudo duplicar: {e}", fr: "Impossible de dupliquer : {e}", az: "Çoxaltmaq alınmadı: {e}",
+  },
   expDelete: {
     tr: "Sil", en: "Delete", de: "Löschen", ru: "Удалить", ar: "حذف", es: "Eliminar", fr: "Supprimer", az: "Sil",
   },
