@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 11:34 · auto/pano-bases
+<!-- sig:c2NyaXB0cy9vYnNpZGlhbi1saXZlLm1qcyx8LEFH -->
+- Alan: [[actions/obsidian|obsidian]]
+- Kod (1): `scripts/obsidian-live.mjs`
+- Belge (7): `AGENT.md`, `docs/brain/MAP.md`, `docs/brain/actions/obsidian.md`, `docs/brain/actions/search-palette.md`, `durum.d/20261221-144040-palet-son-komutlar-0114.md`, `durum.d/README.md`, `durum.d/20261222-083430-pano-olcum-siniri-5cdd.md`
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 11:32 · auto/pano-bases
 <!-- sig:c2NyaXB0cy9icmFpbi5tanMsc2NyaXB0cy9kb2Mt -->
 - Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/doc-sync|doc-sync]], [[actions/ui-design|ui-design]], [[actions/obsidian|obsidian]], [[actions/merge-conflicts|merge-conflicts]], [[actions/testing|testing]]
