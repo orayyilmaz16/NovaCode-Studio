@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 22.12.2026: canvas testi tuval dosyasını küçük harfe çevirip arıyordu; Windows'ta geçip CI'daki Linux'ta kırıldı. Orijinal adla aranıyor. Ders: dosya varlığı denetimi büyük/küçük harf korunarak yapılır. Açık: yok. <!-- alan: testing -->
 - 22.12.2026: obsidian:live ölçüm penceresi örtülü/arka planda çizimi durduruyordu (h:0, donan ekran görüntüsü); çizim bayrakları eklendi, 28/28 temiz. Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: mcp-sidebar testi ActivityBar.tsx'i de okuyacak şekilde güncellendi (etkinlik çubuğu taşındı). Açık: yok. <!-- alan: testing -->
 - 22.12.2026: şablonlar, tuval gezintisi/kenar renkleri, grafik görünümleri ve ActivityBar.tsx (App.tsx 2476 → 2416). Açık: yok (build, smoke:ui 0 bulgu, e2e:live 29/29). <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 22.12.2026: scripts/release-verify.mjs + ci-cd.yml verify-release işi eklendi (sürümü engellemez, başarısızlıkta issue); v1.33.3'ün 8 imzalı dosyası yerelde doğrulandı. Git paneli e2e'si GitHub girişi gerektirdiğinden yapılamadı (eski-00). Açık: yok.<!-- alan: audit -->
 - 22.12.2026: kasa sağlık skoru, .obsidian/types.json, nova-kasa.css eklendi; 16 kabul kaydı by: kurucu oldu. Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: RAPORLAR.md ve RAPOR.canvas eklendi; 43 yerel ve 1 uzak birleşmiş auto/* dalı silindi (uçları birleşmiş PR ucuyla aynıydı). Açık: yok. <!-- alan: obsidian -->
-- 22.12.2026: obsidian:live PANO denetimi ilk gömülü Base'in veri çizdiğini ve hata kutusu olmadığını ölçer; ekran dışı gömmeler tembel çizildiğinden kaydırmayla 9/9 ölçülemedi (iki denemede 3/9, ekran görüntüsünde çizim doğru). Her Base ayrıca sınanır. Açık: yok (kapandı 22.12.2026: 3/9 yük kaynaklıydı, yüksüz koşuda 9/9; kural obsidian ayrıntı notunda). <!-- alan: obsidian -->
 <!-- durum:end -->
