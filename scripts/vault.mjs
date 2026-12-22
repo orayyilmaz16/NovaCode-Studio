@@ -35,6 +35,7 @@ export const THEME_CANVASES = {
   "docs/brain/SURUM.canvas": ["buildReleaseCanvas", "son sürümler ve yayın hattı (changelog parçasından GitHub Release'e)"],
   "docs/brain/GUVEN.canvas": ["buildTrustCanvas", "güvenlik kapıları ve dışarıya veri giden yollar"],
   "docs/brain/TEST.canvas": ["buildTestCanvas", "aksiyon ↔ onu koruyan testler (ön yazıdaki enforcedBy'dan sayılır; hiçbir aksiyonda anılmayan test görünür)"],
+  "docs/brain/RAPOR.canvas": ["buildReportCanvas", "rapor üreten araçlar: tetikleyici → üretici → çıktı → sahibi aksiyon"],
   "docs/brain/IPC.canvas": ["buildIpcCanvas", "preload köprüsü → ana süreç konularındaki IPC kanalları ve onları izleyen aksiyonlar (koddan sayılır)"],
 };
 export const DECISIONS_FILE = "docs/brain/DECISIONS.md";
@@ -654,7 +655,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   if (oldCode !== JSON.stringify(codeCanvas)) writes.set(CODE_CANVAS_FILE, JSON.stringify(codeCanvas, null, "\t") + "\n");
 
   // ---- tema tuvalleri (akış, sürüm, güvenlik)
-  const builders = { buildFlowCanvas, buildReleaseCanvas, buildTrustCanvas, buildIpcCanvas, buildTestCanvas };
+  const builders = { buildFlowCanvas, buildReleaseCanvas, buildTrustCanvas, buildIpcCanvas, buildTestCanvas, buildReportCanvas };
   const testcov = root === ROOT ? testCoverage(root, actions) : { total: 0, byTest: new Map(), orphan: [] }; // sahte kasalarda scripts/tests yok: tuval üretilmez
   const ipc = root === ROOT ? ipcCounts(root) : { total: 0, byArea: new Map() }; // sahte kasalarda electron/ yok: IPC tuvali üretilmez
   for (const [file, [fn]] of Object.entries(THEME_CANVASES)) {
@@ -711,6 +712,7 @@ export const GRAPH_VIEWS = [
   ["Karar günlüğü", "[type:karar] OR file:DECISIONS"],
   ["Altyapı: sunucu, beceri, şablonlar", "path:server OR path:.claude OR path:.github OR [type:aksiyon]"],
   ["Kalite ve test (aksiyonlar + qa)", "path:docs/brain/qa OR path:docs/brain/actions/testing OR path:docs/brain/actions/qa-automation OR path:docs/brain/actions/qa-agile"],
+  ["Raporlar (üreticiler ve sahibi aksiyonlar)", "file:RAPORLAR OR file:PANO OR file:monitoring OR file:autopilot OR file:audit OR file:analytics OR file:obsidian OR file:AUDIT"],
   ["Güvenlik ve gizlilik", "[type:aksiyon] path:docs/brain/actions/security OR file:SECURITY OR file:PRIVACY"],
 ];
 
@@ -887,6 +889,7 @@ export function buildPano({ wl, has, actions, bases, canvases, themes }) {
     `2. ${L(MAP_FILE, "MAP")}: kasanın girişi (türe göre katmanlar, açık işler)`,
     `3. İlgili aksiyon notu (\`docs/brain/actions/\`): ön yazıdaki \`watches\` (izlenen kod) ve \`enforcedBy\` (koruyan test)`,
     `4. ${L("AGENT.md", "AGENT")}: devir notu (Durum) · ${L("docs/brain/DECISIONS.md", "DECISIONS")}: karar günlüğü`,
+    `5. ${L("docs/brain/RAPORLAR.md", "RAPORLAR")}: rapor üreten araçlar, tetikleyiciler, çıktılar (grafik: RAPOR tuvali)`,
     "", "## Tablolar (canlı)", "",
     ...sorted.flatMap((b) => [`### ${baseTitle(b)}`, `![[${b}]]`, ""]),
     "## Tuvaller",
@@ -948,6 +951,43 @@ export function buildIpcCanvas({ wl, has, actions, ipc }) {
   ];
   const { nodes, gid } = layoutColumns(cols, { step: 660 });
   const edges = [edgeOf("i-pre", gid(0), "right", gid(1), "left", "IPC kanalı"), edgeOf("i-kapi", gid(1), "right", gid(2), "left", "kapıdan geçen")];
+  return { nodes, edges };
+}
+
+function buildReportCanvas({ wl, has }) {
+  const lk = (f, label) => (has(f) ? wl(f, label) : label);
+  const A = (n) => lk(`docs/brain/actions/${n}.md`, n);
+  const cols = [
+    { title: "Tetikleyici", color: "1", items: [
+      { id: "t-6s", title: "Her 6 saatte (CI)", body: "`health-monitor.yml`: build + bütçe + açık denetimi." },
+      { id: "t-gun", title: "Günlük ve haftalık (CI)", body: "`dep-advisory.yml` günlük danışma, `dep-autopilot.yml` pazartesi güncelleme PR'ı." },
+      { id: "t-hafta", title: "Haftalık (CI)", body: "`kasa-bekci.yml`: pazartesi, tek issue." },
+      { id: "t-elle", title: "Elle (npm komutu)", body: "`ipc:girdi`, `analytics:report`, `obsidian:live`." },
+    ] },
+    { title: "Üretici (scripts/)", color: "3", items: [
+      { id: "u-health", title: "health-monitor.mjs", body: "Sağlık, güvenlik, boyut bütçesi." },
+      { id: "u-dep", title: "dep-update.mjs / dep-review.mjs", body: "`npm outdated` + `npm audit`; güvenli (patch/minor) ve major ayrılır." },
+      { id: "u-bekci", title: "kasa-bekci.mjs", body: "Bayat belge, kod kayması, wiki kayması, karar yaşlanması, gizli bilgi şüphesi." },
+      { id: "u-ipc", title: "ipc-input-report.mjs", body: "IPC işleyicilerinde girdi doğrulama adayları (sezgisel)." },
+      { id: "u-an", title: "analytics-report.mjs", body: "Anonim toplam sayılar; kişi ve IP yok." },
+      { id: "u-live", title: "obsidian-live.mjs", body: "Gerçek Obsidian'da tuval ve Base ölçümü." },
+    ] },
+    { title: "Çıktı ve sahibi", color: "4", items: [
+      { id: "c-health", title: "health-out/report.md + issue", body: `Alarm varsa tek issue; düzelince kapanır. ${A("monitoring")}` },
+      { id: "c-dep", title: ".dep-autopilot/report.md + PR", body: `Doğrulama (tsc, test, build) geçerse otomatik birleşir. ${A("autopilot")}` },
+      { id: "c-bekci", title: "Kasa bekçisi issue'su", body: `Sorun kalmayınca kendisi kapanır. ${A("obsidian")}` },
+      { id: "c-ipc", title: "Konsol + ipc-reviewed.json", body: `Karar insana kalır; gerekçe dosyada. ${A("audit")}` },
+      { id: "c-an", title: "Konsol tablosu", body: `Jeton yalnız ortam değişkeninde. ${A("analytics")}` },
+      { id: "c-live", title: "rapor.json + ekran görüntüleri", body: "Geçici klasör; kasaya girmez." },
+    ] },
+  ];
+  const { nodes, gid } = layoutColumns(cols, { step: 660 });
+  nodes.push({ id: "r-hub", type: "text", text: `## Rapor merkezi\n\nTüm araçlar, çıktılar ve okuma notları: ${lk("docs/brain/RAPORLAR.md", "RAPORLAR")} · tablolar: ${lk("docs/brain/PANO.md", "PANO")}`, x: 660, y: -64 - 24 - 170, width: 420, height: 150 });
+  const edges = [
+    edgeOf("r-t-u", gid(0), "right", gid(1), "left", "çalıştırır"),
+    edgeOf("r-u-c", gid(1), "right", gid(2), "left", "üretir"),
+    edgeOf("r-hub-c", "r-hub", "right", gid(2), "top", "özet"),
+  ];
   return { nodes, edges };
 }
 

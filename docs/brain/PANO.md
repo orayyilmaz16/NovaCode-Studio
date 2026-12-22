@@ -6,13 +6,14 @@ type: harita
 
 > `scripts/vault.mjs` üretir; **elle düzenleme**. Aşağıdaki tablolar Obsidian Bases ile **canlı** gömülüdür (not açıkken güncel kalır). Giriş: [[MAP]] · [[BRAIN]].
 
-**44** aksiyon · **9** tablo · **7** tuval.
+**44** aksiyon · **9** tablo · **8** tuval.
 
 ## Ajan için okuma sırası
 1. [[BRAIN]]: okuma sırası ve aksiyon listesi
 2. [[MAP]]: kasanın girişi (türe göre katmanlar, açık işler)
 3. İlgili aksiyon notu (`docs/brain/actions/`): ön yazıdaki `watches` (izlenen kod) ve `enforcedBy` (koruyan test)
 4. [[AGENT]]: devir notu (Durum) · [[DECISIONS]]: karar günlüğü
+5. [[RAPORLAR]]: rapor üreten araçlar, tetikleyiciler, çıktılar (grafik: RAPOR tuvali)
 
 ## Tablolar (canlı)
 
@@ -50,6 +51,7 @@ type: harita
 - [[SURUM.canvas|SURUM]]: son sürümler ve yayın hattı (changelog parçasından GitHub Release'e)
 - [[GUVEN.canvas|GUVEN]]: güvenlik kapıları ve dışarıya veri giden yollar
 - [[TEST.canvas|TEST]]: aksiyon ↔ onu koruyan testler (ön yazıdaki enforcedBy'dan sayılır; hiçbir aksiyonda anılmayan test görünür)
+- [[RAPOR.canvas|RAPOR]]: rapor üreten araçlar: tetikleyici → üretici → çıktı → sahibi aksiyon
 - [[IPC.canvas|IPC]]: preload köprüsü → ana süreç konularındaki IPC kanalları ve onları izleyen aksiyonlar (koddan sayılır)
 
 ## Grafik görünümü

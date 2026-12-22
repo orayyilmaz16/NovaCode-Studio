@@ -1,0 +1,229 @@
+{
+	"nodes": [
+		{
+			"id": "kat-0",
+			"type": "group",
+			"label": "Tetikleyici",
+			"x": -24,
+			"y": -64,
+			"width": 468,
+			"height": 704,
+			"color": "1"
+		},
+		{
+			"id": "t-6s",
+			"type": "text",
+			"text": "## Her 6 saatte (CI)\n\n`health-monitor.yml`: build + bütçe + açık denetimi.",
+			"x": 0,
+			"y": 0,
+			"width": 420,
+			"height": 136,
+			"color": "1"
+		},
+		{
+			"id": "t-gun",
+			"type": "text",
+			"text": "## Günlük ve haftalık (CI)\n\n`dep-advisory.yml` günlük danışma, `dep-autopilot.yml` pazartesi güncelleme PR'ı.",
+			"x": 0,
+			"y": 176,
+			"width": 420,
+			"height": 136,
+			"color": "1"
+		},
+		{
+			"id": "t-hafta",
+			"type": "text",
+			"text": "## Haftalık (CI)\n\n`kasa-bekci.yml`: pazartesi, tek issue.",
+			"x": 0,
+			"y": 352,
+			"width": 420,
+			"height": 112,
+			"color": "1"
+		},
+		{
+			"id": "t-elle",
+			"type": "text",
+			"text": "## Elle (npm komutu)\n\n`ipc:girdi`, `analytics:report`, `obsidian:live`.",
+			"x": 0,
+			"y": 504,
+			"width": 420,
+			"height": 112,
+			"color": "1"
+		},
+		{
+			"id": "kat-1",
+			"type": "group",
+			"label": "Üretici (scripts/)",
+			"x": 636,
+			"y": -64,
+			"width": 468,
+			"height": 1032,
+			"color": "3"
+		},
+		{
+			"id": "u-health",
+			"type": "text",
+			"text": "## health-monitor.mjs\n\nSağlık, güvenlik, boyut bütçesi.",
+			"x": 660,
+			"y": 0,
+			"width": 420,
+			"height": 112,
+			"color": "3"
+		},
+		{
+			"id": "u-dep",
+			"type": "text",
+			"text": "## dep-update.mjs / dep-review.mjs\n\n`npm outdated` + `npm audit`; güvenli (patch/minor) ve major ayrılır.",
+			"x": 660,
+			"y": 152,
+			"width": 420,
+			"height": 136,
+			"color": "3"
+		},
+		{
+			"id": "u-bekci",
+			"type": "text",
+			"text": "## kasa-bekci.mjs\n\nBayat belge, kod kayması, wiki kayması, karar yaşlanması, gizli bilgi şüphesi.",
+			"x": 660,
+			"y": 328,
+			"width": 420,
+			"height": 136,
+			"color": "3"
+		},
+		{
+			"id": "u-ipc",
+			"type": "text",
+			"text": "## ipc-input-report.mjs\n\nIPC işleyicilerinde girdi doğrulama adayları (sezgisel).",
+			"x": 660,
+			"y": 504,
+			"width": 420,
+			"height": 136,
+			"color": "3"
+		},
+		{
+			"id": "u-an",
+			"type": "text",
+			"text": "## analytics-report.mjs\n\nAnonim toplam sayılar; kişi ve IP yok.",
+			"x": 660,
+			"y": 680,
+			"width": 420,
+			"height": 112,
+			"color": "3"
+		},
+		{
+			"id": "u-live",
+			"type": "text",
+			"text": "## obsidian-live.mjs\n\nGerçek Obsidian'da tuval ve Base ölçümü.",
+			"x": 660,
+			"y": 832,
+			"width": 420,
+			"height": 112,
+			"color": "3"
+		},
+		{
+			"id": "kat-2",
+			"type": "group",
+			"label": "Çıktı ve sahibi",
+			"x": 1296,
+			"y": -64,
+			"width": 468,
+			"height": 1008,
+			"color": "4"
+		},
+		{
+			"id": "c-health",
+			"type": "text",
+			"text": "## health-out/report.md + issue\n\nAlarm varsa tek issue; düzelince kapanır. [[monitoring]]",
+			"x": 1320,
+			"y": 0,
+			"width": 420,
+			"height": 136,
+			"color": "4"
+		},
+		{
+			"id": "c-dep",
+			"type": "text",
+			"text": "## .dep-autopilot/report.md + PR\n\nDoğrulama (tsc, test, build) geçerse otomatik birleşir. [[autopilot]]",
+			"x": 1320,
+			"y": 176,
+			"width": 420,
+			"height": 136,
+			"color": "4"
+		},
+		{
+			"id": "c-bekci",
+			"type": "text",
+			"text": "## Kasa bekçisi issue'su\n\nSorun kalmayınca kendisi kapanır. [[obsidian]]",
+			"x": 1320,
+			"y": 352,
+			"width": 420,
+			"height": 112,
+			"color": "4"
+		},
+		{
+			"id": "c-ipc",
+			"type": "text",
+			"text": "## Konsol + ipc-reviewed.json\n\nKarar insana kalır; gerekçe dosyada. [[docs/brain/actions/audit|audit]]",
+			"x": 1320,
+			"y": 504,
+			"width": 420,
+			"height": 112,
+			"color": "4"
+		},
+		{
+			"id": "c-an",
+			"type": "text",
+			"text": "## Konsol tablosu\n\nJeton yalnız ortam değişkeninde. [[analytics]]",
+			"x": 1320,
+			"y": 656,
+			"width": 420,
+			"height": 112,
+			"color": "4"
+		},
+		{
+			"id": "c-live",
+			"type": "text",
+			"text": "## rapor.json + ekran görüntüleri\n\nGeçici klasör; kasaya girmez.",
+			"x": 1320,
+			"y": 808,
+			"width": 420,
+			"height": 112,
+			"color": "4"
+		},
+		{
+			"id": "r-hub",
+			"type": "text",
+			"text": "## Rapor merkezi\n\nTüm araçlar, çıktılar ve okuma notları: [[RAPORLAR]] · tablolar: [[PANO]]",
+			"x": 660,
+			"y": -258,
+			"width": 420,
+			"height": 150
+		}
+	],
+	"edges": [
+		{
+			"id": "r-t-u",
+			"fromNode": "kat-0",
+			"fromSide": "right",
+			"toNode": "kat-1",
+			"toSide": "left",
+			"label": "çalıştırır"
+		},
+		{
+			"id": "r-u-c",
+			"fromNode": "kat-1",
+			"fromSide": "right",
+			"toNode": "kat-2",
+			"toSide": "left",
+			"label": "üretir"
+		},
+		{
+			"id": "r-hub-c",
+			"fromNode": "r-hub",
+			"fromSide": "right",
+			"toNode": "kat-2",
+			"toSide": "top",
+			"label": "özet"
+		}
+	]
+}

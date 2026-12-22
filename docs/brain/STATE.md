@@ -446,7 +446,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 296 |
-| `scripts/vault.mjs` | 1266 |
+| `scripts/vault.mjs` | 1306 |
 | `scripts/watch-owner-check.mjs` | 62 |
 
 ### Testler
@@ -607,7 +607,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 469 |
+| `scripts/tests/vault.test.cjs` | 471 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
@@ -943,6 +943,7 @@
 | [[QA]] | `docs/brain/qa/QA.md` | QA altyapısı |
 | [[SMOKE]] | `docs/brain/qa/SMOKE.md` | Duman ve regresyon listesi |
 | [[SPRINTS]] | `docs/brain/qa/SPRINTS.md` | Sprint günlüğü |
+| [[RAPORLAR]] | `docs/brain/RAPORLAR.md` | Raporlar |
 | [[README-sablonlar]] | `docs/brain/sablonlar/README-sablonlar.md` | Şablonlar |
 | [[sablon-aksiyon]] | `docs/brain/sablonlar/sablon-aksiyon.md` | Bu aksiyon neyi yapar, bir cümle |
 | [[sablon-ayrinti]] | `docs/brain/sablonlar/sablon-ayrinti.md` | Bu ayrıntı notu neyi anlatır, bir cümle |

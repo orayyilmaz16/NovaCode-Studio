@@ -130,8 +130,8 @@ if (existsSync("docs/brain/PANO.md")) {
     await ev(`(()=>{const c=window.__p.view.containerEl;const sc=[...c.querySelectorAll('.cm-scroller, .markdown-preview-view')].find((e)=>e.scrollHeight>e.clientHeight+10);if(sc){sc.scrollTop=sc.scrollTop+Math.max(200,sc.clientHeight*0.6)>=sc.scrollHeight-sc.clientHeight?0:sc.scrollTop+Math.max(200,sc.clientHeight*0.6);}})()`);
   }
   const pr = { embeds: seen.size, rows: [...seen.values()].filter((n) => n > 0).length, err };
-  // Sınır (22.12.2026, iki denemede 3/9): ekran dışı gömmeler tembel çizilir ve kaydırmayla güvenilir ölçülemedi; ilk gömme veri çizmeli, hata kutusu olmamalı. Her Base ayrıca yukarıda tek tek sınanır.
-  const bad = pr.rows < 1 || pr.err > 0;
+  // Tüm gömmeler satır çizmeli (22.12.2026: yük altında 3/9 çıkıyordu; koşu sırasında başka iş çalıştırma).
+  const bad = pr.rows < want || pr.err > 0;
   if (bad) panoBad++;
   const shot = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(join(OUT, "PANO.md.png"), Buffer.from(shot.result.data, "base64"));
