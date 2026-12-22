@@ -527,7 +527,7 @@
 | `scripts/tests/ipc-input-report.test.cjs` | 39 |
 | `scripts/tests/kasa-bekci.test.cjs` | 78 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
-| `scripts/tests/layout-menu.test.cjs` | 75 |
+| `scripts/tests/layout-menu.test.cjs` | 76 |
 | `scripts/tests/location-picker.test.cjs` | 63 |
 | `scripts/tests/lsp.test.cjs` | 104 |
 | `scripts/tests/mcp-diagnose.test.cjs` | 179 |
