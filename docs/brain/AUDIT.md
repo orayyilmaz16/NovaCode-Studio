@@ -82,10 +82,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 98/100** (ceza: yaklaşan boyut −2)
+- **Kasa sağlık skoru: 96/100** (ceza: yaklaşan boyut −4)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/performance|performance]] 16 KB
+- Yaklaşan (≥ 16 KB): [[actions/performance|performance]] 16 KB, [[actions/testing|testing]] 16 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok

@@ -107,7 +107,7 @@ async function launch(recent = []) {
   const key = async (k, mods = 0, code = k) => { for (const type of ['rawKeyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, modifiers: mods, key: k, code, windowsVirtualKeyCode: k.length === 1 ? k.toUpperCase().charCodeAt(0) : 13 }); };
   ws.on('message', (m) => { const d = JSON.parse(m); if (d.method === 'Runtime.consoleAPICalled' && process.env.E2E_DEBUG) console.log('  [konsol]', d.params.args.map((x) => x.value ?? x.description).join(' ').slice(0, 300)); });
   await send('Page.enable'); await send('Runtime.enable'); await send('DOM.enable');
-  return { send, ev, click, clickContaining, key, profile, close: async () => { try { ws.close(); } catch { /* kapalı */ } await close(); } };
+  return { send, ev, call, click, clickContaining, key, profile, close: async () => { try { ws.close(); } catch { /* kapalı */ } await close(); } };
 }
 
 async function markdownExport() {
@@ -188,11 +188,11 @@ async function explorerClipboard() {
   const at = (...p) => path.join(wsDir, ...p);
   /** Ağaç öğesine (ad tam eşleşir) GERÇEK sağ tık atar; menüde etiketi seçer. */
   const rightClickPick = async (name, label) => {
-    const pos = await app.ev(`(() => { const e = [...document.querySelectorAll('[role=treeitem]')].find((x) => x.getAttribute('title') === ${JSON.stringify(at(name))}); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + Math.min(r.width / 2, 60)), y: Math.round(r.y + r.height / 2) }; })()`);
+    const pos = await app.call(`function (pth) { const e = [...document.querySelectorAll('[role=treeitem]')].find((x) => x.getAttribute('title') === pth); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + Math.min(r.width / 2, 60)), y: Math.round(r.y + r.height / 2) }; }`, at(name));
     if (!pos) return false;
     for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'right', buttons: 2, clickCount: 1 });
     await sleep(400);
-    const mi = await app.ev(`(() => { const e = [...document.querySelectorAll('[role=menuitem]')].find((x) => (x.innerText || '').split('\\n')[0].trim() === ${JSON.stringify(label)}); if (!e || e.disabled) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; })()`);
+    const mi = await app.call(`function (label) { const e = [...document.querySelectorAll('[role=menuitem]')].find((x) => (x.innerText || '').split('\\n')[0].trim() === label); if (!e || e.getAttribute('aria-disabled') === 'true') return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; }`, label);
     if (!mi) return false;
     for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: mi.x, y: mi.y, button: 'left', buttons: 1, clickCount: 1 });
     await sleep(600);
@@ -214,34 +214,25 @@ async function explorerClipboard() {
     ok(await waitFor(() => fs.existsSync(at('a copy.txt')), 6000) && fs.readFileSync(at('a copy.txt'), 'utf8') === 'AAA', '"a copy.txt" oluştu');
 
     // Ctrl basılı sürükle-bırak: sub içinde a.txt zaten var, kopya "a copy.txt" adıyla gelir; özgün kök dosya yerinde kalır
-    const drag = await app.ev(`(() => {
+    const dragTo = (srcPath, dstPath, copy) => app.call(`function (srcPath, dstPath, copy) {
       const items = [...document.querySelectorAll('[role=treeitem]')];
       const byPath = (pth) => items.find((x) => x.getAttribute('title') === pth);
-      const src = byPath(${JSON.stringify(at('a.txt'))}); const dst = byPath(${JSON.stringify(at('sub'))});
+      const src = byPath(srcPath); const dst = byPath(dstPath);
       if (!src || !dst) return false;
       const dt = new DataTransfer();
-      src.dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true, dataTransfer: dt }));
-      dst.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: dt, ctrlKey: true }));
-      dst.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt, ctrlKey: true }));
-      src.dispatchEvent(new DragEvent('dragend', { bubbles: true, dataTransfer: dt }));
+      const o = { bubbles: true, cancelable: true, dataTransfer: dt, ctrlKey: copy };
+      src.dispatchEvent(new DragEvent('dragstart', o));
+      dst.dispatchEvent(new DragEvent('dragover', o));
+      dst.dispatchEvent(new DragEvent('drop', o));
+      src.dispatchEvent(new DragEvent('dragend', o));
       return true;
-    })()`);
+    }`, srcPath, dstPath, copy);
+    const drag = await dragTo(at('a.txt'), at('sub'), true);
     ok(drag === true, 'Ctrl basılı sürükle-bırak olayları gönderildi');
     ok(await waitFor(() => fs.existsSync(at('sub', 'a copy.txt')), 6000) && fs.existsSync(at('a.txt')), 'Ctrl+sürükle kopyaladı (taşımadı): sub/a copy.txt var, kök a.txt yerinde');
 
     // Ctrl olmadan sürükle-bırak taşır
-    const move = await app.ev(`(() => {
-      const items = [...document.querySelectorAll('[role=treeitem]')];
-      const byPath = (pth) => items.find((x) => x.getAttribute('title') === pth);
-      const src = byPath(${JSON.stringify(at('c.txt'))}); const dst = byPath(${JSON.stringify(at('sub'))});
-      if (!src || !dst) return false;
-      const dt = new DataTransfer();
-      src.dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true, dataTransfer: dt }));
-      dst.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: dt }));
-      dst.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt }));
-      src.dispatchEvent(new DragEvent('dragend', { bubbles: true, dataTransfer: dt }));
-      return true;
-    })()`);
+    const move = await dragTo(at('c.txt'), at('sub'), false);
     ok(move === true, 'Ctrl\'suz sürükle-bırak olayları gönderildi');
     ok(await waitFor(() => fs.existsSync(at('sub', 'c.txt')) && !fs.existsSync(at('c.txt')), 6000) && fs.readFileSync(at('sub', 'c.txt'), 'utf8') === 'CCC', 'Ctrl\'suz sürükle taşıdı: sub/c.txt var, kökteki c.txt yok');
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
