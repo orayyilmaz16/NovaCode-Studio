@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.33.3 - 22.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Güvenlik:** derleme zincirindeki plist bağımlılığı (GHSA-rwwr-mcmf-whxp, yüksek: ikili plist ayrıştırıcıda sınırsız özyineleme) yamalı 5.2.2 sürümüne yükseltildi; npm audit 0 açık.
+
+### English
+#### Fixes
+- **Security:** the build-chain plist dependency (GHSA-rwwr-mcmf-whxp, high: unbounded recursion in the binary plist parser) is upgraded to the patched 5.2.2; npm audit reports 0 vulnerabilities.
+
 ## 1.33.2 - 21.12.2026
 <!-- level: patch -->
 ### Türkçe
