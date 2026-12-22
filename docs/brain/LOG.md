@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 11:32 · auto/pano-bases
+<!-- sig:c2NyaXB0cy9icmFpbi5tanMsc2NyaXB0cy9kb2Mt -->
+- Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/doc-sync|doc-sync]], [[actions/ui-design|ui-design]], [[actions/obsidian|obsidian]], [[actions/merge-conflicts|merge-conflicts]], [[actions/testing|testing]]
+- Kod (10): `scripts/brain.mjs`, `scripts/doc-sync.mjs`, `scripts/obsidian-check.mjs`, `scripts/obsidian-live.mjs`, `scripts/sync-main.mjs`, `scripts/tests/sync-main.test.cjs`, `scripts/tests/vault-hook.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-hook.mjs`, `scripts/vault.mjs`
+- Belge (17): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/agent-board.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/brain-maintenance.md`, `docs/brain/actions/doc-sync.md` … (+9)
+- Durum: ✓ belgelendi
+
 ## 20.12.2026 12:06 · auto/20261220-090241
 <!-- sig:ZWxlY3Ryb24tbWFpbi5janMsfCxjaGFuZ2Vsb2cu -->
 - Alan: [[actions/security-kvkk|security-kvkk]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (1): `src/services/connectorCatalog.ts`
 - Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
-- Durum: ✓ belgelendi
-
-## 10.12.2026 08:40 · auto/20261210-043531
-<!-- sig:ZWxlY3Ryb24vbWNwL21jcC5janMsc3JjL2NvbXBv -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/testing|testing]]
-- Kod (7): `electron/mcp/mcp.cjs`, `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`, `src/services/aiClient.ts`, `src/types.ts`, `scripts/tests/mcp-session-allow.test.cjs`, `src/services/mcpSessionAllow.ts`
-- Belge (6): `AGENT.md`, `CHANGELOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ✓ belgelendi

@@ -48,7 +48,7 @@ for (const f of files) {
     if (!t) continue; // [[#başlık]]: aynı dosya
     t = t.replace(/\.md$/i, "");
     const key = t.toLowerCase();
-    if (/\.(png|jpe?g|gif|svg|webp|pdf)$/i.test(t)) continue; // ekler
+    if (/\.(png|jpe?g|gif|svg|webp|pdf|canvas|base)$/i.test(t)) continue; // ekler (görsel, tuval, Base): md değil, vault-lib.resolveLink ile aynı kural
     if (t.includes("/")) {
       if (!byPath.has(key) && ![...byPath].some((p) => p.endsWith("/" + key))) unresolved.push(`${f} → [[${t}]]`);
       continue;

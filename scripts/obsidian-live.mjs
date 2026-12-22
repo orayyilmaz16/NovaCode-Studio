@@ -29,6 +29,18 @@ mkdirSync(vault, { recursive: true }); mkdirSync(profile, { recursive: true }); 
 // Yalnız izlenen not/tuval/base/ayar dosyaları kopyalanır (gizli dosya, node_modules, .git yok)
 const tracked = execFileSync("git", ["-c", "core.quotepath=off", "ls-files", "-z", "-co", "--exclude-standard", "--", "*.md", "*.canvas", "*.base", ".obsidian"], { encoding: "utf8", maxBuffer: 1 << 28 }).split("\0").filter(Boolean);
 for (const f of tracked) { if (!existsSync(f) || f === ".obsidian/workspace.json") continue; mkdirSync(dirname(join(vault, f)), { recursive: true }); cpSync(f, join(vault, f)); }
+// Çok görünümlü Base'ler (Kasa.base): görünüm başına tek görünümlü GEÇİCİ kopya (yalnız ölçüm kasasında) yazılır; her görünüm ayrı açılıp sınanır
+const viewBases = [];
+for (const f of tracked) {
+  if (!f.endsWith(".base") || !existsSync(f)) continue;
+  const txt = readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+  const at = txt.indexOf("\nviews:\n");
+  if (at < 0) continue;
+  const head = txt.slice(0, at + "\nviews:\n".length);
+  const views = txt.slice(at + "\nviews:\n".length).split(/\n(?=  - type:)/).map((v) => v.replace(/\s+$/, "") + "\n");
+  if (views.length < 2) continue; // tek görünümlü: kendisi açılır
+  views.forEach((v, i) => { const g = f.replace(/\.base$/, `__gorunum-${i + 1}.base`); writeFileSync(join(vault, g), head + (i ? "  " + v.trimStart() : v)); viewBases.push(g); });
+}
 writeFileSync(join(profile, "obsidian.json"), JSON.stringify({ vaults: { novalive0000001: { path: vault, ts: Date.now(), open: true } } }));
 
 const port = 9300 + Math.floor(Math.random() * 500);
@@ -90,18 +102,41 @@ for (const f of canvases) {
   console.log(`${bad.length ? "KIRPILIR" : "tamam   "} ${f}: ${rows.length} kutu, kırpılan ${bad.length}, ortalama boşluk ${report.at(-1).avgSlack}px${bad.length ? " → " + bad.map((r) => `"${r.text.trim()}" ${r.used}>${r.h}`).join("; ") : ""}`);
 }
 // Bases: her .base dosyası açılır; tablo satır çizmeli ve hata göstermemeli (satır çizimi ve görünür hata gerçek Obsidian'da sınanır; formül sonucu sınanmaz)
-const bases = tracked.filter((f) => f.endsWith(".base") && existsSync(f));
+const bases = [...tracked.filter((f) => f.endsWith(".base") && existsSync(f)), ...viewBases];
 let baseBad = 0;
 for (const f of bases) {
   await call("async function (f) { window.__b = app.workspace.getLeaf(true); await window.__b.openFile(app.vault.getAbstractFileByPath(f)); app.workspace.setActiveLeaf(window.__b, { focus: true }); }", f);
   await sleep(2500);
-  const r = await ev(`(()=>{const c=window.__b.view.containerEl;const rows=c.querySelectorAll('.bases-tr, tr.bases-tr, .bases-table-row, tbody tr').length;const eEl=[...c.querySelectorAll('.bases-error, .mod-error, .bases-view-error')];const err=eEl.filter((e)=>e.innerText.trim()&&e.offsetParent!==null).length;return {rows,err,eInfo:eEl.map((e)=>e.className+'|'+e.innerText.slice(0,60)).join(' ; '),text:(c.querySelector('.bases-table-container, .bases-view')||c).innerText.slice(0,160)}})()`);
+  const r = await ev(`(()=>{const c=window.__b.view.containerEl;const rows=c.querySelectorAll('.bases-tr, tr.bases-tr, .bases-table-row, tbody tr, [class*="bases-cards"][class*="item"], [class*="bases-cards"][class*="card"]').length;const eEl=[...c.querySelectorAll('.bases-error, .mod-error, .bases-view-error')];const err=eEl.filter((e)=>e.innerText.trim()&&e.offsetParent!==null).length;return {rows,err,eInfo:eEl.map((e)=>e.className+'|'+e.innerText.slice(0,60)).join(' ; '),text:(c.querySelector('.bases-table-container, .bases-view')||c).innerText.slice(0,160)}})()`);
   // Ölçülen: tablo en az 1 satır çizer ve görünür hata kutusu yok. ÖLÇÜLMEZ: formül sonuçları (bozuk formül de aynı çıktıyı verdi, 21.12.2026 denendi); bu yüzden kasada formüllü Base yok.
   const bad = r.err > 0 || r.rows < 1;
   if (bad) baseBad++;
   console.log(`${bad ? "BOZUK   " : "tamam   "} ${f}: ${r.rows} satır${r.err ? `, ${r.err} hata [${r.eInfo}]` : ""}`);
 }
+// Pano: PANO.md açılır; gömülü Bases tabloları satır çizmeli ve görünür hata göstermemeli
+let panoBad = 0;
+if (existsSync("docs/brain/PANO.md")) {
+  await call("async function (f) { window.__p = app.workspace.getLeaf(true); await window.__p.openFile(app.vault.getAbstractFileByPath(f)); app.workspace.setActiveLeaf(window.__p, { focus: true }); }", "docs/brain/PANO.md");
+  const want = (readFileSync("docs/brain/PANO.md", "utf8").match(/^!\[\[[^\]]+\.base\]\]/gm) || []).length;
+  // Obsidian ekran dışındaki gömmeleri tembel çizer: sayfa adım adım kaydırılır, her gömme (src) satır çizdiği anda bir kez sayılır
+  const seen = new Map(); let err = 0;
+  const probe = `(()=>{const c=window.__p.view.containerEl;const sc=[...c.querySelectorAll('.cm-scroller, .markdown-preview-view')].find((e)=>e.scrollHeight>e.clientHeight+10)||null;const em=[...c.querySelectorAll('.internal-embed')].filter((e)=>/\\.base/i.test(e.getAttribute('src')||'')).map((e)=>({src:e.getAttribute('src'),rows:e.querySelectorAll('.bases-tr, tr.bases-tr, tbody tr, [class*="bases-cards"][class*="item"]').length}));const err=[...c.querySelectorAll('.bases-error, .mod-error, .bases-view-error')].filter((e)=>e.innerText.trim()&&e.offsetParent!==null).length;return {em,err,top:sc?sc.scrollTop:0,max:sc?sc.scrollHeight-sc.clientHeight:0};})()`;
+  for (let k = 0; k < 40; k++) {
+    await sleep(900);
+    const r = await ev(probe);
+    for (const e of r.em) if (e.rows > 0) seen.set(e.src, e.rows); else if (!seen.has(e.src)) seen.set(e.src, 0);
+    err = Math.max(err, r.err);
+    if ([...seen.values()].filter((n) => n > 0).length >= want) break;
+    await ev(`(()=>{const c=window.__p.view.containerEl;const sc=[...c.querySelectorAll('.cm-scroller, .markdown-preview-view')].find((e)=>e.scrollHeight>e.clientHeight+10);if(sc){sc.scrollTop=sc.scrollTop+Math.max(200,sc.clientHeight*0.6)>=sc.scrollHeight-sc.clientHeight?0:sc.scrollTop+Math.max(200,sc.clientHeight*0.6);}})()`);
+  }
+  const pr = { embeds: seen.size, rows: [...seen.values()].filter((n) => n > 0).length, err };
+  const bad = pr.rows < want || pr.err > 0;
+  if (bad) panoBad++;
+  const shot = await send("Page.captureScreenshot", { format: "png" });
+  writeFileSync(join(OUT, "PANO.md.png"), Buffer.from(shot.result.data, "base64"));
+  console.log(`${bad ? "BOZUK   " : "tamam   "} docs/brain/PANO.md: ${pr.rows}/${want} gömülü Base satır çizdi${pr.err ? `, ${pr.err} hata` : ""}`);
+}
 writeFileSync(join(OUT, "rapor.json"), JSON.stringify(report, null, 1));
 console.log(`Görüntüler ve rapor: ${OUT}`);
 ws.close();
-process.exit(clipped || baseBad ? 1 : 0);
+process.exit(clipped || baseBad || panoBad ? 1 : 0);

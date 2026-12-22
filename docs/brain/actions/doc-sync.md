@@ -63,6 +63,9 @@ Neden/karar yazısı ([[DECISIONS]]), kullanıcı notunun metni ([[CHANGELOG]]),
 ## Açık iş doğrulayıcı (16.12.2026)
 Devir notlarındaki `Açık: …` maddeleri elle "yok"a çevriliyordu; bu yüzden eskiyen/bitmiş maddeler listede kalıyordu (bir turda 4 bayat madde kapatıldı). `scripts/open-items.mjs` (`npm run durum:dogrula`): nota gömülü koşulları (`<!-- doğrula: dosya:<yol>; içerir:<yol>=<metin>; yok:<yol> -->`, `npm run durum:add -- --dogrula "…"` ekler) değerlendirir. Tümü sağlanırsa madde **kapanabilir**; `-- --kapat` notta `Açık: yok (otomatik doğrulandı GG.AA.YYYY)` yazar (yorumlar korunur). Koşulsuz madde 14 günden eskiyse **bayat** sayılır. Yalnız depo içi göreli yollar okunur (`..`/mutlak reddedilir), ağ ve komut yok. Kasa bekçisi haftalık raporunda "Kapanabilir" ve "Bayat" açık işleri listeler (bekçi dosya değiştirmez; kapatmayı `--kapat` yapar). Test: `open-items.test.cjs`.
 
+## Üretilen dosya listesi (22.12.2026)
+`docs/brain/PANO.md` üretilen dosya sayılır (`isGenerated`, `vault-hook` GENERATED): elle yazma uyarısı verir, belge eksikliği sayılmaz.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

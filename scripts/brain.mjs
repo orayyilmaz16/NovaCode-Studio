@@ -303,6 +303,7 @@ function check() {
     for (const m of read(p).matchAll(link)) {
       // Beyin dışı kasa notları (wiki, sürüm notları, devir/sürüm parçaları) da geçerli hedeftir; tam Obsidian çözümü ve belirsizlik: vault.mjs --check
       const last = m[1].trim().split("/").pop();
+      if (/\.(png|jpe?g|gif|svg|webp|pdf|canvas|base|json|ya?ml|cjs|mjs|js|ts|tsx|css|html|txt|ico|zip)$/i.test(last)) continue; // md olmayan ek (tuval, Base, görsel): vault-lib.resolveLink ile aynı kural
       if (!mdIndex.has(last) && !allMdNames.has(last.toLowerCase())) errors.push(`${p}: [[${m[1]}]] bağlantısı çözülmüyor`);
     }
   }

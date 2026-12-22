@@ -52,7 +52,7 @@ export function strategyFor(file, hunk) {
   if (f === "docs/brain/STATE.md" || f === "docs/brain/VERSIONS.md" || /^release-notes\//.test(f)) return "theirs";
   if (f === "docs/brain/LOG.md") return "union";
   // Kasa üretimi (scripts/vault.mjs, audit-scan): içerik her turda baştan üretilir, çakışmada main'in sürümü alınıp sonra yeniden üretilir
-  if (["docs/brain/MAP.md", "docs/brain/MAP.canvas", "docs/brain/KOD.canvas", "docs/brain/AKIS.canvas", "docs/brain/SURUM.canvas", "docs/brain/GUVEN.canvas", "docs/brain/KOD-HARITASI.md", "docs/brain/SURUM-HARITASI.md", "docs/brain/AUDIT.md", "docs/brain/audit-baseline.json", ".obsidian/graph.json", "durum.d/README.md", "changelog.d/README.md"].includes(f)) return "theirs";
+  if (["docs/brain/MAP.md", "docs/brain/MAP.canvas", "docs/brain/KOD.canvas", "docs/brain/AKIS.canvas", "docs/brain/SURUM.canvas", "docs/brain/GUVEN.canvas", "docs/brain/KOD-HARITASI.md", "docs/brain/SURUM-HARITASI.md", "docs/brain/PANO.md", "docs/brain/TEST.canvas", "docs/brain/IPC.canvas", "docs/brain/AUDIT.md", "docs/brain/audit-baseline.json", ".obsidian/graph.json", "durum.d/README.md", "changelog.d/README.md"].includes(f)) return "theirs";
   // Karar günlüğü elle yazılır (iki taraf da en üste kayıt eklemiş olabilir): ikisi de korunur, arşiv bloğu üretimdir
   if (f === "docs/brain/DECISIONS.md") return isGenBlock(hunk) ? "theirs" : "union";
   // Aksiyon/ayrıntı/wiki dosyalarındaki üretilen vault:* blokları: main'in bloğu, sonra yeniden üretilir

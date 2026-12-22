@@ -84,7 +84,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
 
   // --- kasa üretimi dosyaları: strateji ve karar arşivi birleştirme ---
   const H = (ours, theirs, inBlock = null) => ({ ours, theirs, inBlock });
-  for (const f of ['docs/brain/MAP.md', 'docs/brain/MAP.canvas', 'docs/brain/KOD.canvas', 'docs/brain/AKIS.canvas', 'docs/brain/SURUM.canvas', 'docs/brain/GUVEN.canvas', 'docs/brain/KOD-HARITASI.md', 'docs/brain/SURUM-HARITASI.md', 'docs/brain/AUDIT.md', 'durum.d/README.md', 'changelog.d/README.md', '.obsidian/graph.json']) {
+  for (const f of ['docs/brain/MAP.md', 'docs/brain/MAP.canvas', 'docs/brain/KOD.canvas', 'docs/brain/AKIS.canvas', 'docs/brain/SURUM.canvas', 'docs/brain/GUVEN.canvas', 'docs/brain/KOD-HARITASI.md', 'docs/brain/SURUM-HARITASI.md', 'docs/brain/PANO.md', 'docs/brain/TEST.canvas', 'docs/brain/IPC.canvas', 'docs/brain/AUDIT.md', 'durum.d/README.md', 'changelog.d/README.md', '.obsidian/graph.json']) {
     ok(M.strategyFor(f, H(['a'], ['b'])) === 'theirs', `${f}: üretilen dosya, main alınır (sonra yeniden üretilir)`);
   }
   ok(M.strategyFor('docs/brain/DECISIONS.md', H(['## 12.12.2026 — a'], ['## 12.12.2026 — b'])) === 'union', 'DECISIONS: iki tarafın kararı da korunur');

@@ -153,6 +153,14 @@ const root = path.join(__dirname, '..', '..');
   W('docs/brain/bases/Aksiyonlar.base', rd('docs/brain/bases/Aksiyonlar.base') + '  - type: cards\n    name: Kartlar\n');
   ok(run().writes.size === 0, 'tuvalin yalnız biçimi değişince ve kullanıcı Bases görünümü ekleyince yeniden yazılmaz');
   ok(!run().writes.has(V.CODE_CANVAS_FILE), 'kod tuvali: anlam değişmedikçe yeniden yazılmaz');
+  // Pano ve çok görünümlü Kasa.base
+  const pano = rd(V.PANO_FILE);
+  ok(/^!\[\[Kasa\.base\]\]$/m.test(pano) && /^!\[\[Aksiyonlar\.base\]\]$/m.test(pano) && /\[\[BRAIN\]\]/.test(pano) && /\[\[MAP\]\]/.test(pano), 'PANO: Bases tabloları gömülü, ajan okuma sırası BRAIN/MAP bağlı');
+  ok(/\[\[MAP\.canvas\|MAP\]\]/.test(pano) && /## Ajan için okuma sırası/.test(pano), 'PANO: tuvaller bağlı');
+  ok(/\[\[PANO\]\]/.test(rd(V.MAP_FILE)), 'PANO haritadan bağlanır');
+  const kasa = V.KASA_BASE;
+  ok((kasa.match(/^  - type:/gm) || []).length >= 8 && /type: cards/.test(kasa) && /groupBy:/.test(kasa) && !/formula/i.test(kasa), 'Kasa.base: çok görünümlü, kart ve gruplama var, formül yok');
+  ok(kasa.split('\n').every((l) => !/\t/.test(l)), 'Kasa.base: sekme karakteri yok (YAML)');
   // Yeni not eklenince sistem kendini günceller
   W('durum.d/20261213-000000-ceviri-notu-abcd.md', '- 13.12.2026: çeviri anahtarları eklendi.\n');
   const p3 = run();
