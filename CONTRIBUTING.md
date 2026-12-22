@@ -13,6 +13,7 @@ Thanks for contributing. This guide is short on purpose; see the project brain (
 - `main` korumalıdır: doğrudan push yok, PR **squash** ile birleşir. Zorunlu kontroller: "Kalite, Güvenlik ve Performans" ve "Statik kod taraması (Semgrep)".
 - Commit mesajı [Conventional Commits](https://www.conventionalcommits.org/) biçimindedir (`feat:`, `fix:`, `docs:` …).
 - Çözülmemiş inceleme konusu birleşmeyi engeller.
+- PR açıklaması [PR şablonunu](.github/pull_request_template.md) izler.
 
 ### PR'dan önce çalıştır
 ```bash
@@ -48,6 +49,7 @@ Katkın projenin [MIT lisansı](LICENSE) altında yayımlanır.
 - `main` is protected: no direct pushes, PRs are **squash**-merged. Required checks: "Quality, Security and Performance" and the Semgrep static scan.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 - An unresolved review thread blocks the merge.
+- The PR description follows the [PR template](.github/pull_request_template.md).
 
 ### Before opening a PR
 ```bash

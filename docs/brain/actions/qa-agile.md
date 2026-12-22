@@ -163,6 +163,9 @@ Yeni issue'ları Project'e otomatik eklemek için bir workflow gerekir; `PROJECT
 ## Durum (AGENT'a yazılır)
 Süreç ve md altyapısı yazıldı. Project alanları, sütunlar ve otomasyonlar bekliyor (token kapsamı). Açık kararlar Bölüm 11'de.
 
+## PR şablonu
+PR şablonunun "QA / Test" bölümü bu aksiyona bağlıdır: [[.github/pull_request_template|şablon]] kabul kriterlerinin test edildiğini ya da Bölüm 4'e göre QA'ya bırakıldığını, duman maddelerinin (`docs/brain/qa/SMOKE.md`) işaretlendiğini sorar.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

@@ -66,6 +66,9 @@ Devir notlarındaki `Açık: …` maddeleri elle "yok"a çevriliyordu; bu yüzde
 ## Üretilen dosya listesi (22.12.2026)
 `docs/brain/PANO.md` üretilen dosya sayılır (`isGenerated`, `vault-hook` GENERATED): elle yazma uyarısı verir, belge eksikliği sayılmaz.
 
+## PR şablonu
+[[.github/pull_request_template|PR şablonu]] doğrulama bölümünde yalnız `CHANGELOG` tr/en maddesini sorar; beyin notu, karar ve devir notu belgeleri ise Stop hook'un (tur başına bir kez engelleme) işidir.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

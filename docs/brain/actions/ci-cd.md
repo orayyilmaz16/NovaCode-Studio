@@ -90,6 +90,9 @@ Tarihli denetim, PR #66 inceleme ve masaüstü derleme güvenilirliği düzeltme
 ## Yayın imzası doğrulama işi (22.12.2026)
 `ci-cd.yml` `verify-release`: Release çıktıktan sonra imzaları sınar, sürümü engellemez, başarısızlıkta tek issue açar. Ayrıntı: [[docs/brain/actions/audit|audit]].
 
+## PR şablonu
+Her PR açıklaması [[.github/pull_request_template|PR şablonunu]] izler (değişiklik özeti, doğrulama: tsc/build/8 dil/changelog, QA ve duman maddeleri, güvenlik ve veri onay listesi, sürüm hatırlatması); katkı kuralı: [[CONTRIBUTING]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

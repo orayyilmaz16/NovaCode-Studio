@@ -24,6 +24,6 @@ purpose: Haftalık kasa bekçisi: bayat belge, boyut bütçesi + bölme taslağ�
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[obsidian]]
-- **Kardeş notlar:** [[obsidian-baglanti-sistemi]] · [[obsidian-gecmis]]
+- **Kardeş notlar:** [[obsidian-baglanti-sistemi]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

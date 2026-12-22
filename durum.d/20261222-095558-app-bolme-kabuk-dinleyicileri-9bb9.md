@@ -1,1 +1,1 @@
-- 22.12.2026: App.tsx'ten 5 küçük etki src/services/useShellListeners.ts'e taşındı (davranış birebir). Açık: build, smoke:ui ve e2e:live sonucu yazılacak; kalan gövde (~2470 satır) duruma sıkı bağlı. <!-- alan: ui-design -->
+- 22.12.2026: App.tsx'ten 5 küçük etki src/services/useShellListeners.ts'e taşındı (davranış birebir). Açık: yok (kapandı 22.12.2026: build, smoke:ui 0 bulgu, e2e:live 29/29; kalan gövde ~2476 satır duruma sıkı bağlı, yeni bölme gerekirse yeni iş). <!-- alan: ui-design -->

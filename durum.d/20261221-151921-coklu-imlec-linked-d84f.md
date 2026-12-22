@@ -1,1 +1,0 @@
-- 21.12.2026: İki yeni editör ayarı: multiCursorModifier (alt|ctrlCmd) ve linkedEditing (kapalı); 8 dilde, testli. <!-- alan: settings -->

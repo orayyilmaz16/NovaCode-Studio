@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 18:15 · auto/kasa-iyilestirme-2
+<!-- sig:fCxBR0VOVC5tZCxjaGFuZ2Vsb2cuZC9SRUFETUUu -->
+- Alan: —
+- Kod (0): —
+- Belge (23): `AGENT.md`, `changelog.d/README.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/obsidian.md`, `docs/brain/actions/qa-agile.md` … (+15)
+- Durum: ✓ yalnız belge değişti
+
 ## 22.12.2026 12:59 · auto/app-bolme-oturum
 <!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsfCxkb2NzL2Jy -->
 - Alan: [[actions/qa-automation|qa-automation]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (1): `electron/mcp/mcp-store.cjs`
 - Belge (3): `docs/brain/actions/mcp.md`, `changelog.d/20261211-044620-mcp-depo-ezme-c55d.md`, `durum.d/20261211-044630-mcp-depo-ezme-8588.md`
-- Durum: ✓ belgelendi
-
-## 11.12.2026 07:44 · main
-<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1vYXV0aC5janMsfCxk -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `electron/mcp/mcp-oauth.cjs`
-- Belge (3): `docs/brain/actions/mcp.md`, `changelog.d/20261211-044415-mcp-oturum-kalici-c295.md`, `durum.d/20261211-044420-mcp-oturum-14a5.md`
 - Durum: ✓ belgelendi
