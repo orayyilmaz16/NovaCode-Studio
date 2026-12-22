@@ -423,7 +423,7 @@
 | `scripts/not-dogrula.mjs` | 30 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
-| `scripts/obsidian-live.mjs` | 142 |
+| `scripts/obsidian-live.mjs` | 143 |
 | `scripts/open-items.mjs` | 123 |
 | `scripts/perf-bench.cjs` | 118 |
 | `scripts/pr-summary.mjs` | 88 |
