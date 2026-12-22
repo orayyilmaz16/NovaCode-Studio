@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261222-155926-panel-eylemleri-kancasi-f1e5|docs · App.tsx bölmesi]] → [[ci-cd]] · [[explorer]] · [[terminal]]
 - [[20261222-152741-sablon-tuval-etkinlik-cubugu-7693|docs · Kasa şablonları ve tuvaller]] → [[templates]] · [[versioning]] · [[obsidian]]
 - [[20261222-151430-kasa-bolme-bagli-not-ce6c|docs · Kasa düzeni]] → [[obsidian]] · [[templates]] · [[ci-cd]]
 - [[20261222-095557-app-bolme-kabuk-dinleyicileri-04b0|docs · Kod düzeni]] → [[explorer]]

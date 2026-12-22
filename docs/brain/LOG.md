@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 18:59 · auto/panel-eylemleri-kancasi
+<!-- sig:c2NyaXB0cy90ZXN0cy9sYXlvdXQtbWVudS50ZXN0 -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/performance|performance]]
+- Kod (4): `scripts/tests/layout-menu.test.cjs`, `src/App.tsx`, `scripts/tests/app-size.test.cjs`, `src/services/usePanelActions.ts`
+- Belge (9): `AGENT.md`, `changelog.d/README.md`, `docs/brain/MAP.md`, `docs/brain/actions/performance.md`, `docs/brain/actions/ui-design.md`, `durum.d/20261221-161807-sbom-release-f0b2.md`, `durum.d/README.md`, `changelog.d/20261222-155926-panel-eylemleri-kancasi-f1e5.md` … (+1)
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 18:32 · auto/sablon-tuval-iyilestirme
 <!-- sig:c2NyaXB0cy90ZXN0cy9tY3Atc2lkZWJhci50ZXN0 -->
 - Alan: [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
 - Kod (6): `scripts/brain.mjs`, `scripts/doc-sync.mjs`, `scripts/durum-add.mjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`, `scripts/vault.mjs`
 - Belge (68): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md`, `docs/brain/actions/audit.md` … (+60)
-- Durum: ✓ belgelendi
-
-## 12.12.2026 11:46 · auto/20261211-084744
-<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
-- Alan: [[actions/ai-assistant|ai-assistant]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]], [[actions/testing|testing]]
-- Kod (9): `src/components/AIAssistant.tsx`, `src/components/ComposerPicker.tsx`, `src/components/McpBrandMark.tsx`, `src/components/McpPanel.tsx`, `src/i18n/uiTextAi.ts`, `src/services/composerPicker.ts`, `scripts/tests/mcp-diagnose.test.cjs`, `src/i18n/uiTextMcpDx.ts`, `src/services/mcpDiagnose.ts`
-- Belge (8): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`, `changelog.d/20261212-084313-mcp-secici-ve-kenar-ayrinti-3c95.md`, `durum.d/20261212-084313-mcp-secici-kenar-75bf.md`
 - Durum: ✓ belgelendi

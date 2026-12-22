@@ -65,7 +65,9 @@ async function launch(recent = []) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-'));
   if (recent.length) fs.writeFileSync(path.join(profile, 'recent-folders.json'), JSON.stringify(recent)); // ana süreç açılışta okur
   const port = 9600 + Math.floor(Math.random() * 300);
-  const child = spawn(require('electron'), [ROOT, `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`], { stdio: 'ignore', env: { ...process.env, NOVA_HEADLESS: '1' }, cwd: ROOT });
+  // Örtülü/arka plandaki pencere çizilmezse Monaco satırları boş kalır (Ctrl+S denetimi 2 kez dalgalandı, 22.12.2026): çizimi sürdür
+  const RENDER_FLAGS = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-features=CalculateNativeWinOcclusion'];
+  const child = spawn(require('electron'), [ROOT, `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, ...RENDER_FLAGS], { stdio: 'ignore', env: { ...process.env, NOVA_HEADLESS: '1' }, cwd: ROOT });
   let page;
   for (let i = 0; i < 80 && !page; i++) {
     try { const l = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); page = l.find((t) => t.type === 'page' && /localhost:5173/.test(t.url)); } catch { /* henüz yok */ }
