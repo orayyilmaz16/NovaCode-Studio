@@ -25,9 +25,11 @@ import {
   CopyPlus,
   Scissors,
   ClipboardPaste,
+  Undo2,
 } from 'lucide-react';
 import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
+import { dropNested } from '../services/fileTreeUtils';
 import { useSettingValue, useSettingsActions } from '../services/SettingsContext';
 import { FileTypeIcon } from './FileTypeIcon';
 import { PopupMenu, type MenuItem } from './Menu';
@@ -58,7 +60,9 @@ export interface FileTreeProps {
   onCreate: (name: string, isFolder: boolean, parentDir?: string) => void;
   onRename: (item: FileItem, newName: string) => void;
   onDuplicate?: (item: FileItem) => void;
-  onPaste?: (item: FileItem, mode: 'copy' | 'cut', targetDir: string) => void;
+  onPaste?: (items: FileItem[], mode: 'copy' | 'cut', targetDir: string) => void;
+  canUndo?: boolean;
+  onUndo?: () => void;
   /** Sürükle-bırak: mutlak kaynak yolu çalışma klasörü içindeki hedef klasöre taşınır. */
   onMove?: (srcPath: string, targetDir: string) => void;
   onDelete: (id: string) => void;
@@ -176,6 +180,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
   onRename,
   onDuplicate,
   onPaste,
+  canUndo,
+  onUndo,
   onMove,
   onDelete,
   onRefresh,
@@ -384,11 +390,46 @@ export const FileTree: React.FC<FileTreeProps> = ({
   }, [activeFileId, autoReveal]);
 
   // Kopyala/Kes/Yapıştır: uygulama içi pano (sistem panosuna yazılmaz); kesme yapıştırınca taşır, kopya yapıştırınca çoğaltır
-  const [clip, setClip] = useState<{ item: FileItem; mode: 'copy' | 'cut' } | null>(null);
+  const [clip, setClip] = useState<{ items: FileItem[]; mode: 'copy' | 'cut' } | null>(null);
   const pasteInto = (dir: string) => {
     if (!clip || !onPaste || !dir) return;
-    onPaste(clip.item, clip.mode, dir);
+    onPaste(clip.items, clip.mode, dir);
     if (clip.mode === 'cut') setClip(null);
+  };
+
+  // Çoklu seçim: Ctrl/Cmd+tık ekler/çıkarır, Shift+tık aralık seçer, Ctrl+A tümünü seçer, Esc temizler. Seçim yalnız bellekte ve görünür satırlarla sınırlı.
+  const [picked, setPicked] = useState<Set<string>>(() => new Set());
+  const anchorId = useRef<string | null>(null);
+  const dragItems = useRef<FileItem[]>([]);
+  const pickedItems = (): FileItem[] => dropNested(visible.filter((r) => picked.has(r.node.item.id) && r.node.item.path).map((r) => r.node.item));
+  /** Eylemin hedefleri: tıklanan öğe çoklu seçimin içindeyse tüm seçim, değilse yalnız o öğe. */
+  const targetsFor = (item: FileItem): FileItem[] => (picked.size > 1 && picked.has(item.id) ? pickedItems() : [item]);
+  /** @returns true: tıklama seçimi değiştirdi (dosya açma/klasör aç-kapa yapılmaz). */
+  const clickPick = (e: { ctrlKey: boolean; metaKey: boolean; shiftKey: boolean }, item: FileItem): boolean => {
+    const from = anchorId.current ?? focusedId;
+    if (e.shiftKey && from) {
+      const a = visible.findIndex((r) => r.node.item.id === from);
+      const b = visible.findIndex((r) => r.node.item.id === item.id);
+      if (a >= 0 && b >= 0) {
+        setPicked(new Set(visible.slice(Math.min(a, b), Math.max(a, b) + 1).map((r) => r.node.item.id)));
+        setFocusedId(item.id);
+        return true;
+      }
+    }
+    if (e.ctrlKey || e.metaKey) {
+      setPicked((prev) => {
+        const n = new Set(prev);
+        if (n.size === 0 && focusedId && focusedId !== item.id) n.add(focusedId); // ilk Ctrl+tıkta odaktaki öğe de seçime katılır
+        if (n.has(item.id)) n.delete(item.id); else n.add(item.id);
+        return n;
+      });
+      anchorId.current = item.id;
+      setFocusedId(item.id);
+      return true;
+    }
+    if (picked.size) setPicked(new Set());
+    anchorId.current = item.id;
+    return false;
   };
 
   // Yeni öğe nereye eklenecek: odaktaki klasör, odaktaki dosyanın klasörü ya da kök
@@ -434,8 +475,12 @@ export const FileTree: React.FC<FileTreeProps> = ({
     setRenamingId(null);
   };
 
-  const askDelete = (item: FileItem) => {
-    if (window.confirm(t('expDeleteConfirm').replace('{name}', item.name))) onDelete(item.id);
+  const askDelete = (items: FileItem[]) => {
+    if (items.length === 0) return;
+    const msg = items.length > 1 ? t('expDeleteManyConfirm').replace('{n}', String(items.length)) : t('expDeleteConfirm').replace('{name}', items[0].name);
+    if (!window.confirm(msg)) return;
+    for (const it of items) onDelete(it.id);
+    setPicked(new Set());
   };
 
   const copy = (text: string) => {
@@ -456,26 +501,29 @@ export const FileTree: React.FC<FileTreeProps> = ({
 
   // ---- Sürükle-bırak taşıma (Ctrl/Alt basılıysa kopyalama; aynı klasöre bırakınca çoğaltır) ----
   const wantsCopy = (e: { ctrlKey: boolean; altKey: boolean }) => !!onPaste && (e.ctrlKey || e.altKey);
-  const canDrop = (targetDirPath: string, copy = false) => {
-    const src = dragRef.current?.path;
+  const canDropPath = (src: string | undefined, targetDirPath: string, copy: boolean) => {
     if (!src || !(copy ? onPaste : onMove) || !targetDirPath) return false;
     if (!copy && sameDir(dirOf(src), targetDirPath)) return false; // zaten orada (kopyada aynı klasör geçerli: çoğaltır)
     const s = src.split('\\').join('/').toLowerCase();
     const d = targetDirPath.split('\\').join('/').toLowerCase();
     return d !== s && !d.startsWith(s + '/'); // klasör kendi içine taşınamaz
   };
+  const canDrop = (targetDirPath: string, copy = false) => canDropPath(dragRef.current?.path, targetDirPath, copy);
   const endDrag = () => {
     dragRef.current = null;
+    dragItems.current = [];
     setDropId(null);
     window.clearTimeout(hoverTimer.current);
   };
   const dropOn = (targetDirPath: string, copy = false) => {
     const item = dragRef.current;
+    const items = dragItems.current.length ? dragItems.current : item ? [item] : [];
     const ok = canDrop(targetDirPath, copy);
     endDrag();
     if (!ok || !item?.path) return;
-    if (copy) onPaste?.(item, 'copy', targetDirPath);
-    else onMove?.(item.path, targetDirPath);
+    const valid = items.filter((i) => canDropPath(i.path, targetDirPath, copy)); // seçimdeki her öğe ayrıca denetlenir
+    if (copy) onPaste?.(valid, 'copy', targetDirPath);
+    else for (const i of valid) if (i.path) onMove?.(i.path, targetDirPath);
   };
 
   // ---- Bağlam menüsü ----
@@ -486,18 +534,31 @@ export const FileTree: React.FC<FileTreeProps> = ({
       { label: t('expNewFolder'), icon: <FolderPlus size={13} />, onClick: () => startCreate(true, item) }
     ];
     if (!item) {
-      return [...base, { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(rootPath ?? '') }, { separator: true }, { label: t('expRefresh'), icon: <RefreshCw size={13} />, onClick: onRefresh }, { label: t('expCollapseAll'), icon: <ListCollapse size={13} />, onClick: collapseAll }];
+      return [...base, { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(rootPath ?? '') }, { label: t('expUndo'), icon: <Undo2 size={13} />, shortcut: 'Ctrl+Z', disabled: !canUndo || !onUndo, onClick: () => onUndo?.() }, { separator: true }, { label: t('expRefresh'), icon: <RefreshCw size={13} />, onClick: onRefresh }, { label: t('expCollapseAll'), icon: <ListCollapse size={13} />, onClick: collapseAll }];
+    }
+    if (picked.size > 1 && picked.has(item.id)) {
+      const many = pickedItems();
+      return [
+        { label: t('expSelectedCount').replace('{n}', String(many.length)), disabled: true },
+        { separator: true },
+        { label: t('expCopy'), icon: <Copy size={13} />, shortcut: 'Ctrl+C', onClick: () => setClip({ items: many, mode: 'copy' }) },
+        { label: t('expCut'), icon: <Scissors size={13} />, shortcut: 'Ctrl+X', onClick: () => setClip({ items: many, mode: 'cut' }) },
+        { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(targetDir(item)) },
+        { separator: true },
+        { label: t('expDelete'), icon: <Trash2 size={13} />, shortcut: 'Del', danger: true, onClick: () => askDelete(many) },
+      ];
     }
     const dir = dirForTerminal(item);
     return [
       ...base,
       { separator: true },
       { label: t('expRename'), icon: <Pencil size={13} />, shortcut: 'F2', onClick: () => startRename(item) },
-      { label: t('expCopy'), icon: <Copy size={13} />, shortcut: 'Ctrl+C', disabled: !item.path, onClick: () => setClip({ item, mode: 'copy' }) },
-      { label: t('expCut'), icon: <Scissors size={13} />, shortcut: 'Ctrl+X', disabled: !item.path, onClick: () => setClip({ item, mode: 'cut' }) },
+      { label: t('expCopy'), icon: <Copy size={13} />, shortcut: 'Ctrl+C', disabled: !item.path, onClick: () => setClip({ items: [item], mode: 'copy' }) },
+      { label: t('expCut'), icon: <Scissors size={13} />, shortcut: 'Ctrl+X', disabled: !item.path, onClick: () => setClip({ items: [item], mode: 'cut' }) },
       { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(targetDir(item)) },
       { label: t('expDuplicate'), icon: <CopyPlus size={13} />, disabled: !item.path || !onDuplicate, onClick: () => onDuplicate?.(item) },
-      { label: t('expDelete'), icon: <Trash2 size={13} />, shortcut: 'Del', danger: true, onClick: () => askDelete(item) },
+      { label: t('expUndo'), icon: <Undo2 size={13} />, shortcut: 'Ctrl+Z', disabled: !canUndo || !onUndo, onClick: () => onUndo?.() },
+      { label: t('expDelete'), icon: <Trash2 size={13} />, shortcut: 'Del', danger: true, onClick: () => askDelete([item]) },
       { separator: true },
       { label: t('expCopyPath'), icon: <Copy size={13} />, disabled: !item.path, onClick: () => item.path && copy(item.path) },
       { label: t('expCopyRelPath'), icon: <Copy size={13} />, disabled: !item.path, onClick: () => item.path && copy(relPath(item.path)) },
@@ -550,7 +611,18 @@ export const FileTree: React.FC<FileTreeProps> = ({
       if ((e.target as HTMLElement).closest?.('input, textarea')) return; // filtre kutusunda normal metin kopyala/yapıştır çalışır
       const k = e.key.toLowerCase();
       if (k === 'v') { if (clip) { e.preventDefault(); pasteInto(targetDir(cur?.node.item)); } return; }
-      if (cur?.node.item.path) { e.preventDefault(); setClip({ item: cur.node.item, mode: k === 'x' ? 'cut' : 'copy' }); }
+      if (cur?.node.item.path) { e.preventDefault(); setClip({ items: targetsFor(cur.node.item), mode: k === 'x' ? 'cut' : 'copy' }); }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'a') {
+      if ((e.target as HTMLElement).closest?.('input, textarea')) return;
+      e.preventDefault();
+      setPicked(new Set(visible.filter((r) => r.node.item.path).map((r) => r.node.item.id)));
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z') {
+      if ((e.target as HTMLElement).closest?.('input, textarea')) return; // metin kutusunda normal geri al
+      if (canUndo && onUndo) { e.preventDefault(); onUndo(); }
       return;
     }
     const focus = (i: number) => {
@@ -608,8 +680,11 @@ export const FileTree: React.FC<FileTreeProps> = ({
       case 'Delete':
         if (cur) {
           e.preventDefault();
-          askDelete(cur.node.item);
+          askDelete(targetsFor(cur.node.item));
         }
+        break;
+      case 'Escape':
+        if (picked.size) { e.preventDefault(); setPicked(new Set()); }
         break;
     }
   };
@@ -679,12 +754,13 @@ export const FileTree: React.FC<FileTreeProps> = ({
               data-row-id={item.id}
               role="treeitem"
               aria-expanded={isFolder ? open : undefined}
-              aria-selected={selected}
+              aria-selected={selected || picked.has(item.id)}
               title={item.ignored ? `${item.path ?? item.name}
 ${t('expIgnoredTip')}` : item.path}
               draggable={!!item.path && !!onMove}
               onDragStart={(e) => {
                 dragRef.current = item;
+                dragItems.current = targetsFor(item);
                 e.dataTransfer.effectAllowed = onPaste ? 'copyMove' : 'move';
                 e.dataTransfer.setData('text/plain', item.path ?? item.name);
               }}
@@ -708,20 +784,24 @@ ${t('expIgnoredTip')}` : item.path}
                 e.stopPropagation();
                 dropOn(item.path, wantsCopy(e));
               }}
-              onClick={() => {
+              onClick={(e) => {
+                if (clickPick(e, item)) return;
                 setFocusedId(item.id);
                 if (isFolder) toggle(item);
                 else onSelectFile(item);
               }}
               onContextMenu={(e) => {
                 e.preventDefault();
+                if (!picked.has(item.id)) setPicked(new Set());
                 setFocusedId(item.id);
                 setMenu({ x: e.clientX, y: e.clientY, item });
               }}
               className={`relative flex items-center gap-1 pe-2 cursor-pointer text-[13px] transition-colors ${
                 dropping
                   ? 'bg-indigo-500/25 outline outline-1 -outline-offset-1 outline-indigo-400'
-                  : selected
+                  : picked.has(item.id)
+                    ? 'bg-nv-active text-zinc-50 shadow-[inset_2px_0_0_var(--color-indigo-500)]'
+                    : selected
                     ? 'bg-nv-active text-zinc-50 shadow-[inset_2px_0_0_var(--color-indigo-500)]'
                     : 'text-zinc-300 hover:bg-nv-hover'
               } ${focused && !dropping ? 'outline outline-1 -outline-offset-1 outline-indigo-500/70' : ''} ${item.ignored && !selected ? 'opacity-55' : ''}`}

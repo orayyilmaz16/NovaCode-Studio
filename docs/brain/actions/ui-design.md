@@ -88,6 +88,9 @@ Yeni satır `CopyPlus` simgesiyle Yeniden adlandır ile Sil arasında; mevcut me
 ## Gezgin menüsü: Kopyala, Kes, Yapıştır (22.12.2026)
 Bağlam menüsüne `Copy`, `Scissors`, `ClipboardPaste` simgeli üç satır (Ctrl+C/X/V kısayol etiketiyle) Yeniden adlandır'ın üstüne eklendi; boş alan menüsünde yalnız Yapıştır. Mevcut menü stili, ek renk/gölge yok. Çalışma alanı açma mantığı `useWorkspaceOpen.ts`'e taşındı (App.tsx ~2179 satır). Ayrıntı: explorer.
 
+## Gezgin: çoklu seçim görünümü ve Geri al (22.12.2026)
+Seçili satırlar mevcut etkin-dosya vurgusunu kullanır (`bg-nv-active` + sol iç çizgi), `aria-selected` işaretlenir; ek renk/gölge yok. Menüde `Undo2` simgeli "Son işlemi geri al" (Ctrl+Z); çoklu seçimde menü kısalır ve başlık satırı "{n} öğe seçili" gösterir.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

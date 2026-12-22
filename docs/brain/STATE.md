@@ -136,7 +136,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2179 |
+| `src/App.tsx` | 2182 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 850 |
 
@@ -179,7 +179,7 @@
 | `src/components/EditorArea.tsx` | 921 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1065 |
+| `src/components/FileTree.tsx` | 1145 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1129 |
@@ -279,7 +279,8 @@
 | `src/services/explorerSmart.ts` | 257 |
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/fileOps.ts` | 84 |
-| `src/services/fileTreeUtils.ts` | 41 |
+| `src/services/fileTreeUtils.ts` | 55 |
+| `src/services/fileUndo.ts` | 28 |
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 89 |
@@ -345,8 +346,8 @@
 | `src/services/useDevContainer.ts` | 78 |
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
-| `src/services/useFileMoves.ts` | 48 |
-| `src/services/useFileOperations.ts` | 163 |
+| `src/services/useFileMoves.ts` | 53 |
+| `src/services/useFileOperations.ts` | 201 |
 | `src/services/useFocusTrap.ts` | 59 |
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
@@ -367,7 +368,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 858 |
+| `src/i18n/uiText.ts` | 873 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 795 |
@@ -416,7 +417,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 288 |
+| `scripts/e2e-live.cjs` | 309 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -510,7 +511,8 @@
 | `scripts/tests/extensions.test.cjs` | 86 |
 | `scripts/tests/external-url.test.cjs` | 15 |
 | `scripts/tests/file-ops.test.cjs` | 71 |
-| `scripts/tests/file-tree-utils.test.cjs` | 39 |
+| `scripts/tests/file-tree-utils.test.cjs` | 48 |
+| `scripts/tests/file-undo.test.cjs` | 44 |
 | `scripts/tests/formatter.test.cjs` | 158 |
 | `scripts/tests/fs-handlers.test.cjs` | 248 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
@@ -666,7 +668,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1472 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1477 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 142 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

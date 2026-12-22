@@ -221,6 +221,21 @@ export const UI_TEXT = {
   expPaste: {
     tr: "Yapıştır", en: "Paste", de: "Einfügen", ru: "Вставить", ar: "لصق", es: "Pegar", fr: "Coller", az: "Yapışdır",
   },
+  expDeleteManyConfirm: {
+    tr: "{n} öğe silinsin mi? (Çöp kutusuna taşınır)", en: "Delete {n} items? (Moved to the trash)", de: "{n} Elemente löschen? (In den Papierkorb verschoben)", ru: "Удалить элементов: {n}? (Будут перемещены в корзину)", ar: "حذف {n} عنصرًا؟ (سيُنقل إلى سلة المهملات)", es: "¿Eliminar {n} elementos? (Se moverán a la papelera)", fr: "Supprimer {n} éléments ? (Déplacés vers la corbeille)", az: "{n} element silinsin? (Zibil qutusuna köçürüləcək)",
+  },
+  expSelectedCount: {
+    tr: "{n} öğe seçili", en: "{n} items selected", de: "{n} Elemente ausgewählt", ru: "Выбрано элементов: {n}", ar: "تم تحديد {n} عنصرًا", es: "{n} elementos seleccionados", fr: "{n} éléments sélectionnés", az: "{n} element seçilib",
+  },
+  expUndo: {
+    tr: "Son işlemi geri al", en: "Undo last action", de: "Letzte Aktion rückgängig", ru: "Отменить последнее действие", ar: "التراجع عن آخر إجراء", es: "Deshacer última acción", fr: "Annuler la dernière action", az: "Son əməliyyatı geri al",
+  },
+  expUndone: {
+    tr: "Geri alındı: {a}", en: "Undone: {a}", de: "Rückgängig gemacht: {a}", ru: "Отменено: {a}", ar: "تم التراجع: {a}", es: "Deshecho: {a}", fr: "Annulé : {a}", az: "Geri alındı: {a}",
+  },
+  expUndoFail: {
+    tr: "Geri alınamadı: {e}", en: "Could not undo: {e}", de: "Rückgängig fehlgeschlagen: {e}", ru: "Не удалось отменить: {e}", ar: "تعذّر التراجع: {e}", es: "No se pudo deshacer: {e}", fr: "Impossible d'annuler : {e}", az: "Geri almaq alınmadı: {e}",
+  },
   expDuplicate: {
     tr: "Çoğalt", en: "Duplicate", de: "Duplizieren", ru: "Дублировать", ar: "تكرار", es: "Duplicar", fr: "Dupliquer", az: "Çoxalt",
   },

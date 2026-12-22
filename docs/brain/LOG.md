@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 20:24 · auto/gezgin-geri-al
+<!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc2NyaXB0cy90 -->
+- Alan: [[actions/qa-automation|qa-automation]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/explorer|explorer]], [[actions/i18n|i18n]]
+- Kod (10): `scripts/e2e-live.cjs`, `scripts/tests/file-tree-utils.test.cjs`, `src/App.tsx`, `src/components/FileTree.tsx`, `src/i18n/uiText.ts`, `src/services/fileTreeUtils.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `scripts/tests/file-undo.test.cjs`, `src/services/fileUndo.ts`
+- Belge (17): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/qa-automation.md`, `docs/brain/actions/testing.md` … (+9)
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 19:35 · auto/calisma-alani-kancasi
 <!-- sig:c2NyaXB0cy90ZXN0cy9hcHAtc2l6ZS50ZXN0LmNq -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/explorer|explorer]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]], [[actions/audit|audit]], [[actions/testing|testing]]
 - Kod (9): `electron/mcp/mcp-server.cjs`, `scripts/audit-scan.mjs`, `scripts/run-tests.mjs`, `scripts/tests/mcp.test.cjs`, `scripts/tests/run-tests.test.cjs`, `scripts/tests/testrun.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `src/services/palettes.ts`
 - Belge (47): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/autopilot.md` … (+39)
-- Durum: ✓ belgelendi
-
-## 12.12.2026 12:49 · auto/20261211-084744
-<!-- sig:c2NyaXB0cy9hdWRpdC1zY2FuLm1qcyxzY3JpcHRz -->
-- Alan: [[actions/audit|audit]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (3): `scripts/audit-scan.mjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`
-- Belge (7): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/obsidian.md`, `durum.d/README.md`, `changelog.d/20261212-094027-kasa-saglik-0811.md`, `durum.d/20261212-094026-kasa-saglik-cebd.md`
 - Durum: ✓ belgelendi

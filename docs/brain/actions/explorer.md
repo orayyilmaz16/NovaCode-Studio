@@ -3,8 +3,8 @@ action: explorer
 purpose: Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
-watches: [src/services/fileTreeUtils.ts, src/components/FileTree.tsx, src/services/explorerSmart.ts, electron/workspace/fs-ipc.cjs, src/components/FileTypeIcon.tsx, src/components/SidebarSection.tsx, src/data/fileIconLoaders.ts, src/mockFiles.ts, src/services/brandIcons.ts, src/services/fileOps.ts, src/services/useFileMoves.ts, src/services/useFileOperations.ts, src/services/useWorkspaceOpen.ts]
-enforcedBy: [scripts/tests/file-tree-utils.test.cjs, scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs]
+watches: [src/services/fileTreeUtils.ts, src/components/FileTree.tsx, src/services/explorerSmart.ts, electron/workspace/fs-ipc.cjs, src/components/FileTypeIcon.tsx, src/components/SidebarSection.tsx, src/data/fileIconLoaders.ts, src/mockFiles.ts, src/services/brandIcons.ts, src/services/fileOps.ts, src/services/useFileMoves.ts, src/services/useFileOperations.ts, src/services/useWorkspaceOpen.ts, src/services/fileUndo.ts]
+enforcedBy: [scripts/tests/file-tree-utils.test.cjs, scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs, scripts/tests/file-undo.test.cjs]
 triggers: ["gezgin", "explorer", "dosya ağacı", "filtre", "sürükle", "taşı", "sırala", "gizli dosya", "klasör sıkıştır", "simge stili"]
 type: aksiyon
 ---
@@ -72,16 +72,20 @@ Klasör iletişim kutusu, WSL, son açılanlar ve önizleme/geri alma/uygulama m
 ## Ctrl+sürükle kopyalama (22.12.2026)
 Sürükle-bırakta Ctrl (macOS'ta Option/Alt) basılıysa taşıma yerine kopyalanır (`dropEffect: copy`, `effectAllowed: copyMove`); kopya aynı klasöre bırakılırsa çoğaltır, klasör kendi içine bırakılamaz. Kopya `onPaste(item, 'copy', hedef)` yolunu kullanır, yeni IPC yok. Gerçek arayüz sınaması: `e2e:live` `explorer` senaryosu.
 
+## Geri al (Ctrl+Z) ve çoklu seçim (22.12.2026)
+**Geri al:** `fileUndo.ts` son 30 işlemi bellekte tutar (yeniden adlandırma, taşıma, kopya/çoğaltma; çalışma klasörü değişince sıfırlanır, diske yazılmaz). Ters işlem: taşıma/adlandırma `renameItem(to, from)` ile (hedef doluysa ana süreç reddeder ve hata günlüğe yazılır), kopya **çöp kutusuna** gider; geri alma hiçbir zaman kalıcı silme istemez. Silme zaten çöp kutusuna gider, oluşturma "Sil" ile geri alınır. Kısayol Ctrl+Z (giriş alanında devre dışı) ve menü satırı.
+**Çoklu seçim:** Ctrl/Cmd+tık ekler/çıkarır, Shift+tık aralık seçer, Ctrl+A tümünü seçer, Esc temizler. Seçili öğelere Kopyala/Kes/Yapıştır, toplu sürükle (Ctrl: kopya) ve toplu Sil (tek onay, çöp kutusu) uygulanır; seçilen klasörün içindeki öğe ayrıca işlenmez (`dropNested`). Yapıştırma sırayla çalışır (ad çakışması ve ağaç yenileme yarışmaz). Gerçek arayüz sınaması: `e2e:live` `explorer` senaryosu.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]] · [[ui-design]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Denetleyen testler:** `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`
-- **İzlediği kod:** `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Son devir notları:** [[20261222-170108-gezgin-ctrl-surukle-e2e-a2d6|22.12.2026 · gezgin-ctrl-surukle-e2e]] · [[20261222-163436-calisma-alani-kancasi-kopyala-yapistir-e455|22.12.2026 · calisma-alani-kancasi-kopyala-yapistir]] · [[20261222-162553-dosya-islemleri-kancasi-cogalt-db40|22.12.2026 · dosya-islemleri-kancasi-cogalt]]
-- **İlgili kararlar (tahmini):** [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi p…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` kanalı]] · [[karar-2026-12#06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı|06.12.2026 — Electron modülleri `electron/<konu>/` altı…]] · [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]] · [[karar-2026-12#06.12.2026 — Gezgin gizli klasörleri gösterir; kasada her şey görünür (kurucu isteği)|06.12.2026 — Gezgin gizli klasörleri gösterir; kasada h…]]
+- **Denetleyen testler:** `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`
+- **İzlediği kod:** `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts`, `src/services/fileUndo.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Son devir notları:** [[20261222-172401-gezgin-geri-al-coklu-secim-b4f3|22.12.2026 · gezgin-geri-al-coklu-secim]] · [[20261222-170108-gezgin-ctrl-surukle-e2e-a2d6|22.12.2026 · gezgin-ctrl-surukle-e2e]] · [[20261222-163436-calisma-alani-kancasi-kopyala-yapistir-e455|22.12.2026 · calisma-alani-kancasi-kopyala-yapistir]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] · [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi p…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` kanalı]] · [[karar-2026-12#06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı|06.12.2026 — Electron modülleri `electron/<konu>/` altı…]] · [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
 - **Son sürümler (tahmini):** [[v1.19.10]] · [[v1.19.0]] · [[v1.6.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

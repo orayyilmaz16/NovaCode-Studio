@@ -1,5 +1,6 @@
 // Dosya işlemleri: ağacı yenile, oluştur, taşı/yeniden adlandır (açık sekmeleri yeni yola çevirir), çoğalt, sil.
 // App.tsx'ten çıkarıldı (22.12.2026); davranış birebir aynı, durum App.tsx'te kalır. Kural: docs/brain/actions/explorer.md
+import { useEffect, useRef, useState } from 'react';
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
 import type { FileItem } from '../types';
 import { t } from '../i18n/uiText';
@@ -7,7 +8,8 @@ import { languageFromName } from './lang';
 import { normPath } from './problems';
 import { createOnDisk, deleteOnDisk } from './fileOps';
 import { createFileMoves } from './useFileMoves';
-import { duplicateName, findItem, getAllFiles } from './fileTreeUtils';
+import { baseName, planUndo, pushUndo, type UndoEntry } from './fileUndo';
+import { dropNested, duplicateName, findItem, getAllFiles } from './fileTreeUtils';
 import { remapPath } from './appHelpers';
 
 interface FileOperationsDeps {
@@ -87,7 +89,13 @@ export function useFileOperations(d: FileOperationsDeps) {
     });
   };
 
-  const { handleRename, handleMove } = createFileMoves({ addLog, remapTabs, refreshTree });
+  // Geri al: son işlemler bellekte (oturum boyunca, çalışma klasörü değişince sıfırlanır); kalıcı kayıt ya da dışarı gönderim yok
+  const undoRef = useRef<UndoEntry[]>([]);
+  const [undoCount, setUndoCount] = useState(0);
+  const record = (e: UndoEntry) => { undoRef.current = pushUndo(undoRef.current, e); setUndoCount(undoRef.current.length); };
+  useEffect(() => { undoRef.current = []; setUndoCount(0); }, [currentRootPath]);
+
+  const { handleRename, handleMove } = createFileMoves({ addLog, remapTabs, refreshTree, record });
 
   const handleDeleteFile = async (id: string) => {
     const file = openFilesRef.current.find(f => f.id === id) || findItem(files, id);
@@ -129,6 +137,7 @@ export function useFileOperations(d: FileOperationsDeps) {
       const dest = `${parent.replace(/[\\/]+$/, '')}${sep}${name}`;
       const res = await api.copyItem(item.path, dest);
       if (!res.success) { addLog('error', t('expDuplicateFail').replace('{e}', res.error ?? item.name)); return; }
+      record({ kind: 'copy', to: dest });
       addLog('info', t('expDuplicateDone').replace('{n}', name));
       await refreshTree();
       if (!isFolder) {
@@ -147,17 +156,46 @@ export function useFileOperations(d: FileOperationsDeps) {
     await copyInto(item, item.path.slice(0, cut));
   };
 
-  /** Yapıştır: kopyalanan öğeyi hedef klasöre kopyalar, kesilen öğeyi taşır (aynı klasöre kesip yapıştırmak bir şey yapmaz). */
-  const handlePaste = async (src: FileItem, mode: 'copy' | 'cut', targetDir: string) => {
-    if (!src.path || !targetDir) return;
-    if (mode === 'cut') {
-      const cut = Math.max(src.path.lastIndexOf('/'), src.path.lastIndexOf('\\'));
-      if (normPath(src.path.slice(0, cut)) === normPath(targetDir)) return;
-      await handleMove(src.path, targetDir);
-      return;
+  /** Yapıştır: kopyalanan öğeleri hedef klasöre kopyalar, kesilenleri taşır (aynı klasöre kesip yapıştırmak bir şey yapmaz). */
+  const handlePaste = async (srcs: FileItem[], mode: 'copy' | 'cut', targetDir: string) => {
+    if (!targetDir) return;
+    for (const src of dropNested(srcs)) { // sırayla: ad çakışması ve ağaç yenileme yarışmasın
+      if (!src.path) continue;
+      if (mode === 'cut') {
+        const cut = Math.max(src.path.lastIndexOf('/'), src.path.lastIndexOf('\\'));
+        if (normPath(src.path.slice(0, cut)) === normPath(targetDir)) continue;
+        await handleMove(src.path, targetDir);
+        continue;
+      }
+      await copyInto(src, targetDir);
     }
-    await copyInto(src, targetDir);
   };
 
-  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste };
+  /** Son işlemi geri alır: taşıma/yeniden adlandırma geri taşınır (hedef doluysa ana süreç reddeder), kopya çöp kutusuna gider (kalıcı silme yok). */
+  const handleUndo = async () => {
+    const entry = undoRef.current[undoRef.current.length - 1];
+    const api = window.electronAPI;
+    if (!entry || !api) return;
+    undoRef.current = undoRef.current.slice(0, -1);
+    setUndoCount(undoRef.current.length);
+    const plan = planUndo(entry);
+    const name = baseName(entry.to);
+    try {
+      if (plan.op === 'rename') {
+        const res = await api.renameItem(plan.from, plan.to);
+        if (!res.success) { addLog('error', t('expUndoFail').replace('{e}', res.error ?? name)); return; }
+        remapTabs(plan.from, plan.to, baseName(plan.to));
+      } else {
+        const res = await api.deleteItem(plan.path); // varsayılan: çöp kutusu; başarısızsa kalıcı silmeye düşülmez
+        if (!res.success) { addLog('error', t('expUndoFail').replace('{e}', res.error ?? name)); return; }
+        closeTabsNow([plan.path], false);
+      }
+      await refreshTree();
+      addLog('info', t('expUndone').replace('{a}', name));
+    } catch (e) {
+      addLog('error', t('expUndoFail').replace('{e}', e instanceof Error ? e.message : name));
+    }
+  };
+
+  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, undoCount };
 }

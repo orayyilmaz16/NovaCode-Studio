@@ -1,0 +1,1 @@
+- 22.12.2026: gezgin Geri al (fileUndo.ts, Ctrl+Z) ve çoklu seçim (Ctrl/Shift+tık, Ctrl+A, toplu kopyala/kes/yapıştır/sürükle/sil); e2e explorer senaryosu genişledi. Açık: yok. <!-- alan: explorer -->
