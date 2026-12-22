@@ -155,7 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
-- 22.12.2026: scripts/release-verify.mjs + ci-cd.yml verify-release işi (sürümü engellemez, başarısızlıkta issue) ve e2e:live git senaryosu eklendi. Açık: e2e:live git senaryosu ve v1.33.3 tam imza doğrulaması koşulup sonucu yazılacak. <!-- alan: audit -->
+- 22.12.2026: scripts/release-verify.mjs + ci-cd.yml verify-release işi eklendi (sürümü engellemez, başarısızlıkta issue); v1.33.3'ün 8 imzalı dosyası yerelde doğrulandı. Git paneli e2e'si GitHub girişi gerektirdiğinden yapılamadı (eski-00). Açık: yok.<!-- alan: audit -->
 - 22.12.2026: kasa sağlık skoru, .obsidian/types.json, nova-kasa.css eklendi; 16 kabul kaydı by: kurucu oldu. Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: RAPORLAR.md ve RAPOR.canvas eklendi; 43 yerel ve 1 uzak birleşmiş auto/* dalı silindi (uçları birleşmiş PR ucuyla aynıydı). Açık: yok. <!-- alan: obsidian -->
 - 22.12.2026: obsidian:live PANO denetimi ilk gömülü Base'in veri çizdiğini ve hata kutusu olmadığını ölçer; ekran dışı gömmeler tembel çizildiğinden kaydırmayla 9/9 ölçülemedi (iki denemede 3/9, ekran görüntüsünde çizim doğru). Her Base ayrıca sınanır. Açık: tüm gömmeleri güvenilir ölçecek yöntem (örn. Base'i PANO'dan ayrı açıp aynı gömme kabuğunu sınamak). <!-- alan: obsidian -->

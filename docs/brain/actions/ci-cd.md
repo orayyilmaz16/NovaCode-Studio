@@ -88,7 +88,7 @@ Tarihli denetim, PR #66 inceleme ve masaüstü derleme güvenilirliği düzeltme
 - **Neden LLM değil (16.12.2026):** önce Anthropic API'li bir sürüm yazılmıştı (`ANTHROPIC_API_KEY` gerektiriyordu); ücret, kodun ABD'ye gitmesi (KVKK) ve mevcut 5 taramanın zaten gerçek hataları yakalaması nedeniyle kurucu kararıyla kaldırıldı. Gerekirse git geçmişinde (#474).
 
 ## Yayın imzası doğrulama işi (22.12.2026)
-`ci-cd.yml` `verify-release`: Release çıktıktan sonra imzaları sınar, sürümü engellemez, başarısızlıkta tek issue açar. Ayrıntı: [[audit]].
+`ci-cd.yml` `verify-release`: Release çıktıktan sonra imzaları sınar, sürümü engellemez, başarısızlıkta tek issue açar. Ayrıntı: [[docs/brain/actions/audit|audit]].
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)

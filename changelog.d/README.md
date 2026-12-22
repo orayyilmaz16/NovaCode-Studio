@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261222-093415-yayin-imza-git-e2e-103f|docs · Yayın imzası doğrulama ve git denetimi]] → [[docs/brain/actions/audit|audit]] · [[release]] · [[source-control]]
+- [[20261222-093415-yayin-imza-git-e2e-103f|docs · Yayın imzası doğrulama]] → [[versioning]] · [[release]] · [[testing]]
 - [[20261222-091443-saglik-skoru-sema-3b4a|docs · Kasa sağlık skoru ve özellik şeması]] → [[obsidian]] · [[docs/brain/actions/audit|audit]] · [[monitoring]]
 - [[20261222-085736-rapor-merkezi-d9da|docs · Rapor merkezi]]
 - [[20261222-082914-kasa-panosu-base-1136|docs · Proje beyni panosu]] → [[obsidian]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[ci-cd]]
