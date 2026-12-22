@@ -26,7 +26,12 @@ export const GRAPH_FILE = ".obsidian/graph.json";
 const GRAPH_MANAGED_KEYS = ["search", "showOrphans", "hideUnresolved", "showTags", "colorGroups"];
 
 /** Yalnız görünüm ayarı (scale, kuvvetler...) değiştiyse true: commit/PR gürültüsü, yönetilen anahtarlar aynı. Okunamazsa false (commit edilir). */
-export function graphViewOnly(headText, workText) {
+export const GRAPH_SEED_FILE = ".obsidian/nova-graph-seed.json";
+
+/** Yalnız görünüm ayarı (scale, kuvvetler...) değiştiyse true: commit/PR gürültüsü, yönetilen anahtarlar aynı. Okunamazsa false (commit edilir).
+ *  Damga (tohum) dosyası da değiştiyse görünüm değerleri bilerek yazılmıştır: gürültü sayılmaz, damga ile birlikte commit edilir. */
+export function graphViewOnly(headText, workText, changedPaths = []) {
+  if (changedPaths.includes(GRAPH_SEED_FILE)) return false;
   try {
     const a = JSON.parse(headText);
     const b = JSON.parse(workText);

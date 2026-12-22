@@ -67,7 +67,17 @@ for (const f of canvases) {
   await sleep(2500);
   await ev("(()=>{const c=window.__l.view.canvas; if(c&&c.zoomToFit)c.zoomToFit();})()"); await sleep(1200);
   // Gerçek ölçüm: kutunun içindeki son çocuğun alt kenarı, kutu yüksekliğine göre (tuval ölçeği hesaba katılır). İçerik = ilk çocuğun üstünden son çocuğun altına.
-  const rows = await ev(`(()=>{const cv=window.__l.view.canvas;return [...cv.nodes.entries()].filter(([id,nd])=>nd.getData().type==='text').map(([id,nd])=>{const n=nd.nodeEl;const box=n.getBoundingClientRect();const w=document.createTreeWalker(n.querySelector('.canvas-node-content')||n,NodeFilter.SHOW_TEXT);let bottom=box.top,t;while((t=w.nextNode())){if(!t.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(t);for(const q of r.getClientRects())if(q.height>0)bottom=Math.max(bottom,q.bottom);}const sc=n.offsetHeight?box.height/n.offsetHeight:1;return {id,h:n.offsetHeight,used:Math.round((bottom-box.top)/sc)+14,text:id}})})()`);
+  const measureJs = `(()=>{const cv=window.__l.view.canvas;return [...cv.nodes.entries()].filter(([id,nd])=>nd.getData().type==='text').map(([id,nd])=>{const n=nd.nodeEl;const box=n.getBoundingClientRect();const w=document.createTreeWalker(n.querySelector('.canvas-node-content')||n,NodeFilter.SHOW_TEXT);let bottom=box.top,t;while((t=w.nextNode())){if(!t.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(t);for(const q of r.getClientRects())if(q.height>0)bottom=Math.max(bottom,q.bottom);}const sc=n.offsetHeight?box.height/n.offsetHeight:1;return {id,h:n.offsetHeight,used:Math.round((bottom-box.top)/sc)+14,text:id}})})()`;
+  // Kutular çizilene (yükseklik > 0) dek sınırlı süre yeniden ölç: yavaş makinede ilk ölçüm çizimden önce kalabiliyordu (h:0 → sahte "kırpılır")
+  let rows = [];
+  const drawn = () => rows.length > 0 && rows.every((r) => r.h > 0);
+  for (let k = 0; k < 10 && !drawn(); k++) { rows = await ev(measureJs); if (!drawn()) await sleep(1000); }
+  if (!drawn()) { // hâlâ çizilmediyse (arka plan sekmesi çizimi durdurmuş olabilir): tuvali bir kez yeniden açıp odakla, tekrar ölç
+    console.log(`not     ${f}: çizilmedi, yeniden açılıyor`);
+    await call("async function (f) { window.__l = app.workspace.getLeaf(true); await window.__l.openFile(app.vault.getAbstractFileByPath(f)); app.workspace.setActiveLeaf(window.__l, { focus: true }); }", f);
+    await sleep(3000); await ev("(()=>{const c=window.__l.view.canvas; if(c&&c.zoomToFit)c.zoomToFit();})()"); await sleep(1500);
+    for (let k = 0; k < 10 && !drawn(); k++) { rows = await ev(measureJs); if (!drawn()) await sleep(1000); }
+  }
   const want = JSON.parse(readFileSync(f, "utf8")).nodes.filter((n) => n.type === "text").length;
   if (rows.length !== want) { console.error(`HATA: ${f}: ${want} metin kutusu beklenirken ${rows.length} ölçüldü (Obsidian arayüzü değişmiş olabilir)`); process.exit(2); }
 

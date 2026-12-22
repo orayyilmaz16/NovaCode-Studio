@@ -33,6 +33,7 @@ export const THEME_CANVASES = {
   "docs/brain/AKIS.canvas": ["buildFlowCanvas", "bir turun yaşam döngüsü: istem → çalışma → belgeleme → gönderim"],
   "docs/brain/SURUM.canvas": ["buildReleaseCanvas", "son sürümler ve yayın hattı (changelog parçasından GitHub Release'e)"],
   "docs/brain/GUVEN.canvas": ["buildTrustCanvas", "güvenlik kapıları ve dışarıya veri giden yollar"],
+  "docs/brain/TEST.canvas": ["buildTestCanvas", "aksiyon ↔ onu koruyan testler (ön yazıdaki enforcedBy'dan sayılır; hiçbir aksiyonda anılmayan test görünür)"],
   "docs/brain/IPC.canvas": ["buildIpcCanvas", "preload köprüsü → ana süreç konularındaki IPC kanalları ve onları izleyen aksiyonlar (koddan sayılır)"],
 };
 export const DECISIONS_FILE = "docs/brain/DECISIONS.md";
@@ -82,6 +83,8 @@ export const GRAPH_MANAGED = {
     { query: "[type:rehber]", color: C("34d399") }, // rehber notlar (mimari, sözlük)
     { query: "[type:karar] OR file:DECISIONS", color: C("facc15") }, // karar günlüğü ve arşivi
     { query: "path:docs/brain/qa", color: C("ec4899") }, // kalite
+    { query: "path:docs/brain/notlar", color: C("c084fc") }, // elle yazılan notlar (gelen kutusu, taslaklar)
+    { query: "path:server OR path:.claude OR path:.github", color: C("94a3b8") }, // altyapı: sunucu, beceri, şablonlar
     { query: "path:docs/brain", color: C("ffb347") }, // beyin (karar, proje, durum, sürümler)
     { query: "path:docs/wiki", color: C("14b8a6") }, // kullanıcı belgeleri
     { query: "path:release-notes", color: C("707070") }, // sürüm notları
@@ -91,6 +94,16 @@ export const GRAPH_MANAGED = {
   ],
 };
 const GRAPH_FILE = ".obsidian/graph.json";
+/**
+ * Okunabilirlik tohumu (BİR KEZ): ~300 not / ~2000 bağlantılık grafikte Obsidian varsayılanları (kalın çizgi, geç görünen etiket) tuz-biber gibi
+ * görünür. Damga dosyası yoksa ya da sürümü eskiyse bu değerler yazılır; sonrasında kullanıcı Obsidian'da ne ayarlarsa kalır (damga sürümü
+ * artmadıkça tekrar ezilmez). Renk grupları ve filtre (GRAPH_MANAGED) her zaman yönetilir, kuvvet/boyut yalnız tohumdadır.
+ */
+export const GRAPH_SEED_FILE = ".obsidian/nova-graph-seed.json";
+export const GRAPH_SEED = {
+  version: 1,
+  values: { textFadeMultiplier: -0.6, nodeSizeMultiplier: 1.15, lineSizeMultiplier: 0.7, linkDistance: 200, repelStrength: 12, centerStrength: 0.45, linkStrength: 1, showArrow: false },
+};
 
 const LANG_LABEL = { tr: "English", en: "Türkçe" };
 const pairOf = (name) => { for (const [tr, en] of WIKI_PAIRS) { if (name === tr) return { other: en, lang: "tr" }; if (name === en) return { other: tr, lang: "en" }; } return null; };
@@ -606,11 +619,13 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   if (oldCode !== JSON.stringify(codeCanvas)) writes.set(CODE_CANVAS_FILE, JSON.stringify(codeCanvas, null, "\t") + "\n");
 
   // ---- tema tuvalleri (akış, sürüm, güvenlik)
-  const builders = { buildFlowCanvas, buildReleaseCanvas, buildTrustCanvas, buildIpcCanvas };
+  const builders = { buildFlowCanvas, buildReleaseCanvas, buildTrustCanvas, buildIpcCanvas, buildTestCanvas };
+  const testcov = root === ROOT ? testCoverage(root, actions) : { total: 0, byTest: new Map(), orphan: [] }; // sahte kasalarda scripts/tests yok: tuval üretilmez
   const ipc = root === ROOT ? ipcCounts(root) : { total: 0, byArea: new Map() }; // sahte kasalarda electron/ yok: IPC tuvali üretilmez
   for (const [file, [fn]] of Object.entries(THEME_CANVASES)) {
     if (fn === "buildIpcCanvas" && !ipc.total) continue;
-    const cv = builders[fn]({ wl, has, releases, actions, ipc });
+    if (fn === "buildTestCanvas" && !testcov.total) continue;
+    const cv = builders[fn]({ wl, has, releases, actions, ipc, testcov });
     let old = null;
     try { old = exists(file) ? JSON.stringify(JSON.parse(read(file))) : null; } catch { /* bozuk: yeniden yazılır */ }
     if (old !== JSON.stringify(cv)) writes.set(file, JSON.stringify(cv, null, "\t") + "\n");
@@ -620,8 +635,13 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   if (existsSync(join(root, GRAPH_FILE))) {
     let g = {};
     try { g = JSON.parse(read(GRAPH_FILE)); } catch { warnings.push(`${GRAPH_FILE} geçersiz JSON; yeniden yazılıyor`); }
-    const same = Object.entries(GRAPH_MANAGED).every(([k, v]) => JSON.stringify(g[k]) === JSON.stringify(v));
-    if (!same) writes.set(GRAPH_FILE, JSON.stringify({ ...g, ...GRAPH_MANAGED }, null, 2) + "\n");
+    let stamp = null;
+    try { stamp = exists(GRAPH_SEED_FILE) ? JSON.parse(read(GRAPH_SEED_FILE)) : null; } catch { /* bozuk damga: yeniden tohumlanır */ }
+    const seed = !stamp || !(stamp.version >= GRAPH_SEED.version); // damga yok/eski: okunabilirlik tohumu bir kez uygulanır
+    const next = { ...g, ...(seed ? GRAPH_SEED.values : {}), ...GRAPH_MANAGED };
+    const same = Object.entries(next).every(([k, v]) => JSON.stringify(g[k]) === JSON.stringify(v));
+    if (!same) writes.set(GRAPH_FILE, JSON.stringify(next, null, 2) + "\n");
+    if (seed) writes.set(GRAPH_SEED_FILE, JSON.stringify({ version: GRAPH_SEED.version, note: "Grafik okunabilirlik tohumu uygulandı; sonraki kuvvet/boyut ayarların korunur. Sürüm artınca bir kez daha uygulanır." }, null, 2) + "\n");
   }
 
   const finalRead = (f) => (writes.has(f) ? writes.get(f) : read(f));
@@ -643,6 +663,8 @@ export const GRAPH_VIEWS = [
   ["Aksiyon ağı (yalnız aksiyonlar, komşu bağlarıyla)", "[type:aksiyon]"],
   ["Sürüm hattı", "path:release-notes OR file:VERSIONS OR file:SURUM-HARITASI"],
   ["Karar günlüğü", "[type:karar] OR file:DECISIONS"],
+  ["Altyapı: sunucu, beceri, şablonlar", "path:server OR path:.claude OR path:.github OR [type:aksiyon]"],
+  ["Kalite ve test (aksiyonlar + qa)", "path:docs/brain/qa OR path:docs/brain/actions/testing OR path:docs/brain/actions/qa-automation OR path:docs/brain/actions/qa-agile"],
   ["Güvenlik ve gizlilik", "[type:aksiyon] path:docs/brain/actions/security OR file:SECURITY OR file:PRIVACY"],
 ];
 
@@ -789,6 +811,49 @@ export function ipcCounts(root = ROOT) {
 }
 
 /** IPC tuvali: preload köprüsü → ana süreç konuları (kanal sayısı, önekler, izleyen aksiyonlar) → kapılar. */
+/**
+ * Test kapsamı (koddan): scripts/tests/*.test.cjs dosyaları ile aksiyonların ön yazıdaki enforcedBy listeleri eşlenir.
+ * orphan = hiçbir aksiyonun anmadığı test (kural→test bağı eksik); byTest = test → onu koruyan aksiyonlar.
+ */
+export function testCoverage(root, actions) {
+  let tests = [];
+  try { tests = readdirSync(join(root, "scripts", "tests")).filter((f) => /\.test\.cjs$/.test(f)).sort(); } catch { /* test klasörü yok */ }
+  const byTest = new Map(tests.map((t) => [t, []]));
+  for (const a of actions) for (const t of a.enforcedBy || []) { const b = String(t).split("/").pop(); if (byTest.has(b)) byTest.get(b).push(a.name); }
+  return { total: tests.length, byTest, orphan: [...byTest].filter(([, v]) => !v.length).map(([t]) => t) };
+}
+
+/** Test tuvali: özet + aksiyonlar (alfabetik, üç sütun) ve her birini koruyan testler. */
+export function buildTestCanvas({ wl, has, actions, testcov }) {
+  const lk = (f, label) => (has(f) ? wl(f, label) : label);
+  const short = (t) => t.replace(/\.test\.cjs$/, "");
+  const sorted = [...actions].sort((a, b) => a.name.localeCompare(b.name));
+  const withTests = sorted.filter((a) => (a.enforcedBy || []).length);
+  const shared = [...testcov.byTest].filter(([, v]) => v.length > 1).length;
+  const item = (a) => {
+    const names = (a.enforcedBy || []).map((t) => short(String(t).split("/").pop()));
+    const shown = names.slice(0, 6).map((n) => `\`${n}\``).join(" · ");
+    return { id: `t-${a.name}`, title: `${a.name} (${names.length} test)`, body: `${lk(a.file, a.name)}\n\n${shown || "—"}${names.length > 6 ? ` · +${names.length - 6}` : ""}` };
+  };
+  const per = Math.ceil(sorted.length / 3);
+  const part = (i) => sorted.slice(i * per, (i + 1) * per);
+  const chunk = (i) => part(i).map(item);
+  const range = (i) => { const p = part(i); return p.length ? `${p[0].name} … ${p[p.length - 1].name}` : "—"; };
+  const cols = [
+    { title: "Özet", color: "1", items: [
+      { id: "t-ozet", title: "Kural → test bağı", body: `**${actions.length}** aksiyon, **${testcov.total}** test dosyası. Ön yazıda \`enforcedBy\` olan aksiyon: **${withTests.length}/${actions.length}**. Birden çok aksiyonun paylaştığı test: **${shared}**.` },
+      { id: "t-yetim", title: "Hiçbir aksiyonda anılmayan test", body: testcov.orphan.length ? testcov.orphan.slice(0, 12).map((t) => `\`${short(t)}\``).join(" · ") + (testcov.orphan.length > 12 ? ` · +${testcov.orphan.length - 12}` : "") : "Yok: her test en az bir aksiyonun kuralını korur (\`brain:check\` denetler)." },
+      { id: "t-nasil", title: "Nasıl okunur", body: `Kutu = aksiyon; altındaki adlar onu koruyan testlerdir (\`scripts/tests/<ad>.test.cjs\`). Yeni kural yazınca testini aksiyonun \`enforcedBy\` listesine ekle. ${lk("docs/brain/actions/testing.md", "testing")} · ${lk("docs/brain/actions/qa-automation.md", "qa-automation")}` },
+    ] },
+    { title: `Aksiyonlar: ${range(0)}`, color: "4", items: chunk(0) },
+    { title: `Aksiyonlar: ${range(1)}`, color: "6", items: chunk(1) },
+    { title: `Aksiyonlar: ${range(2)}`, color: "5", items: chunk(2) },
+  ];
+  const { nodes, gid } = layoutColumns(cols, { step: 520, W: 440 });
+  const edges = [edgeOf("t-1", gid(0), "right", gid(1), "left", "aksiyonlar"), edgeOf("t-2", gid(1), "right", gid(2), "left", ""), edgeOf("t-3", gid(2), "right", gid(3), "left", "")];
+  return { nodes, edges };
+}
+
 export function buildIpcCanvas({ wl, has, actions, ipc }) {
   const lk = (f, label) => (has(f) ? wl(f, label) : label);
   const watchers = (area) => actions.filter((a) => a.watches.some((w) => codeArea(w) === area)).map((a) => a.name);
@@ -1070,7 +1135,7 @@ export function stats(p) {
 }
 
 /** Bekleyen ama hata sayılmayan yazımlar: Obsidian'ın geri yazabildiği ayarlar, karar arşivi taşıması, eksik ilk kurulum dosyaları. */
-const isSoft = (f) => f === GRAPH_FILE || f === CANVAS_FILE || f === CODE_CANVAS_FILE || f in THEME_CANVASES || f === DECISIONS_FILE || f.startsWith(DECISIONS_DIR + "/") || f in SEED_FILES;
+const isSoft = (f) => f === GRAPH_FILE || f === GRAPH_SEED_FILE || f === CANVAS_FILE || f === CODE_CANVAS_FILE || f in THEME_CANVASES || f === DECISIONS_FILE || f.startsWith(DECISIONS_DIR + "/") || f in SEED_FILES;
 export function softPending(p) { return [...p.writes.keys()].filter((f) => isSoft(f) && f !== GRAPH_FILE); }
 export function graphDrift(p) { return p.writes.has(GRAPH_FILE); }
 

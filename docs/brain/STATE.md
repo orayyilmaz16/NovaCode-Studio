@@ -390,7 +390,7 @@
 | `scripts/a11y-scan.cjs` | 121 |
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 293 |
-| `scripts/auto-commit-lib.mjs` | 100 |
+| `scripts/auto-commit-lib.mjs` | 105 |
 | `scripts/auto-commit.mjs` | 267 |
 | `scripts/auto-fix-brain.mjs` | 100 |
 | `scripts/autopilot-lib.mjs` | 278 |
@@ -423,7 +423,7 @@
 | `scripts/not-dogrula.mjs` | 30 |
 | `scripts/obsidian-check.mjs` | 100 |
 | `scripts/obsidian-lib.mjs` | 10 |
-| `scripts/obsidian-live.mjs` | 97 |
+| `scripts/obsidian-live.mjs` | 107 |
 | `scripts/open-items.mjs` | 123 |
 | `scripts/perf-bench.cjs` | 118 |
 | `scripts/pr-summary.mjs` | 88 |
@@ -446,7 +446,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 296 |
-| `scripts/vault.mjs` | 1128 |
+| `scripts/vault.mjs` | 1193 |
 | `scripts/watch-owner-check.mjs` | 62 |
 
 ### Testler
@@ -469,7 +469,7 @@
 | `scripts/tests/analytics.test.cjs` | 143 |
 | `scripts/tests/app-helpers.test.cjs` | 36 |
 | `scripts/tests/audit.test.cjs` | 71 |
-| `scripts/tests/autocommit-subject.test.cjs` | 38 |
+| `scripts/tests/autocommit-subject.test.cjs` | 39 |
 | `scripts/tests/autocommit.test.cjs` | 138 |
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
@@ -607,7 +607,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/update.test.cjs` | 281 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 440 |
+| `scripts/tests/vault.test.cjs` | 461 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
