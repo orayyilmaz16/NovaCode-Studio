@@ -44,7 +44,9 @@ for (const f of tracked) {
 writeFileSync(join(profile, "obsidian.json"), JSON.stringify({ vaults: { novalive0000001: { path: vault, ts: Date.now(), open: true } } }));
 
 const port = 9300 + Math.floor(Math.random() * 500);
-const child = spawn(exe, [`--user-data-dir=${profile}`, `--remote-debugging-port=${port}`], { stdio: "ignore", detached: false });
+// Ölçüm penceresi başka pencerenin altında/arka planda kalsa da çizilmeye devam etmeli: Chromium örtülü pencereyi çizmeyi durdurur (kutu yüksekliği 0, ekran görüntüsü donar; 22.12.2026'da tekrarlayan "kırpılır h:0" nedeni)
+const RENDER_FLAGS = ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-background-timer-throttling", "--disable-features=CalculateNativeWinOcclusion"];
+const child = spawn(exe, [`--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, ...RENDER_FLAGS], { stdio: "ignore", detached: false });
 const cleanup = () => { try { child.kill(); } catch { /* kapanmış */ } if (process.platform === "win32" && child.pid) { try { execFileSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" }); } catch { /* yok */ } } try { rmSync(work, { recursive: true, force: true }); } catch { /* kilit */ } };
 process.on("exit", cleanup);
 

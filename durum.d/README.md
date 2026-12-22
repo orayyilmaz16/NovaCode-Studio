@@ -11,6 +11,10 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261222-154936-canvas-testi-buyuk-kucuk-harf-55c1|22.12.2026 · canvas-testi-buyuk-kucuk-harf]] → [[testing]]
+- [[20261222-154348-obsidian-live-ortulu-pencere-f999|22.12.2026 · obsidian-live-ortulu-pencere]] → [[obsidian]]
+- [[20261222-153230-kaynak-metin-testleri-tasima-7dc4|22.12.2026 · kaynak-metin-testleri-tasima]] → [[testing]]
+- [[20261222-152742-sablon-tuval-etkinlik-cubugu-fe10|22.12.2026 · sablon-tuval-etkinlik-cubugu]] → [[obsidian]]
 - [[20261222-151429-kasa-bolme-bagli-not-b6ae|22.12.2026 · kasa-bolme-bagli-not]] → [[obsidian]]
 - [[20261222-095912-e2e-git-senaryosu-geri-alindi-8cbe|22.12.2026 · e2e-git-senaryosu-geri-alindi]] → [[qa-automation]]
 - [[20261222-095558-app-bolme-kabuk-dinleyicileri-9bb9|22.12.2026 · app-bolme-kabuk-dinleyicileri]] → [[ui-design]]
@@ -37,10 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261221-165237-bases-canli-87fd|21.12.2026 · bases-canli]] → [[obsidian]]
 - [[20261221-164229-watches-gozden-gecirme-02a8|21.12.2026 · watches-gozden-gecirme]] → [[ui-design]]
 - [[20261221-161807-sbom-release-f0b2|21.12.2026 · sbom-release]] → [[docs/brain/actions/audit|audit]]
-- [[20261221-161147-ipc-tuvali-1887|21.12.2026 · ipc-tuvali]] → [[obsidian]]
-- [[20261221-160214-snippet-aktar-a89c|21.12.2026 · snippet-aktar]] → [[text-buffer]]
-- [[20261221-154033-md-html-aktar-7187|21.12.2026 · md-html-aktar]] → [[preview]]
-- [[20261221-152423-sbom-betigi-ce12|21.12.2026 · sbom-betigi]] → [[docs/brain/actions/audit|audit]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]
 - [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]] → [[doc-sync]]

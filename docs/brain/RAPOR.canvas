@@ -198,6 +198,15 @@
 			"y": -258,
 			"width": 420,
 			"height": 150
+		},
+		{
+			"id": "nav-tuvaller",
+			"type": "text",
+			"text": "## Tuvaller\n\n[[MAP.canvas|MAP]] · [[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[IPC.canvas|IPC]]",
+			"x": -24,
+			"y": -394,
+			"width": 520,
+			"height": 112
 		}
 	],
 	"edges": [
@@ -207,7 +216,8 @@
 			"fromSide": "right",
 			"toNode": "kat-1",
 			"toSide": "left",
-			"label": "çalıştırır"
+			"label": "çalıştırır",
+			"color": "3"
 		},
 		{
 			"id": "r-u-c",
@@ -215,7 +225,8 @@
 			"fromSide": "right",
 			"toNode": "kat-2",
 			"toSide": "left",
-			"label": "üretir"
+			"label": "üretir",
+			"color": "4"
 		},
 		{
 			"id": "r-hub-c",
@@ -223,7 +234,8 @@
 			"fromSide": "right",
 			"toNode": "kat-2",
 			"toSide": "top",
-			"label": "özet"
+			"label": "özet",
+			"color": "4"
 		}
 	]
 }

@@ -60,3 +60,10 @@ Kod tuvali, kapsam kapısı, rehber notlar, tuval/Bases doğrulaması, gerçek O
 - **Kardeş notlar:** [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Şablonlar, tuval gezintisi, grafik görünümleri (22.12.2026)
+- **Şablonlar** (`docs/brain/sablonlar/`): aksiyon şablonuna `watches`/`enforcedBy` eklendi (boş bırakılırsa denetim "denetleyen test yok" der) ve güvenlik/KVKK bölümü; ayrıntı şablonunda `parent: aksiyon-adi` yer tutucusu (gerçek bir aksiyona benzemez, yanlış kalırsa `brain:check` yakalar); karar şablonuna "Geri dönüş" ve KVKK satırı; yeni `sablon-devir-notu` ve `sablon-surum-parcasi`. Şablonlar yoksa oluşturulur, var olan dosya ezilmez.
+- **Tuval gezintisi**: her tuvalin sol üstünde "Tuvaller" kutusu (`nav-tuvaller`) diğer tuvallere bağlar, kendine bağlamaz; kenarlar hedef düğümün rengini alır (`decorateCanvas`). Gezinti kutusu okla bağlanmaz (canvas testi muaf tutar).
+- **Grafik**: `path:docs/brain/sablonlar` için renk grubu (a3e635) ve iki görünüm: "Şablonlar ve gelen kutusu", "Sağlık ve denetim".
+- **Etkinlik çubuğu** `src/components/ActivityBar.tsx`'e taşındı (App.tsx bölmesi, ayrıntı: ui-design).
+- **Örtülü pencere (22.12.2026):** tekrarlayan "kırpılır h:0" ve donan ekran görüntüsünün asıl nedeni yük değil, Chromium'un başka pencerenin altında kalan ölçüm penceresini çizmeyi durdurmasıydı. `obsidian-live.mjs` artık `--disable-backgrounding-occluded-windows`, `--disable-renderer-backgrounding`, `--disable-background-timer-throttling` ve `--disable-features=CalculateNativeWinOcclusion` ile açar; bu bayraklarla art arda tam koşu 28/28 temiz.
