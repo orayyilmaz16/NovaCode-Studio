@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261222-071833-plist-yama-f397|fix · Güvenlik]] → [[docs/brain/actions/audit|audit]] · [[security-kvkk]] · [[versioning]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

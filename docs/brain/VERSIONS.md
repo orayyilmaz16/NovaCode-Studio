@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.33.3 | 22.12.2026 | patch | 1 fix: Security | [v1.33.3](../../release-notes/v1.33.3.md) |
 | v1.33.2 | 21.12.2026 | patch | 1 new, 2 fix, 1 improved: Agent step timeline | [v1.33.2](../../release-notes/v1.33.2.md) |
 | v1.33.1 | 21.12.2026 | patch | 1 new, 1 improved: Search in remote folders | [v1.33.1](../../release-notes/v1.33.1.md) |
 | v1.33.0 | 21.12.2026 | minor | 2 new, 1 improved: Export Markdown as HTML | [v1.33.0](../../release-notes/v1.33.0.md) |
