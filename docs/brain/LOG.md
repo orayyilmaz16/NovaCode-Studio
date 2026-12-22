@@ -3,6 +3,20 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 12:51 · auto/release-dogrulama
+<!-- sig:fCxBR0VOVC5tZCxjaGFuZ2Vsb2cuZC8yMDI2MTIy -->
+- Alan: —
+- Kod (0): —
+- Belge (8): `AGENT.md`, `changelog.d/20261222-093415-yayin-imza-git-e2e-103f.md`, `changelog.d/README.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/qa-automation.md`, `durum.d/20261222-093416-yayin-imza-git-e2e-a665.md`
+- Durum: ✓ yalnız belge değişti
+
+## 22.12.2026 12:34 · auto/release-dogrulama
+<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLHNj -->
+- Alan: [[actions/ci-cd|ci-cd]], [[actions/qa-automation|qa-automation]], [[actions/audit|audit]], [[actions/testing|testing]]
+- Kod (4): `.github/workflows/ci-cd.yml`, `scripts/e2e-live.cjs`, `scripts/release-verify.mjs`, `scripts/tests/release-verify.test.cjs`
+- Belge (6): `docs/brain/actions/audit.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/qa-automation.md`, `durum.d/20261221-145710-katki-rehberi-1e78.md`, `changelog.d/20261222-093415-yayin-imza-git-e2e-103f.md`, `durum.d/20261222-093416-yayin-imza-git-e2e-a665.md`
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 12:02 · auto/rapor-merkezi
 <!-- sig:c2NyaXB0cy9zeW5jLW1haW4ubWpzLHNjcmlwdHMv -->
 - Alan: [[actions/merge-conflicts|merge-conflicts]], [[actions/testing|testing]], [[actions/brain-maintenance|brain-maintenance]], [[actions/obsidian|obsidian]]
@@ -268,17 +282,3 @@
 - Kod (2): `scripts/auto-commit.mjs`, `scripts/tests/autocommit.test.cjs`
 - Belge (3): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/merge-conflicts.md`
 - Durum: ✓ belgelendi
-
-## 11.12.2026 01:26 · auto/20261210-222214
-<!-- sig:c2NyaXB0cy9zeW5jLW1haW4ubWpzLHNjcmlwdHMv -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]]
-- Kod (2): `scripts/sync-main.mjs`, `scripts/tests/sync-main.test.cjs`
-- Belge (4): `AGENT.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/merge-conflicts.md`
-- Durum: ✓ belgelendi
-
-## 10.12.2026 10:45 · auto/20261210-043531
-<!-- sig:c3JjL2NvbXBvbmVudHMvQ3VzdG9taXphdGlvbnNX -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/components/CustomizationsWindow.tsx`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ⚠ eksik belge: README.md

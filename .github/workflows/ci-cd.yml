@@ -359,3 +359,34 @@ jobs:
             release/sbom.cdx.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Yayın sonrası imza doğrulaması: Release'teki kurulum dosyaları ve SBOM `gh attestation verify` ile sınanır (scripts/release-verify.mjs).
+  # Sürümü ASLA engellemez (Release zaten çıktı); başarısızlıkta tek bir issue açılır/güncellenir. Kural: docs/brain/actions/audit.md
+  verify-release:
+    name: Yayın imzası doğrulama
+    needs: [release-desktop, version]
+    if: always() && needs.release-desktop.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || format('v{0}', needs.version.outputs.version) }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: İmzaları doğrula
+        id: verify
+        continue-on-error: true
+        run: node scripts/release-verify.mjs "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" | tee verify.txt
+      - name: Başarısızsa issue aç
+        if: steps.verify.outcome == 'failure'
+        run: |
+          title="Yayın imzası doğrulanamadı: $RELEASE_TAG"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number -q '.[0].number')
+          body=$(printf 'Otomatik doğrulama (scripts/release-verify.mjs) başarısız.\n\n```\n%s\n```\n\nElle sına: `gh attestation verify <dosya> -R %s`' "$(cat verify.txt)" "$GITHUB_REPOSITORY")
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
