@@ -982,7 +982,7 @@ function buildReportCanvas({ wl, has }) {
     ] },
   ];
   const { nodes, gid } = layoutColumns(cols, { step: 660 });
-  nodes.push({ id: "r-hub", type: "text", text: `## Rapor merkezi\n\nTüm araçlar, çıktılar ve okuma notları: ${lk("docs/brain/RAPORLAR.md", "RAPORLAR")} · tablolar: ${lk("docs/brain/PANO.md", "PANO")}`, x: 660, y: -64 - 24 - 140, width: 420, height: 120 });
+  nodes.push({ id: "r-hub", type: "text", text: `## Rapor merkezi\n\nTüm araçlar, çıktılar ve okuma notları: ${lk("docs/brain/RAPORLAR.md", "RAPORLAR")} · tablolar: ${lk("docs/brain/PANO.md", "PANO")}`, x: 660, y: -64 - 24 - 170, width: 420, height: 150 });
   const edges = [
     edgeOf("r-t-u", gid(0), "right", gid(1), "left", "çalıştırır"),
     edgeOf("r-u-c", gid(1), "right", gid(2), "left", "üretir"),

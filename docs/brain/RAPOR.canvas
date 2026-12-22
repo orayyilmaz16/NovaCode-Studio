@@ -195,9 +195,9 @@
 			"type": "text",
 			"text": "## Rapor merkezi\n\nTüm araçlar, çıktılar ve okuma notları: [[RAPORLAR]] · tablolar: [[PANO]]",
 			"x": 660,
-			"y": -228,
+			"y": -258,
 			"width": 420,
-			"height": 120
+			"height": 150
 		}
 	],
 	"edges": [
