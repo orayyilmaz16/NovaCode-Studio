@@ -67,6 +67,9 @@ Kaynak Denetimi paneli GitHub hesabı bağlanmadan değişiklikleri göstermez (
 ## e2e gezgin senaryosu: sağlamlaştırma ve kapsam (22.12.2026)
 Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1 copy.txt`), Shift+tık aralık seçimi ve erişilebilirlik özniteliklerini (`aria-multiselectable`, `aria-selected`, `aria-live` duyuru bölgesi) de sınar (28 denetim). `rightClickPick` menü öğesini bekler, satır animasyonu bittikten sonra konumu yeniden ölçer ve bir kez yeniden dener: animasyon sırasında ölçülen konum kayık olduğundan adımlar rastgele düşüyordu; düzeltmeden sonra 4 ardışık koşu temiz.
 
+## Özellikler ve kopyalama denetimleri (22.12.2026)
+`e2e-live` gezgin senaryosu menüdeki Özellikler ve Adı kopyala öğelerini tıklar, ağacın ayakta kaldığını doğrular (30 denetim); `fs-handlers.test.cjs` `fs:statItem` için boyut, klasör öğe sayısı ve çalışma klasörü dışı reddi sınar.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

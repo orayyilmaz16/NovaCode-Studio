@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 21:40 · auto/gezgin-ek-ozellikler
+<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/explorer|explorer]], [[actions/qa-automation|qa-automation]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
+- Kod (10): `electron-preload.cjs`, `electron/workspace/fs-ipc.cjs`, `scripts/e2e-live.cjs`, `scripts/tests/file-undo.test.cjs`, `scripts/tests/fs-handlers.test.cjs`, `src/App.tsx`, `src/components/FileTree.tsx`, `src/i18n/uiText.ts`, `src/services/useFileOperations.ts`, `src/types.ts`
+- Belge (17): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/agent-board.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/notebook.md`, `docs/brain/actions/qa-automation.md` … (+9)
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 21:26 · auto/sekme-bolme-kancasi
 <!-- sig:c2NyaXB0cy90ZXN0cy9hcHAtc2l6ZS50ZXN0LmNq -->
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ci-cd|ci-cd]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
 - Kod (5): `.github/workflows/ci-cd.yml`, `scripts/run-tests.mjs`, `scripts/tests/run-tests.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`
 - Belge (15): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/security-kvkk.md`, `docs/brain/actions/terminal.md`, `docs/brain/actions/testing.md`, `docs/brain/decisions/karar-2026-12.md` … (+7)
-- Durum: ✓ belgelendi
-
-## 13.12.2026 03:36 · auto/20261211-084744
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsc2NyaXB0cy90ZXN0 -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/testing|testing]]
-- Kod (2): `electron-main.cjs`, `scripts/tests/boot-check.test.cjs`
-- Belge (10): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/testing.md`, `durum.d/20261212-080855-test-kosucu-ve-bolme-a54e.md`, `durum.d/20261213-003116-kasa-testler-ve-ci-6483.md`, `durum.d/README.md` … (+2)
 - Durum: ✓ belgelendi

@@ -764,7 +764,7 @@ export function App() {
     refreshGit: () => refreshGitStatus(),
   });
 
-  const { refreshTree, handleCreateFile, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, undoCount } = useFileOperations({
+  const { refreshTree, handleCreateFile, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, handleProperties, undoCount } = useFileOperations({
     currentRootPath, files, setFiles, setOpenFiles, setActiveFileId, openFilesRef, liveContent, loadTree, refreshGitStatus, addLog, handleSelectFile, closeTabsNow,
   });
 
@@ -1337,6 +1337,7 @@ export function App() {
   const eRename = useEvent((item: FileItem, name: string) => void handleRename(item, name));
   const eDuplicate = useEvent((item: FileItem) => void handleDuplicate(item));
   const eUndo = useEvent(() => void handleUndo());
+  const eProperties = useEvent((item: FileItem) => void handleProperties(item));
   const ePaste = useEvent((items: FileItem[], mode: 'copy' | 'cut', dir: string) => void handlePaste(items, mode, dir));
   const eDelete = useEvent((id: string) => void handleDeleteFile(id));
   const eRefresh = useEvent(() => void refreshTree());
@@ -1665,6 +1666,7 @@ export function App() {
                     onPaste={ePaste}
                     canUndo={undoCount > 0}
                     onUndo={eUndo}
+                    onProperties={eProperties}
                     onDelete={eDelete}
                     onRefresh={eRefresh}
                     onLoadChildren={loadLazyChildren}

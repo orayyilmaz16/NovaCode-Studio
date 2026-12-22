@@ -175,6 +175,19 @@ export function useFileOperations(d: FileOperationsDeps) {
     }
   };
 
+  /** Özellikler: boyut, tarih, (klasörse) öğe sayısı çıktı paneline yazılır; yalnız salt okunur üst veri. */
+  const handleProperties = async (item: FileItem) => {
+    const api = window.electronAPI;
+    if (!api || !item.path) return;
+    const r = await api.statItem(item.path);
+    if (!r.success) { addLog('error', r.error ?? item.name); return; }
+    const size = r.size ?? 0;
+    const human = size < 1024 ? `${size} B` : size < 1048576 ? `${(size / 1024).toFixed(1)} KB` : `${(size / 1048576).toFixed(1)} MB`;
+    const date = r.mtimeMs ? new Date(r.mtimeMs).toLocaleString() : '-';
+    const key = r.isDir ? 'expPropsFolder' : 'expPropsFile';
+    addLog('info', t(key).replace('{name}', item.name).replace('{size}', human).replace('{date}', date).replace('{n}', String(r.entries ?? 0)));
+  };
+
   /** Son işlemi geri alır: taşıma/yeniden adlandırma geri taşınır (hedef doluysa ana süreç reddeder), kopya çöp kutusuna gider (kalıcı silme yok). */
   const handleUndo = async () => {
     const entry = undoRef.current[undoRef.current.length - 1];
@@ -201,5 +214,5 @@ export function useFileOperations(d: FileOperationsDeps) {
     }
   };
 
-  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, undoCount };
+  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, handleProperties, undoCount };
 }

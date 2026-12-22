@@ -550,6 +550,20 @@ function create(ctx) {
     }
   });
 
+  // Özellikler (gezgin bağlam menüsü): salt okunur; boyut, değiştirilme tarihi, klasörde doğrudan öğe sayısı. Yalnız yerel ve çalışma klasörü içi; içerik okunmaz.
+  ipcMain.handle('fs:statItem', async (_event, target) => {
+    try {
+      if (typeof target !== 'string' || ctx.getSsh().isRemote(target)) return { success: false, error: 'Desteklenmiyor.' };
+      if (!insideWorkspaceLink(target)) return OUTSIDE;
+      const st = await fs.promises.lstat(path.resolve(target));
+      const out = { success: true, isDir: st.isDirectory(), isLink: st.isSymbolicLink(), size: st.size, mtimeMs: st.mtimeMs };
+      if (st.isDirectory()) out.entries = (await fs.promises.readdir(path.resolve(target))).length;
+      return out;
+    } catch (err) {
+      return { success: false, error: err.message };
+    }
+  });
+
   // Dosya gezgininde göster (Windows Gezgini / Finder): yalnız çalışma klasörü içindeki var olan yollar
   ipcMain.handle('app:reveal', async (_event, target) => {
     try {

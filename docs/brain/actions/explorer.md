@@ -79,6 +79,9 @@ Sürükle-bırakta Ctrl (macOS'ta Option/Alt) basılıysa taşıma yerine kopyal
 ## Geri al: oluşturma, klavyeyle çoklu seçim, erişilebilirlik (22.12.2026)
 Geri al artık yeni dosya/klasör oluşturmayı da kapsar (`kind: 'create'`, ters işlem çöp kutusu). **Önemli güvenlik notu:** `fs:createFile` var olan dosyaya dokunmadan başarı döner; bu yüzden oluşturma yalnız öğe önceden YOKSA kaydedilir, aksi halde geri alma kullanıcının var olan dosyasını çöpe atardı. Klavyeyle çoklu seçim: Shift+Yukarı/Aşağı aralık seçer, Ctrl+Boşluk odaktaki satırı ekler/çıkarır. Erişilebilirlik: ağaçta `aria-multiselectable="true"`, seçili satırlarda `aria-selected`, seçim sayısı gizli `aria-live="polite"` bölgesinden duyurulur.
 
+## Özellikler, ad/yol kopyalama, kısayollar (22.12.2026)
+Bağlam menüsüne **Adı kopyala**, **Özellikler** (boyut, son değişiklik, klasörde öğe sayısı; çıktı paneline yazılır) ve çoklu seçimde **Yolları kopyala / Göreli yolları kopyala** (satır satır) eklendi. Kısayollar: Alt+Enter Özellikler, Shift+Alt+C yolu kopyala (Ctrl ile göreli). Yeni IPC `fs:statItem` (electron/workspace/fs-ipc.cjs): salt okunur `lstat`, yalnız yerel ve çalışma klasörü içi (dışı reddedilir), dosya içeriği okunmaz, uzak (SSH) reddedilir; klasörde yalnız `readdir` sayısı döner. KVKK: veri cihazdan çıkmaz, kayıt tutulmaz.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -87,7 +90,7 @@ Geri al artık yeni dosya/klasör oluşturmayı da kapsar (`kind: 'create'`, ter
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`
 - **İzlediği kod:** `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts`, `src/services/fileUndo.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Son devir notları:** [[20261222-181315-gezgin-olustur-geri-al-klavye-a11y-0c56|22.12.2026 · gezgin-olustur-geri-al-klavye-a11y]] · [[20261222-172401-gezgin-geri-al-coklu-secim-b4f3|22.12.2026 · gezgin-geri-al-coklu-secim]] · [[20261222-170108-gezgin-ctrl-surukle-e2e-a2d6|22.12.2026 · gezgin-ctrl-surukle-e2e]]
+- **Son devir notları:** [[20261222-183930-gezgin-ozellikler-kopyala-9e11|22.12.2026 · gezgin-ozellikler-kopyala]] · [[20261222-181315-gezgin-olustur-geri-al-klavye-a11y-0c56|22.12.2026 · gezgin-olustur-geri-al-klavye-a11y]] · [[20261222-172401-gezgin-geri-al-coklu-secim-b4f3|22.12.2026 · gezgin-geri-al-coklu-secim]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] · [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi p…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` kanalı]] · [[karar-2026-12#06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı|06.12.2026 — Electron modülleri `electron/<konu>/` altı…]] · [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
 - **Son sürümler (tahmini):** [[v1.19.10]] · [[v1.19.0]] · [[v1.6.0]]
 - **Harita:** [[MAP]]
