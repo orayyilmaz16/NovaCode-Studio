@@ -69,6 +69,9 @@ Bağlam menüsü **Çoğalt**: `duplicateName` (`fileTreeUtils.ts`, saf, büyük
 ## Çalışma alanı açma kancası ve Kopyala/Kes/Yapıştır (22.12.2026)
 Klasör iletişim kutusu, WSL, son açılanlar ve önizleme/geri alma/uygulama mantığı `src/services/useWorkspaceOpen.ts` kancasına taşındı (davranış aynı; sonradan tanımlanan `refreshGitStatus` ve `handleOpenFilesViaInput` işlev olarak geçer). Gezgin bağlam menüsü ve Ctrl+C/X/V: **Kopyala/Kes/Yapıştır** uygulama içi panoyla çalışır (sistem panosuna yazılmaz): kopya yapıştırınca `copyItem` ile çoğalır (ad çakışırsa "copy"), kes yapıştırınca `onMove` ile taşınır; aynı klasöre kesip yapıştırmak bir şey yapmaz; filtre kutusunda tuşlar normal metin işlemi olarak kalır.
 
+## Ctrl+sürükle kopyalama (22.12.2026)
+Sürükle-bırakta Ctrl (macOS'ta Option/Alt) basılıysa taşıma yerine kopyalanır (`dropEffect: copy`, `effectAllowed: copyMove`); kopya aynı klasöre bırakılırsa çoğaltır, klasör kendi içine bırakılamaz. Kopya `onPaste(item, 'copy', hedef)` yolunu kullanır, yeni IPC yok. Gerçek arayüz sınaması: `e2e:live` `explorer` senaryosu.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -77,7 +80,7 @@ Klasör iletişim kutusu, WSL, son açılanlar ve önizleme/geri alma/uygulama m
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`
 - **İzlediği kod:** `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Son devir notları:** [[20261222-163436-calisma-alani-kancasi-kopyala-yapistir-e455|22.12.2026 · calisma-alani-kancasi-kopyala-yapistir]] · [[20261222-162553-dosya-islemleri-kancasi-cogalt-db40|22.12.2026 · dosya-islemleri-kancasi-cogalt]]
+- **Son devir notları:** [[20261222-170108-gezgin-ctrl-surukle-e2e-a2d6|22.12.2026 · gezgin-ctrl-surukle-e2e]] · [[20261222-163436-calisma-alani-kancasi-kopyala-yapistir-e455|22.12.2026 · calisma-alani-kancasi-kopyala-yapistir]] · [[20261222-162553-dosya-islemleri-kancasi-cogalt-db40|22.12.2026 · dosya-islemleri-kancasi-cogalt]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi p…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` kanalı]] · [[karar-2026-12#06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı|06.12.2026 — Electron modülleri `electron/<konu>/` altı…]] · [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]] · [[karar-2026-12#06.12.2026 — Gezgin gizli klasörleri gösterir; kasada her şey görünür (kurucu isteği)|06.12.2026 — Gezgin gizli klasörleri gösterir; kasada h…]]
 - **Son sürümler (tahmini):** [[v1.19.10]] · [[v1.19.0]] · [[v1.6.0]]
 - **Harita:** [[MAP]]

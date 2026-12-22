@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 22.12.2026: Ctrl+sürükle kopyalama ve e2e:live explorer senaryosu (menü Kopyala/Kes/Yapıştır/Çoğalt, sürükle-bırak; tam yola göre seçim). Açık: yok. <!-- alan: explorer -->
 - 22.12.2026: useWorkspaceOpen.ts (App.tsx 2283 → 2177) ve gezgin Kopyala/Kes/Yapıştır (Ctrl+C/X/V, uygulama içi pano). Açık: yok (App.tsx'te kalan gövde isteğe bağlı: kaydetme/handleSaveFile ve sekme kapatma dilimi). <!-- alan: explorer -->
 - 22.12.2026: useFileOperations.ts (App.tsx 2369 → ~2290), gezgin Çoğalt (fs:copyItem, duplicateName, 8 dil, testler). Açık: yok (kapandı 22.12.2026: app-panel-boyutlari-prepush; panel bayrakları ve dosya işlemleri taşındı). İsteğe bağlı sonraki dilim: çalışma alanı açma ve kaydetme gövdesi. <!-- alan: explorer -->
 - 22.12.2026: e2e:live Ctrl+S dalgalanmasının nedeni örtülü pencerenin çizilmemesiydi (editör metni boş); çizim bayrakları eklendi, 2 ardışık koşu 29/29. Açık: yok. <!-- alan: testing -->
@@ -164,5 +165,4 @@ Kurallar:
 - 22.12.2026: mcp-sidebar testi ActivityBar.tsx'i de okuyacak şekilde güncellendi (etkinlik çubuğu taşındı). Açık: yok. <!-- alan: testing -->
 - 22.12.2026: şablonlar, tuval gezintisi/kenar renkleri, grafik görünümleri ve ActivityBar.tsx (App.tsx 2476 → 2416). Açık: yok (build, smoke:ui 0 bulgu, e2e:live 29/29). <!-- alan: obsidian -->
 - 22.12.2026: obsidian.md 17,7 → 9,8 KB (tarihli bölümler details/obsidian-gorunum-ve-dogrulama.md); PR şablonu 3 aksiyon ve CONTRIBUTING'ten bağlandı (sağlık skoru 100/100 hedefi); 4 bayat açık iş kapatıldı. Otopilot overrides önerisi, açılış bütçesi ve taslak geri yükleme testinin zaten var olduğu doğrulandı. Açık: yok. <!-- alan: obsidian -->
-- 22.12.2026: e2e:live Kaynak Denetimi senaryosu GitHub girişi gerektirdiğinden kaldırıldı (bir an main'e girmişti, tam koşuyu kırıyordu). Açık: yok. <!-- alan: qa-automation -->
 <!-- durum:end -->

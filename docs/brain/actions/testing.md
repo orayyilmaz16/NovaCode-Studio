@@ -61,6 +61,9 @@ Tarihli denetim düzeltmeleri, Test sekmesi, #168 ana süreç modülleri, render
 ## Örtülü pencere ve e2e dalgalanması (22.12.2026)
 `e2e:live` Ctrl+S denetimi iki kez tek seferlik kırıldı: teşhis çıktısında editör metni boştu, çünkü Chromium başka pencerenin altında kalan pencereyi çizmeyi durduruyordu. `e2e-live.cjs` ve `obsidian-live.mjs` artık çizimi sürdüren bayraklarla açılır; ardışık koşular temiz. Yeni bir canlı doğrulama betiği yazılırsa aynı bayraklar eklenir.
 
+## e2e: gezgin panosu senaryosu (22.12.2026)
+`E2E_ONLY=explorer` senaryosu gerçek uygulamada sağ tık menüsünden Kopyala/Kes/Yapıştır/Çoğalt'ı ve Ctrl'lu/Ctrl'suz sürükle-bırakı dener (dosya sistemi sonuçları doğrulanır). Ağaç öğeleri **tam yola** (`title` özniteliği) göre seçilir: açılan klasörün içindeki aynı adlı dosya yanlış öğeyi hedefleyip yanlış pozitif verebilir (ilk taslakta olan buydu). `E2E_DEBUG=1` sayfa konsolunu çıktıya yansıtır. Sayfada çalışan kodlara yol/etiket gibi değerler **koda gömülmez**: `app.call(fn, ...args)` ile değer olarak geçer (CodeQL `js/bad-code-sanitization` ilk taslakta `JSON.stringify` gömmesini yakaladı, düzeltildi; susturulmadı).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

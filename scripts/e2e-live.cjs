@@ -105,8 +105,9 @@ async function launch(recent = []) {
     if (!pos) return false; await realClick(pos.x, pos.y); return true;
   };
   const key = async (k, mods = 0, code = k) => { for (const type of ['rawKeyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, modifiers: mods, key: k, code, windowsVirtualKeyCode: k.length === 1 ? k.toUpperCase().charCodeAt(0) : 13 }); };
+  ws.on('message', (m) => { const d = JSON.parse(m); if (d.method === 'Runtime.consoleAPICalled' && process.env.E2E_DEBUG) console.log('  [konsol]', d.params.args.map((x) => x.value ?? x.description).join(' ').slice(0, 300)); });
   await send('Page.enable'); await send('Runtime.enable'); await send('DOM.enable');
-  return { send, ev, click, clickContaining, key, profile, close: async () => { try { ws.close(); } catch { /* kapalı */ } await close(); } };
+  return { send, ev, call, click, clickContaining, key, profile, close: async () => { try { ws.close(); } catch { /* kapalı */ } await close(); } };
 }
 
 async function markdownExport() {
@@ -176,6 +177,67 @@ async function searchAndSave() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
+async function explorerClipboard() {
+  console.log('\n== Gezgin: Kopyala, Kes, Yapıştır, Çoğalt, Ctrl+sürükle ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-ws-'));
+  fs.writeFileSync(path.join(wsDir, 'a.txt'), 'AAA');
+  fs.writeFileSync(path.join(wsDir, 'b.txt'), 'BBB');
+  fs.writeFileSync(path.join(wsDir, 'c.txt'), 'CCC');
+  fs.mkdirSync(path.join(wsDir, 'sub'));
+  const app = await launch([wsDir]);
+  const at = (...p) => path.join(wsDir, ...p);
+  /** Ağaç öğesine (ad tam eşleşir) GERÇEK sağ tık atar; menüde etiketi seçer. */
+  const rightClickPick = async (name, label) => {
+    const pos = await app.call(`function (pth) { const e = [...document.querySelectorAll('[role=treeitem]')].find((x) => x.getAttribute('title') === pth); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + Math.min(r.width / 2, 60)), y: Math.round(r.y + r.height / 2) }; }`, at(name));
+    if (!pos) return false;
+    for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'right', buttons: 2, clickCount: 1 });
+    await sleep(400);
+    const mi = await app.call(`function (label) { const e = [...document.querySelectorAll('[role=menuitem]')].find((x) => (x.innerText || '').split('\\n')[0].trim() === label); if (!e || e.getAttribute('aria-disabled') === 'true') return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; }`, label);
+    if (!mi) return false;
+    for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: mi.x, y: mi.y, button: 'left', buttons: 1, clickCount: 1 });
+    await sleep(600);
+    return true;
+  };
+  try {
+    await sleep(4000);
+    await app.click(path.basename(wsDir)); await sleep(2500);
+    ok(await dismissTrust(app), 'güven penceresi kısıtlı modla kapatıldı (kalıcı güven verilmedi)');
+    ok(await waitFor(() => app.ev(`!![...document.querySelectorAll('[role=treeitem]')].find((x) => (x.innerText || '').trim().startsWith('sub'))`), 8000), 'gezgin ağacı çizildi');
+
+    ok(await rightClickPick('a.txt', 'Kopyala') && await rightClickPick('sub', 'Yapıştır'), 'a.txt kopyalanıp sub\'a yapıştırıldı (menü)');
+    ok(await waitFor(() => fs.existsSync(at('sub', 'a.txt')), 6000) && fs.readFileSync(at('sub', 'a.txt'), 'utf8') === 'AAA' && fs.existsSync(at('a.txt')), 'kopya sub/a.txt oluştu, özgün yerinde');
+
+    ok(await rightClickPick('b.txt', 'Kes') && await rightClickPick('sub', 'Yapıştır'), 'b.txt kesilip sub\'a yapıştırıldı (menü)');
+    ok(await waitFor(() => fs.existsSync(at('sub', 'b.txt')) && !fs.existsSync(at('b.txt')), 6000) && fs.readFileSync(at('sub', 'b.txt'), 'utf8') === 'BBB', 'kesilen b.txt sub/b.txt olarak taşındı');
+
+    ok(await rightClickPick('a.txt', 'Çoğalt'), 'a.txt çoğaltıldı (menü)');
+    ok(await waitFor(() => fs.existsSync(at('a copy.txt')), 6000) && fs.readFileSync(at('a copy.txt'), 'utf8') === 'AAA', '"a copy.txt" oluştu');
+
+    // Ctrl basılı sürükle-bırak: sub içinde a.txt zaten var, kopya "a copy.txt" adıyla gelir; özgün kök dosya yerinde kalır
+    const dragTo = (srcPath, dstPath, copy) => app.call(`function (srcPath, dstPath, copy) {
+      const items = [...document.querySelectorAll('[role=treeitem]')];
+      const byPath = (pth) => items.find((x) => x.getAttribute('title') === pth);
+      const src = byPath(srcPath); const dst = byPath(dstPath);
+      if (!src || !dst) return false;
+      const dt = new DataTransfer();
+      const o = { bubbles: true, cancelable: true, dataTransfer: dt, ctrlKey: copy };
+      src.dispatchEvent(new DragEvent('dragstart', o));
+      dst.dispatchEvent(new DragEvent('dragover', o));
+      dst.dispatchEvent(new DragEvent('drop', o));
+      src.dispatchEvent(new DragEvent('dragend', o));
+      return true;
+    }`, srcPath, dstPath, copy);
+    const drag = await dragTo(at('a.txt'), at('sub'), true);
+    ok(drag === true, 'Ctrl basılı sürükle-bırak olayları gönderildi');
+    ok(await waitFor(() => fs.existsSync(at('sub', 'a copy.txt')), 6000) && fs.existsSync(at('a.txt')), 'Ctrl+sürükle kopyaladı (taşımadı): sub/a copy.txt var, kök a.txt yerinde');
+
+    // Ctrl olmadan sürükle-bırak taşır
+    const move = await dragTo(at('c.txt'), at('sub'), false);
+    ok(move === true, 'Ctrl\'suz sürükle-bırak olayları gönderildi');
+    ok(await waitFor(() => fs.existsSync(at('sub', 'c.txt')) && !fs.existsSync(at('c.txt')), 6000) && fs.readFileSync(at('sub', 'c.txt'), 'utf8') === 'CCC', 'Ctrl\'suz sürükle taşıdı: sub/c.txt var, kökteki c.txt yok');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
+}
+
 async function snippets() {
   console.log('\n== Snippet içe/dışa aktarma ==');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-sn-'));
@@ -219,8 +281,8 @@ async function snippets() {
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error('127.0.0.1:5173 dolu (geliştirme sunucusu açık olabilir); kapatıp yeniden dene'); process.exit(1); });
-  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); }
+  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

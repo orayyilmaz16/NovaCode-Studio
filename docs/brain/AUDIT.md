@@ -82,10 +82,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 98/100** (ceza: yaklaşan boyut −2)
+- **Kasa sağlık skoru: 96/100** (ceza: yaklaşan boyut −4)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/performance|performance]] 16 KB
+- Yaklaşan (≥ 16 KB): [[actions/performance|performance]] 16 KB, [[actions/testing|testing]] 16 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
@@ -96,5 +96,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2180, `src/i18n/uiTextTheme.ts` 1464, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/FileTree.tsx` 1063, `src/components/AIAssistant.tsx` 968
-- Üretim paketi (dist varsa): toplam JS 9606 KB; en büyük: index-CTPLlDsM.js 363 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-N7MQ4Gvz.js 316 KB, babel-1v-hkW-n.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2180, `src/i18n/uiTextTheme.ts` 1464, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/FileTree.tsx` 1066, `src/components/AIAssistant.tsx` 968
+- Üretim paketi (dist varsa): toplam JS 9606 KB; en büyük: index-CLLpWqvV.js 363 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-N7MQ4Gvz.js 316 KB, babel-1v-hkW-n.js 312 KB

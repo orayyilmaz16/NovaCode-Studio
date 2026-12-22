@@ -454,11 +454,12 @@ export const FileTree: React.FC<FileTreeProps> = ({
     return np.toLowerCase() === nr.toLowerCase() ? '' : p;
   };
 
-  // ---- Sürükle-bırak taşıma ----
-  const canDrop = (targetDirPath: string) => {
+  // ---- Sürükle-bırak taşıma (Ctrl/Alt basılıysa kopyalama; aynı klasöre bırakınca çoğaltır) ----
+  const wantsCopy = (e: { ctrlKey: boolean; altKey: boolean }) => !!onPaste && (e.ctrlKey || e.altKey);
+  const canDrop = (targetDirPath: string, copy = false) => {
     const src = dragRef.current?.path;
-    if (!src || !onMove || !targetDirPath) return false;
-    if (sameDir(dirOf(src), targetDirPath)) return false; // zaten orada
+    if (!src || !(copy ? onPaste : onMove) || !targetDirPath) return false;
+    if (!copy && sameDir(dirOf(src), targetDirPath)) return false; // zaten orada (kopyada aynı klasör geçerli: çoğaltır)
     const s = src.split('\\').join('/').toLowerCase();
     const d = targetDirPath.split('\\').join('/').toLowerCase();
     return d !== s && !d.startsWith(s + '/'); // klasör kendi içine taşınamaz
@@ -468,11 +469,13 @@ export const FileTree: React.FC<FileTreeProps> = ({
     setDropId(null);
     window.clearTimeout(hoverTimer.current);
   };
-  const dropOn = (targetDirPath: string) => {
-    const src = dragRef.current?.path;
-    const ok = canDrop(targetDirPath);
+  const dropOn = (targetDirPath: string, copy = false) => {
+    const item = dragRef.current;
+    const ok = canDrop(targetDirPath, copy);
     endDrag();
-    if (ok && src && onMove) onMove(src, targetDirPath);
+    if (!ok || !item?.path) return;
+    if (copy) onPaste?.(item, 'copy', targetDirPath);
+    else onMove?.(item.path, targetDirPath);
   };
 
   // ---- Bağlam menüsü ----
@@ -682,15 +685,15 @@ ${t('expIgnoredTip')}` : item.path}
               draggable={!!item.path && !!onMove}
               onDragStart={(e) => {
                 dragRef.current = item;
-                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.effectAllowed = onPaste ? 'copyMove' : 'move';
                 e.dataTransfer.setData('text/plain', item.path ?? item.name);
               }}
               onDragEnd={endDrag}
               onDragOver={(e) => {
-                if (!isFolder || !item.path || !canDrop(item.path)) return;
+                if (!isFolder || !item.path || !canDrop(item.path, wantsCopy(e))) return;
                 e.preventDefault();
                 e.stopPropagation();
-                e.dataTransfer.dropEffect = 'move';
+                e.dataTransfer.dropEffect = wantsCopy(e) ? 'copy' : 'move';
                 if (dropId !== item.id) {
                   setDropId(item.id);
                   window.clearTimeout(hoverTimer.current);
@@ -703,7 +706,7 @@ ${t('expIgnoredTip')}` : item.path}
                 if (!isFolder || !item.path) return;
                 e.preventDefault();
                 e.stopPropagation();
-                dropOn(item.path);
+                dropOn(item.path, wantsCopy(e));
               }}
               onClick={() => {
                 setFocusedId(item.id);
@@ -850,9 +853,9 @@ ${t('expIgnoredTip')}` : item.path}
         }}
         // Boş alana bırakınca kök klasöre taşınır
         onDragOver={(e) => {
-          if (rootPath && canDrop(rootPath)) {
+          if (rootPath && canDrop(rootPath, wantsCopy(e))) {
             e.preventDefault();
-            e.dataTransfer.dropEffect = 'move';
+            e.dataTransfer.dropEffect = wantsCopy(e) ? 'copy' : 'move';
             if (dropId !== '__root') setDropId('__root');
           }
         }}
@@ -860,7 +863,7 @@ ${t('expIgnoredTip')}` : item.path}
         onDrop={(e) => {
           if (rootPath) {
             e.preventDefault();
-            dropOn(rootPath);
+            dropOn(rootPath, wantsCopy(e));
           }
         }}
         className={`group/tree flex-1 min-h-0 overflow-y-auto overflow-x-hidden outline-none pb-3 transition-colors ${dropId === '__root' ? 'bg-indigo-500/10' : ''}`}

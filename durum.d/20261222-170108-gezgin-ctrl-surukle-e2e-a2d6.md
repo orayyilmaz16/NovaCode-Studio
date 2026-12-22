@@ -1,0 +1,1 @@
+- 22.12.2026: Ctrl+sürükle kopyalama ve e2e:live explorer senaryosu (menü Kopyala/Kes/Yapıştır/Çoğalt, sürükle-bırak; tam yola göre seçim). Açık: yok. <!-- alan: explorer -->
