@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 22.12.2026: e2e:live Ctrl+S dalgalanmasının nedeni örtülü pencerenin çizilmemesiydi (editör metni boş); çizim bayrakları eklendi, 2 ardışık koşu 29/29. Açık: yok. <!-- alan: testing -->
 - 22.12.2026: usePanelActions.ts (toggleAgent/AI, tam ekran, Zen, kenar çubuğu seçimi), App.tsx 2416 → 2369, app-size.test.cjs bütçesi. Açık: kalan panel bayrakları ve dosya işlemleri (app-panel-boyutlari-prepush). <!-- alan: performance -->
 - 22.12.2026: canvas testi tuval dosyasını küçük harfe çevirip arıyordu; Windows'ta geçip CI'daki Linux'ta kırıldı. Orijinal adla aranıyor. Ders: dosya varlığı denetimi büyük/küçük harf korunarak yapılır. Açık: yok. <!-- alan: testing -->
 - 22.12.2026: obsidian:live ölçüm penceresi örtülü/arka planda çizimi durduruyordu (h:0, donan ekran görüntüsü); çizim bayrakları eklendi, 28/28 temiz. Açık: yok. <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 22.12.2026: e2e:live Kaynak Denetimi senaryosu GitHub girişi gerektirdiğinden kaldırıldı (bir an main'e girmişti, tam koşuyu kırıyordu). Açık: yok. <!-- alan: qa-automation -->
 - 22.12.2026: App.tsx'ten 5 küçük etki src/services/useShellListeners.ts'e taşındı (davranış birebir). Açık: yok (kapandı 22.12.2026: build, smoke:ui 0 bulgu, e2e:live 29/29; kalan gövde ~2476 satır duruma sıkı bağlı, yeni bölme gerekirse yeni iş). <!-- alan: ui-design -->
 - 22.12.2026: scripts/release-verify.mjs + ci-cd.yml verify-release işi eklendi (sürümü engellemez, başarısızlıkta issue); v1.33.3'ün 8 imzalı dosyası yerelde doğrulandı. Git paneli e2e'si GitHub girişi gerektirdiğinden yapılamadı (eski-00). Açık: yok.<!-- alan: audit -->
-- 22.12.2026: kasa sağlık skoru, .obsidian/types.json, nova-kasa.css eklendi; 16 kabul kaydı by: kurucu oldu. Açık: yok. <!-- alan: obsidian -->
 <!-- durum:end -->
