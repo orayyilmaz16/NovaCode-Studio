@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 12:02 · auto/rapor-merkezi
+<!-- sig:c2NyaXB0cy9zeW5jLW1haW4ubWpzLHNjcmlwdHMv -->
+- Alan: [[actions/merge-conflicts|merge-conflicts]], [[actions/testing|testing]], [[actions/brain-maintenance|brain-maintenance]], [[actions/obsidian|obsidian]]
+- Kod (4): `scripts/sync-main.mjs`, `scripts/tests/sync-main.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`
+- Belge (15): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/merge-conflicts.md`, `docs/brain/actions/obsidian.md`, `docs/brain/actions/search-palette.md` … (+7)
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 11:34 · auto/pano-bases
 <!-- sig:c2NyaXB0cy9vYnNpZGlhbi1saXZlLm1qcyx8LEFH -->
 - Alan: [[actions/obsidian|obsidian]]
@@ -275,17 +282,3 @@
 - Kod (1): `src/components/CustomizationsWindow.tsx`
 - Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
 - Durum: ⚠ eksik belge: README.md
-
-## 10.12.2026 10:43 · auto/20261210-043531
-<!-- sig:c3JjL2NvbXBvbmVudHMvTWNwU2V0dGluZ3MudHN4 -->
-- Alan: [[actions/settings|settings]], [[actions/motion|motion]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
-- Kod (4): `src/components/McpSettings.tsx`, `src/style.css`, `src/components/McpDetail.tsx`, `src/i18n/uiTextMcpDetail.ts`
-- Belge (5): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/motion.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md`
-- Durum: ✓ belgelendi
-
-## 10.12.2026 10:29 · auto/20261210-043531
-<!-- sig:c3JjL3NlcnZpY2VzL2Nvbm5lY3RvckNhdGFsb2cu -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (1): `src/services/connectorCatalog.ts`
-- Belge (3): `AGENT.md`, `CHANGELOG.md`, `docs/brain/actions/mcp.md`
-- Durum: ✓ belgelendi

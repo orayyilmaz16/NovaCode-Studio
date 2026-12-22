@@ -153,6 +153,8 @@ const root = path.join(__dirname, '..', '..');
   W('docs/brain/bases/Aksiyonlar.base', rd('docs/brain/bases/Aksiyonlar.base') + '  - type: cards\n    name: Kartlar\n');
   ok(run().writes.size === 0, 'tuvalin yalnız biçimi değişince ve kullanıcı Bases görünümü ekleyince yeniden yazılmaz');
   ok(!run().writes.has(V.CODE_CANVAS_FILE), 'kod tuvali: anlam değişmedikçe yeniden yazılmaz');
+  // Rapor merkezi tuvali kayıtlı ve üretici bağlantılı
+  ok('docs/brain/RAPOR.canvas' in V.THEME_CANVASES && V.THEME_CANVASES['docs/brain/RAPOR.canvas'][0] === 'buildReportCanvas', 'RAPOR tuvali kayıtlı');
   // Pano ve çok görünümlü Kasa.base
   const pano = rd(V.PANO_FILE);
   ok(/^!\[\[Kasa\.base\]\]$/m.test(pano) && /^!\[\[Aksiyonlar\.base\]\]$/m.test(pano) && /\[\[BRAIN\]\]/.test(pano) && /\[\[MAP\]\]/.test(pano), 'PANO: Bases tabloları gömülü, ajan okuma sırası BRAIN/MAP bağlı');

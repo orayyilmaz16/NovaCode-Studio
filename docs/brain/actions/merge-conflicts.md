@@ -53,7 +53,7 @@ Devir notları da aynı şekilde `durum.d/` parçalarındadır ([[doc-sync]]); `
 - Test: `node scripts/tests/sync-main.test.cjs` (ayrıştırma, strateji, CHANGELOG, geçici depoda gerçek birleştirme).
 
 ## Üretilen dosyalar (22.12.2026)
-`PANO.md`, `TEST.canvas` ve `IPC.canvas` çakışmada "theirs" alınır ve `npm run brain` ile yeniden üretilir (`sync-main.mjs`); elle birleştirilmez.
+`PANO.md`, `TEST.canvas`, `IPC.canvas` ve `RAPOR.canvas` çakışmada "theirs" alınır ve `npm run brain` ile yeniden üretilir (`sync-main.mjs`); elle birleştirilmez.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
