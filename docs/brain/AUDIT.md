@@ -24,7 +24,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 2098 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2051 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1464 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:112` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -96,5 +96,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2098, `src/i18n/uiTextTheme.ts` 1464, `src/components/FileTree.tsx` 1162, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/AIAssistant.tsx` 968
-- Üretim paketi (dist varsa): toplam JS 9612 KB; en büyük: index-C7SliswZ.js 368 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-B0qLocof.js 316 KB, babel-1v-hkW-n.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2051, `src/i18n/uiTextTheme.ts` 1464, `src/components/FileTree.tsx` 1162, `src/components/GitPanel.tsx` 1130, `src/components/SettingsPage.tsx` 1082, `src/components/AIAssistant.tsx` 968
+- Üretim paketi (dist varsa): toplam JS 9612 KB; en büyük: index-Crz2NNOg.js 368 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-B0qLocof.js 316 KB, babel-1v-hkW-n.js 312 KB
