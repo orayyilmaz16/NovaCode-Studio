@@ -17,6 +17,7 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 ## Gezgin
 - Satır içi dosya oluşturma ve yeniden adlandırma
 - Sürükle-bırak ile taşıma
+- **Kopyala / Kes / Yapıştır** (sağ tık ya da Ctrl+C / Ctrl+X / Ctrl+V): uygulama içi panoyla çalışır; kopya yapıştırınca çoğalır, kes yapıştırınca taşınır
 - **Çoğalt** (sağ tık): dosya ya da klasörü aynı yerde "ad copy.uzantı" olarak kopyalar; var olanı ezmez, yalnız yerel çalışma klasörü içinde çalışır
 - Bulanık filtre ve sıralama
 - Yerel **Önerilen** bölümü: sık açılan, birlikte açılan ve Git'te değişen dosyalar (veri cihazdan çıkmaz)

@@ -85,6 +85,9 @@ Tam ekran, yoğunluk özniteliği, Zen kısayolları (Ctrl+K Z, Esc Esc), yerel 
 ## Gezgin bağlam menüsü: Çoğalt (22.12.2026)
 Yeni satır `CopyPlus` simgesiyle Yeniden adlandır ile Sil arasında; mevcut menü stili, ek renk/gölge yok. Ayrıntı: explorer.
 
+## Gezgin menüsü: Kopyala, Kes, Yapıştır (22.12.2026)
+Bağlam menüsüne `Copy`, `Scissors`, `ClipboardPaste` simgeli üç satır (Ctrl+C/X/V kısayol etiketiyle) Yeniden adlandır'ın üstüne eklendi; boş alan menüsünde yalnız Yapıştır. Mevcut menü stili, ek renk/gölge yok. Çalışma alanı açma mantığı `useWorkspaceOpen.ts`'e taşındı (App.tsx ~2179 satır). Ayrıntı: explorer.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

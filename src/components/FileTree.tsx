@@ -23,6 +23,8 @@ import {
   History,
   House,
   CopyPlus,
+  Scissors,
+  ClipboardPaste,
 } from 'lucide-react';
 import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
@@ -56,6 +58,7 @@ export interface FileTreeProps {
   onCreate: (name: string, isFolder: boolean, parentDir?: string) => void;
   onRename: (item: FileItem, newName: string) => void;
   onDuplicate?: (item: FileItem) => void;
+  onPaste?: (item: FileItem, mode: 'copy' | 'cut', targetDir: string) => void;
   /** Sürükle-bırak: mutlak kaynak yolu çalışma klasörü içindeki hedef klasöre taşınır. */
   onMove?: (srcPath: string, targetDir: string) => void;
   onDelete: (id: string) => void;
@@ -172,6 +175,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   onCreate,
   onRename,
   onDuplicate,
+  onPaste,
   onMove,
   onDelete,
   onRefresh,
@@ -379,6 +383,14 @@ export const FileTree: React.FC<FileTreeProps> = ({
     return () => window.clearTimeout(id);
   }, [activeFileId, autoReveal]);
 
+  // Kopyala/Kes/Yapıştır: uygulama içi pano (sistem panosuna yazılmaz); kesme yapıştırınca taşır, kopya yapıştırınca çoğaltır
+  const [clip, setClip] = useState<{ item: FileItem; mode: 'copy' | 'cut' } | null>(null);
+  const pasteInto = (dir: string) => {
+    if (!clip || !onPaste || !dir) return;
+    onPaste(clip.item, clip.mode, dir);
+    if (clip.mode === 'cut') setClip(null);
+  };
+
   // Yeni öğe nereye eklenecek: odaktaki klasör, odaktaki dosyanın klasörü ya da kök
   const targetDir = (item?: FileItem | null): string => {
     const base = item ?? findById(focusedId);
@@ -471,13 +483,16 @@ export const FileTree: React.FC<FileTreeProps> = ({
       { label: t('expNewFolder'), icon: <FolderPlus size={13} />, onClick: () => startCreate(true, item) }
     ];
     if (!item) {
-      return [...base, { separator: true }, { label: t('expRefresh'), icon: <RefreshCw size={13} />, onClick: onRefresh }, { label: t('expCollapseAll'), icon: <ListCollapse size={13} />, onClick: collapseAll }];
+      return [...base, { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(rootPath ?? '') }, { separator: true }, { label: t('expRefresh'), icon: <RefreshCw size={13} />, onClick: onRefresh }, { label: t('expCollapseAll'), icon: <ListCollapse size={13} />, onClick: collapseAll }];
     }
     const dir = dirForTerminal(item);
     return [
       ...base,
       { separator: true },
       { label: t('expRename'), icon: <Pencil size={13} />, shortcut: 'F2', onClick: () => startRename(item) },
+      { label: t('expCopy'), icon: <Copy size={13} />, shortcut: 'Ctrl+C', disabled: !item.path, onClick: () => setClip({ item, mode: 'copy' }) },
+      { label: t('expCut'), icon: <Scissors size={13} />, shortcut: 'Ctrl+X', disabled: !item.path, onClick: () => setClip({ item, mode: 'cut' }) },
+      { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(targetDir(item)) },
       { label: t('expDuplicate'), icon: <CopyPlus size={13} />, disabled: !item.path || !onDuplicate, onClick: () => onDuplicate?.(item) },
       { label: t('expDelete'), icon: <Trash2 size={13} />, shortcut: 'Del', danger: true, onClick: () => askDelete(item) },
       { separator: true },
@@ -528,6 +543,13 @@ export const FileTree: React.FC<FileTreeProps> = ({
     }
     const idx = visible.findIndex((r) => r.node.item.id === focusedId);
     const cur = idx >= 0 ? visible[idx] : null;
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && ['c', 'x', 'v'].includes(e.key.toLowerCase())) {
+      if ((e.target as HTMLElement).closest?.('input, textarea')) return; // filtre kutusunda normal metin kopyala/yapıştır çalışır
+      const k = e.key.toLowerCase();
+      if (k === 'v') { if (clip) { e.preventDefault(); pasteInto(targetDir(cur?.node.item)); } return; }
+      if (cur?.node.item.path) { e.preventDefault(); setClip({ item: cur.node.item, mode: k === 'x' ? 'cut' : 'copy' }); }
+      return;
+    }
     const focus = (i: number) => {
       const r = visible[Math.max(0, Math.min(visible.length - 1, i))];
       if (r) setFocusedId(r.node.item.id);

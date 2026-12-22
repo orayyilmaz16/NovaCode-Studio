@@ -69,7 +69,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     }
 
     // --- bağlantı (App.tsx / LandingPage.tsx)
-    const app = read('src/App.tsx') + '\n' + read('src/services/usePanelActions.ts'); // panel eylemleri usePanelActions.ts'te (22.12.2026)
+    const app = read('src/App.tsx') + '\n' + read('src/services/usePanelActions.ts') + '\n' + read('src/services/useWorkspaceOpen.ts'); // panel eylemleri usePanelActions.ts, çalışma alanı açma useWorkspaceOpen.ts'te (22.12.2026)
     const block = (app.match(/const runHabit = [\s\S]*?\n  };/) || [''])[0];
     ok(block.length > 0, 'App: runHabit tanımlı');
     for (const a of H.SUGGESTABLE) ok(new RegExp(`case '${a}'`).test(block), `App: runHabit '${a}' eylemini karşılıyor`);

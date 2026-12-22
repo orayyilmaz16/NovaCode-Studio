@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 19:35 · auto/calisma-alani-kancasi
+<!-- sig:c2NyaXB0cy90ZXN0cy9hcHAtc2l6ZS50ZXN0LmNq -->
+- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/explorer|explorer]], [[actions/i18n|i18n]]
+- Kod (9): `scripts/tests/app-size.test.cjs`, `scripts/tests/environments.test.cjs`, `scripts/tests/file-tree-utils.test.cjs`, `scripts/tests/smart-welcome.test.cjs`, `src/App.tsx`, `src/components/FileTree.tsx`, `src/i18n/uiText.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts`
+- Belge (17): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/agent-board.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/performance.md`, `docs/brain/actions/remote-ssh.md` … (+9)
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 19:26 · auto/dosya-islemleri-kancasi
 <!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/explorer|explorer]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/audit|audit]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
 - Kod (3): `scripts/audit-scan.mjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`
 - Belge (7): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/obsidian.md`, `durum.d/README.md`, `changelog.d/20261212-094027-kasa-saglik-0811.md`, `durum.d/20261212-094026-kasa-saglik-cebd.md`
-- Durum: ✓ belgelendi
-
-## 12.12.2026 12:35 · auto/20261211-084744
-<!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy9k -->
-- Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
-- Kod (6): `scripts/doc-sync.mjs`, `scripts/durum-add.mjs`, `scripts/tests/obsidian.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`, `scripts/vault.mjs`
-- Belge (60): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/BRAIN.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/analytics.md` … (+52)
 - Durum: ✓ belgelendi

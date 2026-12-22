@@ -117,20 +117,19 @@ export function useFileOperations(d: FileOperationsDeps) {
     setFiles((prev) => deleteRecursive(prev));
     closeTabsNow([id], false);
   };
-  /** Çoğalt: öğeyi aynı klasörde "ad copy.uzantı" olarak kopyalar, ağacı yeniler ve (dosyaysa) yeni kopyayı açar. */
-  const handleDuplicate = async (item: FileItem) => {
+  /** Öğeyi verilen klasöre kopyalar (ad çakışırsa "ad copy.uzantı"), ağacı yeniler ve dosyaysa yeni kopyayı açar. */
+  const copyInto = async (item: FileItem, parent: string) => {
     const api = window.electronAPI;
     if (!item.path || !api?.copyItem) return;
-    const sep = item.path.includes('\\') ? '\\' : '/';
-    const cut = item.path.lastIndexOf(sep);
-    const parent = item.path.slice(0, cut);
+    const sep = (parent.includes('\\') || item.path.includes('\\')) ? '\\' : '/';
     try {
       const siblings = (await api.readDirectory(parent)).map((x) => x.name);
       const isFolder = item.type === 'folder';
-      const dest = `${parent}${sep}${duplicateName(item.name, siblings, isFolder)}`;
+      const name = siblings.some((n) => n.toLowerCase() === item.name.toLowerCase()) ? duplicateName(item.name, siblings, isFolder) : item.name;
+      const dest = `${parent.replace(/[\\/]+$/, '')}${sep}${name}`;
       const res = await api.copyItem(item.path, dest);
       if (!res.success) { addLog('error', t('expDuplicateFail').replace('{e}', res.error ?? item.name)); return; }
-      addLog('info', t('expDuplicateDone').replace('{n}', dest.slice(cut + 1)));
+      addLog('info', t('expDuplicateDone').replace('{n}', name));
       await refreshTree();
       if (!isFolder) {
         const created = getAllFiles(await api.readDirectory(currentRootPath ?? parent)).find((f) => f.path === dest);
@@ -141,5 +140,24 @@ export function useFileOperations(d: FileOperationsDeps) {
     }
   };
 
-  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate };
+  /** Çoğalt: öğeyi aynı klasörde kopyalar. */
+  const handleDuplicate = async (item: FileItem) => {
+    if (!item.path) return;
+    const cut = Math.max(item.path.lastIndexOf('/'), item.path.lastIndexOf('\\'));
+    await copyInto(item, item.path.slice(0, cut));
+  };
+
+  /** Yapıştır: kopyalanan öğeyi hedef klasöre kopyalar, kesilen öğeyi taşır (aynı klasöre kesip yapıştırmak bir şey yapmaz). */
+  const handlePaste = async (src: FileItem, mode: 'copy' | 'cut', targetDir: string) => {
+    if (!src.path || !targetDir) return;
+    if (mode === 'cut') {
+      const cut = Math.max(src.path.lastIndexOf('/'), src.path.lastIndexOf('\\'));
+      if (normPath(src.path.slice(0, cut)) === normPath(targetDir)) return;
+      await handleMove(src.path, targetDir);
+      return;
+    }
+    await copyInto(src, targetDir);
+  };
+
+  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste };
 }
