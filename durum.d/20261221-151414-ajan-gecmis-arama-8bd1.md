@@ -1,1 +1,0 @@
-- 21.12.2026: Ajan geçmişine arama eklendi (historyFilter.ts + test). Ayrıca iyileştirme listesi ölçülüp elendi: sözlük bölme, bağlam göstergesi, KOD-HARITASI bölme, IPC daraltma yapılmadı (DECISIONS 21.12.2026). <!-- alan: agent-board -->

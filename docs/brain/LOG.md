@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 22.12.2026 12:59 · auto/app-bolme-oturum
+<!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsfCxkb2NzL2Jy -->
+- Alan: [[actions/qa-automation|qa-automation]]
+- Kod (1): `scripts/e2e-live.cjs`
+- Belge (4): `docs/brain/DECISIONS.md`, `docs/brain/actions/qa-automation.md`, `durum.d/20261221-151414-ajan-gecmis-arama-8bd1.md`, `durum.d/20261222-095912-e2e-git-senaryosu-geri-alindi-8cbe.md`
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 12:56 · auto/app-bolme-oturum
 <!-- sig:c3JjL0FwcC50c3gsc3JjL3NlcnZpY2VzL3VzZVNo -->
 - Alan: [[actions/ui-design|ui-design]], [[actions/performance|performance]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (1): `electron/mcp/mcp-oauth.cjs`
 - Belge (3): `docs/brain/actions/mcp.md`, `changelog.d/20261211-044415-mcp-oturum-kalici-c295.md`, `durum.d/20261211-044420-mcp-oturum-14a5.md`
-- Durum: ✓ belgelendi
-
-## 11.12.2026 01:35 · auto/20261210-222640
-<!-- sig:c2NyaXB0cy9jaGVjay12ZXJzaW9uLm1qcyxzY3Jp -->
-- Alan: [[actions/versioning|versioning]], [[actions/brain-maintenance|brain-maintenance]], [[actions/ui-design|ui-design]], [[actions/ci-cd|ci-cd]], [[actions/testing|testing]]
-- Kod (8): `scripts/check-version.mjs`, `scripts/doc-sync.mjs`, `scripts/release.mjs`, `scripts/sync-main.mjs`, `.github/workflows/pr-conflict.yml`, `scripts/changelog-add.mjs`, `scripts/changelog-lib.mjs`, `scripts/tests/changelog-fragments.test.cjs`
-- Belge (6): `AGENT.md`, `CLAUDE.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/merge-conflicts.md`, `docs/brain/actions/versioning.md`, `changelog.d/README.md`
 - Durum: ✓ belgelendi

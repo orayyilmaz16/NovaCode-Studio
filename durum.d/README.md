@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261222-095912-e2e-git-senaryosu-geri-alindi-8cbe|22.12.2026 · e2e-git-senaryosu-geri-alindi]] → [[qa-automation]]
 - [[20261222-095558-app-bolme-kabuk-dinleyicileri-9bb9|22.12.2026 · app-bolme-kabuk-dinleyicileri]] → [[ui-design]]
 - [[20261222-093416-yayin-imza-git-e2e-a665|22.12.2026 · yayin-imza-git-e2e]] → [[docs/brain/actions/audit|audit]]
 - [[20261222-091444-saglik-skoru-sema-137b|22.12.2026 · saglik-skoru-sema]] → [[obsidian]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261221-154033-md-html-aktar-7187|21.12.2026 · md-html-aktar]] → [[preview]]
 - [[20261221-152423-sbom-betigi-ce12|21.12.2026 · sbom-betigi]] → [[docs/brain/actions/audit|audit]]
 - [[20261221-151921-coklu-imlec-linked-d84f|21.12.2026 · coklu-imlec-linked]] → [[settings]]
-- [[20261221-151414-ajan-gecmis-arama-8bd1|21.12.2026 · ajan-gecmis-arama]] → [[agent-board]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]
 - [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]] → [[doc-sync]]
