@@ -1,9 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Terminal as XTerm } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
 import { attachPty } from '../services/ptyBus';
 import { pickCommandLine } from '../services/terminalMenu';
+import { TerminalSearchBar } from './TerminalSearchBar';
+import type { FindMatch } from '../services/terminalSearch';
 
 // Gerçek terminal görünümü (xterm.js). Gecikmeli yüklenir (ayrı paket parçası); oturumu Terminal.tsx başlatır, burası yalnız çizer ve girdiyi iletir.
 // Renkler uygulamanın --ansi-N değişkenlerinden okunur (koyu/açık tema uyumlu); sabit hex yok.
@@ -14,6 +16,8 @@ export interface PtyHandle {
   /** Önceki/sonraki komutun satırına kaydırır; sonraki yoksa en alta iner. Kaydırma yapıldıysa true. */
   scrollToCommand: (dir: 'prev' | 'next') => boolean;
   getSelection: () => string;
+  /** Çıktıda arama çubuğunu açar (Ctrl+F ile aynı). */
+  openSearch: () => void;
 }
 
 const MAX_MARKS = 500;
@@ -50,6 +54,7 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, fontSize, lineHeight
   const fit = useRef<FitAddon | null>(null);
   const cwdRef = useRef(cwd);
   cwdRef.current = cwd;
+  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     const api = window.electronAPI?.pty;
@@ -85,6 +90,12 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, fontSize, lineHeight
     });
     // Ctrl+↑ / Ctrl+↓ kabuğa gitmez, komutlar arasında gezdirir (kabuk geçmişi için ↑/↓ olduğu gibi çalışır)
     x.attachCustomKeyEventHandler((e) => {
+      // Ctrl+F (⌘+F): çıktıda ara; kabuğa gitmez
+      if (e.type === 'keydown' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        setSearchOpen(true);
+        return false;
+      }
       if (e.type === 'keydown' && e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
         scrollToCommand(e.key === 'ArrowUp' ? 'prev' : 'next');
         return false;
@@ -119,7 +130,7 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, fontSize, lineHeight
     const mo = new MutationObserver(() => { x.options.theme = themeFromCss(); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
 
-    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection() });
+    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true) });
     return () => {
       onReady?.(id, null);
       ro.disconnect(); mo.disconnect(); link.dispose(); dData.dispose(); dResize.dispose(); detach();
@@ -146,7 +157,29 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, fontSize, lineHeight
     return () => window.clearTimeout(tm);
   }, [active]);
 
-  return <div ref={host} dir="ltr" className={`${active ? 'absolute inset-0 animate-editor-in' : 'hidden'} px-2 py-1`} data-pty="" />;
+  // Arama: tampondaki tüm satırlar okunur (kaydırma dahil); sonuç xterm seçimiyle gösterilir
+  const collect = useCallback(() => {
+    const b = term.current?.buffer.active;
+    const lines: string[] = [];
+    if (b) for (let i = 0; i < b.length; i++) lines.push(b.getLine(i)?.translateToString(true) ?? '');
+    return { lines, top: b?.viewportY ?? 0 };
+  }, []);
+  const reveal = useCallback((m: FindMatch | null) => {
+    const x = term.current;
+    if (!x) return;
+    if (!m) { x.clearSelection(); return; }
+    x.select(m.col, m.line, m.len);
+    const top = x.buffer.active.viewportY;
+    if (m.line < top || m.line >= top + x.rows) x.scrollToLine(Math.max(0, m.line - Math.floor(x.rows / 2)));
+  }, []);
+  const closeSearch = useCallback(() => { setSearchOpen(false); term.current?.clearSelection(); term.current?.focus(); }, []);
+
+  return (
+    <>
+      <div ref={host} dir="ltr" className={`${active ? 'absolute inset-0 animate-editor-in' : 'hidden'} px-2 py-1`} data-pty="" />
+      {active && searchOpen && <TerminalSearchBar collect={collect} reveal={reveal} onClose={closeSearch} />}
+    </>
+  );
 };
 
 export default PtyView;

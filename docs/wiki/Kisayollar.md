@@ -17,6 +17,7 @@ macOS'ta `Ctrl` yerine `⌘` kullanılır. Hepsini Ayarlar → Kısayollar'dan d
 | Tamamlamayı elle tetikle | `Alt+\` |
 | Commit | `Ctrl+Enter` (commit kutusunda) |
 | Terminalde yol/bağlantı aç | `Ctrl+Tık` |
+| Terminal çıktısında ara | `Ctrl+F` (terminal odaktayken) |
 
 ## Ayrıca bak
 

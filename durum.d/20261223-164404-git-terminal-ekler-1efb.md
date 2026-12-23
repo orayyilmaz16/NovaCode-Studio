@@ -1,0 +1,1 @@
+- 23.12.2026: Dal karşılaştırma (git:compare, git:diffFile base), commit türü menüsü + commit.template (git:commitTemplate) ve terminalde Ctrl+F arama eklendi; metinler src/i18n/uiTextGitExtras.ts. Açık: gerçek Electron'da elle denenmedi (menü odağı, xterm seçim/kaydırma, uzun dal adı düzeni); terminal bölme ve sarılmış satırda arama ayrı iş. <!-- alan: git-github -->

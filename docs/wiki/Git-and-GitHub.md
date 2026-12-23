@@ -52,3 +52,9 @@ The status bar shows who last changed the line under the cursor and when ("Name,
 
 ## File history and stash preview
 Right-click a file in the explorer and choose **Show file history** to list the commits that changed it in the Git panel; click one to open its diff. Click a stash row to see the files inside it and open a file's diff. All data is local git data.
+
+## Branch comparison
+The compare button on the branch row compares two branches (or a remote branch or tag). The panel shows how many commits ahead/behind, the commits in the compared branch that the base lacks, and the files changed since the common ancestor; click a file to open its diff. The swap button flips the direction. Nothing is changed, it is read-only.
+
+## Commit type and template
+The button next to the commit box writes a Conventional Commits type (feat, fix, docs...) at the start of the message or replaces the existing one. "Insert the project's commit template" adds the file set in `commit.template` (only inside the project or your home folder, up to 16 KB). Your own text is never removed.
