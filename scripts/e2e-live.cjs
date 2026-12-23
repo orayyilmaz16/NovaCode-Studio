@@ -201,6 +201,30 @@ async function searchAndSave() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
+async function bigTree() {
+  console.log('\n== Gezgin: büyük klasör (3000 dosya) çizim ölçümü ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-ws-'));
+  fs.mkdirSync(path.join(wsDir, 'big'));
+  for (let i = 0; i < 3000; i++) fs.writeFileSync(path.join(wsDir, 'big', `dosya-${String(i).padStart(4, '0')}.txt`), 'x');
+  const app = await launch([wsDir]);
+  try {
+    await sleep(4000);
+    await app.click(path.basename(wsDir)); await sleep(2500);
+    ok(await dismissTrust(app), 'güven penceresi kısıtlı modla kapatıldı');
+    ok(await waitFor(() => app.ev(`!![...document.querySelectorAll('[role=treeitem]')].find((x) => (x.innerText || '').trim() === 'big')`), 8000), 'gezgin ağacı çizildi');
+    await sleep(2500); // klasör varsayılan açık
+    const n = await app.ev(`document.querySelectorAll('[role=treeitem]').length`);
+    ok(n >= 3000, '3000 dosya satırı ağaçta', String(n));
+    ok(await app.ev(`getComputedStyle(document.querySelector('[role=treeitem]')).contentVisibility === 'auto'`), 'satırlar content-visibility:auto (ekran dışı çizilmez)');
+    // Ölçüm: yazı boyutu değişince tüm satırların yerleşimi yeniden hesaplanır; ekran dışı satırlar atlanıyorsa belirgin hızlıdır
+    const t = await app.ev(`(() => { const tree = document.querySelector('[role=tree]'); const rows = [...document.querySelectorAll('[role=treeitem]')];
+      const run = (v) => { rows.forEach((r) => { r.style.contentVisibility = v; }); const t0 = performance.now(); for (let i = 0; i < 5; i++) { tree.style.fontSize = (13 + (i % 2)) + 'px'; void tree.offsetHeight; } tree.style.fontSize = ''; return (performance.now() - t0) / 5; };
+      run('visible'); const vis = run('visible'); run('auto'); const auto = run('auto'); return { vis: Math.round(vis * 10) / 10, auto: Math.round(auto * 10) / 10 }; })()`);
+    console.log(`     yerleşim süresi (ms/yineleme): tümü çizilirse ${t.vis} · content-visibility ile ${t.auto}`);
+    ok(t.auto <= t.vis, 'content-visibility yerleşimi yavaşlatmaz', JSON.stringify(t));
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
+}
+
 async function explorerClipboard() {
   console.log('\n== Gezgin: Kopyala, Kes, Yapıştır, Çoğalt, Ctrl+sürükle, Geri al ==');
   const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-ws-'));
@@ -376,7 +400,7 @@ async function snippets() {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error('127.0.0.1:5173 dolu (geliştirme sunucusu açık olabilir); kapatıp yeniden dene'); process.exit(1); });
   const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); }
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

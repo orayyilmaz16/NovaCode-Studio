@@ -137,7 +137,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2069 |
+| `src/App.tsx` | 2021 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 858 |
 
@@ -180,7 +180,7 @@
 | `src/components/EditorArea.tsx` | 945 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1236 |
+| `src/components/FileTree.tsx` | 1237 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1179 |
@@ -334,6 +334,7 @@
 | `src/services/settings.ts` | 461 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
+| `src/services/shortcutHandler.ts` | 96 |
 | `src/services/snippetsIo.ts` | 28 |
 | `src/services/splitLayout.ts` | 135 |
 | `src/services/tasks.ts` | 88 |
@@ -427,7 +428,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 382 |
+| `scripts/e2e-live.cjs` | 406 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -601,6 +602,7 @@
 | `scripts/tests/settings-migrate.test.cjs` | 80 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 173 |
+| `scripts/tests/shortcut-handler.test.cjs` | 66 |
 | `scripts/tests/sidebar-responsive.test.cjs` | 106 |
 | `scripts/tests/smart-welcome.test.cjs` | 89 |
 | `scripts/tests/snippets-io.test.cjs` | 28 |

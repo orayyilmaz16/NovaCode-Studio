@@ -7,13 +7,13 @@ let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
 const lines = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').split(/\r?\n/).length;
 
-const BUDGET = 2070; // 22.12.2026: 2050 satır (başlangıç 2511); her bölmede aşağı çekilir
+const BUDGET = 2030; // 23.12.2026: 2021 satır (başlangıç 2511; kısayol işleyicisi shortcutHandler.ts'e taşındı); her bölmede aşağı çekilir
 const n = lines('src/App.tsx');
 ok(n <= BUDGET, `App.tsx ${n} satır, bütçe ${BUDGET}`, `bütçe aşıldı: yeni mantığı src/services/use*.ts kancasına ya da src/components/ bileşenine taşı`);
 
 // Çıkarılan modüller gerçekten App.tsx'ten kullanılıyor (ölü dosya bırakılmaz)
 const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
-for (const [file, sym] of [['src/components/ActivityBar.tsx', 'ActivityBar'], ['src/services/usePanelActions.ts', 'usePanelActions'], ['src/services/useShellListeners.ts', 'useZenShortcuts'], ['src/services/useFileOperations.ts', 'useFileOperations'], ['src/services/useWorkspaceOpen.ts', 'useWorkspaceOpen'], ['src/services/useSaveFile.ts', 'useSaveFile'], ['src/services/useTabGroups.ts', 'useTabGroups']]) {
+for (const [file, sym] of [['src/components/ActivityBar.tsx', 'ActivityBar'], ['src/services/usePanelActions.ts', 'usePanelActions'], ['src/services/useShellListeners.ts', 'useZenShortcuts'], ['src/services/shortcutHandler.ts', 'createShortcutHandler'], ['src/services/useFileOperations.ts', 'useFileOperations'], ['src/services/useWorkspaceOpen.ts', 'useWorkspaceOpen'], ['src/services/useSaveFile.ts', 'useSaveFile'], ['src/services/useTabGroups.ts', 'useTabGroups']]) {
   ok(fs.existsSync(path.join(ROOT, file)) && new RegExp(`\\b${sym}\\b`).test(app), `${file} App.tsx'ten kullanılıyor (${sym})`);
 }
 // Çıkarılan dosyalar da makul boyutta kalır

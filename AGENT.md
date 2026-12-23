@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: satırlarda content-visibility:auto (3000 dosya: 156→67 ms, e2e bigtree), kısayol işleyicisi shortcutHandler.ts (+test), App 2021 satır. Açık: gerçek pencereli sanallaştırma (iç içe kapsayıcı yeniden yazımı) yapılmadı. <!-- alan: performance -->
 - 23.12.2026: updateChannel (allowPrerelease yalnız beta===true) + katılımcı göstergesi (collabPeers). Açık: beta ön sürüm yayın akışı (release.mjs/ci-cd) kurucu kararı bekliyor; bu yüzden beta bugün etkisiz. <!-- alan: updates -->
 - 23.12.2026: ssh.cjs copyItem/statItem, fs:copyItem/statItem/statMany uzak yönlendirme, uzak kopya Geri al'a yazılmaz. ssh-sftp.test.cjs 9 yeni denetim. Açık: yok. <!-- alan: remote-ssh -->
 - 23.12.2026: palet * modu (yer imi listesi), treeSort modified/size + fs:statMany (yalnız çalışma klasörü içi), 8 dil, testler. Açık: yok. <!-- alan: explorer -->
@@ -169,5 +170,4 @@ Kurallar:
 - 23.12.2026: git:fileLog, git:stashFiles, köprü, Git paneli bölümleri, 8 dil, testler. Açık: yok. <!-- alan: git-github -->
 - 23.12.2026: sekme sabitleme (pinnedTabs.ts, iğne düğmesi, kapanma koruması), 8 dil, pinned-tabs.test.cjs + e2e. Açık: yok. <!-- alan: editor-tools -->
 - 23.12.2026: sohbet bağlamında gizli dosya koruması (aiContext.ts, SECRET_FILE ile aynı desen), çip boyut/kesme gösterir, 8 dil, ai-context.test.cjs. Açık: yok. <!-- alan: ai-assistant -->
-- 23.12.2026: git:blameLine (salt okunur, guard + yol doğrulama), StatusBlame, 8 dil, git.test.cjs + blame.test.cjs. Dosya geçmişi paneli ve stash önizlemesi henüz yok. Açık: dosya geçmişi paneli (git:log -- dosya) ve stash önizlemesi. <!-- alan: git-github -->
 <!-- durum:end -->
