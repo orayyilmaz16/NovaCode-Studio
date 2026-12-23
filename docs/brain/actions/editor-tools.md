@@ -3,8 +3,8 @@ action: editor-tools
 purpose: Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J) ve durum çubuğu satır sonu (LF/CRLF) çevirme
 reads: [CLAUDE, PROJECT, security-kvkk, ui-design]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [src/services/bookmarks.ts, src/services/bookmarkEditor.ts, src/services/editorBridge.ts, src/components/StatusCursor.tsx]
-enforcedBy: [scripts/tests/bookmarks.test.cjs]
+watches: [src/services/bookmarks.ts, src/services/bookmarkEditor.ts, src/services/editorBridge.ts, src/components/StatusCursor.tsx, src/services/pinnedTabs.ts, src/services/useTabGroups.ts]
+enforcedBy: [scripts/tests/bookmarks.test.cjs, scripts/tests/pinned-tabs.test.cjs]
 triggers: ["yer imi", "bookmark", "satır sonu", "CRLF", "LF", "EOL"]
 type: aksiyon
 ---
@@ -24,15 +24,18 @@ Durum çubuğunda `LF`/`CRLF`; tıklayınca öteki türe çevirir (`TextModel.pu
 ## Blame öğesiyle birlikte durum çubuğu (23.12.2026)
 Durum çubuğunda sıra: imleç, girinti, UTF-8, **blame** (yalnız git deposunda), **LF/CRLF**, tamamlama, biçimlendirici, LSP, dil. Blame ayrıntısı [[actions/git-github|git-github]] notundadır.
 
+## Sabitlenmiş sekmeler (23.12.2026)
+Sekme üzerindeki iğne düğmesi (üzerine gelince görünür; sabitliyken her zaman, vurgu renginde) sekmeyi sabitler: sekme çubuğunda başa gelir (özgün sıra korunur, `pinnedFirst`), X düğmesi kalkar, orta tık ve Ctrl+W kapatmaz (`useTabGroups.closeInGroup` korur; dosya silinmesi gibi programatik kapatmalar etkilenmez). Sabitlemeyi kaldırınca X geri gelir. Durum `src/services/pinnedTabs.ts` (küçük dış depo, `useSyncExternalStore`); en çok 30 sekme. **KVKK:** veri = dosya yolu; amaç = kullanıcının kendi sekme düzeni; saklama = yalnız cihazda `localStorage` (`nova.pinnedTabs`), sabitleme kalkınca silinir; fark/karşılaştırma sekmeleri kalıcı saklanmaz; dışarı gönderilmez, 3. parti yok. Sınır: bölünmüş görünümde sıralama her grubun kendi listesine uygulanır. Testler: `pinned-tabs.test.cjs`, `e2e-live` (iğne, kalıcı kayıt, Ctrl+W, sabitleme kaldırma).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[ui-design]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
-- **Denetleyen testler:** `bookmarks.test.cjs`
-- **İzlediği kod:** `src/services/bookmarks.ts`, `src/services/bookmarkEditor.ts`, `src/services/editorBridge.ts`, `src/components/StatusCursor.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[text-buffer]] (kod ×1) · [[ui-design]] (kod ×1)
-- **Son devir notları:** [[20261223-093041-yer-imleri-satir-sonu-def3|23.12.2026 · yer-imleri-satir-sonu]]
+- **Denetleyen testler:** `bookmarks.test.cjs`, `pinned-tabs.test.cjs`
+- **İzlediği kod:** `src/services/bookmarks.ts`, `src/services/bookmarkEditor.ts`, `src/services/editorBridge.ts`, `src/components/StatusCursor.tsx`, `src/services/pinnedTabs.ts`, `src/services/useTabGroups.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[ui-design]] (kod ×2) · [[text-buffer]] (kod ×1)
+- **Son devir notları:** [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]] · [[20261223-093041-yer-imleri-satir-sonu-def3|23.12.2026 · yer-imleri-satir-sonu]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

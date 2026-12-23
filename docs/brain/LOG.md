@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 23.12.2026 13:04 · auto/sekme-sabitleme
+<!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc3JjL2NvbXBv -->
+- Alan: [[actions/qa-automation|qa-automation]], [[actions/text-buffer|text-buffer]], [[actions/i18n|i18n]], [[actions/editor-tools|editor-tools]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
+- Kod (6): `scripts/e2e-live.cjs`, `src/components/EditorArea.tsx`, `src/i18n/uiTextScm.ts`, `src/services/useTabGroups.ts`, `scripts/tests/pinned-tabs.test.cjs`, `src/services/pinnedTabs.ts`
+- Belge (13): `AGENT.md`, `changelog.d/README.md`, `docs/brain/actions/editor-tools.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/qa-automation.md`, `docs/brain/actions/text-buffer.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/Editor-and-Explorer.md` … (+5)
+- Durum: ✓ belgelendi
+
 ## 23.12.2026 12:57 · auto/ai-baglam-seffaflik
 <!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
 - Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: —
 - Kod (0): —
 - Belge (4): `AGENT.md`, `durum.d/20261210-000002-eski-02-aaaa.md`, `durum.d/README.md`, `durum.d/20261214-112110-windows-kurulum-denemesi-8438.md`
-- Durum: ✓ yalnız belge değişti
-
-## 14.12.2026 13:38 · main
-<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL01BUC5tZCxk -->
-- Alan: —
-- Kod (0): —
-- Belge (18): `AGENT.md`, `docs/brain/MAP.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/motion.md`, `docs/brain/actions/obsidian.md`, `docs/brain/actions/testing.md`, `docs/brain/actions/ui-design.md`, `docs/brain/details/ui-agent-window.md` … (+10)
 - Durum: ✓ yalnız belge değişti

@@ -2,6 +2,7 @@
 // App.tsx'ten çıkarıldı (22.12.2026); davranış birebir aynı, durum App.tsx'te kalır. Karar mantığı splitLayout.ts'te.
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
 import type { FileItem } from '../types';
+import { isPinned } from './pinnedTabs';
 import { splitInto, moveToGroup, removeFromGroup, selectInGroup, focusGroup, neighborIn, otherGroup, activeOf, type SplitDir, type SplitState, type GroupId } from './splitLayout';
 
 interface TabGroupDeps {
@@ -34,6 +35,8 @@ export function useTabGroups(d: TabGroupDeps) {
   const focusOtherGroup = () => { const s0 = splitRef.current; if (s0) focusGroupId(otherGroup(s0.focus)); };
   /** Sekmeyi bir gruptan kapatır: dosya öteki grupta da açıksa yalnız bu gruptan çıkar, değilse normal kapatma (kirli onayı dahil). */
   const closeInGroup = (id: string, g: GroupId) => {
+    const f = openFilesRef.current.find((x) => x.id === id);
+    if (f && isPinned(f)) return; // sabitlenmiş sekme Ctrl+W ile kapanmaz (önce sabitlemeyi kaldır)
     const s0 = splitRef.current;
     if (!s0) { void closeTab(id); return; }
     const here = g === 'a' ? s0.a : s0.b;

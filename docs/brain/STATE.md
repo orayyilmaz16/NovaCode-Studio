@@ -176,7 +176,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
-| `src/components/EditorArea.tsx` | 923 |
+| `src/components/EditorArea.tsx` | 937 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 1178 |
@@ -317,6 +317,7 @@
 | `src/services/panelLayout.ts` | 51 |
 | `src/services/panelSections.ts` | 51 |
 | `src/services/personaLang.ts` | 30 |
+| `src/services/pinnedTabs.ts` | 57 |
 | `src/services/ports.ts` | 24 |
 | `src/services/prettierCore.ts` | 84 |
 | `src/services/previewKind.ts` | 11 |
@@ -363,7 +364,7 @@
 | `src/services/useSaveFile.ts` | 127 |
 | `src/services/useSessionPersistence.ts` | 143 |
 | `src/services/useShellListeners.ts` | 63 |
-| `src/services/useTabGroups.ts` | 72 |
+| `src/services/useTabGroups.ts` | 75 |
 | `src/services/useTreeSync.ts` | 107 |
 | `src/services/useUsageTracking.ts` | 35 |
 | `src/services/useWindowLayout.ts` | 39 |
@@ -392,7 +393,7 @@
 | `src/i18n/uiTextNotebook.ts` | 92 |
 | `src/i18n/uiTextPrivacy.ts` | 65 |
 | `src/i18n/uiTextRemote.ts` | 180 |
-| `src/i18n/uiTextScm.ts` | 540 |
+| `src/i18n/uiTextScm.ts` | 546 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTheme.ts` | 1463 |
 
@@ -423,7 +424,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 353 |
+| `scripts/e2e-live.cjs` | 366 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -569,6 +570,7 @@
 | `scripts/tests/panel-sizes.test.cjs` | 22 |
 | `scripts/tests/paths.test.cjs` | 88 |
 | `scripts/tests/perf.test.cjs` | 42 |
+| `scripts/tests/pinned-tabs.test.cjs` | 47 |
 | `scripts/tests/ports.test.cjs` | 101 |
 | `scripts/tests/pr-summary.test.cjs` | 35 |
 | `scripts/tests/pre-push.test.cjs` | 25 |
@@ -677,7 +679,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1492 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1494 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 142 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

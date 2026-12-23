@@ -15,7 +15,7 @@ import { NotebookView } from './NotebookView';
 import { DbView } from './DbView';
 import { setMonacoForExtensions, useActiveEditorTheme } from '../services/extensionsService';
 import { diffLines } from '../services/lineDiff';
-import { TriangleAlert, X, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, ChevronRight, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis } from 'lucide-react';
+import { TriangleAlert, X, Pin, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, ChevronRight, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis } from 'lucide-react';
 import { PopupMenu, type MenuItem } from './Menu';
 import { Logo } from './Logo';
 import { useHoverTip } from './HoverTip';
@@ -27,6 +27,8 @@ import { t } from '../i18n/uiText';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { DiffHunks } from './DiffHunks';
 import { attachBookmarks } from '../services/bookmarkEditor';
+import { isPinned, togglePinned, pinnedFirst, usePinnedVersion } from '../services/pinnedTabs';
+import '../i18n/uiTextScm';
 
 export interface CollabConfig {
   enabled: boolean;
@@ -98,6 +100,8 @@ function bindLspShared(ed: any, path: string, enabled: boolean): () => void {
 /** Sekme: kendi tanı sayısına abone olur; yalnız kendi dosyası değişince çizilir (P-23). */
 const EditorTab = React.memo(function EditorTab({ file, isActive, onSelect, onClose, group }: { file: FileItem; isActive: boolean; onSelect: (id: string) => void; onClose: (id: string) => void; group: GroupId }) {
   const pc = useFileProblems(file.path);
+  usePinnedVersion(); // sabitleme değişince bu sekme yeniden çizilir
+  const pin = isPinned(file);
   const nameTone = file.missing ? 'text-zinc-500 line-through' : pc?.e ? 'text-rose-400' : pc?.w ? 'text-amber-300' : '';
   // Yerel title kutusu yerine temaya uyumlu, gecikmeli ipucu: dosya adı + klasör yolu
   const full = file.path || file.name;
@@ -129,7 +133,7 @@ const EditorTab = React.memo(function EditorTab({ file, isActive, onSelect, onCl
         }
       }}
       onAuxClick={(e) => {
-        if (e.button === 1) onClose(file.id);
+        if (e.button === 1 && !pin) onClose(file.id); // sabitlenmiş sekme orta tıkla kapanmaz
       }}
       className={`nova-tab animate-tab-in group relative flex items-center gap-2 pl-3 pr-2 h-full min-w-[96px] max-w-[200px] shrink-0 cursor-pointer border border-b-0 text-[13px] ${
         isActive
@@ -140,13 +144,23 @@ const EditorTab = React.memo(function EditorTab({ file, isActive, onSelect, onCl
       {file.diff ? <GitCompare size={14} className="shrink-0 text-indigo-400" /> : <FileTypeIcon name={file.name} size={14} />}
       <span className={`truncate ${nameTone}`} title={pc ? `${pc.e} ✕ · ${pc.w} ⚠` : undefined}>{file.name}</span>
       <button
+        data-pin
+        onClick={(e) => { e.stopPropagation(); togglePinned(file); }}
+        aria-label={`${file.name} — ${pin ? t('edUnpinTab') : t('edPinTab')}`}
+        aria-pressed={pin}
+        title={pin ? t('edUnpinTab') : t('edPinTab')}
+        className={`ml-auto flex items-center justify-center size-5 text-zinc-400 hover:bg-[var(--hover-overlay)] hover:text-zinc-100 ${pin ? 'text-indigo-400' : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100'}`}
+      >
+        <Pin size={12} className={pin ? 'fill-current' : ''} />
+      </button>
+      {!pin && <button
         onClick={(e) => {
           e.stopPropagation();
           onClose(file.id);
         }}
         aria-label={`${file.name} — ${t('closeTab')}`}
         title={t('closeTab')}
-        className="nova-tab-close ml-auto relative flex items-center justify-center size-5 text-zinc-400 hover:bg-[var(--hover-overlay)] hover:text-zinc-100"
+        className="nova-tab-close relative flex items-center justify-center size-5 text-zinc-400 hover:bg-[var(--hover-overlay)] hover:text-zinc-100"
       >
         {file.isModified && (
           <span className="absolute size-2 rounded-full bg-zinc-200 transition-opacity group-hover:opacity-0" />
@@ -155,7 +169,7 @@ const EditorTab = React.memo(function EditorTab({ file, isActive, onSelect, onCl
           size={14}
           className={`transition-opacity ${file.isModified ? 'opacity-0 group-hover:opacity-100' : isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
         />
-      </button>
+      </button>}
     </div>
     {tip.node}
     </>
@@ -612,7 +626,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       {openFiles.length > 0 && (
       <div className="animate-tabbar-in relative shrink-0 flex items-stretch justify-between bg-nv-side h-[38px] select-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-nv-border">
         <div ref={tabListRef} role="tablist" className="relative z-10 flex items-end gap-0.5 flex-1 min-w-[96px] overflow-x-auto pt-1.5 pe-1.5 scroll-px-2 [scrollbar-width:none] scroll-smooth">
-          {openFiles.map((file) => (
+          {pinnedFirst(openFiles).map((file) => (
             <EditorTab key={file.id} file={file} isActive={file.id === activeFileId} onSelect={onSelectTab} onClose={onCloseTab} group={groupId} />
           ))}
           <span aria-hidden className="shrink-0 w-2" /> {/* kaydırma kabında son sekmenin sağ yuvarlaması kırpılmasın */}
