@@ -57,6 +57,7 @@ import { useWindowLayout } from './services/useWindowLayout';
 import { useBackgroundUpdates } from './services/useBackgroundUpdates';
 import { useFullscreenState, useDensityAttribute, useZenShortcuts, useLocalhostUrl, useEscClose } from './services/useShellListeners';
 import { useUsageTracking } from './services/useUsageTracking';
+import { HelpLayer } from './components/HelpLayer';
 import { useMcpTip } from './components/McpActivity';
 import { ActivityBar } from './components/ActivityBar';
 import { buildAppMenus, buildPaletteCommands } from './services/appMenus';
@@ -1362,6 +1363,7 @@ export function App() {
       <LazyPanel><McpAskDialog /></LazyPanel>
       <LazyPanel><McpUndoToast /></LazyPanel>
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
+      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} />
       {remoteMenu && (
         <LazyPanel>
           <RemoteMenu

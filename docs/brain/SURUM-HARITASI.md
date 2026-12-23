@@ -36,7 +36,7 @@ type: harita
 | [[v1.26.0]] | [[obsidian]] · [[mcp]] · [[docs/brain/actions/audit|audit]] |
 | [[v1.25.1]] | [[docs/brain/actions/ai-assistant|ai-assistant]] · [[mcp]] · [[http-client]] |
 | [[v1.25.0]] | [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[mcp]] |
-| [[v1.24.0]] | [[collab-invite]] · [[ci-cd]] · [[extensions]] |
+| [[v1.24.0]] | [[collab-invite]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[ci-cd]] |
 | [[v1.23.5]] | — |
 | [[v1.23.4]] | [[git-github]] |
 | [[v1.23.3]] | — |
@@ -111,7 +111,7 @@ type: harita
 | [[v1.6.1]] | — |
 | [[v1.6.0]] | [[explorer]] · [[git-github]] · [[settings]] |
 | [[v1.5.1]] | [[docs/brain/actions/ai-assistant|ai-assistant]] |
-| [[v1.5.0]] | [[preview]] · [[terminal]] · [[docs/brain/actions/ai-assistant|ai-assistant]] |
+| [[v1.5.0]] | [[preview]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[terminal]] |
 | [[v1.4.2]] | [[preview]] · [[collab-invite]] · [[docs/brain/actions/ai-assistant|ai-assistant]] |
 | [[v1.4.1]] | [[i18n]] |
 | [[v1.4.0]] | [[source-control]] · [[updates]] · [[preview]] |

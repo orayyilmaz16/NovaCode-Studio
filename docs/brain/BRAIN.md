@@ -69,6 +69,7 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 | [[monitoring]] | Sürekli sağlık, güvenlik ve performans izleme: 6 saatlik ölçüm, tek issue, açık vermeme kuralları |
 | [[performance]] | Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, fuses, OSV/Semgrep |
 | [[smart-welcome]] | Akıllı karşılama: cihaz içi alışkanlık modeli (frecency, Markov, gün saati), öneri ve bilgi kartları, KVKK |
+| [[actions/shortcuts|shortcuts]] | Kısayol hızlı başvurusu (Ctrl+F1), Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast |
 | [[sync-deploy]] | Senkron sunucusu dağıtımı: Docker + Caddy, TLS/wss, alan adsız sslip.io, token, sağlık izleme |
 | [[doc-sync]] | Belge otomasyonu: her istemde hatırlatma, tur sonunda denetim ve günlük; README/SECURITY otonom, LICENSE onaylı |
 | [[autopilot]] | Otomasyon: zamanlanmış kalite taraması, issue aç/kapat, proje durumu, sprint devri, mekanik düzeltme PR'ı (insan birleştirir); workflow ve secret tablosu |

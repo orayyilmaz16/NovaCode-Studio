@@ -2,6 +2,8 @@ import React from 'react';
 import { FilePlus, FileCode2, FolderOpen, Folder, GitBranch, Sparkles, SquareTerminal, ChevronRight, Server } from 'lucide-react';
 import { Logo } from './Logo';
 import { SmartWelcome } from './SmartWelcome';
+import { GettingStarted } from './GettingStarted';
+import { formatCombo, getBindings } from '../services/keybindings';
 import type { HabitAction } from '../services/habits';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
@@ -56,9 +58,12 @@ const Card: React.FC<{ icon: React.ReactNode; title: string; desc: string; onCli
 const Tip: React.FC<{ label: string; keys: string; index: number }> = ({ label, keys, index }) => (
   <li style={{ ['--i' as string]: index + 3 }} className="motion-rise flex items-center justify-between gap-3 h-7 text-[12px] text-zinc-400">
     <span className="truncate">{label}</span>
-    <kbd className="shrink-0 px-1.5 py-px rounded border border-nv-border bg-nv-input text-[11px] font-mono text-zinc-300">{keys}</kbd>
+    {keys && <kbd className="shrink-0 px-1.5 py-px rounded border border-nv-border bg-nv-input text-[11px] font-mono text-zinc-300">{keys}</kbd>}
   </li>
 );
+
+// Etkin tuşu (varsayılan ya da kullanıcının özelleştirdiği) gösterir; kısayol kaldırılmışsa boş döner, yanlış tuş yazılmaz.
+const kb = (id: string) => formatCombo(getBindings()[id] ?? null);
 
 const LandingPageImpl: React.FC<LandingPageProps> = ({
   onNewFile,
@@ -104,6 +109,8 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
           </div>
         </header>
 
+        <GettingStarted onOpenFolder={onOpenFolder} onNewFile={onNewFile} onOpenAI={onOpenAI} onOpenGit={onOpenGit} onOpenTerminal={onOpenTerminal} />
+
         <SmartWelcome hasFolder={hasFolder} onAction={onSmartAction} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-10 flex-1 content-start">
@@ -113,9 +120,9 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
               <h2 id="wel-start" className="text-[16px] font-normal text-zinc-200 mb-3">
                 {t('welStart')}
               </h2>
-              <LinkRow icon={<FilePlus size={16} />} label={t('newFile')} hint="Ctrl+N" onClick={onNewFile} />
-              <LinkRow icon={<FileCode2 size={16} />} label={t('openFiles')} hint="Ctrl+Shift+O" onClick={onOpenFiles} />
-              <LinkRow icon={<FolderOpen size={16} />} label={t('openFolder')} hint="Ctrl+O" onClick={onOpenFolder} />
+              <LinkRow icon={<FilePlus size={16} />} label={t('newFile')} hint={kb('newFile')} onClick={onNewFile} />
+              <LinkRow icon={<FileCode2 size={16} />} label={t('openFiles')} hint={kb('openFiles')} onClick={onOpenFiles} />
+              <LinkRow icon={<FolderOpen size={16} />} label={t('openFolder')} hint={kb('openFolder')} onClick={onOpenFolder} />
               {onOpenRemote && <LinkRow icon={<Server size={16} />} label={t('rmConnect')} onClick={onOpenRemote} />}
               <LinkRow
                 icon={<GitBranch size={16} />}
@@ -165,12 +172,12 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
                 {t('welTips')}
               </h2>
               <ul>
-                <Tip label={t('welTipQuickOpen')} keys="Ctrl+P" index={0} />
-                <Tip label={t('welTipPalette')} keys="Ctrl+Shift+P" index={1} />
-                <Tip label={t('welTipSearch')} keys="Ctrl+Shift+F" index={2} />
-                <Tip label={t('welTipAi')} keys="Ctrl+Shift+L" index={3} />
-                <Tip label={t('welTipTerminal')} keys="Ctrl+`" index={4} />
-                <Tip label={t('welTipSettings')} keys="Ctrl+," index={5} />
+                <Tip label={t('welTipQuickOpen')} keys={kb('quickOpen')} index={0} />
+                <Tip label={t('welTipPalette')} keys={kb('commandPalette')} index={1} />
+                <Tip label={t('welTipSearch')} keys={kb('findInFiles')} index={2} />
+                <Tip label={t('welTipAi')} keys={kb('ai')} index={3} />
+                <Tip label={t('welTipTerminal')} keys={kb('terminal')} index={4} />
+                <Tip label={t('welTipSettings')} keys={kb('settings')} index={5} />
               </ul>
             </section>
           </div>

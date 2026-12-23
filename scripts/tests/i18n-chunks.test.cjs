@@ -18,7 +18,7 @@ ok(staticDicts.length >= 4, 'App.tsx statik sözlük içe aktarımları bulundu:
 const missing = staticDicts.filter((d) => !startupSet.has(d) && !/^uiText(Theme|Ai)$/.test(d));
 ok(missing.length === 0, "App.tsx'in statik içe aktardığı her sözlük açılış parçasında (eksik: " + (missing.join(', ') || 'yok') + ')');
 
-const lazyNames = ['uiTextAgentWin', 'uiTextMcp', 'uiTextMcpDetail', 'uiTextMcpDx', 'uiTextConnectors', 'uiTextCustom', 'uiTextHabits'];
+const lazyNames = ['uiTextAgentWin', 'uiTextMcp', 'uiTextMcpDetail', 'uiTextMcpDx', 'uiTextConnectors', 'uiTextCustom', 'uiTextHabits', 'uiTextHelp'];
 ok(lazyNames.every((n) => !startupSet.has(n)), 'Agent Window/MCP/bağlayıcı/özelleştirme/alışkanlık sözlükleri açılış parçasında değil');
 ok(/return 'i18n-later'/.test(cfg), "kalan sözlükler 'i18n-later' parçasında");
 console.log('tüm testler geçti');

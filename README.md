@@ -232,6 +232,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`search-palette`](docs/brain/actions/search-palette.md): Komut paleti (Ctrl+P / >), proje araması, satıra git
 - [`security-kvkk`](docs/brain/actions/security-kvkk.md): IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı
 - [`settings`](docs/brain/actions/settings.md): Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler
+- [`shortcuts`](docs/brain/actions/shortcuts.md): Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi, ekran okuyucu duyuruları ve yüksek kontrast
 - [`smart-welcome`](docs/brain/actions/smart-welcome.md): Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uyumlu, kapatılabilir
 - [`source-control`](docs/brain/actions/source-control.md): Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri
 - [`sqlite-viewer`](docs/brain/actions/sqlite-viewer.md): SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu

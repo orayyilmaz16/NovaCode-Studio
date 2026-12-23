@@ -2,6 +2,7 @@
 // App her tuşta güncel eylemleri `get()` ile verir (kapanışlar eski kalmaz); bu dosya React'a bağlı değildir.
 import { getDebugState, resumeDebug, stepInto, stepOut, stepOver, stopDebug } from './debugStore';
 import { commandForEvent, getBindings } from './keybindings';
+import { toggleShortcutSheet } from './shortcutSheet';
 import type { FileItem } from '../types';
 import type { MutableRefObject } from 'react';
 
@@ -40,7 +41,7 @@ export interface ShortcutActions {
 export function createShortcutHandler(get: () => ShortcutActions): (e: KeyboardEvent) => void {
   return (e: KeyboardEvent) => {
     const { setPalette, recordHabit, pickSidebarForce, currentRootPath, toggleAI, openProblems, handleQuit, setSidebarVisible, setShowLanding, setShowSettings, setShowBottomTerminal, openFiles, activeFileId, handleSaveFile, handleRunCode, setShowKeybindings, handleOpenFolderDialog, handleOpenFileDialog, handleNewUntitled, reopenClosedTab, closeInGroup, splitRef, cycleTab, doSplit, focusOtherGroup, closeSplitView, toggleFullScreen } = get();
-    if (e.key === 'F1') { e.preventDefault(); setPalette('>'); return; }
+    if (e.key === 'F1' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) { e.preventDefault(); setPalette('>'); return; }
     // Hata ayıklama kısayolları (VS Code ile aynı): duraklamadayken F5 devam, F10 adım at, F11 içine gir, Shift+F11 dışına çık, Shift+F5 durdur
     const dbgStatus = getDebugState().status;
     if (e.key === 'F5' && e.shiftKey && dbgStatus !== 'idle') { e.preventDefault(); void stopDebug(); return; }
@@ -74,6 +75,7 @@ export function createShortcutHandler(get: () => ShortcutActions): (e: KeyboardE
       });
       case 'run': return go(handleRunCode);
       case 'keybindings': return go(() => setShowKeybindings(true));
+      case 'shortcutSheet': return go(toggleShortcutSheet);
     }
 
     // Terminalde yazarken Ctrl+N/O/W/Tab gibi tuşlar kabuğa aittir.

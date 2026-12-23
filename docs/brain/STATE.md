@@ -137,7 +137,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2023 |
+| `src/App.tsx` | 2025 |
 | `src/main.tsx` | 46 |
 | `src/types.ts` | 858 |
 
@@ -182,15 +182,17 @@
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 1305 |
 | `src/components/FileTypeIcon.tsx` | 226 |
+| `src/components/GettingStarted.tsx` | 63 |
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1179 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
 | `src/components/GithubAccount.tsx` | 162 |
 | `src/components/GithubProfile.tsx` | 23 |
 | `src/components/GithubProfileWindow.tsx` | 94 |
+| `src/components/HelpLayer.tsx` | 42 |
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
-| `src/components/LandingPage.tsx` | 193 |
+| `src/components/LandingPage.tsx` | 200 |
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
@@ -223,6 +225,7 @@
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SearchPanel.tsx` | 641 |
 | `src/components/SettingsPage.tsx` | 1081 |
+| `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
 | `src/components/SnippetsEditor.tsx` | 96 |
@@ -258,8 +261,9 @@
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
 | `src/services/analytics.ts` | 72 |
+| `src/services/announcer.ts` | 40 |
 | `src/services/appHelpers.ts` | 35 |
-| `src/services/appMenus.ts` | 221 |
+| `src/services/appMenus.ts` | 226 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
@@ -292,6 +296,7 @@
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 89 |
+| `src/services/gettingStarted.ts` | 47 |
 | `src/services/gitExplain.ts` | 31 |
 | `src/services/gitFormatOnly.ts` | 92 |
 | `src/services/gitGraph.ts` | 58 |
@@ -301,7 +306,7 @@
 | `src/services/historyFilter.ts` | 15 |
 | `src/services/httpClient.ts` | 63 |
 | `src/services/httpFile.ts` | 75 |
-| `src/services/keybindings.ts` | 288 |
+| `src/services/keybindings.ts` | 289 |
 | `src/services/lang.ts` | 26 |
 | `src/services/lineDiff.ts` | 71 |
 | `src/services/lspClient.ts` | 213 |
@@ -335,7 +340,8 @@
 | `src/services/settings.ts` | 461 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
-| `src/services/shortcutHandler.ts` | 96 |
+| `src/services/shortcutHandler.ts` | 98 |
+| `src/services/shortcutSheet.ts` | 73 |
 | `src/services/snippetsIo.ts` | 28 |
 | `src/services/splitLayout.ts` | 135 |
 | `src/services/tasks.ts` | 135 |
@@ -380,7 +386,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 981 |
+| `src/i18n/uiText.ts` | 982 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -392,6 +398,7 @@
 | `src/i18n/uiTextDev.ts` | 595 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextHabits.ts` | 234 |
+| `src/i18n/uiTextHelp.ts` | 135 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
@@ -542,6 +549,7 @@
 | `scripts/tests/git.test.cjs` | 192 |
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
+| `scripts/tests/help-a11y.test.cjs` | 148 |
 | `scripts/tests/history-filter.test.cjs` | 27 |
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/http-client.test.cjs` | 80 |
@@ -919,6 +927,7 @@
 | [[search-palette]] | `docs/brain/actions/search-palette.md` | Komut paleti (Ctrl+P / >), proje araması, satıra git |
 | [[security-kvkk]] | `docs/brain/actions/security-kvkk.md` | IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı |
 | [[settings]] | `docs/brain/actions/settings.md` | Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler |
+| [[brain/actions/shortcuts|shortcuts]] | `docs/brain/actions/shortcuts.md` | Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi, ekran okuyucu duyuruları ve yüksek kontrast |
 | [[smart-welcome]] | `docs/brain/actions/smart-welcome.md` | Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uyumlu, kapatılabilir |
 | [[source-control]] | `docs/brain/actions/source-control.md` | Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri |
 | [[sqlite-viewer]] | `docs/brain/actions/sqlite-viewer.md` | SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu |

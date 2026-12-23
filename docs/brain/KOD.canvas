@@ -7,13 +7,13 @@
 			"x": -24,
 			"y": -64,
 			"width": 448,
-			"height": 1040,
+			"height": 1064,
 			"color": "4"
 		},
 		{
 			"id": "alan-src-components",
 			"type": "text",
-			"text": "## `src/components` (25)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[debugging]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[lsp]] · [[mcp]] · [[notebook]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
+			"text": "## `src/components` (26)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[debugging]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[lsp]] · [[mcp]] · [[notebook]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
 			"x": 0,
 			"y": 0,
 			"width": 400,
@@ -23,19 +23,19 @@
 		{
 			"id": "alan-src-services",
 			"type": "text",
-			"text": "## `src/services` (25)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[collab-invite]] · [[debugging]] · [[devcontainer]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[i18n]] · [[lsp]] · [[mcp]] · [[notebook]] · [[performance]] · [[preview]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[source-control]] · [[terminal]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
+			"text": "## `src/services` (27)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[collab-invite]] · [[debugging]] · [[devcontainer]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[i18n]] · [[lsp]] · [[mcp]] · [[notebook]] · [[performance]] · [[preview]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[smart-welcome]] · [[source-control]] · [[terminal]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
 			"x": 0,
 			"y": 320,
 			"width": 400,
-			"height": 280,
+			"height": 304,
 			"color": "4"
 		},
 		{
 			"id": "alan-src-i18n",
 			"type": "text",
-			"text": "## `src/i18n` (5)\n\n[[collab-invite]] · [[devcontainer]] · [[i18n]] · [[security-kvkk]] · [[templates]]",
+			"text": "## `src/i18n` (6)\n\n[[collab-invite]] · [[devcontainer]] · [[i18n]] · [[security-kvkk]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[templates]]",
 			"x": 0,
-			"y": 640,
+			"y": 664,
 			"width": 400,
 			"height": 136,
 			"color": "4"
@@ -45,7 +45,7 @@
 			"type": "text",
 			"text": "## `src` (6)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]] · [[i18n]] · [[motion]] · [[text-buffer]] · [[ui-design]]",
 			"x": 0,
-			"y": 816,
+			"y": 840,
 			"width": 400,
 			"height": 136,
 			"color": "4"

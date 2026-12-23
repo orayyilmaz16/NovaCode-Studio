@@ -17,6 +17,13 @@ On macOS use `⌘` instead of `Ctrl`. All can be changed in Settings → Shortcu
 | Trigger completion manually | `Alt+\` |
 | Commit | `Ctrl+Enter` (in the commit box) |
 | Open path/link in terminal | `Ctrl+Click` |
+| Shortcut quick reference | `Ctrl+F1` |
+
+## Quick reference and Getting started
+
+- **`Ctrl+F1`** (or the Command Palette or the Help menu): a read-only, searchable window listing every shortcut by group. Keys follow your own settings; custom and fixed ones are labelled. Use the "Edit shortcuts" button in it to change them.
+- The **Getting started** list on the welcome page walks through first use in 6 steps (open a folder, file, AI, Git, terminal, shortcuts). Progress stays on this device only; "Hide guide" closes it.
+- Screen readers: a short announcement is made when the active tab changes and when a file is saved. Windows High Contrast and the system "more contrast" setting are supported automatically.
 
 ## See also
 

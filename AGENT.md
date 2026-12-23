@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: Ctrl+F1 kısayol hızlı başvurusu, karşılamada Başlarken listesi, aria-live duyuru servisi (sekme/kayıt) ve prefers-contrast/forced-colors CSS eklendi; hepsi cihaz içi. Açık: gerçek Electron'da Ctrl+F1 (Monaco odaktayken), NVDA/Narrator ve Windows Yüksek Karşıtlık elle denenmeli. <!-- alan: shortcuts -->
 - 23.12.2026: v1.36.0-beta.2 yayınlandı (ön sürüm, latest değil); electron-builder --publish never yalnız latest*.yml üretiyordu, beta*.yml CI adımıyla kopyalanıyor (beta.2'ye elle yüklendi). Açık: beta güncellemesinin gerçek istemcide (kararlı 1.35.0 → Ayarlar'dan beta kanalı) alınması denenmedi. <!-- alan: updates -->
 - 23.12.2026: v1.36.0-beta.1 etiketi CI kalitesinde kırıldı (vault: release-notes/v1.36.0-beta.1.md erişilemeyen not). vault.listNotes beta notlarını atlıyor. Beta.1 etiketi Release üretmedi; beta.2 ile yeniden denenecek. Açık: yok. <!-- alan: versioning -->
 - 23.12.2026: release-beta.yml 'run: echo "..: .."' satırı geçersiz YAML idi (GitHub dosyayı reddetti); blok biçimine alındı, release-beta.test tüm iş akışlarını denetler. İlk beta v1.36.0-beta.1 bu yüzden etiket + ci-cd dispatch ile elle çıkarıldı. Açık: yok. <!-- alan: versioning -->
@@ -169,5 +170,4 @@ Kurallar:
 - 23.12.2026: paket/test süresi ölçümleri performance-olcumler notuna yazıldı. Açık: dil başına i18n parçalama (≈95 kB gzip kazanç, 1500+ anahtar yeniden biçimleme gerekir) yapılmadı. <!-- alan: performance -->
 - 23.12.2026: tasks.ts explorer alanı + yer tutucular (kabuk özel karakterde ret), FileTree menü, tasks.test.cjs. Bildirimsel eklenti noktası; kod çalıştıran eklenti API'si ve durum çubuğu ekleme noktası YAPILMADI (sandbox/güvenlik kararı). Açık: kod çalıştıran eklenti API'si için sandbox tasarımı. <!-- alan: search-palette -->
 - 23.12.2026: FileTree rowFor + pencereli düz liste (VIRTUAL_MIN 400), revealRow, virtual-tree.test.cjs, e2e bigtree (kaydırma/son-ilk dosya/Home). Yeni öğe ve yeniden adlandırma girişinde iç içe çizime döner. Açık: yok. <!-- alan: performance -->
-- 23.12.2026: 5 aksiyon notu bölündü (yeni details: security-ipc-kanallari, ai-dikte-komutlar-baglam, remote-ssh-ozellikler), reads bağları eklendi, biten açık iş kapandı, DECISIONS + obsidian.md. Skor 100/100. Açık: yok. <!-- alan: obsidian -->
 <!-- durum:end -->

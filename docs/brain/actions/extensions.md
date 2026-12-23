@@ -61,6 +61,5 @@ Kod çalıştıran eklenti **hâlâ yoktur**. Güvenli ilk dilimin tasarımı [[
 - **Komşu aksiyonlar:** [[security-kvkk]] (kod ×1, test ×1)
 - **Açık işler:** [[20261223-150949-eklenti-sandbox-d5ae|23.12.2026 · eklenti-sandbox]]: nova-ext: protokolü + sandbox iframe + Worker uygulaması gerçek Electron'da doğrulanmalı …
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]] · [[karar-2026-12#12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` eklentileri listeler; MCP kenar çubuğu ayrıntılı|12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` e…]] · [[karar-2026-12#09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağlayıcı/eklenti ayrı pencerede|09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağla…]] · [[karar-2026-12#09.12.2026 — Bağlayıcılar/eklentiler için özgün simge|09.12.2026 — Bağlayıcılar/eklentiler için özgün simge]] · [[karar-2026-12#07.12.2026 — Eklentiler gerçek canlı veriye bağlanır (kurucu isteği)|07.12.2026 — Eklentiler gerçek canlı veriye bağlanır (k…]]
-- **Son sürümler (tahmini):** [[v1.24.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
