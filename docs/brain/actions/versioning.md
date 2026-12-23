@@ -112,6 +112,9 @@ Ayarlar → Güncelleme kanalı → Beta seçenlere `vX.Y.Z-beta.N` ön sürüml
 - **Geri alma:** yanlış beta etiketi atıldıysa etiketi silme; Release'i GitHub'da taslağa/silmeye çek ve yeni `beta.N+1` çıkar (kararlı etiketlere `--force` yasağı geçerli). Hazırlanmış ama etiketlenmemiş beta için `package.json`/lock'u önceki commit'ten al, `release-notes/vX.Y.Z-beta.N.md`'yi sil.
 - **KVKK:** yeni veri yok. Güncelleme denetiminde yine yalnız IP ve sürüm github.com'a gider (bkz. [[updates]]); beta kanalı seçimi kullanıcı ayarıdır, sunucuya yazılmaz.
 
+## Beta: ilk yayın dersleri (23.12.2026)
+v1.36.0-beta.1 etiketi CI kalitesinde kırıldı (vault beta notunu yetim saydı; `listNotes` artık atlıyor), Release çıkmadı; `beta.2` ile çıktı (ön sürüm, latest değil). Üç ders: (1) iş akışında satır içi `run: echo "a: b"` geçersiz YAML (test tüm iş akışlarını denetler); (2) `--publish never` yalnız `latest*.yml` üretir, ön sürüm adımı bunları `beta*.yml` olarak kopyalar; (3) `release-beta.yml` sorunu düzelince asıl yol budur, o zamana kadar etiket + `ci-cd.yml` dispatch ile elle çıkarıldı. Etiket atılan dal (`beta/*`) `-f` ile yeniden yazıldığında eski etiket eski işlemi gösterir; beta numarası her denemede artar, etiket silinmez.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

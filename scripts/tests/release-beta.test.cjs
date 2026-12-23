@@ -148,6 +148,8 @@ try {
   // Beta sürüm notu kasa grafiğine girmez (beta.1 CI'da 'erişilemeyen not' diye kırmızı çıkmıştı, 23.12.2026)
   const vsrc = fs.readFileSync(path.join(ROOT, 'scripts', 'vault.mjs'), 'utf8');
   ok(/BETA_NOTE\.test\(f\)/.test(vsrc) && /const BETA_NOTE = \/\^release-notes/.test(vsrc), 'vault.listNotes beta sürüm notlarını dışarıda bırakır');
+  const cic = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci-cd.yml'), 'utf8');
+  ok(/Ön sürüm güncelleme dosyaları \(kanal kopyası\)/.test(cic) && /if: contains\(env\.RELEASE_TAG, '-'\)/.test(cic) && /cp "\$f" "release\/\$\{CH\}\$\{f##release\/latest\}"/.test(cic), 'ön sürümde latest*.yml kanal adıyla (beta*.yml) kopyalanır, kararlıda atlanır');
 } finally {
   // geçici depolar işletim sistemi temizliğine bırakılır
 }
