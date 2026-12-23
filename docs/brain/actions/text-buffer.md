@@ -33,7 +33,7 @@ Satır aralığı değiştirme; onay önizlemesi (diff) gösterir; `riskyTouched
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs`
 - **İzlediği kod:** `src/services/snippetsIo.ts`, `electron/workspace/textbuffer.cjs`, `electron/workspace/history.cjs`, `electron/workspace/snippets.cjs`, `src/components/TimelinePanel.tsx`, `src/components/SnippetsEditor.tsx`, `src/components/EditorArea.tsx`, `src/services/editorBridge.ts`, `src/services/prettierCore.ts`, `src/services/userSnippets.ts`, `src/workers/prettier.worker.ts`, `src/services/formatter.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[editor-tools]] (kod ×1)
+- **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[preview]] (kod ×1)
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

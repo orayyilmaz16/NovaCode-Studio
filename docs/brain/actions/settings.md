@@ -3,8 +3,8 @@ action: settings
 purpose: Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler
 reads: [CLAUDE, PROJECT, STATE, i18n, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE]
-watches: [src/services/settings.ts, src/components/SettingsPage.tsx, src/components/KeybindingsEditor.tsx, src/services/editorTheme.ts, src/services/keybindings.ts, src/services/SettingsContext.tsx, src/services/settingsNav.ts, src/services/settingsSearch.ts, src/services/palettes.ts]
-enforcedBy: [scripts/tests/settings-migrate.test.cjs, scripts/tests/settings-search.test.cjs, scripts/tests/settings-selectors.test.cjs, scripts/tests/formatter.test.cjs, scripts/tests/keybindings.test.cjs, scripts/tests/services.test.cjs]
+watches: [src/services/settings.ts, src/components/SettingsPage.tsx, src/components/KeybindingsEditor.tsx, src/services/editorTheme.ts, src/services/keybindings.ts, src/services/SettingsContext.tsx, src/services/settingsNav.ts, src/services/settingsSearch.ts, src/services/palettes.ts, src/services/settingsModified.ts]
+enforcedBy: [scripts/tests/settings-migrate.test.cjs, scripts/tests/settings-search.test.cjs, scripts/tests/settings-selectors.test.cjs, scripts/tests/formatter.test.cjs, scripts/tests/keybindings.test.cjs, scripts/tests/services.test.cjs, scripts/tests/settings-modified.test.cjs]
 triggers: ["ayar", "tema", "light", "dark", "yazı tipi", "font", "ayarlar sayfası"]
 type: aksiyon
 ---
@@ -67,6 +67,9 @@ Yeni ayarlar: `localHistory` (varsayılan açık), `localHistoryMax` (5-30). Kul
 
 **Ayar çizimi (P-13):** `useSettings()` kaldırıldı; tüketiciler `useSettingValue` / `useSettingsSlice(KEYS, select)` / `useSettingsActions` / `useResolvedMode` kullanır.
 
+## "Değiştirilenler" görünümü (23.12.2026)
+Ayarlar başlığındaki **Değiştirilenler (N)** düğmesi tüm kategorilerde yalnız varsayılandan farklı ayarları kategoriye göre gruplayıp listeler; arama kutusuyla birlikte çalışır (arama yalnız değişenler içinde). Görünüm açıkken **Listelenenleri varsayılana döndür (N)** onay sorar ve her ayar için mevcut `reset(id)` çağrılır (yeni şema anahtarı yok, `resetAll` ayrıdır). Mantık `src/services/settingsModified.ts` (`modifiedIds`, `keepModified`); sayfa yalnız küme değişince çizilir (`useSettingsSlice`). Kategori/sonuç seçilince ya da dışarıdan yönlendirilince görünüm kapanır. Metinler `uiTextAiTools.ts` (`sx*`). Test: `settings-modified.test.cjs`. Veri yalnız cihazdaki ayarlardır.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -74,8 +77,8 @@ Yeni ayarlar: `localHistory` (varsayılan açık), `localHistoryMax` (5-30). Kul
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Kisayollar]] · [[docs/wiki/Shortcuts|Shortcuts]]
 - **Ayrıntı notları:** [[settings-bicimlendirme]] · [[settings-tema]]
-- **Denetleyen testler:** `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`
-- **İzlediği kod:** `src/services/settings.ts`, `src/components/SettingsPage.tsx`, `src/components/KeybindingsEditor.tsx`, `src/services/editorTheme.ts`, `src/services/keybindings.ts`, `src/services/SettingsContext.tsx`, `src/services/settingsNav.ts`, `src/services/settingsSearch.ts`, `src/services/palettes.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`
+- **İzlediği kod:** `src/services/settings.ts`, `src/components/SettingsPage.tsx`, `src/components/KeybindingsEditor.tsx`, `src/services/editorTheme.ts`, `src/services/keybindings.ts`, `src/services/SettingsContext.tsx`, `src/services/settingsNav.ts`, `src/services/settingsSearch.ts`, `src/services/palettes.ts`, `src/services/settingsModified.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/shortcuts|shortcuts]] (kod ×2, test ×1) · [[collab-invite]] (kod ×1)
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[karar-2026-12#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]] · [[karar-2026-12#04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz|04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç …]] · [[karar-2026-12#04.12.2026 — Ayarlar kategori içinde özellik bölmelerine ayrıldı|04.12.2026 — Ayarlar kategori içinde özellik bölmelerin…]] · [[karar-2026-12#04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıldı|04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıl…]]
 - **Son sürümler (tahmini):** [[v1.19.13]] · [[v1.13.8]] · [[v1.13.7]]

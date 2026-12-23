@@ -16,7 +16,7 @@ const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w
  * Seçici öğeleri: yerleşik + özel komutlar, bağlı MCP sunucuları (eklenti) ve araçları, çalışma klasörü dosyaları (yalnız yol; içerik gitmez).
  * Yalnız bağlı (hazır + gerekiyorsa girişli) sunucular listelenir: ajan diğerlerinin araçlarını kullanamaz.
  */
-export function useComposerItems(opts: { custom: { name: string }[]; hasWorkspace: boolean; rootPath?: string; wantFiles: boolean }): PickItem[] {
+export function useComposerItems(opts: { custom: { name: string; hint?: string }[]; hasWorkspace: boolean; rootPath?: string; wantFiles: boolean }): PickItem[] {
   const servers = useSyncExternalStore(subscribeMcp, getMcpServers, getMcpServers);
   const [files, setFiles] = useState<string[]>([]);
   const loadedFor = useRef<string | null>(null);
@@ -33,7 +33,7 @@ export function useComposerItems(opts: { custom: { name: string }[]; hasWorkspac
     const out: PickItem[] = [];
     const hintOf = (n: string) => t(n === 'new' ? 'aiSlashNew' : n === 'ask' ? 'aiSlashAsk' : n === 'test' ? 'aiSlashTest' : 'aiSlashAgent');
     for (const n of BUILTIN) out.push({ id: `c:${n}`, kind: 'command', label: n, insert: `/${n}`, hint: hintOf(n) });
-    for (const c of opts.custom) out.push({ id: `c:${c.name}`, kind: 'command', label: c.name, insert: `/${c.name}`, hint: '.nova/commands' });
+    for (const c of opts.custom) out.push({ id: `c:${c.name}`, kind: 'command', label: c.name, insert: `/${c.name}`, hint: c.hint ?? '.nova/commands' });
     for (const s of servers) {
       if (s.disabled || !isMcpLinked(s)) continue;
       const srv = { id: s.id, name: s.name, target: s.target, transport: s.transport, tools: s.tools.length };

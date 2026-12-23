@@ -20,6 +20,9 @@ Shortcut: `Ctrl+Shift+L`. Requirement: [Ollama installed and a model pulled](Loc
 - **Voice input:** local Whisper.
 - Chat sessions are stored only on this device.
 
+## Prompt templates
+The bookmark button in the chat header opens your prompt library: save a prompt you use often, then call it by typing `/name` in the chat box. Variables: `{{args}}` (text you type after the command), `{{selection}}` (editor selection) and `{{file}}` (open file name); the last two stay empty for secret files such as `.env`. Up to 50 templates; export and import as a JSON file. Templates are stored only on this device.
+
 ## Tips
 1. Enlarge the context for Agent (`OLLAMA_CONTEXT_LENGTH=16384`).
 2. Small models (0.5b) suit completion; use 7b or larger for chat and commit messages.

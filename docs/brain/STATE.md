@@ -147,7 +147,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 968 |
+| `src/components/AIAssistant.tsx` | 980 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
@@ -202,7 +202,7 @@
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
-| `src/components/Markdown.tsx` | 78 |
+| `src/components/Markdown.tsx` | 80 |
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
@@ -212,6 +212,7 @@
 | `src/components/McpSettings.tsx` | 279 |
 | `src/components/McpUndoToast.tsx` | 29 |
 | `src/components/McpWindow.tsx` | 38 |
+| `src/components/MdPreviewTools.tsx` | 74 |
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 59 |
@@ -221,8 +222,9 @@
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
 | `src/components/PortsPanel.tsx` | 152 |
-| `src/components/Preview.tsx` | 385 |
+| `src/components/Preview.tsx` | 389 |
 | `src/components/ProblemsPanel.tsx` | 87 |
+| `src/components/PromptLibrary.tsx` | 120 |
 | `src/components/PtyView.tsx` | 185 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 313 |
@@ -230,7 +232,7 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SearchPanel.tsx` | 667 |
-| `src/components/SettingsPage.tsx` | 1082 |
+| `src/components/SettingsPage.tsx` | 1111 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
@@ -292,7 +294,7 @@
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
 | `src/services/devContainer.ts` | 134 |
-| `src/services/editorBridge.ts` | 302 |
+| `src/services/editorBridge.ts` | 332 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/editorToolCommands.ts` | 17 |
 | `src/services/environments.ts` | 63 |
@@ -335,6 +337,7 @@
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
 | `src/services/mdExport.ts` | 58 |
+| `src/services/mdOutline.ts` | 73 |
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/newProject.ts` | 3 |
 | `src/services/notebook.ts` | 128 |
@@ -347,6 +350,7 @@
 | `src/services/prettierCore.ts` | 84 |
 | `src/services/previewKind.ts` | 11 |
 | `src/services/problems.ts` | 165 |
+| `src/services/promptLibrary.ts` | 125 |
 | `src/services/ptyBus.ts` | 37 |
 | `src/services/quickOpenQuery.ts` | 20 |
 | `src/services/recentCommands.ts` | 34 |
@@ -355,6 +359,7 @@
 | `src/services/searchSmart.ts` | 300 |
 | `src/services/session.ts` | 103 |
 | `src/services/settings.ts` | 461 |
+| `src/services/settingsModified.ts` | 21 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
 | `src/services/shortcutHandler.ts` | 98 |
@@ -407,10 +412,11 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 986 |
+| `src/i18n/uiText.ts` | 987 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
+| `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 371 |
 | `src/i18n/uiTextConnectors.ts` | 248 |
@@ -606,6 +612,7 @@
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 386 |
 | `scripts/tests/md-export.test.cjs` | 32 |
+| `scripts/tests/md-outline.test.cjs` | 54 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 119 |
@@ -623,6 +630,7 @@
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
+| `scripts/tests/prompt-library.test.cjs` | 69 |
 | `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
@@ -645,6 +653,7 @@
 | `scripts/tests/services.test.cjs` | 140 |
 | `scripts/tests/session-restore.test.cjs` | 128 |
 | `scripts/tests/settings-migrate.test.cjs` | 80 |
+| `scripts/tests/settings-modified.test.cjs` | 41 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 173 |
 | `scripts/tests/shortcut-handler.test.cjs` | 66 |

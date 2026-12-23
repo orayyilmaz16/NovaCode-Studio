@@ -71,6 +71,8 @@ Dosya sürümleri bu cihazda tutulur. Ayarlardan kapatılabilir; kapatınca sili
 ## Ayarlar
 `Ctrl+,` ile açılır; arama ve canlı önizlemeli tam sayfadır. Tema (koyu/açık/sistem, yüksek kontrast) ve dil buradan değişir. Arapça için sağdan sola yerleşim vardır.
 
+**Markdown önizleme araçları:** önizleme çubuğunda içindekiler (başlığa atla) ve "Editörle birlikte kaydır" düğmesi (varsayılan açık) vardır. Ayarlar'daki **Değiştirilenler** düğmesi yalnız varsayılandan farklı ayarları listeler ve tek seferde sıfırlayabilir.
+
 ## Eklentiler
 `Ctrl+Shift+X` ile Open VSX mağazası açılır. Mağazadan **yalnız renk temaları** yüklenir; mağaza eklentilerinin kodu çalışmaz. Ayrıca, Ayarlar → Eklentiler'den "Yerel eklentileri çalıştır (deneysel)" açılırsa (varsayılan kapalı), güvenilen yerel klasördeki `.nova/extensions/<ad>/` eklentileri (`extension.json` + `main.js`) yalıtılmış ortamda çalışır ve komutları komut paletinde görünür. İlk kullanımda onay penceresi çıkar; ayrıntı: Gizlilik ve Güvenlik.
 

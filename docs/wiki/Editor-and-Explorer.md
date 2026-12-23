@@ -70,6 +70,8 @@ File versions are kept on this device. You can turn it off in settings; turning 
 ## Settings
 Open with `Ctrl+,`: a full page with search and live preview. Theme (dark/light/system, high contrast) and language change here. Right-to-left layout is available for Arabic.
 
+**Markdown preview tools:** the preview bar has a table of contents (jump to a heading) and a "Scroll together with the editor" toggle (on by default). In Settings, the **Modified** button lists only the settings that differ from the default and can reset them in one go.
+
 ## Extensions
 `Ctrl+Shift+X` opens the Open VSX store. Only **color themes** are installed from the store; store extensions' code never runs. Separately, if you turn on "Run local extensions (experimental)" in Settings → Extensions (off by default), extensions in `.nova/extensions/<name>/` (`extension.json` + `main.js`) of a trusted local folder run in an isolated environment and their commands appear in the command palette. An approval dialog appears on first use; see Privacy and Security.
 

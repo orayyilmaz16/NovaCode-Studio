@@ -32,6 +32,8 @@ import '../i18n/uiTextDev'; // hata ayıklama/terminal ayar metinleri (gecikmeli
 import { useSettingValue, useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
 import '../i18n/uiTextPrivacy'; // veri akışı özeti metinleri (gecikmeli sözlük)
 import '../i18n/uiTextExtSandbox'; // yerel eklenti çalışma ortamı ayarı (varsayılan kapalı)
+import '../i18n/uiTextAiTools'; // Değiştirilenler görünümü metinleri
+import { modifiedIds, modifiedKey, parseModifiedKey, keepModified } from '../services/settingsModified';
 import { getPalette } from '../services/palettes';
 import { peekSettingsTarget, clearSettingsTarget, SETTINGS_GOTO_EVENT } from '../services/settingsNav';
 import { buildIndex, searchIndex, tokenize, highlightRanges } from '../services/settingsSearch';
@@ -812,6 +814,7 @@ interface SettingsPageProps {
 const SHOW_WHEN_IDS = [...new Set(SCHEMA.flatMap((d) => (d.showWhen ? [d.showWhen.id] : [])))];
 const ALL_IDS = SCHEMA.map((d) => d.id);
 const selectVisKey = (v: SettingsValues) => SCHEMA.map((d) => (isVisible(d, v) ? '1' : '0')).join('');
+const selectModKey = (v: SettingsValues) => modifiedKey(modifiedIds(v, DEFAULTS, SCHEMA));
 const selectCountsKey = (v: SettingsValues) => {
   const c: Record<string, number> = {};
   for (const d of SCHEMA) if (v[d.id] !== DEFAULTS[d.id]) c[d.category] = (c[d.category] ?? 0) + 1;
@@ -822,6 +825,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
   const collabUrl = String(useSettingValue('collabUrl'));
   const visKey = useSettingsSlice(SHOW_WHEN_IDS, selectVisKey);
   const countsKey = useSettingsSlice(ALL_IDS, selectCountsKey);
+  const modKey = useSettingsSlice(ALL_IDS, selectModKey);
+  const modSet = useMemo(() => parseModifiedKey(modKey), [modKey]);
+  const [modOnly, setModOnly] = useState(false); // "Değiştirilenler" görünümü: yalnız varsayılandan farklı ayarlar
+  const { reset: resetOne } = useSettingsActions();
   // Başka bir yerden (menü, durum çubuğu, AI paneli…) belirli bir kategoriye ya da tek bir ayara yönlendirme: App `nova.settings.category`
   // anahtarına kategori kimliği ya da ayar kimliği yazar. Ayar kimliği verilirse kategori açılır, satıra kaydırılır ve kısa süre vurgulanır.
   const [cat, setCat] = useState(() => peekSettingsTarget()?.cat ?? 'appearance');
@@ -835,6 +842,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
       clearSettingsTarget();
       if (!tg) return;
       setQuery('');
+      setModOnly(false);
       setCat(tg.cat);
       setFocus(tg.focus);
     };
@@ -874,7 +882,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
     []
   );
   const toks = useMemo(() => tokenize(q), [q]);
-  const hits = useMemo(() => (q ? searchIndex(index, q).filter((h) => visKey[h.entry.order] === '1') : null), [q, index, visKey]);
+  const hits = useMemo(() => {
+    const shown = (h: { entry: { order: number } }) => visKey[h.entry.order] === '1';
+    const base = q ? searchIndex(index, q).filter(shown) : modOnly ? index.map((entry) => ({ entry, score: 0 })).filter(shown) : null;
+    return base && modOnly ? keepModified(base.map((h) => ({ ...h, id: h.entry.id })), modSet) : base;
+  }, [q, index, visKey, modOnly, modSet]);
   const hitCats = useMemo(() => {
     const m: Record<string, number> = {};
     for (const h of hits ?? []) m[h.entry.category] = (m[h.entry.category] ?? 0) + 1;
@@ -888,6 +900,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
   useEffect(() => { setResCat(null); }, [q]);
   const openHit = (d: SettingDef) => {
     setQuery('');
+    setModOnly(false);
     setCat(d.category);
     setFocus(d.id);
   };
@@ -961,6 +974,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
             )}
           </span>
         </div>
+        <button type="button" onClick={() => setModOnly((v) => !v)} aria-pressed={modOnly} title={t('sxModifiedTip')} data-on={modOnly ? '' : undefined}
+          className="settings-chip shrink-0 h-7 px-2.5 rounded-full border border-nv-border text-[11.5px] text-zinc-400 whitespace-nowrap">
+          {t('sxModified')} <span className="tabular-nums opacity-70">{modSet.size}</span>
+        </button>
         <span className="hidden lg:block text-[12px] text-zinc-500 ms-auto">{t('setAutoSaved')}</span>
         <button onClick={onClose} title={`${t('setClose')} (Esc)`} aria-label={t('setClose')} className="icon-btn ms-auto lg:ms-0 shrink-0">
           <X size={15} />
@@ -970,12 +987,13 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
       <div className="flex flex-col @2xl:flex-row flex-1 min-h-0">
         <nav aria-label={t('setTitle')} className="no-scrollbar flex @2xl:block gap-1 @2xl:gap-0 w-full @2xl:w-56 shrink-0 border-b @2xl:border-b-0 @2xl:border-e border-nv-border bg-nv-side p-2 overflow-x-auto @2xl:overflow-x-hidden @2xl:overflow-y-auto">
           {CATEGORIES.map((c) => {
-            const active = !q && c.id === cat;
+            const active = !q && !modOnly && c.id === cat;
             return (
               <button
                 key={c.id}
                 onClick={() => {
                   setQuery('');
+                  setModOnly(false);
                   setCat(c.id);
                 }}
                 aria-current={active ? 'page' : undefined}
@@ -1006,11 +1024,22 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                     </button>
                   ))}
                 </div>
+                {modOnly && matches.length > 0 && (
+                  <div className="mb-4 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => { if (window.confirm(t('sxResetListedConfirm').replace('{n}', String(matches.length)))) matches.forEach((d) => resetOne(d.id)); }}
+                      className="h-7 px-2.5 rounded border border-nv-border text-[12px] text-zinc-300 hover:bg-nv-hover inline-flex items-center gap-1.5"
+                    >
+                      <RotateCcw size={12} />{t('sxResetListed').replace('{n}', String(matches.length))}
+                    </button>
+                  </div>
+                )}
                 {matches.length === 0 ? (
                   <div className="settings-group py-10 text-center">
                     <Search size={22} className="mx-auto mb-3 text-zinc-600" />
-                    <p className="text-[13px] text-zinc-300">{t('setNoResults')}</p>
-                    <p className="mt-1 text-[12px] text-zinc-500">{t('setNoResultsHint')}</p>
+                    <p className="text-[13px] text-zinc-300">{modOnly && !q ? t('sxNoneModified') : t('setNoResults')}</p>
+                    <p className="mt-1 text-[12px] text-zinc-500">{modOnly && !q ? t('sxNoneModifiedHint') : t('setNoResultsHint')}</p>
                   </div>
                 ) : (
                   CATEGORIES.map((c, ci) => {
