@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-104052-gezgin-zip-641d|feat · Gezgin]] → [[explorer]]
 - [[20261223-103210-gezgin-iceri-aktar-963b|feat · Gezgin]] → [[explorer]]
 - [[20261223-102412-toplu-yeniden-adlandir-2811|feat · Gezgin]] → [[preview]] · [[explorer]] · [[agent-board]]
 - [[20261223-101134-dosya-gecmisi-stash-onizleme-ff26|feat · Git]] → [[explorer]] · [[git-github]] · [[source-control]]

@@ -413,6 +413,24 @@ export const SCM_TEXT = {
   expImportFail: {
     tr: "İçeri aktarılamadı: {e}", en: "Import failed: {e}", de: "Import fehlgeschlagen: {e}", ru: "Не удалось импортировать: {e}", ar: "فشل الاستيراد: {e}", es: "Error al importar: {e}", fr: "Échec de l’importation : {e}", az: "İdxal alınmadı: {e}",
   },
+  expZip: {
+    tr: "Zip'le", en: "Compress to ZIP", de: "Als ZIP komprimieren", ru: "Сжать в ZIP", ar: "ضغط إلى ZIP", es: "Comprimir en ZIP", fr: "Compresser en ZIP", az: "ZIP-ə sıx",
+  },
+  expUnzip: {
+    tr: "Zip'i çıkar", en: "Extract ZIP", de: "ZIP entpacken", ru: "Распаковать ZIP", ar: "استخراج ZIP", es: "Extraer ZIP", fr: "Extraire le ZIP", az: "ZIP-i aç",
+  },
+  expZipDone: {
+    tr: "Zip oluşturuldu: {n} dosya, {s} atlandı (sembolik bağ ya da gizli dosya).", en: "ZIP created: {n} files, {s} skipped (symbolic link or secret file).", de: "ZIP erstellt: {n} Dateien, {s} übersprungen (symbolischer Link oder geheime Datei).", ru: "ZIP создан: файлов {n}, пропущено {s} (символические ссылки или секретные файлы).", ar: "تم إنشاء ZIP: {n} ملفًا، وتخطي {s} (رابط رمزي أو ملف سري).", es: "ZIP creado: {n} archivos, {s} omitidos (enlace simbólico o archivo secreto).", fr: "ZIP créé : {n} fichiers, {s} ignorés (lien symbolique ou fichier secret).", az: "ZIP yaradıldı: {n} fayl, {s} atlandı (simvolik keçid və ya gizli fayl).",
+  },
+  expZipFail: {
+    tr: "Zip oluşturulamadı: {e}", en: "Could not create ZIP: {e}", de: "ZIP konnte nicht erstellt werden: {e}", ru: "Не удалось создать ZIP: {e}", ar: "تعذّر إنشاء ZIP: {e}", es: "No se pudo crear el ZIP: {e}", fr: "Impossible de créer le ZIP : {e}", az: "ZIP yaradıla bilmədi: {e}",
+  },
+  expUnzipDone: {
+    tr: "Zip çıkarıldı: {n} dosya, {s} atlandı (sembolik bağ).", en: "ZIP extracted: {n} files, {s} skipped (symbolic link).", de: "ZIP entpackt: {n} Dateien, {s} übersprungen (symbolischer Link).", ru: "ZIP распакован: файлов {n}, пропущено {s} (символические ссылки).", ar: "تم استخراج ZIP: {n} ملفًا، وتخطي {s} (رابط رمزي).", es: "ZIP extraído: {n} archivos, {s} omitidos (enlace simbólico).", fr: "ZIP extrait : {n} fichiers, {s} ignorés (lien symbolique).", az: "ZIP açıldı: {n} fayl, {s} atlandı (simvolik keçid).",
+  },
+  expUnzipFail: {
+    tr: "Zip çıkarılamadı: {e}", en: "Could not extract ZIP: {e}", de: "ZIP konnte nicht entpackt werden: {e}", ru: "Не удалось распаковать ZIP: {e}", ar: "تعذّر استخراج ZIP: {e}", es: "No se pudo extraer el ZIP: {e}", fr: "Impossible d’extraire le ZIP : {e}", az: "ZIP açıla bilmədi: {e}",
+  },
   scmSelected: {
     tr: "({n} seçili)", en: "({n} selected)", de: "({n} ausgewählt)", ru: "(выбрано {n})", ar: "({n} محدد)", es: "({n} seleccionados)", fr: "({n} sélectionnés)", az: "({n} seçilib)",
   },

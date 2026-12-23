@@ -766,7 +766,7 @@ export function App() {
     refreshGit: () => refreshGitStatus(),
   });
 
-  const { refreshTree, handleCreateFile, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, handleProperties, handleCompare, handleImport, undoCount } = useFileOperations({
+  const { refreshTree, handleCreateFile, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, handleProperties, handleCompare, eImport, eZip, eUnzip, undoCount } = useFileOperations({
     currentRootPath, files, setFiles, setOpenFiles, setActiveFileId, openFilesRef, liveContent, loadTree, refreshGitStatus, addLog, handleSelectFile, closeTabsNow,
   });
 
@@ -1347,7 +1347,6 @@ export function App() {
     pickSidebarForce('git');
     refreshGitStatus();
   });
-  const eImport = useEvent((dir: string) => void handleImport(dir));
   const eCompare = useEvent((a: FileItem, b: FileItem) => void handleCompare(a, b));
   const ePaste = useEvent((items: FileItem[], mode: 'copy' | 'cut', dir: string) => void handlePaste(items, mode, dir));
   const eDelete = useEvent((id: string) => void handleDeleteFile(id));
@@ -1680,6 +1679,8 @@ export function App() {
                     onProperties={eProperties}
                     onCompare={eCompare}
                     onImport={eImport}
+                    onZip={eZip}
+                    onUnzip={eUnzip}
                     onFileHistory={eFileHistory}
                     onDelete={eDelete}
                     onRefresh={eRefresh}

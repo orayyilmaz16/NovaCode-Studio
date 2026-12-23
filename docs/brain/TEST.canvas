@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**45** aksiyon, **166** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **10**.",
+			"text": "## Kural → test bağı\n\n**45** aksiyon, **167** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **10**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -173,7 +173,7 @@
 		{
 			"id": "t-explorer",
 			"type": "text",
-			"text": "## explorer (8 test)\n\n[[explorer]]\n\n`file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · `panel-layout` · +2",
+			"text": "## explorer (9 test)\n\n[[explorer]]\n\n`file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · `panel-layout` · +3",
 			"x": 520,
 			"y": 2352,
 			"width": 440,

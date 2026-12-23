@@ -7,13 +7,13 @@ Son tarama: 23.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
-| Performans | kritik 0 · yüksek 0 · orta 3 · düşük 67 |
+| Performans | kritik 0 · yüksek 0 · orta 3 · düşük 68 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 9 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-SYNC-FS` electron/workspace/fs-ipc.cjs
 - Giderilen: yok
 
 ## Güvenlik
@@ -24,8 +24,8 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 2069 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1205 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2070 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1215 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1464 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:112` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -53,7 +53,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/terminal/pty.cjs:83,163` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/terminal/term.cjs:62` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/workspace/ext.cjs:251,252,267` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
-| düşük | PERF-SYNC-FS | `electron/workspace/fs-ipc.cjs:207` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
+| düşük | PERF-SYNC-FS | `electron/workspace/fs-ipc.cjs:208,630` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/workspace/sqlite.cjs:71` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 
 ## Kalite ve arayüz
@@ -93,10 +93,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, explorer, extensions, lsp, mcp, merge-conflicts, motion, performance, preview, remote-ssh, search-palette, smart-welcome, sqlite-viewer, sync-deploy, terminal, testing, updates
-- Kural→test bağı (`enforcedBy`): 45/45 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/166
+- Kural→test bağı (`enforcedBy`): 45/45 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/167
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2069, `src/i18n/uiTextTheme.ts` 1464, `src/components/FileTree.tsx` 1205, `src/components/GitPanel.tsx` 1180, `src/components/SettingsPage.tsx` 1082, `src/components/AIAssistant.tsx` 969
-- Üretim paketi (dist varsa): toplam JS 9644 KB; en büyük: index-BwIQ5PRV.js 379 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-BO3QDAHk.js 316 KB, babel-1v-hkW-n.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2070, `src/i18n/uiTextTheme.ts` 1464, `src/components/FileTree.tsx` 1215, `src/components/GitPanel.tsx` 1180, `src/components/SettingsPage.tsx` 1082, `src/components/AIAssistant.tsx` 969
+- Üretim paketi (dist varsa): toplam JS 9648 KB; en büyük: index-Y2wnhmwO.js 380 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-DGvq-jsl.js 316 KB, babel-1v-hkW-n.js 312 KB

@@ -1,6 +1,7 @@
 // Dosya işlemleri: ağacı yenile, oluştur, taşı/yeniden adlandır (açık sekmeleri yeni yola çevirir), çoğalt, sil.
 // App.tsx'ten çıkarıldı (22.12.2026); davranış birebir aynı, durum App.tsx'te kalır. Kural: docs/brain/actions/explorer.md
 import { useEffect, useRef, useState } from 'react';
+import { useEvent } from './useEvent';
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
 import type { FileItem } from '../types';
 import { t } from '../i18n/uiText';
@@ -189,6 +190,28 @@ export function useFileOperations(d: FileOperationsDeps) {
     if (copied.length || r.skipped) addLog(r.skipped ? 'warn' : 'info', t('expImportDone').replace('{n}', String(copied.length)).replace('{s}', String(r.skipped ?? 0)));
   };
 
+  /** Zip'le: seçili öğeler aynı klasörde <ad>.zip olur (var olan ezilmez); Geri al yığınına 'create' olarak yazılır. */
+  const handleZip = async (paths: string[]) => {
+    const api = window.electronAPI;
+    if (!api?.zipItems || !paths.length) return;
+    const r = await api.zipItems(paths);
+    if (!r.success || !r.path) { addLog('error', t('expZipFail').replace('{e}', r.error ?? '')); return; }
+    record({ kind: 'create', to: r.path });
+    await refreshTree();
+    addLog(r.skipped ? 'warn' : 'info', t('expZipDone').replace('{n}', String(r.count ?? 0)).replace('{s}', String(r.skipped ?? 0)));
+  };
+
+  /** Zip'i çıkar: arşivin yanında <ad> klasörüne açılır (var olan ezilmez); zip-slip, bomba ve şifreli arşiv ana süreçte reddedilir. */
+  const handleUnzip = async (zipPath: string) => {
+    const api = window.electronAPI;
+    if (!api?.unzip || !zipPath) return;
+    const r = await api.unzip(zipPath);
+    if (!r.success || !r.path) { addLog('error', t('expUnzipFail').replace('{e}', r.error ?? '')); return; }
+    record({ kind: 'create', to: r.path });
+    await refreshTree();
+    addLog(r.skipped ? 'warn' : 'info', t('expUnzipDone').replace('{n}', String(r.files ?? 0)).replace('{s}', String(r.skipped ?? 0)));
+  };
+
   /** İki dosyayı karşılaştırır (git dışı): yan yana fark sekmesi açar. Açıkta kaydedilmemiş düzenleme varsa disk yerine o içerik kullanılır. */
   const handleCompare = async (a: FileItem, b: FileItem) => {
     const api = window.electronAPI;
@@ -258,5 +281,9 @@ export function useFileOperations(d: FileOperationsDeps) {
     }
   };
 
-  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, handleProperties, handleCompare, handleImport, undoCount };
+  // Gezgin için kararlı (useEvent) sürümler: FileTree memo'lu, her render'da yeni işlev almasın
+  const eImport = useEvent((dir: string) => void handleImport(dir));
+  const eZip = useEvent((paths: string[]) => void handleZip(paths));
+  const eUnzip = useEvent((p: string) => void handleUnzip(p));
+  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, handleProperties, handleCompare, eImport, eZip, eUnzip, undoCount };
 }

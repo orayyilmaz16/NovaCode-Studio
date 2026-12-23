@@ -28,6 +28,7 @@ import {
   Undo2,
   Info,
   Columns,
+  Archive,
 } from 'lucide-react';
 import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
@@ -70,6 +71,9 @@ export interface FileTreeProps {
   onProperties?: (item: FileItem) => void;
   /** Yerel seçiciyle dosya/klasör içeri aktar (hedef klasör). */
   onImport?: (targetDir: string) => void;
+  /** Seçili öğeleri aynı klasörde .zip yap / .zip'i yanına klasör olarak çıkar. */
+  onZip?: (paths: string[]) => void;
+  onUnzip?: (zipPath: string) => void;
   /** Dosyanın git geçmişini Git panelinde gösterir. */
   onFileHistory?: (item: FileItem) => void;
   /** Seçili iki dosyayı yan yana karşılaştırır (git dışı). */
@@ -197,6 +201,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
   onUndo,
   onProperties,
   onImport,
+  onZip,
+  onUnzip,
   onFileHistory,
   onCompare,
   onMove,
@@ -565,6 +571,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
         { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(targetDir(item)) },
         { separator: true },
         { label: t('expCompare'), icon: <Columns size={13} />, disabled: !(many.length === 2 && many.every((i) => i.type === 'file' && i.path)) || !onCompare, onClick: () => onCompare?.(many[0], many[1]) },
+        { label: t('expZip'), icon: <Archive size={13} />, disabled: !onZip || !(many.length === 1 || sameFolder(many)) || many.some((i) => !i.path), onClick: () => onZip?.(many.map((i) => i.path as string)) },
+        { label: t('expUnzip'), icon: <Archive size={13} />, disabled: !onUnzip || !(many.length === 1 && many[0].type === 'file' && /\.zip$/i.test(many[0].name) && many[0].path), onClick: () => many[0].path && onUnzip?.(many[0].path) },
         { label: t('expBulkRename'), icon: <Pencil size={13} />, disabled: !sameFolder(many) || many.length > MAX_BULK, onClick: () => setBulk(many) },
         { label: t('expCopyPaths'), icon: <Copy size={13} />, disabled: !paths.length, onClick: () => copy(paths.join('\n')) },
         { label: t('expCopyRelPaths'), icon: <Copy size={13} />, disabled: !paths.length, onClick: () => copy(paths.map(relPath).join('\n')) },
@@ -591,6 +599,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
       { label: t('expProperties'), icon: <Info size={13} />, disabled: !item.path || !onProperties, onClick: () => onProperties?.(item) },
       { separator: true },
       { label: t('expReveal'), icon: <ExternalLink size={13} />, disabled: !item.path, onClick: () => item.path && void window.electronAPI?.revealInFolder(item.path) },
+      { label: t('expZip'), icon: <Archive size={13} />, disabled: !onZip || !item.path, onClick: () => item.path && onZip?.([item.path]) },
+      ...(item.type === 'file' && /\.zip$/i.test(item.name) ? [{ label: t('expUnzip'), icon: <Archive size={13} />, disabled: !onUnzip || !item.path, onClick: () => item.path && onUnzip?.(item.path) }] : []),
       { label: t('expImport'), icon: <UploadCloud size={13} />, disabled: !onImport || !targetDir(item), onClick: () => onImport?.(targetDir(item)) },
       { label: t('expOpenInTerminal'), icon: <SquareTerminal size={13} />, disabled: !dir || !onOpenInTerminal, onClick: () => dir && onOpenInTerminal?.(dir) }
     ];

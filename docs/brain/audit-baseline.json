@@ -148,7 +148,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/workspace/fs-ipc.cjs",
-   "n": 1,
+   "n": 2,
    "sev": "düşük"
   },
   {
