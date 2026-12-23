@@ -3,8 +3,8 @@ action: explorer
 purpose: Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
-watches: [src/services/fileTreeUtils.ts, src/components/FileTree.tsx, src/services/explorerSmart.ts, electron/workspace/fs-ipc.cjs, src/components/FileTypeIcon.tsx, src/components/SidebarSection.tsx, src/data/fileIconLoaders.ts, src/mockFiles.ts, src/services/brandIcons.ts, src/services/fileOps.ts, src/services/useFileMoves.ts, src/services/useFileOperations.ts, src/services/useWorkspaceOpen.ts, src/services/fileUndo.ts]
-enforcedBy: [scripts/tests/file-tree-utils.test.cjs, scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs, scripts/tests/file-undo.test.cjs]
+watches: [src/services/fileTreeUtils.ts, src/components/FileTree.tsx, src/services/explorerSmart.ts, electron/workspace/fs-ipc.cjs, src/components/FileTypeIcon.tsx, src/components/SidebarSection.tsx, src/data/fileIconLoaders.ts, src/mockFiles.ts, src/services/brandIcons.ts, src/services/fileOps.ts, src/services/useFileMoves.ts, src/services/useFileOperations.ts, src/services/useWorkspaceOpen.ts, src/services/fileUndo.ts, src/services/bulkRename.ts]
+enforcedBy: [scripts/tests/file-tree-utils.test.cjs, scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs, scripts/tests/file-undo.test.cjs, scripts/tests/bulk-rename.test.cjs]
 triggers: ["gezgin", "explorer", "dosya ağacı", "filtre", "sürükle", "taşı", "sırala", "gizli dosya", "klasör sıkıştır", "simge stili"]
 type: aksiyon
 ---
@@ -47,6 +47,9 @@ Bağlam menüsüne **Adı kopyala**, **Özellikler** (boyut, son değişiklik, k
 ## Dosya geçmişini göster (23.12.2026)
 Sağ tık menüsüne **Dosya geçmişini göster** eklendi (yalnız dosyalarda); Git panelinde o dosyanın commit listesi açılır. Ayrıntı [[actions/git-github|git-github]].
 
+## Toplu yeniden adlandırma (23.12.2026)
+Aynı klasörden en az iki öğe seçiliyken sağ tık → **Toplu yeniden adlandır…** (en çok 200 öğe). `BulkRenameDialog` (AppDialogs.tsx, mevcut `Shell` kalıbı, yeni yüzey yok) desen ister: `{ad}` uzantısız ad, `{ext}` noktalı uzantı, `{n}` sıra, `{n:3}` sıfır dolgulu; ilk 12 satırlık canlı önizleme gösterir, hata varsa **Uygula kapalıdır**. Plan saf mantıktır (`src/services/bulkRename.ts`): boş ad, geçersiz karakter (`\ / : * ? " < > |`, denetim karakterleri), `.`/`..`, sonda nokta/boşluk, Windows ayrılmış adları (CON, NUL, COM1…), 200 karakter üstü, iki öğenin aynı ada gitmesi (büyük/küçük harfe duyarsız), klasörde seçili olmayan aynı adlı öğe → reddedilir. Uygulama: her öğe için mevcut `onRename` (ana süreç yolu ve çakışmayı yine doğrular, açık sekmeler yeni yola geçer, her biri Geri al yığınına yazılır). KVKK: yalnız dosya adları bellekte işlenir. Testler: `bulk-rename.test.cjs`, `e2e-live` gezgin senaryosu (gerçek diskte toplu-1/2/3.txt).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -54,9 +57,9 @@ Sağ tık menüsüne **Dosya geçmişini göster** eklendi (yalnız dosyalarda);
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Ayrıntı notları:** [[explorer-gecmis]]
-- **Denetleyen testler:** `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`
-- **İzlediği kod:** `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts`, `src/services/fileUndo.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Son devir notları:** [[20261223-093858-dosya-karsilastir-734a|23.12.2026 · dosya-karsilastir]] · [[20261222-183930-gezgin-ozellikler-kopyala-9e11|22.12.2026 · gezgin-ozellikler-kopyala]] · [[20261222-181315-gezgin-olustur-geri-al-klavye-a11y-0c56|22.12.2026 · gezgin-olustur-geri-al-klavye-a11y]]
+- **Denetleyen testler:** `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`
+- **İzlediği kod:** `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts`, `src/services/fileUndo.ts`, `src/services/bulkRename.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Son devir notları:** [[20261223-102413-toplu-yeniden-adlandir-11bc|23.12.2026 · toplu-yeniden-adlandir]] · [[20261223-093858-dosya-karsilastir-734a|23.12.2026 · dosya-karsilastir]] · [[20261222-183930-gezgin-ozellikler-kopyala-9e11|22.12.2026 · gezgin-ozellikler-kopyala]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koruması]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] · [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi p…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` kanalı]] · [[karar-2026-12#06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı|06.12.2026 — Electron modülleri `electron/<konu>/` altı…]]
 - **Son sürümler (tahmini):** [[v1.34.0]] · [[v1.19.10]] · [[v1.19.0]]
 - **Harita:** [[MAP]]

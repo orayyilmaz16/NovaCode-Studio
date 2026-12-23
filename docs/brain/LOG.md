@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 23.12.2026 13:24 · auto/toplu-yeniden-adlandir
+<!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc3JjL2NvbXBv -->
+- Alan: [[actions/qa-automation|qa-automation]], [[actions/ui-design|ui-design]], [[actions/explorer|explorer]], [[actions/i18n|i18n]], [[actions/testing|testing]]
+- Kod (6): `scripts/e2e-live.cjs`, `src/components/AppDialogs.tsx`, `src/components/FileTree.tsx`, `src/i18n/uiTextComp.ts`, `scripts/tests/bulk-rename.test.cjs`, `src/services/bulkRename.ts`
+- Belge (12): `AGENT.md`, `changelog.d/README.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/qa-automation.md`, `docs/brain/actions/ui-design.md`, `docs/wiki/Editor-and-Explorer.md`, `docs/wiki/Editor-ve-Gezgin.md` … (+4)
+- Durum: ✓ belgelendi
+
 ## 23.12.2026 13:12 · auto/dosya-gecmisi-stash
 <!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/explorer|explorer]], [[actions/i18n|i18n]]
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (8): `AGENT.md`, `docs/brain/MAP.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/mcp.md`, `durum.d/20261210-000000-eski-00-aaaa.md`, `durum.d/20261210-000004-eski-04-aaaa.md`, `durum.d/README.md`, `durum.d/20261214-114653-mcp-gercek-belirtec-497f.md`
 - Durum: ✓ yalnız belge değişti
-
-## 14.12.2026 14:32 · auto/20261214-103858
-<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1zZXJ2ZXIuY2pzLHNj -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
-- Kod (8): `electron/mcp/mcp-server.cjs`, `scripts/obsidian-check.mjs`, `scripts/tests/mcp-mock-server.cjs`, `src/components/McpDetail.tsx`, `src/i18n/uiTextMcpDetail.ts`, `src/types.ts`, `electron/mcp/mcp-account.cjs`, `scripts/tests/mcp-account.test.cjs`
-- Belge (17): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/versioning.md` … (+9)
-- Durum: ✓ belgelendi

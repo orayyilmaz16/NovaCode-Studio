@@ -31,6 +31,8 @@ import {
 } from 'lucide-react';
 import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
+import { BulkRenameDialog } from './AppDialogs';
+import { MAX_BULK, type BulkRow } from '../services/bulkRename';
 import { dropNested } from '../services/fileTreeUtils';
 import { useSettingValue, useSettingsActions } from '../services/SettingsContext';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -91,6 +93,8 @@ const GIT_NAME_COLOR: Record<string, string> = {
 };
 export const normGitPath = (p?: string) => (p ? p.split('\\').join('/').toLowerCase() : '');
 
+/** Seçilen öğeler aynı klasörde mi (toplu yeniden adlandırma için). */
+const sameFolder = (items: FileItem[]) => items.length > 1 && items.every((i) => !!i.path && dirOf(i.path) === dirOf(items[0].path ?? '\0'));
 const dirOf = (p: string) => {
   const i = Math.max(p.lastIndexOf('/'), p.lastIndexOf('\\'));
   return i < 0 ? '' : p.slice(0, i);
@@ -224,6 +228,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   const [draft, setDraft] = useState('');
   const [nameError, setNameError] = useState(false);
   const [menu, setMenu] = useState<{ x: number; y: number; item: FileItem | null } | null>(null);
+  const [bulk, setBulk] = useState<FileItem[] | null>(null); // toplu yeniden adlandırma iletişim kutusunun öğeleri
   const [viewMenu, setViewMenu] = useState<{ x: number; y: number } | null>(null);
   const viewMenuWasOpen = useRef(false);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -557,6 +562,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
         { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(targetDir(item)) },
         { separator: true },
         { label: t('expCompare'), icon: <Columns size={13} />, disabled: !(many.length === 2 && many.every((i) => i.type === 'file' && i.path)) || !onCompare, onClick: () => onCompare?.(many[0], many[1]) },
+        { label: t('expBulkRename'), icon: <Pencil size={13} />, disabled: !sameFolder(many) || many.length > MAX_BULK, onClick: () => setBulk(many) },
         { label: t('expCopyPaths'), icon: <Copy size={13} />, disabled: !paths.length, onClick: () => copy(paths.join('\n')) },
         { label: t('expCopyRelPaths'), icon: <Copy size={13} />, disabled: !paths.length, onClick: () => copy(paths.map(relPath).join('\n')) },
         { separator: true },
@@ -1174,6 +1180,18 @@ ${t('expIgnoredTip')}` : item.path}
                   ...(onOpenFiles ? [{ label: t('openFiles'), icon: <UploadCloud size={13} />, onClick: onOpenFiles }] : [])
                 ]
           }
+        />
+      )}
+      {bulk && (
+        <BulkRenameDialog
+          names={bulk.map((i) => i.name)}
+          siblings={visible.filter((r) => bulk[0].path && dirOf(r.node.item.path ?? '') === dirOf(bulk[0].path)).map((r) => r.node.item.name)}
+          onCancel={() => setBulk(null)}
+          onApply={(rows: BulkRow[]) => {
+            const items = bulk;
+            setBulk(null);
+            for (const r of rows) { const it = items.find((i) => i.name === r.from); if (it) onRename(it, r.to); }
+          }}
         />
       )}
       {viewMenu && <PopupMenu x={viewMenu.x} y={viewMenu.y} onClose={() => setViewMenu(null)} items={viewItems()} />}

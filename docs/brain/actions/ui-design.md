@@ -103,6 +103,9 @@ Mevcut `ai-ctx-chip` kalıbı korunur: gizli dosyada `is-off` biçimiyle kilitli
 ## Git paneli: dosya geçmişi ve stash dosyaları (23.12.2026)
 Yeni bölümler mevcut `Section` ve satır kalıbını kullanır (yeni renk/gölge/animasyon yok); stash satırı genişleyince dosya listesi `ps-8` girintili küçük satırlarla gelir, dosya geçmişi bölümü kapatma düğmesiyle kaldırılır.
 
+## Toplu yeniden adlandırma kutusu (23.12.2026)
+`BulkRenameDialog` mevcut `Shell` iletişim kutusu kalıbını kullanır (düz yüzey, tek kenarlık, gölge yok, `btn-ghost`/`btn-primary`); hata satırları `text-rose-400`, yeni renk/animasyon yok.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

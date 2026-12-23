@@ -18,6 +18,7 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - Drag-and-drop move
 - **Multi-select:** Ctrl+click adds/removes, Shift+click selects a range, Ctrl+A selects all, Esc clears; copy, cut, drag and delete work in bulk
 - **Properties and copying:** the context menu has Copy name and Properties (size, date, item count); with several items selected, Copy paths. Shortcuts: Alt+Enter Properties, Shift+Alt+C copies the path (add Ctrl for the relative path)
+- **Bulk rename:** select several items in one folder, right-click → Bulk rename; pattern `{ad}`, `{ext}`, `{n}`, `{n:3}` (e.g. `photo-{n:3}{ext}`), live preview, blocked when names collide
 - **Compare:** select two files, right-click → Compare selected; a side-by-side diff tab opens (no git needed, unsaved edits included)
 - **Pinned tabs:** click the pin on a tab to move it to the front; it will not close with Ctrl+W, middle-click or the X until you unpin it (stored on this device only)
 - **Bookmarks:** Ctrl+Alt+K toggles a bookmark on the line, Ctrl+Alt+L / Ctrl+Alt+J jump to the next / previous one; stored on this device only

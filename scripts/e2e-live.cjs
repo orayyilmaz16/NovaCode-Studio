@@ -285,6 +285,15 @@ async function explorerClipboard() {
     ok(await app.call(`function () { const t = document.querySelector('[role=tree]'); return !!t && t.getAttribute('aria-multiselectable') === 'true'; }`), 'ağaç aria-multiselectable işaretli');
     ok(await app.call(`function () { const l = document.querySelector('[aria-live=polite].sr-only'); return !!l && /3/.test(l.textContent || ''); }`), 'seçim sayısı ekran okuyucuya duyurulur (canlı bölge)');
 
+    // Toplu yeniden adlandırma: seçili f1–f3 → toplu-1.txt … (iletişim kutusu, canlı önizleme, diske uygulanır)
+    ok(await rightClickPick('f1.txt', 'Toplu yeniden adlandır…'), 'menüden Toplu yeniden adlandır seçildi');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=alertdialog] #bulk-pattern')`), 5000), 'toplu yeniden adlandırma iletişim kutusu açıldı');
+    await app.key('a', 2, 'KeyA'); await app.send('Input.insertText', { text: 'toplu-{n}{ext}' }); await sleep(400);
+    ok(await app.ev(`/toplu-1\.txt/.test(document.querySelector('[role=alertdialog]').innerText) && /toplu-3\.txt/.test(document.querySelector('[role=alertdialog]').innerText)`), 'canlı önizleme yeni adları gösterir');
+    await app.ev(`[...document.querySelectorAll('[role=alertdialog] button')].find((b) => /Yeniden adlandır|Rename/.test(b.innerText) && !b.disabled).click()`);
+    ok(await waitFor(() => ['toplu-1.txt', 'toplu-2.txt', 'toplu-3.txt'].every((n) => fs.existsSync(at(n))) && !fs.existsSync(at('f1.txt')), 10000), 'üç dosya diskte toplu-1/2/3.txt olarak yeniden adlandırıldı');
+    ok(fs.readFileSync(at('toplu-1.txt'), 'utf8') === 'f1' && fs.readFileSync(at('toplu-3.txt'), 'utf8') === 'f3', 'içerikler korundu (sıra seçim sırasına göre)');
+
     // Ctrl basılı sürükle-bırak: sub içinde a.txt zaten var, kopya "a copy.txt" adıyla gelir; özgün kök dosya yerinde kalır
     const dragTo = (srcPath, dstPath, copy) => app.call(`function (srcPath, dstPath, copy) {
       const items = [...document.querySelectorAll('[role=treeitem]')];

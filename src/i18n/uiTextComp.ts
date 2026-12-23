@@ -205,6 +205,30 @@ export const COMP_TEXT = {
   appDontSave: {
     tr: "Kaydetme", en: "Don’t save", de: "Nicht speichern", ru: "Не сохранять", ar: "عدم الحفظ", es: "No guardar", fr: "Ne pas enregistrer", az: "Saxlama",
   },
+  expBulkRename: {
+    tr: "Toplu yeniden adlandır…", en: "Bulk rename…", de: "Mehrfach umbenennen…", ru: "Массовое переименование…", ar: "إعادة تسمية جماعية…", es: "Renombrar en lote…", fr: "Renommer en lot…", az: "Toplu adlandır…",
+  },
+  bulkPattern: {
+    tr: "Yeni ad deseni", en: "New name pattern", de: "Muster für neue Namen", ru: "Шаблон новых имён", ar: "نمط الاسم الجديد", es: "Patrón del nuevo nombre", fr: "Modèle du nouveau nom", az: "Yeni ad nümunəsi",
+  },
+  bulkHelp: {
+    tr: "{ad} = uzantısız ad · {ext} = uzantı · {n} = sıra numarası · {n:3} = 001 biçimi", en: "{ad} = name without extension · {ext} = extension · {n} = counter · {n:3} = 001 format", de: "{ad} = Name ohne Endung · {ext} = Endung · {n} = Zähler · {n:3} = Format 001", ru: "{ad} = имя без расширения · {ext} = расширение · {n} = счётчик · {n:3} = формат 001", ar: "{ad} = الاسم بدون الامتداد · {ext} = الامتداد · {n} = عدّاد · {n:3} = تنسيق 001", es: "{ad} = nombre sin extensión · {ext} = extensión · {n} = contador · {n:3} = formato 001", fr: "{ad} = nom sans extension · {ext} = extension · {n} = compteur · {n:3} = format 001", az: "{ad} = uzantısız ad · {ext} = uzantı · {n} = say · {n:3} = 001 formatı",
+  },
+  bulkApply: {
+    tr: "Yeniden adlandır", en: "Rename", de: "Umbenennen", ru: "Переименовать", ar: "إعادة التسمية", es: "Renombrar", fr: "Renommer", az: "Adlandır",
+  },
+  bulkErrEmpty: {
+    tr: "boş ad", en: "empty name", de: "leerer Name", ru: "пустое имя", ar: "اسم فارغ", es: "nombre vacío", fr: "nom vide", az: "boş ad",
+  },
+  bulkErrInvalid: {
+    tr: "geçersiz ad", en: "invalid name", de: "ungültiger Name", ru: "недопустимое имя", ar: "اسم غير صالح", es: "nombre no válido", fr: "nom invalide", az: "yanlış ad",
+  },
+  bulkErrDuplicate: {
+    tr: "aynı ada gidiyor", en: "same target name", de: "gleicher Zielname", ru: "одинаковое имя", ar: "نفس الاسم", es: "mismo nombre", fr: "même nom", az: "eyni ad",
+  },
+  bulkErrExists: {
+    tr: "bu adda öğe var", en: "name already exists", de: "Name existiert bereits", ru: "имя уже существует", ar: "الاسم موجود", es: "el nombre ya existe", fr: "le nom existe déjà", az: "bu adda element var",
+  },
   appCancel: {
     tr: "İptal", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Ləğv et",
   },

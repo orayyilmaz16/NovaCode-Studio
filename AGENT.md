@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: bulkRename.ts (saf plan), BulkRenameDialog, gezgin çoklu seçim menüsü, 8 dil, bulk-rename.test.cjs + e2e. Açık: yok. <!-- alan: explorer -->
 - 23.12.2026: git:fileLog, git:stashFiles, köprü, Git paneli bölümleri, 8 dil, testler. Açık: yok. <!-- alan: git-github -->
 - 23.12.2026: sekme sabitleme (pinnedTabs.ts, iğne düğmesi, kapanma koruması), 8 dil, pinned-tabs.test.cjs + e2e. Açık: yok. <!-- alan: editor-tools -->
 - 23.12.2026: sohbet bağlamında gizli dosya koruması (aiContext.ts, SECRET_FILE ile aynı desen), çip boyut/kesme gösterir, 8 dil, ai-context.test.cjs. Açık: yok. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 23.12.2026: yer imleri (bookmarks.ts, bookmarkEditor.ts), durum çubuğu LF/CRLF çevirme, bookmarks.test.cjs, e2e adımları, yeni aksiyon editor-tools. Açık: yok. <!-- alan: editor-tools -->
 - 22.12.2026: fs:statItem (salt okunur), Özellikler/Adı kopyala/Yolları kopyala, Alt+Enter ve Shift+Alt+C, 8 dil, testler. Açık: yok. <!-- alan: explorer -->
 - 22.12.2026: useTabGroups.ts (doSplit, closeInGroup, dropTab vb.), App.tsx 2097 → 2050, bütçe 2070. Açık: yok. <!-- alan: ui-design -->
-- 22.12.2026: Geri al oluşturmayı kapsar (yalnız yeni öğe), Shift+ok/Ctrl+Boşluk seçimi, aria-multiselectable + canlı bölge, e2e genişledi (klasör kopya, ad çakışması, Shift+tık) ve sağlamlaştırıldı, vault hız eşiği 30 sn. Açık: yok. <!-- alan: explorer -->
 <!-- durum:end -->

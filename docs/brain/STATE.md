@@ -158,7 +158,7 @@
 | `src/components/AgentWindow.tsx` | 710 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
-| `src/components/AppDialogs.tsx` | 81 |
+| `src/components/AppDialogs.tsx` | 114 |
 | `src/components/BranchPicker.tsx` | 199 |
 | `src/components/ChatAppearance.tsx` | 61 |
 | `src/components/ChatSessions.tsx` | 340 |
@@ -179,7 +179,7 @@
 | `src/components/EditorArea.tsx` | 937 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1182 |
+| `src/components/FileTree.tsx` | 1200 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1179 |
@@ -263,6 +263,7 @@
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 58 |
 | `src/services/brandIcons.ts` | 27 |
+| `src/services/bulkRename.ts` | 46 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 152 |
 | `src/services/completionSchedule.ts` | 69 |
@@ -381,7 +382,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
-| `src/i18n/uiTextComp.ts` | 347 |
+| `src/i18n/uiTextComp.ts` | 371 |
 | `src/i18n/uiTextConnectors.ts` | 248 |
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDb.ts` | 59 |
@@ -425,7 +426,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 366 |
+| `scripts/e2e-live.cjs` | 375 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -493,6 +494,7 @@
 | `scripts/tests/blame.test.cjs` | 39 |
 | `scripts/tests/bookmarks.test.cjs` | 42 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
+| `scripts/tests/bulk-rename.test.cjs` | 42 |
 | `scripts/tests/canvas.test.cjs` | 104 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/check-links.test.cjs` | 100 |
@@ -680,7 +682,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1500 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1508 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 142 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
