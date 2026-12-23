@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261223-163127-eklenti-calisma-ortami-fac3|23.12.2026 · eklenti-calisma-ortami]] → [[extensions]]
 - [[20261223-161749-beta-yml-kopya-2791|23.12.2026 · beta-yml-kopya]] → [[updates]]
 - [[20261223-160130-vault-beta-notlari-100b|23.12.2026 · vault-beta-notlari]] → [[versioning]]
 - [[20261223-155420-beta-workflow-yaml-1b3a|23.12.2026 · beta-workflow-yaml]] → [[versioning]]

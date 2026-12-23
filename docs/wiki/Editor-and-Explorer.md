@@ -64,7 +64,7 @@ File versions are kept on this device. You can turn it off in settings; turning 
 Open with `Ctrl+,`: a full page with search and live preview. Theme (dark/light/system, high contrast) and language change here. Right-to-left layout is available for Arabic.
 
 ## Extensions
-`Ctrl+Shift+X` opens the Open VSX store. **Color themes only**; extensions that run code are not supported.
+`Ctrl+Shift+X` opens the Open VSX store. Only **color themes** are installed from the store; store extensions' code never runs. Separately, if you turn on "Run local extensions (experimental)" in Settings → Extensions (off by default), extensions in `.nova/extensions/<name>/` (`extension.json` + `main.js`) of a trusted local folder run in an isolated environment and their commands appear in the command palette. An approval dialog appears on first use; see Privacy and Security.
 
 ## Customize layout
 The layout button in the title bar (or the View menu and command palette) opens a VS Code-like window, navigable with arrow keys and Enter. Toggle menu, activity, side, secondary (AI), panel and status bars; move the sidebar left/right; pick the command palette position and layout density; turn on full screen (`F11`), Zen mode (`Ctrl+K Z`, exit with `Esc Esc`) and centered layout. The undo button at the top resets everything.

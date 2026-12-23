@@ -14,7 +14,7 @@
 
 **Hata ayıklayıcı Python'u desteklemiyor.** Doğru, yalnız Node/JavaScript içindir.
 
-**Eklenti yükleyebilir miyim?** Yalnız renk temaları. Kod çalıştıran eklenti desteklenmez.
+**Eklenti yükleyebilir miyim?** Mağazadan yalnız renk temaları. Kod çalıştıran **yerel** eklentiler (`.nova/extensions/`) varsayılan kapalı, deneysel bir ayarın arkasındadır; yalıtılmış çalışır, ağa çıkamaz ve yalnız onayından sonra çalışır.
 
 **Web sürümünde terminal/Git yok.** Web sürümü yalnız geliştirme ve denemedir; bu özellikler masaüstüne bağlıdır.
 

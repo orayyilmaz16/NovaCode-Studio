@@ -625,6 +625,15 @@ export interface ElectronBridge {
     revoke: (kind: 'folders' | 'consent' | 'bases', value: string) => Promise<{ success: boolean }>;
     onChange: (callback: (s: { root: string; trusted: boolean }) => void) => () => void;
   };
+  /** Yerel eklenti çalışma ortamı (varsayılan KAPALI; ana süreç ayar/güven/yerel kapısını uygular). */
+  extSandbox?: {
+    enable: (on: boolean) => Promise<boolean>;
+    scan: () => Promise<{ ok: boolean; reason?: string; items: { dir: string; manifest?: unknown; manifestBytes?: number; digest?: string; approved?: boolean; error?: string }[] }>;
+    approve: (dir: string, digest: string) => Promise<{ ok: boolean; reason?: string }>;
+    revoke: (dir: string | null) => Promise<{ ok: boolean; removed: number }>;
+    load: (dir: string) => Promise<{ ok: boolean; reason?: string; code?: string; digest?: string }>;
+    canRead: (path: string) => Promise<boolean>;
+  };
   quitApp: () => Promise<void>;
   /** Pencere kapatılmak istenince ana süreç sorar; yanıt `respondClose(true|false)` ile verilir. Abonelik kaldırıcı döner. */
   onCloseRequest?: (callback: () => void) => () => void;

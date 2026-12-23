@@ -55,6 +55,6 @@ Açığı herkese açık issue'da yazma; depodaki `SECURITY.md` kanalını kulla
 
 
 ## Eklentiler ve kod çalıştırma
-Open VSX'ten yüklenen eklentiler yalnız **renk teması** katkısıdır; hiçbir eklenti kodu NovaCode içinde çalışmaz. Kod çalıştıran eklenti için güvenli bir tasarım hazırlandı (varsayılan izin yok, ağ yok, yalnız güvenilen klasör, kullanıcı onayı, varsayılan kapalı ayar), ancak **henüz uygulanmadı**; gerçek uygulamada doğrulanmadan açılmayacak.
+Open VSX'ten yüklenen eklentiler yalnız **renk teması** katkısıdır; hiçbir eklenti kodu NovaCode içinde çalışmaz. Çalışma klasöründeki `.nova/extensions/<ad>/` **yerel eklentileri** Ayarlar → Eklentiler → "Yerel eklentileri çalıştır (deneysel)" ile çalıştırabilirsin; ayar **varsayılan kapalıdır**. Eklenti yalıtılmış bir ortamda çalışır: ağa çıkamaz, dosya yazamaz, yalnız ileti gösterebilir ve (izin verirsen) etkin dosyanın metnini okuyabilir; veri cihazından çıkmaz. Her eklenti için adı, sürümü ve izinleri gösterilir, açık onayın istenir (kod değişirse yeniden sorulur). Güvenilmeyen klasörde ve uzak (SSH) çalışma alanında çalışmaz. Kaynak imzasızdır: yalnız tanıdığın kodu çalıştır. Onayları paletten ("Bu klasördeki eklenti onaylarını kaldır") geri alabilirsin.
 
 > **Güncelleme kanalı:** Ayarlar → Hakkında → Güncelleme kanalı (varsayılan Kararlı). Beta, GitHub ön sürümlerini de önerir; denetimde yine yalnız IP ve uygulama sürümü github.com'a gider.

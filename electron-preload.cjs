@@ -249,6 +249,15 @@ contextBridge.exposeInMainWorld('electronAPI', {
       return () => ipcRenderer.removeListener('trust:changed', listener);
     }
   },
+  // Yerel eklenti çalışma ortamı (electron/workspace/ext-sandbox.cjs). Varsayılan KAPALI ayar; ana süreç güven/yerel/ayar kapısını kendisi uygular.
+  extSandbox: {
+    enable: (on) => ipcRenderer.invoke('extsb:enable', on),
+    scan: () => ipcRenderer.invoke('extsb:scan'),
+    approve: (dir, digest) => ipcRenderer.invoke('extsb:approve', dir, digest),
+    revoke: (dir) => ipcRenderer.invoke('extsb:revoke', dir),
+    load: (dir) => ipcRenderer.invoke('extsb:load', dir),
+    canRead: (p) => ipcRenderer.invoke('extsb:canRead', p)
+  },
   quitApp: () => ipcRenderer.invoke('app:quit'),
   // Pencere kapanırken ana süreç kaydedilmemiş değişiklik sorar; renderer respondClose(true=kapat, false=vazgeç) ile yanıtlar (5 sn içinde)
   onCloseRequest: (cb) => {

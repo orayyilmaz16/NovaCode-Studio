@@ -41,12 +41,14 @@ const SettingsPage = lazy(() => import('./components/SettingsPage').then((m) => 
 const NewProjectDialog = lazy(() => import('./components/NewProjectDialog').then((m) => ({ default: m.NewProjectDialog })));
 const TrustDialog = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustDialog })));
 const McpApprovalDialog = lazy(() => import('./components/McpApprovalDialog').then((m) => ({ default: m.McpApprovalDialog })));
+const ExtSandboxUi = lazy(() => import('./components/ExtSandboxUi').then((m) => ({ default: m.ExtSandboxUi })));
 const McpUndoToast = lazy(() => import('./components/McpUndoToast').then((m) => ({ default: m.McpUndoToast })));
 const McpAskDialog = lazy(() => import('./components/McpAskDialog').then((m) => ({ default: m.McpAskDialog })));
 const McpPanel = lazy(() => import('./components/McpPanel').then((m) => ({ default: m.McpPanel })));
 const TrustBadge = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustBadge })));
 const RemoteDialog = lazy(() => import('./components/RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
 import { useTrust } from './services/trustService';
+import { useExtSandbox } from './services/useExtSandbox';
 import { useSettingValue, useSettingsActions, useSettingsEffect, useSettingsGetter } from './services/SettingsContext';
 import { useCollabToken } from './services/useCollabToken';
 import { getCollabRoomId } from './services/collabRoom';
@@ -271,6 +273,7 @@ export function App() {
   const { token: collabToken } = useCollabToken();
   // Çizimde kullanılan ayarlar (her biri ayrı abonelik; bu ayarlardan biri değişince yalnız App yeniden çizilir)
   const collabEnabled = useSettingValue('collabEnabled') === true;
+  const extSandboxOn = useSettingValue('extSandbox') === true; // yerel eklenti çalışma ortamı (varsayılan KAPALI)
   const collabUrl = String(useSettingValue('collabUrl'));
   const sidebarRight = useSettingValue('sidebarPosition') === 'right';
   const tabSize = Number(useSettingValue('tabSize')) || 2;
@@ -843,6 +846,8 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeFile, liveTick]
   );
+  // Yerel eklenti çalışma ortamı (kapalıyken yüklenmez; açıkken yalnız güvenilir + yerel klasör, ana süreç de denetler): palet komutları
+  const extCmds = useExtSandbox({ enabled: extSandboxOn, root: currentRootPath || '', trusted: trustState.trusted, remote: !!remoteHost, getActive: () => (activeView && activeView.path ? { path: activeView.path, text: activeView.content } : null) });
   const previewLive = useMemo(
     () => openFiles.map((o) => ({ path: o.path, content: getContent(o) })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1228,8 +1233,8 @@ export function App() {
   );
   // Paletteki sabit kısayol metinleri kullanıcının atadığı kısayola çevrilir (F-04)
   const paletteCommands: PaletteCommand[] = useMemo(
-    () => paletteCommandsRaw.map((c) => (c.shortcut ? { ...c, shortcut: remapShortcutLabel(c.shortcut, kbBindings) || undefined } : c)),
-    [paletteCommandsRaw, kbBindings]
+    () => [...paletteCommandsRaw.map((c) => (c.shortcut ? { ...c, shortcut: remapShortcutLabel(c.shortcut, kbBindings) || undefined } : c)), ...extCmds],
+    [paletteCommandsRaw, kbBindings, extCmds]
   );
 
   // Projesiz/dosyasız işe yaramayan düğmeler: soluk görünür, üzerine gelince nedenini söyler, tıklayınca bir şey yapmaz
@@ -1361,6 +1366,7 @@ export function App() {
       <LazyPanel><McpApprovalDialog /></LazyPanel>
       <LazyPanel><McpAskDialog /></LazyPanel>
       <LazyPanel><McpUndoToast /></LazyPanel>
+      {extSandboxOn && <LazyPanel><ExtSandboxUi /></LazyPanel>}
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
       {remoteMenu && (
         <LazyPanel>

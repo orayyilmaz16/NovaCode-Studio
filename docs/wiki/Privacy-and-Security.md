@@ -55,6 +55,6 @@ The "Tunnel" row opens a port of your connected SSH server on this computer, bou
 
 
 ## Extensions and running code
-Extensions installed from Open VSX contribute only a **color theme**; no extension code runs inside NovaCode. A secure design for code-running extensions has been prepared (no permissions by default, no network, trusted folders only, user consent, off by default), but it is **not implemented yet** and will not be enabled before it is verified in the real app.
+Extensions installed from Open VSX contribute only a **color theme**; no extension code runs inside NovaCode. You can run **local extensions** from `.nova/extensions/<name>/` in your workspace via Settings → Extensions → "Run local extensions (experimental)"; the setting is **off by default**. An extension runs in an isolated environment: no network, no file writes, it can only show messages and (if you allow it) read the text of the active file; data never leaves your device. For each extension its name, version and permissions are shown and your explicit approval is requested (asked again if the code changes). It does not run in untrusted folders or remote (SSH) workspaces. The source is unsigned: only run code you know. You can revoke approvals from the palette ("Remove extension approvals for this folder").
 
 > **Update channel:** Settings → About → Update channel (Stable by default). Beta also offers GitHub pre-releases; checking sends only your IP and app version to github.com, same as before.

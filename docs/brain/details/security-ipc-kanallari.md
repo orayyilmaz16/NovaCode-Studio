@@ -28,6 +28,9 @@ Dosya geçmişi ve stash önizlemesi için eklenen iki git kanalı salt okunurdu
 ## fs:zipItems / fs:unzip (23.12.2026)
 Zip çıkarma güvenilmeyen girdidir: zip-slip, bomba (sayı/boyut/oran), şifreli, zip64, sembolik bağ ve gizli dosya reddedilir ya da atlanır; arşiv yazmadan önce bellekte tümden doğrulanır; hedef her zaman arşivin yanında yeni klasör, `wx` ile yazılır. Zip'lemede gizli dosya ve sembolik bağ arşive girmez (sızıntıyı önler). Uzak (SSH) reddedilir. Testler: `zip.test.cjs`, `fs-handlers.test.cjs`.
 
+## extsb:* (6 kanal, 23.12.2026)
+Yerel eklenti çalışma ortamı kanalları (`electron/workspace/ext-sandbox.cjs`): `extsb:enable` (yalnız boolean; açınca `nova-ext:` işleyicisi eklenir), `extsb:scan`, `extsb:approve(dir, digest)`, `extsb:revoke(dir|null)`, `extsb:load(dir)`, `extsb:canRead(path)`. Ortak kapı: ayar açık + klasör var + yerel (ssh/URL değil) + güvenilir; aksi `disabled/untrusted/remote` döner. Girdi doğrulama: `dir` `NAME_RE`, özet 64 hex, yol `isValidPath` + `insideWorkspace` + `SECRET_FILE`; okunan dosyalar `lstat` + gerçek yol eşitliği (symlink/junction yok) + boyut sınırı. Onay yalnız renderer'daki kullanıcı penceresinden gelir ve ana süreçte özet yeniden doğrulanır. Veri cihazdan çıkmaz (3. parti yok). Testi `ext-sandbox-host.test.cjs`, gerçek Electron `e2e-live.cjs` extsandbox. Tasarım: [[eklenti-api-tasarimi]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

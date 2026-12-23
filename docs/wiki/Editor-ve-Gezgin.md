@@ -65,7 +65,7 @@ Dosya sürümleri bu cihazda tutulur. Ayarlardan kapatılabilir; kapatınca sili
 `Ctrl+,` ile açılır; arama ve canlı önizlemeli tam sayfadır. Tema (koyu/açık/sistem, yüksek kontrast) ve dil buradan değişir. Arapça için sağdan sola yerleşim vardır.
 
 ## Eklentiler
-`Ctrl+Shift+X` ile Open VSX mağazası açılır. **Yalnız renk temaları** desteklenir; kod çalıştıran eklenti desteklenmez.
+`Ctrl+Shift+X` ile Open VSX mağazası açılır. Mağazadan **yalnız renk temaları** yüklenir; mağaza eklentilerinin kodu çalışmaz. Ayrıca, Ayarlar → Eklentiler'den "Yerel eklentileri çalıştır (deneysel)" açılırsa (varsayılan kapalı), güvenilen yerel klasördeki `.nova/extensions/<ad>/` eklentileri (`extension.json` + `main.js`) yalıtılmış ortamda çalışır ve komutları komut paletinde görünür. İlk kullanımda onay penceresi çıkar; ayrıntı: Gizlilik ve Güvenlik.
 
 ## Düzeni özelleştir
 Başlıktaki düzen düğmesi (veya Görünüm menüsü ve komut paleti) VS Code benzeri bir pencere açar; ok tuşları ve Enter ile gezilir. Menü, etkinlik, kenar, ikincil (yapay zekâ), panel ve durum çubuğunu aç/kapat; kenar çubuğunu sola/sağa al; komut paletinin konumunu ve düzen yoğunluğunu seç; tam ekran (`F11`), Zen modu (`Ctrl+K Z`, çıkış `Esc Esc`) ve ortalanmış düzeni aç. Sol üstteki geri düğmesi her şeyi varsayılana döndürür.

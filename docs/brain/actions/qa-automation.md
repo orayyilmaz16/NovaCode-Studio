@@ -75,6 +75,7 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 
 ## Sekme sabitleme denetimi (23.12.2026)
 `e2e-live` arama/kaydet senaryosu iğneye basınca sekmenin sabitlendiğini ve kapat düğmesinin kalktığını, yolun `localStorage`'a yazıldığını, Ctrl+W'nin sabitlenmiş sekmeyi kapatmadığını ve sabitleme kalkınca düğmenin geri geldiğini gerçek uygulamada sınar (iki ardışık koşu temiz).
+`E2E_ONLY=extsandbox` (23.12.2026): yerel eklenti yalıtımı gerçek Electron'da sınanır: yerel TCP dinleyicisi (pozitif kontrollü) eklenti ağ saldırısında 0 bağlantı görmeli; çerçeve CDP ile (OOPIF hedef oturumu) ham CSP sınamasından geçer ve aynı Worker sınaması CSP'siz çerçevede dinleyiciye ulaşır (kontrol); sonsuz döngü ve bellek bombası zaman aşımıyla sonlanır, izin/güven/yeniden onay kapıları denetlenir. Başka bir geliştirme sunucusu 5173'teyse `E2E_PORT=<boş port>` ver: betik dist'i o portta sunar ve ana sürece `NOVA_DEV_PORT` (yalnız paketlenmemiş sürümde geçerli) iletir; aksi hâlde `localhost` ::1 üzerindeki başka sunucuya gidip yanlış kodu sınayabilir. Betikte `Kapat` metnine tıklama: başlık çubuğunun pencere kapatma düğmesiyle eşleşir ve uygulamayı kapatır.
 
 ## Toplu yeniden adlandırma denetimi (23.12.2026)
 `e2e-live` gezgin senaryosu çoklu seçimden iletişim kutusunu açar, deseni yazar, canlı önizlemeyi doğrular ve gerçek diskte `toplu-1/2/3.txt` oluştuğunu, içeriklerin korunduğunu sınar (iki ardışık koşu temiz).
