@@ -1,0 +1,59 @@
+---
+action: shortcuts
+purpose: Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi, ekran okuyucu duyuruları ve yüksek kontrast
+reads: [BRAIN, ui-design, settings, smart-welcome, i18n, security-kvkk]
+watches: [src/services/shortcutSheet.ts, src/components/ShortcutSheet.tsx, src/services/gettingStarted.ts, src/components/GettingStarted.tsx, src/services/announcer.ts, src/components/HelpLayer.tsx, src/services/keybindings.ts, src/services/shortcutHandler.ts, src/components/KeybindingsEditor.tsx, src/i18n/uiTextHelp.ts]
+writes: [CHANGELOG, DECISIONS, AGENT]
+enforcedBy: [scripts/tests/help-a11y.test.cjs, scripts/tests/keybindings.test.cjs]
+triggers: ["kısayol", "hızlı başvuru", "başlarken", "ekran okuyucu", "aria-live", "yüksek kontrast", "forced-colors", "shortcut sheet", "getting started"]
+type: aksiyon
+---
+# Aksiyon: Kısayol hızlı başvurusu, Başlarken, ekran okuyucu ve yüksek kontrast
+
+23.12.2026'da eklendi (onboarding/yardım/erişilebilirlik denetimi). Hepsi cihaz içi; ağ, IPC, analitik yok. Ayarlar şemasına dokunmaz.
+
+## Ne eksikti
+- Kısayol düzenleyici (`KeybindingsEditor`) yalnız özelleştirilebilir komutları listeler; sabit tuşlar (F1, F5, F10/F11, Esc) hiçbir yerde toplu görünmüyordu ve "bir bakışta oku" ekranı yoktu. Karşılama ipuçları da tuşları sabit yazıyordu (kullanıcı değiştirse bile eski tuşu gösteriyordu).
+- İlk kullanımda yönlendiren bir ilerleme listesi yoktu (karşılamada yalnız bağlantılar ve öneriler vardı).
+- Ekran okuyucu için uygulama düzeyinde canlı bölge yoktu (sekme değişimi, kayıt sessizdi); `prefers-contrast` ve `forced-colors` (Windows Yüksek Karşıtlık) desteği yoktu.
+
+## 1) Kısayol hızlı başvurusu
+| Dosya | Görev |
+|---|---|
+| `src/services/shortcutSheet.ts` | Saf mantık: `buildSheet` (gruplama, arama), `GROUP_OF` (her komut bir grupta), `FIXED_ROWS` (sabit tuşlar) + açık/kapalı dış deposu |
+| `src/components/ShortcutSheet.tsx` | Salt okunur pencere: `role=dialog`, `aria-modal`, odak tuzağı (`useFocusTrap`), arama (`type=search`), sonuç sayısı `aria-live` |
+| `src/components/HelpLayer.tsx` | App'te tek satır; sayfayı ve "Kısayolları düzenle" ile `KeybindingsEditor`'ı açar |
+- Açma: **Ctrl+F1** (özelleştirilebilir komut `shortcutSheet`), Komut Paleti, Yardım menüsü. Düz `F1` hâlâ palet (işleyici değiştirici tuş kontrolü yapar).
+- Gösterilen tuşlar etkin eşlemedir (varsayılan + kullanıcı); özel olan "özel", değiştirilemeyen "sabit" etiketi alır. Kaldırılmış kısayol "yok" görünür.
+- Karşılama (`LandingPage`) ipuçları ve bağlantı ipuçları artık etkin eşlemeyi gösterir; kısayol kaldırıldıysa tuş rozeti çizilmez (yanlış tuş yazılmaz).
+- Yeni komut eklerken `GROUP_OF`'a grup yaz (editör komutları otomatik "edit"); test eksiği yakalar.
+
+## 2) Başlarken listesi
+`src/services/gettingStarted.ts` (+ `GettingStarted.tsx`, karşılamada `SmartWelcome` üstünde). 6 adım: klasör aç, yeni dosya, AI, Git, terminal, kısayollara göz at. Adıma tıklamak eylemi çalıştırır ve adımı tamamlar; yuvarlak onay kutusu (`role=checkbox`, `aria-checked`) elle işaretler/geri alır; ilerleme çubuğu `role=progressbar` ve metinle ("2/6 adım tamam") verilir; "Rehberi gizle" ile kapanır, yerine "Başlarken rehberini göster" bağlantısı kalır.
+- **KVKK:** veri = kapalı listedeki adım kimlikleri + "gizli" bayrağı. Amaç: ilerlemeyi hatırlamak. Yer: yalnız bu cihaz (`localStorage`, `nova.gettingStarted.v1`); ağa/3. tarafa/yurt dışına aktarım yok. Hukuki sebep: kullanıcının kendi eylemiyle oluşan, kimliksiz yerel tercih (KVKK m. 5/2-f meşru menfaat, `smart-welcome` ile aynı denge; kişisel veri sayılabilecek içerik yok). Saklama: sürekli, kullanıcı gizler; depolamayı silmek sıfırlar. Alışkanlık deposundan (`habits`) bağımsızdır.
+
+## 3) Ekran okuyucu duyuruları (`src/services/announcer.ts`)
+Görünmeyen iki canlı bölge (`polite` = `role=status`, `assertive` = `role=alert`) `HelpLayer` içinde. `diffAnnouncement` saf karardır: etkin sekme değişti ("Etkin sekme: x"), kirli→temiz ("Kaydedildi: x"), son sekme kapandı. İlk çizimde sessizdir. Aynı cümle art arda gelirse sona görünmez boşluk eklenir (yeniden okunur). Başka yerden: `announce(metin, 'polite'|'assertive')` (metin `t()` ile 8 dilde olmalı). Dosya adı yalnız ekran okuyucuya gider; kaydedilmez, gönderilmez.
+
+## 4) Yüksek kontrast (`src/style.css` sonu)
+Ayar anahtarı yok, işletim sistemi ayarına uyar. `prefers-contrast: more`: kenarlık jetonu koyulaşır (koyu/açık tema ayrı), odak halkası 2 px. `forced-colors: active`: odak halkası `Highlight`, `kbd` kenarlıklı, zeminle çizilen öğeler (ilerleme dolgusu, onay kutusu, anahtar) `Highlight` ile görünür kalır. Yeni gölge/renk/animasyon yok.
+
+## Gerçek Electron'da denenmedi
+Pencere açılışı, Ctrl+F1'in Monaco odaktayken çalışması, NVDA/Narrator okuması ve Windows Yüksek Karşıtlık görünümü yalnız kodla/sunucu tarafı çizimle doğrulandı; ana oturumda elle denenmeli.
+
+## Bilinçli yapılmadı
+Ayarlar sayfasında ayrı anahtar (şema yasak; ipucu rehberi tek tıkla gizlenir), hata mesajı yeniden yazımı (kapsam geniş, ayrı iş), uzaktan analitik (KVKK).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[ui-design]] · [[settings]] · [[smart-welcome]] · [[i18n]] · [[security-kvkk]]
+- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[AGENT]]
+- **Denetleyen testler:** `help-a11y.test.cjs`, `keybindings.test.cjs`
+- **İzlediği kod:** `src/services/shortcutSheet.ts`, `src/components/ShortcutSheet.tsx`, `src/services/gettingStarted.ts`, `src/components/GettingStarted.tsx`, `src/services/announcer.ts`, `src/components/HelpLayer.tsx`, `src/services/keybindings.ts`, `src/services/shortcutHandler.ts`, `src/components/KeybindingsEditor.tsx`, `src/i18n/uiTextHelp.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[settings]] (kod ×2, test ×1) · [[smart-welcome]] (kod ×2, test ×1) · [[ui-design]] (kod ×2, test ×1) · [[i18n]] (kod ×1)
+- **Açık işler:** [[20261223-164225-yardim-erisilebilirlik-65bf|23.12.2026 · yardim-erisilebilirlik]]: gerçek Electron'da Ctrl+F1 (Monaco odaktayken), NVDA/Narrator ve Windows Yüksek Karşıtlık…
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yardım ve erişilebilirlik kısayol hızlı başvurusu, Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast|23.12.2026 — Yardım ve erişilebilirlik: kısayol hızlı b…]]
+- **Son sürümler (tahmini):** [[v1.24.0]] · [[v1.5.0]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

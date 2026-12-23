@@ -311,6 +311,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   openFolderDialog: () => ipcRenderer.invoke('dialog:openFolder'),
   recentFolders: () => ipcRenderer.invoke('workspace:recent'),
   openRecentFolder: (folderPath) => ipcRenderer.invoke('workspace:open', folderPath),
+  forgetRecentFolder: (folderPath) => ipcRenderer.invoke('workspace:recent-forget', folderPath),
   openFileDialog: () => ipcRenderer.invoke('dialog:openFiles'),
   readDirectory: (dirPath, opts) => ipcRenderer.invoke('fs:readDir', dirPath, opts && opts.shallow === true ? { shallow: true } : undefined),
   // Başarı: içerik (dize). Başarısız: { success:false, error:'file-too-large'|'binary-file', size }. opts.maxBytes eşiği artırır.
@@ -389,6 +390,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitPushTag: (repoPath, name) => ipcRenderer.invoke('git:pushTag', repoPath, name),
   gitStashList: (repoPath) => ipcRenderer.invoke('git:stashList', repoPath),
   gitStashFiles: (repoPath, index) => ipcRenderer.invoke('git:stashFiles', repoPath, index),
+  gitCompare: (repoPath, base, head) => ipcRenderer.invoke('git:compare', repoPath, base, head),
+  gitCommitTemplate: (repoPath) => ipcRenderer.invoke('git:commitTemplate', repoPath),
   gitFileLog: (repoPath, relPath, limit) => ipcRenderer.invoke('git:fileLog', repoPath, relPath, limit),
   gitStashPush: (repoPath, message, includeUntracked) => ipcRenderer.invoke('git:stashPush', repoPath, message, includeUntracked),
   gitStashApply: (repoPath, index) => ipcRenderer.invoke('git:stashApply', repoPath, index),

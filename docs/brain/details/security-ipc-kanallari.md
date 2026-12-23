@@ -19,6 +19,9 @@ Satır blame için eklenen `git:blameLine` salt okunurdur: `guard` (GitHub bağl
 ## Sohbet bağlamı gizli dosya koruması (23.12.2026)
 Sohbet/ajan penceresinin etkin dosya bağlamı artık `SECRET_FILE` ile aynı desenle (`src/services/aiContext.ts`) gizli dosyaları (.env, anahtar, kimlik bilgisi) hiç göndermez; önceden yalnız ajan araçları ve satır içi tamamlama korunuyordu. Desen eşitliği `ai-context.test.cjs` ile zorlanır. Ayrıntı: [[actions/ai-assistant|ai-assistant]].
 
+## git:compare, git:commitTemplate ve git:diffFile `base` (23.12.2026)
+`git:compare` salt okunurdur: `guard` (GitHub bağlı + geçerli yol), iki ref `refOk` ile (`-` ile başlayan/`REF_RE` dışı reddedilir) doğrulanır, git'e yalnız sabit argüman dizisi ve `--` ile gider; çıktı boyutu 50 commit / 200 dosya ile sınırlıdır. `git:commitTemplate` yalnız `commit.template` ayarının işaret ettiği dosyayı okur: yol `realpath` sonrası depo ya da ev klasörü içinde olmak zorundadır (ayar sistem dosyasına çevrilse bile `/etc/passwd`, `win.ini` gibi dosyalar okunmaz), dosya normal ve ≤ 16 KB olmalı, NUL içermemeli; içerik yalnız metin olarak renderer'a döner. `git:diffFile`'a eklenen isteğe bağlı `base`, `refOk` ile doğrulanır ve `merge-base` ile çözülür; yeni yol yazma yetkisi vermez. Test: `scripts/tests/git-compare.test.cjs`.
+
 ## git:fileLog ve git:stashFiles (23.12.2026)
 Dosya geçmişi ve stash önizlemesi için eklenen iki git kanalı salt okunurdur: `guard` (GitHub bağlı + geçerli yol), dosya yolu `safeRelPaths` ile depo içinde, stash indeksi `stashRef` ile doğrulanır, `--` ayracıyla seçenek enjeksiyonu yok. Veri yerel git geçmişidir (commit başlığı, yazar adı); cihazdan çıkmaz, kaydedilmez. Testler: `git.test.cjs`, `blame.test.cjs`.
 

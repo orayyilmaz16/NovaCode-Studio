@@ -7,13 +7,13 @@ Son tarama: 23.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
-| Performans | kritik 0 · yüksek 0 · orta 3 · düşük 71 |
+| Performans | kritik 0 · yüksek 0 · orta 3 · düşük 73 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 9 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `PERF-SYNC-FS` electron/workspace/ext-sandbox.cjs
+- Yeni/artan: yok
 - Giderilen: yok
 
 ## Güvenlik
@@ -25,9 +25,9 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | PERF-BIGFILE | `src/App.tsx:1` | 2030 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1306 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1314 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1476 satır: bölünmeli / memo ile ayrıştırılmalı |
-| düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:112` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
+| düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:117` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:104,109,112…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:470,472` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -40,7 +40,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/dev/lsp.cjs:49` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/notebook-kernel.cjs:83` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/testrun.cjs:38` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
-| düşük | PERF-SYNC-FS | `electron/git/git.cjs:436,439` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron/git/git.cjs:446,449,576…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/git/github.cjs:28,41,57…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/mcp/mcp-host.cjs:52,60` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/mcp/mcp-store.cjs:22,34` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -54,16 +54,16 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/terminal/term.cjs:62` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/workspace/ext-sandbox.cjs:227,237,306` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
 | düşük | PERF-SYNC-FS | `electron/workspace/ext.cjs:251,252,267` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
-| düşük | PERF-SYNC-FS | `electron/workspace/fs-ipc.cjs:208,651` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron/workspace/fs-ipc.cjs:208,662` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/workspace/sqlite.cjs:71` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 
 ## Kalite ve arayüz
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| düşük | Q-ANY | `src/components/EditorArea.tsx:87,183,371…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
+| düşük | Q-ANY | `src/components/EditorArea.tsx:88,189,379…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
 | düşük | Q-ANY | `src/services/bookmarkEditor.ts:6` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/httpClient.ts:52` | `any` kullanımı (strict tip güvenliği) |
-| düşük | Q-TODO | `src/i18n/uiText.ts:328` | Açık TODO/FIXME |
+| düşük | Q-TODO | `src/i18n/uiText.ts:332` | Açık TODO/FIXME |
 | düşük | Q-TODO | `src/services/todoSearch.ts:2` | Açık TODO/FIXME |
 
 ## Doğrulanmış yanlış pozitifler (elle incelendi, sayıma girmez)
@@ -85,19 +85,19 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 94/100** (ceza: yaklaşan boyut −6)
+- **Kasa sağlık skoru: 92/100** (ceza: yaklaşan boyut −8)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/performance|performance]] 16 KB, [[actions/security-kvkk|security-kvkk]] 18 KB, [[actions/versioning|versioning]] 17 KB
+- Yaklaşan (≥ 16 KB): [[actions/performance|performance]] 16 KB, [[actions/search-palette|search-palette]] 16 KB, [[actions/security-kvkk|security-kvkk]] 18 KB, [[actions/versioning|versioning]] 17 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
-- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, explorer, lsp, mcp, merge-conflicts, motion, preview, remote-ssh, search-palette, smart-welcome, sqlite-viewer, sync-deploy, terminal, testing, updates
-- Kural→test bağı (`enforcedBy`): 45/45 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/174
+- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, mcp, merge-conflicts, motion, preview, remote-ssh, sqlite-viewer, sync-deploy, testing, updates
+- Kural→test bağı (`enforcedBy`): 46/46 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/181
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2030, `src/i18n/uiTextTheme.ts` 1476, `src/components/FileTree.tsx` 1306, `src/components/GitPanel.tsx` 1180, `src/components/SettingsPage.tsx` 1083, `src/i18n/uiText.ts` 983
-- Üretim paketi (dist varsa): toplam JS 9892 KB; en büyük: PtyView-Dtp_KTZt.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2030, `src/i18n/uiTextTheme.ts` 1476, `src/components/FileTree.tsx` 1314, `src/components/GitPanel.tsx` 1196, `src/components/SettingsPage.tsx` 1083, `src/i18n/uiText.ts` 987
+- Üretim paketi (dist varsa): toplam JS 9973 KB; en büyük: PtyView-C6bQXkcC.js 331 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB

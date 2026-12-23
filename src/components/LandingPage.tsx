@@ -1,11 +1,14 @@
 import React from 'react';
-import { FilePlus, FileCode2, FolderOpen, Folder, GitBranch, Sparkles, SquareTerminal, ChevronRight, Server } from 'lucide-react';
+import { FilePlus, FileCode2, FolderOpen, Folder, GitBranch, Sparkles, SquareTerminal, ChevronRight, Server, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { SmartWelcome } from './SmartWelcome';
+import { GettingStarted } from './GettingStarted';
+import { formatCombo, getBindings } from '../services/keybindings';
 import type { HabitAction } from '../services/habits';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextRemote'; // uzak sunucu metinleri
+import '../i18n/uiTextExplorerNav'; // son klasör yönetimi metinleri
 
 interface LandingPageProps {
   onNewFile: () => void;
@@ -17,6 +20,8 @@ interface LandingPageProps {
   onOpenTerminal: () => void;
   onOpenRecent: (path: string) => void;
   recentFolders: { path: string; name: string }[];
+  /** Son klasörler listesinden çıkar (null = tümünü temizle); yalnız cihazdaki kayıt silinir. */
+  onForgetRecent?: (path: string | null) => void;
   /** Açık bir çalışma klasörü var mı (klasör gerektiren öneriler yalnız o zaman çıkar). */
   hasFolder: boolean;
   githubLogin?: string | null;
@@ -56,9 +61,12 @@ const Card: React.FC<{ icon: React.ReactNode; title: string; desc: string; onCli
 const Tip: React.FC<{ label: string; keys: string; index: number }> = ({ label, keys, index }) => (
   <li style={{ ['--i' as string]: index + 3 }} className="motion-rise flex items-center justify-between gap-3 h-7 text-[12px] text-zinc-400">
     <span className="truncate">{label}</span>
-    <kbd className="shrink-0 px-1.5 py-px rounded border border-nv-border bg-nv-input text-[11px] font-mono text-zinc-300">{keys}</kbd>
+    {keys && <kbd className="shrink-0 px-1.5 py-px rounded border border-nv-border bg-nv-input text-[11px] font-mono text-zinc-300">{keys}</kbd>}
   </li>
 );
+
+// Etkin tuşu (varsayılan ya da kullanıcının özelleştirdiği) gösterir; kısayol kaldırılmışsa boş döner, yanlış tuş yazılmaz.
+const kb = (id: string) => formatCombo(getBindings()[id] ?? null);
 
 const LandingPageImpl: React.FC<LandingPageProps> = ({
   onNewFile,
@@ -70,6 +78,7 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
   onOpenTerminal,
   onOpenRecent,
   recentFolders,
+  onForgetRecent,
   hasFolder,
   githubLogin,
   showOnStartup,
@@ -104,6 +113,8 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
           </div>
         </header>
 
+        <GettingStarted onOpenFolder={onOpenFolder} onNewFile={onNewFile} onOpenAI={onOpenAI} onOpenGit={onOpenGit} onOpenTerminal={onOpenTerminal} />
+
         <SmartWelcome hasFolder={hasFolder} onAction={onSmartAction} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-10 flex-1 content-start">
@@ -113,9 +124,9 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
               <h2 id="wel-start" className="text-[16px] font-normal text-zinc-200 mb-3">
                 {t('welStart')}
               </h2>
-              <LinkRow icon={<FilePlus size={16} />} label={t('newFile')} hint="Ctrl+N" onClick={onNewFile} />
-              <LinkRow icon={<FileCode2 size={16} />} label={t('openFiles')} hint="Ctrl+Shift+O" onClick={onOpenFiles} />
-              <LinkRow icon={<FolderOpen size={16} />} label={t('openFolder')} hint="Ctrl+O" onClick={onOpenFolder} />
+              <LinkRow icon={<FilePlus size={16} />} label={t('newFile')} hint={kb('newFile')} onClick={onNewFile} />
+              <LinkRow icon={<FileCode2 size={16} />} label={t('openFiles')} hint={kb('openFiles')} onClick={onOpenFiles} />
+              <LinkRow icon={<FolderOpen size={16} />} label={t('openFolder')} hint={kb('openFolder')} onClick={onOpenFolder} />
               {onOpenRemote && <LinkRow icon={<Server size={16} />} label={t('rmConnect')} onClick={onOpenRemote} />}
               <LinkRow
                 icon={<GitBranch size={16} />}
@@ -125,23 +136,30 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
             </section>
 
             <section aria-labelledby="wel-recent">
-              <h2 id="wel-recent" className="text-[16px] font-normal text-zinc-200 mb-3">
+              <h2 id="wel-recent" className="text-[16px] font-normal text-zinc-200 mb-3 flex items-center gap-2">
                 {t('welRecent')}
+                {onForgetRecent && recentFolders.length > 0 && (
+                  <button onClick={() => onForgetRecent(null)} title={t('expRecentClear')} aria-label={t('expRecentClear')} className="motion-press ms-auto size-6 inline-flex items-center justify-center rounded text-zinc-500 hover:text-zinc-100 hover:bg-nv-hover"><X size={13} /></button>
+                )}
               </h2>
               {recentFolders.length === 0 ? (
                 <p className="text-[13px] text-zinc-500">{t('welNoRecent')}</p>
               ) : (
                 recentFolders.map((f) => (
-                  <button
-                    key={f.path}
-                    onClick={() => onOpenRecent(f.path)}
-                    title={f.path}
-                    className="group motion-press flex items-baseline gap-3 h-8 px-2 -mx-2 rounded-md text-[13px] hover:bg-nv-hover w-full text-start"
-                  >
-                    <Folder size={14} className="self-center shrink-0 text-zinc-500" />
-                    <span className="text-indigo-300 group-hover:text-indigo-200 shrink-0">{f.name}</span>
-                    <span className="text-zinc-500 text-[12px] truncate" dir="ltr">{f.path}</span>
-                  </button>
+                  <div key={f.path} className="group flex items-center h-8 px-2 -mx-2 rounded-md hover:bg-nv-hover">
+                    <button
+                      onClick={() => onOpenRecent(f.path)}
+                      title={f.path}
+                      className="motion-press flex-1 min-w-0 flex items-baseline gap-3 h-8 text-[13px] text-start"
+                    >
+                      <Folder size={14} className="self-center shrink-0 text-zinc-500" />
+                      <span className="text-indigo-300 group-hover:text-indigo-200 shrink-0">{f.name}</span>
+                      <span className="text-zinc-500 text-[12px] truncate" dir="ltr">{f.path}</span>
+                    </button>
+                    {onForgetRecent && (
+                      <button onClick={() => onForgetRecent(f.path)} title={t('expRecentRemove')} aria-label={`${t('expRecentRemove')}: ${f.name}`} className="motion-press shrink-0 size-6 inline-flex items-center justify-center rounded text-zinc-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-zinc-100"><X size={13} /></button>
+                    )}
+                  </div>
                 ))
               )}
             </section>
@@ -165,12 +183,12 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
                 {t('welTips')}
               </h2>
               <ul>
-                <Tip label={t('welTipQuickOpen')} keys="Ctrl+P" index={0} />
-                <Tip label={t('welTipPalette')} keys="Ctrl+Shift+P" index={1} />
-                <Tip label={t('welTipSearch')} keys="Ctrl+Shift+F" index={2} />
-                <Tip label={t('welTipAi')} keys="Ctrl+Shift+L" index={3} />
-                <Tip label={t('welTipTerminal')} keys="Ctrl+`" index={4} />
-                <Tip label={t('welTipSettings')} keys="Ctrl+," index={5} />
+                <Tip label={t('welTipQuickOpen')} keys={kb('quickOpen')} index={0} />
+                <Tip label={t('welTipPalette')} keys={kb('commandPalette')} index={1} />
+                <Tip label={t('welTipSearch')} keys={kb('findInFiles')} index={2} />
+                <Tip label={t('welTipAi')} keys={kb('ai')} index={3} />
+                <Tip label={t('welTipTerminal')} keys={kb('terminal')} index={4} />
+                <Tip label={t('welTipSettings')} keys={kb('settings')} index={5} />
               </ul>
             </section>
           </div>

@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GitHistory } from './GitHistory';
+import { GitCompare } from './GitCompare';
+import { CommitTemplateButton } from './CommitTemplateButton';
 import { useFileHistoryRequest, requestFileHistory } from '../services/fileHistoryBridge';
 import { AiCommitButton } from './AiCommitButton';
 import { GitPrimaryButton } from './GitPrimaryButton';
@@ -31,11 +33,13 @@ import {
   Archive,
   Check,
   CopyPlus,
+  GitCompareArrows,
   X
 } from 'lucide-react';
 import type { FileItem, GitCommitFile, GitCommitInfo, GitFile, GitResult, GitStash, GitStatus, GithubRepoInfo } from '../types';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
+import '../i18n/uiTextGitExtras';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { useSettingValue } from '../services/SettingsContext';
 import { explainGit, splitPath } from '../services/gitExplain';
@@ -215,6 +219,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   useEffect(() => {
     try { localStorage.setItem('nova.git.sections', JSON.stringify(open)); } catch { /* depolama yoksa sessiz geç */ }
   }, [open]);
+  const [cmpOpen, setCmpOpen] = useState(false);
   const [pr, setPr] = useState({ title: '', body: '', draft: false });
   const [pub, setPub] = useState({ name: '', isPrivate: true });
   const prOpen = !!open.pr;
@@ -395,14 +400,14 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   }
 
   // ---- Fark sekmesi ----
-  const openFileDiff = async (req: { path: string; orig?: string; staged?: boolean; ref?: string }, title: string) => {
+  const openFileDiff = async (req: { path: string; orig?: string; staged?: boolean; ref?: string; base?: string }, title: string) => {
     const res = await api.gitDiffFile(repo, req);
     if (!res.success) {
       say('err', explainGit(res));
       return;
     }
     const name = splitPath(req.path).name;
-    const idKey = req.ref ? `commit:${req.ref}` : req.staged ? 'staged' : 'unstaged';
+    const idKey = req.base ? `compare:${req.base}...${req.ref}` : req.ref ? `commit:${req.ref}` : req.staged ? 'staged' : 'unstaged';
     onOpenDiff({
       id: `diff:${idKey}:${req.path}`,
       name: title,
@@ -721,6 +726,9 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             <button className={iconBtn} title={t('scmMerge')} aria-label={t('scmMerge')} disabled={isBusy} onClick={() => onPicker('merge')}>
               <GitMerge size={14} />
             </button>
+            <button className={iconBtn} title={t('gxCompareTitle')} aria-label={t('gxCompareTitle')} aria-pressed={cmpOpen} onClick={() => setCmpOpen((v) => !v)}>
+              <GitCompareArrows size={14} />
+            </button>
             <button className={iconBtn} title={t('scmRefreshTip')} aria-label={t('scmRefreshTip')} onClick={() => void onRefresh()}>
               <RefreshCw size={13} />
             </button>
@@ -812,6 +820,11 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       </div>
       </Section>
 
+      {cmpOpen && (
+        <GitCompare repo={repo} onClose={() => setCmpOpen(false)}
+          onOpenFile={(f, base, head) => void openFileDiff({ path: f.path, orig: f.orig, ref: head, base }, t('gxCompareDiffTitle').replace('{n}', splitPath(f.path).name).replace('{b}', base).replace('{h}', head))} />
+      )}
+
       {/* Commit: açılır bölüm; mesaj alanı ve karakter sayacı */}
       <Section title={t('gitCommit')} count={staged.length} open={!!open.commit} onToggle={() => tog('commit')}>
       <form onSubmit={(e) => void doCommit(e)} className="p-1 pb-2 space-y-2">
@@ -843,7 +856,9 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
           <span className={`pointer-events-none absolute end-2 bottom-1.5 font-mono text-[10px] tabular-nums ${subjectLen > 72 ? 'text-amber-300' : 'text-zinc-500'}`}>{message.length}</span>
         </div>
         {subjectLen > 72 && <p role="status" className="text-[11px] text-amber-300 leading-relaxed">{t('scmSubjectLong').replace('{n}', String(subjectLen))}</p>}
-        <div className="flex">
+        <div className="flex items-center gap-1">
+          <CommitTemplateButton repo={repo} message={message} disabled={isBusy || aiBusy} onChange={setMessage} />
+          <div className="flex flex-1 min-w-0">
           {/* Akıllı ana düğme: değişiklik varken Commit; commit sonrası sıradaki adım (Dalı yayınla / Gönder / Çek / Eşzamanla) */}
           <GitPrimaryButton
             state={primary}
@@ -865,6 +880,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
           >
             <ChevronDown size={14} />
           </button>
+          </div>
         </div>
         {canSmart && <p className="text-[11px] text-zinc-500 leading-relaxed">{t('scmCommitAllHint')}</p>}
         {feedback && (

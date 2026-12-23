@@ -171,6 +171,19 @@ export interface GitDiffRequest {
   orig?: string;
   staged?: boolean;
   ref?: string;
+  /** Dal karşılaştırma: ref ile birlikte verilirse sol taraf base ile ref'in ortak atasındaki sürümdür. */
+  base?: string;
+}
+
+export interface GitCompareResult {
+  success: boolean;
+  stderr?: string;
+  ahead?: number;
+  behind?: number;
+  commits?: Array<{ hash: string; author: string; when: string; subject: string }>;
+  commitsTruncated?: boolean;
+  files?: Array<{ status: string; path: string; orig?: string }>;
+  filesTruncated?: boolean;
 }
 
 export interface GitStash {
@@ -295,6 +308,9 @@ export interface ReplaceOpts {
   regex?: boolean;
   caseSensitive?: boolean;
   wholeWord?: boolean;
+  /** Dosya kapsamı (virgülle ayrılmış glob listesi); yalnız önizlemede kullanılır. */
+  include?: string;
+  exclude?: string;
   id?: string;
   selection?: { path: string; lines: number[] }[];
 }
@@ -425,7 +441,7 @@ export interface ElectronBridge {
   };
   search: {
     files: () => Promise<{ root: string; files: string[] }>;
-    text: (opts: { query: string; regex?: boolean; caseSensitive?: boolean; wholeWord?: boolean; id?: string }) => Promise<{ results: SearchHit[]; truncated: boolean; error?: string; partial?: boolean; cancelled?: boolean }>;
+    text: (opts: { query: string; regex?: boolean; caseSensitive?: boolean; wholeWord?: boolean; include?: string; exclude?: string; id?: string }) => Promise<{ results: SearchHit[]; truncated: boolean; error?: string; partial?: boolean; cancelled?: boolean }>;
     /** Çok terimli akıllı arama (en çok 8 düz terim): isabetler hangi terimleri içerdiğini (t) taşır; names = yol/dosya adı eşleşmeleri. */
     smart: (opts: { terms: string[]; caseSensitive?: boolean; id?: string }) => Promise<SmartSearchResult>;
     cancel: (id: string) => Promise<{ success: boolean }>;
@@ -675,6 +691,8 @@ export interface ElectronBridge {
   };
   openFolderDialog: () => Promise<{ rootPath: string; rootName: string; trusted?: boolean; tree: FileItem[] } | { error: string } | null>;
   recentFolders: () => Promise<{ path: string; name: string }[]>;
+  /** Son klasörler listesinden çıkarır (diske dokunmaz); null = listeyi temizle. */
+  forgetRecentFolder?: (folderPath: string | null) => Promise<{ success: boolean }>;
   openRecentFolder: (folderPath: string) => Promise<{ rootPath: string; rootName: string; trusted?: boolean; tree: FileItem[] } | { error: string }>;
   openFileDialog: () => Promise<FileItem[]>;
   readDirectory: (dirPath: string, opts?: { shallow?: boolean }) => Promise<FileItem[]>;
@@ -761,6 +779,10 @@ export interface ElectronBridge {
   gitPushTag: (repoPath: string, name: string) => Promise<GitResult>;
   gitStashList: (repoPath: string) => Promise<{ success: boolean; stashes: GitStash[] }>;
   gitStashFiles: (repoPath: string, index: number) => Promise<{ success: boolean; stderr?: string; files?: Array<{ status: string; path: string }> }>;
+  /** Salt okunur dal karşılaştırma: head'de olup base'de olmayan commit'ler ve ortak atadan beri değişen dosyalar. Hatalar: invalid-ref, compare-failed. */
+  gitCompare: (repoPath: string, base: string, head: string) => Promise<GitCompareResult>;
+  /** `commit.template` ayarındaki şablon metni ('#' satırları atılmış); yoksa boş. */
+  gitCommitTemplate: (repoPath: string) => Promise<{ success: boolean; template?: string }>;
   gitFileLog: (repoPath: string, relPath: string, limit?: number) => Promise<{ success: boolean; stderr?: string; commits?: Array<{ hash: string; author: string; when: string; subject: string }> }>;
   gitStashPush: (repoPath: string, message?: string, includeUntracked?: boolean) => Promise<GitResult>;
   gitStashApply: (repoPath: string, index: number) => Promise<GitResult>;

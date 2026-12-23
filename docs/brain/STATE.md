@@ -74,7 +74,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 519 |
-| `electron-preload.cjs` | 449 |
+| `electron-preload.cjs` | 452 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -95,8 +95,9 @@
 | `electron/dev/lsp.cjs` | 301 |
 | `electron/dev/notebook-kernel.cjs` | 178 |
 | `electron/dev/testrun.cjs` | 176 |
+| `electron/git/git-extras.cjs` | 48 |
 | `electron/git/git-hunks.cjs` | 121 |
-| `electron/git/git.cjs` | 685 |
+| `electron/git/git.cjs` | 725 |
 | `electron/git/github.cjs` | 562 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
@@ -123,11 +124,12 @@
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/ext-sandbox.cjs` | 375 |
 | `electron/workspace/ext.cjs` | 341 |
-| `electron/workspace/fs-ipc.cjs` | 720 |
+| `electron/workspace/fs-ipc.cjs` | 731 |
 | `electron/workspace/history.cjs` | 171 |
 | `electron/workspace/preview.cjs` | 78 |
+| `electron/workspace/search-glob.cjs` | 83 |
 | `electron/workspace/search-rules.cjs` | 7 |
-| `electron/workspace/search.cjs` | 402 |
+| `electron/workspace/search.cjs` | 410 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 139 |
 | `electron/workspace/templates.cjs` | 165 |
@@ -140,7 +142,7 @@
 |---|---|
 | `src/App.tsx` | 2029 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 867 |
+| `src/types.ts` | 889 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -165,8 +167,9 @@
 | `src/components/ChatAppearance.tsx` | 61 |
 | `src/components/ChatSessions.tsx` | 340 |
 | `src/components/ChipSlider.tsx` | 58 |
-| `src/components/CommandPalette.tsx` | 191 |
+| `src/components/CommandPalette.tsx` | 197 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
+| `src/components/CommitTemplateButton.tsx` | 55 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
 | `src/components/ComposerPicker.tsx` | 107 |
@@ -178,21 +181,24 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
-| `src/components/EditorArea.tsx` | 945 |
+| `src/components/EditorArea.tsx` | 954 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 68 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1305 |
+| `src/components/FileTree.tsx` | 1313 |
 | `src/components/FileTypeIcon.tsx` | 226 |
+| `src/components/GettingStarted.tsx` | 63 |
+| `src/components/GitCompare.tsx` | 128 |
 | `src/components/GitHistory.tsx` | 355 |
-| `src/components/GitPanel.tsx` | 1179 |
+| `src/components/GitPanel.tsx` | 1195 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
 | `src/components/GithubAccount.tsx` | 162 |
 | `src/components/GithubProfile.tsx` | 23 |
 | `src/components/GithubProfileWindow.tsx` | 94 |
+| `src/components/HelpLayer.tsx` | 42 |
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
-| `src/components/LandingPage.tsx` | 193 |
+| `src/components/LandingPage.tsx` | 211 |
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
@@ -217,21 +223,25 @@
 | `src/components/PortsPanel.tsx` | 152 |
 | `src/components/Preview.tsx` | 385 |
 | `src/components/ProblemsPanel.tsx` | 87 |
-| `src/components/PtyView.tsx` | 152 |
+| `src/components/PtyView.tsx` | 185 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 313 |
 | `src/components/RemoteMenu.tsx` | 162 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
-| `src/components/SearchPanel.tsx` | 641 |
+| `src/components/SearchPanel.tsx` | 667 |
 | `src/components/SettingsPage.tsx` | 1082 |
+| `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
 | `src/components/SnippetsEditor.tsx` | 96 |
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 203 |
+| `src/components/StatusIndent.tsx` | 48 |
+| `src/components/TabContextMenu.tsx` | 54 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 733 |
+| `src/components/TerminalSearchBar.tsx` | 65 |
 | `src/components/TestPanel.tsx` | 223 |
 | `src/components/ThinkingMenu.tsx` | 148 |
 | `src/components/TimelinePanel.tsx` | 151 |
@@ -260,8 +270,9 @@
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
 | `src/services/analytics.ts` | 72 |
+| `src/services/announcer.ts` | 40 |
 | `src/services/appHelpers.ts` | 35 |
-| `src/services/appMenus.ts` | 221 |
+| `src/services/appMenus.ts` | 228 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
@@ -269,6 +280,7 @@
 | `src/services/bulkRename.ts` | 46 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 164 |
+| `src/services/commitType.ts` | 31 |
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
 | `src/services/composerPicker.ts` | 144 |
@@ -280,8 +292,9 @@
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
 | `src/services/devContainer.ts` | 134 |
-| `src/services/editorBridge.ts` | 220 |
+| `src/services/editorBridge.ts` | 302 |
 | `src/services/editorTheme.ts` | 130 |
+| `src/services/editorToolCommands.ts` | 17 |
 | `src/services/environments.ts` | 63 |
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
@@ -297,6 +310,8 @@
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 89 |
+| `src/services/gettingStarted.ts` | 47 |
+| `src/services/gitCompare.ts` | 31 |
 | `src/services/gitExplain.ts` | 31 |
 | `src/services/gitFormatOnly.ts` | 92 |
 | `src/services/gitGraph.ts` | 58 |
@@ -306,7 +321,8 @@
 | `src/services/historyFilter.ts` | 15 |
 | `src/services/httpClient.ts` | 63 |
 | `src/services/httpFile.ts` | 75 |
-| `src/services/keybindings.ts` | 288 |
+| `src/services/indentTools.ts` | 13 |
+| `src/services/keybindings.ts` | 289 |
 | `src/services/lang.ts` | 26 |
 | `src/services/lineDiff.ts` | 71 |
 | `src/services/lspClient.ts` | 213 |
@@ -332,23 +348,28 @@
 | `src/services/previewKind.ts` | 11 |
 | `src/services/problems.ts` | 165 |
 | `src/services/ptyBus.ts` | 37 |
+| `src/services/quickOpenQuery.ts` | 20 |
 | `src/services/recentCommands.ts` | 34 |
 | `src/services/recentFiles.ts` | 34 |
-| `src/services/recentFolders.ts` | 28 |
+| `src/services/recentFolders.ts` | 34 |
 | `src/services/searchSmart.ts` | 300 |
 | `src/services/session.ts` | 103 |
 | `src/services/settings.ts` | 461 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
-| `src/services/shortcutHandler.ts` | 96 |
+| `src/services/shortcutHandler.ts` | 98 |
+| `src/services/shortcutSheet.ts` | 73 |
 | `src/services/snippetsIo.ts` | 28 |
 | `src/services/splitLayout.ts` | 135 |
+| `src/services/tabMenu.ts` | 27 |
 | `src/services/tasks.ts` | 135 |
 | `src/services/terminalBridge.ts` | 54 |
 | `src/services/terminalMenu.ts` | 100 |
+| `src/services/terminalSearch.ts` | 41 |
 | `src/services/terminalText.ts` | 164 |
 | `src/services/testParse.ts` | 154 |
 | `src/services/testRunStore.ts` | 106 |
+| `src/services/textTransforms.ts` | 69 |
 | `src/services/timeAgo.ts` | 23 |
 | `src/services/todoSearch.ts` | 6 |
 | `src/services/tokenGuides.ts` | 188 |
@@ -386,7 +407,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 982 |
+| `src/i18n/uiText.ts` | 986 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -397,8 +418,12 @@
 | `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 595 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
+| `src/i18n/uiTextEditor.ts` | 103 |
+| `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextExtSandbox.ts` | 90 |
+| `src/i18n/uiTextGitExtras.ts` | 132 |
 | `src/i18n/uiTextHabits.ts` | 234 |
+| `src/i18n/uiTextHelp.ts` | 135 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
@@ -510,6 +535,7 @@
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/collab-invite.test.cjs` | 62 |
+| `scripts/tests/commit-type.test.cjs` | 80 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/composer-picker.test.cjs` | 38 |
@@ -525,6 +551,7 @@
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
 | `scripts/tests/e2e-live.test.cjs` | 21 |
+| `scripts/tests/editor-menus.test.cjs` | 89 |
 | `scripts/tests/egress.test.cjs` | 45 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
@@ -543,6 +570,7 @@
 | `scripts/tests/fs-handlers.test.cjs` | 310 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
+| `scripts/tests/git-compare.test.cjs` | 135 |
 | `scripts/tests/git-hunks.test.cjs` | 176 |
 | `scripts/tests/git-numstat.test.cjs` | 68 |
 | `scripts/tests/git-primary.test.cjs` | 151 |
@@ -550,12 +578,13 @@
 | `scripts/tests/git.test.cjs` | 192 |
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
+| `scripts/tests/help-a11y.test.cjs` | 148 |
 | `scripts/tests/history-filter.test.cjs` | 27 |
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/http-client.test.cjs` | 80 |
 | `scripts/tests/i18n-chunks.test.cjs` | 24 |
 | `scripts/tests/i18n-split.test.cjs` | 120 |
-| `scripts/tests/i18n.test.cjs` | 100 |
+| `scripts/tests/i18n.test.cjs` | 101 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
 | `scripts/tests/ipc-input-report.test.cjs` | 39 |
@@ -595,8 +624,10 @@
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
 | `scripts/tests/pty.test.cjs` | 117 |
+| `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
 | `scripts/tests/recent-files.test.cjs` | 37 |
+| `scripts/tests/recent-forget.test.cjs` | 64 |
 | `scripts/tests/release-beta.test.cjs` | 157 |
 | `scripts/tests/release-verify.test.cjs` | 18 |
 | `scripts/tests/release.test.cjs` | 161 |
@@ -608,6 +639,7 @@
 | `scripts/tests/sbom.test.cjs` | 24 |
 | `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
+| `scripts/tests/search-scope.test.cjs` | 64 |
 | `scripts/tests/search-smart.test.cjs` | 103 |
 | `scripts/tests/secrets.test.cjs` | 146 |
 | `scripts/tests/services.test.cjs` | 140 |
@@ -674,7 +706,7 @@
 | ext | `ext:checkUpdates`, `ext:details`, `ext:install`, `ext:list`, `ext:search`, `ext:uninstall` |
 | extsb | `extsb:approve`, `extsb:canRead`, `extsb:enable`, `extsb:load`, `extsb:revoke`, `extsb:scan` |
 | fs | `fs:copyItem`, `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:importFiles`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:statItem`, `fs:statMany`, `fs:unzip`, `fs:writeFile`, `fs:zipItems` |
-| git | `git:amend`, `git:applyHunks`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
+| git | `git:amend`, `git:applyHunks`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | http | `http:send` |
@@ -697,7 +729,7 @@
 | ui | `ui:setTheme` |
 | update | `update:check`, `update:download`, `update:install`, `update:releases`, `update:runtime-latest`, `update:state` |
 | win | `win:close`, `win:is-maximized`, `win:minimize`, `win:toggle-maximize` |
-| workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:wsl-distros` |
+| workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:recent-forget`, `workspace:wsl-distros` |
 
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
@@ -907,7 +939,7 @@
 | [[debugging]] | `docs/brain/actions/debugging.md` | Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını |
 | [[devcontainer]] | `docs/brain/actions/devcontainer.md` | Dev Container desteği: yapılandırma üretme ve terminali güvenli kapsayıcıda açma (Docker) |
 | [[doc-sync]] | `docs/brain/actions/doc-sync.md` | Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü) |
-| [[editor-tools]] | `docs/brain/actions/editor-tools.md` | Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J) ve durum çubuğu satır sonu (LF/CRLF) çevirme |
+| [[editor-tools]] | `docs/brain/actions/editor-tools.md` | Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J), satır sonu (LF/CRLF), sekme bağlam menüsü, girinti menüsü, satır/metin dönüştürme komutları |
 | [[explorer]] | `docs/brain/actions/explorer.md` | Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları |
 | [[extensions]] | `docs/brain/actions/extensions.md` | Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı |
 | [[git-github]] | `docs/brain/actions/git-github.md` | Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip |
@@ -929,6 +961,7 @@
 | [[search-palette]] | `docs/brain/actions/search-palette.md` | Komut paleti (Ctrl+P / >), proje araması, satıra git |
 | [[security-kvkk]] | `docs/brain/actions/security-kvkk.md` | IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı |
 | [[settings]] | `docs/brain/actions/settings.md` | Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler |
+| [[brain/actions/shortcuts|shortcuts]] | `docs/brain/actions/shortcuts.md` | Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi, ekran okuyucu duyuruları ve yüksek kontrast |
 | [[smart-welcome]] | `docs/brain/actions/smart-welcome.md` | Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uyumlu, kapatılabilir |
 | [[source-control]] | `docs/brain/actions/source-control.md` | Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri |
 | [[sqlite-viewer]] | `docs/brain/actions/sqlite-viewer.md` | SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu |

@@ -27,6 +27,9 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - **Bulk rename:** select several items in one folder, right-click → Bulk rename; pattern `{ad}`, `{ext}`, `{n}`, `{n:3}` (e.g. `photo-{n:3}{ext}`), live preview, blocked when names collide
 - **Compare:** select two files, right-click → Compare selected; a side-by-side diff tab opens (no git needed, unsaved edits included)
 - **Pinned tabs:** click the pin on a tab to move it to the front; it will not close with Ctrl+W, middle-click or the X until you unpin it (stored on this device only)
+- **Tab menu:** right-click a tab (or the Menu key / Shift+F10): Close others / to the right / saved, copy path, pin, split right. Bulk close skips pinned and unsaved tabs
+- **Indentation menu:** click "Spaces: 4" in the status bar: spaces/tabs, width (2/3/4/8), convert indentation to spaces or tabs, detect from file (this document only)
+- **Line and text commands:** in the command palette (Ctrl+Shift+P): sort lines, remove duplicates, reverse, remove blank lines; UPPER/lower case, camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE. Each is one undo step
 - **Bookmarks:** Ctrl+Alt+K toggles a bookmark on the line, Ctrl+Alt+L / Ctrl+Alt+J jump to the next / previous one; stored on this device only
 - **Line endings:** click LF/CRLF in the status bar to convert the file's line endings (undoable)
 - **Keyboard selection:** Shift+Up/Down selects a range, Ctrl+Space adds/removes the focused item; the selection count is announced to screen readers
@@ -48,10 +51,14 @@ The welcome page shows a **For you** section: three suggestion cards ranked by h
 | Go to line | `Ctrl+G` |
 | Snippet | `$` |
 | Back up / move snippets | Export and Import in the snippets editor (JSON file, 256 KB at most) |
+| Open a file at a line | `Ctrl+P` → `file:line` (e.g. `app.tsx:42`) |
 | Search and replace in project | `Ctrl+Shift+F` |
+| Limit search to some files | Filter button in the Search panel: "Files to include" (`src/**, *.ts`) and "Files to exclude" (`**/*.test.ts, docs`); the replace preview follows the same scope |
 | Save Markdown as HTML | Download button in the preview bar (single script-free file; use Print to get a PDF) |
 | Multiple cursors | `Alt` + click (can be switched to `Ctrl/Cmd` in Settings → Editor → Cursor) |
 | TODO and FIXME lines in the project | Command palette → "Find TODO and FIXME" |
+
+**Recent folders:** on the Welcome page and in the empty Explorer, the X next to a row removes that folder from the list and the X on top clears the list. Only the record on this device is deleted; the folder itself is untouched.
 
 **Smart search** has three modes: Full, Smart and AI. Smart expands terms (Turkish→English, synonyms) and ranks by relevance. AI mode sends only the query text to the local model; file names and contents are not sent.
 

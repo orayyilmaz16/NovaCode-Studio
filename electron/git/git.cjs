@@ -6,6 +6,7 @@ const fs = require('fs');
 const os = require('os');
 const crypto = require('crypto');
 const hunks = require('./git-hunks.cjs');
+const extras = require('./git-extras.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
 const { parseNumstat } = require('../ai/ai-commit.cjs');
 
@@ -420,7 +421,16 @@ function register({ runGit, github, isValidPath }) {
     let modified = '';
     if (o.ref !== undefined) {
       if (!(typeof o.ref === 'string' && (SHA_RE.test(o.ref) || (await refOk(repoPath, o.ref))))) return bad('invalid-ref');
-      original = (await show(`${o.ref}^:${base}`)) ?? '';
+      if (o.base !== undefined) {
+        // Dal karşılaştırma: ortak atadan (merge-base) o.ref'e; üç noktalı karşılaştırmayla aynı sol taraf
+        if (!(await refOk(repoPath, o.base))) return bad('invalid-ref');
+        const mb = await runGit(['merge-base', o.base, o.ref], repoPath);
+        const mbHash = mb.success ? mb.stdout.trim() : '';
+        if (!SHA_RE.test(mbHash)) return bad('no-merge-base');
+        original = (await show(`${mbHash}:${base}`)) ?? '';
+      } else {
+        original = (await show(`${o.ref}^:${base}`)) ?? '';
+      }
       modified = (await show(`${o.ref}:${rel[0]}`)) ?? '';
     } else if (o.staged) {
       original = (await show(`HEAD:${base}`)) ?? '';
@@ -537,6 +547,36 @@ function register({ runGit, github, isValidPath }) {
       }
     }
     return { success: true, files: files.filter((f) => f.path).map((f) => ({ ...f, ...(stat.get(f.path) || {}) })) };
+  }));
+
+  // ---- Dal karşılaştırma (salt okunur): head'de olup base'de olmayan commit'ler ve ortak atadan beri değişen dosyalar ----
+  ipcMain.handle('git:compare', guard(async (repoPath, base, head) => {
+    if (!(await refOk(repoPath, base)) || !(await refOk(repoPath, head))) return bad('invalid-ref');
+    const [cnt, log, diff] = await Promise.all([
+      runGit(['rev-list', '--left-right', '--count', `${base}...${head}`, '--'], repoPath),
+      runGit(['log', '--no-color', '-n', String(extras.MAX_COMMITS + 1), '--pretty=format:%h%x1f%an%x1f%ar%x1f%s', `${base}..${head}`, '--'], repoPath),
+      runGit(['diff', '--name-status', '-z', '-M', '--no-ext-diff', '--no-textconv', `${base}...${head}`, '--'], repoPath, { raw: true })
+    ]);
+    if (!cnt.success) return bad('compare-failed');
+    const { ahead, behind } = extras.parseLeftRight(cnt.stdout);
+    const rawCommits = log.success ? extras.parseCommits(log.stdout, extras.MAX_COMMITS + 1) : [];
+    const { files, truncated } = diff.success ? extras.parseNameStatus(diff.stdout) : { files: [], truncated: false };
+    return { success: true, ahead, behind, commits: rawCommits.slice(0, extras.MAX_COMMITS), commitsTruncated: rawCommits.length > extras.MAX_COMMITS, files, filesTruncated: truncated };
+  }));
+
+  // ---- Commit şablonu: `commit.template` ayarındaki dosya (yalnız okunur). Yol depo ya da ev klasörü içinde olmalı, 16 KB sınırı ----
+  ipcMain.handle('git:commitTemplate', guard(async (repoPath) => {
+    const cfg = await runGit(['config', '--type=path', '--get', 'commit.template'], repoPath);
+    const raw = cfg.success ? cfg.stdout.trim() : '';
+    if (!raw || raw.includes('\0')) return { success: true, template: '' };
+    try {
+      const real = fs.realpathSync(path.resolve(repoPath, raw));
+      const inside = (root) => { const r = path.relative(fs.realpathSync(root), real); return !!r && !r.startsWith('..') && !path.isAbsolute(r); };
+      if (!inside(repoPath) && !inside(os.homedir())) return { success: true, template: '' };
+      const st = fs.statSync(real);
+      if (!st.isFile() || st.size > extras.MAX_TEMPLATE) return { success: true, template: '' };
+      return { success: true, template: extras.cleanTemplate(fs.readFileSync(real, 'utf8')) };
+    } catch { return { success: true, template: '' }; }
   }));
 
   // ---- Dallar, uzak dallar, etiketler ----

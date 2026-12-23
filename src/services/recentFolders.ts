@@ -26,3 +26,9 @@ export function getRecentFolders(force = false): Promise<RecentFolder[]> {
 export const invalidateRecentFolders = () => {
   cache = null;
 };
+
+/** Listeden tek klasörü ya da (null) hepsini çıkarır; yalnız cihazdaki kayıt silinir, klasörün kendisi durur. */
+export async function forgetRecentFolder(folderPath: string | null): Promise<void> {
+  try { await window.electronAPI?.forgetRecentFolder?.(folderPath); } catch { /* eski ana süreç: işlem yok */ }
+  cache = null;
+}

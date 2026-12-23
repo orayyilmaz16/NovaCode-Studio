@@ -52,3 +52,9 @@ Durum çubuğunda imlecin bulunduğu satırı en son kimin, ne zaman değiştird
 
 ## Dosya geçmişi ve stash önizlemesi
 Gezginde bir dosyaya sağ tıklayıp **Dosya geçmişini göster**'i seçince Git panelinde o dosyayı değiştiren commit'ler listelenir; birine tıklayınca fark açılır. Stash listesinde bir satıra tıklarsan stash'in içindeki dosyaları görür, birine tıklayınca farkını açarsın. Hepsi yerel git verisidir.
+
+## Dal karşılaştırma
+Dal satırındaki karşılaştırma düğmesiyle iki dalı (ya da uzak dal/etiketi) karşılaştırırsın. Panel kaç commit önde/geride olduğunu, karşılaştırılan dalda olup temelde olmayan commit'leri ve ortak atadan beri değişen dosyaları gösterir; dosyaya tıklayınca fark açılır. Tarafları değiştirme düğmesi yönü çevirir. Hiçbir şey değişmez, yalnız okunur.
+
+## Commit türü ve şablon
+Commit kutusunun yanındaki düğme Conventional Commits türünü (feat, fix, docs…) mesajın başına yazar ya da var olan türü değiştirir. "Projenin commit şablonunu ekle" `commit.template` ayarındaki dosyayı ekler (yalnız proje ya da ev klasöründeki, en çok 16 KB). Yazdığın metin silinmez.

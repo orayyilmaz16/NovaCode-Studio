@@ -28,6 +28,9 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - **Toplu yeniden adlandırma:** aynı klasörden birkaç öğe seçip sağ tık → Toplu yeniden adlandır; desen `{ad}`, `{ext}`, `{n}`, `{n:3}` (örn. `foto-{n:3}{ext}`), canlı önizleme gösterilir, çakışma varsa uygulanmaz
 - **Karşılaştır:** iki dosyayı seçip sağ tık → Seçilenleri karşılaştır; yan yana fark sekmesi açılır (git gerekmez, kaydedilmemiş düzenlemeler dahil)
 - **Sekme sabitleme:** sekmedeki iğneye basınca sekme başa gelir ve Ctrl+W, orta tık ya da X ile kapanmaz; iğneyi tekrar basınca kaldırırsın (yalnız bu cihazda saklanır)
+- **Sekme menüsü:** sekmeye sağ tık (klavyede Menü tuşu ya da Shift+F10): Diğerlerini / Sağdakileri / Kaydedilenleri kapat, yolu kopyala, sabitle, sağa böl. Toplu kapatma sabitlenmiş ve kaydedilmemiş sekmeleri atlar
+- **Girinti menüsü:** durum çubuğundaki "Boşluklar: 4" yazısına tıkla: boşluk/sekme, genişlik (2/3/4/8), girintiyi boşluğa ya da sekmeye çevir, dosyadan algıla (yalnız o belge için)
+- **Satır ve metin komutları:** komut paletinde (Ctrl+Shift+P) satırları sırala, yinelenenleri sil, ters çevir, boş satırları sil; BÜYÜK/küçük harf, camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE. Hepsi tek adımda geri alınır
 - **Yer imleri:** Ctrl+Alt+K satıra yer imi koyar/kaldırır, Ctrl+Alt+L sonraki, Ctrl+Alt+J önceki yer imine gider; yalnız bu cihazda saklanır
 - **Satır sonu:** durum çubuğundaki LF/CRLF yazısına tıklayınca dosyanın satır sonu çevrilir (geri alınabilir)
 - **Klavyeyle seçim:** Shift+Yukarı/Aşağı aralık seçer, Ctrl+Boşluk odaktaki öğeyi ekler/çıkarır; seçim sayısı ekran okuyucuya duyurulur
@@ -49,10 +52,14 @@ Karşılama sayfasında **Senin için** bölümü vardır: kullanımına göre s
 | Satıra git | `Ctrl+G` |
 | Snippet | `$` |
 | Snippet'leri yedekle / taşı | Snippet düzenleyicisinde Dışa aktar ve İçe aktar (JSON dosyası, en çok 256 KB) |
+| Dosyayı belirli satırda aç | `Ctrl+P` → `dosya:satır` (örn. `app.tsx:42`) |
 | Projede ara ve değiştir | `Ctrl+Shift+F` |
+| Aramayı dosyalarla sınırla | Arama panelinde süzgeç düğmesi: "Dahil edilecek dosyalar" (`src/**, *.ts`) ve "Hariç tutulacak dosyalar" (`**/*.test.ts, docs`); bul-değiştir önizlemesi de bu kapsama uyar |
 | Markdown'ı HTML olarak kaydet | Önizleme çubuğundaki indir düğmesi (betiksiz tek dosya; PDF için tarayıcıdan Yazdır) |
 | Çoklu imleç | `Alt` + tık (Ayarlar → Düzenleyici → İmleç'ten `Ctrl/Cmd` yapılabilir) |
 | Projedeki TODO ve FIXME satırları | Komut paleti → "TODO ve FIXME ara" |
+
+**Son klasörler:** Karşılama sayfasında ve boş Gezgin'de her satırın yanındaki X o klasörü listeden çıkarır, üstteki X listeyi temizler. Yalnız bu cihazdaki kayıt silinir; klasörün kendisine dokunulmaz.
 
 **Akıllı arama** üç moddadır: Tam, Akıllı ve AI. Akıllı mod terim genişletme (Türkçe→İngilizce, eş anlamlılar) ve ilgi sıralaması yapar. AI modu yalnız sorgu metnini yerel modele gönderir; dosya adları ve içerik modele gitmez.
 

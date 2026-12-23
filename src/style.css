@@ -1691,3 +1691,18 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 .mx-switch[data-on] .mx-thumb { transform: translateX(16px); }
 :dir(rtl) .mx-switch[data-on] .mx-thumb { transform: translateX(-16px); }
 @media (prefers-reduced-motion: reduce) { .mx-chev, .mx-tool, .mx-stat, .mx-thumb { transition: none !important; } }
+
+/* Yüksek kontrast: işletim sistemi ayarına otomatik uyar (uygulama ayarı yok; docs/brain/actions/ui-design.md, Erişilebilirlik).
+   prefers-contrast: koyu çizgiler ve kalın odak halkası. forced-colors (Windows Yüksek Karşıtlık): sistem renkleri, zeminle çizilen öğeler görünür kalır. */
+@media (prefers-contrast: more) {
+  :root { --color-nv-border: #8c8c8c; }
+  :root[data-theme="light"] { --color-nv-border: #5c5c5c; }
+  :focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--color-indigo-300); outline-offset: 1px; }
+  kbd { border: 1px solid var(--color-nv-border); }
+}
+@media (forced-colors: active) {
+  :focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid Highlight; outline-offset: 1px; }
+  kbd { border: 1px solid CanvasText; }
+  [role="progressbar"] > div, [role="checkbox"][aria-checked="true"], .mx-switch[data-on] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  [role="checkbox"] { border: 1px solid CanvasText; }
+}

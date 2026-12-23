@@ -59,6 +59,7 @@ import { useWindowLayout } from './services/useWindowLayout';
 import { useBackgroundUpdates } from './services/useBackgroundUpdates';
 import { useFullscreenState, useDensityAttribute, useZenShortcuts, useLocalhostUrl, useEscClose } from './services/useShellListeners';
 import { useUsageTracking } from './services/useUsageTracking';
+import { HelpLayer } from './components/HelpLayer'; import { StatusIndent } from './components/StatusIndent';
 import { useMcpTip } from './components/McpActivity';
 import { ActivityBar } from './components/ActivityBar';
 import { buildAppMenus, buildPaletteCommands } from './services/appMenus';
@@ -123,7 +124,7 @@ import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
 import { WhatsNew } from './components/WhatsNew';
 import { decide, loadNotes, markSeen, readSeen, type WhatsNewEntry } from './services/whatsNew';
-import { getRecentFolders } from './services/recentFolders';
+import { forgetRecentFolder, getRecentFolders } from './services/recentFolders';
 import { pushRecent } from './services/recentFiles';
 import { createShortcutHandler } from './services/shortcutHandler';
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
@@ -1368,6 +1369,7 @@ export function App() {
       <LazyPanel><McpUndoToast /></LazyPanel>
       {extSandboxOn && <LazyPanel><ExtSandboxUi /></LazyPanel>}
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
+      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} />
       {remoteMenu && (
         <LazyPanel>
           <RemoteMenu
@@ -1698,9 +1700,7 @@ export function App() {
             onOpenRemote={eLpRemote}
             onOpenGit={eLpGit}
             onOpenAI={eLpAI}
-            onOpenTerminal={eLpTerminal}
-            onOpenRecent={eLpRecent}
-            recentFolders={recentFolders}
+            onOpenTerminal={eLpTerminal} onOpenRecent={eLpRecent} recentFolders={recentFolders} onForgetRecent={(p) => void forgetRecentFolder(p).then(() => loadRecent(true))}
             hasFolder={!!currentRootPath}
             onSmartAction={eLpHabit}
             githubLogin={auth.connected ? auth.profile?.login : null}
@@ -2009,7 +2009,7 @@ export function App() {
             {activeFile && (
               <>
                 {!activeFile.diff && <StatusCursor onOpen={() => setPalette(':')} />}
-                <span className="status-item hidden @lg:inline-flex">{t('stSpaces').replace(/\d+/, String(tabSize))}</span>
+                <StatusIndent fallbackSize={tabSize} />
                 <span className="status-item hidden @lg:inline-flex">UTF-8</span>
                 {!activeFile.diff && currentRootPath && activeFile.path && gitStatus.isRepo && <StatusBlame repo={currentRootPath} filePath={activeFile.path} />}
                 {!activeFile.diff && <StatusEol />}

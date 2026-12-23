@@ -3,10 +3,19 @@
 import { changedLines, createFormattedMemo, formatDetailed, minimalEdit, prettierParserFor, type FormatResult } from './formatter';
 import { loadProjectConfig } from './formatConfig';
 import { setFormatState } from './formatStatus';
+import { LINE_TRANSFORMS, lineSpan, transformText, type TransformId } from './textTransforms';
 
 type Ed = {
-  getModel: () => { getValueInRange: (r: unknown) => string; getLanguageId: () => string; getEOL?: () => string; pushEOL?: (eol: number) => void } | null;
-  getSelection: () => (unknown & { isEmpty: () => boolean }) | null;
+  getModel: () => {
+    getValueInRange: (r: unknown) => string; getLanguageId: () => string; getEOL?: () => string; pushEOL?: (eol: number) => void;
+    getOptions?: () => { tabSize: number; insertSpaces: boolean };
+    updateOptions?: (o: { tabSize?: number; insertSpaces?: boolean }) => void;
+    detectIndentation?: (defaultInsertSpaces: boolean, defaultTabSize: number) => void;
+    getLineMaxColumn?: (line: number) => number;
+    getLineCount?: () => number;
+    getWordAtPosition?: (p: { lineNumber: number; column: number }) => { startColumn: number; endColumn: number } | null;
+  } | null;
+  getSelection: () => (unknown & { isEmpty: () => boolean; startLineNumber?: number; endLineNumber?: number; endColumn?: number }) | null;
   getPosition: () => { lineNumber: number; column: number } | null;
   executeEdits: (src: string, edits: unknown[]) => boolean;
   revealLineInCenter: (line: number) => void;
@@ -73,6 +82,79 @@ export function setEol(kind: 'LF' | 'CRLF'): boolean {
     const m = editor?.getModel();
     if (!m?.pushEOL) return false;
     m.pushEOL(kind === 'CRLF' ? 1 : 0);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Etkin belgenin girinti ayarı (editör yoksa null). */
+export function getIndent(): { insertSpaces: boolean; tabSize: number } | null {
+  try {
+    const o = editor?.getModel()?.getOptions?.();
+    return o ? { insertSpaces: !!o.insertSpaces, tabSize: o.tabSize } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Girinti ayarını yalnız bu belge için değiştirir (metne dokunmaz). */
+export function setIndent(o: { insertSpaces?: boolean; tabSize?: number }): boolean {
+  try {
+    const m = editor?.getModel();
+    if (!m?.updateOptions) return false;
+    m.updateOptions({ ...(o.tabSize ? { tabSize: Math.max(1, Math.min(16, Math.floor(o.tabSize))) } : {}), ...(o.insertSpaces === undefined ? {} : { insertSpaces: o.insertSpaces }) });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Dosyadaki girintiye bakarak boşluk/sekme ve genişliği algılar (algılanamazsa verilen varsayılan kalır). */
+export function detectIndent(defaults: { insertSpaces: boolean; tabSize: number }): boolean {
+  try {
+    const m = editor?.getModel();
+    if (!m?.detectIndentation) return false;
+    m.detectIndentation(defaults.insertSpaces, defaults.tabSize);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Girintiyi metin üzerinde çevirir (geri alınabilir tek düzenleme): Monaco'nun kendi eylemi, belgenin güncel genişliğini kullanır. */
+export function convertIndent(to: 'spaces' | 'tabs') {
+  runMonacoAction(to === 'spaces' ? 'editor.action.indentationToSpaces' : 'editor.action.indentationToTabs');
+}
+
+/**
+ * Satır/metin dönüştürücüsünü etkin düzenleyiciye uygular (tek geri alma adımı). Satır işleri seçimi tam satırlara genişletir,
+ * seçim yoksa tüm belgeyi işler; harf/biçim dönüşümleri seçime (yoksa imlecin kelimesine) uygulanır. Değişiklik yoksa dokunmaz.
+ */
+export function transformActive(id: TransformId): boolean {
+  const ed = editor;
+  try {
+    const m = ed?.getModel();
+    const sel = ed?.getSelection();
+    if (!ed || !m || !sel) return false;
+    let range: Record<string, number> | null = null;
+    if (LINE_TRANSFORMS.has(id)) {
+      const doc = m.getLineCount?.() ?? 1;
+      const span = sel.isEmpty() ? { from: 1, to: doc } : lineSpan(sel.startLineNumber ?? 1, sel.endLineNumber ?? 1, sel.endColumn ?? 1);
+      range = { startLineNumber: span.from, startColumn: 1, endLineNumber: span.to, endColumn: m.getLineMaxColumn?.(span.to) ?? 1 };
+    } else if (!sel.isEmpty()) {
+      range = sel as unknown as Record<string, number>;
+    } else {
+      const pos = ed.getPosition();
+      const w = pos ? m.getWordAtPosition?.(pos) : null;
+      if (pos && w) range = { startLineNumber: pos.lineNumber, startColumn: w.startColumn, endLineNumber: pos.lineNumber, endColumn: w.endColumn };
+    }
+    if (!range) return false;
+    const before = m.getValueInRange(range);
+    const after = transformText(id, before);
+    if (after === before.replace(/\r\n/g, '\n')) return false;
+    ed.executeEdits('nova-transform', [{ range, text: after }]);
+    ed.focus();
     return true;
   } catch {
     return false;
