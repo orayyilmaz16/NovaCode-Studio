@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**46** aksiyon, **187** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **18**.",
+			"text": "## Kural → test bağı\n\n**46** aksiyon, **193** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **18**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -63,7 +63,7 @@
 		{
 			"id": "t-ai-assistant",
 			"type": "text",
-			"text": "## ai-assistant (18 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`ai-button` · `ai-complete` · `ai-insight` · `ai-persona` · `ai-search` · `ai-tools` · +12",
+			"text": "## ai-assistant (21 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`ai-button` · `ai-complete` · `ai-insight` · `ai-persona` · `ai-search` · `ai-tools` · +15",
 			"x": 520,
 			"y": 212,
 			"width": 440,
@@ -217,7 +217,7 @@
 			"x": 1016,
 			"y": -64,
 			"width": 488,
-			"height": 3224,
+			"height": 3248,
 			"color": "6"
 		},
 		{
@@ -313,11 +313,11 @@
 		{
 			"id": "t-preview",
 			"type": "text",
-			"text": "## preview (3 test)\n\n[[preview]]\n\n`md-export` · `preview-csp` · `md-outline`",
+			"text": "## preview (4 test)\n\n[[preview]]\n\n`md-export` · `preview-csp` · `md-outline` · `md-blocks`",
 			"x": 1040,
 			"y": 1764,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "6"
 		},
 		{
@@ -325,7 +325,7 @@
 			"type": "text",
 			"text": "## qa-agile (2 test)\n\n[[qa-agile]]\n\n`autopilot` · `repo-meta`",
 			"x": 1040,
-			"y": 1952,
+			"y": 1976,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -335,7 +335,7 @@
 			"type": "text",
 			"text": "## qa-automation (3 test)\n\n[[qa-automation]]\n\n`e2e-live` · `triage` · `crashlog`",
 			"x": 1040,
-			"y": 2140,
+			"y": 2164,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -345,7 +345,7 @@
 			"type": "text",
 			"text": "## release (2 test)\n\n[[release]]\n\n`release` · `release-beta`",
 			"x": 1040,
-			"y": 2328,
+			"y": 2352,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -355,7 +355,7 @@
 			"type": "text",
 			"text": "## remote-ssh (4 test)\n\n[[remote-ssh]]\n\n`ssh-search` · `ssh` · `ssh-sftp` · `ssh-tunnel`",
 			"x": 1040,
-			"y": 2516,
+			"y": 2540,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -365,7 +365,7 @@
 			"type": "text",
 			"text": "## search-palette (10 test)\n\n[[search-palette]]\n\n`search-scope` · `quick-open-query` · `recent-commands` · `todo-search` · `search-panel` · `search-redos` · +4",
 			"x": 1040,
-			"y": 2704,
+			"y": 2728,
 			"width": 440,
 			"height": 196,
 			"color": "6"
@@ -375,7 +375,7 @@
 			"type": "text",
 			"text": "## security-kvkk (17 test)\n\n[[security-kvkk]]\n\n`ext-sandbox` · `ext-sandbox-host` · `data-flow-summary` · `external-url` · `electron-hardening` · `ipc-guard` · +11",
 			"x": 1040,
-			"y": 2940,
+			"y": 2964,
 			"width": 440,
 			"height": 196,
 			"color": "6"
@@ -393,7 +393,7 @@
 		{
 			"id": "t-settings",
 			"type": "text",
-			"text": "## settings (7 test)\n\n[[settings]]\n\n`settings-migrate` · `settings-search` · `settings-selectors` · `formatter` · `keybindings` · `services` · +1",
+			"text": "## settings (9 test)\n\n[[settings]]\n\n`settings-migrate` · `settings-search` · `settings-selectors` · `formatter` · `keybindings` · `services` · +3",
 			"x": 1560,
 			"y": 0,
 			"width": 440,

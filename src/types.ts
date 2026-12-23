@@ -490,6 +490,8 @@ export interface ElectronBridge {
     whisperModels: () => Promise<{ default: string; models: { id: string; size: number }[] }>;
     transcribe: (req: { audio: ArrayBuffer; mime: string; lang?: string; model?: string }) => Promise<{ success: boolean; text?: string; error?: string }>;
     commands: () => Promise<{ name: string; template: string }[]>;
+    /** Şablonu <kök>/.nova/commands/<ad>.md olarak yazar (ana süreç doğrular; var olan dosya yalnız overwrite ile ezilir). */
+    commandWrite: (req: { name: string; text: string; overwrite?: boolean }) => Promise<{ success: true; rel: string; overwritten: boolean } | { success: false; error: 'no-workspace' | 'untrusted' | 'bad-name' | 'bad-text' | 'bad-dir' | 'bad-target' | 'exists' | 'write-failed' }>;
     complete: (req: { id: string; prefix: string; suffix: string; fileName?: string; languageId?: string; singleLine?: boolean; stopAtBlank?: boolean; lineMode?: boolean; model?: string; maxTokens?: number; temperature?: number; prefixChars?: number; suffixChars?: number; count?: number }) => Promise<{ success: boolean; text?: string; alternatives?: string[]; truncated?: boolean; error?: string; skipped?: string }>;
     completeCancel: (id: string) => Promise<{ success: boolean }>;
     completeWarm?: (model?: string) => Promise<{ success: boolean; error?: string }>;

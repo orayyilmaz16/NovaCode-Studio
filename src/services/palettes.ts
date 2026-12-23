@@ -62,7 +62,58 @@ export const PALETTES: Record<string, PaletteSeed> = {
 };
 
 export const PALETTE_IDS = Object.keys(PALETTES);
-export const getPalette = (id: unknown): PaletteSeed | null => (typeof id === 'string' && PALETTES[id]) || null;
+
+// ---------- Özel tema (içe aktarılan, tek kayıt) ----------
+// Tema dosyası içe aktarılıp uygulanınca bu cihazda saklanır (localStorage `nova.theme.custom.v1`) ve `colorTheme = 'custom'` ile seçilir.
+// Depodan okunan değer her zaman `validatePaletteSeed` ile sıkı doğrulanır; bozuksa yok sayılır. Hiçbir yere gönderilmez.
+export const CUSTOM_PALETTE_ID = 'custom';
+const CUSTOM_KEY = 'nova.theme.custom.v1';
+const HEX6 = /^#[0-9a-fA-F]{6}$/;
+const TOKEN_KEYS = ['comment', 'keyword', 'string', 'number', 'type', 'fn', 'variable'] as const;
+
+/** Ham değeri PaletteSeed'e çevirir: yalnız bilinen alanlar, renkler `#rrggbb` (jetonlar `rrggbb`, baştaki `#` kabul edilir), mod dark/light. Geçersizse null. */
+export function validatePaletteSeed(raw: unknown): PaletteSeed | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const o = raw as Record<string, unknown>;
+  if (o.mode !== 'dark' && o.mode !== 'light') return null;
+  const hex = (v: unknown) => (typeof v === 'string' && HEX6.test(v.trim()) ? v.trim().toLowerCase() : null);
+  const editor = hex(o.editor), side = hex(o.side), fg = hex(o.fg), accent = hex(o.accent);
+  if (!editor || !side || !fg || !accent || !o.tokens || typeof o.tokens !== 'object') return null;
+  const tk = o.tokens as Record<string, unknown>;
+  const tokens: Record<string, string> = {};
+  for (const k of TOKEN_KEYS) {
+    const v = typeof tk[k] === 'string' ? (tk[k] as string).trim().replace(/^#/, '') : '';
+    if (!/^[0-9a-fA-F]{6}$/.test(v)) return null;
+    tokens[k] = v.toLowerCase();
+  }
+  return { mode: o.mode, editor, side, fg, accent, tokens: tokens as PaletteSeed['tokens'] };
+}
+
+let customCache: PaletteSeed | null | undefined;
+let customVersion = 0;
+const customSubs = new Set<() => void>();
+export function getCustomPalette(): PaletteSeed | null {
+  if (customCache === undefined) {
+    try { customCache = validatePaletteSeed(JSON.parse(localStorage.getItem(CUSTOM_KEY) || 'null')); } catch { customCache = null; }
+  }
+  return customCache;
+}
+/** Özel temayı kaydeder (null: siler); aboneler ve Monaco teması güncellenir. */
+export function setCustomPalette(p: PaletteSeed | null): void {
+  customCache = p ? validatePaletteSeed(p) : null;
+  try { if (customCache) localStorage.setItem(CUSTOM_KEY, JSON.stringify(customCache)); else localStorage.removeItem(CUSTOM_KEY); } catch { /* depolama kapalı */ }
+  customVersion++;
+  if (customCache && lastMonaco) defineOne(lastMonaco, CUSTOM_PALETTE_ID, customCache); // açık editörde canlı yenilenir
+  customSubs.forEach((f) => f());
+}
+export const subscribeCustomPalette = (cb: () => void) => { customSubs.add(cb); return () => { customSubs.delete(cb); }; };
+export const getCustomPaletteVersion = () => customVersion;
+
+export const getPalette = (id: unknown): PaletteSeed | null => {
+  if (typeof id !== 'string') return null;
+  if (id === CUSTOM_PALETTE_ID) return getCustomPalette();
+  return Object.prototype.hasOwnProperty.call(PALETTES, id) ? PALETTES[id] : null;
+};
 /** Monaco tema kimliği */
 export const paletteEditorTheme = (id: string) => `nova-${id}`;
 
@@ -117,8 +168,17 @@ export const PALETTE_VAR_KEYS = Object.keys(paletteVars(PALETTES.midnight));
 // ---------- Monaco ----------
 type MonacoLike = { editor: { defineTheme: (name: string, data: unknown) => void } };
 
+let lastMonaco: MonacoLike | null = null;
+
 export function definePaletteThemes(monaco: MonacoLike) {
-  for (const [id, p] of Object.entries(PALETTES)) {
+  lastMonaco = monaco;
+  for (const [id, p] of Object.entries(PALETTES)) defineOne(monaco, id, p);
+  const custom = getCustomPalette();
+  if (custom) defineOne(monaco, CUSTOM_PALETTE_ID, custom);
+}
+
+function defineOne(monaco: MonacoLike, id: string, p: PaletteSeed) {
+  {
     const dark = p.mode === 'dark';
     const vars = paletteVars(p);
     const tk = p.tokens;

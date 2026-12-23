@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { setUiLang, getUiLang, subscribeUiPacks, getUiPackVersion } from '../i18n/uiText';
-import { PALETTE_VAR_KEYS, getPalette, paletteVars, type PaletteSeed } from './palettes';
+import { PALETTE_VAR_KEYS, getCustomPaletteVersion, getPalette, paletteVars, subscribeCustomPalette, type PaletteSeed } from './palettes';
+import { applyDiff, isDiffFile } from './settingsDiff';
 import {
   ACCENTS,
   ACCENT_VARS,
@@ -160,6 +161,8 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [stored, setStored] = useState(loadSettings);
   const [prefersDark, setPrefersDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? true);
   const { values } = stored;
+  const valuesRef = useRef(values);
+  valuesRef.current = values;
 
   // Sistem teması değişince ("Sistem" modunda) anında izle
   useEffect(() => {
@@ -171,6 +174,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   // Renk teması seçiliyse mod temadan gelir (koyu/açık temanın kendisine bağlıdır); "auto"da Tema modu geçerlidir
+  const customVer = useSyncExternalStore(subscribeCustomPalette, getCustomPaletteVersion); // içe aktarılan özel tema değişince yeniden uygulanır
   const palette = getPalette(values.colorTheme);
   const mode = palette ? palette.mode : resolveMode(values.themeMode, prefersDark);
 
@@ -181,7 +185,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     applyAppearance(values, mode, palette);
-  }, [values.themeMode, values.colorTheme, values.accent, values.uiFont, values.animations, values.language, mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [values.themeMode, values.colorTheme, values.accent, values.uiFont, values.animations, values.language, mode, customVer]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Pencere zemin rengi yalnız mod değişince
   useEffect(() => { void window.electronAPI?.ui.setTheme(mode); }, [mode]);
@@ -219,6 +223,12 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const exportJson = useCallback(() => JSON.stringify({ v: 1, values }, null, 2), [values]);
 
   const importJson = useCallback((text: string) => {
+    if (isDiffFile(text)) { // "yalnız değişenler" dosyası: mevcut ayarların üzerine uygulanır (rıza/kimlik ayarları dosyadan gelmez)
+      const merged = applyDiff(text, valuesRef.current);
+      if (!merged) return false;
+      setStored({ values: merged });
+      return true;
+    }
     const parsed = parseImport(text);
     if (!parsed) return false;
     setStored(parsed);

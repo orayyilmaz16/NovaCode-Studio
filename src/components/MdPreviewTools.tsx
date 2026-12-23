@@ -2,29 +2,53 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link2, List } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAiTools';
-import { onEditorScroll } from '../services/editorBridge';
-import { extractHeadings, outlineDepths, readMdSync, scrollTopForLine, writeMdSync } from '../services/mdOutline';
+import { onEditorScroll, scrollEditorToLine } from '../services/editorBridge';
+import { extractHeadings, lineForScrollTop, mdScrollGuard, outlineDepths, readMdSync, scrollTopForLine, writeMdSync } from '../services/mdOutline';
 
-// Markdown önizleme araçları: içindekiler (başlık listesi) ve editörle eşzamanlı kaydırma. Her şey cihaz içindedir.
+// Markdown önizleme araçları: içindekiler (başlık listesi) ve editörle çift yönlü eşzamanlı kaydırma. Her şey cihaz içindedir.
 // Başlık/satır işaretleri Markdown.tsx'ten gelir (data-md-h, data-md-line); mantık mdOutline.ts'te.
 
-/** Editör kaydırınca önizleme kökünü karşılık gelen konuma getirir (tek yönlü: editör → önizleme, döngü yok). */
+/**
+ * Editör ile önizleme birlikte kayar (çift yönlü). Editör → önizleme: üstteki kaynak satırının bloğu görünür olur. Önizleme → editör:
+ * önizlemede üstte görünen blokun kaynak satırı editörün en üstüne getirilir. Döngüyü `mdScrollGuard` keser: programatik kaydırılan
+ * taraftaki olay yankı sayılıp karşıya geri yansıtılmaz (kullanıcı kaydırması etkilenmez).
+ */
 export function useMdScrollSync(rootRef: React.RefObject<HTMLElement | null>, on: boolean): void {
   useEffect(() => {
     if (!on) return;
+    const root = rootRef.current;
     let raf = 0;
+    let rafBack = 0;
     let last: { line: number; atEnd: boolean } | null = null;
+    const marksOf = (el: HTMLElement) => {
+      const base = el.getBoundingClientRect().top - el.scrollTop;
+      return Array.from(el.querySelectorAll<HTMLElement>('[data-md-line]')).map((m) => ({ line: Number(m.dataset.mdLine), top: m.getBoundingClientRect().top - base }));
+    };
     const apply = () => {
       raf = 0;
-      const root = rootRef.current;
-      if (!root || !last) return;
-      if (last.atEnd && last.line > 1) { root.scrollTop = root.scrollHeight; return; }
-      const base = root.getBoundingClientRect().top - root.scrollTop;
-      const marks = Array.from(root.querySelectorAll<HTMLElement>('[data-md-line]')).map((el) => ({ line: Number(el.dataset.mdLine), top: el.getBoundingClientRect().top - base }));
-      root.scrollTop = scrollTopForLine(marks, last.line);
+      const el = rootRef.current;
+      if (!el || !last) return;
+      mdScrollGuard.mark('preview', performance.now());
+      if (last.atEnd && last.line > 1) { el.scrollTop = el.scrollHeight; return; }
+      el.scrollTop = scrollTopForLine(marksOf(el), last.line);
     };
-    const off = onEditorScroll((i) => { last = i; if (!raf) raf = requestAnimationFrame(apply); });
-    return () => { off(); if (raf) cancelAnimationFrame(raf); };
+    const off = onEditorScroll((i) => {
+      if (mdScrollGuard.isEcho('editor', performance.now())) return; // önizlemenin tetiklediği editör kaydırması: geri yansıtma
+      last = i;
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+    const back = () => {
+      rafBack = 0;
+      const el = rootRef.current;
+      if (!el || mdScrollGuard.isEcho('preview', performance.now())) return; // editörün tetiklediği önizleme kaydırması: geri yansıtma
+      const atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 2 && el.scrollTop > 0;
+      const line = lineForScrollTop(marksOf(el), el.scrollTop);
+      mdScrollGuard.mark('editor', performance.now());
+      if (!scrollEditorToLine(line, atEnd)) mdScrollGuard.mark('editor', 0);
+    };
+    const onScroll = () => { if (!rafBack) rafBack = requestAnimationFrame(back); };
+    root?.addEventListener('scroll', onScroll, { passive: true });
+    return () => { off(); root?.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf); if (rafBack) cancelAnimationFrame(rafBack); };
   }, [rootRef, on]);
 }
 

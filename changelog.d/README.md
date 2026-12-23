@@ -23,6 +23,14 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-190333-onizleme-ters-kaydir-0c72|feat · Önizlemeden editöre kaydırma]] → [[preview]] · [[agent-board]] · [[docs/brain/actions/audit|audit]]
+- [[20261223-190326-md-tablo-gorev-kopyala-7212|feat · Markdown önizleme]] → [[preview]] · [[sqlite-viewer]]
+- [[20261223-190316-ayar-farki-aktar-2179|feat · Yalnız değişen ayarları dışa aktar]] → [[settings]] · [[source-control]]
+- [[20261223-190305-tema-disa-ice-aktar-7689|feat · Tema dışa/içe aktarma]] → [[preview]] · [[settings]] · [[ui-design]]
+- [[20261223-190246-sablon-klasore-yaz-8d97|feat · Şablonu klasöre yaz]] → [[templates]] · [[testing]]
+- [[20261223-190233-mesajdan-sablon-8190|feat · Mesajdan şablon]] → [[templates]] · [[security-kvkk]]
+- [[20261223-190220-parametreli-sablon-b008|feat · Parametreli şablonlar]] → [[templates]] · [[terminal]]
+- [[20261223-190204-sohbet-ici-arama-c595|feat · Sohbet içinde arama]] → [[search-palette]] · [[source-control]]
 - [[20261223-181611-eklenti-kod-degisimi-0ed7|improve · Eklenti kodu değişirse durur]] → [[extensions]]
 - [[20261223-181607-terminal-bolme-sarma-acd1|feat · Terminali yan yana böl]] → [[terminal]] · [[search-palette]]
 - [[20261223-181605-kapsam-akilli-ssh-5f53|improve · Arama kapsamı her kipte]] → [[remote-ssh]] · [[search-palette]]

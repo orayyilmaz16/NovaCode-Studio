@@ -75,6 +75,12 @@ Dosya sürümleri bu cihazda tutulur. Ayarlardan kapatılabilir; kapatınca sili
 
 **Markdown önizleme araçları:** önizleme çubuğunda içindekiler (başlığa atla) ve "Editörle birlikte kaydır" düğmesi (varsayılan açık) vardır. Ayarlar'daki **Değiştirilenler** düğmesi yalnız varsayılandan farklı ayarları listeler ve tek seferde sıfırlayabilir.
 
+**Önizleme içeriği:** Markdown önizlemesinde tablolar (sütun hizasıyla), görev listeleri (`- [ ]` / `- [x]`, salt okunur onay kutusu) ve kod bloklarında Kopyala düğmesi bulunur. "Editörle birlikte kaydır" açıkken önizlemeyi kaydırınca editör de ilgili satıra gelir (iki yönlü). HTML olarak kaydedince onay kutuları ☑/☐ yazılır, düğmeler dosyaya girmez.
+
+**Tema dışa/içe aktarma:** Ayarlar > Görünüm'de etkin renk temanı JSON dosyasına yazabilir ya da bir tema dosyası açabilirsin. Açılan tema uygulanmadan önce önizlenir; renk biçimi ve okunabilirlik (metin/zemin kontrastı en az 4.5:1) denetlenir, bozuk dosya reddedilir. Beğenirsen "Özel tema olarak uygula" dersin.
+
+**Yalnız değişen ayarları dışa aktar:** Ayarlar > Hakkında'daki düğme yalnız varsayılandan farklı ayarları dosyaya yazar. Kimlik, rıza (analitik), ortak düzenleme sunucusu ve anahtar benzeri ayarlar hiçbir zaman yazılmaz; dosyayı içe aktarınca mevcut ayarların üzerine uygulanır.
+
 ## Eklentiler
 `Ctrl+Shift+X` ile Open VSX mağazası açılır. Mağazadan **yalnız renk temaları** yüklenir; mağaza eklentilerinin kodu çalışmaz. Ayrıca, Ayarlar → Eklentiler'den "Yerel eklentileri çalıştır (deneysel)" açılırsa (varsayılan kapalı), güvenilen yerel klasördeki `.nova/extensions/<ad>/` eklentileri (`extension.json` + `main.js`) yalıtılmış ortamda çalışır ve komutları komut paletinde görünür. İlk kullanımda onay penceresi çıkar; ayrıntı: Gizlilik ve Güvenlik.
 

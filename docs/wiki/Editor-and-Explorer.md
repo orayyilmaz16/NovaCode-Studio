@@ -74,6 +74,12 @@ Open with `Ctrl+,`: a full page with search and live preview. Theme (dark/light/
 
 **Markdown preview tools:** the preview bar has a table of contents (jump to a heading) and a "Scroll together with the editor" toggle (on by default). In Settings, the **Modified** button lists only the settings that differ from the default and can reset them in one go.
 
+**Preview content:** the Markdown preview shows tables (with column alignment), task lists (`- [ ]` / `- [x]`, read-only checkboxes) and a Copy button on code blocks. With "Scroll together with the editor" on, scrolling the preview also moves the editor to the matching line (both directions). Saving as HTML writes checkboxes as ☑/☐ and leaves buttons out of the file.
+
+**Theme export/import:** in Settings > Appearance you can write the active color theme to a JSON file or open a theme file. An opened theme is previewed before it is applied; the color format and readability (text/background contrast of at least 4.5:1) are checked and a bad file is rejected. If you like it, choose "Apply as custom theme".
+
+**Export only changed settings:** the button in Settings > About writes only the settings that differ from the default. Identity, consent (analytics), the collaboration server and key-like settings are never written; importing the file applies it over your current settings.
+
 ## Extensions
 `Ctrl+Shift+X` opens the Open VSX store. Only **color themes** are installed from the store; store extensions' code never runs. Separately, if you turn on "Run local extensions (experimental)" in Settings → Extensions (off by default), extensions in `.nova/extensions/<name>/` (`extension.json` + `main.js`) of a trusted local folder run in an isolated environment and their commands appear in the command palette. An approval dialog appears on first use; see Privacy and Security.
 

@@ -22,7 +22,10 @@ import { sessionAllowAdd, sessionAllowClear, sessionAllowHas, sessionAllowRemove
 import { ChatSessions } from './ChatSessions';
 import { ChatAppearance } from './ChatAppearance';
 import { PromptLibrary } from './PromptLibrary';
-import { expandTemplate, usePrompts } from '../services/promptLibrary';
+import { ChatFind } from './ChatFind';
+import { PromptParamForm } from './PromptParamForm';
+import { SaveAsTemplate } from './SaveAsTemplate';
+import { expandTemplate, extractParams, usePrompts, type TemplateParam } from '../services/promptLibrary';
 import '../i18n/uiTextAiTools'; // kayıtlı istem şablonları metinleri
 import { isSecretFileName } from '../services/aiContext';
 import { accentStyle, useChatPrefs } from '../services/chatPrefs';
@@ -255,6 +258,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const fileHintRef = useRef<string | undefined>(undefined);
   fileHintRef.current = activeFile?.name;
   const [input, setInput] = useState('');
+  const [findOpen, setFindOpen] = useState(false); // Ctrl+F: sohbet içi arama çubuğu
+  const [paramAsk, setParamAsk] = useState<{ raw: string; name: string; params: TemplateParam[] } | null>(null); // parametreli şablon formu
   const [images, setImages] = useState<Image[]>([]);
   const [busy, setBusy] = useState(false);
     const [custom, setCustom] = useState<{ name: string; template: string; hint?: string }[]>([]);
@@ -331,7 +336,12 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     return () => { alive = false; };
   }, [api, ollamaTick]);
 
-  useEffect(() => { void api?.commands().then(setCustom).catch(() => setCustom([])); }, [api, hasWorkspace]);
+  useEffect(() => {
+    const load = () => { void api?.commands().then(setCustom).catch(() => setCustom([])); };
+    load();
+    window.addEventListener('nova:commands-changed', load); // şablon klasöre yazılınca liste yenilenir
+    return () => window.removeEventListener('nova:commands-changed', load);
+  }, [api, hasWorkspace]);
 
   const patchMsg = useCallback((sessionId: string, msgId: string, fn: (m: ChatMsg) => ChatMsg) => {
     setSessions((all) => all.map((s) => (s.id !== sessionId ? s : { ...s, updatedAt: Date.now(), messages: s.messages.map((m) => (m.id === msgId ? fn(m) : m)) })));
@@ -580,7 +590,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [askTick, mode, busy, session?.id]);
 
-  const send = async (raw: string) => {
+  const send = async (raw: string, pv?: Record<string, string>) => {
     let text = raw.trim();
     if ((!text && !images.length) || busy || !api) return;
 
@@ -593,7 +603,11 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       if (name === 'ask' || name === 'agent') { switchMode(name); setInput(rest); return; }
       const c = allCustom.find((x) => x.name === name);
       // {{selection}} gizli dosyada (.env, anahtar...) boş bırakılır: seçim modele gitmez (buildContext ile aynı kural)
-      if (c) text = expandTemplate(c.template, { args: rest, selection: activeFile && !isSecretFileName(activeFile) ? getSelectedText() : '', file: activeFile && !isSecretFileName(activeFile) ? activeFile.name : '' });
+      if (c) {
+        const ps = pv ? [] : extractParams(c.template);
+        if (ps.length) { setParamAsk({ raw, name, params: ps }); return; } // {{ad:varsayılan}} alanları: önce değerler sorulur
+        text = expandTemplate(c.template, { args: rest, params: pv, selection: activeFile && !isSecretFileName(activeFile) ? getSelectedText() : '', file: activeFile && !isSecretFileName(activeFile) ? activeFile.name : '' });
+      }
     }
     const fail = (msg: string) => setSessions((all) => all.map((s) => (s.id !== session.id ? s : { ...s, messages: [...s.messages, { id: uid(), role: 'assistant', text: '', error: msg }] })));
     if (mode === 'agent' && !hasWorkspace) return fail(t('aiAgentNeedsFolder'));
@@ -724,6 +738,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   return (
     <div
       className={`@container flex flex-col h-full min-h-0 min-w-0 overflow-hidden text-zinc-300 ${llm ? 'ai-llm' : 'bg-nv-side'}`}
+      onKeyDown={(e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'f' && session?.messages.length) { e.preventDefault(); setFindOpen(true); } }}
       {...(llm ? { 'data-w': prefs.width, 'data-fs': prefs.size, 'data-dn': prefs.density, 'data-bub': prefs.bubbles, style: accentStyle(prefs.accent) } : {})}
     >
       {/* Başlık: sohbet seçici + eylemler (sohbet görünümünde ortalanmış sütunda) */}
@@ -758,7 +773,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           title={delArm ? t('aiClickAgainDelete') : t('aiDeleteSession')}
           aria-label={t('aiDeleteSession')}
         >{delArm ? <Check size={14} /> : <Trash2 size={14} />}</button>
-        <PromptLibrary input={input} onUse={(s) => { setInput(s); taRef.current?.focus(); }} btnClass={icoBtn} />
+        <PromptLibrary input={input} onUse={(s) => { setInput(s); taRef.current?.focus(); }} btnClass={icoBtn} hasWorkspace={hasWorkspace} />
         {llm && <ChatAppearance />}
         <button className={icoBtn} onClick={onOpenSettings} title={t('aiOpenSettings')} aria-label={t('aiOpenSettings')}><Cog size={15} /></button>
       </div>}
@@ -794,6 +809,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         <p className="mx-3 mt-2 text-[11px] text-amber-300/90 leading-snug shrink-0">{t('aiAgentNeedsFolder')}</p>
       )}
 
+      {findOpen && <ChatFind rootRef={scrollRef} dep={session?.messages} onClose={() => { setFindOpen(false); taRef.current?.focus(); }} />}
+
       {/* İletiler */}
       <div className="relative flex-1 min-h-0">
       <div ref={scrollRef} onScroll={onScroll} className="ai-scroll absolute inset-0 overflow-y-auto overflow-x-hidden px-3 py-2 space-y-4 text-[12.5px]">
@@ -805,7 +822,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         )}
         {session?.messages.map((m) =>
           m.role === 'user' ? (
-            <div key={m.id} className="ai-msg group/msg flex justify-end items-start gap-1 min-w-0">
+            <div key={m.id} className="ai-msg group/msg relative flex justify-end items-start gap-1 min-w-0">
+              <SaveAsTemplate text={m.text} hasWorkspace={hasWorkspace} btnClass="mt-1" />
               <CopyMsg text={m.text} className="mt-1" />
               <div className="ai-user-bubble max-w-[88%] rounded-2xl rounded-ee-md bg-nv-active text-zinc-50 px-3 py-2 leading-relaxed min-w-0">
                 {m.imageCount ? <div className="flex items-center gap-1 text-[10px] opacity-80 mb-1"><ImagePlus size={11} />×{m.imageCount}</div> : null}
@@ -880,6 +898,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
       {/* / ve @ önerileri */}
       {pickOpen && <ComposerPicker groups={pickGroups} index={Math.min(pickIdx, Math.max(pickList.length - 1, 0))} onPick={choose} onHover={setPickIdx} />}
+
+      {paramAsk && <PromptParamForm command={paramAsk.name} params={paramAsk.params} onCancel={() => setParamAsk(null)} onSubmit={(v) => { const a = paramAsk; setParamAsk(null); void send(a.raw, v); }} />}
 
       {/* Giriş alanı */}
       <div

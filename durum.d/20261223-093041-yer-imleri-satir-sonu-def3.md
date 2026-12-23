@@ -1,1 +1,0 @@
-- 23.12.2026: yer imleri (bookmarks.ts, bookmarkEditor.ts), durum çubuğu LF/CRLF çevirme, bookmarks.test.cjs, e2e adımları, yeni aksiyon editor-tools. Açık: yok. <!-- alan: editor-tools -->
