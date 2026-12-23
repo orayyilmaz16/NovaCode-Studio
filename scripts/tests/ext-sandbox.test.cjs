@@ -1,5 +1,5 @@
 // Eklenti API politika katmanı (src/services/extSandboxPolicy.ts) saldırı senaryoları + tasarım notu / kaynak koruması.
-// Dürüst sınır: gerçek yalıtım (iframe/Worker/CSP) yazılmadı; bu test yalnız saf politika katmanını ve "kod çalıştırma yok" kuralını denetler.
+// Bu test saf politika katmanını ve "politika dosyası kod çalıştırmaz" kuralını denetler. Gerçek yalıtım (iframe/Worker/CSP/ağ) ext-sandbox-host.test.cjs (birim) ve e2e-live.cjs E2E_ONLY=extsandbox (gerçek Electron) ile denetlenir.
 // Çalıştırma: node scripts/tests/ext-sandbox.test.cjs
 const path = require('path');
 const fs = require('fs');
@@ -97,7 +97,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     for (const tok of ['eval(', 'new Function', 'Worker(', 'importScripts', 'fetch(', 'XMLHttpRequest', 'WebSocket', 'innerHTML', 'dangerouslySetInnerHTML', 'electronAPI', 'document.']) {
       ok(!src.includes(tok), 'politika dosyasında yasak belirteç yok: ' + tok);
     }
-    // hiçbir kaynak dosya, tasarım notundaki yalıtım ortamı olmadan eklenti kodu çalıştırmaz: eklenti dizini okuyup eval eden kod yok
+    // eklenti dizinini okuyan hiçbir kaynak dosya eval/Function ile kod çalıştırmaz (kod yalnız yalıtılmış çerçevede Worker'a gider)
     const walk = (d, out = []) => { for (const e of fs.readdirSync(path.join(root, d))) { const rel = d + '/' + e; if (fs.statSync(path.join(root, rel)).isDirectory()) walk(rel, out); else if (/\.(ts|tsx|cjs)$/.test(e)) out.push(rel); } return out; };
     const offenders = [...walk('src'), ...walk('electron')].filter((f) => { const t = fs.readFileSync(path.join(root, f), 'utf8'); return t.includes('.nova/extensions') && /\beval\(|new Function\(/.test(t); });
     ok(offenders.length === 0, '.nova/extensions yolunu okuyup eval/Function çağıran kod yok', offenders.join());

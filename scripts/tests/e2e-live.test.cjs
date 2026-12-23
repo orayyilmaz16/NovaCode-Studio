@@ -8,7 +8,7 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const src = rd('scripts/e2e-live.cjs');
 const pkg = JSON.parse(rd('package.json'));
 ok(pkg.scripts['e2e:live'] === 'node scripts/e2e-live.cjs', 'package.json: e2e:live betiği tanımlı');
-ok(/listen\(5173, '127\.0\.0\.1'/.test(src) && !/0\.0\.0\.0/.test(src), 'sunucu yalnız 127.0.0.1\'e bağlanır');
+ok(/listen\((?:PORT|5173), '127\.0\.0\.1'/.test(src) && !/0\.0\.0\.0/.test(src), 'sunucu yalnız 127.0.0.1\'e bağlanır');
 ok(/distTable\(\)/.test(src) && /table\.get\(/.test(src) && !/path\.join\(DIST, u/.test(src), 'statik sunucu yalnız açılışta taranan dosya tablosundan yanıt verir (istek metni yol olmaz; CodeQL path-injection)');
 ok(/callFunctionOn/.test(src) && !/\$\{JSON\.stringify\(txt\)\}/.test(src), 'sayfaya argümanlar koda gömülmeden geçer (CodeQL bad-code-sanitization)');
 ok(/mkdtempSync\(path\.join\(os\.tmpdir\(\)/.test(src) && /--user-data-dir=/.test(src), 'yalıtılmış geçici profil kullanılır (gerçek kullanıcı verisine dokunmaz)');

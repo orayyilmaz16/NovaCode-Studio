@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-163127-eklenti-calisma-ortami-d4cb|feat · Eklentiler]] → [[extensions]] · [[remote-ssh]] · [[search-palette]]
 - [[20261223-161748-beta-yml-kopya-299e|docs · Sürüm]] → [[updates]] · [[release]] · [[versioning]]
 - [[20261223-160129-vault-beta-notlari-c8bd|docs · Kasa]] → [[updates]] · [[obsidian]] · [[release]]
 - [[20261223-155419-beta-workflow-yaml-0f13|docs · Sürüm]] → [[release]] · [[updates]] · [[versioning]]

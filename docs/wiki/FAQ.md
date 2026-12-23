@@ -14,7 +14,7 @@
 
 **The debugger does not support Python.** Correct, it is Node/JavaScript only.
 
-**Can I install extensions?** Color themes only. Extensions that run code are not supported.
+**Can I install extensions?** Color themes only from the store. Code-running **local** extensions (`.nova/extensions/`) exist behind an experimental setting that is off by default; they run isolated, without network access, and only after your approval.
 
 **No terminal/Git in the web build.** The web build is for development and trying things out; those features need the desktop app.
 

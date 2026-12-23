@@ -1,0 +1,22 @@
+// Yerel eklenti çalışma ortamının arayüz durumu (modül düzeyi, useSyncExternalStore): palet komutları, onay isteği, kısa bildirim.
+// Politika/çerçeve kodu burada YOK (yalnız ayar açıkken gecikmeli yüklenen extSandboxRuntime.ts kullanır): kapalıyken ana pakete maliyeti yok.
+import { useSyncExternalStore } from 'react';
+
+export interface ExtCommandItem { id: string; label: string; run: () => void }
+export interface ExtConsentRequest { dir: string; name: string; version: string; permissions: string[]; digest: string }
+interface State { commands: ExtCommandItem[]; consent: ExtConsentRequest | null; notice: { id: number; text: string } | null }
+
+let state: State = { commands: [], consent: null, notice: null };
+let noticeSeq = 0;
+const listeners = new Set<() => void>();
+const set = (patch: Partial<State>) => { state = { ...state, ...patch }; listeners.forEach((l) => l()); };
+const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
+const get = () => state;
+
+export const setExtCommands = (commands: ExtCommandItem[]) => set({ commands });
+export const openExtConsent = (consent: ExtConsentRequest) => set({ consent });
+export const closeExtConsent = () => set({ consent: null });
+export const pushExtNotice = (text: string) => set({ notice: { id: ++noticeSeq, text: text.slice(0, 600) } });
+export const clearExtNotice = () => set({ notice: null });
+export const useExtSandboxState = () => useSyncExternalStore(subscribe, get, get);
+export const getExtCommands = () => state.commands;

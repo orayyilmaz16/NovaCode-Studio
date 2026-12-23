@@ -142,6 +142,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/workspace/ext-sandbox.cjs",
+   "n": 3,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/workspace/ext.cjs",
    "n": 3,
    "sev": "düşük"

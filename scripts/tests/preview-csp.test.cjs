@@ -60,7 +60,7 @@ ok(!/unsafe-eval/.test(m ? m[1] : ''), 'unsafe-eval yok');
 ok(!dirs['script-src'].some((x) => /^https?:|^\*$/.test(x)), 'script-src uzak kaynak yok');
 ok(!dirs['connect-src'].some((x) => /^(https?:|\*)/.test(x)), 'connect-src http(s)/* yok (yalnız self, ws/wss, data/blob)');
 ok(dirs['connect-src'].includes('ws:') && dirs['connect-src'].includes('wss:'), 'connect-src ws/wss (kullanıcı eşitleme sunucusu) kalır');
-ok(dirs['frame-src'].includes('nova-preview:') && !dirs['frame-src'].some((x) => ['data:', 'blob:', 'about:', "'self'", 'https:'].includes(x)), 'frame-src yalnız nova-preview: + yerel adresler');
+ok(dirs['frame-src'].includes('nova-preview:') && dirs['frame-src'].includes('nova-ext:') && !dirs['frame-src'].some((x) => ['data:', 'blob:', 'about:', "'self'", 'https:'].includes(x)), 'frame-src yalnız nova-preview: + nova-ext: (yerel eklenti çerçevesi) + yerel adresler');
 ok(dirs['object-src'].join() === "'none'" && dirs['base-uri'].join() === "'self'", 'object-src none, base-uri self');
 ok(dirs['default-src'].join() === "'self'", "default-src 'self'");
 process.exit(fails ? 1 : 0);

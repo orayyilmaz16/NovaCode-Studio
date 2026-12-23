@@ -32,11 +32,16 @@ const localHistory = require('./electron/workspace/history.cjs').create({
 const preview = require('./electron/workspace/preview.cjs');
 
 // Önizleme ayrı köken (S-01): `nova-preview://` şeması 'ready' öncesi kaydedilmeli; içerik app.whenReady içinde sunulur.
-protocol.registerSchemesAsPrivileged([preview.PREVIEW_SCHEME_REGISTRATION]);
+// Yerel eklenti çalışma ortamı: `nova-ext:` şeması (yalnız iki sabit dosya, başlıkla sıkı CSP) aynı çağrıda kaydedilir; işleyici yalnız ayar açıkken eklenir.
+const extSandbox = require('./electron/workspace/ext-sandbox.cjs');
+protocol.registerSchemesAsPrivileged([preview.PREVIEW_SCHEME_REGISTRATION, extSandbox.SCHEME_REGISTRATION]);
 const previewStore = preview.createPreviewStore();
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
-const DEV_ORIGIN = 'http://localhost:5173';
+// Geliştirme kaynağı: varsayılan 5173. NOVA_DEV_PORT yalnız paketlenmemiş (geliştirme) sürümde, 1024-65535 tam sayı ise geçerlidir
+// (otomatik testler başka bir geliştirme sunucusuyla çakışmasın diye); paketli uygulamada yok sayılır, izin verilen kaynak listesi genişlemez.
+const DEV_PORT = !app.isPackaged && /^\d{4,5}$/.test(process.env.NOVA_DEV_PORT || '') && Number(process.env.NOVA_DEV_PORT) >= 1024 && Number(process.env.NOVA_DEV_PORT) <= 65535 ? Number(process.env.NOVA_DEV_PORT) : 5173;
+const DEV_ORIGIN = `http://localhost:${DEV_PORT}`;
 
 let mainWindow;
 // Ayrı Ajanlar penceresi electron/app/agent-window.cjs içinde (aşağıda oluşturulur); burada yalnız getter ile görülür
@@ -370,6 +375,18 @@ ipcMain.handle('ui:setTheme', async (_event, mode) => {
 github.register({ getWindow: () => mainWindow, getWindows: () => [mainWindow, agentWindow()], runGit: runGitCommand, isValidPath: withinWorkspace });
 gitModule.register({ runGit: runGitCommand, github, isValidPath: withinWorkspace });
 trustModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
+// Yerel eklenti çalışma ortamı (varsayılan KAPALI ayar `extSandbox`; docs/brain/details/eklenti-api-tasarimi.md): güvenilir + yerel klasör şartı modülde.
+extSandbox.create({
+  ipcMain, protocol,
+  getRoot: () => workspaceRoot,
+  isTrusted: (r) => trustModule.isTrusted(r),
+  isRemote: (r) => !!(ssh && ssh.isRemote(r)),
+  userDir: () => app.getPath('userData'),
+  folderKey: trustModule.folderKey,
+  insideWorkspace: (p) => guards.insideWorkspace(p, true),
+  isValidPath,
+  secretFile: require('./electron/security/secret-files.cjs').SECRET_FILE
+}).register();
 
 // ----------------------------------------------------
 // Entegre terminal: çoklu kabuk oturumları (electron/terminal/term.cjs)

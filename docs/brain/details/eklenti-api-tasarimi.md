@@ -1,16 +1,17 @@
 ---
 type: ayrinti
 parent: extensions
-purpose: Kod çalıştıran eklenti API'sinin güvenli tasarımı (23.12.2026): tehdit modeli, KVKK, izin modeli, yalıtım ortamı seçimi, sınırlar, kapatma anahtarı; yalnız saf politika katmanı yazıldı, çalıştırma ortamı bilerek ertelendi
+purpose: Kod çalıştıran yerel eklenti API'sinin güvenli tasarımı ve uygulaması (23.12.2026): tehdit modeli, KVKK, izin modeli, yalıtım ortamı (nova-ext: + sandbox iframe + Worker), sınırlar, kapatma anahtarı (varsayılan kapalı); gerçek Electron doğrulaması e2e-live extsandbox
 ---
 # Eklenti API tasarımı (kod çalıştıran eklentiler)
 
-> Üst aksiyon: [[actions/extensions|extensions]]. Kurallar: [[actions/security-kvkk|security-kvkk]]. Bugün Open VSX eklentileri yalnız **tema** katkısıdır ve kod çalıştırmaz; bu not o sınırı değiştirmez. Karar: DECISIONS 23.12.2026.
+> Üst aksiyon: [[actions/extensions|extensions]]. Kurallar: [[actions/security-kvkk|security-kvkk]]. Open VSX eklentileri yalnız **tema** katkısıdır ve kod çalıştırmaz; bu not o sınırı değiştirmez. Karar: DECISIONS 23.12.2026 (tasarım) ve 23.12.2026 (çalışma ortamı, kurucu onayı: `nova-ext:` protokolü + `frame-src` dar eklemesi).
 
 ## 1. Kapsam
 - **İlk dilim (tasarlandı):** çalışma klasöründeki `.nova/extensions/<ad>/` yerel eklentisi: `extension.json` manifesti (`contributes.commands`) + `main.js` işleyicisi. API yüzeyi iki çağrı: `nova.window.showMessage(text)` ve `nova.workspace.readActiveFileText()` (yalnız `workspace.read` izniyle).
 - **Dışı:** Open VSX VSIX'leri (dokunulmaz, yalnız tema), ağ, dosya yazma, terminal, süreç, başka eklentiyle konuşma, arayüz bileşeni (webview), `nova-ext` dışı kaynaktan kod yükleme.
-- **Uygulanan:** yalnız saf politika katmanı `src/services/extSandboxPolicy.ts` (manifest, ileti şeması, izin kapısı, sınırlar). **Çalıştırma ortamı yok** (bkz. §5 ve §9).
+- **Uygulanan:** saf politika `src/services/extSandboxPolicy.ts` + çalışma ortamı (ana süreç `electron/workspace/ext-sandbox.cjs`, arayüz `extSandboxHost.ts`/`extSandboxRuntime.ts`/`ExtSandboxUi.tsx`). Ayar `extSandbox` varsayılan **kapalı** (bkz. §7, §9).
+- **Eklenti yazma:** `main.js` içinde `nova` genel nesnesi: `nova.commands.register(id, işleyici)` (yerel kayıt, ana tarafa istek atmaz), `nova.window.showMessage(text)`, `nova.workspace.readActiveFileText()`. `main.js` bir sınıf/ES modülü değil, işlev gövdesidir (`nova` parametresi, `use strict`).
 
 ## 2. Tehdit modeli
 Eklenti kodu **düşmandır**: klasörü açan kullanıcı kodun yazarı olmayabilir (depo klonu, indirilen proje).
@@ -54,36 +55,36 @@ Uygulamanın CSP'si (`index.html`) gevşetilmez: `script-src 'self'`, `frame-src
 | `utilityProcess` + Node izin modeli | **Şimdilik reddedildi.** Node `fs`/`net` varsayılan açık; `--permission` ağ kısıtını Electron'un `utilityProcess` içinde doğrulayamadık; çıkış sızıntısı güvenliği garanti edilemez |
 | **Seçilen:** `sandbox="allow-scripts"` iframe (opak köken) + ana süreçte özel protokol `nova-ext:` (başlıkla CSP) + iframe içinde Worker | Önerilen mimari |
 
-Seçilen mimari ayrıntısı:
-1. Ana süreç `nova-ext:` protokolünü kaydeder; yalnız (a) sabit çerçeve sayfası ve (b) güvenilen çalışma klasöründeki `.nova/extensions/<ad>/main.js` (yol doğrulama, `realpath` içinde, 128 KB, sembolik bağ yok) sunar. Yanıt başlığı: `Content-Security-Policy: default-src 'none'; script-src nova-ext:; worker-src nova-ext:; connect-src 'none'; img-src 'none'; frame-src 'none'; form-action 'none'` (+ `Cross-Origin-Resource-Policy`). CSP başlıkla gelir, meta ile değil, ve ebeveynden devralınmaz.
+Seçilen mimari ayrıntısı (UYGULANDI; tek fark: eklenti kodu protokolden değil IPC ile gelir, aşağıda 1):
+1. Ana süreç `nova-ext:` protokolünü kaydeder (yalnız ayar açıkken işleyici eklenir); yalnız sabit `frame.html` ve `boot.js` sunar, başka her yol 404. **Eklenti kodu protokolden sunulmaz:** `extsb:load` onaylı özetle eşleşen baytları (yol doğrulama, gerçek yol eşitliği, 128 KB, symlink/junction yok) ana süreçte okuyup verir, çerçeve bunu Blob Worker'a koyar. Böylece onaylanan bayt ile çalışan bayt aynıdır (TOCTOU yok) ve protokolün dosya sistemi yüzeyi sıfırdır. Yanıt başlığı: `Content-Security-Policy: default-src 'none'; script-src nova-ext:; worker-src nova-ext:; connect-src 'none'; img-src 'none'; frame-src 'none'; form-action 'none'` (+ `Cross-Origin-Resource-Policy`). CSP başlıkla gelir, meta ile değil, ve ebeveynden devralınmaz.
 2. Çerçeve `sandbox="allow-scripts"` (opak köken; `allow-same-origin`, `allow-top-navigation`, `allow-popups` YOK). Ebeveyn CSP `frame-src`'ine `nova-ext:` eklenmesi gerekir: bu **tek** CSP değişikliğidir, yalnız bu şema için ve kararla (gevşetme değil, dar ekleme).
-3. Eklenti `main.js` bir Worker olarak çerçevede çalışır (kendi başlıklı CSP'si altında; ana iş parçacığını kilitleyemez). Ana taraf zaman aşımında çerçeveyi kaldırır (Worker ölür).
-4. Çerçeve içi önyükleme Worker'ı **izin listeli** global temizler (ES yerleşikleri + `postMessage` dışı hepsi silinir, ES ara nesneleri dondurulur): CSP ana engel, bu ek katmandır.
+3. Eklenti kodu çerçevede `Blob` URL'li bir Worker olarak çalışır (opak köken Worker'ı yalnız Blob ile kurabilir; `worker-src blob:`; Blob Worker çerçevenin CSP'sini miras alır: gerçek Electron'da doğrulandı). Ana iş parçacığını kilitleyemez. Ana taraf zaman aşımında çerçeveyi kaldırır (Worker ölür). Gözlem: çerçeve Electron'da ayrı işlemde (OOPIF) çalışır.
+4. Worker önyüklemesi **izin listeli** global temizler (ES yerleşikleri + timer/URL/TextEncoder vb. dışındaki her ad zincirden silinir; `nova` donmuş nesnedir): CSP ana engel, bu ek katmandır. Ham sınamada (temizlik atlanarak) da hiçbir ağ vektörü geçmedi; ayrıca iç içe Blob Worker CSP ile engellenmez, temizlikle silinir.
 5. Tek kanal `postMessage`: çerçeve → ebeveyn iletileri `event.source`/`event.origin === 'null'` ile ve `parseExtMessage` ile doğrulanır; ebeveyn → çerçeve iletileri yalnız `HostToExt` şemasındadır.
 
 ## 6. Sınırlar
-`EXT_LIMITS` (tek kaynak `extSandboxPolicy.ts`): manifest 16 KB, kod 128 KB, ileti 64 KB (bayt, derinlik 6), okuma sonucu 512 KB, `showMessage` 500 karakter, en çok 20 komut, bekleyen çağrı 8, etkinleştirme 3 sn, çağrı 2 sn. Aşımda eklenti sonlandırılır ve oturum boyunca devre dışı kalır (Çökme günlüğüne yalnız ad ve neden: içerik yok).
+`EXT_LIMITS` (tek kaynak `extSandboxPolicy.ts`; ana süreç kopyası testle eşitlenir): manifest 16 KB, kod 128 KB, ileti 64 KB (bayt, derinlik 6), okuma sonucu 512 KB, `showMessage` 500 karakter, en çok 20 komut, bekleyen çağrı 8, en çok 5 etkin eklenti, 100 ileti/sn, etkinleştirme 3 sn, çağrı 2 sn. Aşımda eklenti sonlandırılır ve oturum boyunca devre dışı kalır (Çökme günlüğüne yalnız ad ve neden: içerik yok).
 
 ## 7. Kapatma anahtarı
-Ayar `extSandbox` **varsayılan KAPALI** (gizli değil, Eklentiler kategorisi, açıklama metni riski söyler). Kapalıyken manifest bile okunmaz, çerçeve oluşturulmaz, protokol işleyicisi kayıtlı olmaz. Ayar kapanınca tüm çerçeveler hemen kaldırılır. İlk dilimde ayar **eklenmedi** çünkü bağlanacak çalıştırma ortamı yok.
+Ayar `extSandbox` **varsayılan KAPALI** (gizli değil, Eklentiler kategorisi, açıklama metni riski söyler). Kapalıyken manifest bile okunmaz, çerçeve oluşturulmaz, protokol işleyicisi kayıtlı olmaz. Ayar kapanınca tüm çerçeveler hemen kaldırılır. Ayar eklendi (`settingsSchema.json`, kategori Eklentiler, açıklamalı anahtar; 8 dil `uiTextExtSandbox.ts`). Ayar `extsb:enable` ile ana sürece bildirilir; kapalıyken ana süreçteki her `extsb:*` çağrısı `disabled` döner.
 
 ## 8. İmza ve kaynak uyarısı
 Yalnız yerel klasör eklentisi vardır; imza/mağaza doğrulaması yok, bu yüzden her onay penceresinde kaynak etiketi ve "yalnız tanıdığın kodu çalıştır" uyarısı zorunludur. Open VSX VSIX'leri bu yola **bağlanmaz** (indirilen kodun çalıştırılması ayrı karar ve imza/derleme doğrulaması ister).
 
 ## 9. Uygulananlar ve Uygulanmayanlar
-**Uygulandı:** `src/services/extSandboxPolicy.ts` (saf, kod çalıştırmaz, hiçbir yere bağlı değil) ve `scripts/tests/ext-sandbox.test.cjs` (şema/izin/boyut/derinlik/prototype saldırıları, politika dosyasında yasak belirteç yok, `.nova/extensions` okuyan kodda eval yok, bu notun bölümleri).
+**Uygulandı (23.12.2026):** politika (`extSandboxPolicy.ts`), ana süreç modülü (`ext-sandbox.cjs`: protokol, yükleyici, onay deposu, 6 IPC), arayüz (çerçeve yöneticisi, çalışma zamanı, onay penceresi, palet komutları), ayar `extSandbox` (varsayılan kapalı), 8 dil metinleri, `frame-src`'e `nova-ext:` (başka CSP değişikliği yok). Testler: `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs` ve gerçek Electron'da `E2E_ONLY=extsandbox node scripts/e2e-live.cjs`.
 
-**Uygulanmadı (bilerek) ve neden:**
-- Çalıştırma ortamı (`nova-ext:` protokolü, çerçeve, Worker, ayar, komut paleti bağı, onay penceresi, 8 dil metinleri): yalıtımın gerçek tarayıcı/Electron'da doğrulanması şart; bu turda Electron/dev sunucusu/smoke çalıştırılamadı. CSP başlığı, opak köken, `sandbox` ve Worker davranışı yalnız Node testiyle kanıtlanamaz. Doğrulanmamış güvenlik sınırı sunmak "güvenlik gevşetilmez" kuralına aykırı olurdu.
-- `frame-src` CSP eklemesi: kurucu kararı ve gerçek uygulama doğrulaması ister.
-- Yeni IPC kanalı eklenmedi (`ipc-input-report` etkilenmez); planlanan protokol işleyicisi yol doğrulaması ve test ister.
+**Gerçek Electron'da kanıtlananlar (e2e-live extsandbox):** (1) zararsız eklenti çalışır, komutu palette görünür, ileti ad önekiyle düz metin; (2) izin yokken `readActiveFileText` reddedilir, izinle etkin dosya okunur; (3) saldırı eklentisi (fetch, XHR, WebSocket, EventSource, importScripts, import(), sendBeacon, IndexedDB, localStorage, window/parent/top/electronAPI, eval/Function/constructor, iç içe Worker) hiçbir şey sızdıramaz, yerel TCP dinleyicisine **0** bağlantı gelir (dinleyici pozitif kontrolle doğrulandı); (4) CSP katmanı tek başına: temizlik atlanarak çerçeve ana iş parçacığı ve Blob Worker'da ham sınama, `parent.document`/`top.electronAPI` SecurityError, opak köken (`null`), localStorage/cookie/IndexedDB yasak, `eval` EvalError, satır içi betik/img/css/script/iframe/form engelli, dinleyiciye 0 bağlantı; **kontrol:** aynı Worker sınaması CSP'siz çerçevede dinleyiciye ulaşır (yöntem gerçekten yakalıyor); (5) sonsuz döngü ~3 sn'de sonlanır, arayüz tepkisi etkilenmez (en yavaş çağrı ms düzeyinde); (6) bellek bombası zaman aşımıyla sonlanır, ana pencere ayakta; (7) kod değişince yeniden onay, ayar kapanınca çerçeveler hemen kalkar; (8) güvenilmeyen klasörde komut/çerçeve yok.
 
-## 10. Sonraki dilim için kontrol listesi
-1. Başlık CSP'li `nova-ext:` protokolü + yol/güven/boyut testleri (birim) ve gerçek Electron'da: `fetch`, `import('https://…')`, `parent.electronAPI`, `top.location`, `while(true)`, bellek patlatma, `<img>` sızıntısı denemeleri (elle test rehberi `elle-test-rehberi` notuna).
-2. Çerçeve + Worker + RPC; zaman aşımı sonlandırma testi.
-3. Ayar `extSandbox` (varsayılan kapalı), onay penceresi, 8 dil metinleri, trust kapısı.
-4. `docs/brain/details/security-ipc-kanallari.md` ve ipc işaretleri, KVKK tablosu, wiki, SECURITY.md güncellemesi.
-5. Sorun çıkarsa: ayarı kapat; protokol işleyicisi kayıtlı değilse yüzey yok.
+**Uygulanmadı (bilerek):**
+- Open VSX VSIX'lerinin bu yola bağlanması (indirilen kodun çalıştırılması ayrı karar + imza doğrulaması).
+- Ağ/yazma/terminal izinleri, webview/arayüz bileşeni, eklentiler arası iletişim.
+- İmza/mağaza doğrulaması: kaynak etiketi her onayda "Yerel, imzasız, doğrulanmamış".
+- Çalışırken kod değişikliğinin canlı algılanması: dosyalar klasör açılışında/ayar değişince taranır; çalışan eklenti eski baytla sürer, yeniden başlatınca özet yeniden doğrulanır.
+- Bellek için sert sınır (Worker `resourceLimits` web'de yok): yalnız 2-3 sn zaman aşımı + ayrı işlem; kısa süreli bellek/CPU tüketimi mümkündür.
+
+## 10. Geri alma ve sorun giderme
+Ayarı kapat: tüm çerçeveler kalkar, protokol işleyicisi kaldırılır, `extsb:*` reddeder. Tamamen kaldırmak için `ext-sandbox.cjs`, `extSandbox*` dosyaları ve index.html'deki `nova-ext:` silinir; başka yere bağlı değildir. Onayları temizlemek: palet → "Bu klasördeki eklenti onaylarını kaldır" ya da `userData/ext-consent.json` silinir.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)

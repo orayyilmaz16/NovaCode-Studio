@@ -1,7 +1,8 @@
 // Kod çalıştıran eklenti API'sinin SAF politika katmanı (tasarım: docs/brain/details/eklenti-api-tasarimi.md).
-// Bu dosya KOD ÇALIŞTIRMAZ: eval, Function, Worker, iframe, ağ yok; hiçbir yere bağlı değildir (çalıştırma ortamı bilerek yazılmadı, bkz. tasarım notu §5).
-// İçerik: bildirimsel manifest doğrulaması, varsayılan-yok izin modeli, ileti şeması + boyut/derinlik sınırı, API çağrısı yetkilendirme.
-// Gelecekteki yalıtım katmanı gelen HER iletiyi buradan geçirmeden işlemez; eklenti verisi güvenilmeyen girdidir.
+// Bu dosya KOD ÇALIŞTIRMAZ: eval, Function, Worker, iframe, ağ yok (saf politika). Çalıştırma ortamı: extSandboxHost.ts (çerçeve + RPC) ve
+// electron/workspace/ext-sandbox.cjs (nova-ext: protokolü, yükleyici); ikisi de gelen HER iletiyi buradan geçirmeden işlemez.
+// İçerik: bildirimsel manifest doğrulaması, varsayılan-yok izin modeli, ileti şeması + boyut/derinlik/hız sınırı, API çağrısı yetkilendirme.
+// Eklenti verisi güvenilmeyen girdidir.
 
 export const EXT_API_VERSION = 1;
 export const EXT_PERMISSIONS = ['workspace.read'] as const;
@@ -16,6 +17,8 @@ export const EXT_LIMITS = {
   showMessageChars: 500,
   maxCommands: 20,
   maxPending: 8,
+  maxActive: 5,
+  maxMessagesPerSecond: 100,
   activateTimeoutMs: 3000,
   callTimeoutMs: 2000,
   maxDepth: 6,
@@ -116,6 +119,7 @@ export function boundedJsonSize(v: unknown, maxBytes: number = EXT_LIMITS.messag
 
 export type ExtToHost =
   | { t: 'ready' }
+  | { t: 'crash' }
   | { t: 'done'; id: number }
   | { t: 'fail'; id: number; reason: string }
   | { t: 'call'; id: number; method: ExtMethod; args: unknown[] };
@@ -132,6 +136,7 @@ export function parseExtMessage(raw: unknown): Checked<ExtToHost> {
   if (!isPlainObject(raw)) return bad('message-shape');
   switch (raw.t) {
     case 'ready': return onlyKeys(raw, ['t']) ? bad('message-keys') : { ok: true, value: { t: 'ready' } };
+    case 'crash': return onlyKeys(raw, ['t']) ? bad('message-keys') : { ok: true, value: { t: 'crash' } };
     case 'done': return onlyKeys(raw, ['t', 'id']) || !isId(raw.id) ? bad('message-done') : { ok: true, value: { t: 'done', id: raw.id } };
     case 'fail': {
       if (onlyKeys(raw, ['t', 'id', 'reason']) || !isId(raw.id) || typeof raw.reason !== 'string') return bad('message-fail');
@@ -169,4 +174,16 @@ export function capReadResult(text: string): string {
 /** Bekleyen çağrı sayacı: eklenti ileti seli göndererek ana iş parçacığını boğamaz. */
 export function canQueueCall(pending: number): boolean {
   return Number.isInteger(pending) && pending >= 0 && pending < EXT_LIMITS.maxPending;
+}
+
+/** İleti hızı sınırı (1 sn'lik pencere): eklenti ileti seli göndererek ana iş parçacığını boğamaz. `state` çağıranın tuttuğu sayaçtır; false = sınır aşıldı. */
+export function rateAllow(state: { start: number; count: number }, now: number): boolean {
+  if (now - state.start >= 1000 || now < state.start) { state.start = now; state.count = 0; }
+  state.count++;
+  return state.count <= EXT_LIMITS.maxMessagesPerSecond;
+}
+
+/** Kullanıcıya gösterilen eklenti iletisi: eklenti adı önek olarak sabit (iletiyi eklenti adına sahte "sistem" metni gibi sunamaz). */
+export function formatExtMessage(name: string, text: string): string {
+  return `${name}: ${text}`;
 }

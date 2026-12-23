@@ -33,7 +33,7 @@
 		{
 			"id": "alan-src-i18n",
 			"type": "text",
-			"text": "## `src/i18n` (5)\n\n[[collab-invite]] · [[devcontainer]] · [[i18n]] · [[security-kvkk]] · [[templates]]",
+			"text": "## `src/i18n` (6)\n\n[[collab-invite]] · [[devcontainer]] · [[extensions]] · [[i18n]] · [[security-kvkk]] · [[templates]]",
 			"x": 0,
 			"y": 640,
 			"width": 400,
@@ -143,7 +143,7 @@
 		{
 			"id": "alan-electron-workspace",
 			"type": "text",
-			"text": "## `electron/workspace` (8)\n\n[[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[sqlite-viewer]] · [[templates]] · [[text-buffer]]",
+			"text": "## `electron/workspace` (9)\n\n[[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[sqlite-viewer]] · [[templates]] · [[text-buffer]]",
 			"x": 1280,
 			"y": 912,
 			"width": 400,
