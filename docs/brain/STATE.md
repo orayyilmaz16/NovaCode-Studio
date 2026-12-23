@@ -465,7 +465,7 @@
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 296 |
-| `scripts/vault.mjs` | 1366 |
+| `scripts/vault.mjs` | 1368 |
 | `scripts/vite-i18n-split.mjs` | 155 |
 | `scripts/watch-owner-check.mjs` | 62 |
 
@@ -589,7 +589,7 @@
 | `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
 | `scripts/tests/recent-files.test.cjs` | 37 |
-| `scripts/tests/release-beta.test.cjs` | 152 |
+| `scripts/tests/release-beta.test.cjs` | 155 |
 | `scripts/tests/release-verify.test.cjs` | 18 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/render-bench.test.cjs` | 32 |
