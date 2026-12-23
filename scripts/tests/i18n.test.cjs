@@ -44,9 +44,8 @@ function checkDict(file, name, dict) {
   const vite = await createServer({ root, configFile: false, logLevel: 'silent', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
   const all = [];
   try {
-    const files = [['uiText', 'UI_TEXT'], ['uiTextAi', 'AI_TEXT'], ['uiTextComp', 'COMP_TEXT'], ['uiTextDev', 'DEV_TEXT'], ['uiTextScm', 'SCM_TEXT'], ['uiTextTheme', 'THEME_TEXT'], ['uiTextRemote', 'REMOTE_TEXT'], ['uiTextHabits', 'HABITS_TEXT'], ['uiTextEditor', 'EDITOR_TEXT'], ['uiTextHelp', 'HELP_TEXT'], ['uiTextOpenItems', 'OI_TEXT'], ['uiTextAiTools', 'AIT_TEXT'], ['uiTextDataTools', 'DATA_TOOLS_TEXT'], ['uiTextWorkflow', 'WF_TEXT'], ['uiTextGitLocal', 'GL_TEXT']];
+    const files = [['uiText', 'UI_TEXT'], ['uiTextAi', 'AI_TEXT'], ['uiTextComp', 'COMP_TEXT'], ['uiTextDev', 'DEV_TEXT'], ['uiTextScm', 'SCM_TEXT'], ['uiTextTheme', 'THEME_TEXT'], ['uiTextRemote', 'REMOTE_TEXT'], ['uiTextHabits', 'HABITS_TEXT'], ['uiTextEditor', 'EDITOR_TEXT'], ['uiTextHelp', 'HELP_TEXT'], ['uiTextOpenItems', 'OI_TEXT'], ['uiTextAiTools', 'AIT_TEXT'], ['uiTextDataTools', 'DATA_TOOLS_TEXT'], ['uiTextWorkflow', 'WF_TEXT'], ['uiTextGitLocal', 'GL_TEXT'], ['uiTextEdExplorer', 'EE_TEXT']];
 
-    const files = [['uiText', 'UI_TEXT'], ['uiTextAi', 'AI_TEXT'], ['uiTextComp', 'COMP_TEXT'], ['uiTextDev', 'DEV_TEXT'], ['uiTextScm', 'SCM_TEXT'], ['uiTextTheme', 'THEME_TEXT'], ['uiTextRemote', 'REMOTE_TEXT'], ['uiTextHabits', 'HABITS_TEXT'], ['uiTextEditor', 'EDITOR_TEXT'], ['uiTextHelp', 'HELP_TEXT'], ['uiTextOpenItems', 'OI_TEXT'], ['uiTextAiTools', 'AIT_TEXT'], ['uiTextDataTools', 'DATA_TOOLS_TEXT'], ['uiTextWorkflow', 'WF_TEXT'], ['uiTextEdExplorer', 'EE_TEXT']];
 
 
 
