@@ -25,7 +25,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | PERF-BIGFILE | `src/App.tsx:1` | 2070 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1215 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1237 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1464 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:112` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -53,7 +53,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/terminal/pty.cjs:83,163` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/terminal/term.cjs:62` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/workspace/ext.cjs:251,252,267` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
-| düşük | PERF-SYNC-FS | `electron/workspace/fs-ipc.cjs:208,630` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron/workspace/fs-ipc.cjs:208,645` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/workspace/sqlite.cjs:71` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 
 ## Kalite ve arayüz
@@ -98,5 +98,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2070, `src/i18n/uiTextTheme.ts` 1464, `src/components/FileTree.tsx` 1215, `src/components/GitPanel.tsx` 1180, `src/components/SettingsPage.tsx` 1082, `src/components/AIAssistant.tsx` 969
-- Üretim paketi (dist varsa): toplam JS 9648 KB; en büyük: index-Y2wnhmwO.js 380 KB, PtyView-DA8_c7wB.js 327 KB, i18n-later-DGvq-jsl.js 316 KB, babel-1v-hkW-n.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2070, `src/i18n/uiTextTheme.ts` 1464, `src/components/FileTree.tsx` 1237, `src/components/GitPanel.tsx` 1180, `src/components/SettingsPage.tsx` 1082, `src/components/AIAssistant.tsx` 969
+- Üretim paketi (dist varsa): toplam JS 9650 KB; en büyük: index-D9YL3A1m.js 381 KB, PtyView-DaSazi3Y.js 327 KB, i18n-later-Dto3bclC.js 316 KB, babel-1v-hkW-n.js 312 KB

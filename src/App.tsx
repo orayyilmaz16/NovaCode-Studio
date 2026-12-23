@@ -244,7 +244,7 @@ export function App() {
   // (aşağıdaki blok) App'i o ayar değişince yeniden çizer; yan etkiler useSettingsEffect ile, olay işleyicileri getSettings() ile okur.
   const setSetting = useSettingsActions().set;
   const getSettings = useSettingsGetter();
-  const [palette, setPalette] = useState<null | '' | '>' | ':' | 'theme'>(null);
+  const [palette, setPalette] = useState<null | '' | '>' | ':' | '*' | 'theme'>(null);
   const themeOrig = useRef({ editorTheme: 'auto', extTheme: '' }); // tema seçici açılırken özgün tema (Esc ile geri yüklenir)
   const [updateDlg, setUpdateDlg] = useState<null | 'update' | 'notes'>(null);
   // Güncelleme sonrası ilk açılışta "Yenilikler" karşılaması (notlar pakete gömülü; ağ yok; saklanan: son görülen sürüm)
@@ -1495,7 +1495,7 @@ export function App() {
           commands={paletteCommands}
           fallbackFiles={getAllFiles(files).filter((f) => !f.ignored).map((f) => f.path ?? f.name)}
           onOpenFile={(p) => void openFileAt(p)}
-          onGoToLine={goToLine}
+          onGoToLine={goToLine} onOpenAt={(p, l) => void openFileAt(p, l)}
           onClose={() => setPalette(null)}
         />
         </LazyPanel>

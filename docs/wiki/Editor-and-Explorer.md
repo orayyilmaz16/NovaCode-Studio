@@ -18,6 +18,8 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - Drag-and-drop move
 - **Multi-select:** Ctrl+click adds/removes, Shift+click selects a range, Ctrl+A selects all, Esc clears; copy, cut, drag and delete work in bulk
 - **Properties and copying:** the context menu has Copy name and Properties (size, date, item count); with several items selected, Copy paths. Shortcuts: Alt+Enter Properties, Shift+Alt+C copies the path (add Ctrl for the relative path)
+- **Bookmark list:** Go menu → Bookmarks… (or `*` in the palette): search bookmarks across files and jump to the line
+- **Sorting:** the explorer view menu can sort by last modified or size
 - **Compress / Extract ZIP:** right-click to zip the selection next to itself or extract a `.zip` into a new folder beside it. Never overwrites; leaves secret files and symlinks out; rejects suspicious archives entirely (path traversal, zip bombs, encrypted); undoable
 - **Import:** right-click → Import… copies files/folders chosen in the native picker into the workspace (never overwrites, skips secret files and symlinks; undoable). Drag-and-drop is deliberately not supported: for security the source can only come from the picker
 - **Bulk rename:** select several items in one folder, right-click → Bulk rename; pattern `{ad}`, `{ext}`, `{n}`, `{n:3}` (e.g. `photo-{n:3}{ext}`), live preview, blocked when names collide

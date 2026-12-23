@@ -19,6 +19,8 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) faile
   ok(JSON.stringify(m.toggleLine([2, 5], 5)) === '[2]' && JSON.stringify(m.toggleLine([2], 5)) === '[2,5]', 'toggleLine: ekler ve kaldırır');
   ok(m.stepLine([], 3, 1) === null, 'stepLine: yer imi yoksa null');
   ok(m.stepLine([2, 8, 20], 8, 1) === 20 && m.stepLine([2, 8, 20], 20, 1) === 2, 'stepLine: sonraki, sonda başa sarar');
+  ok(m.uriToPath('file:///C:/Proje/a%20b.ts') === 'C:/Proje/a b.ts' && m.uriToPath('file:///home/u/x.ts') === '/home/u/x.ts' && m.uriToPath('untitled:Untitled-1') === null, 'uriToPath: Windows/Unix model adresi → yol, dosya olmayan null');
+  ok(JSON.stringify(m.bookmarkEntries({ 'file:///C:/b.ts': [9, 2], 'file:///C:/a.ts': [4], 'untitled:x': [1] })) === JSON.stringify([{ path: 'C:/a.ts', line: 4 }, { path: 'C:/b.ts', line: 2 }, { path: 'C:/b.ts', line: 9 }]), 'bookmarkEntries: yol+satır sıralı düz liste, dosya olmayan atlanır');
   ok(m.stepLine([2, 8, 20], 8, -1) === 2 && m.stepLine([2, 8, 20], 2, -1) === 20, 'stepLine: önceki, başta sona sarar');
   m.saveBookmarks({ 'file:///a.ts': [3, 1], 'file:///b.ts': [] });
   const back = m.loadBookmarks();
@@ -36,6 +38,10 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) faile
   ok(/export const StatusEol/.test(sc) && /setEol\(other\)/.test(sc), 'durum çubuğu: satır sonu göstergesi tıklayınca çevirir');
   ok(/pushEOL\(kind === 'CRLF' \? 1 : 0\)/.test(rd('src/services/editorBridge.ts')), 'editorBridge: pushEOL ile geri alınabilir çevirme');
   ok(/<StatusEol \/>/.test(rd('src/App.tsx')), 'App durum çubuğuna satır sonunu ekler');
+
+  const pal = rd('src/components/CommandPalette.tsx');
+  ok(/mode === '\*'/.test(pal) && /bookmarkEntries\(loadBookmarks\(\)\)/.test(pal) && /onOpenAt/.test(pal), 'palet: * modu yer imlerini listeler, seçince dosyayı satırda açar');
+  ok(/cmdBookmarks/.test(rd('src/services/appMenus.ts')) && /onOpenAt=/.test(rd('src/App.tsx')), 'Git menüsünde Yer imleri…; App satırda açma bağlı');
 
   if (failed) { console.error(`${failed} denetim BAŞARISIZ`); process.exit(1); }
   console.log('Yer imi ve satır sonu testleri geçti');

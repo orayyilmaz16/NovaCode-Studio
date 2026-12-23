@@ -109,7 +109,7 @@
       "options": [{ "value": "compact", "labelKey": "optCompact" }, { "value": "comfortable", "labelKey": "optComfortable" }, { "value": "spacious", "labelKey": "optSpacious" }] },
     { "id": "treeIndentGuides", "category": "files", "group": "grpFilesTree", "type": "toggle", "default": true },
     { "id": "treeSort", "category": "files", "group": "grpFilesTree", "type": "select", "default": "foldersFirst",
-      "options": [{ "value": "foldersFirst", "labelKey": "optSortFoldersFirst" }, { "value": "filesFirst", "labelKey": "optSortFilesFirst" }, { "value": "mixed", "labelKey": "optSortMixed" }, { "value": "type", "labelKey": "optSortType" }] },
+      "options": [{ "value": "foldersFirst", "labelKey": "optSortFoldersFirst" }, { "value": "filesFirst", "labelKey": "optSortFilesFirst" }, { "value": "mixed", "labelKey": "optSortMixed" }, { "value": "type", "labelKey": "optSortType" }, { "value": "modified", "labelKey": "optSortModified" }, { "value": "size", "labelKey": "optSortSize" }] },
     { "id": "treeShowHidden", "category": "files", "group": "grpFilesTree", "type": "toggle", "default": true, "desc": true },
     { "id": "treeCompactFolders", "category": "files", "group": "grpFilesTree", "type": "toggle", "default": false, "desc": true },
     { "id": "treeIconStyle", "category": "files", "group": "grpFilesTree", "type": "select", "default": "color",

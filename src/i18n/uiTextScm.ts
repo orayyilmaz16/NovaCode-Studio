@@ -431,6 +431,12 @@ export const SCM_TEXT = {
   expUnzipFail: {
     tr: "Zip çıkarılamadı: {e}", en: "Could not extract ZIP: {e}", de: "ZIP konnte nicht entpackt werden: {e}", ru: "Не удалось распаковать ZIP: {e}", ar: "تعذّر استخراج ZIP: {e}", es: "No se pudo extraer el ZIP: {e}", fr: "Impossible d’extraire le ZIP : {e}", az: "ZIP açıla bilmədi: {e}",
   },
+  cmdBookmarks: {
+    tr: "Yer imleri…", en: "Bookmarks…", de: "Lesezeichen…", ru: "Закладки…", ar: "الإشارات المرجعية…", es: "Marcadores…", fr: "Signets…", az: "Əlfəcinlər…",
+  },
+  cpBookmarksNone: {
+    tr: "Yer imi yok. Satıra Ctrl+Alt+K ile ekle.", en: "No bookmarks. Add one to a line with Ctrl+Alt+K.", de: "Keine Lesezeichen. Mit Strg+Alt+K zu einer Zeile hinzufügen.", ru: "Закладок нет. Добавьте на строку через Ctrl+Alt+K.", ar: "لا توجد إشارات. أضف واحدة إلى سطر بـ Ctrl+Alt+K.", es: "Sin marcadores. Añade uno a una línea con Ctrl+Alt+K.", fr: "Aucun signet. Ajoutez-en un à une ligne avec Ctrl+Alt+K.", az: "Əlfəcin yoxdur. Sətrə Ctrl+Alt+K ilə əlavə et.",
+  },
   scmSelected: {
     tr: "({n} seçili)", en: "({n} selected)", de: "({n} ausgewählt)", ru: "(выбрано {n})", ar: "({n} محدد)", es: "({n} seleccionados)", fr: "({n} sélectionnés)", az: "({n} seçilib)",
   },

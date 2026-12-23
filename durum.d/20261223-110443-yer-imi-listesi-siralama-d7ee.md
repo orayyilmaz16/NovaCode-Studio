@@ -1,0 +1,1 @@
+- 23.12.2026: palet * modu (yer imi listesi), treeSort modified/size + fs:statMany (yalnız çalışma klasörü içi), 8 dil, testler. Açık: yok. <!-- alan: explorer -->

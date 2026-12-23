@@ -594,6 +594,21 @@ function create(ctx) {
     }
   });
 
+  // Gezgin sıralaması (son değiştirilen / boyut): yalnız istenen yolların mtime ve boyutu; ağaç taramasına stat eklenmez (büyük depolarda yavaşlamasın).
+  ipcMain.handle('fs:statMany', async (_event, paths) => {
+    try {
+      if (!Array.isArray(paths) || paths.length > 5000 || paths.some((p) => typeof p !== 'string')) return { success: false, error: 'Geçersiz istek.' };
+      const out = {};
+      for (const p of paths) {
+        if (ctx.getSsh().isRemote(p) || !withinWorkspace(p)) continue;
+        try { const st = await fs.promises.lstat(p); out[p] = [Math.round(st.mtimeMs), st.isDirectory() ? 0 : st.size]; } catch { /* kayıp dosya atlanır */ }
+      }
+      return { success: true, stats: out };
+    } catch (err) {
+      return { success: false, error: err.message };
+    }
+  });
+
   // Zip'le / Zip'i çıkar (gezgin bağlam menüsü): yalnız yerel ve çalışma klasörü içi; var olanı ezmez (benzersiz ad üretir).
   // Zip'lerken sembolik bağ ve gizli dosya (SECRET_FILE) atlanır; çıkarırken zip-slip, bomba, şifreli, zip64 ve sembolik bağ denetimi zip.cjs'te.
   async function uniquePath(p) {
