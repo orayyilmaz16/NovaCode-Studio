@@ -73,6 +73,13 @@ Sohbet kutusu üstündeki konum menüsü SSH ve "Uzak ortamları yönet" satırl
 ## SSH port tüneli (09.12.2026)
 Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `TunnelHost` → `TunnelDialog` (portal, lazy) açar. Ana süreç `electron/remote/ssh-tunnel.cjs` (`createTunnels`, sahte istemciyle test edilir: `scripts/tests/ssh-tunnel.test.cjs`); IPC `ssh:tunnelList/tunnelOpen/tunnelClose` (`ssh.cjs`, ana + Agent penceresi, preload `ssh.tunnel*`). Yerel yönlendirme: `127.0.0.1:<yerel>` → bağlı oturumdan `forwardOut` ile `<uzak ana>:<uzak port>`. Kurallar: yalnız 127.0.0.1 dinler, yerel port 1024-65535 (0 = otomatik), uzak ana bilgisayar adı güvenli karakter kümesi (`core.cleanTunnel`), en çok 8 tünel / tünel başına 64 soket, sunucu kopunca tüneller kapanır, hiçbir şey diske yazılmaz. KVKK: 3. parti ve yurt dışı aktarım yok; trafik yalnız kullanıcının kendi SSH sunucusuna gider. Seçilmeyen alternatif: vscode.dev uzak tüneli (Microsoft aktarma sunucusu = yurt dışı aktarım).
 
+## Son kullanım ve profil kopyalama (23.12.2026)
+- **Son kullanım:** `openWorkspace` başarılı olunca `hosts.touch(id, kök)` profile `lastUsed` (zaman damgası) ve `lastRoot` (temizlenmiş POSIX yolu) yazar. `ssh:status` listeyi `lastUsed`'a göre azalan sıralar; `RemoteDialog` her sunucunun altında son klasörü gösterir ve klasör seçici `root || lastRoot || home` ile başlar. Alanlar `cleanProfile`'da doğrulanır (bozuk değer atılır, `..` reddedilir); düzenlemede `hostSave` mevcut değerleri korur. Gizli bilgi yazılmaz (test: diskte password/passphrase/secret yok).
+- **Kopyala:** renderer'da kimliksiz form açılır (`{ad} (kopya)`); `key` yöntemi için anahtar yolu **kopyalanmaz**, `ssh:pickKey` diyaloğu yeniden istenir (yol yalnız ana süreç diyaloğundan gelir kuralı korunur).
+- **KVKK:** yeni veri = son açılan klasör yolu + zaman (yerelde `ssh-hosts.json`, 0600); amaç = hızlı yeniden bağlanma; hukuki sebep = kullanıcının istediği bağlantı; kullanıcı profili silince gider; yurt dışı aktarım yok.
+- **Seçilmeyen (ayrı iş):** SFTP yükleme/indirme ilerleme + iptal ve otomatik yeniden bağlanma (aşağıdaki "Bilinen sınırlar").
+- Test: `ssh.test.cjs` (touch, bozuk alan, diskten geri yükleme, gizli alan yok). Metin: `uiTextDataTools.ts` (`dtSsh*`).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

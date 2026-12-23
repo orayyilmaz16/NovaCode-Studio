@@ -79,6 +79,39 @@ const ROOT = path.join(__dirname, '..', '..');
   const bad = await s.query(file, 'select * from yok_tablo');
   ok(!bad.ok && bad.error === 'sql' && /no such table/i.test(bad.message), 'SQL hatası okunur mesajla döner');
 
+
+  // CSV dışa aktarma (toCsv + exportCsv + sql:exportCsv)
+  ok(mod.toCsv(['a', 'b'], [[1, 'x,y'], [null, 'a"b'], ['l1\nl2', 2]]) === 'a,b\r\n1,"x,y"\r\n,"a""b"\r\n"l1\nl2",2\r\n', 'toCsv: virgül/tırnak/satır sonu alıntılanır, NULL boş alan');
+  ok(mod.toCsv(['c'], [['=1+1'], ['+cmd'], ['@x'], ['-5'], ['-abc'], [-5]]) === "c\r\n'=1+1\r\n'+cmd\r\n'@x\r\n-5\r\n'-abc\r\n-5\r\n", 'toCsv: formül enjeksiyonu önlenir, sayılar bozulmaz');
+  const csvEx = await s.exportCsv(file, 'select id, ad from uye where id <= 2 order by id');
+  ok(csvEx.ok && csvEx.csv === 'id,ad\r\n1,Ada\r\n2,Can\r\n' && csvEx.rows === 2 && !csvEx.truncated, 'exportCsv: sorgu sonucu CSV olur');
+  const exAll = await s.exportCsv(file, 'select id from uye');
+  ok(exAll.ok && exAll.rows === 703, 'exportCsv: 500 satır sınırı aşılır (ekranda kesilen sonuç tam gelir)', JSON.stringify({ r: exAll.rows }));
+  const exLong = await s.exportCsv(file, "select ad from uye where length(ad) > 4000");
+  ok(exLong.ok && exLong.csv.length > 5000, 'exportCsv: uzun hücre 2000 karakterde kesilmez');
+  ok(!(await s.exportCsv(file, 'delete from uye')).ok && !(await s.exportCsv(file, 'select 1; drop table uye')).ok, 'exportCsv: yazma/çok ifadeli sorgu reddedilir');
+  ok((await s.exportCsv(path.join(dir, 'x.db'), 'select 1')).error !== undefined && !(await mod.create({ isAllowed: () => false }).exportCsv(file, 'select 1')).ok, 'exportCsv: yol dışı/izinsiz dosya reddedilir');
+  {
+    const handlers = {};
+    let written = null; let clip = null; let picked = path.join(dir, 'cikti');
+    mod.register({ ipcMain: { handle: (c, f) => { handlers[c] = f; } }, isAllowed: (p) => p.startsWith(dir), fromMain: (e) => e.main === true,
+      dialog: { showSaveDialog: async () => (picked ? { canceled: false, filePath: picked } : { canceled: true }) }, clipboard: { writeText: (t) => { clip = t; } }, getWindow: () => null });
+    ok(handlers['sql:exportCsv'], 'sql:exportCsv kanalı kayıtlı');
+    ok((await handlers['sql:exportCsv']({ main: false }, file, 'select 1', 'file')).error === 'forbidden', 'sql:exportCsv: ana pencere dışından reddedilir');
+    ok((await handlers['sql:exportCsv']({ main: true }, file, 'select 1', 'rastgele')).error === 'outside', 'sql:exportCsv: geçersiz kip reddedilir');
+    const rf = await handlers['sql:exportCsv']({ main: true }, file, 'select ad from uye where id = 1', 'file');
+    const out = path.join(dir, 'cikti.csv');
+    ok(rf.ok && fs.existsSync(out), 'sql:exportCsv: dosya seçilen yola .csv uzantısıyla yazılır');
+    ok(fs.readFileSync(out, 'utf8') === '\uFEFFad\r\nAda\r\n', 'sql:exportCsv: UTF-8 BOM + içerik');
+    const before = fs.statSync(file).size;
+    const rc = await handlers['sql:exportCsv']({ main: true }, file, 'select ad from uye where id = 2', 'clipboard');
+    ok(rc.ok && clip === 'ad\r\nCan\r\n', 'sql:exportCsv: pano kipi ana süreçten yazar');
+    picked = '';
+    const rcancel = await handlers['sql:exportCsv']({ main: true }, file, 'select 1', 'file');
+    ok(!rcancel.ok && rcancel.error === 'cancelled', 'sql:exportCsv: diyalog iptali hata değil, dosya yazılmaz');
+    ok(fs.statSync(file).size === before, 'dışa aktarma veritabanı dosyasını değiştirmez');
+  }
+
   const ch = [];
   mod.register({ ipcMain: { handle: (c) => ch.push(c) }, isAllowed: () => false });
   ok(ch.includes('sql:tables') && ch.includes('sql:query'), 'sql:* kanalları kayıtlı');

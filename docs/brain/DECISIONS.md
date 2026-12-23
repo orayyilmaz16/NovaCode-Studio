@@ -7,7 +7,7 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 
 - [[explorer]] (5): [[DECISIONS#23.12.2026 — Aksiyon notları büyüyünce tarihli bölümler `details/`e taşınır; ilişkiler `reads` ile kurulur|23.12.2026 — Aksiyon notları büyüyünce tarihli …]] · [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] …(+2)
 - [[obsidian]] (4): [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]] · [[DECISIONS#22.12.2026 — Grafik görünümü bir kerelik okunabilirlik tohumu|22.12.2026 — Grafik görünümü: bir kerelik okuna…]] · [[DECISIONS#21.12.2026 — Formüllü Obsidian Base eklenmedi|21.12.2026 — Formüllü Obsidian Base eklenmedi]] …(+1)
-- [[docs/brain/actions/ai-assistant|ai-assistant]] (3): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]] · [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]] · [[DECISIONS#21.12.2026 — Agent hook'ları watches'a dayanır; src kapsamı zorunlu|21.12.2026 — Agent hook'ları watches'a dayanır;…]]
+- [[docs/brain/actions/ai-assistant|ai-assistant]] (3): [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa akt…]] · [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]] · [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]]
 - [[agent-board]] (2): [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] · [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]]
 - [[docs/brain/actions/audit|audit]] (2): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#22.12.2026 — e2e live Kaynak Denetimi senaryosu yapılmadı|22.12.2026 — e2e:live: Kaynak Denetimi senaryos…]]
 - [[brain-maintenance]] (2): [[DECISIONS#23.12.2026 — Editör sekme bağlam menüsü, girinti menüsü, satır/metin komutları (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Editör: sekme bağlam menüsü, girin…]] · [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]]
@@ -17,9 +17,12 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[git-github]] (1): [[DECISIONS#23.12.2026 — Git/terminal dal karşılaştırma, commit türü/şablonu, terminalde arama (veri cihazdan çıkmaz)|23.12.2026 — Git/terminal: dal karşılaştırma, c…]]
 - [[i18n]] (1): [[DECISIONS#23.12.2026 — i18n dil başına parçalama derleme zamanı dönüştürücüsü, kaynak biçimi aynı|23.12.2026 — i18n dil başına parçalama: derleme…]]
 - [[mcp]] (1): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]]
+- [[notebook]] (1): [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa akt…]]
 - [[qa-agile]] (1): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]]
-- [[search-palette]] (1): [[DECISIONS#23.12.2026 — Gezinti arama dosya kapsamı, palette dosya satır, son klasörleri unutma|23.12.2026 — Gezinti: arama dosya kapsamı, pale…]]
 <!-- vault:topics:end -->
+
+## 23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)
+Karar: CSV dışa aktarma sorguyu ana süreçte **yeniden çalıştırır** (renderer içerik yazdıramaz), kayıt diyaloğu/ana süreç panosu kullanır; sorgu geçmişi **yalnız bellekte** (sorgu metni kişisel veri içerebilir, kalıcı yapılmadı); SSH profiline yalnız `lastUsed`/`lastRoot` eklendi (gizli bilgi yok). Neden: üçü de eksikti (kodda yoktu) ve yeni bağımlılık/ağ gerektirmiyor. Sonuç: yeni IPC `sql:exportCsv` (yalnız ana pencere), yeni sözlük `uiTextDataTools.ts`. Alternatif (seçilmedi): geçmişi localStorage'a yazmak; yükleme/indirme ilerlemesi (ana süreç SFTP akışı + iptal, ayrı iş).
 
 ## 23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `nova-ext:` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI
 Kurucu onayı: ana süreçte `nova-ext:` özel protokolü ve CSP `frame-src`'e yalnız `nova-ext:` eklenmesi; başka güvenlik gevşetilmedi (`script-src 'self'`, `connect-src`, contextIsolation, ipc-guard aynı). Kararlar: (1) `.nova/extensions/<ad>/` eklentileri yalnız ayar `extSandbox` açıkken, güvenilen ve yerel klasörde, kullanıcı onayından (ad+sürüm+izinler+SHA-256 özeti, klasör+eklenti başına, kod değişince yeniden) sonra çalışır; (2) eklenti kodu protokolden değil, ana süreçte doğrulanıp `extsb:load` IPC'siyle verilir (onaylanan bayt = çalışan bayt, protokolün dosya yüzeyi yok), `nova-ext:` yalnız `frame.html` + `boot.js` sunar; (3) çerçeve `sandbox="allow-scripts"`, kod Blob Worker'da, yalnız JSON-dize postMessage, tüm ileti `extSandboxPolicy.ts`'ten; (4) 6 yeni IPC (`extsb:*`), hepsi ayar+güven+yerel kapılı; (5) geliştirme/test için `NOVA_DEV_PORT` (yalnız paketlenmemiş sürümde; başka dev sunucusuyla çakışmayı önler; izinli kaynak paketlide genişlemez). Kanıt: gerçek Electron'da `E2E_ONLY=extsandbox` (yerel TCP dinleyicisi 0 bağlantı, ham CSP sınaması + CSP'siz kontrol, sonsuz döngü/bellek zaman aşımı, izin, güven, yeniden onay). Bilinen sınır: sert bellek sınırı yok (zaman aşımı + ayrı işlem). Geri alma: ayarı kapat; tamamen kaldırmak için `ext-sandbox.cjs`, `extSandbox*` dosyaları ve `index.html` `nova-ext:` silinir. Ayrıntı: `details/eklenti-api-tasarimi.md`.
@@ -117,13 +120,8 @@ Bkz: [[actions/devcontainer|devcontainer]] · [[actions/agent-board|agent-board]
 
 Bkz: [[actions/search-palette|search-palette]] · [[actions/doc-sync|doc-sync]] · [[actions/audit|audit]] · [[performance-olcumler]] · test: `recent-files.test.cjs`, `error-loop.test.cjs`, `not-dogrula.test.cjs`
 
-## 21.12.2026 — Agent hook'ları watches'a dayanır; src kapsamı zorunlu
-- Hook'lar sahipliği regex tahmini yerine aksiyonların `watches` alanından alır; bunun için `src/` de kapsama girdi (173 dosya bağlandı, test zorunlu). İstem eşleştirme yalnız bellekte; açık iş cümleleri tekilleştirilir. Hook testleri koşmaz, yalnız önerir (süre ve yan etki).
-
-Bkz: [[actions/doc-sync|doc-sync]] · [[actions/obsidian|obsidian]] · [[ONBOARDING]] · test: `docsync.test.cjs`, `watch-coverage.test.cjs`
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (134) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (135) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

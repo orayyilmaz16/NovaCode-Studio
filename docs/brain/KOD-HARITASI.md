@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-351 izlenen yol, 45 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+352 izlenen yol, 45 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -54,7 +54,7 @@ type: harita
 | `electron/workspace/search-rules.cjs` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
 | `electron/workspace/search.cjs` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
 | `electron/workspace/snippets.cjs` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
-| `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs` |
+| `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs` |
 | `electron/workspace/templates.cjs` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
 | `electron/workspace/textbuffer.cjs` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `electron/workspace/wsl.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs` |
@@ -123,7 +123,7 @@ type: harita
 | `src/components/ConnectorsWindow.tsx` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/components/customizationCats.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/CustomizationsWindow.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
-| `src/components/DbView.tsx` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs` |
+| `src/components/DbView.tsx` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs` |
 | `src/components/DebugConsolePanel.tsx` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `src/components/DebugPanel.tsx` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `src/components/DiffHunks.tsx` | [[source-control]] | `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs` |
@@ -241,6 +241,7 @@ type: harita
 | `src/services/connectorConfig.ts` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/services/cursorStore.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/services/customizations.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
+| `src/services/dbHistory.ts` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs` |
 | `src/services/debugAi.ts` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `src/services/debugEditor.ts` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `src/services/debugStore.ts` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
@@ -407,6 +408,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `crashlog.test.cjs` | [[monitoring]] · [[qa-automation]] |
 | `customizations.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
 | `data-flow-summary.test.cjs` | [[security-kvkk]] |
+| `db-history.test.cjs` | [[sqlite-viewer]] |
 | `debug-ai.test.cjs` | [[debugging]] |
 | `debug.test.cjs` | [[debugging]] |
 | `deps.test.cjs` | [[ci-cd]] |

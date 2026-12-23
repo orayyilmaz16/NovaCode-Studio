@@ -100,6 +100,20 @@ export const clearOutputs = (nb: Notebook): Notebook => ({
   ...nb, cells: nb.cells.map((c) => (c.cell_type === 'code' ? { ...c, outputs: [], execution_count: null } : c)),
 });
 
+/** Tek hücrenin çıktısını ve çalışma sayacını temizler (kod hücresi değilse değişmez). */
+export const clearCellOutputs = (nb: Notebook, i: number): Notebook => ({
+  ...nb, cells: nb.cells.map((c, k) => (k === i && c.cell_type === 'code' ? { ...c, outputs: [], execution_count: null } : c)),
+});
+/** Hücreyi hemen altına çoğaltır: yeni kimlik, kod hücresinde çıktı/sayaç boş (büyük çıktılar kopyalanmaz). */
+export const duplicateCell = (nb: Notebook, i: number): Notebook => {
+  const c = nb.cells[i];
+  if (!c) return nb;
+  const id = newCell('markdown').id;
+  const copy: NbCell = { ...c, id, metadata: { ...(c.metadata ?? {}) } };
+  if (c.cell_type === 'code') { copy.outputs = []; copy.execution_count = null; }
+  return { ...nb, cells: [...nb.cells.slice(0, i + 1), copy, ...nb.cells.slice(i + 1)] };
+};
+
 const ANSI = /\u001b\[[0-9;?]*[ -/]*[@-~]/g;
 export const stripAnsi = (s: string): string => s.replace(ANSI, '');
 

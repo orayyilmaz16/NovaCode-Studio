@@ -3,8 +3,8 @@ action: sqlite-viewer
 purpose: SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, explorer, notebook, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
-watches: [electron/workspace/sqlite.cjs, src/components/DbView.tsx]
-enforcedBy: [scripts/tests/sqlite-viewer.test.cjs]
+watches: [electron/workspace/sqlite.cjs, src/components/DbView.tsx, src/services/dbHistory.ts]
+enforcedBy: [scripts/tests/sqlite-viewer.test.cjs, scripts/tests/db-history.test.cjs]
 triggers: ["sqlite", "veritabanı", "database", ".db", "sql", "tablo"]
 type: aksiyon
 ---
@@ -24,19 +24,27 @@ type: aksiyon
 - **KVKK:** veri = kullanıcının kendi veritabanı dosyası (kişisel veri içerebilir); amaç = görüntüleme; hukuki sebep = açık kullanıcı eylemi; saklama = yok (bellekte, sekme kapanınca gider); yurt dışı aktarım = yok (ağ çağrısı yok). Sorgu metni ve sonuçlar günlüğe yazılmaz.
 
 ## Sınırlar / sonraki
-Yazma yok (bilinçli); dışa aktarma (CSV) yok; büyük tablolarda sayfalama yok (500 satır sınırı, kullanıcı `LIMIT/OFFSET` yazar).
+Yazma yok (bilinçli); büyük tablolarda sayfalama yok (500 satır sınırı, kullanıcı `LIMIT/OFFSET` yazar).
 
 ## Doğrulama
 `scripts/tests/sqlite-viewer.test.cjs` (gerçek veritabanı): listeleme, BLOB/NULL/büyük tamsayı, aynı adlı sütunlar, CTE, 500 satır kesme, 13 saldırı/yazma denemesi reddi + veri değişmedi, sahte dosya/yol dışı, sonsuz sorgu zaman aşımı ve sonrasında yeniden çalışma. `npm run live:check` (gerçek Electron): `.db` Gezgin yolundan açılır, ilk tablo satırları görünür, Ctrl+Enter sorgusu çalışır, dosya boyutu değişmez (17.12.2026).
+
+## CSV dışa aktarma ve sorgu geçmişi (23.12.2026)
+- **Dışa aktarma (`sql:exportCsv`, `electron/workspace/sqlite.cjs`):** renderer yalnız `(dosya, sorgu, kip)` yollar; ana süreç sorguyu aynı güvenli hatta (`guard` + `checkSql` + salt okunur ayrı süreç) **yeniden çalıştırır**, CSV'yi kendisi üretir. Renderer ana sürece rastgele içerik yazdıramaz. Sınırlar: 50.000 satır, hücre 100.000 karakter, çıktı 64 MB, 20 sn; kesilirse arayüz söyler. Kip `file` = `showSaveDialog` (yalnız kullanıcının seçtiği yol, `.csv` eklenir, UTF-8 BOM, CRLF); kip `clipboard` = ana süreçten `clipboard.writeText` (renderer panosu izin politikasıyla kapalı; ≤ 20 MB). IPC yalnız ana pencereden (`fromMain`).
+- **CSV güvenliği:** RFC 4180 alıntılama; sayı olmayan ve `= + - @ TAB CR` ile başlayan metin hücrelerine `'` ön eki (Excel/Sheets formül enjeksiyonu); sayılar (JS number) bozulmaz. Ayırıcı virgüldür (Türkçe Excel `;` bekleyebilir; bilinen sınır).
+- **Sorgu geçmişi (`src/services/dbHistory.ts`):** son 25 sorgu, veritabanı dosyası başına, en çok 20 dosya; **yalnız bellekte** (localStorage/disk yok, test denetler). Sorgu metni kişisel veri içerebileceği için kalıcı yapılmadı.
+- **KVKK:** veri = sorgu sonucu (kişisel veri içerebilir); amaç = kullanıcının istediği dışa aktarma; hukuki sebep = açık kullanıcı eylemi; saklama = dosya yalnız kullanıcının seçtiği yerde, uygulama kopya tutmaz; yurt dışı aktarım = yok.
+- **Test:** `sqlite-viewer.test.cjs` (toCsv, 500 satır aşımı, uzun hücre, yazma sorgusu reddi, diyalog iptali, BOM, DB dosyası değişmez), `db-history.test.cjs`. Metin: `src/i18n/uiTextDataTools.ts` (`dt*`).
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[explorer]] · [[notebook]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `sqlite-viewer.test.cjs`
-- **İzlediği kod:** `electron/workspace/sqlite.cjs`, `src/components/DbView.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
+- **Denetleyen testler:** `sqlite-viewer.test.cjs`, `db-history.test.cjs`
+- **İzlediği kod:** `electron/workspace/sqlite.cjs`, `src/components/DbView.tsx`, `src/services/dbHistory.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261223-175208-veri-araclari-65ce|23.12.2026 · veri-araclari]]: gerçek Electron'da kayıt diyaloğu/pano, CSV'nin Excel'de açılışı ve SSH son klasör akışı …
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
 - **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -23,6 +23,9 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-175207-ssh-son-kullanim-d208|improve · Uzak sunucu]] → [[remote-ssh]] · [[explorer]]
+- [[20261223-175205-defter-hucre-eylemleri-cabd|feat · Defter]] → [[notebook]] · [[preview]]
+- [[20261223-175204-sqlite-csv-gecmis-3838|feat · SQLite]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[sqlite-viewer]] · [[agent-board]]
 - [[20261223-164357-terminal-arama-cfdf|feat · Terminalde arama]] → [[terminal]] · [[search-palette]]
 - [[20261223-164349-commit-turu-sablon-8909|feat · Commit türü ve şablon]] → [[templates]] · [[git-github]] · [[qa-agile]]
 - [[20261223-164340-dal-karsilastirma-dbbd|feat · Dal karşılaştırma]] → [[source-control]] · [[git-github]] · [[remote-ssh]]

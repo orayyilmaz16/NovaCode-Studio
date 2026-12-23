@@ -12,6 +12,12 @@ const MAX_ROWS = 500;
 const MAX_CELL = 2000;
 const TIMEOUT_MS = 5000;
 const MAX_SQL = 20000;
+// CSV dışa aktarma: sorgu yeniden çalıştırılır (renderer rastgele içerik yazdıramaz), daha geniş ama yine sınırlı
+const EXPORT_ROWS = 50000;
+const EXPORT_CELL = 100000;
+const EXPORT_OUT = 64 * 1024 * 1024;
+const EXPORT_TIMEOUT_MS = 20000;
+const CLIPBOARD_MAX = 20 * 1024 * 1024;
 const MAX_OUT = 8 * 1024 * 1024; // alt süreç çıktısı üst sınırı (500 satır × 2000 karakter × sütun)
 const HEADER = Buffer.from('SQLite format 3\0', 'latin1');
 const DB_EXT = /\.(db|sqlite|sqlite3|db3)$/i;
@@ -79,7 +85,8 @@ function validDb(file) {
   } catch { return false; }
 }
 
-function runJob(data, timeoutMs = TIMEOUT_MS) {
+function runJob(data, timeoutMs = TIMEOUT_MS, lim = {}) {
+  const maxOut = lim.maxOut || MAX_OUT;
   return new Promise((resolve) => {
     let done = false;
     let out = '';
@@ -94,20 +101,31 @@ function runJob(data, timeoutMs = TIMEOUT_MS) {
     const timer = setTimeout(() => finish({ ok: false, error: 'timeout' }), timeoutMs);
     try {
       child = spawn(process.execPath, ['-e', WORKER_CODE], {
-        env: safeEnv({ ELECTRON_RUN_AS_NODE: '1', NOVA_JOB: JSON.stringify({ ...data, maxCell: MAX_CELL, limit: MAX_ROWS }) }),
+        env: safeEnv({ ELECTRON_RUN_AS_NODE: '1', NOVA_JOB: JSON.stringify({ ...data, maxCell: lim.maxCell || MAX_CELL, limit: lim.limit || MAX_ROWS }) }),
         stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true,
       });
     } catch { return finish({ ok: false, error: 'sql', message: '' }); }
     child.stdout.setEncoding('utf8');
     child.stdout.on('data', (d) => {
       out += d;
-      if (out.length > MAX_OUT) return finish({ ok: false, error: 'sql', message: 'too-large' });
+      if (out.length > maxOut) return finish({ ok: false, error: 'sql', message: 'too-large' });
       const nl = out.indexOf('\n');
       if (nl >= 0) { try { finish(JSON.parse(out.slice(0, nl))); } catch { finish({ ok: false, error: 'sql', message: '' }); } }
     });
     child.on('error', () => finish({ ok: false, error: 'sql', message: '' }));
     child.on('exit', () => setTimeout(() => finish({ ok: false, error: 'sql', message: '' }), 50)); // çıktı akışı bitince veri yoksa hata
   });
+}
+
+/** Sonuç tablosunu RFC 4180 CSV'ye çevirir (CRLF). Boş (null) hücre boş alan olur. Excel/Sheets formül enjeksiyonuna karşı sayı olmayan, = + - @ TAB CR ile başlayan metin hücrelerinin başına ' konur. */
+function toCsv(columns, rows) {
+  const cell = (v) => {
+    if (v === null || v === undefined) return '';
+    let s = String(v);
+    if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s) && !/^[-+]?\d+(\.\d+)?$/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  return [columns, ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
 }
 
 function create({ isAllowed, timeoutMs }) {
@@ -125,15 +143,45 @@ function create({ isAllowed, timeoutMs }) {
       if (bad) return { ok: false, error: bad };
       return runJob({ op: 'query', file, sql }, timeoutMs);
     },
+    /** Dışa aktarma için aynı güvenli hat, geniş sınırlarla. Dönen: { ok, csv, rows, truncated }. */
+    async exportCsv(file, sql) {
+      const g = guard(file);
+      if (g) return { ok: false, error: g };
+      const bad = checkSql(sql);
+      if (bad) return { ok: false, error: bad };
+      const r = await runJob({ op: 'query', file, sql }, timeoutMs || EXPORT_TIMEOUT_MS, { limit: EXPORT_ROWS, maxCell: EXPORT_CELL, maxOut: EXPORT_OUT });
+      if (!r.ok) return r;
+      return { ok: true, csv: toCsv(r.columns, r.rows), rows: r.rows.length, truncated: !!r.truncated };
+    },
   };
 }
 
-function register({ ipcMain, isAllowed }) {
+function register({ ipcMain, isAllowed, dialog, clipboard, getWindow, fromMain }) {
   const s = create({ isAllowed });
   // Yol türü/uzunluk/NUL denetimi burada da yapılır (izin denetimi create içindeki guard'da)
   ipcMain.handle('sql:tables', (_e, file) => (isValidPath(file) ? s.tables(file) : { ok: false, error: 'outside' }));
   ipcMain.handle('sql:query', (_e, file, sql) => (isValidPath(file) && typeof sql === 'string' ? s.query(file, sql) : { ok: false, error: 'outside' }));
+  // CSV: 'file' = kayıt diyaloğu (yalnız kullanıcının seçtiği yola yazılır), 'clipboard' = ana süreçten panoya (renderer panosu izinle kapalı)
+  ipcMain.handle('sql:exportCsv', async (e, file, sql, mode) => {
+    if (typeof fromMain === 'function' && !fromMain(e)) return { ok: false, error: 'forbidden' };
+    if (!isValidPath(file) || typeof sql !== 'string' || (mode !== 'file' && mode !== 'clipboard')) return { ok: false, error: 'outside' };
+    const r = await s.exportCsv(file, sql);
+    if (!r.ok) return r;
+    try {
+      if (mode === 'clipboard') {
+        if (r.csv.length > CLIPBOARD_MAX) return { ok: false, error: 'export' };
+        clipboard.writeText(r.csv);
+        return { ok: true, rows: r.rows, truncated: r.truncated };
+      }
+      const w = typeof getWindow === 'function' ? getWindow() : null;
+      const pick = await dialog.showSaveDialog(w || undefined, { defaultPath: 'sorgu.csv', filters: [{ name: 'CSV', extensions: ['csv'] }] });
+      if (pick.canceled || !pick.filePath) return { ok: false, error: 'cancelled' };
+      const target = /\.csv$/i.test(pick.filePath) ? pick.filePath : pick.filePath + '.csv';
+      await fs.promises.writeFile(target, '\uFEFF' + r.csv, 'utf8'); // BOM: Excel Türkçe karakterleri doğru açar
+      return { ok: true, rows: r.rows, truncated: r.truncated };
+    } catch { return { ok: false, error: 'export' }; }
+  });
   return s;
 }
 
-module.exports = { register, create, checkSql, validDb, DB_EXT, MAX_ROWS, MAX_CELL };
+module.exports = { register, create, toCsv, checkSql, validDb, DB_EXT, MAX_ROWS, MAX_CELL };

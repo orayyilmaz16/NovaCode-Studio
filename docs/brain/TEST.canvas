@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**46** aksiyon, **181** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **17**.",
+			"text": "## Kural → test bağı\n\n**46** aksiyon, **182** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **17**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -433,7 +433,7 @@
 		{
 			"id": "t-sqlite-viewer",
 			"type": "text",
-			"text": "## sqlite-viewer (1 test)\n\n[[sqlite-viewer]]\n\n`sqlite-viewer`",
+			"text": "## sqlite-viewer (2 test)\n\n[[sqlite-viewer]]\n\n`sqlite-viewer` · `db-history`",
 			"x": 1560,
 			"y": 800,
 			"width": 440,
