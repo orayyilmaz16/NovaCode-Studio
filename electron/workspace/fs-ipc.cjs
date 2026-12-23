@@ -405,13 +405,14 @@ function create(ctx) {
 
   // Önizleme için yerel varlık (görsel/yazı tipi) → data URL. Yalnız çalışma klasörü (veya diyalogla açılmış dosya), izinli uzantılar, en çok 4 MB.
   const DATA_MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', ico: 'image/x-icon', bmp: 'image/bmp', woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf', otf: 'font/otf' };
-  ipcMain.handle('fs:readDataUrl', async (_event, filePath) => {
+  ipcMain.handle('fs:readDataUrl', async (_event, filePath, opts) => {
     try {
       if (!isValidPath(filePath) || !(insideWorkspace(filePath) || approvedFiles.has(approvalKey(filePath)))) return { success: false, error: 'outside' };
       const mime = DATA_MIME[path.extname(filePath).slice(1).toLowerCase()];
       if (!mime) return { success: false, error: 'type' };
       const st = await fs.promises.stat(filePath);
-      if (!st.isFile() || st.size > 4 * 1024 * 1024) return { success: false, error: 'size' };
+      // Görsel görüntüleyici (opts.viewer === true) 16 MB'a kadar açar; önizleme varsayılanı 4 MB kalır. Yol/uzantı/kapsam denetimi aynı.
+      if (!st.isFile() || st.size > (opts && opts.viewer === true ? 16 : 4) * 1024 * 1024) return { success: false, error: 'size' };
       return { success: true, dataUrl: `data:${mime};base64,${(await fs.promises.readFile(filePath)).toString('base64')}` };
     } catch {
       return { success: false, error: 'read' };

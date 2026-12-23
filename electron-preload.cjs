@@ -78,6 +78,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
     tunnelList: () => ipcRenderer.invoke('ssh:tunnelList'),
     tunnelOpen: (id, spec) => ipcRenderer.invoke('ssh:tunnelOpen', id, spec),
     tunnelClose: (id) => ipcRenderer.invoke('ssh:tunnelClose', id),
+    // SFTP aktarımı: yerel yol yalnız ana sürecin diyaloğundan gelir; renderer yalnız uzak sanal yol verir
+    transferUpload: (destDir) => ipcRenderer.invoke('ssh:transferUpload', destDir),
+    transferDownload: (remote) => ipcRenderer.invoke('ssh:transferDownload', remote),
+    transferCancel: (id) => ipcRenderer.invoke('ssh:transferCancel', id),
+    transferList: () => ipcRenderer.invoke('ssh:transferList'),
     onEvent: (cb) => {
       const h = (_e, ev) => cb(ev);
       ipcRenderer.on('ssh:event', h);
@@ -116,13 +121,19 @@ contextBridge.exposeInMainWorld('electronAPI', {
   sqlite: {
     tables: (file) => ipcRenderer.invoke('sql:tables', String(file)),
     query: (file, sql) => ipcRenderer.invoke('sql:query', String(file), String(sql)),
-    exportCsv: (file, sql, mode) => ipcRenderer.invoke('sql:exportCsv', String(file), String(sql), mode === 'clipboard' ? 'clipboard' : 'file')
+    exportCsv: (file, sql, mode, delim, fmt) => ipcRenderer.invoke('sql:exportCsv', String(file), String(sql), mode === 'clipboard' ? 'clipboard' : 'file', typeof delim === 'string' ? delim : undefined, fmt === 'json' ? 'json' : undefined)
+  },
+  viewer: {
+    // JSON ağaç görüntüleyici: $.a.b[0] yolunu ana süreçten panoya yazar (yalnız sıkı biçimli yol kabul edilir)
+    copyPath: (p) => ipcRenderer.invoke('viewer:copyPath', String(p))
   },
   notebook: {
     run: (code) => ipcRenderer.invoke('nb:run', String(code)),
     restart: () => ipcRenderer.invoke('nb:restart'),
     stop: () => ipcRenderer.invoke('nb:stop'),
-    status: () => ipcRenderer.invoke('nb:status')
+    status: () => ipcRenderer.invoke('nb:status'),
+    // Python betiği olarak dışa aktar: kayıt yolu ana sürecin kayıt diyaloğundan gelir
+    exportPy: (name, text) => ipcRenderer.invoke('nb:exportPy', String(name), String(text))
   },
   templates: {
     list: () => ipcRenderer.invoke('tpl:list'),
@@ -317,7 +328,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   readDirectory: (dirPath, opts) => ipcRenderer.invoke('fs:readDir', dirPath, opts && opts.shallow === true ? { shallow: true } : undefined),
   // Başarı: içerik (dize). Başarısız: { success:false, error:'file-too-large'|'binary-file', size }. opts.maxBytes eşiği artırır.
   readFile: (filePath, opts) => ipcRenderer.invoke('fs:readFile', filePath, opts),
-  readDataUrl: (filePath) => ipcRenderer.invoke('fs:readDataUrl', filePath),
+  readDataUrl: (filePath, opts) => ipcRenderer.invoke('fs:readDataUrl', filePath, opts),
   // Önizleme içeriği (HTML) → kısa ömürlü kimlik; iframe nova-preview://<kimlik>/ adresinden yüklenir (S-01)
   previewPut: (html) => ipcRenderer.invoke('preview:put', html),
   previewDrop: (id) => ipcRenderer.invoke('preview:drop', id),

@@ -17,6 +17,7 @@ import {
   Trash2,
   Copy,
   UploadCloud,
+  Download,
   ExternalLink,
   SquareTerminal,
   Search as SearchIcon,
@@ -43,6 +44,7 @@ import { useProblems } from '../services/problems';
 import { forgetRecentFolder, getRecentFolders } from '../services/recentFolders';
 import '../i18n/uiTextExplorerNav'; // son klasör yönetimi metinleri (gecikmeli sözlük)
 import '../i18n/uiTextWorkflow'; // yalnız değişen dosyalar metinleri
+import '../i18n/uiTextRemoteIo'; // uzak klasörde SFTP yükle/indir menü metinleri
 import { pruneToChanged } from '../services/changedFilter';
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
@@ -681,6 +683,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
       { label: t('expZip'), icon: <Archive size={13} />, disabled: !onZip || !item.path, onClick: () => item.path && onZip?.([item.path]) },
       ...(item.type === 'file' && /\.zip$/i.test(item.name) ? [{ label: t('expUnzip'), icon: <Archive size={13} />, disabled: !onUnzip || !item.path, onClick: () => item.path && onUnzip?.(item.path) }] : []),
       { label: t('expImport'), icon: <UploadCloud size={13} />, disabled: !onImport || !targetDir(item), onClick: () => onImport?.(targetDir(item)) },
+      // Uzak (SSH) klasörde SFTP aktarımı: ilerleme + iptal penceresi (TunnelHost); yerel yol yalnız ana sürecin diyaloğundan gelir
+      ...(item.path?.startsWith('ssh://') ? [{ label: t('rioDownload'), icon: <Download size={13} />, disabled: item.type !== 'file', onClick: () => window.dispatchEvent(new CustomEvent('nova:sftp', { detail: { mode: 'download', path: item.path } })) }, { label: t('rioUploadHere'), icon: <UploadCloud size={13} />, onClick: () => window.dispatchEvent(new CustomEvent('nova:sftp', { detail: { mode: 'upload', path: targetDir(item) } })) }] as MenuItem[] : []),
       ...(itemTasks.filter((x) => showsFor(x, item.type === 'folder')).length ? [{ separator: true } as MenuItem] : []),
       ...itemTasks.filter((x) => showsFor(x, item.type === 'folder')).map((x): MenuItem => ({ label: x.label, icon: <SquareTerminal size={13} />, disabled: !item.path || !onRunItemTask, onClick: () => onRunItemTask?.(x, item) })),
       { label: t('expOpenInTerminal'), icon: <SquareTerminal size={13} />, disabled: !dir || !onOpenInTerminal, onClick: () => dir && onOpenInTerminal?.(dir) }

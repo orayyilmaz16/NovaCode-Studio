@@ -23,6 +23,14 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-191450-ortak-katilimci-listesi-477f|feat · Ortak düzenleme]] → [[collab-invite]] · [[sync-deploy]] · [[git-github]]
+- [[20261223-191445-defter-py-aktar-d5ca|feat · Defter]] → [[notebook]]
+- [[20261223-191440-sqlite-gezinme-d213|feat · SQLite gezinme]] → [[explorer]] · [[sqlite-viewer]] · [[data-viewers]]
+- [[20261223-191435-gorsel-goruntuleyici-8aed|feat · Görsel görüntüleyici]] → [[data-viewers]]
+- [[20261223-191430-json-agaci-f380|feat · JSON ağacı]] → [[data-viewers]] · [[search-palette]]
+- [[20261223-191426-csv-izgara-1fea|feat · CSV/TSV ızgarası]] → [[data-viewers]] · [[explorer]] · [[sqlite-viewer]]
+- [[20261223-191421-ssh-yeniden-baglan-222f|feat · SSH yeniden bağlanma]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[remote-ssh]]
+- [[20261223-191417-sftp-aktarma-9d7a|feat · SFTP aktarma]] → [[remote-ssh]]
 - [[20261223-181611-eklenti-kod-degisimi-0ed7|improve · Eklenti kodu değişirse durur]] → [[extensions]]
 - [[20261223-181607-terminal-bolme-sarma-acd1|feat · Terminali yan yana böl]] → [[terminal]] · [[search-palette]]
 - [[20261223-181605-kapsam-akilli-ssh-5f53|improve · Arama kapsamı her kipte]] → [[remote-ssh]] · [[search-palette]]

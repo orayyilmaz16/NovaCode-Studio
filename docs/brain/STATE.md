@@ -74,7 +74,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 519 |
-| `electron-preload.cjs` | 453 |
+| `electron-preload.cjs` | 464 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -93,7 +93,7 @@
 | `electron/dev/debug.cjs` | 250 |
 | `electron/dev/http-client.cjs` | 93 |
 | `electron/dev/lsp.cjs` | 301 |
-| `electron/dev/notebook-kernel.cjs` | 178 |
+| `electron/dev/notebook-kernel.cjs` | 196 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-extras.cjs` | 48 |
 | `electron/git/git-hunks.cjs` | 121 |
@@ -110,8 +110,9 @@
 | `electron/mcp/token-pages.cjs` | 18 |
 | `electron/remote/ssh-core.cjs` | 165 |
 | `electron/remote/ssh-search.cjs` | 75 |
+| `electron/remote/ssh-transfer.cjs` | 127 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
-| `electron/remote/ssh.cjs` | 546 |
+| `electron/remote/ssh.cjs` | 596 |
 | `electron/security/external-url.cjs` | 23 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
@@ -124,14 +125,14 @@
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/ext-sandbox.cjs` | 375 |
 | `electron/workspace/ext.cjs` | 341 |
-| `electron/workspace/fs-ipc.cjs` | 731 |
+| `electron/workspace/fs-ipc.cjs` | 732 |
 | `electron/workspace/history.cjs` | 171 |
 | `electron/workspace/preview.cjs` | 78 |
 | `electron/workspace/search-glob.cjs` | 83 |
 | `electron/workspace/search-rules.cjs` | 7 |
 | `electron/workspace/search.cjs` | 410 |
 | `electron/workspace/snippets.cjs` | 106 |
-| `electron/workspace/sqlite.cjs` | 187 |
+| `electron/workspace/sqlite.cjs` | 213 |
 | `electron/workspace/templates.cjs` | 165 |
 | `electron/workspace/textbuffer.cjs` | 309 |
 | `electron/workspace/wsl.cjs` | 26 |
@@ -142,7 +143,7 @@
 |---|---|
 | `src/App.tsx` | 2029 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 894 |
+| `src/types.ts` | 905 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -167,6 +168,7 @@
 | `src/components/ChatAppearance.tsx` | 61 |
 | `src/components/ChatSessions.tsx` | 340 |
 | `src/components/ChipSlider.tsx` | 58 |
+| `src/components/CollabPeerList.tsx` | 91 |
 | `src/components/CommandPalette.tsx` | 197 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CommitTemplateButton.tsx` | 55 |
@@ -176,16 +178,18 @@
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
+| `src/components/CsvView.tsx` | 101 |
 | `src/components/CustomizationsWindow.tsx` | 294 |
-| `src/components/DbView.tsx` | 119 |
+| `src/components/DataViewer.tsx` | 13 |
+| `src/components/DbView.tsx` | 207 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
-| `src/components/EditorArea.tsx` | 954 |
+| `src/components/EditorArea.tsx` | 990 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 68 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1320 |
+| `src/components/FileTree.tsx` | 1324 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GettingStarted.tsx` | 63 |
 | `src/components/GitCompare.tsx` | 128 |
@@ -197,6 +201,8 @@
 | `src/components/GithubProfileWindow.tsx` | 94 |
 | `src/components/HelpLayer.tsx` | 42 |
 | `src/components/HoverTip.tsx` | 49 |
+| `src/components/ImageView.tsx` | 85 |
+| `src/components/JsonTreeView.tsx` | 102 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 211 |
 | `src/components/LayoutMenu.tsx` | 168 |
@@ -218,7 +224,7 @@
 | `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
 | `src/components/NewProjectDialog.tsx` | 93 |
-| `src/components/NotebookView.tsx` | 159 |
+| `src/components/NotebookView.tsx` | 178 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
 | `src/components/PortsPanel.tsx` | 152 |
@@ -228,11 +234,13 @@
 | `src/components/PtyView.tsx` | 207 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 323 |
-| `src/components/RemoteMenu.tsx` | 162 |
+| `src/components/RemoteMenu.tsx` | 164 |
+| `src/components/RemoteReconnect.tsx` | 167 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SearchPanel.tsx` | 667 |
 | `src/components/SettingsPage.tsx` | 1111 |
+| `src/components/SftpTransfers.tsx` | 100 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
@@ -250,7 +258,7 @@
 | `src/components/TokenGuideBody.tsx` | 41 |
 | `src/components/TrustDialog.tsx` | 83 |
 | `src/components/TunnelDialog.tsx` | 132 |
-| `src/components/TunnelHost.tsx` | 19 |
+| `src/components/TunnelHost.tsx` | 37 |
 | `src/components/UpdateDialog.tsx` | 157 |
 | `src/components/WhatsNew.tsx` | 91 |
 | `src/components/WindowControls.tsx` | 48 |
@@ -273,7 +281,7 @@
 | `src/services/aiContext.ts` | 37 |
 | `src/services/analytics.ts` | 72 |
 | `src/services/announcer.ts` | 40 |
-| `src/services/appHelpers.ts` | 35 |
+| `src/services/appHelpers.ts` | 38 |
 | `src/services/appMenus.ts` | 228 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
@@ -282,7 +290,8 @@
 | `src/services/bulkRename.ts` | 46 |
 | `src/services/changedFilter.ts` | 28 |
 | `src/services/chatPrefs.ts` | 59 |
-| `src/services/collabRoom.ts` | 164 |
+| `src/services/collabPeers.ts` | 64 |
+| `src/services/collabRoom.ts` | 170 |
 | `src/services/commitType.ts` | 31 |
 | `src/services/compareDisk.ts` | 18 |
 | `src/services/completionSchedule.ts` | 69 |
@@ -290,8 +299,10 @@
 | `src/services/composerPicker.ts` | 144 |
 | `src/services/connectorCatalog.ts` | 72 |
 | `src/services/connectorConfig.ts` | 72 |
+| `src/services/csvGrid.ts` | 96 |
 | `src/services/cursorStore.ts` | 15 |
 | `src/services/customizations.ts` | 210 |
+| `src/services/dbBrowse.ts` | 42 |
 | `src/services/dbHistory.ts` | 24 |
 | `src/services/debugAi.ts` | 116 |
 | `src/services/debugEditor.ts` | 57 |
@@ -326,7 +337,9 @@
 | `src/services/historyFilter.ts` | 15 |
 | `src/services/httpClient.ts` | 63 |
 | `src/services/httpFile.ts` | 75 |
+| `src/services/imageInfo.ts` | 27 |
 | `src/services/indentTools.ts` | 13 |
+| `src/services/jsonTree.ts` | 79 |
 | `src/services/keybindings.ts` | 289 |
 | `src/services/lang.ts` | 26 |
 | `src/services/lineDiff.ts` | 71 |
@@ -343,7 +356,7 @@
 | `src/services/mdOutline.ts` | 73 |
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/newProject.ts` | 3 |
-| `src/services/notebook.ts` | 142 |
+| `src/services/notebook.ts` | 173 |
 | `src/services/palettes.ts` | 168 |
 | `src/services/panelLayout.ts` | 51 |
 | `src/services/panelSections.ts` | 51 |
@@ -365,10 +378,12 @@
 | `src/services/settingsModified.ts` | 21 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
+| `src/services/sftpTransfer.ts` | 32 |
 | `src/services/shortcutHandler.ts` | 98 |
 | `src/services/shortcutSheet.ts` | 73 |
 | `src/services/snippetsIo.ts` | 28 |
 | `src/services/splitLayout.ts` | 135 |
+| `src/services/sshReconnect.ts` | 35 |
 | `src/services/tabMenu.ts` | 27 |
 | `src/services/tasks.ts` | 135 |
 | `src/services/terminalBridge.ts` | 54 |
@@ -411,12 +426,13 @@
 | `src/services/useWindowLayout.ts` | 39 |
 | `src/services/useWorkspaceOpen.ts` | 154 |
 | `src/services/userSnippets.ts` | 57 |
+| `src/services/viewerKind.ts` | 14 |
 | `src/services/whatsNew.ts` | 84 |
 
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 990 |
+| `src/i18n/uiText.ts` | 992 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -442,9 +458,11 @@
 | `src/i18n/uiTextOpenItems.ts` | 42 |
 | `src/i18n/uiTextPrivacy.ts` | 65 |
 | `src/i18n/uiTextRemote.ts` | 180 |
+| `src/i18n/uiTextRemoteIo.ts` | 167 |
 | `src/i18n/uiTextScm.ts` | 603 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTheme.ts` | 1475 |
+| `src/i18n/uiTextViewers.ts` | 191 |
 | `src/i18n/uiTextWorkflow.ts` | 42 |
 
 ### Betikler
@@ -547,7 +565,8 @@
 | `scripts/tests/canvas.test.cjs` | 104 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/check-links.test.cjs` | 100 |
-| `scripts/tests/collab-invite.test.cjs` | 62 |
+| `scripts/tests/collab-invite.test.cjs` | 65 |
+| `scripts/tests/collab-peers.test.cjs` | 65 |
 | `scripts/tests/commit-type.test.cjs` | 80 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
@@ -671,8 +690,10 @@
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/source-control.test.cjs` | 44 |
 | `scripts/tests/sqlite-viewer.test.cjs` | 122 |
+| `scripts/tests/ssh-reconnect.test.cjs` | 62 |
 | `scripts/tests/ssh-search.test.cjs` | 85 |
-| `scripts/tests/ssh-sftp.test.cjs` | 293 |
+| `scripts/tests/ssh-sftp.test.cjs` | 333 |
+| `scripts/tests/ssh-transfer.test.cjs` | 95 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
 | `scripts/tests/ssh.test.cjs` | 108 |
 | `scripts/tests/stored-number.test.cjs` | 47 |
@@ -699,6 +720,7 @@
 | `scripts/tests/update.test.cjs` | 291 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 497 |
+| `scripts/tests/viewers.test.cjs` | 175 |
 | `scripts/tests/virtual-tree.test.cjs` | 19 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
@@ -732,7 +754,7 @@
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
 | mcp | `mcp:answer`, `mcp:approve`, `mcp:cancel`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:marketList`, `mcp:marketResolve`, `mcp:openTokenPage`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:test`, `mcp:trust` |
 | mcphost | `mcphost:enable`, `mcphost:rotate`, `mcphost:status`, `mcphost:writes` |
-| nb | `nb:restart`, `nb:run`, `nb:status`, `nb:stop` |
+| nb | `nb:exportPy`, `nb:restart`, `nb:run`, `nb:status`, `nb:stop` |
 | ports | `ports:kill`, `ports:list` |
 | preview | `preview:drop`, `preview:put` |
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:start`, `pty:stop`, `pty:write` |
@@ -740,13 +762,14 @@
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
 | snippets | `snippets:load`, `snippets:read`, `snippets:save` |
 | sql | `sql:exportCsv`, `sql:query`, `sql:tables` |
-| ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent`, `ssh:tunnelClose`, `ssh:tunnelList`, `ssh:tunnelOpen` |
+| ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent`, `ssh:transferCancel`, `ssh:transferDownload`, `ssh:transferList`, `ssh:transferUpload`, `ssh:tunnelClose`, `ssh:tunnelList`, `ssh:tunnelOpen` |
 | term | `term:input`, `term:start`, `term:stop` |
 | testrun | `testrun:cancel`, `testrun:start` |
 | tpl | `tpl:create`, `tpl:list` |
 | trust | `trust:grant`, `trust:list`, `trust:restrict`, `trust:revoke`, `trust:status` |
 | ui | `ui:setTheme` |
 | update | `update:check`, `update:download`, `update:install`, `update:releases`, `update:runtime-latest`, `update:state` |
+| viewer | `viewer:copyPath` |
 | win | `win:close`, `win:is-maximized`, `win:minimize`, `win:toggle-maximize` |
 | workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:recent-forget`, `workspace:wsl-distros` |
 
@@ -955,6 +978,7 @@
 | [[brain-maintenance]] | `docs/brain/actions/brain-maintenance.md` | Proje beynini (docs/brain) güncel ve tutarlı tutmak |
 | [[ci-cd]] | `docs/brain/actions/ci-cd.md` | GitHub Actions, audit, bundle bütçesi ve yayın hattı |
 | [[collab-invite]] | `docs/brain/actions/collab-invite.md` | Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez |
+| [[data-viewers]] | `docs/brain/actions/data-viewers.md` | CSV/TSV ızgara, JSON ağaç ve görsel görüntüleyici (salt okunur); metin dosyasında araç çubuğundan geçiş, ikili görselde doğrudan açılış |
 | [[debugging]] | `docs/brain/actions/debugging.md` | Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını |
 | [[devcontainer]] | `docs/brain/actions/devcontainer.md` | Dev Container desteği: yapılandırma üretme ve terminali güvenli kapsayıcıda açma (Docker) |
 | [[doc-sync]] | `docs/brain/actions/doc-sync.md` | Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü) |

@@ -95,3 +95,9 @@ Başlıktaki düzen düğmesi (veya Görünüm menüsü ve komut paleti) VS Code
 
 ## Dev Container
 Komut paletinden **Dev Container yapılandırması oluştur** (ya da genişletebileceğin başlangıç Dockerfile'ı için **… (Dockerfile ile)**), sonra **Terminali Dev Container'da aç**. Docker kurulu olmalı. Yalnız hazır `image` (ya da çalışma klasöründeki bir `Dockerfile`, **Dev Container imajını derle** ile) ve portlar okunur; Dockerfile'daki `RUN` adımları derleme sırasında internet erişimiyle proje kodunu çalıştırır, bu yüzden o adımın tam komutu ve Dockerfile özetini gösteren ayrı onayı vardır; kapsayıcı ayrıcalıksız çalışır, yalnız çalışma klasörün bağlanır, yalnız güvendiğin klasörde ve komutu onaylayınca açılır.
+
+## Görüntüleyiciler ve uzak dosyalar
+- **CSV/TSV, JSON, görsel:** CSV/JSON/SVG dosyasında araç çubuğundaki tablo düğmesi salt okunur görüntüleyiciyi açar (CSV ızgarası: sıralama, süzme; JSON ağacı: arama, `$.a.b[0]` yol kopyalama). png, jpg, gif, webp görselleri doğrudan açılır (yakınlaştırma, boyut bilgisi, şeffaflık zemini). Büyük dosyalar sınırı aşarsa metin düzenleyicide açılır.
+- **SFTP aktarma:** Uzak menüsünden "SFTP aktarımları" ya da Gezgin'de uzak dosyaya sağ tık: indir / buraya yükle. İlerleme çubuğu ve iptal vardır; yerel yolu yalnız sistem penceresi seçer.
+- **Otomatik yeniden bağlanma:** SSH kopunca beklemeyle yeniden denenir. Parola saklanmaz; ajan dışında sorulur. Sunucu parmak izi değiştiyse otomatik bağlanılmaz.
+- **SQLite:** tablolarda sayfalama, sütun sıralama, şema görünümü, CSV ayırıcı seçimi, JSON olarak kopyala. **Defter:** .py olarak dışa aktar, hücre süresi. **Ortak düzenleme:** katılımcıya git/takip et; takma ad ve renk yalnız bu cihazda.

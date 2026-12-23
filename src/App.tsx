@@ -131,7 +131,7 @@ import { recordHabit, type HabitAction } from './services/habits'; // akıllı k
 import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
 import { getAllFiles } from './services/fileTreeUtils';
-import { readText, isSqliteName, customRunCommands, type ReadResult } from './services/appHelpers';
+import { readText, isBinaryViewName, customRunCommands, type ReadResult } from './services/appHelpers';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
 import { useSessionPersistence } from './services/useSessionPersistence';
@@ -184,7 +184,7 @@ export function App() {
   useEffect(() => window.electronAPI?.ssh?.onEvent((ev) => {
     const r = remoteRef.current;
     if (ev.type !== 'disconnected' || !r || r.hostId !== ev.id) return;
-    if (ev.reason !== 'closed') addLog('warn', t('rmLost').replace('{h}', r.name)); // kullanıcı kapattıysa uyarı yok
+    if (ev.reason !== 'closed') { addLog('warn', t('rmLost').replace('{h}', r.name)); window.dispatchEvent(new CustomEvent('nova:ssh-lost', { detail: { hostId: r.hostId, name: r.name, root: rootPathRef.current, reason: ev.reason } })); } // kullanıcı kapattıysa uyarı yok; koptuysa RemoteReconnect yeniden bağlanır
     setRemoteHost(null); // bağlantı gidince uzak ağaç anlamsızdır: klasörsüz duruma dön (kaydedilmemiş sekmeler kalır)
     rootPathRef.current = null;
     treeSeq.current++;
@@ -655,7 +655,7 @@ export function App() {
     }
     let targetFile = file;
     // SQLite dosyaları metin değildir: içerik okunmaz, görüntüleyici dosyayı ana süreçten salt okunur açar (içerik hiç düzenlenmez/kaydedilmez)
-    if (file.path && isSqliteName(file.name)) targetFile = { ...file, content: '' };
+    if (file.path && isBinaryViewName(file.name)) targetFile = { ...file, content: '' }; // SQLite + ikili görseller (png/jpg/gif/webp): görüntüleyici dosyayı kendisi okur
     // Disktedki bir dosyaysa ve içeriği henüz okunmadıysa doğrudan diskten oku
     if (file.path && targetFile.content === undefined && window.electronAPI?.readFile) {
       const r = await readText(file.path);
@@ -1362,7 +1362,7 @@ export function App() {
 
       {npOpen && <LazyPanel><NewProjectDialog onClose={() => setNpOpen(false)} onCreated={applyWorkspace} /></LazyPanel>}
       {trustState.root && !trustState.trusted && trustState.prompt && <LazyPanel><TrustDialog /></LazyPanel>}
-      <TunnelHost />
+      <TunnelHost onOpened={applyWorkspace} onOpenRemote={() => setShowRemote(true)} />
       <ConnectorsHost />
       <LazyPanel><McpApprovalDialog /></LazyPanel>
       <LazyPanel><McpAskDialog /></LazyPanel>

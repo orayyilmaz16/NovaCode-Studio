@@ -166,8 +166,26 @@ function create({ getRoot, isTrusted, spawnFn = spawn, pyCandidates = candidates
   return { run, restart: () => { kill(); return { ok: true }; }, stop: () => { kill(); return { ok: true }; }, status: () => ({ running: !!proc }), _pending: pending };
 }
 
-function register({ ipcMain, getRoot, isTrusted }) {
+// Python betiği olarak dışa aktarma: metin renderer'da üretilir, KAYIT YOLU yalnız ana sürecin kayıt diyaloğundan gelir (renderer yol veremez).
+const MAX_EXPORT = 8 * 1024 * 1024;
+const safeBase = (n) => (typeof n === 'string' ? n.replace(/\.ipynb$/i, '').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^[._]+/, '').slice(0, 80) : '') || 'defter';
+
+function register({ ipcMain, getRoot, isTrusted, dialog, getWindow, fromMain }) {
   const k = create({ getRoot, isTrusted });
+  if (dialog) {
+    ipcMain.handle('nb:exportPy', async (e, name, text) => {
+      if (typeof fromMain === 'function' && !fromMain(e)) return { ok: false, error: 'forbidden' };
+      if (typeof text !== 'string' || !text || text.length > MAX_EXPORT) return { ok: false, error: 'bad' };
+      try {
+        const w = typeof getWindow === 'function' ? getWindow() : null;
+        const pick = await dialog.showSaveDialog(w || undefined, { defaultPath: `${safeBase(name)}.py`, filters: [{ name: 'Python', extensions: ['py'] }] });
+        if (pick.canceled || !pick.filePath) return { ok: false, error: 'cancelled' };
+        const target = /\.py$/i.test(pick.filePath) ? pick.filePath : `${pick.filePath}.py`;
+        await fs.promises.writeFile(target, text, 'utf8');
+        return { ok: true };
+      } catch { return { ok: false, error: 'export' }; }
+    });
+  }
   ipcMain.handle('nb:run', (_e, code) => k.run(code));
   ipcMain.handle('nb:restart', () => k.restart());
   ipcMain.handle('nb:stop', () => k.stop());
@@ -175,4 +193,4 @@ function register({ ipcMain, getRoot, isTrusted }) {
   return k;
 }
 
-module.exports = { register, create, candidates, MAX_OUT };
+module.exports = { register, create, candidates, MAX_OUT, safeBase };

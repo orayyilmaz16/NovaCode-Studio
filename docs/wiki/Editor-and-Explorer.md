@@ -94,3 +94,9 @@ The layout button in the title bar (or the View menu and command palette) opens 
 
 ## Dev Container
 From the command palette run **Create Dev Container configuration** (or **… (with Dockerfile)** for a starter Dockerfile you can extend), then **Open terminal in Dev Container**. Docker must be installed. Only a prebuilt `image` (or a `Dockerfile` inside the workspace, via **Build Dev Container image**) and ports are read; a Dockerfile's `RUN` steps run project code with internet access during the build, so that step has its own confirmation showing the full command and a Dockerfile summary; the container runs unprivileged, mounts only your workspace, and starts only in a folder you trust after you confirm the command.
+
+## Viewers and remote files
+- **CSV/TSV, JSON, images:** on a CSV/JSON/SVG file the toolbar table button opens a read-only viewer (CSV grid: sorting, filtering; JSON tree: search, copy `$.a.b[0]` paths). png, jpg, gif and webp images open directly (zoom, size info, transparency background). Files over the size limit stay in the text editor.
+- **SFTP transfers:** Remote menu "SFTP transfers" or right-click a remote file in the Explorer: download / upload here. Progress bar and cancel; only the system dialog picks the local path.
+- **Automatic reconnect:** after an SSH drop it retries with backoff. Passwords are never stored; asked unless using the agent. If the server fingerprint changed it never connects automatically.
+- **SQLite:** table paging, column sorting, schema view, CSV delimiter choice, copy as JSON. **Notebook:** export as .py, cell timing. **Collaboration:** go to/follow a participant; nickname and color stay on this device.

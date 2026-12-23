@@ -3,8 +3,8 @@ action: sqlite-viewer
 purpose: SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, explorer, notebook, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
-watches: [electron/workspace/sqlite.cjs, src/components/DbView.tsx, src/services/dbHistory.ts]
-enforcedBy: [scripts/tests/sqlite-viewer.test.cjs, scripts/tests/db-history.test.cjs]
+watches: [electron/workspace/sqlite.cjs, src/components/DbView.tsx, src/services/dbHistory.ts, src/services/dbBrowse.ts]
+enforcedBy: [scripts/tests/sqlite-viewer.test.cjs, scripts/tests/db-history.test.cjs, scripts/tests/viewers.test.cjs]
 triggers: ["sqlite", "veritabanı", "database", ".db", "sql", "tablo"]
 type: aksiyon
 ---
@@ -36,15 +36,20 @@ Yazma yok (bilinçli); büyük tablolarda sayfalama yok (500 satır sınırı, k
 - **KVKK:** veri = sorgu sonucu (kişisel veri içerebilir); amaç = kullanıcının istediği dışa aktarma; hukuki sebep = açık kullanıcı eylemi; saklama = dosya yalnız kullanıcının seçtiği yerde, uygulama kopya tutmaz; yurt dışı aktarım = yok.
 - **Test:** `sqlite-viewer.test.cjs` (toCsv, 500 satır aşımı, uzun hücre, yazma sorgusu reddi, diyalog iptali, BOM, DB dosyası değişmez), `db-history.test.cjs`. Metin: `src/i18n/uiTextDataTools.ts` (`dt*`).
 
+## Tablo gezinme, şema, ayırıcı, JSON (23.12.2026)
+
+Tablo/görünüm seçilince `DbView` gezinme kipine girer: **LIMIT/OFFSET sayfalama** (50/100/200/500), toplam satır `COUNT(*)`, **başlık tıklamasıyla sıralama** (artan > azalan > yok, `aria-sort`). Sorgu `dbBrowse.ts` ile üretilir: tanımlayıcılar çift tırnakla alıntılanır (`quoteIdent`), sıralama sütunu tablonun gerçek sütun listesinde olmalı, sayfa boyutu izinli listeden; aksi hâlde sorgu üretilmez (`null`). Ana süreçteki salt okunur denetim (`checkSql`) aynen çalışır. **Şema** sekmesi `sqlite_master.sql` CREATE metnini (≤20000 karakter) ve sütunları gösterir. **CSV ayırıcısı** virgül/noktalı virgül/sekme(.tsv)/dikey çizgi (ana süreçte `DELIMS` ile doğrulanır; formül enjeksiyonu koruması ayırıcıdan bağımsız). **JSON olarak kopyala** ana süreçte üretilip panoya yazılır (dosya olarak yazılmaz). Gezinme kipinde dışa aktarma tüm sıralı tabloyu alır.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[explorer]] · [[notebook]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `sqlite-viewer.test.cjs`, `db-history.test.cjs`
-- **İzlediği kod:** `electron/workspace/sqlite.cjs`, `src/components/DbView.tsx`, `src/services/dbHistory.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs`
+- **İzlediği kod:** `electron/workspace/sqlite.cjs`, `src/components/DbView.tsx`, `src/services/dbHistory.ts`, `src/services/dbBrowse.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[data-viewers]] (test ×1) · [[notebook]] (test ×1)
 - **Açık işler:** [[20261223-175208-veri-araclari-65ce|23.12.2026 · veri-araclari]]: gerçek Electron'da kayıt diyaloğu/pano, CSV'nin Excel'de açılışı ve SSH son klasör akışı …
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
 - **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

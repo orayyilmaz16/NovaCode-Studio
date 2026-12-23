@@ -82,6 +82,8 @@ export async function collabFileRoom(roomId: string, rootPath: string, filePath:
   return `${encodeURIComponent(roomId)}/${digest}`;
 }
 
+import { applyPeerPref, type PeerPrefs } from './collabPeers';
+
 // Uzak imleç etiketleri. Awareness'ta yalnız { name, c } paylaşılır (GitHub kullanıcı adı + renk sırası); avatar/e-posta yok.
 // Gelen ad doğrulanmadan CSS'e yazılmaz (yalnız GitHub kullanıcı adı biçimi), renk gelen değerden değil sabit paletten seçilir.
 export const COLLAB_COLORS = ['#f87171', '#fb923c', '#fbbf24', '#a3e635', '#34d399', '#22d3ee', '#818cf8', '#e879f9'];
@@ -90,26 +92,30 @@ export const collabColorIndex = (clientId: number, c?: unknown): number => {
   const n = typeof c === 'number' && Number.isInteger(c) ? c : clientId;
   return ((n % COLLAB_COLORS.length) + COLLAB_COLORS.length) % COLLAB_COLORS.length;
 };
-export interface CollabPeer { id: number; name: string; color: string }
+export interface CollabPeer { id: number; name: string; color: string; /** Doğrulanmış GitHub kullanıcı adı (yerel takma ad uygulanmamış); misafirse ''. */ login: string; /** Yerel takma ad uygulandı mı. */ aliased: boolean }
 /** Odadaki diğer katılımcılar (kendisi hariç): ad aynı doğrulamadan geçer (geçersizse misafir), renk imleç rengiyle aynı. En çok 50. */
-export function collabPeers(states: Map<number, unknown>, selfId: number, guest: string): CollabPeer[] {
+export function collabPeers(states: Map<number, unknown>, selfId: number, guest: string, prefs: PeerPrefs = {}): CollabPeer[] {
   const g = guest.replace(/["\\\n]/g, '').slice(0, 20) || 'Guest';
   const out: CollabPeer[] = [];
   states.forEach((st, id) => {
     if (id === selfId || out.length >= 50) return;
     const u = (st as { user?: { name?: unknown; c?: unknown } } | null)?.user;
-    out.push({ id, name: typeof u?.name === 'string' && NAME_OK.test(u.name) ? u.name : g, color: COLLAB_COLORS[collabColorIndex(id, u?.c)] });
+    const login = typeof u?.name === 'string' && NAME_OK.test(u.name) ? u.name : '';
+    const v = login ? applyPeerPref(login, prefs, collabColorIndex(id, u?.c)) : { name: g, colorIdx: collabColorIndex(id, u?.c), aliased: false };
+    out.push({ id, name: v.name, color: COLLAB_COLORS[v.colorIdx], login, aliased: v.aliased });
   });
   return out.sort((a, b) => a.name.localeCompare(b.name) || a.id - b.id);
 }
-export function collabCursorCss(states: Map<number, unknown>, selfId: number, guest: string): string {
+export function collabCursorCss(states: Map<number, unknown>, selfId: number, guest: string, prefs: PeerPrefs = {}): string {
   const g = guest.replace(/["\\\n]/g, '').slice(0, 20) || 'Guest';
   let css = '';
   states.forEach((st, id) => {
     if (id === selfId) return;
     const u = (st as { user?: { name?: unknown; c?: unknown } } | null)?.user;
-    const name = typeof u?.name === 'string' && NAME_OK.test(u.name) ? u.name : g;
-    const col = COLLAB_COLORS[collabColorIndex(id, u?.c)];
+    const login = typeof u?.name === 'string' && NAME_OK.test(u.name) ? u.name : '';
+    const v = login ? applyPeerPref(login, prefs, collabColorIndex(id, u?.c)) : { name: g, colorIdx: collabColorIndex(id, u?.c) };
+    const name = v.name;
+    const col = COLLAB_COLORS[v.colorIdx];
     css += `.yRemoteSelection-${id}{background:${col}33}` +
       `.yRemoteSelectionHead-${id}{position:absolute;border-left:2px solid ${col};height:100%;box-sizing:border-box}` +
       `.yRemoteSelectionHead-${id}::after{content:"${name}";position:absolute;top:-1.4em;left:-2px;padding:0 4px;font-size:10px;line-height:1.4em;white-space:nowrap;color:#111;background:${col};border-radius:3px 3px 3px 0;pointer-events:none}`;
