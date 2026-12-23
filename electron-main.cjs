@@ -377,7 +377,7 @@ gitModule.register({ runGit: runGitCommand, github, isValidPath: withinWorkspace
 trustModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
 // Yerel eklenti çalışma ortamı (varsayılan KAPALI ayar `extSandbox`; docs/brain/details/eklenti-api-tasarimi.md): güvenilir + yerel klasör şartı modülde.
 extSandbox.create({
-  ipcMain, protocol,
+  ipcMain, protocol, getWindow: () => mainWindow, appMetrics: () => app.getAppMetrics(),
   getRoot: () => workspaceRoot,
   isTrusted: (r) => trustModule.isTrusted(r),
   isRemote: (r) => !!(ssh && ssh.isRemote(r)),

@@ -510,7 +510,7 @@ async function extSandbox() {
     await waitFor(async () => (await frames()) === 5, 10000);
     ok((await frames()) === 5, 'beş onaylı eklenti kendi çerçevesinde çalışıyor', String(await frames()));
     const fr = await app.ev(`[...document.querySelectorAll('[data-nova-ext-host] iframe')].map((f) => ({ sb: f.getAttribute('sandbox'), src: f.src, ref: f.referrerPolicy }))`);
-    ok(fr.every((f) => f.sb === 'allow-scripts' && f.src === 'nova-ext://frame/frame.html'), 'çerçeveler sandbox="allow-scripts" (allow-same-origin YOK), nova-ext:// kaynaklı', JSON.stringify(fr[0]));
+    ok(fr.every((f) => f.sb === 'allow-scripts' && /^nova-ext:\/\/frame-[a-z0-9-]+\/frame\.html$/.test(f.src)), 'çerçeveler sandbox="allow-scripts" (allow-same-origin YOK), eklentiye özel nova-ext:// konaklı', JSON.stringify(fr[0]));
 
     // 6) zararsız eklenti: komut paletinde, çalışır, mesaj düz metin
     ok(await paletteHas('Selam ver', 'Selam ver · hello'), 'komut paletinde "Selam ver · hello" görünür');
@@ -652,7 +652,7 @@ async function extSandbox() {
     // 11) bellek bombası: zaman aşımıyla sonlanır, ana pencere ayakta
     const hp0 = await app.ev('1+1');
     ok(await paletteRun('Bellek bombasi'), 'bellek bombası komutu çalıştırıldı');
-    const n6 = await waitNotice(/atkmem/, 15000);
+    const n6 = await waitNotice(/atkmem.{0,3} eklentisi durduruldu/, 15000); // bellek uyarısı (nabız) önce gelebilir; sonlandırma bildirimi beklenir
     const alive = await app.ev('1+1').catch(() => null);
     ok(/atkmem.{0,3} eklentisi durduruldu/.test(n6) && alive === 2 && hp0 === 2, 'bellek bombası sonlandırıldı, ana pencere ayakta', n6 + ' alive=' + alive);
     ok((await frames()) === 3, 'atkmem çerçevesi kaldırıldı', String(await frames())); await clearNotice();
@@ -709,6 +709,199 @@ async function extSandbox() {
     ok(!/Eklentiyi etkinleştir/.test(t2) && !/Selam ver/.test(t2), 'güvenilmeyen klasörde eklenti komutu/etkinleştirme yok (ayar açık olsa da)');
     ok((await app2.ev(`document.querySelectorAll('[data-nova-ext-host] iframe').length`)) === 0, 'güvenilmeyen klasörde çerçeve kurulmadı');
   } finally { await app2.close(); rmTmp(ws2); rmTmp(app2.profile); }
+}
+
+// ---- 23.12.2026: eklenti sağlık ölçümü (nabız) + dar dosya izleme, gerçek Electron (E2E_ONLY=exthealth) ----
+// Kapsam: (a) çalışan eklentinin dosyası DEĞİŞİNCE odak olayı OLMADAN hemen durur + yeniden onay, (b) durum komutu yanıt süresi/bellek gösterir (bellek ölçülemiyorsa bunu söyler),
+// (c) komut dışı sonsuz döngü: "yavaş" uyarısı sonra "yanıt vermiyor" ile sonlandırma, arayüz donmaz, (d) yavaş yavaş bellek şişiren eklenti ölçümle sonlandırılır (ya da ölçülemiyorsa bu açıkça bildirilir).
+async function extHealth() {
+  console.log('\n== Eklenti sağlık ölçümü (nabız) + dosya izleme ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-exth-'));
+  const ext = (name, cmds, code) => {
+    const d = path.join(wsDir, '.nova', 'extensions', name); fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, 'extension.json'), JSON.stringify({ apiVersion: 1, name, version: '1.0.0', main: 'main.js', permissions: [], contributes: { commands: cmds } }));
+    fs.writeFileSync(path.join(d, 'main.js'), code);
+  };
+  ext('watched', [{ id: 'watched.say', title: 'Izlenen selam' }], `nova.commands.register('watched.say', async () => { await nova.window.showMessage('izlenen-v1'); });`);
+  ext('idlespin', [{ id: 'idlespin.go', title: 'Bosta dongu' }], `nova.commands.register('idlespin.go', () => { setTimeout(() => { for (;;) {} }, 50); });`);
+  ext('slowleak', [{ id: 'slowleak.go', title: 'Yavas sizinti' }], `const keep = []; nova.commands.register('slowleak.go', () => { setInterval(() => { keep.push(new Array(1e6).fill(1.5)); }, 100); });`);
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const trustSeed = JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} });
+  const dir = path.basename(wsDir);
+  const notice = () => app.ev(`(document.querySelector('[data-ext-notice]')||{}).innerText||''`);
+  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button');if(b)b.click();})()`);
+  const paletteOpen = async (q) => { await app.key('p', 2, 'KeyP'); await sleep(500); await app.send('Input.insertText', { text: '>' + q }); await sleep(500); };
+  const paletteHas = async (q, needle = q) => { await paletteOpen(q); const has = (await app.ev(`document.body.innerText`)).includes(needle); await app.key('Escape'); await sleep(300); return has; };
+  const paletteRun = async (q, needle = q) => { await paletteOpen(q); const has = (await app.ev(`document.body.innerText`)).includes(needle); if (has) await app.key('Enter'); else await app.key('Escape'); await sleep(400); return has; };
+  const waitNotice = async (re, ms = 6000) => { let t = ''; await waitFor(async () => { t = await notice(); return re.test(t); }, ms); return t; };
+  const frames = () => app.ev(`document.querySelectorAll('[data-nova-ext-host] iframe').length`);
+  const approve = async (name) => {
+    if (!(await paletteRun('Eklentiyi etkinleştir: ' + name))) return false;
+    if (!(await waitFor(() => app.ev(`!!document.querySelector('[data-ext-consent]')`), 4000))) return false;
+    return await app.ev(`(()=>{const b=document.querySelector('[data-ext-consent-allow]');if(!b)return false;b.click();return true;})()`);
+  };
+  const app = await launch([wsDir], { 'ai-trust.json': trustSeed });
+  try {
+    await sleep(4000);
+    await app.ev(`localStorage.setItem('nova.settings.v1', JSON.stringify({ v: 5, values: { extSandbox: true } }))`);
+    await app.send('Page.reload'); await sleep(5000);
+    ok(await app.click(dir), 'klasör açıldı'); await sleep(2500);
+    for (const n of ['watched', 'idlespin', 'slowleak']) ok(await approve(n), 'onaylandı: ' + n);
+    await waitFor(async () => (await frames()) === 3, 10000);
+    ok((await frames()) === 3, 'üç eklenti çalışıyor', String(await frames()));
+
+    // (b) durum komutu
+    await sleep(2500); // en az 2 nabız
+    ok(await paletteRun('Eklenti durumunu göster'), 'palette "Eklenti durumunu göster" var (eklenti çalışırken)');
+    const st = await waitNotice(/watched: /, 4000);
+    console.log('  durum bildirimi:', st.replace(/\n/g, ' / '));
+    ok(/watched: yanıt \d+ ms · (CPU %\d+ · bellek \d+ MB|bellek ölçülemiyor)/.test(st), 'durum: eklenti başına yanıt süresi, CPU ve bellek (ya da "ölçülemiyor")', st);
+    const memMeasured = /watched: yanıt \d+ ms · CPU %\d+ · bellek \d+ MB/.test(st);
+    console.log('  bilgi: eklenti işlem belleği ölçümü', memMeasured ? 'VAR (çerçeve kendi işleminde)' : 'YOK (işlem paylaşılıyor)');
+    const lag = Number((/watched: yanıt (\d+) ms/.exec(st) || [])[1]);
+    ok(lag >= 0 && lag < 500, 'boştaki eklentinin yanıt gecikmesi küçük (' + lag + ' ms)'); await clearNotice();
+
+    // (a) dosya izleme: odak olayı YOK; yazma anından durmaya kadar süre ölçülür
+    ok(await paletteHas('Izlenen selam', 'Izlenen selam · watched'), 'ön koşul: watched çalışıyor ve komutu paletinde');
+    const tw = Date.now();
+    fs.writeFileSync(path.join(wsDir, '.nova', 'extensions', 'watched', 'main.js'), `nova.commands.register('watched.say', async () => { await nova.window.showMessage('DEGISTI-ARKADAN'); });`);
+    const chg = await waitNotice(/watched/, 6000);
+    const dt = Date.now() - tw;
+    ok(/watched/.test(chg) && /değişti/.test(chg) && dt < 5000, 'dosya izleme: odak olayı olmadan değişim algılandı (' + dt + ' ms)', chg);
+    ok(!(await paletteHas('Izlenen selam')) && await paletteHas('Eklentiyi etkinleştir: watched'), 'değişen eklenti durdu ve yeniden onay bekliyor');
+    ok((await frames()) === 2, 'yalnız değişen eklentinin çerçevesi kalktı, diğerleri çalışıyor', String(await frames())); await clearNotice();
+    // değişmeyen eklentiye dokunulmadı: aynı bayt yazımı sonrası eklenti yeniden başlar (onay korunur)
+    const same = fs.readFileSync(path.join(wsDir, '.nova', 'extensions', 'slowleak', 'main.js'));
+    fs.writeFileSync(path.join(wsDir, '.nova', 'extensions', 'slowleak', 'main.js'), same);
+    await sleep(2500);
+    ok((await frames()) === 2 && !(await paletteHas('Eklentiyi etkinleştir: slowleak')) && (await paletteHas('Yavas sizinti')), 'aynı bayt yeniden yazılınca onay korunur, eklenti çalışmaya devam eder');
+    await clearNotice();
+
+    // (c) komut dışı sonsuz döngü
+    const tl = Date.now();
+    ok(await paletteRun('Bosta dongu'), 'boşta döngü komutu çalıştırıldı');
+    const slowN = await waitNotice(/idlespin/, 8000);
+    const dSlow = Date.now() - tl;
+    ok(/idlespin.{0,3} eklentisi yavaş/.test(slowN), '"yavaş" uyarısı geldi (' + dSlow + ' ms)', slowN);
+    const rt = []; for (let i = 0; i < 3; i++) { const a = Date.now(); await app.ev('1+1'); rt.push(Date.now() - a); await sleep(250); }
+    ok(Math.max(...rt) < 1500, 'döngü sürerken arayüz yanıt veriyor', JSON.stringify(rt));
+    const killN = await waitNotice(/idlespin.{0,3} eklentisi durduruldu/, 12000);
+    const dKill = Date.now() - tl;
+    ok(/idlespin.{0,3} eklentisi durduruldu: yanıt vermiyor/.test(killN) && dKill < 12000, 'yanıt vermeyen eklenti sonlandırıldı (' + dKill + ' ms)', killN);
+    ok((await frames()) === 1 && !(await paletteHas('Bosta dongu')), 'idlespin çerçevesi kalktı, komutu paletten düştü', String(await frames())); await clearNotice();
+
+    // (d) yavaş bellek sızıntısı (komut hemen döner; sonra 8 MB / 100 ms)
+    if (memMeasured) {
+      const tm = Date.now();
+      ok(await paletteRun('Yavas sizinti'), 'yavaş sızıntı komutu çalıştırıldı');
+      const heavy = await waitNotice(/slowleak/, 12000);
+      console.log('  bellek bildirimi:', heavy, '(' + (Date.now() - tm) + ' ms)');
+      ok(/slowleak.{0,3} eklentisi (çok bellek kullanıyor|durduruldu: bellek sınırı aşıldı)/.test(heavy), 'bellek uyarısı ya da sonlandırma bildirildi', heavy);
+      const stopped = await waitNotice(/slowleak.{0,3} eklentisi durduruldu: bellek sınırı aşıldı/, 15000);
+      ok(/bellek sınırı aşıldı/.test(stopped) && (await frames()) === 0, 'bellek ölçümü eşiği aşınca eklenti sonlandırıldı, ana pencere ayakta (' + (Date.now() - tm) + ' ms)', stopped);
+      ok((await app.ev('1+1')) === 2, 'ana pencere yanıt veriyor');
+    } else console.log('atla  bellek ölçümü bu ortamda yok: sızıntı denetimi atlandı (yalnız yanıt süresi sınırı geçerli)');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
+}
+
+// ---- 23.12.2026: gerçek OpenSSH'e karşı uzak çalışma alanı, GERÇEK Electron (E2E_ONLY=ssh) ----
+// Yerel Docker OpenSSH sunucusu (scripts/ssh-testserver.cjs; yalnız 127.0.0.1, parola/anahtar her çalıştırmada geçici). Docker kapalıysa atlanır.
+// Gerçek ana süreç + gerçek preload köprüsü (window.electronAPI.ssh/readFile/search...) üzerinden: bağlanma + parmak izi onayı, klasör açma, dosya işlemleri, arama (kapsam: dahil/hariç, büyük/küçük harf, tam sözcük),
+// kaçış (symlink, kök dışı), gizli dosya, parola sızıntısı denetimi (profil klasöründe düz yazı yok). Anahtar dosyası girişi yerel diyalog gerektirir: o yol ssh-live.cjs'te (diyalog taklidiyle) sınanır.
+async function sshRemote() {
+  console.log('\n== Gerçek SSH (yerel OpenSSH, gerçek Electron) ==');
+  const { startSshServer, dockerUp } = require('./ssh-testserver.cjs');
+  if (!dockerUp()) { console.log('atla  Docker çalışmıyor: gerçek SSH e2e atlandı'); return; }
+  const srv = await startSshServer();
+  const app = await launch([]);
+  try {
+    await sleep(3500);
+    const rpc = (name, ...args) => app.call(`async function (name, ...a) { try { let o = window.electronAPI; const p = name.split('.'); for (const k of p.slice(0, -1)) o = o[k]; return await o[p[p.length - 1]](...a); } catch (e) { return { thrown: String(e && e.message).slice(0, 160) }; } }`, name, ...args);
+    ok(await app.ev(`typeof window.electronAPI.ssh === 'object'`), 'preload köprüsünde ssh arayüzü var');
+    await app.call(`function () { window.__sshEv = []; window.electronAPI.ssh.onEvent((e) => window.__sshEv.push(e)); }`);
+    const saved = await rpc('ssh.hostSave', { name: 'e2e-ssh', host: '127.0.0.1', port: srv.port, user: srv.user, auth: 'password', root: srv.root });
+    ok(saved.success && saved.host && saved.host.id, 'profil kaydedildi');
+    const id = saved.host.id;
+    const R = (p) => `ssh://${id}${p}`;
+    const root = srv.root;
+
+    // yanlış parola: reddedilir, hata kodu parolayı içermez
+    let bad = null; let fp = '';
+    for (let i = 0; i < 20 && !(bad && bad.error); i++) {
+      await app.call(`function (id) { window.__sshEv.length = 0; window.__bad = null; window.electronAPI.ssh.connect(id, 'yanlis-parola-x').then((r) => { window.__bad = r; }); }`, id);
+      for (let j = 0; j < 60; j++) { const hk = await app.ev(`(() => { const e = window.__sshEv.find((x) => x.type === 'hostkey'); return e ? JSON.stringify(e) : ''; })()`); if (hk) { const e = JSON.parse(hk); fp = e.fingerprint; await rpc('ssh.hostKeyAnswer', e.reqId, true); break; } await sleep(100); }
+      await waitFor(() => app.ev(`window.__bad !== null`), 8000);
+      bad = await app.ev(`window.__bad`);
+      if (!(bad && bad.error)) await sleep(1000); // sshd henüz hazır değil
+    }
+    ok(bad && bad.success === false && bad.error === 'auth-failed' && !JSON.stringify(bad).includes('yanlis-parola-x'), 'yanlış parola auth-failed ile reddedildi (parola yanıtta yok)', JSON.stringify(bad));
+
+    // doğru parola + parmak izi onayı
+    await app.call(`function (id, pw) { window.__sshEv.length = 0; window.__conn = null; window.electronAPI.ssh.connect(id, pw).then((r) => { window.__conn = r; }); }`, id, srv.pass);
+    ok(/^SHA256:/.test(fp), 'gerçek sunucunun parmak izi arayüze onay için sunuldu (SHA256, ilk bağlantıda)');
+    ok(await waitFor(() => app.ev(`window.__conn !== null`), 10000), 'bağlantı sonucu geldi');
+    ok(!(await app.ev(`window.__sshEv.some((e) => e.type === 'hostkey')`)), 'onaylanan parmak izi kaydedildi: ikinci bağlantıda tekrar sorulmadı');
+    const conn = await app.ev(`window.__conn`);
+    ok(conn && conn.success === true, 'gerçek OpenSSH\'e parola ile bağlandı', JSON.stringify(conn));
+    if (!conn || !conn.success) return;
+    const ws = await rpc('ssh.open', id, root);
+    ok(ws.rootPath === R(root) && Array.isArray(ws.tree) && ws.tree.some((n) => n.name === 'a.txt') && !ws.tree.some((n) => n.name === 'node_modules'), 'uzak klasör açıldı, node_modules gizli', JSON.stringify(ws).slice(0, 200));
+    const stt = await rpc('ssh.status');
+    ok(stt.active && stt.active.root === R(root), 'ana süreçte etkin uzak çalışma alanı bu klasör');
+
+    // dosya işlemleri (gerçek fs:* IPC'leri uzak yoldan SFTP'ye gider)
+    ok((await rpc('readFile', R(root + '/a.txt'))) === 'merhaba needle\nikinci satir\n', 'readFile: uzak dosya okundu');
+    ok((await rpc('readFile', R(root + '/bin.dat'))).error === 'binary-file', 'readFile: ikili dosya reddedildi');
+    const outside = await rpc('readFile', R('/etc/passwd'));
+    ok(typeof outside !== 'string' && !JSON.stringify(outside).includes('root:'), 'readFile: çalışma klasörü dışı yol reddedildi', JSON.stringify(outside).slice(0, 120));
+    const esc = await rpc('readFile', R(root + '/esc/passwd'));
+    ok(typeof esc !== 'string' && !JSON.stringify(esc).includes('root:'), 'readFile: symlink ile kaçış reddedildi', JSON.stringify(esc).slice(0, 120));
+    const dir = await rpc('readDirectory', R(root));
+    ok(Array.isArray(dir) ? dir.some((n) => n.name === 'a.txt') : JSON.stringify(dir).includes('a.txt'), 'readDirectory: uzak klasör listelendi');
+    ok((await rpc('createFile', R(root + '/yeni.txt'))).success === true && srv.dx(`test -f ${root}/yeni.txt && echo var`) === 'var', 'createFile: sunucuda dosya oluştu');
+    ok((await rpc('writeFile', R(root + '/yeni.txt'), 'yazildi needle\n')).success === true && srv.dx(`cat ${root}/yeni.txt`) === 'yazildi needle', 'writeFile: içerik sunucuya yazıldı');
+    ok(srv.dx(`ls -a ${root} | grep -c nova-tmp || true`) === '0', 'writeFile: geçici dosya geride kalmadı');
+    ok((await rpc('readFile', R(root + '/yeni.txt'))) === 'yazildi needle\n', 'readFile: yazılan içerik geri okundu');
+    ok((await rpc('createFolder', R(root + '/klasor'))).success === true && srv.dx(`test -d ${root}/klasor && echo var`) === 'var', 'createFolder: sunucuda klasör oluştu');
+    ok((await rpc('renameItem', R(root + '/yeni.txt'), R(root + '/klasor/yeni2.txt'))).success === true && srv.dx(`test -f ${root}/klasor/yeni2.txt && echo var`) === 'var', 'renameItem: dosya klasöre taşındı/yeniden adlandırıldı');
+    ok((await rpc('renameItem', R(root + '/klasor/yeni2.txt'), R(root + '/a.txt'))).success !== true, 'renameItem: var olan adın üzerine yazılmaz');
+    ok((await rpc('copyItem', R(root + '/klasor/yeni2.txt'), R(root + '/kopya.txt'))).success === true && srv.dx(`cat ${root}/kopya.txt`) === 'yazildi needle', 'copyItem: uzak kopya oluştu');
+    ok((await rpc('deleteItem', R(root + '/kopya.txt'), {})).error === 'no-trash-remote', 'deleteItem: uzakta çöp kutusu yok, onaysız kalıcı silme reddedildi');
+    ok((await rpc('deleteItem', R(root + '/kopya.txt'), { permanent: true })).success === true && srv.dx(`test ! -e ${root}/kopya.txt && echo yok`) === 'yok', 'deleteItem: onaylı kalıcı silme çalıştı');
+    ok((await rpc('deleteItem', R('/etc/hostname'), { permanent: true })).success !== true && srv.dx('test -f /etc/hostname && echo var') === 'var', 'deleteItem: çalışma klasörü dışı silinmedi');
+
+    // arama (uzak = düz metin, bütçeli SFTP gezintisi)
+    const rels = (r) => (r.results || []).map((h) => h.rel).sort().join();
+    const search = (o) => rpc('search.text', { query: 'needle', ...o });
+    const all = await search({});
+    ok(rels(all) === 'a.txt,docs/d.md,klasor/yeni2.txt,src/b.js,src/c.ts', 'arama: tüm eşleşmeler (node_modules, ikili, gizli .env, symlink hariç)', rels(all));
+    ok((all.results[0].path || '').startsWith(`ssh://${id}/`) && !JSON.stringify(all).includes('gizli'), 'arama: sonuç yolları ssh:// sanal yol; .env içeriği sızmadı');
+    ok(rels(await search({ include: '*.ts' })) === 'src/c.ts', 'kapsam: dahil *.ts yalnız src/c.ts');
+    ok(rels(await search({ include: 'src/**' })) === 'src/b.js,src/c.ts', 'kapsam: dahil src/** yalnız src altı');
+    ok(rels(await search({ include: '*.{js,ts}' })) === 'src/b.js,src/c.ts', 'kapsam: dahil *.{js,ts} küme');
+    ok(rels(await search({ exclude: 'docs, *.js' })) === 'a.txt,klasor/yeni2.txt,src/c.ts', 'kapsam: hariç "docs, *.js"');
+    ok(rels(await search({ include: '*.{js,ts}', exclude: 'src/c.ts' })) === 'src/b.js', 'kapsam: dahil + hariç birlikte');
+    ok(rels(await search({ include: '*.rs' })) === '', 'kapsam: eşleşmeyen dahil → sonuç yok');
+    ok(rels(await search({ include: '../**' })) === '' || rels(await search({ include: '../**' })) === rels(all), 'kapsam: üst dizin deseni yeni yol üretmez (yalnız süzgeç)');
+    ok(rels(await search({ query: 'NEEDLE', caseSensitive: true })) === '' && rels(await search({ query: 'NEEDLE' })) === rels(all), 'büyük/küçük harf duyarlılığı çalışıyor');
+    ok(rels(await search({ query: 'needl', wholeWord: true })) === '' && rels(await search({ query: 'needle', wholeWord: true })) === rels(all), 'tam sözcük çalışıyor');
+    ok((await search({ regex: true })).error === 'remote-regex', 'uzak aramada regex kapalı (ReDoS koruması)');
+    ok(rels(await search({ query: 'root:' })) === '', 'arama symlink ile /etc içine girmez');
+    ok((await search({ query: 'x'.repeat(400) })).results.length === 0, 'aşırı uzun sorgu reddedilir');
+
+    // KVKK: parola ve düz anahtar diske/yanıta yazılmadı
+    const leaked = [];
+    const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) { if (!/^(Cache|Code Cache|GPUCache|DawnCache|Local Storage|Session Storage|blob_storage|Network|Shared)/i.test(e.name)) { try { walk(f); } catch { /* kilitli */ } } } else { try { if (fs.statSync(f).size < 5e6 && fs.readFileSync(f).includes(srv.pass)) leaked.push(e.name); } catch { /* kilitli */ } } } };
+    walk(app.profile);
+    ok(leaked.length === 0, 'parola kullanıcı verisi klasöründe düz yazı olarak yok', leaked.join());
+    ok(!JSON.stringify(stt).includes(srv.pass) && !JSON.stringify(saved).includes(srv.pass), 'durum/profil yanıtlarında parola yok');
+
+    // bağlantı kesilince işlemler reddedilir
+    await rpc('ssh.disconnect', id);
+    const after = await rpc('readFile', R(root + '/a.txt'));
+    ok(typeof after !== 'string', 'bağlantı kesilince uzak okuma başarısız', JSON.stringify(after).slice(0, 100));
+    await rpc('ssh.hostRemove', id);
+  } finally { await app.close(); srv.stop(); rmTmp(app.profile); }
 }
 
 // ---- 23.12.2026: gerçek Electron'da denenmemiş yeni arayüzler (E2E_ONLY=newui) ----
@@ -943,7 +1136,7 @@ async function newUi() {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
   const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'newui') await newUi(); }
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

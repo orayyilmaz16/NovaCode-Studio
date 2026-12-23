@@ -92,6 +92,43 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(P.canQueueCall(0) && P.canQueueCall(7) && !P.canQueueCall(8) && !P.canQueueCall(-1) && !P.canQueueCall(NaN), 'bekleyen çağrı sınırı (ileti seli)');
     ok(P.EXT_LIMITS.callTimeoutMs <= 2000 && P.EXT_LIMITS.activateTimeoutMs <= 3000, 'zaman aşımı sabitleri tanımlı ve sıkı');
 
+    // --- nabız (sağlık ölçümü): saf durum makinesi, sahte saatle ---
+    ok(P.parseExtMessage({ t: 'pong', n: 3 }).ok, 'pong iletisi kabul edilir');
+    ok(!P.parseExtMessage({ t: 'pong', n: 0 }).ok && !P.parseExtMessage({ t: 'pong', n: 1.5 }).ok && !P.parseExtMessage({ t: 'pong', n: '1' }).ok && !P.parseExtMessage({ t: 'pong', n: 1, heap: 5 }).ok && !P.parseExtMessage({ t: 'pong' }).ok, 'pong: geçersiz numara/fazla alan (eklenti bellek değeri uyduramaz) reddedilir');
+    const L = P.EXT_LIMITS;
+    ok(P.assessHealth({ lagMs: 5, sinceLastPongMs: 1000, memBytes: 1e6 }) === 'ok', 'sağlık: normal');
+    ok(P.assessHealth({ lagMs: L.slowLagMs, sinceLastPongMs: 0, memBytes: null }) === 'slow' && P.assessHealth({ lagMs: L.slowLagMs - 1, sinceLastPongMs: 0, memBytes: null }) === 'ok', 'sağlık: yanıt gecikmesi eşiği (bellek ölçülemese de çalışır)');
+    ok(P.assessHealth({ lagMs: 0, sinceLastPongMs: L.hangMs, memBytes: null }) === 'hang', 'sağlık: pong gelmeyince hang');
+    ok(P.assessHealth({ lagMs: 0, sinceLastPongMs: 0, memBytes: L.memWarnBytes }) === 'mem-warn' && P.assessHealth({ lagMs: 0, sinceLastPongMs: 0, memBytes: L.memKillBytes }) === 'mem-kill', 'sağlık: bellek uyarı ve sonlandırma eşikleri');
+    ok(P.assessHealth({ lagMs: 99999, sinceLastPongMs: 0, memBytes: L.memKillBytes }) === 'mem-kill' && P.assessHealth({ lagMs: 1, sinceLastPongMs: L.hangMs, memBytes: L.memKillBytes }) === 'hang', 'sağlık: öncelik hang > bellek-kill > bellek-uyarı > yavaş');
+    ok(L.memWarnBytes < L.memKillBytes && L.heartbeatMs * 2 < L.hangMs && L.slowLagMs < L.hangMs, 'nabız sabitleri tutarlı');
+    {
+      let t = 1000; const h = P.newHeartbeat(t);
+      let r = P.hbTick(h, t); ok(r.ping === 1 && r.health === 'ok', 'ilk tık ping 1 gönderir');
+      r = P.hbTick(h, t += 1000); ok(r.ping === 0, 'yanıtsız ping varken yenisi gitmez');
+      ok(!P.hbPong(h, 99, t) && h.outstanding, 'yanlış numaralı pong yok sayılır');
+      ok(P.hbPong(h, 1, t) && h.lagMs === 1000 && !h.outstanding, 'doğru pong gecikmeyi kaydeder');
+      ok(!P.hbPong(h, 1, t), 'aynı pong ikinci kez kabul edilmez');
+      // yavaş: ardışık iki ölçümde bildirilir (tek seferlik gecikme yanlış alarm vermez)
+      r = P.hbTick(h, t += 1000); ok(r.ping === 2 && r.health === 'slow', 'ardışık ikinci yavaş ölçüm (1000 ms gecikme) "slow" bildirir');
+      P.hbPong(h, 2, t += 5); r = P.hbTick(h, t += 1000); ok(r.health === 'ok', 'hızlı pong (5 ms) sonrası normale döner');
+      const hs = P.newHeartbeat(0); P.hbTick(hs, 0); P.hbPong(hs, 1, 900);
+      ok(P.hbTick(hs, 1000).health === 'ok', 'tek seferlik yavaş ölçüm hemen alarm vermez (yanlış alarm koruması)');
+      // hang: pong hiç gelmez
+      const h2 = P.newHeartbeat(0); let hh = 'ok';
+      for (let k = 0; k <= 7; k++) { hh = P.hbTick(h2, k * 1000).health; if (hh === 'hang') break; }
+      ok(hh === 'hang', 'pong 6 sn gelmeyince hang (sonlandırma)');
+      // uyku/askı: büyük boşluk sayaçları sıfırlar, sahte hang üretmez
+      const h3 = P.newHeartbeat(0); P.hbTick(h3, 1000);
+      ok(P.hbTick(h3, 60000).health === 'ok', 'uzun boşluk (uyku/askı) sonrası sahte hang/yavaş yok');
+      // bellek: ana süreçten gelen işlem ölçümü
+      const h4 = P.newHeartbeat(0); P.hbTick(h4, 0); P.hbPong(h4, 1, 5); P.hbSample(h4, L.memKillBytes + 1, 12.5);
+      ok(h4.cpu === 12.5 && P.hbTick(h4, 1000).health === 'mem-kill', 'ana süreç ölçümü aşırı bellek → mem-kill');
+      P.hbSample(h4, NaN, -1); ok(h4.mem === null && h4.cpu === null, 'geçersiz/negatif/NaN ölçüm "bilinmiyor" (null) olur, uydurulmaz');
+      P.hbSample(h4, 'çok', 1e9); ok(h4.mem === null && h4.cpu === null, 'sayı olmayan ölçüm reddedilir');
+      P.hbSample(h4, undefined, undefined); ok(h4.mem === null, 'ölçüm yoksa null');
+    }
+
     // --- kaynak koruması: politika dosyası kod çalıştırmaz, ağa çıkmaz ---
     const src = fs.readFileSync(path.join(root, 'src', 'services', 'extSandboxPolicy.ts'), 'utf8').replace(/\/\/.*$/gm, '');
     for (const tok of ['eval(', 'new Function', 'Worker(', 'importScripts', 'fetch(', 'XMLHttpRequest', 'WebSocket', 'innerHTML', 'dangerouslySetInnerHTML', 'electronAPI', 'document.']) {

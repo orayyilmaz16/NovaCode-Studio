@@ -22,6 +22,14 @@ export const EXT_LIMITS = {
   activateTimeoutMs: 3000,
   callTimeoutMs: 2000,
   maxDepth: 6,
+  // Sağlık ölçümü (nabız): ölçüme dayalı, SERT BELLEK SINIRI DEĞİL (Chromium Worker/iframe için sınır koymaz; bkz. docs/brain/actions/extensions.md).
+  // Bellek = eklenti çerçevesinin kendi işleminin çalışma kümesi (ana süreçten ölçülür; işlem paylaşılıyorsa ölçülemez → null).
+  heartbeatMs: 1000,
+  slowLagMs: 750,
+  hangMs: 6000,
+  memWarnBytes: 256 * 1024 * 1024,
+  memKillBytes: 768 * 1024 * 1024,
+  slowStreak: 2,
 } as const;
 
 // eslint-disable-next-line no-control-regex
@@ -122,10 +130,12 @@ export type ExtToHost =
   | { t: 'crash' }
   | { t: 'done'; id: number }
   | { t: 'fail'; id: number; reason: string }
+  | { t: 'pong'; n: number }
   | { t: 'call'; id: number; method: ExtMethod; args: unknown[] };
 export type HostToExt =
   | { t: 'activate' }
   | { t: 'run'; id: number; command: string }
+  | { t: 'ping'; n: number }
   | { t: 'result'; id: number; ok: boolean; value?: string; error?: string };
 
 const isId = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 1_000_000_000;
@@ -141,6 +151,10 @@ export function parseExtMessage(raw: unknown): Checked<ExtToHost> {
     case 'fail': {
       if (onlyKeys(raw, ['t', 'id', 'reason']) || !isId(raw.id) || typeof raw.reason !== 'string') return bad('message-fail');
       return { ok: true, value: { t: 'fail', id: raw.id, reason: raw.reason.replace(BIDI, '').replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 200) } };
+    }
+    case 'pong': {
+      if (onlyKeys(raw, ['t', 'n']) || !isId(raw.n)) return bad('message-pong');
+      return { ok: true, value: { t: 'pong', n: raw.n } };
     }
     case 'call': {
       if (onlyKeys(raw, ['t', 'id', 'method', 'args']) || !isId(raw.id) || !Array.isArray(raw.args) || raw.args.length > 2) return bad('message-call');
@@ -186,4 +200,47 @@ export function rateAllow(state: { start: number; count: number }, now: number):
 /** Kullanıcıya gösterilen eklenti iletisi: eklenti adı önek olarak sabit (iletiyi eklenti adına sahte "sistem" metni gibi sunamaz). */
 export function formatExtMessage(name: string, text: string): string {
   return `${name}: ${text}`;
+}
+
+// ---- Sağlık ölçümü (nabız): Worker yanıt gecikmesi (CPU'yu boğma göstergesi) + eklenti işleminin belleği ----
+// Saniyede bir "ping" gider, Worker "pong" döner (gecikme = olay döngüsü tıkalı mı). Bellek/CPU ana süreçten (`extsb:metrics`) işlem bazında ölçülür.
+// Chromium Worker/iframe için sert bellek sınırı vermez: aşım SONRADAN (örnekleme aralığında) sonlandırılır; işlem paylaşılıyorsa bellek ölçülemez (null).
+export type ExtHealth = 'ok' | 'slow' | 'hang' | 'mem-warn' | 'mem-kill';
+
+export function assessHealth(s: { lagMs: number; sinceLastPongMs: number; memBytes: number | null }): ExtHealth {
+  if (s.sinceLastPongMs >= EXT_LIMITS.hangMs) return 'hang';
+  if (s.memBytes !== null && s.memBytes >= EXT_LIMITS.memKillBytes) return 'mem-kill';
+  if (s.memBytes !== null && s.memBytes >= EXT_LIMITS.memWarnBytes) return 'mem-warn';
+  if (s.lagMs >= EXT_LIMITS.slowLagMs) return 'slow';
+  return 'ok';
+}
+
+export interface Heartbeat { n: number; sentAt: number; outstanding: boolean; lastPongAt: number; lastTickAt: number; lagMs: number; mem: number | null; cpu: number | null; slowRun: number }
+export const newHeartbeat = (now: number): Heartbeat => ({ n: 0, sentAt: 0, outstanding: false, lastPongAt: now, lastTickAt: now, lagMs: 0, mem: null, cpu: null, slowRun: 0 });
+
+/** Zamanlayıcı tıklaması: gönderilecek ping numarası (0 = yok, önceki yanıtsız) + durum. Uyku/askı sonrası (uzun boşluk) sayaç sıfırlanır. 'slow' ancak ardışık iki ölçümde bildirilir (uygulamanın kendi yükü tek seferlik yanlış alarm vermesin). */
+export function hbTick(h: Heartbeat, now: number): { ping: number; health: ExtHealth } {
+  if (now - h.lastTickAt > EXT_LIMITS.heartbeatMs * 3 || now < h.lastTickAt) { h.lastPongAt = now; h.outstanding = false; h.slowRun = 0; }
+  h.lastTickAt = now;
+  const lagMs = h.outstanding ? now - h.sentAt : h.lagMs;
+  let health = assessHealth({ lagMs, sinceLastPongMs: now - h.lastPongAt, memBytes: h.mem });
+  if (health === 'slow') { h.slowRun++; if (h.slowRun < EXT_LIMITS.slowStreak) health = 'ok'; } else h.slowRun = 0;
+  let ping = 0;
+  if (!h.outstanding) { h.n = h.n >= 1_000_000_000 ? 1 : h.n + 1; h.sentAt = now; h.outstanding = true; ping = h.n; }
+  return { ping, health };
+}
+
+/** Pong geldi: yalnız beklenen numara kabul edilir (eski/sahte numara yok sayılır). */
+export function hbPong(h: Heartbeat, n: number, now: number): boolean {
+  if (!h.outstanding || n !== h.n) return false;
+  h.outstanding = false;
+  h.lastPongAt = now;
+  h.lagMs = Math.max(0, now - h.sentAt);
+  return true;
+}
+
+/** İşlem ölçümü (ana süreçten): bellek bayt, CPU yüzde; ölçülemediyse null. Yalnız sonlu, makul değerler kabul edilir. */
+export function hbSample(h: Heartbeat, mem: unknown, cpu: unknown): void {
+  h.mem = typeof mem === 'number' && Number.isFinite(mem) && mem >= 0 && mem <= 2 ** 42 ? mem : null;
+  h.cpu = typeof cpu === 'number' && Number.isFinite(cpu) && cpu >= 0 && cpu <= 10000 ? cpu : null;
 }

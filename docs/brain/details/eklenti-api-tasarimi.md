@@ -80,8 +80,8 @@ Yalnız yerel klasör eklentisi vardır; imza/mağaza doğrulaması yok, bu yüz
 - Open VSX VSIX'lerinin bu yola bağlanması (indirilen kodun çalıştırılması ayrı karar + imza doğrulaması).
 - Ağ/yazma/terminal izinleri, webview/arayüz bileşeni, eklentiler arası iletişim.
 - İmza/mağaza doğrulaması: kaynak etiketi her onayda "Yerel, imzasız, doğrulanmamış".
-- Çalışırken kod değişikliğinin canlı algılanması: dosyalar klasör açılışında/ayar değişince taranır; çalışan eklenti eski baytla sürer, yeniden başlatınca özet yeniden doğrulanır.
-- Bellek için sert sınır (Worker `resourceLimits` web'de yok): yalnız 2-3 sn zaman aşımı + ayrı işlem; kısa süreli bellek/CPU tüketimi mümkündür.
+- ~~Çalışırken kod değişikliğinin canlı algılanması~~ **Uygulandı (23.12.2026):** odak olayında + dar `fs.watch` ile algılanır, eklenti hemen durur, yeniden onay istenir (bkz. `docs/brain/actions/extensions.md`).
+- **Sert** bellek sınırı (Worker `resourceLimits` web'de yok, `performance.memory` Worker'da yok): **mümkün değil**. Yerine ölçüme dayalı sonlandırma var (nabız gecikmesi + eklenti işleminin belleği, eşik aşımı SONRADAN yakalanır); hızlı bellek ayıran kod ölçümden önce yalnız kendi işlemini çökertebilir. Her eklenti kendi konağında (`frame-<ad>`) = kendi işleminde çalışır.
 
 ## 10. Geri alma ve sorun giderme
 Ayarı kapat: tüm çerçeveler kalkar, protokol işleyicisi kaldırılır, `extsb:*` reddeder. Tamamen kaldırmak için `ext-sandbox.cjs`, `extSandbox*` dosyaları ve index.html'deki `nova-ext:` silinir; başka yere bağlı değildir. Onayları temizlemek: palet → "Bu klasördeki eklenti onaylarını kaldır" ya da `userData/ext-consent.json` silinir.

@@ -23,6 +23,9 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-191229-ssh-gercek-e2e-0048|docs · Gerçek SSH uçtan uca sınama]] → [[remote-ssh]] · [[search-palette]] · [[testing]]
+- [[20261223-191228-eklenti-dosya-izleme-189a|improve · Eklenti dosyası değişince anında durur]] → [[extensions]]
+- [[20261223-191227-eklenti-saglik-olcumu-5778|feat · Eklenti sağlık ölçümü]] → [[monitoring]] · [[extensions]] · [[performance]]
 - [[20261223-181611-eklenti-kod-degisimi-0ed7|improve · Eklenti kodu değişirse durur]] → [[extensions]]
 - [[20261223-181607-terminal-bolme-sarma-acd1|feat · Terminali yan yana böl]] → [[terminal]] · [[search-palette]]
 - [[20261223-181605-kapsam-akilli-ssh-5f53|improve · Arama kapsamı her kipte]] → [[remote-ssh]] · [[search-palette]]

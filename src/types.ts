@@ -654,6 +654,9 @@ export interface ElectronBridge {
     revoke: (dir: string | null) => Promise<{ ok: boolean; removed: number }>;
     load: (dir: string) => Promise<{ ok: boolean; reason?: string; code?: string; digest?: string }>;
     canRead: (path: string) => Promise<boolean>;
+    watch: (on: boolean) => Promise<{ ok: boolean; reason?: string }>;
+    metrics: () => Promise<{ ok: boolean; items: Record<string, { memBytes: number; cpu: number }> }>;
+    onChanged: (callback: (names: string[]) => void) => () => void;
   };
   quitApp: () => Promise<void>;
   /** Pencere kapatılmak istenince ana süreç sorar; yanıt `respondClose(true|false)` ile verilir. Abonelik kaldırıcı döner. */

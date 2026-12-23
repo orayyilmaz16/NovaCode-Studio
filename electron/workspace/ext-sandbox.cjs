@@ -5,7 +5,7 @@
 //    Eklenti kodu protokolden değil, burada doğrulanıp IPC ile gelir; böylece onaylanan bayt ile çalışan bayt aynıdır (TOCTOU yok).
 //  • Yükleyici: `.nova/extensions/<ad>/` yalnız çalışma klasörü içinden, sembolik bağ/junction reddi (gerçek yol eşitliği), boyut sınırı, SHA-256 özeti.
 //  • Onay deposu (userData/ext-consent.json): klasör + eklenti adı → kod özeti. Yalnız kullanıcı penceresinden gelen onay yazılır; yönetici/otomatik onay yok.
-//  • IPC: extsb:enable | scan | approve | revoke | load | canRead. Hepsi: ayar açık + klasör güvenilir + yerel (ssh değil) olmadıkça reddedilir.
+//  • IPC: extsb:enable | scan | approve | revoke | load | canRead | watch (dar fs.watch; olay → extsb:changed {names}). Hepsi: ayar açık + klasör güvenilir + yerel (ssh değil) olmadıkça reddedilir.
 // Eklenti verisi cihazdan çıkmaz: çerçeve ağ isteği yapamaz (connect-src 'none'). Kişisel veri: yalnız klasör yolu + eklenti adı + özet (yerel, 0600).
 const crypto = require('crypto');
 const fs = require('fs');
@@ -13,11 +13,14 @@ const path = require('path');
 
 const EXT_SCHEME = 'nova-ext';
 const FRAME_HOST = 'frame';
+// Her eklenti kendi konağında (`frame-<ad>`) yüklenir: Chromium konak başına ayrı işlem verir → eklentiler birbirinden işlem düzeyinde yalıtılır ve bellek/CPU eklenti başına ölçülebilir.
+const FRAME_HOST_RE = /^frame(?:-[a-z0-9][a-z0-9-]{0,39})?$/;
 const SCHEME_REGISTRATION = { scheme: EXT_SCHEME, privileges: { standard: true, secure: true } };
 
 // Tek kaynak: src/services/extSandboxPolicy.ts (EXT_LIMITS / NAME_RE / MAIN_RE). Testi eşitliği denetler (scripts/tests/ext-sandbox-host.test.cjs).
 const LIMITS = { manifestBytes: 16 * 1024, codeBytes: 128 * 1024, messageBytes: 64 * 1024, maxScan: 20, maxConsents: 200 };
 const NAME_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
+const WATCH_DEBOUNCE_MS = 150;
 const MAIN_RE = /^[A-Za-z0-9_-][A-Za-z0-9_./-]{0,78}\.js$/;
 
 // CSP BAŞLIKLA gelir (meta değil), ebeveynden devralınmaz. script-src yalnız nova-ext: (satır içi/eval/blob betik yok); worker-src yalnız blob:
@@ -124,6 +127,9 @@ function workerBoot() {
       if (!c) return;
       calls.delete(m.id);
       if (m.ok === true) c.res(m.value); else c.rej(new Error(String(m.error || 'error')));
+    } else if (m.t === 'ping') {
+      if (typeof m.n !== 'number') return;
+      send({ t: 'pong', n: m.n }); // yalnız yanıt: gecikme olay döngüsünün tıkalı olup olmadığını gösterir (bellek/CPU ana süreçten ölçülür)
     } else if (m.t === 'run') {
       var h = handlers.get(m.command);
       var id = m.id;
@@ -143,14 +149,14 @@ function workerBoot() {
 const BOOT_JS = `(${frameBoot.toString()})(${JSON.stringify(workerBoot.toString())},${JSON.stringify({ inBytes: 4 * 1024 * 1024, codeBytes: LIMITS.codeBytes, outBytes: LIMITS.messageBytes })});\n`;
 const FRAME_HTML = '<!doctype html><html><head><meta charset="utf-8"><title>nova-ext</title></head><body><script src="boot.js"></script></body></html>';
 
-/** İstek → { status, headers, body }. Yalnız GET/HEAD, yalnız `nova-ext://frame/frame.html` ve `/boot.js`; geri kalan her şey 404. */
+/** İstek → { status, headers, body }. Yalnız GET/HEAD, yalnız `nova-ext://frame[-<ad>]/frame.html` ve `/boot.js`; geri kalan her şey 404. */
 function extResponse(rawUrl, method = 'GET') {
   const plain = (status) => ({ status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': EXT_CSP }, body: '' });
   let u;
   try { u = new URL(rawUrl); } catch { return plain(400); }
   if (u.protocol !== `${EXT_SCHEME}:` || u.username || u.password || u.port || u.search || u.hash) return plain(400);
   if (method !== 'GET' && method !== 'HEAD') return plain(405);
-  if (u.hostname !== FRAME_HOST) return plain(404);
+  if (!FRAME_HOST_RE.test(u.hostname)) return plain(404);
   let type, body;
   if (u.pathname === '/frame.html') { type = 'text/html; charset=utf-8'; body = FRAME_HTML; }
   else if (u.pathname === '/boot.js') { type = 'text/javascript; charset=utf-8'; body = BOOT_JS; }
@@ -281,6 +287,7 @@ function create(deps) {
 
   function setEnabled(on) {
     enabled = on === true;
+    if (!enabled) stopWatch();
     if (!deps.protocol) return enabled;
     if (enabled && !handled) {
       deps.protocol.handle(EXT_SCHEME, (request) => {
@@ -354,6 +361,72 @@ function create(deps) {
     return !!deps.insideWorkspace(filePath);
   }
 
+  // ---- Dar dosya izleme: yalnız doğrulanmış çalışma klasörünün `.nova/extensions` ağacı (ayar açık + eklenti çalışırken renderer ister) ----
+  // Olay → yalnız eklenti KLASÖR ADI (NAME_RE) ya da '*' penceremize gider; yol/içerik gitmez. Renderer eklentiyi hemen durdurur ve yeniden tarar.
+  let watcher = null;
+  let watchTimer = null;
+  const pendingNames = new Set();
+  function stopWatch() {
+    if (watcher) { try { watcher.close(); } catch { /* kapalı */ } watcher = null; }
+    if (watchTimer) { clearTimeout(watchTimer); watchTimer = null; }
+    pendingNames.clear();
+  }
+  function flushWatch() {
+    watchTimer = null;
+    const names = [...pendingNames].slice(0, LIMITS.maxScan + 1);
+    pendingNames.clear();
+    if (!names.length) return;
+    if (!gate().ok) { stopWatch(); return; } // ayar/güven/klasör değişti: izleme biter
+    const win = typeof deps.getWindow === 'function' ? deps.getWindow() : null;
+    try { if (win && !win.isDestroyed()) win.webContents.send('extsb:changed', { names }); } catch { /* pencere kapanıyor */ }
+  }
+  function startWatch() {
+    stopWatch();
+    const g = gate();
+    if (!g.ok) return { ok: false, reason: g.reason };
+    const dir = path.join(g.real, '.nova', 'extensions');
+    try {
+      const st = fs.lstatSync(dir);
+      if (st.isSymbolicLink() || !st.isDirectory() || lower(fs.realpathSync(dir)) !== lower(dir)) return { ok: false, reason: 'no-dir' };
+      watcher = fs.watch(dir, { recursive: true, persistent: false }, (_ev, fname) => {
+        const top = typeof fname === 'string' ? fname.split(/[\\/]/)[0] : '';
+        pendingNames.add(NAME_RE.test(top) ? top : '*');
+        if (!watchTimer) watchTimer = setTimeout(flushWatch, WATCH_DEBOUNCE_MS);
+      });
+      watcher.on('error', stopWatch);
+      return { ok: true };
+    } catch (err) { stopWatch(); return { ok: false, reason: err && err.code === 'ENOENT' ? 'no-dir' : 'watch-failed' }; }
+  }
+
+  // Eklenti çerçevelerinin (iframe adı `nova-ext-<ad>`, adres nova-ext://frame/) kendi işlemindeki bellek (çalışma kümesi) ve CPU %.
+  // İşlem başka çerçeveyle/arayüzle PAYLAŞILIYORSA ölçüm eklentiye atfedilemez: o eklenti listede olmaz (arayüz "ölçülemiyor" der, değer uydurulmaz).
+  function metrics() {
+    const g = gate();
+    if (!g.ok) return { ok: false, items: {} };
+    const win = typeof deps.getWindow === 'function' ? deps.getWindow() : null;
+    if (!win || win.isDestroyed() || typeof deps.appMetrics !== 'function') return { ok: true, items: {} };
+    const items = {};
+    try {
+      const wc = win.webContents;
+      const mainPid = typeof wc.getOSProcessId === 'function' ? wc.getOSProcessId() : -1;
+      const named = [];
+      const perPid = new Map();
+      for (const f of wc.mainFrame.framesInSubtree) {
+        const m = typeof f.name === 'string' ? /^nova-ext-([a-z0-9][a-z0-9-]{0,39})$/.exec(f.name) : null;
+        if (!m || typeof f.url !== 'string' || !/^nova-ext:\/\/frame(?:-[a-z0-9][a-z0-9-]{0,39})?\//.test(f.url)) continue;
+        named.push([m[1], f.osProcessId]);
+        perPid.set(f.osProcessId, (perPid.get(f.osProcessId) || 0) + 1);
+      }
+      const procs = new Map(deps.appMetrics().map((p) => [p.pid, p]));
+      for (const [name, pid] of named) {
+        const p = procs.get(pid);
+        if (!p || pid === mainPid || perPid.get(pid) !== 1 || !p.memory || !p.cpu) continue;
+        items[name] = { memBytes: Math.round(Number(p.memory.workingSetSize) * 1024), cpu: Math.round(Number(p.cpu.percentCPUUsage) * 10) / 10 }; // workingSetSize KB cinsindendir
+      }
+    } catch { return { ok: true, items: {} }; }
+    return { ok: true, items };
+  }
+
   function register() {
     const { ipcMain } = deps;
     // Her işleyici girdisini kendi gövdesinde doğrular (tür + isValidPath + ad deseni); asıl kapı (ayar/güven/yerel) iç işlevlerde.
@@ -362,10 +435,12 @@ function create(deps) {
     ipcMain.handle('extsb:approve', (_e, dir, digest) => (typeof dir === 'string' && deps.isValidPath(dir) && NAME_RE.test(dir) ? approve(dir, digest) : { ok: false, reason: 'name' }));
     ipcMain.handle('extsb:revoke', (_e, dir) => (dir === null || (typeof dir === 'string' && deps.isValidPath(dir) && NAME_RE.test(dir)) ? revoke(dir) : { ok: false, removed: 0 }));
     ipcMain.handle('extsb:load', (_e, dir) => (typeof dir === 'string' && deps.isValidPath(dir) && NAME_RE.test(dir) ? load(dir) : { ok: false, reason: 'name' }));
+    ipcMain.handle('extsb:watch', (_e, on) => (typeof on === 'boolean' ? (on ? startWatch() : (stopWatch(), { ok: true })) : { ok: false, reason: 'arg' }));
+    ipcMain.handle('extsb:metrics', () => metrics());
     ipcMain.handle('extsb:canRead', (_e, p) => (typeof p === 'string' && deps.isValidPath(p) ? canRead(p) : false));
   }
 
-  return { register, setEnabled, scan, approve, revoke, load, canRead, isEnabled: () => enabled, _consent: consent };
+  return { register, setEnabled, scan, approve, revoke, load, canRead, startWatch, stopWatch, metrics, isEnabled: () => enabled, _consent: consent };
 }
 
 module.exports = {

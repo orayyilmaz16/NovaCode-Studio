@@ -3,7 +3,7 @@ action: remote-ssh
 purpose: Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya bağlan, uzak klasörü Gezgin'de aç/düzenle/kaydet (SFTP), uzak terminal
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, terminal, explorer, performance, testing]
 writes: [CHANGELOG, DECISIONS, security-kvkk, testing, AGENT]
-watches: [scripts/ssh-live.cjs, electron/remote/, electron/workspace/wsl.cjs, src/components/RemoteDialog.tsx, src/components/RemoteMenu.tsx]
+watches: [scripts/ssh-live.cjs, scripts/ssh-testserver.cjs, electron/remote/, electron/workspace/wsl.cjs, src/components/RemoteDialog.tsx, src/components/RemoteMenu.tsx]
 enforcedBy: [scripts/tests/ssh-search.test.cjs, scripts/tests/ssh.test.cjs, scripts/tests/ssh-sftp.test.cjs, scripts/tests/ssh-tunnel.test.cjs]
 triggers: ["ssh", "uzak", "remote", "sftp", "sunucuya bağlan", "uzak klasör"]
 type: aksiyon
@@ -80,6 +80,12 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **Seçilmeyen (ayrı iş):** SFTP yükleme/indirme ilerleme + iptal ve otomatik yeniden bağlanma (aşağıdaki "Bilinen sınırlar").
 - Test: `ssh.test.cjs` (touch, bozuk alan, diskten geri yükleme, gizli alan yok). Metin: `uiTextDataTools.ts` (`dtSsh*`).
 
+## Gerçek OpenSSH e2e: gerçek Electron + yerel sunucu (23.12.2026)
+- **Ortak sunucu:** `scripts/ssh-testserver.cjs` (`startSshServer`): Docker açıksa tek kullanımlık `linuxserver/openssh-server` kapsayıcısı, **yalnız `127.0.0.1`** (rastgele port), parola `crypto.randomBytes` ve ed25519 anahtarı her çalıştırmada geçici üretilir (koda/belgeye yazılmaz, ekrana basılmaz), bitince kapsayıcı + anahtar klasörü silinir; Docker kapalıysa `null` (çağıran atlar, CI kırılmaz). `ssh-live.cjs` (modül + sahte `electron`) ve `e2e-live.cjs` aynı sunucuyu kullanır (birleştirildi). Örnek ağaç: `a.txt`, `src/b.js`, `src/c.ts`, `docs/d.md` (hepsinde "needle"), `node_modules/x.js`, ikili `bin.dat`, gizli `.env`, `/etc`'ye `esc` symlink'i.
+- **Gerçek Electron senaryosu:** `E2E_PORT=<boş port> E2E_ONLY=ssh node scripts/e2e-live.cjs` (önce `npm run build`). Gerçek ana süreç + gerçek preload (`window.electronAPI.ssh`, `readFile`, `writeFile`, `createFile/Folder`, `renameItem`, `copyItem`, `deleteItem`, `search.text`): yanlış parola `auth-failed` (yanıtta parola yok); ilk bağlantıda SHA256 parmak izi onaya sunulur, onaylanınca ikinci bağlantıda sorulmaz; klasör açma (`node_modules` gizli); okuma/ikili ret/kök dışı ve symlink kaçışı ret; oluşturma, atomik yazma (geçici dosya kalmaz), klasör, taşıma/yeniden adlandırma (var olan ada yazılmaz), kopya, onaysız silme `no-trash-remote`, onaylı kalıcı silme, kök dışı silme reddi; **arama:** tüm eşleşmeler (node_modules/ikili/.env/symlink hariç), **kapsam** dahil (`*.ts`, `src/**`, `*.{js,ts}`), hariç (`docs, *.js`), dahil+hariç, eşleşmeyen dahil, üst dizin deseni, büyük/küçük harf, tam sözcük, regex kapalı (`remote-regex`), `/etc` içine girmez, aşırı uzun sorgu; KVKK: kullanıcı verisi klasöründe parola düz yazı yok; bağlantı kesilince okuma başarısız.
+- **Denenmeyen (bilinen sınır):** anahtar dosyası girişi yerel dosya diyaloğu ister: gerçek Electron'da değil, `ssh-live.cjs`'te diyalog taklidiyle sınanır. SSH arama arayüzü (kapsam kutuları) gerçek fareyle sürülmedi: IPC düzeyinde sınandı (yerel kapsam arayüzü `newui` senaryosunda sürülür). Uzak terminal/tünel e2e'si yok.
+- Çalıştırma: `npm run ssh:live` (modül düzeyi), `E2E_ONLY=ssh` (gerçek Electron).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -88,7 +94,7 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Ayrıntı notları:** [[remote-ssh-ozellikler]]
 - **Denetleyen testler:** `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`
-- **İzlediği kod:** `scripts/ssh-live.cjs`, `electron/remote/`, `electron/workspace/wsl.cjs`, `src/components/RemoteDialog.tsx`, `src/components/RemoteMenu.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `scripts/ssh-live.cjs`, `scripts/ssh-testserver.cjs`, `electron/remote/`, `electron/workspace/wsl.cjs`, `src/components/RemoteDialog.tsx`, `src/components/RemoteMenu.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Son devir notları:** [[20261223-111410-uzak-kopya-ozellikler-16d0|23.12.2026 · uzak-kopya-ozellikler]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)|08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kur…]] · [[karar-2026-11#23.11.2026 (uzak çalışma alanı)|23.11.2026 (uzak çalışma alanı)]]
 - **Son sürümler (tahmini):** [[v1.33.1]] · [[v1.31.1]]
