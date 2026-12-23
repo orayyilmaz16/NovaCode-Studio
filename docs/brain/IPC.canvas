@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **257** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **258** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -113,7 +113,7 @@
 		{
 			"id": "ipc-8",
 			"type": "text",
-			"text": "## electron/terminal (11 kanal)\n\nÖnekler: `pty` 6 · `term` 3 · `ports` 2\n\nİzleyen aksiyonlar: [[terminal]]",
+			"text": "## electron/terminal (12 kanal)\n\nÖnekler: `pty` 7 · `term` 3 · `ports` 2\n\nİzleyen aksiyonlar: [[terminal]]",
 			"x": 660,
 			"y": 1624,
 			"width": 420,

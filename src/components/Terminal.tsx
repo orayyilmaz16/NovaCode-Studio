@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network, Columns2, Download } from 'lucide-react';
+import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network, Columns2, Rows2, Download, ClipboardCopy } from 'lucide-react';
 import type { ConsoleLog } from '../types';
 import { t } from '../i18n/uiText';
 import { useSettingValue } from '../services/SettingsContext';
@@ -20,7 +20,10 @@ import { PortsPanel } from './PortsPanel';
 import type { PtyHandle } from './PtyView';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextWorkflow'; // çıktıyı dosyaya kaydet metinleri
-import { countLines, downloadText, exportFileName, pipeOutputToText } from '../services/terminalExport';
+import '../i18n/uiTextTerm'; // komut çıktısı kopyala/kaydet + bölme menüsü metinleri
+import { countLines, exportFileName, looksSensitive, pipeOutputToText, saveTextFile } from '../services/terminalExport';
+import { addPane, canAddPane, equalize, loadStore, MAX_PANES, paneRects, rememberSizes, removePane, resizeAt, saveStore, setDir, type PaneDir, type PaneLayout, type SizeStore } from '../services/terminalLayout';
+import { TerminalDividers } from './TerminalDividers';
 
 const PtyView = React.lazy(() => import('./PtyView')); // xterm.js yalnız ilk gerçek terminal açılınca yüklenir
 
@@ -150,7 +153,10 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   const debug = useDebug();
   const [sessions, setSessions] = useState<Session[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [split, setSplit] = useState<[string, string] | null>(null); // yan yana gösterilen iki gerçek terminal oturumu
+  const [layout, setLayout] = useState<PaneLayout | null>(null); // birlikte gösterilen 2-4 gerçek terminal (yan yana ya da alt alta)
+  const [splitMenu, setSplitMenu] = useState<{ x: number; y: number } | null>(null);
+  const [blockMenu, setBlockMenu] = useState<{ x: number; y: number } | null>(null);
+  const [note, setNote] = useState<{ text: string; warn: boolean } | null>(null); // başlıkta kısa görünür bildirim (komut çıktısı kopyalandı/kaydedildi, sır uyarısı)
   const [input, setInput] = useState('');
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [ptyOk, setPtyOk] = useState<boolean | null>(null); // null: henüz denetlenmedi
@@ -190,7 +196,19 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   }, []);
 
   const active = sessions.find((s) => s.id === activeId) ?? null;
-  const pair = split && activeId && split.includes(activeId) ? split : null; // etkin oturum çiftteyse ikisi birlikte görünür
+  const pair = layout && activeId && layout.ids.includes(activeId) ? layout : null; // etkin oturum düzendeyse hepsi birlikte görünür
+  const layoutRef = useRef(layout); layoutRef.current = layout;
+  const sizeStore = useRef<SizeStore | null>(null);
+  const store = () => (sizeStore.current ??= loadStore());
+  const rects = useMemo(() => (pair ? paneRects(pair) : null), [pair]);
+  const noteTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(noteTimer.current), []);
+  const flash = useCallback((text: string, warn = false) => {
+    announce(text);
+    setNote({ text, warn });
+    window.clearTimeout(noteTimer.current);
+    noteTimer.current = window.setTimeout(() => setNote(null), warn ? 9000 : 4500);
+  }, []);
   const patch = useCallback((id: string, fn: (s: Session) => Session) => {
     setSessions((prev) => prev.map((s) => (s.id === id ? fn(s) : s)));
   }, []);
@@ -349,7 +367,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
       const kind = sessionsRef.current.find((x) => x.id === id)?.kind;
       if (kind === 'pty') { await api?.pty?.stop(id); dropPty(id); ptyHandles.current.delete(id); } else await api?.termStop(id);
       history.current.delete(id);
-      setSplit((p) => (p && p.includes(id) ? null : p)); // eşlerden biri kapanınca bölme kalkar, diğeri tam alana döner
+      setLayout((p) => (p && p.ids.includes(id) ? removePane(p, id) : p)); // bölmeden biri kapanınca kalanlar boşluğu doldurur; tek kalan tam alana döner
       setSessions((prev) => {
         const next = prev.filter((s) => s.id !== id);
         setActiveId((cur) => (cur === id ? next[next.length - 1]?.id ?? null : cur));
@@ -451,13 +469,52 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
     if (!window.getSelection()?.toString()) inputRef.current?.focus();
   };
 
-  /** Etkin terminalin çıktısını düz metin dosyası olarak dışa aktarır (kaydetme penceresi açılır). */
-  const saveActive = () => {
+  /** Etkin terminalin çıktısını düz metin dosyası olarak dışa aktarır (kayıt penceresini ana süreç açar). */
+  const saveActive = async () => {
     if (!active) return;
     const text = active.kind === 'pty' ? ptyHandles.current.get(active.id)?.getText() ?? '' : pipeOutputToText(active.output);
     if (!text.trim()) { announce(t('wfTermSaveEmpty')); return; }
-    downloadText(exportFileName(active.shell, new Date()), text + '\n');
-    announce(t('wfTermSaved').replace('{n}', String(countLines(text))));
+    const r = await saveTextFile(exportFileName(active.shell, new Date()), text + '\n');
+    if (r === 'saved') { const w = looksSensitive(text); flash(t('wfTermSaved').replace('{n}', String(countLines(text))) + (w ? ` ${t('tbSecretWarn')}` : ''), w); }
+    else if (r === 'failed') flash(t('tbSaveFail'), true);
+  };
+
+  /** Tek komutun çıktısını (komut işaretçilerinden) panoya kopyalar ya da dosyaya kaydeder. Olası parola/anahtar varsa kısa uyarı verilir. */
+  const blockOut = async (which: 'last' | 'view', mode: 'copy' | 'save') => {
+    if (!active || active.kind !== 'pty') return;
+    const text = ptyHandles.current.get(active.id)?.getCommandOutput(which);
+    if (text === null || text === undefined) { flash(t('tbNone')); return; }
+    if (!text.trim()) { flash(t('tbEmpty')); return; }
+    const n = String(countLines(text));
+    const warn = looksSensitive(text);
+    const tail = warn ? ` ${t('tbSecretWarn')}` : '';
+    if (mode === 'copy') {
+      try { await navigator.clipboard.writeText(text); flash(t('tbCopied').replace('{n}', n) + tail, warn); } catch { flash(t('tbCopyFail'), true); }
+      return;
+    }
+    const r = await saveTextFile(exportFileName(active.shell, new Date(), 'output'), text + '\n');
+    if (r === 'saved') flash(t('tbSaved').replace('{n}', n) + tail, warn);
+    else if (r === 'failed') flash(t('tbSaveFail'), true);
+  };
+
+  // ---- Bölme: tek yönde 2-4 terminal; yeni terminal etkin bölmenin yanına eklenir ----
+  const splitWith = (dir: PaneDir) => {
+    if (!active || active.kind !== 'pty' || !canAddPane(pair, sessions.length)) return;
+    const base = active.id;
+    void createSession(active.shell, 'pty').then((nid) => {
+      if (!nid) return;
+      const cur = layoutRef.current && layoutRef.current.ids.includes(base) ? layoutRef.current : null;
+      const next = addPane(cur, base, nid, cur ? cur.dir : dir, store());
+      setLayout(next);
+      if (next) announce(t('tmSplitDone').replace('{n}', String(next.ids.length)));
+    });
+  };
+  const applySizes = (next: PaneLayout) => { setLayout(next); sizeStore.current = rememberSizes(store(), next); saveStore(sizeStore.current); };
+  const flipSplit = () => {
+    if (!pair) return;
+    const dir: PaneDir = pair.dir === 'row' ? 'col' : 'row';
+    setLayout(setDir(pair, dir, store()));
+    announce(t('tmFlipped').replace('{dir}', t(dir === 'row' ? 'tmSplitRight' : 'tmSplitDown')));
   };
   const clearActive = () => (tab === 'log' ? onClear() : tab === 'debug' ? clearDebugConsole() : tab === 'tests' ? setTestClear((n) => n + 1) : active?.kind === 'pty' ? ptyHandles.current.get(active.id)?.clear() : active && patch(active.id, (s) => ({ ...s, output: '' })));
 
@@ -514,6 +571,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
           )}
           {tabs.map(tabBtn)}
         </div>
+        {note && tab === 'terminal' && <span title={note.text} className={`min-w-0 flex-1 truncate text-[11.5px] text-end animate-fade-in ${note.warn ? 'text-amber-300' : 'text-zinc-400'}`}>{note.text}</span>}
         <div className="flex items-center gap-0.5">
           {tab === 'terminal' && hasShell && (
             <div className="flex items-center rounded-md bg-(--hover-overlay) me-1 animate-fade-in">
@@ -543,9 +601,16 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
             </div>
           )}
           {tab === 'terminal' && active && (
-            <button onClick={saveActive} title={t('wfTermSave')} aria-label={t('wfTermSave')} className="icon-btn">
+            <button onClick={() => void saveActive()} title={t('wfTermSave')} aria-label={t('wfTermSave')} className="icon-btn">
               <Download size={14} />
             </button>
+          )}
+          {tab === 'terminal' && active && (
+            <button
+              onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setBlockMenu({ x: r.left - 200, y: r.bottom + 4 }); }}
+              title={t('tbMenu')} aria-label={t('tbMenu')} aria-haspopup="menu" aria-expanded={!!blockMenu} data-term-block
+              className="icon-btn"
+            ><ClipboardCopy size={14} /></button>
           )}
           {(tab === 'log' || tab === 'debug' || tab === 'tests' || (tab === 'terminal' && active)) && (
             <button onClick={clearActive} title={`${t('termClear')} (Ctrl+L)`} aria-label={t('termClear')} className="icon-btn">
@@ -554,10 +619,9 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
           )}
           {tab === 'terminal' && active?.kind === 'pty' && (
             <button
-              onClick={() => { if (pair) { setSplit(null); announce(t('oiSplitOff')); } else void createSession(active.shell, 'pty').then((nid) => { if (nid) { setSplit([active.id, nid]); announce(t('oiSplitOn')); } }); }}
-              disabled={!pair && (!cwd || sessions.length >= 12)}
-              title={pair ? t('oiUnsplit') : sessions.length >= 12 ? t('oiSplitMax') : t('oiSplit')} aria-label={pair ? t('oiUnsplit') : t('oiSplit')} aria-pressed={!!pair} data-term-split
-              className={`icon-btn disabled:opacity-40 ${pair ? 'text-indigo-300' : ''}`}
+              onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setSplitMenu({ x: r.left - 140, y: r.bottom + 4 }); }}
+              title={t('tmSplitMenu')} aria-label={t('tmSplitMenu')} aria-haspopup="menu" aria-expanded={!!splitMenu} aria-pressed={!!pair} data-term-split
+              className={`icon-btn ${pair ? 'text-indigo-300' : ''}`}
             ><Columns2 size={14} /></button>
           )}
           {tab === 'terminal' && active && (
@@ -601,9 +665,10 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
                 id={x.id}
                 cwd={x.cwd}
                 active={tab === 'terminal' && x.id === activeId}
-                shown={tab === 'terminal' && (x.id === activeId || (!!pair && pair.includes(x.id)))}
-                pane={pair && pair.includes(x.id) ? (x.id === pair[0] ? 'start' : 'end') : 'full'}
-                onFocusPane={(pid) => { if (pair?.includes(pid)) setActiveId(pid); }}
+                shown={tab === 'terminal' && (x.id === activeId || (!!pair && pair.ids.includes(x.id)))}
+                rect={rects?.[x.id] ?? null}
+                label={pair && pair.ids.includes(x.id) ? t('tmPaneN').replace('{n}', String(pair.ids.indexOf(x.id) + 1)).replace('{total}', String(pair.ids.length)) : undefined}
+                onFocusPane={(pid) => { if (pair?.ids.includes(pid)) setActiveId(pid); }}
                 fontSize={fontSize}
                 lineHeight={lineHeight}
                 cursor={cursor === 'bar' ? 'bar' : cursor === 'underline' ? 'underline' : 'block'}
@@ -612,6 +677,9 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
               />
             </Suspense>
           ))}
+          {tab === 'terminal' && pair && (
+            <TerminalDividers layout={pair} onResize={(i, d) => applySizes(resizeAt(pair, i, d))} onEqualize={() => applySizes(equalize(pair))} />
+          )}
           {/* Gerçek terminal başlatılamadıysa (ör. Git Bash yok) nedeni göster: PTY'de başka çıktı olmaz */}
           {tab === 'terminal' && active?.kind === 'pty' && active.failed && (
             <div role="alert" className="absolute inset-x-3 top-3 z-10 flex items-start gap-2 rounded-lg px-3 py-2 bg-rose-500/10 text-rose-300 font-sans text-[12px] animate-fade-in">
@@ -736,6 +804,45 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
           </div>
         )}
       </div>
+
+      {splitMenu && (
+        <PopupMenu
+          x={splitMenu.x}
+          y={splitMenu.y}
+          onClose={() => setSplitMenu(null)}
+          items={[
+            ...(pair
+              ? [
+                  { label: t('tmAddPane'), icon: <Columns2 size={13} />, disabled: !canAddPane(pair, sessions.length) || !cwd, hint: pair.ids.length >= MAX_PANES ? t('tmMaxPanes') : sessions.length >= 12 ? t('oiSplitMax') : undefined, onClick: () => splitWith(pair.dir) },
+                  { label: t('tmFlip'), icon: <Columns2 size={13} />, onClick: flipSplit },
+                  { label: t('tmEqualize'), icon: <Columns2 size={13} />, onClick: () => applySizes(equalize(pair)) },
+                  { separator: true as const },
+                  { label: t('oiUnsplit'), icon: <X size={13} />, onClick: () => { setLayout(null); announce(t('oiSplitOff')); } }
+                ]
+              : [
+                  { label: t('tmSplitRight'), icon: <Columns2 size={13} />, disabled: !canAddPane(null, sessions.length) || !cwd, hint: sessions.length >= 12 ? t('oiSplitMax') : undefined, onClick: () => splitWith('row') },
+                  { label: t('tmSplitDown'), icon: <Rows2 size={13} />, disabled: !canAddPane(null, sessions.length) || !cwd, hint: sessions.length >= 12 ? t('oiSplitMax') : undefined, onClick: () => splitWith('col') }
+                ])
+          ]}
+        />
+      )}
+
+      {blockMenu && (
+        <PopupMenu
+          x={blockMenu.x}
+          y={blockMenu.y}
+          onClose={() => setBlockMenu(null)}
+          items={(['last', 'view'] as const).flatMap((w) =>
+            (['copy', 'save'] as const).map((m) => ({
+              label: t(w === 'last' ? (m === 'copy' ? 'tbCopyLast' : 'tbSaveLast') : (m === 'copy' ? 'tbCopyView' : 'tbSaveView')),
+              icon: m === 'copy' ? <ClipboardCopy size={13} /> : <Download size={13} />,
+              disabled: active?.kind !== 'pty',
+              hint: active?.kind !== 'pty' ? t('tbClassicOnly') : undefined,
+              onClick: () => void blockOut(w, m)
+            }))
+          )}
+        />
+      )}
 
       {menu && (
         <PopupMenu

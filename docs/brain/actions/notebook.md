@@ -39,7 +39,7 @@ Hücre başına: **çıktıyı temizle** (`clearCellOutputs`; yalnız o hücreni
 - **Denetleyen testler:** `notebook.test.cjs`
 - **İzlediği kod:** `electron/dev/notebook-kernel.cjs`, `src/services/notebook.ts`, `src/components/NotebookView.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[debugging]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — Notebook (.ipynb) Jupyter gerektirmeyen yerel çekirdek|17.12.2026 — Notebook (.ipynb): Jupyter gerektirmeyen y…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Terminal üçüncü tur tek komutun çıktısı (kopyala/kaydet, ana süreçte kayıt penceresi), 2-4 terminalli bölme (yan yana/alt alta, sürüklenen ayırıcı), hücre bazlı konumlar|23.12.2026 — Terminal üçüncü tur: tek komutun çıktısı (…]] · [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — Notebook (.ipynb) Jupyter gerektirmeyen yerel çekirdek|17.12.2026 — Notebook (.ipynb): Jupyter gerektirmeyen y…]]
 - **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

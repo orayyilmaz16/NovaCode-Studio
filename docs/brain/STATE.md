@@ -74,7 +74,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 519 |
-| `electron-preload.cjs` | 453 |
+| `electron-preload.cjs` | 454 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -120,7 +120,7 @@
 | `electron/security/secrets.cjs` | 66 |
 | `electron/security/trust.cjs` | 178 |
 | `electron/terminal/ports.cjs` | 129 |
-| `electron/terminal/pty.cjs` | 237 |
+| `electron/terminal/pty.cjs` | 260 |
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/ext-sandbox.cjs` | 375 |
 | `electron/workspace/ext.cjs` | 341 |
@@ -142,7 +142,7 @@
 |---|---|
 | `src/App.tsx` | 2029 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 894 |
+| `src/types.ts` | 896 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -225,7 +225,7 @@
 | `src/components/Preview.tsx` | 389 |
 | `src/components/ProblemsPanel.tsx` | 87 |
 | `src/components/PromptLibrary.tsx` | 120 |
-| `src/components/PtyView.tsx` | 207 |
+| `src/components/PtyView.tsx` | 217 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 323 |
 | `src/components/RemoteMenu.tsx` | 162 |
@@ -242,7 +242,8 @@
 | `src/components/StatusIndent.tsx` | 48 |
 | `src/components/TabContextMenu.tsx` | 57 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 765 |
+| `src/components/Terminal.tsx` | 872 |
+| `src/components/TerminalDividers.tsx` | 89 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
 | `src/components/TestPanel.tsx` | 223 |
 | `src/components/ThinkingMenu.tsx` | 148 |
@@ -372,9 +373,12 @@
 | `src/services/tabMenu.ts` | 27 |
 | `src/services/tasks.ts` | 135 |
 | `src/services/terminalBridge.ts` | 54 |
-| `src/services/terminalExport.ts` | 49 |
+| `src/services/terminalBuffer.ts` | 101 |
+| `src/services/terminalExport.ts` | 83 |
+| `src/services/terminalLayout.ts` | 114 |
+| `src/services/terminalLinks.ts` | 47 |
 | `src/services/terminalMenu.ts` | 100 |
-| `src/services/terminalSearch.ts` | 73 |
+| `src/services/terminalSearch.ts` | 125 |
 | `src/services/terminalText.ts` | 164 |
 | `src/services/testParse.ts` | 154 |
 | `src/services/testRunStore.ts` | 106 |
@@ -416,7 +420,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 990 |
+| `src/i18n/uiText.ts` | 991 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -444,6 +448,7 @@
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 603 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
+| `src/i18n/uiTextTerm.ts` | 84 |
 | `src/i18n/uiTextTheme.ts` | 1475 |
 | `src/i18n/uiTextWorkflow.ts` | 42 |
 
@@ -684,8 +689,10 @@
 | `scripts/tests/template-fresh.test.cjs` | 27 |
 | `scripts/tests/templates.test.cjs` | 91 |
 | `scripts/tests/term.test.cjs` | 74 |
+| `scripts/tests/terminal-blocks.test.cjs` | 288 |
+| `scripts/tests/terminal-layout.test.cjs` | 114 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
-| `scripts/tests/terminal-wrap-split.test.cjs` | 58 |
+| `scripts/tests/terminal-wrap-split.test.cjs` | 59 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 132 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |
@@ -735,7 +742,7 @@
 | nb | `nb:restart`, `nb:run`, `nb:status`, `nb:stop` |
 | ports | `ports:kill`, `ports:list` |
 | preview | `preview:drop`, `preview:put` |
-| pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:start`, `pty:stop`, `pty:write` |
+| pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:saveText`, `pty:start`, `pty:stop`, `pty:write` |
 | search | `search:cancel`, `search:files`, `search:replace`, `search:smart`, `search:text` |
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
 | snippets | `snippets:load`, `snippets:read`, `snippets:save` |

@@ -564,6 +564,8 @@ export interface ElectronBridge {
     write: (id: string, data: string) => Promise<{ success: boolean }>;
     resize: (id: string, cols: number, rows: number) => Promise<{ success: boolean }>;
     stop: (id: string) => Promise<{ success: boolean }>;
+    /** Metni düz dosyaya kaydeder: kayıt penceresini ana süreç açar, yalnız kullanıcının seçtiği yola yazar (en çok 16 MB). */
+    saveText: (text: string, name: string) => Promise<{ ok: true; bytes: number } | { ok: false; error: 'invalid' | 'cancelled' | 'write' }>;
     onData: (cb: (m: { id: string; data: string }) => void) => () => void;
     onExit: (cb: (m: { id: string; code: number | null }) => void) => () => void;
   };

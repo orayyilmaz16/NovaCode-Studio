@@ -23,6 +23,9 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-185822-terminal-genis-karakter-baglanti-14b3|fix · Terminal bağlantıları ve seçim]] → [[terminal]] · [[search-palette]]
+- [[20261223-185820-terminal-bolme-duzeni-ad87|feat · Terminal bölme düzeni]] → [[terminal]] · [[explorer]]
+- [[20261223-185819-terminal-komut-ciktisi-5d08|feat · Terminal komut çıktısı]] → [[terminal]]
 - [[20261223-181611-eklenti-kod-degisimi-0ed7|improve · Eklenti kodu değişirse durur]] → [[extensions]]
 - [[20261223-181607-terminal-bolme-sarma-acd1|feat · Terminali yan yana böl]] → [[terminal]] · [[search-palette]]
 - [[20261223-181605-kapsam-akilli-ssh-5f53|improve · Arama kapsamı her kipte]] → [[remote-ssh]] · [[search-palette]]
