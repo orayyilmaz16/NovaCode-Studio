@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **258** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **268** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -43,7 +43,7 @@
 		{
 			"id": "ipc-1",
 			"type": "text",
-			"text": "## electron/workspace (52 kanal)\n\nÖnekler: `fs` 14 · `ext` 6 · `extsb` 6 · `history` 5\n\nİzleyen aksiyonlar: [[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]]",
+			"text": "## electron/workspace (55 kanal)\n\nÖnekler: `fs` 14 · `extsb` 8 · `ext` 6 · `history` 5\n\nİzleyen aksiyonlar: [[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]]",
 			"x": 660,
 			"y": 188,
 			"width": 420,
@@ -83,7 +83,7 @@
 		{
 			"id": "ipc-5",
 			"type": "text",
-			"text": "## electron/dev (22 kanal)\n\nÖnekler: `dbg` 11 · `lsp` 4 · `nb` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[http-client]] · [[notebook]]",
+			"text": "## electron/dev (23 kanal)\n\nÖnekler: `dbg` 11 · `nb` 5 · `lsp` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[http-client]] · [[notebook]]",
 			"x": 660,
 			"y": 1036,
 			"width": 420,
@@ -93,7 +93,7 @@
 		{
 			"id": "ipc-6",
 			"type": "text",
-			"text": "## electron/remote (15 kanal)\n\nÖnekler: `ssh` 15\n\nİzleyen aksiyonlar: [[remote-ssh]]",
+			"text": "## electron/remote (19 kanal)\n\nÖnekler: `ssh` 19\n\nİzleyen aksiyonlar: [[remote-ssh]]",
 			"x": 660,
 			"y": 1248,
 			"width": 420,
