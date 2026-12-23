@@ -80,6 +80,9 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 ## Toplu yeniden adlandırma denetimi (23.12.2026)
 `e2e-live` gezgin senaryosu çoklu seçimden iletişim kutusunu açar, deseni yazar, canlı önizlemeyi doğrular ve gerçek diskte `toplu-1/2/3.txt` oluştuğunu, içeriklerin korunduğunu sınar (iki ardışık koşu temiz).
 
+## e2e seçici dersi: sayfada hep var olan canlı bölgeler (23.12.2026)
+`HelpLayer` iki görünmez ekran okuyucu bölgesi (`role=status`, `aria-live`) tüm sayfada tutar. Testlerde `document.querySelector('[role=status]')` ya da `[aria-live=polite].sr-only` ilk eşleşeni alır ve yanlış öğeyi bulur: seçiciyi bileşene (`[role=dialog] [role=status]`) daralt ya da tüm eşleşenlerde `some` kullan. Canlı bölgeye `role=alert` VERME: boş bile olsa `smoke:ui` onu ErrorBoundary sayar (bölge `role=status` + `aria-live=assertive` kullanır).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

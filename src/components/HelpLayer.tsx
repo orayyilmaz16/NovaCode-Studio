@@ -12,7 +12,7 @@ const KeybindingsEditor = lazy(() => import('./KeybindingsEditor').then((m) => (
 // Duyurular: etkin sekme değişince ve kaydedilince; saf karar mantığı services/announcer.ts'te. Kural: docs/brain/actions/shortcuts.md
 const LiveRegion: React.FC<{ p: 'polite' | 'assertive' }> = ({ p }) => {
   const live = useSyncExternalStore(subscribeLive, () => getLive(p), () => getLive(p));
-  return <div className="sr-only" aria-live={p} aria-atomic="true" role={p === 'assertive' ? 'alert' : 'status'}>{live.text}</div>;
+  return <div className="sr-only" aria-live={p} aria-atomic="true" role="status">{live.text}</div>;
 };
 
 export const HelpLayer: React.FC<{ openFiles: FileItem[]; activeFileId: string | null }> = ({ openFiles, activeFileId }) => {

@@ -221,10 +221,8 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'splitDown', label: t('cmdSplitDown'), shortcut: 'Ctrl+Alt+\\', run: L.splitDown },
   { id: 'focusOtherGroup', label: t('cmdFocusOtherGroup'), run: L.focusOtherGroup },
   { id: 'closeSplit', label: t('cmdCloseSplit'), run: L.closeSplitView },
+  { id: 'shortcutSheet', label: t('shOpen'), shortcut: formatCombo(getBindings().shortcutSheet ?? null) || undefined, run: openShortcutSheet },
   { id: 'keybindings', label: t('kbOpen'), run: L.openKeybindings },
   ...editorToolCommands()
-
-  { id: 'shortcutSheet', label: t('shOpen'), shortcut: formatCombo(getBindings().shortcutSheet ?? null) || undefined, run: openShortcutSheet },
-  { id: 'keybindings', label: t('kbOpen'), run: L.openKeybindings }
   ];
 }

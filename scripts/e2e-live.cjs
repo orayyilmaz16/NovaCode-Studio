@@ -315,7 +315,7 @@ async function explorerClipboard() {
     const sel = await app.call(`function (p1, p2, p3) { const g = (p) => document.querySelector('[role=treeitem][title="' + p.replace(/\\\\/g, '\\\\\\\\') + '"]'); return [p1, p2, p3].map((p) => g(p) && g(p).getAttribute('aria-selected')).join(','); }`, at('f1.txt'), at('f2.txt'), at('f3.txt'));
     ok(sel === 'true,true,true', 'Shift+tık f1–f3 aralığını seçti (aria-selected)', sel);
     ok(await app.call(`function () { const t = document.querySelector('[role=tree]'); return !!t && t.getAttribute('aria-multiselectable') === 'true'; }`), 'ağaç aria-multiselectable işaretli');
-    ok(await app.call(`function () { const l = document.querySelector('[aria-live=polite].sr-only'); return !!l && /3/.test(l.textContent || ''); }`), 'seçim sayısı ekran okuyucuya duyurulur (canlı bölge)');
+    ok(await app.call(`function () { return [...document.querySelectorAll('[aria-live=polite].sr-only')].some((l) => /3/.test(l.textContent || '')); }`), 'seçim sayısı ekran okuyucuya duyurulur (canlı bölge)');
 
     // Toplu yeniden adlandırma: seçili f1–f3 → toplu-1.txt … (iletişim kutusu, canlı önizleme, diske uygulanır)
     ok(await rightClickPick('f1.txt', 'Toplu yeniden adlandır…'), 'menüden Toplu yeniden adlandır seçildi');
@@ -372,7 +372,7 @@ async function snippets() {
   const goodTxt = '{"Log":{"prefix":"clg","body":["console.log($1);","$0"],"description":"d","language":"js"}}';
   fs.writeFileSync(good, goodTxt); fs.writeFileSync(bad, 'bu json degil'); fs.writeFileSync(big, '{"a":"' + 'x'.repeat(300 * 1024) + '"}');
   const app = await launch();
-  const status = () => app.ev(`(document.querySelector('[role=status]')||{}).innerText||''`);
+  const status = () => app.ev(`(document.querySelector('[role=dialog] [role=status]')||{}).innerText||''`);
   const area = () => app.ev(`(document.querySelector('textarea[data-autofocus]')||{}).value||''`);
   const upload = async (file) => {
     const doc = await app.send('DOM.getDocument', { depth: 1 });

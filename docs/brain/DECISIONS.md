@@ -6,27 +6,19 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
 - [[explorer]] (5): [[DECISIONS#23.12.2026 — Aksiyon notları büyüyünce tarihli bölümler `details/`e taşınır; ilişkiler `reads` ile kurulur|23.12.2026 — Aksiyon notları büyüyünce tarihli …]] · [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] …(+2)
-- [[obsidian]] (5): [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]] · [[DECISIONS#22.12.2026 — Grafik görünümü bir kerelik okunabilirlik tohumu|22.12.2026 — Grafik görünümü: bir kerelik okuna…]] · [[DECISIONS#21.12.2026 — Formüllü Obsidian Base eklenmedi|21.12.2026 — Formüllü Obsidian Base eklenmedi]] …(+2)
+- [[obsidian]] (4): [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]] · [[DECISIONS#22.12.2026 — Grafik görünümü bir kerelik okunabilirlik tohumu|22.12.2026 — Grafik görünümü: bir kerelik okuna…]] · [[DECISIONS#21.12.2026 — Formüllü Obsidian Base eklenmedi|21.12.2026 — Formüllü Obsidian Base eklenmedi]] …(+1)
 - [[docs/brain/actions/ai-assistant|ai-assistant]] (3): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]] · [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]] · [[DECISIONS#21.12.2026 — Agent hook'ları watches'a dayanır; src kapsamı zorunlu|21.12.2026 — Agent hook'ları watches'a dayanır;…]]
 - [[agent-board]] (2): [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] · [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]]
 - [[docs/brain/actions/audit|audit]] (2): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#22.12.2026 — e2e live Kaynak Denetimi senaryosu yapılmadı|22.12.2026 — e2e:live: Kaynak Denetimi senaryos…]]
+- [[brain-maintenance]] (2): [[DECISIONS#23.12.2026 — Editör sekme bağlam menüsü, girinti menüsü, satır/metin komutları (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Editör: sekme bağlam menüsü, girin…]] · [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]]
 - [[extensions]] (2): [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygul…]] · [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yal…]]
 - [[preview]] (2): [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygul…]] · [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yal…]]
-
-- [[brain-maintenance]] (2): [[DECISIONS#23.12.2026 — Editör sekme bağlam menüsü, girinti menüsü, satır/metin komutları (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Editör: sekme bağlam menüsü, girin…]] · [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]]
-
-- [[qa-agile]] (2): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]]
-- [[settings]] (2): [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygul…]] · [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]]
-
-- [[qa-agile]] (2): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]]
-- [[templates]] (2): [[DECISIONS#23.12.2026 — Git/terminal dal karşılaştırma, commit türü/şablonu, terminalde arama (veri cihazdan çıkmaz)|23.12.2026 — Git/terminal: dal karşılaştırma, c…]] · [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]]
-- [[testing]] (2): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
 - [[devcontainer]] (1): [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]]
-
-- [[extensions]] (1): [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yal…]]
 - [[git-github]] (1): [[DECISIONS#23.12.2026 — Git/terminal dal karşılaştırma, commit türü/şablonu, terminalde arama (veri cihazdan çıkmaz)|23.12.2026 — Git/terminal: dal karşılaştırma, c…]]
 - [[i18n]] (1): [[DECISIONS#23.12.2026 — i18n dil başına parçalama derleme zamanı dönüştürücüsü, kaynak biçimi aynı|23.12.2026 — i18n dil başına parçalama: derleme…]]
 - [[mcp]] (1): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]]
+- [[qa-agile]] (1): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]]
+- [[search-palette]] (1): [[DECISIONS#23.12.2026 — Gezinti arama dosya kapsamı, palette dosya satır, son klasörleri unutma|23.12.2026 — Gezinti: arama dosya kapsamı, pale…]]
 <!-- vault:topics:end -->
 
 ## 23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `nova-ext:` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI
@@ -130,27 +122,8 @@ Bkz: [[actions/search-palette|search-palette]] · [[actions/doc-sync|doc-sync]] 
 
 Bkz: [[actions/doc-sync|doc-sync]] · [[actions/obsidian|obsidian]] · [[ONBOARDING]] · test: `docsync.test.cjs`, `watch-coverage.test.cjs`
 
-## 20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri
-- Tuval okunurluğu tahminle değil gerçek Obsidian'da ölçülür (`obsidian:live`, yalıtılmış profil, geçici kopya); `nodeHeight` bu ölçümle kalibre. Tek tuval yerine amaca göre beş tuval: harita, kod, akış, sürüm, güvenlik; üçü kod içinde tanımlı ve üretilir. CI'a eklenmedi: Obsidian'a ve ekrana bağlı, yalnız yerel araç.
-
-Bkz: [[actions/obsidian|obsidian]] · [[MIMARI]] · test: `canvas.test.cjs`, `vault.test.cjs`
-
-## 20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar
-- Kod ↔ aksiyon bağı görünür ve zorunlu oldu: `KOD.canvas` (üretilen), `watch-coverage.test.cjs` (her `electron/` modülü izlenir; 12 boşluk kapatıldı), rehber notlar `MIMARI` ve `SOZLUK`. Sayı/liste içeren bilgi rehbere yazılmaz, üretilen nota bağlanır (bayatlamasın). Büyüyen `performance`/`testing` tarihli bölümleri ayrıntı notlarına taşındı.
-
-Bkz: [[actions/obsidian|obsidian]] · [[MIMARI]] · [[SOZLUK]] · test: `watch-coverage.test.cjs`, `vault.test.cjs`
-
-## 20.12.2026 — Ana pencere en küçük boyutu 640×480
-
-Karar: `minWidth` 980→640, `minHeight` 660→480. Neden: 1920 px ekranın yarısı 960 px; 980 alt sınırı Windows pencere bölmede komşuya taşıyordu. Sonuç: yalnız pencere boyutu; güvenlik/KVKK etkisi yok, 760 px altında kenar çubuğu zaten kendiliğinden gizlenir.
-
-## 18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar
-- Kabul listeleri 180 günde yeniden incelenir (bilgi satırı, CI'yı kırmaz). Şablon aralıkları haftalık doğrulanır. Ajan panosu geçmişi diske yazılmaz (kişisel veri deposu açar), okuma kilidi yok. Dockerfile/compose yalnız tasarım taslağı olarak belgelendi; kod yok.
-
-Bkz: [[actions/audit|audit]] · [[actions/templates|templates]] · [[actions/agent-board|agent-board]] · [[actions/devcontainer|devcontainer]]
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (130) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (134) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

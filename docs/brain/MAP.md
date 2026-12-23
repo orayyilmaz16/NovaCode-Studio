@@ -10,7 +10,7 @@ type: harita
 - **Başla:** [[BRAIN]] · [[PROJECT]] · [[DECISIONS]] · [[BACKLOG]]
 - **Üretilen:** [[STATE]] · [[LOG]] · [[docs/brain/AUDIT|AUDIT]] · [[VERSIONS]] · [[DOCKER]]
 - **Anlamak için:** [[MIMARI]] · [[SOZLUK]] · [[ONBOARDING]]
-- **Aksiyonlar:** 45 oyun kitabı, liste [[BRAIN]] içinde; kod → aksiyon: [[KOD-HARITASI]]; sürüm → aksiyon: [[SURUM-HARITASI]]
+- **Aksiyonlar:** 46 oyun kitabı, liste [[BRAIN]] içinde; kod → aksiyon: [[KOD-HARITASI]]; sürüm → aksiyon: [[SURUM-HARITASI]]
 - **Kalite (QA):** [[CHARTERS]] · [[QA]] · [[SMOKE]] · [[SPRINTS]]
 
 ## Kök belgeler
@@ -18,7 +18,7 @@ type: harita
 
 ## Kullanıcı belgeleri (wiki)
 - **Türkçe:** [[Home]] · [[Kurulum]] · [[Yerel-Yapay-Zeka]] · [[Editor-ve-Gezgin]] · [[Terminal-ve-Calistirma]] · [[Git-ve-GitHub]] · [[Yapay-Zeka-Asistani]] · [[Kisayollar]] · [[Gizlilik-ve-Guvenlik]] · [[SSS]]
-- **English:** [[Home-EN]] · [[Installation]] · [[Local-AI]] · [[Editor-and-Explorer]] · [[Terminal-and-Run]] · [[Git-and-GitHub]] · [[docs/wiki/AI-Assistant|AI-Assistant]] · [[Shortcuts]] · [[Privacy-and-Security]] · [[FAQ]]
+- **English:** [[Home-EN]] · [[Installation]] · [[Local-AI]] · [[Editor-and-Explorer]] · [[Terminal-and-Run]] · [[Git-and-GitHub]] · [[docs/wiki/AI-Assistant|AI-Assistant]] · [[docs/wiki/Shortcuts|Shortcuts]] · [[Privacy-and-Security]] · [[FAQ]]
 - **Wiki çerçevesi:** [[_Sidebar]] · [[_Footer]]
 
 ## Sürüm ve devir
@@ -27,6 +27,10 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261223-164404-git-terminal-ekler-1efb|23.12.2026 · git-terminal-ekler]]: gerçek Electron'da elle denenmedi (menü odağı, xterm seçim/kaydırma, uzun dal adı düzeni); terminal bölme ve sarılmış satırda arama ayrı iş. → [[git-github]]
+- [[20261223-164225-yardim-erisilebilirlik-65bf|23.12.2026 · yardim-erisilebilirlik]]: gerçek Electron'da Ctrl+F1 (Monaco odaktayken), NVDA/Narrator ve Windows Yüksek Karşıtlık elle denenmeli. → [[docs/brain/actions/shortcuts|shortcuts]]
+- [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]]: gerçek Electron'da sağ tık menüsü konumu, girinti çevirme ve palette komutları elle denenmedi. → [[editor-tools]]
+- [[20261223-163954-gezinti-uc-ozellik-7b46|23.12.2026 · gezinti-uc-ozellik]]: kapsam Akıllı/AI ve SSH aramaya taşınmadı; Electron'da elle denenmedi. → [[search-palette]]
 - [[20261223-163127-eklenti-calisma-ortami-fac3|23.12.2026 · eklenti-calisma-ortami]]: sert bellek sınırı yok (yalnız zaman aşımı + ayrı işlem); çalışırken kod değişikliği canlı algılanmıyor; Open VSX VSIX'leri bu yola bağlı değil, imza altyapısı yok. → [[extensions]]
 - [[20261223-161749-beta-yml-kopya-2791|23.12.2026 · beta-yml-kopya]]: beta güncellemesinin gerçek istemcide (kararlı 1.35.0 → Ayarlar'dan beta kanalı) alınması denenmedi. → [[updates]]
 - [[20261223-150949-eklenti-sandbox-d5ae|23.12.2026 · eklenti-sandbox]]: nova-ext: protokolü + sandbox iframe + Worker uygulaması gerçek Electron'da doğrulanmalı (fetch/import/parent/top/while(true) denemeleri), ayar extSandbox varsayılan kapalı, 8 dil onay metinleri ve frame-src için dar … → [[extensions]]

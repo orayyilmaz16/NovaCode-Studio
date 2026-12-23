@@ -59,7 +59,7 @@ import { useWindowLayout } from './services/useWindowLayout';
 import { useBackgroundUpdates } from './services/useBackgroundUpdates';
 import { useFullscreenState, useDensityAttribute, useZenShortcuts, useLocalhostUrl, useEscClose } from './services/useShellListeners';
 import { useUsageTracking } from './services/useUsageTracking';
-import { HelpLayer } from './components/HelpLayer';
+import { HelpLayer } from './components/HelpLayer'; import { StatusIndent } from './components/StatusIndent';
 import { useMcpTip } from './components/McpActivity';
 import { ActivityBar } from './components/ActivityBar';
 import { buildAppMenus, buildPaletteCommands } from './services/appMenus';
@@ -119,7 +119,6 @@ import { LazyPanel } from './components/ErrorBoundary';
 import { UnsavedDialog, RestoreSessionDialog, AnalyticsConsentDialog, type UnsavedChoice } from './components/AppDialogs';
 import { track } from './services/analytics';
 import { timeAgo } from './services/timeAgo';
-import { StatusIndent } from './components/StatusIndent';
 import { StatusProblems, StatusCursor, StatusBlame, StatusEol, StatusCompletion, StatusLsp, StatusFormatter } from './components/StatusCursor';
 import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
@@ -1701,10 +1700,7 @@ export function App() {
             onOpenRemote={eLpRemote}
             onOpenGit={eLpGit}
             onOpenAI={eLpAI}
-            onOpenTerminal={eLpTerminal}
-            onOpenRecent={eLpRecent}
-            recentFolders={recentFolders}
-            onForgetRecent={(p) => void forgetRecentFolder(p).then(() => loadRecent(true))}
+            onOpenTerminal={eLpTerminal} onOpenRecent={eLpRecent} recentFolders={recentFolders} onForgetRecent={(p) => void forgetRecentFolder(p).then(() => loadRecent(true))}
             hasFolder={!!currentRootPath}
             onSmartAction={eLpHabit}
             githubLogin={auth.connected ? auth.profile?.login : null}
