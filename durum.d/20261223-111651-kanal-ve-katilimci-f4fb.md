@@ -1,0 +1,1 @@
+- 23.12.2026: updateChannel (allowPrerelease yalnız beta===true) + katılımcı göstergesi (collabPeers). Açık: beta ön sürüm yayın akışı (release.mjs/ci-cd) kurucu kararı bekliyor; bu yüzden beta bugün etkisiz. <!-- alan: updates -->

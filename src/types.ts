@@ -441,7 +441,7 @@ export interface ElectronBridge {
   };
   update: {
     state: () => Promise<UpdateState>;
-    check: (opts?: { autoDownload?: boolean }) => Promise<UpdateState>;
+    check: (opts?: { autoDownload?: boolean; beta?: boolean }) => Promise<UpdateState>;
     download: () => Promise<UpdateState>;
     install: () => Promise<{ success: boolean }>;
     releases: () => Promise<{ success: boolean; error?: string; releases: ReleaseInfo[] }>;

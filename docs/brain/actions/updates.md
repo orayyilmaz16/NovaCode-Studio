@@ -54,6 +54,9 @@ Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mant
 - **Sonuç:** doğrulandıysa `auto/deps-advisory-<tarih>` PR'ı + `ci-cd`/`security` elle tetikleme + auto-merge; çözülemezse tek issue "Bağımlılık açığı (otopilot): elle müdahale gerekli" (açık kalmayınca kapanır). `housekeeping` yalnız haftalık dalları (`auto/deps-2026-wNN`) kapatır.
 - Uçtan uca denendi (override kaldırıldı, 6 → 0, 122 test + build geçti, sonuç aynı). Test: `deps.test.cjs`. KVKK: yalnız paket adı/sürümü npm'e gider.
 
+## Güncelleme kanalı (23.12.2026)
+Ayarlar → Hakkında → **Güncelleme kanalı**: Kararlı (varsayılan) ya da Beta. `updateService.checkForUpdates` ayarı denetim anında okur ve `update:check`'e `beta: true|false` geçirir; ana süreç yalnız `beta === true` iken `autoUpdater.allowPrerelease` açar (sürüm düşürme hiçbir kanalda açılmaz). **Durum:** CI henüz ön sürüm (pre-release) üretmediği için beta seçmek bugün bir fark yaratmaz; bir `vX.Y.Z-beta.N` GitHub Release'i (pre-release işaretli) yayınlanınca devreye girer. Bu iş kurucu kararı gerektirir (beta etiket akışı `release.mjs` ve `ci-cd.yml`'de tasarlanmadı). KVKK: yeni veri yok; denetimde yine yalnız IP ve sürüm github.com'a gider. Test: `update.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -63,6 +66,7 @@ Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mant
 - **Ayrıntı notları:** [[updates-gecmis]]
 - **Denetleyen testler:** `update.test.cjs`, `whats-new.test.cjs`
 - **İzlediği kod:** `electron/app/update.cjs`, `src/components/UpdateDialog.tsx`, `src/services/updateService.ts`, `src/services/useBackgroundUpdates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261223-111651-kanal-ve-katilimci-f4fb|23.12.2026 · kanal-ve-katilimci]]: beta ön sürüm yayın akışı (release.mjs/ci-cd) kurucu kararı bekliyor; bu yüzden beta bugü…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-12#06.12.2026 — Sessiz yerinde güncelleme|06.12.2026 — Sessiz yerinde güncelleme]] · [[karar-2026-12#06.12.2026 — Güncelleme sonrası Yenilikler karşılaması|06.12.2026 — Güncelleme sonrası Yenilikler karşılaması]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]]
 - **Son sürümler (tahmini):** [[v1.33.0]] · [[v1.31.1]] · [[v1.29.1]]
 - **Harita:** [[MAP]]

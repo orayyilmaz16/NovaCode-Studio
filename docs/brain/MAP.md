@@ -27,6 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261223-111651-kanal-ve-katilimci-f4fb|23.12.2026 · kanal-ve-katilimci]]: beta ön sürüm yayın akışı (release.mjs/ci-cd) kurucu kararı bekliyor; bu yüzden beta bugün etkisiz. → [[updates]]
 - [[20261223-094531-git-satir-blame-2981|23.12.2026 · git-satir-blame]]: dosya geçmişi paneli (git:log -- dosya) ve stash önizlemesi. → [[git-github]]
 - [[20261222-155926-panel-eylemleri-kancasi-2820|22.12.2026 · panel-eylemleri-kancasi]]: kalan panel bayrakları ve dosya işlemleri (app-panel-boyutlari-prepush). → [[performance]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]]: App.tsx bölmesi sürüyor (açık/kapalı panel bayrakları, dosya işlemleri). → [[performance]]

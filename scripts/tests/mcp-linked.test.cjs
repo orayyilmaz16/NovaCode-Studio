@@ -46,6 +46,11 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(C.collabCursorCss(st({ 2: { user: { name: 'ok', c: -3 } } }), 0, 'G').includes(C.COLLAB_COLORS[((-3 % 8) + 8) % 8]), 'negatif renk sırası palet içinde kalır');
     ok(C.collabCursorCss(st({ 2: { user: { name: '' } } }), 0, 'Gu"est\\').includes('content:"Guest"'), 'misafir etiketinde tırnak ve ters bölü temizlenir');
     ok(C.collabCursorCss(new Map(), 0, 'G') === '', 'katılımcı yoksa CSS boş');
+    const peers = C.collabPeers(st({ 7: { user: { name: 'ben', c: 0 } }, 2: { user: { name: 'zeynep', c: 1 } }, 3: { user: { name: 'ali', c: 2 } }, 4: { user: { name: 'x";}' } }, 5: null }), 7, 'Misafir');
+    ok(peers.length === 4 && peers.every((p) => p.id !== 7), 'katılımcı listesi: kendimiz hariç herkes');
+    ok(peers.map((p) => p.name).join(',') === 'ali,Misafir,Misafir,zeynep', 'katılımcı listesi: ada göre sıralı, geçersiz ad "Misafir" olur (CSS ve arayüz güvenli)');
+    ok(peers.find((p) => p.name === 'zeynep').color === C.COLLAB_COLORS[1], 'katılımcı rengi imleç rengiyle aynı sabit paletten');
+    ok(C.collabPeers(new Map(), 0, 'G').length === 0 && C.collabPeers(st(Object.fromEntries(Array.from({ length: 80 }, (_, i) => [i + 10, { user: { name: 'u' + i } }]))), 0, 'G').length === 50, 'katılımcı listesi: boşsa boş, en çok 50');
     const protos = C.collabProtocols('tok', 'nova-ghauth.abc');
     ok(protos[0] === 'nova-sync' && protos.includes('nova-ghauth.abc') && protos.some((p) => p.startsWith('nova-auth.')), 'alt protokoller: ortak token ve GitHub kanıtı birlikte gider');
     ok(C.collabProtocols('')[0] === 'nova-sync' && C.collabProtocols('').length === 1, 'token ve kanıt yoksa yalnız nova-sync');

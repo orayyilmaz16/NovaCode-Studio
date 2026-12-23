@@ -80,6 +80,9 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **KVKK:** veri = kullanıcının kendi uzak sunucusundaki dosya içeriği; amaç = kullanıcının istediği arama; hukuki sebep = kullanıcı eylemi; saklama yok (yalnız bellek, eşleşen satır ≤200 karakter arayüze); 3. tarafa ve yurt dışına aktarım yok (kullanıcının zaten kurduğu SSH bağlantısı dışında yeni bağlantı yok).
 - **Test:** `ssh-search.test.cjs` (sahte SFTP), `ssh-sftp.test.cjs` (gerçek SSH/SFTP protokolü, ssh2 sunucusu: arama, symlink, NUL, node_modules). **Gerçek OpenSSH:** `npm run ssh:live` (`scripts/ssh-live.cjs`): Docker açıksa tek kullanımlık kapsayıcı (yalnız 127.0.0.1, rastgele parola, bitince silinir) üstünde bağlantı, parmak izi, okuma/yazma (posix-rename), arama, symlink kaçışı, ad değiştirme, silme sınanır; Docker kapalıysa 0 ile atlar. **21.12.2026 gerçek koşu (linuxserver/openssh-server, Docker 29.10.2): 19/19 geçti** (parola, anahtar dosyası, tanıtılmamış anahtarın reddi dahil). Betikteki tek düşüş betik hatasıydı (uzak silme bilerek `permanent: true` ister; artık hem onaysız reddi hem kalıcı silme sınanıyor). **Sınanmadı:** yalnız ssh-agent girişi (çalışan bir agent gerekir). Elle adımlar: [[details/elle-test-rehberi|elle-test-rehberi]].
 
+## Uzakta kopyala ve özellikler (23.12.2026)
+SSH çalışma alanında gezgin **Kopyala/Yapıştır/Çoğalt** ve **Özellikler** artık çalışır: `fs:copyItem` ve `fs:statItem` uzak yolları `electron/remote/ssh.cjs` `fs.copyItem/statItem`'e yönlendirir; `fs:statMany` (sıralama) uzakta en çok 1000 yolu sorar. Kopya: iki yol da aynı sunucuda ve etkin kökün içinde (`authorize`), var olan ezilmez, klasör kendi içine kopyalanamaz, **sembolik bağ kopyalanmaz** (`symlink`), en çok 2000 öğe ve 200 MB (`too-many`/`too-big`). **Geri al:** uzakta çöp kutusu yok ve sessiz kalıcı silme yapılmaz; bu yüzden uzak kopya/oluşturma Geri al yığınına yazılmaz (taşıma/yeniden adlandırma yazılır, uzakta da geri alınır). Zip, içeri aktar ve Zip'i çıkar uzakta kapalı (yerel disk işi). KVKK: veri aynı sunucu içinde kalır, istemciye ek aktarım yok. Test: `ssh-sftp.test.cjs` (kopya, klasör, çakışma, kendi içine, sembolik bağ, karışık hedef, özellikler, kök dışı).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -88,6 +91,7 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Denetleyen testler:** `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`
 - **İzlediği kod:** `scripts/ssh-live.cjs`, `electron/remote/`, `electron/workspace/wsl.cjs`, `src/components/RemoteDialog.tsx`, `src/components/RemoteMenu.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Son devir notları:** [[20261223-111410-uzak-kopya-ozellikler-16d0|23.12.2026 · uzak-kopya-ozellikler]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)|08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kur…]] · [[karar-2026-11#23.11.2026 (uzak çalışma alanı)|23.11.2026 (uzak çalışma alanı)]]
 - **Son sürümler (tahmini):** [[v1.33.1]] · [[v1.31.1]]
 - **Harita:** [[MAP]]

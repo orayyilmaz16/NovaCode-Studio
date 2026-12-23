@@ -21,6 +21,7 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - **Özellikler ve kopyalama:** sağ tık menüsünden Adı kopyala ve Özellikler (boyut, tarih, öğe sayısı); çoklu seçimde Yolları kopyala. Kısayollar: Alt+Enter Özellikler, Shift+Alt+C yolu kopyala (Ctrl ile göreli yol)
 - **Yer imleri listesi:** Git menüsü → Yer imleri… (ya da palette `*`): tüm dosyalardaki yer imlerini arar, seçince satıra gider
 - **Sıralama:** gezgin görünüm menüsünden son değiştirilene ya da boyuta göre sıralayabilirsin
+- **Uzak (SSH) çalışma alanı:** kopyala/yapıştır/çoğalt ve özellikler uzakta da çalışır (sembolik bağlar kopyalanmaz; uzakta kopya Geri al ile geri alınamaz, çünkü sunucuda çöp kutusu yok)
 - **Zip'le / Zip'i çıkar:** sağ tık ile seçili öğeleri aynı klasörde `.zip` yaparsın ya da bir `.zip`'i yanına klasör olarak açarsın. Var olanı ezmez; gizli dosyaları ve sembolik bağları arşive almaz; şüpheli arşivleri (klasör dışına yazmaya çalışan, bomba, şifreli) tümden reddeder; Geri al ile geri alınır
 - **İçeri aktar:** sağ tık → İçeri aktar… ile dosya/klasörleri yerel seçiciyle çalışma klasörüne kopyalarsın (var olanı ezmez, gizli dosyaları ve sembolik bağları almaz; Geri al ile geri alınır). Sürükle-bırak bilerek yok: güvenlik için kaynak yalnız seçiciden gelir
 - **Toplu yeniden adlandırma:** aynı klasörden birkaç öğe seçip sağ tık → Toplu yeniden adlandır; desen `{ad}`, `{ext}`, `{n}`, `{n:3}` (örn. `foto-{n:3}{ext}`), canlı önizleme gösterilir, çakışma varsa uygulanmaz

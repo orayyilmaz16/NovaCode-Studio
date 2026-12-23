@@ -536,8 +536,8 @@ function create(ctx) {
   // Üst düzey sembolik bağ kopyalanmaz; klasör içindeki bağlar olduğu gibi (içeriği değil bağın kendisi) kopyalanır, böylece çalışma klasörü dışı veri sızmaz.
   ipcMain.handle('fs:copyItem', async (_event, srcPath, destPath) => {
     try {
-      if (ctx.getSsh().isRemote(srcPath) || ctx.getSsh().isRemote(destPath)) return { success: false, error: 'Uzak sunucuda kopyalama desteklenmiyor.' };
       if (typeof srcPath !== 'string' || typeof destPath !== 'string') return { success: false, error: 'Geçersiz yol.' };
+      if (ctx.getSsh().isRemote(srcPath) || ctx.getSsh().isRemote(destPath)) return await ctx.getSsh().fs.copyItem(srcPath, destPath); // karışık yerel/uzak ssh tarafında reddedilir
       if (!insideWorkspace(srcPath) || !insideWorkspace(destPath)) return OUTSIDE;
       const src = path.resolve(srcPath);
       const dest = path.resolve(destPath);
@@ -600,7 +600,13 @@ function create(ctx) {
       if (!Array.isArray(paths) || paths.length > 5000 || paths.some((p) => typeof p !== 'string')) return { success: false, error: 'Geçersiz istek.' };
       const out = {};
       for (const p of paths) {
-        if (ctx.getSsh().isRemote(p) || !withinWorkspace(p)) continue;
+        if (ctx.getSsh().isRemote(p)) {
+          if (Object.keys(out).length >= 1000) continue; // uzakta her yol bir ağ turu: üst sınır
+          const r = await ctx.getSsh().fs.statItem(p);
+          if (r.success) out[p] = [Math.round(r.mtimeMs), r.isDir ? 0 : r.size];
+          continue;
+        }
+        if (!withinWorkspace(p)) continue;
         try { const st = await fs.promises.lstat(p); out[p] = [Math.round(st.mtimeMs), st.isDirectory() ? 0 : st.size]; } catch { /* kayıp dosya atlanır */ }
       }
       return { success: true, stats: out };
@@ -681,7 +687,8 @@ function create(ctx) {
   // Özellikler (gezgin bağlam menüsü): salt okunur; boyut, değiştirilme tarihi, klasörde doğrudan öğe sayısı. Yalnız yerel ve çalışma klasörü içi; içerik okunmaz.
   ipcMain.handle('fs:statItem', async (_event, target) => {
     try {
-      if (typeof target !== 'string' || ctx.getSsh().isRemote(target)) return { success: false, error: 'Desteklenmiyor.' };
+      if (typeof target !== 'string') return { success: false, error: 'Geçersiz yol.' };
+      if (ctx.getSsh().isRemote(target)) return await ctx.getSsh().fs.statItem(target);
       if (!insideWorkspaceLink(target)) return OUTSIDE;
       const st = await fs.promises.lstat(path.resolve(target));
       const out = { success: true, isDir: st.isDirectory(), isLink: st.isSymbolicLink(), size: st.size, mtimeMs: st.mtimeMs };

@@ -2,6 +2,7 @@
 import { track } from './analytics';
 import { useSyncExternalStore } from 'react';
 import type { UpdateState } from '../types';
+import { loadSettings } from './settings';
 
 const initial: UpdateState = { status: 'idle', current: typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '', latest: '', notes: '', percent: 0, transferred: 0, total: 0, speed: 0, error: '', checkedAt: 0, supported: false, channel: 'dev', releaseUrl: '' };
 let state: UpdateState = initial;
@@ -22,7 +23,8 @@ export function useUpdate(): UpdateState {
   return useSyncExternalStore((cb) => { listeners.add(cb); return () => listeners.delete(cb); }, () => state);
 }
 
-export const checkForUpdates = (autoDownload = false) => window.electronAPI?.update.check({ autoDownload });
+// Kanal ayarı (kararlı/beta) denetim anında okunur; beta = GitHub ön sürümleri de aday olur.
+export const checkForUpdates = (autoDownload = false) => window.electronAPI?.update.check({ autoDownload, beta: (loadSettings() as unknown as Record<string, unknown>).updateChannel === 'beta' });
 export const downloadUpdate = () => window.electronAPI?.update.download();
 export const installUpdate = () => { track('update_install'); return window.electronAPI?.update.install(); };
 

@@ -115,6 +115,8 @@ function register({ getWindow, timing }) {
     global.__novaAutoDownload = !!(opts && opts.autoDownload);
     // İndirilmiş (hazır) veya indirilen güncelleme varken yeniden denetleme: durumu bozmaz
     if (['checking', 'downloading', 'ready', 'installing'].includes(state.status)) return state;
+    // Kanal: beta = ön sürümler (GitHub "pre-release") de aday olur; varsayılan kararlı. Geri sürüme (downgrade) hiçbir kanalda geçilmez.
+    bind().allowPrerelease = !!(opts && opts.beta === true);
     try { await bind().checkForUpdates(); } catch (e) { setState({ status: 'error', error: errCode(e) }, send); }
     return state;
   });

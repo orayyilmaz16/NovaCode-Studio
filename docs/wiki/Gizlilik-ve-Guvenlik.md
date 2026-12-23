@@ -52,3 +52,6 @@ Açığı herkese açık issue'da yazma; depodaki `SECURITY.md` kanalını kulla
 ## Ortak çalışma daveti ve ajan panosu
 - Davet bağlantısı oda kimliği ve sunucu adresini taşır, **belirteci taşımaz**. Başkasından gelen davet sunucu ayarını ancak sunucu adını görüp onaylarsan değiştirir (ortak düzenlemede dosya içeriği o sunucuya gider).
 - Ajan panosu istemlerini ve dosya içeriğini tutmaz; yalnız etiket, durum ve göreli dosya yolları bellekte durur. İsteğe bağlı **Geçmiş** varsayılan kapalıdır: açarsan biten ajanların başlığı, durumu, süresi ve dosya yolları yalnız bu bilgisayarda 30 gün (en çok 100 kayıt) saklanır; kapatmak ya da **Geçmişi sil** kayıtları siler.
+
+
+> **Güncelleme kanalı:** Ayarlar → Hakkında → Güncelleme kanalı (varsayılan Kararlı). Beta, GitHub ön sürümlerini de önerir; denetimde yine yalnız IP ve uygulama sürümü github.com'a gider.
