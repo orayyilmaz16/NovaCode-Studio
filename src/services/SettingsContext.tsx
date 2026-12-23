@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { setUiLang, getUiLang } from '../i18n/uiText';
+import { setUiLang, getUiLang, subscribeUiPacks, getUiPackVersion } from '../i18n/uiText';
 import { PALETTE_VAR_KEYS, getPalette, paletteVars, type PaletteSeed } from './palettes';
 import {
   ACCENTS,
@@ -176,6 +176,8 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   // Dil render sırasında ayarlanır: aynı render'da t() yeni dili kullanır (idempotent, yan etkisi yok)
   setUiLang(String(values.language));
+  // Seçilen dilin metin paketi sonradan inince bağlam değeri değişir; tüketiciler yeni metinle yeniden çizilir
+  const packVersion = useSyncExternalStore(subscribeUiPacks, getUiPackVersion);
 
   useEffect(() => {
     applyAppearance(values, mode, palette);
@@ -240,7 +242,8 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       exportJson,
       importJson
     }),
-    [values, mode, set, reset, resetAll, exportJson, importJson]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [values, mode, set, reset, resetAll, exportJson, importJson, packVersion]
   );
 
   return (

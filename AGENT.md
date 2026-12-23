@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: i18n dil başına parçalandı: Vite eklentisi (scripts/vite-i18n-split.mjs) sözlüklerde yalnız tr bırakır, diğer 7 dil sanal parçalardan tembel gelir; initUiLang ilk çizimden önce etkin dili indirir, setUiLang yeni dilde yeniden çizim tetikler. Eşdeğerlik testi i18n-split.test.cjs (19.616 değer). Gerçek uygulamada/Electron'da dil değiştirme denenmedi. Açık: yok. <!-- alan: i18n -->
 - 23.12.2026: Beta (ön sürüm) kanalı sürüm hattı kuruldu: release.mjs --channel beta (yalnız package.json+lock ve release-notes yazar, parçaları/VERSIONS'ı tüketmez), kararlı tag ön sürümü etiketlemez, release-beta.yml (elle, varsayılan kuru koşu, main reddedilir), ci-cd prerelease+make_latest false+beta*.yml, test release-beta.test.cjs. Hiçbir şey etiketlenmedi/yayınlanmadı. Açık: ilk beta yayını (beta/ dalı, dry_run=false) kurucu onayı bekliyor; softprops make_latest girdisi ilk gerçek beta Release'te doğrulanmalı. <!-- alan: versioning -->
 - 23.12.2026: paket/test süresi ölçümleri performance-olcumler notuna yazıldı. Açık: dil başına i18n parçalama (≈95 kB gzip kazanç, 1500+ anahtar yeniden biçimleme gerekir) yapılmadı. <!-- alan: performance -->
 - 23.12.2026: tasks.ts explorer alanı + yer tutucular (kabuk özel karakterde ret), FileTree menü, tasks.test.cjs. Bildirimsel eklenti noktası; kod çalıştıran eklenti API'si ve durum çubuğu ekleme noktası YAPILMADI (sandbox/güvenlik kararı). Açık: kod çalıştıran eklenti API'si için sandbox tasarımı. <!-- alan: search-palette -->
@@ -169,5 +170,4 @@ Kurallar:
 - 23.12.2026: updateChannel (allowPrerelease yalnız beta===true) + katılımcı göstergesi (collabPeers). Açık: beta ön sürüm yayın akışı (release.mjs/ci-cd) kurucu kararı bekliyor; bu yüzden beta bugün etkisiz. <!-- alan: updates -->
 - 23.12.2026: ssh.cjs copyItem/statItem, fs:copyItem/statItem/statMany uzak yönlendirme, uzak kopya Geri al'a yazılmaz. ssh-sftp.test.cjs 9 yeni denetim. Açık: yok. <!-- alan: remote-ssh -->
 - 23.12.2026: palet * modu (yer imi listesi), treeSort modified/size + fs:statMany (yalnız çalışma klasörü içi), 8 dil, testler. Açık: yok. <!-- alan: explorer -->
-- 23.12.2026: zip.cjs (zlib, bağımlılıksız), fs:zipItems/fs:unzip, menü, Geri al, 8 dil, zip.test.cjs (Python zipfile çapraz doğrulama) + fs-handlers. Açık: yok. <!-- alan: explorer -->
 <!-- durum:end -->

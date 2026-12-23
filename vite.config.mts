@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import i18nSplit from './scripts/vite-i18n-split.mjs';
 
 // Sürüm tek kaynak: package.json. Arayüz bunu __APP_VERSION__ olarak okur.
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
@@ -13,6 +14,8 @@ const monacoShim = fileURLToPath(new URL('./src/services/monacoShim.ts', import.
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
+    // Dil başına i18n parçalama: sözlüklerde yalnız tr kalır, diğer diller tembel parçalardan gelir (docs/brain/actions/i18n.md)
+    i18nSplit(),
     react(),
     tailwindcss(),
     {
@@ -41,6 +44,12 @@ export default defineConfig({
       output: {
         // Tek büyük giriş parçasını böl: önbellek ömrü uzar, bütçe (docs/brain/actions/monitoring.md) rahatlar
         manualChunks(id: string) {
+          // Dil paketleri (sanal modüller): sözlüğün bağlı olduğu parçayla aynı grup, dil başına ayrı dosya. Açılışta yalnız etkin dilinki iner.
+          const pack = /nova-i18n-pack[\/](\w+)[\/](\w+)$/.exec(id);
+          if (pack) {
+            const group = pack[1] === 'uiTextTheme' ? 'theme' : pack[1] === 'uiTextAi' ? 'ai' : /^(uiText|uiTextDev|uiTextRemote|uiTextScm|uiTextComp)$/.test(pack[1]) ? 'lang' : 'later';
+            return 'i18n-' + group + '-' + pack[2];
+          }
           const i18n = /[\/]src[\/]i18n[\/](uiTextTheme|uiTextAi)\.ts$/.exec(id);
           if (i18n) return 'i18n-' + i18n[1].replace('uiText', '').toLowerCase();
           // Açılışta gereken sözlükler (App.tsx statik içe aktarır) tek parçada; geri kalanı (Agent Window, MCP, bağlayıcılar, özelleştirmeler, alışkanlıklar)

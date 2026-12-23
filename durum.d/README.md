@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261223-151604-i18n-dil-parcalama-4ec7|23.12.2026 · i18n-dil-parcalama]] → [[i18n]]
 - [[20261223-150835-beta-kanali-279f|23.12.2026 · beta-kanali]] → [[versioning]]
 - [[20261223-145608-olcum-notlari-8a1b|23.12.2026 · olcum-notlari]] → [[performance]]
 - [[20261223-144929-gezgin-gorev-menusu-1062|23.12.2026 · gezgin-gorev-menusu]] → [[search-palette]]

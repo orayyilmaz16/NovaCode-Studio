@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**45** aksiyon, **171** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **11**.",
+			"text": "## Kural → test bağı\n\n**45** aksiyon, **172** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **12**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -223,7 +223,7 @@
 		{
 			"id": "t-i18n",
 			"type": "text",
-			"text": "## i18n (2 test)\n\n[[i18n]]\n\n`i18n` · `i18n-chunks`",
+			"text": "## i18n (3 test)\n\n[[i18n]]\n\n`i18n` · `i18n-chunks` · `i18n-split`",
 			"x": 1040,
 			"y": 188,
 			"width": 440,
@@ -303,7 +303,7 @@
 		{
 			"id": "t-performance",
 			"type": "text",
-			"text": "## performance (7 test)\n\n[[performance]]\n\n`app-helpers` · `perf` · `render-bench` · `panel-sizes` · `app-size` · `shortcut-handler` · +1",
+			"text": "## performance (8 test)\n\n[[performance]]\n\n`i18n-split` · `app-helpers` · `perf` · `render-bench` · `panel-sizes` · `app-size` · +2",
 			"x": 1040,
 			"y": 1740,
 			"width": 440,

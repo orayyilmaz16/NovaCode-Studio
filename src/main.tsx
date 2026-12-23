@@ -4,6 +4,8 @@ import { loader } from "@monaco-editor/react";
 import App from "./App";
 import { SettingsProvider } from "./services/SettingsContext";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { initUiLang } from "./i18n/uiText";
+import { loadSettings } from "./services/settings";
 import "./style.css";
 
 // Ayrı Ajanlar penceresi (görev çubuğunda kendi öğesi) aynı paketi ?window=agent ile açar
@@ -21,7 +23,8 @@ loader.config({
 window.addEventListener('error', (e) => window.electronAPI?.crashlog?.report('renderer-error', e.error ?? e.message));
 window.addEventListener('unhandledrejection', (e) => window.electronAPI?.crashlog?.report('renderer-rejection', e.reason instanceof Error ? e.reason : String(e.reason)));
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+// Etkin dilin metin paketi ilk çizimden ÖNCE iner (açılışta yalnız tr + etkin dil; diğer diller seçilince tembel yüklenir). Hata olsa da arayüz tr ile açılır.
+const mount = () => ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     <ErrorBoundary kind="root">
       <SettingsProvider>
@@ -30,6 +33,7 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     </ErrorBoundary>
   </React.StrictMode>,
 );
+initUiLang(String(loadSettings().values.language)).catch(() => undefined).then(mount);
 
 // Monaco (~25 MB) ilk dosya açılınca değil, açılış sakinleşince boşta indirilir (P-14)
 const idle = (
