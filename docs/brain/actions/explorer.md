@@ -3,8 +3,8 @@ action: explorer
 purpose: Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings, ui-design, remote-ssh, performance, editor-tools, git-github, testing]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
-watches: [src/services/fileTreeUtils.ts, src/components/FileTree.tsx, src/services/explorerSmart.ts, electron/workspace/fs-ipc.cjs, src/components/FileTypeIcon.tsx, src/components/SidebarSection.tsx, src/data/fileIconLoaders.ts, src/mockFiles.ts, src/services/brandIcons.ts, src/services/fileOps.ts, src/services/useFileMoves.ts, src/services/useFileOperations.ts, src/services/useWorkspaceOpen.ts, src/services/fileUndo.ts, src/services/bulkRename.ts, electron/workspace/zip.cjs]
-enforcedBy: [scripts/tests/file-tree-utils.test.cjs, scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs, scripts/tests/file-undo.test.cjs, scripts/tests/bulk-rename.test.cjs, scripts/tests/zip.test.cjs]
+watches: [src/services/recentFolders.ts, src/services/fileTreeUtils.ts, src/components/FileTree.tsx, src/services/explorerSmart.ts, electron/workspace/fs-ipc.cjs, src/components/FileTypeIcon.tsx, src/components/SidebarSection.tsx, src/data/fileIconLoaders.ts, src/mockFiles.ts, src/services/brandIcons.ts, src/services/fileOps.ts, src/services/useFileMoves.ts, src/services/useFileOperations.ts, src/services/useWorkspaceOpen.ts, src/services/fileUndo.ts, src/services/bulkRename.ts, electron/workspace/zip.cjs]
+enforcedBy: [scripts/tests/recent-forget.test.cjs, scripts/tests/file-tree-utils.test.cjs, scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs, scripts/tests/file-undo.test.cjs, scripts/tests/bulk-rename.test.cjs, scripts/tests/zip.test.cjs]
 triggers: ["gezgin", "explorer", "dosya ağacı", "filtre", "sürükle", "taşı", "sırala", "gizli dosya", "klasör sıkıştır", "simge stili"]
 type: aksiyon
 ---
@@ -45,6 +45,11 @@ Ayrıntı, güvenlik gerekçesi ve testler [[details/explorer-gecmis|explorer-ge
 - **Görünüm:** sıralama (ad, tür, **son değiştirilen**, **boyut**; `fs:statMany`), satırlarda `content-visibility` ([[actions/performance|performance]]).
 - **Uzak çalışma alanı:** kopya ve özellikler uzakta da çalışır ([[actions/remote-ssh|remote-ssh]]); güvenlik: [[actions/security-kvkk|security-kvkk]].
 
+## Son klasörleri yönetme (23.12.2026)
+- **Ne:** Karşılama sayfasındaki ve boş Gezgin'deki "Son açılanlar" satırlarında X (o klasörü listeden çıkar; fare/odakla görünür, klavyeyle Tab) ve başlıkta X (listeyi temizle). IPC `workspace:recent-forget` (`fs-ipc.cjs`, preload `forgetRecentFolder`): dizge yol (≤4096) ya da `null` kabul eder, diğerini reddeder; yalnız `recent-folders.json` kaydını günceller, **diskteki klasöre dokunmaz**. İstemci: `recentFolders.ts` `forgetRecentFolder`. Metinler `uiTextExplorerNav.ts` (`expRecentRemove`, `expRecentClear`). Test: `recent-forget.test.cjs`.
+- **Sonuç:** çıkarılan klasör `workspace:open` ile açılamaz (liste doğrulaması); klasör son oturum olarak kayıtlıysa bir sonraki açılışta otomatik geri yüklenmez, yeniden Klasör Aç diyaloğuyla seçilir.
+- **KVKK:** bu bir **silme/unutma** özelliğidir: veri = klasör yolları (yerelde `userData`); amaç = kullanıcı geçmişi kontrolü; yeni veri toplanmaz, aktarım yok.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -52,8 +57,9 @@ Ayrıntı, güvenlik gerekçesi ve testler [[details/explorer-gecmis|explorer-ge
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Ayrıntı notları:** [[explorer-gecmis]]
-- **Denetleyen testler:** `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`
-- **İzlediği kod:** `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts`, `src/services/fileUndo.ts`, `src/services/bulkRename.ts`, `electron/workspace/zip.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`
+- **İzlediği kod:** `src/services/recentFolders.ts`, `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts`, `src/services/fileUndo.ts`, `src/services/bulkRename.ts`, `electron/workspace/zip.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[ui-design]] (kod ×1)
 - **Son devir notları:** [[20261223-110443-yer-imi-listesi-siralama-d7ee|23.12.2026 · yer-imi-listesi-siralama]] · [[20261223-104053-gezgin-zip-cf2e|23.12.2026 · gezgin-zip]] · [[20261223-103211-gezgin-iceri-aktar-a0ca|23.12.2026 · gezgin-iceri-aktar]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Aksiyon notları büyüyünce tarihli bölümler `details/`e taşınır; ilişkiler `reads` ile kurulur|23.12.2026 — Aksiyon notları büyüyünce tarihli bölümler…]] · [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koruması]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] · [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi p…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` kanalı]]
 - **Son sürümler (tahmini):** [[v1.35.0]] · [[v1.34.0]] · [[v1.19.10]]

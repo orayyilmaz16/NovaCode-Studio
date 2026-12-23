@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-321 izlenen yol, 44 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+324 izlenen yol, 44 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -46,17 +46,18 @@ type: harita
 | `electron/security/` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `electron/terminal/` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `electron/workspace/ext.cjs` | [[extensions]] | `extensions.test.cjs`, `ext-sandbox.test.cjs` |
-| `electron/workspace/fs-ipc.cjs` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `electron/workspace/fs-ipc.cjs` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `electron/workspace/history.cjs` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `electron/workspace/preview.cjs` | [[preview]] | `md-export.test.cjs`, `preview-csp.test.cjs` |
-| `electron/workspace/search-rules.cjs` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
-| `electron/workspace/search.cjs` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
+| `electron/workspace/search-glob.cjs` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
+| `electron/workspace/search-rules.cjs` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
+| `electron/workspace/search.cjs` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
 | `electron/workspace/snippets.cjs` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs` |
 | `electron/workspace/templates.cjs` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
 | `electron/workspace/textbuffer.cjs` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `electron/workspace/wsl.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs` |
-| `electron/workspace/zip.cjs` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `electron/workspace/zip.cjs` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
 | `scripts/auto-commit-lib.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
 | `scripts/auto-commit.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
@@ -110,7 +111,7 @@ type: harita
 | `src/components/ChatAppearance.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs` |
 | `src/components/ChatSessions.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs` |
 | `src/components/ChipSlider.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/components/CommandPalette.tsx` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
+| `src/components/CommandPalette.tsx` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
 | `src/components/CommitHistoryMenu.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs` |
 | `src/components/CompletionIcon.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs` |
 | `src/components/CompletionMenu.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs` |
@@ -127,8 +128,8 @@ type: harita
 | `src/components/EditorArea.tsx` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `src/components/ErrorBoundary.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/ExtensionsPanel.tsx` | [[extensions]] | `extensions.test.cjs`, `ext-sandbox.test.cjs` |
-| `src/components/FileTree.tsx` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
-| `src/components/FileTypeIcon.tsx` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/components/FileTree.tsx` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/components/FileTypeIcon.tsx` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/components/GitHistory.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs` |
 | `src/components/GithubAccount.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs` |
 | `src/components/GithubProfile.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs` |
@@ -168,9 +169,9 @@ type: harita
 | `src/components/RemoteMenu.tsx` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs` |
 | `src/components/ResizableBody.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/ResizeHandle.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/components/SearchPanel.tsx` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
+| `src/components/SearchPanel.tsx` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
 | `src/components/SettingsPage.tsx` | [[collab-invite]] · [[settings]] | `collab-invite.test.cjs`, `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
-| `src/components/SidebarSection.tsx` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/components/SidebarSection.tsx` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/components/SmartWelcome.tsx` | [[smart-welcome]] | `smart-welcome.test.cjs` |
 | `src/components/SnippetsEditor.tsx` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `src/components/SplashScreen.tsx` | [[smart-welcome]] | `smart-welcome.test.cjs` |
@@ -187,14 +188,15 @@ type: harita
 | `src/components/UpdateDialog.tsx` | [[updates]] | `update.test.cjs`, `whats-new.test.cjs` |
 | `src/components/WhatsNew.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/WindowControls.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/data/fileIconLoaders.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/data/fileIconLoaders.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/i18n/` | [[i18n]] | `i18n.test.cjs`, `i18n-chunks.test.cjs`, `i18n-split.test.cjs` |
 | `src/i18n/uiTextCollabInvite.ts` | [[collab-invite]] | `collab-invite.test.cjs` |
 | `src/i18n/uiTextDevContainer.ts` | [[devcontainer]] | `devcontainer.test.cjs` |
+| `src/i18n/uiTextExplorerNav.ts` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
 | `src/i18n/uiTextPrivacy.ts` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `src/i18n/uiTextTemplates.ts` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
 | `src/main.tsx` | [[i18n]] · [[ui-design]] | `i18n.test.cjs`, `i18n-chunks.test.cjs`, `i18n-split.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/mockFiles.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/mockFiles.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/services/agentActiveRepo.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs` |
 | `src/services/agentAutomations.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs` |
 | `src/services/agentGithubOpen.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs` |
@@ -213,8 +215,8 @@ type: harita
 | `src/services/blame.ts` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs` |
 | `src/services/bookmarkEditor.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs` |
 | `src/services/bookmarks.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs` |
-| `src/services/brandIcons.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
-| `src/services/bulkRename.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/services/brandIcons.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/services/bulkRename.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/services/chatPrefs.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs` |
 | `src/services/collabRoom.ts` | [[collab-invite]] | `collab-invite.test.cjs` |
 | `src/services/completionSchedule.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs` |
@@ -232,13 +234,13 @@ type: harita
 | `src/services/editorTheme.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
 | `src/services/environments.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/exclusiveMenu.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/services/explorerSmart.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/services/explorerSmart.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/services/extensionsService.ts` | [[extensions]] | `extensions.test.cjs`, `ext-sandbox.test.cjs` |
 | `src/services/extSandboxPolicy.ts` | [[extensions]] · [[security-kvkk]] | `extensions.test.cjs`, `ext-sandbox.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `src/services/fileHistoryBridge.ts` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs` |
-| `src/services/fileOps.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
-| `src/services/fileTreeUtils.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
-| `src/services/fileUndo.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/services/fileOps.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/services/fileTreeUtils.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/services/fileUndo.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/services/formatConfig.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/formatStatus.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/formatter.ts` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
@@ -277,10 +279,11 @@ type: harita
 | `src/services/previewKind.ts` | [[preview]] | `md-export.test.cjs`, `preview-csp.test.cjs` |
 | `src/services/problems.ts` | [[source-control]] | `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs` |
 | `src/services/ptyBus.ts` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
-| `src/services/recentCommands.ts` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
-| `src/services/recentFiles.ts` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
-| `src/services/recentFolders.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/services/searchSmart.ts` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
+| `src/services/quickOpenQuery.ts` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
+| `src/services/recentCommands.ts` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
+| `src/services/recentFiles.ts` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
+| `src/services/recentFolders.ts` | [[explorer]] · [[ui-design]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
+| `src/services/searchSmart.ts` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
 | `src/services/session.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/settings.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
 | `src/services/SettingsContext.tsx` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
@@ -296,7 +299,7 @@ type: harita
 | `src/services/testParse.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/testRunStore.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/timeAgo.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/services/todoSearch.ts` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
+| `src/services/todoSearch.ts` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
 | `src/services/tokenGuides.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/trustService.ts` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `src/services/updateService.ts` | [[updates]] | `update.test.cjs`, `whats-new.test.cjs` |
@@ -307,8 +310,8 @@ type: harita
 | `src/services/useDevContainer.ts` | [[devcontainer]] | `devcontainer.test.cjs` |
 | `src/services/useDictation.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/useEvent.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/services/useFileMoves.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
-| `src/services/useFileOperations.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/services/useFileMoves.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/services/useFileOperations.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/services/useFocusTrap.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/useGithubAuth.ts` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs` |
 | `src/services/useGitRefresh.ts` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs` |
@@ -325,7 +328,7 @@ type: harita
 | `src/services/useTreeSync.ts` | [[collab-invite]] | `collab-invite.test.cjs` |
 | `src/services/useUsageTracking.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/useWindowLayout.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
-| `src/services/useWorkspaceOpen.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
+| `src/services/useWorkspaceOpen.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/services/whatsNew.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/style.css` | [[motion]] | `press-guard.test.cjs` |
 | `src/types.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
@@ -452,8 +455,10 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `press-guard.test.cjs` | [[motion]] |
 | `preview-csp.test.cjs` | [[preview]] |
 | `pty.test.cjs` | [[terminal]] |
+| `quick-open-query.test.cjs` | [[search-palette]] |
 | `recent-commands.test.cjs` | [[search-palette]] |
 | `recent-files.test.cjs` | [[search-palette]] |
+| `recent-forget.test.cjs` | [[explorer]] |
 | `release-beta.test.cjs` | [[release]] · [[versioning]] |
 | `release-verify.test.cjs` | [[docs/brain/actions/audit|audit]] |
 | `release.test.cjs` | [[release]] · [[versioning]] |
@@ -465,6 +470,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `sbom.test.cjs` | [[docs/brain/actions/audit|audit]] |
 | `search-panel.test.cjs` | [[search-palette]] |
 | `search-redos.test.cjs` | [[search-palette]] |
+| `search-scope.test.cjs` | [[search-palette]] |
 | `search-smart.test.cjs` | [[search-palette]] |
 | `secrets.test.cjs` | [[security-kvkk]] |
 | `services.test.cjs` | [[settings]] |

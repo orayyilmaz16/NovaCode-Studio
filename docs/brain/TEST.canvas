@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**45** aksiyon, **173** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **13**.",
+			"text": "## Kural → test bağı\n\n**45** aksiyon, **176** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **13**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -173,7 +173,7 @@
 		{
 			"id": "t-explorer",
 			"type": "text",
-			"text": "## explorer (9 test)\n\n[[explorer]]\n\n`file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · `panel-layout` · +3",
+			"text": "## explorer (10 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +4",
 			"x": 520,
 			"y": 2352,
 			"width": 440,
@@ -367,17 +367,17 @@
 			"x": 1536,
 			"y": -64,
 			"width": 488,
-			"height": 3012,
+			"height": 3036,
 			"color": "5"
 		},
 		{
 			"id": "t-search-palette",
 			"type": "text",
-			"text": "## search-palette (8 test)\n\n[[search-palette]]\n\n`recent-commands` · `todo-search` · `search-panel` · `search-redos` · `search-smart` · `replace` · +2",
+			"text": "## search-palette (10 test)\n\n[[search-palette]]\n\n`search-scope` · `quick-open-query` · `recent-commands` · `todo-search` · `search-panel` · `search-redos` · +4",
 			"x": 1560,
 			"y": 0,
 			"width": 440,
-			"height": 172,
+			"height": 196,
 			"color": "5"
 		},
 		{
@@ -385,7 +385,7 @@
 			"type": "text",
 			"text": "## security-kvkk (16 test)\n\n[[security-kvkk]]\n\n`ext-sandbox` · `data-flow-summary` · `external-url` · `electron-hardening` · `ipc-guard` · `ipc-contract` · +10",
 			"x": 1560,
-			"y": 212,
+			"y": 236,
 			"width": 440,
 			"height": 196,
 			"color": "5"
@@ -395,7 +395,7 @@
 			"type": "text",
 			"text": "## settings (6 test)\n\n[[settings]]\n\n`settings-migrate` · `settings-search` · `settings-selectors` · `formatter` · `keybindings` · `services`",
 			"x": 1560,
-			"y": 448,
+			"y": 472,
 			"width": 440,
 			"height": 172,
 			"color": "5"
@@ -405,7 +405,7 @@
 			"type": "text",
 			"text": "## smart-welcome (1 test)\n\n[[smart-welcome]]\n\n`smart-welcome`",
 			"x": 1560,
-			"y": 660,
+			"y": 684,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -415,7 +415,7 @@
 			"type": "text",
 			"text": "## source-control (5 test)\n\n[[source-control]]\n\n`source-control` · `git` · `git-branchops` · `git-hunks` · `git-ui-actions`",
 			"x": 1560,
-			"y": 848,
+			"y": 872,
 			"width": 440,
 			"height": 172,
 			"color": "5"
@@ -425,7 +425,7 @@
 			"type": "text",
 			"text": "## sqlite-viewer (1 test)\n\n[[sqlite-viewer]]\n\n`sqlite-viewer`",
 			"x": 1560,
-			"y": 1060,
+			"y": 1084,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -435,7 +435,7 @@
 			"type": "text",
 			"text": "## sync-deploy (3 test)\n\n[[sync-deploy]]\n\n`sync` · `syncserver` · `syncserver-github`",
 			"x": 1560,
-			"y": 1248,
+			"y": 1272,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -445,7 +445,7 @@
 			"type": "text",
 			"text": "## templates (2 test)\n\n[[templates]]\n\n`templates` · `template-fresh`",
 			"x": 1560,
-			"y": 1436,
+			"y": 1460,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -455,7 +455,7 @@
 			"type": "text",
 			"text": "## terminal (4 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports`",
 			"x": 1560,
-			"y": 1624,
+			"y": 1648,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -465,7 +465,7 @@
 			"type": "text",
 			"text": "## testing (4 test)\n\n[[testing]]\n\n`run-tests` · `testrun` · `testparse` · `boot-check`",
 			"x": 1560,
-			"y": 1812,
+			"y": 1836,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -475,7 +475,7 @@
 			"type": "text",
 			"text": "## text-buffer (4 test)\n\n[[text-buffer]]\n\n`snippets-io` · `textbuffer` · `history` · `snippets`",
 			"x": 1560,
-			"y": 2000,
+			"y": 2024,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -485,7 +485,7 @@
 			"type": "text",
 			"text": "## ui-design (5 test)\n\n[[ui-design]]\n\n`sidebar-responsive` · `stored-number` · `layout-menu` · `location-picker` · `palettes`",
 			"x": 1560,
-			"y": 2188,
+			"y": 2212,
 			"width": 440,
 			"height": 172,
 			"color": "5"
@@ -495,7 +495,7 @@
 			"type": "text",
 			"text": "## updates (2 test)\n\n[[updates]]\n\n`update` · `whats-new`",
 			"x": 1560,
-			"y": 2400,
+			"y": 2424,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -505,7 +505,7 @@
 			"type": "text",
 			"text": "## versioning (3 test)\n\n[[versioning]]\n\n`release` · `changelog-fragments` · `release-beta`",
 			"x": 1560,
-			"y": 2588,
+			"y": 2612,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -515,7 +515,7 @@
 			"type": "text",
 			"text": "## wiki (2 test)\n\n[[wiki]]\n\n`wiki` · `obsidian`",
 			"x": 1560,
-			"y": 2776,
+			"y": 2800,
 			"width": 440,
 			"height": 148,
 			"color": "5"

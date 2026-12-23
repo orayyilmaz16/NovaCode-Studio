@@ -295,6 +295,9 @@ export interface ReplaceOpts {
   regex?: boolean;
   caseSensitive?: boolean;
   wholeWord?: boolean;
+  /** Dosya kapsamı (virgülle ayrılmış glob listesi); yalnız önizlemede kullanılır. */
+  include?: string;
+  exclude?: string;
   id?: string;
   selection?: { path: string; lines: number[] }[];
 }
@@ -425,7 +428,7 @@ export interface ElectronBridge {
   };
   search: {
     files: () => Promise<{ root: string; files: string[] }>;
-    text: (opts: { query: string; regex?: boolean; caseSensitive?: boolean; wholeWord?: boolean; id?: string }) => Promise<{ results: SearchHit[]; truncated: boolean; error?: string; partial?: boolean; cancelled?: boolean }>;
+    text: (opts: { query: string; regex?: boolean; caseSensitive?: boolean; wholeWord?: boolean; include?: string; exclude?: string; id?: string }) => Promise<{ results: SearchHit[]; truncated: boolean; error?: string; partial?: boolean; cancelled?: boolean }>;
     /** Çok terimli akıllı arama (en çok 8 düz terim): isabetler hangi terimleri içerdiğini (t) taşır; names = yol/dosya adı eşleşmeleri. */
     smart: (opts: { terms: string[]; caseSensitive?: boolean; id?: string }) => Promise<SmartSearchResult>;
     cancel: (id: string) => Promise<{ success: boolean }>;
@@ -666,6 +669,8 @@ export interface ElectronBridge {
   };
   openFolderDialog: () => Promise<{ rootPath: string; rootName: string; trusted?: boolean; tree: FileItem[] } | { error: string } | null>;
   recentFolders: () => Promise<{ path: string; name: string }[]>;
+  /** Son klasörler listesinden çıkarır (diske dokunmaz); null = listeyi temizle. */
+  forgetRecentFolder?: (folderPath: string | null) => Promise<{ success: boolean }>;
   openRecentFolder: (folderPath: string) => Promise<{ rootPath: string; rootName: string; trusted?: boolean; tree: FileItem[] } | { error: string }>;
   openFileDialog: () => Promise<FileItem[]>;
   readDirectory: (dirPath: string, opts?: { shallow?: boolean }) => Promise<FileItem[]>;

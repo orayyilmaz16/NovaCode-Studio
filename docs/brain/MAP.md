@@ -27,6 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261223-163954-gezinti-uc-ozellik-7b46|23.12.2026 · gezinti-uc-ozellik]]: kapsam Akıllı/AI ve SSH aramaya taşınmadı; Electron'da elle denenmedi. → [[search-palette]]
 - [[20261223-161749-beta-yml-kopya-2791|23.12.2026 · beta-yml-kopya]]: beta güncellemesinin gerçek istemcide (kararlı 1.35.0 → Ayarlar'dan beta kanalı) alınması denenmedi. → [[updates]]
 - [[20261223-150949-eklenti-sandbox-d5ae|23.12.2026 · eklenti-sandbox]]: nova-ext: protokolü + sandbox iframe + Worker uygulaması gerçek Electron'da doğrulanmalı (fetch/import/parent/top/while(true) denemeleri), ayar extSandbox varsayılan kapalı, 8 dil onay metinleri ve frame-src için dar … → [[extensions]]
 - [[20261223-150835-beta-kanali-279f|23.12.2026 · beta-kanali]]: ilk beta yayını (beta/ dalı, dry_run=false) kurucu onayı bekliyor; softprops make_latest girdisi ilk gerçek beta Release'te doğrulanmalı. → [[versioning]]

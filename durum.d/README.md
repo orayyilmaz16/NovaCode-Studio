@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261223-163954-gezinti-uc-ozellik-7b46|23.12.2026 · gezinti-uc-ozellik]] → [[search-palette]]
 - [[20261223-161749-beta-yml-kopya-2791|23.12.2026 · beta-yml-kopya]] → [[updates]]
 - [[20261223-160130-vault-beta-notlari-100b|23.12.2026 · vault-beta-notlari]] → [[versioning]]
 - [[20261223-155420-beta-workflow-yaml-1b3a|23.12.2026 · beta-workflow-yaml]] → [[versioning]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261222-181315-gezgin-olustur-geri-al-klavye-a11y-0c56|22.12.2026 · gezgin-olustur-geri-al-klavye-a11y]] → [[explorer]]
 - [[20261222-173031-kaydetme-kancasi-c663|22.12.2026 · kaydetme-kancasi]] → [[performance]]
 - [[20261222-172401-gezgin-geri-al-coklu-secim-b4f3|22.12.2026 · gezgin-geri-al-coklu-secim]] → [[explorer]]
-- [[20261222-170108-gezgin-ctrl-surukle-e2e-a2d6|22.12.2026 · gezgin-ctrl-surukle-e2e]] → [[explorer]]
 - [[20261222-155926-panel-eylemleri-kancasi-2820|22.12.2026 · panel-eylemleri-kancasi]] → [[performance]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]

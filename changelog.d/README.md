@@ -23,9 +23,12 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261223-161748-beta-yml-kopya-299e|docs · Sürüm]] → [[updates]] · [[release]] · [[versioning]]
-- [[20261223-160129-vault-beta-notlari-c8bd|docs · Kasa]] → [[updates]] · [[obsidian]] · [[release]]
-- [[20261223-155419-beta-workflow-yaml-0f13|docs · Sürüm]] → [[release]] · [[updates]] · [[versioning]]
+- [[20261223-163953-son-klasorleri-unut-fe5c|feat · Son klasörleri yönet]] → [[explorer]] · [[smart-welcome]]
+- [[20261223-163952-palet-dosya-satir-082e|feat · Dosya:satır ile hızlı aç]] → [[search-palette]]
+- [[20261223-163951-arama-dosya-kapsami-2a65|feat · Aramada dosya kapsamı]] → [[preview]] · [[search-palette]] · [[terminal]]
+- [[20261223-161748-beta-yml-kopya-299e|docs · Sürüm]] → [[updates]] · [[versioning]] · [[release]]
+- [[20261223-160129-vault-beta-notlari-c8bd|docs · Kasa]] → [[updates]] · [[versioning]] · [[obsidian]]
+- [[20261223-155419-beta-workflow-yaml-0f13|docs · Sürüm]] → [[versioning]] · [[release]] · [[updates]]
 - [[20261223-151603-i18n-dil-parcalama-2995|improve · Performans]] → [[performance]] · [[docs/brain/actions/audit|audit]] · [[ui-design]]
 - [[20261223-150946-eklenti-sandbox-64f6|docs · Eklentiler]] → [[extensions]] · [[ui-design]] · [[settings]]
 - [[20261223-150834-beta-kanali-a210|feat · Sürüm]] → [[updates]] · [[versioning]] · [[ci-cd]]

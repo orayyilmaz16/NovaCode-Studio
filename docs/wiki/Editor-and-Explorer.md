@@ -48,10 +48,14 @@ The welcome page shows a **For you** section: three suggestion cards ranked by h
 | Go to line | `Ctrl+G` |
 | Snippet | `$` |
 | Back up / move snippets | Export and Import in the snippets editor (JSON file, 256 KB at most) |
+| Open a file at a line | `Ctrl+P` → `file:line` (e.g. `app.tsx:42`) |
 | Search and replace in project | `Ctrl+Shift+F` |
+| Limit search to some files | Filter button in the Search panel: "Files to include" (`src/**, *.ts`) and "Files to exclude" (`**/*.test.ts, docs`); the replace preview follows the same scope |
 | Save Markdown as HTML | Download button in the preview bar (single script-free file; use Print to get a PDF) |
 | Multiple cursors | `Alt` + click (can be switched to `Ctrl/Cmd` in Settings → Editor → Cursor) |
 | TODO and FIXME lines in the project | Command palette → "Find TODO and FIXME" |
+
+**Recent folders:** on the Welcome page and in the empty Explorer, the X next to a row removes that folder from the list and the X on top clears the list. Only the record on this device is deleted; the folder itself is untouched.
 
 **Smart search** has three modes: Full, Smart and AI. Smart expands terms (Turkish→English, synonyms) and ranks by relevance. AI mode sends only the query text to the local model; file names and contents are not sent.
 

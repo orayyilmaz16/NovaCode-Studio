@@ -8,8 +8,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[explorer]] (5): [[DECISIONS#23.12.2026 — Aksiyon notları büyüyünce tarihli bölümler `details/`e taşınır; ilişkiler `reads` ile kurulur|23.12.2026 — Aksiyon notları büyüyünce tarihli …]] · [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] …(+2)
 - [[obsidian]] (5): [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]] · [[DECISIONS#22.12.2026 — Grafik görünümü bir kerelik okunabilirlik tohumu|22.12.2026 — Grafik görünümü: bir kerelik okuna…]] · [[DECISIONS#21.12.2026 — Formüllü Obsidian Base eklenmedi|21.12.2026 — Formüllü Obsidian Base eklenmedi]] …(+2)
 - [[docs/brain/actions/ai-assistant|ai-assistant]] (3): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]] · [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]] · [[DECISIONS#21.12.2026 — Agent hook'ları watches'a dayanır; src kapsamı zorunlu|21.12.2026 — Agent hook'ları watches'a dayanır;…]]
-- [[docs/brain/actions/audit|audit]] (3): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#22.12.2026 — e2e live Kaynak Denetimi senaryosu yapılmadı|22.12.2026 — e2e:live: Kaynak Denetimi senaryos…]] · [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]]
 - [[agent-board]] (2): [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] · [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]]
+- [[docs/brain/actions/audit|audit]] (2): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#22.12.2026 — e2e live Kaynak Denetimi senaryosu yapılmadı|22.12.2026 — e2e:live: Kaynak Denetimi senaryos…]]
 - [[qa-agile]] (2): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]]
 - [[testing]] (2): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
 - [[brain-maintenance]] (1): [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]]
@@ -20,6 +20,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[performance]] (1): [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
 - [[preview]] (1): [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yal…]]
 <!-- vault:topics:end -->
+
+## 23.12.2026 — Gezinti: arama dosya kapsamı, palette dosya:satır, son klasörleri unutma
+Karar: (1) Proje aramasına dahil/hariç glob alanları eklendi; süzme ana süreçte `search-glob.cjs` ile, yalnız mevcut dosya listesi üzerinde (yeni yol/gizli dosya açmaz), Akıllı/AI ve SSH'a taşınmadı. (2) `Ctrl+P` dosya moduna `dosya:satır[:sütun]` eklendi; palet çekirdeği ve `:` modu aynı. (3) Son klasörler için tek tek kaldır ve temizle (`workspace:recent-forget`), yalnız kayıt silinir. Neden: üçü de VS Code'daki gündelik gezinti beklentisi ve eksikti; hiçbiri veri toplamaz, yeni bağımlılık yok. Sonuç: yeni metinler `uiTextExplorerNav.ts` içinde (8 dil, gecikmeli parça); App.tsx +1 satır. Alternatif (reddedilen): kapsamı kalıcı saklamak, silinen klasörü oturum geri yüklemesinden muaf tutmak; ikisi de sonraki iş.
 
 ## 23.12.2026 — i18n dil başına parçalama: derleme zamanı dönüştürücüsü, kaynak biçimi aynı
 15.12.2026'daki erteleme kararı geri alındı. Sözlük biçimi (anahtar → 8 dilli nesne), `t()` imzası ve 500+ çağrı yeri değişmedi; bunun yerine Vite eklentisi (`scripts/vite-i18n-split.mjs`) derlemede her sözlükte yalnız tr'yi bırakıp 7 dili dil başına sanal parçalara ayırır; `t()` senkron kalır, açılışta etkin dilin paketi ilk çizimden önce iner, dil değişince tembel iner ve bağlam değeriyle yeniden çizim tetiklenir. Seçenekler: (a) kaynağı dil başına dosyalara bölmek (reddedildi: tip, `brain.mjs`, `i18n.test`, 8 dil birlikte düzenleme akışı bozulurdu), (b) regex ile ayıklama (reddedildi: yanlış ayıklama riski), (c) AST dönüşümü + eşdeğerlik testi (seçildi). TypeScript 7 yerel sürümün JS API'si olmadığından Vite'ın oxc `parseSync`'i kullanıldı (yeni bağımlılık yok). Kanıt: `i18n-split.test.cjs` 2452 anahtar x 8 dil = 19.616 değerde birebir eşdeğerlik. Geri alma: `NOVA_I18N_SPLIT=0`. Ayrıntı: [[i18n]], ölçüm: [[performance]]. KVKK: kişisel veri yok, yeni dış istek yok (parçalar aynı kökenden).
@@ -126,13 +129,8 @@ Karar: `minWidth` 980→640, `minHeight` 660→480. Neden: 1920 px ekranın yar�
 
 Bkz: [[actions/audit|audit]] · [[actions/templates|templates]] · [[actions/agent-board|agent-board]] · [[actions/devcontainer|devcontainer]]
 
-## 18.12.2026 — Panel yerleşim servisi; denetim bulguları
-- Kenar çubuğu/Zen/YZ/sağ panel kararları `panelLayout.ts`'e (saf, testli) taşındı; panel JSX'i App.tsx'te kaldı. Notebook çekirdeğindeki Python `eval` yanlış pozitifi doğrulanmış kabul listesine nedenle eklendi (güvenlik gevşetilmedi: güven + tıklama şartı duruyor).
-
-Bkz: [[actions/explorer|explorer]] · [[actions/audit|audit]] · test: `panel-layout.test.cjs`
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (129) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (130) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

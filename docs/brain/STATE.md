@@ -74,7 +74,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 502 |
-| `electron-preload.cjs` | 440 |
+| `electron-preload.cjs` | 441 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -122,11 +122,12 @@
 | `electron/terminal/pty.cjs` | 237 |
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/ext.cjs` | 341 |
-| `electron/workspace/fs-ipc.cjs` | 720 |
+| `electron/workspace/fs-ipc.cjs` | 731 |
 | `electron/workspace/history.cjs` | 171 |
 | `electron/workspace/preview.cjs` | 78 |
+| `electron/workspace/search-glob.cjs` | 83 |
 | `electron/workspace/search-rules.cjs` | 7 |
-| `electron/workspace/search.cjs` | 402 |
+| `electron/workspace/search.cjs` | 410 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 139 |
 | `electron/workspace/templates.cjs` | 165 |
@@ -137,9 +138,9 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2023 |
+| `src/App.tsx` | 2024 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 858 |
+| `src/types.ts` | 863 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -164,7 +165,7 @@
 | `src/components/ChatAppearance.tsx` | 61 |
 | `src/components/ChatSessions.tsx` | 340 |
 | `src/components/ChipSlider.tsx` | 58 |
-| `src/components/CommandPalette.tsx` | 191 |
+| `src/components/CommandPalette.tsx` | 197 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
@@ -180,7 +181,7 @@
 | `src/components/EditorArea.tsx` | 945 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1305 |
+| `src/components/FileTree.tsx` | 1313 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1179 |
@@ -190,7 +191,7 @@
 | `src/components/GithubProfileWindow.tsx` | 94 |
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
-| `src/components/LandingPage.tsx` | 193 |
+| `src/components/LandingPage.tsx` | 204 |
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
@@ -221,7 +222,7 @@
 | `src/components/RemoteMenu.tsx` | 162 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
-| `src/components/SearchPanel.tsx` | 641 |
+| `src/components/SearchPanel.tsx` | 667 |
 | `src/components/SettingsPage.tsx` | 1081 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
@@ -327,9 +328,10 @@
 | `src/services/previewKind.ts` | 11 |
 | `src/services/problems.ts` | 165 |
 | `src/services/ptyBus.ts` | 37 |
+| `src/services/quickOpenQuery.ts` | 20 |
 | `src/services/recentCommands.ts` | 34 |
 | `src/services/recentFiles.ts` | 34 |
-| `src/services/recentFolders.ts` | 28 |
+| `src/services/recentFolders.ts` | 34 |
 | `src/services/searchSmart.ts` | 300 |
 | `src/services/session.ts` | 103 |
 | `src/services/settings.ts` | 461 |
@@ -380,7 +382,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 981 |
+| `src/i18n/uiText.ts` | 982 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -391,6 +393,7 @@
 | `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 595 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
+| `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
@@ -587,8 +590,10 @@
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
 | `scripts/tests/pty.test.cjs` | 117 |
+| `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
 | `scripts/tests/recent-files.test.cjs` | 37 |
+| `scripts/tests/recent-forget.test.cjs` | 64 |
 | `scripts/tests/release-beta.test.cjs` | 157 |
 | `scripts/tests/release-verify.test.cjs` | 18 |
 | `scripts/tests/release.test.cjs` | 161 |
@@ -600,6 +605,7 @@
 | `scripts/tests/sbom.test.cjs` | 24 |
 | `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
+| `scripts/tests/search-scope.test.cjs` | 64 |
 | `scripts/tests/search-smart.test.cjs` | 103 |
 | `scripts/tests/secrets.test.cjs` | 146 |
 | `scripts/tests/services.test.cjs` | 140 |
@@ -688,7 +694,7 @@
 | ui | `ui:setTheme` |
 | update | `update:check`, `update:download`, `update:install`, `update:releases`, `update:runtime-latest`, `update:state` |
 | win | `win:close`, `win:is-maximized`, `win:minimize`, `win:toggle-maximize` |
-| workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:wsl-distros` |
+| workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:recent-forget`, `workspace:wsl-distros` |
 
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 

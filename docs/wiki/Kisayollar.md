@@ -4,7 +4,7 @@ macOS'ta `Ctrl` yerine `⌘` kullanılır. Hepsini Ayarlar → Kısayollar'dan d
 
 | Eylem | Kısayol |
 |---|---|
-| Dosya aç | `Ctrl+P` |
+| Dosya aç | `Ctrl+P` (satır için `dosya:satır`) |
 | Komut paleti | `Ctrl+Shift+P` |
 | Satıra git | `Ctrl+G` |
 | Snippet | `$` (palette) |

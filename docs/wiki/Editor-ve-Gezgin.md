@@ -49,10 +49,14 @@ Karşılama sayfasında **Senin için** bölümü vardır: kullanımına göre s
 | Satıra git | `Ctrl+G` |
 | Snippet | `$` |
 | Snippet'leri yedekle / taşı | Snippet düzenleyicisinde Dışa aktar ve İçe aktar (JSON dosyası, en çok 256 KB) |
+| Dosyayı belirli satırda aç | `Ctrl+P` → `dosya:satır` (örn. `app.tsx:42`) |
 | Projede ara ve değiştir | `Ctrl+Shift+F` |
+| Aramayı dosyalarla sınırla | Arama panelinde süzgeç düğmesi: "Dahil edilecek dosyalar" (`src/**, *.ts`) ve "Hariç tutulacak dosyalar" (`**/*.test.ts, docs`); bul-değiştir önizlemesi de bu kapsama uyar |
 | Markdown'ı HTML olarak kaydet | Önizleme çubuğundaki indir düğmesi (betiksiz tek dosya; PDF için tarayıcıdan Yazdır) |
 | Çoklu imleç | `Alt` + tık (Ayarlar → Düzenleyici → İmleç'ten `Ctrl/Cmd` yapılabilir) |
 | Projedeki TODO ve FIXME satırları | Komut paleti → "TODO ve FIXME ara" |
+
+**Son klasörler:** Karşılama sayfasında ve boş Gezgin'de her satırın yanındaki X o klasörü listeden çıkarır, üstteki X listeyi temizler. Yalnız bu cihazdaki kayıt silinir; klasörün kendisine dokunulmaz.
 
 **Akıllı arama** üç moddadır: Tam, Akıllı ve AI. Akıllı mod terim genişletme (Türkçe→İngilizce, eş anlamlılar) ve ilgi sıralaması yapar. AI modu yalnız sorgu metnini yerel modele gönderir; dosya adları ve içerik modele gitmez.
 
