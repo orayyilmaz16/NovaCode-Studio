@@ -29,6 +29,7 @@ import {
   Info,
   Columns,
   Archive,
+  GitCompareArrows,
 } from 'lucide-react';
 import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
@@ -43,6 +44,7 @@ import { useProblems } from '../services/problems';
 import { forgetRecentFolder, getRecentFolders } from '../services/recentFolders';
 import '../i18n/uiTextExplorerNav'; // son klasör yönetimi metinleri (gecikmeli sözlük)
 import '../i18n/uiTextWorkflow'; // yalnız değişen dosyalar metinleri
+import '../i18n/uiTextGitLocal'; // Git HEAD ile karşılaştır
 import { pruneToChanged } from '../services/changedFilter';
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
@@ -85,7 +87,7 @@ export interface FileTreeProps {
   loadItemTasks?: () => Promise<Task[]>;
   onRunItemTask?: (task: Task, item: FileItem) => void;
   /** Dosyanın git geçmişini Git panelinde gösterir. */
-  onFileHistory?: (item: FileItem) => void;
+  onFileHistory?: (item: FileItem, mode?: 'head') => void;
   /** Seçili iki dosyayı yan yana karşılaştırır (git dışı). */
   onCompare?: (a: FileItem, b: FileItem) => void;
   /** Sürükle-bırak: mutlak kaynak yolu çalışma klasörü içindeki hedef klasöre taşınır. */
@@ -675,6 +677,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       { label: t('expCopyRelPath'), icon: <Copy size={13} />, disabled: !item.path, onClick: () => item.path && copy(relPath(item.path)) },
       { label: t('expCopyName'), icon: <Copy size={13} />, onClick: () => copy(item.name) },
       { label: t('expFileHistory'), icon: <History size={13} />, disabled: item.type !== 'file' || !item.path || !onFileHistory, onClick: () => onFileHistory?.(item) },
+      { label: t('glCompareHead'), icon: <GitCompareArrows size={13} />, disabled: item.type !== 'file' || !item.path || !onFileHistory, onClick: () => onFileHistory?.(item, 'head') },
       { label: t('expProperties'), icon: <Info size={13} />, disabled: !item.path || !onProperties, onClick: () => onProperties?.(item) },
       { separator: true },
       { label: t('expReveal'), icon: <ExternalLink size={13} />, disabled: !item.path, onClick: () => item.path && void window.electronAPI?.revealInFolder(item.path) },

@@ -79,9 +79,9 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exit
   ok(!r.success && r.stderr === 'invalid-ref', 'seçenek biçimli head reddedilir');
   connected = false;
   r = await call('git:compare', dir, 'main', 'feature/x');
-  ok(!r.success && r.stderr === 'github-required', 'GitHub bağlı değilken kilitli (guard)');
+  ok(r.success && r.stderr !== 'github-required', 'oturumsuz: karşılaştırma yerel çalışır');
   r = await call('git:commitTemplate', dir);
-  ok(!r.success && r.stderr === 'github-required', 'şablon kanalı da kilitli');
+  ok(r.stderr !== 'github-required', 'oturumsuz: şablon kanalı da yerel çalışır');
   connected = true;
 
   // ---- Çok dosyada kesilme

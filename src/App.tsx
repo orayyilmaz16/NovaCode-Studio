@@ -111,7 +111,7 @@ import { useWorkspaceOpen } from './services/useWorkspaceOpen';
 import { useSaveFile } from './services/useSaveFile';
 import { useTabGroups } from './services/useTabGroups';
 import { relativeToRoot } from './services/blame';
-import { requestFileHistory } from './services/fileHistoryBridge';
+import { requestFileHistory, requestHeadCompare } from './services/fileHistoryBridge';
 import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
 import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta gerekir)
@@ -1298,10 +1298,10 @@ export function App() {
   const eDuplicate = useEvent((item: FileItem) => void handleDuplicate(item));
   const eUndo = useEvent(() => void handleUndo());
   const eProperties = useEvent((item: FileItem) => void handleProperties(item));
-  const eFileHistory = useEvent((item: FileItem) => {
+  const eFileHistory = useEvent((item: FileItem, mode?: 'head') => {
     const rel = item.path && currentRootPath ? relativeToRoot(currentRootPath, item.path) : null;
     if (!rel) return;
-    requestFileHistory(rel);
+    if (mode === 'head') requestHeadCompare(rel); else requestFileHistory(rel);
     pickSidebarForce('git');
     refreshGitStatus();
   });
