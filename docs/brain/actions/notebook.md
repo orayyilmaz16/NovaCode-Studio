@@ -28,6 +28,9 @@ type: aksiyon
 ## Doğrulama
 `scripts/tests/notebook.test.cjs`: model (yuvarlak gidiş-dönüş, bilinmeyen alan koruma, işlemler, güvenli gösterim), çekirdek kapıları (klasör yok/güvensiz/büyük hücre/python yok) ve gerçek Python (durum, stderr, hata izi, UTF-8, 1 MB sınırı, durdurma). `npm run live:check` (gerçek Electron + CDP, 17.12.2026): defter açılır, markdown hücresinde Mermaid çizilir, Tümünü çalıştır → durum hücreler arasında kalır (`42`, sayaç `[1],[2]`), düzenleme Ctrl+S ile geçerli nbformat 4 olarak yazılır, dışarıdan değişen dosya açık görünümde yenilenir.
 
+## Hücre eylemleri (23.12.2026)
+Hücre başına: **çıktıyı temizle** (`clearCellOutputs`; yalnız o hücrenin çıktısı ve sayacı), **çoğalt** (`duplicateCell`; hemen altına, yeni kimlik, kod hücresinde çıktı/sayaç boş, metadata derin kopya), **buradan sona kadar çalıştır** (`runAll(i)`; ilk hata ya da Durdur'da biner). Taşıma ve toplu "çıktıları temizle" zaten vardı. Hepsi saf model işlevleri + mevcut güvenlik kapıları (güvenilen klasör, kullanıcı tıklaması); yeni IPC/veri akışı yok. Metin: `uiTextDataTools.ts` (`dtNb*`). Test: `notebook.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -36,7 +39,7 @@ type: aksiyon
 - **Denetleyen testler:** `notebook.test.cjs`
 - **İzlediği kod:** `electron/dev/notebook-kernel.cjs`, `src/services/notebook.ts`, `src/components/NotebookView.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[debugging]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#17.12.2026 — Notebook (.ipynb) Jupyter gerektirmeyen yerel çekirdek|17.12.2026 — Notebook (.ipynb): Jupyter gerektirmeyen y…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — Notebook (.ipynb) Jupyter gerektirmeyen yerel çekirdek|17.12.2026 — Notebook (.ipynb): Jupyter gerektirmeyen y…]]
 - **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -115,7 +115,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   sqlite: {
     tables: (file) => ipcRenderer.invoke('sql:tables', String(file)),
-    query: (file, sql) => ipcRenderer.invoke('sql:query', String(file), String(sql))
+    query: (file, sql) => ipcRenderer.invoke('sql:query', String(file), String(sql)),
+    exportCsv: (file, sql, mode) => ipcRenderer.invoke('sql:exportCsv', String(file), String(sql), mode === 'clipboard' ? 'clipboard' : 'file')
   },
   notebook: {
     run: (code) => ipcRenderer.invoke('nb:run', String(code)),

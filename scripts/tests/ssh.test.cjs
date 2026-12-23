@@ -80,6 +80,21 @@ ok(hs2.get('h-a') && hs2.get('h-a').name === 'Yeni', 'profil diskten geri yükle
 ok(!fs.readFileSync(path.join(dir, 'hosts.json'), 'utf8').match(/password|passphrase/i), 'diskteki dosyada gizli alan yok');
 hs.remove('h-a');
 ok(hs.list().length === 0, 'profil silinir');
+// Son kullanım: touch zaman damgası + son klasör; diske yalnız bunlar eklenir, gizli alan yok
+{
+  const f = path.join(dir, 'hosts2.json');
+  const st = core.createHostStore(f);
+  st.upsert(core.cleanProfile({ ...good, id: 'h-b' }));
+  ok(st.get('h-b').lastUsed === undefined && st.get('h-b').lastRoot === undefined, 'yeni profilde son kullanım alanı yok');
+  ok(st.touch('h-b', '/srv/app', 1234) && st.get('h-b').lastUsed === 1234 && st.get('h-b').lastRoot === '/srv/app', 'touch: zaman ve son klasör yazılır');
+  ok(!st.touch('yok', '/x', 1), 'touch: olmayan profil yok sayılır');
+  st.touch('h-b', '/a/../etc', 2000);
+  ok(st.get('h-b').lastRoot === '/srv/app' && st.get('h-b').lastUsed === 2000, 'touch: geçersiz (..) klasör kaydedilmez, eskisi kalır');
+  const st2 = core.createHostStore(f);
+  ok(st2.get('h-b').lastUsed === 2000 && st2.get('h-b').lastRoot === '/srv/app', 'son kullanım diskten geri yüklenir');
+  ok(!fs.readFileSync(f, 'utf8').match(/password|passphrase|secret/i), 'son kullanım eklenince de diskte gizli alan yok');
+  ok(core.cleanProfile({ ...good, id: 'a', lastUsed: 'x', lastRoot: 'goreli' }).lastUsed === undefined, 'cleanProfile: bozuk lastUsed/lastRoot atılır');
+}
 // Port tüneli doğrulaması
 {
   const c = core.cleanTunnel;

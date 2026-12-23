@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUp, Folder, KeyRound, Pencil, Plug, RefreshCcw, Server, ShieldAlert, Trash2, X } from 'lucide-react';
+import { ArrowUp, Copy, Folder, KeyRound, Pencil, Plug, RefreshCcw, Server, ShieldAlert, Trash2, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { type RemoteTextKey } from '../i18n/uiTextRemote';
 import '../i18n/uiTextRemote'; // uzak sunucu metinleri (gecikmeli yüklenen ek sözlük)
+import '../i18n/uiTextDataTools';
 import { useFocusTrap } from '../services/useFocusTrap';
 import type { FileItem, SshEvent, SshHost } from '../types';
 
@@ -96,14 +97,14 @@ export const RemoteDialog: React.FC<Props> = ({ onClose, onOpened }) => {
     const r = await api.connect(h.id, pw);
     setSecret('');
     setHk(null);
-    if (r.success) { await reload(); await browse(h, h.root || r.home); return; }
+    if (r.success) { await reload(); await browse(h, h.root || h.lastRoot || r.home); return; }
     if (r.error === 'host-key-changed') { setView('changed'); return; }
     setErr(errKey(r.error));
     setView(h.auth !== 'agent' && (r.error === 'auth-failed' || r.error === 'passphrase' || r.error === 'secret-required') ? 'secret' : 'list');
   };
 
   const start = (h: SshHost) => {
-    if (h.connected) void browse(h, h.root || undefined);
+    if (h.connected) void browse(h, h.root || h.lastRoot || undefined);
     else if (h.auth === 'agent') void connect(h, '');
     else { setSel(h); setSecret(''); setErr(null); setView('secret'); }
   };
@@ -146,6 +147,13 @@ export const RemoteDialog: React.FC<Props> = ({ onClose, onOpened }) => {
     setView('edit');
   };
 
+  // Kopya: kimliksiz yeni profil; anahtar yöntemi güvenlik gereği yeniden seçtirilir (yol yalnız diyalogdan gelir)
+  const duplicate = (h: SshHost) => {
+    setErr(null);
+    setForm({ id: undefined, name: t('dtSshCopyName').replace('{n}', h.name).slice(0, 60), host: h.host, port: String(h.port), user: h.user, auth: h.auth, keyPath: '', keyName: '', root: h.root });
+    setView('edit');
+  };
+
   const title = view === 'folder' ? tx('rmFolderTitle') : tx('rmTitle');
   const sub = sel?.name ?? '';
   const formValid = !!form.host.trim() && !!form.user.trim() && (form.auth !== 'key' || !!form.keyName);
@@ -175,14 +183,16 @@ export const RemoteDialog: React.FC<Props> = ({ onClose, onOpened }) => {
                       <span className="min-w-0">
                         <span className="block text-[13px] text-zinc-100 truncate">{h.name}</span>
                         <span className="block text-[11.5px] text-zinc-500 font-mono truncate">{h.user}@{h.host}{h.port !== 22 ? `:${h.port}` : ''}</span>
+                        {h.lastRoot && <span className="block text-[11px] text-zinc-600 font-mono truncate" dir="ltr">{t('dtSshLast').replace('{p}', h.lastRoot)}</span>}
                       </span>
                     </button>
+                    <button className="icon-btn" onClick={() => duplicate(h)} aria-label={t('dtSshDuplicate')} title={t('dtSshDuplicate')}><Copy size={14} /></button>
                     <button className="icon-btn" onClick={() => edit(h)} aria-label={tx('rmEdit')} title={tx('rmEdit')}><Pencil size={14} /></button>
                     <button className="icon-btn me-1" onClick={async () => { await api.hostRemove(h.id); await reload(); }} aria-label={tx('rmDelete')} title={tx('rmDelete')}><Trash2 size={14} /></button>
                   </li>
                 ))}
               </ul>
-              <p className="text-[11.5px] text-zinc-500 leading-relaxed">{tx('rmPrivacy')}</p>
+              <p className="text-[11.5px] text-zinc-500 leading-relaxed">{tx('rmPrivacy')} {t('dtSshLastNote')}</p>
             </>
           )}
 

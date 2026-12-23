@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, Play, RotateCcw, Square, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Copy, Eraser, FastForward, Play, RotateCcw, Square, Trash2 } from 'lucide-react';
 import { Markdown } from './Markdown';
 import { addFlushHandler } from '../services/editorBridge';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextNotebook';
+import '../i18n/uiTextDataTools';
 import {
-  parseNotebook, serializeNotebook, sourceOf, setSource, insertCell, deleteCell, moveCell, setCellType, setOutputs, clearOutputs, shownOutputs,
+  parseNotebook, serializeNotebook, sourceOf, setSource, insertCell, deleteCell, moveCell, setCellType, setOutputs, clearOutputs, clearCellOutputs, duplicateCell, shownOutputs,
   type Notebook, type NbOutput,
 } from '../services/notebook';
 
@@ -79,9 +80,9 @@ export const NotebookView: React.FC<Props> = ({ initial, onChange }) => {
     if (nbRef.current) commit(setOutputs(nbRef.current, i, res.outputs as NbOutput[], res.count));
     return !res.outputs.some((o: unknown) => (o as NbOutput).output_type === 'error');
   };
-  const runAll = async () => {
+  const runAll = async (from = 0) => {
     stopRef.current = false;
-    for (let i = 0; i < (nbRef.current?.cells.length ?? 0); i++) {
+    for (let i = from; i < (nbRef.current?.cells.length ?? 0); i++) {
       if (stopRef.current) break;
       if (nbRef.current?.cells[i].cell_type !== 'code') continue;
       if (!(await runCell(i))) break;
@@ -91,7 +92,7 @@ export const NotebookView: React.FC<Props> = ({ initial, onChange }) => {
   return (
     <div className="h-full overflow-y-auto px-4 py-3 text-[12.5px]">
       <div className="sticky top-0 z-10 -mx-4 -mt-3 px-4 py-2 mb-2 flex flex-wrap items-center gap-2 bg-nv-editor border-b border-nv-border">
-        <button className="icon-btn" onClick={() => void runAll()} title={t('nbRunAll')} aria-label={t('nbRunAll')}><Play size={14} /></button>
+        <button className="icon-btn" onClick={() => void runAll(0)} title={t('nbRunAll')} aria-label={t('nbRunAll')}><Play size={14} /></button>
         <button className="icon-btn" onClick={() => { stopRef.current = true; void api?.stop(); }} title={t('nbStopKernel')} aria-label={t('nbStopKernel')}><Square size={13} /></button>
         <button className="icon-btn" onClick={() => { void api?.restart(); setMsg(''); }} title={t('nbRestart')} aria-label={t('nbRestart')}><RotateCcw size={13} /></button>
         <button className="text-zinc-400 hover:text-zinc-100 px-1" onClick={() => commit(clearOutputs(nb))}>{t('nbClearOutputs')}</button>
@@ -137,6 +138,9 @@ export const NotebookView: React.FC<Props> = ({ initial, onChange }) => {
               </div>
               <div className="shrink-0 flex flex-col gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100">
                 {isCode && <button className="icon-btn" onClick={() => void runCell(i)} title={t('nbRun')} aria-label={t('nbRun')}><Play size={13} /></button>}
+                {isCode && <button className="icon-btn" onClick={() => void runAll(i)} title={t('dtNbRunBelow')} aria-label={t('dtNbRunBelow')}><FastForward size={13} /></button>}
+                {isCode && <button className="icon-btn" onClick={() => commit(clearCellOutputs(nb, i))} disabled={!(c.outputs?.length)} title={t('dtNbClearCell')} aria-label={t('dtNbClearCell')}><Eraser size={13} /></button>}
+                <button className="icon-btn" onClick={() => { setEditing(new Set()); commit(duplicateCell(nb, i)); }} title={t('dtNbDuplicate')} aria-label={t('dtNbDuplicate')}><Copy size={13} /></button>
                 <button className="icon-btn" onClick={() => commit(moveCell(nb, i, -1))} title={t('nbMoveUp')} aria-label={t('nbMoveUp')}><ArrowUp size={13} /></button>
                 <button className="icon-btn" onClick={() => commit(moveCell(nb, i, 1))} title={t('nbMoveDown')} aria-label={t('nbMoveDown')}><ArrowDown size={13} /></button>
                 <button className="icon-btn" onClick={() => commit(setCellType(nb, i, isCode ? 'markdown' : 'code'))} title={isCode ? t('nbToText') : t('nbToCode')} aria-label={isCode ? t('nbToText') : t('nbToCode')}><span className="text-[10px] font-mono">{isCode ? 'M' : '{}'}</span></button>

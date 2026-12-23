@@ -433,7 +433,7 @@
 		{
 			"id": "t-sqlite-viewer",
 			"type": "text",
-			"text": "## sqlite-viewer (1 test)\n\n[[sqlite-viewer]]\n\n`sqlite-viewer`",
+			"text": "## sqlite-viewer (2 test)\n\n[[sqlite-viewer]]\n\n`sqlite-viewer` · `db-history`",
 			"x": 1560,
 			"y": 800,
 			"width": 440,
