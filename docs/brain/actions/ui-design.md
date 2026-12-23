@@ -100,6 +100,9 @@ Mevcut `ai-ctx-chip` kalıbı korunur: gizli dosyada `is-off` biçimiyle kilitli
 ## Sekme iğnesi (23.12.2026)
 İğne düğmesi mevcut sekme düğmesi kalıbını (`size-5`, `hover` zemini) ve tek vurgu rengini kullanır; sabitliyken `text-indigo-400`. Yeni gölge, animasyon ya da sabit ms yok.
 
+## Git paneli: dosya geçmişi ve stash dosyaları (23.12.2026)
+Yeni bölümler mevcut `Section` ve satır kalıbını kullanır (yeni renk/gölge/animasyon yok); stash satırı genişleyince dosya listesi `ps-8` girintili küçük satırlarla gelir, dosya geçmişi bölümü kapatma düğmesiyle kaldırılır.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

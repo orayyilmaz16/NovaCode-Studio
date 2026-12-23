@@ -375,6 +375,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitDeleteTag: (repoPath, name) => ipcRenderer.invoke('git:deleteTag', repoPath, name),
   gitPushTag: (repoPath, name) => ipcRenderer.invoke('git:pushTag', repoPath, name),
   gitStashList: (repoPath) => ipcRenderer.invoke('git:stashList', repoPath),
+  gitStashFiles: (repoPath, index) => ipcRenderer.invoke('git:stashFiles', repoPath, index),
+  gitFileLog: (repoPath, relPath, limit) => ipcRenderer.invoke('git:fileLog', repoPath, relPath, limit),
   gitStashPush: (repoPath, message, includeUntracked) => ipcRenderer.invoke('git:stashPush', repoPath, message, includeUntracked),
   gitStashApply: (repoPath, index) => ipcRenderer.invoke('git:stashApply', repoPath, index),
   gitStashPop: (repoPath, index) => ipcRenderer.invoke('git:stashPop', repoPath, index),

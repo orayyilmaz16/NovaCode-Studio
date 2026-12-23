@@ -46,6 +46,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 - **Akıllı ana düğme:** Commit düğmesi duruma göre sıradaki eyleme dönüşür: değişiklik varken Commit, ardından Dalı yayınla, Gönder ↑N, Çek ↓N veya Eşzamanla ↑N ↓M. Ctrl/⌘+Enter yalnız commit atar.
 - **Dalı yayınla:** Dal uzak depoda yokken dal bölümünde "Dalı yayınla" düğmesi çıkar; yayınlanınca kaybolur ve ↑/↓ sayacı görünür.
 - **Revert ve cherry-pick:** Geçmişte bir commit'i açınca "Geri al (revert)" ve "Bu dala al (cherry-pick)" düğmeleri çıkar. İkisi de yeni commit oluşturur, geçmişi yeniden yazmaz; çakışma çıkarsa işlem otomatik iptal edilir ve hiçbir şey değişmez (birleştirme commit'leri desteklenmez). Rebase, `reset --hard`, force push ve uzak dal silme bilerek yoktur.
+- **Dosya geçmişi ve stash önizlemesi:** gezgin sağ tık → Dosya geçmişini göster (o dosyanın commit'leri, tıklayınca fark); stash satırına tıklayınca içindeki dosyalar ve farkları.
 - **Satır blame:** durum çubuğunda imlecin satırı için yazar, zaman ve commit özeti (yerel `git blame`, dışarı gönderilmez; tıklayınca karma kopyalanır).
 - **Diğer:** fark sekmesi (yan yana veya satır içi), stash, dal ve etiket oluşturma/silme/gönderme, birleştirme (dal bölümündeki simgeden; çakışma çözme, iptal, devam), son commit'i düzeltme veya geri alma, commit geçmişi ve dal grafiği.
 - **GitHub:** hesabını uygulama içinden bağla (cihaz kodu akışı), PR aç, depoyu yayınla, açık PR ve Actions durumunu gör. Git işlemleri GitHub bağlıyken açılır.

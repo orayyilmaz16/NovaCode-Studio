@@ -49,3 +49,6 @@ Depo görünümünde bir dosyaya tıklayınca GitHub'a yönlendirmez: dosya sağ
 
 ## Satır blame
 Durum çubuğunda imlecin bulunduğu satırı en son kimin, ne zaman değiştirdiği görünür ("Ad, 3 gün önce · commit özeti"). Tıklayınca kısa commit karması panoya kopyalanır. Bilgi yerel `git blame` çıktısıdır, hiçbir yere gönderilmez.
+
+## Dosya geçmişi ve stash önizlemesi
+Gezginde bir dosyaya sağ tıklayıp **Dosya geçmişini göster**'i seçince Git panelinde o dosyayı değiştiren commit'ler listelenir; birine tıklayınca fark açılır. Stash listesinde bir satıra tıklarsan stash'in içindeki dosyaları görür, birine tıklayınca farkını açarsın. Hepsi yerel git verisidir.

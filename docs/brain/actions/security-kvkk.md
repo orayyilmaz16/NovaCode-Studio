@@ -106,6 +106,9 @@ Satır blame için eklenen `git:blameLine` salt okunurdur: `guard` (GitHub bağl
 ## Sohbet bağlamı gizli dosya koruması (23.12.2026)
 Sohbet/ajan penceresinin etkin dosya bağlamı artık `SECRET_FILE` ile aynı desenle (`src/services/aiContext.ts`) gizli dosyaları (.env, anahtar, kimlik bilgisi) hiç göndermez; önceden yalnız ajan araçları ve satır içi tamamlama korunuyordu. Desen eşitliği `ai-context.test.cjs` ile zorlanır. Ayrıntı: [[actions/ai-assistant|ai-assistant]].
 
+## git:fileLog ve git:stashFiles (23.12.2026)
+Dosya geçmişi ve stash önizlemesi için eklenen iki git kanalı salt okunurdur: `guard` (GitHub bağlı + geçerli yol), dosya yolu `safeRelPaths` ile depo içinde, stash indeksi `stashRef` ile doğrulanır, `--` ayracıyla seçenek enjeksiyonu yok. Veri yerel git geçmişidir (commit başlığı, yazar adı); cihazdan çıkmaz, kaydedilmez. Testler: `git.test.cjs`, `blame.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

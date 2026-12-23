@@ -44,6 +44,9 @@ Bağlam menüsüne **Adı kopyala**, **Özellikler** (boyut, son değişiklik, k
 ## İki dosyayı karşılaştır (23.12.2026)
 Çoklu seçimde tam iki dosya seçiliyken menüde **Seçilenleri karşılaştır** (`expCompare`): `useFileOperations.handleCompare` iki dosyayı `fs:readFile` ile okur (çalışma klasörü sınırı ve ikili/büyük dosya reddi mevcut kanalda), açık sekmede kaydedilmemiş düzenleme varsa disk yerine o içerik kullanılır, mevcut fark sekmesi altyapısıyla (`DiffInfo`, kimlik `diff:compare:<a>|<b>`) yan yana fark açar. Git gerekmez, yeni IPC yok, veri cihazdan çıkmaz. İkili/çok büyük dosyada fark sekmesi uyarı notu gösterir.
 
+## Dosya geçmişini göster (23.12.2026)
+Sağ tık menüsüne **Dosya geçmişini göster** eklendi (yalnız dosyalarda); Git panelinde o dosyanın commit listesi açılır. Ayrıntı [[actions/git-github|git-github]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

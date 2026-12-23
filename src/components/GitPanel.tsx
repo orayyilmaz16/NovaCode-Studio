@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GitHistory } from './GitHistory';
+import { useFileHistoryRequest, requestFileHistory } from '../services/fileHistoryBridge';
 import { AiCommitButton } from './AiCommitButton';
 import { GitPrimaryButton } from './GitPrimaryButton';
 import { isPrimaryBusy, primaryAction } from '../services/gitPrimaryAction';
@@ -227,6 +228,18 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const setHistAllPersist = (v: boolean) => { setHistAll(v); try { localStorage.setItem('nova.git.histAll', v ? '1' : '0'); } catch { /* depolama kapalı */ } };
   const [commits, setCommits] = useState<GitCommitInfo[]>([]);
   const [stashes, setStashes] = useState<GitStash[]>([]);
+  // Stash önizlemesi: satıra tıklayınca stash'in dokunduğu dosyalar (salt okunur) listelenir
+  const [openStash, setOpenStash] = useState<number | null>(null);
+  const [stashFiles, setStashFiles] = useState<Record<number, Array<{ status: string; path: string }>>>({});
+  // Dosya geçmişi: gezgin menüsünden gelen istek (göreli yol) → o dosyayı değiştiren commit'ler
+  const histReq = useFileHistoryRequest();
+  const [fileHist, setFileHist] = useState<{ path: string; commits: Array<{ hash: string; author: string; when: string; subject: string }> } | null>(null);
+  useEffect(() => {
+    if (!histReq || !currentRepoPath || !api?.gitFileLog) { setFileHist(null); return; }
+    let live = true;
+    void api.gitFileLog(currentRepoPath, histReq, 30).then((r) => { if (live) setFileHist({ path: histReq, commits: r.success ? r.commits ?? [] : [] }); });
+    return () => { live = false; };
+  }, [histReq, currentRepoPath]);
   const [openCommit, setOpenCommit] = useState<string | null>(null);
   const [commitFiles, setCommitFiles] = useState<Record<string, GitCommitFile[]>>({});
   const [repoInfo, setRepoInfo] = useState<GithubRepoInfo | null>(null);
@@ -941,7 +954,13 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       {stashes.length > 0 && (
         <Section id="stash" title={t('scmStashes')} count={stashes.length} open={!!open.stash} onToggle={() => tog('stash')}>
           {stashes.map((s) => (
-            <div key={s.index} className="group flex items-center gap-1.5 ps-3 pe-2 h-[22px] rounded hover:bg-zinc-800/50" title={`${s.message} · ${s.when}`}>
+            <React.Fragment key={s.index}>
+            <div className="group flex items-center gap-1.5 ps-3 pe-2 h-[22px] rounded hover:bg-zinc-800/50 cursor-pointer" title={`${s.message} · ${s.when}`} role="button" aria-expanded={openStash === s.index}
+              onClick={() => {
+                const next = openStash === s.index ? null : s.index;
+                setOpenStash(next);
+                if (next !== null && !stashFiles[next]) void api.gitStashFiles(repo, next).then((r) => setStashFiles((m) => ({ ...m, [next]: r.success ? r.files ?? [] : [] })));
+              }}>
               <Archive size={13} className="text-zinc-500 shrink-0" />
               <span className="truncate flex-1 text-zinc-300">{s.message}</span>
               <span className="hidden group-hover:flex items-center">
@@ -963,6 +982,37 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
               </span>
               <span className="text-[10px] text-zinc-500 shrink-0">{s.when}</span>
             </div>
+            {openStash === s.index && (
+              <div className="ps-8 pe-2 pb-1">
+                {(stashFiles[s.index] ?? []).length === 0 ? (
+                  <div className="text-[11px] text-zinc-500 h-[20px] flex items-center">{stashFiles[s.index] ? t('scmStashEmpty') : t('scmLoading')}</div>
+                ) : (stashFiles[s.index] ?? []).map((f) => (
+                  <button key={f.path} type="button" className="flex w-full items-center gap-1.5 h-[20px] text-start text-[11.5px] text-zinc-400 hover:text-zinc-100"
+                    onClick={() => void openFileDiff({ path: f.path, ref: `stash@{${s.index}}` }, t('scmDiffCommit').replace('{n}', splitPath(f.path).name).replace('{h}', `stash@{${s.index}}`))}>
+                    <span className="w-3 shrink-0 font-mono text-zinc-500">{f.status}</span>
+                    <span className="truncate">{f.path}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            </React.Fragment>
+          ))}
+        </Section>
+      )}
+
+      {/* Dosya geçmişi (gezgin: sağ tık → Dosya geçmişini göster) */}
+      {fileHist && (
+        <Section title={t('scmFileHistory').replace('{n}', splitPath(fileHist.path).name)} count={fileHist.commits.length} open onToggle={() => requestFileHistory(null)}
+          actions={<button className={iconBtn} title={t('scmFileHistoryClose')} aria-label={t('scmFileHistoryClose')} onClick={(e) => { e.stopPropagation(); requestFileHistory(null); }}><X size={12} /></button>}>
+          {fileHist.commits.length === 0 ? (
+            <div className="ps-3 text-[11px] text-zinc-500 h-[22px] flex items-center">{t('scmFileHistoryNone')}</div>
+          ) : fileHist.commits.map((c) => (
+            <button key={c.hash} type="button" title={`${c.hash} · ${c.author} · ${c.when}`} className="group flex w-full items-center gap-1.5 ps-3 pe-2 h-[22px] rounded text-start hover:bg-zinc-800/50"
+              onClick={() => void openFileDiff({ path: fileHist.path, ref: c.hash }, t('scmDiffCommit').replace('{n}', splitPath(fileHist.path).name).replace('{h}', c.hash))}>
+              <span className="font-mono text-[10.5px] text-zinc-500 shrink-0">{c.hash}</span>
+              <span className="truncate flex-1 text-zinc-300">{c.subject}</span>
+              <span className="text-[10px] text-zinc-500 shrink-0">{c.when}</span>
+            </button>
           ))}
         </Section>
       )}

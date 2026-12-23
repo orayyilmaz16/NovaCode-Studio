@@ -386,6 +386,24 @@ export const SCM_TEXT = {
   edUnpinTab: {
     tr: "Sabitlemeyi kaldır (kapatılabilir olur)", en: "Unpin tab (makes it closable)", de: "Tab lösen (kann dann geschlossen werden)", ru: "Открепить вкладку (её можно будет закрыть)", ar: "إلغاء التثبيت (يمكن إغلاقها بعد ذلك)", es: "Desfijar pestaña (se podrá cerrar)", fr: "Désépingler l’onglet (il pourra être fermé)", az: "Sabitləməni ləğv et (bağlana bilər)",
   },
+  scmStashEmpty: {
+    tr: "Bu stash dosya içermiyor.", en: "This stash has no files.", de: "Dieser Stash enthält keine Dateien.", ru: "В этом stash нет файлов.", ar: "لا يحتوي هذا الـ stash على ملفات.", es: "Este stash no tiene archivos.", fr: "Ce stash ne contient aucun fichier.", az: "Bu stash fayl ehtiva etmir.",
+  },
+  scmLoading: {
+    tr: "Yükleniyor...", en: "Loading...", de: "Wird geladen...", ru: "Загрузка...", ar: "جارٍ التحميل...", es: "Cargando...", fr: "Chargement...", az: "Yüklənir...",
+  },
+  scmFileHistory: {
+    tr: "Geçmiş: {n}", en: "History: {n}", de: "Verlauf: {n}", ru: "История: {n}", ar: "السجل: {n}", es: "Historial: {n}", fr: "Historique : {n}", az: "Tarixçə: {n}",
+  },
+  scmFileHistoryClose: {
+    tr: "Dosya geçmişini kapat", en: "Close file history", de: "Dateiverlauf schließen", ru: "Закрыть историю файла", ar: "إغلاق سجل الملف", es: "Cerrar historial del archivo", fr: "Fermer l’historique du fichier", az: "Fayl tarixçəsini bağla",
+  },
+  scmFileHistoryNone: {
+    tr: "Bu dosya için commit bulunamadı.", en: "No commits found for this file.", de: "Keine Commits für diese Datei gefunden.", ru: "Для этого файла коммитов не найдено.", ar: "لم يتم العثور على commits لهذا الملف.", es: "No se encontraron commits para este archivo.", fr: "Aucun commit trouvé pour ce fichier.", az: "Bu fayl üçün commit tapılmadı.",
+  },
+  expFileHistory: {
+    tr: "Dosya geçmişini göster", en: "Show file history", de: "Dateiverlauf anzeigen", ru: "Показать историю файла", ar: "عرض سجل الملف", es: "Mostrar historial del archivo", fr: "Afficher l’historique du fichier", az: "Fayl tarixçəsini göstər",
+  },
   scmSelected: {
     tr: "({n} seçili)", en: "({n} selected)", de: "({n} ausgewählt)", ru: "(выбрано {n})", ar: "({n} محدد)", es: "({n} seleccionados)", fr: "({n} sélectionnés)", az: "({n} seçilib)",
   },

@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: git:fileLog, git:stashFiles, köprü, Git paneli bölümleri, 8 dil, testler. Açık: yok. <!-- alan: git-github -->
 - 23.12.2026: sekme sabitleme (pinnedTabs.ts, iğne düğmesi, kapanma koruması), 8 dil, pinned-tabs.test.cjs + e2e. Açık: yok. <!-- alan: editor-tools -->
 - 23.12.2026: sohbet bağlamında gizli dosya koruması (aiContext.ts, SECRET_FILE ile aynı desen), çip boyut/kesme gösterir, 8 dil, ai-context.test.cjs. Açık: yok. <!-- alan: ai-assistant -->
 - 23.12.2026: git:blameLine (salt okunur, guard + yol doğrulama), StatusBlame, 8 dil, git.test.cjs + blame.test.cjs. Dosya geçmişi paneli ve stash önizlemesi henüz yok. Açık: dosya geçmişi paneli (git:log -- dosya) ve stash önizlemesi. <!-- alan: git-github -->
@@ -169,5 +170,4 @@ Kurallar:
 - 22.12.2026: fs:statItem (salt okunur), Özellikler/Adı kopyala/Yolları kopyala, Alt+Enter ve Shift+Alt+C, 8 dil, testler. Açık: yok. <!-- alan: explorer -->
 - 22.12.2026: useTabGroups.ts (doSplit, closeInGroup, dropTab vb.), App.tsx 2097 → 2050, bütçe 2070. Açık: yok. <!-- alan: ui-design -->
 - 22.12.2026: Geri al oluşturmayı kapsar (yalnız yeni öğe), Shift+ok/Ctrl+Boşluk seçimi, aria-multiselectable + canlı bölge, e2e genişledi (klasör kopya, ad çakışması, Shift+tık) ve sağlamlaştırıldı, vault hız eşiği 30 sn. Açık: yok. <!-- alan: explorer -->
-- 22.12.2026: useSaveFile.ts (kaydet + otomatik kayıt), App.tsx 2177 → 2097, bütçe 2110. Açık: yok (kapandı 22.12.2026: App.tsx bölmesi tamamlandı; kalan gövde sekme/bölme yönetimi isteğe bağlı). <!-- alan: performance -->
 <!-- durum:end -->

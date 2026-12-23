@@ -87,6 +87,21 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exit
   ok((await call('git:blameLine', dir, 'a.txt', 1)).success === false, 'blame: GitHub bağlı değilken kilitli (diğer git kanallarıyla aynı)');
   connected = true;
 
+  // ---- Dosya geçmişi (git:fileLog) ve stash önizlemesi (git:stashFiles) ----
+  const fl = await call('git:fileLog', dir, 'a.txt', 10);
+  ok(fl.success && fl.commits.length === 1 && fl.commits[0].subject === 'feat: first' && /^[0-9a-f]+$/.test(fl.commits[0].hash), 'dosya geçmişi: dosyayı değiştiren commit listelenir');
+  ok((await call('git:fileLog', dir, 'yok.txt', 10)).commits.length === 0, 'dosya geçmişi: izlenmeyen dosya → boş');
+  ok((await call('git:fileLog', dir, '../x', 10)).success === false, 'dosya geçmişi: yol geçişi reddedildi');
+  ok((await call('git:fileLog', dir, '-p', 10)).success === false || (await call('git:fileLog', dir, '-p', 10)).commits.length === 0, 'dosya geçmişi: "-" ile başlayan yol seçenek sayılmaz');
+  fs.writeFileSync(path.join(dir, 'a.txt'), 'a\nstash değişikliği\n');
+  g('stash', 'push', '-m', 'test stash');
+  const sf = await call('git:stashFiles', dir, 0);
+  ok(sf.success && sf.files.some((f) => f.path === 'a.txt' && f.status === 'M'), 'stash önizleme: değişen dosya ve durum harfi');
+  ok((await call('git:stashFiles', dir, -1)).success === false && (await call('git:stashFiles', dir, '0;x')).success === false, 'stash önizleme: geçersiz indeks reddedildi');
+  const sd = await call('git:diffFile', dir, { path: 'a.txt', ref: 'stash@{0}' });
+  ok(sd.success && /stash değişikliği/.test(sd.modified) && !/stash değişikliği/.test(sd.original), 'stash dosya farkı: ref=stash@{0} ile özgün/değişen içerik');
+  g('stash', 'drop', 'stash@{0}');
+
   // ---- Fark (diff) ----
   fs.writeFileSync(path.join(dir, 'a.txt'), 'a\nyeni satır\n');
   let d = await call('git:diffFile', dir, { path: 'a.txt', staged: false });
