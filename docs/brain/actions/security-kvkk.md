@@ -100,6 +100,9 @@ Gezgin "Çoğalt" için `fs:copyItem`: yalnız yerel, kaynak ve hedef çalışma
 ## fs:statItem (22.12.2026)
 Özellikler menüsü için eklenen `fs:statItem` yalnız üst veri döndürür (boyut, tarih, klasörde öğe sayısı); çalışma klasörü dışı ve uzak yollar reddedilir, içerik okunmaz, yeni 3. parti yok. Testi `fs-handlers.test.cjs`.
 
+## git:blameLine (23.12.2026)
+Satır blame için eklenen `git:blameLine` salt okunurdur: `guard` (GitHub bağlı + geçerli yol), `safeRelPaths` ile depo içi yol, tamsayı satır (1..10⁷), `--` ile seçenek enjeksiyonu yok. Yazar adı yerel git geçmişinden okunur; cihazdan çıkmaz, kaydedilmez, analitiğe girmez. Testler: `git.test.cjs`, `blame.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

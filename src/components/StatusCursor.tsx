@@ -13,6 +13,8 @@ import { useCompletionState } from '../services/aiCompletion';
 import { useLsp } from '../services/lspStore';
 import { languageFromName } from '../services/lang';
 import { CompletionIcon } from './CompletionIcon';
+import { timeAgo } from '../services/timeAgo';
+import { relativeToRoot } from '../services/blame';
 
 // Durum çubuğunun sık değişen parçaları kendi aboneliğini taşır: imleç/tanı/LSP değişince yalnız bu küçük bileşenler çizilir,
 // 1600 satırlık App değil (P-02).
@@ -36,6 +38,33 @@ export const StatusCursor = React.memo(function StatusCursor({ onOpen }: { onOpe
     <button className="status-item" onClick={onOpen} title={`${t('cmdGoToLine')} (Ctrl+G)`}>
       {t('scmLnCol').replace('{l}', String(cursor.line)).replace('{c}', String(cursor.col))}
       {cursor.selected > 0 && <span className="text-zinc-500">{t('scmSelected').replace('{n}', String(cursor.selected))}</span>}
+    </button>
+  );
+});
+
+// Satır blame (GitLens benzeri, yalnız imlecin satırı): "Ad, 3 gün önce · özet". Yerel `git blame` çıktısıdır, hiçbir yere gönderilmez.
+// İmleç satırı değişince 350 ms sonra sorulur; eski yanıt yeni satırı ezmez. Tıklayınca kısa karma panoya kopyalanır.
+export const StatusBlame = React.memo(function StatusBlame({ repo, filePath }: { repo: string; filePath: string }) {
+  const cursor = useCursor();
+  const line = cursor?.line ?? 0;
+  const [info, setInfo] = useState<{ hash?: string; author?: string; ts?: number; summary?: string; uncommitted?: boolean } | null>(null);
+  useEffect(() => {
+    const api = window.electronAPI;
+    const rel = relativeToRoot(repo, filePath);
+    if (!api?.gitBlameLine || !rel || !line) { setInfo(null); return; }
+    let live = true;
+    const id = window.setTimeout(() => {
+      api.gitBlameLine(repo, rel, line).then((r) => { if (live) setInfo(r.success && !r.none && (r.hash || r.uncommitted) ? r : null); }, () => { if (live) setInfo(null); });
+    }, 350);
+    return () => { live = false; window.clearTimeout(id); };
+  }, [repo, filePath, line]);
+  if (!info) return null;
+  if (info.uncommitted) return <span className="status-item hidden @xl:inline-flex text-zinc-500">{t('scmBlameNew')}</span>;
+  const label = `${info.author ?? ''}, ${timeAgo(info.ts)}`;
+  const tip = t('scmBlameTip').replace('{h}', info.hash ?? '').replace('{a}', info.author ?? '').replace('{d}', info.ts ? new Date(info.ts).toLocaleString() : '-').replace('{s}', info.summary ?? '');
+  return (
+    <button className="status-item hidden @xl:inline-flex text-zinc-500 max-w-[22rem] truncate" title={tip} aria-label={tip} onClick={() => { try { void navigator.clipboard.writeText(info.hash ?? ''); } catch { /* pano kapalı */ } }}>
+      {label}{info.summary ? ` · ${info.summary}` : ''}
     </button>
   );
 });

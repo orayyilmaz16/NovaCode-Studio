@@ -46,3 +46,6 @@ Depo görünümünde bir dosyaya tıklayınca GitHub'a yönlendirmez: dosya sağ
 ---
 🌐 [English](Git-and-GitHub)
 <!-- vault:lang:end -->
+
+## Satır blame
+Durum çubuğunda imlecin bulunduğu satırı en son kimin, ne zaman değiştirdiği görünür ("Ad, 3 gün önce · commit özeti"). Tıklayınca kısa commit karması panoya kopyalanır. Bilgi yerel `git blame` çıktısıdır, hiçbir yere gönderilmez.

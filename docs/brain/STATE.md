@@ -74,7 +74,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 502 |
-| `electron-preload.cjs` | 433 |
+| `electron-preload.cjs` | 434 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -96,7 +96,7 @@
 | `electron/dev/notebook-kernel.cjs` | 178 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-hunks.cjs` | 121 |
-| `electron/git/git.cjs` | 646 |
+| `electron/git/git.cjs` | 663 |
 | `electron/git/github.cjs` | 562 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
@@ -136,9 +136,9 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2055 |
+| `src/App.tsx` | 2056 |
 | `src/main.tsx` | 42 |
-| `src/types.ts` | 851 |
+| `src/types.ts` | 852 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -226,7 +226,7 @@
 | `src/components/SmartWelcome.tsx` | 168 |
 | `src/components/SnippetsEditor.tsx` | 96 |
 | `src/components/SplashScreen.tsx` | 56 |
-| `src/components/StatusCursor.tsx` | 174 |
+| `src/components/StatusCursor.tsx` | 203 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 733 |
 | `src/components/TestPanel.tsx` | 223 |
@@ -258,6 +258,7 @@
 | `src/services/analytics.ts` | 72 |
 | `src/services/appHelpers.ts` | 35 |
 | `src/services/appMenus.ts` | 220 |
+| `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 58 |
 | `src/services/brandIcons.ts` | 27 |
@@ -390,7 +391,7 @@
 | `src/i18n/uiTextNotebook.ts` | 92 |
 | `src/i18n/uiTextPrivacy.ts` | 65 |
 | `src/i18n/uiTextRemote.ts` | 180 |
-| `src/i18n/uiTextScm.ts` | 534 |
+| `src/i18n/uiTextScm.ts` | 540 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTheme.ts` | 1463 |
 
@@ -485,6 +486,7 @@
 | `scripts/tests/autocommit.test.cjs` | 138 |
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
+| `scripts/tests/blame.test.cjs` | 32 |
 | `scripts/tests/bookmarks.test.cjs` | 42 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
 | `scripts/tests/canvas.test.cjs` | 104 |
@@ -526,7 +528,7 @@
 | `scripts/tests/git-numstat.test.cjs` | 68 |
 | `scripts/tests/git-primary.test.cjs` | 151 |
 | `scripts/tests/git-ui-actions.test.cjs` | 77 |
-| `scripts/tests/git.test.cjs` | 163 |
+| `scripts/tests/git.test.cjs` | 177 |
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
 | `scripts/tests/history-filter.test.cjs` | 27 |
@@ -645,7 +647,7 @@
 | dialog | `dialog:openFiles`, `dialog:openFolder` |
 | ext | `ext:checkUpdates`, `ext:details`, `ext:install`, `ext:list`, `ext:search`, `ext:uninstall` |
 | fs | `fs:copyItem`, `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:statItem`, `fs:writeFile` |
-| git | `git:amend`, `git:applyHunks`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
+| git | `git:amend`, `git:applyHunks`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | http | `http:send` |
@@ -673,7 +675,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1486 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1488 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 142 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

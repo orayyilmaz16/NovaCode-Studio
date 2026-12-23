@@ -73,6 +73,20 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exit
   const lg = await call('git:log', dir);
   ok(lg.commits.length === 1 && lg.commits[0].subject === 'feat: first', 'log');
 
+  // ---- Satır blame (git:blameLine) ----
+  const bl = await call('git:blameLine', dir, 'a.txt', 1);
+  ok(bl.success && /^[0-9a-f]{8}$/.test(bl.hash) && bl.author === 'T' && bl.summary === 'feat: first' && bl.ts > 0, 'blame: hash, yazar, özet, zaman');
+  ok((await call('git:blameLine', dir, 'a.txt', 99)).none === true, 'blame: dosya dışı satır → none');
+  ok((await call('git:blameLine', dir, '../x', 1)).success === false, 'blame: yol geçişi reddedildi');
+  ok((await call('git:blameLine', dir, 'a.txt', -1)).success === false && (await call('git:blameLine', dir, 'a.txt', '1; rm')).success === false, 'blame: geçersiz satır numarası reddedildi');
+  ok((await call('git:blameLine', dir, 'a.txt', 1.5)).success === false, 'blame: tamsayı olmayan satır reddedildi');
+  fs.writeFileSync(path.join(dir, 'a.txt'), 'a\nyeni satır\n');
+  ok((await call('git:blameLine', dir, 'a.txt', 2)).uncommitted === true, 'blame: kaydedilmemiş satır uncommitted işaretlenir');
+  fs.writeFileSync(path.join(dir, 'a.txt'), 'a');
+  connected = false;
+  ok((await call('git:blameLine', dir, 'a.txt', 1)).success === false, 'blame: GitHub bağlı değilken kilitli (diğer git kanallarıyla aynı)');
+  connected = true;
+
   // ---- Fark (diff) ----
   fs.writeFileSync(path.join(dir, 'a.txt'), 'a\nyeni satır\n');
   let d = await call('git:diffFile', dir, { path: 'a.txt', staged: false });

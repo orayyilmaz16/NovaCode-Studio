@@ -373,6 +373,23 @@ function register({ runGit, github, isValidPath }) {
     };
   }));
 
+  // ---- Satır blame (durum çubuğu): yalnız tek satır, salt okunur; yol depo içinde olmalı, satır numarası tamsayı ----
+  // Çıktı porcelain: "<hash> <orig> <final> [n]" ardından author / author-time / summary. Sahnelenmemiş satır: hash tamamen sıfır.
+  ipcMain.handle('git:blameLine', guard(async (repoPath, relPath, line) => {
+    const rel = safeRelPaths(repoPath, [relPath]);
+    if (!rel) return bad('invalid-paths');
+    if (!Number.isInteger(line) || line < 1 || line > 10000000) return bad('invalid-line');
+    const res = await runGit(['blame', '-L', `${line},${line}`, '--porcelain', '--', rel[0]], repoPath);
+    if (!res.success) return { success: true, none: true }; // izlenmeyen dosya / henüz commit yok / satır dosya dışı
+    const text = res.stdout;
+    const head = /^([0-9a-f]{40}) /m.exec(text);
+    if (!head) return { success: true, none: true };
+    const field = (name) => { const m = new RegExp('^' + name + ' (.*)$', 'm').exec(text); return m ? m[1] : ''; };
+    const hash = head[1];
+    if (/^0+$/.test(hash)) return { success: true, uncommitted: true };
+    return { success: true, hash: hash.slice(0, 8), author: field('author').slice(0, 80), ts: (Number(field('author-time')) || 0) * 1000 || undefined, summary: field('summary').slice(0, 200) };
+  }));
+
   // ---- Ref (dal / etiket / commit) doğrulama: git'e yalnız var olan, "-" ile başlamayan adlar gider ----
   const REF_RE = /^[A-Za-z0-9._\/@{}~^-]{1,200}$/;
   const SHA_RE = /^[0-9a-f]{4,40}$/i;

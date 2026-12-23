@@ -46,3 +46,6 @@ Clicking a file in the repo view does not redirect to GitHub: it opens as a read
 ---
 🌐 [Türkçe](Git-ve-GitHub)
 <!-- vault:lang:end -->
+
+## Line blame
+The status bar shows who last changed the line under the cursor and when ("Name, 3 days ago · commit subject"). Click to copy the short commit hash. The data comes from local `git blame` and is never sent anywhere.

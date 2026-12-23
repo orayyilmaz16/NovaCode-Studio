@@ -21,6 +21,9 @@ Durum çubuğunda `LF`/`CRLF`; tıklayınca öteki türe çevirir (`TextModel.pu
 ## Test
 `scripts/tests/bookmarks.test.cjs` (saf mantık, sınırlar, bozuk kayıt, kaynak bağları), `scripts/e2e-live.cjs` arama/kaydet senaryosu (gerçek uygulamada Ctrl+Alt+K → localStorage + kenar işareti, LF ⇄ CRLF çevirme).
 
+## Blame öğesiyle birlikte durum çubuğu (23.12.2026)
+Durum çubuğunda sıra: imleç, girinti, UTF-8, **blame** (yalnız git deposunda), **LF/CRLF**, tamamlama, biçimlendirici, LSP, dil. Blame ayrıntısı [[actions/git-github|git-github]] notundadır.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

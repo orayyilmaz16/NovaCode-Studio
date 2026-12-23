@@ -374,6 +374,12 @@ export const SCM_TEXT = {
   scmEolTip: {
     tr: "Satır sonunu {k} yap", en: "Convert line endings to {k}", de: "Zeilenenden in {k} umwandeln", ru: "Преобразовать окончания строк в {k}", ar: "تحويل نهايات الأسطر إلى {k}", es: "Convertir finales de línea a {k}", fr: "Convertir les fins de ligne en {k}", az: "Sətir sonlarını {k} et",
   },
+  scmBlameNew: {
+    tr: "Kaydedilmemiş / yeni satır", en: "Uncommitted / new line", de: "Nicht committet / neue Zeile", ru: "Не закоммичено / новая строка", ar: "غير مُودَع / سطر جديد", es: "Sin confirmar / línea nueva", fr: "Non validé / nouvelle ligne", az: "Commit edilməyib / yeni sətir",
+  },
+  scmBlameTip: {
+    tr: "{h} · {a} · {d}\n{s}\n(Karmayı kopyalamak için tıkla)", en: "{h} · {a} · {d}\n{s}\n(Click to copy the hash)", de: "{h} · {a} · {d}\n{s}\n(Zum Kopieren des Hashs klicken)", ru: "{h} · {a} · {d}\n{s}\n(Нажмите, чтобы скопировать хеш)", ar: "{h} · {a} · {d}\n{s}\n(انقر لنسخ المعرّف)", es: "{h} · {a} · {d}\n{s}\n(Haz clic para copiar el hash)", fr: "{h} · {a} · {d}\n{s}\n(Cliquez pour copier le hash)", az: "{h} · {a} · {d}\n{s}\n(Heşi kopyalamaq üçün klikləyin)",
+  },
   scmSelected: {
     tr: "({n} seçili)", en: "({n} selected)", de: "({n} ausgewählt)", ru: "(выбрано {n})", ar: "({n} محدد)", es: "({n} seleccionados)", fr: "({n} sélectionnés)", az: "({n} seçilib)",
   },
