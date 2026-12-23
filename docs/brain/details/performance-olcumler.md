@@ -16,6 +16,9 @@ Satırları `memo` ile ayırmak ölçüldü: yeni `nav` senaryosu (20 ok tuşu) 
 ## Ölçüm tekrarı (19.12.2026)
 `render-bench` çizim/commit SAYAR (süre ölçmez), bu yüzden "makine yüksüzken tekrar al" ihtiyacı yoktur: 37 Chrome/VS Code işlemi açıkken alınan sonuç tabanla birebir aynı (load 8/548, sidebar 16/815, palette 9/1098, nav 23/361, resize 10/820, drag 12/492; idle ve mouse 0). Açılış JS'i 6.704 KB (tavan 8.179, taban 6.527: +%2,7, yeni servis/şablon kodu), ana paket bütçesi içinde. Süre ölçümü gerektiren iş çıkarsa (ör. açılış ms) ayrıca yüksüz makine şartı konur.
 
+## Paket boyutu ve test süresi (23.12.2026, ölçüm)
+**Paket:** açılışta yüklenen ana parçalar: `index` 393 kB (gzip 124), `i18n` 304 kB (gzip 107; 8 dilin ortak metinleri), `react-vendor` 210 kB (gzip 65); `PtyView`, `babel`, `markdown`, `estree`, `i18n-later`, `i18n-theme` tembel parçalardır. **Yapılmadı:** kullanılmayan dilleri açılışta yüklememek; metinler anahtar başına `{tr, en, de, …}` nesnesi olduğundan dile göre parçalamak 1500+ anahtarın yeniden biçimlenmesini (ya da derleme zamanı dönüştürücüsünü) gerektirir. Tahmini kazanç: tr kullanıcısı için ~95 kB gzip. **Test süresi:** `npm test` ≈ 65–85 sn; koşucu zaten paralel ve en yavaş önce (`orderBySlowest`), alt sınırı en uzun test belirler (`ports` ≈ 34 sn, `git-branchops` ≈ 25 sn, gerçek port ve gerçek git); bu ikisi bölünmeden süre belirgin düşmez. Hızlı ön kontrol: `npm test -- --changed`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
