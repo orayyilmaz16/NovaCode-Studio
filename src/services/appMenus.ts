@@ -1,6 +1,9 @@
 import { type MenuGroup } from '../components/MenuBar';
 import type { PaletteCommand } from '../components/CommandPalette';
 import { t } from '../i18n/uiText';
+import '../i18n/uiTextHelp'; // yardım metinleri (menü ve palet etiketi)
+import { formatCombo, getBindings } from './keybindings';
+import { openShortcutSheet } from './shortcutSheet';
 import { runEditorAction, copySelection, pasteClipboard } from './editorBridge';
 import { recordHabit } from './habits';
 import { mcpAvailable } from './mcpStore';
@@ -151,6 +154,7 @@ export function buildAppMenus(c: MenuContext): MenuGroup[] {
   ] },
   { id: 'help', label: t('mnHelp'), items: [
     { label: t('mnWelcome'), onClick: () => { setShowSettings(false); setShowLanding(true); } },
+    { label: t('shOpen'), ...(getBindings().shortcutSheet ? { shortcut: formatCombo(getBindings().shortcutSheet) } : {}), onClick: openShortcutSheet },
     { label: t('mnShortcuts'), onClick: () => L.openSettingsAt('shortcuts') },
     { separator: true },
     { label: t('mnDocs'), onClick: () => L.openDocs('#readme') },
@@ -219,5 +223,8 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'closeSplit', label: t('cmdCloseSplit'), run: L.closeSplitView },
   { id: 'keybindings', label: t('kbOpen'), run: L.openKeybindings },
   ...editorToolCommands()
+
+  { id: 'shortcutSheet', label: t('shOpen'), shortcut: formatCombo(getBindings().shortcutSheet ?? null) || undefined, run: openShortcutSheet },
+  { id: 'keybindings', label: t('kbOpen'), run: L.openKeybindings }
   ];
 }

@@ -72,12 +72,15 @@ Yeni ayarlar: `localHistory` (varsayılan açık), `localHistoryMax` (5-30). Kul
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[i18n]] · [[ui-design]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
-- **Kullanıcı belgesi:** [[Kisayollar]] · [[Shortcuts]]
+- **Kullanıcı belgesi:** [[Kisayollar]] · [[docs/wiki/Shortcuts|Shortcuts]]
 - **Ayrıntı notları:** [[settings-bicimlendirme]] · [[settings-tema]]
 - **Denetleyen testler:** `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`
 - **İzlediği kod:** `src/services/settings.ts`, `src/components/SettingsPage.tsx`, `src/components/KeybindingsEditor.tsx`, `src/services/editorTheme.ts`, `src/services/keybindings.ts`, `src/services/SettingsContext.tsx`, `src/services/settingsNav.ts`, `src/services/settingsSearch.ts`, `src/services/palettes.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[collab-invite]] (kod ×1)
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]] · [[karar-2026-12#04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz|04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç …]] · [[karar-2026-12#04.12.2026 — Ayarlar kategori içinde özellik bölmelerine ayrıldı|04.12.2026 — Ayarlar kategori içinde özellik bölmelerin…]] · [[karar-2026-12#04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıldı|04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıl…]]
+
+- **Komşu aksiyonlar:** [[docs/brain/actions/shortcuts|shortcuts]] (kod ×2, test ×1) · [[collab-invite]] (kod ×1)
+- **İlgili kararlar (tahmini):** [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]] · [[karar-2026-12#04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz|04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç …]] · [[karar-2026-12#04.12.2026 — Ayarlar kategori içinde özellik bölmelerine ayrıldı|04.12.2026 — Ayarlar kategori içinde özellik bölmelerin…]] · [[karar-2026-12#04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıldı|04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıl…]] · [[karar-2026-12#04.12.2026 — Ayar araması yeniden yazıldı|04.12.2026 — Ayar araması yeniden yazıldı]]
 - **Son sürümler (tahmini):** [[v1.19.13]] · [[v1.13.8]] · [[v1.13.7]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

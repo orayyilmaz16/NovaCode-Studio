@@ -1,0 +1,1 @@
+- 23.12.2026: Ctrl+F1 kısayol hızlı başvurusu, karşılamada Başlarken listesi, aria-live duyuru servisi (sekme/kayıt) ve prefers-contrast/forced-colors CSS eklendi; hepsi cihaz içi. Açık: gerçek Electron'da Ctrl+F1 (Monaco odaktayken), NVDA/Narrator ve Windows Yüksek Karşıtlık elle denenmeli. <!-- alan: shortcuts -->

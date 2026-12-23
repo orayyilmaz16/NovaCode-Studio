@@ -42,6 +42,7 @@ export const COMMANDS: KbCommand[] = [
   { id: 'focusOtherGroup', labelKey: 'cmdFocusOtherGroup', def: null, scope: 'app' },
   { id: 'closeSplit', labelKey: 'cmdCloseSplit', def: null, scope: 'app' },
   { id: 'keybindings', labelKey: 'kbOpen', def: null, scope: 'app' },
+  { id: 'shortcutSheet', labelKey: 'shOpen', def: 'Ctrl+F1', scope: 'app' },
   { id: 'find', labelKey: 'cmdFind', def: 'Ctrl+F', scope: 'editor', monaco: 'actions.find' },
   { id: 'replace', labelKey: 'cmdReplace', def: 'Ctrl+H', scope: 'editor', monaco: 'editor.action.startFindReplace' },
   { id: 'format', labelKey: 'cmdFormat', def: 'Alt+Shift+F', scope: 'editor', monaco: 'editor.action.formatDocument' },
