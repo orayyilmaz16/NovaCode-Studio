@@ -1,1 +1,0 @@
-- 22.12.2026: obsidian.md 17,7 → 9,8 KB (tarihli bölümler details/obsidian-gorunum-ve-dogrulama.md); PR şablonu 3 aksiyon ve CONTRIBUTING'ten bağlandı (sağlık skoru 100/100 hedefi); 4 bayat açık iş kapatıldı. Otopilot overrides önerisi, açılış bütçesi ve taslak geri yükleme testinin zaten var olduğu doğrulandı. Açık: yok. <!-- alan: obsidian -->

@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**45** aksiyon, **168** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **10**.",
+			"text": "## Kural → test bağı\n\n**45** aksiyon, **169** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **10**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -303,7 +303,7 @@
 		{
 			"id": "t-performance",
 			"type": "text",
-			"text": "## performance (6 test)\n\n[[performance]]\n\n`app-helpers` · `perf` · `render-bench` · `panel-sizes` · `app-size` · `shortcut-handler`",
+			"text": "## performance (7 test)\n\n[[performance]]\n\n`app-helpers` · `perf` · `render-bench` · `panel-sizes` · `app-size` · `shortcut-handler` · +1",
 			"x": 1040,
 			"y": 1740,
 			"width": 440,

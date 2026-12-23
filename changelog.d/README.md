@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-144304-gezgin-sanallastirma-ed13|improve · Performans]] → [[explorer]] · [[performance]] · [[docs/brain/actions/audit|audit]]
 - [[20261223-143555-kasa-baglanti-bolme-fcdd|docs · Kasa]] → [[explorer]] · [[monitoring]] · [[remote-ssh]]
 
 Bağlam: [[MAP]]

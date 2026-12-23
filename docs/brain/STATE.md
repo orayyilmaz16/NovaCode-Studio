@@ -180,7 +180,7 @@
 | `src/components/EditorArea.tsx` | 945 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1237 |
+| `src/components/FileTree.tsx` | 1295 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GitHistory.tsx` | 355 |
 | `src/components/GitPanel.tsx` | 1179 |
@@ -428,7 +428,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 406 |
+| `scripts/e2e-live.cjs` | 410 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -635,6 +635,7 @@
 | `scripts/tests/update.test.cjs` | 291 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 497 |
+| `scripts/tests/virtual-tree.test.cjs` | 19 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |

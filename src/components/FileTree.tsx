@@ -43,6 +43,9 @@ import { getRecentFolders } from '../services/recentFolders';
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
+/** Bu kadar satırdan sonra gezgin pencereli (sanallaştırılmış) çizilir; taşma payı satır sayısı. */
+export const VIRTUAL_MIN = 400;
+const VIRTUAL_OVERSCAN = 12;
 type SortMode = 'foldersFirst' | 'filesFirst' | 'mixed' | 'type' | 'modified' | 'size';
 
 export interface FileTreeProps {
@@ -344,6 +347,49 @@ export const FileTree: React.FC<FileTreeProps> = ({
     return out;
   }, [tree, isOpen]);
 
+  // ---- Sanallaştırma (büyük ağaçlar) ----
+  // Görünen satır sayısı VIRTUAL_MIN'i aşınca satırlar düz ve pencereli çizilir: yalnız ekrandakiler (+ taşma payı) DOM'dadır.
+  // Satır adı yazılırken (yeniden adlandırma/yeni öğe) iç içe çizime dönülür (satır içi giriş kutusu konumu için); küçük ağaçlarda
+  // animasyonlu iç içe çizim kalır.
+  const virtual = visible.length > VIRTUAL_MIN && !creating && !renamingId;
+  const listRef = useRef<HTMLDivElement>(null);
+  const [win, setWin] = useState({ start: 0, end: 80 });
+  const listTop = () => {
+    const tree = treeRef.current, list = listRef.current;
+    return tree && list ? list.getBoundingClientRect().top - tree.getBoundingClientRect().top + tree.scrollTop : 0;
+  };
+  useEffect(() => {
+    const tree = treeRef.current;
+    if (!virtual || !tree) return;
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const rel = tree.scrollTop - listTop();
+      const start = Math.max(0, Math.floor(rel / rowH) - VIRTUAL_OVERSCAN);
+      const end = Math.min(visible.length, Math.ceil((rel + tree.clientHeight) / rowH) + VIRTUAL_OVERSCAN);
+      setWin((w) => (w.start === start && w.end === end ? w : { start, end }));
+    };
+    const schedule = () => { if (!raf) raf = window.requestAnimationFrame(measure); };
+    measure();
+    tree.addEventListener('scroll', schedule, { passive: true });
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+    ro?.observe(tree);
+    return () => { tree.removeEventListener('scroll', schedule); ro?.disconnect(); if (raf) window.cancelAnimationFrame(raf); };
+  }, [virtual, rowH, visible.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** Satırı görünür yap: DOM'daysa scrollIntoView; sanallaştırmada DOM'da olmayabilir, konumu hesaplanıp kaydırılır. */
+  const revealRow = (id: string) => {
+    const tree = treeRef.current;
+    if (!tree) return;
+    const el = tree.querySelector<HTMLElement>(`[data-row-id="${CSS.escape(id)}"]`);
+    if (el) { el.scrollIntoView({ block: 'nearest' }); return; }
+    if (!virtual) return;
+    const idx = visible.findIndex((r) => r.node.item.id === id);
+    if (idx < 0) return;
+    const top = listTop() + idx * rowH;
+    if (top < tree.scrollTop) tree.scrollTop = top;
+    else if (top + rowH > tree.scrollTop + tree.clientHeight) tree.scrollTop = top + rowH - tree.clientHeight;
+  };
+
   // Açık ama içi okunmamış (lazy) klasörler: gizli/izlenmeyen (node_modules, .git, .venv…) ve derin klasörler açılınca yüklenir.
   // Tam yenilemeden sonra da (ağaç yeniden kurulunca) açık kalan klasörün içi geri gelir. Filtre yazarken yüklenmez (tüm node_modules açılmasın).
   useEffect(() => {
@@ -428,7 +474,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       return next;
     });
     const id = window.setTimeout(() => {
-      treeRef.current?.querySelector<HTMLElement>(`[data-row-id="${CSS.escape(activeFileId)}"]`)?.scrollIntoView({ block: 'nearest' });
+      revealRow(activeFileId);
     }, 220);
     return () => window.clearTimeout(id);
   }, [activeFileId, autoReveal]);
@@ -769,9 +815,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
   // Odaktaki satırı görünür tut
   useEffect(() => {
     if (!focusedId) return;
-    const el = treeRef.current?.querySelector<HTMLElement>(`[data-row-id="${CSS.escape(focusedId)}"]`);
-    el?.scrollIntoView({ block: 'nearest' });
-  }, [focusedId]);
+    revealRow(focusedId);
+  }, [focusedId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Satır içi ad girişi için ortak özellikler (bileşen en üstte tanımlı: yeniden bağlanıp odağı kaybetmez)
   const inputProps = {
@@ -803,8 +848,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
     return <>{parts}</>;
   };
 
-  const renderRows = (nodes: DNode[], depth: number): React.ReactNode =>
-    nodes.map((node) => {
+  /** Tek satır (başlık): normal ve sanallaştırılmış (düz) çizim ortak kullanır. */
+  const rowFor = (node: DNode, depth: number): React.ReactNode => {
       const item = node.item;
       const isFolder = node.isFolder;
       const open = isFolder && isOpen(item);
@@ -816,9 +861,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       const nameCls = pb?.e ? 'text-rose-400' : pb?.w ? 'text-amber-300' : decor && decor !== 'dir' ? GIT_NAME_COLOR[decor] ?? '' : '';
       const dropping = dropId === item.id;
 
-      return (
-        <div key={item.id}>
-          {renaming ? (
+      return renaming ? (
             <NameInput
               {...inputProps}
               depth={depth}
@@ -905,7 +948,17 @@ ${t('expIgnoredTip')}` : item.path}
                 <span className={`font-mono text-[11px] shrink-0 w-3 text-center ${GIT_NAME_COLOR[decor]?.split(' ')[0] ?? 'text-zinc-400'}`}>{decor}</span>
               )}
             </div>
-          )}
+      );
+    };
+
+  const renderRows = (nodes: DNode[], depth: number): React.ReactNode =>
+    nodes.map((node) => {
+      const item = node.item;
+      const isFolder = node.isFolder;
+      const open = isFolder && isOpen(item);
+      return (
+        <div key={item.id}>
+          {rowFor(node, depth)}
 
           {isFolder && (
             <Collapse open={open}>
@@ -1151,7 +1204,12 @@ ${t('expIgnoredTip')}` : item.path}
                       onCancel={() => setCreating(null)}
                     />
                   )}
-                  {renderRows(tree, 0)}
+                  {virtual ? (
+                    // Pencereli düz liste: üst/alt boşluk ekran dışı satırların yerini tutar (kaydırma çubuğu gerçek uzunluğu gösterir)
+                    <div ref={listRef} style={{ paddingTop: win.start * rowH, paddingBottom: Math.max(0, visible.length - win.end) * rowH }}>
+                      {visible.slice(win.start, win.end).map((r) => <div key={r.node.item.id}>{rowFor(r.node, r.depth)}</div>)}
+                    </div>
+                  ) : renderRows(tree, 0)}
                   {filtering && tree.length === 0 && <p className="px-4 py-3 text-[12px] text-zinc-500">{t('expNoMatches')}</p>}
                   {!filtering && !hasContent && (
                     <div className="px-4 py-4 text-[12px] text-zinc-500 space-y-2 animate-fade-in">
