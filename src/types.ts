@@ -171,6 +171,19 @@ export interface GitDiffRequest {
   orig?: string;
   staged?: boolean;
   ref?: string;
+  /** Dal karşılaştırma: ref ile birlikte verilirse sol taraf base ile ref'in ortak atasındaki sürümdür. */
+  base?: string;
+}
+
+export interface GitCompareResult {
+  success: boolean;
+  stderr?: string;
+  ahead?: number;
+  behind?: number;
+  commits?: Array<{ hash: string; author: string; when: string; subject: string }>;
+  commitsTruncated?: boolean;
+  files?: Array<{ status: string; path: string; orig?: string }>;
+  filesTruncated?: boolean;
 }
 
 export interface GitStash {
@@ -752,6 +765,10 @@ export interface ElectronBridge {
   gitPushTag: (repoPath: string, name: string) => Promise<GitResult>;
   gitStashList: (repoPath: string) => Promise<{ success: boolean; stashes: GitStash[] }>;
   gitStashFiles: (repoPath: string, index: number) => Promise<{ success: boolean; stderr?: string; files?: Array<{ status: string; path: string }> }>;
+  /** Salt okunur dal karşılaştırma: head'de olup base'de olmayan commit'ler ve ortak atadan beri değişen dosyalar. Hatalar: invalid-ref, compare-failed. */
+  gitCompare: (repoPath: string, base: string, head: string) => Promise<GitCompareResult>;
+  /** `commit.template` ayarındaki şablon metni ('#' satırları atılmış); yoksa boş. */
+  gitCommitTemplate: (repoPath: string) => Promise<{ success: boolean; template?: string }>;
   gitFileLog: (repoPath: string, relPath: string, limit?: number) => Promise<{ success: boolean; stderr?: string; commits?: Array<{ hash: string; author: string; when: string; subject: string }> }>;
   gitStashPush: (repoPath: string, message?: string, includeUntracked?: boolean) => Promise<GitResult>;
   gitStashApply: (repoPath: string, index: number) => Promise<GitResult>;

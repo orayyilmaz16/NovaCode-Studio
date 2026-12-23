@@ -74,7 +74,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 502 |
-| `electron-preload.cjs` | 440 |
+| `electron-preload.cjs` | 442 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -95,8 +95,9 @@
 | `electron/dev/lsp.cjs` | 301 |
 | `electron/dev/notebook-kernel.cjs` | 178 |
 | `electron/dev/testrun.cjs` | 176 |
+| `electron/git/git-extras.cjs` | 48 |
 | `electron/git/git-hunks.cjs` | 121 |
-| `electron/git/git.cjs` | 685 |
+| `electron/git/git.cjs` | 725 |
 | `electron/git/github.cjs` | 562 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
@@ -139,7 +140,7 @@
 |---|---|
 | `src/App.tsx` | 2023 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 858 |
+| `src/types.ts` | 875 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -166,6 +167,7 @@
 | `src/components/ChipSlider.tsx` | 58 |
 | `src/components/CommandPalette.tsx` | 191 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
+| `src/components/CommitTemplateButton.tsx` | 55 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
 | `src/components/ComposerPicker.tsx` | 107 |
@@ -182,8 +184,9 @@
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 1305 |
 | `src/components/FileTypeIcon.tsx` | 226 |
+| `src/components/GitCompare.tsx` | 128 |
 | `src/components/GitHistory.tsx` | 355 |
-| `src/components/GitPanel.tsx` | 1179 |
+| `src/components/GitPanel.tsx` | 1195 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
 | `src/components/GithubAccount.tsx` | 162 |
 | `src/components/GithubProfile.tsx` | 23 |
@@ -215,7 +218,7 @@
 | `src/components/PortsPanel.tsx` | 152 |
 | `src/components/Preview.tsx` | 385 |
 | `src/components/ProblemsPanel.tsx` | 87 |
-| `src/components/PtyView.tsx` | 152 |
+| `src/components/PtyView.tsx` | 185 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 313 |
 | `src/components/RemoteMenu.tsx` | 162 |
@@ -230,6 +233,7 @@
 | `src/components/StatusCursor.tsx` | 203 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 733 |
+| `src/components/TerminalSearchBar.tsx` | 65 |
 | `src/components/TestPanel.tsx` | 223 |
 | `src/components/ThinkingMenu.tsx` | 148 |
 | `src/components/TimelinePanel.tsx` | 151 |
@@ -267,6 +271,7 @@
 | `src/services/bulkRename.ts` | 46 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 164 |
+| `src/services/commitType.ts` | 31 |
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
 | `src/services/composerPicker.ts` | 144 |
@@ -292,6 +297,7 @@
 | `src/services/formatConfig.ts` | 89 |
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 89 |
+| `src/services/gitCompare.ts` | 31 |
 | `src/services/gitExplain.ts` | 31 |
 | `src/services/gitFormatOnly.ts` | 92 |
 | `src/services/gitGraph.ts` | 58 |
@@ -341,6 +347,7 @@
 | `src/services/tasks.ts` | 135 |
 | `src/services/terminalBridge.ts` | 54 |
 | `src/services/terminalMenu.ts` | 100 |
+| `src/services/terminalSearch.ts` | 41 |
 | `src/services/terminalText.ts` | 164 |
 | `src/services/testParse.ts` | 154 |
 | `src/services/testRunStore.ts` | 106 |
@@ -380,7 +387,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 981 |
+| `src/i18n/uiText.ts` | 982 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -391,6 +398,7 @@
 | `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 595 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
+| `src/i18n/uiTextGitExtras.ts` | 132 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
@@ -503,6 +511,7 @@
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/collab-invite.test.cjs` | 62 |
+| `scripts/tests/commit-type.test.cjs` | 80 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/composer-picker.test.cjs` | 38 |
@@ -535,6 +544,7 @@
 | `scripts/tests/fs-handlers.test.cjs` | 310 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
+| `scripts/tests/git-compare.test.cjs` | 135 |
 | `scripts/tests/git-hunks.test.cjs` | 176 |
 | `scripts/tests/git-numstat.test.cjs` | 68 |
 | `scripts/tests/git-primary.test.cjs` | 151 |
@@ -665,7 +675,7 @@
 | dialog | `dialog:openFiles`, `dialog:openFolder` |
 | ext | `ext:checkUpdates`, `ext:details`, `ext:install`, `ext:list`, `ext:search`, `ext:uninstall` |
 | fs | `fs:copyItem`, `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:importFiles`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:statItem`, `fs:statMany`, `fs:unzip`, `fs:writeFile`, `fs:zipItems` |
-| git | `git:amend`, `git:applyHunks`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
+| git | `git:amend`, `git:applyHunks`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | http | `http:send` |

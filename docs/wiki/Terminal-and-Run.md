@@ -3,6 +3,7 @@
 ## Terminal
 - Real PTY (xterm.js); PowerShell, CMD and Git Bash, detected profiles, multiple sessions.
 - `Ctrl+Click` opens `path:line` or a link.
+- `Ctrl+F` searches the terminal output: Enter for next, Shift+Enter for previous, Esc closes; match-case and regular-expression options. Matches split across a wrapped line are not found.
 - A classic pipe terminal can be chosen instead.
 - PTY has mostly been tested on Windows; macOS and Linux have not been broadly verified.
 

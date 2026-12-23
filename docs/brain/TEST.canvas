@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**45** aksiyon, **173** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **13**.",
+			"text": "## Kural → test bağı\n\n**45** aksiyon, **175** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **14**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -193,7 +193,7 @@
 		{
 			"id": "t-git-github",
 			"type": "text",
-			"text": "## git-github (9 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +3",
+			"text": "## git-github (11 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +5",
 			"x": 520,
 			"y": 2776,
 			"width": 440,
@@ -367,7 +367,7 @@
 			"x": 1536,
 			"y": -64,
 			"width": 488,
-			"height": 3012,
+			"height": 3036,
 			"color": "5"
 		},
 		{
@@ -453,11 +453,11 @@
 		{
 			"id": "t-terminal",
 			"type": "text",
-			"text": "## terminal (4 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports`",
+			"text": "## terminal (5 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type`",
 			"x": 1560,
 			"y": 1624,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "5"
 		},
 		{
@@ -465,7 +465,7 @@
 			"type": "text",
 			"text": "## testing (4 test)\n\n[[testing]]\n\n`run-tests` · `testrun` · `testparse` · `boot-check`",
 			"x": 1560,
-			"y": 1812,
+			"y": 1836,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -475,7 +475,7 @@
 			"type": "text",
 			"text": "## text-buffer (4 test)\n\n[[text-buffer]]\n\n`snippets-io` · `textbuffer` · `history` · `snippets`",
 			"x": 1560,
-			"y": 2000,
+			"y": 2024,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -485,7 +485,7 @@
 			"type": "text",
 			"text": "## ui-design (5 test)\n\n[[ui-design]]\n\n`sidebar-responsive` · `stored-number` · `layout-menu` · `location-picker` · `palettes`",
 			"x": 1560,
-			"y": 2188,
+			"y": 2212,
 			"width": 440,
 			"height": 172,
 			"color": "5"
@@ -495,7 +495,7 @@
 			"type": "text",
 			"text": "## updates (2 test)\n\n[[updates]]\n\n`update` · `whats-new`",
 			"x": 1560,
-			"y": 2400,
+			"y": 2424,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -505,7 +505,7 @@
 			"type": "text",
 			"text": "## versioning (3 test)\n\n[[versioning]]\n\n`release` · `changelog-fragments` · `release-beta`",
 			"x": 1560,
-			"y": 2588,
+			"y": 2612,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -515,7 +515,7 @@
 			"type": "text",
 			"text": "## wiki (2 test)\n\n[[wiki]]\n\n`wiki` · `obsidian`",
 			"x": 1560,
-			"y": 2776,
+			"y": 2800,
 			"width": 440,
 			"height": 148,
 			"color": "5"

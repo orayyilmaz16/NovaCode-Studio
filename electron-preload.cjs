@@ -380,6 +380,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitPushTag: (repoPath, name) => ipcRenderer.invoke('git:pushTag', repoPath, name),
   gitStashList: (repoPath) => ipcRenderer.invoke('git:stashList', repoPath),
   gitStashFiles: (repoPath, index) => ipcRenderer.invoke('git:stashFiles', repoPath, index),
+  gitCompare: (repoPath, base, head) => ipcRenderer.invoke('git:compare', repoPath, base, head),
+  gitCommitTemplate: (repoPath) => ipcRenderer.invoke('git:commitTemplate', repoPath),
   gitFileLog: (repoPath, relPath, limit) => ipcRenderer.invoke('git:fileLog', repoPath, relPath, limit),
   gitStashPush: (repoPath, message, includeUntracked) => ipcRenderer.invoke('git:stashPush', repoPath, message, includeUntracked),
   gitStashApply: (repoPath, index) => ipcRenderer.invoke('git:stashApply', repoPath, index),
