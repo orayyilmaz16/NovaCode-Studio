@@ -30,3 +30,4 @@ Panel eylemleri (ajan/YZ paneli, tam ekran, Zen, kenar çubuğu seçimi) `src/se
 - **Kardeş notlar:** [[performance-olcumler]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+ 

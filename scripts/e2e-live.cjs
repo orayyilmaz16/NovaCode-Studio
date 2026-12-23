@@ -202,7 +202,7 @@ async function searchAndSave() {
 }
 
 async function bigTree() {
-  console.log('\n== Gezgin: büyük klasör (3000 dosya) çizim ölçümü ==');
+  console.log('\n== Gezgin: büyük klasör (3000 dosya) sanallaştırma ==');
   const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-ws-'));
   fs.mkdirSync(path.join(wsDir, 'big'));
   for (let i = 0; i < 3000; i++) fs.writeFileSync(path.join(wsDir, 'big', `dosya-${String(i).padStart(4, '0')}.txt`), 'x');
@@ -214,14 +214,18 @@ async function bigTree() {
     ok(await waitFor(() => app.ev(`!![...document.querySelectorAll('[role=treeitem]')].find((x) => (x.innerText || '').trim() === 'big')`), 8000), 'gezgin ağacı çizildi');
     await sleep(2500); // klasör varsayılan açık
     const n = await app.ev(`document.querySelectorAll('[role=treeitem]').length`);
-    ok(n >= 3000, '3000 dosya satırı ağaçta', String(n));
-    ok(await app.ev(`getComputedStyle(document.querySelector('[role=treeitem]')).contentVisibility === 'auto'`), 'satırlar content-visibility:auto (ekran dışı çizilmez)');
-    // Ölçüm: yazı boyutu değişince tüm satırların yerleşimi yeniden hesaplanır; ekran dışı satırlar atlanıyorsa belirgin hızlıdır
-    const t = await app.ev(`(() => { const tree = document.querySelector('[role=tree]'); const rows = [...document.querySelectorAll('[role=treeitem]')];
-      const run = (v) => { rows.forEach((r) => { r.style.contentVisibility = v; }); const t0 = performance.now(); for (let i = 0; i < 5; i++) { tree.style.fontSize = (13 + (i % 2)) + 'px'; void tree.offsetHeight; } tree.style.fontSize = ''; return (performance.now() - t0) / 5; };
-      run('visible'); const vis = run('visible'); run('auto'); const auto = run('auto'); return { vis: Math.round(vis * 10) / 10, auto: Math.round(auto * 10) / 10 }; })()`);
-    console.log(`     yerleşim süresi (ms/yineleme): tümü çizilirse ${t.vis} · content-visibility ile ${t.auto}`);
-    ok(t.auto <= t.vis, 'content-visibility yerleşimi yavaşlatmaz', JSON.stringify(t));
+    ok(n > 20 && n < 200, '3000 dosyalı klasörde yalnız ekrandaki satırlar DOM\'da (sanallaştırma)', String(n));
+    ok(await app.ev(`(() => { const t = document.querySelector('[role=tree]'); const l = t.querySelector('[role=treeitem]').parentElement.parentElement; return l.scrollHeight > t.clientHeight * 20; })()`), 'liste toplam uzunluğu 3000 satıra göre ayarlı (kaydırma çubuğu gerçek)');
+    // Sona kaydır: son dosya çizilir, ilk dosya DOM'dan kalkar; tıklayınca açılır
+    await app.ev(`document.querySelector('[role=tree]').scrollTop = 1e9`); await sleep(600);
+    ok(await waitFor(() => app.ev(`!![...document.querySelectorAll('[role=treeitem]')].find((x) => (x.getAttribute('title') || '').endsWith('dosya-2999.txt'))`), 5000), 'sona kaydırınca son dosya (dosya-2999) çizilir');
+    ok(await app.ev(`![...document.querySelectorAll('[role=treeitem]')].find((x) => (x.getAttribute('title') || '').endsWith('dosya-0000.txt'))`), 'ilk dosya DOM\'dan kalktı (pencere kaydı)');
+    await app.ev(`[...document.querySelectorAll('[role=treeitem]')].find((x) => (x.getAttribute('title') || '').endsWith('dosya-2999.txt')).click()`); await sleep(800);
+    ok(await app.ev(`[...document.querySelectorAll('[role=treeitem]')].some((x) => (x.getAttribute('title') || '').endsWith('dosya-2999.txt') && x.getAttribute('aria-selected') === 'true')`), 'sondaki satıra tıklayınca seçilir ve dosya açılır');
+    // Ctrl+Home benzeri: Home tuşu ağaçta ilk satıra odaklanır ve kaydırır
+    await app.ev(`document.querySelector('[role=tree]').focus()`); await app.key('Home', 0, 'Home'); await sleep(600);
+    ok(await waitFor(() => app.ev(`!![...document.querySelectorAll('[role=treeitem]')].find((x) => (x.getAttribute('title') || '').endsWith('dosya-0000.txt'))`), 5000), 'Home tuşu başa kaydırır ve ilk dosya yeniden çizilir');
+    ok(await app.ev(`getComputedStyle(document.querySelector('[role=treeitem]')).contentVisibility === 'auto'`), 'satırlar content-visibility:auto');
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 

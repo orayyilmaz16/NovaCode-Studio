@@ -160,8 +160,9 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: FileTree rowFor + pencereli düz liste (VIRTUAL_MIN 400), revealRow, virtual-tree.test.cjs, e2e bigtree (kaydırma/son-ilk dosya/Home). Yeni öğe ve yeniden adlandırma girişinde iç içe çizime döner. Açık: yok. <!-- alan: performance -->
 - 23.12.2026: 5 aksiyon notu bölündü (yeni details: security-ipc-kanallari, ai-dikte-komutlar-baglam, remote-ssh-ozellikler), reads bağları eklendi, biten açık iş kapandı, DECISIONS + obsidian.md. Skor 100/100. Açık: yok. <!-- alan: obsidian -->
-- 23.12.2026: satırlarda content-visibility:auto (3000 dosya: 156→67 ms, e2e bigtree), kısayol işleyicisi shortcutHandler.ts (+test), App 2021 satır. Açık: gerçek pencereli sanallaştırma (iç içe kapsayıcı yeniden yazımı) yapılmadı. <!-- alan: performance -->
+- 23.12.2026: satırlarda content-visibility:auto (3000 dosya: 156→67 ms, e2e bigtree), kısayol işleyicisi shortcutHandler.ts (+test), App 2021 satır. Açık: yok (23.12.2026: gerçek pencereli sanallaştırma eklendi, bkz. performance notu). <!-- alan: performance -->
 - 23.12.2026: updateChannel (allowPrerelease yalnız beta===true) + katılımcı göstergesi (collabPeers). Açık: beta ön sürüm yayın akışı (release.mjs/ci-cd) kurucu kararı bekliyor; bu yüzden beta bugün etkisiz. <!-- alan: updates -->
 - 23.12.2026: ssh.cjs copyItem/statItem, fs:copyItem/statItem/statMany uzak yönlendirme, uzak kopya Geri al'a yazılmaz. ssh-sftp.test.cjs 9 yeni denetim. Açık: yok. <!-- alan: remote-ssh -->
 - 23.12.2026: palet * modu (yer imi listesi), treeSort modified/size + fs:statMany (yalnız çalışma klasörü içi), 8 dil, testler. Açık: yok. <!-- alan: explorer -->
@@ -169,5 +170,4 @@ Kurallar:
 - 23.12.2026: fs:importFiles (yerel seçici, SECRET_FILE/symlink atlanır, ezmez), menü, Geri al, 8 dil, fs-handlers testleri. Sürükle-bırak güvenlik nedeniyle bilerek yok. Açık: yok. <!-- alan: explorer -->
 - 23.12.2026: bulkRename.ts (saf plan), BulkRenameDialog, gezgin çoklu seçim menüsü, 8 dil, bulk-rename.test.cjs + e2e. Açık: yok. <!-- alan: explorer -->
 - 23.12.2026: git:fileLog, git:stashFiles, köprü, Git paneli bölümleri, 8 dil, testler. Açık: yok. <!-- alan: git-github -->
-- 23.12.2026: sekme sabitleme (pinnedTabs.ts, iğne düğmesi, kapanma koruması), 8 dil, pinned-tabs.test.cjs + e2e. Açık: yok. <!-- alan: editor-tools -->
 <!-- durum:end -->

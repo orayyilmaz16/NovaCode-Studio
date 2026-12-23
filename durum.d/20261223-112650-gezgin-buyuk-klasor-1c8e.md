@@ -1,1 +1,1 @@
-- 23.12.2026: satırlarda content-visibility:auto (3000 dosya: 156→67 ms, e2e bigtree), kısayol işleyicisi shortcutHandler.ts (+test), App 2021 satır. Açık: gerçek pencereli sanallaştırma (iç içe kapsayıcı yeniden yazımı) yapılmadı. <!-- alan: performance -->
+- 23.12.2026: satırlarda content-visibility:auto (3000 dosya: 156→67 ms, e2e bigtree), kısayol işleyicisi shortcutHandler.ts (+test), App 2021 satır. Açık: yok (23.12.2026: gerçek pencereli sanallaştırma eklendi, bkz. performance notu). <!-- alan: performance -->
