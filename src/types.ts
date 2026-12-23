@@ -443,7 +443,7 @@ export interface ElectronBridge {
     files: () => Promise<{ root: string; files: string[] }>;
     text: (opts: { query: string; regex?: boolean; caseSensitive?: boolean; wholeWord?: boolean; include?: string; exclude?: string; id?: string }) => Promise<{ results: SearchHit[]; truncated: boolean; error?: string; partial?: boolean; cancelled?: boolean }>;
     /** Çok terimli akıllı arama (en çok 8 düz terim): isabetler hangi terimleri içerdiğini (t) taşır; names = yol/dosya adı eşleşmeleri. */
-    smart: (opts: { terms: string[]; caseSensitive?: boolean; id?: string }) => Promise<SmartSearchResult>;
+    smart: (opts: { terms: string[]; caseSensitive?: boolean; include?: string; exclude?: string; id?: string }) => Promise<SmartSearchResult>;
     cancel: (id: string) => Promise<{ success: boolean }>;
     replace: (opts: ReplaceOpts) => Promise<ReplaceResult>;
   };

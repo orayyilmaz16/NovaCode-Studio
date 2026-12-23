@@ -154,7 +154,7 @@ function cleanTerms(terms) {
   }
   return out;
 }
-async function searchMulti(root, { terms, caseSensitive = false, maxResults = MAX_MULTI_RESULTS, signal }) {
+async function searchMulti(root, { terms, caseSensitive = false, maxResults = MAX_MULTI_RESULTS, include = '', exclude = '', signal }) {
   const list = cleanTerms(terms);
   if (!list.length) return { results: [], names: [], truncated: false, terms: [] };
   const res = list.map((t) => buildRe(t, false, caseSensitive, false));
@@ -189,7 +189,7 @@ async function searchMulti(root, { terms, caseSensitive = false, maxResults = MA
     }
     return hits;
   };
-  const files = await listFiles(root, signal, true);
+  const files = scopeFiles(root, await listFiles(root, signal, true), include, exclude); // kapsam: yalnız mevcut listeyi süzer
   const names = [];
   for (const f of files) {
     if (SECRET.test(f)) continue;
@@ -361,7 +361,7 @@ function register({ getRoot, getSsh }) {
       // Uzak çalışma alanı: yalnız düz metin (regex uzak içerikte kapalı), bütçeli SFTP gezintisi (ssh-search.cjs)
       if (remote) {
         if (opts.regex) return { results: [], truncated: false, error: 'remote-regex' };
-        return await ssh.fs.searchText({ query: opts.query, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, signal: ac.signal });
+        return await ssh.fs.searchText({ query: opts.query, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, include: opts.include, exclude: opts.exclude, signal: ac.signal });
       }
       return await searchText(root, { query: opts.query, regex: !!opts.regex, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, maxResults: 300, include: opts.include, exclude: opts.exclude, signal: ac.signal });
     } finally {
@@ -378,7 +378,7 @@ function register({ getRoot, getSsh }) {
     const ac = new AbortController();
     if (id) active.set(id, ac);
     try {
-      return await searchMulti(root, { terms: opts.terms, caseSensitive: !!opts.caseSensitive, signal: ac.signal });
+      return await searchMulti(root, { terms: opts.terms, caseSensitive: !!opts.caseSensitive, include: opts.include, exclude: opts.exclude, signal: ac.signal });
     } finally {
       if (active.get(id) === ac) active.delete(id);
     }

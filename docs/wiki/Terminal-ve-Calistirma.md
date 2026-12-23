@@ -3,7 +3,8 @@
 ## Terminal
 - Gerçek PTY (xterm.js); PowerShell, CMD ve Git Bash, algılanan profiller, çoklu oturum.
 - `Ctrl+Tık` ile `yol:satır` ya da bağlantı açılır.
-- `Ctrl+F` terminal çıktısında arar: Enter sonraki, Shift+Enter önceki, Esc kapatır; büyük/küçük harf ve düzenli ifade seçenekleri var. Satır sarmasında bölünen eşleşmeler bulunmaz.
+- `Ctrl+F` terminal çıktısında arar: Enter sonraki, Shift+Enter önceki, Esc kapatır; büyük/küçük harf ve düzenli ifade seçenekleri var. Sarılmış uzun satırlar tek satır gibi aranır; sarma sınırını kesen eşleşmeler de bulunur.
+- Terminal başlığındaki **Terminali yan yana böl** düğmesi yeni bir terminali mevcut terminalin yanına açar (iki oturum yarı yarıya görünür; yazdığın, tıkladığın terminal etkindir). **Bölmeyi kaldır** ikisini tekrar tek görünüme alır; oturumlar sekmelerde kalır. Bölme yalnız gerçek (PTY) terminalde vardır.
 - İstersen klasik boru terminali seçilebilir.
 - PTY ağırlıklı olarak Windows'ta denenmiştir; macOS ve Linux'ta kapsamlı doğrulama yapılmamıştır.
 

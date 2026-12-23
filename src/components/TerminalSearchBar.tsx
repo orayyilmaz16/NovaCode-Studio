@@ -12,12 +12,14 @@ interface Props {
   collect: () => { lines: string[]; top: number };
   reveal: (m: FindMatch | null) => void;
   onClose: () => void;
+  /** Bölünmüş görünümde sol terminalin arama çubuğu ortadan önce biter. */
+  anchor?: 'end' | 'mid';
 }
 
 const toggle = (on: boolean) => `p-1 rounded motion-press ${on ? 'bg-zinc-700 text-zinc-100' : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'}`;
 const btn = 'p-1 rounded motion-press text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 disabled:opacity-40 disabled:hover:bg-transparent';
 
-export const TerminalSearchBar: React.FC<Props> = ({ collect, reveal, onClose }) => {
+export const TerminalSearchBar: React.FC<Props> = ({ collect, reveal, onClose, anchor = 'end' }) => {
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [cs, setCs] = useState(false);
@@ -47,7 +49,7 @@ export const TerminalSearchBar: React.FC<Props> = ({ collect, reveal, onClose })
   const label = !query ? '' : res.invalid ? t('gxFindBadRegex') : n === 0 ? t('gxFindNone') : `${idx + 1}/${n}${res.capped ? '+' : ''}`;
 
   return (
-    <div role="search" aria-label={t('gxFindLabel')} dir="ltr" className="absolute top-1 end-3 z-10 flex items-center gap-0.5 rounded-md border border-zinc-700/80 bg-nv-side px-1 py-0.5 text-xs"
+    <div role="search" aria-label={t('gxFindLabel')} dir="ltr" className={`absolute top-1 ${anchor === 'mid' ? 'end-[calc(50%+0.75rem)]' : 'end-3'} z-10 flex items-center gap-0.5 rounded-md border border-zinc-700/80 bg-nv-side px-1 py-0.5 text-xs`}
       onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(); } }}>
       <input ref={input} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('gxFindPlaceholder')} aria-label={t('gxFindLabel')} aria-invalid={res.invalid || undefined} spellCheck={false} maxLength={200}
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); step(e.shiftKey ? -1 : 1); } }}

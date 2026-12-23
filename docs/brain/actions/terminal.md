@@ -3,8 +3,8 @@ action: terminal
 purpose: Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [electron/terminal/, src/components/Terminal.tsx, src/services/ptyBus.ts, src/services/terminalBridge.ts, src/services/terminalMenu.ts, src/services/terminalText.ts, src/components/PtyView.tsx, src/components/TerminalSearchBar.tsx, src/services/terminalSearch.ts]
-enforcedBy: [scripts/tests/term.test.cjs, scripts/tests/terminal-menu.test.cjs, scripts/tests/pty.test.cjs, scripts/tests/ports.test.cjs, scripts/tests/commit-type.test.cjs]
+watches: [src/i18n/uiTextOpenItems.ts, electron/terminal/, src/components/Terminal.tsx, src/services/ptyBus.ts, src/services/terminalBridge.ts, src/services/terminalMenu.ts, src/services/terminalText.ts, src/components/PtyView.tsx, src/components/TerminalSearchBar.tsx, src/services/terminalSearch.ts]
+enforcedBy: [scripts/tests/term.test.cjs, scripts/tests/terminal-menu.test.cjs, scripts/tests/pty.test.cjs, scripts/tests/ports.test.cjs, scripts/tests/commit-type.test.cjs, scripts/tests/terminal-wrap-split.test.cjs]
 triggers: ["terminal", "powershell", "cmd", "istem", "ansi", "panel"]
 type: aksiyon
 ---
@@ -60,6 +60,12 @@ Gerçek terminalde (PTY) `Ctrl+F` (⌘+F) arama çubuğunu açar (`TerminalSearc
 - **KVKK:** tampon yalnız bellekte okunur, hiçbir yere yazılmaz/gönderilmez.
 - Test: `scripts/tests/commit-type.test.cjs` (terminalSearch bölümü: harf duyarlılığı, düz metin kaçışı, regex, geçersiz ifade, boş eşleşme döngüsü, sınır, sarmalı gezinme). Elle denenmedi (gerçek Electron): xterm seçim/kaydırma davranışı, `Ctrl+F` ile Gezgin `Ctrl+F` çakışması yok (yalnız terminal odaktayken).
 
+## Yan yana bölme ve sarılmış satır araması (23.12.2026)
+- **Bölme:** başlıktaki "Terminali yan yana böl" düğmesi (`data-term-split`, yalnız gerçek PTY oturumunda) etkin oturumun kabuğuyla yeni bir PTY oturumu açar ve ikisini `[a, b]` çifti olarak yarı yarıya gösterir (`Terminal.tsx` `split`/`pair`; `PtyView` `pane='start'|'end'`, `shown`, `onFocusPane`). Odaklanan (tıklanan) terminal etkin oturum olur: başlık, temizle ve kapat ona uygular. Eşlerden biri kapanınca bölme kalkar; etkin oturum çiftte değilse tek görünüm gösterilir (çift korunur). Ekran okuyucuya `announce` ile bildirilir, her bölme `role=group` + ad taşır. Yeni durum, yeni IPC, yeni bağımlılık yok; veri cihazdan çıkmaz.
+- **Sarılmış satır araması:** xterm sarılmış satırı birden çok tampon satırına böler (`isWrapped`). `terminalSearch.ts` `joinWrapped` sarılmış parçaları mantıksal satırda birleştirir (sondaki boşluk yalnız son parçadan kırpılır), `toBufferPos` bulunan ofseti tampon satır/sütununa çevirir; bu yüzden sarma sınırını kesen eşleşme de bulunur. Geniş (2 hücreli) karakterlerde ofset hücre değil dizge indeksidir (eski sınır; seçim kayabilir).
+- **Gerçek Electron:** `E2E_ONLY=newui` (ConPTY): 400 karakterlik satırda "9012" 39/39 bulundu, bölme iki eşit genişlikte, yazı yalnız odaktaki terminale gitti.
+- **Sınır:** çıktıdaki `yol:satır` bağlantıları (Ctrl+Tık) hâlâ tek tampon satırında aranır; sarılmış bir yol bağlantı olmaz.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -67,10 +73,10 @@ Gerçek terminalde (PTY) `Ctrl+F` (⌘+F) arama çubuğunu açar (`TerminalSearc
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Ayrıntı notları:** [[terminal-sekmeler-ve-gecmis]]
-- **Denetleyen testler:** `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`
-- **İzlediği kod:** `electron/terminal/`, `src/components/Terminal.tsx`, `src/services/ptyBus.ts`, `src/services/terminalBridge.ts`, `src/services/terminalMenu.ts`, `src/services/terminalText.ts`, `src/components/PtyView.tsx`, `src/components/TerminalSearchBar.tsx`, `src/services/terminalSearch.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[git-github]] (test ×1)
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Git/terminal dal karşılaştırma, commit türü/şablonu, terminalde arama (veri cihazdan çıkmaz)|23.12.2026 — Git/terminal: dal karşılaştırma, commit tü…]] · [[karar-2026-12#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bulguları]] · [[karar-2026-12#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmes…]] · [[karar-2026-12#09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugin = Claude uyumlu klasör|09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugi…]] · [[karar-2026-12#08.12.2026 (Alt terminal sağ paneli de kapsar)|08.12.2026 (Alt terminal sağ paneli de kapsar)]]
+- **Denetleyen testler:** `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`
+- **İzlediği kod:** `src/i18n/uiTextOpenItems.ts`, `electron/terminal/`, `src/components/Terminal.tsx`, `src/services/ptyBus.ts`, `src/services/terminalBridge.ts`, `src/services/terminalMenu.ts`, `src/services/terminalText.ts`, `src/components/PtyView.tsx`, `src/components/TerminalSearchBar.tsx`, `src/services/terminalSearch.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[git-github]] (test ×1) · [[i18n]] (kod ×1)
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Açık işlerin kapatılması gerçek Electron senaryosu (newui), kapsam her arama kipinde, eklenti kod-değişim algısı, terminal bölme|23.12.2026 — Açık işlerin kapatılması: gerçek Electron …]] · [[DECISIONS#23.12.2026 — Git/terminal dal karşılaştırma, commit türü/şablonu, terminalde arama (veri cihazdan çıkmaz)|23.12.2026 — Git/terminal: dal karşılaştırma, commit tü…]] · [[karar-2026-12#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bulguları]] · [[karar-2026-12#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmes…]] · [[karar-2026-12#09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugin = Claude uyumlu klasör|09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugi…]]
 - **Son sürümler (tahmini):** [[v1.28.0]] · [[v1.22.0]] · [[v1.21.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

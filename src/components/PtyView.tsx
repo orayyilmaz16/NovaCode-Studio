@@ -5,6 +5,9 @@ import '@xterm/xterm/css/xterm.css';
 import { attachPty } from '../services/ptyBus';
 import { pickCommandLine } from '../services/terminalMenu';
 import { TerminalSearchBar } from './TerminalSearchBar';
+import { t } from '../i18n/uiText';
+import '../i18n/uiTextOpenItems';
+import { joinWrapped, logicalIndexOfRow, toBufferPos, type LogicalLine } from '../services/terminalSearch';
 import type { FindMatch } from '../services/terminalSearch';
 
 // Gerçek terminal görünümü (xterm.js). Gecikmeli yüklenir (ayrı paket parçası); oturumu Terminal.tsx başlatır, burası yalnız çizer ve girdiyi iletir.
@@ -26,6 +29,12 @@ interface Props {
   id: string;
   cwd: string;
   active: boolean;
+  /** Yan yana bölünmüş görünüm: 'start' sol/başta, 'end' sağ/sonda (yalnız görünürken); varsayılan tam alan. */
+  pane?: 'full' | 'start' | 'end';
+  /** Görünür mü (varsayılan: active). Bölünmüş eşin odağı çalmadan görünmesi için active'ten ayrıdır. */
+  shown?: boolean;
+  /** Bu terminale tıklanınca/odaklanınca (bölünmüş görünümde etkin oturumu değiştirmek için). */
+  onFocusPane?: (id: string) => void;
   fontSize: number;
   lineHeight: number;
   cursor: 'block' | 'bar' | 'underline';
@@ -48,7 +57,10 @@ const themeFromCss = () => {
 const FILE_RE = /((?:[A-Za-z]:)?[\w.\\/@~-]+\.[A-Za-z0-9]{1,8}):(\d+)(?::(\d+))?/g;
 const URL_RE = /https?:\/\/[^\s'")>\]]+/g;
 
-export const PtyView: React.FC<Props> = ({ id, cwd, active, fontSize, lineHeight, cursor, scrollback, onReady }) => {
+export const PtyView: React.FC<Props> = ({ id, cwd, active, pane = 'full', shown, onFocusPane, fontSize, lineHeight, cursor, scrollback, onReady }) => {
+  const visible = shown ?? active;
+  const logical = useRef<LogicalLine[]>([]); // son aramanın mantıksal satırları (sonucu tampon konumuna çevirmek için)
+  const focusRef = useRef(onFocusPane); focusRef.current = onFocusPane;
   const host = useRef<HTMLDivElement>(null);
   const term = useRef<XTerm | null>(null);
   const fit = useRef<FitAddon | null>(null);
@@ -71,6 +83,8 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, fontSize, lineHeight
     x.open(el);
     term.current = x;
     fit.current = f;
+    const onFocusIn = () => focusRef.current?.(id);
+    x.textarea?.addEventListener('focus', onFocusIn);
     const doFit = () => { if (el.clientWidth > 20 && el.clientHeight > 20) { try { f.fit(); } catch { /* gizliyken boyut yok */ } } };
     doFit();
 
@@ -133,6 +147,7 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, fontSize, lineHeight
     onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true) });
     return () => {
       onReady?.(id, null);
+      x.textarea?.removeEventListener('focus', onFocusIn);
       ro.disconnect(); mo.disconnect(); link.dispose(); dData.dispose(); dResize.dispose(); detach();
       x.dispose();
       term.current = null; fit.current = null;
@@ -158,26 +173,30 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, fontSize, lineHeight
   }, [active]);
 
   // Arama: tampondaki tüm satırlar okunur (kaydırma dahil); sonuç xterm seçimiyle gösterilir
+  // Sarılmış satırlar tek mantıksal satırda aranır (sınırı kesen eşleşme kaçmaz); sonuç tampon satır/sütununa geri çevrilir.
   const collect = useCallback(() => {
     const b = term.current?.buffer.active;
-    const lines: string[] = [];
-    if (b) for (let i = 0; i < b.length; i++) lines.push(b.getLine(i)?.translateToString(true) ?? '');
-    return { lines, top: b?.viewportY ?? 0 };
+    const rows: { text: string; wrapped: boolean }[] = [];
+    if (b) for (let i = 0; i < b.length; i++) { const ln = b.getLine(i); rows.push({ text: ln?.translateToString(false) ?? '', wrapped: !!ln?.isWrapped }); }
+    logical.current = joinWrapped(rows);
+    return { lines: logical.current.map((l) => l.text), top: logicalIndexOfRow(logical.current, b?.viewportY ?? 0) };
   }, []);
   const reveal = useCallback((m: FindMatch | null) => {
     const x = term.current;
     if (!x) return;
-    if (!m) { x.clearSelection(); return; }
-    x.select(m.col, m.line, m.len);
+    const l = m ? logical.current[m.line] : null;
+    if (!m || !l) { x.clearSelection(); return; }
+    const pos = toBufferPos(l, m.col);
+    x.select(pos.col, pos.row, m.len); // uzunluk hücre sayısıdır; sonraki satıra taşan seçim xterm'de sarılmış satırda sürer
     const top = x.buffer.active.viewportY;
-    if (m.line < top || m.line >= top + x.rows) x.scrollToLine(Math.max(0, m.line - Math.floor(x.rows / 2)));
+    if (pos.row < top || pos.row >= top + x.rows) x.scrollToLine(Math.max(0, pos.row - Math.floor(x.rows / 2)));
   }, []);
   const closeSearch = useCallback(() => { setSearchOpen(false); term.current?.clearSelection(); term.current?.focus(); }, []);
 
   return (
     <>
-      <div ref={host} dir="ltr" className={`${active ? 'absolute inset-0 animate-editor-in' : 'hidden'} px-2 py-1`} data-pty="" />
-      {active && searchOpen && <TerminalSearchBar collect={collect} reveal={reveal} onClose={closeSearch} />}
+      <div ref={host} dir="ltr" {...(visible && pane !== 'full' ? { role: 'group', 'aria-label': t(pane === 'start' ? 'oiPaneA' : 'oiPaneB') } : {})} className={`${!visible ? 'hidden' : pane === 'full' ? 'absolute inset-0 animate-editor-in' : `absolute inset-y-0 w-1/2 animate-editor-in ${pane === 'start' ? 'start-0 border-e border-nv-border' : 'end-0'}`} px-2 py-1`} data-pty="" />
+      {visible && searchOpen && <TerminalSearchBar collect={collect} reveal={reveal} onClose={closeSearch} anchor={pane === 'start' ? 'mid' : 'end'} />}
     </>
   );
 };

@@ -252,7 +252,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       const c = conns.get(active.hostId);
       if (!c || !opts || typeof opts !== 'object') return { results: [], truncated: false };
       const hostId = active.hostId;
-      return searchRemote({ call: (m, ...a) => call(c.sftp, m, ...a), root: active.root, virtualPath: (p) => core.makeRemote(hostId, p), query: opts.query, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, signal: opts.signal });
+      return searchRemote({ call: (m, ...a) => call(c.sftp, m, ...a), root: active.root, virtualPath: (p) => core.makeRemote(hostId, p), query: opts.query, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, include: opts.include, exclude: opts.exclude, signal: opts.signal });
     },
     async readDir(p) {
       try {
