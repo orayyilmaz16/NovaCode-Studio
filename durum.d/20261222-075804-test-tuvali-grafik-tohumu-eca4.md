@@ -1,1 +1,0 @@
-- 22.12.2026: Kasa: TEST.canvas (aksiyon↔test kapsamı, koddan), grafik okunabilirlik tohumu (damgalı, bir kez; kullanıcı ayarı korunur), 2 yeni renk grubu + 2 görünüm, auto-commit damga kuralı, obsidian:live 'çizilene dek bekle' düzeltmesi (h:0 sahte kırpılma). 7 tuval gerçek Obsidian'da kırpılansız. <!-- alan: obsidian -->

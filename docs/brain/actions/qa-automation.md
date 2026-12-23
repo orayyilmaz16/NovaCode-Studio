@@ -76,6 +76,9 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 ## Sekme sabitleme denetimi (23.12.2026)
 `e2e-live` arama/kaydet senaryosu iğneye basınca sekmenin sabitlendiğini ve kapat düğmesinin kalktığını, yolun `localStorage`'a yazıldığını, Ctrl+W'nin sabitlenmiş sekmeyi kapatmadığını ve sabitleme kalkınca düğmenin geri geldiğini gerçek uygulamada sınar (iki ardışık koşu temiz).
 
+## Toplu yeniden adlandırma denetimi (23.12.2026)
+`e2e-live` gezgin senaryosu çoklu seçimden iletişim kutusunu açar, deseni yazar, canlı önizlemeyi doğrular ve gerçek diskte `toplu-1/2/3.txt` oluştuğunu, içeriklerin korunduğunu sınar (iki ardışık koşu temiz).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

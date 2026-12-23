@@ -19,6 +19,7 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - Sürükle-bırak ile taşıma
 - **Çoklu seçim:** Ctrl+tık ekler/çıkarır, Shift+tık aralık seçer, Ctrl+A tümünü seçer, Esc temizler; kopyala, kes, sürükle ve sil toplu çalışır
 - **Özellikler ve kopyalama:** sağ tık menüsünden Adı kopyala ve Özellikler (boyut, tarih, öğe sayısı); çoklu seçimde Yolları kopyala. Kısayollar: Alt+Enter Özellikler, Shift+Alt+C yolu kopyala (Ctrl ile göreli yol)
+- **Toplu yeniden adlandırma:** aynı klasörden birkaç öğe seçip sağ tık → Toplu yeniden adlandır; desen `{ad}`, `{ext}`, `{n}`, `{n:3}` (örn. `foto-{n:3}{ext}`), canlı önizleme gösterilir, çakışma varsa uygulanmaz
 - **Karşılaştır:** iki dosyayı seçip sağ tık → Seçilenleri karşılaştır; yan yana fark sekmesi açılır (git gerekmez, kaydedilmemiş düzenlemeler dahil)
 - **Sekme sabitleme:** sekmedeki iğneye basınca sekme başa gelir ve Ctrl+W, orta tık ya da X ile kapanmaz; iğneyi tekrar basınca kaldırırsın (yalnız bu cihazda saklanır)
 - **Yer imleri:** Ctrl+Alt+K satıra yer imi koyar/kaldırır, Ctrl+Alt+L sonraki, Ctrl+Alt+J önceki yer imine gider; yalnız bu cihazda saklanır
