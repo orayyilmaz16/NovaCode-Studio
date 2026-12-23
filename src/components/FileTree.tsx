@@ -66,6 +66,8 @@ export interface FileTreeProps {
   canUndo?: boolean;
   onUndo?: () => void;
   onProperties?: (item: FileItem) => void;
+  /** Dosyanın git geçmişini Git panelinde gösterir. */
+  onFileHistory?: (item: FileItem) => void;
   /** Seçili iki dosyayı yan yana karşılaştırır (git dışı). */
   onCompare?: (a: FileItem, b: FileItem) => void;
   /** Sürükle-bırak: mutlak kaynak yolu çalışma klasörü içindeki hedef klasöre taşınır. */
@@ -188,6 +190,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   canUndo,
   onUndo,
   onProperties,
+  onFileHistory,
   onCompare,
   onMove,
   onDelete,
@@ -575,6 +578,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       { label: t('expCopyPath'), icon: <Copy size={13} />, disabled: !item.path, onClick: () => item.path && copy(item.path) },
       { label: t('expCopyRelPath'), icon: <Copy size={13} />, disabled: !item.path, onClick: () => item.path && copy(relPath(item.path)) },
       { label: t('expCopyName'), icon: <Copy size={13} />, onClick: () => copy(item.name) },
+      { label: t('expFileHistory'), icon: <History size={13} />, disabled: item.type !== 'file' || !item.path || !onFileHistory, onClick: () => onFileHistory?.(item) },
       { label: t('expProperties'), icon: <Info size={13} />, disabled: !item.path || !onProperties, onClick: () => onProperties?.(item) },
       { separator: true },
       { label: t('expReveal'), icon: <ExternalLink size={13} />, disabled: !item.path, onClick: () => item.path && void window.electronAPI?.revealInFolder(item.path) },

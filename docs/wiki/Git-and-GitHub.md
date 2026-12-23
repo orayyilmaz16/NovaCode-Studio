@@ -49,3 +49,6 @@ Clicking a file in the repo view does not redirect to GitHub: it opens as a read
 
 ## Line blame
 The status bar shows who last changed the line under the cursor and when ("Name, 3 days ago · commit subject"). Click to copy the short commit hash. The data comes from local `git blame` and is never sent anywhere.
+
+## File history and stash preview
+Right-click a file in the explorer and choose **Show file history** to list the commits that changed it in the Git panel; click one to open its diff. Click a stash row to see the files inside it and open a file's diff. All data is local git data.

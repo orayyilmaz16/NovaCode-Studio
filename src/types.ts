@@ -747,6 +747,8 @@ export interface ElectronBridge {
   gitDeleteTag: (repoPath: string, name: string) => Promise<GitResult>;
   gitPushTag: (repoPath: string, name: string) => Promise<GitResult>;
   gitStashList: (repoPath: string) => Promise<{ success: boolean; stashes: GitStash[] }>;
+  gitStashFiles: (repoPath: string, index: number) => Promise<{ success: boolean; stderr?: string; files?: Array<{ status: string; path: string }> }>;
+  gitFileLog: (repoPath: string, relPath: string, limit?: number) => Promise<{ success: boolean; stderr?: string; commits?: Array<{ hash: string; author: string; when: string; subject: string }> }>;
   gitStashPush: (repoPath: string, message?: string, includeUntracked?: boolean) => Promise<GitResult>;
   gitStashApply: (repoPath: string, index: number) => Promise<GitResult>;
   gitStashPop: (repoPath: string, index: number) => Promise<GitResult>;

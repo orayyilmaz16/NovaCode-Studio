@@ -107,6 +107,8 @@ import { useFileOperations } from './services/useFileOperations';
 import { useWorkspaceOpen } from './services/useWorkspaceOpen';
 import { useSaveFile } from './services/useSaveFile';
 import { useTabGroups } from './services/useTabGroups';
+import { relativeToRoot } from './services/blame';
+import { requestFileHistory } from './services/fileHistoryBridge';
 import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
 import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta gerekir)
@@ -1338,6 +1340,13 @@ export function App() {
   const eDuplicate = useEvent((item: FileItem) => void handleDuplicate(item));
   const eUndo = useEvent(() => void handleUndo());
   const eProperties = useEvent((item: FileItem) => void handleProperties(item));
+  const eFileHistory = useEvent((item: FileItem) => {
+    const rel = item.path && currentRootPath ? relativeToRoot(currentRootPath, item.path) : null;
+    if (!rel) return;
+    requestFileHistory(rel);
+    pickSidebarForce('git');
+    refreshGitStatus();
+  });
   const eCompare = useEvent((a: FileItem, b: FileItem) => void handleCompare(a, b));
   const ePaste = useEvent((items: FileItem[], mode: 'copy' | 'cut', dir: string) => void handlePaste(items, mode, dir));
   const eDelete = useEvent((id: string) => void handleDeleteFile(id));
@@ -1669,6 +1678,7 @@ export function App() {
                     onUndo={eUndo}
                     onProperties={eProperties}
                     onCompare={eCompare}
+                    onFileHistory={eFileHistory}
                     onDelete={eDelete}
                     onRefresh={eRefresh}
                     onLoadChildren={loadLazyChildren}

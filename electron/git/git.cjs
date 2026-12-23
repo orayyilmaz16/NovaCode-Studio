@@ -638,6 +638,28 @@ function register({ runGit, github, isValidPath }) {
     if (!res.success) return { success: true, stashes: [] };
     return { success: true, stashes: res.stdout.split('\n').filter(Boolean).map((l, index) => { const [msg, when] = l.split('\x1f'); return { index, message: msg, when }; }) };
   }));
+  // Stash önizlemesi: stash'in dokunduğu dosyalar ve durum harfi (salt okunur). Eski git --include-untracked bilmezse onsuz yeniden denenir.
+  ipcMain.handle('git:stashFiles', guard(async (repoPath, index) => {
+    if (typeof index !== 'number') return bad('invalid-stash');
+    const ref = stashRef(index);
+    if (!ref) return bad('invalid-stash');
+    let res = await runGit(['stash', 'show', '--name-status', '--include-untracked', ref], repoPath);
+    if (!res.success) res = await runGit(['stash', 'show', '--name-status', ref], repoPath);
+    if (!res.success) return { success: true, files: [] };
+    const files = res.stdout.split('\n').filter(Boolean).slice(0, 200).map((l) => { const [st, ...p] = l.split('\t'); return { status: (st || '?').slice(0, 1), path: p[p.length - 1] || '' }; }).filter((f) => f.path);
+    return { success: true, files };
+  }));
+
+  // Dosya geçmişi: o dosyayı değiştiren commit'ler (yeniden adlandırmaları izler). Salt okunur; yol depo içinde olmalı.
+  ipcMain.handle('git:fileLog', guard(async (repoPath, relPath, limit) => {
+    const rel = safeRelPaths(repoPath, [relPath]);
+    if (!rel) return bad('invalid-paths');
+    const n = Math.max(1, Math.min(50, Number.isInteger(limit) ? limit : 30));
+    const res = await runGit(['log', '--follow', '-n', String(n), '--pretty=format:%h%x1f%an%x1f%ar%x1f%s', '--', rel[0]], repoPath);
+    if (!res.success) return { success: true, commits: [] };
+    return { success: true, commits: res.stdout.split('\n').filter(Boolean).map((l) => { const [hash, author, when, subject] = l.split('\x1f'); return { hash, author, when, subject }; }) };
+  }));
+
   ipcMain.handle('git:stashPush', guard(async (repoPath, message, includeUntracked) => {
     if (message !== undefined && typeof message !== 'string') return bad('invalid-message');
     const args = ['stash', 'push'];

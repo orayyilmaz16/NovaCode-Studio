@@ -27,6 +27,13 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) faile
   ok(/export const StatusBlame/.test(sc) && /window\.setTimeout\(\(\) => \{[\s\S]*350\)/.test(sc) && /if \(live\)/.test(sc), 'durum çubuğu: 350 ms gecikme, eski yanıt yeni satırı ezmez');
   ok(/<StatusBlame repo=\{currentRootPath\}/.test(rd('src/App.tsx')) && /gitStatus\.isRepo/.test(rd('src/App.tsx')), 'App: yalnız git deposunda ve dosya açıkken gösterir');
 
+  const gp = rd('src/components/GitPanel.tsx');
+  ok(/gitStashFiles\(repo, next\)/.test(gp) && /ref: `stash@\{\$\{s\.index\}\}`/.test(gp), 'Git paneli: stash satırı dosyaları listeler, dosyaya tıklayınca fark açar');
+  ok(/useFileHistoryRequest\(\)/.test(gp) && /gitFileLog\(currentRepoPath, histReq, 30\)/.test(gp), 'Git paneli: dosya geçmişi isteğini köprüden alıp listeler');
+  ok(/onFileHistory=\{eFileHistory\}/.test(rd('src/App.tsx')) && /requestFileHistory\(rel\)/.test(rd('src/App.tsx')) && /expFileHistory/.test(rd('src/components/FileTree.tsx')), 'gezgin menüsü → App → köprü → Git paneli bağlı');
+  const gc = rd('electron/git/git.cjs');
+  ok(/ipcMain\.handle\('git:fileLog', guard\(/.test(gc) && /ipcMain\.handle\('git:stashFiles', guard\(/.test(gc) && /'--follow'/.test(gc) && /'--', rel\[0\]/.test(gc), 'IPC: guard + yol doğrulama + "--" ayracı');
+
   if (failed) { console.error(`${failed} denetim BAŞARISIZ`); process.exit(1); }
   console.log('Blame testleri geçti');
 })();
