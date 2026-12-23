@@ -893,13 +893,15 @@ async function newUi() {
     ok(/Bu kapsamda eşleşen sonuç yok/.test(st), 'Akıllı: boş sonuçta kapsam ipucu görünür', st.slice(0, 300));
     await app.click('Tam');
 
-    // 7) Git dal karşılaştırma: Kaynak Denetimi ve TÜM git IPC'leri GitHub oturumu ister (ana süreç "github-required" döner); e2e ortamında oturum yok.
-    //    Bu yüzden burada yalnız kilit doğrulanır; karşılaştırma/şablon davranışı gerçek git ile scripts/tests/git-compare.test.cjs'de (sahte oturumla) sınanır.
+    // 7) Git: yerel işlemler GitHub oturumu istemez (23.12.2026). Dal karşılaştırma ve commit arayüzünün tamamı E2E_ONLY=git bölümünde sınanır;
+    //    burada yalnız panelin kilitli olmadığı ve IPC'nin oturumsuz çalıştığı doğrulanır.
     ok(await app.click('Kaynak Denetimi'), 'Kaynak Denetimi paneli açıldı'); await sleep(1500);
-    ok(await app.ev(`document.body.innerText.includes('önce GitHub hesabın')`), 'GitHub oturumu yokken Git paneli kilitli (arayüz e2e dışı kalır)');
+    ok(!(await app.ev(`document.body.innerText.includes('önce GitHub hesabın')`)), 'GitHub oturumu yokken Git paneli kilitli DEĞİL');
     const ipc = (fn, ...args) => app.call(`function (name, ...a) { return window.electronAPI[name](...a); }`, fn, ...args);
-    const locked = await ipc('gitCompare', wsDir, 'main', 'ozellik');
-    ok(!locked.success && locked.stderr === 'github-required', 'oturumsuz git:compare gerçek ana süreçte reddedilir (kilit IPC düzeyinde de var)', JSON.stringify(locked));
+    const local = await ipc('gitCompare', wsDir, 'main', 'ozellik');
+    ok(local.success && local.ahead === 1, 'oturumsuz git:compare gerçek ana süreçte çalışır (yerel işlem)', JSON.stringify(local).slice(0, 200));
+    const remote = await ipc('gitFetch', wsDir);
+    ok(!remote.success && remote.stderr === 'github-required', 'oturumsuz git:fetch (uzak) gerçek ana süreçte reddedilir', JSON.stringify(remote));
     await app.click('Gezgin'); await sleep(500);
 
     // 8) Terminal Ctrl+F
@@ -939,11 +941,157 @@ async function newUi() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(ws2); rmTmp(app.profile); }
 }
 
+// ---- 23.12.2026: yerel Git, GitHub oturumsuz (E2E_ONLY=git) ----
+// Dal karşılaştırma, commit türü/şablon, satır bazlı sahneleme (fare + klavye), gezgin "Git HEAD ile karşılaştır", geçmiş grafiği ve sayfalama.
+// Geçici yerel depo; GitHub oturumu YOK; klasör güvenilir (ai-trust.json tohumu) çünkü yazma komutları kısıtlı modda reddedilir.
+const gitOut = (cwd, ...args) => execFileSync('git', ['-c', 'user.name=e2e', '-c', 'user.email=e2e@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd, encoding: 'utf8', windowsHide: true });
+
+async function gitLocal() {
+  console.log('\n== Yerel Git, GitHub oturumsuz (karşılaştırma, commit türü/şablon, satır sahneleme, HEAD karşılaştırma, grafik) ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-git-'));
+  const w = (rel, body) => { const f = path.join(wsDir, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, body); return f; };
+  const g = (...a) => gitOut(wsDir, ...a);
+  const lines = (n, pre = 'l') => Array.from({ length: n }, (_, i) => `${pre}${i + 1}`).join('\n') + '\n';
+  const fa = w('a.txt', lines(12));
+  w('b.txt', 'bir\n');
+  g('init', '-q', '-b', 'main'); g('config', 'core.autocrlf', 'false'); g('add', '-A'); g('commit', '-q', '-m', 'ilk');
+  // birleştirme çizgisi: yan dal + --no-ff birleştirme
+  g('checkout', '-q', '-b', 'yan'); w('yan.txt', 'yan\n'); g('add', '-A'); g('commit', '-q', '-m', 'yan dal');
+  g('checkout', '-q', 'main'); w('ana.txt', 'ana\n'); g('add', '-A'); g('commit', '-q', '-m', 'ana dal'); g('merge', '-q', '--no-ff', '-m', 'birlestir', 'yan');
+  // karşılaştırma için ayrı dal
+  g('checkout', '-q', '-b', 'ozellik'); w('yeni.txt', 'yeni dosya\n'); fs.writeFileSync(fa, lines(12).replace('l3\n', 'L3\n')); g('add', '-A'); g('commit', '-q', '-m', 'ozellik commiti');
+  g('checkout', '-q', 'main');
+  // sayfalama: ilk sayfa (150) dolsun
+  for (let i = 0; i < 155; i++) g('commit', '-q', '--allow-empty', '-m', `bos ${i}`);
+  w('.gitmsg', 'feat: sablon basligi\n\n# yorum satiri\nGovde\n'); g('config', 'commit.template', '.gitmsg');
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const trustSeed = JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} });
+  const dir = path.basename(wsDir);
+  const app = await launch([wsDir], { 'ai-trust.json': trustSeed });
+  const setSelect = (label, value) => app.call(`function (l, v) { const s = document.querySelector('select[aria-label="' + l + '"]'); if (!s) return false; const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, v); s.dispatchEvent(new Event('change', { bubbles: true })); return true; }`, label, value);
+  const bodyHas = (re) => app.ev(`${re}.test(document.body.innerText)`);
+  const tabs = () => app.ev(`[...document.querySelectorAll('.nova-tab[role=tab]')].map((t) => (t.innerText || '').split('\\n')[0].trim()).filter(Boolean).join('|')`);
+  try {
+    await sleep(4000);
+    ok(await app.click(dir), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    ok(!(await app.ev(`[...document.querySelectorAll('[role=dialog],[role=alertdialog]')].some((d) => /güveniyor musun/i.test(d.innerText))`)), 'güvenilen klasör: güven penceresi çıkmadı');
+    // --- Panel oturumsuz açılır ---
+    ok(await app.click('Kaynak Denetimi'), 'Kaynak Denetimi açıldı'); await sleep(2000);
+    ok(!(await bodyHas(/önce GitHub hesab/)), 'GitHub oturumu yok: panel kilitli değil');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('textarea')`), 8000), 'commit kutusu görünür (oturumsuz)');
+    ok(await waitFor(() => bodyHas(/Dal karşılaştır/), 4000) || !!(await app.ev(`!!document.querySelector('[aria-label="Dal karşılaştır"]')`)), 'dal karşılaştır düğmesi var');
+
+    // --- Dal karşılaştırma (gerçek arayüz) ---
+    ok(await app.click('Dal karşılaştır'), 'karşılaştırma açıldı'); await sleep(1200);
+    ok(await app.ev(`!!document.querySelector('section[aria-label="Dal karşılaştır"]')`), 'karşılaştırma bölümü görünür');
+    ok(await setSelect('Temel dal', 'main'), 'temel dal seçildi'); await sleep(300);
+    ok(await setSelect('Karşılaştırılan', 'ozellik'), 'karşılaştırılan dal seçildi');
+    ok(await waitFor(() => bodyHas(/1 commit önde/), 8000), '"1 commit önde" sonucu geldi');
+    ok(await bodyHas(/ozellik commiti/) && await bodyHas(/yeni\.txt/), 'commit ve dosya listesi geldi');
+    ok(await app.clickContaining('yeni.txt'), 'karşılaştırma dosyası tıklandı');
+    ok(await waitFor(async () => /yeni\.txt/.test(await tabs()), 6000), 'fark sekmesi açıldı', await tabs());
+    ok(await waitFor(() => app.ev(`!!document.querySelector('.monaco-diff-editor')`), 6000), 'fark düzenleyicisi çizildi');
+    ok(await setSelect('Temel dal', 'ozellik') && await setSelect('Karşılaştırılan', 'main'), 'taraflar elle değiştirildi');
+    ok(await waitFor(() => bodyHas(/1 commit geride/), 8000), 'ters yönde "1 commit geride"');
+    await app.click('Karşılaştırmayı kapat'); await sleep(500);
+    ok(await app.ev(`!document.querySelector('section[aria-label="Dal karşılaştır"]')`), 'karşılaştırma kapandı');
+
+    // --- Commit türü ve şablon ---
+    ok(await app.click('Commit türü ve şablon'), 'commit türü menüsü açıldı'); await sleep(500);
+    ok(await bodyHas(/feat: yeni özellik/) && await bodyHas(/fix: hata düzeltme/), 'türler listelendi');
+    await app.clickContaining('fix: hata düzeltme'); await sleep(500);
+    const msg1 = () => app.ev(`document.querySelector('textarea').value`);
+    ok(/^fix: ?$/.test((await msg1()).trim()) || /^fix:/.test(await msg1()), 'tür ilk satıra uygulandı', JSON.stringify(await msg1()));
+    ok(await app.click('Commit türü ve şablon'), 'menü yeniden açıldı'); await sleep(400);
+    await app.clickContaining('Projenin commit şablonunu ekle'); await sleep(700);
+    const m2 = await msg1();
+    ok(/sablon basligi/.test(m2) && /Govde/.test(m2) && !/yorum satiri/.test(m2), 'şablon eklendi, # satırı atıldı, yazı kaybolmadı', JSON.stringify(m2));
+    await app.call(`function () { const t = document.querySelector('textarea'); const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; set.call(t, ''); t.dispatchEvent(new Event('input', { bubbles: true })); }`); await sleep(300);
+
+    // --- Satır bazlı sahneleme: a.txt'de l2 → X2, l5 silinir, l9 sonrasına iki satır ---
+    const edited = ['l1', 'X2', 'l3', 'l4', 'l6', 'l7', 'l8', 'l9', 'y1', 'y2', 'l10', 'l11', 'l12'].join('\n') + '\n';
+    fs.writeFileSync(fa, edited);
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('button,[role=button],div,span')].some((e) => e.children.length < 3 && (e.innerText || '').trim() === 'a.txt')`), 12000), 'değişen a.txt panelde göründü');
+    ok(await app.clickContaining('a.txt'), 'a.txt farkı açıldı');
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('button[aria-expanded]')].some((b) => b.title === 'Değişiklik blokları')`), 8000), 'blok çubuğu göründü');
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('button[aria-label^="Satırları seç"]').length === 3`), 6000), 'üç blok için "Satırları seç" düğmesi var');
+    const openLines = async (n) => app.call(`function (n) { const b = document.querySelectorAll('button[aria-label^="Satırları seç"], button[aria-label^="Satır seçimini kapat"]')[n]; if (!b) return false; b.click(); return true; }`, n);
+    ok(await openLines(2), 'üçüncü blokta satır seçimi açıldı'); await sleep(500);
+    const boxes = () => app.ev(`[...document.querySelectorAll('input[data-line]')].map((b) => b.getAttribute('aria-label'))`);
+    ok(JSON.stringify(await boxes()) === JSON.stringify(['Eklenen satır: y1', 'Eklenen satır: y2']), 'blok satırları onay kutusu olarak listelendi', JSON.stringify(await boxes()));
+    // klavye: ilk kutuya odak → Boşluk seçer → ↓ ikinciye geçer
+    await app.ev(`document.querySelectorAll('input[data-line]')[0].focus()`); await sleep(150);
+    await vkey(app, ' ', 'Space', 32); await sleep(150);
+    ok(await app.ev(`document.querySelectorAll('input[data-line]')[0].checked === true`), 'Boşluk satırı seçti');
+    await vkey(app, 'ArrowDown', 'ArrowDown', 40); await sleep(150);
+    ok(await app.ev(`document.activeElement === document.querySelectorAll('input[data-line]')[1]`), 'Aşağı ok ikinci satıra geçti');
+    ok(await bodyHas(/1 satır seçili/), 'seçili satır sayısı gösterildi');
+    // Ctrl+Enter: yalnız y1 sahnelenir
+    await vkey(app, 'Enter', 'Enter', 13, 2); await sleep(1500);
+    const cached1 = gitOut(wsDir, 'diff', '--cached', '--no-color', '-U0').replace(/\r/g, '');
+    ok(/\+y1/.test(cached1) && !/\+y2/.test(cached1) && !/X2/.test(cached1), 'Ctrl+Enter yalnız seçili satırı sahneledi (git diff --cached)', cached1);
+    ok(fs.readFileSync(fa, 'utf8') === edited, 'çalışma ağacı dosyası değişmedi');
+    // fare: ikinci blokta (l5 silinmesi) satır seç ve düğmeyle sahnele
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('button[aria-label^="Satırları seç"]').length >= 3`), 6000), 'blok listesi yenilendi');
+    await sleep(1500); // yükleme bitince seçim sıfırlanır; açmadan önce bekle
+    ok(await openLines(1), 'ikinci blokta satır seçimi açıldı'); await sleep(500);
+    const b2 = await boxes();
+    ok(b2.length >= 1 && b2.every((x) => /Kaldırılan satır/.test(x)) , 'silinen satır bloğu: yalnız kaldırılan satırlar', JSON.stringify(b2));
+    await app.click('Tümünü seç'); await sleep(200);
+    ok(await app.click('Seçili satırları sahnele'), 'düğmeyle sahnelendi'); await sleep(1500);
+    const cached2 = gitOut(wsDir, 'diff', '--cached', '--no-color', '-U0').replace(/\r/g, '');
+    ok(/-l5/.test(cached2) && /\+y1/.test(cached2) && !/X2/.test(cached2), 'silinen satır da sahnelendi, X2 hâlâ sahnede değil', cached2);
+    // Esc: odak açma düğmesine döner
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('button[aria-label^="Satırları seç"]').length >= 1`), 6000), 'liste yenilendi');
+    // geri al (discard): ilk blok (l2 → X2) satırları çalışma ağacından atılır; onay penceresi otomatik kabul
+    await app.call(`function () { window.confirm = () => true; }`);
+    ok(await openLines(0), 'ilk blokta satır seçimi açıldı'); await sleep(500);
+    await app.click('Tümünü seç'); await sleep(200);
+    ok(await app.click('Seçili satırları geri al'), 'geri al düğmesi tıklandı'); await sleep(1500);
+    const wt = fs.readFileSync(fa, 'utf8').replace(/\r/g, '');
+    ok(!/X2/.test(wt) && /\nl2\n/.test(wt) && /y2/.test(wt), 'X2 çalışma ağacından atıldı (l2 geri geldi), diğer değişiklikler yerinde', wt);
+
+    // --- Gezgin sağ tık: Git HEAD ile karşılaştır ---
+    ok(await app.click('Gezgin'), 'Gezgin açıldı'); await sleep(800);
+    const before = await tabs();
+    const findA = () => rectOf(app, `() => [...document.querySelectorAll('[role=treeitem]')].find((e) => /^a\\.txt/.test((e.innerText || '').trim()))`);
+    ok(await waitFor(async () => !!(await findA()), 8000), 'a.txt ağaçta bulundu');
+    const posA = await findA();
+    await rightClick(app, posA.x + 20, posA.y + posA.h / 2); await sleep(500);
+    ok(await menuItem(app, 'Git HEAD ile karşılaştır'), 'sağ tık menüsünde "Git HEAD ile karşılaştır"'); await sleep(2500);
+    ok(await waitFor(async () => /HEAD ↔ Çalışma ağacı/.test(await tabs()), 8000), 'HEAD karşılaştırma sekmesi açıldı', await tabs());
+    ok(before !== await tabs(), 'yeni sekme eklendi');
+    const ipc = (fn, ...args) => app.call(`function (name, ...a) { return window.electronAPI[name](...a); }`, fn, ...args);
+    const hd = await ipc('gitDiffFile', wsDir, { path: 'a.txt', ref: 'HEAD', worktree: true });
+    ok(hd.success && /l5/.test(hd.original) && /y2/.test(hd.modified) && !/l5/.test(hd.modified), 'HEAD ↔ çalışma ağacı: sol HEAD sürümü, sağ güncel dosya');
+    ok(!(await ipc('gitDiffFile', wsDir, { path: '../x', ref: 'HEAD', worktree: true })).success, 'HEAD karşılaştırmada yol geçişi reddedilir');
+
+    // --- Geçmiş grafiği ve sayfalama ---
+    // "Git HEAD ile karşılaştır" Git panelini kendisi açar (etkin sekme tıklaması kapatırdı): açıksa dokunma
+    ok(await app.ev(`!!document.querySelector('[aria-label="Dal karşılaştır"]')`) || (await app.click('Kaynak Denetimi')), 'HEAD karşılaştırma Git panelini açtı (Kaynak Denetimi görünür)'); await sleep(1500);
+    const glog = await ipc('gitLog', wsDir, 150, true);
+    console.log('  bilgi: gitLog(150, all) commit sayısı =', glog.commits && glog.commits.length);
+    { const g2 = await ipc('gitLog', wsDir, 100, true, 150); ok(g2.success && g2.commits.length === 10, 'gitLog skip=150 kalan 10 commit\'i verir (preload → ana süreç)', JSON.stringify(g2).slice(0, 120)); }
+    ok(await waitFor(() => bodyHas(/Daha fazla yükle/), 10000), '"Daha fazla yükle" düğmesi görünür (ilk sayfa doldu)', (await app.ev(`[...document.querySelectorAll('button')].map((b) => (b.innerText || b.getAttribute('aria-label') || '').trim().slice(0, 30)).filter(Boolean).join(' | ')`)).slice(0, 1500));
+    const rows0 = await app.ev(`document.querySelectorAll('svg circle').length`);
+    await app.ev(`[...document.querySelectorAll('button')].find((x) => /Daha fazla yükle/.test(x.innerText)).scrollIntoView({ block: 'center' })`); await sleep(600); // düğme kaydırılan geçmiş bölümünün altında
+    // app.click metne göre ilk eşleşen öğeyi (kapsayıcı div) bulur; düğmenin kendi dikdörtgenine tıkla
+    const more = await rectOf(app, `() => [...document.querySelectorAll('button')].find((x) => /Daha fazla yükle/.test(x.innerText))`);
+    if (more) for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: more.x + more.w / 2, y: more.y + more.h / 2, button: 'left', clickCount: 1 });
+    ok(!!more, '"Daha fazla yükle" gerçek fare ile tıklandı');
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('[aria-live=polite]')].some((e) => /commit daha yüklendi|Başka commit yok/.test(e.innerText))`), 8000), 'yükleme bildirimi görünür');
+    const rows1 = await app.ev(`document.querySelectorAll('svg circle').length`);
+    ok(rows1 > rows0, 'eski commit\'ler grafiğe eklendi', `${rows0} -> ${rows1}`);
+    ok(await app.ev(`[...document.querySelectorAll('svg path')].some((p) => /C/.test(p.getAttribute('d') || ''))`), 'dal/birleştirme eğrileri çizildi');
+    ok(gitOut(wsDir, 'status', '--porcelain').includes('a.txt'), 'grafik salt okunur: depo durumu değişmedi');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
-  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'newui') await newUi(); }
+  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

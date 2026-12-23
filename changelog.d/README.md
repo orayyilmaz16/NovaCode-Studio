@@ -23,6 +23,10 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-192933-git-head-karsilastir-8096|feat · Git HEAD ile karşılaştır]] → [[explorer]] · [[git-github]] · [[versioning]]
+- [[20261223-192932-git-gecmis-sayfalama-abad|feat · Geçmişte daha fazla commit]] → [[source-control]] · [[merge-conflicts]] · [[git-github]]
+- [[20261223-192931-git-satir-sahneleme-5c34|feat · Satır satır sahneleme]] → [[source-control]] · [[testing]] · [[git-github]]
+- [[20261223-192930-git-yerel-oturumsuz-46b0|feat · Yerel Git hesapsız çalışır]] → [[git-github]] · [[source-control]] · [[brain-maintenance]]
 - [[20261223-181611-eklenti-kod-degisimi-0ed7|improve · Eklenti kodu değişirse durur]] → [[extensions]]
 - [[20261223-181607-terminal-bolme-sarma-acd1|feat · Terminali yan yana böl]] → [[terminal]] · [[search-palette]]
 - [[20261223-181605-kapsam-akilli-ssh-5f53|improve · Arama kapsamı her kipte]] → [[remote-ssh]] · [[search-palette]]

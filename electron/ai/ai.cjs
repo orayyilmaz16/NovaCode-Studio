@@ -412,10 +412,10 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
   ipcMain.handle('ai:explainCancel', () => { explainAbort?.abort(); return { success: true }; });
 
   // Commit mesajı taslağı (yerel Ollama): sahnelenmiş değişiklikler ana süreçte toplanır; gizli/kilit/ikili içerik gönderilmez,
-  // metin scrubSecrets'ten geçer. Veri yalnız loopback'e gider (adres sabit), saklanmaz. Git kilidi (GitHub bağlı) git:* ile aynıdır.
+  // metin scrubSecrets'ten geçer. Veri yalnız loopback'e gider (adres sabit), saklanmaz. Yerel işlem: GitHub oturumu gerekmez.
   let commitAbort = null;
   ipcMain.handle('ai:commitMessage', async (_e, repoPath) => {
-    if (!runGit || !github || !github.isConnected()) return { success: false, error: 'github-required' };
+    if (!runGit) return { success: false, error: 'failed' }; // yerel git: GitHub oturumu gerekmez (23.12.2026)
     if (!isValidPath(repoPath)) return { success: false, error: 'invalid-path' };
     const base = safeBase('ollama').replace(/\/v1$/, '');
     if (!isLoopback(base)) return { success: false, error: 'not-local' };

@@ -146,6 +146,9 @@ export interface GitHunk {
   added: number;
   removed: number;
   preview: string;
+  /** Yalnız `lines: true` istenince ve blok küçükse: görüntülenecek satırlar (yama yine ana süreçte üretilir). */
+  removedLines?: string[];
+  addedLines?: string[];
 }
 
 export interface GitHunksResult {
@@ -162,6 +165,18 @@ export interface GitHunksResult {
 export interface GitHunksRequest {
   path: string;
   staged?: boolean;
+  /** Satır bazlı seçim için bloklardaki satırları da getir. */
+  lines?: boolean;
+}
+
+/** Satır seçimi: h = blok numarası, r = kaldırılan, a = eklenen satır numaraları. */
+export interface GitLineSelection { h: number; r?: number[]; a?: number[] }
+
+export interface GitApplyLinesRequest {
+  path: string;
+  mode: 'stage' | 'unstage' | 'discard';
+  stamp: string;
+  selection: GitLineSelection[];
 }
 
 export interface GitApplyHunksRequest extends GitHunksRequest {
@@ -176,6 +191,8 @@ export interface GitDiffRequest {
   ref?: string;
   /** Dal karşılaştırma: ref ile birlikte verilirse sol taraf base ile ref'in ortak atasındaki sürümdür. */
   base?: string;
+  /** ref ile birlikte: sol taraf o sürümdeki dosya, sağ taraf çalışma ağacındaki güncel dosya (HEAD karşılaştırma, dosya geçmişi). */
+  worktree?: boolean;
 }
 
 export interface GitCompareResult {
@@ -754,7 +771,7 @@ export interface ElectronBridge {
   gitCreateBranch: (repoPath: string, name: string) => Promise<GitResult>;
   /** Dosya başına eklenen/silinen satır (HEAD'e göre, izlenmeyenler satır sayısıyla); yalnız sayı. */
   gitNumstat?: (repoPath: string) => Promise<{ success: boolean; files?: Record<string, { add: number; del: number; binary: boolean }>; total?: { files: number; add: number; del: number } }>;
-  gitLog: (repoPath: string, limit?: number, all?: boolean) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
+  gitLog: (repoPath: string, limit?: number, all?: boolean, skip?: number) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
   gitBlameLine: (repoPath: string, relPath: string, line: number) => Promise<{ success: boolean; stderr?: string; none?: boolean; uncommitted?: boolean; hash?: string; author?: string; ts?: number; summary?: string }>;
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;
@@ -768,6 +785,7 @@ export interface ElectronBridge {
   gitCherryPick: (repoPath: string, hash: string) => Promise<GitResult>;
   gitHunks: (repoPath: string, opts: GitHunksRequest) => Promise<GitHunksResult>;
   gitApplyHunks: (repoPath: string, opts: GitApplyHunksRequest) => Promise<GitResult>;
+  gitApplyLines: (repoPath: string, opts: GitApplyLinesRequest) => Promise<GitResult & { lines?: number }>;
   gitCommitFiles: (repoPath: string, hash: string) => Promise<{ success: boolean; files: GitCommitFile[] }>;
   gitRefs: (repoPath: string) => Promise<GitRefs>;
   gitCheckoutRef: (repoPath: string, ref: string) => Promise<GitResult>;

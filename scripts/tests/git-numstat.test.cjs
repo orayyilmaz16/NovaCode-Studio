@@ -58,7 +58,7 @@ const runGit = async (args, cwd, opt) => {
       ok(r2.total.files === 2 && r2.total.add === 5, 'özel adlı dosyalar toplama girer (2 dosya, +5)');
     } finally { try { fs.rmSync(d2, { recursive: true, force: true }); } catch { /* geçici klasör */ } }
     const locked = await (async () => { handlers.clear(); git.register({ runGit, github: { isConnected: () => false }, isValidPath: () => true }); return handlers.get('git:numstat')({}, dir); })();
-    ok(locked.success === false, 'GitHub bağlı değilken veri verilmez');
+    ok(locked.success === true, 'GitHub bağlı değilken de yerel veri verilir (kilit yok)');
   } catch (e) {
     ok(false, 'beklenmeyen hata: ' + e.message);
   } finally {

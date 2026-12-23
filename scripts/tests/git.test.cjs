@@ -84,7 +84,7 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exit
   ok((await call('git:blameLine', dir, 'a.txt', 2)).uncommitted === true, 'blame: kaydedilmemiş satır uncommitted işaretlenir');
   fs.writeFileSync(path.join(dir, 'a.txt'), 'a');
   connected = false;
-  ok((await call('git:blameLine', dir, 'a.txt', 1)).success === false, 'blame: GitHub bağlı değilken kilitli (diğer git kanallarıyla aynı)');
+  ok((await call('git:blameLine', dir, 'a.txt', 1)).stderr !== 'github-required', 'blame: yerel işlem, GitHub oturumu gerekmez');
   connected = true;
 
   // ---- Dosya geçmişi (git:fileLog) ve stash önizlemesi (git:stashFiles) ----
@@ -186,7 +186,7 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exit
 
   connected = false;
   const locked = await call('git:status', dir);
-  ok(locked.locked === true && locked.files.length === 0, 'bağlı değilken kilitli');
-  ok((await call('git:commit', dir, 'x')).stderr === 'github-required', 'bağlı değilken commit reddedilir');
+  ok(!locked.locked && locked.isRepo === true, 'oturumsuz: durum yerel olarak okunur (kilit yok)');
+  ok((await call('git:commit', dir, 'x')).stderr !== 'github-required', 'oturumsuz: commit kilitlenmez');
   fs.rmSync(dir, { recursive: true, force: true });
 })();

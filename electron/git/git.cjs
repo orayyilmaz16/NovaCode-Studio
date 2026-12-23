@@ -1,24 +1,32 @@
 // Git işlemleri (ana süreç). Tüm komutlar execFile ile argüman dizisi olarak çalışır; kabuk yoktur.
-// GitHub hesabı bağlı değilken hiçbir Git verisi renderer'a verilmez.
+// Yerel işlemler (durum, sahneleme, commit, dal, fark, geçmiş, stash, blame) GitHub oturumu GEREKTİRMEZ (23.12.2026 kurucu kararı).
+// Yalnız uzak/kimlik doğrulamalı işlemler (push, pull, fetch, sync, dalı yayınla, etiket gönder) GitHub bağlantısı ister: `remote()` kilidi.
 const { ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const crypto = require('crypto');
 const hunks = require('./git-hunks.cjs');
+const lineSel = require('./git-lines.cjs');
 const extras = require('./git-extras.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
 const { parseNumstat } = require('../ai/ai-commit.cjs');
 
 const BRANCH_RE = /^(?!-)(?!.*\.\.)(?!.*\/\/)(?!.*\.lock(\/|$))[A-Za-z0-9._\/-]{1,100}(?<![\/.])$/;
 const MAX_PATHS = 500;
+const MAX_LINES_PER_HUNK = 400; // satır seçimi arayüzünde bir bloğun gösterilecek en çok satırı
 
 function register({ runGit, github, isValidPath }) {
   const LOCKED = { success: false, stdout: '', stderr: 'github-required' };
+  // Yerel kanal: yalnız yol doğrulaması (workspace trust `runGit` içinde `gateGit` ile sürer).
   const guard = (fn) => async (event, repoPath, ...rest) => {
-    if (!github.isConnected()) return LOCKED;
     if (!isValidPath(repoPath)) return { success: false, stdout: '', stderr: 'invalid-path' };
     return fn(repoPath, ...rest);
+  };
+  // Uzak kanal: `{ auth: true }` ile GitHub kimliği kullanan işlemler; oturum yoksa hiçbir git süreci başlatılmaz.
+  const remote = (fn) => async (event, repoPath, ...rest) => {
+    if (!github.isConnected()) return LOCKED;
+    return guard(fn)(event, repoPath, ...rest);
   };
 
   // Renderer'dan gelen göreli yolları depo içinde mi diye doğrula (path traversal koruması).
@@ -105,7 +113,6 @@ function register({ runGit, github, isValidPath }) {
   }
 
   ipcMain.handle('git:status', async (_e, repoPath) => {
-    if (!github.isConnected()) return { isRepo: false, locked: true, changes: [], files: [] };
     if (!isValidPath(repoPath)) return { isRepo: false, changes: [], files: [] };
     const key = path.resolve(repoPath);
     let p = statusInflight.get(key);
@@ -198,7 +205,7 @@ function register({ runGit, github, isValidPath }) {
 
   // ---- Dalı yayınla: geçerli dalı `origin`e gönderir ve yukarı akışı (upstream) kurar ----
   // Push zaten ilk seferde yukarı akışı kurardı ama dal yayınlanmamış olduğu görünmüyordu; bu kanal açık bir eylemdir.
-  ipcMain.handle('git:publishBranch', guard(async (repoPath) => {
+  ipcMain.handle('git:publishBranch', remote(async (repoPath) => {
     const cur = await runGit(['symbolic-ref', '--short', '-q', 'HEAD'], repoPath);
     if (!cur.success || !cur.stdout) return bad('detached'); // ayrık HEAD'de yayınlanacak dal yok
     if (!(await branchOk(repoPath, cur.stdout))) return bad('invalid-branch');
@@ -251,12 +258,12 @@ function register({ runGit, github, isValidPath }) {
     }
     return res;
   };
-  ipcMain.handle('git:push', guard(push));
-  ipcMain.handle('git:fetch', guard((repoPath) => runGit(['fetch', '--prune'], repoPath, { auth: true, timeout: 30000 })));
-  ipcMain.handle('git:pull', guard((repoPath) => runGit(['pull', '--ff-only'], repoPath, { auth: true })));
+  ipcMain.handle('git:push', remote(push));
+  ipcMain.handle('git:fetch', remote((repoPath) => runGit(['fetch', '--prune'], repoPath, { auth: true, timeout: 30000 })));
+  ipcMain.handle('git:pull', remote((repoPath) => runGit(['pull', '--ff-only'], repoPath, { auth: true })));
 
   // Eşzamanla: fetch → (gerideyse) fast-forward pull → (ilerideyse/upstream yoksa) push.
-  ipcMain.handle('git:sync', guard(async (repoPath) => {
+  ipcMain.handle('git:sync', remote(async (repoPath) => {
     const fetched = await runGit(['fetch', '--prune'], repoPath, { auth: true, timeout: 60000 });
     if (!fetched.success) return { ...fetched, step: 'fetch' };
     const ab = await runGit(['rev-list', '--left-right', '--count', '@{upstream}...HEAD'], repoPath);
@@ -348,11 +355,12 @@ function register({ runGit, github, isValidPath }) {
   }));
 
   // ---- Geçmiş ----
-  ipcMain.handle('git:log', guard(async (repoPath, limit, all) => {
+  ipcMain.handle('git:log', guard(async (repoPath, limit, all, skip) => {
     const n = Math.max(1, Math.min(200, Number.isInteger(limit) ? limit : 30));
+    const sk = Number.isInteger(skip) && skip > 0 ? Math.min(skip, 5000) : 0; // sayfalama ("Daha fazla yükle"): salt okunur
     // Kayıt başlangıcı: U+001E; --shortstat satırı kaydın sonuna eklenir (eklenen/silinen satır sayısı).
     // all: tüm dallar (graf görünümü için topolojik sıra); %p: üst commit'ler (kısa karma, boşlukla ayrık).
-    const res = await runGit(['log', '-n', String(n), ...(all === true ? ['--all', '--topo-order'] : []), '--shortstat', '--pretty=format:%x1e%h%x1f%an%x1f%ar%x1f%s%x1f%D%x1f%at%x1f%p'], repoPath);
+    const res = await runGit(['log', '-n', String(n), ...(sk ? ['--skip=' + sk] : []), ...(all === true ? ['--all', '--topo-order'] : []), '--shortstat', '--pretty=format:%x1e%h%x1f%an%x1f%ar%x1f%s%x1f%D%x1f%at%x1f%p'], repoPath);
     if (!res.success) return { success: true, commits: [] }; // henüz commit yok
     return {
       success: true,
@@ -419,36 +427,52 @@ function register({ runGit, github, isValidPath }) {
     };
     let original = '';
     let modified = '';
+    // Çalışma ağacındaki dosya (silinmişse boş); sembolik bağ ile depo dışına çıkış reddedilir. null → çok büyük.
+    const readWork = () => {
+      const abs = path.resolve(repoPath, rel[0]);
+      try {
+        const real = fs.realpathSync(abs);
+        const root = fs.realpathSync(repoPath);
+        const inside = path.relative(root, real);
+        if (inside.startsWith('..') || path.isAbsolute(inside)) return { bad: true };
+        const st = fs.statSync(real);
+        if (st.isFile()) {
+          if (st.size > MAX_DIFF) return { tooLarge: true };
+          return { text: fs.readFileSync(real, 'utf8') };
+        }
+      } catch { /* silinmiş dosya: sağ taraf boş */ }
+      return { text: '' };
+    };
     if (o.ref !== undefined) {
       if (!(typeof o.ref === 'string' && (SHA_RE.test(o.ref) || (await refOk(repoPath, o.ref))))) return bad('invalid-ref');
-      if (o.base !== undefined) {
+      if (o.worktree === true) {
+        // Seçili sürüm (ref) ↔ çalışma ağacındaki güncel dosya: "Git HEAD ile karşılaştır" ve dosya geçmişinden karşılaştırma
+        original = (await show(`${o.ref}:${base}`)) ?? '';
+        const w = readWork();
+        if (w.bad) return bad('invalid-paths');
+        if (w.tooLarge) return { success: true, original: '', modified: '', tooLarge: true };
+        modified = w.text;
+      } else if (o.base !== undefined) {
         // Dal karşılaştırma: ortak atadan (merge-base) o.ref'e; üç noktalı karşılaştırmayla aynı sol taraf
         if (!(await refOk(repoPath, o.base))) return bad('invalid-ref');
         const mb = await runGit(['merge-base', o.base, o.ref], repoPath);
         const mbHash = mb.success ? mb.stdout.trim() : '';
         if (!SHA_RE.test(mbHash)) return bad('no-merge-base');
         original = (await show(`${mbHash}:${base}`)) ?? '';
+        modified = (await show(`${o.ref}:${rel[0]}`)) ?? '';
       } else {
         original = (await show(`${o.ref}^:${base}`)) ?? '';
+        modified = (await show(`${o.ref}:${rel[0]}`)) ?? '';
       }
-      modified = (await show(`${o.ref}:${rel[0]}`)) ?? '';
     } else if (o.staged) {
       original = (await show(`HEAD:${base}`)) ?? '';
       modified = (await show(`:${rel[0]}`)) ?? '';
     } else {
       original = (await show(`:${rel[0]}`)) ?? '';
-      const abs = path.resolve(repoPath, rel[0]);
-      try {
-        const real = fs.realpathSync(abs);
-        const root = fs.realpathSync(repoPath);
-        const inside = path.relative(root, real);
-        if (inside.startsWith('..') || path.isAbsolute(inside)) return bad('invalid-paths');
-        const st = fs.statSync(real);
-        if (st.isFile()) {
-          if (st.size > MAX_DIFF) return { success: true, original: '', modified: '', tooLarge: true };
-          modified = fs.readFileSync(real, 'utf8');
-        }
-      } catch { /* silinmiş dosya: sağ taraf boş */ }
+      const w = readWork();
+      if (w.bad) return bad('invalid-paths');
+      if (w.tooLarge) return { success: true, original: '', modified: '', tooLarge: true };
+      modified = w.text;
     }
     if (original.length > MAX_DIFF || modified.length > MAX_DIFF) return { success: true, original: '', modified: '', tooLarge: true };
     if (original.slice(0, 8000).includes('\0') || modified.slice(0, 8000).includes('\0')) return { success: true, original: '', modified: '', binary: true };
@@ -471,13 +495,65 @@ function register({ runGit, github, isValidPath }) {
     const d = await hunkDiff(repoPath, rel[0], staged);
     if (!d.success) return { success: false, supported: false, reason: 'git', hunks: [], stamp: '' };
     const parsed = hunks.parseHunks(d.stdout);
+    // lines: true → satır bazlı seçim için satırlar da gelir (yalnız görüntü; yama yine ana süreçte üretilir). Büyük bloklarda satır verilmez.
+    const withLines = o.lines === true;
     return {
       success: true,
       supported: parsed.supported,
       reason: parsed.reason,
-      hunks: parsed.hunks.map((h) => hunks.summarize(h)),
+      hunks: parsed.hunks.map((h) => ({
+        ...hunks.summarize(h),
+        ...(withLines && h.removed.length + h.added.length <= MAX_LINES_PER_HUNK
+          ? { removedLines: h.removed.map((l) => l.slice(0, 300)), addedLines: h.added.map((l) => l.slice(0, 300)) }
+          : {})
+      })),
       stamp: stampOf(d.stdout)
     };
+  }));
+
+  // ---- Satır bazlı sahneleme / sahneden çıkarma / geri alma ----
+  // İstemciden yalnız (blok, satır numaraları) seçimi ve damga gelir. Yama burada üretilir (git-lines.cjs), geçici dosyaya yazılır,
+  // `git apply --check` geçerse uygulanır; geçmezse hiçbir şey değişmez. 'discard' çalışma ağacını değiştirir (geri alınamaz; arayüz onay ister).
+  ipcMain.handle('git:applyLines', guard(async (repoPath, opts) => {
+    const o = opts && typeof opts === 'object' ? opts : {};
+    const rel = safeRelPaths(repoPath, [o.path]);
+    if (!rel) return bad('invalid-paths');
+    if (o.mode !== 'stage' && o.mode !== 'unstage' && o.mode !== 'discard') return bad('invalid-mode');
+    if (typeof o.stamp !== 'string' || o.stamp.length !== 64) return bad('stale');
+    const d = await hunkDiff(repoPath, rel[0], o.mode === 'unstage');
+    if (!d.success) return bad('git');
+    if (stampOf(d.stdout) !== o.stamp) return bad('stale');
+    const parsed = hunks.parseHunks(d.stdout);
+    if (!parsed.supported) return bad(parsed.reason || 'unsupported');
+    const built = lineSel.buildLinePatch(rel[0], parsed.hunks, o.selection, o.mode);
+    if (!built.ok) return bad(built.error);
+    // Sembolik bağ / alt modül / çakışmalı dosyada satır yaması yapılmaz
+    const ls = await runGit(['ls-files', '-s', '-z', '--', rel[0]], repoPath, { raw: true });
+    const entries = ls.success ? ls.stdout.split('\0').filter(Boolean) : [];
+    const m = entries.length === 1 ? /^(\d{6}) ([0-9a-f]{40,64}) 0\t/.exec(entries[0]) : null;
+    if (!m || m[1] === '120000' || m[1] === '160000') return bad('unsupported');
+    if (o.mode === 'discard') {
+      try {
+        const real = fs.realpathSync(path.resolve(repoPath, rel[0]));
+        const inside = path.relative(fs.realpathSync(repoPath), real);
+        if (inside.startsWith('..') || path.isAbsolute(inside) || !fs.statSync(real).isFile()) return bad('invalid-paths');
+      } catch { return bad('invalid-paths'); }
+    }
+    let dir = '';
+    try {
+      dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'nova-lines-'));
+      const tmp = path.join(dir, 'sel.patch');
+      await fs.promises.writeFile(tmp, built.patch, { encoding: 'utf8', mode: 0o600 });
+      const base = ['apply', '--unidiff-zero', '--whitespace=nowarn', ...(o.mode === 'stage' ? [] : ['-R']), ...(o.mode === 'discard' ? [] : ['--cached'])];
+      const check = await runGit([...base, '--check', tmp], repoPath);
+      if (!check.success) return bad('patch-check');
+      const res = await runGit([...base, tmp], repoPath);
+      return res.success ? { success: true, stdout: '', stderr: '', lines: built.lines } : bad('git');
+    } catch {
+      return bad('git');
+    } finally {
+      try { if (dir) await fs.promises.rm(dir, { recursive: true, force: true }); } catch { /* geçici dizin */ }
+    }
   }));
 
   ipcMain.handle('git:applyHunks', guard(async (repoPath, opts) => {
@@ -667,7 +743,7 @@ function register({ runGit, github, isValidPath }) {
     if (!(await tagOk(repoPath, name))) return bad('invalid-tag');
     return runGit(['tag', '-d', name], repoPath);
   }));
-  ipcMain.handle('git:pushTag', guard(async (repoPath, name) => {
+  ipcMain.handle('git:pushTag', remote(async (repoPath, name) => {
     if (!(await tagOk(repoPath, name))) return bad('invalid-tag');
     return runGit(['push', 'origin', `refs/tags/${name}`], repoPath, { auth: true });
   }));
@@ -722,4 +798,7 @@ function register({ runGit, github, isValidPath }) {
   }));
 }
 
-module.exports = { register, BRANCH_RE };
+// Uzak (GitHub oturumu isteyen) kanallar: sınıflandırma testi (scripts/tests/git-scope.test.cjs) bu listeyi kilitler.
+const REMOTE_CHANNELS = ['git:publishBranch', 'git:push', 'git:fetch', 'git:pull', 'git:sync', 'git:pushTag'];
+
+module.exports = { register, BRANCH_RE, REMOTE_CHANNELS };

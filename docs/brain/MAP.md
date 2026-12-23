@@ -27,11 +27,10 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
-- [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]]: Git arayüzü e2e'de denenemiyor (GitHub oturumu ister); SSH kapsamı gerçek sunucuda denenmedi. → [[qa-automation]]
+- [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]]: SSH kapsamı gerçek sunucuda denenmedi (Git arayüzü e2e kısmı 23.12.2026'da E2E_ONLY=git ile kapandı: yerel Git oturumsuz). → [[qa-automation]]
 - [[20261223-175558-ai-ayar-onizleme-ekler-a0f7|23.12.2026 · ai-ayar-onizleme-ekler]]: gerçek Electron'da elle denenmedi (şablon penceresi, dosya seçici, editör-önizleme kaydırma akıcılığı); önizleme→editör ters kaydırma ve şablon klasör paylaşımı ayrı iş. → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]]: gerçek Electron'da elle denenmedi (sekme menüsü, görünüm menüsü, indirme/kaydetme penceresi, SSH sekmelerinde diskle karşılaştır). → [[editor-tools]]
 - [[20261223-175208-veri-araclari-65ce|23.12.2026 · veri-araclari]]: gerçek Electron'da kayıt diyaloğu/pano, CSV'nin Excel'de açılışı ve SSH son klasör akışı elle denenmedi; SFTP yükleme/indirme ilerleme+iptal ve CSV ayırıcı seçimi ayrı iş. → [[sqlite-viewer]]
-- [[20261223-164404-git-terminal-ekler-1efb|23.12.2026 · git-terminal-ekler]]: Kaynak Denetimi ve tüm git IPC'leri GitHub oturumu ister, e2e'de oturum yok: dal karşılaştırma/commit türü arayüzü gerçek Electron'da denenemedi (arka uç git-compare.test.cjs'de gerçek gitle sınandı). Terminal Ctrl+F,… → [[git-github]]
 - [[20261223-164225-yardim-erisilebilirlik-65bf|23.12.2026 · yardim-erisilebilirlik]]: NVDA/Narrator ve Windows Yüksek Karşıtlık elle denenmeli (Ctrl+F1 Monaco odaktayken, Esc ile odak dönüşü ve Başlarken listesi gerçek Electron'da e2e newui ile denendi). → [[docs/brain/actions/shortcuts|shortcuts]]
 - [[20261223-163954-gezinti-uc-ozellik-7b46|23.12.2026 · gezinti-uc-ozellik]]: SSH aramada dahil/hariç kapsamı gerçek bir SSH sunucusunda denenmedi (birim testli). Kapsam Akıllı/AI aramaya taşındı; Tam ve Akıllı kapsam, Ctrl+P dosya:satır, son klasörü unut/temizle gerçek Electron'da e2e newui il… → [[search-palette]]
 - [[20261223-163127-eklenti-calisma-ortami-fac3|23.12.2026 · eklenti-calisma-ortami]]: sert bellek sınırı yok (yalnız zaman aşımı + ayrı işlem); Open VSX VSIX'leri bu yola bağlı değil, imza altyapısı yok. Çalışırken kod değişimi artık pencere odağa dönünce algılanır (özet değişirse eklenti durur, yenide… → [[extensions]]

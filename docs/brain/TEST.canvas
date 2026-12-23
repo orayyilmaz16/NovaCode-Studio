@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**46** aksiyon, **187** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **18**.",
+			"text": "## Kural → test bağı\n\n**46** aksiyon, **190** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **18**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -193,7 +193,7 @@
 		{
 			"id": "t-git-github",
 			"type": "text",
-			"text": "## git-github (11 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +5",
+			"text": "## git-github (14 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +8",
 			"x": 520,
 			"y": 2800,
 			"width": 440,

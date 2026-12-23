@@ -108,7 +108,7 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exit
   ok((await call('git:commitAll', dir, 'x'.repeat(2001))).stderr === 'invalid-message', 'çok uzun mesaj reddedildi');
   ok((await call('git:commitAll', dir, 42)).stderr === 'invalid-message', 'metin olmayan mesaj reddedildi');
   connected = false;
-  ok((await call('git:commitAll', dir, 'chore: kilit')).stderr === 'github-required', 'GitHub bağlı değilken kilit');
+  ok((await call('git:commitAll', dir, 42)).stderr === 'invalid-message', 'yerel işlem: GitHub bağlı değilken kilit yok (doğrulama çalışır)');
   connected = true;
   ok(exists('z.txt') && g('status', '--porcelain').includes('z.txt'), 'reddedilen çağrılar dosyaya dokunmadı');
 
