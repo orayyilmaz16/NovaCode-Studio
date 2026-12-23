@@ -61,7 +61,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     if (w && !w.isDestroyed()) w.webContents.send('ssh:event', payload);
   };
 
-  const publicHost = (h) => ({ id: h.id, name: h.name, host: h.host, port: h.port, user: h.user, auth: h.auth, keyName: h.keyPath ? path.basename(h.keyPath) : '', root: h.root, connected: conns.has(h.id) });
+  const publicHost = (h) => ({ id: h.id, name: h.name, host: h.host, port: h.port, user: h.user, auth: h.auth, keyName: h.keyPath ? path.basename(h.keyPath) : '', root: h.root, lastRoot: h.lastRoot || '', lastUsed: h.lastUsed || 0, connected: conns.has(h.id) });
 
   // ---- sftp yardımcıları (geri çağırma -> söz) ----
   const call = (sftp, method, ...args) => new Promise((resolve, reject) => {
@@ -252,7 +252,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       const c = conns.get(active.hostId);
       if (!c || !opts || typeof opts !== 'object') return { results: [], truncated: false };
       const hostId = active.hostId;
-      return searchRemote({ call: (m, ...a) => call(c.sftp, m, ...a), root: active.root, virtualPath: (p) => core.makeRemote(hostId, p), query: opts.query, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, signal: opts.signal });
+      return searchRemote({ call: (m, ...a) => call(c.sftp, m, ...a), root: active.root, virtualPath: (p) => core.makeRemote(hostId, p), query: opts.query, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, include: opts.include, exclude: opts.exclude, signal: opts.signal });
     },
     async readDir(p) {
       try {
@@ -432,6 +432,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       if (!isDirAttrs(await call(c.sftp, 'stat', real))) return { error: 'not-a-folder' };
     } catch { return { error: 'no-folder' }; }
     active = { hostId: id, root: rp, realRoot: real };
+    try { hosts.touch(id, rp); } catch { /* son kullanım kaydı isteğe bağlı */ }
     if (typeof onWorkspaceOpened === 'function') onWorkspaceOpened(); // yerel izleyici durur, yerel çalışma klasörü boşalır
     const rootPath = core.makeRemote(id, rp);
     return {
@@ -461,11 +462,11 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       if (typeof fromAgent !== 'function' || !fromAgent(e)) return { success: false, error: 'forbidden' };
       return { success: true, available: !!loadSsh2(), hosts: hosts.list().map((h) => ({ id: h.id, name: h.name, connected: conns.has(h.id) })), active: active ? { hostId: active.hostId } : null };
     });
-    ipcMain.handle('ssh:status', guarded(() => ({ available: !!loadSsh2(), hosts: hosts.list().map(publicHost), active: active ? { hostId: active.hostId, root: core.makeRemote(active.hostId, active.root) } : null })));
+    ipcMain.handle('ssh:status', guarded(() => ({ available: !!loadSsh2(), hosts: hosts.list().map(publicHost).sort((a, b) => b.lastUsed - a.lastUsed), active: active ? { hostId: active.hostId, root: core.makeRemote(active.hostId, active.root) } : null })));
     ipcMain.handle('ssh:hostSave', guarded((raw) => {
       const existing = raw && typeof raw.id === 'string' ? hosts.get(raw.id) : null;
       const keyPath = raw && typeof raw.keyPath === 'string' && raw.keyPath ? raw.keyPath : existing ? existing.keyPath : ''; // düzenlemede anahtar yeniden seçilmediyse eskisi korunur
-      const p = core.cleanProfile({ ...raw, keyPath, id: existing ? existing.id : core.newId() }, existing ? existing.id : undefined);
+      const p = core.cleanProfile({ ...raw, keyPath, id: existing ? existing.id : core.newId(), lastUsed: existing && existing.lastUsed, lastRoot: existing && existing.lastRoot }, existing ? existing.id : undefined);
       if (!p) return { success: false, error: 'invalid-host' };
       if (p.auth === 'key' && !pickedKeys.has(p.keyPath) && !(existing && existing.keyPath === p.keyPath)) return { success: false, error: 'key-not-picked' };
       if (existing && conns.has(existing.id) && (existing.host !== p.host || existing.port !== p.port || existing.user !== p.user)) dropConn(existing.id, 'closed');

@@ -21,6 +21,10 @@ import {
 import { sessionAllowAdd, sessionAllowClear, sessionAllowHas, sessionAllowRemove } from '../services/mcpSessionAllow';
 import { ChatSessions } from './ChatSessions';
 import { ChatAppearance } from './ChatAppearance';
+import { PromptLibrary } from './PromptLibrary';
+import { expandTemplate, usePrompts } from '../services/promptLibrary';
+import '../i18n/uiTextAiTools'; // kayıtlı istem şablonları metinleri
+import { isSecretFileName } from '../services/aiContext';
 import { accentStyle, useChatPrefs } from '../services/chatPrefs';
 import { ChipSlider } from './ChipSlider';
 import { ComposerPicker, useComposerItems } from './ComposerPicker';
@@ -253,7 +257,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const [input, setInput] = useState('');
   const [images, setImages] = useState<Image[]>([]);
   const [busy, setBusy] = useState(false);
-    const [custom, setCustom] = useState<{ name: string; template: string }[]>([]);
+    const [custom, setCustom] = useState<{ name: string; template: string; hint?: string }[]>([]);
+  // Kayıtlı istem şablonları (cihazda) çalışma klasörü komutlarıyla birleşir; aynı adda klasördeki komut önceliklidir
+  const savedPrompts = usePrompts();
+  const allCustom = useMemo(() => {
+    const taken = new Set(custom.map((c) => c.name));
+    return [...custom, ...savedPrompts.filter((p) => !taken.has(p.name)).map((p) => ({ name: p.name, template: p.text, hint: p.text.replace(/\s+/g, ' ').slice(0, 80) }))];
+  }, [custom, savedPrompts]);
   const runRef = useRef<{ runId: string; sessionId: string; msgId: string } | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
@@ -581,8 +591,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       if (name === 'test') { setInput(''); window.dispatchEvent(new Event('nova:run-tests')); return; }
       if (name === 'agent' && !hasWorkspace) return; // ajan klasör açılmadan etkinleşmez
       if (name === 'ask' || name === 'agent') { switchMode(name); setInput(rest); return; }
-      const c = custom.find((x) => x.name === name);
-      if (c) text = c.template.includes('{{args}}') ? c.template.replace('{{args}}', rest) : `${c.template}\n\n${rest}`;
+      const c = allCustom.find((x) => x.name === name);
+      // {{selection}} gizli dosyada (.env, anahtar...) boş bırakılır: seçim modele gitmez (buildContext ile aynı kural)
+      if (c) text = expandTemplate(c.template, { args: rest, selection: activeFile && !isSecretFileName(activeFile) ? getSelectedText() : '', file: activeFile && !isSecretFileName(activeFile) ? activeFile.name : '' });
     }
     const fail = (msg: string) => setSessions((all) => all.map((s) => (s.id !== session.id ? s : { ...s, messages: [...s.messages, { id: uid(), role: 'assistant', text: '', error: msg }] })));
     if (mode === 'agent' && !hasWorkspace) return fail(t('aiAgentNeedsFolder'));
@@ -667,7 +678,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const [pickOff, setPickOff] = useState<string | null>(null); // Esc ile kapatılan tetikleyici (başlangıç+sorgu)
   const trigger = useMemo(() => detectTrigger(input, caret), [input, caret]);
   const trigKey = trigger ? `${trigger.kind}:${trigger.start}:${trigger.query}` : null;
-  const pickItems = useComposerItems({ custom, hasWorkspace, rootPath: rootPath ?? undefined, wantFiles: trigger?.kind === 'at' });
+  const pickItems = useComposerItems({ custom: allCustom, hasWorkspace, rootPath: rootPath ?? undefined, wantFiles: trigger?.kind === 'at' });
   // Gruplu liste: "/" komutlar + MCP sunucusuna göre araçlar, "@" eklentiler (MCP) + dosyalar (composerPicker.buildPickGroups)
   const pickGroups = useMemo(() => {
     if (!trigger || trigKey === pickOff) return [];
@@ -747,6 +758,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           title={delArm ? t('aiClickAgainDelete') : t('aiDeleteSession')}
           aria-label={t('aiDeleteSession')}
         >{delArm ? <Check size={14} /> : <Trash2 size={14} />}</button>
+        <PromptLibrary input={input} onUse={(s) => { setInput(s); taRef.current?.focus(); }} btnClass={icoBtn} />
         {llm && <ChatAppearance />}
         <button className={icoBtn} onClick={onOpenSettings} title={t('aiOpenSettings')} aria-label={t('aiOpenSettings')}><Cog size={15} /></button>
       </div>}

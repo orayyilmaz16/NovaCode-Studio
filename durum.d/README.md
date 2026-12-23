@@ -11,6 +11,10 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]] → [[qa-automation]]
+- [[20261223-175558-ai-ayar-onizleme-ekler-a0f7|23.12.2026 · ai-ayar-onizleme-ekler]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
+- [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]] → [[editor-tools]]
+- [[20261223-175208-veri-araclari-65ce|23.12.2026 · veri-araclari]] → [[sqlite-viewer]]
 - [[20261223-164404-git-terminal-ekler-1efb|23.12.2026 · git-terminal-ekler]] → [[git-github]]
 - [[20261223-164225-yardim-erisilebilirlik-65bf|23.12.2026 · yardim-erisilebilirlik]] → [[docs/brain/actions/shortcuts|shortcuts]]
 - [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]] → [[editor-tools]]
@@ -40,11 +44,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261223-094009-kasa-notlari-bolme-4084|23.12.2026 · kasa-notlari-bolme]] → [[brain-maintenance]]
 - [[20261223-093858-dosya-karsilastir-734a|23.12.2026 · dosya-karsilastir]] → [[explorer]]
 - [[20261223-093041-yer-imleri-satir-sonu-def3|23.12.2026 · yer-imleri-satir-sonu]] → [[editor-tools]]
-- [[20261222-183930-gezgin-ozellikler-kopyala-9e11|22.12.2026 · gezgin-ozellikler-kopyala]] → [[explorer]]
-- [[20261222-182642-sekme-bolme-kancasi-887f|22.12.2026 · sekme-bolme-kancasi]] → [[ui-design]]
-- [[20261222-181315-gezgin-olustur-geri-al-klavye-a11y-0c56|22.12.2026 · gezgin-olustur-geri-al-klavye-a11y]] → [[explorer]]
-- [[20261222-173031-kaydetme-kancasi-c663|22.12.2026 · kaydetme-kancasi]] → [[performance]]
-- [[20261222-172401-gezgin-geri-al-coklu-secim-b4f3|22.12.2026 · gezgin-geri-al-coklu-secim]] → [[explorer]]
 - [[20261222-155926-panel-eylemleri-kancasi-2820|22.12.2026 · panel-eylemleri-kancasi]] → [[performance]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]

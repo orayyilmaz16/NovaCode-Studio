@@ -4,6 +4,7 @@ import { t, getUiLang } from '../i18n/uiText';
 import { Markdown } from './Markdown';
 import { previewKind } from '../services/previewKind';
 import { buildExportHtml, downloadHtml, exportFileName, EXPORT_PURIFY, previewToBody } from '../services/mdExport';
+import { MdPreviewTools, useMdScrollSync, readMdSync } from './MdPreviewTools';
 import '../i18n/uiTextTheme'; // köprü hata metinleri (pvBridge*) ve simge düğmesi etiketleri
 
 // Önizleme: localhost veya sunucu gerekmeden HTML / SVG / Markdown dosyalarını uygulama içinde gösterir.
@@ -84,6 +85,8 @@ export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl
   const kind = previewKind(file?.name);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const mdRef = useRef<HTMLDivElement>(null);
+  const [mdSync, setMdSync] = useState(readMdSync); // editörle eşzamanlı kaydırma (cihaz tercihi)
+  useMdScrollSync(mdRef, kind === 'md' && mdSync);
   // Markdown'ı tek dosyalık HTML olarak indirir (DOMPurify tembel yüklenir; betik ve etkileşimli öğeler atılır)
   const exportMd = async () => {
     const root = mdRef.current;
@@ -310,6 +313,7 @@ export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl
         <span className="text-[12.5px] font-medium text-zinc-100 truncate min-w-0 flex-1" title={title}>{title}</span>
         {building && <Loader2 size={13} className="animate-spin text-zinc-500 shrink-0" />}
         {urlMode && <button className={btn} onClick={() => setUrlMode(null)} title={t('pvBackToFile')} aria-label={t('pvBackToFile')}><ArrowLeft size={14} /></button>}
+        {kind === 'md' && !urlMode && <MdPreviewTools source={file?.content ?? ''} rootRef={mdRef} sync={mdSync} onSync={setMdSync} btnClass={btn} />}
         {kind === 'md' && !urlMode && (
           <button className={btn} onClick={() => void exportMd()} title={t('pvExportHtml')} aria-label={t('pvExportHtml')}><Download size={14} /></button>
         )}

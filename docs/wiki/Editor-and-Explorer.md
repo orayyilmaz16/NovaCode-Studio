@@ -7,9 +7,9 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 
 **REST client:** in `.http` / `.rest` files each request gets a "Send request" line above it. Separate requests with `###`, define variables with `@name = value` and use `{{name}}`. The request is sent only when you click; the response opens in a new tab. Limits: 30 s, 1 MB request body, 2 MB response, redirects are not followed. Public addresses work; for a local server write `localhost` or an IP address directly.
 
-**Jupyter notebooks (`.ipynb`):** notebook files open in a cell view; add, move and run code and text cells. Python cells run **on this computer** in the workspace folder (no Jupyter install needed; a `.venv` in the folder is used if present) and nothing is sent anywhere. Code runs only when you click Run and only in a **folder you trust**. Outputs are shown as text and images only; HTML/JavaScript outputs are never rendered. Outputs are written to the notebook file when you save.
+**Jupyter notebooks (`.ipynb`):** notebook files open in a cell view; add, move and run code and text cells. Python cells run **on this computer** in the workspace folder (no Jupyter install needed; a `.venv` in the folder is used if present) and nothing is sent anywhere. Code runs only when you click Run and only in a **folder you trust**. Outputs are shown as text and images only; HTML/JavaScript outputs are never rendered. Outputs are written to the notebook file when you save. Each cell has **clear output**, **duplicate cell** (copy without output) and **run from here to the end** buttons.
 
-**SQLite viewer:** `.db`, `.sqlite`, `.sqlite3` and `.db3` files open with a table list and a results grid. The view is **read-only**: only `SELECT`, `WITH` and `EXPLAIN` run and the database cannot be changed. Queries are stopped after 5 seconds, at most 500 rows are shown and binary (BLOB) content is not displayed. The file is read only on this computer and is never sent anywhere.
+**SQLite viewer:** `.db`, `.sqlite`, `.sqlite3` and `.db3` files open with a table list and a results grid. The view is **read-only**: only `SELECT`, `WITH` and `EXPLAIN` run and the database cannot be changed. Queries are stopped after 5 seconds, at most 500 rows are shown and binary (BLOB) content is not displayed. The file is read only on this computer and is never sent anywhere. You can **save the result as CSV** (through a save dialog, only where you choose) or **copy it to the clipboard**; export re-runs the query and is not limited to the 500 rows shown on screen (up to 50,000 rows; you are told if it is cut). Text cells starting with `=`, `+`, `-` or `@` get a leading `'` so spreadsheets do not run them as formulas. The **query history** button lists the last 25 queries of this session; history lives in memory only and is deleted when you close the app.
 
 **Language servers (LSP):** work for Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua and YAML. You install the servers yourself (found on PATH); the app does not. For JS, TS, JSON, CSS and HTML Monaco itself is enough.
 
@@ -21,11 +21,13 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - **Bookmark list:** Go menu → Bookmarks… (or `*` in the palette): search bookmarks across files and jump to the line
 - **Sorting:** the explorer view menu can sort by last modified or size
 - **Adding tasks to the explorer menu:** add `"explorer": "file"` (or `folder`, `any`) to a task in `.nova/tasks.json`; it shows in the right-click menu and the command can use `${file}`, `${rel}`, `${dir}`, `${name}` (e.g. `npx prettier --write ${file}`). The task will not run on items whose path has shell-special characters
-- **Remote (SSH) workspace:** copy/paste/duplicate and properties now work remotely too (symlinks are not copied; remote copies cannot be undone because the server has no trash)
+- **Remote (SSH) workspace:** copy/paste/duplicate and properties now work remotely too (symlinks are not copied; remote copies cannot be undone because the server has no trash) The server list is sorted by last use, each server shows the folder you opened last, and the folder picker starts there after connecting (the path stays on this computer). Use **duplicate** to copy a saved server (the key file is asked again for safety).
 - **Compress / Extract ZIP:** right-click to zip the selection next to itself or extract a `.zip` into a new folder beside it. Never overwrites; leaves secret files and symlinks out; rejects suspicious archives entirely (path traversal, zip bombs, encrypted); undoable
 - **Import:** right-click → Import… copies files/folders chosen in the native picker into the workspace (never overwrites, skips secret files and symlinks; undoable). Drag-and-drop is deliberately not supported: for security the source can only come from the picker
 - **Bulk rename:** select several items in one folder, right-click → Bulk rename; pattern `{ad}`, `{ext}`, `{n}`, `{n:3}` (e.g. `photo-{n:3}{ext}`), live preview, blocked when names collide
 - **Compare:** select two files, right-click → Compare selected; a side-by-side diff tab opens (no git needed, unsaved edits included)
+- **Compare with saved file:** right-click a tab (or use the palette) → Compare with saved file; unsaved content opens side by side with the file on disk (line-ending-only differences are ignored)
+- **Changed files only:** explorer view menu (…) → Changed files only; keeps Git-changed files and the folders leading to them (Git decorations must be on)
 - **Pinned tabs:** click the pin on a tab to move it to the front; it will not close with Ctrl+W, middle-click or the X until you unpin it (stored on this device only)
 - **Tab menu:** right-click a tab (or the Menu key / Shift+F10): Close others / to the right / saved, copy path, pin, split right. Bulk close skips pinned and unsaved tabs
 - **Indentation menu:** click "Spaces: 4" in the status bar: spaces/tabs, width (2/3/4/8), convert indentation to spaces or tabs, detect from file (this document only)
@@ -53,7 +55,7 @@ The welcome page shows a **For you** section: three suggestion cards ranked by h
 | Back up / move snippets | Export and Import in the snippets editor (JSON file, 256 KB at most) |
 | Open a file at a line | `Ctrl+P` → `file:line` (e.g. `app.tsx:42`) |
 | Search and replace in project | `Ctrl+Shift+F` |
-| Limit search to some files | Filter button in the Search panel: "Files to include" (`src/**, *.ts`) and "Files to exclude" (`**/*.test.ts, docs`); the replace preview follows the same scope |
+| Limit search to some files | Filter button in the Search panel: "Files to include" (`src/**, *.ts`) and "Files to exclude" (`**/*.test.ts, docs`); the replace preview follows the same scope; it also applies to Smart/AI search and to remote (SSH) workspace search |
 | Save Markdown as HTML | Download button in the preview bar (single script-free file; use Print to get a PDF) |
 | Multiple cursors | `Alt` + click (can be switched to `Ctrl/Cmd` in Settings → Editor → Cursor) |
 | TODO and FIXME lines in the project | Command palette → "Find TODO and FIXME" |
@@ -69,6 +71,8 @@ File versions are kept on this device. You can turn it off in settings; turning 
 
 ## Settings
 Open with `Ctrl+,`: a full page with search and live preview. Theme (dark/light/system, high contrast) and language change here. Right-to-left layout is available for Arabic.
+
+**Markdown preview tools:** the preview bar has a table of contents (jump to a heading) and a "Scroll together with the editor" toggle (on by default). In Settings, the **Modified** button lists only the settings that differ from the default and can reset them in one go.
 
 ## Extensions
 `Ctrl+Shift+X` opens the Open VSX store. Only **color themes** are installed from the store; store extensions' code never runs. Separately, if you turn on "Run local extensions (experimental)" in Settings → Extensions (off by default), extensions in `.nova/extensions/<name>/` (`extension.json` + `main.js`) of a trusted local folder run in an isolated environment and their commands appear in the command palette. An approval dialog appears on first use; see Privacy and Security.

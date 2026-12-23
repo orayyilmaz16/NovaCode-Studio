@@ -168,14 +168,14 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
     const my = ++seq.current;
     setLoading(true);
     const id = setTimeout(() => {
-      void api.smart({ terms: activeTerms, caseSensitive, id: `m${my}` }).then((r) => {
+      void api.smart({ terms: activeTerms, caseSensitive, include: inc, exclude: exc, id: `m${my}` }).then((r) => {
         if (seq.current !== my || r.cancelled) return;
         setSmart(r); setLoading(false); setOpenGroups(new Set());
       }).catch(() => { if (seq.current === my) setLoading(false); });
     }, 300);
     return () => { clearTimeout(id); void api.cancel?.(`m${my}`); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, termKey, caseSensitive, hasFolder, rerun]);
+  }, [mode, termKey, caseSensitive, inc, exc, hasFolder, rerun]);
 
   const ranked: RankedGroup[] = useMemo(() => {
     if (!smart) return [];
@@ -383,7 +383,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
           <button className={tog(caseSensitive)} onClick={() => { setCase((v) => !v); setPreview(null); }} title={t('searchCase')} aria-label={t('searchCase')} aria-pressed={caseSensitive}><CaseSensitive size={14} /></button>
           {mode === 'exact' && <button className={tog(wholeWord)} onClick={() => { setWholeWord((v) => !v); setPreview(null); }} title={t('srWord')} aria-label={t('srWord')} aria-pressed={wholeWord}><WholeWord size={14} /></button>}
           {mode === 'exact' && <button className={tog(regex)} onClick={() => { setRegex((v) => !v); setPreview(null); }} title={t('searchRegex')} aria-label={t('searchRegex')} aria-pressed={regex}><Regex size={14} /></button>}
-          {mode === 'exact' && <button className={tog(scopeOpen || scopeOn)} onClick={() => setScopeOpen((v) => !v)} title={scopeOn ? t('srScopeOn') : t('srScopeToggle')} aria-label={t('srScopeToggle')} aria-pressed={scopeOpen} aria-expanded={scopeOpen}><ListFilter size={14} /></button>}
+          <button className={tog(scopeOpen || scopeOn)} onClick={() => setScopeOpen((v) => !v)} title={scopeOn ? t('srScopeOn') : t('srScopeToggle')} aria-label={t('srScopeToggle')} aria-pressed={scopeOpen} aria-expanded={scopeOpen}><ListFilter size={14} /></button>
           {mode === 'ai' && (
             <button
               className={`${tog(false)} w-auto! px-1.5 gap-1 text-[10.5px] ${ai.state === 'done' ? 'text-indigo-300' : ''}`}
@@ -452,8 +452,8 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
             )}
           </div>
         )}
-        {scopeOpen && mode === 'exact' && (
-          <div className="mt-1.5 ps-6 flex flex-col gap-1 min-w-0 animate-fade-in">
+        {scopeOpen && (
+          <div className={`mt-1.5 flex flex-col gap-1 min-w-0 animate-fade-in ${mode === 'exact' ? 'ps-6' : ''}`}>
             {([['srScopeInclude', 'srScopeIncludeHint', inc, setInc], ['srScopeExclude', 'srScopeExcludeHint', exc, setExc]] as const).map(([label, hint, val, set]) => (
               <div key={label} className={fieldCls}>
                 <input
@@ -582,7 +582,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
             {!loading && smart && ranked.length === 0 && smartNames.length === 0 && (
               <div className="px-2 py-6 flex flex-col items-center gap-2 text-zinc-500 text-center animate-fade-in">
                 <SearchIcon size={20} className="opacity-60" />
-                <p>{t('srNoSmart')}</p>
+                <p>{scopeOn ? t('srScopeNoMatch') : t('srNoSmart')}</p>
                 {mode === 'smart' && analysis.hints.includes('ai') && <button onClick={() => applyHint('ai')} className="inline-flex items-center gap-1 h-6 px-2 rounded-full text-[11px] bg-indigo-500/15 text-indigo-200 border border-indigo-500/30 hover:bg-indigo-500/25 motion-press"><Sparkles size={11} />{t('srHintAi')}</button>}
               </div>
             )}

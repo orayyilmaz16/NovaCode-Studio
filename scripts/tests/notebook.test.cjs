@@ -112,6 +112,22 @@ const ROOT = path.join(__dirname, '..', '..');
     ok(fg2.outputs.every((o) => o.output_type !== 'display_data'), 'figürler kapatıldı: sonraki hücrede görsel tekrarlanmaz');
     k.stop();
   }
+
+  // Hücre eylemleri: tek hücre çıktısı temizle, çoğalt
+  {
+    let n2 = m.parseNotebook('{"cells":[{"cell_type":"code","id":"c1","source":"x=1","metadata":{"a":1},"outputs":[{"output_type":"stream","name":"stdout","text":"1\\n"}],"execution_count":4},{"cell_type":"code","id":"c2","source":"y","outputs":[{"output_type":"stream","name":"stdout","text":"2\\n"}],"execution_count":5},{"cell_type":"markdown","id":"m1","source":"# b"}],"nbformat":4}').nb;
+    const c1 = m.clearCellOutputs(n2, 0);
+    ok(c1.cells[0].outputs.length === 0 && c1.cells[0].execution_count === null && c1.cells[1].outputs.length === 1, 'clearCellOutputs: yalnız seçilen hücre temizlenir');
+    ok(m.clearCellOutputs(n2, 2) === undefined || m.clearCellOutputs(n2, 2).cells[2].cell_type === 'markdown', 'clearCellOutputs: markdown hücreye dokunmaz');
+    const d = m.duplicateCell(n2, 0);
+    ok(d.cells.length === 4 && d.cells[1].cell_type === 'code' && m.sourceOf(d.cells[1]) === 'x=1' && d.cells[1].id !== 'c1' && d.cells[1].outputs.length === 0 && d.cells[1].execution_count === null, 'duplicateCell: hemen altına, yeni kimlik, çıktısız');
+    ok(d.cells[0].outputs.length === 1 && d.cells[2].id === 'c2', 'duplicateCell: asıl hücre ve sıra korunur');
+    d.cells[1].metadata.a = 2;
+    ok(d.cells[0].metadata.a === 1, 'duplicateCell: metadata derin kopya (asıl etkilenmez)');
+    const dm = m.duplicateCell(n2, 2);
+    ok(dm.cells[3].cell_type === 'markdown' && !('outputs' in dm.cells[3]), 'duplicateCell: markdown hücrede çıktı alanı oluşmaz');
+    ok(m.duplicateCell(n2, 99) === n2, 'duplicateCell: geçersiz dizin değişmez');
+  }
   const ch = [];
   kmod.register({ ipcMain: { handle: (c) => ch.push(c) }, getRoot: () => '', isTrusted: () => false });
   ok(['nb:run', 'nb:restart', 'nb:stop', 'nb:status'].every((c) => ch.includes(c)), 'nb:* kanalları kayıtlı');

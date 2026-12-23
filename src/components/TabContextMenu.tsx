@@ -4,6 +4,8 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 import '../i18n/uiTextComp';
 import '../i18n/uiTextEditor';
+import '../i18n/uiTextWorkflow';
+import { COMPARE_DISK_EVENT } from '../services/compareDisk';
 import { closeTargets, tabPathText, type CloseMode } from '../services/tabMenu';
 import { isPinned, togglePinned, pinnedFirst } from '../services/pinnedTabs';
 import { flushEditorChanges } from '../services/editorBridge';
@@ -46,6 +48,7 @@ export const TabContextMenu: React.FC<Props> = ({ menu, openFiles, rootPath, gro
     { separator: true },
     { label: t('expCopyPath'), onClick: copy('abs'), disabled: !tabPathText(file, rootPath, 'abs') },
     { label: t('expCopyRelPath'), onClick: copy('rel'), disabled: !tabPathText(file, rootPath, 'rel') },
+    { label: t('wfCompareDisk'), onClick: () => window.dispatchEvent(new CustomEvent(COMPARE_DISK_EVENT, { detail: { id: file.id } })), disabled: !file.path || !!file.diff || !file.isModified, hint: t('wfCompareDiskSame').replace('{n}', file.name) },
     { separator: true },
     { label: pin ? t('edUnpinTab') : t('edPinTab'), onClick: () => { togglePinned(file); } },
     ...(onDropTab ? [{ label: t('cmdSplitRight'), onClick: () => onDropTab(file.id, group, 'new-right') }] : []),

@@ -74,7 +74,12 @@ function cleanProfile(raw, existingId) {
     root = cleanPosix(String(r.root)) || '';
     if (!root) return null;
   }
-  return { id, name, host, port, user, auth, keyPath, root };
+  const out = { id, name, host, port, user, auth, keyPath, root };
+  // Son kullanım (yalnız zaman damgası ve son açılan klasör yolu; gizli bilgi değil). Yoksa alan hiç yazılmaz.
+  const lu = Math.floor(Number(r.lastUsed));
+  if (Number.isFinite(lu) && lu > 0) out.lastUsed = lu;
+  if (typeof r.lastRoot === 'string' && r.lastRoot) { const lr = cleanPosix(r.lastRoot); if (lr) out.lastRoot = lr; }
+  return out;
 }
 
 const newId = () => 'h' + crypto.randomBytes(5).toString('hex'); // 'h' + 10 hex = 11 karakter, ID_RE uyumlu
@@ -126,6 +131,17 @@ function createHostStore(file) {
       const l = load();
       const i = l.findIndex((h) => h.id === p.id);
       if (i >= 0) l[i] = p; else if (l.length < MAX_HOSTS) l.push(p); else return false;
+      save();
+      return true;
+    },
+    /** Başarılı klasör açılışında son kullanım zamanını ve klasörü kaydeder (profil yoksa yok sayılır). */
+    touch: (id, root, now = Date.now()) => {
+      const l = load();
+      const i = l.findIndex((h) => h.id === id);
+      if (i < 0) return false;
+      l[i] = { ...l[i], lastUsed: now };
+      const lr = typeof root === 'string' ? cleanPosix(root) : '';
+      if (lr) l[i].lastRoot = lr;
       save();
       return true;
     },

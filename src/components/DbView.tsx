@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Play } from 'lucide-react';
+import { Clipboard, Download, History, Play } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextDb';
+import '../i18n/uiTextDataTools';
+import { addHistory, clearHistory, getHistory } from '../services/dbHistory';
 
 // SQLite görüntüleyici (.db/.sqlite/.sqlite3/.db3): salt okunur. Sorgular ana süreçte ayrı süreçte koşar (electron/workspace/sqlite.cjs).
 type Tables = { name: string; type: string; columns: { name: string; type: string; pk: boolean }[] }[];
@@ -23,16 +25,30 @@ export const DbView: React.FC<{ file: string }> = ({ file }) => {
   const [res, setRes] = useState<Result | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [ran, setRan] = useState(''); // sonuç tablosunu üreten sorgu (dışa aktarma bunu yeniden çalıştırır)
+  const [hist, setHist] = useState<string[]>(() => getHistory(file));
+  const [showHist, setShowHist] = useState(false);
+  const [note, setNote] = useState('');
 
   const run = useCallback(async (q: string) => {
     if (!api || !q.trim()) return;
     setBusy(true);
     setError('');
+    setNote('');
     const r = await api.query(file, q);
     setBusy(false);
-    if (r.ok) setRes({ columns: r.columns, rows: r.rows, truncated: r.truncated });
+    if (r.ok) { setRes({ columns: r.columns, rows: r.rows, truncated: r.truncated }); setRan(q); setHist(addHistory(file, q)); }
     else { setRes(null); setError(errText(r.error, r.message)); }
   }, [api, file]);
+
+  const exportCsv = async (mode: 'file' | 'clipboard') => {
+    if (!api || !ran) return;
+    setBusy(true);
+    const r = await api.exportCsv(file, ran, mode);
+    setBusy(false);
+    if (r.ok) setNote(`${t(mode === 'file' ? 'dtCsvSaved' : 'dtCsvCopied')}${r.truncated ? ` ${t('dtCsvTruncated')}` : ''}`);
+    else if (r.error !== 'cancelled') setNote(t('dtErr_export'));
+  };
 
   useEffect(() => {
     let alive = true;
@@ -67,8 +83,25 @@ export const DbView: React.FC<{ file: string }> = ({ file }) => {
             className="w-full resize-y bg-nv-editor border border-nv-border rounded p-2 font-mono text-[12px] text-zinc-100 outline-none focus:border-zinc-500" />
           <div className="flex items-center gap-3 mt-1">
             <button className="icon-btn" onClick={() => void run(sql)} disabled={busy} title={t('dbRun')} aria-label={t('dbRun')}><Play size={14} /></button>
+            <button className="icon-btn" onClick={() => setShowHist((v) => !v)} aria-expanded={showHist} title={t('dtHistory')} aria-label={t('dtHistory')}><History size={14} /></button>
+            <button className="icon-btn" onClick={() => void exportCsv('file')} disabled={busy || !res || res.rows.length === 0} title={`${t('dtCsvSave')} - ${t('dtCsvNote')}`} aria-label={t('dtCsvSave')}><Download size={14} /></button>
+            <button className="icon-btn" onClick={() => void exportCsv('clipboard')} disabled={busy || !res || res.rows.length === 0} title={t('dtCsvCopy')} aria-label={t('dtCsvCopy')}><Clipboard size={14} /></button>
             <span className="text-[11px] text-zinc-500">{t('dbReadOnly')}</span>
           </div>
+          {showHist && (
+            <div className="mt-1 max-h-40 overflow-y-auto rounded border border-nv-border bg-nv-editor">
+              {hist.length === 0 ? <div className="p-2 text-[11.5px] text-zinc-500">{t('dtHistoryEmpty')}</div> : (
+                <ul>{hist.map((q, i) => (
+                  <li key={i}><button className="w-full text-left px-2 py-1 font-mono text-[11.5px] text-zinc-300 hover:bg-white/5 truncate" title={q} onClick={() => { setSql(q); setShowHist(false); }}>{q.replace(/\s+/g, ' ')}</button></li>
+                ))}</ul>
+              )}
+              <div className="flex items-center gap-3 px-2 py-1 border-t border-nv-border text-[11px] text-zinc-500">
+                <span className="flex-1 min-w-0 truncate" title={t('dtHistoryNote')}>{t('dtHistoryNote')}</span>
+                {hist.length > 0 && <button className="hover:text-zinc-200" onClick={() => { clearHistory(file); setHist([]); }}>{t('dtHistoryClear')}</button>}
+              </div>
+            </div>
+          )}
+          {note && <div className="mt-1 text-[11.5px] text-zinc-400" aria-live="polite">{note}</div>}
         </div>
         {error && <div className="m-2 p-2 rounded border border-amber-500/40 bg-amber-500/10 text-amber-200" role="alert">{error}</div>}
         <div className="flex-1 min-h-0 overflow-auto">

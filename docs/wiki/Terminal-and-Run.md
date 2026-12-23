@@ -3,7 +3,11 @@
 ## Terminal
 - Real PTY (xterm.js); PowerShell, CMD and Git Bash, detected profiles, multiple sessions.
 - `Ctrl+Click` opens `path:line` or a link.
+- `Ctrl+F` searches the terminal output: Enter for next, Shift+Enter for previous, Esc closes; match-case and regular-expression options. Long wrapped lines are searched as one line, so matches that cross the wrap boundary are found too.
+- The **Split terminal side by side** button in the terminal header opens a new terminal next to the current one (two sessions share the width; the one you type in or click is active). **Remove split** returns to a single view; the sessions stay in the tabs. Splitting is available in the real (PTY) terminal only.
+
 - `Ctrl+F` searches the terminal output: Enter for next, Shift+Enter for previous, Esc closes; match-case and regular-expression options. Matches split across a wrapped line are not found.
+- The download button in the header saves the output as a plain text file (a save dialog opens; output may contain secrets, review it before sharing).
 - A classic pipe terminal can be chosen instead.
 - PTY has mostly been tested on Windows; macOS and Linux have not been broadly verified.
 

@@ -12,6 +12,9 @@ import { createFileMoves } from './useFileMoves';
 import { baseName, planUndo, pushUndo, type UndoEntry } from './fileUndo';
 import { dropNested, duplicateName, findItem, getAllFiles } from './fileTreeUtils';
 import { remapPath } from './appHelpers';
+import { COMPARE_DISK_EVENT, compareDiskId, planDiskCompare } from './compareDisk';
+import { announce } from './announcer';
+import '../i18n/uiTextWorkflow';
 
 interface FileOperationsDeps {
   currentRootPath: string | null;
@@ -26,10 +29,14 @@ interface FileOperationsDeps {
   addLog: (type: 'info' | 'log' | 'warn' | 'error', text: string) => void;
   handleSelectFile: (f: FileItem) => unknown;
   closeTabsNow: (ids: string[], remember?: boolean) => void;
+  /** Etkin sekme: "Diskle karşılaştır" komutu (palet) kimlik vermezse bu kullanılır. */
+  activeFileId?: string | null;
 }
 
 export function useFileOperations(d: FileOperationsDeps) {
   const { currentRootPath, files, setFiles, setOpenFiles, setActiveFileId, openFilesRef, liveContent, loadTree, refreshGitStatus, addLog, handleSelectFile, closeTabsNow } = d;
+  const activeIdRef = useRef(d.activeFileId ?? null);
+  activeIdRef.current = d.activeFileId ?? null;
   const refreshTree = async () => {
     if (currentRootPath && window.electronAPI) {
       await loadTree(currentRootPath);
@@ -242,6 +249,29 @@ export function useFileOperations(d: FileOperationsDeps) {
       addLog('error', err instanceof Error ? err.message : String(err));
     }
   };
+
+  /** Kaydedilmemiş içerik ↔ diskteki dosya: yan yana fark sekmesi (git gerekmez). Fark yoksa sekme açılmaz, duyurulur. */
+  const handleCompareDisk = async (id?: string | null) => {
+    const api = window.electronAPI;
+    const f = openFilesRef.current.find((x) => x.id === (id ?? activeIdRef.current));
+    if (!api || !f || !f.path || f.diff || f.type !== 'file') return;
+    const r = await api.readFile(f.path).catch(() => null);
+    if (typeof r !== 'string') { addLog('warn', t('wfCompareDiskFail').replace('{n}', f.name)); return; }
+    const live = liveContent.current.get(f.id) ?? f.content ?? r;
+    const plan = planDiskCompare(r, live);
+    if (plan.kind === 'same') { announce(t('wfCompareDiskSame').replace('{n}', f.name)); addLog('info', t('wfCompareDiskSame').replace('{n}', f.name)); return; }
+    const did = compareDiskId(f.path);
+    const item: FileItem = { id: did, name: t('wfCompareDiskTitle').replace('{n}', f.name), type: 'file', language: languageFromName(f.name), diff: { original: plan.original, modified: plan.modified, filePath: f.path } };
+    setOpenFiles((prev) => (prev.some((x) => x.id === did) ? prev.map((x) => (x.id === did ? item : x)) : [...prev, item]));
+    setActiveFileId(did);
+  };
+  const compareDiskRef = useRef(handleCompareDisk);
+  compareDiskRef.current = handleCompareDisk;
+  useEffect(() => {
+    const on = (e: Event) => { void compareDiskRef.current((e as CustomEvent<{ id?: string } | undefined>).detail?.id); };
+    window.addEventListener(COMPARE_DISK_EVENT, on);
+    return () => window.removeEventListener(COMPARE_DISK_EVENT, on);
+  }, []);
 
   /** Özellikler: boyut, tarih, (klasörse) öğe sayısı çıktı paneline yazılır; yalnız salt okunur üst veri. */
   const handleProperties = async (item: FileItem) => {

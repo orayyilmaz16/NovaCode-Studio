@@ -39,3 +39,35 @@ export function firstAtOrAfter(matches: readonly FindMatch[], line: number): num
   const i = matches.findIndex((m) => m.line >= line);
   return matches.length === 0 ? -1 : i < 0 ? 0 : i;
 }
+
+// ---- Sarılmış satırlar ----
+// Uzun bir satır terminal genişliğinde birden çok tampon satırına sarılır (xterm: sonraki satırın isWrapped'ı true). Satır satır aramak sınırı kesen eşleşmeleri kaçırırdı;
+// bu yüzden sarılmış satırlar mantıksal satıra birleştirilir, bulunan konum tampon satır/sütununa geri çevrilir.
+export interface BufRow { text: string; wrapped: boolean } // wrapped: bu satır bir öncekinin devamı
+export interface LogicalLine { text: string; rows: number[]; starts: number[] } // rows[i]: i. parçanın tampon satırı; starts[i]: metinde başlangıç ofseti
+
+/** Tampon satırlarını mantıksal satırlara birleştirir. Sonda boşluk kırpılır (yalnız son parçada); sarılmış parçalar tam genişlikte verilmelidir. */
+export function joinWrapped(rows: readonly BufRow[]): LogicalLine[] {
+  const out: LogicalLine[] = [];
+  let parts: string[] = [], idx: number[] = [], starts: number[] = [], len = 0;
+  const flush = () => { if (idx.length) out.push({ text: parts.join('').replace(/\s+$/, ''), rows: idx, starts }); parts = []; idx = []; starts = []; len = 0; };
+  for (let i = 0; i < rows.length; i++) {
+    if (!rows[i].wrapped) flush();
+    idx.push(i); starts.push(len); parts.push(rows[i].text); len += rows[i].text.length;
+  }
+  flush();
+  return out;
+}
+
+/** Mantıksal satırdaki metin ofsetini tampon satırı + sütununa çevirir (ofset hangi parçaya düşüyorsa onun satırı). */
+export function toBufferPos(l: LogicalLine, offset: number): { row: number; col: number } {
+  let i = l.starts.length - 1;
+  while (i > 0 && l.starts[i] > offset) i--;
+  return { row: l.rows[i], col: offset - l.starts[i] };
+}
+
+/** Görünür tampon satırını içeren mantıksal satırın sırası (yoksa son satır). */
+export function logicalIndexOfRow(lines: readonly LogicalLine[], row: number): number {
+  for (let i = 0; i < lines.length; i++) if (lines[i].rows[lines[i].rows.length - 1] >= row) return i;
+  return Math.max(0, lines.length - 1);
+}

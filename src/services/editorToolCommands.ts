@@ -3,6 +3,8 @@
 import type { PaletteCommand } from '../components/CommandPalette';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextEditor';
+import '../i18n/uiTextWorkflow';
+import { COMPARE_DISK_EVENT } from './compareDisk';
 import { transformActive } from './editorBridge';
 import type { TransformId } from './textTransforms';
 
@@ -13,5 +15,6 @@ const COMMANDS: ReadonlyArray<readonly [TransformId, Parameters<typeof t>[0]]> =
 ];
 
 export function editorToolCommands(): PaletteCommand[] {
-  return COMMANDS.map(([id, key]) => ({ id: `xf-${id}`, label: t(key), run: () => { transformActive(id); } }));
+  const compare: PaletteCommand = { id: 'cmp-disk', label: t('wfCompareDisk'), run: () => { window.dispatchEvent(new CustomEvent(COMPARE_DISK_EVENT)); } };
+  return [compare, ...COMMANDS.map(([id, key]) => ({ id: `xf-${id}`, label: t(key), run: () => { transformActive(id); } }))];
 }

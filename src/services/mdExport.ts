@@ -5,7 +5,7 @@ export const EXPORT_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-sr
 /** DOMPurify ayarı: betik, biçim, gömme ve etkileşim öğeleri atılır; yalnız https bağlantı ve data:image kalır. */
 export const EXPORT_PURIFY = {
   FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'textarea', 'select', 'link', 'meta', 'base', 'foreignObject'],
-  FORBID_ATTR: ['class', 'style', 'id', 'title', 'data-tip'],
+  FORBID_ATTR: ['class', 'style', 'id', 'title', 'data-tip', 'data-md-line', 'data-md-h'],
   ALLOWED_URI_REGEXP: /^(?:https:|data:image\/)/i,
   USE_PROFILES: { html: true, svg: true, svgFilters: true },
 } as const;

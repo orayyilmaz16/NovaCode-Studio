@@ -1,12 +1,14 @@
 import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network } from 'lucide-react';
+import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network, Columns2, Download } from 'lucide-react';
 import type { ConsoleLog } from '../types';
 import { t } from '../i18n/uiText';
 import { useSettingValue } from '../services/SettingsContext';
 import { cdCommand, commandToAnsi, parseAnsi, shortenPath, tokenizeCommand, TOKEN_COLOR } from '../services/terminalText';
 import { PopupMenu } from './Menu';
+import { announce } from '../services/announcer';
 import '../i18n/uiTextDev'; // gerçek terminal metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextScm'; // Sorunlar sekmesi metinleri
+import '../i18n/uiTextOpenItems'; // terminal bölme metinleri
 import { ProblemsPanel } from './ProblemsPanel';
 import { useProblems } from '../services/problems';
 import { dropPty, pushPtyData } from '../services/ptyBus';
@@ -17,6 +19,8 @@ import { TestPanel } from './TestPanel';
 import { PortsPanel } from './PortsPanel';
 import type { PtyHandle } from './PtyView';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
+import '../i18n/uiTextWorkflow'; // çıktıyı dosyaya kaydet metinleri
+import { countLines, downloadText, exportFileName, pipeOutputToText } from '../services/terminalExport';
 
 const PtyView = React.lazy(() => import('./PtyView')); // xterm.js yalnız ilk gerçek terminal açılınca yüklenir
 
@@ -146,6 +150,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   const debug = useDebug();
   const [sessions, setSessions] = useState<Session[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [split, setSplit] = useState<[string, string] | null>(null); // yan yana gösterilen iki gerçek terminal oturumu
   const [input, setInput] = useState('');
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [ptyOk, setPtyOk] = useState<boolean | null>(null); // null: henüz denetlenmedi
@@ -185,6 +190,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   }, []);
 
   const active = sessions.find((s) => s.id === activeId) ?? null;
+  const pair = split && activeId && split.includes(activeId) ? split : null; // etkin oturum çiftteyse ikisi birlikte görünür
   const patch = useCallback((id: string, fn: (s: Session) => Session) => {
     setSessions((prev) => prev.map((s) => (s.id === id ? fn(s) : s)));
   }, []);
@@ -229,8 +235,8 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   }, []);
 
   const createSession = useCallback(
-    async (shell: ShellId, kind: 'pipe' | 'pty' = defaultKind) => {
-      if (!cwd || sessions.length >= 12) return;
+    async (shell: ShellId, kind: 'pipe' | 'pty' = defaultKind): Promise<string | undefined> => {
+      if (!cwd || sessions.length >= 12) return undefined;
       if (!isPipeShell(shell)) kind = 'pty'; // PowerShell/CMD dışındaki profiller (bash, WSL…) boru ile değil, yalnız PTY ile açılır
       counter.current += 1;
       if (kind === 'pty' && api?.pty) {
@@ -241,9 +247,9 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
         setTab('terminal');
         const res = await api.pty.start({ id, shell, cwd, cols: 100, rows: 28 });
         if (!res.success) patch(id, (s) => ({ ...s, running: false, failed: true, status: res.error === 'too-many' ? t('termTooMany') : res.error === 'no-pty' ? t('termPtyUnavailable') : res.error === 'no-gitbash' ? t('termNoGitBash') : t('termStartFailed') }));
-        return;
+        return id;
       }
-      if (!api?.termStart || !isPipeShell(shell)) return;
+      if (!api?.termStart || !isPipeShell(shell)) return undefined;
       const id = `t-${counter.current}-${randSuffix()}`;
       setSessions((prev) => [...prev, { id, shell, kind: 'pipe', running: false, status: t('termStarting'), output: '', cwd }]);
       setActiveId(id);
@@ -251,6 +257,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
       const res = await api.termStart(shell, cwd, id);
       patch(id, (s) => ({ ...s, running: res.success, status: res.success ? '' : res.error === 'too-many' ? t('termTooMany') : t('termStartFailed') }));
       inputRef.current?.focus();
+      return id;
     },
     [api, cwd, sessions.length, patch, defaultKind]
   );
@@ -342,6 +349,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
       const kind = sessionsRef.current.find((x) => x.id === id)?.kind;
       if (kind === 'pty') { await api?.pty?.stop(id); dropPty(id); ptyHandles.current.delete(id); } else await api?.termStop(id);
       history.current.delete(id);
+      setSplit((p) => (p && p.includes(id) ? null : p)); // eşlerden biri kapanınca bölme kalkar, diğeri tam alana döner
       setSessions((prev) => {
         const next = prev.filter((s) => s.id !== id);
         setActiveId((cur) => (cur === id ? next[next.length - 1]?.id ?? null : cur));
@@ -443,6 +451,14 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
     if (!window.getSelection()?.toString()) inputRef.current?.focus();
   };
 
+  /** Etkin terminalin çıktısını düz metin dosyası olarak dışa aktarır (kaydetme penceresi açılır). */
+  const saveActive = () => {
+    if (!active) return;
+    const text = active.kind === 'pty' ? ptyHandles.current.get(active.id)?.getText() ?? '' : pipeOutputToText(active.output);
+    if (!text.trim()) { announce(t('wfTermSaveEmpty')); return; }
+    downloadText(exportFileName(active.shell, new Date()), text + '\n');
+    announce(t('wfTermSaved').replace('{n}', String(countLines(text))));
+  };
   const clearActive = () => (tab === 'log' ? onClear() : tab === 'debug' ? clearDebugConsole() : tab === 'tests' ? setTestClear((n) => n + 1) : active?.kind === 'pty' ? ptyHandles.current.get(active.id)?.clear() : active && patch(active.id, (s) => ({ ...s, output: '' })));
 
   // ---- Üst çubuk ----
@@ -526,10 +542,23 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
               </button>
             </div>
           )}
+          {tab === 'terminal' && active && (
+            <button onClick={saveActive} title={t('wfTermSave')} aria-label={t('wfTermSave')} className="icon-btn">
+              <Download size={14} />
+            </button>
+          )}
           {(tab === 'log' || tab === 'debug' || tab === 'tests' || (tab === 'terminal' && active)) && (
             <button onClick={clearActive} title={`${t('termClear')} (Ctrl+L)`} aria-label={t('termClear')} className="icon-btn">
               <Trash2 size={14} />
             </button>
+          )}
+          {tab === 'terminal' && active?.kind === 'pty' && (
+            <button
+              onClick={() => { if (pair) { setSplit(null); announce(t('oiSplitOff')); } else void createSession(active.shell, 'pty').then((nid) => { if (nid) { setSplit([active.id, nid]); announce(t('oiSplitOn')); } }); }}
+              disabled={!pair && (!cwd || sessions.length >= 12)}
+              title={pair ? t('oiUnsplit') : sessions.length >= 12 ? t('oiSplitMax') : t('oiSplit')} aria-label={pair ? t('oiUnsplit') : t('oiSplit')} aria-pressed={!!pair} data-term-split
+              className={`icon-btn disabled:opacity-40 ${pair ? 'text-indigo-300' : ''}`}
+            ><Columns2 size={14} /></button>
           )}
           {tab === 'terminal' && active && (
             <button onClick={() => void closeSession(active.id)} title={t('termKill')} aria-label={t('termKill')} className="icon-btn">
@@ -572,6 +601,9 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
                 id={x.id}
                 cwd={x.cwd}
                 active={tab === 'terminal' && x.id === activeId}
+                shown={tab === 'terminal' && (x.id === activeId || (!!pair && pair.includes(x.id)))}
+                pane={pair && pair.includes(x.id) ? (x.id === pair[0] ? 'start' : 'end') : 'full'}
+                onFocusPane={(pid) => { if (pair?.includes(pid)) setActiveId(pid); }}
                 fontSize={fontSize}
                 lineHeight={lineHeight}
                 cursor={cursor === 'bar' ? 'bar' : cursor === 'underline' ? 'underline' : 'block'}

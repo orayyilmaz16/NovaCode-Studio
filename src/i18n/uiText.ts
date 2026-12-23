@@ -23,9 +23,13 @@ import type { CiTextKey } from './uiTextCollabInvite';
 import type { AbTextKey } from './uiTextAgentBoard';
 import type { DcTextKey } from './uiTextDevContainer';
 import type { ExtSbTextKey } from './uiTextExtSandbox';
+import type { OiTextKey } from './uiTextOpenItems';
+import type { WfTextKey } from './uiTextWorkflow';
 import type { ExpNavTextKey } from './uiTextExplorerNav';
 import type { GxTextKey } from './uiTextGitExtras';
 import type { HelpTextKey } from './uiTextHelp';
+import type { AiToolsTextKey } from './uiTextAiTools';
+import type { DataToolsTextKey } from './uiTextDataTools';
 
 type Dict = Record<UiLang, string>;
 
@@ -976,7 +980,7 @@ const EXTRA: Record<string, Dict> = {};
 export function registerTexts(extra: Record<string, Dict>): void {
   Object.assign(EXTRA, extra);
 }
-export type TextKey = HelpTextKey | GxTextKey | ExpNavTextKey | EditorTextKey | UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey | NotebookTextKey | DbTextKey | TplTextKey | CiTextKey | AbTextKey | DcTextKey | ExtSbTextKey;
+export type TextKey = WfTextKey | DataToolsTextKey | AiToolsTextKey | HelpTextKey | GxTextKey | ExpNavTextKey | EditorTextKey | UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey | NotebookTextKey | DbTextKey | TplTextKey | CiTextKey | AbTextKey | DcTextKey | ExtSbTextKey | OiTextKey;
 
 export function t(key: TextKey): string {
   const e = (UI_TEXT as Record<string, Partial<Dict>>)[key] ?? (EXTRA as Record<string, Partial<Dict>>)[key];

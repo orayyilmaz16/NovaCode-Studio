@@ -23,6 +23,18 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-181611-eklenti-kod-degisimi-0ed7|improve · Eklenti kodu değişirse durur]] → [[extensions]]
+- [[20261223-181607-terminal-bolme-sarma-acd1|feat · Terminali yan yana böl]] → [[terminal]] · [[search-palette]]
+- [[20261223-181605-kapsam-akilli-ssh-5f53|improve · Arama kapsamı her kipte]] → [[remote-ssh]] · [[search-palette]]
+- [[20261223-175551-md-icindekiler-kaydirma-ace7|feat · Markdown önizleme]] → [[preview]] · [[git-github]]
+- [[20261223-175547-ayarlar-degistirilenler-77b7|feat · Ayarlar - Değiştirilenler]] → [[settings]] · [[source-control]] · [[search-palette]]
+- [[20261223-175544-istem-sablonlari-4c68|feat · İstem şablonları]] → [[templates]] · [[terminal]]
+- [[20261223-175240-terminal-cikti-kaydet-7c1e|feat · Terminal çıktısını kaydet]] → [[terminal]]
+- [[20261223-175239-yalniz-degisenler-2d35|feat · Yalnız değişen dosyalar]] → [[explorer]] · [[git-github]]
+- [[20261223-175238-diskle-karsilastir-c59c|feat · Diskle karşılaştır]] → [[search-palette]]
+- [[20261223-175207-ssh-son-kullanim-d208|improve · Uzak sunucu]] → [[remote-ssh]] · [[explorer]]
+- [[20261223-175205-defter-hucre-eylemleri-cabd|feat · Defter]] → [[notebook]] · [[preview]]
+- [[20261223-175204-sqlite-csv-gecmis-3838|feat · SQLite]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[sqlite-viewer]] · [[agent-board]]
 - [[20261223-164357-terminal-arama-cfdf|feat · Terminalde arama]] → [[terminal]] · [[search-palette]]
 - [[20261223-164349-commit-turu-sablon-8909|feat · Commit türü ve şablon]] → [[templates]] · [[git-github]] · [[qa-agile]]
 - [[20261223-164340-dal-karsilastirma-dbbd|feat · Dal karşılaştırma]] → [[source-control]] · [[git-github]] · [[remote-ssh]]

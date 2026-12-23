@@ -3,8 +3,8 @@ action: preview
 purpose: HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
-watches: [src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts]
-enforcedBy: [scripts/tests/md-export.test.cjs, scripts/tests/preview-csp.test.cjs]
+watches: [src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts, src/components/MdPreviewTools.tsx, src/services/mdOutline.ts, src/services/editorBridge.ts]
+enforcedBy: [scripts/tests/md-export.test.cjs, scripts/tests/preview-csp.test.cjs, scripts/tests/md-outline.test.cjs]
 triggers: ["önizleme", "preview", "localhost", "F5", "çalıştır", "iframe", "sandbox"]
 type: aksiyon
 ---
@@ -33,15 +33,22 @@ Bağlantı açma yalnız gerçek tıklamadan (`isTrusted`), 1,5 sn hız sınırl
 ## Gerçek uygulamada doğrulama (21.12.2026)
 Markdown önizlemesinden "HTML olarak dışa aktar" gerçek Electron'da (yalıtılmış profil, CDP, geçici klasör) sürüldü: dosya iniyor, `<script>` yok, `onerror` yalnız kaçışlı metin, CSP `default-src 'none'`. Bu sırada başlıkların `<div>` çizildiği bulundu; `Markdown.tsx` artık anlamsal `h1`-`h6` üretir (dışa aktarılan HTML'in `h1-h3` stilleri de işler). Snippet içe/dışa aktarma yerel dosya seçici gerektirdiğinden otomatik sürülemedi.
 
+## Markdown içindekiler ve eşzamanlı kaydırma (23.12.2026)
+Markdown önizleme başlığında iki düğme (`MdPreviewTools.tsx`): **Editörle birlikte kaydır** (varsayılan açık, tercih `nova.preview.mdSync`) ve **İçindekiler** (başlık listesi, girintili; tıklayınca önizleme o başlığa kayar, Esc/dışarı tık kapatır).
+- **İşaretler:** `Markdown.tsx` her bloğa `data-md-line` (1 tabanlı kaynak satırı), her başlığa `data-md-h` (çizilme sırası) yazar; dışa aktarılan HTML bu öznitelikleri taşımaz (`EXPORT_PURIFY` yasaklar). Başlık tespiti `mdOutline.ts` `extractHeadings` ile çizici aynı kuralı izler (kod çiti dışında `#{1,6} `).
+- **Kaydırma:** `editorBridge.onEditorScroll` etkin Monaco'nun `onDidScrollChange` olayını dinler (üstte görünen satır + sona gelindi mi); önizleme blok konumları arasında doğrusal ara değerle (`scrollTopForLine`) kayar, kare başına bir kez (rAF). Tek yönlü (editör → önizleme), döngü yok; kısa belgede (satır 1 görünür) sona atlamaz. Ters yön (önizleme → editör) yok.
+- **KVKK:** her şey cihaz içi, ağ/analitik yok. Test: `md-outline.test.cjs`. Gerçek Electron'da elle denenmedi (bölünmüş editörde odak değişimi, uzun belgede akıcılık).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[settings]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Denetleyen testler:** `md-export.test.cjs`, `preview-csp.test.cjs`
-- **İzlediği kod:** `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]] · [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
+- **Denetleyen testler:** `md-export.test.cjs`, `preview-csp.test.cjs`, `md-outline.test.cjs`
+- **İzlediği kod:** `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts`, `src/components/MdPreviewTools.tsx`, `src/services/mdOutline.ts`, `src/services/editorBridge.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[text-buffer]] (kod ×1)
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme: kayıtlı istem…]] · [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]] · [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
 - **Son sürümler (tahmini):** [[v1.33.2]] · [[v1.23.0]] · [[v1.17.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

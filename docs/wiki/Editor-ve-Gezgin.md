@@ -10,9 +10,9 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 
 **REST istemcisi:** `.http` / `.rest` dosyalarında her isteğin üstünde "İsteği gönder" satırı çıkar. İstekleri `###` ile ayır, değişkeni `@ad = değer` ile tanımla, `{{ad}}` ile kullan. İstek yalnız sen tıklayınca gider, yanıt yeni sekmede açılır. Sınırlar: 30 sn, 1 MB istek gövdesi, 2 MB yanıt, yönlendirme izlenmez. Genel adresler çalışır; yerel sunucu için adresi doğrudan `localhost` ya da IP olarak yaz.
 
-**Jupyter defteri (`.ipynb`):** defter dosyaları hücre görünümüyle açılır; kod ve metin hücresi ekleyebilir, taşıyabilir, çalıştırabilirsin. Python hücreleri **bu bilgisayarda**, çalışma klasöründe çalışır (Jupyter kurmana gerek yok; klasördeki `.venv` varsa o kullanılır) ve hiçbir yere gönderilmez. Kod yalnız sen çalıştır'a tıklayınca ve **güvendiğin klasörde** çalışır. Çıktılar yalnız metin ve görsel olarak gösterilir; HTML/JavaScript çıktıları çizilmez. Çıktılar sen kaydedince defter dosyasına yazılır.
+**Jupyter defteri (`.ipynb`):** defter dosyaları hücre görünümüyle açılır; kod ve metin hücresi ekleyebilir, taşıyabilir, çalıştırabilirsin. Python hücreleri **bu bilgisayarda**, çalışma klasöründe çalışır (Jupyter kurmana gerek yok; klasördeki `.venv` varsa o kullanılır) ve hiçbir yere gönderilmez. Kod yalnız sen çalıştır'a tıklayınca ve **güvendiğin klasörde** çalışır. Çıktılar yalnız metin ve görsel olarak gösterilir; HTML/JavaScript çıktıları çizilmez. Çıktılar sen kaydedince defter dosyasına yazılır. Her hücrenin yanında **çıktıyı temizle**, **hücreyi çoğalt** (çıktısız kopya) ve **buradan sona kadar çalıştır** düğmeleri vardır.
 
-**SQLite görüntüleyici:** `.db`, `.sqlite`, `.sqlite3`, `.db3` dosyaları tablo listesi ve sonuç tablosuyla açılır. Görünüm **salt okunurdur**: yalnız `SELECT`, `WITH`, `EXPLAIN` çalışır, veritabanı değiştirilemez. Sorgular 5 saniyede durdurulur, en çok 500 satır gösterilir, ikili (BLOB) içerik gösterilmez. Dosya yalnız bu bilgisayarda okunur, hiçbir yere gönderilmez.
+**SQLite görüntüleyici:** `.db`, `.sqlite`, `.sqlite3`, `.db3` dosyaları tablo listesi ve sonuç tablosuyla açılır. Görünüm **salt okunurdur**: yalnız `SELECT`, `WITH`, `EXPLAIN` çalışır, veritabanı değiştirilemez. Sorgular 5 saniyede durdurulur, en çok 500 satır gösterilir, ikili (BLOB) içerik gösterilmez. Dosya yalnız bu bilgisayarda okunur, hiçbir yere gönderilmez. Sonucu **CSV olarak kaydedebilir** (kayıt penceresiyle, yalnız seçtiğin yere) ya da **panoya kopyalayabilirsin**; dışa aktarma sorguyu yeniden çalıştırır ve ekrandaki 500 satır sınırına takılmaz (en çok 50.000 satır; kesilirse sana söylenir). Excel'de formül olarak çalışmasın diye `=`, `+`, `-`, `@` ile başlayan metin hücrelerinin başına `'` konur. **Sorgu geçmişi** düğmesi bu oturumda çalıştırdığın son 25 sorguyu listeler; geçmiş yalnız bellekte tutulur, uygulamayı kapatınca silinir.
 
 ## Gezgin
 - Satır içi dosya oluşturma ve yeniden adlandırma
@@ -22,11 +22,13 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - **Yer imleri listesi:** Git menüsü → Yer imleri… (ya da palette `*`): tüm dosyalardaki yer imlerini arar, seçince satıra gider
 - **Sıralama:** gezgin görünüm menüsünden son değiştirilene ya da boyuta göre sıralayabilirsin
 - **Gezgin menüsüne görev ekleme:** `.nova/tasks.json` görevine `"explorer": "file"` (ya da `folder`, `any`) ekle; görev sağ tık menüsünde çıkar, komutta `${file}`, `${rel}`, `${dir}`, `${name}` kullanabilirsin (örn. `npx prettier --write ${file}`). Yolunda kabuk özel karakteri olan öğede görev çalışmaz
-- **Uzak (SSH) çalışma alanı:** kopyala/yapıştır/çoğalt ve özellikler uzakta da çalışır (sembolik bağlar kopyalanmaz; uzakta kopya Geri al ile geri alınamaz, çünkü sunucuda çöp kutusu yok)
+- **Uzak (SSH) çalışma alanı:** kopyala/yapıştır/çoğalt ve özellikler uzakta da çalışır (sembolik bağlar kopyalanmaz; uzakta kopya Geri al ile geri alınamaz, çünkü sunucuda çöp kutusu yok) Uzak sunucu listesi son kullanıma göre sıralanır, her sunucunun altında en son açtığın klasör görünür ve bağlanınca klasör seçici orada başlar (yol yalnız bu bilgisayarda tutulur). Kayıtlı sunucuyu **kopyala** düğmesiyle çoğaltabilirsin (anahtar dosyası güvenlik için yeniden seçtirilir).
 - **Zip'le / Zip'i çıkar:** sağ tık ile seçili öğeleri aynı klasörde `.zip` yaparsın ya da bir `.zip`'i yanına klasör olarak açarsın. Var olanı ezmez; gizli dosyaları ve sembolik bağları arşive almaz; şüpheli arşivleri (klasör dışına yazmaya çalışan, bomba, şifreli) tümden reddeder; Geri al ile geri alınır
 - **İçeri aktar:** sağ tık → İçeri aktar… ile dosya/klasörleri yerel seçiciyle çalışma klasörüne kopyalarsın (var olanı ezmez, gizli dosyaları ve sembolik bağları almaz; Geri al ile geri alınır). Sürükle-bırak bilerek yok: güvenlik için kaynak yalnız seçiciden gelir
 - **Toplu yeniden adlandırma:** aynı klasörden birkaç öğe seçip sağ tık → Toplu yeniden adlandır; desen `{ad}`, `{ext}`, `{n}`, `{n:3}` (örn. `foto-{n:3}{ext}`), canlı önizleme gösterilir, çakışma varsa uygulanmaz
 - **Karşılaştır:** iki dosyayı seçip sağ tık → Seçilenleri karşılaştır; yan yana fark sekmesi açılır (git gerekmez, kaydedilmemiş düzenlemeler dahil)
+- **Diskle karşılaştır:** sekmeye sağ tık (ya da palette) → Diskle karşılaştır; kaydedilmemiş içerik ile diskteki dosya yan yana açılır (yalnız satır sonu farkı sayılmaz)
+- **Yalnız değişen dosyalar:** gezgin görünüm menüsü (…) → Yalnız değişen dosyalar; Git'te değişenler ve onlara giden klasörler kalır (Git işaretleri açık olmalı)
 - **Sekme sabitleme:** sekmedeki iğneye basınca sekme başa gelir ve Ctrl+W, orta tık ya da X ile kapanmaz; iğneyi tekrar basınca kaldırırsın (yalnız bu cihazda saklanır)
 - **Sekme menüsü:** sekmeye sağ tık (klavyede Menü tuşu ya da Shift+F10): Diğerlerini / Sağdakileri / Kaydedilenleri kapat, yolu kopyala, sabitle, sağa böl. Toplu kapatma sabitlenmiş ve kaydedilmemiş sekmeleri atlar
 - **Girinti menüsü:** durum çubuğundaki "Boşluklar: 4" yazısına tıkla: boşluk/sekme, genişlik (2/3/4/8), girintiyi boşluğa ya da sekmeye çevir, dosyadan algıla (yalnız o belge için)
@@ -54,7 +56,7 @@ Karşılama sayfasında **Senin için** bölümü vardır: kullanımına göre s
 | Snippet'leri yedekle / taşı | Snippet düzenleyicisinde Dışa aktar ve İçe aktar (JSON dosyası, en çok 256 KB) |
 | Dosyayı belirli satırda aç | `Ctrl+P` → `dosya:satır` (örn. `app.tsx:42`) |
 | Projede ara ve değiştir | `Ctrl+Shift+F` |
-| Aramayı dosyalarla sınırla | Arama panelinde süzgeç düğmesi: "Dahil edilecek dosyalar" (`src/**, *.ts`) ve "Hariç tutulacak dosyalar" (`**/*.test.ts, docs`); bul-değiştir önizlemesi de bu kapsama uyar |
+| Aramayı dosyalarla sınırla | Arama panelinde süzgeç düğmesi: "Dahil edilecek dosyalar" (`src/**, *.ts`) ve "Hariç tutulacak dosyalar" (`**/*.test.ts, docs`); bul-değiştir önizlemesi de bu kapsama uyar; Akıllı/AI aramada ve uzak (SSH) çalışma alanı aramasında da geçerlidir |
 | Markdown'ı HTML olarak kaydet | Önizleme çubuğundaki indir düğmesi (betiksiz tek dosya; PDF için tarayıcıdan Yazdır) |
 | Çoklu imleç | `Alt` + tık (Ayarlar → Düzenleyici → İmleç'ten `Ctrl/Cmd` yapılabilir) |
 | Projedeki TODO ve FIXME satırları | Komut paleti → "TODO ve FIXME ara" |
@@ -70,6 +72,8 @@ Dosya sürümleri bu cihazda tutulur. Ayarlardan kapatılabilir; kapatınca sili
 
 ## Ayarlar
 `Ctrl+,` ile açılır; arama ve canlı önizlemeli tam sayfadır. Tema (koyu/açık/sistem, yüksek kontrast) ve dil buradan değişir. Arapça için sağdan sola yerleşim vardır.
+
+**Markdown önizleme araçları:** önizleme çubuğunda içindekiler (başlığa atla) ve "Editörle birlikte kaydır" düğmesi (varsayılan açık) vardır. Ayarlar'daki **Değiştirilenler** düğmesi yalnız varsayılandan farklı ayarları listeler ve tek seferde sıfırlayabilir.
 
 ## Eklentiler
 `Ctrl+Shift+X` ile Open VSX mağazası açılır. Mağazadan **yalnız renk temaları** yüklenir; mağaza eklentilerinin kodu çalışmaz. Ayrıca, Ayarlar → Eklentiler'den "Yerel eklentileri çalıştır (deneysel)" açılırsa (varsayılan kapalı), güvenilen yerel klasördeki `.nova/extensions/<ad>/` eklentileri (`extension.json` + `main.js`) yalıtılmış ortamda çalışır ve komutları komut paletinde görünür. İlk kullanımda onay penceresi çıkar; ayrıntı: Gizlilik ve Güvenlik.
