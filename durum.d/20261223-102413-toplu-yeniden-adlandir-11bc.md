@@ -1,1 +1,0 @@
-- 23.12.2026: bulkRename.ts (saf plan), BulkRenameDialog, gezgin çoklu seçim menüsü, 8 dil, bulk-rename.test.cjs + e2e. Açık: yok. <!-- alan: explorer -->

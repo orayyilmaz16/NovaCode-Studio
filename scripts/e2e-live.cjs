@@ -1121,13 +1121,13 @@ async function newUi() {
       ok(await app.ev(`!document.querySelector('[role=search][aria-label="Terminalde ara"]')`), 'Esc arama çubuğunu kapattı');
       ok(await app.ev(`!!document.activeElement && document.activeElement.classList.contains('xterm-helper-textarea')`), 'odak terminale geri döndü');
       // Terminal bölme (yan yana)
-      ok(await app.click('Terminali yan yana böl'), 'bölme düğmesi tıklandı'); await sleep(3500);
+      ok(await app.click('Terminali böl'), 'bölme menüsü açıldı'); await sleep(400); ok(await app.click('Yan yana böl'), 'bölme düğmesi tıklandı'); await sleep(3500);
       const panes = await app.ev(`[...document.querySelectorAll('[data-pty]')].filter((e) => e.offsetParent !== null).map((e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), w: Math.round(r.width) }; })`);
       ok(panes.length === 2 && panes[0].x < panes[1].x && Math.abs(panes[0].w - panes[1].w) < 8, 'iki terminal yan yana ve eşit genişlikte', JSON.stringify(panes));
       await app.send('Input.insertText', { text: 'echo SOLDA-DEGIL' }); await app.key('Enter'); await sleep(1800);
       const texts = await app.ev(`[...document.querySelectorAll('[data-pty]')].filter((e) => e.offsetParent !== null).map((e) => e.innerText.includes('SOLDA-DEGIL'))`);
       ok(texts.length === 2 && texts[0] === false && texts[1] === true, 'yazı yalnız odaktaki (sağ) terminale gitti', JSON.stringify(texts));
-      ok(await app.click('Bölmeyi kaldır'), 'bölme kaldırıldı'); await sleep(1200);
+      ok(await app.click('Terminali böl'), 'bölme menüsü yeniden açıldı'); await sleep(400); ok(await app.click('Bölmeyi kaldır'), 'bölme kaldırıldı'); await sleep(1200);
       const one = await app.ev(`[...document.querySelectorAll('[data-pty]')].filter((e) => e.offsetParent !== null).length`);
       ok(one === 1, 'bölme kalkınca tek terminal görünür', String(one));
     }
