@@ -73,6 +73,9 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 ## Yer imi ve satır sonu denetimleri (23.12.2026)
 `e2e-live` arama/kaydet senaryosu Ctrl+Alt+K ile yer imi eklenip `localStorage`'a yazıldığını, kenar işaretinin çizildiğini ve durum çubuğundaki LF/CRLF yazısına tıklayınca satır sonunun döndüğünü gerçek uygulamada sınar. İlk koşuda gösterge çevirmeden sonra tazelenmiyordu (imleç oynamadığı için); bileşene elle tazeleme eklenerek düzeltildi.
 
+## Sekme sabitleme denetimi (23.12.2026)
+`e2e-live` arama/kaydet senaryosu iğneye basınca sekmenin sabitlendiğini ve kapat düğmesinin kalktığını, yolun `localStorage`'a yazıldığını, Ctrl+W'nin sabitlenmiş sekmeyi kapatmadığını ve sabitleme kalkınca düğmenin geri geldiğini gerçek uygulamada sınar (iki ardışık koşu temiz).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -81,7 +84,7 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 - **Denetleyen testler:** `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
-- **Son devir notları:** [[20261222-095912-e2e-git-senaryosu-geri-alindi-8cbe|22.12.2026 · e2e-git-senaryosu-geri-alindi]] · [[20261222-073836-e2e-live-arama-kaydet-2e19|22.12.2026 · e2e-live-arama-kaydet]]
+- **Son devir notları:** [[20261222-095912-e2e-git-senaryosu-geri-alindi-8cbe|22.12.2026 · e2e-git-senaryosu-geri-alindi]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

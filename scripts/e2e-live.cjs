@@ -175,6 +175,19 @@ async function searchAndSave() {
     }
     ok(/EKLENDI/.test(disk) && /ilk satir/.test(disk), 'Ctrl+S düzenlemeyi diske yazdı, özgün içerik korundu', JSON.stringify(disk));
 
+    // Sabitlenmiş sekme: iğne → kalıcı kayıt, kapat düğmesi kalkar, Ctrl+W kapatmaz; sabitlemeyi kaldırınca düğme döner
+    const tabInfo = () => app.ev(`(() => { const t = document.querySelector('[role=tab][aria-selected=true]'); if (!t) return null; return { pinned: !!t.querySelector('[data-pin][aria-pressed=true]'), hasClose: !!t.querySelector('.nova-tab-close'), count: document.querySelectorAll('[role=tab]').length }; })()`);
+    await app.ev(`document.querySelector('[role=tab][aria-selected=true] [data-pin]').click()`); await sleep(400);
+    const pinned1 = await tabInfo();
+    ok(pinned1 && pinned1.pinned && !pinned1.hasClose, 'iğneye basınca sekme sabitlendi ve kapat düğmesi kalktı', JSON.stringify(pinned1));
+    ok(/notes\.md/.test((await app.ev(`localStorage.getItem('nova.pinnedTabs')`)) || ''), 'sabitleme yalnız yolla cihazda saklandı');
+    await app.key('w', 2, 'KeyW'); await sleep(600); // Ctrl+W
+    const afterW = await tabInfo();
+    ok(afterW && afterW.pinned && afterW.count === pinned1.count, 'Ctrl+W sabitlenmiş sekmeyi kapatmadı', JSON.stringify(afterW));
+    await app.ev(`document.querySelector('[role=tab][aria-selected=true] [data-pin]').click()`); await sleep(400);
+    const unpinned = await tabInfo();
+    ok(unpinned && !unpinned.pinned && unpinned.hasClose, 'sabitleme kalkınca kapat düğmesi geri geldi', JSON.stringify(unpinned));
+
     // Yer imi (Ctrl+Alt+K) cihazda saklanır; durum çubuğundaki satır sonu göstergesi tıklayınca çevirir
     await app.key('k', 3, 'KeyK'); await sleep(500); // Ctrl+Alt+K
     const bm = await app.ev(`localStorage.getItem('nova.bookmarks')`);

@@ -380,6 +380,12 @@ export const SCM_TEXT = {
   scmBlameTip: {
     tr: "{h} · {a} · {d}\n{s}\n(Karmayı kopyalamak için tıkla)", en: "{h} · {a} · {d}\n{s}\n(Click to copy the hash)", de: "{h} · {a} · {d}\n{s}\n(Zum Kopieren des Hashs klicken)", ru: "{h} · {a} · {d}\n{s}\n(Нажмите, чтобы скопировать хеш)", ar: "{h} · {a} · {d}\n{s}\n(انقر لنسخ المعرّف)", es: "{h} · {a} · {d}\n{s}\n(Haz clic para copiar el hash)", fr: "{h} · {a} · {d}\n{s}\n(Cliquez pour copier le hash)", az: "{h} · {a} · {d}\n{s}\n(Heşi kopyalamaq üçün klikləyin)",
   },
+  edPinTab: {
+    tr: "Sekmeyi sabitle", en: "Pin tab", de: "Tab anheften", ru: "Закрепить вкладку", ar: "تثبيت علامة التبويب", es: "Fijar pestaña", fr: "Épingler l’onglet", az: "Sekməni sabitlə",
+  },
+  edUnpinTab: {
+    tr: "Sabitlemeyi kaldır (kapatılabilir olur)", en: "Unpin tab (makes it closable)", de: "Tab lösen (kann dann geschlossen werden)", ru: "Открепить вкладку (её можно будет закрыть)", ar: "إلغاء التثبيت (يمكن إغلاقها بعد ذلك)", es: "Desfijar pestaña (se podrá cerrar)", fr: "Désépingler l’onglet (il pourra être fermé)", az: "Sabitləməni ləğv et (bağlana bilər)",
+  },
   scmSelected: {
     tr: "({n} seçili)", en: "({n} selected)", de: "({n} ausgewählt)", ru: "(выбрано {n})", ar: "({n} محدد)", es: "({n} seleccionados)", fr: "({n} sélectionnés)", az: "({n} seçilib)",
   },

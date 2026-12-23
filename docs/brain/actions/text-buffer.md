@@ -22,6 +22,9 @@ Satır aralığı değiştirme; onay önizlemesi (diff) gösterir; `riskyTouched
 ## Test
 `scripts/tests/textbuffer.test.cjs` (rastgele 60×120 düzenleme, saf modele karşı), `scripts/tests/ai-tools.test.cjs` (edit_lines, yol geçişi, güvenli komut izin listesi). `electron/workspace/textbuffer.cjs` `package.json` → `build.files` içinde. Bkz. [[testing]].
 
+## Editör bileşenindeki sekme değişikliği (23.12.2026)
+`EditorArea.tsx` sekme çubuğuna sabitleme (iğne) eklendi; metin tamponu ve `edit_lines` davranışı değişmedi. Ayrıntı: [[actions/editor-tools|editor-tools]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
