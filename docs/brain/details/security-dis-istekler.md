@@ -56,6 +56,6 @@ example.com | örnek | Arayüzde örnek adres metni
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[security-kvkk]]
-- **Kardeş notlar:** [[security-denetim-gecmisi]]
+- **Kardeş notlar:** [[security-denetim-gecmisi]] · [[security-ipc-kanallari]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

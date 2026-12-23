@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261223-143555-kasa-baglanti-bolme-fcdd|docs · Kasa]] → [[explorer]] · [[monitoring]] · [[remote-ssh]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

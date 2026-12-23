@@ -84,10 +84,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 94/100** (ceza: yaklaşan boyut −6)
+- **Kasa sağlık skoru: 100/100** (ceza yok)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 16 KB, [[actions/security-kvkk|security-kvkk]] 17 KB, [[actions/ui-design|ui-design]] 16 KB
+- Yaklaşan (≥ 16 KB): yok
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
@@ -99,4 +99,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2022, `src/i18n/uiTextTheme.ts` 1476, `src/components/FileTree.tsx` 1238, `src/components/GitPanel.tsx` 1180, `src/components/SettingsPage.tsx` 1082, `src/components/AIAssistant.tsx` 969
-- Üretim paketi (dist varsa): toplam JS 9655 KB; en büyük: index-CsSdtjCK.js 383 KB, PtyView-DaSazi3Y.js 327 KB, i18n-later-aZteZ48w.js 316 KB, babel-1v-hkW-n.js 312 KB
+- Üretim paketi (dist varsa): toplam JS 9660 KB; en büyük: index-BaM_PoLd.js 383 KB, PtyView-DaSazi3Y.js 327 KB, i18n-later-aZteZ48w.js 316 KB, babel-1v-hkW-n.js 312 KB

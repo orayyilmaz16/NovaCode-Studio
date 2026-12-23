@@ -1,7 +1,7 @@
 ---
 action: performance
 purpose: Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması
-reads: [BRAIN, monitoring, audit, security-kvkk]
+reads: [BRAIN, monitoring, audit, security-kvkk, explorer, testing, settings]
 writes: [DECISIONS, AGENT]
 watches: [src/services/appHelpers.ts, src/services/usePanelState.ts, electron/app/perf.cjs, scripts/render-bench.mjs, scripts/check-bundle.mjs, src/services/usePanelSizes.ts, src/services/useShellListeners.ts, src/services/usePanelActions.ts, src/services/useSaveFile.ts, src/services/shortcutHandler.ts]
 enforcedBy: [scripts/tests/app-helpers.test.cjs, scripts/tests/perf.test.cjs, scripts/tests/render-bench.test.cjs, scripts/tests/panel-sizes.test.cjs, scripts/tests/app-size.test.cjs, scripts/tests/shortcut-handler.test.cjs]
@@ -56,12 +56,6 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 
 **Paket bütçesi: Prettier worker (06.12.2026):** `prettier.worker-*.js` (~1,3 MB, gzip ~393 KB) gecikmeli yüklenen Web Worker parçasıdır (ilk biçimlendirmede iner, açılış yoluna girmez); `scripts/check-bundle.mjs` bu parça için ham 1500 KB / gzip 450 KB tavan uygular (`MAX_LAZY_WORKER_KB`, `MAX_LAZY_WORKER_GZIP_KB`), diğer parçalar 700 / 230 KB.
 
-## App.tsx bölmesi, devam (21.12.2026)
-`readText`, `isSqliteName`, `sepOf`, `remapPath`, `setNodeContent`, `customRunCommands` bileşenden `src/services/appHelpers.ts`'e, `findItem`/`getAllFiles` `fileTreeUtils.ts`'e taşındı (2551 → 2511 satır; testler `app-helpers.test.cjs`, `file-tree-utils.test.cjs`). Kalan: ~750 satırlık JSX gövdesi ve oturum/kapanış işleyicileri; bunlar bileşen durumuna sıkı bağlı, kancaya çıkarmak ancak `smoke:ui`/`smoke:matrix` ile yapılmalı (son koşu: 24/24 bulgusuz).
-
-## App.tsx bölmesi ve boyut bütçesi (22.12.2026)
-Panel eylemleri (ajan/YZ paneli, tam ekran, Zen, kenar çubuğu seçimi) `src/services/usePanelActions.ts` kancasına taşındı (davranış aynı; durum App.tsx'te kalır). `scripts/tests/app-size.test.cjs` App.tsx'i 2070 satırla (dosya işlemleri `useFileOperations.ts`'e, çalışma alanı açma `useWorkspaceOpen.ts`'e, kaydetme ve otomatik kayıt `useSaveFile.ts`'e, sekme grupları `useTabGroups.ts`'e taşındı) sınırlar ve çıkarılan modüllerin kullanıldığını denetler; bütçe elle yükseltilmez, yeni mantık önce kancaya/bileşene taşınır. Kaynak-metin testleri (layout-menu, mcp-sidebar) taşınan dosyaları da okur.
-
 ## Geçmiş ayrıntılar
 Eski tarihli bölümler [[docs/brain/details/performance-gecmis|performance-gecmis]] notuna taşındı (içerik değişmedi). Kurallar ve güncel kararlar bu notta kalır.
 
@@ -71,7 +65,7 @@ Eski tarihli bölümler [[docs/brain/details/performance-gecmis|performance-gecm
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
-- **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]]
+- **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]] · [[explorer]] · [[testing]] · [[settings]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **Ayrıntı notları:** [[performance-gecmis]] · [[performance-olcumler]]
 - **Denetleyen testler:** `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`

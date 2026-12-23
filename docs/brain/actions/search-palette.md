@@ -1,7 +1,7 @@
 ---
 action: search-palette
 purpose: Komut paleti (Ctrl+P / >), proje araması, satıra git
-reads: [CLAUDE, PROJECT, STATE, i18n, settings]
+reads: [CLAUDE, PROJECT, STATE, i18n, settings, editor-tools, explorer]
 writes: [CHANGELOG, STATE]
 watches: [src/services/recentCommands.ts, src/services/todoSearch.ts, src/components/CommandPalette.tsx, electron/workspace/search.cjs, electron/workspace/search-rules.cjs, src/components/SearchPanel.tsx, src/services/searchSmart.ts, src/services/recentFiles.ts]
 enforcedBy: [scripts/tests/recent-commands.test.cjs, scripts/tests/todo-search.test.cjs, scripts/tests/search-panel.test.cjs, scripts/tests/search-redos.test.cjs, scripts/tests/search-smart.test.cjs, scripts/tests/replace.test.cjs, scripts/tests/recent-files.test.cjs]
@@ -69,7 +69,7 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
-- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[i18n]] · [[settings]]
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[i18n]] · [[settings]] · [[editor-tools]] · [[explorer]]
 - **Yazar:** [[CHANGELOG]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Kisayollar]] · [[Shortcuts]]
 - **Denetleyen testler:** `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`

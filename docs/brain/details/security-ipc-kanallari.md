@@ -1,0 +1,37 @@
+---
+type: ayrinti
+parent: security-kvkk
+purpose: Yeni IPC kanallarının güvenlik gerekçeleri (22–23.12.2026): fs:copyItem, fs:statItem, git:blameLine/fileLog/stashFiles, fs:importFiles, fs:zipItems/unzip, sohbet bağlamı gizli dosya koruması
+---
+# Güvenlik: yeni IPC kanalları
+
+> Üst aksiyon: [[actions/security-kvkk|security-kvkk]] (gevşetilmez kurallar ve KVKK soru listesi orada). Bu not o aksiyonun kanal bazlı gerekçeleridir; yeni kanal gerekçesi buraya, kural üst nota yazılır.
+
+## Yeni IPC kanalı: fs:copyItem (22.12.2026)
+Gezgin "Çoğalt" için `fs:copyItem`: yalnız yerel, kaynak ve hedef çalışma klasörü içinde (dışarıdan veri çekilemez, dışarıya yazılamaz), var olanı ezmez, kök ve üst düzey sembolik bağ reddedilir, klasör içi bağlar bağın kendisi olarak kopyalanır. Veri cihazdan çıkmaz; yeni saklama, 3. parti ya da yurt dışı aktarım yok (KVKK etkisi yok). Ayrıntı: explorer, DECISIONS 22.12.2026.
+
+## fs:statItem (22.12.2026)
+Özellikler menüsü için eklenen `fs:statItem` yalnız üst veri döndürür (boyut, tarih, klasörde öğe sayısı); çalışma klasörü dışı ve uzak yollar reddedilir, içerik okunmaz, yeni 3. parti yok. Testi `fs-handlers.test.cjs`.
+
+## git:blameLine (23.12.2026)
+Satır blame için eklenen `git:blameLine` salt okunurdur: `guard` (GitHub bağlı + geçerli yol), `safeRelPaths` ile depo içi yol, tamsayı satır (1..10⁷), `--` ile seçenek enjeksiyonu yok. Yazar adı yerel git geçmişinden okunur; cihazdan çıkmaz, kaydedilmez, analitiğe girmez. Testler: `git.test.cjs`, `blame.test.cjs`.
+
+## Sohbet bağlamı gizli dosya koruması (23.12.2026)
+Sohbet/ajan penceresinin etkin dosya bağlamı artık `SECRET_FILE` ile aynı desenle (`src/services/aiContext.ts`) gizli dosyaları (.env, anahtar, kimlik bilgisi) hiç göndermez; önceden yalnız ajan araçları ve satır içi tamamlama korunuyordu. Desen eşitliği `ai-context.test.cjs` ile zorlanır. Ayrıntı: [[actions/ai-assistant|ai-assistant]].
+
+## git:fileLog ve git:stashFiles (23.12.2026)
+Dosya geçmişi ve stash önizlemesi için eklenen iki git kanalı salt okunurdur: `guard` (GitHub bağlı + geçerli yol), dosya yolu `safeRelPaths` ile depo içinde, stash indeksi `stashRef` ile doğrulanır, `--` ayracıyla seçenek enjeksiyonu yok. Veri yerel git geçmişidir (commit başlığı, yazar adı); cihazdan çıkmaz, kaydedilmez. Testler: `git.test.cjs`, `blame.test.cjs`.
+
+## fs:importFiles (23.12.2026)
+İçeri aktar kanalı kaynağı yalnız ana sürecin açtığı yerel seçiciden alır (sürükle-bırak yolu bilerek desteklenmez: ana süreç doğrulayamaz). Hedef çalışma klasörü içinde, var olan ezilmez, sembolik bağ ve `SECRET_FILE` kopyalanmaz, öğe sayısı ve boyut sınırlı, uzak (SSH) reddedilir. Test: `fs-handlers.test.cjs`.
+
+## fs:zipItems / fs:unzip (23.12.2026)
+Zip çıkarma güvenilmeyen girdidir: zip-slip, bomba (sayı/boyut/oran), şifreli, zip64, sembolik bağ ve gizli dosya reddedilir ya da atlanır; arşiv yazmadan önce bellekte tümden doğrulanır; hedef her zaman arşivin yanında yeni klasör, `wx` ile yazılır. Zip'lemede gizli dosya ve sembolik bağ arşive girmez (sızıntıyı önler). Uzak (SSH) reddedilir. Testler: `zip.test.cjs`, `fs-handlers.test.cjs`.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Üst aksiyon:** [[security-kvkk]]
+- **Kardeş notlar:** [[security-denetim-gecmisi]] · [[security-dis-istekler]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -5,21 +5,24 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 <!-- vault:topics:start -->
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
+- [[explorer]] (5): [[DECISIONS#23.12.2026 — Aksiyon notları büyüyünce tarihli bölümler `details/`e taşınır; ilişkiler `reads` ile kurulur|23.12.2026 — Aksiyon notları büyüyünce tarihli …]] · [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] …(+2)
 - [[obsidian]] (5): [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]] · [[DECISIONS#22.12.2026 — Grafik görünümü bir kerelik okunabilirlik tohumu|22.12.2026 — Grafik görünümü: bir kerelik okuna…]] · [[DECISIONS#21.12.2026 — Formüllü Obsidian Base eklenmedi|21.12.2026 — Formüllü Obsidian Base eklenmedi]] …(+2)
-- [[explorer]] (4): [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] · [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] …(+1)
 - [[docs/brain/actions/ai-assistant|ai-assistant]] (3): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]] · [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]] · [[DECISIONS#21.12.2026 — Agent hook'ları watches'a dayanır; src kapsamı zorunlu|21.12.2026 — Agent hook'ları watches'a dayanır;…]]
 - [[docs/brain/actions/audit|audit]] (3): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#22.12.2026 — e2e live Kaynak Denetimi senaryosu yapılmadı|22.12.2026 — e2e:live: Kaynak Denetimi senaryos…]] · [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]]
-- [[templates]] (3): [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]] · [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco …]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
 - [[agent-board]] (2): [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] · [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]]
-- [[devcontainer]] (2): [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
 - [[qa-agile]] (2): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]]
+- [[templates]] (2): [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]] · [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco …]]
 - [[testing]] (2): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
 - [[brain-maintenance]] (1): [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]]
+- [[devcontainer]] (1): [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]]
 - [[mcp]] (1): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]]
 - [[performance]] (1): [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
-- [[security-kvkk]] (1): [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
 - [[settings]] (1): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]]
+- [[terminal]] (1): [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]]
 <!-- vault:topics:end -->
+
+## 23.12.2026 — Aksiyon notları büyüyünce tarihli bölümler `details/`e taşınır; ilişkiler `reads` ile kurulur
+Kasa sağlık skoru boyut cezası (−6) veriyordu: security-kvkk, ai-assistant, ui-design 16 KB'ı aştı. Tarihli (GG.AA.YYYY) özellik/kanal bölümleri `docs/brain/details/` altına (`parent` ön yazısıyla) taşındı: `security-ipc-kanallari`, `ai-dikte-komutlar-baglam`, `remote-ssh-ozellikler`, mevcut `*-gecmis` notları; aksiyon notu kuralları ve kısa bir özet tutar (ör. explorer "Güncel özellikler"). Komşu aksiyonlar arası bağ `reads` alanıyla kurulur (explorer↔remote-ssh↔performance↔security-kvkk↔editor-tools gibi); kasa bunları otomatik "Okur" bağına çevirir. Taşıma aracı bir bölümü bir sonraki `##` başlığına **ya da** `<!-- vault:links:start -->` işaretine kadar alır (ilk denemede işaret taşınıp bağlantı bloğu çift üretilmişti, geri alınıp düzeltildi). Sonuç: sağlık 94 → 100, hiçbir not 16 KB'a yaklaşmıyor.
 
 ## 23.12.2026 — Sohbet bağlamında gizli dosya koruması
 Ajan araçları ve satır içi tamamlama gizli dosyaları (`SECRET_FILE`) zaten okumuyordu; sohbet penceresinin etkin dosya bağlamı (`buildContext`) bu denetimi atlıyordu, yani `.env` açıkken içeriği modele ve yerel sohbet geçmişine girebilirdi. Tek sağlayıcı yerel Ollama olduğundan veri cihazdan çıkmıyordu; sorun sızıntı değil, gizli değerin gereksiz yere istem ve geçmişe karışmasıydı (derinlemesine savunma). Karar: aynı deseni renderer'da paylaş (`src/services/aiContext.ts`), gizli dosyada içerik ve seçimi hiç gönderme, çipte nedenini göster; iki desen kopyasının eşitliği testle zorlanır. Gevşetme yolu yok (güvenlik gevşetilmez).
@@ -134,15 +137,8 @@ Bkz: [[actions/templates|templates]] · [[actions/performance|performance]]
 
 Bkz: [[actions/security-kvkk|security-kvkk]] · [[actions/testing|testing]] · [[actions/performance|performance]] · test: `ipc-input-report.test.cjs`
 
-## 18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)
-- **Şablonlar:** yeni projeyi ana süreç yazar; üst klasörü yalnız işletim sistemi diyaloğu verir, var olana asla yazılmaz (`mkdir` özyinelemesiz + `wx`). HTTP şablonu üçüncü taraf adres içermez (`localhost`): egress envanteri temiz kalır.
-- **Davet:** belirteç (token) davete GİRMEZ; yabancı davet sunucuyu kendiliğinden değiştirmez, ana makine adı gösterilip onay istenir (dosya içeriği o sunucuya gider).
-- **Ajan panosu:** kilit değil görünürlük (çakışma uyarısı); ana süreç olay yayar (yoklama yok), istem/içerik tutulmaz, yollar göreli.
-- **Dev Container:** tam uzaktan geliştirme YAPILMADI (ayrı ürün). Yalnız `image`+`forwardPorts` okunur; `postCreateCommand/mounts/runArgs/features` yok sayılır (depo içeriği güvenilmez); komut ayrıcalıksız, yalnız çalışma klasörü bağlı, portlar 127.0.0.1; güvenilen klasör + tam komut onayı şart.
-- **Sertleştirme:** `ssh:open` uzak yolu doğrulama görünür yapıldı (geçersiz yol profil köküne sessizce düşmez); CDP test betiklerinde koda gömülen değerler `lit()` ile kaçırılır (CodeQL).
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (125) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (126) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

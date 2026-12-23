@@ -1,7 +1,7 @@
 ---
 action: explorer
 purpose: Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları
-reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings, ui-design]
+reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings, ui-design, remote-ssh, performance, editor-tools, git-github, testing]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
 watches: [src/services/fileTreeUtils.ts, src/components/FileTree.tsx, src/services/explorerSmart.ts, electron/workspace/fs-ipc.cjs, src/components/FileTypeIcon.tsx, src/components/SidebarSection.tsx, src/data/fileIconLoaders.ts, src/mockFiles.ts, src/services/brandIcons.ts, src/services/fileOps.ts, src/services/useFileMoves.ts, src/services/useFileOperations.ts, src/services/useWorkspaceOpen.ts, src/services/fileUndo.ts, src/services/bulkRename.ts, electron/workspace/zip.cjs]
 enforcedBy: [scripts/tests/file-tree-utils.test.cjs, scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs, scripts/tests/file-undo.test.cjs, scripts/tests/bulk-rename.test.cjs, scripts/tests/zip.test.cjs]
@@ -38,38 +38,24 @@ Geçici bir çalışma alanında (depo dışı) gerçek Electron + CDP: dosya→
 ## Geçmiş ayrıntılar
 17.11–22.12.2026 arası denetim düzeltmeleri, Akıllı Gezgin, ağaç yardımcıları, dosya işlemleri/çalışma alanı kancaları, Çoğalt, Kopyala/Kes/Yapıştır, Ctrl+sürükle, Geri al ve çoklu seçim bölümleri [[docs/brain/details/explorer-gecmis|explorer-gecmis]] notuna taşındı (içerik değişmedi). Kurallar ve güvenlik sınırları bu notta kalır.
 
-## Özellikler, ad/yol kopyalama, kısayollar (22.12.2026)
-Bağlam menüsüne **Adı kopyala**, **Özellikler** (boyut, son değişiklik, klasörde öğe sayısı; çıktı paneline yazılır) ve çoklu seçimde **Yolları kopyala / Göreli yolları kopyala** (satır satır) eklendi. Kısayollar: Alt+Enter Özellikler, Shift+Alt+C yolu kopyala (Ctrl ile göreli). Yeni IPC `fs:statItem` (electron/workspace/fs-ipc.cjs): salt okunur `lstat`, yalnız yerel ve çalışma klasörü içi (dışı reddedilir), dosya içeriği okunmaz, uzak (SSH) reddedilir; klasörde yalnız `readdir` sayısı döner. KVKK: veri cihazdan çıkmaz, kayıt tutulmaz.
-
-## İki dosyayı karşılaştır (23.12.2026)
-Çoklu seçimde tam iki dosya seçiliyken menüde **Seçilenleri karşılaştır** (`expCompare`): `useFileOperations.handleCompare` iki dosyayı `fs:readFile` ile okur (çalışma klasörü sınırı ve ikili/büyük dosya reddi mevcut kanalda), açık sekmede kaydedilmemiş düzenleme varsa disk yerine o içerik kullanılır, mevcut fark sekmesi altyapısıyla (`DiffInfo`, kimlik `diff:compare:<a>|<b>`) yan yana fark açar. Git gerekmez, yeni IPC yok, veri cihazdan çıkmaz. İkili/çok büyük dosyada fark sekmesi uyarı notu gösterir.
-
-## Dosya geçmişini göster (23.12.2026)
-Sağ tık menüsüne **Dosya geçmişini göster** eklendi (yalnız dosyalarda); Git panelinde o dosyanın commit listesi açılır. Ayrıntı [[actions/git-github|git-github]].
-
-## Toplu yeniden adlandırma (23.12.2026)
-Aynı klasörden en az iki öğe seçiliyken sağ tık → **Toplu yeniden adlandır…** (en çok 200 öğe). `BulkRenameDialog` (AppDialogs.tsx, mevcut `Shell` kalıbı, yeni yüzey yok) desen ister: `{ad}` uzantısız ad, `{ext}` noktalı uzantı, `{n}` sıra, `{n:3}` sıfır dolgulu; ilk 12 satırlık canlı önizleme gösterir, hata varsa **Uygula kapalıdır**. Plan saf mantıktır (`src/services/bulkRename.ts`): boş ad, geçersiz karakter (`\ / : * ? " < > |`, denetim karakterleri), `.`/`..`, sonda nokta/boşluk, Windows ayrılmış adları (CON, NUL, COM1…), 200 karakter üstü, iki öğenin aynı ada gitmesi (büyük/küçük harfe duyarsız), klasörde seçili olmayan aynı adlı öğe → reddedilir. Uygulama: her öğe için mevcut `onRename` (ana süreç yolu ve çakışmayı yine doğrular, açık sekmeler yeni yola geçer, her biri Geri al yığınına yazılır). KVKK: yalnız dosya adları bellekte işlenir. Testler: `bulk-rename.test.cjs`, `e2e-live` gezgin senaryosu (gerçek diskte toplu-1/2/3.txt).
-
-## İçeri aktar (23.12.2026)
-Sağ tık (klasör, dosya ya da boş alan) → **İçeri aktar…**: dosya/klasörler ana sürecin açtığı yerel seçiciyle seçilir ve hedef klasöre kopyalanır (`fs:importFiles`, `useFileOperations.handleImport`; her kopya Geri al yığınına yazılır, çöp kutusuna gider). **Neden sürükle-bırak değil:** OS'tan bırakılan yolu ana süreç doğrulayamaz; arayüz sahte yol gönderip makinedeki herhangi bir dosyayı çalışma klasörüne kopyalatabilirdi (okuma ilkeli). Seçici yalnız ana süreç tarafından açılabildiğinden kaynak kullanıcının bilinçli seçimidir. Sınırlar: hedef çalışma klasörü (kök dahil) içinde olmalı, yalnız yerel; var olanı ezmez (atlar), sembolik bağ ve gizli dosya (`SECRET_FILE`: .env, anahtar, kimlik bilgisi) kopyalanmaz, çalışma klasörünü kendi içine aktarmak atlanır, en çok 2000 öğe ve 500 MB. KVKK: veri cihazdan çıkmaz. Testler: `fs-handlers.test.cjs`.
-
-## Zip'le / Zip'i çıkar (23.12.2026)
-Sağ tık → **Zip'le** (bir ya da aynı klasörden birkaç öğe) ve **Zip'i çıkar** (tek `.zip` dosyası). Bağımlılık eklenmedi: `electron/workspace/zip.cjs` yalnız Node `zlib` ile küçük bir okuyucu/yazıcıdır (deflate/stored, CRC32). IPC: `fs:zipItems`, `fs:unzip` (`fs-ipc.cjs`); yalnız yerel, çalışma klasörü içi, uzak (SSH) reddedilir. **Zip'lerken:** `<ad>.zip` aynı klasöre yazılır, var olan ezilmez (`ad (2).zip`), sembolik bağ ve gizli dosya (`SECRET_FILE`) atlanır, en çok 5000 öğe / 500 MB. **Çıkarırken:** arşiv bellekte tümden doğrulanır, tek kötü girdi tüm arşivi reddettirir (kısmi çıkarma yok): zip-slip (`..`, mutlak yol, sürücü harfi, NUL, `.`), şifreli, zip64, bilinmeyen yöntem, bomba (öğe/toplam/tek dosya sınırı, oran ≥200x ve >1 MB, başlıkta yalan boyut `maxOutputLength` ile), CRC uyuşmazlığı; sembolik bağ girdisi atlanır, gizli dosya yazılmaz; hedef klasör arşivin yanında yeni (`<ad>`/`<ad> (2)`), dosyalar `wx` ile açılır; yol ikinci kez `path.relative` ile denetlenir. Her ikisi Geri al yığınına `create` olarak yazılır (çöp kutusu). KVKK: veri cihazdan çıkmaz. Testler: `zip.test.cjs` (gidiş-dönüş, Python `zipfile` ile çapraz doğrulama, saldırı girdileri), `fs-handlers.test.cjs`.
-
-## Son değiştirilen / boyut sıralaması (23.12.2026)
-`treeSort` seçeneklerine `modified` (en yeni önde) ve `size` (en büyük önde) eklendi (klasörler önde kalır; bilinmeyenler sonda). Ağaç taramasına stat eklenmedi (büyük depolarda yavaşlatırdı): bu sıralama seçiliyken FileTree görünen ağaçtaki en çok 5000 yolun mtime/boyutunu `fs:statMany` ile ister. IPC yalnız yerel ve çalışma klasörü içi yolları yanıtlar, dışındakini sessizce atlar (varlık sızdırmaz), istek 5000 yolla sınırlı. Test: `fs-handlers.test.cjs`.
+## Güncel özellikler (özet)
+Ayrıntı, güvenlik gerekçesi ve testler [[details/explorer-gecmis|explorer-gecmis]] içinde:
+- **Dosya işlemleri:** Kopyala/Kes/Yapıştır, Çoğalt, Geri al, çoklu seçim, **toplu yeniden adlandırma** (`bulkRename.ts`), **iki dosyayı karşılaştır**, **dosya geçmişi**, **Özellikler**.
+- **Dosya taşıma/aktarma:** **içeri aktar** (yalnız yerel seçici; sürükle-bırak bilerek yok), **Zip'le / Zip'i çıkar** (`electron/workspace/zip.cjs`, saldırı korumalı).
+- **Görünüm:** sıralama (ad, tür, **son değiştirilen**, **boyut**; `fs:statMany`), satırlarda `content-visibility` ([[actions/performance|performance]]).
+- **Uzak çalışma alanı:** kopya ve özellikler uzakta da çalışır ([[actions/remote-ssh|remote-ssh]]); güvenlik: [[actions/security-kvkk|security-kvkk]].
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
-- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]] · [[ui-design]]
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]] · [[ui-design]] · [[remote-ssh]] · [[performance]] · [[editor-tools]] · [[git-github]] · [[testing]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Ayrıntı notları:** [[explorer-gecmis]]
 - **Denetleyen testler:** `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`
 - **İzlediği kod:** `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts`, `src/services/fileUndo.ts`, `src/services/bulkRename.ts`, `electron/workspace/zip.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Son devir notları:** [[20261223-110443-yer-imi-listesi-siralama-d7ee|23.12.2026 · yer-imi-listesi-siralama]] · [[20261223-104053-gezgin-zip-cf2e|23.12.2026 · gezgin-zip]] · [[20261223-103211-gezgin-iceri-aktar-a0ca|23.12.2026 · gezgin-iceri-aktar]]
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koruması]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] · [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi p…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` kanalı]] · [[karar-2026-12#06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı|06.12.2026 — Electron modülleri `electron/<konu>/` altı…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Aksiyon notları büyüyünce tarihli bölümler `details/`e taşınır; ilişkiler `reads` ile kurulur|23.12.2026 — Aksiyon notları büyüyünce tarihli bölümler…]] · [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koruması]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] · [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi p…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` kanalı]]
 - **Son sürümler (tahmini):** [[v1.35.0]] · [[v1.34.0]] · [[v1.19.10]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
