@@ -6,20 +6,23 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
 - [[obsidian]] (5): [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]] · [[DECISIONS#22.12.2026 — Grafik görünümü bir kerelik okunabilirlik tohumu|22.12.2026 — Grafik görünümü: bir kerelik okuna…]] · [[DECISIONS#21.12.2026 — Formüllü Obsidian Base eklenmedi|21.12.2026 — Formüllü Obsidian Base eklenmedi]] …(+2)
+- [[explorer]] (4): [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] · [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] …(+1)
 - [[docs/brain/actions/ai-assistant|ai-assistant]] (3): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]] · [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]] · [[DECISIONS#21.12.2026 — Agent hook'ları watches'a dayanır; src kapsamı zorunlu|21.12.2026 — Agent hook'ları watches'a dayanır;…]]
 - [[docs/brain/actions/audit|audit]] (3): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#22.12.2026 — e2e live Kaynak Denetimi senaryosu yapılmadı|22.12.2026 — e2e:live: Kaynak Denetimi senaryos…]] · [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]]
-- [[explorer]] (3): [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] · [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` k…]]
 - [[templates]] (3): [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]] · [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco …]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
 - [[agent-board]] (2): [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] · [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]]
 - [[devcontainer]] (2): [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]] · [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
 - [[qa-agile]] (2): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]]
-- [[terminal]] (2): [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]] · [[DECISIONS#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.ts…]]
 - [[testing]] (2): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
-- [[http-client]] (1): [[DECISIONS#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.ts…]]
+- [[brain-maintenance]] (1): [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]]
 - [[mcp]] (1): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]]
 - [[performance]] (1): [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
 - [[security-kvkk]] (1): [[DECISIONS#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev…]]
+- [[settings]] (1): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]]
 <!-- vault:topics:end -->
+
+## 23.12.2026 — Sohbet bağlamında gizli dosya koruması
+Ajan araçları ve satır içi tamamlama gizli dosyaları (`SECRET_FILE`) zaten okumuyordu; sohbet penceresinin etkin dosya bağlamı (`buildContext`) bu denetimi atlıyordu, yani `.env` açıkken içeriği modele ve yerel sohbet geçmişine girebilirdi. Tek sağlayıcı yerel Ollama olduğundan veri cihazdan çıkmıyordu; sorun sızıntı değil, gizli değerin gereksiz yere istem ve geçmişe karışmasıydı (derinlemesine savunma). Karar: aynı deseni renderer'da paylaş (`src/services/aiContext.ts`), gizli dosyada içerik ve seçimi hiç gönderme, çipte nedenini göster; iki desen kopyasının eşitliği testle zorlanır. Gevşetme yolu yok (güvenlik gevşetilmez).
 
 ## 22.12.2026 — Özellikler için ayrı salt okunur IPC (`fs:statItem`)
 Özellikler menüsü mevcut kanallarla yapılamazdı (`readDir` ağacı doldurur, `readFile` içerik okur). Yalnız `lstat` + klasörde `readdir` sayısı döndüren tek amaçlı kanal eklendi; çalışma klasörü ve uzak yol denetimi `copyItem` ile aynı. Sonuç arayüzde çıktı paneline yazılır (yeni pencere/iletişim kutusu yok, arayüz sade kalır).
@@ -138,13 +141,8 @@ Bkz: [[actions/security-kvkk|security-kvkk]] · [[actions/testing|testing]] · [
 - **Dev Container:** tam uzaktan geliştirme YAPILMADI (ayrı ürün). Yalnız `image`+`forwardPorts` okunur; `postCreateCommand/mounts/runArgs/features` yok sayılır (depo içeriği güvenilmez); komut ayrıcalıksız, yalnız çalışma klasörü bağlı, portlar 127.0.0.1; güvenilen klasör + tam komut onayı şart.
 - **Sertleştirme:** `ssh:open` uzak yolu doğrulama görünür yapıldı (geçersiz yol profil köküne sessizce düşmez); CDP test betiklerinde koda gömülen değerler `lit()` ile kaçırılır (CodeQL).
 
-## 17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim
-- `.http`/`.rest` istemcisi: istek ana süreçte netguard ile gider (yönlendirme izlenmez, yerel/özel ağ yalnız açık `localhost`/IP, 30 sn/1 MB/2 MB), yalnız tıklayınca; ortam değişkeni/.env okunmaz. Yeni kanal `http:send`.
-- Yeni bağımlılık `mermaid` (tembel yüklenir, ana paket aynı; çıktı strict + DOMPurify + `<img data:>`). Neden: standart sözdizimi, elle alt küme yazmaya göre bakım yükü düşük.
-- App.tsx: git yenileme `useGitRefresh`, ağaç eşitleme `useTreeSync` kancalarına taşındı (davranış aynı).
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (124) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (125) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

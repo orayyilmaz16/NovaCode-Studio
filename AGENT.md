@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: sohbet bağlamında gizli dosya koruması (aiContext.ts, SECRET_FILE ile aynı desen), çip boyut/kesme gösterir, 8 dil, ai-context.test.cjs. Açık: yok. <!-- alan: ai-assistant -->
 - 23.12.2026: git:blameLine (salt okunur, guard + yol doğrulama), StatusBlame, 8 dil, git.test.cjs + blame.test.cjs. Dosya geçmişi paneli ve stash önizlemesi henüz yok. Açık: dosya geçmişi paneli (git:log -- dosya) ve stash önizlemesi. <!-- alan: git-github -->
 - 23.12.2026: 4 büyük aksiyon notunun eski bölümleri details/*-gecmis notlarına taşındı (içerik aynı). Açık: yok. <!-- alan: brain-maintenance -->
 - 23.12.2026: iki dosyayı karşılaştır (handleCompare, mevcut fark sekmesi), 8 dil, e2e + kaynak testi. Açık: yok. <!-- alan: explorer -->
@@ -169,5 +170,4 @@ Kurallar:
 - 22.12.2026: Geri al oluşturmayı kapsar (yalnız yeni öğe), Shift+ok/Ctrl+Boşluk seçimi, aria-multiselectable + canlı bölge, e2e genişledi (klasör kopya, ad çakışması, Shift+tık) ve sağlamlaştırıldı, vault hız eşiği 30 sn. Açık: yok. <!-- alan: explorer -->
 - 22.12.2026: useSaveFile.ts (kaydet + otomatik kayıt), App.tsx 2177 → 2097, bütçe 2110. Açık: yok (kapandı 22.12.2026: App.tsx bölmesi tamamlandı; kalan gövde sekme/bölme yönetimi isteğe bağlı). <!-- alan: performance -->
 - 22.12.2026: gezgin Geri al (fileUndo.ts, Ctrl+Z) ve çoklu seçim (Ctrl/Shift+tık, Ctrl+A, toplu kopyala/kes/yapıştır/sürükle/sil); e2e explorer senaryosu genişledi. Açık: yok. <!-- alan: explorer -->
-- 22.12.2026: Ctrl+sürükle kopyalama ve e2e:live explorer senaryosu (menü Kopyala/Kes/Yapıştır/Çoğalt, sürükle-bırak; tam yola göre seçim). Açık: yok. <!-- alan: explorer -->
 <!-- durum:end -->

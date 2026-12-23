@@ -29,6 +29,7 @@ import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu'
 import { ModelMenu } from './ModelMenu';
 import type { AiEvent } from '../types';
 import { consumeAsk, peekAsk } from '../services/aiBridge';
+import { buildContextBlock, contextInfo, formatChars } from '../services/aiContext';
 
 interface AIAssistantProps {
   activeFile?: { name: string; path?: string; language?: string; content?: string } | null;
@@ -227,6 +228,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     return () => window.clearInterval(id);
   }, []);
   const ctxOn = Boolean(isAgent ? values.aiAgentIncludeContext : values.aiIncludeContext);
+  // Çipin ve gönderimin tek hesabı (services/aiContext.ts): seçim varsa yalnız türü önemli, gizli dosya asla gönderilmez
+  const ctxInfo = activeFile ? contextInfo(activeFile, selLines > 0 ? ' ' : '') : { kind: 'empty' as const, chars: 0 };
   insightRef.current = { on: values.aiSmartInsight !== false, lang: getUiLang() };
   modelsRef.current = { ask: String(values.aiAskModel || ''), agent: String(values.aiAgentModel || '') };
   // Listede yalnız bu modun DOLU sohbetleri görünür; hiçbir şey yazılmamış sohbet listeye ve hafızaya girmez
@@ -551,10 +554,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
   const buildContext = (): string => {
     if (!(isAgent ? values.aiAgentIncludeContext : values.aiIncludeContext) || !activeFile) return '';
-    const sel = getSelectedText();
-    const body = sel || (activeFile.content ?? '').slice(0, 20000);
-    if (!body) return '';
-    return `<context file="${activeFile.name}" language="${activeFile.language ?? ''}"${sel ? ' selection="true"' : ''}>\n${body}\n</context>\n\n`;
+    return buildContextBlock(activeFile, getSelectedText()); // gizli dosya (.env, anahtar...) hiç eklenmez
   };
 
   // Başka bileşenlerden (Test sekmesi "Yapay zekâ ile düzelt") gelen istek: gerekirse kipe geçilir, sonra gönderilir
@@ -881,13 +881,14 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         {values.aiContextPreview !== false && activeFile && (
           <button
             type="button" key={`${activeFile.name}:${selLines}:${ctxOn}`}
-            onClick={() => setSetting(isAgent ? 'aiAgentIncludeContext' : 'aiIncludeContext', !ctxOn)}
-            title={ctxOn ? t('aiCtxOn') : t('aiCtxOff')} aria-pressed={ctxOn}
-            className={`ai-ctx-chip mb-1.5 ${ctxOn ? '' : 'is-off'}`}
+            onClick={() => { if (ctxInfo.kind !== 'secret') setSetting(isAgent ? 'aiAgentIncludeContext' : 'aiIncludeContext', !ctxOn); }}
+            title={ctxInfo.kind === 'secret' ? t('aiCtxSecretTip') : ctxOn ? t('aiCtxOn') : t('aiCtxOff')} aria-pressed={ctxOn && ctxInfo.kind !== 'secret'}
+            aria-disabled={ctxInfo.kind === 'secret'}
+            className={`ai-ctx-chip mb-1.5 ${ctxOn && ctxInfo.kind !== 'secret' ? '' : 'is-off'}`}
           >
             <FileCode size={11} className="shrink-0" />
             <span className="truncate">{activeFile.name}</span>
-            <span className="ai-ctx-meta shrink-0">{selLines > 0 ? t('aiCtxSel').split('{n}').join(String(selLines)) : t('aiCtxFile')}</span>
+            <span className="ai-ctx-meta shrink-0">{ctxInfo.kind === 'secret' ? t('aiCtxSecret') : selLines > 0 ? t('aiCtxSel').split('{n}').join(String(selLines)) : ctxInfo.kind === 'truncated' ? t('aiCtxTrunc').split('{n}').join(formatChars(ctxInfo.chars)) : ctxInfo.kind === 'file' ? t('aiCtxSize').split('{n}').join(formatChars(ctxInfo.chars)) : t('aiCtxFile')}</span>
           </button>
         )}
         {!isAgent && !busy && selLines > 0 && ctxOn && (

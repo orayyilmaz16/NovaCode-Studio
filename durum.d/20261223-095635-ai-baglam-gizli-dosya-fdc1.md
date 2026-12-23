@@ -1,0 +1,1 @@
+- 23.12.2026: sohbet bağlamında gizli dosya koruması (aiContext.ts, SECRET_FILE ile aynı desen), çip boyut/kesme gösterir, 8 dil, ai-context.test.cjs. Açık: yok. <!-- alan: ai-assistant -->

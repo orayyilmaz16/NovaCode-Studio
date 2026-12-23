@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 23.12.2026 12:57 · auto/ai-baglam-seffaflik
+<!-- sig:c3JjL2NvbXBvbmVudHMvQUlBc3Npc3RhbnQudHN4 -->
+- Alan: [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]], [[actions/testing|testing]]
+- Kod (4): `src/components/AIAssistant.tsx`, `src/i18n/uiTextAi.ts`, `scripts/tests/ai-context.test.cjs`, `src/services/aiContext.ts`
+- Belge (19): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/brain-maintenance.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/http-client.md` … (+11)
+- Durum: ✓ belgelendi
+
 ## 23.12.2026 12:46 · auto/git-blame-dosya-gecmisi
 <!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/editor-tools|editor-tools]], [[actions/i18n|i18n]]
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (18): `AGENT.md`, `docs/brain/MAP.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/motion.md`, `docs/brain/actions/obsidian.md`, `docs/brain/actions/testing.md`, `docs/brain/actions/ui-design.md`, `docs/brain/details/ui-agent-window.md` … (+10)
 - Durum: ✓ yalnız belge değişti
-
-## 13.12.2026 14:22 · auto/20261213-codeql-duzeltme
-<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1zZXJ2ZXIuY2pzLGVs -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
-- Kod (10): `electron/mcp/mcp-server.cjs`, `electron/mcp/mcp.cjs`, `scripts/tests/mcp-session-allow.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/i18n/uiTextConnectors.ts`, `src/services/mcpSignInError.ts`
-- Belge (17): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/merge-conflicts.md`, `docs/brain/actions/obsidian.md`, `docs/brain/actions/security-kvkk.md` … (+9)
-- Durum: ✓ belgelendi

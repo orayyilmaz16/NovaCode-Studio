@@ -103,6 +103,9 @@ Gezgin "Çoğalt" için `fs:copyItem`: yalnız yerel, kaynak ve hedef çalışma
 ## git:blameLine (23.12.2026)
 Satır blame için eklenen `git:blameLine` salt okunurdur: `guard` (GitHub bağlı + geçerli yol), `safeRelPaths` ile depo içi yol, tamsayı satır (1..10⁷), `--` ile seçenek enjeksiyonu yok. Yazar adı yerel git geçmişinden okunur; cihazdan çıkmaz, kaydedilmez, analitiğe girmez. Testler: `git.test.cjs`, `blame.test.cjs`.
 
+## Sohbet bağlamı gizli dosya koruması (23.12.2026)
+Sohbet/ajan penceresinin etkin dosya bağlamı artık `SECRET_FILE` ile aynı desenle (`src/services/aiContext.ts`) gizli dosyaları (.env, anahtar, kimlik bilgisi) hiç göndermez; önceden yalnız ajan araçları ve satır içi tamamlama korunuyordu. Desen eşitliği `ai-context.test.cjs` ile zorlanır. Ayrıntı: [[actions/ai-assistant|ai-assistant]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

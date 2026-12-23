@@ -83,3 +83,6 @@ Agent Window terminalinin araç çubuğundaki **…** menüsü: önceki/sonraki 
 ---
 🌐 [English](AI-Assistant)
 <!-- vault:lang:end -->
+
+## Hangi dosya gönderilir?
+Sohbet kutusunun üstündeki çip, yapay zekâya gidecek etkin dosyayı ve boyutunu gösterir (seçili satırlar, dosya karakter sayısı ya da "ilk 20K karakter"). Çipe tıklayarak bağlamı kapatabilirsin. `.env`, `.pem`, `id_rsa`, kimlik bilgisi gibi gizli dosyaların içeriği hiçbir koşulda gönderilmez; çip bunu "gizli dosya, gönderilmez" diye gösterir.

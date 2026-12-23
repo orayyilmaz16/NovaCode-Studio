@@ -94,6 +94,9 @@ Eski tarihli bölümler [[docs/brain/details/ui-design-gecmis|ui-design-gecmis]]
 ## Durum çubuğu blame öğesi (23.12.2026)
 `StatusBlame` mevcut `status-item` biçimini kullanır, soluk (`text-zinc-500`) metin; dar pencerede (`@xl` altı) gizlenir, yeni renk/gölge/animasyon yok. Satır sonu ve yer imi öğeleri de aynı kalıbı izler.
 
+## AI bağlam çipi durumları (23.12.2026)
+Mevcut `ai-ctx-chip` kalıbı korunur: gizli dosyada `is-off` biçimiyle kilitli görünür (yeni renk/simge yok), meta metni boyut ya da kesmeyi söyler.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
