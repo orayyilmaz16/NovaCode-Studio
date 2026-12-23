@@ -45,6 +45,7 @@ Baştaki alanlar: `action`, `purpose`, `reads`, `writes`, `triggers`. Gövde: ö
 - **Denetleyen testler:** `topdocs.test.cjs`, `electron-layout.test.cjs`
 - **İzlediği kod:** `scripts/brain.mjs`, `scripts/vault.mjs`, `scripts/vault-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[obsidian]] (kod ×2)
+- **Son devir notları:** [[20261223-094009-kasa-notlari-bolme-4084|23.12.2026 · kasa-notlari-bolme]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#04.12.2026 — AI asistanı kişiselleştirme ve bağlam şeffaflığı|04.12.2026 — AI asistanı: kişiselleştirme ve bağlam şef…]]
 - **Son sürümler (tahmini):** [[v1.17.0]]
 - **Harita:** [[MAP]]

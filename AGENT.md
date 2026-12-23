@@ -160,6 +160,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: 4 büyük aksiyon notunun eski bölümleri details/*-gecmis notlarına taşındı (içerik aynı). Açık: yok. <!-- alan: brain-maintenance -->
+- 23.12.2026: iki dosyayı karşılaştır (handleCompare, mevcut fark sekmesi), 8 dil, e2e + kaynak testi. Açık: yok. <!-- alan: explorer -->
 - 23.12.2026: yer imleri (bookmarks.ts, bookmarkEditor.ts), durum çubuğu LF/CRLF çevirme, bookmarks.test.cjs, e2e adımları, yeni aksiyon editor-tools. Açık: yok. <!-- alan: editor-tools -->
 - 22.12.2026: fs:statItem (salt okunur), Özellikler/Adı kopyala/Yolları kopyala, Alt+Enter ve Shift+Alt+C, 8 dil, testler. Açık: yok. <!-- alan: explorer -->
 - 22.12.2026: useTabGroups.ts (doSplit, closeInGroup, dropTab vb.), App.tsx 2097 → 2050, bütçe 2070. Açık: yok. <!-- alan: ui-design -->
@@ -168,6 +170,4 @@ Kurallar:
 - 22.12.2026: gezgin Geri al (fileUndo.ts, Ctrl+Z) ve çoklu seçim (Ctrl/Shift+tık, Ctrl+A, toplu kopyala/kes/yapıştır/sürükle/sil); e2e explorer senaryosu genişledi. Açık: yok. <!-- alan: explorer -->
 - 22.12.2026: Ctrl+sürükle kopyalama ve e2e:live explorer senaryosu (menü Kopyala/Kes/Yapıştır/Çoğalt, sürükle-bırak; tam yola göre seçim). Açık: yok. <!-- alan: explorer -->
 - 22.12.2026: useWorkspaceOpen.ts (App.tsx 2283 → 2177) ve gezgin Kopyala/Kes/Yapıştır (Ctrl+C/X/V, uygulama içi pano). Açık: yok (App.tsx'te kalan gövde isteğe bağlı: kaydetme/handleSaveFile ve sekme kapatma dilimi). <!-- alan: explorer -->
-- 22.12.2026: useFileOperations.ts (App.tsx 2369 → ~2290), gezgin Çoğalt (fs:copyItem, duplicateName, 8 dil, testler). Açık: yok (kapandı 22.12.2026: app-panel-boyutlari-prepush; panel bayrakları ve dosya işlemleri taşındı). İsteğe bağlı sonraki dilim: çalışma alanı açma ve kaydetme gövdesi. <!-- alan: explorer -->
-- 22.12.2026: e2e:live Ctrl+S dalgalanmasının nedeni örtülü pencerenin çizilmemesiydi (editör metni boş); çizim bayrakları eklendi, 2 ardışık koşu 29/29. Açık: yok. <!-- alan: testing -->
 <!-- durum:end -->

@@ -272,6 +272,12 @@ export const UI_TEXT = {
   expPropsFolder: {
     tr: "{name}: klasör, {n} öğe, son değişiklik {date}", en: "{name}: folder, {n} items, modified {date}", de: "{name}: Ordner, {n} Elemente, geändert {date}", ru: "{name}: папка, элементов: {n}, изменена {date}", ar: "{name}: مجلد، {n} عنصر، آخر تعديل {date}", es: "{name}: carpeta, {n} elementos, modificada {date}", fr: "{name} : dossier, {n} éléments, modifié le {date}", az: "{name}: qovluq, {n} element, son dəyişiklik {date}",
   },
+  expCompare: {
+    tr: "Seçilenleri karşılaştır", en: "Compare selected", de: "Auswahl vergleichen", ru: "Сравнить выбранные", ar: "مقارنة المحدد", es: "Comparar seleccionados", fr: "Comparer la sélection", az: "Seçilənləri müqayisə et",
+  },
+  expCompareTitle: {
+    tr: "{a} ↔ {b}", en: "{a} ↔ {b}", de: "{a} ↔ {b}", ru: "{a} ↔ {b}", ar: "{a} ↔ {b}", es: "{a} ↔ {b}", fr: "{a} ↔ {b}", az: "{a} ↔ {b}",
+  },
   expNoFolder: {
     tr: "Henüz bir klasör açmadınız.", en: "You have not opened a folder yet.", de: "Sie haben noch keinen Ordner geöffnet.", ru: "Вы ещё не открыли папку.", ar: "لم تفتح مجلدًا بعد.", es: "Aún no has abierto una carpeta.", fr: "Vous n’avez pas encore ouvert de dossier.", az: "Hələ qovluq açmamısınız.",
   },
