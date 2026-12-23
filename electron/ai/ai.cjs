@@ -7,6 +7,7 @@
 const { ipcMain } = require('electron');
 const commitMsg = require('./ai-commit.cjs');
 const aiSearch = require('./ai-search.cjs');
+const { writeCommandFile } = require('./command-file.cjs');
 const path = require('path');
 const fs = require('fs');
 const { readSecret } = require('../security/secrets.cjs');
@@ -472,6 +473,12 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
         template: fs.readFileSync(path.join(dir, f), 'utf8').slice(0, 8000)
       }));
     } catch { return []; }
+  });
+  // Şablonu <kök>/.nova/commands/<ad>.md olarak yazar (ad/metin doğrulaması, güvenilen klasör, üzerine yazma yalnız overwrite=true: command-file.cjs)
+  ipcMain.handle('ai:commandWrite', (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    const root = getRoot();
+    return writeCommandFile({ root, trusted: !!root && isTrustedFolder(root), name: o.name, text: o.text, overwrite: o.overwrite });
   });
 }
 

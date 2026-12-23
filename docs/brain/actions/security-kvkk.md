@@ -103,6 +103,10 @@ Eklenti kodu düşman sayılır. Ayar `extSandbox` varsayılan **kapalı**; kapa
 - **Bilinen sınır:** yalıtım yalnız gerçek Electron'da kanıtlanır (`E2E_ONLY=extsandbox`); bellek bombası ve sonsuz döngü ayrı işlemde (OOPIF) çalışır ve 2-3 sn zaman aşımıyla sonlanır, ancak kısa süre CPU/bellek tüketebilir. Eklenti kaynağı imzasızdır, onay penceresi bunu söyler.
 Ayrıntı: [[eklenti-api-tasarimi]].
 
+## Şablon klasöre yazma ve gizli değer sezgisi (23.12.2026)
+Yeni IPC `ai:commandWrite` (ipc-guard altında; yalnız ana çerçeve): yalnız güvenilen çalışma klasörüne `.nova/commands/<ad>.md` yazar. Girdi doğrulaması `electron/ai/command-file.cjs` içindedir (ad deseni, ayrılmış adlar, metin boyutu/NUL, sembolik bağ ve dosya engeli, `overwrite === true`, atomik yazma); renderer yol göndermez, yanıtta mutlak yol yoktur. Renderer'daki `secretScan.ts` sezgisi (anahtar/parola/belirteç/özel anahtar/.env) şablon kaydederken uyarır, klasöre yazmayı ve ayar dışa aktarmada metin ayarlarını engeller; bulunan değer hiçbir yere yazılmaz. Ayar farkı dışa aktarma kimlik/rıza/sunucu ayarlarını hiç yazmaz. Veri cihazdan çıkmaz.
+
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

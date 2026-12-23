@@ -1,8 +1,13 @@
 import React from 'react';
 import { MermaidBlock } from './MermaidBlock';
+import { MdCodeBlock } from './MdCodeBlock';
+import { parseTable, taskItem } from '../services/mdBlocks';
+import { t } from '../i18n/uiText';
+import '../i18n/uiTextAiChat';
 
 // Güvenli mini markdown çizici: HTML basmaz (yalnız React öğeleri), görselleri çizmez, bağlantıyı yalnız https'e izin vererek açar.
-// Desteklenen: başlıklar, kod çiti, satır içi kod, kalın/italik, bağlantı, madde/numaralı liste, alıntı, yatay çizgi.
+// Desteklenen: başlıklar, kod çiti (kopyala düğmesiyle), satır içi kod, kalın/italik, bağlantı, madde/numaralı liste, görev listesi (salt okunur
+// onay kutusu), tablo (GFM, hizalı), alıntı, yatay çizgi.
 function openLink(url: string) {
   if (/^https:\/\//i.test(url)) void window.electronAPI?.openLink(url);
 }
@@ -46,7 +51,7 @@ export const Markdown: React.FC<{ source: string; compact?: boolean }> = ({ sour
       while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]);
       i++;
       if (lang === 'mermaid') { blocks.push(<MermaidBlock key={key++} code={code.join('\n')} />); continue; }
-      blocks.push(<pre key={key++} {...L} className="my-2 p-2 rounded bg-zinc-900/80 border border-zinc-800 overflow-x-auto text-[11px] font-mono text-zinc-200">{code.join('\n')}</pre>);
+      blocks.push(<MdCodeBlock key={key++} line={L['data-md-line']} code={code.join('\n')} />);
     } else if (/^#{1,6}\s/.test(line)) {
       const level = line.match(/^#+/)![0].length;
       // Anlamsal başlık (h1-h6): ekran okuyucu gezinmesi ve dışa aktarılan HTML'in h1-h3 stilleri için; görünüm sınıflarla aynı kalır
@@ -56,11 +61,22 @@ export const Markdown: React.FC<{ source: string; compact?: boolean }> = ({ sour
     } else if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
       const items: React.ReactNode[] = [];
       const ordered = /^\s*\d+\./.test(line);
+      let tasks = 0;
       while (i < lines.length && /^\s*([-*+]|\d+\.)\s+/.test(lines[i])) {
-        items.push(<li key={items.length} className="wrap-break-word">{inline(lines[i].replace(/^\s*([-*+]|\d+\.)\s+/, ''), `l${key}-${items.length}`)}</li>);
+        const body = lines[i].replace(/^\s*([-*+]|\d+\.)\s+/, '');
+        const task = ordered ? null : taskItem(body);
+        if (task) {
+          tasks++;
+          items.push(
+            <li key={items.length} data-md-task={task.checked ? 'done' : 'open'} className="wrap-break-word flex items-start gap-1.5">
+              <input type="checkbox" checked={task.checked} disabled readOnly aria-label={task.checked ? t('mdTaskDone') : t('mdTaskOpen')} className="mt-[0.28em] shrink-0 accent-indigo-500" />
+              <span className={`min-w-0 ${task.checked ? 'text-zinc-500 line-through' : ''}`}>{inline(task.rest, `l${key}-${items.length}`)}</span>
+            </li>
+          );
+        } else items.push(<li key={items.length} className="wrap-break-word">{inline(body, `l${key}-${items.length}`)}</li>);
         i++;
       }
-      blocks.push(ordered ? <ol key={key++} {...L} className="my-1 ml-5 list-decimal space-y-0.5">{items}</ol> : <ul key={key++} {...L} className="my-1 ml-5 list-disc space-y-0.5">{items}</ul>);
+      blocks.push(ordered ? <ol key={key++} {...L} className="my-1 ml-5 list-decimal space-y-0.5">{items}</ol> : <ul key={key++} {...L} className={`my-1 space-y-0.5 ${tasks ? 'ml-1 list-none' : 'ml-5 list-disc'}`}>{items}</ul>);
     } else if (/^>\s?/.test(line)) {
       const q: string[] = [];
       while (i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, ''));
@@ -70,9 +86,22 @@ export const Markdown: React.FC<{ source: string; compact?: boolean }> = ({ sour
       i++;
     } else if (!line.trim()) {
       i++;
+    } else if (parseTable(lines, i)) {
+      const tb = parseTable(lines, i)!;
+      const al = (k: number) => tb.align[k] ?? undefined;
+      const st = (k: number) => (al(k) ? { textAlign: al(k) } : undefined); // ekranda stil, dışa aktarmada `align` özniteliği kalır
+      blocks.push(
+        <div key={key++} className="my-2 overflow-x-auto max-w-full">
+          <table {...L} className="border-collapse text-[0.96em]">
+            <thead><tr>{tb.header.map((h, k) => <th key={k} align={al(k)} style={st(k)} className="border border-zinc-700 bg-zinc-800/60 px-2 py-1 font-semibold text-zinc-100 text-start">{inline(h, `th${key}-${k}`)}</th>)}</tr></thead>
+            <tbody>{tb.rows.map((r, ri) => <tr key={ri}>{r.map((c, k) => <td key={k} align={al(k)} style={st(k)} className="border border-zinc-800 px-2 py-1 align-top">{inline(c, `td${key}-${ri}-${k}`)}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      );
+      i = tb.next;
     } else {
       const p: string[] = [];
-      while (i < lines.length && lines[i].trim() && !/^(```|#{1,6}\s|>\s?|\s*([-*+]|\d+\.)\s+)/.test(lines[i])) p.push(lines[i++]);
+      while (i < lines.length && lines[i].trim() && !/^(```|#{1,6}\s|>\s?|\s*([-*+]|\d+\.)\s+)/.test(lines[i]) && !(p.length && parseTable(lines, i))) p.push(lines[i++]);
       blocks.push(<p key={key++} {...L} className="my-1 wrap-anywhere">{inline(p.join(' '), `p${key}`)}</p>);
     }
   }

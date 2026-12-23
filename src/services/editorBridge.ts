@@ -35,6 +35,8 @@ type Ed = {
   setScrollPosition?: (p: { scrollTop?: number; scrollLeft?: number }, type?: number) => void;
   onDidScrollChange?: (cb: () => void) => { dispose: () => void };
   getVisibleRanges?: () => { startLineNumber: number; endLineNumber: number }[];
+  getTopForLineNumber?: (line: number) => number;
+  getScrollHeight?: () => number;
 };
 
 let editor: Ed | null = null;
@@ -62,6 +64,24 @@ export function onEditorScroll(fn: (i: EditorScrollInfo) => void): () => void {
   scrollFns.add(fn);
   emitScroll();
   return () => { scrollFns.delete(fn); };
+}
+
+/**
+ * Düzenleyiciyi verilen (kesirli) satır en üstte olacak şekilde anında kaydırır; `atEnd` ise en alta. İmleci ve odağı değiştirmez.
+ * Markdown önizlemesinden editöre ters kaydırma için (döngüyü mdOutline.mdScrollGuard keser). Düzenleyici/destek yoksa false.
+ */
+export function scrollEditorToLine(line: number, atEnd = false): boolean {
+  const ed = editor;
+  try {
+    if (!ed?.setScrollPosition || !Number.isFinite(line)) return false;
+    if (atEnd && ed.getScrollHeight) { ed.setScrollPosition({ scrollTop: ed.getScrollHeight() }, 1); return true; }
+    if (!ed.getTopForLineNumber) return false;
+    const l = Math.max(1, Math.floor(line));
+    const a = ed.getTopForLineNumber(l);
+    const b = ed.getTopForLineNumber(l + 1);
+    ed.setScrollPosition({ scrollTop: a + (b - a) * Math.min(1, Math.max(0, line - l)) }, 1); // 1 = ScrollType.Immediate
+    return true;
+  } catch { return false; }
 }
 
 export function setActiveEditor(ed: unknown) {

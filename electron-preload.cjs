@@ -211,6 +211,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     transcribe: (req) => ipcRenderer.invoke('ai:transcribe', req),
     whisperModels: () => ipcRenderer.invoke('ai:whisperModels'),
     commands: () => ipcRenderer.invoke('ai:commands'),
+    commandWrite: (req) => ipcRenderer.invoke('ai:commandWrite', req),
     complete: (req) => ipcRenderer.invoke('ai:complete', req),
     completeCancel: (id) => ipcRenderer.invoke('ai:completeCancel', id),
     completeWarm: (model) => ipcRenderer.invoke('ai:completeWarm', model),

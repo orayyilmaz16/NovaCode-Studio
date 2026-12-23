@@ -25,6 +25,8 @@ const STYLE = 'body{max-width:760px;margin:2rem auto;padding:0 1rem;font:16px/1.
   + 'code{font-family:ui-monospace,Consolas,monospace;background:#f0f2f4;padding:.1em .35em;border-radius:4px}'
   + 'pre{background:#f6f8fa;padding:1rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}'
   + 'blockquote{margin:0;padding:0 1rem;color:#59636e;border-left:4px solid #d8dee4}hr{border:0;border-top:1px solid #d8dee4}'
+  + 'table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #d8dee4;padding:.35em .7em}th{background:#f6f8fa}'
+  + 'li[data-md-task]{list-style:none;margin-left:-1.2rem}'
   + 'a{color:#0969da}img{max-width:100%}@media print{body{margin:0;max-width:none}}';
 
 /** Temizlenmiş gövdeyi bağımsız bir HTML sayfasına sarar (başlık kaçışlı, CSP'li, betik yok). */
@@ -40,6 +42,8 @@ export function buildExportHtml(cleanBody: string, title: string, lang = 'en'): 
  */
 export function previewToBody(root: HTMLElement, sanitize: (html: string) => string): string {
   const clone = root.cloneNode(true) as HTMLElement;
+  // Görev listesi onay kutuları (input atılacağı için) ☑/☐ metnine çevrilir; kod bloğu "kopyala" düğmeleri aşağıda atılır
+  clone.querySelectorAll('input[type="checkbox"]').forEach((c) => c.replaceWith(document.createTextNode((c as HTMLInputElement).checked ? '\u2611 ' : '\u2610 ')));
   clone.querySelectorAll('button').forEach((b) => {
     const url = b.getAttribute('title') ?? '';
     if (/^https:\/\//i.test(url)) b.replaceWith(document.createTextNode(`${b.textContent ?? ''} (${url})`));

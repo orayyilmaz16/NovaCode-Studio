@@ -29,12 +29,15 @@ import '../i18n/uiTextComp'; // AI kod tamamlama ayar metinleri
 import '../i18n/uiTextTheme'; // renk teması, ek vurgu ve yazı tipi metinleri
 import '../i18n/uiTextMcp'; // MCP sunucu ayarları metinleri
 import '../i18n/uiTextDev'; // hata ayıklama/terminal ayar metinleri (gecikmeli yüklenen ek sözlük)
-import { useSettingValue, useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
+import { useSettingValue, useSettingsActions, useSettingsGetter, useSettingsSlice } from '../services/SettingsContext';
+import '../i18n/uiTextAiChat'; // tema dışa/içe aktarma, ayar farkı ve sohbet metinleri
 import '../i18n/uiTextPrivacy'; // veri akışı özeti metinleri (gecikmeli sözlük)
 import '../i18n/uiTextExtSandbox'; // yerel eklenti çalışma ortamı ayarı (varsayılan kapalı)
 import '../i18n/uiTextAiTools'; // Değiştirilenler görünümü metinleri
 import { modifiedIds, modifiedKey, parseModifiedKey, keepModified } from '../services/settingsModified';
 import { getPalette } from '../services/palettes';
+import { ThemeIo } from './ThemeIo';
+import { exportDiff } from '../services/settingsDiff';
 import { peekSettingsTarget, clearSettingsTarget, SETTINGS_GOTO_EVENT } from '../services/settingsNav';
 import { buildIndex, searchIndex, tokenize, highlightRanges } from '../services/settingsSearch';
 import { useUpdate } from '../services/updateService';
@@ -179,7 +182,7 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
     case 'palette':
       return (
         <div className="grid grid-cols-2 @lg:grid-cols-3 gap-2 w-full @2xl:w-[444px]" role="radiogroup" aria-label={label}>
-          {def.options?.map((o) => {
+          {def.options?.filter((o) => o.value !== 'custom' || getPalette('custom')).map((o) => { // "Özel tema" yalnız içe aktarılmış tema varsa listelenir
             const id = String(o.value);
             const p = getPalette(id);
             const on = id === String(value);
@@ -499,6 +502,7 @@ const CrashLog: React.FC = () => {
 
 const About: React.FC = () => {
   const { exportJson, importJson, resetAll } = useSettingsActions();
+  const settingsRef = useSettingsGetter();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const versions = window.electronAPI?.versions;
@@ -519,6 +523,18 @@ const About: React.FC = () => {
     a.download = 'novacode-settings.json';
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  // Yalnız varsayılandan farklı ayarlar (kimlik/rıza/sunucu/anahtar ayarları hiç yazılmaz; atlananların sayısı bildirilir)
+  const doExportDiff = () => {
+    const r = exportDiff(settingsRef());
+    if (!r.count) { setMsg({ ok: false, text: t('setDiffNone') }); return; }
+    const url = URL.createObjectURL(new Blob([r.json], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'novacode-settings-diff.json'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    setMsg({ ok: true, text: t('setDiffDone').replace('{n}', String(r.count)) + (r.skipped ? ` ${t('setDiffSkipped').replace('{s}', String(r.skipped))}` : '') });
   };
 
   const doImport = async (file?: File) => {
@@ -559,6 +575,10 @@ const About: React.FC = () => {
         <button onClick={doExport} className="flex items-center gap-1.5 h-8 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[12px] transition-colors">
           <Download size={14} />
           {t('setExport')}
+        </button>
+        <button onClick={doExportDiff} title={t('setDiffTip')} className="flex items-center gap-1.5 h-8 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[12px] transition-colors">
+          <Download size={14} />
+          {t('setDiffExport')}
         </button>
         <button onClick={() => fileRef.current?.click()} className="flex items-center gap-1.5 h-8 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[12px] transition-colors">
           <Upload size={14} />
@@ -1096,6 +1116,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                     )}
                   </>
                 )}
+                {current.id === 'appearance' && <ThemeIo />}
                 {current.id === 'extensions' && <ExtensionsSettings onOpenStore={onOpenExtensions} />}
                 {current.id === 'mcp' && <McpSettings />}
                 {current.id === 'trust' && <TrustSettings />}

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { BookMarked, Download, Pencil, Trash2, Upload } from 'lucide-react';
+import { BookMarked, Download, FolderInput, Pencil, Trash2, Upload } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAiTools';
+import '../i18n/uiTextAiChat';
+import { COMMAND_ERR_KEY, writeCommand } from '../services/commandFile';
 import {
   exportPrompts, importPrompts, newPromptId, removePrompt, setPrompts, slugName, upsertPrompt, usePrompts, MAX_TEXT, type PromptError,
 } from '../services/promptLibrary';
@@ -17,9 +19,11 @@ interface Props {
   /** Seçilen şablonun komutunu ("/ad ") giriş kutusuna yazar. */
   onUse: (insert: string) => void;
   btnClass: string;
+  /** Açık çalışma klasörü var mı: "klasöre yaz" düğmesi yalnız o zaman etkindir. */
+  hasWorkspace?: boolean;
 }
 
-export function PromptLibrary({ input, onUse, btnClass }: Props) {
+export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
   const list = usePrompts();
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | undefined>();
@@ -55,6 +59,12 @@ export function PromptLibrary({ input, onUse, btnClass }: Props) {
     if (!window.confirm(t('axDeleteConfirm').replace('{name}', n))) return;
     setPrompts(removePrompt(list, id));
     if (editId === id) clear();
+  };
+  // Şablonu çalışma klasörüne .nova/commands/<ad>.md olarak yazar (ana süreç doğrular; var olan dosya için onay sorulur)
+  const toFolder = async (p: { name: string; text: string }) => {
+    const r = await writeCommand(window.electronAPI?.ai, p.name, p.text, () => window.confirm(t('aixOverwrite').replace('{name}', p.name)));
+    if (r.ok) setMsg({ ok: true, text: t('aixToFolderDone').replace('{path}', r.rel) });
+    else if (r.error !== 'cancelled') setMsg({ ok: false, text: t(COMMAND_ERR_KEY[r.error]) });
   };
   const download = () => {
     const url = URL.createObjectURL(new Blob([exportPrompts(list)], { type: 'application/json' }));
@@ -94,6 +104,7 @@ export function PromptLibrary({ input, onUse, btnClass }: Props) {
                     <span className="block font-mono text-indigo-300 truncate">/{p.name}</span>
                     <span className="block text-[11.5px] text-zinc-500 truncate">{p.text.replace(/\s+/g, ' ')}</span>
                   </button>
+                  <button type="button" onClick={() => void toFolder(p)} disabled={!hasWorkspace} title={`${t('aixToFolder')}: ${p.name}`} aria-label={`${t('aixToFolder')}: ${p.name}`} className="size-6 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-200 disabled:opacity-40 motion-press"><FolderInput size={12} /></button>
                   <button type="button" onClick={() => edit(p.id)} title={t('axEdit')} aria-label={`${t('axEdit')}: ${p.name}`} className="size-6 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-200 motion-press"><Pencil size={12} /></button>
                   <button type="button" onClick={() => del(p.id, p.name)} title={t('axDelete')} aria-label={`${t('axDelete')}: ${p.name}`} className="size-6 rounded flex items-center justify-center text-zinc-500 hover:text-rose-300 motion-press"><Trash2 size={12} /></button>
                 </li>
@@ -106,6 +117,7 @@ export function PromptLibrary({ input, onUse, btnClass }: Props) {
             {name.trim() && slugName(name) !== name.trim() && <div className="text-[11px] text-zinc-500 font-mono">/{slugName(name) || '…'}</div>}
             <textarea value={text} onChange={(e) => { setText(e.target.value); setMsg(null); }} maxLength={MAX_TEXT} rows={4} spellCheck={false} placeholder={t('axBody')} aria-label={t('axBody')} className={`${field} py-1.5 resize-y min-h-16 max-h-48 leading-snug`} />
             <p className="text-[11px] text-zinc-500 leading-snug">{t('axVars')}</p>
+            <p className="text-[11px] text-zinc-500 leading-snug">{t('aixVarsParams')}</p>
             {msg && <p className={`text-[11.5px] ${msg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>{msg.text}</p>}
             <div className="flex items-center gap-1.5">
               <button type="button" onClick={save} className="h-7 px-2.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[12px]">{editId ? t('axUpdate') : t('axSave')}</button>

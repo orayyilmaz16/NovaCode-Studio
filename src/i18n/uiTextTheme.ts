@@ -13,6 +13,9 @@ export const THEME_TEXT = {
   pal_auto: {
     tr: "Nova (modu izler)", en: "Nova (follows mode)", de: "Nova (folgt dem Modus)", ru: "Nova (по режиму)", ar: "Nova (حسب الوضع)", es: "Nova (según el modo)", fr: "Nova (suit le mode)", az: "Nova (rejimi izləyir)",
   },
+  pal_custom: {
+    tr: "Özel tema", en: "Custom theme", de: "Eigenes Thema", ru: "Своя тема", ar: "سمة مخصصة", es: "Tema personalizado", fr: "Thème personnalisé", az: "Fərdi tema",
+  },
   pal_midnight: {
     tr: "Gece Yarısı (koyu)", en: "Midnight (dark)", de: "Mitternacht (dunkel)", ru: "Полночь (тёмная)", ar: "منتصف الليل (داكن)", es: "Medianoche (oscuro)", fr: "Minuit (sombre)", az: "Gecəyarısı (tünd)",
   },

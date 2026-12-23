@@ -23,6 +23,14 @@ Shortcut: `Ctrl+Shift+L`. Requirement: [Ollama installed and a model pulled](Loc
 ## Prompt templates
 The bookmark button in the chat header opens your prompt library: save a prompt you use often, then call it by typing `/name` in the chat box. Variables: `{{args}}` (text you type after the command), `{{selection}}` (editor selection) and `{{file}}` (open file name); the last two stay empty for secret files such as `.env`. Up to 50 templates; export and import as a JSON file. Templates are stored only on this device.
 
+**Parameterized templates:** write `{{name:default}}` in a template and, when you send `/name`, those fields are asked in a small form (leave one empty to use the default). A plain `{{name}}` stays literal text, so existing templates keep working.
+
+**Template from a message:** use the bookmark button next to your own message to save it as a template. If the text seems to contain a key, password or token you get a warning and must confirm a second time to save anyway.
+
+**Write to folder:** you can write a template into the workspace as `.nova/commands/<name>.md` (the folder button on a row in the template window, or the template-from-message menu). The folder must be trusted; if a file with the same name exists you are asked before it is overwritten. A text containing a secret is not written to the folder because the file could end up in Git.
+
+**Search in chat:** press `Ctrl+F` in an open chat to search its messages; matches are highlighted, `Enter` goes to the next match, `Shift+Enter` to the previous one and `Esc` closes the bar.
+
 ## Tips
 1. Enlarge the context for Agent (`OLLAMA_CONTEXT_LENGTH=16384`).
 2. Small models (0.5b) suit completion; use 7b or larger for chat and commit messages.
