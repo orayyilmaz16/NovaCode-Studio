@@ -30,16 +30,46 @@ type Ed = {
   getScrollTop?: () => number;
   getScrollLeft?: () => number;
   setScrollPosition?: (p: { scrollTop?: number; scrollLeft?: number }, type?: number) => void;
+  onDidScrollChange?: (cb: () => void) => { dispose: () => void };
+  getVisibleRanges?: () => { startLineNumber: number; endLineNumber: number }[];
 };
 
 let editor: Ed | null = null;
 
+// Kaydırma dinleyicileri (Markdown önizlemesi eşzamanlı kaydırma): etkin düzenleyicide üstte görünen satır bildirilir.
+export interface EditorScrollInfo { line: number; atEnd: boolean }
+const scrollFns = new Set<(i: EditorScrollInfo) => void>();
+let scrollSub: { dispose: () => void } | null = null;
+function emitScroll() {
+  if (!scrollFns.size || !editor) return;
+  try {
+    const r = editor.getVisibleRanges?.()?.[0];
+    if (!r) return;
+    const total = editor.getModel()?.getLineCount?.() ?? 0;
+    const info = { line: r.startLineNumber, atEnd: total > 0 && r.endLineNumber >= total };
+    for (const fn of [...scrollFns]) fn(info);
+  } catch { /* düzenleyici kapanmış */ }
+}
+function bindScroll() {
+  try { scrollSub?.dispose(); } catch { /* kapanmış */ }
+  scrollSub = editor?.onDidScrollChange ? editor.onDidScrollChange(emitScroll) : null;
+}
+/** Etkin düzenleyicinin kaydırmasını dinler; ilk çağrıda mevcut konumu da bildirir. */
+export function onEditorScroll(fn: (i: EditorScrollInfo) => void): () => void {
+  scrollFns.add(fn);
+  emitScroll();
+  return () => { scrollFns.delete(fn); };
+}
+
 export function setActiveEditor(ed: unknown) {
-  editor = (ed as Ed) || null;
+  const next = (ed as Ed) || null;
+  if (next === editor) return;
+  editor = next;
+  bindScroll();
 }
 /** Kapanan düzenleyici hâlâ etkin sayılıyorsa bırakır (bölünmüş editörde öteki grup devralır). */
 export function releaseActiveEditor(ed: unknown) {
-  if (editor === (ed as Ed)) editor = null;
+  if (editor === (ed as Ed)) { editor = null; bindScroll(); }
 }
 
 export function getSelectedText(): string {

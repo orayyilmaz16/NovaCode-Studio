@@ -51,6 +51,10 @@ Komut paletinde (Ctrl+Shift+P): satırları sırala A→Z / Z→A (doğal sıra,
 - **İzlediği kod:** `src/services/bookmarks.ts`, `src/services/bookmarkEditor.ts`, `src/services/editorBridge.ts`, `src/components/StatusCursor.tsx`, `src/services/pinnedTabs.ts`, `src/services/useTabGroups.ts`, `src/services/tabMenu.ts`, `src/components/TabContextMenu.tsx`, `src/services/indentTools.ts`, `src/components/StatusIndent.tsx`, `src/services/textTransforms.ts`, `src/services/editorToolCommands.ts`, `src/i18n/uiTextEditor.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[ui-design]] (kod ×2) · [[i18n]] (kod ×1) · [[text-buffer]] (kod ×1)
 - **Son devir notları:** [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]] · [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]] · [[20261223-093041-yer-imleri-satir-sonu-def3|23.12.2026 · yer-imleri-satir-sonu]]
+
+- **Komşu aksiyonlar:** [[ui-design]] (kod ×2) · [[i18n]] (kod ×1) · [[preview]] (kod ×1) · [[text-buffer]] (kod ×1)
+- **Açık işler:** [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]]: gerçek Electron'da sağ tık menüsü konumu, girinti çevirme ve palette komutları elle denen…
+- **Son devir notları:** [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]] · [[20261223-093041-yer-imleri-satir-sonu-def3|23.12.2026 · yer-imleri-satir-sonu]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

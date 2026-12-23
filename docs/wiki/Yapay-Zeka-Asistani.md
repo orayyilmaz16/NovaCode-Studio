@@ -20,6 +20,9 @@ Kısayol: `Ctrl+Shift+L`. Gereksinim: [Ollama kurulu ve bir model indirilmiş ol
 - **Sesle yazma:** yerel Whisper.
 - Sohbet oturumları yalnız bu cihazda saklanır.
 
+## İstem şablonları
+Sohbet başlığındaki yer imi düğmesi istem kitaplığını açar: sık kullandığın bir istemi kaydet, sohbet kutusuna `/ad` yazarak çağır. Değişkenler: `{{args}}` (komuttan sonra yazdığın metin), `{{selection}}` (editördeki seçim) ve `{{file}}` (açık dosyanın adı); son ikisi `.env` gibi gizli dosyalarda boş kalır. En çok 50 şablon; JSON dosyası olarak dışa/içe aktarılır. Şablonlar yalnız bu cihazda durur.
+
 ## İpuçları
 1. Ajan için bağlamı büyüt (`OLLAMA_CONTEXT_LENGTH=16384`).
 2. Küçük modeller (0.5b) tamamlama için uygundur, sohbet ve commit mesajı için 7b ve üstünü kullan.
