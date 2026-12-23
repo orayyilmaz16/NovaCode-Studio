@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const git = (...a) => { try { return execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
 const strip = (v) => String(v || "").replace(/^[\^~>=<\s]+/, "");
 
-const lastTag = git("describe", "--tags", "--abbrev=0", "--match", "v[0-9]*");
+const lastTag = git("describe", "--tags", "--abbrev=0", "--match", "v[0-9]*", "--exclude", "v*-*"); // beta etiketleri (vX.Y.Z-beta.N) kararlı tabanı değiştirmez
 if (!lastTag) { console.log("0"); process.exit(0); }
 const now = JSON.parse(readFileSync("package.json", "utf8"));
 // Sürüm zaten hazırlanmış ama henüz etiketlenmemişse (PR birleşmeyi bekliyor) tekrar madde ekleme

@@ -1,1 +1,0 @@
-- 22.12.2026: obsidian:live ölçüm penceresi örtülü/arka planda çizimi durduruyordu (h:0, donan ekran görüntüsü); çizim bayrakları eklendi, 28/28 temiz. Açık: yok. <!-- alan: obsidian -->

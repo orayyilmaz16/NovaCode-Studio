@@ -55,7 +55,7 @@ Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mant
 - Uçtan uca denendi (override kaldırıldı, 6 → 0, 122 test + build geçti, sonuç aynı). Test: `deps.test.cjs`. KVKK: yalnız paket adı/sürümü npm'e gider.
 
 ## Güncelleme kanalı (23.12.2026)
-Ayarlar → Hakkında → **Güncelleme kanalı**: Kararlı (varsayılan) ya da Beta. `updateService.checkForUpdates` ayarı denetim anında okur ve `update:check`'e `beta: true|false` geçirir; ana süreç yalnız `beta === true` iken `autoUpdater.allowPrerelease` açar (sürüm düşürme hiçbir kanalda açılmaz). **Durum:** CI henüz ön sürüm (pre-release) üretmediği için beta seçmek bugün bir fark yaratmaz; bir `vX.Y.Z-beta.N` GitHub Release'i (pre-release işaretli) yayınlanınca devreye girer. Bu iş kurucu kararı gerektirir (beta etiket akışı `release.mjs` ve `ci-cd.yml`'de tasarlanmadı). KVKK: yeni veri yok; denetimde yine yalnız IP ve sürüm github.com'a gider. Test: `update.test.cjs`.
+Ayarlar → Hakkında → **Güncelleme kanalı**: Kararlı (varsayılan) ya da Beta. `updateService.checkForUpdates` ayarı denetim anında okur ve `update:check`'e `beta: true|false` geçirir; ana süreç yalnız `beta === true` iken `autoUpdater.allowPrerelease` açar (sürüm düşürme hiçbir kanalda açılmaz). **Durum (23.12.2026):** beta yayın hattı hazır ama henüz hiç beta yayınlanmadı: `release.mjs --channel beta`, `release-beta.yml` (elle) ve `ci-cd.yml` (pre-release, `beta*.yml`) kuruldu ([[versioning]] "Beta kanalı"); ilk `vX.Y.Z-beta.N` yayınlanana kadar beta seçmek fark yaratmaz. İlk beta yayını kurucu onayı gerektirir. KVKK: yeni veri yok; denetimde yine yalnız IP ve sürüm github.com'a gider. Test: `update.test.cjs`.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)

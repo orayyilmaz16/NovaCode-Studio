@@ -419,7 +419,7 @@
 | `scripts/check-bundle.mjs` | 39 |
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-links.mjs` | 123 |
-| `scripts/check-version.mjs` | 84 |
+| `scripts/check-version.mjs` | 88 |
 | `scripts/dep-changelog.mjs` | 52 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 336 |
@@ -448,7 +448,7 @@
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release-verify.mjs` | 52 |
-| `scripts/release.mjs` | 305 |
+| `scripts/release.mjs` | 391 |
 | `scripts/render-bench.mjs` | 238 |
 | `scripts/repo-meta-lib.mjs` | 28 |
 | `scripts/repo-meta.mjs` | 55 |
@@ -459,7 +459,7 @@
 | `scripts/ssh-live.cjs` | 108 |
 | `scripts/sync-main.mjs` | 212 |
 | `scripts/template-fresh.mjs` | 94 |
-| `scripts/top-docs.mjs` | 156 |
+| `scripts/top-docs.mjs` | 159 |
 | `scripts/triage.mjs` | 132 |
 | `scripts/ui-smoke.cjs` | 96 |
 | `scripts/vault-hook.mjs` | 114 |
@@ -585,6 +585,7 @@
 | `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
 | `scripts/tests/recent-files.test.cjs` | 37 |
+| `scripts/tests/release-beta.test.cjs` | 147 |
 | `scripts/tests/release-verify.test.cjs` | 18 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/render-bench.test.cjs` | 32 |
@@ -865,6 +866,7 @@
 | `.github/workflows/pr-summary.yml` | PR özeti | `summary` (PR özeti (bilgi)) |
 | `.github/workflows/project-sync.yml` | Proje senkronu (issue ve PR → Projects) | `sync` (Kartı ve durumu güncelle) |
 | `.github/workflows/qa-sweep.yml` | Kalite taraması (otomatik) | `sweep` (Tara ve bildir) |
+| `.github/workflows/release-beta.yml` | Beta (ön sürüm) etiketle ve yayınla | `beta` (Beta etiketi) |
 | `.github/workflows/release-finalize.yml` | Sürüm etiketini tamamla | `finalize` (Etiketsiz sürüm varsa etiketle ve yayınla) |
 | `.github/workflows/repo-meta.yml` | Depo bilgileri (About ve etiketler) | `sync` (Depo bilgilerini uygula) |
 | `.github/workflows/runtime-watch.yml` | Electron, Chromium ve Node.js izleyici | `watch` (Yeni Electron varsa yükselt ve tara) |

@@ -7,6 +7,10 @@
 //                                                     docs/brain/VERSIONS.md, CLAUDE.md/AGENT.md sürüm blokları. Yerelde Stop hook çalıştırır.
 //   node scripts/release.mjs tag                    → CI: package.json sürümü için etiket atılmalı mı? (GITHUB_OUTPUT: version, release, tag_message_file)
 //   node scripts/release.mjs history                → VERSIONS.md'de eksik etiket satırlarını tamamlar
+//   node scripts/release.mjs plan|prepare|tag --channel beta [--dry-run]
+//                                                   → beta (ön sürüm) kanalı: vX.Y.Z-beta.N. Kararlı akıştan AYRIDIR: CHANGELOG parçalarını tüketmez,
+//                                                     VERSIONS/CLAUDE/AGENT/README/SECURITY sürüm bloklarına dokunmaz (yalnız package.json+lock ve
+//                                                     release-notes/vX.Y.Z-beta.N.md yazar). `--dry-run` hiçbir dosya yazmaz. Kural: versioning.md "Beta kanalı"
 //
 // Neden yerelde hazırlanır? main korumalıdır (PR zorunlu): CI botu main'e commit atamaz. Sürüm değişikliği bu yüzden PR'ın içinde gelir;
 // birleşince CI yalnız etiketi atar ve GitHub Release'i çıkarır (commit yok, döngü yok).
@@ -39,10 +43,16 @@ const CATS = [
   [["perf", "improve"], "İyileştirmeler", "Improvements"],
   [["docs"], "Belgeler", "Documentation"],
 ];
-const SEMVER_TAG = /^v(\d+)\.(\d+)\.(\d+)$/;
+const SEMVER_TAG = /^v(\d+)\.(\d+)\.(\d+)$/; // yalnız KARARLI etiketler; beta etiketleri (vX.Y.Z-beta.N) bilerek eşleşmez
+const BETA_TAG = /^v(\d+)\.(\d+)\.(\d+)-beta\.(\d+)$/;
+const BETA_VER = /^(\d+\.\d+\.\d+)-beta\.(\d+)$/;
+const isPre = (v) => /-/.test(String(v));
+const CHANNEL = argVal("--channel") || "stable";
+if (!["stable", "beta"].includes(CHANNEL)) { console.error("--channel yalnız stable|beta olabilir"); process.exit(2); }
+const DRY = ARGS.includes("--dry-run");
 
 const cmp = (a, b) => {
-  const x = a.split(".").map(Number), y = b.split(".").map(Number);
+  const x = String(a).split(/[-+]/)[0].split(".").map(Number), y = String(b).split(/[-+]/)[0].split(".").map(Number);
   for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
   return 0;
 };
@@ -125,7 +135,8 @@ function plan() {
   if (!count) return { ...base, action: "none", reason: "CHANGELOG Unreleased boş: sürüm çıkmaz" };
 
   // Hazırlanmış ama henüz etiketlenmemiş sürüm (PR birleşmeyi bekliyor): yenisini üst üste bindirme
-  if (last && cmp(pkg.version, last) > 0) return { ...base, action: "pending", reason: `v${pkg.version} hazır, etiketlenmeyi bekliyor (PR birleşince CI etiketler); yeni maddeler bir sonraki sürüme kalır` };
+  // (package.json'da beta/ön sürüm varsa kararlı akış için "bekleyen sürüm" değildir; beta ayrı kanaldır)
+  if (last && !isPre(pkg.version) && cmp(pkg.version, last) > 0) return { ...base, action: "pending", reason: `v${pkg.version} hazır, etiketlenmeyi bekliyor (PR birleşince CI etiketler); yeni maddeler bir sonraki sürüme kalır` };
 
   const forced = { patch: 1, minor: 2, major: 3 }[argVal("--level")] || 0;
   const level = Math.max(levelFromBullets(b), levelFromCommits(lastTag), forced);
@@ -277,11 +288,80 @@ function applyPrepare(p) {
   catch (e) { throw new Error(`README/SECURITY blokları güncellenemedi (top-docs): ${String(e.stderr || e.message).trim().split("\n")[0]}`); }
 }
 
+// ---------- Beta (ön sürüm) kanalı ----------
+/** `base` (X.Y.Z) için var olan beta etiketlerinin en yüksek N'si (yoksa 0). */
+function maxBetaN(base) {
+  let max = 0;
+  for (const t of tryGit("tag", "--list", `v${base}-beta.*`).split("\n").map((x) => x.trim())) {
+    const m = BETA_TAG.exec(t);
+    if (m && `${m[1]}.${m[2]}.${m[3]}` === base) max = Math.max(max, Number(m[4]));
+  }
+  return max;
+}
+
+/** Beta planı: taban X.Y.Z = kararlı planın sonraki sürümü (ya da `--base`); N = o taban için mevcut en yüksek beta + 1. Hiçbir şey yazmaz. */
+function betaPlan() {
+  const pkg = JSON.parse(read("package.json"));
+  const sp = plan(); // kararlı plan (yan etkisiz)
+  const changelog = existsSync("CHANGELOG.md") ? read("CHANGELOG.md") : "# Changelog\n";
+  const b = parseUnreleased(changelog);
+  const baseArg = argVal("--base");
+  let base = "";
+  if (baseArg) {
+    if (!/^\d+\.\d+\.\d+$/.test(baseArg)) return { action: "none", channel: "beta", current: pkg.version, reason: `--base geçersiz: "${baseArg}" (X.Y.Z bekleniyor)` };
+    base = baseArg;
+  } else if (sp.action === "release") base = sp.next;
+  else if (sp.action === "pending" && !isPre(pkg.version)) base = pkg.version;
+  else return { action: "none", channel: "beta", current: pkg.version, last: sp.last || "—", reason: `beta için taban belirlenemedi (${sp.reason}); --base X.Y.Z ver` };
+  if (sp.last && cmp(base, sp.last) <= 0) return { action: "none", channel: "beta", current: pkg.version, last: sp.last, reason: `taban ${base} son kararlı etiketten (v${sp.last}) büyük olmalı` };
+  const n = maxBetaN(base) + 1;
+  const next = `${base}-beta.${n}`;
+  const cur = BETA_VER.exec(pkg.version);
+  // Hazırlanmış ama etiketlenmemiş beta (package.json bu tabanın daha yüksek betası): bindirme
+  if (cur && cur[1] === base && Number(cur[2]) >= n) return { action: "pending", channel: "beta", current: pkg.version, last: sp.last || "—", reason: `v${pkg.version} hazır, etiketlenmeyi bekliyor (tag --channel beta)` };
+  if (!(b.tr.length || b.en.length)) return { action: "none", channel: "beta", current: pkg.version, last: sp.last || "—", reason: "CHANGELOG Unreleased boş: beta notu yazılamaz" };
+  return { action: "release", channel: "beta", current: pkg.version, last: sp.last || "—", base, n, next, bulletsData: b, warns: sp.warns || [] };
+}
+
+/** Yalnız package.json(+lock) ve release-notes/vX.Y.Z-beta.N.md yazar. CHANGELOG, parçalar, VERSIONS, CLAUDE/AGENT/README/SECURITY'ye DOKUNMAZ. */
+function applyBetaPrepare(p) {
+  const { next, bulletsData: b } = p;
+  const date = today();
+  const pkg = JSON.parse(read("package.json"));
+  pkg.version = next;
+  writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+  if (existsSync("package-lock.json")) {
+    const lock = JSON.parse(read("package-lock.json"));
+    lock.version = next;
+    if (lock.packages?.[""]) lock.packages[""].version = next;
+    writeFileSync("package-lock.json", JSON.stringify(lock, null, 2) + "\n");
+  }
+  const tr = b.tr.length ? b.tr : b.en;
+  const en = b.en.length ? b.en : b.tr;
+  mkdirSync("release-notes", { recursive: true });
+  writeFileSync(`release-notes/v${next}.md`, [
+    `# NovaCode Studio v${next}`, "",
+    `**Beta (ön sürüm) / beta pre-release** · ${date}`, "",
+    "> Bu bir ön sürümdür: yalnız Ayarlar → Güncelleme kanalı → Beta seçenler görür; kararlı kanal etkilenmez. Hata bulursan bildir.",
+    "> This is a pre-release: only users who pick Settings → Update channel → Beta receive it; the stable channel is unaffected.", "",
+    "## Türkçe", renderGroups(tr, "tr"), "", "## English", renderGroups(en, "en"), "",
+  ].join("\n"));
+}
+
 // ---------- Kipler ----------
-if (MODE === "plan" || MODE === "prepare") {
+if ((MODE === "plan" || MODE === "prepare") && CHANNEL === "beta") {
+  const p = betaPlan();
+  if (MODE === "plan" || DRY) {
+    console.log(JSON.stringify({ channel: "beta", dryRun: DRY || undefined, action: p.action, current: p.current, last: p.last, next: p.next, base: p.base, n: p.n, reason: p.reason, warns: p.warns }, null, 2));
+    process.exit(0);
+  }
+  if (p.action !== "release") { console.log(`beta: ${p.reason}`); process.exit(0); }
+  applyBetaPrepare(p);
+  console.log(`beta hazırlandı: v${p.current} → v${p.next} (CHANGELOG/VERSIONS/CLAUDE/AGENT dokunulmadı; parçalar kararlı sürüme kaldı)`);
+} else if (MODE === "plan" || MODE === "prepare") {
   const p = plan();
   const show = { action: p.action, current: p.current, last: p.last || "—", next: p.next, level: p.levelName, bullets: p.bullets, reason: p.reason, warns: p.warns };
-  if (MODE === "plan") { console.log(JSON.stringify(show, null, 2)); process.exit(0); }
+  if (MODE === "plan" || DRY) { if (DRY) show.dryRun = true; console.log(JSON.stringify(show, null, 2)); process.exit(0); }
   if (p.action !== "release") { console.log(`sürüm: ${p.reason}`); process.exit(0); }
   applyPrepare(p);
   console.log(`sürüm hazırlandı: v${p.from} → v${p.next} (${p.levelName})${p.warns.length ? " · uyarı: " + p.warns.join("; ") : ""}`);
@@ -296,10 +376,16 @@ if (MODE === "plan" || MODE === "prepare") {
   const notes = `release-notes/${tagName}.md`;
   const hasNotes = existsSync(notes);
   out("version", v);
-  if (exists) { out("release", "false"); out("reason", "etiket zaten var"); }
+  out("channel", CHANNEL);
+  out("prerelease", String(isPre(v)));
+  // Kanal kapısı: kararlı kanal ön sürümü ASLA etiketlemez (main'e yanlışlıkla beta sürümü girse bile vX.Y.Z-beta.N "kararlı" yayına dönmez);
+  // beta kanalı da yalnız vX.Y.Z-beta.N biçimini etiketler.
+  if (CHANNEL === "stable" && isPre(v)) { out("release", "false"); out("reason", `v${v} bir ön sürüm: kararlı akış etiketlemez (beta için: tag --channel beta)`); }
+  else if (CHANNEL === "beta" && !BETA_VER.test(v)) { out("release", "false"); out("reason", `v${v} beta biçiminde değil (X.Y.Z-beta.N bekleniyor)`); }
+  else if (exists) { out("release", "false"); out("reason", "etiket zaten var"); }
   else if (!hasNotes) { out("release", "false"); out("reason", `${notes} yok: sürüm hazırlanmamış`); }
   else { out("release", "true"); out("tag_message_file", notes); }
 } else {
-  console.error("kullanım: release.mjs plan|prepare|tag|history");
+  console.error("kullanım: release.mjs plan|prepare|tag|history [--channel beta] [--dry-run]");
   process.exit(2);
 }
