@@ -1,1 +1,0 @@
-- 22.12.2026: e2e:live Kaynak Denetimi senaryosu GitHub girişi gerektirdiğinden kaldırıldı (bir an main'e girmişti, tam koşuyu kırıyordu). Açık: yok. <!-- alan: qa-automation -->

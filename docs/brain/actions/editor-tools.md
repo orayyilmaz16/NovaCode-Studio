@@ -1,7 +1,7 @@
 ---
 action: editor-tools
 purpose: Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J) ve durum çubuğu satır sonu (LF/CRLF) çevirme
-reads: [CLAUDE, PROJECT, security-kvkk, ui-design]
+reads: [CLAUDE, PROJECT, security-kvkk, ui-design, explorer, search-palette, settings, i18n]
 writes: [CHANGELOG, DECISIONS, testing]
 watches: [src/services/bookmarks.ts, src/services/bookmarkEditor.ts, src/services/editorBridge.ts, src/components/StatusCursor.tsx, src/services/pinnedTabs.ts, src/services/useTabGroups.ts]
 enforcedBy: [scripts/tests/bookmarks.test.cjs, scripts/tests/pinned-tabs.test.cjs]
@@ -33,7 +33,7 @@ Git menüsü → **Yer imleri…** (ya da palette `*` yazmak): tüm dosyalardaki
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
-- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[ui-design]]
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[ui-design]] · [[explorer]] · [[search-palette]] · [[settings]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Denetleyen testler:** `bookmarks.test.cjs`, `pinned-tabs.test.cjs`
 - **İzlediği kod:** `src/services/bookmarks.ts`, `src/services/bookmarkEditor.ts`, `src/services/editorBridge.ts`, `src/components/StatusCursor.tsx`, `src/services/pinnedTabs.ts`, `src/services/useTabGroups.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)

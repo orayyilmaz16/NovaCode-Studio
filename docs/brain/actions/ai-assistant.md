@@ -50,20 +50,11 @@ Ajan satır aralığını `edit_lines` ile değiştirebilir (piece table, atomik
 - `write_file`, `replace_in_file`: varsayılan olarak onay ister. `run_command`: onay ister; **yalnız Otonom seviyede** ve sıkı izin listesindeki güvenli derleme/test komutları onaysız çalışır (aşağıya bak); `aiAllowCommands` ile tümden kapatılır. İzin listesi ve "derlemeyi etkileyen dosya değişti" koruması bozulmaz; genişletmek güvenlik incelemesi gerektirir.
 - Mikrofon izni yalnız `audio` ve yalnız ana pencereye (`setPermissionRequestHandler`).
 
-## Dikte
-`useDictation` MediaRecorder → `ai:transcribe` (ana süreç, yerel whisper.cpp). Ayrıntı ve model seçimi yukarıda. Ses diske yazılmaz; en çok 120 sn / 25 MB.
-
-## Özel komutlar (oturum eklentisi)
-`<kök>/.nova/commands/<ad>.md` → `/ad argümanlar`. `{{args}}` yer tutucudur; yoksa argümanlar şablonun sonuna eklenir. Yerleşik: `/new`, `/ask`, `/agent`.
-
 ## KVKK
 Hiçbir veri bilgisayardan çıkmaz: sohbet, kod ve ses yerel Ollama ve yerel Whisper'a gider (3. parti ve yurt dışı aktarım yok; tek dış istek kurulum sırasında model indirmedir, kullanıcı elle yapar). Amaç: kullanıcının istediği yardım; hukuki sebep: kullanıcının açık talebi. Sohbet geçmişi yalnız cihazda (`nova.ai.sessions.v1`, en çok 50 sohbet × 100 ileti, görseller kaydedilmez). Bulut sağlayıcı yeniden eklenirse bu bölüm ve [[security-kvkk]] önce güncellenir.
 
 ## Doğrulama
 `npx tsc --noEmit`, `npm run brain:check`. Motoru Electron dışında sınamak için `electron` modülünü taklit edip sahte OpenAI uyumlu sunucuya karşı `ai:run` çağır (araç turu, yol kaçışı, gizli dosya, onay, https dışı adres). Gerçek sağlayıcıyla deneme için ayarlardan anahtar gir.
-
-## Sohbet bağlamı şeffaflığı ve gizli dosya koruması (23.12.2026)
-Sohbet/ajan penceresinde mesaja eklenen etkin dosya bağlamı `src/services/aiContext.ts` içinde tek yerde hesaplanır (`contextInfo`, `buildContextBlock`); bağlam çipi aynı hesabı gösterir: seçimde "N satır", dosyada "12,1K karakter", büyük dosyada "ilk 20K karakter" (üst sınır `MAX_CONTEXT_CHARS` = 20.000). **Güvenlik düzeltmesi:** önceki sürümde etkin dosya `.env`, `.pem`, `id_rsa`, `credentials.json` gibi gizli dosya olsa bile içeriği sohbet bağlamına (ve yerel sohbet geçmişine) eklenebiliyordu (ajan araçları ve satır içi tamamlama zaten `electron/security/secret-files.cjs` ile korunuyordu, sohbet bağlamı korunmuyordu). Artık aynı desen (`SECRET_FILE_RE`, ana süreçteki ile birebir; `ai-context.test.cjs` kaynak karşılaştırması yapar) gizli dosyanın içeriğini ve seçimini hiç göndermez, çip kilitli görünür ("gizli dosya, gönderilmez"). Dosya adındaki etiket bozan karakterler temizlenir. KVKK: tek sağlayıcı yerel Ollama'dır, bağlam cihazdan çıkmaz; yine de gizli dosya içeriği modele, sohbet geçmişine (yerel saklama) ve dışa aktarılan sohbete girmemeli (derinlemesine savunma). Bu turda yeni veri akışı eklenmedi, mevcut akış daraltıldı.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
@@ -71,7 +62,7 @@ Sohbet/ajan penceresinde mesaja eklenen etkin dosya bağlamı `src/services/aiCo
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Yapay-Zeka-Asistani]] · [[docs/wiki/AI-Assistant|AI-Assistant]] · [[Yerel-Yapay-Zeka]] · [[Local-AI]]
-- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]]
+- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]]
 - **Denetleyen testler:** `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`
 - **İzlediği kod:** `electron/ai/`, `src/components/AIAssistant.tsx`, `src/services/aiClient.ts`, `src/services/aiCompletion.ts`, `src/services/composerPicker.ts`, `electron/app/agent-window.cjs`, `src/AgentApp.tsx`, `src/components/AgentCommitBar.tsx`, `src/components/AgentFileView.tsx`, `src/components/AgentGithub.tsx`, `src/components/AgentHeroDiagram.tsx`, `src/components/AgentRemote.tsx`, `src/components/AgentRepoPane.tsx`, `src/components/AgentSidePanes.tsx`, `src/components/AgentTerminal.tsx`, `src/components/AgentWindow.tsx`, `src/components/AiCommitButton.tsx`, `src/components/AiExplain.tsx`, `src/components/ChatAppearance.tsx`, `src/components/ChatSessions.tsx`, `src/components/CompletionIcon.tsx`, `src/components/CompletionMenu.tsx`, `src/components/ModelMenu.tsx`, `src/services/agentActiveRepo.ts`, `src/services/agentAutomations.ts`, `src/services/agentGithubOpen.ts`, `src/services/agentPaneUtils.ts`, `src/services/agentTerminals.ts`, `src/services/aiBridge.ts`, `src/services/aiCommitButton.ts`, `src/services/chatPrefs.ts`, `src/services/completionSchedule.ts`, `src/services/completionShape.ts`, `src/services/gitExplain.ts`, `src/components/ComposerPicker.tsx`, `src/services/aiContext.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[agent-board]] (kod ×1)

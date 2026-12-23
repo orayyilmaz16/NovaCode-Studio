@@ -48,7 +48,8 @@ Kasa tamamen yereldir; ağa gidilmez. Belgelerde kişisel veri, anahtar, token y
 ## Ayrıntılar (22.12.2026)
 Tuvaller (TEST, IPC, RAPOR), Kasa.base ve PANO, rapor merkezi, sağlık skoru, özellik şeması, grafik tohumu, canlı Obsidian denetimi ve md koruma ayrıntıları: [[details/obsidian-gorunum-ve-dogrulama|obsidian-gorunum-ve-dogrulama]]. Şablonlar, tuval gezintisi kutusu ve yeni grafik görünümleri de orada (22.12.2026).
 
-<!-- vault:links:start -->
+## Bölme ve bağ bakımı (23.12.2026)
+Aksiyon notu 14 KB'ı geçmeden tarihli bölümlerini `docs/brain/details/` altındaki ilgili ayrıntı notuna taşı (ön yazı `type: ayrinti`, `parent: <aksiyon>`); aksiyon notunda yalnız kural ve kısa özet kalır. Taşırken bir bölümün sonu bir sonraki `##` başlığı ya da `<!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[BRAIN]] · [[PROJECT]] · [[brain-maintenance]] · [[security-kvkk]]
@@ -58,7 +59,7 @@ Tuvaller (TEST, IPC, RAPOR), Kasa.base ve PANO, rapor merkezi, sağlık skoru, �
 - **İzlediği kod:** `docs/brain/IPC.canvas`, `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `scripts/vault-hook.mjs`, `scripts/check-links.mjs`, `.github/workflows/link-check.yml`, `.obsidian/`, `scripts/obsidian-live.mjs`, `docs/brain/AKIS.canvas`, `docs/brain/SURUM.canvas`, `docs/brain/GUVEN.canvas`, `docs/brain/KOD.canvas`, `docs/brain/MIMARI.md`, `docs/brain/SOZLUK.md`, `docs/brain/ONBOARDING.md`, `scripts/watch-owner-check.mjs`, `scripts/not-dogrula.mjs`, `scripts/pre-push.mjs`, `.githooks/pre-push` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/audit|audit]] (test ×1) · [[brain-maintenance]] (kod ×2) · [[wiki]] (test ×1) · [[ci-cd]] (kod ×1)
 - **Açık işler:** [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]]: analitik ENDPOINT için kurucu alan adı gerekli (14.12.2026: eski-02/03 zaten kapalıydı, e… · [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]]: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi.
-- **Son devir notları:** [[20261222-154348-obsidian-live-ortulu-pencere-f999|22.12.2026 · obsidian-live-ortulu-pencere]] · [[20261222-152742-sablon-tuval-etkinlik-cubugu-fe10|22.12.2026 · sablon-tuval-etkinlik-cubugu]] · [[20261222-151429-kasa-bolme-bagli-not-b6ae|22.12.2026 · kasa-bolme-bagli-not]]
+- **Son devir notları:** [[20261223-143556-kasa-baglanti-bolme-c979|23.12.2026 · kasa-baglanti-bolme]] · [[20261222-154348-obsidian-live-ortulu-pencere-f999|22.12.2026 · obsidian-live-ortulu-pencere]] · [[20261222-152742-sablon-tuval-etkinlik-cubugu-fe10|22.12.2026 · sablon-tuval-etkinlik-cubugu]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kas…]] · [[DECISIONS#22.12.2026 — Grafik görünümü bir kerelik okunabilirlik tohumu|22.12.2026 — Grafik görünümü: bir kerelik okunabilirlik…]] · [[DECISIONS#21.12.2026 — Formüllü Obsidian Base eklenmedi|21.12.2026 — Formüllü Obsidian Base eklenmedi]] · [[DECISIONS#21.12.2026 — Kasa bağıntısı komşu aksiyonlar ve son devir notları|21.12.2026 — Kasa bağıntısı: komşu aksiyonlar ve son de…]] · [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]]
 - **Son sürümler (tahmini):** [[v1.26.0]] · [[v1.19.10]]
 - **Harita:** [[MAP]]

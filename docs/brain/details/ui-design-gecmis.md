@@ -19,6 +19,30 @@ Bağlam menüsüne `Copy`, `Scissors`, `ClipboardPaste` simgeli üç satır (Ctr
 ## Gezgin: çoklu seçim görünümü ve Geri al (22.12.2026)
 Seçili satırlar mevcut etkin-dosya vurgusunu kullanır (`bg-nv-active` + sol iç çizgi), `aria-selected` işaretlenir; ek renk/gölge yok. Menüde `Undo2` simgeli "Son işlemi geri al" (Ctrl+Z); çoklu seçimde menü kısalır ve başlık satırı "{n} öğe seçili" gösterir.
 
+## App.tsx bölmesi tamamlandı (22.12.2026)
+Etkinlik çubuğu `ActivityBar.tsx`, panel eylemleri `usePanelActions.ts`, dosya işlemleri `useFileOperations.ts`, çalışma alanı açma `useWorkspaceOpen.ts`, kaydetme/otomatik kayıt `useSaveFile.ts` dosyalarına taşındı (App.tsx 2511 → ~2097 satır, bütçe `app-size.test.cjs`). Arayüz davranışı ve görünümü değişmedi.
+
+## Sekme grupları kancası (22.12.2026)
+Bölme aç/kapat, gruba odaklan, sekmeyi gruptan kapat/seç ve sürükleyip bırak eylemleri `src/services/useTabGroups.ts` kancasına taşındı (karar mantığı `splitLayout.ts`'te kaldı; App.tsx ~2050 satır). Davranış aynı.
+
+## Gezgin menüsü ek öğeleri (22.12.2026)
+Yeni menü öğeleri mevcut `MenuItem` biçimini ve `lucide` simgelerini kullanır (Info); yeni yüzey, renk, gölge ya da iletişim kutusu yok: Özellikler sonucu çıktı paneline yazılır. Çoklu seçim menüsüne yolları kopyala öğeleri eklendi.
+
+## Durum çubuğu blame öğesi (23.12.2026)
+`StatusBlame` mevcut `status-item` biçimini kullanır, soluk (`text-zinc-500`) metin; dar pencerede (`@xl` altı) gizlenir, yeni renk/gölge/animasyon yok. Satır sonu ve yer imi öğeleri de aynı kalıbı izler.
+
+## AI bağlam çipi durumları (23.12.2026)
+Mevcut `ai-ctx-chip` kalıbı korunur: gizli dosyada `is-off` biçimiyle kilitli görünür (yeni renk/simge yok), meta metni boyut ya da kesmeyi söyler.
+
+## Sekme iğnesi (23.12.2026)
+İğne düğmesi mevcut sekme düğmesi kalıbını (`size-5`, `hover` zemini) ve tek vurgu rengini kullanır; sabitliyken `text-indigo-400`. Yeni gölge, animasyon ya da sabit ms yok.
+
+## Git paneli: dosya geçmişi ve stash dosyaları (23.12.2026)
+Yeni bölümler mevcut `Section` ve satır kalıbını kullanır (yeni renk/gölge/animasyon yok); stash satırı genişleyince dosya listesi `ps-8` girintili küçük satırlarla gelir, dosya geçmişi bölümü kapatma düğmesiyle kaldırılır.
+
+## Toplu yeniden adlandırma kutusu (23.12.2026)
+`BulkRenameDialog` mevcut `Shell` iletişim kutusu kalıbını kullanır (düz yüzey, tek kenarlık, gölge yok, `btn-ghost`/`btn-primary`); hata satırları `text-rose-400`, yeni renk/animasyon yok.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

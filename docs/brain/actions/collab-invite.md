@@ -1,7 +1,7 @@
 ---
 action: collab-invite
 purpose: Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez
-reads: [CLAUDE, PROJECT, STATE, security-kvkk, sync-deploy, settings, i18n]
+reads: [CLAUDE, PROJECT, STATE, security-kvkk, sync-deploy, settings, i18n, editor-tools, remote-ssh]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
 watches: [src/services/collabRoom.ts, src/components/SettingsPage.tsx, src/i18n/uiTextCollabInvite.ts, src/services/useCollabToken.ts, src/services/useTreeSync.ts]
 enforcedBy: [scripts/tests/collab-invite.test.cjs]
@@ -32,7 +32,7 @@ Ortak düzenleme rozeti bağlıyken odadaki diğer kişilerin sayısını ve ren
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
-- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[sync-deploy]] · [[settings]] · [[i18n]]
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[sync-deploy]] · [[settings]] · [[i18n]] · [[editor-tools]] · [[remote-ssh]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
 - **Denetleyen testler:** `collab-invite.test.cjs`
 - **İzlediği kod:** `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts`, `src/services/useCollabToken.ts`, `src/services/useTreeSync.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)

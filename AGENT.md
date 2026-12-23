@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: 5 aksiyon notu bölündü (yeni details: security-ipc-kanallari, ai-dikte-komutlar-baglam, remote-ssh-ozellikler), reads bağları eklendi, biten açık iş kapandı, DECISIONS + obsidian.md. Skor 100/100. Açık: yok. <!-- alan: obsidian -->
 - 23.12.2026: satırlarda content-visibility:auto (3000 dosya: 156→67 ms, e2e bigtree), kısayol işleyicisi shortcutHandler.ts (+test), App 2021 satır. Açık: gerçek pencereli sanallaştırma (iç içe kapsayıcı yeniden yazımı) yapılmadı. <!-- alan: performance -->
 - 23.12.2026: updateChannel (allowPrerelease yalnız beta===true) + katılımcı göstergesi (collabPeers). Açık: beta ön sürüm yayın akışı (release.mjs/ci-cd) kurucu kararı bekliyor; bu yüzden beta bugün etkisiz. <!-- alan: updates -->
 - 23.12.2026: ssh.cjs copyItem/statItem, fs:copyItem/statItem/statMany uzak yönlendirme, uzak kopya Geri al'a yazılmaz. ssh-sftp.test.cjs 9 yeni denetim. Açık: yok. <!-- alan: remote-ssh -->
@@ -169,5 +170,4 @@ Kurallar:
 - 23.12.2026: bulkRename.ts (saf plan), BulkRenameDialog, gezgin çoklu seçim menüsü, 8 dil, bulk-rename.test.cjs + e2e. Açık: yok. <!-- alan: explorer -->
 - 23.12.2026: git:fileLog, git:stashFiles, köprü, Git paneli bölümleri, 8 dil, testler. Açık: yok. <!-- alan: git-github -->
 - 23.12.2026: sekme sabitleme (pinnedTabs.ts, iğne düğmesi, kapanma koruması), 8 dil, pinned-tabs.test.cjs + e2e. Açık: yok. <!-- alan: editor-tools -->
-- 23.12.2026: sohbet bağlamında gizli dosya koruması (aiContext.ts, SECRET_FILE ile aynı desen), çip boyut/kesme gösterir, 8 dil, ai-context.test.cjs. Açık: yok. <!-- alan: ai-assistant -->
 <!-- durum:end -->

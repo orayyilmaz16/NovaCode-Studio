@@ -1,7 +1,7 @@
 ---
 action: remote-ssh
 purpose: Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya bağlan, uzak klasörü Gezgin'de aç/düzenle/kaydet (SFTP), uzak terminal
-reads: [CLAUDE, PROJECT, security-kvkk, i18n, terminal, explorer]
+reads: [CLAUDE, PROJECT, security-kvkk, i18n, terminal, explorer, performance, testing]
 writes: [CHANGELOG, DECISIONS, security-kvkk, testing, AGENT]
 watches: [scripts/ssh-live.cjs, electron/remote/, electron/workspace/wsl.cjs, src/components/RemoteDialog.tsx, src/components/RemoteMenu.tsx]
 enforcedBy: [scripts/tests/ssh-search.test.cjs, scripts/tests/ssh.test.cjs, scripts/tests/ssh-sftp.test.cjs, scripts/tests/ssh-tunnel.test.cjs]
@@ -73,22 +73,13 @@ Sohbet kutusu üstündeki konum menüsü SSH ve "Uzak ortamları yönet" satırl
 ## SSH port tüneli (09.12.2026)
 Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `TunnelHost` → `TunnelDialog` (portal, lazy) açar. Ana süreç `electron/remote/ssh-tunnel.cjs` (`createTunnels`, sahte istemciyle test edilir: `scripts/tests/ssh-tunnel.test.cjs`); IPC `ssh:tunnelList/tunnelOpen/tunnelClose` (`ssh.cjs`, ana + Agent penceresi, preload `ssh.tunnel*`). Yerel yönlendirme: `127.0.0.1:<yerel>` → bağlı oturumdan `forwardOut` ile `<uzak ana>:<uzak port>`. Kurallar: yalnız 127.0.0.1 dinler, yerel port 1024-65535 (0 = otomatik), uzak ana bilgisayar adı güvenli karakter kümesi (`core.cleanTunnel`), en çok 8 tünel / tünel başına 64 soket, sunucu kopunca tüneller kapanır, hiçbir şey diske yazılmaz. KVKK: 3. parti ve yurt dışı aktarım yok; trafik yalnız kullanıcının kendi SSH sunucusuna gider. Seçilmeyen alternatif: vscode.dev uzak tüneli (Microsoft aktarma sunucusu = yurt dışı aktarım).
 
-## Uzak klasörde arama (21.12.2026)
-- `search:text` kökü boşsa ve uzak çalışma alanı açıksa `ssh.fs.searchText` → `electron/remote/ssh-search.cjs` (`searchRemote`) çalışır. **Yeni IPC yok** (mevcut kanal, `ipc-reviewed.json` değişmedi).
-- **Güvenlik:** yalnız düz metin (regex `remote-regex` ile reddedilir: uzak içerikte ReDoS/CPU); yalnız etkin klasörün altı, adlarla inilir (`..` ve `/` içeren ad atlanır), sembolik bağ ve özel dosya izlenmez/okunmaz; `search-rules.cjs` ile yerel arama kuralları ortak (`IGNORED`, `BINARY_EXT`, `SECRET`).
-- **Bütçe:** 1500 dosya, 800 klasör, dosya başına 256 KB, toplam 12 MB, 20 sn, 4 paralel; aşılırsa `partial: true` ve panelde "kısmi olabilir" notu (`searchRemoteLimit`, 8 dil). Yeni arama eskisini iptal eder (`AbortSignal`).
-- **KVKK:** veri = kullanıcının kendi uzak sunucusundaki dosya içeriği; amaç = kullanıcının istediği arama; hukuki sebep = kullanıcı eylemi; saklama yok (yalnız bellek, eşleşen satır ≤200 karakter arayüze); 3. tarafa ve yurt dışına aktarım yok (kullanıcının zaten kurduğu SSH bağlantısı dışında yeni bağlantı yok).
-- **Test:** `ssh-search.test.cjs` (sahte SFTP), `ssh-sftp.test.cjs` (gerçek SSH/SFTP protokolü, ssh2 sunucusu: arama, symlink, NUL, node_modules). **Gerçek OpenSSH:** `npm run ssh:live` (`scripts/ssh-live.cjs`): Docker açıksa tek kullanımlık kapsayıcı (yalnız 127.0.0.1, rastgele parola, bitince silinir) üstünde bağlantı, parmak izi, okuma/yazma (posix-rename), arama, symlink kaçışı, ad değiştirme, silme sınanır; Docker kapalıysa 0 ile atlar. **21.12.2026 gerçek koşu (linuxserver/openssh-server, Docker 29.10.2): 19/19 geçti** (parola, anahtar dosyası, tanıtılmamış anahtarın reddi dahil). Betikteki tek düşüş betik hatasıydı (uzak silme bilerek `permanent: true` ister; artık hem onaysız reddi hem kalıcı silme sınanıyor). **Sınanmadı:** yalnız ssh-agent girişi (çalışan bir agent gerekir). Elle adımlar: [[details/elle-test-rehberi|elle-test-rehberi]].
-
-## Uzakta kopyala ve özellikler (23.12.2026)
-SSH çalışma alanında gezgin **Kopyala/Yapıştır/Çoğalt** ve **Özellikler** artık çalışır: `fs:copyItem` ve `fs:statItem` uzak yolları `electron/remote/ssh.cjs` `fs.copyItem/statItem`'e yönlendirir; `fs:statMany` (sıralama) uzakta en çok 1000 yolu sorar. Kopya: iki yol da aynı sunucuda ve etkin kökün içinde (`authorize`), var olan ezilmez, klasör kendi içine kopyalanamaz, **sembolik bağ kopyalanmaz** (`symlink`), en çok 2000 öğe ve 200 MB (`too-many`/`too-big`). **Geri al:** uzakta çöp kutusu yok ve sessiz kalıcı silme yapılmaz; bu yüzden uzak kopya/oluşturma Geri al yığınına yazılmaz (taşıma/yeniden adlandırma yazılır, uzakta da geri alınır). Zip, içeri aktar ve Zip'i çıkar uzakta kapalı (yerel disk işi). KVKK: veri aynı sunucu içinde kalır, istemciye ek aktarım yok. Test: `ssh-sftp.test.cjs` (kopya, klasör, çakışma, kendi içine, sembolik bağ, karışık hedef, özellikler, kök dışı).
-
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
-- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[terminal]] · [[explorer]]
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[terminal]] · [[explorer]] · [[performance]] · [[testing]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[security-kvkk]] · [[testing]] · [[AGENT]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
+- **Ayrıntı notları:** [[remote-ssh-ozellikler]]
 - **Denetleyen testler:** `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`
 - **İzlediği kod:** `scripts/ssh-live.cjs`, `electron/remote/`, `electron/workspace/wsl.cjs`, `src/components/RemoteDialog.tsx`, `src/components/RemoteMenu.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Son devir notları:** [[20261223-111410-uzak-kopya-ozellikler-16d0|23.12.2026 · uzak-kopya-ozellikler]]

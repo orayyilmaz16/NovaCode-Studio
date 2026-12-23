@@ -1,0 +1,1 @@
+- 23.12.2026: 5 aksiyon notu bölündü (yeni details: security-ipc-kanallari, ai-dikte-komutlar-baglam, remote-ssh-ozellikler), reads bağları eklendi, biten açık iş kapandı, DECISIONS + obsidian.md. Skor 100/100. Açık: yok. <!-- alan: obsidian -->

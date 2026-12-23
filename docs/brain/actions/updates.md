@@ -1,7 +1,7 @@
 ---
 action: updates
 purpose: Uygulama güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; sürüm notları; yayın hattı
-reads: [CLAUDE, PROJECT, STATE, security-kvkk, ci-cd, release, i18n, settings]
+reads: [CLAUDE, PROJECT, STATE, security-kvkk, ci-cd, release, i18n, settings, versioning]
 writes: [CHANGELOG, DECISIONS, STATE, ci-cd]
 watches: [electron/app/update.cjs, src/components/UpdateDialog.tsx, src/services/updateService.ts, src/services/useBackgroundUpdates.ts]
 enforcedBy: [scripts/tests/update.test.cjs, scripts/tests/whats-new.test.cjs]
@@ -60,7 +60,7 @@ Ayarlar → Hakkında → **Güncelleme kanalı**: Kararlı (varsayılan) ya da 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
-- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[ci-cd]] · [[release]] · [[i18n]] · [[settings]]
+- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[ci-cd]] · [[release]] · [[i18n]] · [[settings]] · [[versioning]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[ci-cd]]
 - **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
 - **Ayrıntı notları:** [[updates-gecmis]]
