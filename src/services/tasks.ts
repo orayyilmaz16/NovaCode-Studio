@@ -1,6 +1,8 @@
 // Görev çalıştırıcı: çalışma klasöründeki `.nova/tasks.json` ve `package.json` scripts'i → entegre terminalde çalışır.
 // Yeni alt süreç yok: komut metin olarak terminal köprüsüyle (terminalBridge) gönderilir.
-// Şema: { "tasks": [{ "label": string, "command": string, "cwd"?: string }] }
+// Şema: { "tasks": [{ "label": string, "command": string, "cwd"?: string, "explorer"?: "file" | "folder" | "any" }] }
+// `explorer` (eklenti noktası, bildirimsel): görev gezgin sağ tık menüsünde de çıkar; komutta ${file}, ${rel}, ${dir}, ${name} yer tutucuları
+// seçilen öğenin yolu olarak (tırnak içinde, güvenli karakterlerle) doldurulur. Kod çalıştıran eklenti yoktur: komut yine kullanıcının tanımıdır.
 // Komut kullanıcının kendi tanımıdır (terminale olduğu gibi gider); label ve cwd doğrulanır, cwd çalışma klasöründe kalır.
 import { sendTerminalWhenReady } from './terminalBridge';
 import { getTrust, grantTrust } from './trustService';
@@ -13,6 +15,8 @@ export interface Task {
   /** Çalışma klasörüne göre göreli alt dizin. */
   cwd?: string;
   source: 'nova' | 'npm';
+  /** Gezgin sağ tık menüsünde göster: dosya, klasör ya da her ikisi. */
+  explorer?: 'file' | 'folder' | 'any';
 }
 
 export const TASKS_FILE = '.nova/tasks.json';
@@ -39,12 +43,55 @@ export function validateTasks(raw: unknown): { tasks: Task[]; invalid: number } 
   const tasks: Task[] = [];
   let invalid = 0;
   for (const it of list.slice(0, MAX_TASKS)) {
-    const o = it as { label?: unknown; command?: unknown; cwd?: unknown } | null;
+    const o = it as { label?: unknown; command?: unknown; cwd?: unknown; explorer?: unknown } | null;
     if (!o || typeof o !== 'object' || !isValidLabel(o.label) || !isValidCommand(o.command) || (o.cwd !== undefined && !isSafeCwd(o.cwd))) { invalid++; continue; }
-    tasks.push({ label: o.label.trim(), command: o.command.trim(), cwd: o.cwd as string | undefined, source: 'nova' });
+    if (o.explorer !== undefined && o.explorer !== 'file' && o.explorer !== 'folder' && o.explorer !== 'any') { invalid++; continue; }
+    tasks.push({ label: o.label.trim(), command: o.command.trim(), cwd: o.cwd as string | undefined, source: 'nova', explorer: o.explorer as Task['explorer'] });
   }
   invalid += Math.max(0, list.length - MAX_TASKS);
   return { tasks, invalid };
+}
+
+const ITEM_VAR = /\$\{(file|rel|dir|name)\}/g;
+// Yer tutucu değeri komuta tırnaklı girer; kabuğun (bash/PowerShell/cmd) özel saydığı karakter içeren yol REDDEDİLİR (kaçış yerine ret: kabuklar arası tutarlı güvenlik)
+// eslint-disable-next-line no-control-regex
+const SAFE_VALUE = /^[^\u0000-\u001f\u007f"'`$&|<>^%;!*?()\[\]{}~#]+$/;
+export interface ItemVars { file: string; rel: string; dir: string; name: string }
+
+/** Komut yer tutucu içeriyor mu (gezgin menüsünde seçilen öğeye bağlı mı)? */
+export const usesItemVars = (command: string) => /\$\{(file|rel|dir|name)\}/.test(command);
+
+/** `${file}` vb. yer tutucuları tırnaklı değerle doldurur; güvensiz karakter varsa null (görev çalıştırılmaz). */
+export function expandItemVars(command: string, vars: ItemVars): string | null {
+  let bad = false;
+  const out = command.replace(ITEM_VAR, (_m, k: keyof ItemVars) => {
+    const v = vars[k];
+    if (typeof v !== 'string' || !v || !SAFE_VALUE.test(v)) { bad = true; return ''; }
+    return `"${v}"`;
+  });
+  return bad ? null : out;
+}
+
+/** Görev bu öğe türünde gezgin menüsünde gösterilir mi? */
+export const showsFor = (task: Task, isFolder: boolean) => !!task.explorer && (task.explorer === 'any' || (task.explorer === 'folder') === isFolder);
+
+/** Gezgin menüsü için görevler (yalnız `explorer` işaretli, en çok 12); uzak (ssh://) çalışma alanında boş. */
+export async function loadItemTasks(root: string | null): Promise<Task[]> {
+  if (!root || root.startsWith('ssh://')) return [];
+  const { tasks } = await loadTasks(root);
+  return tasks.filter((x) => x.explorer).slice(0, 12);
+}
+
+/** Seçilen öğe için görevi çalıştırır (yer tutucular doldurulur); false: güvensiz yol, iptal ya da hata. */
+export async function runItemTask(task: Task, item: { path?: string; name: string }, root: string): Promise<boolean> {
+  if (!item.path) return false;
+  const norm = (p: string) => p.replace(/\\/g, '/');
+  const full = norm(item.path), base = norm(root).replace(/\/+$/, '');
+  const rel = full.startsWith(base + '/') ? full.slice(base.length + 1) : full;
+  const dir = full.slice(0, Math.max(0, full.lastIndexOf('/'))) || full;
+  const command = expandItemVars(task.command, { file: item.path, rel, dir: root.includes('\\') ? dir.replace(/\//g, '\\') : dir, name: item.name });
+  if (!command) return false;
+  return runTask({ ...task, command }, root);
 }
 
 /** package.json scripts → "npm run <ad>" görevleri (ad doğrulanır). */

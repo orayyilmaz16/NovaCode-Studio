@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: tasks.ts explorer alanı + yer tutucular (kabuk özel karakterde ret), FileTree menü, tasks.test.cjs. Bildirimsel eklenti noktası; kod çalıştıran eklenti API'si ve durum çubuğu ekleme noktası YAPILMADI (sandbox/güvenlik kararı). Açık: kod çalıştıran eklenti API'si için sandbox tasarımı. <!-- alan: search-palette -->
 - 23.12.2026: FileTree rowFor + pencereli düz liste (VIRTUAL_MIN 400), revealRow, virtual-tree.test.cjs, e2e bigtree (kaydırma/son-ilk dosya/Home). Yeni öğe ve yeniden adlandırma girişinde iç içe çizime döner. Açık: yok. <!-- alan: performance -->
 - 23.12.2026: 5 aksiyon notu bölündü (yeni details: security-ipc-kanallari, ai-dikte-komutlar-baglam, remote-ssh-ozellikler), reads bağları eklendi, biten açık iş kapandı, DECISIONS + obsidian.md. Skor 100/100. Açık: yok. <!-- alan: obsidian -->
 - 23.12.2026: satırlarda content-visibility:auto (3000 dosya: 156→67 ms, e2e bigtree), kısayol işleyicisi shortcutHandler.ts (+test), App 2021 satır. Açık: yok (23.12.2026: gerçek pencereli sanallaştırma eklendi, bkz. performance notu). <!-- alan: performance -->
@@ -169,5 +170,4 @@ Kurallar:
 - 23.12.2026: zip.cjs (zlib, bağımlılıksız), fs:zipItems/fs:unzip, menü, Geri al, 8 dil, zip.test.cjs (Python zipfile çapraz doğrulama) + fs-handlers. Açık: yok. <!-- alan: explorer -->
 - 23.12.2026: fs:importFiles (yerel seçici, SECRET_FILE/symlink atlanır, ezmez), menü, Geri al, 8 dil, fs-handlers testleri. Sürükle-bırak güvenlik nedeniyle bilerek yok. Açık: yok. <!-- alan: explorer -->
 - 23.12.2026: bulkRename.ts (saf plan), BulkRenameDialog, gezgin çoklu seçim menüsü, 8 dil, bulk-rename.test.cjs + e2e. Açık: yok. <!-- alan: explorer -->
-- 23.12.2026: git:fileLog, git:stashFiles, köprü, Git paneli bölümleri, 8 dil, testler. Açık: yok. <!-- alan: git-github -->
 <!-- durum:end -->
