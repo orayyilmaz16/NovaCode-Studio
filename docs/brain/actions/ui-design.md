@@ -91,6 +91,9 @@ Yeni menü öğeleri mevcut `MenuItem` biçimini ve `lucide` simgelerini kullan�
 ## Geçmiş ayrıntılar
 Eski tarihli bölümler [[docs/brain/details/ui-design-gecmis|ui-design-gecmis]] notuna taşındı (içerik değişmedi). Kurallar ve güncel kararlar bu notta kalır.
 
+## Durum çubuğu blame öğesi (23.12.2026)
+`StatusBlame` mevcut `status-item` biçimini kullanır, soluk (`text-zinc-500`) metin; dar pencerede (`@xl` altı) gizlenir, yeni renk/gölge/animasyon yok. Satır sonu ve yer imi öğeleri de aynı kalıbı izler.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

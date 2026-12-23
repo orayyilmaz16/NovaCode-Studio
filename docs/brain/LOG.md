@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 23.12.2026 12:46 · auto/git-blame-dosya-gecmisi
+<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/git-github|git-github]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/editor-tools|editor-tools]], [[actions/i18n|i18n]]
+- Kod (9): `electron-preload.cjs`, `electron/git/git.cjs`, `scripts/tests/git.test.cjs`, `src/App.tsx`, `src/components/StatusCursor.tsx`, `src/i18n/uiTextScm.ts`, `src/types.ts`, `scripts/tests/blame.test.cjs`, `src/services/blame.ts`
+- Belge (15): `AGENT.md`, `changelog.d/README.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/editor-tools.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/security-kvkk.md` … (+7)
+- Durum: ✓ belgelendi
+
 ## 23.12.2026 12:40 · auto/dosya-karsilastir
 <!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc2NyaXB0cy90 -->
 - Alan: [[actions/qa-automation|qa-automation]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/explorer|explorer]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/ai-assistant|ai-assistant]], [[actions/i18n|i18n]]
 - Kod (10): `electron/mcp/mcp-server.cjs`, `electron/mcp/mcp.cjs`, `scripts/tests/mcp-session-allow.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`, `src/components/AIAssistant.tsx`, `src/components/AgentWindow.tsx`, `src/components/ConnectorsWindow.tsx`, `src/i18n/uiTextConnectors.ts`, `src/services/mcpSignInError.ts`
 - Belge (17): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/mcp.md`, `docs/brain/actions/merge-conflicts.md`, `docs/brain/actions/obsidian.md`, `docs/brain/actions/security-kvkk.md` … (+9)
-- Durum: ✓ belgelendi
-
-## 13.12.2026 14:16 · auto/20261213-codeql-duzeltme
-<!-- sig:c2NyaXB0cy90ZXN0cy9jaGVjay1saW5rcy50ZXN0 -->
-- Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (2): `scripts/tests/check-links.test.cjs`, `scripts/vault.mjs`
-- Belge (8): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/testing.md`, `docs/brain/actions/ui-design.md`, `docs/brain/decisions/karar-2026-12.md`, `durum.d/README.md`, `durum.d/20261213-111647-codeql-baglanti-duzeltme-f96e.md`
 - Durum: ✓ belgelendi

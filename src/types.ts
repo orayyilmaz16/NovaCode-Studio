@@ -719,6 +719,7 @@ export interface ElectronBridge {
   /** Dosya başına eklenen/silinen satır (HEAD'e göre, izlenmeyenler satır sayısıyla); yalnız sayı. */
   gitNumstat?: (repoPath: string) => Promise<{ success: boolean; files?: Record<string, { add: number; del: number; binary: boolean }>; total?: { files: number; add: number; del: number } }>;
   gitLog: (repoPath: string, limit?: number, all?: boolean) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
+  gitBlameLine: (repoPath: string, relPath: string, line: number) => Promise<{ success: boolean; stderr?: string; none?: boolean; uncommitted?: boolean; hash?: string; author?: string; ts?: number; summary?: string }>;
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;
   /** Sahne boşken tüm değişiklikleri (gizli dosyalar hariç) sahneleyip commit eder; hata olursa dizin geri alınır. */

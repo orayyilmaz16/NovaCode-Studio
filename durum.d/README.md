@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261223-094531-git-satir-blame-2981|23.12.2026 · git-satir-blame]] → [[git-github]]
 - [[20261223-094009-kasa-notlari-bolme-4084|23.12.2026 · kasa-notlari-bolme]] → [[brain-maintenance]]
 - [[20261223-093858-dosya-karsilastir-734a|23.12.2026 · dosya-karsilastir]] → [[explorer]]
 - [[20261223-093041-yer-imleri-satir-sonu-def3|23.12.2026 · yer-imleri-satir-sonu]] → [[editor-tools]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261222-074120-wiki-ayrica-bak-56c9|22.12.2026 · wiki-ayrica-bak]] → [[wiki]]
 - [[20261222-073836-e2e-live-arama-kaydet-2e19|22.12.2026 · e2e-live-arama-kaydet]] → [[qa-automation]]
 - [[20261222-072139-plist-yama-3ea5|22.12.2026 · plist-yama]] → [[docs/brain/actions/audit|audit]]
-- [[20261221-200605-release-provenans-dogrulandi-92f4|21.12.2026 · release-provenans-dogrulandi]] → [[docs/brain/actions/audit|audit]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]
 - [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]] → [[doc-sync]]
