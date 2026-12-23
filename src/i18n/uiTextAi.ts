@@ -731,6 +731,18 @@ export const AI_TEXT = {
   aiCtxSel: {
     tr: "{n} satır seçili", en: "{n} lines selected", de: "{n} Zeilen markiert", ru: "Выделено строк: {n}", ar: "{n} أسطر محددة", es: "{n} líneas seleccionadas", fr: "{n} lignes sélectionnées", az: "{n} sətir seçilib",
   },
+  aiCtxSecret: {
+    tr: "gizli dosya, gönderilmez", en: "secret file, not sent", de: "geheime Datei, wird nicht gesendet", ru: "секретный файл, не отправляется", ar: "ملف سري، لا يُرسل", es: "archivo secreto, no se envía", fr: "fichier secret, non envoyé", az: "gizli fayl, göndərilmir",
+  },
+  aiCtxSecretTip: {
+    tr: "Bu dosya anahtar/parola içerebilir (.env, .pem, kimlik bilgisi); içeriği yapay zekâya hiç gönderilmez.", en: "This file may contain keys or passwords (.env, .pem, credentials); its content is never sent to the AI.", de: "Diese Datei kann Schlüssel oder Passwörter enthalten (.env, .pem, Zugangsdaten); ihr Inhalt wird nie an die KI gesendet.", ru: "Файл может содержать ключи или пароли (.env, .pem, учётные данные); его содержимое никогда не отправляется ИИ.", ar: "قد يحتوي هذا الملف على مفاتيح أو كلمات مرور (.env, .pem, بيانات اعتماد)؛ لا يُرسل محتواه إلى الذكاء الاصطناعي أبدًا.", es: "Este archivo puede contener claves o contraseñas (.env, .pem, credenciales); su contenido nunca se envía a la IA.", fr: "Ce fichier peut contenir des clés ou mots de passe (.env, .pem, identifiants) ; son contenu n’est jamais envoyé à l’IA.", az: "Bu fayl açar və ya parol ehtiva edə bilər (.env, .pem, kimlik məlumatı); məzmunu süni intellektə heç vaxt göndərilmir.",
+  },
+  aiCtxSize: {
+    tr: "{n} karakter", en: "{n} characters", de: "{n} Zeichen", ru: "{n} символов", ar: "{n} حرف", es: "{n} caracteres", fr: "{n} caractères", az: "{n} simvol",
+  },
+  aiCtxTrunc: {
+    tr: "ilk {n} karakter", en: "first {n} characters", de: "erste {n} Zeichen", ru: "первые {n} символов", ar: "أول {n} حرف", es: "primeros {n} caracteres", fr: "{n} premiers caractères", az: "ilk {n} simvol",
+  },
   aiCtxFile: {
     tr: "dosya başı", en: "start of file", de: "Dateianfang", ru: "начало файла", ar: "بداية الملف", es: "inicio del archivo", fr: "début du fichier", az: "faylın əvvəli",
   },
