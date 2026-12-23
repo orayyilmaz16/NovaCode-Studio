@@ -175,6 +175,20 @@ export function useFileOperations(d: FileOperationsDeps) {
     }
   };
 
+  /** İçeri aktar: ana sürecin yerel seçicisiyle seçilen dosya/klasörler hedef klasöre kopyalanır; her biri Geri al yığınına yazılır (çöp kutusuna). */
+  const handleImport = async (targetDir: string) => {
+    const api = window.electronAPI;
+    if (!api?.importFiles || !targetDir) return;
+    const r = await api.importFiles(targetDir);
+    if (!r.success) { addLog('error', t('expImportFail').replace('{e}', r.error ?? '')); return; }
+    const copied = r.copied ?? [];
+    if (copied.length) {
+      for (const to of copied) record({ kind: 'copy', to });
+      await refreshTree();
+    }
+    if (copied.length || r.skipped) addLog(r.skipped ? 'warn' : 'info', t('expImportDone').replace('{n}', String(copied.length)).replace('{s}', String(r.skipped ?? 0)));
+  };
+
   /** İki dosyayı karşılaştırır (git dışı): yan yana fark sekmesi açar. Açıkta kaydedilmemiş düzenleme varsa disk yerine o içerik kullanılır. */
   const handleCompare = async (a: FileItem, b: FileItem) => {
     const api = window.electronAPI;
@@ -244,5 +258,5 @@ export function useFileOperations(d: FileOperationsDeps) {
     }
   };
 
-  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, handleProperties, handleCompare, undoCount };
+  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, handleProperties, handleCompare, handleImport, undoCount };
 }

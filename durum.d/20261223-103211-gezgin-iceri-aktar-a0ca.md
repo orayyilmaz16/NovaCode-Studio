@@ -1,0 +1,1 @@
+- 23.12.2026: fs:importFiles (yerel seçici, SECRET_FILE/symlink atlanır, ezmez), menü, Geri al, 8 dil, fs-handlers testleri. Sürükle-bırak güvenlik nedeniyle bilerek yok. Açık: yok. <!-- alan: explorer -->

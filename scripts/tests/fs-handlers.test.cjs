@@ -76,7 +76,7 @@ function makeLink(target, linkPath, type) {
 
 (async () => {
   // ---- Kayıt: beklenen kanallar ana süreçte yakalanmış mı ----
-  const channels = ['fs:readDataUrl', 'fs:readDir', 'fs:readFile', 'fs:writeFile', 'fs:createFile', 'fs:createFolder', 'fs:deleteItem', 'fs:renameItem', 'fs:copyItem', 'fs:statItem', 'app:reveal', 'dialog:openFiles', 'dialog:openFolder'];
+  const channels = ['fs:readDataUrl', 'fs:readDir', 'fs:readFile', 'fs:writeFile', 'fs:createFile', 'fs:createFolder', 'fs:deleteItem', 'fs:renameItem', 'fs:copyItem', 'fs:statItem', 'fs:importFiles', 'app:reveal', 'dialog:openFiles', 'dialog:openFolder'];
   ok(channels.every((c) => typeof handlers[c] === 'function'), 'fs:* ve app:reveal işleyicileri kayıtlı');
 
   // ---- Çalışma klasörü açılmadan hiçbir yol geçerli değildir ----
@@ -116,6 +116,30 @@ function makeLink(target, linkPath, type) {
   const projCopy = path.join(root, 'klasor copy');
   ok((await h('fs:copyItem', proj, projCopy)).success === true && fs.readFileSync(path.join(projCopy, 'alt', 'x.txt'), 'utf8') === 'x', 'çoğalt: klasör içeriğiyle birlikte kopyalanır');
   ok(refused(await settle(() => h('fs:copyItem', proj, path.join(proj, 'alt', 'ic')))) && !fs.existsSync(path.join(proj, 'alt', 'ic')), 'çoğalt: klasör kendi içine kopyalanamaz');
+  // ---- İçeri aktar (fs:importFiles): yerel seçiciyle seçilen kaynak çalışma klasörüne kopyalanır ----
+  const impSrc = path.join(outside, 'import-me.txt');
+  fs.writeFileSync(impSrc, 'IMP');
+  const impDir = path.join(outside, 'import-dir');
+  fs.mkdirSync(impDir, { recursive: true });
+  fs.writeFileSync(path.join(impDir, 'a.txt'), 'A');
+  fs.writeFileSync(path.join(impDir, '.env'), 'SECRET=1');
+  dialogState.folder = impSrc;
+  const imp1 = await h('fs:importFiles', root);
+  ok(imp1.success === true && imp1.copied.length === 1 && fs.readFileSync(path.join(root, 'import-me.txt'), 'utf8') === 'IMP' && fs.existsSync(impSrc), 'içeri aktar: dış dosya çalışma klasörüne kopyalanır, kaynak yerinde kalır');
+  const imp2 = await h('fs:importFiles', root);
+  ok(imp2.success === true && imp2.copied.length === 0 && imp2.skipped === 1, 'içeri aktar: var olan ezilmez, atlanır');
+  dialogState.folder = impDir;
+  const imp3 = await h('fs:importFiles', root);
+  ok(imp3.success === true && fs.readFileSync(path.join(root, 'import-dir', 'a.txt'), 'utf8') === 'A' && !fs.existsSync(path.join(root, 'import-dir', '.env')), 'içeri aktar: klasör içeriğiyle gelir, gizli dosya (.env) kopyalanmaz');
+  dialogState.folder = root;
+  const imp4 = await h('fs:importFiles', root);
+  ok(imp4.success === true && imp4.copied.length === 0, 'içeri aktar: çalışma klasörünü kendi içine aktarmaya çalışmak atlanır');
+  dialogState.folder = impSrc;
+  ok(refused(await settle(() => h('fs:importFiles', outside))) && !fs.existsSync(path.join(outside, 'import-me.txt.bak')), 'içeri aktar: hedef çalışma klasörü dışında reddedilir');
+  dialogState.folder = null;
+  const imp5 = await h('fs:importFiles', root);
+  ok(imp5.success === true && imp5.copied.length === 0, 'içeri aktar: seçici iptal edilince hiçbir şey kopyalanmaz');
+
   // ---- Özellikler (fs:statItem): salt okunur üst veri, çalışma klasörü sınırı ----
   const st1 = await h('fs:statItem', b);
   ok(st1.success === true && st1.isDir === false && st1.size === fs.statSync(b).size && st1.mtimeMs > 0, 'özellikler: dosya boyutu ve tarihi döner');

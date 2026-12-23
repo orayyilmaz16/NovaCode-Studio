@@ -109,6 +109,9 @@ Sohbet/ajan penceresinin etkin dosya bağlamı artık `SECRET_FILE` ile aynı de
 ## git:fileLog ve git:stashFiles (23.12.2026)
 Dosya geçmişi ve stash önizlemesi için eklenen iki git kanalı salt okunurdur: `guard` (GitHub bağlı + geçerli yol), dosya yolu `safeRelPaths` ile depo içinde, stash indeksi `stashRef` ile doğrulanır, `--` ayracıyla seçenek enjeksiyonu yok. Veri yerel git geçmişidir (commit başlığı, yazar adı); cihazdan çıkmaz, kaydedilmez. Testler: `git.test.cjs`, `blame.test.cjs`.
 
+## fs:importFiles (23.12.2026)
+İçeri aktar kanalı kaynağı yalnız ana sürecin açtığı yerel seçiciden alır (sürükle-bırak yolu bilerek desteklenmez: ana süreç doğrulayamaz). Hedef çalışma klasörü içinde, var olan ezilmez, sembolik bağ ve `SECRET_FILE` kopyalanmaz, öğe sayısı ve boyut sınırlı, uzak (SSH) reddedilir. Test: `fs-handlers.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
