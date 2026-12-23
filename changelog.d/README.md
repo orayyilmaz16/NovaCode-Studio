@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-112649-gezgin-buyuk-klasor-e671|improve · Performans]] → [[explorer]] · [[performance]] · [[docs/brain/actions/audit|audit]]
 - [[20261223-111650-kanal-ve-katilimci-7584|feat · Güncelleme ve ortak düzenleme]] → [[updates]] · [[collab-invite]] · [[versioning]]
 - [[20261223-111409-uzak-kopya-ozellikler-c310|feat · Uzak çalışma alanı (SSH)]] → [[remote-ssh]]
 - [[20261223-110442-yer-imi-listesi-siralama-014f|feat · Editör ve gezgin]] → [[explorer]] · [[editor-tools]] · [[git-github]]

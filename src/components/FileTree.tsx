@@ -882,7 +882,8 @@ ${t('expIgnoredTip')}` : item.path}
                     ? 'bg-nv-active text-zinc-50 shadow-[inset_2px_0_0_var(--color-indigo-500)]'
                     : 'text-zinc-300 hover:bg-nv-hover'
               } ${focused && !dropping ? 'outline outline-1 -outline-offset-1 outline-indigo-500/70' : ''} ${item.ignored && !selected ? 'opacity-55' : ''}`}
-              style={{ height: rowH, paddingInlineStart: depth * 12 + 6 }}
+              // Ekran dışındaki satırlar çizilmez ve yerleşimi hesaplanmaz (content-visibility); sabit yükseklik bilindiği için kaydırma çubuğu zıplamaz
+              style={{ height: rowH, paddingInlineStart: depth * 12 + 6, contentVisibility: 'auto', containIntrinsicSize: `auto ${rowH}px` }}
             >
               {indentGuides &&
                 Array.from({ length: depth }).map((_, i) => (
