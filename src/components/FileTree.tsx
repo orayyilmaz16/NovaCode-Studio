@@ -46,6 +46,8 @@ import '../i18n/uiTextExplorerNav'; // son klasör yönetimi metinleri (gecikmel
 import '../i18n/uiTextWorkflow'; // yalnız değişen dosyalar metinleri
 import '../i18n/uiTextGitLocal'; // Git HEAD ile karşılaştır
 import { pruneToChanged } from '../services/changedFilter';
+import { matchesExt, parseTreeFilter } from '../services/treeFilter';
+import '../i18n/uiTextEdExplorer'; // tür süzgeci ve değişen dosyalar metinleri
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
@@ -66,6 +68,8 @@ export interface FileTreeProps {
   isLoading?: boolean;
   /** Normalleştirilmiş mutlak yol -> Git durum harfi (M, A, U, D, R) veya 'dir' (içinde değişiklik var). */
   gitDecor?: Record<string, string>;
+  /** Çalışma klasörü Git deposu mu (kalıcı "yalnız değişenler" görünümü depo değilse ağacı boşaltmasın). */
+  gitRepo?: boolean;
   onSelectFile: (file: FileItem) => void;
   onCloseOpenFile: (id: string) => void;
   onCloseAll?: () => void;
@@ -201,6 +205,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   showOpenEditors,
   isLoading = false,
   gitDecor,
+  gitRepo,
   onSelectFile,
   onCloseOpenFile,
   onCloseAll,
@@ -237,6 +242,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   const autoReveal = useSettingValue('treeAutoReveal') !== false;
   const problems = useProblems();
   const gitOn = useSettingValue('showGitDecorations') !== false;
+  const changedOnly = useSettingValue('treeChangedOnly') === true; // kalıcı ayar: yalnız Git'te değişen dosyalar
 
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [everOpened, setEverOpened] = useState<Record<string, boolean>>({});
@@ -257,7 +263,6 @@ export const FileTree: React.FC<FileTreeProps> = ({
   const viewMenuWasOpen = useRef(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [filter, setFilter] = useState('');
-  const [changedOnly, setChangedOnly] = useState(false); // yalnız Git'te değişen dosyalar (oturumluk görünüm; ayar saklanmaz)
   const [dropId, setDropId] = useState<string | null>(null);
   const [recent, setRecent] = useState<{ path: string; name: string }[]>([]);
   const treeRef = useRef<HTMLDivElement>(null);
@@ -267,8 +272,9 @@ export const FileTree: React.FC<FileTreeProps> = ({
   filesRef.current = files;
 
   const rowH = density === 'spacious' ? 34 : density === 'comfortable' ? 28 : 22;
-  const q = filter.trim().toLowerCase();
-  const filtering = q.length > 0;
+  const pf = useMemo(() => parseTreeFilter(filter), [filter]); // ad parçası + ext:ts / .md tür süzgeci
+  const q = pf.text;
+  const filtering = pf.active;
   const noFolder = !rootPath;
 
   // Son açılan klasörler (klasör açık değilken boş durumda gösterilir)
@@ -289,7 +295,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
     return () => { alive = false; };
   }, [sort, files]);
 
-  const changedView = changedOnly && gitOn;
+  const changedView = changedOnly && gitOn && gitRepo !== false;
   const treeFiles = useMemo(() => (changedView ? pruneToChanged(files, gitDecor) : files), [changedView, files, gitDecor]);
   const isOpen = useCallback((it: FileItem) => filtering || changedView || (expanded[it.id] ?? it.isOpen ?? false), [expanded, filtering, changedView]);
 
@@ -323,7 +329,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       for (const it of [...items].sort(cmp)) {
         if (!showHidden && it.name.startsWith('.')) continue;
         if (it.type !== 'folder') {
-          if (filtering && !parentMatched && !fuzzyTest(q, it.name)) continue;
+          if (filtering && (!matchesExt(it.name, pf.exts) || (q && !parentMatched && !fuzzyTest(q, it.name)))) continue;
           out.push({ item: it, label: it.name, isFolder: false, children: [] });
           continue;
         }
@@ -339,15 +345,15 @@ export const FileTree: React.FC<FileTreeProps> = ({
             } else break;
           }
         }
-        const selfMatch = filtering && fuzzyTest(q, label);
+        const selfMatch = filtering && !!q && fuzzyTest(q, label);
         const kids = build(cur.children ?? [], parentMatched || selfMatch);
-        if (filtering && !parentMatched && !selfMatch && kids.length === 0) continue;
+        if (filtering && kids.length === 0 && (!parentMatched && !selfMatch || pf.exts.length > 0)) continue;
         out.push({ item: cur, label, isFolder: true, children: kids });
       }
       return out;
     };
     return build(treeFiles, false);
-  }, [treeFiles, sort, showHidden, compact, filtering, q, stats]);
+  }, [treeFiles, sort, showHidden, compact, filtering, q, pf, stats]);
 
   // Klavye gezinmesi için görünen satırların düz listesi
   const visible = useMemo(() => {
@@ -709,7 +715,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       toggleItem('treeIndentGuides', indentGuides),
       toggleItem('showOpenEditors', showOpenEditors),
       toggleItem('showGitDecorations', gitOn),
-      { label: t('wfChangedOnly'), checked: changedView, disabled: !gitOn || !gitDecor || Object.keys(gitDecor).length === 0 && !changedOnly, hint: t('wfChangedOnlyHint'), onClick: () => setChangedOnly((v) => !v) },
+      { label: t('wfChangedOnly'), checked: changedOnly, disabled: !changedOnly && !(gitOn && gitRepo !== false && gitDecor && Object.keys(gitDecor).length > 0), hint: t('wfChangedOnlyHint'), onClick: () => set('treeChangedOnly', !changedOnly) },
       { separator: true },
       { label: tk('set_treeIconStyle'), disabled: true },
       choice('treeIconStyle', 'color', 'optIconColor', iconStyle),
@@ -850,7 +856,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
 
   // Filtre eşleşmesini vurgula (bulanık eşleşmede eşleşen her karakter)
   const hl = (label: string) => {
-    if (!filtering) return label;
+    if (!filtering || !q) return label;
     const m = fuzzyMatch(q, label);
     if (!m || m.ranges.length === 0) return label;
     const on = new Set(m.ranges);
@@ -1058,8 +1064,9 @@ ${t('expIgnoredTip')}` : item.path}
                   treeRef.current?.focus();
                 }
               }}
-              placeholder={t('expFilterPlaceholder')}
+              placeholder={t('eeFilterPh')}
               aria-label={t('expFilter')}
+              title={t('eeFilterHelp')}
               spellCheck={false}
               className="flex-1 min-w-0 bg-transparent outline-none text-[12px] text-zinc-100 placeholder:text-zinc-500"
             />

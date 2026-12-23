@@ -115,6 +115,7 @@
     { "id": "treeIconStyle", "category": "files", "group": "grpFilesTree", "type": "select", "default": "color",
       "options": [{ "value": "color", "labelKey": "optIconColor" }, { "value": "minimal", "labelKey": "optIconMinimal" }] },
     { "id": "treeAutoReveal", "category": "files", "group": "grpFilesTree", "type": "toggle", "default": true, "desc": true },
+    { "id": "treeChangedOnly", "category": "files", "group": "grpFilesTree", "type": "toggle", "default": false, "desc": true },
     { "id": "previewAutoOpen", "category": "run", "group": "grpRunBehavior", "type": "toggle", "default": true, "desc": true },
     { "id": "runSaveBefore", "category": "run", "group": "grpRunBehavior", "type": "toggle", "default": true, "desc": true },
     { "id": "runClearTerminal", "category": "run", "group": "grpRunBehavior", "type": "toggle", "default": false },
