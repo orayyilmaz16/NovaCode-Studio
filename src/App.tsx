@@ -114,7 +114,7 @@ import { LazyPanel } from './components/ErrorBoundary';
 import { UnsavedDialog, RestoreSessionDialog, AnalyticsConsentDialog, type UnsavedChoice } from './components/AppDialogs';
 import { track } from './services/analytics';
 import { timeAgo } from './services/timeAgo';
-import { StatusProblems, StatusCursor, StatusCompletion, StatusLsp, StatusFormatter } from './components/StatusCursor';
+import { StatusProblems, StatusCursor, StatusEol, StatusCompletion, StatusLsp, StatusFormatter } from './components/StatusCursor';
 import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
 import { WhatsNew } from './components/WhatsNew';
@@ -2036,6 +2036,7 @@ export function App() {
                 {!activeFile.diff && <StatusCursor onOpen={() => setPalette(':')} />}
                 <span className="status-item hidden @lg:inline-flex">{t('stSpaces').replace(/\d+/, String(tabSize))}</span>
                 <span className="status-item hidden @lg:inline-flex">UTF-8</span>
+                {!activeFile.diff && <StatusEol />}
                 {!activeFile.diff && <StatusCompletion onOpenMenu={setCompMenu} />}
                 {!activeFile.diff && <StatusFormatter fileName={activeFile.name} onOpenSettings={() => openSettingsAt('formatOnSave')} />}
                 <StatusLsp fileName={activeFile.name} />

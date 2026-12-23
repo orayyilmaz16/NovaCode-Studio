@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261223-093040-yer-imleri-satir-sonu-90f9|feat · Editör]] → [[editor-tools]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

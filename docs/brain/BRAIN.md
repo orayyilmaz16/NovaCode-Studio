@@ -50,6 +50,7 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 | [[http-client]] | .http/.rest REST istemcisi ve Markdown içinde Mermaid diyagramı |
 | [[lsp]] | Dil sunucuları (Python, Rust, Go, C/C++ ...): tamamlama, hover, tanım, tanılama |
 | [[text-buffer]] | Piece table metin tamponu ve ajan `edit_lines` aracı |
+| [[editor-tools]] | Yer imleri (Ctrl+Alt+K/L/J) ve durum çubuğu satır sonu çevirme |
 | [[actions/ai-assistant|ai-assistant]] | Yapay zekâ paneli: sağlayıcılar, Ask/Agent, araçlar, oturumlar, görsel, dikte, özel komutlar |
 | [[mcp]] | MCP istemcisi: sunucu yaşam döngüsü, güven, araçların AI ajanına verilmesi, ayarlar sayfası |
 | [[explorer]] | Gezgin: filtre, sıralama, sürükle-bırak taşıma, görünüm seçenekleri, güvenlik |

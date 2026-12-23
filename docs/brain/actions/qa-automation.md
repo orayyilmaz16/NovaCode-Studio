@@ -70,6 +70,9 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 ## Özellikler ve kopyalama denetimleri (22.12.2026)
 `e2e-live` gezgin senaryosu menüdeki Özellikler ve Adı kopyala öğelerini tıklar, ağacın ayakta kaldığını doğrular (30 denetim); `fs-handlers.test.cjs` `fs:statItem` için boyut, klasör öğe sayısı ve çalışma klasörü dışı reddi sınar.
 
+## Yer imi ve satır sonu denetimleri (23.12.2026)
+`e2e-live` arama/kaydet senaryosu Ctrl+Alt+K ile yer imi eklenip `localStorage`'a yazıldığını, kenar işaretinin çizildiğini ve durum çubuğundaki LF/CRLF yazısına tıklayınca satır sonunun döndüğünü gerçek uygulamada sınar. İlk koşuda gösterge çevirmeden sonra tazelenmiyordu (imleç oynamadığı için); bileşene elle tazeleme eklenerek düzeltildi.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

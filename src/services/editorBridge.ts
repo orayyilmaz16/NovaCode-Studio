@@ -5,7 +5,7 @@ import { loadProjectConfig } from './formatConfig';
 import { setFormatState } from './formatStatus';
 
 type Ed = {
-  getModel: () => { getValueInRange: (r: unknown) => string; getLanguageId: () => string } | null;
+  getModel: () => { getValueInRange: (r: unknown) => string; getLanguageId: () => string; getEOL?: () => string; pushEOL?: (eol: number) => void } | null;
   getSelection: () => (unknown & { isEmpty: () => boolean }) | null;
   getPosition: () => { lineNumber: number; column: number } | null;
   executeEdits: (src: string, edits: unknown[]) => boolean;
@@ -51,6 +51,28 @@ export function replaceSelection(text: string): boolean {
     if (!sel) return false;
     editor.executeEdits('nova-ai', [{ range: sel, text, forceMoveMarkers: true }]);
     editor.focus();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Etkin belgenin satır sonu: 'LF' | 'CRLF' (editör yoksa null). */
+export function getEol(): 'LF' | 'CRLF' | null {
+  try {
+    const e = editor?.getModel()?.getEOL?.();
+    return e === '\r\n' ? 'CRLF' : e === '\n' ? 'LF' : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Satır sonunu değiştirir (Monaco TextModel.pushEOL: 0 = LF, 1 = CRLF); geri alınabilir bir düzenleme olarak işlenir. */
+export function setEol(kind: 'LF' | 'CRLF'): boolean {
+  try {
+    const m = editor?.getModel();
+    if (!m?.pushEOL) return false;
+    m.pushEOL(kind === 'CRLF' ? 1 : 0);
     return true;
   } catch {
     return false;

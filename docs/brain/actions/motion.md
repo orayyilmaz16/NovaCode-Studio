@@ -84,6 +84,9 @@ Tarihli düzeltmeler (17.11–04.12.2026: etkinlik çubuğu, kenar çubuğu, sek
 
 - `mx-*` (10.12.2026): MCP sunucu ayrıntı paneli (`McpDetail.tsx`, Ayarlar → MCP). Panel `rail-collapse` ile kayarak açılır/kapanır (kapanınca 320 ms sonra bileşen kaldırılır); sekmeler `cn-tab` + `cn-pane`, satırlar `aw-in` (`--i` ≤ 10), araç/istem kartları `mx-tool` (`rail-collapse` ile ayrıntı, `mx-chev` döner), sayaç kartı `mx-stat` (hover kalkışı), `mx-switch`+`mx-thumb` (`--ease-spring`, RTL aynalı), `mx-kind`/`mx-badge` (yeşil=salt okunur, sarı=onay ister, kırmızı=geri alınamaz). Yalnız transform/opacity/renk; azaltılmış hareket kapatır.
 
+## Yer imi işareti (23.12.2026)
+Yer imi kenar işareti (`.nova-bookmark`) animasyonsuz, geçişsiz düz bir işarettir; sabit ms ya da yeni hareket jetonu eklenmedi.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

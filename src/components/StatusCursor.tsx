@@ -4,7 +4,7 @@ import { Braces, Check, Settings2, TriangleAlert, XCircle } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 import { prettierParserFor } from '../services/formatter';
-import { goToLine, runEditorAction } from '../services/editorBridge';
+import { goToLine, runEditorAction, getEol, setEol } from '../services/editorBridge';
 import { useProblems } from '../services/problems';
 import { useCursor } from '../services/cursorStore';
 import { useFormatSnapshot } from '../services/formatStatus';
@@ -36,6 +36,20 @@ export const StatusCursor = React.memo(function StatusCursor({ onOpen }: { onOpe
     <button className="status-item" onClick={onOpen} title={`${t('cmdGoToLine')} (Ctrl+G)`}>
       {t('scmLnCol').replace('{l}', String(cursor.line)).replace('{c}', String(cursor.col))}
       {cursor.selected > 0 && <span className="text-zinc-500">{t('scmSelected').replace('{n}', String(cursor.selected))}</span>}
+    </button>
+  );
+});
+
+// Satır sonu (LF/CRLF): imleç her değiştiğinde yeniden okunur (ucuz), tıklayınca öteki türe çevirir (geri alınabilir).
+export const StatusEol = React.memo(function StatusEol() {
+  useCursor();
+  const [, bump] = useState(0); // çevirme imleci oynatmaz; göstergeyi elle tazele
+  const eol = getEol();
+  if (!eol) return null;
+  const other = eol === 'LF' ? 'CRLF' : 'LF';
+  return (
+    <button className="status-item hidden @lg:inline-flex" onClick={() => { if (setEol(other)) bump((n) => n + 1); }} title={t('scmEolTip').replace('{k}', other)} aria-label={t('scmEolTip').replace('{k}', other)}>
+      {eol}
     </button>
   );
 });

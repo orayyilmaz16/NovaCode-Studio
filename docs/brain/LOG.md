@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 23.12.2026 12:31 · auto/editor-satir-sonu-yer-imi
+<!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc3JjL0FwcC50 -->
+- Alan: [[actions/qa-automation|qa-automation]], [[actions/ui-design|ui-design]], [[actions/text-buffer|text-buffer]], [[actions/editor-tools|editor-tools]], [[actions/i18n|i18n]], [[actions/motion|motion]], [[actions/testing|testing]]
+- Kod (10): `scripts/e2e-live.cjs`, `src/App.tsx`, `src/components/EditorArea.tsx`, `src/components/StatusCursor.tsx`, `src/i18n/uiTextScm.ts`, `src/services/editorBridge.ts`, `src/style.css`, `scripts/tests/bookmarks.test.cjs`, `src/services/bookmarkEditor.ts`, `src/services/bookmarks.ts`
+- Belge (18): `AGENT.md`, `changelog.d/README.md`, `docs/brain/BRAIN.md`, `docs/brain/MAP.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/motion.md`, `docs/brain/actions/preview.md`, `docs/brain/actions/qa-automation.md` … (+10)
+- Durum: ✓ belgelendi
+
 ## 22.12.2026 21:40 · auto/gezgin-ek-ozellikler
 <!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/explorer|explorer]], [[actions/qa-automation|qa-automation]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
 - Kod (6): `scripts/doc-sync.mjs`, `scripts/tests/docsync.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `scripts/tests/vault-hook.test.cjs`, `scripts/vault-hook.mjs`
 - Belge (11): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/obsidian.md`, `docs/brain/decisions/karar-2026-12.md` … (+3)
-- Durum: ✓ belgelendi
-
-## 13.12.2026 03:43 · auto/20261211-084744
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3MvY2ktY2QueW1sLHNj -->
-- Alan: [[actions/ci-cd|ci-cd]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
-- Kod (5): `.github/workflows/ci-cd.yml`, `scripts/run-tests.mjs`, `scripts/tests/run-tests.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault-lib.mjs`
-- Belge (15): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/security-kvkk.md`, `docs/brain/actions/terminal.md`, `docs/brain/actions/testing.md`, `docs/brain/decisions/karar-2026-12.md` … (+7)
 - Durum: ✓ belgelendi

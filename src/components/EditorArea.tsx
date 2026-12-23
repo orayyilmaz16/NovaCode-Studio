@@ -26,6 +26,7 @@ import type { FileItem } from '../types';
 import { t } from '../i18n/uiText';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { DiffHunks } from './DiffHunks';
+import { attachBookmarks } from '../services/bookmarkEditor';
 
 export interface CollabConfig {
   enabled: boolean;
@@ -801,6 +802,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
             language={activeFile.language || 'plaintext'}
             defaultValue={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''}
             onMount={(ed, mon) => {
+              attachBookmarks(ed, mon); // yer imleri: Ctrl+Alt+K / L / J
               // Öneriyi satır satır kabul et (Tab = tümü, Ctrl+→ = kelime Monaco'da hazır)
               ed.addCommand(mon.KeyMod.CtrlCmd | mon.KeyMod.Alt | mon.KeyCode.RightArrow, () => ed.trigger('nova', 'editor.action.inlineSuggest.acceptNextLine', {}), 'inlineSuggestionVisible');
               // Biçimlendirme kısayolları (Shift+Alt+F, Ctrl+K Ctrl+F "seçimi biçimlendir") Monaco'nun satır/aralık biçimlendiricisine değil,

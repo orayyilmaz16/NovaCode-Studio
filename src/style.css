@@ -1017,6 +1017,20 @@ button.status-item:hover {
   .hdr-btn { width: 26px; }
 }
 
+/* Yer imi (Ctrl+Alt+K): satır numarası kenarında tek vurgu renkli küçük işaret */
+.monaco-editor .nova-bookmark { position: relative; }
+.monaco-editor .nova-bookmark::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 2px;
+  background: var(--color-indigo-500);
+}
+
 /* Git satır işaretleri (editör kenarı): tüm git değişiklikleri tek mavi renkle (eklenen, değişen, silinen).
    Monaco'nun kendi hücre konumunu bozmadan, hücrenin içinde mutlak yerleşen ince şerit olarak çizilir. */
 .monaco-editor .nova-gd-add,

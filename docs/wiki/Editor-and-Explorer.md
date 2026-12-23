@@ -18,6 +18,8 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - Drag-and-drop move
 - **Multi-select:** Ctrl+click adds/removes, Shift+click selects a range, Ctrl+A selects all, Esc clears; copy, cut, drag and delete work in bulk
 - **Properties and copying:** the context menu has Copy name and Properties (size, date, item count); with several items selected, Copy paths. Shortcuts: Alt+Enter Properties, Shift+Alt+C copies the path (add Ctrl for the relative path)
+- **Bookmarks:** Ctrl+Alt+K toggles a bookmark on the line, Ctrl+Alt+L / Ctrl+Alt+J jump to the next / previous one; stored on this device only
+- **Line endings:** click LF/CRLF in the status bar to convert the file's line endings (undoable)
 - **Keyboard selection:** Shift+Up/Down selects a range, Ctrl+Space adds/removes the focused item; the selection count is announced to screen readers
 - **Undo (Ctrl+Z):** undoes the last move, rename, copy and new file/folder creation (a copy goes to the trash, never permanently deleted)
 - **Copy / Cut / Paste** (right-click or Ctrl+C / Ctrl+X / Ctrl+V): uses an in-app clipboard; pasting a copy duplicates, pasting a cut moves
