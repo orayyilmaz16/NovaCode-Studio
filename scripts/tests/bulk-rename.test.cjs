@@ -33,7 +33,7 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) faile
   ok(m.planBulkRename(Array.from({ length: 300 }, (_, i) => `f${i}.txt`), 'g{n}{ext}', []).length === m.MAX_BULK, `üst sınır ${m.MAX_BULK}`);
 
   const ft = rd('src/components/FileTree.tsx');
-  ok(/expBulkRename/.test(ft) && /BulkRenameDialog/.test(ft) && /planBulkRename\(/.test(ft), 'gezgin: çoklu seçim menüsünde Toplu yeniden adlandır');
+  ok(/expBulkRename/.test(ft) && /<BulkRenameDialog/.test(ft) && /sameFolder\(many\)/.test(ft) && /MAX_BULK/.test(ft), 'gezgin: çoklu seçim menüsünde Toplu yeniden adlandır');
   const dl = rd('src/components/AppDialogs.tsx');
   ok(/export const BulkRenameDialog/.test(dl) && /bulkReady\(rows\)/.test(dl), 'iletişim kutusu: canlı önizleme, hata varsa uygula kapalı');
 
