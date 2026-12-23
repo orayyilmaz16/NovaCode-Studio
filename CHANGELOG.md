@@ -6,6 +6,54 @@
 
 ### en
 
+## 1.35.0 - 23.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Editör:** Ctrl+Alt+K ile yer imi, Ctrl+Alt+L/J ile yer imleri arasında gezinme (yalnız cihazda saklanır); durum çubuğundan LF/CRLF satır sonu çevirme.
+- **Gezgin:** iki dosyayı seçip sağ tık → Seçilenleri karşılaştır; git gerekmeden yan yana fark sekmesi açılır (kaydedilmemiş düzenlemeler dahil).
+- **Git:** durum çubuğunda imlecin satırı için blame (ad, zaman, commit özeti); tıklayınca karma kopyalanır. Yerel veridir, dışarı gönderilmez.
+- **Editör:** sekmeyi iğneyle sabitle: başa gelir, Ctrl+W, orta tık ya da X ile kapanmaz (yalnız cihazda saklanır).
+- **Git:** gezgin sağ tık → Dosya geçmişini göster (dosyanın commit'leri, tıklayınca fark); stash satırına tıklayınca içindeki dosyalar ve farkları görünür.
+- **Gezgin:** aynı klasörden birkaç öğeyi seçip toplu yeniden adlandır: {ad}, {ext}, {n} desenleri, canlı önizleme, çakışmada uygulanmaz.
+- **Gezgin:** sağ tık → İçeri aktar…: yerel seçiciyle dosya/klasörleri çalışma klasörüne kopyala (var olanı ezmez, gizli dosyaları ve sembolik bağları almaz, Geri al ile geri alınır).
+- **Gezgin:** sağ tık → Zip'le / Zip'i çıkar. Bağımlılıksız; gizli dosya ve sembolik bağ arşive girmez, zip-slip/bomba/şifreli arşivler tümden reddedilir, var olan ezilmez, Geri al ile geri alınır.
+- **Editör ve gezgin:** Git menüsü → Yer imleri… tüm dosyalardaki yer imlerini listeler (palette * da çalışır); gezgin son değiştirilene ve boyuta göre sıralanabilir.
+- **Uzak çalışma alanı (SSH):** gezginde kopyala/yapıştır/çoğalt ve Özellikler uzak sunucuda da çalışır (sembolik bağ kopyalanmaz, var olan ezilmez, sınırlı boyut).
+- **Güncelleme ve ortak düzenleme:** Ayarlar'da güncelleme kanalı (kararlı/beta; beta ön sürüm yayınlanınca etkili olur). Ortak düzenleme rozeti odadaki kişi sayısını ve renklerini, ipucunda adlarını gösterir.
+
+#### Düzeltmeler
+- **Yapay zekâ:** etkin dosya .env, anahtar ya da kimlik bilgisi dosyasıysa içeriği sohbet bağlamına hiç eklenmez; bağlam çipi gönderilecek boyutu (ya da "gizli dosya, gönderilmez") gösterir.
+
+#### İyileştirmeler
+- **Performans:** büyük klasörlerde gezgin satırları ekran dışındayken çizilmez (3000 dosyada yeniden yerleşim 156 ms → 67 ms); genel kısayol işleyicisi App.tsx'ten ayrıldı.
+
+#### Belgeler
+- **Kasa:** büyüyen aksiyon notları (explorer, performance, testing, ui-design) eski tarihli bölümlerini `details/` altına taşıdı.
+
+### English
+#### New features
+- **Editor:** Ctrl+Alt+K bookmarks, Ctrl+Alt+L/J to jump between them (stored on-device only); convert LF/CRLF line endings from the status bar.
+- **Explorer:** select two files and right-click → Compare selected; opens a side-by-side diff tab without git (unsaved edits included).
+- **Git:** the status bar shows blame for the cursor line (author, time, commit subject); click copies the hash. Local data, never sent anywhere.
+- **Editor:** pin a tab: it moves to the front and will not close with Ctrl+W, middle-click or the X (stored on-device only).
+- **Git:** explorer right-click → Show file history (the file's commits, click for the diff); click a stash row to see its files and diffs.
+- **Explorer:** bulk-rename several items from one folder: {ad}, {ext}, {n} patterns, live preview, blocked on collisions.
+- **Explorer:** right-click → Import…: copy files/folders into the workspace via the native picker (never overwrites, skips secret files and symlinks, undoable).
+- **Explorer:** right-click → Compress to ZIP / Extract ZIP. Dependency-free; secret files and symlinks stay out, path-traversal/zip-bomb/encrypted archives are rejected, never overwrites, undoable.
+- **Editor and explorer:** Go menu → Bookmarks… lists bookmarks across files (also * in the palette); the explorer can sort by last modified or size.
+- **Remote workspace (SSH):** copy/paste/duplicate and Properties now work on the remote server too (symlinks are not copied, nothing is overwritten, size-limited).
+- **Updates and collaboration:** update channel setting (stable/beta; beta takes effect once a pre-release is published). The collaboration badge shows how many people are in the room, their colors, and names in the tooltip.
+
+#### Fixes
+- **AI:** if the active file is an .env, key or credentials file, its content is never added to the chat context; the context chip shows the size that will be sent (or "secret file, not sent").
+
+#### Improvements
+- **Performance:** explorer rows outside the viewport are no longer laid out or painted in big folders (relayout with 3000 files 156 ms → 67 ms); the global shortcut handler moved out of App.tsx.
+
+#### Documentation
+- **Vault:** growing action notes (explorer, performance, testing, ui-design) moved older dated sections into `details/`.
+
 ## 1.34.0 - 22.12.2026
 <!-- level: minor -->
 ### Türkçe

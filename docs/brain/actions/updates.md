@@ -68,6 +68,6 @@ Ayarlar → Hakkında → **Güncelleme kanalı**: Kararlı (varsayılan) ya da 
 - **İzlediği kod:** `electron/app/update.cjs`, `src/components/UpdateDialog.tsx`, `src/services/updateService.ts`, `src/services/useBackgroundUpdates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261223-111651-kanal-ve-katilimci-f4fb|23.12.2026 · kanal-ve-katilimci]]: beta ön sürüm yayın akışı (release.mjs/ci-cd) kurucu kararı bekliyor; bu yüzden beta bugü…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-12#06.12.2026 — Sessiz yerinde güncelleme|06.12.2026 — Sessiz yerinde güncelleme]] · [[karar-2026-12#06.12.2026 — Güncelleme sonrası Yenilikler karşılaması|06.12.2026 — Güncelleme sonrası Yenilikler karşılaması]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]]
-- **Son sürümler (tahmini):** [[v1.33.0]] · [[v1.31.1]] · [[v1.29.1]]
+- **Son sürümler (tahmini):** [[v1.35.0]] · [[v1.33.0]] · [[v1.31.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
