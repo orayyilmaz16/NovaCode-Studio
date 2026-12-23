@@ -7,6 +7,8 @@ import { baseName } from '../services/lang';
 import { bookmarkEntries, loadBookmarks } from '../services/bookmarks';
 import { FileTypeIcon } from './FileTypeIcon';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
+import '../i18n/uiTextExplorerNav'; // "dosya:satır" metni (gecikmeli sözlük)
+import { parseFileLine } from '../services/quickOpenQuery';
 
 export interface PaletteCommand {
   id: string;
@@ -111,11 +113,15 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
       return [{ key: 'line', icon: <Hash size={13} />, label: Number.isFinite(n) ? t('cpGoLineN').replace('{n}', String(n)) : t('cpGoLineHint'), run: () => { if (Number.isFinite(n)) onGoToLine(n); } }];
     }
     // Boş sorguda son açılanlar önde (sıralama değişmez, yalnız başa alınır); sorgu varsa puanlama aynı kalır
-    const pool = q ? files : orderByRecent(files, loadRecent());
+    // "dosya:satır" yazımı: ad kısmı eşleşir, seçilince satıra gidilir
+    const fl = parseFileLine(q);
+    const fq = fl.name;
+    const goLine = fl.line;
+    const pool = fq ? files : orderByRecent(files, loadRecent());
     return pool
-      .map((f) => ({ f, s: score(rel(f), q) + (score(baseName(f), q) > 0 ? 3 : 0) }))
+      .map((f) => ({ f, s: score(rel(f), fq) + (score(baseName(f), fq) > 0 ? 3 : 0) }))
       .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 50)
-      .map(({ f }) => ({ key: f, icon: <FileTypeIcon name={baseName(f)} size={14} />, label: baseName(f), detail: rel(f), run: () => onOpenFile(f) }));
+      .map(({ f }) => ({ key: f, icon: <FileTypeIcon name={baseName(f)} size={14} />, label: baseName(f), detail: rel(f), right: goLine ? t('cpFileLineGo').replace('{n}', String(goLine)) : undefined, run: () => (goLine && onOpenAt ? onOpenAt(f, goLine) : onOpenFile(f)) }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, q, commands, files, rootPath, themes, currentTheme]);
 

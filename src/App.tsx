@@ -124,7 +124,7 @@ import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
 import { WhatsNew } from './components/WhatsNew';
 import { decide, loadNotes, markSeen, readSeen, type WhatsNewEntry } from './services/whatsNew';
-import { getRecentFolders } from './services/recentFolders';
+import { forgetRecentFolder, getRecentFolders } from './services/recentFolders';
 import { pushRecent } from './services/recentFiles';
 import { createShortcutHandler } from './services/shortcutHandler';
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
@@ -1702,6 +1702,7 @@ export function App() {
             onOpenTerminal={eLpTerminal}
             onOpenRecent={eLpRecent}
             recentFolders={recentFolders}
+            onForgetRecent={(p) => void forgetRecentFolder(p).then(() => loadRecent(true))}
             hasFolder={!!currentRootPath}
             onSmartAction={eLpHabit}
             githubLogin={auth.connected ? auth.profile?.login : null}

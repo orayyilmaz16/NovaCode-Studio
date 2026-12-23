@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CaseSensitive, ChevronRight, Crosshair, History, Regex, Replace, Search as SearchIcon, Sparkles, WholeWord, X, Zap } from 'lucide-react';
+import { CaseSensitive, ChevronRight, Crosshair, History, ListFilter, Regex, Replace, Search as SearchIcon, Sparkles, WholeWord, X, Zap } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { FileTypeIcon } from './FileTypeIcon';
 import { SidebarSection } from './SidebarSection';
@@ -9,6 +9,7 @@ import { frecency, loadHistory as loadOpenHistory } from '../services/explorerSm
 import type { SearchSeed } from '../services/todoSearch';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
+import '../i18n/uiTextExplorerNav'; // dosya kapsamı metinleri (gecikmeli sözlük)
 
 interface Props {
   hasFolder: boolean;
@@ -78,6 +79,10 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
   const [regex, setRegex] = useState(false);
   const [wholeWord, setWholeWord] = useState(false);
   const [showReplace, setShowReplace] = useState(false);
+  const [scopeOpen, setScopeOpen] = useState(false); // dosya kapsamı alanları (dahil/hariç glob)
+  const [inc, setInc] = useState('');
+  const [exc, setExc] = useState('');
+  const scopeOn = !!(inc.trim() || exc.trim());
   const [replacement, setReplacement] = useState('');
   // Önizleme: null = normal arama görünümü
   const [preview, setPreview] = useState<{ hits: ReplaceHit[]; truncated: boolean } | null>(null);
@@ -127,13 +132,13 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
     setLoading(true);
     const reqId = `s${my}`;
     const id = setTimeout(() => {
-      void api.text({ query, regex, caseSensitive, wholeWord, id: reqId }).then((r) => {
+      void api.text({ query, regex, caseSensitive, wholeWord, include: inc, exclude: exc, id: reqId }).then((r) => {
         if (seq.current !== my || r.cancelled) return;
         setResults(r.results); setTruncated(r.truncated); setRemoteNote(!!r.partial || r.error === 'remote-regex'); setBad(r.error === 'regex'); setLoading(false); setClosed(new Set());
       }).catch(() => { if (seq.current === my) setLoading(false); });
     }, 300);
     return () => { clearTimeout(id); void api.cancel?.(reqId); };
-  }, [query, regex, caseSensitive, wholeWord, hasFolder, preview, rerun, mode]);
+  }, [query, regex, caseSensitive, wholeWord, inc, exc, hasFolder, preview, rerun, mode]);
 
   // ---- Akıllı / AI modu: terimler → tek geçişli çok terimli arama → yerelde ilgi sırası ----
   const analysis = useMemo(() => analyzeQuery(query), [query]);
@@ -258,7 +263,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
     if (!api?.replace || busy || query.length < 1) return;
     setBusy(true); setNote(null);
     try {
-      const r = await api.replace({ mode: 'preview', query, replacement, regex, caseSensitive, wholeWord, id: 'rp' });
+      const r = await api.replace({ mode: 'preview', query, replacement, regex, caseSensitive, wholeWord, include: inc, exclude: exc, id: 'rp' });
       if (r.cancelled) return;
       if (r.error === 'empty-match') setNote({ ok: false, text: t('srEmptyMatch') });
       else if (r.error === 'regex') setBad(true);
@@ -378,6 +383,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
           <button className={tog(caseSensitive)} onClick={() => { setCase((v) => !v); setPreview(null); }} title={t('searchCase')} aria-label={t('searchCase')} aria-pressed={caseSensitive}><CaseSensitive size={14} /></button>
           {mode === 'exact' && <button className={tog(wholeWord)} onClick={() => { setWholeWord((v) => !v); setPreview(null); }} title={t('srWord')} aria-label={t('srWord')} aria-pressed={wholeWord}><WholeWord size={14} /></button>}
           {mode === 'exact' && <button className={tog(regex)} onClick={() => { setRegex((v) => !v); setPreview(null); }} title={t('searchRegex')} aria-label={t('searchRegex')} aria-pressed={regex}><Regex size={14} /></button>}
+          {mode === 'exact' && <button className={tog(scopeOpen || scopeOn)} onClick={() => setScopeOpen((v) => !v)} title={scopeOn ? t('srScopeOn') : t('srScopeToggle')} aria-label={t('srScopeToggle')} aria-pressed={scopeOpen} aria-expanded={scopeOpen}><ListFilter size={14} /></button>}
           {mode === 'ai' && (
             <button
               className={`${tog(false)} w-auto! px-1.5 gap-1 text-[10.5px] ${ai.state === 'done' ? 'text-indigo-300' : ''}`}
@@ -444,6 +450,26 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
                 {ai.state === 'idle' && query.trim().length >= 3 && <span className="text-zinc-500">{t('srAiEnter')}</span>}
               </p>
             )}
+          </div>
+        )}
+        {scopeOpen && mode === 'exact' && (
+          <div className="mt-1.5 ps-6 flex flex-col gap-1 min-w-0 animate-fade-in">
+            {([['srScopeInclude', 'srScopeIncludeHint', inc, setInc], ['srScopeExclude', 'srScopeExcludeHint', exc, setExc]] as const).map(([label, hint, val, set]) => (
+              <div key={label} className={fieldCls}>
+                <input
+                  value={val}
+                  onChange={(e) => { set(e.target.value); setPreview(null); }}
+                  onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); if (val) set(''); else { setScopeOpen(false); input.current?.focus(); } } }}
+                  placeholder={`${t(label)} (${t(hint)})`}
+                  aria-label={t(label)}
+                  title={`${t(label)}: ${t('srScopeHelp')}`}
+                  maxLength={400}
+                  spellCheck={false}
+                  className="flex-1 min-w-0 bg-transparent outline-none text-[12px] text-zinc-100 placeholder:text-zinc-500 font-mono"
+                />
+              </div>
+            ))}
+            {scopeOn && <button className={`${btnBase} self-start text-zinc-400 hover:text-zinc-100`} onClick={() => { setInc(''); setExc(''); setPreview(null); }}>{t('srScopeClear')}</button>}
           </div>
         )}
         {showReplace && mode === 'exact' && (
@@ -564,7 +590,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
         ) : hasQuery && !loading && results.length === 0 && !bad ? (
           <div className="px-2 py-6 flex flex-col items-center gap-2 text-zinc-500 text-center animate-fade-in">
             <SearchIcon size={20} className="opacity-60" />
-            <p>{t('cpNoResults')}</p>
+            <p>{scopeOn ? t('srScopeNoMatch') : t('cpNoResults')}</p>
           </div>
         ) : hasQuery ? (
           <>

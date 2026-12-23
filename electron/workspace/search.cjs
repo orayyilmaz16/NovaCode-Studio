@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const { createGuards } = require('../security/paths.cjs');
 const { IGNORED, BINARY_EXT, SECRET } = require('./search-rules.cjs');
+const { makeScopeFilter } = require('./search-glob.cjs');
 
 const MAX_FILES = 20000;
 const MAX_FILE_SIZE = 1024 * 1024;
@@ -54,6 +55,13 @@ async function listFiles(root, signal, fresh = false) {
   return files;
 }
 
+// Dosya kapsamı (dahil/hariç glob): yalnız zaten çalışma klasörü içinden gelen listeyi süzer, yeni yol üretmez.
+function scopeFiles(root, files, include, exclude) {
+  const keep = makeScopeFilter(typeof include === 'string' ? include : '', typeof exclude === 'string' ? exclude : '');
+  if (!keep) return files;
+  return files.filter((f) => keep(path.relative(root, f).split(path.sep).join('/')));
+}
+
 // ReDoS koruması (ana süreç tek iş parçacığı): iç içe nicelik taşıyan desenler reddedilir, çok uzun satırlar regex'e verilmez
 // ve toplam çalışma süresi sınırlıdır. Tek bir `re.test` çağrısı yarıda kesilemez; bu yüzden sezgi + satır sınırı + zaman bütçesi birlikte kullanılır.
 const SEARCH_BUDGET_MS = 8000;
@@ -79,7 +87,7 @@ function buildRe(query, regex, caseSensitive, wholeWord, flags = '') {
   try { return new RegExp(src, (caseSensitive ? '' : 'i') + flags); } catch { return null; }
 }
 
-async function searchText(root, { query, regex = false, caseSensitive = false, wholeWord = false, maxResults = 300, signal }) {
+async function searchText(root, { query, regex = false, caseSensitive = false, wholeWord = false, maxResults = 300, include = '', exclude = '', signal }) {
   if (typeof query !== 'string' || !query || query.length > 300) return { results: [], truncated: false };
   const re = buildRe(query, regex, caseSensitive, wholeWord);
   if (!re) return { results: [], truncated: false, error: 'regex' };
@@ -108,7 +116,7 @@ async function searchText(root, { query, regex = false, caseSensitive = false, w
     }
     return hits;
   };
-  const files = await listFiles(root, signal, true);
+  const files = scopeFiles(root, await listFiles(root, signal, true), include, exclude);
   for (let i = 0; i < files.length && !truncated; i += PARALLEL) {
     if (signal && signal.aborted) return { results, truncated, cancelled: true };
     if (overBudget(budget)) break;
@@ -242,7 +250,7 @@ async function previewReplace(root, o, signal) {
   const p = replaceOpts(o);
   if (!p) return { results: [], truncated: false, error: 'invalid' };
   if (p.error) return { results: [], truncated: false, error: p.error };
-  const files = await listFiles(root, signal, true);
+  const files = scopeFiles(root, await listFiles(root, signal, true), o.include, o.exclude);
   const results = [];
   let truncated = false;
   const budget = newBudget();
@@ -355,7 +363,7 @@ function register({ getRoot, getSsh }) {
         if (opts.regex) return { results: [], truncated: false, error: 'remote-regex' };
         return await ssh.fs.searchText({ query: opts.query, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, signal: ac.signal });
       }
-      return await searchText(root, { query: opts.query, regex: !!opts.regex, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, maxResults: 300, signal: ac.signal });
+      return await searchText(root, { query: opts.query, regex: !!opts.regex, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, maxResults: 300, include: opts.include, exclude: opts.exclude, signal: ac.signal });
     } finally {
       if (active.get(id) === ac) active.delete(id);
     }
@@ -399,4 +407,4 @@ function register({ getRoot, getSsh }) {
   });
 }
 
-module.exports = { register, searchText, searchMulti, cleanTerms, previewReplace, applyReplace, listFiles, invalidateFileList, IGNORED };
+module.exports = { register, scopeFiles, searchText, searchMulti, cleanTerms, previewReplace, applyReplace, listFiles, invalidateFileList, IGNORED };

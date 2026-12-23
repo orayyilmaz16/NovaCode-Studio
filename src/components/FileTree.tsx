@@ -40,7 +40,8 @@ import { useSettingValue, useSettingsActions } from '../services/SettingsContext
 import { FileTypeIcon } from './FileTypeIcon';
 import { PopupMenu, type MenuItem } from './Menu';
 import { useProblems } from '../services/problems';
-import { getRecentFolders } from '../services/recentFolders';
+import { forgetRecentFolder, getRecentFolders } from '../services/recentFolders';
+import '../i18n/uiTextExplorerNav'; // son klasör yönetimi metinleri (gecikmeli sözlük)
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
@@ -1255,12 +1256,19 @@ ${t('expIgnoredTip')}` : item.path}
                 </div>
                 {recent.length > 0 && onOpenRecent && (
                   <div className="mt-5">
-                    <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-wide text-zinc-500 mb-1"><History size={12} />{t('expRecent')}</div>
+                    <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-wide text-zinc-500 mb-1">
+                      <History size={12} />{t('expRecent')}
+                      <span className="flex-1" />
+                      <button onClick={() => { void forgetRecentFolder(null); setRecent([]); }} title={t('expRecentClear')} aria-label={t('expRecentClear')} className="shrink-0 size-5 inline-flex items-center justify-center rounded text-zinc-500 hover:text-zinc-100 hover:bg-nv-hover motion-press"><X size={12} /></button>
+                    </div>
                     {recent.map((r) => (
-                      <button key={r.path} onClick={() => onOpenRecent(r.path)} title={r.path} className="w-full flex flex-col items-start px-2 py-1 rounded hover:bg-nv-hover text-start transition-colors min-w-0">
-                        <span className="text-[12.5px] text-zinc-200 truncate w-full">{r.name}</span>
-                        <span className="text-[10.5px] text-zinc-500 truncate w-full">{r.path}</span>
-                      </button>
+                      <div key={r.path} className="group flex items-center rounded hover:bg-nv-hover transition-colors min-w-0">
+                        <button onClick={() => onOpenRecent(r.path)} title={r.path} className="flex-1 flex flex-col items-start px-2 py-1 text-start min-w-0">
+                          <span className="text-[12.5px] text-zinc-200 truncate w-full">{r.name}</span>
+                          <span className="text-[10.5px] text-zinc-500 truncate w-full">{r.path}</span>
+                        </button>
+                        <button onClick={() => { void forgetRecentFolder(r.path); setRecent((l) => l.filter((x) => x.path !== r.path)); }} title={t('expRecentRemove')} aria-label={`${t('expRecentRemove')}: ${r.name}`} className="shrink-0 me-1 size-5 inline-flex items-center justify-center rounded text-zinc-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-zinc-100 motion-press"><X size={12} /></button>
+                      </div>
                     ))}
                   </div>
                 )}

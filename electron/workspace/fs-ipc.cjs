@@ -255,7 +255,10 @@ function create(ctx) {
   }
 
   async function pushRecent(folderPath) {
-    const list = [folderPath, ...(await readRecent()).filter((p) => p !== folderPath)].slice(0, RECENT_MAX);
+    await saveRecent([folderPath, ...(await readRecent()).filter((p) => p !== folderPath)].slice(0, RECENT_MAX));
+  }
+
+  async function saveRecent(list) {
     recentRaw = { at: Date.now(), list };
     recentView = null;
     try {
@@ -313,6 +316,14 @@ function create(ctx) {
       })().finally(() => { recentViewInflight = null; });
     }
     return recentViewInflight;
+  });
+
+  // Son klasörler listesini yönetme: yalnız listeden çıkarır (diskteki klasöre dokunmaz). `null` = tümünü temizle.
+  ipcMain.handle('workspace:recent-forget', async (_event, folderPath) => {
+    if (folderPath === null) { await saveRecent([]); return { success: true }; }
+    if (typeof folderPath !== 'string' || folderPath.length > 4096) return { success: false };
+    await saveRecent((await readRecent()).filter((p) => p !== folderPath));
+    return { success: true };
   });
 
   // Yalnız daha önce diyalogla seçilmiş (son klasörler listesindeki) yollar açılır: rastgele yol açılamaz.

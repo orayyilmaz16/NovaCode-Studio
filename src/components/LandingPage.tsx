@@ -1,11 +1,12 @@
 import React from 'react';
-import { FilePlus, FileCode2, FolderOpen, Folder, GitBranch, Sparkles, SquareTerminal, ChevronRight, Server } from 'lucide-react';
+import { FilePlus, FileCode2, FolderOpen, Folder, GitBranch, Sparkles, SquareTerminal, ChevronRight, Server, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { SmartWelcome } from './SmartWelcome';
 import type { HabitAction } from '../services/habits';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextRemote'; // uzak sunucu metinleri
+import '../i18n/uiTextExplorerNav'; // son klasör yönetimi metinleri
 
 interface LandingPageProps {
   onNewFile: () => void;
@@ -17,6 +18,8 @@ interface LandingPageProps {
   onOpenTerminal: () => void;
   onOpenRecent: (path: string) => void;
   recentFolders: { path: string; name: string }[];
+  /** Son klasörler listesinden çıkar (null = tümünü temizle); yalnız cihazdaki kayıt silinir. */
+  onForgetRecent?: (path: string | null) => void;
   /** Açık bir çalışma klasörü var mı (klasör gerektiren öneriler yalnız o zaman çıkar). */
   hasFolder: boolean;
   githubLogin?: string | null;
@@ -70,6 +73,7 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
   onOpenTerminal,
   onOpenRecent,
   recentFolders,
+  onForgetRecent,
   hasFolder,
   githubLogin,
   showOnStartup,
@@ -125,23 +129,30 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
             </section>
 
             <section aria-labelledby="wel-recent">
-              <h2 id="wel-recent" className="text-[16px] font-normal text-zinc-200 mb-3">
+              <h2 id="wel-recent" className="text-[16px] font-normal text-zinc-200 mb-3 flex items-center gap-2">
                 {t('welRecent')}
+                {onForgetRecent && recentFolders.length > 0 && (
+                  <button onClick={() => onForgetRecent(null)} title={t('expRecentClear')} aria-label={t('expRecentClear')} className="motion-press ms-auto size-6 inline-flex items-center justify-center rounded text-zinc-500 hover:text-zinc-100 hover:bg-nv-hover"><X size={13} /></button>
+                )}
               </h2>
               {recentFolders.length === 0 ? (
                 <p className="text-[13px] text-zinc-500">{t('welNoRecent')}</p>
               ) : (
                 recentFolders.map((f) => (
-                  <button
-                    key={f.path}
-                    onClick={() => onOpenRecent(f.path)}
-                    title={f.path}
-                    className="group motion-press flex items-baseline gap-3 h-8 px-2 -mx-2 rounded-md text-[13px] hover:bg-nv-hover w-full text-start"
-                  >
-                    <Folder size={14} className="self-center shrink-0 text-zinc-500" />
-                    <span className="text-indigo-300 group-hover:text-indigo-200 shrink-0">{f.name}</span>
-                    <span className="text-zinc-500 text-[12px] truncate" dir="ltr">{f.path}</span>
-                  </button>
+                  <div key={f.path} className="group flex items-center h-8 px-2 -mx-2 rounded-md hover:bg-nv-hover">
+                    <button
+                      onClick={() => onOpenRecent(f.path)}
+                      title={f.path}
+                      className="motion-press flex-1 min-w-0 flex items-baseline gap-3 h-8 text-[13px] text-start"
+                    >
+                      <Folder size={14} className="self-center shrink-0 text-zinc-500" />
+                      <span className="text-indigo-300 group-hover:text-indigo-200 shrink-0">{f.name}</span>
+                      <span className="text-zinc-500 text-[12px] truncate" dir="ltr">{f.path}</span>
+                    </button>
+                    {onForgetRecent && (
+                      <button onClick={() => onForgetRecent(f.path)} title={t('expRecentRemove')} aria-label={`${t('expRecentRemove')}: ${f.name}`} className="motion-press shrink-0 size-6 inline-flex items-center justify-center rounded text-zinc-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-zinc-100"><X size={13} /></button>
+                    )}
+                  </div>
                 ))
               )}
             </section>

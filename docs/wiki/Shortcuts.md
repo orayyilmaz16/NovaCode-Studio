@@ -4,7 +4,7 @@ On macOS use `⌘` instead of `Ctrl`. All can be changed in Settings → Shortcu
 
 | Action | Shortcut |
 |---|---|
-| Open file | `Ctrl+P` |
+| Open file | `Ctrl+P` (`file:line` for a line) |
 | Command palette | `Ctrl+Shift+P` |
 | Go to line | `Ctrl+G` |
 | Snippet | `$` (in the palette) |
