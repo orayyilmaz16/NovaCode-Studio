@@ -23,6 +23,14 @@ const sessions = new Map(); // id -> { p, exited, buf, timer }
 const MAX_SESSIONS = 8;
 const ID_RE = /^[a-z0-9-]{1,40}$/;
 const MAX_WRITE = 1 << 20;
+const MAX_SAVE = 16 * 1024 * 1024;
+
+/** Kayıt penceresine önerilen ad: yalnız taban ad, güvenli karakterler, .txt/.log uzantısı (yol bileşeni asla geçmez). */
+function safeSaveName(name) {
+  const base = (typeof name === 'string' ? name : '').split(/[\\/]/).pop() || '';
+  const clean = base.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[.-]+/, '').slice(0, 80);
+  return /\.(txt|log)$/i.test(clean) ? clean : `${clean.replace(/\.+$/, '') || 'terminal'}.txt`;
+}
 
 let api = { getWindow: () => null, isValidPath: () => false };
 // Çıktı, oturumu başlatan pencereye gider (Ajan penceresi kendi terminalini açar); yoksa ana pencereye.
@@ -216,6 +224,21 @@ function register({ getWindow, isValidPath, ssh }) {
     return { success: true };
   });
 
+  // Terminal çıktısını düz metin olarak kaydet: kayıt penceresini ANA SÜREÇ açar, dosyayı yalnız kullanıcının seçtiği yola yazar (renderer dosya yazmaz).
+  // Girdi: yalnız metin (≤16 MB, NUL yok) ve önerilen ad (taban ad + güvenli karakter + .txt/.log). Metin saklanmaz, loga yazılmaz.
+  ipcMain.handle('pty:saveText', async (e, text, name) => {
+    if (typeof text !== 'string' || text.length === 0 || text.length > MAX_SAVE || text.includes('\0')) return { ok: false, error: 'invalid' };
+    try {
+      const { dialog, BrowserWindow } = require('electron');
+      const win = (BrowserWindow && BrowserWindow.fromWebContents && e && e.sender ? BrowserWindow.fromWebContents(e.sender) : null) || api.getWindow();
+      const pick = await dialog.showSaveDialog(win || undefined, { defaultPath: safeSaveName(name), filters: [{ name: 'Text', extensions: ['txt', 'log'] }] });
+      if (pick.canceled || !pick.filePath) return { ok: false, error: 'cancelled' };
+      const target = /\.(txt|log)$/i.test(pick.filePath) ? pick.filePath : pick.filePath + '.txt';
+      await fs.promises.writeFile(target, text, 'utf8');
+      return { ok: true, bytes: Buffer.byteLength(text, 'utf8') };
+    } catch { return { ok: false, error: 'write' }; }
+  });
+
   ipcMain.handle('pty:available', () => ({ available: !!loadLib(), gitBash: !!findGitBash() }));
   // Kurulu kabuk profilleri (yalnız kimlik + ad; dosya yolu renderer'a verilmez). `force`: önbelleği atla (menü açılırken)
   ipcMain.handle('pty:profiles', async (_e, force) => [
@@ -234,4 +257,4 @@ function stopAll() {
   sessions.clear();
 }
 
-module.exports = { register, stopAll, wslDistros };
+module.exports = { register, stopAll, safeSaveName, wslDistros };

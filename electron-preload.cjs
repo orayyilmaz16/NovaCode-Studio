@@ -92,6 +92,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     write: (id, data) => ipcRenderer.invoke('pty:write', id, data),
     resize: (id, cols, rows) => ipcRenderer.invoke('pty:resize', id, cols, rows),
     stop: (id) => ipcRenderer.invoke('pty:stop', id),
+    saveText: (text, name) => ipcRenderer.invoke('pty:saveText', String(text), String(name)),
     onData: (cb) => {
       const h = (_e, m) => cb(m);
       ipcRenderer.on('pty:data', h);

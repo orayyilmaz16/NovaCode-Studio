@@ -4,10 +4,10 @@
 - Gerçek PTY (xterm.js); PowerShell, CMD ve Git Bash, algılanan profiller, çoklu oturum.
 - `Ctrl+Tık` ile `yol:satır` ya da bağlantı açılır.
 - `Ctrl+F` terminal çıktısında arar: Enter sonraki, Shift+Enter önceki, Esc kapatır; büyük/küçük harf ve düzenli ifade seçenekleri var. Sarılmış uzun satırlar tek satır gibi aranır; sarma sınırını kesen eşleşmeler de bulunur.
-- Terminal başlığındaki **Terminali yan yana böl** düğmesi yeni bir terminali mevcut terminalin yanına açar (iki oturum yarı yarıya görünür; yazdığın, tıkladığın terminal etkindir). **Bölmeyi kaldır** ikisini tekrar tek görünüme alır; oturumlar sekmelerde kalır. Bölme yalnız gerçek (PTY) terminalde vardır.
+- `Ctrl+Tık` ile açılan `yol:satır` bağlantıları terminal genişliğinde bölünen (sarılmış) uzun yollarda da çalışır; geniş (Çince, Japonca, emoji) karakterlerden sonra gelen bağlantı, arama sonucu ve seçim doğru hücreye oturur.
+- Başlıktaki **Terminali böl** düğmesi menü açar: **Yan yana böl** ya da **Alt alta böl** yeni bir terminali mevcut terminalin yanına/altına açar. Bölmeye en çok 4 terminal eklenebilir (**Bölmeye terminal ekle**); **Yönü değiştir** yan yana ile alt alta arasında geçer, **Boyutları eşitle** payları eşitler, **Bölmeyi kaldır** hepsini tek görünüme alır (oturumlar sekmelerde kalır). Terminaller arasındaki **ayırıcıyı** fareyle sürükleyerek ya da odaklayıp ok tuşlarıyla (Shift = büyük adım) boyutlandırabilirsin; çift tık eşitler. Boyutlar yön ve terminal sayısı başına bu bilgisayarda hatırlanır. Yazdığın, tıkladığın terminal etkindir. Bölme yalnız gerçek (PTY) terminalde vardır.
 
-- `Ctrl+F` terminal çıktısında arar: Enter sonraki, Shift+Enter önceki, Esc kapatır; büyük/küçük harf ve düzenli ifade seçenekleri var. Satır sarmasında bölünen eşleşmeler bulunmaz.
-- Başlıktaki **indir** düğmesi çıktıyı düz metin dosyası olarak kaydeder (kaydetme penceresi açılır; çıktıda parola olabilir, paylaşmadan önce gözden geçir).
+- Başlıktaki **indir** düğmesi tüm çıktıyı, **Komut çıktısı** düğmesi yalnız **tek komutun** çıktısını (son komut ya da Ctrl+↑/↓ ile gittiğin komut) panoya kopyalar ya da düz metin dosyasına kaydeder. Kaydetme penceresini uygulamanın ana süreci açar; dosya yalnız senin seçtiğin yere yazılır. Çıktıda parola, anahtar ya da belirteç olabilir: böyle bir şey fark edilirse kısa bir uyarı görünür, paylaşmadan önce gözden geçir. Komut çıktısı yalnız gerçek (PTY) terminalde vardır.
 - İstersen klasik boru terminali seçilebilir.
 - PTY ağırlıklı olarak Windows'ta denenmiştir; macOS ve Linux'ta kapsamlı doğrulama yapılmamıştır.
 

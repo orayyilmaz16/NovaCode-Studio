@@ -113,7 +113,7 @@
 		{
 			"id": "ipc-8",
 			"type": "text",
-			"text": "## electron/terminal (11 kanal)\n\nÖnekler: `pty` 6 · `term` 3 · `ports` 2\n\nİzleyen aksiyonlar: [[terminal]]",
+			"text": "## electron/terminal (12 kanal)\n\nÖnekler: `pty` 7 · `term` 3 · `ports` 2\n\nİzleyen aksiyonlar: [[terminal]]",
 			"x": 660,
 			"y": 1624,
 			"width": 420,

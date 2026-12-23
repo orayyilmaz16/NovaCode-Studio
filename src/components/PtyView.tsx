@@ -5,11 +5,10 @@ import '@xterm/xterm/css/xterm.css';
 import { attachPty } from '../services/ptyBus';
 import { pickCommandLine } from '../services/terminalMenu';
 import { TerminalSearchBar } from './TerminalSearchBar';
-import { t } from '../i18n/uiText';
-import '../i18n/uiTextOpenItems';
-import { joinWrapped, logicalIndexOfRow, toBufferPos, type LogicalLine } from '../services/terminalSearch';
-import { bufferToText } from '../services/terminalExport';
-import type { FindMatch } from '../services/terminalSearch';
+import { logicalIndexOfRow, toBufferSpan, type LogicalLine, type FindMatch } from '../services/terminalSearch';
+import { bufferText, extractBlock, logicalAt, readLogical, type BufferLike } from '../services/terminalBuffer';
+import { findLinks, linkTouchesRow } from '../services/terminalLinks';
+import type { PaneRect } from '../services/terminalLayout';
 
 // Gerçek terminal görünümü (xterm.js). Gecikmeli yüklenir (ayrı paket parçası); oturumu Terminal.tsx başlatır, burası yalnız çizer ve girdiyi iletir.
 // Renkler uygulamanın --ansi-N değişkenlerinden okunur (koyu/açık tema uyumlu); sabit hex yok.
@@ -24,6 +23,11 @@ export interface PtyHandle {
   openSearch: () => void;
   /** Kaydırma tamponunun tamamı düz metin olarak (dışa aktarma için). */
   getText: () => string;
+  /**
+   * Tek komutun çıktısı (komut işaretçilerinden): 'last' son komut, 'view' görünümün üstündeki komut.
+   * İşaretçi yoksa null, çıktı boşsa ''. İstem + komut satırı dahil değildir.
+   */
+  getCommandOutput: (which: 'last' | 'view') => string | null;
 }
 
 const MAX_MARKS = 500;
@@ -32,8 +36,10 @@ interface Props {
   id: string;
   cwd: string;
   active: boolean;
-  /** Yan yana bölünmüş görünüm: 'start' sol/başta, 'end' sağ/sonda (yalnız görünürken); varsayılan tam alan. */
-  pane?: 'full' | 'start' | 'end';
+  /** Bölünmüş görünümde bu terminalin alanı (kapsayıcının yüzdesi); yoksa tam alan. */
+  rect?: PaneRect | null;
+  /** Bölünmüş görünümde ekran okuyucuya okunan bölme adı. */
+  label?: string;
   /** Görünür mü (varsayılan: active). Bölünmüş eşin odağı çalmadan görünmesi için active'ten ayrıdır. */
   shown?: boolean;
   /** Bu terminale tıklanınca/odaklanınca (bölünmüş görünümde etkin oturumu değiştirmek için). */
@@ -56,11 +62,7 @@ const themeFromCss = () => {
   };
 };
 
-// Çıktıdaki dosya yolları (yol:satır:sütun) ve adresler Ctrl+Tık ile açılır
-const FILE_RE = /((?:[A-Za-z]:)?[\w.\\/@~-]+\.[A-Za-z0-9]{1,8}):(\d+)(?::(\d+))?/g;
-const URL_RE = /https?:\/\/[^\s'")>\]]+/g;
-
-export const PtyView: React.FC<Props> = ({ id, cwd, active, pane = 'full', shown, onFocusPane, fontSize, lineHeight, cursor, scrollback, onReady }) => {
+export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, onFocusPane, fontSize, lineHeight, cursor, scrollback, onReady }) => {
   const visible = shown ?? active;
   const logical = useRef<LogicalLine[]>([]); // son aramanın mantıksal satırları (sonucu tampon konumuna çevirmek için)
   const focusRef = useRef(onFocusPane); focusRef.current = onFocusPane;
@@ -94,6 +96,7 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, pane = 'full', shown
     const detach = attachPty(id, (d) => x.write(d));
     // Komut işaretçileri: Enter'a basılan satır işaretlenir (Ctrl+↑/↓ ile komutlar arası gezinme). Kaydırma tamponundan düşenler atılır.
     const marks: { line: number; isDisposed: boolean }[] = [];
+    const markRows = () => marks.filter((m) => !m.isDisposed && m.line >= 0).map((m) => m.line);
     const scrollToCommand = (dir: 'prev' | 'next'): boolean => {
       for (let i = marks.length - 1; i >= 0; i--) if (marks[i].isDisposed) marks.splice(i, 1);
       const target = pickCommandLine(marks.map((m) => m.line), x.buffer.active.viewportY, dir);
@@ -123,21 +126,19 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, pane = 'full', shown
     void api.resize(id, x.cols, x.rows);
 
     // Ctrl+Tık: dosya yolu → editörde aç, adres → tarayıcı/önizleme
+    // Sarılmış (birden çok satıra bölünen) yollar da bağlantıdır: arama mantıksal satır üzerinde, konumlar hücre bazlıdır (geniş karakterlerden sonra kaymaz)
     const link = x.registerLinkProvider({
       provideLinks(y, cb) {
-        const text = x.buffer.active.getLine(y - 1)?.translateToString(true) ?? '';
-        const out: { range: { start: { x: number; y: number }; end: { x: number; y: number } }; text: string; activate: (e: MouseEvent) => void }[] = [];
-        for (const m of text.matchAll(URL_RE)) {
-          out.push({ range: { start: { x: m.index! + 1, y }, end: { x: m.index! + m[0].length, y } }, text: m[0], activate: (e) => { if (e.ctrlKey || e.metaKey) window.open(m[0]); } });
-        }
-        for (const m of text.matchAll(FILE_RE)) {
-          if (/^https?:/i.test(m[1])) continue;
-          out.push({
-            range: { start: { x: m.index! + 1, y }, end: { x: m.index! + m[0].length, y } }, text: m[0],
-            activate: (e) => { if (e.ctrlKey || e.metaKey) window.dispatchEvent(new CustomEvent('nova:open-file', { detail: { path: m[1], line: Number(m[2]), cwd: cwdRef.current } })); }
-          });
-        }
-        cb(out);
+        const l = logicalAt(x.buffer.active as unknown as BufferLike, y - 1);
+        if (!l) { cb(undefined); return; }
+        cb(findLinks(l).filter((k) => linkTouchesRow(k, y)).map((k) => ({
+          range: { start: k.start, end: k.end }, text: k.text,
+          activate: (e: MouseEvent) => {
+            if (!(e.ctrlKey || e.metaKey)) return;
+            if (k.kind === 'url') window.open(k.text);
+            else window.dispatchEvent(new CustomEvent('nova:open-file', { detail: { path: k.path, line: k.line, cwd: cwdRef.current } }));
+          }
+        })));
       }
     });
 
@@ -147,7 +148,12 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, pane = 'full', shown
     const mo = new MutationObserver(() => { x.options.theme = themeFromCss(); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
 
-    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true), getText: () => { const b = x.buffer.active; const ls = []; for (let i = 0; i < b.length; i++) { const l = b.getLine(i); ls.push({ text: l?.translateToString(!b.getLine(i + 1)?.isWrapped) ?? '', wrapped: !!l?.isWrapped }); } return bufferToText(ls); } });
+    const buf = () => x.buffer.active as unknown as BufferLike;
+    const getCommandOutput = (which: 'last' | 'view'): string | null => {
+      const b = x.buffer.active;
+      return extractBlock(readLogical(buf()), markRows(), { which, viewportY: b.viewportY, cursorRow: b.baseY + b.cursorY });
+    };
+    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true), getText: () => bufferText(buf()), getCommandOutput });
     return () => {
       onReady?.(id, null);
       x.textarea?.removeEventListener('focus', onFocusIn);
@@ -179,9 +185,7 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, pane = 'full', shown
   // Sarılmış satırlar tek mantıksal satırda aranır (sınırı kesen eşleşme kaçmaz); sonuç tampon satır/sütununa geri çevrilir.
   const collect = useCallback(() => {
     const b = term.current?.buffer.active;
-    const rows: { text: string; wrapped: boolean }[] = [];
-    if (b) for (let i = 0; i < b.length; i++) { const ln = b.getLine(i); rows.push({ text: ln?.translateToString(false) ?? '', wrapped: !!ln?.isWrapped }); }
-    logical.current = joinWrapped(rows);
+    logical.current = b ? readLogical(b as unknown as BufferLike) : [];
     return { lines: logical.current.map((l) => l.text), top: logicalIndexOfRow(logical.current, b?.viewportY ?? 0) };
   }, []);
   const reveal = useCallback((m: FindMatch | null) => {
@@ -189,18 +193,24 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, pane = 'full', shown
     if (!x) return;
     const l = m ? logical.current[m.line] : null;
     if (!m || !l) { x.clearSelection(); return; }
-    const pos = toBufferPos(l, m.col);
-    x.select(pos.col, pos.row, m.len); // uzunluk hücre sayısıdır; sonraki satıra taşan seçim xterm'de sarılmış satırda sürer
+    const pos = toBufferSpan(l, m.col, m.len, x.cols); // geniş karakterlerde hücre bazlı başlangıç ve uzunluk
+    x.select(pos.col, pos.row, pos.length);
     const top = x.buffer.active.viewportY;
     if (pos.row < top || pos.row >= top + x.rows) x.scrollToLine(Math.max(0, pos.row - Math.floor(x.rows / 2)));
   }, []);
   const closeSearch = useCallback(() => { setSearchOpen(false); term.current?.clearSelection(); term.current?.focus(); }, []);
 
+  // Bölünmüşse kapsayıcının yüzdesiyle konumlanır (mantıksal başlangıç: RTL'de ilk bölme sağdadır); arama çubuğu kendi bölmesinin içindedir.
+  const style: React.CSSProperties | undefined = rect ? { insetInlineStart: `${rect.x}%`, top: `${rect.y}%`, width: `${rect.w}%`, height: `${rect.h}%` } : undefined;
   return (
-    <>
-      <div ref={host} dir="ltr" {...(visible && pane !== 'full' ? { role: 'group', 'aria-label': t(pane === 'start' ? 'oiPaneA' : 'oiPaneB') } : {})} className={`${!visible ? 'hidden' : pane === 'full' ? 'absolute inset-0 animate-editor-in' : `absolute inset-y-0 w-1/2 animate-editor-in ${pane === 'start' ? 'start-0 border-e border-nv-border' : 'end-0'}`} px-2 py-1`} data-pty="" />
-      {visible && searchOpen && <TerminalSearchBar collect={collect} reveal={reveal} onClose={closeSearch} anchor={pane === 'start' ? 'mid' : 'end'} />}
-    </>
+    <div
+      {...(visible && rect ? { role: 'group', 'aria-label': label } : {})}
+      className={`${!visible ? 'hidden' : rect ? 'absolute' : 'absolute inset-0'} animate-editor-in`}
+      style={style}
+    >
+      <div ref={host} dir="ltr" className="absolute inset-0 px-2 py-1" data-pty="" />
+      {visible && searchOpen && <TerminalSearchBar collect={collect} reveal={reveal} onClose={closeSearch} anchor="end" />}
+    </div>
   );
 };
 
