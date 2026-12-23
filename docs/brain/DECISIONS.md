@@ -14,15 +14,18 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[testing]] (2): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
 - [[brain-maintenance]] (1): [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]]
 - [[devcontainer]] (1): [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]]
+- [[extensions]] (1): [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yal…]]
 - [[i18n]] (1): [[DECISIONS#23.12.2026 — i18n dil başına parçalama derleme zamanı dönüştürücüsü, kaynak biçimi aynı|23.12.2026 — i18n dil başına parçalama: derleme…]]
 - [[mcp]] (1): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]]
 - [[performance]] (1): [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
-- [[settings]] (1): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]]
-- [[templates]] (1): [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]]
+- [[preview]] (1): [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yal…]]
 <!-- vault:topics:end -->
 
 ## 23.12.2026 — i18n dil başına parçalama: derleme zamanı dönüştürücüsü, kaynak biçimi aynı
 15.12.2026'daki erteleme kararı geri alındı. Sözlük biçimi (anahtar → 8 dilli nesne), `t()` imzası ve 500+ çağrı yeri değişmedi; bunun yerine Vite eklentisi (`scripts/vite-i18n-split.mjs`) derlemede her sözlükte yalnız tr'yi bırakıp 7 dili dil başına sanal parçalara ayırır; `t()` senkron kalır, açılışta etkin dilin paketi ilk çizimden önce iner, dil değişince tembel iner ve bağlam değeriyle yeniden çizim tetiklenir. Seçenekler: (a) kaynağı dil başına dosyalara bölmek (reddedildi: tip, `brain.mjs`, `i18n.test`, 8 dil birlikte düzenleme akışı bozulurdu), (b) regex ile ayıklama (reddedildi: yanlış ayıklama riski), (c) AST dönüşümü + eşdeğerlik testi (seçildi). TypeScript 7 yerel sürümün JS API'si olmadığından Vite'ın oxc `parseSync`'i kullanıldı (yeni bağımlılık yok). Kanıt: `i18n-split.test.cjs` 2452 anahtar x 8 dil = 19.616 değerde birebir eşdeğerlik. Geri alma: `NOVA_I18N_SPLIT=0`. Ayrıntı: [[i18n]], ölçüm: [[performance]]. KVKK: kişisel veri yok, yeni dış istek yok (parçalar aynı kökenden).
+
+## 23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi
+Kurucu "yap" dedi ama güvenlik gevşetilmez. Mevcut CSP (`script-src 'self'`, kısıtlı `frame-src`, `connect-src` ws/wss açık) altında aynı kökenli Worker (`import('https://…')` ile sızıntı) ve `srcdoc` iframe (CSP devralır) güvenli değil; doğru çözüm başlık CSP'li `nova-ext:` protokolü + `sandbox` iframe + Worker, bu da ana süreç değişikliği ve gerçek Electron doğrulaması ister (bu turda Electron/dev/smoke çalıştırılamadı). Kararlar: (1) tasarım notu `details/eklenti-api-tasarimi.md`; (2) yalnız saf `src/services/extSandboxPolicy.ts` + `ext-sandbox.test.cjs` (manifest/ileti şeması, varsayılan-yok izin, boyut/derinlik sınırı, prototype saldırıları); (3) ayar, IPC, CSP değişikliği, kod yükleme YOK; (4) Open VSX VSIX'lerine dokunulmadı. Sonraki dilim kontrol listesi tasarım notunun §10'unda. Geri alma: dosyaları silmek yeter, hiçbir yere bağlı değil.
 
 ## 23.12.2026 — Beta (ön sürüm) kanalı: `vX.Y.Z-beta.N` ayrı hat, kararlı hat bozulmaz
 Uygulamada Güncelleme kanalı (kararlı/beta) vardı ama sürüm hattı yalnız `vX.Y.Z` etiketlerini tanıdığı için beta yayınlanamıyordu. Karar: beta **ayrı kanal**. `release.mjs --channel beta` yalnız `package.json`+lock ve `release-notes/vX.Y.Z-beta.N.md` yazar; CHANGELOG parçaları, VERSIONS, CLAUDE/AGENT/README/SECURITY sürüm blokları kararlı kalır. Kararlı akış (`tag`, "son etiket", MINOR/PATCH, `history`, `dep-changelog`, `backfill-desktop`) beta etiketlerini görmez; kararlı `tag` ön sürümü etiketlemez. Beta yalnız `beta/*` dalından, elle çalışan `release-beta.yml` ile (varsayılan kuru koşu, main reddedilir) etiketlenir; `ci-cd.yml` Release'i `prerelease` + `make_latest: false` çıkarır, `beta*.yml` yüklenir. Neden: yanlış beta mantığı kararlı yayını kırabilirdi; otomatik (cron/push) beta yerine insan onaylı elle tetikleme seçildi. Sonuç: hiçbir şey yayınlanmadı/etiketlenmedi; ilk beta için kurucu onayı gerekir. Ayrıntı: [[versioning]].
@@ -128,13 +131,8 @@ Bkz: [[actions/audit|audit]] · [[actions/templates|templates]] · [[actions/age
 
 Bkz: [[actions/explorer|explorer]] · [[actions/audit|audit]] · test: `panel-layout.test.cjs`
 
-## 18.12.2026 — Dosya oluşturma/silme servisi, Electron 45.8.2
-- App.tsx'ten disk yolu `fileOps.ts`'e çıkarıldı (önce davranış testi yazıldı, sonra taşındı); paneller ve mock yolu bilinçli olarak App.tsx'te. Electron 45.8.2 yaması alındı; TypeScript 7.1 ve node-pty 1.2 beta bilinçli atlandı (büyük/beta).
-
-Bkz: [[actions/explorer|explorer]] · test: `file-ops.test.cjs`
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (128) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (129) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

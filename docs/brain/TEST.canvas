@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**45** aksiyon, **172** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **12**.",
+			"text": "## Kural → test bağı\n\n**45** aksiyon, **173** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **45/45**. Birden çok aksiyonun paylaştığı test: **13**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -183,7 +183,7 @@
 		{
 			"id": "t-extensions",
 			"type": "text",
-			"text": "## extensions (1 test)\n\n[[extensions]]\n\n`extensions`",
+			"text": "## extensions (2 test)\n\n[[extensions]]\n\n`extensions` · `ext-sandbox`",
 			"x": 520,
 			"y": 2588,
 			"width": 440,
@@ -383,7 +383,7 @@
 		{
 			"id": "t-security-kvkk",
 			"type": "text",
-			"text": "## security-kvkk (15 test)\n\n[[security-kvkk]]\n\n`data-flow-summary` · `external-url` · `electron-hardening` · `ipc-guard` · `ipc-contract` · `netguard` · +9",
+			"text": "## security-kvkk (16 test)\n\n[[security-kvkk]]\n\n`ext-sandbox` · `data-flow-summary` · `external-url` · `electron-hardening` · `ipc-guard` · `ipc-contract` · +10",
 			"x": 1560,
 			"y": 212,
 			"width": 440,

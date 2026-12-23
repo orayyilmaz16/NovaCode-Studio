@@ -283,6 +283,7 @@
 | `src/services/environments.ts` | 63 |
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
+| `src/services/extSandboxPolicy.ts` | 172 |
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/fileHistoryBridge.ts` | 20 |
 | `src/services/fileOps.ts` | 84 |
@@ -524,6 +525,7 @@
 | `scripts/tests/environments.test.cjs` | 101 |
 | `scripts/tests/error-loop.test.cjs` | 46 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
+| `scripts/tests/ext-sandbox.test.cjs` | 111 |
 | `scripts/tests/extensions.test.cjs` | 86 |
 | `scripts/tests/external-url.test.cjs` | 15 |
 | `scripts/tests/file-ops.test.cjs` | 71 |
@@ -943,6 +945,7 @@
 | [[ai-karar-tek-saglayici]] | `docs/brain/details/ai-karar-tek-saglayici.md` | AI asistanı: tek sağlayıcı, tek model kararının gerekçesi ve sonuçları |
 | [[ai-saglayici-ve-secici]] | `docs/brain/details/ai-saglayici-ve-secici.md` | AI sağlayıcıları ve modeller, Ollama kurulumu, / ve @ seçici, commit mesajı üretimi ve denetim düzeltmeleri ayrıntıları |
 | [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |
+| [[eklenti-api-tasarimi]] | `docs/brain/details/eklenti-api-tasarimi.md` | Kod çalıştıran eklenti API'sinin güvenli tasarımı (23.12.2026): tehdit modeli, KVKK, izin modeli, yalıtım ortamı seçimi, sınırlar, kapatma anahtarı; yalnız saf politika katmanı yazıldı, çalıştırma ortamı bilerek ertelendi |
 | [[elle-test-rehberi]] | `docs/brain/details/elle-test-rehberi.md` | Otomatik testin göremediği şeyler için adım adım elle deneme rehberi (gerçek pencere, gerçek SSH, Release); her madde "ne görmeliyim" ile biter |
 | [[explorer-gecmis]] | `docs/brain/details/explorer-gecmis.md` | Gezgin geçmiş bölümleri (17.11–22.12.2026): denetim düzeltmeleri, Akıllı Gezgin, dosya işlemleri kancaları, Kopyala/Kes/Yapıştır, Geri al |
 | [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |

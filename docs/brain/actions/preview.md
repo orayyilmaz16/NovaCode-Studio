@@ -41,7 +41,7 @@ Markdown önizlemesinden "HTML olarak dışa aktar" gerçek Electron'da (yalıt�
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `md-export.test.cjs`, `preview-csp.test.cjs`
 - **İzlediği kod:** `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **İlgili kararlar (tahmini):** [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]] · [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
 - **Son sürümler (tahmini):** [[v1.33.2]] · [[v1.23.0]] · [[v1.17.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

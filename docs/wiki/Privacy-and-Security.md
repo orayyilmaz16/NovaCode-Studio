@@ -54,4 +54,7 @@ The "Tunnel" row opens a port of your connected SSH server on this computer, bou
 - The agent board keeps no prompts or file content; only a label, status and relative file paths, in memory. The optional **History** is off by default: if you turn it on, the title, status, duration and file paths of finished agents are kept only on this computer for 30 days (at most 100 records); turning it off or **Delete history** removes them.
 
 
+## Extensions and running code
+Extensions installed from Open VSX contribute only a **color theme**; no extension code runs inside NovaCode. A secure design for code-running extensions has been prepared (no permissions by default, no network, trusted folders only, user consent, off by default), but it is **not implemented yet** and will not be enabled before it is verified in the real app.
+
 > **Update channel:** Settings → About → Update channel (Stable by default). Beta also offers GitHub pre-releases; checking sends only your IP and app version to github.com, same as before.
