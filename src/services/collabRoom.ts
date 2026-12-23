@@ -90,6 +90,18 @@ export const collabColorIndex = (clientId: number, c?: unknown): number => {
   const n = typeof c === 'number' && Number.isInteger(c) ? c : clientId;
   return ((n % COLLAB_COLORS.length) + COLLAB_COLORS.length) % COLLAB_COLORS.length;
 };
+export interface CollabPeer { id: number; name: string; color: string }
+/** Odadaki diğer katılımcılar (kendisi hariç): ad aynı doğrulamadan geçer (geçersizse misafir), renk imleç rengiyle aynı. En çok 50. */
+export function collabPeers(states: Map<number, unknown>, selfId: number, guest: string): CollabPeer[] {
+  const g = guest.replace(/["\\\n]/g, '').slice(0, 20) || 'Guest';
+  const out: CollabPeer[] = [];
+  states.forEach((st, id) => {
+    if (id === selfId || out.length >= 50) return;
+    const u = (st as { user?: { name?: unknown; c?: unknown } } | null)?.user;
+    out.push({ id, name: typeof u?.name === 'string' && NAME_OK.test(u.name) ? u.name : g, color: COLLAB_COLORS[collabColorIndex(id, u?.c)] });
+  });
+  return out.sort((a, b) => a.name.localeCompare(b.name) || a.id - b.id);
+}
 export function collabCursorCss(states: Map<number, unknown>, selfId: number, guest: string): string {
   const g = guest.replace(/["\\\n]/g, '').slice(0, 20) || 'Guest';
   let css = '';

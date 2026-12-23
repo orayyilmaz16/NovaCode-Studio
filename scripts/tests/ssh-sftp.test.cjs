@@ -229,6 +229,21 @@ const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
   ok((await require_fs().renameItem(R('/home/u/proj/src/yeni2.txt'), R('/home/u/proj/a.txt'))).error === 'Aynı adlı bir öğe zaten var.', 'üzerine yazma reddedilir');
   ok((await require_fs().renameItem(R('/home/u/proj/src'), R('/home/u/proj/src/alt'))).success === false, 'klasör kendi içine taşınamaz');
   ok((await require_fs().renameItem(R('/home/u/proj/a.txt'), '/tmp/yerel')).success === false, 'karışık yerel/uzak hedef reddedilir');
+  // 10b) uzakta kopyala ve özellikler
+  file('/home/u/proj/src/kopya-kaynak.txt', 'icerik'); dir('/home/u/proj/kk'); file('/home/u/proj/kk/i.txt', 'ic');
+  const cp1 = await require_fs().copyItem(R('/home/u/proj/src/kopya-kaynak.txt'), R('/home/u/proj/kopya-hedef.txt'));
+  ok(cp1.success && M.get('/home/u/proj/kopya-hedef.txt').data.toString() === 'icerik' && M.has('/home/u/proj/src/kopya-kaynak.txt'), 'uzak kopya: dosya kopyalanır, kaynak yerinde kalır ' + JSON.stringify(cp1));
+  const cp2 = await require_fs().copyItem(R('/home/u/proj/kk'), R('/home/u/proj/kk2'));
+  ok(cp2.success && M.get('/home/u/proj/kk2/i.txt').data.toString() === 'ic', 'uzak kopya: klasör içeriğiyle kopyalanır ' + JSON.stringify(cp2));
+  ok((await require_fs().copyItem(R('/home/u/proj/kk'), R('/home/u/proj/kopya-hedef.txt'))).error === 'Aynı adlı bir öğe zaten var.', 'uzak kopya: var olan ezilmez');
+  ok((await require_fs().copyItem(R('/home/u/proj/kk'), R('/home/u/proj/kk/alt'))).success === false, 'uzak kopya: klasör kendi içine kopyalanamaz');
+  ok((await require_fs().copyItem(R('/home/u/proj/escape'), R('/home/u/proj/escape-kopya'))).success === false && !M.has('/home/u/proj/escape-kopya'), 'uzak kopya: sembolik bağ kopyalanmaz');
+  ok((await require_fs().copyItem(R('/home/u/proj/a.txt'), '/tmp/yerel')).success === false, 'uzak kopya: karışık yerel/uzak hedef reddedilir');
+  const stI = await require_fs().statItem(R('/home/u/proj/kk'));
+  ok(stI.success && stI.isDir === true && stI.entries === 1, 'uzak özellikler: klasör ve öğe sayısı ' + JSON.stringify(stI));
+  const stF = await require_fs().statItem(R('/home/u/proj/kopya-hedef.txt'));
+  ok(stF.success && stF.isDir === false && stF.size === 6, 'uzak özellikler: dosya boyutu');
+  ok((await require_fs().statItem(R('/etc/passwd'))).success === false, 'uzak özellikler: kök dışı reddedilir');
   const del1 = await require_fs().deleteItem(R('/home/u/proj/x'));
   ok(del1.success === false && del1.trashFailed === true && M.has('/home/u/proj/x/y/z'), 'çöp kutusu yok: kalıcı silme onayı istenir, silinmez');
   const del2 = await require_fs().deleteItem(R('/home/u/proj/x'), { permanent: true });

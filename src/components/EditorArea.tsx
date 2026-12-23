@@ -285,6 +285,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
   }, [activeFileId, openFiles.length]);
   const [collabStatus, setCollabStatus] = useState<'off' | 'connecting' | 'synced' | 'error' | 'auth' | 'denied' | 'offline'>('off');
   const [collabRetry, setCollabRetry] = useState(0);
+  const [collabPeerList, setCollabPeerList] = useState<{ id: number; name: string; color: string }[]>([]); // odadaki diğer katılımcılar (yalnız GitHub kullanıcı adı ve renk)
   const activeFile = openFiles.find((f) => f.id === activeFileId);
 
   // Açık her dosyanın modeli sekme değiştirince yaşar (Sorunlar sayacı tüm açık dosyaları görsün, geri al geçmişi korunsun);
@@ -508,7 +509,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       cursorStyle.dataset.collabCursors = '1';
       document.head.appendChild(cursorStyle);
       const guest = t('edCollabGuest');
-      const paintCursors = () => { cursorStyle.textContent = room.collabCursorCss(provider.awareness.getStates(), doc.clientID, guest); };
+      const paintCursors = () => { cursorStyle.textContent = room.collabCursorCss(provider.awareness.getStates(), doc.clientID, guest); setCollabPeerList(room.collabPeers(provider.awareness.getStates(), doc.clientID, guest)); };
       provider.awareness.on('change', paintCursors);
       paintCursors();
 
@@ -526,6 +527,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       provider.on('connection-error', onConnErr);
 
       cleanup = () => {
+        setCollabPeerList([]);
         provider.off('status', onStatus);
         provider.off('sync', onSync);
         provider.off('connection-error', onConnErr);
@@ -657,7 +659,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               const tone = collabStatus === 'synced' ? 'text-emerald-300 bg-emerald-500/10' : collabStatus === 'auth' ? 'text-amber-300 bg-amber-500/10 hover:bg-amber-500/20' : collabStatus === 'error' || collabStatus === 'denied' ? 'text-rose-300 bg-rose-500/10 hover:bg-rose-500/20' : 'text-zinc-400 bg-zinc-800';
               return (
                 <span
-                  title={action ? (collabStatus === 'auth' ? t('edCollabAuth') : t('edCollabRetry')) : t('edCollabTitle')}
+                  title={(action ? (collabStatus === 'auth' ? t('edCollabAuth') : t('edCollabRetry')) : t('edCollabTitle')) + (collabStatus === 'synced' && collabPeerList.length ? '\n' + t('edCollabPeers').replace('{n}', String(collabPeerList.length)) + ': ' + collabPeerList.map((p) => p.name).join(', ') : '')}
                   role={action ? 'button' : undefined}
                   tabIndex={action ? 0 : undefined}
                   onClick={action}
@@ -666,6 +668,12 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                 >
                   <Users size={11} />
                   <span className="hidden @lg:inline whitespace-nowrap">{label}</span>
+                  {collabStatus === 'synced' && collabPeerList.length > 0 && (
+                    <span className="flex items-center gap-0.5" aria-label={t('edCollabPeers').replace('{n}', String(collabPeerList.length))}>
+                      {collabPeerList.slice(0, 4).map((p) => <span key={p.id} className="w-1.5 h-1.5 rounded-full" style={{ background: p.color }} />)}
+                      <span className="tabular-nums">{collabPeerList.length}</span>
+                    </span>
+                  )}
                 </span>
               );
             })()}

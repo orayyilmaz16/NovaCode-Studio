@@ -437,6 +437,9 @@ export const SCM_TEXT = {
   cpBookmarksNone: {
     tr: "Yer imi yok. Satıra Ctrl+Alt+K ile ekle.", en: "No bookmarks. Add one to a line with Ctrl+Alt+K.", de: "Keine Lesezeichen. Mit Strg+Alt+K zu einer Zeile hinzufügen.", ru: "Закладок нет. Добавьте на строку через Ctrl+Alt+K.", ar: "لا توجد إشارات. أضف واحدة إلى سطر بـ Ctrl+Alt+K.", es: "Sin marcadores. Añade uno a una línea con Ctrl+Alt+K.", fr: "Aucun signet. Ajoutez-en un à une ligne avec Ctrl+Alt+K.", az: "Əlfəcin yoxdur. Sətrə Ctrl+Alt+K ilə əlavə et.",
   },
+  edCollabPeers: {
+    tr: "Odada {n} kişi daha", en: "{n} more in the room", de: "{n} weitere im Raum", ru: "Ещё {n} в комнате", ar: "{n} آخرون في الغرفة", es: "{n} más en la sala", fr: "{n} autres dans la salle", az: "Otaqda daha {n} nəfər",
+  },
   scmSelected: {
     tr: "({n} seçili)", en: "({n} selected)", de: "({n} ausgewählt)", ru: "(выбрано {n})", ar: "({n} محدد)", es: "({n} seleccionados)", fr: "({n} sélectionnés)", az: "({n} seçilib)",
   },

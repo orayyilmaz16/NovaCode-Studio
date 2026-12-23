@@ -1,0 +1,1 @@
+- 23.12.2026: ssh.cjs copyItem/statItem, fs:copyItem/statItem/statMany uzak yönlendirme, uzak kopya Geri al'a yazılmaz. ssh-sftp.test.cjs 9 yeni denetim. Açık: yok. <!-- alan: remote-ssh -->

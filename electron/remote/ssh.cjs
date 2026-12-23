@@ -32,6 +32,8 @@ const TREE_DEPTH = 3;       // uzak ağda gecikme var: yerel taramadan sığ
 const TREE_BUDGET = 1500;
 const TREE_CONCURRENCY = 6;
 const DELETE_MAX_ENTRIES = 20000;
+const COPY_MAX_ENTRIES = 2000;
+const COPY_MAX_BYTES = 200 * 1024 * 1024;
 
 const S_IFMT = 0o170000;
 const S_IFDIR = 0o040000;
@@ -331,6 +333,43 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
         };
         await rm(rp);
         return { success: true, trashed: false };
+      } catch (e) { return fail(e); }
+    },
+    // Uzakta kopyala: aynı sunucu ve etkin kök içinde; sembolik bağ kopyalanmaz, var olan ezilmez, öğe sayısı ve boyut sınırlı.
+    async copyItem(a, b) {
+      try {
+        const x = await authorize(a, { allowRoot: false, followLast: false });
+        const y = await authorize(b, { allowRoot: false, followLast: false });
+        if (x.c !== y.c) return { success: false, error: 'outside' };
+        if (y.path === x.path || y.path.toLowerCase().startsWith(x.path.toLowerCase() + '/')) return { success: false, error: 'Klasör kendi içine kopyalanamaz.' };
+        try { await call(y.c.sftp, 'stat', y.path); return { success: false, error: 'Aynı adlı bir öğe zaten var.' }; } catch { /* yok: sorun değil */ }
+        const budget = { entries: COPY_MAX_ENTRIES, bytes: COPY_MAX_BYTES };
+        const sftp = x.c.sftp;
+        const cp = async (from, to) => {
+          if (budget.entries-- <= 0) throw Object.assign(new Error('too-many'), { sshCode: 'too-many' });
+          const st = await call(sftp, 'lstat', from);
+          if ((st.mode & S_IFMT) === S_IFLNK) throw Object.assign(new Error('symlink'), { sshCode: 'symlink' });
+          if ((st.mode & S_IFMT) === S_IFDIR) {
+            await call(sftp, 'mkdir', to);
+            for (const e of await call(sftp, 'readdir', from)) if (e.filename !== '.' && e.filename !== '..') await cp(from + '/' + e.filename, to + '/' + e.filename);
+          } else {
+            budget.bytes -= st.size;
+            if (budget.bytes < 0) throw Object.assign(new Error('too-big'), { sshCode: 'too-big' });
+            await call(sftp, 'writeFile', to, await call(sftp, 'readFile', from), { mode: st.mode & 0o777, flag: 'wx' });
+          }
+        };
+        await cp(x.path, y.path);
+        return { success: true };
+      } catch (e) { return fail(e); }
+    },
+    async statItem(p) {
+      try {
+        const { c, path: rp } = await authorize(p, { allowRoot: false, followLast: false });
+        const st = await call(c.sftp, 'lstat', rp);
+        const isDir = (st.mode & S_IFMT) === S_IFDIR;
+        const out = { success: true, isDir, isLink: (st.mode & S_IFMT) === S_IFLNK, size: st.size, mtimeMs: (st.mtime || 0) * 1000 };
+        if (isDir) out.entries = (await call(c.sftp, 'readdir', rp)).filter((e) => e.filename !== '.' && e.filename !== '..').length;
+        return out;
       } catch (e) { return fail(e); }
     },
     async renameItem(a, b) {

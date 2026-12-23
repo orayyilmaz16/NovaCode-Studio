@@ -26,6 +26,9 @@ Davet panoya yalnız kullanıcı tıklayınca yazılır; sunucuya/analitiğe gö
 ## Test
 `scripts/tests/collab-invite.test.cjs`: gidiş-dönüş, 12 saldırgan davet, ws:// reddi, arayüzde otomatik uygulama yok, 8 dil.
 
+## Katılımcı göstergesi (23.12.2026)
+Ortak düzenleme rozeti bağlıyken odadaki diğer kişilerin sayısını ve renk noktalarını (en çok 4) gösterir; ad listesi ipucunda (title) görünür. `collabRoom.collabPeers(states, selfId, guest)` aynı ad doğrulamasını (`NAME_OK`) ve sabit renk paletini kullanır: geçersiz ad `Misafir` olur, en çok 50 kişi. Yeni veri yok: ad (GitHub kullanıcı adı, `collabShowName` kapalıysa boş → Misafir) ve renk zaten awareness üzerinden imleç etiketi için paylaşılıyordu. Test: `mcp-linked.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

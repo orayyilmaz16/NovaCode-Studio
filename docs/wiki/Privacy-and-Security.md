@@ -52,3 +52,6 @@ The "Tunnel" row opens a port of your connected SSH server on this computer, bou
 ## Collaboration invites and the agent board
 - An invite link carries the room id and server address but **not the token**. An invite from someone else changes the server setting only after you see the server name and confirm (file content goes to that server while co-editing).
 - The agent board keeps no prompts or file content; only a label, status and relative file paths, in memory. The optional **History** is off by default: if you turn it on, the title, status, duration and file paths of finished agents are kept only on this computer for 30 days (at most 100 records); turning it off or **Delete history** removes them.
+
+
+> **Update channel:** Settings → About → Update channel (Stable by default). Beta also offers GitHub pre-releases; checking sends only your IP and app version to github.com, same as before.

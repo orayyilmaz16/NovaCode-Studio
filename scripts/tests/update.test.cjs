@@ -195,6 +195,16 @@ const section = (t) => console.log(`\n# ${t}`);
   ok(JSON.stringify(up.quit) === JSON.stringify([[true, true]]), 'kurulum quitAndInstall(true, true) ile yapılır: sessiz + bitince yeni sürümü aç (tek kez, tekrarlanan olay çift kurmaz)');
 
   // ---------------------------------------------------------------- arka plan indirmesi: onay bekler
+  section('güncelleme kanalı: beta yalnız açıkça istenince ön sürümleri kabul eder');
+  load(FEED);
+  netRoute = () => res(200, { body: '' });
+  await handlers['update:check']({}, { beta: true });
+  ok(up.last.allowPrerelease === true && up.last.allowDowngrade === false, 'beta kanalı: ön sürüm açılır, sürüm düşürme yine kapalı');
+  up.last.emit('update-not-available', {});
+  await new Promise((r) => setTimeout(r, 60));
+  await handlers['update:check']({}, { beta: 'evet' });
+  ok(up.last.allowPrerelease === false, 'yalnız beta === true ön sürümü açar (başka değer kararlı sayılır)');
+
   section('arka plan indirmesi (otomatik indirme ayarı): kendiliğinden kurulmaz');
   load(FEED);
   netRoute = () => res(200, { body: '' });

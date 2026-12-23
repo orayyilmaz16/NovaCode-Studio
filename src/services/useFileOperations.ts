@@ -97,7 +97,8 @@ export function useFileOperations(d: FileOperationsDeps) {
   // Geri al: son işlemler bellekte (oturum boyunca, çalışma klasörü değişince sıfırlanır); kalıcı kayıt ya da dışarı gönderim yok
   const undoRef = useRef<UndoEntry[]>([]);
   const [undoCount, setUndoCount] = useState(0);
-  const record = (e: UndoEntry) => { undoRef.current = pushUndo(undoRef.current, e); setUndoCount(undoRef.current.length); };
+  // Uzak (ssh://) oluşturma/kopya geri alınamaz (sunucuda çöp kutusu yok, kalıcı silme sessizce yapılmaz): kaydedilmez. Taşıma/yeniden adlandırma uzakta da geri alınır.
+  const record = (e: UndoEntry) => { if ((e.kind === 'copy' || e.kind === 'create') && e.to.startsWith('ssh://')) return; undoRef.current = pushUndo(undoRef.current, e); setUndoCount(undoRef.current.length); };
   useEffect(() => { undoRef.current = []; setUndoCount(0); }, [currentRootPath]);
 
   const { handleRename, handleMove } = createFileMoves({ addLog, remapTabs, refreshTree, record });
