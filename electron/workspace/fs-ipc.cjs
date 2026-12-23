@@ -9,6 +9,7 @@ const { app, ipcMain, dialog, shell } = require('electron');
 const { isValidPath } = require('../security/paths.cjs');
 const { createIgnoreMatcher } = require('../git/gitignore.cjs');
 const trustModule = require('../security/trust.cjs');
+const { SECRET_FILE } = require('../security/secret-files.cjs');
 
 /**
  * @param {object} ctx
@@ -545,6 +546,48 @@ function create(ctx) {
       if ((await fs.promises.lstat(src)).isSymbolicLink()) return { success: false, error: 'Sembolik bağ kopyalanamaz.' };
       await fs.promises.cp(src, dest, { recursive: true, errorOnExist: true, force: false, verbatimSymlinks: true });
       return { success: true };
+    } catch (err) {
+      return { success: false, error: err.message };
+    }
+  });
+
+  // İçeri aktar (gezgin bağlam menüsü): dosyaları ANA SÜREÇİN açtığı yerel seçiciyle seçtirir ve çalışma klasöründeki hedefe kopyalar.
+  // Neden seçici: sürükle-bırakla gelen yolu ana süreç doğrulayamaz (arayüz sahte yol gönderip makinedeki herhangi bir dosyayı çalışma klasörüne
+  // kopyalatabilirdi); seçiciyi yalnız ana süreç açabildiği için kaynak kullanıcının bilinçli seçimidir. Var olanı ezmez, sembolik bağ ve
+  // gizli dosya (anahtar, .env...) kopyalanmaz, toplam boyut ve öğe sayısı sınırlıdır.
+  const lowerPath = (p) => p.toLowerCase();
+  const IMPORT_MAX_BYTES = 500 * 1024 * 1024;
+  const IMPORT_MAX_ITEMS = 2000;
+  async function treeStats(p, acc) {
+    const st = await fs.promises.lstat(p);
+    if (st.isSymbolicLink()) { acc.links++; return; }
+    if (SECRET_FILE.test(p)) { acc.secret++; return; }
+    acc.items++;
+    if (st.isDirectory()) { for (const e of await fs.promises.readdir(p)) { if (acc.items > IMPORT_MAX_ITEMS) return; await treeStats(path.join(p, e), acc); } }
+    else acc.bytes += st.size;
+  }
+  ipcMain.handle('fs:importFiles', async (_event, targetDir) => {
+    try {
+      if (typeof targetDir !== 'string' || ctx.getSsh().isRemote(targetDir)) return { success: false, error: 'Desteklenmiyor.' };
+      if (!withinWorkspace(targetDir)) return OUTSIDE; // kökün kendisi de geçerli hedef (içeri aktarmanın ana kullanımı)
+      const dest = path.resolve(targetDir);
+      if (!(await fs.promises.stat(dest)).isDirectory()) return { success: false, error: 'Hedef klasör değil.' };
+      const picked = await dialog.showOpenDialog(mainWin(), { properties: ['openFile', 'openDirectory', 'multiSelections'], title: 'İçeri Aktarılacak Dosya veya Klasörler' });
+      if (picked.canceled || !picked.filePaths.length) return { success: true, copied: [], skipped: 0 };
+      const copied = [];
+      let skipped = 0;
+      const total = { items: 0, bytes: 0, links: 0, secret: 0 };
+      for (const src of picked.filePaths) await treeStats(src, total);
+      if (total.items > IMPORT_MAX_ITEMS || total.bytes > IMPORT_MAX_BYTES) return { success: false, error: 'Seçim çok büyük (en çok ' + IMPORT_MAX_ITEMS + ' öğe, 500 MB).' };
+      for (const src of picked.filePaths) {
+        const name = path.basename(src);
+        const to = path.join(dest, name);
+        const st = await fs.promises.lstat(src);
+        if (st.isSymbolicLink() || SECRET_FILE.test(src) || lowerPath(dest + path.sep).startsWith(lowerPath(src + path.sep)) || await pathExists(to)) { skipped++; continue; }
+        await fs.promises.cp(src, to, { recursive: true, errorOnExist: true, force: false, verbatimSymlinks: true, filter: async (s) => !SECRET_FILE.test(s) && !(await fs.promises.lstat(s)).isSymbolicLink() });
+        copied.push(to);
+      }
+      return { success: true, copied, skipped: skipped + total.links + total.secret };
     } catch (err) {
       return { success: false, error: err.message };
     }

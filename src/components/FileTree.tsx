@@ -68,6 +68,8 @@ export interface FileTreeProps {
   canUndo?: boolean;
   onUndo?: () => void;
   onProperties?: (item: FileItem) => void;
+  /** Yerel seçiciyle dosya/klasör içeri aktar (hedef klasör). */
+  onImport?: (targetDir: string) => void;
   /** Dosyanın git geçmişini Git panelinde gösterir. */
   onFileHistory?: (item: FileItem) => void;
   /** Seçili iki dosyayı yan yana karşılaştırır (git dışı). */
@@ -194,6 +196,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   canUndo,
   onUndo,
   onProperties,
+  onImport,
   onFileHistory,
   onCompare,
   onMove,
@@ -549,7 +552,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       { label: t('expNewFolder'), icon: <FolderPlus size={13} />, onClick: () => startCreate(true, item) }
     ];
     if (!item) {
-      return [...base, { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(rootPath ?? '') }, { label: t('expUndo'), icon: <Undo2 size={13} />, shortcut: 'Ctrl+Z', disabled: !canUndo || !onUndo, onClick: () => onUndo?.() }, { separator: true }, { label: t('expRefresh'), icon: <RefreshCw size={13} />, onClick: onRefresh }, { label: t('expCollapseAll'), icon: <ListCollapse size={13} />, onClick: collapseAll }];
+      return [...base, { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(rootPath ?? '') }, { label: t('expImport'), icon: <UploadCloud size={13} />, disabled: !onImport || !rootPath, onClick: () => rootPath && onImport?.(rootPath) }, { label: t('expUndo'), icon: <Undo2 size={13} />, shortcut: 'Ctrl+Z', disabled: !canUndo || !onUndo, onClick: () => onUndo?.() }, { separator: true }, { label: t('expRefresh'), icon: <RefreshCw size={13} />, onClick: onRefresh }, { label: t('expCollapseAll'), icon: <ListCollapse size={13} />, onClick: collapseAll }];
     }
     if (picked.size > 1 && picked.has(item.id)) {
       const many = pickedItems();
@@ -588,6 +591,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       { label: t('expProperties'), icon: <Info size={13} />, disabled: !item.path || !onProperties, onClick: () => onProperties?.(item) },
       { separator: true },
       { label: t('expReveal'), icon: <ExternalLink size={13} />, disabled: !item.path, onClick: () => item.path && void window.electronAPI?.revealInFolder(item.path) },
+      { label: t('expImport'), icon: <UploadCloud size={13} />, disabled: !onImport || !targetDir(item), onClick: () => onImport?.(targetDir(item)) },
       { label: t('expOpenInTerminal'), icon: <SquareTerminal size={13} />, disabled: !dir || !onOpenInTerminal, onClick: () => dir && onOpenInTerminal?.(dir) }
     ];
   };

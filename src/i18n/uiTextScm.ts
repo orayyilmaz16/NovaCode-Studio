@@ -404,6 +404,15 @@ export const SCM_TEXT = {
   expFileHistory: {
     tr: "Dosya geçmişini göster", en: "Show file history", de: "Dateiverlauf anzeigen", ru: "Показать историю файла", ar: "عرض سجل الملف", es: "Mostrar historial del archivo", fr: "Afficher l’historique du fichier", az: "Fayl tarixçəsini göstər",
   },
+  expImport: {
+    tr: "İçeri aktar…", en: "Import…", de: "Importieren…", ru: "Импортировать…", ar: "استيراد…", es: "Importar…", fr: "Importer…", az: "İdxal et…",
+  },
+  expImportDone: {
+    tr: "{n} öğe içeri aktarıldı, {s} atlandı (var olan, sembolik bağ ya da gizli dosya).", en: "{n} items imported, {s} skipped (existing, symbolic link or secret file).", de: "{n} Elemente importiert, {s} übersprungen (vorhanden, symbolischer Link oder geheime Datei).", ru: "Импортировано элементов: {n}, пропущено: {s} (существующие, символические ссылки или секретные файлы).", ar: "تم استيراد {n} عنصرًا، وتخطي {s} (موجود أو رابط رمزي أو ملف سري).", es: "{n} elementos importados, {s} omitidos (existentes, enlaces simbólicos o archivos secretos).", fr: "{n} éléments importés, {s} ignorés (existants, liens symboliques ou fichiers secrets).", az: "{n} element idxal edildi, {s} atlandı (mövcud, simvolik keçid və ya gizli fayl).",
+  },
+  expImportFail: {
+    tr: "İçeri aktarılamadı: {e}", en: "Import failed: {e}", de: "Import fehlgeschlagen: {e}", ru: "Не удалось импортировать: {e}", ar: "فشل الاستيراد: {e}", es: "Error al importar: {e}", fr: "Échec de l’importation : {e}", az: "İdxal alınmadı: {e}",
+  },
   scmSelected: {
     tr: "({n} seçili)", en: "({n} selected)", de: "({n} ausgewählt)", ru: "(выбрано {n})", ar: "({n} محدد)", es: "({n} seleccionados)", fr: "({n} sélectionnés)", az: "({n} seçilib)",
   },
