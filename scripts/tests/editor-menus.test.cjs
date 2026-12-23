@@ -53,6 +53,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(M.tabPathText(f('d', { path: undefined }), 'C:/Proje', 'abs') === '' && M.tabPathText(f('g', { diff: {} }), 'C:/Proje', 'abs') === '', 'adsız ve fark sekmesinin yolu yok');
 
     // ---- Girinti yardımcısı + 8 dilli sözlük
+    (await vite.ssrLoadModule('/src/i18n/uiText.ts')).setUiLang('tr'); // etiket denetimi Türkçe: CI'da dil tarayıcı/sistemden en çıkar
     const I = await vite.ssrLoadModule('/src/services/indentTools.ts');
     ok(I.indentLabel({ insertSpaces: true, tabSize: 4 }) === 'Boşluklar: 4' && I.indentLabel({ insertSpaces: false, tabSize: 8 }) === 'Sekme boyutu: 8', 'girinti etiketi (tr)');
     ok(I.INDENT_SIZES.includes(2) && I.INDENT_SIZES.includes(4) && I.INDENT_SIZES.includes(8), 'menüde 2/4/8 genişliği var');

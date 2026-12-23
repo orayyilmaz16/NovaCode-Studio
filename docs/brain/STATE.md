@@ -551,7 +551,7 @@
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
 | `scripts/tests/e2e-live.test.cjs` | 21 |
-| `scripts/tests/editor-menus.test.cjs` | 88 |
+| `scripts/tests/editor-menus.test.cjs` | 89 |
 | `scripts/tests/egress.test.cjs` | 45 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
