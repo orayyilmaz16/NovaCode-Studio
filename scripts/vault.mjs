@@ -112,12 +112,14 @@ const LANG_LABEL = { tr: "English", en: "Türkçe" };
 const pairOf = (name) => { for (const [tr, en] of WIKI_PAIRS) { if (name === tr) return { other: en, lang: "tr" }; if (name === en) return { other: tr, lang: "en" }; } return null; };
 
 /** Kasadaki md notları (git'te izlenen + izlenmeyen, .gitignore ve Obsidian "Excluded files" hariç). */
+// Beta sürüm notları (release-notes/vX.Y.Z-beta.N.md) yalnız `beta/*` dallarında bulunur, VERSIONS'a yazılmaz; kasa grafiğine girmez (yetim sayılmasın)
+const BETA_NOTE = /^release-notes\/v\d+\.\d+\.\d+-[A-Za-z]+\.\d+\.md$/;
 export function listNotes(root = ROOT) {
   let filters = [];
   try { filters = JSON.parse(readFileSync(join(root, ".obsidian/app.json"), "utf8")).userIgnoreFilters ?? []; } catch { /* ayar yok */ }
   const ig = makeIgnore(filters);
   const out = execFileSync("git", ["-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "--", "*.md"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
-  return [...new Set(out.split(/\r?\n/).filter(Boolean))].filter((f) => !ig(f) && existsSync(join(root, f))).sort();
+  return [...new Set(out.split(/\r?\n/).filter(Boolean))].filter((f) => !ig(f) && !BETA_NOTE.test(f) && existsSync(join(root, f))).sort();
 }
 
 /**

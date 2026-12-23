@@ -145,6 +145,9 @@ try {
     const bad = fs.readFileSync(path.join(ROOT, '.github', 'workflows', f), 'utf8').split(/\r?\n/).filter((l) => /^\s+(- )?run: [^|>'"].*: /.test(l));
     ok(bad.length === 0, `${f}: satır içi run komutunda ": " yok (blok | kullan)`, bad.join(' // '));
   }
+  // Beta sürüm notu kasa grafiğine girmez (beta.1 CI'da 'erişilemeyen not' diye kırmızı çıkmıştı, 23.12.2026)
+  const vsrc = fs.readFileSync(path.join(ROOT, 'scripts', 'vault.mjs'), 'utf8');
+  ok(/BETA_NOTE\.test\(f\)/.test(vsrc) && /const BETA_NOTE = \/\^release-notes/.test(vsrc), 'vault.listNotes beta sürüm notlarını dışarıda bırakır');
 } finally {
   // geçici depolar işletim sistemi temizliğine bırakılır
 }
