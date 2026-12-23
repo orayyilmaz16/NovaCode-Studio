@@ -43,7 +43,7 @@ import { getRecentFolders } from '../services/recentFolders';
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
-type SortMode = 'foldersFirst' | 'filesFirst' | 'mixed' | 'type';
+type SortMode = 'foldersFirst' | 'filesFirst' | 'mixed' | 'type' | 'modified' | 'size';
 
 export interface FileTreeProps {
   files: FileItem[];
@@ -216,7 +216,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
 }) => {
   const { set } = useSettingsActions();
   const treeSort = useSettingValue('treeSort');
-  const sort = (['foldersFirst', 'filesFirst', 'mixed', 'type'].includes(String(treeSort)) ? treeSort : 'foldersFirst') as SortMode;
+  const sort = (['foldersFirst', 'filesFirst', 'mixed', 'type', 'modified', 'size'].includes(String(treeSort)) ? treeSort : 'foldersFirst') as SortMode;
   const showHidden = useSettingValue('treeShowHidden') !== false;
   const compact = useSettingValue('treeCompactFolders') === true;
   const iconStyle: 'color' | 'minimal' = useSettingValue('treeIconStyle') === 'minimal' ? 'minimal' : 'color';
@@ -261,6 +261,18 @@ export const FileTree: React.FC<FileTreeProps> = ({
     void getRecentFolders().then((r) => setRecent(r.slice(0, 5))).catch(() => undefined);
   }, [rootName]);
 
+  // Sıralama 'son değiştirilen' ya da 'boyut' iken ağaçtaki yolların mtime/boyutu ana süreçten istenir (ağaç taramasına stat eklenmez).
+  const [stats, setStats] = useState<Record<string, [number, number]>>({});
+  useEffect(() => {
+    if (sort !== 'modified' && sort !== 'size') return;
+    const paths: string[] = [];
+    const walk = (items: FileItem[]) => { for (const it of items) { if (it.path && paths.length < 5000) paths.push(it.path); if (it.children) walk(it.children); } };
+    walk(files);
+    let alive = true;
+    void window.electronAPI?.statMany?.(paths).then((r) => { if (alive && r.success && r.stats) setStats(r.stats); }).catch(() => undefined);
+    return () => { alive = false; };
+  }, [sort, files]);
+
   const isOpen = useCallback((it: FileItem) => filtering || (expanded[it.id] ?? it.isOpen ?? false), [expanded, filtering]);
 
   // ---- Görüntülenen ağaç ----
@@ -270,6 +282,14 @@ export const FileTree: React.FC<FileTreeProps> = ({
       const bf = b.type === 'folder';
       if (sort === 'foldersFirst' && af !== bf) return af ? -1 : 1;
       if (sort === 'filesFirst' && af !== bf) return af ? 1 : -1;
+      if (sort === 'modified' || sort === 'size') {
+        if (af !== bf) return af ? -1 : 1; // klasörler önde; içlerinde en yeni / en büyük başta, bilinmeyen sonda
+        const sa = stats[a.path ?? ''], sb = stats[b.path ?? ''];
+        const k = sort === 'modified' ? 0 : 1;
+        const d = (sb ? sb[k] : -1) - (sa ? sa[k] : -1);
+        if (d && !af) return d;
+        if (d && sort === 'modified') return d;
+      }
       if (sort === 'type') {
         if (af !== bf) return af ? -1 : 1;
         if (!af) {
@@ -309,7 +329,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       return out;
     };
     return build(files, false);
-  }, [files, sort, showHidden, compact, filtering, q]);
+  }, [files, sort, showHidden, compact, filtering, q, stats]);
 
   // Klavye gezinmesi için görünen satırların düz listesi
   const visible = useMemo(() => {
@@ -616,6 +636,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
       choice('treeSort', 'filesFirst', 'optSortFilesFirst', sort),
       choice('treeSort', 'mixed', 'optSortMixed', sort),
       choice('treeSort', 'type', 'optSortType', sort),
+      choice('treeSort', 'modified', 'optSortModified', sort),
+      choice('treeSort', 'size', 'optSortSize', sort),
       { separator: true },
       toggleItem('treeShowHidden', showHidden),
       toggleItem('treeCompactFolders', compact),

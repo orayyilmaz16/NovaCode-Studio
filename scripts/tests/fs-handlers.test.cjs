@@ -76,7 +76,7 @@ function makeLink(target, linkPath, type) {
 
 (async () => {
   // ---- Kayıt: beklenen kanallar ana süreçte yakalanmış mı ----
-  const channels = ['fs:readDataUrl', 'fs:readDir', 'fs:readFile', 'fs:writeFile', 'fs:createFile', 'fs:createFolder', 'fs:deleteItem', 'fs:renameItem', 'fs:copyItem', 'fs:statItem', 'fs:importFiles', 'fs:zipItems', 'fs:unzip', 'app:reveal', 'dialog:openFiles', 'dialog:openFolder'];
+  const channels = ['fs:readDataUrl', 'fs:readDir', 'fs:readFile', 'fs:writeFile', 'fs:createFile', 'fs:createFolder', 'fs:deleteItem', 'fs:renameItem', 'fs:copyItem', 'fs:statItem', 'fs:importFiles', 'fs:zipItems', 'fs:unzip', 'fs:statMany', 'app:reveal', 'dialog:openFiles', 'dialog:openFolder'];
   ok(channels.every((c) => typeof handlers[c] === 'function'), 'fs:* ve app:reveal işleyicileri kayıtlı');
 
   // ---- Çalışma klasörü açılmadan hiçbir yol geçerli değildir ----
@@ -139,6 +139,14 @@ function makeLink(target, linkPath, type) {
   dialogState.folder = null;
   const imp5 = await h('fs:importFiles', root);
   ok(imp5.success === true && imp5.copied.length === 0, 'içeri aktar: seçici iptal edilince hiçbir şey kopyalanmaz');
+
+  // ---- Gezgin sıralaması için fs:statMany ----
+  fs.writeFileSync(path.join(root, 'stat-me.txt'), '12345');
+  const sm = await h('fs:statMany', [path.join(root, 'stat-me.txt'), path.join(root, 'yok-boyle-dosya'), path.join(outside, 'secret.txt')]);
+  ok(sm.success === true && Array.isArray(sm.stats[path.join(root, 'stat-me.txt')]) && sm.stats[path.join(root, 'stat-me.txt')][1] === 5, 'statMany: mtime ve boyut döner');
+  ok(!(path.join(root, 'yok-boyle-dosya') in sm.stats) && !(path.join(outside, 'secret.txt') in sm.stats), 'statMany: kayıp dosya atlanır, çalışma klasörü dışı yanıtlanmaz (varlık sızdırmaz)');
+  ok((await h('fs:statMany', 'x')).success === false && (await h('fs:statMany', [1])).success === false && (await h('fs:statMany', new Array(5001).fill(root))).success === false, 'statMany: geçersiz argüman ve çok büyük istek reddedilir');
+  ok(/modified/.test(fs.readFileSync(path.join(__dirname, '../../src/components/FileTree.tsx'), 'utf8')) && /optSortModified/.test(fs.readFileSync(path.join(__dirname, '../../src/services/settingsSchema.json'), 'utf8')), 'gezgin: son değiştirilen ve boyut sıralaması seçilebilir');
 
   // ---- Zip'le / Zip'i çıkar (fs:zipItems, fs:unzip) ----
   const zdir = path.join(root, 'zsrc');

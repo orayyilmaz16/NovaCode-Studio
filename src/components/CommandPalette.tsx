@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { loadRecent, orderByRecent } from '../services/recentFiles';
 import { loadRecentCommands, orderCommands, pushRecentCommand } from '../services/recentCommands';
-import { Palette, ChevronRight, Hash, Search as SearchIcon, Terminal, X } from 'lucide-react';
+import { Palette, ChevronRight, Hash, Bookmark, Search as SearchIcon, Terminal, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { baseName } from '../services/lang';
+import { bookmarkEntries, loadBookmarks } from '../services/bookmarks';
 import { FileTypeIcon } from './FileTypeIcon';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 
@@ -15,13 +16,15 @@ export interface PaletteCommand {
 }
 
 interface Props {
-  /** '' dosya, '>' komut, ':' satır */
-  initial: '' | '>' | ':';
+  /** '' dosya, '>' komut, ':' satır, '*' yer imleri */
+  initial: '' | '>' | ':' | '*';
   rootPath: string | null;
   commands: PaletteCommand[];
   fallbackFiles: string[];
   onOpenFile: (path: string) => void;
   onGoToLine: (line: number) => void;
+  /** Yer imi seçilince: dosyayı aç ve satıra git. */
+  onOpenAt?: (path: string, line: number) => void;
   onClose: () => void;
   /** Hızlı giriş konumu: true ise ekranın üstünden biraz aşağıda ortalanır */
   centered?: boolean;
@@ -52,7 +55,7 @@ function score(text: string, q: string): number {
 
 type Item = { key: string; icon: React.ReactNode; label: string; detail?: string; right?: string; run: () => void };
 
-export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, fallbackFiles, onOpenFile, onGoToLine, onClose, centered, themes, currentTheme, onThemePreview, onThemeRevert }) => {
+export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, fallbackFiles, onOpenFile, onGoToLine, onOpenAt, onClose, centered, themes, currentTheme, onThemePreview, onThemeRevert }) => {
   const [query, setQuery] = useState<string>(initial);
   const [sel, setSel] = useState(0);
   const [files, setFiles] = useState<string[]>(fallbackFiles);
@@ -72,7 +75,7 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
   }, []);
 
   const themeMode = !!themes;
-  const mode: '' | '>' | ':' | 'theme' = themeMode ? 'theme' : query.startsWith('>') ? '>' : query.startsWith(':') ? ':' : '';
+  const mode: '' | '>' | ':' | '*' | 'theme' = themeMode ? 'theme' : query.startsWith('>') ? '>' : query.startsWith(':') ? ':' : query.startsWith('*') ? '*' : '';
   const q = themeMode ? query.trim() : mode ? query.slice(1).trim() : query.trim();
   const committed = useRef(false);
   const touched = useRef(false);
@@ -94,6 +97,14 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
         .map((c) => ({ c, s: score(c.label, q) }))
         .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 50)
         .map(({ c }) => ({ key: c.id, icon: <Terminal size={13} />, label: c.label, right: c.shortcut, run: () => { pushRecentCommand(c.id); c.run(); } }));
+    }
+    if (mode === '*') {
+      const all = bookmarkEntries(loadBookmarks());
+      if (!all.length) return [{ key: 'none', icon: <Bookmark size={13} />, label: t('cpBookmarksNone'), run: () => undefined }];
+      return all
+        .map((b) => ({ b, s: score(`${baseName(b.path)} ${rel(b.path)}`, q) }))
+        .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 50)
+        .map(({ b }) => ({ key: `${b.path}:${b.line}`, icon: <Bookmark size={13} />, label: `${baseName(b.path)}:${b.line}`, detail: rel(b.path), run: () => (onOpenAt ? onOpenAt(b.path, b.line) : onOpenFile(b.path)) }));
     }
     if (mode === ':') {
       const n = parseInt(q, 10);

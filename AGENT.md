@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: palet * modu (yer imi listesi), treeSort modified/size + fs:statMany (yalnız çalışma klasörü içi), 8 dil, testler. Açık: yok. <!-- alan: explorer -->
 - 23.12.2026: zip.cjs (zlib, bağımlılıksız), fs:zipItems/fs:unzip, menü, Geri al, 8 dil, zip.test.cjs (Python zipfile çapraz doğrulama) + fs-handlers. Açık: yok. <!-- alan: explorer -->
 - 23.12.2026: fs:importFiles (yerel seçici, SECRET_FILE/symlink atlanır, ezmez), menü, Geri al, 8 dil, fs-handlers testleri. Sürükle-bırak güvenlik nedeniyle bilerek yok. Açık: yok. <!-- alan: explorer -->
 - 23.12.2026: bulkRename.ts (saf plan), BulkRenameDialog, gezgin çoklu seçim menüsü, 8 dil, bulk-rename.test.cjs + e2e. Açık: yok. <!-- alan: explorer -->
@@ -169,5 +170,4 @@ Kurallar:
 - 23.12.2026: git:blameLine (salt okunur, guard + yol doğrulama), StatusBlame, 8 dil, git.test.cjs + blame.test.cjs. Dosya geçmişi paneli ve stash önizlemesi henüz yok. Açık: dosya geçmişi paneli (git:log -- dosya) ve stash önizlemesi. <!-- alan: git-github -->
 - 23.12.2026: 4 büyük aksiyon notunun eski bölümleri details/*-gecmis notlarına taşındı (içerik aynı). Açık: yok. <!-- alan: brain-maintenance -->
 - 23.12.2026: iki dosyayı karşılaştır (handleCompare, mevcut fark sekmesi), 8 dil, e2e + kaynak testi. Açık: yok. <!-- alan: explorer -->
-- 23.12.2026: yer imleri (bookmarks.ts, bookmarkEditor.ts), durum çubuğu LF/CRLF çevirme, bookmarks.test.cjs, e2e adımları, yeni aksiyon editor-tools. Açık: yok. <!-- alan: editor-tools -->
 <!-- durum:end -->

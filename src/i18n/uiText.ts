@@ -812,6 +812,12 @@ export const UI_TEXT = {
   optSortType: {
     tr: "Türe göre", en: "By type", de: "Nach Typ", ru: "По типу", ar: "حسب النوع", es: "Por tipo", fr: "Par type", az: "Növə görə",
   },
+  optSortModified: {
+    tr: "Son değiştirilene göre", en: "By last modified", de: "Nach Änderungsdatum", ru: "По дате изменения", ar: "حسب آخر تعديل", es: "Por última modificación", fr: "Par dernière modification", az: "Son dəyişdirilmə üzrə",
+  },
+  optSortSize: {
+    tr: "Boyuta göre", en: "By size", de: "Nach Größe", ru: "По размеру", ar: "حسب الحجم", es: "Por tamaño", fr: "Par taille", az: "Ölçüyə görə",
+  },
   optIconColor: {
     tr: "Renkli (dosya türü)", en: "Colored (file type)", de: "Farbig (Dateityp)", ru: "Цветные (тип файла)", ar: "ملوّنة (نوع الملف)", es: "Color (tipo de archivo)", fr: "Colorées (type de fichier)", az: "Rəngli (fayl növü)",
   },

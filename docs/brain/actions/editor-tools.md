@@ -27,6 +27,9 @@ Durum çubuğunda sıra: imleç, girinti, UTF-8, **blame** (yalnız git deposund
 ## Sabitlenmiş sekmeler (23.12.2026)
 Sekme üzerindeki iğne düğmesi (üzerine gelince görünür; sabitliyken her zaman, vurgu renginde) sekmeyi sabitler: sekme çubuğunda başa gelir (özgün sıra korunur, `pinnedFirst`), X düğmesi kalkar, orta tık ve Ctrl+W kapatmaz (`useTabGroups.closeInGroup` korur; dosya silinmesi gibi programatik kapatmalar etkilenmez). Sabitlemeyi kaldırınca X geri gelir. Durum `src/services/pinnedTabs.ts` (küçük dış depo, `useSyncExternalStore`); en çok 30 sekme. **KVKK:** veri = dosya yolu; amaç = kullanıcının kendi sekme düzeni; saklama = yalnız cihazda `localStorage` (`nova.pinnedTabs`), sabitleme kalkınca silinir; fark/karşılaştırma sekmeleri kalıcı saklanmaz; dışarı gönderilmez, 3. parti yok. Sınır: bölünmüş görünümde sıralama her grubun kendi listesine uygulanır. Testler: `pinned-tabs.test.cjs`, `e2e-live` (iğne, kalıcı kayıt, Ctrl+W, sabitleme kaldırma).
 
+## Yer imi listesi (23.12.2026)
+Git menüsü → **Yer imleri…** (ya da palette `*` yazmak): tüm dosyalardaki yer imleri `dosya:satır` + göreli yol olarak listelenir, bulanık aranır, seçilince dosya açılır ve satıra gidilir (`CommandPalette` `*` modu, `bookmarks.ts` `bookmarkEntries/uriToPath`, `App.openFileAt`). Yeni panel/yüzey yok; mevcut palet kalıbı. Yer imi yoksa Ctrl+Alt+K ipucu gösterilir. Veri yine yalnız cihazda (yol + satır). Test: `bookmarks.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

@@ -53,6 +53,29 @@ export function stepLine(lines: number[], from: number, dir: 1 | -1): number | n
   return [...sorted].reverse().find((l) => l < from) ?? sorted[sorted.length - 1];
 }
 
+/** Monaco model adresi (file:///C:/a/b.ts) → dosya yolu; dosya adresi değilse null. */
+export function uriToPath(uri: string): string | null {
+  if (!uri.startsWith('file://')) return null;
+  try {
+    let p = decodeURIComponent(uri.slice('file://'.length));
+    if (/^\/[A-Za-z]:/.test(p)) p = p.slice(1); // /C:/x → C:/x
+    return p || null;
+  } catch { return null; }
+}
+
+export interface BookmarkEntry { path: string; line: number }
+
+/** Tüm yer imlerini düz listeye çevirir (yol, sonra satır sırasıyla); dosya adresi olmayanlar atlanır. */
+export function bookmarkEntries(map: BookmarkMap): BookmarkEntry[] {
+  const out: BookmarkEntry[] = [];
+  for (const [uri, lines] of Object.entries(map)) {
+    const path = uriToPath(uri);
+    if (!path) continue;
+    for (const line of lines) out.push({ path, line });
+  }
+  return out.sort((a, b) => a.path.localeCompare(b.path) || a.line - b.line);
+}
+
 export function clearBookmarks(): void {
   try { localStorage.removeItem(KEY); } catch { /* yok say */ }
 }

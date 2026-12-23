@@ -24,7 +24,7 @@ export interface MenuContext {
   hasFile: boolean; hasRoot: boolean; canPreview: boolean; canDebug: boolean; dbgIdle: boolean; fewTabs: boolean; isSplit: boolean;
   setShowRightPanel: Setter<'preview' | 'ai' | null>;
   setShowRemote: Setter<boolean>;
-  setPalette: Setter<null | '' | '>' | ':' | 'theme'>;
+  setPalette: Setter<null | '' | '>' | ':' | '*' | 'theme'>;
   setSidebarVisible: Setter<boolean>;
   setShowBottomTerminal: Setter<boolean>;
   setLayoutOpen: Setter<boolean>;
@@ -123,6 +123,7 @@ export function buildAppMenus(c: MenuContext): MenuGroup[] {
     { label: t('cmdQuickOpen'), shortcut: 'Ctrl+P', onClick: () => setPalette('') },
     { label: t('cmdGoToLine'), shortcut: 'Ctrl+G', ...F, onClick: () => setPalette(':') },
     { label: t('cmdGoToSymbol'), ...F, onClick: () => act('editor.action.quickOutline') },
+    { label: t('cmdBookmarks'), onClick: () => setPalette('*') },
     { separator: true },
     { label: t('mnNextTab'), shortcut: 'Ctrl+Tab', disabled: fewTabs, hint: fewTabs ? t('mnHintTwoTabs') : undefined, onClick: () => L.cycleTab(1) },
     { label: t('mnPrevTab'), shortcut: 'Ctrl+Shift+Tab', disabled: fewTabs, hint: fewTabs ? t('mnHintTwoTabs') : undefined, onClick: () => L.cycleTab(-1) }
