@@ -11,15 +11,18 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[docs/brain/actions/audit|audit]] (3): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#22.12.2026 — e2e live Kaynak Denetimi senaryosu yapılmadı|22.12.2026 — e2e:live: Kaynak Denetimi senaryos…]] · [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]]
 - [[agent-board]] (2): [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygula…]] · [[DECISIONS#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görün…]]
 - [[qa-agile]] (2): [[DECISIONS#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt ku…]] · [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]]
-- [[templates]] (2): [[DECISIONS#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon…]] · [[DECISIONS#18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — React ve Flask şablonları; Monaco …]]
 - [[testing]] (2): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]] · [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
 - [[brain-maintenance]] (1): [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koru…]]
 - [[devcontainer]] (1): [[DECISIONS#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği v…]]
+- [[extensions]] (1): [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yal…]]
 - [[mcp]] (1): [[DECISIONS#21.12.2026 — Ajan geçmişine adım düzeyi çizelge (kurucu onayı)|21.12.2026 — Ajan geçmişine adım düzeyi çizelge…]]
 - [[performance]] (1): [[DECISIONS#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber …]]
+- [[preview]] (1): [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yal…]]
 - [[settings]] (1): [[DECISIONS#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulam…]]
-- [[terminal]] (1): [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]]
 <!-- vault:topics:end -->
+
+## 23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi
+Kurucu "yap" dedi ama güvenlik gevşetilmez. Mevcut CSP (`script-src 'self'`, kısıtlı `frame-src`, `connect-src` ws/wss açık) altında aynı kökenli Worker (`import('https://…')` ile sızıntı) ve `srcdoc` iframe (CSP devralır) güvenli değil; doğru çözüm başlık CSP'li `nova-ext:` protokolü + `sandbox` iframe + Worker, bu da ana süreç değişikliği ve gerçek Electron doğrulaması ister (bu turda Electron/dev/smoke çalıştırılamadı). Kararlar: (1) tasarım notu `details/eklenti-api-tasarimi.md`; (2) yalnız saf `src/services/extSandboxPolicy.ts` + `ext-sandbox.test.cjs` (manifest/ileti şeması, varsayılan-yok izin, boyut/derinlik sınırı, prototype saldırıları); (3) ayar, IPC, CSP değişikliği, kod yükleme YOK; (4) Open VSX VSIX'lerine dokunulmadı. Sonraki dilim kontrol listesi tasarım notunun §10'unda. Geri alma: dosyaları silmek yeter, hiçbir yere bağlı değil.
 
 ## 23.12.2026 — Beta (ön sürüm) kanalı: `vX.Y.Z-beta.N` ayrı hat, kararlı hat bozulmaz
 Uygulamada Güncelleme kanalı (kararlı/beta) vardı ama sürüm hattı yalnız `vX.Y.Z` etiketlerini tanıdığı için beta yayınlanamıyordu. Karar: beta **ayrı kanal**. `release.mjs --channel beta` yalnız `package.json`+lock ve `release-notes/vX.Y.Z-beta.N.md` yazar; CHANGELOG parçaları, VERSIONS, CLAUDE/AGENT/README/SECURITY sürüm blokları kararlı kalır. Kararlı akış (`tag`, "son etiket", MINOR/PATCH, `history`, `dep-changelog`, `backfill-desktop`) beta etiketlerini görmez; kararlı `tag` ön sürümü etiketlemez. Beta yalnız `beta/*` dalından, elle çalışan `release-beta.yml` ile (varsayılan kuru koşu, main reddedilir) etiketlenir; `ci-cd.yml` Release'i `prerelease` + `make_latest: false` çıkarır, `beta*.yml` yüklenir. Neden: yanlış beta mantığı kararlı yayını kırabilirdi; otomatik (cron/push) beta yerine insan onaylı elle tetikleme seçildi. Sonuç: hiçbir şey yayınlanmadı/etiketlenmedi; ilk beta için kurucu onayı gerekir. Ayrıntı: [[versioning]].
@@ -130,13 +133,8 @@ Bkz: [[actions/explorer|explorer]] · [[actions/audit|audit]] · test: `panel-la
 
 Bkz: [[actions/explorer|explorer]] · test: `file-ops.test.cjs`
 
-## 18.12.2026 — React ve Flask şablonları; Monaco ayıklanmaz
-- Şablonlar 9'a çıktı. `react`/`flask` bağımlılık bildirir ama oluştururken kurulum YAPILMAZ (kullanıcı kendi terminalinde); dev sunucuları yalnız 127.0.0.1. Monaco `public/vs` 25 MB'ın %90'ı TS işçisi + çekirdek; dil dosyası ayıklamak kazanç sağlamaz, vazgeçildi.
-
-Bkz: [[actions/templates|templates]] · [[actions/performance|performance]]
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (127) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (128) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

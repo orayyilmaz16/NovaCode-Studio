@@ -3,8 +3,8 @@ action: security-kvkk
 purpose: IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı
 reads: [CLAUDE, AGENT, PROJECT, SECURITY, explorer, remote-ssh, ai-assistant, git-github, updates, extensions]
 writes: [DECISIONS, CHANGELOG]
-watches: [src/i18n/uiTextPrivacy.ts, electron/security/, electron-main.cjs, electron-preload.cjs, scripts/egress-scan.mjs, scripts/doc-secrets.mjs, src/components/TrustDialog.tsx, src/services/trustService.ts]
-enforcedBy: [scripts/tests/data-flow-summary.test.cjs, scripts/tests/external-url.test.cjs, scripts/tests/electron-hardening.test.cjs, scripts/tests/ipc-guard.test.cjs, scripts/tests/ipc-contract.test.cjs, scripts/tests/netguard.test.cjs, scripts/tests/paths.test.cjs, scripts/tests/secrets.test.cjs, scripts/tests/trust.test.cjs, scripts/tests/trust-dialog.test.cjs, scripts/tests/preload.test.cjs, scripts/tests/electron-misc.test.cjs, scripts/tests/egress.test.cjs, scripts/tests/doc-secrets.test.cjs, scripts/tests/ipc-input-report.test.cjs]
+watches: [src/services/extSandboxPolicy.ts, src/i18n/uiTextPrivacy.ts, electron/security/, electron-main.cjs, electron-preload.cjs, scripts/egress-scan.mjs, scripts/doc-secrets.mjs, src/components/TrustDialog.tsx, src/services/trustService.ts]
+enforcedBy: [scripts/tests/ext-sandbox.test.cjs, scripts/tests/data-flow-summary.test.cjs, scripts/tests/external-url.test.cjs, scripts/tests/electron-hardening.test.cjs, scripts/tests/ipc-guard.test.cjs, scripts/tests/ipc-contract.test.cjs, scripts/tests/netguard.test.cjs, scripts/tests/paths.test.cjs, scripts/tests/secrets.test.cjs, scripts/tests/trust.test.cjs, scripts/tests/trust-dialog.test.cjs, scripts/tests/preload.test.cjs, scripts/tests/electron-misc.test.cjs, scripts/tests/egress.test.cjs, scripts/tests/doc-secrets.test.cjs, scripts/tests/ipc-input-report.test.cjs]
 triggers: ["ipc", "güvenlik", "kvkk", "token", "kişisel veri", "3. parti"]
 type: aksiyon
 ---
@@ -94,6 +94,9 @@ IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan
 
 `BrowserWindow` en küçük boyutu 640×480 (yarım ekran bölme). Güvenlik ayarları (`sandbox`, `contextIsolation`, `nodeIntegration:false`) değişmedi.
 
+## Kod çalıştıran eklenti API'si (23.12.2026, tasarım)
+Eklenti kodu düşman sayılır. Kurallar: varsayılan izin yok (yalnız `workspace.read`), ağ/yazma/terminal izni tanımlı değil, güvenilmeyen klasörde çalışmaz, kullanıcı onayı eklenti başına ve kod özetine bağlı, kapatma anahtarı varsayılan kapalı, CSP gevşetilmez (yalnız ileride `frame-src` için dar bir `nova-ext:` eklemesi, ayrı kararla). KVKK: etkin dosya metni eklenti koduna yalnız izinle ve yalnız bellekte gider, yalıtım ağı kestiği için cihazdan çıkmaz; 3. partiye (AI, analitik, eklenti yazarının sunucusu) gidiş yapısal olarak engellenir; onay yalnız kullanıcıdan. Bu turda yalnız saf politika katmanı (`extSandboxPolicy.ts`) yazıldı; **çalıştırma ortamı yok**, yeni IPC yok. Ayrıntı ve neden ertelendiği: [[eklenti-api-tasarimi]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -101,9 +104,9 @@ IPC koruması ana + Agent Window'u (aynı paket, ana çerçeve) kabul eder; ajan
 - **Yazar:** [[DECISIONS]] · [[CHANGELOG]]
 - **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
 - **Ayrıntı notları:** [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-ipc-kanallari]]
-- **Denetleyen testler:** `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs`
-- **İzlediği kod:** `src/i18n/uiTextPrivacy.ts`, `electron/security/`, `electron-main.cjs`, `electron-preload.cjs`, `scripts/egress-scan.mjs`, `scripts/doc-secrets.mjs`, `src/components/TrustDialog.tsx`, `src/services/trustService.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[i18n]] (kod ×1)
+- **Denetleyen testler:** `ext-sandbox.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs`
+- **İzlediği kod:** `src/services/extSandboxPolicy.ts`, `src/i18n/uiTextPrivacy.ts`, `electron/security/`, `electron-main.cjs`, `electron-preload.cjs`, `scripts/egress-scan.mjs`, `scripts/doc-secrets.mjs`, `src/components/TrustDialog.tsx`, `src/services/trustService.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[extensions]] (kod ×1, test ×1) · [[i18n]] (kod ×1)
 - **Açık işler:** [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]]: eski-00 (gerçek GitHub belirteci) ve eski-01 (hesap sorgusu) kullanıcı girdisi gerektirir…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]] · [[karar-2026-12#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[karar-2026-12#14.12.2026 — Kasa bekçisi haftalık otonom rapor, belge gizli bilgi taraması, dış istek (KVKK) envanteri testi|14.12.2026 — Kasa bekçisi: haftalık otonom rapor, belge…]] · [[karar-2026-12#13.12.2026 — Test sırası en yavaştan; bölme sonrası yetim işaret koruması; taslak akışı denendi|13.12.2026 — Test sırası en yavaştan; bölme sonrası yet…]] · [[karar-2026-11#28.11.2026 (GitHub oturumu yenileme token'ı)|28.11.2026 (GitHub oturumu: yenileme token'ı)]]
 - **Son sürümler (tahmini):** [[v1.33.3]] · [[v1.27.2]] · [[v1.27.0]]

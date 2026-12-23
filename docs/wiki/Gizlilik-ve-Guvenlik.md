@@ -54,4 +54,7 @@ Açığı herkese açık issue'da yazma; depodaki `SECURITY.md` kanalını kulla
 - Ajan panosu istemlerini ve dosya içeriğini tutmaz; yalnız etiket, durum ve göreli dosya yolları bellekte durur. İsteğe bağlı **Geçmiş** varsayılan kapalıdır: açarsan biten ajanların başlığı, durumu, süresi ve dosya yolları yalnız bu bilgisayarda 30 gün (en çok 100 kayıt) saklanır; kapatmak ya da **Geçmişi sil** kayıtları siler.
 
 
+## Eklentiler ve kod çalıştırma
+Open VSX'ten yüklenen eklentiler yalnız **renk teması** katkısıdır; hiçbir eklenti kodu NovaCode içinde çalışmaz. Kod çalıştıran eklenti için güvenli bir tasarım hazırlandı (varsayılan izin yok, ağ yok, yalnız güvenilen klasör, kullanıcı onayı, varsayılan kapalı ayar), ancak **henüz uygulanmadı**; gerçek uygulamada doğrulanmadan açılmayacak.
+
 > **Güncelleme kanalı:** Ayarlar → Hakkında → Güncelleme kanalı (varsayılan Kararlı). Beta, GitHub ön sürümlerini de önerir; denetimde yine yalnız IP ve uygulama sürümü github.com'a gider.
