@@ -3,8 +3,8 @@ action: extensions
 purpose: Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, STATE]
-watches: [src/services/extensionsService.ts, electron/workspace/ext.cjs, src/components/ExtensionsPanel.tsx]
-enforcedBy: [scripts/tests/extensions.test.cjs]
+watches: [src/services/extensionsService.ts, electron/workspace/ext.cjs, src/components/ExtensionsPanel.tsx, src/services/extSandboxPolicy.ts]
+enforcedBy: [scripts/tests/extensions.test.cjs, scripts/tests/ext-sandbox.test.cjs]
 triggers: ["eklenti", "extension", "marketplace", "mağaza", "vsix", "open vsx", "tema yükle"]
 type: aksiyon
 ---
@@ -47,14 +47,20 @@ Kenar çubuğunda **Eklentiler** (`Ctrl+Shift+X`, yapboz simgesi). İki sekme: *
 
 **Ayar çizimi (P-13, 29.11.2026):** bu bileşen `useSettings()` yerine `useSettingValue(id)` / `useSettingsActions()` kullanır; yalnız kendi ayarı değişince yeniden çizilir (kaydırıcı sürüklerken). Yeni ayar okuyan kod aynı yolu izler.
 
+## Kod çalıştıran eklenti API'si (tasarım, 23.12.2026)
+Kod çalıştıran eklenti **hâlâ yoktur**. Güvenli ilk dilimin tasarımı [[eklenti-api-tasarimi]] notundadır (yerel `.nova/extensions/<ad>/`, manifest `contributes.commands`, izinler varsayılan yok, ağ yok, başlık CSP'li `nova-ext:` + `sandbox` iframe + Worker, ayar varsayılan KAPALI). Yalnız saf politika katmanı yazıldı: `src/services/extSandboxPolicy.ts` (manifest/ileti şeması, izin kapısı, boyut-derinlik sınırı), testi `ext-sandbox.test.cjs`. Çalıştırma ortamı gerçek Electron doğrulaması gerektirdiği için bilerek ertelendi. Open VSX VSIX'lerine dokunulmaz (yalnız tema).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
-- **Denetleyen testler:** `extensions.test.cjs`
-- **İzlediği kod:** `src/services/extensionsService.ts`, `electron/workspace/ext.cjs`, `src/components/ExtensionsPanel.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` eklentileri listeler; MCP kenar çubuğu ayrıntılı|12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` e…]] · [[karar-2026-12#09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağlayıcı/eklenti ayrı pencerede|09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağla…]] · [[karar-2026-12#09.12.2026 — Bağlayıcılar/eklentiler için özgün simge|09.12.2026 — Bağlayıcılar/eklentiler için özgün simge]] · [[karar-2026-12#07.12.2026 — Eklentiler gerçek canlı veriye bağlanır (kurucu isteği)|07.12.2026 — Eklentiler gerçek canlı veriye bağlanır (k…]] · [[karar-2026-12#04.12.2026 — Prettier TypeScript eklentisi için gecikmeli parça bütçesi|04.12.2026 — Prettier TypeScript eklentisi için gecikme…]]
+- **Ayrıntı notları:** [[eklenti-api-tasarimi]]
+- **Denetleyen testler:** `extensions.test.cjs`, `ext-sandbox.test.cjs`
+- **İzlediği kod:** `src/services/extensionsService.ts`, `electron/workspace/ext.cjs`, `src/components/ExtensionsPanel.tsx`, `src/services/extSandboxPolicy.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[security-kvkk]] (kod ×1, test ×1)
+- **Açık işler:** [[20261223-150949-eklenti-sandbox-d5ae|23.12.2026 · eklenti-sandbox]]: nova-ext: protokolü + sandbox iframe + Worker uygulaması gerçek Electron'da doğrulanmalı …
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]] · [[karar-2026-12#12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` eklentileri listeler; MCP kenar çubuğu ayrıntılı|12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` e…]] · [[karar-2026-12#09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağlayıcı/eklenti ayrı pencerede|09.12.2026 — Eklentiler = canlı GitHub pazaryeri; bağla…]] · [[karar-2026-12#09.12.2026 — Bağlayıcılar/eklentiler için özgün simge|09.12.2026 — Bağlayıcılar/eklentiler için özgün simge]] · [[karar-2026-12#07.12.2026 — Eklentiler gerçek canlı veriye bağlanır (kurucu isteği)|07.12.2026 — Eklentiler gerçek canlı veriye bağlanır (k…]]
 - **Son sürümler (tahmini):** [[v1.24.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

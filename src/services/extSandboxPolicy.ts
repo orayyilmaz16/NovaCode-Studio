@@ -1,0 +1,172 @@
+// Kod çalıştıran eklenti API'sinin SAF politika katmanı (tasarım: docs/brain/details/eklenti-api-tasarimi.md).
+// Bu dosya KOD ÇALIŞTIRMAZ: eval, Function, Worker, iframe, ağ yok; hiçbir yere bağlı değildir (çalıştırma ortamı bilerek yazılmadı, bkz. tasarım notu §5).
+// İçerik: bildirimsel manifest doğrulaması, varsayılan-yok izin modeli, ileti şeması + boyut/derinlik sınırı, API çağrısı yetkilendirme.
+// Gelecekteki yalıtım katmanı gelen HER iletiyi buradan geçirmeden işlemez; eklenti verisi güvenilmeyen girdidir.
+
+export const EXT_API_VERSION = 1;
+export const EXT_PERMISSIONS = ['workspace.read'] as const;
+export type ExtPermission = (typeof EXT_PERMISSIONS)[number];
+export type ExtMethod = 'window.showMessage' | 'workspace.readActiveFileText';
+
+export const EXT_LIMITS = {
+  manifestBytes: 16 * 1024,
+  codeBytes: 128 * 1024,
+  messageBytes: 64 * 1024,
+  resultTextBytes: 512 * 1024,
+  showMessageChars: 500,
+  maxCommands: 20,
+  maxPending: 8,
+  activateTimeoutMs: 3000,
+  callTimeoutMs: 2000,
+  maxDepth: 6,
+} as const;
+
+// eslint-disable-next-line no-control-regex
+const CTRL = /[\u0000-\u001f\u007f]/;
+// Düz metin ek kısıtı: bidi/sıfır genişlik denetim karakterleri (görsel sahtecilik) iletide yok sayılır.
+const BIDI = /[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g;
+const BIDI_ANY = /[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/;
+const NAME_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
+const CMD_RE = /^[a-z0-9][a-z0-9.-]{0,59}$/;
+const VERSION_RE = /^\d{1,4}\.\d{1,4}\.\d{1,4}$/;
+const MAIN_RE = /^[A-Za-z0-9_-][A-Za-z0-9_./-]{0,78}\.js$/;
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+export interface ExtCommand { id: string; title: string }
+export interface ExtManifest {
+  name: string;
+  version: string;
+  main: string;
+  permissions: ExtPermission[];
+  commands: ExtCommand[];
+}
+export type Checked<T> = { ok: true; value: T } | { ok: false; error: string };
+const bad = (error: string): { ok: false; error: string } => ({ ok: false, error });
+
+const isPlainObject = (v: unknown): v is Record<string, unknown> => {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
+  const p = Object.getPrototypeOf(v);
+  return p === Object.prototype || p === null;
+};
+const bytes = (s: string) => new TextEncoder().encode(s).length;
+const onlyKeys = (o: Record<string, unknown>, allowed: string[]) => {
+  for (const k of Object.keys(o)) if (FORBIDDEN_KEYS.has(k) || !allowed.includes(k)) return k;
+  return null;
+};
+export const isLabel = (v: unknown, max = 80): v is string => typeof v === 'string' && v.trim().length > 0 && v.length <= max && !CTRL.test(v) && !BIDI_ANY.test(v);
+
+/** Bildirimsel manifest (`.nova/extensions/<ad>/extension.json`). Bilinmeyen alan, ayrıcalıklı anahtar, kötü yol reddedilir. */
+export function validateManifest(raw: unknown, rawBytes?: number): Checked<ExtManifest> {
+  if (typeof rawBytes === 'number' && rawBytes > EXT_LIMITS.manifestBytes) return bad('manifest-too-large');
+  if (!isPlainObject(raw)) return bad('manifest-shape');
+  const k = onlyKeys(raw, ['name', 'version', 'main', 'permissions', 'contributes', 'apiVersion']);
+  if (k) return bad('manifest-unknown-key');
+  if (raw.apiVersion !== EXT_API_VERSION) return bad('api-version');
+  if (typeof raw.name !== 'string' || !NAME_RE.test(raw.name)) return bad('name');
+  if (typeof raw.version !== 'string' || !VERSION_RE.test(raw.version)) return bad('version');
+  if (typeof raw.main !== 'string' || !MAIN_RE.test(raw.main) || raw.main.split('/').some((s) => s === '..' || s === '.' || s === '')) return bad('main');
+  const perms: ExtPermission[] = [];
+  if (raw.permissions !== undefined) {
+    if (!Array.isArray(raw.permissions) || raw.permissions.length > EXT_PERMISSIONS.length) return bad('permissions');
+    for (const p of raw.permissions) {
+      if (typeof p !== 'string' || !(EXT_PERMISSIONS as readonly string[]).includes(p)) return bad('permission-unknown');
+      if (perms.includes(p as ExtPermission)) return bad('permission-duplicate');
+      perms.push(p as ExtPermission);
+    }
+  }
+  const commands: ExtCommand[] = [];
+  const c = raw.contributes;
+  if (c !== undefined) {
+    if (!isPlainObject(c) || onlyKeys(c, ['commands'])) return bad('contributes');
+    if (c.commands !== undefined) {
+      if (!Array.isArray(c.commands) || c.commands.length > EXT_LIMITS.maxCommands) return bad('commands');
+      for (const it of c.commands) {
+        if (!isPlainObject(it) || onlyKeys(it, ['id', 'title'])) return bad('command-shape');
+        if (typeof it.id !== 'string' || !CMD_RE.test(it.id) || commands.some((x) => x.id === it.id)) return bad('command-id');
+        if (!isLabel(it.title)) return bad('command-title');
+        commands.push({ id: it.id, title: (it.title as string).trim() });
+      }
+    }
+  }
+  return { ok: true, value: { name: raw.name, version: raw.version, main: raw.main, permissions: perms, commands } };
+}
+
+/** JSON benzeri değer: yalnız düz nesne/dizi/string/sonlu sayı/bool/null; derinlik ve bayt sınırlı, döngü yok, ayrıcalıklı anahtar yok. */
+export function boundedJsonSize(v: unknown, maxBytes: number = EXT_LIMITS.messageBytes, maxDepth: number = EXT_LIMITS.maxDepth): number {
+  let total = 0;
+  const seen = new Set<unknown>();
+  const walk = (x: unknown, d: number): boolean => {
+    if (total > maxBytes || d > maxDepth) return false;
+    if (x === null || typeof x === 'boolean') { total += 4; return true; }
+    if (typeof x === 'number') { total += 8; return Number.isFinite(x); }
+    if (typeof x === 'string') { total += bytes(x) + 2; return total <= maxBytes; }
+    if (typeof x !== 'object' || seen.has(x)) return false;
+    seen.add(x);
+    if (Array.isArray(x)) { total += 2; for (const i of x) if (!walk(i, d + 1)) return false; return true; }
+    if (!isPlainObject(x)) return false;
+    for (const key of Object.keys(x)) {
+      if (FORBIDDEN_KEYS.has(key)) return false;
+      total += bytes(key) + 3;
+      if (!walk(x[key], d + 1)) return false;
+    }
+    return true;
+  };
+  return walk(v, 0) && total <= maxBytes ? total : -1;
+}
+
+export type ExtToHost =
+  | { t: 'ready' }
+  | { t: 'done'; id: number }
+  | { t: 'fail'; id: number; reason: string }
+  | { t: 'call'; id: number; method: ExtMethod; args: unknown[] };
+export type HostToExt =
+  | { t: 'activate' }
+  | { t: 'run'; id: number; command: string }
+  | { t: 'result'; id: number; ok: boolean; value?: string; error?: string };
+
+const isId = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 1_000_000_000;
+
+/** Eklentiden gelen ham iletiyi şemaya göre doğrular (boyut/derinlik dahil). Geçersiz her şey reddedilir, kısmi kabul yok. */
+export function parseExtMessage(raw: unknown): Checked<ExtToHost> {
+  if (boundedJsonSize(raw) < 0) return bad('message-size-or-shape');
+  if (!isPlainObject(raw)) return bad('message-shape');
+  switch (raw.t) {
+    case 'ready': return onlyKeys(raw, ['t']) ? bad('message-keys') : { ok: true, value: { t: 'ready' } };
+    case 'done': return onlyKeys(raw, ['t', 'id']) || !isId(raw.id) ? bad('message-done') : { ok: true, value: { t: 'done', id: raw.id } };
+    case 'fail': {
+      if (onlyKeys(raw, ['t', 'id', 'reason']) || !isId(raw.id) || typeof raw.reason !== 'string') return bad('message-fail');
+      return { ok: true, value: { t: 'fail', id: raw.id, reason: raw.reason.replace(BIDI, '').replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 200) } };
+    }
+    case 'call': {
+      if (onlyKeys(raw, ['t', 'id', 'method', 'args']) || !isId(raw.id) || !Array.isArray(raw.args) || raw.args.length > 2) return bad('message-call');
+      if (raw.method !== 'window.showMessage' && raw.method !== 'workspace.readActiveFileText') return bad('method-unknown');
+      return { ok: true, value: { t: 'call', id: raw.id, method: raw.method, args: raw.args } };
+    }
+    default: return bad('message-type');
+  }
+}
+
+/** API çağrısı yetkisi: varsayılan YOK. Yalnız manifestte beyan edilen ve kullanıcının onayladığı izinler geçerlidir. */
+export function authorizeCall(method: ExtMethod, granted: readonly ExtPermission[]): Checked<true> {
+  if (method === 'window.showMessage') return { ok: true, value: true };
+  if (method === 'workspace.readActiveFileText') return granted.includes('workspace.read') ? { ok: true, value: true } : bad('permission-denied');
+  return bad('method-unknown');
+}
+
+/** showMessage argümanı: tek metin, düz metin olarak gösterilir (HTML yok); denetim/bidi karakterleri atılır, uzunluk sınırlı. */
+export function parseShowMessageArgs(args: unknown[]): Checked<string> {
+  if (args.length !== 1 || typeof args[0] !== 'string') return bad('args-shape');
+  const t = args[0].replace(BIDI, '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim();
+  if (!t || t.length > EXT_LIMITS.showMessageChars) return bad('args-text');
+  return { ok: true, value: t };
+}
+
+/** Salt okunur dosya sonucu eklentiye gitmeden önce boyut sınırı. Gizli dosya (SECRET_FILE) reddi çağıran tarafın işidir (tasarım notu §4). */
+export function capReadResult(text: string): string {
+  return text.length > EXT_LIMITS.resultTextBytes ? text.slice(0, EXT_LIMITS.resultTextBytes) : text;
+}
+
+/** Bekleyen çağrı sayacı: eklenti ileti seli göndererek ana iş parçacığını boğamaz. */
+export function canQueueCall(pending: number): boolean {
+  return Number.isInteger(pending) && pending >= 0 && pending < EXT_LIMITS.maxPending;
+}
