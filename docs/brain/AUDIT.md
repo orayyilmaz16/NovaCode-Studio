@@ -99,4 +99,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2024, `src/i18n/uiTextTheme.ts` 1476, `src/components/FileTree.tsx` 1306, `src/components/GitPanel.tsx` 1180, `src/components/SettingsPage.tsx` 1082, `src/i18n/uiText.ts` 982
-- Üretim paketi (dist varsa): toplam JS 9859 KB; en büyük: PtyView-Dtp_KTZt.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB
+- Üretim paketi (dist varsa): toplam JS 9665 KB; en büyük: index-CvwVZztD.js 384 KB, PtyView-DaSazi3Y.js 327 KB, i18n-later-DUi6ug5D.js 316 KB, babel-1v-hkW-n.js 312 KB
