@@ -27,6 +27,7 @@ import {
   ClipboardPaste,
   Undo2,
   Info,
+  Columns,
 } from 'lucide-react';
 import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
@@ -65,6 +66,8 @@ export interface FileTreeProps {
   canUndo?: boolean;
   onUndo?: () => void;
   onProperties?: (item: FileItem) => void;
+  /** Seçili iki dosyayı yan yana karşılaştırır (git dışı). */
+  onCompare?: (a: FileItem, b: FileItem) => void;
   /** Sürükle-bırak: mutlak kaynak yolu çalışma klasörü içindeki hedef klasöre taşınır. */
   onMove?: (srcPath: string, targetDir: string) => void;
   onDelete: (id: string) => void;
@@ -185,6 +188,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   canUndo,
   onUndo,
   onProperties,
+  onCompare,
   onMove,
   onDelete,
   onRefresh,
@@ -549,6 +553,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
         { label: t('expCut'), icon: <Scissors size={13} />, shortcut: 'Ctrl+X', onClick: () => setClip({ items: many, mode: 'cut' }) },
         { label: t('expPaste'), icon: <ClipboardPaste size={13} />, shortcut: 'Ctrl+V', disabled: !clip || !onPaste, onClick: () => pasteInto(targetDir(item)) },
         { separator: true },
+        { label: t('expCompare'), icon: <Columns size={13} />, disabled: !(many.length === 2 && many.every((i) => i.type === 'file' && i.path)) || !onCompare, onClick: () => onCompare?.(many[0], many[1]) },
         { label: t('expCopyPaths'), icon: <Copy size={13} />, disabled: !paths.length, onClick: () => copy(paths.join('\n')) },
         { label: t('expCopyRelPaths'), icon: <Copy size={13} />, disabled: !paths.length, onClick: () => copy(paths.map(relPath).join('\n')) },
         { separator: true },

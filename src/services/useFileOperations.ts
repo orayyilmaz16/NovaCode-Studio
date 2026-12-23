@@ -175,6 +175,36 @@ export function useFileOperations(d: FileOperationsDeps) {
     }
   };
 
+  /** İki dosyayı karşılaştırır (git dışı): yan yana fark sekmesi açar. Açıkta kaydedilmemiş düzenleme varsa disk yerine o içerik kullanılır. */
+  const handleCompare = async (a: FileItem, b: FileItem) => {
+    const api = window.electronAPI;
+    if (!api || !a.path || !b.path || a.path === b.path) return;
+    const read = async (f: FileItem): Promise<{ text: string; note?: 'binary' | 'tooLarge' }> => {
+      const live = liveContent.current.get(f.id);
+      if (live !== undefined) return { text: live };
+      const r = await api.readFile(f.path!);
+      if (typeof r === 'string') return { text: r };
+      return { text: '', note: r.error === 'binary-file' ? 'binary' : 'tooLarge' };
+    };
+    try {
+      const [ra, rb] = await Promise.all([read(a), read(b)]);
+      const note = ra.note ?? rb.note;
+      setOpenFiles((prev) => {
+        const item: FileItem = {
+          id: `diff:compare:${a.path}|${b.path}`,
+          name: t('expCompareTitle').replace('{a}', a.name).replace('{b}', b.name),
+          type: 'file',
+          language: languageFromName(b.name),
+          diff: { original: ra.text, modified: rb.text, filePath: b.path!, note },
+        };
+        return prev.some((f) => f.id === item.id) ? prev.map((f) => (f.id === item.id ? item : f)) : [...prev, item];
+      });
+      setActiveFileId(`diff:compare:${a.path}|${b.path}`);
+    } catch (err) {
+      addLog('error', err instanceof Error ? err.message : String(err));
+    }
+  };
+
   /** Özellikler: boyut, tarih, (klasörse) öğe sayısı çıktı paneline yazılır; yalnız salt okunur üst veri. */
   const handleProperties = async (item: FileItem) => {
     const api = window.electronAPI;
@@ -214,5 +244,5 @@ export function useFileOperations(d: FileOperationsDeps) {
     }
   };
 
-  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, handleProperties, undoCount };
+  return { refreshTree, handleCreateFile, remapTabs, handleRename, handleMove, handleDeleteFile, handleDuplicate, handlePaste, handleUndo, handleProperties, handleCompare, undoCount };
 }

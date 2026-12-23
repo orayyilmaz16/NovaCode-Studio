@@ -38,6 +38,8 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
   ok(/api\.deleteItem\(plan\.path\)/.test(ops) && !/permanent/.test(ops.slice(ops.indexOf('handleUndo'))), 'geri alma kopyayı çöp kutusuna taşır, kalıcı silme istemez');
   ok(/\[currentRootPath\]\);/.test(ops) && /undoRef\.current = \[\]/.test(ops), 'çalışma klasörü değişince yığın sıfırlanır');
   ok(/existed = await api\.readDirectory\(parent\)/.test(ops) && /if \(made && !existed\) record\(\{ kind: 'create'/.test(ops), 'oluştur: yalnız önceden olmayan öğe geri alma yığınına yazılır (var olan dosya çöpe gitmez)');
+  ok(/handleCompare = async/.test(ops) && /liveContent\.current\.get\(f\.id\)/.test(ops) && /diff:compare:/.test(ops), 'karşılaştır: iki dosya okunur, kaydedilmemiş içerik önceliklidir, fark sekmesi açılır');
+  ok(/many\.length === 2 && many\.every\(\(i\) => i\.type === 'file'/.test(rd('src/components/FileTree.tsx')) && /onCompare=\{eCompare\}/.test(rd('src/App.tsx')), 'karşılaştır: yalnız tam iki dosya seçiliyken etkin, App bağlar');
   const tree = rd('src/components/FileTree.tsx');
   ok(/expCopyName/.test(rd('src/components/FileTree.tsx')) && /expCopyPaths/.test(rd('src/components/FileTree.tsx')) && /expProperties/.test(rd('src/components/FileTree.tsx')), 'gezgin menüsü: adı kopyala, yolları kopyala (çoklu seçim) ve Özellikler var');
   ok(/e\.altKey && !e\.shiftKey[^\n]*'Enter'[^\n]*onProperties/.test(rd('src/components/FileTree.tsx')) && /e\.altKey && e\.shiftKey[^\n]*'c'/.test(rd('src/components/FileTree.tsx')), 'gezgin klavyesi: Alt+Enter Özellikler, Shift+Alt+C yolu kopyalar');

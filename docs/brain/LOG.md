@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 23.12.2026 12:40 · auto/dosya-karsilastir
+<!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc2NyaXB0cy90 -->
+- Alan: [[actions/qa-automation|qa-automation]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/explorer|explorer]], [[actions/i18n|i18n]]
+- Kod (6): `scripts/e2e-live.cjs`, `scripts/tests/file-undo.test.cjs`, `src/App.tsx`, `src/components/FileTree.tsx`, `src/i18n/uiText.ts`, `src/services/useFileOperations.ts`
+- Belge (24): `AGENT.md`, `changelog.d/README.md`, `docs/brain/MAP.md`, `docs/brain/actions/brain-maintenance.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/performance.md`, `docs/brain/actions/qa-automation.md` … (+16)
+- Durum: ✓ belgelendi
+
 ## 23.12.2026 12:31 · auto/editor-satir-sonu-yer-imi
 <!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc3JjL0FwcC50 -->
 - Alan: [[actions/qa-automation|qa-automation]], [[actions/ui-design|ui-design]], [[actions/text-buffer|text-buffer]], [[actions/editor-tools|editor-tools]], [[actions/i18n|i18n]], [[actions/motion|motion]], [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/testing|testing]], [[actions/ui-design|ui-design]]
 - Kod (2): `scripts/tests/check-links.test.cjs`, `scripts/vault.mjs`
 - Belge (8): `AGENT.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/testing.md`, `docs/brain/actions/ui-design.md`, `docs/brain/decisions/karar-2026-12.md`, `durum.d/README.md`, `durum.d/20261213-111647-codeql-baglanti-duzeltme-f96e.md`
-- Durum: ✓ belgelendi
-
-## 13.12.2026 13:22 · auto/20261211-084744
-<!-- sig:c2NyaXB0cy9kb2Mtc3luYy5tanMsc2NyaXB0cy90 -->
-- Alan: [[actions/brain-maintenance|brain-maintenance]], [[actions/testing|testing]], [[actions/ui-design|ui-design]]
-- Kod (6): `scripts/doc-sync.mjs`, `scripts/tests/docsync.test.cjs`, `scripts/tests/vault.test.cjs`, `scripts/vault.mjs`, `scripts/tests/vault-hook.test.cjs`, `scripts/vault-hook.mjs`
-- Belge (11): `AGENT.md`, `CLAUDE.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/doc-sync.md`, `docs/brain/actions/obsidian.md`, `docs/brain/decisions/karar-2026-12.md` … (+3)
 - Durum: ✓ belgelendi

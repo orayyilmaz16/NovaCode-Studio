@@ -23,6 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-094008-kasa-notlari-bolme-18b3|docs · Kasa]] → [[explorer]] · [[testing]] · [[obsidian]]
+- [[20261223-093857-dosya-karsilastir-a754|feat · Gezgin]] → [[explorer]] · [[source-control]] · [[git-github]]
 - [[20261223-093040-yer-imleri-satir-sonu-90f9|feat · Editör]] → [[editor-tools]]
 
 Bağlam: [[MAP]]

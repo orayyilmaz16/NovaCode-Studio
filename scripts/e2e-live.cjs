@@ -259,6 +259,12 @@ async function explorerClipboard() {
     ok(await rightClickPick('f2.txt', 'Özellikler') && await rightClickPick('f2.txt', 'Adı kopyala'), 'menüde Özellikler ve Adı kopyala var, tıklanır');
     ok(await app.call(`function () { return document.querySelectorAll('[role=treeitem]').length > 3; }`), 'Özellikler sonrası ağaç ayakta');
 
+    // İki dosyayı seç → Seçilenleri karşılaştır: fark sekmesi açılır (git dışı)
+    ok(await clickWithMods('f1.txt', 0) && await clickWithMods('f2.txt', 2), 'f1.txt tıklandı, Ctrl+tık f2.txt');
+    ok(await rightClickPick('f1.txt', 'Seçilenleri karşılaştır'), 'menüden Seçilenleri karşılaştır seçildi');
+    ok(await waitFor(() => app.ev(`document.body.innerText.includes('f1.txt ↔ f2.txt')`), 8000), 'karşılaştırma sekmesi "f1.txt ↔ f2.txt" açıldı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('.monaco-diff-editor')`), 8000), 'yan yana fark görünümü çizildi');
+
     // Shift+tık aralık seçimi ve erişilebilirlik öznitelikleri
     ok(await clickWithMods('f1.txt', 0) && await clickWithMods('f3.txt', 8), 'f1.txt tıklandı, Shift+tık f3.txt');
     const sel = await app.call(`function (p1, p2, p3) { const g = (p) => document.querySelector('[role=treeitem][title="' + p.replace(/\\\\/g, '\\\\\\\\') + '"]'); return [p1, p2, p3].map((p) => g(p) && g(p).getAttribute('aria-selected')).join(','); }`, at('f1.txt'), at('f2.txt'), at('f3.txt'));
