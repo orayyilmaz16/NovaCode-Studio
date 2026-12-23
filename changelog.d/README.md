@@ -23,12 +23,13 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261223-151603-i18n-dil-parcalama-2995|improve · Performans]] → [[performance]] · [[docs/brain/actions/audit|audit]] · [[ui-design]]
+- [[20261223-155419-beta-workflow-yaml-0f13|docs · Sürüm]] → [[versioning]] · [[release]] · [[updates]]
+- [[20261223-151603-i18n-dil-parcalama-2995|improve · Performans]] → [[performance]] · [[ui-design]] · [[i18n]]
 - [[20261223-150946-eklenti-sandbox-64f6|docs · Eklentiler]] → [[extensions]] · [[ui-design]] · [[settings]]
 - [[20261223-150834-beta-kanali-a210|feat · Sürüm]] → [[updates]] · [[versioning]] · [[ci-cd]]
-- [[20261223-145607-olcum-notlari-4392|docs · Performans notları]] → [[performance]] · [[i18n]] · [[docs/brain/actions/audit|audit]]
+- [[20261223-145607-olcum-notlari-4392|docs · Performans notları]] → [[i18n]] · [[doc-sync]] · [[performance]]
 - [[20261223-144928-gezgin-gorev-menusu-096d|feat · Gezgin]] → [[explorer]]
-- [[20261223-144304-gezgin-sanallastirma-ed13|improve · Performans]] → [[explorer]] · [[performance]] · [[docs/brain/actions/audit|audit]]
+- [[20261223-144304-gezgin-sanallastirma-ed13|improve · Performans]] → [[explorer]] · [[performance]]
 - [[20261223-143555-kasa-baglanti-bolme-fcdd|docs · Kasa]] → [[explorer]] · [[monitoring]] · [[remote-ssh]]
 
 Bağlam: [[MAP]]

@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261223-155420-beta-workflow-yaml-1b3a|23.12.2026 · beta-workflow-yaml]] → [[versioning]]
 - [[20261223-151604-i18n-dil-parcalama-4ec7|23.12.2026 · i18n-dil-parcalama]] → [[i18n]]
 - [[20261223-150949-eklenti-sandbox-d5ae|23.12.2026 · eklenti-sandbox]] → [[extensions]]
 - [[20261223-150835-beta-kanali-279f|23.12.2026 · beta-kanali]] → [[versioning]]
@@ -40,9 +41,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261222-170108-gezgin-ctrl-surukle-e2e-a2d6|22.12.2026 · gezgin-ctrl-surukle-e2e]] → [[explorer]]
 - [[20261222-163436-calisma-alani-kancasi-kopyala-yapistir-e455|22.12.2026 · calisma-alani-kancasi-kopyala-yapistir]] → [[explorer]]
 - [[20261222-162553-dosya-islemleri-kancasi-cogalt-db40|22.12.2026 · dosya-islemleri-kancasi-cogalt]] → [[explorer]]
-- [[20261222-160641-e2e-ortulu-pencere-234e|22.12.2026 · e2e-ortulu-pencere]] → [[testing]]
 - [[20261222-155926-panel-eylemleri-kancasi-2820|22.12.2026 · panel-eylemleri-kancasi]] → [[performance]]
-- [[20261222-154936-canvas-testi-buyuk-kucuk-harf-55c1|22.12.2026 · canvas-testi-buyuk-kucuk-harf]] → [[testing]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]
 - [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]] → [[doc-sync]]

@@ -73,4 +73,5 @@ jobs:
           VERSION: ${{ steps.bump.outputs.version }}
           DRY: ${{ inputs.dry_run }}
           REASON: ${{ steps.bump.outputs.reason }}
-        run: echo "beta v${VERSION}: release=${RELEASE} dry_run=${DRY} ${REASON}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "beta v${VERSION}: release=${RELEASE} dry_run=${DRY} ${REASON}" >> "$GITHUB_STEP_SUMMARY"
