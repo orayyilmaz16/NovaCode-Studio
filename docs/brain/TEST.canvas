@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**46** aksiyon, **187** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **18**.",
+			"text": "## Kural → test bağı\n\n**46** aksiyon, **188** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **19**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -163,7 +163,7 @@
 		{
 			"id": "t-editor-tools",
 			"type": "text",
-			"text": "## editor-tools (4 test)\n\n[[editor-tools]]\n\n`bookmarks` · `pinned-tabs` · `editor-menus` · `workflow-tools`",
+			"text": "## editor-tools (5 test)\n\n[[editor-tools]]\n\n`bookmarks` · `pinned-tabs` · `editor-menus` · `workflow-tools` · `editor-explorer`",
 			"x": 520,
 			"y": 2164,
 			"width": 440,
@@ -173,7 +173,7 @@
 		{
 			"id": "t-explorer",
 			"type": "text",
-			"text": "## explorer (11 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +5",
+			"text": "## explorer (12 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +6",
 			"x": 520,
 			"y": 2376,
 			"width": 440,
@@ -363,7 +363,7 @@
 		{
 			"id": "t-search-palette",
 			"type": "text",
-			"text": "## search-palette (10 test)\n\n[[search-palette]]\n\n`search-scope` · `quick-open-query` · `recent-commands` · `todo-search` · `search-panel` · `search-redos` · +4",
+			"text": "## search-palette (11 test)\n\n[[search-palette]]\n\n`search-scope` · `quick-open-query` · `recent-commands` · `todo-search` · `search-panel` · `search-redos` · +5",
 			"x": 1040,
 			"y": 2704,
 			"width": 440,

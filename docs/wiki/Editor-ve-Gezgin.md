@@ -29,6 +29,12 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - **Karşılaştır:** iki dosyayı seçip sağ tık → Seçilenleri karşılaştır; yan yana fark sekmesi açılır (git gerekmez, kaydedilmemiş düzenlemeler dahil)
 - **Diskle karşılaştır:** sekmeye sağ tık (ya da palette) → Diskle karşılaştır; kaydedilmemiş içerik ile diskteki dosya yan yana açılır (yalnız satır sonu farkı sayılmaz)
 - **Yalnız değişen dosyalar:** gezgin görünüm menüsü (…) → Yalnız değişen dosyalar; Git'te değişenler ve onlara giden klasörler kalır (Git işaretleri açık olmalı)
+- **Dosya türüne göre süz:** gezginde Ctrl+F ile açılan filtre kutusuna `ext:ts`, `ext:ts,tsx` ya da `.md` yaz; ad parçasıyla birleştirebilirsin (`ext:ts auth`)
+- **Yalnız değişenler kalıcı:** Ayarlar → Dosyalar → "Gezginde yalnız değişen dosyalar" ya da görünüm menüsü; klasör Git deposu değilse ağaç olduğu gibi görünür
+- **Değişen dosyalar arasında gez:** komut paleti → Sonraki / Önceki değişen dosya (uçlarda başa/sona sarar; Git durumu ve GitHub hesabı gerekir, yoksa nedenini söyler)
+- **Sekme grupları:** komut paleti → Sekme grupları; açık sekmelerini bir adla kaydet, satıra tıklayıp geri yükle, sil ya da Tümünü unut. Yalnız çalışma klasörünün dosya yolları bu cihazda saklanır (içerik değil); geri yüklerken mevcut sekmeler kapanmaz, bulunamayan dosyalar atlanır
+- **Kaydedilmedi işareti:** yazdıklarını geri alıp kayıtlı içeriğe dönünce sekmedeki nokta kalkar
+- **Girinti çevirme geri alınır:** girintiyi sekmeye/boşluğa çevirip Ctrl+Z yapınca girinti ayarı da eski haline döner (Ctrl+S metni yeniden çevirmez)
 - **Sekme sabitleme:** sekmedeki iğneye basınca sekme başa gelir ve Ctrl+W, orta tık ya da X ile kapanmaz; iğneyi tekrar basınca kaldırırsın (yalnız bu cihazda saklanır)
 - **Sekme menüsü:** sekmeye sağ tık (klavyede Menü tuşu ya da Shift+F10): Diğerlerini / Sağdakileri / Kaydedilenleri kapat, yolu kopyala, sabitle, sağa böl. Toplu kapatma sabitlenmiş ve kaydedilmemiş sekmeleri atlar
 - **Girinti menüsü:** durum çubuğundaki "Boşluklar: 4" yazısına tıkla: boşluk/sekme, genişlik (2/3/4/8), girintiyi boşluğa ya da sekmeye çevir, dosyadan algıla (yalnız o belge için)
@@ -57,6 +63,7 @@ Karşılama sayfasında **Senin için** bölümü vardır: kullanımına göre s
 | Dosyayı belirli satırda aç | `Ctrl+P` → `dosya:satır` (örn. `app.tsx:42`) |
 | Projede ara ve değiştir | `Ctrl+Shift+F` |
 | Aramayı dosyalarla sınırla | Arama panelinde süzgeç düğmesi: "Dahil edilecek dosyalar" (`src/**, *.ts`) ve "Hariç tutulacak dosyalar" (`**/*.test.ts, docs`); bul-değiştir önizlemesi de bu kapsama uyar; Akıllı/AI aramada ve uzak (SSH) çalışma alanı aramasında da geçerlidir |
+| Aramayı açık sekmelerle ya da Git değişiklikleriyle sınırla | Süzgeç düğmesi → Hızlı kapsam: "Yalnız açık sekmeler" / "Git ile değişenler" (Git oturumu yoksa gri ve nedeni yazılı) |
 | Markdown'ı HTML olarak kaydet | Önizleme çubuğundaki indir düğmesi (betiksiz tek dosya; PDF için tarayıcıdan Yazdır) |
 | Çoklu imleç | `Alt` + tık (Ayarlar → Düzenleyici → İmleç'ten `Ctrl/Cmd` yapılabilir) |
 | Projedeki TODO ve FIXME satırları | Komut paleti → "TODO ve FIXME ara" |

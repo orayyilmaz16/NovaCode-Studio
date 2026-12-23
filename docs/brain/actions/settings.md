@@ -70,6 +70,9 @@ Yeni ayarlar: `localHistory` (varsayılan açık), `localHistoryMax` (5-30). Kul
 ## "Değiştirilenler" görünümü (23.12.2026)
 Ayarlar başlığındaki **Değiştirilenler (N)** düğmesi tüm kategorilerde yalnız varsayılandan farklı ayarları kategoriye göre gruplayıp listeler; arama kutusuyla birlikte çalışır (arama yalnız değişenler içinde). Görünüm açıkken **Listelenenleri varsayılana döndür (N)** onay sorar ve her ayar için mevcut `reset(id)` çağrılır (yeni şema anahtarı yok, `resetAll` ayrıdır). Mantık `src/services/settingsModified.ts` (`modifiedIds`, `keepModified`); sayfa yalnız küme değişince çizilir (`useSettingsSlice`). Kategori/sonuç seçilince ya da dışarıdan yönlendirilince görünüm kapanır. Metinler `uiTextAiTools.ts` (`sx*`). Test: `settings-modified.test.cjs`. Veri yalnız cihazdaki ayarlardır.
 
+## Yeni ayar: treeChangedOnly (23.12.2026)
+Dosyalar → Gezgin: **Gezginde yalnız değişen dosyalar** (`treeChangedOnly`, toggle, varsayılan kapalı). Etiket/açıklama `set_treeChangedOnly` / `setDesc_treeChangedOnly` `uiTextEdExplorer.ts` içinde (8 dil). Okuma `FileTree.tsx`; depo değilse ağaç budanmaz (bkz. [[explorer]]).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

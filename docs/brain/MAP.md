@@ -27,6 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261223-185751-editor-gezgin-3-8522|23.12.2026 · editor-gezgin-3]]: gerçek Electron'da elle denenmedi (tür süzgeci, sekme grupları penceresi, Monaco'da çevir-Ctrl+Z-Ctrl+S, önayarla arama); değişen dosyalar gezintisi ve Git önayarı GitHub oturumu istediği için gerçek depoda denenemedi… → [[editor-tools]]
 - [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]]: Git arayüzü e2e'de denenemiyor (GitHub oturumu ister); SSH kapsamı gerçek sunucuda denenmedi. → [[qa-automation]]
 - [[20261223-175558-ai-ayar-onizleme-ekler-a0f7|23.12.2026 · ai-ayar-onizleme-ekler]]: gerçek Electron'da elle denenmedi (şablon penceresi, dosya seçici, editör-önizleme kaydırma akıcılığı); önizleme→editör ters kaydırma ve şablon klasör paylaşımı ayrı iş. → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]]: gerçek Electron'da elle denenmedi (sekme menüsü, görünüm menüsü, indirme/kaydetme penceresi, SSH sekmelerinde diskle karşılaştır). → [[editor-tools]]

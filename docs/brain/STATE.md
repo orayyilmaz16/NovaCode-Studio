@@ -127,7 +127,7 @@
 | `electron/workspace/fs-ipc.cjs` | 731 |
 | `electron/workspace/history.cjs` | 171 |
 | `electron/workspace/preview.cjs` | 78 |
-| `electron/workspace/search-glob.cjs` | 83 |
+| `electron/workspace/search-glob.cjs` | 87 |
 | `electron/workspace/search-rules.cjs` | 7 |
 | `electron/workspace/search.cjs` | 410 |
 | `electron/workspace/snippets.cjs` | 106 |
@@ -182,10 +182,11 @@
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
 | `src/components/EditorArea.tsx` | 954 |
+| `src/components/EditorNavHost.tsx` | 65 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 68 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1320 |
+| `src/components/FileTree.tsx` | 1327 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GettingStarted.tsx` | 63 |
 | `src/components/GitCompare.tsx` | 128 |
@@ -231,7 +232,7 @@
 | `src/components/RemoteMenu.tsx` | 162 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
-| `src/components/SearchPanel.tsx` | 667 |
+| `src/components/SearchPanel.tsx` | 701 |
 | `src/components/SettingsPage.tsx` | 1111 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -241,6 +242,7 @@
 | `src/components/StatusCursor.tsx` | 203 |
 | `src/components/StatusIndent.tsx` | 48 |
 | `src/components/TabContextMenu.tsx` | 57 |
+| `src/components/TabSetsDialog.tsx` | 99 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 765 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
@@ -281,6 +283,7 @@
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/bulkRename.ts` | 46 |
 | `src/services/changedFilter.ts` | 28 |
+| `src/services/changedNav.ts` | 47 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 164 |
 | `src/services/commitType.ts` | 31 |
@@ -297,9 +300,10 @@
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
 | `src/services/devContainer.ts` | 134 |
-| `src/services/editorBridge.ts` | 332 |
+| `src/services/dirtyState.ts` | 31 |
+| `src/services/editorBridge.ts` | 339 |
 | `src/services/editorTheme.ts` | 130 |
-| `src/services/editorToolCommands.ts` | 20 |
+| `src/services/editorToolCommands.ts` | 25 |
 | `src/services/environments.ts` | 63 |
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
@@ -327,6 +331,7 @@
 | `src/services/httpClient.ts` | 63 |
 | `src/services/httpFile.ts` | 75 |
 | `src/services/indentTools.ts` | 13 |
+| `src/services/indentUndo.ts` | 33 |
 | `src/services/keybindings.ts` | 289 |
 | `src/services/lang.ts` | 26 |
 | `src/services/lineDiff.ts` | 71 |
@@ -359,6 +364,7 @@
 | `src/services/recentCommands.ts` | 34 |
 | `src/services/recentFiles.ts` | 34 |
 | `src/services/recentFolders.ts` | 34 |
+| `src/services/searchPresets.ts` | 60 |
 | `src/services/searchSmart.ts` | 300 |
 | `src/services/session.ts` | 103 |
 | `src/services/settings.ts` | 461 |
@@ -370,6 +376,7 @@
 | `src/services/snippetsIo.ts` | 28 |
 | `src/services/splitLayout.ts` | 135 |
 | `src/services/tabMenu.ts` | 27 |
+| `src/services/tabSets.ts` | 107 |
 | `src/services/tasks.ts` | 135 |
 | `src/services/terminalBridge.ts` | 54 |
 | `src/services/terminalExport.ts` | 49 |
@@ -382,6 +389,7 @@
 | `src/services/timeAgo.ts` | 23 |
 | `src/services/todoSearch.ts` | 6 |
 | `src/services/tokenGuides.ts` | 188 |
+| `src/services/treeFilter.ts` | 38 |
 | `src/services/trustService.ts` | 94 |
 | `src/services/updateService.ts` | 31 |
 | `src/services/useBackgroundUpdates.ts` | 28 |
@@ -416,7 +424,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 990 |
+| `src/i18n/uiText.ts` | 991 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -429,6 +437,7 @@
 | `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 595 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
+| `src/i18n/uiTextEdExplorer.ts` | 150 |
 | `src/i18n/uiTextEditor.ts` | 103 |
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextExtSandbox.ts` | 90 |
@@ -565,6 +574,7 @@
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
 | `scripts/tests/e2e-live.test.cjs` | 21 |
+| `scripts/tests/editor-explorer.test.cjs` | 179 |
 | `scripts/tests/editor-menus.test.cjs` | 89 |
 | `scripts/tests/egress.test.cjs` | 45 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
@@ -753,10 +763,10 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1551 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1590 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-144 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+145 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -834,6 +844,7 @@
 | Dosyalar ve kayıt | `treeCompactFolders` | Klasörleri sıkıştır | toggle | `false` |  |
 | Dosyalar ve kayıt | `treeIconStyle` | Dosya simgesi stili | select | `"color"` | color, minimal |
 | Dosyalar ve kayıt | `treeAutoReveal` | Etkin dosyayı Gezgin'de göster | toggle | `true` |  |
+| Dosyalar ve kayıt | `treeChangedOnly` | Gezginde yalnız değişen dosyalar | toggle | `false` |  |
 | Çalıştır ve önizleme | `previewAutoOpen` | HTML açılınca önizlemeyi otomatik aç | toggle | `true` |  |
 | Çalıştır ve önizleme | `runSaveBefore` | Çalıştırmadan önce kaydet | toggle | `true` |  |
 | Çalıştır ve önizleme | `runClearTerminal` | Çalıştırmadan önce terminali temizle | toggle | `false` |  |

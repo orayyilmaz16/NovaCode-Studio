@@ -59,7 +59,7 @@ import { useWindowLayout } from './services/useWindowLayout';
 import { useBackgroundUpdates } from './services/useBackgroundUpdates';
 import { useFullscreenState, useDensityAttribute, useZenShortcuts, useLocalhostUrl, useEscClose } from './services/useShellListeners';
 import { useUsageTracking } from './services/useUsageTracking';
-import { HelpLayer } from './components/HelpLayer'; import { StatusIndent } from './components/StatusIndent';
+import { HelpLayer } from './components/HelpLayer'; import { StatusIndent } from './components/StatusIndent'; import { settleDirty } from './services/dirtyState'; import { EditorNavHost } from './components/EditorNavHost';
 import { useMcpTip } from './components/McpActivity';
 import { ActivityBar } from './components/ActivityBar';
 import { buildAppMenus, buildPaletteCommands } from './services/appMenus';
@@ -713,7 +713,7 @@ export function App() {
   const handleContentChange = (id: string, newContent: string) => {
     if (!openFilesRef.current.some((x) => x.id === id)) return; // sekme bu arada kapandı
     liveContent.current.set(id, newContent);
-    markDirty(id);
+    if (!settleDirty(openFilesRef, setOpenFiles, id, newContent)) markDirty(id); // geri alıp kayıtlı içeriğe dönülünce işaret kalkar
     setLiveTick((n) => n + 1);
   };
 
@@ -1369,7 +1369,7 @@ export function App() {
       <LazyPanel><McpUndoToast /></LazyPanel>
       {extSandboxOn && <LazyPanel><ExtSandboxUi /></LazyPanel>}
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
-      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} />
+      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} /><EditorNavHost openFiles={openFiles} activeFileId={activeFileId} rootPath={currentRootPath} gitStatus={gitStatus} />
       {remoteMenu && (
         <LazyPanel>
           <RemoteMenu
@@ -1616,7 +1616,7 @@ export function App() {
                 <div key="files" className="animate-sidebar-in h-full">
                   <FileTree
                     isLoading={isLoadingProject}
-                    gitDecor={gitDecor}
+                    gitDecor={gitDecor} gitRepo={gitStatus.isRepo}
                     files={files}
                     openFiles={openFiles}
                     activeFileId={activeFileId}
@@ -1659,7 +1659,7 @@ export function App() {
               )}
               {activeSidebarTab === 'search' && (
                 <div key="search" className="animate-sidebar-in h-full">
-                  <LazyPanel><SearchPanel hasFolder={!!currentRootPath} rootPath={currentRootPath} seed={searchSeed} onOpenResult={(p, line) => void openFileAt(p, line)} dirtyPaths={openFiles.filter((f) => f.isModified && f.path).map((f) => f.path as string)} /></LazyPanel>
+                  <LazyPanel><SearchPanel hasFolder={!!currentRootPath} rootPath={currentRootPath} seed={searchSeed} openPaths={openFiles.filter((f) => f.path && !f.diff).map((f) => f.path as string)} gitStatus={gitStatus} onOpenResult={(p, line) => void openFileAt(p, line)} dirtyPaths={openFiles.filter((f) => f.isModified && f.path).map((f) => f.path as string)} /></LazyPanel>
                 </div>
               )}
               {activeSidebarTab === 'git' && (

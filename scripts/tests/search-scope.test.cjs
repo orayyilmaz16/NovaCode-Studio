@@ -18,7 +18,7 @@ Module._load = origLoad;
   ok(JSON.stringify(G.parseGlobList(' *.ts, src/** ,, ./docs/ ,*.ts')) === '["*.ts","src/**","docs/"]', 'ayrıştırma: kırp, boşları at, "./" soy, yinelenen at');
   ok(G.parseGlobList('a\nb').length === 2, 'satır sonu da ayraç');
   ok(G.parseGlobList('x'.repeat(201)).length === 0 && G.parseGlobList('*a*a*a*a*a*a*a*').length === 0, 'çok uzun ya da çok yıldızlı desen atılır (ReDoS sınırı)');
-  ok(G.parseGlobList(Array.from({ length: 50 }, (_, i) => 'p' + i).join(',')).length === G.MAX_PATTERNS, 'en çok 20 desen');
+  ok(G.parseGlobList(Array.from({ length: 150 }, (_, i) => 'p' + i).join(',')).length === G.MAX_PATTERNS, 'en çok MAX_PATTERNS (100) desen');
   ok(G.parseGlobList(5) .length === 0 && G.parseGlobList(null).length === 0, 'dizge olmayan girdi boş liste');
 
   ok(G.makeScopeFilter('', '') === null && G.makeScopeFilter('  ', ',') === null, 'boş kapsam: süzgeç yok (null)');

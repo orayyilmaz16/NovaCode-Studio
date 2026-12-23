@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261223-185751-editor-gezgin-3-8522|23.12.2026 · editor-gezgin-3]] → [[editor-tools]]
 - [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]] → [[qa-automation]]
 - [[20261223-175558-ai-ayar-onizleme-ekler-a0f7|23.12.2026 · ai-ayar-onizleme-ekler]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]] → [[editor-tools]]
@@ -40,10 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261223-101135-dosya-gecmisi-stash-onizleme-7f31|23.12.2026 · dosya-gecmisi-stash-onizleme]] → [[git-github]]
 - [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]] → [[editor-tools]]
 - [[20261223-095635-ai-baglam-gizli-dosya-fdc1|23.12.2026 · ai-baglam-gizli-dosya]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
-- [[20261223-094531-git-satir-blame-2981|23.12.2026 · git-satir-blame]] → [[git-github]]
-- [[20261223-094009-kasa-notlari-bolme-4084|23.12.2026 · kasa-notlari-bolme]] → [[brain-maintenance]]
-- [[20261223-093858-dosya-karsilastir-734a|23.12.2026 · dosya-karsilastir]] → [[explorer]]
-- [[20261223-093041-yer-imleri-satir-sonu-def3|23.12.2026 · yer-imleri-satir-sonu]] → [[editor-tools]]
 - [[20261222-155926-panel-eylemleri-kancasi-2820|22.12.2026 · panel-eylemleri-kancasi]] → [[performance]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]

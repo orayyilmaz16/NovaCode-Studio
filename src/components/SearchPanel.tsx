@@ -3,13 +3,16 @@ import { CaseSensitive, ChevronRight, Crosshair, History, ListFilter, Regex, Rep
 import { t } from '../i18n/uiText';
 import { FileTypeIcon } from './FileTypeIcon';
 import { SidebarSection } from './SidebarSection';
-import type { ReplaceHit, SearchHit, SmartSearchResult } from '../types';
+import type { GitStatus, ReplaceHit, SearchHit, SmartSearchResult } from '../types';
+import { NO_MATCH_INCLUDE, changedAvailability, presetInclude, presetSource, type PresetId } from '../services/searchPresets';
+import { changedRelPaths } from '../services/changedNav';
 import { analyzeQuery, buildMatcher, buildTermMatcher, expandTerms, rankResults, suggestRecent, type HintId, type RankedGroup } from '../services/searchSmart';
 import { frecency, loadHistory as loadOpenHistory } from '../services/explorerSmart';
 import type { SearchSeed } from '../services/todoSearch';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextExplorerNav'; // dosya kapsamı metinleri (gecikmeli sözlük)
+import '../i18n/uiTextEdExplorer'; // kapsam önayarı metinleri
 
 interface Props {
   hasFolder: boolean;
@@ -20,6 +23,10 @@ interface Props {
   rootPath?: string | null;
   /** Dışarıdan hazır sorgu (ör. "TODO ve FIXME ara"): `n` değişince uygulanır. */
   seed?: SearchSeed | null;
+  /** Açık dosya sekmelerinin yolları ("yalnız açık sekmeler" önayarı). */
+  openPaths?: string[];
+  /** Yerel Git durumu ("Git ile değişenler" önayarı; yeni IPC yok, GitHub oturumu yoksa önayar kapalı kalır). */
+  gitStatus?: GitStatus;
 }
 
 type Mode = 'exact' | 'smart' | 'ai';
@@ -73,15 +80,25 @@ const Collapse: React.FC<{ open: boolean; children: React.ReactNode }> = ({ open
   </div>
 );
 
-export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPaths = [], rootPath = null, seed = null }) => {
+export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPaths = [], rootPath = null, seed = null, openPaths = [], gitStatus }) => {
   const [query, setQuery] = useState('');
   const [caseSensitive, setCase] = useState(false);
   const [regex, setRegex] = useState(false);
   const [wholeWord, setWholeWord] = useState(false);
   const [showReplace, setShowReplace] = useState(false);
   const [scopeOpen, setScopeOpen] = useState(false); // dosya kapsamı alanları (dahil/hariç glob)
-  const [inc, setInc] = useState('');
+  const [incRaw, setInc] = useState('');
   const [exc, setExc] = useState('');
+  const [preset, setPreset] = useState<PresetId | null>(null); // hızlı kapsam: açık sekmeler / Git ile değişenler (yazılan "dahil" alanının yerine geçer)
+  const changedState = changedAvailability(gitStatus);
+  const openKey = openPaths.join('\0');
+  const changedKey = gitStatus?.isRepo ? (gitStatus.files ?? []).map((f) => `${f.index}${f.worktree}${f.path}`).join('\0') : '';
+  const presetPlan = useMemo(() => {
+    if (!preset) return null;
+    const changedRel = preset === 'changed' ? changedRelPaths(gitStatus, true) : [];
+    return presetInclude(presetSource(preset, { openPaths, root: rootPath, changedRel }));
+  }, [preset, openKey, changedKey, rootPath]); // eslint-disable-line react-hooks/exhaustive-deps
+  const inc = presetPlan ? (presetPlan.count ? presetPlan.include : NO_MATCH_INCLUDE) : incRaw;
   const scopeOn = !!(inc.trim() || exc.trim());
   const [replacement, setReplacement] = useState('');
   // Önizleme: null = normal arama görünümü
@@ -454,13 +471,30 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
         )}
         {scopeOpen && (
           <div className={`mt-1.5 flex flex-col gap-1 min-w-0 animate-fade-in ${mode === 'exact' ? 'ps-6' : ''}`}>
-            {([['srScopeInclude', 'srScopeIncludeHint', inc, setInc], ['srScopeExclude', 'srScopeExcludeHint', exc, setExc]] as const).map(([label, hint, val, set]) => (
+            <div className="flex flex-wrap items-center gap-1 min-w-0" role="group" aria-label={t('eeSrPresets')}>
+              {([['open', 'eeSrOpenTabs', openPaths.length === 0], ['changed', 'eeSrChanged', changedState !== 'ok']] as const).map(([id, label, off]) => (
+                <button key={id} className={`${btnBase} border ${preset === id ? 'border-indigo-500 bg-indigo-500/20 text-indigo-100' : 'border-zinc-700 text-zinc-300 hover:bg-nv-hover'} disabled:text-zinc-600`}
+                  aria-pressed={preset === id} disabled={off && preset !== id}
+                  onClick={() => { setPreset((v) => (v === id ? null : id)); setPreview(null); }}>{t(label)}</button>
+              ))}
+            </div>
+            {openPaths.length === 0 && <p className="text-[11px] text-zinc-500">{t('eeSrNoTabs')}</p>}
+            {changedState !== 'ok' && <p className="text-[11px] text-zinc-500">{t(changedState === 'locked' ? 'eeChangedLocked' : changedState === 'norepo' ? 'eeChangedNoRepo' : 'eeChangedNone')}</p>}
+            {presetPlan && (
+              <p className="text-[11px] text-zinc-400 break-words">
+                {t('eeSrActive').replace('{p}', t(preset === 'changed' ? 'eeSrChanged' : 'eeSrOpenTabs')).replace('{c}', String(presetPlan.count))}
+                {presetPlan.capped && <> {t('eeSrCapped').replace('{c}', String(presetPlan.count))}</>}
+                {presetPlan.skipped > 0 && <> {t('eeSrSkipped').replace('{c}', String(presetPlan.skipped))}</>}
+              </p>
+            )}
+            {([['srScopeInclude', 'srScopeIncludeHint', incRaw, setInc], ['srScopeExclude', 'srScopeExcludeHint', exc, setExc]] as const).map(([label, hint, val, set]) => (
               <div key={label} className={fieldCls}>
                 <input
                   value={val}
+                  disabled={!!presetPlan && set === setInc}
                   onChange={(e) => { set(e.target.value); setPreview(null); }}
                   onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); if (val) set(''); else { setScopeOpen(false); input.current?.focus(); } } }}
-                  placeholder={`${t(label)} (${t(hint)})`}
+                  placeholder={presetPlan && set === setInc ? t('eeSrFieldOn') : `${t(label)} (${t(hint)})`}
                   aria-label={t(label)}
                   title={`${t(label)}: ${t('srScopeHelp')}`}
                   maxLength={400}
@@ -469,7 +503,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
                 />
               </div>
             ))}
-            {scopeOn && <button className={`${btnBase} self-start text-zinc-400 hover:text-zinc-100`} onClick={() => { setInc(''); setExc(''); setPreview(null); }}>{t('srScopeClear')}</button>}
+            {scopeOn && <button className={`${btnBase} self-start text-zinc-400 hover:text-zinc-100`} onClick={() => { setInc(''); setExc(''); setPreset(null); setPreview(null); }}>{t('srScopeClear')}</button>}
           </div>
         )}
         {showReplace && mode === 'exact' && (

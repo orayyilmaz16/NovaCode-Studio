@@ -23,6 +23,12 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-185653-degisen-dosyalar-kalici-8627|feat · Değişen dosyalar]] → [[search-palette]] · [[settings]]
+- [[20261223-185652-arama-kapsam-onayarlari-e8a1|feat · Arama hızlı kapsamı]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[git-github]] · [[search-palette]]
+- [[20261223-185650-girinti-geri-alma-02df|fix · Girinti geri alma]] → [[i18n]] · [[settings]]
+- [[20261223-185649-kaydedilmedi-geri-alma-0895|fix · Kaydedilmedi işareti]]
+- [[20261223-185648-sekme-gruplari-1dc7|feat · Sekme grupları]] → [[search-palette]] · [[http-client]]
+- [[20261223-185646-gezgin-tur-suzgeci-1a24|feat · Gezgin tür süzgeci]] → [[explorer]] · [[merge-conflicts]] · [[source-control]]
 - [[20261223-181611-eklenti-kod-degisimi-0ed7|improve · Eklenti kodu değişirse durur]] → [[extensions]]
 - [[20261223-181607-terminal-bolme-sarma-acd1|feat · Terminali yan yana böl]] → [[terminal]] · [[search-palette]]
 - [[20261223-181605-kapsam-akilli-ssh-5f53|improve · Arama kapsamı her kipte]] → [[remote-ssh]] · [[search-palette]]

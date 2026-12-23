@@ -66,7 +66,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     // ---- Komut listesi
     const C = await vite.ssrLoadModule('/src/services/editorToolCommands.ts');
     const cmds = C.editorToolCommands();
-    ok(cmds.length === 14 && cmds.some((c) => c.id === 'cmp-disk') && new Set(cmds.map((c) => c.id)).size === 14 && cmds.every((c) => c.label && !c.label.startsWith('edxCmd') && !c.label.startsWith('wf') && typeof c.run === 'function'), '13 dönüştürme + diskle karşılaştır komutu: benzersiz kimlik, çevrilmiş etiket');
+    ok(cmds.length === 17 && cmds.some((c) => c.id === 'cmp-disk') && new Set(cmds.map((c) => c.id)).size === 17 && cmds.every((c) => c.label && !c.label.startsWith('edxCmd') && !c.label.startsWith('wf') && !c.label.startsWith('ee') && typeof c.run === 'function'), '13 dönüştürme + diskle karşılaştır + sekme grupları + 2 değişen dosya gezinti komutu: benzersiz kimlik, çevrilmiş etiket');
   } finally {
     await vite.close();
   }

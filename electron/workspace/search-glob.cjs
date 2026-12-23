@@ -2,7 +2,7 @@
 // Biçim (VS Code ile aynı sezgi): `*.ts` her derinlikte ad eşler, `src/**` kökten yol eşler, `docs` ya da `docs/` klasörü ve altını eşler,
 // `{a,b}` seçenek, `?` tek karakter, `*` bölü dışında her şey, `**` bölü dahil her şey. Büyük/küçük harf duyarsızdır.
 // ReDoS: desen uzunluğu, desen sayısı ve yıldız sayısı sınırlıdır; üretilen düzenli ifade doğrusal kalır (iç içe nicelik yok).
-const MAX_PATTERNS = 20;
+const MAX_PATTERNS = 100; // arama önayarları (açık sekmeler, Git ile değişenler) her dosyayı ayrı desen yazar; src/services/searchPresets.ts PRESET_MAX ile aynı
 const MAX_PATTERN_LEN = 200;
 const MAX_STARS = 6;
 
@@ -26,8 +26,11 @@ function parseGlobList(input) {
   for (const raw of splitList(input)) {
     let p = raw.trim().replace(/\\/g, '/');
     if (!p || p.length > MAX_PATTERN_LEN || p.includes('\0')) continue;
-    p = p.replace(/^\.\//, '').replace(/^\/+/, '');
-    if (!p) continue;
+    p = p.replace(/^\/+/, '');
+    // "./ad" (başka bölü yok) kökteki o dosyayı/klasörü anlatır: işareti koru. Bölülü desenlerde "./" zaten kökten sayılır, soyulur.
+    const rooted = p.startsWith('./') && !p.slice(2).replace(/\/+$/, '').includes('/') && !p.endsWith('/');
+    if (!rooted) p = p.replace(/^\.\//, '');
+    if (!p || p === './') continue;
     if ((p.match(/\*/g) || []).length > MAX_STARS) continue;
     if (!out.includes(p)) out.push(p);
     if (out.length >= MAX_PATTERNS) break;
@@ -61,9 +64,10 @@ function compileGlob(pattern) {
   const folderOnly = pattern.endsWith('/');
   const p = folderOnly ? pattern.replace(/\/+$/, '') : pattern;
   if (!p) return null;
-  const body = globBody(p);
+  const rooted = p.startsWith('./') && p.length > 2; // "./ad": yalnız kökteki ad
+  const body = globBody(rooted ? p.slice(2) : p);
   if (body === null) return null;
-  // Bölü yoksa her derinlikte (dosya adı ya da herhangi bir klasör adı); bölü varsa kökten.
+  // Bölü yoksa her derinlikte (dosya adı ya da herhangi bir klasör adı); bölü varsa ya da "./" ile başlıyorsa kökten.
   const head = p.includes('/') ? '^' : '(?:^|/)';
   try { return new RegExp(head + body + '(?:/|$)', 'i'); } catch { return null; }
 }
