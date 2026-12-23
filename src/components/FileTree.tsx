@@ -34,6 +34,7 @@ import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
 import { BulkRenameDialog } from './AppDialogs';
 import { MAX_BULK, type BulkRow } from '../services/bulkRename';
+import { showsFor, type Task } from '../services/tasks';
 import { dropNested } from '../services/fileTreeUtils';
 import { useSettingValue, useSettingsActions } from '../services/SettingsContext';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -77,6 +78,9 @@ export interface FileTreeProps {
   /** Seçili öğeleri aynı klasörde .zip yap / .zip'i yanına klasör olarak çıkar. */
   onZip?: (paths: string[]) => void;
   onUnzip?: (zipPath: string) => void;
+  /** Eklenti noktası: `.nova/tasks.json` içinde `explorer` işaretli görevler menüde görünür. Menü açılırken yüklenir. */
+  loadItemTasks?: () => Promise<Task[]>;
+  onRunItemTask?: (task: Task, item: FileItem) => void;
   /** Dosyanın git geçmişini Git panelinde gösterir. */
   onFileHistory?: (item: FileItem) => void;
   /** Seçili iki dosyayı yan yana karşılaştırır (git dışı). */
@@ -206,6 +210,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
   onImport,
   onZip,
   onUnzip,
+  loadItemTasks,
+  onRunItemTask,
   onFileHistory,
   onCompare,
   onMove,
@@ -240,6 +246,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   const [draft, setDraft] = useState('');
   const [nameError, setNameError] = useState(false);
   const [menu, setMenu] = useState<{ x: number; y: number; item: FileItem | null } | null>(null);
+  const [itemTasks, setItemTasks] = useState<Task[]>([]); // gezgin menüsüne katkı veren görevler
   const [bulk, setBulk] = useState<FileItem[] | null>(null); // toplu yeniden adlandırma iletişim kutusunun öğeleri
   const [viewMenu, setViewMenu] = useState<{ x: number; y: number } | null>(null);
   const viewMenuWasOpen = useRef(false);
@@ -668,6 +675,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
       { label: t('expZip'), icon: <Archive size={13} />, disabled: !onZip || !item.path, onClick: () => item.path && onZip?.([item.path]) },
       ...(item.type === 'file' && /\.zip$/i.test(item.name) ? [{ label: t('expUnzip'), icon: <Archive size={13} />, disabled: !onUnzip || !item.path, onClick: () => item.path && onUnzip?.(item.path) }] : []),
       { label: t('expImport'), icon: <UploadCloud size={13} />, disabled: !onImport || !targetDir(item), onClick: () => onImport?.(targetDir(item)) },
+      ...(itemTasks.filter((x) => showsFor(x, item.type === 'folder')).length ? [{ separator: true } as MenuItem] : []),
+      ...itemTasks.filter((x) => showsFor(x, item.type === 'folder')).map((x): MenuItem => ({ label: x.label, icon: <SquareTerminal size={13} />, disabled: !item.path || !onRunItemTask, onClick: () => onRunItemTask?.(x, item) })),
       { label: t('expOpenInTerminal'), icon: <SquareTerminal size={13} />, disabled: !dir || !onOpenInTerminal, onClick: () => dir && onOpenInTerminal?.(dir) }
     ];
   };
@@ -915,6 +924,7 @@ ${t('expIgnoredTip')}` : item.path}
                 if (!picked.has(item.id)) setPicked(new Set());
                 setFocusedId(item.id);
                 setMenu({ x: e.clientX, y: e.clientY, item });
+                void loadItemTasks?.().then(setItemTasks).catch(() => setItemTasks([]));
               }}
               className={`relative flex items-center gap-1 pe-2 cursor-pointer text-[13px] transition-colors ${
                 dropping

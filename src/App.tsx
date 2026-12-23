@@ -79,7 +79,7 @@ import { goToLine, runEditorAction, flushEditorChanges, registerFormatSettings }
 import { MenuBar, type MenuGroup } from './components/MenuBar';
 import { WindowControls } from './components/WindowControls';
 import { runDefaultTests } from './services/testRunStore';
-import { runTask } from './services/tasks';
+import { loadItemTasks, runItemTask, runTask } from './services/tasks';
 import './i18n/uiTextDev'; // hata ayıklama/dil sunucusu/terminal metinleri (menü ve komutlarda gerekir)
 import './i18n/uiTextRemote'; // uzak sunucu (SSH) metinleri (menü, komut ve durum çubuğunda gerekir)
 import { getDebugState, initDebug, isDebuggable, setLocationHandler, startDebug, stopDebug, subscribeDebug } from './services/debugStore';
@@ -1299,6 +1299,8 @@ export function App() {
     pickSidebarForce('git');
     refreshGitStatus();
   });
+  const eLoadItemTasks = useEvent(() => loadItemTasks(rootRef.current));
+  const eRunItemTask = useEvent((task: Parameters<typeof runItemTask>[0], item: FileItem) => { if (rootRef.current) void runItemTask(task, item, rootRef.current).then((ok) => { if (!ok) addLog('warn', t('taskItemUnsafe')); }); });
   const eCompare = useEvent((a: FileItem, b: FileItem) => void handleCompare(a, b));
   const ePaste = useEvent((items: FileItem[], mode: 'copy' | 'cut', dir: string) => void handlePaste(items, mode, dir));
   const eDelete = useEvent((id: string) => void handleDeleteFile(id));
@@ -1632,7 +1634,7 @@ export function App() {
                     onCompare={eCompare}
                     onImport={eImport}
                     onZip={eZip}
-                    onUnzip={eUnzip}
+                    onUnzip={eUnzip} loadItemTasks={eLoadItemTasks} onRunItemTask={eRunItemTask}
                     onFileHistory={eFileHistory}
                     onDelete={eDelete}
                     onRefresh={eRefresh}

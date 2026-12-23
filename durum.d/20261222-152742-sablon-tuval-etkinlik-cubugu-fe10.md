@@ -1,1 +1,0 @@
-- 22.12.2026: şablonlar, tuval gezintisi/kenar renkleri, grafik görünümleri ve ActivityBar.tsx (App.tsx 2476 → 2416). Açık: yok (build, smoke:ui 0 bulgu, e2e:live 29/29). <!-- alan: obsidian -->

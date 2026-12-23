@@ -440,6 +440,9 @@ export const SCM_TEXT = {
   edCollabPeers: {
     tr: "Odada {n} kişi daha", en: "{n} more in the room", de: "{n} weitere im Raum", ru: "Ещё {n} в комнате", ar: "{n} آخرون في الغرفة", es: "{n} más en la sala", fr: "{n} autres dans la salle", az: "Otaqda daha {n} nəfər",
   },
+  taskItemUnsafe: {
+    tr: "Görev çalıştırılmadı: yol kabuk için özel karakter içeriyor (tırnak, $, &, ; vb.) ya da iptal edildi.", en: "Task did not run: the path contains shell-special characters (quotes, $, &, ; etc.) or it was cancelled.", de: "Aufgabe nicht ausgeführt: Der Pfad enthält Shell-Sonderzeichen (Anführungszeichen, $, &, ; usw.) oder wurde abgebrochen.", ru: "Задача не запущена: путь содержит специальные символы оболочки (кавычки, $, &, ; и т. д.) или запуск отменён.", ar: "لم تُنفَّذ المهمة: المسار يحتوي أحرفًا خاصة بالصدفة (علامات اقتباس، $، &، ; إلخ) أو أُلغيت.", es: "La tarea no se ejecutó: la ruta contiene caracteres especiales del shell (comillas, $, &, ; etc.) o se canceló.", fr: "Tâche non exécutée : le chemin contient des caractères spéciaux du shell (guillemets, $, &, ; etc.) ou elle a été annulée.", az: "Tapşırıq icra olunmadı: yolda shell üçün xüsusi simvollar (dırnaq, $, &, ; və s.) var və ya ləğv edildi.",
+  },
   scmSelected: {
     tr: "({n} seçili)", en: "({n} selected)", de: "({n} ausgewählt)", ru: "(выбрано {n})", ar: "({n} محدد)", es: "({n} seleccionados)", fr: "({n} sélectionnés)", az: "({n} seçilib)",
   },

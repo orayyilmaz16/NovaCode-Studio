@@ -4,7 +4,7 @@ purpose: Komut paleti (Ctrl+P / >), proje araması, satıra git
 reads: [CLAUDE, PROJECT, STATE, i18n, settings, editor-tools, explorer]
 writes: [CHANGELOG, STATE]
 watches: [src/services/recentCommands.ts, src/services/todoSearch.ts, src/components/CommandPalette.tsx, electron/workspace/search.cjs, electron/workspace/search-rules.cjs, src/components/SearchPanel.tsx, src/services/searchSmart.ts, src/services/recentFiles.ts]
-enforcedBy: [scripts/tests/recent-commands.test.cjs, scripts/tests/todo-search.test.cjs, scripts/tests/search-panel.test.cjs, scripts/tests/search-redos.test.cjs, scripts/tests/search-smart.test.cjs, scripts/tests/replace.test.cjs, scripts/tests/recent-files.test.cjs]
+enforcedBy: [scripts/tests/recent-commands.test.cjs, scripts/tests/todo-search.test.cjs, scripts/tests/search-panel.test.cjs, scripts/tests/search-redos.test.cjs, scripts/tests/search-smart.test.cjs, scripts/tests/replace.test.cjs, scripts/tests/recent-files.test.cjs, scripts/tests/tasks.test.cjs]
 triggers: ["palet", "komut paleti", "ara", "arama", "ctrl+p", "satıra git", "hızlı aç"]
 type: aksiyon
 ---
@@ -66,15 +66,18 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 
 **Sürükleme (düzeltme, 07.12.2026):** `app-no-drag` tek başına yetmedi; palet ve LayoutMenu açıkken `<html data-overlay-open>` konur, `:root[data-overlay-open] .app-drag` no-drag olur. Yeni üst katman başlığa biniyorsa aynısını yap.
 
+## Gezgin eklenti noktası: görevler (23.12.2026)
+`.nova/tasks.json` görevine `"explorer": "file" | "folder" | "any"` eklenince görev gezgin sağ tık menüsünde de çıkar; komutta `${file}`, `${rel}`, `${dir}`, `${name}` seçilen öğenin yolu olarak **tırnaklı** doldurulur (`tasks.ts` `expandItemVars/showsFor/loadItemTasks/runItemTask`). **Bu bilerek bildirimsel bir eklenti noktasıdır, kod çalıştıran eklenti sistemi değildir:** komut yine kullanıcının kendi tanımıdır ve her zamanki `runTask` yolundan geçer (güvenilmeyen klasörde komut gösterilip onay + klasör güveni istenir; satır sonu ve kontrol karakteri reddi). Enjeksiyon savunması: yol değerinde kabuk özel karakteri (`" ' $ \` & | ; < > ^ % ! * ? ( ) [ ] { } ~ #`, denetim karakteri) varsa görev **çalıştırılmaz** (kaçış yerine ret: bash/PowerShell/cmd'de tutarlı); komuta yer tutucuyu tırnaksız yaz. Uzak (ssh://) çalışma alanında menü görevi yok; menü açılırken görevler okunur (dosya düzenlenince yenilenir). Örnek: `{ "tasks": [{ "label": "Prettier ile biçimle", "command": "npx prettier --write ${file}", "explorer": "file" }] }`. Test: `tasks.test.cjs`. Durum çubuğu ve kod çalıştıran eklenti API'si yapılmadı (sandbox kararı gerekir).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[i18n]] · [[settings]] · [[editor-tools]] · [[explorer]]
 - **Yazar:** [[CHANGELOG]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Kisayollar]] · [[Shortcuts]]
-- **Denetleyen testler:** `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`
+- **Denetleyen testler:** `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`
 - **İzlediği kod:** `src/services/recentCommands.ts`, `src/services/todoSearch.ts`, `src/components/CommandPalette.tsx`, `electron/workspace/search.cjs`, `electron/workspace/search-rules.cjs`, `src/components/SearchPanel.tsx`, `src/services/searchSmart.ts`, `src/services/recentFiles.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Açık işler:** [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi.
+- **Açık işler:** [[20261223-144929-gezgin-gorev-menusu-1062|23.12.2026 · gezgin-gorev-menusu]]: kod çalıştıran eklenti API'si için sandbox tasarımı. · [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]]: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi.
 - **İlgili kararlar (tahmini):** [[karar-2026-12#15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açılış sözlüğü bölünmesinin ertelenmesi|15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açı…]] · [[karar-2026-12#04.12.2026 — Ayar araması yeniden yazıldı|04.12.2026 — Ayar araması yeniden yazıldı]] · [[karar-2026-12#04.12.2026 — Ayar arama çubuğu küçük hap biçimine alındı|04.12.2026 — Ayar arama çubuğu küçük hap biçimine alındı]] · [[karar-2026-12#04.12.2026 — Gezgin ve Arama yerel akıllı özellikler, AI öneri yok|04.12.2026 — Gezgin ve Arama: yerel akıllı özellikler, …]] · [[karar-2026-12#04.12.2026 — AI arama yalnız yerel model, yalnız sorgu metni|04.12.2026 — AI arama: yalnız yerel model, yalnız sorgu…]]
 - **Son sürümler (tahmini):** [[v1.32.0]] · [[v1.30.4]] · [[v1.27.0]]
 - **Harita:** [[MAP]]

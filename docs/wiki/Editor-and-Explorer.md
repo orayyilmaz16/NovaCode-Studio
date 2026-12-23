@@ -20,6 +20,7 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - **Properties and copying:** the context menu has Copy name and Properties (size, date, item count); with several items selected, Copy paths. Shortcuts: Alt+Enter Properties, Shift+Alt+C copies the path (add Ctrl for the relative path)
 - **Bookmark list:** Go menu → Bookmarks… (or `*` in the palette): search bookmarks across files and jump to the line
 - **Sorting:** the explorer view menu can sort by last modified or size
+- **Adding tasks to the explorer menu:** add `"explorer": "file"` (or `folder`, `any`) to a task in `.nova/tasks.json`; it shows in the right-click menu and the command can use `${file}`, `${rel}`, `${dir}`, `${name}` (e.g. `npx prettier --write ${file}`). The task will not run on items whose path has shell-special characters
 - **Remote (SSH) workspace:** copy/paste/duplicate and properties now work remotely too (symlinks are not copied; remote copies cannot be undone because the server has no trash)
 - **Compress / Extract ZIP:** right-click to zip the selection next to itself or extract a `.zip` into a new folder beside it. Never overwrites; leaves secret files and symlinks out; rejects suspicious archives entirely (path traversal, zip bombs, encrypted); undoable
 - **Import:** right-click → Import… copies files/folders chosen in the native picker into the workspace (never overwrites, skips secret files and symlinks; undoable). Drag-and-drop is deliberately not supported: for security the source can only come from the picker

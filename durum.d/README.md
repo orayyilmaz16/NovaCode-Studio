@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261223-144929-gezgin-gorev-menusu-1062|23.12.2026 · gezgin-gorev-menusu]] → [[search-palette]]
 - [[20261223-144305-gezgin-sanallastirma-f923|23.12.2026 · gezgin-sanallastirma]] → [[performance]]
 - [[20261223-143556-kasa-baglanti-bolme-c979|23.12.2026 · kasa-baglanti-bolme]] → [[obsidian]]
 - [[20261223-112650-gezgin-buyuk-klasor-1c8e|23.12.2026 · gezgin-buyuk-klasor]] → [[performance]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261222-154936-canvas-testi-buyuk-kucuk-harf-55c1|22.12.2026 · canvas-testi-buyuk-kucuk-harf]] → [[testing]]
 - [[20261222-154348-obsidian-live-ortulu-pencere-f999|22.12.2026 · obsidian-live-ortulu-pencere]] → [[obsidian]]
 - [[20261222-153230-kaynak-metin-testleri-tasima-7dc4|22.12.2026 · kaynak-metin-testleri-tasima]] → [[testing]]
-- [[20261222-152742-sablon-tuval-etkinlik-cubugu-fe10|22.12.2026 · sablon-tuval-etkinlik-cubugu]] → [[obsidian]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]
 - [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]] → [[doc-sync]]
