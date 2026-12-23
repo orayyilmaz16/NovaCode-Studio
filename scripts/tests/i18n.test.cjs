@@ -50,6 +50,8 @@ function checkDict(file, name, dict) {
 
     const files = [['uiText', 'UI_TEXT'], ['uiTextAi', 'AI_TEXT'], ['uiTextComp', 'COMP_TEXT'], ['uiTextDev', 'DEV_TEXT'], ['uiTextScm', 'SCM_TEXT'], ['uiTextTheme', 'THEME_TEXT'], ['uiTextRemote', 'REMOTE_TEXT'], ['uiTextHabits', 'HABITS_TEXT'], ['uiTextEditor', 'EDITOR_TEXT'], ['uiTextHelp', 'HELP_TEXT'], ['uiTextDataTools', 'DATA_TOOLS_TEXT']];
 
+    const files = [['uiText', 'UI_TEXT'], ['uiTextAi', 'AI_TEXT'], ['uiTextComp', 'COMP_TEXT'], ['uiTextDev', 'DEV_TEXT'], ['uiTextScm', 'SCM_TEXT'], ['uiTextTheme', 'THEME_TEXT'], ['uiTextRemote', 'REMOTE_TEXT'], ['uiTextHabits', 'HABITS_TEXT'], ['uiTextEditor', 'EDITOR_TEXT'], ['uiTextHelp', 'HELP_TEXT'], ['uiTextWorkflow', 'WF_TEXT']];
+
     const seen = new Map();
     for (const [f, exp] of files) {
       const mod = await vite.ssrLoadModule(`/src/i18n/${f}.ts`);

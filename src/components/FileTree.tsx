@@ -42,6 +42,8 @@ import { PopupMenu, type MenuItem } from './Menu';
 import { useProblems } from '../services/problems';
 import { forgetRecentFolder, getRecentFolders } from '../services/recentFolders';
 import '../i18n/uiTextExplorerNav'; // son klasör yönetimi metinleri (gecikmeli sözlük)
+import '../i18n/uiTextWorkflow'; // yalnız değişen dosyalar metinleri
+import { pruneToChanged } from '../services/changedFilter';
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
@@ -253,6 +255,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   const viewMenuWasOpen = useRef(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [filter, setFilter] = useState('');
+  const [changedOnly, setChangedOnly] = useState(false); // yalnız Git'te değişen dosyalar (oturumluk görünüm; ayar saklanmaz)
   const [dropId, setDropId] = useState<string | null>(null);
   const [recent, setRecent] = useState<{ path: string; name: string }[]>([]);
   const treeRef = useRef<HTMLDivElement>(null);
@@ -284,7 +287,9 @@ export const FileTree: React.FC<FileTreeProps> = ({
     return () => { alive = false; };
   }, [sort, files]);
 
-  const isOpen = useCallback((it: FileItem) => filtering || (expanded[it.id] ?? it.isOpen ?? false), [expanded, filtering]);
+  const changedView = changedOnly && gitOn;
+  const treeFiles = useMemo(() => (changedView ? pruneToChanged(files, gitDecor) : files), [changedView, files, gitDecor]);
+  const isOpen = useCallback((it: FileItem) => filtering || changedView || (expanded[it.id] ?? it.isOpen ?? false), [expanded, filtering, changedView]);
 
   // ---- Görüntülenen ağaç ----
   const tree = useMemo<DNode[]>(() => {
@@ -339,8 +344,8 @@ export const FileTree: React.FC<FileTreeProps> = ({
       }
       return out;
     };
-    return build(files, false);
-  }, [files, sort, showHidden, compact, filtering, q, stats]);
+    return build(treeFiles, false);
+  }, [treeFiles, sort, showHidden, compact, filtering, q, stats]);
 
   // Klavye gezinmesi için görünen satırların düz listesi
   const visible = useMemo(() => {
@@ -701,6 +706,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       toggleItem('treeIndentGuides', indentGuides),
       toggleItem('showOpenEditors', showOpenEditors),
       toggleItem('showGitDecorations', gitOn),
+      { label: t('wfChangedOnly'), checked: changedView, disabled: !gitOn || !gitDecor || Object.keys(gitDecor).length === 0 && !changedOnly, hint: t('wfChangedOnlyHint'), onClick: () => setChangedOnly((v) => !v) },
       { separator: true },
       { label: tk('set_treeIconStyle'), disabled: true },
       choice('treeIconStyle', 'color', 'optIconColor', iconStyle),
@@ -1015,7 +1021,7 @@ ${t('expIgnoredTip')}` : item.path}
           <button {...tool(t('newFile'))} aria-label={t('newFile')} onClick={() => startCreate(false)} className="icon-btn w-6! @min-[240px]/sp:w-7!"><FilePlus size={15} /></button>
           <button {...tool(t('expNewFolder'))} aria-label={t('expNewFolder')} onClick={() => startCreate(true)} className="icon-btn w-6! @min-[240px]/sp:w-7!"><FolderPlus size={15} /></button>
           <button {...tool(t('expRefresh'))} aria-label={t('expRefresh')} onClick={() => !noFolder && onRefresh()} className="icon-btn w-6! @min-[240px]/sp:w-7!"><RefreshCw size={14} /></button>
-          <button {...tool(`${t('expFilter')} (Ctrl+F)`)} aria-label={t('expFilter')} data-active={filterOpen || filtering} onClick={() => !noFolder && setFilterOpen((v) => !v)} className="icon-btn w-6! @min-[240px]/sp:w-7!"><ListFilter size={15} /></button>
+          <button {...tool(`${t('expFilter')} (Ctrl+F)`)} aria-label={t('expFilter')} data-active={filterOpen || filtering || changedView} onClick={() => !noFolder && setFilterOpen((v) => !v)} className="icon-btn w-6! @min-[240px]/sp:w-7!"><ListFilter size={15} /></button>
           <button
             onPointerDown={() => { viewMenuWasOpen.current = viewMenu !== null; }}
             onClick={(e) => {
@@ -1221,6 +1227,7 @@ ${t('expIgnoredTip')}` : item.path}
                       {visible.slice(win.start, win.end).map((r) => <div key={r.node.item.id}>{rowFor(r.node, r.depth)}</div>)}
                     </div>
                   ) : renderRows(tree, 0)}
+                  {changedView && !filtering && tree.length === 0 && <p className="px-4 py-3 text-[12px] text-zinc-500">{t('wfChangedOnlyEmpty')}</p>}
                   {filtering && tree.length === 0 && <p className="px-4 py-3 text-[12px] text-zinc-500">{t('expNoMatches')}</p>}
                   {!filtering && !hasContent && (
                     <div className="px-4 py-4 text-[12px] text-zinc-500 space-y-2 animate-fade-in">

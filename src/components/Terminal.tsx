@@ -1,5 +1,7 @@
 import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network, Columns2 } from 'lucide-react';
+
+import { Plus, ChevronDown, Trash2, Download, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network } from 'lucide-react';
 import type { ConsoleLog } from '../types';
 import { t } from '../i18n/uiText';
 import { useSettingValue } from '../services/SettingsContext';
@@ -19,6 +21,9 @@ import { TestPanel } from './TestPanel';
 import { PortsPanel } from './PortsPanel';
 import type { PtyHandle } from './PtyView';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
+import '../i18n/uiTextWorkflow'; // çıktıyı dosyaya kaydet metinleri
+import { announce } from '../services/announcer';
+import { countLines, downloadText, exportFileName, pipeOutputToText } from '../services/terminalExport';
 
 const PtyView = React.lazy(() => import('./PtyView')); // xterm.js yalnız ilk gerçek terminal açılınca yüklenir
 
@@ -449,6 +454,14 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
     if (!window.getSelection()?.toString()) inputRef.current?.focus();
   };
 
+  /** Etkin terminalin çıktısını düz metin dosyası olarak dışa aktarır (kaydetme penceresi açılır). */
+  const saveActive = () => {
+    if (!active) return;
+    const text = active.kind === 'pty' ? ptyHandles.current.get(active.id)?.getText() ?? '' : pipeOutputToText(active.output);
+    if (!text.trim()) { announce(t('wfTermSaveEmpty')); return; }
+    downloadText(exportFileName(active.shell, new Date()), text + '\n');
+    announce(t('wfTermSaved').replace('{n}', String(countLines(text))));
+  };
   const clearActive = () => (tab === 'log' ? onClear() : tab === 'debug' ? clearDebugConsole() : tab === 'tests' ? setTestClear((n) => n + 1) : active?.kind === 'pty' ? ptyHandles.current.get(active.id)?.clear() : active && patch(active.id, (s) => ({ ...s, output: '' })));
 
   // ---- Üst çubuk ----
@@ -531,6 +544,11 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
                 <ChevronDown size={13} />
               </button>
             </div>
+          )}
+          {tab === 'terminal' && active && (
+            <button onClick={saveActive} title={t('wfTermSave')} aria-label={t('wfTermSave')} className="icon-btn">
+              <Download size={14} />
+            </button>
           )}
           {(tab === 'log' || tab === 'debug' || tab === 'tests' || (tab === 'terminal' && active)) && (
             <button onClick={clearActive} title={`${t('termClear')} (Ctrl+L)`} aria-label={t('termClear')} className="icon-btn">

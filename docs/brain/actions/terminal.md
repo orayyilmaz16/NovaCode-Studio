@@ -5,6 +5,9 @@ reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
 watches: [src/i18n/uiTextOpenItems.ts, electron/terminal/, src/components/Terminal.tsx, src/services/ptyBus.ts, src/services/terminalBridge.ts, src/services/terminalMenu.ts, src/services/terminalText.ts, src/components/PtyView.tsx, src/components/TerminalSearchBar.tsx, src/services/terminalSearch.ts]
 enforcedBy: [scripts/tests/term.test.cjs, scripts/tests/terminal-menu.test.cjs, scripts/tests/pty.test.cjs, scripts/tests/ports.test.cjs, scripts/tests/commit-type.test.cjs, scripts/tests/terminal-wrap-split.test.cjs]
+
+watches: [electron/terminal/, src/components/Terminal.tsx, src/services/ptyBus.ts, src/services/terminalBridge.ts, src/services/terminalMenu.ts, src/services/terminalText.ts, src/components/PtyView.tsx, src/components/TerminalSearchBar.tsx, src/services/terminalSearch.ts, src/services/terminalExport.ts, src/i18n/uiTextWorkflow.ts]
+enforcedBy: [scripts/tests/term.test.cjs, scripts/tests/terminal-menu.test.cjs, scripts/tests/pty.test.cjs, scripts/tests/ports.test.cjs, scripts/tests/commit-type.test.cjs, scripts/tests/workflow-tools.test.cjs]
 triggers: ["terminal", "powershell", "cmd", "istem", "ansi", "panel"]
 type: aksiyon
 ---
@@ -66,6 +69,9 @@ Gerçek terminalde (PTY) `Ctrl+F` (⌘+F) arama çubuğunu açar (`TerminalSearc
 - **Gerçek Electron:** `E2E_ONLY=newui` (ConPTY): 400 karakterlik satırda "9012" 39/39 bulundu, bölme iki eşit genişlikte, yazı yalnız odaktaki terminale gitti.
 - **Sınır:** çıktıdaki `yol:satır` bağlantıları (Ctrl+Tık) hâlâ tek tampon satırında aranır; sarılmış bir yol bağlantı olmaz.
 
+## Çıktıyı dosyaya kaydet (23.12.2026, ikinci tur)
+Terminal sekmesinde başlıkta **indir** düğmesi (temizle düğmesinin yanı): etkin oturumun çıktısı düz metin dosyası olarak dışa aktarılır (`<kabuk>-YYYY-AA-GG-SSDD.txt`). Gerçek terminalde xterm kaydırma tamponunun tamamı okunur (`PtyHandle.getText`; sarılmış satırlar tek satır, sondaki boş satırlar atılır), klasik terminalde çıktı ANSI kaçışlarından arındırılır. Saf işlevler `src/services/terminalExport.ts`; kaydetme `downloadText` (blob + `<a download>`, **yeni IPC yok**, Electron kaydetme penceresini açar). Boşsa dosya yazılmaz, `announce` ile "kaydedilecek çıktı yok" denir. **KVKK:** veri = terminal çıktısı (parola/anahtar içerebilir); amaç = kullanıcının kendi kaydı; yalnız kullanıcının seçtiği yere, isteğiyle yazılır, uygulama saklamaz/göndermez; paylaşmadan önce gözden geçirmesi kullanıcıya aittir. Sınır: bellekte tutulan tampon (xterm `scrollback`) kadar. Test: `workflow-tools.test.cjs`. Elle denenmedi (gerçek Electron): kaydetme penceresinin açılması ve varsayılan konum.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -77,6 +83,11 @@ Gerçek terminalde (PTY) `Ctrl+F` (⌘+F) arama çubuğunu açar (`TerminalSearc
 - **İzlediği kod:** `src/i18n/uiTextOpenItems.ts`, `electron/terminal/`, `src/components/Terminal.tsx`, `src/services/ptyBus.ts`, `src/services/terminalBridge.ts`, `src/services/terminalMenu.ts`, `src/services/terminalText.ts`, `src/components/PtyView.tsx`, `src/components/TerminalSearchBar.tsx`, `src/services/terminalSearch.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[git-github]] (test ×1) · [[i18n]] (kod ×1)
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Açık işlerin kapatılması gerçek Electron senaryosu (newui), kapsam her arama kipinde, eklenti kod-değişim algısı, terminal bölme|23.12.2026 — Açık işlerin kapatılması: gerçek Electron …]] · [[DECISIONS#23.12.2026 — Git/terminal dal karşılaştırma, commit türü/şablonu, terminalde arama (veri cihazdan çıkmaz)|23.12.2026 — Git/terminal: dal karşılaştırma, commit tü…]] · [[karar-2026-12#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bulguları]] · [[karar-2026-12#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmes…]] · [[karar-2026-12#09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugin = Claude uyumlu klasör|09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugi…]]
+
+- **Denetleyen testler:** `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `workflow-tools.test.cjs`
+- **İzlediği kod:** `electron/terminal/`, `src/components/Terminal.tsx`, `src/services/ptyBus.ts`, `src/services/terminalBridge.ts`, `src/services/terminalMenu.ts`, `src/services/terminalText.ts`, `src/components/PtyView.tsx`, `src/components/TerminalSearchBar.tsx`, `src/services/terminalSearch.ts`, `src/services/terminalExport.ts`, `src/i18n/uiTextWorkflow.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[editor-tools]] (kod ×1, test ×1) · [[explorer]] (kod ×1, test ×1) · [[git-github]] (test ×1) · [[i18n]] (kod ×1)
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Editör/gezgin/terminal ikinci tur diskle karşılaştır, yalnız değişen dosyalar, terminal çıktısını kaydet (yeni bağımlılık/IPC/ayar yok, veri cihazdan çıkmaz)|23.12.2026 — Editör/gezgin/terminal ikinci tur: diskle …]] · [[DECISIONS#23.12.2026 — Git/terminal dal karşılaştırma, commit türü/şablonu, terminalde arama (veri cihazdan çıkmaz)|23.12.2026 — Git/terminal: dal karşılaştırma, commit tü…]] · [[karar-2026-12#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bulguları]] · [[karar-2026-12#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmes…]] · [[karar-2026-12#09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugin = Claude uyumlu klasör|09.12.2026 — Bağlayıcılar = mevcut MCP istemcisi; plugi…]]
 - **Son sürümler (tahmini):** [[v1.28.0]] · [[v1.22.0]] · [[v1.21.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

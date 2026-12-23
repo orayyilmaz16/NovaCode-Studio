@@ -26,6 +26,8 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - **Import:** right-click → Import… copies files/folders chosen in the native picker into the workspace (never overwrites, skips secret files and symlinks; undoable). Drag-and-drop is deliberately not supported: for security the source can only come from the picker
 - **Bulk rename:** select several items in one folder, right-click → Bulk rename; pattern `{ad}`, `{ext}`, `{n}`, `{n:3}` (e.g. `photo-{n:3}{ext}`), live preview, blocked when names collide
 - **Compare:** select two files, right-click → Compare selected; a side-by-side diff tab opens (no git needed, unsaved edits included)
+- **Compare with saved file:** right-click a tab (or use the palette) → Compare with saved file; unsaved content opens side by side with the file on disk (line-ending-only differences are ignored)
+- **Changed files only:** explorer view menu (…) → Changed files only; keeps Git-changed files and the folders leading to them (Git decorations must be on)
 - **Pinned tabs:** click the pin on a tab to move it to the front; it will not close with Ctrl+W, middle-click or the X until you unpin it (stored on this device only)
 - **Tab menu:** right-click a tab (or the Menu key / Shift+F10): Close others / to the right / saved, copy path, pin, split right. Bulk close skips pinned and unsaved tabs
 - **Indentation menu:** click "Spaces: 4" in the status bar: spaces/tabs, width (2/3/4/8), convert indentation to spaces or tabs, detect from file (this document only)

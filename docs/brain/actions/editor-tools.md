@@ -3,8 +3,8 @@ action: editor-tools
 purpose: Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J), satır sonu (LF/CRLF), sekme bağlam menüsü, girinti menüsü, satır/metin dönüştürme komutları
 reads: [CLAUDE, PROJECT, security-kvkk, ui-design, explorer, search-palette, settings, i18n]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [src/services/bookmarks.ts, src/services/bookmarkEditor.ts, src/services/editorBridge.ts, src/components/StatusCursor.tsx, src/services/pinnedTabs.ts, src/services/useTabGroups.ts, src/services/tabMenu.ts, src/components/TabContextMenu.tsx, src/services/indentTools.ts, src/components/StatusIndent.tsx, src/services/textTransforms.ts, src/services/editorToolCommands.ts, src/i18n/uiTextEditor.ts]
-enforcedBy: [scripts/tests/bookmarks.test.cjs, scripts/tests/pinned-tabs.test.cjs, scripts/tests/editor-menus.test.cjs]
+watches: [src/services/bookmarks.ts, src/services/bookmarkEditor.ts, src/services/editorBridge.ts, src/components/StatusCursor.tsx, src/services/pinnedTabs.ts, src/services/useTabGroups.ts, src/services/tabMenu.ts, src/components/TabContextMenu.tsx, src/services/indentTools.ts, src/components/StatusIndent.tsx, src/services/textTransforms.ts, src/services/editorToolCommands.ts, src/i18n/uiTextEditor.ts, src/services/compareDisk.ts, src/i18n/uiTextWorkflow.ts]
+enforcedBy: [scripts/tests/bookmarks.test.cjs, scripts/tests/pinned-tabs.test.cjs, scripts/tests/editor-menus.test.cjs, scripts/tests/workflow-tools.test.cjs]
 triggers: ["yer imi", "bookmark", "satır sonu", "CRLF", "LF", "EOL"]
 type: aksiyon
 ---
@@ -42,6 +42,9 @@ Komut paletinde (Ctrl+Shift+P): satırları sırala A→Z / Z→A (doğal sıra,
 ## Test (yeni özellikler)
 `scripts/tests/editor-menus.test.cjs`: dönüştürücüler (doğal sıra, CRLF, Unicode, kısaltma), `lineSpan`, `closeTargets` (kirli/sabit/fark atlama), yol metni, girinti etiketi, 8 dilli sözlük, komut listesi, kaynak bağları (sağ tık/Menü/Shift+F10, aria, KVKK). Gerçek Electron'da denenmedi: sağ tık menüsü konumu, girinti çevirme, palette komutların seçimde çalışması.
 
+## Diskle karşılaştır (23.12.2026, ikinci tur)
+Sekme bağlam menüsünde ve komut paletinde **Diskle karşılaştır**: sekmedeki kaydedilmemiş içerik ile diskteki dosya yan yana fark sekmesinde açılır (`diff:disk:<yol>`, aynı dosya için tek sekme, yeniden çalıştırınca yerinde yenilenir; sabitlenmez, kalıcı saklanmaz). Sol = disk, sağ = sekme. Yalnız satır sonu (CRLF/LF) farkı değişiklik sayılmaz; fark yoksa sekme açılmaz, `announce` + çıktı paneli günlüğü "kaydedilmemiş değişiklik yok" der. Menüde kirli olmayan/fark/yolsuz sekmede pasif. Tetik: `window` olayı `nova:compare-disk` (`{ id? }`, kimlik yoksa etkin sekme); dinleyici `useFileOperations.ts` içinde (App.tsx'e satır eklenmedi, yalnız `activeFileId` mevcut çağrıya geçirildi). Saf mantık `src/services/compareDisk.ts`. Okuma `electronAPI.readFile` (yol doğrulaması ana süreçte); ikili/çok büyük dosya "okunamadı" uyarısı verir. Uzak (SSH) sekmeler denenmedi. **KVKK:** veri = dosya içeriği; amaç = kullanıcının kendi farkı; yalnız bellekte, saklanmaz/gönderilmez. Metinler `src/i18n/uiTextWorkflow.ts`. Test: `scripts/tests/workflow-tools.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -55,6 +58,12 @@ Komut paletinde (Ctrl+Shift+P): satırları sırala A→Z / Z→A (doğal sıra,
 - **Komşu aksiyonlar:** [[ui-design]] (kod ×2) · [[i18n]] (kod ×1) · [[preview]] (kod ×1) · [[text-buffer]] (kod ×1)
 - **Açık işler:** [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]]: gerçek Electron'da sağ tık menüsü konumu, girinti çevirme ve palette komutları elle denen…
 - **Son devir notları:** [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]] · [[20261223-093041-yer-imleri-satir-sonu-def3|23.12.2026 · yer-imleri-satir-sonu]]
+
+- **Denetleyen testler:** `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`
+- **İzlediği kod:** `src/services/bookmarks.ts`, `src/services/bookmarkEditor.ts`, `src/services/editorBridge.ts`, `src/components/StatusCursor.tsx`, `src/services/pinnedTabs.ts`, `src/services/useTabGroups.ts`, `src/services/tabMenu.ts`, `src/components/TabContextMenu.tsx`, `src/services/indentTools.ts`, `src/components/StatusIndent.tsx`, `src/services/textTransforms.ts`, `src/services/editorToolCommands.ts`, `src/i18n/uiTextEditor.ts`, `src/services/compareDisk.ts`, `src/i18n/uiTextWorkflow.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[explorer]] (kod ×1, test ×1) · [[terminal]] (kod ×1, test ×1) · [[i18n]] (kod ×2) · [[ui-design]] (kod ×2)
+- **Açık işler:** [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]]: gerçek Electron'da elle denenmedi (sekme menüsü, görünüm menüsü, indirme/kaydetme pencere… · [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]]: gerçek Electron'da sağ tık menüsü konumu, girinti çevirme ve palette komutları elle denen…
+- **Son devir notları:** [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

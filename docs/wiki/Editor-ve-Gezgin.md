@@ -27,6 +27,8 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - **İçeri aktar:** sağ tık → İçeri aktar… ile dosya/klasörleri yerel seçiciyle çalışma klasörüne kopyalarsın (var olanı ezmez, gizli dosyaları ve sembolik bağları almaz; Geri al ile geri alınır). Sürükle-bırak bilerek yok: güvenlik için kaynak yalnız seçiciden gelir
 - **Toplu yeniden adlandırma:** aynı klasörden birkaç öğe seçip sağ tık → Toplu yeniden adlandır; desen `{ad}`, `{ext}`, `{n}`, `{n:3}` (örn. `foto-{n:3}{ext}`), canlı önizleme gösterilir, çakışma varsa uygulanmaz
 - **Karşılaştır:** iki dosyayı seçip sağ tık → Seçilenleri karşılaştır; yan yana fark sekmesi açılır (git gerekmez, kaydedilmemiş düzenlemeler dahil)
+- **Diskle karşılaştır:** sekmeye sağ tık (ya da palette) → Diskle karşılaştır; kaydedilmemiş içerik ile diskteki dosya yan yana açılır (yalnız satır sonu farkı sayılmaz)
+- **Yalnız değişen dosyalar:** gezgin görünüm menüsü (…) → Yalnız değişen dosyalar; Git'te değişenler ve onlara giden klasörler kalır (Git işaretleri açık olmalı)
 - **Sekme sabitleme:** sekmedeki iğneye basınca sekme başa gelir ve Ctrl+W, orta tık ya da X ile kapanmaz; iğneyi tekrar basınca kaldırırsın (yalnız bu cihazda saklanır)
 - **Sekme menüsü:** sekmeye sağ tık (klavyede Menü tuşu ya da Shift+F10): Diğerlerini / Sağdakileri / Kaydedilenleri kapat, yolu kopyala, sabitle, sağa böl. Toplu kapatma sabitlenmiş ve kaydedilmemiş sekmeleri atlar
 - **Girinti menüsü:** durum çubuğundaki "Boşluklar: 4" yazısına tıkla: boşluk/sekme, genişlik (2/3/4/8), girintiyi boşluğa ya da sekmeye çevir, dosyadan algıla (yalnız o belge için)

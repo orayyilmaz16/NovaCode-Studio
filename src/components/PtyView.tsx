@@ -8,6 +8,8 @@ import { TerminalSearchBar } from './TerminalSearchBar';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextOpenItems';
 import { joinWrapped, logicalIndexOfRow, toBufferPos, type LogicalLine } from '../services/terminalSearch';
+
+import { bufferToText } from '../services/terminalExport';
 import type { FindMatch } from '../services/terminalSearch';
 
 // Gerçek terminal görünümü (xterm.js). Gecikmeli yüklenir (ayrı paket parçası); oturumu Terminal.tsx başlatır, burası yalnız çizer ve girdiyi iletir.
@@ -21,6 +23,8 @@ export interface PtyHandle {
   getSelection: () => string;
   /** Çıktıda arama çubuğunu açar (Ctrl+F ile aynı). */
   openSearch: () => void;
+  /** Kaydırma tamponunun tamamı düz metin olarak (dışa aktarma için). */
+  getText: () => string;
 }
 
 const MAX_MARKS = 500;
@@ -144,7 +148,7 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, pane = 'full', shown
     const mo = new MutationObserver(() => { x.options.theme = themeFromCss(); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
 
-    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true) });
+    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true), getText: () => { const b = x.buffer.active; const ls = []; for (let i = 0; i < b.length; i++) { const l = b.getLine(i); ls.push({ text: l?.translateToString(!b.getLine(i + 1)?.isWrapped) ?? '', wrapped: !!l?.isWrapped }); } return bufferToText(ls); } });
     return () => {
       onReady?.(id, null);
       x.textarea?.removeEventListener('focus', onFocusIn);
