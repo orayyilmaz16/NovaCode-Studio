@@ -18,7 +18,8 @@ export interface ExtSyncOpts {
   getActive: () => { path: string; text: string } | null;
 }
 
-const WHY: Record<ExtStopReason, string> = { timeout: 'esbWhyTimeout', limit: 'esbWhyLimit', crash: 'esbWhyCrash', 'bad-message': 'esbWhyBad', 'start-failed': 'esbWhyStart' };
+const WHY: Record<ExtStopReason, string> = { timeout: 'esbWhyTimeout', limit: 'esbWhyLimit', crash: 'esbWhyCrash', 'bad-message': 'esbWhyBad', 'start-failed': 'esbWhyStart', unresponsive: 'esbWhyHang', memory: 'esbWhyMemory' };
+const mbOf = (b: number) => String(Math.max(1, Math.round(b / (1024 * 1024))));
 
 let host: ExtHost | null = null;
 let seq = 0;
@@ -43,11 +44,15 @@ function getHost(): ExtHost {
   host = new ExtHost({
     readActive: () => activeGetter(),
     canRead: async (p) => !!(await window.electronAPI?.extSandbox?.canRead(p)),
+    sample: async () => { const r = await window.electronAPI?.extSandbox?.metrics(); return r && r.ok ? r.items : null; },
     onMessage: (_name, text) => pushExtNotice(text),
     onStopped: (name, reason) => {
       setExtCommands(getExtCommands().filter((c) => !c.id.startsWith(`extsb.${name}.`))); // durdurulan eklentinin komutları paletten düşer
+      running.delete(name);
+      void syncWatch();
       pushExtNotice(tx('esbStopped').replace('{name}', name).replace('{reason}', tx(WHY[reason])));
     },
+    onHealth: (name, kind, info) => pushExtNotice(kind === 'slow' ? tx('esbSlow').replace('{name}', name).replace('{ms}', String(Math.round(info.lagMs))) : tx('esbHeavy').replace('{name}', name).replace('{mb}', mbOf(info.memBytes ?? 0))),
   });
   return host;
 }
@@ -60,6 +65,7 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
   const api = window.electronAPI?.extSandbox;
   if (host) host.stopAll();
   running.clear();
+  void dropWatch(); // klasör/ayar değişmiş olabilir: eski izleyici kapanır, çalışan eklenti varsa sonunda yeniden kurulur
   scanSig = '';
   setExtCommands([]);
   closeExtConsent();
@@ -102,10 +108,63 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
       });
     }
   }
+  if (running.size > 0) {
+    cmds.push({ id: 'extsb.status', label: tx('esbCmdStatus'), run: () => pushExtNotice(statusText()) });
+  }
   if (anyApproved) {
     cmds.push({ id: 'extsb.revoke', label: tx('esbCmdRevoke'), run: () => { void api.revoke(null).then(() => { pushExtNotice(tx('esbRevoked')); if (last) void syncExtSandbox(last); }); } });
   }
   setExtCommands(cmds);
+  await syncWatch();
+}
+
+/** Çalışan eklentilerin son nabız ölçümü (yanıt süresi, bellek) tek metin olarak; ölçülemeyen bellek açıkça belirtilir. */
+function statusText(): string {
+  const rows = host ? host.metrics() : [];
+  return rows.map((m) => tx(m.memBytes === null ? 'esbStatusNoMem' : 'esbStatusLine').replace('{name}', m.name).replace('{ms}', String(Math.round(m.lagMs))).replace('{cpu}', String(Math.round(m.cpu ?? 0))).replace('{mb}', mbOf(m.memBytes ?? 0))).join('\n');
+}
+
+// ---- Dar dosya izleme: yalnız ayar açık, klasör yerel+güvenilir ve en az bir eklenti ÇALIŞIRKEN (ana süreç `.nova/extensions` ağacını izler) ----
+let unWatch: (() => void) | null = null;
+let watchOn = false;
+async function dropWatch(): Promise<void> {
+  const api = window.electronAPI?.extSandbox;
+  if (unWatch) { unWatch(); unWatch = null; }
+  if (!api || !watchOn) return;
+  watchOn = false;
+  await api.watch(false);
+}
+async function syncWatch(): Promise<void> {
+  const api = window.electronAPI?.extSandbox;
+  const o = last;
+  const want = !!(api && o && o.enabled && o.root && o.trusted && !o.remote && running.size > 0);
+  if (!api) return;
+  if (!want) { await dropWatch(); return; }
+  if (watchOn) return;
+  watchOn = true;
+  if (!unWatch) unWatch = api.onChanged((names) => { void onWatchEvent(names); });
+  const r = await api.watch(true);
+  if (!r.ok) { watchOn = false; if (unWatch) { unWatch(); unWatch = null; } } // izlenemiyorsa odak tabanlı yakalama yine çalışır
+}
+
+/**
+ * Ana süreçten dosya olayı (yalnız eklenti klasör adları ya da '*'): etkilenen çalışan eklenti HEMEN durdurulur (yeniden taranmadan önce),
+ * sonra klasör yeniden taranır. Özeti değişen eklenti onaysız kalır ("Etkinleştir" = yeniden onay); aynı bayt yazıldıysa onaylı eklenti yeniden başlar.
+ */
+async function onWatchEvent(names: string[]): Promise<void> {
+  const o = last;
+  const api = window.electronAPI?.extSandbox;
+  if (!o || !api || !host || !o.enabled) return;
+  const hit = [...running].filter(([, r]) => names.includes('*') || names.includes(r.dir));
+  if (!hit.length) { lastCheck = 0; void checkExtChanges(); return; } // yeni/silinen eklenti: komut listesini yenile
+  for (const [name] of hit) host.stop(name);
+  setExtCommands(getExtCommands().filter((c) => !hit.some(([name]) => c.id.startsWith(`extsb.${name}.`))));
+  const my = seq;
+  const sc = await api.scan();
+  if (my !== seq) return;
+  const changed = sc.ok ? hit.filter(([, r]) => sc.items.find((i) => i.dir === r.dir)?.digest !== r.digest).map(([name]) => name) : hit.map(([name]) => name);
+  await syncExtSandbox(o);
+  for (const name of changed) pushExtNotice(tx('oiExtChanged').replace('{name}', name));
 }
 
 /**

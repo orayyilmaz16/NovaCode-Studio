@@ -72,7 +72,7 @@ Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). De
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `crashlog.test.cjs`
 - **Komşu aksiyonlar:** [[qa-automation]] (test ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#02.12.2026 — İzleme GitHub alert'lerini de okur|02.12.2026 — İzleme GitHub alert'lerini de okur]] · [[karar-2026-11#27.11.2026 (izleme kapsamı ayrıntılı değil, kimliksiz)|27.11.2026 (izleme kapsamı: ayrıntılı değil, kimliksiz)]] · [[karar-2026-11#27.11.2026 — Sürekli sağlık, güvenlik ve performans izleme|27.11.2026 — Sürekli sağlık, güvenlik ve performans izl…]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işl…]] · [[karar-2026-12#02.12.2026 — İzleme GitHub alert'lerini de okur|02.12.2026 — İzleme GitHub alert'lerini de okur]] · [[karar-2026-11#27.11.2026 (izleme kapsamı ayrıntılı değil, kimliksiz)|27.11.2026 (izleme kapsamı: ayrıntılı değil, kimliksiz)]] · [[karar-2026-11#27.11.2026 — Sürekli sağlık, güvenlik ve performans izleme|27.11.2026 — Sürekli sağlık, güvenlik ve performans izl…]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/…]]
 - **Son sürümler (tahmini):** [[v1.34.0]] · [[v1.18.0]] · [[v1.9.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -74,6 +74,27 @@ export const EXTSB_TEXT = {
   esbWhyStart: {
     tr: "başlatılamadı", en: "could not start", de: "Start fehlgeschlagen", ru: "не удалось запустить", ar: "تعذّر التشغيل", es: "no se pudo iniciar", fr: "démarrage impossible", az: "başladıla bilmədi",
   },
+  esbWhyHang: {
+    tr: "yanıt vermiyor", en: "not responding", de: "reagiert nicht", ru: "не отвечает", ar: "لا تستجيب", es: "no responde", fr: "ne répond plus", az: "cavab vermir",
+  },
+  esbWhyMemory: {
+    tr: "bellek sınırı aşıldı", en: "memory limit exceeded", de: "Speichergrenze überschritten", ru: "превышен лимит памяти", ar: "تم تجاوز حد الذاكرة", es: "límite de memoria superado", fr: "limite de mémoire dépassée", az: "yaddaş limiti aşıldı",
+  },
+  esbSlow: {
+    tr: "“{name}” eklentisi yavaş: yanıtı {ms} ms gecikiyor. Sürerse eklenti durdurulur.", en: "Extension “{name}” is slow: its reply is delayed by {ms} ms. If this continues, it will be stopped.", de: "Erweiterung „{name}“ ist langsam: Die Antwort verzögert sich um {ms} ms. Hält das an, wird sie gestoppt.", ru: "Расширение «{name}» тормозит: ответ задерживается на {ms} мс. Если так продолжится, оно будет остановлено.", ar: "الإضافة «{name}» بطيئة: يتأخر ردها {ms} مللي ثانية. إن استمر ذلك فسيتم إيقافها.", es: "La extensión «{name}» va lenta: su respuesta se retrasa {ms} ms. Si continúa, se detendrá.", fr: "L’extension « {name} » est lente : sa réponse tarde de {ms} ms. Si cela continue, elle sera arrêtée.", az: "“{name}” əlavəsi yavaşdır: cavabı {ms} ms gecikir. Davam etsə əlavə dayandırılacaq.",
+  },
+  esbHeavy: {
+    tr: "“{name}” eklentisi çok bellek kullanıyor (yaklaşık {mb} MB). Artmaya devam ederse eklenti durdurulur.", en: "Extension “{name}” uses a lot of memory (about {mb} MB). If it keeps growing, it will be stopped.", de: "Erweiterung „{name}“ belegt viel Speicher (etwa {mb} MB). Wächst er weiter, wird sie gestoppt.", ru: "Расширение «{name}» использует много памяти (около {mb} МБ). Если рост продолжится, оно будет остановлено.", ar: "الإضافة «{name}» تستهلك ذاكرة كبيرة (نحو {mb} ميغابايت). إن استمر ارتفاعها فسيتم إيقافها.", es: "La extensión «{name}» usa mucha memoria (unos {mb} MB). Si sigue creciendo, se detendrá.", fr: "L’extension « {name} » utilise beaucoup de mémoire (environ {mb} Mo). Si elle continue d’augmenter, elle sera arrêtée.", az: "“{name}” əlavəsi çox yaddaş işlədir (təxminən {mb} MB). Artmağa davam etsə dayandırılacaq.",
+  },
+  esbCmdStatus: {
+    tr: "Eklenti durumunu göster (yanıt süresi, bellek)", en: "Show extension status (response time, memory)", de: "Erweiterungsstatus anzeigen (Antwortzeit, Speicher)", ru: "Показать состояние расширений (время ответа, память)", ar: "عرض حالة الإضافات (زمن الاستجابة، الذاكرة)", es: "Mostrar estado de las extensiones (tiempo de respuesta, memoria)", fr: "Afficher l’état des extensions (temps de réponse, mémoire)", az: "Əlavə vəziyyətini göstər (cavab vaxtı, yaddaş)",
+  },
+  esbStatusLine: {
+    tr: "{name}: yanıt {ms} ms · CPU %{cpu} · bellek {mb} MB", en: "{name}: reply {ms} ms · CPU {cpu}% · memory {mb} MB", de: "{name}: Antwort {ms} ms · CPU {cpu} % · Speicher {mb} MB", ru: "{name}: ответ {ms} мс · CPU {cpu}% · память {mb} МБ", ar: "{name}: الرد {ms} مللي ثانية · المعالج {cpu}٪ · الذاكرة {mb} ميغابايت", es: "{name}: respuesta {ms} ms · CPU {cpu} % · memoria {mb} MB", fr: "{name} : réponse {ms} ms · CPU {cpu} % · mémoire {mb} Mo", az: "{name}: cavab {ms} ms · CPU {cpu}% · yaddaş {mb} MB",
+  },
+  esbStatusNoMem: {
+    tr: "{name}: yanıt {ms} ms · bellek ölçülemiyor", en: "{name}: reply {ms} ms · memory not measurable", de: "{name}: Antwort {ms} ms · Speicher nicht messbar", ru: "{name}: ответ {ms} мс · память не измеряется", ar: "{name}: الرد {ms} مللي ثانية · تعذّر قياس الذاكرة", es: "{name}: respuesta {ms} ms · memoria no medible", fr: "{name} : réponse {ms} ms · mémoire non mesurable", az: "{name}: cavab {ms} ms · yaddaş ölçülə bilmir",
+  },
   esbRunFailed: {
     tr: "“{name}” komutu hata verdi.", en: "Command of “{name}” failed.", de: "Befehl von „{name}“ ist fehlgeschlagen.", ru: "Команда «{name}» завершилась с ошибкой.", ar: "فشل أمر الإضافة «{name}».", es: "El comando de «{name}» falló.", fr: "La commande de « {name} » a échoué.", az: "“{name}” əmri xəta verdi.",
   },

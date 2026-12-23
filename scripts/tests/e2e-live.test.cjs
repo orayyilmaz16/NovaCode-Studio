@@ -16,6 +16,13 @@ ok(!/https?:\/\/(?!127\.0\.0\.1|localhost)/.test(src.replace(/https:\/\/example\
 ok(/ok\(await dismissTrust\(app\)/.test(src) && /waitFor/.test(src), 'güven penceresi sabit bekleme yerine beklenerek kapatılır (kararsızlık kök nedeni)');
 ok(/Kısıtlı modda aç/.test(src) && !/click\('Güven'\)/.test(src), 'çalışma alanı güveni verilmez (kısıtlı mod seçilir)');
 ok(/taskkill/.test(src) && /rmTmp\(app\.profile\)/.test(src) && /srv\.close\(\)/.test(src), 'kendi başlattığı süreçleri kapatır, geçici dosyaları siler');
-ok(!/dotenv|\.env['"`]|token|password|secret/i.test(src), 'betikte gizli bilgi anahtar sözcüğü yok');
+ok(!/dotenv|\.env['"`]|token|password|secret/i.test(src.replace(/auth: 'password'/g, '')), "betikte gizli bilgi anahtar sözcüğü yok (yalnız kimlik doğrulama YÖNTEMİ adı 'password' serbest; değer değil)");
+// Gerçek SSH senaryosu (E2E_ONLY=ssh): yalnız yerel, geçici kimlik bilgisi; koda sabit parola/anahtar yok
+const ssh = rd('scripts/ssh-testserver.cjs');
+ok(/startSshServer/.test(src) && /127\.0\.0\.1::2222/.test(ssh) && !/0\.0\.0\.0/.test(ssh), 'SSH e2e: sunucu yalnız 127.0.0.1\'e bağlanır (rastgele port)');
+ok(/randomBytes\(12\)/.test(ssh) && /ssh-keygen/.test(ssh) && !/(?:USER_PASSWORD=|PUBLIC_KEY=)[A-Za-z0-9]{6,}/.test(ssh), 'SSH e2e: parola ve anahtar her çalıştırmada üretilir, koda yazılmaz');
+ok(/stop\(\)/.test(src) && /rm', '-f'/.test(ssh) && /rmSync\(keyDir/.test(ssh), 'SSH e2e: kapsayıcı ve geçici anahtar klasörü silinir');
+ok(/dockerUp\(\)/.test(src) && /atla  Docker/.test(src), 'SSH e2e: Docker kapalıysa atlanır (CI kırılmaz)');
+ok(/leaked\.length === 0/.test(src), 'SSH e2e: parolanın kullanıcı verisi klasöründe düz yazılmadığı denetlenir');
 ok(/--matrix|smoke/.test(rd('docs/brain/details/elle-test-rehberi.md')) && /e2e:live/.test(rd('docs/brain/details/elle-test-rehberi.md')) && /e2e:live/.test(rd('docs/brain/actions/qa-automation.md')), 'elle test rehberi ve aksiyon notu betiği anar');
 console.log(fails ? `\n${fails} hata` : '\ne2e-live düzen testleri geçti');

@@ -3,13 +3,15 @@
 // Her gelen ileti extSandboxPolicy.ts'ten geçer (boyut, şema, izin kapısı, hız, bekleyen çağrı sınırı); ihlalde çerçeve KALDIRILIR (Worker ölür)
 // ve eklenti bu oturumda (aynı kod özetiyle) yeniden başlatılmaz. Çerçeve sayfası ana süreçteki `nova-ext:` protokolünden gelir (başlık CSP'li).
 import {
-  EXT_LIMITS, authorizeCall, canQueueCall, capReadResult, formatExtMessage, parseExtMessage, parseShowMessageArgs, rateAllow,
-  type ExtManifest, type ExtMethod, type ExtPermission, type HostToExt
+  EXT_LIMITS, authorizeCall, canQueueCall, capReadResult, formatExtMessage, hbPong, hbSample, hbTick, newHeartbeat, parseExtMessage, parseShowMessageArgs, rateAllow,
+  type ExtHealth, type ExtManifest, type ExtMethod, type ExtPermission, type Heartbeat, type HostToExt
 } from './extSandboxPolicy';
 
 export const EXT_FRAME_URL = 'nova-ext://frame/frame.html';
+/** Eklentiye özel konak: Chromium konak başına ayrı işlem açar (işlem yalıtımı + eklenti başına bellek ölçümü). Ad NAME_RE'dir (küçük harf/rakam/tire). */
+export const extFrameUrl = (name: string) => `nova-ext://frame-${name}/frame.html`;
 
-export type ExtStopReason = 'timeout' | 'limit' | 'crash' | 'bad-message' | 'start-failed';
+export type ExtStopReason = 'timeout' | 'limit' | 'crash' | 'bad-message' | 'start-failed' | 'unresponsive' | 'memory';
 
 export interface ExtHostEnv {
   /** Etkin dosya (yol + metin) ya da yok. Yol doğrulaması canRead ile ana süreçte yapılır. */
@@ -17,7 +19,13 @@ export interface ExtHostEnv {
   canRead(path: string): Promise<boolean>;
   onMessage(extName: string, text: string): void;
   onStopped(extName: string, reason: ExtStopReason): void;
+  /** Ölçüme dayalı uyarı (eklenti başına durum değişiminde BİR kez): yavaş yanıt ya da yüksek bellek. */
+  onHealth?(extName: string, kind: 'slow' | 'heavy', info: { lagMs: number; memBytes: number | null }): void;
+  /** Ana süreçten işlem bazında ölçüm (eklenti adı → bellek bayt + CPU %). Ölçülemeyen eklenti listede yoktur. */
+  sample?(): Promise<Record<string, { memBytes: number; cpu: number }> | null>;
 }
+
+export interface ExtMetric { name: string; lagMs: number; memBytes: number | null; cpu: number | null }
 
 interface Instance {
   name: string;
@@ -32,6 +40,9 @@ interface Instance {
   nextRun: number;
   startTimer: ReturnType<typeof setTimeout> | null;
   startResolve: ((ok: boolean) => void) | null;
+  hb: Heartbeat | null;
+  hbTimer: ReturnType<typeof setInterval> | null;
+  warned: { slow: boolean; heavy: boolean };
 }
 
 export class ExtHost {
@@ -39,12 +50,16 @@ export class ExtHost {
   private banned = new Set<string>(); // oturum boyunca devre dışı (ad|özet)
   private listener: ((ev: MessageEvent) => void) | null = null;
   private box: HTMLDivElement | null = null;
+  private sampler: ReturnType<typeof setInterval> | null = null;
+  private sampling = false;
 
   constructor(private env: ExtHostEnv) {}
 
   isRunning(name: string) { return this.inst.get(name)?.state === 'ready'; }
   isBanned(name: string, digest: string) { return this.banned.has(`${name}|${digest}`); }
   count() { return this.inst.size; }
+  /** Çalışan eklentilerin son nabız ölçümü (yanıt gecikmesi ms, JS yığını bayt; ölçülemezse null). */
+  metrics(): ExtMetric[] { return [...this.inst.values()].filter((i) => i.state === 'ready' && i.hb).map((i) => ({ name: i.name, lagMs: i.hb!.lagMs, memBytes: i.hb!.mem, cpu: i.hb!.cpu })); }
 
   private container(): HTMLDivElement {
     if (this.box && this.box.isConnected) return this.box;
@@ -66,10 +81,11 @@ export class ExtHost {
     frame.referrerPolicy = 'no-referrer';
     frame.tabIndex = -1;
     frame.title = 'nova-ext';
+    frame.name = `nova-ext-${manifest.name}`; // ana süreç bu adla çerçeveyi bulup işlem belleğini ölçer (ad NAME_RE ile doğrulanmıştır)
     frame.setAttribute('allow', '');
     const inst: Instance = {
       name: manifest.name, key, manifest, granted: manifest.permissions, frame, state: 'starting',
-      rate: { start: 0, count: 0 }, calls: new Set(), runs: new Map(), nextRun: 1, startTimer: null, startResolve: null
+      rate: { start: 0, count: 0 }, calls: new Set(), runs: new Map(), nextRun: 1, startTimer: null, startResolve: null, hb: null, hbTimer: null, warned: { slow: false, heavy: false }
     };
     this.inst.set(manifest.name, inst);
     this.ensureListener();
@@ -77,7 +93,7 @@ export class ExtHost {
       inst.startResolve = resolve;
       inst.startTimer = setTimeout(() => this.kill(inst, 'timeout'), EXT_LIMITS.activateTimeoutMs);
       frame.addEventListener('load', () => this.post(inst, { t: 'init', code }), { once: true });
-      frame.src = EXT_FRAME_URL;
+      frame.src = extFrameUrl(manifest.name);
       this.container().appendChild(frame);
     });
   }
@@ -107,6 +123,7 @@ export class ExtHost {
 
   dispose() {
     this.stopAll();
+    if (this.sampler) { clearInterval(this.sampler); this.sampler = null; }
     if (this.listener) { window.removeEventListener('message', this.listener); this.listener = null; }
     if (this.box) { this.box.remove(); this.box = null; }
     this.banned.clear();
@@ -127,6 +144,8 @@ export class ExtHost {
     if (this.inst.get(inst.name) !== inst) return;
     this.inst.delete(inst.name);
     if (inst.startTimer) clearTimeout(inst.startTimer);
+    if (inst.hbTimer) { clearInterval(inst.hbTimer); inst.hbTimer = null; }
+    if (this.inst.size === 0 && this.sampler) { clearInterval(this.sampler); this.sampler = null; }
     if (inst.startResolve) { inst.startResolve(false); inst.startResolve = null; }
     for (const r of inst.runs.values()) { clearTimeout(r.timer); r.resolve({ ok: false, reason: 'stopped' }); }
     inst.runs.clear();
@@ -158,6 +177,10 @@ export class ExtHost {
         inst.state = 'ready';
         if (inst.startTimer) { clearTimeout(inst.startTimer); inst.startTimer = null; }
         if (inst.startResolve) { inst.startResolve(true); inst.startResolve = null; }
+        this.beat(inst);
+        return;
+      case 'pong':
+        if (inst.hb && inst.state === 'ready') hbPong(inst.hb, m.n, Date.now());
         return;
       case 'crash': this.kill(inst, 'crash'); return;
       case 'done':
@@ -175,6 +198,40 @@ export class ExtHost {
         void this.handleCall(inst, m.id, m.method, m.args);
         return;
     }
+  }
+
+  /** Nabız: ready olunca saniyede bir ping; yanıt gecikmesi/yığın boyutu eşiği aşarsa uyarı, kalıcı aşımda eklenti sonlandırılır (ölçüme dayalı, sert sınır değil). */
+  private beat(inst: Instance) {
+    inst.hb = newHeartbeat(Date.now());
+    this.startSampler();
+    inst.hbTimer = setInterval(() => {
+      if (this.inst.get(inst.name) !== inst || !inst.hb) return;
+      const { ping, health } = hbTick(inst.hb, Date.now());
+      if (ping) this.post(inst, { t: 'ping', n: ping });
+      this.react(inst, health);
+    }, EXT_LIMITS.heartbeatMs);
+  }
+
+  /** Tek zamanlayıcı: ana süreçten işlem bazında bellek/CPU örneği (çalışan eklenti yoksa durur; üst üste binmez). */
+  private startSampler() {
+    if (this.sampler || !this.env.sample) return;
+    this.sampler = setInterval(() => {
+      if (this.sampling) return;
+      this.sampling = true;
+      void this.env.sample!().then((res) => {
+        for (const i of this.inst.values()) if (i.hb) hbSample(i.hb, res?.[i.name]?.memBytes ?? null, res?.[i.name]?.cpu ?? null);
+      }).catch(() => { /* ölçülemedi: bellek bilinmiyor sayılır */ }).finally(() => { this.sampling = false; });
+    }, EXT_LIMITS.heartbeatMs);
+  }
+
+  private react(inst: Instance, health: ExtHealth) {
+    const hb = inst.hb;
+    const info = { lagMs: hb ? (hb.outstanding ? Date.now() - hb.sentAt : hb.lagMs) : 0, memBytes: hb?.mem ?? null };
+    if (health === 'hang') { this.kill(inst, 'unresponsive'); return; }
+    if (health === 'mem-kill') { this.kill(inst, 'memory'); return; }
+    if (health === 'mem-warn' && !inst.warned.heavy) { inst.warned.heavy = true; this.env.onHealth?.(inst.name, 'heavy', info); }
+    if (health === 'slow' && !inst.warned.slow) { inst.warned.slow = true; this.env.onHealth?.(inst.name, 'slow', info); }
+    if (health === 'ok') inst.warned.slow = false; // normale dönünce tekrar uyarılabilir
   }
 
   private async handleCall(inst: Instance, id: number, method: ExtMethod, args: unknown[]) {

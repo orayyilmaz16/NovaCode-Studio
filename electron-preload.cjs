@@ -270,7 +270,15 @@ contextBridge.exposeInMainWorld('electronAPI', {
     approve: (dir, digest) => ipcRenderer.invoke('extsb:approve', dir, digest),
     revoke: (dir) => ipcRenderer.invoke('extsb:revoke', dir),
     load: (dir) => ipcRenderer.invoke('extsb:load', dir),
-    canRead: (p) => ipcRenderer.invoke('extsb:canRead', p)
+    canRead: (p) => ipcRenderer.invoke('extsb:canRead', p),
+    // Dar dosya izleme (yalnız çalışma klasörü/.nova/extensions): olay yalnız eklenti klasör adlarını taşır
+    watch: (on) => ipcRenderer.invoke('extsb:watch', on),
+    metrics: () => ipcRenderer.invoke('extsb:metrics'),
+    onChanged: (callback) => {
+      const listener = (_e, p) => { if (p && Array.isArray(p.names)) callback(p.names.filter((n) => typeof n === 'string').slice(0, 21)); };
+      ipcRenderer.on('extsb:changed', listener);
+      return () => ipcRenderer.removeListener('extsb:changed', listener);
+    }
   },
   quitApp: () => ipcRenderer.invoke('app:quit'),
   // Pencere kapanırken ana süreç kaydedilmemiş değişiklik sorar; renderer respondClose(true=kapat, false=vazgeç) ile yanıtlar (5 sn içinde)
