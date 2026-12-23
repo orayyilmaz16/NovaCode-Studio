@@ -1,1 +1,0 @@
-- 22.12.2026: fs:statItem (salt okunur), Özellikler/Adı kopyala/Yolları kopyala, Alt+Enter ve Shift+Alt+C, 8 dil, testler. Açık: yok. <!-- alan: explorer -->

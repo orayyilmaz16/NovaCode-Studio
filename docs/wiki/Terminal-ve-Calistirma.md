@@ -4,6 +4,7 @@
 - Gerçek PTY (xterm.js); PowerShell, CMD ve Git Bash, algılanan profiller, çoklu oturum.
 - `Ctrl+Tık` ile `yol:satır` ya da bağlantı açılır.
 - `Ctrl+F` terminal çıktısında arar: Enter sonraki, Shift+Enter önceki, Esc kapatır; büyük/küçük harf ve düzenli ifade seçenekleri var. Satır sarmasında bölünen eşleşmeler bulunmaz.
+- Başlıktaki **indir** düğmesi çıktıyı düz metin dosyası olarak kaydeder (kaydetme penceresi açılır; çıktıda parola olabilir, paylaşmadan önce gözden geçir).
 - İstersen klasik boru terminali seçilebilir.
 - PTY ağırlıklı olarak Windows'ta denenmiştir; macOS ve Linux'ta kapsamlı doğrulama yapılmamıştır.
 

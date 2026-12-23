@@ -1,1 +1,0 @@
-- 22.12.2026: useTabGroups.ts (doSplit, closeInGroup, dropTab vb.), App.tsx 2097 → 2050, bütçe 2070. Açık: yok. <!-- alan: ui-design -->

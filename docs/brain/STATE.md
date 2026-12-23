@@ -185,7 +185,7 @@
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 68 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1313 |
+| `src/components/FileTree.tsx` | 1320 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GettingStarted.tsx` | 63 |
 | `src/components/GitCompare.tsx` | 128 |
@@ -223,7 +223,7 @@
 | `src/components/PortsPanel.tsx` | 152 |
 | `src/components/Preview.tsx` | 385 |
 | `src/components/ProblemsPanel.tsx` | 87 |
-| `src/components/PtyView.tsx` | 185 |
+| `src/components/PtyView.tsx` | 188 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 313 |
 | `src/components/RemoteMenu.tsx` | 162 |
@@ -238,9 +238,9 @@
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 203 |
 | `src/components/StatusIndent.tsx` | 48 |
-| `src/components/TabContextMenu.tsx` | 54 |
+| `src/components/TabContextMenu.tsx` | 57 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 733 |
+| `src/components/Terminal.tsx` | 749 |
 | `src/components/TerminalSearchBar.tsx` | 65 |
 | `src/components/TestPanel.tsx` | 223 |
 | `src/components/ThinkingMenu.tsx` | 148 |
@@ -278,9 +278,11 @@
 | `src/services/bookmarks.ts` | 81 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/bulkRename.ts` | 46 |
+| `src/services/changedFilter.ts` | 28 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 164 |
 | `src/services/commitType.ts` | 31 |
+| `src/services/compareDisk.ts` | 18 |
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
 | `src/services/composerPicker.ts` | 144 |
@@ -294,7 +296,7 @@
 | `src/services/devContainer.ts` | 134 |
 | `src/services/editorBridge.ts` | 302 |
 | `src/services/editorTheme.ts` | 130 |
-| `src/services/editorToolCommands.ts` | 17 |
+| `src/services/editorToolCommands.ts` | 20 |
 | `src/services/environments.ts` | 63 |
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
@@ -364,6 +366,7 @@
 | `src/services/tabMenu.ts` | 27 |
 | `src/services/tasks.ts` | 135 |
 | `src/services/terminalBridge.ts` | 54 |
+| `src/services/terminalExport.ts` | 49 |
 | `src/services/terminalMenu.ts` | 100 |
 | `src/services/terminalSearch.ts` | 41 |
 | `src/services/terminalText.ts` | 164 |
@@ -384,7 +387,7 @@
 | `src/services/useEvent.ts` | 13 |
 | `src/services/useExtSandbox.ts` | 29 |
 | `src/services/useFileMoves.ts` | 53 |
-| `src/services/useFileOperations.ts` | 290 |
+| `src/services/useFileOperations.ts` | 320 |
 | `src/services/useFocusTrap.ts` | 59 |
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
@@ -407,7 +410,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 986 |
+| `src/i18n/uiText.ts` | 987 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -433,6 +436,7 @@
 | `src/i18n/uiTextScm.ts` | 603 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTheme.ts` | 1475 |
+| `src/i18n/uiTextWorkflow.ts` | 42 |
 
 ### Betikler
 | Dosya | Satır |
@@ -685,6 +689,7 @@
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
+| `scripts/tests/workflow-tools.test.cjs` | 77 |
 | `scripts/tests/zip.test.cjs` | 81 |
 
 ### Sunucu

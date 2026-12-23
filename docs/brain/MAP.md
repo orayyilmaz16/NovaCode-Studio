@@ -27,6 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]]: gerçek Electron'da elle denenmedi (sekme menüsü, görünüm menüsü, indirme/kaydetme penceresi, SSH sekmelerinde diskle karşılaştır). → [[editor-tools]]
 - [[20261223-164404-git-terminal-ekler-1efb|23.12.2026 · git-terminal-ekler]]: gerçek Electron'da elle denenmedi (menü odağı, xterm seçim/kaydırma, uzun dal adı düzeni); terminal bölme ve sarılmış satırda arama ayrı iş. → [[git-github]]
 - [[20261223-164225-yardim-erisilebilirlik-65bf|23.12.2026 · yardim-erisilebilirlik]]: gerçek Electron'da Ctrl+F1 (Monaco odaktayken), NVDA/Narrator ve Windows Yüksek Karşıtlık elle denenmeli. → [[docs/brain/actions/shortcuts|shortcuts]]
 - [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]]: gerçek Electron'da sağ tık menüsü konumu, girinti çevirme ve palette komutları elle denenmedi. → [[editor-tools]]

@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**46** aksiyon, **181** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **17**.",
+			"text": "## Kural → test bağı\n\n**46** aksiyon, **182** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **18**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -47,7 +47,7 @@
 			"x": 496,
 			"y": -64,
 			"width": 488,
-			"height": 3224,
+			"height": 3248,
 			"color": "4"
 		},
 		{
@@ -163,19 +163,19 @@
 		{
 			"id": "t-editor-tools",
 			"type": "text",
-			"text": "## editor-tools (3 test)\n\n[[editor-tools]]\n\n`bookmarks` · `pinned-tabs` · `editor-menus`",
+			"text": "## editor-tools (4 test)\n\n[[editor-tools]]\n\n`bookmarks` · `pinned-tabs` · `editor-menus` · `workflow-tools`",
 			"x": 520,
 			"y": 2164,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "4"
 		},
 		{
 			"id": "t-explorer",
 			"type": "text",
-			"text": "## explorer (10 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +4",
+			"text": "## explorer (11 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +5",
 			"x": 520,
-			"y": 2352,
+			"y": 2376,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -185,7 +185,7 @@
 			"type": "text",
 			"text": "## extensions (3 test)\n\n[[extensions]]\n\n`extensions` · `ext-sandbox` · `ext-sandbox-host`",
 			"x": 520,
-			"y": 2588,
+			"y": 2612,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -195,7 +195,7 @@
 			"type": "text",
 			"text": "## git-github (11 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +5",
 			"x": 520,
-			"y": 2776,
+			"y": 2800,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -205,7 +205,7 @@
 			"type": "text",
 			"text": "## http-client (1 test)\n\n[[http-client]]\n\n`http-client`",
 			"x": 520,
-			"y": 2988,
+			"y": 3012,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -463,7 +463,7 @@
 		{
 			"id": "t-terminal",
 			"type": "text",
-			"text": "## terminal (5 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type`",
+			"text": "## terminal (6 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type` · `workflow-tools`",
 			"x": 1560,
 			"y": 1364,
 			"width": 440,
