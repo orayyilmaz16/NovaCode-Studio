@@ -1,1 +1,0 @@
-- 23.12.2026: git:fileLog, git:stashFiles, köprü, Git paneli bölümleri, 8 dil, testler. Açık: yok. <!-- alan: git-github -->

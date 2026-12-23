@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 23.12.2026 22:49 · auto/ozellikler-toplu-3
+<!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsfCxkb2NzL2Jy -->
+- Alan: [[actions/qa-automation|qa-automation]]
+- Kod (1): `scripts/e2e-live.cjs`
+- Belge (12): `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/qa-automation.md`, `durum.d/20261223-095635-ai-baglam-gizli-dosya-fdc1.md`, `durum.d/20261223-100347-sekme-sabitleme-4380.md`, `durum.d/20261223-101135-dosya-gecmisi-stash-onizleme-7f31.md`, `durum.d/20261223-102413-toplu-yeniden-adlandir-11bc.md` … (+4)
+- Durum: ✓ belgelendi
+
 ## 23.12.2026 22:42 · auto/ozellikler-toplu-3
 <!-- sig:fCxBR0VOVC5tZCxjaGFuZ2Vsb2cuZC9SRUFETUUu -->
 - Alan: —
@@ -274,11 +281,4 @@
 - Alan: [[actions/security-kvkk|security-kvkk]], [[actions/updates|updates]], [[actions/git-github|git-github]], [[actions/ui-design|ui-design]], [[actions/audit|audit]], [[actions/testing|testing]], [[actions/i18n|i18n]]
 - Kod (17): `electron-main.cjs`, `electron/app/update.cjs`, `electron/git/github.cjs`, `electron/mcp/mcp.cjs`, `scripts/audit-scan.mjs`, `scripts/tests/electron-hardening.test.cjs`, `scripts/tests/mcp-sidebar.test.cjs`, `src/App.tsx`, `src/components/ResizeHandle.tsx`, `electron/security/external-url.cjs`, `scripts/tests/external-url.test.cjs`, `scripts/tests/i18n-chunks.test.cjs` … (+5)
 - Belge (23): `AGENT.md`, `changelog.d/README.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/i18n.md` … (+15)
-- Durum: ✓ belgelendi
-
-## 14.12.2026 14:51 · auto/20261214-103858
-<!-- sig:ZWxlY3Ryb24vbWNwL21jcC1hY2NvdW50LmNqcyxl -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]], [[actions/i18n|i18n]]
-- Kod (7): `electron/mcp/mcp-account.cjs`, `electron/mcp/mcp-server.cjs`, `scripts/tests/mcp-account.test.cjs`, `scripts/tests/mcp-mock-server.cjs`, `src/components/McpDetail.tsx`, `src/i18n/uiTextMcpDetail.ts`, `src/types.ts`
-- Belge (12): `AGENT.md`, `changelog.d/20261214-112837-mcp-bagli-hesap-18e6.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md` … (+4)
 - Durum: ✓ belgelendi

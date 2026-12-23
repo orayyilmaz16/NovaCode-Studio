@@ -92,6 +92,10 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 `scripts/e2e-live.cjs` `newUi()`: karşılama Başlarken listesi + son klasörü unut/temizle (`recent-folders.json` dosyası denetlenir); sekme sağ tık menüsü (konum), Shift+F10, "Diğerlerini kapat" (sabit ve kaydedilmemişi atlar); girinti menüsü (çevirme, tek geri alma, algılama); palet satır sıralama (seçimde, tek geri alma); Ctrl+P `dosya:satır`; Ctrl+F1 (Monaco odaktayken, Esc ile odak dönüşü); arama kapsamı (Tam, Akıllı); terminal Ctrl+F, sarılmış satır, yan yana bölme. Çalıştırma: `npm run build` sonra `E2E_PORT=<boş port> E2E_ONLY=newui node scripts/e2e-live.cjs` (varsayılan koşuya dahildir).
 **Dersler:** (1) `app.key('Home'|'Delete', …)` `windowsVirtualKeyCode` 13 gönderir (Enter): Monaco'ya giden çok harfli tuşlar için `vkey(...)` ile gerçek VK kodu ver. (2) Şablon dizgesinde `\d` `d` olur; `ev` ifadelerinde `\\d` yaz. (3) Sekme sayımında `.nova-tab[role=tab]` kullan (alt panel sekmeleri de `role=tab`). (4) Girinti sekmeye çevrilince Monaco `insertSpaces` seçeneği false kalır; geri alma metni döndürür ama Ctrl+S biçimlendirici sekmeyle yeniden çevirir: geri almayı diske değil çizim genişliğine bakarak sına. (5) **Kaynak Denetimi ve tüm `git:*` IPC'leri GitHub oturumu ister** (`github-required`), e2e'de oturum yok: dal karşılaştırma/commit türü arayüzü bu yolla sınanamaz (arka uç `git-compare.test.cjs`'de sahte oturumla gerçek gitle sınanır).
 
+## Terminal bölme senaryosu (23.12.2026)
+
+- Terminal bölme düğmesi artık menü açar ("Terminali böl" → "Yan yana böl" / "Bölmeyi kaldır"). `e2e-live.cjs` terminal senaryosu bu iki adıma uyarlandı; eski tek tık senaryosu 4 denetimi düşürüyordu (ürün hatası değil, senaryo eskimişti).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -101,6 +105,7 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
 - **Açık işler:** [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]]: SSH kapsamı gerçek sunucuda denenmedi (Git arayüzü e2e kısmı 23.12.2026'da E2E_ONLY=git i…
+- **Son devir notları:** [[20261223-194905-e2e-terminal-bolme-menusu-723e|23.12.2026 · e2e-terminal-bolme-menusu]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

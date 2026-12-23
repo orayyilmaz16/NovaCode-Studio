@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261223-194905-e2e-terminal-bolme-menusu-723e|23.12.2026 · e2e-terminal-bolme-menusu]] → [[qa-automation]]
 - [[20261223-193104-git-yerel-oturumsuz-470c|23.12.2026 · git-yerel-oturumsuz]] → [[git-github]]
 - [[20261223-191454-uzak-goruntuleyiciler-4442|23.12.2026 · uzak-goruntuleyiciler]] → [[remote-ssh]]
 - [[20261223-191231-eklenti-izleme-saglik-ssh-e2e-1651|23.12.2026 · eklenti-izleme-saglik-ssh-e2e]] → [[extensions]]
@@ -40,12 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261223-111651-kanal-ve-katilimci-f4fb|23.12.2026 · kanal-ve-katilimci]] → [[updates]]
 - [[20261223-111410-uzak-kopya-ozellikler-16d0|23.12.2026 · uzak-kopya-ozellikler]] → [[remote-ssh]]
 - [[20261223-110443-yer-imi-listesi-siralama-d7ee|23.12.2026 · yer-imi-listesi-siralama]] → [[explorer]]
-- [[20261223-104053-gezgin-zip-cf2e|23.12.2026 · gezgin-zip]] → [[explorer]]
-- [[20261223-103211-gezgin-iceri-aktar-a0ca|23.12.2026 · gezgin-iceri-aktar]] → [[explorer]]
-- [[20261223-102413-toplu-yeniden-adlandir-11bc|23.12.2026 · toplu-yeniden-adlandir]] → [[explorer]]
-- [[20261223-101135-dosya-gecmisi-stash-onizleme-7f31|23.12.2026 · dosya-gecmisi-stash-onizleme]] → [[git-github]]
-- [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]] → [[editor-tools]]
-- [[20261223-095635-ai-baglam-gizli-dosya-fdc1|23.12.2026 · ai-baglam-gizli-dosya]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261222-155926-panel-eylemleri-kancasi-2820|22.12.2026 · panel-eylemleri-kancasi]] → [[performance]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]
