@@ -87,7 +87,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - **Kasa sağlık skoru: 94/100** (ceza: yaklaşan boyut −6)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/performance|performance]] 16 KB, [[actions/security-kvkk|security-kvkk]] 16 KB, [[actions/versioning|versioning]] 16 KB
+- Yaklaşan (≥ 16 KB): [[actions/performance|performance]] 16 KB, [[actions/security-kvkk|security-kvkk]] 16 KB, [[actions/versioning|versioning]] 17 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok

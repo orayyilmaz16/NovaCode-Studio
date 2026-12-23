@@ -1,1 +1,0 @@
-- 22.12.2026: useWorkspaceOpen.ts (App.tsx 2283 → 2177) ve gezgin Kopyala/Kes/Yapıştır (Ctrl+C/X/V, uygulama içi pano). Açık: yok (App.tsx'te kalan gövde isteğe bağlı: kaydetme/handleSaveFile ve sekme kapatma dilimi). <!-- alan: explorer -->

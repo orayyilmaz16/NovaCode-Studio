@@ -342,6 +342,18 @@ jobs:
             release/*.AppImage
             release/*.deb
             release/sbom.cdx.json
+      # Ön sürüm (vX.Y.Z-beta.N): `--publish never` ile electron-builder yalnız latest*.yml üretir; electron-updater ise beta kanalında beta*.yml okur.
+      # Bu yüzden latest*.yml, kanal adıyla (beta) kopyalanır. Kararlı sürümde adım atlanır. Kural: versioning.md "Beta kanalı"
+      - name: Ön sürüm güncelleme dosyaları (kanal kopyası)
+        if: contains(env.RELEASE_TAG, '-')
+        run: |
+          CH="${RELEASE_TAG#*-}"; CH="${CH%%.*}"
+          case "$CH" in [a-z]*) ;; *) echo "::error::Ön sürüm kanalı okunamadı: $RELEASE_TAG"; exit 1;; esac
+          for f in release/latest*.yml; do
+            [ -e "$f" ] || continue
+            cp "$f" "release/${CH}${f##release/latest}"
+          done
+          ls release/*.yml
       - name: GitHub Release
         uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
