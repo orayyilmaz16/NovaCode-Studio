@@ -138,7 +138,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/App.tsx` | 2023 |
-| `src/main.tsx` | 42 |
+| `src/main.tsx` | 46 |
 | `src/types.ts` | 858 |
 
 ### Bileşenler
@@ -244,7 +244,7 @@
 ### Servisler
 | Dosya | Satır |
 |---|---|
-| `src/services/SettingsContext.tsx` | 255 |
+| `src/services/SettingsContext.tsx` | 258 |
 | `src/services/agentActiveRepo.ts` | 14 |
 | `src/services/agentAutomations.ts` | 122 |
 | `src/services/agentGithubOpen.ts` | 34 |
@@ -380,7 +380,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 903 |
+| `src/i18n/uiText.ts` | 981 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -466,6 +466,7 @@
 | `scripts/vault-hook.mjs` | 114 |
 | `scripts/vault-lib.mjs` | 296 |
 | `scripts/vault.mjs` | 1366 |
+| `scripts/vite-i18n-split.mjs` | 155 |
 | `scripts/watch-owner-check.mjs` | 62 |
 
 ### Testler
@@ -545,6 +546,7 @@
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/http-client.test.cjs` | 80 |
 | `scripts/tests/i18n-chunks.test.cjs` | 24 |
+| `scripts/tests/i18n-split.test.cjs` | 120 |
 | `scripts/tests/i18n.test.cjs` | 100 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |

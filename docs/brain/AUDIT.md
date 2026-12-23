@@ -84,19 +84,19 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 96/100** (ceza: yaklaşan boyut −4)
+- **Kasa sağlık skoru: 94/100** (ceza: yaklaşan boyut −6)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/security-kvkk|security-kvkk]] 16 KB, [[actions/versioning|versioning]] 16 KB
+- Yaklaşan (≥ 16 KB): [[actions/performance|performance]] 16 KB, [[actions/security-kvkk|security-kvkk]] 16 KB, [[actions/versioning|versioning]] 16 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
-- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, explorer, lsp, mcp, merge-conflicts, motion, performance, preview, remote-ssh, search-palette, smart-welcome, sqlite-viewer, sync-deploy, terminal, testing, updates
-- Kural→test bağı (`enforcedBy`): 45/45 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/172
+- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, explorer, lsp, mcp, merge-conflicts, motion, preview, remote-ssh, search-palette, smart-welcome, sqlite-viewer, sync-deploy, terminal, testing, updates
+- Kural→test bağı (`enforcedBy`): 45/45 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/173
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2024, `src/i18n/uiTextTheme.ts` 1476, `src/components/FileTree.tsx` 1306, `src/components/GitPanel.tsx` 1180, `src/components/SettingsPage.tsx` 1082, `src/components/AIAssistant.tsx` 969
-- Üretim paketi (dist varsa): toplam JS 9661 KB; en büyük: index-C9m4RBRt.js 384 KB, PtyView-DaSazi3Y.js 327 KB, i18n-later-DUi6ug5D.js 316 KB, babel-1v-hkW-n.js 312 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 2024, `src/i18n/uiTextTheme.ts` 1476, `src/components/FileTree.tsx` 1306, `src/components/GitPanel.tsx` 1180, `src/components/SettingsPage.tsx` 1082, `src/i18n/uiText.ts` 982
+- Üretim paketi (dist varsa): toplam JS 9859 KB; en büyük: PtyView-Dtp_KTZt.js 327 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB

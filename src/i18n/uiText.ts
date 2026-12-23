@@ -880,10 +880,86 @@ function detectLang(): UiLang {
 }
 
 let currentLang: UiLang = detectLang();
+// t()'nin okuduğu dil: dil paketleri inene kadar eski dilde kalır (yarım çeviri ya da tr yanıp sönmesi olmasın). Paketsiz ortamda (test, bölünmemiş derleme) currentLang ile aynıdır.
+let shownLang: UiLang = currentLang;
 
-/** Dil ayarı: 'auto' sistem dilini izler; desteklenmeyen değer sistem diline düşer. */
+// Dil başına parçalama (scripts/vite-i18n-split.mjs, docs/brain/actions/i18n.md): derlemede her sözlük dosyasında yalnız tr kalır, diğer 7 dil
+// ayrı parçalardan (PACKS) tembel gelir. Kaynak biçimi aynıdır; bölünmemiş ortamda (vitest/ssr eklentisiz) girdiler 8 dilli kalır ve PACKS boştur.
+type Pack = Record<string, string>;
+type PackLoader = () => Promise<{ default: Pack }>;
+type PackLoaders = Partial<Record<UiLang, PackLoader>>;
+const PACKS: Partial<Record<UiLang, Pack>> = {};
+const LOADERS: PackLoaders[] = [];
+const LOADING = new Map<PackLoader, Promise<void>>();
+const LOADED = new Set<PackLoader>();
+let packsReady = false;
+let packVersion = 0;
+const packListeners = new Set<() => void>();
+
+function loadOne(lang: UiLang, loader: PackLoader): Promise<void> {
+  let p = LOADING.get(loader);
+  if (!p) {
+    p = loader().then((m) => { PACKS[lang] = Object.assign(PACKS[lang] ?? {}, m.default); LOADED.add(loader); });
+    // Başarısızsa tekrar denenebilsin
+    p.catch(() => LOADING.delete(loader));
+    LOADING.set(loader, p);
+  }
+  return p;
+}
+function ensureLang(lang: UiLang, sets: PackLoaders[]): Promise<void> {
+  if (lang === 'tr') return Promise.resolve();
+  const jobs: Promise<void>[] = [];
+  for (const s of sets) { const l = s[lang]; if (l) jobs.push(loadOne(lang, l)); }
+  return jobs.length ? Promise.all(jobs).then(() => undefined) : Promise.resolve();
+}
+function allLoaded(lang: UiLang): boolean {
+  return lang === 'tr' || LOADERS.every((s) => !s[lang] || LOADED.has(s[lang] as PackLoader));
+}
+function bump() {
+  packVersion++;
+  packListeners.forEach((fn) => fn());
+}
+
+/** Derleme tarafından her sözlük dosyasının sonuna eklenir: dil yükleyicilerini kaydeder; başlatma bittiyse etkin dilin paketini bekletir (üst düzey await). */
+export function registerDictPacks(loaders: PackLoaders): Promise<void> {
+  LOADERS.push(loaders);
+  if (!packsReady) return Promise.resolve();
+  return Promise.all([ensureLang(currentLang, [loaders]), ensureLang(shownLang, [loaders])]).then(() => undefined);
+}
+
+/** Açılışta ilk çizimden önce çağrılır: dili ayarlar, o dilin tüm kayıtlı paketlerini indirir. Hata olursa tr'ye düşülür, uygulama yine açılır. */
+export async function initUiLang(lang: string): Promise<void> {
+  setUiLang(lang);
+  packsReady = true;
+  const target = currentLang;
+  try {
+    await ensureLang(target, LOADERS);
+    shownLang = target;
+  } catch {
+    shownLang = 'tr';
+  }
+}
+
+/** Paket sürümü: yeni dil paketi yüklenince artar (SettingsProvider bununla yeniden çizim tetikler). */
+export function subscribeUiPacks(fn: () => void): () => void {
+  packListeners.add(fn);
+  return () => { packListeners.delete(fn); };
+}
+export function getUiPackVersion(): number {
+  return packVersion;
+}
+
+/** Dil ayarı: 'auto' sistem dilini izler; desteklenmeyen değer sistem diline düşer. Paketler inmediyse metinler inene kadar eski dilde kalır, inince abonelere haber verilir. */
 export function setUiLang(lang: string) {
-  currentLang = (UI_LANGS as readonly string[]).includes(lang) ? (lang as UiLang) : detectLang();
+  const next = (UI_LANGS as readonly string[]).includes(lang) ? (lang as UiLang) : detectLang();
+  if (next === currentLang) return;
+  currentLang = next;
+  // Paketler zaten inmişse (önceden seçilmiş dile dönüş) aynı render'da geçilir
+  if (!packsReady || allLoaded(next)) { shownLang = next; return; }
+  void ensureLang(next, LOADERS).then(
+    () => { if (currentLang === next) { shownLang = next; bump(); } },
+    () => { if (currentLang === next) { shownLang = 'tr'; bump(); } }
+  );
 }
 
 export function getUiLang(): UiLang {
@@ -898,6 +974,8 @@ export function registerTexts(extra: Record<string, Dict>): void {
 export type TextKey = UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey | NotebookTextKey | DbTextKey | TplTextKey | CiTextKey | AbTextKey | DcTextKey;
 
 export function t(key: TextKey): string {
-  const e = (UI_TEXT as Record<string, Dict>)[key] ?? EXTRA[key];
-  return e ? e[currentLang] : key;
+  const e = (UI_TEXT as Record<string, Partial<Dict>>)[key] ?? (EXTRA as Record<string, Partial<Dict>>)[key];
+  if (!e) return key;
+  // Önce dil paketi, sonra girdinin kendi değeri (bölünmemiş ortam), en sonda yedek dil tr
+  return PACKS[shownLang]?.[key] ?? e[shownLang] ?? e.tr ?? key;
 }

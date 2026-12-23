@@ -43,7 +43,7 @@
 		{
 			"id": "alan-src",
 			"type": "text",
-			"text": "## `src` (5)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]] · [[motion]] · [[text-buffer]] · [[ui-design]]",
+			"text": "## `src` (6)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]] · [[i18n]] · [[motion]] · [[text-buffer]] · [[ui-design]]",
 			"x": 0,
 			"y": 816,
 			"width": 400,
@@ -183,7 +183,7 @@
 		{
 			"id": "alan-scripts",
 			"type": "text",
-			"text": "## `scripts` (14)\n\n[[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[doc-sync]] · [[merge-conflicts]] · [[obsidian]] · [[performance]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[security-kvkk]] · [[testing]] · [[versioning]]",
+			"text": "## `scripts` (15)\n\n[[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[doc-sync]] · [[i18n]] · [[merge-conflicts]] · [[obsidian]] · [[performance]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[security-kvkk]] · [[testing]] · [[versioning]]",
 			"x": 1920,
 			"y": 0,
 			"width": 400,
@@ -223,7 +223,7 @@
 		{
 			"id": "alan-di-er",
 			"type": "text",
-			"text": "## `diğer` (2)\n\n[[doc-sync]] · [[obsidian]]",
+			"text": "## `diğer` (3)\n\n[[doc-sync]] · [[i18n]] · [[obsidian]]",
 			"x": 1920,
 			"y": 704,
 			"width": 400,
