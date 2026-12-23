@@ -1,1 +1,0 @@
-- 22.12.2026: mcp-sidebar testi ActivityBar.tsx'i de okuyacak şekilde güncellendi (etkinlik çubuğu taşındı). Açık: yok. <!-- alan: testing -->
