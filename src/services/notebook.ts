@@ -140,3 +140,34 @@ export function shownOutputs(outs: NbOutput[] | undefined): ShownOutput[] {
   }
   return res;
 }
+
+/**
+ * Defteri düz Python betiğine çevirir (VS Code/Spyder "# %%" hücre biçimi). Çıktılar yazılmaz.
+ * markdown ve ham hücreler yorum satırı olur; kod hücresindeki IPython büyüleri (%magic, !komut) geçerli Python olmadığından
+ * "# [ipython] " ile yoruma alınır (betik çalıştırılabilir kalır, bilgi kaybolmaz).
+ */
+export function notebookToPython(nb: Notebook, title = ''): string {
+  const out: string[] = [];
+  if (title) out.push(`# ${title.replace(/[\r\n]+/g, ' ').slice(0, 120)}`);
+  out.push('# NovaCode Studio ile .ipynb dosyasından dışa aktarıldı (çıktılar dahil değildir).');
+  for (const c of nb.cells) {
+    const src = sourceOf(c).replace(/\r\n?/g, '\n').replace(/\n+$/, '');
+    if (c.cell_type === 'code') {
+      out.push('', '# %%');
+      if (src) out.push(...src.split('\n').map((l) => (/^\s*[%!]/.test(l) ? `# [ipython] ${l}` : l)));
+    } else {
+      out.push('', c.cell_type === 'markdown' ? '# %% [markdown]' : '# %% [raw]');
+      if (src) out.push(...src.split('\n').map((l) => (l ? `# ${l}` : '#')));
+    }
+  }
+  return out.join('\n') + '\n';
+}
+
+/** Süre metni: <1 sn "123 ms", <1 dk "1,2 sn", sonrası "2 dk 05 sn". Birimler çağıran tarafından (8 dil) verilir. */
+export function formatDuration(ms: number, units: { ms: string; s: string; m: string }, locale?: string): string {
+  const v = Number.isFinite(ms) && ms > 0 ? ms : 0;
+  if (v < 1000) return `${Math.round(v)} ${units.ms}`;
+  if (v < 60_000) return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(v / 1000)} ${units.s}`;
+  const total = Math.round(v / 1000);
+  return `${Math.floor(total / 60)} ${units.m} ${String(total % 60).padStart(2, '0')} ${units.s}`;
+}

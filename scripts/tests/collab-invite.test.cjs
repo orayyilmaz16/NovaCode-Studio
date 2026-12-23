@@ -9,9 +9,11 @@ const ROOT = path.join(__dirname, '..', '..');
 
 (async () => {
   const file = path.join(ROOT, 'src', 'services', 'collabRoom.ts');
-  const { transformWithOxc } = await import('vite');
-  const out = await transformWithOxc(fs.readFileSync(file, 'utf8'), file, { lang: 'ts' });
-  const m = await import('data:text/javascript;base64,' + Buffer.from(out.code).toString('base64'));
+  // collabRoom.ts, collabPeers.ts'i içe aktarır: bağıl içe aktarma çözülsün diye Vite SSR ile yüklenir
+  const { createServer } = await import('vite');
+  const vite = await createServer({ root: ROOT, configFile: false, logLevel: 'silent', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+  globalThis.window = globalThis.window || { localStorage: { getItem: () => null, setItem() {} } };
+  const m = await vite.ssrLoadModule('/src/services/collabRoom.ts');
   const { buildCollabInvite, parseCollabInvite, isValidCollabServer } = m;
 
   const room = '3f2a9c1e-7b44-4d0a-9e51-0c8a1b2d3e4f';
@@ -58,5 +60,6 @@ const ROOT = path.join(__dirname, '..', '..');
   const miss = keys.filter((x) => !['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp('\\b' + l + ': "').test(x[2]))).map((x) => x[1]);
   ok(keys.length === 8 && miss.length === 0, 'metinler 8 dilde (' + keys.length + ' anahtar)', miss.join(','));
   ok(keys.filter((x) => /ciConfirm/.test(x[1])).every((x) => ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(l + ': "[^"]*\\{host\\}').test(x[2]))), 'onay metni her dilde {host} içerir');
+  await vite.close();
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm davet testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });

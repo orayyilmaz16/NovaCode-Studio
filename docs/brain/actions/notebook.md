@@ -4,7 +4,7 @@ purpose: Jupyter defteri (.ipynb) görünümü ve Jupyter gerektirmeyen yerel Py
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, http-client, terminal, testing, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
 watches: [electron/dev/notebook-kernel.cjs, src/services/notebook.ts, src/components/NotebookView.tsx]
-enforcedBy: [scripts/tests/notebook.test.cjs]
+enforcedBy: [scripts/tests/notebook.test.cjs, scripts/tests/viewers.test.cjs]
 triggers: ["notebook", "ipynb", "jupyter", "hücre", "çekirdek", "kernel"]
 type: aksiyon
 ---
@@ -31,15 +31,22 @@ type: aksiyon
 ## Hücre eylemleri (23.12.2026)
 Hücre başına: **çıktıyı temizle** (`clearCellOutputs`; yalnız o hücrenin çıktısı ve sayacı), **çoğalt** (`duplicateCell`; hemen altına, yeni kimlik, kod hücresinde çıktı/sayaç boş, metadata derin kopya), **buradan sona kadar çalıştır** (`runAll(i)`; ilk hata ya da Durdur'da biner). Taşıma ve toplu "çıktıları temizle" zaten vardı. Hepsi saf model işlevleri + mevcut güvenlik kapıları (güvenilen klasör, kullanıcı tıklaması); yeni IPC/veri akışı yok. Metin: `uiTextDataTools.ts` (`dtNb*`). Test: `notebook.test.cjs`.
 
+## .py dışa aktarma ve hücre süresi (23.12.2026)
+
+Defter **.py betiği** olarak dışa aktarılır (`nb:exportPy`, kayıt penceresi ana süreçte; `.py` uzantısı, ≤8 MB, varsayılan ad `safeBase` ile temizlenir). Hücreler `# %%` işaretleriyle ayrılır, markdown/ham hücreler yorum olur, `%`/`!` IPython satırları `# [ipython] ...` yorumuna çevrilir; **çıktılar dahil edilmez**. Her hücrede **çalışma süresi** gösterilir (çalışırken canlı sayaç; ms/sn/dk, 8 dilde birimler). "Yalnız çıktıyı temizle" zaten vardı (Silgi düğmesi).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[http-client]] · [[terminal]] · [[testing]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `notebook.test.cjs`
+- **Denetleyen testler:** `notebook.test.cjs`, `viewers.test.cjs`
 - **İzlediği kod:** `electron/dev/notebook-kernel.cjs`, `src/services/notebook.ts`, `src/components/NotebookView.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[debugging]] (kod ×1)
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Terminal üçüncü tur tek komutun çıktısı (kopyala/kaydet, ana süreçte kayıt penceresi), 2-4 terminalli bölme (yan yana/alt alta, sürüklenen ayırıcı), hücre bazlı konumlar|23.12.2026 — Terminal üçüncü tur: tek komutun çıktısı (…]] · [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — Notebook (.ipynb) Jupyter gerektirmeyen yerel çekirdek|17.12.2026 — Notebook (.ipynb): Jupyter gerektirmeyen y…]]
+
+- **Komşu aksiyonlar:** [[data-viewers]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[debugging]] (kod ×1)
+- **İlgili kararlar (tahmini):** [[karar-2026-12#17.12.2026 — Notebook (.ipynb) Jupyter gerektirmeyen yerel çekirdek|17.12.2026 — Notebook (.ipynb): Jupyter gerektirmeyen y…]]
 - **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

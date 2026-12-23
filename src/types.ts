@@ -38,7 +38,10 @@ export type SshHostInput = Partial<Pick<SshHost, 'id' | 'port' | 'root'>> & Pick
 export type SshEvent =
   | { type: 'hostkey'; reqId: string; host: string; port: number; fingerprint: string }
   | { type: 'hostkey-changed'; host: string; port: number; fingerprint: string; expected: string }
-  | { type: 'disconnected'; id: string; reason: string };
+  | { type: 'disconnected'; id: string; reason: string }
+  | ({ type: 'transfer' } & SshTransfer);
+/** SFTP aktarım kaydı: yalnız ad, bayt sayıları, durum ve hata KODU (yerel yol renderer'a gitmez). */
+export interface SshTransfer { id: string; dir: 'up' | 'down'; name: string; done: number; total: number; state: 'running' | 'done' | 'error' | 'cancelled'; error?: string }
 
 export interface ReadFileFailure {
   success: false;
@@ -596,17 +599,20 @@ export interface ElectronBridge {
   };
   /** SQLite görüntüleyici: salt okunur, ayrı iş parçacığı, 5 sn / 500 satır sınırı. */
   sqlite?: {
-    tables: (file: string) => Promise<{ ok: true; tables: { name: string; type: string; columns: { name: string; type: string; pk: boolean }[] }[] } | { ok: false; error: string; message?: string }>;
+    tables: (file: string) => Promise<{ ok: true; tables: { name: string; type: string; sql?: string; columns: { name: string; type: string; pk: boolean }[] }[] } | { ok: false; error: string; message?: string }>;
     query: (file: string, sql: string) => Promise<{ ok: true; columns: string[]; rows: unknown[][]; truncated: boolean } | { ok: false; error: string; message?: string }>;
     /** Sorguyu yeniden çalıştırıp CSV yapar: 'file' kayıt diyaloğu, 'clipboard' panoya (en çok 50.000 satır). */
-    exportCsv: (file: string, sql: string, mode: 'file' | 'clipboard') => Promise<{ ok: true; rows: number; truncated: boolean } | { ok: false; error: string }>;
+    exportCsv: (file: string, sql: string, mode: 'file' | 'clipboard', delim?: ',' | ';' | '\t' | '|', fmt?: 'json') => Promise<{ ok: true; rows: number; truncated: boolean } | { ok: false; error: string }>;
   };
+  /** Görüntüleyici yardımcıları: JSON yolu panoya (ana süreç; yalnız $.a.b[0] biçimi). */
+  viewer?: { copyPath: (path: string) => Promise<{ success: boolean }> };
   /** Notebook çekirdeği (Python): yalnız güvenilen klasörde, kullanıcı tıklayınca çalışır; durum hücreler arasında kalır. */
   notebook?: {
     run: (code: string) => Promise<{ ok: true; outputs: unknown[]; count: number } | { ok: false; error: string }>;
     restart: () => Promise<{ ok: boolean }>;
     stop: () => Promise<{ ok: boolean }>;
     status: () => Promise<{ running: boolean }>;
+    exportPy: (name: string, text: string) => Promise<{ ok: boolean; error?: string }>;
   };
   /** Başlangıç şablonları: üst klasörü işletim sistemi diyaloğu seçtirir, yeni proje klasörü oluşturup açar (üzerine yazmaz). */
   templates?: {
@@ -656,6 +662,10 @@ export interface ElectronBridge {
     tunnelList: () => Promise<{ success: boolean; hosts?: { id: string; name: string; connected: boolean }[]; tunnels?: SshTunnel[]; error?: string }>;
     tunnelOpen: (id: string, spec: { localPort?: number; remoteHost?: string; remotePort: number }) => Promise<{ success: boolean; tunnel?: SshTunnel; error?: string }>;
     tunnelClose: (id: string) => Promise<{ success: boolean }>;
+    transferUpload: (destDir: string) => Promise<{ success: boolean; error?: string; started?: string[]; skipped?: { name: string; error: string }[] }>;
+    transferDownload: (remote: string) => Promise<{ success: boolean; error?: string; id?: string }>;
+    transferCancel: (id: string) => Promise<{ success: boolean }>;
+    transferList: () => Promise<{ success: boolean; items?: SshTransfer[] }>;
     onEvent: (cb: (ev: SshEvent) => void) => () => void;
   };
   trust?: {
@@ -725,7 +735,8 @@ export interface ElectronBridge {
   /** Başarıda metin; çok büyük/ikili dosyada `{ success:false, error:'file-too-large' | 'binary-file' }`. */
   /** optional: dosya yoksa hata fırlatmaz (ana süreç günlüğüne düşmez), `{success:false}` döner */
   readFile: (filePath: string, opts?: { maxBytes?: number; optional?: boolean }) => Promise<string | ReadFileFailure>;
-  readDataUrl: (filePath: string) => Promise<{ success: boolean; dataUrl?: string; error?: string }>;
+  /** opts.viewer: görsel görüntüleyici (üst sınır 4 MB yerine 16 MB). */
+  readDataUrl: (filePath: string, opts?: { viewer?: boolean }) => Promise<{ success: boolean; dataUrl?: string; error?: string }>;
   /** Önizleme HTML'ini ayrı kökene (nova-preview://) yükler; kimlik döner (null: reddedildi/çok büyük). */
   previewPut?: (html: string) => Promise<string | null>;
   previewDrop?: (id: string) => Promise<boolean>;
