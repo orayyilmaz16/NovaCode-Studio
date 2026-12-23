@@ -41,7 +41,6 @@ Markdown önizlemesinden "HTML olarak dışa aktar" gerçek Electron'da (yalıt�
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `md-export.test.cjs`, `preview-csp.test.cjs`
 - **İzlediği kod:** `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Son devir notları:** [[20261221-191702-gercek-uygulama-e2e-ve-app-bolme-cf72|21.12.2026 · gercek-uygulama-e2e-ve-app-bolme]]
 - **İlgili kararlar (tahmini):** [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
 - **Son sürümler (tahmini):** [[v1.33.2]] · [[v1.23.0]] · [[v1.17.0]]
 - **Harita:** [[MAP]]

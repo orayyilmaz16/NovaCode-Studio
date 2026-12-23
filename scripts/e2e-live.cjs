@@ -174,6 +174,17 @@ async function searchAndSave() {
       console.log('  teşhis sekme değişti işareti:', await app.ev(`/●|Kaydedilmedi|unsaved/i.test(document.body.innerText)`));
     }
     ok(/EKLENDI/.test(disk) && /ilk satir/.test(disk), 'Ctrl+S düzenlemeyi diske yazdı, özgün içerik korundu', JSON.stringify(disk));
+
+    // Yer imi (Ctrl+Alt+K) cihazda saklanır; durum çubuğundaki satır sonu göstergesi tıklayınca çevirir
+    await app.key('k', 3, 'KeyK'); await sleep(500); // Ctrl+Alt+K
+    const bm = await app.ev(`localStorage.getItem('nova.bookmarks')`);
+    ok(!!bm && /\[\d+/.test(bm), 'Ctrl+Alt+K yer imi ekledi ve cihazda (localStorage) saklandı', String(bm));
+    ok(await app.ev(`!!document.querySelector('.monaco-editor .nova-bookmark')`), 'yer imi kenar işareti çizildi');
+    const eolBefore = await app.ev(`(() => { const b = [...document.querySelectorAll('.status-item')].find((x) => /^(LF|CRLF)$/.test(x.innerText.trim())); return b ? b.innerText.trim() : null; })()`);
+    ok(eolBefore === 'LF' || eolBefore === 'CRLF', 'durum çubuğunda satır sonu göstergesi var', String(eolBefore));
+    await app.ev(`[...document.querySelectorAll('.status-item')].find((x) => /^(LF|CRLF)$/.test(x.innerText.trim())).click()`); await sleep(500);
+    const eolAfter = await app.ev(`(() => { const b = [...document.querySelectorAll('.status-item')].find((x) => /^(LF|CRLF)$/.test(x.innerText.trim())); return b ? b.innerText.trim() : null; })()`);
+    ok(!!eolAfter && eolAfter !== eolBefore, 'tıklayınca satır sonu öteki türe döndü', `${eolBefore} → ${eolAfter}`);
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 

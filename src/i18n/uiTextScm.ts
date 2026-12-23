@@ -371,6 +371,9 @@ export const SCM_TEXT = {
   scmLnCol: {
     tr: "Sat {l}, Süt {c}", en: "Ln {l}, Col {c}", de: "Z {l}, Sp {c}", ru: "Стр {l}, Стб {c}", ar: "س {l}، ع {c}", es: "Ln {l}, Col {c}", fr: "Ln {l}, Col {c}", az: "Sət {l}, Süt {c}",
   },
+  scmEolTip: {
+    tr: "Satır sonunu {k} yap", en: "Convert line endings to {k}", de: "Zeilenenden in {k} umwandeln", ru: "Преобразовать окончания строк в {k}", ar: "تحويل نهايات الأسطر إلى {k}", es: "Convertir finales de línea a {k}", fr: "Convertir les fins de ligne en {k}", az: "Sətir sonlarını {k} et",
+  },
   scmSelected: {
     tr: "({n} seçili)", en: "({n} selected)", de: "({n} ausgewählt)", ru: "(выбрано {n})", ar: "({n} محدد)", es: "({n} seleccionados)", fr: "({n} sélectionnés)", az: "({n} seçilib)",
   },

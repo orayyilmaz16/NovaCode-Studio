@@ -157,6 +157,11 @@
    "sev": "düşük"
   },
   {
+   "k": "Q-ANY|src/services/bookmarkEditor.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "Q-ANY|src/services/httpClient.ts",
    "n": 1,
    "sev": "düşük"

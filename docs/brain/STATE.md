@@ -136,7 +136,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2052 |
+| `src/App.tsx` | 2053 |
 | `src/main.tsx` | 42 |
 | `src/types.ts` | 851 |
 
@@ -176,7 +176,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
-| `src/components/EditorArea.tsx` | 921 |
+| `src/components/EditorArea.tsx` | 923 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 1173 |
@@ -226,7 +226,7 @@
 | `src/components/SmartWelcome.tsx` | 168 |
 | `src/components/SnippetsEditor.tsx` | 96 |
 | `src/components/SplashScreen.tsx` | 56 |
-| `src/components/StatusCursor.tsx` | 160 |
+| `src/components/StatusCursor.tsx` | 174 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 733 |
 | `src/components/TestPanel.tsx` | 223 |
@@ -258,6 +258,8 @@
 | `src/services/analytics.ts` | 72 |
 | `src/services/appHelpers.ts` | 35 |
 | `src/services/appMenus.ts` | 220 |
+| `src/services/bookmarkEditor.ts` | 42 |
+| `src/services/bookmarks.ts` | 58 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 152 |
@@ -272,7 +274,7 @@
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
 | `src/services/devContainer.ts` | 134 |
-| `src/services/editorBridge.ts` | 198 |
+| `src/services/editorBridge.ts` | 220 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/environments.ts` | 63 |
 | `src/services/exclusiveMenu.ts` | 14 |
@@ -388,7 +390,7 @@
 | `src/i18n/uiTextNotebook.ts` | 92 |
 | `src/i18n/uiTextPrivacy.ts` | 65 |
 | `src/i18n/uiTextRemote.ts` | 180 |
-| `src/i18n/uiTextScm.ts` | 531 |
+| `src/i18n/uiTextScm.ts` | 534 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTheme.ts` | 1463 |
 
@@ -419,7 +421,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 336 |
+| `scripts/e2e-live.cjs` | 347 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -483,6 +485,7 @@
 | `scripts/tests/autocommit.test.cjs` | 138 |
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
+| `scripts/tests/bookmarks.test.cjs` | 42 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
 | `scripts/tests/canvas.test.cjs` | 104 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
@@ -670,7 +673,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1483 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1484 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 142 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
@@ -872,6 +875,7 @@
 | [[debugging]] | `docs/brain/actions/debugging.md` | Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını |
 | [[devcontainer]] | `docs/brain/actions/devcontainer.md` | Dev Container desteği: yapılandırma üretme ve terminali güvenli kapsayıcıda açma (Docker) |
 | [[doc-sync]] | `docs/brain/actions/doc-sync.md` | Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü) |
+| [[editor-tools]] | `docs/brain/actions/editor-tools.md` | Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J) ve durum çubuğu satır sonu (LF/CRLF) çevirme |
 | [[explorer]] | `docs/brain/actions/explorer.md` | Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları |
 | [[extensions]] | `docs/brain/actions/extensions.md` | Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı |
 | [[git-github]] | `docs/brain/actions/git-github.md` | Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip |
