@@ -6,10 +6,11 @@ type: harita
 
 > `scripts/vault.mjs` üretir; **elle düzenleme**. Aksiyon eşleşmesi sürüm notunun metnine göre **tahminidir** (aksiyon tetikleyicileri); kamuya açık `release-notes/` dosyalarına dokunulmaz. Bağlam: [[MAP]].
 
-106 sürüm.
+107 sürüm.
 
 | Sürüm | Etkilenen aksiyonlar (tahmini) |
 |---|---|
+| [[v1.35.0]] | [[explorer]] · [[updates]] · [[collab-invite]] |
 | [[v1.34.0]] | [[explorer]] · [[templates]] · [[monitoring]] |
 | [[v1.33.3]] | [[security-kvkk]] |
 | [[v1.33.2]] | [[preview]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[release]] |

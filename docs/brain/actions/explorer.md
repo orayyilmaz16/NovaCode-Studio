@@ -70,7 +70,7 @@ Sağ tık → **Zip'le** (bir ya da aynı klasörden birkaç öğe) ve **Zip'i �
 - **İzlediği kod:** `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts`, `src/services/fileUndo.ts`, `src/services/bulkRename.ts`, `electron/workspace/zip.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Son devir notları:** [[20261223-110443-yer-imi-listesi-siralama-d7ee|23.12.2026 · yer-imi-listesi-siralama]] · [[20261223-104053-gezgin-zip-cf2e|23.12.2026 · gezgin-zip]] · [[20261223-103211-gezgin-iceri-aktar-a0ca|23.12.2026 · gezgin-iceri-aktar]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koruması]] · [[DECISIONS#22.12.2026 — Gezgin Geri al ve çoklu seçim|22.12.2026 — Gezgin Geri al ve çoklu seçim]] · [[DECISIONS#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi p…]] · [[DECISIONS#22.12.2026 — Gezgin "Çoğalt" ve `fs copyItem` kanalı|22.12.2026 — Gezgin "Çoğalt" ve `fs:copyItem` kanalı]] · [[karar-2026-12#06.12.2026 — Electron modülleri `electron/<konu>/` altına taşındı|06.12.2026 — Electron modülleri `electron/<konu>/` altı…]]
-- **Son sürümler (tahmini):** [[v1.34.0]] · [[v1.19.10]] · [[v1.19.0]]
+- **Son sürümler (tahmini):** [[v1.35.0]] · [[v1.34.0]] · [[v1.19.10]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
