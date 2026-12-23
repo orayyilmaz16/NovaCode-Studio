@@ -50,20 +50,11 @@ Sekme bağlam menüsünde ve komut paletinde **Diskle karşılaştır**: sekmede
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[ui-design]] · [[explorer]] · [[search-palette]] · [[settings]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
-- **Denetleyen testler:** `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`
-- **İzlediği kod:** `src/services/bookmarks.ts`, `src/services/bookmarkEditor.ts`, `src/services/editorBridge.ts`, `src/components/StatusCursor.tsx`, `src/services/pinnedTabs.ts`, `src/services/useTabGroups.ts`, `src/services/tabMenu.ts`, `src/components/TabContextMenu.tsx`, `src/services/indentTools.ts`, `src/components/StatusIndent.tsx`, `src/services/textTransforms.ts`, `src/services/editorToolCommands.ts`, `src/i18n/uiTextEditor.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[ui-design]] (kod ×2) · [[i18n]] (kod ×1) · [[text-buffer]] (kod ×1)
-- **Son devir notları:** [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]] · [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]] · [[20261223-093041-yer-imleri-satir-sonu-def3|23.12.2026 · yer-imleri-satir-sonu]]
-
-- **Komşu aksiyonlar:** [[ui-design]] (kod ×2) · [[i18n]] (kod ×1) · [[preview]] (kod ×1) · [[text-buffer]] (kod ×1)
-- **Açık işler:** [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]]: gerçek Electron'da sağ tık menüsü konumu, girinti çevirme ve palette komutları elle denen…
-- **Son devir notları:** [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]] · [[20261223-093041-yer-imleri-satir-sonu-def3|23.12.2026 · yer-imleri-satir-sonu]]
-
 - **Denetleyen testler:** `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`
 - **İzlediği kod:** `src/services/bookmarks.ts`, `src/services/bookmarkEditor.ts`, `src/services/editorBridge.ts`, `src/components/StatusCursor.tsx`, `src/services/pinnedTabs.ts`, `src/services/useTabGroups.ts`, `src/services/tabMenu.ts`, `src/components/TabContextMenu.tsx`, `src/services/indentTools.ts`, `src/components/StatusIndent.tsx`, `src/services/textTransforms.ts`, `src/services/editorToolCommands.ts`, `src/i18n/uiTextEditor.ts`, `src/services/compareDisk.ts`, `src/i18n/uiTextWorkflow.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[explorer]] (kod ×1, test ×1) · [[terminal]] (kod ×1, test ×1) · [[i18n]] (kod ×2) · [[ui-design]] (kod ×2)
-- **Açık işler:** [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]]: gerçek Electron'da elle denenmedi (sekme menüsü, görünüm menüsü, indirme/kaydetme pencere… · [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]]: gerçek Electron'da sağ tık menüsü konumu, girinti çevirme ve palette komutları elle denen…
-- **Son devir notları:** [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]]
+- **Açık işler:** [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]]: gerçek Electron'da elle denenmedi (sekme menüsü, görünüm menüsü, indirme/kaydetme pencere…
+- **Son devir notları:** [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]] · [[20261223-100347-sekme-sabitleme-4380|23.12.2026 · sekme-sabitleme]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

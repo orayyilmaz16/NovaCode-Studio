@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**46** aksiyon, **182** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **17**.",
+			"text": "## Kural → test bağı\n\n**46** aksiyon, **187** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **46/46**. Birden çok aksiyonun paylaştığı test: **18**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -47,7 +47,7 @@
 			"x": 496,
 			"y": -64,
 			"width": 488,
-			"height": 3224,
+			"height": 3248,
 			"color": "4"
 		},
 		{
@@ -63,7 +63,7 @@
 		{
 			"id": "t-ai-assistant",
 			"type": "text",
-			"text": "## ai-assistant (17 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`ai-button` · `ai-complete` · `ai-insight` · `ai-persona` · `ai-search` · `ai-tools` · +11",
+			"text": "## ai-assistant (18 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`ai-button` · `ai-complete` · `ai-insight` · `ai-persona` · `ai-search` · `ai-tools` · +12",
 			"x": 520,
 			"y": 212,
 			"width": 440,
@@ -163,19 +163,19 @@
 		{
 			"id": "t-editor-tools",
 			"type": "text",
-			"text": "## editor-tools (3 test)\n\n[[editor-tools]]\n\n`bookmarks` · `pinned-tabs` · `editor-menus`",
+			"text": "## editor-tools (4 test)\n\n[[editor-tools]]\n\n`bookmarks` · `pinned-tabs` · `editor-menus` · `workflow-tools`",
 			"x": 520,
 			"y": 2164,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "4"
 		},
 		{
 			"id": "t-explorer",
 			"type": "text",
-			"text": "## explorer (10 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +4",
+			"text": "## explorer (11 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +5",
 			"x": 520,
-			"y": 2352,
+			"y": 2376,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -185,7 +185,7 @@
 			"type": "text",
 			"text": "## extensions (3 test)\n\n[[extensions]]\n\n`extensions` · `ext-sandbox` · `ext-sandbox-host`",
 			"x": 520,
-			"y": 2588,
+			"y": 2612,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -195,7 +195,7 @@
 			"type": "text",
 			"text": "## git-github (11 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +5",
 			"x": 520,
-			"y": 2776,
+			"y": 2800,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -205,7 +205,7 @@
 			"type": "text",
 			"text": "## http-client (1 test)\n\n[[http-client]]\n\n`http-client`",
 			"x": 520,
-			"y": 2988,
+			"y": 3012,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -313,7 +313,7 @@
 		{
 			"id": "t-preview",
 			"type": "text",
-			"text": "## preview (2 test)\n\n[[preview]]\n\n`md-export` · `preview-csp`",
+			"text": "## preview (3 test)\n\n[[preview]]\n\n`md-export` · `preview-csp` · `md-outline`",
 			"x": 1040,
 			"y": 1764,
 			"width": 440,
@@ -387,17 +387,17 @@
 			"x": 1536,
 			"y": -64,
 			"width": 488,
-			"height": 2776,
+			"height": 2800,
 			"color": "5"
 		},
 		{
 			"id": "t-settings",
 			"type": "text",
-			"text": "## settings (6 test)\n\n[[settings]]\n\n`settings-migrate` · `settings-search` · `settings-selectors` · `formatter` · `keybindings` · `services`",
+			"text": "## settings (7 test)\n\n[[settings]]\n\n`settings-migrate` · `settings-search` · `settings-selectors` · `formatter` · `keybindings` · `services` · +1",
 			"x": 1560,
 			"y": 0,
 			"width": 440,
-			"height": 172,
+			"height": 196,
 			"color": "5"
 		},
 		{
@@ -405,7 +405,7 @@
 			"type": "text",
 			"text": "## shortcuts (2 test)\n\n[[docs/brain/actions/shortcuts|shortcuts]]\n\n`help-a11y` · `keybindings`",
 			"x": 1560,
-			"y": 212,
+			"y": 236,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -415,7 +415,7 @@
 			"type": "text",
 			"text": "## smart-welcome (2 test)\n\n[[smart-welcome]]\n\n`smart-welcome` · `help-a11y`",
 			"x": 1560,
-			"y": 400,
+			"y": 424,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -425,7 +425,7 @@
 			"type": "text",
 			"text": "## source-control (5 test)\n\n[[source-control]]\n\n`source-control` · `git` · `git-branchops` · `git-hunks` · `git-ui-actions`",
 			"x": 1560,
-			"y": 588,
+			"y": 612,
 			"width": 440,
 			"height": 172,
 			"color": "5"
@@ -435,7 +435,7 @@
 			"type": "text",
 			"text": "## sqlite-viewer (2 test)\n\n[[sqlite-viewer]]\n\n`sqlite-viewer` · `db-history`",
 			"x": 1560,
-			"y": 800,
+			"y": 824,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -445,7 +445,7 @@
 			"type": "text",
 			"text": "## sync-deploy (3 test)\n\n[[sync-deploy]]\n\n`sync` · `syncserver` · `syncserver-github`",
 			"x": 1560,
-			"y": 988,
+			"y": 1012,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -455,7 +455,7 @@
 			"type": "text",
 			"text": "## templates (2 test)\n\n[[templates]]\n\n`templates` · `template-fresh`",
 			"x": 1560,
-			"y": 1176,
+			"y": 1200,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -463,9 +463,9 @@
 		{
 			"id": "t-terminal",
 			"type": "text",
-			"text": "## terminal (6 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type` · `terminal-wrap-split`",
+			"text": "## terminal (7 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type` · `terminal-wrap-split` · +1",
 			"x": 1560,
-			"y": 1364,
+			"y": 1388,
 			"width": 440,
 			"height": 172,
 			"color": "5"
@@ -475,7 +475,7 @@
 			"type": "text",
 			"text": "## testing (4 test)\n\n[[testing]]\n\n`run-tests` · `testrun` · `testparse` · `boot-check`",
 			"x": 1560,
-			"y": 1576,
+			"y": 1600,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -485,7 +485,7 @@
 			"type": "text",
 			"text": "## text-buffer (4 test)\n\n[[text-buffer]]\n\n`snippets-io` · `textbuffer` · `history` · `snippets`",
 			"x": 1560,
-			"y": 1764,
+			"y": 1788,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -495,7 +495,7 @@
 			"type": "text",
 			"text": "## ui-design (6 test)\n\n[[ui-design]]\n\n`sidebar-responsive` · `stored-number` · `layout-menu` · `location-picker` · `palettes` · `help-a11y`",
 			"x": 1560,
-			"y": 1952,
+			"y": 1976,
 			"width": 440,
 			"height": 172,
 			"color": "5"
@@ -505,7 +505,7 @@
 			"type": "text",
 			"text": "## updates (2 test)\n\n[[updates]]\n\n`update` · `whats-new`",
 			"x": 1560,
-			"y": 2164,
+			"y": 2188,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -515,7 +515,7 @@
 			"type": "text",
 			"text": "## versioning (3 test)\n\n[[versioning]]\n\n`release` · `changelog-fragments` · `release-beta`",
 			"x": 1560,
-			"y": 2352,
+			"y": 2376,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -525,7 +525,7 @@
 			"type": "text",
 			"text": "## wiki (2 test)\n\n[[wiki]]\n\n`wiki` · `obsidian`",
 			"x": 1560,
-			"y": 2540,
+			"y": 2564,
 			"width": 440,
 			"height": 148,
 			"color": "5"

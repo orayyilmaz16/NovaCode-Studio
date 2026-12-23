@@ -74,7 +74,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 519 |
-| `electron-preload.cjs` | 452 |
+| `electron-preload.cjs` | 453 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -108,10 +108,10 @@
 | `electron/mcp/mcp-store.cjs` | 53 |
 | `electron/mcp/mcp.cjs` | 414 |
 | `electron/mcp/token-pages.cjs` | 18 |
-| `electron/remote/ssh-core.cjs` | 149 |
+| `electron/remote/ssh-core.cjs` | 165 |
 | `electron/remote/ssh-search.cjs` | 75 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
-| `electron/remote/ssh.cjs` | 545 |
+| `electron/remote/ssh.cjs` | 546 |
 | `electron/security/external-url.cjs` | 23 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
@@ -131,7 +131,7 @@
 | `electron/workspace/search-rules.cjs` | 7 |
 | `electron/workspace/search.cjs` | 410 |
 | `electron/workspace/snippets.cjs` | 106 |
-| `electron/workspace/sqlite.cjs` | 139 |
+| `electron/workspace/sqlite.cjs` | 187 |
 | `electron/workspace/templates.cjs` | 165 |
 | `electron/workspace/textbuffer.cjs` | 309 |
 | `electron/workspace/wsl.cjs` | 26 |
@@ -142,12 +142,12 @@
 |---|---|
 | `src/App.tsx` | 2029 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 889 |
+| `src/types.ts` | 894 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 968 |
+| `src/components/AIAssistant.tsx` | 980 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
@@ -177,7 +177,7 @@
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
 | `src/components/CustomizationsWindow.tsx` | 294 |
-| `src/components/DbView.tsx` | 86 |
+| `src/components/DbView.tsx` | 119 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
@@ -185,7 +185,7 @@
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 68 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1313 |
+| `src/components/FileTree.tsx` | 1320 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GettingStarted.tsx` | 63 |
 | `src/components/GitCompare.tsx` | 128 |
@@ -202,7 +202,7 @@
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
-| `src/components/Markdown.tsx` | 78 |
+| `src/components/Markdown.tsx` | 80 |
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
@@ -212,25 +212,27 @@
 | `src/components/McpSettings.tsx` | 279 |
 | `src/components/McpUndoToast.tsx` | 29 |
 | `src/components/McpWindow.tsx` | 38 |
+| `src/components/MdPreviewTools.tsx` | 74 |
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
 | `src/components/NewProjectDialog.tsx` | 93 |
-| `src/components/NotebookView.tsx` | 155 |
+| `src/components/NotebookView.tsx` | 159 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
 | `src/components/PortsPanel.tsx` | 152 |
-| `src/components/Preview.tsx` | 385 |
+| `src/components/Preview.tsx` | 389 |
 | `src/components/ProblemsPanel.tsx` | 87 |
-| `src/components/PtyView.tsx` | 204 |
+| `src/components/PromptLibrary.tsx` | 120 |
+| `src/components/PtyView.tsx` | 207 |
 | `src/components/RailSection.tsx` | 51 |
-| `src/components/RemoteDialog.tsx` | 313 |
+| `src/components/RemoteDialog.tsx` | 323 |
 | `src/components/RemoteMenu.tsx` | 162 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SearchPanel.tsx` | 667 |
-| `src/components/SettingsPage.tsx` | 1082 |
+| `src/components/SettingsPage.tsx` | 1111 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
@@ -238,9 +240,9 @@
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 203 |
 | `src/components/StatusIndent.tsx` | 48 |
-| `src/components/TabContextMenu.tsx` | 54 |
+| `src/components/TabContextMenu.tsx` | 57 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 750 |
+| `src/components/Terminal.tsx` | 765 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
 | `src/components/TestPanel.tsx` | 223 |
 | `src/components/ThinkingMenu.tsx` | 148 |
@@ -278,9 +280,11 @@
 | `src/services/bookmarks.ts` | 81 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/bulkRename.ts` | 46 |
+| `src/services/changedFilter.ts` | 28 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/collabRoom.ts` | 164 |
 | `src/services/commitType.ts` | 31 |
+| `src/services/compareDisk.ts` | 18 |
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
 | `src/services/composerPicker.ts` | 144 |
@@ -288,13 +292,14 @@
 | `src/services/connectorConfig.ts` | 72 |
 | `src/services/cursorStore.ts` | 15 |
 | `src/services/customizations.ts` | 210 |
+| `src/services/dbHistory.ts` | 24 |
 | `src/services/debugAi.ts` | 116 |
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
 | `src/services/devContainer.ts` | 134 |
-| `src/services/editorBridge.ts` | 302 |
+| `src/services/editorBridge.ts` | 332 |
 | `src/services/editorTheme.ts` | 130 |
-| `src/services/editorToolCommands.ts` | 17 |
+| `src/services/editorToolCommands.ts` | 20 |
 | `src/services/environments.ts` | 63 |
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
@@ -335,9 +340,10 @@
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
 | `src/services/mdExport.ts` | 58 |
+| `src/services/mdOutline.ts` | 73 |
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/newProject.ts` | 3 |
-| `src/services/notebook.ts` | 128 |
+| `src/services/notebook.ts` | 142 |
 | `src/services/palettes.ts` | 168 |
 | `src/services/panelLayout.ts` | 51 |
 | `src/services/panelSections.ts` | 51 |
@@ -347,6 +353,7 @@
 | `src/services/prettierCore.ts` | 84 |
 | `src/services/previewKind.ts` | 11 |
 | `src/services/problems.ts` | 165 |
+| `src/services/promptLibrary.ts` | 125 |
 | `src/services/ptyBus.ts` | 37 |
 | `src/services/quickOpenQuery.ts` | 20 |
 | `src/services/recentCommands.ts` | 34 |
@@ -355,6 +362,7 @@
 | `src/services/searchSmart.ts` | 300 |
 | `src/services/session.ts` | 103 |
 | `src/services/settings.ts` | 461 |
+| `src/services/settingsModified.ts` | 21 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
 | `src/services/shortcutHandler.ts` | 98 |
@@ -364,6 +372,7 @@
 | `src/services/tabMenu.ts` | 27 |
 | `src/services/tasks.ts` | 135 |
 | `src/services/terminalBridge.ts` | 54 |
+| `src/services/terminalExport.ts` | 49 |
 | `src/services/terminalMenu.ts` | 100 |
 | `src/services/terminalSearch.ts` | 73 |
 | `src/services/terminalText.ts` | 164 |
@@ -384,7 +393,7 @@
 | `src/services/useEvent.ts` | 13 |
 | `src/services/useExtSandbox.ts` | 29 |
 | `src/services/useFileMoves.ts` | 53 |
-| `src/services/useFileOperations.ts` | 290 |
+| `src/services/useFileOperations.ts` | 320 |
 | `src/services/useFocusTrap.ts` | 59 |
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
@@ -407,14 +416,16 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 987 |
+| `src/i18n/uiText.ts` | 990 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
+| `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 371 |
 | `src/i18n/uiTextConnectors.ts` | 248 |
 | `src/i18n/uiTextCustom.ts` | 134 |
+| `src/i18n/uiTextDataTools.ts` | 65 |
 | `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 595 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
@@ -434,6 +445,7 @@
 | `src/i18n/uiTextScm.ts` | 603 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTheme.ts` | 1475 |
+| `src/i18n/uiTextWorkflow.ts` | 42 |
 
 ### Betikler
 | Dosya | Satır |
@@ -544,6 +556,7 @@
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |
 | `scripts/tests/data-flow-summary.test.cjs` | 26 |
+| `scripts/tests/db-history.test.cjs` | 38 |
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 69 |
@@ -585,7 +598,7 @@
 | `scripts/tests/http-client.test.cjs` | 80 |
 | `scripts/tests/i18n-chunks.test.cjs` | 24 |
 | `scripts/tests/i18n-split.test.cjs` | 120 |
-| `scripts/tests/i18n.test.cjs` | 101 |
+| `scripts/tests/i18n.test.cjs` | 104 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
 | `scripts/tests/ipc-input-report.test.cjs` | 39 |
@@ -607,9 +620,10 @@
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 386 |
 | `scripts/tests/md-export.test.cjs` | 32 |
+| `scripts/tests/md-outline.test.cjs` | 54 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
-| `scripts/tests/notebook.test.cjs` | 119 |
+| `scripts/tests/notebook.test.cjs` | 135 |
 | `scripts/tests/obsidian.test.cjs` | 94 |
 | `scripts/tests/open-items.test.cjs` | 87 |
 | `scripts/tests/palettes.test.cjs` | 75 |
@@ -624,6 +638,7 @@
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
+| `scripts/tests/prompt-library.test.cjs` | 69 |
 | `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
@@ -646,6 +661,7 @@
 | `scripts/tests/services.test.cjs` | 140 |
 | `scripts/tests/session-restore.test.cjs` | 128 |
 | `scripts/tests/settings-migrate.test.cjs` | 80 |
+| `scripts/tests/settings-modified.test.cjs` | 41 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 173 |
 | `scripts/tests/shortcut-handler.test.cjs` | 66 |
@@ -654,11 +670,11 @@
 | `scripts/tests/snippets-io.test.cjs` | 28 |
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/source-control.test.cjs` | 44 |
-| `scripts/tests/sqlite-viewer.test.cjs` | 89 |
+| `scripts/tests/sqlite-viewer.test.cjs` | 122 |
 | `scripts/tests/ssh-search.test.cjs` | 85 |
 | `scripts/tests/ssh-sftp.test.cjs` | 293 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
-| `scripts/tests/ssh.test.cjs` | 93 |
+| `scripts/tests/ssh.test.cjs` | 108 |
 | `scripts/tests/stored-number.test.cjs` | 47 |
 | `scripts/tests/sync-main.test.cjs` | 135 |
 | `scripts/tests/sync.test.cjs` | 58 |
@@ -687,6 +703,7 @@
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
+| `scripts/tests/workflow-tools.test.cjs` | 77 |
 | `scripts/tests/zip.test.cjs` | 81 |
 
 ### Sunucu
@@ -722,7 +739,7 @@
 | search | `search:cancel`, `search:files`, `search:replace`, `search:smart`, `search:text` |
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
 | snippets | `snippets:load`, `snippets:read`, `snippets:save` |
-| sql | `sql:query`, `sql:tables` |
+| sql | `sql:exportCsv`, `sql:query`, `sql:tables` |
 | ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent`, `ssh:tunnelClose`, `ssh:tunnelList`, `ssh:tunnelOpen` |
 | term | `term:input`, `term:start`, `term:stop` |
 | testrun | `testrun:cancel`, `testrun:start` |

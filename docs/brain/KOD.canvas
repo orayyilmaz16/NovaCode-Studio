@@ -33,7 +33,7 @@
 		{
 			"id": "alan-src-i18n",
 			"type": "text",
-			"text": "## `src/i18n` (10)\n\n[[collab-invite]] · [[devcontainer]] · [[editor-tools]] · [[extensions]] · [[i18n]] · [[search-palette]] · [[security-kvkk]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[templates]] · [[terminal]]",
+			"text": "## `src/i18n` (12)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[devcontainer]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[i18n]] · [[search-palette]] · [[security-kvkk]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[templates]] · [[terminal]]",
 			"x": 0,
 			"y": 664,
 			"width": 400,

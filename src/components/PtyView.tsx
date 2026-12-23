@@ -8,7 +8,6 @@ import { TerminalSearchBar } from './TerminalSearchBar';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextOpenItems';
 import { joinWrapped, logicalIndexOfRow, toBufferPos, type LogicalLine } from '../services/terminalSearch';
-
 import { bufferToText } from '../services/terminalExport';
 import type { FindMatch } from '../services/terminalSearch';
 
