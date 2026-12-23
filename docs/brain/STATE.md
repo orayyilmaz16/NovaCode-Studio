@@ -109,7 +109,7 @@
 | `electron/mcp/mcp.cjs` | 414 |
 | `electron/mcp/token-pages.cjs` | 18 |
 | `electron/remote/ssh-core.cjs` | 149 |
-| `electron/remote/ssh-search.cjs` | 72 |
+| `electron/remote/ssh-search.cjs` | 75 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
 | `electron/remote/ssh.cjs` | 545 |
 | `electron/security/external-url.cjs` | 23 |
@@ -223,7 +223,7 @@
 | `src/components/PortsPanel.tsx` | 152 |
 | `src/components/Preview.tsx` | 385 |
 | `src/components/ProblemsPanel.tsx` | 87 |
-| `src/components/PtyView.tsx` | 185 |
+| `src/components/PtyView.tsx` | 204 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 313 |
 | `src/components/RemoteMenu.tsx` | 162 |
@@ -240,8 +240,8 @@
 | `src/components/StatusIndent.tsx` | 48 |
 | `src/components/TabContextMenu.tsx` | 54 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 733 |
-| `src/components/TerminalSearchBar.tsx` | 65 |
+| `src/components/Terminal.tsx` | 750 |
+| `src/components/TerminalSearchBar.tsx` | 67 |
 | `src/components/TestPanel.tsx` | 223 |
 | `src/components/ThinkingMenu.tsx` | 148 |
 | `src/components/TimelinePanel.tsx` | 151 |
@@ -300,7 +300,7 @@
 | `src/services/explorerSmart.ts` | 257 |
 | `src/services/extSandboxHost.ts` | 206 |
 | `src/services/extSandboxPolicy.ts` | 189 |
-| `src/services/extSandboxRuntime.ts` | 100 |
+| `src/services/extSandboxRuntime.ts` | 138 |
 | `src/services/extSandboxStore.ts` | 22 |
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/fileHistoryBridge.ts` | 20 |
@@ -365,7 +365,7 @@
 | `src/services/tasks.ts` | 135 |
 | `src/services/terminalBridge.ts` | 54 |
 | `src/services/terminalMenu.ts` | 100 |
-| `src/services/terminalSearch.ts` | 41 |
+| `src/services/terminalSearch.ts` | 73 |
 | `src/services/terminalText.ts` | 164 |
 | `src/services/testParse.ts` | 154 |
 | `src/services/testRunStore.ts` | 106 |
@@ -407,7 +407,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 986 |
+| `src/i18n/uiText.ts` | 987 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -428,6 +428,7 @@
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
 | `src/i18n/uiTextNotebook.ts` | 92 |
+| `src/i18n/uiTextOpenItems.ts` | 42 |
 | `src/i18n/uiTextPrivacy.ts` | 65 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextScm.ts` | 603 |
@@ -461,7 +462,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 704 |
+| `scripts/e2e-live.cjs` | 949 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -639,7 +640,7 @@
 | `scripts/tests/sbom.test.cjs` | 24 |
 | `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
-| `scripts/tests/search-scope.test.cjs` | 64 |
+| `scripts/tests/search-scope.test.cjs` | 80 |
 | `scripts/tests/search-smart.test.cjs` | 103 |
 | `scripts/tests/secrets.test.cjs` | 146 |
 | `scripts/tests/services.test.cjs` | 140 |
@@ -668,6 +669,7 @@
 | `scripts/tests/templates.test.cjs` | 91 |
 | `scripts/tests/term.test.cjs` | 74 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
+| `scripts/tests/terminal-wrap-split.test.cjs` | 58 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 132 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |

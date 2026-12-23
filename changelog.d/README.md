@@ -23,6 +23,9 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261223-181611-eklenti-kod-degisimi-0ed7|improve · Eklenti kodu değişirse durur]] → [[extensions]]
+- [[20261223-181607-terminal-bolme-sarma-acd1|feat · Terminali yan yana böl]] → [[terminal]] · [[search-palette]]
+- [[20261223-181605-kapsam-akilli-ssh-5f53|improve · Arama kapsamı her kipte]] → [[remote-ssh]] · [[search-palette]]
 - [[20261223-164357-terminal-arama-cfdf|feat · Terminalde arama]] → [[terminal]] · [[search-palette]]
 - [[20261223-164349-commit-turu-sablon-8909|feat · Commit türü ve şablon]] → [[templates]] · [[git-github]] · [[qa-agile]]
 - [[20261223-164340-dal-karsilastirma-dbbd|feat · Dal karşılaştırma]] → [[source-control]] · [[git-github]] · [[remote-ssh]]

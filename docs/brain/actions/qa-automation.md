@@ -83,6 +83,10 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 ## e2e seçici dersi: sayfada hep var olan canlı bölgeler (23.12.2026)
 `HelpLayer` iki görünmez ekran okuyucu bölgesi (`role=status`, `aria-live`) tüm sayfada tutar. Testlerde `document.querySelector('[role=status]')` ya da `[aria-live=polite].sr-only` ilk eşleşeni alır ve yanlış öğeyi bulur: seçiciyi bileşene (`[role=dialog] [role=status]`) daralt ya da tüm eşleşenlerde `some` kullan. Canlı bölgeye `role=alert` VERME: boş bile olsa `smoke:ui` onu ErrorBoundary sayar (bölge `role=status` + `aria-live=assertive` kullanır).
 
+## Yeni arayüzler için gerçek Electron senaryosu: `E2E_ONLY=newui` (23.12.2026)
+`scripts/e2e-live.cjs` `newUi()`: karşılama Başlarken listesi + son klasörü unut/temizle (`recent-folders.json` dosyası denetlenir); sekme sağ tık menüsü (konum), Shift+F10, "Diğerlerini kapat" (sabit ve kaydedilmemişi atlar); girinti menüsü (çevirme, tek geri alma, algılama); palet satır sıralama (seçimde, tek geri alma); Ctrl+P `dosya:satır`; Ctrl+F1 (Monaco odaktayken, Esc ile odak dönüşü); arama kapsamı (Tam, Akıllı); terminal Ctrl+F, sarılmış satır, yan yana bölme. Çalıştırma: `npm run build` sonra `E2E_PORT=<boş port> E2E_ONLY=newui node scripts/e2e-live.cjs` (varsayılan koşuya dahildir).
+**Dersler:** (1) `app.key('Home'|'Delete', …)` `windowsVirtualKeyCode` 13 gönderir (Enter): Monaco'ya giden çok harfli tuşlar için `vkey(...)` ile gerçek VK kodu ver. (2) Şablon dizgesinde `\d` `d` olur; `ev` ifadelerinde `\\d` yaz. (3) Sekme sayımında `.nova-tab[role=tab]` kullan (alt panel sekmeleri de `role=tab`). (4) Girinti sekmeye çevrilince Monaco `insertSpaces` seçeneği false kalır; geri alma metni döndürür ama Ctrl+S biçimlendirici sekmeyle yeniden çevirir: geri almayı diske değil çizim genişliğine bakarak sına. (5) **Kaynak Denetimi ve tüm `git:*` IPC'leri GitHub oturumu ister** (`github-required`), e2e'de oturum yok: dal karşılaştırma/commit türü arayüzü bu yolla sınanamaz (arka uç `git-compare.test.cjs`'de sahte oturumla gerçek gitle sınanır).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -91,6 +95,7 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 - **Denetleyen testler:** `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
+- **Açık işler:** [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]]: Git arayüzü e2e'de denenemiyor (GitHub oturumu ister); SSH kapsamı gerçek sunucuda denenm…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

@@ -53,7 +53,7 @@ The welcome page shows a **For you** section: three suggestion cards ranked by h
 | Back up / move snippets | Export and Import in the snippets editor (JSON file, 256 KB at most) |
 | Open a file at a line | `Ctrl+P` → `file:line` (e.g. `app.tsx:42`) |
 | Search and replace in project | `Ctrl+Shift+F` |
-| Limit search to some files | Filter button in the Search panel: "Files to include" (`src/**, *.ts`) and "Files to exclude" (`**/*.test.ts, docs`); the replace preview follows the same scope |
+| Limit search to some files | Filter button in the Search panel: "Files to include" (`src/**, *.ts`) and "Files to exclude" (`**/*.test.ts, docs`); the replace preview follows the same scope; it also applies to Smart/AI search and to remote (SSH) workspace search |
 | Save Markdown as HTML | Download button in the preview bar (single script-free file; use Print to get a PDF) |
 | Multiple cursors | `Alt` + click (can be switched to `Ctrl/Cmd` in Settings → Editor → Cursor) |
 | TODO and FIXME lines in the project | Command palette → "Find TODO and FIXME" |

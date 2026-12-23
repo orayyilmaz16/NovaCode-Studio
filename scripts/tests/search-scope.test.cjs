@@ -55,6 +55,22 @@ Module._load = origLoad;
     const pv = await S.previewReplace(root, { mode: 'preview', query: 'needle', replacement: 'pin', include: 'docs/**' });
     ok(pv.results.length === 1 && pv.results[0].rel === 'docs/n.md', 'bul-değiştir önizlemesi de kapsama uyar');
     ok(fs.readFileSync(path.join(root, 'src/a.ts'), 'utf8').includes('needle'), 'önizleme diske yazmaz');
+    // Akıllı/AI arama (çok terimli) kapsamı: sonuçlar VE dosya adı eşleşmeleri süzülür
+    const smartRels = (r) => [...new Set(r.results.map((h) => h.rel))].sort().join(',');
+    ok(smartRels(await S.searchMulti(root, { terms: ['needle'] })) === 'docs/n.md,lib/b.js,src/a.test.ts,src/a.ts', 'akıllı arama kapsamsız: dört dosya');
+    ok(smartRels(await S.searchMulti(root, { terms: ['needle'], include: 'src/**', exclude: '*.test.ts' })) === 'src/a.ts', 'akıllı arama kapsama uyar');
+    const nm = await S.searchMulti(root, { terms: ['b.js'], include: 'src/**' });
+    ok(nm.names.length === 0, 'akıllı aramada dosya adı eşleşmesi de kapsamla süzülür');
+    // Uzak (SSH) arama kapsamı: yalnız gezilen dosya adlarını eler
+    const { searchRemote } = require('../../electron/remote/ssh-search.cjs');
+    const tree = { w: { 'a.ts': 'needle', 'a.test.ts': 'needle', docs: { 'n.md': 'needle' }, lib: { 'b.js': 'needle' } } };
+    const D = 0o040000, F = 0o100000;
+    const call = async (m, p) => { const n = p.split('/').filter(Boolean).reduce((x, k) => (x ? x[k] : undefined), tree); if (m === 'readdir') return Object.entries(n).map(([filename, v]) => ({ filename, attrs: { mode: typeof v === 'object' ? D : F, size: typeof v === 'string' ? v.length : 0 } })); return Buffer.from(n); };
+    const remote = async (o) => (await searchRemote({ call, root: '/w', virtualPath: (p) => p, query: 'needle', ...o })).results.map((h) => h.rel).sort().join(',');
+    ok(await remote({}) === 'a.test.ts,a.ts,docs/n.md,lib/b.js', 'uzak arama kapsamsız: dört dosya');
+    ok(await remote({ include: '*.ts' }) === 'a.test.ts,a.ts', 'uzak arama dahil *.ts');
+    ok(await remote({ include: '**', exclude: '*.test.ts, lib' }) === 'a.ts,docs/n.md', 'uzak arama hariç test ve lib');
+    ok(await remote({ include: 7, exclude: { x: 1 } }) === 'a.test.ts,a.ts,docs/n.md,lib/b.js', 'uzak arama: dizge olmayan kapsam yok sayılır');
     const outside = await S.scopeFiles(root, [path.join(root, 'src', 'a.ts')], '../**', '');
     ok(outside.length === 0, 'kök dışına çıkan desen yeni yol üretmez');
   } finally {
