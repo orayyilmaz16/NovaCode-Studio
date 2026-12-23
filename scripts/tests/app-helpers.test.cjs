@@ -6,7 +6,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
 const ROOT = path.join(__dirname, '..', '..');
 (async () => {
   const file = path.join(ROOT, 'src', 'services', 'appHelpers.ts');
-  const src = fs.readFileSync(file, 'utf8').replace("import { normPath } from './problems';", "const normPath = (p) => p.split('\\\\').join('/').toLowerCase();");
+  const src = fs.readFileSync(file, 'utf8').replace("import { isRasterImageName } from './imageInfo';", "const isRasterImageName = (n) => /\\.(png|jpe?g|gif|webp)$/i.test(n);").replace("import { normPath } from './problems';", "const normPath = (p) => p.split('\\\\').join('/').toLowerCase();");
   const { transformWithOxc } = await import('vite');
   const out = await transformWithOxc(src, file, { lang: 'ts' });
   const m = await import('data:text/javascript;base64,' + Buffer.from(out.code).toString('base64'));

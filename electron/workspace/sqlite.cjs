@@ -38,8 +38,9 @@ try {
   const db = new DatabaseSync(w.file, { readOnly: true });
   db.exec('PRAGMA query_only = ON');
   if (w.op === 'tables') {
-    const list = db.prepare("select name, type from sqlite_master where type in ('table','view') and name not like 'sqlite_%' order by type, name").all();
-    const out = list.map((t) => ({ name: t.name, type: t.type, columns: db.prepare('pragma table_info("' + String(t.name).replace(/"/g, '""') + '")').all().map((c) => ({ name: c.name, type: c.type, pk: !!c.pk })) }));
+    const list = db.prepare("select name, type, sql from sqlite_master where type in ('table','view') and name not like 'sqlite_%' order by type, name").all();
+    // sql: CREATE ifadesi (şema görünümü); salt metin, çalıştırılmaz
+    const out = list.map((t) => ({ name: t.name, type: t.type, sql: typeof t.sql === 'string' ? t.sql.slice(0, 20000) : '', columns: db.prepare('pragma table_info("' + String(t.name).replace(/"/g, '""') + '")').all().map((c) => ({ name: c.name, type: c.type, pk: !!c.pk })) }));
     send({ ok: true, tables: out });
   } else {
     const st = db.prepare(w.sql);
@@ -117,15 +118,26 @@ function runJob(data, timeoutMs = TIMEOUT_MS, lim = {}) {
   });
 }
 
-/** Sonuç tablosunu RFC 4180 CSV'ye çevirir (CRLF). Boş (null) hücre boş alan olur. Excel/Sheets formül enjeksiyonuna karşı sayı olmayan, = + - @ TAB CR ile başlayan metin hücrelerinin başına ' konur. */
-function toCsv(columns, rows) {
+// CSV ayırıcıları: virgül, noktalı virgül (Türkçe/Avrupa Excel), sekme (TSV), dikey çizgi. Başka değer kabul edilmez.
+const DELIMS = new Set([',', ';', '\t', '|']);
+
+/** Sonuç tablosunu RFC 4180 CSV'ye çevirir (CRLF). Boş (null) hücre boş alan olur. Excel/Sheets formül enjeksiyonuna karşı sayı olmayan, = + - @ TAB CR ile başlayan metin hücrelerinin başına ' konur. delim: ayırıcı (varsayılan virgül); ayırıcı içeren hücre tırnaklanır. */
+function toCsv(columns, rows, delim = ',') {
+  const d = DELIMS.has(delim) ? delim : ',';
   const cell = (v) => {
     if (v === null || v === undefined) return '';
     let s = String(v);
     if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s) && !/^[-+]?\d+(\.\d+)?$/.test(s)) s = "'" + s;
-    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    return /["\r\n]/.test(s) || s.includes(d) ? '"' + s.replace(/"/g, '""') + '"' : s;
   };
-  return [columns, ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
+  return [columns, ...rows].map((r) => r.map(cell).join(d)).join('\r\n') + '\r\n';
+}
+
+/** Sonuç tablosunu JSON dizisine (nesne listesi) çevirir. Aynı adlı sütunlar a, a_2, a_3 olur; BLOB yer tutucu metin kalır. */
+function toJson(columns, rows) {
+  const seen = new Map();
+  const keys = columns.map((c) => { const n = (seen.get(c) || 0) + 1; seen.set(c, n); return n === 1 ? c : `${c}_${n}`; });
+  return JSON.stringify(rows.map((r) => Object.fromEntries(keys.map((k, i) => [k, r[i] === undefined ? null : r[i]]))), null, 2);
 }
 
 function create({ isAllowed, timeoutMs }) {
@@ -144,14 +156,14 @@ function create({ isAllowed, timeoutMs }) {
       return runJob({ op: 'query', file, sql }, timeoutMs);
     },
     /** Dışa aktarma için aynı güvenli hat, geniş sınırlarla. Dönen: { ok, csv, rows, truncated }. */
-    async exportCsv(file, sql) {
+    async exportCsv(file, sql, delim, fmt) {
       const g = guard(file);
       if (g) return { ok: false, error: g };
       const bad = checkSql(sql);
       if (bad) return { ok: false, error: bad };
       const r = await runJob({ op: 'query', file, sql }, timeoutMs || EXPORT_TIMEOUT_MS, { limit: EXPORT_ROWS, maxCell: EXPORT_CELL, maxOut: EXPORT_OUT });
       if (!r.ok) return r;
-      return { ok: true, csv: toCsv(r.columns, r.rows), rows: r.rows.length, truncated: !!r.truncated };
+      return { ok: true, csv: fmt === 'json' ? toJson(r.columns, r.rows) : toCsv(r.columns, r.rows, delim), rows: r.rows.length, truncated: !!r.truncated };
     },
   };
 }
@@ -162,10 +174,13 @@ function register({ ipcMain, isAllowed, dialog, clipboard, getWindow, fromMain }
   ipcMain.handle('sql:tables', (_e, file) => (isValidPath(file) ? s.tables(file) : { ok: false, error: 'outside' }));
   ipcMain.handle('sql:query', (_e, file, sql) => (isValidPath(file) && typeof sql === 'string' ? s.query(file, sql) : { ok: false, error: 'outside' }));
   // CSV: 'file' = kayıt diyaloğu (yalnız kullanıcının seçtiği yola yazılır), 'clipboard' = ana süreçten panoya (renderer panosu izinle kapalı)
-  ipcMain.handle('sql:exportCsv', async (e, file, sql, mode) => {
+  // delim: CSV ayırıcısı (izinli 4 değer); fmt 'json' yalnız panoya (kayıt diyaloğu CSV içindir)
+  ipcMain.handle('sql:exportCsv', async (e, file, sql, mode, delim, fmt) => {
     if (typeof fromMain === 'function' && !fromMain(e)) return { ok: false, error: 'forbidden' };
     if (!isValidPath(file) || typeof sql !== 'string' || (mode !== 'file' && mode !== 'clipboard')) return { ok: false, error: 'outside' };
-    const r = await s.exportCsv(file, sql);
+    if (delim !== undefined && !DELIMS.has(delim)) return { ok: false, error: 'outside' };
+    if (fmt === 'json' && mode !== 'clipboard') return { ok: false, error: 'outside' };
+    const r = await s.exportCsv(file, sql, delim, fmt === 'json' ? 'json' : 'csv');
     if (!r.ok) return r;
     try {
       if (mode === 'clipboard') {
@@ -174,14 +189,25 @@ function register({ ipcMain, isAllowed, dialog, clipboard, getWindow, fromMain }
         return { ok: true, rows: r.rows, truncated: r.truncated };
       }
       const w = typeof getWindow === 'function' ? getWindow() : null;
-      const pick = await dialog.showSaveDialog(w || undefined, { defaultPath: 'sorgu.csv', filters: [{ name: 'CSV', extensions: ['csv'] }] });
+      const ext = delim === '\t' ? 'tsv' : 'csv';
+      const pick = await dialog.showSaveDialog(w || undefined, { defaultPath: `sorgu.${ext}`, filters: [{ name: ext.toUpperCase(), extensions: [ext] }] });
       if (pick.canceled || !pick.filePath) return { ok: false, error: 'cancelled' };
-      const target = /\.csv$/i.test(pick.filePath) ? pick.filePath : pick.filePath + '.csv';
+      const target = pick.filePath.toLowerCase().endsWith('.' + ext) ? pick.filePath : `${pick.filePath}.${ext}`;
       await fs.promises.writeFile(target, '\uFEFF' + r.csv, 'utf8'); // BOM: Excel Türkçe karakterleri doğru açar
       return { ok: true, rows: r.rows, truncated: r.truncated };
     } catch { return { ok: false, error: 'export' }; }
   });
+  // JSON yol ifadesi ($.a.b[0]) kopyalama (JSON ağaç görüntüleyici): renderer panosu izinle kapalı; yalnız sıkı biçimli yol kabul edilir, rastgele metin yazılamaz
+  ipcMain.handle('viewer:copyPath', (e, p) => {
+    if (typeof fromMain === 'function' && !fromMain(e)) return { success: false };
+    if (!isJsonPath(p)) return { success: false };
+    try { clipboard.writeText(p); return { success: true }; } catch { return { success: false }; }
+  });
   return s;
 }
 
-module.exports = { register, create, toCsv, checkSql, validDb, DB_EXT, MAX_ROWS, MAX_CELL };
+const JSON_PATH = /^\$(?:\.[A-Za-z_$][A-Za-z0-9_$]*|\[\d{1,9}\]|\["(?:[^"\\\u0000-\u001f]|\\["\\/bfnrt]|\\u[0-9a-fA-F]{4})*"\])*$/;
+/** $.a.b[0] / $["a b"] biçimli JSON yolu mu? (en çok 2000 karakter) */
+const isJsonPath = (p) => typeof p === 'string' && p.length <= 2000 && JSON_PATH.test(p);
+
+module.exports = { register, create, toCsv, toJson, isJsonPath, DELIMS, checkSql, validDb, DB_EXT, MAX_ROWS, MAX_CELL };

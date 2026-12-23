@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Editor, { DiffEditor } from '@monaco-editor/react';
 import { bindProblemDecorations, setProblemsMonaco, useFileProblems } from '../services/problems';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -13,10 +13,15 @@ import { setCompletionConfig, setCompletionMonaco } from '../services/aiCompleti
 import { setHttpMonaco } from '../services/httpClient';
 import { NotebookView } from './NotebookView';
 import { DbView } from './DbView';
+import { hasViewerToggle, viewerKind } from '../services/viewerKind';
+const DataViewer = lazy(() => import('./DataViewer').then((m) => ({ default: m.DataViewer }))); // CSV ızgarası / JSON ağacı / görsel (salt okunur, ilk kullanımda yüklenir)
 import { setMonacoForExtensions, useActiveEditorTheme } from '../services/extensionsService';
 import { diffLines } from '../services/lineDiff';
-import { TriangleAlert, X, Pin, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, ChevronRight, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis } from 'lucide-react';
+import { TriangleAlert, X, Pin, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, ChevronRight, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis, Table2 } from 'lucide-react';
 import { PopupMenu, type MenuItem } from './Menu';
+import { CollabPeerList } from './CollabPeerList';
+import type { CollabPeer } from '../services/collabRoom';
+import { readPeerPrefs, peerHeadIndex } from '../services/collabPeers';
 import { Logo } from './Logo';
 import { useHoverTip } from './HoverTip';
 import { defineNovaThemes } from '../services/editorTheme';
@@ -24,6 +29,7 @@ import { useSettingValue, useSettingsEffect, useSettingsSlice } from '../service
 import { AI_COMPLETION_KEYS, EDITOR_OPTION_KEYS, applyFileSize, toMonacoEditorOptions } from '../services/settings';
 import type { FileItem } from '../types';
 import { t } from '../i18n/uiText';
+import '../i18n/uiTextViewers';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { DiffHunks } from './DiffHunks';
 import { attachBookmarks } from '../services/bookmarkEditor';
@@ -293,7 +299,11 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
   }, [activeFileId, openFiles.length]);
   const [collabStatus, setCollabStatus] = useState<'off' | 'connecting' | 'synced' | 'error' | 'auth' | 'denied' | 'offline'>('off');
   const [collabRetry, setCollabRetry] = useState(0);
-  const [collabPeerList, setCollabPeerList] = useState<{ id: number; name: string; color: string }[]>([]); // odadaki diğer katılımcılar (yalnız GitHub kullanıcı adı ve renk)
+  const collabCtl = useRef<{ goto: (id: number) => boolean; repaint: () => void } | null>(null); // katılımcı listesi için: imlece git / yerel tercih değişince yeniden çiz
+  const collabFollow = useRef<number | null>(null);
+  const [collabFollowId, setCollabFollowId] = useState<number | null>(null);
+  const [viewer, setViewer] = useState<{ id: string; text: string } | null>(null); // metin dosyasının (csv/json/svg) salt okunur görüntüleyici anlık görüntüsü
+  const [collabPeerList, setCollabPeerList] = useState<CollabPeer[]>([]); // odadaki diğer katılımcılar (yalnız GitHub kullanıcı adı ve renk)
   const activeFile = openFiles.find((f) => f.id === activeFileId);
 
   // Açık her dosyanın modeli sekme değiştirince yaşar (Sorunlar sayacı tüm açık dosyaları görsün, geri al geçmişi korunsun);
@@ -517,7 +527,20 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       cursorStyle.dataset.collabCursors = '1';
       document.head.appendChild(cursorStyle);
       const guest = t('edCollabGuest');
-      const paintCursors = () => { cursorStyle.textContent = room.collabCursorCss(provider.awareness.getStates(), doc.clientID, guest); setCollabPeerList(room.collabPeers(provider.awareness.getStates(), doc.clientID, guest)); };
+      // Yerel takma ad/renk tercihi (collabPeers.ts) yalnız burada uygulanır; awareness'a yazılmaz
+      const goto = (id: number): boolean => {
+        const idx = peerHeadIndex(provider.awareness.getStates().get(id), (rel) => Y.createAbsolutePositionFromRelativePosition(rel as never, doc)?.index ?? null);
+        if (idx === null) return false;
+        editorInstance.revealPositionInCenter(model.getPositionAt(Math.min(idx, model.getValueLength())));
+        return true;
+      };
+      const paintCursors = () => {
+        const prefs = readPeerPrefs();
+        cursorStyle.textContent = room.collabCursorCss(provider.awareness.getStates(), doc.clientID, guest, prefs);
+        setCollabPeerList(room.collabPeers(provider.awareness.getStates(), doc.clientID, guest, prefs));
+        if (collabFollow.current !== null) { if (!provider.awareness.getStates().has(collabFollow.current)) { collabFollow.current = null; setCollabFollowId(null); } else goto(collabFollow.current); }
+      };
+      collabCtl.current = { goto, repaint: paintCursors };
       provider.awareness.on('change', paintCursors);
       paintCursors();
 
@@ -535,6 +558,9 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       provider.on('connection-error', onConnErr);
 
       cleanup = () => {
+        collabCtl.current = null;
+        collabFollow.current = null;
+        setCollabFollowId(null);
         setCollabPeerList([]);
         provider.off('status', onStatus);
         provider.off('sync', onSync);
@@ -686,6 +712,12 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                 </span>
               );
             })()}
+            {collab?.enabled && collabStatus === 'synced' && collabPeerList.length > 0 && (
+              <CollabPeerList peers={collabPeerList} onGoto={(id) => collabCtl.current?.goto(id) ?? false} following={collabFollowId} onFollow={(id) => { collabFollow.current = id; setCollabFollowId(id); if (id !== null) collabCtl.current?.goto(id); }} onPrefs={() => collabCtl.current?.repaint()} />
+            )}
+            {hasViewerToggle(activeFile.name) && (
+              <button onClick={() => setViewer(viewer?.id === activeFile.id ? null : { id: activeFile.id, text: liveText() ?? '' })} title={t('vwOpenViewer')} aria-label={t('vwOpenViewer')} aria-pressed={viewer?.id === activeFile.id} className="icon-btn hidden @md:flex"><Table2 size={15} /></button>
+            )}
             {onSaveFile && (
               <button onClick={handleSave} title={`${t('cmdSave')} (Ctrl+S)`} aria-label={t('cmdSave')} className="icon-btn hidden @md:flex">
                 {savedEffect ? <Check size={15} className="text-emerald-400" /> : <Save size={15} />}
@@ -810,10 +842,14 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               )}
             </div>
           </div>
+        ) : activeFile && viewer?.id === activeFile.id && hasViewerToggle(activeFile.name) ? (
+          <Suspense fallback={null}><DataViewer key={activeFile.id} kind={viewerKind(activeFile.name)!} name={activeFile.name} text={viewer.text} onClose={() => setViewer(null)} /></Suspense>
+        ) : activeFile?.path && viewerKind(activeFile.name) === 'image' ? (
+          <Suspense fallback={null}><DataViewer key={activeFile.id} kind="image" name={activeFile.name} file={activeFile.path} /></Suspense>
         ) : activeFile?.path && /\.(db|sqlite3?|db3)$/i.test(activeFile.name) ? (
           <DbView key={activeFile.id} file={activeFile.path} />
         ) : activeFile && /\.ipynb$/i.test(activeFile.name) ? (
-          <NotebookView key={activeFile.id} initial={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''} onChange={(txt) => cb.current.onChangeContent(activeFile.id, txt)} />
+          <NotebookView key={activeFile.id} name={activeFile.name} initial={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''} onChange={(txt) => cb.current.onChangeContent(activeFile.id, txt)} />
         ) : activeFile ? (
           <div className="animate-editor-in h-full">
           <Editor

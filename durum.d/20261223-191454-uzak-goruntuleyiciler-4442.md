@@ -1,0 +1,1 @@
+- 23.12.2026: SFTP aktarma/yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi eklendi. Açık: gerçek Electron ve gerçek SSH sunucusunda elle denenmedi (diyaloglar, pano, kopma/yeniden bağlanma); uzak görsel açma ayrı iş. <!-- alan: remote-ssh -->

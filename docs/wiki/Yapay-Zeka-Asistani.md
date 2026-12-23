@@ -23,6 +23,14 @@ Kısayol: `Ctrl+Shift+L`. Gereksinim: [Ollama kurulu ve bir model indirilmiş ol
 ## İstem şablonları
 Sohbet başlığındaki yer imi düğmesi istem kitaplığını açar: sık kullandığın bir istemi kaydet, sohbet kutusuna `/ad` yazarak çağır. Değişkenler: `{{args}}` (komuttan sonra yazdığın metin), `{{selection}}` (editördeki seçim) ve `{{file}}` (açık dosyanın adı); son ikisi `.env` gibi gizli dosyalarda boş kalır. En çok 50 şablon; JSON dosyası olarak dışa/içe aktarılır. Şablonlar yalnız bu cihazda durur.
 
+**Parametreli şablon:** şablona `{{ad:varsayılan}}` yazarsan `/ad` ile çağırıp gönderdiğinde bu alanlar küçük bir formda sorulur (boş bırakırsan varsayılan kullanılır). Tek `{{ad}}` düz metin olarak kalır, eski şablonların bozulmaz.
+
+**Mesajdan şablon:** kendi mesajının yanındaki yer imi düğmesiyle o mesajı şablon yap. Metinde anahtar, parola ya da belirteç gibi bir değer görünüyorsa uyarır; yine de kaydetmek için ikinci kez onaylarsın.
+
+**Klasöre yaz:** şablonu çalışma klasörüne `.nova/commands/<ad>.md` olarak yazabilirsin (şablon penceresinde satırdaki klasör düğmesi ya da mesajdan şablon menüsü). Klasöre güvenmiş olman gerekir; aynı adlı dosya varsa üzerine yazmadan önce sorulur. Gizli değer içeren metin klasöre yazılmaz, çünkü dosya Git'e girebilir.
+
+**Sohbette arama:** açık sohbette `Ctrl+F` ile mesajlarda ara; eşleşmeler vurgulanır, `Enter` sonraki, `Shift+Enter` önceki eşleşmeye götürür, `Esc` kapatır.
+
 ## İpuçları
 1. Ajan için bağlamı büyüt (`OLLAMA_CONTEXT_LENGTH=16384`).
 2. Küçük modeller (0.5b) tamamlama için uygundur, sohbet ve commit mesajı için 7b ve üstünü kullan.

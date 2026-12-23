@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **257** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **268** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -33,7 +33,7 @@
 		{
 			"id": "ipc-0",
 			"type": "text",
-			"text": "## electron/git (63 kanal)\n\nÖnekler: `git` 48 · `github` 15\n\nİzleyen aksiyonlar: [[git-github]]",
+			"text": "## electron/git (64 kanal)\n\nÖnekler: `git` 49 · `github` 15\n\nİzleyen aksiyonlar: [[git-github]]",
 			"x": 660,
 			"y": 0,
 			"width": 420,
@@ -43,7 +43,7 @@
 		{
 			"id": "ipc-1",
 			"type": "text",
-			"text": "## electron/workspace (52 kanal)\n\nÖnekler: `fs` 14 · `ext` 6 · `extsb` 6 · `history` 5\n\nİzleyen aksiyonlar: [[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]]",
+			"text": "## electron/workspace (55 kanal)\n\nÖnekler: `fs` 14 · `extsb` 8 · `ext` 6 · `history` 5\n\nİzleyen aksiyonlar: [[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]]",
 			"x": 660,
 			"y": 188,
 			"width": 420,
@@ -73,7 +73,7 @@
 		{
 			"id": "ipc-4",
 			"type": "text",
-			"text": "## electron/ai (22 kanal)\n\nÖnekler: `ai` 22\n\nİzleyen aksiyonlar: [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]]",
+			"text": "## electron/ai (23 kanal)\n\nÖnekler: `ai` 23\n\nİzleyen aksiyonlar: [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]]",
 			"x": 660,
 			"y": 824,
 			"width": 420,
@@ -83,7 +83,7 @@
 		{
 			"id": "ipc-5",
 			"type": "text",
-			"text": "## electron/dev (22 kanal)\n\nÖnekler: `dbg` 11 · `lsp` 4 · `nb` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[http-client]] · [[notebook]]",
+			"text": "## electron/dev (23 kanal)\n\nÖnekler: `dbg` 11 · `nb` 5 · `lsp` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[http-client]] · [[notebook]]",
 			"x": 660,
 			"y": 1036,
 			"width": 420,
@@ -93,7 +93,7 @@
 		{
 			"id": "ipc-6",
 			"type": "text",
-			"text": "## electron/remote (15 kanal)\n\nÖnekler: `ssh` 15\n\nİzleyen aksiyonlar: [[remote-ssh]]",
+			"text": "## electron/remote (19 kanal)\n\nÖnekler: `ssh` 19\n\nİzleyen aksiyonlar: [[remote-ssh]]",
 			"x": 660,
 			"y": 1248,
 			"width": 420,
@@ -113,7 +113,7 @@
 		{
 			"id": "ipc-8",
 			"type": "text",
-			"text": "## electron/terminal (11 kanal)\n\nÖnekler: `pty` 6 · `term` 3 · `ports` 2\n\nİzleyen aksiyonlar: [[terminal]]",
+			"text": "## electron/terminal (12 kanal)\n\nÖnekler: `pty` 7 · `term` 3 · `ports` 2\n\nİzleyen aksiyonlar: [[terminal]]",
 			"x": 660,
 			"y": 1624,
 			"width": 420,

@@ -1,19 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, Copy, Eraser, FastForward, Play, RotateCcw, Square, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Copy, Eraser, FastForward, FileDown, Play, RotateCcw, Square, Trash2 } from 'lucide-react';
 import { Markdown } from './Markdown';
 import { addFlushHandler } from '../services/editorBridge';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextNotebook';
 import '../i18n/uiTextDataTools';
+import '../i18n/uiTextViewers';
 import {
-  parseNotebook, serializeNotebook, sourceOf, setSource, insertCell, deleteCell, moveCell, setCellType, setOutputs, clearOutputs, clearCellOutputs, duplicateCell, shownOutputs,
+  parseNotebook, serializeNotebook, sourceOf, notebookToPython, formatDuration, setSource, insertCell, deleteCell, moveCell, setCellType, setOutputs, clearOutputs, clearCellOutputs, duplicateCell, shownOutputs,
   type Notebook, type NbOutput,
 } from '../services/notebook';
 
 // Jupyter defteri (.ipynb) görünümü. İçerik dosya metnidir: her düzenleme serileştirilip onChange ile editör hattına verilir,
 // kaydetme/kirli işareti/otomatik kayıt normal dosyalarla aynıdır. Çalıştırma ana süreçteki çekirdekle (electron/dev/notebook-kernel.cjs).
 // Çıktılar güvenli gösterilir (yalnız metin ve png/jpeg; html/javascript çizilmez).
-interface Props { initial: string; onChange: (text: string) => void }
+interface Props { initial: string; onChange: (text: string) => void; /** Dosya adı (dışa aktarmada varsayılan ad). */ name?: string }
 
 const errText = (code: string) => {
   const k = `nbErr_${code}`;
@@ -21,12 +22,17 @@ const errText = (code: string) => {
   return s === k ? code : s;
 };
 
-export const NotebookView: React.FC<Props> = ({ initial, onChange }) => {
+export const NotebookView: React.FC<Props> = ({ initial, onChange, name = '' }) => {
   const parsed = useRef(parseNotebook(initial)).current;
   const [nb, setNb] = useState<Notebook | null>(parsed.nb ?? null);
   const [editing, setEditing] = useState<Set<number>>(new Set());
   const [busy, setBusy] = useState<number | null>(null);
   const [msg, setMsg] = useState('');
+  // Hücre yürütme süresi (yalnız bu oturumda, bellekte; dosyaya yazılmaz): bitenler ms olarak, çalışan hücre canlı sayaçla
+  const [took, setTook] = useState<Record<string, number>>({});
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [tick, setTick] = useState(0);
+  useEffect(() => { if (startedAt === null) return; const id = window.setInterval(() => setTick((n) => n + 1), 200); return () => window.clearInterval(id); }, [startedAt]);
   const nbRef = useRef(nb);
   const stopRef = useRef(false);
   nbRef.current = nb;
@@ -74,11 +80,22 @@ export const NotebookView: React.FC<Props> = ({ initial, onChange }) => {
     if (!api || !cur || !c || c.cell_type !== 'code') return true;
     setBusy(i);
     setMsg('');
+    const t0 = performance.now();
+    setStartedAt(t0);
     const res = await api.run(sourceOf(c));
     setBusy(null);
+    setStartedAt(null);
     if (!res.ok) { setMsg(errText(res.error)); return false; }
+    setTook((m) => ({ ...m, [String(c.id ?? i)]: performance.now() - t0 }));
     if (nbRef.current) commit(setOutputs(nbRef.current, i, res.outputs as NbOutput[], res.count));
     return !res.outputs.some((o: unknown) => (o as NbOutput).output_type === 'error');
+  };
+  const units = { ms: t('vwUnitMs'), s: t('vwUnitSec'), m: t('vwUnitMin') };
+  const exportPy = async () => {
+    const cur = nbRef.current;
+    if (!api?.exportPy || !cur) return;
+    const r = await api.exportPy(name || 'defter', notebookToPython(cur, name));
+    setMsg(r.ok ? t('vwNbExported') : r.error === 'cancelled' ? '' : t('vwNbExportFail'));
   };
   const runAll = async (from = 0) => {
     stopRef.current = false;
@@ -96,6 +113,7 @@ export const NotebookView: React.FC<Props> = ({ initial, onChange }) => {
         <button className="icon-btn" onClick={() => { stopRef.current = true; void api?.stop(); }} title={t('nbStopKernel')} aria-label={t('nbStopKernel')}><Square size={13} /></button>
         <button className="icon-btn" onClick={() => { void api?.restart(); setMsg(''); }} title={t('nbRestart')} aria-label={t('nbRestart')}><RotateCcw size={13} /></button>
         <button className="text-zinc-400 hover:text-zinc-100 px-1" onClick={() => commit(clearOutputs(nb))}>{t('nbClearOutputs')}</button>
+        <button className="icon-btn" onClick={() => void exportPy()} title={t('vwNbExportPy')} aria-label={t('vwNbExportPy')}><FileDown size={14} /></button>
         <span className="text-[11px] text-zinc-500 truncate" title={t('nbOnlyPython')}>{t('nbOnlyPython')}</span>
       </div>
       {msg && <div className="mb-2 p-2 rounded border border-amber-500/40 bg-amber-500/10 text-amber-200">{msg}</div>}
@@ -134,7 +152,8 @@ export const NotebookView: React.FC<Props> = ({ initial, onChange }) => {
                 {shown.map((o, k) => o.kind === 'image'
                   ? <img key={k} alt={t('nbOutputImage')} src={o.src} className="mt-2 max-w-full bg-white rounded" />
                   : <pre key={k} className={`mt-2 p-2 rounded bg-nv-editor overflow-x-auto font-mono text-[11.5px] whitespace-pre-wrap break-words ${o.err ? 'text-red-300' : 'text-zinc-200'}`}>{o.text}</pre>)}
-                {busy === i && <div className="mt-1 text-[11px] text-zinc-500">{t('nbRunning')}</div>}
+                {busy === i && <div className="mt-1 text-[11px] text-zinc-500" data-tick={tick}>{t('nbRunning')}{startedAt !== null ? ` · ${formatDuration(performance.now() - startedAt, units)}` : ''}</div>}
+                {busy !== i && isCode && took[String(c.id ?? i)] !== undefined && <div className="mt-1 text-[11px] text-zinc-500">{t('vwNbTook').replace('{d}', formatDuration(took[String(c.id ?? i)], units))}</div>}
               </div>
               <div className="shrink-0 flex flex-col gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100">
                 {isCode && <button className="icon-btn" onClick={() => void runCell(i)} title={t('nbRun')} aria-label={t('nbRun')}><Play size={13} /></button>}

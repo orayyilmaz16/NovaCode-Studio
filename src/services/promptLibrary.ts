@@ -94,18 +94,55 @@ export function importPrompts(text: string, current: readonly SavedPrompt[], now
   return { list, added, skipped: incoming - added };
 }
 
-export interface ExpandCtx { args: string; selection: string; file: string }
+export interface ExpandCtx { args: string; selection: string; file: string; /** Parametre değerleri (ad → değer); eksik olanlar varsayılanını alır. */ params?: Record<string, string> }
+
+// Parametre: `{{ad:varsayılan}}` (iki nokta zorunlu; varsayılan boş olabilir: `{{ad:}}`). Ad harfle başlar, en çok 32 karakter.
+// Tek `{{ad}}` (iki noktasız) eskisi gibi düz metin kalır (geriye uyum); args/selection/file ayrılmış adlardır, parametre olamaz.
+const VAR_RE = /\{\{(args|selection|file)\}\}|\{\{([A-Za-z_][\w-]{0,31}):([^{}\n]{0,200})\}\}/g;
+const BUILTIN_VARS: readonly string[] = ['args', 'selection', 'file'];
+export const MAX_PARAMS = 8;
+
+export interface TemplateParam { name: string; def: string }
+
+/** Şablondaki parametreler (ilk geçiş sırasıyla, ad başına bir kez; ilk varsayılan geçerli; en çok MAX_PARAMS). */
+export function extractParams(template: string): TemplateParam[] {
+  const out: TemplateParam[] = [];
+  for (const m of String(template ?? '').matchAll(VAR_RE)) {
+    const name = m[2];
+    if (!name || BUILTIN_VARS.includes(name) || out.some((p) => p.name === name)) continue;
+    out.push({ name, def: m[3] ?? '' });
+    if (out.length >= MAX_PARAMS) break;
+  }
+  return out;
+}
 
 /**
- * Şablondaki değişkenleri doldurur: `{{args}}` (komuttan sonra yazılan), `{{selection}}` (editördeki seçim), `{{file}}` (açık dosya adı).
- * `{{args}}` yoksa ve argüman varsa metnin sonuna eklenir. Metin yerleşimi düz değiştirmedir (`$&` gibi desenler yorumlanmaz).
+ * Şablondaki değişkenleri doldurur: `{{args}}` (komuttan sonra yazılan), `{{selection}}` (editördeki seçim), `{{file}}` (açık dosya adı),
+ * `{{ad:varsayılan}}` (parametre: verilen değer, yoksa varsayılan). `{{args}}` yoksa ve argüman varsa metnin sonuna eklenir.
+ * Metin yerleşimi düz değiştirmedir (`$&` gibi desenler yorumlanmaz).
  */
 export function expandTemplate(template: string, ctx: ExpandCtx): string {
   const hasArgs = template.includes('{{args}}');
-  let out = template.replace(/\{\{(args|selection|file)\}\}/g, (_m, k: keyof ExpandCtx) => ctx[k]); // tek geçiş: doldurulan metindeki {{...}} yeniden yorumlanmaz
+  const params = ctx.params ?? {};
+  // tek geçiş: doldurulan metindeki {{...}} yeniden yorumlanmaz
+  let out = template.replace(VAR_RE, (m, k: string | undefined, pn: string | undefined, pd: string | undefined) => {
+    if (k) return ctx[k as 'args' | 'selection' | 'file'];
+    if (!pn || BUILTIN_VARS.includes(pn)) return m;
+    return Object.prototype.hasOwnProperty.call(params, pn) ? String(params[pn]) : (pd ?? '');
+  });
   if (!hasArgs && ctx.args.trim()) out = `${out}\n\n${ctx.args}`;
   return out;
 }
+
+/** İletiden şablon adı önerisi: ilk anlamlı birkaç kelimenin slug'ı ("Kodu incele ve hataları bul" → "kodu-incele-ve-hatalari"). */
+export function suggestName(text: string): string {
+  const first = String(text ?? '').trim().split(/\r?\n/)[0] ?? '';
+  const words = first.replace(/^\/\S+\s*/, '').split(/\s+/).filter(Boolean).slice(0, 4).join(' ');
+  return slugName(words);
+}
+
+/** Çalışma klasörü komut dosyası gövdesi (.nova/commands/<ad>.md): şablon metni olduğu gibi, sonda tek satır sonu. */
+export const commandFileBody = (text: string): string => `${String(text ?? '').replace(/\r\n/g, '\n').trim().slice(0, MAX_TEXT)}\n`;
 
 // ---------- Depo (abonelikli, tek kopya) ----------
 let cache: SavedPrompt[] | null = null;

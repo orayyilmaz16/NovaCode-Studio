@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { GitHistory } from './GitHistory';
 import { GitCompare } from './GitCompare';
 import { CommitTemplateButton } from './CommitTemplateButton';
-import { useFileHistoryRequest, requestFileHistory } from '../services/fileHistoryBridge';
+import { useFileHistoryRequest, requestFileHistory, useHeadCompareRequest, clearHeadCompare } from '../services/fileHistoryBridge';
+import { useGitHistoryPages } from '../services/useGitHistoryPages';
 import { AiCommitButton } from './AiCommitButton';
 import { GitPrimaryButton } from './GitPrimaryButton';
 import { isPrimaryBusy, primaryAction } from '../services/gitPrimaryAction';
@@ -40,6 +41,7 @@ import type { FileItem, GitCommitFile, GitCommitInfo, GitFile, GitResult, GitSta
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 import '../i18n/uiTextGitExtras';
+import '../i18n/uiTextGitLocal';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { useSettingValue } from '../services/SettingsContext';
 import { explainGit, splitPath } from '../services/gitExplain';
@@ -253,7 +255,9 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const feedbackTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const isRepo = status.isRepo;
-  const hasRemote = status.hasRemote;
+  // Yerel işlemler GitHub oturumu istemez; yalnız uzak işlemler (gönder/çek/getir/yayınla) oturum ister: oturum yoksa uzak eylemler kapalı sayılır.
+  const hasRemote = !!status.hasRemote && auth.connected;
+  const remoteLocked = !!status.hasRemote && !auth.connected;
   const files: GitFile[] = status.files ?? [];
   const conflicts = files.filter((f) => f.conflict);
   const staged = files.filter((f) => !f.conflict && f.index);
@@ -350,6 +354,24 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     };
   }, [status, currentRepoPath, isRepo, api, histAll]);
 
+  // Geçmiş sayfalama (salt okunur): ilk sayfa yukarıdaki yoklamadan, eski sayfalar "Daha fazla yükle" ile gelir
+  const histFirstSize = histAll ? 150 : 60;
+  const fetchHistPage = useCallback(async (skip: number, limit: number) => {
+    const r = await api?.gitLog(currentRepoPath ?? '', limit, histAll, skip);
+    return r?.success ? r.commits : null;
+  }, [api, currentRepoPath, histAll]);
+  const pages = useGitHistoryPages({ repo: currentRepoPath, all: histAll, first: commits, firstSize: histFirstSize, fetchPage: fetchHistPage });
+  const allCommits = pages.commits;
+
+  // Gezgin "Git HEAD ile karşılaştır": panel hazır (depo, fark açıcı atanmış) olunca tek sefer işlenir
+  const headReq = useHeadCompareRequest();
+  const openDiffRef = useRef<null | ((req: { path: string; ref?: string; worktree?: boolean }, title: string) => Promise<void>)>(null);
+  useEffect(() => {
+    if (!headReq || !isRepo || !currentRepoPath || !openDiffRef.current) return;
+    clearHeadCompare();
+    void openDiffRef.current({ path: headReq.path, ref: 'HEAD', worktree: true }, t('glDiffHead').replace('{n}', splitPath(headReq.path).name));
+  }, [headReq, isRepo, currentRepoPath, status]);
+
   useEffect(() => () => clearTimeout(feedbackTimer.current), []);
 
   // ---- Durum ekranları ----
@@ -362,15 +384,6 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       : undefined),
     [canInfo, repoInfo?.available, currentRepoPath]
   );
-
-  if (!auth.connected || status.locked) {
-    return (
-      <div className={center}>
-        <AlertCircle size={32} className="mb-2 text-indigo-400 opacity-80" />
-        <p className="mt-1 leading-relaxed">{t('gitLocked')}</p>
-      </div>
-    );
-  }
 
   if (!currentRepoPath || !api) {
     return (
@@ -400,14 +413,14 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   }
 
   // ---- Fark sekmesi ----
-  const openFileDiff = async (req: { path: string; orig?: string; staged?: boolean; ref?: string; base?: string }, title: string) => {
+  const openFileDiff = async (req: { path: string; orig?: string; staged?: boolean; ref?: string; base?: string; worktree?: boolean }, title: string) => {
     const res = await api.gitDiffFile(repo, req);
     if (!res.success) {
       say('err', explainGit(res));
       return;
     }
     const name = splitPath(req.path).name;
-    const idKey = req.base ? `compare:${req.base}...${req.ref}` : req.ref ? `commit:${req.ref}` : req.staged ? 'staged' : 'unstaged';
+    const idKey = req.worktree ? `work:${req.ref}` : req.base ? `compare:${req.base}...${req.ref}` : req.ref ? `commit:${req.ref}` : req.staged ? 'staged' : 'unstaged';
     onOpenDiff({
       id: `diff:${idKey}:${req.path}`,
       name: title,
@@ -422,6 +435,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       }
     });
   };
+  openDiffRef.current = openFileDiff;
   const showDiff = (f: GitFile, side: 'staged' | 'unstaged') =>
     openFileDiff({ path: f.path, orig: f.orig, staged: side === 'staged' }, t(side === 'staged' ? 'scmDiffStaged' : 'scmDiffWorking').replace('{n}', splitPath(f.path).name));
   const showCommitDiff = (hash: string, cf: GitCommitFile) =>
@@ -567,7 +581,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
 
   const defaultBranch = repoInfo?.defaultBranch;
   const canPr = !!hasRemote && !!status.branch && !status.detached && (!defaultBranch || defaultBranch !== status.branch);
-  const canPublish = hasRemote === false;
+  const canPublish = status.hasRemote === false && auth.connected;
   // Dal yayınlanmamış: uzak depo var, bu dalın yukarı akışı yok, ayrık HEAD değil
   const canPublishBranch = hasRemote === true && !status.hasUpstream && !status.detached && !!status.branch;
   // Revert/cherry-pick takip edilen dosyalarda değişiklik varken çalışmaz (ana süreç de reddeder); düğmeler baştan pasif olsun
@@ -704,6 +718,8 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
           </button>
         )}
 
+        {remoteLocked && <p className="px-1 text-[10.5px] leading-snug text-zinc-500">{t('glRemoteNeedsAccount')}</p>}
+
         <div className="flex items-center justify-between">
           <span title={t('gitAheadBehind')} className="font-mono text-[10px] text-zinc-400">
             {status.hasUpstream ? (
@@ -768,7 +784,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
           )}
         </div>
 
-        {hasRemote === false && <p className="text-[11px] text-amber-300/90 leading-relaxed">{t('gitNoRemote')}</p>}
+        {status.hasRemote === false && <p className="text-[11px] text-amber-300/90 leading-relaxed">{t('gitNoRemote')}</p>}
 
         {/* Birleştirme sürüyor */}
         {status.merging && (
@@ -1023,12 +1039,18 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
           {fileHist.commits.length === 0 ? (
             <div className="ps-3 text-[11px] text-zinc-500 h-[22px] flex items-center">{t('scmFileHistoryNone')}</div>
           ) : fileHist.commits.map((c) => (
-            <button key={c.hash} type="button" title={`${c.hash} · ${c.author} · ${c.when}`} className="group flex w-full items-center gap-1.5 ps-3 pe-2 h-[22px] rounded text-start hover:bg-zinc-800/50"
-              onClick={() => void openFileDiff({ path: fileHist.path, ref: c.hash }, t('scmDiffCommit').replace('{n}', splitPath(fileHist.path).name).replace('{h}', c.hash))}>
-              <span className="font-mono text-[10.5px] text-zinc-500 shrink-0">{c.hash}</span>
-              <span className="truncate flex-1 text-zinc-300">{c.subject}</span>
-              <span className="text-[10px] text-zinc-500 shrink-0">{c.when}</span>
-            </button>
+            <div key={c.hash} className="group flex w-full items-center rounded hover:bg-zinc-800/50">
+              <button type="button" title={`${c.hash} · ${c.author} · ${c.when}`} className="flex min-w-0 flex-1 items-center gap-1.5 ps-3 pe-1 h-[22px] text-start"
+                onClick={() => void openFileDiff({ path: fileHist.path, ref: c.hash }, t('scmDiffCommit').replace('{n}', splitPath(fileHist.path).name).replace('{h}', c.hash))}>
+                <span className="font-mono text-[10.5px] text-zinc-500 shrink-0">{c.hash}</span>
+                <span className="truncate flex-1 text-zinc-300">{c.subject}</span>
+                <span className="text-[10px] text-zinc-500 shrink-0">{c.when}</span>
+              </button>
+              <button type="button" className={`${iconBtn} shrink-0`} title={t('glCompareWork')} aria-label={`${t('glCompareWork')}: ${c.hash}`}
+                onClick={() => void openFileDiff({ path: fileHist.path, ref: c.hash, worktree: true }, t('glDiffVsWork').replace('{n}', splitPath(fileHist.path).name).replace('{h}', c.hash))}>
+                <GitCompareArrows size={12} />
+              </button>
+            </div>
           ))}
         </Section>
       )}
@@ -1133,7 +1155,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       {/* Geçmiş: dal grafı; açılır/kapanır. Yüksekliği içeriğine göre gelir ve panel kaydırmasıyla gezilir (sabit yükseklik boşluk bırakıyordu). Commit'e tıkla → dosyalar; dosyaya tıkla → fark */}
       <Section
         title={t('gitHistory')}
-        count={commits.length}
+        count={allCommits.length}
         open={historyOpen}
         onToggle={() => tog('history')}
       >
@@ -1149,18 +1171,18 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             </button>
           ))}
         </div>
-        {commits.length === 0 ? (
+        {allCommits.length === 0 ? (
           <div className="p-3 text-center text-zinc-500">{t('gitNoCommits')}</div>
         ) : (
           <GitHistory
-            commits={commits}
+            commits={allCommits}
             currentBranch={status.branch}
             openCommit={openCommit}
             onToggle={(h) => void toggleCommit(h)}
             fetchAuthor={fetchAuthor}
             me={auth.profile}
             renderFiles={(h) => {
-              const c = commits.find((x) => x.hash === h);
+              const c = allCommits.find((x) => x.hash === h);
               const isMerge = (c?.parents?.length ?? 0) > 1;
               // Revert/cherry-pick: birleştirme commit'inde ve takip edilen dosyalarda değişiklik varken pasif (ana süreç de reddeder)
               const opOff = isBusy || isMerge || trackedDirty;
@@ -1185,6 +1207,19 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
               );
             }}
           />
+        )}
+        {allCommits.length > 0 && (pages.hasMore || pages.lastAdded !== null) && (
+          <div className="flex items-center gap-2 px-1 pt-1.5">
+            {pages.hasMore && (
+              <button type="button" onClick={() => void pages.loadMore()} disabled={pages.loading} className="motion-press inline-flex items-center gap-1 h-[22px] px-2 rounded border border-zinc-700/80 text-[11px] text-zinc-300 hover:border-indigo-500 hover:text-indigo-200 disabled:opacity-50">
+                {pages.loading && <Loader2 size={11} className="animate-spin" />}
+                <span>{t('glMore')}</span>
+              </button>
+            )}
+            <span aria-live="polite" className="text-[10.5px] text-zinc-500">
+              {pages.exhausted ? t('glMoreEnd') : pages.lastAdded ? t('glMoreLoaded').replace('{n}', String(pages.lastAdded)) : ''}
+            </span>
+          </div>
         )}
       </Section>
       </div>

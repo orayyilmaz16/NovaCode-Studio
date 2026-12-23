@@ -4,6 +4,7 @@ import { changedLines, createFormattedMemo, formatDetailed, minimalEdit, prettie
 import { loadProjectConfig } from './formatConfig';
 import { setFormatState } from './formatStatus';
 import { LINE_TRANSFORMS, lineSpan, transformText, type TransformId } from './textTransforms';
+import { trackIndentConversion, type IndentModel } from './indentUndo';
 
 type Ed = {
   getModel: () => {
@@ -11,6 +12,8 @@ type Ed = {
     getOptions?: () => { tabSize: number; insertSpaces: boolean };
     updateOptions?: (o: { tabSize?: number; insertSpaces?: boolean }) => void;
     detectIndentation?: (defaultInsertSpaces: boolean, defaultTabSize: number) => void;
+    getAlternativeVersionId?: () => number;
+    onDidChangeContent?: (cb: () => void) => { dispose: () => void };
     getLineMaxColumn?: (line: number) => number;
     getLineCount?: () => number;
     getWordAtPosition?: (p: { lineNumber: number; column: number }) => { startColumn: number; endColumn: number } | null;
@@ -32,6 +35,8 @@ type Ed = {
   setScrollPosition?: (p: { scrollTop?: number; scrollLeft?: number }, type?: number) => void;
   onDidScrollChange?: (cb: () => void) => { dispose: () => void };
   getVisibleRanges?: () => { startLineNumber: number; endLineNumber: number }[];
+  getTopForLineNumber?: (line: number) => number;
+  getScrollHeight?: () => number;
 };
 
 let editor: Ed | null = null;
@@ -59,6 +64,24 @@ export function onEditorScroll(fn: (i: EditorScrollInfo) => void): () => void {
   scrollFns.add(fn);
   emitScroll();
   return () => { scrollFns.delete(fn); };
+}
+
+/**
+ * Düzenleyiciyi verilen (kesirli) satır en üstte olacak şekilde anında kaydırır; `atEnd` ise en alta. İmleci ve odağı değiştirmez.
+ * Markdown önizlemesinden editöre ters kaydırma için (döngüyü mdOutline.mdScrollGuard keser). Düzenleyici/destek yoksa false.
+ */
+export function scrollEditorToLine(line: number, atEnd = false): boolean {
+  const ed = editor;
+  try {
+    if (!ed?.setScrollPosition || !Number.isFinite(line)) return false;
+    if (atEnd && ed.getScrollHeight) { ed.setScrollPosition({ scrollTop: ed.getScrollHeight() }, 1); return true; }
+    if (!ed.getTopForLineNumber) return false;
+    const l = Math.max(1, Math.floor(line));
+    const a = ed.getTopForLineNumber(l);
+    const b = ed.getTopForLineNumber(l + 1);
+    ed.setScrollPosition({ scrollTop: a + (b - a) * Math.min(1, Math.max(0, line - l)) }, 1); // 1 = ScrollType.Immediate
+    return true;
+  } catch { return false; }
 }
 
 export function setActiveEditor(ed: unknown) {
@@ -154,7 +177,11 @@ export function detectIndent(defaults: { insertSpaces: boolean; tabSize: number 
 
 /** Girintiyi metin üzerinde çevirir (geri alınabilir tek düzenleme): Monaco'nun kendi eylemi, belgenin güncel genişliğini kullanır. */
 export function convertIndent(to: 'spaces' | 'tabs') {
-  runMonacoAction(to === 'spaces' ? 'editor.action.indentationToSpaces' : 'editor.action.indentationToTabs');
+  const id = to === 'spaces' ? 'editor.action.indentationToSpaces' : 'editor.action.indentationToTabs';
+  const m = editor?.getModel();
+  // Geri alınca girinti seçeneği de eski değerine döner (indentTools.trackIndentConversion); model yüzeyi eksikse yalnız eylem çalışır.
+  if (m?.getOptions && m.updateOptions && m.getAlternativeVersionId && m.onDidChangeContent) void trackIndentConversion(m as unknown as IndentModel, () => runMonacoAction(id));
+  else runMonacoAction(id);
 }
 
 /**
@@ -206,13 +233,13 @@ export function runEditorAction(id: string) {
   runMonacoAction(id);
 }
 
-function runMonacoAction(id: string) {
+function runMonacoAction(id: string): Promise<void> | void {
   if (!editor) return;
   try {
     editor.focus();
     const action = editor.getAction?.(id);
-    if (action) void action.run();
-    else editor.trigger('nova-menu', id); // undo, redo, expandLineSelection gibi doğrudan komutlar
+    if (action) return action.run().catch(() => undefined);
+    editor.trigger('nova-menu', id); // undo, redo, expandLineSelection gibi doğrudan komutlar
   } catch { /* eylem yok */ }
 }
 

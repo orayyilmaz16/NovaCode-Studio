@@ -10,7 +10,7 @@ type: harita
 - **Başla:** [[BRAIN]] · [[PROJECT]] · [[DECISIONS]] · [[BACKLOG]]
 - **Üretilen:** [[STATE]] · [[LOG]] · [[docs/brain/AUDIT|AUDIT]] · [[VERSIONS]] · [[DOCKER]]
 - **Anlamak için:** [[MIMARI]] · [[SOZLUK]] · [[ONBOARDING]]
-- **Aksiyonlar:** 46 oyun kitabı, liste [[BRAIN]] içinde; kod → aksiyon: [[KOD-HARITASI]]; sürüm → aksiyon: [[SURUM-HARITASI]]
+- **Aksiyonlar:** 47 oyun kitabı, liste [[BRAIN]] içinde; kod → aksiyon: [[KOD-HARITASI]]; sürüm → aksiyon: [[SURUM-HARITASI]]
 - **Kalite (QA):** [[CHARTERS]] · [[QA]] · [[SMOKE]] · [[SPRINTS]]
 
 ## Kök belgeler
@@ -27,11 +27,15 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
-- [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]]: Git arayüzü e2e'de denenemiyor (GitHub oturumu ister); SSH kapsamı gerçek sunucuda denenmedi. → [[qa-automation]]
+- [[20261223-191454-uzak-goruntuleyiciler-4442|23.12.2026 · uzak-goruntuleyiciler]]: gerçek Electron ve gerçek SSH sunucusunda elle denenmedi (diyaloglar, pano, kopma/yeniden bağlanma); uzak görsel açma ayrı iş. → [[remote-ssh]]
+- [[20261223-191231-eklenti-izleme-saglik-ssh-e2e-1651|23.12.2026 · eklenti-izleme-saglik-ssh-e2e]]: SSH anahtar-dosyası girişi ve SSH arama kutuları gerçek Electron arayüzünde sürülmedi (yalnız IPC düzeyinde); bellek/CPU eşikleri deneysel. → [[extensions]]
+- [[20261223-191129-ai-ayar-onizleme-ikinci-tur-e8ee|23.12.2026 · ai-ayar-onizleme-ikinci-tur]]: gerçek Electron'da elle denenmedi (CSS Özel Vurgu boyaması, Ctrl+F odağı, dosya yazma ve üzerine yazma onayı, tema dosya seçici, Monaco canlı tema yenileme, çift yönlü kaydırma akıcılığı). → [[docs/brain/actions/ai-assistant|ai-assistant]]
+- [[20261223-185828-terminal-ucuncu-tur-898f|23.12.2026 · terminal-ucuncu-tur]]: gerçek Electron'da denenmedi (kayıt penceresi, pano izni, sürükleme/RTL, ConPTY geniş karakter çıktısı); bölme tek yönlü (2B ızgara yok); komut bloğu yalnız Enter işaretçili komutlarda, OSC 133 yok. → [[terminal]]
+- [[20261223-185751-editor-gezgin-3-8522|23.12.2026 · editor-gezgin-3]]: gerçek Electron'da elle denenmedi (tür süzgeci, sekme grupları penceresi, Monaco'da çevir-Ctrl+Z-Ctrl+S, önayarla arama); değişen dosyalar gezintisi ve Git önayarı GitHub oturumu istediği için gerçek depoda denenemedi… → [[editor-tools]]
+- [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]]: SSH kapsamı gerçek sunucuda denenmedi (Git arayüzü e2e kısmı 23.12.2026'da E2E_ONLY=git ile kapandı: yerel Git oturumsuz). → [[qa-automation]]
 - [[20261223-175558-ai-ayar-onizleme-ekler-a0f7|23.12.2026 · ai-ayar-onizleme-ekler]]: gerçek Electron'da elle denenmedi (şablon penceresi, dosya seçici, editör-önizleme kaydırma akıcılığı); önizleme→editör ters kaydırma ve şablon klasör paylaşımı ayrı iş. → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]]: gerçek Electron'da elle denenmedi (sekme menüsü, görünüm menüsü, indirme/kaydetme penceresi, SSH sekmelerinde diskle karşılaştır). → [[editor-tools]]
 - [[20261223-175208-veri-araclari-65ce|23.12.2026 · veri-araclari]]: gerçek Electron'da kayıt diyaloğu/pano, CSV'nin Excel'de açılışı ve SSH son klasör akışı elle denenmedi; SFTP yükleme/indirme ilerleme+iptal ve CSV ayırıcı seçimi ayrı iş. → [[sqlite-viewer]]
-- [[20261223-164404-git-terminal-ekler-1efb|23.12.2026 · git-terminal-ekler]]: Kaynak Denetimi ve tüm git IPC'leri GitHub oturumu ister, e2e'de oturum yok: dal karşılaştırma/commit türü arayüzü gerçek Electron'da denenemedi (arka uç git-compare.test.cjs'de gerçek gitle sınandı). Terminal Ctrl+F,… → [[git-github]]
 - [[20261223-164225-yardim-erisilebilirlik-65bf|23.12.2026 · yardim-erisilebilirlik]]: NVDA/Narrator ve Windows Yüksek Karşıtlık elle denenmeli (Ctrl+F1 Monaco odaktayken, Esc ile odak dönüşü ve Başlarken listesi gerçek Electron'da e2e newui ile denendi). → [[docs/brain/actions/shortcuts|shortcuts]]
 - [[20261223-163954-gezinti-uc-ozellik-7b46|23.12.2026 · gezinti-uc-ozellik]]: SSH aramada dahil/hariç kapsamı gerçek bir SSH sunucusunda denenmedi (birim testli). Kapsam Akıllı/AI aramaya taşındı; Tam ve Akıllı kapsam, Ctrl+P dosya:satır, son klasörü unut/temizle gerçek Electron'da e2e newui il… → [[search-palette]]
 - [[20261223-163127-eklenti-calisma-ortami-fac3|23.12.2026 · eklenti-calisma-ortami]]: sert bellek sınırı yok (yalnız zaman aşımı + ayrı işlem); Open VSX VSIX'leri bu yola bağlı değil, imza altyapısı yok. Çalışırken kod değişimi artık pencere odağa dönünce algılanır (özet değişirse eklenti durur, yenide… → [[extensions]]
@@ -46,7 +50,7 @@ type: harita
 - [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]]: arka plan tam koşuda yük altında zamanlama hâlâ gözlenmeli; Obsidian'da gözle denenmedi. → [[mcp]] · [[testing]] · [[obsidian]]
 
 ## Çalışma alanı
-- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ci-cd-gecmis]] · [[eklenti-api-tasarimi]] · [[elle-test-rehberi]] · [[explorer-gecmis]] · [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-dallar]] · [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]] · [[motion-gecmis]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[performance-gecmis]] · [[performance-olcumler]] · [[remote-ssh-ozellikler]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-ipc-kanallari]] · [[settings-bicimlendirme]] · [[settings-tema]] · [[terminal-sekmeler-ve-gecmis]] · [[testing-gecmis]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-responsive]] · [[updates-gecmis]]
+- **Ayrıntı notları:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]] · [[ci-cd-gecmis]] · [[eklenti-api-tasarimi]] · [[elle-test-rehberi]] · [[explorer-gecmis]] · [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-dallar]] · [[mcp-baglayicilar]] · [[mcp-gecmis]] · [[mcp-protokol]] · [[motion-gecmis]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[performance-gecmis]] · [[performance-olcumler]] · [[remote-ssh-ozellikler]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-ipc-kanallari]] · [[settings-bicimlendirme]] · [[settings-tema]] · [[terminal-sekmeler-ve-gecmis]] · [[testing-gecmis]] · [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-responsive]] · [[updates-gecmis]]
 - **Karar arşivi:** [[karar-2026-12]] · [[karar-2026-11]]
 - **Şablonlar:** [[README-sablonlar]] · [[sablon-aksiyon]] · [[sablon-ayrinti]] · [[sablon-devir-notu]] · [[sablon-karar]] · [[sablon-surum-parcasi]]
 - **Gelen kutusu:** [[Gelen-kutusu]]

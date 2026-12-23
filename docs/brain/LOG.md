@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 23.12.2026 22:42 · auto/ozellikler-toplu-3
+<!-- sig:fCxBR0VOVC5tZCxjaGFuZ2Vsb2cuZC9SRUFETUUu -->
+- Alan: —
+- Kod (0): —
+- Belge (13): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/explorer.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/mcp.md` … (+5)
+- Durum: ✓ yalnız belge değişti
+
 ## 23.12.2026 13:24 · auto/toplu-yeniden-adlandir
 <!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc3JjL2NvbXBv -->
 - Alan: [[actions/qa-automation|qa-automation]], [[actions/ui-design|ui-design]], [[actions/explorer|explorer]], [[actions/i18n|i18n]], [[actions/testing|testing]]
@@ -275,10 +282,3 @@
 - Kod (7): `electron/mcp/mcp-account.cjs`, `electron/mcp/mcp-server.cjs`, `scripts/tests/mcp-account.test.cjs`, `scripts/tests/mcp-mock-server.cjs`, `src/components/McpDetail.tsx`, `src/i18n/uiTextMcpDetail.ts`, `src/types.ts`
 - Belge (12): `AGENT.md`, `changelog.d/20261214-112837-mcp-bagli-hesap-18e6.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/mcp.md`, `docs/wiki/AI-Assistant.md`, `docs/wiki/Yapay-Zeka-Asistani.md` … (+4)
 - Durum: ✓ belgelendi
-
-## 14.12.2026 14:47 · auto/20261214-103858
-<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL01BUC5tZCxk -->
-- Alan: —
-- Kod (0): —
-- Belge (8): `AGENT.md`, `docs/brain/MAP.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/mcp.md`, `durum.d/20261210-000000-eski-00-aaaa.md`, `durum.d/20261210-000004-eski-04-aaaa.md`, `durum.d/README.md`, `durum.d/20261214-114653-mcp-gercek-belirtec-497f.md`
-- Durum: ✓ yalnız belge değişti

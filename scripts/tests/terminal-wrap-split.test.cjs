@@ -30,13 +30,14 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
     ok(S.joinWrapped([]).length === 0, 'boş tampon');
     ok(S.joinWrapped([{ text: 'x', wrapped: true }])[0].text === 'x', 'ilk satır sarılmış işaretli olsa da kaybolmaz');
 
-    // Arayüz bağları (kaynak denetimi): bölme düğmesi PTY'ye bağlı, eş kapanınca kalkar, odak eşi etkinleştirir
+    // Arayüz bağları (kaynak denetimi): bölme düğmesi PTY'ye bağlı, bölme kapanınca kalkar, odak eşi etkinleştirir
     const term = read('src/components/Terminal.tsx');
-    ok(/data-term-split/.test(term) && /oiSplit/.test(term) && /oiUnsplit/.test(term), 'terminal başlığında bölme düğmesi var');
-    ok(/active\?\.kind === 'pty'[\s\S]{0,200}data-term-split|data-term-split/.test(term) && /pane=\{pair/.test(term), 'bölünmüş çift PtyView\'e pane olarak geçer');
-    ok(/setSplit\(\(p\) => \(p && p\.includes\(id\) \? null : p\)\)/.test(term), 'eşlerden biri kapanınca bölme kalkar');
+    ok(/data-term-split/.test(term) && /tmSplitMenu/.test(term) && /oiUnsplit/.test(term), 'terminal başlığında bölme düğmesi var');
+    ok(/active\?\.kind === 'pty'[\s\S]{0,200}data-term-split|data-term-split/.test(term) && /rect=\{rects/.test(term), 'bölünmüş düzen PtyView\'e rect olarak geçer');
+    ok(/setLayout\(\(p\) => \(p && p\.ids\.includes\(id\) \? removePane\(p, id\) : p\)\)/.test(term), 'bölmeden biri kapanınca düzenden çıkar (tek kalırsa bölme kalkar)');
     const pty = read('src/components/PtyView.tsx');
-    ok(/joinWrapped/.test(pty) && /toBufferPos/.test(pty) && /isWrapped/.test(pty), 'PtyView arama sarılmış satırları birleştirir');
+    ok(/readLogical/.test(pty) && /toBufferSpan/.test(pty) && /logicalAt/.test(pty), 'PtyView arama ve bağlantılar sarılmış satırları mantıksal satırda işler');
+    ok(/isWrapped/.test(read('src/services/terminalBuffer.ts')), 'tampon okuyucu isWrapped bilgisini kullanır');
     ok(/textarea\?\.addEventListener\('focus'/.test(pty), 'PtyView odak olayı bölünmüş görünümde etkin oturumu değiştirir');
 
     // Eklenti çalışırken kod değişimi: odak dinleyicisi yalnız ayar açıkken, özet karşılaştırması, durdur + yeniden onay

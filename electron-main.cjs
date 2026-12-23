@@ -377,7 +377,7 @@ gitModule.register({ runGit: runGitCommand, github, isValidPath: withinWorkspace
 trustModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
 // Yerel eklenti çalışma ortamı (varsayılan KAPALI ayar `extSandbox`; docs/brain/details/eklenti-api-tasarimi.md): güvenilir + yerel klasör şartı modülde.
 extSandbox.create({
-  ipcMain, protocol,
+  ipcMain, protocol, getWindow: () => mainWindow, appMetrics: () => app.getAppMetrics(),
   getRoot: () => workspaceRoot,
   isTrusted: (r) => trustModule.isTrusted(r),
   isRemote: (r) => !!(ssh && ssh.isRemote(r)),
@@ -429,7 +429,7 @@ function registerDeferredModules() {
   debugModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   require('./electron/workspace/templates.cjs').register({ ipcMain, dialog: require('electron').dialog, getWindow: () => mainWindow, openWorkspace: fsIpc.openWorkspace }); // başlangıç şablonları (docs/brain/actions/templates.md)
   require('./electron/workspace/sqlite.cjs').register({ ipcMain, isAllowed: fsIpc.isAllowedFile, dialog: require('electron').dialog, clipboard: require('electron').clipboard, getWindow: () => mainWindow, fromMain }); // SQLite görüntüleyici (docs/brain/actions/sqlite-viewer.md)
-  require('./electron/dev/notebook-kernel.cjs').register({ ipcMain, getRoot: () => workspaceRoot, isTrusted: () => trustModule.isTrusted(workspaceRoot) }); // .ipynb çekirdeği (docs/brain/actions/notebook.md)
+  require('./electron/dev/notebook-kernel.cjs').register({ ipcMain, getRoot: () => workspaceRoot, isTrusted: () => trustModule.isTrusted(workspaceRoot), dialog: require('electron').dialog, getWindow: () => mainWindow, fromMain }); // .ipynb çekirdeği (docs/brain/actions/notebook.md)
   require('./electron/dev/http-client.cjs').register({ ipcMain }); // .http istemcisi (docs/brain/actions/http-client.md)
   require('./electron/terminal/ports.cjs').register(); // Bağlantı noktaları sekmesi (yerel dinleyen portlar)
   lspModule = require('./electron/dev/lsp.cjs');

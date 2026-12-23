@@ -78,6 +78,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
     tunnelList: () => ipcRenderer.invoke('ssh:tunnelList'),
     tunnelOpen: (id, spec) => ipcRenderer.invoke('ssh:tunnelOpen', id, spec),
     tunnelClose: (id) => ipcRenderer.invoke('ssh:tunnelClose', id),
+    // SFTP aktarımı: yerel yol yalnız ana sürecin diyaloğundan gelir; renderer yalnız uzak sanal yol verir
+    transferUpload: (destDir) => ipcRenderer.invoke('ssh:transferUpload', destDir),
+    transferDownload: (remote) => ipcRenderer.invoke('ssh:transferDownload', remote),
+    transferCancel: (id) => ipcRenderer.invoke('ssh:transferCancel', id),
+    transferList: () => ipcRenderer.invoke('ssh:transferList'),
     onEvent: (cb) => {
       const h = (_e, ev) => cb(ev);
       ipcRenderer.on('ssh:event', h);
@@ -92,6 +97,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     write: (id, data) => ipcRenderer.invoke('pty:write', id, data),
     resize: (id, cols, rows) => ipcRenderer.invoke('pty:resize', id, cols, rows),
     stop: (id) => ipcRenderer.invoke('pty:stop', id),
+    saveText: (text, name) => ipcRenderer.invoke('pty:saveText', String(text), String(name)),
     onData: (cb) => {
       const h = (_e, m) => cb(m);
       ipcRenderer.on('pty:data', h);
@@ -116,13 +122,19 @@ contextBridge.exposeInMainWorld('electronAPI', {
   sqlite: {
     tables: (file) => ipcRenderer.invoke('sql:tables', String(file)),
     query: (file, sql) => ipcRenderer.invoke('sql:query', String(file), String(sql)),
-    exportCsv: (file, sql, mode) => ipcRenderer.invoke('sql:exportCsv', String(file), String(sql), mode === 'clipboard' ? 'clipboard' : 'file')
+    exportCsv: (file, sql, mode, delim, fmt) => ipcRenderer.invoke('sql:exportCsv', String(file), String(sql), mode === 'clipboard' ? 'clipboard' : 'file', typeof delim === 'string' ? delim : undefined, fmt === 'json' ? 'json' : undefined)
+  },
+  viewer: {
+    // JSON ağaç görüntüleyici: $.a.b[0] yolunu ana süreçten panoya yazar (yalnız sıkı biçimli yol kabul edilir)
+    copyPath: (p) => ipcRenderer.invoke('viewer:copyPath', String(p))
   },
   notebook: {
     run: (code) => ipcRenderer.invoke('nb:run', String(code)),
     restart: () => ipcRenderer.invoke('nb:restart'),
     stop: () => ipcRenderer.invoke('nb:stop'),
-    status: () => ipcRenderer.invoke('nb:status')
+    status: () => ipcRenderer.invoke('nb:status'),
+    // Python betiği olarak dışa aktar: kayıt yolu ana sürecin kayıt diyaloğundan gelir
+    exportPy: (name, text) => ipcRenderer.invoke('nb:exportPy', String(name), String(text))
   },
   templates: {
     list: () => ipcRenderer.invoke('tpl:list'),
@@ -210,6 +222,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     transcribe: (req) => ipcRenderer.invoke('ai:transcribe', req),
     whisperModels: () => ipcRenderer.invoke('ai:whisperModels'),
     commands: () => ipcRenderer.invoke('ai:commands'),
+    commandWrite: (req) => ipcRenderer.invoke('ai:commandWrite', req),
     complete: (req) => ipcRenderer.invoke('ai:complete', req),
     completeCancel: (id) => ipcRenderer.invoke('ai:completeCancel', id),
     completeWarm: (model) => ipcRenderer.invoke('ai:completeWarm', model),
@@ -257,7 +270,15 @@ contextBridge.exposeInMainWorld('electronAPI', {
     approve: (dir, digest) => ipcRenderer.invoke('extsb:approve', dir, digest),
     revoke: (dir) => ipcRenderer.invoke('extsb:revoke', dir),
     load: (dir) => ipcRenderer.invoke('extsb:load', dir),
-    canRead: (p) => ipcRenderer.invoke('extsb:canRead', p)
+    canRead: (p) => ipcRenderer.invoke('extsb:canRead', p),
+    // Dar dosya izleme (yalnız çalışma klasörü/.nova/extensions): olay yalnız eklenti klasör adlarını taşır
+    watch: (on) => ipcRenderer.invoke('extsb:watch', on),
+    metrics: () => ipcRenderer.invoke('extsb:metrics'),
+    onChanged: (callback) => {
+      const listener = (_e, p) => { if (p && Array.isArray(p.names)) callback(p.names.filter((n) => typeof n === 'string').slice(0, 21)); };
+      ipcRenderer.on('extsb:changed', listener);
+      return () => ipcRenderer.removeListener('extsb:changed', listener);
+    }
   },
   quitApp: () => ipcRenderer.invoke('app:quit'),
   // Pencere kapanırken ana süreç kaydedilmemiş değişiklik sorar; renderer respondClose(true=kapat, false=vazgeç) ile yanıtlar (5 sn içinde)
@@ -317,7 +338,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   readDirectory: (dirPath, opts) => ipcRenderer.invoke('fs:readDir', dirPath, opts && opts.shallow === true ? { shallow: true } : undefined),
   // Başarı: içerik (dize). Başarısız: { success:false, error:'file-too-large'|'binary-file', size }. opts.maxBytes eşiği artırır.
   readFile: (filePath, opts) => ipcRenderer.invoke('fs:readFile', filePath, opts),
-  readDataUrl: (filePath) => ipcRenderer.invoke('fs:readDataUrl', filePath),
+  readDataUrl: (filePath, opts) => ipcRenderer.invoke('fs:readDataUrl', filePath, opts),
   // Önizleme içeriği (HTML) → kısa ömürlü kimlik; iframe nova-preview://<kimlik>/ adresinden yüklenir (S-01)
   previewPut: (html) => ipcRenderer.invoke('preview:put', html),
   previewDrop: (id) => ipcRenderer.invoke('preview:drop', id),
@@ -365,7 +386,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitCheckout: (repoPath, name) => ipcRenderer.invoke('git:checkout', repoPath, name),
   gitCreateBranch: (repoPath, name) => ipcRenderer.invoke('git:createBranch', repoPath, name),
   gitNumstat: (repoPath) => ipcRenderer.invoke('git:numstat', repoPath),
-  gitLog: (repoPath, limit, all) => ipcRenderer.invoke('git:log', repoPath, limit, all),
+  gitLog: (repoPath, limit, all, skip) => ipcRenderer.invoke('git:log', repoPath, limit, all, skip),
   gitBlameLine: (repoPath, relPath, line) => ipcRenderer.invoke('git:blameLine', repoPath, relPath, line),
   gitInit: (repoPath) => ipcRenderer.invoke('git:init', repoPath),
   gitDiffFile: (repoPath, opts) => ipcRenderer.invoke('git:diffFile', repoPath, opts),
@@ -375,6 +396,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitCherryPick: (repoPath, hash) => ipcRenderer.invoke('git:cherryPick', repoPath, hash),
   gitHunks: (repoPath, opts) => ipcRenderer.invoke('git:hunks', repoPath, opts),
   gitApplyHunks: (repoPath, opts) => ipcRenderer.invoke('git:applyHunks', repoPath, opts),
+  gitApplyLines: (repoPath, opts) => ipcRenderer.invoke('git:applyLines', repoPath, opts),
   gitCommitFiles: (repoPath, hash) => ipcRenderer.invoke('git:commitFiles', repoPath, hash),
   gitRefs: (repoPath) => ipcRenderer.invoke('git:refs', repoPath),
   gitCheckoutRef: (repoPath, ref) => ipcRenderer.invoke('git:checkoutRef', repoPath, ref),

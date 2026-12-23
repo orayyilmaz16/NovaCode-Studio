@@ -28,6 +28,12 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - **Compare:** select two files, right-click → Compare selected; a side-by-side diff tab opens (no git needed, unsaved edits included)
 - **Compare with saved file:** right-click a tab (or use the palette) → Compare with saved file; unsaved content opens side by side with the file on disk (line-ending-only differences are ignored)
 - **Changed files only:** explorer view menu (…) → Changed files only; keeps Git-changed files and the folders leading to them (Git decorations must be on)
+- **Filter by file type:** type `ext:ts`, `ext:ts,tsx` or `.md` in the explorer filter box (Ctrl+F); combine it with a name part (`ext:ts auth`)
+- **Changed files only, persistent:** Settings → Files → "Show only changed files in Explorer" or the view menu; outside a Git repository the tree is shown as usual
+- **Walk through changed files:** command palette → Next / Previous changed file (wraps around; needs Git status and a connected GitHub account, otherwise it tells you why)
+- **Tab groups:** command palette → Tab groups; save your open tabs under a name, click a row to restore, delete, or Forget all. Only paths of files inside the workspace folder are stored on this device (no content); restoring does not close your current tabs and skips files that cannot be found
+- **Unsaved marker:** after undoing back to the saved content, the dot on the tab goes away
+- **Indent conversion can be undone:** after converting indentation and pressing Ctrl+Z, the indentation setting returns too (Ctrl+S will not convert the text again)
 - **Pinned tabs:** click the pin on a tab to move it to the front; it will not close with Ctrl+W, middle-click or the X until you unpin it (stored on this device only)
 - **Tab menu:** right-click a tab (or the Menu key / Shift+F10): Close others / to the right / saved, copy path, pin, split right. Bulk close skips pinned and unsaved tabs
 - **Indentation menu:** click "Spaces: 4" in the status bar: spaces/tabs, width (2/3/4/8), convert indentation to spaces or tabs, detect from file (this document only)
@@ -56,6 +62,7 @@ The welcome page shows a **For you** section: three suggestion cards ranked by h
 | Open a file at a line | `Ctrl+P` → `file:line` (e.g. `app.tsx:42`) |
 | Search and replace in project | `Ctrl+Shift+F` |
 | Limit search to some files | Filter button in the Search panel: "Files to include" (`src/**, *.ts`) and "Files to exclude" (`**/*.test.ts, docs`); the replace preview follows the same scope; it also applies to Smart/AI search and to remote (SSH) workspace search |
+| Limit search to open tabs or Git changes | Filter button → Quick scope: "Open tabs only" / "Changed in Git" (greyed out with the reason when there is no Git session) |
 | Save Markdown as HTML | Download button in the preview bar (single script-free file; use Print to get a PDF) |
 | Multiple cursors | `Alt` + click (can be switched to `Ctrl/Cmd` in Settings → Editor → Cursor) |
 | TODO and FIXME lines in the project | Command palette → "Find TODO and FIXME" |
@@ -73,6 +80,12 @@ File versions are kept on this device. You can turn it off in settings; turning 
 Open with `Ctrl+,`: a full page with search and live preview. Theme (dark/light/system, high contrast) and language change here. Right-to-left layout is available for Arabic.
 
 **Markdown preview tools:** the preview bar has a table of contents (jump to a heading) and a "Scroll together with the editor" toggle (on by default). In Settings, the **Modified** button lists only the settings that differ from the default and can reset them in one go.
+
+**Preview content:** the Markdown preview shows tables (with column alignment), task lists (`- [ ]` / `- [x]`, read-only checkboxes) and a Copy button on code blocks. With "Scroll together with the editor" on, scrolling the preview also moves the editor to the matching line (both directions). Saving as HTML writes checkboxes as ☑/☐ and leaves buttons out of the file.
+
+**Theme export/import:** in Settings > Appearance you can write the active color theme to a JSON file or open a theme file. An opened theme is previewed before it is applied; the color format and readability (text/background contrast of at least 4.5:1) are checked and a bad file is rejected. If you like it, choose "Apply as custom theme".
+
+**Export only changed settings:** the button in Settings > About writes only the settings that differ from the default. Identity, consent (analytics), the collaboration server and key-like settings are never written; importing the file applies it over your current settings.
 
 ## Extensions
 `Ctrl+Shift+X` opens the Open VSX store. Only **color themes** are installed from the store; store extensions' code never runs. Separately, if you turn on "Run local extensions (experimental)" in Settings → Extensions (off by default), extensions in `.nova/extensions/<name>/` (`extension.json` + `main.js`) of a trusted local folder run in an isolated environment and their commands appear in the command palette. An approval dialog appears on first use; see Privacy and Security.
@@ -94,3 +107,9 @@ The layout button in the title bar (or the View menu and command palette) opens 
 
 ## Dev Container
 From the command palette run **Create Dev Container configuration** (or **… (with Dockerfile)** for a starter Dockerfile you can extend), then **Open terminal in Dev Container**. Docker must be installed. Only a prebuilt `image` (or a `Dockerfile` inside the workspace, via **Build Dev Container image**) and ports are read; a Dockerfile's `RUN` steps run project code with internet access during the build, so that step has its own confirmation showing the full command and a Dockerfile summary; the container runs unprivileged, mounts only your workspace, and starts only in a folder you trust after you confirm the command.
+
+## Viewers and remote files
+- **CSV/TSV, JSON, images:** on a CSV/JSON/SVG file the toolbar table button opens a read-only viewer (CSV grid: sorting, filtering; JSON tree: search, copy `$.a.b[0]` paths). png, jpg, gif and webp images open directly (zoom, size info, transparency background). Files over the size limit stay in the text editor.
+- **SFTP transfers:** Remote menu "SFTP transfers" or right-click a remote file in the Explorer: download / upload here. Progress bar and cancel; only the system dialog picks the local path.
+- **Automatic reconnect:** after an SSH drop it retries with backoff. Passwords are never stored; asked unless using the agent. If the server fingerprint changed it never connects automatically.
+- **SQLite:** table paging, column sorting, schema view, CSV delimiter choice, copy as JSON. **Notebook:** export as .py, cell timing. **Collaboration:** go to/follow a participant; nickname and color stay on this device.

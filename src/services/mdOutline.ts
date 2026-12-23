@@ -63,6 +63,42 @@ export function scrollTopForLine(marks: readonly ScrollMark[], line: number): nu
   return span <= 0 ? a.top : a.top + ((line - a.line) / span) * (b.top - a.top);
 }
 
+/**
+ * Önizlemede üstte görünen konuma (kaydırma yüksekliği) karşılık gelen kaynak satırı: `scrollTopForLine`in tersi (kesirli satır döner).
+ * `marks` satıra ve üst konuma göre artan olmalıdır. İlk bloktan önce ilk satıra, son bloktan sonra son satıra yuvarlanır.
+ */
+export function lineForScrollTop(marks: readonly ScrollMark[], top: number): number {
+  if (!marks.length || !Number.isFinite(top)) return 1;
+  if (top <= marks[0].top) return marks[0].line;
+  const last = marks[marks.length - 1];
+  if (top >= last.top) return last.line;
+  let lo = 0;
+  let hi = marks.length - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (marks[mid].top <= top) lo = mid; else hi = mid;
+  }
+  const a = marks[lo];
+  const b = marks[hi];
+  const span = b.top - a.top;
+  return span <= 0 ? a.line : a.line + ((top - a.top) / span) * (b.line - a.line);
+}
+
+export type ScrollSide = 'editor' | 'preview';
+
+/**
+ * Çift yönlü kaydırma için döngü önleyici kaynak bayrağı: bir taraf programatik kaydırılınca (`mark`) o tarafın kısa süre içindeki
+ * kaydırma olayları yankı sayılır (`isEcho`) ve karşı tarafa geri yansıtılmaz; kullanıcı kaydırması işaretsizdir, normal akar.
+ */
+export function createScrollGuard(windowMs = 160) {
+  const until: Record<ScrollSide, number> = { editor: 0, preview: 0 };
+  return {
+    mark(side: ScrollSide, now: number) { until[side] = now + windowMs; },
+    isEcho(side: ScrollSide, now: number) { return now < until[side]; },
+  };
+}
+export const mdScrollGuard = createScrollGuard();
+
 // Eşzamanlı kaydırma tercihi (yalnız bu cihaz, localStorage). Varsayılan açık.
 const SYNC_KEY = 'nova.preview.mdSync';
 export function readMdSync(): boolean {

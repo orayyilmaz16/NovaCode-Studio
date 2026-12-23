@@ -3,8 +3,8 @@ action: preview
 purpose: HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
-watches: [src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts, src/components/MdPreviewTools.tsx, src/services/mdOutline.ts, src/services/editorBridge.ts]
-enforcedBy: [scripts/tests/md-export.test.cjs, scripts/tests/preview-csp.test.cjs, scripts/tests/md-outline.test.cjs]
+watches: [src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts, src/components/MdPreviewTools.tsx, src/services/mdOutline.ts, src/services/editorBridge.ts, src/services/mdBlocks.ts, src/components/MdCodeBlock.tsx]
+enforcedBy: [scripts/tests/md-export.test.cjs, scripts/tests/preview-csp.test.cjs, scripts/tests/md-outline.test.cjs, scripts/tests/md-blocks.test.cjs]
 triggers: ["önizleme", "preview", "localhost", "F5", "çalıştır", "iframe", "sandbox"]
 type: aksiyon
 ---
@@ -39,16 +39,24 @@ Markdown önizleme başlığında iki düğme (`MdPreviewTools.tsx`): **Editörl
 - **Kaydırma:** `editorBridge.onEditorScroll` etkin Monaco'nun `onDidScrollChange` olayını dinler (üstte görünen satır + sona gelindi mi); önizleme blok konumları arasında doğrusal ara değerle (`scrollTopForLine`) kayar, kare başına bir kez (rAF). Tek yönlü (editör → önizleme), döngü yok; kısa belgede (satır 1 görünür) sona atlamaz. Ters yön (önizleme → editör) yok.
 - **KVKK:** her şey cihaz içi, ağ/analitik yok. Test: `md-outline.test.cjs`. Gerçek Electron'da elle denenmedi (bölünmüş editörde odak değişimi, uzun belgede akıcılık).
 
+## Tablo, görev listesi, kod kopyala ve ters kaydırma (23.12.2026, ikinci tur)
+- **Tablo (`mdBlocks.ts`, `Markdown.tsx`):** GFM tablosu (başlık + ayırıcı satır, sütun sayısı eşit; `:--`, `:-:`, `--:` hizası; `\|` hücre içinde kalır; en çok 24 sütun, 500 satır; eksik hücre doldurulur, fazlası atılır). Yalnız React öğeleri (`table/thead/tbody/th/td`), `align` özniteliği + ekranda `text-align`; satır içi biçim hücrelerde çalışır, HTML basılmaz.
+- **Görev listesi:** `- [ ]` / `- [x]` salt okunur onay kutusu (`disabled readOnly`, erişilebilir ad "Tamamlandı/Yapılmadı"), tamamlananın üstü çizilir; numaralı listede görev kutusu yoktur. Önizleme dosyayı değiştirmez.
+- **Kod bloğu "kopyala" (`MdCodeBlock.tsx`):** sağ üstte düğme (fare/klavye odağıyla görünür), panoya yalnız blok metni.
+- **Dışa aktarma temizliği (`mdExport.ts`):** onay kutuları ☑/☐ metnine çevrilir (input DOMPurify'da yasak), "kopyala" düğmeleri atılır, tablo/görev stili sayfaya eklenir; DOMPurify yolu ve `EXPORT_PURIFY` değişmedi (tablo öğeleri serbest, `align` kalır, `class/style` atılır). Test: `md-blocks.test.cjs` (react-dom/server ile gerçek çizim + sahte DOM ile `previewToBody`).
+- **Önizleme → editör ters kaydırma (`MdPreviewTools.tsx`, `mdOutline.ts`, `editorBridge.scrollEditorToLine`):** eşzamanlı kaydırma açıkken önizlemede üstte görünen bloğun kaynak satırı (`lineForScrollTop`, `scrollTopForLine`in tersi, kesirli satır) editörün en üstüne anında getirilir; önizleme sonuna inilince editör de sona gider. **Döngü önleyici kaynak bayrağı** (`mdScrollGuard`, 160 ms): bir taraf programatik kaydırılınca o tarafın olayları yankı sayılıp geri yansıtılmaz, kullanıcı kaydırması etkilenmez. Imleç ve odak değişmez. Aynı tercih (`nova.preview.mdSync`) iki yönü birden açar/kapatır.
+- **Bilinen sınır:** çok uzun belgede her kaydırma karesinde blok konumları DOM'dan ölçülür (rAF ile kare başına bir kez); gerçek Electron'da akıcılık ve bölünmüş editörde hangi editörün kaydırılacağı (etkin editör) elle denenmedi.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[settings]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Denetleyen testler:** `md-export.test.cjs`, `preview-csp.test.cjs`, `md-outline.test.cjs`
-- **İzlediği kod:** `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts`, `src/components/MdPreviewTools.tsx`, `src/services/mdOutline.ts`, `src/services/editorBridge.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `md-export.test.cjs`, `preview-csp.test.cjs`, `md-outline.test.cjs`, `md-blocks.test.cjs`
+- **İzlediği kod:** `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts`, `src/components/MdPreviewTools.tsx`, `src/services/mdOutline.ts`, `src/services/editorBridge.ts`, `src/services/mdBlocks.ts`, `src/components/MdCodeBlock.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[text-buffer]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme: kayıtlı istem…]] · [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]] · [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur: so…]] · [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme: kayıtlı istem…]] · [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]] · [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
 - **Son sürümler (tahmini):** [[v1.33.2]] · [[v1.23.0]] · [[v1.17.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

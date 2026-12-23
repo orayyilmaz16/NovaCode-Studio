@@ -12,6 +12,11 @@
    "sev": "orta"
   },
   {
+   "k": "PERF-BIGFILE|src/components/GitPanel.tsx",
+   "n": 1,
+   "sev": "orta"
+  },
+  {
    "k": "PERF-BIGFILE|src/i18n/uiTextTheme.ts",
    "n": 1,
    "sev": "orta"
@@ -33,6 +38,11 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/ai/ai.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/ai/command-file.cjs",
    "n": 2,
    "sev": "düşük"
   },
@@ -83,7 +93,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/git/git.cjs",
-   "n": 4,
+   "n": 5,
    "sev": "düşük"
   },
   {
@@ -113,7 +123,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/remote/ssh.cjs",
-   "n": 2,
+   "n": 4,
    "sev": "düşük"
   },
   {

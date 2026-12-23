@@ -1145,6 +1145,9 @@ button.status-item:hover {
 /* Mesaj girişi */
 .ai-msg { animation: aiMsgIn var(--dur-base) var(--ease-out-soft) both; }
 @keyframes aiMsgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* Sohbet içi arama (ChatFind.tsx, CSS Özel Vurgu API'si): eşleşmeler vurgu renginin soluğu, geçerli eşleşme tam vurgu */
+::highlight(nova-chat-find) { background-color: color-mix(in srgb, var(--color-indigo-500) 38%, transparent); color: inherit; }
+::highlight(nova-chat-find-cur) { background-color: var(--color-indigo-500); color: #fff; }
 .ai-msg-bot { position: relative; }
 .ai-msg-bot::after { /* hover'da asistan simgesi sütununda ince vurgu çizgisi */
   content: ''; position: absolute; inset-inline-start: -6px; inset-block: 4px; width: 2px; border-radius: 2px;

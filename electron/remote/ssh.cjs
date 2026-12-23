@@ -13,6 +13,7 @@ const crypto = require('crypto');
 const core = require('./ssh-core.cjs');
 const { createTunnels } = require('./ssh-tunnel.cjs');
 const { searchRemote } = require('./ssh-search.cjs');
+const { createTransfers, safeRemoteName } = require('./ssh-transfer.cjs');
 
 let Client = null;
 const loadSsh2 = () => {
@@ -49,6 +50,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
   let lastEvent = null;               // son çağrının göndereni (anahtar diyaloğunun üst penceresi)
   let active = null;                  // { hostId, root, realRoot }
   const bom = new Set();
+  const transfers = createTransfers({ send: (payload, wc) => send(payload, wc), tmpPrefix });
   const tunnels = createTunnels({ getClient: (id) => (conns.get(id) ? conns.get(id).client : null), hostName: (id) => (conns.get(id) ? conns.get(id).profile.name : '') });
 
   // Olaylar (parmak izi onayı, kopma) bağlantıyı başlatan pencereye gider: ana pencere ya da Ajan penceresi
@@ -118,6 +120,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     if (!c) return;
     conns.delete(id);
     tunnels.closeForHost(id);
+    transfers.cancelForHost(id);
     for (const sh of [...c.shells.values()]) { try { sh.close(); } catch { /* kapalı */ } }
     c.shells.clear();
     try { c.client.end(); } catch { /* kapalı */ }
@@ -420,6 +423,48 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     });
   }
 
+  // ---- SFTP aktarımı (yükleme/indirme) ----
+  const S_IFREG = 0o100000;
+  const dialogWindow = () => (lastEvent && lastEvent.sender && BrowserWindow.fromWebContents(lastEvent.sender)) || getWindow() || undefined;
+  async function uploadFiles(destDir) {
+    if (typeof destDir !== 'string' || !core.isRemote(destDir)) return { success: false, error: 'bad-path' };
+    const dst = await authorize(destDir);
+    if (!isDirAttrs(await call(dst.c.sftp, 'stat', dst.path))) return { success: false, error: 'not-a-folder' };
+    const pick = await dialog.showOpenDialog(dialogWindow(), { title: 'SFTP', properties: ['openFile', 'multiSelections'] });
+    if (pick.canceled || !Array.isArray(pick.filePaths) || !pick.filePaths.length) return { success: false, error: 'cancelled' };
+    const started = [];
+    const skipped = [];
+    for (const local of pick.filePaths.slice(0, 20)) {
+      const name = path.basename(local);
+      try {
+        if (!safeRemoteName(name, tmpPrefix)) { skipped.push({ name, error: 'bad-name' }); continue; }
+        const st = fs.statSync(local);
+        if (!st.isFile()) { skipped.push({ name, error: 'not-a-file' }); continue; }
+        const target = await authorize(core.makeRemote(active.hostId, path.posix.join(dst.path, name)), { allowRoot: false, followLast: false });
+        let exists = true;
+        try { await call(target.c.sftp, 'lstat', target.path); } catch { exists = false; }
+        if (exists) { skipped.push({ name, error: 'exists' }); continue; }
+        const r = transfers.start({ hostId: active.hostId, wc: originWc, sftp: target.c.sftp, dir: 'up', local, remote: target.path, name, total: st.size });
+        if (r.ok) started.push(r.id); else skipped.push({ name, error: r.error });
+      } catch (e) { skipped.push({ name, error: errCode(e) === 'connect-failed' ? 'transfer-failed' : errCode(e) }); }
+    }
+    return { success: started.length > 0 || skipped.length === 0, started, skipped };
+  }
+  async function downloadFile(remote) {
+    if (typeof remote !== 'string' || !core.isRemote(remote)) return { success: false, error: 'bad-path' };
+    const src = await authorize(remote, { allowRoot: false });
+    const real = await call(src.c.sftp, 'realpath', src.path); // symlink çözülmüş gerçek yol: okuma ondan yapılır, dışarıya kaçış yok
+    if (!core.insideRoot(active.realRoot, real, false)) return { success: false, error: 'outside' };
+    const st = await call(src.c.sftp, 'stat', real);
+    if ((st.mode & S_IFMT) !== S_IFREG) return { success: false, error: 'not-a-file' };
+    const name = path.posix.basename(real);
+    const pick = await dialog.showSaveDialog(dialogWindow(), { title: 'SFTP', defaultPath: name });
+    if (pick.canceled || typeof pick.filePath !== 'string' || !pick.filePath) return { success: false, error: 'cancelled' };
+    try { if (fs.statSync(pick.filePath).isDirectory()) return { success: false, error: 'bad-path' }; } catch { /* yeni dosya */ }
+    const r = transfers.start({ hostId: active.hostId, wc: originWc, sftp: src.c.sftp, dir: 'down', local: pick.filePath, remote: real, name, total: st.size });
+    return r.ok ? { success: true, id: r.id } : { success: false, error: r.error };
+  }
+
   // ---- çalışma alanı ----
   async function openWorkspace(id, remotePath) {
     const c = conns.get(id);
@@ -444,7 +489,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     };
   }
 
-  function disconnectAll() { tunnels.closeAll(); for (const id of [...conns.keys()]) dropConn(id, 'closed'); }
+  function disconnectAll() { tunnels.closeAll(); transfers.cancelAll(); for (const id of [...conns.keys()]) dropConn(id, 'closed'); }
   function leaveWorkspace() { if (active) dropConn(active.hostId, 'closed'); }
 
   // ---- IPC ----
@@ -525,6 +570,11 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       return openWorkspace(id, want);
     }));
     ipcMain.handle('ssh:close', guarded(() => { leaveWorkspace(); return { success: true }; }));
+    // SFTP aktarımı: yerel yol YALNIZ ana sürecin diyaloğundan gelir; uzak yollar authorize + realpath ile etkin klasörde sınanır (ayrıntı: remote-ssh.md)
+    ipcMain.handle('ssh:transferUpload', guarded((destDir) => uploadFiles(destDir)));
+    ipcMain.handle('ssh:transferDownload', guarded((remote) => downloadFile(remote)));
+    ipcMain.handle('ssh:transferCancel', guarded((id) => ({ success: typeof id === 'string' && transfers.cancel(id) })));
+    ipcMain.handle('ssh:transferList', guarded(() => ({ success: true, items: transfers.list() })));
     // Port tüneli: bağlı sunucu listesi + açık tüneller (adlar ve portlar; adres/kullanıcı/anahtar dönmez)
     ipcMain.handle('ssh:tunnelList', guarded(() => ({ success: true, hosts: hosts.list().map((h) => ({ id: h.id, name: h.name, connected: conns.has(h.id) })), tunnels: tunnels.list() })));
     ipcMain.handle('ssh:tunnelOpen', guarded((id, spec) => (typeof id === 'string' ? tunnels.open(id, spec) : { success: false, error: 'unknown-host' })));

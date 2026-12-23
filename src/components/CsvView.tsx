@@ -1,0 +1,101 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDown, ArrowUp, FileText } from 'lucide-react';
+import { t } from '../i18n/uiText';
+import '../i18n/uiTextViewers';
+import { DELIMITERS, MAX_CSV_BYTES, detectDelimiter, filterOrder, parseDelimited, sortOrder, windowRange, type Delimiter } from '../services/csvGrid';
+
+// CSV/TSV ızgara görüntüleyici (SALT OKUNUR): ayrıştırma ve sıralama/süzme bellekte, dosyaya hiçbir şey yazılmaz. Sanal kaydırma: yalnız görünen satırlar çizilir.
+const ROW_H = 24;
+const COL_W = 168;
+const NUM_W = 56;
+const delimName = (d: Delimiter) => (d === ',' ? t('vwDelComma') : d === ';' ? t('vwDelSemi') : d === '\t' ? t('vwDelTab') : t('vwDelPipe'));
+
+export const CsvView: React.FC<{ text: string; name: string; onClose: () => void }> = ({ text, name, onClose }) => {
+  const tooBig = text.length > MAX_CSV_BYTES;
+  const [delim, setDelim] = useState<Delimiter>(() => (tooBig ? ',' : detectDelimiter(text, name)));
+  const [hasHeader, setHasHeader] = useState(true);
+  const [query, setQuery] = useState('');
+  const [col, setCol] = useState<number | null>(null);
+  const [sort, setSort] = useState<{ col: number; dir: 'asc' | 'desc' } | null>(null);
+  const [scrollTop, setScrollTop] = useState(0);
+  const [vh, setVh] = useState(400);
+  const box = useRef<HTMLDivElement>(null);
+
+  const parsed = useMemo(() => (tooBig ? { rows: [], truncated: false, cols: 0 } : parseDelimited(text, delim)), [text, delim, tooBig]);
+  const header = hasHeader && parsed.rows.length ? parsed.rows[0] : null;
+  const body = useMemo(() => (hasHeader ? parsed.rows.slice(1) : parsed.rows), [parsed, hasHeader]);
+  const cols = parsed.cols;
+  const names = useMemo(() => Array.from({ length: cols }, (_, i) => (header && header[i] !== undefined && header[i] !== '' ? header[i] : `${t('vwColumn')} ${i + 1}`)), [header, cols]);
+  const order = useMemo(() => {
+    const f = filterOrder(body, query, col !== null && col < cols ? col : null);
+    return sort && sort.col < cols ? sortOrder(body, f, sort.col, sort.dir) : f;
+  }, [body, query, col, cols, sort]);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setVh(el.clientHeight));
+    ro.observe(el);
+    setVh(el.clientHeight);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => { setSort(null); setCol(null); box.current?.scrollTo({ top: 0 }); }, [delim, hasHeader]);
+  useEffect(() => { box.current?.scrollTo({ top: 0 }); setScrollTop(0); }, [query, sort, col]);
+
+  if (tooBig) return <Notice msg={t('vwCsvTooBig')} onClose={onClose} />;
+  const { start, end } = windowRange(scrollTop, vh, ROW_H, order.length);
+  const tpl = `${NUM_W}px repeat(${cols}, ${COL_W}px)`;
+  const width = NUM_W + cols * COL_W;
+  const cycle = (c: number) => setSort((s) => (!s || s.col !== c ? { col: c, dir: 'asc' } : s.dir === 'asc' ? { col: c, dir: 'desc' } : null));
+
+  return (
+    <div className="h-full flex flex-col text-[12.5px]">
+      <div className="flex flex-wrap items-center gap-2 px-2 py-1.5 border-b border-nv-border">
+        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('vwFilter')} aria-label={t('vwFilter')} spellCheck={false} className="h-7 w-48 px-2 rounded bg-nv-input text-[12px] text-zinc-100 outline-none border border-transparent focus:border-indigo-500 placeholder:text-zinc-500" />
+        <select value={col === null ? '' : String(col)} onChange={(e) => setCol(e.target.value === '' ? null : Number(e.target.value))} aria-label={t('vwFilterCol')} className="h-7 max-w-40 rounded bg-nv-input px-1.5 text-[12px] text-zinc-200 outline-none">
+          <option value="">{t('vwAllCols')}</option>
+          {names.map((n, i) => <option key={i} value={i}>{n}</option>)}
+        </select>
+        <label className="flex items-center gap-1.5 text-[12px] text-zinc-400">{t('vwDelimiter')}
+          <select value={delim} onChange={(e) => setDelim(e.target.value as Delimiter)} className="h-7 rounded bg-nv-input px-1.5 text-[12px] text-zinc-200 outline-none">{DELIMITERS.map((d) => <option key={d} value={d}>{delimName(d)}</option>)}</select>
+        </label>
+        <label className="flex items-center gap-1.5 text-[12px] text-zinc-400"><input type="checkbox" checked={hasHeader} onChange={(e) => setHasHeader(e.target.checked)} />{t('vwHeaderRow')}</label>
+        <span className="ms-auto text-[11px] text-zinc-500" aria-live="polite">{t('vwRowsOf').replace('{n}', String(order.length)).replace('{m}', String(body.length))}{parsed.truncated ? ` · ${t('vwCsvTruncated')}` : ''}</span>
+        <span className="text-[11px] text-zinc-500">{t('vwReadOnly')}</span>
+        <button className="icon-btn" onClick={onClose} title={t('vwBackToText')} aria-label={t('vwBackToText')}><FileText size={14} /></button>
+      </div>
+      {cols === 0 ? <div className="p-4 text-zinc-500">{t('vwEmpty')}</div> : (
+        <div ref={box} className="flex-1 min-h-0 overflow-auto" onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)} role="grid" aria-label={name} aria-rowcount={order.length + 1} aria-colcount={cols} tabIndex={0}>
+          <div style={{ width, minWidth: '100%' }}>
+            <div role="row" className="sticky top-0 z-10 grid bg-nv-side border-b border-nv-border" style={{ gridTemplateColumns: tpl, height: ROW_H }}>
+              <div role="columnheader" className="px-2 flex items-center text-[11px] text-zinc-500">#</div>
+              {names.map((n, i) => (
+                <div key={i} role="columnheader" aria-sort={sort?.col === i ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'} className="min-w-0">
+                  <button type="button" onClick={() => cycle(i)} title={`${n} — ${t('vwSort')}`} className="w-full h-full px-2 flex items-center gap-1 text-left font-semibold text-zinc-300 hover:bg-white/5 min-w-0">
+                    <span className="truncate">{n}</span>
+                    {sort?.col === i && (sort.dir === 'asc' ? <ArrowUp size={11} className="shrink-0" /> : <ArrowDown size={11} className="shrink-0" />)}
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div style={{ height: order.length * ROW_H, position: 'relative' }}>
+              {order.slice(start, end).map((r, k) => (
+                <div key={r} role="row" aria-rowindex={start + k + 2} className="grid absolute left-0 right-0 hover:bg-white/5 border-b border-nv-border/40 font-mono text-[11.5px]" style={{ gridTemplateColumns: tpl, height: ROW_H, top: (start + k) * ROW_H }}>
+                  <div role="rowheader" className="px-2 flex items-center text-zinc-600">{r + 1}</div>
+                  {Array.from({ length: cols }, (_, c) => <div key={c} role="gridcell" title={body[r][c] ?? ''} className="px-2 flex items-center text-zinc-200 min-w-0"><span className="truncate">{body[r][c] ?? ''}</span></div>)}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const Notice: React.FC<{ msg: string; onClose: () => void }> = ({ msg, onClose }) => (
+  <div className="h-full flex flex-col items-center justify-center gap-3 p-6 text-center text-[12.5px] text-zinc-400">
+    <p>{msg}</p>
+    <button type="button" onClick={onClose} className="motion-press h-8 px-3 rounded-md bg-zinc-700/60 hover:bg-zinc-700 text-zinc-200">{t('vwBackToText')}</button>
+  </div>
+);

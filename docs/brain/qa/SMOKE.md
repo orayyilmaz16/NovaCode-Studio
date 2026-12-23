@@ -17,7 +17,7 @@ Her sürüm adayında bu liste koşulur. Maddeler geçmişteki gerçek hatalarda
 | SM-07 | Açık bir dosyayı dışarıda değiştir | Uygulama değişikliği fark eder veya rozet gösterir; kayıt diski sessizce ezmez | B-05 |
 | SM-08 | Sekmeleri açık bırakıp uygulamayı yeniden başlat | Sekmeler ve oturum geri gelir | B-14, F-01 |
 | SM-09 | Git paneli: değişiklik sahneleme ve commit (GitHub bağlı) | Commit oluşur, geçmiş güncellenir | git-github |
-| SM-10 | Git paneli: GitHub bağlı değilken | Kilitli durum açıklayıcı; hata yok | git-github |
+| SM-10 | Git paneli: GitHub bağlı değilken | Panel açılır, yerel işlemler (commit, dal, fark) çalışır; gönder/çek kapalı ve tek satır ipucu görünür; hata yok | git-github |
 | SM-11 | Terminal: PowerShell aç, komut çalıştır, `cd` ile klasör değiştir | Çıktı akar, klasör değişir | B-12 |
 | SM-12 | Ayarlardan 8 dilin her birine geç | Metinler değişir, taşma veya kırık düzen yok; Arapça düzen sağa yaslanır | I-01, I-02 |
 | SM-13 | Ayarlar penceresini aç, Esc ile kapat | Kapanır, odak tetikleyen düğmeye döner | B-15 |

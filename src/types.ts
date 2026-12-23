@@ -38,7 +38,10 @@ export type SshHostInput = Partial<Pick<SshHost, 'id' | 'port' | 'root'>> & Pick
 export type SshEvent =
   | { type: 'hostkey'; reqId: string; host: string; port: number; fingerprint: string }
   | { type: 'hostkey-changed'; host: string; port: number; fingerprint: string; expected: string }
-  | { type: 'disconnected'; id: string; reason: string };
+  | { type: 'disconnected'; id: string; reason: string }
+  | ({ type: 'transfer' } & SshTransfer);
+/** SFTP aktarım kaydı: yalnız ad, bayt sayıları, durum ve hata KODU (yerel yol renderer'a gitmez). */
+export interface SshTransfer { id: string; dir: 'up' | 'down'; name: string; done: number; total: number; state: 'running' | 'done' | 'error' | 'cancelled'; error?: string }
 
 export interface ReadFileFailure {
   success: false;
@@ -146,6 +149,9 @@ export interface GitHunk {
   added: number;
   removed: number;
   preview: string;
+  /** Yalnız `lines: true` istenince ve blok küçükse: görüntülenecek satırlar (yama yine ana süreçte üretilir). */
+  removedLines?: string[];
+  addedLines?: string[];
 }
 
 export interface GitHunksResult {
@@ -162,6 +168,18 @@ export interface GitHunksResult {
 export interface GitHunksRequest {
   path: string;
   staged?: boolean;
+  /** Satır bazlı seçim için bloklardaki satırları da getir. */
+  lines?: boolean;
+}
+
+/** Satır seçimi: h = blok numarası, r = kaldırılan, a = eklenen satır numaraları. */
+export interface GitLineSelection { h: number; r?: number[]; a?: number[] }
+
+export interface GitApplyLinesRequest {
+  path: string;
+  mode: 'stage' | 'unstage' | 'discard';
+  stamp: string;
+  selection: GitLineSelection[];
 }
 
 export interface GitApplyHunksRequest extends GitHunksRequest {
@@ -176,6 +194,8 @@ export interface GitDiffRequest {
   ref?: string;
   /** Dal karşılaştırma: ref ile birlikte verilirse sol taraf base ile ref'in ortak atasındaki sürümdür. */
   base?: string;
+  /** ref ile birlikte: sol taraf o sürümdeki dosya, sağ taraf çalışma ağacındaki güncel dosya (HEAD karşılaştırma, dosya geçmişi). */
+  worktree?: boolean;
 }
 
 export interface GitCompareResult {
@@ -490,6 +510,8 @@ export interface ElectronBridge {
     whisperModels: () => Promise<{ default: string; models: { id: string; size: number }[] }>;
     transcribe: (req: { audio: ArrayBuffer; mime: string; lang?: string; model?: string }) => Promise<{ success: boolean; text?: string; error?: string }>;
     commands: () => Promise<{ name: string; template: string }[]>;
+    /** Şablonu <kök>/.nova/commands/<ad>.md olarak yazar (ana süreç doğrular; var olan dosya yalnız overwrite ile ezilir). */
+    commandWrite: (req: { name: string; text: string; overwrite?: boolean }) => Promise<{ success: true; rel: string; overwritten: boolean } | { success: false; error: 'no-workspace' | 'untrusted' | 'bad-name' | 'bad-text' | 'bad-dir' | 'bad-target' | 'exists' | 'write-failed' }>;
     complete: (req: { id: string; prefix: string; suffix: string; fileName?: string; languageId?: string; singleLine?: boolean; stopAtBlank?: boolean; lineMode?: boolean; model?: string; maxTokens?: number; temperature?: number; prefixChars?: number; suffixChars?: number; count?: number }) => Promise<{ success: boolean; text?: string; alternatives?: string[]; truncated?: boolean; error?: string; skipped?: string }>;
     completeCancel: (id: string) => Promise<{ success: boolean }>;
     completeWarm?: (model?: string) => Promise<{ success: boolean; error?: string }>;
@@ -564,6 +586,8 @@ export interface ElectronBridge {
     write: (id: string, data: string) => Promise<{ success: boolean }>;
     resize: (id: string, cols: number, rows: number) => Promise<{ success: boolean }>;
     stop: (id: string) => Promise<{ success: boolean }>;
+    /** Metni düz dosyaya kaydeder: kayıt penceresini ana süreç açar, yalnız kullanıcının seçtiği yola yazar (en çok 16 MB). */
+    saveText: (text: string, name: string) => Promise<{ ok: true; bytes: number } | { ok: false; error: 'invalid' | 'cancelled' | 'write' }>;
     onData: (cb: (m: { id: string; data: string }) => void) => () => void;
     onExit: (cb: (m: { id: string; code: number | null }) => void) => () => void;
   };
@@ -575,17 +599,20 @@ export interface ElectronBridge {
   };
   /** SQLite görüntüleyici: salt okunur, ayrı iş parçacığı, 5 sn / 500 satır sınırı. */
   sqlite?: {
-    tables: (file: string) => Promise<{ ok: true; tables: { name: string; type: string; columns: { name: string; type: string; pk: boolean }[] }[] } | { ok: false; error: string; message?: string }>;
+    tables: (file: string) => Promise<{ ok: true; tables: { name: string; type: string; sql?: string; columns: { name: string; type: string; pk: boolean }[] }[] } | { ok: false; error: string; message?: string }>;
     query: (file: string, sql: string) => Promise<{ ok: true; columns: string[]; rows: unknown[][]; truncated: boolean } | { ok: false; error: string; message?: string }>;
     /** Sorguyu yeniden çalıştırıp CSV yapar: 'file' kayıt diyaloğu, 'clipboard' panoya (en çok 50.000 satır). */
-    exportCsv: (file: string, sql: string, mode: 'file' | 'clipboard') => Promise<{ ok: true; rows: number; truncated: boolean } | { ok: false; error: string }>;
+    exportCsv: (file: string, sql: string, mode: 'file' | 'clipboard', delim?: ',' | ';' | '\t' | '|', fmt?: 'json') => Promise<{ ok: true; rows: number; truncated: boolean } | { ok: false; error: string }>;
   };
+  /** Görüntüleyici yardımcıları: JSON yolu panoya (ana süreç; yalnız $.a.b[0] biçimi). */
+  viewer?: { copyPath: (path: string) => Promise<{ success: boolean }> };
   /** Notebook çekirdeği (Python): yalnız güvenilen klasörde, kullanıcı tıklayınca çalışır; durum hücreler arasında kalır. */
   notebook?: {
     run: (code: string) => Promise<{ ok: true; outputs: unknown[]; count: number } | { ok: false; error: string }>;
     restart: () => Promise<{ ok: boolean }>;
     stop: () => Promise<{ ok: boolean }>;
     status: () => Promise<{ running: boolean }>;
+    exportPy: (name: string, text: string) => Promise<{ ok: boolean; error?: string }>;
   };
   /** Başlangıç şablonları: üst klasörü işletim sistemi diyaloğu seçtirir, yeni proje klasörü oluşturup açar (üzerine yazmaz). */
   templates?: {
@@ -635,6 +662,10 @@ export interface ElectronBridge {
     tunnelList: () => Promise<{ success: boolean; hosts?: { id: string; name: string; connected: boolean }[]; tunnels?: SshTunnel[]; error?: string }>;
     tunnelOpen: (id: string, spec: { localPort?: number; remoteHost?: string; remotePort: number }) => Promise<{ success: boolean; tunnel?: SshTunnel; error?: string }>;
     tunnelClose: (id: string) => Promise<{ success: boolean }>;
+    transferUpload: (destDir: string) => Promise<{ success: boolean; error?: string; started?: string[]; skipped?: { name: string; error: string }[] }>;
+    transferDownload: (remote: string) => Promise<{ success: boolean; error?: string; id?: string }>;
+    transferCancel: (id: string) => Promise<{ success: boolean }>;
+    transferList: () => Promise<{ success: boolean; items?: SshTransfer[] }>;
     onEvent: (cb: (ev: SshEvent) => void) => () => void;
   };
   trust?: {
@@ -654,6 +685,9 @@ export interface ElectronBridge {
     revoke: (dir: string | null) => Promise<{ ok: boolean; removed: number }>;
     load: (dir: string) => Promise<{ ok: boolean; reason?: string; code?: string; digest?: string }>;
     canRead: (path: string) => Promise<boolean>;
+    watch: (on: boolean) => Promise<{ ok: boolean; reason?: string }>;
+    metrics: () => Promise<{ ok: boolean; items: Record<string, { memBytes: number; cpu: number }> }>;
+    onChanged: (callback: (names: string[]) => void) => () => void;
   };
   quitApp: () => Promise<void>;
   /** Pencere kapatılmak istenince ana süreç sorar; yanıt `respondClose(true|false)` ile verilir. Abonelik kaldırıcı döner. */
@@ -704,7 +738,8 @@ export interface ElectronBridge {
   /** Başarıda metin; çok büyük/ikili dosyada `{ success:false, error:'file-too-large' | 'binary-file' }`. */
   /** optional: dosya yoksa hata fırlatmaz (ana süreç günlüğüne düşmez), `{success:false}` döner */
   readFile: (filePath: string, opts?: { maxBytes?: number; optional?: boolean }) => Promise<string | ReadFileFailure>;
-  readDataUrl: (filePath: string) => Promise<{ success: boolean; dataUrl?: string; error?: string }>;
+  /** opts.viewer: görsel görüntüleyici (üst sınır 4 MB yerine 16 MB). */
+  readDataUrl: (filePath: string, opts?: { viewer?: boolean }) => Promise<{ success: boolean; dataUrl?: string; error?: string }>;
   /** Önizleme HTML'ini ayrı kökene (nova-preview://) yükler; kimlik döner (null: reddedildi/çok büyük). */
   previewPut?: (html: string) => Promise<string | null>;
   previewDrop?: (id: string) => Promise<boolean>;
@@ -754,7 +789,7 @@ export interface ElectronBridge {
   gitCreateBranch: (repoPath: string, name: string) => Promise<GitResult>;
   /** Dosya başına eklenen/silinen satır (HEAD'e göre, izlenmeyenler satır sayısıyla); yalnız sayı. */
   gitNumstat?: (repoPath: string) => Promise<{ success: boolean; files?: Record<string, { add: number; del: number; binary: boolean }>; total?: { files: number; add: number; del: number } }>;
-  gitLog: (repoPath: string, limit?: number, all?: boolean) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
+  gitLog: (repoPath: string, limit?: number, all?: boolean, skip?: number) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
   gitBlameLine: (repoPath: string, relPath: string, line: number) => Promise<{ success: boolean; stderr?: string; none?: boolean; uncommitted?: boolean; hash?: string; author?: string; ts?: number; summary?: string }>;
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;
@@ -768,6 +803,7 @@ export interface ElectronBridge {
   gitCherryPick: (repoPath: string, hash: string) => Promise<GitResult>;
   gitHunks: (repoPath: string, opts: GitHunksRequest) => Promise<GitHunksResult>;
   gitApplyHunks: (repoPath: string, opts: GitApplyHunksRequest) => Promise<GitResult>;
+  gitApplyLines: (repoPath: string, opts: GitApplyLinesRequest) => Promise<GitResult & { lines?: number }>;
   gitCommitFiles: (repoPath: string, hash: string) => Promise<{ success: boolean; files: GitCommitFile[] }>;
   gitRefs: (repoPath: string) => Promise<GitRefs>;
   gitCheckoutRef: (repoPath: string, ref: string) => Promise<GitResult>;

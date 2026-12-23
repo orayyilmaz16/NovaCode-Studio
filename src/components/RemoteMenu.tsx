@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronsLeftRight, Cloud, Container, ExternalLink, GitFork, Globe, Network, Terminal, Waypoints } from 'lucide-react';
+import { ArrowUpDown, ChevronsLeftRight, Cloud, Container, ExternalLink, GitFork, Globe, Network, Terminal, Waypoints } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextDev';
+import '../i18n/uiTextRemoteIo';
 import { getActiveRepo } from '../services/agentActiveRepo';
 import { githubDevUrl } from '../services/environments';
 import { runDevContainer } from '../services/useDevContainer';
@@ -61,6 +62,7 @@ export const RemoteMenu: React.FC<Props> = ({ repo, branch, hasRemote, onRunInTe
       },
       { id: 'tunnel', icon: <Waypoints size={14} />, label: t('rwTunnel'), right: 'SSH', disabled: api?.ssh?.tunnelList ? undefined : t('rwDesktopOnly'), run: () => window.dispatchEvent(new Event('nova:tunnel')) },
       { id: 'ssh', icon: <Network size={14} />, label: 'SSH', right: 'SFTP', run: () => onOpenSsh() },
+      { id: 'sftp', icon: <ArrowUpDown size={14} />, label: t('rioXferTitle'), right: 'SFTP', disabled: api?.ssh?.transferList ? undefined : t('rwDesktopOnly'), run: () => window.dispatchEvent(new CustomEvent('nova:sftp', { detail: { mode: 'panel' } })) },
       { id: 'devcontainer', icon: <Container size={14} />, label: t('rwDevContainer'), right: 'Docker', disabled: api ? (repo ? undefined : noFolder) : t('rwDesktopOnly'), run: () => runDevContainer('open') },
     ];
     if (isWin) {

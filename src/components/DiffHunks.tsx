@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, Loader2, Minus, Plus } from 'lucide-react';
+import { ChevronDown, ChevronRight, ListChecks, Loader2, Minus, Plus } from 'lucide-react';
 import type { GitHunk, GitHunksResult } from '../types';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
+import '../i18n/uiTextGitLocal';
 
 /**
  * Fark sekmesinin altındaki "Değişiklik blokları" çubuğu: dosyanın tamamını değil, yalnız seçilen bloğu sahneler
@@ -32,7 +33,12 @@ function rangeLabel(h: GitHunk): string {
 export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modified, onReveal }) => {
   const api = typeof window !== 'undefined' ? window.electronAPI : undefined;
   const [res, setRes] = useState<GitHunksResult | null>(null);
-  const [busy, setBusy] = useState<number | 'all' | null>(null);
+  const [busy, setBusy] = useState<number | 'all' | 'lines' | null>(null);
+  // Satır seçimi: açık blok + seçili satırlar ('r:<n>' kaldırılan, 'a:<n>' eklenen)
+  const [lineOpen, setLineOpen] = useState<number | null>(null);
+  const [picked, setPicked] = useState<Set<string>>(() => new Set());
+  const toggleBtn = useRef<HTMLButtonElement | null>(null);
+  const linesRef = useRef<HTMLDivElement | null>(null);
   const [msg, setMsg] = useState('');
   const [open, setOpen] = useState(readOpen);
   const seq = useRef(0); // geç gelen eski yanıtlar yok sayılır
@@ -40,11 +46,13 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
   const load = useCallback(async () => {
     if (!api?.gitHunks) return;
     const mine = ++seq.current;
-    const r = await api.gitHunks(repo, { path, staged });
+    const r = await api.gitHunks(repo, { path, staged, lines: true });
     if (mine === seq.current) setRes(r);
   }, [api, repo, path, staged]);
 
   useEffect(() => { setMsg(''); void load(); }, [load, original, modified]);
+  // Dosya/taraf ya da blok listesi (damga) değişince seçim geçersizdir
+  useEffect(() => { setLineOpen(null); setPicked(new Set()); }, [path, staged, res?.stamp]);
   useEffect(() => () => { seq.current++; }, []);
 
   const toggle = () => {
@@ -65,6 +73,49 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
     } finally {
       setBusy(null);
       await load(); // başarıda da başarısızlıkta da liste gerçek duruma getirilir
+    }
+  };
+
+  const openLines = (i: number) => {
+    setPicked(new Set());
+    setLineOpen((cur) => (cur === i ? null : i));
+  };
+  const flip = (k: string) => setPicked((cur) => { const n = new Set(cur); if (n.has(k)) n.delete(k); else n.add(k); return n; });
+  const applyLines = async (mode: 'stage' | 'unstage' | 'discard') => {
+    if (!api?.gitApplyLines || !res?.stamp || busy !== null || lineOpen === null || picked.size === 0) return;
+    if (mode === 'discard' && !window.confirm(t('glDiscardConfirm').replace('{n}', String(picked.size)))) return;
+    const pick = (c: 'r' | 'a') => [...picked].filter((k) => k[0] === c).map((k) => Number(k.slice(2)));
+    setBusy('lines');
+    setMsg('');
+    try {
+      const r = await api.gitApplyLines(repo, { path, mode, stamp: res.stamp, selection: [{ h: lineOpen, r: pick('r'), a: pick('a') }] });
+      if (r.success) setMsg(t('glApplied').replace('{n}', String(r.lines ?? picked.size)));
+      else setMsg(r.stderr === 'stale' ? t('scmHunkStale') : r.stderr === 'trust-required' ? t('scmHunkTrust') : t('glPatchFail'));
+    } catch {
+      setMsg(t('glPatchFail'));
+    } finally {
+      setBusy(null);
+      setLineOpen(null);
+      setPicked(new Set());
+      await load();
+    }
+  };
+  // Klavye: ↑/↓ satır onay kutuları arasında gezer, Ctrl+Enter uygular, Esc kapatır (odak açma düğmesine döner)
+  const onLinesKey = (e: React.KeyboardEvent) => {
+    const boxes = [...(linesRef.current?.querySelectorAll<HTMLInputElement>('input[data-line]') ?? [])];
+    const at = boxes.indexOf(document.activeElement as HTMLInputElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (at < 0) return;
+      e.preventDefault();
+      boxes[Math.max(0, Math.min(boxes.length - 1, at + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus();
+    } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      void applyLines(staged ? 'unstage' : 'stage');
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      setLineOpen(null);
+      toggleBtn.current?.focus();
     }
   };
 
@@ -103,32 +154,73 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
       </div>
       {msg && <div role="status" className="px-3 pb-1 text-[11px] text-amber-300">{msg}</div>}
       {open && (
-        <ul className="max-h-40 overflow-y-auto pb-1">
+        <ul className={`${lineOpen !== null ? 'max-h-72' : 'max-h-40'} overflow-y-auto pb-1`}>
           {hunks.map((h, i) => (
-            <li key={`${h.oldStart}:${h.newStart}:${i}`} className="group flex items-center gap-2 h-7 ps-3 pe-3 hover:bg-white/5">
-              <button
-                onClick={() => onReveal?.(Math.max(1, h.newStart))}
-                title={t('scmHunkReveal')}
-                aria-label={`${t('scmHunkReveal')}: ${rangeLabel(h)}`}
-                className="motion-press flex-1 min-w-0 flex items-center gap-2 text-start h-full"
-              >
-                <span className="shrink-0 text-zinc-300">{rangeLabel(h)}</span>
-                <span className="shrink-0 font-mono text-[11px] tabular-nums">
-                  {h.added > 0 && <span className="text-emerald-400">+{h.added}</span>}
-                  {h.added > 0 && h.removed > 0 && ' '}
-                  {h.removed > 0 && <span className="text-rose-400">−{h.removed}</span>}
-                </span>
-                <span className="truncate font-mono text-[11px] text-zinc-500" dir="ltr">{h.preview}</span>
-              </button>
-              <button
-                onClick={() => void apply([i], i)}
-                disabled={busy !== null}
-                title={actionTip}
-                aria-label={`${actionTip}: ${rangeLabel(h)}`}
-                className="icon-btn motion-press shrink-0 disabled:opacity-40"
-              >
-                {busy === i ? <Loader2 size={14} className="animate-spin" /> : <Icon size={14} />}
-              </button>
+            <li key={`${h.oldStart}:${h.newStart}:${i}`}>
+              <div className="group flex items-center gap-2 h-7 ps-3 pe-3 hover:bg-white/5">
+                <button
+                  onClick={() => onReveal?.(Math.max(1, h.newStart))}
+                  title={t('scmHunkReveal')}
+                  aria-label={`${t('scmHunkReveal')}: ${rangeLabel(h)}`}
+                  className="motion-press flex-1 min-w-0 flex items-center gap-2 text-start h-full"
+                >
+                  <span className="shrink-0 text-zinc-300">{rangeLabel(h)}</span>
+                  <span className="shrink-0 font-mono text-[11px] tabular-nums">
+                    {h.added > 0 && <span className="text-emerald-400">+{h.added}</span>}
+                    {h.added > 0 && h.removed > 0 && ' '}
+                    {h.removed > 0 && <span className="text-rose-400">−{h.removed}</span>}
+                  </span>
+                  <span className="truncate font-mono text-[11px] text-zinc-500" dir="ltr">{h.preview}</span>
+                </button>
+                {typeof api.gitApplyLines === 'function' && (
+                  <button
+                    ref={lineOpen === i ? toggleBtn : undefined}
+                    onClick={() => openLines(i)}
+                    aria-expanded={lineOpen === i}
+                    title={!h.removedLines || !h.addedLines ? t('glLinesBig') : lineOpen === i ? t('glCollapseLines') : t('glExpandLines')}
+                    aria-label={`${lineOpen === i ? t('glCollapseLines') : t('glExpandLines')}: ${rangeLabel(h)}`}
+                    disabled={busy !== null || !h.removedLines || !h.addedLines}
+                    className="icon-btn motion-press shrink-0 disabled:opacity-40"
+                  >
+                    <ListChecks size={14} />
+                  </button>
+                )}
+                <button
+                  onClick={() => void apply([i], i)}
+                  disabled={busy !== null}
+                  title={actionTip}
+                  aria-label={`${actionTip}: ${rangeLabel(h)}`}
+                  className="icon-btn motion-press shrink-0 disabled:opacity-40"
+                >
+                  {busy === i ? <Loader2 size={14} className="animate-spin" /> : <Icon size={14} />}
+                </button>
+              </div>
+              {lineOpen === i && h.removedLines && h.addedLines && (
+                <div ref={linesRef} role="group" aria-label={`${t('glExpandLines')}: ${rangeLabel(h)}`} onKeyDown={onLinesKey} className="ms-3 me-3 mb-1 border-s border-nv-border ps-2">
+                  <div className="max-h-40 overflow-y-auto font-mono text-[11px] leading-5" dir="ltr">
+                    {[...h.removedLines.map((text, n) => ({ k: `r:${n}`, sign: '−', text, kind: 'glLineRemoved' as const })), ...h.addedLines.map((text, n) => ({ k: `a:${n}`, sign: '+', text, kind: 'glLineAdded' as const }))].map((ln) => (
+                      <label key={ln.k} className="flex items-center gap-2 cursor-pointer rounded px-1 hover:bg-white/5">
+                        <input type="checkbox" data-line="" checked={picked.has(ln.k)} onChange={() => flip(ln.k)} aria-label={`${t(ln.kind)}: ${ln.text}`} className="shrink-0" />
+                        <span className={`shrink-0 ${ln.sign === '+' ? 'text-emerald-400' : 'text-rose-400'}`} aria-hidden>{ln.sign}</span>
+                        <span className="truncate text-zinc-300 whitespace-pre">{ln.text || ' '}</span>
+                      </label>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1 pt-1 font-sans">
+                    <button type="button" className="btn-ghost" onClick={() => setPicked(new Set([...h.removedLines!.map((_, n) => `r:${n}`), ...h.addedLines!.map((_, n) => `a:${n}`)]))}>{t('glSelAll')}</button>
+                    <button type="button" className="btn-ghost" onClick={() => setPicked(new Set())} disabled={picked.size === 0}>{t('glSelNone')}</button>
+                    <span className="tabular-nums text-zinc-500">{t('glSelCount').replace('{n}', String(picked.size))}</span>
+                    <span className="flex-1" />
+                    {!staged && (
+                      <button type="button" className="btn-ghost text-rose-300" disabled={picked.size === 0 || busy !== null} onClick={() => void applyLines('discard')}>{t('glDiscardSel')}</button>
+                    )}
+                    <button type="button" className="btn-ghost" disabled={picked.size === 0 || busy !== null} onClick={() => void applyLines(staged ? 'unstage' : 'stage')}>
+                      {busy === 'lines' ? <Loader2 size={12} className="inline animate-spin" /> : null} {staged ? t('glUnstageSel') : t('glStageSel')}
+                    </button>
+                  </div>
+                  <div className="pb-1 text-[10.5px] text-zinc-500">{t('glLinesHint')}</div>
+                </div>
+              )}
             </li>
           ))}
         </ul>

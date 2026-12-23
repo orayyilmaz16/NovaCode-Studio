@@ -2,6 +2,7 @@
 // Yan etkisi yoktur (readText yalnız preload köprüsünü çağırır); bileşen durumuna bağlı değildir.
 import { normPath } from './problems';
 import type { FileItem } from '../types';
+import { isRasterImageName } from './imageInfo';
 
 export interface ReadResult { ok: boolean; text: string; error: string; reason?: 'large' | 'binary' }
 /** fs:readFile sonucunu (metin veya {success:false,error}) tek biçime çevirir. */
@@ -16,6 +17,8 @@ export async function readText(path: string): Promise<ReadResult> {
   }
 }
 export const isSqliteName = (n: string) => /\.(db|sqlite3?|db3)$/i.test(n);
+/** Metin olarak okunmayan, kendi görüntüleyicisi olan dosyalar: SQLite ve ikili görseller (salt okunur, yeniden yazılmaz). */
+export const isBinaryViewName = (n: string) => isSqliteName(n) || isRasterImageName(n);
 export const sepOf = (p: string) => (p.includes('\\') ? '\\' : '/');
 /** Yolu (ayırıcı ve büyük/küçük harf farkı gözetmeden) from → to taşır; etkilenmezse aynısını döner (B-10). */
 export function remapPath(p: string, from: string, to: string): string {

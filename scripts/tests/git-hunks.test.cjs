@@ -136,7 +136,7 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exit
   ok((await call('git:applyHunks', dir, { path: F, staged: false, indices: [0] })).stderr === 'stale', 'damgasız istek reddedildi');
   ok((await call('git:applyHunks', dir, null)).stderr === 'invalid-paths', 'boş istek reddedildi');
   connected = false;
-  ok((await call('git:hunks', dir, { path: F, staged: false })).stderr === 'github-required', 'GitHub bağlı değilken kilit');
+  ok((await call('git:hunks', dir, { path: F, staged: false })).stderr !== 'github-required', 'yerel işlem: GitHub bağlı değilken de çalışır');
   connected = true;
 
   // Yeni dosya: blok modu yok

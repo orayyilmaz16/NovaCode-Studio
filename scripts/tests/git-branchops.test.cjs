@@ -157,9 +157,9 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exit
   r = await call('git:cherryPick', dir, p2);
   ok(r.success, 'koruma kalkınca cherry-pick çalışıyor');
 
-  // GitHub kilidi
+  // Yerel işlemlerde GitHub kilidi yok
   connected = false;
-  ok((await call('git:revert', dir, c4)).stderr === 'github-required' && (await call('git:cherryPick', dir, p2)).stderr === 'github-required', 'revert/cherry-pick: GitHub bağlı değilken kilit');
+  ok((await call('git:revert', dir, 'zzzz')).stderr === 'invalid-ref' && (await call('git:cherryPick', dir, 'zzzz')).stderr === 'invalid-ref', 'revert/cherry-pick: yerel işlem, GitHub bağlı değilken kilit yok (doğrulama çalışır)');
   connected = true;
 
   // Depo bütünlüğü

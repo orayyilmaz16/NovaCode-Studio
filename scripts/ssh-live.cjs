@@ -4,20 +4,15 @@
 // başlatır (yalnız 127.0.0.1, rastgele parola, dışarıya açık değil), electron/remote/ssh.cjs'i gerçek sunucuya karşı sürer ve kapsayıcıyı siler.
 // Docker kapalıysa 0 ile atlar. Parola ekrana yazılmaz. Kullanım: npm run ssh:live   (kural: docs/brain/actions/remote-ssh.md)
 const { execFileSync } = require('child_process');
-const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const Module = require('module');
+const { startSshServer, dockerUp } = require('./ssh-testserver.cjs');
 
-const sh = (args, opts = {}) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000, ...opts }).trim();
-try { sh(['version', '--format', '{{.Server.Version}}']); } catch { console.log('Docker çalışmıyor (Docker Desktop\'ı aç); gerçek SSH denetimi atlandı.'); process.exit(0); }
-
-const keyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-ssh-key-'));
-const name = 'nova-ssh-live-' + crypto.randomBytes(3).toString('hex');
-const pass = crypto.randomBytes(12).toString('hex');
-const cleanup = () => { try { sh(['rm', '-f', name]); } catch { /* yok */ } try { fs.rmSync(keyDir, { recursive: true, force: true }); } catch { /* yok */ } };
-process.on('exit', cleanup);
+if (!dockerUp()) { console.log('Docker çalışmıyor (Docker Desktop\'ı aç); gerçek SSH denetimi atlandı.'); process.exit(0); }
+let server = null;
+process.on('exit', () => { if (server) server.stop(); });
 process.on('SIGINT', () => process.exit(130));
 
 let failed = 0;
@@ -26,14 +21,8 @@ const ok = (c, m) => { if (!c) { failed++; process.exitCode = 1; } console.log(c
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 (async () => {
-  const keyFile = path.join(keyDir, 'k');
-  execFileSync('ssh-keygen', ['-q', '-t', 'ed25519', '-N', '', '-C', 'nova-live', '-f', keyFile]); // tek kullanımlık, yalnız bu denemede
-  console.log('OpenSSH kapsayıcısı başlatılıyor (ilk seferde imaj iner)…');
-  sh(['run', '-d', '--name', name, '-p', '127.0.0.1::2222', '-e', 'PUID=1000', '-e', 'PGID=1000', '-e', 'PASSWORD_ACCESS=true', '-e', 'USER_NAME=nova', '-e', 'USER_PASSWORD=' + pass, '-e', 'PUBLIC_KEY=' + fs.readFileSync(keyFile + '.pub', 'utf8').trim(), 'lscr.io/linuxserver/openssh-server:latest'], { timeout: 300000 });
-  const port = Number(/:(\d+)\s*$/m.exec(sh(['port', name, '2222/tcp']))[1]);
-  const dx = (cmd) => sh(['exec', name, 'sh', '-c', cmd]);
-  for (let i = 0; i < 40; i++) { try { dx('test -d /config'); break; } catch { await sleep(1000); } }
-  dx('mkdir -p /config/proj/src /config/proj/node_modules && printf "merhaba needle\\nikinci satir\\n" > /config/proj/a.txt && printf "const needle = 1;\\n" > /config/proj/src/b.js && printf "needle" > /config/proj/node_modules/x.js && printf "ab\\0needle" > /config/proj/bin.dat && ln -s /etc /config/proj/esc && chown -R 1000:1000 /config/proj');
+  server = await startSshServer();
+  const { port, pass, keyFile, keyDir, dx } = server;
 
   // ---- electron taklidi + modül ----
   const handlers = new Map(); const events = [];
@@ -76,7 +65,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(dx('ls /config/proj | grep -c nova-tmp || true') === '0', 'geçici dosya geride kalmaz');
   const sr = await f.searchText({ query: 'needle' });
   const rels = sr.results.map((h) => h.rel).sort().join();
-  ok(rels === 'a.txt,src/b.js,yeni.txt', 'uzak arama: bulunanlar a.txt, src/b.js, yeni.txt (node_modules, ikili, symlink atlanır): ' + rels);
+  ok(rels === 'a.txt,docs/d.md,src/b.js,src/c.ts,yeni.txt', 'uzak arama: a.txt, docs/d.md, src/b.js, src/c.ts, yeni.txt (node_modules, ikili, gizli .env, symlink atlanır): ' + rels);
   ok((await f.searchText({ query: 'root:' })).results.length === 0, 'uzak arama symlink ile /etc içine girmez');
   ok((await f.renameItem(R('/config/proj/yeni.txt'), R('/config/proj/yeni2.txt'))).success, 'yeniden adlandırılır');
   ok((await f.deleteItem(R('/config/proj/yeni2.txt'), {})).error === 'no-trash-remote', 'uzakta kalıcı silme onaysız reddedilir (çöp kutusu yok)');

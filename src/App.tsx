@@ -59,7 +59,7 @@ import { useWindowLayout } from './services/useWindowLayout';
 import { useBackgroundUpdates } from './services/useBackgroundUpdates';
 import { useFullscreenState, useDensityAttribute, useZenShortcuts, useLocalhostUrl, useEscClose } from './services/useShellListeners';
 import { useUsageTracking } from './services/useUsageTracking';
-import { HelpLayer } from './components/HelpLayer'; import { StatusIndent } from './components/StatusIndent';
+import { HelpLayer } from './components/HelpLayer'; import { StatusIndent } from './components/StatusIndent'; import { settleDirty } from './services/dirtyState'; import { EditorNavHost } from './components/EditorNavHost';
 import { useMcpTip } from './components/McpActivity';
 import { ActivityBar } from './components/ActivityBar';
 import { buildAppMenus, buildPaletteCommands } from './services/appMenus';
@@ -111,7 +111,7 @@ import { useWorkspaceOpen } from './services/useWorkspaceOpen';
 import { useSaveFile } from './services/useSaveFile';
 import { useTabGroups } from './services/useTabGroups';
 import { relativeToRoot } from './services/blame';
-import { requestFileHistory } from './services/fileHistoryBridge';
+import { requestFileHistory, requestHeadCompare } from './services/fileHistoryBridge';
 import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
 import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta gerekir)
@@ -131,7 +131,7 @@ import { recordHabit, type HabitAction } from './services/habits'; // akıllı k
 import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
 import { getAllFiles } from './services/fileTreeUtils';
-import { readText, isSqliteName, customRunCommands, type ReadResult } from './services/appHelpers';
+import { readText, isBinaryViewName, customRunCommands, type ReadResult } from './services/appHelpers';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
 import { useSessionPersistence } from './services/useSessionPersistence';
@@ -184,7 +184,7 @@ export function App() {
   useEffect(() => window.electronAPI?.ssh?.onEvent((ev) => {
     const r = remoteRef.current;
     if (ev.type !== 'disconnected' || !r || r.hostId !== ev.id) return;
-    if (ev.reason !== 'closed') addLog('warn', t('rmLost').replace('{h}', r.name)); // kullanıcı kapattıysa uyarı yok
+    if (ev.reason !== 'closed') { addLog('warn', t('rmLost').replace('{h}', r.name)); window.dispatchEvent(new CustomEvent('nova:ssh-lost', { detail: { hostId: r.hostId, name: r.name, root: rootPathRef.current, reason: ev.reason } })); } // kullanıcı kapattıysa uyarı yok; koptuysa RemoteReconnect yeniden bağlanır
     setRemoteHost(null); // bağlantı gidince uzak ağaç anlamsızdır: klasörsüz duruma dön (kaydedilmemiş sekmeler kalır)
     rootPathRef.current = null;
     treeSeq.current++;
@@ -655,7 +655,7 @@ export function App() {
     }
     let targetFile = file;
     // SQLite dosyaları metin değildir: içerik okunmaz, görüntüleyici dosyayı ana süreçten salt okunur açar (içerik hiç düzenlenmez/kaydedilmez)
-    if (file.path && isSqliteName(file.name)) targetFile = { ...file, content: '' };
+    if (file.path && isBinaryViewName(file.name)) targetFile = { ...file, content: '' }; // SQLite + ikili görseller (png/jpg/gif/webp): görüntüleyici dosyayı kendisi okur
     // Disktedki bir dosyaysa ve içeriği henüz okunmadıysa doğrudan diskten oku
     if (file.path && targetFile.content === undefined && window.electronAPI?.readFile) {
       const r = await readText(file.path);
@@ -713,7 +713,7 @@ export function App() {
   const handleContentChange = (id: string, newContent: string) => {
     if (!openFilesRef.current.some((x) => x.id === id)) return; // sekme bu arada kapandı
     liveContent.current.set(id, newContent);
-    markDirty(id);
+    if (!settleDirty(openFilesRef, setOpenFiles, id, newContent)) markDirty(id); // geri alıp kayıtlı içeriğe dönülünce işaret kalkar
     setLiveTick((n) => n + 1);
   };
 
@@ -1298,10 +1298,10 @@ export function App() {
   const eDuplicate = useEvent((item: FileItem) => void handleDuplicate(item));
   const eUndo = useEvent(() => void handleUndo());
   const eProperties = useEvent((item: FileItem) => void handleProperties(item));
-  const eFileHistory = useEvent((item: FileItem) => {
+  const eFileHistory = useEvent((item: FileItem, mode?: 'head') => {
     const rel = item.path && currentRootPath ? relativeToRoot(currentRootPath, item.path) : null;
     if (!rel) return;
-    requestFileHistory(rel);
+    if (mode === 'head') requestHeadCompare(rel); else requestFileHistory(rel);
     pickSidebarForce('git');
     refreshGitStatus();
   });
@@ -1362,14 +1362,14 @@ export function App() {
 
       {npOpen && <LazyPanel><NewProjectDialog onClose={() => setNpOpen(false)} onCreated={applyWorkspace} /></LazyPanel>}
       {trustState.root && !trustState.trusted && trustState.prompt && <LazyPanel><TrustDialog /></LazyPanel>}
-      <TunnelHost />
+      <TunnelHost onOpened={applyWorkspace} onOpenRemote={() => setShowRemote(true)} />
       <ConnectorsHost />
       <LazyPanel><McpApprovalDialog /></LazyPanel>
       <LazyPanel><McpAskDialog /></LazyPanel>
       <LazyPanel><McpUndoToast /></LazyPanel>
       {extSandboxOn && <LazyPanel><ExtSandboxUi /></LazyPanel>}
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
-      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} />
+      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} /><EditorNavHost openFiles={openFiles} activeFileId={activeFileId} rootPath={currentRootPath} gitStatus={gitStatus} />
       {remoteMenu && (
         <LazyPanel>
           <RemoteMenu
@@ -1616,7 +1616,7 @@ export function App() {
                 <div key="files" className="animate-sidebar-in h-full">
                   <FileTree
                     isLoading={isLoadingProject}
-                    gitDecor={gitDecor}
+                    gitDecor={gitDecor} gitRepo={gitStatus.isRepo}
                     files={files}
                     openFiles={openFiles}
                     activeFileId={activeFileId}
@@ -1659,7 +1659,7 @@ export function App() {
               )}
               {activeSidebarTab === 'search' && (
                 <div key="search" className="animate-sidebar-in h-full">
-                  <LazyPanel><SearchPanel hasFolder={!!currentRootPath} rootPath={currentRootPath} seed={searchSeed} onOpenResult={(p, line) => void openFileAt(p, line)} dirtyPaths={openFiles.filter((f) => f.isModified && f.path).map((f) => f.path as string)} /></LazyPanel>
+                  <LazyPanel><SearchPanel hasFolder={!!currentRootPath} rootPath={currentRootPath} seed={searchSeed} openPaths={openFiles.filter((f) => f.path && !f.diff).map((f) => f.path as string)} gitStatus={gitStatus} onOpenResult={(p, line) => void openFileAt(p, line)} dirtyPaths={openFiles.filter((f) => f.isModified && f.path).map((f) => f.path as string)} /></LazyPanel>
                 </div>
               )}
               {activeSidebarTab === 'git' && (

@@ -24,12 +24,18 @@ import type { AbTextKey } from './uiTextAgentBoard';
 import type { DcTextKey } from './uiTextDevContainer';
 import type { ExtSbTextKey } from './uiTextExtSandbox';
 import type { OiTextKey } from './uiTextOpenItems';
+import type { TermTextKey } from './uiTextTerm';
 import type { WfTextKey } from './uiTextWorkflow';
 import type { ExpNavTextKey } from './uiTextExplorerNav';
 import type { GxTextKey } from './uiTextGitExtras';
+import type { GlTextKey } from './uiTextGitLocal';
 import type { HelpTextKey } from './uiTextHelp';
 import type { AiToolsTextKey } from './uiTextAiTools';
 import type { DataToolsTextKey } from './uiTextDataTools';
+import type { EeTextKey } from './uiTextEdExplorer';
+import type { AiChatTextKey } from './uiTextAiChat';
+import type { RioTextKey } from './uiTextRemoteIo';
+import type { VwTextKey } from './uiTextViewers';
 
 type Dict = Record<UiLang, string>;
 
@@ -105,7 +111,7 @@ export const UI_TEXT = {
     tr: "Geçersiz Client ID.", en: "Invalid Client ID.", de: "Ungültige Client-ID.", ru: "Неверный Client ID.", ar: "Client ID غير صالح.", es: "Client ID no válido.", fr: "Client ID invalide.", az: "Yanlış Client ID.",
   },
   gitLocked: {
-    tr: "Git değişikliklerini, commit ve push işlemlerini görmek için önce GitHub hesabınızı bağlayın.", en: "Connect your GitHub account to see Git changes and to commit or push.", de: "Verbinden Sie Ihr GitHub-Konto, um Git-Änderungen zu sehen sowie zu committen und zu pushen.", ru: "Подключите аккаунт GitHub, чтобы видеть изменения Git, делать коммиты и push.", ar: "اربط حساب GitHub لعرض تغييرات Git وإجراء commit وpush.", es: "Conecta tu cuenta de GitHub para ver los cambios de Git y hacer commit o push.", fr: "Connectez votre compte GitHub pour voir les changements Git, faire des commits et des push.", az: "Git dəyişikliklərini görmək, commit və push etmək üçün əvvəlcə GitHub hesabınızı bağlayın.",
+    tr: "Gönder, çek ve getir işlemleri için önce GitHub hesabınızı bağlayın.", en: "Connect your GitHub account to push, pull or fetch.", de: "Verbinden Sie Ihr GitHub-Konto, um zu pushen, zu pullen oder abzurufen.", ru: "Подключите аккаунт GitHub, чтобы делать push, pull и fetch.", ar: "اربط حساب GitHub لإجراء push وpull وfetch.", es: "Conecta tu cuenta de GitHub para hacer push, pull o fetch.", fr: "Connectez votre compte GitHub pour faire push, pull ou fetch.", az: "Push, pull və fetch üçün əvvəlcə GitHub hesabınızı bağlayın.",
   },
   gitBranch: {
     tr: "Dal", en: "Branch", de: "Branch", ru: "Ветка", ar: "الفرع", es: "Rama", fr: "Branche", az: "Budaq",
@@ -980,7 +986,7 @@ const EXTRA: Record<string, Dict> = {};
 export function registerTexts(extra: Record<string, Dict>): void {
   Object.assign(EXTRA, extra);
 }
-export type TextKey = WfTextKey | DataToolsTextKey | AiToolsTextKey | HelpTextKey | GxTextKey | ExpNavTextKey | EditorTextKey | UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey | NotebookTextKey | DbTextKey | TplTextKey | CiTextKey | AbTextKey | DcTextKey | ExtSbTextKey | OiTextKey;
+export type TextKey = VwTextKey | RioTextKey | AiChatTextKey | TermTextKey | EeTextKey | WfTextKey | DataToolsTextKey | AiToolsTextKey | HelpTextKey | GxTextKey | GlTextKey | ExpNavTextKey | EditorTextKey | UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey | NotebookTextKey | DbTextKey | TplTextKey | CiTextKey | AbTextKey | DcTextKey | ExtSbTextKey | OiTextKey;
 
 export function t(key: TextKey): string {
   const e = (UI_TEXT as Record<string, Partial<Dict>>)[key] ?? (EXTRA as Record<string, Partial<Dict>>)[key];

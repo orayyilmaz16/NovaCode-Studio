@@ -55,14 +55,41 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     ok(P.expandTemplate('{{file}}', { ...ctx, args: '', file: "$& $1 $'" }) === "$& $1 $'", 'expand: $ desenleri yorumlanmaz');
     ok(P.expandTemplate('{{selection}} {{selection}}', { ...ctx, args: '' }) === 'SEL SEL', 'expand: tekrar eden değişken');
 
+    // Parametreler: {{ad:varsayılan}} (geriye uyumlu: iki noktasız {{ad}} düz metin kalır)
+    const T = 'Çevir: {{dil:İngilizce}} tonu {{ton:}} metin {{selection}}';
+    const ps = P.extractParams(T);
+    ok(ps.length === 2 && ps[0].name === 'dil' && ps[0].def === 'İngilizce' && ps[1].name === 'ton' && ps[1].def === '', 'extractParams: sırayla ad ve varsayılan (boş varsayılan da parametre)');
+    ok(P.extractParams('{{dil:a}} {{dil:b}}').length === 1 && P.extractParams('{{dil:a}} {{dil:b}}')[0].def === 'a', 'extractParams: aynı ad bir kez, ilk varsayılan');
+    ok(P.extractParams('{{args}} {{selection}} {{file}} {{ad}} {{args:x}} {{file:y}}').length === 0, 'extractParams: ayrılmış adlar ve iki noktasız {{ad}} parametre sayılmaz');
+    ok(P.extractParams(Array.from({ length: 20 }, (_, i) => `{{p${i}:x}}`).join(' ')).length === P.MAX_PARAMS, 'extractParams: üst sınır');
+    const c2 = { args: '', selection: 'SEL', file: 'a.ts' };
+    ok(P.expandTemplate(T, c2) === 'Çevir: İngilizce tonu  metin SEL', 'expand: değer verilmezse varsayılan kullanılır');
+    ok(P.expandTemplate(T, { ...c2, params: { dil: 'Almanca', ton: 'resmi' } }) === 'Çevir: Almanca tonu resmi metin SEL', 'expand: verilen değerler yerleşir');
+    ok(P.expandTemplate('{{a:x}}', { ...c2, params: { a: '{{selection}}' } }) === '{{selection}}', 'expand: parametre değeri yeniden yorumlanmaz');
+    ok(P.expandTemplate('{{a:x}}', { ...c2, params: { a: "$& $1" } }) === '$& $1', 'expand: parametre değerinde $ desenleri yorumlanmaz');
+    ok(P.expandTemplate('{{ad}} ve {{args:z}}', c2) === '{{ad}} ve {{args:z}}', 'expand: iki noktasız ve ayrılmış adlı parametre eskisi gibi düz metin');
+    ok(P.expandTemplate('{{__proto__:x}}', { ...c2, params: {} }) === 'x' && P.expandTemplate('{{constructor:y}}', { ...c2, params: {} }) === 'y', 'expand: prototip adları parametre değeri sızdırmaz');
+    ok(P.expandTemplate('x {{a:1}}', { args: 'EK', selection: '', file: '', params: {} }) === 'x 1\n\nEK', 'expand: {{args}} yoksa argüman yine sona eklenir');
+    // Mesajdan şablon: ad önerisi ve komut dosyası gövdesi
+    ok(P.suggestName('Kodu incele ve hataları bul lütfen') === 'kodu-incele-ve-hatalari' && P.suggestName('/ceviri merhaba dünya') === 'merhaba-dunya' && P.suggestName('   ') === '', 'suggestName: ilk dört kelime, slug; /komut öneki atılır');
+    ok(P.suggestName('Şunu yap\nikinci satır') === 'sunu-yap', 'suggestName: yalnız ilk satır');
+    ok(P.commandFileBody('  a\r\nb  ') === 'a\nb\n' && P.commandFileBody('x'.repeat(P.MAX_TEXT + 9)).length === P.MAX_TEXT + 1, 'commandFileBody: CRLF -> LF, kırpılır, sonda tek satır sonu, uzunluk sınırlı');
+
     // Arayüz bağı
     const ai = rd('src/components/AIAssistant.tsx');
     ok(/expandTemplate\(c\.template/.test(ai) && /isSecretFileName\(activeFile\)/.test(ai), 'AIAssistant: şablon doldurulur; gizli dosyada seçim/dosya adı modele gitmez');
     ok(/allCustom\.find\(/.test(ai) && /useComposerItems\(\{ custom: allCustom/.test(ai) && /<PromptLibrary /.test(ai), 'AIAssistant: kayıtlı şablonlar komutlarla birleşir, düğme panelde');
     ok(/taken\.has\(p\.name\)/.test(ai), 'çalışma klasöründeki komut aynı adlı kayıtlı şablondan önceliklidir');
     const lib = rd('src/components/PromptLibrary.tsx');
-    ok(!/fetch\(|XMLHttpRequest|electronAPI/.test(lib) && !/fetch\(|XMLHttpRequest/.test(rd('src/services/promptLibrary.ts')), 'KVKK: şablon kitaplığı ağa/ana sürece hiçbir şey göndermez');
+    ok(!/fetch\(|XMLHttpRequest/.test(lib) && (lib.match(/electronAPI/g) || []).length === 1 && /writeCommand\(window\.electronAPI\?\.ai/.test(lib) && !/fetch\(|XMLHttpRequest|electronAPI/.test(rd('src/services/promptLibrary.ts')), 'KVKK: şablon kitaplığı ağa hiçbir şey göndermez; ana sürece yalnız kullanıcının "klasöre yaz" eylemiyle (writeCommand) dosya yazdırır');
     ok(/localStorage/.test(rd('src/services/promptLibrary.ts')) && /nova\.ai\.prompts\.v1/.test(rd('src/services/promptLibrary.ts')), 'şablonlar yalnız localStorage');
+    ok(/extractParams\(c\.template\)/.test(ai) && /setParamAsk\(\{ raw, name, params: ps \}\)/.test(ai) && /<PromptParamForm /.test(ai) && /send\(a\.raw, v\)/.test(ai), 'AIAssistant: parametreli şablon önce forma yönlenir, form gönderince değerlerle çalışır');
+    const form = rd('src/components/PromptParamForm.tsx');
+    ok(/onSubmit=\{\(e\) => \{ e\.preventDefault\(\); onSubmit\(vals\)/.test(form) && /e\.key === 'Escape'/.test(form) && /aria-label=\{t\('aixParamsTitle'\)/.test(form) && /<label/.test(form), 'PromptParamForm: Enter gönderir, Esc vazgeçer, etiketli alanlar');
+    ok(/SaveAsTemplate text=\{m\.text\} hasWorkspace=\{hasWorkspace\}/.test(ai) && /nova:commands-changed/.test(ai), 'AIAssistant: kullanıcı iletisinde "şablon olarak kaydet", klasöre yazınca komut listesi yenilenir');
+    const sat = rd('src/components/SaveAsTemplate.tsx');
+    ok(/detectSecret\(body\)/.test(sat) && /secret && !ack/.test(sat) && /disabled=\{!hasWorkspace \|\| !!secret\}/.test(sat) && /aixSecretWarn/.test(sat), 'SaveAsTemplate: gizli değer uyarısı, yerel kayıt ikinci onayla, klasöre yazma kapalı');
+    ok(/aria-haspopup="dialog"/.test(sat) && /aria-label=\{t\('aixSaveTpl'\)\}/.test(sat) && /Escape/.test(sat), 'SaveAsTemplate: erişilebilir düğme/pencere, Esc kapatır');
     ok(/uiTextAiTools/.test(rd('src/i18n/uiText.ts')) && /uiTextAiTools/.test(rd('scripts/tests/i18n.test.cjs')), 'sözlük TextKey birleşiminde ve i18n testinde');
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} hata` : '\nprompt-library testleri geçti');

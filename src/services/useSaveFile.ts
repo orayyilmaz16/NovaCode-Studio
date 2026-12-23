@@ -9,7 +9,7 @@ import { recordHabit } from './habits';
 import { flushEditorChanges, formatActiveDocument } from './editorBridge';
 import { invalidateFormatOnly } from './gitFormatOnly';
 import { findItem } from './fileTreeUtils';
-import { isSqliteName, setNodeContent } from './appHelpers';
+import { isBinaryViewName, setNodeContent } from './appHelpers';
 import { useSettingsEffect } from './SettingsContext';
 
 // Ayar anahtar grupları (P-13): modül düzeyinde sabit; useSettingsEffect bu dizilere göre yeniden kurulur.
@@ -39,7 +39,7 @@ export function useSaveFile(d: SaveFileDeps) {
   // manual=false: otomatik kayıt/çalıştırma öncesi kayıt; yazarken biçimlendirme yapılmaz (yalnız Ctrl+S, menü, düğme, palet)
   const handleSaveFile = async (file: FileItem, manual = true, formatToo = manual): Promise<boolean> => {
     if (file.diff) return true; // fark sekmesi salt okunur
-    if (isSqliteName(file.name)) return true; // SQLite görüntüleyici salt okunur: dosya asla yeniden yazılmaz
+    if (isBinaryViewName(file.name)) return true; // SQLite/görsel görüntüleyici salt okunur: dosya asla yeniden yazılmaz
     if (manual) { track('file_save'); recordHabit('save'); }
     flushEditorChanges();
     const cur = openFilesRef.current.find((f) => f.id === file.id) ?? file;

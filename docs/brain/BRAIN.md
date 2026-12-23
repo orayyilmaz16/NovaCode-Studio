@@ -42,6 +42,7 @@ Her aksiyon dosyası baştaki `reads` (önce oku) ve `writes` (bitince güncelle
 | [[remote-ssh]] | Uzak çalışma alanı: SSH/SFTP ile sunucuda klasör aç/düzenle, uzak terminal, parmak izi onayı |
 | [[debugging]] | Hata ayıklayıcı (Node/JS): kesme noktası, adım, değişkenler |
 | [[sqlite-viewer]] | SQLite dosyası görüntüleyici (salt okunur sorgu, ayrı süreç) |
+| [[data-viewers]] | CSV/TSV ızgara, JSON ağaç, görsel görüntüleyici (salt okunur) |
 | [[templates]] | Başlangıç şablonları (yeni proje klasörü, üzerine yazmaz) |
 | [[collab-invite]] | Ortak çalışma daveti (oda + sunucu, belirteçsiz, onaylı katılım) |
 | [[agent-board]] | Çoklu ajan panosu (eşzamanlı ajan durumu, dosya çakışması uyarısı) |

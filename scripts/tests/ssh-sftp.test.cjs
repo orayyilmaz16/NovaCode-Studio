@@ -17,9 +17,10 @@ const events = [];
 const fakeWin = { isDestroyed: () => false, webContents: { send: (_ch, payload) => events.push(payload) } };
 const origLoad = Module._load;
 Module._load = function (req, ...rest) {
-  if (req === 'electron') return { ipcMain: { handle: (ch, fn) => handlers.set(ch, fn) }, dialog: {} };
+  if (req === 'electron') return { ipcMain: { handle: (ch, fn) => handlers.set(ch, fn) }, dialog: { showOpenDialog: async () => dlg.open, showSaveDialog: async () => dlg.save }, BrowserWindow: { fromWebContents: () => null } };
   return origLoad.call(this, req, ...rest);
 };
+const dlg = { open: { canceled: true, filePaths: [] }, save: { canceled: true } }; // sahte dosya diyalogları (ana süreçteki diyalog yerine)
 const ipc = (ch, ...args) => handlers.get(ch)({ sender: 'main' }, ...args);
 
 let failed = 0;
@@ -250,6 +251,45 @@ const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
   ok(del2.success && ![...M.keys()].some((k) => k.startsWith('/home/u/proj/x')), 'kalıcı özyinelemeli silme');
   const delLink = await require_fs().deleteItem(R('/home/u/proj/escape'), { permanent: true });
   ok(delLink.success && M.has('/etc/passwd'), 'symlink silinince hedefine dokunulmaz');
+
+  // 10c) SFTP aktarımı: yerel yol yalnız diyalogdan, uzak yol etkin klasörde, ilerleme olayı + iptal
+  {
+    const tdir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-xfer-int-'));
+    const lf = path.join(tdir, 'yukle.txt'); fs.writeFileSync(lf, 'yerelden uzaga');
+    const waitState = async (tid) => { for (let i = 0; i < 400; i++) { const e = events.filter((x) => x.type === 'transfer' && x.id === tid).pop(); if (e && e.state !== 'running') return e; await new Promise((r) => setTimeout(r, 10)); } return null; };
+    ok((await ipc('ssh:transferUpload', '/etc')).error === 'bad-path' && (await ipc('ssh:transferUpload', 5)).error === 'bad-path', 'aktarım: uzak olmayan/geçersiz hedef reddedilir');
+    ok((await handlers.get('ssh:transferUpload')({ sender: 'evil' }, R('/home/u/proj'))).error === 'forbidden', 'aktarım: ana pencere dışından reddedilir');
+    ok((await ipc('ssh:transferUpload', R('/etc'))).error === 'outside', 'aktarım: kök dışı hedef klasör reddedilir');
+    ok((await ipc('ssh:transferUpload', R('/home/u/proj'))).error === 'cancelled', 'aktarım: diyalog iptal edilirse bir şey başlamaz');
+    dlg.open = { canceled: false, filePaths: [lf] };
+    events.length = 0;
+    const up = await ipc('ssh:transferUpload', R('/home/u/proj/src'));
+    ok(up.success && up.started.length === 1, 'yükleme başlar ' + JSON.stringify(up));
+    const upEnd = await waitState(up.started[0]);
+    ok(upEnd && upEnd.state === 'done' && upEnd.name === 'yukle.txt' && M.get('/home/u/proj/src/yukle.txt').data.toString() === 'yerelden uzaga', 'yükleme biter, dosya uzakta: ' + JSON.stringify(upEnd));
+    ok(![...M.keys()].some((k) => k.includes('.nova-tmp-')), 'yükleme sonrası geçici dosya kalmaz');
+    ok(!JSON.stringify(events).includes(tdir.replace(/\\/g, '\\\\')) && !JSON.stringify(events).includes('"local"'), 'olaylarda yerel yol yok');
+    const again = await ipc('ssh:transferUpload', R('/home/u/proj/src'));
+    ok(!again.success && again.skipped[0].error === 'exists', 'var olan uzak dosyanın üzerine yazılmaz');
+    dlg.save = { canceled: true };
+    ok((await ipc('ssh:transferDownload', R('/home/u/proj/a.txt'))).error === 'cancelled', 'indirme: kayıt diyaloğu iptal edilirse başlamaz');
+    ok((await ipc('ssh:transferDownload', R('/etc/passwd'))).error === 'outside', 'indirme: kök dışı dosya reddedilir');
+    ok((await ipc('ssh:transferDownload', 'ssh://zzz/home/u/proj/a.txt')).error === 'outside', 'indirme: başka ana bilgisayara yönlendirme reddedilir');
+    file('/etc/gizli-hedef', 'GIZLI'); M.set('/home/u/proj/kacis', { t: 'link', target: '/etc/gizli-hedef' });
+    dlg.save = { canceled: false, filePath: path.join(tdir, 'kacis.txt') };
+    ok((await ipc('ssh:transferDownload', R('/home/u/proj/kacis'))).error === 'outside' && !fs.existsSync(path.join(tdir, 'kacis.txt')), 'indirme: symlink ile kök dışına kaçış (realpath) reddedilir');
+    ok((await ipc('ssh:transferDownload', R('/home/u/proj/src'))).error === 'not-a-file', 'indirme: klasör indirilemez');
+    dlg.save = { canceled: false, filePath: path.join(tdir, 'a-indirilen.txt') };
+    events.length = 0;
+    const dn = await ipc('ssh:transferDownload', R('/home/u/proj/a.txt'));
+    ok(dn.success && typeof dn.id === 'string', 'indirme başlar');
+    const dnEnd = await waitState(dn.id);
+    ok(dnEnd && dnEnd.state === 'done' && fs.readFileSync(path.join(tdir, 'a-indirilen.txt')).equals(M.get('/home/u/proj/a.txt').data) && !fs.existsSync(path.join(tdir, 'a-indirilen.txt.nova-part')), 'indirme biter, içerik aynı, .nova-part kalmaz');
+    const lst = await ipc('ssh:transferList');
+    ok(lst.success && lst.items.length >= 2 && lst.items.every((x) => Object.keys(x).every((k) => ['id', 'dir', 'name', 'done', 'total', 'state', 'error'].includes(k))), 'aktarım listesi yalnız ad/bayt/durum alanları taşır');
+    ok((await ipc('ssh:transferCancel', 'yok')).success === false && (await ipc('ssh:transferCancel', 7)).success === false, 'bilinmeyen aktarım iptali etkisiz');
+    fs.rmSync(tdir, { recursive: true, force: true });
+  }
 
   // 11) kabuk
   const chunks = [];
