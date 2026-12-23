@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-321 izlenen yol, 44 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+328 izlenen yol, 44 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -174,7 +174,9 @@ type: harita
 | `src/components/SmartWelcome.tsx` | [[smart-welcome]] | `smart-welcome.test.cjs` |
 | `src/components/SnippetsEditor.tsx` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `src/components/SplashScreen.tsx` | [[smart-welcome]] | `smart-welcome.test.cjs` |
-| `src/components/StatusCursor.tsx` | [[editor-tools]] · [[ui-design]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
+| `src/components/StatusCursor.tsx` | [[editor-tools]] · [[ui-design]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
+| `src/components/StatusIndent.tsx` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs` |
+| `src/components/TabContextMenu.tsx` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs` |
 | `src/components/TaskPicker.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/Terminal.tsx` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `src/components/TestPanel.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
@@ -191,6 +193,7 @@ type: harita
 | `src/i18n/` | [[i18n]] | `i18n.test.cjs`, `i18n-chunks.test.cjs`, `i18n-split.test.cjs` |
 | `src/i18n/uiTextCollabInvite.ts` | [[collab-invite]] | `collab-invite.test.cjs` |
 | `src/i18n/uiTextDevContainer.ts` | [[devcontainer]] | `devcontainer.test.cjs` |
+| `src/i18n/uiTextEditor.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs` |
 | `src/i18n/uiTextPrivacy.ts` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `src/i18n/uiTextTemplates.ts` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
 | `src/main.tsx` | [[i18n]] · [[ui-design]] | `i18n.test.cjs`, `i18n-chunks.test.cjs`, `i18n-split.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
@@ -211,8 +214,8 @@ type: harita
 | `src/services/appHelpers.ts` | [[performance]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `src/services/appMenus.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/blame.ts` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs` |
-| `src/services/bookmarkEditor.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs` |
-| `src/services/bookmarks.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs` |
+| `src/services/bookmarkEditor.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs` |
+| `src/services/bookmarks.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs` |
 | `src/services/brandIcons.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/services/bulkRename.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/services/chatPrefs.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs` |
@@ -228,8 +231,9 @@ type: harita
 | `src/services/debugEditor.ts` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `src/services/debugStore.ts` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `src/services/devContainer.ts` | [[devcontainer]] | `devcontainer.test.cjs` |
-| `src/services/editorBridge.ts` | [[editor-tools]] · [[text-buffer]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
+| `src/services/editorBridge.ts` | [[editor-tools]] · [[text-buffer]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `src/services/editorTheme.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
+| `src/services/editorToolCommands.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs` |
 | `src/services/environments.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/exclusiveMenu.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/explorerSmart.ts` | [[explorer]] | `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
@@ -251,6 +255,7 @@ type: harita
 | `src/services/historyFilter.ts` | [[agent-board]] | `agent-steps.test.cjs`, `agent-timeline.test.cjs`, `history-filter.test.cjs`, `agent-board.test.cjs`, `run-history.test.cjs` |
 | `src/services/httpClient.ts` | [[http-client]] | `http-client.test.cjs` |
 | `src/services/httpFile.ts` | [[http-client]] | `http-client.test.cjs` |
+| `src/services/indentTools.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs` |
 | `src/services/keybindings.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs` |
 | `src/services/lang.ts` | [[i18n]] | `i18n.test.cjs`, `i18n-chunks.test.cjs`, `i18n-split.test.cjs` |
 | `src/services/lineDiff.ts` | [[source-control]] | `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs` |
@@ -271,7 +276,7 @@ type: harita
 | `src/services/panelLayout.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/panelSections.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/personaLang.ts` | [[i18n]] | `i18n.test.cjs`, `i18n-chunks.test.cjs`, `i18n-split.test.cjs` |
-| `src/services/pinnedTabs.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs` |
+| `src/services/pinnedTabs.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs` |
 | `src/services/ports.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/prettierCore.ts` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `src/services/previewKind.ts` | [[preview]] | `md-export.test.cjs`, `preview-csp.test.cjs` |
@@ -289,12 +294,14 @@ type: harita
 | `src/services/shortcutHandler.ts` | [[performance]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `src/services/snippetsIo.ts` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `src/services/splitLayout.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
+| `src/services/tabMenu.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs` |
 | `src/services/tasks.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/terminalBridge.ts` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `src/services/terminalMenu.ts` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `src/services/terminalText.ts` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs` |
 | `src/services/testParse.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/testRunStore.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
+| `src/services/textTransforms.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs` |
 | `src/services/timeAgo.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/todoSearch.ts` | [[search-palette]] | `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs` |
 | `src/services/tokenGuides.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
@@ -321,7 +328,7 @@ type: harita
 | `src/services/useSaveFile.ts` | [[performance]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `src/services/useSessionPersistence.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/useShellListeners.ts` | [[performance]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
-| `src/services/useTabGroups.ts` | [[editor-tools]] · [[ui-design]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
+| `src/services/useTabGroups.ts` | [[editor-tools]] · [[ui-design]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/useTreeSync.ts` | [[collab-invite]] | `collab-invite.test.cjs` |
 | `src/services/useUsageTracking.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/services/useWindowLayout.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
@@ -384,6 +391,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `docsync.test.cjs` | [[doc-sync]] |
 | `draft-notes.test.cjs` | [[obsidian]] |
 | `e2e-live.test.cjs` | [[qa-automation]] |
+| `editor-menus.test.cjs` | [[editor-tools]] |
 | `egress.test.cjs` | [[security-kvkk]] |
 | `electron-hardening.test.cjs` | [[security-kvkk]] |
 | `electron-layout.test.cjs` | [[brain-maintenance]] |

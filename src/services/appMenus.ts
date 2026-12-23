@@ -6,6 +6,7 @@ import { recordHabit } from './habits';
 import { mcpAvailable } from './mcpStore';
 import { openNewProject } from './newProject';
 import { runDevContainer } from './useDevContainer';
+import { editorToolCommands } from './editorToolCommands';
 
 // Üst menü tanımı (App.tsx'ten taşındı). Saf bir kurucu: durum ve eylemleri bağlam olarak alır; yeni davranış yok.
 // Eylem imzaları yöntem sözdizimiyle yazıldı: App'teki gerçek işlevler (daha dar parametre) atanabilsin.
@@ -216,6 +217,7 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'splitDown', label: t('cmdSplitDown'), shortcut: 'Ctrl+Alt+\\', run: L.splitDown },
   { id: 'focusOtherGroup', label: t('cmdFocusOtherGroup'), run: L.focusOtherGroup },
   { id: 'closeSplit', label: t('cmdCloseSplit'), run: L.closeSplitView },
-  { id: 'keybindings', label: t('kbOpen'), run: L.openKeybindings }
+  { id: 'keybindings', label: t('kbOpen'), run: L.openKeybindings },
+  ...editorToolCommands()
   ];
 }

@@ -1,0 +1,1 @@
+- 23.12.2026: Sekme bağlam menüsü, girinti göstergesi menüsü ve satır/metin dönüştürme komutları eklendi (saf mantık tabMenu/textTransforms/indentTools, test editor-menus). Açık: gerçek Electron'da sağ tık menüsü konumu, girinti çevirme ve palette komutları elle denenmedi. <!-- alan: editor-tools -->

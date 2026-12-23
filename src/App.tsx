@@ -116,6 +116,7 @@ import { LazyPanel } from './components/ErrorBoundary';
 import { UnsavedDialog, RestoreSessionDialog, AnalyticsConsentDialog, type UnsavedChoice } from './components/AppDialogs';
 import { track } from './services/analytics';
 import { timeAgo } from './services/timeAgo';
+import { StatusIndent } from './components/StatusIndent';
 import { StatusProblems, StatusCursor, StatusBlame, StatusEol, StatusCompletion, StatusLsp, StatusFormatter } from './components/StatusCursor';
 import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
@@ -2003,7 +2004,7 @@ export function App() {
             {activeFile && (
               <>
                 {!activeFile.diff && <StatusCursor onOpen={() => setPalette(':')} />}
-                <span className="status-item hidden @lg:inline-flex">{t('stSpaces').replace(/\d+/, String(tabSize))}</span>
+                <StatusIndent fallbackSize={tabSize} />
                 <span className="status-item hidden @lg:inline-flex">UTF-8</span>
                 {!activeFile.diff && currentRootPath && activeFile.path && gitStatus.isRepo && <StatusBlame repo={currentRootPath} filePath={activeFile.path} />}
                 {!activeFile.diff && <StatusEol />}

@@ -137,7 +137,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2023 |
+| `src/App.tsx` | 2024 |
 | `src/main.tsx` | 46 |
 | `src/types.ts` | 858 |
 
@@ -177,7 +177,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 138 |
-| `src/components/EditorArea.tsx` | 945 |
+| `src/components/EditorArea.tsx` | 954 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 1305 |
@@ -228,6 +228,8 @@
 | `src/components/SnippetsEditor.tsx` | 96 |
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 203 |
+| `src/components/StatusIndent.tsx` | 48 |
+| `src/components/TabContextMenu.tsx` | 54 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 733 |
 | `src/components/TestPanel.tsx` | 223 |
@@ -259,7 +261,7 @@
 | `src/services/aiContext.ts` | 37 |
 | `src/services/analytics.ts` | 72 |
 | `src/services/appHelpers.ts` | 35 |
-| `src/services/appMenus.ts` | 221 |
+| `src/services/appMenus.ts` | 223 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
@@ -278,8 +280,9 @@
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
 | `src/services/devContainer.ts` | 134 |
-| `src/services/editorBridge.ts` | 220 |
+| `src/services/editorBridge.ts` | 302 |
 | `src/services/editorTheme.ts` | 130 |
+| `src/services/editorToolCommands.ts` | 17 |
 | `src/services/environments.ts` | 63 |
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
@@ -301,6 +304,7 @@
 | `src/services/historyFilter.ts` | 15 |
 | `src/services/httpClient.ts` | 63 |
 | `src/services/httpFile.ts` | 75 |
+| `src/services/indentTools.ts` | 13 |
 | `src/services/keybindings.ts` | 288 |
 | `src/services/lang.ts` | 26 |
 | `src/services/lineDiff.ts` | 71 |
@@ -338,12 +342,14 @@
 | `src/services/shortcutHandler.ts` | 96 |
 | `src/services/snippetsIo.ts` | 28 |
 | `src/services/splitLayout.ts` | 135 |
+| `src/services/tabMenu.ts` | 27 |
 | `src/services/tasks.ts` | 135 |
 | `src/services/terminalBridge.ts` | 54 |
 | `src/services/terminalMenu.ts` | 100 |
 | `src/services/terminalText.ts` | 164 |
 | `src/services/testParse.ts` | 154 |
 | `src/services/testRunStore.ts` | 106 |
+| `src/services/textTransforms.ts` | 69 |
 | `src/services/timeAgo.ts` | 23 |
 | `src/services/todoSearch.ts` | 6 |
 | `src/services/tokenGuides.ts` | 188 |
@@ -380,7 +386,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 981 |
+| `src/i18n/uiText.ts` | 982 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -391,6 +397,7 @@
 | `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 595 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
+| `src/i18n/uiTextEditor.ts` | 103 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
@@ -518,6 +525,7 @@
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
 | `scripts/tests/e2e-live.test.cjs` | 21 |
+| `scripts/tests/editor-menus.test.cjs` | 88 |
 | `scripts/tests/egress.test.cjs` | 45 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
@@ -897,7 +905,7 @@
 | [[debugging]] | `docs/brain/actions/debugging.md` | Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını |
 | [[devcontainer]] | `docs/brain/actions/devcontainer.md` | Dev Container desteği: yapılandırma üretme ve terminali güvenli kapsayıcıda açma (Docker) |
 | [[doc-sync]] | `docs/brain/actions/doc-sync.md` | Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü) |
-| [[editor-tools]] | `docs/brain/actions/editor-tools.md` | Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J) ve durum çubuğu satır sonu (LF/CRLF) çevirme |
+| [[editor-tools]] | `docs/brain/actions/editor-tools.md` | Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J), satır sonu (LF/CRLF), sekme bağlam menüsü, girinti menüsü, satır/metin dönüştürme komutları |
 | [[explorer]] | `docs/brain/actions/explorer.md` | Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları |
 | [[extensions]] | `docs/brain/actions/extensions.md` | Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı |
 | [[git-github]] | `docs/brain/actions/git-github.md` | Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip |

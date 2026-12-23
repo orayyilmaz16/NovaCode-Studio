@@ -29,6 +29,7 @@ import { DiffHunks } from './DiffHunks';
 import { attachBookmarks } from '../services/bookmarkEditor';
 import { isPinned, togglePinned, pinnedFirst, usePinnedVersion } from '../services/pinnedTabs';
 import '../i18n/uiTextScm';
+import { TabContextMenu, type TabMenuState } from './TabContextMenu';
 
 export interface CollabConfig {
   enabled: boolean;
@@ -98,7 +99,7 @@ function bindLspShared(ed: any, path: string, enabled: boolean): () => void {
 }
 
 /** Sekme: kendi tanı sayısına abone olur; yalnız kendi dosyası değişince çizilir (P-23). */
-const EditorTab = React.memo(function EditorTab({ file, isActive, onSelect, onClose, group }: { file: FileItem; isActive: boolean; onSelect: (id: string) => void; onClose: (id: string) => void; group: GroupId }) {
+const EditorTab = React.memo(function EditorTab({ file, isActive, onSelect, onClose, onMenu, group }: { file: FileItem; isActive: boolean; onSelect: (id: string) => void; onClose: (id: string) => void; onMenu: (file: FileItem, x: number, y: number) => void; group: GroupId }) {
   const pc = useFileProblems(file.path);
   usePinnedVersion(); // sabitleme değişince bu sekme yeniden çizilir
   const pin = isPinned(file);
@@ -130,8 +131,13 @@ const EditorTab = React.memo(function EditorTab({ file, isActive, onSelect, onCl
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           onSelect(file.id);
+        } else if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) { // klavyeyle bağlam menüsü
+          e.preventDefault();
+          const r = e.currentTarget.getBoundingClientRect();
+          onMenu(file, r.left + 8, r.bottom);
         }
       }}
+      onContextMenu={(e) => { e.preventDefault(); onMenu(file, e.clientX, e.clientY); }}
       onAuxClick={(e) => {
         if (e.button === 1 && !pin) onClose(file.id); // sabitlenmiş sekme orta tıkla kapanmaz
       }}
@@ -255,6 +261,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
   const showBreadcrumbs = useSettingValue('showBreadcrumbs');
   const lspEnabled = useSettingValue('lspEnabled');
   const [copied, setCopied] = React.useState(false);
+  const [tabMenu, setTabMenu] = React.useState<TabMenuState | null>(null); // sekme bağlam menüsü
+  const openTabMenu = React.useCallback((file: FileItem, x: number, y: number) => setTabMenu({ file, x, y }), []);
   const [more, setMore] = React.useState<{ x: number; y: number } | null>(null); // dar editörde ikincil eylemler "⋯" menüsünde
   const [savedEffect, setSavedEffect] = React.useState(false);
   const [editorInstance, setEditorInstance] = useState<any>(null);
@@ -629,8 +637,9 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       <div className="animate-tabbar-in relative shrink-0 flex items-stretch justify-between bg-nv-side h-[38px] select-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-nv-border">
         <div ref={tabListRef} role="tablist" className="relative z-10 flex items-end gap-0.5 flex-1 min-w-[96px] overflow-x-auto pt-1.5 pe-1.5 scroll-px-2 [scrollbar-width:none] scroll-smooth">
           {pinnedFirst(openFiles).map((file) => (
-            <EditorTab key={file.id} file={file} isActive={file.id === activeFileId} onSelect={onSelectTab} onClose={onCloseTab} group={groupId} />
+            <EditorTab key={file.id} file={file} isActive={file.id === activeFileId} onSelect={onSelectTab} onClose={onCloseTab} onMenu={openTabMenu} group={groupId} />
           ))}
+          {tabMenu && <TabContextMenu menu={tabMenu} openFiles={openFiles} rootPath={rootPath} group={groupId} onCloseTab={onCloseTab} onDropTab={onDropTab} onClose={() => setTabMenu(null)} />}
           <span aria-hidden className="shrink-0 w-2" /> {/* kaydırma kabında son sekmenin sağ yuvarlaması kırpılmasın */}
         </div>
 

@@ -210,7 +210,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`debugging`](docs/brain/actions/debugging.md): Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını
 - [`devcontainer`](docs/brain/actions/devcontainer.md): Dev Container desteği: yapılandırma üretme ve terminali güvenli kapsayıcıda açma (Docker)
 - [`doc-sync`](docs/brain/actions/doc-sync.md): Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
-- [`editor-tools`](docs/brain/actions/editor-tools.md): Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J) ve durum çubuğu satır sonu (LF/CRLF) çevirme
+- [`editor-tools`](docs/brain/actions/editor-tools.md): Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J), satır sonu (LF/CRLF), sekme bağlam menüsü, girinti menüsü, satır/metin dönüştürme komutları
 - [`explorer`](docs/brain/actions/explorer.md): Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralları
 - [`extensions`](docs/brain/actions/extensions.md): Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı
 - [`git-github`](docs/brain/actions/git-github.md): Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip
