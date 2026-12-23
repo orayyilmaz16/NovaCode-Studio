@@ -96,7 +96,7 @@
 | `electron/dev/notebook-kernel.cjs` | 178 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-hunks.cjs` | 121 |
-| `electron/git/git.cjs` | 684 |
+| `electron/git/git.cjs` | 685 |
 | `electron/git/github.cjs` | 562 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |

@@ -640,6 +640,7 @@ function register({ runGit, github, isValidPath }) {
   }));
   // Stash önizlemesi: stash'in dokunduğu dosyalar ve durum harfi (salt okunur). Eski git --include-untracked bilmezse onsuz yeniden denenir.
   ipcMain.handle('git:stashFiles', guard(async (repoPath, index) => {
+    if (typeof index !== 'number') return bad('invalid-stash');
     const ref = stashRef(index);
     if (!ref) return bad('invalid-stash');
     let res = await runGit(['stash', 'show', '--name-status', '--include-untracked', ref], repoPath);
