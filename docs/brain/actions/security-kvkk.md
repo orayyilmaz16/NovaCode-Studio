@@ -112,6 +112,9 @@ Dosya geçmişi ve stash önizlemesi için eklenen iki git kanalı salt okunurdu
 ## fs:importFiles (23.12.2026)
 İçeri aktar kanalı kaynağı yalnız ana sürecin açtığı yerel seçiciden alır (sürükle-bırak yolu bilerek desteklenmez: ana süreç doğrulayamaz). Hedef çalışma klasörü içinde, var olan ezilmez, sembolik bağ ve `SECRET_FILE` kopyalanmaz, öğe sayısı ve boyut sınırlı, uzak (SSH) reddedilir. Test: `fs-handlers.test.cjs`.
 
+## fs:zipItems / fs:unzip (23.12.2026)
+Zip çıkarma güvenilmeyen girdidir: zip-slip, bomba (sayı/boyut/oran), şifreli, zip64, sembolik bağ ve gizli dosya reddedilir ya da atlanır; arşiv yazmadan önce bellekte tümden doğrulanır; hedef her zaman arşivin yanında yeni klasör, `wx` ile yazılır. Zip'lemede gizli dosya ve sembolik bağ arşive girmez (sızıntıyı önler). Uzak (SSH) reddedilir. Testler: `zip.test.cjs`, `fs-handlers.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

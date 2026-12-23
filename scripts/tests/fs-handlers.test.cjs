@@ -76,7 +76,7 @@ function makeLink(target, linkPath, type) {
 
 (async () => {
   // ---- Kayıt: beklenen kanallar ana süreçte yakalanmış mı ----
-  const channels = ['fs:readDataUrl', 'fs:readDir', 'fs:readFile', 'fs:writeFile', 'fs:createFile', 'fs:createFolder', 'fs:deleteItem', 'fs:renameItem', 'fs:copyItem', 'fs:statItem', 'fs:importFiles', 'app:reveal', 'dialog:openFiles', 'dialog:openFolder'];
+  const channels = ['fs:readDataUrl', 'fs:readDir', 'fs:readFile', 'fs:writeFile', 'fs:createFile', 'fs:createFolder', 'fs:deleteItem', 'fs:renameItem', 'fs:copyItem', 'fs:statItem', 'fs:importFiles', 'fs:zipItems', 'fs:unzip', 'app:reveal', 'dialog:openFiles', 'dialog:openFolder'];
   ok(channels.every((c) => typeof handlers[c] === 'function'), 'fs:* ve app:reveal işleyicileri kayıtlı');
 
   // ---- Çalışma klasörü açılmadan hiçbir yol geçerli değildir ----
@@ -139,6 +139,30 @@ function makeLink(target, linkPath, type) {
   dialogState.folder = null;
   const imp5 = await h('fs:importFiles', root);
   ok(imp5.success === true && imp5.copied.length === 0, 'içeri aktar: seçici iptal edilince hiçbir şey kopyalanmaz');
+
+  // ---- Zip'le / Zip'i çıkar (fs:zipItems, fs:unzip) ----
+  const zdir = path.join(root, 'zsrc');
+  fs.mkdirSync(path.join(zdir, 'alt'), { recursive: true });
+  fs.writeFileSync(path.join(zdir, 'x.txt'), 'XX');
+  fs.writeFileSync(path.join(zdir, 'alt', 'y.txt'), 'YY');
+  fs.writeFileSync(path.join(zdir, '.env'), 'SECRET=1');
+  const z1 = await h('fs:zipItems', [zdir]);
+  ok(z1.success === true && z1.path === path.join(root, 'zsrc.zip') && z1.count === 2 && z1.skipped === 1, 'zip: klasör zip\'lenir, gizli dosya (.env) atlanır');
+  const z2 = await h('fs:zipItems', [zdir]);
+  ok(z2.success === true && z2.path === path.join(root, 'zsrc (2).zip'), 'zip: var olan zip ezilmez, benzersiz ad üretilir');
+  const u1 = await h('fs:unzip', z1.path);
+  ok(u1.success === true && u1.path === path.join(root, 'zsrc (2)') && fs.readFileSync(path.join(u1.path, 'zsrc', 'alt', 'y.txt'), 'utf8') === 'YY' && !fs.existsSync(path.join(u1.path, 'zsrc', '.env')), 'unzip: yanına klasör açar, içerik korunur, gizli dosya zaten arşivde yok');
+  ok(refused(await settle(() => h('fs:zipItems', [path.join(outside, 'secret.txt')]))), 'zip: çalışma klasörü dışı reddedilir');
+  ok(refused(await settle(() => h('fs:unzip', path.join(outside, 'x.zip')))), 'unzip: çalışma klasörü dışı reddedilir');
+  ok((await h('fs:zipItems', [])).success === false && (await h('fs:zipItems', 'x')).success === false && (await h('fs:unzip', 5)).success === false, 'zip/unzip: geçersiz argüman reddedilir');
+  // kötü niyetli arşiv: zip-slip → hiçbir şey yazılmaz, klasör oluşmaz
+  const zipMod = require('../../electron/workspace/zip.cjs');
+  fs.writeFileSync(path.join(root, 'evil.zip'), zipMod.createZip([{ name: 'ok.txt', data: Buffer.from('ok') }, { name: '../../kacti.txt', data: Buffer.from('x') }]));
+  const u2 = await h('fs:unzip', path.join(root, 'evil.zip'));
+  ok(u2.success === false && /zip-unsafe-path/.test(u2.error) && !fs.existsSync(path.join(root, 'evil')) && !fs.existsSync(path.join(base, 'kacti.txt')), 'unzip: zip-slip arşivi tümden reddedilir, dışarı yazılmaz');
+  fs.writeFileSync(path.join(root, 'sahte.zip'), 'zip degil');
+  ok((await h('fs:unzip', path.join(root, 'sahte.zip'))).success === false, 'unzip: bozuk dosya reddedilir');
+  ok(refused(await settle(() => h('fs:unzip', path.join(root, 'a.txt')))) || (await h('fs:unzip', path.join(root, 'a.txt'))).success === false, 'unzip: .zip olmayan dosya reddedilir');
 
   // ---- Özellikler (fs:statItem): salt okunur üst veri, çalışma klasörü sınırı ----
   const st1 = await h('fs:statItem', b);

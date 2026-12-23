@@ -294,6 +294,13 @@ async function explorerClipboard() {
     ok(await waitFor(() => ['toplu-1.txt', 'toplu-2.txt', 'toplu-3.txt'].every((n) => fs.existsSync(at(n))) && !fs.existsSync(at('f1.txt')), 10000), 'üç dosya diskte toplu-1/2/3.txt olarak yeniden adlandırıldı');
     ok(fs.readFileSync(at('toplu-1.txt'), 'utf8') === 'f1' && fs.readFileSync(at('toplu-3.txt'), 'utf8') === 'f3', 'içerikler korundu (sıra seçim sırasına göre)');
 
+    // Zip'le → Zip'i çıkar (tek dosya): toplu-1.txt → toplu-1.zip → toplu-1/toplu-1.txt
+    ok(await rightClickPick('toplu-1.txt', "Zip'le"), "menüden Zip'le seçildi");
+    ok(await waitFor(() => fs.existsSync(at('toplu-1.zip')), 10000), 'toplu-1.zip diskte oluştu');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=treeitem][title$="toplu-1.zip"]')`), 8000), 'zip gezginde göründü');
+    ok(await rightClickPick('toplu-1.zip', "Zip'i çıkar"), "menüden Zip'i çıkar seçildi");
+    ok(await waitFor(() => fs.existsSync(at('toplu-1', 'toplu-1.txt')) && fs.readFileSync(at('toplu-1', 'toplu-1.txt'), 'utf8') === 'f1', 10000), 'zip yanına klasör olarak açıldı, içerik korundu');
+
     // Ctrl basılı sürükle-bırak: sub içinde a.txt zaten var, kopya "a copy.txt" adıyla gelir; özgün kök dosya yerinde kalır
     const dragTo = (srcPath, dstPath, copy) => app.call(`function (srcPath, dstPath, copy) {
       const items = [...document.querySelectorAll('[role=treeitem]')];

@@ -1,1 +1,0 @@
-- 22.12.2026: obsidian:live PANO denetimi ilk gömülü Base'in veri çizdiğini ve hata kutusu olmadığını ölçer; ekran dışı gömmeler tembel çizildiğinden kaydırmayla 9/9 ölçülemedi (iki denemede 3/9, ekran görüntüsünde çizim doğru). Her Base ayrıca sınanır. Açık: yok (kapandı 22.12.2026: 3/9 yük kaynaklıydı, yüksüz koşuda 9/9; kural obsidian ayrıntı notunda). <!-- alan: obsidian -->

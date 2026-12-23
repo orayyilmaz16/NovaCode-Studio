@@ -10,6 +10,7 @@ const { isValidPath } = require('../security/paths.cjs');
 const { createIgnoreMatcher } = require('../git/gitignore.cjs');
 const trustModule = require('../security/trust.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
+const zip = require('./zip.cjs');
 
 /**
  * @param {object} ctx
@@ -588,6 +589,75 @@ function create(ctx) {
         copied.push(to);
       }
       return { success: true, copied, skipped: skipped + total.links + total.secret };
+    } catch (err) {
+      return { success: false, error: err.message };
+    }
+  });
+
+  // Zip'le / Zip'i çıkar (gezgin bağlam menüsü): yalnız yerel ve çalışma klasörü içi; var olanı ezmez (benzersiz ad üretir).
+  // Zip'lerken sembolik bağ ve gizli dosya (SECRET_FILE) atlanır; çıkarırken zip-slip, bomba, şifreli, zip64 ve sembolik bağ denetimi zip.cjs'te.
+  async function uniquePath(p) {
+    if (!(await pathExists(p))) return p;
+    const ext = path.extname(p); const stem = p.slice(0, p.length - ext.length);
+    for (let i = 2; i < 1000; i++) { const c = `${stem} (${i})${ext}`; if (!(await pathExists(c))) return c; }
+    throw new Error('Benzersiz ad üretilemedi.');
+  }
+  async function collectForZip(abs, rel, out, acc) {
+    const st = await fs.promises.lstat(abs);
+    if (st.isSymbolicLink() || SECRET_FILE.test(abs)) { acc.skipped++; return; }
+    if (acc.count++ > zip.LIMITS.entries) throw new Error('Çok fazla öğe (en çok ' + zip.LIMITS.entries + ').');
+    if (st.isDirectory()) {
+      out.push({ name: rel + '/', data: Buffer.alloc(0) });
+      for (const e of await fs.promises.readdir(abs)) await collectForZip(path.join(abs, e), rel + '/' + e, out, acc);
+    } else {
+      if (st.size > zip.LIMITS.single) throw new Error('Dosya çok büyük: ' + path.basename(abs));
+      acc.bytes += st.size;
+      if (acc.bytes > zip.LIMITS.total) throw new Error('Toplam boyut çok büyük (en çok 500 MB).');
+      out.push({ name: rel, data: await fs.promises.readFile(abs) });
+    }
+  }
+  ipcMain.handle('fs:zipItems', async (_event, paths) => {
+    try {
+      if (!Array.isArray(paths) || !paths.length || paths.length > 200 || paths.some((p) => typeof p !== 'string')) return { success: false, error: 'Geçersiz seçim.' };
+      if (paths.some((p) => ctx.getSsh().isRemote(p))) return { success: false, error: 'Uzak sunucuda zip desteklenmiyor.' };
+      if (!paths.every((p) => insideWorkspace(p))) return OUTSIDE;
+      const abs = paths.map((p) => path.resolve(p));
+      const dir = path.dirname(abs[0]);
+      if (!abs.every((p) => path.dirname(p) === dir)) return { success: false, error: 'Öğeler aynı klasörde olmalı.' };
+      const out = []; const acc = { count: 0, bytes: 0, skipped: 0 };
+      for (const p of abs) await collectForZip(p, path.basename(p), out, acc);
+      if (!out.length) return { success: false, error: 'Zip\'lenecek öğe yok.' };
+      const base = abs.length === 1 ? path.basename(abs[0]).replace(/\.[^.]+$/, (m) => (fs.statSync(abs[0]).isDirectory() ? m : '')) : path.basename(dir) || 'arsiv';
+      const target = await uniquePath(path.join(dir, base + '.zip'));
+      await fs.promises.writeFile(target, zip.createZip(out), { flag: 'wx' });
+      return { success: true, path: target, count: out.filter((e) => !e.name.endsWith('/')).length, skipped: acc.skipped };
+    } catch (err) {
+      return { success: false, error: err.message };
+    }
+  });
+  ipcMain.handle('fs:unzip', async (_event, zipPath) => {
+    try {
+      if (typeof zipPath !== 'string' || ctx.getSsh().isRemote(zipPath)) return { success: false, error: 'Desteklenmiyor.' };
+      if (!insideWorkspace(zipPath) || !/\.zip$/i.test(zipPath)) return OUTSIDE;
+      const src = path.resolve(zipPath);
+      const st = await fs.promises.lstat(src);
+      if (!st.isFile() || st.isSymbolicLink() || st.size > zip.LIMITS.total) return { success: false, error: 'Geçersiz ya da çok büyük zip.' };
+      let parsed;
+      try { parsed = zip.readZip(await fs.promises.readFile(src)); } catch (e) { return { success: false, error: String(e.message).startsWith('zip-') ? e.message : 'Zip okunamadı.' }; }
+      const destDir = await uniquePath(path.join(path.dirname(src), path.basename(src).replace(/\.zip$/i, '')));
+      await fs.promises.mkdir(destDir);
+      let files = 0;
+      for (const e of parsed.entries) {
+        const target = path.resolve(destDir, e.name);
+        const rel = path.relative(destDir, target);
+        if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) throw new Error('zip-unsafe-path'); // ikinci savunma hattı
+        if (e.isDir) { await fs.promises.mkdir(target, { recursive: true }); continue; }
+        if (SECRET_FILE.test(target)) continue;
+        await fs.promises.mkdir(path.dirname(target), { recursive: true });
+        await fs.promises.writeFile(target, e.data, { flag: 'wx' });
+        files++;
+      }
+      return { success: true, path: destDir, files, skipped: parsed.skipped };
     } catch (err) {
       return { success: false, error: err.message };
     }
