@@ -1,0 +1,17 @@
+// Komut paleti: satır ve metin dönüştürme komutları (sırala, yinelenenleri sil, harf/biçim dönüştür). Mantık: textTransforms.ts,
+// uygulama: editorBridge.transformActive (tek geri alma adımı). Komut etiketleri t() ile her çağrıda okunur (dil değişince güncel kalır).
+import type { PaletteCommand } from '../components/CommandPalette';
+import { t } from '../i18n/uiText';
+import '../i18n/uiTextEditor';
+import { transformActive } from './editorBridge';
+import type { TransformId } from './textTransforms';
+
+const COMMANDS: ReadonlyArray<readonly [TransformId, Parameters<typeof t>[0]]> = [
+  ['sortAsc', 'edxCmdSortAsc'], ['sortDesc', 'edxCmdSortDesc'], ['unique', 'edxCmdUnique'], ['reverse', 'edxCmdReverse'], ['blank', 'edxCmdBlank'],
+  ['upper', 'edxCmdUpper'], ['lower', 'edxCmdLower'], ['title', 'edxCmdTitle'],
+  ['camel', 'edxCmdCamel'], ['pascal', 'edxCmdPascal'], ['snake', 'edxCmdSnake'], ['kebab', 'edxCmdKebab'], ['constant', 'edxCmdConstant'],
+];
+
+export function editorToolCommands(): PaletteCommand[] {
+  return COMMANDS.map(([id, key]) => ({ id: `xf-${id}`, label: t(key), run: () => { transformActive(id); } }));
+}

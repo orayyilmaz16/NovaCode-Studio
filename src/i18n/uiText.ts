@@ -8,6 +8,7 @@ import type { AiTextKey } from './uiTextAi';
 import type { DevTextKey } from './uiTextDev';
 import type { RemoteTextKey } from './uiTextRemote';
 import type { HabitsTextKey } from './uiTextHabits';
+import type { EditorTextKey } from './uiTextEditor';
 import type { ScmTextKey } from './uiTextScm';
 import type { CompTextKey } from './uiTextComp';
 import type { ThemeTextKey } from './uiTextTheme';
@@ -972,7 +973,7 @@ const EXTRA: Record<string, Dict> = {};
 export function registerTexts(extra: Record<string, Dict>): void {
   Object.assign(EXTRA, extra);
 }
-export type TextKey = UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey | NotebookTextKey | DbTextKey | TplTextKey | CiTextKey | AbTextKey | DcTextKey | ExtSbTextKey;
+export type TextKey = EditorTextKey | UiTextKey | AiTextKey | DevTextKey | ScmTextKey | CompTextKey | ThemeTextKey | RemoteTextKey | McpTextKey | HabitsTextKey | AgentWinTextKey | ConnectorsTextKey | CustomTextKey | NotebookTextKey | DbTextKey | TplTextKey | CiTextKey | AbTextKey | DcTextKey | ExtSbTextKey;
 
 export function t(key: TextKey): string {
   const e = (UI_TEXT as Record<string, Partial<Dict>>)[key] ?? (EXTRA as Record<string, Partial<Dict>>)[key];

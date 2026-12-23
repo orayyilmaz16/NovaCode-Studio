@@ -27,6 +27,9 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - **Bulk rename:** select several items in one folder, right-click → Bulk rename; pattern `{ad}`, `{ext}`, `{n}`, `{n:3}` (e.g. `photo-{n:3}{ext}`), live preview, blocked when names collide
 - **Compare:** select two files, right-click → Compare selected; a side-by-side diff tab opens (no git needed, unsaved edits included)
 - **Pinned tabs:** click the pin on a tab to move it to the front; it will not close with Ctrl+W, middle-click or the X until you unpin it (stored on this device only)
+- **Tab menu:** right-click a tab (or the Menu key / Shift+F10): Close others / to the right / saved, copy path, pin, split right. Bulk close skips pinned and unsaved tabs
+- **Indentation menu:** click "Spaces: 4" in the status bar: spaces/tabs, width (2/3/4/8), convert indentation to spaces or tabs, detect from file (this document only)
+- **Line and text commands:** in the command palette (Ctrl+Shift+P): sort lines, remove duplicates, reverse, remove blank lines; UPPER/lower case, camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE. Each is one undo step
 - **Bookmarks:** Ctrl+Alt+K toggles a bookmark on the line, Ctrl+Alt+L / Ctrl+Alt+J jump to the next / previous one; stored on this device only
 - **Line endings:** click LF/CRLF in the status bar to convert the file's line endings (undoable)
 - **Keyboard selection:** Shift+Up/Down selects a range, Ctrl+Space adds/removes the focused item; the selection count is announced to screen readers
