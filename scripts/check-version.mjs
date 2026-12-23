@@ -40,7 +40,11 @@ try {
     .split("\n").map((t) => t.trim()).filter((t) => /^v\d+\.\d+\.\d+$/.test(t));
   lastTag = tags[0] || "";
 } catch { /* git yok */ }
-if (lastTag && SEMVER.test(version)) {
+if (lastTag && SEMVER.test(version) && /-/.test(version)) {
+  // Beta/ön sürüm (vX.Y.Z-beta.N): kararlı etiketle karşılaştırılmaz; yalnız sürüm notu zorunlu (beta kanalı: versioning.md)
+  notes.push(`ön sürüm ${version}: kararlı etiket ${lastTag} etkilenmez`);
+  if (!existsSync(`release-notes/v${version}.md`)) errors.push(`release-notes/v${version}.md yok: beta hazırlanmamış ("node scripts/release.mjs prepare --channel beta")`);
+} else if (lastTag && SEMVER.test(version)) {
   const c = cmp(version, lastTag.slice(1));
   if (c > 0) {
     notes.push(`sürüm ${version} > son etiket ${lastTag}: hazır, PR birleşince CI etiketler`);

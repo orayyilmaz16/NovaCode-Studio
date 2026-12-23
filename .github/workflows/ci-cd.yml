@@ -293,6 +293,7 @@ jobs:
             release/*.deb
             release/*.blockmap
             release/latest*.yml
+            release/beta*.yml
           if-no-files-found: error
           retention-days: 14
           # exe/dmg/zip/AppImage/deb zaten sıkışık: tekrar sıkıştırmak yalnız süre harcar
@@ -346,6 +347,9 @@ jobs:
         with:
           tag_name: ${{ env.RELEASE_TAG }}
           name: NovaCode Studio ${{ env.RELEASE_TAG }}
+          # Beta (vX.Y.Z-beta.N): "pre-release" işaretli, asla "latest" olmaz (kararlı kanal ve /releases/latest etkilenmez). Kural: versioning.md "Beta kanalı"
+          prerelease: ${{ contains(env.RELEASE_TAG, '-') }}
+          make_latest: ${{ contains(env.RELEASE_TAG, '-') && 'false' || 'legacy' }}
           body_path: release-notes/${{ env.RELEASE_TAG }}.md
           generate_release_notes: false
           files: |
@@ -356,6 +360,7 @@ jobs:
             release/*.deb
             release/*.blockmap
             release/latest*.yml
+            release/beta*.yml
             release/sbom.cdx.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

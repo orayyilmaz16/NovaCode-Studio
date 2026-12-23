@@ -27,6 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261223-150835-beta-kanali-279f|23.12.2026 · beta-kanali]]: ilk beta yayını (beta/ dalı, dry_run=false) kurucu onayı bekliyor; softprops make_latest girdisi ilk gerçek beta Release'te doğrulanmalı. → [[versioning]]
 - [[20261223-145608-olcum-notlari-8a1b|23.12.2026 · olcum-notlari]]: dil başına i18n parçalama (≈95 kB gzip kazanç, 1500+ anahtar yeniden biçimleme gerekir) yapılmadı. → [[performance]]
 - [[20261223-144929-gezgin-gorev-menusu-1062|23.12.2026 · gezgin-gorev-menusu]]: kod çalıştıran eklenti API'si için sandbox tasarımı. → [[search-palette]]
 - [[20261223-111651-kanal-ve-katilimci-f4fb|23.12.2026 · kanal-ve-katilimci]]: beta ön sürüm yayın akışı (release.mjs/ci-cd) kurucu kararı bekliyor; bu yüzden beta bugün etkisiz. → [[updates]]

@@ -4,7 +4,7 @@ purpose: SemVer sürümleme otomasyonu: patch/minor/major kararı, sürüm notla
 reads: [CLAUDE, AGENT, CHANGELOG, release, ci-cd]
 writes: [CHANGELOG, VERSIONS, DECISIONS, AGENT]
 watches: [scripts/release.mjs]
-enforcedBy: [scripts/tests/release.test.cjs, scripts/tests/changelog-fragments.test.cjs]
+enforcedBy: [scripts/tests/release.test.cjs, scripts/tests/changelog-fragments.test.cjs, scripts/tests/release-beta.test.cjs]
 triggers: ["sürüm", "versiyon", "major", "minor", "patch", "bugfix", "etiket", "tag", "release", "changelog"]
 type: aksiyon
 ---
@@ -65,6 +65,7 @@ node scripts/release.mjs plan                 # ne olurdu? (değiştirmez)
 node scripts/release.mjs prepare [--level L]  # sürümü hazırla (Stop hook yapar)
 node scripts/release.mjs tag                  # CI: etiket kararı
 node scripts/release.mjs history              # VERSIONS.md'de eksik etiket satırlarını tamamla
+node scripts/release.mjs plan|prepare|tag --channel beta [--base X.Y.Z] [--dry-run]   # beta (ön sürüm) kanalı, aşağıda
 node scripts/check-version.mjs                # tutarlılık denetimi
 ```
 Kapatmak: `NOVA_RELEASE=off` (yalnız sürüm hazırlığı), `NOVA_DOCSYNC=off` (tüm zincir).
@@ -99,16 +100,29 @@ Kapatmak: `NOVA_RELEASE=off` (yalnız sürüm hazırlığı), `NOVA_DOCSYNC=off`
 ## PR şablonu ve sürüm notu
 [[.github/pull_request_template|PR şablonu]] birleşince CI'ın otomatik patch sürüm ve release ürettiğini hatırlatır (`feat!:` ya da BREAKING ise major); sürüm notu yine `npm run changelog:add` ile yazılır.
 
+## Beta kanalı (23.12.2026)
+Ayarlar → Güncelleme kanalı → Beta seçenlere `vX.Y.Z-beta.N` ön sürümleri ulaşır. **Kararlı hat bu etiketleri bilmez**: `SEMVER_TAG` yalnız `vX.Y.Z` eşler; `BETA_TAG` ayrıdır. Kod: `scripts/release.mjs` (`betaPlan`, `applyBetaPrepare`, `--channel beta`). Test: `release-beta.test.cjs`.
+- **Sürüm numarası:** taban `X.Y.Z` = kararlı planın hesapladığı sonraki sürüm (ya da `--base`, son kararlı etiketten büyük olmalı); `N` = o taban için mevcut en yüksek beta etiketi + 1. Madde yoksa beta çıkmaz.
+- **`prepare --channel beta` yalnız** `package.json` + lock ve `release-notes/vX.Y.Z-beta.N.md` yazar. `CHANGELOG.md`, `changelog.d/` parçaları (kararlı sürüme kalır), `VERSIONS.md`, `CLAUDE.md`/`AGENT.md`/`README`/`SECURITY` sürüm blokları (kararlı "güncel sürüm") **değişmez**. `--dry-run` (kararlı ve beta) hiçbir dosya yazmaz.
+- **Kararlı akış korunur:** "son kararlı etiket", MINOR/PATCH hesabı, `history`, `dep-changelog` (`git describe --exclude "v*-*"`), `backfill-desktop` beta etiketlerini görmez. `package.json` betadayken kararlı plan "bekleyen sürüm" saymaz; kararlı `prepare` sürümü yeniden kararlı numaraya yazar. `top-docs` ön sürümde README/SECURITY'de kararlı sürümü (VERSIONS.md ilk satırı) gösterir. `check-version` ön sürümü kararlı etiketle karşılaştırmaz, yalnız `release-notes` ister.
+- **Etiket kapısı:** `release.mjs tag` (kararlı; `ci-cd.yml` `version` işi ve `release-finalize.yml` bunu çağırır) `package.json` ön sürümse `release=false` verir; main'e yanlışlıkla beta sürümü girse bile "kararlı" yayına dönmez. Beta etiketi yalnız `tag --channel beta` ile ve yalnız `X.Y.Z-beta.N` biçimine atılır.
+- **Akış:** (1) `beta/<ad>` dalı aç (main'de package.json hep kararlı kalır). (2) `node scripts/release.mjs prepare --channel beta`, commit + push. (3) Actions → *Beta (ön sürüm) etiketle ve yayınla* (`release-beta.yml`, yalnız elle, o dalda): varsayılan `dry_run=true` kararı yazar; `false` ise açıklamalı `vX.Y.Z-beta.N` etiketini dalın ucuna atar ve `ci-cd.yml`'i `release_tag` ile o dalda tetikler. `main`'de reddedilir. (4) Dalı main'e **birleştirme**; kararlı sürüm normal hatla (`auto-release`) çıkar, beta dalı silinir.
+- **GitHub Release:** `ci-cd.yml` `release-desktop` etiketi `-` içeren sürümü `prerelease: true` ve `make_latest: false` ile çıkarır; `/releases/latest` ve kararlı kullanıcılar etkilenmez. Paketleme/yükleme `release/beta*.yml` dosyalarını da kapsar.
+- **electron-updater doğrulaması (kurulu sürüm kaynağı, `GitHubProvider.js`):** electron-builder ön sürüm numarasından kanal adını türetir (`1.36.0-beta.1` → `beta.yml`, `beta-mac.yml`, `beta-linux.yml`; kararlı `latest*.yml`). Uygulama `allowPrerelease=true` iken Atom akışındaki en yeni Release'i seçer, etiketin ön ek kanalına (`beta`) bakıp `beta.yml`'i okur; kararlı etiket seçilirse `latest.yml`. Beta kullanıcısı (kurulu sürüm `-beta.N`) hem betaya hem sonraki kararlıya geçer, `alpha`'ya geçmez. Kararlı kullanıcıda `allowPrerelease=false` olduğundan `latest` etiketi kullanılır, beta görünmez. Elle doğrulama (canlıda): beta Release'te `beta.yml` var mı, pre-release işareti var mı, `/releases/latest` hâlâ kararlıyı gösteriyor mu.
+- **Geri alma:** yanlış beta etiketi atıldıysa etiketi silme; Release'i GitHub'da taslağa/silmeye çek ve yeni `beta.N+1` çıkar (kararlı etiketlere `--force` yasağı geçerli). Hazırlanmış ama etiketlenmemiş beta için `package.json`/lock'u önceki commit'ten al, `release-notes/vX.Y.Z-beta.N.md`'yi sil.
+- **KVKK:** yeni veri yok. Güncelleme denetiminde yine yalnız IP ve sürüm github.com'a gider (bkz. [[updates]]); beta kanalı seçimi kullanıcı ayarıdır, sunucuya yazılmaz.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[CHANGELOG]] · [[release]] · [[ci-cd]]
 - **Yazar:** [[CHANGELOG]] · [[VERSIONS]] · [[DECISIONS]] · [[AGENT]]
 - **İlgili notlar:** [[SKILL|nova-release becerisi]]
-- **Denetleyen testler:** `release.test.cjs`, `changelog-fragments.test.cjs`
+- **Denetleyen testler:** `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs`
 - **İzlediği kod:** `scripts/release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[release]] (kod ×1, test ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Depo About ve etiketleri (kurucu isteği)|06.12.2026 — Depo About ve etiketleri (kurucu isteği)]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]] · [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]] · [[karar-2026-11#27.11.2026 — Sürüm düzeyi küçük = patch, büyük toplu = minor|27.11.2026 — Sürüm düzeyi: küçük = patch, büyük toplu =…]]
+- **Komşu aksiyonlar:** [[release]] (kod ×1, test ×2)
+- **Açık işler:** [[20261223-150835-beta-kanali-279f|23.12.2026 · beta-kanali]]: ilk beta yayını (beta/ dalı, dry_run=false) kurucu onayı bekliyor; softprops make_latest …
+- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Beta (ön sürüm) kanalı `vX.Y.Z-beta.N` ayrı hat, kararlı hat bozulmaz|23.12.2026 — Beta (ön sürüm) kanalı: `vX.Y.Z-beta.N` ay…]] · [[karar-2026-12#06.12.2026 — Depo About ve etiketleri (kurucu isteği)|06.12.2026 — Depo About ve etiketleri (kurucu isteği)]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]] · [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]]
 - **Son sürümler (tahmini):** [[v1.33.0]] · [[v1.9.2]] · [[v1.9.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

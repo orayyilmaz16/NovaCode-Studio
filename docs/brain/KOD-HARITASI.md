@@ -75,7 +75,7 @@ type: harita
 | `scripts/pre-push.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/project-sync.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
 | `scripts/release-verify.mjs` | [[docs/brain/actions/audit|audit]] | `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
-| `scripts/release.mjs` | [[release]] · [[versioning]] | `release.test.cjs`, `changelog-fragments.test.cjs` |
+| `scripts/release.mjs` | [[release]] · [[versioning]] | `release.test.cjs`, `release-beta.test.cjs`, `changelog-fragments.test.cjs` |
 | `scripts/render-bench.mjs` | [[performance]] | `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `scripts/run-tests.mjs` | [[testing]] | `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs` |
 | `scripts/ssh-live.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs` |
@@ -449,6 +449,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `pty.test.cjs` | [[terminal]] |
 | `recent-commands.test.cjs` | [[search-palette]] |
 | `recent-files.test.cjs` | [[search-palette]] |
+| `release-beta.test.cjs` | [[release]] · [[versioning]] |
 | `release-verify.test.cjs` | [[docs/brain/actions/audit|audit]] |
 | `release.test.cjs` | [[release]] · [[versioning]] |
 | `render-bench.test.cjs` | [[performance]] |

@@ -21,6 +21,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[terminal]] (1): [[DECISIONS#18.12.2026 — Panel yerleşim servisi; denetim bulguları|18.12.2026 — Panel yerleşim servisi; denetim bu…]]
 <!-- vault:topics:end -->
 
+## 23.12.2026 — Beta (ön sürüm) kanalı: `vX.Y.Z-beta.N` ayrı hat, kararlı hat bozulmaz
+Uygulamada Güncelleme kanalı (kararlı/beta) vardı ama sürüm hattı yalnız `vX.Y.Z` etiketlerini tanıdığı için beta yayınlanamıyordu. Karar: beta **ayrı kanal**. `release.mjs --channel beta` yalnız `package.json`+lock ve `release-notes/vX.Y.Z-beta.N.md` yazar; CHANGELOG parçaları, VERSIONS, CLAUDE/AGENT/README/SECURITY sürüm blokları kararlı kalır. Kararlı akış (`tag`, "son etiket", MINOR/PATCH, `history`, `dep-changelog`, `backfill-desktop`) beta etiketlerini görmez; kararlı `tag` ön sürümü etiketlemez. Beta yalnız `beta/*` dalından, elle çalışan `release-beta.yml` ile (varsayılan kuru koşu, main reddedilir) etiketlenir; `ci-cd.yml` Release'i `prerelease` + `make_latest: false` çıkarır, `beta*.yml` yüklenir. Neden: yanlış beta mantığı kararlı yayını kırabilirdi; otomatik (cron/push) beta yerine insan onaylı elle tetikleme seçildi. Sonuç: hiçbir şey yayınlanmadı/etiketlenmedi; ilk beta için kurucu onayı gerekir. Ayrıntı: [[versioning]].
+
 ## 23.12.2026 — Aksiyon notları büyüyünce tarihli bölümler `details/`e taşınır; ilişkiler `reads` ile kurulur
 Kasa sağlık skoru boyut cezası (−6) veriyordu: security-kvkk, ai-assistant, ui-design 16 KB'ı aştı. Tarihli (GG.AA.YYYY) özellik/kanal bölümleri `docs/brain/details/` altına (`parent` ön yazısıyla) taşındı: `security-ipc-kanallari`, `ai-dikte-komutlar-baglam`, `remote-ssh-ozellikler`, mevcut `*-gecmis` notları; aksiyon notu kuralları ve kısa bir özet tutar (ör. explorer "Güncel özellikler"). Komşu aksiyonlar arası bağ `reads` alanıyla kurulur (explorer↔remote-ssh↔performance↔security-kvkk↔editor-tools gibi); kasa bunları otomatik "Okur" bağına çevirir. Taşıma aracı bir bölümü bir sonraki `##` başlığına **ya da** `<!-- vault:links:start -->` işaretine kadar alır (ilk denemede işaret taşınıp bağlantı bloğu çift üretilmişti, geri alınıp düzeltildi). Sonuç: sağlık 94 → 100, hiçbir not 16 KB'a yaklaşmıyor.
 
@@ -132,13 +135,8 @@ Bkz: [[actions/explorer|explorer]] · test: `file-ops.test.cjs`
 
 Bkz: [[actions/templates|templates]] · [[actions/performance|performance]]
 
-## 18.12.2026 — IPC girdi kapısı; ölçülü optimizasyon sonuçları
-- IPC işleyicilerinde elle inceleme sonucu gerçek açık yok; ancak "işaretsiz işleyici" artık testte kapı: `scripts/ipc-reviewed.json` nedenli liste zorunlu. Palet `memo` denemesi ölçümle çürütüldü ve geri alındı; test süresinde güvenli kazanç yok (gerçek git/süreç). Ajan yazma kilidi: sahibi çalışan ajan dosyaya yazdıysa ikinci ajanın yazması reddedilir.
-
-Bkz: [[actions/security-kvkk|security-kvkk]] · [[actions/testing|testing]] · [[actions/performance|performance]] · test: `ipc-input-report.test.cjs`
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (126) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (127) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

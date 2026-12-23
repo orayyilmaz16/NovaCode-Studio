@@ -20,7 +20,10 @@ const LANGS = ["tr", "en", "de", "ru", "ar", "es", "fr", "az"];
 const read = (p) => readFileSync(p, "utf8");
 const norm = (s) => s.replace(/\r\n/g, "\n");
 const pkg = JSON.parse(read("package.json"));
-const ver = String(pkg.version || "");
+// Ön sürüm (vX.Y.Z-beta.N) package.json'da olsa bile README/SECURITY "güncel sürüm" bloğu KARARLI sürümü gösterir (beta kanalı: versioning.md)
+const rawVer = String(pkg.version || "");
+const stableFromVersions = () => { try { return /^\| v(\d+\.\d+\.\d+) \|/m.exec(norm(read("docs/brain/VERSIONS.md")))?.[1]; } catch { return undefined; } };
+const ver = /-/.test(rawVer) ? stableFromVersions() || rawVer.split("-")[0] : rawVer;
 
 // ---------- Türetilen bloklar ----------
 function repoUrl() {

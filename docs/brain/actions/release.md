@@ -4,7 +4,7 @@ purpose: Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle
 reads: [CLAUDE, AGENT, CHANGELOG, ci-cd, versioning]
 writes: [CHANGELOG, AGENT, DECISIONS]
 watches: [scripts/release.mjs]
-enforcedBy: [scripts/tests/release.test.cjs]
+enforcedBy: [scripts/tests/release.test.cjs, scripts/tests/release-beta.test.cjs]
 triggers: ["sürüm yükselt", "commitle", "push et", "release hazırla"]
 type: aksiyon
 ---
@@ -29,6 +29,9 @@ type: aksiyon
 ## Çıktı
 `CHANGELOG.md` Unreleased, [[AGENT]] **Durum** (tarihli, ≤10 satır), gerekirse [[DECISIONS]].
 
+## Beta (ön sürüm) yayını
+Kararlı hattan ayrıdır; ayrıntı ve gerekçe [[versioning]] "Beta kanalı". Özet: `beta/<ad>` dalında `node scripts/release.mjs prepare --channel beta` (önce `--dry-run`), push, sonra Actions → *Beta (ön sürüm) etiketle ve yayınla* (`release-beta.yml`, elle, varsayılan kuru koşu). Etiket `vX.Y.Z-beta.N`; Release pre-release işaretli, "latest" olmaz, `beta.yml` güncelleme dosyası yüklenir. Beta dalı main'e birleşmez. Yayından önce kurucu onayı iste.
+
 ## Eski sürümlere mac/linux
 Actions → *Eski sürümlere macOS ve Linux paketi ekle* elle çalıştırılır (etiket listesi boş = hepsi). Etiketin kendi kodunu derler, yalnız dmg/zip/AppImage/deb yükler, Windows'a dokunmaz.
 
@@ -42,9 +45,9 @@ Secret tanımsızken `CSC_LINK` boş string olarak gelir ve electron-builder (ma
 - **Yazar:** [[CHANGELOG]] · [[AGENT]] · [[DECISIONS]]
 - **İlgili notlar:** [[SKILL|nova-release becerisi]]
 - **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
-- **Denetleyen testler:** `release.test.cjs`
+- **Denetleyen testler:** `release.test.cjs`, `release-beta.test.cjs`
 - **İzlediği kod:** `scripts/release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[versioning]] (kod ×1, test ×1)
+- **Komşu aksiyonlar:** [[versioning]] (kod ×1, test ×2)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]] · [[karar-2026-11#27.11.2026 — Bütçe, paket bölme, auto-release idempotansı, senkron metriği izleyiciye bağlandı|27.11.2026 — Bütçe, paket bölme, auto-release idempotan…]]
 - **Son sürümler (tahmini):** [[v1.33.2]] · [[v1.33.0]] · [[v1.9.1]]
 - **Harita:** [[MAP]]
