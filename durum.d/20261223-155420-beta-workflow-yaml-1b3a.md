@@ -1,0 +1,1 @@
+- 23.12.2026: release-beta.yml 'run: echo "..: .."' satırı geçersiz YAML idi (GitHub dosyayı reddetti); blok biçimine alındı, release-beta.test tüm iş akışlarını denetler. İlk beta v1.36.0-beta.1 bu yüzden etiket + ci-cd dispatch ile elle çıkarıldı. Açık: yok. <!-- alan: versioning -->

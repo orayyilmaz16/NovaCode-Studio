@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 23.12.2026: release-beta.yml 'run: echo "..: .."' satırı geçersiz YAML idi (GitHub dosyayı reddetti); blok biçimine alındı, release-beta.test tüm iş akışlarını denetler. İlk beta v1.36.0-beta.1 bu yüzden etiket + ci-cd dispatch ile elle çıkarıldı. Açık: yok. <!-- alan: versioning -->
 - 23.12.2026: i18n dil başına parçalandı: Vite eklentisi (scripts/vite-i18n-split.mjs) sözlüklerde yalnız tr bırakır, diğer 7 dil sanal parçalardan tembel gelir; initUiLang ilk çizimden önce etkin dili indirir, setUiLang yeni dilde yeniden çizim tetikler. Eşdeğerlik testi i18n-split.test.cjs (19.616 değer). Gerçek uygulamada/Electron'da dil değiştirme denenmedi. Açık: yok. <!-- alan: i18n -->
 - 23.12.2026: Kod çalıştıran eklenti API'si için tehdit modeli ve tasarım notu yazıldı (details/eklenti-api-tasarimi), saf politika katmanı src/services/extSandboxPolicy.ts + ext-sandbox.test.cjs eklendi; çalıştırma ortamı yok. Açık: nova-ext: protokolü + sandbox iframe + Worker uygulaması gerçek Electron'da doğrulanmalı (fetch/import/parent/top/while(true) denemeleri), ayar extSandbox varsayılan kapalı, 8 dil onay metinleri ve frame-src için dar CSP kararı kurucu onayı. <!-- alan: extensions -->
 - 23.12.2026: Beta (ön sürüm) kanalı sürüm hattı kuruldu: release.mjs --channel beta (yalnız package.json+lock ve release-notes yazar, parçaları/VERSIONS'ı tüketmez), kararlı tag ön sürümü etiketlemez, release-beta.yml (elle, varsayılan kuru koşu, main reddedilir), ci-cd prerelease+make_latest false+beta*.yml, test release-beta.test.cjs. Hiçbir şey etiketlenmedi/yayınlanmadı. Açık: ilk beta yayını (beta/ dalı, dry_run=false) kurucu onayı bekliyor; softprops make_latest girdisi ilk gerçek beta Release'te doğrulanmalı. <!-- alan: versioning -->
@@ -169,5 +170,4 @@ Kurallar:
 - 23.12.2026: 5 aksiyon notu bölündü (yeni details: security-ipc-kanallari, ai-dikte-komutlar-baglam, remote-ssh-ozellikler), reads bağları eklendi, biten açık iş kapandı, DECISIONS + obsidian.md. Skor 100/100. Açık: yok. <!-- alan: obsidian -->
 - 23.12.2026: satırlarda content-visibility:auto (3000 dosya: 156→67 ms, e2e bigtree), kısayol işleyicisi shortcutHandler.ts (+test), App 2021 satır. Açık: yok (23.12.2026: gerçek pencereli sanallaştırma eklendi, bkz. performance notu). <!-- alan: performance -->
 - 23.12.2026: updateChannel (allowPrerelease yalnız beta===true) + katılımcı göstergesi (collabPeers). Açık: beta ön sürüm yayın akışı (release.mjs/ci-cd) kurucu kararı bekliyor; bu yüzden beta bugün etkisiz. <!-- alan: updates -->
-- 23.12.2026: ssh.cjs copyItem/statItem, fs:copyItem/statItem/statMany uzak yönlendirme, uzak kopya Geri al'a yazılmaz. ssh-sftp.test.cjs 9 yeni denetim. Açık: yok. <!-- alan: remote-ssh -->
 <!-- durum:end -->

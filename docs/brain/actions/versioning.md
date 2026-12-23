@@ -122,6 +122,7 @@ Ayarlar → Güncelleme kanalı → Beta seçenlere `vX.Y.Z-beta.N` ön sürüml
 - **İzlediği kod:** `scripts/release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[release]] (kod ×1, test ×2)
 - **Açık işler:** [[20261223-150835-beta-kanali-279f|23.12.2026 · beta-kanali]]: ilk beta yayını (beta/ dalı, dry_run=false) kurucu onayı bekliyor; softprops make_latest …
+- **Son devir notları:** [[20261223-155420-beta-workflow-yaml-1b3a|23.12.2026 · beta-workflow-yaml]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Beta (ön sürüm) kanalı `vX.Y.Z-beta.N` ayrı hat, kararlı hat bozulmaz|23.12.2026 — Beta (ön sürüm) kanalı: `vX.Y.Z-beta.N` ay…]] · [[karar-2026-12#06.12.2026 — Depo About ve etiketleri (kurucu isteği)|06.12.2026 — Depo About ve etiketleri (kurucu isteği)]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]] · [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]]
 - **Son sürümler (tahmini):** [[v1.33.0]] · [[v1.9.2]] · [[v1.9.1]]
 - **Harita:** [[MAP]]

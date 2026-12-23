@@ -140,6 +140,11 @@ try {
   ok(/scripts\/release\.mjs tag\n/.test(fin) && !/channel beta/.test(fin), 'release-finalize ve ci-cd version işi kararlı kanalda kalır');
   const bf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'backfill-desktop.yml'), 'utf8');
   ok(/\^v\[0-9\]\+\\\.\[0-9\]\+\\\.\[0-9\]\+\(-\[0-9\]\+\)\?\$/.test(bf), 'backfill-desktop beta etiketlerini eşlemez');
+  // YAML tuzağı: `run: echo "a: b"` (satır içi, `: ` içeren) geçersiz YAML'dır; GitHub dosyayı "workflow file issue" diye reddeder (23.12.2026, release-beta.yml)
+  for (const f of fs.readdirSync(path.join(ROOT, '.github', 'workflows')).filter((x) => /\.ya?ml$/.test(x))) {
+    const bad = fs.readFileSync(path.join(ROOT, '.github', 'workflows', f), 'utf8').split(/\r?\n/).filter((l) => /^\s+(- )?run: [^|>'"].*: /.test(l));
+    ok(bad.length === 0, `${f}: satır içi run komutunda ": " yok (blok | kullan)`, bad.join(' // '));
+  }
 } finally {
   // geçici depolar işletim sistemi temizliğine bırakılır
 }
