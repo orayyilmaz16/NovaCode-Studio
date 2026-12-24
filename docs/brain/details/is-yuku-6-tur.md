@@ -1,74 +1,75 @@
 ---
 type: ayrinti
 parent: brain-maintenance
-purpose: 6. toplu iş yükü (24.12.2026): sürümler arası biriken fikirler ve açık işler; öncelik, efor, risk ve KVKK etkisiyle
+purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, efor, risk ve KVKK etkisiyle; bakım/performans işleri sonda ayrı
 ---
-# 6. toplu iş yükü (24.12.2026)
+# 6. toplu iş yükü: yeni özellikler (24.12.2026)
 
-> Üst aksiyon: [[actions/brain-maintenance|brain-maintenance]]. Bu liste bir **iş yüküdür, yapıldı değildir**: her madde ayrı küçük dilimle (kod + test + belge + PR) alınır, bitenin yanına `[x]` ve PR numarası yazılır. Efor: S ≤ yarım gün, M ≈ 1 gün, L > 1 gün. Alt ajan kullanılmaz (kurucu kararı, 24.12.2026).
+> Üst aksiyon: [[actions/brain-maintenance|brain-maintenance]]. Bu liste bir **iş yüküdür, yapıldı değildir**: her madde ayrı küçük dilimle (kod + test + belge + PR) alınır; bitenin yanına `[x]` ve PR numarası yazılır. Efor: S ≤ yarım gün, M ≈ 1 gün, L > 1 gün. Alt ajan kullanılmaz (kurucu kararı). Her kullanıcıya görünen metin 8 dilde (tr, en, de, ru, ar, es, fr, az); arayüz sade: düz yüzey, tek vurgu, yeni gölge/renk/animasyon yok. Yeni bağımlılık önce var olan çözümle karşılaştırılır.
 
-## A. Performans ve izlenebilirlik
-- [ ] **A1 · Ayarlar'da "Performans" sayfası (M):** `perf-history.json` özetini (p50/p95, son 30 açılış) uygulama içinde çizgi grafikle göster; sıfırlama düğmesi. KVKK: yeni veri yok, yerel. 8 dil metni gerekir.
-- [ ] **A2 · Bütçe uyarısı (S):** p95 açılış, `perf-baseline.json` tavanını art arda 5 açılışta aşarsa durum çubuğunda sessiz uyarı + "Rapor" bağlantısı (yalnız yerel).
-- [ ] **A3 · Renderer uzun görev izleme (M):** `PerformanceObserver('longtask')` ile 200 ms üstü görevleri sayıp geçmişe `longtask_n` olarak yaz (ad/içerik yazılmaz).
-- [ ] **A4 · Bellek/işlem tanılaması (M):** `app.getAppMetrics()` ile süreç başına bellek/CPU anlık görüntüsü; Yardım → "Tanılama" paneli. Süreç adı hariç yol yok.
-- [ ] **A5 · Dev açılışı: paketli `dist` ile açma kipi (M):** `npm run electron:fast` (Vite yok, `dist` + izleyici). Ölçüm: dev 4,45 sn → paketli ≈0,8 sn. Eksi: HMR yok; yalnız kabuk işleri için.
-- [ ] **A6 · İlk boyama için iskelet (S):** `ready-to-show` ile `did-finish-load` arası ≈260 ms; kabuk iskeleti (düz yüzey, tek vurgu) ilk karede gösterilsin. Yeni renk/animasyon yok.
-- [ ] **A7 · Dil sunucusu ve PTY tembel başlatma ölçümü (S):** hangileri açılışta, hangileri ilk kullanımda başlıyor; `perf.measure` ile işaretle.
-- [ ] **A8 · CI'da açılış bütçesi (M):** `perf:startup` Linux/Windows yarışçısında soğuk/sıcak ayrı; geçmiş dosyasını artefakt olarak sakla (yalnız sayı).
+## 1. Editör ve gezinme
+- [ ] **F1 · Çoklu imleç/yapısal seçim genişletme (M):** `Alt+Shift+→` ile sözdizimi düğümü büyütme/küçültme (Monaco seçim aralığı sağlayıcısı); komut paleti girişi.
+- [ ] **F2 · Gezinti izi (breadcrumb) üzerinde sembol menüsü (M):** yolun her parçası tıklanınca kardeş dosya/sembol listesi.
+- [ ] **F3 · Çalışma alanı genelinde yeniden adlandırma önizlemesi (L):** LSP `rename` sonucunu dosya dosya fark olarak göster, seçerek uygula.
+- [ ] **F4 · Kod parçası: seçimi parçaya dönüştür (S):** seçili kod → `SnippetsEditor`da öntanımlı ad/önek ile yeni parça.
+- [ ] **F5 · Bölünmüş editörde kaydırma eşitleme anahtarı (S).**
+- [ ] **F6 · Oturum geri yükleme: açık sekmeler + imleç + katlamalar (M):** yalnız yerelde, çalışma alanı başına; KVKK: dosya yolu yerelde kalır.
 
-## B. Güvenlik
-- [ ] **B1 · Eklenti imzası adım 4 hazırlığı (L, ertelenmiş):** mağaza barındırma kararı gelince; şimdilik `nova-ext verify` için çevrimdışı ortak anahtar listesi sürümlemesi (S).
-- [ ] **B2 · CSP raporlama (S):** `securitypolicyviolation` olaylarını yerel çökme günlüğüne (içerik/URL kırpılmış) yaz; dev'de uyarı rozeti.
-- [ ] **B3 · `npm audit` + OSV bulgularının haftalık özeti (S):** mevcut iş akışına özet issue; susturma yok.
-- [ ] **B4 · IPC kanal envanteri testi (S):** 297 kanalın hepsinin `ipc-guard` gönderen denetimini geçtiğini otomatik doğrulayan test (yeni kanal denetimsiz eklenemesin).
-- [ ] **B5 · Sır tarama ön-commit kancası (S):** `auto-commit` zaten gizli dosya atlıyor; içerik taraması (gitleaks kuralları) yerelde de çalışsın.
+## 2. Git ve işbirliği
+- [ ] **F7 · Etkileşimli rebase arayüzü (L):** commit sırala/birleştir/düzenle (squash/fixup/reword); işlem öncesi yedek dal adı gösterilir, çakışmada çözücüye geçer. Geri alınması zor: onay + `reflog` ipucu.
+- [ ] **F8 · Pull request paneli (L):** açık PR listesi, durum kontrolleri, yorum okuma (GitHub oturumu varsa; belirteç yapıştırılmaz).
+- [ ] **F9 · Commit mesajı kalite denetimi (S):** Conventional Commits uyarısı, 72 karakter satır sınırı (yerel, ağ yok).
+- [ ] **F10 · Çalışma ağacı (worktree) yöneticisi (M):** liste/aç/kaldır; kaldırma onaylı.
+- [ ] **F11 · Canlı işbirliğinde imleç sohbeti/yorum (L):** satır yorumu (yalnız aynı oda katılımcıları); **varlık odası KVKK kararına bağlı**.
 
-## C. Git ve düzenleyici
-- [ ] **C1 · Git geçmişi 10.000+ commit ölçümü (M, açık iş):** sanallaştırma + bisect listesinin tamamını seçtirme (şu an ilk 300).
-- [ ] **C2 · Çakışma çözücü: 3 yollu görünüm (L):** taban/bizim/onların yan yana + sonuç.
-- [ ] **C3 · Satır geri alma onayı: AgentCommitBar ve BranchPicker `window.confirm` kalıntıları (S, açık iş).**
-- [ ] **C4 · Windows'ta yürütme biti POSIX yolu denemesi (S, açık iş):** WSL/Git Bash ile gerçek deneme notu.
-- [ ] **C5 · Çalışma ağacı (worktree) gezgini (M):** `git worktree list` panelden aç/kaldır; kaldırma onaylı.
-- [ ] **C6 · Blame satır içi ipucu hızlandırma (S):** büyük dosyada tembel yükleme + önbellek.
+## 3. Yapay zekâ
+- [ ] **F12 · Proje hafızası dosyası (M):** `NOVA.md` benzeri çalışma alanı notu ajan bağlamına otomatik girer; hangi dosyanın gönderildiği başlıkta görünür (KVKK: kullanıcı içeriği 3. partiye gider, önizleme + onay).
+- [ ] **F13 · Ajan planı onay ekranı (M):** çok adımlı değişikliklerde önce plan, adım adım onay/atlama.
+- [ ] **F14 · Test üretme eylemi (M):** seçili fonksiyon → ilgili test dosyasına taslak; çalıştır, kırmızıysa ajana geri bildir.
+- [ ] **F15 · Yerel model için bağlam penceresi göstergesi + otomatik kısaltma (S).**
+- [ ] **F16 · Sohbet oturumunu Markdown dışa aktarma (S):** sırlar mevcut `secrets` kurallarıyla maskeli.
+- [ ] **F17 · Sağlayıcı başına token/maliyet sayacı (M):** yalnız sayı, yerelde; istem içeriği saklanmaz.
 
-## D. Görüntüleyiciler
-- [ ] **D1 · Akışlı JSON'da arama ve JSONPath (L, açık iş).**
-- [ ] **D2 · "Kim nerede" rozeti: ikinci katılımcıyla gerçek deneme (S, açık iş);** varlık odası genişletmesi **KVKK kararı bekliyor** (kurucu).
-- [ ] **D3 · Parquet/Arrow önizleme (L):** yalnız okuma, salt şema + ilk N satır; yeni bağımlılık gerekçesi gerekir (önce var olan çözüm aranır).
-- [ ] **D4 · PDF ve Markdown içindeki görsellerde sürükle-bırak yapıştırma (M).**
+## 4. Terminal ve çalıştırma
+- [ ] **F18 · Görev (task) çalıştırıcı: `package.json`/Makefile/just betiklerini listele ve çalıştır (M).**
+- [ ] **F19 · Terminal oturumu kaydet/yeniden oynat (M):** yalnız yerel, kullanıcı başlatırsa; sır içeren satırlar maskeli.
+- [ ] **F20 · Çoklu komut blokları: OSC 133 bloklarını kopyala/paylaş/yeniden çalıştır (M).**
+- [ ] **F21 · Port yönlendirme: bulunan yerel portu tek tıkla tünele/önizlemeye aç (S).**
 
-## E. Eklentiler
-- [ ] **E1 · `workspace.search` regex ve dosya adı araması (M, açık iş):** ReDoS bütçesi aynen.
-- [ ] **E2 · Eklenti eşik ayarı için sert bellek sınırı (M, açık iş):** işlem başına `--max-old-space-size`; ölçüm sonradan yakalamak yerine önce keser.
-- [ ] **E3 · Eklenti şablonları (`nova-ext init --template`) (S):** komut, panel, durum çubuğu örnekleri; 8 dil README.
-- [ ] **E4 · Eklenti sağlık panosu (M):** hata sayısı, son çalışma süresi, izin özeti (yerel).
+## 5. Görüntüleyiciler ve veri
+- [ ] **F22 · Akışlı JSON'da arama ve JSONPath (L).**
+- [ ] **F23 · Parquet/Arrow salt okunur önizleme (L):** şema + ilk N satır; yeni bağımlılık gerekçesi gerekir.
+- [ ] **F24 · SQLite'ta sorgu geçmişi ve sonucu CSV/JSON dışa aktarma (S).**
+- [ ] **F25 · OpenAPI/Swagger önizleme + `.http` isteği üretme (M).**
+- [ ] **F26 · Mermaid/PlantUML diyagram dışa aktarma (SVG/PNG) (S).**
 
-## F. Yapay zekâ
-- [ ] **F1 · Sağlayıcı başına maliyet/token sayacı (M):** yalnız sayı, yerelde; ayarlardan sıfırlanır. KVKK: istem içeriği saklanmaz.
-- [ ] **F2 · Ajanlar penceresinde "hatayı yapay zekâya sor" uçtan uca deneme (S, açık iş).**
-- [ ] **F3 · Yerel model (Ollama) için bağlam penceresi göstergesi (S).**
-- [ ] **F4 · Ajan oturumu dışa aktarma (M):** Markdown; sırlar maskeli (mevcut `secrets` kuralları).
+## 6. Eklentiler
+- [ ] **F27 · `workspace.search` regex + dosya adı araması (M):** ReDoS bütçesi aynen.
+- [ ] **F28 · Eklenti şablonları: `nova-ext init --template` (S).**
+- [ ] **F29 · Eklenti sağlık panosu: hata sayısı, çalışma süresi, izin özeti (M, yerel).**
+- [ ] **F30 · Eklenti imzası: yerel TOFU arayüzü iyileştirmeleri ve `nova-ext verify` (S).**
 
-## G. Erişilebilirlik ve arayüz
-- [ ] **G1 · NVDA/Narrator/Yüksek Karşıtlık elle tur (S, elle, kurucu cihazı):** `docs/brain/details/elle-test-rehberi.md` adımlarıyla.
-- [ ] **G2 · ConfirmHost'u Ajanlar penceresi köküne bağlama (S, açık iş).**
-- [ ] **G3 · Kontrast/token görsel kararı (S, kurucu kararı).**
-- [ ] **G4 · Klavye yolları taraması (M):** `a11y:audit` ile her panelde Tab sırası + Esc dönüşü.
+## 7. Kişiselleştirme ve erişilebilirlik
+- [ ] **F31 · Klavye kısayolu ön ayarları: VS Code / JetBrains / Vim (M).**
+- [ ] **F32 · Odak (zen) kipi + yazı akışı kipi (S):** kenar çubukları gizli, ayarlanabilir sütun genişliği.
+- [ ] **F33 · Ses/ekran okuyucu duyuruları: kayıt, derleme, test sonucu (S).**
+- [ ] **F34 · Tema gerçek zamanlı düzenleyici: renk jetonlarını tek tek ayarla ve dışa aktar (M).**
 
-## H. Platform ve dağıtım
-- [ ] **H1 · zsh/macOS kabuğu denemesi (S, açık iş):** bu makinede denenemiyor; macOS CI koşusunda `e2e` alt kümesi.
-- [ ] **H2 · Beta/kararlı güncellemenin gerçek istemcide denenmesi (S, elle).**
-- [ ] **H3 · Linux AppImage/deb için açılış ölçümü (S).**
-- [ ] **H4 · docker-compose kararı (kurucu) ve sunucu kurulumu belgesi (S).**
+## 8. Başlangıç ve topluluk
+- [ ] **F35 · Etkileşimli ilk açılış turu (S):** 5 adım; atlanabilir, tekrar açılabilir.
+- [ ] **F36 · Proje şablonu mağazası: topluluk şablonlarını içe aktar (L):** imza/doğrulama kararı gerekir; **barındırma kurucu kararı**.
+- [ ] **F37 · Yenilikler sayfasında "denemek için tıkla" kısayolları (S).**
+
+## Önerilen sıra
+1. **Hızlı kazanımlar (S):** F4, F9, F15, F16, F21, F24, F26, F28, F32, F35.
+2. **Orta (M):** F1, F2, F6, F10, F12, F13, F14, F17, F18, F20, F25, F27, F31, F34.
+3. **Büyük (L) / karar bağlı:** F3, F7, F8, F11, F22, F23, F36.
+
+## Sonda: bakım ve performans işleri (özellik değil, kısa not)
+Performans/izlenebilirlik (Ayarlar'da açılış grafiği, uzun görev sayacı), güvenlik (CSP raporlama, IPC kanal envanteri testi) ve açık işler (git 10.000+ commit ölçümü, yürütme biti, `window.confirm` kalıntıları, ConfirmHost Ajanlar penceresi, kim-nerede ikinci katılımcı denemesi) bu listeden bağımsız izlenir: son devir notları ve [[performance]].
 
 ## Kurucu kararı/izni bekleyenler (kod değil)
 31 yerel `worktree-*` dalını silme izni · analitik ENDPOINT alan adı · varlık odası KVKK kararı · eklenti mağazası barındırma (imza notundaki 7 karar) · kontrast/token görsel kararı · gerçek GitHub girişi denemesi · ssh-agent sınaması.
-
-## Önerilen sıra
-1. **Hızlı kazanımlar (S):** A2, A6, B4, C3, G2, E3, H3.
-2. **Orta (M):** A1, A3, A5, C1, E1, E2, F1.
-3. **Büyük/karar bağlı (L):** C2, D1, D3, B1.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)

@@ -156,7 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
-- 24.12.2026: 6. toplu iş yükü listelendi: docs/brain/details/is-yuku-6-tur.md (A performans/izlenebilirlik, B güvenlik, C git/editör, D görüntüleyici, E eklenti, F yapay zekâ, G erişilebilirlik, H platform; hızlı kazanımlar ilk). Açık: 6. iş yükü maddeleri (is-yuku-6-tur) sırayla alınacak, kurucu kararı bekleyenler listenin sonunda. <!-- alan: brain-maintenance -->
+- 24.12.2026: 6. toplu iş yükü (YENİ ÖZELLİKLER) listelendi: docs/brain/details/is-yuku-6-tur.md (37 madde: editör, git/işbirliği, yapay zekâ, terminal, görüntüleyici, eklenti, kişiselleştirme, başlangıç; hızlı kazanımlar ilk). Açık: 6. iş yükü özellikleri sırayla alınacak, kurucu kararı bekleyenler listenin sonunda. <!-- alan: brain-maintenance -->
 - 24.12.2026: Açılış geçmişi (perf-history.json, son 30, yerel ms) + perf:report + NOVA_PERF require/kaynak izleme; dev açılışında Tailwind taraması src'ye sınırlandı (−%12). Not: paketli uygulamada geçmiş birkaç gün birikince p95 incelenmeli; dev'de Vite ilk dönüştürme dalgası (style.css ≈1,9 sn) hâlâ en yavaş kaynak. Açık: yok. <!-- alan: performance -->
 - 24.12.2026: Git geçmişi: arama/süzgeç (git:log opts), 300+ sanallaştırma (HISTORY_MAX 20.000), iki sürüm farkı (diffFile ref2), stash paneli + stashRename, bisect rehberi (git:bisect*). Gerçek Electron'da E2E_ONLY=git2 ile denendi. Açık: 10.000+ gerçek depoda ölçüm yok; bisect listesi yalnız yüklü ilk 300 commit'i seçtirir. <!-- alan: git-github -->
 - 24.12.2026: a11y:audit açık tema + Git/Eklentiler/MCP/terminal/SSH/Bağlantılar ekranları, yeni kurallar; E2E_ONLY=support gerçek Electron'da Sorun bildir ve Yenilikler rozetini doğruladı (hata çıkmadı). Açık: yok. <!-- alan: qa-automation --> <!-- alan: qa-automation -->

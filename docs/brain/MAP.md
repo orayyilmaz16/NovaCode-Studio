@@ -27,7 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
-- [[20261224-163553-is-yuku-6-tur-ae3c|24.12.2026 · is-yuku-6-tur]]: 6. iş yükü maddeleri (is-yuku-6-tur) sırayla alınacak, kurucu kararı bekleyenler listenin sonunda. → [[brain-maintenance]]
+- [[20261224-163553-is-yuku-6-tur-ae3c|24.12.2026 · is-yuku-6-tur]]: 6. iş yükü özellikleri sırayla alınacak, kurucu kararı bekleyenler listenin sonunda. → [[brain-maintenance]]
 - [[20261224-093104-git-arama-stash-bisect-8f23|24.12.2026 · git-arama-stash-bisect]]: 10.000+ gerçek depoda ölçüm yok; bisect listesi yalnız yüklü ilk 300 commit'i seçtirir. → [[git-github]]
 - [[20261224-092841-agent-window-terminal-yz-sor-1228|24.12.2026 · agent-window-terminal-yz-sor]]: gerçek Ajanlar penceresinde (ikinci Electron penceresi) uçtan uca denenmedi; kablolama ve mantık testlidir. zsh/macOS kabuğu bu makinede denenemedi. → [[terminal]]
 - [[20261224-092840-onay-kopru-roving-kontrast-d6d4|24.12.2026 · onay-kopru-roving-kontrast]]: ConfirmHost yalnız ana pencerede (HelpLayer); Ajanlar penceresi kökünde servis onayı çağıracak yeni kod eklenirse orada da bağlanmalı (işleyici yoksa onay verilmez); ok tuşlu seçenek gruplarının her biri gerçek Electr… → [[ui-design]]
