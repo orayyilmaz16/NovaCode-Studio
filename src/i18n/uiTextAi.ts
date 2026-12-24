@@ -800,6 +800,9 @@ export const AI_TEXT = {
   setDesc_agentWinButton: {
     tr: "Klasör açık değilken düğme zaten görünmez. Gizliyken pencere komut paletinden açılır.", en: "The button is already hidden while no folder is open. When hidden, open the window from the command palette.", de: "Ohne geöffneten Ordner ist die Schaltfläche ohnehin ausgeblendet. Ausgeblendet öffnest du das Fenster über die Befehlspalette.", ru: "Без открытой папки кнопка и так скрыта. Когда она скрыта, открывайте окно через палитру команд.", ar: "يكون الزر مخفياً أصلاً عند عدم فتح مجلد. عند الإخفاء افتح النافذة من لوحة الأوامر.", es: "Sin carpeta abierta el botón ya se oculta. Oculto, abre la ventana desde la paleta de comandos.", fr: "Sans dossier ouvert, le bouton est déjà masqué. Masqué, ouvrez la fenêtre depuis la palette de commandes.", az: "Qovluq açıq olmayanda düymə onsuz da görünmür. Gizlidirsə pəncərəni komanda panelindən aç.",
   },
+  aiUsageTotal: {
+    tr: "Oturum toplamı: {in} giriş / {out} çıkış token", en: "Session total: {in} in / {out} out tokens", de: "Sitzung gesamt: {in} Eingabe- / {out} Ausgabe-Token", ru: "Всего за сессию: {in} вх. / {out} исх. токенов", ar: "إجمالي الجلسة: {in} رمز إدخال / {out} رمز إخراج", es: "Total de la sesión: {in} de entrada / {out} de salida (tokens)", fr: "Total de la session : {in} en entrée / {out} en sortie (jetons)", az: "Sessiya cəmi: {in} giriş / {out} çıxış token",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

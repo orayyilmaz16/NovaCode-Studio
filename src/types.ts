@@ -265,6 +265,8 @@ export interface GitCompareResult {
   filesTruncated?: boolean;
 }
 
+/** Git çalışma ağacı (worktree) satırı; ilk kayıt ana ağaçtır. */
+export interface GitWorktree { path: string; head: string; branch: string; detached: boolean; bare: boolean; locked: boolean; prunable: boolean; isMain: boolean }
 export interface GitStash {
   index: number;
   message: string;
@@ -930,6 +932,9 @@ export interface ElectronBridge {
   gitDeleteTag: (repoPath: string, name: string) => Promise<GitResult>;
   gitPushTag: (repoPath: string, name: string) => Promise<GitResult>;
   gitStashList: (repoPath: string) => Promise<{ success: boolean; stashes: GitStash[] }>;
+  gitWorktreeList: (repoPath: string) => Promise<{ success: boolean; worktrees: GitWorktree[] }>;
+  gitWorktreeAdd: (repoPath: string, dir: string, branch: string, create: boolean) => Promise<GitResult>;
+  gitWorktreeRemove: (repoPath: string, dir: string) => Promise<GitResult>;
   gitStashFiles: (repoPath: string, index: number) => Promise<{ success: boolean; stderr?: string; files?: Array<{ status: string; path: string }> }>;
   /** Salt okunur dal karşılaştırma: head'de olup base'de olmayan commit'ler ve ortak atadan beri değişen dosyalar. Hatalar: invalid-ref, compare-failed. */
   gitCompare: (repoPath: string, base: string, head: string) => Promise<GitCompareResult>;

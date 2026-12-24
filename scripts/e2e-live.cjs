@@ -2466,6 +2466,25 @@ async function gitHistoryE2E() {
     await jsClick('[role=alertdialog] button', 'Sil'); await sleep(1500);
     ok(g('stash', 'list').trim() === '', 'onayla: stash silindi');
 
+    // --- Çalışma ağaçları (arayüz) ---
+    await app.ev(`[...document.querySelectorAll('button[aria-expanded]')].find((b) => /Çalışma ağaçları/i.test(b.innerText) && b.getAttribute('aria-expanded') === 'false')?.click(); true`); await sleep(900);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[data-git-worktrees]')`), 6000), 'çalışma ağaçları bölümü görünür');
+    ok(await bodyHas(/Ek çalışma ağacı yok/), 'başlangıçta ek çalışma ağacı yok');
+    const wtDir = path.join(path.dirname(wsDir), path.basename(wsDir) + '-e2e-wt');
+    ok(await setInput('Dal adı', 'feat/wt-e2e'), 'dal adı yazıldı');
+    ok(await app.ev(`document.querySelector('input[aria-label="Klasör (tam yol)"]').value.endsWith('-feat-wt-e2e')`), 'klasör önerisi dal adından üretildi');
+    ok(await setInput('Klasör (tam yol)', wtDir), 'klasör yolu yazıldı');
+    ok(await jsClick('button[type=submit]', 'Ekle'), 'Ekle tıklandı');
+    ok(await waitFor(async () => fs.existsSync(path.join(wtDir, 'f.txt')) && /feat\/wt-e2e/.test(g('worktree', 'list')), 10000), 'gerçek depoda çalışma ağacı oluştu', g('worktree', 'list'));
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('[data-git-worktrees] [title]')].some((e) => e.innerText.includes('feat/wt-e2e'))`), 6000), 'yeni ağaç listede görünür');
+    ok(await waitFor(() => jsClick('button[aria-label^="Kaldır:"]:not([disabled])'), 6000), 'kaldır tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=alertdialog]')`), 4000), 'kaldırma için uygulama içi onay açıldı');
+    await jsClick('[role=alertdialog] button', 'Vazgeç'); await sleep(600);
+    ok(fs.existsSync(wtDir), 'vazgeç: klasör silinmedi');
+    await waitFor(() => jsClick('button[aria-label^="Kaldır:"]:not([disabled])'), 6000); await sleep(600);
+    await jsClick('[role=alertdialog] button', 'Kaldır'); await sleep(2000);
+    ok(!fs.existsSync(wtDir) && !/wt-e2e/.test(g('worktree', 'list')), 'onayla: çalışma ağacı kaldırıldı (gerçek depo)');
+
     // --- Bisect (arayüz) ---
     await app.ev(`[...document.querySelectorAll('button[aria-expanded]')].find((b) => /Hata avı/i.test(b.innerText) && b.getAttribute('aria-expanded') === 'false')?.click(); true`); await sleep(900);
     ok(await bodyHas(/Hata avı/), 'bisect bölümü görünür');

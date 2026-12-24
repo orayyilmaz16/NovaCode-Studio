@@ -53,6 +53,9 @@ Arama sekmesinin AI modu `electron/ai/ai-search.cjs` ile doğal dil sorgusunu ar
 ## Dışa aktarmada sır maskeleme (24.12.2026)
 Sohbet Markdown dışa aktarma (`sessionToMarkdown`) çıkan metni `maskSecrets` (`src/services/secretMask.ts`) ile süzer: bilinen belirteç biçimleri (OpenAI/Anthropic `sk-`, GitHub, AWS, Slack, JWT, Bearer), özel anahtar blokları ve `api_key/secret/token/password = değer` atamaları `«gizli»` olur. Muhafazakâr: kısa/boş değerler ve düz yazı değişmez; iki kez maskeleme sayıyı artırmaz. **KVKK/güvenlik:** dosya kullanıcının indirdiği yerel dosyadır, ağa gitmez; maskeleme sızıntıyı azaltır, kusursuzluk garantisi vermez. Test: `secret-mask.test.cjs` (sahte değerler çalışma anında üretilir).
 
+## Oturum token toplamı (24.12.2026)
+Giriş kutusunun üstünde, oturumda en az bir iletide kullanım verisi varsa tek satırlık **"Oturum toplamı: X giriş / Y çıkış token"** çıkar (`chatUsage.ts`: `sessionUsage` + `compactCount`, dil bağımsız `1.2k`/`12k`/`1.3M`). Veri yeni toplanmaz: her iletinin zaten kayıtlı `usage` sayıları toplanır; ileti içeriği okunmaz (testle kilitli). Geçersiz değerler (negatif, NaN, metin, sonsuz) 0 sayılır. Sağlayıcı bazlı toplam ve maliyet (fiyat bilgisi gerekir) kapsam dışı. KVKK: yeni veri/aktarım yok. Test: `chat-usage.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

@@ -34,6 +34,7 @@ import { isSecretFileName } from '../services/aiContext';
 import { accentStyle, useChatPrefs } from '../services/chatPrefs';
 import { ChipSlider } from './ChipSlider';
 import { ComposerPicker, useComposerItems } from './ComposerPicker';
+import { compactCount, sessionUsage } from '../services/chatUsage';
 import { applyPick, buildPickGroups, detectTrigger, flattenGroups, mentionHint, type PickItem } from '../services/composerPicker';
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
 import { ModelMenu } from './ModelMenu';
@@ -225,6 +226,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   });
   const [activeId, setActiveId] = useState<string>(() => [...sessions].filter((s) => s.mode === defMode).sort((a, b) => b.updatedAt - a.updatedAt)[0]?.id ?? sessions[0]?.id);
   const session = sessions.find((s) => s.id === activeId) ?? sessions[0];
+  const usageTotal = useMemo(() => sessionUsage(session?.messages), [session?.messages]); // oturum token toplamı (yalnız sayı)
   const mode = session?.mode ?? 'ask';
   const isAgent = mode === 'agent';
   const insightRef = useRef<{ on: boolean; lang: string }>({ on: true, lang: 'tr' });
@@ -945,6 +947,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             ))}
           </ChipSlider>
         )}
+        {usageTotal.n > 0 && <div data-ai-usage-total className="px-1 pb-1 text-[10px] text-zinc-500 tabular-nums">{t('aiUsageTotal').replace('{in}', compactCount(usageTotal.in)).replace('{out}', compactCount(usageTotal.out))}</div>}
         <div className={`relative rounded-xl border border-zinc-700/80 bg-nv-input/50 ${isAgent ? 'focus-within:border-indigo-500' : 'focus-within:border-indigo-500'}`}>
           {images.length > 0 && (
             <div className="flex gap-1.5 px-2 pt-2 flex-wrap">

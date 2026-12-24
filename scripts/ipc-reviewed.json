@@ -25,5 +25,7 @@
   "fs:createFolder": "guard() sarmalayıcısı yolu doğrular",
   "fs:deleteItem": "guard() sarmalayıcısı yolu doğrular; çalışma klasörü kökü silinemez",
   "fs:renameItem": "guard() sarmalayıcısı iki yolu da doğrular; üzerine yazılmaz",
-  "search:cancel": "String(id) ile harita araması; yoksa etkisiz"
+  "search:cancel": "String(id) ile harita araması; yoksa etkisiz",
+  "git:worktreeAdd": "24.12.2026: depo yolu guard (isValidPath); dir `wt.validNewDir` (mutlak, `..`/`.git`/NUL/uzunluk), dal `branchOk` (check-ref-format, `-` ile başlayamaz), create boolean zorunlu, dolu klasör reddedilir; yol git'e `--` sonrası verilir",
+  "git:worktreeRemove": "24.12.2026: depo yolu guard; dir yalnız `git worktree list` çıktısında bulunan yola eşleşirse (`wt.removable`) kullanılır, ana/kilitli ağaç reddedilir, --force yok, yol `--` sonrası"
 }

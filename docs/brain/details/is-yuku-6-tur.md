@@ -21,7 +21,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [ ] **F7 · Etkileşimli rebase arayüzü (L):** commit sırala/birleştir/düzenle (squash/fixup/reword); işlem öncesi yedek dal adı gösterilir, çakışmada çözücüye geçer. Geri alınması zor: onay + `reflog` ipucu.
 - [ ] **F8 · Pull request paneli (L):** açık PR listesi, durum kontrolleri, yorum okuma (GitHub oturumu varsa; belirteç yapıştırılmaz).
 - [x] **F9 · Commit mesajı kalite denetimi (S):** Conventional Commits uyarısı, 72 karakter satır sınırı (yerel, ağ yok).
-- [ ] **F10 · Çalışma ağacı (worktree) yöneticisi (M):** liste/aç/kaldır; kaldırma onaylı.
+- [x] **F10 · Çalışma ağacı (worktree) yöneticisi (M):** liste/aç/kaldır; kaldırma onaylı.
 - [ ] **F11 · Canlı işbirliğinde imleç sohbeti/yorum (L):** satır yorumu (yalnız aynı oda katılımcıları); **varlık odası KVKK kararına bağlı**.
 
 ## 3. Yapay zekâ
@@ -30,7 +30,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [ ] **F14 · Test üretme eylemi (M):** seçili fonksiyon → ilgili test dosyasına taslak; çalıştır, kırmızıysa ajana geri bildir.
 - [ ] **F15 · Yerel model için bağlam penceresi göstergesi + otomatik kısaltma (S).**
 - [x] **F16 · Sohbet Markdown dışa aktarma:** zaten vardı; eksik olan sır maskeleme eklendi (`secretMask.ts`).
-- [ ] **F17 · Sağlayıcı başına token/maliyet sayacı (M):** yalnız sayı, yerelde; istem içeriği saklanmaz.
+- [~] **F17 · Token sayacı (oturum toplamı yapıldı; sağlayıcı bazlı/maliyet bekliyor) (M):** yalnız sayı, yerelde; istem içeriği saklanmaz.
 
 ## 4. Terminal ve çalıştırma
 - [x] **F18 · Görev (task) çalıştırıcı: `package.json`/Makefile/just betiklerini listele ve çalıştır (M).**
