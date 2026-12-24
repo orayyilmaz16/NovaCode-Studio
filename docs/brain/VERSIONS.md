@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.36.0 | 24.12.2026 | minor | 73 new, 10 fix, 17 improved: Explorer | [v1.36.0](../../release-notes/v1.36.0.md) |
 | v1.35.0 | 23.12.2026 | minor | 11 new, 1 fix, 1 improved: Editor | [v1.35.0](../../release-notes/v1.35.0.md) |
 | v1.34.0 | 22.12.2026 | minor | 6 new, 1 improved: Explorer: Duplicate | [v1.34.0](../../release-notes/v1.34.0.md) |
 | v1.33.3 | 22.12.2026 | patch | 1 fix: Security | [v1.33.3](../../release-notes/v1.33.3.md) |

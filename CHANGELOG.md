@@ -6,6 +6,240 @@
 
 ### en
 
+## 1.36.0 - 24.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Gezgin:** .nova/tasks.json görevine "explorer": "file" ekleyince görev sağ tık menüsünde çıkar; komutta ${file}, ${rel}, ${dir}, ${name} kullanılır. Kabuk özel karakterli yolda görev çalışmaz.
+- **Sürüm:** Beta (ön sürüm) kanalı için yayın hattı hazır: vX.Y.Z-beta.N etiketi, ön sürüm olarak işaretlenen GitHub Release ve beta güncelleme dosyaları. Kararlı sürümler etkilenmez.
+- **Eklentiler:** Çalışma klasöründeki .nova/extensions/<ad>/ yerel eklentileri artık yalıtılmış ortamda çalışabilir (Ayarlar → Eklentiler → "Yerel eklentileri çalıştır", varsayılan kapalı). Eklenti ağa çıkamaz, dosya yazamaz; komutları komut paletinde görünür, izin verirsen etkin dosyanın metnini okuyabilir. Güvenilmeyen klasörde ve uzak (SSH) çalışma alanında çalışmaz; her eklenti için kod özetine bağlı açık onayın istenir.
+- **Aramada dosya kapsamı:** Arama panelinde dahil/hariç glob alanları (ör. src/**, *.ts; **/*.test.ts); bul-değiştir önizlemesi de aynı kapsama uyar.
+- **Dosya:satır ile hızlı aç:** Ctrl+P'ye app.tsx:42 yazınca dosya o satırda açılır.
+- **Son klasörleri yönet:** Karşılama ve boş Gezgin'de son klasörler tek tek kaldırılabilir ya da liste temizlenebilir (yalnız cihazdaki kayıt silinir).
+- **Sekme menüsü:** sekmeye sağ tık (Menü tuşu / Shift+F10) ile diğerlerini, sağdakileri, kaydedilenleri kapat, yolu kopyala, sabitle, sağa böl. Toplu kapatma sabitlenmiş ve kaydedilmemiş sekmeleri atlar.
+- **Girinti menüsü:** durum çubuğu belgenin gerçek girintisini gösterir; tıklayınca boşluk/sekme, genişlik, girintiyi çevirme ve dosyadan algılama.
+- **Satır ve metin komutları:** komut paletinde satırları sırala, yinelenenleri ve boş satırları sil, ters çevir; BÜYÜK/küçük harf, camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE.
+- **Kısayol hızlı başvurusu:** Ctrl+F1 ile tüm kısayolları (sabit tuşlar dahil) gruplu ve aranabilir gösteren pencere; Komut Paleti ve Yardım menüsünden de açılır. Karşılama ipuçları artık senin değiştirdiğin tuşları gösterir.
+- **Başlarken listesi:** Karşılama sayfasında 6 adımlık ilk kullanım rehberi (klasör, dosya, yapay zekâ, Git, terminal, kısayollar). İlerleme yalnız bu cihazda tutulur, istediğinde gizlersin.
+- **Erişilebilirlik:** Ekran okuyucu etkin sekme değişince ve kayıtta duyuru yapar; Windows Yüksek Karşıtlık ve sistemin yüksek kontrast ayarı otomatik desteklenir (odak halkası, kenarlıklar, ilerleme göstergeleri).
+- **Dal karşılaştırma:** Git panelinde iki dalı (uzak dal ve etiket de olur) karşılaştır: kaç commit önde/geride, yalnız karşılaştırılan dalda olan commit'ler ve ortak atadan beri değişen dosyalar; dosyaya tıklayınca fark açılır. Salt okunur, veri cihazdan çıkmaz.
+- **Commit türü ve şablon:** Commit kutusundaki yeni menü Conventional Commits türünü (feat, fix, docs…) mesajın başına yazar ya da değiştirir; `commit.template` ayarındaki proje şablonunu ekler. Yazdığın metin silinmez.
+- **Terminalde arama:** Terminal odaktayken Ctrl+F çıktıda arar (Enter/Shift+Enter ile gezin, büyük/küçük harf ve düzenli ifade seçenekleri, Esc kapatır). Ek bağımlılık yok, tampon yalnız bellekte okunur.
+- **SQLite:** sorgu sonucunu CSV olarak kaydet veya panoya kopyala (en çok 50.000 satır) ve bu oturumdaki sorgu geçmişi; geçmiş yalnız bellekte tutulur
+- **Defter:** hücre başına çıktıyı temizle, hücreyi çoğalt ve buradan sona kadar çalıştır
+- **Diskle karşılaştır:** sekme menüsünden ya da komut paletinden, kaydedilmemiş içeriği diskteki dosyayla yan yana karşılaştır.
+- **Yalnız değişen dosyalar:** gezgin görünüm menüsünden ağacı Git'te değişen dosyalarla sınırla.
+- **Terminal çıktısını kaydet:** terminal başlığındaki düğmeyle çıktıyı düz metin dosyası olarak dışa aktar.
+- **İstem şablonları:** sohbet başlığındaki düğmeden sık kullandığın istemleri kaydet, giriş kutusunda /ad ile çağır; {{args}}, {{selection}}, {{file}} değişkenleri, JSON dışa/içe aktarma. Yalnız bu cihazda tutulur.
+- **Ayarlar - Değiştirilenler:** yalnız varsayılandan farklı ayarları tek listede gör, aramayla daralt ve onayla toplu varsayılana döndür.
+- **Markdown önizleme:** içindekiler listesi ve editörle birlikte kaydırma (varsayılan açık, düğmeyle kapatılır).
+- **Terminali yan yana böl:** başlıktaki düğmeyle iki terminal yarı yarıya görünür. Terminal aramasında sarılmış uzun satırlar artık tek satır gibi aranır.
+- **Gezgin tür süzgeci:** filtre kutusuna ext:ts, ext:ts,tsx ya da .md yazarak dosyaları türüne göre süz; ad parçasıyla birleştirebilirsin (ext:ts auth).
+- **Sekme grupları:** açık sekmelerini adla kaydet, tek tıkla geri yükle, sil ya da tümünü unut (komut paleti → Sekme grupları). Yalnız dosya yolları bu cihazda saklanır.
+- **Arama hızlı kapsamı:** Dosya kapsamında 'Yalnız açık sekmeler' ve 'Git ile değişenler' önayarları. Git oturumu yoksa ikincisi gri kalır ve nedenini yazar.
+- **Değişen dosyalar:** 'Yalnız değişen dosyalar' görünümü artık kalıcı bir ayar (Ayarlar → Dosyalar); komut paletinde 'Sonraki/Önceki değişen dosya' komutları eklendi.
+- **Terminal komut çıktısı:** başlıktaki Komut çıktısı menüsüyle son komutun (ya da Ctrl+↑/↓ ile gittiğin komutun) çıktısını tek tıkla kopyala veya dosyaya kaydet. Kaydetme penceresini ana süreç açar; çıktıda olası parola/anahtar varsa kısa uyarı görünür.
+- **Terminal bölme düzeni:** Terminali böl menüsüyle yan yana ya da alt alta böl, bölmeye en çok 4 terminal ekle; aradaki ayırıcıyı fareyle sürükleyerek ya da ok tuşlarıyla boyutlandır (çift tık eşitler). Boyutlar bu bilgisayarda hatırlanır.
+- **Sohbet içinde arama:** Açık sohbette Ctrl+F ile mesaj ara; eşleşmeler vurgulanır, Enter/Shift+Enter ile sonraki/önceki eşleşmeye geçersin (büyük/küçük harf ve Türkçe i/ı farkı yok sayılır).
+- **Parametreli şablonlar:** İstem şablonunda {{ad:varsayılan}} yazarsan şablonu çağırdığında bu alanlar sorulur; boş bırakırsan varsayılan kullanılır. Eski şablonlar aynen çalışır.
+- **Mesajdan şablon:** Kullanıcı mesajının yanındaki düğmeyle mesajı şablon olarak kaydet. Metinde anahtar, parola ya da belirteç izi varsa uyarır ve ikinci onay ister.
+- **Şablonu klasöre yaz:** Şablonu çalışma klasörüne .nova/commands/<ad>.md olarak yazabilirsin. Yol ve ad doğrulanır, klasöre güvenmen gerekir, var olan dosyanın üzerine yalnız onayınla yazılır; gizli değer içeren şablon yazılmaz.
+- **Tema dışa/içe aktarma:** Renk temanı JSON dosyasına yaz ya da bir tema dosyası aç. İçe aktarılan tema uygulanmadan önce Ayarlar'da canlı önizlenir; renk biçimi ve kontrast denetlenir, bozuk dosya güvenle reddedilir.
+- **Yalnız değişen ayarları dışa aktar:** Hakkında sayfasından yalnız varsayılandan farklı ayarları dosyaya yaz; içe aktarınca mevcut ayarların üzerine uygulanır. Kimlik, rıza, sunucu adresi ve anahtar ayarları hiçbir zaman yazılmaz.
+- **Markdown önizleme:** Tablolar (hizalı), görev listeleri (salt okunur onay kutusu) ve kod bloklarında Kopyala düğmesi eklendi. HTML dışa aktarma temizliği korunur; onay kutuları ☑/☐ olarak yazılır.
+- **Önizlemeden editöre kaydırma:** Markdown önizlemesini kaydırınca editör de ilgili satıra gelir (eşzamanlı kaydırma açıkken). Döngü önleyici bayrak sayesinde iki taraf birbirini tetiklemez.
+- **Eklenti sağlık ölçümü:** çalışan yerel eklentinin yanıt süresi, CPU ve belleği ölçülür; yavaşlarsa ya da çok bellek kullanırsa uyarılır, aşımda durdurulur. Paletten "Eklenti durumunu göster". Her eklenti artık kendi işleminde çalışır. (Chromium sert bellek sınırı vermez: aşım ölçümle ve sonradan yakalanır.)
+- **SFTP aktarma:** uzak sunucuya dosya yükle, indir; ilerleme çubuğu ve iptal. Yerel yolu yalnız sistem penceresi verir.
+- **SSH yeniden bağlanma:** bağlantı kopunca üstel beklemeyle yeniden dener. Parola saklanmaz; ajan dışında sorulur, parmak izi değişirse hiç bağlanmaz.
+- **CSV/TSV ızgarası:** sıralama, süzme, sanal kaydırma ile salt okunur tablo görünümü.
+- **JSON ağacı:** katla/aç, arama, $.a.b[0] yol kopyalama.
+- **Görsel görüntüleyici:** png, jpg, gif, webp, svg; yakınlaştırma, boyut bilgisi, şeffaflık zemini. SVG yalnız img ile.
+- **SQLite gezinme:** sayfalama, sütun sıralama, şema (CREATE) görünümü, CSV ayırıcı seçimi, JSON olarak kopyala.
+- **Defter:** .py betiği olarak dışa aktar, hücre çalışma süresi göstergesi.
+- **Ortak düzenleme:** katılımcının imlecine git/takip et; takma ad ve renk yalnız bu cihazda.
+- **Yerel Git hesapsız çalışır:** durum, sahneleme, commit, dal, fark, geçmiş, stash ve karşılaştırma artık GitHub hesabı bağlamadan kullanılır. Yalnız gönder, çek, getir, eşzamanla ve dalı yayınla işlemleri hesap ister; panel bunu bir ipucuyla söyler.
+- **Satır satır sahneleme:** fark sekmesindeki blok çubuğunda bir bloğun satırlarını seçip yalnız onları sahneleyebilir, sahneden çıkarabilir ya da (onayla) çalışma ağacından geri alabilirsin. Boşluk seçer, oklar gezer, Ctrl+Enter uygular. Yama uygulanmadan önce git ile doğrulanır.
+- **Geçmişte daha fazla commit:** commit grafiğinin altındaki "Daha fazla yükle" düğmesi eski commit'leri 100'er 100'er ekler (salt okunur); dal ve birleştirme çizgileri sürer.
+- **Git HEAD ile karşılaştır:** gezginde dosyaya sağ tıkla, HEAD sürümüyle güncel dosyayı karşılaştır. Dosya geçmişi listesinde de seçtiğin sürümü güncel dosyayla karşılaştırabilirsin.
+- **Yeni/silinen/izlenmeyen dosyada satır seçimi:** Fark sekmesinde bu dosyaların satırlarını tek tek sahneleyebilir ya da sahneden çıkarabilirsin; gizli dosyalar sahnelenmez, geri al yoktur.
+- **Büyük dosyalar (5 MB ve üstü) artık açılıyor:** editör donmadan, salt okunur ve parça parça gösterilir (başa, önceki, sonraki, sona, yüzdeye atla); düzenleme ve kaydetme kapalı, pencerede açıkça yazar.
+- **Sekme gruplarında klasör kapsamı:** grup 'yalnız bu klasörde' görünebilir; geri yüklerken 'grup dışındaki sekmeleri kapat' seçilebilir (kaydedilmemiş sekme varsa sorulur, vazgeçersen hiçbir şey değişmez).
+- **Aramada 'Son değişenler' kapsamı:** son 5 dk, 15 dk, 1 saat, 4 saat ya da 1 günde değişen dosyalarda ara (yalnız yerel dosya zamanları okunur, 5000 dosyada durur ve söyler).
+- **CSV görüntüleyici:** sütun genişliği ayarı, ilk sütunu sabitleme ve seçili hücreyi, sütunu ya da görünen satırları (CSV olarak) panoya kopyalama.
+- **JSON görüntüleyici:** değer kopyalama (V tuşu) ve basit JSONPath süzme ($.liste[*].ad, ..anahtar, [?(@.x<5)]); sonuçlar yol ve değerle listelenir.
+- **Defter:** .ipynb dosyasını Markdown ya da HTML olarak dışa aktarma (HTML kaçışlanır ve temizlenir) ve bir hücrenin metin çıktısını ayrı dosyaya kaydetme.
+- **Görsel görüntüleyici:** sürükleyerek kaydırma, pikselden renk seçici (HEX panoya) ve JPEG EXIF özeti; fotoğrafta konum (GPS) varsa uyarı verilir ve konum varsayılan gizlidir. Her şey cihazda okunur.
+- **Ajan düzenlemelerinde satır satır kabul:** onay kartındaki 'Satırları seç' ile değişen satırları tek tek kabul/ret edebilirsin; yalnız seçtiklerin dosyaya yazılır (hiçbiri seçili değilse ret).
+- **Ollama model yöneticisi:** Ayarlar > Yapay zekâ'da yerel modelleri listele, ilerleme çubuğuyla indir, sil. Yalnız bu bilgisayardaki Ollama (127.0.0.1); indirme ve silme onayla.
+- **Çalışma alanı ayarı:** değiştirdiğin ayarları klasöre .nova/settings.json olarak yaz, klasördeki dosyayı onayla uygula. Yalnız güvenilen klasör; rıza, kimlik, sunucu, anahtar ve komut çalıştıran ayarlar hiç yazılmaz ya da uygulanmaz.
+- **Komut yöneticisi ve oturumlar arası arama:** şablon penceresinde .nova/commands komutlarını listele, düzenle, sil; sohbet listesinde arama tüm oturumlarda alıntı gösterir ve eşleşen iletiye götürür.
+- **Tema galerisi:** en çok 5 özel tema yuvası; geçerli temayı yuvaya kaydet, tek tıkla uygula, sil. İçe aktarılan tema ilk boş yuvaya gider. Temalar cihazdan çıkmaz.
+- **Markdown önizleme:** dipnotlar ([^1] + tanım) ve tablo başlığına tıklayınca sütun sıralama (sayısal sütunlar sayısal sıralanır). Kaynak dosya değişmez.
+- **SFTP klasör aktarımı ve sürükle-bırak:** Uzak sunucuya klasör yükleyebilir, uzak klasörü indirebilirsin; dosya ve klasörleri SFTP penceresine sürükleyip bırakabilirsin (göndermeden önce onay sorulur). Sembolik bağlar ve gizli dosyalar atlanır, kota (5000 dosya, 2 GB) aşılırsa hiçbir şey aktarılmaz.
+- **Kesilen aktarımı sürdürme:** Bağlantı koparsa dosya aktarımı "Kesildi" olur; bağlantı gelince Sürdür kaldığı yerden devam eder. Yalnız sunucu parmak izi aynıysa ve yarım dosya kaynakla eşleşiyorsa sürdürülür.
+- **Uzak görseller açılır:** Uzak sunucudaki PNG/JPG/GIF/WebP/SVG görselleri (16 MB'a kadar) görüntüleyicide açılır; içerik yalnız bellekte tutulur, diske yazılmaz. SVG yalnız görsel olarak gösterilir.
+- **Sorun bildir:** Yardım menüsü ve palet, sürüm, işletim sistemi ailesi ve kanalı hazır bir GitHub hata bildirimi taslağına yazar; tarayıcıda yalnız onaylayınca açılır, hiçbir şey otomatik gönderilmez, yol/kod/hesap eklenmez.
+- **Terminalde kabuk entegrasyonu (isteğe bağlı):** Ayarlar > Terminal'den açarsan komut sınırı ve çıkış kodu doğrudan kabuktan (OSC 133) gelir; başarısız komut işaretlenir, Ctrl+Yukarı/Aşağı ile komutlar arasında gezinirsin. PowerShell, bash ve zsh desteklenir; profil dosyalarına yazılmaz, varsayılan kapalıdır.
+- **Başarısız komutun çıktısını yapay zekâya sor:** çıkış kodu 0 olmayan komutta düğme çıkar. Göndermeden önce neyin ve hangi sağlayıcıya gideceğini gösteren onay penceresi açılır; olası parola/anahtar varsa ek uyarı verir. Yalnız son 200 satır gider, onay vermeden hiçbir şey gönderilmez.
+- **Bölme düzeni klasöre göre saklanır, Alt+Ok ile bölmeler arası geçiş:** terminal bölmelerin yönü ve boyutu çalışma klasörün için hatırlanır. Alt+Ok tuşları komşu terminale geçer (kabuğun kendi Alt+Ok kullanımı bozulmaz).
+- **Komut çıktısını renkli HTML kopyala:** komut bloğunu ANSI renkleriyle HTML olarak panoya kopyalar (belge, e-posta, wiki için); içerik temizlenir, yalnız panoya gider.
+
+#### Düzeltmeler
+- **Kaydedilmedi işareti:** yazdıklarını geri alıp kayıtlı içeriğe dönünce sekmedeki nokta artık kalkıyor.
+- **Girinti geri alma:** girintiyi sekmeye/boşluğa çevirip Ctrl+Z ile geri alınca girinti ayarı da eski haline dönüyor; Ctrl+S artık metni sessizce yeniden çevirmiyor.
+- **Terminal bağlantıları ve seçim:** satıra sığmayıp bölünen yol:satır bağlantıları artık Ctrl+Tık ile açılır; geniş (Çince, Japonca, emoji) karakterlerden sonra gelen bağlantı, arama sonucu ve seçim doğru yere oturur.
+- **Satır işlemi mesajı kalıcı:** "n satır uygulandı" mesajı blok listesi yenilenince artık silinmiyor.
+- **Değişen dosya gezintisi tamamlandı:** Git'in tek satıra daralttığı yeni klasörlerin içindeki dosyalar da gezintiye girer; çalışma klasörün Git deposunun alt klasörüyse yollar doğru eşleşir ve klasör dışı değişiklikler görünmez.
+- **Uzak bağlantı pencereleri düzeltildi:** Zaten bağlı bir sunucuya tıklayınca klasör görünümü boş kalıyordu; tünel penceresindeki "SSH" düğmesi ana pencerede işe yaramıyordu. İkisi de çalışıyor.
+- **Komut bloğu işaretleri:** boş Enter ya da Ctrl+C sonrası boş istem artık ayrı komut sayılmıyor; yapıştırılan çok satırlı komutun devam satırları önceki komutun çıktısına karışmıyor.
+- **Ekran okuyucu:** "Kaydedildi" duyurusu yalnız dosya gerçekten kaydedilince söyleniyor; Ctrl+Z ile kayıtlı içeriğe dönmek artık yanlış duyuru çıkarmıyor.
+- **Klavye:** komut paleti ve yeni proje penceresinde Tab artık pencere içinde dönüyor, Esc odak nerede olursa olsun kapatıyor; sekme gruplarında grup silince odak kaybolmuyor. AI yazı alanı ekran okuyucuya adıyla okunuyor.
+- **Terminal:** bölünmüş terminallerde ayırıcıyı fareyle sürüklemek, işaretçi yakalama düşse de takılmıyor.
+
+#### İyileştirmeler
+- **Performans:** gezgin 400'den çok satırda yalnız ekrandaki satırları çizer (3000 dosyalı klasörde DOM'da onlarca satır); kaydırma, Home/End ve otomatik göster çalışmaya devam eder.
+- **Performans:** Arayüz metinleri dil başına parçalandı; açılışta yalnız seçili dilin (ve yedek olarak Türkçenin) metinleri iniyor, diğer diller seçilince yükleniyor. Açılış sözlük parçası 305 kB'tan 51 kB'a (gzip 108 kB'tan 18 kB'a) düştü.
+- **Uzak sunucu:** sunucular son kullanıma göre sıralanır, son açılan klasör gösterilir ve klasör seçici orada başlar; kayıtlı sunucu kopyalanabilir
+- **Arama kapsamı her kipte:** dahil/hariç dosya süzgeci artık Akıllı/AI aramada ve uzak (SSH) çalışma alanı aramasında da çalışıyor.
+- **Eklenti kodu değişirse durur:** çalışan yerel eklentinin dosyası değişirse pencere odağa dönünce algılanır, eklenti durdurulur ve yeniden onay istenir.
+- **Eklenti dosyası değişince anında durur:** çalışan yerel eklentinin klasörü artık dar bir dosya izleyiciyle izlenir; kod değişirse eklenti hemen durur ve yeniden onay istenir (pencere odağı gerekmez).
+- **Satır sonu uyarısı:** satır sahnelemede indeks ve çalışma ağacının satır sonları (LF/CRLF) farklıysa ya da karışıksa uyarı gösterilir.
+- **Gezgin süzgecinde dışlama ve klasörler:** '-ext:map' o türü gizler, 'is:folder' yalnız klasörleri gösterir; ad parçası ve ext: ile birleşir.
+- **Değişen dosya gezintisine kısayol:** Ctrl+Alt+PageDown (sonraki) ve Ctrl+Alt+PageUp (önceki); Kısayollar düzenleyicisinde değiştirilebilir, çakışma denetlenir.
+- **Snippet dışa/içe aktarmada gizli değer uyarısı:** metinde anahtar, parola ya da jeton izi varsa uyarır; dışa aktarmak için ikinci kez onaylarsın.
+- **Daha hafif açılış:** not defteri, SQLite ve fark satırları görünümleri yalnız ilgili sekme açılınca yüklenir (açılışta inen paket yaklaşık 28 KB küçüldü).
+- **Şablon türleri ve onay penceresi:** şablonlarda {{ad:uzun}} çok satırlı alan ve {{ad:seç(a|b|c)}} seçim listesi; sohbet aramasında kalın/kod/bağlantı sınırını aşan eşleşmeler bulunur; ayarlardaki onaylar uygulama içi pencereyle (klavye ve ekran okuyucu uyumlu).
+- **Ağ dönünce hemen yeniden bağlanma:** Ağ geri gelince (ajan yönteminde) beklemeden yeniden bağlanılır. Bağlantı koptuğunda açık uzak terminal varsa "Terminalleri yeniden aç" teklifi çıkar.
+- **Yenilikler:** Güncellemeden sonra pencere zorla açılmaz; durum çubuğunda sessiz bir Yenilikler rozeti çıkar. Pencereye Yardım menüsü ve paletten de ulaşılır.
+- **Ortak düzenleme:** Sekme şeridindeki katılımcı noktaları ve sayısı kaldırıldı; sayı katılımcı listesi düğmesinde zaten görünüyor.
+- **Ajanlar penceresi terminali:** komut çıktısını kopyalama, renkli HTML olarak kopyalama ve dosyaya kaydetme menüsü eklendi.
+- **Kontrast:** koyu temada ikincil metin ve kısayol ipuçları WCAG AA (4.5:1) sınırının üstüne çıkarıldı.
+
+#### Belgeler
+- **Kasa:** büyüyen aksiyon notları (security-kvkk, ai-assistant, ui-design, explorer, remote-ssh) ayrıntı notlarına bölündü, komşu aksiyonlar arası bağlar sıklaştırıldı; sağlık skoru 94 → 100.
+- **Performans notları:** paket boyutu ve test süresi ölçümleri, yapılmayan i18n dil parçalama işinin gerekçesi belgelendi.
+- **Eklentiler:** Kod çalıştıran eklenti API'si için güvenli tasarım notu ve saldırı testli doğrulama katmanı eklendi. Henüz eklenti kodu çalıştırılmıyor; ayar ve arayüz değişmedi.
+- **Sürüm:** release-beta.yml içindeki geçersiz YAML satırı düzeltildi; iş akışlarında satır içi run komutunda ': ' yasaklayan test eklendi.
+- **Kasa:** beta sürüm notları (vX.Y.Z-beta.N.md) kasa grafiğine alınmaz; ilk beta denemesinde CI bu yüzden kırmızıydı.
+- **Sürüm:** ön sürüm Release'lerinde latest*.yml dosyaları kanal adıyla (beta*.yml) kopyalanır; beta kanalı güncelleme bulabilsin.
+- **Gerçek SSH uçtan uca sınama:** yerel OpenSSH sunucusuna karşı gerçek Electron'da bağlanma, dosya işlemleri ve kapsamlı (dahil/hariç) arama denetlenir (geliştirici aracı).
+
+### English
+#### New features
+- **Explorer:** add "explorer": "file" to a .nova/tasks.json task and it appears in the right-click menu; commands can use ${file}, ${rel}, ${dir}, ${name}. Tasks never run on paths with shell-special characters.
+- **Release:** The release pipeline now supports the beta (pre-release) channel: vX.Y.Z-beta.N tags, GitHub Releases marked as pre-release, and beta update files. Stable releases are unaffected.
+- **Extensions:** Local extensions in the workspace's .nova/extensions/<name>/ can now run in an isolated environment (Settings → Extensions → "Run local extensions", off by default). An extension cannot reach the network or write files; its commands appear in the command palette and, if you allow it, it can read the active file's text. It does not run in untrusted folders or remote (SSH) workspaces; each extension needs your explicit approval bound to its code digest.
+- **Search file scope:** include/exclude glob fields in the Search panel (e.g. src/**, *.ts; **/*.test.ts); the replace preview follows the same scope.
+- **Open at file:line:** type app.tsx:42 in Ctrl+P to open the file at that line.
+- **Manage recent folders:** remove recent folders one by one or clear the list on the Welcome page and empty Explorer (only the on-device record is deleted).
+- **Tab menu:** right-click a tab (Menu key / Shift+F10) to close others, to the right or saved, copy path, pin, split right. Bulk close skips pinned and unsaved tabs.
+- **Indentation menu:** the status bar shows the document's real indentation; click for spaces/tabs, width, convert indentation and detect from file.
+- **Line and text commands:** the command palette can sort lines, remove duplicate and blank lines, reverse; UPPER/lower case, camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE.
+- **Shortcut quick reference:** Ctrl+F1 opens a searchable, grouped window of every shortcut (fixed keys included); also in the Command Palette and Help menu. Welcome tips now show the keys you customized.
+- **Getting started list:** A 6-step first-use guide on the welcome page (folder, file, AI, Git, terminal, shortcuts). Progress stays on this device only and you can hide it.
+- **Accessibility:** Screen readers announce active tab changes and saves; Windows High Contrast and the system higher-contrast setting are supported automatically (focus ring, borders, progress indicators).
+- **Branch comparison:** Compare two branches (remote branches and tags too) in the Git panel: commits ahead/behind, commits only in the compared branch and files changed since the common ancestor; click a file to open its diff. Read-only, data never leaves the device.
+- **Commit type and template:** A new menu in the commit box writes or swaps the Conventional Commits type (feat, fix, docs...) at the start of the message and inserts the project template from `commit.template`. Your text is never removed.
+- **Terminal search:** With the terminal focused, Ctrl+F searches the output (Enter/Shift+Enter to step, match-case and regular-expression options, Esc closes). No new dependency, the buffer is only read in memory.
+- **SQLite:** save or copy a query result as CSV (up to 50,000 rows) and a query history for this session; history is kept in memory only
+- **Notebook:** per-cell clear output, duplicate cell and run from here to the end
+- **Compare with saved file:** from the tab menu or command palette, compare unsaved content side by side with the file on disk.
+- **Changed files only:** limit the explorer tree to Git-changed files from the view menu.
+- **Save terminal output:** export the terminal output as a plain text file with the header button.
+- **Prompt templates:** save prompts you use often from the chat header button and call them with /name in the input; {{args}}, {{selection}}, {{file}} variables, JSON export/import. Stored on this device only.
+- **Settings - Modified:** see only settings that differ from the default in one list, narrow it with search and reset them in bulk after confirmation.
+- **Markdown preview:** table of contents and scroll sync with the editor (on by default, toggle with a button).
+- **Split terminal side by side:** a header button shows two terminals sharing the width. Terminal search now treats wrapped long lines as one line.
+- **Explorer file-type filter:** type ext:ts, ext:ts,tsx or .md in the filter box to filter files by type; combine it with a name part (ext:ts auth).
+- **Tab groups:** save your open tabs under a name, restore them with one click, delete them or forget all (command palette → Tab groups). Only file paths are stored on this device.
+- **Search quick scope:** 'Open tabs only' and 'Changed in Git' presets in the file scope. Without a Git session the second one stays greyed out and says why.
+- **Changed files:** the 'Changed files only' view is now a persistent setting (Settings → Files); 'Next/Previous changed file' commands were added to the command palette.
+- **Terminal command output:** use the Command output menu in the header to copy or save the output of the last command (or the one you jumped to with Ctrl+↑/↓). The main process opens the save dialog; a short warning appears if the output may contain a password or key.
+- **Terminal split layout:** use the Split terminal menu to split side by side or stacked and add up to 4 terminals; resize the divider by dragging or with the arrow keys (double-click equalizes). Sizes are remembered on this computer.
+- **Search in chat:** Press Ctrl+F in an open chat to search messages; matches are highlighted and Enter/Shift+Enter jump to the next/previous match (case and Turkish i/ı differences are ignored).
+- **Parameterized templates:** Write {{name:default}} in a prompt template and those fields are asked when you run it; leave one empty to use the default. Existing templates keep working.
+- **Template from a message:** Save a message as a template with the button next to it. If the text looks like it holds a key, password or token, you get a warning and a second confirmation.
+- **Write template to folder:** You can write a template into the workspace as .nova/commands/<name>.md. The path and name are validated, the folder must be trusted, an existing file is overwritten only with your confirmation, and templates containing secrets are never written.
+- **Theme export/import:** Save your color theme to a JSON file or open a theme file. An imported theme is previewed live in Settings before it is applied; color format and contrast are checked, and a bad file is safely rejected.
+- **Export only changed settings:** From the About page, write only the settings that differ from the default; importing applies them over your current settings. Identity, consent, server address and key settings are never written.
+- **Markdown preview:** Added tables (with alignment), task lists (read-only checkboxes) and a Copy button on code blocks. HTML export sanitizing is unchanged; checkboxes are written as ☑/☐.
+- **Preview to editor scrolling:** Scrolling the Markdown preview now moves the editor to the matching line (when synced scrolling is on). A loop-guard flag keeps the two sides from triggering each other.
+- **Extension health monitoring:** a running local extension's response time, CPU and memory are measured; it warns when slow or memory-hungry and is stopped on sustained overuse. Palette: "Show extension status". Each extension now runs in its own process. (Chromium has no hard memory limit: overuse is caught by measurement, after the fact.)
+- **SFTP transfers:** upload and download files with a progress bar and cancel. The local path only comes from the system dialog.
+- **SSH reconnect:** retries with exponential backoff after a drop. Passwords are never stored; asked unless using the agent, and never connects if the fingerprint changed.
+- **CSV/TSV grid:** read-only table view with sorting, filtering and virtual scrolling.
+- **JSON tree:** collapse/expand, search, copy $.a.b[0] paths.
+- **Image viewer:** png, jpg, gif, webp, svg; zoom, size info, transparency background. SVG only via img.
+- **SQLite browsing:** paging, column sorting, schema (CREATE) view, CSV delimiter choice, copy as JSON.
+- **Notebook:** export as a .py script, per-cell execution time.
+- **Collaboration:** go to / follow a participant's cursor; nickname and color stay on this device.
+- **Local Git works without an account:** status, staging, commit, branches, diff, history, stash and compare no longer need a connected GitHub account. Only push, pull, fetch, sync and publish branch ask for one, and the panel says so.
+- **Line-by-line staging:** in the diff tab's block bar you can pick lines of a block and stage, unstage or (after confirming) discard just those. Space selects, arrows move, Ctrl+Enter applies. The patch is verified with git before it is applied.
+- **More commits in history:** the "Load more" button under the commit graph adds older commits 100 at a time (read-only); branch and merge lines continue.
+- **Compare with Git HEAD:** right-click a file in the explorer to compare its HEAD version with the current file. In the file history list you can also compare any version with the current file.
+- **Line selection for new/deleted/untracked files:** stage or unstage single lines of these files in the diff tab; secret files are never staged and there is no discard.
+- **Large files (5 MB and up) now open:** shown read-only and piece by piece without freezing the editor (start, previous, next, end, jump to a percentage); editing and saving are off and the view says so.
+- **Folder scope for tab groups:** a group can be shown 'only in this folder'; when restoring you can choose 'close tabs outside the group' (you are asked about unsaved tabs, and cancelling changes nothing).
+- **'Recently modified' search scope:** search only files changed in the last 5 min, 15 min, 1 hour, 4 hours or 1 day (only local file times are read; it stops at 5000 files and says so).
+- **CSV viewer:** column width control, freeze the first column, and copy the selected cell, column or visible rows (as CSV) to the clipboard.
+- **JSON viewer:** copy a value (V key) and simple JSONPath filtering ($.items[*].name, ..key, [?(@.x<5)]); results list the path and value.
+- **Notebook:** export an .ipynb as Markdown or HTML (HTML is escaped and sanitized) and save a cell's text output to a separate file.
+- **Image viewer:** drag to pan, a pixel color picker (HEX to clipboard) and a JPEG EXIF summary; if the photo has location (GPS) data a warning is shown and the location is hidden by default. Everything is read on device.
+- **Line-by-line acceptance for agent edits:** use 'Choose lines' on the approval card to accept or reject each changed line; only the ones you pick are written (none picked means reject).
+- **Ollama model manager:** list, download (with progress) and delete local models in Settings > AI. Only the Ollama on this computer (127.0.0.1); downloads and deletes ask for confirmation.
+- **Workspace settings:** write your changed settings to .nova/settings.json in the folder and apply a folder's file after confirming. Trusted folders only; consent, identity, server, key and command-running settings are never written or applied.
+- **Command manager and cross-session search:** list, edit and delete .nova/commands in the template window; chat list search now shows snippets across all sessions and jumps to the matching message.
+- **Theme gallery:** up to 5 custom theme slots; save the current theme to a slot, apply with one click, delete. Imported themes go to the first free slot. Themes never leave the device.
+- **Markdown preview:** footnotes ([^1] plus definition) and click-to-sort table columns (numeric columns sort numerically). The source file is unchanged.
+- **SFTP folder transfer and drag-and-drop:** Upload a folder to the server or download a remote folder; drag and drop files and folders onto the SFTP window (you are asked to confirm before sending). Symbolic links and secret files are skipped, and nothing is transferred if the quota (5000 files, 2 GB) is exceeded.
+- **Resume interrupted transfers:** If the connection drops, a file transfer becomes "Interrupted"; Resume continues where it stopped once you are back. It only resumes when the server fingerprint is unchanged and the partial file matches the source.
+- **Remote images open:** PNG/JPG/GIF/WebP/SVG images on the remote server (up to 16 MB) open in the viewer; the content is held in memory only and never written to disk. SVG is shown only as an image.
+- **Report an issue:** the Help menu and palette write version, OS family and channel into a ready GitHub bug report draft; it opens in the browser only after you confirm, nothing is sent automatically, no paths/code/accounts are added.
+- **Optional shell integration in the terminal:** turn it on in Settings > Terminal and command boundaries and exit codes come straight from the shell (OSC 133); failed commands are marked and you can jump between commands with Ctrl+Up/Down. PowerShell, bash and zsh are supported; your profile files are never written, off by default.
+- **Ask AI about a failed command's output:** a button appears for commands with a non-zero exit code. A confirmation dialog shows what is sent and to which provider before anything leaves; possible secrets trigger an extra warning. Only the last 200 lines are sent, and nothing is sent without your consent.
+- **Split layout is saved per folder, Alt+Arrow moves between panes:** the direction and sizes of terminal splits are remembered for your workspace folder. Alt+Arrow keys move to the neighbouring terminal (the shell's own Alt+Arrow use keeps working).
+- **Copy command output as colored HTML:** copies a command block with its ANSI colors as HTML to the clipboard (for docs, email, wiki); content is sanitized and goes to the clipboard only.
+
+#### Fixes
+- **Unsaved marker:** after undoing back to the saved content, the dot on the tab now goes away.
+- **Indent undo:** after converting indentation and undoing with Ctrl+Z, the indentation setting returns too; Ctrl+S no longer silently converts the text again.
+- **Terminal links and selection:** path:line links that wrap across terminal lines now open with Ctrl+Click; links, search matches and selections after wide characters (CJK, emoji) now land on the right cells.
+- **Line action message persists:** the "n lines applied" message no longer disappears when the hunk list refreshes.
+- **Changed-file walk completed:** files inside new folders that Git collapses into one line are walked too; when your workspace is a subfolder of the Git repository, paths map correctly and changes outside the folder stay hidden.
+- **Remote connection dialogs fixed:** Clicking an already connected server showed an empty folder view, and the "SSH" button in the tunnel dialog did nothing in the main window. Both work now.
+- **Command block markers:** an empty Enter or the empty prompt after Ctrl+C no longer counts as a separate command, and continuation lines of a pasted multi-line command no longer leak into the previous output.
+- **Screen reader:** the "saved" announcement is only made when the file is actually saved; undoing back to the saved content no longer announces it by mistake.
+- **Keyboard:** in the command palette and new project window Tab now cycles inside the window and Esc closes it wherever focus is; deleting a tab group no longer loses focus. The AI input box now has an accessible name.
+- **Terminal:** dragging the divider between split terminals with the mouse no longer gets stuck when pointer capture is lost.
+
+#### Improvements
+- **Performance:** the explorer renders only on-screen rows beyond 400 rows (tens of rows in the DOM for a 3000-file folder); scrolling, Home/End and auto-reveal keep working.
+- **Performance:** UI texts are now split per language; startup downloads only the selected language (with Turkish as fallback) and other languages load when selected. The startup dictionary chunk dropped from 305 kB to 51 kB (gzip 108 kB to 18 kB).
+- **Remote server:** servers are sorted by last use, the last opened folder is shown and the folder picker starts there; saved servers can be duplicated
+- **Search scope in every mode:** the include/exclude file filter now also works in Smart/AI search and in remote (SSH) workspace search.
+- **Extensions stop when their code changes:** if a running local extension's files change, it is detected when the window regains focus, the extension is stopped and approval is requested again.
+- **Extensions stop instantly when files change:** the running local extension's folder is now watched with a narrow file watcher; if its code changes the extension stops at once and asks for approval again (no window focus needed).
+- **Line-ending warning:** line staging warns when the index and working tree line endings (LF/CRLF) differ or are mixed.
+- **Exclusion and folders in the explorer filter:** '-ext:map' hides that type and 'is:folder' shows only folders; both combine with a name part and ext:.
+- **Shortcuts for the changed-file walk:** Ctrl+Alt+PageDown (next) and Ctrl+Alt+PageUp (previous); changeable in the Keyboard Shortcuts editor with conflict checking.
+- **Secret warning on snippet export/import:** warns when the text looks like it contains a key, password or token; you confirm a second time to export.
+- **Lighter startup:** the notebook, SQLite and diff-hunk views load only when such a tab is opened (the startup download shrank by about 28 KB).
+- **Template types and confirm dialog:** {{name:long}} multi-line fields and {{name:select(a|b|c)}} choice lists in templates; chat search finds matches across bold/code/link boundaries; confirmations in settings use an in-app dialog (keyboard and screen-reader friendly).
+- **Reconnect right away when the network returns:** When the network is back (agent method) the app reconnects without waiting. If remote terminals were open when the connection dropped, a "Reopen terminals" offer appears.
+- **What's new:** the window no longer opens by force after an update; a quiet What's new badge appears in the status bar. The window is also reachable from the Help menu and palette.
+- **Collaboration:** removed the participant dots and count from the editor tab strip; the participant list button already shows the count.
+- **Agent window terminal:** added a menu to copy a command's output, copy it as colored HTML and save it to a file.
+- **Contrast:** secondary text and shortcut hints in the dark theme now meet the WCAG AA (4.5:1) threshold.
+
+#### Documentation
+- **Vault:** oversized action notes were split into detail notes and links between neighboring actions were densified; health score 94 → 100.
+- **Performance notes:** bundle size and test-time measurements documented, including why per-language i18n splitting was not done.
+- **Extensions:** Added a secure design note and an attack-tested validation layer for a future code-running extension API. No extension code runs yet; settings and UI are unchanged.
+- **Release:** fixed an invalid YAML line in release-beta.yml; added a test forbidding ': ' in inline run commands.
+- **Vault:** beta release notes (vX.Y.Z-beta.N.md) are left out of the vault graph; that made CI red on the first beta attempt.
+- **Release:** pre-release Releases now copy latest*.yml to the channel name (beta*.yml) so the beta channel can find updates.
+- **Real SSH end-to-end test:** connecting, file operations and scoped (include/exclude) search are verified in real Electron against a local OpenSSH server (developer tooling).
+
 ## 1.35.0 - 23.12.2026
 <!-- level: minor -->
 ### Türkçe
