@@ -25,7 +25,8 @@ import {
   Bot,
   Server
 } from 'lucide-react';
-import { FileTree, normGitPath } from './components/FileTree';
+import { FileTree } from './components/FileTree';
+import { buildGitDecor } from './services/gitScope';
 import { EditorArea } from './components/EditorArea';
 const Terminal = lazy(() => import('./components/Terminal').then((m) => ({ default: m.Terminal })));
 const KeybindingsEditor = lazy(() => import('./components/KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
@@ -487,23 +488,7 @@ export function App() {
   }));
 
   // Dosya ağacı için Git durumu: dosya -> harf, üst klasörler -> 'dir'
-  const gitDecor = React.useMemo(() => {
-    const map: Record<string, string> = {};
-    if (!currentRootPath || !gitStatus.isRepo || !showGitDecorations) return map;
-    const root = currentRootPath.split('\\').join('/').replace(/\/+$/, '');
-    for (const f of gitStatus.files ?? []) {
-      const letter = f.untracked ? 'U' : f.worktree || f.index || 'M';
-      const abs = `${root}/${f.path}`;
-      map[normGitPath(abs)] = letter;
-      let dir = abs.slice(0, abs.lastIndexOf('/'));
-      while (dir.length > root.length) {
-        const k = normGitPath(dir);
-        if (!map[k]) map[k] = 'dir';
-        dir = dir.slice(0, dir.lastIndexOf('/'));
-      }
-    }
-    return map;
-  }, [gitStatus, currentRootPath, showGitDecorations]);
+  const gitDecor = React.useMemo(() => buildGitDecor(gitStatus, currentRootPath, showGitDecorations), [gitStatus, currentRootPath, showGitDecorations]); // src/services/gitScope.ts
 
   const handleNewUntitled = () => {
     recordHabit('newFile');

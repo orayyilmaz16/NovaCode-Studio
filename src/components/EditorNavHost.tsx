@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextEdExplorer';
 import { announce } from '../services/announcer';
-import { CHANGED_NAV_EVENT, changedAbsPaths, stepChanged, type ChangedNavDir } from '../services/changedNav';
+import { CHANGED_NAV_EVENT, changedAbsPaths, expandUntracked, mergePaths, stepChanged, untrackedDirAbs, type ChangedNavDir } from '../services/changedNav';
 import { TAB_SETS_EVENT } from '../services/tabSets';
 import type { FileItem, GitStatus } from '../types';
 
@@ -31,13 +31,17 @@ export const EditorNavHost: React.FC<{ openFiles: FileItem[]; activeFileId: stri
 
   useEffect(() => {
     const openDialog = () => setDialog(true);
-    const nav = (e: Event) => {
+    const nav = async (e: Event) => {
       const dir: ChangedNavDir = (e as CustomEvent<ChangedNavDir>).detail === 'prev' ? 'prev' : 'next';
       const { openFiles: tabs, activeFileId: aid, rootPath: root, gitStatus: gs } = latest.current;
       const say2 = sayRef.current;
       if (gs.locked) { say2(t('eeChangedLocked')); return; }
       if (!gs.isRepo) { say2(t('eeChangedNoRepo')); return; }
-      const list = changedAbsPaths(gs, root);
+      // Git yeni klasörleri tek satıra daraltır ("dir/"): içlerindeki yeni dosyalar yerel klasör taramasıyla eklenir (yeni IPC yok, yol doğrulaması fs:readDir'de)
+      const dirs = untrackedDirAbs(gs, root);
+      const read = window.electronAPI?.readDirectory;
+      const extra = dirs.length && read ? (await expandUntracked(dirs, (d) => read(d))).files : [];
+      const list = mergePaths(changedAbsPaths(gs, root), extra);
       const active = tabs.find((f) => f.id === aid)?.path;
       const step = stepChanged(list, active, dir);
       if (!step) { say2(t('eeChangedNone')); return; }
@@ -46,8 +50,8 @@ export const EditorNavHost: React.FC<{ openFiles: FileItem[]; activeFileId: stri
       say2(t('eeChangedPos').replace('{i}', String(step.index + 1)).replace('{n}', String(list.length)).replace('{name}', name));
     };
     window.addEventListener(TAB_SETS_EVENT, openDialog);
-    window.addEventListener(CHANGED_NAV_EVENT, nav);
-    return () => { window.removeEventListener(TAB_SETS_EVENT, openDialog); window.removeEventListener(CHANGED_NAV_EVENT, nav); window.clearTimeout(timer.current); };
+    window.addEventListener(CHANGED_NAV_EVENT, nav as EventListener);
+    return () => { window.removeEventListener(TAB_SETS_EVENT, openDialog); window.removeEventListener(CHANGED_NAV_EVENT, nav as EventListener); window.clearTimeout(timer.current); };
   }, []);
 
   return (
