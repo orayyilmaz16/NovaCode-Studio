@@ -11,6 +11,7 @@ import { invalidateFormatOnly } from './gitFormatOnly';
 import { findItem } from './fileTreeUtils';
 import { isBinaryViewName, setNodeContent } from './appHelpers';
 import { useSettingsEffect } from './SettingsContext';
+import { noteSaved } from './announcer';
 
 // Ayar anahtar grupları (P-13): modül düzeyinde sabit; useSettingsEffect bu dizilere göre yeniden kurulur.
 const AUTOSAVE_KEYS = ['autoSave', 'autoSaveDelay'] as const;
@@ -71,6 +72,7 @@ export function useSaveFile(d: SaveFileDeps) {
       setOpenFiles((prev) =>
         prev.map((f) => (f.id === cur.id ? { ...f, content, isModified: typedMeanwhile, missing: false, externalChange: false } : f))
       );
+      noteSaved(cur.id); // ekran okuyucu "kaydedildi" duyurusu yalnız gerçek kayıtta (geri alma temizlemesinde değil)
       addLog('info', t('appSaved').replace('{n}', cur.name));
       window.dispatchEvent(new Event('nova:file-saved')); // Test paneli "kaydedince yeniden çalıştır" için dinler
       invalidateFormatOnly(); // kayıttan sonra durum hemen yeniden hesaplanır
@@ -82,6 +84,7 @@ export function useSaveFile(d: SaveFileDeps) {
       setFiles((prev) => setNodeContent(prev, cur.id, content));
       liveContent.current.delete(cur.id);
       setOpenFiles((prev) => prev.map((f) => (f.id === cur.id ? { ...f, content, isModified: false } : f)));
+      noteSaved(cur.id);
       addLog('info', t('appSavedLocal').replace('{n}', cur.name));
       return true;
     }
@@ -95,6 +98,7 @@ export function useSaveFile(d: SaveFileDeps) {
     window.setTimeout(() => URL.revokeObjectURL(url), 10000);
     liveContent.current.delete(cur.id);
     setOpenFiles((prev) => prev.map((f) => (f.id === cur.id ? { ...f, content, isModified: false } : f)));
+    noteSaved(cur.id);
     addLog('info', t('appDownloaded').replace('{n}', cur.name));
     return true;
   };

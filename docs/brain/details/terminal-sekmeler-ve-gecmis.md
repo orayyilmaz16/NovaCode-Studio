@@ -75,5 +75,6 @@ Agent Window PTY oturum hook'u (`useAgentTerminals`, grup/panel tipleri, `MAX_SP
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[terminal]]
+- **Kardeş notlar:** [[terminal-turlar]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
