@@ -48,6 +48,6 @@ Saf mantık `viewerTools.ts`, pano `viewerClipboard.ts`, metinler `uiTextViewToo
 - **Komşu aksiyonlar:** [[i18n]] (kod ×2) · [[notebook]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[remote-ssh]] (kod ×1)
 - **Açık işler:** [[20261224-055221-goruntuleyici-araclari-4-e32c|24.12.2026 · goruntuleyici-araclari-4]]: JSON 64 MB akışlı okuma, görsel yan yana karşılaştırma, SQLite sütun süzme, CSV dosyaya a…
 - **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Görüntüleyici araçları CSV kopyalama/sütun genişliği, JSON değer kopyalama + JSONPath, görsel renk seçici + EXIF (GPS gizli), defter Markdown/HTML dışa aktarma (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Görüntüleyici araçları: CSV kopyalama/sütu…]] · [[DECISIONS#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
-- **Son sürümler (tahmini):** [[v1.29.0]]
+- **Son sürümler (tahmini):** [[v1.36.0]] · [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
