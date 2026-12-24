@@ -100,4 +100,55 @@ function buildLinePatch(relPath, hunks, selection, mode) {
   return { ok: true, patch: out.join('\n') + '\n', lines: selected };
 }
 
-module.exports = { buildLinePatch, normalizeSelection, MAX_SELECTED_LINES };
+// ---------- Yeni / silinen / izlenmeyen dosya (tek blok) ----------
+// Bu dosyalarda indeks içeriği yama yerine doğrudan hesaplanır (yama uygulanacak bir "bağlam" yoktur):
+//   stage   + new     : indeks = seçilen eklenen satırlar (dosya henüz indekste yok ya da intent-to-add boş girdi)
+//   stage   + deleted : indeks = indeks satırları − seçilen kaldırılan satırlar (hepsi seçilirse girdi silinir)
+//   unstage + new     : indeks = indeks satırları − seçilen eklenen satırlar (hepsi seçilirse dosya izlenmeyene döner)
+//   unstage + deleted : indeks = HEAD'deki seçilen kaldırılan satırlar (silme kısmen geri alınır)
+// discard bu dosya türlerinde desteklenmez (dosya düzeyinde "Geri al" kullanılır).
+
+/** İzlenmeyen dosyanın metninden sanal tek blok üretir ("new" türü). Sonunda satır sonu yoksa desteklenmez. */
+function synthesizeNewFile(text) {
+  if (typeof text !== 'string') return { supported: false, reason: 'invalid', hunks: [], kind: 'new' };
+  if (text.includes('\0')) return { supported: false, reason: 'binary', hunks: [], kind: 'new' };
+  if (text.includes('\uFFFD')) return { supported: false, reason: 'encoding', hunks: [], kind: 'new' };
+  if (text === '') return { supported: true, reason: '', hunks: [], kind: 'new' };
+  if (!text.endsWith('\n')) return { supported: false, reason: 'noEol', hunks: [], kind: 'new' };
+  const added = text.split('\n');
+  added.pop();
+  return { supported: true, reason: '', hunks: [{ oldStart: 0, oldLines: 0, newStart: 1, newLines: added.length, removed: [], added }], kind: 'new' };
+}
+
+/**
+ * Tam dosya seçimi sonucu. `baseLines`: stage+deleted ve unstage+new için mevcut indeks satırları, unstage+deleted için HEAD satırları
+ * (blok satırlarıyla birebir uyuşmalı; değilse 'stale'). Dönüş: { ok, lines, remove, selected } — remove: indeks girdisi silinmeli.
+ */
+function wholeFileResult(kind, mode, hunk, selection, baseLines) {
+  if (kind !== 'new' && kind !== 'deleted') return { ok: false, error: 'invalid-kind' };
+  if (mode !== 'stage' && mode !== 'unstage') return { ok: false, error: 'unsupported-discard' };
+  const sel = normalizeSelection([hunk], selection);
+  if (!sel.ok) return sel;
+  const p = sel.picks.get(0);
+  const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  const keep = (all, drop) => all.filter((_, i) => !drop.has(i));
+  const chosen = (all, pick) => all.filter((_, i) => pick.has(i));
+  let lines;
+  if (kind === 'new' && mode === 'stage') {
+    lines = chosen(hunk.added, p.a);
+  } else if (kind === 'deleted' && mode === 'stage') {
+    if (!baseLines || !same(baseLines, hunk.removed)) return { ok: false, error: 'stale' };
+    lines = keep(hunk.removed, p.r);
+  } else if (kind === 'new' && mode === 'unstage') {
+    if (!baseLines || !same(baseLines, hunk.added)) return { ok: false, error: 'stale' };
+    lines = keep(hunk.added, p.a);
+  } else {
+    if (!baseLines || !same(baseLines, hunk.removed)) return { ok: false, error: 'stale' };
+    lines = chosen(hunk.removed, p.r);
+  }
+  // Seçilen satır sayısı: yalnız ilgili tarafın seçimi (karşı taraf boş olmalı: yeni dosyada kaldırılan, silinen dosyada eklenen satır yoktur)
+  const selected = p.r.size + p.a.size;
+  return { ok: true, lines, remove: lines.length === 0, selected };
+}
+
+module.exports = { buildLinePatch, normalizeSelection, synthesizeNewFile, wholeFileResult, MAX_SELECTED_LINES };
