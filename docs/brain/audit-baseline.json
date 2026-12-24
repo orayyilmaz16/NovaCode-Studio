@@ -73,7 +73,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/app/perf.cjs",
-   "n": 1,
+   "n": 3,
    "sev": "düşük"
   },
   {

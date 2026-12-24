@@ -49,6 +49,7 @@
 | `egress:check` | `node scripts/egress-scan.mjs` |
 | `perf` | `node scripts/perf-bench.cjs fs` |
 | `perf:check` | `node scripts/perf-bench.cjs fs --check` |
+| `perf:report` | `node scripts/perf-report.cjs` |
 | `perf:startup` | `node scripts/perf-bench.cjs startup --check` |
 | `perf:render` | `node scripts/render-bench.mjs --check` |
 | `ipc:girdi` | `node scripts/ipc-input-report.mjs` |
@@ -75,7 +76,7 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 521 |
+| `electron-main.cjs` | 553 |
 | `electron-preload.cjs` | 521 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
@@ -93,7 +94,7 @@
 | `electron/app/agent-window.cjs` | 235 |
 | `electron/app/analytics.cjs` | 152 |
 | `electron/app/crashlog.cjs` | 111 |
-| `electron/app/perf.cjs` | 50 |
+| `electron/app/perf.cjs` | 136 |
 | `electron/app/update.cjs` | 202 |
 | `electron/dev/debug.cjs` | 250 |
 | `electron/dev/http-client.cjs` | 93 |
@@ -614,6 +615,7 @@
 | `scripts/obsidian-live.mjs` | 145 |
 | `scripts/open-items.mjs` | 123 |
 | `scripts/perf-bench.cjs` | 118 |
+| `scripts/perf-report.cjs` | 37 |
 | `scripts/pr-summary.mjs` | 88 |
 | `scripts/pre-push.mjs` | 34 |
 | `scripts/project-sync.mjs` | 75 |
@@ -780,7 +782,7 @@
 | `scripts/tests/panel-sizes.test.cjs` | 22 |
 | `scripts/tests/partial-edit.test.cjs` | 150 |
 | `scripts/tests/paths.test.cjs` | 88 |
-| `scripts/tests/perf.test.cjs` | 42 |
+| `scripts/tests/perf.test.cjs` | 90 |
 | `scripts/tests/pinned-tabs.test.cjs` | 47 |
 | `scripts/tests/ports.test.cjs` | 101 |
 | `scripts/tests/pr-summary.test.cjs` | 35 |

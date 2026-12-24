@@ -7,6 +7,7 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 const path = require('path');
+const fs = require('fs');
 const { safeHttpsUrl } = require('./electron/security/external-url.cjs');
 const { pathToFileURL } = require('url');
 const { execFile } = require('child_process');
@@ -15,12 +16,14 @@ const { execFile } = require('child_process');
 try { if (app.isPackaged && typeof require('module').enableCompileCache === 'function') require('module').enableCompileCache(path.join(app.getPath('userData'), 'v8-cache')); } catch { /* önbellek yoksa normal yükleme */ }
 // Yerel açılış/kapanış süre ölçümü (NOVA_PERF=1 ya da --nova-perf): docs/brain/actions/performance.md
 const perfOn = process.env.NOVA_PERF === '1' || process.argv.includes('--nova-perf');
-const perf = require('./electron/app/perf.cjs').create({
+const perfLib = require('./electron/app/perf.cjs');
+const perf = perfLib.create({
   enabled: perfOn,
   file: process.env.NOVA_PERF_FILE || path.join(app.getPath('userData'), 'perf-startup.json'),
   version: app.getVersion(),
 });
 perf.mark('main-start');
+const stopRequireTrack = perf.trackRequires(require('module')); // NOVA_PERF=1: ağır modül yüklemeleri `load:<ad>` olarak raporlanır
 const github = require('./electron/git/github.cjs');
 const secrets = require('./electron/security/secrets.cjs');
 const { createGuards, isValidPath } = require('./electron/security/paths.cjs');
@@ -164,6 +167,7 @@ function createWindow() {
   const exitWhenReady = () => { if (loadedForExit && paintedForExit) setTimeout(() => app.quit(), 400); };
   mainWindow.once('ready-to-show', () => {
     perf.mark('ready-to-show');
+    recordStartup();
     paintedForExit = true; exitWhenReady();
     // NOVA_HEADLESS=1: otomatik testler için pencere ekran dışında, odaksız açılır (render sürer, kullanıcı görmez/etkilemez).
     if (process.env.NOVA_HEADLESS === '1') {
@@ -189,6 +193,12 @@ function createWindow() {
   mainWindow.webContents.once('did-finish-load', () => {
     perf.mark('did-finish-load');
     perf.flush();
+    // NOVA_PERF=1: sayfanın yüklediği kaynak sayısı ve en yavaş 8'i (yalnız dosya adı + süre) rapora girer; dev'de "neden yavaş" sorusunun cevabı.
+    if (perfOn) {
+      mainWindow.webContents.executeJavaScript(`(() => { const r = performance.getEntriesByType('resource'); return { n: r.length, slow: r.slice().sort((a, b) => b.duration - a.duration).slice(0, 8).map((e) => [e.name.split('?')[0].split('/').pop().slice(0, 40), Math.round(e.duration)]) }; })()`, true)
+        .then((info) => { perf.mark('resources:' + info.n); info.slow.forEach(([n, ms]) => perf.addSpan('res:' + n, ms)); perf.flush(); })
+        .catch(() => undefined);
+    }
     // Ölçüm turu (scripts/perf-bench.cjs): yük bitip ağır modüller yüklenince kendiliğinden kapanır; normal kullanımda etkisiz.
     if (perfOn && process.env.NOVA_PERF_EXIT === '1') {
       loadedForExit = true; exitWhenReady();
@@ -488,6 +498,7 @@ app.on('will-quit', () => {
   callIfFn(lspModule, 'stopAll', { fast: true });
   perf.mark('quit-hooks-done');
   perf.flush();
+  if (perfHistoryOn) { try { const r = perf.report(); const a1 = r.marks.find((m) => m.name === 'will-quit'), b1 = r.marks.find((m) => m.name === 'quit-hooks-done'); if (a1 && b1) perfLib.saveHistory(PERF_HISTORY_FILE, perfLib.setLastQuit(perfLib.loadHistory(PERF_HISTORY_FILE), b1.t - a1.t)); } catch { /* ölçüm kapanışı geciktirmez */ } }
 });
 
 app.on('second-instance', () => {
@@ -497,12 +508,33 @@ app.on('second-instance', () => {
   }
 });
 
+// Açılış geçmişi (yerel, yalnız ms): son 30 açılışın ölçüleri `perf-history.json`a yazılır, `npm run perf:report` özetler. Veri/amaç/saklama: docs/brain/actions/performance.md
+const PERF_HISTORY_FILE = path.join(app.getPath('userData'), 'perf-history.json');
+const perfHistoryOn = !perfOn || process.env.NOVA_PERF_EXIT !== '1'; // ölçüm turları (bench/e2e) geçmişi kirletmez
+function recordStartup() {
+  if (!perfHistoryOn) return;
+  const firstEver = !fs.existsSync(PERF_HISTORY_FILE);
+  // İlk boyama süresi renderer'ın kendi Performance API'sinden (yeni IPC yok); sayfa yüklenince bir kez, boşta okunur.
+  const paint = mainWindow && !mainWindow.isDestroyed()
+    ? mainWindow.webContents.executeJavaScript("(performance.getEntriesByName('first-contentful-paint')[0]||{}).startTime||0", true).catch(() => 0)
+    : Promise.resolve(0);
+  setTimeout(() => { paint.then((fcp) => {
+    try {
+      const rep = perf.report();
+      if (fcp > 0) rep.marks.push({ name: 'first-contentful-paint', t: fcp });
+      const day = new Date().toISOString().slice(0, 10);
+      perfLib.saveHistory(PERF_HISTORY_FILE, perfLib.pushHistory(perfLib.loadHistory(PERF_HISTORY_FILE), perfLib.toRecord(rep, { cold: firstEver, day })));
+    } catch { /* ölçüm hiçbir zaman açılışı bozmaz */ }
+  }); }, 2500).unref();
+}
+
 app.whenReady().then(() => {
   protocol.handle(preview.PREVIEW_SCHEME, (request) => {
     const r = preview.previewResponse(previewStore, request.url, request.method);
     return new Response(r.body || null, { status: r.status, headers: r.headers });
   });
   perf.mark('app-ready');
+  stopRequireTrack();
   createWindow();
   perf.mark('window-created');
   registerDeferredModules();

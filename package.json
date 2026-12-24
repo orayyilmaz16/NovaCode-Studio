@@ -49,6 +49,7 @@
     "egress:check": "node scripts/egress-scan.mjs",
     "perf": "node scripts/perf-bench.cjs fs",
     "perf:check": "node scripts/perf-bench.cjs fs --check",
+    "perf:report": "node scripts/perf-report.cjs",
     "perf:startup": "node scripts/perf-bench.cjs startup --check",
     "perf:render": "node scripts/render-bench.mjs --check",
     "ipc:girdi": "node scripts/ipc-input-report.mjs",

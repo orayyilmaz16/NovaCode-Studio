@@ -43,7 +43,7 @@
 		{
 			"id": "alan-src",
 			"type": "text",
-			"text": "## `src` (6)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]] · [[i18n]] · [[motion]] · [[text-buffer]] · [[ui-design]]",
+			"text": "## `src` (7)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]] · [[i18n]] · [[motion]] · [[performance]] · [[text-buffer]] · [[ui-design]]",
 			"x": 0,
 			"y": 960,
 			"width": 400,
