@@ -3,8 +3,8 @@ action: text-buffer
 purpose: Özel metin tamponu (piece table) ve ajanın edit_lines aracı
 reads: [CLAUDE, PROJECT, security-kvkk]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [src/services/snippetsIo.ts, electron/workspace/textbuffer.cjs, electron/workspace/history.cjs, electron/workspace/snippets.cjs, src/components/TimelinePanel.tsx, src/components/SnippetsEditor.tsx, src/components/EditorArea.tsx, src/services/editorBridge.ts, src/services/prettierCore.ts, src/services/userSnippets.ts, src/workers/prettier.worker.ts, src/services/formatter.ts]
-enforcedBy: [scripts/tests/snippets-io.test.cjs, scripts/tests/textbuffer.test.cjs, scripts/tests/history.test.cjs, scripts/tests/snippets.test.cjs]
+watches: [src/services/snippetFromSelection.ts, src/services/useSnippetDraft.ts, src/services/snippetsIo.ts, electron/workspace/textbuffer.cjs, electron/workspace/history.cjs, electron/workspace/snippets.cjs, src/components/TimelinePanel.tsx, src/components/SnippetsEditor.tsx, src/components/EditorArea.tsx, src/services/editorBridge.ts, src/services/prettierCore.ts, src/services/userSnippets.ts, src/workers/prettier.worker.ts, src/services/formatter.ts]
+enforcedBy: [scripts/tests/snippet-from-selection.test.cjs, scripts/tests/snippets-io.test.cjs, scripts/tests/textbuffer.test.cjs, scripts/tests/history.test.cjs, scripts/tests/snippets.test.cjs]
 triggers: ["text buffer", "piece table", "edit_lines", "satır düzenleme"]
 type: aksiyon
 ---
@@ -28,14 +28,17 @@ Satır aralığı değiştirme; onay önizlemesi (diff) gösterir; `riskyTouched
 ## Son satır sonu düşmesi düzeltildi (24.12.2026)
 `edit_lines` ile dosyanın **son gerçek satırı** (satır sonuyla biten dosyada) değiştirilince `applyLineEdits` sondaki satır sonunu (`\n`/`\r\n`) düşürüyordu: son boş "satır" `buf.length` ile bittiği için "kuyruk değiştiriliyor" sanılıyordu. Kural artık: değiştirilen aralık satır sonuyla bitiyorsa gövdeye de satır sonu verilir; yalnız satır sonu olmayan son satır değiştirilirken eklenmez. Regresyon: `textbuffer.test.cjs` (LF, CRLF, satır sonsuz, tüm satırlar, son satırı silme) ve `ai-tools.test.cjs` (üç biçimde `edit_lines`).
 
+## Seçimi snippet'e dönüştür (24.12.2026)
+Editörde kod seçiliyken bağlam menüsünde **"Seçimi snippet'e dönüştür"** çıkar (`nova.snippetFromSelection`, yalnız seçim varken). `snippetFromSelection.ts` seçimi VS Code snippet biçimine çevirir: gövde satırları `\`, `$`, `}` kaçışlı; önek ilk sözcükten (≤12, küçük harf), ad ilk dolu satırdan (≤32), dil Monaco dil kimliğinden (`plaintext` yazılmaz). Seçim boşsa ya da 20.000 karakterden büyükse taslak yapılmaz. Pencere içi bir olay (`nova:snippet-draft`) App'teki `useSnippetDraft` kancasına gider, Snippet penceresi açılır ve taslak mevcut parçalara **eklenir** (ad çakışırsa `Ad 2`, `Ad 3`); **Kaydet'e basılana dek hiçbir şey yazılmaz**. Gizli değer uyarısı ve ana süreç doğrulaması (`parseSnippets`) aynen çalışır. Veri cihazda kalır, ağ yok. Test: `snippet-from-selection.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Denetleyen testler:** `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs`
-- **İzlediği kod:** `src/services/snippetsIo.ts`, `electron/workspace/textbuffer.cjs`, `electron/workspace/history.cjs`, `electron/workspace/snippets.cjs`, `src/components/TimelinePanel.tsx`, `src/components/SnippetsEditor.tsx`, `src/components/EditorArea.tsx`, `src/services/editorBridge.ts`, `src/services/prettierCore.ts`, `src/services/userSnippets.ts`, `src/workers/prettier.worker.ts`, `src/services/formatter.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `snippet-from-selection.test.cjs`, `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs`
+- **İzlediği kod:** `src/services/snippetFromSelection.ts`, `src/services/useSnippetDraft.ts`, `src/services/snippetsIo.ts`, `electron/workspace/textbuffer.cjs`, `electron/workspace/history.cjs`, `electron/workspace/snippets.cjs`, `src/components/TimelinePanel.tsx`, `src/components/SnippetsEditor.tsx`, `src/components/EditorArea.tsx`, `src/services/editorBridge.ts`, `src/services/prettierCore.ts`, `src/services/userSnippets.ts`, `src/workers/prettier.worker.ts`, `src/services/formatter.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[preview]] (kod ×1)
 - **Son devir notları:** [[20261224-092839-textbuffer-son-satir-sonu-duzeltme-2e14|24.12.2026 · textbuffer-son-satir-sonu-duzeltme]]
 - **Harita:** [[MAP]]

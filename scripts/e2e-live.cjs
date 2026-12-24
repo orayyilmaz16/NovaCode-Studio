@@ -405,6 +405,18 @@ async function snippets() {
     ok(await app.click('Dışa aktar'), 'Dışa aktar tıklandı'); await sleep(2000);
     const f = fs.readdirSync(dl);
     ok(f.length === 1 && fs.readFileSync(path.join(dl, f[0]), 'utf8') === goodTxt, 'dışa aktarılan dosya içerikle aynı', JSON.stringify(f));
+    // "Seçimi snippet'e dönüştür": düzenleyici olayı → pencere açılır, taslak mevcut parçalara eklenir, Kaydet'e dek diske yazılmaz
+    await app.key('Escape'); await sleep(500);
+    const before = fs.readFileSync(sf, 'utf8');
+    await app.ev(`window.dispatchEvent(new CustomEvent('nova:snippet-draft', { detail: { name: 'Taslak', entry: { prefix: 'tsl', body: ['if (x) {', '  log(\\$1);', '\\}'], description: 'Taslak', language: 'typescript' } } }))`);
+    ok(await waitFor(dlgOpen, 5000), 'taslak olayı Snippet penceresini açtı');
+    await sleep(800);
+    const merged = await area();
+    let mj = null; try { mj = JSON.parse(merged); } catch { /* aşağıda başarısız olur */ }
+    ok(mj && mj.Log && mj.Taslak && mj.Taslak.prefix === 'tsl' && mj.Taslak.body.length === 3, 'taslak mevcut parçanın yanına eklendi (eskisi korundu)', merged.slice(0, 200));
+    ok(fs.readFileSync(sf, 'utf8') === before, 'Kaydet\'e basılmadan snippets.json değişmedi');
+    ok(await app.click('Kaydet'), 'taslak için Kaydet tıklandı'); await sleep(1500);
+    ok(/Kaydedildi: 2 snippet/.test(await status()) && /Taslak/.test(fs.readFileSync(sf, 'utf8')), 'kaydedince 2 snippet diske yazıldı', await status());
   } finally { await app.close(); rmTmp(tmp); rmTmp(app.profile); }
 }
 

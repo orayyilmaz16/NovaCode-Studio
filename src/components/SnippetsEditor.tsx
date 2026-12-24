@@ -5,6 +5,7 @@ import '../i18n/uiTextEdNav';
 import { useFocusTrap } from '../services/useFocusTrap';
 import { checkImportText, downloadJson, exportNeedsConfirm, MAX_IMPORT_BYTES, snippetsExportName } from '../services/snippetsIo';
 import { hasSecret } from '../services/secretScan';
+import { mergeDraft, type SnippetEntry } from '../services/snippetFromSelection';
 
 type Scope = 'user' | 'workspace';
 
@@ -19,7 +20,7 @@ const SAMPLE = `{
 `;
 
 /** Snippet ekle/düzenle: genel dosya (userData) veya çalışma klasörü .nova/snippets.json. Doğrulama ana süreçte yapılır. */
-export const SnippetsEditor: React.FC<{ hasFolder: boolean; onSaved: () => void; onClose: () => void }> = ({ hasFolder, onSaved, onClose }) => {
+export const SnippetsEditor: React.FC<{ hasFolder: boolean; onSaved: () => void; onClose: () => void; draft?: { name: string; entry: SnippetEntry } | null }> = ({ hasFolder, onSaved, onClose, draft }) => {
   const api = window.electronAPI?.snippets;
   const ref = useRef<HTMLDivElement>(null);
   useFocusTrap(ref, true, onClose);
@@ -37,9 +38,13 @@ export const SnippetsEditor: React.FC<{ hasFolder: boolean; onSaved: () => void;
     if (!api) return;
     if (scope === 'workspace' && !hasFolder) { setText(''); setMsg({ ok: false, text: t('snNoFolder') }); return; }
     let live = true;
-    void api.read(scope).then((r) => { if (live) setText(r.success ? (r.text?.trim() ? r.text : SAMPLE) : ''); });
+    void api.read(scope).then((r) => {
+      if (!live) return;
+      const base = r.success ? (r.text?.trim() ? r.text : SAMPLE) : '';
+      setText(draft && r.success ? mergeDraft(base, draft.name, draft.entry, SAMPLE) : base); // editörden gelen taslak: mevcut parçalara eklenir, Kaydet'e basılana dek yazılmaz
+    });
     return () => { live = false; };
-  }, [api, scope, hasFolder]);
+  }, [api, scope, hasFolder, draft]);
 
   const save = async () => {
     if (!api || busy) return;

@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-171038-secimi-snippet-605a|feat · Seçimi snippet'e dönüştür]]
 - [[20261224-165558-eklenti-sablon-turleri-b118|feat · Eklenti şablon türleri]] → [[extensions]] · [[templates]] · [[search-palette]]
 - [[20261224-165557-diyagram-disa-aktar-d11d|feat · Diyagramı SVG/PNG kaydet]] → [[http-client]] · [[data-viewers]] · [[motion]]
 - [[20261224-164700-sohbet-disa-aktarma-sir-b6cb|fix · Sohbet dışa aktarmada sır maskeleme]] → [[security-kvkk]]

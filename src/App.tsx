@@ -1,4 +1,4 @@
-import React, { lazy, useState, useEffect, useRef, useMemo, useSyncExternalStore } from 'react';
+import React, { lazy, useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
 import {
   Settings,
   Sparkles,
@@ -96,6 +96,7 @@ import { LayoutMenu } from './components/LayoutMenu';
 import { ResizeHandle, clamp, loadStoredNumber, saveStoredNumber } from './components/ResizeHandle';
 import { usePanelSizes } from './services/usePanelSizes';
 import { usePanelState } from './services/usePanelState';
+import { useSnippetDraft } from './services/useSnippetDraft';
 import { nextTodoSeed, type SearchSeed } from './services/todoSearch';
 import { normalizeSplit, type SplitState, type GroupId } from './services/splitLayout';
 import { getBindings, getOverrides, subscribeBindings, commandForEvent, comboFromEvent, shadowedEditorDefaults, remapShortcutLabel, getCommand } from './services/keybindings';
@@ -196,6 +197,8 @@ export function App() {
   const [gitStatus, setGitStatus] = useState<GitStatus>({ isRepo: false, changes: [] });
   const [picker, setPicker] = useState<PickerMode | null>(null);
   const [devDlg, setDevDlg] = useState<null | 'timeline' | 'snippets'>(null); // zaman çizelgesi (F-07) / snippet düzenleyici (F-06)
+  const openSnDlg = useCallback(() => setDevDlg('snippets'), []);
+  const snDraft = useSnippetDraft(openSnDlg); // editör bağlam menüsü: seçimi snippet taslağına çevir
   const [taskPicker, setTaskPicker] = useState(false);
   // Görev/bul-değiştir/çoklu imleç metinleri gecikmeli sözlükte (paket bütçesi): boşta yüklenir, menüler yenilenir
   const [extraTexts, setExtraTexts] = useState(false);
@@ -1881,7 +1884,7 @@ export function App() {
       )}
       {devDlg === 'snippets' && (
         <LazyPanel>
-          <SnippetsEditor hasFolder={!!currentRootPath} onSaved={() => void reloadSnippets()} onClose={() => setDevDlg(null)} />
+          <SnippetsEditor hasFolder={!!currentRootPath} draft={snDraft.draft} onSaved={() => void reloadSnippets()} onClose={() => { setDevDlg(null); snDraft.clear(); }} />
         </LazyPanel>
       )}
 
