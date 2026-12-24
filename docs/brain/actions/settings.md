@@ -4,7 +4,7 @@ purpose: Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışl
 reads: [CLAUDE, PROJECT, STATE, i18n, ui-design]
 writes: [CHANGELOG, DECISIONS, STATE]
 watches: [src/services/settings.ts, src/components/SettingsPage.tsx, src/components/KeybindingsEditor.tsx, src/services/editorTheme.ts, src/services/keybindings.ts, src/services/SettingsContext.tsx, src/services/settingsNav.ts, src/services/settingsSearch.ts, src/services/palettes.ts, src/services/settingsModified.ts, src/components/ThemeIo.tsx, src/services/themeIo.ts, src/services/settingsDiff.ts, src/components/WorkspaceSettingsIo.tsx, src/services/workspaceSettings.ts, electron/workspace/workspace-settings.cjs, src/components/ThemeGallery.tsx]
-enforcedBy: [scripts/tests/settings-migrate.test.cjs, scripts/tests/settings-search.test.cjs, scripts/tests/settings-selectors.test.cjs, scripts/tests/formatter.test.cjs, scripts/tests/keybindings.test.cjs, scripts/tests/services.test.cjs, scripts/tests/settings-modified.test.cjs, scripts/tests/theme-io.test.cjs, scripts/tests/settings-diff.test.cjs, scripts/tests/workspace-settings.test.cjs, scripts/tests/theme-slots.test.cjs]
+enforcedBy: [scripts/tests/theme-edit.test.cjs, scripts/tests/settings-migrate.test.cjs, scripts/tests/settings-search.test.cjs, scripts/tests/settings-selectors.test.cjs, scripts/tests/formatter.test.cjs, scripts/tests/keybindings.test.cjs, scripts/tests/services.test.cjs, scripts/tests/settings-modified.test.cjs, scripts/tests/theme-io.test.cjs, scripts/tests/settings-diff.test.cjs, scripts/tests/workspace-settings.test.cjs, scripts/tests/theme-slots.test.cjs]
 triggers: ["ayar", "tema", "light", "dark", "yazı tipi", "font", "ayarlar sayfası"]
 type: aksiyon
 ---
@@ -82,6 +82,9 @@ Dosyalar → Gezgin: **Gezginde yalnız değişen dosyalar** (`treeChangedOnly`,
 ## Çalışma alanı ayarı ve tema galerisi (24.12.2026)
 Ayrıntı: [[ai-ayar-onizleme-uc]]. `.nova/settings.json` yalnız güvenilen klasöre yazılır/okunur (`workspace-settings.cjs`); rıza/kimlik/sunucu/anahtar **ve** komut çalıştıran, talimat, eklenti, güncelleme ayarları (`WS_BLOCKED`) ne yazılır ne uygulanır; uygulama her zaman onaylıdır ve şemadan doğrulanır. Özel tema 5 yuvadır (`custom`…`custom5`); yeni yuva = `palettes.ts` + şema seçeneği. Ayarlar sayfasındaki onaylar `ConfirmDialog` kullanır.
 
+### Tema canlı düzenleyici (24.12.2026)
+Ayarlar > Görünüm > "Temayı düzenle": etkin temadan başlar; 4 yüzey (editör, yan çubuk, gövde metni, vurgu) + 7 sözdizimi jetonu için yerel renk girdisi (`<input type="color">`, yeni bağımlılık yok), her değişimde sahte editör önizlemesi ve renk başına kontrast oranı güncellenir (`setPaletteColor`, `checkPalette`, `colorContrast` in `themeIo.ts`). Kural içe aktarmayla aynıdır (ortak `checkPalette`): metin kontrastı < 4,5 ya da mod/zemin uyumsuzluğu kaydı engeller; zayıf jeton/vurgu (< 3) uyarıdır. Kaydetme mevcut 5 özel yuvaya (dolu yuvaya yazmadan önce onay) ve ad 32 karakter. Veri cihazdan çıkmaz. Test: `theme-edit.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -89,9 +92,10 @@ Ayrıntı: [[ai-ayar-onizleme-uc]]. `.nova/settings.json` yalnız güvenilen kla
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Kisayollar]] · [[docs/wiki/Shortcuts|Shortcuts]]
 - **Ayrıntı notları:** [[settings-bicimlendirme]] · [[settings-tema]]
-- **Denetleyen testler:** `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `workspace-settings.test.cjs`, `theme-slots.test.cjs`
+- **Denetleyen testler:** `theme-edit.test.cjs`, `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `workspace-settings.test.cjs`, `theme-slots.test.cjs`
 - **İzlediği kod:** `src/services/settings.ts`, `src/components/SettingsPage.tsx`, `src/components/KeybindingsEditor.tsx`, `src/services/editorTheme.ts`, `src/services/keybindings.ts`, `src/services/SettingsContext.tsx`, `src/services/settingsNav.ts`, `src/services/settingsSearch.ts`, `src/services/palettes.ts`, `src/services/settingsModified.ts`, `src/components/ThemeIo.tsx`, `src/services/themeIo.ts`, `src/services/settingsDiff.ts`, `src/components/WorkspaceSettingsIo.tsx`, `src/services/workspaceSettings.ts`, `electron/workspace/workspace-settings.cjs`, `src/components/ThemeGallery.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/shortcuts|shortcuts]] (kod ×2, test ×1) · [[collab-invite]] (kod ×1)
+- **Son devir notları:** [[20261224-190531-ozellik-dilim-9-tema-181e|24.12.2026 · ozellik-dilim-9-tema]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — AI/ayar/önizleme üçüncü tur satır satır kabul, Ollama yöneticisi, çalışma alanı ayarı, tema yuvaları, uygulama içi onay (yeni bağımlılık yok)|24.12.2026 — AI/ayar/önizleme üçüncü tur: satır satır k…]] · [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur: so…]] · [[DECISIONS#23.12.2026 — Editör/gezgin/terminal ikinci tur diskle karşılaştır, yalnız değişen dosyalar, terminal çıktısını kaydet (yeni bağımlılık/IPC/ayar yok, veri cihazdan çıkmaz)|23.12.2026 — Editör/gezgin/terminal ikinci tur: diskle …]] · [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[karar-2026-12#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]]
 - **Son sürümler (tahmini):** [[v1.19.13]] · [[v1.13.8]] · [[v1.13.7]]
 - **Harita:** [[MAP]]

@@ -297,7 +297,7 @@
 | `src/components/TerminalSearchBar.tsx` | 67 |
 | `src/components/TestPanel.tsx` | 223 |
 | `src/components/ThemeGallery.tsx` | 82 |
-| `src/components/ThemeIo.tsx` | 104 |
+| `src/components/ThemeIo.tsx` | 143 |
 | `src/components/ThinkingMenu.tsx` | 151 |
 | `src/components/TimelinePanel.tsx` | 154 |
 | `src/components/TokenGuideBody.tsx` | 41 |
@@ -487,7 +487,7 @@
 | `src/services/testParse.ts` | 154 |
 | `src/services/testRunStore.ts` | 115 |
 | `src/services/textTransforms.ts` | 69 |
-| `src/services/themeIo.ts` | 82 |
+| `src/services/themeIo.ts` | 108 |
 | `src/services/timeAgo.ts` | 23 |
 | `src/services/todoSearch.ts` | 6 |
 | `src/services/tokenGuides.ts` | 188 |
@@ -537,7 +537,7 @@
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 816 |
-| `src/i18n/uiTextAiChat.ts` | 155 |
+| `src/i18n/uiTextAiChat.ts` | 203 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
@@ -878,6 +878,7 @@
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 132 |
 | `scripts/tests/textbuffer.test.cjs` | 154 |
+| `scripts/tests/theme-edit.test.cjs` | 49 |
 | `scripts/tests/theme-io.test.cjs` | 92 |
 | `scripts/tests/theme-slots.test.cjs` | 73 |
 | `scripts/tests/todo-search.test.cjs` | 22 |

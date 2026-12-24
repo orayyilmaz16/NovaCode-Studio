@@ -97,6 +97,8 @@ Open with `Ctrl+,`: a full page with search and live preview. Theme (dark/light/
 
 **Theme export/import:** in Settings > Appearance you can write the active color theme to a JSON file or open a theme file. An opened theme is previewed before it is applied; the color format and readability (text/background contrast of at least 4.5:1) are checked and a bad file is rejected. If you like it, choose "Apply as custom theme".
 
+**Theme editor:** **Edit theme** in the same section lets you change the active theme's colors one by one (background, sidebar, text, accent and 7 syntax colors) with a live preview and contrast ratios. You cannot save if text contrast drops below 4.5. The result is saved into one of the custom theme slots.
+
 **Export only changed settings:** the button in Settings > About writes only the settings that differ from the default. Identity, consent (analytics), the collaboration server and key-like settings are never written; importing the file applies it over your current settings.
 
 ## Extensions

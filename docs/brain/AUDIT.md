@@ -97,13 +97,13 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - **Kasa sağlık skoru: 85/100** (ceza: bölünmesi gereken not −5, yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/git-github|git-github]] 21 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
-- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/data-viewers|data-viewers]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 17 KB, [[actions/terminal|terminal]] 19 KB, [[actions/ui-design|ui-design]] 17 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB
+- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/data-viewers|data-viewers]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 17 KB, [[actions/settings|settings]] 16 KB, [[actions/terminal|terminal]] 19 KB, [[actions/ui-design|ui-design]] 17 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB
 - Diğer büyük notlar: `docs/brain/DECISIONS.md` 67 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, mcp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/242
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/243
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261224-190531-ozellik-dilim-9-tema-181e|24.12.2026 · ozellik-dilim-9-tema]] → [[settings]]
 - [[20261224-185335-ozellik-dilim-8-openapi-6b03|24.12.2026 · ozellik-dilim-8-openapi]] → [[data-viewers]]
 - [[20261224-180931-ozellik-dilim-7-hafiza-d1c6|24.12.2026 · ozellik-dilim-7-hafiza]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261224-180109-ozellik-dilim-6-saglik-d5e8|24.12.2026 · ozellik-dilim-6-saglik]] → [[extensions]]

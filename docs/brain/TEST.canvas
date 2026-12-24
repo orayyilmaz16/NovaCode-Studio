@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **242** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **243** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -403,7 +403,7 @@
 		{
 			"id": "t-settings",
 			"type": "text",
-			"text": "## settings (11 test)\n\n[[settings]]\n\n`settings-migrate` · `settings-search` · `settings-selectors` · `formatter` · `keybindings` · `services` · +5",
+			"text": "## settings (12 test)\n\n[[settings]]\n\n`theme-edit` · `settings-migrate` · `settings-search` · `settings-selectors` · `formatter` · `keybindings` · +6",
 			"x": 1560,
 			"y": 236,
 			"width": 440,

@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261224-190530-tema-duzenleyici-b6fd|feat · Tema düzenleyici]] → [[preview]] · [[settings]] · [[ui-design]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

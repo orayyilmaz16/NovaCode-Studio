@@ -55,7 +55,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [x] **F31 · Klavye kısayolu ön ayarları: VS Code / JetBrains / Vim (M).**
 - [x] **F32 · Odak (zen) kipi + yazı akışı kipi (S):** kenar çubukları gizli, ayarlanabilir sütun genişliği.
 - [x] **F33 · Ses/ekran okuyucu duyuruları: kayıt, derleme, test sonucu (S).**
-- [ ] **F34 · Tema gerçek zamanlı düzenleyici: renk jetonlarını tek tek ayarla ve dışa aktar (M).**
+- [x] **F34 · Tema gerçek zamanlı düzenleyici: renk jetonlarını tek tek ayarla ve dışa aktar (M).**
 
 ## 8. Başlangıç ve topluluk
 - [x] **F35 · Etkileşimli ilk açılış turu (S):** 5 adım; atlanabilir, tekrar açılabilir.
