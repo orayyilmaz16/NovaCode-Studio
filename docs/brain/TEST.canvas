@@ -133,7 +133,7 @@
 		{
 			"id": "t-data-viewers",
 			"type": "text",
-			"text": "## data-viewers (1 test)\n\n[[data-viewers]]\n\n`viewers`",
+			"text": "## data-viewers (2 test)\n\n[[data-viewers]]\n\n`viewers` · `viewer-tools`",
 			"x": 520,
 			"y": 1600,
 			"width": 440,

@@ -170,6 +170,7 @@ function create({ getRoot, isTrusted, spawnFn = spawn, pyCandidates = candidates
 const MAX_EXPORT = 8 * 1024 * 1024;
 const safeBase = (n) => (typeof n === 'string' ? n.replace(/\.ipynb$/i, '').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^[._]+/, '').slice(0, 80) : '') || 'defter';
 
+const DOC_EXT = { md: 'Markdown', html: 'HTML', txt: 'Text' };
 function register({ ipcMain, getRoot, isTrusted, dialog, getWindow, fromMain }) {
   const k = create({ getRoot, isTrusted });
   if (dialog) {
@@ -181,6 +182,21 @@ function register({ ipcMain, getRoot, isTrusted, dialog, getWindow, fromMain }) 
         const pick = await dialog.showSaveDialog(w || undefined, { defaultPath: `${safeBase(name)}.py`, filters: [{ name: 'Python', extensions: ['py'] }] });
         if (pick.canceled || !pick.filePath) return { ok: false, error: 'cancelled' };
         const target = /\.py$/i.test(pick.filePath) ? pick.filePath : `${pick.filePath}.py`;
+        await fs.promises.writeFile(target, text, 'utf8');
+        return { ok: true };
+      } catch { return { ok: false, error: 'export' }; }
+    });
+  }
+  if (dialog) {
+    // Markdown/HTML/metin olarak kaydet: uzantı beyaz listeden, yol yalnız kayıt diyaloğundan
+    ipcMain.handle('nb:exportDoc', async (e, name, text, ext) => {
+      if (typeof fromMain === 'function' && !fromMain(e)) return { ok: false, error: 'forbidden' };
+      if (typeof ext !== 'string' || !Object.prototype.hasOwnProperty.call(DOC_EXT, ext) || typeof text !== 'string' || !text || text.length > MAX_EXPORT) return { ok: false, error: 'bad' };
+      try {
+        const w = typeof getWindow === 'function' ? getWindow() : null;
+        const pick = await dialog.showSaveDialog(w || undefined, { defaultPath: `${safeBase(name)}.${ext}`, filters: [{ name: DOC_EXT[ext], extensions: [ext] }] });
+        if (pick.canceled || !pick.filePath) return { ok: false, error: 'cancelled' };
+        const target = pick.filePath.toLowerCase().endsWith('.' + ext) ? pick.filePath : `${pick.filePath}.${ext}`;
         await fs.promises.writeFile(target, text, 'utf8');
         return { ok: true };
       } catch { return { ok: false, error: 'export' }; }
