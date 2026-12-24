@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **219** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **220** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -47,7 +47,7 @@
 			"x": 496,
 			"y": -64,
 			"width": 488,
-			"height": 3248,
+			"height": 3272,
 			"color": "4"
 		},
 		{
@@ -193,11 +193,11 @@
 		{
 			"id": "t-extensions",
 			"type": "text",
-			"text": "## extensions (3 test)\n\n[[extensions]]\n\n`extensions` · `ext-sandbox` · `ext-sandbox-host`",
+			"text": "## extensions (4 test)\n\n[[extensions]]\n\n`extensions` · `ext-sandbox` · `ext-sandbox-host` · `ext-signature`",
 			"x": 520,
 			"y": 2800,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "4"
 		},
 		{
@@ -205,7 +205,7 @@
 			"type": "text",
 			"text": "## git-github (15 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +9",
 			"x": 520,
-			"y": 2988,
+			"y": 3012,
 			"width": 440,
 			"height": 172,
 			"color": "4"

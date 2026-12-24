@@ -3,8 +3,8 @@ action: extensions
 purpose: Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, STATE]
-watches: [src/services/extensionsService.ts, electron/workspace/ext.cjs, src/components/ExtensionsPanel.tsx, src/services/extSandboxPolicy.ts, src/services/extSandboxHost.ts, src/services/extSandboxRuntime.ts, src/services/extSandboxStore.ts, src/services/useExtSandbox.ts, src/components/ExtSandboxUi.tsx, src/i18n/uiTextExtSandbox.ts, electron/workspace/ext-sandbox.cjs]
-enforcedBy: [scripts/tests/extensions.test.cjs, scripts/tests/ext-sandbox.test.cjs, scripts/tests/ext-sandbox-host.test.cjs]
+watches: [src/services/extensionsService.ts, electron/workspace/ext.cjs, src/components/ExtensionsPanel.tsx, src/services/extSandboxPolicy.ts, src/services/extSandboxHost.ts, src/services/extSandboxRuntime.ts, src/services/extSandboxStore.ts, src/services/useExtSandbox.ts, src/components/ExtSandboxUi.tsx, src/i18n/uiTextExtSandbox.ts, electron/workspace/ext-sandbox.cjs, electron/workspace/ext-signature.cjs, src/services/extSignature.ts, src/i18n/uiTextExtSig.ts, scripts/nova-ext.mjs]
+enforcedBy: [scripts/tests/extensions.test.cjs, scripts/tests/ext-sandbox.test.cjs, scripts/tests/ext-sandbox-host.test.cjs, scripts/tests/ext-signature.test.cjs]
 triggers: ["eklenti", "extension", "marketplace", "mağaza", "vsix", "open vsx", "tema yükle"]
 type: aksiyon
 ---
@@ -67,17 +67,19 @@ Ayar `extSandbox` (Ayarlar → Eklentiler, varsayılan **kapalı**) açıkken ç
 - **Maliyet:** her eklenti kendi işlemi demektir (en çok 5): ~100 MB boş işlem. KVKK: ölçüm yalnız cihazda, yalnız eklenti adı + sayı; kaydedilmez, ağa gitmez.
 - **Test:** birim `ext-sandbox.test.cjs` (nabız durum makinesi), `ext-sandbox-host.test.cjs` (Worker ping/pong, gerçek `fs.watch` ile izleme kapıları/debounce/ad süzgeci, `extsb:metrics` işlem eşlemesi, `frame-<ad>` konağı); gerçek Electron `E2E_ONLY=exthealth node scripts/e2e-live.cjs` (izleme, durum komutu, komut dışı döngü: yavaş uyarısı ~4 sn + sonlandırma ~7 sn, yavaş bellek sızıntısı: uyarı ~3,5 sn + sonlandırma ~10 sn, arayüz donmaz).
 
+## Eklenti imzası (24.12.2026)
+Ed25519 + `SIGNATURE.json` doğrulama (`ext-signature.cjs`), yerel TOFU, yerel değişiklik tespiti, imzasız "geliştirici modu" rozeti, `npm run nova-ext`. Mağaza ertelendi; imza zararsızlık garantisi değil. Ayrıntı: [[eklenti-imza-uygulama]], karar: [[eklenti-imza-magaza-tasarimi]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
-- **Ayrıntı notları:** [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]]
-- **Denetleyen testler:** `extensions.test.cjs`, `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`
-- **İzlediği kod:** `src/services/extensionsService.ts`, `electron/workspace/ext.cjs`, `src/components/ExtensionsPanel.tsx`, `src/services/extSandboxPolicy.ts`, `src/services/extSandboxHost.ts`, `src/services/extSandboxRuntime.ts`, `src/services/extSandboxStore.ts`, `src/services/useExtSandbox.ts`, `src/components/ExtSandboxUi.tsx`, `src/i18n/uiTextExtSandbox.ts`, `electron/workspace/ext-sandbox.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[security-kvkk]] (kod ×4, test ×2) · [[i18n]] (kod ×1)
-- **Açık işler:** [[20261223-191231-eklenti-izleme-saglik-ssh-e2e-1651|23.12.2026 · eklenti-izleme-saglik-ssh-e2e]]: SSH anahtar-dosyası girişi ve SSH arama kutuları gerçek Electron arayüzünde sürülmedi (ya… · [[20261223-163127-eklenti-calisma-ortami-fac3|23.12.2026 · eklenti-calisma-ortami]]: sert bellek sınırı yok (yalnız zaman aşımı + ayrı işlem); Open VSX VSIX'leri bu yola bağl…
-- **Son devir notları:** [[20261223-150949-eklenti-sandbox-d5ae|23.12.2026 · eklenti-sandbox]]
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işl…]] · [[DECISIONS#23.12.2026 — Açık işlerin kapatılması gerçek Electron senaryosu (newui), kapsam her arama kipinde, eklenti kod-değişim algısı, terminal bölme|23.12.2026 — Açık işlerin kapatılması: gerçek Electron …]] · [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]] · [[karar-2026-12#12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` eklentileri listeler; MCP kenar çubuğu ayrıntılı|12.12.2026 — Sohbette `/` araçları sunucuya göre, `@` e…]]
+- **Ayrıntı notları:** [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]]
+- **Denetleyen testler:** `extensions.test.cjs`, `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `ext-signature.test.cjs`
+- **İzlediği kod:** `src/services/extensionsService.ts`, `electron/workspace/ext.cjs`, `src/components/ExtensionsPanel.tsx`, `src/services/extSandboxPolicy.ts`, `src/services/extSandboxHost.ts`, `src/services/extSandboxRuntime.ts`, `src/services/extSandboxStore.ts`, `src/services/useExtSandbox.ts`, `src/components/ExtSandboxUi.tsx`, `src/i18n/uiTextExtSandbox.ts`, `electron/workspace/ext-sandbox.cjs`, `electron/workspace/ext-signature.cjs`, `src/services/extSignature.ts`, `src/i18n/uiTextExtSig.ts`, `scripts/nova-ext.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[security-kvkk]] (kod ×4, test ×2) · [[i18n]] (kod ×2)
+- **Açık işler:** [[20261224-083755-eklenti-imza-8d50|24.12.2026 · eklenti-imza]]: onay penceresi, palet komutları ve çalışırken değişim bildirimi gerçek Electron'da denenm… · [[20261223-191231-eklenti-izleme-saglik-ssh-e2e-1651|23.12.2026 · eklenti-izleme-saglik-ssh-e2e]]: SSH anahtar-dosyası girişi ve SSH arama kutuları gerçek Electron arayüzünde sürülmedi (ya… · [[20261223-163127-eklenti-calisma-ortami-fac3|23.12.2026 · eklenti-calisma-ortami]]: sert bellek sınırı yok (yalnız zaman aşımı + ayrı işlem); Open VSX VSIX'leri bu yola bağl…
+- **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Eklenti imzası yerel doğrulama çekirdeği + yerel TOFU + `nova-ext` aracı; mağaza ertelendi, geliştirici modu kalır (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti imzası: yerel doğrulama çekirdeği …]] · [[DECISIONS#23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işl…]] · [[DECISIONS#23.12.2026 — Açık işlerin kapatılması gerçek Electron senaryosu (newui), kapsam her arama kipinde, eklenti kod-değişim algısı, terminal bölme|23.12.2026 — Açık işlerin kapatılması: gerçek Electron …]] · [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -706,8 +706,9 @@ export interface ElectronBridge {
   /** Yerel eklenti çalışma ortamı (varsayılan KAPALI; ana süreç ayar/güven/yerel kapısını uygular). */
   extSandbox?: {
     enable: (on: boolean) => Promise<boolean>;
-    scan: () => Promise<{ ok: boolean; reason?: string; items: { dir: string; manifest?: unknown; manifestBytes?: number; digest?: string; approved?: boolean; error?: string }[] }>;
-    approve: (dir: string, digest: string) => Promise<{ ok: boolean; reason?: string }>;
+    scan: () => Promise<{ ok: boolean; reason?: string; items: { dir: string; manifest?: unknown; manifestBytes?: number; digest?: string; approved?: boolean; error?: string; sig?: { state: 'dev' | 'signed' | 'invalid'; code?: string; publisher?: string; keyId?: string; version?: string; firstSeen?: boolean; keyChanged?: boolean } }[] }>;
+    /** İmzalı pakette `keyId` (kullanıcının gördüğü yazar parmak izi) zorunlu; imzasız pakette verilmez. */
+    approve: (dir: string, digest: string, keyId?: string) => Promise<{ ok: boolean; reason?: string }>;
     revoke: (dir: string | null) => Promise<{ ok: boolean; removed: number }>;
     load: (dir: string) => Promise<{ ok: boolean; reason?: string; code?: string; digest?: string }>;
     canRead: (path: string) => Promise<boolean>;

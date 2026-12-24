@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { Puzzle, ShieldAlert, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextExtSandbox';
+import '../i18n/uiTextExtSig';
+import { formatFingerprint } from '../services/extSignature';
 import { clearExtNotice, closeExtConsent, useExtSandboxState } from '../services/extSandboxStore';
 
 const tx = (k: string) => t(k as Parameters<typeof t>[0]);
@@ -37,6 +39,22 @@ export const ExtSandboxUi: React.FC = () => {
                 <h2 className="text-[14px] font-medium text-zinc-100">{tx('esbTitle')}</h2>
                 <p className="mt-1 text-[12.5px] text-zinc-200 break-words">{tx('esbBody').replace('{name}', consent.name).replace('{version}', consent.version)}</p>
                 <p className="mt-1 text-[11.5px] text-amber-300">{tx('esbSource')}</p>
+                {consent.sig?.state === 'signed' ? (
+                  <div className="mt-3 text-[12px]" data-ext-sig="signed">
+                    <div className="text-zinc-300">{tx('esbSigSigned').replace('{publisher}', consent.sig.publisher ?? '')}</div>
+                    <div className="mt-1 text-zinc-400">{tx('esbSigFingerprint')}:</div>
+                    <div className="font-mono text-[11.5px] text-zinc-200 break-all" dir="ltr" data-ext-fingerprint>{formatFingerprint(consent.sig.keyId)}</div>
+                    {consent.sig.keyChanged
+                      ? <p className="mt-1 text-amber-300 leading-relaxed" data-ext-key-changed>{tx('esbSigKeyChanged')}</p>
+                      : <p className="mt-1 text-zinc-400 leading-relaxed">{tx(consent.sig.firstSeen ? 'esbSigFirst' : 'esbSigKnown')}</p>}
+                    <p className="mt-1 text-zinc-400 leading-relaxed">{tx('esbSigNote')}</p>
+                  </div>
+                ) : (
+                  <div className="mt-3 text-[12px]" data-ext-sig="dev">
+                    <div className="text-zinc-300">{tx('esbSigDev')}</div>
+                    <p className="mt-1 text-zinc-400 leading-relaxed">{tx('esbSigDevNote')}</p>
+                  </div>
+                )}
                 <div className="mt-3 text-[12px]">
                   <div className="text-zinc-300 mb-1">{tx('esbPermsTitle')}</div>
                   {consent.permissions.length === 0
@@ -48,7 +66,7 @@ export const ExtSandboxUi: React.FC = () => {
               </div>
             </div>
             <div className="flex flex-wrap justify-end gap-2 px-4 py-3 border-t border-nv-border shrink-0">
-              <button className={`${btn} bg-zinc-700/60 hover:bg-zinc-700 text-zinc-200`} onClick={() => void import('../services/extSandboxRuntime').then((m) => m.approveExtension(consent.dir, consent.digest))} data-ext-consent-allow>{tx('esbAllow')}</button>
+              <button className={`${btn} bg-zinc-700/60 hover:bg-zinc-700 text-zinc-200`} onClick={() => void import('../services/extSandboxRuntime').then((m) => m.approveExtension(consent.dir, consent.digest, consent.sig?.state === 'signed' ? consent.sig.keyId : undefined))} data-ext-consent-allow>{tx('esbAllow')}</button>
               <button className={`${btn} bg-indigo-600 hover:bg-indigo-500 text-white`} onClick={closeExtConsent} autoFocus data-ext-consent-deny>{tx('esbDeny')}</button>
             </div>
           </div>

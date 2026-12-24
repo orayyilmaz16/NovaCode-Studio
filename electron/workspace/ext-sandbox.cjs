@@ -5,11 +5,13 @@
 //    Eklenti kodu protokolden değil, burada doğrulanıp IPC ile gelir; böylece onaylanan bayt ile çalışan bayt aynıdır (TOCTOU yok).
 //  • Yükleyici: `.nova/extensions/<ad>/` yalnız çalışma klasörü içinden, sembolik bağ/junction reddi (gerçek yol eşitliği), boyut sınırı, SHA-256 özeti.
 //  • Onay deposu (userData/ext-consent.json): klasör + eklenti adı → kod özeti. Yalnız kullanıcı penceresinden gelen onay yazılır; yönetici/otomatik onay yok.
+//  • İmza (24.12.2026): `SIGNATURE.json` varsa paket doğrulanır (Ed25519 + dosya özetleri); yazar anahtarı yerel TOFU ile onay deposunda tutulur, imzasız klasör "geliştirici modu"dur.
 //  • IPC: extsb:enable | scan | approve | revoke | load | canRead | watch (dar fs.watch; olay → extsb:changed {names}). Hepsi: ayar açık + klasör güvenilir + yerel (ssh değil) olmadıkça reddedilir.
 // Eklenti verisi cihazdan çıkmaz: çerçeve ağ isteği yapamaz (connect-src 'none'). Kişisel veri: yalnız klasör yolu + eklenti adı + özet (yerel, 0600).
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const sig = require('./ext-signature.cjs'); // imza doğrulama çekirdeği (tek kaynak; araç scripts/nova-ext.mjs aynı modülü kullanır)
 
 const EXT_SCHEME = 'nova-ext';
 const FRAME_HOST = 'frame';
@@ -233,7 +235,12 @@ function createConsentStore(dirFn, folderKeyFn) {
       const j = JSON.parse(fs.readFileSync(file(), 'utf8'));
       if (j && j.items && typeof j.items === 'object') {
         for (const [k, v] of Object.entries(j.items).slice(0, LIMITS.maxConsents)) {
-          if (v && typeof v.digest === 'string' && /^[0-9a-f]{64}$/.test(v.digest)) items[k] = { digest: v.digest, name: String(v.name || '').slice(0, 40), version: String(v.version || '').slice(0, 20) };
+          if (v && typeof v.digest === 'string' && /^[0-9a-f]{64}$/.test(v.digest)) {
+            const it = { digest: v.digest, name: String(v.name || '').slice(0, 40), version: String(v.version || '').slice(0, 20) };
+            // İmzalı onay: yazar anahtarı parmak izi (TOFU) + paket özeti; üçü birlikte geçerli olmalı, aksi hâlde imzasız kayıt sayılır
+            if (typeof v.keyId === 'string' && /^[0-9a-f]{64}$/.test(v.keyId) && typeof v.pkgDigest === 'string' && /^[0-9a-f]{64}$/.test(v.pkgDigest)) { it.keyId = v.keyId; it.pkgDigest = v.pkgDigest; it.publisher = String(v.publisher || '').slice(0, 60); }
+            items[k] = it;
+          }
         }
       }
     } catch { items = {}; }
@@ -265,7 +272,7 @@ function createConsentStore(dirFn, folderKeyFn) {
 
 // ---------- IPC ----------
 /**
- * Bağımlılıklar: ipcMain, protocol, getRoot, isTrusted(root), isRemote(root), userDir(), folderKey(root), insideWorkspace(path), isValidPath(path), secretFile (RegExp).
+ * Bağımlılıklar: ipcMain, protocol, appVersion (imza minAppVersion denetimi; yoksa atlanır), getRoot, isTrusted(root), isRemote(root), userDir(), folderKey(root), insideWorkspace(path), isValidPath(path), secretFile (RegExp).
  * Dönen nesne testte (sahte bağımlılıklarla) kullanılır.
  */
 function create(deps) {
@@ -302,6 +309,21 @@ function create(deps) {
     return enabled;
   }
 
+  // Paketin imza durumu (her tarama/onay/yüklemede YENİDEN hesaplanır: yerel değişiklik tespiti). state: dev (imzasız) | signed | invalid.
+  // TOFU: onay kaydındaki keyId ile karşılaştırılır; anahtar değişirse keyChanged (sessiz geçiş yok, yeniden onay şart).
+  function inspectSig(real, root, dir) {
+    const pdir = path.join(real, '.nova', 'extensions', dir);
+    const c = consent.get(root, dir);
+    if (!sig.hasSignature(pdir)) return c && c.keyId ? { state: 'invalid', code: 'signature-removed' } : { state: 'dev' };
+    const v = sig.verifyPackage(pdir, { appVersion: deps.appVersion });
+    if (!v.ok) return { state: 'invalid', code: v.code };
+    const i = v.info;
+    if (c && c.keyId === i.keyId && sig.compareVersions(i.version, c.version) < 0) return { state: 'invalid', code: 'downgrade' }; // sürüm düşürme
+    const keyChanged = !!(c && c.keyId && c.keyId !== i.keyId);
+    return { state: 'signed', publisher: i.publisher, keyId: i.keyId, version: i.version, pkgDigest: i.pkgDigest, firstSeen: !(c && c.keyId), keyChanged };
+  }
+  const publicSig = (s) => (s.state === 'signed' ? { state: 'signed', publisher: s.publisher, keyId: s.keyId, version: s.version, firstSeen: s.firstSeen, keyChanged: s.keyChanged } : s);
+
   function scan() {
     const g = gate();
     if (!g.ok) return { ok: false, reason: g.reason, items: [] };
@@ -317,20 +339,31 @@ function create(deps) {
       try {
         const e = readExtension(g.real, dir);
         const c = consent.get(g.root, dir);
-        items.push({ dir, manifest: e.manifest, manifestBytes: e.manifestBytes, digest: e.digest, approved: !!c && c.digest === e.digest });
+        const s = inspectSig(g.real, g.root, dir);
+        const approved = !!c && c.digest === e.digest && (s.state === 'dev' ? !c.keyId : s.state === 'signed' && c.keyId === s.keyId && c.pkgDigest === s.pkgDigest);
+        items.push({ dir, manifest: e.manifest, manifestBytes: e.manifestBytes, digest: e.digest, approved, sig: publicSig(s) });
       } catch (err) { items.push({ dir, error: err && err.code ? err.code : 'read' }); }
     }
     return { ok: true, items };
   }
 
-  function approve(dir, digest) {
+  function approve(dir, digest, keyId) {
     const g = gate();
     if (!g.ok) return { ok: false, reason: g.reason };
     if (typeof digest !== 'string' || !/^[0-9a-f]{64}$/.test(digest)) return { ok: false, reason: 'digest' };
     try {
       const e = readExtension(g.real, dir);
       if (e.digest !== digest) return { ok: false, reason: 'changed' };
-      consent.set(g.root, dir, { digest, name: String(e.manifest.name), version: String(e.manifest.version) });
+      const s = inspectSig(g.real, g.root, dir);
+      if (s.state === 'invalid') return { ok: false, reason: `sig-${s.code}` };
+      const info = { digest, name: String(e.manifest.name), version: String(e.manifest.version) };
+      if (s.state === 'signed') {
+        // Kullanıcının GÖRDÜĞÜ parmak izi onaylanır: tarama ile onay arasında imza/anahtar değiştiyse onay yazılmaz
+        if (typeof keyId !== 'string' || !/^[0-9a-f]{64}$/.test(keyId)) return { ok: false, reason: 'key' };
+        if (keyId !== s.keyId) return { ok: false, reason: 'changed' };
+        info.keyId = s.keyId; info.pkgDigest = s.pkgDigest; info.publisher = s.publisher;
+      } else if (keyId !== undefined && keyId !== null) return { ok: false, reason: 'changed' };
+      consent.set(g.root, dir, info);
       return { ok: true };
     } catch (err) { return { ok: false, reason: err && err.code ? err.code : 'read' }; }
   }
@@ -348,7 +381,10 @@ function create(deps) {
     try {
       const e = readExtension(g.real, dir);
       const c = consent.get(g.root, dir);
+      const s = inspectSig(g.real, g.root, dir);
+      if (s.state === 'invalid') return { ok: false, reason: `sig-${s.code}` }; // imzalı paket değişmiş/bozuk: ÇALIŞMAZ (neden, onay denetiminden önce bildirilir)
       if (!c || c.digest !== e.digest) return { ok: false, reason: 'not-approved' };
+      if (s.state === 'signed' ? (c.keyId !== s.keyId || c.pkgDigest !== s.pkgDigest) : !!c.keyId) return { ok: false, reason: 'not-approved' };
       return { ok: true, code: e.code, digest: e.digest };
     } catch (err) { return { ok: false, reason: err && err.code ? err.code : 'read' }; }
   }
@@ -432,7 +468,7 @@ function create(deps) {
     // Her işleyici girdisini kendi gövdesinde doğrular (tür + isValidPath + ad deseni); asıl kapı (ayar/güven/yerel) iç işlevlerde.
     ipcMain.handle('extsb:enable', (_e, on) => (typeof on === 'boolean' ? setEnabled(on) : enabled));
     ipcMain.handle('extsb:scan', () => scan());
-    ipcMain.handle('extsb:approve', (_e, dir, digest) => (typeof dir === 'string' && deps.isValidPath(dir) && NAME_RE.test(dir) ? approve(dir, digest) : { ok: false, reason: 'name' }));
+    ipcMain.handle('extsb:approve', (_e, dir, digest, keyId) => (typeof dir === 'string' && deps.isValidPath(dir) && NAME_RE.test(dir) ? (keyId === undefined || keyId === null || (typeof keyId === 'string' && /^[0-9a-f]{64}$/.test(keyId)) ? approve(dir, digest, keyId) : { ok: false, reason: 'key' }) : { ok: false, reason: 'name' }));
     ipcMain.handle('extsb:revoke', (_e, dir) => (dir === null || (typeof dir === 'string' && deps.isValidPath(dir) && NAME_RE.test(dir)) ? revoke(dir) : { ok: false, removed: 0 }));
     ipcMain.handle('extsb:load', (_e, dir) => (typeof dir === 'string' && deps.isValidPath(dir) && NAME_RE.test(dir) ? load(dir) : { ok: false, reason: 'name' }));
     ipcMain.handle('extsb:watch', (_e, on) => (typeof on === 'boolean' ? (on ? startWatch() : (stopWatch(), { ok: true })) : { ok: false, reason: 'arg' }));

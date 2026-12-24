@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261224-083755-eklenti-imza-8d50|24.12.2026 · eklenti-imza]] → [[extensions]]
 - [[20261224-062235-a11y-audit-e2e-44b3|24.12.2026 · a11y-audit-e2e]] → [[qa-automation]]
 - [[20261224-061709-terminal-dorduncu-tur-4873|24.12.2026 · terminal-dorduncu-tur]] → [[terminal]]
 - [[20261224-060916-urun-bakim-sorun-bildir-56f7|24.12.2026 · urun-bakim-sorun-bildir]] → [[updates]]

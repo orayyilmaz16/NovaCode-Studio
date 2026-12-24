@@ -32,6 +32,7 @@
     "sync:server": "node server/sync-server.mjs",
     "analytics:server": "node server/analytics-server.mjs",
     "analytics:report": "node scripts/analytics-report.mjs",
+    "nova-ext": "node scripts/nova-ext.mjs",
     "test": "node scripts/run-tests.mjs",
     "test:changed": "node scripts/run-tests.mjs --changed",
     "docs:sync": "node scripts/top-docs.mjs sync",

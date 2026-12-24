@@ -291,7 +291,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   extSandbox: {
     enable: (on) => ipcRenderer.invoke('extsb:enable', on),
     scan: () => ipcRenderer.invoke('extsb:scan'),
-    approve: (dir, digest) => ipcRenderer.invoke('extsb:approve', dir, digest),
+    approve: (dir, digest, keyId) => ipcRenderer.invoke('extsb:approve', dir, digest, keyId),
     revoke: (dir) => ipcRenderer.invoke('extsb:revoke', dir),
     load: (dir) => ipcRenderer.invoke('extsb:load', dir),
     canRead: (p) => ipcRenderer.invoke('extsb:canRead', p),

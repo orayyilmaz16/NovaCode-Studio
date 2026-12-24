@@ -23,7 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261224-083754-nova-ext-araci-3c32|feat · nova-ext aracı]] → [[extensions]] · [[testing]]
+- [[20261224-083753-eklenti-imza-dogrulama-e832|feat · Eklenti imzası ve yazar onayı]] → [[extensions]] · [[testing]] · [[versioning]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
