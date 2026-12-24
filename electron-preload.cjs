@@ -305,7 +305,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     watch: (on) => ipcRenderer.invoke('extsb:watch', on),
     metrics: () => ipcRenderer.invoke('extsb:metrics'),
     setLimits: (warnMb, killMb) => ipcRenderer.invoke('extsb:setLimits', warnMb, killMb),
-    search: (dir, query) => ipcRenderer.invoke('extsb:search', dir, query),
+    search: (dir, query, opts) => ipcRenderer.invoke('extsb:search', dir, query, opts),
     init: (name, kind) => ipcRenderer.invoke('extsb:init', name, kind),
     onChanged: (callback) => {
       const listener = (_e, p) => { if (p && Array.isArray(p.names)) callback(p.names.filter((n) => typeof n === 'string').slice(0, 21)); };

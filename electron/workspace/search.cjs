@@ -134,6 +134,25 @@ async function searchText(root, { query, regex = false, caseSensitive = false, w
   return { results, truncated };
 }
 
+// Dosya adı/yol araması (yalnız göreli yol eşleşir, dosya içeriği okunmaz). Regex desteklenir: buildRe'nin ReDoS sezgisi + yol uzunluğu sınırı + zaman bütçesi.
+const MAX_REL_PATH = 500;
+async function searchFiles(root, { query, regex = false, caseSensitive = false, wholeWord = false, maxResults = 300, include = '', exclude = '', signal }) {
+  const re = buildRe(query, regex, caseSensitive, wholeWord);
+  if (!re) return { results: [], truncated: false, error: 'regex' };
+  const budget = newBudget();
+  const files = scopeFiles(root, await listFiles(root, signal, true), include, exclude);
+  const results = [];
+  for (const f of files) {
+    if ((signal && signal.aborted) || overBudget(budget)) break;
+    if (SECRET.test(f)) continue;
+    const rel = path.relative(root, f).split(path.sep).join('/');
+    if (rel.length > MAX_REL_PATH) continue;
+    if (re.test(rel)) { results.push({ path: f, rel, line: 1, text: '' }); if (results.length >= maxResults) return { results, truncated: true }; }
+  }
+  if (signal && signal.aborted) return { results, truncated: true, cancelled: true };
+  return { results, truncated: budget.hit, ...(budget.hit ? { timedOut: true } : {}) };
+}
+
 // Çok terimli akıllı arama: tek geçişte bir satırda birden çok terim aranır; her isabet hangi terimleri içerdiğini (t: indeksler) taşır.
 // Dosya adı/yol eşleşmeleri ayrıca döner (names). Terimler düz metindir (regex yok): ReDoS riski yoktur. Sıralama istemcidedir (searchSmart.ts).
 const MAX_TERMS = 8;
@@ -407,4 +426,4 @@ function register({ getRoot, getSsh }) {
   });
 }
 
-module.exports = { register, scopeFiles, searchText, searchMulti, cleanTerms, previewReplace, applyReplace, listFiles, invalidateFileList, IGNORED };
+module.exports = { register, scopeFiles, searchText, searchFiles, searchMulti, cleanTerms, previewReplace, applyReplace, listFiles, invalidateFileList, IGNORED };

@@ -23,6 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-175259-eklenti-arama-kipleri-febf|feat · Eklenti araması]] → [[extensions]] · [[search-palette]]
+- [[20261224-174639-kaydirma-esitleme-c420|feat · Kaydırmayı eşitle]] → [[motion]] · [[git-github]]
 - [[20261224-173724-calisma-agaclari-8395|feat · Çalışma ağaçları (git worktree)]] → [[git-github]] · [[terminal]]
 - [[20261224-173220-oturum-token-toplami-1156|feat · Oturum token toplamı]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[security-kvkk]]
 - [[20261224-171944-kisayol-on-ayarlari-9537|feat · Klavye ön ayarları]] → [[docs/brain/actions/shortcuts|shortcuts]] · [[http-client]] · [[settings]]

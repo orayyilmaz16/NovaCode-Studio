@@ -139,7 +139,12 @@ function workerBoot() {
     workspace: Object.freeze({
       readActiveFileText: function () { return rpc('workspace.readActiveFileText', []); },
       // Okuma yetkili (manifest izni "workspace.search"): düz metin sorgusu → [{ rel, line, text }]; izin yoksa çağrı reddedilir
-      search: function (query) { return rpc('workspace.search', [String(query)]).then(function (v) { return J.parse(v); }); }
+      // İsteğe bağlı 2. argüman: { regex, caseSensitive, wholeWord, files } (hepsi boolean; files = yalnız dosya adı araması, satır 1 / metin boş döner)
+      search: function (query, opts) {
+        var a = [String(query)];
+        if (opts !== undefined && opts !== null) { var o = {}; for (var k in opts) { if (Object.prototype.hasOwnProperty.call(opts, k)) o[k] = opts[k]; } a.push(o); }
+        return rpc('workspace.search', a).then(function (v) { return J.parse(v); });
+      }
     })
   });
   listen('message', function (ev) {
@@ -329,7 +334,7 @@ function buildTemplate(name, kind = 'hello') {
     `// ${name}: NovaCode local extension (created by "Create extension template").`,
     '// Runs isolated: no network, no file writes. It can only show messages until you add permissions to extension.json:',
     '//   "workspace.read"   -> nova.workspace.readActiveFileText()',
-    '//   "workspace.search" -> nova.workspace.search(query)',
+    '//   "workspace.search" -> nova.workspace.search(query, { regex, caseSensitive, wholeWord, files })',
     '// After editing, NovaCode stops the extension and asks for approval again.',
     `nova.commands.register('${name}.hello', async function () {`,
     `  await nova.window.showMessage('Hello from ${name}!');`,
@@ -542,14 +547,29 @@ function create(deps) {
   // ---- workspace.search: her çağrıda manifest izni + onay özeti yeniden denetlenir (renderer'ın iddiasına güvenilmez) ----
   const searchRate = new Map(); // eklenti adı → { start, count }
   const searchBusy = new Set();
-  async function search(dir, query) {
+  // workspace.search seçenekleri: yalnız dört mantıksal alan; başka anahtar/tür reddedilir (null). `files` = yalnız dosya adı kipi.
+  const SEARCH_OPT_KEYS = ['regex', 'caseSensitive', 'wholeWord', 'files'];
+  function searchOpts(o) {
+    if (o === undefined || o === null) return { regex: false, caseSensitive: false, wholeWord: false, files: false };
+    if (typeof o !== 'object' || Array.isArray(o) || Object.getPrototypeOf(o) !== Object.prototype) return null;
+    const out = { regex: false, caseSensitive: false, wholeWord: false, files: false };
+    for (const k of Object.keys(o)) {
+      if (!SEARCH_OPT_KEYS.includes(k) || typeof o[k] !== 'boolean') return null;
+      out[k] = o[k];
+    }
+    return out;
+  }
+  async function search(dir, query, rawOpts) {
     const g = gate();
     if (!g.ok) return { ok: false, reason: g.reason };
     if (typeof dir !== 'string' || !NAME_RE.test(dir)) return { ok: false, reason: 'name' };
     if (typeof query !== 'string') return { ok: false, reason: 'args' };
+    const so = searchOpts(rawOpts);
+    if (!so) return { ok: false, reason: 'args' };
     const q = query.trim();
     if (q.length < LIMITS.searchMinChars || q.length > LIMITS.searchMaxChars || CTRL_RE.test(q) || BIDI_RE.test(q)) return { ok: false, reason: 'args' };
-    if (typeof deps.searchText !== 'function') return { ok: false, reason: 'unavailable' };
+    const runSearch = so.files ? deps.searchFiles : deps.searchText;
+    if (typeof runSearch !== 'function') return { ok: false, reason: 'unavailable' };
     let e;
     try { e = readExtension(g.real, dir); } catch { return { ok: false, reason: 'not-found' }; }
     const c = consent.get(g.root, dir);
@@ -568,7 +588,7 @@ function create(deps) {
     const ac = new AbortController();
     const timer = setTimeout(() => ac.abort(), LIMITS.searchTimeoutMs);
     try {
-      const r = await deps.searchText(g.real, { query: q, regex: false, caseSensitive: false, wholeWord: false, maxResults: LIMITS.searchMaxResults, signal: ac.signal });
+      const r = await runSearch(g.real, { query: q, regex: so.regex, caseSensitive: so.caseSensitive, wholeWord: so.wholeWord, maxResults: LIMITS.searchMaxResults, signal: ac.signal });
       const results = [];
       for (const h of (r && Array.isArray(r.results) ? r.results : [])) {
         if (results.length >= LIMITS.searchMaxResults) break;
@@ -578,6 +598,7 @@ function create(deps) {
         if (!rel || rel === '..' || rel.startsWith('../') || path.isAbsolute(rel) || deps.secretFile.test(rel) || deps.secretFile.test(h.path) || rel === '.nova' || rel.startsWith('.nova/')) continue;
         results.push({ rel, line: h.line, text: String(h.text || '').slice(0, LIMITS.searchTextChars) });
       }
+      if (r && r.error === 'regex') return { ok: false, reason: 'regex' };
       return { ok: true, results, truncated: !!(r && (r.truncated || r.cancelled)) };
     } catch { return { ok: false, reason: 'failed' }; } finally { clearTimeout(timer); searchBusy.delete(dir); }
   }
@@ -630,7 +651,7 @@ function create(deps) {
     ipcMain.handle('extsb:watch', (_e, on) => (typeof on === 'boolean' ? (on ? startWatch() : (stopWatch(), { ok: true })) : { ok: false, reason: 'arg' }));
     ipcMain.handle('extsb:metrics', () => ({ ...metrics(), limits: { warnMb: memLimits.warnMb, killMb: memLimits.killMb } }));
     ipcMain.handle('extsb:setLimits', (_e, warnMb, killMb) => (typeof warnMb === 'number' && typeof killMb === 'number' ? setLimits(warnMb, killMb) : { ok: false, reason: 'arg' }));
-    ipcMain.handle('extsb:search', (_e, dir, query) => (typeof dir === 'string' && NAME_RE.test(dir) && typeof query === 'string' && query.length <= 400 ? search(dir, query) : { ok: false, reason: 'arg' }));
+    ipcMain.handle('extsb:search', (_e, dir, query, opts) => (typeof dir === 'string' && NAME_RE.test(dir) && typeof query === 'string' && query.length <= 400 ? search(dir, query, opts) : { ok: false, reason: 'arg' }));
     ipcMain.handle('extsb:init', (_e, name, kind) => (typeof name === 'string' && NAME_RE.test(name) && (kind === undefined || (typeof kind === 'string' && TEMPLATES.includes(kind))) ? init(name, kind) : { ok: false, reason: 'name' }));
     ipcMain.handle('extsb:canRead', (_e, p) => (typeof p === 'string' && deps.isValidPath(p) ? canRead(p) : false));
   }

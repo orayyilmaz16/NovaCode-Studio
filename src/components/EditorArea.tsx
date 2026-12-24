@@ -9,6 +9,7 @@ import { setActiveEditor, releaseActiveEditor, addFlushHandler, formatActiveDocu
 import { minimalEdit, prettierParserFor } from '../services/formatter';
 import { getBindings, formatCombo } from '../services/keybindings';
 import type { GroupId } from '../services/splitLayout';
+import { isScrollSyncOn, onScrollSyncChange, registerScrollEditor, setScrollSync } from '../services/scrollSync';
 import { setCursor } from '../services/cursorStore';
 import { setCompletionConfig, setCompletionMonaco } from '../services/aiCompletion';
 import { setHttpMonaco } from '../services/httpClient';
@@ -21,7 +22,7 @@ const LargeFileView = lazy(() => import('./LargeFileView')); // ≥5 MB metin do
 const DataViewer = lazy(() => import('./DataViewer').then((m) => ({ default: m.DataViewer }))); // CSV ızgarası / JSON ağacı / görsel (salt okunur, ilk kullanımda yüklenir)
 import { setMonacoForExtensions, useActiveEditorTheme } from '../services/extensionsService';
 import { diffLines } from '../services/lineDiff';
-import { TriangleAlert, X, Pin, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, ChevronRight, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis, Table2 } from 'lucide-react';
+import { ArrowDownUp, TriangleAlert, X, Pin, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, ChevronRight, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis, Table2 } from 'lucide-react';
 import { PopupMenu, type MenuItem } from './Menu';
 import { CollabPeerList } from './CollabPeerList';
 import type { CollabPeer } from '../services/collabRoom';
@@ -263,6 +264,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
   onSplitRight,
   onCloseSplit,
 }) => {
+  const [syncOn, setSyncOn] = useState(isScrollSyncOn);
+  useEffect(() => onScrollSyncChange(setSyncOn), []);
   // Ayarlar: yazı tipi, tema, imleç... değiştiği an editöre yansır (gerçek zamanlı).
   // Seçiciler: yalnız düzenleyici seçeneklerini (ve ihtiyaç duyulan tek tek ayarları) izler; AI tamamlama
   // ayarları yan etki olarak okunur, böylece onların kaydırıcısı bu bileşeni yeniden çizmez.
@@ -685,6 +688,11 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                 <SquareSplitHorizontal size={15} />
               </button>
             )}
+            {split && (
+              <button onClick={() => setScrollSync(!syncOn)} title={t('cmdScrollSync')} aria-label={t('cmdScrollSync')} aria-pressed={syncOn} data-scroll-sync className={`icon-btn ${syncOn ? 'text-indigo-400' : ''}`}>
+                <ArrowDownUp size={15} />
+              </button>
+            )}
             {split && onCloseSplit && (
               <button onClick={onCloseSplit} title={t('cmdCloseSplit')} aria-label={t('cmdCloseSplit')} className="icon-btn">
                 <X size={15} />
@@ -886,6 +894,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               ed.addCommand(mon.KeyMod.chord(mon.KeyMod.CtrlCmd | mon.KeyCode.KeyK, mon.KeyMod.CtrlCmd | mon.KeyCode.KeyF), () => { void formatActiveDocument(); });
               // Bağlam menüsü: seçili kodu snippet taslağına çevir (Snippet penceresi açılır; kaydetmek kullanıcıya kalır)
               ed.addAction({ id: 'nova.snippetFromSelection', label: t('snFromSelection'), contextMenuGroupId: '9_cutcopypaste', contextMenuOrder: 9, precondition: 'editorHasSelection', run: (e) => { const sel = e.getSelection(); const m = e.getModel(); if (sel && m && !sel.isEmpty()) requestSnippetDraft(m.getValueInRange(sel), m.getLanguageId()); } });
+              ed.onDidDispose(registerScrollEditor(groupId, ed)); // bölünmüş editörde kaydırma eşitleme (açıksa)
               setEditorInstance(ed);
               if (focusedRef.current) setActiveEditor(ed);
               ed.onDidFocusEditorText(() => { setActiveEditor(ed); reportRef.current(); onFocusGroup?.(groupId); });

@@ -3,8 +3,8 @@
 // Her gelen ileti extSandboxPolicy.ts'ten geçer (boyut, şema, izin kapısı, hız, bekleyen çağrı sınırı); ihlalde çerçeve KALDIRILIR (Worker ölür)
 // ve eklenti bu oturumda (aynı kod özetiyle) yeniden başlatılmaz. Çerçeve sayfası ana süreçteki `nova-ext:` protokolünden gelir (başlık CSP'li).
 import {
-  DEFAULT_MEM_LIMITS, EXT_LIMITS, authorizeCall, canQueueCall, capReadResult, capSearchResults, formatExtMessage, hbPong, hbSample, hbTick, newHeartbeat, parseExtMessage, parseSearchArgs, parseShowMessageArgs, rateAllow, slowNoticeAllowed, windowAllow,
-  type ExtHealth, type MemLimits, type ExtManifest, type ExtMethod, type ExtPermission, type Heartbeat, type HostToExt
+  DEFAULT_MEM_LIMITS, EXT_LIMITS, authorizeCall, canQueueCall, capReadResult, capSearchResults, formatExtMessage, hbPong, hbSample, hbTick, newHeartbeat, parseExtMessage, parseSearchArgs, parseSearchOpts, parseShowMessageArgs, rateAllow, slowNoticeAllowed, windowAllow,
+  type ExtHealth, type ExtSearchOpts, type MemLimits, type ExtManifest, type ExtMethod, type ExtPermission, type Heartbeat, type HostToExt
 } from './extSandboxPolicy';
 
 export const EXT_FRAME_URL = 'nova-ext://frame/frame.html';
@@ -28,7 +28,7 @@ export interface ExtHostEnv {
   /** "Yavaş" bildirimi susturulmuş eklenti adları (yalnız bildirim: ölçüm ve sonlandırma sınırı sürer). */
   slowIgnored?(): readonly string[];
   /** workspace.search: ana süreç eklenti adı + sorgu ile arar (izin/gizli dosya/kök denetimi orada da yapılır). Ham sonuç listesi ya da null. */
-  search?(extName: string, query: string): Promise<unknown>;
+  search?(extName: string, query: string, opts?: ExtSearchOpts): Promise<unknown>;
 }
 
 export interface ExtMetric { name: string; lagMs: number; memBytes: number | null; cpu: number | null }
@@ -266,11 +266,13 @@ export class ExtHost {
       // İzin (authorizeCall) yukarıda geçti. Sıra: argüman → eklenti başına hız sınırı → ana süreç (orada izin/kök/gizli dosya yeniden denetlenir) → sonuç süzgeci.
       const a = parseSearchArgs(args);
       if (!a.ok) { reply(false, { error: a.error }); return; }
+      const so = parseSearchOpts(args); // parseSearchArgs doğruladı; burada yalnız değeri alırız
+      if (!so.ok) { reply(false, { error: so.error }); return; }
       if (!windowAllow(inst.searchRate, Date.now(), EXT_LIMITS.searchWindowMs, EXT_LIMITS.searchPerWindow)) { reply(false, { error: 'search-rate' }); return; }
       if (!this.env.search) { reply(false, { error: 'search-unavailable' }); return; }
       try {
         const raw = await Promise.race([
-          this.env.search(inst.name, a.value),
+          this.env.search(inst.name, a.value, so.value),
           new Promise<null>((r) => setTimeout(() => r(null), EXT_LIMITS.callTimeoutMs))
         ]);
         if (raw === null || raw === undefined) { reply(false, { error: 'search-denied' }); return; }

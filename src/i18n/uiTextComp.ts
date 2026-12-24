@@ -382,6 +382,9 @@ export const COMP_TEXT = {
   kbPresetUndo: {
     tr: "Geri al", en: "Undo", de: "Rückgängig", ru: "Отменить", ar: "تراجع", es: "Deshacer", fr: "Annuler", az: "Geri al",
   },
+  cmdScrollSync: {
+    tr: "Kaydırmayı eşitle", en: "Sync scrolling", de: "Scrollen synchronisieren", ru: "Синхронная прокрутка", ar: "مزامنة التمرير", es: "Sincronizar desplazamiento", fr: "Synchroniser le défilement", az: "Sürüşdürməni sinxronlaşdır",
+  },
 } satisfies Record<string, Dict>;
 
 export type CompTextKey = keyof typeof COMP_TEXT;
