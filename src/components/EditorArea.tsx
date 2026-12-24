@@ -703,12 +703,6 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                 >
                   <Users size={11} />
                   <span className="hidden @lg:inline whitespace-nowrap">{label}</span>
-                  {collabStatus === 'synced' && collabPeerList.length > 0 && (
-                    <span className="flex items-center gap-0.5" aria-label={t('edCollabPeers').replace('{n}', String(collabPeerList.length))}>
-                      {collabPeerList.slice(0, 4).map((p) => <span key={p.id} className="w-1.5 h-1.5 rounded-full" style={{ background: p.color }} />)}
-                      <span className="tabular-nums">{collabPeerList.length}</span>
-                    </span>
-                  )}
                 </span>
               );
             })()}

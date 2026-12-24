@@ -8,7 +8,7 @@ purpose: Ajanlar penceresinin (Agent Window) görsel düzeni ve sol şerit tasar
 > Üst aksiyon: [[ui-design]] (kurallar, güvenlik sınırları ve doğrulama orada). Bu not o aksiyonun ayrıntı bölümleridir; yeni ayrıntı buraya, yeni kural üst aksiyona yazılır.
 
 ## Agent Window sol şerit
-09.12.2026: "Özelleştirmeler"in üstündeki `AgentGithub` listesi şeritten kaldırıldı (depolar üstteki GitHub menüsünde). `AgentGithub.tsx` şu an kullanılmıyor.
+09.12.2026: "Özelleştirmeler"in üstündeki `AgentGithub` listesi şeritten kaldırıldı (depolar üstteki GitHub menüsünde). `AgentGithub.tsx` kullanılmadığı için 24.12.2026'da silindi.
 
 09.12.2026: sol gezinme kapanınca görüntüleyici boşalan yeri devralır (`AgentWindow` `settled.left`); sohbet sütunu `.aw-chat-col` (max 920px, ortalı); kod/fark satırı hover + `aw-term-in [data-row]` girişi.
 

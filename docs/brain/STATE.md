@@ -143,7 +143,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2029 |
+| `src/App.tsx` | 1999 |
 | `src/main.tsx` | 46 |
 | `src/types.ts` | 930 |
 
@@ -156,7 +156,6 @@
 | `src/components/AgentBoardPane.tsx` | 147 |
 | `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 341 |
-| `src/components/AgentGithub.tsx` | 136 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentRepoPane.tsx` | 159 |
@@ -188,7 +187,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 230 |
-| `src/components/EditorArea.tsx` | 990 |
+| `src/components/EditorArea.tsx` | 984 |
 | `src/components/EditorNavHost.tsx` | 65 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 68 |
@@ -235,6 +234,7 @@
 | `src/components/PortsPanel.tsx` | 152 |
 | `src/components/Preview.tsx` | 389 |
 | `src/components/ProblemsPanel.tsx` | 87 |
+| `src/components/ProductHost.tsx` | 104 |
 | `src/components/PromptLibrary.tsx` | 132 |
 | `src/components/PromptParamForm.tsx` | 49 |
 | `src/components/PtyView.tsx` | 217 |
@@ -292,7 +292,7 @@
 | `src/services/analytics.ts` | 72 |
 | `src/services/announcer.ts` | 40 |
 | `src/services/appHelpers.ts` | 38 |
-| `src/services/appMenus.ts` | 228 |
+| `src/services/appMenus.ts` | 233 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
@@ -388,6 +388,7 @@
 | `src/services/recentCommands.ts` | 34 |
 | `src/services/recentFiles.ts` | 34 |
 | `src/services/recentFolders.ts` | 34 |
+| `src/services/reportIssue.ts` | 65 |
 | `src/services/searchPresets.ts` | 60 |
 | `src/services/searchSmart.ts` | 300 |
 | `src/services/secretScan.ts` | 26 |
@@ -453,12 +454,12 @@
 | `src/services/useWorkspaceOpen.ts` | 154 |
 | `src/services/userSnippets.ts` | 57 |
 | `src/services/viewerKind.ts` | 14 |
-| `src/services/whatsNew.ts` | 84 |
+| `src/services/whatsNew.ts` | 114 |
 
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 996 |
+| `src/i18n/uiText.ts` | 997 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -486,6 +487,7 @@
 | `src/i18n/uiTextNotebook.ts` | 92 |
 | `src/i18n/uiTextOpenItems.ts` | 42 |
 | `src/i18n/uiTextPrivacy.ts` | 65 |
+| `src/i18n/uiTextProduct.ts` | 62 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextRemoteIo.ts` | 167 |
 | `src/i18n/uiTextScm.ts` | 603 |
@@ -695,6 +697,7 @@
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
+| `scripts/tests/product-support.test.cjs` | 83 |
 | `scripts/tests/prompt-library.test.cjs` | 96 |
 | `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
@@ -766,7 +769,7 @@
 | `scripts/tests/viewers.test.cjs` | 175 |
 | `scripts/tests/virtual-tree.test.cjs` | 19 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
-| `scripts/tests/whats-new.test.cjs` | 64 |
+| `scripts/tests/whats-new.test.cjs` | 65 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 | `scripts/tests/workflow-tools.test.cjs` | 77 |
 | `scripts/tests/zip.test.cjs` | 81 |

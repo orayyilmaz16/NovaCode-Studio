@@ -23,6 +23,9 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-060914-katilimci-noktalari-sade-4b1a|improve · Ortak düzenleme]] → [[collab-invite]] · [[sync-deploy]]
+- [[20261224-060912-yenilikler-sessiz-rozet-f274|improve · Yenilikler]] → [[updates]] · [[search-palette]]
+- [[20261224-060909-sorun-bildir-taslak-7dcf|feat · Sorun bildir]] → [[git-github]] · [[docs/brain/actions/audit|audit]] · [[qa-agile]]
 - [[20261223-192933-git-head-karsilastir-8096|feat · Git HEAD ile karşılaştır]] → [[explorer]] · [[git-github]] · [[versioning]]
 - [[20261223-192932-git-gecmis-sayfalama-abad|feat · Geçmişte daha fazla commit]] → [[source-control]] · [[merge-conflicts]] · [[git-github]]
 - [[20261223-192931-git-satir-sahneleme-5c34|feat · Satır satır sahneleme]] → [[source-control]] · [[testing]] · [[git-github]]

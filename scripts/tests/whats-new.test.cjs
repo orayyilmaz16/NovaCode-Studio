@@ -57,8 +57,9 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     const def = (schema.settings || schema.items || Object.values(schema).find(Array.isArray) || []).find((x) => x.id === 'whatsNewOnUpdate');
     ok(def && def.default === true && def.type === 'toggle', 'ayar: whatsNewOnUpdate varsayılan açık');
     const app = fs.readFileSync(path.join(root, 'src', 'App.tsx'), 'utf8');
-    ok(/markSeen\(localStorage, cur\)[\s\S]{0,200}loadNotes/.test(app), 'App: önce işaretle, sonra notları yükle (tekrar göstermez)');
-    ok(/!restoreOffer && !analytics\.ask/.test(app.slice(app.indexOf('<WhatsNew'), app.indexOf('<WhatsNew') + 0) + app.slice(app.indexOf('{whatsNew &&'), app.indexOf('{whatsNew &&') + 120)), 'App: oturum geri yükleme/analitik onayı açıkken karşılama bekler');
+    ok(!/<WhatsNew\b/.test(app) && /<ProductHost\b/.test(app), 'App: pencere zorla açılmaz; ProductHost rozetle yönetir (24.12.2026)');
+    const host = fs.readFileSync(path.join(root, 'src', 'components', 'ProductHost.tsx'), 'utf8');
+    ok(/noteLaunch\(localStorage/.test(host) && !/setWin\([^)]*\)\s*;?\s*\}\s*catch/.test(host), 'ProductHost: açılışta yalnız rozet bekletir');
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm yenilikler testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });
