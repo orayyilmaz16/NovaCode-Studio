@@ -5,7 +5,7 @@ Git tab → **Sign in with GitHub**. It uses the device-code flow: a GitHub page
 
 ## Daily flow
 1. **Diff tab:** see changes side by side or inline.
-2. **Hunk staging:** stage or unstage only the selected hunk, not the whole file. You can also pick single lines of a block (see below). It is disabled for new/deleted, binary and non-UTF-8 files (the whole file can still be staged).
+2. **Hunk staging:** stage or unstage only the selected hunk, not the whole file. You can also pick single lines of a block (see below). New, deleted and untracked files only support line selection; it is disabled for binary and non-UTF-8 files (the whole file can still be staged).
 3. **Commit:** with nothing staged, the Commit button stages all changes (new files included) with your confirmation and commits. Secret files (`.env`, keys) are never staged.
 4. **✦ commit message:** the local model reads the changes and writes a Conventional Commits message. Secret, lock and binary file contents are not sent to the model.
 5. **Smart main button** changes with state: Commit → Publish branch → Push ↑N → Pull ↓N → Sync ↑N ↓M.
@@ -60,7 +60,7 @@ The compare button on the branch row compares two branches (or a remote branch o
 The button next to the commit box writes a Conventional Commits type (feat, fix, docs...) at the start of the message or replaces the existing one. "Insert the project's commit template" adds the file set in `commit.template` (only inside the project or your home folder, up to 16 KB). Your own text is never removed.
 
 ## Line-by-line staging and discard
-In the **Change blocks** bar of a diff tab, the **Select lines** button next to a block opens its lines as checkboxes. Tick the ones you want, then press **Stage selected lines** (on a staged diff: **Unstage**) or **Discard selected lines**. Discarding changes the file in your working tree and cannot be undone, so it asks first. Keyboard: Space selects, Up/Down move between lines, Ctrl+Enter applies, Esc closes. If the file changed in the meantime or the patch does not fit, nothing is written and the list refreshes. Very large blocks (over 400 lines) can only be handled as a whole block.
+In the **Change blocks** bar of a diff tab, the **Select lines** button next to a block opens its lines as checkboxes. Tick the ones you want, then press **Stage selected lines** (on a staged diff: **Unstage**) or **Discard selected lines**. Discarding changes the file in your working tree and cannot be undone, so it asks first. Keyboard: Space selects, Up/Down move between lines, Ctrl+Enter applies, Esc closes. If the file changed in the meantime or the patch does not fit, nothing is written and the list refreshes. Very large blocks (over 400 lines) can only be handled as a whole block. New/deleted/untracked files have no discard, and secret files (.env, keys) are never staged. If the index and working tree use different line endings (LF/CRLF), a warning shows after the action; the "n lines applied" message stays after the list refreshes.
 
 ## More commits in history
 The commit graph shows the first 150 commits. **Load more** below it adds older commits 100 at a time (up to 2000). Branch and merge lines continue; this view is read-only.

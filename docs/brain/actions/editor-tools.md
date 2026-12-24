@@ -62,6 +62,6 @@ Sekme bağlam menüsünde ve komut paletinde **Diskle karşılaştır**: sekmede
 - **Komşu aksiyonlar:** [[explorer]] (kod ×2, test ×2) · [[terminal]] (kod ×1, test ×1) · [[i18n]] (kod ×2) · [[search-palette]] (test ×1)
 - **Açık işler:** [[20261223-185751-editor-gezgin-3-8522|23.12.2026 · editor-gezgin-3]]: gerçek Electron'da elle denenmedi (tür süzgeci, sekme grupları penceresi, Monaco'da çevir… · [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]]: gerçek Electron'da elle denenmedi (sekme menüsü, görünüm menüsü, indirme/kaydetme pencere…
 - **Son devir notları:** [[20261223-163958-editor-menuleri-ccd8|23.12.2026 · editor-menuleri]]
-- **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Yeni/silinen/izlenmeyen dosyada satır seçimi, CRLF uyarısı, kalıcı başarı mesajı (veri cihazdan çıkmaz)|24.12.2026 — Yeni/silinen/izlenmeyen dosyada satır seçi…]] · [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

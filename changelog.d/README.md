@@ -23,6 +23,9 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-053617-git-satir-crlf-uyari-460a|improve · Satır sonu uyarısı]] → [[editor-tools]] · [[source-control]]
+- [[20261224-053616-git-satir-mesaj-kalici-cb5a|fix · Satır işlemi mesajı kalıcı]]
+- [[20261224-053613-git-satir-yeni-dosya-5720|feat · Yeni/silinen/izlenmeyen dosyada satır seçimi]] → [[explorer]] · [[source-control]]
 - [[20261223-192933-git-head-karsilastir-8096|feat · Git HEAD ile karşılaştır]] → [[explorer]] · [[git-github]] · [[versioning]]
 - [[20261223-192932-git-gecmis-sayfalama-abad|feat · Geçmişte daha fazla commit]] → [[source-control]] · [[merge-conflicts]] · [[git-github]]
 - [[20261223-192931-git-satir-sahneleme-5c34|feat · Satır satır sahneleme]] → [[source-control]] · [[testing]] · [[git-github]]

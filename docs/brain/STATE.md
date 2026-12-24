@@ -97,9 +97,10 @@
 | `electron/dev/notebook-kernel.cjs` | 196 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-extras.cjs` | 48 |
-| `electron/git/git-hunks.cjs` | 121 |
-| `electron/git/git-lines.cjs` | 103 |
-| `electron/git/git.cjs` | 804 |
+| `electron/git/git-hunks.cjs` | 127 |
+| `electron/git/git-lines.cjs` | 154 |
+| `electron/git/git-parse.cjs` | 191 |
+| `electron/git/git.cjs` | 897 |
 | `electron/git/github.cjs` | 562 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
@@ -145,7 +146,7 @@
 |---|---|
 | `src/App.tsx` | 2029 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 930 |
+| `src/types.ts` | 932 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -187,7 +188,7 @@
 | `src/components/DbView.tsx` | 207 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
-| `src/components/DiffHunks.tsx` | 230 |
+| `src/components/DiffHunks.tsx` | 235 |
 | `src/components/EditorArea.tsx` | 990 |
 | `src/components/EditorNavHost.tsx` | 65 |
 | `src/components/ErrorBoundary.tsx` | 71 |
@@ -458,7 +459,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 996 |
+| `src/i18n/uiText.ts` | 997 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -477,6 +478,7 @@
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextExtSandbox.ts` | 111 |
 | `src/i18n/uiTextGitExtras.ts` | 132 |
+| `src/i18n/uiTextGitLines.ts` | 27 |
 | `src/i18n/uiTextGitLocal.ts` | 81 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextHelp.ts` | 135 |
@@ -638,13 +640,14 @@
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
 | `scripts/tests/git-compare.test.cjs` | 135 |
-| `scripts/tests/git-hunks.test.cjs` | 176 |
+| `scripts/tests/git-hunks.test.cjs` | 178 |
 | `scripts/tests/git-lines.test.cjs` | 159 |
 | `scripts/tests/git-local-ui.test.cjs` | 66 |
 | `scripts/tests/git-numstat.test.cjs` | 68 |
 | `scripts/tests/git-primary.test.cjs` | 151 |
 | `scripts/tests/git-scope.test.cjs` | 69 |
 | `scripts/tests/git-ui-actions.test.cjs` | 77 |
+| `scripts/tests/git-whole.test.cjs` | 106 |
 | `scripts/tests/git.test.cjs` | 192 |
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |

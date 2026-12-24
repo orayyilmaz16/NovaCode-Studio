@@ -143,7 +143,9 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exit
   write('yeni.txt', 'a\nb\n');
   g('add', 'yeni.txt');
   const nf = await call('git:hunks', dir, { path: 'yeni.txt', staged: true });
-  ok(nf.success && !nf.supported && nf.reason === 'newOrDeleted', 'yeni dosya: desteklenmiyor, nedeni bildirildi');
+  ok(nf.success && nf.supported && nf.kind === 'new', 'yeni dosya: yalnız satır modu (tür: new)');
+  const nfa = await call('git:applyHunks', dir, { path: 'yeni.txt', staged: true, indices: [0], stamp: nf.stamp });
+  ok(!nfa.success && nfa.stderr === 'newOrDeleted', 'yeni dosyada blok sahnelemesi reddedilir', JSON.stringify(nfa));
   const untracked = await call('git:hunks', dir, { path: 'hic-yok.txt', staged: false });
   ok(untracked.success && untracked.supported && untracked.hunks.length === 0, 'izlenmeyen/değişmemiş dosya: blok yok');
 
