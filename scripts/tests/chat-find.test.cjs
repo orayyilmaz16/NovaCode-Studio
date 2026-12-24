@@ -24,8 +24,20 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     ok(S.stepIndex(0, 0, 1) === -1, 'eşleşme yokken -1');
     ok(S.counterText(0, 12) === '1 / 12' && S.counterText(-1, 0) === '', 'sayaç metni');
 
+    // Satır içi sınırı aşan eşleşme: "mer" + "haba" ayrı düğümler (kalın), aynı blokta
+    const B = {}, C = {};
+    const parts = [{ text: 'say mer', block: B }, { text: 'haba dünya', block: B }, { text: 'haba', block: C }];
+    const am = S.findAcrossParts(parts, 'merhaba');
+    ok(am.length === 1 && am[0].startPart === 0 && am[0].startOffset === 4 && am[0].endPart === 1 && am[0].endOffset === 4, 'eşleşme düğüm sınırını aşar', JSON.stringify(am));
+    ok(S.findAcrossParts([{ text: 'mer', block: B }, { text: 'haba', block: C }], 'merhaba').length === 0, 'eşleşme bloklar arasına taşmaz');
+    ok(S.findAcrossParts([{ text: 'a', block: B }, { text: 'b', block: B }, { text: 'c', block: B }], 'abc').length === 1, 'üç düğümlü eşleşme');
+    const one = S.findAcrossParts([{ text: 'abc abc', block: B }], 'abc');
+    ok(one.length === 2 && one[1].startOffset === 4 && one[1].endOffset === 7, 'tek düğümde birden çok eşleşme');
+    ok(S.findAcrossParts(Array.from({ length: 800 }, () => ({ text: 'x', block: B })), 'x').length === S.FIND_MAX_MATCHES, 'birleşik aramada da sınırlı');
+    ok(S.findAcrossParts(parts, '  ').length === 0, 'boş sorgu');
+
     const find = rd('src/components/ChatFind.tsx');
-    ok(/CSS as unknown as \{ highlights/.test(find) && /querySelectorAll\('\.ai-msg'\)/.test(find) && /createTreeWalker/.test(find), 'ChatFind: CSS Özel Vurgu API\'si ile ileti metinlerini boyar');
+    ok(/CSS as unknown as \{ highlights/.test(find) && /querySelectorAll\('\.ai-msg'\)/.test(find) && /createTreeWalker/.test(find) && /findAcrossParts/.test(find), 'ChatFind: CSS Özel Vurgu API\'si ile ileti metinlerini boyar');
     ok(!/innerHTML|dangerouslySetInnerHTML|insertAdjacentHTML/.test(find), 'ChatFind: DOM\'a HTML yazmaz');
     ok(/e\.key === 'Enter'/.test(find) && /e\.shiftKey \? -1 : 1/.test(find) && /e\.key === 'Escape'/.test(find), 'Enter sonraki, Shift+Enter önceki, Esc kapatır');
     ok(/aria-live="polite"/.test(find) && !/role="alert"/.test(find) && !/role="status"/.test(find), 'sayaç canlı bölgesi polite (alert/status değil)');

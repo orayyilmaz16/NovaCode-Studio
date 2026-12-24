@@ -44,6 +44,8 @@ export function previewToBody(root: HTMLElement, sanitize: (html: string) => str
   const clone = root.cloneNode(true) as HTMLElement;
   // Görev listesi onay kutuları (input atılacağı için) ☑/☐ metnine çevrilir; kod bloğu "kopyala" düğmeleri aşağıda atılır
   clone.querySelectorAll('input[type="checkbox"]').forEach((c) => c.replaceWith(document.createTextNode((c as HTMLInputElement).checked ? '\u2611 ' : '\u2610 ')));
+  // Tablo başlığı sıralama düğmeleri ve dipnot numaraları: düğme atılır, metni kalır (başlık/numara kaybolmaz)
+  clone.querySelectorAll('button[data-md-sort], button[data-md-fnref]').forEach((b) => b.replaceWith(...Array.from(b.childNodes)));
   clone.querySelectorAll('button').forEach((b) => {
     const url = b.getAttribute('title') ?? '';
     if (/^https:\/\//i.test(url)) b.replaceWith(document.createTextNode(`${b.textContent ?? ''} (${url})`));

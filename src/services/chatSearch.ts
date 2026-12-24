@@ -44,3 +44,39 @@ export function stepIndex(cur: number, count: number, dir: 1 | -1): number {
 
 /** Sayaç metni: "3 / 12", eşleşme yoksa boş ("0 / 0" yerine bileşen kendi metnini gösterir). */
 export const counterText = (cur: number, count: number): string => (count > 0 ? `${cur + 1} / ${count}` : '');
+
+export interface FindPart { text: string; /** Aynı blokta (paragraf, liste öğesi, kod bloğu…) olan parçalar birleştirilir; eşleşme bloklar arasına taşmaz. */ block: unknown }
+export interface PartMatch { startPart: number; startOffset: number; endPart: number; endOffset: number }
+
+/**
+ * Metin düğümlerini (satır içi biçim: **kalın**, `kod`, bağlantı…) bloğa göre birleştirip arar; eşleşme düğüm sınırını aşabilir.
+ * Sonuç (parça, ofset) çiftleridir; arayüz bunu Range'e çevirir. Bitiş her zaman eşleşmenin SON karakterini içeren parçadadır.
+ */
+export function findAcrossParts(parts: readonly FindPart[], query: string, max = FIND_MAX_MATCHES): PartMatch[] {
+  const q = fold(cleanQuery(query));
+  if (!q) return [];
+  const out: PartMatch[] = [];
+  let i = 0;
+  while (i < parts.length && out.length < max) {
+    let j = i;
+    while (j + 1 < parts.length && parts[j + 1].block === parts[i].block) j++;
+    // grup [i..j]: her parçanın birleşik metindeki başlangıcı
+    const starts: number[] = [];
+    let joined = '';
+    for (let k = i; k <= j; k++) { starts.push(joined.length); joined += parts[k].text; }
+    const locate = (pos: number, isEnd: boolean): [number, number] => {
+      // isEnd: pos bitiş dışlayıcı; son karakterin parçasını bul
+      const p = isEnd ? pos - 1 : pos;
+      let lo = 0;
+      for (let k = 0; k < starts.length; k++) if (starts[k] <= p) lo = k;
+      return [i + lo, pos - starts[lo]];
+    };
+    for (const [a, b] of findRanges(joined, q, max - out.length)) {
+      const [sp, so] = locate(a, false);
+      const [ep, eo] = locate(b, true);
+      out.push({ startPart: sp, startOffset: so, endPart: ep, endOffset: eo });
+    }
+    i = j + 1;
+  }
+  return out;
+}
