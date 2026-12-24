@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 24.12.2026: 6. iş yükü dilim 10: gezinti izi klasör/simge menüsü (F2). Açık: yok. <!-- alan: editor-tools -->
 - 24.12.2026: 6. iş yükü dilim 9: tema canlı düzenleyici (F34), yerel renk girdisi, ortak kontrast denetimi. Açık: yok. <!-- alan: settings -->
 - 24.12.2026: 6. iş yükü dilim 8: OpenAPI/Swagger önizleme + .http üretimi (F25); js-yaml doğrudan bağımlılık (DECISIONS). Açık: yok. <!-- alan: data-viewers -->
 - 24.12.2026: 6. iş yükü dilim 7: NOVA.md proje hafızası + gönderilen dosyanın görünmesi + sembolik bağ reddi (F12). Açık: yok. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 24.12.2026: 6. iş yükü dilim 5: eklenti workspace.search regex/büyük-küçük harf/tam kelime/dosya adı kipleri (F27); yeni izin yok. Açık: yok. <!-- alan: extensions -->
 - 24.12.2026: 6. iş yükü dilim 5: bölünmüş editörde kaydırma eşitleme (F5). Açık: yok. <!-- alan: editor-tools -->
 - 24.12.2026: 6. iş yükü dilim 4: sohbet oturumu token toplamı (F17 kısmen) ve git çalışma ağaçları yöneticisi (F10). Açık: sağlayıcı bazlı toplam ve maliyet gösterimi (fiyat bilgisi kaynağı kararı gerekir). <!-- alan: ai-assistant -->
-- 24.12.2026: 6. iş yükü dilim 3: klavye ön ayarları JetBrains/Sublime (F31) + geri al; e2e kbpreset. Not: listedeki F1 (yapısal seçim: Monaco Shift+Alt+Sağ yerleşik), F6 (oturum geri yükleme: useSessionPersistence), F18 (görev çalıştırıcı: TaskPicker), F24 (SQLite geçmişi/dışa aktarma), F32 (zen), F35 (Başlarken) zaten var. Açık: yok. <!-- alan: shortcuts -->
 <!-- durum:end -->

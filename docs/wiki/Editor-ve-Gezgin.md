@@ -45,6 +45,7 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - **Sekme sabitleme:** sekmedeki iğneye basınca sekme başa gelir ve Ctrl+W, orta tık ya da X ile kapanmaz; iğneyi tekrar basınca kaldırırsın (yalnız bu cihazda saklanır)
 - **Sekme menüsü:** sekmeye sağ tık (klavyede Menü tuşu ya da Shift+F10): Diğerlerini / Sağdakileri / Kaydedilenleri kapat, yolu kopyala, sabitle, sağa böl. Toplu kapatma sabitlenmiş ve kaydedilmemiş sekmeleri atlar
 - **Kaydırmayı eşitle:** editör bölünmüşken sekme çubuğundaki ok düğmesi iki grubun kaydırmasını oranlı olarak birlikte hareket ettirir (varsayılan kapalı).
+- **Gezinti izi menüsü:** editörün üstündeki yol çubuğunda bir klasöre tıklayınca içeriği listelenir, dosya açabilir ya da alt klasöre girebilirsin; dosya adına tıklayınca dosyadaki bir simgeye atlarsın.
 - **Girinti menüsü:** durum çubuğundaki "Boşluklar: 4" yazısına tıkla: boşluk/sekme, genişlik (2/3/4/8), girintiyi boşluğa ya da sekmeye çevir, dosyadan algıla (yalnız o belge için)
 - **Satır ve metin komutları:** komut paletinde (Ctrl+Shift+P) satırları sırala, yinelenenleri sil, ters çevir, boş satırları sil; BÜYÜK/küçük harf, camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE. Hepsi tek adımda geri alınır
 - **Yer imleri:** Ctrl+Alt+K satıra yer imi koyar/kaldırır, Ctrl+Alt+L sonraki, Ctrl+Alt+J önceki yer imine gider; yalnız bu cihazda saklanır

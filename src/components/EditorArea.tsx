@@ -22,7 +22,7 @@ const LargeFileView = lazy(() => import('./LargeFileView')); // ≥5 MB metin do
 const DataViewer = lazy(() => import('./DataViewer').then((m) => ({ default: m.DataViewer }))); // CSV ızgarası / JSON ağacı / görsel (salt okunur, ilk kullanımda yüklenir)
 import { setMonacoForExtensions, useActiveEditorTheme } from '../services/extensionsService';
 import { diffLines } from '../services/lineDiff';
-import { ArrowDownUp, TriangleAlert, X, Pin, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, ChevronRight, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis, Table2 } from 'lucide-react';
+import { ArrowDownUp, TriangleAlert, X, Pin, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis, Table2 } from 'lucide-react';
 import { PopupMenu, type MenuItem } from './Menu';
 import { CollabPeerList } from './CollabPeerList';
 import type { CollabPeer } from '../services/collabRoom';
@@ -40,6 +40,7 @@ import { useGithubAuth } from '../services/useGithubAuth';
 import { attachBookmarks } from '../services/bookmarkEditor';
 import { isPinned, togglePinned, pinnedFirst, usePinnedVersion } from '../services/pinnedTabs';
 import '../i18n/uiTextScm';
+import { BreadcrumbBar } from './BreadcrumbBar';
 import { TabContextMenu, type TabMenuState } from './TabContextMenu';
 
 export interface CollabConfig {
@@ -624,6 +625,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     }
   };
 
+  let crumbsUnderRoot = false;
   const crumbs = (() => {
     if (!activeFile) return [] as string[];
     const fp = activeFile.path ?? activeFile.diff?.filePath;
@@ -631,6 +633,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     const np = fp.split('\\').join('/');
     const nr = (rootPath ?? '').split('\\').join('/').replace(/\/+$/, '');
     if (nr && np.toLowerCase().startsWith(nr.toLowerCase() + '/')) {
+      crumbsUnderRoot = true;
       return [rootName || nr.split('/').pop() || '', ...np.slice(nr.length + 1).split('/')].filter(Boolean);
     }
     return np.split('/').filter(Boolean).slice(-4);
@@ -787,14 +790,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
 
       {/* Yol göstergesi */}
       {activeFile && !activeFile.diff && showBreadcrumbs !== false && (
-        <div className="flex items-center gap-1 h-[22px] shrink-0 px-3 text-[12px] text-zinc-500 bg-nv-editor select-none overflow-hidden whitespace-nowrap" aria-label={t('appBreadcrumbs')}>
-          {crumbs.map((c, i) => (
-            <React.Fragment key={crumbs.slice(0, i + 1).join('/')}>
-              {i > 0 && <ChevronRight size={12} className="shrink-0 text-zinc-600" />}
-              <span className={i === crumbs.length - 1 ? 'text-zinc-300' : ''}>{c}</span>
-            </React.Fragment>
-          ))}
-        </div>
+        <BreadcrumbBar crumbs={crumbs} rootPath={rootPath} underRoot={crumbsUnderRoot} ariaLabel={t('appBreadcrumbs')} onOpenPath={onOpenPath} />
       )}
 
       {/* Dosya diskte silindi / değişti uyarısı (B-05) */}

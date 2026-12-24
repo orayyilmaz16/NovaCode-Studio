@@ -2289,6 +2289,12 @@ async function viewers() {
     const http2 = await readClip();
     ok(/^@baseUrl = http:\/\/localhost:8080$/m.test(http2) && /^POST \{\{baseUrl\}\}\/uyeler$/m.test(http2) && /"ad": "string"/.test(http2) && !/GET /.test(http2), 'toplu .http: @baseUrl + gövdeli POST, süzülmeyen yok', http2);
 
+    // 1c) Gezinti izi menüsü: kök bölümü tıklanınca klasör içeriği, dosya seçilince açılır
+    ok(await clickSel(app, '[data-breadcrumbs] button[data-crumb="0"]'), 'gezinti izi kök bölümü tıklandı');
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('[role=menuitem]')].some((e) => (e.innerText || '').includes('veri.csv')) && [...document.querySelectorAll('[role=menuitem]')].some((e) => (e.innerText || '').includes('a.png'))`), 6000), 'klasör içeriği menüde listelendi (veri.csv, a.png)');
+    ok(await clickSel(app, '[role=menuitem]', 'veri.csv'), 'menüden veri.csv seçildi'); await sleep(1500);
+    ok(await app.ev(`[...document.querySelectorAll('[data-breadcrumbs] button, [data-breadcrumbs] span')].some((e) => (e.innerText || '').trim() === 'veri.csv')`), 'gezinti izi açılan dosyaya geçti');
+
     // 2) Büyük JSON (≥5 MB): akışlı görüntüleyici, tembel sayfa, değer/yol kopyalama
     await openPath(app, fjson); await sleep(2500);
     ok(await waitFor(() => app.ev(`!!document.querySelector('button[aria-label="Görüntüleyici (salt okunur)"]')`), 12000), 'büyük JSON sekmesi açıldı (≥5 MB: parça görünümü)');

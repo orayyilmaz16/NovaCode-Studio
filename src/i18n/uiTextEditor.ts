@@ -96,6 +96,18 @@ export const EDITOR_TEXT = {
   edxCmdConstant: {
     tr: "SABIT_ADI biçimine çevir", en: "Transform to CONSTANT_CASE", de: "In CONSTANT_CASE umwandeln", ru: "Преобразовать в CONSTANT_CASE", ar: "تحويل إلى CONSTANT_CASE", es: "Transformar a CONSTANT_CASE", fr: "Transformer en CONSTANT_CASE", az: "CONSTANT_CASE-ə çevir",
   },
+  bcSymbols: {
+    tr: "Dosyadaki simgelere git", en: "Go to symbol in file", de: "Zu Symbol in Datei springen", ru: "Перейти к символу в файле", ar: "الانتقال إلى رمز في الملف", es: "Ir a símbolo en el archivo", fr: "Aller au symbole du fichier", az: "Fayldakı simvola keç",
+  },
+  bcFolder: {
+    tr: "{name} klasörünün içeriği", en: "Contents of folder {name}", de: "Inhalt des Ordners {name}", ru: "Содержимое папки {name}", ar: "محتويات المجلد {name}", es: "Contenido de la carpeta {name}", fr: "Contenu du dossier {name}", az: "{name} qovluğunun məzmunu",
+  },
+  bcMore: {
+    tr: "… {n} öğe daha", en: "… {n} more", de: "… {n} weitere", ru: "… ещё {n}", ar: "… و{n} أخرى", es: "… {n} más", fr: "… {n} de plus", az: "… daha {n}",
+  },
+  bcEmpty: {
+    tr: "(boş klasör)", en: "(empty folder)", de: "(leerer Ordner)", ru: "(пустая папка)", ar: "(مجلد فارغ)", es: "(carpeta vacía)", fr: "(dossier vide)", az: "(boş qovluq)",
+  },
 } satisfies Record<string, Dict>;
 
 export type EditorTextKey = keyof typeof EDITOR_TEXT;

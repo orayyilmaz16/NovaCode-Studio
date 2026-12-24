@@ -183,6 +183,7 @@
 | `src/components/AppDialogs.tsx` | 114 |
 | `src/components/ApprovalLines.tsx` | 50 |
 | `src/components/BranchPicker.tsx` | 204 |
+| `src/components/BreadcrumbBar.tsx` | 65 |
 | `src/components/ChatAppearance.tsx` | 62 |
 | `src/components/ChatFind.tsx` | 110 |
 | `src/components/ChatSessions.tsx` | 350 |
@@ -207,7 +208,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1009 |
+| `src/components/EditorArea.tsx` | 1005 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
@@ -333,6 +334,7 @@
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
 | `src/services/brandIcons.ts` | 27 |
+| `src/services/breadcrumbPath.ts` | 37 |
 | `src/services/bulkRename.ts` | 46 |
 | `src/services/changedFilter.ts` | 30 |
 | `src/services/changedNav.ts` | 88 |
@@ -550,7 +552,7 @@
 | `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextEdExplorer.ts` | 150 |
 | `src/i18n/uiTextEdNav.ts` | 104 |
-| `src/i18n/uiTextEditor.ts` | 103 |
+| `src/i18n/uiTextEditor.ts` | 115 |
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextExtApi.ts` | 81 |
 | `src/i18n/uiTextExtSandbox.ts` | 124 |
@@ -610,7 +612,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 2539 |
+| `scripts/e2e-live.cjs` | 2545 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/fake-ssh-server.cjs` | 158 |
@@ -684,6 +686,7 @@
 | `scripts/tests/blame.test.cjs` | 40 |
 | `scripts/tests/bookmarks.test.cjs` | 48 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
+| `scripts/tests/breadcrumb-menu.test.cjs` | 37 |
 | `scripts/tests/bulk-rename.test.cjs` | 42 |
 | `scripts/tests/canvas.test.cjs` | 104 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
