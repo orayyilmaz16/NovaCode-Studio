@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Copy, ExternalLink, Network, RefreshCw, Search, ShieldAlert, Square } from 'lucide-react';
+import { Check, Copy, ExternalLink, Network, PanelRight, RefreshCw, Search, ShieldAlert, Square } from 'lucide-react';
 import type { PortInfo } from '../types';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextDev';
-import { filterPorts, portUrl, samePorts } from '../services/ports';
+import { filterPorts, portUrl, requestPreviewUrl, samePorts } from '../services/ports';
 
 // Bağlantı noktaları: bu bilgisayarda dinleyen TCP portları (yalnız yerelden okunur, saklanmaz). Panel açıkken 3 sn'de bir
 // (pencere görünürken) yenilenir; liste değişmediyse yeniden çizilmez. Süreç sonlandırma satır içi onayla yapılır.
@@ -129,6 +129,7 @@ export const PortsPanel: React.FC = () => {
                           </span>
                         ) : (
                           <>
+                            <button type="button" onClick={() => requestPreviewUrl(r.port)} className={iconBtn} title={t('portsPreview')} aria-label={`${t('portsPreview')}: ${r.port}`} data-port-preview><PanelRight size={12} /></button>
                             <button type="button" onClick={() => open(r)} className={iconBtn} title={t('portsOpen')} aria-label={t('portsOpen')}><ExternalLink size={12} /></button>
                             <button type="button" onClick={() => copy(r)} className={iconBtn} title={copied === key ? t('portsCopied') : t('portsCopy')} aria-label={t('portsCopy')}>
                               {copied === key ? <Check size={12} className="text-emerald-300" /> : <Copy size={12} />}

@@ -18,6 +18,10 @@ export function samePorts(a: PortInfo[], b: PortInfo[]): boolean {
   return true;
 }
 
+/** Uygulama içi önizlemeyi bir yerel adresle açma isteği (App dinler, Preview yalnız yerel adresleri kabul eder). */
+export const PREVIEW_URL_EVENT = 'nova:preview-url';
+export const requestPreviewUrl = (port: number): void => { window.dispatchEvent(new CustomEvent(PREVIEW_URL_EVENT, { detail: portUrl(port) })); };
+
 /** Tarayıcıda açılacak adres; yalnız geçerli port için, her zaman localhost. */
 export function portUrl(port: number): string {
   return Number.isInteger(port) && port > 0 && port < 65536 ? `http://localhost:${port}` : 'http://localhost';

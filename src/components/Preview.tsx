@@ -29,6 +29,8 @@ interface PreviewProps {
   live: { path?: string; content?: string }[];
   /** Terminal çıktısında yakalanan yerel sunucu adresi. */
   localUrl: string | null;
+  /** Dışarıdan (portlar paneli) gelen "şu yerel adresi önizle" isteği; n her istekte artar. */
+  openRequest?: { url: string; n: number } | null;
   onClose: () => void;
   onOpenFile: (path: string) => void;
 }
@@ -81,7 +83,7 @@ function safeExternalUrl(raw: string): string | null {
   } catch { return null; }
 }
 
-export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl, onClose, onOpenFile }) => {
+export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl, openRequest, onClose, onOpenFile }) => {
   const kind = previewKind(file?.name);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const mdRef = useRef<HTMLDivElement>(null);
@@ -299,6 +301,7 @@ export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl
     setUrlDraft(ok);
     setUrlMode(ok);
   };
+  useEffect(() => { if (openRequest) openUrl(openRequest.url); }, [openRequest?.n]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const levelCls = (l: string) => (l === 'error' ? 'text-rose-300' : l === 'warn' ? 'text-amber-300' : 'text-zinc-300');
   const title = urlMode ? urlMode : file?.name ?? t('tbPreview');

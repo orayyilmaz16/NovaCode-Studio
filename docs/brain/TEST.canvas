@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **244** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **246** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -387,7 +387,7 @@
 			"x": 1536,
 			"y": -64,
 			"width": 488,
-			"height": 3108,
+			"height": 3132,
 			"color": "5"
 		},
 		{
@@ -473,7 +473,7 @@
 		{
 			"id": "t-terminal",
 			"type": "text",
-			"text": "## terminal (11 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type` · `terminal-wrap-split` · +5",
+			"text": "## terminal (12 test)\n\n[[terminal]]\n\n`port-preview` · `term` · `terminal-menu` · `pty` · `ports` · `commit-type` · +6",
 			"x": 1560,
 			"y": 1648,
 			"width": 440,
@@ -513,11 +513,11 @@
 		{
 			"id": "t-updates",
 			"type": "text",
-			"text": "## updates (3 test)\n\n[[updates]]\n\n`update` · `whats-new` · `product-support`",
+			"text": "## updates (4 test)\n\n[[updates]]\n\n`try-actions` · `update` · `whats-new` · `product-support`",
 			"x": 1560,
 			"y": 2496,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "5"
 		},
 		{
@@ -525,7 +525,7 @@
 			"type": "text",
 			"text": "## versioning (3 test)\n\n[[versioning]]\n\n`release` · `changelog-fragments` · `release-beta`",
 			"x": 1560,
-			"y": 2684,
+			"y": 2708,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -535,7 +535,7 @@
 			"type": "text",
 			"text": "## wiki (2 test)\n\n[[wiki]]\n\n`wiki` · `obsidian`",
 			"x": 1560,
-			"y": 2872,
+			"y": 2896,
 			"width": 440,
 			"height": 148,
 			"color": "5"

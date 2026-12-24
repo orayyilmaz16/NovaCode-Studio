@@ -59,6 +59,8 @@ import { useConsoleLogs } from './services/useConsoleLogs';
 import { useWindowLayout } from './services/useWindowLayout';
 import { useBackgroundUpdates } from './services/useBackgroundUpdates';
 import { useFullscreenState, useDensityAttribute, useZenShortcuts, useLocalhostUrl, useEscClose } from './services/useShellListeners';
+import { PREVIEW_URL_EVENT } from './services/ports';
+import { TRY_EVENT } from './services/tryActions';
 import { useUsageTracking } from './services/useUsageTracking';
 import { HelpLayer } from './components/HelpLayer'; import { StatusIndent } from './components/StatusIndent'; import { settleDirty } from './services/dirtyState'; import { EditorNavHost } from './components/EditorNavHost';
 import { useMcpTip } from './components/McpActivity';
@@ -405,6 +407,24 @@ export function App() {
 
   // Terminal çıktısında yakalanan yerel sunucu adresi (http://localhost:PORT): önizleme panelinde tek tıkla açılır
   useLocalhostUrl(setLocalUrl);
+  // Portlar panelinden "uygulama içi önizlemede aç": sağ panel önizlemeye geçer, adres yalnız yerel kabul edilir (Preview.safeLocalUrl)
+  const [previewReq, setPreviewReq] = useState<{ url: string; n: number } | null>(null);
+  // Yenilikler notlarındaki "denemek için tıkla" bağlantıları: yalnız sabit eylem listesi (tryActions.ts)
+  useEffect(() => {
+    const on = (e: Event) => {
+      const id = String((e as CustomEvent).detail || '');
+      if (id === 'palette') setPalette('>'); else if (id === 'quickopen') setPalette(''); else if (id === 'themes') setPalette('theme');
+      else if (id === 'settings') setShowSettings(true); else if (id === 'snippets') setDevDlg('snippets'); else if (id === 'timeline') setDevDlg('timeline');
+      else return;
+    };
+    window.addEventListener(TRY_EVENT, on);
+    return () => window.removeEventListener(TRY_EVENT, on);
+  }, []);
+  useEffect(() => {
+    const on = (e: Event) => { const u = String((e as CustomEvent).detail || ''); if (!/^http:\/\/localhost(:\d{1,5})?$/.test(u)) return; setShowLanding(false); setShowRightPanel('preview'); setPreviewReq((p) => ({ url: u, n: (p?.n ?? 0) + 1 })); };
+    window.addEventListener(PREVIEW_URL_EVENT, on);
+    return () => window.removeEventListener(PREVIEW_URL_EVENT, on);
+  }, [setShowRightPanel]);
 
   // Kısayol tuşları. Dinleyici tek sefer kurulur; her render'da güncel işleyiciye yönlenir.
   // Hata ayıklama: durum deposu, kesme noktaları çalışma klasörüne göre yüklenir; durunca dosya ve satır açılır
@@ -1776,6 +1796,7 @@ export function App() {
                 rootPath={currentRootPath}
                 live={previewLive}
                 localUrl={localUrl}
+                openRequest={previewReq}
                 onClose={() => setShowRightPanel(null)}
                 onOpenFile={(p) => void openFileAt(p)}
               /></LazyPanel>
