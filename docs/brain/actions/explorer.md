@@ -15,16 +15,8 @@ type: aksiyon
 ## Gizli ve takip dışı öğeler
 `electron/workspace/fs-ipc.cjs` `scanDirectory` (12.12.2026'da `electron-main.cjs`'den ayrıldı): `IGNORED_DIRS` (node_modules, .git, .venv, dist…) ve `.gitignore` eşleşenleri atlanmaz; `ignored:true` + `lazy:true` ile boş döner, FileTree soluk çizer (`expIgnoredTip`) ve açılınca `onLoadChildren` → `fs:readDir {shallow:true}` ile tek seviye yükler (`@scope` klasörleri dahil). Ağaç üst sınırı 5000 öğe; sınır aşılınca klasör lazy olur. Ignored öğeler palet dosya dizinine girmez. SSH uzak ağaç değişmedi. Test: `tree-visibility.test.cjs`.
 
-## Özellikler
-- **Araç çubuğu (başlıkta, hep görünür):** Yeni dosya, Yeni klasör, Yenile, Filtrele, Görünüm seçenekleri (…). Klasör yokken soluk (`aria-disabled`) ve ipucu "Önce bir klasör aç" ([[ui-design]] kapalı düğme kuralı).
-- **Filtre (Ctrl+F, ağaç odaktayken):** ada göre alt dize eşleşmesi, eşleşme vurgulanır, üst klasörler otomatik açılır, sonuç sayısı gösterilir; `Esc` temizler/kapatır. Eşleşen klasörün çocukları süzülmeden görünür.
-- **Görünüm seçenekleri menüsü (✓ işaretli):** sıralama (klasörler önce / dosyalar önce / karışık / türe göre), gizli dosyaları göster, klasörleri sıkıştır (`a / b / c` tek satır), etkin dosyayı göster, girinti çizgileri, açık düzenleyiciler, Git durumu, simge stili (renkli rozet / sade tek renk), satır yüksekliği (sıkı 22 / rahat 28 / geniş 34 px). Her seçenek bir **ayardır** (`settingsSchema.json` → kategori `files`); menüden değiştirmek ayarlar sayfasındakiyle aynıdır, anında uygulanır ve saklanır.
-- **Etkin dosyayı göster (`treeAutoReveal`):** sekme değişince/dosya açılınca üst klasörler açılır ve satıra kaydırılır (yalnız etkin dosya değişince; kullanıcının elle daralttığını sürekli geri açmaz).
-- **Sürükle-bırak taşıma:** satır sürüklenip klasör satırına (ya da boş alana = kök) bırakılır; kapalı klasör üstünde 700 ms beklerse açılır; hedef vurgulanır. Geçersiz hedefler (zaten orada, klasörü kendi içine) vurgulanmaz/yapılmaz. Açık sekmeler yeni yola taşınır (`App.tsx` → `handleMove`).
-- **Bağlam menüsü:** yeni dosya/klasör, yeniden adlandır (F2), sil (Del), yolu/göreli yolu kopyala, **Dosya gezgininde göster**, **Terminalde aç** (etkin kabuğa uygun `cd` — `terminalBridge` `cd` eylemi).
-- **Açık düzenleyiciler:** hover'da "Tümünü kapat" (kaydedilmemiş varsa onay), kaydedilmemiş nokta, etkin satırda vurgu çubuğu.
-- **Boş durumlar:** klasör yoksa ikonlu kart + Klasör/Dosya Aç düğmeleri + **Son açılanlar** (5); klasör boşsa "Yeni dosya/klasör"; filtre sonuçsuzsa mesaj.
-- Çalışma alanı başlığı **yapışkan** (uzun ağaçta kayarken görünür).
+## Ayrıntılar taşındı (24.12.2026)
+Gezgin özellik listesi. Ayrıntı: [[explorer-ozellikler]].
 
 ## Güvenlik (bozulmaz)
 Ana süreçteki dosya IPC'leri yolu doğrular (`electron/workspace/fs-ipc.cjs`; korumalar `electron/security/paths.cjs`, testi `fs-handlers.test.cjs`): `fs:renameItem` (taşıma dahil), `fs:createFile`, `fs:createFolder`, `fs:deleteItem` yalnız **açık çalışma klasörünün içinde** çalışır; kök klasörün kendisi silinemez/taşınamaz; hedef varsa **üzerine yazılmaz**; klasör kendi içine taşınamaz. `fs:writeFile` çalışma klasörü içinde ya da kullanıcının "Dosya Aç" diyaloğuyla seçtiği dosyalara yazar. `app:reveal` yalnız çalışma klasörü içindeki var olan yolları gösterir. `cd` komutu tırnak/kabuk metakarakteri içeren yolu reddeder.
@@ -65,7 +57,7 @@ Görünüm seçenekleri (…) menüsünde **Yalnız değişen dosyalar** (✓): 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]] · [[ui-design]] · [[remote-ssh]] · [[performance]] · [[editor-tools]] · [[git-github]] · [[testing]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Ayrıntı notları:** [[explorer-gecmis]]
+- **Ayrıntı notları:** [[explorer-gecmis]] · [[explorer-ozellikler]]
 - **Denetleyen testler:** `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`
 - **İzlediği kod:** `src/services/recentFolders.ts`, `src/services/fileTreeUtils.ts`, `src/components/FileTree.tsx`, `src/services/explorerSmart.ts`, `electron/workspace/fs-ipc.cjs`, `src/components/FileTypeIcon.tsx`, `src/components/SidebarSection.tsx`, `src/data/fileIconLoaders.ts`, `src/mockFiles.ts`, `src/services/brandIcons.ts`, `src/services/fileOps.ts`, `src/services/useFileMoves.ts`, `src/services/useFileOperations.ts`, `src/services/useWorkspaceOpen.ts`, `src/services/fileUndo.ts`, `src/services/bulkRename.ts`, `electron/workspace/zip.cjs`, `src/services/changedFilter.ts`, `src/i18n/uiTextWorkflow.ts`, `src/services/treeFilter.ts`, `src/services/changedNav.ts`, `src/i18n/uiTextEdExplorer.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×2, test ×2) · [[terminal]] (kod ×1, test ×1) · [[i18n]] (kod ×2) · [[search-palette]] (test ×1)

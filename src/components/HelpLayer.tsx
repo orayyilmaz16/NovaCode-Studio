@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useRef, useSyncExternalStore } from 'react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextHelp'; // yardım metinleri (gecikmeli sözlük)
-import { announce, diffAnnouncement, getLive, subscribeLive, type TabSnap } from '../services/announcer';
+import { announce, diffAnnouncement, getLive, subscribeLive, takeSaved, type TabSnap } from '../services/announcer';
 import { closeShortcutSheet, sheetMode, subscribeSheet } from '../services/shortcutSheet';
 import type { FileItem } from '../types';
 
@@ -21,7 +21,7 @@ export const HelpLayer: React.FC<{ openFiles: FileItem[]; activeFileId: string |
   const active = openFiles.find((f) => f.id === activeFileId);
   const snap: TabSnap = { activeId: active ? active.id : null, activeName: active?.name ?? '', activeModified: !!active?.isModified, count: openFiles.length };
   useEffect(() => {
-    const a = diffAnnouncement(prev.current, snap);
+    const a = diffAnnouncement(prev.current, snap, takeSaved);
     prev.current = snap;
     if (a) announce(t(a.key).replace('{name}', a.name ?? ''));
   }); // her çizimde ucuz karşılaştırma; yalnız fark varsa duyurur

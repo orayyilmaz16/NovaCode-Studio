@@ -29,13 +29,8 @@ type: aksiyon
 - Paketleme: `asarUnpack` içinde `node_modules/@lydell/**/*`; `electron/terminal/pty.cjs` `build.files` içinde. Yalnız Windows'ta denendi.
 - Test: `scripts/tests/pty.test.cjs` (gerçek PowerShell/CMD, yeniden boyutlandırma, Ctrl+C).
 
-## Panel davranışı (VS Code gibi)
-- Panel **varsayılan kapalı**; `Ctrl+\``, başlık çubuğu düğmesi veya karşılama kartıyla açılır. İlk açılışta (klasör varsa) varsayılan kabukla bir terminal başlar.
-- Üst çubuk: **TERMINAL | GÜNLÜK** sekmeleri; sağda **+ ▾** (yeni terminal / kabuk seç), temizle, sonlandır, **büyüt/küçült** (panelin %70'i), kapat.
-- Birden fazla terminal varsa sağda **oturum listesi** (etkin olanın solunda çizgi, üzerine gelince kapatma). Son terminal kapanınca panel kapanır.
-- Panel gizliyken oturumlar **canlı kalır** (bileşen her zaman bağlıdır; yükseklik animasyonla 0'a iner).
-- İstem satırı çıktının sonunda **satır içidir** (ayrı çubuk yok): blok/çubuk/alt çizgi imleç (`terminalCursor`), komut renklendirme, ↑/↓ geçmiş, `Ctrl+L` temizle, `Ctrl+C` seçim yoksa satırı iptal eder (`^C`).
-- Çıktı üst sınırı `terminalScrollback`; kullanıcı en alttaysa yeni çıktı izlenir, yukarı kaydırdıysa yerinde kalır.
+## Ayrıntılar taşındı (24.12.2026)
+Panel davranışı, çıktıda arama, yan yana bölme, çıktıyı dosyaya kaydet. Mimari, PTY ve kurallar bu notta kalır. Ayrıntı: [[terminal-turlar]].
 
 ## Çalışma klasörü işareti
 Her komuttan sonra kabuğa `@@NOVA_CWD@@<yol>` yazdırılır; `makeCwdFilter` bu satırları ayıklayıp `term:cwd` gönderir (istemdeki yol buradan). CMD için `prompt $E[0m` ile kendi istemi görünmez yapılır ve ilk işarete kadar açılış başlığı atılır.
@@ -48,26 +43,6 @@ Her komuttan sonra kabuğa `@@NOVA_CWD@@<yol>` yazdırılır; `makeCwdFilter` bu
 
 ## Test
 `npm test` → `scripts/tests/term.test.cjs`: süzgeç davranışı, kimlik/sınır reddi ve (Windows'ta) gerçek PowerShell + CMD turu. Arayüz için [[testing]] (gizli profil + DevTools).
-
-## Denetim düzeltmeleri (17.11.2026)
-Klasik terminal `cwd` çalışma klasörüyle sınırlı; PowerShell `RemoteSigned` (Bypass kalktı). Kabuk hazır olunca `term:ready` olayı (renderer'da `setTimeout` yerine). Kapanışta süreç ağaçları `taskkill /T /F`; PTY'de ağaç öldürüldükten sonra `p.kill()` çağrılmaz (ConPTY).
-
-`cd` komutu `cdCommand(shell, dir)` ile kabuğa uygun alıntılanır (PowerShell tek tırnak, cmd çift tırnak); denetim karakteri/yeni satır/4096+ karakter reddedilir, cmd'de `%` ve `"` içeren yolda `cd` yapılmaz. Bekleyen komutlar FIFO kuyruğu (`cd` ve `run` birbirini ezmez).
-
-## Çıktıda arama (23.12.2026)
-Gerçek terminalde (PTY) `Ctrl+F` (⌘+F) arama çubuğunu açar (`TerminalSearchBar.tsx`, `PtyView` içinde; kabuğa gitmez). Enter / Shift+Enter sonraki / önceki sonuç, Esc kapatır ve odağı terminale döndürür. Büyük/küçük harf ve düzenli ifade düğmeleri; geçersiz ifade `aria-invalid` + "Geçersiz ifade" (hata fırlatmaz); sayaç `role="status"` (`3/12`, en çok 2000 sonra `+`). Eşleştirme saf işlevdir (`services/terminalSearch.ts`): kaydırma tamponunun tüm satırları `translateToString` ile okunur, sonuç xterm seçimiyle gösterilir ve gerekirse ortalanarak kaydırılır; arama başlarken ekranda görünen satırdan sonraki ilk sonuca gider. Yeni bağımlılık yok (`@xterm/addon-search` eklenmedi). `PtyHandle.openSearch()` dışarıdan açmak içindir.
-- **Sınırlar:** (sarma ve geniş karakter sınırları 23.12.2026 üçüncü turda kalktı, aşağıya bak); arama çubuğu açıkken gelen yeni çıktı için sonuçlar otomatik yenilenmez (Enter / yazı değişikliği yeniler). Klasik (boru) terminalde yok.
-- **KVKK:** tampon yalnız bellekte okunur, hiçbir yere yazılmaz/gönderilmez.
-- Test: `scripts/tests/commit-type.test.cjs` (terminalSearch bölümü: harf duyarlılığı, düz metin kaçışı, regex, geçersiz ifade, boş eşleşme döngüsü, sınır, sarmalı gezinme). Elle denenmedi (gerçek Electron): xterm seçim/kaydırma davranışı, `Ctrl+F` ile Gezgin `Ctrl+F` çakışması yok (yalnız terminal odaktayken).
-
-## Yan yana bölme ve sarılmış satır araması (23.12.2026)
-- **Bölme:** başlıktaki "Terminali yan yana böl" düğmesi (`data-term-split`, yalnız gerçek PTY oturumunda) etkin oturumun kabuğuyla yeni bir PTY oturumu açar ve ikisini `[a, b]` çifti olarak yarı yarıya gösterir (`Terminal.tsx` `split`/`pair`; `PtyView` `pane='start'|'end'`, `shown`, `onFocusPane`). Odaklanan (tıklanan) terminal etkin oturum olur: başlık, temizle ve kapat ona uygular. Eşlerden biri kapanınca bölme kalkar; etkin oturum çiftte değilse tek görünüm gösterilir (çift korunur). Ekran okuyucuya `announce` ile bildirilir, her bölme `role=group` + ad taşır. Yeni durum, yeni IPC, yeni bağımlılık yok; veri cihazdan çıkmaz.
-- **Sarılmış satır araması:** xterm sarılmış satırı birden çok tampon satırına böler (`isWrapped`). `terminalSearch.ts` `joinWrapped` sarılmış parçaları mantıksal satırda birleştirir (sondaki boşluk yalnız son parçadan kırpılır), `toBufferPos` bulunan ofseti tampon satır/sütununa çevirir; bu yüzden sarma sınırını kesen eşleşme de bulunur. Geniş (2 hücreli) karakter sınırı üçüncü turda kalktı (aşağıya bak).
-- **Gerçek Electron:** `E2E_ONLY=newui` (ConPTY): 400 karakterlik satırda "9012" 39/39 bulundu, bölme iki eşit genişlikte, yazı yalnız odaktaki terminale gitti.
-- Çıktıdaki `yol:satır` bağlantısı sınırı üçüncü turda kalktı (aşağıya bak).
-
-## Çıktıyı dosyaya kaydet (23.12.2026, ikinci tur)
-Terminal sekmesinde başlıkta **indir** düğmesi (temizle düğmesinin yanı): etkin oturumun çıktısı düz metin dosyası olarak dışa aktarılır (`<kabuk>-YYYY-AA-GG-SSDD.txt`). Gerçek terminalde xterm kaydırma tamponunun tamamı okunur (`PtyHandle.getText`; sarılmış satırlar tek satır, sondaki boş satırlar atılır), klasik terminalde çıktı ANSI kaçışlarından arındırılır. Saf işlevler `src/services/terminalExport.ts`; kaydetme `downloadText` (blob + `<a download>`, **yeni IPC yok**, Electron kaydetme penceresini açar). Boşsa dosya yazılmaz, `announce` ile "kaydedilecek çıktı yok" denir. **KVKK:** veri = terminal çıktısı (parola/anahtar içerebilir); amaç = kullanıcının kendi kaydı; yalnız kullanıcının seçtiği yere, isteğiyle yazılır, uygulama saklamaz/göndermez; paylaşmadan önce gözden geçirmesi kullanıcıya aittir. Sınır: bellekte tutulan tampon (xterm `scrollback`) kadar. Test: `workflow-tools.test.cjs`. Elle denenmedi (gerçek Electron): kaydetme penceresinin açılması ve varsayılan konum.
 
 ## Komut çıktısı, bölme düzeni ve hücre bazlı konumlar (23.12.2026, üçüncü tur)
 **1. Tek komutun çıktısını kopyala / kaydet.** Terminal başlığında **Komut çıktısı** düğmesi (`data-term-block`, pano simgesi) 4 öğeli menü açar: son komutun / görünümdeki (Ctrl+↑/↓ ile gidilen) komutun çıktısını kopyala ya da dosyaya kaydet. Blok, `PtyView`'in Enter'da koyduğu komut işaretçilerinden (`registerMarker`) bulunur: `PtyHandle.getCommandOutput('last'|'view')` → `terminalBuffer.ts` `extractBlock` (komut satırı hariç; sondaki boş satırlar ve alttaki boş istem satırı atılır; işaretçi sarılmış komutun devam satırındaysa blok mantıksal satırın başından başlar). Klasik (boru) terminalde yoktur (menü pasif, ipucu "tüm çıktıyı indir düğmesiyle kaydedebilirsin" der). Boş çıktı / işaretçi yok için kısa not gösterilir. **Kaydetme ana süreçte:** yeni IPC `pty:saveText` (`electron/terminal/pty.cjs`, preload `pty.saveText`): metin ≤16 MB, NUL yok, tür denetimi; önerilen ad `safeSaveName` ile taban ad + `[A-Za-z0-9._-]` + `.txt/.log`; **kayıt penceresini ana süreç açar**, dosya yalnız kullanıcının seçtiği yola yazılır, iptal/hata ayrı sonuç döner (`invalid|cancelled|write`). Mevcut "tüm çıktıyı kaydet" (`saveActive`) de artık aynı köprüyü kullanır (`saveTextFile`; tarayıcı sürümünde indirmeye düşer); böylece renderer dosya yazmaz. **Sır uyarısı:** kopyalanan/kaydedilen metin `looksSensitive` ile taranır (özel anahtar başlığı, GitHub/`sk-`/AWS/Slack önekleri, JWT, Bearer, `parola=…` atamaları; sezgisel, engellemez); eşleşirse başlıkta ve ekran okuyucuya "parola/anahtar olabilir, paylaşmadan önce gözden geçir" notu çıkar. **KVKK:** veri = terminal çıktısı (sır içerebilir); amaç = kullanıcının kendi kaydı/panosu; hukuki sebep = kullanıcının açık eylemi; saklama yok (bellekte, uygulama dosyaya/loga yazmaz), 3. parti ve yurt dışı aktarım yok. Panoya yazma ve dosya paylaşma kullanıcının sorumluluğundadır (uyarı bunun için).
@@ -85,7 +60,7 @@ Terminal sekmesinde başlıkta **indir** düğmesi (temizle düğmesinin yanı):
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
-- **Ayrıntı notları:** [[terminal-sekmeler-ve-gecmis]]
+- **Ayrıntı notları:** [[terminal-sekmeler-ve-gecmis]] · [[terminal-turlar]]
 - **Denetleyen testler:** `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`, `workflow-tools.test.cjs`, `terminal-blocks.test.cjs`, `terminal-layout.test.cjs`
 - **İzlediği kod:** `src/i18n/uiTextOpenItems.ts`, `electron/terminal/`, `src/components/Terminal.tsx`, `src/services/ptyBus.ts`, `src/services/terminalBridge.ts`, `src/services/terminalMenu.ts`, `src/services/terminalText.ts`, `src/components/PtyView.tsx`, `src/components/TerminalSearchBar.tsx`, `src/services/terminalSearch.ts`, `src/services/terminalExport.ts`, `src/i18n/uiTextWorkflow.ts`, `src/services/terminalBuffer.ts`, `src/services/terminalLinks.ts`, `src/services/terminalLayout.ts`, `src/components/TerminalDividers.tsx`, `src/i18n/uiTextTerm.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1, test ×1) · [[explorer]] (kod ×1, test ×1) · [[i18n]] (kod ×3) · [[git-github]] (test ×1)
