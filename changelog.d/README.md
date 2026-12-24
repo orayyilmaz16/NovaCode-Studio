@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-190530-tema-duzenleyici-b6fd|feat · Tema düzenleyici]] → [[preview]] · [[settings]] · [[ui-design]]
 - [[20261224-185334-openapi-onizleme-d412|feat · OpenAPI önizleme]] → [[preview]] · [[http-client]]
 - [[20261224-180930-proje-hafiza-dosyasi-afd4|feat · Proje hafıza dosyası]] → [[qa-agile]]
 - [[20261224-180108-eklenti-saglik-ozeti-f4ca|improve · Eklenti durumu]] → [[extensions]]

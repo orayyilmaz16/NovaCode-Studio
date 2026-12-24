@@ -148,6 +148,54 @@ export const AICHAT_TEXT = {
   mdTaskOpen: {
     tr: "Yapılmadı", en: "Not done", de: "Offen", ru: "Не выполнено", ar: "غير مكتمل", es: "Pendiente", fr: "À faire", az: "Görülməyib",
   },
+  thEdit: {
+    tr: "Temayı düzenle", en: "Edit theme", de: "Design bearbeiten", ru: "Изменить тему", ar: "تعديل السمة", es: "Editar tema", fr: "Modifier le thème", az: "Temanı redaktə et",
+  },
+  thEditHint: {
+    tr: "Renkleri değiştirdikçe önizleme anında güncellenir. Metin kontrastı en az 4,5 olmalı; vurgu ve jetonlarda 3'ün altı uyarı verir.", en: "The preview updates as you change colors. Text contrast must be at least 4.5; accent and tokens below 3 show a warning.", de: "Die Vorschau aktualisiert sich bei jeder Farbänderung. Der Textkontrast muss mindestens 4,5 betragen; Akzent und Tokens unter 3 lösen eine Warnung aus.", ru: "Предпросмотр обновляется при каждом изменении цвета. Контраст текста — не менее 4,5; для акцента и токенов ниже 3 показывается предупреждение.", ar: "تتحدّث المعاينة فورًا عند تغيير الألوان. يجب ألا يقل تباين النص عن 4.5؛ وأقل من 3 للتمييز والرموز يعطي تحذيرًا.", es: "La vista previa se actualiza al cambiar los colores. El contraste del texto debe ser al menos 4,5; acento y tokens por debajo de 3 muestran una advertencia.", fr: "L’aperçu se met à jour à chaque changement de couleur. Le contraste du texte doit être d’au moins 4,5 ; en dessous de 3, l’accent et les jetons affichent un avertissement.", az: "Rəngləri dəyişdikcə önizləmə dərhal yenilənir. Mətn kontrastı ən azı 4,5 olmalıdır; vurğu və tokenlərdə 3-dən aşağı xəbərdarlıq verir.",
+  },
+  thEditName: {
+    tr: "Tema adı", en: "Theme name", de: "Designname", ru: "Название темы", ar: "اسم السمة", es: "Nombre del tema", fr: "Nom du thème", az: "Tema adı",
+  },
+  thcEditor: {
+    tr: "Editör zemini", en: "Editor background", de: "Editorhintergrund", ru: "Фон редактора", ar: "خلفية المحرر", es: "Fondo del editor", fr: "Fond de l’éditeur", az: "Redaktor fonu",
+  },
+  thcSide: {
+    tr: "Kenar çubuğu zemini", en: "Sidebar background", de: "Seitenleistenhintergrund", ru: "Фон боковой панели", ar: "خلفية الشريط الجانبي", es: "Fondo de la barra lateral", fr: "Fond de la barre latérale", az: "Yan panel fonu",
+  },
+  thcFg: {
+    tr: "Gövde metni", en: "Body text", de: "Fließtext", ru: "Основной текст", ar: "نص المتن", es: "Texto principal", fr: "Texte principal", az: "Əsas mətn",
+  },
+  thcAccent: {
+    tr: "Vurgu", en: "Accent", de: "Akzent", ru: "Акцент", ar: "التمييز", es: "Acento", fr: "Accent", az: "Vurğu",
+  },
+  thcComment: {
+    tr: "Yorum", en: "Comment", de: "Kommentar", ru: "Комментарий", ar: "تعليق", es: "Comentario", fr: "Commentaire", az: "Şərh",
+  },
+  thcKeyword: {
+    tr: "Anahtar sözcük", en: "Keyword", de: "Schlüsselwort", ru: "Ключевое слово", ar: "كلمة مفتاحية", es: "Palabra clave", fr: "Mot-clé", az: "Açar söz",
+  },
+  thcString: {
+    tr: "Metin (string)", en: "String", de: "Zeichenkette", ru: "Строка", ar: "سلسلة نصية", es: "Cadena", fr: "Chaîne", az: "Sətir",
+  },
+  thcNumber: {
+    tr: "Sayı", en: "Number", de: "Zahl", ru: "Число", ar: "رقم", es: "Número", fr: "Nombre", az: "Ədəd",
+  },
+  thcType: {
+    tr: "Tür", en: "Type", de: "Typ", ru: "Тип", ar: "النوع", es: "Tipo", fr: "Type", az: "Tip",
+  },
+  thcFn: {
+    tr: "İşlev", en: "Function", de: "Funktion", ru: "Функция", ar: "دالة", es: "Función", fr: "Fonction", az: "Funksiya",
+  },
+  thcVariable: {
+    tr: "Değişken", en: "Variable", de: "Variable", ru: "Переменная", ar: "متغير", es: "Variable", fr: "Variable", az: "Dəyişən",
+  },
+  thEditSave: {
+    tr: "Özel tema olarak kaydet", en: "Save as custom theme", de: "Als eigenes Design speichern", ru: "Сохранить как свою тему", ar: "حفظ كسمة مخصصة", es: "Guardar como tema personalizado", fr: "Enregistrer comme thème personnalisé", az: "Fərdi tema kimi saxla",
+  },
+  thEditResetBtn: {
+    tr: "Sıfırla", en: "Reset", de: "Zurücksetzen", ru: "Сбросить", ar: "إعادة ضبط", es: "Restablecer", fr: "Réinitialiser", az: "Sıfırla",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiChatTextKey = keyof typeof AICHAT_TEXT;

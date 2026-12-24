@@ -65,13 +65,39 @@ export function parseTheme(text: string): ThemeCheck {
     const m = o.palette && typeof o.palette === 'object' ? (o.palette as Record<string, unknown>).mode : undefined;
     return { ok: false, error: m === 'dark' || m === 'light' ? 'color' : 'mode' };
   }
+  const c = checkPalette(palette);
+  if (!c.ok) return c.error === 'contrast' ? { ok: false, error: 'contrast', ratio: c.ratio } : { ok: false, error: c.error };
+  return { ok: true, name, palette, ratio: c.ratio, warnings: c.warnings };
+}
+
+/** Palet denetimi (içe aktarma ve canlı düzenleyici ortak): mod/zemin tutarlılığı, metin kontrastı (≥ 4,5 zorunlu), zayıf jeton/vurgu uyarıları. */
+export function checkPalette(palette: PaletteSeed): { ok: true; ratio: number; warnings: ThemeWarnings } | { ok: false; error: 'mode' | 'contrast'; ratio?: number } {
   const dark = palette.mode === 'dark';
   const lEd = luminance(palette.editor), lFg = luminance(palette.fg);
   if (dark ? lEd >= lFg : lEd <= lFg) return { ok: false, error: 'mode' }; // koyu temada zemin metinden koyu, açıkta açık olmalı
   const ratio = contrastRatio(palette.fg, palette.editor);
   if (ratio < MIN_TEXT_CONTRAST) return { ok: false, error: 'contrast', ratio };
   const weakTokens = Object.entries(palette.tokens).filter(([, v]) => contrastRatio(v, palette.editor) < MIN_ACCENT_CONTRAST).map(([k]) => k);
-  return { ok: true, name, palette, ratio, warnings: { weakTokens, weakAccent: contrastRatio(palette.accent, palette.editor) < MIN_ACCENT_CONTRAST } };
+  return { ok: true, ratio, warnings: { weakTokens, weakAccent: contrastRatio(palette.accent, palette.editor) < MIN_ACCENT_CONTRAST } };
+}
+
+// ---------- Canlı düzenleyici ----------
+export const SURFACE_KEYS = ['editor', 'side', 'fg', 'accent'] as const;
+export const TOKEN_KEYS_UI = ['comment', 'keyword', 'string', 'number', 'type', 'fn', 'variable'] as const;
+export type PaletteColorKey = (typeof SURFACE_KEYS)[number] | (typeof TOKEN_KEYS_UI)[number];
+export const isPaletteColorKey = (k: unknown): k is PaletteColorKey => (SURFACE_KEYS as readonly unknown[]).includes(k) || (TOKEN_KEYS_UI as readonly unknown[]).includes(k);
+
+/** Seçilen rengi değiştirir (yeni nesne; girdiyi bozmaz). Yalnız bilinen anahtar ve `#rrggbb` kabul edilir; yoksa null. Yüzeyler `#rrggbb`, jetonlar `rrggbb` saklanır. */
+export function setPaletteColor(seed: PaletteSeed, key: unknown, hex: unknown): PaletteSeed | null {
+  if (!isPaletteColorKey(key) || typeof hex !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(hex)) return null;
+  const v = hex.toLowerCase();
+  if ((SURFACE_KEYS as readonly string[]).includes(key)) return { ...seed, [key]: v };
+  return { ...seed, tokens: { ...seed.tokens, [key]: v.slice(1) } };
+}
+/** Bir renk anahtarının editör zeminine göre kontrast oranı (zeminin kendisi için yan çubukla). */
+export function colorContrast(seed: PaletteSeed, key: PaletteColorKey): number {
+  const val = (SURFACE_KEYS as readonly string[]).includes(key) ? (seed as unknown as Record<string, string>)[key] : (seed.tokens as Record<string, string>)[key];
+  return contrastRatio(val, key === 'editor' ? seed.side : seed.editor);
 }
 
 /** Etkin renk temasının dışa aktarılacak tohumu: seçili palet, yoksa otomatik koyu/açık. */
