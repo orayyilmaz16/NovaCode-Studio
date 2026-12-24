@@ -220,7 +220,7 @@
 | `src/components/GitFileHistory.tsx` | 55 |
 | `src/components/GitHistory.tsx` | 366 |
 | `src/components/GitHistoryFilter.tsx` | 76 |
-| `src/components/GitPanel.tsx` | 1211 |
+| `src/components/GitPanel.tsx` | 1214 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
 | `src/components/GitStashPanel.tsx` | 125 |
 | `src/components/GithubAccount.tsx` | 162 |
@@ -318,7 +318,7 @@
 | `src/services/agentTerminals.ts` | 134 |
 | `src/services/agentTimeline.ts` | 44 |
 | `src/services/aiBridge.ts` | 13 |
-| `src/services/aiClient.ts` | 267 |
+| `src/services/aiClient.ts` | 268 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
@@ -339,7 +339,7 @@
 | `src/services/collabPresence.ts` | 45 |
 | `src/services/collabRoom.ts` | 170 |
 | `src/services/commandFile.ts` | 58 |
-| `src/services/commitType.ts` | 31 |
+| `src/services/commitType.ts` | 45 |
 | `src/services/compareDisk.ts` | 18 |
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
@@ -444,6 +444,7 @@
 | `src/services/reportIssue.ts` | 65 |
 | `src/services/searchPresets.ts` | 61 |
 | `src/services/searchSmart.ts` | 300 |
+| `src/services/secretMask.ts` | 33 |
 | `src/services/secretScan.ts` | 26 |
 | `src/services/session.ts` | 103 |
 | `src/services/settings.ts` | 461 |
@@ -560,7 +561,7 @@
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextRemoteIo.ts` | 167 |
 | `src/i18n/uiTextRemoteXfer.ts` | 71 |
-| `src/i18n/uiTextScm.ts` | 603 |
+| `src/i18n/uiTextScm.ts` | 612 |
 | `src/i18n/uiTextShellInt.ts` | 100 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 93 |
@@ -682,7 +683,7 @@
 | `scripts/tests/collab-peers.test.cjs` | 65 |
 | `scripts/tests/command-file.test.cjs` | 90 |
 | `scripts/tests/command-manager.test.cjs` | 108 |
-| `scripts/tests/commit-type.test.cjs` | 80 |
+| `scripts/tests/commit-type.test.cjs` | 88 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/composer-picker.test.cjs` | 38 |
@@ -811,6 +812,7 @@
 | `scripts/tests/search-redos.test.cjs` | 47 |
 | `scripts/tests/search-scope.test.cjs` | 80 |
 | `scripts/tests/search-smart.test.cjs` | 103 |
+| `scripts/tests/secret-mask.test.cjs` | 37 |
 | `scripts/tests/secret-scan.test.cjs` | 25 |
 | `scripts/tests/secrets.test.cjs` | 146 |
 | `scripts/tests/services.test.cjs` | 140 |
@@ -925,7 +927,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1673 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1676 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 149 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

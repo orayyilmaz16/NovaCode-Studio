@@ -29,3 +29,17 @@ export function insertTemplate(message: string, template: string): string {
   if (!message.trim()) return tpl;
   return `${message.replace(/\s+$/, '')}\n\n${tpl}`;
 }
+
+export type CommitLintKey = 'noType' | 'trailingDot' | 'noBlankLine';
+
+/** Commit mesajı için yumuşak uyarılar (engellemez): tür öneki yok, konu satırı noktayla bitiyor, konu ile gövde arasında boş satır yok. Boş mesaj için uyarı yok. */
+export function lintCommitMessage(message: string): CommitLintKey[] {
+  const lines = message.replace(/\r/g, '').split('\n');
+  const subject = (lines[0] ?? '').trim();
+  if (!subject) return [];
+  const out: CommitLintKey[] = [];
+  if (detectCommitType(subject) === null && !/^(merge\b|revert\b|fixup!|squash!)/i.test(subject)) out.push('noType');
+  if (/[.。]$/.test(subject)) out.push('trailingDot');
+  if (lines.length > 1 && (lines[1] ?? '').trim() !== '') out.push('noBlankLine');
+  return out;
+}

@@ -23,7 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261224-164700-sohbet-disa-aktarma-sir-b6cb|fix · Sohbet dışa aktarmada sır maskeleme]] → [[security-kvkk]]
+- [[20261224-164659-commit-ipuclari-ede1|feat · Commit mesajı ipuçları]] → [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

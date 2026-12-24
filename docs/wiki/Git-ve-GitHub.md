@@ -12,6 +12,9 @@ Git sekmesi → **GitHub ile giriş yap**. Cihaz kodu akışı kullanılır: kod
 
 `Ctrl/⌘+Enter` yalnız commit yapar. İlk satır 72 karakteri aşınca uyarı çıkar; mesaj taslağı depo başına yerelde saklanır.
 
+Konu satırında tür öneki (`feat:`, `fix:` …) yoksa, noktayla bitiyorsa ya da gövdeden önce boş satır yoksa tek satırlık sessiz bir ipucu da çıkar. İpuçları commit'i hiçbir zaman engellemez.
+
+
 ## Dallar ve geçmiş
 - Dal ve etiket oluşturma, silme, gönderme
 - Birleştirme (çakışma çözme, iptal, devam)
