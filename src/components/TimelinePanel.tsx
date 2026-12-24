@@ -4,6 +4,7 @@ import '../i18n/uiTextDev';
 import type { FileItem } from '../types';
 import { languageFromName } from '../services/lang';
 import { useFocusTrap } from '../services/useFocusTrap';
+import { useConfirm } from './ConfirmDialog';
 
 interface Version { id: string; time: number; size: number }
 interface DeletedFile { path: string; versions: number; last: number }
@@ -28,6 +29,7 @@ const fmtSize = (n: number) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} 
 export const TimelinePanel: React.FC<Props> = ({ filePath, enabled, getCurrent, onOpenDiff, onRestore, onClose }) => {
   const api = window.electronAPI?.history;
   const ref = useRef<HTMLDivElement>(null);
+  const { confirm, dialog } = useConfirm();
   useFocusTrap(ref, true, onClose);
   const [tab, setTab] = useState<'file' | 'deleted'>(filePath ? 'file' : 'deleted');
   const [versions, setVersions] = useState<Version[]>([]);
@@ -67,7 +69,7 @@ export const TimelinePanel: React.FC<Props> = ({ filePath, enabled, getCurrent, 
 
   const restore = async (v: Version) => {
     if (!target || busy) return;
-    if (!window.confirm(t('tlRestoreConfirm'))) return;
+    if (!(await confirm(t('tlRestoreConfirm'), { danger: true }))) return;
     const content = await read(v);
     if (content === null) return;
     setBusy(true);
@@ -79,7 +81,7 @@ export const TimelinePanel: React.FC<Props> = ({ filePath, enabled, getCurrent, 
   };
 
   const clear = async (scope: 'file' | 'all') => {
-    if (!api || !window.confirm(t('tlClearConfirm'))) return;
+    if (!api || !(await confirm(t('tlClearConfirm'), { danger: true }))) return;
     await api.clear(scope, scope === 'file' ? target ?? undefined : undefined);
     setDeletedTarget(null);
     await load();
@@ -146,6 +148,7 @@ export const TimelinePanel: React.FC<Props> = ({ filePath, enabled, getCurrent, 
           <button data-autofocus className="btn-primary" onClick={onClose}>{t('snClose')}</button>
         </div>
       </div>
+      {dialog}
     </div>
   );
 };

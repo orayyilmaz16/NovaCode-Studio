@@ -96,13 +96,35 @@ export function importPrompts(text: string, current: readonly SavedPrompt[], now
 
 export interface ExpandCtx { args: string; selection: string; file: string; /** Parametre değerleri (ad → değer); eksik olanlar varsayılanını alır. */ params?: Record<string, string> }
 
-// Parametre: `{{ad:varsayılan}}` (iki nokta zorunlu; varsayılan boş olabilir: `{{ad:}}`). Ad harfle başlar, en çok 32 karakter.
+// Parametre: `{{ad:varsayılan}}` (iki nokta zorunlu; varsayılan boş olabilir: `{{ad:}}`); tipler: `{{ad:uzun}}`, `{{ad:seç(a|b|c)}}`. Ad harfle başlar, en çok 32 karakter.
 // Tek `{{ad}}` (iki noktasız) eskisi gibi düz metin kalır (geriye uyum); args/selection/file ayrılmış adlardır, parametre olamaz.
 const VAR_RE = /\{\{(args|selection|file)\}\}|\{\{([A-Za-z_][\w-]{0,31}):([^{}\n]{0,200})\}\}/g;
 const BUILTIN_VARS: readonly string[] = ['args', 'selection', 'file'];
 export const MAX_PARAMS = 8;
 
-export interface TemplateParam { name: string; def: string }
+export type ParamKind = 'text' | 'long' | 'select';
+export interface TemplateParam { name: string; def: string; kind: ParamKind; options?: string[] }
+export const MAX_SELECT_OPTIONS = 20;
+export const MAX_OPTION_LEN = 60;
+export const MAX_LONG = 4000;
+
+/**
+ * Parametre tipi çözümü. `{{ad:uzun}}` (ya da `long`) çok satırlı alan; `{{ad:seç(a|b|c)}}` (ya da `select(...)`) seçim listesi,
+ * ilk seçenek varsayılandır. Seçenekler 2..20 adet, boş/yinelenen olamaz, her biri en çok 60 karakter; geçersizse değer eskisi gibi
+ * düz varsayılan metin sayılır (geriye uyum). `uzun`/`long` yazan eski şablonlar da çok satırlı olur (kabul edilen tek davranış farkı).
+ */
+export function parseParamSpec(raw: string): { def: string; kind: ParamKind; options?: string[] } {
+  const v = String(raw ?? '');
+  const t = v.trim();
+  if (/^(uzun|long)$/i.test(t)) return { def: '', kind: 'long' };
+  const m = /^(?:seç|sec|select)\(([^()]*)\)$/i.exec(t);
+  if (m) {
+    const opts = m[1].split('|').map((x) => x.trim());
+    const valid = opts.length >= 2 && opts.length <= MAX_SELECT_OPTIONS && opts.every((o) => o && o.length <= MAX_OPTION_LEN) && new Set(opts).size === opts.length;
+    if (valid) return { def: opts[0], kind: 'select', options: opts };
+  }
+  return { def: v, kind: 'text' };
+}
 
 /** Şablondaki parametreler (ilk geçiş sırasıyla, ad başına bir kez; ilk varsayılan geçerli; en çok MAX_PARAMS). */
 export function extractParams(template: string): TemplateParam[] {
@@ -110,7 +132,7 @@ export function extractParams(template: string): TemplateParam[] {
   for (const m of String(template ?? '').matchAll(VAR_RE)) {
     const name = m[2];
     if (!name || BUILTIN_VARS.includes(name) || out.some((p) => p.name === name)) continue;
-    out.push({ name, def: m[3] ?? '' });
+    out.push({ name, ...parseParamSpec(m[3] ?? '') });
     if (out.length >= MAX_PARAMS) break;
   }
   return out;
@@ -128,7 +150,11 @@ export function expandTemplate(template: string, ctx: ExpandCtx): string {
   let out = template.replace(VAR_RE, (m, k: string | undefined, pn: string | undefined, pd: string | undefined) => {
     if (k) return ctx[k as 'args' | 'selection' | 'file'];
     if (!pn || BUILTIN_VARS.includes(pn)) return m;
-    return Object.prototype.hasOwnProperty.call(params, pn) ? String(params[pn]) : (pd ?? '');
+    const spec = parseParamSpec(pd ?? '');
+    if (!Object.prototype.hasOwnProperty.call(params, pn)) return spec.def;
+    const val = String(params[pn]);
+    if (spec.kind === 'select') return spec.options!.includes(val) ? val : spec.def; // listede olmayan değer kabul edilmez
+    return spec.kind === 'long' ? val.slice(0, MAX_LONG) : val;
   });
   if (!hasArgs && ctx.args.trim()) out = `${out}\n\n${ctx.args}`;
   return out;

@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import Editor from '@monaco-editor/react';
+import { useConfirm } from './ConfirmDialog';
 import {
   Palette,
   ClipboardCopy,
@@ -141,18 +142,20 @@ const SliderControl: React.FC<{ def: SettingDef; value: number; onChange: (v: Se
 };
 
 const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: SettingValue) => void; label: string }> = ({ def, value, onChange, label }) => {
+  const { confirm, dialog } = useConfirm();
   switch (def.type) {
     case 'toggle':
       return <Toggle checked={value === true} onChange={onChange} label={label} />;
     case 'select':
       return (
+        <>
         <select
           aria-label={label}
           value={String(value)}
-          onChange={(e) => {
+          onChange={async (e) => {
             const hit = def.options?.find((o) => String(o.value) === e.target.value);
             // Otonom ajan: dosyalar onaysız düzenlenir ve güvenli derleme/test komutları sorulmadan çalışır; açık onay iste
-            if (hit && def.id === 'aiAgentAutonomy' && hit.value === 'auto' && !window.confirm(t('aiAutonomyConfirm'))) return;
+            if (hit && def.id === 'aiAgentAutonomy' && hit.value === 'auto' && !(await confirm(t('aiAutonomyConfirm'), { danger: true }))) return;
             if (hit) onChange(hit.value);
           }}
           className={`${field} min-w-[min(170px,100%)] max-w-full`}
@@ -163,6 +166,8 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
             </option>
           ))}
         </select>
+        {dialog}
+        </>
       );
     case 'slider':
       return <SliderControl def={def} value={Number(value)} onChange={onChange} label={label} />;
@@ -460,6 +465,7 @@ const Shortcuts: React.FC = () => (
 );
 
 const CrashLog: React.FC = () => {
+  const { confirm, dialog } = useConfirm();
   const api = window.electronAPI?.crashlog;
   const [count, setCount] = useState<number | null>(null);
   const [note, setNote] = useState('');
@@ -472,7 +478,7 @@ const CrashLog: React.FC = () => {
     try { await navigator.clipboard.writeText(text); setNote(t('aboutCrashCopied')); } catch { setNote(''); }
   };
   const clear = async () => {
-    if (!window.confirm(t('aboutCrashClearConfirm'))) return;
+    if (!(await confirm(t('aboutCrashClearConfirm'), { danger: true }))) return;
     await api.clear();
     setNote('');
     refresh();
@@ -496,11 +502,13 @@ const CrashLog: React.FC = () => {
         </button>
         {note && <span role="status" className="text-[12px] text-emerald-400">{note}</span>}
       </div>
+      {dialog}
     </section>
   );
 };
 
 const About: React.FC = () => {
+  const { confirm, dialog } = useConfirm();
   const { exportJson, importJson, resetAll } = useSettingsActions();
   const settingsRef = useSettingsGetter();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -586,7 +594,7 @@ const About: React.FC = () => {
         </button>
         <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => void doImport(e.target.files?.[0])} />
         <button
-          onClick={() => window.confirm(t('setResetAllConfirm')) && resetAll()}
+          onClick={async () => { if (await confirm(t('setResetAllConfirm'), { danger: true })) resetAll(); }}
           className="flex items-center gap-1.5 h-8 px-3 rounded bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 text-[12px] transition-colors"
         >
           <RotateCcw size={14} />
@@ -595,6 +603,7 @@ const About: React.FC = () => {
       </div>
       {msg && <p className={`text-[12px] ${msg.ok ? 'text-emerald-400' : 'text-rose-400'}`}>{msg.text}</p>}
       <CrashLog />
+      {dialog}
     </div>
   );
 };
@@ -619,7 +628,9 @@ const useTrustList = () => {
   return { list, root, reload };
 };
 
-const TrustGroup: React.FC<{ title: string; desc: string; items: { value: string; label: string; tag?: string }[]; kind: 'folders' | 'consent' | 'bases'; onDone: () => void }> = ({ title, desc, items, kind, onDone }) => (
+const TrustGroup: React.FC<{ title: string; desc: string; items: { value: string; label: string; tag?: string }[]; kind: 'folders' | 'consent' | 'bases'; onDone: () => void }> = ({ title, desc, items, kind, onDone }) => {
+  const { confirm, dialog } = useConfirm();
+  return (
   <div className="py-3 border-b border-nv-border/70">
     <div className="text-[13px] text-zinc-100">{title}</div>
     <p className="mt-1 text-[12px] text-zinc-500 leading-relaxed max-w-[560px]">{desc}</p>
@@ -633,7 +644,7 @@ const TrustGroup: React.FC<{ title: string; desc: string; items: { value: string
             {it.tag && <span className="text-[10.5px] px-1.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 whitespace-nowrap">{it.tag}</span>}
             <button
               onClick={async () => {
-                if (!window.confirm(tk('trRevokeConfirm'))) return;
+                if (!(await confirm(tk('trRevokeConfirm'), { danger: true }))) return;
                 await window.electronAPI?.trust?.revoke(kind, it.value);
                 onDone();
               }}
@@ -643,11 +654,14 @@ const TrustGroup: React.FC<{ title: string; desc: string; items: { value: string
         ))}
       </ul>
     )}
+    {dialog}
   </div>
-);
+  );
+};
 
 // Açık klasörün güven durumu: kısıtlı ↔ güvenilir geçişi ve kısıtlı modda neyin kapalı olduğu.
 const CurrentFolderTrust: React.FC = () => {
+  const { confirm, dialog } = useConfirm();
   const { root, trusted } = useTrust();
   const [busy, setBusy] = useState(false);
   if (!root) return <p className="py-3 border-b border-nv-border/70 text-[12px] text-zinc-500">{tk('trNoFolder')}</p>;
@@ -661,13 +675,14 @@ const CurrentFolderTrust: React.FC = () => {
         <span data-trust-state={trusted ? 'trusted' : 'restricted'} className={`text-[10.5px] px-1.5 py-0.5 rounded-full whitespace-nowrap ${trusted ? 'bg-emerald-500/20 text-emerald-200' : 'bg-amber-500/20 text-amber-200'}`}>{trusted ? tk('trStateTrusted') : tk('trBadge')}</span>
         <div className="ml-auto">
           {trusted ? (
-            <button disabled={busy} onClick={() => { if (window.confirm(tk('trRestrictConfirm'))) void run(restrictTrust); }} className="h-7 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[12px] motion-press disabled:opacity-50">{tk('trMakeRestricted')}</button>
+            <button disabled={busy} onClick={async () => { if (await confirm(tk('trRestrictConfirm'))) void run(restrictTrust); }} className="h-7 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[12px] motion-press disabled:opacity-50">{tk('trMakeRestricted')}</button>
           ) : (
             <button disabled={busy} onClick={() => void run(grantTrust)} className="h-7 px-3 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[12px] motion-press disabled:opacity-50">{tk('trTrust')}</button>
           )}
         </div>
       </div>
       <div className="mt-3"><TrustAccess trusted={trusted} /></div>
+      {dialog}
     </div>
   );
 };
@@ -842,6 +857,7 @@ const selectCountsKey = (v: SettingsValues) => {
 };
 
 export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExtensions }) => {
+  const { confirm, dialog } = useConfirm();
   const collabUrl = String(useSettingValue('collabUrl'));
   const visKey = useSettingsSlice(SHOW_WHEN_IDS, selectVisKey);
   const countsKey = useSettingsSlice(ALL_IDS, selectCountsKey);
@@ -1048,7 +1064,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                   <div className="mb-4 flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => { if (window.confirm(t('sxResetListedConfirm').replace('{n}', String(matches.length)))) matches.forEach((d) => resetOne(d.id)); }}
+                      onClick={async () => { if (await confirm(t('sxResetListedConfirm').replace('{n}', String(matches.length)), { danger: true })) matches.forEach((d) => resetOne(d.id)); }}
                       className="h-7 px-2.5 rounded border border-nv-border text-[12px] text-zinc-300 hover:bg-nv-hover inline-flex items-center gap-1.5"
                     >
                       <RotateCcw size={12} />{t('sxResetListed').replace('{n}', String(matches.length))}
@@ -1127,6 +1143,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
           </div>
         </main>
       </div>
+      {dialog}
     </div>
   );
 };

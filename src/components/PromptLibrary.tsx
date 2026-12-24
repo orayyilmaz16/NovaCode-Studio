@@ -3,6 +3,7 @@ import { BookMarked, Download, FolderInput, Pencil, Trash2, Upload } from 'lucid
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAiTools';
 import '../i18n/uiTextAiChat';
+import { useConfirm } from './ConfirmDialog';
 import { COMMAND_ERR_KEY, writeCommand } from '../services/commandFile';
 import {
   exportPrompts, importPrompts, newPromptId, removePrompt, setPrompts, slugName, upsertPrompt, usePrompts, MAX_TEXT, type PromptError,
@@ -25,6 +26,7 @@ interface Props {
 
 export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
   const list = usePrompts();
+  const { confirm, dialog, pending } = useConfirm();
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | undefined>();
   const [name, setName] = useState('');
@@ -35,12 +37,12 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
 
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); } };
+    const onDown = (e: MouseEvent) => { if (!pending && box.current && !box.current.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !pending) { e.stopPropagation(); setOpen(false); } };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey, true);
     return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey, true); };
-  }, [open]);
+  }, [open, pending]);
 
   const clear = () => { setEditId(undefined); setName(''); setText(''); };
   const save = () => {
@@ -55,14 +57,14 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
     if (!p) return;
     setEditId(p.id); setName(p.name); setText(p.text); setMsg(null);
   };
-  const del = (id: string, n: string) => {
-    if (!window.confirm(t('axDeleteConfirm').replace('{name}', n))) return;
+  const del = async (id: string, n: string) => {
+    if (!(await confirm(t('axDeleteConfirm').replace('{name}', n), { danger: true }))) return;
     setPrompts(removePrompt(list, id));
     if (editId === id) clear();
   };
   // Şablonu çalışma klasörüne .nova/commands/<ad>.md olarak yazar (ana süreç doğrular; var olan dosya için onay sorulur)
   const toFolder = async (p: { name: string; text: string }) => {
-    const r = await writeCommand(window.electronAPI?.ai, p.name, p.text, () => window.confirm(t('aixOverwrite').replace('{name}', p.name)));
+    const r = await writeCommand(window.electronAPI?.ai, p.name, p.text, () => confirm(t('aixOverwrite').replace('{name}', p.name)));
     if (r.ok) setMsg({ ok: true, text: t('aixToFolderDone').replace('{path}', r.rel) });
     else if (r.error !== 'cancelled') setMsg({ ok: false, text: t(COMMAND_ERR_KEY[r.error]) });
   };
@@ -106,7 +108,7 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
                   </button>
                   <button type="button" onClick={() => void toFolder(p)} disabled={!hasWorkspace} title={`${t('aixToFolder')}: ${p.name}`} aria-label={`${t('aixToFolder')}: ${p.name}`} className="size-6 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-200 disabled:opacity-40 motion-press"><FolderInput size={12} /></button>
                   <button type="button" onClick={() => edit(p.id)} title={t('axEdit')} aria-label={`${t('axEdit')}: ${p.name}`} className="size-6 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-200 motion-press"><Pencil size={12} /></button>
-                  <button type="button" onClick={() => del(p.id, p.name)} title={t('axDelete')} aria-label={`${t('axDelete')}: ${p.name}`} className="size-6 rounded flex items-center justify-center text-zinc-500 hover:text-rose-300 motion-press"><Trash2 size={12} /></button>
+                  <button type="button" onClick={() => void del(p.id, p.name)} title={t('axDelete')} aria-label={`${t('axDelete')}: ${p.name}`} className="size-6 rounded flex items-center justify-center text-zinc-500 hover:text-rose-300 motion-press"><Trash2 size={12} /></button>
                 </li>
               ))}
             </ul>
@@ -127,6 +129,7 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
           </div>
         </div>
       )}
+      {dialog}
     </div>
   );
 }
