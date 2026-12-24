@@ -4,13 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.36.0** (minor, 24.12.2026) · notlar `release-notes/v1.36.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Gezgin
-- Yeni özellikler: Sürüm
-- Yeni özellikler: Eklentiler
-- Yeni özellikler: Aramada dosya kapsamı
-- Yeni özellikler: Dosya:satır ile hızlı aç
-- … ve 102 madde daha (`release-notes/v1.36.0.md`)
+**Son sürüm v1.37.0** (minor, 24.12.2026) · notlar `release-notes/v1.37.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Eklenti imzası ve yazar onayı
+- Yeni özellikler: nova-ext aracı
+- Yeni özellikler: Eklenti bellek eşikleri ayarlanabilir
+- Yeni özellikler: "Yavaş" eklenti uyarısını eklenti bazında kapat
+- Yeni özellikler: Eklenti şablonu oluştur
+- … ve 19 madde daha (`release-notes/v1.37.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)

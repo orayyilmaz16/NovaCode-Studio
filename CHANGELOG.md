@@ -6,6 +6,70 @@
 
 ### en
 
+## 1.37.0 - 24.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Eklenti imzası ve yazar onayı:** imzalı yerel eklentiler (SIGNATURE.json, Ed25519) doğrulanır; ilk kurulumda yazar parmak izi gösterilip onaylanır, anahtar değişirse uyarı çıkar, sürüm düşürme ve değişmiş dosya engellenir. İmzasız eklenti "geliştirici modu" rozetiyle eskisi gibi çalışır; imza zararsızlık garantisi vermez, izinler yine senden onay ister.
+- **nova-ext aracı:** `npm run nova-ext -- keygen|sign|verify` ile eklenti anahtarı üretir, klasörü çevrimdışı imzalar ve doğrularsın. Özel anahtar yalnız seçtiğin dosyaya yazılır, hiçbir yere gönderilmez.
+- **Eklenti bellek eşikleri ayarlanabilir:** Ayarlar → Eklentiler'den uyarı (128-512 MB) ve sonlandırma (384-1536 MB) eşiğini değiştirebilirsin; uyarı her zaman sonlandırmadan küçüktür. Varsayılanlar aynı (256/768 MB).
+- **"Yavaş" eklenti uyarısını eklenti bazında kapat:** bildirimdeki düğmeyle ya da Ayarlar → Eklentiler'den. Yalnız bildirim susar; ölçüm ve sonlandırma sınırı sürer, bellek uyarısı susturulamaz.
+- **Eklenti şablonu oluştur:** komut paletinden ad verip onaylayınca `.nova/extensions/<ad>/` altına izinsiz örnek eklenti (extension.json + main.js) yazılır; var olan klasörün üzerine asla yazılmaz.
+- **Eklenti API'sine `workspace.search`:** okuma yetkili, manifestte açıkça istenen yeni izin. Düz metin arar; gizli dosyalar, `.nova` ve çalışma klasörü dışı hariç; sorgu, sonuç sayısı ve hız sınırlı; her çağrıda ana süreçte yeniden denetlenir.
+- **Büyük JSON akışla açılır:** 5 MB üstü (en çok 64 MB) JSON dosyası ana süreçte parça parça taranır, yalnız açtığın düğümler yüklenir; yol ve değer kopyalanır, bozuk JSON'da güvenli hata verir.
+- **SQLite sütun süzme:** tabloda sütun seçip "içerir" ile süzersin; değer sorguya parametre olarak bağlanır (enjeksiyon yok), sayfalama, sıralama ve CSV/JSON dışa aktarmayla birlikte çalışır.
+- **Görsel karşılaştırma:** iki görseli yan yana (kaydırma ve yakınlaştırma eşli) ya da üst üste (kaydırıcı) karşılaştırırsın; görseller yalnız resim olarak gösterilir.
+- **CSV dosyaya aktarma:** CSV görüntüleyicide görünen (süzülmüş/sıralı) ya da tüm satırları dosyaya kaydedersin; formül enjeksiyonuna karşı = + - @ ile başlayan metin hücrelerinin başına ' eklenir.
+- **Ortak düzenlemede "bu dosyada" rozeti:** gezginde bir dosyada kimin olduğu renkli noktalarla, katılımcı listesinde dosya adıyla görünür; yalnız bu oturumda, zaten paylaşılan durumdan (yeni veri gitmez).
+- **Çakışma çözücü:** merge, cherry-pick, revert, rebase ve stash çakışmalarında dosya listesi, blok başına bizimki/onlarınki/ikisi, üç yönlü görünüm, otomatik sahneleme, yedek ve "tümünü geri al"; çakışma işareti kalan dosya sahnelenmez.
+- **Fark editöründe satır seçimi:** kenar çubuğundaki onay kutuları (fare, Shift ile aralık, Boşluk/Ctrl+Enter/Esc) ile satırları seç, seçili satırları sahnele ya da geri al; ekran okuyucuya duyurulur.
+- **Geçmişte arama ve süzgeç:** commit mesajı, yazar ve karma araması; dal/etiket süzgeci; 300+ commit'te sanallaştırılmış liste (en çok 20.000 commit).
+- **İki sürüm karşılaştırma:** dosya geçmişinde iki sürümü işaretle, birbiriyle karşılaştır.
+- **Stash yönetimi:** mesajlı oluştur (izlenmeyenler dahil), uygula, uygula+sil, yeniden adlandır, uygulama içi onayla sil; stash'teki izlenmeyen dosya farkı.
+- **Bisect rehberi:** hatayı getiren commit'i iyi/kötü/atla adımlarıyla bul; kirli çalışma ağacında başlamaz.
+
+#### Düzeltmeler
+- **Ajan satır düzenleme:** dosyanın son satırı `edit_lines` ile değişince sondaki satır sonu artık düşmüyor (LF, CRLF ve satır sonsuz dosyalarda).
+- **Kontrast:** seçili satırlardaki ikincil yol metni, Ayarlar sayaçları ve komut paleti yolu ile açık temadaki vurgu renkleri (Bağlan düğmesi, "Kaydedilmedi", rozetler) AA düzeyine çekildi.
+
+#### İyileştirmeler
+- **Büyük blok sayfalama ve yürütme biti:** 400 satırdan büyük yeni dosya/blokta satırlar sayfa sayfa seçilir; yeni betik dosyası 100755 kipiyle sahnelenir; Git panelindeki onaylar ortak onay penceresine taşındı.
+- **Onay pencereleri:** commit, dal silme, görev/test/Dev Container komutları, dosya silme ve toplu değiştir artık tarayıcı penceresi yerine uygulamanın kendi onay penceresini kullanıyor; yıkıcı hiçbir işlem onaysız yapılmaz.
+- **Ajanlar penceresi terminali:** başarısız komutta "Hatayı yapay zekâya sor" düğmesi; ana terminaldeki açık onay penceresiyle (gidecek metin, alıcı, sır uyarısı) ve yalnız onaydan sonra sohbete gider.
+- **Klavye:** seçenek grupları (yeni proje şablonları, tema ve vurgu rengi, bölmeli seçiciler) tek Tab durağı oldu, Ok tuşları ve Home/End ile gezilir; Yeni proje penceresinde başlıktaki X artık "Kapat" adını taşıyor.
+- **Erişilebilirlik denetimi:** `a11y:audit` açık temayı ve Git, Eklentiler, MCP, terminal, SSH ile Bağlantılar ekranlarını da geziyor; aynı adlı düğmeleri ve çoklu Tab durağı olan seçenek gruplarını yakalıyor.
+
+### English
+#### New features
+- **Extension signatures and author approval:** signed local extensions (SIGNATURE.json, Ed25519) are verified; on first install the author fingerprint is shown for your approval, a changed key raises a warning, and downgrades or modified files are blocked. Unsigned extensions keep working in a visible "developer mode"; a signature is not a safety guarantee and permissions still need your approval.
+- **nova-ext tool:** generate an extension key, sign a folder and verify it offline with `npm run nova-ext -- keygen|sign|verify`. The private key is written only to the file you choose and is never sent anywhere.
+- **Extension memory thresholds are adjustable:** change the warning (128-512 MB) and stop (384-1536 MB) thresholds in Settings → Extensions; the warning is always below the stop. Defaults are unchanged (256/768 MB).
+- **Mute the "slow" extension warning per extension:** via the button in the notice or Settings → Extensions. Only the notice is silenced; measuring and the stop limit continue, and the memory warning cannot be muted.
+- **Create extension template:** from the command palette, give a name and confirm to write a permission-free sample extension (extension.json + main.js) under `.nova/extensions/<name>/`; an existing folder is never overwritten.
+- **`workspace.search` in the extension API:** a new read permission that must be requested in the manifest. Searches plain text; secret files, `.nova` and anything outside the workspace are excluded; query, result count and rate are limited; re-checked in the main process on every call.
+- **Large JSON opens as a stream:** JSON files over 5 MB (up to 64 MB) are scanned in pieces in the main process and only the nodes you open are loaded; copy a path or value; broken JSON fails safely.
+- **SQLite column filter:** pick a column and filter by "contains"; the value is bound as a query parameter (no injection) and works with paging, sorting and CSV/JSON export.
+- **Image comparison:** compare two images side by side (scrolling and zoom linked) or as an overlay with a slider; images are only ever shown as pictures.
+- **CSV export to file:** in the CSV viewer save the visible (filtered/sorted) or all rows to a file; text cells starting with = + - @ get a leading ' to prevent formula injection.
+- **"In this file" badge in collaboration:** the Explorer shows who is in a file with colored dots and the participant list shows the file name; this session only, from state already shared (no new data is sent).
+- **Conflict resolver:** file list, per-block ours/theirs/both, three-way view, automatic staging, backup and "undo all" for merge, cherry-pick, revert, rebase and stash conflicts; a file that still has conflict markers is never staged.
+- **Line selection in the diff editor:** pick lines with gutter checkboxes (mouse, Shift for ranges, Space/Ctrl+Enter/Esc), then stage or discard the selected lines; announced to screen readers.
+- **History search and filter:** search commit message, author and hash; branch/tag filter; virtualized list above 300 commits (up to 20,000 commits).
+- **Compare two versions:** tick two versions in file history and diff them against each other.
+- **Stash management:** create with a message (including untracked), apply, pop, rename, delete with in-app confirmation; diffs for untracked files in a stash.
+- **Bisect guide:** find the commit that introduced a bug with good/bad/skip steps; refuses to start on a dirty working tree.
+
+#### Fixes
+- **Agent line editing:** changing the last line of a file with `edit_lines` no longer drops the trailing line break (LF, CRLF and files without one).
+- **Contrast:** secondary path text on selected rows, Settings counters, the command palette path and light-theme accent colours (Connect button, "Unsaved", badges) now meet WCAG AA.
+
+#### Improvements
+- **Large-block paging and exec bit:** lines of new files/blocks over 400 lines are picked page by page; new script files are staged with mode 100755; Git panel confirmations now use the shared confirm dialog.
+- **Confirmations:** commit, branch delete, task/test/Dev Container commands, file delete and bulk replace now use the app's own confirmation dialog instead of the browser one; no destructive action runs without confirmation.
+- **Agents window terminal:** an "Ask AI about the error" button on failed commands, with the same explicit confirmation dialog as the main terminal (text, recipient, secret warning); it goes to the chat only after you confirm.
+- **Keyboard:** option groups (new project templates, theme and accent colour, segmented pickers) are now a single Tab stop navigated with the Arrow keys and Home/End; the X in the New project header is now named "Close".
+- **Accessibility audit:** `a11y:audit` now also walks the light theme and the Git, Extensions, MCP, terminal, SSH and Connections screens, and flags identically named buttons and option groups with several Tab stops.
+
 ## 1.36.0 - 24.12.2026
 <!-- level: minor -->
 ### Türkçe
