@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-409 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+411 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -34,7 +34,7 @@ type: harita
 | `electron/ai/run-history.cjs` | [[agent-board]] | `agent-steps.test.cjs`, `agent-timeline.test.cjs`, `history-filter.test.cjs`, `agent-board.test.cjs`, `run-history.test.cjs` |
 | `electron/app/agent-window.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs` |
 | `electron/app/analytics.cjs` | [[analytics]] | `analytics.test.cjs` |
-| `electron/app/crashlog.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
+| `electron/app/crashlog.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `electron/app/perf.cjs` | [[performance]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `electron/app/update.cjs` | [[updates]] | `update.test.cjs`, `whats-new.test.cjs` |
 | `electron/dev/` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
@@ -59,6 +59,7 @@ type: harita
 | `electron/workspace/textbuffer.cjs` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `electron/workspace/wsl.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
 | `electron/workspace/zip.cjs` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
+| `scripts/a11y-audit.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
 | `scripts/auto-commit-lib.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
 | `scripts/auto-commit.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
@@ -69,9 +70,10 @@ type: harita
 | `scripts/doc-secrets.mjs` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `scripts/doc-sync.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs` |
 | `scripts/draft-notes.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs` |
-| `scripts/e2e-live.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
+| `scripts/e2e-live.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `scripts/egress-scan.mjs` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `scripts/error-loop.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs` |
+| `scripts/lib/a11y-rules.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `scripts/not-dogrula.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/obsidian-live.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/pre-push.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
@@ -83,7 +85,7 @@ type: harita
 | `scripts/ssh-live.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
 | `scripts/ssh-testserver.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
 | `scripts/sync-main.mjs` | [[merge-conflicts]] | `sync-main.test.cjs` |
-| `scripts/triage.mjs` | [[qa-automation]] | `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
+| `scripts/triage.mjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `scripts/vault-hook.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/vault-lib.mjs` | [[brain-maintenance]] · [[obsidian]] | `topdocs.test.cjs`, `electron-layout.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/vault.mjs` | [[brain-maintenance]] · [[obsidian]] | `topdocs.test.cjs`, `electron-layout.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
@@ -426,6 +428,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 
 | Test | Koruduğu aksiyon |
 |---|---|
+| `a11y-audit.test.cjs` | [[qa-automation]] |
 | `accept-review.test.cjs` | [[docs/brain/actions/audit|audit]] |
 | `agent-board.test.cjs` | [[agent-board]] |
 | `agent-steps.test.cjs` | [[agent-board]] |

@@ -21,11 +21,25 @@ const call = (n, ...a) => handlers[n]({}, ...a);
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };
 const textOf = (id) => sent.filter(([c, p]) => c === 'pty:data' && p.id === id).map(([, p]) => p.data).join('');
+// Koşul beklemesi: süre yalnız son çare (donmuş kabuk); asıl bekleme olay/koşul. Süre, kabuğun ilk istemi ne kadar geç verdiğine göre
+// ölçeklenir (yüklü makinede PowerShell açılışı saniyeler sürer): sabit kısa süreler yük altında yanlış kırmızı veriyordu.
+let scale = 1;
 const wait = (cond, ms = 20000) => new Promise((res) => {
   const t0 = Date.now();
-  const tick = () => (cond() ? res(true) : Date.now() - t0 > ms ? res(false) : setTimeout(tick, 80));
+  const limit = ms * scale;
+  const tick = () => (cond() ? res(true) : Date.now() - t0 > limit ? res(false) : setTimeout(tick, 40));
   tick();
 });
+// Komutu koşul sağlanana dek aralıklarla yeniden gönderir (ConPTY yeniden boyutlandırma/kesme sonrası girdiyi yutabilir): olay bekler, uyku yok.
+const sendUntil = async (id, line, cond, ms = 20000, every = 2500) => {
+  const t0 = Date.now();
+  const limit = ms * scale;
+  while (Date.now() - t0 < limit) {
+    await call('pty:write', id, line);
+    if (await wait(cond, every)) return true;
+  }
+  return cond();
+};
 
 (async () => {
   // --- doğrulama ---
@@ -44,7 +58,9 @@ const wait = (cond, ms = 20000) => new Promise((res) => {
   const st = await call('pty:start', { id, shell: 'powershell', cwd: os.tmpdir(), cols: 120, rows: 30 });
   ok(st.success, 'PowerShell PTY başladı');
   ok((await call('pty:start', { id, shell: 'powershell', cwd: os.tmpdir() })).error === 'exists', 'aynı kimlik iki kez açılamaz');
-  ok(await wait(() => /PS .*>/.test(textOf(id))), 'istem göründü');
+  const tStart = Date.now();
+  ok(await wait(() => /PS .*>/.test(textOf(id)), 60000), 'istem göründü');
+  scale = Math.max(1, Math.min(6, (Date.now() - tStart) / 3000)); // yavaş açılış = yüklü makine: sonraki beklemeler orantılı genişler
   await call('pty:write', id, 'Write-Output ("PTY" + "TEST"); $Host.UI.RawUI.WindowSize.Width\r');
   ok(await wait(() => /PTYTEST/.test(textOf(id)) && /120/.test(textOf(id))), 'komut çalıştı ve konsol genişliği 120 (gerçek PTY boyutu)');
 
@@ -53,8 +69,7 @@ const wait = (cond, ms = 20000) => new Promise((res) => {
   // Yeniden boyutlandırma sonrası ConPTY ekranı yeniden çizebilir (çıktı satırı bölünür): yalnız komuttan sonraki çıktıya ve
   // komut yankısı çıkarılmış metne bakılır; satır sonu/istem biçimine bağlı değil
   const resizeMark = textOf(id).length;
-  await call('pty:write', id, '$Host.UI.RawUI.WindowSize.Width\r');
-  ok(await wait(() => /(^|\D)90(\D|$)/.test(textOf(id).slice(resizeMark).replace(/WindowSize\.Width/g, ''))), 'boyut kabuğa yansıdı (90)');
+  ok(await sendUntil(id, '$Host.UI.RawUI.WindowSize.Width\r', () => /(^|\D)90(\D|$)/.test(textOf(id).slice(resizeMark).replace(/WindowSize\.Width/g, ''))), 'boyut kabuğa yansıdı (90)');
   ok((await call('pty:resize', id, 'x', 5)).success === false, 'geçersiz boyut reddedilir');
 
   // --- gerçek Ctrl+C: uzun komutu keser (boru tabanlı terminalde mümkün değildi) ---
@@ -63,10 +78,9 @@ const wait = (cond, ms = 20000) => new Promise((res) => {
   const mark = textOf(id).length;
   await call('pty:write', id, '\x03');
   ok(await wait(() => /Control-C/.test(textOf(id).slice(mark)), 8000), 'Ctrl+C uzun komutu kesti (Control-C yazdı)');
-  // Ctrl+C konsol girdi tamponunu boşaltır: yeni komut kesmeden sonra gönderilmelidir
-  await wait(() => /Control-C\r\nPS /.test(textOf(id).slice(mark)), 8000);
-  await call('pty:write', id, 'Write-Output ("CC" + "OK")\r');
-  ok(await wait(() => /CCOK/.test(textOf(id).slice(mark)), 8000), 'kesmeden sonra kabuk yeni komut aldı');
+  // Ctrl+C konsol girdi tamponunu boşaltır: yeni komut kesmeden sonra, istem dönünce gönderilir (istem gelmezse yine de denenir)
+  await wait(() => /Control-C[\s\S]*PS [^\r\n]*>/.test(textOf(id).slice(mark)), 8000);
+  ok(await sendUntil(id, 'Write-Output ("CC" + "OK")\r', () => /CCOK/.test(textOf(id).slice(mark)), 8000), 'kesmeden sonra kabuk yeni komut aldı');
 
   // --- çıkış ---
   await call('pty:write', id, 'exit\r');

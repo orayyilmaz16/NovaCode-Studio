@@ -1265,7 +1265,7 @@ ${t('expIgnoredTip')}` : item.path}
                     <button onClick={onOpenFolder} className="flex items-center justify-center gap-2 h-8 px-3 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-[12.5px] whitespace-nowrap transition-colors">
                       <FolderOpen size={14} />
                       <span className="truncate">{t('openFolder')}</span>
-                      <kbd className="ms-1 px-1 rounded bg-white/15 text-[10px] font-mono hidden min-[240px]:inline">Ctrl+O</kbd>
+                      <kbd className="ms-1 px-1 rounded bg-black/20 text-[10px] font-mono hidden min-[240px]:inline">Ctrl+O</kbd>
                     </button>
                   )}
                   {onOpenFiles && (

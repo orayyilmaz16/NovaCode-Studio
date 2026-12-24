@@ -68,6 +68,7 @@
 | `test:serial` | `node scripts/run-tests.mjs --serial` |
 | `live:check` | `node scripts/live-check.cjs` |
 | `a11y:scan` | `node scripts/a11y-scan.cjs` |
+| `a11y:audit` | `node scripts/a11y-audit.cjs` |
 
 ## Dosya haritası
 ### Ana süreç ve preload
@@ -150,7 +151,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1000 |
+| `src/components/AIAssistant.tsx` | 1002 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
@@ -172,7 +173,7 @@
 | `src/components/ChatSessions.tsx` | 340 |
 | `src/components/ChipSlider.tsx` | 58 |
 | `src/components/CollabPeerList.tsx` | 91 |
-| `src/components/CommandPalette.tsx` | 197 |
+| `src/components/CommandPalette.tsx` | 202 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CommitTemplateButton.tsx` | 55 |
 | `src/components/CompletionIcon.tsx` | 14 |
@@ -228,7 +229,7 @@
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
-| `src/components/NewProjectDialog.tsx` | 93 |
+| `src/components/NewProjectDialog.tsx` | 91 |
 | `src/components/NotebookView.tsx` | 178 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
@@ -259,7 +260,7 @@
 | `src/components/TabSetsDialog.tsx` | 99 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 872 |
-| `src/components/TerminalDividers.tsx` | 89 |
+| `src/components/TerminalDividers.tsx` | 99 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
 | `src/components/TestPanel.tsx` | 223 |
 | `src/components/ThemeIo.tsx` | 90 |
@@ -290,7 +291,7 @@
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
 | `src/services/analytics.ts` | 72 |
-| `src/services/announcer.ts` | 40 |
+| `src/services/announcer.ts` | 55 |
 | `src/services/appHelpers.ts` | 38 |
 | `src/services/appMenus.ts` | 228 |
 | `src/services/blame.ts` | 9 |
@@ -434,7 +435,7 @@
 | `src/services/useExtSandbox.ts` | 29 |
 | `src/services/useFileMoves.ts` | 53 |
 | `src/services/useFileOperations.ts` | 320 |
-| `src/services/useFocusTrap.ts` | 59 |
+| `src/services/useFocusTrap.ts` | 76 |
 | `src/services/useGitHistoryPages.ts` | 73 |
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
@@ -443,7 +444,7 @@
 | `src/services/usePanelSizes.ts` | 25 |
 | `src/services/usePanelState.ts` | 23 |
 | `src/services/useResizableWidth.ts` | 94 |
-| `src/services/useSaveFile.ts` | 127 |
+| `src/services/useSaveFile.ts` | 131 |
 | `src/services/useSessionPersistence.ts` | 143 |
 | `src/services/useShellListeners.ts` | 63 |
 | `src/services/useTabGroups.ts` | 75 |
@@ -498,6 +499,7 @@
 ### Betikler
 | Dosya | Satır |
 |---|---|
+| `scripts/a11y-audit.cjs` | 246 |
 | `scripts/a11y-scan.cjs` | 121 |
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 295 |
@@ -522,7 +524,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 1290 |
+| `scripts/e2e-live.cjs` | 1463 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -566,6 +568,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
+| `scripts/tests/a11y-audit.test.cjs` | 79 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
@@ -648,12 +651,12 @@
 | `scripts/tests/git.test.cjs` | 192 |
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
-| `scripts/tests/help-a11y.test.cjs` | 148 |
+| `scripts/tests/help-a11y.test.cjs` | 152 |
 | `scripts/tests/history-filter.test.cjs` | 27 |
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/http-client.test.cjs` | 80 |
 | `scripts/tests/i18n-chunks.test.cjs` | 24 |
-| `scripts/tests/i18n-split.test.cjs` | 120 |
+| `scripts/tests/i18n-split.test.cjs` | 121 |
 | `scripts/tests/i18n.test.cjs` | 105 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
@@ -696,7 +699,7 @@
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
 | `scripts/tests/prompt-library.test.cjs` | 96 |
-| `scripts/tests/pty.test.cjs` | 117 |
+| `scripts/tests/pty.test.cjs` | 131 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
 | `scripts/tests/recent-files.test.cjs` | 37 |
@@ -1067,6 +1070,7 @@
 | [[DECISIONS]] | `docs/brain/DECISIONS.md` | Karar günlüğü |
 | [[karar-2026-11]] | `docs/brain/decisions/karar-2026-11.md` | Karar arşivi: Kasım 2026 |
 | [[karar-2026-12]] | `docs/brain/decisions/karar-2026-12.md` | Karar arşivi: Aralık 2026 |
+| [[ai-agent-modu]] | `docs/brain/details/ai-agent-modu.md` | Ajan modu: klasör kilidi, otonomi, derleme döngüsü ayrıntıları |
 | [[ai-agent-ozellestirme]] | `docs/brain/details/ai-agent-ozellestirme.md` | Özelleştirmeler penceresi, konum sekmesi, ortam menüsü ve sadeleştirme ayrıntıları |
 | [[ai-agent-window]] | `docs/brain/details/ai-agent-window.md` | Ayrı Ajanlar penceresi (Agent Window): düzen, sağ panel sekmeleri, konum, ortam menüsü, özelleştirmeler ve canlı eklenti bağlantıları |
 | [[ai-chat]] | `docs/brain/details/ai-chat.md` | Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları |
@@ -1079,6 +1083,7 @@
 | [[eklenti-api-tasarimi]] | `docs/brain/details/eklenti-api-tasarimi.md` | Kod çalıştıran yerel eklenti API'sinin güvenli tasarımı ve uygulaması (23.12.2026): tehdit modeli, KVKK, izin modeli, yalıtım ortamı (nova-ext: + sandbox iframe + Worker), sınırlar, kapatma anahtarı (varsayılan kapalı); gerçek Electron doğrulaması e2e-live extsandbox |
 | [[elle-test-rehberi]] | `docs/brain/details/elle-test-rehberi.md` | Otomatik testin göremediği şeyler için adım adım elle deneme rehberi (gerçek pencere, gerçek SSH, Release); her madde "ne görmeliyim" ile biter |
 | [[explorer-gecmis]] | `docs/brain/details/explorer-gecmis.md` | Gezgin geçmiş bölümleri (17.11–22.12.2026): denetim düzeltmeleri, Akıllı Gezgin, dosya işlemleri kancaları, Kopyala/Kes/Yapıştır, Geri al |
+| [[explorer-ozellikler]] | `docs/brain/details/explorer-ozellikler.md` | Gezgin özellik listesi ve davranış ayrıntıları |
 | [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |
 | [[git-commit-dugmeleri]] | `docs/brain/details/git-commit-dugmeleri.md` | Commit kutusundaki yapay zekâ düğmesi, akıllı ana düğme ve biçim farkı sayımı ayrıntıları |
 | [[git-gecmis-dallar]] | `docs/brain/details/git-gecmis-dallar.md` | Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları |
@@ -1091,14 +1096,20 @@
 | [[obsidian-gecmis]] | `docs/brain/details/obsidian-gecmis.md` | Obsidian kasası tarihli bölümleri: kod tuvali, kapsam kapısı, tuval ve Bases doğrulaması, gerçek Obsidian doğrulaması, tema tuvalleri, src kapsamı |
 | [[obsidian-gorunum-ve-dogrulama]] | `docs/brain/details/obsidian-gorunum-ve-dogrulama.md` | Kasa görünümü ve doğrulama ayrıntıları: tuvaller, Bases, pano, rapor merkezi, sağlık skoru, canlı Obsidian denetimi |
 | [[performance-gecmis]] | `docs/brain/details/performance-gecmis.md` | Performans geçmiş bölümleri (eski tarihli kararlar ve ölçümler) |
+| [[performance-guvenlik-acik]] | `docs/brain/details/performance-guvenlik-acik.md` | Performans güvenlik sertleştirme ve açık/sonraki işler |
 | [[performance-olcumler]] | `docs/brain/details/performance-olcumler.md` | Performans aksiyonunun tarihli ölçüm kayıtları: komut paleti memo denemesi, Monaco ayıklama kararı, ölçüm tekrarı |
+| [[qa-e2e-senaryolari]] | `docs/brain/details/qa-e2e-senaryolari.md` | e2e:live gerçek Electron senaryolarının tur tur ayrıntıları |
 | [[remote-ssh-ozellikler]] | `docs/brain/details/remote-ssh-ozellikler.md` | Uzak çalışma alanı özellik ayrıntıları: uzak klasörde arama (21.12.2026), uzakta kopyala ve özellikler (23.12.2026) |
+| [[remote-ssh-turlar]] | `docs/brain/details/remote-ssh-turlar.md` | Uzak pencere, ajan penceresi, port tüneli, profil ve SFTP tur ayrıntıları |
+| [[search-akilli-ai-gecmis]] | `docs/brain/details/search-akilli-ai-gecmis.md` | Arama sekmesi yeniden tasarım, Akıllı/AI arama ve denetim düzeltmeleri ayrıntıları |
 | [[security-denetim-gecmisi]] | `docs/brain/details/security-denetim-gecmisi.md` | 17.11 denetim düzeltmeleri (iki dalga), bağımlılık override'ları ve Graphify GitHub App süreci |
 | [[security-dis-istekler]] | `docs/brain/details/security-dis-istekler.md` | Kodda geçen dış konakların (hostname) makine okunur izin listesi; yeni dış adres bu listeye yazılmadan CI geçmez |
+| [[security-eklenti-mcp-turlar]] | `docs/brain/details/security-eklenti-mcp-turlar.md` | Kod çalıştıran yerel eklenti, MCP, çökme günlüğü ve dış bağlantı doğrulaması ayrıntıları |
 | [[security-ipc-kanallari]] | `docs/brain/details/security-ipc-kanallari.md` | Yeni IPC kanallarının güvenlik gerekçeleri (22–23.12.2026): fs:copyItem, fs:statItem, git:blameLine/fileLog/stashFiles, fs:importFiles, fs:zipItems/unzip, sohbet bağlamı gizli dosya koruması |
 | [[settings-bicimlendirme]] | `docs/brain/details/settings-bicimlendirme.md` | Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları |
 | [[settings-tema]] | `docs/brain/details/settings-tema.md` | Renk temaları (palet ekleme), yazı tipleri, tema/görünüm ayarı ayrıntıları |
 | [[terminal-sekmeler-ve-gecmis]] | `docs/brain/details/terminal-sekmeler-ve-gecmis.md` | Alt panel sekmeleri, Test sekmesi, başlatma hatası, bağlantı noktaları, sekme çubuğu düzeni, Agent Window menüsü |
+| [[terminal-turlar]] | `docs/brain/details/terminal-turlar.md` | Panel davranışı, çıktıda arama, bölme ve dışa aktarma tur ayrıntıları |
 | [[testing-gecmis]] | `docs/brain/details/testing-gecmis.md` | Test geçmiş bölümleri (eski tarihli kararlar ve ölçümler) |
 | [[ui-agent-window]] | `docs/brain/details/ui-agent-window.md` | Ajanlar penceresinin (Agent Window) görsel düzeni ve sol şerit tasarımı |
 | [[ui-bars]] | `docs/brain/details/ui-bars.md` | Menü çubuğu, başlık çubuğu, üst çubuk bölgeleri, sekme çubuğu ve etkinlik çubuğu tasarım ayrıntıları |
@@ -1106,6 +1117,7 @@
 | [[ui-git-panel]] | `docs/brain/details/ui-git-panel.md` | Git paneli, commit satırı, git grafı, fark renkleri ve durum çubuğu menülerinin tasarım ayrıntıları |
 | [[ui-responsive]] | `docs/brain/details/ui-responsive.md` | Telefon, tablet ve masaüstü kırılımları, duyarlı kenar çubuğu ve duyarlılık kuralları |
 | [[updates-gecmis]] | `docs/brain/details/updates-gecmis.md` | Güncelleme: denetim düzeltmeleri ve bağımlılık otopilotu ayrıntıları |
+| [[versioning-bulut-etiket]] | `docs/brain/details/versioning-bulut-etiket.md` | Bulutta sürüm hazırlığı, etiket tamamlama, token ve PR şablonu ayrıntıları |
 | [[DOCKER]] | `docs/brain/DOCKER.md` | Docker (otomatik üretilir) |
 | [[KOD-HARITASI]] | `docs/brain/KOD-HARITASI.md` | Kod → aksiyon haritası |
 | [[LOG]] | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |

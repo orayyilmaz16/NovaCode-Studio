@@ -35,36 +35,8 @@ Paletin içinde önek yazarak mod değişir (`>`, `:`); önek yoksa dosya modudu
 ## Denetim düzeltmeleri (17.11.2026)
 `search:text` istek kimliği alır, yeni arama eskisini iptal eder (`search:cancel`); 12'şerli paralel okuma; `search:files` için 10 sn TTL önbellek (ajan yazınca geçersiz).
 
-## Denetim düzeltmeleri, ikinci dalga (17.11.2026)
-**Bul-değiştir** (`search:replace`, `preview` diske dokunmaz, `apply` yalnız seçili satırları yazar): regex/büyük-küçük harf/tam kelime, dosya ve satır bazında hariç tutma, `electron-paths` doğrulaması, atomik yazma (temp+rename), CRLF/dosya modu korunur, gizli dosya/.git/node_modules reddedilir, boş eşleşen regex reddedilir; uygulamadan önce onay, kaydedilmemiş açık sekme uyarısı. **Görev çalıştırıcı** (`src/services/tasks.ts`): `.nova/tasks.json` ve `package.json` scripts; etiket/komut/cwd doğrulanır; komut terminale metin olarak gider; palet ve Çalıştır menüsü. Çoklu imleç komutları palette (Tüm eşleşmeleri seç, Üste/Alta imleç ekle). Test: `replace.test.cjs`.
-
-Regex güvenliği: iç içe nicelik (`(a+)+`, `(a|a)*`) `buildRe` içinde reddedilir, regex modunda 4000 karakterden uzun satırlar atlanır, `searchText`/`previewReplace`/`applyReplace` için 8 sn toplam bütçe (`truncated`+`timedOut`). Sınır: tek bir `re.test` kesilemez. Görev çalıştırma klasör güvenine bağlı (`trustService.getTrust`). Test: `search-redos.test.cjs`.
-
-## Arama sekmesi yeniden tasarım (04.12.2026)
-`src/components/SearchPanel.tsx`. Giriş satırında yalnız arama alanı + temizle; **seçenekler (Aa, sözcük, regex) altta ayrı satır** (eski tek satırda 28 px'lik 3 düğme + ok dar kenar çubuğunu taşırıyordu). Değiştirme alanı ve "Tümünü değiştir" düğmesi alt alta (tam genişlik). Kök `min-w-0 overflow-hidden`, liste `overflow-x-hidden`, satırlar `truncate`.
-- **Hareket:** jetonlar ve `motion-press`/`motion-rise` ([[ui-design]], `motion.md`); grup açma/kapama grid-satır geçişi, ok `--dur-base`, köşeler `--r-md`. Sabit ms yok; düz yüzey, tek vurgu.
-- **Akıllı:** eşleşen metin `<mark>` (düz/regex/tam sözcük aynı kuralla, `buildMatcher`; geçersiz regex → vurgusuz), uzun satır ilk eşleşmeye ortalanır; dosya grupları daraltılır; ↓ girişten ilk sonuca, ↑/↓ satır satır; Esc sorguyu temizler.
-- **Son aramalar:** boş sorguda gösterilir; `localStorage` `nova.search.history.v1`, en çok 8, 2–200 karakter, yalnız bu cihazda (arama metni kişisel veri içerebilir; dışarı/analitiğe gitmez; "Temizle" siler). KVKK: 3. parti yok.
-- Test: `scripts/tests/search-panel.test.cjs`.
-
-## Akıllı ve AI arama (04.12.2026)
-Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz tercihi). Tam: eski davranış (regex, tam sözcük, değiştir). Akıllı ve AI: değiştir kapalıdır.
-- **Akış:** sorgu → terimler (`expandTerms`) → `search:smart` (`electron/workspace/search.cjs` `searchMulti`: tek geçiş, düz metin terimler ≤8, satır başına `t` indeksleri, dosya adı eşleşmeleri `names`, tek dosyadan ≤120 isabet, toplam ≤800, 8 sn bütçe; gizli dosya/ikili/`IGNORED` atlanır; yeni istek eskisini keser) → `rankResults` (renderer, `src/services/searchSmart.ts`).
-- **Sıralama:** dosya puanı = Σ(idf × (1+ln tf)) × (0.6+0.8·kapsam²) + yakınlık (6 satır penceresi, ≤+6) + dosya adı (+3/terim) + sık açılan dosya (Gezgin frecency, ≤2) ; yol önceliği çarpanı (kilit/min ×0.1, dist/node_modules ×0.15, CHANGELOG/LOG ×0.45, docs ×0.7, `.md` ×0.85, test ×0.9, `src/` ×1.15). Dosya içinde en çok terimi olan satır önde; ilk 5 satır görünür, "+n satır daha".
-- **Terim genişletme:** camelCase/snake/kebab bölme, TR+EN dolgu sözcüğü atma, Türkçe ek soyma (`girişi→giriş→login`), TR→EN sözlük, İngilizce eş anlam grupları, 2–3 sözcükte `userLogin`/`user_login`. Kullanıcı her terimi çipten açıp kapatır.
-- **İpuçları (`analyzeQuery`):** regex benzeri → "Regex olarak ara", camel/snake simge → "Tam sözcük", yol/dosya adı → dosya adlarında ara, çok sözcüklü/doğal dil → Akıllı/AI. Yazarken son aramalardan bulanık öneri (`suggestRecent`, Tam modda).
-- **AI (`electron/ai/ai-search.cjs`, IPC `ai:searchExpand`/`ai:searchExpandCancel`):** yalnız **yerel Ollama** (loopback; değilse `not-local`), model otomatik (`pickCommitModel`, ≤9B), `format: json`, 25 sn zaman aşımı. **Giden veri yalnız arama metnidir** (≤300 karakter, `scrubSecrets`'ten geçer); dosya içeriği, yol, sonuç gitmez; saklanmaz, 3. tarafa/yurt dışına çıkmaz. Çıktı `parseTerms` ile ayıklanır (≤8, harf/rakam/`_.$/-`; komut/etiket içeren terim atılır). Yalnız Enter/düğmeyle çalışır (yerel model saniyeler sürer); o sırada anlık yerel sonuçlar görünür. Hata (kapalı, model yok, boş) → akıllı aramaya düşer ve nedenini söyler.
-- **KVKK:** yeni kalıcı veri yok (mod tercihi hariç); AI terimleri yalnız bellekte (≤30 sorgu önbelleği). Test: `search-smart.test.cjs`, `ai-search.test.cjs`, `search-panel.test.cjs`.
-
-**Duyarlılık (04.12.2026):** Arama paneli kendi `@container/sp` kapsayıcısıyla çalışır: <236 px mod düğmeleri yalnız simge (Crosshair/Zap/Sparkles, `aria-label` var), <260 px sayaç `n·f`, ≥300 px klasör yolu, ≥420 px sonuç satırı `line-clamp-2`. Genel kural: [[ui-design]].
-
-**Konsol hataları (04.12.2026):** `buildMatcher` Hızlı Yenileme için `src/services/searchSmart.ts` içine taşındı (bileşen dosyası yalnız bileşen dışa aktarır). `ai:searchExpandCancel` yalnız uçuşta AI isteği varken (`aiBusyRef`) çağrılır, hata yutulur; eski ana süreçte "No handler registered" artık sorun olmaz.
-
-**Dar ekran + kapat (07.12.2026):** `CommandPalette.tsx` giriş satırında X (`layoutClose` metni, 8 dil hazır). `style.css`: `.cp-list`, `.cp-item`, `.cp-close`, `.cp-hints`; ≤768 px palet ve `.lm-panel` kenarlara yaslanır (`100vw-16px`, `dvh` yükseklik, satır 40/44 px, `lm-row kbd` gizli); ≤480 px `.cp-kbd`/`.cp-detail` ve grup başlığı gizli. Yeni kalıcı veri yok.
-
-**Sürükleme alanı (07.12.2026):** Palet perde ve paneli `app-no-drag` taşır; başlık çubuğunun `app-drag` bölgesi üstüne bindiği için aksi halde X/tıklama yutulur.
-
-**Sürükleme (düzeltme, 07.12.2026):** `app-no-drag` tek başına yetmedi; palet ve LayoutMenu açıkken `<html data-overlay-open>` konur, `:root[data-overlay-open] .app-drag` no-drag olur. Yeni üst katman başlığa biniyorsa aynısını yap.
+## Ayrıntılar taşındı (24.12.2026)
+Arama sekmesi tasarımı, Akıllı/AI arama (yalnız sorgu metni yerel Ollama'ya) ve denetim düzeltmeleri. Ayrıntı: [[search-akilli-ai-gecmis]].
 
 ## Gezgin eklenti noktası: görevler (23.12.2026)
 `.nova/tasks.json` görevine `"explorer": "file" | "folder" | "any"` eklenince görev gezgin sağ tık menüsünde de çıkar; komutta `${file}`, `${rel}`, `${dir}`, `${name}` seçilen öğenin yolu olarak **tırnaklı** doldurulur (`tasks.ts` `expandItemVars/showsFor/loadItemTasks/runItemTask`). **Bu bilerek bildirimsel bir eklenti noktasıdır, kod çalıştıran eklenti sistemi değildir:** komut yine kullanıcının kendi tanımıdır ve her zamanki `runTask` yolundan geçer (güvenilmeyen klasörde komut gösterilip onay + klasör güveni istenir; satır sonu ve kontrol karakteri reddi). Enjeksiyon savunması: yol değerinde kabuk özel karakteri (`" ' $ \` & | ; < > ^ % ! * ? ( ) [ ] { } ~ #`, denetim karakteri) varsa görev **çalıştırılmaz** (kaçış yerine ret: bash/PowerShell/cmd'de tutarlı); komuta yer tutucuyu tırnaksız yaz. Uzak (ssh://) çalışma alanında menü görevi yok; menü açılırken görevler okunur (dosya düzenlenince yenilenir). Örnek: `{ "tasks": [{ "label": "Prettier ile biçimle", "command": "npx prettier --write ${file}", "explorer": "file" }] }`. Test: `tasks.test.cjs`. Durum çubuğu ve kod çalıştıran eklenti API'si yapılmadı (sandbox kararı gerekir).
@@ -94,6 +66,7 @@ Dosya kapsamı alanının üstünde **Hızlı kapsam**: **Yalnız açık sekmele
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[i18n]] · [[settings]] · [[editor-tools]] · [[explorer]]
 - **Yazar:** [[CHANGELOG]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Kisayollar]] · [[docs/wiki/Shortcuts|Shortcuts]]
+- **Ayrıntı notları:** [[search-akilli-ai-gecmis]]
 - **Denetleyen testler:** `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs`
 - **İzlediği kod:** `src/services/quickOpenQuery.ts`, `electron/workspace/search-glob.cjs`, `src/i18n/uiTextExplorerNav.ts`, `src/services/recentCommands.ts`, `src/services/todoSearch.ts`, `src/components/CommandPalette.tsx`, `electron/workspace/search.cjs`, `electron/workspace/search-rules.cjs`, `src/components/SearchPanel.tsx`, `src/services/searchSmart.ts`, `src/services/recentFiles.ts`, `src/services/searchPresets.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (test ×1) · [[explorer]] (test ×1) · [[i18n]] (kod ×1)

@@ -34,7 +34,7 @@ Yeni geçişte sabit `ms` veya `cubic-bezier` yazma; jeton kullan. Süre 400 ms'
 - `motion-card`: kenarlık vurguya döner, zemin `nv-side`, 1 px kalkar, basınca geri iner. Kartlar için.
 - `motion-rise` + `style={{ '--i': n }}`: kademeli giriş (`--i × --stagger + 80 ms`).
 - `motion-arrow`: üst `.group` hover/odakta ok yana kayar; RTL'de aynalanır.
-- `motion-hint`: kısayol/yol gibi ikincil bilgi; `.group` hover'ında `--hover-delay` sonra tam görünür.
+- `motion-hint`: kısayol/yol gibi ikincil bilgi; dinlenme opaklığı 1 (24.12.2026: eski 0.7 kısayol ipuçlarını AA altına düşürüyordu; sınıf geçiş için korunur).
 - `motion-underline`: `::after` çizgisi hover'da soldan (RTL'de sağdan) çizilir.
 - `btn-primary`, `btn-ghost`: sade düğmeler (32 px, düz zemin, basma geri bildirimi).
 - `logo-shadow`: logoya temaya uyan gölge (koyu: siyah, açık: yumuşak gri).

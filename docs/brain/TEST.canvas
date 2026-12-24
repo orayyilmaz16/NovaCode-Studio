@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **203** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **204** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -343,7 +343,7 @@
 		{
 			"id": "t-qa-automation",
 			"type": "text",
-			"text": "## qa-automation (3 test)\n\n[[qa-automation]]\n\n`e2e-live` · `triage` · `crashlog`",
+			"text": "## qa-automation (4 test)\n\n[[qa-automation]]\n\n`e2e-live` · `a11y-audit` · `triage` · `crashlog`",
 			"x": 1040,
 			"y": 2352,
 			"width": 440,

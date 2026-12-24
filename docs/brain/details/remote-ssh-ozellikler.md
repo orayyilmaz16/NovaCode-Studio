@@ -21,5 +21,6 @@ SSH çalışma alanında gezgin **Kopyala/Yapıştır/Çoğalt** ve **Özellikle
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[remote-ssh]]
+- **Kardeş notlar:** [[remote-ssh-turlar]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

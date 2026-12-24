@@ -9,6 +9,7 @@ import { FileTypeIcon } from './FileTypeIcon';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextExplorerNav'; // "dosya:satır" metni (gecikmeli sözlük)
 import { parseFileLine } from '../services/quickOpenQuery';
+import { useFocusTrap } from '../services/useFocusTrap';
 
 export interface PaletteCommand {
   id: string;
@@ -63,6 +64,8 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
   const [files, setFiles] = useState<string[]>(fallbackFiles);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(panelRef, true, onClose); // Tab palet içinde döner, Esc her yerde kapatır (odak girişten çıksa da), kapanınca odak çağırana döner
 
   useEffect(() => { inputRef.current?.focus(); }, []);
   // Başlığın sürükleme bölgesi işletim sistemi düzeyindedir; palet üstüne bindiği için açıkken kapatılır (aksi halde X ve tıklamalar yutulur)
@@ -144,9 +147,11 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
   return (
     <div className="fixed inset-0 z-[200] app-no-drag" onMouseDown={onClose}>
       <div
+        ref={panelRef}
         className={`cp-panel float-card app-no-drag absolute left-1/2 -translate-x-1/2 ${centered ? 'top-[28vh]' : 'top-[calc(var(--frame)+4px)]'} w-[min(600px,92vw)] rounded-[var(--r-lg)] border bg-nv-side overflow-hidden`}
         onMouseDown={(e) => e.stopPropagation()}
         role="dialog"
+        aria-modal="true"
         aria-label={t('cpTitle')}
       >
         <div className="flex items-center gap-2 px-3 h-10 border-b border-zinc-700/70">
@@ -156,7 +161,7 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Escape') { e.preventDefault(); onClose(); }
+              if (e.key === 'Escape') e.preventDefault(); // kapatmayı odak tuzağı yapar (tek yol)
               else if (e.key === 'ArrowDown') { e.preventDefault(); touched.current = true; setSel((s) => Math.min(items.length - 1, s + 1)); }
               else if (e.key === 'ArrowUp') { e.preventDefault(); touched.current = true; setSel((s) => Math.max(0, s - 1)); }
               else if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); accept(items[sel]); }

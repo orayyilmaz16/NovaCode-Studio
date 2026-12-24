@@ -1280,11 +1280,184 @@ async function gitLocal() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
+// ---- 24.12.2026: yeni özellikler gerçek Electron'da (E2E_ONLY=features) ----
+// Gezgin tür süzgeci (ext:ts), sekme grupları (kaydet/geri yükle/sil), sohbet içi Ctrl+F (yerel tohumlu sohbet, ağ yok), CSV/JSON görüntüleyici,
+// terminal bölme ayırıcısı (ok tuşları + fare + çift tık), Esc ile odak dönüşleri. Geçici klasör ve profil; güvenilen klasör (ai-trust.json tohumu).
+const focusInfo = (app) => app.ev(`(() => { const a = document.activeElement; if (!a) return ''; return a.tagName + '|' + (a.getAttribute('role') || '') + '|' + (a.getAttribute('aria-label') || '') + '|' + (a.closest('[role=tree]') ? 'in-tree' : '') + '|' + (a.classList.contains('xterm-helper-textarea') ? 'xterm' : ''); })()`);
+const openPath = (app, p) => app.call(`function (p) { window.dispatchEvent(new CustomEvent('nova:open-file', { detail: { path: p } })); return true; }`, p);
+const dlgCount = (app) => app.ev(`[...document.querySelectorAll('[role=dialog][aria-modal=true]')].length`);
+const clickViewerBtn = async (app) => { const r = await rectOf(app, `() => document.querySelector('button[aria-label="Görüntüleyici (salt okunur)"]')`); if (!r) return false; for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: r.x + r.w / 2, y: r.y + r.h / 2, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }); return true; };
+const mouse = async (app, type, x, y) => app.send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 });
+
+async function features() {
+  console.log('\n== Yeni özellikler (tür süzgeci, sekme grupları, sohbet Ctrl+F, CSV/JSON görüntüleyici, terminal ayırıcı, Esc odak dönüşleri) ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-feat-'));
+  const w = (rel, body) => { const f = path.join(wsDir, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, body); return f; };
+  const fa = w('alfa.ts', 'export const a = 1;\n'); const fb = w('beta.ts', 'export const b = 2;\n'); w('notlar.md', '# not\n'); w('kod.js', 'var j = 1;\n'); w('src/ic.ts', 'export {};\n');
+  const fcsv = w('veri.csv', 'ad,yas\nayse,30\nbob,25\ncan,41\n'); const fjson = w('veri.json', JSON.stringify({ kullanici: { ad: 'ayse', roller: ['yonetici', 'okur'] }, surum: 3 }));
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const app = await launch([wsDir], { 'ai-trust.json': JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} }) });
+  const treeNames = () => app.ev(`[...document.querySelectorAll('[role=treeitem]')].map((e) => (e.innerText || '').split('\\n')[0].trim()).filter(Boolean)`);
+  try {
+    await sleep(4000);
+    ok(await app.click(path.basename(wsDir)), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    ok(await waitFor(async () => (await treeNames()).includes('alfa.ts'), 10000), 'gezgin ağacı yüklendi');
+
+    // 1) Gezgin tür süzgeci: ext:ts
+    ok(await app.click('Filtrele'), 'süzgeç düğmesi tıklandı'); await sleep(500);
+    ok(await app.ev(`document.activeElement && document.activeElement.getAttribute('aria-label') === 'Filtrele' && document.activeElement.tagName === 'INPUT'`), 'süzgeç kutusuna odaklandı');
+    await app.send('Input.insertText', { text: 'ext:ts' }); await sleep(700);
+    const names = await treeNames();
+    ok(['alfa.ts', 'beta.ts', 'ic.ts'].every((n) => names.includes(n)), 'ext:ts yalnız .ts dosyalarını gösterir (iç klasördeki dahil)', JSON.stringify(names));
+    ok(!names.includes('notlar.md') && !names.includes('kod.js'), 'ext:ts .md ve .js dosyalarını eler', JSON.stringify(names));
+    ok(await app.ev(`[...document.querySelectorAll('input[aria-label="Filtrele"] ~ span')].some((s) => s.innerText.trim() === '3')`), 'eşleşme sayacı 3');
+    await app.key('Escape'); await sleep(500);
+    ok(await app.ev(`!document.querySelector('input[aria-label="Filtrele"]')`), 'Esc süzgeç kutusunu kapattı');
+    ok(/in-tree/.test(await focusInfo(app)), 'Esc odağı gezgin ağacına döndürdü', await focusInfo(app));
+    ok((await treeNames()).includes('notlar.md'), 'süzgeç temizlenince tüm dosyalar geri geldi');
+
+    // 2) Sekme grupları
+    await openPath(app, fa); await sleep(1200); await openPath(app, fb); await sleep(1200);
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('.nova-tab[role=tab]').length === 2`), 8000), 'iki sekme açıldı');
+    await focusEditor(app);
+    await app.ev(`window.dispatchEvent(new Event('nova:tab-sets')); true`);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=dialog][aria-label="Sekme grupları"]')`), 6000), 'sekme grupları penceresi açıldı');
+    ok(await app.ev(`document.querySelector('[role=dialog][aria-label="Sekme grupları"]').getAttribute('aria-modal') === 'true'`), 'pencere aria-modal');
+    ok(await app.ev(`document.activeElement && document.activeElement.id === 'tabset-name'`), 'odak ad kutusunda');
+    await app.send('Input.insertText', { text: 'gunluk' }); await app.key('Enter'); await sleep(600);
+    const store = () => app.ev(`localStorage.getItem('nova.tabSets.v1') || ''`);
+    let raw = await store();
+    ok(/gunluk/.test(raw) && /alfa\.ts/.test(raw) && /beta\.ts/.test(raw), 'grup yalnız ad + yollarla cihazda saklandı', raw.slice(0, 200));
+    ok(!/export const/.test(raw), 'dosya içeriği saklanmadı');
+    // Tab tuzağı: pencere içinde döner
+    for (let i = 0; i < 12; i++) await vkey(app, 'Tab', 'Tab', 9, 0);
+    ok(await app.ev(`!!document.activeElement.closest('[role=dialog][aria-modal=true]')`), '12 Tab sonrası odak hâlâ pencere içinde (odak tuzağı)');
+    // Geri yükleme: bir sekmeyi kapat, gruptan geri getir
+    await app.key('Escape'); await sleep(500);
+    ok((await dlgCount(app)) === 0, 'Esc pencereyi kapattı');
+    await focusEditor(app); await app.key('w', 2, 'KeyW'); await sleep(700);
+    const left = await app.ev(`document.querySelectorAll('.nova-tab[role=tab]').length`);
+    ok(left === 1, 'Ctrl+W bir sekmeyi kapattı', String(left));
+    await app.ev(`window.dispatchEvent(new Event('nova:tab-sets')); true`); await sleep(800);
+    ok(await app.click('gunluk grubunu geri yükle (2 dosya)'), 'grup geri yükle tıklandı');
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('.nova-tab[role=tab]').length === 2`), 8000), 'geri yükleme kapanan sekmeyi geri getirdi');
+    ok(await waitFor(async () => (await dlgCount(app)) === 0, 4000), 'geri yüklemeden sonra pencere kapandı');
+    // Silme
+    await app.ev(`window.dispatchEvent(new Event('nova:tab-sets')); true`); await sleep(800);
+    ok(await app.click('gunluk grubunu sil'), 'grubu sil tıklandı'); await sleep(500);
+    raw = await store();
+    ok(!/gunluk/.test(raw), 'silinen grup depodan kalktı', raw);
+    ok(await app.ev(`document.activeElement && document.activeElement.id === 'tabset-name'`), 'silince odak ad kutusuna taşındı (odak yitmedi)');
+    await app.key('Escape'); await sleep(500);
+    ok((await dlgCount(app)) === 0, 'silmeden sonra da Esc pencereyi kapattı');
+
+    // 3) CSV görüntüleyici
+    await openPath(app, fcsv); await sleep(1500);
+    ok(await waitFor(() => app.ev(`document.querySelector('.nova-tab[aria-selected=true]') && /veri\\.csv/.test(document.querySelector('.nova-tab[aria-selected=true]').innerText) && !!document.querySelector('.monaco-editor')`), 8000), 'veri.csv etkin sekme'); ok(await clickViewerBtn(app), 'CSV görüntüleyici düğmesi tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=grid][aria-label="veri.csv"]')`), 8000), 'CSV ızgarası açıldı', JSON.stringify(await app.ev(`[...document.querySelectorAll('button[aria-label="Görüntüleyici (salt okunur)"]')].map((b) => [b.getAttribute('aria-pressed'), b.offsetParent !== null, b.getBoundingClientRect().x])`)) + ' tabs=' + await tabNames(app));
+    ok((await app.ev(`document.querySelector('[role=grid]').getAttribute('aria-rowcount')`)) === '4', 'ızgarada başlık + 3 satır (aria-rowcount=4)');
+    await app.call(`function () { const i = document.querySelector('input[aria-label="Satırlarda ara"]'); i.focus(); }`);
+    await app.send('Input.insertText', { text: 'bob' }); await sleep(700);
+    ok((await app.ev(`document.querySelector('[role=grid]').getAttribute('aria-rowcount')`)) === '2', 'süzgeç "bob" tek satır bıraktı');
+    ok(await app.ev(`[...document.querySelectorAll('[role=gridcell]')].some((c) => c.innerText.trim() === 'bob')`), 'eşleşen hücre görünür');
+    ok(await app.click('Metin düzenleyiciye dön'), 'metne dönüldü'); await sleep(800);
+    ok(await app.ev(`!document.querySelector('[role=grid]') && !!document.querySelector('.monaco-editor')`), 'ızgara kapandı, metin düzenleyici geri geldi');
+    // 4) JSON görüntüleyici
+    await openPath(app, fjson); await sleep(1500);
+    ok(await waitFor(() => app.ev(`document.querySelector('.nova-tab[aria-selected=true]') && /veri\\.json/.test(document.querySelector('.nova-tab[aria-selected=true]').innerText) && !!document.querySelector('.monaco-editor')`), 8000), 'veri.json etkin sekme'); ok(await clickViewerBtn(app), 'JSON görüntüleyici düğmesi tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=tree][aria-label="veri.json"]')`), 8000), 'JSON ağacı açıldı');
+    ok(await app.ev(`document.querySelectorAll('[role=tree][aria-label="veri.json"] [role=treeitem]').length >= 2`), 'ağaçta en az 2 öğe');
+    await app.call(`function () { document.querySelector('input[aria-label="Anahtar ya da değerde ara"]').focus(); }`);
+    await app.send('Input.insertText', { text: 'okur' }); await sleep(800);
+    ok(await app.ev(`document.querySelector('[role=tree][aria-label="veri.json"]').innerText.includes('okur')`), 'arama iç içe değeri açıp gösterdi');
+    ok(await app.click('Metin düzenleyiciye dön'), 'JSON: metne dönüldü'); await sleep(600);
+
+    // 5) Sohbet içi Ctrl+F (yerel tohumlu sohbet: ağ/sağlayıcı yok)
+    const now = Date.now();
+    const sess = [{ id: 'e2e-find', title: 'bul', mode: 'ask', createdAt: now, updatedAt: now, messages: [
+      { id: 'm1', role: 'user', text: 'needle birinci soru' },
+      { id: 'm2', role: 'assistant', text: 'cevapta needle burada ve needle orada' }] }];
+    await app.call(`function (s) { localStorage.setItem('nova.ai.sessions.v1', JSON.stringify(s)); return true; }`, sess);
+    await app.ev(`window.dispatchEvent(new Event('nova:ai-ask')); true`);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('.ai-scroll')`), 15000), 'AI paneli açıldı');
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('.ai-msg').length >= 2`), 8000), 'tohumlanan sohbet iletileri görünür');
+    await app.call(`function () { const p = document.querySelector('.ai-scroll').closest('.\\\\@container'); const t = p && p.querySelector('textarea'); if (t) t.focus(); return !!t; }`);
+    await app.key('f', 2, 'KeyF'); await sleep(600);
+    ok(await app.ev(`!!document.querySelector('[role=search][aria-label="Sohbette ara"]')`), 'Ctrl+F sohbet arama çubuğunu açtı');
+    ok(await app.ev(`document.activeElement && document.activeElement.getAttribute('aria-label') === 'Sohbette ara'`), 'odak arama kutusunda');
+    await app.send('Input.insertText', { text: 'needle' }); await sleep(900);
+    const cnt = () => app.ev(`(document.querySelector('[role=search][aria-label="Sohbette ara"] [aria-live]') || {}).innerText || ''`);
+    ok(/^1 \/ 3$/.test(await cnt()), 'sayaç 1 / 3', await cnt());
+    await app.key('Enter'); await sleep(300);
+    ok(/^2 \/ 3$/.test(await cnt()), 'Enter sonraki eşleşmeye geçti (2 / 3)', await cnt());
+    await vkey(app, 'Enter', 'Enter', 13, 8); await sleep(300);
+    ok(/^1 \/ 3$/.test(await cnt()), 'Shift+Enter öncekine döndü (1 / 3)', await cnt());
+    await app.key('Escape'); await sleep(500);
+    ok(await app.ev(`!document.querySelector('[role=search][aria-label="Sohbette ara"]')`), 'Esc arama çubuğunu kapattı');
+    ok(await app.ev(`document.activeElement && document.activeElement.tagName === 'TEXTAREA'`), 'odak sohbet yazı alanına döndü', await focusInfo(app));
+
+    // 6) Terminal bölme ayırıcısı
+    await app.key('`', 2, 'Backquote'); await sleep(2500);
+    const hasTerm = await waitFor(() => app.ev(`!!document.querySelector('.xterm-helper-textarea')`), 15000);
+    ok(hasTerm, 'terminal açıldı');
+    if (hasTerm) {
+      ok(await app.click('Terminali böl'), 'bölme menüsü açıldı'); await sleep(400);
+      ok(await app.click('Yan yana böl'), 'yan yana bölündü');
+      ok(await waitFor(() => app.ev(`!!document.querySelector('[data-term-divider]')`), 10000), 'ayırıcı çizildi');
+      const val = () => app.ev(`Number(document.querySelector('[data-term-divider]').getAttribute('aria-valuenow'))`);
+      ok(Math.abs((await val()) - 50) <= 1, 'başlangıçta eşit pay (~50)', String(await val()));
+      ok((await app.ev(`document.querySelector('[data-term-divider]').getAttribute('role') + '|' + document.querySelector('[data-term-divider]').getAttribute('aria-orientation')`)) === 'separator|vertical', 'ayırıcı role=separator, dikey');
+      await app.call(`function () { document.querySelector('[data-term-divider]').focus(); }`);
+      const v0 = await val();
+      await vkey(app, 'ArrowRight', 'ArrowRight', 39, 0); await sleep(500);
+      const v1 = await val();
+      ok(v1 - v0 === 2, 'ArrowRight pay +2', `${v0} -> ${v1}`);
+      await vkey(app, 'ArrowRight', 'ArrowRight', 39, 8); await sleep(500);
+      const v2 = await val();
+      ok(v2 - v1 === 10, 'Shift+ArrowRight pay +10', `${v1} -> ${v2}`);
+      await vkey(app, 'ArrowLeft', 'ArrowLeft', 37, 0); await sleep(500);
+      ok((await val()) === v2 - 2, 'ArrowLeft pay -2', String(await val()));
+      // Fare sürüklemesi: ayırıcıdan 120 px sola
+      const r = await rectOf(app, `() => document.querySelector('[data-term-divider]')`);
+      const before = await val();
+      const x = r.x + r.w / 2; const y = r.y + r.h / 2;
+      await mouse(app, 'mouseMoved', x, y); await mouse(app, 'mousePressed', x, y);
+      await sleep(150); for (let i = 1; i <= 6; i++) { await mouse(app, 'mouseMoved', x - i * 20, y); await sleep(60); }
+      await mouse(app, 'mouseReleased', x - 120, y); await sleep(900);
+      const after = await val();
+      ok(after < before - 5, 'fare ile sola sürükleme sol bölmeyi daralttı', `${before} -> ${after}`);
+      ok(after >= 15, 'en küçük pay (%15) korundu', String(after));
+      // Çift tık: eşitle
+      const r2 = await rectOf(app, `() => document.querySelector('[data-term-divider]')`);
+      for (const clickCount of [1, 2]) for (const type of ['mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: r2.x + r2.w / 2, y: r2.y + r2.h / 2, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount });
+      await sleep(700);
+      ok(Math.abs((await val()) - 50) <= 1, 'çift tık payları eşitledi', String(await val()));
+      // Esc dönüşü: ayırıcıda Enter eşitler; bölmeyi kaldır
+      ok(await app.click('Terminali böl'), 'menü yeniden açıldı'); await sleep(400); ok(await app.click('Bölmeyi kaldır'), 'bölme kaldırıldı'); await sleep(900);
+      ok(await app.ev(`!document.querySelector('[data-term-divider]')`), 'ayırıcı kalktı');
+    }
+
+    // 7) Esc odak dönüşleri: kısayol sayfası (Ctrl+F1) kapanınca odak çağıran öğeye döner
+    await app.click('Gezgin'); await sleep(500);
+    await app.call(`function () { const t = document.querySelector('[role=tree]'); if (t) t.focus(); return !!t; }`);
+    const f0 = await focusInfo(app);
+    await vkey(app, 'F1', 'F1', 112, 2); await sleep(800);
+    const sheetOpen = await app.ev(`!!document.querySelector('[role=dialog][aria-labelledby=sh-title]')`);
+    ok(sheetOpen, 'Ctrl+F1 kısayol sayfasını açtı');
+    await app.key('Escape'); await sleep(600);
+    ok(await app.ev(`!document.querySelector('[role=dialog][aria-labelledby=sh-title]')`), 'Esc kısayol sayfasını kapattı');
+    ok((await focusInfo(app)) === f0, 'Esc odağı sayfayı açan öğeye iade etti', `${f0} -> ${await focusInfo(app)}`);
+    await app.ev(`window.dispatchEvent(new Event('nova:tab-sets')); true`); await sleep(700);
+    await app.key('Escape'); await sleep(600);
+    ok((await dlgCount(app)) === 0 && (await focusInfo(app)) === f0, 'sekme grupları: Esc sonrası odak yerine döndü', `${f0} -> ${await focusInfo(app)}`);
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
-  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); }
+  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });
