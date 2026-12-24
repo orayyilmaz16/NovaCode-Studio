@@ -37,6 +37,17 @@ const throws = async (fn) => { try { await fn(); return false; } catch { return 
   ok(await throws(() => runTool('edit_lines', { path: 'a.txt', edits: [] }, ctx)), 'boş düzenleme listesi reddedilir');
   ok(fs.readFileSync(path.join(root, 'a.txt'), 'utf8') === before, 'hatalı istekler dosyayı değiştirmez');
 
+  // son gerçek satır düzenlenince sondaki satır sonu düşmez (LF, CRLF, satır sonsuz)
+  for (const [name, init, edit, want] of [
+    ['lf.txt', 'x\ny\n', 'Y', 'x\nY\n'],
+    ['crlf.txt', 'x\r\ny\r\n', 'Y', 'x\r\nY\r\n'],
+    ['none.txt', 'x\ny', 'Y', 'x\nY'],
+  ]) {
+    fs.writeFileSync(path.join(root, name), init);
+    await runTool('edit_lines', { path: name, edits: [{ start_line: 2, end_line: 2, text: edit }] }, ctx);
+    ok(fs.readFileSync(path.join(root, name), 'utf8') === want, 'edit_lines son satır sonu korunur: ' + name);
+  }
+
   const denied = { ...ctx, approve: async () => false, changed: new Set() };
   out = await runTool('edit_lines', { path: 'a.txt', edits: [{ start_line: 1, end_line: 1, text: 'Z' }] }, denied);
   ok(/reddetti/.test(out) && fs.readFileSync(path.join(root, 'a.txt'), 'utf8') === before, 'reddedilen düzenleme uygulanmaz');

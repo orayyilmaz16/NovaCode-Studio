@@ -47,6 +47,6 @@ Yeni bölümler mevcut `Section` ve satır kalıbını kullanır (yeni renk/göl
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ui-design]]
-- **Kardeş notlar:** [[ui-agent-window]] · [[ui-bars]] · [[ui-git-panel]] · [[ui-responsive]]
+- **Kardeş notlar:** [[ui-agent-window]] · [[ui-bars]] · [[ui-git-panel]] · [[ui-onay-roving-kontrast]] · [[ui-responsive]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -66,7 +66,7 @@ const TabSetsDialog: React.FC<{ openFiles: FileItem[]; activePath?: string; root
       <div ref={ref} role="dialog" aria-modal="true" aria-label={t('eeTabSets')} className="animate-dialog w-[min(480px,100%)] rounded-xl border border-nv-border bg-nv-editor p-5 text-zinc-300">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-[15px] font-medium text-zinc-100">{t('eeTabSets')}</h2>
-          <button className="icon-btn" onClick={onClose} title={t('eeTsClose')} aria-label={t('eeTsClose')}><X size={15} /></button>
+          <button className="icon-btn" onClick={onClose} title={t('eeTsClose')} aria-label={`${t('eeTsClose')} · ${t('eeTabSets')}`}><X size={15} /></button>
         </div>
         <label className="mb-1 block text-[12px] text-zinc-400" htmlFor="tabset-name">{t('eeTsNameLabel')}</label>
         <div className="flex gap-2">

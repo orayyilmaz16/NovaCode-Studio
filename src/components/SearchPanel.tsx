@@ -14,6 +14,7 @@ import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextExplorerNav'; // dosya kapsamı metinleri (gecikmeli sözlük)
 import '../i18n/uiTextEdExplorer'; // kapsam önayarı metinleri
 import '../i18n/uiTextEdNav'; // "son değişenler" önayarı metinleri
+import { askConfirm } from '../services/confirmBridge';
 import { RECENT_MINUTES, DEFAULT_RECENT_MIN, clampMinutes, findRecent } from '../services/recentChanged';
 
 interface Props {
@@ -311,7 +312,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
     const paths = new Set(chosen.map((h) => norm(h.path)));
     const dirty = dirtyPaths.filter((p) => paths.has(norm(p))).length;
     const msg = (dirty ? `${t('srDirtyWarn').replace('{n}', String(dirty))}\n\n` : '') + t('srConfirm').replace('{n}', String(chosen.length));
-    if (!window.confirm(msg)) return;
+    if (!(await askConfirm(msg, { danger: true }))) return;
     const byFile = new Map<string, number[]>();
     for (const h of chosen) byFile.set(h.path, [...(byFile.get(h.path) ?? []), h.line]);
     setBusy(true);

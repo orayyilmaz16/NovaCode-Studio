@@ -247,8 +247,11 @@ class TextBuffer {
     }
     const startOff = buf.lineRange(startLine)[0];
     const endOff = endLine < startLine ? startOff : buf.lineRange(endLine)[1];
-    const replacingTail = endOff === buf.length && endLine >= startLine;
-    const needsEol = body.length > 0 && !replacingTail && !/(\r\n|\n|\r)$/.test(body);
+    // Değiştirilen aralık satır sonuyla bitiyorsa (son gerçek satır dahil) gövdeye de satır sonu verilir; yalnız
+    // satır sonu olmayan son satır değiştirilirken eklenmez. Ekleme (endLine < startLine) her zaman satır bitirir.
+    const rangeText = endLine < startLine ? '' : buf.getTextInRange(startOff, endOff);
+    const rangeTerminated = endLine < startLine || /(\r\n|\n|\r)$/.test(rangeText);
+    const needsEol = body.length > 0 && rangeTerminated && !/(\r\n|\n|\r)$/.test(body);
     return { start: startOff, end: endOff, text: body + (needsEol ? eol : '') };
   }
 

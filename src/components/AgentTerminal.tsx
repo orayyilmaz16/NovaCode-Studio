@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { MAX_SPLIT, type AgentTerm } from '../services/agentTerminals';
-import { Check, ChevronDown, Columns2, Ellipsis, Loader2, Maximize2, Minimize2, PanelBottom, PanelRight, Plus, RotateCw, ScrollText, SquareTerminal, GitBranch, Trash2, X, XCircle } from 'lucide-react';
+import { Check, ChevronDown, Columns2, Ellipsis, Loader2, Maximize2, Minimize2, PanelBottom, PanelRight, Plus, RotateCw, ScrollText, Sparkles, SquareTerminal, GitBranch, Trash2, X, XCircle } from 'lucide-react';
 import { t, getUiLang } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import '../i18n/uiTextAi';
@@ -14,7 +14,10 @@ import { blockLabelKey, buildBlockMenu, buildTerminalMenu, cdCommand, recentComm
 import { runBlockAction } from '../services/terminalBlockOps';
 import '../i18n/uiTextTerm'; // komut çıktısı menüsü metinleri
 import '../i18n/uiTextShellInt'; // renkli HTML kopyası metinleri
-import type { AiSession, ToolCard } from '../services/aiClient';
+import { DEFAULT_CHAT_MODEL, type AiSession, type ToolCard } from '../services/aiClient';
+import { buildAskPayload, isFailure, recipientFor, type AskPayload } from '../services/terminalAsk';
+import { askAssistant } from '../services/aiBridge';
+import { TerminalAskDialog } from './TerminalAskDialog';
 
 // Agent Window alt terminal çekmecesi (VS Code paneli gibi): Terminal ve Çıktı sekmeleri; çoklu oturum, yan yana bölme,
 // kabuk profilleri (PowerShell, CMD, Git Bash, WSL…). Oturumlar yalnız bu bilgisayarda, çalışma klasöründe açılır; çıktı oturumu açan pencereye gider.
@@ -80,9 +83,13 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, s
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [pop, setPop] = useState<{ x: number; y: number; items: MenuItem[] } | null>(null);
   const [notice, setNotice] = useState('');
+  // Kabuk entegrasyonu açıkken oturum -> son komut başarısızsa çıkış kodu; "hatayı yapay zekâya sor" düğmesi yalnız bu durumda görünür
+  const [failed, setFailed] = useState<Record<string, number | null>>({});
+  const [ask, setAsk] = useState<{ payload: AskPayload } | null>(null);
   const handles = useRef(new Map<string, PtyHandle>());
   const moreRef = useRef<HTMLButtonElement>(null);
-  const onReady = useCallback((id: string, h: PtyHandle | null) => { if (h) handles.current.set(id, h); else handles.current.delete(id); }, []);
+  const onReady = useCallback((id: string, h: PtyHandle | null) => { if (h) handles.current.set(id, h); else { handles.current.delete(id); setFailed((p) => { if (!(id in p)) return p; const { [id]: _gone, ...rest } = p; return rest; }); } }, []);
+  const onBlocks = useCallback((id: string, info: { failedExit: number | null }) => setFailed((p) => (p[id] === info.failedExit ? p : { ...p, [id]: info.failedExit })), []);
   const flash = useCallback((m: string) => { setNotice(m); window.setTimeout(() => setNotice((cur) => (cur === m ? '' : cur)), 3500); }, []);
   // Açılınca hiç oturum yoksa varsayılan profille bir terminal başlat
   useEffect(() => { if (open && root && available && groups.length === 0) term.add(); }, [open, root, available, groups.length, term]);
@@ -97,6 +104,23 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, s
   const activePane = cur ? (cur.panes.find((p) => p.id === cur.active) ?? cur.panes[0]) : undefined;
   const live = !!activePane && activePane.state === 'running';
   const handleOf = () => (activePane ? handles.current.get(activePane.id) : undefined);
+  const failedExit = activePane && live ? failed[activePane.id] : null;
+
+  // Başarısız komutun çıktısını yapay zekâya sor (ana terminaldekiyle aynı): önce AÇIK ONAY penceresi; onay yoksa hiçbir şey gitmez.
+  const openAsk = () => {
+    if (!activePane || !live) return;
+    const f = handleOf()?.getFailedBlock();
+    if (!f) { flash(t('tsAskNone')); return; }
+    setAsk({ payload: buildAskPayload({ command: f.command, output: f.output, exit: f.exit, shell: term.labelOf(activePane.shell), intro: t('tsAskIntro'), cmdLabel: t('tsAskCmdLabel'), outLabel: t('tsAskOutLabel') }) });
+  };
+  const sendAsk = () => {
+    if (!ask) return;
+    askAssistant(ask.payload.text, 'ask'); // yalnız sohbet kipi (araç/dosya erişimi yok), Agent Window sohbet akışına gider
+    setAsk(null);
+    flash(t('tsAskSent'));
+    handleOf()?.focus();
+  };
+  const cancelAsk = () => { setAsk(null); flash(t('tsAskCancelled')); handleOf()?.focus(); };
 
   // Etkin terminale yazar (enter=true: satırı çalıştırır). Çok satırlı metin satır sonlarıyla gönderilir.
   const send = (text: string, enter: boolean) => {
@@ -190,6 +214,10 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, s
         <span className="aw-tab-sep" role="separator" aria-orientation="vertical" aria-hidden />
         {tabBtn('out', t('agentWinTermOutput'), ScrollText)}
         <span className="flex-1" />
+        {tab === 'term' && isFailure(failedExit) && (
+          <button type="button" onClick={openAsk} data-term-ask-ai title={t('tsAskBtnTitle').replace('{code}', String(failedExit))} aria-label={t('tsAskBtnTitle').replace('{code}', String(failedExit))}
+            className="me-1 shrink-0 inline-flex items-center gap-1 px-2 h-[22px] rounded-full bg-rose-400/10 text-rose-300 hover:bg-rose-400/20 text-[11px] motion-press focus-visible:outline-2 focus-visible:outline-indigo-400"><Sparkles size={11} />{t('tsAskBtn')}</button>
+        )}
         {tab === 'term' && available && root && (
           <>
             <button type="button" onClick={() => term.add()} title={t('agentWinTermNew')} aria-label={t('agentWinTermNew')} className={hdrBtn}><Plus size={14} /></button>
@@ -220,7 +248,7 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, s
                       {p.state === 'starting' && <div className="flex items-center gap-2 px-3 py-2 text-[12px] text-zinc-500"><Loader2 size={13} className="animate-spin" />{t('agentWinTermStarting')}</div>}
                       {(p.state === 'running' || p.state === 'exited') && (
                         <Suspense fallback={null}>
-                          <PtyView id={p.id} cwd={root} active={shown && g.active === p.id} fontSize={12.5} lineHeight={1.2} cursor="bar" scrollback={5000} onReady={onReady} integration={integ} />
+                          <PtyView id={p.id} cwd={root} active={shown && g.active === p.id} fontSize={12.5} lineHeight={1.2} cursor="bar" scrollback={5000} onReady={onReady} integration={integ} onBlocks={onBlocks} />
                         </Suspense>
                       )}
                       {(p.state === 'exited' || p.state === 'failed') && (
@@ -260,6 +288,7 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, s
           </ul>
         )}
       </div>
+      {ask && <TerminalAskDialog payload={ask.payload} recipient={recipientFor(String(getSettings().aiAskModel || DEFAULT_CHAT_MODEL))} onSend={sendAsk} onCancel={cancelAsk} />}
       {menu && <PopupMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)} items={profileItems} />}
       {pop && <PopupMenu x={pop.x} y={pop.y} onClose={() => setPop(null)} items={pop.items} />}
       {(notice || dictation.state !== 'idle') && (

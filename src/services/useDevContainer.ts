@@ -3,6 +3,7 @@ import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextDevContainer';
 import { DEVCONTAINER_PATH, DOCKERFILE_PATH, buildDockerBuild, generateDockerfile, buildDockerRun, detectKind, generateDevContainer, lintDockerfile, readDevContainer } from './devContainer';
 import { sendTerminalWhenReady } from './terminalBridge';
+import { askConfirm } from './confirmBridge';
 
 // Dev Container eylemleri (olayla tetiklenir: menü/palet). Kural ve güvenlik: docs/brain/actions/devcontainer.md
 export const DEVCONTAINER_EVENT = 'nova:devcontainer';
@@ -60,7 +61,7 @@ export function useDevContainer(current: Deps): void {
           const bcmd = buildDockerBuild(cfg, root);
           if (!bcmd) { deps.log('error', tk('dcBadPath')); return; }
           const summary = tk('dcBuildSummary').replace('{from}', sum.froms.join(', ')).replace('{runs}', String(sum.runs)).replace('{adds}', String(sum.remoteAdds));
-          if (!window.confirm(tk('dcBuildConfirm').replace('{cmd}', bcmd).replace('{summary}', summary))) return;
+          if (!(await askConfirm(tk('dcBuildConfirm').replace('{cmd}', bcmd).replace('{summary}', summary), { danger: true }))) return;
           void sendTerminalWhenReady({ action: 'run', command: bcmd });
           deps.log('info', tk('dcBuildSent'));
           return;
@@ -68,7 +69,7 @@ export function useDevContainer(current: Deps): void {
         if (cfg.build) deps.log('info', tk('dcBuildFirst'));
         const cmd = buildDockerRun(cfg, root);
         if (!cmd) { deps.log('error', tk('dcBadPath')); return; }
-        if (!window.confirm(tk('dcConfirm').replace('{cmd}', cmd))) return; // komutu çalıştırmadan önce kullanıcıya TAM metin gösterilir
+        if (!(await askConfirm(tk('dcConfirm').replace('{cmd}', cmd), { danger: true }))) return; // komutu çalıştırmadan önce kullanıcıya TAM metin gösterilir
         void sendTerminalWhenReady({ action: 'run', command: cmd });
       })().catch((err) => deps.log('error', String(err)));
     };

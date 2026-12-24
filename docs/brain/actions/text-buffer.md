@@ -25,6 +25,9 @@ Satır aralığı değiştirme; onay önizlemesi (diff) gösterir; `riskyTouched
 ## Editör bileşenindeki sekme değişikliği (23.12.2026)
 `EditorArea.tsx` sekme çubuğuna sabitleme (iğne) eklendi; metin tamponu ve `edit_lines` davranışı değişmedi. Ayrıntı: [[actions/editor-tools|editor-tools]].
 
+## Son satır sonu düşmesi düzeltildi (24.12.2026)
+`edit_lines` ile dosyanın **son gerçek satırı** (satır sonuyla biten dosyada) değiştirilince `applyLineEdits` sondaki satır sonunu (`\n`/`\r\n`) düşürüyordu: son boş "satır" `buf.length` ile bittiği için "kuyruk değiştiriliyor" sanılıyordu. Kural artık: değiştirilen aralık satır sonuyla bitiyorsa gövdeye de satır sonu verilir; yalnız satır sonu olmayan son satır değiştirilirken eklenmez. Regresyon: `textbuffer.test.cjs` (LF, CRLF, satır sonsuz, tüm satırlar, son satırı silme) ve `ai-tools.test.cjs` (üç biçimde `edit_lines`).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -34,6 +37,7 @@ Satır aralığı değiştirme; onay önizlemesi (diff) gösterir; `riskyTouched
 - **Denetleyen testler:** `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs`
 - **İzlediği kod:** `src/services/snippetsIo.ts`, `electron/workspace/textbuffer.cjs`, `electron/workspace/history.cjs`, `electron/workspace/snippets.cjs`, `src/components/TimelinePanel.tsx`, `src/components/SnippetsEditor.tsx`, `src/components/EditorArea.tsx`, `src/services/editorBridge.ts`, `src/services/prettierCore.ts`, `src/services/userSnippets.ts`, `src/workers/prettier.worker.ts`, `src/services/formatter.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[preview]] (kod ×1)
+- **Son devir notları:** [[20261224-092839-textbuffer-son-satir-sonu-duzeltme-2e14|24.12.2026 · textbuffer-son-satir-sonu-duzeltme]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

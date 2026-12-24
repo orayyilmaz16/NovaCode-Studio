@@ -3,6 +3,7 @@ import { Atom, FileCode2, FlaskConical, Globe, Notebook, NotebookText, Send, Ser
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextTemplates';
 import { useFocusTrap } from '../services/useFocusTrap';
+import { onRadioKeyDown, radioTab } from '../services/radioNav';
 import type { FileItem } from '../types';
 
 // Başlangıç şablonları penceresi. Kural ve güvenlik: docs/brain/actions/templates.md
@@ -57,17 +58,17 @@ export const NewProjectDialog: React.FC<{ onClose: () => void; onCreated: (w: Wo
       <div ref={dlg} role="dialog" aria-modal="true" aria-label={t('tplTitle')} className="animate-menu w-[min(520px,94vw)] max-h-[86vh] flex flex-col rounded-xl border border-nv-border bg-nv-side overflow-hidden">
         <div className="flex items-center justify-between px-4 pt-3">
           <h2 className="text-[14px] font-medium text-zinc-100">{t('tplTitle')}</h2>
-          <button onClick={() => !busy && onClose()} aria-label={t('tplCancel')} className="size-7 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] flex items-center justify-center"><X size={14} /></button>
+          <button onClick={() => !busy && onClose()} aria-label={t('wcClose')} title={t('wcClose')} className="size-7 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] flex items-center justify-center"><X size={14} /></button>
         </div>
         <div className="p-4 min-h-0 overflow-y-auto">
-          <div role="radiogroup" aria-label={t('tplTemplates')} className="grid gap-1.5">
-            {TEMPLATES.map((x) => (
-              <button key={x.id} role="radio" aria-checked={tpl === x.id} onClick={() => setTpl(x.id)}
+          <div role="radiogroup" aria-label={t('tplTemplates')} onKeyDown={onRadioKeyDown} className="grid gap-1.5">
+            {TEMPLATES.map((x, ix) => (
+              <button key={x.id} role="radio" aria-checked={tpl === x.id} tabIndex={radioTab(ix, TEMPLATES.findIndex((y) => y.id === tpl))} onClick={() => setTpl(x.id)}
                 className={`flex items-start gap-3 p-2.5 rounded-lg text-start border motion-press ${tpl === x.id ? 'border-indigo-400/60 bg-nv-active' : 'border-transparent hover:bg-white/[0.04]'}`}>
                 <span className="mt-0.5 text-indigo-300 shrink-0">{x.icon}</span>
                 <span className="min-w-0">
                   <span className="block text-[13px] text-zinc-100">{t(x.title)}</span>
-                  <span className="block text-[12px] text-zinc-500">{t(x.desc)}</span>
+                  <span className={`block text-[12px] ${tpl === x.id ? 'text-zinc-300' : 'text-zinc-500'}`}>{t(x.desc)}</span>
                 </span>
               </button>
             ))}

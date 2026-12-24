@@ -1688,11 +1688,139 @@ async function features() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
+// ---- 24.12.2026: "Sorun bildir" ve sessiz "Yenilikler" rozeti, GERÇEK Electron (E2E_ONLY=support) ----
+// Tarayıcı açma çağrısı (shell.openExternal) ana süreçte NODE_OPTIONS=--require ile bir saplamayla yakalanır: adres yalnız dosyaya yazılır, tarayıcı açılmaz, dış ağa gidilmez.
+// Saplama yüklenmediyse (kayıt satırı yok) "tarayıcıda aç" düğmesine HİÇ basılmaz. Geçici profil/klasör; sürüm güncellemesi localStorage tohumuyla taklit edilir.
+async function supportFlows() {
+  console.log('\n== Sorun bildir ve Yenilikler rozeti (tarayıcı açma çağrısı yakalanır) ==');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-sup-'));
+  const logFile = path.join(tmp, 'open.log');
+  const stub = path.join(tmp, 'open-stub.cjs');
+  // --require aşamasında 'electron' henüz çözülemez: modül hazır olana dek kısa aralıkla denenir, sonra openExternal değiştirilir
+  fs.writeFileSync(stub, "const fs = require('fs'); const f = process.env.NOVA_E2E_OPEN_LOG; const t = setInterval(() => { try { const { shell } = require('electron'); if (!shell) return; clearInterval(t); shell.openExternal = async (u) => { fs.appendFileSync(f, 'OPEN ' + String(u) + '\\n'); }; fs.appendFileSync(f, 'STUB_READY\\n'); } catch { /* henüz yok */ } }, 2);");
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-supws-'));
+  fs.writeFileSync(path.join(wsDir, 'a.txt'), 'x\n');
+  const pkgVer = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+  const prevOpts = process.env.NODE_OPTIONS; const prevLog = process.env.NOVA_E2E_OPEN_LOG;
+  process.env.NODE_OPTIONS = `--require "${stub.replace(/\\/g, '/')}"`; process.env.NOVA_E2E_OPEN_LOG = logFile;
+  const app = await launch([wsDir]);
+  process.env.NODE_OPTIONS = prevOpts ?? ''; if (prevOpts === undefined) delete process.env.NODE_OPTIONS;
+  if (prevLog === undefined) delete process.env.NOVA_E2E_OPEN_LOG; else process.env.NOVA_E2E_OPEN_LOG = prevLog;
+  const opens = () => (fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').split('\n').filter((l) => l.startsWith('OPEN ')).map((l) => l.slice(5)) : []);
+  // Yenilenince son klasör geri açılır: "güveniyor musun" ve "Önceki oturum" pencereleri çıkar ve tıklamaları yutar. Güven KISITLI modla, oturum Esc (yoksay) ile kapatılır; kalıcı bir şey verilmez
+  const blocking = () => app.ev(`[...document.querySelectorAll('[role=alertdialog],[role=dialog]')].map((d) => (/güveniyor musun/i.test(d.innerText) ? 'trust' : /Önceki oturum/.test(d.innerText) ? 'session' : '')).find(Boolean) || ''`);
+  const closeTrust = async () => {
+    if (!(await waitFor(async () => !!(await blocking()), 4000))) return;
+    for (let i = 0; i < 4; i++) {
+      const b = await blocking();
+      if (!b) { await sleep(500); if (!(await blocking())) return; continue; }
+      if (b === 'trust') await clickText('Kısıtlı modda aç\nGüvenli'); else await app.key('Escape');
+      await sleep(800);
+    }
+  };
+  const reload = async () => { await app.send('Page.reload', {}); await sleep(1500); await waitFor(() => app.ev(`!!window.electronAPI && document.body.innerText.length > 50`), 30000); await sleep(1000); await closeTrust(); await sleep(500); };
+  // app.click/app.call sayfa yenilenince eski globalThis nesnesini kullanır (bu bölüm sayfayı sık yeniler): her çağrıda güncel nesne alınır; argümanlar koda GÖMÜLMEZ
+  const callFresh = async (fn, ...args) => {
+    const gid = (await app.send('Runtime.evaluate', { expression: 'globalThis' })).result.result.objectId;
+    const r = await app.send('Runtime.callFunctionOn', { objectId: gid, functionDeclaration: fn, arguments: args.map((value) => ({ value })), returnByValue: true, awaitPromise: true });
+    if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300));
+    return r.result.result.value;
+  };
+  const clickText = async (txt) => {
+    const pos = await callFresh(`function (t) { const e = [...document.querySelectorAll('button,[role=button]')].find((x) => !x.disabled && ((x.innerText || '').trim() === t || x.getAttribute('aria-label') === t || x.title === t)); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; }`, txt);
+    if (!pos) return false;
+    if (process.env.E2E_DEBUG) console.log('  [tık]', txt.slice(0, 30), JSON.stringify(pos), await app.ev(`(() => { const e = document.elementFromPoint(${pos.x}, ${pos.y}); return e ? ((e.innerText || '').replace(/\s+/g, ' ').slice(0, 140) + ' | ' + e.className.toString().slice(0, 60)) : 'yok'; })()`));
+    for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', clickCount: 1 });
+    return true;
+  };
+  const badgeLabel = `Yenilikler: v${pkgVer} sürümünde neler değişti`;
+  const badge = () => callFresh(`function (l) { return [...document.querySelectorAll('button')].some((b) => b.getAttribute('aria-label') === l); }`, badgeLabel);
+  const dialogs = () => app.ev(`[...document.querySelectorAll('[role=dialog][aria-modal=true]')].map((d) => d.getAttribute('aria-label') || d.getAttribute('aria-labelledby') || '').join('|')`);
+  const palette = async (text) => { await app.key('p', 10, 'KeyP'); await sleep(600); await app.send('Input.insertText', { text }); await sleep(600); await app.key('Enter'); await sleep(900); };
+  try {
+    await sleep(4000);
+    ok(await waitFor(async () => fs.existsSync(logFile) && fs.readFileSync(logFile, 'utf8').includes('STUB_READY'), 10000), 'ana süreçte shell.openExternal saplaması yüklü (gerçek tarayıcı açılmaz)');
+    const stubbed = fs.existsSync(logFile) && fs.readFileSync(logFile, 'utf8').includes('STUB_READY');
+    ok(await waitFor(() => app.ev(`!!window.electronAPI`), 15000), 'uygulama açıldı');
+
+    // --- C) Ortak onay köprüsü (window.confirm yerine uygulama içi ConfirmHost): gezginde Sil tuşu ---
+    ok(await waitFor(() => app.click(path.basename(wsDir)), 15000), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    await dismissTrust(app);
+    ok(await waitFor(() => app.click('a.txt'), 15000), 'a.txt seçildi'); await sleep(600);
+    await vkey(app, 'Delete', 'Delete', 46, 0); await sleep(900);
+    const cd = await app.ev(`(() => { const d = document.querySelector('[role=alertdialog]'); return d ? { text: d.innerText, focus: !!(document.activeElement && d.contains(document.activeElement)), modal: d.getAttribute('aria-modal') } : null; })()`);
+    ok(!!cd && cd.modal === 'true' && cd.text.includes('a.txt'), 'Sil: ortak onay penceresi (alertdialog) açıldı, dosya adını gösterir', JSON.stringify(cd).slice(0, 80));
+    ok(!!cd && cd.focus, 'odak onay penceresinin içinde (varsayılan: Vazgeç)');
+    await app.key('Escape'); await sleep(700);
+    ok(!(await app.ev(`!!document.querySelector('[role=alertdialog]')`)) && fs.existsSync(path.join(wsDir, 'a.txt')), 'Esc = vazgeç: pencere kapandı, dosya silinmedi');
+
+    // --- A) Yenilikler rozeti ---
+    ok(!(await badge()) && (await dialogs()) === '', 'ilk kurulumda rozet ve pencere yok');
+    await app.ev(`localStorage.setItem('nova.lastSeenVersion', '1.35.0'); localStorage.removeItem('nova.whatsNewPending'); true`); await reload();
+    ok(await badge(), `güncelleme sonrası durum çubuğunda sessiz rozet görünür (v${pkgVer})`);
+    ok((await dialogs()) === '', 'güncelleme pencereyi ZORLA açmaz');
+    ok((await app.ev(`localStorage.getItem('nova.lastSeenVersion')`)) === pkgVer, 'son görülen sürüm güncellendi (çökme/yeniden açılışta tekrar etmez)');
+    await reload();
+    ok(await badge(), 'rozet yeniden başlatmada kalır (görülene ya da gizlenene dek)');
+    const wnText = () => app.ev(`(() => { const d = document.querySelector('[role=dialog][aria-label="Yenilikler"]'); return d ? d.innerText : ''; })()`);
+    ok(await clickText(badgeLabel), 'rozete gerçek fareyle tıklandı');
+    await waitFor(async () => (await wnText()).length > 40, 12000); // notlar tembel yüklenir
+    const wn = await wnText();
+    ok(wn.length > 40 && wn.includes(pkgVer), 'Yenilikler penceresi açıldı, gömülü sürüm notları görünür', wn.slice(0, 80));
+    ok(!(await badge()) && (await app.ev(`localStorage.getItem('nova.whatsNewPending')`)) === null, 'pencere açılınca rozet ve bekleyen kayıt silindi');
+    await app.key('Escape'); await sleep(700);
+    ok((await dialogs()) === '', 'Esc Yenilikler penceresini kapattı');
+    await reload();
+    ok(!(await badge()), 'görüldükten sonra yeniden başlatmada rozet dönmez');
+    await app.ev(`localStorage.setItem('nova.lastSeenVersion', '1.35.0'); true`); await reload();
+    ok(await badge(), 'yeni güncelleme: rozet yine görünür');
+    ok(await clickText('Rozeti gizle'), 'rozet gizle (X) tıklandı'); await sleep(500);
+    ok(!(await badge()) && (await dialogs()) === '' && (await app.ev(`localStorage.getItem('nova.whatsNewPending')`)) === null, 'gizleyince rozet gider, pencere açılmaz, bekleyen kayıt silinir');
+    await app.ev(`localStorage.setItem('nova.lastSeenVersion', '1.35.0'); true`);
+    await app.ev(`(() => { const k = 'nova.settings.v1'; const s = JSON.parse(localStorage.getItem(k) || '{"v":5,"values":{}}'); s.values = Object.assign({}, s.values, { whatsNewOnUpdate: false }); localStorage.setItem(k, JSON.stringify(s)); return true; })()`); await reload();
+    ok(!(await badge()), 'ayar kapalıyken (whatsNewOnUpdate=false) rozet çıkmaz');
+    await app.ev(`(() => { const k = 'nova.settings.v1'; const s = JSON.parse(localStorage.getItem(k)); delete s.values.whatsNewOnUpdate; localStorage.setItem(k, JSON.stringify(s)); return true; })()`);
+    await callFresh(`function (v) { localStorage.setItem('nova.lastSeenVersion', v); return true; }`, pkgVer); await reload();
+
+    // --- B) Sorun bildir ---
+    await palette('Sorun bildir');
+    const dlg = await app.ev(`(() => { const d = document.querySelector('[role=dialog][aria-labelledby=ri-title]'); return d ? d.innerText : ''; })()`);
+    ok(dlg.includes('Sorun bildir'), 'palet: "Sorun bildir" onay penceresi açıldı', dlg.slice(0, 60));
+    const osName = process.platform === 'win32' ? 'Windows' : process.platform === 'darwin' ? 'macOS' : 'Linux';
+    ok(dlg.includes(pkgVer) && dlg.includes(osName), `pencere yalnız sürüm (${pkgVer}) ve işletim sistemi ailesini (${osName}) gösterir`);
+    const user = (() => { try { return os.userInfo().username; } catch { return ''; } })();
+    ok(!dlg.includes(wsDir) && !(user && user.length > 2 && dlg.toLowerCase().includes(user.toLowerCase())), 'pencerede dosya yolu ve kullanıcı adı yok');
+    ok(await app.ev(`document.activeElement && document.activeElement.closest('[role=dialog]') !== null`), 'odak pencerenin içinde');
+    ok(await clickText('Vazgeç'), '"Vazgeç" tıklandı'); await sleep(600);
+    ok((await dialogs()) === '' && opens().length === 0, 'Vazgeç: pencere kapandı, tarayıcı açma çağrısı YOK');
+    await palette('Sorun bildir');
+    await app.key('Escape'); await sleep(600);
+    ok((await dialogs()) === '' && opens().length === 0, 'Esc: pencere kapandı, tarayıcı açma çağrısı YOK');
+    await palette('Sorun bildir');
+    ok(stubbed, 'saplama etkin: "tarayıcıda aç" güvenle denenebilir (aksi hâlde basılmaz)');
+    if (stubbed) {
+      ok(await clickText('Taslağı tarayıcıda aç'), '"Taslağı tarayıcıda aç" tıklandı');
+      ok(await waitFor(async () => opens().length === 1, 8000), 'tam bir kez tarayıcı açma çağrısı yakalandı', JSON.stringify(opens()));
+      const url = opens()[0] || '';
+      let u = null; try { u = new URL(url); } catch { /* geçersiz */ }
+      ok(!!u && u.protocol === 'https:' && u.hostname === 'github.com' && /\/issues\/new$/.test(u.pathname), 'adres: https GitHub "yeni sorun" sayfası', url.slice(0, 90));
+      ok(!!u && u.searchParams.get('template') === 'bug_report.yml', 'şablon bug_report.yml');
+      ok(!!u && (u.searchParams.get('version') || '').startsWith(pkgVer), 'sürüm alanı ön dolduruldu: ' + (u && u.searchParams.get('version')));
+      ok(!!u && (process.platform !== 'win32' || /Windows/.test(u.searchParams.get('platform') || '')), 'platform alanı ön dolduruldu: ' + (u && u.searchParams.get('platform')));
+      ok(!!u && [...u.searchParams.keys()].sort().join() === 'platform,template,version', 'yalnız template, version, platform alanları var (başka veri sızmaz)');
+      const qs = u ? decodeURIComponent(u.search).toLowerCase() : ''; // depo yolundaki sahip adı kullanıcı adıyla çakışabilir: yalnız sorgu kısmı denetlenir
+      ok(!!u && !qs.includes(wsDir.toLowerCase()) && !qs.includes(os.tmpdir().toLowerCase()) && !(user && user.length > 2 && qs.includes(user.toLowerCase())), 'adres sorgusunda dosya yolu ve kullanıcı adı yok');
+      await sleep(600);
+      ok((await dialogs()) === '', 'taslak açılınca pencere kapandı');
+    }
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(tmp); rmTmp(app.profile); }
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
-  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); }
+  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features' | 'support': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'support') await supportFlows(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

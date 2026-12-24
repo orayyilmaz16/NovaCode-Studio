@@ -4,6 +4,7 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextRemoteIo';
 import { COLLAB_COLORS, type CollabPeer } from '../services/collabRoom';
 import { MAX_ALIAS, readPeerPrefs, writePeerPref } from '../services/collabPeers';
+import { onRadioKeyDown, radioTab } from '../services/radioNav';
 
 interface Props {
   peers: CollabPeer[];
@@ -68,9 +69,9 @@ export function CollabPeerList({ peers, onGoto, following, onFollow, onPrefs }: 
                     <label className="grid gap-1 text-[11px] text-zinc-500">{t('rioCpAlias')}
                       <input value={alias} onChange={(e) => setAlias(e.target.value.slice(0, MAX_ALIAS))} maxLength={MAX_ALIAS} placeholder={p.login} dir="ltr" spellCheck={false} data-autofocus className="h-7 rounded bg-nv-input px-2 text-[12px] text-zinc-100 outline-none border border-transparent focus:border-indigo-500" />
                     </label>
-                    <div role="radiogroup" aria-label={t('rioCpColor')} className="flex items-center gap-1.5">
+                    <div role="radiogroup" aria-label={t('rioCpColor')} onKeyDown={onRadioKeyDown} className="flex items-center gap-1.5">
                       {COLLAB_COLORS.map((c, i) => (
-                        <button key={c} type="button" role="radio" aria-checked={color === i} aria-label={`${t('rioCpColor')} ${i + 1}`} onClick={() => setColor(color === i ? undefined : i)} className={`size-5 rounded-full motion-press ${color === i ? 'ring-2 ring-zinc-100' : ''}`} style={{ background: c }} />
+                        <button key={c} type="button" role="radio" aria-checked={color === i} tabIndex={radioTab(i, color ?? -1)} aria-label={`${t('rioCpColor')} ${i + 1}`} onClick={() => setColor(color === i ? undefined : i)} className={`size-5 rounded-full motion-press ${color === i ? 'ring-2 ring-zinc-100' : ''}`} style={{ background: c }} />
                       ))}
                     </div>
                     <p className="text-[11px] leading-snug text-zinc-500">{t('rioCpLocalNote')}</p>

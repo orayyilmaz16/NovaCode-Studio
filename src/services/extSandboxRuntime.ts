@@ -3,7 +3,6 @@
 // güvenilmeyen klasör ve uzak (SSH) alan orada reddedilir; renderer'ın iddiasına güvenilmez. Tasarım: docs/brain/details/eklenti-api-tasarimi.md
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextExtSandbox';
-import '../i18n/uiTextOpenItems';
 import { validateManifest, type ExtManifest } from './extSandboxPolicy';
 import { ExtHost, type ExtStopReason } from './extSandboxHost';
 import { closeExtConsent, getExtCommands, openExtConsent, pushExtNotice, setExtCommands, type ExtCommandItem } from './extSandboxStore';

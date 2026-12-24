@@ -8,7 +8,6 @@ import { PopupMenu } from './Menu';
 import { announce } from '../services/announcer';
 import '../i18n/uiTextDev'; // gerçek terminal metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextScm'; // Sorunlar sekmesi metinleri
-import '../i18n/uiTextOpenItems'; // terminal bölme metinleri
 import { ProblemsPanel } from './ProblemsPanel';
 import { useProblems } from '../services/problems';
 import { dropPty, pushPtyData } from '../services/ptyBus';

@@ -150,7 +150,7 @@ export const GithubAccount: React.FC<{ bare?: boolean }> = ({ bare = false }) =>
             <UserPlus size={14} />
             <span>{t('ghCreateAccount')}</span>
           </button>
-          <p className="text-[10px] text-zinc-600 leading-relaxed">{auth.canStoreToken ? t('ghPrivacy') : t('ghNoSecureStore')}</p>
+          <p className="text-[10px] text-zinc-500 leading-relaxed">{auth.canStoreToken ? t('ghPrivacy') : t('ghNoSecureStore')}</p>
         </div>
       )}
 

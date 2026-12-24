@@ -1,0 +1,1 @@
+- 24.12.2026: a11y:audit açık tema + Git/Eklentiler/MCP/terminal/SSH/Bağlantılar ekranları, yeni kurallar; E2E_ONLY=support gerçek Electron'da Sorun bildir ve Yenilikler rozetini doğruladı (hata çıkmadı). Açık: yok. <!-- alan: qa-automation --> <!-- alan: qa-automation -->
