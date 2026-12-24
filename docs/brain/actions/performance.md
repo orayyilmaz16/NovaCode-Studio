@@ -26,6 +26,9 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 
 **Ortam tuzağı:** Windows Defender, yeni yazılan kod benzeri metni tararken ilk okumayı dakikalarca bekletebiliyor (10 MB'ta ~85 sn görüldü); log biçimli içerikte 16 ms. Bu uygulama sorunu değil; ölçümde büyük dosya log biçimiyle üretilir. Gerçek projede ilk açılışta benzer gecikme görürsen Defender dışlaması dene.
 
+## Açılış paketi (ilk render) ölçümü (24.12.2026)
+İlk indirilen küme 1141,0 → 1113,2 KB ham (341,5 → 333,4 KB gzip) NotebookView/DbView/DiffHunks tembelleşince; yöntem, kaynak dökümü ve aday listesi: [[details/performance-ilk-render|performance-ilk-render]].
+
 ## Kurulum paketi ölçümü (18.12.2026)
 - NSIS kurulum: v1.26.1 146,4 MB → v1.29.1 152,5 MB (+6,1 MB: Mermaid parçaları ≈2,6 MB ham, Electron 45 ve yeni modüller). Web `dist` 35,8 MB (Mermaid payı 2,6 MB / 222 dosya). Ana paket (`index`) 380 KB, değişmedi.
 
@@ -78,7 +81,7 @@ Sözlüklerde yalnız tr kalır, diğer 7 dil dil başına tembel parça olur (a
 
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]] · [[explorer]] · [[testing]] · [[settings]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
-- **Ayrıntı notları:** [[performance-gecmis]] · [[performance-olcumler]]
+- **Ayrıntı notları:** [[performance-gecmis]] · [[performance-ilk-render]] · [[performance-olcumler]]
 - **Denetleyen testler:** `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`
 - **İzlediği kod:** `scripts/vite-i18n-split.mjs`, `src/services/appHelpers.ts`, `src/services/usePanelState.ts`, `electron/app/perf.cjs`, `scripts/render-bench.mjs`, `scripts/check-bundle.mjs`, `src/services/usePanelSizes.ts`, `src/services/useShellListeners.ts`, `src/services/usePanelActions.ts`, `src/services/useSaveFile.ts`, `src/services/shortcutHandler.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[i18n]] (kod ×1, test ×1) · [[docs/brain/actions/shortcuts|shortcuts]] (kod ×1)

@@ -23,6 +23,14 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-055134-acilis-tembel-yukleme-4286|improve · Daha hafif açılış]] → [[notebook]] · [[source-control]] · [[sqlite-viewer]]
+- [[20261224-055133-snippet-gizli-uyari-5161|improve · Snippet dışa/içe aktarmada gizli değer uyarısı]] → [[security-kvkk]]
+- [[20261224-055132-degisen-gezinti-kisayol-8935|improve · Değişen dosya gezintisine kısayol]] → [[merge-conflicts]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[agent-board]]
+- [[20261224-055131-suzgec-dislama-klasor-377d|improve · Gezgin süzgecinde dışlama ve klasörler]] → [[explorer]]
+- [[20261224-055131-arama-son-degisenler-36a8|feat · Aramada 'Son değişenler' kapsamı]] → [[search-palette]]
+- [[20261224-055130-sekme-grubu-klasor-kapsami-8b2b|feat · Sekme gruplarında klasör kapsamı]] → [[http-client]]
+- [[20261224-055129-degisen-dosya-gezinti-klasor-8d8f|fix · Değişen dosya gezintisi tamamlandı]] → [[git-github]]
+- [[20261224-055127-buyuk-dosya-salt-okunur-8294|feat · Büyük dosyalar (5 MB ve üstü) artık açılıyor]]
 - [[20261223-192933-git-head-karsilastir-8096|feat · Git HEAD ile karşılaştır]] → [[explorer]] · [[git-github]] · [[versioning]]
 - [[20261223-192932-git-gecmis-sayfalama-abad|feat · Geçmişte daha fazla commit]] → [[source-control]] · [[merge-conflicts]] · [[git-github]]
 - [[20261223-192931-git-satir-sahneleme-5c34|feat · Satır satır sahneleme]] → [[source-control]] · [[testing]] · [[git-github]]

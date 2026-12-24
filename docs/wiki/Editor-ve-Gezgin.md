@@ -33,6 +33,12 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - **Yalnız değişenler kalıcı:** Ayarlar → Dosyalar → "Gezginde yalnız değişen dosyalar" ya da görünüm menüsü; klasör Git deposu değilse ağaç olduğu gibi görünür
 - **Değişen dosyalar arasında gez:** komut paleti → Sonraki / Önceki değişen dosya (uçlarda başa/sona sarar; Git durumu ve GitHub hesabı gerekir, yoksa nedenini söyler)
 - **Sekme grupları:** komut paleti → Sekme grupları; açık sekmelerini bir adla kaydet, satıra tıklayıp geri yükle, sil ya da Tümünü unut. Yalnız çalışma klasörünün dosya yolları bu cihazda saklanır (içerik değil); geri yüklerken mevcut sekmeler kapanmaz, bulunamayan dosyalar atlanır
+- **Değişen dosya gezintisi, ayrıntılar:** Git'in tek satıra daralttığı yeni klasörlerin içindeki dosyalar da gezintiye girer; çalışma klasörün Git deposunun alt klasörüyse yalnız o klasördeki değişiklikler (gezgin işareti, gezinti, arama önayarı) görünür. Kısayollar: Ctrl+Alt+PageDown (sonraki) / Ctrl+Alt+PageUp (önceki); Kısayollar düzenleyicisinden değiştirilebilir
+- **Sekme grupları, klasör kapsamı:** kaydederken "Yeni grup yalnız bu klasörde görünsün" seçili gelir (başka klasörde listelenmez); geri yüklerken "grup dışındaki sekmeleri kapat" seçeneği vardır. Kaydedilmemiş sekme varsa Kaydet / Kaydetme / İptal sorulur, İptal'de hiçbir sekme değişmez
+- **Süzgeç dışlama ve klasörler:** filtre kutusunda `-ext:map` (ya da `-.map`) o türü gizler, `is:folder` yalnız klasörleri gösterir (`ext:ts -ext:map auth` gibi birleşir)
+- **Son değişenleri ara:** Arama → dosya kapsamı → "Son değişenler" ve süre (5 dk, 15 dk, 1 saat, 4 saat, 1 gün); yalnız yerel dosya zamanlarına bakar, 5000 dosyada durur (söyler)
+- **Snippet dışa/içe aktarma:** Parçalar penceresinde Dışa aktar / İçe aktar (JSON, en çok 256 KB); metinde anahtar, parola ya da jeton izi varsa uyarır, dışa aktarmak için ikinci kez tıklarsın
+- **Büyük dosyalar (5 MB ve üstü):** donmadan, salt okunur ve parça parça açılır (başa, önceki, sonraki, sona, yüzdeye atla); düzenleme ve kaydetme kapalıdır, pencerede açıkça yazar. Uzak (SSH) büyük dosyalar bu görünümde açılmaz
 - **Kaydedilmedi işareti:** yazdıklarını geri alıp kayıtlı içeriğe dönünce sekmedeki nokta kalkar
 - **Girinti çevirme geri alınır:** girintiyi sekmeye/boşluğa çevirip Ctrl+Z yapınca girinti ayarı da eski haline döner (Ctrl+S metni yeniden çevirmez)
 - **Sekme sabitleme:** sekmedeki iğneye basınca sekme başa gelir ve Ctrl+W, orta tık ya da X ile kapanmaz; iğneyi tekrar basınca kaldırırsın (yalnız bu cihazda saklanır)

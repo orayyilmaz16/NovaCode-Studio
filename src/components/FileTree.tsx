@@ -50,6 +50,7 @@ import '../i18n/uiTextRemoteIo'; // uzak klasörde SFTP yükle/indir menü metin
 import { pruneToChanged } from '../services/changedFilter';
 import { matchesExt, parseTreeFilter } from '../services/treeFilter';
 import '../i18n/uiTextEdExplorer'; // tür süzgeci ve değişen dosyalar metinleri
+import '../i18n/uiTextEdNav'; // süzgeç ipucu (-ext:, is:folder)
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
@@ -1070,7 +1071,7 @@ ${t('expIgnoredTip')}` : item.path}
               }}
               placeholder={t('eeFilterPh')}
               aria-label={t('expFilter')}
-              title={t('eeFilterHelp')}
+              title={t('ednFilterHelp')}
               spellCheck={false}
               className="flex-1 min-w-0 bg-transparent outline-none text-[12px] text-zinc-100 placeholder:text-zinc-500"
             />

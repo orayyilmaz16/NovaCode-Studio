@@ -13,6 +13,8 @@ import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextExplorerNav'; // dosya kapsamı metinleri (gecikmeli sözlük)
 import '../i18n/uiTextEdExplorer'; // kapsam önayarı metinleri
+import '../i18n/uiTextEdNav'; // "son değişenler" önayarı metinleri
+import { RECENT_MINUTES, DEFAULT_RECENT_MIN, clampMinutes, findRecent } from '../services/recentChanged';
 
 interface Props {
   hasFolder: boolean;
@@ -90,14 +92,28 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
   const [incRaw, setInc] = useState('');
   const [exc, setExc] = useState('');
   const [preset, setPreset] = useState<PresetId | null>(null); // hızlı kapsam: açık sekmeler / Git ile değişenler (yazılan "dahil" alanının yerine geçer)
+  const [recentMin, setRecentMin] = useState(DEFAULT_RECENT_MIN); // "son değişenler" süresi (dk)
+  const [recentScan, setRecentScan] = useState<{ rel: string[]; capped: boolean; scanned: number } | 'busy' | 'fail' | null>(null);
   const changedState = changedAvailability(gitStatus);
   const openKey = openPaths.join('\0');
   const changedKey = gitStatus?.isRepo ? (gitStatus.files ?? []).map((f) => `${f.index}${f.worktree}${f.path}`).join('\0') : '';
   const presetPlan = useMemo(() => {
     if (!preset) return null;
     const changedRel = preset === 'changed' ? changedRelPaths(gitStatus, true) : [];
-    return presetInclude(presetSource(preset, { openPaths, root: rootPath, changedRel }));
-  }, [preset, openKey, changedKey, rootPath]); // eslint-disable-line react-hooks/exhaustive-deps
+    return presetInclude(presetSource(preset, { openPaths, root: rootPath, changedRel, recentRel: typeof recentScan === 'object' && recentScan ? recentScan.rel : [] }));
+  }, [preset, openKey, changedKey, rootPath, recentScan]); // eslint-disable-line react-hooks/exhaustive-deps
+  // "Son değişenler": önayar açılınca ve süre değişince bir kez taranır (tek fs:readDir + tek fs:statMany, yerel); eski yanıt yenisini ezmez
+  const recentSeq = useRef(0);
+  useEffect(() => {
+    if (preset !== 'recent') { recentSeq.current++; setRecentScan(null); return; }
+    const api = window.electronAPI;
+    const my = ++recentSeq.current;
+    if (!rootPath || !api?.readDirectory || !api.statMany) { setRecentScan('fail'); return; }
+    setRecentScan('busy');
+    void findRecent(rootPath, recentMin, { readDir: (d) => api.readDirectory(d), statMany: (p) => api.statMany(p) }).then((r) => {
+      if (my === recentSeq.current) setRecentScan(r.ok ? { rel: r.rel, capped: r.capped, scanned: r.scanned } : 'fail');
+    });
+  }, [preset, recentMin, rootPath]);
   const inc = presetPlan ? (presetPlan.count ? presetPlan.include : NO_MATCH_INCLUDE) : incRaw;
   const scopeOn = !!(inc.trim() || exc.trim());
   const [replacement, setReplacement] = useState('');
@@ -472,17 +488,27 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
         {scopeOpen && (
           <div className={`mt-1.5 flex flex-col gap-1 min-w-0 animate-fade-in ${mode === 'exact' ? 'ps-6' : ''}`}>
             <div className="flex flex-wrap items-center gap-1 min-w-0" role="group" aria-label={t('eeSrPresets')}>
-              {([['open', 'eeSrOpenTabs', openPaths.length === 0], ['changed', 'eeSrChanged', changedState !== 'ok']] as const).map(([id, label, off]) => (
+              {([['open', 'eeSrOpenTabs', openPaths.length === 0], ['changed', 'eeSrChanged', changedState !== 'ok'], ['recent', 'ednSrRecent', !rootPath]] as const).map(([id, label, off]) => (
                 <button key={id} className={`${btnBase} border ${preset === id ? 'border-indigo-500 bg-indigo-500/20 text-indigo-100' : 'border-zinc-700 text-zinc-300 hover:bg-nv-hover'} disabled:text-zinc-600`}
                   aria-pressed={preset === id} disabled={off && preset !== id}
                   onClick={() => { setPreset((v) => (v === id ? null : id)); setPreview(null); }}>{t(label)}</button>
               ))}
             </div>
+            {preset === 'recent' && (
+              <select value={recentMin} onChange={(e) => { setRecentMin(clampMinutes(Number(e.target.value))); setPreview(null); }} aria-label={t('ednSrRecentLabel')}
+                className="h-6 self-start rounded border border-zinc-700 bg-transparent px-1 text-[11.5px] text-zinc-300 outline-none focus:border-indigo-500">
+                {RECENT_MINUTES.map((m) => <option key={m} value={m} className="bg-nv-side">{t('ednSrRecentMin').replace('{m}', String(m))}</option>)}
+              </select>
+            )}
+            {preset === 'recent' && recentScan === 'busy' && <p className="text-[11px] text-zinc-500">{t('ednSrRecentBusy')}</p>}
+            {preset === 'recent' && recentScan === 'fail' && <p className="text-[11px] text-amber-300">{t('ednSrRecentFail')}</p>}
+            {preset === 'recent' && typeof recentScan === 'object' && recentScan && recentScan.rel.length === 0 && <p className="text-[11px] text-zinc-500">{t('ednSrRecentNone')}</p>}
+            {preset === 'recent' && typeof recentScan === 'object' && recentScan?.capped && <p className="text-[11px] text-zinc-500">{t('ednSrRecentCapped').replace('{c}', String(recentScan.scanned))}</p>}
             {openPaths.length === 0 && <p className="text-[11px] text-zinc-500">{t('eeSrNoTabs')}</p>}
             {changedState !== 'ok' && <p className="text-[11px] text-zinc-500">{t(changedState === 'locked' ? 'eeChangedLocked' : changedState === 'norepo' ? 'eeChangedNoRepo' : 'eeChangedNone')}</p>}
             {presetPlan && (
               <p className="text-[11px] text-zinc-400 break-words">
-                {t('eeSrActive').replace('{p}', t(preset === 'changed' ? 'eeSrChanged' : 'eeSrOpenTabs')).replace('{c}', String(presetPlan.count))}
+                {t('eeSrActive').replace('{p}', t(preset === 'changed' ? 'eeSrChanged' : preset === 'recent' ? 'ednSrRecent' : 'eeSrOpenTabs')).replace('{c}', String(presetPlan.count))}
                 {presetPlan.capped && <> {t('eeSrCapped').replace('{c}', String(presetPlan.count))}</>}
                 {presetPlan.skipped > 0 && <> {t('eeSrSkipped').replace('{c}', String(presetPlan.skipped))}</>}
               </p>

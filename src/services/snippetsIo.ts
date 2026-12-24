@@ -16,6 +16,9 @@ export function checkImportText(raw: string): ImportCheck {
   return { ok: true, text };
 }
 
+/** Gizli değer izi varken dışa aktarma ilk tıklamada uyarır (`armed` false), ikinci tıklamada izin verir. İz yoksa onay istemez. */
+export const exportNeedsConfirm = (hasSecretTrace: boolean, armed: boolean): boolean => hasSecretTrace && !armed;
+
 /** Dışa aktarma dosya adı: kapsam adı ve sabit uzantı (kullanıcı verisi dosya adına girmez). */
 export const snippetsExportName = (scope: 'user' | 'workspace'): string => (scope === 'workspace' ? 'nova-snippets-workspace.json' : 'nova-snippets.json');
 

@@ -13,7 +13,7 @@ const TabSetsDialog = lazy(() => import('./TabSetsDialog'));
  * komutlarını (`nova:changed-nav`) karşılar. Dosyaları mevcut `nova:open-file` olayıyla açar; yeni IPC yok. Git durumu App'ten gelir (yerel).
  * Geri bildirim: kısa süreli düz kutu (gölge/animasyon yok, ekran okuyucuya duyuru ayrıca gider). Kural: docs/brain/actions/editor-tools.md
  */
-export const EditorNavHost: React.FC<{ openFiles: FileItem[]; activeFileId: string | null; rootPath: string | null; gitStatus: GitStatus }> = ({ openFiles, activeFileId, rootPath, gitStatus }) => {
+export const EditorNavHost: React.FC<{ openFiles: FileItem[]; activeFileId: string | null; rootPath: string | null; gitStatus: GitStatus; closeTabs?: (keep: (f: FileItem) => boolean) => Promise<boolean> }> = ({ openFiles, activeFileId, rootPath, gitStatus, closeTabs }) => {
   const [dialog, setDialog] = useState(false);
   const [msg, setMsg] = useState('');
   const timer = useRef<number | undefined>(undefined);
@@ -59,7 +59,7 @@ export const EditorNavHost: React.FC<{ openFiles: FileItem[]; activeFileId: stri
       {msg && <div aria-hidden="true" className="fixed bottom-9 left-1/2 z-[190] max-w-[min(520px,90vw)] -translate-x-1/2 truncate rounded-md border border-nv-border bg-nv-editor px-3 py-1.5 text-[12px] text-zinc-200">{msg}</div>}
       {dialog && (
         <Suspense fallback={null}>
-          <TabSetsDialog openFiles={openFiles} activePath={openFiles.find((f) => f.id === activeFileId)?.path} rootPath={rootPath} onClose={() => setDialog(false)} onMessage={say} />
+          <TabSetsDialog openFiles={openFiles} activePath={openFiles.find((f) => f.id === activeFileId)?.path} rootPath={rootPath} onClose={() => setDialog(false)} onMessage={say} closeTabs={closeTabs} />
         </Suspense>
       )}
     </>

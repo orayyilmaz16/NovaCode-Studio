@@ -44,6 +44,9 @@ Pencere açılışı, Ctrl+F1'in Monaco odaktayken çalışması, NVDA/Narrator 
 ## Bilinçli yapılmadı
 Ayarlar sayfasında ayrı anahtar (şema yasak; ipucu rehberi tek tıkla gizlenir), hata mesajı yeniden yazımı (kapsam geniş, ayrı iş), uzaktan analitik (KVKK).
 
+## Değişen dosya gezintisi kısayolları (24.12.2026)
+`changedNext` Ctrl+Alt+PageDown, `changedPrev` Ctrl+Alt+PageUp (Git'te değişen sonraki/önceki dosya). `keybindings.COMMANDS` kaydı olduğundan Kısayollar editöründe değiştirilir/kaldırılır, çakışma denetimi ve hızlı başvuru ("gezinme" grubu) otomatik; işleyici `nova:changed-nav` olayını gönderir. Test: `editor-nav4.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

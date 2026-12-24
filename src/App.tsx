@@ -132,6 +132,7 @@ import { recordHabit, type HabitAction } from './services/habits'; // akıllı k
 import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
 import { getAllFiles } from './services/fileTreeUtils';
+import { wantsLargeView } from './services/largeFile';
 import { readText, isBinaryViewName, customRunCommands, type ReadResult } from './services/appHelpers';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
@@ -644,11 +645,8 @@ export function App() {
     // Disktedki bir dosyaysa ve içeriği henüz okunmadıysa doğrudan diskten oku
     if (file.path && targetFile.content === undefined && window.electronAPI?.readFile) {
       const r = await readText(file.path);
-      if (!r.ok) {
-        logReadFail(r, file.name);
-        return;
-      }
-      targetFile = { ...file, content: r.text };
+      if (!r.ok && !wantsLargeView(r.reason, !!remoteRef.current)) { logReadFail(r, file.name); return; }
+      targetFile = r.ok ? { ...file, content: r.text } : { ...file, content: '', largeView: true }; // ≥5 MB: salt okunur parça görünümü (services/largeFile.ts)
     }
     setOpenFiles((prev) => (prev.some((f) => f.id === targetFile.id) ? prev : [...prev, targetFile]));
     setActiveFileId(targetFile.id);
@@ -716,7 +714,7 @@ export function App() {
     const dirty = openFilesRef.current.filter((f) => f.isModified && !f.diff);
     if (!(await confirmDirty(dirty))) return;
     closeTabsNow(openFilesRef.current.map((f) => f.id));
-  };
+  }; const closeExcept = async (keep: (f: FileItem) => boolean) => { flushEditorChanges(); const drop = openFilesRef.current.filter((f) => !keep(f)); if (!(await confirmDirty(drop.filter((f) => f.isModified && !f.diff)))) return false; closeTabsNow(drop.map((f) => f.id)); return true; }; // sekme grubu geri yükleme: grup dışını kapatır (kirli sekme onaylı)
 
   /** Projeyi kapatır: kaydedilmemiş sekmeler sorulur, sekmeler ve ağaç temizlenir, karşılama sayfasına dönülür. */
   const handleCloseFolder = async () => {
@@ -1354,7 +1352,7 @@ export function App() {
       <LazyPanel><McpUndoToast /></LazyPanel>
       {extSandboxOn && <LazyPanel><ExtSandboxUi /></LazyPanel>}
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
-      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} /><EditorNavHost openFiles={openFiles} activeFileId={activeFileId} rootPath={currentRootPath} gitStatus={gitStatus} />
+      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} /><EditorNavHost openFiles={openFiles} activeFileId={activeFileId} rootPath={currentRootPath} gitStatus={gitStatus} closeTabs={closeExcept} />
       {remoteMenu && (
         <LazyPanel>
           <RemoteMenu
