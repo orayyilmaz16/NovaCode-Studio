@@ -203,7 +203,7 @@
 		{
 			"id": "t-git-github",
 			"type": "text",
-			"text": "## git-github (14 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +8",
+			"text": "## git-github (15 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +9",
 			"x": 520,
 			"y": 2988,
 			"width": 440,

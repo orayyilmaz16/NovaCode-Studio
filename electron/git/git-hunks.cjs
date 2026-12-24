@@ -6,22 +6,26 @@ const MAX_HUNKS = 500;
 const MAX_DIFF_BYTES = 2 * 1024 * 1024;
 const HEADER_RE = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/;
 
-const no = (reason) => ({ supported: false, reason, hunks: [] });
+const no = (reason) => ({ supported: false, reason, hunks: [], kind: 'modify' });
 
 /**
  * `git diff -U0 [--cached] -- <tek dosya>` çıktısını bloklara ayırır.
  * Desteklenmeyenler: ikili, yeni/silinen dosya, yeniden adlandırma, satır sonu işareti ("\ No newline"), bozuk sayım.
  */
-function parseHunks(diffText) {
+function parseHunks(diffText, opts) {
+  const allowWhole = !!(opts && opts.whole); // yeni/silinen dosya (tek blok); satır seçimi için git-lines.cjs destekler
+  let kind = 'modify';
   if (typeof diffText !== 'string') return no('invalid');
   if (diffText.length > MAX_DIFF_BYTES) return no('tooLarge');
-  if (!diffText.trim()) return { supported: true, reason: '', hunks: [] };
+  if (!diffText.trim()) return { supported: true, reason: '', hunks: [], kind };
   if (diffText.includes('�')) return no('encoding'); // UTF-8 dışı içerik: yeniden yazmak veriyi bozar
   const lines = diffText.split('\n');
   let i = 0;
   // Başlık: yalnız tek dosya ve olağan değişiklik
   for (; i < lines.length && !lines[i].startsWith('@@'); i++) {
     const l = lines[i];
+    if (allowWhole && /^new file mode/.test(l)) { kind = 'new'; continue; }
+    if (allowWhole && /^deleted file mode/.test(l)) { kind = 'deleted'; continue; }
     if (/^(new file mode|deleted file mode|rename from|rename to|copy from|copy to|similarity index|Binary files|GIT binary patch)/.test(l)) {
       return no(/^(new file|deleted file)/.test(l) ? 'newOrDeleted' : /^(Binary|GIT binary)/.test(l) ? 'binary' : 'renamed');
     }
@@ -54,7 +58,9 @@ function parseHunks(diffText) {
     hunks.push(h);
     if (hunks.length > MAX_HUNKS) return no('tooMany');
   }
-  return { supported: true, reason: '', hunks };
+  if (kind === 'new' && hunks.length > 0 && !(hunks.length === 1 && hunks[0].oldLines === 0)) return no('invalid');
+  if (kind === 'deleted' && hunks.length > 0 && !(hunks.length === 1 && hunks[0].newLines === 0)) return no('invalid');
+  return { supported: true, reason: '', hunks, kind };
 }
 
 /** Metni satırlara böler. Sonda satır sonu yoksa (ve metin boş değilse) null: bu dosya blok modunda desteklenmez. */

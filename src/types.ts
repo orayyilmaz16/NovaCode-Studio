@@ -160,6 +160,8 @@ export interface GitHunksResult {
   /** Desteklenmiyorsa neden: newOrDeleted, noEol, encoding, binary, renamed, tooLarge, tooMany, invalid, git. */
   reason?: string;
   hunks?: GitHunk[];
+  /** Dosya türü: yeni/silinen/izlenmeyen dosyada yalnız satır seçimi vardır (blok sahnelemesi yok). */
+  kind?: 'modify' | 'new' | 'deleted';
   /** Listelendiği andaki damga; uygulama isteğiyle geri gönderilir, uyuşmazsa 'stale' döner. */
   stamp?: string;
   stderr?: string;
@@ -803,7 +805,7 @@ export interface ElectronBridge {
   gitCherryPick: (repoPath: string, hash: string) => Promise<GitResult>;
   gitHunks: (repoPath: string, opts: GitHunksRequest) => Promise<GitHunksResult>;
   gitApplyHunks: (repoPath: string, opts: GitApplyHunksRequest) => Promise<GitResult>;
-  gitApplyLines: (repoPath: string, opts: GitApplyLinesRequest) => Promise<GitResult & { lines?: number }>;
+  gitApplyLines: (repoPath: string, opts: GitApplyLinesRequest) => Promise<GitResult & { lines?: number; eol?: 'mixed' | 'mismatch' }>;
   gitCommitFiles: (repoPath: string, hash: string) => Promise<{ success: boolean; files: GitCommitFile[] }>;
   gitRefs: (repoPath: string) => Promise<GitRefs>;
   gitCheckoutRef: (repoPath: string, ref: string) => Promise<GitResult>;

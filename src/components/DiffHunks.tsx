@@ -4,6 +4,7 @@ import type { GitHunk, GitHunksResult } from '../types';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 import '../i18n/uiTextGitLocal';
+import '../i18n/uiTextGitLines';
 
 /**
  * Fark sekmesinin altındaki "Değişiklik blokları" çubuğu: dosyanın tamamını değil, yalnız seçilen bloğu sahneler
@@ -50,7 +51,9 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
     if (mine === seq.current) setRes(r);
   }, [api, repo, path, staged]);
 
-  useEffect(() => { setMsg(''); void load(); }, [load, original, modified]);
+  // Mesaj yalnız dosya/taraf değişince ya da yeni bir işlem başlayınca silinir; liste yenilenince (başarı mesajı dahil) kalır
+  useEffect(() => { setMsg(''); }, [path, staged]);
+  useEffect(() => { void load(); }, [load, original, modified]);
   // Dosya/taraf ya da blok listesi (damga) değişince seçim geçersizdir
   useEffect(() => { setLineOpen(null); setPicked(new Set()); }, [path, staged, res?.stamp]);
   useEffect(() => () => { seq.current++; }, []);
@@ -89,8 +92,8 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
     setMsg('');
     try {
       const r = await api.gitApplyLines(repo, { path, mode, stamp: res.stamp, selection: [{ h: lineOpen, r: pick('r'), a: pick('a') }] });
-      if (r.success) setMsg(t('glApplied').replace('{n}', String(r.lines ?? picked.size)));
-      else setMsg(r.stderr === 'stale' ? t('scmHunkStale') : r.stderr === 'trust-required' ? t('scmHunkTrust') : t('glPatchFail'));
+      if (r.success) setMsg(t('glApplied').replace('{n}', String(r.lines ?? picked.size)) + (r.eol ? ' ' + t(r.eol === 'mixed' ? 'gwEolMixed' : 'gwEolMismatch') : ''));
+      else setMsg(r.stderr === 'stale' ? t('scmHunkStale') : r.stderr === 'trust-required' ? t('scmHunkTrust') : r.stderr === 'secret-file' ? t('gwSecretFile') : t('glPatchFail'));
     } catch {
       setMsg(t('glPatchFail'));
     } finally {
@@ -121,6 +124,7 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
 
   if (!api?.gitHunks || !res || !res.success) return null;
   const hunks = res.hunks ?? [];
+  const wholeKind = res.kind === 'new' || res.kind === 'deleted' ? res.kind : null; // yeni/silinen/izlenmeyen: yalnız satır seçimi
   if (res.supported === false) {
     if (res.reason === 'git') return null;
     return <div className="px-3 py-1.5 border-b border-nv-border bg-nv-editor text-[11px] text-zinc-500 leading-relaxed shrink-0">{t('scmHunksUnsupported')}</div>;
@@ -140,7 +144,7 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
           <span className="tabular-nums text-zinc-500">{hunks.length}</span>
         </button>
         <span className="flex-1" />
-        {hunks.length > 1 && (
+        {hunks.length > 1 && !wholeKind && (
           <button
             onClick={() => void apply(hunks.map((_, i) => i), 'all')}
             disabled={busy !== null}
@@ -152,6 +156,7 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
           </button>
         )}
       </div>
+      {wholeKind && <div className="px-3 pb-1 text-[11px] text-zinc-500">{t(wholeKind === 'new' ? 'gwWholeNew' : 'gwWholeDeleted')}</div>}
       {msg && <div role="status" className="px-3 pb-1 text-[11px] text-amber-300">{msg}</div>}
       {open && (
         <ul className={`${lineOpen !== null ? 'max-h-72' : 'max-h-40'} overflow-y-auto pb-1`}>
@@ -185,7 +190,7 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
                     <ListChecks size={14} />
                   </button>
                 )}
-                <button
+                {!wholeKind && <button
                   onClick={() => void apply([i], i)}
                   disabled={busy !== null}
                   title={actionTip}
@@ -193,7 +198,7 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
                   className="icon-btn motion-press shrink-0 disabled:opacity-40"
                 >
                   {busy === i ? <Loader2 size={14} className="animate-spin" /> : <Icon size={14} />}
-                </button>
+                </button>}
               </div>
               {lineOpen === i && h.removedLines && h.addedLines && (
                 <div ref={linesRef} role="group" aria-label={`${t('glExpandLines')}: ${rangeLabel(h)}`} onKeyDown={onLinesKey} className="ms-3 me-3 mb-1 border-s border-nv-border ps-2">
@@ -211,7 +216,7 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
                     <button type="button" className="btn-ghost" onClick={() => setPicked(new Set())} disabled={picked.size === 0}>{t('glSelNone')}</button>
                     <span className="tabular-nums text-zinc-500">{t('glSelCount').replace('{n}', String(picked.size))}</span>
                     <span className="flex-1" />
-                    {!staged && (
+                    {!staged && !wholeKind && (
                       <button type="button" className="btn-ghost text-rose-300" disabled={picked.size === 0 || busy !== null} onClick={() => void applyLines('discard')}>{t('glDiscardSel')}</button>
                     )}
                     <button type="button" className="btn-ghost" disabled={picked.size === 0 || busy !== null} onClick={() => void applyLines(staged ? 'unstage' : 'stage')}>
