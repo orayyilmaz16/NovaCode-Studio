@@ -6,6 +6,50 @@
 
 ### en
 
+## 1.38.0 - 24.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Commit mesajı ipuçları:** tür öneki eksikse, konu noktayla bitiyorsa ya da konu ile gövde arasında boş satır yoksa commit kutusunun altında tek satırlık ipucu çıkar; commit engellenmez.
+- **Diyagramı SVG/PNG kaydet:** Mermaid diyagramının üzerine gelince (ya da klavyeyle odaklanınca) SVG ve PNG düğmeleri çıkar; her şey cihazda kalır.
+- **Eklenti şablon türleri:** eklenti şablonu penceresinde Merhaba, Açık dosya (satır/sözcük sayar) ve Arama (TODO sayar) türleri seçilebilir; her biri en az yetkiyle gelir.
+- **Seçimi snippet'e dönüştür:** kod seçip sağ tık menüsünden snippet taslağı oluştur; taslak Snippet penceresinde mevcut parçalara eklenir, sen Kaydet'e basana dek yazılmaz.
+- **Klavye ön ayarları:** kısayol düzenleyicide Varsayılan (VS Code), JetBrains ve Sublime Text ön ayarları; uygulayınca "Geri al" ile önceki atamalarına dönebilirsin.
+- **Oturum token toplamı:** sohbet kutusunun üstünde oturumun toplam giriş/çıkış token sayısı görünür (yalnız sayı, içerik okunmaz).
+- **Çalışma ağaçları (git worktree):** Git panelinden çalışma ağacı listele, ekle ve kaldır; kaldırma onaylıdır, zorlamaz, ana ve kilitli ağaçlar korunur.
+- **Kaydırmayı eşitle:** bölünmüş editörde iki grubun kaydırması isteğe bağlı olarak birlikte hareket eder (varsayılan kapalı).
+- **Eklenti araması:** `nova.workspace.search` artık regex, büyük/küçük harf, tam kelime ve dosya adı kipini destekler (aynı izin ve sınırlar; riskli regex reddedilir).
+- **Proje hafıza dosyası:** `NOVA.md` çalışma klasöründeki yapay zekâ isteklerine eklenir; hangi dosyanın gittiği sohbet kutusunun üstünde görünür. Sembolik bağ olan yönerge dosyaları artık yok sayılır.
+- **OpenAPI önizleme:** `openapi.yaml` / `swagger.json` dosyaları işlem listesi olarak açılır; istekler `.http` (REST Client) olarak kopyalanır ya da indirilir. Ağ isteği yapılmaz.
+
+#### Düzeltmeler
+- **Sohbet dışa aktarmada sır maskeleme:** dışa aktarılan Markdown dosyasındaki API anahtarı, belirteç, parola ve özel anahtar benzeri değerler «gizli» olarak değiştirilir.
+
+#### İyileştirmeler
+- **Test sonucu duyurusu:** test koşusu başlayınca ve bitince (geçti / kaç test kırıldı / durduruldu) ekran okuyucuya kısa duyuru yapılır.
+- **Eklenti durumu:** durum bildirimi artık her eklentinin çalışma süresini, reddedilen çağrı sayısını ve izinlerini de gösterir.
+
+### English
+#### New features
+- **Commit message hints:** a one-line hint appears under the commit box when the type prefix is missing, the subject ends with a period or there is no blank line before the body; committing is never blocked.
+- **Save diagrams as SVG/PNG:** hover (or keyboard-focus) a Mermaid diagram to get SVG and PNG buttons; everything stays on your device.
+- **Extension template types:** the template dialog now offers Hello, Active file (counts lines/words) and Search (counts TODO) types, each with least privilege.
+- **Turn selection into snippet:** select code and use the right-click menu to draft a snippet; the draft is added to your existing snippets in the Snippets dialog and is not written until you press Save.
+- **Keyboard presets:** the shortcut editor now has Default (VS Code), JetBrains and Sublime Text presets; use "Undo" right after applying to restore your previous shortcuts.
+- **Session token total:** the chat box now shows the session's total input/output tokens (numbers only; no content is read).
+- **Worktrees (git worktree):** list, add and remove worktrees from the Git panel; removal is confirmed, never forced, and the main and locked worktrees are protected.
+- **Sync scrolling:** in the split editor the two groups can optionally scroll together (off by default).
+- **Extension search:** `nova.workspace.search` now supports regex, case-sensitive, whole-word and file-name modes (same permission and limits; risky regexes are rejected).
+- **Project memory file:** `NOVA.md` in the workspace is added to AI requests, and the file in use is shown above the chat box. Symlinked instruction files are now ignored.
+- **OpenAPI preview:** `openapi.yaml` / `swagger.json` open as an operation list; requests can be copied or downloaded as `.http` (REST Client). No network requests are made.
+
+#### Fixes
+- **Secret masking in chat export:** API-key, token, password and private-key-like values in the exported Markdown file are replaced with «gizli».
+
+#### Improvements
+- **Test result announcements:** screen readers are now told when a test run starts and how it ends (passed / how many failed / stopped).
+- **Extension status:** the status notice now also shows each extension's uptime, refused-call count and permissions.
+
 ## 1.37.1 - 24.12.2026
 <!-- level: patch -->
 ### Türkçe
