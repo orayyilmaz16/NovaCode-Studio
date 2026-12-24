@@ -1,0 +1,1 @@
+- 24.12.2026: 6. iş yükü dilim 6: test koşusu ekran okuyucu duyuruları (F33). Açık: yok. <!-- alan: ui-design -->

@@ -114,6 +114,9 @@ export const EXTSB_TEXT = {
     fr: "Le code de « {name} » a changé pendant l’exécution ; l’extension a été arrêtée. Pour la relancer, examine la modification et approuve-la avec la commande « Activer » de la palette.",
     az: "“{name}” əlavəsinin kodu işləyərkən dəyişdi; əlavə dayandırıldı. Yenidən işə salmaq üçün dəyişikliyə baxıb paletdəki “Aktivləşdir” əmri ilə təsdiqlə.",
   },
+  esbStatusExtra: {
+    tr: "çalışma {up} · {err} reddedilen çağrı · izin: {perm}", en: "up {up} · {err} refused calls · permissions: {perm}", de: "Laufzeit {up} · {err} abgelehnte Aufrufe · Rechte: {perm}", ru: "работает {up} · отклонённых вызовов: {err} · разрешения: {perm}", ar: "يعمل منذ {up} · {err} استدعاءات مرفوضة · الأذونات: {perm}", es: "activa {up} · {err} llamadas rechazadas · permisos: {perm}", fr: "actif depuis {up} · {err} appels refusés · permissions : {perm}", az: "işləyir {up} · {err} rədd edilən çağırış · icazələr: {perm}",
+  },
 } satisfies Record<string, Dict>;
 
 export type ExtSbTextKey = keyof typeof EXTSB_TEXT;

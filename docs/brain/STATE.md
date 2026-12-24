@@ -372,9 +372,9 @@
 | `src/services/environments.ts` | 63 |
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
-| `src/services/extSandboxHost.ts` | 295 |
-| `src/services/extSandboxPolicy.ts` | 362 |
-| `src/services/extSandboxRuntime.ts` | 259 |
+| `src/services/extSandboxHost.ts` | 304 |
+| `src/services/extSandboxPolicy.ts` | 376 |
+| `src/services/extSandboxRuntime.ts` | 266 |
 | `src/services/extSandboxStore.ts` | 27 |
 | `src/services/extSignature.ts` | 38 |
 | `src/services/extensionsService.ts` | 222 |
@@ -481,8 +481,9 @@
 | `src/services/terminalOsc.ts` | 238 |
 | `src/services/terminalSearch.ts` | 125 |
 | `src/services/terminalText.ts` | 164 |
+| `src/services/testAnnounce.ts` | 23 |
 | `src/services/testParse.ts` | 154 |
-| `src/services/testRunStore.ts` | 107 |
+| `src/services/testRunStore.ts` | 115 |
 | `src/services/textTransforms.ts` | 69 |
 | `src/services/themeIo.ts` | 82 |
 | `src/services/timeAgo.ts` | 23 |
@@ -550,7 +551,7 @@
 | `src/i18n/uiTextEditor.ts` | 103 |
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextExtApi.ts` | 81 |
-| `src/i18n/uiTextExtSandbox.ts` | 121 |
+| `src/i18n/uiTextExtSandbox.ts` | 124 |
 | `src/i18n/uiTextExtSig.ts` | 114 |
 | `src/i18n/uiTextGitConflict.ts` | 228 |
 | `src/i18n/uiTextGitExtras.ts` | 132 |
@@ -559,7 +560,7 @@
 | `src/i18n/uiTextGitLines.ts` | 27 |
 | `src/i18n/uiTextGitLocal.ts` | 81 |
 | `src/i18n/uiTextHabits.ts` | 234 |
-| `src/i18n/uiTextHelp.ts` | 135 |
+| `src/i18n/uiTextHelp.ts` | 153 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
@@ -722,6 +723,7 @@
 | `scripts/tests/error-loop.test.cjs` | 46 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
 | `scripts/tests/ext-api-tuning.test.cjs` | 342 |
+| `scripts/tests/ext-health-summary.test.cjs` | 31 |
 | `scripts/tests/ext-sandbox-host.test.cjs` | 278 |
 | `scripts/tests/ext-sandbox.test.cjs` | 148 |
 | `scripts/tests/ext-search-modes.test.cjs` | 95 |
@@ -868,6 +870,7 @@
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
 | `scripts/tests/terminal-osc.test.cjs` | 361 |
 | `scripts/tests/terminal-wrap-split.test.cjs` | 61 |
+| `scripts/tests/test-announce.test.cjs` | 39 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 132 |
 | `scripts/tests/textbuffer.test.cjs` | 154 |
@@ -943,7 +946,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1704 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1705 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 149 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

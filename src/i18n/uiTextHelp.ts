@@ -128,6 +128,24 @@ export const HELP_TEXT = {
   anNoTab: {
     tr: "Açık sekme kalmadı", en: "No open tabs", de: "Keine offenen Tabs", ru: "Открытых вкладок нет", ar: "لا توجد علامات مفتوحة", es: "No quedan pestañas abiertas", fr: "Aucun onglet ouvert", az: "Açıq tab qalmadı",
   },
+  anTestStart: {
+    tr: "Testler başladı: {name}", en: "Tests started: {name}", de: "Tests gestartet: {name}", ru: "Тесты запущены: {name}", ar: "بدأت الاختبارات: {name}", es: "Pruebas iniciadas: {name}", fr: "Tests lancés : {name}", az: "Testlər başladı: {name}",
+  },
+  anTestPass: {
+    tr: "Testler geçti: {n} test", en: "Tests passed: {n} tests", de: "Tests bestanden: {n} Tests", ru: "Тесты пройдены: {n}", ar: "نجحت الاختبارات: {n} اختبار", es: "Pruebas superadas: {n}", fr: "Tests réussis : {n}", az: "Testlər keçdi: {n} test",
+  },
+  anTestPassNoCount: {
+    tr: "Testler geçti.", en: "Tests passed.", de: "Tests bestanden.", ru: "Тесты пройдены.", ar: "نجحت الاختبارات.", es: "Pruebas superadas.", fr: "Tests réussis.", az: "Testlər keçdi.",
+  },
+  anTestFail: {
+    tr: "Testler başarısız: {f} / {n} test kırıldı", en: "Tests failed: {f} of {n} failed", de: "Tests fehlgeschlagen: {f} von {n}", ru: "Тесты не пройдены: {f} из {n}", ar: "فشلت الاختبارات: {f} من {n}", es: "Pruebas fallidas: {f} de {n}", fr: "Tests en échec : {f} sur {n}", az: "Testlər uğursuz: {f} / {n}",
+  },
+  anTestCrashed: {
+    tr: "Test çalıştırıcı hatayla bitti (kod {c}).", en: "The test runner exited with an error (code {c}).", de: "Der Testlauf endete mit einem Fehler (Code {c}).", ru: "Запуск тестов завершился ошибкой (код {c}).", ar: "انتهى مشغّل الاختبارات بخطأ (الرمز {c}).", es: "El ejecutor de pruebas terminó con un error (código {c}).", fr: "L’exécuteur de tests s’est terminé avec une erreur (code {c}).", az: "Test icraçısı xəta ilə bitdi (kod {c}).",
+  },
+  anTestCancelled: {
+    tr: "Test çalıştırma durduruldu.", en: "Test run stopped.", de: "Testlauf gestoppt.", ru: "Запуск тестов остановлен.", ar: "تم إيقاف تشغيل الاختبارات.", es: "Ejecución de pruebas detenida.", fr: "Exécution des tests arrêtée.", az: "Test icrası dayandırıldı.",
+  },
 } satisfies Record<string, Dict>;
 
 export type HelpTextKey = keyof typeof HELP_TEXT;

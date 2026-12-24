@@ -23,6 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-180108-eklenti-saglik-ozeti-f4ca|improve · Eklenti durumu]] → [[extensions]]
+- [[20261224-175927-test-duyurulari-634f|improve · Test sonucu duyurusu]] → [[docs/brain/actions/shortcuts|shortcuts]] · [[testing]]
 - [[20261224-175259-eklenti-arama-kipleri-febf|feat · Eklenti araması]] → [[extensions]] · [[search-palette]]
 - [[20261224-174639-kaydirma-esitleme-c420|feat · Kaydırmayı eşitle]] → [[motion]] · [[git-github]]
 - [[20261224-173724-calisma-agaclari-8395|feat · Çalışma ağaçları (git worktree)]] → [[git-github]] · [[terminal]]

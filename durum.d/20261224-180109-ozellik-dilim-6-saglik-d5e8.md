@@ -1,0 +1,1 @@
+- 24.12.2026: 6. iş yükü dilim 6: eklenti durumuna çalışma süresi/reddedilen çağrı/izin özeti (F29); F30 zaten vardı. Açık: yok. <!-- alan: extensions -->

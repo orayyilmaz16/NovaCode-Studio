@@ -156,6 +156,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 24.12.2026: 6. iş yükü dilim 6: eklenti durumuna çalışma süresi/reddedilen çağrı/izin özeti (F29); F30 zaten vardı. Açık: yok. <!-- alan: extensions -->
+- 24.12.2026: 6. iş yükü dilim 6: test koşusu ekran okuyucu duyuruları (F33). Açık: yok. <!-- alan: ui-design -->
 - 24.12.2026: F37 (Yenilikler 'denemek için tıkla') tasarım bekliyor: notlardaki bağlantılar yalnız https açar; uygulama içi eylem için izinli eylem kimliği kaydı gerekir. Açık: F37 için izinli eylem kimliği kaydı tasarımı. <!-- alan: brain-maintenance -->
 - 24.12.2026: 6. iş yükü dilim 5: eklenti workspace.search regex/büyük-küçük harf/tam kelime/dosya adı kipleri (F27); yeni izin yok. Açık: yok. <!-- alan: extensions -->
 - 24.12.2026: 6. iş yükü dilim 5: bölünmüş editörde kaydırma eşitleme (F5). Açık: yok. <!-- alan: editor-tools -->
@@ -164,6 +166,4 @@ Kurallar:
 - 24.12.2026: 6. iş yükü dilim 2: diyagram SVG/PNG dışa aktarma (F26) eklenti şablon türleri hello/active-file/search (F28) ve seçimi snippet'e dönüştür (F4). Açık: yok. <!-- alan: extensions -->
 - 24.12.2026: 6. iş yükü dilim 1: commit mesajı ipuçları (F9) ve sohbet dışa aktarmada sır maskeleme (F16 eksiği). Listedeki bazı maddeler zaten vardı (sohbet dışa aktarma, zen, SQLite geçmişi, Başlarken); yalnız gerçek boşluklar yapılır. Açık: yok. <!-- alan: git-github -->
 - 24.12.2026: 6. toplu iş yükü (YENİ ÖZELLİKLER) listelendi: docs/brain/details/is-yuku-6-tur.md (37 madde: editör, git/işbirliği, yapay zekâ, terminal, görüntüleyici, eklenti, kişiselleştirme, başlangıç; hızlı kazanımlar ilk). Açık: 6. iş yükü özellikleri sırayla alınacak, kurucu kararı bekleyenler listenin sonunda. <!-- alan: brain-maintenance -->
-- 24.12.2026: Açılış geçmişi (perf-history.json, son 30, yerel ms) + perf:report + NOVA_PERF require/kaynak izleme; dev açılışında Tailwind taraması src'ye sınırlandı (−%12). Not: paketli uygulamada geçmiş birkaç gün birikince p95 incelenmeli; dev'de Vite ilk dönüştürme dalgası (style.css ≈1,9 sn) hâlâ en yavaş kaynak. Açık: yok. <!-- alan: performance -->
-- 24.12.2026: Git geçmişi: arama/süzgeç (git:log opts), 300+ sanallaştırma (HISTORY_MAX 20.000), iki sürüm farkı (diffFile ref2), stash paneli + stashRename, bisect rehberi (git:bisect*). Gerçek Electron'da E2E_ONLY=git2 ile denendi. Açık: 10.000+ gerçek depoda ölçüm yok; bisect listesi yalnız yüklü ilk 300 commit'i seçtirir. <!-- alan: git-github -->
 <!-- durum:end -->

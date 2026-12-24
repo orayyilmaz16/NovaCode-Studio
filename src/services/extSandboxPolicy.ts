@@ -302,6 +302,20 @@ export function slowNoticeAllowed(name: string, ignored: readonly string[], memB
   return memBytes !== null && memBytes >= limits.warnBytes;
 }
 
+// ---- Sağlık özeti (durum komutu): çalışma süresi biçimi ve izin özeti. Saf; dile bağlı birim yok (m:ss / h:mm:ss). ----
+/** 45 sn → "0:45", 725 sn → "12:05", 7509 sn → "2:05:09"; negatif/NaN → "0:00". */
+export function formatUptime(ms: number): string {
+  const s = Number.isFinite(ms) && ms > 0 ? Math.floor(ms / 1000) : 0;
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  const two = (n: number) => String(n).padStart(2, '0');
+  return h > 0 ? `${h}:${two(m)}:${two(sec)}` : `${m}:${two(sec)}`;
+}
+/** İzin listesi → kısa metin ("workspace.read, workspace.search"); boşsa none. Yalnız bilinen izin kimlikleri gösterilir. */
+export function permSummary(perms: readonly string[], none: string): string {
+  const known = perms.filter((p) => (EXT_PERMISSIONS as readonly string[]).includes(p));
+  return known.length ? known.join(', ') : none;
+}
+
 // ---- workspace.search: argüman + sonuç doğrulama ----
 /** İsteğe bağlı arama seçenekleri (2. argüman): yalnız bu dört mantıksal alan. `files` = yalnız dosya adı/yol araması (içerik okunmaz). */
 export interface ExtSearchOpts { regex?: boolean; caseSensitive?: boolean; wholeWord?: boolean; files?: boolean }

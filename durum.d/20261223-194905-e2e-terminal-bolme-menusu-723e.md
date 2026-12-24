@@ -1,1 +1,0 @@
-- 23.12.2026: e2e-live terminal bölme senaryosu yeni menüye uyarlandı (Terminali böl → Yan yana böl / Bölmeyi kaldır). Açık: yok <!-- alan: qa-automation -->
