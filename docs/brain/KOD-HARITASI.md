@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-409 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+411 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -42,7 +42,7 @@ type: harita
 | `electron/dev/notebook-kernel.cjs` | [[notebook]] | `notebook.test.cjs`, `viewers.test.cjs` |
 | `electron/git/` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs`, `git-compare.test.cjs`, `commit-type.test.cjs`, `git-scope.test.cjs`, `git-lines.test.cjs`, `git-local-ui.test.cjs` |
 | `electron/mcp/` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
-| `electron/remote/` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
+| `electron/remote/` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `electron/security/` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `electron/terminal/` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`, `workflow-tools.test.cjs`, `terminal-blocks.test.cjs`, `terminal-layout.test.cjs` |
 | `electron/workspace/ext-sandbox.cjs` | [[extensions]] · [[security-kvkk]] | `extensions.test.cjs`, `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
@@ -57,7 +57,7 @@ type: harita
 | `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs` |
 | `electron/workspace/templates.cjs` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
 | `electron/workspace/textbuffer.cjs` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
-| `electron/workspace/wsl.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
+| `electron/workspace/wsl.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `electron/workspace/zip.cjs` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
 | `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
 | `scripts/auto-commit-lib.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
@@ -72,6 +72,7 @@ type: harita
 | `scripts/e2e-live.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `scripts/egress-scan.mjs` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `scripts/error-loop.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs` |
+| `scripts/fake-ssh-server.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `scripts/not-dogrula.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/obsidian-live.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/pre-push.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
@@ -80,8 +81,8 @@ type: harita
 | `scripts/release.mjs` | [[release]] · [[versioning]] | `release.test.cjs`, `release-beta.test.cjs`, `changelog-fragments.test.cjs` |
 | `scripts/render-bench.mjs` | [[performance]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `scripts/run-tests.mjs` | [[testing]] | `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs` |
-| `scripts/ssh-live.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
-| `scripts/ssh-testserver.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
+| `scripts/ssh-live.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
+| `scripts/ssh-testserver.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `scripts/sync-main.mjs` | [[merge-conflicts]] | `sync-main.test.cjs` |
 | `scripts/triage.mjs` | [[qa-automation]] | `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `scripts/vault-hook.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
@@ -149,7 +150,7 @@ type: harita
 | `src/components/GitPrimaryButton.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs`, `git-compare.test.cjs`, `commit-type.test.cjs`, `git-scope.test.cjs`, `git-lines.test.cjs`, `git-local-ui.test.cjs` |
 | `src/components/HelpLayer.tsx` | [[docs/brain/actions/shortcuts|shortcuts]] · [[ui-design]] | `help-a11y.test.cjs`, `keybindings.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/HoverTip.tsx` | [[lsp]] | `lsp.test.cjs` |
-| `src/components/ImageView.tsx` | [[data-viewers]] | `viewers.test.cjs` |
+| `src/components/ImageView.tsx` | [[data-viewers]] · [[remote-ssh]] | `viewers.test.cjs`, `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `src/components/JsonTreeView.tsx` | [[data-viewers]] | `viewers.test.cjs` |
 | `src/components/KeybindingsEditor.tsx` | [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/LandingPage.tsx` | [[smart-welcome]] | `smart-welcome.test.cjs`, `help-a11y.test.cjs` |
@@ -183,15 +184,15 @@ type: harita
 | `src/components/PromptParamForm.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs` |
 | `src/components/PtyView.tsx` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`, `workflow-tools.test.cjs`, `terminal-blocks.test.cjs`, `terminal-layout.test.cjs` |
 | `src/components/RailSection.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
-| `src/components/RemoteDialog.tsx` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
-| `src/components/RemoteMenu.tsx` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
-| `src/components/RemoteReconnect.tsx` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
+| `src/components/RemoteDialog.tsx` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
+| `src/components/RemoteMenu.tsx` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
+| `src/components/RemoteReconnect.tsx` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `src/components/ResizableBody.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/ResizeHandle.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/SaveAsTemplate.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs` |
 | `src/components/SearchPanel.tsx` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs` |
 | `src/components/SettingsPage.tsx` | [[collab-invite]] · [[settings]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs` |
-| `src/components/SftpTransfers.tsx` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
+| `src/components/SftpTransfers.tsx` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `src/components/ShortcutSheet.tsx` | [[docs/brain/actions/shortcuts|shortcuts]] | `help-a11y.test.cjs`, `keybindings.test.cjs` |
 | `src/components/SidebarSection.tsx` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
 | `src/components/SmartWelcome.tsx` | [[smart-welcome]] | `smart-welcome.test.cjs`, `help-a11y.test.cjs` |
@@ -212,7 +213,7 @@ type: harita
 | `src/components/TokenGuideBody.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/TrustDialog.tsx` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `src/components/TunnelDialog.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
-| `src/components/TunnelHost.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
+| `src/components/TunnelHost.tsx` | [[remote-ssh]] · [[ui-design]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/UpdateDialog.tsx` | [[updates]] | `update.test.cjs`, `whats-new.test.cjs` |
 | `src/components/WhatsNew.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/WindowControls.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
@@ -230,7 +231,8 @@ type: harita
 | `src/i18n/uiTextHelp.ts` | [[docs/brain/actions/shortcuts|shortcuts]] | `help-a11y.test.cjs`, `keybindings.test.cjs` |
 | `src/i18n/uiTextOpenItems.ts` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`, `workflow-tools.test.cjs`, `terminal-blocks.test.cjs`, `terminal-layout.test.cjs` |
 | `src/i18n/uiTextPrivacy.ts` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
-| `src/i18n/uiTextRemoteIo.ts` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
+| `src/i18n/uiTextRemoteIo.ts` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
+| `src/i18n/uiTextRemoteXfer.ts` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `src/i18n/uiTextTemplates.ts` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
 | `src/i18n/uiTextTerm.ts` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`, `workflow-tools.test.cjs`, `terminal-blocks.test.cjs`, `terminal-layout.test.cjs` |
 | `src/i18n/uiTextViewers.ts` | [[data-viewers]] | `viewers.test.cjs` |
@@ -358,12 +360,12 @@ type: harita
 | `src/services/settingsModified.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs` |
 | `src/services/settingsNav.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs` |
 | `src/services/settingsSearch.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs` |
-| `src/services/sftpTransfer.ts` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
+| `src/services/sftpTransfer.ts` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `src/services/shortcutHandler.ts` | [[performance]] · [[docs/brain/actions/shortcuts|shortcuts]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`, `help-a11y.test.cjs`, `keybindings.test.cjs` |
 | `src/services/shortcutSheet.ts` | [[docs/brain/actions/shortcuts|shortcuts]] | `help-a11y.test.cjs`, `keybindings.test.cjs` |
 | `src/services/snippetsIo.ts` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `src/services/splitLayout.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
-| `src/services/sshReconnect.ts` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs` |
+| `src/services/sshReconnect.ts` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `src/services/tabMenu.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
 | `src/services/tabSets.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
 | `src/services/tasks.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
@@ -589,11 +591,13 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `snippets.test.cjs` | [[text-buffer]] |
 | `source-control.test.cjs` | [[source-control]] |
 | `sqlite-viewer.test.cjs` | [[sqlite-viewer]] |
+| `ssh-flow.test.cjs` | [[remote-ssh]] |
 | `ssh-reconnect.test.cjs` | [[remote-ssh]] |
 | `ssh-search.test.cjs` | [[remote-ssh]] |
 | `ssh-sftp.test.cjs` | [[remote-ssh]] |
 | `ssh-transfer.test.cjs` | [[remote-ssh]] |
 | `ssh-tunnel.test.cjs` | [[remote-ssh]] |
+| `ssh-xfer-ui.test.cjs` | [[remote-ssh]] |
 | `ssh.test.cjs` | [[remote-ssh]] |
 | `stored-number.test.cjs` | [[ui-design]] |
 | `sync-main.test.cjs` | [[merge-conflicts]] |

@@ -27,6 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261224-060525-uzak-klasor-surdur-gorsel-3fdc|24.12.2026 · uzak-klasor-surdur-gorsel]]: gerçek OpenSSH (Docker) ile E2E_ONLY=ssh koşusu, gerçek diyalogla klasör yükleme/indirme ve gerçek sürükle-bırak elle denenmedi → [[remote-ssh]]
 - [[20261223-191454-uzak-goruntuleyiciler-4442|23.12.2026 · uzak-goruntuleyiciler]]: gerçek Electron ve gerçek SSH sunucusunda elle denenmedi (diyaloglar, pano, kopma/yeniden bağlanma); uzak görsel açma ayrı iş. → [[remote-ssh]]
 - [[20261223-191231-eklenti-izleme-saglik-ssh-e2e-1651|23.12.2026 · eklenti-izleme-saglik-ssh-e2e]]: SSH anahtar-dosyası girişi ve SSH arama kutuları gerçek Electron arayüzünde sürülmedi (yalnız IPC düzeyinde); bellek/CPU eşikleri deneysel. → [[extensions]]
 - [[20261223-191129-ai-ayar-onizleme-ikinci-tur-e8ee|23.12.2026 · ai-ayar-onizleme-ikinci-tur]]: gerçek Electron'da elle denenmedi (CSS Özel Vurgu boyaması, Ctrl+F odağı, dosya yazma ve üzerine yazma onayı, tema dosya seçici, Monaco canlı tema yenileme, çift yönlü kaydırma akıcılığı). → [[docs/brain/actions/ai-assistant|ai-assistant]]

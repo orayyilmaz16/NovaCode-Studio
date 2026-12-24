@@ -184,7 +184,7 @@ export function App() {
   useEffect(() => window.electronAPI?.ssh?.onEvent((ev) => {
     const r = remoteRef.current;
     if (ev.type !== 'disconnected' || !r || r.hostId !== ev.id) return;
-    if (ev.reason !== 'closed') { addLog('warn', t('rmLost').replace('{h}', r.name)); window.dispatchEvent(new CustomEvent('nova:ssh-lost', { detail: { hostId: r.hostId, name: r.name, root: rootPathRef.current, reason: ev.reason } })); } // kullanıcı kapattıysa uyarı yok; koptuysa RemoteReconnect yeniden bağlanır
+    if (ev.reason !== 'closed') { addLog('warn', t('rmLost').replace('{h}', r.name)); window.dispatchEvent(new CustomEvent('nova:ssh-lost', { detail: { hostId: r.hostId, name: r.name, root: rootPathRef.current, reason: ev.reason, shells: ev.shells } })); } // kullanıcı kapattıysa uyarı yok; koptuysa RemoteReconnect yeniden bağlanır
     setRemoteHost(null); // bağlantı gidince uzak ağaç anlamsızdır: klasörsüz duruma dön (kaydedilmemiş sekmeler kalır)
     rootPathRef.current = null;
     treeSeq.current++;

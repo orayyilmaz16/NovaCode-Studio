@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **268** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **272** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -93,7 +93,7 @@
 		{
 			"id": "ipc-6",
 			"type": "text",
-			"text": "## electron/remote (19 kanal)\n\nÖnekler: `ssh` 19\n\nİzleyen aksiyonlar: [[remote-ssh]]",
+			"text": "## electron/remote (23 kanal)\n\nÖnekler: `ssh` 23\n\nİzleyen aksiyonlar: [[remote-ssh]]",
 			"x": 660,
 			"y": 1248,
 			"width": 420,

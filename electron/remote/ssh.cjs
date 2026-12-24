@@ -30,6 +30,8 @@ const HOSTKEY_ANSWER_MS = 90000;
 const MAX_OPEN_BYTES = 5 * 1024 * 1024;
 const MAX_OPEN_BYTES_HARD = 64 * 1024 * 1024;
 const MAX_WRITE_BYTES = 64 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 16 * 1024 * 1024; // uzak görsel görüntüleme üst sınırı (yerel görüntüleyiciyle aynı)
+const IMAGE_MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', ico: 'image/x-icon', bmp: 'image/bmp' };
 const TREE_DEPTH = 3;       // uzak ağda gecikme var: yerel taramadan sığ
 const TREE_BUDGET = 1500;
 const TREE_CONCURRENCY = 6;
@@ -283,6 +285,20 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       const hasBom = buf.length >= 3 && buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF;
       if (hasBom) bom.add(p); else bom.delete(p);
       return buf.toString('utf8', hasBom ? 3 : 0);
+    },
+    // Görsel görüntüleyici için uzak görsel -> data URL (YALNIZ bellekte, diske geçici dosya yazılmaz). İzinli görsel uzantıları, en çok 16 MB; yol authorize ile etkin klasörde sınanır.
+    // SVG yalnız <img> ile gösterilir (görüntüleyici); burada içerik değerlendirilmez, ham bayt olarak taşınır.
+    async readDataUrl(p) {
+      try {
+        const mime = IMAGE_MIME[path.posix.extname(String(p)).slice(1).toLowerCase()];
+        if (!mime) return { success: false, error: 'type' };
+        const { c, path: rp } = await authorize(p);
+        const st = await call(c.sftp, 'stat', rp);
+        if ((st.mode & S_IFMT) !== S_IFREG || st.size > MAX_IMAGE_BYTES) return { success: false, error: 'size' };
+        const buf = await call(c.sftp, 'readFile', rp);
+        if (buf.length > MAX_IMAGE_BYTES) return { success: false, error: 'size' };
+        return { success: true, dataUrl: `data:${mime};base64,${buf.toString('base64')}` };
+      } catch (e) { return { success: false, error: e && e.sshCode === 'outside' ? 'outside' : 'read' }; }
     },
     async writeFile(p, content) {
       try {
@@ -662,7 +678,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     // SFTP aktarımı: yerel yol YALNIZ ana sürecin diyaloğundan gelir; uzak yollar authorize + realpath ile etkin klasörde sınanır (ayrıntı: remote-ssh.md)
     ipcMain.handle('ssh:transferUpload', guarded((destDir) => uploadFiles(destDir, false)));
     ipcMain.handle('ssh:transferUploadFolder', guarded((destDir) => uploadFiles(destDir, true)));
-    ipcMain.handle('ssh:transferDrop', guarded((destDir, paths) => dropUpload(destDir, paths)));
+    ipcMain.handle('ssh:transferDrop', guarded((destDir, paths) => (Array.isArray(paths) ? dropUpload(destDir, paths) : { success: false, error: 'bad-path' })));
     ipcMain.handle('ssh:transferDownloadFolder', guarded((remote) => downloadFolder(remote)));
     ipcMain.handle('ssh:transferResume', guarded((id) => resumeTransfer(id)));
     ipcMain.handle('ssh:transferDownload', guarded((remote) => downloadFile(remote)));

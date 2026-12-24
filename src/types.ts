@@ -38,10 +38,10 @@ export type SshHostInput = Partial<Pick<SshHost, 'id' | 'port' | 'root'>> & Pick
 export type SshEvent =
   | { type: 'hostkey'; reqId: string; host: string; port: number; fingerprint: string }
   | { type: 'hostkey-changed'; host: string; port: number; fingerprint: string; expected: string }
-  | { type: 'disconnected'; id: string; reason: string }
+  | { type: 'disconnected'; id: string; reason: string; /** Kopmadan önce açık uzak terminal oturumu sayısı */ shells?: number }
   | ({ type: 'transfer' } & SshTransfer);
 /** SFTP aktarım kaydı: yalnız ad, bayt sayıları, durum ve hata KODU (yerel yol renderer'a gitmez). */
-export interface SshTransfer { id: string; dir: 'up' | 'down'; name: string; done: number; total: number; state: 'running' | 'done' | 'error' | 'cancelled'; error?: string }
+export interface SshTransfer { id: string; dir: 'up' | 'down'; name: string; done: number; total: number; state: 'running' | 'done' | 'error' | 'cancelled' | 'interrupted'; error?: string; /** Kopan aktarım kaldığı yerden sürdürülebilir */ resumable?: boolean; /** Klasör aktarımı: biten/toplam dosya ve atlanan (bağ, özel, gizli, geçersiz ad) sayısı */ folder?: boolean; files?: number; filesTotal?: number; skipped?: number }
 
 export interface ReadFileFailure {
   success: false;
@@ -664,6 +664,11 @@ export interface ElectronBridge {
     tunnelClose: (id: string) => Promise<{ success: boolean }>;
     transferUpload: (destDir: string) => Promise<{ success: boolean; error?: string; started?: string[]; skipped?: { name: string; error: string }[] }>;
     transferDownload: (remote: string) => Promise<{ success: boolean; error?: string; id?: string }>;
+    transferUploadFolder: (destDir: string) => Promise<{ success: boolean; error?: string; started?: string[]; skipped?: { name: string; error: string }[] }>;
+    transferDownloadFolder: (remote: string) => Promise<{ success: boolean; error?: string; id?: string; skipped?: { links: number; special: number; secret: number; name: number } }>;
+    transferResume: (id: string) => Promise<{ success: boolean; error?: string; id?: string; offset?: number }>;
+    /** Sürükle-bırak: `files` bırakılan File nesneleridir; yollar preload'da çıkarılır. */
+    transferDrop: (destDir: string, files: FileList | File[]) => Promise<{ success: boolean; error?: string; started?: string[]; skipped?: { name: string; error: string }[] }>;
     transferCancel: (id: string) => Promise<{ success: boolean }>;
     transferList: () => Promise<{ success: boolean; items?: SshTransfer[] }>;
     onEvent: (cb: (ev: SshEvent) => void) => () => void;

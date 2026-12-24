@@ -23,6 +23,11 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-060512-ssh-baglanti-penceresi-1c90|fix · Uzak bağlantı pencereleri düzeltildi]] → [[remote-ssh]]
+- [[20261224-060511-ssh-uzak-gorsel-fc34|feat · Uzak görseller açılır]] → [[data-viewers]] · [[remote-ssh]]
+- [[20261224-060511-ssh-ag-donusu-terminal-e919|improve · Ağ dönünce hemen yeniden bağlanma]] → [[terminal]] · [[remote-ssh]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
+- [[20261224-060510-sftp-aktarim-surdur-10d3|feat · Kesilen aktarımı sürdürme]]
+- [[20261224-060509-sftp-klasor-aktarimi-8bc1|feat · SFTP klasör aktarımı ve sürükle-bırak]] → [[remote-ssh]] · [[explorer]]
 - [[20261223-192933-git-head-karsilastir-8096|feat · Git HEAD ile karşılaştır]] → [[explorer]] · [[git-github]] · [[versioning]]
 - [[20261223-192932-git-gecmis-sayfalama-abad|feat · Geçmişte daha fazla commit]] → [[source-control]] · [[merge-conflicts]] · [[git-github]]
 - [[20261223-192931-git-satir-sahneleme-5c34|feat · Satır satır sahneleme]] → [[source-control]] · [[testing]] · [[git-github]]

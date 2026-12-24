@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **203** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **205** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -363,7 +363,7 @@
 		{
 			"id": "t-remote-ssh",
 			"type": "text",
-			"text": "## remote-ssh (6 test)\n\n[[remote-ssh]]\n\n`ssh-search` · `ssh` · `ssh-sftp` · `ssh-tunnel` · `ssh-transfer` · `ssh-reconnect`",
+			"text": "## remote-ssh (8 test)\n\n[[remote-ssh]]\n\n`ssh-search` · `ssh` · `ssh-sftp` · `ssh-tunnel` · `ssh-transfer` · `ssh-reconnect` · +2",
 			"x": 1040,
 			"y": 2728,
 			"width": 440,

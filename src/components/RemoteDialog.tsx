@@ -104,7 +104,7 @@ export const RemoteDialog: React.FC<Props> = ({ onClose, onOpened }) => {
   };
 
   const start = (h: SshHost) => {
-    if (h.connected) void browse(h, h.root || h.lastRoot || undefined);
+    if (h.connected) { setSel(h); void browse(h, h.root || h.lastRoot || undefined); } // bağlı sunucuda da seçili olmalı: klasör görünümü ve "Bu klasörü aç" sel'e bağlı
     else if (h.auth === 'agent') void connect(h, '');
     else { setSel(h); setSecret(''); setErr(null); setView('secret'); }
   };

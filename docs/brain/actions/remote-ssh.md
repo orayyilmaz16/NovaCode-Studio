@@ -3,8 +3,8 @@ action: remote-ssh
 purpose: Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya bağlan, uzak klasörü Gezgin'de aç/düzenle/kaydet (SFTP), uzak terminal
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, terminal, explorer, performance, testing]
 writes: [CHANGELOG, DECISIONS, security-kvkk, testing, AGENT]
-watches: [scripts/ssh-live.cjs, electron/remote/, electron/workspace/wsl.cjs, src/components/RemoteDialog.tsx, src/components/RemoteMenu.tsx, src/components/SftpTransfers.tsx, src/components/RemoteReconnect.tsx, src/services/sftpTransfer.ts, src/services/sshReconnect.ts, src/i18n/uiTextRemoteIo.ts, scripts/ssh-testserver.cjs]
-enforcedBy: [scripts/tests/ssh-search.test.cjs, scripts/tests/ssh.test.cjs, scripts/tests/ssh-sftp.test.cjs, scripts/tests/ssh-tunnel.test.cjs, scripts/tests/ssh-transfer.test.cjs, scripts/tests/ssh-reconnect.test.cjs]
+watches: [scripts/ssh-live.cjs, electron/remote/, electron/workspace/wsl.cjs, src/components/RemoteDialog.tsx, src/components/RemoteMenu.tsx, src/components/SftpTransfers.tsx, src/components/RemoteReconnect.tsx, src/services/sftpTransfer.ts, src/services/sshReconnect.ts, src/i18n/uiTextRemoteIo.ts, src/i18n/uiTextRemoteXfer.ts, src/components/ImageView.tsx, src/components/TunnelHost.tsx, scripts/ssh-testserver.cjs, scripts/fake-ssh-server.cjs]
+enforcedBy: [scripts/tests/ssh-search.test.cjs, scripts/tests/ssh.test.cjs, scripts/tests/ssh-sftp.test.cjs, scripts/tests/ssh-tunnel.test.cjs, scripts/tests/ssh-transfer.test.cjs, scripts/tests/ssh-reconnect.test.cjs, scripts/tests/ssh-flow.test.cjs, scripts/tests/ssh-xfer-ui.test.cjs]
 triggers: ["ssh", "uzak", "remote", "sftp", "sunucuya bağlan", "uzak klasör"]
 type: aksiyon
 ---
@@ -92,6 +92,9 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **Denenmeyen (bilinen sınır):** anahtar dosyası girişi yerel dosya diyaloğu ister: gerçek Electron'da değil, `ssh-live.cjs`'te diyalog taklidiyle sınanır. SSH arama arayüzü (kapsam kutuları) gerçek fareyle sürülmedi: IPC düzeyinde sınandı (yerel kapsam arayüzü `newui` senaryosunda sürülür). Uzak terminal/tünel e2e'si yok.
 - Çalıştırma: `npm run ssh:live` (modül düzeyi), `E2E_ONLY=ssh` (gerçek Electron).
 
+## Klasör aktarımı, sürdürme, ağ dönüşü, uzak görsel (24.12.2026)
+SFTP klasör yükle/indir (kota, bağ/gizli dosya atlama), sürükle-bırak (yerel onay penceresi), kesilen aktarımı sürdürme (boyut + önek sha256 + parmak izi), `online` olayında hemen yeniden bağlanma + terminal yeniden açma teklifi, uzak görsel (16 MB, bellekte, SVG yalnız `<img>`), CI akış testi ve gerçek Electron e2e: ayrıntı ve güvenlik kuralları [[details/remote-ssh-ozellikler|remote-ssh-ozellikler]] içinde.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -99,12 +102,12 @@ Konum menüsü ve Uzak menüsündeki "Tünel" satırı `nova:tunnel` olayıyla `
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[security-kvkk]] · [[testing]] · [[AGENT]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Ayrıntı notları:** [[remote-ssh-ozellikler]]
-- **Denetleyen testler:** `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`
-- **İzlediği kod:** `scripts/ssh-live.cjs`, `electron/remote/`, `electron/workspace/wsl.cjs`, `src/components/RemoteDialog.tsx`, `src/components/RemoteMenu.tsx`, `src/components/SftpTransfers.tsx`, `src/components/RemoteReconnect.tsx`, `src/services/sftpTransfer.ts`, `src/services/sshReconnect.ts`, `src/i18n/uiTextRemoteIo.ts`, `scripts/ssh-testserver.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[i18n]] (kod ×1)
-- **Açık işler:** [[20261223-191454-uzak-goruntuleyiciler-4442|23.12.2026 · uzak-goruntuleyiciler]]: gerçek Electron ve gerçek SSH sunucusunda elle denenmedi (diyaloglar, pano, kopma/yeniden…
+- **Denetleyen testler:** `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs`
+- **İzlediği kod:** `scripts/ssh-live.cjs`, `electron/remote/`, `electron/workspace/wsl.cjs`, `src/components/RemoteDialog.tsx`, `src/components/RemoteMenu.tsx`, `src/components/SftpTransfers.tsx`, `src/components/RemoteReconnect.tsx`, `src/services/sftpTransfer.ts`, `src/services/sshReconnect.ts`, `src/i18n/uiTextRemoteIo.ts`, `src/i18n/uiTextRemoteXfer.ts`, `src/components/ImageView.tsx`, `src/components/TunnelHost.tsx`, `scripts/ssh-testserver.cjs`, `scripts/fake-ssh-server.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[i18n]] (kod ×2) · [[data-viewers]] (kod ×1) · [[ui-design]] (kod ×1)
+- **Açık işler:** [[20261224-060525-uzak-klasor-surdur-gorsel-3fdc|24.12.2026 · uzak-klasor-surdur-gorsel]]: gerçek OpenSSH (Docker) ile E2E_ONLY=ssh koşusu, gerçek diyalogla klasör yükleme/indirme … · [[20261223-191454-uzak-goruntuleyiciler-4442|23.12.2026 · uzak-goruntuleyiciler]]: gerçek Electron ve gerçek SSH sunucusunda elle denenmedi (diyaloglar, pano, kopma/yeniden…
 - **Son devir notları:** [[20261223-111410-uzak-kopya-ozellikler-16d0|23.12.2026 · uzak-kopya-ozellikler]]
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[karar-2026-12#08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)|08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kur…]] · [[karar-2026-11#23.11.2026 (uzak çalışma alanı)|23.11.2026 (uzak çalışma alanı)]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Uzak çalışma SFTP klasör aktarımı, kesileni sürdürme, ağ dönüşü, uzak görsel, sahte sunucu CI testi (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Uzak çalışma: SFTP klasör aktarımı, kesile…]] · [[DECISIONS#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[karar-2026-12#08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)|08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kur…]] · [[karar-2026-11#23.11.2026 (uzak çalışma alanı)|23.11.2026 (uzak çalışma alanı)]]
 - **Son sürümler (tahmini):** [[v1.33.1]] · [[v1.31.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

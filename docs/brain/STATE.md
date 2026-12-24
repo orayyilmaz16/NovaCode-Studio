@@ -74,7 +74,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 519 |
-| `electron-preload.cjs` | 475 |
+| `electron-preload.cjs` | 484 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -111,10 +111,11 @@
 | `electron/mcp/mcp.cjs` | 414 |
 | `electron/mcp/token-pages.cjs` | 18 |
 | `electron/remote/ssh-core.cjs` | 165 |
+| `electron/remote/ssh-folder.cjs` | 212 |
 | `electron/remote/ssh-search.cjs` | 75 |
-| `electron/remote/ssh-transfer.cjs` | 127 |
+| `electron/remote/ssh-transfer.cjs` | 231 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
-| `electron/remote/ssh.cjs` | 596 |
+| `electron/remote/ssh.cjs` | 705 |
 | `electron/security/external-url.cjs` | 23 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
@@ -127,7 +128,7 @@
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/ext-sandbox.cjs` | 450 |
 | `electron/workspace/ext.cjs` | 341 |
-| `electron/workspace/fs-ipc.cjs` | 732 |
+| `electron/workspace/fs-ipc.cjs` | 733 |
 | `electron/workspace/history.cjs` | 171 |
 | `electron/workspace/preview.cjs` | 78 |
 | `electron/workspace/search-glob.cjs` | 87 |
@@ -145,7 +146,7 @@
 |---|---|
 | `src/App.tsx` | 2029 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 930 |
+| `src/types.ts` | 935 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -193,7 +194,7 @@
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 68 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1334 |
+| `src/components/FileTree.tsx` | 1335 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/GettingStarted.tsx` | 63 |
 | `src/components/GitCompare.tsx` | 128 |
@@ -241,13 +242,13 @@
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 323 |
 | `src/components/RemoteMenu.tsx` | 164 |
-| `src/components/RemoteReconnect.tsx` | 167 |
+| `src/components/RemoteReconnect.tsx` | 208 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 73 |
 | `src/components/SearchPanel.tsx` | 701 |
 | `src/components/SettingsPage.tsx` | 1132 |
-| `src/components/SftpTransfers.tsx` | 100 |
+| `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
@@ -397,7 +398,7 @@
 | `src/services/settingsModified.ts` | 21 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
-| `src/services/sftpTransfer.ts` | 32 |
+| `src/services/sftpTransfer.ts` | 43 |
 | `src/services/shortcutHandler.ts` | 98 |
 | `src/services/shortcutSheet.ts` | 73 |
 | `src/services/snippetsIo.ts` | 28 |
@@ -458,7 +459,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 996 |
+| `src/i18n/uiText.ts` | 997 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -488,6 +489,7 @@
 | `src/i18n/uiTextPrivacy.ts` | 65 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextRemoteIo.ts` | 167 |
+| `src/i18n/uiTextRemoteXfer.ts` | 71 |
 | `src/i18n/uiTextScm.ts` | 603 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 84 |
@@ -522,9 +524,10 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 1290 |
+| `scripts/e2e-live.cjs` | 1403 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
+| `scripts/fake-ssh-server.cjs` | 158 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
 | `scripts/ipc-input-report.mjs` | 73 |
@@ -730,11 +733,13 @@
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/source-control.test.cjs` | 44 |
 | `scripts/tests/sqlite-viewer.test.cjs` | 122 |
+| `scripts/tests/ssh-flow.test.cjs` | 253 |
 | `scripts/tests/ssh-reconnect.test.cjs` | 62 |
 | `scripts/tests/ssh-search.test.cjs` | 86 |
 | `scripts/tests/ssh-sftp.test.cjs` | 333 |
 | `scripts/tests/ssh-transfer.test.cjs` | 95 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
+| `scripts/tests/ssh-xfer-ui.test.cjs` | 52 |
 | `scripts/tests/ssh.test.cjs` | 108 |
 | `scripts/tests/stored-number.test.cjs` | 47 |
 | `scripts/tests/sync-main.test.cjs` | 135 |
@@ -805,7 +810,7 @@
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
 | snippets | `snippets:load`, `snippets:read`, `snippets:save` |
 | sql | `sql:exportCsv`, `sql:query`, `sql:tables` |
-| ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent`, `ssh:transferCancel`, `ssh:transferDownload`, `ssh:transferList`, `ssh:transferUpload`, `ssh:tunnelClose`, `ssh:tunnelList`, `ssh:tunnelOpen` |
+| ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent`, `ssh:transferCancel`, `ssh:transferDownload`, `ssh:transferDownloadFolder`, `ssh:transferDrop`, `ssh:transferList`, `ssh:transferResume`, `ssh:transferUpload`, `ssh:transferUploadFolder`, `ssh:tunnelClose`, `ssh:tunnelList`, `ssh:tunnelOpen` |
 | term | `term:input`, `term:start`, `term:stop` |
 | testrun | `testrun:cancel`, `testrun:start` |
 | tpl | `tpl:create`, `tpl:list` |
@@ -1092,7 +1097,7 @@
 | [[obsidian-gorunum-ve-dogrulama]] | `docs/brain/details/obsidian-gorunum-ve-dogrulama.md` | Kasa görünümü ve doğrulama ayrıntıları: tuvaller, Bases, pano, rapor merkezi, sağlık skoru, canlı Obsidian denetimi |
 | [[performance-gecmis]] | `docs/brain/details/performance-gecmis.md` | Performans geçmiş bölümleri (eski tarihli kararlar ve ölçümler) |
 | [[performance-olcumler]] | `docs/brain/details/performance-olcumler.md` | Performans aksiyonunun tarihli ölçüm kayıtları: komut paleti memo denemesi, Monaco ayıklama kararı, ölçüm tekrarı |
-| [[remote-ssh-ozellikler]] | `docs/brain/details/remote-ssh-ozellikler.md` | Uzak çalışma alanı özellik ayrıntıları: uzak klasörde arama (21.12.2026), uzakta kopyala ve özellikler (23.12.2026) |
+| [[remote-ssh-ozellikler]] | `docs/brain/details/remote-ssh-ozellikler.md` | Uzak çalışma alanı özellik ayrıntıları: uzak klasörde arama (21.12.2026), uzakta kopyala ve özellikler (23.12.2026), klasör aktarımı/sürdürme/ağ dönüşü/uzak görsel/CI akış testi (24.12.2026) |
 | [[security-denetim-gecmisi]] | `docs/brain/details/security-denetim-gecmisi.md` | 17.11 denetim düzeltmeleri (iki dalga), bağımlılık override'ları ve Graphify GitHub App süreci |
 | [[security-dis-istekler]] | `docs/brain/details/security-dis-istekler.md` | Kodda geçen dış konakların (hostname) makine okunur izin listesi; yeni dış adres bu listeye yazılmadan CI geçmez |
 | [[security-ipc-kanallari]] | `docs/brain/details/security-ipc-kanallari.md` | Yeni IPC kanallarının güvenlik gerekçeleri (22–23.12.2026): fs:copyItem, fs:statItem, git:blameLine/fileLog/stashFiles, fs:importFiles, fs:zipItems/unzip, sohbet bağlamı gizli dosya koruması |

@@ -2,13 +2,16 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Loader2, PlugZap, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextRemoteIo';
+import '../i18n/uiTextRemoteXfer';
+import { sendTerminalWhenReady } from '../services/terminalBridge';
 import { announce } from '../services/announcer';
 import { afterAttempt, MAX_RECONNECT_ATTEMPTS, reconnectDelay, reconnectMode, remotePathOf, shouldReconnect } from '../services/sshReconnect';
 import type { FileItem, SshEvent } from '../types';
 
 type OpenResult = { rootPath: string; rootName: string; trusted?: boolean; remote?: { hostId: string; name: string }; tree: FileItem[] };
-export type Lost = { hostId: string; name: string; root: string; reason: string };
-type Phase = 'wait' | 'try' | 'ask' | 'failed' | 'changed' | 'newkey';
+export type Lost = { hostId: string; name: string; root: string; reason: string; /** Kopmadan önce açık uzak terminal oturumu sayısı */ shells?: number };
+type Phase = 'wait' | 'try' | 'ask' | 'failed' | 'changed' | 'newkey' | 'term';
+const MAX_REOPEN = 5; // tek tıkla en çok bu kadar terminal yeniden açılır
 
 interface Props {
   /** Yeniden bağlanınca uzak klasörü uygular (App.applyWorkspace). */
@@ -58,7 +61,16 @@ export function RemoteReconnect({ onOpened, onOpenRemote, initial }: Props) {
     return null;
   }, [api, onOpened]);
 
-  const done = useCallback((l: Lost) => { announce(tx('rioReDone', l.name)); stop(); }, [stop]);
+  // Bağlantı döndü. Kopmadan önce açık uzak terminal varsa yeniden açma TEKLİF edilir (kendiliğinden açılmaz; eski oturumların içeriği geri gelmez).
+  const done = useCallback((l: Lost) => {
+    announce(tx('rioReDone', l.name));
+    if ((l.shells ?? 0) > 0) { setPhase('term'); announce(tx('rxfTermOffer', l.name, { n: String(l.shells) })); } else stop();
+  }, [stop]);
+  const reopenTerminals = () => {
+    const n = Math.min(lostRef.current?.shells ?? 0, MAX_REOPEN);
+    stop();
+    void sendTerminalWhenReady({ action: 'tab', tab: 'terminal' }).then(() => { for (let i = 0; i < n; i++) void sendTerminalWhenReady({ action: 'new' }); });
+  };
 
   // Sessiz döngü (ajan yöntemi)
   const loop = useCallback(async (l: Lost, g: number) => {
@@ -80,6 +92,27 @@ export function RemoteReconnect({ onOpened, onOpenRemote, initial }: Props) {
     setPhase('failed');
   }, [tryOnce, done]);
 
+  // Tek seferlik hemen deneme ("şimdi dene" düğmesi ve ağ dönüşü): parmak izi kuralları tryOnce/connect içinde aynen geçerli.
+  const silentRef = useRef(false);
+  const tryNow = useCallback(() => {
+    const l = lostRef.current;
+    if (!l) return;
+    const g = ++gen.current;
+    setPhase('try');
+    void tryOnce(l).catch(() => 'connect-failed').then((c) => {
+      if (g !== gen.current) return;
+      if (c === null) return done(l);
+      // geçici hata: sessiz yöntemde bekleme döngüsüne dön (en çok 6 deneme); ölümcül hata/ask yöntemi: durur
+      if (silentRef.current && afterAttempt(0, c === 'busy' ? undefined : c).kind === 'retry') void loop(l, g); else setPhase('failed');
+    });
+  }, [tryOnce, done, loop]);
+  // Ağ geri gelince (tarayıcı 'online' olayı) beklemeyi atlayıp hemen dene. Yalnız sessiz yöntemde (ajan): parola/anahtar parolası sorulan yöntemde kullanıcıdan gizli bilgi olmadan bağlanılmaz.
+  useEffect(() => {
+    const on = () => { if (silentRef.current && lostRef.current && (phaseRef.current === 'wait' || phaseRef.current === 'failed')) { announce(tx('rxfOnline', lostRef.current.name)); tryNow(); } };
+    window.addEventListener('online', on);
+    return () => window.removeEventListener('online', on);
+  }, [tryNow]);
+
   // App'ten kopma bildirimi
   useEffect(() => {
     const begin = async (d: Lost | undefined) => {
@@ -91,7 +124,8 @@ export function RemoteReconnect({ onOpened, onOpenRemote, initial }: Props) {
       if (g !== gen.current) return;
       const host = st?.hosts.find((x) => x.id === d.hostId);
       if (!host) { setLost(null); return; } // profil silinmiş
-      if (reconnectMode(host.auth) === 'silent') void loop(d, g);
+      silentRef.current = reconnectMode(host.auth) === 'silent';
+      if (silentRef.current) void loop(d, g);
       else setPhase('ask');
     };
     const h = (e: Event) => { void begin((e as CustomEvent<Lost>).detail); };
@@ -131,6 +165,7 @@ export function RemoteReconnect({ onOpened, onOpenRemote, initial }: Props) {
   const msg = phase === 'wait' ? tx('rioReTrying', lost.name, { n: String(attempt + 1), m: String(MAX_RECONNECT_ATTEMPTS), s: String(left) })
     : phase === 'try' ? tx('rioReConnecting', lost.name)
     : phase === 'ask' ? tx('rioReAsk', lost.name)
+    : phase === 'term' ? tx('rxfTermOffer', lost.name, { n: String(lost.shells ?? 0) })
     : phase === 'changed' ? t('rioReChanged')
     : phase === 'newkey' ? t('rioReNewKey')
     : tx('rioReFailed', lost.name);
@@ -159,7 +194,13 @@ export function RemoteReconnect({ onOpened, onOpenRemote, initial }: Props) {
       )}
       {phase === 'wait' && (
         <div className="mt-2 flex items-center gap-2">
-          <button type="button" onClick={() => { if (lostRef.current) { const l = lostRef.current; const g = ++gen.current; setPhase('try'); void tryOnce(l).catch(() => 'connect-failed').then((c) => { if (g !== gen.current) return; if (c === null) done(l); else { setPhase('failed'); } }); } }} className={`${btn} bg-zinc-700/60 hover:bg-zinc-700 text-zinc-200`}>{t('rioReNow')}</button>
+          <button type="button" onClick={tryNow} className={`${btn} bg-zinc-700/60 hover:bg-zinc-700 text-zinc-200`}>{t('rioReNow')}</button>
+        </div>
+      )}
+      {phase === 'term' && (
+        <div className="mt-2 flex items-center gap-2">
+          <button type="button" onClick={reopenTerminals} data-autofocus autoFocus className={`${btn} bg-indigo-600 hover:bg-indigo-500 text-white`}>{t('rxfTermReopen')}</button>
+          <button type="button" onClick={stop} className={`${btn} bg-zinc-700/60 hover:bg-zinc-700 text-zinc-200`}>{t('rxfTermDismiss')}</button>
         </div>
       )}
     </div>

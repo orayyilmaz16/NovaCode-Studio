@@ -30,7 +30,7 @@ export const ImageView: React.FC<Props> = ({ name, file, svgText, onClose }) => 
     setNat(null); setErr('');
     if (svgText !== undefined) { setSrc(svgDataUrl(svgText)); return; }
     setSrc('');
-    if (!file || file.startsWith('ssh://')) { setErr(t('vwImgRemote')); return; }
+    if (!file) { setErr(t('vwImgFail')); return; } // uzak (ssh://) görseller de ana süreçte SFTP'den okunur (16 MB sınırı)
     let alive = true;
     void window.electronAPI?.readDataUrl(file, { viewer: true }).then((r) => {
       if (!alive) return;

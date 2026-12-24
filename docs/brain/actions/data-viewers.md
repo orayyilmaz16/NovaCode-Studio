@@ -36,7 +36,7 @@ Yakınlaştırma (−/+ basamaklı 10%-800%, Ctrl+tekerlek, %100, pencereye sı�
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
 - **Denetleyen testler:** `viewers.test.cjs`
 - **İzlediği kod:** `src/components/CsvView.tsx`, `src/components/JsonTreeView.tsx`, `src/components/ImageView.tsx`, `src/components/DataViewer.tsx`, `src/services/csvGrid.ts`, `src/services/jsonTree.ts`, `src/services/imageInfo.ts`, `src/services/viewerKind.ts`, `src/i18n/uiTextViewers.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[notebook]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[i18n]] (kod ×1)
+- **Komşu aksiyonlar:** [[notebook]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[i18n]] (kod ×1) · [[remote-ssh]] (kod ×1)
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
 - **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]

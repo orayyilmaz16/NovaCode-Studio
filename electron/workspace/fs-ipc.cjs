@@ -407,6 +407,7 @@ function create(ctx) {
   const DATA_MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', ico: 'image/x-icon', bmp: 'image/bmp', woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf', otf: 'font/otf' };
   ipcMain.handle('fs:readDataUrl', async (_event, filePath, opts) => {
     try {
+      if (typeof filePath === 'string' && ctx.getSsh().isRemote(filePath)) return await ctx.getSsh().fs.readDataUrl(filePath); // uzak görsel: SFTP'den bellekte okunur (16 MB, yalnız görsel uzantıları)
       if (!isValidPath(filePath) || !(insideWorkspace(filePath) || approvedFiles.has(approvalKey(filePath)))) return { success: false, error: 'outside' };
       const mime = DATA_MIME[path.extname(filePath).slice(1).toLowerCase()];
       if (!mime) return { success: false, error: 'type' };
