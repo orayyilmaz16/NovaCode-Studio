@@ -1,1 +1,0 @@
-- 23.12.2026: FileTree rowFor + pencereli düz liste (VIRTUAL_MIN 400), revealRow, virtual-tree.test.cjs, e2e bigtree (kaydırma/son-ilk dosya/Home). Yeni öğe ve yeniden adlandırma girişinde iç içe çizime döner. Açık: yok. <!-- alan: performance -->
