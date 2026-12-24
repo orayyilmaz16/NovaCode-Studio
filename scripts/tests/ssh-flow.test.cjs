@@ -199,7 +199,9 @@ const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
   ok((await ipc('ssh:transferResume', ch.started[0])).error === 'not-resumable', 'eşleşmeyen aktarım bir daha sürdürülemez');
 
   // parmak izi: sunucu başka anahtarla gelirse bağlanılmaz (dolayısıyla sürdürme de asla)
-  await srv.stop();
+  // Eski bağlantı düşmeden yeniden bağlanmak "zaten bağlı" döner (Linux'ta FIN geç gelir): önce kopmayı bekle, gelmezse kapat.
+  events.length = 0; srv.dropClients(); await srv.stop();
+  if (!(await until(() => events.find((e) => e.type === 'disconnected' && e.id === id)))) await ipc('ssh:disconnect', id);
   const keyB = genHostKey();
   srv = await startFakeSsh({ fs: sfs, hostKey: keyB, port, user: 'tester', pass: srv.pass });
   events.length = 0;

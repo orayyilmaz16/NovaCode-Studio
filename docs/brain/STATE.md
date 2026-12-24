@@ -780,7 +780,7 @@
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/source-control.test.cjs` | 44 |
 | `scripts/tests/sqlite-viewer.test.cjs` | 122 |
-| `scripts/tests/ssh-flow.test.cjs` | 253 |
+| `scripts/tests/ssh-flow.test.cjs` | 255 |
 | `scripts/tests/ssh-reconnect.test.cjs` | 62 |
 | `scripts/tests/ssh-search.test.cjs` | 86 |
 | `scripts/tests/ssh-sftp.test.cjs` | 333 |
