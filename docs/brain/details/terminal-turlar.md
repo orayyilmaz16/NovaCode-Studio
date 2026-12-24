@@ -39,6 +39,6 @@ Terminal sekmesinde başlıkta **indir** düğmesi (temizle düğmesinin yanı):
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[terminal]]
-- **Kardeş notlar:** [[terminal-sekmeler-ve-gecmis]]
+- **Kardeş notlar:** [[terminal-kabuk-entegrasyonu]] · [[terminal-sekmeler-ve-gecmis]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

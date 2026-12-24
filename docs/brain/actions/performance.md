@@ -70,9 +70,7 @@ Sözlüklerde yalnız tr kalır, diğer 7 dil dil başına tembel parça olur (a
 
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]] · [[explorer]] · [[testing]] · [[settings]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
-- **Ayrıntı notları:** [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-olcumler]]
-
-- **Ayrıntı notları:** [[performance-gecmis]] · [[performance-ilk-render]] · [[performance-olcumler]]
+- **Ayrıntı notları:** [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-ilk-render]] · [[performance-olcumler]]
 - **Denetleyen testler:** `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`
 - **İzlediği kod:** `scripts/vite-i18n-split.mjs`, `src/services/appHelpers.ts`, `src/services/usePanelState.ts`, `electron/app/perf.cjs`, `scripts/render-bench.mjs`, `scripts/check-bundle.mjs`, `src/services/usePanelSizes.ts`, `src/services/useShellListeners.ts`, `src/services/usePanelActions.ts`, `src/services/useSaveFile.ts`, `src/services/shortcutHandler.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[i18n]] (kod ×1, test ×1) · [[docs/brain/actions/shortcuts|shortcuts]] (kod ×1)

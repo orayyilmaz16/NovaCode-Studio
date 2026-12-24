@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **204** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **219** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -63,7 +63,7 @@
 		{
 			"id": "t-ai-assistant",
 			"type": "text",
-			"text": "## ai-assistant (21 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`ai-button` · `ai-complete` · `ai-insight` · `ai-persona` · `ai-search` · `ai-tools` · +15",
+			"text": "## ai-assistant (26 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`ai-button` · `ai-complete` · `ai-insight` · `ai-persona` · `ai-search` · `ai-tools` · +20",
 			"x": 520,
 			"y": 212,
 			"width": 440,
@@ -363,7 +363,7 @@
 		{
 			"id": "t-remote-ssh",
 			"type": "text",
-			"text": "## remote-ssh (6 test)\n\n[[remote-ssh]]\n\n`ssh-search` · `ssh` · `ssh-sftp` · `ssh-tunnel` · `ssh-transfer` · `ssh-reconnect`",
+			"text": "## remote-ssh (8 test)\n\n[[remote-ssh]]\n\n`ssh-search` · `ssh` · `ssh-sftp` · `ssh-tunnel` · `ssh-transfer` · `ssh-reconnect` · +2",
 			"x": 1040,
 			"y": 2728,
 			"width": 440,
@@ -403,7 +403,7 @@
 		{
 			"id": "t-settings",
 			"type": "text",
-			"text": "## settings (9 test)\n\n[[settings]]\n\n`settings-migrate` · `settings-search` · `settings-selectors` · `formatter` · `keybindings` · `services` · +3",
+			"text": "## settings (11 test)\n\n[[settings]]\n\n`settings-migrate` · `settings-search` · `settings-selectors` · `formatter` · `keybindings` · `services` · +5",
 			"x": 1560,
 			"y": 236,
 			"width": 440,
@@ -473,7 +473,7 @@
 		{
 			"id": "t-terminal",
 			"type": "text",
-			"text": "## terminal (9 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type` · `terminal-wrap-split` · +3",
+			"text": "## terminal (11 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type` · `terminal-wrap-split` · +5",
 			"x": 1560,
 			"y": 1624,
 			"width": 440,

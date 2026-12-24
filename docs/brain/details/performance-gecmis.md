@@ -27,9 +27,7 @@ Panel eylemleri (ajan/YZ paneli, tam ekran, Zen, kenar çubuğu seçimi) `src/se
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[performance]]
-- **Kardeş notlar:** [[performance-guvenlik-acik]] · [[performance-olcumler]]
-
-- **Kardeş notlar:** [[performance-ilk-render]] · [[performance-olcumler]]
+- **Kardeş notlar:** [[performance-guvenlik-acik]] · [[performance-ilk-render]] · [[performance-olcumler]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
  

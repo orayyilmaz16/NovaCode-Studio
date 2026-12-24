@@ -25,6 +25,6 @@ purpose: Performans güvenlik sertleştirme ve açık/sonraki işler
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[performance]]
-- **Kardeş notlar:** [[performance-gecmis]] · [[performance-olcumler]]
+- **Kardeş notlar:** [[performance-gecmis]] · [[performance-ilk-render]] · [[performance-olcumler]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

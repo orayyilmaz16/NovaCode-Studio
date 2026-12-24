@@ -22,6 +22,11 @@
    "sev": "orta"
   },
   {
+   "k": "PERF-DYN-RE|src/components/Markdown.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/components/SearchPanel.tsx",
    "n": 1,
    "sev": "düşük"
@@ -43,7 +48,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/ai/command-file.cjs",
-   "n": 2,
+   "n": 4,
    "sev": "düşük"
   },
   {
@@ -93,7 +98,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/git/git.cjs",
-   "n": 5,
+   "n": 7,
    "sev": "düşük"
   },
   {
@@ -122,8 +127,13 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/remote/ssh-transfer.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/remote/ssh.cjs",
-   "n": 4,
+   "n": 3,
    "sev": "düşük"
   },
   {
@@ -143,6 +153,11 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/terminal/pty.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/terminal/shell-integration.cjs",
    "n": 2,
    "sev": "düşük"
   },
@@ -169,6 +184,11 @@
   {
    "k": "PERF-SYNC-FS|electron/workspace/sqlite.cjs",
    "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/workspace/workspace-settings.cjs",
+   "n": 2,
    "sev": "düşük"
   },
   {

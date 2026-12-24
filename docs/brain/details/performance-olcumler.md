@@ -23,9 +23,7 @@ Satırları `memo` ile ayırmak ölçüldü: yeni `nav` senaryosu (20 ok tuşu) 
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[performance]]
-- **Kardeş notlar:** [[performance-gecmis]] · [[performance-guvenlik-acik]]
-
-- **Kardeş notlar:** [[performance-gecmis]] · [[performance-ilk-render]]
+- **Kardeş notlar:** [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-ilk-render]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

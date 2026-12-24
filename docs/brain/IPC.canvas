@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **269** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **283** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -43,7 +43,7 @@
 		{
 			"id": "ipc-1",
 			"type": "text",
-			"text": "## electron/workspace (56 kanal)\n\nÖnekler: `fs` 15 · `extsb` 8 · `ext` 6 · `history` 5\n\nİzleyen aksiyonlar: [[editor-tools]] · [[explorer]] · [[extensions]] · [[preview]]",
+			"text": "## electron/workspace (57 kanal)\n\nÖnekler: `fs` 15 · `extsb` 8 · `ext` 6 · `history` 5\n\nİzleyen aksiyonlar: [[editor-tools]] · [[explorer]] · [[extensions]] · [[preview]]",
 			"x": 660,
 			"y": 188,
 			"width": 420,
@@ -53,37 +53,37 @@
 		{
 			"id": "ipc-2",
 			"type": "text",
-			"text": "## electron/mcp (28 kanal)\n\nÖnekler: `mcp` 24 · `mcphost` 4\n\nİzleyen aksiyonlar: [[mcp]]",
+			"text": "## electron/ai (31 kanal)\n\nÖnekler: `ai` 31\n\nİzleyen aksiyonlar: [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]]",
 			"x": 660,
 			"y": 400,
-			"width": 420,
-			"height": 148,
-			"color": "4"
-		},
-		{
-			"id": "ipc-3",
-			"type": "text",
-			"text": "## electron/app (24 kanal)\n\nÖnekler: `agent` 9 · `analytics` 6 · `update` 6 · `workspace` 2\n\nİzleyen aksiyonlar: [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[performance]] · [[qa-automation]]",
-			"x": 660,
-			"y": 588,
-			"width": 420,
-			"height": 196,
-			"color": "4"
-		},
-		{
-			"id": "ipc-4",
-			"type": "text",
-			"text": "## electron/ai (23 kanal)\n\nÖnekler: `ai` 23\n\nİzleyen aksiyonlar: [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]]",
-			"x": 660,
-			"y": 824,
 			"width": 420,
 			"height": 172,
 			"color": "4"
 		},
 		{
+			"id": "ipc-3",
+			"type": "text",
+			"text": "## electron/mcp (28 kanal)\n\nÖnekler: `mcp` 24 · `mcphost` 4\n\nİzleyen aksiyonlar: [[mcp]]",
+			"x": 660,
+			"y": 612,
+			"width": 420,
+			"height": 148,
+			"color": "4"
+		},
+		{
+			"id": "ipc-4",
+			"type": "text",
+			"text": "## electron/app (24 kanal)\n\nÖnekler: `agent` 9 · `analytics` 6 · `update` 6 · `workspace` 2\n\nİzleyen aksiyonlar: [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[performance]] · [[qa-automation]]",
+			"x": 660,
+			"y": 800,
+			"width": 420,
+			"height": 196,
+			"color": "4"
+		},
+		{
 			"id": "ipc-5",
 			"type": "text",
-			"text": "## electron/dev (23 kanal)\n\nÖnekler: `dbg` 11 · `nb` 5 · `lsp` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[http-client]] · [[notebook]]",
+			"text": "## electron/dev (24 kanal)\n\nÖnekler: `dbg` 11 · `nb` 6 · `lsp` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[http-client]] · [[notebook]]",
 			"x": 660,
 			"y": 1036,
 			"width": 420,
@@ -93,7 +93,7 @@
 		{
 			"id": "ipc-6",
 			"type": "text",
-			"text": "## electron/remote (19 kanal)\n\nÖnekler: `ssh` 19\n\nİzleyen aksiyonlar: [[remote-ssh]]",
+			"text": "## electron/remote (23 kanal)\n\nÖnekler: `ssh` 23\n\nİzleyen aksiyonlar: [[remote-ssh]]",
 			"x": 660,
 			"y": 1248,
 			"width": 420,

@@ -34,6 +34,6 @@ react-dom 201 · lucide-react 52 · `App.tsx` 51 · `FileTree.tsx` 33 · dompuri
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[performance]]
-- **Kardeş notlar:** [[performance-gecmis]] · [[performance-olcumler]]
+- **Kardeş notlar:** [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-olcumler]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
