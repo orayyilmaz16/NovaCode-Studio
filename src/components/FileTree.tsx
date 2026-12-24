@@ -50,6 +50,7 @@ import '../i18n/uiTextRemoteIo'; // uzak klasörde SFTP yükle/indir menü metin
 import { pruneToChanged } from '../services/changedFilter';
 import { matchesExt, parseTreeFilter } from '../services/treeFilter';
 import '../i18n/uiTextEdExplorer'; // tür süzgeci ve değişen dosyalar metinleri
+import '../i18n/uiTextEdNav'; // süzgeç ipucu (-ext:, is:folder)
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
@@ -331,7 +332,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       for (const it of [...items].sort(cmp)) {
         if (!showHidden && it.name.startsWith('.')) continue;
         if (it.type !== 'folder') {
-          if (filtering && (!matchesExt(it.name, pf.exts) || (q && !parentMatched && !fuzzyTest(q, it.name)))) continue;
+          if (filtering && (pf.foldersOnly || !matchesExt(it.name, pf.exts, pf.notExts) || (q && !parentMatched && !fuzzyTest(q, it.name)))) continue;
           out.push({ item: it, label: it.name, isFolder: false, children: [] });
           continue;
         }
@@ -349,7 +350,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
         }
         const selfMatch = filtering && !!q && fuzzyTest(q, label);
         const kids = build(cur.children ?? [], parentMatched || selfMatch);
-        if (filtering && kids.length === 0 && (!parentMatched && !selfMatch || pf.exts.length > 0)) continue;
+        if (filtering && kids.length === 0 && (pf.foldersOnly ? !!q && !parentMatched && !selfMatch : !parentMatched && !selfMatch || pf.exts.length > 0)) continue;
         out.push({ item: cur, label, isFolder: true, children: kids });
       }
       return out;
@@ -1070,7 +1071,7 @@ ${t('expIgnoredTip')}` : item.path}
               }}
               placeholder={t('eeFilterPh')}
               aria-label={t('expFilter')}
-              title={t('eeFilterHelp')}
+              title={t('ednFilterHelp')}
               spellCheck={false}
               className="flex-1 min-w-0 bg-transparent outline-none text-[12px] text-zinc-100 placeholder:text-zinc-500"
             />

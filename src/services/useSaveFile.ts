@@ -40,6 +40,7 @@ export function useSaveFile(d: SaveFileDeps) {
   // manual=false: otomatik kayıt/çalıştırma öncesi kayıt; yazarken biçimlendirme yapılmaz (yalnız Ctrl+S, menü, düğme, palet)
   const handleSaveFile = async (file: FileItem, manual = true, formatToo = manual): Promise<boolean> => {
     if (file.diff) return true; // fark sekmesi salt okunur
+    if (file.largeView) return true; // büyük dosya görünümü salt okunur: içerik yüklenmediği için asla yazılmaz (boş içerik diski ezmesin)
     if (isBinaryViewName(file.name)) return true; // SQLite/görsel görüntüleyici salt okunur: dosya asla yeniden yazılmaz
     if (manual) { track('file_save'); recordHabit('save'); }
     flushEditorChanges();

@@ -11,6 +11,7 @@ const { createIgnoreMatcher } = require('../git/gitignore.cjs');
 const trustModule = require('../security/trust.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
 const zip = require('./zip.cjs');
+const { readChunk } = require('./chunk-read.cjs');
 
 /**
  * @param {object} ctx
@@ -441,6 +442,19 @@ function create(ctx) {
       return r.content;
     } catch (err) {
       throw new Error('Dosya okunamadı: ' + err.message);
+    }
+  });
+
+  // Büyük dosya (≥5 MB) salt okunur parça okuma: yalnız yerel, çalışma klasörü içi ya da diyalogla onaylı dosya; en çok 256 KB, satır sınırına hizalı (chunk-read.cjs).
+  // Yazma yolu yoktur; tüm dosya belleğe alınmaz. Uzak (ssh://) yollar desteklenmez.
+  ipcMain.handle('fs:readChunk', async (_event, filePath, offset, length, opts) => {
+    try {
+      if (typeof filePath !== 'string' || !filePath || filePath.includes('\0')) return { success: false, error: 'invalid' };
+      if (ctx.getSsh().isRemote(filePath)) return { success: false, error: 'remote' };
+      if (!(withinWorkspace(filePath) || (isValidPath(filePath) && approvedFiles.has(approvalKey(filePath))))) return { success: false, error: 'outside' };
+      return await readChunk(filePath, Number(offset), Number(length), { skipPartial: !!(opts && opts.skipPartial === true) });
+    } catch (err) {
+      return { success: false, error: 'read-failed' };
     }
   });
 

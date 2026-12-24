@@ -173,7 +173,7 @@
 		{
 			"id": "t-editor-tools",
 			"type": "text",
-			"text": "## editor-tools (5 test)\n\n[[editor-tools]]\n\n`bookmarks` · `pinned-tabs` · `editor-menus` · `workflow-tools` · `editor-explorer`",
+			"text": "## editor-tools (6 test)\n\n[[editor-tools]]\n\n`bookmarks` · `pinned-tabs` · `editor-menus` · `workflow-tools` · `editor-explorer` · `editor-nav4`",
 			"x": 520,
 			"y": 2352,
 			"width": 440,

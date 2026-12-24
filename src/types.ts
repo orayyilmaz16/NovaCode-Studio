@@ -68,6 +68,8 @@ export interface FileItem {
   ignored?: boolean;
   /** Klasörün içi henüz okunmadı (gizli, derin ya da büyük): açılınca yüklenir. */
   lazy?: boolean;
+  /** ≥5 MB metin dosyası: içerik yüklenmez, salt okunur parça parça görünümle açılır (yazma/kaydetme kapalı). */
+  largeView?: boolean;
 }
 
 export interface ConsoleLog {
@@ -240,6 +242,8 @@ export interface GitStatus {
   files?: GitFile[];
   hasRemote?: boolean;
   merging?: boolean;
+  /** Çalışma klasörünün depo köküne göre yolu ("paket/ui/"); kök ise boş. Dosya yolları depo köküne görelidir. */
+  prefix?: string;
   changes: GitChange[];
 }
 
@@ -763,6 +767,8 @@ export interface ElectronBridge {
   };
   renameItem: (oldPath: string, newPath: string) => Promise<{ success: boolean; error?: string }>;
   copyItem: (srcPath: string, destPath: string) => Promise<{ success: boolean; error?: string }>;
+  /** Büyük dosya salt okunur parça okuma (en çok 256 KB, satır sınırına hizalı; `skipPartial`: konumu sonraki satır başına çek). */
+  readChunk: (filePath: string, offset: number, length: number, opts?: { skipPartial?: boolean }) => Promise<{ success: true; text: string; start: number; end: number; size: number } | { success: false; error: string }>;
   statMany: (paths: string[]) => Promise<{ success: boolean; error?: string; stats?: Record<string, [number, number]> }>;
   zipItems: (paths: string[]) => Promise<{ success: boolean; error?: string; path?: string; count?: number; skipped?: number }>;
   unzip: (zipPath: string) => Promise<{ success: boolean; error?: string; path?: string; files?: number; skipped?: number }>;

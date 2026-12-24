@@ -6,7 +6,7 @@ export const PRESET_MAX = 100; // electron/workspace/search-glob.cjs MAX_PATTERN
 const MAX_LEN = 200;
 const UNSAFE = /[{},*?\0\r\n]/;
 
-export type PresetId = 'open' | 'changed';
+export type PresetId = 'open' | 'changed' | 'recent';
 export interface PresetPlan { include: string; count: number; capped: boolean; skipped: number }
 
 const slash = (p: string): string => p.split('\\').join('/');
@@ -53,8 +53,9 @@ export function changedAvailability(status: { isRepo: boolean; locked?: boolean;
 /** Önayarın kök göreli kaynak yolları. Açık sekmeler: kök altındakiler; değişenler: Git durumundaki dosyalar + izlenmeyen klasörler (dir/). */
 export function presetSource(
   id: PresetId,
-  src: { openPaths: readonly string[]; root: string | null | undefined; changedRel: readonly string[] }
+  src: { openPaths: readonly string[]; root: string | null | undefined; changedRel: readonly string[]; recentRel?: readonly string[] }
 ): string[] {
   if (id === 'changed') return [...src.changedRel];
+  if (id === 'recent') return [...(src.recentRel ?? [])]; // son N dakikada değişenler (recentChanged.findRecent, en yeni önce)
   return src.openPaths.map((p) => relUnderRoot(p, src.root)).filter((x): x is string => !!x);
 }

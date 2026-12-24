@@ -3,6 +3,7 @@
 import { getDebugState, resumeDebug, stepInto, stepOut, stepOver, stopDebug } from './debugStore';
 import { commandForEvent, getBindings } from './keybindings';
 import { toggleShortcutSheet } from './shortcutSheet';
+import { CHANGED_NAV_EVENT } from './changedNav';
 import type { FileItem } from '../types';
 import type { MutableRefObject } from 'react';
 
@@ -93,6 +94,7 @@ export function createShortcutHandler(get: () => ShortcutActions): (e: KeyboardE
       case 'splitDown': return go(() => doSplit('col'));
       case 'focusOtherGroup': return go(focusOtherGroup);
       case 'closeSplit': return go(closeSplitView);
+      case 'changedNext': case 'changedPrev': return go(() => window.dispatchEvent(new CustomEvent(CHANGED_NAV_EVENT, { detail: cmd === 'changedNext' ? 'next' : 'prev' }))); // EditorNavHost dinler
     }
   };
 }

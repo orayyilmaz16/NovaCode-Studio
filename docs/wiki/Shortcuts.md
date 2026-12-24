@@ -7,6 +7,7 @@ On macOS use `⌘` instead of `Ctrl`. All can be changed in Settings → Shortcu
 | Open file | `Ctrl+P` (`file:line` for a line) |
 | Command palette | `Ctrl+Shift+P` |
 | Go to line | `Ctrl+G` |
+| Next / previous changed file | `Ctrl+Alt+PageDown` / `Ctrl+Alt+PageUp` |
 | Snippet | `$` (in the palette) |
 | Search / replace in project | `Ctrl+Shift+F` |
 | Settings | `Ctrl+,` |

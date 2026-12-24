@@ -50,10 +50,11 @@ function register({ runGit, github, isValidPath }) {
   // Aynı depo için eşzamanlı çağrılar tek sonuca birleştirilir (GitPanel yoklaması + izleyici olayları üst üste binmesin).
   const statusInflight = new Map();
   async function readStatus(repoPath) {
-    const [statusRes, remoteRes, mergeRes] = await Promise.all([
+    const [statusRes, remoteRes, mergeRes, prefixRes] = await Promise.all([
       runGit(['status', '--porcelain=v2', '--branch', '-z', '--untracked-files=normal'], repoPath, { raw: true }),
       runGit(['remote', 'get-url', 'origin'], repoPath),
-      runGit(['rev-parse', '-q', '--verify', 'MERGE_HEAD'], repoPath)
+      runGit(['rev-parse', '-q', '--verify', 'MERGE_HEAD'], repoPath),
+      runGit(['rev-parse', '--show-prefix'], repoPath) // çalışma klasörü depo kökünün alt klasörüyse "alt/klasör/" (yollar depo köküne görelidir)
     ]);
     if (!statusRes.success) return { isRepo: false, changes: [], files: [] }; // depo değil / erişilemiyor
 
@@ -107,6 +108,7 @@ function register({ runGit, github, isValidPath }) {
       hasUpstream: hasUpstream && !!head && !detached,
       hasRemote: remoteRes.success,
       merging: mergeRes.success,
+      prefix: prefixRes.success ? (prefixRes.stdout || '').trim().replace(/\\/g, '/') : '',
       files,
       // Eski arayüzle uyum: tek liste
       changes: files.map((f) => ({ code: f.untracked ? '??' : `${f.index || ' '}${f.worktree || ' '}`.trim(), file: f.path }))

@@ -41,6 +41,8 @@ export const COMMANDS: KbCommand[] = [
   { id: 'splitDown', labelKey: 'cmdSplitDown', def: 'Ctrl+Alt+\\', scope: 'app' },
   { id: 'focusOtherGroup', labelKey: 'cmdFocusOtherGroup', def: null, scope: 'app' },
   { id: 'closeSplit', labelKey: 'cmdCloseSplit', def: null, scope: 'app' },
+  { id: 'changedNext', labelKey: 'eeNextChanged', def: 'Ctrl+Alt+PageDown', scope: 'app' }, // Git'te değişen dosyalar arasında gezinti (changedNav)
+  { id: 'changedPrev', labelKey: 'eePrevChanged', def: 'Ctrl+Alt+PageUp', scope: 'app' },
   { id: 'keybindings', labelKey: 'kbOpen', def: null, scope: 'app' },
   { id: 'shortcutSheet', labelKey: 'shOpen', def: 'Ctrl+F1', scope: 'app' },
   { id: 'find', labelKey: 'cmdFind', def: 'Ctrl+F', scope: 'editor', monaco: 'actions.find' },

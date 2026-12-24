@@ -7,6 +7,7 @@ macOS'ta `Ctrl` yerine `⌘` kullanılır. Hepsini Ayarlar → Kısayollar'dan d
 | Dosya aç | `Ctrl+P` (satır için `dosya:satır`) |
 | Komut paleti | `Ctrl+Shift+P` |
 | Satıra git | `Ctrl+G` |
+| Sonraki / önceki değişen dosya | `Ctrl+Alt+PageDown` / `Ctrl+Alt+PageUp` |
 | Snippet | `$` (palette) |
 | Projede ara / değiştir | `Ctrl+Shift+F` |
 | Ayarlar | `Ctrl+,` |
