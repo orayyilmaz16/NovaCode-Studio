@@ -45,6 +45,6 @@ Gezgin satırında, o dosyada olan katılımcıların renkli noktaları (en çok
 - **İzlediği kod:** `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts`, `src/services/useCollabToken.ts`, `src/services/useTreeSync.ts`, `src/services/collabPeers.ts`, `src/components/CollabPeerList.tsx`, `src/services/collabPresence.ts`, `src/components/PresenceBadge.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[data-viewers]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[i18n]] (kod ×1) · [[settings]] (kod ×1)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]]
-- **Son sürümler (tahmini):** [[v1.35.0]] · [[v1.30.0]] · [[v1.25.0]]
+- **Son sürümler (tahmini):** [[v1.37.0]] · [[v1.35.0]] · [[v1.30.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
