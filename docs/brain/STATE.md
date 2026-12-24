@@ -77,13 +77,13 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 524 |
+| `electron-preload.cjs` | 525 |
 | `electron/ai/ai-commit.cjs` | 287 |
-| `electron/ai/ai-prompts.cjs` | 140 |
+| `electron/ai/ai-prompts.cjs` | 155 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-tools.cjs` | 241 |
-| `electron/ai/ai.cjs` | 563 |
+| `electron/ai/ai.cjs` | 564 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/ollama-manager.cjs` | 114 |
@@ -161,12 +161,12 @@
 |---|---|
 | `src/App.tsx` | 1985 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1053 |
+| `src/types.ts` | 1055 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1019 |
+| `src/components/AIAssistant.tsx` | 1030 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
@@ -534,7 +534,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 810 |
+| `src/i18n/uiTextAi.ts` | 816 |
 | `src/i18n/uiTextAiChat.ts` | 155 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -808,6 +808,7 @@
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
 | `scripts/tests/product-support.test.cjs` | 83 |
+| `scripts/tests/project-instructions.test.cjs` | 38 |
 | `scripts/tests/prompt-library.test.cjs` | 106 |
 | `scripts/tests/pty.test.cjs` | 131 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
@@ -907,7 +908,7 @@
 | Grup | Kanallar |
 |---|---|
 | agent | `agent:always-on-top`, `agent:context`, `agent:github-clone`, `agent:is-open`, `agent:open`, `agent:open-recent`, `agent:pick-folder`, `agent:prewarm`, `agent:to-main` |
-| ai | `ai:approve`, `ai:cancel`, `ai:commandDelete`, `ai:commandList`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:insight`, `ai:ollamaDelete`, `ai:ollamaList`, `ai:ollamaModels`, `ai:ollamaPull`, `ai:ollamaPullCancel`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels`, `ai:wsSettingsRead`, `ai:wsSettingsWrite` |
+| ai | `ai:approve`, `ai:cancel`, `ai:commandDelete`, `ai:commandList`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:insight`, `ai:ollamaDelete`, `ai:ollamaList`, `ai:ollamaModels`, `ai:ollamaPull`, `ai:ollamaPullCancel`, `ai:projectInstructions`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels`, `ai:wsSettingsRead`, `ai:wsSettingsWrite` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
 | crashlog | `crashlog:clear`, `crashlog:count`, `crashlog:text` |
@@ -946,7 +947,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1705 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1707 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 149 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

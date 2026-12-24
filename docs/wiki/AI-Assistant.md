@@ -82,6 +82,8 @@ In the Agent Window left rail, **Chats** and **Completed actions** collapse and 
 ## Customizations window
 In the Agents window, **Open customizations** opens a separate window with Overview, Agents, Skills, Commands, Instructions, Hooks, Tools, MCP servers, Agent plugins, Editor extensions, Canvases and Automations. Lists come from your real project files (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`) and from the MCP, plugin and automation settings; they refresh by themselves when files change or you return to the window. Nothing is sent anywhere: file contents are only shown on screen.
 
+**Project memory file:** put a `NOVA.md` (or `.nova/instructions.md`, or `AGENTS.md`) in your workspace and its first 8000 characters are added to every AI request; the file name is shown above the chat box. Do not put secrets in it. Symlinked files are ignored.
+
 In the Agents window left rail, a collapsible **More** section under Settings lists every customization type with its count (most items first); click one to open the Customizations window on it.
 
 The Agent Window is laid out as separate rounded cards on a dark gray backdrop (left rail, chat, right panel, icon list), with a soft glide-in and a faintly lit top edge on each card. It follows your reduced-motion setting.
