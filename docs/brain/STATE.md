@@ -123,7 +123,8 @@
 | `electron/security/secrets.cjs` | 66 |
 | `electron/security/trust.cjs` | 178 |
 | `electron/terminal/ports.cjs` | 129 |
-| `electron/terminal/pty.cjs` | 260 |
+| `electron/terminal/pty.cjs` | 273 |
+| `electron/terminal/shell-integration.cjs` | 154 |
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/ext-sandbox.cjs` | 450 |
 | `electron/workspace/ext.cjs` | 341 |
@@ -161,7 +162,7 @@
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 420 |
-| `src/components/AgentTerminal.tsx` | 262 |
+| `src/components/AgentTerminal.tsx` | 272 |
 | `src/components/AgentWindow.tsx` | 710 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
@@ -237,7 +238,7 @@
 | `src/components/ProblemsPanel.tsx` | 87 |
 | `src/components/PromptLibrary.tsx` | 132 |
 | `src/components/PromptParamForm.tsx` | 49 |
-| `src/components/PtyView.tsx` | 217 |
+| `src/components/PtyView.tsx` | 318 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 323 |
 | `src/components/RemoteMenu.tsx` | 164 |
@@ -246,7 +247,7 @@
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 73 |
 | `src/components/SearchPanel.tsx` | 701 |
-| `src/components/SettingsPage.tsx` | 1132 |
+| `src/components/SettingsPage.tsx` | 1133 |
 | `src/components/SftpTransfers.tsx` | 100 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -258,7 +259,8 @@
 | `src/components/TabContextMenu.tsx` | 57 |
 | `src/components/TabSetsDialog.tsx` | 99 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 872 |
+| `src/components/Terminal.tsx` | 939 |
+| `src/components/TerminalAskDialog.tsx` | 73 |
 | `src/components/TerminalDividers.tsx` | 89 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
 | `src/components/TestPanel.tsx` | 223 |
@@ -282,7 +284,7 @@
 | `src/services/agentGithubOpen.ts` | 34 |
 | `src/services/agentPaneUtils.ts` | 59 |
 | `src/services/agentRuns.ts` | 35 |
-| `src/services/agentTerminals.ts` | 132 |
+| `src/services/agentTerminals.ts` | 134 |
 | `src/services/agentTimeline.ts` | 44 |
 | `src/services/aiBridge.ts` | 13 |
 | `src/services/aiClient.ts` | 260 |
@@ -406,12 +408,17 @@
 | `src/services/tabMenu.ts` | 27 |
 | `src/services/tabSets.ts` | 107 |
 | `src/services/tasks.ts` | 135 |
+| `src/services/terminalAsk.ts` | 63 |
+| `src/services/terminalBlockOps.ts` | 36 |
 | `src/services/terminalBridge.ts` | 54 |
-| `src/services/terminalBuffer.ts` | 101 |
+| `src/services/terminalBuffer.ts` | 113 |
 | `src/services/terminalExport.ts` | 83 |
-| `src/services/terminalLayout.ts` | 114 |
+| `src/services/terminalHtml.ts` | 136 |
+| `src/services/terminalHtmlClip.ts` | 20 |
+| `src/services/terminalLayout.ts` | 183 |
 | `src/services/terminalLinks.ts` | 47 |
-| `src/services/terminalMenu.ts` | 100 |
+| `src/services/terminalMenu.ts` | 121 |
+| `src/services/terminalOsc.ts` | 238 |
 | `src/services/terminalSearch.ts` | 125 |
 | `src/services/terminalText.ts` | 164 |
 | `src/services/testParse.ts` | 154 |
@@ -458,7 +465,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 996 |
+| `src/i18n/uiText.ts` | 997 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -489,6 +496,7 @@
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextRemoteIo.ts` | 167 |
 | `src/i18n/uiTextScm.ts` | 603 |
+| `src/i18n/uiTextShellInt.ts` | 100 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 84 |
 | `src/i18n/uiTextTheme.ts` | 1478 |
@@ -522,7 +530,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 1290 |
+| `scripts/e2e-live.cjs` | 1412 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -723,6 +731,7 @@
 | `scripts/tests/settings-modified.test.cjs` | 41 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 173 |
+| `scripts/tests/shell-integration.test.cjs` | 163 |
 | `scripts/tests/shortcut-handler.test.cjs` | 66 |
 | `scripts/tests/sidebar-responsive.test.cjs` | 106 |
 | `scripts/tests/smart-welcome.test.cjs` | 89 |
@@ -745,9 +754,10 @@
 | `scripts/tests/template-fresh.test.cjs` | 27 |
 | `scripts/tests/templates.test.cjs` | 91 |
 | `scripts/tests/term.test.cjs` | 74 |
-| `scripts/tests/terminal-blocks.test.cjs` | 288 |
+| `scripts/tests/terminal-blocks.test.cjs` | 289 |
 | `scripts/tests/terminal-layout.test.cjs` | 114 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
+| `scripts/tests/terminal-osc.test.cjs` | 356 |
 | `scripts/tests/terminal-wrap-split.test.cjs` | 59 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 132 |
@@ -819,10 +829,10 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1598 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1625 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-145 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+146 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -917,6 +927,7 @@
 | Terminal | `terminalMode` | Terminal türü | select | `"pty"` | pty, classic |
 | Terminal | `defaultShell` | Varsayılan kabuk | select | `"powershell"` | powershell, cmd, gitbash |
 | Terminal | `terminalScrollback` | Terminal geçmiş sınırı (karakter) | select | `200000` | 50000, 100000, 200000, 500000 |
+| Terminal | `terminalShellIntegration` | Kabuk entegrasyonu (komut blokları) | toggle | `false` |  |
 | Git ve GitHub | `gitAutoFetch` | Uzak değişiklikleri otomatik getir (fetch) | toggle | `true` |  |
 | Git ve GitHub | `gitFetchInterval` | Otomatik fetch aralığı | select | `60` | 30, 60, 120, 300 |
 | Git ve GitHub | `gitStatusInterval` | Git durumu yenileme aralığı | select | `8` | 5, 8, 15, 30, 60 |
@@ -1098,6 +1109,7 @@
 | [[security-ipc-kanallari]] | `docs/brain/details/security-ipc-kanallari.md` | Yeni IPC kanallarının güvenlik gerekçeleri (22–23.12.2026): fs:copyItem, fs:statItem, git:blameLine/fileLog/stashFiles, fs:importFiles, fs:zipItems/unzip, sohbet bağlamı gizli dosya koruması |
 | [[settings-bicimlendirme]] | `docs/brain/details/settings-bicimlendirme.md` | Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları |
 | [[settings-tema]] | `docs/brain/details/settings-tema.md` | Renk temaları (palet ekleme), yazı tipleri, tema/görünüm ayarı ayrıntıları |
+| [[terminal-kabuk-entegrasyonu]] | `docs/brain/details/terminal-kabuk-entegrasyonu.md` | Kabuk entegrasyonu (OSC 133), hatayı yapay zekâya sor, renkli HTML kopyası, bölme düzeni saklama, Alt+Ok, Enter sezgisi düzeltmeleri (24.12.2026) |
 | [[terminal-sekmeler-ve-gecmis]] | `docs/brain/details/terminal-sekmeler-ve-gecmis.md` | Alt panel sekmeleri, Test sekmesi, başlatma hatası, bağlantı noktaları, sekme çubuğu düzeni, Agent Window menüsü |
 | [[testing-gecmis]] | `docs/brain/details/testing-gecmis.md` | Test geçmiş bölümleri (eski tarihli kararlar ve ölçümler) |
 | [[ui-agent-window]] | `docs/brain/details/ui-agent-window.md` | Ajanlar penceresinin (Agent Window) görsel düzeni ve sol şerit tasarımı |

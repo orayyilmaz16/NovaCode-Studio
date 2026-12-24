@@ -273,7 +273,8 @@ const bufOf = (texts, cols) => makeBuffer(texts.flatMap((t) => layout(t, cols)),
       ok(/showSaveDialog/.test(pt) && /typeof text !== 'string'/.test(pt) && /MAX_SAVE/.test(pt), 'ana süreç kayıt penceresi + girdi doğrulaması');
       const term = read('src/components/Terminal.tsx');
       ok(/saveTextFile\(/.test(term) && !/downloadText/.test(term), 'Terminal.tsx dosyayı köprüyle kaydeder (renderer indirme kullanmaz)');
-      ok(/getCommandOutput\(which\)/.test(term) && /looksSensitive\(text\)/.test(term) && /tbSecretWarn/.test(term), 'komut çıktısı kopyalanırken/kaydedilirken sır uyarısı denetlenir');
+      const ops = read('src/services/terminalBlockOps.ts');
+      ok(/getCommandOutput\(which\)/.test(ops) && /looksSensitive\(text\)/.test(ops) && /tbSecretWarn/.test(ops) && /runBlockAction\(/.test(term), 'komut çıktısı kopyalanırken/kaydedilirken sır uyarısı denetlenir (ortak terminalBlockOps)');
       ok(/data-term-block/.test(term) && /aria-haspopup="menu"/.test(term), 'komut çıktısı menüsü erişilebilir düğmeyle açılır');
       ok(/getCommandOutput/.test(read('src/components/PtyView.tsx')), 'PtyHandle komut çıktısını verir');
       const D = await vite.ssrLoadModule('/src/i18n/uiTextTerm.ts');

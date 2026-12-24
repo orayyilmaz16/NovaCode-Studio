@@ -1,12 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Terminal as XTerm } from '@xterm/xterm';
+import { Terminal as XTerm, type IMarker } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
 import { attachPty } from '../services/ptyBus';
 import { pickCommandLine } from '../services/terminalMenu';
 import { TerminalSearchBar } from './TerminalSearchBar';
 import { logicalIndexOfRow, toBufferSpan, type LogicalLine, type FindMatch } from '../services/terminalSearch';
-import { bufferText, extractBlock, logicalAt, readLogical, type BufferLike } from '../services/terminalBuffer';
+import { bufferText, logicalAt, rangeText, readLogical, type BufferLike } from '../services/terminalBuffer';
+import { classifyInput, commandStartRow, markBlockCommand, markBlocks, markBlockText, parseOsc133, pickMarkBlock, shouldMarkEnter, ShellBlockTracker, trimBlockTail, type MarkLike, type ShellMark } from '../services/terminalOsc';
+import { readStyled, rowsToHtml, toHex, type HtmlPalette } from '../services/terminalHtml';
+import type { NavDir } from '../services/terminalLayout';
+import { announce } from '../services/announcer';
+import { t } from '../i18n/uiText';
+import '../i18n/uiTextShellInt';
 import { findLinks, linkTouchesRow } from '../services/terminalLinks';
 import type { PaneRect } from '../services/terminalLayout';
 
@@ -28,6 +34,10 @@ export interface PtyHandle {
    * İşaretçi yoksa null, çıktı boşsa ''. İstem + komut satırı dahil değildir.
    */
   getCommandOutput: (which: 'last' | 'view') => string | null;
+  /** Aynı komut bloğu ANSI renkli HTML + düz metin olarak (yalnız panoya kopyalamak için; HTML'i çağıran dompurify'dan geçirir). */
+  getCommandHtml: (which: 'last' | 'view') => { html: string; text: string } | null;
+  /** Kabuk entegrasyonu açıkken son bitmiş komut BAŞARISIZSA (çıkış kodu ≠ 0): komut ve çıktı metni. Yoksa null. */
+  getFailedBlock: () => { command: string; output: string; exit: number } | null;
 }
 
 const MAX_MARKS = 500;
@@ -49,6 +59,12 @@ interface Props {
   cursor: 'block' | 'bar' | 'underline';
   scrollback: number;
   onReady?: (id: string, h: PtyHandle | null) => void;
+  /** Kabuk entegrasyonu (OSC 133) açık oturum: komut sınırı ve çıkış kodu kabuktan gelir. */
+  integration?: boolean;
+  /** Son bitmiş komutun çıkış kodu değişince (başarısızsa kod, değilse null). */
+  onBlocks?: (id: string, info: { failedExit: number | null }) => void;
+  /** Alt+Ok: komşu bölmeye geç. Geçildiyse true (tuş kabuğa gitmez), komşu yoksa false. */
+  onNavigate?: (id: string, dir: NavDir) => boolean;
 }
 
 const cssVar = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -62,10 +78,27 @@ const themeFromCss = () => {
   };
 };
 
-export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, onFocusPane, fontSize, lineHeight, cursor, scrollback, onReady }) => {
+/** CSS rengini (değişken, oklch…) #rrggbb'ye çözer; çözülemezse yedek. */
+const resolveHex = (v: string, fallback: string): string => {
+  const probe = document.createElement('span');
+  probe.style.color = v || fallback;
+  document.body.appendChild(probe);
+  const hex = toHex(getComputedStyle(probe).color);
+  probe.remove();
+  return hex || fallback;
+};
+const paletteFromCss = (): HtmlPalette => ({
+  ansi: Array.from({ length: 16 }, (_, i) => resolveHex(cssVar(`--ansi-${i}`), '#cccccc')),
+  fg: resolveHex(cssVar('--color-zinc-300'), '#d4d4d4'), bg: resolveHex(cssVar('--color-nv-side'), '#1e1e1e'),
+});
+
+export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, onFocusPane, fontSize, lineHeight, cursor, scrollback, onReady, integration, onBlocks, onNavigate }) => {
   const visible = shown ?? active;
   const logical = useRef<LogicalLine[]>([]); // son aramanın mantıksal satırları (sonucu tampon konumuna çevirmek için)
   const focusRef = useRef(onFocusPane); focusRef.current = onFocusPane;
+  const navRef = useRef(onNavigate); navRef.current = onNavigate;
+  const blocksRef = useRef(onBlocks); blocksRef.current = onBlocks;
+  const shownRef = useRef(false); shownRef.current = visible;
   const host = useRef<HTMLDivElement>(null);
   const term = useRef<XTerm | null>(null);
   const fit = useRef<FitAddon | null>(null);
@@ -94,18 +127,53 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, 
     doFit();
 
     const detach = attachPty(id, (d) => x.write(d));
-    // Komut işaretçileri: Enter'a basılan satır işaretlenir (Ctrl+↑/↓ ile komutlar arası gezinme). Kaydırma tamponundan düşenler atılır.
-    const marks: { line: number; isDisposed: boolean }[] = [];
-    const markRows = () => marks.filter((m) => !m.isDisposed && m.line >= 0).map((m) => m.line);
+    // Komut işaretçileri. Kabuk entegrasyonu (OSC 133) açıksa sınır ve çıkış kodu kabuktan gelir (tracker); değilse Enter'a basılan satır işaretlenir (yedek sezgi).
+    // Sezgi düzeltmeleri: boş istemde Enter / Ctrl+C sonrası blok açılmaz; çok satırlı (devam istemli) komut ilk satırından işaretlenir. Kaydırma tamponundan düşenler atılır.
+    const marks: { start: IMarker; end: IMarker }[] = []; // start: komutun ilk satırı, end: son satırı (çıktı sonrasında başlar)
+    const heurMarks = (): ShellMark[] => marks.filter((m) => !m.start.isDisposed && !m.end.isDisposed && m.start.line >= 0).map((m) => ({ row: m.start.line, out: m.end.line + 1, done: false }));
+    const decorated = new WeakSet<object>();
+    let announcedFail: object | null = null;
+    const onBlocksChanged = () => {
+      if (!tracker) return;
+      for (const f of tracker.failedMarkers()) {
+        if (decorated.has(f.marker)) continue;
+        decorated.add(f.marker);
+        // Başarısız komut bloğu: satırın solunda ince kırmızı çizgi (görsel işaret; ekran okuyucuya ayrıca duyurulur)
+        const dec = x.registerDecoration({ marker: f.marker as unknown as IMarker, x: 0, width: 1, height: 1, layer: 'top' });
+        dec?.onRender((el) => { el.classList.add('term-fail-mark'); el.setAttribute('aria-hidden', 'true'); el.style.width = '3px'; el.style.pointerEvents = 'none'; });
+        if (announcedFail !== f.marker && shownRef.current) { announcedFail = f.marker; announce(t('tsFailAnnounce').replace('{code}', String(f.exit))); }
+      }
+      blocksRef.current?.(id, { failedExit: tracker.lastFailedExit() });
+    };
+    const tracker = integration ? new ShellBlockTracker((off = 0) => (x.registerMarker(off) ?? undefined) as MarkLike | undefined, onBlocksChanged) : null;
+    const dOsc = tracker ? x.parser.registerOscHandler(133, (data) => { const e = parseOsc133(data); if (e) tracker.onOsc(e, x.buffer.active.cursorX); return true; }) : null;
+    const navRows = () => (tracker?.active ? tracker.marks() : heurMarks()).map((m) => m.row);
     const scrollToCommand = (dir: 'prev' | 'next'): boolean => {
-      for (let i = marks.length - 1; i >= 0; i--) if (marks[i].isDisposed) marks.splice(i, 1);
-      const target = pickCommandLine(marks.map((m) => m.line), x.buffer.active.viewportY, dir);
+      for (let i = marks.length - 1; i >= 0; i--) if (marks[i].start.isDisposed || marks[i].end.isDisposed) marks.splice(i, 1);
+      const target = pickCommandLine(navRows(), x.buffer.active.viewportY, dir);
       if (target === null) { if (dir === 'next') { x.scrollToBottom(); return true; } return false; }
       x.scrollToLine(target);
       return true;
     };
+    let typed = false; // son Enter/Ctrl+C'den beri yazı ya da geri çağırma (↑, Tab…) oldu mu
     const dData = x.onData((d) => {
-      if (d === '\r') { const m = x.registerMarker(0); if (m) { marks.push(m); if (marks.length > MAX_MARKS) marks.shift(); } }
+      const kind = classifyInput(d);
+      const enter = kind === 'enter' || (kind === 'text' && /[\r\n]$/.test(d));
+      if (kind === 'text' || kind === 'recall') typed = true;
+      else if (kind === 'interrupt' || kind === 'clear') typed = false;
+      if (enter) {
+        const b = x.buffer.active, cur = b.baseY + b.cursorY;
+        const lineText = b.getLine(cur)?.translateToString(true) ?? '';
+        if (shouldMarkEnter(typed, lineText)) {
+          if (tracker?.active) tracker.onEnter();
+          else {
+            const start = commandStartRow((y) => b.getLine(y)?.translateToString(true), cur, (y) => marks.some((m) => m.start.line === y));
+            const m = x.registerMarker(start - cur), e = x.registerMarker(0);
+            if (m && e) { marks.push({ start: m, end: e }); if (marks.length > MAX_MARKS) marks.shift(); }
+          }
+        }
+        typed = false;
+      }
       void api.write(id, d);
     });
     // Ctrl+↑ / Ctrl+↓ kabuğa gitmez, komutlar arasında gezdirir (kabuk geçmişi için ↑/↓ olduğu gibi çalışır)
@@ -119,6 +187,11 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, 
       if (e.type === 'keydown' && e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
         scrollToCommand(e.key === 'ArrowUp' ? 'prev' : 'next');
         return false;
+      }
+      // Alt+Ok: bölünmüş görünümde komşu bölmeye geç (komşu yoksa tuş kabuğa gider)
+      if (e.type === 'keydown' && e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        const dir = e.key === 'ArrowLeft' ? 'left' : e.key === 'ArrowRight' ? 'right' : e.key === 'ArrowUp' ? 'up' : 'down';
+        if (navRef.current?.(id, dir)) { e.preventDefault(); return false; }
       }
       return true;
     });
@@ -149,13 +222,41 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, 
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
 
     const buf = () => x.buffer.active as unknown as BufferLike;
-    const getCommandOutput = (which: 'last' | 'view'): string | null => {
-      const b = x.buffer.active;
-      return extractBlock(readLogical(buf()), markRows(), { which, viewportY: b.viewportY, cursorRow: b.baseY + b.cursorY });
+    /** Seçilen bloğun çıktı satırları: entegrasyonda kabuğun işaretlerinden, değilse Enter işaretçilerinden. */
+    const pick = (which: 'last' | 'view') => {
+      const b = x.buffer.active, lines = readLogical(buf());
+      const integ = !!(tracker?.active && tracker.marks().length);
+      const blocks = markBlocks(lines, integ ? tracker!.marks() : heurMarks(), integ ? tracker!.promptRows() : undefined);
+      const blk = pickMarkBlock(blocks, lines, which, b.viewportY);
+      if (!blk) return null;
+      const i = blocks.indexOf(blk);
+      // Entegrasyonda aralık kabuktan kesin gelir; yedek sezgide alttaki boş istem satırları ayrıca atılır
+      const to = integ ? blk.end : trimBlockTail(lines, blk.out, blk.end, { cursorRow: i === blocks.length - 1 ? b.baseY + b.cursorY : undefined, nextCommand: blocks[i + 1] ? lines[blocks[i + 1].first]?.text : undefined });
+      return { lines, range: { from: blk.out, to: Math.max(blk.out, to) }, blk };
     };
-    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true), getText: () => bufferText(buf()), getCommandOutput });
+    const getCommandOutput = (which: 'last' | 'view'): string | null => { const p = pick(which); return p ? rangeText(p.lines, p.range) : null; };
+    const getCommandHtml = (which: 'last' | 'view') => {
+      const p = pick(which);
+      if (!p) return null;
+      const text = rangeText(p.lines, p.range);
+      if (!text) return { html: '', text: '' };
+      let last = p.range.to - 1;
+      while (last > p.range.from && p.lines[last].text.trim() === '') last--; // sondaki boş satırlar
+      const from = p.lines[p.range.from].rows[0], to = p.lines[last].rows[p.lines[last].rows.length - 1] + 1;
+      return { html: rowsToHtml(readStyled(buf(), from, to), paletteFromCss()), text };
+    };
+    const getFailedBlock = () => {
+      if (!tracker?.active) return null;
+      const lines = readLogical(buf());
+      const bl = markBlocks(lines, tracker.marks(), tracker.promptRows());
+      const last = bl[bl.length - 1];
+      if (!last || !last.done || typeof last.exit !== 'number' || last.exit === 0) return null;
+      return { command: markBlockCommand(lines, last), output: markBlockText(lines, last), exit: last.exit };
+    };
+    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true), getText: () => bufferText(buf()), getCommandOutput, getCommandHtml, getFailedBlock });
     return () => {
       onReady?.(id, null);
+      dOsc?.dispose();
       x.textarea?.removeEventListener('focus', onFocusIn);
       ro.disconnect(); mo.disconnect(); link.dispose(); dData.dispose(); dResize.dispose(); detach();
       x.dispose();

@@ -23,6 +23,12 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-061708-terminal-renkli-html-kopya-3d21|feat · Komut çıktısını renkli HTML kopyala]] → [[wiki]] · [[agent-board]] · [[ui-design]]
+- [[20261224-061707-agent-terminal-komut-blogu-menusu-dbf0|improve · Ajanlar penceresi terminali]] → [[terminal]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[ui-design]]
+- [[20261224-061706-terminal-komut-blogu-bos-istem-547b|fix · Komut bloğu işaretleri]] → [[terminal]]
+- [[20261224-061706-terminal-bolme-duzeni-alt-ok-d41a|feat · Bölme düzeni klasöre göre saklanır, Alt+Ok ile bölmeler arası geçiş]] → [[terminal]] · [[motion]]
+- [[20261224-061705-terminal-hatayi-ai-ye-sor-48f5|feat · Başarısız komutun çıktısını yapay zekâya sor]]
+- [[20261224-061704-terminal-kabuk-entegrasyonu-9bbe|feat · Terminalde kabuk entegrasyonu (isteğe bağlı)]] → [[terminal]] · [[settings]]
 - [[20261223-192933-git-head-karsilastir-8096|feat · Git HEAD ile karşılaştır]] → [[explorer]] · [[git-github]] · [[versioning]]
 - [[20261223-192932-git-gecmis-sayfalama-abad|feat · Geçmişte daha fazla commit]] → [[source-control]] · [[merge-conflicts]] · [[git-github]]
 - [[20261223-192931-git-satir-sahneleme-5c34|feat · Satır satır sahneleme]] → [[source-control]] · [[testing]] · [[git-github]]

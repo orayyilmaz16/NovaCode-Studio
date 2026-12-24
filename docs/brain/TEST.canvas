@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **203** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **205** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -473,7 +473,7 @@
 		{
 			"id": "t-terminal",
 			"type": "text",
-			"text": "## terminal (9 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type` · `terminal-wrap-split` · +3",
+			"text": "## terminal (11 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type` · `terminal-wrap-split` · +5",
 			"x": 1560,
 			"y": 1624,
 			"width": 440,

@@ -19,7 +19,7 @@ const newId = () => `ag-${Date.now().toString(36)}-${(seq++).toString(36)}`;
 const readShell = () => { try { return localStorage.getItem(SHELL_KEY) || ''; } catch { return ''; } };
 
 /** Ajan penceresinin PTY oturumları: gruplar (sekmeler), her grupta bölünmüş paneller. Pencere kapanınca hepsi durdurulur. */
-export function useAgentTerminals(root: string, settingShell: string) {
+export function useAgentTerminals(root: string, settingShell: string, integration = false) {
   const api = typeof window !== 'undefined' ? window.electronAPI?.pty : undefined;
   const [groups, setGroups] = useState<Group[]>([]);
   const [gid, setGid] = useState('');
@@ -30,6 +30,8 @@ export function useAgentTerminals(root: string, settingShell: string) {
   const ids = useRef(new Set<string>());
   const rootRef = useRef(root);
   rootRef.current = root;
+  const integRef = useRef(integration);
+  integRef.current = integration; // kabuk entegrasyonu (OSC 133): yalnız bundan sonra açılan oturumlar
   const shell = saved || settingShell || 'powershell';
 
   const setPane = useCallback((id: string, patch: Partial<Pane>) => {
@@ -61,7 +63,7 @@ export function useAgentTerminals(root: string, settingShell: string) {
     if (!api) return;
     ids.current.add(p.id);
     void (async () => {
-      const go = (sh: string) => api.start({ id: p.id, shell: sh, cwd: rootRef.current, cols: 80, rows: 24 }).catch(() => ({ success: false }));
+      const go = (sh: string) => api.start({ id: p.id, shell: sh, cwd: rootRef.current, cols: 80, rows: 24, ...(integRef.current ? { integration: true } : {}) }).catch(() => ({ success: false }));
       let res = await go(p.shell);
       if (!res.success && p.shell !== 'powershell') res = await go('powershell'); // profil bulunamazsa varsayılan kabuk
       if (ids.current.has(p.id)) setPane(p.id, { state: res.success ? 'running' : 'failed' });

@@ -582,7 +582,7 @@ export interface ElectronBridge {
     available: () => Promise<{ available: boolean; gitBash?: boolean }>;
     /** Kurulu kabuk profilleri (PowerShell, CMD, Git Bash, WSL dağıtımları, Cygwin, MSYS2, Nushell…). */
     profiles: (force?: boolean) => Promise<{ id: string; label: string }[]>;
-    start: (req: { id: string; shell: string; cwd: string; cols: number; rows: number }) => Promise<{ success: boolean; error?: string }>;
+    start: (req: { id: string; shell: string; cwd: string; cols: number; rows: number; integration?: boolean }) => Promise<{ success: boolean; error?: string; integrated?: boolean }>;
     write: (id: string, data: string) => Promise<{ success: boolean }>;
     resize: (id: string, cols: number, rows: number) => Promise<{ success: boolean }>;
     stop: (id: string) => Promise<{ success: boolean }>;
