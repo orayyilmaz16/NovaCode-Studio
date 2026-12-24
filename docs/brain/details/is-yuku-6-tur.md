@@ -1,0 +1,79 @@
+---
+type: ayrinti
+parent: brain-maintenance
+purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, efor, risk ve KVKK etkisiyle; bakım/performans işleri sonda ayrı
+---
+# 6. toplu iş yükü: yeni özellikler (24.12.2026)
+
+> Üst aksiyon: [[actions/brain-maintenance|brain-maintenance]]. Bu liste bir **iş yüküdür, yapıldı değildir**: her madde ayrı küçük dilimle (kod + test + belge + PR) alınır; bitenin yanına `[x]` ve PR numarası yazılır. Efor: S ≤ yarım gün, M ≈ 1 gün, L > 1 gün. Alt ajan kullanılmaz (kurucu kararı). Her kullanıcıya görünen metin 8 dilde (tr, en, de, ru, ar, es, fr, az); arayüz sade: düz yüzey, tek vurgu, yeni gölge/renk/animasyon yok. Yeni bağımlılık önce var olan çözümle karşılaştırılır.
+
+## 1. Editör ve gezinme
+- [ ] **F1 · Çoklu imleç/yapısal seçim genişletme (M):** `Alt+Shift+→` ile sözdizimi düğümü büyütme/küçültme (Monaco seçim aralığı sağlayıcısı); komut paleti girişi.
+- [ ] **F2 · Gezinti izi (breadcrumb) üzerinde sembol menüsü (M):** yolun her parçası tıklanınca kardeş dosya/sembol listesi.
+- [ ] **F3 · Çalışma alanı genelinde yeniden adlandırma önizlemesi (L):** LSP `rename` sonucunu dosya dosya fark olarak göster, seçerek uygula.
+- [ ] **F4 · Kod parçası: seçimi parçaya dönüştür (S):** seçili kod → `SnippetsEditor`da öntanımlı ad/önek ile yeni parça.
+- [ ] **F5 · Bölünmüş editörde kaydırma eşitleme anahtarı (S).**
+- [ ] **F6 · Oturum geri yükleme: açık sekmeler + imleç + katlamalar (M):** yalnız yerelde, çalışma alanı başına; KVKK: dosya yolu yerelde kalır.
+
+## 2. Git ve işbirliği
+- [ ] **F7 · Etkileşimli rebase arayüzü (L):** commit sırala/birleştir/düzenle (squash/fixup/reword); işlem öncesi yedek dal adı gösterilir, çakışmada çözücüye geçer. Geri alınması zor: onay + `reflog` ipucu.
+- [ ] **F8 · Pull request paneli (L):** açık PR listesi, durum kontrolleri, yorum okuma (GitHub oturumu varsa; belirteç yapıştırılmaz).
+- [ ] **F9 · Commit mesajı kalite denetimi (S):** Conventional Commits uyarısı, 72 karakter satır sınırı (yerel, ağ yok).
+- [ ] **F10 · Çalışma ağacı (worktree) yöneticisi (M):** liste/aç/kaldır; kaldırma onaylı.
+- [ ] **F11 · Canlı işbirliğinde imleç sohbeti/yorum (L):** satır yorumu (yalnız aynı oda katılımcıları); **varlık odası KVKK kararına bağlı**.
+
+## 3. Yapay zekâ
+- [ ] **F12 · Proje hafızası dosyası (M):** `NOVA.md` benzeri çalışma alanı notu ajan bağlamına otomatik girer; hangi dosyanın gönderildiği başlıkta görünür (KVKK: kullanıcı içeriği 3. partiye gider, önizleme + onay).
+- [ ] **F13 · Ajan planı onay ekranı (M):** çok adımlı değişikliklerde önce plan, adım adım onay/atlama.
+- [ ] **F14 · Test üretme eylemi (M):** seçili fonksiyon → ilgili test dosyasına taslak; çalıştır, kırmızıysa ajana geri bildir.
+- [ ] **F15 · Yerel model için bağlam penceresi göstergesi + otomatik kısaltma (S).**
+- [ ] **F16 · Sohbet oturumunu Markdown dışa aktarma (S):** sırlar mevcut `secrets` kurallarıyla maskeli.
+- [ ] **F17 · Sağlayıcı başına token/maliyet sayacı (M):** yalnız sayı, yerelde; istem içeriği saklanmaz.
+
+## 4. Terminal ve çalıştırma
+- [ ] **F18 · Görev (task) çalıştırıcı: `package.json`/Makefile/just betiklerini listele ve çalıştır (M).**
+- [ ] **F19 · Terminal oturumu kaydet/yeniden oynat (M):** yalnız yerel, kullanıcı başlatırsa; sır içeren satırlar maskeli.
+- [ ] **F20 · Çoklu komut blokları: OSC 133 bloklarını kopyala/paylaş/yeniden çalıştır (M).**
+- [ ] **F21 · Port yönlendirme: bulunan yerel portu tek tıkla tünele/önizlemeye aç (S).**
+
+## 5. Görüntüleyiciler ve veri
+- [ ] **F22 · Akışlı JSON'da arama ve JSONPath (L).**
+- [ ] **F23 · Parquet/Arrow salt okunur önizleme (L):** şema + ilk N satır; yeni bağımlılık gerekçesi gerekir.
+- [ ] **F24 · SQLite'ta sorgu geçmişi ve sonucu CSV/JSON dışa aktarma (S).**
+- [ ] **F25 · OpenAPI/Swagger önizleme + `.http` isteği üretme (M).**
+- [ ] **F26 · Mermaid/PlantUML diyagram dışa aktarma (SVG/PNG) (S).**
+
+## 6. Eklentiler
+- [ ] **F27 · `workspace.search` regex + dosya adı araması (M):** ReDoS bütçesi aynen.
+- [ ] **F28 · Eklenti şablonları: `nova-ext init --template` (S).**
+- [ ] **F29 · Eklenti sağlık panosu: hata sayısı, çalışma süresi, izin özeti (M, yerel).**
+- [ ] **F30 · Eklenti imzası: yerel TOFU arayüzü iyileştirmeleri ve `nova-ext verify` (S).**
+
+## 7. Kişiselleştirme ve erişilebilirlik
+- [ ] **F31 · Klavye kısayolu ön ayarları: VS Code / JetBrains / Vim (M).**
+- [ ] **F32 · Odak (zen) kipi + yazı akışı kipi (S):** kenar çubukları gizli, ayarlanabilir sütun genişliği.
+- [ ] **F33 · Ses/ekran okuyucu duyuruları: kayıt, derleme, test sonucu (S).**
+- [ ] **F34 · Tema gerçek zamanlı düzenleyici: renk jetonlarını tek tek ayarla ve dışa aktar (M).**
+
+## 8. Başlangıç ve topluluk
+- [ ] **F35 · Etkileşimli ilk açılış turu (S):** 5 adım; atlanabilir, tekrar açılabilir.
+- [ ] **F36 · Proje şablonu mağazası: topluluk şablonlarını içe aktar (L):** imza/doğrulama kararı gerekir; **barındırma kurucu kararı**.
+- [ ] **F37 · Yenilikler sayfasında "denemek için tıkla" kısayolları (S).**
+
+## Önerilen sıra
+1. **Hızlı kazanımlar (S):** F4, F9, F15, F16, F21, F24, F26, F28, F32, F35.
+2. **Orta (M):** F1, F2, F6, F10, F12, F13, F14, F17, F18, F20, F25, F27, F31, F34.
+3. **Büyük (L) / karar bağlı:** F3, F7, F8, F11, F22, F23, F36.
+
+## Sonda: bakım ve performans işleri (özellik değil, kısa not)
+Performans/izlenebilirlik (Ayarlar'da açılış grafiği, uzun görev sayacı), güvenlik (CSP raporlama, IPC kanal envanteri testi) ve açık işler (git 10.000+ commit ölçümü, yürütme biti, `window.confirm` kalıntıları, ConfirmHost Ajanlar penceresi, kim-nerede ikinci katılımcı denemesi) bu listeden bağımsız izlenir: son devir notları ve [[performance]].
+
+## Kurucu kararı/izni bekleyenler (kod değil)
+31 yerel `worktree-*` dalını silme izni · analitik ENDPOINT alan adı · varlık odası KVKK kararı · eklenti mağazası barındırma (imza notundaki 7 karar) · kontrast/token görsel kararı · gerçek GitHub girişi denemesi · ssh-agent sınaması.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Üst aksiyon:** [[brain-maintenance]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

@@ -42,9 +42,11 @@ Baştaki alanlar: `action`, `purpose`, `reads`, `writes`, `triggers`. Gövde: ö
 
 - **Okur:** [[BRAIN]] · [[AGENT]] · [[STATE]]
 - **Yazar:** [[BRAIN]] · [[STATE]] · [[DECISIONS]] · [[AGENT]]
+- **Ayrıntı notları:** [[is-yuku-6-tur]]
 - **Denetleyen testler:** `topdocs.test.cjs`, `electron-layout.test.cjs`
 - **İzlediği kod:** `scripts/brain.mjs`, `scripts/vault.mjs`, `scripts/vault-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[obsidian]] (kod ×2)
+- **Açık işler:** [[20261224-163553-is-yuku-6-tur-ae3c|24.12.2026 · is-yuku-6-tur]]: 6. iş yükü özellikleri sırayla alınacak, kurucu kararı bekleyenler listenin sonunda.
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Editör sekme bağlam menüsü, girinti menüsü, satır/metin komutları (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Editör: sekme bağlam menüsü, girinti menüs…]] · [[karar-2026-12#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koruması]] · [[karar-2026-12#04.12.2026 — AI asistanı kişiselleştirme ve bağlam şeffaflığı|04.12.2026 — AI asistanı: kişiselleştirme ve bağlam şef…]]
 - **Son sürümler (tahmini):** [[v1.17.0]]
 - **Harita:** [[MAP]]
