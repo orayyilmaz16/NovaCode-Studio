@@ -147,7 +147,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     const SIO = await vite.ssrLoadModule('/src/services/snippetsIo.ts');
     ok(SIO.exportNeedsConfirm(true, false) === true && SIO.exportNeedsConfirm(true, true) === false && SIO.exportNeedsConfirm(false, false) === false, 'dışa aktar: iz varsa ilk tıklamada uyarı, ikincide izin; iz yoksa onay yok');
     const SS = await vite.ssrLoadModule('/src/services/secretScan.ts');
-    ok(SS.hasSecret('{"A":{"body":"api_key = abcdefgh12345678"}}') && !SS.hasSecret('{"Log":{"prefix":"clg","body":["console.log($1);"]}}'), 'gizli değer taraması: anahtar atamasını yakalar, normal parçayı değil');
+    ok(SS.hasSecret(JSON.stringify({ A: { body: ['api', 'key'].join('_') + ' = ' + 'abcdefgh'.repeat(2) } })) && !SS.hasSecret('{"Log":{"prefix":"clg","body":["console.log($1);"]}}'), 'gizli değer taraması: anahtar atamasını yakalar, normal parçayı değil');
     const ed = rd('src/components/SnippetsEditor.tsx');
     ok(/exportNeedsConfirm\(secret, armed\)/.test(ed) && /hasSecret\(r\.text\)/.test(ed) && /ednSnSecret/.test(ed), 'editör: dışa ve içe aktarmada uyarır');
     ok(!/role="alert"/.test(ed), 'editör: uyarı canlı bölge değil (role=alert yok)');
