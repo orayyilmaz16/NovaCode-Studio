@@ -176,7 +176,7 @@
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 421 |
-| `src/components/AgentTerminal.tsx` | 301 |
+| `src/components/AgentTerminal.tsx` | 305 |
 | `src/components/AgentWindow.tsx` | 710 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
@@ -271,7 +271,7 @@
 | `src/components/ProductHost.tsx` | 104 |
 | `src/components/PromptLibrary.tsx` | 151 |
 | `src/components/PromptParamForm.tsx` | 71 |
-| `src/components/PtyView.tsx` | 318 |
+| `src/components/PtyView.tsx` | 321 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 323 |
 | `src/components/RemoteMenu.tsx` | 164 |
@@ -292,7 +292,7 @@
 | `src/components/TabContextMenu.tsx` | 57 |
 | `src/components/TabSetsDialog.tsx` | 119 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 938 |
+| `src/components/Terminal.tsx` | 943 |
 | `src/components/TerminalAskDialog.tsx` | 73 |
 | `src/components/TerminalDividers.tsx` | 99 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
@@ -473,7 +473,7 @@
 | `src/services/tabSets.ts` | 130 |
 | `src/services/tasks.ts` | 136 |
 | `src/services/terminalAsk.ts` | 63 |
-| `src/services/terminalBlockOps.ts` | 36 |
+| `src/services/terminalBlockOps.ts` | 47 |
 | `src/services/terminalBridge.ts` | 54 |
 | `src/services/terminalBuffer.ts` | 113 |
 | `src/services/terminalExport.ts` | 83 |
@@ -481,7 +481,7 @@
 | `src/services/terminalHtmlClip.ts` | 20 |
 | `src/services/terminalLayout.ts` | 183 |
 | `src/services/terminalLinks.ts` | 47 |
-| `src/services/terminalMenu.ts` | 121 |
+| `src/services/terminalMenu.ts` | 128 |
 | `src/services/terminalOsc.ts` | 238 |
 | `src/services/terminalSearch.ts` | 125 |
 | `src/services/terminalText.ts` | 164 |
@@ -578,7 +578,7 @@
 | `src/i18n/uiTextScm.ts` | 651 |
 | `src/i18n/uiTextShellInt.ts` | 100 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
-| `src/i18n/uiTextTerm.ts` | 93 |
+| `src/i18n/uiTextTerm.ts` | 105 |
 | `src/i18n/uiTextTheme.ts` | 1484 |
 | `src/i18n/uiTextViewExtra.ts` | 135 |
 | `src/i18n/uiTextViewTools.ts` | 158 |
@@ -685,6 +685,7 @@
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
 | `scripts/tests/blame.test.cjs` | 40 |
+| `scripts/tests/block-rerun.test.cjs` | 50 |
 | `scripts/tests/bookmarks.test.cjs` | 48 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
 | `scripts/tests/breadcrumb-menu.test.cjs` | 37 |

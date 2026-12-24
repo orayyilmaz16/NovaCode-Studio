@@ -38,6 +38,8 @@ export interface PtyHandle {
   getCommandHtml: (which: 'last' | 'view') => { html: string; text: string } | null;
   /** Kabuk entegrasyonu açıkken son bitmiş komut BAŞARISIZSA (çıkış kodu ≠ 0): komut ve çıktı metni. Yoksa null. */
   getFailedBlock: () => { command: string; output: string; exit: number } | null;
+  /** Seçilen bloğun komut satırı metni (istem hariç); blok yoksa null. */
+  getCommandText: (which: 'last' | 'view') => string | null;
 }
 
 const MAX_MARKS = 500;
@@ -245,6 +247,7 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, 
       const from = p.lines[p.range.from].rows[0], to = p.lines[last].rows[p.lines[last].rows.length - 1] + 1;
       return { html: rowsToHtml(readStyled(buf(), from, to), paletteFromCss()), text };
     };
+    const getCommandText = (which: 'last' | 'view'): string | null => { const p = pick(which); return p ? markBlockCommand(p.lines, p.blk) : null; };
     const getFailedBlock = () => {
       if (!tracker?.active) return null;
       const lines = readLogical(buf());
@@ -253,7 +256,7 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, 
       if (!last || !last.done || typeof last.exit !== 'number' || last.exit === 0) return null;
       return { command: markBlockCommand(lines, last), output: markBlockText(lines, last), exit: last.exit };
     };
-    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true), getText: () => bufferText(buf()), getCommandOutput, getCommandHtml, getFailedBlock });
+    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true), getText: () => bufferText(buf()), getCommandOutput, getCommandHtml, getFailedBlock, getCommandText });
     return () => {
       onReady?.(id, null);
       dOsc?.dispose();

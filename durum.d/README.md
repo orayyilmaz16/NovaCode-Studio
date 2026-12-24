@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261224-192917-ozellik-dilim-12-yeniden-3821|24.12.2026 · ozellik-dilim-12-yeniden]] → [[terminal]]
 - [[20261224-192212-ozellik-dilim-11-dene-444d|24.12.2026 · ozellik-dilim-11-dene]] → [[updates]]
 - [[20261224-192211-ozellik-dilim-11-port-2764|24.12.2026 · ozellik-dilim-11-port]] → [[terminal]]
 - [[20261224-191502-ozellik-dilim-10-izi-2a8b|24.12.2026 · ozellik-dilim-10-izi]] → [[editor-tools]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261220-091303-kasa-kod-tuvali-9ad1|20.12.2026 · kasa-kod-tuvali]] → [[obsidian]]
 - [[20261219-031856-perf-olcum-tekrar-329f|19.12.2026 · perf-olcum-tekrar]] → [[performance]]
 - [[20261215-133258-app-bolme-ve-olcum-1651|15.12.2026 · app-bolme-ve-olcum]] → [[docs/brain/actions/audit|audit]]
-- [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]] → [[testing]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
