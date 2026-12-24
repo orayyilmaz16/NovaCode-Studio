@@ -1,0 +1,1 @@
+- 24.12.2026: Açılış geçmişi (perf-history.json, son 30, yerel ms) + perf:report + NOVA_PERF require/kaynak izleme; dev açılışında Tailwind taraması src'ye sınırlandı (−%12). Not: paketli uygulamada geçmiş birkaç gün birikince p95 incelenmeli; dev'de Vite ilk dönüştürme dalgası (style.css ≈1,9 sn) hâlâ en yavaş kaynak. Açık: yok. <!-- alan: performance -->

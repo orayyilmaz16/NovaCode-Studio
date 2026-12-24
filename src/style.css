@@ -1,4 +1,7 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+/* Sınıf taraması yalnız arayüz kaynağında: otomatik algılama tüm depoyu (docs, ajan çalışma ağaçları, betikler) gezip dev açılışta style.css'i ~3 sn geciktiriyordu. */
+@source "../index.html";
+@source "../src";
 
 /*
  * NovaCode tasarım dili: VS Code "Dark Modern" benzeri, düz yüzeyler (cam/bulanıklık yok).
