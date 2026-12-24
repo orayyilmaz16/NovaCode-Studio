@@ -97,8 +97,13 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/git/git-conflicts.cjs",
+   "n": 4,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/git/git.cjs",
-   "n": 7,
+   "n": 8,
    "sev": "düşük"
   },
   {
@@ -168,7 +173,12 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/workspace/ext-sandbox.cjs",
-   "n": 3,
+   "n": 4,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/workspace/ext-signature.cjs",
+   "n": 4,
    "sev": "düşük"
   },
   {

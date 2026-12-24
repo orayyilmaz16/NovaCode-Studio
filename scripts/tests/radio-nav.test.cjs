@@ -40,7 +40,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 
   // Tüm role="radio" grupları kapta onKeyDown + her düğmede tabIndex taşır
   const groups = [
-    ['AgentSidePanes', 1], ['ChatAppearance', 2], ['CollabPeerList', 1], ['CompletionMenu', 1], ['NewProjectDialog', 1], ['SettingsPage', 2],
+    ['AgentSidePanes', 1], ['ChatAppearance', 2], ['CollabPeerList', 1], ['CompletionMenu', 1], ['ConflictResolver', 1], ['NewProjectDialog', 1], ['SettingsPage', 2],
   ];
   for (const [f, n] of groups) {
     const s = rd(`src/components/${f}.tsx`);

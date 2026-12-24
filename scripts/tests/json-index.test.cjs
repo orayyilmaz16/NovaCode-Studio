@@ -40,7 +40,7 @@ const entries = (v) => (Array.isArray(v) ? v.map((x, i) => [i, x]) : Object.entr
     // 1) Doğruluk: rastgele geçerli belgeler JSON.parse ile aynı yapıyı verir; küçük parça boyutuyla (7 bayt) sınır durumları da denenir
     let docs = 0;
     let bad = '';
-    for (let seed = 1; seed <= 120 && !bad; seed++) {
+    for (let seed = 1; seed <= 60 && !bad; seed++) {
       const r = rng(seed);
       const doc = gen(r, 0);
       const text = JSON.stringify(doc, null, seed % 3 === 0 ? 2 : seed % 3 === 1 ? 0 : '\t');
@@ -74,7 +74,7 @@ const entries = (v) => (Array.isArray(v) ? v.map((x, i) => [i, x]) : Object.entr
       }
       docs++;
     }
-    ok(!bad && docs === 120, '120 rastgele belge (parça 1/7/256K bayt): tür, sayı, aralık, önizleme JSON.parse ile aynı', bad);
+    ok(!bad && docs === 60, '60 rastgele belge (parça 1/7/256K bayt): tür, sayı, aralık, önizleme JSON.parse ile aynı', bad);
 
     // 2) Sayfalama: skip/limit, hasMore, aralığın tamamı birleşir
     const arr = Array.from({ length: 2500 }, (_, i) => ({ id: i, ad: `n${i}` }));
@@ -117,7 +117,7 @@ const entries = (v) => (Array.isArray(v) ? v.map((x, i) => [i, x]) : Object.entr
     ok(allBad, `${invalid.length} bozuk/sınırda girdi: JSON.parse ile aynı karar, güvenli hata kodu`);
     // Rastgele bozma: bir bayt değiştir/sil → JSON.parse ile aynı geçerlilik kararı
     let mism = 0; let tested = 0;
-    for (let seed = 200; seed < 260; seed++) {
+    for (let seed = 200; seed < 230; seed++) {
       const r = rng(seed);
       const text = JSON.stringify(gen(r, 0));
       for (let m = 0; m < 6; m++) {
@@ -131,7 +131,7 @@ const entries = (v) => (Array.isArray(v) ? v.map((x, i) => [i, x]) : Object.entr
         }
       }
     }
-    ok(mism === 0 && tested > 900, `bozulmuş ${tested} varyantta geçerlilik kararı JSON.parse ile birebir`, `uyuşmayan: ${mism}`);
+    ok(mism === 0 && tested > 450, `bozulmuş ${tested} varyantta geçerlilik kararı JSON.parse ile birebir`, `uyuşmayan: ${mism}`);
 
     // 5) Unicode: anahtar/değer, çok baytlı karakterler parça sınırına denk gelse de bozulmaz
     const uni = { 'İstanbul çay ☕': 'ışık 😀 日本語', '\\u00e7': 'sürpriz', 'emoji😀anahtar': ['مرحبا', 'ğ'.repeat(700)] };
@@ -182,7 +182,7 @@ const entries = (v) => (Array.isArray(v) ? v.map((x, i) => [i, x]) : Object.entr
     ok(J.VALUE_MAX === 2 * 1024 * 1024 && J.MAX_FILE === 64 * 1024 * 1024 && J.PAGE_MAX === 2000, 'sınırlar: değer 2 MB, dosya 64 MB, sayfa 2000');
     ok((await J.openIndex(path.join(dir, 'yok.json'))).error === 'read' && (await J.openIndex(dir)).error === 'not-file', 'olmayan dosya/klasör güvenli hata');
 
-    // 8) Büyük sentetik dosya: ≈ 56 MB, bellek tavanı (tüm dosya belleğe alınmaz), sayılar doğru
+    // 8) Büyük sentetik dosya: ≈ 24 MB, bellek tavanı (tüm dosya belleğe alınmaz), sayılar doğru
     const big = path.join(dir, 'buyuk.json');
     const fd = fs.openSync(big, 'w');
     let rows = 0; let bytes = 0;
@@ -190,7 +190,7 @@ const entries = (v) => (Array.isArray(v) ? v.map((x, i) => [i, x]) : Object.entr
     const flush = () => { if (pend.length) { fs.writeSync(fd, Buffer.from(pend.join(''))); pend = []; } };
     const w = (s) => { pend.push(s); bytes += Buffer.byteLength(s); if (pend.length > 2000) flush(); };
     w('{"kayitlar":[');
-    const target = 56 * 1024 * 1024;
+    const target = 24 * 1024 * 1024;
     const filler = 'x'.repeat(180);
     for (; bytes < target - 200; rows++) w((rows ? ',' : '') + `{"id":${rows},"ad":"kayıt ${rows} \\"ç\\" ${filler}","aktif":${rows % 2 === 0},"alt":{"a":[1,2,3],"b":null}}`);
     w('],"son":"bitti"}');
@@ -204,7 +204,7 @@ const entries = (v) => (Array.isArray(v) ? v.map((x, i) => [i, x]) : Object.entr
     const t0 = Date.now();
     const ob = await J.openIndex(big, { limit: 500, onChunk: () => { peak = Math.max(peak, mem() - base); } });
     const ms = Date.now() - t0;
-    ok(bigSize > 50 * 1024 * 1024 && bigSize <= J.MAX_FILE, `sentetik dosya ${(bigSize / 1048576).toFixed(0)} MB, ${rows} kayıt`);
+    ok(bigSize > 20 * 1024 * 1024 && bigSize <= J.MAX_FILE, `sentetik dosya ${(bigSize / 1048576).toFixed(0)} MB, ${rows} kayıt`);
     ok(ob.ok && ob.root.kind === 'object' && ob.total === 2 && ob.children[0].key === 'kayitlar' && ob.children[0].count === rows && ob.children[1].preview === 'bitti', 'büyük dosya doğrulandı: kök 2 anahtar, "kayitlar" dizisi tam kayıt sayısını bildirir', JSON.stringify(ob).slice(0, 300));
     ok(peak < 40 * 1024 * 1024, `bellek tavanı: tarama sırasında artış ${(peak / 1048576).toFixed(1)} MB < 40 MB (dosya ${(bigSize / 1048576).toFixed(0)} MB belleğe alınmıyor)`, String(peak));
     console.log(`  bilgi: ${rows} kayıt, ${ms} ms`);

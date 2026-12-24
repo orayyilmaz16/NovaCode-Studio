@@ -7,13 +7,13 @@ Son tarama: 24.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
-| Performans | kritik 0 · yüksek 0 · orta 4 · düşük 88 |
+| Performans | kritik 0 · yüksek 0 · orta 4 · düşük 98 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 9 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-SYNC-FS` electron/git/git-conflicts.cjs, `PERF-SYNC-FS` electron/git/git.cjs, `PERF-SYNC-FS` electron/workspace/ext-sandbox.cjs, `PERF-SYNC-FS` electron/workspace/ext-signature.cjs
 - Giderilen: yok
 
 ## Güvenlik
@@ -25,11 +25,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | PERF-BIGFILE | `src/App.tsx:1` | 1983 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1337 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/components/GitPanel.tsx:1` | 1231 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1341 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/GitPanel.tsx:1` | 1212 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1479 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-DYN-RE | `src/components/Markdown.tsx:28` | Döngüde dinamik RegExp üretimi olabilir |
-| düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:150` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
+| düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:151` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:14` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:106,111,114…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:475,477` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -43,7 +43,8 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/dev/lsp.cjs:49` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/notebook-kernel.cjs:83` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/testrun.cjs:38` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
-| düşük | PERF-SYNC-FS | `electron/git/git.cjs:441,444,504…(+4)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (7×) |
+| düşük | PERF-SYNC-FS | `electron/git/git-conflicts.cjs:90,132,135…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
+| düşük | PERF-SYNC-FS | `electron/git/git.cjs:426,429,496…(+5)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (8×) |
 | düşük | PERF-SYNC-FS | `electron/git/github.cjs:28,41,57…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/mcp/mcp-host.cjs:52,60` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/mcp/mcp-store.cjs:22,34` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -57,19 +58,20 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/terminal/pty.cjs:92,177` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/terminal/shell-integration.cjs:112,113` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/terminal/term.cjs:62` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
-| düşük | PERF-SYNC-FS | `electron/workspace/ext-sandbox.cjs:233,243,313` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
+| düşük | PERF-SYNC-FS | `electron/workspace/ext-sandbox.cjs:259,274,381…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
+| düşük | PERF-SYNC-FS | `electron/workspace/ext-signature.cjs:117,147,155…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/workspace/ext.cjs:251,252,267` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
 | düşük | PERF-SYNC-FS | `electron/workspace/fs-ipc.cjs:209,678` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
-| düşük | PERF-SYNC-FS | `electron/workspace/sqlite.cjs:78` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
+| düşük | PERF-SYNC-FS | `electron/workspace/sqlite.cjs:86` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/workspace/workspace-settings.cjs:63,84` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 
 ## Kalite ve arayüz
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| düşük | Q-ANY | `src/components/EditorArea.tsx:96,197,391…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
+| düşük | Q-ANY | `src/components/EditorArea.tsx:97,198,393…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
 | düşük | Q-ANY | `src/services/bookmarkEditor.ts:6` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/httpClient.ts:52` | `any` kullanımı (strict tip güvenliği) |
-| düşük | Q-TODO | `src/i18n/uiText.ts:349` | Açık TODO/FIXME |
+| düşük | Q-TODO | `src/i18n/uiText.ts:354` | Açık TODO/FIXME |
 | düşük | Q-TODO | `src/services/todoSearch.ts:2` | Açık TODO/FIXME |
 
 ## Doğrulanmış yanlış pozitifler (elle incelendi, sayıma girmez)
@@ -80,7 +82,6 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `SEC-HTTP` `server/analytics-server.mjs` (16.12.2026): `new URL(req.url, "http://x")` yalnız göreli yolu ayrıştırmak için sahte taban; ağa istek gitmez
 - `PERF-DYN-RE` `src/components/Preview.tsx` (16.12.2026): köprü betiği başına tek sefer kurulan sabit desen; döngüde değil
 - `PERF-DYN-RE` `src/services/testParse.ts` (16.12.2026): test çıktısı ayrıştırmada çalıştırıcı başına birkaç kez; desen yalnız sabit sözcük içerir (kullanıcı girdisi yok)
-- `PERF-LS-WRITE` `src/components/DiffHunks.tsx` (14.12.2026): yalnız tıklamayla açma/kapama (tek boolean); sık yol değil
 - `PERF-LS-WRITE` `src/components/GitPanel.tsx` (14.12.2026): bölüm açma/kapama durumu yalnız tıklamayla değişir (effect yalnız [open] bağımlı); taslak yazımı zaten 400 ms gecikmeli
 - `PERF-LISTENER-LEAK` `src/components/Preview.tsx` (14.12.2026): 3 dinleyici iframe'e enjekte edilen köprü betiğinin içinde (şablon metin) ve iframe ile birlikte yok olur; pencere 'message' dinleyicisi temizlenir
 - `PERF-LISTENER-LEAK` `src/components/ResizeHandle.tsx` (14.12.2026): pagehide/visibilitychange boşaltma dinleyicileri sayfa ömrü boyunca tek sefer (flushHooked) kurulur; kaldırılmaları gerekmez
@@ -91,19 +92,19 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 96/100** (ceza: yaklaşan boyut −4)
+- **Kasa sağlık skoru: 90/100** (ceza: yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/git-github|git-github]] 16 KB, [[actions/terminal|terminal]] 18 KB
-- Diğer büyük notlar: `docs/brain/DECISIONS.md` 55 KB
+- Yaklaşan (≥ 16 KB): [[actions/extensions|extensions]] 16 KB, [[actions/git-github|git-github]] 19 KB, [[actions/qa-automation|qa-automation]] 17 KB, [[actions/terminal|terminal]] 19 KB, [[actions/ui-design|ui-design]] 16 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 17 KB
+- Diğer büyük notlar: `docs/brain/DECISIONS.md` 65 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, mcp, merge-conflicts, motion, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/219
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/229
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 1983, `src/i18n/uiTextTheme.ts` 1479, `src/components/FileTree.tsx` 1337, `src/components/GitPanel.tsx` 1231, `src/components/SettingsPage.tsx` 1158, `src/components/AIAssistant.tsx` 1017
-- Üretim paketi (dist varsa): toplam JS 10458 KB; en büyük: PtyView-BVLJ3Dc0.js 344 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 1983, `src/i18n/uiTextTheme.ts` 1479, `src/components/FileTree.tsx` 1341, `src/components/GitPanel.tsx` 1212, `src/components/SettingsPage.tsx` 1165, `src/types.ts` 1049
+- Üretim paketi (dist varsa): toplam JS 10710 KB; en büyük: PtyView-B71nrSR8.js 344 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB

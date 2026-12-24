@@ -1475,11 +1475,10 @@ async function gitLocal() {
     ok(/-l5/.test(cached2) && /\+y1/.test(cached2) && !/X2/.test(cached2), 'silinen satır da sahnelendi, X2 hâlâ sahnede değil', cached2);
     // Esc: odak açma düğmesine döner
     ok(await waitFor(() => app.ev(`document.querySelectorAll('button[aria-label^="Satırları seç"]').length >= 1`), 6000), 'liste yenilendi');
-    // geri al (discard): ilk blok (l2 → X2) satırları çalışma ağacından atılır; onay penceresi otomatik kabul
-    await app.call(`function () { window.confirm = () => true; }`);
+    // geri al (discard): ilk blok (l2 → X2) satırları çalışma ağacından atılır; uygulama içi onay penceresi (alertdialog) kabul edilir
     ok(await openLines(0), 'ilk blokta satır seçimi açıldı'); await sleep(500);
     await app.click('Tümünü seç'); await sleep(200);
-    ok(await app.click('Seçili satırları geri al'), 'geri al düğmesi tıklandı'); await sleep(1500);
+    ok(await app.click('Seçili satırları geri al'), 'geri al düğmesi tıklandı'); await sleep(600); ok(await app.ev(`(() => { const b = [...document.querySelectorAll('[role=alertdialog] button')].find((x) => x.innerText.includes('Seçili satırları geri al')); if (b) b.click(); return !!b; })()`), 'uygulama içi onay penceresi kabul edildi'); await sleep(1500);
     const wt = fs.readFileSync(fa, 'utf8').replace(/\r/g, '');
     ok(!/X2/.test(wt) && /\nl2\n/.test(wt) && /y2/.test(wt), 'X2 çalışma ağacından atıldı (l2 geri geldi), diğer değişiklikler yerinde', wt);
 
@@ -2230,7 +2229,7 @@ async function viewers() {
     ok(await waitFor(() => app.ev(`document.body.innerText.includes('Daha fazla yükle (500 / 40000)')`), 5000), '"Daha fazla yükle (500 / 40000)" satırı göründü');
     ok(await clickSel(app, JT + ' [role=treeitem]', 'Daha fazla yükle (500 / 40000)'), '"daha fazla" tıklandı');
     await app.ev(`(() => { const t = document.querySelector('[role=tree][aria-label="buyuk.json"]'); t.scrollTop = t.scrollHeight; return true; })()`); await sleep(700);
-    ok(await waitFor(() => app.ev(`document.body.innerText.includes('Daha fazla yükle (1000 / 40000)')`), 8000), 'ikinci sayfa yüklendi (1000 / 40000)');
+    ok(await waitFor(() => app.ev(`(() => { const t = document.querySelector('[role=tree][aria-label="buyuk.json"]'); if (t) t.scrollTop = t.scrollHeight; return document.body.innerText.includes('Daha fazla yükle (1000 / 40000)'); })()`), 12000), 'ikinci sayfa yüklendi (1000 / 40000)');
     await app.ev(`(() => { const t = document.querySelector('[role=tree][aria-label="buyuk.json"]'); t.scrollTop = 0; return true; })()`); await sleep(400);
     ok(await clickSel(app, JT + ' [role=treeitem][aria-level="2"]', '^kayitlar'), '"kayitlar" katlandı'); await sleep(600);
     ok(await clickSel(app, JT + ' [role=treeitem][aria-level="2"]', '^son'), '"son" satırı seçildi');

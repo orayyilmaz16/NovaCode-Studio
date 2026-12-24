@@ -5,6 +5,7 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextGitConflict';
 import { useConfirm } from './ConfirmDialog';
 import { useFocusTrap } from '../services/useFocusTrap';
+import { onRadioKeyDown, radioTab } from '../services/radioNav';
 import { KIND_KEY, OPERATION_KEY, blockLevel, emptyChoices, errorKey, hasOperation, progress, setAll, setOne, unresolvedCount, type Choice } from '../services/conflictModel';
 
 /**
@@ -49,9 +50,9 @@ export const ConflictBlockView: React.FC<BlockViewProps> = ({ block, index, tota
       <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
         <span className="text-zinc-300">{t('gcfBlockN').replace('{n}', String(index + 1)).replace('{total}', String(total)).replace('{line}', String(block.line))}</span>
         <span className="flex-1" />
-        <div role="radiogroup" aria-label={t('gcfPickFor').replace('{n}', String(index + 1))} className="flex items-center gap-1">
-          {opts.map((o) => (
-            <button key={o.v} type="button" role="radio" aria-checked={choice === o.v} data-choice={o.v} onClick={() => onChoose(choice === o.v ? null : o.v)} className={`btn-ghost ${choice === o.v ? 'border-indigo-500! text-indigo-300' : ''}`}>
+        <div role="radiogroup" aria-label={t('gcfPickFor').replace('{n}', String(index + 1))} onKeyDown={onRadioKeyDown} className="flex items-center gap-1">
+          {opts.map((o, oi) => (
+            <button key={o.v} type="button" role="radio" aria-checked={choice === o.v} tabIndex={radioTab(oi, opts.findIndex((x) => x.v === choice))} data-choice={o.v} onClick={() => onChoose(choice === o.v ? null : o.v)} className={`btn-ghost ${choice === o.v ? 'border-indigo-500! text-indigo-300' : ''}`}>
               {choice === o.v && <Check size={11} className="inline me-1" aria-hidden />}{o.label}
             </button>
           ))}

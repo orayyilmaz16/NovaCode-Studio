@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **220** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **21**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **229** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -47,7 +47,7 @@
 			"x": 496,
 			"y": -64,
 			"width": 488,
-			"height": 3248,
+			"height": 3296,
 			"color": "4"
 		},
 		{
@@ -123,7 +123,7 @@
 		{
 			"id": "t-collab-invite",
 			"type": "text",
-			"text": "## collab-invite (2 test)\n\n[[collab-invite]]\n\n`collab-invite` · `collab-peers`",
+			"text": "## collab-invite (3 test)\n\n[[collab-invite]]\n\n`collab-invite` · `collab-peers` · `viewers-extra`",
 			"x": 520,
 			"y": 1412,
 			"width": 440,
@@ -133,11 +133,11 @@
 		{
 			"id": "t-data-viewers",
 			"type": "text",
-			"text": "## data-viewers (2 test)\n\n[[data-viewers]]\n\n`viewers` · `viewer-tools`",
+			"text": "## data-viewers (4 test)\n\n[[data-viewers]]\n\n`viewers` · `viewer-tools` · `viewers-extra` · `json-index`",
 			"x": 520,
 			"y": 1600,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "4"
 		},
 		{
@@ -145,7 +145,7 @@
 			"type": "text",
 			"text": "## debugging (2 test)\n\n[[debugging]]\n\n`debug` · `debug-ai`",
 			"x": 520,
-			"y": 1788,
+			"y": 1812,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -155,7 +155,7 @@
 			"type": "text",
 			"text": "## devcontainer (1 test)\n\n[[devcontainer]]\n\n`devcontainer`",
 			"x": 520,
-			"y": 1976,
+			"y": 2000,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -165,7 +165,7 @@
 			"type": "text",
 			"text": "## doc-sync (3 test)\n\n[[doc-sync]]\n\n`docsync` · `open-items` · `error-loop`",
 			"x": 520,
-			"y": 2164,
+			"y": 2188,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -175,7 +175,7 @@
 			"type": "text",
 			"text": "## editor-tools (6 test)\n\n[[editor-tools]]\n\n`bookmarks` · `pinned-tabs` · `editor-menus` · `workflow-tools` · `editor-explorer` · `editor-nav4`",
 			"x": 520,
-			"y": 2352,
+			"y": 2376,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -185,7 +185,7 @@
 			"type": "text",
 			"text": "## explorer (12 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +6",
 			"x": 520,
-			"y": 2564,
+			"y": 2588,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -193,19 +193,19 @@
 		{
 			"id": "t-extensions",
 			"type": "text",
-			"text": "## extensions (3 test)\n\n[[extensions]]\n\n`extensions` · `ext-sandbox` · `ext-sandbox-host`",
+			"text": "## extensions (5 test)\n\n[[extensions]]\n\n`extensions` · `ext-sandbox` · `ext-sandbox-host` · `ext-signature` · `ext-api-tuning`",
 			"x": 520,
-			"y": 2800,
+			"y": 2824,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "4"
 		},
 		{
 			"id": "t-git-github",
 			"type": "text",
-			"text": "## git-github (15 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +9",
+			"text": "## git-github (20 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +14",
 			"x": 520,
-			"y": 2988,
+			"y": 3036,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -387,7 +387,7 @@
 			"x": 1536,
 			"y": -64,
 			"width": 488,
-			"height": 3060,
+			"height": 3084,
 			"color": "5"
 		},
 		{
@@ -443,11 +443,11 @@
 		{
 			"id": "t-sqlite-viewer",
 			"type": "text",
-			"text": "## sqlite-viewer (3 test)\n\n[[sqlite-viewer]]\n\n`sqlite-viewer` · `db-history` · `viewers`",
+			"text": "## sqlite-viewer (4 test)\n\n[[sqlite-viewer]]\n\n`sqlite-viewer` · `db-history` · `viewers` · `viewers-extra`",
 			"x": 1560,
 			"y": 1060,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "5"
 		},
 		{
@@ -455,7 +455,7 @@
 			"type": "text",
 			"text": "## sync-deploy (3 test)\n\n[[sync-deploy]]\n\n`sync` · `syncserver` · `syncserver-github`",
 			"x": 1560,
-			"y": 1248,
+			"y": 1272,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -465,7 +465,7 @@
 			"type": "text",
 			"text": "## templates (2 test)\n\n[[templates]]\n\n`templates` · `template-fresh`",
 			"x": 1560,
-			"y": 1436,
+			"y": 1460,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -475,7 +475,7 @@
 			"type": "text",
 			"text": "## terminal (11 test)\n\n[[terminal]]\n\n`term` · `terminal-menu` · `pty` · `ports` · `commit-type` · `terminal-wrap-split` · +5",
 			"x": 1560,
-			"y": 1624,
+			"y": 1648,
 			"width": 440,
 			"height": 172,
 			"color": "5"
@@ -485,7 +485,7 @@
 			"type": "text",
 			"text": "## testing (4 test)\n\n[[testing]]\n\n`run-tests` · `testrun` · `testparse` · `boot-check`",
 			"x": 1560,
-			"y": 1836,
+			"y": 1860,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -495,7 +495,7 @@
 			"type": "text",
 			"text": "## text-buffer (4 test)\n\n[[text-buffer]]\n\n`snippets-io` · `textbuffer` · `history` · `snippets`",
 			"x": 1560,
-			"y": 2024,
+			"y": 2048,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -505,7 +505,7 @@
 			"type": "text",
 			"text": "## ui-design (8 test)\n\n[[ui-design]]\n\n`confirm-dialog` · `radio-nav` · `sidebar-responsive` · `stored-number` · `layout-menu` · `location-picker` · +2",
 			"x": 1560,
-			"y": 2212,
+			"y": 2236,
 			"width": 440,
 			"height": 196,
 			"color": "5"
@@ -515,7 +515,7 @@
 			"type": "text",
 			"text": "## updates (3 test)\n\n[[updates]]\n\n`update` · `whats-new` · `product-support`",
 			"x": 1560,
-			"y": 2448,
+			"y": 2472,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -525,7 +525,7 @@
 			"type": "text",
 			"text": "## versioning (3 test)\n\n[[versioning]]\n\n`release` · `changelog-fragments` · `release-beta`",
 			"x": 1560,
-			"y": 2636,
+			"y": 2660,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -535,7 +535,7 @@
 			"type": "text",
 			"text": "## wiki (2 test)\n\n[[wiki]]\n\n`wiki` · `obsidian`",
 			"x": 1560,
-			"y": 2824,
+			"y": 2848,
 			"width": 440,
 			"height": 148,
 			"color": "5"

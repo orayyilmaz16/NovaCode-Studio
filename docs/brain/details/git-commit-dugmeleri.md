@@ -33,8 +33,6 @@ purpose: Commit kutusundaki yapay zekâ düğmesi, akıllı ana düğme ve biçi
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[git-github]]
-- **Kardeş notlar:** [[git-cakisma-cozucu]] · [[git-commit-akisi]] · [[git-gecmis-dallar]]
-
-- **Kardeş notlar:** [[git-commit-akisi]] · [[git-gecmis-arama-stash-bisect]] · [[git-gecmis-dallar]]
+- **Kardeş notlar:** [[git-cakisma-cozucu]] · [[git-commit-akisi]] · [[git-gecmis-arama-stash-bisect]] · [[git-gecmis-dallar]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

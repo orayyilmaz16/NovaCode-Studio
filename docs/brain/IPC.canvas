@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **286** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **302** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -33,7 +33,7 @@
 		{
 			"id": "ipc-0",
 			"type": "text",
-			"text": "## electron/git (64 kanal)\n\nÖnekler: `git` 49 · `github` 15\n\nİzleyen aksiyonlar: [[git-github]]",
+			"text": "## electron/git (76 kanal)\n\nÖnekler: `git` 61 · `github` 15\n\nİzleyen aksiyonlar: [[git-github]]",
 			"x": 660,
 			"y": 0,
 			"width": 420,
@@ -43,7 +43,7 @@
 		{
 			"id": "ipc-1",
 			"type": "text",
-			"text": "## electron/workspace (60 kanal)\n\nÖnekler: `fs` 15 · `extsb` 11 · `ext` 6 · `history` 5\n\nİzleyen aksiyonlar: [[editor-tools]] · [[explorer]] · [[extensions]] · [[preview]]",
+			"text": "## electron/workspace (64 kanal)\n\nÖnekler: `fs` 15 · `extsb` 11 · `ext` 6 · `history` 5\n\nİzleyen aksiyonlar: [[data-viewers]] · [[editor-tools]] · [[explorer]] · [[extensions]]",
 			"x": 660,
 			"y": 188,
 			"width": 420,
