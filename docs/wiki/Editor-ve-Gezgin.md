@@ -130,3 +130,4 @@ Komut paletinden **Dev Container yapılandırması oluştur** (ya da genişleteb
 - **SFTP aktarma:** Uzak menüsünden "SFTP aktarımları" ya da Gezgin'de uzak dosyaya sağ tık: indir / buraya yükle. İlerleme çubuğu ve iptal vardır; yerel yolu yalnız sistem penceresi seçer.
 - **Otomatik yeniden bağlanma:** SSH kopunca beklemeyle yeniden denenir. Parola saklanmaz; ajan dışında sorulur. Sunucu parmak izi değiştiyse otomatik bağlanılmaz.
 - **SQLite:** tablolarda sayfalama, sütun sıralama, şema görünümü, CSV ayırıcı seçimi, JSON olarak kopyala. **Defter:** .py olarak dışa aktar, hücre süresi. **Ortak düzenleme:** katılımcıya git/takip et; takma ad ve renk yalnız bu cihazda.
+- **OpenAPI önizleme:** `openapi.yaml`, `swagger.json` gibi dosyalarda görüntüleyici düğmesi işlemleri etikete göre listeler, süzer; bir isteği (ya da görünenlerin hepsini) `.http` dosyası olarak kopyalar (REST Client biçimi, şemadan örnek gövde; ağ isteği yok, kimlik için yalnız `<TOKEN>` yer tutucusu).

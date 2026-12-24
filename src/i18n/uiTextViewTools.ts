@@ -109,6 +109,48 @@ export const VIEWTOOLS_TEXT = {
   vtNbDocFail: {
     tr: "Dosya kaydedilemedi.", en: "The file could not be saved.", de: "Die Datei konnte nicht gespeichert werden.", ru: "Не удалось сохранить файл.", ar: "تعذر حفظ الملف.", es: "No se pudo guardar el archivo.", fr: "Le fichier n'a pas pu être enregistré.", az: "Fayl yadda saxlanıla bilmədi.",
   },
+  oaFilter: {
+    tr: "İşlem ara (yol, özet, etiket)", en: "Filter operations (path, summary, tag)", de: "Operationen filtern (Pfad, Zusammenfassung, Tag)", ru: "Фильтр операций (путь, описание, тег)", ar: "تصفية العمليات (المسار، الملخص، الوسم)", es: "Filtrar operaciones (ruta, resumen, etiqueta)", fr: "Filtrer les opérations (chemin, résumé, tag)", az: "Əməliyyatları süz (yol, xülasə, etiket)",
+  },
+  oaOps: {
+    tr: "{n} işlem · {m} şema", en: "{n} operations · {m} schemas", de: "{n} Operationen · {m} Schemas", ru: "Операций: {n} · схем: {m}", ar: "{n} عملية · {m} مخطط", es: "{n} operaciones · {m} esquemas", fr: "{n} opérations · {m} schémas", az: "{n} əməliyyat · {m} sxem",
+  },
+  oaTruncated: {
+    tr: "İlk 500 işlem gösterilir.", en: "Only the first 500 operations are shown.", de: "Nur die ersten 500 Operationen werden angezeigt.", ru: "Показаны только первые 500 операций.", ar: "تُعرض أول 500 عملية فقط.", es: "Solo se muestran las primeras 500 operaciones.", fr: "Seules les 500 premières opérations sont affichées.", az: "Yalnız ilk 500 əməliyyat göstərilir.",
+  },
+  oaCopyHttp: {
+    tr: ".http olarak kopyala", en: "Copy as .http", de: "Als .http kopieren", ru: "Копировать как .http", ar: "نسخ بصيغة .http", es: "Copiar como .http", fr: "Copier en .http", az: ".http kimi kopyala",
+  },
+  oaCopyAll: {
+    tr: "Görünenlerin hepsini .http kopyala", en: "Copy all shown as .http", de: "Alle angezeigten als .http kopieren", ru: "Копировать все показанные как .http", ar: "نسخ كل المعروض بصيغة .http", es: "Copiar todo lo mostrado como .http", fr: "Copier tout l’affiché en .http", az: "Göstərilənlərin hamısını .http kopyala",
+  },
+  oaSaveAll: {
+    tr: ".http dosyası indir", en: "Download .http file", de: ".http-Datei herunterladen", ru: "Скачать файл .http", ar: "تنزيل ملف .http", es: "Descargar archivo .http", fr: "Télécharger le fichier .http", az: ".http faylını yüklə",
+  },
+  oaCopied: {
+    tr: "{n} istek kopyalandı (.http).", en: "{n} request(s) copied (.http).", de: "{n} Anfrage(n) kopiert (.http).", ru: "Скопировано запросов: {n} (.http).", ar: "تم نسخ {n} طلب (.http).", es: "{n} solicitud(es) copiada(s) (.http).", fr: "{n} requête(s) copiée(s) (.http).", az: "{n} sorğu kopyalandı (.http).",
+  },
+  oaNoOps: {
+    tr: "Eşleşen işlem yok.", en: "No matching operations.", de: "Keine passenden Operationen.", ru: "Подходящих операций нет.", ar: "لا توجد عمليات مطابقة.", es: "No hay operaciones coincidentes.", fr: "Aucune opération correspondante.", az: "Uyğun əməliyyat yoxdur.",
+  },
+  oaUntagged: {
+    tr: "Etiketsiz", en: "Untagged", de: "Ohne Tag", ru: "Без тега", ar: "بدون وسم", es: "Sin etiqueta", fr: "Sans tag", az: "Etiketsiz",
+  },
+  oaDeprecated: {
+    tr: "eskimiş", en: "deprecated", de: "veraltet", ru: "устарело", ar: "مهمل", es: "obsoleto", fr: "obsolète", az: "köhnəlmiş",
+  },
+  oaErrTooLarge: {
+    tr: "Belge 2 MB'tan büyük; önizleme açılmadı.", en: "The document is larger than 2 MB; preview not opened.", de: "Das Dokument ist größer als 2 MB; Vorschau nicht geöffnet.", ru: "Документ больше 2 МБ; предпросмотр не открыт.", ar: "المستند أكبر من 2 ميغابايت؛ لم تُفتح المعاينة.", es: "El documento supera los 2 MB; no se abrió la vista previa.", fr: "Le document dépasse 2 Mo ; l’aperçu n’est pas ouvert.", az: "Sənəd 2 MB-dan böyükdür; önizləmə açılmadı.",
+  },
+  oaErrParse: {
+    tr: "Belge ayrıştırılamadı (YAML/JSON hatası).", en: "The document could not be parsed (YAML/JSON error).", de: "Das Dokument konnte nicht gelesen werden (YAML/JSON-Fehler).", ru: "Не удалось разобрать документ (ошибка YAML/JSON).", ar: "تعذّر تحليل المستند (خطأ YAML/JSON).", es: "No se pudo analizar el documento (error de YAML/JSON).", fr: "Impossible d’analyser le document (erreur YAML/JSON).", az: "Sənəd təhlil edilə bilmədi (YAML/JSON xətası).",
+  },
+  oaErrNot: {
+    tr: "Bu dosya OpenAPI/Swagger belgesi değil.", en: "This file is not an OpenAPI/Swagger document.", de: "Diese Datei ist kein OpenAPI/Swagger-Dokument.", ru: "Этот файл не является документом OpenAPI/Swagger.", ar: "هذا الملف ليس مستند OpenAPI/Swagger.", es: "Este archivo no es un documento OpenAPI/Swagger.", fr: "Ce fichier n’est pas un document OpenAPI/Swagger.", az: "Bu fayl OpenAPI/Swagger sənədi deyil.",
+  },
+  oaNote: {
+    tr: "Önizleme yerelde çalışır, ağ isteği yapmaz. Üretilen .http dosyasına gerçek anahtar yazma.", en: "The preview runs locally and makes no network requests. Never put real keys in the generated .http file.", de: "Die Vorschau läuft lokal und sendet keine Netzwerkanfragen. Schreiben Sie keine echten Schlüssel in die erzeugte .http-Datei.", ru: "Предпросмотр работает локально и не делает сетевых запросов. Не записывайте реальные ключи в созданный .http.", ar: "تعمل المعاينة محليًا ولا ترسل طلبات شبكة. لا تكتب مفاتيح حقيقية في ملف .http المُنشأ.", es: "La vista previa funciona en local y no hace peticiones de red. No escribas claves reales en el .http generado.", fr: "L’aperçu fonctionne en local et ne fait aucune requête réseau. N’écrivez pas de vraies clés dans le .http généré.", az: "Önizləmə lokal işləyir və şəbəkə sorğusu etmir. Yaradılan .http faylına real açar yazmayın.",
+  },
 } satisfies Record<string, Dict>;
 
 export type VtTextKey = keyof typeof VIEWTOOLS_TEXT;

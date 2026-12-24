@@ -21,6 +21,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[docs/brain/actions/audit|audit]] (2): [[DECISIONS#24.12.2026 — Küçük işler + erişilebilirlik turu ortak onay köprüsü, roving tabindex, kontrast/açık tema AA, Agent Window "hatayı yapay zekâya sor", textbuffer son satır sonu, a11y-audit genişletme (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Küçük işler + erişilebilirlik turu…]] · [[DECISIONS#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:aud…]]
 <!-- vault:topics:end -->
 
+### 24.12.2026 — OpenAPI önizleme için `js-yaml` doğrudan bağımlılık
+- **Karar:** YAML OpenAPI belgelerini okumak için `js-yaml` (MIT, ücretsiz, açık kaynak) doğrudan bağımlılık yapıldı (+ `@types/js-yaml` dev). Zaten kilit dosyasında dolaylı (electron-builder) vardı; yeni paket indirilmedi, yalnız sürüm sabitlendi. Yalnız `JSON_SCHEMA` ile ve OpenAPI görünümü açılınca tembel yüklenir.
+- **Gerekçe:** güvenli bir YAML ayrıştırıcıyı elle yazmak riskliydi; mevcut çözüm (var olan paket) yeni tedarik zinciri yüzeyi eklemiyor. Ağ/ücret yok.
+- **Geri dönüş:** `OpenApiView`'da JSON dışı belgeler reddedilir, paket kaldırılabilir.
+
 ### 24.12.2026 — 6. iş yükü: özellikler tek tek doğrulanıp yalnız gerçek boşluklar yapılır
 - **Karar:** listedeki maddeler yazılmadan önce kodda aranır; var olanlar (sohbet Markdown dışa aktarma, zen kipi, SQLite geçmişi/dışa aktarma, Başlarken listesi) yeniden yazılmaz, eksik yanları tamamlanır. Dışa aktarılan sohbet metni sır maskelemeden geçer.
 - **Gerekçe:** iş yükü listesinde "sırlar maskeli" yazılan dışa aktarmada maskeleme aslında yoktu; yinelenen kod yerine boşluk kapatıldı.

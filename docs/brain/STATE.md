@@ -202,7 +202,7 @@
 | `src/components/ConnectorsWindow.tsx` | 396 |
 | `src/components/CsvView.tsx` | 146 |
 | `src/components/CustomizationsWindow.tsx` | 294 |
-| `src/components/DataViewer.tsx` | 17 |
+| `src/components/DataViewer.tsx` | 19 |
 | `src/components/DbView.tsx` | 240 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
@@ -260,6 +260,7 @@
 | `src/components/NewProjectDialog.tsx` | 92 |
 | `src/components/NotebookView.tsx` | 198 |
 | `src/components/OllamaManager.tsx` | 96 |
+| `src/components/OpenApiView.tsx` | 87 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
 | `src/components/PortsPanel.tsx` | 152 |
@@ -428,6 +429,7 @@
 | `src/services/newProject.ts` | 3 |
 | `src/services/notebook.ts` | 173 |
 | `src/services/ollamaModels.ts` | 29 |
+| `src/services/openapiSpec.ts` | 206 |
 | `src/services/palettes.ts` | 262 |
 | `src/services/panelLayout.ts` | 51 |
 | `src/services/panelSections.ts` | 51 |
@@ -523,7 +525,7 @@
 | `src/services/useWorkspaceOpen.ts` | 154 |
 | `src/services/userSnippets.ts` | 57 |
 | `src/services/viewerClipboard.ts` | 10 |
-| `src/services/viewerKind.ts` | 23 |
+| `src/services/viewerKind.ts` | 26 |
 | `src/services/viewerTools.ts` | 242 |
 | `src/services/whatsNew.ts` | 114 |
 | `src/services/workspaceSettings.ts` | 33 |
@@ -576,7 +578,7 @@
 | `src/i18n/uiTextTerm.ts` | 93 |
 | `src/i18n/uiTextTheme.ts` | 1484 |
 | `src/i18n/uiTextViewExtra.ts` | 135 |
-| `src/i18n/uiTextViewTools.ts` | 116 |
+| `src/i18n/uiTextViewTools.ts` | 158 |
 | `src/i18n/uiTextViewers.ts` | 191 |
 | `src/i18n/uiTextWorkflow.ts` | 42 |
 
@@ -608,7 +610,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 2522 |
+| `scripts/e2e-live.cjs` | 2539 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/fake-ssh-server.cjs` | 158 |
@@ -794,6 +796,7 @@
 | `scripts/tests/obsidian.test.cjs` | 94 |
 | `scripts/tests/ollama-manager.test.cjs` | 122 |
 | `scripts/tests/open-items.test.cjs` | 87 |
+| `scripts/tests/openapi-spec.test.cjs` | 107 |
 | `scripts/tests/palettes.test.cjs` | 76 |
 | `scripts/tests/panel-layout.test.cjs` | 59 |
 | `scripts/tests/panel-sizes.test.cjs` | 22 |
