@@ -25,7 +25,7 @@ macOS'ta `Ctrl` yerine `⌘` kullanılır. Hepsini Ayarlar → Kısayollar'dan d
 
 - **`Ctrl+F1`** (ya da Komut Paleti ya da Yardım menüsü): tüm kısayolları gruplu ve aranabilir gösteren salt okunur pencere. Tuşlar senin ayarlarına göre görünür; "özel" ve "sabit" olanlar etiketlenir. Düzenlemek için penceredeki "Kısayolları düzenle" düğmesi.
 - Karşılama sayfasındaki **Başlarken** listesi 6 adımda ilk kullanımı gösterir (klasör aç, dosya, yapay zekâ, Git, terminal, kısayollar). İlerleme yalnız bu cihazda tutulur; "Rehberi gizle" ile kapanır.
-- Ekran okuyucu: etkin sekme değişince ve kaydedilince kısa bir duyuru yapılır. Windows Yüksek Karşıtlık ve işletim sisteminin "daha yüksek kontrast" ayarı otomatik desteklenir.
+- Ekran okuyucu: etkin sekme değişince ve dosya gerçekten kaydedilince kısa bir duyuru yapılır (Ctrl+Z ile kaydedilmiş içeriğe dönmek duyuru çıkarmaz). Komut paleti, yeni proje ve sekme grupları pencerelerinde Tab pencere içinde döner, Esc her durumda kapatır ve odağı geldiği yere geri verir. Windows Yüksek Karşıtlık ve işletim sisteminin "daha yüksek kontrast" ayarı otomatik desteklenir.
 
 ## Ayrıca bak
 

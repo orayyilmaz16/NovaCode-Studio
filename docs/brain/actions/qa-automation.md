@@ -3,8 +3,8 @@ action: qa-automation
 purpose: Otomatik arayüz/çökme kalite sistemi: duman testi ve dil/boyut matrisi (smoke:ui/matrix), yerel çökme günlüğü, bulgu önceliklendirme skoru (triage), günlük QA kapısı ve sınırlar
 reads: [BRAIN, qa-agile, autopilot, monitoring, testing, security-kvkk]
 writes: [qa-agile, SMOKE, DECISIONS, AGENT, CHANGELOG]
-watches: [scripts/e2e-live.cjs, scripts/triage.mjs, electron/app/crashlog.cjs]
-enforcedBy: [scripts/tests/e2e-live.test.cjs, scripts/tests/triage.test.cjs, scripts/tests/crashlog.test.cjs]
+watches: [scripts/e2e-live.cjs, scripts/a11y-audit.cjs, scripts/lib/a11y-rules.cjs, scripts/triage.mjs, electron/app/crashlog.cjs]
+enforcedBy: [scripts/tests/e2e-live.test.cjs, scripts/tests/a11y-audit.test.cjs, scripts/tests/triage.test.cjs, scripts/tests/crashlog.test.cjs]
 triggers: ["smoke", "duman testi", "arayüz çökmesi", "ui testi", "qa otomasyonu", "konsol hatası", "açılış süresi", "ErrorBoundary"]
 type: aksiyon
 ---
@@ -68,16 +68,23 @@ e2e:live senaryo turları (gezgin, kopyalama, yer imi, sekme sabitleme, yeniden 
 
 - Terminal bölme düğmesi artık menü açar ("Terminali böl" → "Yan yana böl" / "Bölmeyi kaldır"). `e2e-live.cjs` terminal senaryosu bu iki adıma uyarlandı; eski tek tık senaryosu 4 denetimi düşürüyordu (ürün hatası değil, senaryo eskimişti).
 
+## Erişilebilirlik denetimi `npm run a11y:audit` ve e2e `features` (24.12.2026)
+- **`scripts/a11y-audit.cjs`** (yeni bağımlılık yok): derlenmiş `dist/`'i yalnız 127.0.0.1'de sunar (`A11Y_PORT`, varsayılan 5461), gerçek Electron'u ayrı profil + geçici klasörle açar, dili `nova.settings.v1` ile değiştirip yeniden yükler ve **8 dil × ana ekranlar** (karşılama, editör, ayarlar, komut paleti, sekme grupları, kısayol sayfası, yeni proje, AI paneli) gezer. Kurallar: adsız düğme/alan/pencere, `alt`, pozitif `tabindex`, yinelenen id, `html lang/dir`, **pencerelerde** `aria-modal` + ad + Tab/Shift+Tab odak tuzağı + Esc ile kapanma, Tab gezintisinde görünmeyen/takılan/geri sıçrayan odak, **metin kontrastı** (computed style'dan; CSS değişkenleri çözülür, oklch/color-mix canvas ile sRGB'ye çevrilir; AA 4.5:1, büyük metin 3:1), **RTL (ar)** yön, yatay taşma, ekran dışı öğe, ters yerleşim. Çıktı `<çıktı>/a11y-audit.json`; hata varsa çıkış 1, kontrast ve odak sıçraması **uyarıdır** (`--strict` hata sayar, `--warn-only` 0). `--langs tr,ar`, `--out dizin`.
+- **Saf mantık** `scripts/lib/a11y-rules.cjs` (renk ayrıştırma, WCAG kontrast, odak sırası, RTL, özet/çıkış kodu) `scripts/tests/a11y-audit.test.cjs` ile sınanır (Electron gerekmez). Ekran metninden dosya yolu/kullanıcı klasörü rapora yazılmadan `<yol>` yapılır.
+- **İlk koşuda bulunan ve düzeltilenler:** komut paletinde odak tuzağı/Esc yoktu (Tab menü çubuğuna kaçıyor, odak girişten çıkınca Esc kapatmıyordu; `aria-modal` da eksikti), yeni proje penceresinde odak tuzağı yoktu, AI yazı alanı yalnız yer tutucuyla adlıydı, sekme grupları penceresinde grup silince odak gövdeye düşüp Esc çalışmıyordu. `useFocusTrap` artık odak gövdeye düşerse de Esc/Tab'ı en üstteki pencereye bağlar. Koyu temada `zinc-500` #858585 → #8c8c8c (4.47 → 4.9:1), `.motion-hint` dinlenme opaklığı 0.7 → 1, `.cmd-kbd` metni zinc-400, FileTree Ctrl+O ipucu `bg-black/20`.
+- **Açık (raporlanan) kontrast:** seçili satır zemini `rgb(50,52,90)` üstünde ikincil yol metni 3.5:1, Ayarlar sayfasındaki `zinc-600` satır numaraları 2.4:1, palet satır yolu 4.1:1. Bunlar tasarım jetonu kararı gerektirir.
+- **e2e `E2E_ONLY=features`:** gezgin `ext:ts` süzgeci (+Esc odak dönüşü), sekme grupları (kaydet/odak tuzağı/geri yükle/sil, depoda içerik yok), sohbet Ctrl+F (yerel tohumlu sohbet, ağ yok; Enter/Shift+Enter/Esc), CSV ızgarası + JSON ağacı (geçici dosya, süzgeç/arama), terminal bölme ayırıcısı (ok tuşları ±2/±10, fare sürükleme, çift tık eşitleme), Ctrl+F1 ve sekme grupları Esc odak dönüşü. Bulduğu hata: sürükleme `setPointerCapture`'a bağlıydı; yakalama düşünce hareket xterm'e gidip takılıyordu, ayırıcı artık pencere düzeyinde `pointermove/up` dinler.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[BRAIN]] · [[qa-agile]] · [[autopilot]] · [[monitoring]] · [[testing]] · [[security-kvkk]]
 - **Yazar:** [[qa-agile]] · [[SMOKE]] · [[DECISIONS]] · [[AGENT]] · [[CHANGELOG]]
 - **Ayrıntı notları:** [[qa-e2e-senaryolari]]
-- **Denetleyen testler:** `e2e-live.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
-- **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
+- **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
-- **Açık işler:** [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]]: SSH kapsamı gerçek sunucuda denenmedi (Git arayüzü e2e kısmı 23.12.2026'da E2E_ONLY=git i…
+- **Açık işler:** [[20261224-062235-a11y-audit-e2e-44b3|24.12.2026 · a11y-audit-e2e]]: seçili satır zemininde ikincil metin ve Ayarlar satır numaraları AA altı (token kararı). · [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]]: SSH kapsamı gerçek sunucuda denenmedi (Git arayüzü e2e kısmı 23.12.2026'da E2E_ONLY=git i…
 - **Son devir notları:** [[20261223-194905-e2e-terminal-bolme-menusu-723e|23.12.2026 · e2e-terminal-bolme-menusu]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]

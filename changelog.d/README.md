@@ -23,6 +23,10 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-062234-kontrast-aa-c51b|improve · Kontrast]] → [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[ui-design]]
+- [[20261224-062233-terminal-ayirici-surukleme-5215|fix · Terminal]] → [[terminal]] · [[explorer]]
+- [[20261224-062232-odak-tuzagi-esc-acaa|fix · Klavye]] → [[templates]] · [[search-palette]] · [[qa-agile]]
+- [[20261224-062232-kaydedildi-duyurusu-50f0|fix · Ekran okuyucu]] → [[docs/brain/actions/shortcuts|shortcuts]]
 - [[20261223-192933-git-head-karsilastir-8096|feat · Git HEAD ile karşılaştır]] → [[explorer]] · [[git-github]] · [[versioning]]
 - [[20261223-192932-git-gecmis-sayfalama-abad|feat · Geçmişte daha fazla commit]] → [[source-control]] · [[merge-conflicts]] · [[git-github]]
 - [[20261223-192931-git-satir-sahneleme-5c34|feat · Satır satır sahneleme]] → [[source-control]] · [[testing]] · [[git-github]]

@@ -14,7 +14,7 @@
   --color-zinc-200: #d4d4d4;
   --color-zinc-300: #cccccc;
   --color-zinc-400: #9d9d9d;
-  --color-zinc-500: #858585;
+  --color-zinc-500: #8c8c8c; /* AA: #1f1f1f üstünde 4.9:1 (önceki #858585 4.47:1 idi) */
   --color-zinc-600: #5a5a5a;
   --color-zinc-700: #3c3c3c;
   --color-zinc-800: #2b2b2b;
@@ -553,7 +553,7 @@ button.status-item:hover {
 .cmd-kbd {
   align-items: center; height: 18px; padding-inline: 6px; border-radius: 5px;
   font: 500 10.5px/1 var(--font-sans, system-ui); letter-spacing: 0.02em;
-  color: var(--color-zinc-500); background: color-mix(in srgb, var(--color-zinc-50) 7%, transparent);
+  color: var(--color-zinc-400); background: color-mix(in srgb, var(--color-zinc-50) 7%, transparent); /* AA: zinc-500 bu zeminde 4.37:1 idi */
   transition: background-color var(--dur-base) ease, color var(--dur-base) ease;
 }
 .cmd-search:hover .cmd-kbd { color: var(--color-zinc-300); background: color-mix(in srgb, var(--color-zinc-50) 12%, transparent); }
@@ -926,8 +926,8 @@ button.status-item:hover {
   :dir(rtl) .motion-arrow { transform: translateX(4px) scaleX(-1); }
   :dir(rtl) .group:hover .motion-arrow, :dir(rtl) .group:focus-visible .motion-arrow { transform: translateX(0) scaleX(-1); }
 
-  /* İkincil bilgi (kısayol, yol): hover sonrası kısa gecikmeyle belirginleşir */
-  .motion-hint { opacity: 0.7; transition: opacity var(--dur-base) ease; }
+  /* İkincil bilgi (kısayol, yol): hover geçişi için sınıf korunur; dinlenme opaklığı AA için 1 */
+  .motion-hint { opacity: 1; transition: opacity var(--dur-base) ease; } /* dinlenmede soluk (0.7) idi: kısayol ipuçları AA altına düşüyordu (3.1:1); tam görünür kalır */
   .group:hover .motion-hint { opacity: 1; transition-delay: var(--hover-delay); }
 
   /* Bağlantı alt çizgisi: ::after soldan sağa (RTL'de tersine) çizilir */

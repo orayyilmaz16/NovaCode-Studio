@@ -734,6 +734,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const canSend = (!!input.trim() || images.length > 0) && !busy;
   const icoBtn = 'size-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:bg-nv-hover motion-press disabled:opacity-40';
   const banner = 'mx-3 mt-2 p-2.5 rounded-lg border text-[11.5px] leading-snug';
+  const composerHint = !session?.messages.length ? t('aiPlaceholderIdea') : mode === 'agent' ? t('aiPlaceholderAgent') : t('aiPlaceholderAsk'); // yer tutucu + erişilebilir ad
 
   return (
     <div
@@ -949,7 +950,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             onSelect={(e) => setCaret(e.currentTarget.selectionStart ?? 0)}
             onKeyDown={(e) => { if (onPickKey(e)) return; if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input); } }}
             onPaste={(e) => { const f = Array.from(e.clipboardData.files); if (f.length) { e.preventDefault(); void addFiles(f); } }}
-            placeholder={!session?.messages.length ? t('aiPlaceholderIdea') : mode === 'agent' ? t('aiPlaceholderAgent') : t('aiPlaceholderAsk')}
+            placeholder={composerHint}
+            aria-label={composerHint}
             className="w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[12.5px] text-zinc-100 outline-none placeholder:text-zinc-500 min-h-9 max-h-42"
           />
           <div className="flex items-center gap-0.5 px-1.5 pb-1.5">

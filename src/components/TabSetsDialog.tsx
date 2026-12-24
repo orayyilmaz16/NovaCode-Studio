@@ -47,7 +47,7 @@ const TabSetsDialog: React.FC<{ openFiles: FileItem[]; activePath?: string; root
     onMessage(fill(t(r.missing ? 'eeTsRestoredMissing' : 'eeTsRestored'), { n: s.name, c: r.opened, m: r.missing }));
     onClose();
   };
-  const remove = (s: TabSet) => { setSets(deleteSet(store(), s.name)); const m = fill(t('eeTsDeleted'), { n: s.name }); setNote(m); onMessage(m); };
+  const remove = (s: TabSet) => { setSets(deleteSet(store(), s.name)); const m = fill(t('eeTsDeleted'), { n: s.name }); setNote(m); onMessage(m); document.getElementById('tabset-name')?.focus(); /* silinen düğmeyle odak yitmesin */ };
   const forget = () => {
     if (!sure) { setSure(true); return; }
     forgetAllSets(store()); setSets([]); setSure(false);

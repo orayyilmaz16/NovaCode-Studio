@@ -68,6 +68,7 @@
 | `test:serial` | `node scripts/run-tests.mjs --serial` |
 | `live:check` | `node scripts/live-check.cjs` |
 | `a11y:scan` | `node scripts/a11y-scan.cjs` |
+| `a11y:audit` | `node scripts/a11y-audit.cjs` |
 
 ## Dosya haritası
 ### Ana süreç ve preload
@@ -150,7 +151,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1000 |
+| `src/components/AIAssistant.tsx` | 1002 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
@@ -172,7 +173,7 @@
 | `src/components/ChatSessions.tsx` | 340 |
 | `src/components/ChipSlider.tsx` | 58 |
 | `src/components/CollabPeerList.tsx` | 91 |
-| `src/components/CommandPalette.tsx` | 197 |
+| `src/components/CommandPalette.tsx` | 202 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CommitTemplateButton.tsx` | 55 |
 | `src/components/CompletionIcon.tsx` | 14 |
@@ -228,7 +229,7 @@
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
-| `src/components/NewProjectDialog.tsx` | 93 |
+| `src/components/NewProjectDialog.tsx` | 91 |
 | `src/components/NotebookView.tsx` | 178 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
@@ -259,7 +260,7 @@
 | `src/components/TabSetsDialog.tsx` | 99 |
 | `src/components/TaskPicker.tsx` | 80 |
 | `src/components/Terminal.tsx` | 872 |
-| `src/components/TerminalDividers.tsx` | 89 |
+| `src/components/TerminalDividers.tsx` | 99 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
 | `src/components/TestPanel.tsx` | 223 |
 | `src/components/ThemeIo.tsx` | 90 |
@@ -434,7 +435,7 @@
 | `src/services/useExtSandbox.ts` | 29 |
 | `src/services/useFileMoves.ts` | 53 |
 | `src/services/useFileOperations.ts` | 320 |
-| `src/services/useFocusTrap.ts` | 59 |
+| `src/services/useFocusTrap.ts` | 76 |
 | `src/services/useGitHistoryPages.ts` | 73 |
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
@@ -498,6 +499,7 @@
 ### Betikler
 | Dosya | Satır |
 |---|---|
+| `scripts/a11y-audit.cjs` | 246 |
 | `scripts/a11y-scan.cjs` | 121 |
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 295 |
@@ -522,7 +524,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 1290 |
+| `scripts/e2e-live.cjs` | 1463 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/gen-file-icons.mjs` | 28 |
@@ -566,6 +568,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
+| `scripts/tests/a11y-audit.test.cjs` | 79 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
