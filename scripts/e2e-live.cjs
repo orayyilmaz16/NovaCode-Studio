@@ -434,9 +434,11 @@ async function kbPreset() {
       if (!(await dlg())) await app.key('Escape');
     }
     ok(await dlg(), 'kısayol düzenleyici açıldı, ön ayar seçici var');
-    const rowCombo = (label) => app.ev(`(() => { const r = [...document.querySelectorAll('[role=listitem]')].find((x) => x.innerText.includes(${JSON.stringify(label)})); return r ? r.innerText : ''; })()`);
-    const pick = (v) => app.ev(`(() => { const sel = document.querySelector('[data-kb-preset]'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(sel, ${JSON.stringify(v)}); sel.dispatchEvent(new Event('change', { bubbles: true })); })()`);
-    ok(/Ctrl\+D/.test(await rowCombo('Sonraki eşleşmeyi seç')) || /Ctrl\+D/.test(await app.ev(`document.querySelector('[role=list]').innerText`)), 'başlangıç: varsayılan Ctrl+D görünür');
+    // Değer koda gömülmez: üç sabit betik (kod üretiminde enterpolasyon yok)
+    const SET = (v) => `(() => { const sel = document.querySelector('[data-kb-preset]'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(sel, '${v}'); sel.dispatchEvent(new Event('change', { bubbles: true })); })()`;
+    const PICK = { jetbrains: SET('jetbrains'), sublime: SET('sublime'), default: SET('default') };
+    const pick = (v) => app.ev(PICK[v]);
+    ok(/Ctrl\+D/.test(await app.ev(`document.querySelector('[role=list]').innerText`)), 'başlangıç: varsayılan Ctrl+D görünür');
     await pick('jetbrains'); await sleep(600);
     const list = await app.ev(`document.querySelector('[role=list]').innerText`);
     ok(/Ctrl\+Shift\+A/.test(list) && /Alt\+J/.test(list), 'JetBrains: palet Ctrl+Shift+A, çoklu seçim Alt+J göründü', list.slice(0, 300));
