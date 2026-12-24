@@ -12,13 +12,15 @@ export const isChangedFile = (decor: Record<string, string> | undefined, path?: 
 
 /**
  * Yalnız değişen dosyaları ve onlara giden klasörleri bırakır. İçi henüz okunmamış (lazy) klasör, üst klasör işaretliyse
- * (içinde değişiklik var) korunur: açılınca içi yüklenir ve o zaman budanır.
+ * (içinde değişiklik var) korunur: açılınca içi yüklenir ve o zaman budanır. İzlenmeyen klasör ('U' işaretli) içeriğiyle birlikte kalır.
  */
 export function pruneToChanged(items: readonly FileItem[], decor: Record<string, string> | undefined): FileItem[] {
   const out: FileItem[] = [];
   for (const it of items) {
     if (it.type !== 'folder') { if (isChangedFile(decor, it.path)) out.push(it); continue; }
-    const marked = decor?.[norm(it.path)] === 'dir';
+    const mark = decor?.[norm(it.path)];
+    if (mark === 'U') { out.push(it); continue; } // izlenmeyen klasör: git içini daraltır, içindeki tüm dosyalar yenidir (dosya dosya işaretlenmez)
+    const marked = mark === 'dir';
     if (it.lazy && !it.children?.length) { if (marked) out.push(it); continue; }
     const kids = pruneToChanged(it.children ?? [], decor);
     if (kids.length) out.push({ ...it, children: kids });

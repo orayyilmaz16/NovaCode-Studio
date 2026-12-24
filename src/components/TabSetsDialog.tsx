@@ -2,8 +2,9 @@ import React, { useRef, useState } from 'react';
 import { Trash2, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextEdExplorer';
+import '../i18n/uiTextEdNav';
 import { useFocusTrap } from '../services/useFocusTrap';
-import { deleteSet, forgetAllSets, loadSets, MAX_SETS, pathsToSave, restoreSet, saveSet, type TabSet } from '../services/tabSets';
+import { deleteSet, forgetAllSets, loadSets, MAX_SETS, normRoot, pathsToSave, restoreSet, saveSet, visibleSets, type TabSet } from '../services/tabSets';
 import type { FileItem } from '../types';
 
 const store = (): Storage | null => { try { return window.localStorage; } catch { return null; } };
@@ -12,9 +13,10 @@ const fill = (s: string, v: Record<string, string | number>) => Object.entries(v
 
 /**
  * Sekme grupları: açık sekmeleri adla kaydet, tek tıkla geri yükle, tek tek sil ya da tümünü unut.
- * Yalnız dosya yolları + ad localStorage'a yazılır (içerik yok, ağ yok). Geri yükleme mevcut sekmeleri kapatmaz, olmayan dosyaları atlar.
+ * Yalnız dosya yolları + ad (+ "yalnız bu klasör" ise klasör yolu) localStorage'a yazılır (içerik yok, ağ yok). Geri yükleme varsayılan olarak mevcut sekmeleri kapatmaz,
+ * olmayan dosyaları atlar; "mevcut sekmeleri kapat" seçiliyse grup dışındaki sekmeler kapanır (kaydedilmemiş olan varsa Kaydet/Kaydetme/İptal sorulur, vazgeçilirse hiçbir şey değişmez).
  */
-const TabSetsDialog: React.FC<{ openFiles: FileItem[]; activePath?: string; rootPath: string | null; onClose: () => void; onMessage: (m: string) => void }> = ({ openFiles, activePath, rootPath, onClose, onMessage }) => {
+const TabSetsDialog: React.FC<{ openFiles: FileItem[]; activePath?: string; rootPath: string | null; onClose: () => void; onMessage: (m: string) => void; closeTabs?: (keep: (f: FileItem) => boolean) => Promise<boolean> }> = ({ openFiles, activePath, rootPath, onClose, onMessage, closeTabs }) => {
   const ref = useRef<HTMLDivElement>(null);
   useFocusTrap(ref, true, onClose);
   const [sets, setSets] = useState<TabSet[]>(() => loadSets(store()));
@@ -22,11 +24,14 @@ const TabSetsDialog: React.FC<{ openFiles: FileItem[]; activePath?: string; root
   const [note, setNote] = useState('');
   const [sure, setSure] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [folderOnly, setFolderOnly] = useState(true); // yeni grup yalnız bu klasörde görünsün
+  const [closeOld, setCloseOld] = useState(false); // geri yüklerken grup dışındaki sekmeleri kapat
+  const { shown, hidden } = visibleSets(sets, rootPath);
 
   const save = () => {
     const paths = pathsToSave(openFiles, rootPath);
     if (!name.trim()) { setNote(t('eeTsNoName')); return; }
-    const r = saveSet(store(), name, paths, activePath);
+    const r = saveSet(store(), name, paths, activePath, Date.now(), folderOnly ? rootPath : null);
     if (!r.ok) { setNote(r.reason === 'empty' ? t('eeTsNoFiles') : r.reason === 'full' ? fill(t('eeTsFull'), { c: MAX_SETS }) : r.reason === 'storage' ? t('eeTsStorage') : t('eeTsNoName')); return; }
     setSets(r.sets);
     const m = fill(t(r.replaced ? 'eeTsUpdated' : 'eeTsSaved'), { n: name.trim(), c: paths.length });
@@ -43,11 +48,13 @@ const TabSetsDialog: React.FC<{ openFiles: FileItem[]; activePath?: string; root
         const res = await window.electronAPI?.statMany?.(paths);
         return res?.success && res.stats ? new Set(Object.keys(res.stats)) : null;
       },
+      closeOthers: closeOld && closeTabs ? (keepPaths) => { const keep = new Set(keepPaths.map((p) => p.split('\\').join('/').toLowerCase())); return closeTabs((f) => !!f.path && keep.has(f.path.split('\\').join('/').toLowerCase())); } : undefined,
     });
+    if (r.cancelled) { setBusy(false); const m = t('ednTsCancelled'); setNote(m); onMessage(m); return; }
     onMessage(fill(t(r.missing ? 'eeTsRestoredMissing' : 'eeTsRestored'), { n: s.name, c: r.opened, m: r.missing }));
     onClose();
   };
-  const remove = (s: TabSet) => { setSets(deleteSet(store(), s.name)); const m = fill(t('eeTsDeleted'), { n: s.name }); setNote(m); onMessage(m); };
+  const remove = (s: TabSet) => { setSets(deleteSet(store(), s.name, s.root ?? '')); const m = fill(t('eeTsDeleted'), { n: s.name }); setNote(m); onMessage(m); };
   const forget = () => {
     if (!sure) { setSure(true); return; }
     forgetAllSets(store()); setSets([]); setSure(false);
@@ -69,21 +76,34 @@ const TabSetsDialog: React.FC<{ openFiles: FileItem[]; activePath?: string; root
             className="h-8 min-w-0 flex-1 rounded-md border border-nv-border bg-nv-input px-2 text-[12.5px] text-zinc-100 outline-none focus:border-indigo-500" />
           <button className="btn-primary shrink-0" onClick={save}>{t('eeTsSave')}</button>
         </div>
-        {sets.length === 0 ? (
+        {rootPath && (
+          <label className="mt-2 flex items-center gap-2 text-[12px] text-zinc-400">
+            <input type="checkbox" checked={folderOnly} onChange={(e) => setFolderOnly(e.target.checked)} />
+            {t('ednTsFolderOnly')}
+          </label>
+        )}
+        {shown.length === 0 ? (
           <p className="mt-4 text-[12.5px] text-zinc-500">{t('eeTsEmpty')}</p>
         ) : (
           <ul className="mt-3 max-h-64 overflow-y-auto" aria-label={t('eeTabSets')}>
-            {sets.map((s) => (
-              <li key={s.name} className="flex items-center gap-1 rounded-md hover:bg-nv-hover">
+            {shown.map((s) => (
+              <li key={`${s.name}\0${normRoot(s.root)}`} className="flex items-center gap-1 rounded-md hover:bg-nv-hover">
                 <button className="min-w-0 flex-1 truncate px-2 py-1.5 text-start text-[13px] text-zinc-200 motion-press" disabled={busy}
                   title={fill(t('eeTsRestore'), { n: s.name, c: s.paths.length })} aria-label={fill(t('eeTsRestore'), { n: s.name, c: s.paths.length })}
                   onClick={() => void restore(s)}>
-                  {s.name}<span className="ms-2 text-[11.5px] text-zinc-500">{s.paths.length}</span>
+                  {s.name}<span className="ms-2 text-[11.5px] text-zinc-500">{s.paths.length}</span>{s.root && <span className="ms-2 text-[11px] text-zinc-500">{t('ednTsThisFolder')}</span>}
                 </button>
                 <button className="icon-btn shrink-0" onClick={() => remove(s)} title={fill(t('eeTsDelete'), { n: s.name })} aria-label={fill(t('eeTsDelete'), { n: s.name })}><Trash2 size={14} /></button>
               </li>
             ))}
           </ul>
+        )}
+        {hidden > 0 && <p className="mt-2 text-[11.5px] text-zinc-500">{fill(t('ednTsHidden'), { c: hidden })}</p>}
+        {closeTabs && shown.length > 0 && (
+          <label className="mt-3 flex items-center gap-2 text-[12px] text-zinc-400">
+            <input type="checkbox" checked={closeOld} onChange={(e) => setCloseOld(e.target.checked)} />
+            {t('ednTsCloseOld')}
+          </label>
         )}
         {note && <p className="mt-3 text-[12px] text-zinc-400">{note}</p>}
         <p className="mt-3 text-[11.5px] leading-relaxed text-zinc-500">{t('eeTsPrivacy')}</p>

@@ -238,6 +238,8 @@ export interface GitStatus {
   files?: GitFile[];
   hasRemote?: boolean;
   merging?: boolean;
+  /** Çalışma klasörünün depo köküne göre yolu ("paket/ui/"); kök ise boş. Dosya yolları depo köküne görelidir. */
+  prefix?: string;
   changes: GitChange[];
 }
 
