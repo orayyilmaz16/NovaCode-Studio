@@ -303,9 +303,26 @@ export function slowNoticeAllowed(name: string, ignored: readonly string[], memB
 }
 
 // ---- workspace.search: argüman + sonuç doğrulama ----
-/** Arama argümanı: tek düz metin sorgusu (2-100 karakter), denetim/bidi karakteri yok. Regex değil, düz metindir. */
+/** İsteğe bağlı arama seçenekleri (2. argüman): yalnız bu dört mantıksal alan. `files` = yalnız dosya adı/yol araması (içerik okunmaz). */
+export interface ExtSearchOpts { regex?: boolean; caseSensitive?: boolean; wholeWord?: boolean; files?: boolean }
+const SEARCH_OPT_KEYS = ['regex', 'caseSensitive', 'wholeWord', 'files'] as const;
+export function parseSearchOpts(args: unknown[]): Checked<ExtSearchOpts | undefined> {
+  if (args.length < 2) return { ok: true, value: undefined };
+  const o = args[1];
+  if (!isPlainObject(o)) return bad('args-opts');
+  const out: ExtSearchOpts = {};
+  for (const k of Object.keys(o)) {
+    if (!(SEARCH_OPT_KEYS as readonly string[]).includes(k) || typeof o[k] !== 'boolean') return bad('args-opts');
+    out[k as keyof ExtSearchOpts] = o[k] as boolean;
+  }
+  return { ok: true, value: out };
+}
+
+/** Arama argümanı: 1. argüman düz metin sorgusu (2-100 karakter, denetim/bidi karakteri yok); `regex` seçeneğiyle desen sayılır (ana süreçte ReDoS sezgisi + zaman bütçesi). 2. argüman isteğe bağlı: parseSearchOpts. */
 export function parseSearchArgs(args: unknown[]): Checked<string> {
-  if (args.length !== 1 || typeof args[0] !== 'string') return bad('args-shape');
+  if ((args.length !== 1 && args.length !== 2) || typeof args[0] !== 'string') return bad('args-shape');
+  const o = parseSearchOpts(args);
+  if (!o.ok) return o;
   const q = args[0].trim();
   if (q.length < EXT_LIMITS.searchMinChars || q.length > EXT_LIMITS.searchMaxChars || CTRL.test(q) || BIDI_ANY.test(q)) return bad('args-text');
   return { ok: true, value: q };

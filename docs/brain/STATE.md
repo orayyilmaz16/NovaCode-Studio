@@ -76,7 +76,7 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 553 |
+| `electron-main.cjs` | 554 |
 | `electron-preload.cjs` | 524 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
@@ -137,7 +137,7 @@
 | `electron/terminal/shell-integration.cjs` | 154 |
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/chunk-read.cjs` | 78 |
-| `electron/workspace/ext-sandbox.cjs` | 645 |
+| `electron/workspace/ext-sandbox.cjs` | 666 |
 | `electron/workspace/ext-signature.cjs` | 276 |
 | `electron/workspace/ext.cjs` | 341 |
 | `electron/workspace/fs-ipc.cjs` | 747 |
@@ -146,7 +146,7 @@
 | `electron/workspace/preview.cjs` | 78 |
 | `electron/workspace/search-glob.cjs` | 87 |
 | `electron/workspace/search-rules.cjs` | 7 |
-| `electron/workspace/search.cjs` | 410 |
+| `electron/workspace/search.cjs` | 429 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 232 |
 | `electron/workspace/templates.cjs` | 165 |
@@ -207,7 +207,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1000 |
+| `src/components/EditorArea.tsx` | 1009 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
@@ -372,8 +372,8 @@
 | `src/services/environments.ts` | 63 |
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
-| `src/services/extSandboxHost.ts` | 293 |
-| `src/services/extSandboxPolicy.ts` | 345 |
+| `src/services/extSandboxHost.ts` | 295 |
+| `src/services/extSandboxPolicy.ts` | 362 |
 | `src/services/extSandboxRuntime.ts` | 259 |
 | `src/services/extSandboxStore.ts` | 27 |
 | `src/services/extSignature.ts` | 38 |
@@ -447,6 +447,7 @@
 | `src/services/recentFiles.ts` | 34 |
 | `src/services/recentFolders.ts` | 34 |
 | `src/services/reportIssue.ts` | 65 |
+| `src/services/scrollSync.ts` | 65 |
 | `src/services/searchPresets.ts` | 61 |
 | `src/services/searchSmart.ts` | 300 |
 | `src/services/secretMask.ts` | 33 |
@@ -537,7 +538,7 @@
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
-| `src/i18n/uiTextComp.ts` | 389 |
+| `src/i18n/uiTextComp.ts` | 392 |
 | `src/i18n/uiTextConnectors.ts` | 248 |
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDataTools.ts` | 65 |
@@ -723,6 +724,7 @@
 | `scripts/tests/ext-api-tuning.test.cjs` | 342 |
 | `scripts/tests/ext-sandbox-host.test.cjs` | 278 |
 | `scripts/tests/ext-sandbox.test.cjs` | 148 |
+| `scripts/tests/ext-search-modes.test.cjs` | 95 |
 | `scripts/tests/ext-signature.test.cjs` | 288 |
 | `scripts/tests/extensions.test.cjs` | 86 |
 | `scripts/tests/external-url.test.cjs` | 15 |
@@ -820,6 +822,7 @@
 | `scripts/tests/run-history.test.cjs` | 79 |
 | `scripts/tests/run-tests.test.cjs` | 88 |
 | `scripts/tests/sbom.test.cjs` | 24 |
+| `scripts/tests/scroll-sync.test.cjs` | 70 |
 | `scripts/tests/search-panel.test.cjs` | 52 |
 | `scripts/tests/search-redos.test.cjs` | 47 |
 | `scripts/tests/search-scope.test.cjs` | 80 |
@@ -940,7 +943,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1703 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1704 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 149 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

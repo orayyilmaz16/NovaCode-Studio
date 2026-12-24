@@ -11,6 +11,9 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261224-175318-ozellik-f37-baba|24.12.2026 · ozellik-f37]] → [[brain-maintenance]]
+- [[20261224-175318-ozellik-dilim-5-arama-3914|24.12.2026 · ozellik-dilim-5-arama]] → [[extensions]]
+- [[20261224-175317-ozellik-dilim-5-kaydirma-9d78|24.12.2026 · ozellik-dilim-5-kaydirma]] → [[editor-tools]]
 - [[20261224-173220-ozellik-dilim-4-c35e|24.12.2026 · ozellik-dilim-4]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261224-171944-ozellik-dilim-3-692b|24.12.2026 · ozellik-dilim-3]] → [[docs/brain/actions/shortcuts|shortcuts]]
 - [[20261224-165559-ozellik-dilim-2-cc4e|24.12.2026 · ozellik-dilim-2]] → [[extensions]]
@@ -38,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261224-055142-editor-gezgin-dorduncu-tur-63ab|24.12.2026 · editor-gezgin-dorduncu-tur]] → [[editor-tools]]
 - [[20261224-053618-git-satir-yeni-dosya-05f1|24.12.2026 · git-satir-yeni-dosya]] → [[git-github]]
 - [[20261223-194905-e2e-terminal-bolme-menusu-723e|23.12.2026 · e2e-terminal-bolme-menusu]] → [[qa-automation]]
-- [[20261223-193104-git-yerel-oturumsuz-470c|23.12.2026 · git-yerel-oturumsuz]] → [[git-github]]
 - [[20261223-191454-uzak-goruntuleyiciler-4442|23.12.2026 · uzak-goruntuleyiciler]] → [[remote-ssh]]
 - [[20261223-191231-eklenti-izleme-saglik-ssh-e2e-1651|23.12.2026 · eklenti-izleme-saglik-ssh-e2e]] → [[extensions]]
 - [[20261223-191129-ai-ayar-onizleme-ikinci-tur-e8ee|23.12.2026 · ai-ayar-onizleme-ikinci-tur]] → [[docs/brain/actions/ai-assistant|ai-assistant]]

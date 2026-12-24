@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **236** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **238** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -47,7 +47,7 @@
 			"x": 496,
 			"y": -64,
 			"width": 488,
-			"height": 3296,
+			"height": 3320,
 			"color": "4"
 		},
 		{
@@ -173,7 +173,7 @@
 		{
 			"id": "t-editor-tools",
 			"type": "text",
-			"text": "## editor-tools (6 test)\n\n[[editor-tools]]\n\n`bookmarks` · `pinned-tabs` · `editor-menus` · `workflow-tools` · `editor-explorer` · `editor-nav4`",
+			"text": "## editor-tools (7 test)\n\n[[editor-tools]]\n\n`scroll-sync` · `bookmarks` · `pinned-tabs` · `editor-menus` · `workflow-tools` · `editor-explorer` · +1",
 			"x": 520,
 			"y": 2376,
 			"width": 440,
@@ -193,11 +193,11 @@
 		{
 			"id": "t-extensions",
 			"type": "text",
-			"text": "## extensions (5 test)\n\n[[extensions]]\n\n`extensions` · `ext-sandbox` · `ext-sandbox-host` · `ext-signature` · `ext-api-tuning`",
+			"text": "## extensions (6 test)\n\n[[extensions]]\n\n`ext-search-modes` · `extensions` · `ext-sandbox` · `ext-sandbox-host` · `ext-signature` · `ext-api-tuning`",
 			"x": 520,
 			"y": 2824,
 			"width": 440,
-			"height": 172,
+			"height": 196,
 			"color": "4"
 		},
 		{
@@ -205,7 +205,7 @@
 			"type": "text",
 			"text": "## git-github (22 test)\n\n[[git-github]]\n\n`git-worktree` · `git-worktree-ui` · `git` · `git-branchops` · `git-commitall` · `git-hunks` · +16",
 			"x": 520,
-			"y": 3036,
+			"y": 3060,
 			"width": 440,
 			"height": 172,
 			"color": "4"

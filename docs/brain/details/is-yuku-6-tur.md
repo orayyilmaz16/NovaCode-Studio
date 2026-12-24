@@ -14,7 +14,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [ ] **F2 · Gezinti izi (breadcrumb) üzerinde sembol menüsü (M):** yolun her parçası tıklanınca kardeş dosya/sembol listesi.
 - [ ] **F3 · Çalışma alanı genelinde yeniden adlandırma önizlemesi (L):** LSP `rename` sonucunu dosya dosya fark olarak göster, seçerek uygula.
 - [x] **F4 · Kod parçası: seçimi parçaya dönüştür (S):** seçili kod → `SnippetsEditor`da öntanımlı ad/önek ile yeni parça.
-- [ ] **F5 · Bölünmüş editörde kaydırma eşitleme anahtarı (S).**
+- [x] **F5 · Bölünmüş editörde kaydırma eşitleme anahtarı (S).**
 - [x] **F6 · Oturum geri yükleme: açık sekmeler + imleç + katlamalar (M):** yalnız yerelde, çalışma alanı başına; KVKK: dosya yolu yerelde kalır.
 
 ## 2. Git ve işbirliği
@@ -46,7 +46,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [x] **F26 · Mermaid/PlantUML diyagram dışa aktarma (SVG/PNG) (S).**
 
 ## 6. Eklentiler
-- [ ] **F27 · `workspace.search` regex + dosya adı araması (M):** ReDoS bütçesi aynen.
+- [x] **F27 · `workspace.search` regex + dosya adı araması (M):** ReDoS bütçesi aynen.
 - [x] **F28 · Eklenti şablonları: `nova-ext init --template` (S).**
 - [ ] **F29 · Eklenti sağlık panosu: hata sayısı, çalışma süresi, izin özeti (M, yerel).**
 - [ ] **F30 · Eklenti imzası: yerel TOFU arayüzü iyileştirmeleri ve `nova-ext verify` (S).**
@@ -60,7 +60,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 ## 8. Başlangıç ve topluluk
 - [x] **F35 · Etkileşimli ilk açılış turu (S):** 5 adım; atlanabilir, tekrar açılabilir.
 - [ ] **F36 · Proje şablonu mağazası: topluluk şablonlarını içe aktar (L):** imza/doğrulama kararı gerekir; **barındırma kurucu kararı**.
-- [ ] **F37 · Yenilikler sayfasında "denemek için tıkla" kısayolları (S).**
+- [ ] **F37 · Yenilikler sayfasında "denemek için tıkla" kısayolları (S).** *Tasarım bekliyor:* notlardaki bağlantılar yalnız https açar; uygulama içi eylem için izinli bir eylem kimliği kaydı (palet komutlarından) gerekir.
 
 ## Önerilen sıra
 1. **Hızlı kazanımlar (S):** F4, F9, F15, F16, F21, F24, F26, F28, F32, F35.

@@ -80,7 +80,7 @@ function getHost(): ExtHost {
     sample: async () => { const r = await window.electronAPI?.extSandbox?.metrics(); return r && r.ok ? r.items : null; },
     limits: () => limits,
     slowIgnored: () => parseSlowIgnore(ignoreRaw),
-    search: async (name, query) => { const r = await window.electronAPI?.extSandbox?.search(name, query); return r && r.ok && Array.isArray(r.results) ? r.results : null; },
+    search: async (name, query, opts) => { const r = await window.electronAPI?.extSandbox?.search(name, query, opts); return r && r.ok && Array.isArray(r.results) ? r.results : null; },
     onMessage: (_name, text) => pushExtNotice(text),
     onStopped: (name, reason) => {
       setExtCommands(getExtCommands().filter((c) => !c.id.startsWith(`extsb.${name}.`))); // durdurulan eklentinin komutları paletten düşer
