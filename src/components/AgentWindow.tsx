@@ -318,7 +318,7 @@ export function AgentWindow({ children, onClose: onCloseNow, onDock, onOpenSetti
   const chats = useAgentChats();
   const hasChat = chats.length > 0;
   const shell = String(useSettingValue('defaultShell') || 'powershell');
-  const term = useAgentTerminals(rootPath, shell);
+  const term = useAgentTerminals(rootPath, shell, useSettingValue('terminalShellIntegration') === true);
   const [termMax, setTermMax] = useState(false);
   const autos = useSyncExternalStore(subscribeAutomations, getAutomations, getAutomations);
   useAutomationScheduler(hasWorkspace);

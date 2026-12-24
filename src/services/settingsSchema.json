@@ -136,6 +136,7 @@
       "options": [{ "value": "powershell", "label": "PowerShell" }, { "value": "cmd", "label": "CMD" }, { "value": "gitbash", "label": "Git Bash" }] },
     { "id": "terminalScrollback", "category": "terminal", "group": "grpTermShell", "type": "select", "default": 200000,
       "options": [{ "value": 50000, "label": "50 K" }, { "value": 100000, "label": "100 K" }, { "value": 200000, "label": "200 K" }, { "value": 500000, "label": "500 K" }] },
+    { "id": "terminalShellIntegration", "category": "terminal", "group": "grpTermShell", "type": "toggle", "default": false, "desc": true },
     { "id": "gitAutoFetch", "category": "git", "group": "grpGitSync", "type": "toggle", "default": true },
     { "id": "gitFetchInterval", "category": "git", "group": "grpGitSync", "type": "select", "default": 60, "desc": true,
       "options": [{ "value": 30, "label": "30 s" }, { "value": 60, "label": "1 dk" }, { "value": 120, "label": "2 dk" }, { "value": 300, "label": "5 dk" }] },

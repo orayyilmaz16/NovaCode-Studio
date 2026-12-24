@@ -11,6 +11,7 @@ const path = require('path');
 const { execFile } = require('child_process');
 const { killTree, killTreeSync } = require('../security/paths.cjs');
 const { parseDistroList } = require('../workspace/wsl.cjs');
+const { integrationFor } = require('./shell-integration.cjs');
 
 let lib = null; // null: denenmedi, false: yok
 const loadLib = () => {
@@ -122,6 +123,11 @@ async function detectProfiles(force = false) {
   return profCache.list;
 }
 
+/** Entegrasyon betiklerinin yazıldığı klasör: uygulama verisi (kullanıcı başına); alınamazsa boş → entegrasyon yok. */
+function integrationDir() {
+  try { return path.join(require('electron').app.getPath('userData'), 'shell-integration'); } catch { return ''; }
+}
+
 const clampInt = (n, lo, hi, def) => (Number.isInteger(n) ? Math.min(hi, Math.max(lo, n)) : def);
 
 function kill(s, sync = false) {
@@ -176,8 +182,15 @@ function register({ getWindow, isValidPath, ssh }) {
     if (!prof) prof = (await detectProfiles(true)).find((x) => x.id === r.shell); // yeni kurulmuş olabilir: bir kez yenile
     if (!prof) return { success: false, error: r.shell === 'gitbash' ? 'no-gitbash' : 'invalid-shell' };
     const file = prof.file;
-    const args = prof.argsFor ? prof.argsFor(r.cwd) : prof.args;
-    const env = prof.env;
+    let args = prof.argsFor ? prof.argsFor(r.cwd) : prof.args;
+    let env = prof.env;
+    // Kabuk entegrasyonu (OSC 133, ayar varsayılan kapalı): yalnız bu oturumun başlatma argümanı/ortamı; kullanıcı profil dosyalarına yazılmaz
+    let integrated = false;
+    if (r.integration === true) {
+      const dir = integrationDir();
+      const ig = dir ? integrationFor(prof, dir) : null;
+      if (ig) { args = ig.args; env = { ...env, ...ig.env }; integrated = true; }
+    }
     let p;
     try {
       p = pty.spawn(file, args, {
@@ -201,7 +214,7 @@ function register({ getWindow, isValidPath, ssh }) {
       sessions.delete(r.id);
       send('pty:exit', { id: r.id, code: exitCode }, wc);
     });
-    return { success: true };
+    return { success: true, integrated };
   });
 
   ipcMain.handle('pty:write', (_e, id, data) => {

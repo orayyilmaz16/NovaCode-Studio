@@ -29,6 +29,7 @@ import '../i18n/uiTextComp'; // AI kod tamamlama ayar metinleri
 import '../i18n/uiTextTheme'; // renk teması, ek vurgu ve yazı tipi metinleri
 import '../i18n/uiTextMcp'; // MCP sunucu ayarları metinleri
 import '../i18n/uiTextDev'; // hata ayıklama/terminal ayar metinleri (gecikmeli yüklenen ek sözlük)
+import '../i18n/uiTextShellInt'; // terminal kabuk entegrasyonu ayar metinleri
 import { useSettingValue, useSettingsActions, useSettingsGetter, useSettingsSlice } from '../services/SettingsContext';
 import '../i18n/uiTextAiChat'; // tema dışa/içe aktarma, ayar farkı ve sohbet metinleri
 import '../i18n/uiTextPrivacy'; // veri akışı özeti metinleri (gecikmeli sözlük)

@@ -34,7 +34,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
     const term = read('src/components/Terminal.tsx');
     ok(/data-term-split/.test(term) && /tmSplitMenu/.test(term) && /oiUnsplit/.test(term), 'terminal başlığında bölme düğmesi var');
     ok(/active\?\.kind === 'pty'[\s\S]{0,200}data-term-split|data-term-split/.test(term) && /rect=\{rects/.test(term), 'bölünmüş düzen PtyView\'e rect olarak geçer');
-    ok(/setLayout\(\(p\) => \(p && p\.ids\.includes\(id\) \? removePane\(p, id\) : p\)\)/.test(term), 'bölmeden biri kapanınca düzenden çıkar (tek kalırsa bölme kalkar)');
+    ok(/lay && lay\.ids\.includes\(id\)\) commitRef\.current\(removePane\(lay, id\)/.test(term), 'bölmeden biri kapanınca düzenden çıkar (tek kalırsa bölme kalkar; düzen klasöre göre saklanır)');
     const pty = read('src/components/PtyView.tsx');
     ok(/readLogical/.test(pty) && /toBufferSpan/.test(pty) && /logicalAt/.test(pty), 'PtyView arama ve bağlantılar sarılmış satırları mantıksal satırda işler');
     ok(/isWrapped/.test(read('src/services/terminalBuffer.ts')), 'tampon okuyucu isWrapped bilgisini kullanır');

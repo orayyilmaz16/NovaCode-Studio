@@ -1709,3 +1709,7 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
   [role="progressbar"] > div, [role="checkbox"][aria-checked="true"], .mx-switch[data-on] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
   [role="checkbox"] { border: 1px solid CanvasText; }
 }
+
+/* Terminal: başarısız komut bloğu (kabuk entegrasyonu, çıkış kodu ≠ 0) için satır solunda ince çizgi; mevcut kırmızı ANSI jetonu, yeni renk/animasyon yok */
+.term-fail-mark { background: var(--ansi-1); border-radius: 1px; }
+@media (forced-colors: active) { .term-fail-mark { forced-color-adjust: none; background: Highlight; } }

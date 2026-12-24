@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network, Columns2, Rows2, Download, ClipboardCopy } from 'lucide-react';
+import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network, Columns2, Rows2, Download, ClipboardCopy, Sparkles } from 'lucide-react';
 import type { ConsoleLog } from '../types';
 import { t } from '../i18n/uiText';
 import { useSettingValue } from '../services/SettingsContext';
@@ -22,7 +22,14 @@ import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextWorkflow'; // çıktıyı dosyaya kaydet metinleri
 import '../i18n/uiTextTerm'; // komut çıktısı kopyala/kaydet + bölme menüsü metinleri
 import { countLines, exportFileName, looksSensitive, pipeOutputToText, saveTextFile } from '../services/terminalExport';
-import { addPane, canAddPane, equalize, loadStore, MAX_PANES, paneRects, rememberSizes, removePane, resizeAt, saveStore, setDir, type PaneDir, type PaneLayout, type SizeStore } from '../services/terminalLayout';
+import { addPane, canAddPane, equalize, folderLayout, loadFolderStore, loadStore, MAX_PANES, neighborPane, normalizeSizes, paneRects, rememberFolder, rememberSizes, removePane, resizeAt, saveFolderStore, saveStore, setDir, type FolderStore, type NavDir, type PaneDir, type PaneLayout, type SizeStore } from '../services/terminalLayout';
+import '../i18n/uiTextShellInt'; // kabuk entegrasyonu, hatayı yapay zekâya sor, renkli HTML kopyası metinleri
+import { runBlockAction } from '../services/terminalBlockOps';
+import { blockLabelKey, buildBlockMenu, type BlockMode, type BlockWhich } from '../services/terminalMenu';
+import { buildAskPayload, isFailure, recipientFor, type AskPayload } from '../services/terminalAsk';
+import { TerminalAskDialog } from './TerminalAskDialog';
+import { askAssistant } from '../services/aiBridge';
+import { DEFAULT_CHAT_MODEL } from '../services/aiClient';
 import { TerminalDividers } from './TerminalDividers';
 
 const PtyView = React.lazy(() => import('./PtyView')); // xterm.js yalnız ilk gerçek terminal açılınca yüklenir
@@ -56,6 +63,8 @@ interface Session {
   failed?: boolean;
   output: string;
   cwd: string;
+  /** Oturum, kabuk entegrasyonu (OSC 133) açıkken başlatıldı. */
+  integration?: boolean;
 }
 
 const BASE_LABEL: Record<string, string> = { powershell: 'PowerShell', cmd: 'CMD', gitbash: 'Git Bash', winps: 'Windows PowerShell' };
@@ -104,6 +113,8 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   const scrollback = Number(useSettingValue('terminalScrollback')) || 200_000;
   const cursor = String(useSettingValue('terminalCursor'));
   const terminalMode = useSettingValue('terminalMode');
+  const shellInt = useSettingValue('terminalShellIntegration') === true; // varsayılan kapalı
+  const askModel = String(useSettingValue('aiAskModel') || DEFAULT_CHAT_MODEL);
 
   const [tab, setTab] = useState<PanelTab>('terminal');
   // Fluent geçişi: etkin sekmeyi gösteren tek "hap" sekmeler arasında kayar; içerik yön bilgisiyle belirir
@@ -156,6 +167,8 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   const [layout, setLayout] = useState<PaneLayout | null>(null); // birlikte gösterilen 2-4 gerçek terminal (yan yana ya da alt alta)
   const [splitMenu, setSplitMenu] = useState<{ x: number; y: number } | null>(null);
   const [blockMenu, setBlockMenu] = useState<{ x: number; y: number } | null>(null);
+  const [failed, setFailed] = useState<Record<string, number | null>>({}); // oturum -> son komut başarısızsa çıkış kodu (kabuk entegrasyonu)
+  const [ask, setAsk] = useState<{ payload: AskPayload } | null>(null); // yapay zekâya gönderme onayı bekleyen metin
   const [note, setNote] = useState<{ text: string; warn: boolean } | null>(null); // başlıkta kısa görünür bildirim (komut çıktısı kopyalandı/kaydedildi, sır uyarısı)
   const [input, setInput] = useState('');
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
@@ -198,6 +211,16 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   const active = sessions.find((s) => s.id === activeId) ?? null;
   const pair = layout && activeId && layout.ids.includes(activeId) ? layout : null; // etkin oturum düzendeyse hepsi birlikte görünür
   const layoutRef = useRef(layout); layoutRef.current = layout;
+  // Bölme düzeni çalışma klasörüne göre saklanır (yalnız yön/sayı/boyut; yol düz metin tutulmaz) ve klasör yeniden açılınca geri yüklenir
+  const folderStore = useRef<FolderStore | null>(null);
+  const restoring = useRef(false);
+  const commitLayout = (next: PaneLayout | null, at: string | undefined) => {
+    setLayout(next);
+    if (!at || restoring.current) return;
+    folderStore.current = rememberFolder((folderStore.current ??= loadFolderStore()), at, next);
+    saveFolderStore(folderStore.current);
+  };
+  const commitRef = useRef(commitLayout); commitRef.current = commitLayout;
   const sizeStore = useRef<SizeStore | null>(null);
   const store = () => (sizeStore.current ??= loadStore());
   const rects = useMemo(() => (pair ? paneRects(pair) : null), [pair]);
@@ -260,10 +283,10 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
       if (kind === 'pty' && api?.pty) {
         // Gerçek terminal: oturumu burada başlatırız; xterm görünümü (PtyView) yalnız çizer ve çıktıyı tampondan oynatır
         const id = `p-${counter.current}-${randSuffix()}`;
-        setSessions((prev) => [...prev, { id, shell, kind: 'pty', running: true, status: '', output: '', cwd }]);
+        setSessions((prev) => [...prev, { id, shell, kind: 'pty', running: true, status: '', output: '', cwd, integration: shellInt }]);
         setActiveId(id);
         setTab('terminal');
-        const res = await api.pty.start({ id, shell, cwd, cols: 100, rows: 28 });
+        const res = await api.pty.start({ id, shell, cwd, cols: 100, rows: 28, ...(shellInt ? { integration: true } : {}) });
         if (!res.success) patch(id, (s) => ({ ...s, running: false, failed: true, status: res.error === 'too-many' ? t('termTooMany') : res.error === 'no-pty' ? t('termPtyUnavailable') : res.error === 'no-gitbash' ? t('termNoGitBash') : t('termStartFailed') }));
         return id;
       }
@@ -277,7 +300,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
       inputRef.current?.focus();
       return id;
     },
-    [api, cwd, sessions.length, patch, defaultKind]
+    [api, cwd, sessions.length, patch, defaultKind, shellInt]
   );
 
   // Menü / komut paleti köprüsü: yeni terminal, temizle, komut çalıştır (ör. dosyayı çalıştır)
@@ -357,17 +380,35 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
     }
     if (hasShell && cwd && ptyOk !== null && sessions.length === 0 && !autoOpened.current) {
       autoOpened.current = true;
-      void createSession(defaultShell);
+      void createSession(defaultShell).then((first) => { if (first) void restoreSplit(first); });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible, cwd, hasShell, ptyOk]);
+
+  /** Bu çalışma klasörü için saklı bölme düzeni varsa, ilk terminalin yanına eksik terminalleri açıp düzeni kurar. */
+  const restoreSplit = async (first: string) => {
+    const saved = cwd && defaultKind === 'pty' ? folderLayout((folderStore.current ??= loadFolderStore()), cwd) : null;
+    if (!saved || !cwd) return;
+    restoring.current = true;
+    try {
+      const ids = [first];
+      for (let i = 1; i < saved.n; i++) { const nid = await createSession(sessionsRef.current.find((x) => x.id === first)?.shell ?? defaultShell, 'pty'); if (!nid) break; ids.push(nid); }
+      if (ids.length >= 2) {
+        setLayout({ dir: saved.dir, ids, sizes: normalizeSizes(ids.length === saved.n ? saved.sizes : undefined, ids.length) });
+        setActiveId(first);
+        announce(t('tsSplitRestored').replace('{n}', String(ids.length)));
+      }
+    } finally { restoring.current = false; }
+  };
 
   const closeSession = useCallback(
     async (id: string) => {
       const kind = sessionsRef.current.find((x) => x.id === id)?.kind;
       if (kind === 'pty') { await api?.pty?.stop(id); dropPty(id); ptyHandles.current.delete(id); } else await api?.termStop(id);
       history.current.delete(id);
-      setLayout((p) => (p && p.ids.includes(id) ? removePane(p, id) : p)); // bölmeden biri kapanınca kalanlar boşluğu doldurur; tek kalan tam alana döner
+      setFailed((p) => { if (!(id in p)) return p; const { [id]: _gone, ...rest } = p; return rest; });
+      const lay = layoutRef.current;
+      if (lay && lay.ids.includes(id)) commitRef.current(removePane(lay, id), sessionsRef.current.find((x) => x.id === id)?.cwd); // bölmeden biri kapanınca kalanlar boşluğu doldurur; tek kalan tam alana döner
       setSessions((prev) => {
         const next = prev.filter((s) => s.id !== id);
         setActiveId((cur) => (cur === id ? next[next.length - 1]?.id ?? null : cur));
@@ -479,23 +520,36 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
     else if (r === 'failed') flash(t('tbSaveFail'), true);
   };
 
-  /** Tek komutun çıktısını (komut işaretçilerinden) panoya kopyalar ya da dosyaya kaydeder. Olası parola/anahtar varsa kısa uyarı verilir. */
-  const blockOut = async (which: 'last' | 'view', mode: 'copy' | 'save') => {
-    if (!active || active.kind !== 'pty') return;
-    const text = ptyHandles.current.get(active.id)?.getCommandOutput(which);
-    if (text === null || text === undefined) { flash(t('tbNone')); return; }
-    if (!text.trim()) { flash(t('tbEmpty')); return; }
-    const n = String(countLines(text));
-    const warn = looksSensitive(text);
-    const tail = warn ? ` ${t('tbSecretWarn')}` : '';
-    if (mode === 'copy') {
-      try { await navigator.clipboard.writeText(text); flash(t('tbCopied').replace('{n}', n) + tail, warn); } catch { flash(t('tbCopyFail'), true); }
-      return;
-    }
-    const r = await saveTextFile(exportFileName(active.shell, new Date(), 'output'), text + '\n');
-    if (r === 'saved') flash(t('tbSaved').replace('{n}', n) + tail, warn);
-    else if (r === 'failed') flash(t('tbSaveFail'), true);
+  /** Tek komutun çıktısını (komut işaretçilerinden) panoya kopyalar (düz ya da renkli HTML) ya da dosyaya kaydeder; olası parola/anahtar için kısa uyarı verilir. */
+  const blockOut = (which: BlockWhich, mode: BlockMode) => (active?.kind === 'pty' ? runBlockAction(ptyHandles.current.get(active.id), which, mode, active.shell, flash) : Promise.resolve());
+
+  /** Alt+Ok: bölünmüş görünümde komşu bölmeye geçer (komşu yoksa false: tuş kabuğa gider). */
+  const navigatePane = (from: string, dir: NavDir): boolean => {
+    const l = layoutRef.current;
+    if (!l || !l.ids.includes(from)) return false;
+    const to = neighborPane(l, from, dir, getComputedStyle(document.documentElement).direction === 'rtl');
+    if (!to) return false;
+    setActiveId(to);
+    ptyHandles.current.get(to)?.focus();
+    announce(t('tmPaneN').replace('{n}', String(l.ids.indexOf(to) + 1)).replace('{total}', String(l.ids.length)));
+    return true;
   };
+
+  /** Başarısız komutun çıktısını yapay zekâya sor: önce AÇIK ONAY penceresi açılır; onay yoksa hiçbir şey gitmez. */
+  const openAsk = () => {
+    if (!active || active.kind !== 'pty') return;
+    const f = ptyHandles.current.get(active.id)?.getFailedBlock();
+    if (!f) { flash(t('tsAskNone')); return; }
+    setAsk({ payload: buildAskPayload({ command: f.command, output: f.output, exit: f.exit, shell: shellLabel(active.shell), intro: t('tsAskIntro'), cmdLabel: t('tsAskCmdLabel'), outLabel: t('tsAskOutLabel') }) });
+  };
+  const sendAsk = () => {
+    if (!ask) return;
+    askAssistant(ask.payload.text, 'ask'); // yalnız sohbet kipi (araç/dosya erişimi yok), yerel Ollama
+    setAsk(null);
+    flash(t('tsAskSent'));
+    ptyHandles.current.get(activeId ?? '')?.focus();
+  };
+  const cancelAsk = () => { setAsk(null); flash(t('tsAskCancelled')); ptyHandles.current.get(activeId ?? '')?.focus(); };
 
   // ---- Bölme: tek yönde 2-4 terminal; yeni terminal etkin bölmenin yanına eklenir ----
   const splitWith = (dir: PaneDir) => {
@@ -505,15 +559,15 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
       if (!nid) return;
       const cur = layoutRef.current && layoutRef.current.ids.includes(base) ? layoutRef.current : null;
       const next = addPane(cur, base, nid, cur ? cur.dir : dir, store());
-      setLayout(next);
+      commitLayout(next, active.cwd);
       if (next) announce(t('tmSplitDone').replace('{n}', String(next.ids.length)));
     });
   };
-  const applySizes = (next: PaneLayout) => { setLayout(next); sizeStore.current = rememberSizes(store(), next); saveStore(sizeStore.current); };
+  const applySizes = (next: PaneLayout) => { commitLayout(next, active?.cwd ?? cwd ?? undefined); sizeStore.current = rememberSizes(store(), next); saveStore(sizeStore.current); };
   const flipSplit = () => {
     if (!pair) return;
     const dir: PaneDir = pair.dir === 'row' ? 'col' : 'row';
-    setLayout(setDir(pair, dir, store()));
+    commitLayout(setDir(pair, dir, store()), active?.cwd ?? cwd ?? undefined);
     announce(t('tmFlipped').replace('{dir}', t(dir === 'row' ? 'tmSplitRight' : 'tmSplitDown')));
   };
   const clearActive = () => (tab === 'log' ? onClear() : tab === 'debug' ? clearDebugConsole() : tab === 'tests' ? setTestClear((n) => n + 1) : active?.kind === 'pty' ? ptyHandles.current.get(active.id)?.clear() : active && patch(active.id, (s) => ({ ...s, output: '' })));
@@ -620,7 +674,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
           {tab === 'terminal' && active?.kind === 'pty' && (
             <button
               onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setSplitMenu({ x: r.left - 140, y: r.bottom + 4 }); }}
-              title={t('tmSplitMenu')} aria-label={t('tmSplitMenu')} aria-haspopup="menu" aria-expanded={!!splitMenu} aria-pressed={!!pair} data-term-split
+              title={pair ? `${t('tmSplitMenu')} · ${t('tsSplitNav')}` : t('tmSplitMenu')} aria-label={t('tmSplitMenu')} aria-haspopup="menu" aria-expanded={!!splitMenu} aria-pressed={!!pair} data-term-split
               className={`icon-btn ${pair ? 'text-indigo-300' : ''}`}
             ><Columns2 size={14} /></button>
           )}
@@ -656,6 +710,13 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
                 <GitBranch size={11} />{branch}
               </span>
             )}
+            {active.kind === 'pty' && isFailure(failed[active.id]) && (
+              <button
+                type="button" onClick={openAsk} data-term-ask-ai
+                title={t('tsAskBtnTitle').replace('{code}', String(failed[active.id]))} aria-label={t('tsAskBtnTitle').replace('{code}', String(failed[active.id]))}
+                className="ms-auto shrink-0 inline-flex items-center gap-1 px-2 h-[20px] rounded-full bg-rose-400/10 text-rose-300 hover:bg-rose-400/20 transition-colors duration-(--dur-fast) ease-(--ease-out-soft) focus-visible:outline-2 focus-visible:outline-indigo-400"
+              ><Sparkles size={11} />{t('tsAskBtn')}</button>
+            )}
           </div>
         )}
         <div className="flex-1 min-h-0 relative">
@@ -674,6 +735,9 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
                 cursor={cursor === 'bar' ? 'bar' : cursor === 'underline' ? 'underline' : 'block'}
                 scrollback={scrollback}
                 onReady={(pid, h) => { if (h) ptyHandles.current.set(pid, h); else ptyHandles.current.delete(pid); }}
+                integration={x.integration}
+                onBlocks={(pid, info) => setFailed((p) => (p[pid] === info.failedExit ? p : { ...p, [pid]: info.failedExit }))}
+                onNavigate={navigatePane}
               />
             </Suspense>
           ))}
@@ -805,6 +869,8 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
         )}
       </div>
 
+      {ask && <TerminalAskDialog payload={ask.payload} recipient={recipientFor(askModel)} onSend={sendAsk} onCancel={cancelAsk} />}
+
       {splitMenu && (
         <PopupMenu
           x={splitMenu.x}
@@ -817,7 +883,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
                   { label: t('tmFlip'), icon: <Columns2 size={13} />, onClick: flipSplit },
                   { label: t('tmEqualize'), icon: <Columns2 size={13} />, onClick: () => applySizes(equalize(pair)) },
                   { separator: true as const },
-                  { label: t('oiUnsplit'), icon: <X size={13} />, onClick: () => { setLayout(null); announce(t('oiSplitOff')); } }
+                  { label: t('oiUnsplit'), icon: <X size={13} />, onClick: () => { commitLayout(null, active?.cwd ?? cwd ?? undefined); announce(t('oiSplitOff')); } }
                 ]
               : [
                   { label: t('tmSplitRight'), icon: <Columns2 size={13} />, disabled: !canAddPane(null, sessions.length) || !cwd, hint: sessions.length >= 12 ? t('oiSplitMax') : undefined, onClick: () => splitWith('row') },
@@ -832,15 +898,16 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
           x={blockMenu.x}
           y={blockMenu.y}
           onClose={() => setBlockMenu(null)}
-          items={(['last', 'view'] as const).flatMap((w) =>
-            (['copy', 'save'] as const).map((m) => ({
-              label: t(w === 'last' ? (m === 'copy' ? 'tbCopyLast' : 'tbSaveLast') : (m === 'copy' ? 'tbCopyView' : 'tbSaveView')),
-              icon: m === 'copy' ? <ClipboardCopy size={13} /> : <Download size={13} />,
-              disabled: active?.kind !== 'pty',
-              hint: active?.kind !== 'pty' ? t('tbClassicOnly') : undefined,
-              onClick: () => void blockOut(w, m)
-            }))
-          )}
+          items={buildBlockMenu({ hasTerminal: active?.kind === 'pty' }).flatMap((it) => [
+            ...(it.separatorBefore ? [{ separator: true as const }] : []),
+            {
+              label: t(blockLabelKey(it.mode, it.which)),
+              icon: it.mode === 'save' ? <Download size={13} /> : <ClipboardCopy size={13} />,
+              disabled: !!it.disabled,
+              hint: it.disabled ? t('tbClassicOnly') : undefined,
+              onClick: () => void blockOut(it.which, it.mode)
+            }
+          ])}
         />
       )}
 

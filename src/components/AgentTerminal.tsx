@@ -10,7 +10,10 @@ import { useSettingsGetter } from '../services/SettingsContext';
 import { useDictation } from '../services/useDictation';
 import { getRecentFolders } from '../services/recentFolders';
 import { runCommandFor } from '../services/terminalBridge';
-import { buildTerminalMenu, cdCommand, recentCommands, selectionToCommand, type TermMenuDisabled, type TermMenuId } from '../services/terminalMenu';
+import { blockLabelKey, buildBlockMenu, buildTerminalMenu, cdCommand, recentCommands, selectionToCommand, type TermMenuDisabled, type TermMenuId } from '../services/terminalMenu';
+import { runBlockAction } from '../services/terminalBlockOps';
+import '../i18n/uiTextTerm'; // komut çıktısı menüsü metinleri
+import '../i18n/uiTextShellInt'; // renkli HTML kopyası metinleri
 import type { AiSession, ToolCard } from '../services/aiClient';
 
 // Agent Window alt terminal çekmecesi (VS Code paneli gibi): Terminal ve Çıktı sekmeleri; çoklu oturum, yan yana bölme,
@@ -72,6 +75,7 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, s
   const { groups, gid, available, profiles, shell } = term;
   const api = typeof window !== 'undefined' ? window.electronAPI?.pty : undefined;
   const getSettings = useSettingsGetter();
+  const integ = getSettings().terminalShellIntegration === true; // kabuk entegrasyonu (OSC 133)
   const [tab, setTab] = useState<'term' | 'out'>('term');
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [pop, setPop] = useState<{ x: number; y: number; items: MenuItem[] } | null>(null);
@@ -155,6 +159,12 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, s
       const label = it.id === 'dictation' ? t(it.active ? 'agentWinTermDictStop' : 'agentWinTermDictStart') : t(LABEL[it.id]);
       items.push({ label, shortcut: it.shortcut, disabled: !!it.disabled, hint: it.disabled ? t(WHY[it.disabled]) : undefined, onClick: () => runItem(it.id) });
     }
+    // Komut bloğu: son / görünümdeki komutun çıktısını kopyala, renkli HTML kopyala, dosyaya kaydet (yalnız gerçek terminalde; klasik boru yok)
+    for (const it of buildBlockMenu({ hasTerminal: live })) {
+      if (it.id === 'copy:last') items.push({ separator: true });
+      if (it.separatorBefore) items.push({ separator: true });
+      items.push({ label: t(blockLabelKey(it.mode, it.which)), disabled: !!it.disabled, hint: it.disabled ? t(WHY.noTerminal) : undefined, onClick: () => { void runBlockAction(handleOf(), it.which, it.mode, activePane?.shell ?? shell, flash); } });
+    }
     setPop({ ...at, items });
   };
 
@@ -210,7 +220,7 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, s
                       {p.state === 'starting' && <div className="flex items-center gap-2 px-3 py-2 text-[12px] text-zinc-500"><Loader2 size={13} className="animate-spin" />{t('agentWinTermStarting')}</div>}
                       {(p.state === 'running' || p.state === 'exited') && (
                         <Suspense fallback={null}>
-                          <PtyView id={p.id} cwd={root} active={shown && g.active === p.id} fontSize={12.5} lineHeight={1.2} cursor="bar" scrollback={5000} onReady={onReady} />
+                          <PtyView id={p.id} cwd={root} active={shown && g.active === p.id} fontSize={12.5} lineHeight={1.2} cursor="bar" scrollback={5000} onReady={onReady} integration={integ} />
                         </Suspense>
                       )}
                       {(p.state === 'exited' || p.state === 'failed') && (
