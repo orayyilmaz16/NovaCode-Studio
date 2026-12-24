@@ -20,13 +20,13 @@ export function portable(def: Pick<SettingDef, 'id' | 'type'>, value: SettingVal
 export interface DiffExport { json: string; count: number; skipped: number }
 
 /** Varsayılandan farklı ve taşınabilir ayarlar JSON olarak; `skipped` = farklı olduğu hâlde gizlilik nedeniyle dışarıda bırakılanlar. */
-export function exportDiff(values: SettingsValues, defaults: SettingsValues = DEFAULTS, schema: readonly SettingDef[] = SCHEMA): DiffExport {
+export function exportDiff(values: SettingsValues, defaults: SettingsValues = DEFAULTS, schema: readonly SettingDef[] = SCHEMA, blocked?: (id: string) => boolean): DiffExport {
   const out: Record<string, SettingValue> = {};
   let skipped = 0;
   for (const d of schema) {
     const v = values[d.id];
     if (v === undefined || v === defaults[d.id]) continue;
-    if (!portable(d, v)) { skipped++; continue; }
+    if (!portable(d, v) || blocked?.(d.id)) { skipped++; continue; }
     out[d.id] = v;
   }
   return { json: JSON.stringify({ app: 'novacode-studio', kind: DIFF_KIND, version: 1, values: out }, null, 2), count: Object.keys(out).length, skipped };
@@ -41,7 +41,7 @@ export function isDiffFile(text: string): boolean {
  * Fark dosyasını mevcut ayarların üzerine uygular: yalnız şemada olan ve taşınabilir kimlikler alınır, değerler şemaya göre
  * doğrulanır (geçersiz değer atlanır), dosyada olmayan ayarlara dokunulmaz. Geçersiz dosya null.
  */
-export function applyDiff(text: string, base: SettingsValues, schema: readonly SettingDef[] = SCHEMA): SettingsValues | null {
+export function applyDiff(text: string, base: SettingsValues, schema: readonly SettingDef[] = SCHEMA, blocked?: (id: string) => boolean): SettingsValues | null {
   let j: unknown;
   try { j = JSON.parse(String(text ?? '').replace(/^\uFEFF/, '')); } catch { return null; }
   if (!j || typeof j !== 'object' || (j as { kind?: unknown }).kind !== DIFF_KIND) return null;
@@ -50,7 +50,7 @@ export function applyDiff(text: string, base: SettingsValues, schema: readonly S
   const rec = src as Record<string, unknown>;
   const out: SettingsValues = { ...base };
   for (const d of schema) {
-    if (!Object.prototype.hasOwnProperty.call(rec, d.id) || NEVER_PORTABLE.has(d.id) || SECRET_ID.test(d.id)) continue;
+    if (!Object.prototype.hasOwnProperty.call(rec, d.id) || NEVER_PORTABLE.has(d.id) || SECRET_ID.test(d.id) || blocked?.(d.id)) continue;
     const v = sanitizeValue(d, rec[d.id]);
     if (d.type === 'text' && typeof v === 'string' && hasSecret(v)) continue;
     out[d.id] = v;

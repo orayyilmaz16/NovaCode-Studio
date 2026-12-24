@@ -47,9 +47,11 @@ import '../i18n/uiTextExplorerNav'; // son klasör yönetimi metinleri (gecikmel
 import '../i18n/uiTextWorkflow'; // yalnız değişen dosyalar metinleri
 import '../i18n/uiTextGitLocal'; // Git HEAD ile karşılaştır
 import '../i18n/uiTextRemoteIo'; // uzak klasörde SFTP yükle/indir menü metinleri
+import '../i18n/uiTextRemoteXfer';
 import { pruneToChanged } from '../services/changedFilter';
 import { matchesExt, parseTreeFilter } from '../services/treeFilter';
 import '../i18n/uiTextEdExplorer'; // tür süzgeci ve değişen dosyalar metinleri
+import '../i18n/uiTextEdNav'; // süzgeç ipucu (-ext:, is:folder)
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
@@ -331,7 +333,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       for (const it of [...items].sort(cmp)) {
         if (!showHidden && it.name.startsWith('.')) continue;
         if (it.type !== 'folder') {
-          if (filtering && (!matchesExt(it.name, pf.exts) || (q && !parentMatched && !fuzzyTest(q, it.name)))) continue;
+          if (filtering && (pf.foldersOnly || !matchesExt(it.name, pf.exts, pf.notExts) || (q && !parentMatched && !fuzzyTest(q, it.name)))) continue;
           out.push({ item: it, label: it.name, isFolder: false, children: [] });
           continue;
         }
@@ -349,7 +351,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
         }
         const selfMatch = filtering && !!q && fuzzyTest(q, label);
         const kids = build(cur.children ?? [], parentMatched || selfMatch);
-        if (filtering && kids.length === 0 && (!parentMatched && !selfMatch || pf.exts.length > 0)) continue;
+        if (filtering && kids.length === 0 && (pf.foldersOnly ? !!q && !parentMatched && !selfMatch : !parentMatched && !selfMatch || pf.exts.length > 0)) continue;
         out.push({ item: cur, label, isFolder: true, children: kids });
       }
       return out;
@@ -693,7 +695,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
       ...(item.type === 'file' && /\.zip$/i.test(item.name) ? [{ label: t('expUnzip'), icon: <Archive size={13} />, disabled: !onUnzip || !item.path, onClick: () => item.path && onUnzip?.(item.path) }] : []),
       { label: t('expImport'), icon: <UploadCloud size={13} />, disabled: !onImport || !targetDir(item), onClick: () => onImport?.(targetDir(item)) },
       // Uzak (SSH) klasörde SFTP aktarımı: ilerleme + iptal penceresi (TunnelHost); yerel yol yalnız ana sürecin diyaloğundan gelir
-      ...(item.path?.startsWith('ssh://') ? [{ label: t('rioDownload'), icon: <Download size={13} />, disabled: item.type !== 'file', onClick: () => window.dispatchEvent(new CustomEvent('nova:sftp', { detail: { mode: 'download', path: item.path } })) }, { label: t('rioUploadHere'), icon: <UploadCloud size={13} />, onClick: () => window.dispatchEvent(new CustomEvent('nova:sftp', { detail: { mode: 'upload', path: targetDir(item) } })) }] as MenuItem[] : []),
+      ...(item.path?.startsWith('ssh://') ? [{ label: item.type === 'file' ? t('rioDownload') : t('rxfDownloadFolder'), icon: <Download size={13} />, onClick: () => window.dispatchEvent(new CustomEvent('nova:sftp', { detail: { mode: item.type === 'file' ? 'download' : 'downloadFolder', path: item.path } })) }, { label: t('rioUploadHere'), icon: <UploadCloud size={13} />, onClick: () => window.dispatchEvent(new CustomEvent('nova:sftp', { detail: { mode: 'upload', path: targetDir(item) } })) }] as MenuItem[] : []),
       ...(itemTasks.filter((x) => showsFor(x, item.type === 'folder')).length ? [{ separator: true } as MenuItem] : []),
       ...itemTasks.filter((x) => showsFor(x, item.type === 'folder')).map((x): MenuItem => ({ label: x.label, icon: <SquareTerminal size={13} />, disabled: !item.path || !onRunItemTask, onClick: () => onRunItemTask?.(x, item) })),
       { label: t('expOpenInTerminal'), icon: <SquareTerminal size={13} />, disabled: !dir || !onOpenInTerminal, onClick: () => dir && onOpenInTerminal?.(dir) }
@@ -1070,7 +1072,7 @@ ${t('expIgnoredTip')}` : item.path}
               }}
               placeholder={t('eeFilterPh')}
               aria-label={t('expFilter')}
-              title={t('eeFilterHelp')}
+              title={t('ednFilterHelp')}
               spellCheck={false}
               className="flex-1 min-w-0 bg-transparent outline-none text-[12px] text-zinc-100 placeholder:text-zinc-500"
             />
@@ -1265,7 +1267,7 @@ ${t('expIgnoredTip')}` : item.path}
                     <button onClick={onOpenFolder} className="flex items-center justify-center gap-2 h-8 px-3 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-[12.5px] whitespace-nowrap transition-colors">
                       <FolderOpen size={14} />
                       <span className="truncate">{t('openFolder')}</span>
-                      <kbd className="ms-1 px-1 rounded bg-white/15 text-[10px] font-mono hidden min-[240px]:inline">Ctrl+O</kbd>
+                      <kbd className="ms-1 px-1 rounded bg-black/20 text-[10px] font-mono hidden min-[240px]:inline">Ctrl+O</kbd>
                     </button>
                   )}
                   {onOpenFiles && (

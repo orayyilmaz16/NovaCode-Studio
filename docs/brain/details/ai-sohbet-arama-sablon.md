@@ -19,6 +19,13 @@ purpose: Sohbette arama (Ctrl+F), parametreli şablon, iletiden şablon ve şabl
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
-- **Kardeş notlar:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]]
+- **Kardeş notlar:** [[ai-agent-modu]] · [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-ayar-onizleme-uc]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Kayıtlı istem şablonları, tam metin (23.12.2026; üst aksiyondan taşındı)
+Sohbet başlığındaki **İstem şablonları** düğmesi (`PromptLibrary.tsx`) küçük bir pencere açar: şablon ekle/düzenle/sil, giriş kutusundaki metni şablon yap, JSON dosyasına dışa/içe aktar. Şablon sohbet girişinde `/ad` ile çağrılır (`/` seçicisinde "Kayıtlı şablon" ipucuyla çıkar). Mantık `src/services/promptLibrary.ts` (saf: ad üretme `slugName`, `upsertPrompt`, `normalizePrompts`, `importPrompts`, `expandTemplate`).
+- **Değişkenler:** `{{args}}` (komuttan sonra yazılan; yoksa metnin sonuna eklenir), `{{selection}}` (editör seçimi), `{{file}}` (açık dosya adı). Tek geçişte doldurulur (doldurulan metindeki `{{...}}` yeniden yorumlanmaz). **Gizli dosyada** (`isSecretFileName`: `.env`, anahtar vb.) `{{selection}}` ve `{{file}}` boş bırakılır; bağlam bloğuyla aynı kural. Aynı doldurma `.nova/commands` komutlarında da geçerlidir.
+- **Sınırlar:** en çok 50 şablon, metin 8000, ad 32 karakter; ad `[a-z0-9-]` (Türkçe harfler katlanır); `new/ask/agent/test` ayrılmıştır; aynı adda klasör komutu varsa o öncelikli.
+- **KVKK:** şablonlar yalnız bu cihazda (`localStorage` `nova.ai.prompts.v1`); dışa aktarma kullanıcının seçtiği yere indirmedir; ağa/3. partiye/analitiğe hiçbir şey gitmez. Gönderilen istem yine yalnız yerel Ollama'ya gider. Metinler `uiTextAiTools.ts` (`ax*`).
+- **Test:** `prompt-library.test.cjs`. Gerçek Electron'da elle denenmedi (pencere konumu, dosya seçici, `/` seçicisi).

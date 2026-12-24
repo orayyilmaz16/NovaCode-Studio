@@ -68,11 +68,8 @@ export interface BlockOptions {
   withCommand?: boolean;
 }
 
-/**
- * Seçilen komut bloğunun düz metni (sondaki boş satırlar ve boşluklar atılır). İşaretçi ya da seçilen blok yoksa null; çıktı boşsa ''.
- * Son bloktaki imleç satırı, istem gibi görünüyorsa (`>`, `$`, `#`, `%` ile biten) sayılmaz.
- */
-export function extractBlock(lines: readonly LogicalLine[], markRows: readonly number[], o: BlockOptions): string | null {
+/** extractBlock ile aynı seçim: bloğun çıktı satırları lines[from, to) (sondaki boş satırlar ve alttaki boş istem satırı atılmış). Blok yoksa null. */
+export function blockRange(lines: readonly LogicalLine[], markRows: readonly number[], o: BlockOptions): { from: number; to: number } | null {
   const blocks = commandBlocks(lines, markRows);
   if (!blocks.length) return null;
   let blk: CommandBlock | undefined;
@@ -82,15 +79,30 @@ export function extractBlock(lines: readonly LogicalLine[], markRows: readonly n
     for (const x of blocks) if (x.first <= at) blk = x;
   }
   if (!blk) return null;
-  let rows = lines.slice(o.withCommand ? blk.first : blk.first + 1, blk.end);
+  const from = o.withCommand ? blk.first : blk.first + 1;
+  let rows = lines.slice(from, blk.end);
   while (rows.length && rows[rows.length - 1].text.trim() === '') rows = rows.slice(0, -1); // ekranın boş alt satırları
   if (blk.end === lines.length && o.cursorRow !== undefined && rows.length) {
     const last = rows[rows.length - 1];
     if (last.rows.includes(o.cursorRow) && last.text.length <= 200 && PROMPT_END.test(last.text)) rows = rows.slice(0, -1);
   }
-  const texts = rows.map((r) => r.text.replace(/\s+$/, ''));
+  return { from, to: from + rows.length };
+}
+
+/** Aralığın düz metni (satır sonu boşlukları ve sondaki boş satırlar atılır). */
+export function rangeText(lines: readonly LogicalLine[], r: { from: number; to: number }): string {
+  const texts = lines.slice(r.from, r.to).map((l) => l.text.replace(/\s+$/, ''));
   while (texts.length && texts[texts.length - 1] === '') texts.pop();
   return texts.join('\n');
+}
+
+/**
+ * Seçilen komut bloğunun düz metni (sondaki boş satırlar ve boşluklar atılır). İşaretçi ya da seçilen blok yoksa null; çıktı boşsa ''.
+ * Son bloktaki imleç satırı, istem gibi görünüyorsa (`>`, `$`, `#`, `%` ile biten) sayılmaz.
+ */
+export function extractBlock(lines: readonly LogicalLine[], markRows: readonly number[], o: BlockOptions): string | null {
+  const r = blockRange(lines, markRows, o);
+  return r ? rangeText(lines, r) : null;
 }
 
 /** Tamponun tamamı düz metin (sarılmış satırlar tek satır, doldurma hücresi ve sondaki boş satırlar atılır). */

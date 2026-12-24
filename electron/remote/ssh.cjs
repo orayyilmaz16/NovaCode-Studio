@@ -14,6 +14,7 @@ const core = require('./ssh-core.cjs');
 const { createTunnels } = require('./ssh-tunnel.cjs');
 const { searchRemote } = require('./ssh-search.cjs');
 const { createTransfers, safeRemoteName } = require('./ssh-transfer.cjs');
+const { createFolderJobs, walkLocal, walkRemote, safeLocalName } = require('./ssh-folder.cjs');
 
 let Client = null;
 const loadSsh2 = () => {
@@ -29,6 +30,8 @@ const HOSTKEY_ANSWER_MS = 90000;
 const MAX_OPEN_BYTES = 5 * 1024 * 1024;
 const MAX_OPEN_BYTES_HARD = 64 * 1024 * 1024;
 const MAX_WRITE_BYTES = 64 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 16 * 1024 * 1024; // uzak görsel görüntüleme üst sınırı (yerel görüntüleyiciyle aynı)
+const IMAGE_MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', ico: 'image/x-icon', bmp: 'image/bmp' };
 const TREE_DEPTH = 3;       // uzak ağda gecikme var: yerel taramadan sığ
 const TREE_BUDGET = 1500;
 const TREE_CONCURRENCY = 6;
@@ -51,6 +54,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
   let active = null;                  // { hostId, root, realRoot }
   const bom = new Set();
   const transfers = createTransfers({ send: (payload, wc) => send(payload, wc), tmpPrefix });
+  const folders = createFolderJobs({ send: (payload, wc) => send(payload, wc), transfers });
   const tunnels = createTunnels({ getClient: (id) => (conns.get(id) ? conns.get(id).client : null), hostName: (id) => (conns.get(id) ? conns.get(id).profile.name : '') });
 
   // Olaylar (parmak izi onayı, kopma) bağlantıyı başlatan pencereye gider: ana pencere ya da Ajan penceresi
@@ -86,9 +90,10 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
   };
 
   // ---- sunucu parmak izi doğrulaması ----
-  function verifyHostKey(profile, wc) {
+  function verifyHostKey(profile, wc, onFp) {
     return (key, verify) => {
       const fp = core.fingerprint(key);
+      if (typeof onFp === 'function') onFp(fp); // bağlantıya özel parmak izi: aktarımı sürdürürken aynı sunucu olduğu doğrulanır
       const stored = known.get(profile.host, profile.port);
       if (stored) {
         if (stored === fp) return verify(true);
@@ -120,12 +125,15 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     if (!c) return;
     conns.delete(id);
     tunnels.closeForHost(id);
-    transfers.cancelForHost(id);
+    // Kopma (kullanıcı kapatmadı): sürdürülebilir aktarımlar 'interrupted' olur, geçici dosyalar kalır; kapatma: iptal + temizlik
+    if (reason === 'closed') transfers.cancelForHost(id); else transfers.interruptForHost(id);
+    folders.cancelForHost(id);
+    const shellCount = c.shells.size;
     for (const sh of [...c.shells.values()]) { try { sh.close(); } catch { /* kapalı */ } }
     c.shells.clear();
     try { c.client.end(); } catch { /* kapalı */ }
     if (active && active.hostId === id) active = null;
-    send({ type: 'disconnected', id, reason: reason || 'closed' }, c.wc);
+    send({ type: 'disconnected', id, reason: reason || 'closed', shells: shellCount }, c.wc);
   }
 
   async function connect(id, secret) {
@@ -138,6 +146,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     if (connecting.has(id)) return { success: false, error: 'busy' };
     if (conns.size >= MAX_CONNS) return { success: false, error: 'too-many' };
     const pw = typeof secret === 'string' && secret.length <= 1024 ? secret : '';
+    let seenFp = '';
     const cfg = {
       host: profile.host,
       port: profile.port,
@@ -145,7 +154,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       readyTimeout: CONNECT_TIMEOUT_MS,
       keepaliveInterval: 15000,
       keepaliveCountMax: 4,
-      hostVerifier: verifyHostKey(profile, wc)
+      hostVerifier: verifyHostKey(profile, wc, (f) => { seenFp = f; })
     };
     try {
       if (profile.auth === 'password') {
@@ -179,7 +188,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       const sftp = await new Promise((resolve, reject) => client.sftp((err, s) => (err ? reject(err) : resolve(s))));
       let home = '/';
       try { home = await call(sftp, 'realpath', '.'); } catch { /* ana dizin okunamadı */ }
-      const rec = { client, sftp, profile, home, shells: new Map(), wc };
+      const rec = { client, sftp, profile, home, shells: new Map(), wc, fp: seenFp };
       conns.set(id, rec);
       client.on('close', () => dropConn(id, 'lost'));
       client.on('error', () => dropConn(id, 'error'));
@@ -276,6 +285,20 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
       const hasBom = buf.length >= 3 && buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF;
       if (hasBom) bom.add(p); else bom.delete(p);
       return buf.toString('utf8', hasBom ? 3 : 0);
+    },
+    // Görsel görüntüleyici için uzak görsel -> data URL (YALNIZ bellekte, diske geçici dosya yazılmaz). İzinli görsel uzantıları, en çok 16 MB; yol authorize ile etkin klasörde sınanır.
+    // SVG yalnız <img> ile gösterilir (görüntüleyici); burada içerik değerlendirilmez, ham bayt olarak taşınır.
+    async readDataUrl(p) {
+      try {
+        const mime = IMAGE_MIME[path.posix.extname(String(p)).slice(1).toLowerCase()];
+        if (!mime) return { success: false, error: 'type' };
+        const { c, path: rp } = await authorize(p);
+        const st = await call(c.sftp, 'stat', rp);
+        if ((st.mode & S_IFMT) !== S_IFREG || st.size > MAX_IMAGE_BYTES) return { success: false, error: 'size' };
+        const buf = await call(c.sftp, 'readFile', rp);
+        if (buf.length > MAX_IMAGE_BYTES) return { success: false, error: 'size' };
+        return { success: true, dataUrl: `data:${mime};base64,${buf.toString('base64')}` };
+      } catch (e) { return { success: false, error: e && e.sshCode === 'outside' ? 'outside' : 'read' }; }
     },
     async writeFile(p, content) {
       try {
@@ -423,32 +446,79 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     });
   }
 
-  // ---- SFTP aktarımı (yükleme/indirme) ----
+  // ---- SFTP aktarımı (yükleme/indirme; dosya + klasör) ----
   const S_IFREG = 0o100000;
+  const MAX_DROP = 20;
   const dialogWindow = () => (lastEvent && lastEvent.sender && BrowserWindow.fromWebContents(lastEvent.sender)) || getWindow() || undefined;
-  async function uploadFiles(destDir) {
-    if (typeof destDir !== 'string' || !core.isRemote(destDir)) return { success: false, error: 'bad-path' };
+  const uploadDest = async (destDir) => {
+    if (typeof destDir !== 'string' || !core.isRemote(destDir)) return { error: 'bad-path' };
     const dst = await authorize(destDir);
-    if (!isDirAttrs(await call(dst.c.sftp, 'stat', dst.path))) return { success: false, error: 'not-a-folder' };
-    const pick = await dialog.showOpenDialog(dialogWindow(), { title: 'SFTP', properties: ['openFile', 'multiSelections'] });
-    if (pick.canceled || !Array.isArray(pick.filePaths) || !pick.filePaths.length) return { success: false, error: 'cancelled' };
+    if (!isDirAttrs(await call(dst.c.sftp, 'stat', dst.path))) return { error: 'not-a-folder' };
+    return { dst };
+  };
+  const remoteExists = async (c, p) => { try { await call(c.sftp, 'lstat', p); return true; } catch { return false; } };
+  const skipErr = (e) => (errCode(e) === 'connect-failed' ? 'transfer-failed' : errCode(e));
+  // Tek dosya yükleme: ad doğrulanır, hedef yetkilendirilir (symlink üzerine yazılmaz), var olan dosya korunur.
+  async function uploadOne(dst, local, st, started, skipped) {
+    const name = path.basename(local);
+    if (!safeRemoteName(name, tmpPrefix)) return skipped.push({ name, error: 'bad-name' });
+    const target = await authorize(core.makeRemote(active.hostId, path.posix.join(dst.path, name)), { allowRoot: false, followLast: false });
+    if (await remoteExists(target.c, target.path)) return skipped.push({ name, error: 'exists' });
+    const r = transfers.start({ hostId: active.hostId, wc: originWc, sftp: target.c.sftp, fp: target.c.fp, mtime: st.mtimeMs, dir: 'up', local, remote: target.path, name, total: st.size });
+    if (r.ok) started.push(r.id); else skipped.push({ name, error: r.error });
+  }
+  // Klasör yükleme: önce yerel tarama + kota (aşılırsa hiçbir şey başlamaz), sonra uzakta yeni klasör oluşturup dosyalar sırayla yazılır.
+  async function uploadFolder(dst, local, started, skipped) {
+    const name = path.basename(local);
+    if (!safeRemoteName(name, tmpPrefix)) return skipped.push({ name, error: 'bad-name' });
+    const target = await authorize(core.makeRemote(active.hostId, path.posix.join(dst.path, name)), { allowRoot: false, followLast: false });
+    if (await remoteExists(target.c, target.path)) return skipped.push({ name, error: 'exists' });
+    const plan = await walkLocal(local, tmpPrefix);
+    if (plan.error) return skipped.push({ name, error: plan.error });
+    const r = folders.start({ dir: 'up', hostId: active.hostId, wc: originWc, sftp: target.c.sftp, fp: target.c.fp, name, local, remote: target.path, plan });
+    if (r.ok) started.push(r.id); else skipped.push({ name, error: r.error });
+  }
+  // locals: yerel yollar YALNIZ ana sürecin diyaloğundan ya da yerel onay penceresinden geçmiş bırakma listesinden gelir.
+  async function uploadLocals(destDir, locals) {
+    const d = await uploadDest(destDir);
+    if (d.error) return { success: false, error: d.error };
     const started = [];
     const skipped = [];
-    for (const local of pick.filePaths.slice(0, 20)) {
+    for (const local of locals.slice(0, MAX_DROP)) {
       const name = path.basename(local);
       try {
-        if (!safeRemoteName(name, tmpPrefix)) { skipped.push({ name, error: 'bad-name' }); continue; }
-        const st = fs.statSync(local);
-        if (!st.isFile()) { skipped.push({ name, error: 'not-a-file' }); continue; }
-        const target = await authorize(core.makeRemote(active.hostId, path.posix.join(dst.path, name)), { allowRoot: false, followLast: false });
-        let exists = true;
-        try { await call(target.c.sftp, 'lstat', target.path); } catch { exists = false; }
-        if (exists) { skipped.push({ name, error: 'exists' }); continue; }
-        const r = transfers.start({ hostId: active.hostId, wc: originWc, sftp: target.c.sftp, dir: 'up', local, remote: target.path, name, total: st.size });
-        if (r.ok) started.push(r.id); else skipped.push({ name, error: r.error });
-      } catch (e) { skipped.push({ name, error: errCode(e) === 'connect-failed' ? 'transfer-failed' : errCode(e) }); }
+        const st = fs.lstatSync(local);
+        if (st.isSymbolicLink()) { skipped.push({ name, error: 'link' }); continue; }
+        if (st.isDirectory()) await uploadFolder(d.dst, local, started, skipped);
+        else if (st.isFile()) await uploadOne(d.dst, local, st, started, skipped);
+        else skipped.push({ name, error: 'not-a-file' });
+      } catch (e) { skipped.push({ name, error: skipErr(e) }); }
     }
     return { success: started.length > 0 || skipped.length === 0, started, skipped };
+  }
+  async function uploadFiles(destDir, folderMode) {
+    const d = await uploadDest(destDir);
+    if (d.error) return { success: false, error: d.error };
+    const pick = await dialog.showOpenDialog(dialogWindow(), { title: 'SFTP', properties: folderMode ? ['openDirectory'] : ['openFile', 'multiSelections'] });
+    if (pick.canceled || !Array.isArray(pick.filePaths) || !pick.filePaths.length) return { success: false, error: 'cancelled' };
+    return uploadLocals(destDir, pick.filePaths);
+  }
+  // Sürükle-bırak: yolları renderer verir (preload webUtils), bu yüzden bir bozulmuş renderer rastgele yerel dosya yollatabilir.
+  // Önlem: yerel, ana süreçte açılan ONAY penceresi (yalnız ad + sayı gösterir); kullanıcı onaylamadan hiçbir şey okunmaz/gönderilmez.
+  async function dropUpload(destDir, raw) {
+    if (!Array.isArray(raw) || !raw.length) return { success: false, error: 'bad-path' };
+    const locals = raw.slice(0, MAX_DROP).filter((x) => typeof x === 'string' && x.length > 0 && x.length <= 4096 && path.isAbsolute(x) && !x.includes('\0') && !x.startsWith('\\\\')).map((x) => path.normalize(x));
+    if (!locals.length) return { success: false, error: 'bad-path' };
+    const d = await uploadDest(destDir);
+    if (d.error) return { success: false, error: d.error };
+    const names = locals.slice(0, 5).map((x) => path.basename(x)).join(', ') + (locals.length > 5 ? ` +${locals.length - 5}` : '');
+    const host = conns.get(active.hostId);
+    const ask = await dialog.showMessageBox(dialogWindow(), {
+      type: 'question', buttons: ['SFTP', 'Cancel'], defaultId: 1, cancelId: 1, noLink: true, title: 'SFTP',
+      message: `${host ? host.profile.name : 'SSH'} \u2190 ${locals.length}`, detail: names
+    });
+    if (ask.response !== 0) return { success: false, error: 'cancelled' };
+    return uploadLocals(destDir, locals);
   }
   async function downloadFile(remote) {
     if (typeof remote !== 'string' || !core.isRemote(remote)) return { success: false, error: 'bad-path' };
@@ -461,9 +531,44 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     const pick = await dialog.showSaveDialog(dialogWindow(), { title: 'SFTP', defaultPath: name });
     if (pick.canceled || typeof pick.filePath !== 'string' || !pick.filePath) return { success: false, error: 'cancelled' };
     try { if (fs.statSync(pick.filePath).isDirectory()) return { success: false, error: 'bad-path' }; } catch { /* yeni dosya */ }
-    const r = transfers.start({ hostId: active.hostId, wc: originWc, sftp: src.c.sftp, dir: 'down', local: pick.filePath, remote: real, name, total: st.size });
+    const r = transfers.start({ hostId: active.hostId, wc: originWc, sftp: src.c.sftp, fp: src.c.fp, dir: 'down', local: pick.filePath, remote: real, name, total: st.size });
     return r.ok ? { success: true, id: r.id } : { success: false, error: r.error };
   }
+  // Klasör indirme: uzak klasör realpath ile kök içinde sınanır, taranır (bağlar atlanır), kota geçerse hiçbir şey başlamaz; yerel hedef yeni klasör.
+  async function downloadFolder(remote) {
+    if (typeof remote !== 'string' || !core.isRemote(remote)) return { success: false, error: 'bad-path' };
+    const src = await authorize(remote, { allowRoot: false });
+    const real = await call(src.c.sftp, 'realpath', src.path);
+    if (!core.insideRoot(active.realRoot, real, false)) return { success: false, error: 'outside' };
+    if (!isDirAttrs(await call(src.c.sftp, 'stat', real))) return { success: false, error: 'not-a-folder' };
+    const name = path.posix.basename(real);
+    if (!safeLocalName(name)) return { success: false, error: 'bad-name' };
+    const pick = await dialog.showOpenDialog(dialogWindow(), { title: 'SFTP', properties: ['openDirectory', 'createDirectory'] });
+    if (pick.canceled || !Array.isArray(pick.filePaths) || typeof pick.filePaths[0] !== 'string') return { success: false, error: 'cancelled' };
+    const local = path.join(pick.filePaths[0], name);
+    if (fs.existsSync(local)) return { success: false, error: 'exists' };
+    const plan = await walkRemote((m, ...a) => call(src.c.sftp, m, ...a), real, tmpPrefix);
+    if (plan.error) return { success: false, error: plan.error };
+    const r = folders.start({ dir: 'down', hostId: active.hostId, wc: originWc, sftp: src.c.sftp, fp: src.c.fp, name, local, remote: real, plan });
+    return r.ok ? { success: true, id: r.id, skipped: plan.skipped } : { success: false, error: r.error };
+  }
+  // Kesilen aktarımı sürdür: aynı bağlantı + etkin klasör içinde + parmak izi aynı (transfers.resume doğrular: boyut ve önek özeti)
+  async function resumeTransfer(id) {
+    const t = typeof id === 'string' ? transfers.get(id) : null;
+    if (!t) return { success: false, error: 'not-resumable' };
+    const c = conns.get(t.hostId);
+    if (!c || !active || active.hostId !== t.hostId) return { success: false, error: 'disconnected' };
+    const probe = t.dir === 'up' ? path.posix.dirname(t.remote) : t.remote;
+    if (!core.insideRoot(active.root, t.remote, false) && !core.insideRoot(active.realRoot, t.remote, false)) return { success: false, error: 'outside' };
+    try {
+      const real = await call(c.sftp, 'realpath', probe);
+      if (!core.insideRoot(active.realRoot, real, t.dir === 'up')) return { success: false, error: 'outside' };
+    } catch { return { success: false, error: 'outside' }; }
+    t.wc = originWc;
+    const r = await transfers.resume(id, { sftp: c.sftp, fp: c.fp });
+    return r.ok ? { success: true, id, offset: r.offset } : { success: false, error: r.error };
+  }
+  const cancelAny = (id) => typeof id === 'string' && (transfers.cancel(id, (() => { const t = transfers.get(id); const c = t && conns.get(t.hostId); return c ? c.sftp : undefined; })()) || folders.cancel(id));
 
   // ---- çalışma alanı ----
   async function openWorkspace(id, remotePath) {
@@ -489,7 +594,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     };
   }
 
-  function disconnectAll() { tunnels.closeAll(); transfers.cancelAll(); for (const id of [...conns.keys()]) dropConn(id, 'closed'); }
+  function disconnectAll() { tunnels.closeAll(); transfers.cancelAll(); folders.cancelAll(); for (const id of [...conns.keys()]) dropConn(id, 'closed'); }
   function leaveWorkspace() { if (active) dropConn(active.hostId, 'closed'); }
 
   // ---- IPC ----
@@ -571,10 +676,14 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     }));
     ipcMain.handle('ssh:close', guarded(() => { leaveWorkspace(); return { success: true }; }));
     // SFTP aktarımı: yerel yol YALNIZ ana sürecin diyaloğundan gelir; uzak yollar authorize + realpath ile etkin klasörde sınanır (ayrıntı: remote-ssh.md)
-    ipcMain.handle('ssh:transferUpload', guarded((destDir) => uploadFiles(destDir)));
+    ipcMain.handle('ssh:transferUpload', guarded((destDir) => uploadFiles(destDir, false)));
+    ipcMain.handle('ssh:transferUploadFolder', guarded((destDir) => uploadFiles(destDir, true)));
+    ipcMain.handle('ssh:transferDrop', guarded((destDir, paths) => (Array.isArray(paths) ? dropUpload(destDir, paths) : { success: false, error: 'bad-path' })));
+    ipcMain.handle('ssh:transferDownloadFolder', guarded((remote) => downloadFolder(remote)));
+    ipcMain.handle('ssh:transferResume', guarded((id) => resumeTransfer(id)));
     ipcMain.handle('ssh:transferDownload', guarded((remote) => downloadFile(remote)));
-    ipcMain.handle('ssh:transferCancel', guarded((id) => ({ success: typeof id === 'string' && transfers.cancel(id) })));
-    ipcMain.handle('ssh:transferList', guarded(() => ({ success: true, items: transfers.list() })));
+    ipcMain.handle('ssh:transferCancel', guarded((id) => ({ success: !!cancelAny(id) })));
+    ipcMain.handle('ssh:transferList', guarded(() => ({ success: true, items: [...transfers.list(), ...folders.list()] })));
     // Port tüneli: bağlı sunucu listesi + açık tüneller (adlar ve portlar; adres/kullanıcı/anahtar dönmez)
     ipcMain.handle('ssh:tunnelList', guarded(() => ({ success: true, hosts: hosts.list().map((h) => ({ id: h.id, name: h.name, connected: conns.has(h.id) })), tunnels: tunnels.list() })));
     ipcMain.handle('ssh:tunnelOpen', guarded((id, spec) => (typeof id === 'string' ? tunnels.open(id, spec) : { success: false, error: 'unknown-host' })));

@@ -98,3 +98,24 @@ export function selectionToCommand(sel: string, max = 4000): string | null {
   if (!v || v.length > max || v.includes('\0')) return null;
   return v;
 }
+
+// ---- Komut bloğu menüsü (Terminal paneli ve Agent Window terminali ortak) ----
+export type BlockMode = 'copy' | 'html' | 'save';
+export type BlockWhich = 'last' | 'view';
+export interface BlockMenuItem { id: `${BlockMode}:${BlockWhich}`; mode: BlockMode; which: BlockWhich; separatorBefore?: boolean; disabled?: 'noTerminal' }
+
+/** Son / görünümdeki komutun çıktısı için 6 işlem: kopyala, renkli HTML kopyala, dosyaya kaydet. Terminal (gerçek/PTY) yoksa pasif. */
+export function buildBlockMenu(c: { hasTerminal: boolean }): BlockMenuItem[] {
+  const out: BlockMenuItem[] = [];
+  for (const which of ['last', 'view'] as const) {
+    for (const mode of ['copy', 'html', 'save'] as const) {
+      out.push({ id: `${mode}:${which}`, mode, which, separatorBefore: which === 'view' && mode === 'copy' ? true : undefined, disabled: c.hasTerminal ? undefined : 'noTerminal' });
+    }
+  }
+  return out;
+}
+
+/** Menü satırının metin anahtarı (uiTextTerm.ts `tb*` ve uiTextShellInt.ts `ts*`). */
+export const blockLabelKey = (mode: BlockMode, which: BlockWhich) =>
+  (which === 'last' ? (mode === 'copy' ? 'tbCopyLast' : mode === 'html' ? 'tsCopyHtmlLast' : 'tbSaveLast') : (mode === 'copy' ? 'tbCopyView' : mode === 'html' ? 'tsCopyHtmlView' : 'tbSaveView')) as
+  'tbCopyLast' | 'tsCopyHtmlLast' | 'tbSaveLast' | 'tbCopyView' | 'tsCopyHtmlView' | 'tbSaveView';

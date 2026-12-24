@@ -33,7 +33,7 @@ type: aksiyon
 - **KVKK:** veri = kapalı listedeki adım kimlikleri + "gizli" bayrağı. Amaç: ilerlemeyi hatırlamak. Yer: yalnız bu cihaz (`localStorage`, `nova.gettingStarted.v1`); ağa/3. tarafa/yurt dışına aktarım yok. Hukuki sebep: kullanıcının kendi eylemiyle oluşan, kimliksiz yerel tercih (KVKK m. 5/2-f meşru menfaat, `smart-welcome` ile aynı denge; kişisel veri sayılabilecek içerik yok). Saklama: sürekli, kullanıcı gizler; depolamayı silmek sıfırlar. Alışkanlık deposundan (`habits`) bağımsızdır.
 
 ## 3) Ekran okuyucu duyuruları (`src/services/announcer.ts`)
-Görünmeyen iki canlı bölge (`polite` = `role=status`, `assertive` = `role=alert`) `HelpLayer` içinde. `diffAnnouncement` saf karardır: etkin sekme değişti ("Etkin sekme: x"), kirli→temiz ("Kaydedildi: x"), son sekme kapandı. İlk çizimde sessizdir. Aynı cümle art arda gelirse sona görünmez boşluk eklenir (yeniden okunur). Başka yerden: `announce(metin, 'polite'|'assertive')` (metin `t()` ile 8 dilde olmalı). Dosya adı yalnız ekran okuyucuya gider; kaydedilmez, gönderilmez.
+Görünmeyen iki canlı bölge (`polite` = `role=status`, `assertive` = `role=alert`) `HelpLayer` içinde. `diffAnnouncement` saf karardır: etkin sekme değişti ("Etkin sekme: x"), kirli→temiz **ve gerçek kayıt** ("Kaydedildi: x"; `useSaveFile` başarılı yazmada `noteSaved(id)` işaretler, `takeSaved` 5 sn içinde bir kez tüketir; Ctrl+Z ile temize dönmek sessizdir), son sekme kapandı. İlk çizimde sessizdir. Aynı cümle art arda gelirse sona görünmez boşluk eklenir (yeniden okunur). Başka yerden: `announce(metin, 'polite'|'assertive')` (metin `t()` ile 8 dilde olmalı). Dosya adı yalnız ekran okuyucuya gider; kaydedilmez, gönderilmez.
 
 ## 4) Yüksek kontrast (`src/style.css` sonu)
 Ayar anahtarı yok, işletim sistemi ayarına uyar. `prefers-contrast: more`: kenarlık jetonu koyulaşır (koyu/açık tema ayrı), odak halkası 2 px. `forced-colors: active`: odak halkası `Highlight`, `kbd` kenarlıklı, zeminle çizilen öğeler (ilerleme dolgusu, onay kutusu, anahtar) `Highlight` ile görünür kalır. Yeni gölge/renk/animasyon yok.
@@ -43,6 +43,9 @@ Pencere açılışı, Ctrl+F1'in Monaco odaktayken çalışması, NVDA/Narrator 
 
 ## Bilinçli yapılmadı
 Ayarlar sayfasında ayrı anahtar (şema yasak; ipucu rehberi tek tıkla gizlenir), hata mesajı yeniden yazımı (kapsam geniş, ayrı iş), uzaktan analitik (KVKK).
+
+## Değişen dosya gezintisi kısayolları (24.12.2026)
+`changedNext` Ctrl+Alt+PageDown, `changedPrev` Ctrl+Alt+PageUp (Git'te değişen sonraki/önceki dosya). `keybindings.COMMANDS` kaydı olduğundan Kısayollar editöründe değiştirilir/kaldırılır, çakışma denetimi ve hızlı başvuru ("gezinme" grubu) otomatik; işleyici `nova:changed-nav` olayını gönderir. Test: `editor-nav4.test.cjs`.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)

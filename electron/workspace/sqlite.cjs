@@ -203,6 +203,12 @@ function register({ ipcMain, isAllowed, dialog, clipboard, getWindow, fromMain }
     if (!isJsonPath(p)) return { success: false };
     try { clipboard.writeText(p); return { success: true }; } catch { return { success: false }; }
   });
+  // Görüntüleyici (CSV hücre/sütun/satır, JSON değeri, renk HEX) panoya kopya: kullanıcı eylemiyle, yalnız metin, en çok 2 MB; yola/dosyaya dokunmaz
+  ipcMain.handle('viewer:copyText', (e, text) => {
+    if (typeof fromMain === 'function' && !fromMain(e)) return { success: false };
+    if (typeof text !== 'string' || !text || text.length > COPY_TEXT_MAX) return { success: false };
+    try { clipboard.writeText(text); return { success: true }; } catch { return { success: false }; }
+  });
   return s;
 }
 
@@ -210,4 +216,5 @@ const JSON_PATH = /^\$(?:\.[A-Za-z_$][A-Za-z0-9_$]*|\[\d{1,9}\]|\["(?:[^"\\\u000
 /** $.a.b[0] / $["a b"] biçimli JSON yolu mu? (en çok 2000 karakter) */
 const isJsonPath = (p) => typeof p === 'string' && p.length <= 2000 && JSON_PATH.test(p);
 
-module.exports = { register, create, toCsv, toJson, isJsonPath, DELIMS, checkSql, validDb, DB_EXT, MAX_ROWS, MAX_CELL };
+const COPY_TEXT_MAX = 2 * 1024 * 1024;
+module.exports = { COPY_TEXT_MAX, register, create, toCsv, toJson, isJsonPath, DELIMS, checkSql, validDb, DB_EXT, MAX_ROWS, MAX_CELL };

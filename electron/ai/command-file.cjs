@@ -59,4 +59,69 @@ function writeCommandFile(req) {
   }
 }
 
-module.exports = { writeCommandFile, NAME_RE, RESERVED, MAX_TEXT };
+/** `.nova/commands` klasörünü (yalnız gerçek, kök içinde) çözer; yoksa ya da güvensizse null. Sembolik bağ/dosya reddedilir. */
+function commandsDir(root) {
+  if (!root || typeof root !== 'string') return null;
+  try {
+    const nova = path.join(root, '.nova');
+    const dir = path.join(nova, 'commands');
+    if (!isPlainDir(nova) || !isPlainDir(dir)) return null;
+    const rel = path.relative(fs.realpathSync(root), fs.realpathSync(dir));
+    if (rel.startsWith('..') || path.isAbsolute(rel)) return null;
+    return dir;
+  } catch { return null; }
+}
+
+const LIST_NAME_RE = /^[\w-]{1,40}\.md$/;
+const MAX_LIST = 50;
+
+/**
+ * Komut yöneticisi listesi: yalnız düz dosyalar (sembolik bağ/aygıt atlanır), en çok 50, her biri en çok MAX_TEXT karakter.
+ * `editable` = yazıcının kabul ettiği ad biçimi (küçük harf/rakam/tire/alt çizgi, yerleşik ad değil); değilse yalnız silinebilir.
+ * @returns {{ name: string, text: string, editable: boolean, bytes: number }[]}
+ */
+function listCommandFiles(req) {
+  const dir = commandsDir(req && req.root);
+  if (!dir) return [];
+  const out = [];
+  try {
+    for (const f of fs.readdirSync(dir).sort()) {
+      if (out.length >= MAX_LIST) break;
+      if (!LIST_NAME_RE.test(f)) continue;
+      const file = path.join(dir, f);
+      let st;
+      try { st = fs.lstatSync(file); } catch { continue; }
+      if (!st.isFile() || st.isSymbolicLink() || st.size > MAX_TEXT * 4) continue;
+      let text = '';
+      try { text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').trim().slice(0, MAX_TEXT); } catch { continue; }
+      const name = f.slice(0, -3);
+      out.push({ name, text, editable: NAME_RE.test(name) && !RESERVED.has(name), bytes: st.size });
+    }
+  } catch { /* klasör okunamadı */ }
+  return out;
+}
+
+/**
+ * Komut dosyasını siler (geri alınamaz; onay renderer'da alınır). Yalnız güvenilen klasör; ad liste biçimine uymalı; hedef gerçek dosya olmalı.
+ * @returns {{ success: true, rel: string } | { success: false, error: string }}
+ */
+function deleteCommandFile(req) {
+  const root = req && req.root;
+  if (!root || typeof root !== 'string') return { success: false, error: 'no-workspace' };
+  if (!req.trusted) return { success: false, error: 'untrusted' };
+  const name = typeof req.name === 'string' ? req.name : '';
+  if (!LIST_NAME_RE.test(`${name}.md`) || name.length > 37) return { success: false, error: 'bad-name' };
+  const dir = commandsDir(root);
+  if (!dir) return { success: false, error: 'bad-dir' };
+  const target = path.join(dir, `${name}.md`);
+  try {
+    const st = fs.lstatSync(target);
+    if (st.isSymbolicLink() || !st.isFile()) return { success: false, error: 'bad-target' };
+    fs.unlinkSync(target);
+    return { success: true, rel: `.nova/commands/${name}.md` };
+  } catch (e) {
+    return { success: false, error: e && e.code === 'ENOENT' ? 'not-found' : 'write-failed' };
+  }
+}
+
+module.exports = { writeCommandFile, listCommandFiles, deleteCommandFile, NAME_RE, RESERVED, MAX_TEXT };

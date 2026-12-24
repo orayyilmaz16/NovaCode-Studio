@@ -141,12 +141,12 @@ const ok = (c, m, extra) => { console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extr
   ok(bad.ok, 'uyuşmayan yama üretilebilir ama uygulanamaz (saf katman içerik bilmez)');
   ok(hp.success && g('diff', '--cached', '--name-only') === before, 'kontrol aşamasında indeks değişmedi');
 
-  // 12) Yeni dosya / ikili: satır modu desteklenmez
+  // 12) Yeni dosya (intent-to-add): satır modu artık desteklenir (ayrıntı: git-whole.test.cjs)
   w('new.txt', 'n\n'); g('add', '-N', 'new.txt');
   const hn = await call('git:hunks', dir, { path: 'new.txt', staged: false, lines: true });
-  ok(hn.supported === false, 'yeni dosya: blok/satır modu desteklenmez (tüm dosyayı sahnele)');
+  ok(hn.supported === true && hn.kind === 'new', 'yeni dosya: satır modu desteklenir (tür: new)');
   res = await call('git:applyLines', dir, { path: 'new.txt', mode: 'stage', stamp: hn.stamp, selection: [{ h: 0, a: [0] }] });
-  ok(!res.success, 'yeni dosyada applyLines reddedilir', JSON.stringify(res));
+  ok(res.success && res.lines === 1, 'yeni dosyada applyLines çalışır', JSON.stringify(res));
 
   // 13) Büyük blok: satır listesi verilmez (arayüz yalnız blok modunda kalır)
   w('big.txt', Array.from({ length: 500 }, (_, i) => `s${i}`).join('\n') + '\n'); g('add', 'big.txt'); g('commit', '-qm', 'big');

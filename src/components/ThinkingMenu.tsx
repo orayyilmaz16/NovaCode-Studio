@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Brain, Check } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
+import { useConfirm } from './ConfirmDialog';
 import { useExclusiveMenu } from '../services/exclusiveMenu';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 
@@ -42,6 +43,7 @@ const Section: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 export const ThinkingMenu: React.FC<Props> = ({ level, onLevel, maxTokens, onMaxTokens, agent, disabled }) => {
   const [open, setOpen] = useState(false);
+  const { confirm, dialog } = useConfirm();
   const box = useRef<HTMLDivElement>(null);
   useExclusiveMenu(open, () => setOpen(false));
   const cur = LEVELS.find((l) => l.id === level) ?? LEVELS[1];
@@ -57,9 +59,9 @@ export const ThinkingMenu: React.FC<Props> = ({ level, onLevel, maxTokens, onMax
   }, [open]);
 
   // Otonom seviye riskli: ilk seçimde açık onay istenir (düzenleme + derleme/test komutları sorulmadan çalışır)
-  const pickAutonomy = (a: Autonomy) => {
+  const pickAutonomy = async (a: Autonomy) => {
     if (!agent || a === agent.autonomy) return;
-    if (a === 'auto' && !window.confirm(t('aiAutonomyConfirm'))) return;
+    if (a === 'auto' && !(await confirm(t('aiAutonomyConfirm'), { danger: true }))) return;
     agent.onAutonomy(a);
   };
 
@@ -143,6 +145,7 @@ export const ThinkingMenu: React.FC<Props> = ({ level, onLevel, maxTokens, onMax
           </div>
         </div>
       )}
+      {dialog}
     </div>
   );
 };

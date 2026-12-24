@@ -26,6 +26,9 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 
 **Ortam tuzağı:** Windows Defender, yeni yazılan kod benzeri metni tararken ilk okumayı dakikalarca bekletebiliyor (10 MB'ta ~85 sn görüldü); log biçimli içerikte 16 ms. Bu uygulama sorunu değil; ölçümde büyük dosya log biçimiyle üretilir. Gerçek projede ilk açılışta benzer gecikme görürsen Defender dışlaması dene.
 
+## Açılış paketi (ilk render) ölçümü (24.12.2026)
+İlk indirilen küme 1141,0 → 1113,2 KB ham (341,5 → 333,4 KB gzip) NotebookView/DbView/DiffHunks tembelleşince; yöntem, kaynak dökümü ve aday listesi: [[details/performance-ilk-render|performance-ilk-render]].
+
 ## Kurulum paketi ölçümü (18.12.2026)
 - NSIS kurulum: v1.26.1 146,4 MB → v1.29.1 152,5 MB (+6,1 MB: Mermaid parçaları ≈2,6 MB ham, Electron 45 ve yeni modüller). Web `dist` 35,8 MB (Mermaid payı 2,6 MB / 222 dosya). Ana paket (`index`) 380 KB, değişmedi.
 
@@ -39,22 +42,11 @@ Tavanlar `scripts/perf-baseline.json` içinde, ölçümün 3 katı (CI gürült�
 - Zaten vardı: büyük dosyada minimap/katlama kapanır (EditorArea), izleyici debounce 150 ms + azami 1 sn, `node_modules` vb. izleme dışı, arama dosya başına 1 MB sınırı ve ReDoS bütçesi.
 - Bilinçli yapılmadı: ripgrep paketlemek (yeni ikili bağımlılık, ~5 MB, imzalama/AV yükü) ve aramayı `worker_threads`'e taşımak (ReDoS zaten zaman bütçesiyle sınırlı; ölçümde ana süreç tıkanması görülürse yeniden bak).
 
-## Güvenlik sertleştirme
-- **IPC gönderen koruması** (`electron/security/ipc-guard.cjs`): `ipcMain.handle/on/once` kayıttan önce sarılır; ana pencerenin ana çerçevesi ve uygulamanın kendi adresi dışından gelen her kanal reddedilir (invoke hata, send sessiz, sendSync null). Reddedilen kanalın yalnız adı günlüğe gider.
-- **Fuses:** `onlyLoadAppFromAsar`, ASAR bütünlük doğrulaması, `enableCookieEncryption`, `enableNodeOptionsEnvironmentVariable:false`. **Bilinçli istisna:** `runAsNode` ve `enableNodeCliInspectArguments` açık kalır; hata ayıklayıcı (`dev/debug.cjs`) `process.execPath`'i `ELECTRON_RUN_AS_NODE` + `--inspect-brk` ile başlatır.
-- **Statik denetim:** `scripts/tests/electron-hardening.test.cjs` (`npm run harden:check`, `npm test` içinde): webPreferences, yasak ayarlar, pencere/gezinme kısıtı, ipc-guard sırası, `shell.openExternal` doğrulaması, fuses, CSP.
-- **Güvenlik taraması** (`security.yml`, push + haftalık): OSV-Scanner (`package-lock.json`, SARIF → Code scanning) ve Semgrep (ERROR düzeyi, `--metrics=off`). **16.12.2026'dan beri ikisi de bloklar** (OSV `fail-on-vuln: true`, Semgrep `continue-on-error` yok): önceki koşularda OSV "No issues found", Semgrep 24 kural / 0 bulgu, Code scanning açık uyarı 0 olduğu için. Bu iki iş yalnız `push`/`schedule`'da çalışır (PR'da değil), yani `main`'e girdikten sonra kırılırsa `ci-failure` issue'su açılır.
-- Electronegativity eklenmedi: kapsadığı ayarların çoğunu `electron-hardening.test.cjs` denetliyor; yarım bakımlı bir araç ek gürültü olur.
+## Ayrıntılar taşındı (24.12.2026)
+Güvenlik sertleştirme ve açık/sonraki işler. Ayrıntı: [[performance-guvenlik-acik]].
 
 ## KVKK
 Ölçüm dosyası yalnız aşama adı ve süre taşır, yerelde kalır, gönderilmez; yol, kullanıcı adı, içerik yazılmaz. Kod önbelleği yalnız derlenmiş uygulama kodudur. Semgrep kural kayıtlarını indirir, kod göndermez (metrics kapalı); OSV yalnız paket adı/sürümü sorgular (Google OSV.dev, ABD; kişisel veri yok).
-
-## Açık / sonraki
-- `perf:startup` için ilk taban: paketli sürümde bir kez `npm run perf:startup -- --write-baseline` çalıştırıp `perf-baseline.json`'a işle.
-- Açık iş kalmadı. İzleme: OSV/Semgrep blokajı ilk gerçek yeni bulguda nasıl davrandığı (yanlış pozitif çıkarsa Semgrep kuralı `--exclude-rule` ile daraltılır, blokaj kapatılmaz).
-- **Bağımlılık (16.12.2026):** `semver` ReDoS (GHSA-rfgr-cjwv-66j6, 7.0.0–7.8.5) `electron-updater` ve `app-builder-lib` içindeydi; `npm audit fix --force` `electron-updater`'ı geriye (6.6.8) çekiyordu. Çözüm: `package.json` `overrides` içinde `"semver@^7": "^7.8.6"`. Bu açık CI'ı (`npm audit --omit=dev --audit-level=moderate`) kırıp v1.27.0 sürüm PR'ını da durdurmuştu. Yeni `overrides` satırı eklerken `npm install --ignore-scripts` ile `node_modules`'ı da eşitle (kilit güncel, `node_modules` eski kalınca `npm ls` "invalid" der).
-
-**Paket bütçesi: Prettier worker (06.12.2026):** `prettier.worker-*.js` (~1,3 MB, gzip ~393 KB) gecikmeli yüklenen Web Worker parçasıdır (ilk biçimlendirmede iner, açılış yoluna girmez); `scripts/check-bundle.mjs` bu parça için ham 1500 KB / gzip 450 KB tavan uygular (`MAX_LAZY_WORKER_KB`, `MAX_LAZY_WORKER_GZIP_KB`), diğer parçalar 700 / 230 KB.
 
 ## Geçmiş ayrıntılar
 Eski tarihli bölümler [[docs/brain/details/performance-gecmis|performance-gecmis]] notuna taşındı (içerik değişmedi). Kurallar ve güncel kararlar bu notta kalır.
@@ -78,7 +70,7 @@ Sözlüklerde yalnız tr kalır, diğer 7 dil dil başına tembel parça olur (a
 
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]] · [[explorer]] · [[testing]] · [[settings]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
-- **Ayrıntı notları:** [[performance-gecmis]] · [[performance-olcumler]]
+- **Ayrıntı notları:** [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-ilk-render]] · [[performance-olcumler]]
 - **Denetleyen testler:** `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`
 - **İzlediği kod:** `scripts/vite-i18n-split.mjs`, `src/services/appHelpers.ts`, `src/services/usePanelState.ts`, `electron/app/perf.cjs`, `scripts/render-bench.mjs`, `scripts/check-bundle.mjs`, `src/services/usePanelSizes.ts`, `src/services/useShellListeners.ts`, `src/services/usePanelActions.ts`, `src/services/useSaveFile.ts`, `src/services/shortcutHandler.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[i18n]] (kod ×1, test ×1) · [[docs/brain/actions/shortcuts|shortcuts]] (kod ×1)

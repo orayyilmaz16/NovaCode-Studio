@@ -25,7 +25,8 @@ import {
   Bot,
   Server
 } from 'lucide-react';
-import { FileTree, normGitPath } from './components/FileTree';
+import { FileTree } from './components/FileTree';
+import { buildGitDecor } from './services/gitScope';
 import { EditorArea } from './components/EditorArea';
 const Terminal = lazy(() => import('./components/Terminal').then((m) => ({ default: m.Terminal })));
 const KeybindingsEditor = lazy(() => import('./components/KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
@@ -122,8 +123,7 @@ import { timeAgo } from './services/timeAgo';
 import { StatusProblems, StatusCursor, StatusBlame, StatusEol, StatusCompletion, StatusLsp, StatusFormatter } from './components/StatusCursor';
 import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
-import { WhatsNew } from './components/WhatsNew';
-import { decide, loadNotes, markSeen, readSeen, type WhatsNewEntry } from './services/whatsNew';
+import { ProductHost } from './components/ProductHost';
 import { forgetRecentFolder, getRecentFolders } from './services/recentFolders';
 import { pushRecent } from './services/recentFiles';
 import { createShortcutHandler } from './services/shortcutHandler';
@@ -131,6 +131,7 @@ import { recordHabit, type HabitAction } from './services/habits'; // akıllı k
 import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
 import { getAllFiles } from './services/fileTreeUtils';
+import { wantsLargeView } from './services/largeFile';
 import { readText, isBinaryViewName, customRunCommands, type ReadResult } from './services/appHelpers';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
@@ -184,7 +185,7 @@ export function App() {
   useEffect(() => window.electronAPI?.ssh?.onEvent((ev) => {
     const r = remoteRef.current;
     if (ev.type !== 'disconnected' || !r || r.hostId !== ev.id) return;
-    if (ev.reason !== 'closed') { addLog('warn', t('rmLost').replace('{h}', r.name)); window.dispatchEvent(new CustomEvent('nova:ssh-lost', { detail: { hostId: r.hostId, name: r.name, root: rootPathRef.current, reason: ev.reason } })); } // kullanıcı kapattıysa uyarı yok; koptuysa RemoteReconnect yeniden bağlanır
+    if (ev.reason !== 'closed') { addLog('warn', t('rmLost').replace('{h}', r.name)); window.dispatchEvent(new CustomEvent('nova:ssh-lost', { detail: { hostId: r.hostId, name: r.name, root: rootPathRef.current, reason: ev.reason, shells: ev.shells } })); } // kullanıcı kapattıysa uyarı yok; koptuysa RemoteReconnect yeniden bağlanır
     setRemoteHost(null); // bağlantı gidince uzak ağaç anlamsızdır: klasörsüz duruma dön (kaydedilmemiş sekmeler kalır)
     rootPathRef.current = null;
     treeSeq.current++;
@@ -251,23 +252,6 @@ export function App() {
   const [palette, setPalette] = useState<null | '' | '>' | ':' | '*' | 'theme'>(null);
   const themeOrig = useRef({ editorTheme: 'auto', extTheme: '' }); // tema seçici açılırken özgün tema (Esc ile geri yüklenir)
   const [updateDlg, setUpdateDlg] = useState<null | 'update' | 'notes'>(null);
-  // Güncelleme sonrası ilk açılışta "Yenilikler" karşılaması (notlar pakete gömülü; ağ yok; saklanan: son görülen sürüm)
-  const [whatsNew, setWhatsNew] = useState<null | { from: string; to: string; entries: WhatsNewEntry[] }>(null);
-  useEffect(() => {
-    if (!window.electronAPI || typeof __APP_VERSION__ !== 'string') return; // yalnız masaüstü uygulaması
-    try {
-      const cur = __APP_VERSION__;
-      const prev = readSeen(localStorage);
-      const d = decide(prev, cur);
-      if (d === 'same') return;
-      markSeen(localStorage, cur); // önce işaretle: çökme/yeniden açılışta karşılama tekrarlanmaz
-      if (d === 'show' && prev && getSettings().whatsNewOnUpdate !== false) {
-        void loadNotes(prev, cur, getUiLang()).then((entries) => setWhatsNew({ from: prev, to: cur, entries }));
-      }
-    } catch { /* depo yok: karşılama atlanır */ }
-    // İptal bayrağı yok: StrictMode (geliştirme) efekti iki kez çalıştırır, ikincisi 'same' görüp çıkar; ilk yüklemenin sonucu atılmamalı
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   const { installed: extInstalled } = useExtensions();
   const [localUrl, setLocalUrl] = useState<string | null>(null); // terminalde yakalanan yerel sunucu adresi (önizleme için)
   const autoPreviewed = useRef<Set<string>>(new Set());
@@ -301,7 +285,6 @@ export function App() {
   const extThemeSetting = useSettingValue('extTheme');
   const analyticsEnabled = useSettingValue('analyticsEnabled') === true;
   const updateAutoDownload = useSettingValue('updateAutoDownload') === true;
-  const whatsNewOnUpdate = useSettingValue('whatsNewOnUpdate') !== false;
 
   // Son açılan klasörler (yalnız yerelde, ana süreçte tutulur): tek paylaşılan çağrı (P-21)
   const [recentFolders, setRecentFolders] = useState<{ path: string; name: string }[]>([]);
@@ -487,23 +470,7 @@ export function App() {
   }));
 
   // Dosya ağacı için Git durumu: dosya -> harf, üst klasörler -> 'dir'
-  const gitDecor = React.useMemo(() => {
-    const map: Record<string, string> = {};
-    if (!currentRootPath || !gitStatus.isRepo || !showGitDecorations) return map;
-    const root = currentRootPath.split('\\').join('/').replace(/\/+$/, '');
-    for (const f of gitStatus.files ?? []) {
-      const letter = f.untracked ? 'U' : f.worktree || f.index || 'M';
-      const abs = `${root}/${f.path}`;
-      map[normGitPath(abs)] = letter;
-      let dir = abs.slice(0, abs.lastIndexOf('/'));
-      while (dir.length > root.length) {
-        const k = normGitPath(dir);
-        if (!map[k]) map[k] = 'dir';
-        dir = dir.slice(0, dir.lastIndexOf('/'));
-      }
-    }
-    return map;
-  }, [gitStatus, currentRootPath, showGitDecorations]);
+  const gitDecor = React.useMemo(() => buildGitDecor(gitStatus, currentRootPath, showGitDecorations), [gitStatus, currentRootPath, showGitDecorations]); // src/services/gitScope.ts
 
   const handleNewUntitled = () => {
     recordHabit('newFile');
@@ -659,11 +626,8 @@ export function App() {
     // Disktedki bir dosyaysa ve içeriği henüz okunmadıysa doğrudan diskten oku
     if (file.path && targetFile.content === undefined && window.electronAPI?.readFile) {
       const r = await readText(file.path);
-      if (!r.ok) {
-        logReadFail(r, file.name);
-        return;
-      }
-      targetFile = { ...file, content: r.text };
+      if (!r.ok && !wantsLargeView(r.reason, !!remoteRef.current)) { logReadFail(r, file.name); return; }
+      targetFile = r.ok ? { ...file, content: r.text } : { ...file, content: '', largeView: true }; // ≥5 MB: salt okunur parça görünümü (services/largeFile.ts)
     }
     setOpenFiles((prev) => (prev.some((f) => f.id === targetFile.id) ? prev : [...prev, targetFile]));
     setActiveFileId(targetFile.id);
@@ -731,7 +695,7 @@ export function App() {
     const dirty = openFilesRef.current.filter((f) => f.isModified && !f.diff);
     if (!(await confirmDirty(dirty))) return;
     closeTabsNow(openFilesRef.current.map((f) => f.id));
-  };
+  }; const closeExcept = async (keep: (f: FileItem) => boolean) => { flushEditorChanges(); const drop = openFilesRef.current.filter((f) => !keep(f)); if (!(await confirmDirty(drop.filter((f) => f.isModified && !f.diff)))) return false; closeTabsNow(drop.map((f) => f.id)); return true; }; // sekme grubu geri yükleme: grup dışını kapatır (kirli sekme onaylı)
 
   /** Projeyi kapatır: kaydedilmemiş sekmeler sorulur, sekmeler ve ağaç temizlenir, karşılama sayfasına dönülür. */
   const handleCloseFolder = async () => {
@@ -1369,7 +1333,7 @@ export function App() {
       <LazyPanel><McpUndoToast /></LazyPanel>
       {extSandboxOn && <LazyPanel><ExtSandboxUi /></LazyPanel>}
       {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
-      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} /><EditorNavHost openFiles={openFiles} activeFileId={activeFileId} rootPath={currentRootPath} gitStatus={gitStatus} />
+      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} /><EditorNavHost openFiles={openFiles} activeFileId={activeFileId} rootPath={currentRootPath} gitStatus={gitStatus} closeTabs={closeExcept} />
       {remoteMenu && (
         <LazyPanel>
           <RemoteMenu
@@ -1384,17 +1348,6 @@ export function App() {
       )}
       {showRemote && <LazyPanel><RemoteDialog onClose={() => setShowRemote(false)} onOpened={applyWorkspace} /></LazyPanel>}
 
-      {whatsNew && !restoreOffer && !analytics.ask && !updateDlg && (
-        <WhatsNew
-          from={whatsNew.from}
-          to={whatsNew.to}
-          entries={whatsNew.entries}
-          showNext={whatsNewOnUpdate}
-          onToggleShow={(v) => setSetting('whatsNewOnUpdate', v)}
-          onAll={() => { setWhatsNew(null); setUpdateDlg('notes'); }}
-          onClose={() => setWhatsNew(null)}
-        />
-      )}
       {updateDlg && <UpdateDialog initialTab={updateDlg} autoDownload={updateAutoDownload} onClose={() => setUpdateDlg(null)} />}
 
       {layoutOpen && (
@@ -1983,7 +1936,7 @@ export function App() {
           </div>
           <div className="flex items-center h-full min-w-0 overflow-hidden">
             {noticeShown && gitNotice && <span className={`status-item ${gitNotice.ok ? 'text-emerald-300' : 'text-rose-300'} max-w-[40vw] truncate`} title={gitNotice.text}>{gitNotice.text}</span>}
-            <UpdateIndicator onOpen={() => setUpdateDlg('update')} />
+            <ProductHost onAllNotes={() => setUpdateDlg('notes')} /><UpdateIndicator onOpen={() => setUpdateDlg('update')} />
             {activeFile?.isModified && <span className="status-item text-amber-300">{t('stUnsaved')}</span>}
             {gitStatus.isRepo && currentRootPath && (
               <button

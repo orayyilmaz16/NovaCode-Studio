@@ -112,3 +112,72 @@ export function dividers(l: PaneLayout): { index: number; pos: number }[] {
   for (let i = 0; i + 1 < l.ids.length; i++) { at += l.sizes[i] * 100; out.push({ index: i, pos: at }); }
   return out;
 }
+
+// ---- Bölme düzenini çalışma klasörüne göre saklama (24.12.2026) ----
+// Klasör yolu düz metin olarak SAKLANMAZ (kullanıcı adı içerebilir): yalnız yolun kısa özeti (FNV-1a) anahtar olur. Değer: yön, bölme sayısı, boyut kesirleri.
+// Cihazda localStorage; ağa gitmez. En çok 40 klasör (en eski atılır). Bozuk kayıt yok sayılır.
+export interface SavedLayout { dir: PaneDir; n: number; sizes: number[]; at: number }
+export type FolderStore = Record<string, SavedLayout>;
+const FOLDER_KEY = 'nova.termLayouts.v1';
+export const MAX_FOLDERS = 40;
+
+/** Yolun kısa özeti (FNV-1a 32 bit, onaltılı). Büyük/küçük harf, `\` ve `/` farkı ve sondaki ayırıcı yok sayılır. */
+export function folderKey(cwd: string): string {
+  const s = cwd.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+
+export function parseFolderStore(raw: string | null | undefined): FolderStore {
+  if (!raw || raw.length > 20_000) return {};
+  try {
+    const v = JSON.parse(raw) as unknown;
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return {};
+    const out: FolderStore = {};
+    for (const [k, e] of Object.entries(v as Record<string, unknown>)) {
+      const o = e as Partial<SavedLayout> | null;
+      if (!/^[0-9a-f]{8}$/.test(k) || !o || (o.dir !== 'row' && o.dir !== 'col') || !Number.isInteger(o.n) || (o.n as number) < 2 || (o.n as number) > MAX_PANES) continue;
+      if (!Array.isArray(o.sizes) || o.sizes.length !== o.n || !o.sizes.every((x) => typeof x === 'number' && Number.isFinite(x))) continue;
+      out[k] = { dir: o.dir, n: o.n as number, sizes: normalizeSizes(o.sizes, o.n as number), at: typeof o.at === 'number' && Number.isFinite(o.at) ? o.at : 0 };
+    }
+    return out;
+  } catch { return {}; }
+}
+
+/** Klasör için düzeni yazar (null: kaldırır). Sınırı aşarsa en eski kayıt atılır. */
+export function rememberFolder(store: FolderStore, cwd: string, l: PaneLayout | null, now = Date.now()): FolderStore {
+  const key = folderKey(cwd);
+  const next: FolderStore = { ...store };
+  if (!l || l.ids.length < 2) delete next[key];
+  else next[key] = { dir: l.dir, n: l.ids.length, sizes: l.sizes.map((v) => Math.round(v * 1000) / 1000), at: now };
+  const keys = Object.keys(next);
+  if (keys.length > MAX_FOLDERS) for (const k of keys.sort((a, b) => next[a].at - next[b].at).slice(0, keys.length - MAX_FOLDERS)) delete next[k];
+  return next;
+}
+
+export const folderLayout = (store: FolderStore, cwd: string): SavedLayout | null => store[folderKey(cwd)] ?? null;
+
+export function loadFolderStore(): FolderStore {
+  try { return parseFolderStore(localStorage.getItem(FOLDER_KEY)); } catch { return {}; }
+}
+export function saveFolderStore(s: FolderStore): void {
+  try { localStorage.setItem(FOLDER_KEY, JSON.stringify(s)); } catch { /* depolama kapalı: düzen yalnız oturumluk */ }
+}
+
+// ---- Bölmeler arası gezinti (Alt+Ok) ----
+export type NavDir = 'left' | 'right' | 'up' | 'down';
+
+/**
+ * `id` bölmesinden `dir` yönündeki komşu bölme. Yan yana düzende yalnız sol/sağ, alt alta düzende yalnız yukarı/aşağı anlamlıdır (diğer eksen null: tuş kabuğa gider).
+ * RTL'de ilk bölme sağdadır (konumlar `insetInlineStart` ile verilir): sol/sağ ters çevrilir. Uçta dönmez (null).
+ */
+export function neighborPane(l: PaneLayout | null, id: string, dir: NavDir, rtl = false): string | null {
+  if (!l) return null;
+  const i = l.ids.indexOf(id);
+  if (i < 0) return null;
+  let step = 0;
+  if (l.dir === 'row') step = dir === 'left' ? (rtl ? 1 : -1) : dir === 'right' ? (rtl ? -1 : 1) : 0;
+  else step = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
+  return step === 0 ? null : l.ids[i + step] ?? null;
+}

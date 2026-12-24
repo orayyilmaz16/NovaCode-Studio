@@ -33,6 +33,12 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - **Yalnız değişenler kalıcı:** Ayarlar → Dosyalar → "Gezginde yalnız değişen dosyalar" ya da görünüm menüsü; klasör Git deposu değilse ağaç olduğu gibi görünür
 - **Değişen dosyalar arasında gez:** komut paleti → Sonraki / Önceki değişen dosya (uçlarda başa/sona sarar; Git durumu ve GitHub hesabı gerekir, yoksa nedenini söyler)
 - **Sekme grupları:** komut paleti → Sekme grupları; açık sekmelerini bir adla kaydet, satıra tıklayıp geri yükle, sil ya da Tümünü unut. Yalnız çalışma klasörünün dosya yolları bu cihazda saklanır (içerik değil); geri yüklerken mevcut sekmeler kapanmaz, bulunamayan dosyalar atlanır
+- **Değişen dosya gezintisi, ayrıntılar:** Git'in tek satıra daralttığı yeni klasörlerin içindeki dosyalar da gezintiye girer; çalışma klasörün Git deposunun alt klasörüyse yalnız o klasördeki değişiklikler (gezgin işareti, gezinti, arama önayarı) görünür. Kısayollar: Ctrl+Alt+PageDown (sonraki) / Ctrl+Alt+PageUp (önceki); Kısayollar düzenleyicisinden değiştirilebilir
+- **Sekme grupları, klasör kapsamı:** kaydederken "Yeni grup yalnız bu klasörde görünsün" seçili gelir (başka klasörde listelenmez); geri yüklerken "grup dışındaki sekmeleri kapat" seçeneği vardır. Kaydedilmemiş sekme varsa Kaydet / Kaydetme / İptal sorulur, İptal'de hiçbir sekme değişmez
+- **Süzgeç dışlama ve klasörler:** filtre kutusunda `-ext:map` (ya da `-.map`) o türü gizler, `is:folder` yalnız klasörleri gösterir (`ext:ts -ext:map auth` gibi birleşir)
+- **Son değişenleri ara:** Arama → dosya kapsamı → "Son değişenler" ve süre (5 dk, 15 dk, 1 saat, 4 saat, 1 gün); yalnız yerel dosya zamanlarına bakar, 5000 dosyada durur (söyler)
+- **Snippet dışa/içe aktarma:** Parçalar penceresinde Dışa aktar / İçe aktar (JSON, en çok 256 KB); metinde anahtar, parola ya da jeton izi varsa uyarır, dışa aktarmak için ikinci kez tıklarsın
+- **Büyük dosyalar (5 MB ve üstü):** donmadan, salt okunur ve parça parça açılır (başa, önceki, sonraki, sona, yüzdeye atla); düzenleme ve kaydetme kapalıdır, pencerede açıkça yazar. Uzak (SSH) büyük dosyalar bu görünümde açılmaz
 - **Kaydedilmedi işareti:** yazdıklarını geri alıp kayıtlı içeriğe dönünce sekmedeki nokta kalkar
 - **Girinti çevirme geri alınır:** girintiyi sekmeye/boşluğa çevirip Ctrl+Z yapınca girinti ayarı da eski haline döner (Ctrl+S metni yeniden çevirmez)
 - **Sekme sabitleme:** sekmedeki iğneye basınca sekme başa gelir ve Ctrl+W, orta tık ya da X ile kapanmaz; iğneyi tekrar basınca kaldırırsın (yalnız bu cihazda saklanır)
@@ -86,6 +92,10 @@ Dosya sürümleri bu cihazda tutulur. Ayarlardan kapatılabilir; kapatınca sili
 
 **Tema dışa/içe aktarma:** Ayarlar > Görünüm'de etkin renk temanı JSON dosyasına yazabilir ya da bir tema dosyası açabilirsin. Açılan tema uygulanmadan önce önizlenir; renk biçimi ve okunabilirlik (metin/zemin kontrastı en az 4.5:1) denetlenir, bozuk dosya reddedilir. Beğenirsen "Özel tema olarak uygula" dersin.
 
+**Tema galerisi:** en çok 5 özel tema yuvan var (Ayarlar > Görünüm > Tema galerisi). Geçerli temanı bir yuvaya kaydedebilir, istediğini tek tıkla uygulayabilir ya da silebilirsin (silmeden ve üzerine yazmadan önce sorulur). İçe aktarılan tema ilk boş yuvaya gider. Temalar yalnız bu cihazda durur.
+
+**Önizlemede dipnot ve tablo sıralama:** Markdown önizlemesi `[^1]` dipnotlarını (metinde numara, altta "Dipnotlar" bölümü, "Metne dön" bağlantısıyla) gösterir; tablo başlığına tıklayınca sütun artan, azalan ve özgün sıraya döner (sayısal sütunlar sayı gibi sıralanır). Sıralama yalnız ekrandadır, dosya değişmez.
+
 **Yalnız değişen ayarları dışa aktar:** Ayarlar > Hakkında'daki düğme yalnız varsayılandan farklı ayarları dosyaya yazar. Kimlik, rıza (analitik), ortak düzenleme sunucusu ve anahtar benzeri ayarlar hiçbir zaman yazılmaz; dosyayı içe aktarınca mevcut ayarların üzerine uygulanır.
 
 ## Eklentiler
@@ -111,6 +121,9 @@ Komut paletinden **Dev Container yapılandırması oluştur** (ya da genişleteb
 
 ## Görüntüleyiciler ve uzak dosyalar
 - **CSV/TSV, JSON, görsel:** CSV/JSON/SVG dosyasında araç çubuğundaki tablo düğmesi salt okunur görüntüleyiciyi açar (CSV ızgarası: sıralama, süzme; JSON ağacı: arama, `$.a.b[0]` yol kopyalama). png, jpg, gif, webp görselleri doğrudan açılır (yakınlaştırma, boyut bilgisi, şeffaflık zemini). Büyük dosyalar sınırı aşarsa metin düzenleyicide açılır.
+- **SFTP aktarma:** Uzak menüsünden "SFTP aktarımları" ya da Gezgin'de uzak dosyaya sağ tık: indir / buraya yükle. İlerleme çubuğu ve iptal vardır; yerel yolu yalnız sistem penceresi seçer. **Klasör** de yüklenip indirilebilir ("Klasör yükle…"; Gezgin'de uzak klasöre sağ tık, "Klasörü SFTP ile indir…"): en çok 5000 dosya, 2000 alt klasör, 16 düzey ve toplam 2 GB; sınır aşılırsa hiçbir şey aktarılmaz. Sembolik bağlar, özel dosyalar ve yüklemede `.env`/anahtar gibi gizli dosyalar atlanır; var olan klasörün üzerine yazılmaz. Dosya ya da klasörü SFTP penceresindeki alana **sürükleyip bırakabilirsin**; göndermeden önce sistem onay penceresi çıkar (klavye için yukarıdaki yükle düğmeleri var). Bağlantı koparsa dosya aktarımı "Kesildi" olur: bağlantı geri gelince **Sürdür** kaldığı yerden devam eder (kaynak değişmediyse ve sunucunun parmak izi aynıysa; aksi halde yarım dosya silinir). Parola saklanmadığı için yeniden bağlanırken tekrar sorulur; ağ geri gelince ajan yönteminde hemen yeniden denenir. Bağlantı koptuğunda açık uzak terminal varsa "Terminalleri yeniden aç" teklifi çıkar. Uzak sunucudaki görseller (en çok 16 MB) görüntüleyicide açılır; içerik diske yazılmaz.
+
+- **Görüntüleyici araçları:** CSV'de sütun genişliği, ilk sütunu sabitleme ve hücre/sütun/görünen satırları kopyalama; JSON'da değer kopyalama (`V`) ve JSONPath süzme (örn. `$.liste[*].ad`); görselde sürükleyerek kaydırma, renk seçici (HEX panoya) ve EXIF özeti (konum varsa uyarı, varsayılan gizli; her şey yerelde okunur); defterde Markdown/HTML dışa aktarma ve hücre çıktısını ayrı kaydetme.
 - **SFTP aktarma:** Uzak menüsünden "SFTP aktarımları" ya da Gezgin'de uzak dosyaya sağ tık: indir / buraya yükle. İlerleme çubuğu ve iptal vardır; yerel yolu yalnız sistem penceresi seçer.
 - **Otomatik yeniden bağlanma:** SSH kopunca beklemeyle yeniden denenir. Parola saklanmaz; ajan dışında sorulur. Sunucu parmak izi değiştiyse otomatik bağlanılmaz.
 - **SQLite:** tablolarda sayfalama, sütun sıralama, şema görünümü, CSV ayırıcı seçimi, JSON olarak kopyala. **Defter:** .py olarak dışa aktar, hücre süresi. **Ortak düzenleme:** katılımcıya git/takip et; takma ad ve renk yalnız bu cihazda.

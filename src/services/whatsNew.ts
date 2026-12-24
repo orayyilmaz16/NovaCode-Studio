@@ -82,3 +82,33 @@ export async function loadNotes(from: string, to: string, lang: string, files: R
   }
   return out;
 }
+
+// ---- Sessiz rozet (24.12.2026): güncellemeden sonra pencere zorla açılmaz; durum çubuğunda "Yenilikler" rozeti görünür.
+// Saklanan tek ek veri: bekleyen sürüm aralığı (iki sürüm numarası, yerel depo). Pencereyi açınca ya da rozeti kapatınca silinir.
+export const PENDING_KEY = 'nova.whatsNewPending';
+export const WHATS_NEW_EVENT = 'nova:whats-new'; // menü/palet → pencereyi açar (App'e bağ gerektirmez)
+export const requestWhatsNew = () => window.dispatchEvent(new Event(WHATS_NEW_EVENT));
+export interface WhatsNewPending { from: string; to: string }
+
+export function readPending(store: Pick<Storage, 'getItem'>): WhatsNewPending | null {
+  try {
+    const v = JSON.parse(store.getItem(PENDING_KEY) || 'null') as Partial<WhatsNewPending> | null;
+    return v && typeof v.from === 'string' && typeof v.to === 'string' && parseVersion(v.from) && parseVersion(v.to) ? { from: v.from, to: v.to } : null;
+  } catch { return null; }
+}
+
+export function clearPending(store: Pick<Storage, 'removeItem'>): void {
+  try { store.removeItem(PENDING_KEY); } catch { /* yok say */ }
+}
+
+/** Açılışta çağrılır: son görülen sürümü günceller; güncelleme varsa (ve ayar açıksa) rozeti bekletir. Bekleyen aralığı döner. */
+export function noteLaunch(store: StoreLike & Pick<Storage, 'removeItem'>, current: string, enabled: boolean): WhatsNewPending | null {
+  const prev = readSeen(store);
+  const d = decide(prev, current);
+  if (d !== 'same') markSeen(store, current); // önce işaretle: çökme/yeniden açılışta tekrarlanmaz
+  if (d === 'show' && prev && enabled) {
+    try { store.setItem(PENDING_KEY, JSON.stringify({ from: prev, to: current })); } catch { /* depo dolu: rozet atlanır */ }
+  }
+  if (!enabled) clearPending(store);
+  return readPending(store);
+}

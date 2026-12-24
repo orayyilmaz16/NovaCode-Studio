@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer, webFrame } = require('electron');
+const { contextBridge, ipcRenderer, webFrame, webUtils } = require('electron');
 
 contextBridge.exposeInMainWorld('electronAPI', {
   isElectron: true,
@@ -81,6 +81,15 @@ contextBridge.exposeInMainWorld('electronAPI', {
     // SFTP aktarımı: yerel yol yalnız ana sürecin diyaloğundan gelir; renderer yalnız uzak sanal yol verir
     transferUpload: (destDir) => ipcRenderer.invoke('ssh:transferUpload', destDir),
     transferDownload: (remote) => ipcRenderer.invoke('ssh:transferDownload', remote),
+    transferUploadFolder: (destDir) => ipcRenderer.invoke('ssh:transferUploadFolder', destDir),
+    transferDownloadFolder: (remote) => ipcRenderer.invoke('ssh:transferDownloadFolder', remote),
+    transferResume: (id) => ipcRenderer.invoke('ssh:transferResume', id),
+    // Sürükle-bırak: dosya yolları YALNIZ burada (preload) çıkarılır, sayfa betiği yolu göremez; ana süreç yerel onay penceresi açar ve doğrular
+    transferDrop: (destDir, files) => {
+      const paths = [];
+      for (const f of Array.from(files || []).slice(0, 20)) { try { const p = webUtils.getPathForFile(f); if (typeof p === 'string' && p) paths.push(p); } catch { /* dosya değil */ } }
+      return ipcRenderer.invoke('ssh:transferDrop', destDir, paths);
+    },
     transferCancel: (id) => ipcRenderer.invoke('ssh:transferCancel', id),
     transferList: () => ipcRenderer.invoke('ssh:transferList'),
     onEvent: (cb) => {
@@ -126,7 +135,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   viewer: {
     // JSON ağaç görüntüleyici: $.a.b[0] yolunu ana süreçten panoya yazar (yalnız sıkı biçimli yol kabul edilir)
-    copyPath: (p) => ipcRenderer.invoke('viewer:copyPath', String(p))
+    copyPath: (p) => ipcRenderer.invoke('viewer:copyPath', String(p)),
+    copyText: (text) => ipcRenderer.invoke('viewer:copyText', String(text))
   },
   notebook: {
     run: (code) => ipcRenderer.invoke('nb:run', String(code)),
@@ -134,7 +144,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     stop: () => ipcRenderer.invoke('nb:stop'),
     status: () => ipcRenderer.invoke('nb:status'),
     // Python betiği olarak dışa aktar: kayıt yolu ana sürecin kayıt diyaloğundan gelir
-    exportPy: (name, text) => ipcRenderer.invoke('nb:exportPy', String(name), String(text))
+    exportPy: (name, text) => ipcRenderer.invoke('nb:exportPy', String(name), String(text)),
+    exportDoc: (name, text, ext) => ipcRenderer.invoke('nb:exportDoc', String(name), String(text), String(ext))
   },
   templates: {
     list: () => ipcRenderer.invoke('tpl:list'),
@@ -218,11 +229,24 @@ contextBridge.exposeInMainWorld('electronAPI', {
   ai: {
     run: (req) => ipcRenderer.invoke('ai:run', req),
     cancel: (runId) => ipcRenderer.invoke('ai:cancel', runId),
-    approve: (runId, id, allow) => ipcRenderer.invoke('ai:approve', runId, id, allow),
+    approve: (runId, id, allow) => ipcRenderer.invoke('ai:approve', runId, id, allow), // allow: boolean ya da satır sıra numaraları dizisi
     transcribe: (req) => ipcRenderer.invoke('ai:transcribe', req),
     whisperModels: () => ipcRenderer.invoke('ai:whisperModels'),
     commands: () => ipcRenderer.invoke('ai:commands'),
     commandWrite: (req) => ipcRenderer.invoke('ai:commandWrite', req),
+    commandList: () => ipcRenderer.invoke('ai:commandList'),
+    commandDelete: (req) => ipcRenderer.invoke('ai:commandDelete', req),
+    wsSettingsWrite: (req) => ipcRenderer.invoke('ai:wsSettingsWrite', req),
+    wsSettingsRead: () => ipcRenderer.invoke('ai:wsSettingsRead'),
+    ollamaList: () => ipcRenderer.invoke('ai:ollamaList'),
+    ollamaPull: (req) => ipcRenderer.invoke('ai:ollamaPull', req),
+    ollamaPullCancel: () => ipcRenderer.invoke('ai:ollamaPullCancel'),
+    ollamaDelete: (req) => ipcRenderer.invoke('ai:ollamaDelete', req),
+    onOllamaPull: (callback) => {
+      const listener = (_e, ev) => callback(ev);
+      ipcRenderer.on('ai:ollamaPull', listener);
+      return () => ipcRenderer.removeListener('ai:ollamaPull', listener);
+    },
     complete: (req) => ipcRenderer.invoke('ai:complete', req),
     completeCancel: (id) => ipcRenderer.invoke('ai:completeCancel', id),
     completeWarm: (model) => ipcRenderer.invoke('ai:completeWarm', model),
@@ -365,6 +389,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   statItem: (target) => ipcRenderer.invoke('fs:statItem', target),
   importFiles: (targetDir) => ipcRenderer.invoke('fs:importFiles', targetDir),
   statMany: (paths) => ipcRenderer.invoke('fs:statMany', paths),
+  readChunk: (filePath, offset, length, opts) => ipcRenderer.invoke('fs:readChunk', filePath, offset, length, opts),
   zipItems: (paths) => ipcRenderer.invoke('fs:zipItems', paths),
   unzip: (zipPath) => ipcRenderer.invoke('fs:unzip', zipPath),
   getGitStatus: (repoPath) => ipcRenderer.invoke('git:status', repoPath),

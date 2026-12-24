@@ -76,5 +76,6 @@ Sağ tık → **Zip'le** (bir ya da aynı klasörden birkaç öğe) ve **Zip'i �
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[explorer]]
+- **Kardeş notlar:** [[explorer-ozellikler]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

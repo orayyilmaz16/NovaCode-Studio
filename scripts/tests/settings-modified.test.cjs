@@ -32,7 +32,7 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     // Arayüz bağı
     const sp = rd('src/components/SettingsPage.tsx');
     ok(/useSettingsSlice\(ALL_IDS, selectModKey\)/.test(sp) && /aria-pressed=\{modOnly\}/.test(sp), 'SettingsPage: Değiştirilenler düğmesi, dilimle abone (yalnız küme değişince çizer)');
-    ok(/keepModified\(/.test(sp) && /resetOne\(d\.id\)/.test(sp) && /window\.confirm\(t\('sxResetListedConfirm'\)/.test(sp), 'SettingsPage: listelenenleri sıfırlama onay ister, tek tek reset kullanır');
+    ok(/keepModified\(/.test(sp) && /resetOne\(d\.id\)/.test(sp) && /await confirm\(t\('sxResetListedConfirm'\)/.test(sp), 'SettingsPage: listelenenleri sıfırlama onay ister, tek tek reset kullanır');
     ok((sp.match(/setModOnly\(false\)/g) || []).length >= 3, 'kategori/sonuç/yönlendirme seçilince görünüm kapanır');
     ok(/!q && !modOnly && c\.id === cat/.test(sp), 'görünüm açıkken kategori vurgusu kalkar');
     ok(!/fetch\(|electronAPI/.test(rd('src/services/settingsModified.ts')), 'ağa/ana sürece gitmez');

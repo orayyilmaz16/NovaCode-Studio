@@ -5,7 +5,7 @@ Git sekmesi → **GitHub ile giriş yap**. Cihaz kodu akışı kullanılır: kod
 
 ## Günlük akış
 1. **Fark sekmesi:** değişiklikleri yan yana ya da satır içi gör.
-2. **Blok bazlı sahneleme:** dosyanın tamamını değil, yalnız seçtiğin bloğu sahnele ya da sahneden çıkar. Bloktaki satırları tek tek de seçebilirsin (aşağıya bak). Yeni/silinen, ikili ve UTF-8 dışı dosyalarda kapalıdır (dosyanın tamamı yine sahnelenebilir).
+2. **Blok bazlı sahneleme:** dosyanın tamamını değil, yalnız seçtiğin bloğu sahnele ya da sahneden çıkar. Bloktaki satırları tek tek de seçebilirsin (aşağıya bak). Yeni, silinen ve izlenmeyen dosyalarda yalnız satır seçimi vardır; ikili ve UTF-8 dışı dosyalarda kapalıdır (dosyanın tamamı yine sahnelenebilir).
 3. **Commit:** sahne boşken Commit düğmesi tüm değişiklikleri (yeni dosyalar dahil) onayınla sahneleyip commit eder. Gizli dosyalar (`.env`, anahtarlar) hiç sahnelenmez.
 4. **✦ ile commit mesajı:** yerel model değişiklikleri okuyup Conventional Commits biçiminde mesaj yazar. Gizli, kilit ve ikili dosya içeriği modele gönderilmez.
 5. **Akıllı ana düğme** duruma göre değişir: Commit → Dalı yayınla → Gönder ↑N → Çek ↓N → Eşzamanla ↑N ↓M.
@@ -60,7 +60,7 @@ Dal satırındaki karşılaştırma düğmesiyle iki dalı (ya da uzak dal/etike
 Commit kutusunun yanındaki düğme Conventional Commits türünü (feat, fix, docs…) mesajın başına yazar ya da var olan türü değiştirir. "Projenin commit şablonunu ekle" `commit.template` ayarındaki dosyayı ekler (yalnız proje ya da ev klasöründeki, en çok 16 KB). Yazdığın metin silinmez.
 
 ## Satır satır sahneleme ve geri alma
-Fark sekmesindeki **Değişiklik blokları** çubuğunda bir bloğun yanındaki **Satırları seç** düğmesi satırları onay kutusu olarak açar. İstediklerini işaretle, sonra **Seçili satırları sahnele** (sahne farkında: **sahneden çıkar**) ya da **Seçili satırları geri al**'a bas. Geri alma çalışma ağacındaki dosyayı değiştirir ve geri alınamaz; onay ister. Klavye: Boşluk seçer, Yukarı/Aşağı ok satırlar arasında gezer, Ctrl+Enter uygular, Esc kapatır. Dosya arada değiştiyse ya da yama oturmuyorsa hiçbir şey yazılmaz ve liste yenilenir. Çok büyük bloklarda (400 satırdan fazla) yalnız blok olarak işlenir.
+Fark sekmesindeki **Değişiklik blokları** çubuğunda bir bloğun yanındaki **Satırları seç** düğmesi satırları onay kutusu olarak açar. İstediklerini işaretle, sonra **Seçili satırları sahnele** (sahne farkında: **sahneden çıkar**) ya da **Seçili satırları geri al**'a bas. Geri alma çalışma ağacındaki dosyayı değiştirir ve geri alınamaz; onay ister. Klavye: Boşluk seçer, Yukarı/Aşağı ok satırlar arasında gezer, Ctrl+Enter uygular, Esc kapatır. Dosya arada değiştiyse ya da yama oturmuyorsa hiçbir şey yazılmaz ve liste yenilenir. Çok büyük bloklarda (400 satırdan fazla) yalnız blok olarak işlenir. Yeni/silinen/izlenmeyen dosyada "geri al" yoktur; gizli dosyalar (.env, anahtarlar) sahnelenmez. İndeks ile çalışma ağacının satır sonları farklıysa (LF/CRLF) işlemden sonra uyarı görünür; "n satır uygulandı" mesajı liste yenilense de kalır.
 
 ## Geçmişte daha fazla commit
 Commit grafiği ilk 150 commit'i gösterir. Altındaki **Daha fazla yükle** eski commit'leri 100'er 100'er ekler (en çok 2000). Dal ve birleştirme çizgileri sürer; bu görünüm salt okunurdur.

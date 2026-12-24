@@ -68,21 +68,24 @@
 | `test:serial` | `node scripts/run-tests.mjs --serial` |
 | `live:check` | `node scripts/live-check.cjs` |
 | `a11y:scan` | `node scripts/a11y-scan.cjs` |
+| `a11y:audit` | `node scripts/a11y-audit.cjs` |
 
 ## Dosya haritası
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 519 |
-| `electron-preload.cjs` | 475 |
+| `electron-preload.cjs` | 500 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
-| `electron/ai/ai-tools.cjs` | 209 |
-| `electron/ai/ai.cjs` | 523 |
-| `electron/ai/command-file.cjs` | 62 |
+| `electron/ai/ai-tools.cjs` | 241 |
+| `electron/ai/ai.cjs` | 563 |
+| `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
+| `electron/ai/ollama-manager.cjs` | 114 |
+| `electron/ai/partial-edit.cjs` | 105 |
 | `electron/ai/run-board.cjs` | 90 |
 | `electron/ai/run-history.cjs` | 74 |
 | `electron/ai/whisper.cjs` | 90 |
@@ -94,12 +97,13 @@
 | `electron/dev/debug.cjs` | 250 |
 | `electron/dev/http-client.cjs` | 93 |
 | `electron/dev/lsp.cjs` | 301 |
-| `electron/dev/notebook-kernel.cjs` | 196 |
+| `electron/dev/notebook-kernel.cjs` | 212 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-extras.cjs` | 48 |
-| `electron/git/git-hunks.cjs` | 121 |
-| `electron/git/git-lines.cjs` | 103 |
-| `electron/git/git.cjs` | 804 |
+| `electron/git/git-hunks.cjs` | 127 |
+| `electron/git/git-lines.cjs` | 154 |
+| `electron/git/git-parse.cjs` | 191 |
+| `electron/git/git.cjs` | 899 |
 | `electron/git/github.cjs` | 562 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
@@ -111,10 +115,11 @@
 | `electron/mcp/mcp.cjs` | 414 |
 | `electron/mcp/token-pages.cjs` | 18 |
 | `electron/remote/ssh-core.cjs` | 165 |
+| `electron/remote/ssh-folder.cjs` | 212 |
 | `electron/remote/ssh-search.cjs` | 75 |
-| `electron/remote/ssh-transfer.cjs` | 127 |
+| `electron/remote/ssh-transfer.cjs` | 231 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
-| `electron/remote/ssh.cjs` | 596 |
+| `electron/remote/ssh.cjs` | 705 |
 | `electron/security/external-url.cjs` | 23 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
@@ -123,78 +128,83 @@
 | `electron/security/secrets.cjs` | 66 |
 | `electron/security/trust.cjs` | 178 |
 | `electron/terminal/ports.cjs` | 129 |
-| `electron/terminal/pty.cjs` | 260 |
+| `electron/terminal/pty.cjs` | 273 |
+| `electron/terminal/shell-integration.cjs` | 154 |
 | `electron/terminal/term.cjs` | 176 |
+| `electron/workspace/chunk-read.cjs` | 78 |
 | `electron/workspace/ext-sandbox.cjs` | 450 |
 | `electron/workspace/ext.cjs` | 341 |
-| `electron/workspace/fs-ipc.cjs` | 732 |
+| `electron/workspace/fs-ipc.cjs` | 747 |
 | `electron/workspace/history.cjs` | 171 |
 | `electron/workspace/preview.cjs` | 78 |
 | `electron/workspace/search-glob.cjs` | 87 |
 | `electron/workspace/search-rules.cjs` | 7 |
 | `electron/workspace/search.cjs` | 410 |
 | `electron/workspace/snippets.cjs` | 106 |
-| `electron/workspace/sqlite.cjs` | 213 |
+| `electron/workspace/sqlite.cjs` | 220 |
 | `electron/workspace/templates.cjs` | 165 |
 | `electron/workspace/textbuffer.cjs` | 309 |
+| `electron/workspace/workspace-settings.cjs` | 91 |
 | `electron/workspace/wsl.cjs` | 26 |
 | `electron/workspace/zip.cjs` | 115 |
 
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2029 |
+| `src/App.tsx` | 1982 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 930 |
+| `src/types.ts` | 958 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1000 |
+| `src/components/AIAssistant.tsx` | 1016 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
 | `src/components/AgentCommitBar.tsx` | 117 |
 | `src/components/AgentFileView.tsx` | 341 |
-| `src/components/AgentGithub.tsx` | 136 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 420 |
-| `src/components/AgentTerminal.tsx` | 262 |
+| `src/components/AgentTerminal.tsx` | 272 |
 | `src/components/AgentWindow.tsx` | 710 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 114 |
+| `src/components/ApprovalLines.tsx` | 50 |
 | `src/components/BranchPicker.tsx` | 199 |
 | `src/components/ChatAppearance.tsx` | 61 |
-| `src/components/ChatFind.tsx` | 104 |
-| `src/components/ChatSessions.tsx` | 340 |
+| `src/components/ChatFind.tsx` | 110 |
+| `src/components/ChatSessions.tsx` | 350 |
 | `src/components/ChipSlider.tsx` | 58 |
 | `src/components/CollabPeerList.tsx` | 91 |
-| `src/components/CommandPalette.tsx` | 197 |
+| `src/components/CommandPalette.tsx` | 202 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CommitTemplateButton.tsx` | 55 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
 | `src/components/ComposerPicker.tsx` | 107 |
+| `src/components/ConfirmDialog.tsx` | 49 |
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
-| `src/components/CsvView.tsx` | 101 |
+| `src/components/CsvView.tsx` | 119 |
 | `src/components/CustomizationsWindow.tsx` | 294 |
 | `src/components/DataViewer.tsx` | 13 |
 | `src/components/DbView.tsx` | 207 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
-| `src/components/DiffHunks.tsx` | 230 |
+| `src/components/DiffHunks.tsx` | 235 |
 | `src/components/EditorArea.tsx` | 990 |
-| `src/components/EditorNavHost.tsx` | 65 |
+| `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 68 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1334 |
+| `src/components/FileTree.tsx` | 1336 |
 | `src/components/FileTypeIcon.tsx` | 226 |
+| `src/components/FolderCommands.tsx` | 62 |
 | `src/components/GettingStarted.tsx` | 63 |
 | `src/components/GitCompare.tsx` | 128 |
 | `src/components/GitHistory.tsx` | 355 |
@@ -205,14 +215,15 @@
 | `src/components/GithubProfileWindow.tsx` | 94 |
 | `src/components/HelpLayer.tsx` | 42 |
 | `src/components/HoverTip.tsx` | 49 |
-| `src/components/ImageView.tsx` | 85 |
-| `src/components/JsonTreeView.tsx` | 102 |
+| `src/components/ImageView.tsx` | 141 |
+| `src/components/JsonTreeView.tsx` | 128 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 211 |
+| `src/components/LargeFileView.tsx` | 74 |
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
-| `src/components/Markdown.tsx` | 109 |
+| `src/components/Markdown.tsx` | 135 |
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
@@ -224,47 +235,52 @@
 | `src/components/McpWindow.tsx` | 38 |
 | `src/components/MdCodeBlock.tsx` | 33 |
 | `src/components/MdPreviewTools.tsx` | 98 |
+| `src/components/MdTable.tsx` | 42 |
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
-| `src/components/NewProjectDialog.tsx` | 93 |
-| `src/components/NotebookView.tsx` | 178 |
+| `src/components/NewProjectDialog.tsx` | 91 |
+| `src/components/NotebookView.tsx` | 198 |
+| `src/components/OllamaManager.tsx` | 96 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
 | `src/components/PortsPanel.tsx` | 152 |
 | `src/components/Preview.tsx` | 389 |
 | `src/components/ProblemsPanel.tsx` | 87 |
-| `src/components/PromptLibrary.tsx` | 132 |
-| `src/components/PromptParamForm.tsx` | 49 |
-| `src/components/PtyView.tsx` | 217 |
+| `src/components/ProductHost.tsx` | 104 |
+| `src/components/PromptLibrary.tsx` | 151 |
+| `src/components/PromptParamForm.tsx` | 71 |
+| `src/components/PtyView.tsx` | 318 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 323 |
 | `src/components/RemoteMenu.tsx` | 164 |
-| `src/components/RemoteReconnect.tsx` | 167 |
+| `src/components/RemoteReconnect.tsx` | 208 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
-| `src/components/SaveAsTemplate.tsx` | 73 |
-| `src/components/SearchPanel.tsx` | 701 |
-| `src/components/SettingsPage.tsx` | 1132 |
-| `src/components/SftpTransfers.tsx` | 100 |
+| `src/components/SaveAsTemplate.tsx` | 76 |
+| `src/components/SearchPanel.tsx` | 727 |
+| `src/components/SettingsPage.tsx` | 1157 |
+| `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
 | `src/components/SmartWelcome.tsx` | 168 |
-| `src/components/SnippetsEditor.tsx` | 96 |
+| `src/components/SnippetsEditor.tsx` | 106 |
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 203 |
 | `src/components/StatusIndent.tsx` | 48 |
 | `src/components/TabContextMenu.tsx` | 57 |
-| `src/components/TabSetsDialog.tsx` | 99 |
+| `src/components/TabSetsDialog.tsx` | 119 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 872 |
-| `src/components/TerminalDividers.tsx` | 89 |
+| `src/components/Terminal.tsx` | 939 |
+| `src/components/TerminalAskDialog.tsx` | 73 |
+| `src/components/TerminalDividers.tsx` | 99 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
 | `src/components/TestPanel.tsx` | 223 |
-| `src/components/ThemeIo.tsx` | 90 |
-| `src/components/ThinkingMenu.tsx` | 148 |
-| `src/components/TimelinePanel.tsx` | 151 |
+| `src/components/ThemeGallery.tsx` | 82 |
+| `src/components/ThemeIo.tsx` | 104 |
+| `src/components/ThinkingMenu.tsx` | 151 |
+| `src/components/TimelinePanel.tsx` | 154 |
 | `src/components/TokenGuideBody.tsx` | 41 |
 | `src/components/TrustDialog.tsx` | 83 |
 | `src/components/TunnelDialog.tsx` | 132 |
@@ -272,6 +288,7 @@
 | `src/components/UpdateDialog.tsx` | 157 |
 | `src/components/WhatsNew.tsx` | 91 |
 | `src/components/WindowControls.tsx` | 48 |
+| `src/components/WorkspaceSettingsIo.tsx` | 76 |
 
 ### Servisler
 | Dosya | Satır |
@@ -282,29 +299,29 @@
 | `src/services/agentGithubOpen.ts` | 34 |
 | `src/services/agentPaneUtils.ts` | 59 |
 | `src/services/agentRuns.ts` | 35 |
-| `src/services/agentTerminals.ts` | 132 |
+| `src/services/agentTerminals.ts` | 134 |
 | `src/services/agentTimeline.ts` | 44 |
 | `src/services/aiBridge.ts` | 13 |
-| `src/services/aiClient.ts` | 260 |
+| `src/services/aiClient.ts` | 267 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
 | `src/services/analytics.ts` | 72 |
-| `src/services/announcer.ts` | 40 |
+| `src/services/announcer.ts` | 55 |
 | `src/services/appHelpers.ts` | 38 |
-| `src/services/appMenus.ts` | 228 |
+| `src/services/appMenus.ts` | 233 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/bulkRename.ts` | 46 |
-| `src/services/changedFilter.ts` | 28 |
-| `src/services/changedNav.ts` | 47 |
+| `src/services/changedFilter.ts` | 30 |
+| `src/services/changedNav.ts` | 88 |
 | `src/services/chatPrefs.ts` | 59 |
-| `src/services/chatSearch.ts` | 46 |
+| `src/services/chatSearch.ts` | 122 |
 | `src/services/collabPeers.ts` | 64 |
 | `src/services/collabRoom.ts` | 170 |
-| `src/services/commandFile.ts` | 39 |
+| `src/services/commandFile.ts` | 58 |
 | `src/services/commitType.ts` | 31 |
 | `src/services/compareDisk.ts` | 18 |
 | `src/services/completionSchedule.ts` | 69 |
@@ -346,6 +363,7 @@
 | `src/services/gitFormatOnly.ts` | 92 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
+| `src/services/gitScope.ts` | 37 |
 | `src/services/githubName.ts` | 4 |
 | `src/services/habits.ts` | 304 |
 | `src/services/historyFilter.ts` | 15 |
@@ -355,8 +373,9 @@
 | `src/services/indentTools.ts` | 13 |
 | `src/services/indentUndo.ts` | 33 |
 | `src/services/jsonTree.ts` | 79 |
-| `src/services/keybindings.ts` | 289 |
+| `src/services/keybindings.ts` | 291 |
 | `src/services/lang.ts` | 26 |
+| `src/services/largeFile.ts` | 45 |
 | `src/services/lineDiff.ts` | 71 |
 | `src/services/lspClient.ts` | 213 |
 | `src/services/lspStore.ts` | 34 |
@@ -367,28 +386,32 @@
 | `src/services/mcpStore.ts` | 32 |
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
-| `src/services/mdBlocks.ts` | 56 |
-| `src/services/mdExport.ts` | 62 |
+| `src/services/mdBlocks.ts` | 143 |
+| `src/services/mdExport.ts` | 64 |
 | `src/services/mdOutline.ts` | 109 |
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/newProject.ts` | 3 |
 | `src/services/notebook.ts` | 173 |
-| `src/services/palettes.ts` | 228 |
+| `src/services/ollamaModels.ts` | 29 |
+| `src/services/palettes.ts` | 262 |
 | `src/services/panelLayout.ts` | 51 |
 | `src/services/panelSections.ts` | 51 |
+| `src/services/partialApproval.ts` | 45 |
 | `src/services/personaLang.ts` | 30 |
 | `src/services/pinnedTabs.ts` | 57 |
 | `src/services/ports.ts` | 24 |
 | `src/services/prettierCore.ts` | 84 |
 | `src/services/previewKind.ts` | 11 |
 | `src/services/problems.ts` | 165 |
-| `src/services/promptLibrary.ts` | 162 |
+| `src/services/promptLibrary.ts` | 188 |
 | `src/services/ptyBus.ts` | 37 |
 | `src/services/quickOpenQuery.ts` | 20 |
+| `src/services/recentChanged.ts` | 46 |
 | `src/services/recentCommands.ts` | 34 |
 | `src/services/recentFiles.ts` | 34 |
 | `src/services/recentFolders.ts` | 34 |
-| `src/services/searchPresets.ts` | 60 |
+| `src/services/reportIssue.ts` | 65 |
+| `src/services/searchPresets.ts` | 61 |
 | `src/services/searchSmart.ts` | 300 |
 | `src/services/secretScan.ts` | 26 |
 | `src/services/session.ts` | 103 |
@@ -397,21 +420,26 @@
 | `src/services/settingsModified.ts` | 21 |
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
-| `src/services/sftpTransfer.ts` | 32 |
-| `src/services/shortcutHandler.ts` | 98 |
+| `src/services/sftpTransfer.ts` | 43 |
+| `src/services/shortcutHandler.ts` | 100 |
 | `src/services/shortcutSheet.ts` | 73 |
-| `src/services/snippetsIo.ts` | 28 |
+| `src/services/snippetsIo.ts` | 31 |
 | `src/services/splitLayout.ts` | 135 |
 | `src/services/sshReconnect.ts` | 35 |
 | `src/services/tabMenu.ts` | 27 |
-| `src/services/tabSets.ts` | 107 |
+| `src/services/tabSets.ts` | 130 |
 | `src/services/tasks.ts` | 135 |
+| `src/services/terminalAsk.ts` | 63 |
+| `src/services/terminalBlockOps.ts` | 36 |
 | `src/services/terminalBridge.ts` | 54 |
-| `src/services/terminalBuffer.ts` | 101 |
+| `src/services/terminalBuffer.ts` | 113 |
 | `src/services/terminalExport.ts` | 83 |
-| `src/services/terminalLayout.ts` | 114 |
+| `src/services/terminalHtml.ts` | 136 |
+| `src/services/terminalHtmlClip.ts` | 20 |
+| `src/services/terminalLayout.ts` | 183 |
 | `src/services/terminalLinks.ts` | 47 |
-| `src/services/terminalMenu.ts` | 100 |
+| `src/services/terminalMenu.ts` | 121 |
+| `src/services/terminalOsc.ts` | 238 |
 | `src/services/terminalSearch.ts` | 125 |
 | `src/services/terminalText.ts` | 164 |
 | `src/services/testParse.ts` | 154 |
@@ -421,7 +449,7 @@
 | `src/services/timeAgo.ts` | 23 |
 | `src/services/todoSearch.ts` | 6 |
 | `src/services/tokenGuides.ts` | 188 |
-| `src/services/treeFilter.ts` | 38 |
+| `src/services/treeFilter.ts` | 50 |
 | `src/services/trustService.ts` | 94 |
 | `src/services/updateService.ts` | 31 |
 | `src/services/useBackgroundUpdates.ts` | 28 |
@@ -434,7 +462,7 @@
 | `src/services/useExtSandbox.ts` | 29 |
 | `src/services/useFileMoves.ts` | 53 |
 | `src/services/useFileOperations.ts` | 320 |
-| `src/services/useFocusTrap.ts` | 59 |
+| `src/services/useFocusTrap.ts` | 76 |
 | `src/services/useGitHistoryPages.ts` | 73 |
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
@@ -443,7 +471,7 @@
 | `src/services/usePanelSizes.ts` | 25 |
 | `src/services/usePanelState.ts` | 23 |
 | `src/services/useResizableWidth.ts` | 94 |
-| `src/services/useSaveFile.ts` | 127 |
+| `src/services/useSaveFile.ts` | 132 |
 | `src/services/useSessionPersistence.ts` | 143 |
 | `src/services/useShellListeners.ts` | 63 |
 | `src/services/useTabGroups.ts` | 75 |
@@ -452,17 +480,21 @@
 | `src/services/useWindowLayout.ts` | 39 |
 | `src/services/useWorkspaceOpen.ts` | 154 |
 | `src/services/userSnippets.ts` | 57 |
+| `src/services/viewerClipboard.ts` | 10 |
 | `src/services/viewerKind.ts` | 14 |
-| `src/services/whatsNew.ts` | 84 |
+| `src/services/viewerTools.ts` | 242 |
+| `src/services/whatsNew.ts` | 114 |
+| `src/services/workspaceSettings.ts` | 33 |
 
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 996 |
+| `src/i18n/uiText.ts` | 1003 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
 | `src/i18n/uiTextAiChat.ts` | 155 |
+| `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 371 |
@@ -473,10 +505,12 @@
 | `src/i18n/uiTextDev.ts` | 595 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextEdExplorer.ts` | 150 |
+| `src/i18n/uiTextEdNav.ts` | 104 |
 | `src/i18n/uiTextEditor.ts` | 103 |
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextExtSandbox.ts` | 111 |
 | `src/i18n/uiTextGitExtras.ts` | 132 |
+| `src/i18n/uiTextGitLines.ts` | 27 |
 | `src/i18n/uiTextGitLocal.ts` | 81 |
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextHelp.ts` | 135 |
@@ -486,18 +520,23 @@
 | `src/i18n/uiTextNotebook.ts` | 92 |
 | `src/i18n/uiTextOpenItems.ts` | 42 |
 | `src/i18n/uiTextPrivacy.ts` | 65 |
+| `src/i18n/uiTextProduct.ts` | 62 |
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextRemoteIo.ts` | 167 |
+| `src/i18n/uiTextRemoteXfer.ts` | 71 |
 | `src/i18n/uiTextScm.ts` | 603 |
+| `src/i18n/uiTextShellInt.ts` | 100 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 84 |
 | `src/i18n/uiTextTheme.ts` | 1478 |
+| `src/i18n/uiTextViewTools.ts` | 116 |
 | `src/i18n/uiTextViewers.ts` | 191 |
 | `src/i18n/uiTextWorkflow.ts` | 42 |
 
 ### Betikler
 | Dosya | Satır |
 |---|---|
+| `scripts/a11y-audit.cjs` | 246 |
 | `scripts/a11y-scan.cjs` | 121 |
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 295 |
@@ -522,9 +561,10 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 1290 |
+| `scripts/e2e-live.cjs` | 1698 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
+| `scripts/fake-ssh-server.cjs` | 158 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
 | `scripts/ipc-input-report.mjs` | 73 |
@@ -566,6 +606,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
+| `scripts/tests/a11y-audit.test.cjs` | 79 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
@@ -595,15 +636,18 @@
 | `scripts/tests/bulk-rename.test.cjs` | 42 |
 | `scripts/tests/canvas.test.cjs` | 104 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
-| `scripts/tests/chat-find.test.cjs` | 43 |
+| `scripts/tests/chat-find.test.cjs` | 55 |
+| `scripts/tests/chat-session-search.test.cjs` | 52 |
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/collab-invite.test.cjs` | 65 |
 | `scripts/tests/collab-peers.test.cjs` | 65 |
 | `scripts/tests/command-file.test.cjs` | 90 |
+| `scripts/tests/command-manager.test.cjs` | 108 |
 | `scripts/tests/commit-type.test.cjs` | 80 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/composer-picker.test.cjs` | 38 |
+| `scripts/tests/confirm-dialog.test.cjs` | 49 |
 | `scripts/tests/connectors.test.cjs` | 89 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |
@@ -619,6 +663,7 @@
 | `scripts/tests/e2e-live.test.cjs` | 28 |
 | `scripts/tests/editor-explorer.test.cjs` | 179 |
 | `scripts/tests/editor-menus.test.cjs` | 89 |
+| `scripts/tests/editor-nav4.test.cjs` | 234 |
 | `scripts/tests/egress.test.cjs` | 45 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
@@ -634,27 +679,28 @@
 | `scripts/tests/file-tree-utils.test.cjs` | 48 |
 | `scripts/tests/file-undo.test.cjs` | 51 |
 | `scripts/tests/formatter.test.cjs` | 158 |
-| `scripts/tests/fs-handlers.test.cjs` | 310 |
+| `scripts/tests/fs-handlers.test.cjs` | 316 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
 | `scripts/tests/git-compare.test.cjs` | 135 |
-| `scripts/tests/git-hunks.test.cjs` | 176 |
+| `scripts/tests/git-hunks.test.cjs` | 178 |
 | `scripts/tests/git-lines.test.cjs` | 159 |
 | `scripts/tests/git-local-ui.test.cjs` | 66 |
 | `scripts/tests/git-numstat.test.cjs` | 68 |
 | `scripts/tests/git-primary.test.cjs` | 151 |
 | `scripts/tests/git-scope.test.cjs` | 69 |
 | `scripts/tests/git-ui-actions.test.cjs` | 77 |
+| `scripts/tests/git-whole.test.cjs` | 106 |
 | `scripts/tests/git.test.cjs` | 192 |
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
-| `scripts/tests/help-a11y.test.cjs` | 148 |
+| `scripts/tests/help-a11y.test.cjs` | 152 |
 | `scripts/tests/history-filter.test.cjs` | 27 |
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/http-client.test.cjs` | 80 |
 | `scripts/tests/i18n-chunks.test.cjs` | 24 |
-| `scripts/tests/i18n-split.test.cjs` | 120 |
-| `scripts/tests/i18n.test.cjs` | 105 |
+| `scripts/tests/i18n-split.test.cjs` | 121 |
+| `scripts/tests/i18n.test.cjs` | 106 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
 | `scripts/tests/ipc-input-report.test.cjs` | 39 |
@@ -675,17 +721,19 @@
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 386 |
-| `scripts/tests/md-blocks.test.cjs` | 94 |
+| `scripts/tests/md-blocks.test.cjs` | 132 |
 | `scripts/tests/md-export.test.cjs` | 32 |
 | `scripts/tests/md-outline.test.cjs` | 93 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 135 |
 | `scripts/tests/obsidian.test.cjs` | 94 |
+| `scripts/tests/ollama-manager.test.cjs` | 122 |
 | `scripts/tests/open-items.test.cjs` | 87 |
 | `scripts/tests/palettes.test.cjs` | 76 |
 | `scripts/tests/panel-layout.test.cjs` | 59 |
 | `scripts/tests/panel-sizes.test.cjs` | 22 |
+| `scripts/tests/partial-edit.test.cjs` | 150 |
 | `scripts/tests/paths.test.cjs` | 88 |
 | `scripts/tests/perf.test.cjs` | 42 |
 | `scripts/tests/pinned-tabs.test.cjs` | 47 |
@@ -695,8 +743,9 @@
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
-| `scripts/tests/prompt-library.test.cjs` | 96 |
-| `scripts/tests/pty.test.cjs` | 117 |
+| `scripts/tests/product-support.test.cjs` | 83 |
+| `scripts/tests/prompt-library.test.cjs` | 106 |
+| `scripts/tests/pty.test.cjs` | 131 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
 | `scripts/tests/recent-files.test.cjs` | 37 |
@@ -723,6 +772,7 @@
 | `scripts/tests/settings-modified.test.cjs` | 41 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 173 |
+| `scripts/tests/shell-integration.test.cjs` | 163 |
 | `scripts/tests/shortcut-handler.test.cjs` | 66 |
 | `scripts/tests/sidebar-responsive.test.cjs` | 106 |
 | `scripts/tests/smart-welcome.test.cjs` | 89 |
@@ -730,11 +780,13 @@
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/source-control.test.cjs` | 44 |
 | `scripts/tests/sqlite-viewer.test.cjs` | 122 |
+| `scripts/tests/ssh-flow.test.cjs` | 255 |
 | `scripts/tests/ssh-reconnect.test.cjs` | 62 |
 | `scripts/tests/ssh-search.test.cjs` | 86 |
 | `scripts/tests/ssh-sftp.test.cjs` | 333 |
 | `scripts/tests/ssh-transfer.test.cjs` | 95 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
+| `scripts/tests/ssh-xfer-ui.test.cjs` | 52 |
 | `scripts/tests/ssh.test.cjs` | 108 |
 | `scripts/tests/stored-number.test.cjs` | 47 |
 | `scripts/tests/sync-main.test.cjs` | 135 |
@@ -745,14 +797,16 @@
 | `scripts/tests/template-fresh.test.cjs` | 27 |
 | `scripts/tests/templates.test.cjs` | 91 |
 | `scripts/tests/term.test.cjs` | 74 |
-| `scripts/tests/terminal-blocks.test.cjs` | 288 |
+| `scripts/tests/terminal-blocks.test.cjs` | 289 |
 | `scripts/tests/terminal-layout.test.cjs` | 114 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
+| `scripts/tests/terminal-osc.test.cjs` | 356 |
 | `scripts/tests/terminal-wrap-split.test.cjs` | 59 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 132 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |
-| `scripts/tests/theme-io.test.cjs` | 93 |
+| `scripts/tests/theme-io.test.cjs` | 92 |
+| `scripts/tests/theme-slots.test.cjs` | 73 |
 | `scripts/tests/todo-search.test.cjs` | 22 |
 | `scripts/tests/token-guides.test.cjs` | 53 |
 | `scripts/tests/topdocs.test.cjs` | 157 |
@@ -763,12 +817,14 @@
 | `scripts/tests/update.test.cjs` | 291 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 497 |
+| `scripts/tests/viewer-tools.test.cjs` | 145 |
 | `scripts/tests/viewers.test.cjs` | 175 |
 | `scripts/tests/virtual-tree.test.cjs` | 19 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
-| `scripts/tests/whats-new.test.cjs` | 64 |
+| `scripts/tests/whats-new.test.cjs` | 65 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 | `scripts/tests/workflow-tools.test.cjs` | 77 |
+| `scripts/tests/workspace-settings.test.cjs` | 122 |
 | `scripts/tests/zip.test.cjs` | 81 |
 
 ### Sunucu
@@ -781,7 +837,7 @@
 | Grup | Kanallar |
 |---|---|
 | agent | `agent:always-on-top`, `agent:context`, `agent:github-clone`, `agent:is-open`, `agent:open`, `agent:open-recent`, `agent:pick-folder`, `agent:prewarm`, `agent:to-main` |
-| ai | `ai:approve`, `ai:cancel`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels` |
+| ai | `ai:approve`, `ai:cancel`, `ai:commandDelete`, `ai:commandList`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:insight`, `ai:ollamaDelete`, `ai:ollamaList`, `ai:ollamaModels`, `ai:ollamaPull`, `ai:ollamaPullCancel`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels`, `ai:wsSettingsRead`, `ai:wsSettingsWrite` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
 | crashlog | `crashlog:clear`, `crashlog:count`, `crashlog:text` |
@@ -789,7 +845,7 @@
 | dialog | `dialog:openFiles`, `dialog:openFolder` |
 | ext | `ext:checkUpdates`, `ext:details`, `ext:install`, `ext:list`, `ext:search`, `ext:uninstall` |
 | extsb | `extsb:approve`, `extsb:canRead`, `extsb:enable`, `extsb:load`, `extsb:metrics`, `extsb:revoke`, `extsb:scan`, `extsb:watch` |
-| fs | `fs:copyItem`, `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:importFiles`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:statItem`, `fs:statMany`, `fs:unzip`, `fs:writeFile`, `fs:zipItems` |
+| fs | `fs:copyItem`, `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:importFiles`, `fs:readChunk`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:statItem`, `fs:statMany`, `fs:unzip`, `fs:writeFile`, `fs:zipItems` |
 | git | `git:amend`, `git:applyHunks`, `git:applyLines`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
@@ -797,7 +853,7 @@
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
 | mcp | `mcp:answer`, `mcp:approve`, `mcp:cancel`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:marketList`, `mcp:marketResolve`, `mcp:openTokenPage`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:test`, `mcp:trust` |
 | mcphost | `mcphost:enable`, `mcphost:rotate`, `mcphost:status`, `mcphost:writes` |
-| nb | `nb:exportPy`, `nb:restart`, `nb:run`, `nb:status`, `nb:stop` |
+| nb | `nb:exportDoc`, `nb:exportPy`, `nb:restart`, `nb:run`, `nb:status`, `nb:stop` |
 | ports | `ports:kill`, `ports:list` |
 | preview | `preview:drop`, `preview:put` |
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:saveText`, `pty:start`, `pty:stop`, `pty:write` |
@@ -805,28 +861,28 @@
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
 | snippets | `snippets:load`, `snippets:read`, `snippets:save` |
 | sql | `sql:exportCsv`, `sql:query`, `sql:tables` |
-| ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent`, `ssh:transferCancel`, `ssh:transferDownload`, `ssh:transferList`, `ssh:transferUpload`, `ssh:tunnelClose`, `ssh:tunnelList`, `ssh:tunnelOpen` |
+| ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent`, `ssh:transferCancel`, `ssh:transferDownload`, `ssh:transferDownloadFolder`, `ssh:transferDrop`, `ssh:transferList`, `ssh:transferResume`, `ssh:transferUpload`, `ssh:transferUploadFolder`, `ssh:tunnelClose`, `ssh:tunnelList`, `ssh:tunnelOpen` |
 | term | `term:input`, `term:start`, `term:stop` |
 | testrun | `testrun:cancel`, `testrun:start` |
 | tpl | `tpl:create`, `tpl:list` |
 | trust | `trust:grant`, `trust:list`, `trust:restrict`, `trust:revoke`, `trust:status` |
 | ui | `ui:setTheme` |
 | update | `update:check`, `update:download`, `update:install`, `update:releases`, `update:runtime-latest`, `update:state` |
-| viewer | `viewer:copyPath` |
+| viewer | `viewer:copyPath`, `viewer:copyText` |
 | win | `win:close`, `win:is-maximized`, `win:minimize`, `win:toggle-maximize` |
 | workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:recent-forget`, `workspace:wsl-distros` |
 
-**Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
+**Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1598 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1653 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-145 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+146 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
-| Görünüm | `colorTheme` | Renk teması | palette | `"auto"` | auto, midnight, forest, orchid, ember, atlas, ink, paper, mist, mint, rose, custom |
+| Görünüm | `colorTheme` | Renk teması | palette | `"auto"` | auto, midnight, forest, orchid, ember, atlas, ink, paper, mist, mint, rose, custom, custom2, custom3, custom4, custom5 |
 | Görünüm | `themeMode` | Tema modu | select | `"dark"` | dark, light, system |
 | Görünüm | `accent` | Vurgu rengi | accent | `"indigo"` | indigo, blue, teal, green, orange, pink, violet, cyan, red, amber, lime |
 | Görünüm | `uiFont` | Arayüz yazı tipi | select | `"system"` | system, segoe, bahnschrift, calibri, corbel, trebuchet, verdana, tahoma, arial, inter, roboto, ibmplex, georgia, mono |
@@ -917,6 +973,7 @@
 | Terminal | `terminalMode` | Terminal türü | select | `"pty"` | pty, classic |
 | Terminal | `defaultShell` | Varsayılan kabuk | select | `"powershell"` | powershell, cmd, gitbash |
 | Terminal | `terminalScrollback` | Terminal geçmiş sınırı (karakter) | select | `200000` | 50000, 100000, 200000, 500000 |
+| Terminal | `terminalShellIntegration` | Kabuk entegrasyonu (komut blokları) | toggle | `false` |  |
 | Git ve GitHub | `gitAutoFetch` | Uzak değişiklikleri otomatik getir (fetch) | toggle | `true` |  |
 | Git ve GitHub | `gitFetchInterval` | Otomatik fetch aralığı | select | `60` | 30, 60, 120, 300 |
 | Git ve GitHub | `gitStatusInterval` | Git durumu yenileme aralığı | select | `8` | 5, 8, 15, 30, 60 |
@@ -1067,8 +1124,10 @@
 | [[DECISIONS]] | `docs/brain/DECISIONS.md` | Karar günlüğü |
 | [[karar-2026-11]] | `docs/brain/decisions/karar-2026-11.md` | Karar arşivi: Kasım 2026 |
 | [[karar-2026-12]] | `docs/brain/decisions/karar-2026-12.md` | Karar arşivi: Aralık 2026 |
+| [[ai-agent-modu]] | `docs/brain/details/ai-agent-modu.md` | Ajan modu: klasör kilidi, otonomi, derleme döngüsü ayrıntıları |
 | [[ai-agent-ozellestirme]] | `docs/brain/details/ai-agent-ozellestirme.md` | Özelleştirmeler penceresi, konum sekmesi, ortam menüsü ve sadeleştirme ayrıntıları |
 | [[ai-agent-window]] | `docs/brain/details/ai-agent-window.md` | Ayrı Ajanlar penceresi (Agent Window): düzen, sağ panel sekmeleri, konum, ortam menüsü, özelleştirmeler ve canlı eklenti bağlantıları |
+| [[ai-ayar-onizleme-uc]] | `docs/brain/details/ai-ayar-onizleme-uc.md` | AI/ayar/önizleme üçüncü tur: oturumlar arası arama, komut yöneticisi, çalışma alanı ayarı, Ollama yöneticisi, satır satır kabul, tema yuvaları, onay penceresi, dipnot ve tablo sıralama |
 | [[ai-chat]] | `docs/brain/details/ai-chat.md` | Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları |
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |
 | [[ai-dikte-komutlar-baglam]] | `docs/brain/details/ai-dikte-komutlar-baglam.md` | Yapay zekâ yan özellikleri: dikte, özel komutlar, sohbet bağlamı şeffaflığı ve gizli dosya koruması |
@@ -1076,9 +1135,12 @@
 | [[ai-saglayici-ve-secici]] | `docs/brain/details/ai-saglayici-ve-secici.md` | AI sağlayıcıları ve modeller, Ollama kurulumu, / ve @ seçici, commit mesajı üretimi ve denetim düzeltmeleri ayrıntıları |
 | [[ai-sohbet-arama-sablon]] | `docs/brain/details/ai-sohbet-arama-sablon.md` | Sohbette arama (Ctrl+F), parametreli şablon, iletiden şablon ve şablonu .nova/commands'a yazma ayrıntıları |
 | [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |
+| [[editor-nav-4-tur]] | `docs/brain/details/editor-nav-4-tur.md` | Editör + gezgin dördüncü tur (24.12.2026): değişen dosya gezintisi, sekme grubu kapsamı, süzgeç dışlama, son değişenler, kısayollar, snippet uyarısı, büyük dosya görünümü |
 | [[eklenti-api-tasarimi]] | `docs/brain/details/eklenti-api-tasarimi.md` | Kod çalıştıran yerel eklenti API'sinin güvenli tasarımı ve uygulaması (23.12.2026): tehdit modeli, KVKK, izin modeli, yalıtım ortamı (nova-ext: + sandbox iframe + Worker), sınırlar, kapatma anahtarı (varsayılan kapalı); gerçek Electron doğrulaması e2e-live extsandbox |
+| [[eklenti-imza-magaza-tasarimi]] | `docs/brain/details/eklenti-imza-magaza-tasarimi.md` | Eklenti imzası ve mağaza doğrulaması için güvenlik tasarım notu (24.12.2026, YALNIZ TASARIM, kod yok): tehdit modeli, imza biçimi, anahtar yönetimi, iptal, kurucu kararı gereken noktalar |
 | [[elle-test-rehberi]] | `docs/brain/details/elle-test-rehberi.md` | Otomatik testin göremediği şeyler için adım adım elle deneme rehberi (gerçek pencere, gerçek SSH, Release); her madde "ne görmeliyim" ile biter |
 | [[explorer-gecmis]] | `docs/brain/details/explorer-gecmis.md` | Gezgin geçmiş bölümleri (17.11–22.12.2026): denetim düzeltmeleri, Akıllı Gezgin, dosya işlemleri kancaları, Kopyala/Kes/Yapıştır, Geri al |
+| [[explorer-ozellikler]] | `docs/brain/details/explorer-ozellikler.md` | Gezgin özellik listesi ve davranış ayrıntıları |
 | [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |
 | [[git-commit-dugmeleri]] | `docs/brain/details/git-commit-dugmeleri.md` | Commit kutusundaki yapay zekâ düğmesi, akıllı ana düğme ve biçim farkı sayımı ayrıntıları |
 | [[git-gecmis-dallar]] | `docs/brain/details/git-gecmis-dallar.md` | Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları |
@@ -1091,14 +1153,22 @@
 | [[obsidian-gecmis]] | `docs/brain/details/obsidian-gecmis.md` | Obsidian kasası tarihli bölümleri: kod tuvali, kapsam kapısı, tuval ve Bases doğrulaması, gerçek Obsidian doğrulaması, tema tuvalleri, src kapsamı |
 | [[obsidian-gorunum-ve-dogrulama]] | `docs/brain/details/obsidian-gorunum-ve-dogrulama.md` | Kasa görünümü ve doğrulama ayrıntıları: tuvaller, Bases, pano, rapor merkezi, sağlık skoru, canlı Obsidian denetimi |
 | [[performance-gecmis]] | `docs/brain/details/performance-gecmis.md` | Performans geçmiş bölümleri (eski tarihli kararlar ve ölçümler) |
+| [[performance-guvenlik-acik]] | `docs/brain/details/performance-guvenlik-acik.md` | Performans güvenlik sertleştirme ve açık/sonraki işler |
+| [[performance-ilk-render]] | `docs/brain/details/performance-ilk-render.md` | Açılış paketi (ilk render) ölçümü: hangi modüller ilk yüklemeye giriyor, tembelleştirilenler ve ölçülen kazanç (24.12.2026) |
 | [[performance-olcumler]] | `docs/brain/details/performance-olcumler.md` | Performans aksiyonunun tarihli ölçüm kayıtları: komut paleti memo denemesi, Monaco ayıklama kararı, ölçüm tekrarı |
-| [[remote-ssh-ozellikler]] | `docs/brain/details/remote-ssh-ozellikler.md` | Uzak çalışma alanı özellik ayrıntıları: uzak klasörde arama (21.12.2026), uzakta kopyala ve özellikler (23.12.2026) |
+| [[qa-e2e-senaryolari]] | `docs/brain/details/qa-e2e-senaryolari.md` | e2e:live gerçek Electron senaryolarının tur tur ayrıntıları |
+| [[remote-ssh-ozellikler]] | `docs/brain/details/remote-ssh-ozellikler.md` | Uzak çalışma alanı özellik ayrıntıları: uzak klasörde arama (21.12.2026), uzakta kopyala ve özellikler (23.12.2026), klasör aktarımı/sürdürme/ağ dönüşü/uzak görsel/CI akış testi (24.12.2026) |
+| [[remote-ssh-turlar]] | `docs/brain/details/remote-ssh-turlar.md` | Uzak pencere, ajan penceresi, port tüneli, profil ve SFTP tur ayrıntıları |
+| [[search-akilli-ai-gecmis]] | `docs/brain/details/search-akilli-ai-gecmis.md` | Arama sekmesi yeniden tasarım, Akıllı/AI arama ve denetim düzeltmeleri ayrıntıları |
 | [[security-denetim-gecmisi]] | `docs/brain/details/security-denetim-gecmisi.md` | 17.11 denetim düzeltmeleri (iki dalga), bağımlılık override'ları ve Graphify GitHub App süreci |
 | [[security-dis-istekler]] | `docs/brain/details/security-dis-istekler.md` | Kodda geçen dış konakların (hostname) makine okunur izin listesi; yeni dış adres bu listeye yazılmadan CI geçmez |
+| [[security-eklenti-mcp-turlar]] | `docs/brain/details/security-eklenti-mcp-turlar.md` | Kod çalıştıran yerel eklenti, MCP, çökme günlüğü ve dış bağlantı doğrulaması ayrıntıları |
 | [[security-ipc-kanallari]] | `docs/brain/details/security-ipc-kanallari.md` | Yeni IPC kanallarının güvenlik gerekçeleri (22–23.12.2026): fs:copyItem, fs:statItem, git:blameLine/fileLog/stashFiles, fs:importFiles, fs:zipItems/unzip, sohbet bağlamı gizli dosya koruması |
 | [[settings-bicimlendirme]] | `docs/brain/details/settings-bicimlendirme.md` | Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları |
 | [[settings-tema]] | `docs/brain/details/settings-tema.md` | Renk temaları (palet ekleme), yazı tipleri, tema/görünüm ayarı ayrıntıları |
+| [[terminal-kabuk-entegrasyonu]] | `docs/brain/details/terminal-kabuk-entegrasyonu.md` | Kabuk entegrasyonu (OSC 133), hatayı yapay zekâya sor, renkli HTML kopyası, bölme düzeni saklama, Alt+Ok, Enter sezgisi düzeltmeleri (24.12.2026) |
 | [[terminal-sekmeler-ve-gecmis]] | `docs/brain/details/terminal-sekmeler-ve-gecmis.md` | Alt panel sekmeleri, Test sekmesi, başlatma hatası, bağlantı noktaları, sekme çubuğu düzeni, Agent Window menüsü |
+| [[terminal-turlar]] | `docs/brain/details/terminal-turlar.md` | Panel davranışı, çıktıda arama, bölme ve dışa aktarma tur ayrıntıları |
 | [[testing-gecmis]] | `docs/brain/details/testing-gecmis.md` | Test geçmiş bölümleri (eski tarihli kararlar ve ölçümler) |
 | [[ui-agent-window]] | `docs/brain/details/ui-agent-window.md` | Ajanlar penceresinin (Agent Window) görsel düzeni ve sol şerit tasarımı |
 | [[ui-bars]] | `docs/brain/details/ui-bars.md` | Menü çubuğu, başlık çubuğu, üst çubuk bölgeleri, sekme çubuğu ve etkinlik çubuğu tasarım ayrıntıları |
@@ -1106,6 +1176,7 @@
 | [[ui-git-panel]] | `docs/brain/details/ui-git-panel.md` | Git paneli, commit satırı, git grafı, fark renkleri ve durum çubuğu menülerinin tasarım ayrıntıları |
 | [[ui-responsive]] | `docs/brain/details/ui-responsive.md` | Telefon, tablet ve masaüstü kırılımları, duyarlı kenar çubuğu ve duyarlılık kuralları |
 | [[updates-gecmis]] | `docs/brain/details/updates-gecmis.md` | Güncelleme: denetim düzeltmeleri ve bağımlılık otopilotu ayrıntıları |
+| [[versioning-bulut-etiket]] | `docs/brain/details/versioning-bulut-etiket.md` | Bulutta sürüm hazırlığı, etiket tamamlama, token ve PR şablonu ayrıntıları |
 | [[DOCKER]] | `docs/brain/DOCKER.md` | Docker (otomatik üretilir) |
 | [[KOD-HARITASI]] | `docs/brain/KOD-HARITASI.md` | Kod → aksiyon haritası |
 | [[LOG]] | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |

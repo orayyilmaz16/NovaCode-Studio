@@ -78,7 +78,8 @@ const files = fs.readdirSync(dir).filter((f) => /^uiText\w*\.ts$/.test(f)).map((
     core.setUiLang('ar');
     ok(core.getUiLang() === 'ar', 'getUiLang hemen yeni dili döndürür');
     ok(core.t(probe) === before && before === orig.uiTextScm[probe].ru, 'paket inene kadar t() eski dilde (ru) kalır');
-    await new Promise((r) => setTimeout(r, 400));
+    // Sabit 400 ms uyku yük altında paket inmeden bitiyordu: abonelik olayı gelene dek beklenir (süre yalnız son çare)
+    await new Promise((res) => { const t0 = Date.now(); const tick = () => (bumps >= 1 || Date.now() - t0 > 30000 ? res() : setTimeout(tick, 20)); tick(); });
     ok(bumps >= 1, 'paket inince abonelere haber verildi');
     ok(core.t(probe) === orig.uiTextScm[probe].ar, 'paket inince t() yeni dilde (ar)');
     // Önceden inmiş dile dönüş aynı anda geçer (async bekleme yok)

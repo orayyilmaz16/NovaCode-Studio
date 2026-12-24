@@ -20,6 +20,9 @@ import {
 } from '../services/aiClient';
 import { sessionAllowAdd, sessionAllowClear, sessionAllowHas, sessionAllowRemove } from '../services/mcpSessionAllow';
 import { ChatSessions } from './ChatSessions';
+import { ApprovalLines } from './ApprovalLines';
+import { sanitizeOps } from '../services/partialApproval';
+import '../i18n/uiTextAiPreview';
 import { ChatAppearance } from './ChatAppearance';
 import { PromptLibrary } from './PromptLibrary';
 import { ChatFind } from './ChatFind';
@@ -278,6 +281,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   // Kalıcılık (yalnız bu cihaz; boş sohbetler yazılmaz)
   // Yanıt akarken her parçada tüm sohbetleri yazmak arayüzü kasıyordu: 600 ms gecikmeli yaz, kapanırken/yok olurken boşalt
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Oturumlar arası aramadan gelen ileti: sohbet açılınca o iletiye kaydırılır
+  const [gotoMsg, setGotoMsg] = useState<string | null>(null);
+  useEffect(() => {
+    if (!gotoMsg) return;
+    const el = Array.from(scrollRef.current?.querySelectorAll<HTMLElement>('[data-msg-id]') ?? []).find((n) => n.dataset.msgId === gotoMsg);
+    if (el) { el.scrollIntoView({ block: 'center', behavior: 'auto' }); setGotoMsg(null); }
+  }, [gotoMsg, activeId, sessions]);
   const sessionsRef = useRef(sessions);
   sessionsRef.current = sessions;
   useEffect(() => {
@@ -382,7 +392,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         // Oturum izni verilmiş yıkıcı olmayan MCP aracı: kullanıcıya sorulmadan onaylanır, kartta "otomatik" yazar ve izin geri alınabilir
         const auto = ev.tool === 'mcp' && !!ev.server && !!ev.mcpTool && !ev.destructive && sessionAllowHas(sessionId, ev.server, ev.mcpTool);
         if (auto && runRef.current) void api?.approve(runRef.current.runId, ev.id, true);
-        patchMsg(sessionId, msgId, (m) => ({ ...m, approvals: [...(m.approvals ?? []), { id: ev.id, tool: ev.tool, summary: ev.summary, preview: ev.preview, server: ev.server, mcpTool: ev.mcpTool, destructive: ev.destructive, ...(auto ? { decided: 'allow' as const, auto: true } : {}) }] }));
+        patchMsg(sessionId, msgId, (m) => ({ ...m, approvals: [...(m.approvals ?? []), { id: ev.id, tool: ev.tool, summary: ev.summary, preview: ev.preview, server: ev.server, mcpTool: ev.mcpTool, destructive: ev.destructive, ...(ev.tool === 'edit_lines' || ev.tool === 'replace_in_file' ? { ops: sanitizeOps(ev.ops), total: Number.isInteger(ev.total) ? ev.total : undefined } : {}), ...(auto ? { decided: 'allow' as const, auto: true } : {}) }] }));
       }
       else if (ev.type === 'error') {
         flushText();
@@ -670,10 +680,11 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     if (a.server && a.mcpTool) sessionAllowRemove(session.id, a.server, a.mcpTool);
     patchMsg(session.id, msgId, (m) => ({ ...m, approvals: (m.approvals ?? []).map((x) => (x.id === a.id ? { ...x, auto: false } : x)) }));
   };
-  const decide = (msgId: string, approvalId: string, allow: boolean) => {
+  // allow: hepsi / reddet / satır satır kabulde seçilen sıra numaraları (ana süreç yalnız onları yazar)
+  const decide = (msgId: string, approvalId: string, allow: boolean | number[]) => {
     if (!runRef.current) return;
     void api?.approve(runRef.current.runId, approvalId, allow);
-    patchMsg(session.id, msgId, (m) => ({ ...m, approvals: (m.approvals ?? []).map((a) => (a.id === approvalId ? { ...a, decided: allow ? 'allow' : 'deny' } : a)) }));
+    patchMsg(session.id, msgId, (m) => ({ ...m, approvals: (m.approvals ?? []).map((a) => (a.id === approvalId ? { ...a, decided: allow ? 'allow' : 'deny', ops: undefined, ...(Array.isArray(allow) ? { picked: allow.length } : {}) } : a)) }));
   };
 
   const addFiles = async (files: FileList | File[]) => {
@@ -734,6 +745,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const canSend = (!!input.trim() || images.length > 0) && !busy;
   const icoBtn = 'size-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:bg-nv-hover motion-press disabled:opacity-40';
   const banner = 'mx-3 mt-2 p-2.5 rounded-lg border text-[11.5px] leading-snug';
+  const composerHint = !session?.messages.length ? t('aiPlaceholderIdea') : mode === 'agent' ? t('aiPlaceholderAgent') : t('aiPlaceholderAsk'); // yer tutucu + erişilebilir ad
 
   return (
     <div
@@ -752,7 +764,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           busyId={busy ? runRef.current?.sessionId : null}
           renameId={renameId}
           setRenameId={setRenameId}
-          onSelect={(id) => setActiveId(id)}
+          onSelect={(id, mid) => { setActiveId(id); if (mid) { stick.current = false; setGotoMsg(mid); } }}
           onRename={renameSession}
           onPin={pinSession}
           onDelete={deleteById}
@@ -822,7 +834,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         )}
         {session?.messages.map((m) =>
           m.role === 'user' ? (
-            <div key={m.id} className="ai-msg group/msg relative flex justify-end items-start gap-1 min-w-0">
+            <div key={m.id} data-msg-id={m.id} className="ai-msg group/msg relative flex justify-end items-start gap-1 min-w-0">
               <SaveAsTemplate text={m.text} hasWorkspace={hasWorkspace} btnClass="mt-1" />
               <CopyMsg text={m.text} className="mt-1" />
               <div className="ai-user-bubble max-w-[88%] rounded-2xl rounded-ee-md bg-nv-active text-zinc-50 px-3 py-2 leading-relaxed min-w-0">
@@ -831,7 +843,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
               </div>
             </div>
           ) : (
-            <div key={m.id} className="ai-msg ai-msg-bot group/msg flex gap-2 min-w-0">
+            <div key={m.id} data-msg-id={m.id} className="ai-msg ai-msg-bot group/msg flex gap-2 min-w-0">
               <div className="size-5 mt-0.5 rounded-md bg-indigo-500 flex items-center justify-center shrink-0"><Sparkles size={11} className="text-white" /></div>
               <div className="min-w-0 flex-1 text-zinc-200 leading-relaxed">
                 {m.text ? <MessageText text={m.text} /> : m.streaming && !m.approvals?.some((a) => !a.decided) ? (
@@ -856,7 +868,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                     </pre>
                     {a.decided ? (
                       <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10.5px] text-zinc-400">
-                        <span>{a.decided === 'allow' ? (a.auto ? t('aiApprovedAuto') : t('aiApproved')) : t('aiDenied')}</span>
+                        <span>{a.decided === 'allow' ? (a.auto ? t('aiApprovedAuto') : a.picked !== undefined ? t('aipLinePartial').replace('{n}', String(a.picked)).replace('{total}', String(a.total ?? a.picked)) : t('aiApproved')) : t('aiDenied')}</span>
                         {a.auto && <button type="button" className="underline decoration-dotted hover:text-zinc-200" onClick={() => revokeSession(m.id, a)}>{t('aiRevokeSession')}</button>}
                       </div>
                     ) : (
@@ -867,6 +879,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                         )}
                         <button className="min-h-6 px-3 rounded bg-zinc-700 hover:bg-zinc-600" onClick={() => decide(m.id, a.id, false)}>{t('aiDeny')}</button>
                       </div>
+                    )}
+                    {!a.decided && a.ops && (
+                      <ApprovalLines ops={a.ops} onApply={(d) => decide(m.id, a.id, d)} />
                     )}
                   </div>
                 ))}
@@ -949,7 +964,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             onSelect={(e) => setCaret(e.currentTarget.selectionStart ?? 0)}
             onKeyDown={(e) => { if (onPickKey(e)) return; if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input); } }}
             onPaste={(e) => { const f = Array.from(e.clipboardData.files); if (f.length) { e.preventDefault(); void addFiles(f); } }}
-            placeholder={!session?.messages.length ? t('aiPlaceholderIdea') : mode === 'agent' ? t('aiPlaceholderAgent') : t('aiPlaceholderAsk')}
+            placeholder={composerHint}
+            aria-label={composerHint}
             className="w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[12.5px] text-zinc-100 outline-none placeholder:text-zinc-500 min-h-9 max-h-42"
           />
           <div className="flex items-center gap-0.5 px-1.5 pb-1.5">

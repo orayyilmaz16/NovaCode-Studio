@@ -11,6 +11,7 @@ const { createIgnoreMatcher } = require('../git/gitignore.cjs');
 const trustModule = require('../security/trust.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
 const zip = require('./zip.cjs');
+const { readChunk } = require('./chunk-read.cjs');
 
 /**
  * @param {object} ctx
@@ -407,6 +408,7 @@ function create(ctx) {
   const DATA_MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', ico: 'image/x-icon', bmp: 'image/bmp', woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf', otf: 'font/otf' };
   ipcMain.handle('fs:readDataUrl', async (_event, filePath, opts) => {
     try {
+      if (typeof filePath === 'string' && ctx.getSsh().isRemote(filePath)) return await ctx.getSsh().fs.readDataUrl(filePath); // uzak görsel: SFTP'den bellekte okunur (16 MB, yalnız görsel uzantıları)
       if (!isValidPath(filePath) || !(insideWorkspace(filePath) || approvedFiles.has(approvalKey(filePath)))) return { success: false, error: 'outside' };
       const mime = DATA_MIME[path.extname(filePath).slice(1).toLowerCase()];
       if (!mime) return { success: false, error: 'type' };
@@ -441,6 +443,19 @@ function create(ctx) {
       return r.content;
     } catch (err) {
       throw new Error('Dosya okunamadı: ' + err.message);
+    }
+  });
+
+  // Büyük dosya (≥5 MB) salt okunur parça okuma: yalnız yerel, çalışma klasörü içi ya da diyalogla onaylı dosya; en çok 256 KB, satır sınırına hizalı (chunk-read.cjs).
+  // Yazma yolu yoktur; tüm dosya belleğe alınmaz. Uzak (ssh://) yollar desteklenmez.
+  ipcMain.handle('fs:readChunk', async (_event, filePath, offset, length, opts) => {
+    try {
+      if (typeof filePath !== 'string' || !filePath || filePath.includes('\0')) return { success: false, error: 'invalid' };
+      if (ctx.getSsh().isRemote(filePath)) return { success: false, error: 'remote' };
+      if (!(withinWorkspace(filePath) || (isValidPath(filePath) && approvedFiles.has(approvalKey(filePath))))) return { success: false, error: 'outside' };
+      return await readChunk(filePath, Number(offset), Number(length), { skipPartial: !!(opts && opts.skipPartial === true) });
+    } catch (err) {
+      return { success: false, error: 'read-failed' };
     }
   });
 

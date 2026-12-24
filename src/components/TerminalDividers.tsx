@@ -1,10 +1,10 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextTerm';
 import { dividers, KEY_STEP, MIN_FRAC, resizeAt, type PaneLayout } from '../services/terminalLayout';
 
 // Bölünmüş terminallerin ayırıcıları: fareyle sürükle, ok tuşlarıyla boyutlandır (Shift = büyük adım), çift tıkla eşitle.
-// Maliyet: xterm yeniden boyutlandırması (yeniden akış + PTY resize) pahalıdır; sürüklerken yalnız ayırıcı çizgisi kayar,
+// Sürükleme penceredeki pointermove/up ile izlenir (yakalama düşse de takılmaz). Maliyet: xterm yeniden boyutlandırması (yeniden akış + PTY resize) pahalıdır; sürüklerken yalnız ayırıcı çizgisi kayar,
 // bölmeler bırakınca BİR KEZ boyutlanır. Klavye adımları doğrudan uygulanır (tek adım = tek yeniden boyutlandırma).
 interface Props {
   layout: PaneLayout;
@@ -20,28 +20,41 @@ export const TerminalDividers: React.FC<Props> = ({ layout, onResize, onEqualize
   const row = layout.dir === 'row';
   const isRtl = () => !!root.current && getComputedStyle(root.current).direction === 'rtl';
 
+  const live = useRef<{ i: number; delta: number } | null>(null);
+  const stop = useRef<(() => void) | null>(null);
+  useEffect(() => () => stop.current?.(), []); // bileşen kalkarsa pencere dinleyicileri kalmaz
+
+  // Sürükleme pencere düzeyinde dinlenir: işaretçi yakalama (setPointerCapture) bazı durumlarda düşer ya da hiç kurulamaz
+  // (öğe yeniden kurulur, sentetik işaretçi); o zaman ayırıcı 6 px olduğundan hareket xterm'e giderdi ve sürükleme takılırdı.
   const down = (e: React.PointerEvent<HTMLDivElement>, i: number) => {
     if (e.button !== 0 || !root.current) return;
     e.preventDefault();
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* yakalanamadı: pencere dinleyicileri yeter */ }
     const r = root.current.getBoundingClientRect();
-    start.current = { pos: row ? e.clientX : e.clientY, sign: row && isRtl() ? -1 : 1, size: Math.max(1, row ? r.width : r.height) };
-    setDrag({ i, delta: 0 });
-  };
-  const move = (e: React.PointerEvent<HTMLDivElement>, i: number) => {
-    const s = start.current;
-    if (!s) return;
-    const want = (s.sign * ((row ? e.clientX : e.clientY) - s.pos)) / s.size;
-    const next = resizeAt(layout, i, want); // sınırlar (en küçük pay) burada uygulanır: önizleme gerçek sonuçla aynıdır
-    setDrag({ i, delta: next.sizes[i] - layout.sizes[i] });
-  };
-  const up = (e: React.PointerEvent<HTMLDivElement>, i: number) => {
-    if (!start.current) return;
-    start.current = null;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
-    const d = drag?.i === i ? drag.delta : 0;
-    setDrag(null);
-    if (d) onResize(i, d);
+    const s = { pos: row ? e.clientX : e.clientY, sign: row && isRtl() ? -1 : 1, size: Math.max(1, row ? r.width : r.height) };
+    start.current = s;
+    live.current = { i, delta: 0 };
+    setDrag(live.current);
+    stop.current?.();
+    const move = (ev: PointerEvent) => {
+      const want = (s.sign * ((row ? ev.clientX : ev.clientY) - s.pos)) / s.size;
+      const next = resizeAt(layout, i, want); // sınırlar (en küçük pay) burada uygulanır: önizleme gerçek sonuçla aynıdır
+      live.current = { i, delta: next.sizes[i] - layout.sizes[i] };
+      setDrag(live.current);
+    };
+    const end = (ev: PointerEvent) => {
+      const d = ev.type === 'pointerup' ? live.current?.delta ?? 0 : 0; // iptal: uygulanmaz
+      stop.current?.();
+      setDrag(null);
+      if (d) onResize(i, d);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    stop.current = () => {
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end);
+      start.current = null; live.current = null; stop.current = null;
+    };
   };
   const key = (e: React.KeyboardEvent<HTMLDivElement>, i: number) => {
     const dec = row ? (isRtl() ? 'ArrowRight' : 'ArrowLeft') : 'ArrowUp';
@@ -70,9 +83,6 @@ export const TerminalDividers: React.FC<Props> = ({ layout, onResize, onEqualize
             aria-valuenow={Math.round((layout.sizes[index] + (dragging ? drag.delta : 0)) * 100)}
             data-term-divider=""
             onPointerDown={(e) => down(e, index)}
-            onPointerMove={(e) => move(e, index)}
-            onPointerUp={(e) => up(e, index)}
-            onPointerCancel={() => { start.current = null; setDrag(null); }}
             onDoubleClick={onEqualize}
             onKeyDown={(e) => key(e, index)}
             style={row ? { insetInlineStart: `calc(${at}% - 3px)`, top: 0, bottom: 0, width: 6 } : { top: `calc(${at}% - 3px)`, insetInline: 0, height: 6 }}

@@ -9,6 +9,7 @@ const crypto = require('crypto');
 const hunks = require('./git-hunks.cjs');
 const lineSel = require('./git-lines.cjs');
 const extras = require('./git-extras.cjs');
+const gparse = require('./git-parse.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
 const { parseNumstat } = require('../ai/ai-commit.cjs');
 
@@ -49,10 +50,11 @@ function register({ runGit, github, isValidPath }) {
   // Aynı depo için eşzamanlı çağrılar tek sonuca birleştirilir (GitPanel yoklaması + izleyici olayları üst üste binmesin).
   const statusInflight = new Map();
   async function readStatus(repoPath) {
-    const [statusRes, remoteRes, mergeRes] = await Promise.all([
+    const [statusRes, remoteRes, mergeRes, prefixRes] = await Promise.all([
       runGit(['status', '--porcelain=v2', '--branch', '-z', '--untracked-files=normal'], repoPath, { raw: true }),
       runGit(['remote', 'get-url', 'origin'], repoPath),
-      runGit(['rev-parse', '-q', '--verify', 'MERGE_HEAD'], repoPath)
+      runGit(['rev-parse', '-q', '--verify', 'MERGE_HEAD'], repoPath),
+      runGit(['rev-parse', '--show-prefix'], repoPath) // çalışma klasörü depo kökünün alt klasörüyse "alt/klasör/" (yollar depo köküne görelidir)
     ]);
     if (!statusRes.success) return { isRepo: false, changes: [], files: [] }; // depo değil / erişilemiyor
 
@@ -106,6 +108,7 @@ function register({ runGit, github, isValidPath }) {
       hasUpstream: hasUpstream && !!head && !detached,
       hasRemote: remoteRes.success,
       merging: mergeRes.success,
+      prefix: prefixRes.success ? (prefixRes.stdout || '').trim().replace(/\\/g, '/') : '',
       files,
       // Eski arayüzle uyum: tek liste
       changes: files.map((f) => ({ code: f.untracked ? '??' : `${f.index || ' '}${f.worktree || ' '}`.trim(), file: f.path }))
@@ -487,44 +490,136 @@ function register({ runGit, github, isValidPath }) {
     runGit(['diff', '--no-color', '--no-ext-diff', '--no-textconv', '--no-renames', '-U0', ...(staged ? ['--cached'] : []), '--', rel], repoPath, { raw: true });
   const stampOf = (text) => crypto.createHash('sha256').update(text).digest('hex');
 
+  // İzlenmeyen tek dosyanın metni (satır seçimi için sanal "yeni dosya" bloğu). Dizin, sembolik bağ, büyük/depo dışı dosya → null.
+  async function untrackedText(repoPath, rel) {
+    const ls = await runGit(['ls-files', '--others', '--exclude-standard', '-z', '--', rel], repoPath, { raw: true });
+    const names = ls.success ? ls.stdout.split('\0').filter(Boolean) : [];
+    if (names.length !== 1 || names[0] !== rel) return null;
+    try {
+      const abs = path.resolve(repoPath, rel);
+      if (!fs.lstatSync(abs).isFile()) return null;
+      const real = fs.realpathSync(abs);
+      const inside = path.relative(fs.realpathSync(repoPath), real);
+      if (inside.startsWith('..') || path.isAbsolute(inside)) return null;
+      if (fs.statSync(real).size > 2 * 1024 * 1024) return null;
+      return fs.readFileSync(real, 'utf8');
+    } catch { return null; }
+  }
+  // Blok durumu: değişen, yeni, silinen ya da izlenmeyen dosya. Damga yalnız kaynağa bağlıdır (iki kanal aynı değeri üretir).
+  async function readHunkState(repoPath, rel, staged) {
+    const d = await hunkDiff(repoPath, rel, staged);
+    if (!d.success) return { error: 'git' };
+    if (!staged && d.stdout.trim() === '') {
+      const u = await untrackedText(repoPath, rel);
+      if (u !== null) return { parsed: lineSel.synthesizeNewFile(u), stamp: stampOf('untracked\0' + u), untracked: true };
+    }
+    return { parsed: hunks.parseHunks(d.stdout, { whole: true }), stamp: stampOf(d.stdout) };
+  }
+  // Satır sonu uyarısı: karışık ya da indeks/çalışma ağacı uyuşmazlığı (autocrlf). Yalnız bilgi; işlemi engellemez.
+  async function eolWarningOf(repoPath, rel) {
+    const r = await runGit(['ls-files', '--eol', '--', rel], repoPath);
+    return r.success ? gparse.eolWarning(gparse.parseEol(r.stdout)) : '';
+  }
+  const blobLines = async (repoPath, spec) => {
+    const b = await runGit(['cat-file', 'blob', spec], repoPath, { raw: true });
+    if (!b.success) return null;
+    if (b.stdout.includes('\0') || b.stdout.includes('\uFFFD') || b.stdout.length > 2 * 1024 * 1024) return null;
+    return hunks.splitLines(b.stdout);
+  };
+
   ipcMain.handle('git:hunks', guard(async (repoPath, opts) => {
     const o = opts && typeof opts === 'object' ? opts : {};
     const rel = safeRelPaths(repoPath, [o.path]);
     if (!rel) return bad('invalid-paths');
     const staged = o.staged === true;
-    const d = await hunkDiff(repoPath, rel[0], staged);
-    if (!d.success) return { success: false, supported: false, reason: 'git', hunks: [], stamp: '' };
-    const parsed = hunks.parseHunks(d.stdout);
+    const st = await readHunkState(repoPath, rel[0], staged);
+    if (st.error) return { success: false, supported: false, reason: 'git', hunks: [], stamp: '' };
+    const parsed = st.parsed;
     // lines: true → satır bazlı seçim için satırlar da gelir (yalnız görüntü; yama yine ana süreçte üretilir). Büyük bloklarda satır verilmez.
     const withLines = o.lines === true;
     return {
       success: true,
       supported: parsed.supported,
       reason: parsed.reason,
+      kind: parsed.kind || 'modify', // new | deleted | modify: yeni/silinen/izlenmeyen dosyada yalnız satır seçimi (blok sahnelemesi değil)
       hunks: parsed.hunks.map((h) => ({
         ...hunks.summarize(h),
         ...(withLines && h.removed.length + h.added.length <= MAX_LINES_PER_HUNK
           ? { removedLines: h.removed.map((l) => l.slice(0, 300)), addedLines: h.added.map((l) => l.slice(0, 300)) }
           : {})
       })),
-      stamp: stampOf(d.stdout)
+      stamp: st.stamp
     };
   }));
 
   // ---- Satır bazlı sahneleme / sahneden çıkarma / geri alma ----
   // İstemciden yalnız (blok, satır numaraları) seçimi ve damga gelir. Yama burada üretilir (git-lines.cjs), geçici dosyaya yazılır,
   // `git apply --check` geçerse uygulanır; geçmezse hiçbir şey değişmez. 'discard' çalışma ağacını değiştirir (geri alınamaz; arayüz onay ister).
+  // Yeni / silinen / izlenmeyen dosyada satır seçimi: indeks girdisi yama yerine doğrudan blob olarak yazılır (git-lines.cjs wholeFileResult).
+  // Çalışma ağacına dokunulmaz; 'discard' desteklenmez. Gizli dosyalar (SECRET_FILE) sahnelenmez.
+  async function applyWhole(repoPath, rel, o, parsed, untracked) {
+    if (o.mode === 'discard') return bad('unsupported-discard');
+    if (o.mode === 'stage' && SECRET_FILE.test(rel)) return bad('secret-file');
+    const hunk = parsed.hunks[0];
+    if (!hunk) return bad('unsupported');
+    const ls = await runGit(['ls-files', '-s', '-z', '--', rel], repoPath, { raw: true });
+    const entries = ls.success ? ls.stdout.split('\0').filter(Boolean) : [];
+    const m = entries.length === 1 ? /^(\d{6}) ([0-9a-f]{40,64}) 0\t/.exec(entries[0]) : null;
+    if (entries.length > 1 || (entries.length === 1 && (!m || m[1] === '120000' || m[1] === '160000'))) return bad('unsupported');
+    let mode = m ? m[1] : '100644';
+    let baseLines = null;
+    if (parsed.kind === 'deleted' && o.mode === 'unstage') {
+      // Dosya indekste yok; blok HEAD içeriğidir
+      if (m) return bad('stale');
+      const t = await runGit(['ls-tree', '-z', 'HEAD', '--', rel], repoPath, { raw: true });
+      const tm = /^(\d{6}) blob [0-9a-f]{40,64}\t/.exec(t.success ? t.stdout.split('\0')[0] : '');
+      if (!tm || tm[1] === '120000') return bad('unsupported');
+      mode = tm[1];
+      baseLines = await blobLines(repoPath, 'HEAD:' + rel);
+      if (!baseLines) return bad('noEol');
+    } else if (parsed.kind === 'deleted' || (parsed.kind === 'new' && o.mode === 'unstage')) {
+      if (!m) return bad('stale');
+      baseLines = await blobLines(repoPath, ':' + rel);
+      if (!baseLines) return bad('noEol');
+    } else if (!untracked && !m) {
+      return bad('stale');
+    }
+    const res = lineSel.wholeFileResult(parsed.kind, o.mode, hunk, o.selection, baseLines);
+    if (!res.ok) return bad(res.error);
+    const eol = await eolWarningOf(repoPath, rel);
+    if (res.remove) {
+      const rm = await runGit(['update-index', '--force-remove', '--', rel], repoPath);
+      return rm.success ? { success: true, stdout: '', stderr: '', lines: res.selected, ...(eol ? { eol } : {}) } : bad('git');
+    }
+    let dir = '';
+    try {
+      dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'nova-whole-'));
+      const tmp = path.join(dir, 'blob');
+      await fs.promises.writeFile(tmp, res.lines.map((l) => l + '\n').join(''), { encoding: 'utf8', mode: 0o600 });
+      const ho = await runGit(['hash-object', '-w', '--no-filters', '--', tmp], repoPath);
+      if (!ho.success || !/^[0-9a-f]{40,64}$/.test(ho.stdout)) return bad('git');
+      const up = await runGit(['update-index', '--add', '--cacheinfo', mode, ho.stdout, rel], repoPath);
+      return up.success ? { success: true, stdout: '', stderr: '', lines: res.selected, ...(eol ? { eol } : {}) } : bad('git');
+    } catch {
+      return bad('git');
+    } finally {
+      try { if (dir) await fs.promises.rm(dir, { recursive: true, force: true }); } catch { /* geçici dizin */ }
+    }
+  }
+
   ipcMain.handle('git:applyLines', guard(async (repoPath, opts) => {
     const o = opts && typeof opts === 'object' ? opts : {};
     const rel = safeRelPaths(repoPath, [o.path]);
     if (!rel) return bad('invalid-paths');
     if (o.mode !== 'stage' && o.mode !== 'unstage' && o.mode !== 'discard') return bad('invalid-mode');
     if (typeof o.stamp !== 'string' || o.stamp.length !== 64) return bad('stale');
-    const d = await hunkDiff(repoPath, rel[0], o.mode === 'unstage');
-    if (!d.success) return bad('git');
-    if (stampOf(d.stdout) !== o.stamp) return bad('stale');
-    const parsed = hunks.parseHunks(d.stdout);
+    const st = await readHunkState(repoPath, rel[0], o.mode === 'unstage');
+    if (st.error) return bad('git');
+    if (st.stamp !== o.stamp) return bad('stale');
+    const parsed = st.parsed;
     if (!parsed.supported) return bad(parsed.reason || 'unsupported');
+    if (parsed.kind === 'new' || parsed.kind === 'deleted') return applyWhole(repoPath, rel[0], o, parsed, st.untracked === true);
+    const eol = await eolWarningOf(repoPath, rel[0]);
     const built = lineSel.buildLinePatch(rel[0], parsed.hunks, o.selection, o.mode);
     if (!built.ok) return bad(built.error);
     // Sembolik bağ / alt modül / çakışmalı dosyada satır yaması yapılmaz
@@ -548,7 +643,7 @@ function register({ runGit, github, isValidPath }) {
       const check = await runGit([...base, '--check', tmp], repoPath);
       if (!check.success) return bad('patch-check');
       const res = await runGit([...base, tmp], repoPath);
-      return res.success ? { success: true, stdout: '', stderr: '', lines: built.lines } : bad('git');
+      return res.success ? { success: true, stdout: '', stderr: '', lines: built.lines, ...(eol ? { eol } : {}) } : bad('git');
     } catch {
       return bad('git');
     } finally {

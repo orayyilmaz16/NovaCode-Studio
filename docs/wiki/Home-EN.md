@@ -16,6 +16,8 @@ A modern, VS Code-style code editor with local AI. It runs fully as a desktop ap
 | Where your data lives | [Privacy and Security](Privacy-and-Security) |
 | Common questions | [FAQ](FAQ) |
 
+Highlights: local Git works without a GitHub session (line staging, history, compare); explorer type filter, tab groups, compare with disk; terminal split 2-4; SSH/SFTP remote work; CSV, JSON, image and SQLite viewers, notebooks (.ipynb / .py); **What's new** and **Report an issue** in the Help menu (nothing is sent automatically); Stable/Beta channel in Settings → About.
+
 Links: [Latest release](https://github.com/orayyilmaz16/NovaCode-Studio/releases/latest) · [Report an issue](https://github.com/orayyilmaz16/NovaCode-Studio/issues) · License: MIT
 
 <!-- vault:lang:start -->

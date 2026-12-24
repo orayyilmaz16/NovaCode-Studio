@@ -44,6 +44,8 @@ Açığı herkese açık issue'da yazma; depodaki `SECURITY.md` kanalını kulla
 
 [Yapay Zekâ Asistanı](Yapay-Zeka-Asistani) · [Yerel Yapay Zekâ](Yerel-Yapay-Zeka) · [Sık Sorulan Sorular](SSS)
 
+> **Çalışma alanı ayarı:** Ayarlar → Hakkında'daki "Çalışma alanı ayarı olarak yaz" değiştirdiğin ayarları açık klasöre `.nova/settings.json` olarak yazar; klasörü paylaştığın kişiler "Çalışma alanı ayarlarını uygula" ile aynı ayarları onaylayarak alır. Yalnız güvendiğin klasörde çalışır. Rıza, kimlik, sunucu, anahtar ve komut çalıştıran ayarlar (çalıştırma komutları, kabuk, ajan özerkliği, AI talimatları, güncelleme ve eklenti ayarları) hiçbir zaman yazılmaz ya da uygulanmaz; dosya her zaman şemaya göre doğrulanır.
+
 <!-- vault:lang:start -->
 ---
 🌐 [English](Privacy-and-Security)

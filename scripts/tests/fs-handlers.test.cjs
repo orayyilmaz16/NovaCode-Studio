@@ -76,7 +76,7 @@ function makeLink(target, linkPath, type) {
 
 (async () => {
   // ---- Kayıt: beklenen kanallar ana süreçte yakalanmış mı ----
-  const channels = ['fs:readDataUrl', 'fs:readDir', 'fs:readFile', 'fs:writeFile', 'fs:createFile', 'fs:createFolder', 'fs:deleteItem', 'fs:renameItem', 'fs:copyItem', 'fs:statItem', 'fs:importFiles', 'fs:zipItems', 'fs:unzip', 'fs:statMany', 'app:reveal', 'dialog:openFiles', 'dialog:openFolder'];
+  const channels = ['fs:readDataUrl', 'fs:readDir', 'fs:readFile', 'fs:writeFile', 'fs:createFile', 'fs:createFolder', 'fs:deleteItem', 'fs:renameItem', 'fs:copyItem', 'fs:statItem', 'fs:importFiles', 'fs:zipItems', 'fs:unzip', 'fs:statMany', 'fs:readChunk', 'app:reveal', 'dialog:openFiles', 'dialog:openFolder'];
   ok(channels.every((c) => typeof handlers[c] === 'function'), 'fs:* ve app:reveal işleyicileri kayıtlı');
 
   // ---- Çalışma klasörü açılmadan hiçbir yol geçerli değildir ----
@@ -146,6 +146,12 @@ function makeLink(target, linkPath, type) {
   ok(sm.success === true && Array.isArray(sm.stats[path.join(root, 'stat-me.txt')]) && sm.stats[path.join(root, 'stat-me.txt')][1] === 5, 'statMany: mtime ve boyut döner');
   ok(!(path.join(root, 'yok-boyle-dosya') in sm.stats) && !(path.join(outside, 'secret.txt') in sm.stats), 'statMany: kayıp dosya atlanır, çalışma klasörü dışı yanıtlanmaz (varlık sızdırmaz)');
   ok((await h('fs:statMany', 'x')).success === false && (await h('fs:statMany', [1])).success === false && (await h('fs:statMany', new Array(5001).fill(root))).success === false, 'statMany: geçersiz argüman ve çok büyük istek reddedilir');
+  // ---- Büyük dosya salt okunur parça okuma (fs:readChunk): yalnız içeride, sayısal girdi sınırlı, yazma yok
+  fs.writeFileSync(path.join(root, 'chunk.txt'), 'a\nb\nc\n');
+  const rc = await h('fs:readChunk', path.join(root, 'chunk.txt'), 0, 1024);
+  ok(rc.success === true && rc.text === 'a\nb\nc\n' && rc.size === 6 && rc.start === 0 && rc.end === 6, 'readChunk: içeride parça okunur (metin, konum, boyut)');
+  ok((await h('fs:readChunk', secret, 0, 1024)).success === false && (await h('fs:readChunk', 5, 0, 10)).success === false && (await h('fs:readChunk', path.join(root, 'yok.txt'), 0, 10)).success === false, 'readChunk: dış yol, geçersiz tür ve eksik dosya reddedilir');
+  ok((await h('fs:readChunk', path.join(root, 'chunk.txt'), -5, 'x')).success === true, 'readChunk: bozuk sayısal girdi sınırlanır, çökmez');
   ok(/modified/.test(fs.readFileSync(path.join(__dirname, '../../src/components/FileTree.tsx'), 'utf8')) && /optSortModified/.test(fs.readFileSync(path.join(__dirname, '../../src/services/settingsSchema.json'), 'utf8')), 'gezgin: son değiştirilen ve boyut sıralaması seçilebilir');
 
   // ---- Zip'le / Zip'i çıkar (fs:zipItems, fs:unzip) ----

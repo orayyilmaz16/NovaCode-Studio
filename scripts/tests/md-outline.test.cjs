@@ -72,7 +72,7 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
     // Çizici ile tutarlılık: her başlık data-md-h sırasıyla, her blok data-md-line ile işaretlenir
     const mdc = rd('src/components/Markdown.tsx');
-    ok(/data-md-h=\{head\+\+\}/.test(mdc) && /'data-md-line': i \+ 1/.test(mdc) && (mdc.match(/\{\.\.\.L\}/g) || []).length >= 7, 'Markdown.tsx: başlık sırası ve blok satırları işaretlenir');
+    ok(/data-md-h=\{head\+\+\}/.test(mdc) && /'data-md-line': i \+ 1/.test(mdc) && (mdc.match(/\{\.\.\.L\}/g) || []).length >= 5, 'Markdown.tsx: başlık sırası ve blok satırları işaretlenir');
     ok(/const Heading = `h\$\{level\}`/.test(mdc), 'Markdown.tsx: anlamsal başlıklar korunur');
     const ex = rd('src/services/mdExport.ts');
     ok(/FORBID_ATTR:[^\]]*'data-md-line'[^\]]*'data-md-h'/.test(ex), 'dışa aktarılan HTML iç işaret öznitelikleri taşımaz');

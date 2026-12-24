@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Atom, FileCode2, FlaskConical, Globe, Notebook, NotebookText, Send, Server, SquareTerminal, X } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextTemplates';
+import { useFocusTrap } from '../services/useFocusTrap';
 import type { FileItem } from '../types';
 
 // Başlangıç şablonları penceresi. Kural ve güvenlik: docs/brain/actions/templates.md
@@ -28,13 +29,10 @@ export const NewProjectDialog: React.FC<{ onClose: () => void; onCreated: (w: Wo
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const input = useRef<HTMLInputElement>(null);
+  const dlg = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    input.current?.focus();
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && !busy) onClose(); };
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [busy, onClose]);
+  useEffect(() => { input.current?.focus(); }, []);
+  useFocusTrap(dlg, true, () => { if (!busy) onClose(); }); // Tab pencere içinde döner, Esc kapatır, kapanınca odak çağırana döner
 
   const valid = NAME_RE.test(name) && !/[. ]$/.test(name);
   const create = async () => {
@@ -56,7 +54,7 @@ export const NewProjectDialog: React.FC<{ onClose: () => void; onCreated: (w: Wo
   const btn = 'h-8 px-3 rounded-md text-[12.5px] flex items-center justify-center gap-1.5 whitespace-nowrap motion-press';
   return (
     <div className="fixed inset-0 z-[220] flex items-center justify-center bg-black/50 px-4">
-      <div role="dialog" aria-modal="true" aria-label={t('tplTitle')} className="animate-menu w-[min(520px,94vw)] max-h-[86vh] flex flex-col rounded-xl border border-nv-border bg-nv-side overflow-hidden">
+      <div ref={dlg} role="dialog" aria-modal="true" aria-label={t('tplTitle')} className="animate-menu w-[min(520px,94vw)] max-h-[86vh] flex flex-col rounded-xl border border-nv-border bg-nv-side overflow-hidden">
         <div className="flex items-center justify-between px-4 pt-3">
           <h2 className="text-[14px] font-medium text-zinc-100">{t('tplTitle')}</h2>
           <button onClick={() => !busy && onClose()} aria-label={t('tplCancel')} className="size-7 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] flex items-center justify-center"><X size={14} /></button>

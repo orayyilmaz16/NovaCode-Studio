@@ -10,6 +10,8 @@ import { mcpAvailable } from './mcpStore';
 import { openNewProject } from './newProject';
 import { runDevContainer } from './useDevContainer';
 import { editorToolCommands } from './editorToolCommands';
+import { requestReportIssue } from './reportIssue';
+import { requestWhatsNew } from './whatsNew';
 
 // Üst menü tanımı (App.tsx'ten taşındı). Saf bir kurucu: durum ve eylemleri bağlam olarak alır; yeni davranış yok.
 // Eylem imzaları yöntem sözdizimiyle yazıldı: App'teki gerçek işlevler (daha dar parametre) atanabilsin.
@@ -160,8 +162,9 @@ export function buildAppMenus(c: MenuContext): MenuGroup[] {
     { label: t('mnDocs'), onClick: () => L.openDocs('#readme') },
     { separator: true },
     { label: t('mnCheckUpdates'), onClick: L.checkUpdatesNow },
+    { label: t('wnTab'), onClick: requestWhatsNew },
     { label: t('mnReleaseNotes'), onClick: () => setUpdateDlg('notes') },
-    { label: t('mnReportIssue'), onClick: () => L.openDocs('/issues/new') },
+    { label: t('mnReportIssue'), onClick: requestReportIssue },
     { separator: true },
     { label: t('mnAbout'), onClick: () => L.openSettingsAt('about') }
   ] }
@@ -223,6 +226,8 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'closeSplit', label: t('cmdCloseSplit'), run: L.closeSplitView },
   { id: 'shortcutSheet', label: t('shOpen'), shortcut: formatCombo(getBindings().shortcutSheet ?? null) || undefined, run: openShortcutSheet },
   { id: 'keybindings', label: t('kbOpen'), run: L.openKeybindings },
+  { id: 'whatsNew', label: t('wnTab'), run: requestWhatsNew },
+  { id: 'reportIssue', label: t('mnReportIssue'), run: requestReportIssue },
   ...editorToolCommands()
   ];
 }

@@ -11,9 +11,12 @@ import type { GroupId } from '../services/splitLayout';
 import { setCursor } from '../services/cursorStore';
 import { setCompletionConfig, setCompletionMonaco } from '../services/aiCompletion';
 import { setHttpMonaco } from '../services/httpClient';
-import { NotebookView } from './NotebookView';
-import { DbView } from './DbView';
 import { hasViewerToggle, viewerKind } from '../services/viewerKind';
+// Yalnız ilgili sekme türü açılınca yüklenir (açılış paketinden çıkarıldı, ölçüm: docs/brain/details/performance-ilk-render.md)
+const NotebookView = lazy(() => import('./NotebookView').then((m) => ({ default: m.NotebookView })));
+const DbView = lazy(() => import('./DbView').then((m) => ({ default: m.DbView })));
+const DiffHunks = lazy(() => import('./DiffHunks').then((m) => ({ default: m.DiffHunks })));
+const LargeFileView = lazy(() => import('./LargeFileView')); // ≥5 MB metin dosyası: salt okunur, parça parça görünüm (Monaco yüklenmez)
 const DataViewer = lazy(() => import('./DataViewer').then((m) => ({ default: m.DataViewer }))); // CSV ızgarası / JSON ağacı / görsel (salt okunur, ilk kullanımda yüklenir)
 import { setMonacoForExtensions, useActiveEditorTheme } from '../services/extensionsService';
 import { diffLines } from '../services/lineDiff';
@@ -31,7 +34,6 @@ import type { FileItem } from '../types';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextViewers';
 import { useGithubAuth } from '../services/useGithubAuth';
-import { DiffHunks } from './DiffHunks';
 import { attachBookmarks } from '../services/bookmarkEditor';
 import { isPinned, togglePinned, pinnedFirst, usePinnedVersion } from '../services/pinnedTabs';
 import '../i18n/uiTextScm';
@@ -703,12 +705,6 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                 >
                   <Users size={11} />
                   <span className="hidden @lg:inline whitespace-nowrap">{label}</span>
-                  {collabStatus === 'synced' && collabPeerList.length > 0 && (
-                    <span className="flex items-center gap-0.5" aria-label={t('edCollabPeers').replace('{n}', String(collabPeerList.length))}>
-                      {collabPeerList.slice(0, 4).map((p) => <span key={p.id} className="w-1.5 h-1.5 rounded-full" style={{ background: p.color }} />)}
-                      <span className="tabular-nums">{collabPeerList.length}</span>
-                    </span>
-                  )}
                 </span>
               );
             })()}
@@ -816,14 +812,16 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               )}
             </div>
             {activeFile.diff.source && !activeFile.diff.note && (
-              <DiffHunks
-                repo={activeFile.diff.source.repo}
-                path={activeFile.diff.source.path}
-                staged={!!activeFile.diff.source.staged}
-                original={activeFile.diff.original}
-                modified={activeFile.diff.modified}
-                onReveal={revealDiffLine}
-              />
+              <Suspense fallback={null}>
+                <DiffHunks
+                  repo={activeFile.diff.source.repo}
+                  path={activeFile.diff.source.path}
+                  staged={!!activeFile.diff.source.staged}
+                  original={activeFile.diff.original}
+                  modified={activeFile.diff.modified}
+                  onReveal={revealDiffLine}
+                />
+              </Suspense>
             )}
             <div className="flex-1 min-h-0">
               {activeFile.diff.note ? (
@@ -842,14 +840,16 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               )}
             </div>
           </div>
+        ) : activeFile?.largeView && activeFile.path ? (
+          <Suspense fallback={null}><LargeFileView key={activeFile.id} file={activeFile.path} name={activeFile.name} /></Suspense>
         ) : activeFile && viewer?.id === activeFile.id && hasViewerToggle(activeFile.name) ? (
           <Suspense fallback={null}><DataViewer key={activeFile.id} kind={viewerKind(activeFile.name)!} name={activeFile.name} text={viewer.text} onClose={() => setViewer(null)} /></Suspense>
         ) : activeFile?.path && viewerKind(activeFile.name) === 'image' ? (
           <Suspense fallback={null}><DataViewer key={activeFile.id} kind="image" name={activeFile.name} file={activeFile.path} /></Suspense>
         ) : activeFile?.path && /\.(db|sqlite3?|db3)$/i.test(activeFile.name) ? (
-          <DbView key={activeFile.id} file={activeFile.path} />
+          <Suspense fallback={null}><DbView key={activeFile.id} file={activeFile.path} /></Suspense>
         ) : activeFile && /\.ipynb$/i.test(activeFile.name) ? (
-          <NotebookView key={activeFile.id} name={activeFile.name} initial={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''} onChange={(txt) => cb.current.onChangeContent(activeFile.id, txt)} />
+          <Suspense fallback={null}><NotebookView key={activeFile.id} name={activeFile.name} initial={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''} onChange={(txt) => cb.current.onChangeContent(activeFile.id, txt)} /></Suspense>
         ) : activeFile ? (
           <div className="animate-editor-in h-full">
           <Editor

@@ -98,7 +98,7 @@ const sum = (a) => a.reduce((x, y) => x + y, 0);
 
     // ---- Bağlar (kaynak denetimi) ----
     const div = read('src/components/TerminalDividers.tsx');
-    ok(/setPointerCapture/.test(div) && /onPointerUp/.test(div) && /resizeAt\(layout, i, want\)/.test(div), 'sürükleme: işaretçi yakalama, bırakınca tek uygulama, sınırlı önizleme');
+    ok(/setPointerCapture/.test(div) && /addEventListener\('pointerup'/.test(div) && /addEventListener\('pointermove'/.test(div) && /resizeAt\(layout, i, want\)/.test(div) && /removeEventListener\('pointermove'/.test(div), 'sürükleme: yakalama + pencere düzeyinde pointermove/up (yakalama düşse de takılmaz), bırakınca tek uygulama, sınırlı önizleme, dinleyiciler temizlenir');
     ok(/ArrowLeft/.test(div) && /ArrowUp/.test(div) && /getComputedStyle\(root\.current\)\.direction === 'rtl'/.test(div), 'klavye okları (RTL\'de yatay yön ters) ile boyutlandırma');
     ok(/onDoubleClick=\{onEqualize\}/.test(div), 'çift tık eşitler');
     ok(!/transition-\[(?:left|width|height|inset)/.test(div) && !/shadow-/.test(div), 'yeni gölge/yerleşim animasyonu yok');

@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextDev';
+import '../i18n/uiTextEdNav';
 import { useFocusTrap } from '../services/useFocusTrap';
-import { checkImportText, downloadJson, MAX_IMPORT_BYTES, snippetsExportName } from '../services/snippetsIo';
+import { checkImportText, downloadJson, exportNeedsConfirm, MAX_IMPORT_BYTES, snippetsExportName } from '../services/snippetsIo';
+import { hasSecret } from '../services/secretScan';
 
 type Scope = 'user' | 'workspace';
 
@@ -26,6 +28,9 @@ export const SnippetsEditor: React.FC<{ hasFolder: boolean; onSaved: () => void;
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [armed, setArmed] = useState(false); // gizli değer uyarısı gösterildi: ikinci tıklama dışa aktarır
+  const secret = hasSecret(text);
+  useEffect(() => { setArmed(false); }, [text]);
 
   useEffect(() => {
     setMsg(null);
@@ -52,12 +57,16 @@ export const SnippetsEditor: React.FC<{ hasFolder: boolean; onSaved: () => void;
     }
   };
 
-  const exportJson = () => { if (text.trim()) downloadJson(text, snippetsExportName(scope)); };
+  const exportJson = () => {
+    if (!text.trim()) return;
+    if (exportNeedsConfirm(secret, armed)) { setArmed(true); setMsg({ ok: false, text: t('ednSnSecret') }); return; } // gizli değer olabilir: önce uyar, ikinci tıklamada indir
+    downloadJson(text, snippetsExportName(scope));
+  };
   const importFile = async (f: File | undefined) => {
     if (!f) return;
     if (f.size > MAX_IMPORT_BYTES) { setMsg({ ok: false, text: t('snImportBig') }); return; }
     const r = checkImportText(await f.text());
-    if (r.ok) { setText(r.text); setMsg({ ok: true, text: t('snImported') }); }
+    if (r.ok) { setText(r.text); setMsg(hasSecret(r.text) ? { ok: false, text: t('ednSnSecret') } : { ok: true, text: t('snImported') }); }
     else setMsg({ ok: false, text: t(r.error === 'too-large' ? 'snImportBig' : 'snImportBad') });
   };
   const scopeBtn = (id: Scope, label: string) => (
@@ -82,6 +91,7 @@ export const SnippetsEditor: React.FC<{ hasFolder: boolean; onSaved: () => void;
           disabled={!api || (scope === 'workspace' && !hasFolder)}
           className="min-h-[240px] flex-1 resize-none rounded border border-nv-border bg-nv-side p-3 font-mono text-[12px] leading-relaxed text-zinc-200 outline-none focus:border-zinc-500"
         />
+        {secret && !msg && <p className="mt-2 text-[12px] text-amber-300">{t('ednSnSecret')}</p>}
         <div className="mt-3 flex items-center justify-end gap-2">
           {msg && <span className={`me-auto text-[12px] ${msg.ok ? 'text-zinc-400' : 'text-red-400'}`} role="status">{msg.text}</span>}
           <input ref={fileRef} type="file" accept=".json,application/json" hidden aria-label={t('snImport')} onChange={(e) => { void importFile(e.target.files?.[0]); e.target.value = ''; }} />

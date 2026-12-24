@@ -20,7 +20,7 @@
 
 **Ortak düzenleme nasıl çalışır?** Kendi sunucunda açık kaynak Yjs senkron sunucusunu (`server/sync-server.mjs`) çalıştırırsın; `wss://` zorunludur.
 
-**Hata buldum / öneri var.** [Issue aç](https://github.com/orayyilmaz16/NovaCode-Studio/issues). Güvenlik açığıysa `SECURITY.md` kanalını kullan.
+**Hata buldum / öneri var.** Yardım → Sorun bildir (ya da komut paleti): sürüm, işletim sistemi ailesi ve kanal hazır bir GitHub taslağına yazılır; neyin yazılacağını görür, onaylarsan tarayıcıda açılır. Hiçbir şey kendiliğinden gönderilmez, gönderdiğin bildirim herkese açıktır (gizli bilgi yazma). Doğrudan da [issue açabilirsin](https://github.com/orayyilmaz16/NovaCode-Studio/issues). Güvenlik açığıysa `SECURITY.md` kanalını kullan.
 
 **Uygulama çöktü, ne yapmalıyım?** Ayarlar → Hakkında → Çökme günlüğü'nden kaydı kopyala ve bir [issue](https://github.com/orayyilmaz16/NovaCode-Studio/issues) içine ekle. Kayıt yalnız cihazında durur; yollar dosya adına indirilir, kişisel veri içermez. İstemezsen paylaşma, "Günlüğü sil" ile silebilirsin.
 
