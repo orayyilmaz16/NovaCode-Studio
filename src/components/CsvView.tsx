@@ -1,12 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, FileText } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronsLeftRight, ChevronsRightLeft, Copy, FileText, PanelLeft, Rows3, Columns3 } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextViewers';
+import '../i18n/uiTextViewTools';
+import { announce } from '../services/announcer';
+import { copyViewerText } from '../services/viewerClipboard';
+import { MIN_COL_W, MAX_COL_W, clampColW, columnText, rowsToDelimited } from '../services/viewerTools';
 import { DELIMITERS, MAX_CSV_BYTES, detectDelimiter, filterOrder, parseDelimited, sortOrder, windowRange, type Delimiter } from '../services/csvGrid';
 
 // CSV/TSV ızgara görüntüleyici (SALT OKUNUR): ayrıştırma ve sıralama/süzme bellekte, dosyaya hiçbir şey yazılmaz. Sanal kaydırma: yalnız görünen satırlar çizilir.
 const ROW_H = 24;
 const COL_W = 168;
+const COL_STEP = 24;
 const NUM_W = 56;
 const delimName = (d: Delimiter) => (d === ',' ? t('vwDelComma') : d === ';' ? t('vwDelSemi') : d === '\t' ? t('vwDelTab') : t('vwDelPipe'));
 
@@ -19,6 +24,9 @@ export const CsvView: React.FC<{ text: string; name: string; onClose: () => void
   const [sort, setSort] = useState<{ col: number; dir: 'asc' | 'desc' } | null>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [vh, setVh] = useState(400);
+  const [colW, setColW] = useState(COL_W);
+  const [freeze, setFreeze] = useState(false);
+  const [sel, setSel] = useState<{ r: number; c: number } | null>(null);
   const box = useRef<HTMLDivElement>(null);
 
   const parsed = useMemo(() => (tooBig ? { rows: [], truncated: false, cols: 0 } : parseDelimited(text, delim)), [text, delim, tooBig]);
@@ -39,13 +47,17 @@ export const CsvView: React.FC<{ text: string; name: string; onClose: () => void
     setVh(el.clientHeight);
     return () => ro.disconnect();
   }, []);
+  useEffect(() => { setSel(null); }, [text, delim, hasHeader, query, col, sort]);
   useEffect(() => { setSort(null); setCol(null); box.current?.scrollTo({ top: 0 }); }, [delim, hasHeader]);
   useEffect(() => { box.current?.scrollTo({ top: 0 }); setScrollTop(0); }, [query, sort, col]);
 
   if (tooBig) return <Notice msg={t('vwCsvTooBig')} onClose={onClose} />;
   const { start, end } = windowRange(scrollTop, vh, ROW_H, order.length);
-  const tpl = `${NUM_W}px repeat(${cols}, ${COL_W}px)`;
-  const width = NUM_W + cols * COL_W;
+  const tpl = `${NUM_W}px repeat(${cols}, ${colW}px)`;
+  const width = NUM_W + cols * colW;
+  const stick = (c: number): React.CSSProperties | undefined => (freeze && c === 0 ? { position: 'sticky', left: NUM_W, zIndex: 1, background: 'var(--color-nv-side, #18181b)' } : undefined);
+  const copy = async (text: string, okMsg: string) => announce((await copyViewerText(text)) ? okMsg : t('vtCopyFail'));
+  const selCol = sel ? sel.c : col;
   const cycle = (c: number) => setSort((s) => (!s || s.col !== c ? { col: c, dir: 'asc' } : s.dir === 'asc' ? { col: c, dir: 'desc' } : null));
 
   return (
@@ -60,6 +72,12 @@ export const CsvView: React.FC<{ text: string; name: string; onClose: () => void
           <select value={delim} onChange={(e) => setDelim(e.target.value as Delimiter)} className="h-7 rounded bg-nv-input px-1.5 text-[12px] text-zinc-200 outline-none">{DELIMITERS.map((d) => <option key={d} value={d}>{delimName(d)}</option>)}</select>
         </label>
         <label className="flex items-center gap-1.5 text-[12px] text-zinc-400"><input type="checkbox" checked={hasHeader} onChange={(e) => setHasHeader(e.target.checked)} />{t('vwHeaderRow')}</label>
+        <button className="icon-btn" onClick={() => setColW((w) => clampColW(w - COL_STEP))} disabled={colW <= MIN_COL_W} title={t('vtColNarrower')} aria-label={t('vtColNarrower')}><ChevronsRightLeft size={14} /></button>
+        <button className="icon-btn" onClick={() => setColW((w) => clampColW(w + COL_STEP))} disabled={colW >= MAX_COL_W} title={t('vtColWider')} aria-label={t('vtColWider')}><ChevronsLeftRight size={14} /></button>
+        <button className={`icon-btn ${freeze ? 'text-indigo-300' : ''}`} onClick={() => setFreeze((f) => !f)} aria-pressed={freeze} title={t('vtFreezeCol')} aria-label={t('vtFreezeCol')}><PanelLeft size={14} /></button>
+        <button className="icon-btn" onClick={() => sel && void copy(body[order[sel.r]]?.[sel.c] ?? '', t('vtCopied'))} disabled={!sel} title={t('vtCopyCell')} aria-label={t('vtCopyCell')}><Copy size={14} /></button>
+        <button className="icon-btn" onClick={() => selCol !== null && selCol < cols && void copy(columnText(body, order, selCol), t('vtCopied'))} disabled={selCol === null || selCol >= cols} title={t('vtCopyCol')} aria-label={t('vtCopyCol')}><Columns3 size={14} /></button>
+        <button className="icon-btn" onClick={() => void copy(rowsToDelimited(order.map((r) => body[r]), header ? names : null, delim), t('vtCopiedRows').replace('{n}', String(order.length)))} disabled={!order.length} title={t('vtCopyRows')} aria-label={t('vtCopyRows')}><Rows3 size={14} /></button>
         <span className="ms-auto text-[11px] text-zinc-500" aria-live="polite">{t('vwRowsOf').replace('{n}', String(order.length)).replace('{m}', String(body.length))}{parsed.truncated ? ` · ${t('vwCsvTruncated')}` : ''}</span>
         <span className="text-[11px] text-zinc-500">{t('vwReadOnly')}</span>
         <button className="icon-btn" onClick={onClose} title={t('vwBackToText')} aria-label={t('vwBackToText')}><FileText size={14} /></button>
@@ -70,7 +88,7 @@ export const CsvView: React.FC<{ text: string; name: string; onClose: () => void
             <div role="row" className="sticky top-0 z-10 grid bg-nv-side border-b border-nv-border" style={{ gridTemplateColumns: tpl, height: ROW_H }}>
               <div role="columnheader" className="px-2 flex items-center text-[11px] text-zinc-500">#</div>
               {names.map((n, i) => (
-                <div key={i} role="columnheader" aria-sort={sort?.col === i ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'} className="min-w-0">
+                <div key={i} role="columnheader" style={stick(i)} aria-sort={sort?.col === i ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'} className="min-w-0">
                   <button type="button" onClick={() => cycle(i)} title={`${n} — ${t('vwSort')}`} className="w-full h-full px-2 flex items-center gap-1 text-left font-semibold text-zinc-300 hover:bg-white/5 min-w-0">
                     <span className="truncate">{n}</span>
                     {sort?.col === i && (sort.dir === 'asc' ? <ArrowUp size={11} className="shrink-0" /> : <ArrowDown size={11} className="shrink-0" />)}
@@ -81,8 +99,8 @@ export const CsvView: React.FC<{ text: string; name: string; onClose: () => void
             <div style={{ height: order.length * ROW_H, position: 'relative' }}>
               {order.slice(start, end).map((r, k) => (
                 <div key={r} role="row" aria-rowindex={start + k + 2} className="grid absolute left-0 right-0 hover:bg-white/5 border-b border-nv-border/40 font-mono text-[11.5px]" style={{ gridTemplateColumns: tpl, height: ROW_H, top: (start + k) * ROW_H }}>
-                  <div role="rowheader" className="px-2 flex items-center text-zinc-600">{r + 1}</div>
-                  {Array.from({ length: cols }, (_, c) => <div key={c} role="gridcell" title={body[r][c] ?? ''} className="px-2 flex items-center text-zinc-200 min-w-0"><span className="truncate">{body[r][c] ?? ''}</span></div>)}
+                  <div role="rowheader" className="px-2 flex items-center text-zinc-600" style={freeze ? { position: 'sticky', left: 0, zIndex: 1, background: 'var(--color-nv-side, #18181b)' } : undefined}>{r + 1}</div>
+                  {Array.from({ length: cols }, (_, c) => <div key={c} role="gridcell" aria-selected={sel?.r === start + k && sel.c === c} style={stick(c)} onClick={() => setSel({ r: start + k, c })} title={body[r][c] ?? ''} className={`px-2 flex items-center text-zinc-200 min-w-0 ${sel?.r === start + k && sel.c === c ? 'bg-indigo-500/20' : ''}`}><span className="truncate">{body[r][c] ?? ''}</span></div>)}
                 </div>
               ))}
             </div>

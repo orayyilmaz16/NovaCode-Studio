@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **203** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **204** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -133,7 +133,7 @@
 		{
 			"id": "t-data-viewers",
 			"type": "text",
-			"text": "## data-viewers (1 test)\n\n[[data-viewers]]\n\n`viewers`",
+			"text": "## data-viewers (2 test)\n\n[[data-viewers]]\n\n`viewers` · `viewer-tools`",
 			"x": 520,
 			"y": 1600,
 			"width": 440,

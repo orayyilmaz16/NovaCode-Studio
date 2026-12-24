@@ -1,11 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, Copy, Eraser, FastForward, FileDown, Play, RotateCcw, Square, Trash2 } from 'lucide-react';
+import DOMPurify from 'dompurify';
+import { ArrowDown, ArrowUp, Copy, Eraser, FastForward, FileCode, FileDown, FileText, Play, Save, RotateCcw, Square, Trash2 } from 'lucide-react';
 import { Markdown } from './Markdown';
 import { addFlushHandler } from '../services/editorBridge';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextNotebook';
 import '../i18n/uiTextDataTools';
 import '../i18n/uiTextViewers';
+import '../i18n/uiTextViewTools';
+import { cellOutputsText, notebookToHtml, notebookToMarkdown } from '../services/viewerTools';
 import {
   parseNotebook, serializeNotebook, sourceOf, notebookToPython, formatDuration, setSource, insertCell, deleteCell, moveCell, setCellType, setOutputs, clearOutputs, clearCellOutputs, duplicateCell, shownOutputs,
   type Notebook, type NbOutput,
@@ -97,6 +100,20 @@ export const NotebookView: React.FC<Props> = ({ initial, onChange, name = '' }) 
     const r = await api.exportPy(name || 'defter', notebookToPython(cur, name));
     setMsg(r.ok ? t('vwNbExported') : r.error === 'cancelled' ? '' : t('vwNbExportFail'));
   };
+  // Markdown / HTML / hücre çıktısı: metin renderer'da üretilir, kayıt yolu yalnız ana sürecin kayıt diyaloğundan gelir. HTML tüm metni kaçışlar ve ayrıca dompurify'dan geçer.
+  const exportDoc = async (kind: 'md' | 'html' | 'txt', cellIdx?: number) => {
+    const cur = nbRef.current;
+    if (!api?.exportDoc || !cur) return;
+    let text = '';
+    if (kind === 'md') text = notebookToMarkdown(cur, name);
+    else if (kind === 'html') {
+      const body = DOMPurify.sanitize(notebookToHtml(cur, name), { USE_PROFILES: { html: true }, FORBID_TAGS: ['style', 'script', 'form', 'iframe', 'object', 'embed'], ALLOWED_URI_REGEXP: /^data:image\/(?:png|jpeg);base64,/i });
+      text = `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><title>${(name || 'notebook').replace(/[<>&"]/g, '')}</title><style>body{font:14px/1.5 sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem}pre{white-space:pre-wrap;background:#f4f4f5;padding:.5rem;border-radius:4px}.out{background:#fff;border-left:3px solid #a1a1aa}.err{color:#b91c1c}img{max-width:100%}</style></head><body>${body}</body></html>`;
+    } else text = cellOutputsText(cur, cellIdx ?? -1);
+    if (!text.trim()) return;
+    const r = await api.exportDoc(name ? (kind === 'txt' ? `${name}-${(cellIdx ?? 0) + 1}` : name) : 'defter', text, kind);
+    setMsg(r.ok ? t('vtNbDocSaved') : r.error === 'cancelled' ? '' : t('vtNbDocFail'));
+  };
   const runAll = async (from = 0) => {
     stopRef.current = false;
     for (let i = from; i < (nbRef.current?.cells.length ?? 0); i++) {
@@ -114,6 +131,8 @@ export const NotebookView: React.FC<Props> = ({ initial, onChange, name = '' }) 
         <button className="icon-btn" onClick={() => { void api?.restart(); setMsg(''); }} title={t('nbRestart')} aria-label={t('nbRestart')}><RotateCcw size={13} /></button>
         <button className="text-zinc-400 hover:text-zinc-100 px-1" onClick={() => commit(clearOutputs(nb))}>{t('nbClearOutputs')}</button>
         <button className="icon-btn" onClick={() => void exportPy()} title={t('vwNbExportPy')} aria-label={t('vwNbExportPy')}><FileDown size={14} /></button>
+        <button className="icon-btn" onClick={() => void exportDoc('md')} title={t('vtNbExportMd')} aria-label={t('vtNbExportMd')}><FileText size={14} /></button>
+        <button className="icon-btn" onClick={() => void exportDoc('html')} title={t('vtNbExportHtml')} aria-label={t('vtNbExportHtml')}><FileCode size={14} /></button>
         <span className="text-[11px] text-zinc-500 truncate" title={t('nbOnlyPython')}>{t('nbOnlyPython')}</span>
       </div>
       {msg && <div className="mb-2 p-2 rounded border border-amber-500/40 bg-amber-500/10 text-amber-200">{msg}</div>}
@@ -158,6 +177,7 @@ export const NotebookView: React.FC<Props> = ({ initial, onChange, name = '' }) 
               <div className="shrink-0 flex flex-col gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100">
                 {isCode && <button className="icon-btn" onClick={() => void runCell(i)} title={t('nbRun')} aria-label={t('nbRun')}><Play size={13} /></button>}
                 {isCode && <button className="icon-btn" onClick={() => void runAll(i)} title={t('dtNbRunBelow')} aria-label={t('dtNbRunBelow')}><FastForward size={13} /></button>}
+                {isCode && <button className="icon-btn" onClick={() => void exportDoc('txt', i)} disabled={!shown.some((o) => o.kind === 'text')} title={t('vtNbSaveOutput')} aria-label={t('vtNbSaveOutput')}><Save size={13} /></button>}
                 {isCode && <button className="icon-btn" onClick={() => commit(clearCellOutputs(nb, i))} disabled={!(c.outputs?.length)} title={t('dtNbClearCell')} aria-label={t('dtNbClearCell')}><Eraser size={13} /></button>}
                 <button className="icon-btn" onClick={() => { setEditing(new Set()); commit(duplicateCell(nb, i)); }} title={t('dtNbDuplicate')} aria-label={t('dtNbDuplicate')}><Copy size={13} /></button>
                 <button className="icon-btn" onClick={() => commit(moveCell(nb, i, -1))} title={t('nbMoveUp')} aria-label={t('nbMoveUp')}><ArrowUp size={13} /></button>

@@ -111,6 +111,7 @@ Komut paletinden **Dev Container yapılandırması oluştur** (ya da genişleteb
 
 ## Görüntüleyiciler ve uzak dosyalar
 - **CSV/TSV, JSON, görsel:** CSV/JSON/SVG dosyasında araç çubuğundaki tablo düğmesi salt okunur görüntüleyiciyi açar (CSV ızgarası: sıralama, süzme; JSON ağacı: arama, `$.a.b[0]` yol kopyalama). png, jpg, gif, webp görselleri doğrudan açılır (yakınlaştırma, boyut bilgisi, şeffaflık zemini). Büyük dosyalar sınırı aşarsa metin düzenleyicide açılır.
+- **Görüntüleyici araçları:** CSV'de sütun genişliği, ilk sütunu sabitleme ve hücre/sütun/görünen satırları kopyalama; JSON'da değer kopyalama (`V`) ve JSONPath süzme (örn. `$.liste[*].ad`); görselde sürükleyerek kaydırma, renk seçici (HEX panoya) ve EXIF özeti (konum varsa uyarı, varsayılan gizli; her şey yerelde okunur); defterde Markdown/HTML dışa aktarma ve hücre çıktısını ayrı kaydetme.
 - **SFTP aktarma:** Uzak menüsünden "SFTP aktarımları" ya da Gezgin'de uzak dosyaya sağ tık: indir / buraya yükle. İlerleme çubuğu ve iptal vardır; yerel yolu yalnız sistem penceresi seçer.
 - **Otomatik yeniden bağlanma:** SSH kopunca beklemeyle yeniden denenir. Parola saklanmaz; ajan dışında sorulur. Sunucu parmak izi değiştiyse otomatik bağlanılmaz.
 - **SQLite:** tablolarda sayfalama, sütun sıralama, şema görünümü, CSV ayırıcı seçimi, JSON olarak kopyala. **Defter:** .py olarak dışa aktar, hücre süresi. **Ortak düzenleme:** katılımcıya git/takip et; takma ad ve renk yalnız bu cihazda.

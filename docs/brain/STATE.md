@@ -74,7 +74,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 519 |
-| `electron-preload.cjs` | 475 |
+| `electron-preload.cjs` | 477 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -94,7 +94,7 @@
 | `electron/dev/debug.cjs` | 250 |
 | `electron/dev/http-client.cjs` | 93 |
 | `electron/dev/lsp.cjs` | 301 |
-| `electron/dev/notebook-kernel.cjs` | 196 |
+| `electron/dev/notebook-kernel.cjs` | 212 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-extras.cjs` | 48 |
 | `electron/git/git-hunks.cjs` | 121 |
@@ -134,7 +134,7 @@
 | `electron/workspace/search-rules.cjs` | 7 |
 | `electron/workspace/search.cjs` | 410 |
 | `electron/workspace/snippets.cjs` | 106 |
-| `electron/workspace/sqlite.cjs` | 213 |
+| `electron/workspace/sqlite.cjs` | 220 |
 | `electron/workspace/templates.cjs` | 165 |
 | `electron/workspace/textbuffer.cjs` | 309 |
 | `electron/workspace/wsl.cjs` | 26 |
@@ -145,7 +145,7 @@
 |---|---|
 | `src/App.tsx` | 2029 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 930 |
+| `src/types.ts` | 932 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -181,7 +181,7 @@
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
-| `src/components/CsvView.tsx` | 101 |
+| `src/components/CsvView.tsx` | 119 |
 | `src/components/CustomizationsWindow.tsx` | 294 |
 | `src/components/DataViewer.tsx` | 13 |
 | `src/components/DbView.tsx` | 207 |
@@ -205,8 +205,8 @@
 | `src/components/GithubProfileWindow.tsx` | 94 |
 | `src/components/HelpLayer.tsx` | 42 |
 | `src/components/HoverTip.tsx` | 49 |
-| `src/components/ImageView.tsx` | 85 |
-| `src/components/JsonTreeView.tsx` | 102 |
+| `src/components/ImageView.tsx` | 141 |
+| `src/components/JsonTreeView.tsx` | 128 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 211 |
 | `src/components/LayoutMenu.tsx` | 168 |
@@ -229,7 +229,7 @@
 | `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
 | `src/components/NewProjectDialog.tsx` | 93 |
-| `src/components/NotebookView.tsx` | 178 |
+| `src/components/NotebookView.tsx` | 198 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
 | `src/components/PortsPanel.tsx` | 152 |
@@ -452,13 +452,15 @@
 | `src/services/useWindowLayout.ts` | 39 |
 | `src/services/useWorkspaceOpen.ts` | 154 |
 | `src/services/userSnippets.ts` | 57 |
+| `src/services/viewerClipboard.ts` | 10 |
 | `src/services/viewerKind.ts` | 14 |
+| `src/services/viewerTools.ts` | 242 |
 | `src/services/whatsNew.ts` | 84 |
 
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 996 |
+| `src/i18n/uiText.ts` | 997 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -492,6 +494,7 @@
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 84 |
 | `src/i18n/uiTextTheme.ts` | 1478 |
+| `src/i18n/uiTextViewTools.ts` | 116 |
 | `src/i18n/uiTextViewers.ts` | 191 |
 | `src/i18n/uiTextWorkflow.ts` | 42 |
 
@@ -763,6 +766,7 @@
 | `scripts/tests/update.test.cjs` | 291 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 497 |
+| `scripts/tests/viewer-tools.test.cjs` | 145 |
 | `scripts/tests/viewers.test.cjs` | 175 |
 | `scripts/tests/virtual-tree.test.cjs` | 19 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
@@ -797,7 +801,7 @@
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
 | mcp | `mcp:answer`, `mcp:approve`, `mcp:cancel`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:marketList`, `mcp:marketResolve`, `mcp:openTokenPage`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:test`, `mcp:trust` |
 | mcphost | `mcphost:enable`, `mcphost:rotate`, `mcphost:status`, `mcphost:writes` |
-| nb | `nb:exportPy`, `nb:restart`, `nb:run`, `nb:status`, `nb:stop` |
+| nb | `nb:exportDoc`, `nb:exportPy`, `nb:restart`, `nb:run`, `nb:status`, `nb:stop` |
 | ports | `ports:kill`, `ports:list` |
 | preview | `preview:drop`, `preview:put` |
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:saveText`, `pty:start`, `pty:stop`, `pty:write` |
@@ -812,7 +816,7 @@
 | trust | `trust:grant`, `trust:list`, `trust:restrict`, `trust:revoke`, `trust:status` |
 | ui | `ui:setTheme` |
 | update | `update:check`, `update:download`, `update:install`, `update:releases`, `update:runtime-latest`, `update:state` |
-| viewer | `viewer:copyPath` |
+| viewer | `viewer:copyPath`, `viewer:copyText` |
 | win | `win:close`, `win:is-maximized`, `win:minimize`, `win:toggle-maximize` |
 | workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:recent-forget`, `workspace:wsl-distros` |
 
@@ -1077,6 +1081,7 @@
 | [[ai-sohbet-arama-sablon]] | `docs/brain/details/ai-sohbet-arama-sablon.md` | Sohbette arama (Ctrl+F), parametreli şablon, iletiden şablon ve şablonu .nova/commands'a yazma ayrıntıları |
 | [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |
 | [[eklenti-api-tasarimi]] | `docs/brain/details/eklenti-api-tasarimi.md` | Kod çalıştıran yerel eklenti API'sinin güvenli tasarımı ve uygulaması (23.12.2026): tehdit modeli, KVKK, izin modeli, yalıtım ortamı (nova-ext: + sandbox iframe + Worker), sınırlar, kapatma anahtarı (varsayılan kapalı); gerçek Electron doğrulaması e2e-live extsandbox |
+| [[eklenti-imza-magaza-tasarimi]] | `docs/brain/details/eklenti-imza-magaza-tasarimi.md` | Eklenti imzası ve mağaza doğrulaması için güvenlik tasarım notu (24.12.2026, YALNIZ TASARIM, kod yok): tehdit modeli, imza biçimi, anahtar yönetimi, iptal, kurucu kararı gereken noktalar |
 | [[elle-test-rehberi]] | `docs/brain/details/elle-test-rehberi.md` | Otomatik testin göremediği şeyler için adım adım elle deneme rehberi (gerçek pencere, gerçek SSH, Release); her madde "ne görmeliyim" ile biter |
 | [[explorer-gecmis]] | `docs/brain/details/explorer-gecmis.md` | Gezgin geçmiş bölümleri (17.11–22.12.2026): denetim düzeltmeleri, Akıllı Gezgin, dosya işlemleri kancaları, Kopyala/Kes/Yapıştır, Geri al |
 | [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |

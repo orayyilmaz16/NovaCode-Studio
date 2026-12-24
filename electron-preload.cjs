@@ -126,7 +126,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   viewer: {
     // JSON ağaç görüntüleyici: $.a.b[0] yolunu ana süreçten panoya yazar (yalnız sıkı biçimli yol kabul edilir)
-    copyPath: (p) => ipcRenderer.invoke('viewer:copyPath', String(p))
+    copyPath: (p) => ipcRenderer.invoke('viewer:copyPath', String(p)),
+    copyText: (text) => ipcRenderer.invoke('viewer:copyText', String(text))
   },
   notebook: {
     run: (code) => ipcRenderer.invoke('nb:run', String(code)),
@@ -134,7 +135,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     stop: () => ipcRenderer.invoke('nb:stop'),
     status: () => ipcRenderer.invoke('nb:status'),
     // Python betiği olarak dışa aktar: kayıt yolu ana sürecin kayıt diyaloğundan gelir
-    exportPy: (name, text) => ipcRenderer.invoke('nb:exportPy', String(name), String(text))
+    exportPy: (name, text) => ipcRenderer.invoke('nb:exportPy', String(name), String(text)),
+    exportDoc: (name, text, ext) => ipcRenderer.invoke('nb:exportDoc', String(name), String(text), String(ext))
   },
   templates: {
     list: () => ipcRenderer.invoke('tpl:list'),

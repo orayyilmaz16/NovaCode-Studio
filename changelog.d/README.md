@@ -23,6 +23,10 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-055217-gorsel-renk-exif-96b5|feat · Görsel görüntüleyici]] → [[data-viewers]] · [[explorer]] · [[agent-board]]
+- [[20261224-055217-defter-md-html-0ead|feat · Defter]] → [[notebook]]
+- [[20261224-055216-json-deger-jsonpath-08a0|feat · JSON görüntüleyici]] → [[data-viewers]]
+- [[20261224-055215-csv-kopya-genislik-8bbb|feat · CSV görüntüleyici]] → [[data-viewers]] · [[agent-board]] · [[notebook]]
 - [[20261223-192933-git-head-karsilastir-8096|feat · Git HEAD ile karşılaştır]] → [[explorer]] · [[git-github]] · [[versioning]]
 - [[20261223-192932-git-gecmis-sayfalama-abad|feat · Geçmişte daha fazla commit]] → [[source-control]] · [[merge-conflicts]] · [[git-github]]
 - [[20261223-192931-git-satir-sahneleme-5c34|feat · Satır satır sahneleme]] → [[source-control]] · [[testing]] · [[git-github]]

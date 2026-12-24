@@ -605,7 +605,7 @@ export interface ElectronBridge {
     exportCsv: (file: string, sql: string, mode: 'file' | 'clipboard', delim?: ',' | ';' | '\t' | '|', fmt?: 'json') => Promise<{ ok: true; rows: number; truncated: boolean } | { ok: false; error: string }>;
   };
   /** Görüntüleyici yardımcıları: JSON yolu panoya (ana süreç; yalnız $.a.b[0] biçimi). */
-  viewer?: { copyPath: (path: string) => Promise<{ success: boolean }> };
+  viewer?: { copyPath: (path: string) => Promise<{ success: boolean }>; copyText: (text: string) => Promise<{ success: boolean }> };
   /** Notebook çekirdeği (Python): yalnız güvenilen klasörde, kullanıcı tıklayınca çalışır; durum hücreler arasında kalır. */
   notebook?: {
     run: (code: string) => Promise<{ ok: true; outputs: unknown[]; count: number } | { ok: false; error: string }>;
@@ -613,6 +613,8 @@ export interface ElectronBridge {
     stop: () => Promise<{ ok: boolean }>;
     status: () => Promise<{ running: boolean }>;
     exportPy: (name: string, text: string) => Promise<{ ok: boolean; error?: string }>;
+    /** Markdown/HTML/metin olarak kaydet (kayıt yolu ana sürecin diyaloğundan). */
+    exportDoc: (name: string, text: string, ext: 'md' | 'html' | 'txt') => Promise<{ ok: boolean; error?: string }>;
   };
   /** Başlangıç şablonları: üst klasörü işletim sistemi diyaloğu seçtirir, yeni proje klasörü oluşturup açar (üzerine yazmaz). */
   templates?: {

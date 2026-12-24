@@ -3,8 +3,8 @@ action: data-viewers
 purpose: CSV/TSV ızgara, JSON ağaç ve görsel görüntüleyici (salt okunur); metin dosyasında araç çubuğundan geçiş, ikili görselde doğrudan açılış
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, explorer, sqlite-viewer, notebook, i18n, performance]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
-watches: [src/components/CsvView.tsx, src/components/JsonTreeView.tsx, src/components/ImageView.tsx, src/components/DataViewer.tsx, src/services/csvGrid.ts, src/services/jsonTree.ts, src/services/imageInfo.ts, src/services/viewerKind.ts, src/i18n/uiTextViewers.ts]
-enforcedBy: [scripts/tests/viewers.test.cjs]
+watches: [src/components/CsvView.tsx, src/components/JsonTreeView.tsx, src/components/ImageView.tsx, src/components/DataViewer.tsx, src/services/csvGrid.ts, src/services/jsonTree.ts, src/services/imageInfo.ts, src/services/viewerKind.ts, src/i18n/uiTextViewers.ts, src/services/viewerTools.ts, src/services/viewerClipboard.ts, src/i18n/uiTextViewTools.ts]
+enforcedBy: [scripts/tests/viewers.test.cjs, scripts/tests/viewer-tools.test.cjs]
 triggers: ["csv", "tsv", "ızgara", "json ağacı", "görsel görüntüleyici", "resim", "png", "svg", "görüntüleyici"]
 type: aksiyon
 ---
@@ -29,15 +29,25 @@ Yakınlaştırma (−/+ basamaklı 10%-800%, Ctrl+tekerlek, %100, pencereye sı�
 ## Doğrulama
 `scripts/tests/viewers.test.cjs` (ayrıştırma/sıralama/süzme/pencere, JSON yol/arama/sınır, görsel yardımcıları, viewerKind, bileşen SSR rolleri, 8 dil). Gerçek Electron'da elle denenmedi (aşağıdaki Durum notuna bak).
 
+## Araçlar, dördüncü tur (24.12.2026)
+Saf mantık `viewerTools.ts`, pano `viewerClipboard.ts`, metinler `uiTextViewTools.ts` (8 dil). Hepsi yerel ve salt okunur; yeni veri, sunucu ya da bağımlılık yok.
+- **CSV:** sütun genişliği −/+ (80-480 px, 24 px adım), ilk sütunu sabitle (başlık satırı zaten üstte sabit), hücre seç (tıkla) + hücre/sütun/görünen satırları CSV kopyala (süzme ve sıralama sonrası görünen sıra, başlık dahil, RFC 4180 tırnaklama). Dosyaya yazma yok: yalnız pano.
+- **JSON:** değer kopyala (satır düğmesi ya da `V`; nesne/dizi girintili JSON), **JSONPath süz** (alt küme: `$.a.b[0]`, `[*]`, `.*`, `..anahtar`, `[-1]`, `['a b']`, `[?(@.x<5)]` ile `== != < > <= >=` ve varlık). Sınır: 500 karakter ifade, 1000 sonuç, 300.000 düğüm; yalnız kendi özellikleri okunur (`__proto__`/`constructor` sonuç vermez). Sonuç listesi yol + değer + kopyala.
+- **Görsel:** sürükleyerek kaydırma (taşan görselde), **renk seçici** (1 piksel tuval, HEX büyük harf, panoya), **EXIF özeti** (yalnız JPEG; `data:` URL'in ilk ~75 KB'ı çözülür, bellek dışına çıkmaz; cihaz, tarih, pozlama/diyafram/ISO, odak). **GPS varsa uyarı gösterilir ve koordinat varsayılan gizlidir** (düğmeyle açılır).
+- **Defter:** Markdown (`.md`) ve HTML (`.html`) dışa aktarma, hücre metin çıktısını ayrı `.txt` kaydetme. HTML: bütün metin kaçışlanır (html/javascript çıktıları yazılmaz, yalnız text/plain), ardından `dompurify` ve dosya içi CSP (`default-src 'none'`). Kayıt yolu yalnız ana sürecin kayıt diyaloğundan gelir.
+- **IPC:** `viewer:copyText` (gönderen + `string` + boş değil + ≤ 2 MB doğrulaması) ve `nb:exportDoc` (uzantı beyaz liste `md/html/txt`, ≤ 8 MB, kayıt diyaloğu). `ipc-input-report` imzasına uyar.
+- **Yapılmayanlar (kalan iş, bkz. Durum notu):** JSON 64 MB akışlı okuma, görsel yan yana karşılaştırma, SQLite sütun süzme, CSV dosyaya aktarma.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[explorer]] · [[sqlite-viewer]] · [[notebook]] · [[i18n]] · [[performance]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `viewers.test.cjs`
-- **İzlediği kod:** `src/components/CsvView.tsx`, `src/components/JsonTreeView.tsx`, `src/components/ImageView.tsx`, `src/components/DataViewer.tsx`, `src/services/csvGrid.ts`, `src/services/jsonTree.ts`, `src/services/imageInfo.ts`, `src/services/viewerKind.ts`, `src/i18n/uiTextViewers.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[notebook]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[i18n]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
+- **Denetleyen testler:** `viewers.test.cjs`, `viewer-tools.test.cjs`
+- **İzlediği kod:** `src/components/CsvView.tsx`, `src/components/JsonTreeView.tsx`, `src/components/ImageView.tsx`, `src/components/DataViewer.tsx`, `src/services/csvGrid.ts`, `src/services/jsonTree.ts`, `src/services/imageInfo.ts`, `src/services/viewerKind.ts`, `src/i18n/uiTextViewers.ts`, `src/services/viewerTools.ts`, `src/services/viewerClipboard.ts`, `src/i18n/uiTextViewTools.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[i18n]] (kod ×2) · [[notebook]] (test ×1) · [[sqlite-viewer]] (test ×1)
+- **Açık işler:** [[20261224-055221-goruntuleyici-araclari-4-e32c|24.12.2026 · goruntuleyici-araclari-4]]: JSON 64 MB akışlı okuma, görsel yan yana karşılaştırma, SQLite sütun süzme, CSV dosyaya a…
+- **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Görüntüleyici araçları CSV kopyalama/sütun genişliği, JSON değer kopyalama + JSONPath, görsel renk seçici + EXIF (GPS gizli), defter Markdown/HTML dışa aktarma (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Görüntüleyici araçları: CSV kopyalama/sütu…]] · [[DECISIONS#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
 - **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

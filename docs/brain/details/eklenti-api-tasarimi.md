@@ -90,5 +90,6 @@ Ayarı kapat: tüm çerçeveler kalkar, protokol işleyicisi kaldırılır, `ext
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[extensions]]
+- **Kardeş notlar:** [[eklenti-imza-magaza-tasarimi]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
