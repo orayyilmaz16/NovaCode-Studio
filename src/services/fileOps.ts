@@ -57,7 +57,7 @@ interface DeleteDeps {
   api: { deleteItem: (p: string, o?: { permanent?: boolean }) => Promise<{ success?: boolean; error?: string; trashFailed?: boolean }> };
   file: Pick<FileItem, 'name'> & { path: string };
   openFiles: Array<{ id: string; path?: string }>;
-  confirm: (msg: string) => boolean;
+  confirm: (msg: string) => boolean | Promise<boolean>;
   addLog: Log;
   t: Tr;
   closeTabs: (ids: string[]) => void;
@@ -68,7 +68,7 @@ interface DeleteDeps {
 /** Önce çöp kutusu; taşınamazsa kullanıcı onaylarsa kalıcı silme. Başarısızsa sekme kapanmaz ve "Silindi" yazılmaz. @returns true: silindi. */
 export async function deleteOnDisk(d: DeleteDeps): Promise<boolean> {
   let res = await d.api.deleteItem(d.file.path);
-  if (!res?.success && res?.trashFailed && d.confirm(d.t('appDeletePermanentConfirm'))) {
+  if (!res?.success && res?.trashFailed && (await d.confirm(d.t('appDeletePermanentConfirm')))) {
     res = await d.api.deleteItem(d.file.path, { permanent: true });
   }
   if (!res?.success) {

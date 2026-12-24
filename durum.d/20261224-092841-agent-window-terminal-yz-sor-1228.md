@@ -1,0 +1,1 @@
+- 24.12.2026: Ajanlar penceresi terminalinde Hatayı yapay zekâya sor: ana terminaldeki TerminalAskDialog aynen, onaydan sonra Ajanlar sohbetine gider. Açık: gerçek Ajanlar penceresinde (ikinci Electron penceresi) uçtan uca denenmedi; kablolama ve mantık testlidir. zsh/macOS kabuğu bu makinede denenemedi. <!-- alan: terminal --> <!-- alan: terminal -->

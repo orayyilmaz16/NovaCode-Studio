@@ -1,14 +1,20 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GitHistory } from './GitHistory';
+import { GitHistoryFilter } from './GitHistoryFilter';
+import { GitStashPanel } from './GitStashPanel';
+import { GitBisectPanel } from './GitBisectPanel';
+import { GitFileHistory } from './GitFileHistory';
 import { GitCompare } from './GitCompare';
 import { CommitTemplateButton } from './CommitTemplateButton';
 import { useFileHistoryRequest, requestFileHistory, useHeadCompareRequest, clearHeadCompare } from '../services/fileHistoryBridge';
-import { useGitHistoryPages } from '../services/useGitHistoryPages';
+import { HISTORY_MAX, useGitHistoryPages } from '../services/useGitHistoryPages';
 import { AiCommitButton } from './AiCommitButton';
 import { GitPrimaryButton } from './GitPrimaryButton';
 import { isPrimaryBusy, primaryAction } from '../services/gitPrimaryAction';
 import { aiErrorKey } from '../services/aiCommitButton';
 import { ResizableBody } from './ResizableBody';
+import { useConfirm } from './ConfirmDialog';
+const ConflictResolver = lazy(() => import('./ConflictResolver').then((m) => ({ default: m.ConflictResolver })));
 import {
   GitBranch,
   GitCommit,
@@ -37,11 +43,13 @@ import {
   GitCompareArrows,
   X
 } from 'lucide-react';
-import type { FileItem, GitCommitFile, GitCommitInfo, GitFile, GitResult, GitStash, GitStatus, GithubRepoInfo } from '../types';
+import type { FileItem, GitCommitFile, GitCommitInfo, GitFile, GitLogFilter, GitResult, GitStash, GitStatus, GithubRepoInfo } from '../types';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 import '../i18n/uiTextGitExtras';
 import '../i18n/uiTextGitLocal';
+import '../i18n/uiTextGitConflict';
+import '../i18n/uiTextGitHist';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { useSettingValue } from '../services/SettingsContext';
 import { explainGit, splitPath } from '../services/gitExplain';
@@ -211,7 +219,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const [menu, setMenu] = useState<{ x: number; y: number; kind: 'more' | 'commit' } | null>(null);
   // Tüm bölümler açılır listedir; açık/kapalı durumu hatırlanır (yerel tercih)
   const [open, setOpen] = useState<Record<string, boolean>>(() => {
-    const base: Record<string, boolean> = { branch: true, commit: true, merge: true, staged: true, changes: true, stash: true, github: true, pr: false, publish: false, history: true };
+    const base: Record<string, boolean> = { branch: true, commit: true, merge: true, staged: true, changes: true, stash: true, github: true, pr: false, publish: false, history: true, bisect: false };
     try {
       const saved = JSON.parse(localStorage.getItem('nova.git.sections') || 'null');
       if (saved && typeof saved === 'object') return { ...base, ...saved };
@@ -234,10 +242,13 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const [histAll, setHistAll] = useState(() => { try { return localStorage.getItem('nova.git.histAll') !== '0'; } catch { return true; } });
   const setHistAllPersist = (v: boolean) => { setHistAll(v); try { localStorage.setItem('nova.git.histAll', v ? '1' : '0'); } catch { /* depolama kapalı */ } };
   const [commits, setCommits] = useState<GitCommitInfo[]>([]);
+  // Geçmiş süzgeci: dal/etiket + arama (ana süreçte doğrulanır); etkinken şeritler çizilmez (düz liste)
+  const [histFilter, setHistFilter] = useState<GitLogFilter>({});
+  const [filterError, setFilterError] = useState(false);
+  const logOpts = histFilter.ref || histFilter.query ? histFilter : undefined;
   const [stashes, setStashes] = useState<GitStash[]>([]);
-  // Stash önizlemesi: satıra tıklayınca stash'in dokunduğu dosyalar (salt okunur) listelenir
-  const [openStash, setOpenStash] = useState<number | null>(null);
-  const [stashFiles, setStashFiles] = useState<Record<number, Array<{ status: string; path: string }>>>({});
+  const { confirm, dialog } = useConfirm(); // tarayıcı onayı yerine ortak onay penceresi
+  const [resolverOpen, setResolverOpen] = useState(false); // çakışma çözücü
   // Dosya geçmişi: gezgin menüsünden gelen istek (göreli yol) → o dosyayı değiştiren commit'ler
   const histReq = useFileHistoryRequest();
   const [fileHist, setFileHist] = useState<{ path: string; commits: Array<{ hash: string; author: string; when: string; subject: string }> } | null>(null);
@@ -343,8 +354,10 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   useEffect(() => {
     if (!currentRepoPath || !isRepo || !api) return;
     let cancelled = false;
-    void api.gitLog(currentRepoPath, histAll ? 150 : 60, histAll).then((r) => {
-      if (!cancelled && r.success) setCommits(r.commits);
+    void api.gitLog(currentRepoPath, histAll ? 150 : 60, histAll, 0, logOpts).then((r) => {
+      if (cancelled) return;
+      setFilterError(!r.success);
+      if (r.success) setCommits(r.commits);
     });
     void api.gitStashList(currentRepoPath).then((r) => {
       if (!cancelled && r.success) setStashes(r.stashes);
@@ -352,15 +365,15 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     return () => {
       cancelled = true;
     };
-  }, [status, currentRepoPath, isRepo, api, histAll]);
+  }, [status, currentRepoPath, isRepo, api, histAll, histFilter]);
 
   // Geçmiş sayfalama (salt okunur): ilk sayfa yukarıdaki yoklamadan, eski sayfalar "Daha fazla yükle" ile gelir
   const histFirstSize = histAll ? 150 : 60;
   const fetchHistPage = useCallback(async (skip: number, limit: number) => {
-    const r = await api?.gitLog(currentRepoPath ?? '', limit, histAll, skip);
+    const r = await api?.gitLog(currentRepoPath ?? '', limit, histAll, skip, logOpts);
     return r?.success ? r.commits : null;
-  }, [api, currentRepoPath, histAll]);
-  const pages = useGitHistoryPages({ repo: currentRepoPath, all: histAll, first: commits, firstSize: histFirstSize, fetchPage: fetchHistPage });
+  }, [api, currentRepoPath, histAll, histFilter]);
+  const pages = useGitHistoryPages({ repo: currentRepoPath, all: histAll, first: commits, firstSize: histFirstSize, fetchPage: fetchHistPage, filterKey: `${histFilter.ref ?? ''}|${histFilter.query ?? ''}` });
   const allCommits = pages.commits;
 
   // Gezgin "Git HEAD ile karşılaştır": panel hazır (depo, fark açıcı atanmış) olunca tek sefer işlenir
@@ -413,14 +426,14 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   }
 
   // ---- Fark sekmesi ----
-  const openFileDiff = async (req: { path: string; orig?: string; staged?: boolean; ref?: string; base?: string; worktree?: boolean }, title: string) => {
+  const openFileDiff = async (req: { path: string; orig?: string; staged?: boolean; ref?: string; ref2?: string; base?: string; worktree?: boolean }, title: string) => {
     const res = await api.gitDiffFile(repo, req);
     if (!res.success) {
       say('err', explainGit(res));
       return;
     }
     const name = splitPath(req.path).name;
-    const idKey = req.worktree ? `work:${req.ref}` : req.base ? `compare:${req.base}...${req.ref}` : req.ref ? `commit:${req.ref}` : req.staged ? 'staged' : 'unstaged';
+    const idKey = req.ref2 ? `pair:${req.ref}..${req.ref2}` : req.worktree ? `work:${req.ref}` : req.base ? `compare:${req.base}...${req.ref}` : req.ref ? `commit:${req.ref}` : req.staged ? 'staged' : 'unstaged';
     onOpenDiff({
       id: `diff:${idKey}:${req.path}`,
       name: title,
@@ -462,7 +475,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       ok = await run('commit', () => api.gitCommit(repo, message), t('gitCommitDone'));
     } else {
       // Sahne boş: tüm değişiklikler sahnelenip commit edilir (onaylı; gizli dosyalar ana süreçte hariç tutulur)
-      if (!window.confirm(t('scmCommitAllConfirm').replace('{n}', String(unstaged.length)))) return;
+      if (!(await confirm(t('scmCommitAllConfirm').replace('{n}', String(unstaged.length))))) return;
       let skipped = 0;
       ok = await run('commit', async () => {
         const r = await api.gitCommitAll(repo, message);
@@ -483,7 +496,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     if (!ai?.commitMessage) return;
     if (aiBusyRef.current) { void ai.commitMessageCancel?.(); return; }
     if (staged.length === 0 && unstaged.length === 0) { say('err', t('scmAiNoChanges')); return; }
-    if (message.trim() && !window.confirm(t('scmAiOverwrite'))) return;
+    if (message.trim() && !(await confirm(t('scmAiOverwrite')))) return;
     const forRepo = repo;
     aiBusyRef.current = true;
     setAiBusy(true);
@@ -507,17 +520,17 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   };
 
   const doAmend = async () => {
-    if (!window.confirm(t('scmAmendConfirm'))) return;
+    if (!(await confirm(t('scmAmendConfirm'), { danger: true }))) return;
     if (await run('commit', () => api.gitAmend(repo, message), t('gitCommitDone'))) setMessage('');
   };
 
   const doUndoCommit = async () => {
-    if (!window.confirm(t('scmUndoConfirm'))) return;
+    if (!(await confirm(t('scmUndoConfirm'), { danger: true }))) return;
     await run('undo', () => api.gitUndoCommit(repo));
   };
 
   const doDiscard = async (list: GitFile[], all = false) => {
-    if (!window.confirm(all ? t('scmDiscardAllConfirm') : t('gitDiscardConfirm'))) return;
+    if (!(await confirm(all ? t('scmDiscardAllConfirm') : t('gitDiscardConfirm'), { danger: true }))) return;
     await run('discard', () => api.gitDiscard(repo, list.map((f) => ({ path: f.path, untracked: f.untracked }))));
   };
 
@@ -532,12 +545,12 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     if (!name) return;
     if (await run('tag', () => api.gitCreateTag(repo, name, ask.msg), t('gitDone'))) {
       setAsk(null);
-      if (hasRemote && window.confirm(t('scmTagPushAsk'))) await run('pushtag', () => api.gitPushTag(repo, name), t('gitDone'));
+      if (hasRemote && (await confirm(t('scmTagPushAsk')))) await run('pushtag', () => api.gitPushTag(repo, name), t('gitDone'));
     }
   };
 
   const doMergeAbort = async () => {
-    if (!window.confirm(t('scmMergeAbortConfirm'))) return;
+    if (!(await confirm(t('scmMergeAbortConfirm'), { danger: true }))) return;
     await run('merge', () => api.gitMergeAbort(repo));
   };
 
@@ -637,8 +650,16 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     const confirmText = kind === 'revert'
       ? t('scmRevertConfirm').replace('{s}', c.subject)
       : t('scmCherryConfirm').replace('{s}', c.subject).replace('{b}', status.branch || '');
-    if (!window.confirm(confirmText)) return;
-    await run(kind === 'revert' ? 'revert' : 'cherry', () => (kind === 'revert' ? api.gitRevert(repo, c.hash) : api.gitCherryPick(repo, c.hash)), t(kind === 'revert' ? 'scmRevertDone' : 'scmCherryDone'));
+    if (!(await confirm(confirmText))) return;
+    // Çakışmada işlem açık bırakılır ('conflict-open'): çakışma çözücü açılır, orada çözülüp sürdürülür ya da iptal edilir
+    let conflictOpen = false;
+    const call = async () => {
+      const r = await (kind === 'revert' ? api.gitRevert(repo, c.hash, { keepConflicts: true }) : api.gitCherryPick(repo, c.hash, { keepConflicts: true }));
+      if (r.stderr === 'conflict-open') conflictOpen = true;
+      return r;
+    };
+    await run(kind === 'revert' ? 'revert' : 'cherry', call, t(kind === 'revert' ? 'scmRevertDone' : 'scmCherryDone'));
+    if (conflictOpen) setResolverOpen(true);
   };
   const isBusy = !!busy;
   const tog = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }));
@@ -926,6 +947,9 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             </button>
           }
         >
+          <button type="button" className="btn-ghost w-full justify-center mb-1" title={t('gcfOpenTip')} disabled={isBusy} onClick={() => setResolverOpen(true)}>
+            <GitMerge size={13} aria-hidden />{t('gcfOpen')}
+          </button>
           {conflicts.map((f) => (
             <FileRow key={`c-${f.path}`} f={f} side="conflict" {...rowProps} />
           ))}
@@ -982,55 +1006,15 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
           : unstaged.map((f) => <FileRow key={`u-${f.path}`} f={f} side="unstaged" {...rowProps} />)}
       </Section>
 
-      {/* Stash */}
-      {stashes.length > 0 && (
-        <Section id="stash" title={t('scmStashes')} count={stashes.length} open={!!open.stash} onToggle={() => tog('stash')}>
-          {stashes.map((s) => (
-            <React.Fragment key={s.index}>
-            <div className="group flex items-center gap-1.5 ps-3 pe-2 h-[22px] rounded hover:bg-zinc-800/50 cursor-pointer" title={`${s.message} · ${s.when}`} role="button" aria-expanded={openStash === s.index}
-              onClick={() => {
-                const next = openStash === s.index ? null : s.index;
-                setOpenStash(next);
-                if (next !== null && !stashFiles[next]) void api.gitStashFiles(repo, next).then((r) => setStashFiles((m) => ({ ...m, [next]: r.success ? r.files ?? [] : [] })));
-              }}>
-              <Archive size={13} className="text-zinc-500 shrink-0" />
-              <span className="truncate flex-1 text-zinc-300">{s.message}</span>
-              <span className="hidden group-hover:flex items-center">
-                <button className={iconBtn} title={t('scmStashApply')} aria-label={t('scmStashApply')} disabled={isBusy} onClick={() => run('stash', () => api.gitStashApply(repo, s.index))}>
-                  <Plus size={12} />
-                </button>
-                <button className={iconBtn} title={t('scmStashPop')} aria-label={t('scmStashPop')} disabled={isBusy} onClick={() => run('stash', () => api.gitStashPop(repo, s.index))}>
-                  <DownloadCloud size={12} />
-                </button>
-                <button
-                  className={iconBtn}
-                  title={t('scmStashDrop')}
-                  aria-label={t('scmStashDrop')}
-                  disabled={isBusy}
-                  onClick={() => window.confirm(t('scmStashDropConfirm')) && void run('stash', () => api.gitStashDrop(repo, s.index))}
-                >
-                  <X size={12} />
-                </button>
-              </span>
-              <span className="text-[10px] text-zinc-500 shrink-0">{s.when}</span>
-            </div>
-            {openStash === s.index && (
-              <div className="ps-8 pe-2 pb-1">
-                {(stashFiles[s.index] ?? []).length === 0 ? (
-                  <div className="text-[11px] text-zinc-500 h-[20px] flex items-center">{stashFiles[s.index] ? t('scmStashEmpty') : t('scmLoading')}</div>
-                ) : (stashFiles[s.index] ?? []).map((f) => (
-                  <button key={f.path} type="button" className="flex w-full items-center gap-1.5 h-[20px] text-start text-[11.5px] text-zinc-400 hover:text-zinc-100"
-                    onClick={() => void openFileDiff({ path: f.path, ref: `stash@{${s.index}}` }, t('scmDiffCommit').replace('{n}', splitPath(f.path).name).replace('{h}', `stash@{${s.index}}`))}>
-                    <span className="w-3 shrink-0 font-mono text-zinc-500">{f.status}</span>
-                    <span className="truncate">{f.path}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-            </React.Fragment>
-          ))}
-        </Section>
-      )}
+      {/* Stash: oluştur / listele / fark / uygula / sil / yeniden adlandır */}
+      <Section id="stash" title={t('scmStashes')} count={stashes.length} open={!!open.stash} onToggle={() => tog('stash')}>
+        <GitStashPanel repo={repo} stashes={stashes} busy={isBusy} canStash={files.length > 0} run={run} say={say} openDiff={openFileDiff} />
+      </Section>
+
+      {/* Bisect rehberi: hatayı getiren commit'i ikili aramayla bulur */}
+      <Section title={t('ghxBisectTitle')} open={!!open.bisect} onToggle={() => tog('bisect')}>
+        <GitBisectPanel repo={repo} commits={allCommits} dirty={trackedDirty} headKey={status.branch ?? ''} onChanged={() => refreshRef.current()} say={say} />
+      </Section>
 
       {/* Dosya geçmişi (gezgin: sağ tık → Dosya geçmişini göster) */}
       {fileHist && (
@@ -1038,20 +1022,9 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
           actions={<button className={iconBtn} title={t('scmFileHistoryClose')} aria-label={t('scmFileHistoryClose')} onClick={(e) => { e.stopPropagation(); requestFileHistory(null); }}><X size={12} /></button>}>
           {fileHist.commits.length === 0 ? (
             <div className="ps-3 text-[11px] text-zinc-500 h-[22px] flex items-center">{t('scmFileHistoryNone')}</div>
-          ) : fileHist.commits.map((c) => (
-            <div key={c.hash} className="group flex w-full items-center rounded hover:bg-zinc-800/50">
-              <button type="button" title={`${c.hash} · ${c.author} · ${c.when}`} className="flex min-w-0 flex-1 items-center gap-1.5 ps-3 pe-1 h-[22px] text-start"
-                onClick={() => void openFileDiff({ path: fileHist.path, ref: c.hash }, t('scmDiffCommit').replace('{n}', splitPath(fileHist.path).name).replace('{h}', c.hash))}>
-                <span className="font-mono text-[10.5px] text-zinc-500 shrink-0">{c.hash}</span>
-                <span className="truncate flex-1 text-zinc-300">{c.subject}</span>
-                <span className="text-[10px] text-zinc-500 shrink-0">{c.when}</span>
-              </button>
-              <button type="button" className={`${iconBtn} shrink-0`} title={t('glCompareWork')} aria-label={`${t('glCompareWork')}: ${c.hash}`}
-                onClick={() => void openFileDiff({ path: fileHist.path, ref: c.hash, worktree: true }, t('glDiffVsWork').replace('{n}', splitPath(fileHist.path).name).replace('{h}', c.hash))}>
-                <GitCompareArrows size={12} />
-              </button>
-            </div>
-          ))}
+          ) : (
+            <GitFileHistory path={fileHist.path} commits={fileHist.commits} openDiff={(req, title) => void openFileDiff(req, title)} />
+          )}
         </Section>
       )}
 
@@ -1171,10 +1144,12 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             </button>
           ))}
         </div>
+        <GitHistoryFilter repo={repo} value={histFilter} onChange={setHistFilter} resultCount={logOpts ? allCommits.length : null} error={filterError} />
         {allCommits.length === 0 ? (
-          <div className="p-3 text-center text-zinc-500">{t('gitNoCommits')}</div>
+          <div className="p-3 text-center text-zinc-500">{logOpts ? '' : t('gitNoCommits')}</div>
         ) : (
           <GitHistory
+            flat={!!histFilter.query}
             commits={allCommits}
             currentBranch={status.branch}
             openCommit={openCommit}
@@ -1208,7 +1183,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             }}
           />
         )}
-        {allCommits.length > 0 && (pages.hasMore || pages.lastAdded !== null) && (
+        {allCommits.length > 0 && (pages.hasMore || pages.capped || pages.lastAdded !== null) && (
           <div className="flex items-center gap-2 px-1 pt-1.5">
             {pages.hasMore && (
               <button type="button" onClick={() => void pages.loadMore()} disabled={pages.loading} className="motion-press inline-flex items-center gap-1 h-[22px] px-2 rounded border border-zinc-700/80 text-[11px] text-zinc-300 hover:border-indigo-500 hover:text-indigo-200 disabled:opacity-50">
@@ -1217,7 +1192,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
               </button>
             )}
             <span aria-live="polite" className="text-[10.5px] text-zinc-500">
-              {pages.exhausted ? t('glMoreEnd') : pages.lastAdded ? t('glMoreLoaded').replace('{n}', String(pages.lastAdded)) : ''}
+              {pages.capped ? t('ghxCap').replace('{n}', String(HISTORY_MAX)) : pages.exhausted ? t('glMoreEnd') : pages.lastAdded ? t('glMoreLoaded').replace('{n}', String(pages.lastAdded)) : ''}
             </span>
           </div>
         )}
@@ -1225,6 +1200,12 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       </div>
 
       {menu && <PopupMenu x={menu.x} y={menu.y} items={menu.kind === 'more' ? moreItems : commitItems} onClose={() => setMenu(null)} />}
+      {resolverOpen && (
+        <Suspense fallback={null}>
+          <ConflictResolver repo={repo} onClose={() => setResolverOpen(false)} onChanged={() => refreshRef.current()} onOpenFile={(rel) => onOpenFile(absOf(rel))} />
+        </Suspense>
+      )}
+      {dialog}
     </div>
   );
 };

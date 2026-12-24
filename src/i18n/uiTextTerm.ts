@@ -77,6 +77,15 @@ export const TERM_TEXT = {
   tmFlipped: {
     tr: "Bölme yönü değişti: {dir}", en: "Split direction changed: {dir}", de: "Teilungsrichtung geändert: {dir}", ru: "Направление разделения изменено: {dir}", ar: "تغيّر اتجاه التقسيم: {dir}", es: "Dirección de la división cambiada: {dir}", fr: "Direction de la division modifiée : {dir}", az: "Bölmə istiqaməti dəyişdi: {dir}",
   },
+  oiUnsplit: {
+    tr: "Bölmeyi kaldır", en: "Remove split", de: "Teilung aufheben", ru: "Убрать разделение", ar: "إزالة التقسيم", es: "Quitar la división", fr: "Retirer la division", az: "Bölməni götür",
+  },
+  oiSplitOff: {
+    tr: "Bölme kaldırıldı: tek terminal görünüyor", en: "Split removed: a single terminal is shown", de: "Teilung aufgehoben: ein Terminal sichtbar", ru: "Разделение убрано: виден один терминал", ar: "أُزيل التقسيم: طرفية واحدة ظاهرة", es: "División quitada: se muestra un solo terminal", fr: "Division retirée : un seul terminal affiché", az: "Bölmə götürüldü: bir terminal görünür",
+  },
+  oiSplitMax: {
+    tr: "Bölmek için yer yok: en çok 12 terminal açılabilir", en: "Cannot split: at most 12 terminals can be open", de: "Teilen nicht möglich: höchstens 12 Terminals gleichzeitig", ru: "Нельзя разделить: открыто может быть не более 12 терминалов", ar: "لا يمكن التقسيم: الحد الأقصى 12 طرفية", es: "No se puede dividir: se admiten como máximo 12 terminales", fr: "Division impossible : 12 terminaux au maximum", az: "Bölmək olmur: ən çox 12 terminal açıq ola bilər",
+  },
 } satisfies Record<string, Dict>;
 
 export type TermTextKey = keyof typeof TERM_TEXT;

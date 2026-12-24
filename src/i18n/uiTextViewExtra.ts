@@ -1,0 +1,135 @@
+// Görüntüleyici ek metinleri (8 dil): büyük JSON akışlı okuma, SQLite sütun süzme, görsel yan yana karşılaştırma, "bu dosyada" rozeti, CSV dosyaya aktarma.
+import { registerTexts, type UiLang } from './uiText';
+
+type Dict = Record<UiLang, string>;
+
+export const VIEWEXTRA_TEXT = {
+  vxJsStream: {
+    tr: "Akışlı okuma: dosya diskten parça parça taranır, yalnız açtığın düğümler yüklenir. Salt okunur; diskteki sürüm gösterilir.",
+    en: "Streaming read: the file is scanned from disk in pieces and only the nodes you open are loaded. Read-only; the version on disk is shown.",
+    de: "Streaming-Lesen: Die Datei wird stückweise von der Festplatte gelesen, nur geöffnete Knoten werden geladen. Schreibgeschützt; es wird die Version auf der Festplatte angezeigt.",
+    ru: "Потоковое чтение: файл сканируется с диска по частям, загружаются только открытые узлы. Только чтение; показана версия на диске.",
+    ar: "قراءة متدفقة: يُفحص الملف من القرص على أجزاء ولا تُحمَّل إلا العقد التي تفتحها. للقراءة فقط؛ تُعرض النسخة المحفوظة على القرص.",
+    es: "Lectura en flujo: el archivo se analiza desde el disco por partes y solo se cargan los nodos que abres. Solo lectura; se muestra la versión del disco.",
+    fr: "Lecture en flux : le fichier est analysé par morceaux depuis le disque et seuls les nœuds ouverts sont chargés. Lecture seule ; la version du disque est affichée.",
+    az: "Axınla oxuma: fayl diskdən hissə-hissə taranır, yalnız açdığın düyünlər yüklənir. Yalnız oxumaq üçün; diskdəki versiya göstərilir.",
+  },
+  vxJsOpening: {
+    tr: "Dosya taranıyor…", en: "Scanning the file…", de: "Datei wird gescannt …", ru: "Сканирование файла…", ar: "جارٍ فحص الملف…", es: "Analizando el archivo…", fr: "Analyse du fichier…", az: "Fayl taranır…",
+  },
+  vxJsErrInvalid: {
+    tr: "Geçersiz JSON: dosya akışla okunamadı.", en: "Invalid JSON: the file could not be read as a stream.", de: "Ungültiges JSON: Die Datei konnte nicht als Stream gelesen werden.", ru: "Недопустимый JSON: файл не удалось прочитать потоком.", ar: "JSON غير صالح: تعذرت قراءة الملف كتدفق.", es: "JSON no válido: no se pudo leer el archivo en flujo.", fr: "JSON invalide : le fichier n'a pas pu être lu en flux.", az: "Yanlış JSON: fayl axınla oxuna bilmədi.",
+  },
+  vxJsErrTooLarge: {
+    tr: "Dosya 64 MB sınırını aşıyor; akışlı görüntüleyici açmaz. Metin görünümünde parça parça okuyabilirsin.", en: "The file exceeds the 64 MB limit, so the streaming viewer will not open it. You can read it piece by piece in the text view.", de: "Die Datei überschreitet das Limit von 64 MB; der Streaming-Viewer öffnet sie nicht. In der Textansicht kannst du sie stückweise lesen.", ru: "Файл превышает лимит 64 МБ, потоковый просмотр его не откроет. В текстовом режиме его можно читать по частям.", ar: "يتجاوز الملف حد 64 ميغابايت لذا لن يفتحه العارض المتدفق. يمكنك قراءته على أجزاء في عرض النص.", es: "El archivo supera el límite de 64 MB y el visor en flujo no lo abrirá. Puedes leerlo por partes en la vista de texto.", fr: "Le fichier dépasse la limite de 64 Mo ; la visionneuse en flux ne l'ouvrira pas. Tu peux le lire par morceaux dans la vue texte.", az: "Fayl 64 MB limitini aşır, axınla görüntüləyici onu açmır. Mətn görünüşündə hissə-hissə oxuya bilərsən.",
+  },
+  vxJsErrChanged: {
+    tr: "Dosya sen açtıktan sonra değişti. Yeniden aç.", en: "The file changed after you opened it. Reopen it.", de: "Die Datei wurde nach dem Öffnen geändert. Öffne sie erneut.", ru: "Файл изменился после открытия. Откройте его заново.", ar: "تغيّر الملف بعد أن فتحته. أعد فتحه.", es: "El archivo cambió después de abrirlo. Ábrelo de nuevo.", fr: "Le fichier a changé après son ouverture. Rouvre-le.", az: "Fayl açdıqdan sonra dəyişdi. Yenidən aç.",
+  },
+  vxJsErrOutside: {
+    tr: "Bu dosya çalışma klasörünün dışında; akışlı görüntülenemez.", en: "This file is outside the workspace folder and cannot be streamed.", de: "Diese Datei liegt außerhalb des Arbeitsordners und kann nicht gestreamt werden.", ru: "Этот файл находится вне рабочей папки, потоковый просмотр невозможен.", ar: "هذا الملف خارج مجلد العمل ولا يمكن عرضه متدفقًا.", es: "Este archivo está fuera de la carpeta de trabajo y no se puede leer en flujo.", fr: "Ce fichier est en dehors du dossier de travail et ne peut pas être lu en flux.", az: "Bu fayl iş qovluğundan kənardadır, axınla göstərilə bilməz.",
+  },
+  vxJsErrRead: {
+    tr: "Dosya okunamadı.", en: "The file could not be read.", de: "Die Datei konnte nicht gelesen werden.", ru: "Не удалось прочитать файл.", ar: "تعذرت قراءة الملف.", es: "No se pudo leer el archivo.", fr: "Le fichier n'a pas pu être lu.", az: "Fayl oxuna bilmədi.",
+  },
+  vxJsReopen: {
+    tr: "Yeniden aç", en: "Reopen", de: "Erneut öffnen", ru: "Открыть заново", ar: "إعادة الفتح", es: "Volver a abrir", fr: "Rouvrir", az: "Yenidən aç",
+  },
+  vxJsMore: {
+    tr: "Daha fazla yükle ({a} / {b})", en: "Load more ({a} / {b})", de: "Mehr laden ({a} / {b})", ru: "Загрузить ещё ({a} / {b})", ar: "تحميل المزيد ({a} / {b})", es: "Cargar más ({a} / {b})", fr: "Charger plus ({a} / {b})", az: "Daha çox yüklə ({a} / {b})",
+  },
+  vxJsLoading: {
+    tr: "Yükleniyor…", en: "Loading…", de: "Wird geladen …", ru: "Загрузка…", ar: "جارٍ التحميل…", es: "Cargando…", fr: "Chargement…", az: "Yüklənir…",
+  },
+  vxJsValueTooBig: {
+    tr: "Değer 2 MB'ı aşıyor; kopyalanamaz.", en: "The value exceeds 2 MB and cannot be copied.", de: "Der Wert überschreitet 2 MB und kann nicht kopiert werden.", ru: "Значение превышает 2 МБ, копирование невозможно.", ar: "تتجاوز القيمة 2 ميغابايت ولا يمكن نسخها.", es: "El valor supera 2 MB y no se puede copiar.", fr: "La valeur dépasse 2 Mo et ne peut pas être copiée.", az: "Dəyər 2 MB-dan böyükdür, kopyalana bilməz.",
+  },
+  vxJsInfo: {
+    tr: "{s} · {n} üst düzey öğe", en: "{s} · {n} top-level items", de: "{s} · {n} Elemente auf oberster Ebene", ru: "{s} · элементов верхнего уровня: {n}", ar: "{s} · {n} عنصرًا في المستوى الأعلى", es: "{s} · {n} elementos de nivel superior", fr: "{s} · {n} éléments de premier niveau", az: "{s} · {n} üst səviyyə element",
+  },
+  vxDbFilterCol: {
+    tr: "Süzülecek sütun", en: "Column to filter", de: "Spalte zum Filtern", ru: "Столбец для фильтра", ar: "العمود المراد تصفيته", es: "Columna a filtrar", fr: "Colonne à filtrer", az: "Süzüləcək sütun",
+  },
+  vxDbFilterText: {
+    tr: "Sütunda içerir…", en: "Column contains…", de: "Spalte enthält …", ru: "Столбец содержит…", ar: "العمود يحتوي على…", es: "La columna contiene…", fr: "La colonne contient…", az: "Sütunda ehtiva edir…",
+  },
+  vxDbFilterClear: {
+    tr: "Süzgeci temizle", en: "Clear filter", de: "Filter löschen", ru: "Сбросить фильтр", ar: "مسح التصفية", es: "Quitar filtro", fr: "Effacer le filtre", az: "Süzgəci təmizlə",
+  },
+  vxDbFilterNote: {
+    tr: "Parametreli LIKE ile aranır: büyük/küçük harf yalnız ASCII'de duyarsızdır, % ve _ düz karakter sayılır.", en: "Searched with a parameterized LIKE: case-insensitive for ASCII only; % and _ are treated as plain characters.", de: "Suche mit parametrisiertem LIKE: nur bei ASCII ohne Groß-/Kleinschreibung; % und _ gelten als normale Zeichen.", ru: "Поиск через параметризованный LIKE: регистр игнорируется только для ASCII; % и _ считаются обычными символами.", ar: "يُبحث باستخدام LIKE بمعاملات: لا يميّز حالة الأحرف في ASCII فقط، ويُعامل % و _ كحرفين عاديين.", es: "Se busca con LIKE parametrizado: sin distinguir mayúsculas solo en ASCII; % y _ se tratan como caracteres normales.", fr: "Recherche avec un LIKE paramétré : insensible à la casse pour l'ASCII uniquement ; % et _ sont des caractères ordinaires.", az: "Parametrli LIKE ilə axtarılır: böyük/kiçik hərf yalnız ASCII-də fərqlənmir, % və _ adi simvol sayılır.",
+  },
+  vxDbFilterRows: {
+    tr: "{n} satır eşleşti", en: "{n} rows matched", de: "{n} Zeilen gefunden", ru: "Найдено строк: {n}", ar: "تطابق {n} صفًا", es: "{n} filas coinciden", fr: "{n} lignes correspondent", az: "{n} sətir uyğun gəldi",
+  },
+  vxCmpOpen: {
+    tr: "Başka bir görselle karşılaştır", en: "Compare with another image", de: "Mit anderem Bild vergleichen", ru: "Сравнить с другим изображением", ar: "مقارنة مع صورة أخرى", es: "Comparar con otra imagen", fr: "Comparer avec une autre image", az: "Başqa şəkillə müqayisə et",
+  },
+  vxCmpClose: {
+    tr: "Karşılaştırmayı kapat", en: "Close comparison", de: "Vergleich schließen", ru: "Закрыть сравнение", ar: "إغلاق المقارنة", es: "Cerrar comparación", fr: "Fermer la comparaison", az: "Müqayisəni bağla",
+  },
+  vxCmpPick: {
+    tr: "Karşılaştırılacak görsel", en: "Image to compare", de: "Bild zum Vergleich", ru: "Изображение для сравнения", ar: "الصورة المراد مقارنتها", es: "Imagen a comparar", fr: "Image à comparer", az: "Müqayisə ediləcək şəkil",
+  },
+  vxCmpNone: {
+    tr: "Karşılaştırmak için başka bir görseli sekmede aç; burada listelenir.", en: "Open another image in a tab to compare; it will be listed here.", de: "Öffne ein weiteres Bild in einem Tab, um es zu vergleichen; es wird hier aufgelistet.", ru: "Откройте другое изображение во вкладке, чтобы сравнить; оно появится здесь.", ar: "افتح صورة أخرى في تبويب للمقارنة؛ ستظهر هنا.", es: "Abre otra imagen en una pestaña para comparar; aparecerá aquí.", fr: "Ouvre une autre image dans un onglet pour comparer ; elle sera listée ici.", az: "Müqayisə üçün başqa şəkli sekmədə aç; burada siyahılanacaq.",
+  },
+  vxCmpMode: {
+    tr: "Karşılaştırma kipi", en: "Comparison mode", de: "Vergleichsmodus", ru: "Режим сравнения", ar: "وضع المقارنة", es: "Modo de comparación", fr: "Mode de comparaison", az: "Müqayisə rejimi",
+  },
+  vxCmpSide: {
+    tr: "Yan yana", en: "Side by side", de: "Nebeneinander", ru: "Рядом", ar: "جنبًا إلى جنب", es: "Lado a lado", fr: "Côte à côte", az: "Yan-yana",
+  },
+  vxCmpOverlay: {
+    tr: "Üst üste (kaydırıcı)", en: "Overlay (slider)", de: "Überlagert (Schieberegler)", ru: "Наложение (ползунок)", ar: "تراكب (شريط تمرير)", es: "Superpuesto (control deslizante)", fr: "Superposé (curseur)", az: "Üst-üstə (sürgü)",
+  },
+  vxCmpSlider: {
+    tr: "Karşılaştırma kaydırıcısı: soldaki görselin payı", en: "Comparison slider: share of the first image", de: "Vergleichsregler: Anteil des ersten Bilds", ru: "Ползунок сравнения: доля первого изображения", ar: "شريط المقارنة: حصة الصورة الأولى", es: "Control de comparación: parte de la primera imagen", fr: "Curseur de comparaison : part de la première image", az: "Müqayisə sürgüsü: birinci şəklin payı",
+  },
+  vxCmpSync: {
+    tr: "Kaydırma ve yakınlaştırma eşlenir", en: "Scrolling and zoom are linked", de: "Scrollen und Zoom sind gekoppelt", ru: "Прокрутка и масштаб синхронизированы", ar: "التمرير والتكبير متزامنان", es: "El desplazamiento y el zoom están enlazados", fr: "Le défilement et le zoom sont liés", az: "Sürüşdürmə və böyütmə əlaqələndirilib",
+  },
+  vxCmpImgA: {
+    tr: "Birinci görsel", en: "First image", de: "Erstes Bild", ru: "Первое изображение", ar: "الصورة الأولى", es: "Primera imagen", fr: "Première image", az: "Birinci şəkil",
+  },
+  vxCmpImgB: {
+    tr: "İkinci görsel", en: "Second image", de: "Zweites Bild", ru: "Второе изображение", ar: "الصورة الثانية", es: "Segunda imagen", fr: "Deuxième image", az: "İkinci şəkil",
+  },
+  vxCmpFail: {
+    tr: "Görsellerden biri yüklenemedi.", en: "One of the images could not be loaded.", de: "Eines der Bilder konnte nicht geladen werden.", ru: "Не удалось загрузить одно из изображений.", ar: "تعذر تحميل إحدى الصورتين.", es: "No se pudo cargar una de las imágenes.", fr: "Une des images n'a pas pu être chargée.", az: "Şəkillərdən biri yüklənə bilmədi.",
+  },
+  vxPresenceIn: {
+    tr: "Bu dosyada: {names}", en: "In this file: {names}", de: "In dieser Datei: {names}", ru: "В этом файле: {names}", ar: "في هذا الملف: {names}", es: "En este archivo: {names}", fr: "Dans ce fichier : {names}", az: "Bu faylda: {names}",
+  },
+  vxPeerHere: {
+    tr: "Bu dosyada ({f})", en: "In this file ({f})", de: "In dieser Datei ({f})", ru: "В этом файле ({f})", ar: "في هذا الملف ({f})", es: "En este archivo ({f})", fr: "Dans ce fichier ({f})", az: "Bu faylda ({f})",
+  },
+  vxPresenceNote: {
+    tr: "Kim hangi dosyada bilgisi yalnız bu oturumda, odadaki katılımcıların zaten paylaştığı durumdan gösterilir; kaydedilmez, sunucuya yeni veri gitmez.", en: "Who is in which file is shown only during this session, from the state participants already share in the room; nothing is stored and no new data goes to the server.", de: "Wer in welcher Datei ist, wird nur in dieser Sitzung aus dem ohnehin im Raum geteilten Zustand angezeigt; nichts wird gespeichert, es gehen keine neuen Daten an den Server.", ru: "Кто в каком файле, показывается только в этом сеансе по данным, которыми участники и так делятся в комнате; ничего не сохраняется, новые данные на сервер не отправляются.", ar: "يظهر من في أي ملف خلال هذه الجلسة فقط، اعتمادًا على الحالة التي يشاركها المشاركون في الغرفة أصلًا؛ لا يُخزَّن شيء ولا تُرسل بيانات جديدة إلى الخادم.", es: "Quién está en qué archivo se muestra solo durante esta sesión, a partir del estado que los participantes ya comparten en la sala; no se guarda nada y no se envían datos nuevos al servidor.", fr: "Qui est dans quel fichier n'est affiché que pendant cette session, à partir de l'état que les participants partagent déjà dans la salle ; rien n'est enregistré et aucune nouvelle donnée n'est envoyée au serveur.", az: "Kimin hansı faylda olduğu yalnız bu sessiyada, otaqdakı iştirakçıların onsuz da paylaşdığı vəziyyətdən göstərilir; heç nə saxlanmır, serverə yeni məlumat getmir.",
+  },
+  vxCsvExport: {
+    tr: "CSV dosyası olarak dışa aktar", en: "Export as a CSV file", de: "Als CSV-Datei exportieren", ru: "Экспортировать в файл CSV", ar: "تصدير كملف CSV", es: "Exportar como archivo CSV", fr: "Exporter en fichier CSV", az: "CSV faylı kimi ixrac et",
+  },
+  vxCsvScopeLabel: {
+    tr: "Dışa aktarılacak satırlar", en: "Rows to export", de: "Zu exportierende Zeilen", ru: "Строки для экспорта", ar: "الصفوف المراد تصديرها", es: "Filas a exportar", fr: "Lignes à exporter", az: "İxrac ediləcək sətirlər",
+  },
+  vxCsvScopeView: {
+    tr: "Görünen satırlar (süzülmüş, sıralı): {n}", en: "Visible rows (filtered, sorted): {n}", de: "Sichtbare Zeilen (gefiltert, sortiert): {n}", ru: "Видимые строки (отфильтрованные, отсортированные): {n}", ar: "الصفوف الظاهرة (بعد التصفية والفرز): {n}", es: "Filas visibles (filtradas y ordenadas): {n}", fr: "Lignes visibles (filtrées, triées) : {n}", az: "Görünən sətirlər (süzülmüş, sıralanmış): {n}",
+  },
+  vxCsvScopeAll: {
+    tr: "Tüm satırlar (dosyadaki sıra): {n}", en: "All rows (file order): {n}", de: "Alle Zeilen (Dateireihenfolge): {n}", ru: "Все строки (порядок файла): {n}", ar: "كل الصفوف (بترتيب الملف): {n}", es: "Todas las filas (orden del archivo): {n}", fr: "Toutes les lignes (ordre du fichier) : {n}", az: "Bütün sətirlər (fayl sırası): {n}",
+  },
+  vxCsvSaved: {
+    tr: "Dosya kaydedildi ({n} satır).", en: "File saved ({n} rows).", de: "Datei gespeichert ({n} Zeilen).", ru: "Файл сохранён (строк: {n}).", ar: "تم حفظ الملف ({n} صفًا).", es: "Archivo guardado ({n} filas).", fr: "Fichier enregistré ({n} lignes).", az: "Fayl yadda saxlanıldı ({n} sətir).",
+  },
+  vxCsvFail: {
+    tr: "Dosya kaydedilemedi.", en: "The file could not be saved.", de: "Die Datei konnte nicht gespeichert werden.", ru: "Не удалось сохранить файл.", ar: "تعذر حفظ الملف.", es: "No se pudo guardar el archivo.", fr: "Le fichier n'a pas pu être enregistré.", az: "Fayl yadda saxlanıla bilmədi.",
+  },
+  vxCsvNote: {
+    tr: "= + - @ ile başlayan metin hücrelerinin başına ' eklenir (Excel formül enjeksiyonu önlemi); sayılar bozulmaz. Kayıt yeri senin seçtiğin konumdur.", en: "Text cells starting with = + - @ get a leading ' (protection against spreadsheet formula injection); numbers are left intact. The file goes where you choose.", de: "Textzellen, die mit = + - @ beginnen, erhalten ein vorangestelltes ' (Schutz vor Formelinjektion); Zahlen bleiben unverändert. Die Datei wird dort gespeichert, wo du es wählst.", ru: "К текстовым ячейкам, начинающимся с = + - @, добавляется ' (защита от инъекции формул); числа не меняются. Файл сохраняется туда, куда ты укажешь.", ar: "تُضاف علامة ' في بداية الخلايا النصية التي تبدأ بـ = + - @ (حماية من حقن الصيغ)؛ ولا تتغير الأرقام. يُحفظ الملف في المكان الذي تختاره.", es: "A las celdas de texto que empiezan por = + - @ se les antepone ' (protección contra inyección de fórmulas); los números no cambian. El archivo se guarda donde elijas.", fr: "Les cellules de texte commençant par = + - @ reçoivent un ' devant (protection contre l'injection de formules) ; les nombres restent intacts. Le fichier est enregistré où tu le choisis.", az: "= + - @ ilə başlayan mətn xanalarının əvvəlinə ' əlavə olunur (düstur inyeksiyasından qoruma); rəqəmlər dəyişmir. Fayl sənin seçdiyin yerə yazılır.",
+  },
+} satisfies Record<string, Dict>;
+
+export type VxTextKey = keyof typeof VIEWEXTRA_TEXT;
+
+registerTexts(VIEWEXTRA_TEXT);

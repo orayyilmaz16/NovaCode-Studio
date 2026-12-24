@@ -4,6 +4,7 @@ import '../i18n/uiTextHelp'; // yardım metinleri (gecikmeli sözlük)
 import { announce, diffAnnouncement, getLive, subscribeLive, takeSaved, type TabSnap } from '../services/announcer';
 import { closeShortcutSheet, sheetMode, subscribeSheet } from '../services/shortcutSheet';
 import type { FileItem } from '../types';
+import { ConfirmHost } from './ConfirmHost';
 
 const ShortcutSheet = lazy(() => import('./ShortcutSheet'));
 const KeybindingsEditor = lazy(() => import('./KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
@@ -30,6 +31,7 @@ export const HelpLayer: React.FC<{ openFiles: FileItem[]; activeFileId: string |
     <>
       <LiveRegion p="polite" />
       <LiveRegion p="assertive" />
+      <ConfirmHost />
       {mode && (
         <Suspense fallback={null}>
           {mode === 'sheet' ? <ShortcutSheet /> : <KeybindingsEditor onClose={closeShortcutSheet} />}

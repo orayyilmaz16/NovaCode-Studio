@@ -186,6 +186,39 @@ export interface GitApplyLinesRequest {
   selection: GitLineSelection[];
 }
 
+export interface GitHunkLinesRequest { path: string; staged: boolean; stamp: string; h: number; offset: number; limit: number }
+
+export type GitConflictKind = 'text' | 'binary' | 'deleted-by-us' | 'deleted-by-them' | 'special' | 'secret';
+export type GitConflictChoice = 'ours' | 'theirs' | 'both' | 'base';
+export interface GitConflictFile { path: string; kind: GitConflictKind; stages: { base: boolean; ours: boolean; theirs: boolean }; blocks: number }
+export interface GitConflictList extends GitResult {
+  /** Sürmekte olan işlem: merge, cherry-pick, revert, rebase; başka (ör. stash apply) → other; çakışma yoksa null. */
+  operation?: 'merge' | 'cherry-pick' | 'revert' | 'rebase' | 'other' | null;
+  files?: GitConflictFile[];
+  /** Bu oturumda çözülüp yedeği tutulan (geri alınabilir) dosyalar. */
+  resolved?: string[];
+}
+export interface GitConflictBlock { line: number; labelOurs: string; labelTheirs: string; ours: string[]; theirs: string[]; base: string[] | null; before: string[]; after: string[]; truncated: boolean }
+export interface GitConflictRead extends GitResult {
+  path?: string;
+  kind?: GitConflictKind;
+  stages?: { base: boolean; ours: boolean; theirs: boolean };
+  stamp?: string;
+  three?: { base: string | null; ours: string | null; theirs: string | null };
+  hasMarkers?: boolean;
+  malformed?: boolean;
+  tooMany?: boolean;
+  conflicts?: GitConflictBlock[];
+}
+export interface GitConflictResolveRequest {
+  path: string;
+  action: 'ours' | 'theirs' | 'both' | 'blocks';
+  /** blocks: blok başına seçim (null = çözülmemiş, işaretler kalır). */
+  choices?: Array<GitConflictChoice | null>;
+  stamp?: string;
+  stage?: boolean;
+}
+
 export interface GitApplyHunksRequest extends GitHunksRequest {
   indices: number[];
   stamp: string;
@@ -200,6 +233,25 @@ export interface GitDiffRequest {
   base?: string;
   /** ref ile birlikte: sol taraf o sürümdeki dosya, sağ taraf çalışma ağacındaki güncel dosya (HEAD karşılaştırma, dosya geçmişi). */
   worktree?: boolean;
+  /** ref ile birlikte: iki rastgele sürüm; sol taraf ref, sağ taraf ref2 (dosya geçmişinde iki satır seçimi). */
+  ref2?: string;
+}
+
+/** Geçmiş süzgeci: dal/etiket (`ref`) ve arama (`query`: mesaj, yazar ya da karma). */
+export interface GitLogFilter { ref?: string; query?: string }
+
+/** Bisect durumu (yalnız yerel). `first`: bulunan ilk kötü commit. */
+export interface GitBisectState {
+  success: boolean;
+  stderr?: string;
+  active?: boolean;
+  good?: number;
+  bad?: number;
+  skips?: number;
+  first?: { hash: string; subject: string } | null;
+  current?: { hash: string; subject: string };
+  left?: number | null;
+  steps?: number | null;
 }
 
 export interface GitCompareResult {
@@ -443,6 +495,12 @@ export interface AiRunRequest {
   messages: { role: 'user' | 'assistant'; text: string; images?: { mediaType: string; data: string }[] }[];
 }
 
+/** Büyük JSON akışlı dizini (ana süreç, electron/workspace/json-index.cjs). start/end: dosyadaki bayt aralığı; sig: dosya imzası (değişirse 'changed'). */
+export type JsonKind = 'object' | 'array' | 'string' | 'number' | 'boolean' | 'null';
+export interface JsonIndexChild { i: number; key?: string; kind: JsonKind; start: number; end: number; /** Kapsayıcıda doğrudan çocuk sayısı. */ count: number; /** Skaler değerin kısa metni (dize kırpılmış olabilir). */ preview?: string; more?: boolean }
+export interface JsonNodeReq { start: number; end: number; sig: string; skip?: number; limit?: number }
+export type JsonOpenResult = { ok: true; size: number; sig: string; root: { kind: JsonKind; start: number; end: number; count: number }; children: JsonIndexChild[]; total: number | null; hasMore: boolean } | { ok: false; error: string; reason?: string; size?: number };
+export type JsonChildrenResult = { ok: true; children: JsonIndexChild[]; hasMore: boolean; total: number | null } | { ok: false; error: string; reason?: string };
 export type TestRunEvent = { runId: string } & (
   | { type: 'start'; label: string; command: string; at: number }
   | { type: 'out'; text: string }
@@ -619,12 +677,22 @@ export interface ElectronBridge {
   /** SQLite görüntüleyici: salt okunur, ayrı iş parçacığı, 5 sn / 500 satır sınırı. */
   sqlite?: {
     tables: (file: string) => Promise<{ ok: true; tables: { name: string; type: string; sql?: string; columns: { name: string; type: string; pk: boolean }[] }[] } | { ok: false; error: string; message?: string }>;
-    query: (file: string, sql: string) => Promise<{ ok: true; columns: string[]; rows: unknown[][]; truncated: boolean } | { ok: false; error: string; message?: string }>;
+    /** params: `?` yer tutucularına bağlanan değerler (sütun süzme: WHERE "c" LIKE ?); en çok 16, metin ya da sayı. */
+    query: (file: string, sql: string, params?: (string | number)[]) => Promise<{ ok: true; columns: string[]; rows: unknown[][]; truncated: boolean } | { ok: false; error: string; message?: string }>;
     /** Sorguyu yeniden çalıştırıp CSV yapar: 'file' kayıt diyaloğu, 'clipboard' panoya (en çok 50.000 satır). */
-    exportCsv: (file: string, sql: string, mode: 'file' | 'clipboard', delim?: ',' | ';' | '\t' | '|', fmt?: 'json') => Promise<{ ok: true; rows: number; truncated: boolean } | { ok: false; error: string }>;
+    exportCsv: (file: string, sql: string, mode: 'file' | 'clipboard', delim?: ',' | ';' | '\t' | '|', fmt?: 'json', params?: (string | number)[]) => Promise<{ ok: true; rows: number; truncated: boolean } | { ok: false; error: string }>;
   };
   /** Görüntüleyici yardımcıları: JSON yolu panoya (ana süreç; yalnız $.a.b[0] biçimi). */
-  viewer?: { copyPath: (path: string) => Promise<{ success: boolean }>; copyText: (text: string) => Promise<{ success: boolean }> };
+  viewer?: {
+    copyPath: (path: string) => Promise<{ success: boolean }>;
+    copyText: (text: string) => Promise<{ success: boolean }>;
+    /** Büyük JSON (≤ 64 MB) akışlı dizin: kök sayfası, çocuk sayfası, tek değer metni (bayt aralığı + dosya imzası ile). */
+    jsonOpen: (file: string) => Promise<JsonOpenResult>;
+    jsonChildren: (file: string, node: JsonNodeReq) => Promise<JsonChildrenResult>;
+    jsonValue: (file: string, node: JsonNodeReq) => Promise<{ ok: true; text: string } | { ok: false; error: string }>;
+    /** CSV görüntüleyiciden dosyaya aktar (kayıt diyaloğu ana süreçte; hücre başına formül enjeksiyonu önlemi). */
+    exportCsv: (name: string, columns: string[], rows: string[][], delim?: ',' | ';' | '\t' | '|') => Promise<{ ok: true; rows: number } | { ok: false; error: string }>;
+  };
   /** Notebook çekirdeği (Python): yalnız güvenilen klasörde, kullanıcı tıklayınca çalışır; durum hücreler arasında kalır. */
   notebook?: {
     run: (code: string) => Promise<{ ok: true; outputs: unknown[]; count: number } | { ok: false; error: string }>;
@@ -706,13 +774,20 @@ export interface ElectronBridge {
   /** Yerel eklenti çalışma ortamı (varsayılan KAPALI; ana süreç ayar/güven/yerel kapısını uygular). */
   extSandbox?: {
     enable: (on: boolean) => Promise<boolean>;
-    scan: () => Promise<{ ok: boolean; reason?: string; items: { dir: string; manifest?: unknown; manifestBytes?: number; digest?: string; approved?: boolean; error?: string }[] }>;
-    approve: (dir: string, digest: string) => Promise<{ ok: boolean; reason?: string }>;
+    scan: () => Promise<{ ok: boolean; reason?: string; items: { dir: string; manifest?: unknown; manifestBytes?: number; digest?: string; approved?: boolean; error?: string; sig?: { state: 'dev' | 'signed' | 'invalid'; code?: string; publisher?: string; keyId?: string; version?: string; firstSeen?: boolean; keyChanged?: boolean } }[] }>;
+    /** İmzalı pakette `keyId` (kullanıcının gördüğü yazar parmak izi) zorunlu; imzasız pakette verilmez. */
+    approve: (dir: string, digest: string, keyId?: string) => Promise<{ ok: boolean; reason?: string }>;
     revoke: (dir: string | null) => Promise<{ ok: boolean; removed: number }>;
     load: (dir: string) => Promise<{ ok: boolean; reason?: string; code?: string; digest?: string }>;
     canRead: (path: string) => Promise<boolean>;
     watch: (on: boolean) => Promise<{ ok: boolean; reason?: string }>;
-    metrics: () => Promise<{ ok: boolean; items: Record<string, { memBytes: number; cpu: number }> }>;
+    metrics: () => Promise<{ ok: boolean; items: Record<string, { memBytes: number; cpu: number }>; limits?: { warnMb: number; killMb: number } }>;
+    /** Bellek eşiklerini (MB) ana sürece bildirir; ana süreç aralığı/uyarı<sonlandırma kuralını uygular ve ETKİN değeri döndürür. */
+    setLimits: (warnMb: number, killMb: number) => Promise<{ ok: boolean; warnMb?: number; killMb?: number; adjusted?: boolean }>;
+    /** workspace.search: eklenti adı + düz metin sorgusu; ana süreç her çağrıda izin/onay/hız/kök/gizli dosya denetler. */
+    search: (dir: string, query: string) => Promise<{ ok: boolean; reason?: string; results?: { rel: string; line: number; text: string }[]; truncated?: boolean }>;
+    /** Eklenti şablonu (nova-ext init): var olanın üzerine yazmaz. */
+    init: (name: string) => Promise<{ ok: boolean; reason?: string; dir?: string }>;
     onChanged: (callback: (names: string[]) => void) => () => void;
   };
   quitApp: () => Promise<void>;
@@ -817,7 +892,7 @@ export interface ElectronBridge {
   gitCreateBranch: (repoPath: string, name: string) => Promise<GitResult>;
   /** Dosya başına eklenen/silinen satır (HEAD'e göre, izlenmeyenler satır sayısıyla); yalnız sayı. */
   gitNumstat?: (repoPath: string) => Promise<{ success: boolean; files?: Record<string, { add: number; del: number; binary: boolean }>; total?: { files: number; add: number; del: number } }>;
-  gitLog: (repoPath: string, limit?: number, all?: boolean, skip?: number) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
+  gitLog: (repoPath: string, limit?: number, all?: boolean, skip?: number, opts?: GitLogFilter) => Promise<{ success: boolean; stderr?: string; commits: GitCommitInfo[]; search?: boolean }>;
   gitBlameLine: (repoPath: string, relPath: string, line: number) => Promise<{ success: boolean; stderr?: string; none?: boolean; uncommitted?: boolean; hash?: string; author?: string; ts?: number; summary?: string }>;
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;
@@ -826,12 +901,20 @@ export interface ElectronBridge {
   /** Geçerli dalı origin'e gönderir ve yukarı akışı kurar. Hatalar: detached, no-remote, invalid-branch. */
   gitPublishBranch: (repoPath: string) => Promise<GitResult>;
   /** Commit'i geri alan YENİ commit oluşturur (tam hash). Hatalar: dirty, conflict (otomatik iptal), merge-commit, operation-in-progress, invalid-ref, no-commits. */
-  gitRevert: (repoPath: string, hash: string) => Promise<GitResult>;
+  gitRevert: (repoPath: string, hash: string, opts?: { keepConflicts?: boolean }) => Promise<GitResult>;
   /** Commit'i geçerli dala yeni commit olarak uygular (tam hash). Hatalar revert ile aynı, ayrıca empty. */
-  gitCherryPick: (repoPath: string, hash: string) => Promise<GitResult>;
+  gitCherryPick: (repoPath: string, hash: string, opts?: { keepConflicts?: boolean }) => Promise<GitResult>;
   gitHunks: (repoPath: string, opts: GitHunksRequest) => Promise<GitHunksResult>;
   gitApplyHunks: (repoPath: string, opts: GitApplyHunksRequest) => Promise<GitResult>;
   gitApplyLines: (repoPath: string, opts: GitApplyLinesRequest) => Promise<GitResult & { lines?: number; eol?: 'mixed' | 'mismatch' }>;
+  /** Büyük bloğun sayfalı satır listesi (yalnız görüntü). Hatalar: stale, invalid-page. */
+  gitHunkLines: (repoPath: string, opts: GitHunkLinesRequest) => Promise<GitResult & { total?: number; offset?: number; items?: Array<{ k: 'r' | 'a'; n: number; text: string }> }>;
+  gitConflictList: (repoPath: string) => Promise<GitConflictList>;
+  gitConflictRead: (repoPath: string, opts: { path: string }) => Promise<GitConflictRead>;
+  gitConflictResolve: (repoPath: string, opts: GitConflictResolveRequest) => Promise<GitResult & { staged?: boolean; unresolved?: number; markersLeft?: boolean; removed?: boolean }>;
+  gitConflictUndo: (repoPath: string, opts?: { paths?: string[] }) => Promise<GitResult & { restored?: string[]; failed?: string[] }>;
+  gitConflictContinue: (repoPath: string) => Promise<GitResult>;
+  gitConflictAbort: (repoPath: string) => Promise<GitResult>;
   gitCommitFiles: (repoPath: string, hash: string) => Promise<{ success: boolean; files: GitCommitFile[] }>;
   gitRefs: (repoPath: string) => Promise<GitRefs>;
   gitCheckoutRef: (repoPath: string, ref: string) => Promise<GitResult>;
@@ -857,6 +940,13 @@ export interface ElectronBridge {
   gitStashApply: (repoPath: string, index: number) => Promise<GitResult>;
   gitStashPop: (repoPath: string, index: number) => Promise<GitResult>;
   gitStashDrop: (repoPath: string, index: number) => Promise<GitResult>;
+  /** Stash'i yeniden adlandırır (yeni ad en üste girer). Hatalar: invalid-stash, invalid-name. */
+  gitStashRename: (repoPath: string, index: number, name: string) => Promise<GitResult>;
+  gitBisectState: (repoPath: string) => Promise<GitBisectState>;
+  /** Hatalar: invalid-ref, bisect-active, dirty-tree (kaydedilmemiş izlenen değişiklik var). */
+  gitBisectStart: (repoPath: string, badRef: string, goodRef: string) => Promise<GitBisectState & GitResult>;
+  gitBisectMark: (repoPath: string, kind: 'good' | 'bad' | 'skip') => Promise<GitBisectState & GitResult>;
+  gitBisectReset: (repoPath: string) => Promise<GitBisectState>;
   onGitChanged: (callback: (data: { rootPath: string }) => void) => () => void;
   github: {
     status: (opts?: { refresh?: boolean }) => Promise<GithubAuthStatus>;

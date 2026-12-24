@@ -67,7 +67,7 @@
   --color-zinc-200: #2b2b2b;
   --color-zinc-300: #3b3b3b;
   --color-zinc-400: #585858;
-  --color-zinc-500: #6e6e6e;
+  --color-zinc-500: #666666; /* AA: tinted zeminde de 4.5:1 (önceki #6e6e6e 4.33:1) */
   --color-zinc-600: #a0a0a0;
   --color-zinc-700: #d0d0d0;
   --color-zinc-800: #e6e6e6;
@@ -90,6 +90,21 @@
   --ansi-4: #0b5cad; --ansi-5: #7b3fc4; --ansi-6: #0e7490; --ansi-7: #555555;
   --ansi-8: #6e6e6e; --ansi-9: #d6455d; --ansi-10: #3a8f3f; --ansi-11: #b26b00;
   --ansi-12: #1f6fd0; --ansi-13: #8f56d6; --ansi-14: #1488a6; --ansi-15: #1f1f1f;
+}
+
+/* Açık tema AA: koyu zemin için seçilmiş açık vurgu tonları (indigo 50-300, gül/kehribar/zümrüt 300-400) beyaz üstünde 1.2-2.9:1 çıkıyordu.
+   Aynı palettenin koyu tonlarına eşlenir (yeni renk yok); koyu tema değişmez. */
+:root[data-theme="light"] {
+  --color-indigo-50: var(--color-indigo-700);
+  --color-indigo-100: var(--color-indigo-700);
+  --color-indigo-200: var(--color-indigo-700);
+  --color-indigo-300: var(--color-indigo-700);
+  --color-rose-300: #9f1239;
+  --color-rose-400: #be123c;
+  --color-amber-300: #8a3d0c;
+  --color-amber-400: #9a4b0a;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #047857;
 }
 
 /* Hareket jetonları: süre ve eğriler tek yerden. Yeni geçiş/animasyonda sabit ms veya cubic-bezier yazma, bunları kullan (docs/brain/actions/motion.md). */
@@ -1713,3 +1728,33 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 /* Terminal: başarısız komut bloğu (kabuk entegrasyonu, çıkış kodu ≠ 0) için satır solunda ince çizgi; mevcut kırmızı ANSI jetonu, yeni renk/animasyon yok */
 .term-fail-mark { background: var(--ansi-1); border-radius: 1px; }
 @media (forced-colors: active) { .term-fail-mark { forced-color-adjust: none; background: Highlight; } }
+
+/* Fark editörü satır seçimi (DiffHunks): kenar çubuğunda onay kutusu; seçiliyse tek vurgu rengiyle dolar, satır hafifçe aydınlanır.
+   Renk tek başına anlam taşımaz: kutu içindeki işaret de değişir ve her şey klavye (Boşluk) ile de yapılır. */
+.monaco-editor .nova-pick { position: relative; cursor: pointer; }
+.monaco-editor .nova-pick::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -6px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--color-zinc-400);
+  border-radius: 3px;
+}
+.monaco-editor .nova-pick-on::before { background: var(--color-indigo-500); border-color: var(--color-indigo-500); }
+.monaco-editor .nova-pick-on::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 7.5px;
+  top: 50%;
+  width: 3px;
+  height: 6px;
+  margin-top: -5px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.monaco-editor .nova-pick-line { background: rgba(255, 255, 255, 0.06); }

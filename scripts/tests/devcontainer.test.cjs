@@ -91,13 +91,13 @@ const ROOT = path.join(__dirname, '..', '..');
 
   // Bağlantılar ve arayüz güvenceleri
   const hook = fs.readFileSync(path.join(ROOT, 'src', 'services', 'useDevContainer.ts'), 'utf8');
-  ok(/isTrusted\(\)/.test(hook) && /window\.confirm\(/.test(hook), 'çalıştırmadan önce güven denetimi ve kullanıcı onayı');
+  ok(/isTrusted\(\)/.test(hook) && /askConfirm\(/.test(hook) && !/window\.confirm\(/.test(hook), 'çalıştırmadan önce güven denetimi ve kullanıcı onayı');
   ok(/dcNeedTrust[\s\S]{0,200}return/.test(hook) && hook.indexOf('isTrusted()') < hook.indexOf("action: 'run'"), 'güven denetimi komut gönderiminden ÖNCE');
   ok(/dcExists/.test(hook) && /if \(has\)/.test(hook), 'init var olan yapılandırmanın üzerine yazmaz');
   ok(/typeof dfOld === 'string'[\s\S]{0,120}return;[\s\S]{0,200}writeFile\(dfPath/.test(hook), 'init-docker var olan Dockerfile üzerine yazmaz (yazmadan önce denetler)');
   const menus = fs.readFileSync(path.join(ROOT, 'src', 'services', 'appMenus.ts'), 'utf8');
   ok(/devContainerInit/.test(menus) && /devContainerOpen/.test(menus) && /devContainerBuild/.test(menus) && /devContainerInitDockerfile/.test(menus), 'komut paletinde dört komut var');
-  ok(/lintDockerfile\(df\)/.test(hook) && hook.indexOf('lintDockerfile(df)') < hook.indexOf('window.confirm(tk(\'dcBuildConfirm\')') && hook.indexOf('isTrusted()') < hook.indexOf('lintDockerfile(df)'), 'derleme: güven → Dockerfile özeti → AYRI onay sırası');
+  ok(/lintDockerfile\(df\)/.test(hook) && hook.indexOf('lintDockerfile(df)') < hook.indexOf('askConfirm(tk(\'dcBuildConfirm\')') && hook.indexOf('isTrusted()') < hook.indexOf('lintDockerfile(df)'), 'derleme: güven → Dockerfile özeti → AYRI onay sırası');
   ok(/dcBuildConfirm[\s\S]{0,240}return;[\s\S]{0,80}action: 'run', command: bcmd/.test(hook), 'derleme komutu yalnız onaydan sonra terminale gider');
   const rm = fs.readFileSync(path.join(ROOT, 'src', 'components', 'RemoteMenu.tsx'), 'utf8');
   ok(/runDevContainer\('open'\)/.test(rm) && !/disabled: soon/.test(rm), 'Uzak menüde Dev Container artık etkin');

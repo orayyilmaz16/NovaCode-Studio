@@ -56,11 +56,28 @@ Gezginde bir dosyaya sağ tıklayıp **Dosya geçmişini göster**'i seçince Gi
 ## Dal karşılaştırma
 Dal satırındaki karşılaştırma düğmesiyle iki dalı (ya da uzak dal/etiketi) karşılaştırırsın. Panel kaç commit önde/geride olduğunu, karşılaştırılan dalda olup temelde olmayan commit'leri ve ortak atadan beri değişen dosyaları gösterir; dosyaya tıklayınca fark açılır. Tarafları değiştirme düğmesi yönü çevirir. Hiçbir şey değişmez, yalnız okunur.
 
+## Geçmişte arama ve süzgeç
+Geçmiş bölümündeki arama kutusu commit mesajında, yazar adında ve karmada arar (en çok 100 karakter; yazdığın metin düz metin sayılır). Yanındaki seçiciyle yalnız bir dalın, uzak dalın ya da etiketin geçmişini görürsün. Arama sonuçları düz listedir (dal şeritleri çizilmez). 300'den uzun listelerde yalnız görünen satırlar çizilir; en çok 20.000 commit yüklenir, daha eskisi için aramayı kullan. Her şey yerel git ile yapılır, veri cihazdan çıkmaz.
+
+## İki sürümü karşılaştırma
+Dosya geçmişinde iki sürümün kutusunu işaretle, **Seçili iki sürümü karşılaştır**'a bas: eski sürüm solda, yenisi sağda açılır.
+
+## Stash yönetimi
+**Raf (stash)** bölümünde ileti yazıp (isteğe bağlı) izlenmeyen dosyalarla birlikte stash oluşturabilir, listeden uygulayabilir, uygulayıp silebilir, yeniden adlandırabilir (yeni ad listenin başına geçer) ve silebilirsin. Silmeden önce uygulama içi onay istenir. Bir satıra tıklayınca dosyalar listelenir, dosyaya tıklayınca fark açılır.
+
+## Bisect: hatayı getiren commit'i bul
+**Hata avı (bisect)** bölümünde kötü (hata var) ve iyi (hata yok) bir commit seç, **Aramayı başlat**'a bas. Her adımda proje o sürüme geçer; dene ve **İyi**, **Kötü** ya da **Atla**'ya bas. İlk kötü commit bulunduğunda gösterilir; **Bitir** ilk dala döner. Takip edilen dosyalarda kaydedilmemiş değişiklik varsa başlamaz.
 ## Commit türü ve şablon
 Commit kutusunun yanındaki düğme Conventional Commits türünü (feat, fix, docs…) mesajın başına yazar ya da var olan türü değiştirir. "Projenin commit şablonunu ekle" `commit.template` ayarındaki dosyayı ekler (yalnız proje ya da ev klasöründeki, en çok 16 KB). Yazdığın metin silinmez.
 
 ## Satır satır sahneleme ve geri alma
 Fark sekmesindeki **Değişiklik blokları** çubuğunda bir bloğun yanındaki **Satırları seç** düğmesi satırları onay kutusu olarak açar. İstediklerini işaretle, sonra **Seçili satırları sahnele** (sahne farkında: **sahneden çıkar**) ya da **Seçili satırları geri al**'a bas. Geri alma çalışma ağacındaki dosyayı değiştirir ve geri alınamaz; onay ister. Klavye: Boşluk seçer, Yukarı/Aşağı ok satırlar arasında gezer, Ctrl+Enter uygular, Esc kapatır. Dosya arada değiştiyse ya da yama oturmuyorsa hiçbir şey yazılmaz ve liste yenilenir. Çok büyük bloklarda (400 satırdan fazla) yalnız blok olarak işlenir. Yeni/silinen/izlenmeyen dosyada "geri al" yoktur; gizli dosyalar (.env, anahtarlar) sahnelenmez. İndeks ile çalışma ağacının satır sonları farklıysa (LF/CRLF) işlemden sonra uyarı görünür; "n satır uygulandı" mesajı liste yenilense de kalır.
+
+## Fark editöründe kenar çubuğundan satır seçimi
+Fark sekmesinde, değişen satırların yanındaki kenar çubuğunda küçük onay kutuları görünür. Kutuya tıklayarak satırı seç ya da bırak; **Shift+tık** iki tık arasındaki tüm satırları seçer. Klavyeyle: editör odaktayken **Boşluk** imlecin satırını seçer, **Shift+Boşluk** aralık seçer, **Ctrl/⌘+Enter** uygular, **Esc** seçimi temizler. Seçim varken blok çubuğunda **Seçili satırları sahnele** (sahne farkında: sahneden çıkar) ve **Seçili satırları geri al** düğmeleri çıkar; birden çok bloktan satır seçebilirsin. Her seçim ekran okuyucuya duyurulur. Satır içi görünümde kaldırılan satırlar kenardan seçilemez; blok listesindeki **Satırları seç** kullanılır. 400 satırdan büyük bloklarda satırlar sayfa sayfa listelenir, seçimin sayfalar arasında korunur.
+
+## Çakışma çözücü
+Birleştirme, cherry-pick, revert, rebase ya da stash uygulaması çakışma çıkarınca Git panelindeki çakışma bölümünde **Çakışmaları çöz** düğmesi görünür. Pencerede çakışmalı dosyalar listelenir. Metin dosyalarında her çakışma bloğu için **Bizimki**, **Onlarınki**, **İkisi** (varsa **Ortak ata**) seçersin; **Üç yönlü** sekmesi ortak ata, bizimki ve onlarınkini yan yana gösterir. **Kaydet** dosyayı yazar, **Kaydet ve sahnele** hiçbir blok açık değilse sahneler. İkili, silinmiş, özel ve gizli dosyalarda yalnız **Dosya: bizimki / onlarınki** seçilir. Dosyaya yazmadan önce özgün hâli `.git` klasörüne yedeklenir; çakışma işareti (`<<<<<<<`) kalan dosya sahnelenmez. **Tümünü geri al** bu oturumda çözdüklerini özgün çakışmaya döndürür (onay ister). Hepsi çözülünce **İşlemi sürdür** commit'i atar ya da işlemi bitirir; **İşlemi iptal et** her şeyi işlemden önceki hâle getirir. Veri cihazdan çıkmaz.
 
 ## Geçmişte daha fazla commit
 Commit grafiği ilk 150 commit'i gösterir. Altındaki **Daha fazla yükle** eski commit'leri 100'er 100'er ekler (en çok 2000). Dal ve birleştirme çizgileri sürer; bu görünüm salt okunurdur.

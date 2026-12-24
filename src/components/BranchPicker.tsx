@@ -4,6 +4,7 @@ import type { GitRefs, GitResult } from '../types';
 import { t } from '../i18n/uiText';
 import { explainGit } from '../services/gitExplain';
 import '../i18n/uiTextScm';
+import { useConfirm } from './ConfirmDialog';
 
 // VS Code'daki "dal veya etiket seç" hızlı seçici: dal geç, yeni dal, birleştir, dal/etiket sil.
 // Durum çubuğundaki dal düğmesi ve Git panelindeki menüler bunu açar.
@@ -35,6 +36,7 @@ export const BranchPicker: React.FC<Props> = ({ repo, mode: initialMode, current
   const [naming, setNaming] = useState<{ from?: string } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const { confirm, dialog } = useConfirm();
 
   useEffect(() => {
     let off = false;
@@ -107,7 +109,7 @@ export const BranchPicker: React.FC<Props> = ({ repo, mode: initialMode, current
     if (mode === 'delete') {
       return finish(async () => {
         const res = await api.gitDeleteBranch(repo, name, false);
-        if (!res.success && res.stderr === 'not-merged' && window.confirm(t('scmNotMerged'))) return api.gitDeleteBranch(repo, name, true);
+        if (!res.success && res.stderr === 'not-merged' && (await confirm(t('scmNotMerged'), { danger: true }))) return api.gitDeleteBranch(repo, name, true);
         return res;
       }, t('scmBranchDeleted'));
     }
@@ -136,6 +138,7 @@ export const BranchPicker: React.FC<Props> = ({ repo, mode: initialMode, current
               : t('bpPlaceholder');
 
   return (
+    <>
     <div className="fixed inset-0 z-[200]" onMouseDown={onClose}>
       <div
         role="dialog"
@@ -195,5 +198,7 @@ export const BranchPicker: React.FC<Props> = ({ repo, mode: initialMode, current
         )}
       </div>
     </div>
+    {dialog}
+    </>
   );
 };

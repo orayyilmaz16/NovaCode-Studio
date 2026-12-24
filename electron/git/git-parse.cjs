@@ -118,7 +118,7 @@ function parseBisectLog(text) {
     let m;
     if (/^git bisect start\b/.test(l)) r.started = true;
     else if ((m = /^# (good|bad|skip): \[([0-9a-f]{7,64})\] ?(.*)$/.exec(l))) r[m[1] === 'skip' ? 'skipped' : m[1]]++;
-    else if ((m = /^# first bad commit: \[([0-9a-f]{7,64})\] ?(.*)$/.exec(l))) r.first = { hash: m[1], subject: m[2].slice(0, 200) };
+    else if ((m = /^# first '?bad'? commit: \[([0-9a-f]{7,64})\] ?(.*)$/.exec(l))) r.first = { hash: m[1], subject: m[2].slice(0, 200) };
   }
   return r;
 }
@@ -161,6 +161,27 @@ function cleanQuery(q) {
   return n && n.length <= 100 && !/[\u0000-\u001f\u007f]/.test(n) ? n : null;
 }
 
+// ---------- Geçmiş çıktısı (git log) ----------
+/** `git log --shortstat --pretty=format:%x1e%h%x1f%an%x1f%ar%x1f%s%x1f%D%x1f%at%x1f%p` çıktısını commit nesnelerine çevirir. */
+const LOG_FORMAT = '--pretty=format:%x1e%h%x1f%an%x1f%ar%x1f%s%x1f%D%x1f%at%x1f%p';
+function parseLogRecords(stdout) {
+  return String(stdout || '').split('\x1e').filter((r) => r.trim()).map((rec) => {
+    const [head, ...rest] = rec.split('\n');
+    const [hash, author, when, subject, decor, at, par] = head.split('\x1f');
+    const refs = (decor || '').split(',').map((x) => x.trim().replace(/^HEAD -> /, '').replace(/^tag: /, '')).filter((x) => x && x !== 'HEAD');
+    const stat = rest.join(' ');
+    const num = (re) => { const m = re.exec(stat); return m ? Number(m[1]) : 0; };
+    return {
+      hash, author, when, subject, refs,
+      parents: (par || '').split(' ').filter(Boolean),
+      ts: Number(at) * 1000 || undefined,
+      files: num(/(\d+) files? changed/),
+      added: num(/(\d+) insertions?\(\+\)/),
+      deleted: num(/(\d+) deletions?\(-\)/)
+    };
+  });
+}
+
 // ---------- Satır sonu (CRLF / autocrlf) ----------
 /**
  * `git ls-files --eol -- <yol>` satırı: "i/lf    w/crlf  attr/text=auto eol=crlf\tyol".
@@ -187,5 +208,6 @@ module.exports = {
   parseBisectLog, parseBisectVars, SHA,
   cleanStashName, renamedStashMessage, STASH_NAME_MAX,
   mergeSearchResults, cleanQuery,
+  LOG_FORMAT, parseLogRecords,
   parseEol, eolWarning
 };

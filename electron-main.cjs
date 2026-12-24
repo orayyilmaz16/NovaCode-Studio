@@ -377,7 +377,7 @@ gitModule.register({ runGit: runGitCommand, github, isValidPath: withinWorkspace
 trustModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
 // Yerel eklenti çalışma ortamı (varsayılan KAPALI ayar `extSandbox`; docs/brain/details/eklenti-api-tasarimi.md): güvenilir + yerel klasör şartı modülde.
 extSandbox.create({
-  ipcMain, protocol, getWindow: () => mainWindow, appMetrics: () => app.getAppMetrics(),
+  ipcMain, protocol, getWindow: () => mainWindow, appMetrics: () => app.getAppMetrics(), appVersion: app.getVersion(),
   getRoot: () => workspaceRoot,
   isTrusted: (r) => trustModule.isTrusted(r),
   isRemote: (r) => !!(ssh && ssh.isRemote(r)),
@@ -385,7 +385,8 @@ extSandbox.create({
   folderKey: trustModule.folderKey,
   insideWorkspace: (p) => guards.insideWorkspace(p, true),
   isValidPath,
-  secretFile: require('./electron/security/secret-files.cjs').SECRET_FILE
+  secretFile: require('./electron/security/secret-files.cjs').SECRET_FILE,
+  searchText: (root, opts) => require('./electron/workspace/search.cjs').searchText(root, opts) // workspace.search: mevcut arama motoru (gizli dosya/ikili/yok-sayılan klasör korumaları orada)
 }).register();
 
 // ----------------------------------------------------
@@ -429,6 +430,7 @@ function registerDeferredModules() {
   debugModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
   require('./electron/workspace/templates.cjs').register({ ipcMain, dialog: require('electron').dialog, getWindow: () => mainWindow, openWorkspace: fsIpc.openWorkspace }); // başlangıç şablonları (docs/brain/actions/templates.md)
   require('./electron/workspace/sqlite.cjs').register({ ipcMain, isAllowed: fsIpc.isAllowedFile, dialog: require('electron').dialog, clipboard: require('electron').clipboard, getWindow: () => mainWindow, fromMain }); // SQLite görüntüleyici (docs/brain/actions/sqlite-viewer.md)
+  require('./electron/workspace/viewer-io.cjs').register({ ipcMain, isAllowed: fsIpc.isAllowedFile, dialog: require('electron').dialog, getWindow: () => mainWindow, fromMain }); // JSON akışlı dizin + CSV dışa aktarma (docs/brain/actions/data-viewers.md)
   require('./electron/dev/notebook-kernel.cjs').register({ ipcMain, getRoot: () => workspaceRoot, isTrusted: () => trustModule.isTrusted(workspaceRoot), dialog: require('electron').dialog, getWindow: () => mainWindow, fromMain }); // .ipynb çekirdeği (docs/brain/actions/notebook.md)
   require('./electron/dev/http-client.cjs').register({ ipcMain }); // .http istemcisi (docs/brain/actions/http-client.md)
   require('./electron/terminal/ports.cjs').register(); // Bağlantı noktaları sekmesi (yerel dinleyen portlar)

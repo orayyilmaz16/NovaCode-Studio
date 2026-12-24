@@ -104,6 +104,16 @@ export const EXTSB_TEXT = {
   esbClose: {
     tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
   },
+  oiExtChanged: {
+    tr: "“{name}” eklentisinin kodu çalışırken değişti; eklenti durduruldu. Yeniden çalıştırmak için paletten “Etkinleştir” komutuyla değişikliği gözden geçirip onayla.",
+    en: "The code of “{name}” changed while it was running; the extension was stopped. To run it again, review the change and approve it with the “Enable” command in the palette.",
+    de: "Der Code von „{name}“ hat sich während der Ausführung geändert; die Erweiterung wurde gestoppt. Prüfe die Änderung und bestätige sie über den Befehl „Aktivieren“ in der Palette, um sie erneut zu starten.",
+    ru: "Код расширения «{name}» изменился во время работы; расширение остановлено. Чтобы запустить его снова, проверь изменение и подтверди его командой «Включить» в палитре.",
+    ar: "تغيّر كود الإضافة «{name}» أثناء تشغيلها فتم إيقافها. لتشغيلها مجددًا راجع التغيير ووافق عليه عبر أمر «تفعيل» في لوحة الأوامر.",
+    es: "El código de «{name}» cambió mientras se ejecutaba; la extensión se detuvo. Para ejecutarla de nuevo, revisa el cambio y apruébalo con el comando «Activar» de la paleta.",
+    fr: "Le code de « {name} » a changé pendant l’exécution ; l’extension a été arrêtée. Pour la relancer, examine la modification et approuve-la avec la commande « Activer » de la palette.",
+    az: "“{name}” əlavəsinin kodu işləyərkən dəyişdi; əlavə dayandırıldı. Yenidən işə salmaq üçün dəyişikliyə baxıb paletdəki “Aktivləşdir” əmri ilə təsdiqlə.",
+  },
 } satisfies Record<string, Dict>;
 
 export type ExtSbTextKey = keyof typeof EXTSB_TEXT;

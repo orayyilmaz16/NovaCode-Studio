@@ -5,6 +5,8 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 import { timeAgo } from '../services/timeAgo';
 import { laneColor, layoutGraph, type GraphRow } from '../services/gitGraph';
+import { useRowWindow } from '../services/useRowWindow';
+import '../i18n/uiTextGitHist';
 import type { GitCommitInfo, GithubCommitAuthor, GithubProfile } from '../types';
 
 // Git geçmişi: dal topolojisi (şeritler, ayrılma/birleşme) + okunur satırlar. Satır yüksekliği sabit; şeritler satırlar arasında kesintisiz.
@@ -209,15 +211,21 @@ interface Props {
   hoverCards?: boolean;
   /** Oturum açık GitHub hesabı: bu hesabın commit'lerinde kendi fotoğrafı gösterilir */
   me?: GithubProfile | null;
+  /** Arama sonucu: commit'ler birbirine bağlı değildir; şerit çizilmez (düz liste). */
+  flat?: boolean;
 }
 
-export const GitHistory: React.FC<Props> = ({ commits, currentBranch, openCommit, onToggle, renderFiles, fetchAuthor, hoverCards = true, me }) => {
+export const GitHistory: React.FC<Props> = ({ commits, currentBranch, openCommit, onToggle, renderFiles, fetchAuthor, hoverCards = true, me, flat = false }) => {
   // Üst commit bilgisi yoksa (eski ana süreç) liste doğrusal sayılır
   const noParents = commits.length > 1 && commits.every((c) => c.parents === undefined);
   const layout = useMemo(
-    () => layoutGraph(commits.map((c, i) => ({ hash: c.hash, parents: c.parents ?? (commits[i + 1] ? [commits[i + 1].hash] : []) }))),
-    [commits]
+    () => layoutGraph(commits.map((c, i) => ({ hash: c.hash, parents: flat ? [] : (c.parents ?? (commits[i + 1] ? [commits[i + 1].hash] : [])) }))),
+    [commits, flat]
   );
+  // Uzun listede (300+) yalnız görünür satırlar çizilir; sabit satır yüksekliği + açık commit'in ölçülen ek yüksekliği
+  const openIndex = openCommit ? commits.findIndex((c) => c.hash === openCommit) : -1;
+  const win = useRowWindow({ count: commits.length, rowH: ROW_H, openIndex });
+  const { start, end } = win.range;
   const gutter = layout.laneCount * LANE_W + 6;
   // Ayrıntı kartı: kısa bir gecikmeden sonra açılır; fare çıkınca kapanır
   const [hover, setHover] = useState<{ hash: string; rect: DOMRect } | null>(null);
@@ -226,7 +234,6 @@ export const GitHistory: React.FC<Props> = ({ commits, currentBranch, openCommit
   // Yazar profili: satıra gelince hemen istenir (kart açılmadan yüklenmeye başlar); sonuç hash başına tutulur
   const [profiles, setProfiles] = useState<Record<string, GithubCommitAuthor | null>>({});
   const requested = useRef(new Set<string>());
-  const listRef = useRef<HTMLDivElement>(null);
   const loadAuthor = (hash: string) => {
     if (!fetchAuthor || requested.current.has(hash)) return;
     requested.current.add(hash);
@@ -264,7 +271,7 @@ export const GitHistory: React.FC<Props> = ({ commits, currentBranch, openCommit
 
   // Profiller yalnız satır ekrana gelince istenir (commit sayısı kadar istek atılmaz)
   useEffect(() => {
-    const root = listRef.current;
+    const root = win.listRef.current;
     if (!root || !fetchAuthor || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(
       (entries) => entries.forEach((en) => { if (en.isIntersecting) loadAuthor((en.target as HTMLElement).dataset.hash || ''); }),
@@ -273,19 +280,21 @@ export const GitHistory: React.FC<Props> = ({ commits, currentBranch, openCommit
     root.querySelectorAll<HTMLElement>('[data-hash]').forEach((el) => io.observe(el));
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [commits, fetchAuthor]);
+  }, [commits, fetchAuthor, start, end]);
 
   return (
-    <div role="list" ref={listRef} className="min-w-0 pb-1">
+    <div role="list" ref={win.listRef} aria-label={t('ghxListLabel')} className="min-w-0 pb-1">
       {noParents && <div className="mx-1 mb-1.5 px-2 py-1 rounded bg-amber-500/10 text-[11px] text-amber-300">{t('histNeedRestart')}</div>}
-      {commits.map((c, i) => {
+      {win.range.before > 0 && <div aria-hidden style={{ height: win.range.before }} />}
+      {commits.slice(start, end).map((c, k) => {
+        const i = start + k;
         const row = layout.rows[i];
         const open = openCommit === c.hash;
         const refs = c.refs ?? [];
         const isHead = !!currentBranch && refs.includes(currentBranch);
         const color = laneColor(row.lane);
         return (
-          <div key={c.hash} role="listitem" data-hash={c.hash} className="min-w-0">
+          <div key={c.hash} role="listitem" data-hash={c.hash} className="min-w-0" {...(win.enabled ? { 'aria-setsize': commits.length, 'aria-posinset': i + 1 } : {})}>
             <button
               onClick={() => onToggle(c.hash)}
               aria-expanded={open}
@@ -333,6 +342,7 @@ export const GitHistory: React.FC<Props> = ({ commits, currentBranch, openCommit
             </button>
             {/* Açılış: yükseklik 0fr↔1fr ve opaklık aynı eğriyle; kapalıyken yer kaplamaz ve odak almaz */}
             <div
+              ref={open && win.enabled ? win.measureOpen : undefined}
               inert={!open}
               aria-hidden={!open}
               style={{ display: 'grid', gridTemplateRows: open ? '1fr' : '0fr', opacity: open ? 1 : 0, transition: 'grid-template-rows var(--dur-slow) var(--ease-out-soft), opacity var(--dur-base) ease' }}
@@ -349,6 +359,7 @@ export const GitHistory: React.FC<Props> = ({ commits, currentBranch, openCommit
           </div>
         );
       })}
+      {win.range.after > 0 && <div aria-hidden style={{ height: win.range.after }} />}
       {hover && hoverCommit && createPortal(<HoverCard c={hoverCommit} anchor={hover.rect} currentBranch={currentBranch} profile={profiles[hover.hash]} onEnter={keepOpen} onLeave={closeNow} />, document.body)}
     </div>
   );

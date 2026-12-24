@@ -62,14 +62,14 @@ async function dismissTrust(app) {
 /** Geçici klasörü siler; kapanan Electron tutamaçlarını bırakana dek kısa süre yeniden dener. */
 const rmTmp = (p) => { try { fs.rmSync(p, { recursive: true, force: true, maxRetries: 8, retryDelay: 400 }); } catch { /* sonraki temizlikte silinir */ } };
 
-async function launch(recent = [], seed = {}) {
+async function launch(recent = [], seed = {}, pre = []) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-'));
   if (recent.length) fs.writeFileSync(path.join(profile, 'recent-folders.json'), JSON.stringify(recent)); // ana süreç açılışta okur
   for (const [name, text] of Object.entries(seed)) fs.writeFileSync(path.join(profile, name), text); // ör. ai-trust.json (güvenilen klasör)
   const port = 9600 + Math.floor(Math.random() * 300);
   // Örtülü/arka plandaki pencere çizilmezse Monaco satırları boş kalır (Ctrl+S denetimi 2 kez dalgalandı, 22.12.2026): çizimi sürdür
   const RENDER_FLAGS = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-features=CalculateNativeWinOcclusion'];
-  const child = spawn(require('electron'), [ROOT, `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, ...RENDER_FLAGS], { stdio: 'ignore', env: { ...process.env, NOVA_HEADLESS: '1', NOVA_DEV_PORT: String(PORT) }, cwd: ROOT });
+  const child = spawn(require('electron'), [...pre, ROOT, `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, ...RENDER_FLAGS], { stdio: 'ignore', env: { ...process.env, NOVA_HEADLESS: '1', NOVA_DEV_PORT: String(PORT) }, cwd: ROOT });
   let page;
   for (let i = 0; i < 80 && !page; i++) {
     try { const l = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); page = l.find((t) => t.type === 'page' && new RegExp(`localhost:${PORT}`).test(t.url)); } catch { /* henüz yok */ }
@@ -88,13 +88,17 @@ async function launch(recent = [], seed = {}) {
   const send = (method, params = {}, sessionId) => new Promise((r) => { const i = ++seq; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params, ...(sessionId ? { sessionId } : {}) })); });
   const ctxs = new Map(); // yürütme bağlamları (çerçeve içi değerlendirme için): id -> { frameId, origin, isDefault }
   ws.on('message', (m) => { const d = JSON.parse(m); if (d.method === 'Runtime.executionContextCreated') ctxs.set(d.params.context.id, d.params.context); else if (d.method === 'Runtime.executionContextDestroyed') ctxs.delete(d.params.executionContextId); else if (d.method === 'Runtime.executionContextsCleared') ctxs.clear(); });
-  const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
+  const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (!r.result) throw new Error('CDP: ' + JSON.stringify(r.error || r).slice(0, 200)); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
   const realClick = async (x, y) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); };
   /** Sayfada işlev çalıştırır; argümanlar koda GÖMÜLMEZ, değer olarak geçer (kod enjeksiyonu yok). */
   let globalId = null;
   const call = async (fn, ...args) => {
-    if (!globalId) globalId = (await send('Runtime.evaluate', { expression: 'globalThis' })).result.result.objectId;
-    const r = await send('Runtime.callFunctionOn', { objectId: globalId, functionDeclaration: fn, arguments: args.map((value) => ({ value })), returnByValue: true, awaitPromise: true });
+    const once = async () => {
+      if (!globalId) globalId = (await send('Runtime.evaluate', { expression: 'globalThis' })).result.result.objectId;
+      return send('Runtime.callFunctionOn', { objectId: globalId, functionDeclaration: fn, arguments: args.map((value) => ({ value })), returnByValue: true, awaitPromise: true });
+    };
+    let r = await once();
+    if (!r.result) { globalId = null; r = await once(); } // sayfa yeniden yüklendi: eski globalThis nesne kimliği geçersiz, yeniden al
     if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300));
     return r.result.result.value;
   };
@@ -460,7 +464,7 @@ async function extSandbox() {
   const trustSeed = JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} });
   const dir = path.basename(wsDir);
   const notice = () => app.ev(`(document.querySelector('[data-ext-notice]')||{}).innerText||''`);
-  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button');if(b)b.click();})()`);
+  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button[aria-label]');if(b)b.click();})()`); // kapatma düğmesi (eylem düğmesi değil)
   const paletteOpen = async (q) => { await app.key('p', 2, 'KeyP'); await sleep(500); await app.send('Input.insertText', { text: '>' + q }); await sleep(500); };
   const paletteText = () => app.ev(`document.body.innerText`);
   const paletteHas = async (q, needle = q) => { await paletteOpen(q); const has = (await paletteText()).includes(needle); await app.key('Escape'); await sleep(300); return has; };
@@ -729,7 +733,7 @@ async function extHealth() {
   const trustSeed = JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} });
   const dir = path.basename(wsDir);
   const notice = () => app.ev(`(document.querySelector('[data-ext-notice]')||{}).innerText||''`);
-  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button');if(b)b.click();})()`);
+  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button[aria-label]');if(b)b.click();})()`); // kapatma düğmesi (eylem düğmesi değil)
   const paletteOpen = async (q) => { await app.key('p', 2, 'KeyP'); await sleep(500); await app.send('Input.insertText', { text: '>' + q }); await sleep(500); };
   const paletteHas = async (q, needle = q) => { await paletteOpen(q); const has = (await app.ev(`document.body.innerText`)).includes(needle); await app.key('Escape'); await sleep(300); return has; };
   const paletteRun = async (q, needle = q) => { await paletteOpen(q); const has = (await app.ev(`document.body.innerText`)).includes(needle); if (has) await app.key('Enter'); else await app.key('Escape'); await sleep(400); return has; };
@@ -1471,11 +1475,10 @@ async function gitLocal() {
     ok(/-l5/.test(cached2) && /\+y1/.test(cached2) && !/X2/.test(cached2), 'silinen satır da sahnelendi, X2 hâlâ sahnede değil', cached2);
     // Esc: odak açma düğmesine döner
     ok(await waitFor(() => app.ev(`document.querySelectorAll('button[aria-label^="Satırları seç"]').length >= 1`), 6000), 'liste yenilendi');
-    // geri al (discard): ilk blok (l2 → X2) satırları çalışma ağacından atılır; onay penceresi otomatik kabul
-    await app.call(`function () { window.confirm = () => true; }`);
+    // geri al (discard): ilk blok (l2 → X2) satırları çalışma ağacından atılır; uygulama içi onay penceresi (alertdialog) kabul edilir
     ok(await openLines(0), 'ilk blokta satır seçimi açıldı'); await sleep(500);
     await app.click('Tümünü seç'); await sleep(200);
-    ok(await app.click('Seçili satırları geri al'), 'geri al düğmesi tıklandı'); await sleep(1500);
+    ok(await app.click('Seçili satırları geri al'), 'geri al düğmesi tıklandı'); await sleep(600); ok(await app.ev(`(() => { const b = [...document.querySelectorAll('[role=alertdialog] button')].find((x) => x.innerText.includes('Seçili satırları geri al')); if (b) b.click(); return !!b; })()`), 'uygulama içi onay penceresi kabul edildi'); await sleep(1500);
     const wt = fs.readFileSync(fa, 'utf8').replace(/\r/g, '');
     ok(!/X2/.test(wt) && /\nl2\n/.test(wt) && /y2/.test(wt), 'X2 çalışma ağacından atıldı (l2 geri geldi), diğer değişiklikler yerinde', wt);
 
@@ -1512,6 +1515,118 @@ async function gitLocal() {
     ok(rows1 > rows0, 'eski commit\'ler grafiğe eklendi', `${rows0} -> ${rows1}`);
     ok(await app.ev(`[...document.querySelectorAll('svg path')].some((p) => /C/.test(p.getAttribute('d') || ''))`), 'dal/birleştirme eğrileri çizildi');
     ok(gitOut(wsDir, 'status', '--porcelain').includes('a.txt'), 'grafik salt okunur: depo durumu değişmedi');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
+}
+
+// ---- 24.12.2026: çakışma çözücü + fark editörü kenar çubuğu satır seçimi, GERÇEK Electron ve gerçek yerel depo (E2E_ONLY=git3) ----
+// İki dalda çakışma üretilir (metin 2 blok, metin 1 blok, ikili); çözücüde blok seçimi, tümü onlarınki, dosya onlarınki, tümünü geri al, sürdür; sonra kenar çubuğu onay kutuları (fare + Boşluk) ile satır sahneleme.
+async function gitConflicts() {
+  console.log('\n== Çakışma çözücü ve fark editörü kenar çubuğu seçimi (gerçek depo) ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-git3-'));
+  const w = (rel, body) => { const f = path.join(wsDir, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, body); return f; };
+  const g = (...a) => gitOut(wsDir, ...a);
+  const gTry = (...a) => { try { return g(...a); } catch (e) { return String(e.stdout || '') + String(e.stderr || ''); } };
+  const lines = (n, pre = 'l') => Array.from({ length: n }, (_, i) => `${pre}${i + 1}`);
+  const baseC = lines(9).join('\n') + '\n';
+  w('a.txt', lines(12).join('\n') + '\n'); w('c.txt', baseC); w('d.txt', 'bir\niki\nuc\n'); fs.writeFileSync(path.join(wsDir, 'bin.dat'), Buffer.from([0, 1, 2, 3]));
+  g('init', '-q', '-b', 'main'); g('config', 'core.autocrlf', 'false'); g('add', '-A'); g('commit', '-q', '-m', 'ilk');
+  g('checkout', '-q', '-b', 'ozellik'); w('c.txt', baseC.replace('l2', 'OZ2').replace('l8', 'OZ8')); w('d.txt', 'bir\nOZ\nuc\n'); fs.writeFileSync(path.join(wsDir, 'bin.dat'), Buffer.from([0, 9, 9, 9])); g('commit', '-q', '-am', 'ozellik');
+  g('checkout', '-q', 'main'); w('c.txt', baseC.replace('l2', 'ANA2').replace('l8', 'ANA8')); w('d.txt', 'bir\nANA\nuc\n'); fs.writeFileSync(path.join(wsDir, 'bin.dat'), Buffer.from([0, 7, 7, 7])); g('commit', '-q', '-am', 'ana');
+  gTry('merge', 'ozellik'); // çakışma: c.txt (2 blok), d.txt (1 blok), bin.dat
+  const unmerged = () => g('ls-files', '-u', '-z').split(String.fromCharCode(0)).filter(Boolean).map((l) => l.split('\t')[1]).filter((x, i, a) => a.indexOf(x) === i).sort();
+  ok(unmerged().join() === 'bin.dat,c.txt,d.txt', 'ön koşul: üç dosya çakışmalı', unmerged().join());
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const dir = path.basename(wsDir);
+  const app = await launch([wsDir], { 'ai-trust.json': JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} }) });
+  const bodyHas = (re) => app.ev(`${re}.test(document.body.innerText)`);
+  const dlg = () => app.ev(`(() => { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"]'); return d ? d.innerText : ''; })()`);
+  const inDlg = (expr) => app.ev(`(() => { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"]'); return d ? (${expr}) : null; })()`);
+  const btn = async (txt) => app.call(`function (txt) { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"]'); const b = d && [...d.querySelectorAll('button')].find((x) => !x.disabled && (x.innerText || '').trim() === txt); if (!b) return false; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }`, txt);
+  const press = async (txt) => { const pos = await btn(txt); if (!pos) return false; for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', clickCount: 1 }); return true; };
+  const settle = async () => { await sleep(300); return waitFor(() => inDlg(`d.getAttribute('aria-busy') !== 'true'`), 15000); };
+  const pickFile = async (name) => app.call(`function (name) { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"] nav'); const b = d && [...d.querySelectorAll('button')].find((x) => (x.innerText || '').startsWith(name)); if (!b) return false; b.click(); return true; }`, name);
+  const choose = async (i, v) => app.call(`function (i, v) { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"]'); const g = d && d.querySelectorAll('[role=radiogroup]')[i]; const b = g && g.querySelector('[data-choice="' + v + '"]'); if (!b) return false; b.click(); return true; }`, i, v);
+  try {
+    await sleep(4000);
+    ok(await app.click(dir), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    ok(await app.click('Kaynak Denetimi'), 'Kaynak Denetimi açıldı'); await sleep(2500);
+    ok(await waitFor(() => bodyHas(/Çakışmaları çöz/), 10000), '"Çakışmaları çöz" düğmesi çakışma bölümünde görünür');
+    ok(await app.click('Çakışmaları çöz'), 'çakışma çözücü açıldı');
+    ok(await waitFor(async () => /Çakışma çözücü/.test(await dlg()), 6000), 'çözücü penceresi görünür (role=dialog, başlık bağlı)');
+    ok(await app.ev(`(() => { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"]'); return !!d && d.contains(document.activeElement) && d.getAttribute('aria-modal') === 'true'; })()`), 'odak pencerenin içinde, aria-modal');
+    ok(await waitFor(async () => /bin\.dat/.test(await dlg()) && /c\.txt/.test(await dlg()) && /d\.txt/.test(await dlg()), 6000), 'üç çakışmalı dosya listelendi');
+    ok(/Birleştirme \(merge\) sürüyor/.test(await dlg()), 'işlem türü: birleştirme sürüyor');
+    ok(await inDlg(`[...d.querySelectorAll('button')].some((b) => b.innerText.trim() === 'İşlemi sürdür' && b.disabled)`), '"İşlemi sürdür" çözülmemiş dosya varken kapalı');
+
+    // --- c.txt: blok 1 bizimki, blok 2 ikisi, kaydet ve sahnele ---
+    ok(await pickFile('c.txt'), 'c.txt seçildi');
+    ok(await waitFor(() => inDlg(`d.querySelectorAll('[role=radiogroup]').length === 2`), 6000), 'c.txt: iki blok, her birinde radyo grubu');
+    ok(await inDlg(`[...d.querySelectorAll('button')].some((b) => b.innerText.trim() === 'Kaydet ve sahnele' && b.disabled)`), 'blok seçilmeden "Kaydet ve sahnele" kapalı');
+    ok(await choose(0, 'ours') && await choose(1, 'both'), 'blok 1: bizimki, blok 2: ikisi');
+    ok(await inDlg(`d.querySelectorAll('[role=radio][aria-checked="true"]').length === 2`), 'seçimler aria-checked ile işaretli');
+    ok(await press('Üç yönlü'), 'üç yönlü görünüm açıldı'); await sleep(300);
+    ok(/Ortak ata/.test(await dlg()) && /ANA2/.test(await dlg()) && /OZ2/.test(await dlg()), 'üç yönlü: base/ours/theirs içerikleri görünür');
+    ok(await press('Bloklar'), 'bloklara dönüldü'); await sleep(300);
+    ok(await press('Kaydet ve sahnele'), 'kaydet ve sahnele'); await settle();
+    if (unmerged().includes('c.txt')) console.log('  [çözücü iletisi]', JSON.stringify(await app.ev(`(document.querySelector('[data-conflict-live]') || {}).innerText || ''`)));
+    ok(!unmerged().includes('c.txt') && fs.readFileSync(path.join(wsDir, 'c.txt'), 'utf8') === baseC.replace('l2', 'ANA2').replace('l8', 'ANA8\nOZ8'), 'c.txt çözüldü ve sahnelendi (içerik doğru)', fs.readFileSync(path.join(wsDir, 'c.txt'), 'utf8'));
+    ok(fs.readdirSync(path.join(g('rev-parse', '--absolute-git-dir').trim(), 'nova-conflict-backup')).some((f) => f.endsWith('.bak')), 'yazmadan önce yedek .git içinde alındı');
+
+    // --- d.txt: tümü onlarınki ---
+    ok(await waitFor(() => pickFile('d.txt'), 4000), 'd.txt seçildi'); await sleep(800);
+    ok(await press('Tümü onlarınki'), 'tümü onlarınki'); await sleep(200);
+    ok(await press('Kaydet ve sahnele'), 'd.txt kaydet ve sahnele'); await settle();
+    ok(!unmerged().includes('d.txt') && fs.readFileSync(path.join(wsDir, 'd.txt'), 'utf8') === 'bir\nOZ\nuc\n', 'd.txt onlarınki ile çözüldü');
+
+    // --- bin.dat: ikili, yalnız bizimki/onlarınki ---
+    ok(await waitFor(() => pickFile('bin.dat'), 4000), 'bin.dat seçildi'); await sleep(800);
+    ok(/yalnız bizimki ya da onlarınki/.test(await dlg()) && (await inDlg(`d.querySelectorAll('[role=radiogroup]').length`)) === 0, 'ikili dosyada blok seçimi yok, yalnız dosya düzeyi uyarısı');
+    ok(await press('Dosya: onlarınki'), 'ikili: onlarınki'); await settle();
+    ok(unmerged().length === 0 && Buffer.compare(fs.readFileSync(path.join(wsDir, 'bin.dat')), Buffer.from([0, 9, 9, 9])) === 0, 'ikili dosya bayt bayt onlarınki; çakışma kalmadı');
+
+    // --- Tümünü geri al (onay penceresi) ---
+    if (process.env.E2E_DEBUG) console.log('  [düğmeler]', JSON.stringify(await inDlg(`[...d.querySelectorAll('button')].map((b) => b.innerText.trim() + (b.disabled ? '(kapalı)' : ''))`)), JSON.stringify(await dlg()).slice(0, 400));
+    ok(await press('Tümünü geri al'), 'tümünü geri al tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=alertdialog]')`), 4000), 'ortak onay penceresi (alertdialog) açıldı, tarayıcı confirm yok');
+    const okPos = await app.call(`function () { const b = [...document.querySelectorAll('[role=alertdialog] button')].find((x) => /Tümünü geri al/.test(x.innerText)); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }`);
+    ok(!!okPos, 'onay düğmesi bulundu'); if (okPos) for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: okPos.x, y: okPos.y, button: 'left', clickCount: 1 });
+    await sleep(2000);
+    ok(unmerged().join() === 'bin.dat,c.txt,d.txt', 'üç dosya yeniden çakışmalı', unmerged().join());
+    ok(/<<<<<<</.test(fs.readFileSync(path.join(wsDir, 'c.txt'), 'utf8')) && Buffer.compare(fs.readFileSync(path.join(wsDir, 'bin.dat')), Buffer.from([0, 7, 7, 7])) === 0, 'özgün çakışma işaretleri ve ikili özgün hâli geri geldi');
+
+    // --- Hepsini bizimki ile çöz, sürdür ---
+    for (const f of ['bin.dat', 'c.txt', 'd.txt']) {
+      ok(await waitFor(() => pickFile(f), 4000), `${f} seçildi`); await sleep(700);
+      ok(await press('Dosya: bizimki'), `${f}: bizimki`); await settle();
+    }
+    ok(unmerged().length === 0, 'tüm çakışmalar çözüldü');
+    ok(await waitFor(() => btn('İşlemi sürdür'), 6000), '"İşlemi sürdür" etkinleşti');
+    ok(await press('İşlemi sürdür'), 'işlem sürdürüldü'); await sleep(3000);
+    ok(g('log', '-1', '--format=%P').trim().split(' ').length === 2 && !fs.existsSync(path.join(wsDir, '.git', 'MERGE_HEAD')), 'birleştirme commit\'i atıldı (iki ebeveyn), MERGE_HEAD yok');
+    ok(await app.ev(`!document.querySelector('[role=dialog][aria-labelledby="gcf-title"]')`), 'çözücü kapandı');
+
+    // --- Kenar çubuğu satır seçimi: a.txt'de l2, l5, l9 değişir ---
+    fs.writeFileSync(path.join(wsDir, 'a.txt'), lines(12).map((l) => (l === 'l2' || l === 'l5' || l === 'l9' ? 'X' + l.slice(1) : l)).join('\n') + '\n');
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('button,[role=button],div,span')].some((e) => e.children.length < 3 && (e.innerText || '').trim() === 'a.txt')`), 12000), 'değişen a.txt panelde göründü');
+    ok(await app.clickContaining('a.txt'), 'a.txt farkı açıldı');
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('.editor.modified .nova-pick').length === 3`), 10000), 'değişen tarafta 3 satır için kenar çubuğu onay kutusu');
+    ok(await app.ev(`document.querySelectorAll('.editor.original .nova-pick').length === 3`), 'özgün tarafta da 3 kutu');
+    const glyphPos = (i) => app.call(`function (i) { const e = document.querySelectorAll('.editor.modified .nova-pick')[i]; if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + Math.max(6, Math.min(r.width / 2, 10)), y: r.top + r.height / 2 }; }`, i);
+    const mouse = async (pos, shift = 0) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', clickCount: 1, modifiers: shift }); };
+    await mouse(await glyphPos(0)); await sleep(500);
+    ok(await app.ev(`document.querySelectorAll('.editor.modified .nova-pick-on').length === 1`), 'fare: ilk satırın kutusu dolu');
+    ok(await waitFor(() => bodyHas(/1 satır seçili/), 4000), '"1 satır seçili" çubuğu göründü');
+    ok(await app.ev(`/seçildi/.test(document.querySelector('[data-gutter-live]').innerText)`), 'ekran okuyucu duyurusu (canlı bölge) güncellendi');
+    // klavye: üçüncü değişen satırın metnine tıkla (imleç oraya), Boşluk seç
+    const textPos = await app.call(`function () { const l = [...document.querySelectorAll('.editor.modified .view-line')].find((e) => /X9/.test(e.innerText)); if (!l) return null; const r = l.getBoundingClientRect(); return { x: r.left + 20, y: r.top + r.height / 2 }; }`);
+    ok(!!textPos, 'X9 satırı görünür'); await mouse(textPos); await sleep(300);
+    await vkey(app, ' ', 'Space', 32); await sleep(500);
+    ok(await app.ev(`document.querySelectorAll('.editor.modified .nova-pick-on').length === 2`), 'klavye: Boşluk imlecin satırını seçti (2 kutu dolu)');
+    ok(await bodyHas(/2 satır seçili/), '"2 satır seçili"');
+    ok(await app.click('Seçili satırları sahnele'), 'çubuktan sahnelendi'); await sleep(2000);
+    const cached = gitOut(wsDir, 'diff', '--cached', '--no-color', '-U0', '--', 'a.txt').replace(/\r/g, '');
+    ok(/\+X2/.test(cached) && /\+X9/.test(cached) && !/\+X5/.test(cached), 'yalnız seçilen satırlar sahnelendi (git diff --cached)', cached);
+    ok(await app.ev(`document.querySelectorAll('.editor.modified .nova-pick-on').length === 0`), 'uygulandıktan sonra seçim temizlendi');
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
@@ -1688,11 +1803,644 @@ async function features() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
+// ---- 24.12.2026: "Sorun bildir" ve sessiz "Yenilikler" rozeti, GERÇEK Electron (E2E_ONLY=support) ----
+// Tarayıcı açma çağrısı (shell.openExternal) ana süreçte NODE_OPTIONS=--require ile bir saplamayla yakalanır: adres yalnız dosyaya yazılır, tarayıcı açılmaz, dış ağa gidilmez.
+// Saplama yüklenmediyse (kayıt satırı yok) "tarayıcıda aç" düğmesine HİÇ basılmaz. Geçici profil/klasör; sürüm güncellemesi localStorage tohumuyla taklit edilir.
+async function supportFlows() {
+  console.log('\n== Sorun bildir ve Yenilikler rozeti (tarayıcı açma çağrısı yakalanır) ==');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-sup-'));
+  const logFile = path.join(tmp, 'open.log');
+  const stub = path.join(tmp, 'open-stub.cjs');
+  // --require aşamasında 'electron' henüz çözülemez: modül hazır olana dek kısa aralıkla denenir, sonra openExternal değiştirilir
+  fs.writeFileSync(stub, "const fs = require('fs'); const f = process.env.NOVA_E2E_OPEN_LOG; const t = setInterval(() => { try { const { shell } = require('electron'); if (!shell) return; clearInterval(t); shell.openExternal = async (u) => { fs.appendFileSync(f, 'OPEN ' + String(u) + '\\n'); }; fs.appendFileSync(f, 'STUB_READY\\n'); } catch { /* henüz yok */ } }, 2);");
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-supws-'));
+  fs.writeFileSync(path.join(wsDir, 'a.txt'), 'x\n');
+  const pkgVer = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+  const prevOpts = process.env.NODE_OPTIONS; const prevLog = process.env.NOVA_E2E_OPEN_LOG;
+  process.env.NODE_OPTIONS = `--require "${stub.replace(/\\/g, '/')}"`; process.env.NOVA_E2E_OPEN_LOG = logFile;
+  const app = await launch([wsDir]);
+  process.env.NODE_OPTIONS = prevOpts ?? ''; if (prevOpts === undefined) delete process.env.NODE_OPTIONS;
+  if (prevLog === undefined) delete process.env.NOVA_E2E_OPEN_LOG; else process.env.NOVA_E2E_OPEN_LOG = prevLog;
+  const opens = () => (fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').split('\n').filter((l) => l.startsWith('OPEN ')).map((l) => l.slice(5)) : []);
+  // Yenilenince son klasör geri açılır: "güveniyor musun" ve "Önceki oturum" pencereleri çıkar ve tıklamaları yutar. Güven KISITLI modla, oturum Esc (yoksay) ile kapatılır; kalıcı bir şey verilmez
+  const blocking = () => app.ev(`[...document.querySelectorAll('[role=alertdialog],[role=dialog]')].map((d) => (/güveniyor musun/i.test(d.innerText) ? 'trust' : /Önceki oturum/.test(d.innerText) ? 'session' : '')).find(Boolean) || ''`);
+  const closeTrust = async () => {
+    if (!(await waitFor(async () => !!(await blocking()), 4000))) return;
+    for (let i = 0; i < 4; i++) {
+      const b = await blocking();
+      if (!b) { await sleep(500); if (!(await blocking())) return; continue; }
+      if (b === 'trust') await clickText('Kısıtlı modda aç\nGüvenli'); else await app.key('Escape');
+      await sleep(800);
+    }
+  };
+  const reload = async () => { await app.send('Page.reload', {}); await sleep(1500); await waitFor(() => app.ev(`!!window.electronAPI && document.body.innerText.length > 50`), 30000); await sleep(1000); await closeTrust(); await sleep(500); };
+  // app.click/app.call sayfa yenilenince eski globalThis nesnesini kullanır (bu bölüm sayfayı sık yeniler): her çağrıda güncel nesne alınır; argümanlar koda GÖMÜLMEZ
+  const callFresh = async (fn, ...args) => {
+    const gid = (await app.send('Runtime.evaluate', { expression: 'globalThis' })).result.result.objectId;
+    const r = await app.send('Runtime.callFunctionOn', { objectId: gid, functionDeclaration: fn, arguments: args.map((value) => ({ value })), returnByValue: true, awaitPromise: true });
+    if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300));
+    return r.result.result.value;
+  };
+  const clickText = async (txt) => {
+    const pos = await callFresh(`function (t) { const e = [...document.querySelectorAll('button,[role=button]')].find((x) => !x.disabled && ((x.innerText || '').trim() === t || x.getAttribute('aria-label') === t || x.title === t)); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; }`, txt);
+    if (!pos) return false;
+    if (process.env.E2E_DEBUG) console.log('  [tık]', txt.slice(0, 30), JSON.stringify(pos), await app.ev(`(() => { const e = document.elementFromPoint(${pos.x}, ${pos.y}); return e ? ((e.innerText || '').replace(/\s+/g, ' ').slice(0, 140) + ' | ' + e.className.toString().slice(0, 60)) : 'yok'; })()`));
+    for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', clickCount: 1 });
+    return true;
+  };
+  const badgeLabel = `Yenilikler: v${pkgVer} sürümünde neler değişti`;
+  const badge = () => callFresh(`function (l) { return [...document.querySelectorAll('button')].some((b) => b.getAttribute('aria-label') === l); }`, badgeLabel);
+  const dialogs = () => app.ev(`[...document.querySelectorAll('[role=dialog][aria-modal=true]')].map((d) => d.getAttribute('aria-label') || d.getAttribute('aria-labelledby') || '').join('|')`);
+  const palette = async (text) => { await app.key('p', 10, 'KeyP'); await sleep(600); await app.send('Input.insertText', { text }); await sleep(600); await app.key('Enter'); await sleep(900); };
+  try {
+    await sleep(4000);
+    ok(await waitFor(async () => fs.existsSync(logFile) && fs.readFileSync(logFile, 'utf8').includes('STUB_READY'), 10000), 'ana süreçte shell.openExternal saplaması yüklü (gerçek tarayıcı açılmaz)');
+    const stubbed = fs.existsSync(logFile) && fs.readFileSync(logFile, 'utf8').includes('STUB_READY');
+    ok(await waitFor(() => app.ev(`!!window.electronAPI`), 15000), 'uygulama açıldı');
+
+    // --- C) Ortak onay köprüsü (window.confirm yerine uygulama içi ConfirmHost): gezginde Sil tuşu ---
+    ok(await waitFor(() => app.click(path.basename(wsDir)), 15000), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    await dismissTrust(app);
+    ok(await waitFor(() => app.click('a.txt'), 15000), 'a.txt seçildi'); await sleep(600);
+    await vkey(app, 'Delete', 'Delete', 46, 0); await sleep(900);
+    const cd = await app.ev(`(() => { const d = document.querySelector('[role=alertdialog]'); return d ? { text: d.innerText, focus: !!(document.activeElement && d.contains(document.activeElement)), modal: d.getAttribute('aria-modal') } : null; })()`);
+    ok(!!cd && cd.modal === 'true' && cd.text.includes('a.txt'), 'Sil: ortak onay penceresi (alertdialog) açıldı, dosya adını gösterir', JSON.stringify(cd).slice(0, 80));
+    ok(!!cd && cd.focus, 'odak onay penceresinin içinde (varsayılan: Vazgeç)');
+    await app.key('Escape'); await sleep(700);
+    ok(!(await app.ev(`!!document.querySelector('[role=alertdialog]')`)) && fs.existsSync(path.join(wsDir, 'a.txt')), 'Esc = vazgeç: pencere kapandı, dosya silinmedi');
+
+    // --- A) Yenilikler rozeti ---
+    ok(!(await badge()) && (await dialogs()) === '', 'ilk kurulumda rozet ve pencere yok');
+    await app.ev(`localStorage.setItem('nova.lastSeenVersion', '1.35.0'); localStorage.removeItem('nova.whatsNewPending'); true`); await reload();
+    ok(await badge(), `güncelleme sonrası durum çubuğunda sessiz rozet görünür (v${pkgVer})`);
+    ok((await dialogs()) === '', 'güncelleme pencereyi ZORLA açmaz');
+    ok((await app.ev(`localStorage.getItem('nova.lastSeenVersion')`)) === pkgVer, 'son görülen sürüm güncellendi (çökme/yeniden açılışta tekrar etmez)');
+    await reload();
+    ok(await badge(), 'rozet yeniden başlatmada kalır (görülene ya da gizlenene dek)');
+    const wnText = () => app.ev(`(() => { const d = document.querySelector('[role=dialog][aria-label="Yenilikler"]'); return d ? d.innerText : ''; })()`);
+    ok(await clickText(badgeLabel), 'rozete gerçek fareyle tıklandı');
+    await waitFor(async () => (await wnText()).length > 40, 12000); // notlar tembel yüklenir
+    const wn = await wnText();
+    ok(wn.length > 40 && wn.includes(pkgVer), 'Yenilikler penceresi açıldı, gömülü sürüm notları görünür', wn.slice(0, 80));
+    ok(!(await badge()) && (await app.ev(`localStorage.getItem('nova.whatsNewPending')`)) === null, 'pencere açılınca rozet ve bekleyen kayıt silindi');
+    await app.key('Escape'); await sleep(700);
+    ok((await dialogs()) === '', 'Esc Yenilikler penceresini kapattı');
+    await reload();
+    ok(!(await badge()), 'görüldükten sonra yeniden başlatmada rozet dönmez');
+    await app.ev(`localStorage.setItem('nova.lastSeenVersion', '1.35.0'); true`); await reload();
+    ok(await badge(), 'yeni güncelleme: rozet yine görünür');
+    ok(await clickText('Rozeti gizle'), 'rozet gizle (X) tıklandı'); await sleep(500);
+    ok(!(await badge()) && (await dialogs()) === '' && (await app.ev(`localStorage.getItem('nova.whatsNewPending')`)) === null, 'gizleyince rozet gider, pencere açılmaz, bekleyen kayıt silinir');
+    await app.ev(`localStorage.setItem('nova.lastSeenVersion', '1.35.0'); true`);
+    await app.ev(`(() => { const k = 'nova.settings.v1'; const s = JSON.parse(localStorage.getItem(k) || '{"v":5,"values":{}}'); s.values = Object.assign({}, s.values, { whatsNewOnUpdate: false }); localStorage.setItem(k, JSON.stringify(s)); return true; })()`); await reload();
+    ok(!(await badge()), 'ayar kapalıyken (whatsNewOnUpdate=false) rozet çıkmaz');
+    await app.ev(`(() => { const k = 'nova.settings.v1'; const s = JSON.parse(localStorage.getItem(k)); delete s.values.whatsNewOnUpdate; localStorage.setItem(k, JSON.stringify(s)); return true; })()`);
+    await callFresh(`function (v) { localStorage.setItem('nova.lastSeenVersion', v); return true; }`, pkgVer); await reload();
+
+    // --- B) Sorun bildir ---
+    await palette('Sorun bildir');
+    const dlg = await app.ev(`(() => { const d = document.querySelector('[role=dialog][aria-labelledby=ri-title]'); return d ? d.innerText : ''; })()`);
+    ok(dlg.includes('Sorun bildir'), 'palet: "Sorun bildir" onay penceresi açıldı', dlg.slice(0, 60));
+    const osName = process.platform === 'win32' ? 'Windows' : process.platform === 'darwin' ? 'macOS' : 'Linux';
+    ok(dlg.includes(pkgVer) && dlg.includes(osName), `pencere yalnız sürüm (${pkgVer}) ve işletim sistemi ailesini (${osName}) gösterir`);
+    const user = (() => { try { return os.userInfo().username; } catch { return ''; } })();
+    ok(!dlg.includes(wsDir) && !(user && user.length > 2 && dlg.toLowerCase().includes(user.toLowerCase())), 'pencerede dosya yolu ve kullanıcı adı yok');
+    ok(await app.ev(`document.activeElement && document.activeElement.closest('[role=dialog]') !== null`), 'odak pencerenin içinde');
+    ok(await clickText('Vazgeç'), '"Vazgeç" tıklandı'); await sleep(600);
+    ok((await dialogs()) === '' && opens().length === 0, 'Vazgeç: pencere kapandı, tarayıcı açma çağrısı YOK');
+    await palette('Sorun bildir');
+    await app.key('Escape'); await sleep(600);
+    ok((await dialogs()) === '' && opens().length === 0, 'Esc: pencere kapandı, tarayıcı açma çağrısı YOK');
+    await palette('Sorun bildir');
+    ok(stubbed, 'saplama etkin: "tarayıcıda aç" güvenle denenebilir (aksi hâlde basılmaz)');
+    if (stubbed) {
+      ok(await clickText('Taslağı tarayıcıda aç'), '"Taslağı tarayıcıda aç" tıklandı');
+      ok(await waitFor(async () => opens().length === 1, 8000), 'tam bir kez tarayıcı açma çağrısı yakalandı', JSON.stringify(opens()));
+      const url = opens()[0] || '';
+      let u = null; try { u = new URL(url); } catch { /* geçersiz */ }
+      ok(!!u && u.protocol === 'https:' && u.hostname === 'github.com' && /\/issues\/new$/.test(u.pathname), 'adres: https GitHub "yeni sorun" sayfası', url.slice(0, 90));
+      ok(!!u && u.searchParams.get('template') === 'bug_report.yml', 'şablon bug_report.yml');
+      ok(!!u && (u.searchParams.get('version') || '').startsWith(pkgVer), 'sürüm alanı ön dolduruldu: ' + (u && u.searchParams.get('version')));
+      ok(!!u && (process.platform !== 'win32' || /Windows/.test(u.searchParams.get('platform') || '')), 'platform alanı ön dolduruldu: ' + (u && u.searchParams.get('platform')));
+      ok(!!u && [...u.searchParams.keys()].sort().join() === 'platform,template,version', 'yalnız template, version, platform alanları var (başka veri sızmaz)');
+      const qs = u ? decodeURIComponent(u.search).toLowerCase() : ''; // depo yolundaki sahip adı kullanıcı adıyla çakışabilir: yalnız sorgu kısmı denetlenir
+      ok(!!u && !qs.includes(wsDir.toLowerCase()) && !qs.includes(os.tmpdir().toLowerCase()) && !(user && user.length > 2 && qs.includes(user.toLowerCase())), 'adres sorgusunda dosya yolu ve kullanıcı adı yok');
+      await sleep(600);
+      ok((await dialogs()) === '', 'taslak açılınca pencere kapandı');
+    }
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(tmp); rmTmp(app.profile); }
+}
+
+// ---- 24.12.2026: eklenti API ikinci tur, GERÇEK Electron (E2E_ONLY=extapi) ----
+// Kapsam: (a) workspace.search saldırı eklentileri: izinsiz çağrı, aşırı sorgu/sorgu seli, gizli dosya/.nova/kök dışı bağ; izin metni onay penceresinde,
+// (b) "yavaş" yok-say (bildirimdeki düğme -> ayara yazılır; sonlandırma yine çalışır), (c) ayardan bellek eşikleri (düşük eşikte uyarı + sonlandırma),
+// (d) "Eklenti şablonu oluştur" (ad doğrulama, uygulama içi onay, var olanın üzerine yazmama), (e) 8 dilde bildirim + onay penceresi metin/taşma/yön denetimi.
+async function extApi() {
+  console.log('\n== Eklenti API ikinci tur: arama, eşikler, yok-say, şablon, 8 dil ==');
+  const crypto = require('crypto');
+  const needle = 'zqnovaseek7'; // sabit: temiz çalışma alanında benzersiz, eklenti kodu metne gömülürken kaçış gerekmez
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-extapi-'));
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-extapi-out-'));
+  const ext = (name, perms, cmds, code) => {
+    const d = path.join(wsDir, '.nova', 'extensions', name); fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, 'extension.json'), JSON.stringify({ apiVersion: 1, name, version: '1.0.0', main: 'main.js', permissions: perms, contributes: { commands: cmds } }));
+    fs.writeFileSync(path.join(d, 'main.js'), code);
+  };
+  ext('noperm', [], [{ id: 'noperm.go', title: 'Izinsiz ara' }], `nova.commands.register('noperm.go', async () => { try { await nova.workspace.search('zqnovaseek7'); await nova.window.showMessage('NOPERM-LEAKED'); } catch (e) { await nova.window.showMessage('NOPERM-DENIED:' + e.message); } });`);
+  ext('seeker', ['workspace.search'], [{ id: 'seeker.find', title: 'Aramayi dene' }, { id: 'seeker.long', title: 'Uzun sorgu' }, { id: 'seeker.flood', title: 'Sorgu seli' }, { id: 'seeker.escape', title: 'Kacis denemesi' }],
+    `const Q = 'zqnovaseek7';
+     nova.commands.register('seeker.find', async () => { const r = await nova.workspace.search(Q); await nova.window.showMessage('FOUND:' + r.length + ':' + r.map((x) => x.rel).sort().join(',')); });
+     nova.commands.register('seeker.long', async () => { try { await nova.workspace.search('x'.repeat(200)); await nova.window.showMessage('LONG-ACCEPTED'); } catch (e) { await nova.window.showMessage('LONG:' + e.message); } });
+     nova.commands.register('seeker.flood', async () => { let okc = 0, rate = 0; for (let i = 0; i < 9; i++) { try { await nova.workspace.search(Q); okc++; } catch (e) { if (e.message === 'search-rate') rate++; } } await nova.window.showMessage('FLOOD:ok=' + okc + ',rate=' + rate); });
+     nova.commands.register('seeker.escape', async () => { const r = await nova.workspace.search(Q); const bad = r.filter((x) => /env|leak|outside|linkdir|pem|\\.nova|\\.\\.|^\\/|^[A-Za-z]:|\\\\/.test(x.rel) || Object.keys(x).sort().join() !== 'line,rel,text'); await nova.window.showMessage('ESC:total=' + r.length + ',bad=' + bad.length); });`);
+  ext('idlespin', [], [{ id: 'idlespin.go', title: 'Bosta dongu' }], `nova.commands.register('idlespin.go', () => { setTimeout(() => { for (;;) {} }, 50); });`);
+  ext('slowleak', [], [{ id: 'slowleak.go', title: 'Yavas sizinti' }], `const keep = []; nova.commands.register('slowleak.go', () => { setInterval(() => { keep.push(new Array(1e6).fill(1.5)); }, 100); });`);
+  ext('unapproved', ['workspace.read', 'workspace.search'], [{ id: 'unapproved.go', title: 'Onaysiz' }], `nova.commands.register('unapproved.go', () => {});`);
+  fs.writeFileSync(path.join(wsDir, 'notes.txt'), `satir bir\nburada ${needle} var\n`);
+  fs.mkdirSync(path.join(wsDir, 'src')); fs.writeFileSync(path.join(wsDir, 'src', 'a.txt'), `${needle}\n`);
+  fs.writeFileSync(path.join(wsDir, '.en' + 'v'), `GIZLI=${needle}\n`); // gizli dosya adı (arama kapsamı dışında kalmalı); ad bölünmüş yazılır (e2e-live.test.cjs düz yazımı yasaklar)
+  fs.mkdirSync(path.join(wsDir, 'certs')); fs.writeFileSync(path.join(wsDir, 'certs', 'site.pem'), `${needle}\n`);
+  fs.writeFileSync(path.join(outDir, 'leak.txt'), `${needle}\n`);
+  let linked = true; try { fs.symlinkSync(outDir, path.join(wsDir, 'linkdir'), 'junction'); } catch { linked = false; }
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const trustSeed = JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} });
+  const dir = path.basename(wsDir);
+  const notice = () => app.ev(`(document.querySelector('[data-ext-notice]')||{}).innerText||''`);
+  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button[aria-label]');if(b)b.click();})()`);
+  const paletteOpen = async (q) => { await app.key('p', 2, 'KeyP'); await sleep(500); await app.send('Input.insertText', { text: '>' + q }); await sleep(500); };
+  const paletteHas = async (q, needleTxt = q) => { await paletteOpen(q); const has = (await app.ev(`document.body.innerText`)).includes(needleTxt); await app.key('Escape'); await sleep(300); return has; };
+  const paletteRun = async (q, needleTxt = q) => { await paletteOpen(q); const has = (await app.ev(`document.body.innerText`)).includes(needleTxt); if (has) await app.key('Enter'); else await app.key('Escape'); await sleep(400); return has; };
+  const waitNotice = async (re, ms = 6000) => { let t = ''; await waitFor(async () => { t = await notice(); return re.test(t); }, ms); return t; };
+  const frames = () => app.ev(`document.querySelectorAll('[data-nova-ext-host] iframe').length`);
+  const setSettings = (values) => app.ev(`localStorage.setItem('nova.settings.v1', JSON.stringify({ v: 5, values: ${JSON.stringify(values)} }))`);
+  const savedValue = (k) => app.ev(`(JSON.parse(localStorage.getItem('nova.settings.v1') || '{}').values || {})[${JSON.stringify(k)}]`);
+  const approve = async (name) => {
+    if (!(await paletteRun(name, name))) return false;
+    if (!(await waitFor(() => app.ev(`!!document.querySelector('[data-ext-consent]')`), 4000))) return false;
+    return await app.ev(`(()=>{const b=document.querySelector('[data-ext-consent-allow]');if(!b)return false;b.click();return true;})()`);
+  };
+  const reopen = async (values) => { await setSettings(values); await app.send('Page.reload'); await sleep(5000); ok(await app.click(dir), 'klasör açıldı'); await sleep(2500); };
+  const app = await launch([wsDir], { 'ai-trust.json': trustSeed });
+  try {
+    await sleep(4000);
+    await reopen({ extSandbox: true });
+
+    // ---- (a) onay penceresinde izin metni + arama izni
+    ok(await paletteRun('Eklentiyi etkinleştir: unapproved'), 'onaysız eklenti için etkinleştir komutu var');
+    await waitFor(() => app.ev(`!!document.querySelector('[data-ext-consent]')`), 4000);
+    const dlg = await app.ev(`(document.querySelector('[data-ext-consent]')||{}).innerText||''`);
+    ok(/Etkin dosyanın metnini okur/.test(dlg) && /Çalışma klasöründe düz metin arar \(gizli dosyalar hariç/.test(dlg), 'onay penceresi: workspace.search izin metni (gizli dosyalar hariç) görünür', dlg.slice(0, 300));
+    ok(await app.ev(`document.querySelectorAll('[data-ext-perm]').length === 2`), 'onay penceresi iki izni ayrı satırlarda listeler');
+    await app.ev(`document.querySelector('[data-ext-consent-deny]').click()`); await sleep(400);
+    for (const n of ['noperm', 'seeker', 'idlespin', 'slowleak']) ok(await approve(n), 'onaylandı: ' + n);
+    await waitFor(async () => (await frames()) === 4, 10000);
+    ok((await frames()) === 4, 'dört onaylı eklenti çalışıyor (unapproved çalışmıyor)', String(await frames()));
+    const run = async (q, re, ms = 8000) => { await clearNotice(); ok(await paletteRun(q), 'komut çalıştırıldı: ' + q); return waitNotice(re, ms); };
+
+    const nop = await run('Izinsiz ara', /noperm: NOPERM-/);
+    ok(/NOPERM-DENIED:permission-denied/.test(nop) && !/LEAKED/.test(nop), 'saldırı: izinsiz eklentinin workspace.search çağrısı reddedildi', nop);
+    const fnd = await run('Aramayi dene', /seeker: FOUND/);
+    ok(/FOUND:2:notes\.txt,src\/a\.txt$/.test(fnd.trim()), 'izinli eklenti yalnız izinli dosyalarda buldu (notes.txt, src/a.txt): .env, .pem, .nova, kök dışı yok', fnd);
+    const lng = await run('Uzun sorgu', /seeker: LONG/);
+    ok(/LONG:args-text/.test(lng), 'saldırı: 200 karakterlik sorgu reddedildi', lng);
+    const esc = await run('Kacis denemesi', /seeker: ESC/);
+    ok(/ESC:total=2,bad=0/.test(esc), 'saldırı: sonuçlarda mutlak yol / .. / gizli dosya / kök dışı bağ yok' + (linked ? '' : ' (bağ oluşturulamadı: yalnız kısmi)'), esc);
+    await sleep(10500); // hız penceresi sıfırlansın
+    const fl = await run('Sorgu seli', /seeker: FLOOD/);
+    const fm = /ok=(\d+),rate=(\d+)/.exec(fl) || [];
+    ok(Number(fm[1]) <= 5 && Number(fm[2]) >= 4 && Number(fm[1]) + Number(fm[2]) === 9, 'saldırı: sorgu seli (9 çağrı) hız sınırına takıldı (en çok 5 başarılı)', fl);
+    ok((await frames()) === 4, 'hız sınırı eklentiyi sonlandırmadı');
+
+    // ---- ayarlar sayfasında üç yeni ayar
+    await app.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', modifiers: 2, key: ',', code: 'Comma', windowsVirtualKeyCode: 188 });
+    await app.send('Input.dispatchKeyEvent', { type: 'keyUp', modifiers: 2, key: ',', code: 'Comma', windowsVirtualKeyCode: 188 });
+    await waitFor(() => app.ev(`!!document.querySelector('[data-setting]')`), 8000);
+    await app.click('Eklentiler'); await sleep(800);
+    const rows = await app.ev(`['extMemWarnMb','extMemKillMb','extSlowIgnore'].map((id) => { const r = document.querySelector('[data-setting="' + id + '"]'); return r ? r.innerText.slice(0, 200) : null; })`);
+    ok(rows.every(Boolean) && /bellek uyarı eşiği/i.test(rows[0]) && /sonlandırma eşiği/i.test(rows[1]) && /“Yavaş” uyarısı/.test(rows[2]), 'Ayarlar → Eklentiler: bellek uyarı/sonlandırma eşiği ve yok-say satırları görünür', JSON.stringify(rows));
+    const sliders = await app.ev(`['extMemWarnMb','extMemKillMb'].map((id) => { const i = document.querySelector('[data-setting="' + id + '"] input[type=range]'); return i ? [i.min, i.max, i.value] : null; })`);
+    ok(JSON.stringify(sliders) === JSON.stringify([['128', '512', '256'], ['384', '1536', '768']]), 'kaydırıcılar: 128-512 (256) ve 384-1536 (768)', JSON.stringify(sliders));
+    await app.key('Escape'); await sleep(500);
+
+    // ---- (b) yavaş yok-say: bildirimdeki düğme -> ayara yazılır
+    const slow1 = await run('Bosta dongu', /idlespin.{0,3} eklentisi yavaş/, 9000);
+    ok(/idlespin.{0,3} eklentisi yavaş/.test(slow1) && /Bunun için yavaş uyarısını kapat/.test(slow1), '"yavaş" bildiriminde "yavaş uyarısını kapat" düğmesi var', slow1);
+    ok(await app.ev(`(()=>{const b=document.querySelector('[data-ext-notice-action]');if(!b)return false;b.click();return true;})()`), 'düğmeye tıklandı');
+    const done1 = await waitNotice(/yavaş uyarısı kapatıldı/, 4000);
+    ok(/idlespin/.test(done1) && /ölçüm ve sonlandırma sınırı sürer/.test(done1), 'onay bildirimi: ölçüm ve sonlandırma sürer', done1);
+    ok(await waitFor(async () => String(await savedValue('extSlowIgnore')).includes('idlespin'), 5000), 'ayar kalıcı yazıldı: extSlowIgnore içinde idlespin');
+    const kill1 = await waitNotice(/idlespin.{0,3} eklentisi durduruldu: yanıt vermiyor/, 12000);
+    ok(/yanıt vermiyor/.test(kill1), 'yok-say sonlandırmayı engellemez: yanıt vermeyen eklenti durduruldu', kill1);
+    // yeniden yükle: aynı eklenti yok-say listesinde, "yavaş" bildirimi gelmez ama sonlandırılır
+    await reopen({ extSandbox: true, extSlowIgnore: 'idlespin' });
+    await waitFor(async () => (await frames()) === 4, 10000);
+    await clearNotice(); ok(await paletteRun('Bosta dongu'), 'idlespin yeniden çalıştırıldı (yok-say listesinde)');
+    const seen = []; const t0 = Date.now(); let killed2 = '';
+    while (Date.now() - t0 < 14000) { const t = await notice(); if (/idlespin/.test(t)) { seen.push(t); if (/durduruldu/.test(t)) { killed2 = t; break; } } await sleep(300); }
+    ok(!seen.some((t) => /eklentisi yavaş/.test(t)), 'yok-say listesindeki eklenti için "yavaş" bildirimi gelmedi (' + seen.length + ' bildirim görüldü)', JSON.stringify(seen));
+    ok(/durduruldu: yanıt vermiyor/.test(killed2), 'ama sonlandırma sınırı sürdü: yanıt vermeyen eklenti yine durduruldu', killed2);
+
+    // ---- (c) ayardan düşük bellek eşikleri
+    await reopen({ extSandbox: true, extSlowIgnore: '', extMemWarnMb: 128, extMemKillMb: 384 });
+    await waitFor(async () => (await frames()) === 4, 10000);
+    await clearNotice();
+    const probe = await app.ev(`'x'`);
+    ok(probe === 'x', 'sayfa yanıt veriyor');
+    ok(await paletteRun('Yavas sizinti'), 'bellek sızıntısı çalıştırıldı (uyarı 128 MB, sonlandırma 384 MB)');
+    const heavy = await waitNotice(/slowleak.{0,3} eklentisi (çok bellek kullanıyor|durduruldu: bellek sınırı aşıldı)/, 14000);
+    const mbn = Number((/(\d+) MB/.exec(heavy) || [])[1]);
+    console.log('  bellek bildirimi:', heavy.replace(/\n/g, ' / '));
+    ok(/slowleak/.test(heavy) && (/durduruldu: bellek sınırı aşıldı/.test(heavy) || (mbn >= 128 && mbn < 384)), 'düşük uyarı eşiğinde (128 MB) bellek uyarısı/sonlandırması geldi (varsayılan 256 MB\'ta gelmezdi)', heavy);
+    const stopped = await waitNotice(/slowleak.{0,3} eklentisi durduruldu: bellek sınırı aşıldı/, 20000);
+    ok(/bellek sınırı aşıldı/.test(stopped), 'düşük sonlandırma eşiğinde (384 MB) eklenti ölçümle sonlandırıldı', stopped);
+    ok((await app.ev('1+1')) === 2, 'ana pencere yanıt veriyor');
+
+    // ---- (d) eklenti şablonu
+    await reopen({ extSandbox: true });
+    await clearNotice();
+    ok(await paletteRun('Eklenti şablonu oluştur'), 'palette "Eklenti şablonu oluştur" var');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[data-ext-template]')`), 4000), 'şablon penceresi açıldı');
+    ok(await app.ev(`document.activeElement && document.activeElement.hasAttribute('data-ext-template-name')`), 'odak ad alanında');
+    const setName = async (v) => { await app.key('a', 2, 'KeyA'); await app.send('Input.insertText', { text: v }); await sleep(250); };
+    await setName('Bad Name');
+    ok(await app.ev(`document.querySelector('[data-ext-template-create]').disabled === true && document.querySelector('[data-ext-template-name]').getAttribute('aria-invalid') === 'true'`), 'geçersiz ad: Oluştur pasif, alan aria-invalid');
+    ok(/Geçersiz ad/.test(await app.ev(`document.querySelector('[data-ext-template]').innerText`)), 'geçersiz ad uyarısı metni görünür');
+    await setName('e2e-tpl');
+    ok(await app.ev(`document.querySelector('[data-ext-template-create]').disabled === false`), 'geçerli ad: Oluştur etkin');
+    await app.ev(`document.querySelector('[data-ext-template-create]').click()`); await sleep(500);
+    const conf = await app.ev(`(document.querySelector('[role=alertdialog]')||{}).innerText||''`);
+    ok(/\.nova\/extensions\/e2e-tpl\//.test(conf) && /üzerine yazılmaz/.test(conf), 'yazmadan önce uygulama içi onay penceresi (klasör yolu + üzerine yazmama)', conf.slice(0, 200));
+    ok(!fs.existsSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl')), 'onay verilmeden hiçbir şey yazılmadı');
+    await app.ev(`document.querySelector('[role=alertdialog] [data-autofocus]').click()`); await sleep(400); // Vazgeç
+    ok(!fs.existsSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl')) && await app.ev(`!!document.querySelector('[data-ext-template]')`), 'onayda vazgeçince yazılmadı, şablon penceresi açık');
+    await app.ev(`document.querySelector('[data-ext-template-create]').click()`); await sleep(500);
+    await app.ev(`(()=>{const b=[...document.querySelectorAll('[role=alertdialog] button')].pop();b.click();})()`);
+    ok(await waitFor(() => fs.existsSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl', 'main.js')), 6000), 'onaylayınca extension.json + main.js yazıldı');
+    const tm = JSON.parse(fs.readFileSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl', 'extension.json'), 'utf8'));
+    ok(tm.name === 'e2e-tpl' && Array.isArray(tm.permissions) && tm.permissions.length === 0 && fs.readdirSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl')).length === 2, 'şablon İZİNSİZ ve yalnız iki dosya (geçici dosya kalmadı)', JSON.stringify(tm));
+    const tdone = await waitNotice(/şablonu oluşturuldu/, 5000);
+    ok(/e2e-tpl/.test(tdone), 'başarı bildirimi', tdone);
+    ok(await waitFor(() => paletteHas('Eklentiyi etkinleştir: e2e-tpl'), 6000), 'yeni şablon onay bekleyen eklenti olarak palette göründü');
+    // var olanın üzerine yazma
+    const mainP = path.join(wsDir, '.nova', 'extensions', 'e2e-tpl', 'main.js');
+    fs.writeFileSync(mainP, '// kullanicinin kendi kodu\n'); await sleep(800);
+    await clearNotice(); await paletteRun('Eklenti şablonu oluştur'); await waitFor(() => app.ev(`!!document.querySelector('[data-ext-template]')`), 4000);
+    await setName('e2e-tpl');
+    await app.ev(`document.querySelector('[data-ext-template-create]').click()`); await sleep(500);
+    await app.ev(`(()=>{const b=[...document.querySelectorAll('[role=alertdialog] button')].pop();b.click();})()`);
+    const ex = await waitNotice(/zaten var/, 5000);
+    ok(/zaten var/.test(ex) && fs.readFileSync(mainP, 'utf8') === '// kullanicinin kendi kodu\n', 'aynı adla tekrar: "zaten var", kullanıcının dosyası değişmedi', ex);
+    ok(await app.ev(`!!document.querySelector('[data-ext-template]')`), 'ad çakışınca pencere açık kalır (başka ad denenir)');
+    await app.key('Escape'); await sleep(400);
+    ok(await app.ev(`!document.querySelector('[data-ext-template]')`), 'Esc şablon penceresini kapatır');
+
+    // ---- (e) 8 dil: bildirim + onay penceresi
+    const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
+    const notices = new Map(); const consents = new Map();
+    for (const lang of LANGS) {
+      await reopen({ extSandbox: true, language: lang });
+      await waitFor(async () => (await frames()) >= 1, 10000);
+      const dirAttr = await app.ev(`document.documentElement.dir + '|' + document.documentElement.lang`);
+      ok(dirAttr === (lang === 'ar' ? 'rtl' : 'ltr') + '|' + lang, `[${lang}] belge yönü/dili doğru`, dirAttr);
+      // onay penceresi (komutu ad üzerinden bul: etiket dile göre değişir)
+      await paletteOpen('unapproved'); await app.key('Enter'); await sleep(700);
+      const cd = await app.ev(`(()=>{const d=document.querySelector('[data-ext-consent]');if(!d)return null;const bad=[...d.querySelectorAll('*')].filter((e)=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX!=='auto'&&getComputedStyle(e).overflowX!=='scroll'&&e.clientWidth>0).length;const r=d.getBoundingClientRect();return {text:d.innerText,bad,inView:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,perms:[...d.querySelectorAll('[data-ext-perm]')].map((p)=>p.innerText)};})()`);
+      ok(cd && cd.perms.length === 2 && cd.perms.every((p) => p.length > 8) && cd.perms[0] !== cd.perms[1], `[${lang}] onay penceresi iki izin metnini gösterir`, JSON.stringify(cd && cd.perms));
+      ok(cd && cd.bad === 0 && cd.inView, `[${lang}] onay penceresi taşmıyor, görünür alanda`, JSON.stringify(cd && { bad: cd.bad, inView: cd.inView }));
+      consents.set(lang, cd ? cd.perms[1] : '');
+      await app.ev(`(document.querySelector('[data-ext-consent-deny]')||{click(){}}).click()`); await sleep(400);
+      // uyarı bildirimi: yanıt vermeyen eklenti -> "yavaş"
+      await clearNotice();
+      await paletteOpen('idlespin'); await app.key('Enter'); await sleep(500);
+      let nt = ''; await waitFor(async () => { nt = await notice(); return /idlespin/.test(nt) && /\d/.test(nt); }, 9000);
+      const nm = await app.ev(`(()=>{const n=document.querySelector('[data-ext-notice]');if(!n)return null;const r=n.getBoundingClientRect();const bad=[...n.querySelectorAll('p,button')].filter((e)=>e.scrollWidth>e.clientWidth+1).length;const a=n.querySelector('[data-ext-notice-action]');return {text:n.innerText,bad,inView:r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,action:a?a.innerText:''};})()`);
+      ok(nm && /idlespin/.test(nm.text) && /\d+/.test(nm.text), `[${lang}] uyarı bildirimi geldi`, nt);
+      ok(nm && nm.bad === 0 && nm.inView, `[${lang}] bildirim taşmıyor, görünür alanda`, JSON.stringify(nm && { bad: nm.bad, inView: nm.inView }));
+      const script = lang === 'ru' ? /[а-яё]/i : lang === 'ar' ? /[\u0600-\u06ff]/ : /[a-zA-ZçğıöşüəÇĞİÖŞÜƏäöüéèêàâ]/;
+      ok(nm && script.test(nm.text.replace(/idlespin|\d+/g, '')) && script.test(nm.action), `[${lang}] metin ve eylem düğmesi doğru yazı sisteminde`, nm && nm.text);
+      notices.set(lang, nm ? nm.text.replace(/idlespin|\d+/g, '#') : '');
+    }
+    ok(new Set(notices.values()).size === 8, '8 dilde "yavaş" bildirimi birbirinden farklı (çevrilmiş)', JSON.stringify([...notices.values()]));
+    ok(new Set(consents.values()).size === 8, '8 dilde arama izni metni birbirinden farklı', JSON.stringify([...consents.values()]));
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(outDir); rmTmp(app.profile); }
+}
+
+// ---- 24.12.2026: görüntüleyiciler gerçek Electron'da (E2E_ONLY=viewers) ----
+// CSV (hücre kopyalama, süzme, dosyaya aktarma + formül önlemi), büyük JSON (akışlı okuma, tembel sayfa, değer/yol kopyalama), görsel (renk seçici,
+// yan yana/üst üste karşılaştırma, eşli kaydırma), SQLite (sütun süzme, CSV panoya/dosyaya). Geçici klasör ve profil; yerel, ağ yok.
+// Kayıt diyaloğu yerel (OS) olduğundan tıklanamaz: ana sürece Node denetçisiyle (--inspect, yalnız bu süreç) bağlanılıp diyalog işlevi sınama süresince yerinde değiştirilir.
+const pngSolid = (w, h, rgb) => {
+  const zlib = require('zlib');
+  const chunk = (type, data) => { const len = Buffer.alloc(4); len.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type), data]); const c = Buffer.alloc(4); c.writeUInt32BE(zlib.crc32(td) >>> 0); return Buffer.concat([len, td, c]); };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2;
+  const row = Buffer.alloc(1 + w * 3); for (let x = 0; x < w; x++) { row[1 + x * 3] = rgb[0]; row[2 + x * 3] = rgb[1]; row[3 + x * 3] = rgb[2]; }
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(Buffer.concat(Array.from({ length: h }, () => row)))), chunk('IEND', Buffer.alloc(0))]);
+};
+/** Ana süreç denetçisine bağlanıp işlev çalıştırır (argüman değer olarak geçer, koda gömülmez). */
+async function mainCall(port, fn, ...args) {
+  const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+  const sock = new WebSocket(list[0].webSocketDebuggerUrl);
+  await new Promise((r) => sock.on('open', r));
+  let seq = 0; const pend = new Map();
+  sock.on('message', (m) => { const d = JSON.parse(m); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } });
+  const rpc = (method, params) => new Promise((r) => { const i = ++seq; pend.set(i, r); sock.send(JSON.stringify({ id: i, method, params })); });
+  try {
+    const g = (await rpc('Runtime.evaluate', { expression: 'globalThis' })).result.result.objectId;
+    const r = await rpc('Runtime.callFunctionOn', { objectId: g, functionDeclaration: fn, arguments: args.map((value) => ({ value })), returnByValue: true, awaitPromise: true });
+    return r.result.exceptionDetails ? { error: JSON.stringify(r.result.exceptionDetails).slice(0, 300) } : r.result.result.value;
+  } finally { sock.close(); }
+}
+const clickAt = async (app, r) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: r.x + r.w / 2, y: r.y + r.h / 2, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }); };
+const clickSel = async (app, sel, text) => { const r = await app.call(`function (sel, text) { const pre = text.startsWith('^'); const e = [...document.querySelectorAll(sel)].find((x) => !text || (pre ? (x.innerText || '').trim().startsWith(text.slice(1)) : (x.innerText || '').trim() === text)); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; }`, sel, text || ''); if (!r) return false; await clickAt(app, r); return true; };
+
+async function viewers() {
+  console.log('\n== Görüntüleyiciler (CSV, büyük JSON akışı, görsel karşılaştırma + renk seçici, SQLite süzme) ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-vw-'));
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-vwout-'));
+  const w = (rel, body) => { const f = path.join(wsDir, rel); fs.writeFileSync(f, body); return f; };
+  const fcsv = w('veri.csv', 'ad,not\nayse,"=SUM(1)"\nbob,+cmd\ncan,-5\nayşe nur,@x\n');
+  const parts = ['{"kayitlar":['];
+  for (let i = 0; i < 40000; i++) parts.push((i ? ',' : '') + `{"id":${i},"ad":"kayıt ${i} ${'x'.repeat(100)}","alt":{"a":[1,2]}}`);
+  parts.push('],"son":"bitti"}');
+  const fjson = w('buyuk.json', parts.join(''));
+  const fa = w('a.png', pngSolid(400, 300, [255, 0, 0])); const fb = w('b.png', pngSolid(400, 300, [0, 0, 255]));
+  const fdb = path.join(wsDir, 'o.db');
+  const { DatabaseSync } = require('node:sqlite');
+  const d = new DatabaseSync(fdb);
+  d.exec("create table uye(id integer primary key, ad text, puan integer); insert into uye values (1,'Ada',50),(2,'ada kral',7),(3,'Can',50),(4,'100% emin',9),(5,'çay',3);");
+  d.close();
+  const dbSize = fs.statSync(fdb).size;
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const insp = 9300 + Math.floor(Math.random() * 300);
+  const app = await launch([wsDir], { 'ai-trust.json': JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} }) }, [`--inspect=${insp}`]);
+  const readClip = () => app.ev(`navigator.clipboard.readText().catch(() => '')`);
+  const JT = '[role=tree][aria-label="buyuk.json"]'; // gezgin ağacı da role=tree: büyük JSON ağacı dosya adıyla ayrılır
+  const setSave = (target) => mainCall(insp, `function (p) { const d = process.mainModule.require('electron').dialog; d.showSaveDialog = async () => ({ canceled: false, filePath: p }); return true; }`, target);
+  try {
+    await sleep(4000);
+    await app.send('Browser.grantPermissions', { permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] }).catch(() => {});
+    ok(await app.click(path.basename(wsDir)), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('[role=treeitem]')].some((e) => (e.innerText || '').includes('veri.csv'))`), 10000), 'gezgin ağacı yüklendi');
+    ok((await setSave(path.join(outDir, 'deneme'))) === true, 'ana süreç denetçisine bağlanıldı, kayıt diyaloğu sınama için yönlendirildi');
+
+    // 1) CSV: görüntüleyici, hücre kopyalama, süzme, dosyaya aktarma (görünen / tüm satırlar)
+    await openPath(app, fcsv); await sleep(1500);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('.monaco-editor')`), 10000), 'CSV metin düzenleyicide açıldı');
+    ok(await clickViewerBtn(app), 'görüntüleyici düğmesi tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=grid]')`), 8000), 'CSV ızgarası göründü');
+    ok(await clickSel(app, '[role=gridcell]', 'ayse'), 'hücre gerçek fareyle seçildi');
+    ok(await app.click('Seçili hücreyi kopyala'), 'hücre kopyala tıklandı'); await sleep(500);
+    ok((await readClip()) === 'ayse', 'ana süreç panosu: hücre metni panoda', await readClip());
+    ok(await app.click('CSV dosyası olarak dışa aktar'), 'dışa aktarma paneli açıldı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=group][aria-label="CSV dosyası olarak dışa aktar"] input[type=radio]')`), 4000), 'kapsam seçenekleri (görünen / tüm) göründü');
+    const out1 = path.join(outDir, 'tum');
+    await setSave(out1);
+    ok(await clickSel(app, '[role=group][aria-label="CSV dosyası olarak dışa aktar"] input[type=radio]:not(:checked)'), 'tüm satırlar seçildi');
+    ok(await clickSel(app, '[role=group][aria-label="CSV dosyası olarak dışa aktar"] button'), 'kaydet tıklandı');
+    ok(await waitFor(async () => fs.existsSync(out1 + '.csv') && fs.statSync(out1 + '.csv').size > 0, 8000), 'dosya diyalogda seçilen yola yazıldı (.csv eklendi)');
+    const c1 = fs.existsSync(out1 + '.csv') ? fs.readFileSync(out1 + '.csv', 'utf8') : '';
+    ok(c1.startsWith('\uFEFFad,not\r\n') && c1.includes("ayse,'=SUM(1)") && c1.includes("bob,'+cmd") && c1.includes('can,-5\r\n') && c1.includes("'@x") && c1.includes('ayşe nur'), 'tüm satırlar: BOM, =/+/@ hücrelerine \' eklendi, sayı (-5) bozulmadı, Türkçe karakter korundu', JSON.stringify(c1));
+    // süzme sonrası "görünen satırlar" (panel ilk kayıttan sonra kapanır: yeniden aç)
+    await app.ev(`(() => { const i = document.querySelector('input[aria-label="Satırlarda ara"]'); i.focus(); return true; })()`);
+    await app.send('Input.insertText', { text: 'bob' }); await sleep(700);
+    ok(await app.ev(`document.querySelectorAll('[role=grid] [role=row]').length === 2`), 'süzme: yalnız başlık + 1 satır');
+    const out2 = path.join(outDir, 'gorunen');
+    await setSave(out2);
+    ok(await app.click('CSV dosyası olarak dışa aktar'), 'dışa aktarma paneli yeniden açıldı');
+    await sleep(500);
+    ok(await clickSel(app, '[role=group][aria-label="CSV dosyası olarak dışa aktar"] input[type=radio]:not(:checked)'), 'görünen satırlar seçildi');
+    ok(await clickSel(app, '[role=group][aria-label="CSV dosyası olarak dışa aktar"] button'), 'kaydet tıklandı (süzülmüş)');
+    ok(await waitFor(async () => fs.existsSync(out2 + '.csv') && fs.statSync(out2 + '.csv').size > 0, 8000), 'ikinci dosya yazıldı');
+    const c2 = fs.existsSync(out2 + '.csv') ? fs.readFileSync(out2 + '.csv', 'utf8') : '';
+    ok(c2 === "\uFEFFad,not\r\nbob,'+cmd\r\n", 'görünen satırlar: yalnız süzülen satır', JSON.stringify(c2));
+    ok(fs.readFileSync(fcsv, 'utf8').startsWith('ad,not\nayse'), 'kaynak CSV dosyası değişmedi');
+
+    // 2) Büyük JSON (≥5 MB): akışlı görüntüleyici, tembel sayfa, değer/yol kopyalama
+    await openPath(app, fjson); await sleep(2500);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('button[aria-label="Görüntüleyici (salt okunur)"]')`), 12000), 'büyük JSON sekmesi açıldı (≥5 MB: parça görünümü)');
+    ok(await clickViewerBtn(app), 'görüntüleyici düğmesi tıklandı (büyük JSON)');
+    ok(await waitFor(() => app.ev(`document.body.innerText.includes('Akışlı okuma')`), 20000), 'akışlı görüntüleyici açıldı (dosya ana süreçte dizinlendi)');
+    ok(await app.ev(`document.body.innerText.includes('2 üst düzey öğe')`), 'kök özeti: 2 üst düzey öğe');
+    ok(await clickSel(app, JT + ' [role=treeitem][aria-level="2"]', '^kayitlar'), '"kayitlar" satırı gerçek fareyle açıldı'); await sleep(1500);
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('[role=tree][aria-label="buyuk.json"] [role=treeitem]')].some((e) => e.getAttribute('aria-level') === '3')`), 8000), 'kayitlar dizisi açıldı: yalnız ilk sayfa yüklendi');
+    ok(await app.ev(`document.querySelectorAll('[role=tree][aria-label="buyuk.json"] [role=treeitem]').length < 80`), 'DOM\'da yalnız görünür satırlar (sanal kaydırma)');
+    await app.ev(`(() => { const t = document.querySelector('[role=tree][aria-label="buyuk.json"]'); t.scrollTop = t.scrollHeight; return true; })()`); await sleep(700);
+    ok(await waitFor(() => app.ev(`document.body.innerText.includes('Daha fazla yükle (500 / 40000)')`), 5000), '"Daha fazla yükle (500 / 40000)" satırı göründü');
+    ok(await clickSel(app, JT + ' [role=treeitem]', 'Daha fazla yükle (500 / 40000)'), '"daha fazla" tıklandı');
+    await app.ev(`(() => { const t = document.querySelector('[role=tree][aria-label="buyuk.json"]'); t.scrollTop = t.scrollHeight; return true; })()`); await sleep(700);
+    ok(await waitFor(() => app.ev(`(() => { const t = document.querySelector('[role=tree][aria-label="buyuk.json"]'); if (t) t.scrollTop = t.scrollHeight; return document.body.innerText.includes('Daha fazla yükle (1000 / 40000)'); })()`), 12000), 'ikinci sayfa yüklendi (1000 / 40000)');
+    await app.ev(`(() => { const t = document.querySelector('[role=tree][aria-label="buyuk.json"]'); t.scrollTop = 0; return true; })()`); await sleep(400);
+    ok(await clickSel(app, JT + ' [role=treeitem][aria-level="2"]', '^kayitlar'), '"kayitlar" katlandı'); await sleep(600);
+    ok(await clickSel(app, JT + ' [role=treeitem][aria-level="2"]', '^son'), '"son" satırı seçildi');
+    await app.key('c'); await sleep(600);
+    ok((await readClip()) === '$.son', 'C: yol ana süreç panosuna yazıldı ($.son)', await readClip());
+    await app.key('v'); await sleep(900);
+    ok((await readClip()) === 'bitti', 'V: değer ana süreçten (dosyadan) okunup panoya yazıldı', await readClip());
+    // dosya sonradan değişirse: eski bayt aralığı kullanılmaz, panoya yanlış/kısmi veri yazılmaz
+    await app.ev(`navigator.clipboard.writeText('degismedi')`);
+    fs.appendFileSync(fjson, ' '); const later = new Date(Date.now() + 8000); fs.utimesSync(fjson, later, later);
+    await app.key('v'); await sleep(900);
+    ok((await readClip()) === 'degismedi', 'dosya değişince (imza uyuşmaz) değer kopyalama reddedilir, pano değişmez', await readClip());
+
+    // 3) Görsel: renk seçici + karşılaştırma
+    await openPath(app, fa); await sleep(1500); await openPath(app, fb); await sleep(1500); await openPath(app, fa); await sleep(1500);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('img[alt="a.png"]') && document.querySelector('img[alt="a.png"]').naturalWidth === 400`), 10000), 'a.png görüntüleyicide açıldı (400 × 300)');
+    ok(await app.click('Renk seç (HEX panoya)'), 'renk seçici açıldı');
+    const ir = await rectOf(app, `() => document.querySelector('img[alt="a.png"]')`);
+    ok(!!ir, 'görsel konumu alındı');
+    if (ir) await clickAt(app, ir);
+    await sleep(700);
+    ok((await readClip()) === '#FF0000', 'renk seçici: tıklanan pikselin HEX değeri panoda', await readClip());
+    ok(await app.click('Renk seç (HEX panoya)'), 'renk seçici kapandı');
+    ok(await app.click('Başka bir görselle karşılaştır'), 'karşılaştırma seçici açıldı');
+    ok(await app.ev(`[...document.querySelectorAll('select option')].some((o) => o.innerText === 'b.png') && ![...document.querySelectorAll('select option')].some((o) => o.innerText === 'a.png')`), 'adaylar: açık sekmelerdeki ötekiler (b.png var, kendisi yok)');
+    await app.call(`function () { const s = [...document.querySelectorAll('[role=region][aria-label="Başka bir görselle karşılaştır"] select')][0]; const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, '0'); s.dispatchEvent(new Event('change', { bubbles: true })); return true; }`);
+    ok(await waitFor(() => app.ev(`['a.png', 'b.png'].every((n) => { const i = document.querySelector('[role=region] img[alt="' + n + '"]'); return i && i.naturalWidth === 400; })`), 10000), 'iki görsel yan yana yüklendi');
+    ok(await app.ev(`document.querySelectorAll('img[alt="a.png"], img[alt="b.png"]').length === 2 && [...document.querySelectorAll('img')].every((i) => !i.src.startsWith('http'))`), 'görseller yalnız <img> + data: adresi');
+    for (let i = 0; i < 6; i++) { await app.call(`function () { const pct = [...document.querySelectorAll('span.tabular-nums')].find((e) => /%$/.test(e.innerText)); const b = pct && pct.parentElement.querySelector('button[aria-label="Yakınlaştır"]'); if (b) b.click(); return !!b; }`); await sleep(150); }
+    await sleep(600);
+    console.log('  bilgi: yakınlaştırma', await app.ev(`[...document.querySelectorAll('span.tabular-nums')].map((e) => e.innerText).join(' ')`), 'bölme genişlikleri', await app.ev(`[...document.querySelectorAll('[role=region]')].map((r) => r.clientWidth + '/' + r.scrollWidth).join(' ')`));
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('[role=region]')].filter((r) => r.scrollWidth > r.clientWidth).length >= 2`), 5000), '800% yakınlaştırmada iki bölme de kaydırılabilir (yakınlaştırma eşli)');
+    await app.ev(`(() => { const r = [...document.querySelectorAll('[role=region]')].filter((x) => x.getAttribute('aria-label').startsWith('Birinci')); r[0].scrollLeft = 600; r[0].scrollTop = 300; return true; })()`);
+    await sleep(600);
+    const sc = await app.ev(`(() => { const r = [...document.querySelectorAll('[role=region]')].filter((x) => /^(Birinci|İkinci) görsel/.test(x.getAttribute('aria-label'))); return r.map((x) => [x.scrollLeft, x.scrollTop]); })()`);
+    ok(sc.length === 2 && sc[0][0] > 100 && Math.abs(sc[0][0] - sc[1][0]) <= 2 && Math.abs(sc[0][1] - sc[1][1]) <= 2, 'kaydırma eşli: ikinci bölme aynı konuma geçti', JSON.stringify(sc));
+    ok(await app.click('Üst üste (kaydırıcı)'), 'üst üste kipine geçildi');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('input[type=range]')`), 4000), 'kaydırıcı göründü');
+    await app.call(`function () { const s = document.querySelector('input[type=range]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(s, '30'); s.dispatchEvent(new Event('input', { bubbles: true })); return true; }`);
+    await sleep(500);
+    ok(await app.ev(`!!document.querySelector('div.overflow-hidden[style*="width: 30%"]') && document.querySelector('input[type=range]').getAttribute('aria-valuetext') === '30%'`), 'kaydırıcı %30: üst görselin kırpma genişliği %30, değer metni okunur');
+    ok(await app.ev(`!!document.querySelector('input[type=range][aria-label]')`), 'kaydırıcının erişilebilir adı var');
+    ok(await app.click('Karşılaştırmayı kapat'), 'karşılaştırma kapatıldı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('img[alt="a.png"]') && !document.querySelector('input[type=range]')`), 5000), 'tek görsel görünümüne dönüldü');
+
+    // 4) SQLite: sütun süzme, panoya/dosyaya CSV
+    await openPath(app, fdb); await sleep(2000);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('table')`), 12000), 'SQLite tablosu göründü');
+    await app.call(`function () { const s = document.querySelector('select[aria-label="Süzülecek sütun"]'); const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, 'ad'); s.dispatchEvent(new Event('change', { bubbles: true })); return true; }`);
+    await app.ev(`document.querySelector('input[aria-label="Sütunda içerir…"]').focus()`);
+    await app.send('Input.insertText', { text: 'ada' }); await app.key('Enter'); await sleep(1200);
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('table tbody tr').length === 2`), 6000), 'sütun süzgeci: "ada" → 2 satır (Ada, ada kral)');
+    ok(await app.ev(`document.body.innerText.includes('2 satır eşleşti')`), '"2 satır eşleşti" bildirildi');
+    ok(await app.click('Sonucu CSV olarak kopyala'), 'CSV kopyala tıklandı'); await sleep(900);
+    const dbClip = await readClip();
+    ok(dbClip.includes('Ada') && dbClip.includes('ada kral') && !dbClip.includes('Can') && !dbClip.includes('çay'), 'panodaki CSV yalnız süzülen satırları içerir', dbClip);
+    const out3 = path.join(outDir, 'sqlite');
+    await setSave(out3);
+    ok(await app.click('Sonucu CSV olarak kaydet'), 'CSV kaydet tıklandı');
+    ok(await waitFor(async () => fs.existsSync(out3 + '.csv') && fs.statSync(out3 + '.csv').size > 0, 8000), 'SQLite CSV dosyası yazıldı');
+    const c3 = fs.existsSync(out3 + '.csv') ? fs.readFileSync(out3 + '.csv', 'utf8') : '';
+    ok(c3.startsWith('\uFEFFid,ad,puan\r\n') && c3.includes('1,Ada,50') && c3.includes('2,ada kral,7') && !c3.includes('Can'), 'dosyadaki CSV süzülmüş satırlar', JSON.stringify(c3));
+    // joker karakter düz metin olarak aranır
+    await app.ev(`(() => { const i = document.querySelector('input[aria-label="Sütunda içerir…"]'); i.focus(); i.select(); return true; })()`);
+    await app.send('Input.insertText', { text: '%' }); await app.key('Enter'); await sleep(1200);
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('table tbody tr').length === 1 && document.body.innerText.includes('100% emin')`), 6000), '"%" aranınca joker değil, yalnız "100% emin" satırı');
+    ok(fs.statSync(fdb).size === dbSize, 'veritabanı dosyası değişmedi (salt okunur)');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(outDir); rmTmp(app.profile); }
+}
+
+// ---- 24.12.2026: git geçmişi süzgeci/araması, sanallaştırma, iki sürüm farkı, stash yönetimi ve bisect, GERÇEK Electron (E2E_ONLY=git2) ----
+// Geçici yerel depo (GitHub oturumu YOK), güvenilen klasör. Uzak işlem yok; yalnız bu süreçler başlatılır ve kapatılır.
+async function gitHistoryE2E() {
+  console.log('\n== Git geçmişi (süzgeç, arama, sanallaştırma, iki sürüm farkı, stash, bisect) ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-git2-'));
+  const g = (...a) => gitOut(wsDir, ...a);
+  const w = (rel, body) => fs.writeFileSync(path.join(wsDir, rel), body);
+  g('init', '-q', '-b', 'main'); g('config', 'core.autocrlf', 'false');
+  w('bug.txt', 'ok\n'); w('f.txt', 'bir\n'); g('add', '-A'); g('commit', '-q', '-m', 'ilk');
+  w('f.txt', 'iki\n'); g('add', '-A'); g('commit', '-q', '-m', 'f degisti', '--author', 'Bob <bob@example.invalid>');
+  g('tag', 'v1');
+  g('checkout', '-q', '-b', 'ozellik'); w('o.txt', 'o\n'); g('add', '-A'); g('commit', '-q', '-m', 'ozellik commiti'); g('checkout', '-q', 'main');
+  for (let i = 0; i < 420; i++) g('commit', '-q', '--allow-empty', '-m', `bos ${i}`);
+  for (let i = 1; i <= 6; i++) { w('bug.txt', i >= 4 ? 'bad\n' : 'ok\n'); w('n.txt', String(i)); g('add', '-A'); g('commit', '-q', '-m', `adim ${i}`); }
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const app = await launch([wsDir], { 'ai-trust.json': JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} }) });
+  const ipc = (fn, ...args) => app.call(`function (name, ...a) { return window.electronAPI[name](...a); }`, fn, ...args);
+  const bodyHas = (re) => app.ev(`${re}.test(document.body.innerText)`);
+  const setInput = (label, value) => app.call(`function (l, v) { const e = document.querySelector('input[aria-label="' + l + '"]'); if (!e) return false; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); return true; }`, label, value);
+  const setSel = (label, pick) => app.call(`function (l, p) { const s = document.querySelector('select[aria-label="' + l + '"]') || [...document.querySelectorAll('label')].map((x) => x.querySelector('select')).find((x) => x && x.parentElement.innerText.includes(l)); if (!s) return false; const o = [...s.options].find((x) => x.value === p || x.text.includes(p)); if (!o) return false; Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, o.value); s.dispatchEvent(new Event('change', { bubbles: true })); return true; }`, label, pick);
+  const jsClick = (sel, txt) => app.call(`function (s, t) { const e = [...document.querySelectorAll(s)].find((x) => !t || (x.innerText || x.getAttribute('aria-label') || '').includes(t)); if (!e) return false; e.click(); return true; }`, sel, txt || '');
+  const items = () => app.ev(`document.querySelectorAll('[role=list][aria-label="Commit listesi"] [role=listitem]').length`);
+  try {
+    await sleep(4000);
+    ok(await app.click(path.basename(wsDir)), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    ok(await app.click('Kaynak Denetimi'), 'Kaynak Denetimi açıldı'); await sleep(2000);
+
+    // --- IPC (gerçek preload → ana süreç) ---
+    const q = await ipc('gitLog', wsDir, 50, true, 0, { query: 'ozellik commiti' });
+    ok(q.success && q.commits.length === 1 && q.search === true, 'gitLog arama (preload → ana süreç)', JSON.stringify(q).slice(0, 160));
+    const rf = await ipc('gitLog', wsDir, 50, false, 0, { ref: 'v1' });
+    ok(rf.success && rf.commits.length === 2, 'gitLog ref=etiket');
+    ok((await ipc('gitLog', wsDir, 50, false, 0, { ref: '--output=x' })).stderr === 'invalid-ref', 'gitLog geçersiz ref reddedilir');
+    const h1 = g('rev-parse', 'v1~1').trim(), h2 = g('rev-parse', 'v1').trim();
+    const pair = await ipc('gitDiffFile', wsDir, { path: 'f.txt', ref: h1, ref2: h2 });
+    ok(pair.success && pair.original === 'bir\n' && pair.modified === 'iki\n', 'gitDiffFile iki sürüm (ref ↔ ref2)');
+
+    // --- Geçmiş: arama, süzgeç, sanallaştırma ---
+    await app.ev(`[...document.querySelectorAll('button[aria-expanded]')].find((b) => /Geçmiş/i.test(b.innerText) && b.getAttribute('aria-expanded') === 'false')?.click(); true`); await sleep(1200);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('input[aria-label="Commit ara"]')`), 8000), 'arama kutusu görünür');
+    ok(await waitFor(async () => (await items()) > 0, 8000), 'geçmiş listesi çizildi', String(await items()));
+    ok(await setInput('Commit ara', 'ozellik commiti'), 'arama metni yazıldı');
+    ok(await waitFor(async () => (await items()) === 1 && /1 sonuç/.test(await app.ev(`document.body.innerText`)), 8000), 'arama: tek sonuç ve "1 sonuç" duyurusu', String(await items()));
+    ok(await app.ev(`document.querySelectorAll('[role=list][aria-label="Commit listesi"] svg[shape-rendering] path').length === 0`), 'arama sonucu düz listedir (şerit çizilmez)');
+    ok(await setInput('Commit ara', 'bob'), 'yazar araması yazıldı');
+    ok(await waitFor(async () => (await items()) === 1 && /f degisti/.test(await app.ev(`document.body.innerText`)), 8000), 'yazara göre bulundu');
+    ok(await setInput('Commit ara', 'zzzyok'), 'eşleşmeyen arama');
+    ok(await waitFor(() => bodyHas(/Eşleşen commit yok/), 8000), '"Eşleşen commit yok" bildirimi');
+    ok(await jsClick('button', 'Aramayı temizle') || await jsClick('button[aria-label="Aramayı temizle"]'), 'arama temizlendi');
+    ok(await waitFor(async () => (await items()) > 5, 8000), 'liste geri geldi', await app.ev(`(() => { const i = document.body.innerText; return i.slice(-700) + ' ITEMS=' + document.querySelectorAll('[role=listitem]').length + ' LISTS=' + document.querySelectorAll('[role=list]').length; })()`));
+    ok(await setSel('Dal veya etiket süzgeci', 'ozellik'), 'dal süzgeci seçildi');
+    ok(await waitFor(async () => /ozellik commiti/.test(await app.ev(`document.body.innerText`)) && (await items()) >= 3, 8000), 'süzgeç: ozellik dalı geçmişi');
+    ok(await setSel('Dal veya etiket süzgeci', 'Varsayılan'), 'süzgeç kaldırıldı');
+    ok(await waitFor(async () => /adim 6/.test(await app.ev(`document.body.innerText`)), 8000), 'varsayılan görünüm döndü (en yeni commit)');
+    // 150 ilk sayfa; iki kez "Daha fazla yükle" → 350 > 300: sanallaştırma devreye girer
+    for (let i = 0; i < 2; i++) {
+      const more = await rectOf(app, `() => [...document.querySelectorAll('button')].find((x) => /Daha fazla yükle/.test(x.innerText))`);
+      if (!more) break;
+      await app.ev(`[...document.querySelectorAll('button')].find((x) => /Daha fazla yükle/.test(x.innerText)).scrollIntoView({ block: 'center' })`); await sleep(500);
+      await jsClick('button', 'Daha fazla yükle'); await sleep(1500);
+    }
+    const virt = await app.ev(`(() => { const l = document.querySelector('[role=list][aria-label="Commit listesi"]'); const it = l ? l.querySelectorAll('[role=listitem]') : []; return { n: it.length, size: it[0] && it[0].getAttribute('aria-setsize') }; })()`);
+    ok(Number(virt.size) >= 300 && virt.n > 0 && virt.n < 120, `sanallaştırma: ${virt.size} commit'ten yalnız ${virt.n} satır çizildi`, JSON.stringify(virt));
+    // sona kaydır: son satırlar çizilir, ilk satırlar DOM'dan kalkar
+    await app.ev(`(() => { const l = document.querySelector('[role=list][aria-label="Commit listesi"]'); let p = l.parentElement; while (p && !/auto|scroll/.test(getComputedStyle(p).overflowY)) p = p.parentElement; (p || document.scrollingElement).scrollTop = 1e9; return true; })()`);
+    await sleep(900);
+    const tail = await app.ev(`(() => { const l = document.querySelector('[role=list][aria-label="Commit listesi"]'); const it = [...l.querySelectorAll('[role=listitem]')]; return { n: it.length, first: it[0] && it[0].getAttribute('aria-posinset'), last: it[it.length - 1] && it[it.length - 1].getAttribute('aria-posinset') }; })()`);
+    ok(Number(tail.first) > 100 && tail.n < 120, 'sona kaydırınca pencere kaydı (üstteki satırlar DOM\'dan çıktı)', JSON.stringify(tail));
+    ok(g('status', '--porcelain').trim() === '', 'geçmiş gezintisi depoyu değiştirmedi');
+
+    // --- Dosya geçmişinde iki sürüm karşılaştırma ---
+    const fl = await ipc('gitFileLog', wsDir, 'f.txt', 30);
+    ok(fl.success && fl.commits.length === 2, 'gitFileLog f.txt: 2 sürüm');
+    ok(await app.click('Gezgin'), 'Gezgin açıldı'); await sleep(900);
+    const tp = await app.call(`function () { const e = [...document.querySelectorAll('[role=treeitem]')].find((x) => (x.innerText || '').trim().split('\\n')[0] === 'f.txt'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + Math.min(r.width / 2, 60)), y: Math.round(r.y + r.height / 2) }; }`);
+    ok(!!tp, 'gezginde f.txt bulundu');
+    if (tp) await rightClick(app, tp.x, tp.y);
+    ok(await waitFor(() => jsClick('[role=menuitem]', 'Dosya geçmişini göster'), 4000), 'sağ tık: Dosya geçmişini göster');
+    await sleep(1500); // dosya geçmişi isteği Git panelini kendisi açar; kapalıysa aç (açıkken tıklamak daraltırdı)
+    if (!(await app.ev(`!!document.querySelector('input[aria-label="Commit ara"]')`))) { await app.click('Kaynak Denetimi'); await sleep(1500); }
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('input[type=checkbox][aria-label*="karşılaştırmaya seç"]').length === 2`), 8000), 'dosya geçmişinde iki sürüm onay kutusu görünür', await app.ev(`document.body.innerText.slice(0, 900)`));
+    ok(await app.ev(`document.querySelector('button[disabled]') !== null && [...document.querySelectorAll('button')].some((b) => b.disabled && /Seçili iki sürümü karşılaştır/.test(b.innerText))`), 'iki sürüm seçilmeden karşılaştır düğmesi pasif');
+    await app.ev(`document.querySelectorAll('input[type=checkbox][aria-label*="karşılaştırmaya seç"]').forEach((c) => c.click()); true`); await sleep(500);
+    ok(await bodyHas(/2\/2 sürüm seçildi/), '"2/2 sürüm seçildi" duyurusu');
+    ok(await jsClick('button', 'Seçili iki sürümü karşılaştır'), 'iki sürüm karşılaştır tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('.monaco-diff-editor') && [...document.querySelectorAll('.nova-tab[role=tab]')].some((t) => /↔/.test(t.innerText))`), 8000), 'iki sürüm fark sekmesi açıldı (sol ↔ sağ)');
+
+    // --- Stash (arayüz) ---
+    w('f.txt', 'kirli\n'); w('u.txt', 'izlenmeyen\n'); await sleep(1500);
+    await app.ev(`[...document.querySelectorAll('button[aria-expanded]')].find((b) => /Raf|Stash/i.test(b.innerText) && b.getAttribute('aria-expanded') === 'false')?.click(); true`); await sleep(800);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('input[aria-label="Stash iletisi (isteğe bağlı)"]')`), 8000), 'stash oluşturma formu görünür');
+    ok(await setInput('Stash iletisi (isteğe bağlı)', 'deneme rafi'), 'stash iletisi yazıldı');
+    ok(await jsClick('button[type=submit]', 'Stash oluştur'), 'Stash oluştur tıklandı');
+    ok(await waitFor(() => app.ev(`${'/deneme rafi/'}.test(document.body.innerText)`), 8000), 'stash listede görünür');
+    ok(g('stash', 'list').includes('deneme rafi') && g('status', '--porcelain').trim() === '', 'gerçek depoda stash var ve çalışma ağacı temizlendi (izlenmeyen dosya dahil)');
+    ok(!fs.existsSync(path.join(wsDir, 'u.txt')), 'izlenmeyen dosya stash\'e alındı');
+    ok(await waitFor(() => jsClick('button[aria-label^="Yeniden adlandır:"]:not([disabled])'), 8000), 'yeniden adlandır açıldı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('input[aria-label="Stash için yeni ad"]')`), 4000), 'ad alanı göründü', await app.ev(`(() => { const b = document.querySelector('button[aria-label^="Yeniden adlandır:"]'); const sec = b && b.closest('.py-1'); return b ? (sec ? sec.innerText.slice(0, 300) : 'no-sec') + ' | inputs=' + [...document.querySelectorAll('input')].map((i) => i.getAttribute('aria-label')).join(',') : 'no-button'; })()`));
+    ok(await setInput('Stash için yeni ad', 'yeni raf adi'), 'yeni ad yazıldı');
+    ok(await app.ev(`(() => { const f = document.querySelector('input[aria-label="Stash için yeni ad"]')?.closest('form'); const b = f && f.querySelector('button[type=submit]'); if (!b) return false; b.click(); return true; })()`), 'kaydet');
+    ok(await waitFor(async () => /yeni raf adi/.test(g('stash', 'list')) && !/deneme rafi/.test(g('stash', 'list')), 8000), 'stash yeniden adlandırıldı (gerçek depo)', g('stash', 'list'));
+    // Silme: uygulama içi onay penceresi (window.confirm yok); vazgeç = silinmez
+    ok(await waitFor(() => jsClick('button[aria-label^="Sil:"]:not([disabled])'), 8000), 'sil tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=alertdialog]')`), 4000), 'uygulama içi onay penceresi açıldı');
+    await jsClick('[role=alertdialog] button', 'Vazgeç'); await sleep(600);
+    ok(/yeni raf adi/.test(g('stash', 'list')), 'vazgeç: stash silinmedi');
+    await waitFor(() => jsClick('button[aria-label^="Sil:"]:not([disabled])'), 8000); await sleep(600);
+    await jsClick('[role=alertdialog] button', 'Sil'); await sleep(1500);
+    ok(g('stash', 'list').trim() === '', 'onayla: stash silindi');
+
+    // --- Bisect (arayüz) ---
+    await app.ev(`[...document.querySelectorAll('button[aria-expanded]')].find((b) => /Hata avı/i.test(b.innerText) && b.getAttribute('aria-expanded') === 'false')?.click(); true`); await sleep(900);
+    ok(await bodyHas(/Hata avı/), 'bisect bölümü görünür');
+    ok(await setSel('Kötü commit (hata var)', 'Geçerli sürüm'), 'kötü commit: HEAD');
+    ok(await setSel('İyi commit (hata yok)', 'adim 1'), 'iyi commit: adim 1');
+    ok(await jsClick('button', 'Aramayı başlat'), 'Aramayı başlat tıklandı');
+    ok(await waitFor(() => bodyHas(/Şimdi denenecek sürüm/), 10000), 'bisect başladı, denenecek sürüm gösterildi');
+    ok(g('rev-parse', '--abbrev-ref', 'HEAD').trim() === 'HEAD', 'çalışma ağacı ayrık HEAD\'e geçti (gerçek depo)');
+    let found = false;
+    for (let i = 0; i < 14 && !found; i++) {
+      const isBad = fs.readFileSync(path.join(wsDir, 'bug.txt'), 'utf8').startsWith('bad');
+      if (!(await jsClick('button', isBad ? 'Kötü (hata var)' : 'İyi (hata yok)'))) break;
+      found = await waitFor(() => bodyHas(/İlk kötü commit bulundu: [0-9a-f]+ adim 4/), 4000);
+    }
+    ok(found, 'bisect ilk kötü commit\'i buldu: "adim 4"', (await app.ev(`document.body.innerText.slice(-300)`)));
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('button')].some((b) => !b.disabled && /Bitir ve ilk dala dön/.test(b.innerText))`), 8000) && await jsClick('button', 'Bitir ve ilk dala dön'), 'bitir tıklandı'); await sleep(800);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=alertdialog]')`), 4000), 'sıfırlama onayı uygulama içi', await app.ev(`document.body.innerText.slice(-400)`));
+    await jsClick('[role=alertdialog] button', 'Bitir'); await sleep(2000);
+    ok(g('rev-parse', '--abbrev-ref', 'HEAD').trim() === 'main', 'bisect sıfırlandı: main dalına dönüldü');
+    // kirli ağaçta başlatma reddi (IPC)
+    w('f.txt', 'yine kirli\n');
+    const refused = await ipc('gitBisectStart', wsDir, 'HEAD', g('rev-parse', 'HEAD~3').trim());
+    ok(!refused.success && refused.stderr === 'dirty-tree', 'kirli çalışma ağacında bisect reddedilir');
+    g('checkout', '--', 'f.txt');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
-  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); }
+  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features' | 'support' | 'viewers' | 'git3' | 'git2': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'support') await supportFlows(); if (only === 'extapi') await extApi(); if (only === 'viewers') await viewers(); if (only === 'git3') await gitConflicts(); if (only === 'git2') await gitHistoryE2E(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

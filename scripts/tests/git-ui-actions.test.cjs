@@ -52,8 +52,8 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     ok(/\{canPublishBranch && primary\.kind !== 'publish' && \([\s\S]*?doPublishBranch\(\)[\s\S]*?t\('scmPublishBranch'\)/.test(panel), 'dal bölümünde "Dalı yayınla" düğmesi canPublishBranch ile görünür (ana düğme zaten yayınla ise tekrarlanmaz)');
     ok(/label: t\('scmPublishBranch'\)[^\n]*disabled: !canPublishBranch/.test(panel), '⋯ menüsünde "Dalı yayınla" öğesi, yayınlanmışsa pasif');
     ok(/title=\{t\('scmMerge'\)\}[^\n]*onClick=\{\(\) => onPicker\('merge'\)\}/.test(panel), 'merge, dal bölümünde görünür simge düğmesi olarak eklendi (yalnız ⋯ menüsünde gizli değil)');
-    ok(/api\.gitPublishBranch\(repo\)/.test(panel) && /api\.gitRevert\(repo, c\.hash\)/.test(panel) && /api\.gitCherryPick\(repo, c\.hash\)/.test(panel), 'üç eylem ilgili IPC işlevlerini çağırıyor');
-    ok(/window\.confirm\(confirmText\)/.test(panel) && /scmRevertConfirm/.test(panel) && /scmCherryConfirm/.test(panel), 'revert ve cherry-pick onay ister (commit konusu ve dal adıyla)');
+    ok(/api\.gitPublishBranch\(repo\)/.test(panel) && /api\.gitRevert\(repo, c\.hash, \{ keepConflicts: true \}\)/.test(panel) && /api\.gitCherryPick\(repo, c\.hash, \{ keepConflicts: true \}\)/.test(panel), 'üç eylem ilgili IPC işlevlerini çağırıyor');
+    ok(/await confirm\(confirmText\)/.test(panel) && !/window\.confirm/.test(panel) && /scmRevertConfirm/.test(panel) && /scmCherryConfirm/.test(panel), 'revert ve cherry-pick onay ister (commit konusu ve dal adıyla)');
     ok(/const trackedDirty = files\.some\(\(f\) => !f\.untracked\)/.test(panel) && /const opOff = isBusy \|\| isMerge \|\| trackedDirty;/.test(panel), 'revert/cherry-pick baştan pasif: meşgul, birleştirme commit\'i ya da takip edilen dosyada değişiklik');
     ok(/const isMerge = \(c\?\.parents\?\.length \?\? 0\) > 1;/.test(panel), 'birleştirme commit\'i parents sayısından anlaşılıyor');
     ok(/\{commitFileRows\(h\)\}/.test(panel) && /const commitFileRows = /.test(panel), 'dosya satırları çıkarıldı ve eylem satırının altında gösteriliyor');

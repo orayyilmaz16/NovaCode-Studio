@@ -143,7 +143,7 @@
 		{
 			"id": "alan-electron-workspace",
 			"type": "text",
-			"text": "## `electron/workspace` (11)\n\n[[editor-tools]] · [[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[sqlite-viewer]] · [[templates]] · [[text-buffer]]",
+			"text": "## `electron/workspace` (12)\n\n[[data-viewers]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[sqlite-viewer]] · [[templates]] · [[text-buffer]]",
 			"x": 1280,
 			"y": 912,
 			"width": 400,
@@ -183,7 +183,7 @@
 		{
 			"id": "alan-scripts",
 			"type": "text",
-			"text": "## `scripts` (15)\n\n[[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[doc-sync]] · [[i18n]] · [[merge-conflicts]] · [[obsidian]] · [[performance]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[security-kvkk]] · [[testing]] · [[versioning]]",
+			"text": "## `scripts` (16)\n\n[[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[doc-sync]] · [[extensions]] · [[i18n]] · [[merge-conflicts]] · [[obsidian]] · [[performance]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[security-kvkk]] · [[testing]] · [[versioning]]",
 			"x": 1920,
 			"y": 0,
 			"width": 400,

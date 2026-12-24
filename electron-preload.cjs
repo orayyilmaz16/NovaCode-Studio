@@ -130,13 +130,19 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   sqlite: {
     tables: (file) => ipcRenderer.invoke('sql:tables', String(file)),
-    query: (file, sql) => ipcRenderer.invoke('sql:query', String(file), String(sql)),
-    exportCsv: (file, sql, mode, delim, fmt) => ipcRenderer.invoke('sql:exportCsv', String(file), String(sql), mode === 'clipboard' ? 'clipboard' : 'file', typeof delim === 'string' ? delim : undefined, fmt === 'json' ? 'json' : undefined)
+    query: (file, sql, params) => ipcRenderer.invoke('sql:query', String(file), String(sql), Array.isArray(params) ? params : undefined),
+    exportCsv: (file, sql, mode, delim, fmt, params) => ipcRenderer.invoke('sql:exportCsv', String(file), String(sql), mode === 'clipboard' ? 'clipboard' : 'file', typeof delim === 'string' ? delim : undefined, fmt === 'json' ? 'json' : undefined, Array.isArray(params) ? params : undefined)
   },
   viewer: {
     // JSON ağaç görüntüleyici: $.a.b[0] yolunu ana süreçten panoya yazar (yalnız sıkı biçimli yol kabul edilir)
     copyPath: (p) => ipcRenderer.invoke('viewer:copyPath', String(p)),
-    copyText: (text) => ipcRenderer.invoke('viewer:copyText', String(text))
+    copyText: (text) => ipcRenderer.invoke('viewer:copyText', String(text)),
+    // Büyük JSON akışlı dizin (en çok 64 MB): ana süreç dosyayı parça parça tarar, renderer yalnız açılan düğümlerin çocuklarını ister
+    jsonOpen: (file) => ipcRenderer.invoke('json:open', String(file)),
+    jsonChildren: (file, node) => ipcRenderer.invoke('json:children', String(file), node),
+    jsonValue: (file, node) => ipcRenderer.invoke('json:value', String(file), node),
+    // CSV görüntüleyiciden dosyaya aktarma: kayıt yolu ana sürecin diyaloğundan gelir, formül enjeksiyonu önlemi ana süreçte
+    exportCsv: (name, columns, rows, delim) => ipcRenderer.invoke('viewer:exportCsv', String(name), columns, rows, typeof delim === 'string' ? delim : undefined)
   },
   notebook: {
     run: (code) => ipcRenderer.invoke('nb:run', String(code)),
@@ -291,13 +297,16 @@ contextBridge.exposeInMainWorld('electronAPI', {
   extSandbox: {
     enable: (on) => ipcRenderer.invoke('extsb:enable', on),
     scan: () => ipcRenderer.invoke('extsb:scan'),
-    approve: (dir, digest) => ipcRenderer.invoke('extsb:approve', dir, digest),
+    approve: (dir, digest, keyId) => ipcRenderer.invoke('extsb:approve', dir, digest, keyId),
     revoke: (dir) => ipcRenderer.invoke('extsb:revoke', dir),
     load: (dir) => ipcRenderer.invoke('extsb:load', dir),
     canRead: (p) => ipcRenderer.invoke('extsb:canRead', p),
     // Dar dosya izleme (yalnız çalışma klasörü/.nova/extensions): olay yalnız eklenti klasör adlarını taşır
     watch: (on) => ipcRenderer.invoke('extsb:watch', on),
     metrics: () => ipcRenderer.invoke('extsb:metrics'),
+    setLimits: (warnMb, killMb) => ipcRenderer.invoke('extsb:setLimits', warnMb, killMb),
+    search: (dir, query) => ipcRenderer.invoke('extsb:search', dir, query),
+    init: (name) => ipcRenderer.invoke('extsb:init', name),
     onChanged: (callback) => {
       const listener = (_e, p) => { if (p && Array.isArray(p.names)) callback(p.names.filter((n) => typeof n === 'string').slice(0, 21)); };
       ipcRenderer.on('extsb:changed', listener);
@@ -411,17 +420,24 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitCheckout: (repoPath, name) => ipcRenderer.invoke('git:checkout', repoPath, name),
   gitCreateBranch: (repoPath, name) => ipcRenderer.invoke('git:createBranch', repoPath, name),
   gitNumstat: (repoPath) => ipcRenderer.invoke('git:numstat', repoPath),
-  gitLog: (repoPath, limit, all, skip) => ipcRenderer.invoke('git:log', repoPath, limit, all, skip),
+  gitLog: (repoPath, limit, all, skip, opts) => ipcRenderer.invoke('git:log', repoPath, limit, all, skip, opts),
   gitBlameLine: (repoPath, relPath, line) => ipcRenderer.invoke('git:blameLine', repoPath, relPath, line),
   gitInit: (repoPath) => ipcRenderer.invoke('git:init', repoPath),
   gitDiffFile: (repoPath, opts) => ipcRenderer.invoke('git:diffFile', repoPath, opts),
   gitCommitAll: (repoPath, message) => ipcRenderer.invoke('git:commitAll', repoPath, message),
   gitPublishBranch: (repoPath) => ipcRenderer.invoke('git:publishBranch', repoPath),
-  gitRevert: (repoPath, hash) => ipcRenderer.invoke('git:revert', repoPath, hash),
-  gitCherryPick: (repoPath, hash) => ipcRenderer.invoke('git:cherryPick', repoPath, hash),
+  gitRevert: (repoPath, hash, opts) => ipcRenderer.invoke('git:revert', repoPath, hash, opts),
+  gitCherryPick: (repoPath, hash, opts) => ipcRenderer.invoke('git:cherryPick', repoPath, hash, opts),
   gitHunks: (repoPath, opts) => ipcRenderer.invoke('git:hunks', repoPath, opts),
   gitApplyHunks: (repoPath, opts) => ipcRenderer.invoke('git:applyHunks', repoPath, opts),
   gitApplyLines: (repoPath, opts) => ipcRenderer.invoke('git:applyLines', repoPath, opts),
+  gitHunkLines: (repoPath, opts) => ipcRenderer.invoke('git:hunkLines', repoPath, opts),
+  gitConflictList: (repoPath) => ipcRenderer.invoke('git:conflictList', repoPath),
+  gitConflictRead: (repoPath, opts) => ipcRenderer.invoke('git:conflictRead', repoPath, opts),
+  gitConflictResolve: (repoPath, opts) => ipcRenderer.invoke('git:conflictResolve', repoPath, opts),
+  gitConflictUndo: (repoPath, opts) => ipcRenderer.invoke('git:conflictUndo', repoPath, opts),
+  gitConflictContinue: (repoPath) => ipcRenderer.invoke('git:conflictContinue', repoPath),
+  gitConflictAbort: (repoPath) => ipcRenderer.invoke('git:conflictAbort', repoPath),
   gitCommitFiles: (repoPath, hash) => ipcRenderer.invoke('git:commitFiles', repoPath, hash),
   gitRefs: (repoPath) => ipcRenderer.invoke('git:refs', repoPath),
   gitCheckoutRef: (repoPath, ref) => ipcRenderer.invoke('git:checkoutRef', repoPath, ref),
@@ -445,6 +461,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitStashApply: (repoPath, index) => ipcRenderer.invoke('git:stashApply', repoPath, index),
   gitStashPop: (repoPath, index) => ipcRenderer.invoke('git:stashPop', repoPath, index),
   gitStashDrop: (repoPath, index) => ipcRenderer.invoke('git:stashDrop', repoPath, index),
+  gitStashRename: (repoPath, index, name) => ipcRenderer.invoke('git:stashRename', repoPath, index, name),
+  gitBisectState: (repoPath) => ipcRenderer.invoke('git:bisectState', repoPath),
+  gitBisectStart: (repoPath, badRef, goodRef) => ipcRenderer.invoke('git:bisectStart', repoPath, badRef, goodRef),
+  gitBisectMark: (repoPath, kind) => ipcRenderer.invoke('git:bisectMark', repoPath, kind),
+  gitBisectReset: (repoPath) => ipcRenderer.invoke('git:bisectReset', repoPath),
   onGitChanged: (callback) => {
     const listener = (_event, data) => callback(data);
     ipcRenderer.on('git:changed', listener);

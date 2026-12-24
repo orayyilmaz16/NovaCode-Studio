@@ -3,15 +3,16 @@ import { Palette, RotateCcw } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
 import { ACCENTS, ACCENT_HEX, resetChatPrefs, setChatPrefs, useChatPrefs, type ChatPrefs } from '../services/chatPrefs';
+import { onRadioKeyDown, radioTab } from '../services/radioNav';
 
 // Sohbet görünümünü özelleştirme: genişlik, yazı boyutu, yoğunluk, balon biçimi, vurgu rengi. Anında uygulanır.
 function Seg<K extends keyof ChatPrefs>({ label, k, items, value }: { label: string; k: K; items: { v: ChatPrefs[K]; text: string }[]; value: ChatPrefs[K] }) {
   return (
     <div>
       <div className="mb-1 text-[11px] text-zinc-500">{label}</div>
-      <div className="grid gap-0.5 p-0.5 rounded-lg bg-nv-input/60" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }} role="radiogroup" aria-label={label}>
-        {items.map((it) => (
-          <button key={String(it.v)} type="button" role="radio" aria-checked={value === it.v} onClick={() => setChatPrefs({ [k]: it.v } as Partial<ChatPrefs>)}
+      <div className="grid gap-0.5 p-0.5 rounded-lg bg-nv-input/60" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }} onKeyDown={onRadioKeyDown} role="radiogroup" aria-label={label}>
+        {items.map((it, ix) => (
+          <button key={String(it.v)} type="button" role="radio" aria-checked={value === it.v} tabIndex={radioTab(ix, items.findIndex((x) => x.v === value))} onClick={() => setChatPrefs({ [k]: it.v } as Partial<ChatPrefs>)}
             className={`h-7 rounded-md text-[12px] truncate px-1 motion-press ${value === it.v ? 'bg-indigo-500/25 text-indigo-50' : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.06]'}`}>{it.text}</button>
         ))}
       </div>
@@ -47,9 +48,9 @@ export function ChatAppearance() {
           <Seg label={t('chatPrefBubbles')} k="bubbles" value={p.bubbles} items={[{ v: 'soft', text: t('chatPrefSoft') }, { v: 'flat', text: t('chatPrefFlat') }]} />
           <div>
             <div className="mb-1 text-[11px] text-zinc-500">{t('chatPrefAccent')}</div>
-            <div className="flex items-center gap-2" role="radiogroup" aria-label={t('chatPrefAccent')}>
-              {ACCENTS.map((a) => (
-                <button key={a} type="button" role="radio" aria-checked={p.accent === a} aria-label={a} onClick={() => setChatPrefs({ accent: a })}
+            <div className="flex items-center gap-2" role="radiogroup" aria-label={t('chatPrefAccent')} onKeyDown={onRadioKeyDown}>
+              {ACCENTS.map((a, ix) => (
+                <button key={a} type="button" role="radio" aria-checked={p.accent === a} tabIndex={radioTab(ix, ACCENTS.indexOf(p.accent))} aria-label={a} onClick={() => setChatPrefs({ accent: a })}
                   style={{ background: ACCENT_HEX[a][3] }} className={`size-6 rounded-full motion-press ${p.accent === a ? 'ring-2 ring-offset-2 ring-offset-[var(--color-nv-side)] ring-white/80' : 'opacity-80 hover:opacity-100'}`} />
               ))}
             </div>

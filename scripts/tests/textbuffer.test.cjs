@@ -107,6 +107,25 @@ ok(fuzzOk, 'fuzz: 60 tur × 120 düzenleme, metin ve satır indeksi basit modell
   ok(crlf.getText() === 'a\r\nB1\r\nB2\r\nc', 'CRLF dosyada eklenen satır sonları CRLF olur: ' + JSON.stringify(crlf.getText()));
 }
 
+// --- 4b) son gerçek satır düzenlenince sondaki satır sonu korunur (regresyon) ---
+{
+  const lf = new TextBuffer('a\nb\n');
+  lf.applyLineEdits([{ startLine: 2, endLine: 2, text: 'B' }]);
+  ok(lf.getText() === 'a\nB\n', 'LF: son gerçek satır değişince sondaki \\n kalır: ' + JSON.stringify(lf.getText()));
+  const crlf2 = new TextBuffer('a\r\nb\r\n');
+  crlf2.applyLineEdits([{ startLine: 2, endLine: 2, text: 'B1\nB2' }]);
+  ok(crlf2.getText() === 'a\r\nB1\r\nB2\r\n', 'CRLF: son satır değişince sondaki CRLF kalır: ' + JSON.stringify(crlf2.getText()));
+  const none = new TextBuffer('a\nb');
+  none.applyLineEdits([{ startLine: 2, endLine: 2, text: 'B' }]);
+  ok(none.getText() === 'a\nB', 'satır sonu olmayan dosyada sona satır sonu eklenmez');
+  const all = new TextBuffer('a\nb\n');
+  all.applyLineEdits([{ startLine: 1, endLine: 2, text: 'X\nY' }]);
+  ok(all.getText() === 'X\nY\n', 'tüm gerçek satırlar değişince sondaki satır sonu kalır');
+  const del = new TextBuffer('a\nb\n');
+  del.applyLineEdits([{ startLine: 2, endLine: 2, text: '' }]);
+  ok(del.getText() === 'a\n', 'son gerçek satır silinince önceki satırın sonu kalır');
+}
+
 // --- 5) konum API'si ve satır sonu ---
 {
   const b = new TextBuffer('ab\r\ncd\nef');

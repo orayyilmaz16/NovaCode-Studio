@@ -15,6 +15,7 @@ import { remapPath } from './appHelpers';
 import { COMPARE_DISK_EVENT, compareDiskId, planDiskCompare } from './compareDisk';
 import { announce } from './announcer';
 import '../i18n/uiTextWorkflow';
+import { askConfirm } from './confirmBridge';
 
 interface FileOperationsDeps {
   currentRootPath: string | null;
@@ -116,7 +117,7 @@ export function useFileOperations(d: FileOperationsDeps) {
       const api = window.electronAPI;
       await deleteOnDisk({
         api: { deleteItem: api.deleteItem }, file: { name: file.name, path: file.path }, openFiles: openFilesRef.current,
-        confirm: (m) => window.confirm(m), addLog, t,
+        confirm: (m) => askConfirm(m, { danger: true }), addLog, t,
         // kaydedilmemiş düzenleme silinen dosyaya ait olduğundan sorulmaz
         closeTabs: (ids) => closeTabsNow(ids, false),
         reloadTree: async () => { if (currentRootPath) await loadTree(currentRootPath); },
