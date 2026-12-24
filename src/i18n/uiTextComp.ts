@@ -364,6 +364,24 @@ export const COMP_TEXT = {
   analyticsDecline: {
     tr: "Paylaşma", en: "Don't share", de: "Nicht teilen", ru: "Не отправлять", ar: "عدم المشاركة", es: "No compartir", fr: "Ne pas partager", az: "Paylaşma",
   },
+  kbPreset: {
+    tr: "Ön ayar", en: "Preset", de: "Voreinstellung", ru: "Набор", ar: "إعداد مسبق", es: "Preajuste", fr: "Préréglage", az: "Hazır set",
+  },
+  kbPresetDefault: {
+    tr: "Varsayılan (VS Code)", en: "Default (VS Code)", de: "Standard (VS Code)", ru: "По умолчанию (VS Code)", ar: "الافتراضي (VS Code)", es: "Predeterminado (VS Code)", fr: "Par défaut (VS Code)", az: "Susmaya görə (VS Code)",
+  },
+  kbPresetJetbrains: {
+    tr: "JetBrains", en: "JetBrains", de: "JetBrains", ru: "JetBrains", ar: "JetBrains", es: "JetBrains", fr: "JetBrains", az: "JetBrains",
+  },
+  kbPresetSublime: {
+    tr: "Sublime Text", en: "Sublime Text", de: "Sublime Text", ru: "Sublime Text", ar: "Sublime Text", es: "Sublime Text", fr: "Sublime Text", az: "Sublime Text",
+  },
+  kbPresetApplied: {
+    tr: "Ön ayar uygulandı; önceki özel atamaların yerine geçti.", en: "Preset applied; it replaced your previous custom shortcuts.", de: "Voreinstellung angewendet; sie ersetzt deine bisherigen eigenen Kürzel.", ru: "Набор применён; он заменил ваши прежние настройки.", ar: "تم تطبيق الإعداد المسبق؛ وحلّ محل اختصاراتك المخصصة السابقة.", es: "Preajuste aplicado; sustituyó tus atajos personalizados anteriores.", fr: "Préréglage appliqué ; il a remplacé vos raccourcis personnalisés précédents.", az: "Hazır set tətbiq olundu; əvvəlki fərdi qısayolların yerinə keçdi.",
+  },
+  kbPresetUndo: {
+    tr: "Geri al", en: "Undo", de: "Rückgängig", ru: "Отменить", ar: "تراجع", es: "Deshacer", fr: "Annuler", az: "Geri al",
+  },
 } satisfies Record<string, Dict>;
 
 export type CompTextKey = keyof typeof COMP_TEXT;

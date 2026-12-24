@@ -2,6 +2,8 @@
 
 On macOS use `⌘` instead of `Ctrl`. All can be changed in Settings → Shortcuts.
 
+Shortcut presets: in Settings → Shortcuts pick **Preset** (Default/VS Code, JetBrains, Sublime Text). A preset replaces your custom shortcuts; press **Undo** right after to bring them back.
+
 | Action | Shortcut |
 |---|---|
 | Open file | `Ctrl+P` (`file:line` for a line) |

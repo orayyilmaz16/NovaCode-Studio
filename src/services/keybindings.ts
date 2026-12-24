@@ -289,3 +289,27 @@ export function subscribeBindings(l: () => void) {
   listeners.add(l);
   return () => { listeners.delete(l); };
 }
+
+// ---------- Ön ayarlar (24.12.2026) ----------
+// Bir ön ayar yalnız geçersiz kılma tablosudur; uygulandığında mevcut özel atamaların yerine geçer (arayüz "Geri al" sunar).
+// Çakışma ve atanabilirlik testle denetlenir. Kord (Ctrl+K …) desteklenmediği için o tür atamalar ön ayara girmez.
+export const PRESET_IDS = ['default', 'jetbrains', 'sublime'] as const;
+export type PresetId = (typeof PRESET_IDS)[number];
+
+const PRESETS: Record<PresetId, Overrides> = {
+  default: {},
+  // JetBrains (IntelliJ/WebStorm) alışkanlıkları: Ctrl+D satır çoğaltır, çoklu seçim Alt+J
+  jetbrains: {
+    commandPalette: 'Ctrl+Shift+A', quickOpen: 'Ctrl+Shift+N', replace: 'Ctrl+R', format: 'Ctrl+Alt+L', nextMatch: 'Alt+J', copyLineDown: 'Ctrl+D',
+    moveLineUp: 'Alt+Shift+Up', moveLineDown: 'Alt+Shift+Down', settings: 'Ctrl+Alt+S', terminal: 'Alt+F12', problems: 'Alt+6', sidebar: 'Alt+1', closeTab: 'Ctrl+F4'
+  },
+  // Sublime Text alışkanlıkları: satır taşıma Ctrl+Shift+Yön, satır çoğaltma Ctrl+Shift+D, sekme gezintisi Ctrl+PageUp/Down
+  sublime: {
+    moveLineUp: 'Ctrl+Shift+Up', moveLineDown: 'Ctrl+Shift+Down', copyLineDown: 'Ctrl+Shift+D', nextTab: 'Ctrl+PageDown', prevTab: 'Ctrl+PageUp', goLine: 'Ctrl+G', format: 'Ctrl+Alt+F'
+  }
+};
+
+/** Ön ayarın geçerli (atanabilir, bilinen komutlu) geçersiz kılma tablosu; bilinmeyen kimlik boş tablo verir. */
+export function presetOverrides(id: string): Overrides {
+  return (PRESET_IDS as readonly string[]).includes(id) ? sanitizeOverrides(PRESETS[id as PresetId]) : {};
+}

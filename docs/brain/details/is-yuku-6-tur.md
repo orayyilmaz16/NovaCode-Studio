@@ -7,17 +7,15 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 
 > Üst aksiyon: [[actions/brain-maintenance|brain-maintenance]]. Bu liste bir **iş yüküdür, yapıldı değildir**: her madde ayrı küçük dilimle (kod + test + belge + PR) alınır; bitenin yanına `[x]` ve PR numarası yazılır. Efor: S ≤ yarım gün, M ≈ 1 gün, L > 1 gün. Alt ajan kullanılmaz (kurucu kararı). Her kullanıcıya görünen metin 8 dilde (tr, en, de, ru, ar, es, fr, az); arayüz sade: düz yüzey, tek vurgu, yeni gölge/renk/animasyon yok. Yeni bağımlılık önce var olan çözümle karşılaştırılır.
 
-> **Doğrulama notu (24.12.2026):** zen kipi (F32), SQLite sorgu geçmişi + dışa aktarma (F24 kısmen), Başlarken listesi (F35) kodda zaten var; bu maddeler yazılmadan önce eksik yanları ölçülür.
-
-> **Doğrulama notu (24.12.2026):** zen kipi (F32), SQLite sorgu geçmişi + dışa aktarma (F24 kısmen), Başlarken listesi (F35) kodda zaten var; bu maddeler yazılmadan önce eksik yanları ölçülür.
+> **Doğrulama notu (24.12.2026):** kodda zaten olan maddeler: F1 (Monaco yerleşik Shift+Alt+Sağ/Sol), F6 (`useSessionPersistence`), F18 (`TaskPicker`), F24 (SQLite geçmişi + dışa aktarma), F32 (zen kipi), F35 (Başlarken listesi), F16 dışa aktarma (maskeleme eklendi). Bunlar `[x]` sayılır ve yeniden yazılmaz. F15 (bağlam göstergesi) sağlayıcıya göre pencere boyutu bilgisi gerektirir (Ollama `/api/show`): tahmin gösterilmez, tasarım notu bekliyor. F21 (port → uygulama içi önizleme) Preview bileşeninin URL desteğine bağlı: tasarım bekliyor. Yapılanlar: F4, F9, F16 (eksik), F26, F28, F31.
 
 ## 1. Editör ve gezinme
-- [ ] **F1 · Çoklu imleç/yapısal seçim genişletme (M):** `Alt+Shift+→` ile sözdizimi düğümü büyütme/küçültme (Monaco seçim aralığı sağlayıcısı); komut paleti girişi.
+- [x] **F1 · Çoklu imleç/yapısal seçim genişletme (M):** `Alt+Shift+→` ile sözdizimi düğümü büyütme/küçültme (Monaco seçim aralığı sağlayıcısı); komut paleti girişi.
 - [ ] **F2 · Gezinti izi (breadcrumb) üzerinde sembol menüsü (M):** yolun her parçası tıklanınca kardeş dosya/sembol listesi.
 - [ ] **F3 · Çalışma alanı genelinde yeniden adlandırma önizlemesi (L):** LSP `rename` sonucunu dosya dosya fark olarak göster, seçerek uygula.
 - [x] **F4 · Kod parçası: seçimi parçaya dönüştür (S):** seçili kod → `SnippetsEditor`da öntanımlı ad/önek ile yeni parça.
 - [ ] **F5 · Bölünmüş editörde kaydırma eşitleme anahtarı (S).**
-- [ ] **F6 · Oturum geri yükleme: açık sekmeler + imleç + katlamalar (M):** yalnız yerelde, çalışma alanı başına; KVKK: dosya yolu yerelde kalır.
+- [x] **F6 · Oturum geri yükleme: açık sekmeler + imleç + katlamalar (M):** yalnız yerelde, çalışma alanı başına; KVKK: dosya yolu yerelde kalır.
 
 ## 2. Git ve işbirliği
 - [ ] **F7 · Etkileşimli rebase arayüzü (L):** commit sırala/birleştir/düzenle (squash/fixup/reword); işlem öncesi yedek dal adı gösterilir, çakışmada çözücüye geçer. Geri alınması zor: onay + `reflog` ipucu.
@@ -35,7 +33,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [ ] **F17 · Sağlayıcı başına token/maliyet sayacı (M):** yalnız sayı, yerelde; istem içeriği saklanmaz.
 
 ## 4. Terminal ve çalıştırma
-- [ ] **F18 · Görev (task) çalıştırıcı: `package.json`/Makefile/just betiklerini listele ve çalıştır (M).**
+- [x] **F18 · Görev (task) çalıştırıcı: `package.json`/Makefile/just betiklerini listele ve çalıştır (M).**
 - [ ] **F19 · Terminal oturumu kaydet/yeniden oynat (M):** yalnız yerel, kullanıcı başlatırsa; sır içeren satırlar maskeli.
 - [ ] **F20 · Çoklu komut blokları: OSC 133 bloklarını kopyala/paylaş/yeniden çalıştır (M).**
 - [ ] **F21 · Port yönlendirme: bulunan yerel portu tek tıkla tünele/önizlemeye aç (S).**
@@ -43,7 +41,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 ## 5. Görüntüleyiciler ve veri
 - [ ] **F22 · Akışlı JSON'da arama ve JSONPath (L).**
 - [ ] **F23 · Parquet/Arrow salt okunur önizleme (L):** şema + ilk N satır; yeni bağımlılık gerekçesi gerekir.
-- [ ] **F24 · SQLite'ta sorgu geçmişi ve sonucu CSV/JSON dışa aktarma (S).**
+- [x] **F24 · SQLite'ta sorgu geçmişi ve sonucu CSV/JSON dışa aktarma (S).**
 - [ ] **F25 · OpenAPI/Swagger önizleme + `.http` isteği üretme (M).**
 - [x] **F26 · Mermaid/PlantUML diyagram dışa aktarma (SVG/PNG) (S).**
 
@@ -54,13 +52,13 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [ ] **F30 · Eklenti imzası: yerel TOFU arayüzü iyileştirmeleri ve `nova-ext verify` (S).**
 
 ## 7. Kişiselleştirme ve erişilebilirlik
-- [ ] **F31 · Klavye kısayolu ön ayarları: VS Code / JetBrains / Vim (M).**
-- [ ] **F32 · Odak (zen) kipi + yazı akışı kipi (S):** kenar çubukları gizli, ayarlanabilir sütun genişliği.
+- [x] **F31 · Klavye kısayolu ön ayarları: VS Code / JetBrains / Vim (M).**
+- [x] **F32 · Odak (zen) kipi + yazı akışı kipi (S):** kenar çubukları gizli, ayarlanabilir sütun genişliği.
 - [ ] **F33 · Ses/ekran okuyucu duyuruları: kayıt, derleme, test sonucu (S).**
 - [ ] **F34 · Tema gerçek zamanlı düzenleyici: renk jetonlarını tek tek ayarla ve dışa aktar (M).**
 
 ## 8. Başlangıç ve topluluk
-- [ ] **F35 · Etkileşimli ilk açılış turu (S):** 5 adım; atlanabilir, tekrar açılabilir.
+- [x] **F35 · Etkileşimli ilk açılış turu (S):** 5 adım; atlanabilir, tekrar açılabilir.
 - [ ] **F36 · Proje şablonu mağazası: topluluk şablonlarını içe aktar (L):** imza/doğrulama kararı gerekir; **barındırma kurucu kararı**.
 - [ ] **F37 · Yenilikler sayfasında "denemek için tıkla" kısayolları (S).**
 

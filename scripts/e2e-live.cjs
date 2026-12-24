@@ -420,6 +420,39 @@ async function snippets() {
   } finally { await app.close(); rmTmp(tmp); rmTmp(app.profile); }
 }
 
+/** Klavye ön ayarları: palet → Klavye kısayolları → JetBrains seç → atamalar değişir → Geri al → varsayılana döner. */
+async function kbPreset() {
+  console.log('\n== Klavye kısayolu ön ayarları ==');
+  const app = await launch();
+  try {
+    await sleep(3500);
+    const dlg = () => app.ev(`!!document.querySelector('[data-kb-preset]')`);
+    for (let deneme = 0; deneme < 2 && !(await dlg()); deneme++) {
+      await app.key('p', 2, 'KeyP'); await sleep(800);
+      await app.send('Input.insertText', { text: '>Klavye kısayollarını aç' }); await sleep(800); await app.key('Enter');
+      await waitFor(dlg, 5000);
+      if (!(await dlg())) await app.key('Escape');
+    }
+    ok(await dlg(), 'kısayol düzenleyici açıldı, ön ayar seçici var');
+    // Değer koda gömülmez: üç sabit betik (kod üretiminde enterpolasyon yok)
+    const SET = (v) => `(() => { const sel = document.querySelector('[data-kb-preset]'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(sel, '${v}'); sel.dispatchEvent(new Event('change', { bubbles: true })); })()`;
+    const PICK = { jetbrains: SET('jetbrains'), sublime: SET('sublime'), default: SET('default') };
+    const pick = (v) => app.ev(PICK[v]);
+    ok(/Ctrl\+D/.test(await app.ev(`document.querySelector('[role=list]').innerText`)), 'başlangıç: varsayılan Ctrl+D görünür');
+    await pick('jetbrains'); await sleep(600);
+    const list = await app.ev(`document.querySelector('[role=list]').innerText`);
+    ok(/Ctrl\+Shift\+A/.test(list) && /Alt\+J/.test(list), 'JetBrains: palet Ctrl+Shift+A, çoklu seçim Alt+J göründü', list.slice(0, 300));
+    ok(await app.ev(`!!document.querySelector('[data-kb-preset-note]')`), 'uygulandı bildirimi + Geri al görünür');
+    ok(await app.click('Geri al'), 'Geri al tıklandı'); await sleep(600);
+    const back = await app.ev(`document.querySelector('[role=list]').innerText`);
+    ok(!/Alt\+J/.test(back) && !/Ctrl\+Shift\+A/.test(back) && /Ctrl\+Shift\+P/.test(back), 'geri alınca varsayılan atamalar döndü');
+    await pick('sublime'); await sleep(600);
+    ok(/Ctrl\+Shift\+D/.test(await app.ev(`document.querySelector('[role=list]').innerText`)), 'Sublime: satır çoğaltma Ctrl+Shift+D');
+    await pick('default'); await sleep(600);
+    ok(!/Ctrl\+Shift\+D/.test(await app.ev(`document.querySelector('[role=list]').innerText`)), 'Varsayılan ön ayar özel atamaları temizler');
+  } finally { await app.close(); rmTmp(app.profile); }
+}
+
 /** Eklenti yalıtımı: zararsız eklenti çalışır; saldırı eklentileri sızdıramaz; izin/güven kapıları. Ayrıntı: docs/brain/details/eklenti-api-tasarimi.md §10 */
 async function extSandbox() {
   console.log('\n== Yerel eklenti çalışma ortamı (yalıtım, ağ sızıntısı, izin, güven) ==');
@@ -2464,7 +2497,7 @@ async function gitHistoryE2E() {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
   const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features' | 'support' | 'viewers' | 'git3' | 'git2': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'support') await supportFlows(); if (only === 'extapi') await extApi(); if (only === 'viewers') await viewers(); if (only === 'git3') await gitConflicts(); if (only === 'git2') await gitHistoryE2E(); }
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'kbpreset') await kbPreset(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'support') await supportFlows(); if (only === 'extapi') await extApi(); if (only === 'viewers') await viewers(); if (only === 'git3') await gitConflicts(); if (only === 'git2') await gitHistoryE2E(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

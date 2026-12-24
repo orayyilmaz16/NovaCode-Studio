@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **232** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **233** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -413,7 +413,7 @@
 		{
 			"id": "t-shortcuts",
 			"type": "text",
-			"text": "## shortcuts (2 test)\n\n[[docs/brain/actions/shortcuts|shortcuts]]\n\n`help-a11y` · `keybindings`",
+			"text": "## shortcuts (3 test)\n\n[[docs/brain/actions/shortcuts|shortcuts]]\n\n`keybinding-presets` · `help-a11y` · `keybindings`",
 			"x": 1560,
 			"y": 472,
 			"width": 440,
