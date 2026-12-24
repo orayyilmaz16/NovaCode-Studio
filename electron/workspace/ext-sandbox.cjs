@@ -296,11 +296,35 @@ function createConsentStore(dirFn, folderKeyFn) {
 
 // ---------- Şablon (nova-ext init) ----------
 /** Yalnız ad desenli (NAME_RE) ad alır; izinsiz (en az yetki), tek komut. Çıktı kendi doğrulayıcımızdan (readExtension + manifest) geçer (test denetler). */
-function buildTemplate(name) {
+const TEMPLATES = ['hello', 'active-file', 'search'];
+function buildTemplate(name, kind = 'hello') {
+  const tpl = TEMPLATES.includes(kind) ? kind : 'hello';
+  const perms = tpl === 'active-file' ? ['workspace.read'] : tpl === 'search' ? ['workspace.search'] : [];
+  const cmd = tpl === 'hello' ? 'hello' : tpl === 'active-file' ? 'count' : 'todo';
+  const title = tpl === 'hello' ? 'Hello' : tpl === 'active-file' ? 'Count lines and words' : 'Count TODO matches';
   const manifest = JSON.stringify({
-    apiVersion: 1, name, version: '0.1.0', main: 'main.js', permissions: [],
-    contributes: { commands: [{ id: `${name}.hello`, title: 'Hello' }] }
+    apiVersion: 1, name, version: '0.1.0', main: 'main.js', permissions: perms,
+    contributes: { commands: [{ id: `${name}.${cmd}`, title }] }
   }, null, 2) + '\n';
+  if (tpl === 'active-file') return { manifest, main: [
+    `// ${name}: NovaCode local extension (template: active-file). Permission: workspace.read (reads only the open file, never writes).`,
+    `nova.commands.register('${name}.count', async function () {`,
+    '  const text = await nova.workspace.readActiveFileText();',
+    "  if (typeof text !== 'string') { await nova.window.showMessage('No file is open.'); return; }",
+    '  const lines = text === \'\' ? 0 : text.split(\'\\n\').length;',
+    '  const words = (text.match(/\\S+/g) || []).length;',
+    "  await nova.window.showMessage(lines + ' lines, ' + words + ' words');",
+    '});',
+    ''
+  ].join('\n') };
+  if (tpl === 'search') return { manifest, main: [
+    `// ${name}: NovaCode local extension (template: search). Permission: workspace.search (read-only text search, rate limited).`,
+    `nova.commands.register('${name}.todo', async function () {`,
+    "  const hits = await nova.workspace.search('TODO');",
+    "  await nova.window.showMessage(hits.length + ' files contain TODO');",
+    '});',
+    ''
+  ].join('\n') };
   const main = [
     `// ${name}: NovaCode local extension (created by "Create extension template").`,
     '// Runs isolated: no network, no file writes. It can only show messages until you add permissions to extension.json:',
@@ -573,7 +597,7 @@ function create(deps) {
     fs.writeFileSync(tmp, data, { flag: 'wx', mode: 0o644 });
     fs.renameSync(tmp, file); // hedef yok (klasör bizim): atomik yer değiştirme
   }
-  function init(name) {
+  function init(name, kind) {
     const g = gate();
     if (!g.ok) return { ok: false, reason: g.reason };
     if (typeof name !== 'string' || !NAME_RE.test(name)) return { ok: false, reason: 'name' };
@@ -584,7 +608,7 @@ function create(deps) {
     try { fs.mkdirSync(final); } catch (err) { return { ok: false, reason: err && err.code === 'EEXIST' ? 'exists' : 'write' }; } // özel mkdir: var olana asla yazılmaz
     try {
       if (lower(fs.realpathSync(final)) !== lower(final)) return { ok: false, reason: 'link' };
-      const t = buildTemplate(name);
+      const t = buildTemplate(name, kind);
       writeNew(path.join(final, 'extension.json'), t.manifest);
       writeNew(path.join(final, 'main.js'), t.main);
       readExtension(g.real, name); // üretilen şablon kendi yükleyicimizden geçmeli
@@ -607,7 +631,7 @@ function create(deps) {
     ipcMain.handle('extsb:metrics', () => ({ ...metrics(), limits: { warnMb: memLimits.warnMb, killMb: memLimits.killMb } }));
     ipcMain.handle('extsb:setLimits', (_e, warnMb, killMb) => (typeof warnMb === 'number' && typeof killMb === 'number' ? setLimits(warnMb, killMb) : { ok: false, reason: 'arg' }));
     ipcMain.handle('extsb:search', (_e, dir, query) => (typeof dir === 'string' && NAME_RE.test(dir) && typeof query === 'string' && query.length <= 400 ? search(dir, query) : { ok: false, reason: 'arg' }));
-    ipcMain.handle('extsb:init', (_e, name) => (typeof name === 'string' && NAME_RE.test(name) ? init(name) : { ok: false, reason: 'name' }));
+    ipcMain.handle('extsb:init', (_e, name, kind) => (typeof name === 'string' && NAME_RE.test(name) && (kind === undefined || (typeof kind === 'string' && TEMPLATES.includes(kind))) ? init(name, kind) : { ok: false, reason: 'name' }));
     ipcMain.handle('extsb:canRead', (_e, p) => (typeof p === 'string' && deps.isValidPath(p) ? canRead(p) : false));
   }
 

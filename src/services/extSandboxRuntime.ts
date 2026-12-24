@@ -244,10 +244,10 @@ export async function approveExtension(dir: string, digest: string, keyId?: stri
 }
 
 /** Palet "Eklenti şablonu oluştur": ana süreç `extsb:init` ile en az yetkili örneği yazar (var olanın üzerine yazmaz). Onay penceresi çağıranda alınır. */
-export async function createExtTemplate(name: string): Promise<'ok' | 'exists' | 'failed'> {
+export async function createExtTemplate(name: string, kind: 'hello' | 'active-file' | 'search' = 'hello'): Promise<'ok' | 'exists' | 'failed'> {
   const api = window.electronAPI?.extSandbox;
   if (!api?.init) { pushExtNotice(tx('esbTplFailed')); return 'failed'; }
-  const r = await api.init(name);
+  const r = await api.init(name, kind);
   if (r.ok) {
     pushExtNotice(tx('esbTplDone').replace(/\{name\}/g, name));
     if (last) await syncExtSandbox(last);

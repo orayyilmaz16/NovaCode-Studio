@@ -18,6 +18,7 @@ function TemplateDialog() {
   const ref = useRef<HTMLDivElement>(null);
   const id = useId();
   const [name, setName] = useState('my-extension');
+  const [kind, setKind] = useState<'hello' | 'active-file' | 'search'>('hello');
   const [busy, setBusy] = useState(false);
   const { confirm, dialog, pending } = useConfirm();
   const valid = NAME_RE.test(name);
@@ -28,7 +29,7 @@ function TemplateDialog() {
     try {
       if (!(await confirm(tx('esbTplConfirm').replace(/\{name\}/g, name)))) return;
       const m = await import('../services/extSandboxRuntime');
-      const r = await m.createExtTemplate(name);
+      const r = await m.createExtTemplate(name, kind);
       if (r !== 'exists') closeExtTemplate(); // ad çakışırsa pencere açık kalır: başka ad denenir
     } finally { setBusy(false); }
   };
@@ -42,6 +43,13 @@ function TemplateDialog() {
           dir="ltr" spellCheck={false} autoComplete="off" aria-invalid={!valid} aria-describedby={`${id}-h`}
           className="mt-1 w-full h-8 rounded bg-nv-input border border-zinc-700 focus:border-indigo-500 outline-none text-zinc-100 text-[12.5px] font-mono px-2" />
         <p id={`${id}-h`} className={`mt-1 text-[11.5px] break-words ${valid ? 'text-zinc-400' : 'text-amber-300'}`}>{valid ? tx('esbTplHint') : tx('esbTplBad')}</p>
+        <label htmlFor={`${id}-k`} className="mt-3 block text-[12px] text-zinc-300">{tx('esbTplKind')}</label>
+        <select id={`${id}-k`} data-ext-template-kind value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}
+          className="mt-1 w-full h-8 rounded bg-nv-input border border-zinc-700 focus:border-indigo-500 outline-none text-zinc-100 text-[12.5px] px-2">
+          <option value="hello">{tx('esbTplKindHello')}</option>
+          <option value="active-file">{tx('esbTplKindFile')}</option>
+          <option value="search">{tx('esbTplKindSearch')}</option>
+        </select>
         <div className="mt-4 flex flex-wrap justify-end gap-2">
           <button type="button" className={`${btn} border border-nv-border text-zinc-200 hover:bg-nv-hover`} onClick={closeExtTemplate}>{tx('esbDeny')}</button>
           <button type="button" disabled={!valid || busy} className={`${btn} bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-50`} onClick={() => void create()} data-ext-template-create>{tx('esbTplCreate')}</button>

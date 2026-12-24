@@ -193,6 +193,20 @@ const { SECRET_FILE } = require(path.join(ROOT, 'electron', 'security', 'secret-
     const code = fs.readFileSync(path.join(dir, 'main.js'), 'utf8');
     ok(!!new vm.Script(code) && code.includes(`register('demo-ext.hello'`) && mf.contributes.commands[0].id === 'demo-ext.hello', 'main.js geçerli JS; manifestteki komutu kaydeder');
     ok(!/fetch|XMLHttpRequest|eval\(|require\(|import /.test(code), 'şablon kodu ağ/eval/require içermez');
+    // şablon türleri: active-file (yalnız workspace.read) ve search (yalnız workspace.search); bilinmeyen tür reddedilir
+    const initK = (n, k) => hs2['extsb:init']({}, n, k);
+    ok((await initK('kind-bad', 'rm -rf')).reason === 'name' && (await initK('kind-bad', 5)).reason === 'name' && !fs.existsSync(path.join(iw, '.nova', 'extensions', 'kind-bad')), 'bilinmeyen şablon türü reddedilir, klasör oluşmaz');
+    for (const [kind, perm, cmdId] of [['active-file', 'workspace.read', 'tpl-file.count'], ['search', 'workspace.search', 'tpl-search.todo']]) {
+      const nm = kind === 'search' ? 'tpl-search' : 'tpl-file';
+      const rr = await initK(nm, kind);
+      const d2 = path.join(iw, '.nova', 'extensions', nm);
+      const m2 = JSON.parse(fs.readFileSync(path.join(d2, 'extension.json'), 'utf8'));
+      const v2 = P.validateManifest(m2, fs.statSync(path.join(d2, 'extension.json')).size);
+      const c2 = fs.readFileSync(path.join(d2, 'main.js'), 'utf8');
+      ok(rr.ok && v2.ok && v2.value.permissions.join() === perm && m2.contributes.commands[0].id === cmdId, `şablon "${kind}": yalnız ${perm} ister, manifest doğrulayıcıdan geçer`);
+      ok(!!new vm.Script(c2) && c2.includes(`register('${cmdId}'`) && !/fetch|XMLHttpRequest|eval\(|require\(|import /.test(c2) && !!X.readExtension(fs.realpathSync(iw), nm).digest, `şablon "${kind}": geçerli JS, komutu kaydeder, ağ/eval yok, yükleyiciden geçer`);
+    }
+    ok(X.buildTemplate('abc', 'zzz').manifest === X.buildTemplate('abc').manifest, 'bilinmeyen tür doğrudan çağrıda izinsiz varsayılana düşer');
     // var olanın üzerine YAZMA
     fs.writeFileSync(path.join(dir, 'main.js'), '// kullanıcının kendi kodu');
     const again = await init('demo-ext');
@@ -320,7 +334,7 @@ const { SECRET_FILE } = require(path.join(ROOT, 'electron', 'security', 'secret-
     ok(/script-src nova-ext:/.test(mainSrc) && /connect-src 'none'/.test(mainSrc) && /sandbox allow-scripts/.test(mainSrc), 'CSP/sandbox değişmedi (script-src nova-ext:, connect-src none, sandbox allow-scripts)');
     for (const f of ['src/components/ExtSandboxUi.tsx', 'src/services/extSandboxRuntime.ts']) ok(!/dangerouslySetInnerHTML|innerHTML|\.eval\(/.test(rd(f)), f + ': HTML basılmaz, eval yok');
     const ui = rd('src/components/ExtSandboxUi.tsx');
-    ok(/useConfirm/.test(ui) && /await confirm\(/.test(ui) && ui.indexOf('await confirm(') < ui.indexOf('createExtTemplate(name)'), 'şablon yazılmadan önce uygulama içi onay (useConfirm) alınır');
+    ok(/useConfirm/.test(ui) && /await confirm\(/.test(ui) && ui.indexOf('await confirm(') < ui.indexOf('createExtTemplate(name, kind)'), 'şablon yazılmadan önce uygulama içi onay (useConfirm) alınır');
     ok(!/role="alert"/.test(ui) && /role="status"/.test(ui), 'canlı bölgeye role=alert verilmedi');
   } finally { await vite.close(); Module._load = origLoad; try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* sonraki temizlikte silinir */ } }
   console.log(fails ? `\n${fails} başarısız` : '\nTümü geçti');

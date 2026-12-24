@@ -62,6 +62,18 @@ export const EXTAPI_TEXT = {
   esbPermSearch: {
     tr: "Çalışma klasöründe düz metin arar (gizli dosyalar hariç; yalnız göreli yol, satır ve kısa metin döner)", en: "Searches plain text in the workspace (secret files excluded; only relative path, line and a short snippet are returned)", de: "Durchsucht Klartext im Arbeitsordner (ohne geheime Dateien; nur relativer Pfad, Zeile und kurzer Ausschnitt)", ru: "Ищет обычный текст в рабочей папке (без секретных файлов; возвращаются только относительный путь, строка и короткий фрагмент)", ar: "تبحث عن نص عادي في مجلد العمل (باستثناء الملفات السرية؛ تُرجع المسار النسبي والسطر ومقتطفاً قصيراً فقط)", es: "Busca texto plano en la carpeta de trabajo (sin archivos secretos; solo devuelve ruta relativa, línea y un fragmento corto)", fr: "Cherche du texte brut dans le dossier de travail (hors fichiers secrets ; ne renvoie que le chemin relatif, la ligne et un court extrait)", az: "İş qovluğunda düz mətn axtarır (gizli fayllar istisna; yalnız nisbi yol, sətir və qısa parça qaytarır)",
   },
+  esbTplKind: {
+    tr: "Şablon türü", en: "Template type", de: "Vorlagentyp", ru: "Тип шаблона", ar: "نوع القالب", es: "Tipo de plantilla", fr: "Type de modèle", az: "Şablon növü",
+  },
+  esbTplKindHello: {
+    tr: "Merhaba (izinsiz)", en: "Hello (no permissions)", de: "Hallo (ohne Berechtigungen)", ru: "Привет (без разрешений)", ar: "مرحبًا (بدون أذونات)", es: "Hola (sin permisos)", fr: "Bonjour (sans permissions)", az: "Salam (icazəsiz)",
+  },
+  esbTplKindFile: {
+    tr: "Açık dosya: satır ve sözcük say (okuma izni)", en: "Active file: count lines and words (read permission)", de: "Aktive Datei: Zeilen und Wörter zählen (Leserecht)", ru: "Открытый файл: считать строки и слова (чтение)", ar: "الملف المفتوح: عدّ الأسطر والكلمات (إذن القراءة)", es: "Archivo activo: contar líneas y palabras (permiso de lectura)", fr: "Fichier actif : compter lignes et mots (lecture)", az: "Açıq fayl: sətir və söz say (oxuma icazəsi)",
+  },
+  esbTplKindSearch: {
+    tr: "Arama: TODO say (arama izni)", en: "Search: count TODO (search permission)", de: "Suche: TODO zählen (Suchrecht)", ru: "Поиск: считать TODO (поиск)", ar: "البحث: عدّ TODO (إذن البحث)", es: "Búsqueda: contar TODO (permiso de búsqueda)", fr: "Recherche : compter TODO (recherche)", az: "Axtarış: TODO say (axtarış icazəsi)",
+  },
 } satisfies Record<string, Dict>;
 
 export type ExtApiTextKey = keyof typeof EXTAPI_TEXT;

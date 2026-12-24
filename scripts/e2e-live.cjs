@@ -2081,6 +2081,18 @@ async function extApi() {
     const tdone = await waitNotice(/şablonu oluşturuldu/, 5000);
     ok(/e2e-tpl/.test(tdone), 'başarı bildirimi', tdone);
     ok(await waitFor(() => paletteHas('Eklentiyi etkinleştir: e2e-tpl'), 6000), 'yeni şablon onay bekleyen eklenti olarak palette göründü');
+    // şablon türü seçici: "Arama" türü yalnız workspace.search izniyle yazılır
+    await clearNotice();
+    ok(await paletteRun('Eklenti şablonu oluştur'), 'palette: ikinci şablon penceresi için komut var');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[data-ext-template-kind]')`), 4000), 'şablon penceresinde tür seçici var');
+    ok(await app.ev(`document.querySelector('[data-ext-template-kind]').value === 'hello' && document.querySelector('[data-ext-template-kind]').options.length === 3`), 'tür seçici: 3 seçenek, varsayılan "hello"');
+    await setName('e2e-tpl-s');
+    await app.ev(`(() => { const sel = document.querySelector('[data-ext-template-kind]'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(sel, 'search'); sel.dispatchEvent(new Event('change', { bubbles: true })); })()`); await sleep(250);
+    await app.ev(`document.querySelector('[data-ext-template-create]').click()`); await sleep(500);
+    await app.ev(`(()=>{const b=[...document.querySelectorAll('[role=alertdialog] button')].pop();b.click();})()`);
+    ok(await waitFor(() => fs.existsSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl-s', 'main.js')), 6000), 'arama şablonu yazıldı');
+    const tms = JSON.parse(fs.readFileSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl-s', 'extension.json'), 'utf8'));
+    ok(tms.permissions.join() === 'workspace.search' && tms.contributes.commands[0].id === 'e2e-tpl-s.todo', 'arama şablonu yalnız workspace.search ister');
     // var olanın üzerine yazma
     const mainP = path.join(wsDir, '.nova', 'extensions', 'e2e-tpl', 'main.js');
     fs.writeFileSync(mainP, '// kullanicinin kendi kodu\n'); await sleep(800);
