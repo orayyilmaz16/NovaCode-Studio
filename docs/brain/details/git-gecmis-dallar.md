@@ -51,5 +51,7 @@ Git durumu 3 süreçle okunur (`status --porcelain=v2 --branch -z`, `remote get-
 
 - **Üst aksiyon:** [[git-github]]
 - **Kardeş notlar:** [[git-cakisma-cozucu]] · [[git-commit-akisi]] · [[git-commit-dugmeleri]]
+
+- **Kardeş notlar:** [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-arama-stash-bisect]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -56,6 +56,17 @@ Gezginde bir dosyaya sağ tıklayıp **Dosya geçmişini göster**'i seçince Gi
 ## Dal karşılaştırma
 Dal satırındaki karşılaştırma düğmesiyle iki dalı (ya da uzak dal/etiketi) karşılaştırırsın. Panel kaç commit önde/geride olduğunu, karşılaştırılan dalda olup temelde olmayan commit'leri ve ortak atadan beri değişen dosyaları gösterir; dosyaya tıklayınca fark açılır. Tarafları değiştirme düğmesi yönü çevirir. Hiçbir şey değişmez, yalnız okunur.
 
+## Geçmişte arama ve süzgeç
+Geçmiş bölümündeki arama kutusu commit mesajında, yazar adında ve karmada arar (en çok 100 karakter; yazdığın metin düz metin sayılır). Yanındaki seçiciyle yalnız bir dalın, uzak dalın ya da etiketin geçmişini görürsün. Arama sonuçları düz listedir (dal şeritleri çizilmez). 300'den uzun listelerde yalnız görünen satırlar çizilir; en çok 20.000 commit yüklenir, daha eskisi için aramayı kullan. Her şey yerel git ile yapılır, veri cihazdan çıkmaz.
+
+## İki sürümü karşılaştırma
+Dosya geçmişinde iki sürümün kutusunu işaretle, **Seçili iki sürümü karşılaştır**'a bas: eski sürüm solda, yenisi sağda açılır.
+
+## Stash yönetimi
+**Raf (stash)** bölümünde ileti yazıp (isteğe bağlı) izlenmeyen dosyalarla birlikte stash oluşturabilir, listeden uygulayabilir, uygulayıp silebilir, yeniden adlandırabilir (yeni ad listenin başına geçer) ve silebilirsin. Silmeden önce uygulama içi onay istenir. Bir satıra tıklayınca dosyalar listelenir, dosyaya tıklayınca fark açılır.
+
+## Bisect: hatayı getiren commit'i bul
+**Hata avı (bisect)** bölümünde kötü (hata var) ve iyi (hata yok) bir commit seç, **Aramayı başlat**'a bas. Her adımda proje o sürüme geçer; dene ve **İyi**, **Kötü** ya da **Atla**'ya bas. İlk kötü commit bulunduğunda gösterilir; **Bitir** ilk dala döner. Takip edilen dosyalarda kaydedilmemiş değişiklik varsa başlamaz.
 ## Commit türü ve şablon
 Commit kutusunun yanındaki düğme Conventional Commits türünü (feat, fix, docs…) mesajın başına yazar ya da var olan türü değiştirir. "Projenin commit şablonunu ekle" `commit.template` ayarındaki dosyayı ekler (yalnız proje ya da ev klasöründeki, en çok 16 KB). Yazdığın metin silinmez.
 

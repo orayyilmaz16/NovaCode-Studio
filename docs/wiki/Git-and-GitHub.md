@@ -56,6 +56,17 @@ Right-click a file in the explorer and choose **Show file history** to list the 
 ## Branch comparison
 The compare button on the branch row compares two branches (or a remote branch or tag). The panel shows how many commits ahead/behind, the commits in the compared branch that the base lacks, and the files changed since the common ancestor; click a file to open its diff. The swap button flips the direction. Nothing is changed, it is read-only.
 
+## Search and filter in history
+The search box in the History section looks in commit messages, author names and hashes (up to 100 characters, treated as plain text). The selector next to it limits the history to one branch, remote branch or tag. Search results are a flat list (no branch lanes). Lists longer than 300 only draw the visible rows; at most 20,000 commits load, use search for older ones. Everything runs on local git, nothing leaves your device.
+
+## Compare two versions
+In file history, tick two versions and press **Compare the two selected versions**: the older one opens on the left, the newer on the right.
+
+## Stash management
+In the **Stash** section you can create a stash with an optional message (optionally with untracked files), apply it, apply and remove it, rename it (the new name moves to the top) or delete it. Deleting asks for confirmation inside the app. Click a row to list its files, click a file to open the diff.
+
+## Bisect: find the commit that introduced a bug
+In **Bug hunt (bisect)** pick a bad commit (has the bug) and a good one (no bug), then press **Start searching**. At each step the project switches to that version: try it and press **Good**, **Bad** or **Skip**. The first bad commit is shown when found; **Finish** returns to the original branch. It will not start while tracked files have unsaved changes.
 ## Commit type and template
 The button next to the commit box writes a Conventional Commits type (feat, fix, docs...) at the start of the message or replaces the existing one. "Insert the project's commit template" adds the file set in `commit.template` (only inside the project or your home folder, up to 16 KB). Your own text is never removed.
 

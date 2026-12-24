@@ -233,6 +233,25 @@ export interface GitDiffRequest {
   base?: string;
   /** ref ile birlikte: sol taraf o sürümdeki dosya, sağ taraf çalışma ağacındaki güncel dosya (HEAD karşılaştırma, dosya geçmişi). */
   worktree?: boolean;
+  /** ref ile birlikte: iki rastgele sürüm; sol taraf ref, sağ taraf ref2 (dosya geçmişinde iki satır seçimi). */
+  ref2?: string;
+}
+
+/** Geçmiş süzgeci: dal/etiket (`ref`) ve arama (`query`: mesaj, yazar ya da karma). */
+export interface GitLogFilter { ref?: string; query?: string }
+
+/** Bisect durumu (yalnız yerel). `first`: bulunan ilk kötü commit. */
+export interface GitBisectState {
+  success: boolean;
+  stderr?: string;
+  active?: boolean;
+  good?: number;
+  bad?: number;
+  skips?: number;
+  first?: { hash: string; subject: string } | null;
+  current?: { hash: string; subject: string };
+  left?: number | null;
+  steps?: number | null;
 }
 
 export interface GitCompareResult {
@@ -873,7 +892,7 @@ export interface ElectronBridge {
   gitCreateBranch: (repoPath: string, name: string) => Promise<GitResult>;
   /** Dosya başına eklenen/silinen satır (HEAD'e göre, izlenmeyenler satır sayısıyla); yalnız sayı. */
   gitNumstat?: (repoPath: string) => Promise<{ success: boolean; files?: Record<string, { add: number; del: number; binary: boolean }>; total?: { files: number; add: number; del: number } }>;
-  gitLog: (repoPath: string, limit?: number, all?: boolean, skip?: number) => Promise<{ success: boolean; commits: GitCommitInfo[] }>;
+  gitLog: (repoPath: string, limit?: number, all?: boolean, skip?: number, opts?: GitLogFilter) => Promise<{ success: boolean; stderr?: string; commits: GitCommitInfo[]; search?: boolean }>;
   gitBlameLine: (repoPath: string, relPath: string, line: number) => Promise<{ success: boolean; stderr?: string; none?: boolean; uncommitted?: boolean; hash?: string; author?: string; ts?: number; summary?: string }>;
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;
@@ -921,6 +940,13 @@ export interface ElectronBridge {
   gitStashApply: (repoPath: string, index: number) => Promise<GitResult>;
   gitStashPop: (repoPath: string, index: number) => Promise<GitResult>;
   gitStashDrop: (repoPath: string, index: number) => Promise<GitResult>;
+  /** Stash'i yeniden adlandırır (yeni ad en üste girer). Hatalar: invalid-stash, invalid-name. */
+  gitStashRename: (repoPath: string, index: number, name: string) => Promise<GitResult>;
+  gitBisectState: (repoPath: string) => Promise<GitBisectState>;
+  /** Hatalar: invalid-ref, bisect-active, dirty-tree (kaydedilmemiş izlenen değişiklik var). */
+  gitBisectStart: (repoPath: string, badRef: string, goodRef: string) => Promise<GitBisectState & GitResult>;
+  gitBisectMark: (repoPath: string, kind: 'good' | 'bad' | 'skip') => Promise<GitBisectState & GitResult>;
+  gitBisectReset: (repoPath: string) => Promise<GitBisectState>;
   onGitChanged: (callback: (data: { rootPath: string }) => void) => () => void;
   github: {
     status: (opts?: { refresh?: boolean }) => Promise<GithubAuthStatus>;

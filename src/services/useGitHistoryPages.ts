@@ -4,8 +4,11 @@ import type { GitCommitInfo } from '../types';
 /** Geçmiş grafiğinde bir "Daha fazla yükle" adımında gelen commit sayısı. */
 export const HISTORY_PAGE = 100;
 
-/** Kaç sayfa birleşmiş commit listesi (üst sınır: grafik çizimi ve bellek). */
-export const HISTORY_MAX = 2000;
+/**
+ * Birleşmiş commit listesinin bellek üst sınırı. Liste sanallaştırıldığı için (gitVirtual.ts) çizim maliyeti sınırdan bağımsızdır;
+ * 20.000 commit yaklaşık 6-8 MB nesne tutar. Aşılırsa "daha fazla yükle" kapanır ve arama önerilir.
+ */
+export const HISTORY_MAX = 20000;
 
 /** Aynı karmaya sahip yinelenenleri atarak sayfaları birleştirir (yeni commit gelince sayfa kayarsa çift satır olmasın). */
 export function mergeCommitPages(first: GitCommitInfo[], older: GitCommitInfo[]): GitCommitInfo[] {
@@ -30,15 +33,17 @@ export function useGitHistoryPages(opts: {
   first: GitCommitInfo[];
   /** İlk sayfanın istenen boyutu: dönen sayı buna eşitse sonrası olabilir. */
   firstSize: number;
+  /** Süzgeç/arama anahtarı: değişince sayfalar sıfırlanır. */
+  filterKey?: string;
   fetchPage: (skip: number, limit: number) => Promise<GitCommitInfo[] | null>;
 }) {
-  const { repo, all, first, firstSize, fetchPage } = opts;
+  const { repo, all, first, firstSize, fetchPage, filterKey = '' } = opts;
   const [older, setOlder] = useState<GitCommitInfo[]>([]);
   const [exhausted, setExhausted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [lastAdded, setLastAdded] = useState<number | null>(null);
   const topHash = first[0]?.hash ?? '';
-  const key = `${repo ?? ''}|${all ? 1 : 0}|${topHash}`;
+  const key = `${repo ?? ''}|${all ? 1 : 0}|${filterKey}|${topHash}`;
   const keyRef = useRef(key);
   keyRef.current = key;
 
@@ -69,5 +74,6 @@ export function useGitHistoryPages(opts: {
     }
   }, [loading, hasMore, total, fetchPage, first, older]);
 
-  return { commits: mergeCommitPages(first, older), hasMore, loading, loadMore, lastAdded, exhausted };
+  const capped = !exhausted && first.length >= firstSize && total >= HISTORY_MAX;
+  return { commits: mergeCommitPages(first, older), hasMore, capped, loading, loadMore, lastAdded, exhausted };
 }

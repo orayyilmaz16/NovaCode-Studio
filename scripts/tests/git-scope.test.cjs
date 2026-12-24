@@ -24,7 +24,8 @@ let fails = 0;
 const ok = (c, m, extra) => { console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); if (!c) { fails++; process.exitCode = 1; } };
 
 (async () => {
-  const src = fs.readFileSync(path.join(root, 'electron/git/git.cjs'), 'utf8');
+  // git.cjs + yerel geçmiş/bisect modülü (git-history.cjs): ikisi de aynı register() içinde kanal ekler
+  const src = ['git.cjs', 'git-history.cjs'].map((f) => fs.readFileSync(path.join(root, 'electron/git', f), 'utf8')).join('\n');
   const channels = [...src.matchAll(/ipcMain\.handle\('(git:[A-Za-z]+)'/g)].map((m) => m[1]);
   ok(channels.length >= 40 && new Set(channels).size === channels.length, `git kanalları bulundu (${channels.length}), yineleme yok`);
   ok(channels.every((c) => typeof handlers[c] === 'function'), 'bulunan her kanal kayıtlı');

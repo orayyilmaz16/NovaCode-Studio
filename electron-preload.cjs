@@ -420,7 +420,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitCheckout: (repoPath, name) => ipcRenderer.invoke('git:checkout', repoPath, name),
   gitCreateBranch: (repoPath, name) => ipcRenderer.invoke('git:createBranch', repoPath, name),
   gitNumstat: (repoPath) => ipcRenderer.invoke('git:numstat', repoPath),
-  gitLog: (repoPath, limit, all, skip) => ipcRenderer.invoke('git:log', repoPath, limit, all, skip),
+  gitLog: (repoPath, limit, all, skip, opts) => ipcRenderer.invoke('git:log', repoPath, limit, all, skip, opts),
   gitBlameLine: (repoPath, relPath, line) => ipcRenderer.invoke('git:blameLine', repoPath, relPath, line),
   gitInit: (repoPath) => ipcRenderer.invoke('git:init', repoPath),
   gitDiffFile: (repoPath, opts) => ipcRenderer.invoke('git:diffFile', repoPath, opts),
@@ -461,6 +461,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitStashApply: (repoPath, index) => ipcRenderer.invoke('git:stashApply', repoPath, index),
   gitStashPop: (repoPath, index) => ipcRenderer.invoke('git:stashPop', repoPath, index),
   gitStashDrop: (repoPath, index) => ipcRenderer.invoke('git:stashDrop', repoPath, index),
+  gitStashRename: (repoPath, index, name) => ipcRenderer.invoke('git:stashRename', repoPath, index, name),
+  gitBisectState: (repoPath) => ipcRenderer.invoke('git:bisectState', repoPath),
+  gitBisectStart: (repoPath, badRef, goodRef) => ipcRenderer.invoke('git:bisectStart', repoPath, badRef, goodRef),
+  gitBisectMark: (repoPath, kind) => ipcRenderer.invoke('git:bisectMark', repoPath, kind),
+  gitBisectReset: (repoPath) => ipcRenderer.invoke('git:bisectReset', repoPath),
   onGitChanged: (callback) => {
     const listener = (_event, data) => callback(data);
     ipcRenderer.on('git:changed', listener);
