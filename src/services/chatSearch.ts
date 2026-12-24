@@ -80,3 +80,43 @@ export function findAcrossParts(parts: readonly FindPart[], query: string, max =
   }
   return out;
 }
+
+// ---------- Oturumlar arası arama (yalnız bu cihazda saklı sohbet geçmişi; ağa/ana sürece hiçbir şey gitmez) ----------
+export const SESSION_SNIPPET_RADIUS = 36;
+export interface SessionSnippet { before: string; match: string; after: string }
+export interface SessionHit { sessionId: string; /** İlk eşleşen iletinin kimliği; eşleşme yalnız başlıktaysa boş. */ messageId: string; /** Başlıkta da eşleşti mi. */ inTitle: boolean; /** Toplam eşleşen ileti sayısı. */ count: number; snippet: SessionSnippet | null }
+interface SearchMsg { id: string; text: string }
+interface SearchSession { id: string; title: string; messages: readonly SearchMsg[] }
+
+/** Eşleşmenin çevresinden kısa alıntı (satır sonları boşluğa çevrilir, uzunluk sınırlı; konumlar fold ile birebir olduğundan güvenlidir). */
+export function makeSnippet(text: string, at: number, len: number, radius = SESSION_SNIPPET_RADIUS): SessionSnippet {
+  const flat = (s: string) => s.replace(/\s+/g, ' ');
+  const from = Math.max(0, at - radius);
+  const to = Math.min(text.length, at + len + radius);
+  return { before: (from > 0 ? '…' : '') + flat(text.slice(from, at)), match: flat(text.slice(at, at + len)), after: flat(text.slice(at + len, to)) + (to < text.length ? '…' : '') };
+}
+
+/**
+ * Tüm oturumlarda arar (büyük/küçük harf ve Türkçe i/ı/İ farkı yok sayılır). Her oturum için en çok bir sonuç: ilk eşleşen ileti + alıntı.
+ * Eşleşmeyen oturum sonuçta yoktur; boş sorgu boş döner. `max` sonuç sayısını sınırlar (kaynak sırası korunur).
+ */
+export function searchSessions(sessions: readonly SearchSession[], query: string, max = 100): SessionHit[] {
+  const q = fold(cleanQuery(query));
+  if (!q) return [];
+  const out: SessionHit[] = [];
+  for (const s of sessions) {
+    if (out.length >= max) break;
+    const inTitle = fold(s.title ?? '').includes(q);
+    let count = 0;
+    let first: { id: string; snippet: SessionSnippet } | null = null;
+    for (const m of s.messages) {
+      const at = fold(m.text ?? '').indexOf(q);
+      if (at < 0) continue;
+      count++;
+      if (!first) first = { id: m.id, snippet: makeSnippet(m.text, at, q.length) };
+    }
+    if (!inTitle && !count) continue;
+    out.push({ sessionId: s.id, messageId: first?.id ?? '', inTitle, count, snippet: first?.snippet ?? null });
+  }
+  return out;
+}

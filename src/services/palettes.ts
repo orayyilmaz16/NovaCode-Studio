@@ -63,11 +63,16 @@ export const PALETTES: Record<string, PaletteSeed> = {
 
 export const PALETTE_IDS = Object.keys(PALETTES);
 
-// ---------- Özel tema (içe aktarılan, tek kayıt) ----------
-// Tema dosyası içe aktarılıp uygulanınca bu cihazda saklanır (localStorage `nova.theme.custom.v1`) ve `colorTheme = 'custom'` ile seçilir.
-// Depodan okunan değer her zaman `validatePaletteSeed` ile sıkı doğrulanır; bozuksa yok sayılır. Hiçbir yere gönderilmez.
+// ---------- Özel temalar (içe aktarılan / kaydedilen, en çok 5 yuva) ----------
+// Yuva 1 = `custom` (eski tek kayıt, `nova.theme.custom.v1`), yuva 2–5 = `custom2`…`custom5` (`nova.theme.custom.<n>.v1`). Her yuva `colorTheme` olarak
+// seçilebilir. Adlar ayrı anahtarda (`nova.theme.names.v1`, kimlik → ad). Depodan okunan her değer `validatePaletteSeed` ile sıkı doğrulanır;
+// bozuksa yok sayılır. Hiçbir yere gönderilmez.
 export const CUSTOM_PALETTE_ID = 'custom';
-const CUSTOM_KEY = 'nova.theme.custom.v1';
+export const CUSTOM_SLOTS: readonly string[] = ['custom', 'custom2', 'custom3', 'custom4', 'custom5'];
+export const isCustomSlot = (id: unknown): id is string => typeof id === 'string' && CUSTOM_SLOTS.includes(id);
+const slotKey = (id: string) => (id === 'custom' ? 'nova.theme.custom.v1' : `nova.theme.custom.${id.slice(6)}.v1`);
+const NAMES_KEY = 'nova.theme.names.v1';
+const SLOT_NAME_MAX = 32;
 const HEX6 = /^#[0-9a-fA-F]{6}$/;
 const TOKEN_KEYS = ['comment', 'keyword', 'string', 'number', 'type', 'fn', 'variable'] as const;
 
@@ -89,29 +94,59 @@ export function validatePaletteSeed(raw: unknown): PaletteSeed | null {
   return { mode: o.mode, editor, side, fg, accent, tokens: tokens as PaletteSeed['tokens'] };
 }
 
-let customCache: PaletteSeed | null | undefined;
+const customCache = new Map<string, PaletteSeed | null>();
+let namesCache: Record<string, string> | undefined;
 let customVersion = 0;
 const customSubs = new Set<() => void>();
-export function getCustomPalette(): PaletteSeed | null {
-  if (customCache === undefined) {
-    try { customCache = validatePaletteSeed(JSON.parse(localStorage.getItem(CUSTOM_KEY) || 'null')); } catch { customCache = null; }
+const cleanSlotName = (s: unknown) => (typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, SLOT_NAME_MAX) : '');
+function readNames(): Record<string, string> {
+  if (namesCache) return namesCache;
+  const out: Record<string, string> = {};
+  try {
+    const raw = JSON.parse(localStorage.getItem(NAMES_KEY) || '{}');
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) for (const id of CUSTOM_SLOTS) { const n = cleanSlotName((raw as Record<string, unknown>)[id]); if (n) out[id] = n; }
+  } catch { /* bozuk kayıt: adsız */ }
+  return (namesCache = out);
+}
+/** Yuvanın temasını verir (varsayılan yuva 1); boş/bozuksa null. */
+export function getCustomPalette(slot: string = CUSTOM_PALETTE_ID): PaletteSeed | null {
+  if (!isCustomSlot(slot)) return null;
+  if (!customCache.has(slot)) {
+    let v: PaletteSeed | null = null;
+    try { v = validatePaletteSeed(JSON.parse(localStorage.getItem(slotKey(slot)) || 'null')); } catch { v = null; }
+    customCache.set(slot, v);
   }
-  return customCache;
+  return customCache.get(slot) ?? null;
 }
-/** Özel temayı kaydeder (null: siler); aboneler ve Monaco teması güncellenir. */
-export function setCustomPalette(p: PaletteSeed | null): void {
-  customCache = p ? validatePaletteSeed(p) : null;
-  try { if (customCache) localStorage.setItem(CUSTOM_KEY, JSON.stringify(customCache)); else localStorage.removeItem(CUSTOM_KEY); } catch { /* depolama kapalı */ }
+/** Yuvaya kaydedilen temanın adı (yoksa boş). */
+export const getCustomName = (slot: string): string => (isCustomSlot(slot) ? readNames()[slot] ?? '' : '');
+/** Özel temayı yuvaya kaydeder (null: yuvayı boşaltır); aboneler ve Monaco teması güncellenir. Geçersiz yuva/tema yok sayılır (false). */
+export function setCustomPalette(p: PaletteSeed | null, slot: string = CUSTOM_PALETTE_ID, name?: string): boolean {
+  if (!isCustomSlot(slot)) return false;
+  const seed = p ? validatePaletteSeed(p) : null;
+  if (p && !seed) return false;
+  customCache.set(slot, seed);
+  try { if (seed) localStorage.setItem(slotKey(slot), JSON.stringify(seed)); else localStorage.removeItem(slotKey(slot)); } catch { /* depolama kapalı */ }
+  const names = { ...readNames() };
+  const nm = seed ? cleanSlotName(name) || names[slot] || '' : '';
+  if (nm) names[slot] = nm; else delete names[slot];
+  namesCache = names;
+  try { localStorage.setItem(NAMES_KEY, JSON.stringify(names)); } catch { /* depolama kapalı */ }
   customVersion++;
-  if (customCache && lastMonaco) defineOne(lastMonaco, CUSTOM_PALETTE_ID, customCache); // açık editörde canlı yenilenir
+  if (seed && lastMonaco) defineOne(lastMonaco, slot, seed); // açık editörde canlı yenilenir
   customSubs.forEach((f) => f());
+  return true;
 }
+/** Tüm yuvalar (sıralı): kimlik, ad ve tema (boşsa null). */
+export const listCustomSlots = (): { id: string; name: string; palette: PaletteSeed | null }[] => CUSTOM_SLOTS.map((id) => ({ id, name: getCustomName(id), palette: getCustomPalette(id) }));
+/** İlk boş yuva; hepsi doluysa null. */
+export const firstFreeSlot = (): string | null => CUSTOM_SLOTS.find((id) => !getCustomPalette(id)) ?? null;
 export const subscribeCustomPalette = (cb: () => void) => { customSubs.add(cb); return () => { customSubs.delete(cb); }; };
 export const getCustomPaletteVersion = () => customVersion;
 
 export const getPalette = (id: unknown): PaletteSeed | null => {
   if (typeof id !== 'string') return null;
-  if (id === CUSTOM_PALETTE_ID) return getCustomPalette();
+  if (isCustomSlot(id)) return getCustomPalette(id);
   return Object.prototype.hasOwnProperty.call(PALETTES, id) ? PALETTES[id] : null;
 };
 /** Monaco tema kimliği */
@@ -173,8 +208,7 @@ let lastMonaco: MonacoLike | null = null;
 export function definePaletteThemes(monaco: MonacoLike) {
   lastMonaco = monaco;
   for (const [id, p] of Object.entries(PALETTES)) defineOne(monaco, id, p);
-  const custom = getCustomPalette();
-  if (custom) defineOne(monaco, CUSTOM_PALETTE_ID, custom);
+  for (const id of CUSTOM_SLOTS) { const custom = getCustomPalette(id); if (custom) defineOne(monaco, id, custom); }
 }
 
 function defineOne(monaco: MonacoLike, id: string, p: PaletteSeed) {

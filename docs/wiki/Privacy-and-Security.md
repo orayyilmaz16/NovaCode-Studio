@@ -44,6 +44,8 @@ The "Tunnel" row opens a port of your connected SSH server on this computer, bou
 
 [AI Assistant](AI-Assistant) · [Local AI](Local-AI) · [FAQ](FAQ)
 
+> **Workspace settings:** "Write as workspace settings" in Settings → About writes your changed settings to `.nova/settings.json` in the open folder; people who share the folder get the same settings after confirming "Apply workspace settings". It only works in a folder you trust. Consent, identity, server, key and command-running settings (run commands, shell, agent autonomy, AI instructions, update and extension settings) are never written or applied, and the file is always validated against the schema.
+
 <!-- vault:lang:start -->
 ---
 🌐 [Türkçe](Gizlilik-ve-Guvenlik)

@@ -20,6 +20,6 @@ Sohbet/ajan penceresinde mesaja eklenen etkin dosya bağlamı `src/services/aiCo
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
-- **Kardeş notlar:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
+- **Kardeş notlar:** [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-ayar-onizleme-uc]] · [[ai-chat]] · [[ai-completion]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -83,6 +83,10 @@ Open with `Ctrl+,`: a full page with search and live preview. Theme (dark/light/
 
 **Preview content:** the Markdown preview shows tables (with column alignment), task lists (`- [ ]` / `- [x]`, read-only checkboxes) and a Copy button on code blocks. With "Scroll together with the editor" on, scrolling the preview also moves the editor to the matching line (both directions). Saving as HTML writes checkboxes as ☑/☐ and leaves buttons out of the file.
 
+**Theme gallery:** you have up to 5 custom theme slots (Settings > Appearance > Theme gallery). Save the current theme to a slot, apply any with one click or delete it (you are asked before deleting or overwriting). An imported theme goes to the first free slot. Themes stay on this device only.
+
+**Footnotes and table sorting in the preview:** the Markdown preview shows `[^1]` footnotes (a number in the text, a "Footnotes" section below with a "Back to text" link); clicking a table header cycles the column through ascending, descending and the original order (numeric columns sort as numbers). Sorting is on screen only; the file does not change.
+
 **Theme export/import:** in Settings > Appearance you can write the active color theme to a JSON file or open a theme file. An opened theme is previewed before it is applied; the color format and readability (text/background contrast of at least 4.5:1) are checked and a bad file is rejected. If you like it, choose "Apply as custom theme".
 
 **Export only changed settings:** the button in Settings > About writes only the settings that differ from the default. Identity, consent (analytics), the collaboration server and key-like settings are never written; importing the file applies it over your current settings.

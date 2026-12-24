@@ -91,7 +91,7 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     ok(/allCustom\.find\(/.test(ai) && /useComposerItems\(\{ custom: allCustom/.test(ai) && /<PromptLibrary /.test(ai), 'AIAssistant: kayıtlı şablonlar komutlarla birleşir, düğme panelde');
     ok(/taken\.has\(p\.name\)/.test(ai), 'çalışma klasöründeki komut aynı adlı kayıtlı şablondan önceliklidir');
     const lib = rd('src/components/PromptLibrary.tsx');
-    ok(!/fetch\(|XMLHttpRequest/.test(lib) && (lib.match(/electronAPI/g) || []).length === 1 && /writeCommand\(window\.electronAPI\?\.ai/.test(lib) && !/fetch\(|XMLHttpRequest|electronAPI/.test(rd('src/services/promptLibrary.ts')), 'KVKK: şablon kitaplığı ağa hiçbir şey göndermez; ana sürece yalnız kullanıcının "klasöre yaz" eylemiyle (writeCommand) dosya yazdırır');
+    ok(!/fetch\(|XMLHttpRequest/.test(lib) && (lib.match(/electronAPI/g) || []).length === 2 && /writeCommand\(window\.electronAPI\?\.ai/.test(lib) && !/fetch\(|XMLHttpRequest|electronAPI/.test(rd('src/services/promptLibrary.ts')), 'KVKK: şablon kitaplığı ağa hiçbir şey göndermez; ana sürece yalnız kullanıcının "klasöre yaz" / klasördeki komutu güncelle eylemiyle (writeCommand) dosya yazdırır');
     ok(/localStorage/.test(rd('src/services/promptLibrary.ts')) && /nova\.ai\.prompts\.v1/.test(rd('src/services/promptLibrary.ts')), 'şablonlar yalnız localStorage');
     ok(/extractParams\(c\.template\)/.test(ai) && /setParamAsk\(\{ raw, name, params: ps \}\)/.test(ai) && /<PromptParamForm /.test(ai) && /send\(a\.raw, v\)/.test(ai), 'AIAssistant: parametreli şablon önce forma yönlenir, form gönderince değerlerle çalışır');
     const form = rd('src/components/PromptParamForm.tsx');

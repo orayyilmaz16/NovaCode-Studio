@@ -92,6 +92,8 @@ function isRiskyPath(root, file) {
     || /(^|\/)(vite|webpack|rollup|esbuild|tsup|next|nuxt|svelte|babel|jest|vitest|eslint|postcss|tailwind)\.config\./.test(rel) || base.startsWith('.babelrc');
 }
 
+const pe = require('./partial-edit.cjs');
+const PICK_MAX = 1000; // satır seçimi için en çok değişen satır (aşılırsa yalnız hepsi/hiçbiri)
 const FILE_EDIT_TOOLS = new Set(['write_file', 'replace_in_file', 'edit_lines']);
 const clip = (s, n = MAX_OUT) => (s.length > n ? s.slice(0, n) + `\n…(${s.length - n} karakter kesildi)` : s);
 
@@ -151,9 +153,31 @@ async function runTool(name, input, ctx) {
         const neu = e.text === '' ? [] : e.text.split(/\r\n|\r|\n/).map((l) => '+ ' + l);
         return `@@ satır ${e.startLine}${e.endLine >= e.startLine ? '-' + e.endLine : ' (öncesine ekleme)'} @@\n${[...old, ...neu].join('\n')}`;
       }).join('\n');
-      const ok = autoApproveEdits || (await approve({ tool: name, summary: `Satır düzenle: ${rel} (${edits.length} düzenleme)`, preview: clip(preview, 4000) }));
-      if (!ok) return 'Kullanıcı reddetti.';
-      fs.writeFileSync(file, buf.getText(), 'utf8');
+      // Satır satır kabul/ret: her düzenleme eski ↔ yeni LCS işlemlerine bölünür; arayüz değişen satırları tek tek seçer (partial-edit.cjs)
+      const hunks = [];
+      let totalChanges = 0;
+      for (const e of sorted) {
+        const oldL = [];
+        for (let n = e.startLine; n <= e.endLine; n++) oldL.push(orig.getLine(n));
+        const ops = pe.diffOps(oldL, e.text === '' ? [] : e.text.split(/\r\n|\r|\n/));
+        hunks.push({ e, ops, base: totalChanges, hdr: `@@ satır ${e.startLine}${e.endLine >= e.startLine ? '-' + e.endLine : ' (öncesine ekleme)'} @@` });
+        totalChanges += pe.countChanges(ops);
+      }
+      const lineOps = totalChanges > 0 && totalChanges <= PICK_MAX ? hunks.flatMap((h) => [{ t: 'hunk', text: h.hdr }, ...pe.displayOps(h.ops, h.base)]).slice(0, 1500) : undefined;
+      const dec = autoApproveEdits ? true : await approve({ tool: name, summary: `Satır düzenle: ${rel} (${edits.length} düzenleme)`, preview: clip(preview, 4000), ...(lineOps ? { ops: lineOps, total: totalChanges } : {}) });
+      const verdict = pe.resolveDecision(dec, totalChanges);
+      if (!verdict.ok) return 'Kullanıcı reddetti.';
+      let finalBuf = buf;
+      if (verdict.partial) {
+        const part = hunks.map((h) => {
+          const lines = pe.applyOps(h.ops, verdict.accepted, h.base);
+          const same = lines.length === (h.ops.filter((o) => o.t !== 'add').length) && h.ops.filter((o) => o.t !== 'add').every((o, i) => o.text === lines[i]);
+          return same ? null : { startLine: h.e.startLine, endLine: h.e.endLine, text: lines.join('\n') };
+        }).filter(Boolean);
+        finalBuf = new TextBuffer(src);
+        try { finalBuf.applyLineEdits(part); } catch (err) { throw new Error(err.message); }
+      }
+      fs.writeFileSync(file, finalBuf.getText(), 'utf8');
       ctx.changed.add(file);
       search.invalidateFileList(root);
       if (isRiskyPath(root, file)) ctx.riskyTouched = true;
@@ -161,10 +185,11 @@ async function runTool(name, input, ctx) {
       const first = sorted[0];
       const newCount = first.text === '' ? 0 : first.text.split(/\r\n|\r|\n/).length;
       const from = Math.max(1, first.startLine - 2);
-      const to = Math.min(buf.lineCount, first.startLine + Math.max(newCount, 1) + 1);
+      const to = Math.min(finalBuf.lineCount, first.startLine + Math.max(newCount, 1) + 1);
       const ctxLines = [];
-      for (let n = from; n <= to; n++) ctxLines.push(`${n}: ${buf.getLine(n)}`);
-      return `Düzenlendi: ${rel} — ${edits.length} düzenleme, ${orig.lineCount} → ${buf.lineCount} satır.\n${clip(ctxLines.join('\n'), 1200)}`;
+      for (let n = from; n <= to; n++) ctxLines.push(`${n}: ${finalBuf.getLine(n)}`);
+      const partialNote = verdict.partial ? ` Kullanıcı değişikliğin yalnız ${verdict.picked}/${totalChanges} satırını kabul etti; sonucu read_file ile kontrol et.` : '';
+      return `Düzenlendi: ${rel} — ${edits.length} düzenleme, ${orig.lineCount} → ${finalBuf.lineCount} satır.${partialNote}\n${clip(ctxLines.join('\n'), 1200)}`;
     }
     case 'replace_in_file': {
       const file = resolveInRoot(root, input.path, true);
@@ -173,13 +198,20 @@ async function runTool(name, input, ctx) {
       if (!old) throw new Error('old boş olamaz.');
       const count = src.split(old).length - 1;
       if (count !== 1) throw new Error(`old dosyada ${count} kez geçiyor; tam bir kez geçmeli.`);
-      const ok = autoApproveEdits || (await approve({ tool: name, summary: `Düzenle: ${path.relative(root, file)}`, preview: `- ${clip(old, 1500)}\n+ ${clip(String(input.new ?? ''), 1500)}` }));
-      if (!ok) return 'Kullanıcı reddetti.';
-      fs.writeFileSync(file, src.replace(old, () => String(input.new ?? '')), 'utf8');
+      const neuText = String(input.new ?? '');
+      const eol = old.includes('\r\n') ? '\r\n' : '\n';
+      const ops = pe.diffOps(old.split(/\r?\n/), neuText.split(/\r?\n/));
+      const total = pe.countChanges(ops);
+      const lineOps = total > 0 && total <= PICK_MAX && old.length <= 20000 && neuText.length <= 20000 ? pe.displayOps(ops, 0) : undefined;
+      const dec = autoApproveEdits ? true : await approve({ tool: name, summary: `Düzenle: ${path.relative(root, file)}`, preview: `- ${clip(old, 1500)}\n+ ${clip(neuText, 1500)}`, ...(lineOps ? { ops: lineOps, total } : {}) });
+      const verdict = pe.resolveDecision(dec, total);
+      if (!verdict.ok) return 'Kullanıcı reddetti.';
+      const replacement = verdict.partial ? pe.applyOps(ops, verdict.accepted, 0).join(eol) : neuText;
+      fs.writeFileSync(file, src.replace(old, () => replacement), 'utf8');
       ctx.changed.add(file);
       search.invalidateFileList(root);
       if (isRiskyPath(root, file)) ctx.riskyTouched = true;
-      return `Düzenlendi: ${path.relative(root, file)}`;
+      return `Düzenlendi: ${path.relative(root, file)}${verdict.partial ? ` — kullanıcı değişikliğin yalnız ${verdict.picked}/${total} satırını kabul etti; sonucu read_file ile kontrol et.` : ''}`;
     }
     case 'run_command': {
       if (!allowCommands) return 'Komut çalıştırma ayarlardan kapalı.';

@@ -1,6 +1,8 @@
 // Yapay zekâ asistanı istemci yardımcıları: oturum deposu (yalnız bu cihazda, localStorage) ve model varsayılanı.
 // KVKK: sohbet içerikleri cihazdan çıkmaz (yalnız yerel Ollama'ya istek anında gider); görseller diske yazılmaz.
 /** Sohbet/ajan için varsayılan model (yerel Ollama); asıl seçim panelden yapılır (aiAskModel / aiAgentModel). */
+import type { ApprovalOp } from './partialApproval';
+
 export const DEFAULT_CHAT_MODEL = 'qwen2.5-coder:7b';
 
 export interface ToolCard {
@@ -21,6 +23,11 @@ export interface Approval {
   mcpTool?: string;
   destructive?: boolean;
   decided?: 'allow' | 'deny';
+  /** Satır satır kabul: değişen satırlar (karar verilince atılır, saklanmaz) ve toplam değişen satır sayısı. */
+  ops?: ApprovalOp[];
+  total?: number;
+  /** Kısmen kabul edildi: kabul edilen satır sayısı. */
+  picked?: number;
   /** Oturum izniyle otomatik onaylandı. */
   auto?: boolean;
 }
@@ -135,7 +142,7 @@ export function saveSessions(list: AiSession[]) {
     const byNew = list.filter((x) => x.messages.length > 0).sort((a, b) => b.updatedAt - a.updatedAt);
     const pinned = byNew.filter((x) => x.pinned);
     const rest = byNew.filter((x) => !x.pinned).slice(0, Math.max(5, MAX_SESSIONS - pinned.length));
-    window.localStorage.setItem(KEY, JSON.stringify([...pinned, ...rest]));
+    window.localStorage.setItem(KEY, JSON.stringify([...pinned, ...rest], (k, v) => (k === 'ops' ? undefined : v))); // onay satırları (dosya içeriği) saklanmaz
     window.dispatchEvent(new Event('nova:ai-sessions')); // Ajan penceresi sohbet listesini tazeler
   } catch {
     /* depolama kapalı veya dolu */

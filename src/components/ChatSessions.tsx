@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpDown, CalendarDays, Check, ChevronDown, Download, MessageSquare, Pencil, Pin, PinOff, Search, Tag, Trash2, X, Zap } from 'lucide-react';
 import { t, getUiLang, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
+import { searchSessions, type SessionHit } from '../services/chatSearch';
+import '../i18n/uiTextAiPreview';
 import { CATEGORY_IDS, CATEGORY_STYLE, dateGroup, relativeTime, type AiSession, type CategoryId, type DateGroup } from '../services/aiClient';
 
 // Sohbet seçici: başlıkta ad + açılır liste. Arama (başlık + ileti metni), kategori süzgeci, tarih/kategori gruplama,
@@ -18,7 +20,8 @@ interface Props {
   busyId?: string | null;
   renameId: string | null;
   setRenameId: (id: string | null) => void;
-  onSelect: (id: string) => void;
+  /** Sohbeti açar; arama sonucundan geliniyorsa eşleşen iletinin kimliği de verilir (görünüme kaydırılır). */
+  onSelect: (id: string, messageId?: string) => void;
   onRename: (id: string, title: string) => void;
   onPin: (id: string) => void;
   onDelete: (id: string) => void;
@@ -120,10 +123,11 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
   // Süzgeçteki kategori artık listede yoksa (silindi/değişti) süzgeç kalkar
   useEffect(() => { if (catFilter && !catCounts[catFilter]) setCatFilter(null); }, [catCounts, catFilter]);
 
+  // Oturumlar arası arama (cihazdaki geçmiş): eşleşen oturumlar + ilk eşleşen iletiden alıntı; sonuca tıklayınca o ileti açılır
+  const hits = useMemo(() => (q.trim() ? new Map(searchSessions(sessions, q).map((h) => [h.sessionId, h] as [string, SessionHit])) : null), [sessions, q]);
   // Arama başlık ve ileti metninde; sabitlenenler üstte, sonra seçili gruplama (tarih veya kategori); grup içi sıralama seçilene göre
   const groups = useMemo(() => {
-    const needle = q.trim().toLocaleLowerCase();
-    const hit = (s: AiSession) => (!catFilter || catOf(s) === catFilter) && (!needle || s.title.toLocaleLowerCase().includes(needle) || s.messages.some((m) => m.text.toLocaleLowerCase().includes(needle)));
+    const hit = (s: AiSession) => (!catFilter || catOf(s) === catFilter) && (!hits || hits.has(s.id));
     const cmp = (a: AiSession, b: AiSession) =>
       sortBy === 'name' ? label(a).localeCompare(label(b), lang) || b.updatedAt - a.updatedAt
         : sortBy === 'messages' ? msgCount(b) - msgCount(a) || b.updatedAt - a.updatedAt
@@ -145,7 +149,7 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
       });
     }
     return out;
-  }, [sessions, q, catFilter, groupBy, sortBy, lang]);
+  }, [sessions, hits, catFilter, groupBy, sortBy, lang]); // eslint-disable-line react-hooks/exhaustive-deps
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
 
   useEffect(() => { setHi(0); }, [q, open, catFilter, groupBy, sortBy]);
@@ -153,7 +157,7 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
     listRef.current?.querySelector<HTMLElement>(`[data-i="${hi}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [hi]);
 
-  const pick = (id: string) => { onSelect(id); close(); }; // yanıt sürerken de sohbet değiştirilebilir (akış kendi sohbetine yazılır)
+  const pick = (id: string) => { onSelect(id, hits?.get(id)?.messageId || undefined); close(); }; // yanıt sürerken de sohbet değiştirilebilir (akış kendi sohbetine yazılır)
   const unpinnedCount = sessions.filter((s) => !s.pinned && s.id !== activeId).length;
   const presentCats = CATEGORY_IDS.filter((id) => catCounts[id]);
 
@@ -283,6 +287,12 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
                                 {groupBy !== 'category' && <CatChip id={catOf(s)} small />}
                                 <span className="truncate">{t('aiMsgCount').replace('{n}', String(msgCount(s)))} · {relativeTime(s.updatedAt, lang)}</span>
                               </div>
+                              {hits?.get(s.id)?.snippet && (
+                                <div className="mt-0.5 truncate text-[11px] text-zinc-500" title={t('aipSearchGoto')}>
+                                  {hits.get(s.id)!.snippet!.before}<span className="font-medium text-zinc-200">{hits.get(s.id)!.snippet!.match}</span>{hits.get(s.id)!.snippet!.after}
+                                  {hits.get(s.id)!.count > 1 && <span className="ms-1 opacity-70">{t('aipSearchMore').replace('{n}', String(hits.get(s.id)!.count - 1))}</span>}
+                                </div>
+                              )}
                             </>
                           )}
                         </div>

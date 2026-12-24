@@ -77,7 +77,7 @@
 			"x": 1256,
 			"y": -64,
 			"width": 448,
-			"height": 1488,
+			"height": 1512,
 			"color": "2"
 		},
 		{
@@ -143,11 +143,11 @@
 		{
 			"id": "alan-electron-workspace",
 			"type": "text",
-			"text": "## `electron/workspace` (9)\n\n[[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[sqlite-viewer]] · [[templates]] · [[text-buffer]]",
+			"text": "## `electron/workspace` (10)\n\n[[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[sqlite-viewer]] · [[templates]] · [[text-buffer]]",
 			"x": 1280,
 			"y": 912,
 			"width": 400,
-			"height": 160,
+			"height": 184,
 			"color": "2"
 		},
 		{
@@ -155,7 +155,7 @@
 			"type": "text",
 			"text": "## `electron/security` (1)\n\n[[security-kvkk]]",
 			"x": 1280,
-			"y": 1112,
+			"y": 1136,
 			"width": 400,
 			"height": 112,
 			"color": "2"
@@ -165,7 +165,7 @@
 			"type": "text",
 			"text": "## `electron/app` (5)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[performance]] · [[qa-automation]] · [[updates]]",
 			"x": 1280,
-			"y": 1264,
+			"y": 1288,
 			"width": 400,
 			"height": 136,
 			"color": "2"

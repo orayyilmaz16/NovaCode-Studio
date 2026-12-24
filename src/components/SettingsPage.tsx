@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Editor from '@monaco-editor/react';
 import { useConfirm } from './ConfirmDialog';
 import {
@@ -36,8 +36,11 @@ import '../i18n/uiTextPrivacy'; // veri akışı özeti metinleri (gecikmeli sö
 import '../i18n/uiTextExtSandbox'; // yerel eklenti çalışma ortamı ayarı (varsayılan kapalı)
 import '../i18n/uiTextAiTools'; // Değiştirilenler görünümü metinleri
 import { modifiedIds, modifiedKey, parseModifiedKey, keepModified } from '../services/settingsModified';
-import { getPalette } from '../services/palettes';
+import { getCustomName, getCustomPaletteVersion, getPalette, isCustomSlot, subscribeCustomPalette } from '../services/palettes';
 import { ThemeIo } from './ThemeIo';
+import { ThemeGallery } from './ThemeGallery';
+import { WorkspaceSettingsIo } from './WorkspaceSettingsIo';
+import { OllamaManager } from './OllamaManager';
 import { exportDiff } from '../services/settingsDiff';
 import { peekSettingsTarget, clearSettingsTarget, SETTINGS_GOTO_EVENT } from '../services/settingsNav';
 import { buildIndex, searchIndex, tokenize, highlightRanges } from '../services/settingsSearch';
@@ -143,6 +146,7 @@ const SliderControl: React.FC<{ def: SettingDef; value: number; onChange: (v: Se
 
 const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: SettingValue) => void; label: string }> = ({ def, value, onChange, label }) => {
   const { confirm, dialog } = useConfirm();
+  useSyncExternalStore(subscribeCustomPalette, getCustomPaletteVersion); // tema galerisi yuvaları değişince palet kartları tazelenir
   switch (def.type) {
     case 'toggle':
       return <Toggle checked={value === true} onChange={onChange} label={label} />;
@@ -187,8 +191,9 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
     case 'palette':
       return (
         <div className="grid grid-cols-2 @lg:grid-cols-3 gap-2 w-full @2xl:w-[444px]" role="radiogroup" aria-label={label}>
-          {def.options?.filter((o) => o.value !== 'custom' || getPalette('custom')).map((o) => { // "Özel tema" yalnız içe aktarılmış tema varsa listelenir
+          {def.options?.filter((o) => !isCustomSlot(o.value) || getPalette(String(o.value))).map((o) => { // özel tema yuvaları yalnız dolu ise listelenir
             const id = String(o.value);
+            const oLabel = isCustomSlot(id) ? (getCustomName(id) || `${t('pal_custom')}${id === 'custom' ? '' : ` ${id.slice(6)}`}`) : optLabel(o);
             const p = getPalette(id);
             const on = id === String(value);
             const k = p?.tokens;
@@ -198,7 +203,7 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
                 role="radio"
                 aria-checked={on}
                 onClick={() => onChange(o.value)}
-                title={optLabel(o)}
+                title={oLabel}
                 className={`motion-press group text-start rounded-[var(--r-md)] border p-1.5 cursor-pointer ${on ? 'border-indigo-500' : 'border-nv-border hover:border-zinc-600'}`}
               >
                 {/* Mini önizleme: kenar çubuğu + editör + üç renkli satır (seçilen temanın gerçek renkleri) */}
@@ -220,7 +225,7 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
                   )}
                   {on && <span className="absolute top-1 end-1 size-4 rounded-full bg-indigo-500 flex items-center justify-center"><Check size={11} className="text-white" strokeWidth={3} /></span>}
                 </div>
-                <div className={`mt-1.5 px-0.5 text-[12px] truncate ${on ? 'text-zinc-100' : 'text-zinc-400 group-hover:text-zinc-200'}`}>{optLabel(o)}</div>
+                <div className={`mt-1.5 px-0.5 text-[12px] truncate ${on ? 'text-zinc-100' : 'text-zinc-400 group-hover:text-zinc-200'}`}>{oLabel}</div>
               </button>
             );
           })}
@@ -602,6 +607,7 @@ const About: React.FC = () => {
         </button>
       </div>
       {msg && <p className={`text-[12px] ${msg.ok ? 'text-emerald-400' : 'text-rose-400'}`}>{msg.text}</p>}
+      <WorkspaceSettingsIo />
       <CrashLog />
       {dialog}
     </div>
@@ -1132,7 +1138,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                     )}
                   </>
                 )}
-                {current.id === 'appearance' && <ThemeIo />}
+                {current.id === 'appearance' && <><ThemeIo /><ThemeGallery /></>}
+                {current.id === 'ai' && <OllamaManager />}
                 {current.id === 'extensions' && <ExtensionsSettings onOpenStore={onOpenExtensions} />}
                 {current.id === 'mcp' && <McpSettings />}
                 {current.id === 'trust' && <TrustSettings />}

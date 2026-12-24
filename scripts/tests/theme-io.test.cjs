@@ -65,8 +65,7 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     const v0 = P.getCustomPaletteVersion();
     P.setCustomPalette(P.PALETTES.mint);
     ok(P.getPalette('custom').editor === P.PALETTES.mint.editor && notified === 1 && P.getCustomPaletteVersion() === v0 + 1, 'setCustomPalette: kaydeder, abonelere ve sürüme yansır');
-    P.setCustomPalette({ mode: 'dark', editor: 'kırmızı' });
-    ok(P.getPalette('custom') === null, 'geçersiz özel tema kaydedilmez');
+    ok(P.setCustomPalette({ mode: 'dark', editor: 'kırmızı' }) === false && P.getPalette('custom').editor === P.PALETTES.mint.editor, 'geçersiz özel tema kaydedilmez (mevcut yuva içeriği korunur)');
     P.setCustomPalette(null); off();
     let defined = [];
     P.setCustomPalette(P.PALETTES.rose);
@@ -79,12 +78,12 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
     // Arayüz ve bağlar
     const ui = rd('src/components/ThemeIo.tsx');
-    ok(/parseTheme\(await f\.text\(\)\)/.test(ui) && /f\.size > THEME_MAX_BYTES/.test(ui) && /setCustomPalette\(cand\.palette\)/.test(ui) && /set\('colorTheme', CUSTOM_PALETTE_ID\)/.test(ui), 'ThemeIo: boyut ön denetimi, doğrulama, uygulama yalnız onay düğmesiyle');
+    ok(/parseTheme\(await f\.text\(\)\)/.test(ui) && /f\.size > THEME_MAX_BYTES/.test(ui) && /setCustomPalette\(cand\.palette, slot, cand\.name\)/.test(ui) && /set\('colorTheme', slot\)/.test(ui), 'ThemeIo: boyut ön denetimi, doğrulama, uygulama yalnız onay düğmesiyle');
     ok(!/setCustomPalette|set\('colorTheme'/.test(ui.slice(ui.indexOf('const onFile'), ui.indexOf('const apply'))), 'ThemeIo: dosya okunurken (önizleme) uygulamaya dokunulmaz');
     ok(/role="img"/.test(ui) && /aria-label=\{label\}/.test(ui) && /aria-live="polite"/.test(ui) && !/role="alert"/.test(ui), 'ThemeIo: önizleme erişilebilir adlı, ileti polite');
     ok(!/fetch\(|XMLHttpRequest|electronAPI/.test(ui + rd('src/services/themeIo.ts')), 'KVKK: tema dosyası ağa/ana sürece gitmez');
-    ok(/<ThemeIo \/>/.test(rd('src/components/SettingsPage.tsx')) && /current\.id === 'appearance' && <ThemeIo/.test(rd('src/components/SettingsPage.tsx')), 'Ayarlar > Görünüm sayfasında');
-    ok(/"value": "custom", "labelKey": "pal_custom"/.test(rd('src/services/settingsSchema.json')) && /o\.value !== 'custom' \|\| getPalette\('custom'\)/.test(rd('src/components/SettingsPage.tsx')), 'özel tema seçeneği şemada, yalnız içe aktarılmışsa listelenir');
+    ok(/<ThemeIo \/>/.test(rd('src/components/SettingsPage.tsx')) && /current\.id === 'appearance' && <><ThemeIo \/><ThemeGallery/.test(rd('src/components/SettingsPage.tsx')), 'Ayarlar > Görünüm sayfasında');
+    ok(/"value": "custom", "labelKey": "pal_custom"/.test(rd('src/services/settingsSchema.json')) && /isCustomSlot\(o\.value\) \|\| getPalette\(String\(o\.value\)\)/.test(rd('src/components/SettingsPage.tsx')), 'özel tema seçeneği şemada, yalnız içe aktarılmışsa listelenir');
     ok(/customVer/.test(rd('src/services/SettingsContext.tsx')) && /subscribeCustomPalette/.test(rd('src/services/SettingsContext.tsx')), 'SettingsContext özel tema değişince görünümü yeniden uygular');
     const dict = rd('src/i18n/uiTextAiChat.ts');
     ok(['thIoTitle', 'thIoDesc', 'thExport', 'thImport', 'thExported', 'thErrJson', 'thErrKind', 'thErrSize', 'thErrName', 'thErrColor', 'thErrMode', 'thErrContrast', 'thPreview', 'thPreviewLabel', 'thWarnWeak', 'thApply', 'thApplied'].every((k) => new RegExp(`\\b${k}: \\{`).test(dict)) && /pal_custom: \{\s+tr:/.test(rd('src/i18n/uiTextTheme.ts')), 'tema metinleri 8 dilli sözlükte (pal_custom, diğer pal_* gibi uiTextTheme.ts içinde)');

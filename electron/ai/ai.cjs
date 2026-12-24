@@ -7,7 +7,10 @@
 const { ipcMain } = require('electron');
 const commitMsg = require('./ai-commit.cjs');
 const aiSearch = require('./ai-search.cjs');
-const { writeCommandFile } = require('./command-file.cjs');
+const { writeCommandFile, listCommandFiles, deleteCommandFile } = require('./command-file.cjs');
+const { cleanApproval } = require('./partial-edit.cjs');
+const { writeWorkspaceSettings, readWorkspaceSettings } = require('../workspace/workspace-settings.cjs');
+const ollamaMgr = require('./ollama-manager.cjs');
 const path = require('path');
 const fs = require('fs');
 const { readSecret } = require('../security/secrets.cjs');
@@ -328,10 +331,11 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     return { success: true };
   });
 
+  // allow: true/false ya da (satır satır kabul) seçilen değişiklik sıra numaraları dizisi (partial-edit.cjs; geçersiz girdi temizlenir)
   ipcMain.handle('ai:approve', (_e, runId, id, allow) => {
     const run = runs.get(String(runId));
     const resolve = run && run.pending.get(String(id));
-    if (resolve) { run.pending.delete(String(id)); resolve(!!allow); }
+    if (resolve) { run.pending.delete(String(id)); resolve(cleanApproval(allow)); }
     return { success: !!resolve };
   });
 
@@ -479,6 +483,42 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     const o = req && typeof req === 'object' ? req : {};
     const root = getRoot();
     return writeCommandFile({ root, trusted: !!root && isTrustedFolder(root), name: o.name, text: o.text, overwrite: o.overwrite });
+  });
+  // Komut yöneticisi: klasördeki komutları listele (yalnız düz dosyalar) / sil (güvenilen klasör, ad doğrulaması: command-file.cjs)
+  ipcMain.handle('ai:commandList', () => {
+    const root = getRoot();
+    return { success: true, trusted: !!root && isTrustedFolder(root), items: root ? listCommandFiles({ root }) : [] };
+  });
+  ipcMain.handle('ai:commandDelete', (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    const root = getRoot();
+    return deleteCommandFile({ root, trusted: !!root && isTrustedFolder(root), name: typeof o.name === 'string' ? o.name : '' });
+  });
+
+  // Çalışma alanı ayarı: <kök>/.nova/settings.json (yalnız güvenilen klasör; biçim doğrulaması workspace-settings.cjs, şema/gizlilik süzgeci renderer'da)
+  ipcMain.handle('ai:wsSettingsWrite', (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    const root = getRoot();
+    return writeWorkspaceSettings({ root, trusted: !!root && isTrustedFolder(root), text: typeof o.text === 'string' ? o.text : '', overwrite: o.overwrite === true });
+  });
+  ipcMain.handle('ai:wsSettingsRead', () => {
+    const root = getRoot();
+    return readWorkspaceSettings({ root, trusted: !!root && isTrustedFolder(root) });
+  });
+
+  // Ollama model yöneticisi (yalnız loopback; ollama-manager.cjs). Çekme internet indirmesi başlatır: confirmed === true zorunlu.
+  const ollama = ollamaMgr.create({ safeBase, isLoopback });
+  ipcMain.handle('ai:ollamaList', () => ollama.list());
+  ipcMain.handle('ai:ollamaPull', async (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    if (o.confirmed !== true) return { success: false, error: 'not-confirmed' };
+    return ollama.pull(typeof o.name === 'string' ? o.name : '', (ev) => send('ai:ollamaPull', ev));
+  });
+  ipcMain.handle('ai:ollamaPullCancel', () => ({ success: ollama.cancel() }));
+  ipcMain.handle('ai:ollamaDelete', (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    if (o.confirmed !== true) return { success: false, error: 'not-confirmed' };
+    return ollama.remove(typeof o.name === 'string' ? o.name : '');
   });
 }
 

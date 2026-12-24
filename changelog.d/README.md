@@ -23,6 +23,13 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-060355-ai-sablon-tipleri-onay-penceresi-1bcd|improve · Şablon türleri ve onay penceresi]] → [[templates]] · [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]]
+- [[20261224-060354-md-dipnot-tablo-siralama-ef9c|feat · Markdown önizleme]] → [[preview]] · [[explorer]] · [[sqlite-viewer]]
+- [[20261224-060353-tema-yuvalari-galeri-d775|feat · Tema galerisi]] → [[settings]] · [[ui-design]]
+- [[20261224-060352-ai-komut-yoneticisi-arama-2ab9|feat · Komut yöneticisi ve oturumlar arası arama]] → [[templates]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[search-palette]]
+- [[20261224-060351-ayar-calisma-alani-ayari-e378|feat · Çalışma alanı ayarı]] → [[settings]] · [[preview]]
+- [[20261224-060350-ai-ollama-model-yoneticisi-abcf|feat · Ollama model yöneticisi]] → [[settings]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
+- [[20261224-060350-ai-ajan-satir-satir-kabul-648a|feat · Ajan düzenlemelerinde satır satır kabul]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[qa-agile]]
 - [[20261223-192933-git-head-karsilastir-8096|feat · Git HEAD ile karşılaştır]] → [[explorer]] · [[git-github]] · [[versioning]]
 - [[20261223-192932-git-gecmis-sayfalama-abad|feat · Geçmişte daha fazla commit]] → [[source-control]] · [[merge-conflicts]] · [[git-github]]
 - [[20261223-192931-git-satir-sahneleme-5c34|feat · Satır satır sahneleme]] → [[source-control]] · [[testing]] · [[git-github]]

@@ -74,15 +74,17 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 519 |
-| `electron-preload.cjs` | 475 |
+| `electron-preload.cjs` | 488 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
-| `electron/ai/ai-tools.cjs` | 209 |
-| `electron/ai/ai.cjs` | 523 |
-| `electron/ai/command-file.cjs` | 62 |
+| `electron/ai/ai-tools.cjs` | 241 |
+| `electron/ai/ai.cjs` | 563 |
+| `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
+| `electron/ai/ollama-manager.cjs` | 114 |
+| `electron/ai/partial-edit.cjs` | 105 |
 | `electron/ai/run-board.cjs` | 90 |
 | `electron/ai/run-history.cjs` | 74 |
 | `electron/ai/whisper.cjs` | 90 |
@@ -137,6 +139,7 @@
 | `electron/workspace/sqlite.cjs` | 213 |
 | `electron/workspace/templates.cjs` | 165 |
 | `electron/workspace/textbuffer.cjs` | 309 |
+| `electron/workspace/workspace-settings.cjs` | 91 |
 | `electron/workspace/wsl.cjs` | 26 |
 | `electron/workspace/zip.cjs` | 115 |
 
@@ -145,12 +148,12 @@
 |---|---|
 | `src/App.tsx` | 2029 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 930 |
+| `src/types.ts` | 943 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1000 |
+| `src/components/AIAssistant.tsx` | 1014 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
@@ -166,10 +169,11 @@
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 114 |
+| `src/components/ApprovalLines.tsx` | 50 |
 | `src/components/BranchPicker.tsx` | 199 |
 | `src/components/ChatAppearance.tsx` | 61 |
-| `src/components/ChatFind.tsx` | 104 |
-| `src/components/ChatSessions.tsx` | 340 |
+| `src/components/ChatFind.tsx` | 110 |
+| `src/components/ChatSessions.tsx` | 350 |
 | `src/components/ChipSlider.tsx` | 58 |
 | `src/components/CollabPeerList.tsx` | 91 |
 | `src/components/CommandPalette.tsx` | 197 |
@@ -178,6 +182,7 @@
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 201 |
 | `src/components/ComposerPicker.tsx` | 107 |
+| `src/components/ConfirmDialog.tsx` | 49 |
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
@@ -195,6 +200,7 @@
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 1334 |
 | `src/components/FileTypeIcon.tsx` | 226 |
+| `src/components/FolderCommands.tsx` | 62 |
 | `src/components/GettingStarted.tsx` | 63 |
 | `src/components/GitCompare.tsx` | 128 |
 | `src/components/GitHistory.tsx` | 355 |
@@ -212,7 +218,7 @@
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
-| `src/components/Markdown.tsx` | 109 |
+| `src/components/Markdown.tsx` | 135 |
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
@@ -224,19 +230,21 @@
 | `src/components/McpWindow.tsx` | 38 |
 | `src/components/MdCodeBlock.tsx` | 33 |
 | `src/components/MdPreviewTools.tsx` | 98 |
+| `src/components/MdTable.tsx` | 42 |
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
 | `src/components/NewProjectDialog.tsx` | 93 |
 | `src/components/NotebookView.tsx` | 178 |
+| `src/components/OllamaManager.tsx` | 96 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
 | `src/components/PortsPanel.tsx` | 152 |
 | `src/components/Preview.tsx` | 389 |
 | `src/components/ProblemsPanel.tsx` | 87 |
-| `src/components/PromptLibrary.tsx` | 132 |
-| `src/components/PromptParamForm.tsx` | 49 |
+| `src/components/PromptLibrary.tsx` | 151 |
+| `src/components/PromptParamForm.tsx` | 71 |
 | `src/components/PtyView.tsx` | 217 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 323 |
@@ -244,9 +252,9 @@
 | `src/components/RemoteReconnect.tsx` | 167 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
-| `src/components/SaveAsTemplate.tsx` | 73 |
+| `src/components/SaveAsTemplate.tsx` | 76 |
 | `src/components/SearchPanel.tsx` | 701 |
-| `src/components/SettingsPage.tsx` | 1132 |
+| `src/components/SettingsPage.tsx` | 1156 |
 | `src/components/SftpTransfers.tsx` | 100 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -262,9 +270,10 @@
 | `src/components/TerminalDividers.tsx` | 89 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
 | `src/components/TestPanel.tsx` | 223 |
-| `src/components/ThemeIo.tsx` | 90 |
-| `src/components/ThinkingMenu.tsx` | 148 |
-| `src/components/TimelinePanel.tsx` | 151 |
+| `src/components/ThemeGallery.tsx` | 82 |
+| `src/components/ThemeIo.tsx` | 104 |
+| `src/components/ThinkingMenu.tsx` | 151 |
+| `src/components/TimelinePanel.tsx` | 154 |
 | `src/components/TokenGuideBody.tsx` | 41 |
 | `src/components/TrustDialog.tsx` | 83 |
 | `src/components/TunnelDialog.tsx` | 132 |
@@ -272,6 +281,7 @@
 | `src/components/UpdateDialog.tsx` | 157 |
 | `src/components/WhatsNew.tsx` | 91 |
 | `src/components/WindowControls.tsx` | 48 |
+| `src/components/WorkspaceSettingsIo.tsx` | 76 |
 
 ### Servisler
 | Dosya | Satır |
@@ -285,7 +295,7 @@
 | `src/services/agentTerminals.ts` | 132 |
 | `src/services/agentTimeline.ts` | 44 |
 | `src/services/aiBridge.ts` | 13 |
-| `src/services/aiClient.ts` | 260 |
+| `src/services/aiClient.ts` | 267 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
@@ -301,10 +311,10 @@
 | `src/services/changedFilter.ts` | 28 |
 | `src/services/changedNav.ts` | 47 |
 | `src/services/chatPrefs.ts` | 59 |
-| `src/services/chatSearch.ts` | 46 |
+| `src/services/chatSearch.ts` | 122 |
 | `src/services/collabPeers.ts` | 64 |
 | `src/services/collabRoom.ts` | 170 |
-| `src/services/commandFile.ts` | 39 |
+| `src/services/commandFile.ts` | 58 |
 | `src/services/commitType.ts` | 31 |
 | `src/services/compareDisk.ts` | 18 |
 | `src/services/completionSchedule.ts` | 69 |
@@ -367,22 +377,24 @@
 | `src/services/mcpStore.ts` | 32 |
 | `src/services/mcpSummary.ts` | 51 |
 | `src/services/mcpTemplate.ts` | 31 |
-| `src/services/mdBlocks.ts` | 56 |
-| `src/services/mdExport.ts` | 62 |
+| `src/services/mdBlocks.ts` | 143 |
+| `src/services/mdExport.ts` | 64 |
 | `src/services/mdOutline.ts` | 109 |
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/newProject.ts` | 3 |
 | `src/services/notebook.ts` | 173 |
-| `src/services/palettes.ts` | 228 |
+| `src/services/ollamaModels.ts` | 29 |
+| `src/services/palettes.ts` | 262 |
 | `src/services/panelLayout.ts` | 51 |
 | `src/services/panelSections.ts` | 51 |
+| `src/services/partialApproval.ts` | 45 |
 | `src/services/personaLang.ts` | 30 |
 | `src/services/pinnedTabs.ts` | 57 |
 | `src/services/ports.ts` | 24 |
 | `src/services/prettierCore.ts` | 84 |
 | `src/services/previewKind.ts` | 11 |
 | `src/services/problems.ts` | 165 |
-| `src/services/promptLibrary.ts` | 162 |
+| `src/services/promptLibrary.ts` | 188 |
 | `src/services/ptyBus.ts` | 37 |
 | `src/services/quickOpenQuery.ts` | 20 |
 | `src/services/recentCommands.ts` | 34 |
@@ -454,15 +466,17 @@
 | `src/services/userSnippets.ts` | 57 |
 | `src/services/viewerKind.ts` | 14 |
 | `src/services/whatsNew.ts` | 84 |
+| `src/services/workspaceSettings.ts` | 33 |
 
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 996 |
+| `src/i18n/uiText.ts` | 997 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
 | `src/i18n/uiTextAiChat.ts` | 155 |
+| `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 371 |
@@ -595,15 +609,18 @@
 | `scripts/tests/bulk-rename.test.cjs` | 42 |
 | `scripts/tests/canvas.test.cjs` | 104 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
-| `scripts/tests/chat-find.test.cjs` | 43 |
+| `scripts/tests/chat-find.test.cjs` | 55 |
+| `scripts/tests/chat-session-search.test.cjs` | 52 |
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/collab-invite.test.cjs` | 65 |
 | `scripts/tests/collab-peers.test.cjs` | 65 |
 | `scripts/tests/command-file.test.cjs` | 90 |
+| `scripts/tests/command-manager.test.cjs` | 108 |
 | `scripts/tests/commit-type.test.cjs` | 80 |
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/composer-picker.test.cjs` | 38 |
+| `scripts/tests/confirm-dialog.test.cjs` | 49 |
 | `scripts/tests/connectors.test.cjs` | 89 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |
@@ -675,17 +692,19 @@
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 386 |
-| `scripts/tests/md-blocks.test.cjs` | 94 |
+| `scripts/tests/md-blocks.test.cjs` | 132 |
 | `scripts/tests/md-export.test.cjs` | 32 |
 | `scripts/tests/md-outline.test.cjs` | 93 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 135 |
 | `scripts/tests/obsidian.test.cjs` | 94 |
+| `scripts/tests/ollama-manager.test.cjs` | 122 |
 | `scripts/tests/open-items.test.cjs` | 87 |
 | `scripts/tests/palettes.test.cjs` | 76 |
 | `scripts/tests/panel-layout.test.cjs` | 59 |
 | `scripts/tests/panel-sizes.test.cjs` | 22 |
+| `scripts/tests/partial-edit.test.cjs` | 150 |
 | `scripts/tests/paths.test.cjs` | 88 |
 | `scripts/tests/perf.test.cjs` | 42 |
 | `scripts/tests/pinned-tabs.test.cjs` | 47 |
@@ -695,7 +714,7 @@
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
-| `scripts/tests/prompt-library.test.cjs` | 96 |
+| `scripts/tests/prompt-library.test.cjs` | 106 |
 | `scripts/tests/pty.test.cjs` | 117 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
@@ -752,7 +771,8 @@
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 132 |
 | `scripts/tests/textbuffer.test.cjs` | 135 |
-| `scripts/tests/theme-io.test.cjs` | 93 |
+| `scripts/tests/theme-io.test.cjs` | 92 |
+| `scripts/tests/theme-slots.test.cjs` | 73 |
 | `scripts/tests/todo-search.test.cjs` | 22 |
 | `scripts/tests/token-guides.test.cjs` | 53 |
 | `scripts/tests/topdocs.test.cjs` | 157 |
@@ -769,6 +789,7 @@
 | `scripts/tests/whats-new.test.cjs` | 64 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 | `scripts/tests/workflow-tools.test.cjs` | 77 |
+| `scripts/tests/workspace-settings.test.cjs` | 122 |
 | `scripts/tests/zip.test.cjs` | 81 |
 
 ### Sunucu
@@ -781,7 +802,7 @@
 | Grup | Kanallar |
 |---|---|
 | agent | `agent:always-on-top`, `agent:context`, `agent:github-clone`, `agent:is-open`, `agent:open`, `agent:open-recent`, `agent:pick-folder`, `agent:prewarm`, `agent:to-main` |
-| ai | `ai:approve`, `ai:cancel`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:insight`, `ai:ollamaModels`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels` |
+| ai | `ai:approve`, `ai:cancel`, `ai:commandDelete`, `ai:commandList`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:explain`, `ai:explainCancel`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:insight`, `ai:ollamaDelete`, `ai:ollamaList`, `ai:ollamaModels`, `ai:ollamaPull`, `ai:ollamaPullCancel`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:transcribe`, `ai:whisperModels`, `ai:wsSettingsRead`, `ai:wsSettingsWrite` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
 | crashlog | `crashlog:clear`, `crashlog:count`, `crashlog:text` |
@@ -816,7 +837,7 @@
 | win | `win:close`, `win:is-maximized`, `win:minimize`, `win:toggle-maximize` |
 | workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:recent-forget`, `workspace:wsl-distros` |
 
-**Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
+**Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
 - 1598 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
@@ -826,7 +847,7 @@
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
-| Görünüm | `colorTheme` | Renk teması | palette | `"auto"` | auto, midnight, forest, orchid, ember, atlas, ink, paper, mist, mint, rose, custom |
+| Görünüm | `colorTheme` | Renk teması | palette | `"auto"` | auto, midnight, forest, orchid, ember, atlas, ink, paper, mist, mint, rose, custom, custom2, custom3, custom4, custom5 |
 | Görünüm | `themeMode` | Tema modu | select | `"dark"` | dark, light, system |
 | Görünüm | `accent` | Vurgu rengi | accent | `"indigo"` | indigo, blue, teal, green, orange, pink, violet, cyan, red, amber, lime |
 | Görünüm | `uiFont` | Arayüz yazı tipi | select | `"system"` | system, segoe, bahnschrift, calibri, corbel, trebuchet, verdana, tahoma, arial, inter, roboto, ibmplex, georgia, mono |
@@ -1069,6 +1090,7 @@
 | [[karar-2026-12]] | `docs/brain/decisions/karar-2026-12.md` | Karar arşivi: Aralık 2026 |
 | [[ai-agent-ozellestirme]] | `docs/brain/details/ai-agent-ozellestirme.md` | Özelleştirmeler penceresi, konum sekmesi, ortam menüsü ve sadeleştirme ayrıntıları |
 | [[ai-agent-window]] | `docs/brain/details/ai-agent-window.md` | Ayrı Ajanlar penceresi (Agent Window): düzen, sağ panel sekmeleri, konum, ortam menüsü, özelleştirmeler ve canlı eklenti bağlantıları |
+| [[ai-ayar-onizleme-uc]] | `docs/brain/details/ai-ayar-onizleme-uc.md` | AI/ayar/önizleme üçüncü tur: oturumlar arası arama, komut yöneticisi, çalışma alanı ayarı, Ollama yöneticisi, satır satır kabul, tema yuvaları, onay penceresi, dipnot ve tablo sıralama |
 | [[ai-chat]] | `docs/brain/details/ai-chat.md` | Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları |
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |
 | [[ai-dikte-komutlar-baglam]] | `docs/brain/details/ai-dikte-komutlar-baglam.md` | Yapay zekâ yan özellikleri: dikte, özel komutlar, sohbet bağlamı şeffaflığı ve gizli dosya koruması |

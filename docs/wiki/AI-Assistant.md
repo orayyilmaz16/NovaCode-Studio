@@ -31,6 +31,16 @@ The bookmark button in the chat header opens your prompt library: save a prompt 
 
 **Search in chat:** press `Ctrl+F` in an open chat to search its messages; matches are highlighted, `Enter` goes to the next match, `Shift+Enter` to the previous one and `Esc` closes the bar.
 
+**Parameter types:** `{{name:long}}` opens a multi-line field and `{{name:select(a|b|c)}}` opens a choice list (the first option is the default; 2-20 options). An invalid list stays literal text.
+
+**Manage the folder's commands:** the "Commands in this folder" section of the template window lists the `.nova/commands` files; the pencil loads one into the template form (you are asked before it is overwritten) and the trash can deletes it (cannot be undone, asked first). Editing and deleting need a trusted folder.
+
+**Search across all chats:** the search box in the chat list looks at titles and message text in every chat on this device; each result shows a snippet of the match, and clicking it opens the chat and jumps to that message. The search only runs on the history stored on this device and nothing is sent anywhere. In-chat `Ctrl+F` now also finds matches that cross bold, code or link boundaries.
+
+**Line-by-line acceptance for agent edits:** when the agent proposes a change to a file, "Choose lines" on the approval card lets you accept or reject each changed line separately; "Apply selected" writes only the ones you ticked. Selecting none counts as a rejection. "Approve" still accepts everything. The agent is told that only part of the change was accepted and re-checks the result.
+
+**Ollama model manager:** in Settings → AI, list installed models, download a new one (with a progress bar) or delete one. It talks only to the Ollama on this computer (127.0.0.1); Ollama does the download and uses your internet quota and disk, so you are asked first. A model name must look like `name`, `name:tag` or `namespace/name:tag`.
+
 ## Tips
 1. Enlarge the context for Agent (`OLLAMA_CONTEXT_LENGTH=16384`).
 2. Small models (0.5b) suit completion; use 7b or larger for chat and commit messages.

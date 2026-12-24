@@ -1,0 +1,1 @@
+- 24.12.2026: Açık: window.confirm yalnız AI/ayar/önizleme dışı alanlarda kaldı (AgentCommitBar, BranchPicker, DiffHunks, GitPanel, tasks, testRunStore, useDevContainer, fileOps); ilgili alan sahipleri useConfirm'e taşımalı. <!-- alan: ai-assistant -->

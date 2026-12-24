@@ -4,7 +4,9 @@ import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAiTools';
 import '../i18n/uiTextAiChat';
 import { useConfirm } from './ConfirmDialog';
-import { COMMAND_ERR_KEY, writeCommand } from '../services/commandFile';
+import { COMMAND_ERR_KEY, writeCommand, type CommandItem } from '../services/commandFile';
+import { FolderCommands } from './FolderCommands';
+import '../i18n/uiTextAiPreview';
 import {
   exportPrompts, importPrompts, newPromptId, removePrompt, setPrompts, slugName, upsertPrompt, usePrompts, MAX_TEXT, type PromptError,
 } from '../services/promptLibrary';
@@ -29,6 +31,7 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
   const { confirm, dialog, pending } = useConfirm();
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | undefined>();
+  const [folderEdit, setFolderEdit] = useState<string | null>(null); // klasördeki komut düzenleniyor (ad sabit)
   const [name, setName] = useState('');
   const [text, setText] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -44,18 +47,27 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
     return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey, true); };
   }, [open, pending]);
 
-  const clear = () => { setEditId(undefined); setName(''); setText(''); };
+  const clear = () => { setEditId(undefined); setFolderEdit(null); setName(''); setText(''); };
   const save = () => {
+    if (folderEdit) { void saveFolderEdit(); return; }
     const r = upsertPrompt(list, { id: editId, name, text }, Date.now(), newPromptId);
     if (!r.ok) { setMsg({ ok: false, text: t(ERR[r.error]) }); return; }
     setPrompts(r.list);
     setMsg(null);
     clear();
   };
+  // Klasördeki komutu güncelle: aynı yazıcı (güvenilen klasör, ad/metin doğrulaması, gizli değer reddi, atomik yazma); var olan dosya için onay sorulur
+  const saveFolderEdit = async () => {
+    if (!folderEdit) return;
+    const r = await writeCommand(window.electronAPI?.ai, folderEdit, text, () => confirm(t('aixOverwrite').replace('{name}', folderEdit)));
+    if (r.ok) { setMsg({ ok: true, text: t('aipCmdSaved').replace('{path}', r.rel) }); clear(); }
+    else if (r.error !== 'cancelled') setMsg({ ok: false, text: t(COMMAND_ERR_KEY[r.error]) });
+  };
+  const editFolder = (it: CommandItem) => { setEditId(undefined); setFolderEdit(it.name); setName(it.name); setText(it.text); setMsg(null); };
   const edit = (id: string) => {
     const p = list.find((x) => x.id === id);
     if (!p) return;
-    setEditId(p.id); setName(p.name); setText(p.text); setMsg(null);
+    setFolderEdit(null); setEditId(p.id); setName(p.name); setText(p.text); setMsg(null);
   };
   const del = async (id: string, n: string) => {
     if (!(await confirm(t('axDeleteConfirm').replace('{name}', n), { danger: true }))) return;
@@ -114,17 +126,21 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
             </ul>
           )}
 
+          <FolderCommands hasWorkspace={!!hasWorkspace} confirm={confirm} onEdit={editFolder} onMessage={setMsg} />
+
           <div className="space-y-1.5 border-t border-nv-border pt-2.5">
-            <input value={name} onChange={(e) => { setName(e.target.value); setMsg(null); }} maxLength={64} spellCheck={false} placeholder={t('axName')} aria-label={t('axName')} className={`${field} h-7`} />
+            {folderEdit && <div className="text-[11.5px] text-indigo-300 font-mono">{t('aipCmdEditing').replace('{name}', folderEdit)}</div>}
+            <input value={name} readOnly={!!folderEdit} onChange={(e) => { setName(e.target.value); setMsg(null); }} maxLength={64} spellCheck={false} placeholder={t('axName')} aria-label={t('axName')} className={`${field} h-7`} />
             {name.trim() && slugName(name) !== name.trim() && <div className="text-[11px] text-zinc-500 font-mono">/{slugName(name) || '…'}</div>}
             <textarea value={text} onChange={(e) => { setText(e.target.value); setMsg(null); }} maxLength={MAX_TEXT} rows={4} spellCheck={false} placeholder={t('axBody')} aria-label={t('axBody')} className={`${field} py-1.5 resize-y min-h-16 max-h-48 leading-snug`} />
             <p className="text-[11px] text-zinc-500 leading-snug">{t('axVars')}</p>
             <p className="text-[11px] text-zinc-500 leading-snug">{t('aixVarsParams')}</p>
+            <p className="text-[11px] text-zinc-500 leading-snug">{t('aipVarsTypes')}</p>
             {msg && <p className={`text-[11.5px] ${msg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>{msg.text}</p>}
             <div className="flex items-center gap-1.5">
-              <button type="button" onClick={save} className="h-7 px-2.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[12px]">{editId ? t('axUpdate') : t('axSave')}</button>
+              <button type="button" onClick={save} className="h-7 px-2.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[12px]">{folderEdit ? t('aipCmdSaveEdit') : editId ? t('axUpdate') : t('axSave')}</button>
               {input.trim() && !text && <button type="button" onClick={() => setText(input.trim().slice(0, MAX_TEXT))} className="h-7 px-2 rounded border border-nv-border text-[12px] text-zinc-300 hover:bg-nv-hover">{t('axFromInput')}</button>}
-              {(editId || name || text) && <button type="button" onClick={() => { clear(); setMsg(null); }} className="h-7 px-2 rounded text-[12px] text-zinc-400 hover:text-zinc-200">{t('axCancel')}</button>}
+              {(editId || folderEdit || name || text) && <button type="button" onClick={() => { clear(); setMsg(null); }} className="h-7 px-2 rounded text-[12px] text-zinc-400 hover:text-zinc-200">{t('axCancel')}</button>}
             </div>
           </div>
         </div>

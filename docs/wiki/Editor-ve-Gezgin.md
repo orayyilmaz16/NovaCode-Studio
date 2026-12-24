@@ -86,6 +86,10 @@ Dosya sürümleri bu cihazda tutulur. Ayarlardan kapatılabilir; kapatınca sili
 
 **Tema dışa/içe aktarma:** Ayarlar > Görünüm'de etkin renk temanı JSON dosyasına yazabilir ya da bir tema dosyası açabilirsin. Açılan tema uygulanmadan önce önizlenir; renk biçimi ve okunabilirlik (metin/zemin kontrastı en az 4.5:1) denetlenir, bozuk dosya reddedilir. Beğenirsen "Özel tema olarak uygula" dersin.
 
+**Tema galerisi:** en çok 5 özel tema yuvan var (Ayarlar > Görünüm > Tema galerisi). Geçerli temanı bir yuvaya kaydedebilir, istediğini tek tıkla uygulayabilir ya da silebilirsin (silmeden ve üzerine yazmadan önce sorulur). İçe aktarılan tema ilk boş yuvaya gider. Temalar yalnız bu cihazda durur.
+
+**Önizlemede dipnot ve tablo sıralama:** Markdown önizlemesi `[^1]` dipnotlarını (metinde numara, altta "Dipnotlar" bölümü, "Metne dön" bağlantısıyla) gösterir; tablo başlığına tıklayınca sütun artan, azalan ve özgün sıraya döner (sayısal sütunlar sayı gibi sıralanır). Sıralama yalnız ekrandadır, dosya değişmez.
+
 **Yalnız değişen ayarları dışa aktar:** Ayarlar > Hakkında'daki düğme yalnız varsayılandan farklı ayarları dosyaya yazar. Kimlik, rıza (analitik), ortak düzenleme sunucusu ve anahtar benzeri ayarlar hiçbir zaman yazılmaz; dosyayı içe aktarınca mevcut ayarların üzerine uygulanır.
 
 ## Eklentiler

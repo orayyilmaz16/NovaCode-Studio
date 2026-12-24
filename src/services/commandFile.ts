@@ -9,6 +9,9 @@ export type CommandApi = { commandWrite: (req: { name: string; text: string; ove
 export type CommandFail = ApiError | 'secret' | 'cancelled' | 'unavailable';
 export type CommandResult = { ok: true; rel: string; overwritten: boolean } | { ok: false; error: CommandFail };
 
+export type CommandItem = { name: string; text: string; editable: boolean; bytes: number };
+type DeleteApi = { commandDelete?: (req: { name: string }) => Promise<{ success: true; rel: string } | { success: false; error: string }> };
+
 /** Hata kodu → metin anahtarı (uiTextAiChat). */
 export const COMMAND_ERR_KEY = {
   'no-workspace': 'aixCmdNoWs', untrusted: 'aixCmdUntrusted', 'bad-name': 'axErrName', 'bad-text': 'axErrText', 'bad-dir': 'aixCmdBadDir',
@@ -34,6 +37,22 @@ export async function writeCommand(api: CommandApi | undefined, rawName: string,
   if (r.success) {
     try { window.dispatchEvent(new Event('nova:commands-changed')); } catch { /* pencere yok */ }
     return { ok: true, rel: r.rel, overwritten: r.overwritten };
+  }
+  return { ok: false, error: r.error };
+}
+
+/**
+ * Klasördeki komutu siler (ana süreç: güvenilen klasör, ad doğrulaması, yalnız gerçek dosya). Onayı ÇAĞIRAN alır; burada onay yoktur ama
+ * `confirmDelete` verilirse silmeden önce sorulur ve ret = 'cancelled'. Başarıda `nova:commands-changed` olayı gönderilir ("/" listesi tazelenir).
+ */
+export async function deleteCommand(api: DeleteApi | undefined, name: string, confirmDelete?: () => boolean | Promise<boolean>): Promise<{ ok: true; rel: string } | { ok: false; error: string }> {
+  if (!api?.commandDelete) return { ok: false, error: 'unavailable' };
+  if (!/^[\w-]{1,37}$/.test(name)) return { ok: false, error: 'bad-name' };
+  if (confirmDelete && !(await confirmDelete())) return { ok: false, error: 'cancelled' };
+  const r = await api.commandDelete({ name });
+  if (r.success) {
+    try { window.dispatchEvent(new Event('nova:commands-changed')); } catch { /* pencere yok */ }
+    return { ok: true, rel: r.rel };
   }
   return { ok: false, error: r.error };
 }
