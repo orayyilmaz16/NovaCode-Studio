@@ -10,8 +10,8 @@ import { useSettingsGetter } from '../services/SettingsContext';
 import { useDictation } from '../services/useDictation';
 import { getRecentFolders } from '../services/recentFolders';
 import { runCommandFor } from '../services/terminalBridge';
-import { blockLabelKey, buildBlockMenu, buildTerminalMenu, cdCommand, recentCommands, selectionToCommand, type TermMenuDisabled, type TermMenuId } from '../services/terminalMenu';
-import { runBlockAction } from '../services/terminalBlockOps';
+import { blockLabelKey, buildBlockMenu, buildRerunMenu, rerunLabelKey, buildTerminalMenu, cdCommand, recentCommands, selectionToCommand, type TermMenuDisabled, type TermMenuId } from '../services/terminalMenu';
+import { rerunBlock, runBlockAction } from '../services/terminalBlockOps';
 import '../i18n/uiTextTerm'; // komut çıktısı menüsü metinleri
 import '../i18n/uiTextShellInt'; // renkli HTML kopyası metinleri
 import { DEFAULT_CHAT_MODEL, type AiSession, type ToolCard } from '../services/aiClient';
@@ -188,6 +188,10 @@ export function TerminalDock({ root, term, chats, open, maxed, onMax, onClose, s
       if (it.id === 'copy:last') items.push({ separator: true });
       if (it.separatorBefore) items.push({ separator: true });
       items.push({ label: t(blockLabelKey(it.mode, it.which)), disabled: !!it.disabled, hint: it.disabled ? t(WHY.noTerminal) : undefined, onClick: () => { void runBlockAction(handleOf(), it.which, it.mode, activePane?.shell ?? shell, flash); } });
+    }
+    for (const it of buildRerunMenu({ hasTerminal: live })) {
+      if (it.separatorBefore) items.push({ separator: true });
+      items.push({ label: t(rerunLabelKey(it.which)), disabled: !!it.disabled, hint: it.disabled ? t(WHY.noTerminal) : undefined, onClick: () => { if (activePane) void rerunBlock(handleOf(), it.which, (line) => api?.write(activePane.id, line), flash); } });
     }
     setPop({ ...at, items });
   };

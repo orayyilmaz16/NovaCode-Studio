@@ -86,6 +86,18 @@ export const TERM_TEXT = {
   oiSplitMax: {
     tr: "Bölmek için yer yok: en çok 12 terminal açılabilir", en: "Cannot split: at most 12 terminals can be open", de: "Teilen nicht möglich: höchstens 12 Terminals gleichzeitig", ru: "Нельзя разделить: открыто может быть не более 12 терминалов", ar: "لا يمكن التقسيم: الحد الأقصى 12 طرفية", es: "No se puede dividir: se admiten como máximo 12 terminales", fr: "Division impossible : 12 terminaux au maximum", az: "Bölmək olmur: ən çox 12 terminal açıq ola bilər",
   },
+  tbRerunLast: {
+    tr: "Son komutu yeniden çalıştır", en: "Re-run last command", de: "Letzten Befehl erneut ausführen", ru: "Повторить последнюю команду", ar: "إعادة تشغيل آخر أمر", es: "Volver a ejecutar el último comando", fr: "Relancer la dernière commande", az: "Son əmri yenidən işə sal",
+  },
+  tbRerunView: {
+    tr: "Görünümdeki komutu yeniden çalıştır", en: "Re-run command in view", de: "Befehl in der Ansicht erneut ausführen", ru: "Повторить команду в области просмотра", ar: "إعادة تشغيل الأمر في العرض", es: "Volver a ejecutar el comando en vista", fr: "Relancer la commande affichée", az: "Görünüşdəki əmri yenidən işə sal",
+  },
+  tbRerunDone: {
+    tr: "Yeniden çalıştırıldı: {cmd}", en: "Re-run: {cmd}", de: "Erneut ausgeführt: {cmd}", ru: "Повторено: {cmd}", ar: "أُعيد التشغيل: {cmd}", es: "Reejecutado: {cmd}", fr: "Relancé : {cmd}", az: "Yenidən işə salındı: {cmd}",
+  },
+  tbRerunMulti: {
+    tr: "Çok satırlı komut yeniden çalıştırılmaz; seçip komut olarak çalıştır.", en: "Multi-line commands are not re-run; select it and run as a command.", de: "Mehrzeilige Befehle werden nicht erneut ausgeführt; markieren und als Befehl ausführen.", ru: "Многострочные команды не повторяются; выделите и запустите как команду.", ar: "لا تُعاد الأوامر متعددة الأسطر؛ حدّدها وشغّلها كأمر.", es: "Los comandos de varias líneas no se repiten; selecciónalo y ejecútalo como comando.", fr: "Les commandes multilignes ne sont pas relancées ; sélectionne-la et lance-la comme commande.", az: "Çoxsətirli əmrlər təkrar işə salınmır; onu seçib əmr kimi işə sal.",
+  },
 } satisfies Record<string, Dict>;
 
 export type TermTextKey = keyof typeof TERM_TEXT;

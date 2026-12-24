@@ -115,6 +115,13 @@ export function buildBlockMenu(c: { hasTerminal: boolean }): BlockMenuItem[] {
   return out;
 }
 
+/** Komutu yeniden çalıştırma satırları (son / görünümdeki). Terminal yoksa pasif. */
+export interface RerunMenuItem { id: `rerun:${BlockWhich}`; which: BlockWhich; separatorBefore?: boolean; disabled?: 'noTerminal' }
+export function buildRerunMenu(c: { hasTerminal: boolean }): RerunMenuItem[] {
+  return (['last', 'view'] as const).map((which) => ({ id: `rerun:${which}` as const, which, separatorBefore: which === 'last' ? true : undefined, disabled: c.hasTerminal ? undefined : 'noTerminal' as const }));
+}
+export const rerunLabelKey = (which: BlockWhich) => (which === 'last' ? 'tbRerunLast' : 'tbRerunView') as 'tbRerunLast' | 'tbRerunView';
+
 /** Menü satırının metin anahtarı (uiTextTerm.ts `tb*` ve uiTextShellInt.ts `ts*`). */
 export const blockLabelKey = (mode: BlockMode, which: BlockWhich) =>
   (which === 'last' ? (mode === 'copy' ? 'tbCopyLast' : mode === 'html' ? 'tsCopyHtmlLast' : 'tbSaveLast') : (mode === 'copy' ? 'tbCopyView' : mode === 'html' ? 'tsCopyHtmlView' : 'tbSaveView')) as

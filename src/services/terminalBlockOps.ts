@@ -8,6 +8,17 @@ import type { BlockMode, BlockWhich } from './terminalMenu';
 import { countLines, exportFileName, looksSensitive, saveTextFile } from './terminalExport';
 import { copyHtmlBlock } from './terminalHtmlClip';
 
+/** Komut bloğunun satırını kabuğa yeniden yazar (yalnız tek satır, en çok 4000 karakter; çok satırlı/boş reddedilir). Kullanıcı menüden açıkça seçer; komut hiçbir yere gönderilmez/saklanmaz. */
+export async function rerunBlock(h: PtyHandle | undefined, which: BlockWhich, write: (line: string) => void | Promise<unknown>, flash: (text: string, warn?: boolean) => void): Promise<void> {
+  const cmd = h?.getCommandText(which);
+  if (cmd === null || cmd === undefined) { flash(t('tbNone')); return; }
+  const c = cmd.trim();
+  if (!c) { flash(t('tbEmpty')); return; }
+  if (/[\r\n\0]/.test(c) || c.length > 4000) { flash(t('tbRerunMulti'), true); return; }
+  await write(c + '\r');
+  flash(t('tbRerunDone').replace('{cmd}', c.length > 60 ? c.slice(0, 57) + '…' : c));
+}
+
 /** `flash(metin, uyarı)`: kısa görünür bildirim (çağıran ekran okuyucuya da duyurur). */
 export async function runBlockAction(h: PtyHandle | undefined, which: BlockWhich, mode: BlockMode, shellName: string, flash: (text: string, warn?: boolean) => void): Promise<void> {
   if (!h) { flash(t('tbNone')); return; }
