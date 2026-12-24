@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **283** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **288** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -33,7 +33,7 @@
 		{
 			"id": "ipc-0",
 			"type": "text",
-			"text": "## electron/git (64 kanal)\n\nÖnekler: `git` 49 · `github` 15\n\nİzleyen aksiyonlar: [[git-github]]",
+			"text": "## electron/git (69 kanal)\n\nÖnekler: `git` 54 · `github` 15\n\nİzleyen aksiyonlar: [[git-github]]",
 			"x": 660,
 			"y": 0,
 			"width": 420,

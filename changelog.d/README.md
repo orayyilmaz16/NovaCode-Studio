@@ -23,7 +23,10 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261224-093058-git-bisect-rehberi-fee4|feat · Bisect rehberi]] → [[git-github]] · [[wiki]]
+- [[20261224-093052-git-stash-yonetimi-980c|feat · Stash yönetimi]] → [[source-control]]
+- [[20261224-093047-git-iki-surum-fark-c023|feat · İki sürüm karşılaştırma]] → [[source-control]] · [[versioning]]
+- [[20261224-093042-git-arama-suzgec-9bd0|feat · Geçmişte arama ve süzgeç]] → [[source-control]] · [[versioning]] · [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

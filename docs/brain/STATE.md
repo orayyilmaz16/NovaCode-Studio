@@ -75,7 +75,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 519 |
-| `electron-preload.cjs` | 500 |
+| `electron-preload.cjs` | 505 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -100,10 +100,11 @@
 | `electron/dev/notebook-kernel.cjs` | 212 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-extras.cjs` | 48 |
+| `electron/git/git-history.cjs` | 137 |
 | `electron/git/git-hunks.cjs` | 127 |
 | `electron/git/git-lines.cjs` | 154 |
-| `electron/git/git-parse.cjs` | 191 |
-| `electron/git/git.cjs` | 899 |
+| `electron/git/git-parse.cjs` | 213 |
+| `electron/git/git.cjs` | 883 |
 | `electron/git/github.cjs` | 562 |
 | `electron/git/gitignore.cjs` | 65 |
 | `electron/mcp/mcp-config.cjs` | 110 |
@@ -153,7 +154,7 @@
 |---|---|
 | `src/App.tsx` | 1982 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 958 |
+| `src/types.ts` | 984 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -206,10 +207,14 @@
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/FolderCommands.tsx` | 62 |
 | `src/components/GettingStarted.tsx` | 63 |
+| `src/components/GitBisectPanel.tsx` | 127 |
 | `src/components/GitCompare.tsx` | 128 |
-| `src/components/GitHistory.tsx` | 355 |
-| `src/components/GitPanel.tsx` | 1230 |
+| `src/components/GitFileHistory.tsx` | 55 |
+| `src/components/GitHistory.tsx` | 366 |
+| `src/components/GitHistoryFilter.tsx` | 76 |
+| `src/components/GitPanel.tsx` | 1189 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
+| `src/components/GitStashPanel.tsx` | 125 |
 | `src/components/GithubAccount.tsx` | 162 |
 | `src/components/GithubProfile.tsx` | 23 |
 | `src/components/GithubProfileWindow.tsx` | 94 |
@@ -358,12 +363,16 @@
 | `src/services/formatStatus.ts` | 45 |
 | `src/services/formatter.ts` | 89 |
 | `src/services/gettingStarted.ts` | 47 |
+| `src/services/gitBisect.ts` | 20 |
 | `src/services/gitCompare.ts` | 31 |
 | `src/services/gitExplain.ts` | 31 |
+| `src/services/gitFileCompare.ts` | 14 |
 | `src/services/gitFormatOnly.ts` | 92 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
 | `src/services/gitScope.ts` | 37 |
+| `src/services/gitStash.ts` | 15 |
+| `src/services/gitVirtual.ts` | 56 |
 | `src/services/githubName.ts` | 4 |
 | `src/services/habits.ts` | 304 |
 | `src/services/historyFilter.ts` | 15 |
@@ -463,7 +472,7 @@
 | `src/services/useFileMoves.ts` | 53 |
 | `src/services/useFileOperations.ts` | 320 |
 | `src/services/useFocusTrap.ts` | 76 |
-| `src/services/useGitHistoryPages.ts` | 73 |
+| `src/services/useGitHistoryPages.ts` | 79 |
 | `src/services/useGitRefresh.ts` | 44 |
 | `src/services/useGithubAuth.ts` | 32 |
 | `src/services/useHabits.ts` | 5 |
@@ -471,6 +480,7 @@
 | `src/services/usePanelSizes.ts` | 25 |
 | `src/services/usePanelState.ts` | 23 |
 | `src/services/useResizableWidth.ts` | 94 |
+| `src/services/useRowWindow.ts` | 67 |
 | `src/services/useSaveFile.ts` | 132 |
 | `src/services/useSessionPersistence.ts` | 143 |
 | `src/services/useShellListeners.ts` | 63 |
@@ -489,7 +499,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 1003 |
+| `src/i18n/uiText.ts` | 1004 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -510,6 +520,7 @@
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextExtSandbox.ts` | 111 |
 | `src/i18n/uiTextGitExtras.ts` | 132 |
+| `src/i18n/uiTextGitHist.ts` | 192 |
 | `src/i18n/uiTextGitLines.ts` | 27 |
 | `src/i18n/uiTextGitLocal.ts` | 81 |
 | `src/i18n/uiTextHabits.ts` | 234 |
@@ -561,7 +572,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 1698 |
+| `scripts/e2e-live.cjs` | 1835 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/fake-ssh-server.cjs` | 158 |
@@ -683,12 +694,14 @@
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
 | `scripts/tests/git-compare.test.cjs` | 135 |
+| `scripts/tests/git-history-ui.test.cjs` | 112 |
+| `scripts/tests/git-history.test.cjs` | 189 |
 | `scripts/tests/git-hunks.test.cjs` | 178 |
 | `scripts/tests/git-lines.test.cjs` | 159 |
-| `scripts/tests/git-local-ui.test.cjs` | 66 |
+| `scripts/tests/git-local-ui.test.cjs` | 67 |
 | `scripts/tests/git-numstat.test.cjs` | 68 |
 | `scripts/tests/git-primary.test.cjs` | 151 |
-| `scripts/tests/git-scope.test.cjs` | 69 |
+| `scripts/tests/git-scope.test.cjs` | 70 |
 | `scripts/tests/git-ui-actions.test.cjs` | 77 |
 | `scripts/tests/git-whole.test.cjs` | 106 |
 | `scripts/tests/git.test.cjs` | 192 |
@@ -846,7 +859,7 @@
 | ext | `ext:checkUpdates`, `ext:details`, `ext:install`, `ext:list`, `ext:search`, `ext:uninstall` |
 | extsb | `extsb:approve`, `extsb:canRead`, `extsb:enable`, `extsb:load`, `extsb:metrics`, `extsb:revoke`, `extsb:scan`, `extsb:watch` |
 | fs | `fs:copyItem`, `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:importFiles`, `fs:readChunk`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:statItem`, `fs:statMany`, `fs:unzip`, `fs:writeFile`, `fs:zipItems` |
-| git | `git:amend`, `git:applyHunks`, `git:applyLines`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
+| git | `git:amend`, `git:applyHunks`, `git:applyLines`, `git:bisectMark`, `git:bisectReset`, `git:bisectStart`, `git:bisectState`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:stashRename`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | http | `http:send` |
@@ -1143,6 +1156,7 @@
 | [[explorer-ozellikler]] | `docs/brain/details/explorer-ozellikler.md` | Gezgin özellik listesi ve davranış ayrıntıları |
 | [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |
 | [[git-commit-dugmeleri]] | `docs/brain/details/git-commit-dugmeleri.md` | Commit kutusundaki yapay zekâ düğmesi, akıllı ana düğme ve biçim farkı sayımı ayrıntıları |
+| [[git-gecmis-arama-stash-bisect]] | `docs/brain/details/git-gecmis-arama-stash-bisect.md` | Geçmiş süzgeci/araması, 300+ satır sanallaştırma, iki sürüm farkı, stash yönetimi ve bisect rehberi ayrıntıları |
 | [[git-gecmis-dallar]] | `docs/brain/details/git-gecmis-dallar.md` | Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları |
 | [[mcp-baglayicilar]] | `docs/brain/details/mcp-baglayicilar.md` | Bağlayıcılar (eklentiler) sayfası, katalog, plugin içe aktarma ayrıntıları |
 | [[mcp-gecmis]] | `docs/brain/details/mcp-gecmis.md` | Hızlı kenar çubuğu ile 04.12.2026 boşluk kapatma turları ve dayanıklılık eklemeleri |

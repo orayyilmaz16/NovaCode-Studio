@@ -26,7 +26,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     ok(Pg.mergeCommitPages([c('a'), c('b')], []).length === 2, 'eski sayfa yokken ilk sayfa aynen döner');
     ok(Pg.mergeCommitPages([c('a'), c('b')], [c('c'), c('d')]).map((x) => x.hash).join('') === 'abcd', 'eski sayfa sona eklenir, sıra korunur');
     ok(Pg.mergeCommitPages([c('a'), c('b')], [c('b'), c('c'), c('c')]).map((x) => x.hash).join('') === 'abc', 'yinelenen karmalar atılır (sayfa kaydığında çift satır olmaz)');
-    ok(Pg.HISTORY_PAGE === 100 && Pg.HISTORY_MAX === 2000, 'sayfa boyutu 100, üst sınır 2000');
+    ok(Pg.HISTORY_PAGE === 100 && Pg.HISTORY_MAX === 20000, 'sayfa boyutu 100, bellek üst sınırı 20000');
 
     // ---------- Metinler: yeni sözlük, 8 dil, kilit metni uzak işlemlere daraltıldı ----------
     ok(t('gitLocked').includes('Gönder') && !t('gitLocked').includes('commit'), 'gitLocked yalnız uzak işlemleri söyler (commit/değişiklik değil)');
@@ -40,7 +40,8 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     ok(/remoteLocked/.test(panel) && /glRemoteNeedsAccount/.test(panel), 'oturum yokken uzak eylem ipucu gösterilir');
     ok(/status\.hasRemote === false && auth\.connected/.test(panel), '"GitHub\'a yayınla" yalnız oturumluyken önerilir');
     ok(/useGitHistoryPages/.test(panel) && /glMore/.test(panel), 'geçmişte "Daha fazla yükle" bağlı');
-    ok(/worktree: true/.test(panel) && /glCompareWork/.test(panel), 'dosya geçmişinden "güncel dosyayla karşılaştır" bağlı');
+    const fh = read('src/components/GitFileHistory.tsx');
+    ok(/worktree: true/.test(fh) && /glCompareWork/.test(fh) && /<GitFileHistory/.test(panel), 'dosya geçmişinden "güncel dosyayla karşılaştır" bağlı');
     ok(/useHeadCompareRequest/.test(panel) && /ref: 'HEAD', worktree: true/.test(panel), 'gezgin HEAD karşılaştırma isteği panelde işlenir');
     const tree = read('src/components/FileTree.tsx');
     ok(/glCompareHead/.test(tree) && /onFileHistory\?\.\(item, 'head'\)/.test(tree), 'gezgin sağ tık menüsünde "Git HEAD ile karşılaştır"');
@@ -52,11 +53,11 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     ok(/e\.ctrlKey \|\| e\.metaKey/.test(hunks) && /ArrowDown/.test(hunks) && /Escape/.test(hunks), 'satır seçimi klavyeyle sürülür (Ctrl+Enter, oklar, Esc)');
     ok(/window\.confirm\(t\('glDiscardConfirm'\)/.test(hunks), 'geri al (discard) onay ister');
     const pre = read('electron-preload.cjs');
-    ok(/gitApplyLines: \(repoPath, opts\) => ipcRenderer\.invoke\('git:applyLines'/.test(pre) && /gitLog: \(repoPath, limit, all, skip\)/.test(pre), 'preload: gitApplyLines ve gitLog(skip)');
+    ok(/gitApplyLines: \(repoPath, opts\) => ipcRenderer\.invoke\('git:applyLines'/.test(pre) && /gitLog: \(repoPath, limit, all, skip, opts\)/.test(pre), 'preload: gitApplyLines ve gitLog(skip)');
     const types = read('src/types.ts');
     ok(/gitApplyLines:/.test(types) && /worktree\?: boolean/.test(types) && /skip\?: number/.test(types), 'types: gitApplyLines, worktree, skip');
-    const main = read('electron/git/git.cjs');
-    ok(/Math\.min\(skip, 5000\)/.test(main), 'git:log skip üst sınırlı (5000)');
+    const main = read('electron/git/git-history.cjs');
+    ok(/MAX_SKIP = 20000/.test(main) && /Math\.min\(v, MAX_SKIP\)/.test(main), 'git:log skip üst sınırlı (20000, arayüz bellek sınırıyla aynı)');
     const sec = read('src/services/gitExplain.ts');
     ok(/github-required/.test(sec), 'uzak işlem kilidi hata çevirisi duruyor');
   } finally {

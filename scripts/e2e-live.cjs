@@ -1688,11 +1688,148 @@ async function features() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
+// ---- 24.12.2026: git geçmişi süzgeci/araması, sanallaştırma, iki sürüm farkı, stash yönetimi ve bisect, GERÇEK Electron (E2E_ONLY=git2) ----
+// Geçici yerel depo (GitHub oturumu YOK), güvenilen klasör. Uzak işlem yok; yalnız bu süreçler başlatılır ve kapatılır.
+async function gitHistoryE2E() {
+  console.log('\n== Git geçmişi (süzgeç, arama, sanallaştırma, iki sürüm farkı, stash, bisect) ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-git2-'));
+  const g = (...a) => gitOut(wsDir, ...a);
+  const w = (rel, body) => fs.writeFileSync(path.join(wsDir, rel), body);
+  g('init', '-q', '-b', 'main'); g('config', 'core.autocrlf', 'false');
+  w('bug.txt', 'ok\n'); w('f.txt', 'bir\n'); g('add', '-A'); g('commit', '-q', '-m', 'ilk');
+  w('f.txt', 'iki\n'); g('add', '-A'); g('commit', '-q', '-m', 'f degisti', '--author', 'Bob <bob@example.invalid>');
+  g('tag', 'v1');
+  g('checkout', '-q', '-b', 'ozellik'); w('o.txt', 'o\n'); g('add', '-A'); g('commit', '-q', '-m', 'ozellik commiti'); g('checkout', '-q', 'main');
+  for (let i = 0; i < 420; i++) g('commit', '-q', '--allow-empty', '-m', `bos ${i}`);
+  for (let i = 1; i <= 6; i++) { w('bug.txt', i >= 4 ? 'bad\n' : 'ok\n'); w('n.txt', String(i)); g('add', '-A'); g('commit', '-q', '-m', `adim ${i}`); }
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const app = await launch([wsDir], { 'ai-trust.json': JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} }) });
+  const ipc = (fn, ...args) => app.call(`function (name, ...a) { return window.electronAPI[name](...a); }`, fn, ...args);
+  const bodyHas = (re) => app.ev(`${re}.test(document.body.innerText)`);
+  const setInput = (label, value) => app.call(`function (l, v) { const e = document.querySelector('input[aria-label="' + l + '"]'); if (!e) return false; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); return true; }`, label, value);
+  const setSel = (label, pick) => app.call(`function (l, p) { const s = document.querySelector('select[aria-label="' + l + '"]') || [...document.querySelectorAll('label')].map((x) => x.querySelector('select')).find((x) => x && x.parentElement.innerText.includes(l)); if (!s) return false; const o = [...s.options].find((x) => x.value === p || x.text.includes(p)); if (!o) return false; Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, o.value); s.dispatchEvent(new Event('change', { bubbles: true })); return true; }`, label, pick);
+  const jsClick = (sel, txt) => app.call(`function (s, t) { const e = [...document.querySelectorAll(s)].find((x) => !t || (x.innerText || x.getAttribute('aria-label') || '').includes(t)); if (!e) return false; e.click(); return true; }`, sel, txt || '');
+  const items = () => app.ev(`document.querySelectorAll('[role=list][aria-label="Commit listesi"] [role=listitem]').length`);
+  try {
+    await sleep(4000);
+    ok(await app.click(path.basename(wsDir)), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    ok(await app.click('Kaynak Denetimi'), 'Kaynak Denetimi açıldı'); await sleep(2000);
+
+    // --- IPC (gerçek preload → ana süreç) ---
+    const q = await ipc('gitLog', wsDir, 50, true, 0, { query: 'ozellik commiti' });
+    ok(q.success && q.commits.length === 1 && q.search === true, 'gitLog arama (preload → ana süreç)', JSON.stringify(q).slice(0, 160));
+    const rf = await ipc('gitLog', wsDir, 50, false, 0, { ref: 'v1' });
+    ok(rf.success && rf.commits.length === 2, 'gitLog ref=etiket');
+    ok((await ipc('gitLog', wsDir, 50, false, 0, { ref: '--output=x' })).stderr === 'invalid-ref', 'gitLog geçersiz ref reddedilir');
+    const h1 = g('rev-parse', 'v1~1').trim(), h2 = g('rev-parse', 'v1').trim();
+    const pair = await ipc('gitDiffFile', wsDir, { path: 'f.txt', ref: h1, ref2: h2 });
+    ok(pair.success && pair.original === 'bir\n' && pair.modified === 'iki\n', 'gitDiffFile iki sürüm (ref ↔ ref2)');
+
+    // --- Geçmiş: arama, süzgeç, sanallaştırma ---
+    await app.ev(`[...document.querySelectorAll('button[aria-expanded]')].find((b) => /Geçmiş/i.test(b.innerText) && b.getAttribute('aria-expanded') === 'false')?.click(); true`); await sleep(1200);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('input[aria-label="Commit ara"]')`), 8000), 'arama kutusu görünür');
+    ok(await waitFor(async () => (await items()) > 0, 8000), 'geçmiş listesi çizildi', String(await items()));
+    ok(await setInput('Commit ara', 'ozellik commiti'), 'arama metni yazıldı');
+    ok(await waitFor(async () => (await items()) === 1 && /1 sonuç/.test(await app.ev(`document.body.innerText`)), 8000), 'arama: tek sonuç ve "1 sonuç" duyurusu', String(await items()));
+    ok(await app.ev(`document.querySelectorAll('[role=list][aria-label="Commit listesi"] svg[shape-rendering] path').length === 0`), 'arama sonucu düz listedir (şerit çizilmez)');
+    ok(await setInput('Commit ara', 'bob'), 'yazar araması yazıldı');
+    ok(await waitFor(async () => (await items()) === 1 && /f degisti/.test(await app.ev(`document.body.innerText`)), 8000), 'yazara göre bulundu');
+    ok(await setInput('Commit ara', 'zzzyok'), 'eşleşmeyen arama');
+    ok(await waitFor(() => bodyHas(/Eşleşen commit yok/), 8000), '"Eşleşen commit yok" bildirimi');
+    ok(await jsClick('button', 'Aramayı temizle') || await jsClick('button[aria-label="Aramayı temizle"]'), 'arama temizlendi');
+    ok(await waitFor(async () => (await items()) > 5, 8000), 'liste geri geldi', await app.ev(`(() => { const i = document.body.innerText; return i.slice(-700) + ' ITEMS=' + document.querySelectorAll('[role=listitem]').length + ' LISTS=' + document.querySelectorAll('[role=list]').length; })()`));
+    ok(await setSel('Dal veya etiket süzgeci', 'ozellik'), 'dal süzgeci seçildi');
+    ok(await waitFor(async () => /ozellik commiti/.test(await app.ev(`document.body.innerText`)) && (await items()) >= 3, 8000), 'süzgeç: ozellik dalı geçmişi');
+    ok(await setSel('Dal veya etiket süzgeci', 'Varsayılan'), 'süzgeç kaldırıldı');
+    ok(await waitFor(async () => /adim 6/.test(await app.ev(`document.body.innerText`)), 8000), 'varsayılan görünüm döndü (en yeni commit)');
+    // 150 ilk sayfa; iki kez "Daha fazla yükle" → 350 > 300: sanallaştırma devreye girer
+    for (let i = 0; i < 2; i++) {
+      const more = await rectOf(app, `() => [...document.querySelectorAll('button')].find((x) => /Daha fazla yükle/.test(x.innerText))`);
+      if (!more) break;
+      await app.ev(`[...document.querySelectorAll('button')].find((x) => /Daha fazla yükle/.test(x.innerText)).scrollIntoView({ block: 'center' })`); await sleep(500);
+      await jsClick('button', 'Daha fazla yükle'); await sleep(1500);
+    }
+    const virt = await app.ev(`(() => { const l = document.querySelector('[role=list][aria-label="Commit listesi"]'); const it = l ? l.querySelectorAll('[role=listitem]') : []; return { n: it.length, size: it[0] && it[0].getAttribute('aria-setsize') }; })()`);
+    ok(Number(virt.size) >= 300 && virt.n > 0 && virt.n < 120, `sanallaştırma: ${virt.size} commit'ten yalnız ${virt.n} satır çizildi`, JSON.stringify(virt));
+    // sona kaydır: son satırlar çizilir, ilk satırlar DOM'dan kalkar
+    await app.ev(`(() => { const l = document.querySelector('[role=list][aria-label="Commit listesi"]'); let p = l.parentElement; while (p && !/auto|scroll/.test(getComputedStyle(p).overflowY)) p = p.parentElement; (p || document.scrollingElement).scrollTop = 1e9; return true; })()`);
+    await sleep(900);
+    const tail = await app.ev(`(() => { const l = document.querySelector('[role=list][aria-label="Commit listesi"]'); const it = [...l.querySelectorAll('[role=listitem]')]; return { n: it.length, first: it[0] && it[0].getAttribute('aria-posinset'), last: it[it.length - 1] && it[it.length - 1].getAttribute('aria-posinset') }; })()`);
+    ok(Number(tail.first) > 100 && tail.n < 120, 'sona kaydırınca pencere kaydı (üstteki satırlar DOM\'dan çıktı)', JSON.stringify(tail));
+    ok(g('status', '--porcelain').trim() === '', 'geçmiş gezintisi depoyu değiştirmedi');
+
+    // --- Dosya geçmişinde iki sürüm karşılaştırma ---
+    const fl = await ipc('gitFileLog', wsDir, 'f.txt', 30);
+    ok(fl.success && fl.commits.length === 2, 'gitFileLog f.txt: 2 sürüm');
+    ok(await app.click('Gezgin'), 'Gezgin açıldı'); await sleep(900);
+    const tp = await app.call(`function () { const e = [...document.querySelectorAll('[role=treeitem]')].find((x) => (x.innerText || '').trim().split('\\n')[0] === 'f.txt'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + Math.min(r.width / 2, 60)), y: Math.round(r.y + r.height / 2) }; }`);
+    ok(!!tp, 'gezginde f.txt bulundu');
+    if (tp) await rightClick(app, tp.x, tp.y);
+    ok(await waitFor(() => jsClick('[role=menuitem]', 'Dosya geçmişini göster'), 4000), 'sağ tık: Dosya geçmişini göster');
+    await sleep(1500); // dosya geçmişi isteği Git panelini kendisi açar; kapalıysa aç (açıkken tıklamak daraltırdı)
+    if (!(await app.ev(`!!document.querySelector('input[aria-label="Commit ara"]')`))) { await app.click('Kaynak Denetimi'); await sleep(1500); }
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('input[type=checkbox][aria-label*="karşılaştırmaya seç"]').length === 2`), 8000), 'dosya geçmişinde iki sürüm onay kutusu görünür', await app.ev(`document.body.innerText.slice(0, 900)`));
+    ok(await app.ev(`document.querySelector('button[disabled]') !== null && [...document.querySelectorAll('button')].some((b) => b.disabled && /Seçili iki sürümü karşılaştır/.test(b.innerText))`), 'iki sürüm seçilmeden karşılaştır düğmesi pasif');
+    await app.ev(`document.querySelectorAll('input[type=checkbox][aria-label*="karşılaştırmaya seç"]').forEach((c) => c.click()); true`); await sleep(500);
+    ok(await bodyHas(/2\/2 sürüm seçildi/), '"2/2 sürüm seçildi" duyurusu');
+    ok(await jsClick('button', 'Seçili iki sürümü karşılaştır'), 'iki sürüm karşılaştır tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('.monaco-diff-editor') && [...document.querySelectorAll('.nova-tab[role=tab]')].some((t) => /↔/.test(t.innerText))`), 8000), 'iki sürüm fark sekmesi açıldı (sol ↔ sağ)');
+
+    // --- Stash (arayüz) ---
+    w('f.txt', 'kirli\n'); w('u.txt', 'izlenmeyen\n'); await sleep(1500);
+    await app.ev(`[...document.querySelectorAll('button[aria-expanded]')].find((b) => /Raf|Stash/i.test(b.innerText) && b.getAttribute('aria-expanded') === 'false')?.click(); true`); await sleep(800);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('input[aria-label="Stash iletisi (isteğe bağlı)"]')`), 8000), 'stash oluşturma formu görünür');
+    ok(await setInput('Stash iletisi (isteğe bağlı)', 'deneme rafi'), 'stash iletisi yazıldı');
+    ok(await jsClick('button[type=submit]', 'Stash oluştur'), 'Stash oluştur tıklandı');
+    ok(await waitFor(() => app.ev(`${'/deneme rafi/'}.test(document.body.innerText)`), 8000), 'stash listede görünür');
+    ok(g('stash', 'list').includes('deneme rafi') && g('status', '--porcelain').trim() === '', 'gerçek depoda stash var ve çalışma ağacı temizlendi (izlenmeyen dosya dahil)');
+    ok(!fs.existsSync(path.join(wsDir, 'u.txt')), 'izlenmeyen dosya stash\'e alındı');
+    ok(await waitFor(() => jsClick('button[aria-label^="Yeniden adlandır:"]:not([disabled])'), 8000), 'yeniden adlandır açıldı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('input[aria-label="Stash için yeni ad"]')`), 4000), 'ad alanı göründü', await app.ev(`(() => { const b = document.querySelector('button[aria-label^="Yeniden adlandır:"]'); const sec = b && b.closest('.py-1'); return b ? (sec ? sec.innerText.slice(0, 300) : 'no-sec') + ' | inputs=' + [...document.querySelectorAll('input')].map((i) => i.getAttribute('aria-label')).join(',') : 'no-button'; })()`));
+    ok(await setInput('Stash için yeni ad', 'yeni raf adi'), 'yeni ad yazıldı');
+    ok(await app.ev(`(() => { const f = document.querySelector('input[aria-label="Stash için yeni ad"]')?.closest('form'); const b = f && f.querySelector('button[type=submit]'); if (!b) return false; b.click(); return true; })()`), 'kaydet');
+    ok(await waitFor(async () => /yeni raf adi/.test(g('stash', 'list')) && !/deneme rafi/.test(g('stash', 'list')), 8000), 'stash yeniden adlandırıldı (gerçek depo)', g('stash', 'list'));
+    // Silme: uygulama içi onay penceresi (window.confirm yok); vazgeç = silinmez
+    ok(await waitFor(() => jsClick('button[aria-label^="Sil:"]:not([disabled])'), 8000), 'sil tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=alertdialog]')`), 4000), 'uygulama içi onay penceresi açıldı');
+    await jsClick('[role=alertdialog] button', 'Vazgeç'); await sleep(600);
+    ok(/yeni raf adi/.test(g('stash', 'list')), 'vazgeç: stash silinmedi');
+    await waitFor(() => jsClick('button[aria-label^="Sil:"]:not([disabled])'), 8000); await sleep(600);
+    await jsClick('[role=alertdialog] button', 'Sil'); await sleep(1500);
+    ok(g('stash', 'list').trim() === '', 'onayla: stash silindi');
+
+    // --- Bisect (arayüz) ---
+    await app.ev(`[...document.querySelectorAll('button[aria-expanded]')].find((b) => /Hata avı/i.test(b.innerText) && b.getAttribute('aria-expanded') === 'false')?.click(); true`); await sleep(900);
+    ok(await bodyHas(/Hata avı/), 'bisect bölümü görünür');
+    ok(await setSel('Kötü commit (hata var)', 'Geçerli sürüm'), 'kötü commit: HEAD');
+    ok(await setSel('İyi commit (hata yok)', 'adim 1'), 'iyi commit: adim 1');
+    ok(await jsClick('button', 'Aramayı başlat'), 'Aramayı başlat tıklandı');
+    ok(await waitFor(() => bodyHas(/Şimdi denenecek sürüm/), 10000), 'bisect başladı, denenecek sürüm gösterildi');
+    ok(g('rev-parse', '--abbrev-ref', 'HEAD').trim() === 'HEAD', 'çalışma ağacı ayrık HEAD\'e geçti (gerçek depo)');
+    let found = false;
+    for (let i = 0; i < 14 && !found; i++) {
+      const isBad = fs.readFileSync(path.join(wsDir, 'bug.txt'), 'utf8').startsWith('bad');
+      if (!(await jsClick('button', isBad ? 'Kötü (hata var)' : 'İyi (hata yok)'))) break;
+      found = await waitFor(() => bodyHas(/İlk kötü commit bulundu: [0-9a-f]+ adim 4/), 4000);
+    }
+    ok(found, 'bisect ilk kötü commit\'i buldu: "adim 4"', (await app.ev(`document.body.innerText.slice(-300)`)));
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('button')].some((b) => !b.disabled && /Bitir ve ilk dala dön/.test(b.innerText))`), 8000) && await jsClick('button', 'Bitir ve ilk dala dön'), 'bitir tıklandı'); await sleep(800);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=alertdialog]')`), 4000), 'sıfırlama onayı uygulama içi', await app.ev(`document.body.innerText.slice(-400)`));
+    await jsClick('[role=alertdialog] button', 'Bitir'); await sleep(2000);
+    ok(g('rev-parse', '--abbrev-ref', 'HEAD').trim() === 'main', 'bisect sıfırlandı: main dalına dönüldü');
+    // kirli ağaçta başlatma reddi (IPC)
+    w('f.txt', 'yine kirli\n');
+    const refused = await ipc('gitBisectStart', wsDir, 'HEAD', g('rev-parse', 'HEAD~3').trim());
+    ok(!refused.success && refused.stderr === 'dirty-tree', 'kirli çalışma ağacında bisect reddedilir');
+    g('checkout', '--', 'f.txt');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
-  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); }
+  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features' | 'git2': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'git2') await gitHistoryE2E(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

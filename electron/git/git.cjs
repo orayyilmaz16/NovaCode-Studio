@@ -358,33 +358,6 @@ function register({ runGit, github, isValidPath }) {
   }));
 
   // ---- Geçmiş ----
-  ipcMain.handle('git:log', guard(async (repoPath, limit, all, skip) => {
-    const n = Math.max(1, Math.min(200, Number.isInteger(limit) ? limit : 30));
-    const sk = Number.isInteger(skip) && skip > 0 ? Math.min(skip, 5000) : 0; // sayfalama ("Daha fazla yükle"): salt okunur
-    // Kayıt başlangıcı: U+001E; --shortstat satırı kaydın sonuna eklenir (eklenen/silinen satır sayısı).
-    // all: tüm dallar (graf görünümü için topolojik sıra); %p: üst commit'ler (kısa karma, boşlukla ayrık).
-    const res = await runGit(['log', '-n', String(n), ...(sk ? ['--skip=' + sk] : []), ...(all === true ? ['--all', '--topo-order'] : []), '--shortstat', '--pretty=format:%x1e%h%x1f%an%x1f%ar%x1f%s%x1f%D%x1f%at%x1f%p'], repoPath);
-    if (!res.success) return { success: true, commits: [] }; // henüz commit yok
-    return {
-      success: true,
-      commits: res.stdout.split('\x1e').filter((r) => r.trim()).map((rec) => {
-        const [head, ...rest] = rec.split('\n');
-        const [hash, author, when, subject, decor, at, par] = head.split('\x1f');
-        const refs = (decor || '').split(',').map((x) => x.trim().replace(/^HEAD -> /, '').replace(/^tag: /, '')).filter((x) => x && x !== 'HEAD');
-        const stat = rest.join(' ');
-        const num = (re) => { const m = re.exec(stat); return m ? Number(m[1]) : 0; };
-        return {
-          hash, author, when, subject, refs,
-          parents: (par || '').split(' ').filter(Boolean),
-          ts: Number(at) * 1000 || undefined,
-          files: num(/(\d+) files? changed/),
-          added: num(/(\d+) insertions?\(\+\)/),
-          deleted: num(/(\d+) deletions?\(-\)/)
-        };
-      })
-    };
-  }));
-
   // ---- Satır blame (durum çubuğu): yalnız tek satır, salt okunur; yol depo içinde olmalı, satır numarası tamsayı ----
   // Çıktı porcelain: "<hash> <orig> <final> [n]" ardından author / author-time / summary. Sahnelenmemiş satır: hash tamamen sıfır.
   ipcMain.handle('git:blameLine', guard(async (repoPath, relPath, line) => {
@@ -414,6 +387,10 @@ function register({ runGit, github, isValidPath }) {
     (await runGit(['check-ref-format', `refs/tags/${name}`], repoPath)).success;
   const stashRef = (i) => (Number.isInteger(i) && i >= 0 && i < 1000 ? `stash@{${i}}` : null);
   const bad = (code) => ({ success: false, stdout: '', stderr: code });
+  // Süzgeç (`opts.ref`: dal/etiket) ve arama (`opts.query`: mesaj/yazar/karma) git-history.cjs içinde doğrulanır; yoksa düz log.
+  const history = require('./git-history.cjs').createHistory({ runGit, refOk, bad });
+  ipcMain.handle('git:log', guard((repoPath, limit, all, skip, opts) => history.log(repoPath, limit, all, skip, opts)));
+  require('./git-history.cjs').registerLocal({ ipcMain, guard, runGit, refOk, bad, stashRef });
 
   // ---- Fark: bir dosyanın iki sürümü (arayüz Monaco DiffEditor'da gösterir) ----
   // staged: HEAD ↔ index · unstaged: index ↔ çalışma ağacı · commit: üst ↔ commit. Metin dışı/çok büyük dosya içerik taşımaz.
@@ -463,9 +440,16 @@ function register({ runGit, github, isValidPath }) {
         if (!SHA_RE.test(mbHash)) return bad('no-merge-base');
         original = (await show(`${mbHash}:${base}`)) ?? '';
         modified = (await show(`${o.ref}:${rel[0]}`)) ?? '';
+      } else if (o.ref2 !== undefined) {
+        // İki rastgele sürüm: ref (sol) ↔ ref2 (sağ); ikisi de doğrulanır (dosya geçmişinde iki satır seçilince)
+        if (!(typeof o.ref2 === 'string' && (SHA_RE.test(o.ref2) || (await refOk(repoPath, o.ref2))))) return bad('invalid-ref');
+        original = (await show(`${o.ref}:${base}`)) ?? '';
+        modified = (await show(`${o.ref2}:${rel[0]}`)) ?? '';
       } else {
         original = (await show(`${o.ref}^:${base}`)) ?? '';
         modified = (await show(`${o.ref}:${rel[0]}`)) ?? '';
+        // Stash'te izlenmeyen dosyalar üçüncü üst commit'te durur (git stash --include-untracked)
+        if (modified === '' && /^stash@\{\d{1,3}\}$/.test(o.ref)) modified = (await show(`${o.ref}^3:${rel[0]}`)) ?? '';
       }
     } else if (o.staged) {
       original = (await show(`HEAD:${base}`)) ?? '';
