@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-185334-openapi-onizleme-d412|feat · OpenAPI önizleme]] → [[preview]] · [[http-client]]
 - [[20261224-180930-proje-hafiza-dosyasi-afd4|feat · Proje hafıza dosyası]] → [[qa-agile]]
 - [[20261224-180108-eklenti-saglik-ozeti-f4ca|improve · Eklenti durumu]] → [[extensions]]
 - [[20261224-175927-test-duyurulari-634f|improve · Test sonucu duyurusu]] → [[docs/brain/actions/shortcuts|shortcuts]] · [[testing]]

@@ -2215,6 +2215,7 @@ async function viewers() {
   const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-vw-'));
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-vwout-'));
   const w = (rel, body) => { const f = path.join(wsDir, rel); fs.writeFileSync(f, body); return f; };
+  const foa = w('openapi.yaml', 'openapi: 3.0.0\ninfo: { title: Deneme API, version: "2.0" }\nservers: [{ url: "http://localhost:8080" }]\npaths:\n  /uyeler/{id}:\n    get:\n      tags: [uye]\n      summary: Uyeyi getir\n      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]\n  /uyeler:\n    post:\n      tags: [uye]\n      summary: Uye ekle\n      requestBody: { content: { application/json: { schema: { type: object, properties: { ad: { type: string } } } } } }\n');
   const fcsv = w('veri.csv', 'ad,not\nayse,"=SUM(1)"\nbob,+cmd\ncan,-5\nayşe nur,@x\n');
   const parts = ['{"kayitlar":['];
   for (let i = 0; i < 40000; i++) parts.push((i ? ',' : '') + `{"id":${i},"ad":"kayıt ${i} ${'x'.repeat(100)}","alt":{"a":[1,2]}}`);
@@ -2271,6 +2272,22 @@ async function viewers() {
     const c2 = fs.existsSync(out2 + '.csv') ? fs.readFileSync(out2 + '.csv', 'utf8') : '';
     ok(c2 === "\uFEFFad,not\r\nbob,'+cmd\r\n", 'görünen satırlar: yalnız süzülen satır', JSON.stringify(c2));
     ok(fs.readFileSync(fcsv, 'utf8').startsWith('ad,not\nayse'), 'kaynak CSV dosyası değişmedi');
+
+    // 1b) OpenAPI önizleme: YAML ayrıştırma, işlem listesi, süzme, .http kopyalama (ağ isteği yok)
+    await openPath(app, foa); await sleep(1500);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('.monaco-editor')`), 10000), 'openapi.yaml metin düzenleyicide açıldı');
+    ok(await clickViewerBtn(app), 'görüntüleyici düğmesi tıklandı (OpenAPI)');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[data-openapi-view]')`), 8000), 'OpenAPI önizlemesi göründü');
+    ok(await app.ev(`(() => { const t = document.querySelector('[data-openapi-view]').innerText; return /Deneme API/.test(t) && /2 işlem/.test(t) && t.includes('/uyeler/{id}'); })()`), 'başlık, işlem sayısı ve yollar listelendi');
+    ok(await clickSel(app, 'button[aria-label=".http olarak kopyala: GET /uyeler/{id}"]'), 'tek işlem .http kopyala tıklandı'); await sleep(600);
+    const http1 = await readClip();
+    ok(/^### GET \/uyeler\/\{id\} — Uyeyi getir/.test(http1) && /GET \{\{baseUrl\}\}\/uyeler\/0/.test(http1), 'panodaki .http: GET isteği ve örnek yol parametresi', http1);
+    await app.ev(`(() => { const i = document.querySelector('input[aria-label="İşlem ara (yol, özet, etiket)"]'); i.focus(); return true; })()`);
+    await app.send('Input.insertText', { text: 'ekle' }); await sleep(600);
+    ok(await app.ev(`document.querySelectorAll('[data-openapi-view] li').length === 1`), 'süzme: yalnız "Uye ekle" kaldı');
+    ok(await clickSel(app, 'button[aria-label="Görünenlerin hepsini .http kopyala"]'), 'toplu kopyala tıklandı'); await sleep(600);
+    const http2 = await readClip();
+    ok(/^@baseUrl = http:\/\/localhost:8080$/m.test(http2) && /^POST \{\{baseUrl\}\}\/uyeler$/m.test(http2) && /"ad": "string"/.test(http2) && !/GET /.test(http2), 'toplu .http: @baseUrl + gövdeli POST, süzülmeyen yok', http2);
 
     // 2) Büyük JSON (≥5 MB): akışlı görüntüleyici, tembel sayfa, değer/yol kopyalama
     await openPath(app, fjson); await sleep(2500);
