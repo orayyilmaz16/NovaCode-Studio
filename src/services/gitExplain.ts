@@ -1,6 +1,7 @@
 import type { GitResult } from '../types';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
+import '../i18n/uiTextGitConflict';
 
 /** Git/GitHub hata kodlarını kullanıcı diline çevirir; bilinmeyenlerde git'in kendi mesajı gösterilir. */
 export function explainGit(res: Pick<GitResult, 'stderr'>): string {
@@ -16,6 +17,8 @@ export function explainGit(res: Pick<GitResult, 'stderr'>): string {
   if (e === 'no-remote') return t('gitNoRemote');
   if (e === 'dirty') return t('scmGitDirty');
   if (e === 'conflict') return t('scmGitConflictAborted');
+  if (e === 'conflict-open') return t('gcfConflictOpen');
+  if (e === 'markers-left') return t('gcfMarkersStage');
   if (e === 'empty') return t('scmGitEmptyPick');
   if (e === 'merge-commit') return t('scmGitMergeCommit');
   if (e === 'operation-in-progress') return t('scmGitOpInProgress');

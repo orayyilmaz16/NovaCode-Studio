@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261224-090305-git-cakisma-satir-secimi-a94d|24.12.2026 · git-cakisma-satir-secimi]] → [[git-github]]
 - [[20261224-062235-a11y-audit-e2e-44b3|24.12.2026 · a11y-audit-e2e]] → [[qa-automation]]
 - [[20261224-061709-terminal-dorduncu-tur-4873|24.12.2026 · terminal-dorduncu-tur]] → [[terminal]]
 - [[20261224-060916-urun-bakim-sorun-bildir-56f7|24.12.2026 · urun-bakim-sorun-bildir]] → [[updates]]
@@ -40,14 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261223-161749-beta-yml-kopya-2791|23.12.2026 · beta-yml-kopya]] → [[updates]]
 - [[20261223-160130-vault-beta-notlari-100b|23.12.2026 · vault-beta-notlari]] → [[versioning]]
 - [[20261223-155420-beta-workflow-yaml-1b3a|23.12.2026 · beta-workflow-yaml]] → [[versioning]]
-- [[20261223-151604-i18n-dil-parcalama-4ec7|23.12.2026 · i18n-dil-parcalama]] → [[i18n]]
-- [[20261223-150949-eklenti-sandbox-d5ae|23.12.2026 · eklenti-sandbox]] → [[extensions]]
-- [[20261223-150835-beta-kanali-279f|23.12.2026 · beta-kanali]] → [[versioning]]
-- [[20261223-145608-olcum-notlari-8a1b|23.12.2026 · olcum-notlari]] → [[performance]]
-- [[20261223-144929-gezgin-gorev-menusu-1062|23.12.2026 · gezgin-gorev-menusu]] → [[search-palette]]
-- [[20261223-144305-gezgin-sanallastirma-f923|23.12.2026 · gezgin-sanallastirma]] → [[performance]]
-- [[20261223-143556-kasa-baglanti-bolme-c979|23.12.2026 · kasa-baglanti-bolme]] → [[obsidian]]
-- [[20261223-112650-gezgin-buyuk-klasor-1c8e|23.12.2026 · gezgin-buyuk-klasor]] → [[performance]]
 - [[20261222-155926-panel-eylemleri-kancasi-2820|22.12.2026 · panel-eylemleri-kancasi]] → [[performance]]
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]

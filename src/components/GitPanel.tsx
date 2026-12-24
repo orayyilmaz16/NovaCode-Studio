@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GitHistory } from './GitHistory';
 import { GitCompare } from './GitCompare';
 import { CommitTemplateButton } from './CommitTemplateButton';
@@ -9,6 +9,8 @@ import { GitPrimaryButton } from './GitPrimaryButton';
 import { isPrimaryBusy, primaryAction } from '../services/gitPrimaryAction';
 import { aiErrorKey } from '../services/aiCommitButton';
 import { ResizableBody } from './ResizableBody';
+import { useConfirm } from './ConfirmDialog';
+const ConflictResolver = lazy(() => import('./ConflictResolver').then((m) => ({ default: m.ConflictResolver })));
 import {
   GitBranch,
   GitCommit,
@@ -42,6 +44,7 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 import '../i18n/uiTextGitExtras';
 import '../i18n/uiTextGitLocal';
+import '../i18n/uiTextGitConflict';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { useSettingValue } from '../services/SettingsContext';
 import { explainGit, splitPath } from '../services/gitExplain';
@@ -237,6 +240,8 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const [stashes, setStashes] = useState<GitStash[]>([]);
   // Stash önizlemesi: satıra tıklayınca stash'in dokunduğu dosyalar (salt okunur) listelenir
   const [openStash, setOpenStash] = useState<number | null>(null);
+  const { confirm, dialog } = useConfirm(); // tarayıcı onayı yerine ortak onay penceresi
+  const [resolverOpen, setResolverOpen] = useState(false); // çakışma çözücü
   const [stashFiles, setStashFiles] = useState<Record<number, Array<{ status: string; path: string }>>>({});
   // Dosya geçmişi: gezgin menüsünden gelen istek (göreli yol) → o dosyayı değiştiren commit'ler
   const histReq = useFileHistoryRequest();
@@ -462,7 +467,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       ok = await run('commit', () => api.gitCommit(repo, message), t('gitCommitDone'));
     } else {
       // Sahne boş: tüm değişiklikler sahnelenip commit edilir (onaylı; gizli dosyalar ana süreçte hariç tutulur)
-      if (!window.confirm(t('scmCommitAllConfirm').replace('{n}', String(unstaged.length)))) return;
+      if (!(await confirm(t('scmCommitAllConfirm').replace('{n}', String(unstaged.length))))) return;
       let skipped = 0;
       ok = await run('commit', async () => {
         const r = await api.gitCommitAll(repo, message);
@@ -483,7 +488,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     if (!ai?.commitMessage) return;
     if (aiBusyRef.current) { void ai.commitMessageCancel?.(); return; }
     if (staged.length === 0 && unstaged.length === 0) { say('err', t('scmAiNoChanges')); return; }
-    if (message.trim() && !window.confirm(t('scmAiOverwrite'))) return;
+    if (message.trim() && !(await confirm(t('scmAiOverwrite')))) return;
     const forRepo = repo;
     aiBusyRef.current = true;
     setAiBusy(true);
@@ -507,17 +512,17 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   };
 
   const doAmend = async () => {
-    if (!window.confirm(t('scmAmendConfirm'))) return;
+    if (!(await confirm(t('scmAmendConfirm'), { danger: true }))) return;
     if (await run('commit', () => api.gitAmend(repo, message), t('gitCommitDone'))) setMessage('');
   };
 
   const doUndoCommit = async () => {
-    if (!window.confirm(t('scmUndoConfirm'))) return;
+    if (!(await confirm(t('scmUndoConfirm'), { danger: true }))) return;
     await run('undo', () => api.gitUndoCommit(repo));
   };
 
   const doDiscard = async (list: GitFile[], all = false) => {
-    if (!window.confirm(all ? t('scmDiscardAllConfirm') : t('gitDiscardConfirm'))) return;
+    if (!(await confirm(all ? t('scmDiscardAllConfirm') : t('gitDiscardConfirm'), { danger: true }))) return;
     await run('discard', () => api.gitDiscard(repo, list.map((f) => ({ path: f.path, untracked: f.untracked }))));
   };
 
@@ -532,12 +537,12 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     if (!name) return;
     if (await run('tag', () => api.gitCreateTag(repo, name, ask.msg), t('gitDone'))) {
       setAsk(null);
-      if (hasRemote && window.confirm(t('scmTagPushAsk'))) await run('pushtag', () => api.gitPushTag(repo, name), t('gitDone'));
+      if (hasRemote && (await confirm(t('scmTagPushAsk')))) await run('pushtag', () => api.gitPushTag(repo, name), t('gitDone'));
     }
   };
 
   const doMergeAbort = async () => {
-    if (!window.confirm(t('scmMergeAbortConfirm'))) return;
+    if (!(await confirm(t('scmMergeAbortConfirm'), { danger: true }))) return;
     await run('merge', () => api.gitMergeAbort(repo));
   };
 
@@ -637,8 +642,16 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     const confirmText = kind === 'revert'
       ? t('scmRevertConfirm').replace('{s}', c.subject)
       : t('scmCherryConfirm').replace('{s}', c.subject).replace('{b}', status.branch || '');
-    if (!window.confirm(confirmText)) return;
-    await run(kind === 'revert' ? 'revert' : 'cherry', () => (kind === 'revert' ? api.gitRevert(repo, c.hash) : api.gitCherryPick(repo, c.hash)), t(kind === 'revert' ? 'scmRevertDone' : 'scmCherryDone'));
+    if (!(await confirm(confirmText))) return;
+    // Çakışmada işlem açık bırakılır ('conflict-open'): çakışma çözücü açılır, orada çözülüp sürdürülür ya da iptal edilir
+    let conflictOpen = false;
+    const call = async () => {
+      const r = await (kind === 'revert' ? api.gitRevert(repo, c.hash, { keepConflicts: true }) : api.gitCherryPick(repo, c.hash, { keepConflicts: true }));
+      if (r.stderr === 'conflict-open') conflictOpen = true;
+      return r;
+    };
+    await run(kind === 'revert' ? 'revert' : 'cherry', call, t(kind === 'revert' ? 'scmRevertDone' : 'scmCherryDone'));
+    if (conflictOpen) setResolverOpen(true);
   };
   const isBusy = !!busy;
   const tog = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }));
@@ -926,6 +939,9 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             </button>
           }
         >
+          <button type="button" className="btn-ghost w-full justify-center mb-1" title={t('gcfOpenTip')} disabled={isBusy} onClick={() => setResolverOpen(true)}>
+            <GitMerge size={13} aria-hidden />{t('gcfOpen')}
+          </button>
           {conflicts.map((f) => (
             <FileRow key={`c-${f.path}`} f={f} side="conflict" {...rowProps} />
           ))}
@@ -1007,7 +1023,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
                   title={t('scmStashDrop')}
                   aria-label={t('scmStashDrop')}
                   disabled={isBusy}
-                  onClick={() => window.confirm(t('scmStashDropConfirm')) && void run('stash', () => api.gitStashDrop(repo, s.index))}
+                  onClick={() => void confirm(t('scmStashDropConfirm'), { danger: true }).then((yes) => yes && run('stash', () => api.gitStashDrop(repo, s.index)))}
                 >
                   <X size={12} />
                 </button>
@@ -1225,6 +1241,12 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       </div>
 
       {menu && <PopupMenu x={menu.x} y={menu.y} items={menu.kind === 'more' ? moreItems : commitItems} onClose={() => setMenu(null)} />}
+      {resolverOpen && (
+        <Suspense fallback={null}>
+          <ConflictResolver repo={repo} onClose={() => setResolverOpen(false)} onChanged={() => refreshRef.current()} onOpenFile={(rel) => onOpenFile(absOf(rel))} />
+        </Suspense>
+      )}
+      {dialog}
     </div>
   );
 };

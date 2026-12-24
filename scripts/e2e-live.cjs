@@ -1515,6 +1515,118 @@ async function gitLocal() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
+// ---- 24.12.2026: çakışma çözücü + fark editörü kenar çubuğu satır seçimi, GERÇEK Electron ve gerçek yerel depo (E2E_ONLY=git3) ----
+// İki dalda çakışma üretilir (metin 2 blok, metin 1 blok, ikili); çözücüde blok seçimi, tümü onlarınki, dosya onlarınki, tümünü geri al, sürdür; sonra kenar çubuğu onay kutuları (fare + Boşluk) ile satır sahneleme.
+async function gitConflicts() {
+  console.log('\n== Çakışma çözücü ve fark editörü kenar çubuğu seçimi (gerçek depo) ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-git3-'));
+  const w = (rel, body) => { const f = path.join(wsDir, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, body); return f; };
+  const g = (...a) => gitOut(wsDir, ...a);
+  const gTry = (...a) => { try { return g(...a); } catch (e) { return String(e.stdout || '') + String(e.stderr || ''); } };
+  const lines = (n, pre = 'l') => Array.from({ length: n }, (_, i) => `${pre}${i + 1}`);
+  const baseC = lines(9).join('\n') + '\n';
+  w('a.txt', lines(12).join('\n') + '\n'); w('c.txt', baseC); w('d.txt', 'bir\niki\nuc\n'); fs.writeFileSync(path.join(wsDir, 'bin.dat'), Buffer.from([0, 1, 2, 3]));
+  g('init', '-q', '-b', 'main'); g('config', 'core.autocrlf', 'false'); g('add', '-A'); g('commit', '-q', '-m', 'ilk');
+  g('checkout', '-q', '-b', 'ozellik'); w('c.txt', baseC.replace('l2', 'OZ2').replace('l8', 'OZ8')); w('d.txt', 'bir\nOZ\nuc\n'); fs.writeFileSync(path.join(wsDir, 'bin.dat'), Buffer.from([0, 9, 9, 9])); g('commit', '-q', '-am', 'ozellik');
+  g('checkout', '-q', 'main'); w('c.txt', baseC.replace('l2', 'ANA2').replace('l8', 'ANA8')); w('d.txt', 'bir\nANA\nuc\n'); fs.writeFileSync(path.join(wsDir, 'bin.dat'), Buffer.from([0, 7, 7, 7])); g('commit', '-q', '-am', 'ana');
+  gTry('merge', 'ozellik'); // çakışma: c.txt (2 blok), d.txt (1 blok), bin.dat
+  const unmerged = () => g('ls-files', '-u', '-z').split(String.fromCharCode(0)).filter(Boolean).map((l) => l.split('\t')[1]).filter((x, i, a) => a.indexOf(x) === i).sort();
+  ok(unmerged().join() === 'bin.dat,c.txt,d.txt', 'ön koşul: üç dosya çakışmalı', unmerged().join());
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const dir = path.basename(wsDir);
+  const app = await launch([wsDir], { 'ai-trust.json': JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} }) });
+  const bodyHas = (re) => app.ev(`${re}.test(document.body.innerText)`);
+  const dlg = () => app.ev(`(() => { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"]'); return d ? d.innerText : ''; })()`);
+  const inDlg = (expr) => app.ev(`(() => { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"]'); return d ? (${expr}) : null; })()`);
+  const btn = async (txt) => app.call(`function (txt) { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"]'); const b = d && [...d.querySelectorAll('button')].find((x) => !x.disabled && (x.innerText || '').trim() === txt); if (!b) return false; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }`, txt);
+  const press = async (txt) => { const pos = await btn(txt); if (!pos) return false; for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', clickCount: 1 }); return true; };
+  const settle = async () => { await sleep(300); return waitFor(() => inDlg(`d.getAttribute('aria-busy') !== 'true'`), 15000); };
+  const pickFile = async (name) => app.call(`function (name) { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"] nav'); const b = d && [...d.querySelectorAll('button')].find((x) => (x.innerText || '').startsWith(name)); if (!b) return false; b.click(); return true; }`, name);
+  const choose = async (i, v) => app.call(`function (i, v) { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"]'); const g = d && d.querySelectorAll('[role=radiogroup]')[i]; const b = g && g.querySelector('[data-choice="' + v + '"]'); if (!b) return false; b.click(); return true; }`, i, v);
+  try {
+    await sleep(4000);
+    ok(await app.click(dir), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    ok(await app.click('Kaynak Denetimi'), 'Kaynak Denetimi açıldı'); await sleep(2500);
+    ok(await waitFor(() => bodyHas(/Çakışmaları çöz/), 10000), '"Çakışmaları çöz" düğmesi çakışma bölümünde görünür');
+    ok(await app.click('Çakışmaları çöz'), 'çakışma çözücü açıldı');
+    ok(await waitFor(async () => /Çakışma çözücü/.test(await dlg()), 6000), 'çözücü penceresi görünür (role=dialog, başlık bağlı)');
+    ok(await app.ev(`(() => { const d = document.querySelector('[role=dialog][aria-labelledby="gcf-title"]'); return !!d && d.contains(document.activeElement) && d.getAttribute('aria-modal') === 'true'; })()`), 'odak pencerenin içinde, aria-modal');
+    ok(await waitFor(async () => /bin\.dat/.test(await dlg()) && /c\.txt/.test(await dlg()) && /d\.txt/.test(await dlg()), 6000), 'üç çakışmalı dosya listelendi');
+    ok(/Birleştirme \(merge\) sürüyor/.test(await dlg()), 'işlem türü: birleştirme sürüyor');
+    ok(await inDlg(`[...d.querySelectorAll('button')].some((b) => b.innerText.trim() === 'İşlemi sürdür' && b.disabled)`), '"İşlemi sürdür" çözülmemiş dosya varken kapalı');
+
+    // --- c.txt: blok 1 bizimki, blok 2 ikisi, kaydet ve sahnele ---
+    ok(await pickFile('c.txt'), 'c.txt seçildi');
+    ok(await waitFor(() => inDlg(`d.querySelectorAll('[role=radiogroup]').length === 2`), 6000), 'c.txt: iki blok, her birinde radyo grubu');
+    ok(await inDlg(`[...d.querySelectorAll('button')].some((b) => b.innerText.trim() === 'Kaydet ve sahnele' && b.disabled)`), 'blok seçilmeden "Kaydet ve sahnele" kapalı');
+    ok(await choose(0, 'ours') && await choose(1, 'both'), 'blok 1: bizimki, blok 2: ikisi');
+    ok(await inDlg(`d.querySelectorAll('[role=radio][aria-checked="true"]').length === 2`), 'seçimler aria-checked ile işaretli');
+    ok(await press('Üç yönlü'), 'üç yönlü görünüm açıldı'); await sleep(300);
+    ok(/Ortak ata/.test(await dlg()) && /ANA2/.test(await dlg()) && /OZ2/.test(await dlg()), 'üç yönlü: base/ours/theirs içerikleri görünür');
+    ok(await press('Bloklar'), 'bloklara dönüldü'); await sleep(300);
+    ok(await press('Kaydet ve sahnele'), 'kaydet ve sahnele'); await settle();
+    if (unmerged().includes('c.txt')) console.log('  [çözücü iletisi]', JSON.stringify(await app.ev(`(document.querySelector('[data-conflict-live]') || {}).innerText || ''`)));
+    ok(!unmerged().includes('c.txt') && fs.readFileSync(path.join(wsDir, 'c.txt'), 'utf8') === baseC.replace('l2', 'ANA2').replace('l8', 'ANA8\nOZ8'), 'c.txt çözüldü ve sahnelendi (içerik doğru)', fs.readFileSync(path.join(wsDir, 'c.txt'), 'utf8'));
+    ok(fs.readdirSync(path.join(g('rev-parse', '--absolute-git-dir').trim(), 'nova-conflict-backup')).some((f) => f.endsWith('.bak')), 'yazmadan önce yedek .git içinde alındı');
+
+    // --- d.txt: tümü onlarınki ---
+    ok(await waitFor(() => pickFile('d.txt'), 4000), 'd.txt seçildi'); await sleep(800);
+    ok(await press('Tümü onlarınki'), 'tümü onlarınki'); await sleep(200);
+    ok(await press('Kaydet ve sahnele'), 'd.txt kaydet ve sahnele'); await settle();
+    ok(!unmerged().includes('d.txt') && fs.readFileSync(path.join(wsDir, 'd.txt'), 'utf8') === 'bir\nOZ\nuc\n', 'd.txt onlarınki ile çözüldü');
+
+    // --- bin.dat: ikili, yalnız bizimki/onlarınki ---
+    ok(await waitFor(() => pickFile('bin.dat'), 4000), 'bin.dat seçildi'); await sleep(800);
+    ok(/yalnız bizimki ya da onlarınki/.test(await dlg()) && (await inDlg(`d.querySelectorAll('[role=radiogroup]').length`)) === 0, 'ikili dosyada blok seçimi yok, yalnız dosya düzeyi uyarısı');
+    ok(await press('Dosya: onlarınki'), 'ikili: onlarınki'); await settle();
+    ok(unmerged().length === 0 && Buffer.compare(fs.readFileSync(path.join(wsDir, 'bin.dat')), Buffer.from([0, 9, 9, 9])) === 0, 'ikili dosya bayt bayt onlarınki; çakışma kalmadı');
+
+    // --- Tümünü geri al (onay penceresi) ---
+    if (process.env.E2E_DEBUG) console.log('  [düğmeler]', JSON.stringify(await inDlg(`[...d.querySelectorAll('button')].map((b) => b.innerText.trim() + (b.disabled ? '(kapalı)' : ''))`)), JSON.stringify(await dlg()).slice(0, 400));
+    ok(await press('Tümünü geri al'), 'tümünü geri al tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=alertdialog]')`), 4000), 'ortak onay penceresi (alertdialog) açıldı, tarayıcı confirm yok');
+    const okPos = await app.call(`function () { const b = [...document.querySelectorAll('[role=alertdialog] button')].find((x) => /Tümünü geri al/.test(x.innerText)); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }`);
+    ok(!!okPos, 'onay düğmesi bulundu'); if (okPos) for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: okPos.x, y: okPos.y, button: 'left', clickCount: 1 });
+    await sleep(2000);
+    ok(unmerged().join() === 'bin.dat,c.txt,d.txt', 'üç dosya yeniden çakışmalı', unmerged().join());
+    ok(/<<<<<<</.test(fs.readFileSync(path.join(wsDir, 'c.txt'), 'utf8')) && Buffer.compare(fs.readFileSync(path.join(wsDir, 'bin.dat')), Buffer.from([0, 7, 7, 7])) === 0, 'özgün çakışma işaretleri ve ikili özgün hâli geri geldi');
+
+    // --- Hepsini bizimki ile çöz, sürdür ---
+    for (const f of ['bin.dat', 'c.txt', 'd.txt']) {
+      ok(await waitFor(() => pickFile(f), 4000), `${f} seçildi`); await sleep(700);
+      ok(await press('Dosya: bizimki'), `${f}: bizimki`); await settle();
+    }
+    ok(unmerged().length === 0, 'tüm çakışmalar çözüldü');
+    ok(await waitFor(() => btn('İşlemi sürdür'), 6000), '"İşlemi sürdür" etkinleşti');
+    ok(await press('İşlemi sürdür'), 'işlem sürdürüldü'); await sleep(3000);
+    ok(g('log', '-1', '--format=%P').trim().split(' ').length === 2 && !fs.existsSync(path.join(wsDir, '.git', 'MERGE_HEAD')), 'birleştirme commit\'i atıldı (iki ebeveyn), MERGE_HEAD yok');
+    ok(await app.ev(`!document.querySelector('[role=dialog][aria-labelledby="gcf-title"]')`), 'çözücü kapandı');
+
+    // --- Kenar çubuğu satır seçimi: a.txt'de l2, l5, l9 değişir ---
+    fs.writeFileSync(path.join(wsDir, 'a.txt'), lines(12).map((l) => (l === 'l2' || l === 'l5' || l === 'l9' ? 'X' + l.slice(1) : l)).join('\n') + '\n');
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('button,[role=button],div,span')].some((e) => e.children.length < 3 && (e.innerText || '').trim() === 'a.txt')`), 12000), 'değişen a.txt panelde göründü');
+    ok(await app.clickContaining('a.txt'), 'a.txt farkı açıldı');
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('.editor.modified .nova-pick').length === 3`), 10000), 'değişen tarafta 3 satır için kenar çubuğu onay kutusu');
+    ok(await app.ev(`document.querySelectorAll('.editor.original .nova-pick').length === 3`), 'özgün tarafta da 3 kutu');
+    const glyphPos = (i) => app.call(`function (i) { const e = document.querySelectorAll('.editor.modified .nova-pick')[i]; if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + Math.max(6, Math.min(r.width / 2, 10)), y: r.top + r.height / 2 }; }`, i);
+    const mouse = async (pos, shift = 0) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', clickCount: 1, modifiers: shift }); };
+    await mouse(await glyphPos(0)); await sleep(500);
+    ok(await app.ev(`document.querySelectorAll('.editor.modified .nova-pick-on').length === 1`), 'fare: ilk satırın kutusu dolu');
+    ok(await waitFor(() => bodyHas(/1 satır seçili/), 4000), '"1 satır seçili" çubuğu göründü');
+    ok(await app.ev(`/seçildi/.test(document.querySelector('[data-gutter-live]').innerText)`), 'ekran okuyucu duyurusu (canlı bölge) güncellendi');
+    // klavye: üçüncü değişen satırın metnine tıkla (imleç oraya), Boşluk seç
+    const textPos = await app.call(`function () { const l = [...document.querySelectorAll('.editor.modified .view-line')].find((e) => /X9/.test(e.innerText)); if (!l) return null; const r = l.getBoundingClientRect(); return { x: r.left + 20, y: r.top + r.height / 2 }; }`);
+    ok(!!textPos, 'X9 satırı görünür'); await mouse(textPos); await sleep(300);
+    await vkey(app, ' ', 'Space', 32); await sleep(500);
+    ok(await app.ev(`document.querySelectorAll('.editor.modified .nova-pick-on').length === 2`), 'klavye: Boşluk imlecin satırını seçti (2 kutu dolu)');
+    ok(await bodyHas(/2 satır seçili/), '"2 satır seçili"');
+    ok(await app.click('Seçili satırları sahnele'), 'çubuktan sahnelendi'); await sleep(2000);
+    const cached = gitOut(wsDir, 'diff', '--cached', '--no-color', '-U0', '--', 'a.txt').replace(/\r/g, '');
+    ok(/\+X2/.test(cached) && /\+X9/.test(cached) && !/\+X5/.test(cached), 'yalnız seçilen satırlar sahnelendi (git diff --cached)', cached);
+    ok(await app.ev(`document.querySelectorAll('.editor.modified .nova-pick-on').length === 0`), 'uygulandıktan sonra seçim temizlendi');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
+}
+
 // ---- 24.12.2026: yeni özellikler gerçek Electron'da (E2E_ONLY=features) ----
 // Gezgin tür süzgeci (ext:ts), sekme grupları (kaydet/geri yükle/sil), sohbet içi Ctrl+F (yerel tohumlu sohbet, ağ yok), CSV/JSON görüntüleyici,
 // terminal bölme ayırıcısı (ok tuşları + fare + çift tık), Esc ile odak dönüşleri. Geçici klasör ve profil; güvenilen klasör (ai-trust.json tohumu).
@@ -1691,8 +1803,8 @@ async function features() {
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
-  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); }
+  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features' | 'git3': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'git3') await gitConflicts(); if (only === 'termx') await termX(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

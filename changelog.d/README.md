@@ -23,7 +23,9 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261224-090300-git-sayfalama-yurutme-biti-bcb8|improve · Büyük blok sayfalama ve yürütme biti]] → [[explorer]] · [[git-github]] · [[terminal]]
+- [[20261224-090256-git-kenar-cubugu-satir-secimi-2cd1|feat · Fark editöründe satır seçimi]] → [[docs/brain/actions/shortcuts|shortcuts]] · [[source-control]]
+- [[20261224-090252-git-cakisma-cozucu-8313|feat · Çakışma çözücü]] → [[merge-conflicts]] · [[agent-board]] · [[source-control]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
