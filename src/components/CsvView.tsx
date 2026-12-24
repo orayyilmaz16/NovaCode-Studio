@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ChevronsLeftRight, ChevronsRightLeft, Copy, FileText, PanelLeft, Rows3, Columns3 } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronsLeftRight, ChevronsRightLeft, Copy, Download, FileText, PanelLeft, Rows3, Columns3 } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextViewers';
 import '../i18n/uiTextViewTools';
+import '../i18n/uiTextViewExtra';
+import { buildExport, exportErrorKey, type ExportScope } from '../services/csvExport';
 import { announce } from '../services/announcer';
 import { copyViewerText } from '../services/viewerClipboard';
 import { MIN_COL_W, MAX_COL_W, clampColW, columnText, rowsToDelimited } from '../services/viewerTools';
@@ -27,6 +29,9 @@ export const CsvView: React.FC<{ text: string; name: string; onClose: () => void
   const [colW, setColW] = useState(COL_W);
   const [freeze, setFreeze] = useState(false);
   const [sel, setSel] = useState<{ r: number; c: number } | null>(null);
+  const [exp, setExp] = useState(false); // dışa aktarma paneli
+  const [scope, setScope] = useState<ExportScope>('view');
+  const [expBusy, setExpBusy] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
   const parsed = useMemo(() => (tooBig ? { rows: [], truncated: false, cols: 0 } : parseDelimited(text, delim)), [text, delim, tooBig]);
@@ -58,6 +63,17 @@ export const CsvView: React.FC<{ text: string; name: string; onClose: () => void
   const stick = (c: number): React.CSSProperties | undefined => (freeze && c === 0 ? { position: 'sticky', left: NUM_W, zIndex: 1, background: 'var(--color-nv-side, #18181b)' } : undefined);
   const copy = async (text: string, okMsg: string) => announce((await copyViewerText(text)) ? okMsg : t('vtCopyFail'));
   const selCol = sel ? sel.c : col;
+  // Dosyaya aktar: veri ana sürece gider (CSV metnini ve formül enjeksiyonu önlemini orası üretir); kayıt yolu yalnız kayıt diyaloğundan gelir
+  const exportFile = async () => {
+    const api = window.electronAPI?.viewer?.exportCsv;
+    if (!api || expBusy) return;
+    setExpBusy(true);
+    const { columns, rows } = buildExport(body, order, names, scope);
+    const r = await api(name, columns, rows, delim).catch(() => ({ ok: false as const, error: 'export' }));
+    setExpBusy(false);
+    if (r.ok) { setExp(false); announce(t('vxCsvSaved').replace('{n}', String(r.rows))); }
+    else { const k = exportErrorKey(r.error); if (k) announce(t(k)); }
+  };
   const cycle = (c: number) => setSort((s) => (!s || s.col !== c ? { col: c, dir: 'asc' } : s.dir === 'asc' ? { col: c, dir: 'desc' } : null));
 
   return (
@@ -78,10 +94,21 @@ export const CsvView: React.FC<{ text: string; name: string; onClose: () => void
         <button className="icon-btn" onClick={() => sel && void copy(body[order[sel.r]]?.[sel.c] ?? '', t('vtCopied'))} disabled={!sel} title={t('vtCopyCell')} aria-label={t('vtCopyCell')}><Copy size={14} /></button>
         <button className="icon-btn" onClick={() => selCol !== null && selCol < cols && void copy(columnText(body, order, selCol), t('vtCopied'))} disabled={selCol === null || selCol >= cols} title={t('vtCopyCol')} aria-label={t('vtCopyCol')}><Columns3 size={14} /></button>
         <button className="icon-btn" onClick={() => void copy(rowsToDelimited(order.map((r) => body[r]), header ? names : null, delim), t('vtCopiedRows').replace('{n}', String(order.length)))} disabled={!order.length} title={t('vtCopyRows')} aria-label={t('vtCopyRows')}><Rows3 size={14} /></button>
+        <button className={`icon-btn ${exp ? 'text-indigo-300' : ''}`} onClick={() => setExp((v) => !v)} aria-pressed={exp} aria-expanded={exp} disabled={!cols} title={t('vxCsvExport')} aria-label={t('vxCsvExport')}><Download size={14} /></button>
         <span className="ms-auto text-[11px] text-zinc-500" aria-live="polite">{t('vwRowsOf').replace('{n}', String(order.length)).replace('{m}', String(body.length))}{parsed.truncated ? ` · ${t('vwCsvTruncated')}` : ''}</span>
         <span className="text-[11px] text-zinc-500">{t('vwReadOnly')}</span>
         <button className="icon-btn" onClick={onClose} title={t('vwBackToText')} aria-label={t('vwBackToText')}><FileText size={14} /></button>
       </div>
+      {exp && (
+        <div className="px-3 py-2 border-b border-nv-border text-[12px] text-zinc-300" role="group" aria-label={t('vxCsvExport')}>
+          <div role="radiogroup" aria-label={t('vxCsvScopeLabel')} className="flex flex-wrap items-center gap-4">
+            <label className="flex items-center gap-1.5"><input type="radio" name="csv-scope" checked={scope === 'view'} onChange={() => setScope('view')} />{t('vxCsvScopeView').replace('{n}', String(order.length))}</label>
+            <label className="flex items-center gap-1.5"><input type="radio" name="csv-scope" checked={scope === 'all'} onChange={() => setScope('all')} />{t('vxCsvScopeAll').replace('{n}', String(body.length))}</label>
+            <button type="button" onClick={() => void exportFile()} disabled={expBusy} className="motion-press h-7 px-3 rounded-md text-[12px] bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-50">{t('vxCsvExport')}</button>
+          </div>
+          <p className="mt-1 text-[11px] text-zinc-500">{t('vxCsvNote')}</p>
+        </div>
+      )}
       {cols === 0 ? <div className="p-4 text-zinc-500">{t('vwEmpty')}</div> : (
         <div ref={box} className="flex-1 min-h-0 overflow-auto" onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)} role="grid" aria-label={name} aria-rowcount={order.length + 1} aria-colcount={cols} tabIndex={0}>
           <div style={{ width, minWidth: '100%' }}>

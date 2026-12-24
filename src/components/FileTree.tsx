@@ -35,6 +35,7 @@ import {
 import type { FileItem } from '../types';
 import { t, type UiTextKey } from '../i18n/uiText';
 import { BulkRenameDialog } from './AppDialogs';
+import { PresenceBadge, useFilePresence } from './PresenceBadge';
 import { MAX_BULK, type BulkRow } from '../services/bulkRename';
 import { showsFor, type Task } from '../services/tasks';
 import { dropNested } from '../services/fileTreeUtils';
@@ -237,6 +238,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   onOpenRecent,
   onOpenInTerminal
 }) => {
+  const peersAt = useFilePresence(); // ortak düzenleme: bu dosyada kim var (yalnız oturum içi awareness)
   const { set } = useSettingsActions();
   const treeSort = useSettingValue('treeSort');
   const sort = (['foldersFirst', 'filesFirst', 'mixed', 'type', 'modified', 'size'].includes(String(treeSort)) ? treeSort : 'foldersFirst') as SortMode;
@@ -972,6 +974,7 @@ ${t('expIgnoredTip')}` : item.path}
               {isFolder ? folderIcon(open, iconStyle) : fileIcon(item.name, iconStyle)}
               <span className={`truncate flex-1 ms-0.5 ${nameCls}`}>{hl(node.label)}</span>
               {item.isModified && <span className="size-1.5 rounded-full bg-zinc-300 shrink-0" />}
+              {!isFolder && <PresenceBadge peers={peersAt(item.path)} />}
               {pb && (pb.e || pb.w) ? (
                 <span className={`font-mono text-[11px] shrink-0 ${pb.e ? 'text-rose-400' : 'text-amber-300'}`} title={`${pb.e} ✕ · ${pb.w} ⚠`}>{isFolder ? '●' : pb.e || pb.w}</span>
               ) : null}

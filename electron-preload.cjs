@@ -130,13 +130,19 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   sqlite: {
     tables: (file) => ipcRenderer.invoke('sql:tables', String(file)),
-    query: (file, sql) => ipcRenderer.invoke('sql:query', String(file), String(sql)),
-    exportCsv: (file, sql, mode, delim, fmt) => ipcRenderer.invoke('sql:exportCsv', String(file), String(sql), mode === 'clipboard' ? 'clipboard' : 'file', typeof delim === 'string' ? delim : undefined, fmt === 'json' ? 'json' : undefined)
+    query: (file, sql, params) => ipcRenderer.invoke('sql:query', String(file), String(sql), Array.isArray(params) ? params : undefined),
+    exportCsv: (file, sql, mode, delim, fmt, params) => ipcRenderer.invoke('sql:exportCsv', String(file), String(sql), mode === 'clipboard' ? 'clipboard' : 'file', typeof delim === 'string' ? delim : undefined, fmt === 'json' ? 'json' : undefined, Array.isArray(params) ? params : undefined)
   },
   viewer: {
     // JSON ağaç görüntüleyici: $.a.b[0] yolunu ana süreçten panoya yazar (yalnız sıkı biçimli yol kabul edilir)
     copyPath: (p) => ipcRenderer.invoke('viewer:copyPath', String(p)),
-    copyText: (text) => ipcRenderer.invoke('viewer:copyText', String(text))
+    copyText: (text) => ipcRenderer.invoke('viewer:copyText', String(text)),
+    // Büyük JSON akışlı dizin (en çok 64 MB): ana süreç dosyayı parça parça tarar, renderer yalnız açılan düğümlerin çocuklarını ister
+    jsonOpen: (file) => ipcRenderer.invoke('json:open', String(file)),
+    jsonChildren: (file, node) => ipcRenderer.invoke('json:children', String(file), node),
+    jsonValue: (file, node) => ipcRenderer.invoke('json:value', String(file), node),
+    // CSV görüntüleyiciden dosyaya aktarma: kayıt yolu ana sürecin diyaloğundan gelir, formül enjeksiyonu önlemi ana süreçte
+    exportCsv: (name, columns, rows, delim) => ipcRenderer.invoke('viewer:exportCsv', String(name), columns, rows, typeof delim === 'string' ? delim : undefined)
   },
   notebook: {
     run: (code) => ipcRenderer.invoke('nb:run', String(code)),

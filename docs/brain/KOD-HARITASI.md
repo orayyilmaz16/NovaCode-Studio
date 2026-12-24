@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-442 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+452 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -50,14 +50,16 @@ type: harita
 | `electron/workspace/ext.cjs` | [[extensions]] | `extensions.test.cjs`, `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs` |
 | `electron/workspace/fs-ipc.cjs` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
 | `electron/workspace/history.cjs` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
+| `electron/workspace/json-index.cjs` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `electron/workspace/preview.cjs` | [[preview]] | `md-export.test.cjs`, `preview-csp.test.cjs`, `md-outline.test.cjs`, `md-blocks.test.cjs` |
 | `electron/workspace/search-glob.cjs` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs` |
 | `electron/workspace/search-rules.cjs` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs` |
 | `electron/workspace/search.cjs` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs` |
 | `electron/workspace/snippets.cjs` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
-| `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs` |
+| `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs`, `viewers-extra.test.cjs` |
 | `electron/workspace/templates.cjs` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
 | `electron/workspace/textbuffer.cjs` | [[text-buffer]] | `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
+| `electron/workspace/viewer-io.cjs` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `electron/workspace/workspace-settings.cjs` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `workspace-settings.test.cjs`, `theme-slots.test.cjs` |
 | `electron/workspace/wsl.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `electron/workspace/zip.cjs` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
@@ -119,7 +121,7 @@ type: harita
 | `src/components/ChatFind.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
 | `src/components/ChatSessions.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
 | `src/components/ChipSlider.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
-| `src/components/CollabPeerList.tsx` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs` |
+| `src/components/CollabPeerList.tsx` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs` |
 | `src/components/CommandPalette.tsx` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs` |
 | `src/components/CommitHistoryMenu.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs`, `git-compare.test.cjs`, `commit-type.test.cjs`, `git-scope.test.cjs`, `git-lines.test.cjs`, `git-local-ui.test.cjs`, `git-whole.test.cjs` |
 | `src/components/CommitTemplateButton.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs`, `git-compare.test.cjs`, `commit-type.test.cjs`, `git-scope.test.cjs`, `git-lines.test.cjs`, `git-local-ui.test.cjs`, `git-whole.test.cjs` |
@@ -130,11 +132,11 @@ type: harita
 | `src/components/ConnectorsHost.tsx` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/components/ConnectorsIcon.tsx` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/components/ConnectorsWindow.tsx` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
-| `src/components/CsvView.tsx` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
+| `src/components/CsvView.tsx` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `src/components/customizationCats.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/CustomizationsWindow.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
-| `src/components/DataViewer.tsx` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
-| `src/components/DbView.tsx` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs` |
+| `src/components/DataViewer.tsx` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
+| `src/components/DbView.tsx` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs`, `viewers-extra.test.cjs` |
 | `src/components/DebugConsolePanel.tsx` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `src/components/DebugPanel.tsx` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `src/components/DiffHunks.tsx` | [[git-github]] · [[source-control]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs`, `git-compare.test.cjs`, `commit-type.test.cjs`, `git-scope.test.cjs`, `git-lines.test.cjs`, `git-local-ui.test.cjs`, `git-whole.test.cjs`, `source-control.test.cjs` |
@@ -156,8 +158,10 @@ type: harita
 | `src/components/GitPrimaryButton.tsx` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs`, `git-compare.test.cjs`, `commit-type.test.cjs`, `git-scope.test.cjs`, `git-lines.test.cjs`, `git-local-ui.test.cjs`, `git-whole.test.cjs` |
 | `src/components/HelpLayer.tsx` | [[docs/brain/actions/shortcuts|shortcuts]] · [[ui-design]] | `help-a11y.test.cjs`, `keybindings.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs` |
 | `src/components/HoverTip.tsx` | [[lsp]] | `lsp.test.cjs` |
-| `src/components/ImageView.tsx` | [[data-viewers]] · [[remote-ssh]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
-| `src/components/JsonTreeView.tsx` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
+| `src/components/ImageCompare.tsx` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
+| `src/components/ImageView.tsx` | [[data-viewers]] · [[remote-ssh]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs`, `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
+| `src/components/JsonStreamView.tsx` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
+| `src/components/JsonTreeView.tsx` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `src/components/KeybindingsEditor.tsx` | [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `workspace-settings.test.cjs`, `theme-slots.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/LandingPage.tsx` | [[smart-welcome]] | `smart-welcome.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/LargeFileView.tsx` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`, `editor-nav4.test.cjs` |
@@ -187,6 +191,7 @@ type: harita
 | `src/components/OutputPanel.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/PaneSwitcher.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/PortsPanel.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
+| `src/components/PresenceBadge.tsx` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs` |
 | `src/components/Preview.tsx` | [[preview]] | `md-export.test.cjs`, `preview-csp.test.cjs`, `md-outline.test.cjs`, `md-blocks.test.cjs` |
 | `src/components/ProblemsPanel.tsx` | [[source-control]] | `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs` |
 | `src/components/ProductHost.tsx` | [[updates]] | `update.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs` |
@@ -201,7 +206,7 @@ type: harita
 | `src/components/ResizeHandle.tsx` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/SaveAsTemplate.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
 | `src/components/SearchPanel.tsx` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs` |
-| `src/components/SettingsPage.tsx` | [[collab-invite]] · [[settings]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `workspace-settings.test.cjs`, `theme-slots.test.cjs` |
+| `src/components/SettingsPage.tsx` | [[collab-invite]] · [[settings]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs`, `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `workspace-settings.test.cjs`, `theme-slots.test.cjs` |
 | `src/components/SftpTransfers.tsx` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `src/components/ShortcutSheet.tsx` | [[docs/brain/actions/shortcuts|shortcuts]] | `help-a11y.test.cjs`, `keybindings.test.cjs` |
 | `src/components/SidebarSection.tsx` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
@@ -234,7 +239,7 @@ type: harita
 | `src/i18n/` | [[i18n]] | `i18n.test.cjs`, `i18n-chunks.test.cjs`, `i18n-split.test.cjs` |
 | `src/i18n/uiTextAiChat.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
 | `src/i18n/uiTextAiTools.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
-| `src/i18n/uiTextCollabInvite.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs` |
+| `src/i18n/uiTextCollabInvite.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs` |
 | `src/i18n/uiTextDevContainer.ts` | [[devcontainer]] | `devcontainer.test.cjs` |
 | `src/i18n/uiTextEdExplorer.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
 | `src/i18n/uiTextEditor.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`, `editor-nav4.test.cjs` |
@@ -251,8 +256,9 @@ type: harita
 | `src/i18n/uiTextShellInt.ts` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`, `workflow-tools.test.cjs`, `terminal-blocks.test.cjs`, `terminal-layout.test.cjs`, `terminal-osc.test.cjs`, `shell-integration.test.cjs` |
 | `src/i18n/uiTextTemplates.ts` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
 | `src/i18n/uiTextTerm.ts` | [[terminal]] | `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`, `workflow-tools.test.cjs`, `terminal-blocks.test.cjs`, `terminal-layout.test.cjs`, `terminal-osc.test.cjs`, `shell-integration.test.cjs` |
-| `src/i18n/uiTextViewers.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
-| `src/i18n/uiTextViewTools.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
+| `src/i18n/uiTextViewers.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
+| `src/i18n/uiTextViewExtra.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
+| `src/i18n/uiTextViewTools.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `src/i18n/uiTextWorkflow.ts` | [[editor-tools]] · [[explorer]] · [[terminal]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`, `editor-nav4.test.cjs`, `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`, `terminal-blocks.test.cjs`, `terminal-layout.test.cjs`, `terminal-osc.test.cjs`, `shell-integration.test.cjs` |
 | `src/main.tsx` | [[i18n]] · [[ui-design]] | `i18n.test.cjs`, `i18n-chunks.test.cjs`, `i18n-split.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/mockFiles.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
@@ -281,8 +287,9 @@ type: harita
 | `src/services/changedNav.ts` | [[editor-tools]] · [[explorer]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`, `editor-nav4.test.cjs`, `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs` |
 | `src/services/chatPrefs.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
 | `src/services/chatSearch.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
-| `src/services/collabPeers.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs` |
-| `src/services/collabRoom.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs` |
+| `src/services/collabPeers.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs` |
+| `src/services/collabPresence.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs` |
+| `src/services/collabRoom.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs` |
 | `src/services/commandFile.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
 | `src/services/commitType.ts` | [[git-github]] | `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs`, `git-compare.test.cjs`, `commit-type.test.cjs`, `git-scope.test.cjs`, `git-lines.test.cjs`, `git-local-ui.test.cjs`, `git-whole.test.cjs` |
 | `src/services/compareDisk.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`, `editor-nav4.test.cjs` |
@@ -291,11 +298,12 @@ type: harita
 | `src/services/composerPicker.ts` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
 | `src/services/connectorCatalog.ts` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
 | `src/services/connectorConfig.ts` | [[mcp]] | `mcp.test.cjs`, `mcp-diagnose.test.cjs`, `mcp-host.test.cjs`, `mcp-linked.test.cjs`, `mcp-market.test.cjs`, `mcp-oauth.test.cjs`, `mcp-session-allow.test.cjs`, `mcp-sidebar.test.cjs`, `mcp-template.test.cjs`, `mcp-transport.test.cjs`, `mcp-undo.test.cjs`, `token-guides.test.cjs`, `connectors.test.cjs` |
-| `src/services/csvGrid.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
+| `src/services/csvExport.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
+| `src/services/csvGrid.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `src/services/cursorStore.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/services/customizations.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
-| `src/services/dbBrowse.ts` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs` |
-| `src/services/dbHistory.ts` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs` |
+| `src/services/dbBrowse.ts` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs`, `viewers-extra.test.cjs` |
+| `src/services/dbHistory.ts` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs`, `viewers-extra.test.cjs` |
 | `src/services/debugAi.ts` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `src/services/debugEditor.ts` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
 | `src/services/debugStore.ts` | [[debugging]] | `debug.test.cjs`, `debug-ai.test.cjs` |
@@ -331,10 +339,12 @@ type: harita
 | `src/services/historyFilter.ts` | [[agent-board]] | `agent-steps.test.cjs`, `agent-timeline.test.cjs`, `history-filter.test.cjs`, `agent-board.test.cjs`, `run-history.test.cjs` |
 | `src/services/httpClient.ts` | [[http-client]] | `http-client.test.cjs` |
 | `src/services/httpFile.ts` | [[http-client]] | `http-client.test.cjs` |
-| `src/services/imageInfo.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
+| `src/services/imageCompare.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
+| `src/services/imageInfo.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `src/services/indentTools.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`, `editor-nav4.test.cjs` |
 | `src/services/indentUndo.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`, `editor-nav4.test.cjs` |
-| `src/services/jsonTree.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
+| `src/services/jsonStream.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
+| `src/services/jsonTree.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `src/services/keybindings.ts` | [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `workspace-settings.test.cjs`, `theme-slots.test.cjs`, `help-a11y.test.cjs` |
 | `src/services/lang.ts` | [[i18n]] | `i18n.test.cjs`, `i18n-chunks.test.cjs`, `i18n-split.test.cjs` |
 | `src/services/largeFile.ts` | [[editor-tools]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`, `editor-nav4.test.cjs` |
@@ -416,7 +426,7 @@ type: harita
 | `src/services/trustService.ts` | [[security-kvkk]] | `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `src/services/updateService.ts` | [[updates]] | `update.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs` |
 | `src/services/useBackgroundUpdates.ts` | [[updates]] | `update.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs` |
-| `src/services/useCollabToken.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs` |
+| `src/services/useCollabToken.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs` |
 | `src/services/useConsoleLogs.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/services/useCustomizations.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/services/useDevContainer.ts` | [[devcontainer]] | `devcontainer.test.cjs` |
@@ -439,13 +449,13 @@ type: harita
 | `src/services/useSessionPersistence.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/services/useShellListeners.ts` | [[performance]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `src/services/useTabGroups.ts` | [[editor-tools]] · [[ui-design]] | `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`, `editor-nav4.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
-| `src/services/useTreeSync.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs` |
+| `src/services/useTreeSync.ts` | [[collab-invite]] | `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs` |
 | `src/services/useUsageTracking.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/services/useWindowLayout.ts` | [[ui-design]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/services/useWorkspaceOpen.ts` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
-| `src/services/viewerClipboard.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
-| `src/services/viewerKind.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
-| `src/services/viewerTools.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs` |
+| `src/services/viewerClipboard.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
+| `src/services/viewerKind.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
+| `src/services/viewerTools.ts` | [[data-viewers]] | `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `src/services/whatsNew.ts` | [[ui-design]] · [[updates]] | `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs`, `update.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs` |
 | `src/services/workspaceSettings.ts` | [[settings]] | `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `workspace-settings.test.cjs`, `theme-slots.test.cjs` |
 | `src/style.css` | [[motion]] | `press-guard.test.cjs` |
@@ -557,6 +567,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `ipc-contract.test.cjs` | [[security-kvkk]] |
 | `ipc-guard.test.cjs` | [[security-kvkk]] |
 | `ipc-input-report.test.cjs` | [[security-kvkk]] |
+| `json-index.test.cjs` | [[data-viewers]] |
 | `kasa-bekci.test.cjs` | [[obsidian]] |
 | `keybindings.test.cjs` | [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] |
 | `layout-menu.test.cjs` | [[ui-design]] |
@@ -670,6 +681,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `vault-hook.test.cjs` | [[obsidian]] |
 | `vault.test.cjs` | [[obsidian]] |
 | `viewer-tools.test.cjs` | [[data-viewers]] |
+| `viewers-extra.test.cjs` | [[collab-invite]] · [[data-viewers]] · [[sqlite-viewer]] |
 | `viewers.test.cjs` | [[data-viewers]] · [[notebook]] · [[sqlite-viewer]] |
 | `virtual-tree.test.cjs` | [[performance]] |
 | `watch-coverage.test.cjs` | [[obsidian]] |

@@ -74,8 +74,8 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 519 |
-| `electron-preload.cjs` | 500 |
+| `electron-main.cjs` | 520 |
+| `electron-preload.cjs` | 506 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -136,14 +136,16 @@
 | `electron/workspace/ext.cjs` | 341 |
 | `electron/workspace/fs-ipc.cjs` | 747 |
 | `electron/workspace/history.cjs` | 171 |
+| `electron/workspace/json-index.cjs` | 276 |
 | `electron/workspace/preview.cjs` | 78 |
 | `electron/workspace/search-glob.cjs` | 87 |
 | `electron/workspace/search-rules.cjs` | 7 |
 | `electron/workspace/search.cjs` | 410 |
 | `electron/workspace/snippets.cjs` | 106 |
-| `electron/workspace/sqlite.cjs` | 220 |
+| `electron/workspace/sqlite.cjs` | 232 |
 | `electron/workspace/templates.cjs` | 165 |
 | `electron/workspace/textbuffer.cjs` | 309 |
+| `electron/workspace/viewer-io.cjs` | 57 |
 | `electron/workspace/workspace-settings.cjs` | 91 |
 | `electron/workspace/wsl.cjs` | 26 |
 | `electron/workspace/zip.cjs` | 115 |
@@ -153,7 +155,7 @@
 |---|---|
 | `src/App.tsx` | 1982 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 958 |
+| `src/types.ts` | 974 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -179,7 +181,7 @@
 | `src/components/ChatFind.tsx` | 110 |
 | `src/components/ChatSessions.tsx` | 350 |
 | `src/components/ChipSlider.tsx` | 58 |
-| `src/components/CollabPeerList.tsx` | 91 |
+| `src/components/CollabPeerList.tsx` | 96 |
 | `src/components/CommandPalette.tsx` | 202 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CommitTemplateButton.tsx` | 55 |
@@ -190,19 +192,19 @@
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
-| `src/components/CsvView.tsx` | 119 |
+| `src/components/CsvView.tsx` | 146 |
 | `src/components/CustomizationsWindow.tsx` | 294 |
-| `src/components/DataViewer.tsx` | 13 |
-| `src/components/DbView.tsx` | 207 |
+| `src/components/DataViewer.tsx` | 17 |
+| `src/components/DbView.tsx` | 240 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 235 |
-| `src/components/EditorArea.tsx` | 990 |
+| `src/components/EditorArea.tsx` | 994 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 68 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1336 |
+| `src/components/FileTree.tsx` | 1339 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/FolderCommands.tsx` | 62 |
 | `src/components/GettingStarted.tsx` | 63 |
@@ -215,7 +217,9 @@
 | `src/components/GithubProfileWindow.tsx` | 94 |
 | `src/components/HelpLayer.tsx` | 42 |
 | `src/components/HoverTip.tsx` | 49 |
-| `src/components/ImageView.tsx` | 141 |
+| `src/components/ImageCompare.tsx` | 130 |
+| `src/components/ImageView.tsx` | 160 |
+| `src/components/JsonStreamView.tsx` | 172 |
 | `src/components/JsonTreeView.tsx` | 128 |
 | `src/components/KeybindingsEditor.tsx` | 146 |
 | `src/components/LandingPage.tsx` | 211 |
@@ -246,6 +250,7 @@
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
 | `src/components/PortsPanel.tsx` | 152 |
+| `src/components/PresenceBadge.tsx` | 24 |
 | `src/components/Preview.tsx` | 389 |
 | `src/components/ProblemsPanel.tsx` | 87 |
 | `src/components/ProductHost.tsx` | 104 |
@@ -320,6 +325,7 @@
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/chatSearch.ts` | 122 |
 | `src/services/collabPeers.ts` | 64 |
+| `src/services/collabPresence.ts` | 45 |
 | `src/services/collabRoom.ts` | 170 |
 | `src/services/commandFile.ts` | 58 |
 | `src/services/commitType.ts` | 31 |
@@ -329,10 +335,11 @@
 | `src/services/composerPicker.ts` | 144 |
 | `src/services/connectorCatalog.ts` | 72 |
 | `src/services/connectorConfig.ts` | 72 |
+| `src/services/csvExport.ts` | 29 |
 | `src/services/csvGrid.ts` | 96 |
 | `src/services/cursorStore.ts` | 15 |
 | `src/services/customizations.ts` | 210 |
-| `src/services/dbBrowse.ts` | 42 |
+| `src/services/dbBrowse.ts` | 70 |
 | `src/services/dbHistory.ts` | 24 |
 | `src/services/debugAi.ts` | 116 |
 | `src/services/debugEditor.ts` | 57 |
@@ -369,9 +376,11 @@
 | `src/services/historyFilter.ts` | 15 |
 | `src/services/httpClient.ts` | 63 |
 | `src/services/httpFile.ts` | 75 |
+| `src/services/imageCompare.ts` | 34 |
 | `src/services/imageInfo.ts` | 27 |
 | `src/services/indentTools.ts` | 13 |
 | `src/services/indentUndo.ts` | 33 |
+| `src/services/jsonStream.ts` | 71 |
 | `src/services/jsonTree.ts` | 79 |
 | `src/services/keybindings.ts` | 291 |
 | `src/services/lang.ts` | 26 |
@@ -481,7 +490,7 @@
 | `src/services/useWorkspaceOpen.ts` | 154 |
 | `src/services/userSnippets.ts` | 57 |
 | `src/services/viewerClipboard.ts` | 10 |
-| `src/services/viewerKind.ts` | 14 |
+| `src/services/viewerKind.ts` | 23 |
 | `src/services/viewerTools.ts` | 242 |
 | `src/services/whatsNew.ts` | 114 |
 | `src/services/workspaceSettings.ts` | 33 |
@@ -489,7 +498,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 1003 |
+| `src/i18n/uiText.ts` | 1004 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -529,6 +538,7 @@
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 84 |
 | `src/i18n/uiTextTheme.ts` | 1478 |
+| `src/i18n/uiTextViewExtra.ts` | 135 |
 | `src/i18n/uiTextViewTools.ts` | 116 |
 | `src/i18n/uiTextViewers.ts` | 191 |
 | `src/i18n/uiTextWorkflow.ts` | 42 |
@@ -561,7 +571,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 1698 |
+| `scripts/e2e-live.cjs` | 1872 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/fake-ssh-server.cjs` | 158 |
@@ -704,6 +714,7 @@
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
 | `scripts/tests/ipc-input-report.test.cjs` | 39 |
+| `scripts/tests/json-index.test.cjs` | 268 |
 | `scripts/tests/kasa-bekci.test.cjs` | 78 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
 | `scripts/tests/layout-menu.test.cjs` | 76 |
@@ -818,6 +829,7 @@
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 497 |
 | `scripts/tests/viewer-tools.test.cjs` | 145 |
+| `scripts/tests/viewers-extra.test.cjs` | 232 |
 | `scripts/tests/viewers.test.cjs` | 175 |
 | `scripts/tests/virtual-tree.test.cjs` | 19 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
@@ -850,6 +862,7 @@
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | http | `http:send` |
+| json | `json:children`, `json:open`, `json:value` |
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
 | mcp | `mcp:answer`, `mcp:approve`, `mcp:cancel`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:marketList`, `mcp:marketResolve`, `mcp:openTokenPage`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:test`, `mcp:trust` |
 | mcphost | `mcphost:enable`, `mcphost:rotate`, `mcphost:status`, `mcphost:writes` |
@@ -868,7 +881,7 @@
 | trust | `trust:grant`, `trust:list`, `trust:restrict`, `trust:revoke`, `trust:status` |
 | ui | `ui:setTheme` |
 | update | `update:check`, `update:download`, `update:install`, `update:releases`, `update:runtime-latest`, `update:state` |
-| viewer | `viewer:copyPath`, `viewer:copyText` |
+| viewer | `viewer:copyPath`, `viewer:copyText`, `viewer:exportCsv` |
 | win | `win:close`, `win:is-maximized`, `win:minimize`, `win:toggle-maximize` |
 | workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:recent-forget`, `workspace:wsl-distros` |
 

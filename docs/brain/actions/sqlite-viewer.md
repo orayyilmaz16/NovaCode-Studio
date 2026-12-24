@@ -4,7 +4,7 @@ purpose: SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar 
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, explorer, notebook, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
 watches: [electron/workspace/sqlite.cjs, src/components/DbView.tsx, src/services/dbHistory.ts, src/services/dbBrowse.ts]
-enforcedBy: [scripts/tests/sqlite-viewer.test.cjs, scripts/tests/db-history.test.cjs, scripts/tests/viewers.test.cjs]
+enforcedBy: [scripts/tests/sqlite-viewer.test.cjs, scripts/tests/db-history.test.cjs, scripts/tests/viewers.test.cjs, scripts/tests/viewers-extra.test.cjs]
 triggers: ["sqlite", "veritabanı", "database", ".db", "sql", "tablo"]
 type: aksiyon
 ---
@@ -40,16 +40,24 @@ Yazma yok (bilinçli); büyük tablolarda sayfalama yok (500 satır sınırı, k
 
 Tablo/görünüm seçilince `DbView` gezinme kipine girer: **LIMIT/OFFSET sayfalama** (50/100/200/500), toplam satır `COUNT(*)`, **başlık tıklamasıyla sıralama** (artan > azalan > yok, `aria-sort`). Sorgu `dbBrowse.ts` ile üretilir: tanımlayıcılar çift tırnakla alıntılanır (`quoteIdent`), sıralama sütunu tablonun gerçek sütun listesinde olmalı, sayfa boyutu izinli listeden; aksi hâlde sorgu üretilmez (`null`). Ana süreçteki salt okunur denetim (`checkSql`) aynen çalışır. **Şema** sekmesi `sqlite_master.sql` CREATE metnini (≤20000 karakter) ve sütunları gösterir. **CSV ayırıcısı** virgül/noktalı virgül/sekme(.tsv)/dikey çizgi (ana süreçte `DELIMS` ile doğrulanır; formül enjeksiyonu koruması ayırıcıdan bağımsız). **JSON olarak kopyala** ana süreçte üretilip panoya yazılır (dosya olarak yazılmaz). Gezinme kipinde dışa aktarma tüm sıralı tabloyu alır.
 
+## Sütun süzme (24.12.2026)
+
+Gezinme kipinde (tablo seçili, Veri sekmesi) sütun seçici + "içerir" kutusu (Enter uygular, X temizler). Sorgu `dbBrowse.ts`'ten gelir: `SELECT * FROM "t" WHERE "sütun" LIKE ? ESCAPE '\' [ORDER BY …] LIMIT n OFFSET m`; **arama metni SQL'e gömülmez**, `%metin%` olarak `?` parametresine bağlanır (`%`, `_`, `\` kaçışlanır: kullanıcı yazdığı düz karakterdir). Sütun adı tablonun gerçek sütun listesinde olmalı ve çift tırnakla alıntılanır, metin ≤ 200 karakter; aksi hâlde sorgu üretilmez. Süzme sayfalama ve sıralamayla birleşir (süzgeç değişince sayfa başa döner), toplam `COUNT(*)` süzgeçli yenilenir ("N satır eşleşti"), CSV/JSON dışa aktarma süzgeçli ve sıralı tabloyu alır. LIKE ASCII'de büyük/küçük harf duyarsızdır (Türkçe harflerde duyarlı; bilinen sınır).
+
+**Ana süreç:** `sql:query` ve `sql:exportCsv` isteğe bağlı `params` alır (`normParams`: en çok 16, her biri ≤ 1000 karakterlik metin ya da sonlu sayı; aksi `bad-sql`); alt süreçte `statement.iterate(...params)` ile bağlanır. Salt okunur kural değişmedi: `checkSql` (yalnız SELECT/WITH/EXPLAIN, tek ifade, yazma/ATTACH/PRAGMA reddi) parametreli sorguya da aynen uygulanır, bağlantı `readOnly` + `query_only`. Parametreli (süzgeçli) sorgular sorgu geçmişine yazılmaz (`?` tek başına anlamsız). **Hücre düzenleme yok.** KVKK: arama metni yalnız bellekte ve yerel sorguda kullanılır, günlüğe/diske yazılmaz.
+
+Test: `viewers-extra.test.cjs` (gerçek veritabanı: ASCII duyarsızlık, `%`/`_`/`\` düz arama, enjeksiyon metni veriyi bozmaz, süzme+sıralama+sayfa, COUNT, CSV, geçersiz parametre, yazma/çoklu ifade/ATTACH reddi, dosya boyutu değişmez); gerçek Electron: `E2E_ONLY=viewers`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[explorer]] · [[notebook]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs`
+- **Denetleyen testler:** `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs`, `viewers-extra.test.cjs`
 - **İzlediği kod:** `electron/workspace/sqlite.cjs`, `src/components/DbView.tsx`, `src/services/dbHistory.ts`, `src/services/dbBrowse.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[data-viewers]] (test ×1) · [[notebook]] (test ×1)
+- **Komşu aksiyonlar:** [[data-viewers]] (test ×2) · [[collab-invite]] (test ×1) · [[notebook]] (test ×1)
 - **Açık işler:** [[20261223-175208-veri-araclari-65ce|23.12.2026 · veri-araclari]]: gerçek Electron'da kayıt diyaloğu/pano, CSV'nin Excel'de açılışı ve SSH son klasör akışı …
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Görüntüleyiciler beşinci tur 64 MB akışlı JSON, SQLite sütun süzme (parametreli LIKE), görsel yan yana/üst üste karşılaştırma, CSV dosyaya aktarma, "bu dosyada" rozeti, gerçek Electron e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Görüntüleyiciler beşinci tur: 64 MB akışlı…]] · [[DECISIONS#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[DECISIONS#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
 - **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

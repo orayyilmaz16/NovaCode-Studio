@@ -75,6 +75,9 @@ e2e:live senaryo turları (gezgin, kopyalama, yer imi, sekme sabitleme, yeniden 
 - **Açık (raporlanan) kontrast:** seçili satır zemini `rgb(50,52,90)` üstünde ikincil yol metni 3.5:1, Ayarlar sayfasındaki `zinc-600` satır numaraları 2.4:1, palet satır yolu 4.1:1. Bunlar tasarım jetonu kararı gerektirir.
 - **e2e `E2E_ONLY=features`:** gezgin `ext:ts` süzgeci (+Esc odak dönüşü), sekme grupları (kaydet/odak tuzağı/geri yükle/sil, depoda içerik yok), sohbet Ctrl+F (yerel tohumlu sohbet, ağ yok; Enter/Shift+Enter/Esc), CSV ızgarası + JSON ağacı (geçici dosya, süzgeç/arama), terminal bölme ayırıcısı (ok tuşları ±2/±10, fare sürükleme, çift tık eşitleme), Ctrl+F1 ve sekme grupları Esc odak dönüşü. Bulduğu hata: sürükleme `setPointerCapture`'a bağlıydı; yakalama düşünce hareket xterm'e gidip takılıyordu, ayırıcı artık pencere düzeyinde `pointermove/up` dinler.
 
+## e2e `E2E_ONLY=viewers` (24.12.2026)
+CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen/tüm satır, formül önlemi, BOM), ≥ 5 MB JSON (parça görünümü → akışlı görüntüleyici, tembel sayfa "Daha fazla yükle (500 / 40000)", `C`/`V` ana süreç panosu, dosya değişince değer kopyalama reddi), görsel (renk seçici HEX panoda, yan yana karşılaştırma, 800% eşli kaydırma, üst üste kaydırıcı), SQLite (sütun süzme, `%` düz arama, panoya/dosyaya CSV, dosya boyutu değişmez). **Kayıt diyaloğu** yerel (OS) olduğundan tıklanamaz: `launch(recent, seed, pre)` üçüncü bağımsız değişkeniyle `--inspect=<rastgele port>` verilir ve `mainCall` Node denetçisinden (yalnız bu süreç, 127.0.0.1) `dialog.showSaveDialog`'u sınama süresince yerinde değiştirir; uygulama koduna sınama kancası **eklenmez**. Panoyu `Browser.grantPermissions` + `navigator.clipboard.readText` okur. Ağaç seçicilerinde gezgin de `role=tree` olduğundan JSON ağacı `aria-label` (dosya adı) ile ayrılır.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

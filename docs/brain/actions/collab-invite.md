@@ -3,8 +3,8 @@ action: collab-invite
 purpose: Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, sync-deploy, settings, i18n, editor-tools, remote-ssh]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
-watches: [src/services/collabRoom.ts, src/components/SettingsPage.tsx, src/i18n/uiTextCollabInvite.ts, src/services/useCollabToken.ts, src/services/useTreeSync.ts, src/services/collabPeers.ts, src/components/CollabPeerList.tsx]
-enforcedBy: [scripts/tests/collab-invite.test.cjs, scripts/tests/collab-peers.test.cjs]
+watches: [src/services/collabRoom.ts, src/components/SettingsPage.tsx, src/i18n/uiTextCollabInvite.ts, src/services/useCollabToken.ts, src/services/useTreeSync.ts, src/services/collabPeers.ts, src/components/CollabPeerList.tsx, src/services/collabPresence.ts, src/components/PresenceBadge.tsx]
+enforcedBy: [scripts/tests/collab-invite.test.cjs, scripts/tests/collab-peers.test.cjs, scripts/tests/viewers-extra.test.cjs]
 triggers: ["davet", "invite", "ortak düzenleme", "oda", "collab", "paylaşım"]
 type: aksiyon
 ---
@@ -33,14 +33,17 @@ Ortak düzenleme rozeti bağlıyken odadaki diğer kişilerin sayısını ve ren
 
 Editör durum çubuğunda katılımcı listesi (`CollabPeerList.tsx`): her katılımcıya **Git** (imlecine kaydırır; Yjs göreli konumu `createAbsolutePositionFromRelativePosition` ile çözülür) ve **Takip et** (imleç hareket edince görünüm izler). **Takma ad ve renk tercihi yalnız bu cihazda** (`localStorage` `nova.collab.peerPrefs`) tutulur, awareness'a ve sunucuya **hiçbir zaman yazılmaz**: başkaları sizi kendi seçtiğiniz adla görmez, siz de yalnız kendi ekranınızda yeniden adlandırırsınız. Takma ad `sanitizeAlias` ile temizlenir (harf/rakam/boşluk/`._-`, ≤24; CSS ve HTML karakteri yok), depo okunurken de yeniden doğrulanır; en çok 100 kayıt. Veri: yalnız kullanıcı adı (GitHub) + takma ad; amaç yerel gösterim; hukuki sebep yok (kişisel veri cihazdan çıkmaz); saklama tarayıcı deposu silinene kadar.
 
+## "Bu dosyada" rozeti (24.12.2026)
+Gezgin satırında, o dosyada olan katılımcıların renkli noktaları (en çok 3 + sayı; ipucu ve ekran okuyucu metni "Bu dosyada: ad1, ad2") ve katılımcı listesinde her satırın altında "Bu dosyada (dosya adı)" görünür. Veri yalnız mevcut awareness'tan (`collabPeers`: doğrulanmış GitHub adı + renk) gelir ve `collabPresence.ts` ile **yalnız bellekte** tutulur (`useSyncExternalStore`); awareness'a yeni alan yazılmaz, sunucuya yeni veri gitmez, diske/localStorage'a yazılmaz. **Sınır:** oda dosya başınadır; bağlı olunan odada yalnız aynı dosyadakiler görünür, başka dosyadakiler görünmez (bunun için ayrı "varlık odası" gerekir; yeni veri paylaşımı olduğundan KVKK kararı kuruculadır). Test: `viewers-extra.test.cjs`. Ayrıntı: [[data-viewers]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[sync-deploy]] · [[settings]] · [[i18n]] · [[editor-tools]] · [[remote-ssh]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `collab-invite.test.cjs`, `collab-peers.test.cjs`
-- **İzlediği kod:** `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts`, `src/services/useCollabToken.ts`, `src/services/useTreeSync.ts`, `src/services/collabPeers.ts`, `src/components/CollabPeerList.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[i18n]] (kod ×1) · [[settings]] (kod ×1)
+- **Denetleyen testler:** `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs`
+- **İzlediği kod:** `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts`, `src/services/useCollabToken.ts`, `src/services/useTreeSync.ts`, `src/services/collabPeers.ts`, `src/components/CollabPeerList.tsx`, `src/services/collabPresence.ts`, `src/components/PresenceBadge.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[data-viewers]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[i18n]] (kod ×1) · [[settings]] (kod ×1)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]]
 - **Son sürümler (tahmini):** [[v1.35.0]] · [[v1.30.0]] · [[v1.25.0]]
 - **Harita:** [[MAP]]

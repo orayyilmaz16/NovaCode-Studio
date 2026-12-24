@@ -11,7 +11,7 @@ import type { GroupId } from '../services/splitLayout';
 import { setCursor } from '../services/cursorStore';
 import { setCompletionConfig, setCompletionMonaco } from '../services/aiCompletion';
 import { setHttpMonaco } from '../services/httpClient';
-import { hasViewerToggle, viewerKind } from '../services/viewerKind';
+import { comparableImages, hasViewerToggle, viewerKind } from '../services/viewerKind';
 // Yalnız ilgili sekme türü açılınca yüklenir (açılış paketinden çıkarıldı, ölçüm: docs/brain/details/performance-ilk-render.md)
 const NotebookView = lazy(() => import('./NotebookView').then((m) => ({ default: m.NotebookView })));
 const DbView = lazy(() => import('./DbView').then((m) => ({ default: m.DbView })));
@@ -25,6 +25,7 @@ import { PopupMenu, type MenuItem } from './Menu';
 import { CollabPeerList } from './CollabPeerList';
 import type { CollabPeer } from '../services/collabRoom';
 import { readPeerPrefs, peerHeadIndex } from '../services/collabPeers';
+import { publishPresence } from '../services/collabPresence';
 import { Logo } from './Logo';
 import { useHoverTip } from './HoverTip';
 import { defineNovaThemes } from '../services/editorTheme';
@@ -539,7 +540,9 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       const paintCursors = () => {
         const prefs = readPeerPrefs();
         cursorStyle.textContent = room.collabCursorCss(provider.awareness.getStates(), doc.clientID, guest, prefs);
-        setCollabPeerList(room.collabPeers(provider.awareness.getStates(), doc.clientID, guest, prefs));
+        const peers = room.collabPeers(provider.awareness.getStates(), doc.clientID, guest, prefs);
+        setCollabPeerList(peers);
+        publishPresence(`g${groupId}`, activePath, peers); // gezgin "bu dosyada" rozeti (yalnız bellek, oturum içi)
         if (collabFollow.current !== null) { if (!provider.awareness.getStates().has(collabFollow.current)) { collabFollow.current = null; setCollabFollowId(null); } else goto(collabFollow.current); }
       };
       collabCtl.current = { goto, repaint: paintCursors };
@@ -564,6 +567,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
         collabFollow.current = null;
         setCollabFollowId(null);
         setCollabPeerList([]);
+        publishPresence(`g${groupId}`, null, []);
         provider.off('status', onStatus);
         provider.off('sync', onSync);
         provider.off('connection-error', onConnErr);
@@ -709,10 +713,10 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               );
             })()}
             {collab?.enabled && collabStatus === 'synced' && collabPeerList.length > 0 && (
-              <CollabPeerList peers={collabPeerList} onGoto={(id) => collabCtl.current?.goto(id) ?? false} following={collabFollowId} onFollow={(id) => { collabFollow.current = id; setCollabFollowId(id); if (id !== null) collabCtl.current?.goto(id); }} onPrefs={() => collabCtl.current?.repaint()} />
+              <CollabPeerList peers={collabPeerList} fileName={activeFile.name} onGoto={(id) => collabCtl.current?.goto(id) ?? false} following={collabFollowId} onFollow={(id) => { collabFollow.current = id; setCollabFollowId(id); if (id !== null) collabCtl.current?.goto(id); }} onPrefs={() => collabCtl.current?.repaint()} />
             )}
-            {hasViewerToggle(activeFile.name) && (
-              <button onClick={() => setViewer(viewer?.id === activeFile.id ? null : { id: activeFile.id, text: liveText() ?? '' })} title={t('vwOpenViewer')} aria-label={t('vwOpenViewer')} aria-pressed={viewer?.id === activeFile.id} className="icon-btn hidden @md:flex"><Table2 size={15} /></button>
+            {hasViewerToggle(activeFile.name) && (!activeFile.largeView || (viewerKind(activeFile.name) === 'json' && !!activeFile.path)) && (
+              <button onClick={() => setViewer(viewer?.id === activeFile.id ? null : { id: activeFile.id, text: activeFile.largeView ? '' : liveText() ?? '' })} title={t('vwOpenViewer')} aria-label={t('vwOpenViewer')} aria-pressed={viewer?.id === activeFile.id} className="icon-btn hidden @md:flex"><Table2 size={15} /></button>
             )}
             {onSaveFile && (
               <button onClick={handleSave} title={`${t('cmdSave')} (Ctrl+S)`} aria-label={t('cmdSave')} className="icon-btn hidden @md:flex">
@@ -840,12 +844,12 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               )}
             </div>
           </div>
+        ) : activeFile && viewer?.id === activeFile.id && hasViewerToggle(activeFile.name) && (!activeFile.largeView || viewerKind(activeFile.name) === 'json') ? (
+          <Suspense fallback={null}><DataViewer key={activeFile.id} kind={viewerKind(activeFile.name)!} name={activeFile.name} text={viewer.text} file={activeFile.path} stream={!!activeFile.largeView} images={comparableImages(openFiles, activeFile.id)} onClose={() => setViewer(null)} /></Suspense>
         ) : activeFile?.largeView && activeFile.path ? (
           <Suspense fallback={null}><LargeFileView key={activeFile.id} file={activeFile.path} name={activeFile.name} /></Suspense>
-        ) : activeFile && viewer?.id === activeFile.id && hasViewerToggle(activeFile.name) ? (
-          <Suspense fallback={null}><DataViewer key={activeFile.id} kind={viewerKind(activeFile.name)!} name={activeFile.name} text={viewer.text} onClose={() => setViewer(null)} /></Suspense>
         ) : activeFile?.path && viewerKind(activeFile.name) === 'image' ? (
-          <Suspense fallback={null}><DataViewer key={activeFile.id} kind="image" name={activeFile.name} file={activeFile.path} /></Suspense>
+          <Suspense fallback={null}><DataViewer key={activeFile.id} kind="image" name={activeFile.name} file={activeFile.path} images={comparableImages(openFiles, activeFile.id)} /></Suspense>
         ) : activeFile?.path && /\.(db|sqlite3?|db3)$/i.test(activeFile.name) ? (
           <Suspense fallback={null}><DbView key={activeFile.id} file={activeFile.path} /></Suspense>
         ) : activeFile && /\.ipynb$/i.test(activeFile.name) ? (
