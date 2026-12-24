@@ -4,7 +4,7 @@ purpose: Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi
 reads: [BRAIN, ui-design, settings, smart-welcome, i18n, security-kvkk]
 watches: [src/services/shortcutSheet.ts, src/components/ShortcutSheet.tsx, src/services/gettingStarted.ts, src/components/GettingStarted.tsx, src/services/announcer.ts, src/components/HelpLayer.tsx, src/services/keybindings.ts, src/services/shortcutHandler.ts, src/components/KeybindingsEditor.tsx, src/i18n/uiTextHelp.ts]
 writes: [CHANGELOG, DECISIONS, AGENT]
-enforcedBy: [scripts/tests/help-a11y.test.cjs, scripts/tests/keybindings.test.cjs]
+enforcedBy: [scripts/tests/keybinding-presets.test.cjs, scripts/tests/help-a11y.test.cjs, scripts/tests/keybindings.test.cjs]
 triggers: ["kısayol", "hızlı başvuru", "başlarken", "ekran okuyucu", "aria-live", "yüksek kontrast", "forced-colors", "shortcut sheet", "getting started"]
 type: aksiyon
 ---
@@ -47,15 +47,19 @@ Ayarlar sayfasında ayrı anahtar (şema yasak; ipucu rehberi tek tıkla gizleni
 ## Değişen dosya gezintisi kısayolları (24.12.2026)
 `changedNext` Ctrl+Alt+PageDown, `changedPrev` Ctrl+Alt+PageUp (Git'te değişen sonraki/önceki dosya). `keybindings.COMMANDS` kaydı olduğundan Kısayollar editöründe değiştirilir/kaldırılır, çakışma denetimi ve hızlı başvuru ("gezinme" grubu) otomatik; işleyici `nova:changed-nav` olayını gönderir. Test: `editor-nav4.test.cjs`.
 
+## Ön ayarlar: JetBrains ve Sublime (24.12.2026)
+Kısayol düzenleyicisine **Ön ayar** seçici eklendi: Varsayılan (VS Code), JetBrains, Sublime Text. Ön ayar yalnız bir geçersiz kılma tablosudur (`presetOverrides`); uygulanınca mevcut özel atamaların **yerine geçer**, önceki atamalar bellekte tutulur ve "Geri al" ile geri gelir (tek adım). Her ön ayar `sanitizeOverrides` ile süzülür (atanabilir, bilinen komut), sabit tuşlara (`RESERVED`) dokunmaz ve uygulandığında hiçbir birleşim iki komutta birden kalmaz (JetBrains'te Ctrl+D satır çoğaltır, çoklu seçim Alt+J'ye taşınır). Kord (Ctrl+K …) ve Vim kipi kapsam dışı (modal düzenleme kısayol tablosu değildir). Veri yalnız cihazdaki `localStorage`. Test: `keybinding-presets.test.cjs`; gerçek Electron: `E2E_ONLY=kbpreset`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[BRAIN]] · [[ui-design]] · [[settings]] · [[smart-welcome]] · [[i18n]] · [[security-kvkk]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `help-a11y.test.cjs`, `keybindings.test.cjs`
+- **Denetleyen testler:** `keybinding-presets.test.cjs`, `help-a11y.test.cjs`, `keybindings.test.cjs`
 - **İzlediği kod:** `src/services/shortcutSheet.ts`, `src/components/ShortcutSheet.tsx`, `src/services/gettingStarted.ts`, `src/components/GettingStarted.tsx`, `src/services/announcer.ts`, `src/components/HelpLayer.tsx`, `src/services/keybindings.ts`, `src/services/shortcutHandler.ts`, `src/components/KeybindingsEditor.tsx`, `src/i18n/uiTextHelp.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[settings]] (kod ×2, test ×1) · [[smart-welcome]] (kod ×2, test ×1) · [[ui-design]] (kod ×2, test ×1) · [[i18n]] (kod ×1)
 - **Açık işler:** [[20261223-164225-yardim-erisilebilirlik-65bf|23.12.2026 · yardim-erisilebilirlik]]: NVDA/Narrator ve Windows Yüksek Karşıtlık elle denenmeli (Ctrl+F1 Monaco odaktayken, Esc …
+- **Son devir notları:** [[20261224-171944-ozellik-dilim-3-692b|24.12.2026 · ozellik-dilim-3]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yardım ve erişilebilirlik kısayol hızlı başvurusu, Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast|23.12.2026 — Yardım ve erişilebilirlik: kısayol hızlı b…]]
 - **Son sürümler (tahmini):** [[v1.36.0]] · [[v1.24.0]] · [[v1.5.0]]
 - **Harita:** [[MAP]]

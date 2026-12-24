@@ -5,7 +5,7 @@ import '../i18n/uiTextComp';
 import { useFocusTrap } from '../services/useFocusTrap';
 import {
   COMMANDS, assign, checkAssignable, comboFromEvent, conflictsFor, findConflicts, formatCombo, getCommand, getOverrides, resolveBindings,
-  resetOne, setOverrides, subscribeBindings, type KbCommand
+  resetOne, setOverrides, subscribeBindings, presetOverrides, PRESET_IDS, type KbCommand, type Overrides, type PresetId
 } from '../services/keybindings';
 
 // Klavye kısayolu düzenleyici (F-04). Ayarlar sayfasına gömülebilir (embedded) ya da pencere olarak açılır.
@@ -24,6 +24,8 @@ export const KeybindingsEditor: React.FC<{ onClose?: () => void; embedded?: bool
   const [capturing, setCapturing] = useState<string | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
   const [err, setErr] = useState<TextKey | null>(null);
+  const [undo, setUndo] = useState<Overrides | null>(null); // ön ayar uygulanmadan önceki özel atamalar (tek adım geri alma)
+  const [note, setNote] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const capRef = useRef<string | null>(null);
   capRef.current = capturing;
@@ -74,6 +76,11 @@ export const KeybindingsEditor: React.FC<{ onClose?: () => void; embedded?: bool
             className="bg-transparent outline-none flex-1 min-w-0 text-zinc-200 placeholder:text-zinc-500"
           />
         </label>
+        <select aria-label={t('kbPreset')} title={t('kbPreset')} data-kb-preset value="" className="h-8 rounded border border-nv-border bg-nv-side text-[12.5px] text-zinc-300 px-1.5 shrink-0"
+          onChange={(e) => { const id = e.target.value as PresetId; if (!id) return; setUndo(getOverrides()); setOverrides(presetOverrides(id)); setCapturing(null); setPending(null); setErr(null); setNote(true); }}>
+          <option value="">{t('kbPreset')}…</option>
+          {PRESET_IDS.map((id) => <option key={id} value={id}>{t(id === 'default' ? 'kbPresetDefault' : id === 'jetbrains' ? 'kbPresetJetbrains' : 'kbPresetSublime')}</option>)}
+        </select>
         {customCount > 0 && (
           <button className="btn-ghost shrink-0" onClick={() => { setOverrides({}); setCapturing(null); setPending(null); setErr(null); }}>{t('kbResetAll')}</button>
         )}
@@ -82,6 +89,12 @@ export const KeybindingsEditor: React.FC<{ onClose?: () => void; embedded?: bool
         )}
       </div>
 
+      {note && (
+        <div role="status" data-kb-preset-note className={`flex items-center gap-2 text-[12px] text-zinc-400 ${embedded ? 'mb-2' : 'px-4 pb-2'}`}>
+          <span>{t('kbPresetApplied')}</span>
+          {undo && <button className="btn-ghost h-6!" onClick={() => { setOverrides(undo); setUndo(null); setNote(false); }}>{t('kbPresetUndo')}</button>}
+        </div>
+      )}
       {Object.keys(conflicts).length > 0 && (
         <div role="alert" className={`text-[12px] text-amber-300 ${embedded ? 'mb-2' : 'px-4 pb-2'}`}>{t('kbConflictsBanner')}</div>
       )}

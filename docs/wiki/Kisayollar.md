@@ -2,6 +2,8 @@
 
 macOS'ta `Ctrl` yerine `⌘` kullanılır. Hepsini Ayarlar → Kısayollar'dan değiştirebilirsin.
 
+Kısayol ön ayarları: Ayarlar → Kısayollar'da **Ön ayar** seç (Varsayılan/VS Code, JetBrains, Sublime Text). Ön ayar kendi özel kısayollarının yerine geçer; hemen ardından **Geri al** ile eskilerini döndürebilirsin.
+
 | Eylem | Kısayol |
 |---|---|
 | Dosya aç | `Ctrl+P` (satır için `dosya:satır`) |

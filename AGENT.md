@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 24.12.2026: 6. iş yükü dilim 3: klavye ön ayarları JetBrains/Sublime (F31) + geri al; e2e kbpreset. Not: listedeki F1 (yapısal seçim: Monaco Shift+Alt+Sağ yerleşik), F6 (oturum geri yükleme: useSessionPersistence), F18 (görev çalıştırıcı: TaskPicker), F24 (SQLite geçmişi/dışa aktarma), F32 (zen), F35 (Başlarken) zaten var. Açık: yok. <!-- alan: shortcuts -->
 - 24.12.2026: 6. iş yükü dilim 2: diyagram SVG/PNG dışa aktarma (F26) eklenti şablon türleri hello/active-file/search (F28) ve seçimi snippet'e dönüştür (F4). Açık: yok. <!-- alan: extensions -->
 - 24.12.2026: 6. iş yükü dilim 1: commit mesajı ipuçları (F9) ve sohbet dışa aktarmada sır maskeleme (F16 eksiği). Listedeki bazı maddeler zaten vardı (sohbet dışa aktarma, zen, SQLite geçmişi, Başlarken); yalnız gerçek boşluklar yapılır. Açık: yok. <!-- alan: git-github -->
 - 24.12.2026: 6. toplu iş yükü (YENİ ÖZELLİKLER) listelendi: docs/brain/details/is-yuku-6-tur.md (37 madde: editör, git/işbirliği, yapay zekâ, terminal, görüntüleyici, eklenti, kişiselleştirme, başlangıç; hızlı kazanımlar ilk). Açık: 6. iş yükü özellikleri sırayla alınacak, kurucu kararı bekleyenler listenin sonunda. <!-- alan: brain-maintenance -->
@@ -165,5 +166,4 @@ Kurallar:
 - 24.12.2026: Ajanlar penceresi terminalinde Hatayı yapay zekâya sor: ana terminaldeki TerminalAskDialog aynen, onaydan sonra Ajanlar sohbetine gider. Açık: gerçek Ajanlar penceresinde (ikinci Electron penceresi) uçtan uca denenmedi; kablolama ve mantık testlidir. zsh/macOS kabuğu bu makinede denenemedi. <!-- alan: terminal --> <!-- alan: terminal -->
 - 24.12.2026: window.confirm kalmadı (useConfirm + confirmBridge/ConfirmHost), role=radio grupları roving tabindex + ok tuşları, kontrast ve açık tema AA, uiTextOpenItems dağıtıldı. Açık: ConfirmHost yalnız ana pencerede (HelpLayer); Ajanlar penceresi kökünde servis onayı çağıracak yeni kod eklenirse orada da bağlanmalı (işleyici yoksa onay verilmez); ok tuşlu seçenek gruplarının her biri gerçek Electron'da elle denenmedi (yalnız Yeni proje ve gezgin Sil e2e'de). <!-- alan: ui-design --> <!-- alan: ui-design -->
 - 24.12.2026: edit_lines son gerçek satırı değiştirince sondaki satır sonunu düşürme hatası düzeltildi (LF/CRLF/satır sonsuz regresyon testleri). Açık: yok. <!-- alan: text-buffer --> <!-- alan: text-buffer -->
-- 24.12.2026: Çakışma çözücü (git-conflicts.cjs + ConflictResolver), fark editörü kenar çubuğu satır seçimi, git:hunkLines sayfalama, yürütme biti, DiffHunks/GitPanel ortak onay penceresi eklendi; testler git-conflicts/git-gutter/git-paging, e2e git3. Açık: Windows'ta yürütme biti POSIX yolu denenmedi; AgentCommitBar ve BranchPicker içinde window.confirm kaldı. <!-- alan: git-github -->
 <!-- durum:end -->
