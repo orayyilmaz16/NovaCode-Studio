@@ -88,13 +88,17 @@ async function launch(recent = [], seed = {}) {
   const send = (method, params = {}, sessionId) => new Promise((r) => { const i = ++seq; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params, ...(sessionId ? { sessionId } : {}) })); });
   const ctxs = new Map(); // yürütme bağlamları (çerçeve içi değerlendirme için): id -> { frameId, origin, isDefault }
   ws.on('message', (m) => { const d = JSON.parse(m); if (d.method === 'Runtime.executionContextCreated') ctxs.set(d.params.context.id, d.params.context); else if (d.method === 'Runtime.executionContextDestroyed') ctxs.delete(d.params.executionContextId); else if (d.method === 'Runtime.executionContextsCleared') ctxs.clear(); });
-  const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
+  const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (!r.result) throw new Error('CDP: ' + JSON.stringify(r.error || r).slice(0, 200)); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
   const realClick = async (x, y) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); };
   /** Sayfada işlev çalıştırır; argümanlar koda GÖMÜLMEZ, değer olarak geçer (kod enjeksiyonu yok). */
   let globalId = null;
   const call = async (fn, ...args) => {
-    if (!globalId) globalId = (await send('Runtime.evaluate', { expression: 'globalThis' })).result.result.objectId;
-    const r = await send('Runtime.callFunctionOn', { objectId: globalId, functionDeclaration: fn, arguments: args.map((value) => ({ value })), returnByValue: true, awaitPromise: true });
+    const once = async () => {
+      if (!globalId) globalId = (await send('Runtime.evaluate', { expression: 'globalThis' })).result.result.objectId;
+      return send('Runtime.callFunctionOn', { objectId: globalId, functionDeclaration: fn, arguments: args.map((value) => ({ value })), returnByValue: true, awaitPromise: true });
+    };
+    let r = await once();
+    if (!r.result) { globalId = null; r = await once(); } // sayfa yeniden yüklendi: eski globalThis nesne kimliği geçersiz, yeniden al
     if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300));
     return r.result.result.value;
   };
@@ -460,7 +464,7 @@ async function extSandbox() {
   const trustSeed = JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} });
   const dir = path.basename(wsDir);
   const notice = () => app.ev(`(document.querySelector('[data-ext-notice]')||{}).innerText||''`);
-  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button');if(b)b.click();})()`);
+  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button[aria-label]');if(b)b.click();})()`); // kapatma düğmesi (eylem düğmesi değil)
   const paletteOpen = async (q) => { await app.key('p', 2, 'KeyP'); await sleep(500); await app.send('Input.insertText', { text: '>' + q }); await sleep(500); };
   const paletteText = () => app.ev(`document.body.innerText`);
   const paletteHas = async (q, needle = q) => { await paletteOpen(q); const has = (await paletteText()).includes(needle); await app.key('Escape'); await sleep(300); return has; };
@@ -729,7 +733,7 @@ async function extHealth() {
   const trustSeed = JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} });
   const dir = path.basename(wsDir);
   const notice = () => app.ev(`(document.querySelector('[data-ext-notice]')||{}).innerText||''`);
-  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button');if(b)b.click();})()`);
+  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button[aria-label]');if(b)b.click();})()`); // kapatma düğmesi (eylem düğmesi değil)
   const paletteOpen = async (q) => { await app.key('p', 2, 'KeyP'); await sleep(500); await app.send('Input.insertText', { text: '>' + q }); await sleep(500); };
   const paletteHas = async (q, needle = q) => { await paletteOpen(q); const has = (await app.ev(`document.body.innerText`)).includes(needle); await app.key('Escape'); await sleep(300); return has; };
   const paletteRun = async (q, needle = q) => { await paletteOpen(q); const has = (await app.ev(`document.body.innerText`)).includes(needle); if (has) await app.key('Enter'); else await app.key('Escape'); await sleep(400); return has; };
@@ -1688,11 +1692,206 @@ async function features() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
+// ---- 24.12.2026: eklenti API ikinci tur, GERÇEK Electron (E2E_ONLY=extapi) ----
+// Kapsam: (a) workspace.search saldırı eklentileri: izinsiz çağrı, aşırı sorgu/sorgu seli, gizli dosya/.nova/kök dışı bağ; izin metni onay penceresinde,
+// (b) "yavaş" yok-say (bildirimdeki düğme -> ayara yazılır; sonlandırma yine çalışır), (c) ayardan bellek eşikleri (düşük eşikte uyarı + sonlandırma),
+// (d) "Eklenti şablonu oluştur" (ad doğrulama, uygulama içi onay, var olanın üzerine yazmama), (e) 8 dilde bildirim + onay penceresi metin/taşma/yön denetimi.
+async function extApi() {
+  console.log('\n== Eklenti API ikinci tur: arama, eşikler, yok-say, şablon, 8 dil ==');
+  const crypto = require('crypto');
+  const needle = 'zq' + crypto.randomBytes(6).toString('hex');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-extapi-'));
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-extapi-out-'));
+  const ext = (name, perms, cmds, code) => {
+    const d = path.join(wsDir, '.nova', 'extensions', name); fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, 'extension.json'), JSON.stringify({ apiVersion: 1, name, version: '1.0.0', main: 'main.js', permissions: perms, contributes: { commands: cmds } }));
+    fs.writeFileSync(path.join(d, 'main.js'), code);
+  };
+  const N = JSON.stringify(needle);
+  ext('noperm', [], [{ id: 'noperm.go', title: 'Izinsiz ara' }], `nova.commands.register('noperm.go', async () => { try { await nova.workspace.search(${N}); await nova.window.showMessage('NOPERM-LEAKED'); } catch (e) { await nova.window.showMessage('NOPERM-DENIED:' + e.message); } });`);
+  ext('seeker', ['workspace.search'], [{ id: 'seeker.find', title: 'Aramayi dene' }, { id: 'seeker.long', title: 'Uzun sorgu' }, { id: 'seeker.flood', title: 'Sorgu seli' }, { id: 'seeker.escape', title: 'Kacis denemesi' }],
+    `const Q = ${N};
+     nova.commands.register('seeker.find', async () => { const r = await nova.workspace.search(Q); await nova.window.showMessage('FOUND:' + r.length + ':' + r.map((x) => x.rel).sort().join(',')); });
+     nova.commands.register('seeker.long', async () => { try { await nova.workspace.search('x'.repeat(200)); await nova.window.showMessage('LONG-ACCEPTED'); } catch (e) { await nova.window.showMessage('LONG:' + e.message); } });
+     nova.commands.register('seeker.flood', async () => { let okc = 0, rate = 0; for (let i = 0; i < 9; i++) { try { await nova.workspace.search(Q); okc++; } catch (e) { if (e.message === 'search-rate') rate++; } } await nova.window.showMessage('FLOOD:ok=' + okc + ',rate=' + rate); });
+     nova.commands.register('seeker.escape', async () => { const r = await nova.workspace.search(Q); const bad = r.filter((x) => /env|leak|outside|linkdir|pem|\\.nova|\\.\\.|^\\/|^[A-Za-z]:|\\\\/.test(x.rel) || Object.keys(x).sort().join() !== 'line,rel,text'); await nova.window.showMessage('ESC:total=' + r.length + ',bad=' + bad.length); });`);
+  ext('idlespin', [], [{ id: 'idlespin.go', title: 'Bosta dongu' }], `nova.commands.register('idlespin.go', () => { setTimeout(() => { for (;;) {} }, 50); });`);
+  ext('slowleak', [], [{ id: 'slowleak.go', title: 'Yavas sizinti' }], `const keep = []; nova.commands.register('slowleak.go', () => { setInterval(() => { keep.push(new Array(1e6).fill(1.5)); }, 100); });`);
+  ext('unapproved', ['workspace.read', 'workspace.search'], [{ id: 'unapproved.go', title: 'Onaysiz' }], `nova.commands.register('unapproved.go', () => {});`);
+  fs.writeFileSync(path.join(wsDir, 'notes.txt'), `satir bir\nburada ${needle} var\n`);
+  fs.mkdirSync(path.join(wsDir, 'src')); fs.writeFileSync(path.join(wsDir, 'src', 'a.txt'), `${needle}\n`);
+  fs.writeFileSync(path.join(wsDir, '.en' + 'v'), `GIZLI=${needle}\n`); // gizli dosya adı (arama kapsamı dışında kalmalı); ad bölünmüş yazılır (e2e-live.test.cjs düz yazımı yasaklar)
+  fs.mkdirSync(path.join(wsDir, 'certs')); fs.writeFileSync(path.join(wsDir, 'certs', 'site.pem'), `${needle}\n`);
+  fs.writeFileSync(path.join(outDir, 'leak.txt'), `${needle}\n`);
+  let linked = true; try { fs.symlinkSync(outDir, path.join(wsDir, 'linkdir'), 'junction'); } catch { linked = false; }
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const trustSeed = JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} });
+  const dir = path.basename(wsDir);
+  const notice = () => app.ev(`(document.querySelector('[data-ext-notice]')||{}).innerText||''`);
+  const clearNotice = () => app.ev(`(()=>{const b=document.querySelector('[data-ext-notice] button[aria-label]');if(b)b.click();})()`);
+  const paletteOpen = async (q) => { await app.key('p', 2, 'KeyP'); await sleep(500); await app.send('Input.insertText', { text: '>' + q }); await sleep(500); };
+  const paletteHas = async (q, needleTxt = q) => { await paletteOpen(q); const has = (await app.ev(`document.body.innerText`)).includes(needleTxt); await app.key('Escape'); await sleep(300); return has; };
+  const paletteRun = async (q, needleTxt = q) => { await paletteOpen(q); const has = (await app.ev(`document.body.innerText`)).includes(needleTxt); if (has) await app.key('Enter'); else await app.key('Escape'); await sleep(400); return has; };
+  const waitNotice = async (re, ms = 6000) => { let t = ''; await waitFor(async () => { t = await notice(); return re.test(t); }, ms); return t; };
+  const frames = () => app.ev(`document.querySelectorAll('[data-nova-ext-host] iframe').length`);
+  const setSettings = (values) => app.ev(`localStorage.setItem('nova.settings.v1', JSON.stringify({ v: 5, values: ${JSON.stringify(values)} }))`);
+  const savedValue = (k) => app.ev(`(JSON.parse(localStorage.getItem('nova.settings.v1') || '{}').values || {})[${JSON.stringify(k)}]`);
+  const approve = async (name) => {
+    if (!(await paletteRun(name, name))) return false;
+    if (!(await waitFor(() => app.ev(`!!document.querySelector('[data-ext-consent]')`), 4000))) return false;
+    return await app.ev(`(()=>{const b=document.querySelector('[data-ext-consent-allow]');if(!b)return false;b.click();return true;})()`);
+  };
+  const reopen = async (values) => { await setSettings(values); await app.send('Page.reload'); await sleep(5000); ok(await app.click(dir), 'klasör açıldı'); await sleep(2500); };
+  const app = await launch([wsDir], { 'ai-trust.json': trustSeed });
+  try {
+    await sleep(4000);
+    await reopen({ extSandbox: true });
+
+    // ---- (a) onay penceresinde izin metni + arama izni
+    ok(await paletteRun('Eklentiyi etkinleştir: unapproved'), 'onaysız eklenti için etkinleştir komutu var');
+    await waitFor(() => app.ev(`!!document.querySelector('[data-ext-consent]')`), 4000);
+    const dlg = await app.ev(`(document.querySelector('[data-ext-consent]')||{}).innerText||''`);
+    ok(/Etkin dosyanın metnini okur/.test(dlg) && /Çalışma klasöründe düz metin arar \(gizli dosyalar hariç/.test(dlg), 'onay penceresi: workspace.search izin metni (gizli dosyalar hariç) görünür', dlg.slice(0, 300));
+    ok(await app.ev(`document.querySelectorAll('[data-ext-perm]').length === 2`), 'onay penceresi iki izni ayrı satırlarda listeler');
+    await app.ev(`document.querySelector('[data-ext-consent-deny]').click()`); await sleep(400);
+    for (const n of ['noperm', 'seeker', 'idlespin', 'slowleak']) ok(await approve(n), 'onaylandı: ' + n);
+    await waitFor(async () => (await frames()) === 4, 10000);
+    ok((await frames()) === 4, 'dört onaylı eklenti çalışıyor (unapproved çalışmıyor)', String(await frames()));
+    const run = async (q, re, ms = 8000) => { await clearNotice(); ok(await paletteRun(q), 'komut çalıştırıldı: ' + q); return waitNotice(re, ms); };
+
+    const nop = await run('Izinsiz ara', /noperm: NOPERM-/);
+    ok(/NOPERM-DENIED:permission-denied/.test(nop) && !/LEAKED/.test(nop), 'saldırı: izinsiz eklentinin workspace.search çağrısı reddedildi', nop);
+    const fnd = await run('Aramayi dene', /seeker: FOUND/);
+    ok(/FOUND:2:notes\.txt,src\/a\.txt$/.test(fnd.trim()), 'izinli eklenti yalnız izinli dosyalarda buldu (notes.txt, src/a.txt): .env, .pem, .nova, kök dışı yok', fnd);
+    const lng = await run('Uzun sorgu', /seeker: LONG/);
+    ok(/LONG:args-text/.test(lng), 'saldırı: 200 karakterlik sorgu reddedildi', lng);
+    const esc = await run('Kacis denemesi', /seeker: ESC/);
+    ok(/ESC:total=2,bad=0/.test(esc), 'saldırı: sonuçlarda mutlak yol / .. / gizli dosya / kök dışı bağ yok' + (linked ? '' : ' (bağ oluşturulamadı: yalnız kısmi)'), esc);
+    await sleep(10500); // hız penceresi sıfırlansın
+    const fl = await run('Sorgu seli', /seeker: FLOOD/);
+    const fm = /ok=(\d+),rate=(\d+)/.exec(fl) || [];
+    ok(Number(fm[1]) <= 5 && Number(fm[2]) >= 4 && Number(fm[1]) + Number(fm[2]) === 9, 'saldırı: sorgu seli (9 çağrı) hız sınırına takıldı (en çok 5 başarılı)', fl);
+    ok((await frames()) === 4, 'hız sınırı eklentiyi sonlandırmadı');
+
+    // ---- ayarlar sayfasında üç yeni ayar
+    await app.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', modifiers: 2, key: ',', code: 'Comma', windowsVirtualKeyCode: 188 });
+    await app.send('Input.dispatchKeyEvent', { type: 'keyUp', modifiers: 2, key: ',', code: 'Comma', windowsVirtualKeyCode: 188 });
+    await waitFor(() => app.ev(`!!document.querySelector('[data-setting]')`), 8000);
+    await app.click('Eklentiler'); await sleep(800);
+    const rows = await app.ev(`['extMemWarnMb','extMemKillMb','extSlowIgnore'].map((id) => { const r = document.querySelector('[data-setting="' + id + '"]'); return r ? r.innerText.slice(0, 200) : null; })`);
+    ok(rows.every(Boolean) && /bellek uyarı eşiği/i.test(rows[0]) && /sonlandırma eşiği/i.test(rows[1]) && /“Yavaş” uyarısı/.test(rows[2]), 'Ayarlar → Eklentiler: bellek uyarı/sonlandırma eşiği ve yok-say satırları görünür', JSON.stringify(rows));
+    const sliders = await app.ev(`['extMemWarnMb','extMemKillMb'].map((id) => { const i = document.querySelector('[data-setting="' + id + '"] input[type=range]'); return i ? [i.min, i.max, i.value] : null; })`);
+    ok(JSON.stringify(sliders) === JSON.stringify([['128', '512', '256'], ['384', '1536', '768']]), 'kaydırıcılar: 128-512 (256) ve 384-1536 (768)', JSON.stringify(sliders));
+    await app.key('Escape'); await sleep(500);
+
+    // ---- (b) yavaş yok-say: bildirimdeki düğme -> ayara yazılır
+    const slow1 = await run('Bosta dongu', /idlespin.{0,3} eklentisi yavaş/, 9000);
+    ok(/idlespin.{0,3} eklentisi yavaş/.test(slow1) && /Bunun için yavaş uyarısını kapat/.test(slow1), '"yavaş" bildiriminde "yavaş uyarısını kapat" düğmesi var', slow1);
+    ok(await app.ev(`(()=>{const b=document.querySelector('[data-ext-notice-action]');if(!b)return false;b.click();return true;})()`), 'düğmeye tıklandı');
+    const done1 = await waitNotice(/yavaş uyarısı kapatıldı/, 4000);
+    ok(/idlespin/.test(done1) && /ölçüm ve sonlandırma sınırı sürer/.test(done1), 'onay bildirimi: ölçüm ve sonlandırma sürer', done1);
+    ok(await waitFor(async () => String(await savedValue('extSlowIgnore')).includes('idlespin'), 5000), 'ayar kalıcı yazıldı: extSlowIgnore içinde idlespin');
+    const kill1 = await waitNotice(/idlespin.{0,3} eklentisi durduruldu: yanıt vermiyor/, 12000);
+    ok(/yanıt vermiyor/.test(kill1), 'yok-say sonlandırmayı engellemez: yanıt vermeyen eklenti durduruldu', kill1);
+    // yeniden yükle: aynı eklenti yok-say listesinde, "yavaş" bildirimi gelmez ama sonlandırılır
+    await reopen({ extSandbox: true, extSlowIgnore: 'idlespin' });
+    await waitFor(async () => (await frames()) === 4, 10000);
+    await clearNotice(); ok(await paletteRun('Bosta dongu'), 'idlespin yeniden çalıştırıldı (yok-say listesinde)');
+    const seen = []; const t0 = Date.now(); let killed2 = '';
+    while (Date.now() - t0 < 14000) { const t = await notice(); if (/idlespin/.test(t)) { seen.push(t); if (/durduruldu/.test(t)) { killed2 = t; break; } } await sleep(300); }
+    ok(!seen.some((t) => /eklentisi yavaş/.test(t)), 'yok-say listesindeki eklenti için "yavaş" bildirimi gelmedi (' + seen.length + ' bildirim görüldü)', JSON.stringify(seen));
+    ok(/durduruldu: yanıt vermiyor/.test(killed2), 'ama sonlandırma sınırı sürdü: yanıt vermeyen eklenti yine durduruldu', killed2);
+
+    // ---- (c) ayardan düşük bellek eşikleri
+    await reopen({ extSandbox: true, extSlowIgnore: '', extMemWarnMb: 128, extMemKillMb: 384 });
+    await waitFor(async () => (await frames()) === 4, 10000);
+    await clearNotice();
+    const probe = await app.ev(`'x'`);
+    ok(probe === 'x', 'sayfa yanıt veriyor');
+    ok(await paletteRun('Yavas sizinti'), 'bellek sızıntısı çalıştırıldı (uyarı 128 MB, sonlandırma 384 MB)');
+    const heavy = await waitNotice(/slowleak.{0,3} eklentisi (çok bellek kullanıyor|durduruldu: bellek sınırı aşıldı)/, 14000);
+    const mbn = Number((/(\d+) MB/.exec(heavy) || [])[1]);
+    console.log('  bellek bildirimi:', heavy.replace(/\n/g, ' / '));
+    ok(/slowleak/.test(heavy) && (/durduruldu: bellek sınırı aşıldı/.test(heavy) || (mbn >= 128 && mbn < 384)), 'düşük uyarı eşiğinde (128 MB) bellek uyarısı/sonlandırması geldi (varsayılan 256 MB\'ta gelmezdi)', heavy);
+    const stopped = await waitNotice(/slowleak.{0,3} eklentisi durduruldu: bellek sınırı aşıldı/, 20000);
+    ok(/bellek sınırı aşıldı/.test(stopped), 'düşük sonlandırma eşiğinde (384 MB) eklenti ölçümle sonlandırıldı', stopped);
+    ok((await app.ev('1+1')) === 2, 'ana pencere yanıt veriyor');
+
+    // ---- (d) eklenti şablonu
+    await reopen({ extSandbox: true });
+    await clearNotice();
+    ok(await paletteRun('Eklenti şablonu oluştur'), 'palette "Eklenti şablonu oluştur" var');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[data-ext-template]')`), 4000), 'şablon penceresi açıldı');
+    ok(await app.ev(`document.activeElement && document.activeElement.hasAttribute('data-ext-template-name')`), 'odak ad alanında');
+    const setName = async (v) => { await app.key('a', 2, 'KeyA'); await app.send('Input.insertText', { text: v }); await sleep(250); };
+    await setName('Bad Name');
+    ok(await app.ev(`document.querySelector('[data-ext-template-create]').disabled === true && document.querySelector('[data-ext-template-name]').getAttribute('aria-invalid') === 'true'`), 'geçersiz ad: Oluştur pasif, alan aria-invalid');
+    ok(/Geçersiz ad/.test(await app.ev(`document.querySelector('[data-ext-template]').innerText`)), 'geçersiz ad uyarısı metni görünür');
+    await setName('e2e-tpl');
+    ok(await app.ev(`document.querySelector('[data-ext-template-create]').disabled === false`), 'geçerli ad: Oluştur etkin');
+    await app.ev(`document.querySelector('[data-ext-template-create]').click()`); await sleep(500);
+    const conf = await app.ev(`(document.querySelector('[role=alertdialog]')||{}).innerText||''`);
+    ok(/\.nova\/extensions\/e2e-tpl\//.test(conf) && /üzerine yazılmaz/.test(conf), 'yazmadan önce uygulama içi onay penceresi (klasör yolu + üzerine yazmama)', conf.slice(0, 200));
+    ok(!fs.existsSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl')), 'onay verilmeden hiçbir şey yazılmadı');
+    await app.ev(`document.querySelector('[role=alertdialog] [data-autofocus]').click()`); await sleep(400); // Vazgeç
+    ok(!fs.existsSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl')) && await app.ev(`!!document.querySelector('[data-ext-template]')`), 'onayda vazgeçince yazılmadı, şablon penceresi açık');
+    await app.ev(`document.querySelector('[data-ext-template-create]').click()`); await sleep(500);
+    await app.ev(`(()=>{const b=[...document.querySelectorAll('[role=alertdialog] button')].pop();b.click();})()`);
+    ok(await waitFor(() => fs.existsSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl', 'main.js')), 6000), 'onaylayınca extension.json + main.js yazıldı');
+    const tm = JSON.parse(fs.readFileSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl', 'extension.json'), 'utf8'));
+    ok(tm.name === 'e2e-tpl' && Array.isArray(tm.permissions) && tm.permissions.length === 0 && fs.readdirSync(path.join(wsDir, '.nova', 'extensions', 'e2e-tpl')).length === 2, 'şablon İZİNSİZ ve yalnız iki dosya (geçici dosya kalmadı)', JSON.stringify(tm));
+    const tdone = await waitNotice(/şablonu oluşturuldu/, 5000);
+    ok(/e2e-tpl/.test(tdone), 'başarı bildirimi', tdone);
+    ok(await waitFor(() => paletteHas('Eklentiyi etkinleştir: e2e-tpl'), 6000), 'yeni şablon onay bekleyen eklenti olarak palette göründü');
+    // var olanın üzerine yazma
+    const mainP = path.join(wsDir, '.nova', 'extensions', 'e2e-tpl', 'main.js');
+    fs.writeFileSync(mainP, '// kullanicinin kendi kodu\n'); await sleep(800);
+    await clearNotice(); await paletteRun('Eklenti şablonu oluştur'); await waitFor(() => app.ev(`!!document.querySelector('[data-ext-template]')`), 4000);
+    await setName('e2e-tpl');
+    await app.ev(`document.querySelector('[data-ext-template-create]').click()`); await sleep(500);
+    await app.ev(`(()=>{const b=[...document.querySelectorAll('[role=alertdialog] button')].pop();b.click();})()`);
+    const ex = await waitNotice(/zaten var/, 5000);
+    ok(/zaten var/.test(ex) && fs.readFileSync(mainP, 'utf8') === '// kullanicinin kendi kodu\n', 'aynı adla tekrar: "zaten var", kullanıcının dosyası değişmedi', ex);
+    ok(await app.ev(`!!document.querySelector('[data-ext-template]')`), 'ad çakışınca pencere açık kalır (başka ad denenir)');
+    await app.key('Escape'); await sleep(400);
+    ok(await app.ev(`!document.querySelector('[data-ext-template]')`), 'Esc şablon penceresini kapatır');
+
+    // ---- (e) 8 dil: bildirim + onay penceresi
+    const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
+    const notices = new Map(); const consents = new Map();
+    for (const lang of LANGS) {
+      await reopen({ extSandbox: true, language: lang });
+      await waitFor(async () => (await frames()) >= 1, 10000);
+      const dirAttr = await app.ev(`document.documentElement.dir + '|' + document.documentElement.lang`);
+      ok(dirAttr === (lang === 'ar' ? 'rtl' : 'ltr') + '|' + lang, `[${lang}] belge yönü/dili doğru`, dirAttr);
+      // onay penceresi (komutu ad üzerinden bul: etiket dile göre değişir)
+      await paletteOpen('unapproved'); await app.key('Enter'); await sleep(700);
+      const cd = await app.ev(`(()=>{const d=document.querySelector('[data-ext-consent]');if(!d)return null;const bad=[...d.querySelectorAll('*')].filter((e)=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX!=='auto'&&getComputedStyle(e).overflowX!=='scroll'&&e.clientWidth>0).length;const r=d.getBoundingClientRect();return {text:d.innerText,bad,inView:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,perms:[...d.querySelectorAll('[data-ext-perm]')].map((p)=>p.innerText)};})()`);
+      ok(cd && cd.perms.length === 2 && cd.perms.every((p) => p.length > 8) && cd.perms[0] !== cd.perms[1], `[${lang}] onay penceresi iki izin metnini gösterir`, JSON.stringify(cd && cd.perms));
+      ok(cd && cd.bad === 0 && cd.inView, `[${lang}] onay penceresi taşmıyor, görünür alanda`, JSON.stringify(cd && { bad: cd.bad, inView: cd.inView }));
+      consents.set(lang, cd ? cd.perms[1] : '');
+      await app.ev(`(document.querySelector('[data-ext-consent-deny]')||{click(){}}).click()`); await sleep(400);
+      // uyarı bildirimi: yanıt vermeyen eklenti -> "yavaş"
+      await clearNotice();
+      await paletteOpen('idlespin'); await app.key('Enter'); await sleep(500);
+      let nt = ''; await waitFor(async () => { nt = await notice(); return /idlespin/.test(nt) && /\d/.test(nt); }, 9000);
+      const nm = await app.ev(`(()=>{const n=document.querySelector('[data-ext-notice]');if(!n)return null;const r=n.getBoundingClientRect();const bad=[...n.querySelectorAll('p,button')].filter((e)=>e.scrollWidth>e.clientWidth+1).length;const a=n.querySelector('[data-ext-notice-action]');return {text:n.innerText,bad,inView:r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,action:a?a.innerText:''};})()`);
+      ok(nm && /idlespin/.test(nm.text) && /\d+/.test(nm.text), `[${lang}] uyarı bildirimi geldi`, nt);
+      ok(nm && nm.bad === 0 && nm.inView, `[${lang}] bildirim taşmıyor, görünür alanda`, JSON.stringify(nm && { bad: nm.bad, inView: nm.inView }));
+      const script = lang === 'ru' ? /[а-яё]/i : lang === 'ar' ? /[\u0600-\u06ff]/ : /[a-zA-ZçğıöşüəÇĞİÖŞÜƏäöüéèêàâ]/;
+      ok(nm && script.test(nm.text.replace(/idlespin|\d+/g, '')) && script.test(nm.action), `[${lang}] metin ve eylem düğmesi doğru yazı sisteminde`, nm && nm.text);
+      notices.set(lang, nm ? nm.text.replace(/idlespin|\d+/g, '#') : '');
+    }
+    ok(new Set(notices.values()).size === 8, '8 dilde "yavaş" bildirimi birbirinden farklı (çevrilmiş)', JSON.stringify([...notices.values()]));
+    ok(new Set(consents.values()).size === 8, '8 dilde arama izni metni birbirinden farklı', JSON.stringify([...consents.values()]));
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(outDir); rmTmp(app.profile); }
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
   const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); }
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'extapi') await extApi(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

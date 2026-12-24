@@ -4,9 +4,10 @@
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextExtSandbox';
 import '../i18n/uiTextOpenItems';
-import { validateManifest, type ExtManifest } from './extSandboxPolicy';
+import '../i18n/uiTextExtApi';
+import { DEFAULT_MEM_LIMITS, addSlowIgnore, parseSlowIgnore, resolveMemLimits, validateManifest, type ExtManifest, type MemLimits } from './extSandboxPolicy';
 import { ExtHost, type ExtStopReason } from './extSandboxHost';
-import { closeExtConsent, getExtCommands, openExtConsent, pushExtNotice, setExtCommands, type ExtCommandItem } from './extSandboxStore';
+import { closeExtConsent, getExtCommands, openExtConsent, openExtTemplate, pushExtNotice, setExtCommands, type ExtCommandItem } from './extSandboxStore';
 
 const tx = (k: string) => t(k as Parameters<typeof t>[0]);
 
@@ -20,6 +21,27 @@ export interface ExtSyncOpts {
 
 const WHY: Record<ExtStopReason, string> = { timeout: 'esbWhyTimeout', limit: 'esbWhyLimit', crash: 'esbWhyCrash', 'bad-message': 'esbWhyBad', 'start-failed': 'esbWhyStart', unresponsive: 'esbWhyHang', memory: 'esbWhyMemory' };
 const mbOf = (b: number) => String(Math.max(1, Math.round(b / (1024 * 1024))));
+
+// Ayardan gelen ayarlar (useExtSandbox köprüsü iletir): bellek eşikleri (MB), "yavaş" yok-say listesi (ham metin) ve listeyi ayara yazan işlev.
+// Eşikler ana süreçte de doğrulanır (extsb:setLimits); istemci ana sürecin ETKİN değerini kullanır, ulaşılamazsa aynı kuralın yerel sonucunu.
+let limits: MemLimits = DEFAULT_MEM_LIMITS;
+let ignoreRaw = '';
+let saveIgnore: ((v: string) => void) | null = null;
+let tuneSeq = 0;
+export function setExtTuning(o: { warnMb: unknown; killMb: unknown; slowIgnore: unknown; saveIgnore?: (v: string) => void }): void {
+  const r = resolveMemLimits(o.warnMb, o.killMb);
+  limits = { warnBytes: r.warnBytes, killBytes: r.killBytes };
+  ignoreRaw = typeof o.slowIgnore === 'string' ? o.slowIgnore : '';
+  if (o.saveIgnore) saveIgnore = o.saveIgnore;
+  const my = ++tuneSeq;
+  const api = window.electronAPI?.extSandbox;
+  if (!api?.setLimits) return;
+  void api.setLimits(r.warnMb, r.killMb).then((m) => {
+    if (my !== tuneSeq || !m || !m.ok || typeof m.warnMb !== 'number' || typeof m.killMb !== 'number') return;
+    const e = resolveMemLimits(m.warnMb, m.killMb); // ana sürecin etkin değeri (aynı kural, aynı sonuç)
+    limits = { warnBytes: e.warnBytes, killBytes: e.killBytes };
+  }).catch(() => { /* ana süreç ulaşılamıyor: yerel değer geçerli */ });
+}
 
 let host: ExtHost | null = null;
 let seq = 0;
@@ -45,6 +67,9 @@ function getHost(): ExtHost {
     readActive: () => activeGetter(),
     canRead: async (p) => !!(await window.electronAPI?.extSandbox?.canRead(p)),
     sample: async () => { const r = await window.electronAPI?.extSandbox?.metrics(); return r && r.ok ? r.items : null; },
+    limits: () => limits,
+    slowIgnored: () => parseSlowIgnore(ignoreRaw),
+    search: async (name, query) => { const r = await window.electronAPI?.extSandbox?.search(name, query); return r && r.ok && Array.isArray(r.results) ? r.results : null; },
     onMessage: (_name, text) => pushExtNotice(text),
     onStopped: (name, reason) => {
       setExtCommands(getExtCommands().filter((c) => !c.id.startsWith(`extsb.${name}.`))); // durdurulan eklentinin komutları paletten düşer
@@ -52,7 +77,13 @@ function getHost(): ExtHost {
       void syncWatch();
       pushExtNotice(tx('esbStopped').replace('{name}', name).replace('{reason}', tx(WHY[reason])));
     },
-    onHealth: (name, kind, info) => pushExtNotice(kind === 'slow' ? tx('esbSlow').replace('{name}', name).replace('{ms}', String(Math.round(info.lagMs))) : tx('esbHeavy').replace('{name}', name).replace('{mb}', mbOf(info.memBytes ?? 0))),
+    onHealth: (name, kind, info) => {
+      if (kind !== 'slow') { pushExtNotice(tx('esbHeavy').replace('{name}', name).replace('{mb}', mbOf(info.memBytes ?? 0))); return; } // bellek uyarısı HİÇBİR ayarla susturulamaz
+      pushExtNotice(tx('esbSlow').replace('{name}', name).replace('{ms}', String(Math.round(info.lagMs))), saveIgnore ? {
+        label: tx('esbIgnoreSlow'),
+        run: () => { saveIgnore?.(addSlowIgnore(ignoreRaw, name)); pushExtNotice(tx('esbIgnoredDone').replace('{name}', name)); }
+      } : undefined);
+    },
   });
   return host;
 }
@@ -79,7 +110,7 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
   if (my !== seq || !sc.ok) return;
   scanSig = signature(sc.items);
   const h = getHost();
-  const cmds: ExtCommandItem[] = [];
+  const cmds: ExtCommandItem[] = [{ id: 'extsb.template', label: tx('esbCmdTemplate'), run: openExtTemplate }];
   let anyApproved = false;
   for (const it of sc.items) {
     if (!it.manifest || !it.digest) continue;
@@ -194,4 +225,19 @@ export async function approveExtension(dir: string, digest: string): Promise<voi
   const r = await api.approve(dir, digest);
   if (!r.ok) pushExtNotice(tx('esbApproveFailed'));
   if (last) await syncExtSandbox(last);
+}
+
+/** Palet "Eklenti şablonu oluştur": ana süreç `extsb:init` ile en az yetkili örneği yazar (var olanın üzerine yazmaz). Onay penceresi çağıranda alınır. */
+export async function createExtTemplate(name: string): Promise<'ok' | 'exists' | 'failed'> {
+  const api = window.electronAPI?.extSandbox;
+  if (!api?.init) { pushExtNotice(tx('esbTplFailed')); return 'failed'; }
+  const r = await api.init(name);
+  if (r.ok) {
+    pushExtNotice(tx('esbTplDone').replace(/\{name\}/g, name));
+    if (last) await syncExtSandbox(last);
+    return 'ok';
+  }
+  if (r.reason === 'exists') { pushExtNotice(tx('esbTplExists').replace('{name}', name)); return 'exists'; }
+  pushExtNotice(tx('esbTplFailed'));
+  return 'failed';
 }

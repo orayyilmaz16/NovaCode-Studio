@@ -23,7 +23,10 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261224-084312-eklenti-workspace-search-b49e|feat · Eklenti API'sine `workspace.search`]] → [[extensions]] · [[explorer]] · [[performance]]
+- [[20261224-084311-eklenti-sablonu-5630|feat · Eklenti şablonu oluştur]] → [[extensions]] · [[templates]] · [[search-palette]]
+- [[20261224-084309-eklenti-yavas-yoksay-747b|feat · "Yavaş" eklenti uyarısını eklenti bazında kapat]] → [[extensions]] · [[settings]] · [[performance]]
+- [[20261224-084308-eklenti-bellek-esikleri-28f9|feat · Eklenti bellek eşikleri ayarlanabilir]] → [[extensions]] · [[settings]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
