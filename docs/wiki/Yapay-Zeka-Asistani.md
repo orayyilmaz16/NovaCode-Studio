@@ -31,6 +31,16 @@ Sohbet başlığındaki yer imi düğmesi istem kitaplığını açar: sık kull
 
 **Sohbette arama:** açık sohbette `Ctrl+F` ile mesajlarda ara; eşleşmeler vurgulanır, `Enter` sonraki, `Shift+Enter` önceki eşleşmeye götürür, `Esc` kapatır.
 
+**Parametre türleri:** `{{ad:uzun}}` çok satırlı bir alan, `{{ad:seç(a|b|c)}}` bir seçim listesi açar (ilk seçenek varsayılandır; 2-20 seçenek). Geçersiz bir liste düz metin olarak kalır.
+
+**Klasördeki komutları yönet:** şablon penceresindeki "Klasördeki komutlar" bölümü `.nova/commands` dosyalarını listeler; kalemle düzenler (şablon formuna yükler, kaydederken üzerine yazma sorulur), çöp kutusuyla silersin (geri alınamaz, önce sorulur). Düzenleme ve silme için klasöre güvenmen gerekir.
+
+**Tüm sohbetlerde arama:** sohbet listesindeki arama kutusu bu cihazdaki bütün sohbetlerde başlığa ve mesaj metnine bakar; her sonucun altında eşleşen yerden bir alıntı görünür, tıklayınca sohbet açılır ve o mesaja gidilir. Arama yalnız cihazdaki geçmişte yapılır, hiçbir yere gönderilmez. Sohbet içi `Ctrl+F` artık kalın, kod ya da bağlantı sınırını aşan eşleşmeleri de bulur.
+
+**Ajan düzenlemelerinde satır satır kabul:** ajan bir dosyada değişiklik önerdiğinde onay kartındaki "Satırları seç" ile her değişen satırı ayrı ayrı kabul veya ret edebilirsin; "Seçilenleri uygula" yalnız işaretlediklerini yazar. Hiçbirini seçmezsen değişiklik reddedilmiş sayılır. "Onayla" eskisi gibi hepsini kabul eder. Ajan, değişikliğin yalnız bir kısmının kabul edildiğini görür ve sonucu yeniden kontrol eder.
+
+**Ollama model yöneticisi:** Ayarlar → Yapay zekâ bölümünde yüklü modelleri listele, yeni model indir (ilerleme çubuğuyla) ya da sil. Yalnız bu bilgisayardaki Ollama ile konuşur (127.0.0.1); indirmeyi Ollama yapar ve internet kotanı ile diskini kullanır, bu yüzden indirmeden önce sorulur. Model adı `ad`, `ad:etiket` ya da `alan/ad:etiket` biçiminde olmalıdır.
+
 ## İpuçları
 1. Ajan için bağlamı büyüt (`OLLAMA_CONTEXT_LENGTH=16384`).
 2. Küçük modeller (0.5b) tamamlama için uygundur, sohbet ve commit mesajı için 7b ve üstünü kullan.

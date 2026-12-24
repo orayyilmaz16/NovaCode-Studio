@@ -454,7 +454,7 @@ export type AiEvent = { runId: string } & (
   | { type: 'text'; text: string }
   | { type: 'tool'; id: string; name: string; input: Record<string, unknown> }
   | { type: 'tool_result'; id: string; ok: boolean; text: string }
-  | { type: 'approval'; id: string; tool: string; summary: string; preview: string; server?: string; mcpTool?: string; destructive?: boolean }
+  | { type: 'approval'; id: string; tool: string; summary: string; preview: string; server?: string; mcpTool?: string; destructive?: boolean; /** Satır satır kabul için değişen satırlar (ana süreç; sanitizeOps ile doğrulanır). */ ops?: unknown; total?: number }
   | { type: 'done'; usage?: { in: number; out: number }; changed?: string[]; cancelled?: boolean }
   | { type: 'error'; error: string }
 );
@@ -512,12 +512,25 @@ export interface ElectronBridge {
   ai: {
     run: (req: AiRunRequest) => Promise<{ success: boolean; error?: string }>;
     cancel: (runId: string) => Promise<{ success: boolean }>;
-    approve: (runId: string, id: string, allow: boolean) => Promise<{ success: boolean }>;
+    /** allow: true/false ya da satır satır kabul için seçilen değişiklik sıra numaraları. */
+    approve: (runId: string, id: string, allow: boolean | number[]) => Promise<{ success: boolean }>;
     whisperModels: () => Promise<{ default: string; models: { id: string; size: number }[] }>;
     transcribe: (req: { audio: ArrayBuffer; mime: string; lang?: string; model?: string }) => Promise<{ success: boolean; text?: string; error?: string }>;
     commands: () => Promise<{ name: string; template: string }[]>;
     /** Şablonu <kök>/.nova/commands/<ad>.md olarak yazar (ana süreç doğrular; var olan dosya yalnız overwrite ile ezilir). */
     commandWrite: (req: { name: string; text: string; overwrite?: boolean }) => Promise<{ success: true; rel: string; overwritten: boolean } | { success: false; error: 'no-workspace' | 'untrusted' | 'bad-name' | 'bad-text' | 'bad-dir' | 'bad-target' | 'exists' | 'write-failed' }>;
+    /** Klasördeki komutlar (.nova/commands): yalnız düz dosyalar; `editable` false ise yalnız silinebilir. */
+    commandList: () => Promise<{ success: boolean; trusted: boolean; items: { name: string; text: string; editable: boolean; bytes: number }[] }>;
+    commandDelete: (req: { name: string }) => Promise<{ success: true; rel: string } | { success: false; error: 'no-workspace' | 'untrusted' | 'bad-name' | 'bad-dir' | 'bad-target' | 'not-found' | 'write-failed' }>;
+    /** Çalışma alanı ayarı (.nova/settings.json): yalnız güvenilen klasör; içerik "yalnız fark" biçimidir (src/services/workspaceSettings.ts süzer). */
+    wsSettingsWrite: (req: { text: string; overwrite?: boolean }) => Promise<{ success: true; rel: string; overwritten: boolean } | { success: false; error: 'no-workspace' | 'untrusted' | 'bad-text' | 'bad-dir' | 'bad-target' | 'exists' | 'write-failed' }>;
+    wsSettingsRead: () => Promise<{ success: true; exists: false } | { success: true; exists: true; text: string } | { success: false; error: 'no-workspace' | 'untrusted' | 'bad-dir' | 'bad-target' | 'bad-text' | 'read-failed' }>;
+    /** Ollama model yöneticisi (yalnız yerel uç nokta). Çekme/silme `confirmed: true` ister (arayüz onayı). */
+    ollamaList: () => Promise<{ success: boolean; error?: string; models: { name: string; size: number; modified: string; params: string }[] }>;
+    ollamaPull: (req: { name: string; confirmed: boolean }) => Promise<{ success: boolean; error?: string; message?: string }>;
+    ollamaPullCancel: () => Promise<{ success: boolean }>;
+    ollamaDelete: (req: { name: string; confirmed: boolean }) => Promise<{ success: boolean; error?: string }>;
+    onOllamaPull?: (callback: (ev: { name: string; status?: string; percent?: number | null; total?: number; completed?: number; done?: boolean }) => void) => () => void;
     complete: (req: { id: string; prefix: string; suffix: string; fileName?: string; languageId?: string; singleLine?: boolean; stopAtBlank?: boolean; lineMode?: boolean; model?: string; maxTokens?: number; temperature?: number; prefixChars?: number; suffixChars?: number; count?: number }) => Promise<{ success: boolean; text?: string; alternatives?: string[]; truncated?: boolean; error?: string; skipped?: string }>;
     completeCancel: (id: string) => Promise<{ success: boolean }>;
     completeWarm?: (model?: string) => Promise<{ success: boolean; error?: string }>;

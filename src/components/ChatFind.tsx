@@ -2,10 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAiChat';
-import { cleanQuery, counterText, findRanges, FIND_MAX_MATCHES, stepIndex } from '../services/chatSearch';
+import { cleanQuery, counterText, findAcrossParts, FIND_MAX_MATCHES, stepIndex, type FindPart } from '../services/chatSearch';
 
 // Sohbet içi arama (Ctrl+F): ileti alanındaki görünen metinde eşleşmeleri CSS Özel Vurgu API'siyle (CSS.highlights) boyar;
-// DOM'a işaret öğesi eklenmez, ileti metni ve akış bozulmaz. Eşleşme tek bir metin düğümünün içinde aranır. Veri yalnız ekrandaki metindir.
+// DOM'a işaret öğesi eklenmez, ileti metni ve akış bozulmaz. Metin düğümleri bloğa göre birleştirilip aranır (eşleşme kalın/kod/bağlantı sınırını aşabilir). Veri yalnız ekrandaki metindir.
 const HL = 'nova-chat-find';
 const HL_CUR = 'nova-chat-find-cur';
 type HlRegistry = { set: (k: string, v: unknown) => void; delete: (k: string) => void };
@@ -13,21 +13,27 @@ const registry = (): HlRegistry | null => (typeof CSS !== 'undefined' ? (CSS as 
 const HighlightCtor = (): (new (...r: Range[]) => unknown) | null => (globalThis as unknown as { Highlight?: new (...r: Range[]) => unknown }).Highlight ?? null;
 const clearHl = () => { const r = registry(); r?.delete(HL); r?.delete(HL_CUR); };
 
-/** Kök içindeki iletilerin (".ai-msg") metin düğümlerinde eşleşme aralıkları (Range) üretir. */
+const BLOCK_SEL = 'p,li,pre,h1,h2,h3,h4,h5,h6,td,th,blockquote,div,tr,br';
+
+/** Kök içindeki iletilerin (".ai-msg") metinlerinde eşleşme aralıkları (Range) üretir; eşleşme satır içi öğeleri (kalın, kod, bağlantı) aşabilir. */
 function collect(root: HTMLElement, query: string): Range[] {
   const out: Range[] = [];
   for (const msg of Array.from(root.querySelectorAll('.ai-msg'))) {
+    const nodes: Text[] = [];
+    const parts: FindPart[] = [];
     const walker = document.createTreeWalker(msg, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       const text = n.nodeValue ?? '';
-      if (!text.trim()) continue;
-      for (const [a, b] of findRanges(text, query)) {
-        const r = document.createRange();
-        r.setStart(n, a); r.setEnd(n, b);
-        out.push(r);
-        if (out.length >= FIND_MAX_MATCHES) return out;
-      }
+      if (!text) continue;
+      nodes.push(n as Text);
+      parts.push({ text, block: (n.parentElement?.closest(BLOCK_SEL)) ?? msg });
     }
+    for (const m of findAcrossParts(parts, query, FIND_MAX_MATCHES - out.length)) {
+      const r = document.createRange();
+      r.setStart(nodes[m.startPart], m.startOffset); r.setEnd(nodes[m.endPart], m.endOffset);
+      out.push(r);
+    }
+    if (out.length >= FIND_MAX_MATCHES) return out;
   }
   return out;
 }

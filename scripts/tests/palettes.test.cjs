@@ -47,8 +47,8 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     // Şema ↔ tablo tutarlılığı
     const def = S.getDef('colorTheme');
     ok(def && def.type === 'palette' && def.default === 'auto', 'colorTheme ayarı palette türünde, varsayılan auto');
-    const optIds = def.options.map((o) => o.value).filter((x) => x !== 'auto' && x !== 'custom').sort().join(); // 'custom' = içe aktarılan özel tema (themeIo.ts), PALETTES'te değil
-    ok(optIds === [...P.PALETTE_IDS].sort().join(), 'şema seçenekleri PALETTES ile birebir (+ auto, custom)');
+    const optIds = def.options.map((o) => o.value).filter((x) => x !== 'auto' && !P.CUSTOM_SLOTS.includes(x)).sort().join(); // custom…custom5 = özel tema yuvaları (palettes.ts), PALETTES'te değil
+    ok(optIds === [...P.PALETTE_IDS].sort().join(), 'şema seçenekleri PALETTES ile birebir (+ auto, 5 özel tema yuvası)');
     ok(def.options.some((o) => o.value === 'custom' && o.labelKey === 'pal_custom') && P.getPalette('custom') === null, 'özel tema seçeneği şemada; içe aktarılmadıkça palet yok');
     ok(S.sanitizeAll({ colorTheme: 'bogus' }).colorTheme === 'auto' && S.sanitizeAll({ colorTheme: 'ember' }).colorTheme === 'ember', 'bilinmeyen tema auto\'ya döner, geçerli korunur');
 

@@ -49,5 +49,7 @@ Ajan tabanlı: üst çubukta Sohbet/Ajan anahtarı yok (`nova:ai-mode` olayı AI
 
 - **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
 - **Kardeş notlar:** [[ai-agent-modu]] · [[ai-agent-window]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
+
+- **Kardeş notlar:** [[ai-agent-window]] · [[ai-ayar-onizleme-uc]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -4,6 +4,7 @@ import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAiTools';
 import '../i18n/uiTextAiChat';
 import { getPrompts, MAX_TEXT, newPromptId, setPrompts, suggestName, upsertPrompt, type PromptError } from '../services/promptLibrary';
+import { useConfirm } from './ConfirmDialog';
 import { COMMAND_ERR_KEY, writeCommand } from '../services/commandFile';
 import { detectSecret } from '../services/secretScan';
 
@@ -17,6 +18,7 @@ interface Props { text: string; hasWorkspace: boolean; btnClass?: string }
 
 export function SaveAsTemplate({ text, hasWorkspace, btnClass = '' }: Props) {
   const [open, setOpen] = useState(false);
+  const { confirm, dialog, pending } = useConfirm();
   const [name, setName] = useState('');
   const [body, setBody] = useState('');
   const [ack, setAck] = useState(false);
@@ -29,12 +31,12 @@ export function SaveAsTemplate({ text, hasWorkspace, btnClass = '' }: Props) {
   useEffect(() => { if (open) nameRef.current?.focus(); }, [open]);
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); } };
+    const onDown = (e: MouseEvent) => { if (!pending && box.current && !box.current.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !pending) { e.stopPropagation(); setOpen(false); } };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey, true);
     return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey, true); };
-  }, [open]);
+  }, [open, pending]);
 
   const saveLocal = () => {
     if (secret && !ack) { setAck(true); return; } // ilk tık uyarıyı vurgular, ikinci tık kaydeder
@@ -44,7 +46,7 @@ export function SaveAsTemplate({ text, hasWorkspace, btnClass = '' }: Props) {
     setMsg({ ok: true, text: t('aixSavedLocal').replace('{name}', r.item.name) });
   };
   const saveFile = async () => {
-    const r = await writeCommand(window.electronAPI?.ai, name, body, () => window.confirm(t('aixOverwrite').replace('{name}', name)));
+    const r = await writeCommand(window.electronAPI?.ai, name, body, () => confirm(t('aixOverwrite').replace('{name}', name)));
     if (r.ok) { setMsg({ ok: true, text: t('aixToFolderDone').replace('{path}', r.rel) }); return; }
     if (r.error !== 'cancelled') setMsg({ ok: false, text: t(COMMAND_ERR_KEY[r.error]) });
   };
@@ -68,6 +70,7 @@ export function SaveAsTemplate({ text, hasWorkspace, btnClass = '' }: Props) {
           </div>
         </div>
       )}
+      {dialog}
     </span>
   );
 }

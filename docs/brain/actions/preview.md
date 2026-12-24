@@ -3,7 +3,7 @@ action: preview
 purpose: HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
-watches: [src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts, src/components/MdPreviewTools.tsx, src/services/mdOutline.ts, src/services/editorBridge.ts, src/services/mdBlocks.ts, src/components/MdCodeBlock.tsx]
+watches: [src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts, src/components/MdPreviewTools.tsx, src/services/mdOutline.ts, src/services/editorBridge.ts, src/services/mdBlocks.ts, src/components/MdCodeBlock.tsx, src/components/MdTable.tsx]
 enforcedBy: [scripts/tests/md-export.test.cjs, scripts/tests/preview-csp.test.cjs, scripts/tests/md-outline.test.cjs, scripts/tests/md-blocks.test.cjs]
 triggers: ["önizleme", "preview", "localhost", "F5", "çalıştır", "iframe", "sandbox"]
 type: aksiyon
@@ -47,6 +47,9 @@ Markdown önizleme başlığında iki düğme (`MdPreviewTools.tsx`): **Editörl
 - **Önizleme → editör ters kaydırma (`MdPreviewTools.tsx`, `mdOutline.ts`, `editorBridge.scrollEditorToLine`):** eşzamanlı kaydırma açıkken önizlemede üstte görünen bloğun kaynak satırı (`lineForScrollTop`, `scrollTopForLine`in tersi, kesirli satır) editörün en üstüne anında getirilir; önizleme sonuna inilince editör de sona gider. **Döngü önleyici kaynak bayrağı** (`mdScrollGuard`, 160 ms): bir taraf programatik kaydırılınca o tarafın olayları yankı sayılıp geri yansıtılmaz, kullanıcı kaydırması etkilenmez. Imleç ve odak değişmez. Aynı tercih (`nova.preview.mdSync`) iki yönü birden açar/kapatır.
 - **Bilinen sınır:** çok uzun belgede her kaydırma karesinde blok konumları DOM'dan ölçülür (rAF ile kare başına bir kez); gerçek Electron'da akıcılık ve bölünmüş editörde hangi editörün kaydırılacağı (etkin editör) elle denenmedi.
 
+## Dipnot ve tablo sıralama (24.12.2026)
+Markdown önizlemede `[^ad]` dipnotları (numaralı üst simge + "Dipnotlar" bölümü, geri dön düğmesi) ve tablo başlığına tıklayınca sütun sıralama (`MdTable.tsx`, yalnız ekranda, `aria-sort`) vardır. Dipnot tanım satırları boşaltılır (satır numarası/kaydırma eşlemesi bozulmaz); HTML dışa aktarmada düğmeler atılır, metin kalır. Matematik için yeni bağımlılık yok. Ayrıntı: [[ai-ayar-onizleme-uc]].
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -54,9 +57,9 @@ Markdown önizleme başlığında iki düğme (`MdPreviewTools.tsx`): **Editörl
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `md-export.test.cjs`, `preview-csp.test.cjs`, `md-outline.test.cjs`, `md-blocks.test.cjs`
-- **İzlediği kod:** `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts`, `src/components/MdPreviewTools.tsx`, `src/services/mdOutline.ts`, `src/services/editorBridge.ts`, `src/services/mdBlocks.ts`, `src/components/MdCodeBlock.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts`, `src/components/MdPreviewTools.tsx`, `src/services/mdOutline.ts`, `src/services/editorBridge.ts`, `src/services/mdBlocks.ts`, `src/components/MdCodeBlock.tsx`, `src/components/MdTable.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[text-buffer]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur: so…]] · [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme: kayıtlı istem…]] · [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]] · [[karar-2026-11#17.11.2026 (Güven modeli ve önizleme izolasyonu)|17.11.2026 (Güven modeli ve önizleme izolasyonu)]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — AI/ayar/önizleme üçüncü tur satır satır kabul, Ollama yöneticisi, çalışma alanı ayarı, tema yuvaları, uygulama içi onay (yeni bağımlılık yok)|24.12.2026 — AI/ayar/önizleme üçüncü tur: satır satır k…]] · [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur: so…]] · [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme: kayıtlı istem…]] · [[DECISIONS#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[DECISIONS#23.12.2026 — Kod çalıştıran eklenti API'si yalnız tasarım ve saf politika katmanı; çalıştırma ortamı ertelendi|23.12.2026 — Kod çalıştıran eklenti API'si: yalnız tasa…]]
 - **Son sürümler (tahmini):** [[v1.33.2]] · [[v1.23.0]] · [[v1.17.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -2,7 +2,7 @@
 // Okuma katı ve savunmacıdır: yalnız bilinen alanlar alınır (fazlası atılır), boyut sınırlıdır, kötü JSON/yanlış tür/geçersiz renk
 // reddedilir ve hiçbir koşulda uygulamaya dokunmaz; uygulamak ayrı, kullanıcı onaylı bir adımdır. Veri cihazdan çıkmaz.
 // Test: scripts/tests/theme-io.test.cjs. Arayüz: ThemeIo.tsx.
-import { PALETTES, validatePaletteSeed, type PaletteSeed } from './palettes';
+import { PALETTES, isCustomSlot, validatePaletteSeed, type PaletteSeed } from './palettes';
 
 export const THEME_MAX_BYTES = 16 * 1024;
 export const THEME_NAME_MAX = 32;
@@ -76,7 +76,7 @@ export function parseTheme(text: string): ThemeCheck {
 
 /** Etkin renk temasının dışa aktarılacak tohumu: seçili palet, yoksa otomatik koyu/açık. */
 export function currentSeed(colorTheme: unknown, mode: 'dark' | 'light', custom: PaletteSeed | null): PaletteSeed {
-  if (colorTheme === 'custom' && custom) return custom;
+  if (isCustomSlot(colorTheme) && custom) return custom; // özel tema yuvaları (custom…custom5): çağıran yuvanın temasını verir
   if (typeof colorTheme === 'string' && Object.prototype.hasOwnProperty.call(PALETTES, colorTheme)) return PALETTES[colorTheme];
   return AUTO_SEEDS[mode];
 }

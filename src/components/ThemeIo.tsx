@@ -1,10 +1,12 @@
 import React, { useRef, useState } from 'react';
+import '../i18n/uiTextAiPreview';
+import { useConfirm } from './ConfirmDialog';
 import { Download, Upload } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAiChat';
 import '../i18n/uiTextAiTools'; // axCancel
 import { useResolvedMode, useSettingValue, useSettingsActions } from '../services/SettingsContext';
-import { getCustomPalette, setCustomPalette, CUSTOM_PALETTE_ID, type PaletteSeed } from '../services/palettes';
+import { getCustomPalette, setCustomPalette, firstFreeSlot, getCustomName, listCustomSlots, CUSTOM_PALETTE_ID, type PaletteSeed } from '../services/palettes';
 import { THEME_MAX_BYTES, currentSeed, exportTheme, parseTheme, themeFileName, type ThemeError } from '../services/themeIo';
 
 // Ayarlar > Görünüm: temayı JSON dosyasına dışa aktar, dosyadan içe aktar. İçe aktarılan tema ÖNCE uygulanmadan önizlenir
@@ -31,6 +33,8 @@ const MockEditor: React.FC<{ p: PaletteSeed; label: string }> = ({ p, label }) =
 
 export const ThemeIo: React.FC = () => {
   const { set } = useSettingsActions();
+  const { confirm, dialog } = useConfirm();
+  const [slot, setSlot] = useState<string>(CUSTOM_PALETTE_ID);
   const colorTheme = useSettingValue('colorTheme');
   const mode = useResolvedMode();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -38,7 +42,7 @@ export const ThemeIo: React.FC = () => {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const doExport = () => {
-    const seed = currentSeed(colorTheme, mode, getCustomPalette());
+    const seed = currentSeed(colorTheme, mode, getCustomPalette(String(colorTheme)));
     const name = typeof colorTheme === 'string' && colorTheme !== 'auto' ? colorTheme : 'nova';
     const url = URL.createObjectURL(new Blob([exportTheme(name, seed)], { type: 'application/json' }));
     const a = document.createElement('a');
@@ -54,12 +58,15 @@ export const ThemeIo: React.FC = () => {
     const r = parseTheme(await f.text());
     if (!r.ok) { setMsg({ ok: false, text: r.error === 'contrast' ? t('thErrContrast').replace('{ratio}', (r.ratio ?? 0).toFixed(1)) : t(ERR[r.error]) }); return; }
     setMsg(null);
+    setSlot(firstFreeSlot() ?? CUSTOM_PALETTE_ID); // ilk boş yuva; hepsi doluysa yuva 1 (üzerine yazma onaylanır)
     setCand({ name: r.name, palette: r.palette, weak: r.warnings.weakTokens.length, weakAccent: r.warnings.weakAccent });
   };
-  const apply = () => {
+  const apply = async () => {
     if (!cand) return;
-    setCustomPalette(cand.palette);
-    set('colorTheme', CUSTOM_PALETTE_ID);
+    const old = getCustomName(slot) || (getCustomPalette(slot) ? slot : '');
+    if (old && !(await confirm(t('aipThOverwrite').replace('{name}', getCustomName(slot) || t('pal_custom'))))) return;
+    if (!setCustomPalette(cand.palette, slot, cand.name)) { setMsg({ ok: false, text: t('thErrColor') }); return; }
+    set('colorTheme', slot);
     setCand(null);
     setMsg({ ok: true, text: t('thApplied') });
   };
@@ -79,12 +86,19 @@ export const ThemeIo: React.FC = () => {
           <div className="text-[11px] uppercase tracking-wider text-zinc-500">{t('thPreview')}: <span className="normal-case tracking-normal text-zinc-300">{cand.name}</span></div>
           <MockEditor p={cand.palette} label={t('thPreviewLabel').replace('{name}', cand.name)} />
           {(cand.weak > 0 || cand.weakAccent) && <p className="text-[11.5px] text-amber-300 leading-snug">{t('thWarnWeak').replace('{n}', String(cand.weak + (cand.weakAccent ? 1 : 0)))}</p>}
+          <label className="flex items-center gap-2 text-[12px] text-zinc-400">
+            <span>{t('aipThImportTo')}</span>
+            <select value={slot} onChange={(e) => setSlot(e.target.value)} className="h-7 rounded bg-nv-input border border-zinc-700 text-zinc-100 text-[12px] px-1.5">
+              {listCustomSlots().map((s, i) => <option key={s.id} value={s.id}>{t('aipThSlot').replace('{n}', String(i + 1))}{s.palette ? ` · ${s.name || t('pal_custom')}` : ` · ${t('aipThEmpty')}`}</option>)}
+            </select>
+          </label>
           <div className="flex gap-2">
-            <button type="button" onClick={apply} className="h-8 px-3 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[12px] motion-press">{t('thApply')}</button>
+            <button type="button" onClick={() => void apply()} className="h-8 px-3 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[12px] motion-press">{t('thApply')}</button>
             <button type="button" onClick={() => setCand(null)} className="h-8 px-3 rounded text-[12px] text-zinc-400 hover:text-zinc-200">{t('axCancel')}</button>
           </div>
         </div>
       )}
+      {dialog}
     </section>
   );
 };

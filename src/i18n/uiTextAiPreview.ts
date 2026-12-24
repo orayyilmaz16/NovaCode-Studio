@@ -1,0 +1,242 @@
+// AI / ayar / önizleme alanı metinleri (8 dil): uygulama içi onay, sohbet araması, komut yöneticisi, çalışma alanı ayarı, Ollama, öneri satırları, tema yuvaları, Markdown.
+import { registerTexts, type UiLang } from './uiText';
+
+type Dict = Record<UiLang, string>;
+
+export const AIP_TEXT = {
+  aipConfirmTitle: {
+    tr: "Onay gerekli", en: "Confirmation needed", de: "Bestätigung erforderlich", ru: "Требуется подтверждение", ar: "التأكيد مطلوب", es: "Se necesita confirmación", fr: "Confirmation requise", az: "Təsdiq lazımdır",
+  },
+  aipConfirmOk: {
+    tr: "Onayla", en: "Confirm", de: "Bestätigen", ru: "Подтвердить", ar: "تأكيد", es: "Confirmar", fr: "Confirmer", az: "Təsdiqlə",
+  },
+  aipConfirmCancel: {
+    tr: "Vazgeç", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Ləğv et",
+  },
+  aipMdSortBy: {
+    tr: "{col} sütununa göre sırala", en: "Sort by {col}", de: "Nach {col} sortieren", ru: "Сортировать по столбцу {col}", ar: "فرز حسب العمود {col}", es: "Ordenar por {col}", fr: "Trier par {col}", az: "{col} sütununa görə sırala",
+  },
+  aipMdSortAsc: {
+    tr: "artan", en: "ascending", de: "aufsteigend", ru: "по возрастанию", ar: "تصاعدي", es: "ascendente", fr: "croissant", az: "artan",
+  },
+  aipMdSortDesc: {
+    tr: "azalan", en: "descending", de: "absteigend", ru: "по убыванию", ar: "تنازلي", es: "descendente", fr: "décroissant", az: "azalan",
+  },
+  aipMdFootnotes: {
+    tr: "Dipnotlar", en: "Footnotes", de: "Fußnoten", ru: "Сноски", ar: "الحواشي", es: "Notas al pie", fr: "Notes de bas de page", az: "Qeydlər",
+  },
+  aipMdFnRef: {
+    tr: "Dipnot {n}", en: "Footnote {n}", de: "Fußnote {n}", ru: "Сноска {n}", ar: "الحاشية {n}", es: "Nota {n}", fr: "Note {n}", az: "Qeyd {n}",
+  },
+  aipMdFnBack: {
+    tr: "Metne dön", en: "Back to text", de: "Zurück zum Text", ru: "Вернуться к тексту", ar: "العودة إلى النص", es: "Volver al texto", fr: "Retour au texte", az: "Mətnə qayıt",
+  },
+  aipVarsTypes: {
+    tr: "Tür: {{ad:uzun}} çok satırlı alan, {{ad:seç(a|b|c)}} seçim listesi (ilk seçenek varsayılan).", en: "Types: {{name:long}} is a multi-line field, {{name:select(a|b|c)}} is a choice list (the first option is the default).", de: "Typen: {{name:long}} ist ein mehrzeiliges Feld, {{name:select(a|b|c)}} eine Auswahlliste (die erste Option ist der Standard).", ru: "Типы: {{name:long}} — многострочное поле, {{name:select(a|b|c)}} — список выбора (первый вариант по умолчанию).", ar: "الأنواع: {{name:long}} حقل متعدد الأسطر، و{{name:select(a|b|c)}} قائمة اختيار (الخيار الأول هو الافتراضي).", es: "Tipos: {{name:long}} es un campo de varias líneas y {{name:select(a|b|c)}} una lista de opciones (la primera es la predeterminada).", fr: "Types : {{name:long}} est un champ multiligne, {{name:select(a|b|c)}} une liste de choix (la première option est la valeur par défaut).", az: "Tiplər: {{ad:uzun}} çoxsətirli sahədir, {{ad:seç(a|b|c)}} seçim siyahısıdır (ilk seçim defoltdur).",
+  },
+  aipLinePick: {
+    tr: "Satırları seç", en: "Choose lines", de: "Zeilen auswählen", ru: "Выбрать строки", ar: "اختيار الأسطر", es: "Elegir líneas", fr: "Choisir les lignes", az: "Sətirləri seç",
+  },
+  aipLineHide: {
+    tr: "Satır seçimini gizle", en: "Hide line selection", de: "Zeilenauswahl ausblenden", ru: "Скрыть выбор строк", ar: "إخفاء اختيار الأسطر", es: "Ocultar selección de líneas", fr: "Masquer la sélection de lignes", az: "Sətir seçimini gizlət",
+  },
+  aipLineAll: {
+    tr: "Tümünü seç", en: "Select all", de: "Alle auswählen", ru: "Выбрать все", ar: "تحديد الكل", es: "Seleccionar todo", fr: "Tout sélectionner", az: "Hamısını seç",
+  },
+  aipLineNone: {
+    tr: "Seçimi temizle", en: "Clear selection", de: "Auswahl aufheben", ru: "Снять выбор", ar: "مسح التحديد", es: "Quitar selección", fr: "Tout désélectionner", az: "Seçimi təmizlə",
+  },
+  aipLineApply: {
+    tr: "Seçilenleri uygula ({n}/{total})", en: "Apply selected ({n}/{total})", de: "Auswahl anwenden ({n}/{total})", ru: "Применить выбранное ({n}/{total})", ar: "تطبيق المحدد ({n}/{total})", es: "Aplicar selección ({n}/{total})", fr: "Appliquer la sélection ({n}/{total})", az: "Seçilənləri tətbiq et ({n}/{total})",
+  },
+  aipLineAdded: {
+    tr: "Eklenen satır", en: "Added line", de: "Hinzugefügte Zeile", ru: "Добавленная строка", ar: "سطر مضاف", es: "Línea añadida", fr: "Ligne ajoutée", az: "Əlavə olunan sətir",
+  },
+  aipLineRemoved: {
+    tr: "Silinen satır", en: "Removed line", de: "Entfernte Zeile", ru: "Удалённая строка", ar: "سطر محذوف", es: "Línea eliminada", fr: "Ligne supprimée", az: "Silinən sətir",
+  },
+  aipLineGap: {
+    tr: "{n} satır değişmedi", en: "{n} lines unchanged", de: "{n} Zeilen unverändert", ru: "{n} строк без изменений", ar: "{n} أسطر دون تغيير", es: "{n} líneas sin cambios", fr: "{n} lignes inchangées", az: "{n} sətir dəyişmədi",
+  },
+  aipLinePartial: {
+    tr: "Kısmen kabul edildi: {n}/{total} satır", en: "Partly accepted: {n}/{total} lines", de: "Teilweise übernommen: {n}/{total} Zeilen", ru: "Принято частично: {n}/{total} строк", ar: "قُبل جزئيًا: {n}/{total} سطر", es: "Aceptado en parte: {n}/{total} líneas", fr: "Accepté en partie : {n}/{total} lignes", az: "Qismən qəbul edildi: {n}/{total} sətir",
+  },
+  aipSearchGoto: {
+    tr: "Eşleşen iletiye git", en: "Go to the matching message", de: "Zur passenden Nachricht springen", ru: "Перейти к найденному сообщению", ar: "الانتقال إلى الرسالة المطابقة", es: "Ir al mensaje coincidente", fr: "Aller au message correspondant", az: "Uyğun mesaja get",
+  },
+  aipSearchMore: {
+    tr: "+{n} ileti daha", en: "+{n} more messages", de: "+{n} weitere Nachrichten", ru: "ещё {n} сообщ.", ar: "+{n} رسائل أخرى", es: "+{n} mensajes más", fr: "+{n} messages de plus", az: "+{n} mesaj daha",
+  },
+  aipCmdTitle: {
+    tr: "Klasördeki komutlar", en: "Commands in this folder", de: "Befehle in diesem Ordner", ru: "Команды в этой папке", ar: "الأوامر في هذا المجلد", es: "Comandos de esta carpeta", fr: "Commandes de ce dossier", az: "Qovluqdakı əmrlər",
+  },
+  aipCmdEmpty: {
+    tr: "Bu klasörde kayıtlı komut yok.", en: "No commands saved in this folder.", de: "In diesem Ordner sind keine Befehle gespeichert.", ru: "В этой папке нет сохранённых команд.", ar: "لا توجد أوامر محفوظة في هذا المجلد.", es: "No hay comandos guardados en esta carpeta.", fr: "Aucune commande enregistrée dans ce dossier.", az: "Bu qovluqda saxlanmış əmr yoxdur.",
+  },
+  aipCmdNoWs: {
+    tr: "Komutları görmek için önce bir klasör aç.", en: "Open a folder first to see its commands.", de: "Öffne zuerst einen Ordner, um Befehle zu sehen.", ru: "Сначала откройте папку, чтобы увидеть команды.", ar: "افتح مجلدًا أولًا لعرض الأوامر.", es: "Abre primero una carpeta para ver sus comandos.", fr: "Ouvre d’abord un dossier pour voir ses commandes.", az: "Əmrləri görmək üçün əvvəlcə qovluq aç.",
+  },
+  aipCmdUntrusted: {
+    tr: "Düzenlemek ve silmek için bu klasöre güven vermelisin.", en: "Trust this folder to edit or delete commands.", de: "Vertraue diesem Ordner, um Befehle zu bearbeiten oder zu löschen.", ru: "Чтобы изменять и удалять команды, доверьте эту папку.", ar: "امنح هذا المجلد الثقة لتعديل الأوامر أو حذفها.", es: "Confía en esta carpeta para editar o borrar comandos.", fr: "Fais confiance à ce dossier pour modifier ou supprimer des commandes.", az: "Əmrləri redaktə etmək və silmək üçün bu qovluğa güvən.",
+  },
+  aipCmdDeleteConfirm: {
+    tr: "“/{name}” komutu klasörden silinsin mi? Bu işlem geri alınamaz.", en: "Delete the “/{name}” command from the folder? This cannot be undone.", de: "Befehl „/{name}“ aus dem Ordner löschen? Das lässt sich nicht rückgängig machen.", ru: "Удалить команду «/{name}» из папки? Это действие нельзя отменить.", ar: "حذف الأمر «/{name}» من المجلد؟ لا يمكن التراجع عن ذلك.", es: "¿Borrar el comando «/{name}» de la carpeta? No se puede deshacer.", fr: "Supprimer la commande « /{name} » du dossier ? Action irréversible.", az: "“/{name}” əmri qovluqdan silinsin? Bu geri qaytarıla bilməz.",
+  },
+  aipCmdDeleted: {
+    tr: "Silindi: {path}", en: "Deleted: {path}", de: "Gelöscht: {path}", ru: "Удалено: {path}", ar: "تم الحذف: {path}", es: "Borrado: {path}", fr: "Supprimé : {path}", az: "Silindi: {path}",
+  },
+  aipCmdSaved: {
+    tr: "Kaydedildi: {path}", en: "Saved: {path}", de: "Gespeichert: {path}", ru: "Сохранено: {path}", ar: "تم الحفظ: {path}", es: "Guardado: {path}", fr: "Enregistré : {path}", az: "Yadda saxlanıldı: {path}",
+  },
+  aipCmdEditing: {
+    tr: "Düzenleniyor: /{name}", en: "Editing: /{name}", de: "Bearbeitung: /{name}", ru: "Редактирование: /{name}", ar: "تعديل: /{name}", es: "Editando: /{name}", fr: "Modification : /{name}", az: "Redaktə: /{name}",
+  },
+  aipCmdSaveEdit: {
+    tr: "Klasördeki komutu güncelle", en: "Update the command in the folder", de: "Befehl im Ordner aktualisieren", ru: "Обновить команду в папке", ar: "تحديث الأمر في المجلد", es: "Actualizar el comando en la carpeta", fr: "Mettre à jour la commande du dossier", az: "Qovluqdakı əmri yenilə",
+  },
+  aipCmdNotEditable: {
+    tr: "Bu ad biçimi düzenlemeye uygun değil; yalnız silebilirsin.", en: "This name format cannot be edited; you can only delete it.", de: "Dieses Namensformat lässt sich nicht bearbeiten; du kannst es nur löschen.", ru: "Этот формат имени нельзя редактировать; можно только удалить.", ar: "لا يمكن تعديل صيغة هذا الاسم؛ يمكنك حذفه فقط.", es: "Este formato de nombre no se puede editar; solo puedes borrarlo.", fr: "Ce format de nom n’est pas modifiable ; tu peux seulement le supprimer.", az: "Bu ad formatı redaktə oluna bilməz; yalnız silə bilərsən.",
+  },
+  aipCmdFail: {
+    tr: "İşlem yapılamadı.", en: "The action could not be completed.", de: "Die Aktion konnte nicht ausgeführt werden.", ru: "Не удалось выполнить действие.", ar: "تعذّر تنفيذ العملية.", es: "No se pudo completar la acción.", fr: "L’action n’a pas pu être effectuée.", az: "Əməliyyat yerinə yetirilmədi.",
+  },
+  aipWsTitle: {
+    tr: "Çalışma alanı ayarı", en: "Workspace settings", de: "Arbeitsbereich-Einstellungen", ru: "Настройки рабочей области", ar: "إعدادات مساحة العمل", es: "Ajustes del espacio de trabajo", fr: "Paramètres de l’espace de travail", az: "İş sahəsi ayarları",
+  },
+  aipWsDesc: {
+    tr: "Değiştirdiğin ayarları açık klasördeki .nova/settings.json dosyasına yazar; klasörü paylaştığın kişiler aynı ayarları uygulayabilir. Rıza, kimlik, sunucu, anahtar ve komut çalıştıran ayarlar hiç yazılmaz. Dosya yalnız bu cihazda, klasörde durur.", en: "Writes the settings you changed to .nova/settings.json in the open folder so people who share the folder can apply the same settings. Consent, identity, server, key and command-running settings are never written. The file stays on this device, in the folder.", de: "Schreibt deine geänderten Einstellungen in .nova/settings.json im geöffneten Ordner, damit Personen, die den Ordner teilen, dieselben Einstellungen anwenden können. Einwilligungs-, Identitäts-, Server-, Schlüssel- und Befehlseinstellungen werden nie geschrieben. Die Datei bleibt auf diesem Gerät im Ordner.", ru: "Записывает изменённые настройки в .nova/settings.json открытой папки, чтобы те, кто делит папку, могли применить те же настройки. Согласия, идентификаторы, серверы, ключи и настройки запуска команд не записываются. Файл остаётся на этом устройстве, в папке.", ar: "يكتب الإعدادات التي غيّرتها في ‎.nova/settings.json‎ داخل المجلد المفتوح ليطبّق من يشاركون المجلد الإعدادات نفسها. لا تُكتب إعدادات الموافقة والهوية والخادم والمفاتيح وتشغيل الأوامر أبدًا. يبقى الملف على هذا الجهاز داخل المجلد.", es: "Escribe los ajustes que cambiaste en .nova/settings.json de la carpeta abierta para que quienes comparten la carpeta apliquen los mismos ajustes. Nunca se escriben ajustes de consentimiento, identidad, servidor, claves ni de ejecución de comandos. El archivo queda en este dispositivo, en la carpeta.", fr: "Écrit les paramètres modifiés dans .nova/settings.json du dossier ouvert pour que les personnes qui partagent le dossier appliquent les mêmes paramètres. Les paramètres de consentement, d’identité, de serveur, de clés et d’exécution de commandes ne sont jamais écrits. Le fichier reste sur cet appareil, dans le dossier.", az: "Dəyişdiyin ayarları açıq qovluqdakı .nova/settings.json faylına yazır; qovluğu paylaşanlar eyni ayarları tətbiq edə bilər. Razılıq, kimlik, server, açar və əmr işlədən ayarlar heç vaxt yazılmır. Fayl yalnız bu cihazda, qovluqda qalır.",
+  },
+  aipWsWrite: {
+    tr: "Çalışma alanı ayarı olarak yaz", en: "Write as workspace settings", de: "Als Arbeitsbereich-Einstellungen schreiben", ru: "Записать как настройки рабочей области", ar: "كتابة كإعدادات مساحة العمل", es: "Escribir como ajustes del espacio", fr: "Écrire comme paramètres de l’espace", az: "İş sahəsi ayarı kimi yaz",
+  },
+  aipWsApply: {
+    tr: "Çalışma alanı ayarlarını uygula", en: "Apply workspace settings", de: "Arbeitsbereich-Einstellungen anwenden", ru: "Применить настройки рабочей области", ar: "تطبيق إعدادات مساحة العمل", es: "Aplicar ajustes del espacio", fr: "Appliquer les paramètres de l’espace", az: "İş sahəsi ayarlarını tətbiq et",
+  },
+  aipWsNeedFolder: {
+    tr: "Bu özellik için önce bir klasör aç.", en: "Open a folder first to use this.", de: "Öffne dafür zuerst einen Ordner.", ru: "Сначала откройте папку.", ar: "افتح مجلدًا أولًا لاستخدام هذا.", es: "Abre primero una carpeta para usar esto.", fr: "Ouvre d’abord un dossier pour l’utiliser.", az: "Bunun üçün əvvəlcə qovluq aç.",
+  },
+  aipWsNeedTrust: {
+    tr: "Bu klasöre önce güven vermelisin.", en: "Trust this folder first.", de: "Vertraue diesem Ordner zuerst.", ru: "Сначала доверьте эту папку.", ar: "امنح هذا المجلد الثقة أولًا.", es: "Primero confía en esta carpeta.", fr: "Fais d’abord confiance à ce dossier.", az: "Əvvəlcə bu qovluğa güvən.",
+  },
+  aipWsNone: {
+    tr: "Yazılacak değiştirilmiş ayar yok.", en: "There are no changed settings to write.", de: "Es gibt keine geänderten Einstellungen zum Schreiben.", ru: "Нет изменённых настроек для записи.", ar: "لا توجد إعدادات معدّلة لكتابتها.", es: "No hay ajustes modificados para escribir.", fr: "Aucun paramètre modifié à écrire.", az: "Yazılacaq dəyişdirilmiş ayar yoxdur.",
+  },
+  aipWsWritten: {
+    tr: "{n} ayar yazıldı: {path}", en: "{n} settings written: {path}", de: "{n} Einstellungen geschrieben: {path}", ru: "Записано настроек: {n}: {path}", ar: "تمت كتابة {n} إعدادًا: {path}", es: "{n} ajustes escritos: {path}", fr: "{n} paramètres écrits : {path}", az: "{n} ayar yazıldı: {path}",
+  },
+  aipWsSkipped: {
+    tr: "{s} ayar gizlilik/güvenlik nedeniyle yazılmadı.", en: "{s} settings were left out for privacy/security reasons.", de: "{s} Einstellungen wurden aus Datenschutz-/Sicherheitsgründen ausgelassen.", ru: "{s} настроек пропущено по соображениям конфиденциальности и безопасности.", ar: "تم استثناء {s} إعدادًا لأسباب الخصوصية والأمان.", es: "{s} ajustes se omitieron por privacidad o seguridad.", fr: "{s} paramètres ont été exclus pour des raisons de confidentialité ou de sécurité.", az: "{s} ayar məxfilik/təhlükəsizlik səbəbilə yazılmadı.",
+  },
+  aipWsOverwrite: {
+    tr: "Klasörde zaten bir çalışma alanı ayarı dosyası var. Üzerine yazılsın mı?", en: "This folder already has a workspace settings file. Overwrite it?", de: "In diesem Ordner gibt es bereits eine Einstellungsdatei. Überschreiben?", ru: "В папке уже есть файл настроек рабочей области. Перезаписать?", ar: "يوجد ملف إعدادات لمساحة العمل في المجلد بالفعل. هل تريد الكتابة فوقه؟", es: "La carpeta ya tiene un archivo de ajustes del espacio. ¿Sobrescribirlo?", fr: "Ce dossier contient déjà un fichier de paramètres. L’écraser ?", az: "Qovluqda artıq iş sahəsi ayar faylı var. Üzərinə yazılsın?",
+  },
+  aipWsApplyConfirm: {
+    tr: "Bu klasördeki dosyadan {n} ayar uygulanacak (kişisel ayarların bu değerlerle değişir). Devam edilsin mi?", en: "{n} settings from this folder's file will be applied (your own settings change to these values). Continue?", de: "{n} Einstellungen aus der Datei dieses Ordners werden angewendet (deine eigenen Einstellungen ändern sich). Fortfahren?", ru: "Будет применено настроек из файла папки: {n} (ваши настройки изменятся). Продолжить?", ar: "سيتم تطبيق {n} إعدادًا من ملف هذا المجلد (ستتغير إعداداتك إلى هذه القيم). المتابعة؟", es: "Se aplicarán {n} ajustes del archivo de la carpeta (tus ajustes cambiarán). ¿Continuar?", fr: "{n} paramètres du fichier de ce dossier vont être appliqués (tes paramètres changeront). Continuer ?", az: "Bu qovluqdakı fayldan {n} ayar tətbiq olunacaq (öz ayarların dəyişəcək). Davam edilsin?",
+  },
+  aipWsApplied: {
+    tr: "{n} ayar uygulandı.", en: "{n} settings applied.", de: "{n} Einstellungen angewendet.", ru: "Применено настроек: {n}.", ar: "تم تطبيق {n} إعدادًا.", es: "{n} ajustes aplicados.", fr: "{n} paramètres appliqués.", az: "{n} ayar tətbiq olundu.",
+  },
+  aipWsMissing: {
+    tr: "Bu klasörde .nova/settings.json yok.", en: "There is no .nova/settings.json in this folder.", de: "In diesem Ordner gibt es keine .nova/settings.json.", ru: "В этой папке нет .nova/settings.json.", ar: "لا يوجد ‎.nova/settings.json‎ في هذا المجلد.", es: "Esta carpeta no tiene .nova/settings.json.", fr: "Ce dossier n’a pas de .nova/settings.json.", az: "Bu qovluqda .nova/settings.json yoxdur.",
+  },
+  aipWsBad: {
+    tr: "Dosya geçersiz ya da uygulanabilir ayar içermiyor; hiçbir şey değişmedi.", en: "The file is invalid or has no applicable settings; nothing changed.", de: "Die Datei ist ungültig oder enthält keine anwendbaren Einstellungen; nichts wurde geändert.", ru: "Файл недействителен или не содержит применимых настроек; ничего не изменено.", ar: "الملف غير صالح أو لا يحتوي إعدادات قابلة للتطبيق؛ لم يتغير شيء.", es: "El archivo no es válido o no tiene ajustes aplicables; no cambió nada.", fr: "Le fichier est invalide ou sans paramètre applicable ; rien n’a changé.", az: "Fayl yararsızdır və ya tətbiq oluna bilən ayar yoxdur; heç nə dəyişmədi.",
+  },
+  aipWsFail: {
+    tr: "Dosya yazılamadı ya da okunamadı.", en: "The file could not be written or read.", de: "Die Datei konnte nicht geschrieben oder gelesen werden.", ru: "Не удалось записать или прочитать файл.", ar: "تعذّرت كتابة الملف أو قراءته.", es: "No se pudo escribir o leer el archivo.", fr: "Le fichier n’a pas pu être écrit ou lu.", az: "Fayl yazıla və ya oxuna bilmədi.",
+  },
+  aipOllTitle: {
+    tr: "Ollama modelleri", en: "Ollama models", de: "Ollama-Modelle", ru: "Модели Ollama", ar: "نماذج Ollama", es: "Modelos de Ollama", fr: "Modèles Ollama", az: "Ollama modelləri",
+  },
+  aipOllDesc: {
+    tr: "Yalnız bu bilgisayardaki Ollama ile çalışır (127.0.0.1). Model indirmeyi Ollama yapar; NovaCode hiçbir içerik göndermez. İndirme internet kotanı ve diskini kullanır.", en: "Works only with Ollama on this computer (127.0.0.1). Ollama does the download; NovaCode sends no content. Downloads use your internet quota and disk.", de: "Funktioniert nur mit Ollama auf diesem Computer (127.0.0.1). Ollama lädt herunter; NovaCode sendet keine Inhalte. Downloads verbrauchen Datenvolumen und Speicherplatz.", ru: "Работает только с Ollama на этом компьютере (127.0.0.1). Загрузку выполняет Ollama; NovaCode ничего не отправляет. Загрузка расходует трафик и место на диске.", ar: "يعمل فقط مع Ollama على هذا الحاسوب (127.0.0.1). تنفّذ Ollama التنزيل ولا ترسل NovaCode أي محتوى. يستهلك التنزيل باقة الإنترنت ومساحة القرص.", es: "Funciona solo con Ollama en este equipo (127.0.0.1). Ollama hace la descarga; NovaCode no envía contenido. La descarga usa tu cuota de internet y disco.", fr: "Fonctionne uniquement avec Ollama sur cet ordinateur (127.0.0.1). Ollama télécharge ; NovaCode n’envoie aucun contenu. Le téléchargement consomme ton forfait et ton disque.", az: "Yalnız bu kompüterdəki Ollama ilə işləyir (127.0.0.1). Yükləməni Ollama edir; NovaCode heç bir məzmun göndərmir. Yükləmə internet kotanı və diski işlədir.",
+  },
+  aipOllDown: {
+    tr: "Ollama çalışmıyor ya da erişilemiyor.", en: "Ollama is not running or cannot be reached.", de: "Ollama läuft nicht oder ist nicht erreichbar.", ru: "Ollama не запущена или недоступна.", ar: "Ollama لا تعمل أو لا يمكن الوصول إليها.", es: "Ollama no está en ejecución o no es accesible.", fr: "Ollama ne tourne pas ou est injoignable.", az: "Ollama işləmir və ya əlçatmazdır.",
+  },
+  aipOllEmpty: {
+    tr: "Yüklü model yok.", en: "No models installed.", de: "Keine Modelle installiert.", ru: "Нет установленных моделей.", ar: "لا توجد نماذج مثبتة.", es: "No hay modelos instalados.", fr: "Aucun modèle installé.", az: "Quraşdırılmış model yoxdur.",
+  },
+  aipOllNamePh: {
+    tr: "Model adı (örn. qwen2.5-coder:7b)", en: "Model name (e.g. qwen2.5-coder:7b)", de: "Modellname (z. B. qwen2.5-coder:7b)", ru: "Имя модели (напр. qwen2.5-coder:7b)", ar: "اسم النموذج (مثل qwen2.5-coder:7b)", es: "Nombre del modelo (p. ej. qwen2.5-coder:7b)", fr: "Nom du modèle (ex. qwen2.5-coder:7b)", az: "Model adı (məs. qwen2.5-coder:7b)",
+  },
+  aipOllPull: {
+    tr: "Modeli çek", en: "Pull model", de: "Modell laden", ru: "Загрузить модель", ar: "سحب النموذج", es: "Descargar modelo", fr: "Télécharger le modèle", az: "Modeli yüklə",
+  },
+  aipOllPullConfirm: {
+    tr: "“{name}” indirilecek. Bu bir internet indirmesidir ve birkaç GB olabilir. Devam edilsin mi?", en: "“{name}” will be downloaded. This is an internet download and can be several GB. Continue?", de: "„{name}“ wird heruntergeladen. Das ist ein Internet-Download und kann mehrere GB groß sein. Fortfahren?", ru: "Будет загружена «{name}». Это загрузка из интернета, она может занять несколько ГБ. Продолжить?", ar: "سيتم تنزيل «{name}». هذا تنزيل من الإنترنت وقد يبلغ عدة غيغابايت. المتابعة؟", es: "Se descargará «{name}». Es una descarga de internet y puede ocupar varios GB. ¿Continuar?", fr: "« {name} » va être téléchargé. C’est un téléchargement internet pouvant faire plusieurs Go. Continuer ?", az: "“{name}” yüklənəcək. Bu internet yükləməsidir və bir neçə GB ola bilər. Davam edilsin?",
+  },
+  aipOllCancel: {
+    tr: "İndirmeyi durdur", en: "Stop download", de: "Download abbrechen", ru: "Остановить загрузку", ar: "إيقاف التنزيل", es: "Detener descarga", fr: "Arrêter le téléchargement", az: "Yükləməni dayandır",
+  },
+  aipOllDelete: {
+    tr: "Modeli sil", en: "Delete model", de: "Modell löschen", ru: "Удалить модель", ar: "حذف النموذج", es: "Borrar modelo", fr: "Supprimer le modèle", az: "Modeli sil",
+  },
+  aipOllDeleteConfirm: {
+    tr: "“{name}” modeli bu bilgisayardan silinsin mi? Gerekirse yeniden indirmen gerekir.", en: "Delete the “{name}” model from this computer? You would need to download it again.", de: "Modell „{name}“ von diesem Computer löschen? Du müsstest es erneut herunterladen.", ru: "Удалить модель «{name}» с этого компьютера? При необходимости её придётся загрузить снова.", ar: "حذف النموذج «{name}» من هذا الحاسوب؟ ستحتاج إلى تنزيله مجددًا عند الحاجة.", es: "¿Borrar el modelo «{name}» de este equipo? Tendrías que descargarlo de nuevo.", fr: "Supprimer le modèle « {name} » de cet ordinateur ? Il faudrait le retélécharger.", az: "“{name}” modeli bu kompüterdən silinsin? Lazım olsa yenidən yükləməli olacaqsan.",
+  },
+  aipOllBadName: {
+    tr: "Geçersiz model adı. “ad” ya da “ad-alanı/ad:etiket” biçimini kullan.", en: "Invalid model name. Use “name” or “namespace/name:tag”.", de: "Ungültiger Modellname. Nutze „name“ oder „namespace/name:tag“.", ru: "Недопустимое имя модели. Используйте «name» или «namespace/name:tag».", ar: "اسم النموذج غير صالح. استخدم «name» أو «namespace/name:tag».", es: "Nombre de modelo no válido. Usa «name» o «namespace/name:tag».", fr: "Nom de modèle invalide. Utilise « name » ou « namespace/name:tag ».", az: "Yanlış model adı. “ad” və ya “ad-sahəsi/ad:etiket” formatını işlət.",
+  },
+  aipOllDone: {
+    tr: "{name} hazır.", en: "{name} is ready.", de: "{name} ist bereit.", ru: "{name} готова.", ar: "{name} جاهز.", es: "{name} está listo.", fr: "{name} est prêt.", az: "{name} hazırdır.",
+  },
+  aipOllDeleted: {
+    tr: "{name} silindi.", en: "{name} deleted.", de: "{name} gelöscht.", ru: "{name} удалена.", ar: "تم حذف {name}.", es: "{name} borrado.", fr: "{name} supprimé.", az: "{name} silindi.",
+  },
+  aipOllFail: {
+    tr: "İşlem başarısız oldu.", en: "The action failed.", de: "Die Aktion ist fehlgeschlagen.", ru: "Действие не удалось.", ar: "فشلت العملية.", es: "La acción falló.", fr: "L’action a échoué.", az: "Əməliyyat uğursuz oldu.",
+  },
+  aipOllBusy: {
+    tr: "Zaten bir indirme sürüyor.", en: "A download is already in progress.", de: "Es läuft bereits ein Download.", ru: "Загрузка уже идёт.", ar: "هناك تنزيل جارٍ بالفعل.", es: "Ya hay una descarga en curso.", fr: "Un téléchargement est déjà en cours.", az: "Artıq bir yükləmə gedir.",
+  },
+  aipOllRefresh: {
+    tr: "Listeyi yenile", en: "Refresh list", de: "Liste aktualisieren", ru: "Обновить список", ar: "تحديث القائمة", es: "Actualizar lista", fr: "Actualiser la liste", az: "Siyahını yenilə",
+  },
+  aipOllProgress: {
+    tr: "{name}: {status} {percent}", en: "{name}: {status} {percent}", de: "{name}: {status} {percent}", ru: "{name}: {status} {percent}", ar: "{name}: {status} {percent}", es: "{name}: {status} {percent}", fr: "{name} : {status} {percent}", az: "{name}: {status} {percent}",
+  },
+  aipThTitle: {
+    tr: "Tema galerisi", en: "Theme gallery", de: "Themengalerie", ru: "Галерея тем", ar: "معرض السمات", es: "Galería de temas", fr: "Galerie de thèmes", az: "Tema qalereyası",
+  },
+  aipThDesc: {
+    tr: "Kendi temalarını en çok 5 yuvada bu cihazda sakla; istediğini tek tıkla uygula. Hiçbir tema cihazdan çıkmaz.", en: "Keep up to 5 of your own themes on this device and apply any with one click. No theme leaves the device.", de: "Speichere bis zu 5 eigene Themen auf diesem Gerät und wende sie mit einem Klick an. Kein Thema verlässt das Gerät.", ru: "Храните до 5 своих тем на этом устройстве и применяйте одним щелчком. Темы не покидают устройство.", ar: "احتفظ بما يصل إلى 5 سمات خاصة بك على هذا الجهاز وطبّق أيًّا منها بنقرة. لا تغادر أي سمة الجهاز.", es: "Guarda hasta 5 temas propios en este dispositivo y aplica cualquiera con un clic. Ningún tema sale del dispositivo.", fr: "Garde jusqu’à 5 thèmes personnels sur cet appareil et applique-les en un clic. Aucun thème ne quitte l’appareil.", az: "Bu cihazda 5-ə qədər öz temanı saxla və bir kliklə tətbiq et. Heç bir tema cihazdan çıxmır.",
+  },
+  aipThSlot: {
+    tr: "Yuva {n}", en: "Slot {n}", de: "Platz {n}", ru: "Ячейка {n}", ar: "الخانة {n}", es: "Ranura {n}", fr: "Emplacement {n}", az: "Yuva {n}",
+  },
+  aipThEmpty: {
+    tr: "Boş", en: "Empty", de: "Leer", ru: "Пусто", ar: "فارغة", es: "Vacía", fr: "Vide", az: "Boş",
+  },
+  aipThUse: {
+    tr: "Uygula", en: "Apply", de: "Anwenden", ru: "Применить", ar: "تطبيق", es: "Aplicar", fr: "Appliquer", az: "Tətbiq et",
+  },
+  aipThActive: {
+    tr: "Etkin", en: "Active", de: "Aktiv", ru: "Активна", ar: "نشطة", es: "Activa", fr: "Active", az: "Aktiv",
+  },
+  aipThSave: {
+    tr: "Geçerli temayı buraya kaydet", en: "Save the current theme here", de: "Aktuelles Thema hier speichern", ru: "Сохранить текущую тему сюда", ar: "حفظ السمة الحالية هنا", es: "Guardar aquí el tema actual", fr: "Enregistrer ici le thème actuel", az: "Cari temanı bura saxla",
+  },
+  aipThSaved: {
+    tr: "“{name}” {slot} yuvasına kaydedildi.", en: "“{name}” saved to {slot}.", de: "„{name}“ in {slot} gespeichert.", ru: "«{name}» сохранена: {slot}.", ar: "تم حفظ «{name}» في {slot}.", es: "«{name}» guardado en {slot}.", fr: "« {name} » enregistré dans {slot}.", az: "“{name}” {slot} yuvasına saxlanıldı.",
+  },
+  aipThDelete: {
+    tr: "Temayı sil", en: "Delete theme", de: "Thema löschen", ru: "Удалить тему", ar: "حذف السمة", es: "Borrar tema", fr: "Supprimer le thème", az: "Temanı sil",
+  },
+  aipThDeleteConfirm: {
+    tr: "“{name}” teması silinsin mi? Bu işlem geri alınamaz.", en: "Delete the “{name}” theme? This cannot be undone.", de: "Thema „{name}“ löschen? Das lässt sich nicht rückgängig machen.", ru: "Удалить тему «{name}»? Это действие нельзя отменить.", ar: "حذف السمة «{name}»؟ لا يمكن التراجع عن ذلك.", es: "¿Borrar el tema «{name}»? No se puede deshacer.", fr: "Supprimer le thème « {name} » ? Action irréversible.", az: "“{name}” temasını sil? Bu geri qaytarıla bilməz.",
+  },
+  aipThImportTo: {
+    tr: "İçe aktarılan tema kaydedilecek yuva", en: "Slot for the imported theme", de: "Platz für das importierte Thema", ru: "Ячейка для импортируемой темы", ar: "خانة السمة المستوردة", es: "Ranura del tema importado", fr: "Emplacement du thème importé", az: "İdxal olunan temanın yuvası",
+  },
+  aipThName: {
+    tr: "Tema adı", en: "Theme name", de: "Themenname", ru: "Название темы", ar: "اسم السمة", es: "Nombre del tema", fr: "Nom du thème", az: "Tema adı",
+  },
+  aipThOverwrite: {
+    tr: "“{name}” yuvasındaki tema üzerine yazılsın mı? Bu işlem geri alınamaz.", en: "Overwrite the theme in “{name}”? This cannot be undone.", de: "Das Thema in „{name}“ überschreiben? Das lässt sich nicht rückgängig machen.", ru: "Перезаписать тему в «{name}»? Это действие нельзя отменить.", ar: "الكتابة فوق السمة في «{name}»؟ لا يمكن التراجع عن ذلك.", es: "¿Sobrescribir el tema de «{name}»? No se puede deshacer.", fr: "Écraser le thème de « {name} » ? Action irréversible.", az: "“{name}” yuvasındakı tema üzərinə yazılsın? Bu geri qaytarıla bilməz.",
+  },
+} satisfies Record<string, Dict>;
+
+export type AipTextKey = keyof typeof AIP_TEXT;
+
+registerTexts(AIP_TEXT);

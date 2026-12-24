@@ -1,1 +1,0 @@
-- 23.12.2026: updateChannel (allowPrerelease yalnız beta===true) + katılımcı göstergesi (collabPeers). Açık: yok (beta yayın akışı release-beta.yml ile kuruldu, v1.36.0-beta.2 yayınlandı; istemcide alınması ayrı kayıtta açık). <!-- alan: updates -->

@@ -69,6 +69,8 @@ Ayrıntı: [[details/editor-nav-4-tur|editor-nav-4-tur]]. Özet: değişen dosya
 - **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Yeni/silinen/izlenmeyen dosyada satır seçimi, CRLF uyarısı, kalıcı başarı mesajı (veri cihazdan çıkmaz)|24.12.2026 — Yeni/silinen/izlenmeyen dosyada satır seçi…]] · [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
 
 - **Açık işler:** [[20261224-055142-editor-gezgin-dorduncu-tur-63ab|24.12.2026 · editor-gezgin-dorduncu-tur]]: gerçek Electron'da denenmedi (5 MB+ dosya görünümü, sekme grubu onay kutuları, alt klasör… · [[20261223-185751-editor-gezgin-3-8522|23.12.2026 · editor-gezgin-3]]: gerçek Electron'da elle denenmedi (tür süzgeci, sekme grupları penceresi, Monaco'da çevir… · [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]]: gerçek Electron'da elle denenmedi (sekme menüsü, görünüm menüsü, indirme/kaydetme pencere…
+
+- **Açık işler:** [[20261224-060821-textbuffer-son-satir-sonu-f1e8|24.12.2026 · textbuffer-son-satir-sonu]]: edit_lines araçta dosyanın son gerçek satırı düzenlenince TextBuffer sondaki satır sonunu… · [[20261223-185751-editor-gezgin-3-8522|23.12.2026 · editor-gezgin-3]]: gerçek Electron'da elle denenmedi (tür süzgeci, sekme grupları penceresi, Monaco'da çevir… · [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]]: gerçek Electron'da elle denenmedi (sekme menüsü, görünüm menüsü, indirme/kaydetme pencere…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

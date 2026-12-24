@@ -29,7 +29,8 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
     // Çizici bağı
     const md = rd('src/components/Markdown.tsx');
-    ok(/parseTable\(lines, i\)/.test(md) && /<table /.test(md) && /<thead>/.test(md) && /<tbody>/.test(md) && /align=\{al\(k\)\}/.test(md) && /<th /.test(md), 'Markdown: tablo thead/tbody/th/td ve align ile çizilir');
+    const mt = rd('src/components/MdTable.tsx');
+    ok(/parseTable\(lines, i\)/.test(md) && /<MdTable /.test(md) && /<table /.test(mt) && /<thead>/.test(mt) && /<tbody>/.test(mt) && /align=\{al\(k\)\}/.test(mt) && /<th /.test(mt), 'Markdown: tablo MdTable ile (thead/tbody/th/td ve align) çizilir');
     ok(/!\(p\.length && parseTable\(lines, i\)\)/.test(md), 'Markdown: paragraf, ardından gelen tabloyu yutmaz');
     ok(/taskItem\(body\)/.test(md) && /type="checkbox" checked=\{task\.checked\} disabled readOnly/.test(md) && /data-md-task/.test(md) && /mdTaskDone/.test(md), 'Markdown: görev listesi salt okunur (disabled, readOnly) onay kutusu, erişilebilir adlı');
     ok(/<MdCodeBlock /.test(md) && /L\['data-md-line'\]/.test(md), 'Markdown: kod çiti MdCodeBlock ile (kaynak satırı işareti korunur)');
@@ -61,6 +62,43 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
       ok(/<table/.test(h2), 'çizim: dış | olmayan tablo da çizilir');
       const h3 = renderToStaticMarkup(React.default.createElement(Markdown, { source: 'satır bir\nsatır | iki\n--- | ---\n1 | 2' }));
       ok(/<table/.test(h3) === false || /satır bir/.test(h3), 'çizim: paragraf ve tablo ayrışır');
+    }
+
+    // Dipnotlar ([^1]) ve tablo sütun sıralama (saf mantık + çizim)
+    {
+      const B = await vite.ssrLoadModule('/src/services/mdBlocks.ts');
+      const fx = B.extractFootnotes(['Metin[^a] ve [^b] ve [^yok].', '', '[^a]: Birinci dipnot', '    devam satırı', '[^b]:   İkinci', '[^a]: yinelenen (yok sayılır)', '```', '[^k]: kod içinde', '```']);
+      ok(fx.defs.get('a') === 'Birinci dipnot devam satırı' && fx.defs.get('b') === 'İkinci' && fx.defs.size === 2, 'dipnot: tanım, devam satırı birleşir, yinelenen kimlikte ilk tanım kazanır, kod çiti içi atlanır');
+      ok(fx.order.join() === 'a,b' && fx.lines.length === 9 && fx.lines[2] === '' && fx.lines[3] === '' && fx.lines[4] === '', 'dipnot: yalnız tanımı olan başvurular numaralanır; tanım satırları boşaltılır (satır numaraları korunur)');
+      ok(B.extractFootnotes(['[^x]: tanım']).order.length === 0 && B.extractFootnotes(Array.from({ length: 150 }, (_, i) => `[^f${i}]: t`)).defs.size === B.MAX_FOOTNOTES, 'dipnot: başvurusuz tanım numaralanmaz; en çok 100 dipnot');
+      ok(new RegExp(B.FN_REF_SRC).test('[^a]') && !new RegExp(B.FN_REF_SRC).test('[^a]: tanım') && !new RegExp(B.FN_REF_SRC).test('[^a](x)'), 'dipnot: başvuru deseni tanım satırı ve bağlantıyı yakalamaz');
+      ok(B.nextSort(null, 1).dir === 'asc' && B.nextSort({ col: 1, dir: 'asc' }, 1).dir === 'desc' && B.nextSort({ col: 1, dir: 'desc' }, 1) === null && B.nextSort({ col: 1, dir: 'desc' }, 0).col === 0, 'sıralama döngüsü: artan → azalan → sırasız; başka sütun artanla başlar');
+      ok(B.cellNumber('1.250,75') === 1250.75 && B.cellNumber('1,250.75') === 1250.75 && B.cellNumber('%40') === 40 && B.cellNumber('12 ₺') === 12 && B.cellNumber('-3,5') === -3.5 && B.cellNumber('abc') === null && B.cellNumber('') === null && B.cellNumber('`7`') === 7, 'cellNumber: yerel biçimler, para/yüzde işareti, biçim işareti');
+      const rows = [['b', '10'], ['a', '2'], ['', '1'], ['c', '']];
+      ok(B.sortRows(rows, 1, 'asc', 'tr').map((r) => r[1]).join() === '1,2,10,' && B.sortRows(rows, 1, 'desc', 'tr').map((r) => r[1]).join() === '10,2,1,', 'sortRows: sayısal sütun sayısal sıralanır (10 > 2), boş hücre yönden bağımsız sonda');
+      ok(B.sortRows(rows, 0, 'asc', 'tr').map((r) => r[0]).join() === 'a,b,c,' && B.sortRows(rows, 0, 'desc', 'tr').map((r) => r[0]).join() === 'c,b,a,', 'sortRows: metin sütunu doğal sıra, boşlar sonda');
+      ok(rows[0][0] === 'b' && B.sortRows(rows, 0, 'asc')[0] !== rows[0], 'sortRows: girdi değişmez');
+      const eq = B.sortRows([['x', '1'], ['y', '1'], ['z', '1']], 1, 'desc');
+      ok(eq.map((r) => r[0]).join('') === 'xyz', 'sortRows: kararlı (eşitlerde özgün sıra)');
+      ok(B.sortRows([['İ'], ['I'], ['ı'], ['a']], 0, 'asc', 'tr').length === 4, 'sortRows: Türkçe harflerle çökmez');
+
+      const React = require('react');
+      const { renderToStaticMarkup } = require('react-dom/server');
+      const U2 = await vite.ssrLoadModule('/src/i18n/uiText.ts');
+      U2.setUiLang('tr');
+      const { Markdown } = await vite.ssrLoadModule('/src/components/Markdown.tsx');
+      const hf = renderToStaticMarkup(React.createElement(Markdown, { source: 'Merhaba[^1] dünya[^zz].\n\n[^1]: Dipnot **kalın** metin' }));
+      ok(/<sup[^>]*><button[^>]*data-md-fnref="[^"]*:1"[^>]*aria-label="Dipnot 1"[^>]*>1<\/button><\/sup>/.test(hf) && /\[\^zz\]/.test(hf), 'çizim: dipnot başvurusu üst simge düğme (adlı), tanımsız başvuru düz metin');
+      ok(/<section[^>]*data-md-footnotes[^>]*aria-label="Dipnotlar"/.test(hf) && /<li[^>]*data-md-fn="1"[^>]*tabindex="-1"/.test(hf) && /<strong[^>]*>kalın<\/strong>/.test(hf) && /aria-label="Metne dön"/.test(hf), 'çizim: dipnot bölümü (adlı), odaklanabilir öğe, satır içi biçim, geri dön düğmesi');
+      ok(!/<ol[^>]*>\s*<\/ol>/.test(hf) && /data-md-root/.test(hf), 'çizim: kök işaretli');
+      ok(!/data-md-footnotes/.test(renderToStaticMarkup(React.createElement(Markdown, { source: 'Dipnotsuz [^1] metin' }))), 'çizim: tanımsız dipnotta bölüm yok');
+      const ht = renderToStaticMarkup(React.createElement(Markdown, { source: '| Ad | Sayı |\n|--|--:|\n| b | 10 |\n| a | 2 |' }));
+      ok(/<th[^>]*><button[^>]*data-md-sort[^>]*aria-label="Ad sütununa göre sırala"[^>]*>/.test(ht) && /<th[^>]*aria-sort/.test(ht) === false, 'çizim: başlık hücresinde adlı sıralama düğmesi; sıralı değilken aria-sort yok');
+      ok(/motion-press/.test(rd('src/components/MdTable.tsx')) && !/duration-\d|transition-\[|animate-/.test(rd('src/components/MdTable.tsx')), 'MdTable: hareket jetonu, sabit süre yok');
+      ok(/aria-sort=\{on === 'asc' \? 'ascending'/.test(rd('src/components/MdTable.tsx')) && /setSort\(\(s\) => nextSort\(s, k\)\)/.test(rd('src/components/MdTable.tsx')), 'MdTable: aria-sort ve döngü bağı');
+      ok(/button\[data-md-sort\], button\[data-md-fnref\]/.test(rd('src/services/mdExport.ts')), 'dışa aktarma: sıralama/dipnot düğmeleri atılır, metni kalır');
+      const D = (await vite.ssrLoadModule('/src/i18n/uiTextAiPreview.ts')).AIP_TEXT;
+      ok(['aipMdSortBy', 'aipMdSortAsc', 'aipMdSortDesc', 'aipMdFootnotes', 'aipMdFnRef', 'aipMdFnBack'].every((k) => ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => D[k] && D[k][l])), 'dipnot/sıralama metinleri 8 dilde');
     }
 
     // Dışa aktarma temizliği: sahte DOM ile previewToBody

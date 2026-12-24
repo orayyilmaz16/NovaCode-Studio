@@ -218,11 +218,24 @@ contextBridge.exposeInMainWorld('electronAPI', {
   ai: {
     run: (req) => ipcRenderer.invoke('ai:run', req),
     cancel: (runId) => ipcRenderer.invoke('ai:cancel', runId),
-    approve: (runId, id, allow) => ipcRenderer.invoke('ai:approve', runId, id, allow),
+    approve: (runId, id, allow) => ipcRenderer.invoke('ai:approve', runId, id, allow), // allow: boolean ya da satır sıra numaraları dizisi
     transcribe: (req) => ipcRenderer.invoke('ai:transcribe', req),
     whisperModels: () => ipcRenderer.invoke('ai:whisperModels'),
     commands: () => ipcRenderer.invoke('ai:commands'),
     commandWrite: (req) => ipcRenderer.invoke('ai:commandWrite', req),
+    commandList: () => ipcRenderer.invoke('ai:commandList'),
+    commandDelete: (req) => ipcRenderer.invoke('ai:commandDelete', req),
+    wsSettingsWrite: (req) => ipcRenderer.invoke('ai:wsSettingsWrite', req),
+    wsSettingsRead: () => ipcRenderer.invoke('ai:wsSettingsRead'),
+    ollamaList: () => ipcRenderer.invoke('ai:ollamaList'),
+    ollamaPull: (req) => ipcRenderer.invoke('ai:ollamaPull', req),
+    ollamaPullCancel: () => ipcRenderer.invoke('ai:ollamaPullCancel'),
+    ollamaDelete: (req) => ipcRenderer.invoke('ai:ollamaDelete', req),
+    onOllamaPull: (callback) => {
+      const listener = (_e, ev) => callback(ev);
+      ipcRenderer.on('ai:ollamaPull', listener);
+      return () => ipcRenderer.removeListener('ai:ollamaPull', listener);
+    },
     complete: (req) => ipcRenderer.invoke('ai:complete', req),
     completeCancel: (id) => ipcRenderer.invoke('ai:completeCancel', id),
     completeWarm: (model) => ipcRenderer.invoke('ai:completeWarm', model),
