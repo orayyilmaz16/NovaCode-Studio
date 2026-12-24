@@ -38,6 +38,7 @@ Editör **Monaco**'dur (VS Code'un motoru): sözdizimi renklendirme, IntelliSens
 - **Süzgeç dışlama ve klasörler:** filtre kutusunda `-ext:map` (ya da `-.map`) o türü gizler, `is:folder` yalnız klasörleri gösterir (`ext:ts -ext:map auth` gibi birleşir)
 - **Son değişenleri ara:** Arama → dosya kapsamı → "Son değişenler" ve süre (5 dk, 15 dk, 1 saat, 4 saat, 1 gün); yalnız yerel dosya zamanlarına bakar, 5000 dosyada durur (söyler)
 - **Snippet dışa/içe aktarma:** Parçalar penceresinde Dışa aktar / İçe aktar (JSON, en çok 256 KB); metinde anahtar, parola ya da jeton izi varsa uyarır, dışa aktarmak için ikinci kez tıklarsın
+- **Seçimi snippet'e dönüştür:** kodu seç, editör bağlam menüsünden "Seçimi snippet'e dönüştür"ü seç; taslak Parçalar penceresinde mevcut parçalara eklenir, Kaydet'e basana dek hiçbir şey yazılmaz.
 - **Büyük dosyalar (5 MB ve üstü):** donmadan, salt okunur ve parça parça açılır (başa, önceki, sonraki, sona, yüzdeye atla); düzenleme ve kaydetme kapalıdır, pencerede açıkça yazar. Uzak (SSH) büyük dosyalar bu görünümde açılmaz
 - **Kaydedilmedi işareti:** yazdıklarını geri alıp kayıtlı içeriğe dönünce sekmedeki nokta kalkar
 - **Girinti çevirme geri alınır:** girintiyi sekmeye/boşluğa çevirip Ctrl+Z yapınca girinti ayarı da eski haline döner (Ctrl+S metni yeniden çevirmez)

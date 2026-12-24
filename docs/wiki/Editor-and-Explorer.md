@@ -37,6 +37,7 @@ The editor is **Monaco** (VS Code's engine): syntax highlighting, IntelliSense, 
 - **Filter exclusion and folders:** in the filter box `-ext:map` (or `-.map`) hides that type and `is:folder` shows only folders (they combine, e.g. `ext:ts -ext:map auth`)
 - **Search recently modified:** Search → file scope → "Recently modified" and a time window (5 min, 15 min, 1 hour, 4 hours, 1 day); it only reads local file times and stops at 5000 files (and says so)
 - **Snippet export/import:** in the Snippets window use Export / Import (JSON, up to 256 KB); if the text looks like it contains a key, password or token you get a warning and must click export a second time
+- **Selection → snippet:** select code and choose "Turn selection into snippet" in the editor context menu; a draft is added to your snippets in the Snippets window and nothing is written until you press Save.
 - **Large files (5 MB and above):** opened without freezing, read-only and piece by piece (start, previous, next, end, jump to a percentage); editing and saving are off and the window says so. Large remote (SSH) files are not opened in this view
 - **Unsaved marker:** after undoing back to the saved content, the dot on the tab goes away
 - **Indent conversion can be undone:** after converting indentation and pressing Ctrl+Z, the indentation setting returns too (Ctrl+S will not convert the text again)

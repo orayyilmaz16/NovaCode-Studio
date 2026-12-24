@@ -588,6 +588,9 @@ export const DEV_TEXT = {
   portsColAddr: {
     tr: "Adres", en: "Address", de: "Adresse", ru: "Адрес", ar: "العنوان", es: "Dirección", fr: "Adresse", az: "Ünvan",
   },
+  snFromSelection: {
+    tr: "Seçimi snippet'e dönüştür", en: "Turn selection into snippet", de: "Auswahl in Snippet umwandeln", ru: "Преобразовать выделение в сниппет", ar: "تحويل التحديد إلى مقتطف", es: "Convertir selección en snippet", fr: "Transformer la sélection en snippet", az: "Seçimi snippet-ə çevir",
+  },
 } satisfies Record<string, Dict>;
 
 export type DevTextKey = keyof typeof DEV_TEXT;

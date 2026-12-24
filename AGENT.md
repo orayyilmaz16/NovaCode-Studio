@@ -156,7 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
-- 24.12.2026: 6. iş yükü dilim 2: diyagram SVG/PNG dışa aktarma (F26) ve eklenti şablon türleri hello/active-file/search (F28). Açık: yok. <!-- alan: extensions -->
+- 24.12.2026: 6. iş yükü dilim 2: diyagram SVG/PNG dışa aktarma (F26) eklenti şablon türleri hello/active-file/search (F28) ve seçimi snippet'e dönüştür (F4). Açık: yok. <!-- alan: extensions -->
 - 24.12.2026: 6. iş yükü dilim 1: commit mesajı ipuçları (F9) ve sohbet dışa aktarmada sır maskeleme (F16 eksiği). Listedeki bazı maddeler zaten vardı (sohbet dışa aktarma, zen, SQLite geçmişi, Başlarken); yalnız gerçek boşluklar yapılır. Açık: yok. <!-- alan: git-github -->
 - 24.12.2026: 6. toplu iş yükü (YENİ ÖZELLİKLER) listelendi: docs/brain/details/is-yuku-6-tur.md (37 madde: editör, git/işbirliği, yapay zekâ, terminal, görüntüleyici, eklenti, kişiselleştirme, başlangıç; hızlı kazanımlar ilk). Açık: 6. iş yükü özellikleri sırayla alınacak, kurucu kararı bekleyenler listenin sonunda. <!-- alan: brain-maintenance -->
 - 24.12.2026: Açılış geçmişi (perf-history.json, son 30, yerel ms) + perf:report + NOVA_PERF require/kaynak izleme; dev açılışında Tailwind taraması src'ye sınırlandı (−%12). Not: paketli uygulamada geçmiş birkaç gün birikince p95 incelenmeli; dev'de Vite ilk dönüştürme dalgası (style.css ≈1,9 sn) hâlâ en yavaş kaynak. Açık: yok. <!-- alan: performance -->

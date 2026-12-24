@@ -3,6 +3,7 @@ import Editor, { DiffEditor } from '@monaco-editor/react';
 import { bindProblemDecorations, setProblemsMonaco, useFileProblems } from '../services/problems';
 import { FileTypeIcon } from './FileTypeIcon';
 import { bindDebugEditor } from '../services/debugEditor';
+import { requestSnippetDraft } from '../services/snippetFromSelection';
 import { bindLsp, setLspMonaco } from '../services/lspClient';
 import { setActiveEditor, releaseActiveEditor, addFlushHandler, formatActiveDocument } from '../services/editorBridge';
 import { minimalEdit, prettierParserFor } from '../services/formatter';
@@ -883,6 +884,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               // tüm dosyayı tek seferde biçimlendiren Prettier yoluna gider
               ed.addCommand(mon.KeyMod.Shift | mon.KeyMod.Alt | mon.KeyCode.KeyF, () => { void formatActiveDocument(); });
               ed.addCommand(mon.KeyMod.chord(mon.KeyMod.CtrlCmd | mon.KeyCode.KeyK, mon.KeyMod.CtrlCmd | mon.KeyCode.KeyF), () => { void formatActiveDocument(); });
+              // Bağlam menüsü: seçili kodu snippet taslağına çevir (Snippet penceresi açılır; kaydetmek kullanıcıya kalır)
+              ed.addAction({ id: 'nova.snippetFromSelection', label: t('snFromSelection'), contextMenuGroupId: '9_cutcopypaste', contextMenuOrder: 9, precondition: 'editorHasSelection', run: (e) => { const sel = e.getSelection(); const m = e.getModel(); if (sel && m && !sel.isEmpty()) requestSnippetDraft(m.getValueInRange(sel), m.getLanguageId()); } });
               setEditorInstance(ed);
               if (focusedRef.current) setActiveEditor(ed);
               ed.onDidFocusEditorText(() => { setActiveEditor(ed); reportRef.current(); onFocusGroup?.(groupId); });
