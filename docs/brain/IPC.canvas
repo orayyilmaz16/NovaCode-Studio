@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **283** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **286** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -43,7 +43,7 @@
 		{
 			"id": "ipc-1",
 			"type": "text",
-			"text": "## electron/workspace (57 kanal)\n\nÖnekler: `fs` 15 · `extsb` 8 · `ext` 6 · `history` 5\n\nİzleyen aksiyonlar: [[editor-tools]] · [[explorer]] · [[extensions]] · [[preview]]",
+			"text": "## electron/workspace (60 kanal)\n\nÖnekler: `fs` 15 · `extsb` 11 · `ext` 6 · `history` 5\n\nİzleyen aksiyonlar: [[editor-tools]] · [[explorer]] · [[extensions]] · [[preview]]",
 			"x": 660,
 			"y": 188,
 			"width": 420,

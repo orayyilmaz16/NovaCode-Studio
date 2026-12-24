@@ -3,8 +3,8 @@
 // Her gelen ileti extSandboxPolicy.ts'ten geçer (boyut, şema, izin kapısı, hız, bekleyen çağrı sınırı); ihlalde çerçeve KALDIRILIR (Worker ölür)
 // ve eklenti bu oturumda (aynı kod özetiyle) yeniden başlatılmaz. Çerçeve sayfası ana süreçteki `nova-ext:` protokolünden gelir (başlık CSP'li).
 import {
-  EXT_LIMITS, authorizeCall, canQueueCall, capReadResult, formatExtMessage, hbPong, hbSample, hbTick, newHeartbeat, parseExtMessage, parseShowMessageArgs, rateAllow,
-  type ExtHealth, type ExtManifest, type ExtMethod, type ExtPermission, type Heartbeat, type HostToExt
+  DEFAULT_MEM_LIMITS, EXT_LIMITS, authorizeCall, canQueueCall, capReadResult, capSearchResults, formatExtMessage, hbPong, hbSample, hbTick, newHeartbeat, parseExtMessage, parseSearchArgs, parseShowMessageArgs, rateAllow, slowNoticeAllowed, windowAllow,
+  type ExtHealth, type MemLimits, type ExtManifest, type ExtMethod, type ExtPermission, type Heartbeat, type HostToExt
 } from './extSandboxPolicy';
 
 export const EXT_FRAME_URL = 'nova-ext://frame/frame.html';
@@ -23,6 +23,12 @@ export interface ExtHostEnv {
   onHealth?(extName: string, kind: 'slow' | 'heavy', info: { lagMs: number; memBytes: number | null }): void;
   /** Ana süreçten işlem bazında ölçüm (eklenti adı → bellek bayt + CPU %). Ölçülemeyen eklenti listede yoktur. */
   sample?(): Promise<Record<string, { memBytes: number; cpu: number }> | null>;
+  /** Güncel bellek eşikleri (ayardan; aralık ve uyarı<sonlandırma doğrulanmış). Yoksa varsayılan. */
+  limits?(): MemLimits;
+  /** "Yavaş" bildirimi susturulmuş eklenti adları (yalnız bildirim: ölçüm ve sonlandırma sınırı sürer). */
+  slowIgnored?(): readonly string[];
+  /** workspace.search: ana süreç eklenti adı + sorgu ile arar (izin/gizli dosya/kök denetimi orada da yapılır). Ham sonuç listesi ya da null. */
+  search?(extName: string, query: string): Promise<unknown>;
 }
 
 export interface ExtMetric { name: string; lagMs: number; memBytes: number | null; cpu: number | null }
@@ -35,6 +41,7 @@ interface Instance {
   frame: HTMLIFrameElement;
   state: 'starting' | 'ready';
   rate: { start: number; count: number };
+  searchRate: { start: number; count: number };
   calls: Set<number>;
   runs: Map<number, { resolve: (r: { ok: boolean; reason?: string }) => void; timer: ReturnType<typeof setTimeout> }>;
   nextRun: number;
@@ -85,7 +92,7 @@ export class ExtHost {
     frame.setAttribute('allow', '');
     const inst: Instance = {
       name: manifest.name, key, manifest, granted: manifest.permissions, frame, state: 'starting',
-      rate: { start: 0, count: 0 }, calls: new Set(), runs: new Map(), nextRun: 1, startTimer: null, startResolve: null, hb: null, hbTimer: null, warned: { slow: false, heavy: false }
+      rate: { start: 0, count: 0 }, searchRate: { start: 0, count: 0 }, calls: new Set(), runs: new Map(), nextRun: 1, startTimer: null, startResolve: null, hb: null, hbTimer: null, warned: { slow: false, heavy: false }
     };
     this.inst.set(manifest.name, inst);
     this.ensureListener();
@@ -206,7 +213,7 @@ export class ExtHost {
     this.startSampler();
     inst.hbTimer = setInterval(() => {
       if (this.inst.get(inst.name) !== inst || !inst.hb) return;
-      const { ping, health } = hbTick(inst.hb, Date.now());
+      const { ping, health } = hbTick(inst.hb, Date.now(), this.limits());
       if (ping) this.post(inst, { t: 'ping', n: ping });
       this.react(inst, health);
     }, EXT_LIMITS.heartbeatMs);
@@ -224,13 +231,20 @@ export class ExtHost {
     }, EXT_LIMITS.heartbeatMs);
   }
 
+  private limits(): MemLimits { try { return this.env.limits?.() ?? DEFAULT_MEM_LIMITS; } catch { return DEFAULT_MEM_LIMITS; } }
+
   private react(inst: Instance, health: ExtHealth) {
     const hb = inst.hb;
     const info = { lagMs: hb ? (hb.outstanding ? Date.now() - hb.sentAt : hb.lagMs) : 0, memBytes: hb?.mem ?? null };
     if (health === 'hang') { this.kill(inst, 'unresponsive'); return; }
     if (health === 'mem-kill') { this.kill(inst, 'memory'); return; }
     if (health === 'mem-warn' && !inst.warned.heavy) { inst.warned.heavy = true; this.env.onHealth?.(inst.name, 'heavy', info); }
-    if (health === 'slow' && !inst.warned.slow) { inst.warned.slow = true; this.env.onHealth?.(inst.name, 'slow', info); }
+    if (health === 'slow' && !inst.warned.slow) {
+      inst.warned.slow = true;
+      let ignored: readonly string[] = [];
+      try { ignored = this.env.slowIgnored?.() ?? []; } catch { /* liste okunamadı: bildirim gösterilir */ }
+      if (slowNoticeAllowed(inst.name, ignored, info.memBytes, this.limits())) this.env.onHealth?.(inst.name, 'slow', info);
+    }
     if (health === 'ok') inst.warned.slow = false; // normale dönünce tekrar uyarılabilir
   }
 
@@ -246,6 +260,22 @@ export class ExtHost {
       if (!a.ok) { reply(false, { error: a.error }); return; }
       this.env.onMessage(inst.name, formatExtMessage(inst.name, a.value));
       reply(true, { value: '' });
+      return;
+    }
+    if (method === 'workspace.search') {
+      // İzin (authorizeCall) yukarıda geçti. Sıra: argüman → eklenti başına hız sınırı → ana süreç (orada izin/kök/gizli dosya yeniden denetlenir) → sonuç süzgeci.
+      const a = parseSearchArgs(args);
+      if (!a.ok) { reply(false, { error: a.error }); return; }
+      if (!windowAllow(inst.searchRate, Date.now(), EXT_LIMITS.searchWindowMs, EXT_LIMITS.searchPerWindow)) { reply(false, { error: 'search-rate' }); return; }
+      if (!this.env.search) { reply(false, { error: 'search-unavailable' }); return; }
+      try {
+        const raw = await Promise.race([
+          this.env.search(inst.name, a.value),
+          new Promise<null>((r) => setTimeout(() => r(null), EXT_LIMITS.callTimeoutMs))
+        ]);
+        if (raw === null || raw === undefined) { reply(false, { error: 'search-denied' }); return; }
+        reply(true, { value: capSearchResults(raw) });
+      } catch { reply(false, { error: 'search-failed' }); }
       return;
     }
     // workspace.readActiveFileText: etkin dosya çalışma klasörü içinde, yerel ve gizli dosya değil (ana süreçte doğrulanır), sonuç 512 KB ile sınırlı

@@ -713,7 +713,13 @@ export interface ElectronBridge {
     load: (dir: string) => Promise<{ ok: boolean; reason?: string; code?: string; digest?: string }>;
     canRead: (path: string) => Promise<boolean>;
     watch: (on: boolean) => Promise<{ ok: boolean; reason?: string }>;
-    metrics: () => Promise<{ ok: boolean; items: Record<string, { memBytes: number; cpu: number }> }>;
+    metrics: () => Promise<{ ok: boolean; items: Record<string, { memBytes: number; cpu: number }>; limits?: { warnMb: number; killMb: number } }>;
+    /** Bellek eşiklerini (MB) ana sürece bildirir; ana süreç aralığı/uyarı<sonlandırma kuralını uygular ve ETKİN değeri döndürür. */
+    setLimits: (warnMb: number, killMb: number) => Promise<{ ok: boolean; warnMb?: number; killMb?: number; adjusted?: boolean }>;
+    /** workspace.search: eklenti adı + düz metin sorgusu; ana süreç her çağrıda izin/onay/hız/kök/gizli dosya denetler. */
+    search: (dir: string, query: string) => Promise<{ ok: boolean; reason?: string; results?: { rel: string; line: number; text: string }[]; truncated?: boolean }>;
+    /** Eklenti şablonu (nova-ext init): var olanın üzerine yazmaz. */
+    init: (name: string) => Promise<{ ok: boolean; reason?: string; dir?: string }>;
     onChanged: (callback: (names: string[]) => void) => () => void;
   };
   quitApp: () => Promise<void>;

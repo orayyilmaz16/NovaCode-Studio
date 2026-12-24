@@ -385,7 +385,8 @@ extSandbox.create({
   folderKey: trustModule.folderKey,
   insideWorkspace: (p) => guards.insideWorkspace(p, true),
   isValidPath,
-  secretFile: require('./electron/security/secret-files.cjs').SECRET_FILE
+  secretFile: require('./electron/security/secret-files.cjs').SECRET_FILE,
+  searchText: (root, opts) => require('./electron/workspace/search.cjs').searchText(root, opts) // workspace.search: mevcut arama motoru (gizli dosya/ikili/yok-sayılan klasör korumaları orada)
 }).register();
 
 // ----------------------------------------------------

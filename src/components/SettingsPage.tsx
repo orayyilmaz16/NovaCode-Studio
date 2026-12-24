@@ -36,6 +36,7 @@ import { onRadioKeyDown, radioTab } from '../services/radioNav';
 import '../i18n/uiTextAiChat'; // tema dışa/içe aktarma, ayar farkı ve sohbet metinleri
 import '../i18n/uiTextPrivacy'; // veri akışı özeti metinleri (gecikmeli sözlük)
 import '../i18n/uiTextExtSandbox'; // yerel eklenti çalışma ortamı ayarı (varsayılan kapalı)
+import '../i18n/uiTextExtApi'; // eklenti bellek eşikleri ve "yavaş" yok-say ayarları
 import '../i18n/uiTextAiTools'; // Değiştirilenler görünümü metinleri
 import { modifiedIds, modifiedKey, parseModifiedKey, keepModified } from '../services/settingsModified';
 import { getCustomName, getCustomPaletteVersion, getPalette, isCustomSlot, subscribeCustomPalette } from '../services/palettes';

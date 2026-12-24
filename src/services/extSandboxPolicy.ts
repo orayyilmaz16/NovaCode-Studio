@@ -5,9 +5,9 @@
 // Eklenti verisi güvenilmeyen girdidir.
 
 export const EXT_API_VERSION = 1;
-export const EXT_PERMISSIONS = ['workspace.read'] as const;
+export const EXT_PERMISSIONS = ['workspace.read', 'workspace.search'] as const;
 export type ExtPermission = (typeof EXT_PERMISSIONS)[number];
-export type ExtMethod = 'window.showMessage' | 'workspace.readActiveFileText';
+export type ExtMethod = 'window.showMessage' | 'workspace.readActiveFileText' | 'workspace.search';
 
 export const EXT_LIMITS = {
   manifestBytes: 16 * 1024,
@@ -30,7 +30,36 @@ export const EXT_LIMITS = {
   memWarnBytes: 256 * 1024 * 1024,
   memKillBytes: 768 * 1024 * 1024,
   slowStreak: 2,
+  // workspace.search (okuma yetkili): kısa sorgu, az sonuç, hız sınırı; ana süreçte aynı değerler (ext-sandbox.cjs LIMITS) yeniden uygulanır.
+  searchMinChars: 2,
+  searchMaxChars: 100,
+  searchMaxResults: 50,
+  searchPerWindow: 5,
+  searchWindowMs: 10_000,
+  searchTimeoutMs: 1500,
+  searchResultBytes: 48 * 1024,
+  searchTextChars: 200,
+  searchPathChars: 260,
 } as const;
+
+// Bellek eşikleri ayardan değiştirilebilir ama SINIRLI aralıkta (MB). Varsayılanlar EXT_LIMITS.memWarnBytes/memKillBytes ile aynıdır.
+// Tek kaynak burası; ana süreç (ext-sandbox.cjs MEM_RANGE) aynı aralığı yeniden uygular, testi eşitliği denetler.
+export const EXT_MEM_RANGE = { warnMinMb: 128, warnMaxMb: 512, killMinMb: 384, killMaxMb: 1536, warnDefaultMb: 256, killDefaultMb: 768, gapMb: 64 } as const;
+export interface MemLimits { warnBytes: number; killBytes: number }
+export const DEFAULT_MEM_LIMITS: MemLimits = { warnBytes: EXT_LIMITS.memWarnBytes, killBytes: EXT_LIMITS.memKillBytes };
+const MB = 1024 * 1024;
+
+/** Ayardan gelen ham değerleri güvenli eşiğe çevirir: sayı değilse varsayılan, aralığa sıkıştırılır, uyarı < sonlandırma ZORUNLU (en az 64 MB fark). */
+export function resolveMemLimits(warnMb: unknown, killMb: unknown): MemLimits & { warnMb: number; killMb: number; adjusted: boolean } {
+  const R = EXT_MEM_RANGE;
+  const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : d);
+  const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+  const w = clamp(num(warnMb, R.warnDefaultMb), R.warnMinMb, R.warnMaxMb);
+  let k = clamp(num(killMb, R.killDefaultMb), R.killMinMb, R.killMaxMb);
+  const adjusted = k < w + R.gapMb;
+  if (adjusted) k = w + R.gapMb; // uyarı en çok 512 → sonlandırma en çok 576 (aralık içinde kalır)
+  return { warnMb: w, killMb: k, warnBytes: w * MB, killBytes: k * MB, adjusted };
+}
 
 // eslint-disable-next-line no-control-regex
 const CTRL = /[\u0000-\u001f\u007f]/;
@@ -158,7 +187,7 @@ export function parseExtMessage(raw: unknown): Checked<ExtToHost> {
     }
     case 'call': {
       if (onlyKeys(raw, ['t', 'id', 'method', 'args']) || !isId(raw.id) || !Array.isArray(raw.args) || raw.args.length > 2) return bad('message-call');
-      if (raw.method !== 'window.showMessage' && raw.method !== 'workspace.readActiveFileText') return bad('method-unknown');
+      if (raw.method !== 'window.showMessage' && raw.method !== 'workspace.readActiveFileText' && raw.method !== 'workspace.search') return bad('method-unknown');
       return { ok: true, value: { t: 'call', id: raw.id, method: raw.method, args: raw.args } };
     }
     default: return bad('message-type');
@@ -169,6 +198,7 @@ export function parseExtMessage(raw: unknown): Checked<ExtToHost> {
 export function authorizeCall(method: ExtMethod, granted: readonly ExtPermission[]): Checked<true> {
   if (method === 'window.showMessage') return { ok: true, value: true };
   if (method === 'workspace.readActiveFileText') return granted.includes('workspace.read') ? { ok: true, value: true } : bad('permission-denied');
+  if (method === 'workspace.search') return granted.includes('workspace.search') ? { ok: true, value: true } : bad('permission-denied');
   return bad('method-unknown');
 }
 
@@ -207,10 +237,10 @@ export function formatExtMessage(name: string, text: string): string {
 // Chromium Worker/iframe için sert bellek sınırı vermez: aşım SONRADAN (örnekleme aralığında) sonlandırılır; işlem paylaşılıyorsa bellek ölçülemez (null).
 export type ExtHealth = 'ok' | 'slow' | 'hang' | 'mem-warn' | 'mem-kill';
 
-export function assessHealth(s: { lagMs: number; sinceLastPongMs: number; memBytes: number | null }): ExtHealth {
+export function assessHealth(s: { lagMs: number; sinceLastPongMs: number; memBytes: number | null }, limits: MemLimits = DEFAULT_MEM_LIMITS): ExtHealth {
   if (s.sinceLastPongMs >= EXT_LIMITS.hangMs) return 'hang';
-  if (s.memBytes !== null && s.memBytes >= EXT_LIMITS.memKillBytes) return 'mem-kill';
-  if (s.memBytes !== null && s.memBytes >= EXT_LIMITS.memWarnBytes) return 'mem-warn';
+  if (s.memBytes !== null && s.memBytes >= limits.killBytes) return 'mem-kill';
+  if (s.memBytes !== null && s.memBytes >= limits.warnBytes) return 'mem-warn';
   if (s.lagMs >= EXT_LIMITS.slowLagMs) return 'slow';
   return 'ok';
 }
@@ -219,11 +249,11 @@ export interface Heartbeat { n: number; sentAt: number; outstanding: boolean; la
 export const newHeartbeat = (now: number): Heartbeat => ({ n: 0, sentAt: 0, outstanding: false, lastPongAt: now, lastTickAt: now, lagMs: 0, mem: null, cpu: null, slowRun: 0 });
 
 /** Zamanlayıcı tıklaması: gönderilecek ping numarası (0 = yok, önceki yanıtsız) + durum. Uyku/askı sonrası (uzun boşluk) sayaç sıfırlanır. 'slow' ancak ardışık iki ölçümde bildirilir (uygulamanın kendi yükü tek seferlik yanlış alarm vermesin). */
-export function hbTick(h: Heartbeat, now: number): { ping: number; health: ExtHealth } {
+export function hbTick(h: Heartbeat, now: number, limits: MemLimits = DEFAULT_MEM_LIMITS): { ping: number; health: ExtHealth } {
   if (now - h.lastTickAt > EXT_LIMITS.heartbeatMs * 3 || now < h.lastTickAt) { h.lastPongAt = now; h.outstanding = false; h.slowRun = 0; }
   h.lastTickAt = now;
   const lagMs = h.outstanding ? now - h.sentAt : h.lagMs;
-  let health = assessHealth({ lagMs, sinceLastPongMs: now - h.lastPongAt, memBytes: h.mem });
+  let health = assessHealth({ lagMs, sinceLastPongMs: now - h.lastPongAt, memBytes: h.mem }, limits);
   if (health === 'slow') { h.slowRun++; if (h.slowRun < EXT_LIMITS.slowStreak) health = 'ok'; } else h.slowRun = 0;
   let ping = 0;
   if (!h.outstanding) { h.n = h.n >= 1_000_000_000 ? 1 : h.n + 1; h.sentAt = now; h.outstanding = true; ping = h.n; }
@@ -243,4 +273,73 @@ export function hbPong(h: Heartbeat, n: number, now: number): boolean {
 export function hbSample(h: Heartbeat, mem: unknown, cpu: unknown): void {
   h.mem = typeof mem === 'number' && Number.isFinite(mem) && mem >= 0 && mem <= 2 ** 42 ? mem : null;
   h.cpu = typeof cpu === 'number' && Number.isFinite(cpu) && cpu >= 0 && cpu <= 10000 ? cpu : null;
+}
+
+// ---- "Yavaş" bildirimi yok-say listesi (yalnız BİLDİRİM; ölçüm, uyarı eşikleri ve sonlandırma sınırı sürer) ----
+export const SLOW_IGNORE_MAX = 20;
+
+/** Ayar metni (virgül/boşluk/noktalı virgülle ayrılmış eklenti adları) → geçerli, tekil ad listesi (en çok 20). Geçersiz adlar sessizce atılır. */
+export function parseSlowIgnore(raw: unknown): string[] {
+  if (typeof raw !== 'string') return [];
+  const out: string[] = [];
+  for (const part of raw.slice(0, 2000).split(/[\s,;]+/)) {
+    if (NAME_RE.test(part) && !out.includes(part)) out.push(part);
+    if (out.length >= SLOW_IGNORE_MAX) break;
+  }
+  return out;
+}
+
+/** Listeye ad ekler (zaten varsa ya da ad geçersiz/liste doluysa aynı liste). Dönen metin ayara yazılır. */
+export function addSlowIgnore(raw: unknown, name: string): string {
+  const cur = parseSlowIgnore(raw);
+  if (!NAME_RE.test(name) || cur.includes(name) || cur.length >= SLOW_IGNORE_MAX) return cur.join(', ');
+  return [...cur, name].join(', ');
+}
+
+/** "Yavaş" bildirimi gösterilsin mi? Yok-sayılan eklenti susar; AMA bellek uyarı eşiğini aşan eklentinin bildirimi susturulamaz (sınırı aşan eklenti gizlenemez). */
+export function slowNoticeAllowed(name: string, ignored: readonly string[], memBytes: number | null, limits: MemLimits = DEFAULT_MEM_LIMITS): boolean {
+  if (!ignored.includes(name)) return true;
+  return memBytes !== null && memBytes >= limits.warnBytes;
+}
+
+// ---- workspace.search: argüman + sonuç doğrulama ----
+/** Arama argümanı: tek düz metin sorgusu (2-100 karakter), denetim/bidi karakteri yok. Regex değil, düz metindir. */
+export function parseSearchArgs(args: unknown[]): Checked<string> {
+  if (args.length !== 1 || typeof args[0] !== 'string') return bad('args-shape');
+  const q = args[0].trim();
+  if (q.length < EXT_LIMITS.searchMinChars || q.length > EXT_LIMITS.searchMaxChars || CTRL.test(q) || BIDI_ANY.test(q)) return bad('args-text');
+  return { ok: true, value: q };
+}
+
+// Gizli dosya adları (ana süreçteki security/secret-files.cjs ve search-rules.cjs'in aynası; ana süreç zaten eler, burada ikinci savunma).
+const SECRET_REL = /(^|\/)(\.env(\..*)?|.*\.(pem|key|p12|pfx)|id_(rsa|ed25519|ecdsa)(\.pub)?|\.npmrc|\.netrc|\.pypirc|\.git-credentials|credentials(\.json)?|\.git\/config|\.docker\/config\.json|\.aws\/.*|\.ssh\/.*|\.kube\/config)$/i;
+export interface ExtSearchHit { rel: string; line: number; text: string }
+
+/**
+ * Ana süreçten gelen arama sonucunu eklentiye gitmeden süzer: yalnız göreli yol (mutlak yol/`..`/gizli dosya yok), sınırlı sayı, sınırlı uzunluk, toplam bayt sınırı.
+ * Dönen JSON metni eklentiye `result.value` olarak gider (mutlak yol ve kullanıcı adı hiç gitmez). Şekil bozuksa boş liste.
+ */
+export function capSearchResults(raw: unknown): string {
+  const L = EXT_LIMITS;
+  const list: ExtSearchHit[] = [];
+  const arr = Array.isArray(raw) ? raw : [];
+  for (const it of arr) {
+    if (list.length >= L.searchMaxResults) break;
+    if (!isPlainObject(it) || typeof it.rel !== 'string' || typeof it.text !== 'string' || typeof it.line !== 'number') continue;
+    const rel = it.rel;
+    if (!rel || rel.length > L.searchPathChars || rel.startsWith('/') || /^[a-zA-Z]:/.test(rel) || rel.includes('\\') || rel.split('/').some((x) => x === '..' || x === '') || SECRET_REL.test(rel) || CTRL.test(rel)) continue;
+    if (!Number.isInteger(it.line) || it.line < 1 || it.line > 10_000_000) continue;
+    const text = it.text.replace(BIDI, '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ').slice(0, L.searchTextChars);
+    list.push({ rel, line: it.line, text });
+  }
+  let json = JSON.stringify(list);
+  while (bytes(json) > L.searchResultBytes && list.length) { list.pop(); json = JSON.stringify(list); }
+  return json;
+}
+
+/** Pencereli hız sınırı (eklenti başına): pencere içinde en çok `max` çağrı; false = sınır aşıldı. */
+export function windowAllow(state: { start: number; count: number }, now: number, windowMs: number, max: number): boolean {
+  if (now - state.start >= windowMs || now < state.start) { state.start = now; state.count = 0; }
+  state.count++;
+  return state.count <= max;
 }
