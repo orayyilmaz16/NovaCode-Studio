@@ -14,6 +14,8 @@ Git tab → **Sign in with GitHub**. It uses the device-code flow: a GitHub page
 
 A quiet one-line hint also appears when the subject has no type prefix (`feat:`, `fix:` …), ends with a period, or has no blank line before the body. Hints never block a commit.
 
+**Worktrees:** the Git panel has a **Worktrees** section: add a worktree for a new or existing branch (the folder is suggested next to your repo), or remove one. Removal asks for confirmation and never forces: if the worktree has uncommitted changes git refuses. The main worktree and locked ones cannot be removed.
+
 
 ## Branches and history
 - Create, delete and push branches and tags

@@ -77,7 +77,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 553 |
-| `electron-preload.cjs` | 521 |
+| `electron-preload.cjs` | 524 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 140 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -107,9 +107,10 @@
 | `electron/git/git-hunks.cjs` | 127 |
 | `electron/git/git-lines.cjs` | 154 |
 | `electron/git/git-parse.cjs` | 213 |
-| `electron/git/git.cjs` | 922 |
+| `electron/git/git.cjs` | 947 |
 | `electron/git/github.cjs` | 562 |
 | `electron/git/gitignore.cjs` | 65 |
+| `electron/git/worktree.cjs` | 54 |
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
 | `electron/mcp/mcp-market.cjs` | 144 |
@@ -160,12 +161,12 @@
 |---|---|
 | `src/App.tsx` | 1985 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1048 |
+| `src/types.ts` | 1053 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1016 |
+| `src/components/AIAssistant.tsx` | 1019 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
@@ -220,9 +221,10 @@
 | `src/components/GitFileHistory.tsx` | 55 |
 | `src/components/GitHistory.tsx` | 366 |
 | `src/components/GitHistoryFilter.tsx` | 76 |
-| `src/components/GitPanel.tsx` | 1214 |
+| `src/components/GitPanel.tsx` | 1220 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
 | `src/components/GitStashPanel.tsx` | 125 |
+| `src/components/GitWorktreePanel.tsx` | 77 |
 | `src/components/GithubAccount.tsx` | 162 |
 | `src/components/GithubProfile.tsx` | 23 |
 | `src/components/GithubProfileWindow.tsx` | 94 |
@@ -335,6 +337,7 @@
 | `src/services/changedNav.ts` | 88 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/chatSearch.ts` | 122 |
+| `src/services/chatUsage.ts` | 23 |
 | `src/services/collabPeers.ts` | 64 |
 | `src/services/collabPresence.ts` | 45 |
 | `src/services/collabRoom.ts` | 170 |
@@ -393,6 +396,7 @@
 | `src/services/gitScope.ts` | 37 |
 | `src/services/gitStash.ts` | 15 |
 | `src/services/gitVirtual.ts` | 56 |
+| `src/services/gitWorktree.ts` | 16 |
 | `src/services/githubName.ts` | 4 |
 | `src/services/habits.ts` | 304 |
 | `src/services/historyFilter.ts` | 15 |
@@ -528,7 +532,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 807 |
+| `src/i18n/uiTextAi.ts` | 810 |
 | `src/i18n/uiTextAiChat.ts` | 155 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -564,7 +568,7 @@
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextRemoteIo.ts` | 167 |
 | `src/i18n/uiTextRemoteXfer.ts` | 71 |
-| `src/i18n/uiTextScm.ts` | 612 |
+| `src/i18n/uiTextScm.ts` | 651 |
 | `src/i18n/uiTextShellInt.ts` | 100 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 93 |
@@ -602,7 +606,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 2503 |
+| `scripts/e2e-live.cjs` | 2522 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/fake-ssh-server.cjs` | 158 |
@@ -681,6 +685,7 @@
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/chat-find.test.cjs` | 55 |
 | `scripts/tests/chat-session-search.test.cjs` | 52 |
+| `scripts/tests/chat-usage.test.cjs` | 25 |
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/collab-invite.test.cjs` | 65 |
 | `scripts/tests/collab-peers.test.cjs` | 65 |
@@ -742,6 +747,8 @@
 | `scripts/tests/git-scope.test.cjs` | 70 |
 | `scripts/tests/git-ui-actions.test.cjs` | 77 |
 | `scripts/tests/git-whole.test.cjs` | 106 |
+| `scripts/tests/git-worktree-ui.test.cjs` | 27 |
+| `scripts/tests/git-worktree.test.cjs` | 73 |
 | `scripts/tests/git.test.cjs` | 192 |
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
@@ -903,7 +910,7 @@
 | ext | `ext:checkUpdates`, `ext:details`, `ext:install`, `ext:list`, `ext:search`, `ext:uninstall` |
 | extsb | `extsb:approve`, `extsb:canRead`, `extsb:enable`, `extsb:init`, `extsb:load`, `extsb:metrics`, `extsb:revoke`, `extsb:scan`, `extsb:search`, `extsb:setLimits`, `extsb:watch` |
 | fs | `fs:copyItem`, `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:importFiles`, `fs:readChunk`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:statItem`, `fs:statMany`, `fs:unzip`, `fs:writeFile`, `fs:zipItems` |
-| git | `git:amend`, `git:applyHunks`, `git:applyLines`, `git:bisectMark`, `git:bisectReset`, `git:bisectStart`, `git:bisectState`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:conflictAbort`, `git:conflictContinue`, `git:conflictList`, `git:conflictRead`, `git:conflictResolve`, `git:conflictUndo`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunkLines`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:stashRename`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage` |
+| git | `git:amend`, `git:applyHunks`, `git:applyLines`, `git:bisectMark`, `git:bisectReset`, `git:bisectStart`, `git:bisectState`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:conflictAbort`, `git:conflictContinue`, `git:conflictList`, `git:conflictRead`, `git:conflictResolve`, `git:conflictUndo`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunkLines`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:stashRename`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage`, `git:worktreeAdd`, `git:worktreeList`, `git:worktreeRemove` |
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | http | `http:send` |
@@ -933,7 +940,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1689 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1703 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 149 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

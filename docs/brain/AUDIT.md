@@ -7,13 +7,13 @@ Son tarama: 24.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
-| Performans | kritik 0 · yüksek 0 · orta 4 · düşük 100 |
+| Performans | kritik 0 · yüksek 0 · orta 4 · düşük 101 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 13 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-SYNC-FS` electron/git/git.cjs
 - Giderilen: yok
 
 ## Güvenlik
@@ -26,7 +26,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 |---|---|---|---|
 | orta | PERF-BIGFILE | `src/App.tsx:1` | 1986 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1341 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/components/GitPanel.tsx:1` | 1215 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/GitPanel.tsx:1` | 1221 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1485 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-DYN-RE | `src/components/Markdown.tsx:28` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:151` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
@@ -44,7 +44,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/dev/notebook-kernel.cjs:83` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/testrun.cjs:38` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/git/git-conflicts.cjs:90,132,135…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
-| düşük | PERF-SYNC-FS | `electron/git/git.cjs:426,429,496…(+5)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (8×) |
+| düşük | PERF-SYNC-FS | `electron/git/git.cjs:426,429,496…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
 | düşük | PERF-SYNC-FS | `electron/git/github.cjs:28,41,57…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/mcp/mcp-host.cjs:52,60` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/mcp/mcp-store.cjs:22,34` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -96,17 +96,17 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kasa sağlığı (Obsidian notları)
 - **Kasa sağlık skoru: 85/100** (ceza: bölünmesi gereken not −5, yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
-- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/git-github|git-github]] 20 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
+- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/git-github|git-github]] 21 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
 - Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 16 KB, [[actions/extensions|extensions]] 17 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 17 KB, [[actions/terminal|terminal]] 19 KB, [[actions/ui-design|ui-design]] 16 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 17 KB
 - Diğer büyük notlar: `docs/brain/DECISIONS.md` 66 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, mcp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/233
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/236
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 1986, `src/i18n/uiTextTheme.ts` 1485, `src/components/FileTree.tsx` 1341, `src/components/GitPanel.tsx` 1215, `src/components/SettingsPage.tsx` 1165, `src/types.ts` 1049
-- Üretim paketi (dist varsa): toplam JS 10736 KB; en büyük: PtyView-DKmGheks.js 344 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB
+- En büyük kaynak dosyalar: `src/App.tsx` 1986, `src/i18n/uiTextTheme.ts` 1485, `src/components/FileTree.tsx` 1341, `src/components/GitPanel.tsx` 1221, `src/components/SettingsPage.tsx` 1165, `src/types.ts` 1054
+- Üretim paketi (dist varsa): toplam JS 10744 KB; en büyük: PtyView-D8RQ3KlD.js 344 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB

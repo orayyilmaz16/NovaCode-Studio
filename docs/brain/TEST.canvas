@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **233** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **236** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -63,7 +63,7 @@
 		{
 			"id": "t-ai-assistant",
 			"type": "text",
-			"text": "## ai-assistant (27 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`secret-mask` · `ai-button` · `ai-complete` · `ai-insight` · `ai-persona` · `ai-search` · +21",
+			"text": "## ai-assistant (28 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`chat-usage` · `secret-mask` · `ai-button` · `ai-complete` · `ai-insight` · `ai-persona` · +22",
 			"x": 520,
 			"y": 212,
 			"width": 440,
@@ -203,7 +203,7 @@
 		{
 			"id": "t-git-github",
 			"type": "text",
-			"text": "## git-github (20 test)\n\n[[git-github]]\n\n`git` · `git-branchops` · `git-commitall` · `git-hunks` · `git-numstat` · `git-primary` · +14",
+			"text": "## git-github (22 test)\n\n[[git-github]]\n\n`git-worktree` · `git-worktree-ui` · `git` · `git-branchops` · `git-commitall` · `git-hunks` · +16",
 			"x": 520,
 			"y": 3036,
 			"width": 440,

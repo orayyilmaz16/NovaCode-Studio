@@ -605,6 +605,45 @@ export const SCM_TEXT = {
   scmLintNoBlank: {
     tr: "İpucu: konu ile gövde arasında boş satır bırak.", en: "Tip: leave a blank line between subject and body.", de: "Tipp: Lasse eine Leerzeile zwischen Betreff und Text.", ru: "Подсказка: оставьте пустую строку между темой и описанием.", ar: "تلميح: اترك سطرًا فارغًا بين العنوان والنص.", es: "Consejo: deja una línea en blanco entre asunto y cuerpo.", fr: "Astuce : laissez une ligne vide entre le sujet et le corps.", az: "İpucu: mövzu ilə mətn arasında boş sətir burax.",
   },
+  scmWtTitle: {
+    tr: "Çalışma ağaçları", en: "Worktrees", de: "Worktrees", ru: "Рабочие деревья", ar: "أشجار العمل", es: "Árboles de trabajo", fr: "Arbres de travail", az: "İş ağacları",
+  },
+  scmWtBranch: {
+    tr: "Dal adı", en: "Branch name", de: "Branch-Name", ru: "Имя ветки", ar: "اسم الفرع", es: "Nombre de la rama", fr: "Nom de la branche", az: "Budaq adı",
+  },
+  scmWtDir: {
+    tr: "Klasör (tam yol)", en: "Folder (full path)", de: "Ordner (vollständiger Pfad)", ru: "Папка (полный путь)", ar: "المجلد (المسار الكامل)", es: "Carpeta (ruta completa)", fr: "Dossier (chemin complet)", az: "Qovluq (tam yol)",
+  },
+  scmWtNew: {
+    tr: "Yeni dal oluştur", en: "Create a new branch", de: "Neuen Branch erstellen", ru: "Создать новую ветку", ar: "إنشاء فرع جديد", es: "Crear una rama nueva", fr: "Créer une nouvelle branche", az: "Yeni budaq yarat",
+  },
+  scmWtAdd: {
+    tr: "Ekle", en: "Add", de: "Hinzufügen", ru: "Добавить", ar: "إضافة", es: "Añadir", fr: "Ajouter", az: "Əlavə et",
+  },
+  scmWtRemove: {
+    tr: "Kaldır", en: "Remove", de: "Entfernen", ru: "Удалить", ar: "إزالة", es: "Quitar", fr: "Retirer", az: "Sil",
+  },
+  scmWtMain: {
+    tr: "ana", en: "main", de: "Haupt", ru: "основное", ar: "رئيسي", es: "principal", fr: "principal", az: "əsas",
+  },
+  scmWtLocked: {
+    tr: "Kilitli", en: "Locked", de: "Gesperrt", ru: "Заблокировано", ar: "مقفل", es: "Bloqueado", fr: "Verrouillé", az: "Kilidli",
+  },
+  scmWtEmpty: {
+    tr: "Ek çalışma ağacı yok.", en: "No extra worktrees.", de: "Keine zusätzlichen Worktrees.", ru: "Дополнительных рабочих деревьев нет.", ar: "لا توجد أشجار عمل إضافية.", es: "No hay árboles de trabajo adicionales.", fr: "Aucun arbre de travail supplémentaire.", az: "Əlavə iş ağacı yoxdur.",
+  },
+  scmWtAdded: {
+    tr: "Çalışma ağacı eklendi.", en: "Worktree added.", de: "Worktree hinzugefügt.", ru: "Рабочее дерево добавлено.", ar: "تمت إضافة شجرة العمل.", es: "Árbol de trabajo añadido.", fr: "Arbre de travail ajouté.", az: "İş ağacı əlavə olundu.",
+  },
+  scmWtRemoved: {
+    tr: "Çalışma ağacı kaldırıldı.", en: "Worktree removed.", de: "Worktree entfernt.", ru: "Рабочее дерево удалено.", ar: "تمت إزالة شجرة العمل.", es: "Árbol de trabajo quitado.", fr: "Arbre de travail retiré.", az: "İş ağacı silindi.",
+  },
+  scmWtRemoveFail: {
+    tr: "Kaldırılamadı: kaydedilmemiş değişiklik olabilir (git zorlamadan silmez).", en: "Could not remove: there may be uncommitted changes (git won't remove without force).", de: "Entfernen nicht möglich: möglicherweise ungespeicherte Änderungen (Git entfernt nicht ohne Zwang).", ru: "Не удалось удалить: возможно, есть несохранённые изменения (git не удаляет без принуждения).", ar: "تعذّرت الإزالة: قد توجد تغييرات غير محفوظة (لن يزيل git دون إجبار).", es: "No se pudo quitar: puede haber cambios sin confirmar (git no quita sin forzar).", fr: "Retrait impossible : il y a peut-être des modifications non validées (git ne retire pas sans force).", az: "Silinmədi: saxlanmamış dəyişikliklər ola bilər (git məcbur etmədən silmir).",
+  },
+  scmWtRemoveConfirm: {
+    tr: "«{n}» çalışma ağacı kaldırılsın mı? Klasörü silinir; kaydedilmemiş değişiklik varsa git reddeder.", en: "Remove worktree “{n}”? Its folder is deleted; git refuses if there are uncommitted changes.", de: "Worktree „{n}“ entfernen? Der Ordner wird gelöscht; Git lehnt ab, wenn es ungespeicherte Änderungen gibt.", ru: "Удалить рабочее дерево «{n}»? Папка будет удалена; git откажет, если есть несохранённые изменения.", ar: "إزالة شجرة العمل «{n}»؟ سيُحذف مجلدها؛ يرفض git إن وُجدت تغييرات غير محفوظة.", es: "¿Quitar el árbol de trabajo «{n}»? Se borra su carpeta; git lo rechaza si hay cambios sin confirmar.", fr: "Retirer l’arbre de travail « {n} » ? Son dossier est supprimé ; git refuse s’il y a des modifications non validées.", az: "«{n}» iş ağacı silinsin? Qovluğu silinir; saxlanmamış dəyişiklik varsa git imtina edir.",
+  },
 } satisfies Record<string, Dict>;
 
 export type ScmTextKey = keyof typeof SCM_TEXT;

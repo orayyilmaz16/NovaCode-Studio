@@ -14,6 +14,8 @@ Git sekmesi → **GitHub ile giriş yap**. Cihaz kodu akışı kullanılır: kod
 
 Konu satırında tür öneki (`feat:`, `fix:` …) yoksa, noktayla bitiyorsa ya da gövdeden önce boş satır yoksa tek satırlık sessiz bir ipucu da çıkar. İpuçları commit'i hiçbir zaman engellemez.
 
+**Çalışma ağaçları:** Git panelinde **Çalışma ağaçları** bölümü var: yeni ya da var olan dal için çalışma ağacı ekle (klasör deponun yanına önerilir) ya da kaldır. Kaldırma onay ister ve zorlamaz: kaydedilmemiş değişiklik varsa git reddeder. Ana ve kilitli ağaçlar kaldırılamaz.
+
 
 ## Dallar ve geçmiş
 - Dal ve etiket oluşturma, silme, gönderme

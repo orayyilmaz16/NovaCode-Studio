@@ -51,6 +51,7 @@ import '../i18n/uiTextGitLocal';
 import '../i18n/uiTextGitConflict';
 import '../i18n/uiTextGitHist';
 import { lintCommitMessage } from '../services/commitType';
+import { GitWorktreePanel } from './GitWorktreePanel';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { useSettingValue } from '../services/SettingsContext';
 import { explainGit, splitPath } from '../services/gitExplain';
@@ -1012,6 +1013,11 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       {/* Stash: oluştur / listele / fark / uygula / sil / yeniden adlandır */}
       <Section id="stash" title={t('scmStashes')} count={stashes.length} open={!!open.stash} onToggle={() => tog('stash')}>
         <GitStashPanel repo={repo} stashes={stashes} busy={isBusy} canStash={files.length > 0} run={run} say={say} openDiff={openFileDiff} />
+      </Section>
+
+      {/* Çalışma ağaçları (git worktree) */}
+      <Section title={t('scmWtTitle')} open={!!open.worktrees} onToggle={() => tog('worktrees')}>
+        <GitWorktreePanel repo={repo} busy={isBusy} run={run} say={say} />
       </Section>
 
       {/* Bisect rehberi: hatayı getiren commit'i ikili aramayla bulur */}

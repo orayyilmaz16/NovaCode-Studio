@@ -909,6 +909,31 @@ function register({ runGit, github, isValidPath }) {
   ipcMain.handle('git:stashPop', guard(stashDo('pop')));
   ipcMain.handle('git:stashDrop', guard(stashDo('drop')));
 
+  // ---- Çalışma ağaçları (worktree): listele / ekle / kaldır. Kaldırma zorlamasızdır (kirli ağaçta git reddeder), ana ağaç ve kilitli ağaç kaldırılmaz ----
+  const wt = require('./worktree.cjs');
+  const wtList = async (repoPath) => {
+    const res = await runGit(['worktree', 'list', '--porcelain'], repoPath);
+    return res.success ? wt.parseWorktrees(res.stdout) : null;
+  };
+  ipcMain.handle('git:worktreeList', guard(async (repoPath) => {
+    const list = await wtList(repoPath);
+    return list ? { success: true, worktrees: list } : { success: true, worktrees: [] };
+  }));
+  ipcMain.handle('git:worktreeAdd', guard(async (repoPath, dir, branch, create) => {
+    if (!wt.validNewDir(dir)) return bad('invalid-path');
+    if (!(await branchOk(repoPath, branch))) return bad('invalid-branch');
+    if (typeof create !== 'boolean') return bad('invalid-args');
+    if (fs.existsSync(dir) && (!fs.statSync(dir).isDirectory() || fs.readdirSync(dir).length > 0)) return bad('dir-not-empty');
+    return create ? runGit(['worktree', 'add', '-b', branch, '--', dir], repoPath) : runGit(['worktree', 'add', '--', dir, branch], repoPath);
+  }));
+  ipcMain.handle('git:worktreeRemove', guard(async (repoPath, dir) => {
+    const list = await wtList(repoPath);
+    if (!list) return bad('invalid-worktree');
+    const chk = wt.removable(list, dir);
+    if (!chk.ok) return bad(chk.reason);
+    return runGit(['worktree', 'remove', '--', chk.path], repoPath);
+  }));
+
   // ---- Klasörü depo yap ----
   ipcMain.handle('git:init', guard(async (repoPath) => {
     if (!fs.existsSync(repoPath)) return { success: false, stdout: '', stderr: 'invalid-path' };
