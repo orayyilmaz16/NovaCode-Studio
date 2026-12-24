@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Crosshair, Eye, Pencil, Users, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextRemoteIo';
+import '../i18n/uiTextViewExtra';
 import { COLLAB_COLORS, type CollabPeer } from '../services/collabRoom';
 import { MAX_ALIAS, readPeerPrefs, writePeerPref } from '../services/collabPeers';
 import { onRadioKeyDown, radioTab } from '../services/radioNav';
 
 interface Props {
   peers: CollabPeer[];
+  /** Katılımcıların bulunduğu (bağlı olunan odanın) dosya adı: "Bu dosyada" satırı. */
+  fileName?: string;
   /** Katılımcının imlecine kaydırır; imleç yoksa false döner. */
   onGoto: (id: number) => boolean;
   /** İmleç takibi: seçili katılımcıyı sürekli izler (null = kapalı). */
@@ -21,7 +24,7 @@ interface Props {
  * Ortak düzenleme katılımcı listesi: "imlecine git", imleç takibi, YEREL takma ad ve renk tercihi.
  * Takma ad/renk yalnız bu bilgisayarda saklanır (localStorage); sunucuya ve diğer katılımcılara gitmez (collabPeers.ts).
  */
-export function CollabPeerList({ peers, onGoto, following, onFollow, onPrefs }: Props) {
+export function CollabPeerList({ peers, fileName, onGoto, following, onFollow, onPrefs }: Props) {
   const [open, setOpen] = useState(false);
   const [edit, setEdit] = useState<string | null>(null); // düzenlenen katılımcının GitHub adı
   const [alias, setAlias] = useState('');
@@ -64,6 +67,7 @@ export function CollabPeerList({ peers, onGoto, following, onFollow, onPrefs }: 
                   <button type="button" onClick={() => onFollow(following === p.id ? null : p.id)} aria-pressed={following === p.id} title={following === p.id ? t('rioCpUnfollow') : t('rioCpFollow')} aria-label={`${following === p.id ? t('rioCpUnfollow') : t('rioCpFollow')}: ${p.name}`} className={`size-6 flex items-center justify-center rounded hover:bg-white/10 motion-press ${following === p.id ? 'text-indigo-300' : 'text-zinc-400 hover:text-zinc-100'}`}><Eye size={13} /></button>
                   {p.login && <button type="button" onClick={() => (edit === p.login ? setEdit(null) : startEdit(p))} aria-expanded={edit === p.login} title={t('rioCpEdit')} aria-label={`${t('rioCpEdit')}: ${p.name}`} className="size-6 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><Pencil size={12} /></button>}
                 </div>
+                {fileName && <div className="ps-[18px] text-[11px] text-zinc-500 truncate" dir="ltr">{t('vxPeerHere').replace('{f}', fileName)}</div>}
                 {edit === p.login && p.login && (
                   <form className="mt-2 grid gap-2" onSubmit={(e) => { e.preventDefault(); save(p.login); }}>
                     <label className="grid gap-1 text-[11px] text-zinc-500">{t('rioCpAlias')}
@@ -85,6 +89,7 @@ export function CollabPeerList({ peers, onGoto, following, onFollow, onPrefs }: 
             ))}
           </ul>
           <p className="mt-1.5 px-1 text-[11px] text-zinc-500" role="status">{msg}</p>
+          <p className="px-1 text-[11px] leading-snug text-zinc-500">{t('vxPresenceNote')}</p>
         </div>
       )}
     </div>

@@ -443,6 +443,12 @@ export interface AiRunRequest {
   messages: { role: 'user' | 'assistant'; text: string; images?: { mediaType: string; data: string }[] }[];
 }
 
+/** Büyük JSON akışlı dizini (ana süreç, electron/workspace/json-index.cjs). start/end: dosyadaki bayt aralığı; sig: dosya imzası (değişirse 'changed'). */
+export type JsonKind = 'object' | 'array' | 'string' | 'number' | 'boolean' | 'null';
+export interface JsonIndexChild { i: number; key?: string; kind: JsonKind; start: number; end: number; /** Kapsayıcıda doğrudan çocuk sayısı. */ count: number; /** Skaler değerin kısa metni (dize kırpılmış olabilir). */ preview?: string; more?: boolean }
+export interface JsonNodeReq { start: number; end: number; sig: string; skip?: number; limit?: number }
+export type JsonOpenResult = { ok: true; size: number; sig: string; root: { kind: JsonKind; start: number; end: number; count: number }; children: JsonIndexChild[]; total: number | null; hasMore: boolean } | { ok: false; error: string; reason?: string; size?: number };
+export type JsonChildrenResult = { ok: true; children: JsonIndexChild[]; hasMore: boolean; total: number | null } | { ok: false; error: string; reason?: string };
 export type TestRunEvent = { runId: string } & (
   | { type: 'start'; label: string; command: string; at: number }
   | { type: 'out'; text: string }
@@ -619,12 +625,22 @@ export interface ElectronBridge {
   /** SQLite görüntüleyici: salt okunur, ayrı iş parçacığı, 5 sn / 500 satır sınırı. */
   sqlite?: {
     tables: (file: string) => Promise<{ ok: true; tables: { name: string; type: string; sql?: string; columns: { name: string; type: string; pk: boolean }[] }[] } | { ok: false; error: string; message?: string }>;
-    query: (file: string, sql: string) => Promise<{ ok: true; columns: string[]; rows: unknown[][]; truncated: boolean } | { ok: false; error: string; message?: string }>;
+    /** params: `?` yer tutucularına bağlanan değerler (sütun süzme: WHERE "c" LIKE ?); en çok 16, metin ya da sayı. */
+    query: (file: string, sql: string, params?: (string | number)[]) => Promise<{ ok: true; columns: string[]; rows: unknown[][]; truncated: boolean } | { ok: false; error: string; message?: string }>;
     /** Sorguyu yeniden çalıştırıp CSV yapar: 'file' kayıt diyaloğu, 'clipboard' panoya (en çok 50.000 satır). */
-    exportCsv: (file: string, sql: string, mode: 'file' | 'clipboard', delim?: ',' | ';' | '\t' | '|', fmt?: 'json') => Promise<{ ok: true; rows: number; truncated: boolean } | { ok: false; error: string }>;
+    exportCsv: (file: string, sql: string, mode: 'file' | 'clipboard', delim?: ',' | ';' | '\t' | '|', fmt?: 'json', params?: (string | number)[]) => Promise<{ ok: true; rows: number; truncated: boolean } | { ok: false; error: string }>;
   };
   /** Görüntüleyici yardımcıları: JSON yolu panoya (ana süreç; yalnız $.a.b[0] biçimi). */
-  viewer?: { copyPath: (path: string) => Promise<{ success: boolean }>; copyText: (text: string) => Promise<{ success: boolean }> };
+  viewer?: {
+    copyPath: (path: string) => Promise<{ success: boolean }>;
+    copyText: (text: string) => Promise<{ success: boolean }>;
+    /** Büyük JSON (≤ 64 MB) akışlı dizin: kök sayfası, çocuk sayfası, tek değer metni (bayt aralığı + dosya imzası ile). */
+    jsonOpen: (file: string) => Promise<JsonOpenResult>;
+    jsonChildren: (file: string, node: JsonNodeReq) => Promise<JsonChildrenResult>;
+    jsonValue: (file: string, node: JsonNodeReq) => Promise<{ ok: true; text: string } | { ok: false; error: string }>;
+    /** CSV görüntüleyiciden dosyaya aktar (kayıt diyaloğu ana süreçte; hücre başına formül enjeksiyonu önlemi). */
+    exportCsv: (name: string, columns: string[], rows: string[][], delim?: ',' | ';' | '\t' | '|') => Promise<{ ok: true; rows: number } | { ok: false; error: string }>;
+  };
   /** Notebook çekirdeği (Python): yalnız güvenilen klasörde, kullanıcı tıklayınca çalışır; durum hücreler arasında kalır. */
   notebook?: {
     run: (code: string) => Promise<{ ok: true; outputs: unknown[]; count: number } | { ok: false; error: string }>;

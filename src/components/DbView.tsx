@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowDown, ArrowUp, Braces, ChevronLeft, ChevronRight, Clipboard, Download, History, Play } from 'lucide-react';
+import { ArrowDown, ArrowUp, Braces, ChevronLeft, ChevronRight, Clipboard, Download, Filter, History, Play, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextDb';
 import '../i18n/uiTextDataTools';
 import '../i18n/uiTextViewers';
+import '../i18n/uiTextViewExtra';
 import { addHistory, clearHistory, getHistory } from '../services/dbHistory';
-import { DB_DELIMITERS, DEFAULT_PAGE_SIZE, PAGE_SIZES, browseSql, countSql, nextSort, orderedSql, pageCount, type BrowseState, type DbDelimiter } from '../services/dbBrowse';
+import { DB_DELIMITERS, DEFAULT_PAGE_SIZE, MAX_FILTER_CHARS, PAGE_SIZES, browseQuery, countQuery, nextSort, orderedQuery, pageCount, type BrowseState, type DbDelimiter } from '../services/dbBrowse';
 
 // SQLite görüntüleyici (.db/.sqlite/.sqlite3/.db3): salt okunur. Sorgular ana süreçte ayrı süreçte koşar (electron/workspace/sqlite.cjs).
 // Tablo gezinme: sayfalama (LIMIT/OFFSET) + sütun sıralama + şema (CREATE) görünümü; tanımlayıcılar alıntılanır, sütun adı tablonun gerçek sütunlarıyla sınanır.
@@ -29,6 +30,9 @@ export const DbView: React.FC<{ file: string }> = ({ file }) => {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [ran, setRan] = useState(''); // sonuç tablosunu üreten sorgu (dışa aktarma bunu yeniden çalıştırır)
+  const [ranParams, setRanParams] = useState<string[]>([]); // o sorguya bağlanan parametreler (sütun süzgeci)
+  const [ftext, setFtext] = useState(''); // süzgeç kutusundaki metin (Enter ile uygulanır)
+  const [fsel, setFsel] = useState(''); // süzülecek sütun ('' = tablonun ilk sütunu)
   const [hist, setHist] = useState<string[]>(() => getHistory(file));
   const [showHist, setShowHist] = useState(false);
   const [note, setNote] = useState('');
@@ -37,34 +41,42 @@ export const DbView: React.FC<{ file: string }> = ({ file }) => {
   const [tab, setTab] = useState<'data' | 'schema'>('data');
   const [delim, setDelim] = useState<DbDelimiter>(',');
 
-  const run = useCallback(async (q: string, keepBrowse = false) => {
+  const run = useCallback(async (q: string, keepBrowse = false, params: string[] = []) => {
     if (!api || !q.trim()) return;
     setBusy(true);
     setError('');
     setNote('');
-    const r = await api.query(file, q);
+    const r = await api.query(file, q, params.length ? params : undefined);
     setBusy(false);
     if (!keepBrowse) setBrowse(null);
-    if (r.ok) { setRes({ columns: r.columns, rows: r.rows, truncated: r.truncated }); setRan(q); setHist(addHistory(file, q)); }
+    if (r.ok) { setRes({ columns: r.columns, rows: r.rows, truncated: r.truncated }); setRan(q); setRanParams(params); if (!params.length) setHist(addHistory(file, q)); } // parametreli (süzgeçli) sorgu geçmişe yazılmaz: `?` tek başına anlamsız
     else { setRes(null); setError(errText(r.error, r.message)); }
   }, [api, file]);
 
   // Gezinme kipinde bir sayfayı yükler (sayfa/sıralama/boyut değişince)
   const load = useCallback(async (b: BrowseState) => {
-    const q = browseSql(b);
+    const q = browseQuery(b);
     if (!q) return;
     setBrowse(b);
-    setSql(q);
-    await run(q, true);
+    setSql(q.sql);
+    await run(q.sql, true, q.params);
   }, [run]);
+  // Toplam satır (süzgeç varsa süzülmüş sayı): sayfa/sıralamadan bağımsız, süzgeç değişince yenilenir
+  const loadTotal = useCallback(async (b: BrowseState) => {
+    const c = countQuery(b);
+    const r = c ? await api?.query(file, c.sql, c.params.length ? c.params : undefined) : null;
+    if (r && r.ok) { const n = Number(r.rows[0]?.[0]); setTotal(Number.isFinite(n) ? n : null); } else setTotal(null);
+  }, [api, file]);
 
   const openTable = useCallback(async (name: string, columns: string[]) => {
     setTab('data');
     setTotal(null);
-    await load({ table: name, columns, sort: null, page: 0, size: DEFAULT_PAGE_SIZE });
-    const c = await api?.query(file, countSql(name));
-    if (c && c.ok) { const n = Number(c.rows[0]?.[0]); setTotal(Number.isFinite(n) ? n : null); }
-  }, [api, file, load]);
+    setFtext('');
+    setFsel('');
+    const b: BrowseState = { table: name, columns, sort: null, page: 0, size: DEFAULT_PAGE_SIZE, filter: null };
+    await load(b);
+    await loadTotal(b);
+  }, [load, loadTotal]);
 
   useEffect(() => {
     let alive = true;
@@ -79,11 +91,12 @@ export const DbView: React.FC<{ file: string }> = ({ file }) => {
   }, [api, file, openTable]);
 
   // Gezinme kipinde dışa aktarma sayfayı değil tüm tabloyu (sıralı, ana süreç sınırıyla) alır
-  const exportSql = () => (browse ? orderedSql(browse) : null) ?? ran;
+  const exportQ = (): { sql: string; params: string[] } => (browse ? orderedQuery(browse) : null) ?? { sql: ran, params: ranParams };
   const exportCsv = async (mode: 'file' | 'clipboard') => {
     if (!api || !ran) return;
     setBusy(true);
-    const r = await api.exportCsv(file, exportSql(), mode, delim);
+    const q = exportQ();
+    const r = await api.exportCsv(file, q.sql, mode, delim, undefined, q.params.length ? q.params : undefined);
     setBusy(false);
     if (r.ok) setNote(`${t(mode === 'file' ? 'dtCsvSaved' : 'dtCsvCopied')}${r.truncated ? ` ${t('dtCsvTruncated')}` : ''}`);
     else if (r.error !== 'cancelled') setNote(t('dtErr_export'));
@@ -91,7 +104,8 @@ export const DbView: React.FC<{ file: string }> = ({ file }) => {
   const copyJson = async () => {
     if (!api || !ran) return;
     setBusy(true);
-    const r = await api.exportCsv(file, exportSql(), 'clipboard', undefined, 'json');
+    const q = exportQ();
+    const r = await api.exportCsv(file, q.sql, 'clipboard', undefined, 'json', q.params.length ? q.params : undefined);
     setBusy(false);
     setNote(r.ok ? `${t('vwDbJsonCopied')}${r.truncated ? ` ${t('dtCsvTruncated')}` : ''}` : t('dtErr_export'));
   };
@@ -99,6 +113,14 @@ export const DbView: React.FC<{ file: string }> = ({ file }) => {
   const cur = browse ? tables.find((x) => x.name === browse.table) : undefined;
   const pages = browse && total !== null ? pageCount(total, browse.size) : null;
   const go = (page: number) => { if (browse && page >= 0 && (pages === null || page < pages)) void load({ ...browse, page }); };
+  // Sütun süzgeci: sütun + metin; sayfa başa döner, sıralama korunur, toplam süzülmüş sayıya güncellenir
+  const applyFilter = (col: string | null, text: string) => {
+    if (!browse) return;
+    const filter = col && text.trim() !== '' ? { col, text: text.trim().slice(0, MAX_FILTER_CHARS) } : null;
+    const b = { ...browse, filter, page: 0 };
+    void load(b).then(() => loadTotal(b));
+  };
+  const fcol = browse ? (browse.columns.includes(fsel) ? fsel : browse.columns[0] ?? '') : '';
   const sortBy = (col: string) => { if (browse) void load({ ...browse, sort: nextSort(browse.sort, col), page: 0 }); };
   const nothing = !res || res.rows.length === 0;
 
@@ -153,6 +175,17 @@ export const DbView: React.FC<{ file: string }> = ({ file }) => {
             <button role="tab" aria-selected={tab === 'data'} onClick={() => setTab('data')} className={`px-2 h-6 rounded text-[12px] ${tab === 'data' ? 'bg-white/10 text-zinc-50' : 'text-zinc-400 hover:text-zinc-200'}`}>{t('vwDbData')}</button>
             <button role="tab" aria-selected={tab === 'schema'} onClick={() => setTab('schema')} className={`px-2 h-6 rounded text-[12px] ${tab === 'schema' ? 'bg-white/10 text-zinc-50' : 'text-zinc-400 hover:text-zinc-200'}`}>{t('vwDbSchema')}</button>
             {tab === 'data' && <span className="ms-auto text-[11px] text-zinc-500">{t('vwDbSortHint')}</span>}
+          </div>
+        )}
+        {browse && tab === 'data' && (
+          <div className="flex flex-wrap items-center gap-2 px-2 py-1 border-b border-nv-border" role="search" aria-label={t('vxDbFilterCol')}>
+            <Filter size={13} className="text-zinc-500" aria-hidden="true" />
+            <select value={fcol} onChange={(e) => { setFsel(e.target.value); if (ftext.trim()) applyFilter(e.target.value, ftext); }} aria-label={t('vxDbFilterCol')} className="h-6 max-w-44 rounded bg-nv-input px-1 text-[11.5px] text-zinc-200 outline-none">
+              {browse.columns.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+            <input value={ftext} onChange={(e) => setFtext(e.target.value.slice(0, MAX_FILTER_CHARS))} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyFilter(fcol || null, ftext); } }} disabled={browse.columns.length === 0} placeholder={t('vxDbFilterText')} aria-label={t('vxDbFilterText')} title={t('vxDbFilterNote')} spellCheck={false} maxLength={MAX_FILTER_CHARS} className="h-6 w-48 px-2 rounded bg-nv-input text-[11.5px] text-zinc-100 outline-none border border-transparent focus:border-indigo-500 placeholder:text-zinc-500" />
+            {(browse.filter?.text || ftext) && <button type="button" className="icon-btn" onClick={() => { setFtext(''); applyFilter(null, ''); }} title={t('vxDbFilterClear')} aria-label={t('vxDbFilterClear')}><X size={13} /></button>}
+            {browse.filter?.text && total !== null && <span className="text-[11px] text-zinc-500" aria-live="polite">{t('vxDbFilterRows').replace('{n}', String(total))}</span>}
           </div>
         )}
         {error && <div className="m-2 p-2 rounded border border-amber-500/40 bg-amber-500/10 text-amber-200" role="alert">{error}</div>}

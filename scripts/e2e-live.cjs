@@ -62,14 +62,14 @@ async function dismissTrust(app) {
 /** Geçici klasörü siler; kapanan Electron tutamaçlarını bırakana dek kısa süre yeniden dener. */
 const rmTmp = (p) => { try { fs.rmSync(p, { recursive: true, force: true, maxRetries: 8, retryDelay: 400 }); } catch { /* sonraki temizlikte silinir */ } };
 
-async function launch(recent = [], seed = {}) {
+async function launch(recent = [], seed = {}, pre = []) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-'));
   if (recent.length) fs.writeFileSync(path.join(profile, 'recent-folders.json'), JSON.stringify(recent)); // ana süreç açılışta okur
   for (const [name, text] of Object.entries(seed)) fs.writeFileSync(path.join(profile, name), text); // ör. ai-trust.json (güvenilen klasör)
   const port = 9600 + Math.floor(Math.random() * 300);
   // Örtülü/arka plandaki pencere çizilmezse Monaco satırları boş kalır (Ctrl+S denetimi 2 kez dalgalandı, 22.12.2026): çizimi sürdür
   const RENDER_FLAGS = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-features=CalculateNativeWinOcclusion'];
-  const child = spawn(require('electron'), [ROOT, `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, ...RENDER_FLAGS], { stdio: 'ignore', env: { ...process.env, NOVA_HEADLESS: '1', NOVA_DEV_PORT: String(PORT) }, cwd: ROOT });
+  const child = spawn(require('electron'), [...pre, ROOT, `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, ...RENDER_FLAGS], { stdio: 'ignore', env: { ...process.env, NOVA_HEADLESS: '1', NOVA_DEV_PORT: String(PORT) }, cwd: ROOT });
   let page;
   for (let i = 0; i < 80 && !page; i++) {
     try { const l = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); page = l.find((t) => t.type === 'page' && new RegExp(`localhost:${PORT}`).test(t.url)); } catch { /* henüz yok */ }
@@ -1818,6 +1818,8 @@ async function supportFlows() {
       ok((await dialogs()) === '', 'taslak açılınca pencere kapandı');
     }
   } finally { await app.close(); rmTmp(wsDir); rmTmp(tmp); rmTmp(app.profile); }
+}
+
 // ---- 24.12.2026: eklenti API ikinci tur, GERÇEK Electron (E2E_ONLY=extapi) ----
 // Kapsam: (a) workspace.search saldırı eklentileri: izinsiz çağrı, aşırı sorgu/sorgu seli, gizli dosya/.nova/kök dışı bağ; izin metni onay penceresinde,
 // (b) "yavaş" yok-say (bildirimdeki düğme -> ayara yazılır; sonlandırma yine çalışır), (c) ayardan bellek eşikleri (düşük eşikte uyarı + sonlandırma),
@@ -2013,11 +2015,185 @@ async function extApi() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(outDir); rmTmp(app.profile); }
 }
 
+// ---- 24.12.2026: görüntüleyiciler gerçek Electron'da (E2E_ONLY=viewers) ----
+// CSV (hücre kopyalama, süzme, dosyaya aktarma + formül önlemi), büyük JSON (akışlı okuma, tembel sayfa, değer/yol kopyalama), görsel (renk seçici,
+// yan yana/üst üste karşılaştırma, eşli kaydırma), SQLite (sütun süzme, CSV panoya/dosyaya). Geçici klasör ve profil; yerel, ağ yok.
+// Kayıt diyaloğu yerel (OS) olduğundan tıklanamaz: ana sürece Node denetçisiyle (--inspect, yalnız bu süreç) bağlanılıp diyalog işlevi sınama süresince yerinde değiştirilir.
+const pngSolid = (w, h, rgb) => {
+  const zlib = require('zlib');
+  const chunk = (type, data) => { const len = Buffer.alloc(4); len.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type), data]); const c = Buffer.alloc(4); c.writeUInt32BE(zlib.crc32(td) >>> 0); return Buffer.concat([len, td, c]); };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2;
+  const row = Buffer.alloc(1 + w * 3); for (let x = 0; x < w; x++) { row[1 + x * 3] = rgb[0]; row[2 + x * 3] = rgb[1]; row[3 + x * 3] = rgb[2]; }
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(Buffer.concat(Array.from({ length: h }, () => row)))), chunk('IEND', Buffer.alloc(0))]);
+};
+/** Ana süreç denetçisine bağlanıp işlev çalıştırır (argüman değer olarak geçer, koda gömülmez). */
+async function mainCall(port, fn, ...args) {
+  const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+  const sock = new WebSocket(list[0].webSocketDebuggerUrl);
+  await new Promise((r) => sock.on('open', r));
+  let seq = 0; const pend = new Map();
+  sock.on('message', (m) => { const d = JSON.parse(m); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } });
+  const rpc = (method, params) => new Promise((r) => { const i = ++seq; pend.set(i, r); sock.send(JSON.stringify({ id: i, method, params })); });
+  try {
+    const g = (await rpc('Runtime.evaluate', { expression: 'globalThis' })).result.result.objectId;
+    const r = await rpc('Runtime.callFunctionOn', { objectId: g, functionDeclaration: fn, arguments: args.map((value) => ({ value })), returnByValue: true, awaitPromise: true });
+    return r.result.exceptionDetails ? { error: JSON.stringify(r.result.exceptionDetails).slice(0, 300) } : r.result.result.value;
+  } finally { sock.close(); }
+}
+const clickAt = async (app, r) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: r.x + r.w / 2, y: r.y + r.h / 2, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }); };
+const clickSel = async (app, sel, text) => { const r = await app.call(`function (sel, text) { const pre = text.startsWith('^'); const e = [...document.querySelectorAll(sel)].find((x) => !text || (pre ? (x.innerText || '').trim().startsWith(text.slice(1)) : (x.innerText || '').trim() === text)); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; }`, sel, text || ''); if (!r) return false; await clickAt(app, r); return true; };
+
+async function viewers() {
+  console.log('\n== Görüntüleyiciler (CSV, büyük JSON akışı, görsel karşılaştırma + renk seçici, SQLite süzme) ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-vw-'));
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-vwout-'));
+  const w = (rel, body) => { const f = path.join(wsDir, rel); fs.writeFileSync(f, body); return f; };
+  const fcsv = w('veri.csv', 'ad,not\nayse,"=SUM(1)"\nbob,+cmd\ncan,-5\nayşe nur,@x\n');
+  const parts = ['{"kayitlar":['];
+  for (let i = 0; i < 40000; i++) parts.push((i ? ',' : '') + `{"id":${i},"ad":"kayıt ${i} ${'x'.repeat(100)}","alt":{"a":[1,2]}}`);
+  parts.push('],"son":"bitti"}');
+  const fjson = w('buyuk.json', parts.join(''));
+  const fa = w('a.png', pngSolid(400, 300, [255, 0, 0])); const fb = w('b.png', pngSolid(400, 300, [0, 0, 255]));
+  const fdb = path.join(wsDir, 'o.db');
+  const { DatabaseSync } = require('node:sqlite');
+  const d = new DatabaseSync(fdb);
+  d.exec("create table uye(id integer primary key, ad text, puan integer); insert into uye values (1,'Ada',50),(2,'ada kral',7),(3,'Can',50),(4,'100% emin',9),(5,'çay',3);");
+  d.close();
+  const dbSize = fs.statSync(fdb).size;
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const insp = 9300 + Math.floor(Math.random() * 300);
+  const app = await launch([wsDir], { 'ai-trust.json': JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} }) }, [`--inspect=${insp}`]);
+  const readClip = () => app.ev(`navigator.clipboard.readText().catch(() => '')`);
+  const JT = '[role=tree][aria-label="buyuk.json"]'; // gezgin ağacı da role=tree: büyük JSON ağacı dosya adıyla ayrılır
+  const setSave = (target) => mainCall(insp, `function (p) { const d = process.mainModule.require('electron').dialog; d.showSaveDialog = async () => ({ canceled: false, filePath: p }); return true; }`, target);
+  try {
+    await sleep(4000);
+    await app.send('Browser.grantPermissions', { permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] }).catch(() => {});
+    ok(await app.click(path.basename(wsDir)), 'son açılanlardan klasör açıldı'); await sleep(2500);
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('[role=treeitem]')].some((e) => (e.innerText || '').includes('veri.csv'))`), 10000), 'gezgin ağacı yüklendi');
+    ok((await setSave(path.join(outDir, 'deneme'))) === true, 'ana süreç denetçisine bağlanıldı, kayıt diyaloğu sınama için yönlendirildi');
+
+    // 1) CSV: görüntüleyici, hücre kopyalama, süzme, dosyaya aktarma (görünen / tüm satırlar)
+    await openPath(app, fcsv); await sleep(1500);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('.monaco-editor')`), 10000), 'CSV metin düzenleyicide açıldı');
+    ok(await clickViewerBtn(app), 'görüntüleyici düğmesi tıklandı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=grid]')`), 8000), 'CSV ızgarası göründü');
+    ok(await clickSel(app, '[role=gridcell]', 'ayse'), 'hücre gerçek fareyle seçildi');
+    ok(await app.click('Seçili hücreyi kopyala'), 'hücre kopyala tıklandı'); await sleep(500);
+    ok((await readClip()) === 'ayse', 'ana süreç panosu: hücre metni panoda', await readClip());
+    ok(await app.click('CSV dosyası olarak dışa aktar'), 'dışa aktarma paneli açıldı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('[role=group][aria-label="CSV dosyası olarak dışa aktar"] input[type=radio]')`), 4000), 'kapsam seçenekleri (görünen / tüm) göründü');
+    const out1 = path.join(outDir, 'tum');
+    await setSave(out1);
+    ok(await clickSel(app, '[role=group][aria-label="CSV dosyası olarak dışa aktar"] input[type=radio]:not(:checked)'), 'tüm satırlar seçildi');
+    ok(await clickSel(app, '[role=group][aria-label="CSV dosyası olarak dışa aktar"] button'), 'kaydet tıklandı');
+    ok(await waitFor(async () => fs.existsSync(out1 + '.csv') && fs.statSync(out1 + '.csv').size > 0, 8000), 'dosya diyalogda seçilen yola yazıldı (.csv eklendi)');
+    const c1 = fs.existsSync(out1 + '.csv') ? fs.readFileSync(out1 + '.csv', 'utf8') : '';
+    ok(c1.startsWith('\uFEFFad,not\r\n') && c1.includes("ayse,'=SUM(1)") && c1.includes("bob,'+cmd") && c1.includes('can,-5\r\n') && c1.includes("'@x") && c1.includes('ayşe nur'), 'tüm satırlar: BOM, =/+/@ hücrelerine \' eklendi, sayı (-5) bozulmadı, Türkçe karakter korundu', JSON.stringify(c1));
+    // süzme sonrası "görünen satırlar" (panel ilk kayıttan sonra kapanır: yeniden aç)
+    await app.ev(`(() => { const i = document.querySelector('input[aria-label="Satırlarda ara"]'); i.focus(); return true; })()`);
+    await app.send('Input.insertText', { text: 'bob' }); await sleep(700);
+    ok(await app.ev(`document.querySelectorAll('[role=grid] [role=row]').length === 2`), 'süzme: yalnız başlık + 1 satır');
+    const out2 = path.join(outDir, 'gorunen');
+    await setSave(out2);
+    ok(await app.click('CSV dosyası olarak dışa aktar'), 'dışa aktarma paneli yeniden açıldı');
+    await sleep(500);
+    ok(await clickSel(app, '[role=group][aria-label="CSV dosyası olarak dışa aktar"] input[type=radio]:not(:checked)'), 'görünen satırlar seçildi');
+    ok(await clickSel(app, '[role=group][aria-label="CSV dosyası olarak dışa aktar"] button'), 'kaydet tıklandı (süzülmüş)');
+    ok(await waitFor(async () => fs.existsSync(out2 + '.csv') && fs.statSync(out2 + '.csv').size > 0, 8000), 'ikinci dosya yazıldı');
+    const c2 = fs.existsSync(out2 + '.csv') ? fs.readFileSync(out2 + '.csv', 'utf8') : '';
+    ok(c2 === "\uFEFFad,not\r\nbob,'+cmd\r\n", 'görünen satırlar: yalnız süzülen satır', JSON.stringify(c2));
+    ok(fs.readFileSync(fcsv, 'utf8').startsWith('ad,not\nayse'), 'kaynak CSV dosyası değişmedi');
+
+    // 2) Büyük JSON (≥5 MB): akışlı görüntüleyici, tembel sayfa, değer/yol kopyalama
+    await openPath(app, fjson); await sleep(2500);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('button[aria-label="Görüntüleyici (salt okunur)"]')`), 12000), 'büyük JSON sekmesi açıldı (≥5 MB: parça görünümü)');
+    ok(await clickViewerBtn(app), 'görüntüleyici düğmesi tıklandı (büyük JSON)');
+    ok(await waitFor(() => app.ev(`document.body.innerText.includes('Akışlı okuma')`), 20000), 'akışlı görüntüleyici açıldı (dosya ana süreçte dizinlendi)');
+    ok(await app.ev(`document.body.innerText.includes('2 üst düzey öğe')`), 'kök özeti: 2 üst düzey öğe');
+    ok(await clickSel(app, JT + ' [role=treeitem][aria-level="2"]', '^kayitlar'), '"kayitlar" satırı gerçek fareyle açıldı'); await sleep(1500);
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('[role=tree][aria-label="buyuk.json"] [role=treeitem]')].some((e) => e.getAttribute('aria-level') === '3')`), 8000), 'kayitlar dizisi açıldı: yalnız ilk sayfa yüklendi');
+    ok(await app.ev(`document.querySelectorAll('[role=tree][aria-label="buyuk.json"] [role=treeitem]').length < 80`), 'DOM\'da yalnız görünür satırlar (sanal kaydırma)');
+    await app.ev(`(() => { const t = document.querySelector('[role=tree][aria-label="buyuk.json"]'); t.scrollTop = t.scrollHeight; return true; })()`); await sleep(700);
+    ok(await waitFor(() => app.ev(`document.body.innerText.includes('Daha fazla yükle (500 / 40000)')`), 5000), '"Daha fazla yükle (500 / 40000)" satırı göründü');
+    ok(await clickSel(app, JT + ' [role=treeitem]', 'Daha fazla yükle (500 / 40000)'), '"daha fazla" tıklandı');
+    await app.ev(`(() => { const t = document.querySelector('[role=tree][aria-label="buyuk.json"]'); t.scrollTop = t.scrollHeight; return true; })()`); await sleep(700);
+    ok(await waitFor(() => app.ev(`document.body.innerText.includes('Daha fazla yükle (1000 / 40000)')`), 8000), 'ikinci sayfa yüklendi (1000 / 40000)');
+    await app.ev(`(() => { const t = document.querySelector('[role=tree][aria-label="buyuk.json"]'); t.scrollTop = 0; return true; })()`); await sleep(400);
+    ok(await clickSel(app, JT + ' [role=treeitem][aria-level="2"]', '^kayitlar'), '"kayitlar" katlandı'); await sleep(600);
+    ok(await clickSel(app, JT + ' [role=treeitem][aria-level="2"]', '^son'), '"son" satırı seçildi');
+    await app.key('c'); await sleep(600);
+    ok((await readClip()) === '$.son', 'C: yol ana süreç panosuna yazıldı ($.son)', await readClip());
+    await app.key('v'); await sleep(900);
+    ok((await readClip()) === 'bitti', 'V: değer ana süreçten (dosyadan) okunup panoya yazıldı', await readClip());
+    // dosya sonradan değişirse: eski bayt aralığı kullanılmaz, panoya yanlış/kısmi veri yazılmaz
+    await app.ev(`navigator.clipboard.writeText('degismedi')`);
+    fs.appendFileSync(fjson, ' '); const later = new Date(Date.now() + 8000); fs.utimesSync(fjson, later, later);
+    await app.key('v'); await sleep(900);
+    ok((await readClip()) === 'degismedi', 'dosya değişince (imza uyuşmaz) değer kopyalama reddedilir, pano değişmez', await readClip());
+
+    // 3) Görsel: renk seçici + karşılaştırma
+    await openPath(app, fa); await sleep(1500); await openPath(app, fb); await sleep(1500); await openPath(app, fa); await sleep(1500);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('img[alt="a.png"]') && document.querySelector('img[alt="a.png"]').naturalWidth === 400`), 10000), 'a.png görüntüleyicide açıldı (400 × 300)');
+    ok(await app.click('Renk seç (HEX panoya)'), 'renk seçici açıldı');
+    const ir = await rectOf(app, `() => document.querySelector('img[alt="a.png"]')`);
+    ok(!!ir, 'görsel konumu alındı');
+    if (ir) await clickAt(app, ir);
+    await sleep(700);
+    ok((await readClip()) === '#FF0000', 'renk seçici: tıklanan pikselin HEX değeri panoda', await readClip());
+    ok(await app.click('Renk seç (HEX panoya)'), 'renk seçici kapandı');
+    ok(await app.click('Başka bir görselle karşılaştır'), 'karşılaştırma seçici açıldı');
+    ok(await app.ev(`[...document.querySelectorAll('select option')].some((o) => o.innerText === 'b.png') && ![...document.querySelectorAll('select option')].some((o) => o.innerText === 'a.png')`), 'adaylar: açık sekmelerdeki ötekiler (b.png var, kendisi yok)');
+    await app.call(`function () { const s = [...document.querySelectorAll('[role=region][aria-label="Başka bir görselle karşılaştır"] select')][0]; const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, '0'); s.dispatchEvent(new Event('change', { bubbles: true })); return true; }`);
+    ok(await waitFor(() => app.ev(`['a.png', 'b.png'].every((n) => { const i = document.querySelector('[role=region] img[alt="' + n + '"]'); return i && i.naturalWidth === 400; })`), 10000), 'iki görsel yan yana yüklendi');
+    ok(await app.ev(`document.querySelectorAll('img[alt="a.png"], img[alt="b.png"]').length === 2 && [...document.querySelectorAll('img')].every((i) => !i.src.startsWith('http'))`), 'görseller yalnız <img> + data: adresi');
+    for (let i = 0; i < 6; i++) { await app.call(`function () { const pct = [...document.querySelectorAll('span.tabular-nums')].find((e) => /%$/.test(e.innerText)); const b = pct && pct.parentElement.querySelector('button[aria-label="Yakınlaştır"]'); if (b) b.click(); return !!b; }`); await sleep(150); }
+    await sleep(600);
+    console.log('  bilgi: yakınlaştırma', await app.ev(`[...document.querySelectorAll('span.tabular-nums')].map((e) => e.innerText).join(' ')`), 'bölme genişlikleri', await app.ev(`[...document.querySelectorAll('[role=region]')].map((r) => r.clientWidth + '/' + r.scrollWidth).join(' ')`));
+    ok(await waitFor(() => app.ev(`[...document.querySelectorAll('[role=region]')].filter((r) => r.scrollWidth > r.clientWidth).length >= 2`), 5000), '800% yakınlaştırmada iki bölme de kaydırılabilir (yakınlaştırma eşli)');
+    await app.ev(`(() => { const r = [...document.querySelectorAll('[role=region]')].filter((x) => x.getAttribute('aria-label').startsWith('Birinci')); r[0].scrollLeft = 600; r[0].scrollTop = 300; return true; })()`);
+    await sleep(600);
+    const sc = await app.ev(`(() => { const r = [...document.querySelectorAll('[role=region]')].filter((x) => /^(Birinci|İkinci) görsel/.test(x.getAttribute('aria-label'))); return r.map((x) => [x.scrollLeft, x.scrollTop]); })()`);
+    ok(sc.length === 2 && sc[0][0] > 100 && Math.abs(sc[0][0] - sc[1][0]) <= 2 && Math.abs(sc[0][1] - sc[1][1]) <= 2, 'kaydırma eşli: ikinci bölme aynı konuma geçti', JSON.stringify(sc));
+    ok(await app.click('Üst üste (kaydırıcı)'), 'üst üste kipine geçildi');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('input[type=range]')`), 4000), 'kaydırıcı göründü');
+    await app.call(`function () { const s = document.querySelector('input[type=range]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(s, '30'); s.dispatchEvent(new Event('input', { bubbles: true })); return true; }`);
+    await sleep(500);
+    ok(await app.ev(`!!document.querySelector('div.overflow-hidden[style*="width: 30%"]') && document.querySelector('input[type=range]').getAttribute('aria-valuetext') === '30%'`), 'kaydırıcı %30: üst görselin kırpma genişliği %30, değer metni okunur');
+    ok(await app.ev(`!!document.querySelector('input[type=range][aria-label]')`), 'kaydırıcının erişilebilir adı var');
+    ok(await app.click('Karşılaştırmayı kapat'), 'karşılaştırma kapatıldı');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('img[alt="a.png"]') && !document.querySelector('input[type=range]')`), 5000), 'tek görsel görünümüne dönüldü');
+
+    // 4) SQLite: sütun süzme, panoya/dosyaya CSV
+    await openPath(app, fdb); await sleep(2000);
+    ok(await waitFor(() => app.ev(`!!document.querySelector('table')`), 12000), 'SQLite tablosu göründü');
+    await app.call(`function () { const s = document.querySelector('select[aria-label="Süzülecek sütun"]'); const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, 'ad'); s.dispatchEvent(new Event('change', { bubbles: true })); return true; }`);
+    await app.ev(`document.querySelector('input[aria-label="Sütunda içerir…"]').focus()`);
+    await app.send('Input.insertText', { text: 'ada' }); await app.key('Enter'); await sleep(1200);
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('table tbody tr').length === 2`), 6000), 'sütun süzgeci: "ada" → 2 satır (Ada, ada kral)');
+    ok(await app.ev(`document.body.innerText.includes('2 satır eşleşti')`), '"2 satır eşleşti" bildirildi');
+    ok(await app.click('Sonucu CSV olarak kopyala'), 'CSV kopyala tıklandı'); await sleep(900);
+    const dbClip = await readClip();
+    ok(dbClip.includes('Ada') && dbClip.includes('ada kral') && !dbClip.includes('Can') && !dbClip.includes('çay'), 'panodaki CSV yalnız süzülen satırları içerir', dbClip);
+    const out3 = path.join(outDir, 'sqlite');
+    await setSave(out3);
+    ok(await app.click('Sonucu CSV olarak kaydet'), 'CSV kaydet tıklandı');
+    ok(await waitFor(async () => fs.existsSync(out3 + '.csv') && fs.statSync(out3 + '.csv').size > 0, 8000), 'SQLite CSV dosyası yazıldı');
+    const c3 = fs.existsSync(out3 + '.csv') ? fs.readFileSync(out3 + '.csv', 'utf8') : '';
+    ok(c3.startsWith('\uFEFFid,ad,puan\r\n') && c3.includes('1,Ada,50') && c3.includes('2,ada kral,7') && !c3.includes('Can'), 'dosyadaki CSV süzülmüş satırlar', JSON.stringify(c3));
+    // joker karakter düz metin olarak aranır
+    await app.ev(`(() => { const i = document.querySelector('input[aria-label="Sütunda içerir…"]'); i.focus(); i.select(); return true; })()`);
+    await app.send('Input.insertText', { text: '%' }); await app.key('Enter'); await sleep(1200);
+    ok(await waitFor(() => app.ev(`document.querySelectorAll('table tbody tr').length === 1 && document.body.innerText.includes('100% emin')`), 6000), '"%" aranınca joker değil, yalnız "100% emin" satırı');
+    ok(fs.statSync(fdb).size === dbSize, 'veritabanı dosyası değişmedi (salt okunur)');
+  } finally { await app.close(); rmTmp(wsDir); rmTmp(outDir); rmTmp(app.profile); }
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
-  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features' | 'support': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'support') await supportFlows(); if (only === 'extapi') await extApi(); }
+  const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features' | 'support' | 'viewers': yalnız o bölümü çalıştırır
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'support') await supportFlows(); if (only === 'extapi') await extApi(); if (only === 'viewers') await viewers(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });

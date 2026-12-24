@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { FileText, Info, Maximize2, Minus, Pipette, Plus, ScanSearch } from 'lucide-react';
+import { Columns2, FileText, Info, Maximize2, Minus, Pipette, Plus, ScanSearch } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextViewers';
 import '../i18n/uiTextViewTools';
+import '../i18n/uiTextViewExtra';
+import { ImageCompare } from './ImageCompare';
 import { announce } from '../services/announcer';
 import { copyViewerText } from '../services/viewerClipboard';
 import { dataUrlHead, parseExif, toHex } from '../services/viewerTools';
@@ -19,9 +21,9 @@ const BG: Record<Bg, React.CSSProperties> = {
   light: { backgroundColor: '#fafafa' },
 };
 
-interface Props { name: string; /** Yerel dosya yolu (ikili görseller). */ file?: string; /** SVG metni (düzenleyicideki güncel içerik). */ svgText?: string; onClose?: () => void }
+interface Props { name: string; /** Yerel dosya yolu (ikili görseller). */ file?: string; /** SVG metni (düzenleyicideki güncel içerik). */ svgText?: string; onClose?: () => void; /** Karşılaştırma adayları: açık sekmelerdeki öteki görseller. */ images?: { name: string; path: string }[] }
 
-export const ImageView: React.FC<Props> = ({ name, file, svgText, onClose }) => {
+export const ImageView: React.FC<Props> = ({ name, file, svgText, onClose, images = [] }) => {
   const [src, setSrc] = useState('');
   const [err, setErr] = useState('');
   const [nat, setNat] = useState<{ w: number; h: number } | null>(null);
@@ -35,6 +37,8 @@ export const ImageView: React.FC<Props> = ({ name, file, svgText, onClose }) => 
   const [showExif, setShowExif] = useState(false);
   const [showGps, setShowGps] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [cmp, setCmp] = useState<{ name: string; path: string } | null>(null); // karşılaştırılan ikinci görsel
+  const [cmpPick, setCmpPick] = useState(false);
   // EXIF yalnız JPEG'de aranır; data: URL'in ilk ~75 KB'ı çözülür, hiçbir yere gönderilmez
   const exif = useMemo(() => (showExif && src.startsWith('data:image/jpeg') ? parseExif(dataUrlHead(src)) : null), [showExif, src]);
 
@@ -93,6 +97,8 @@ export const ImageView: React.FC<Props> = ({ name, file, svgText, onClose }) => 
   const bytes = src ? dataUrlBytes(src) : 0;
   const fmt = formatOf(name);
 
+  if (cmp) return <ImageCompare a={{ name, file, svgText }} b={{ name: cmp.name, file: cmp.path }} onClose={() => setCmp(null)} />;
+
   return (
     <div className="h-full flex flex-col text-[12.5px]">
       <div className="flex flex-wrap items-center gap-2 px-2 py-1.5 border-b border-nv-border">
@@ -107,10 +113,23 @@ export const ImageView: React.FC<Props> = ({ name, file, svgText, onClose }) => 
           </select>
         </label>
         <button className={`icon-btn ${pick ? 'text-indigo-300' : ''}`} onClick={() => setPick((v) => !v)} disabled={!nat} aria-pressed={pick} title={t('vtPick')} aria-label={t('vtPick')}><Pipette size={14} /></button>
+        <button className={`icon-btn ${cmpPick ? 'text-indigo-300' : ''}`} onClick={() => setCmpPick((v) => !v)} aria-pressed={cmpPick} title={t('vxCmpOpen')} aria-label={t('vxCmpOpen')}><Columns2 size={14} /></button>
         {src.startsWith('data:image/jpeg') && <button className={`icon-btn ${showExif ? 'text-indigo-300' : ''}`} onClick={() => setShowExif((v) => !v)} aria-pressed={showExif} title={t('vtExif')} aria-label={t('vtExif')}><Info size={14} /></button>}
         <span className="ms-auto text-[11px] text-zinc-500" dir="ltr">{[fmt, nat ? `${nat.w} × ${nat.h} px` : '', bytes ? sizeText(bytes) : ''].filter(Boolean).join(' · ')}</span>
         {onClose && <button className="icon-btn" onClick={onClose} title={t('vwBackToText')} aria-label={t('vwBackToText')}><FileText size={14} /></button>}
       </div>
+      {cmpPick && (
+        <div className="px-3 py-2 border-b border-nv-border text-[12px] text-zinc-300" role="region" aria-label={t('vxCmpOpen')}>
+          {images.length === 0 ? <p className="text-zinc-400">{t('vxCmpNone')}</p> : (
+            <label className="flex items-center gap-2 text-zinc-400">{t('vxCmpPick')}
+              <select value="" onChange={(e) => { const im = images[Number(e.target.value)]; if (im) { setCmp(im); setCmpPick(false); } }} className="h-7 max-w-72 rounded bg-nv-input px-1.5 text-[12px] text-zinc-200 outline-none">
+                <option value="" disabled>—</option>
+                {images.map((im, i) => <option key={im.path} value={i}>{im.name}</option>)}
+              </select>
+            </label>
+          )}
+        </div>
+      )}
       {showExif && (
         <div className="px-3 py-2 border-b border-nv-border text-[12px] text-zinc-300" role="region" aria-label={t('vtExif')}>
           {!exif ? <p className="text-zinc-400">{t('vtExifNone')}</p> : (

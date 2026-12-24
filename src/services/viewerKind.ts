@@ -12,3 +12,12 @@ export function viewerKind(name?: string): ViewerKind | null {
 }
 /** Metin dosyası için "görüntüleyicide aç" geçişi sunulur mu? */
 export const hasViewerToggle = (name?: string): boolean => { const k = viewerKind(name); return k === 'csv' || k === 'json' || k === 'svg'; };
+/** Açık sekmelerden görsel karşılaştırma adayları (yerel yolu olan raster/SVG, o anki dosya hariç). En çok 30. */
+export function comparableImages(files: { id: string; name: string; path?: string }[], currentId: string): { name: string; path: string }[] {
+  const out: { name: string; path: string }[] = [];
+  for (const f of files) {
+    if (f.id === currentId || !f.path || out.length >= 30) continue;
+    if (isRasterImageName(f.name) || isSvgName(f.name)) out.push({ name: f.name, path: f.path });
+  }
+  return out;
+}

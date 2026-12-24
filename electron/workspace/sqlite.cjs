@@ -49,7 +49,7 @@ try {
     st.setReturnArrays(true); // aynı adlı sütunlar (a.id, b.id) çökmesin
     const rows = [];
     let truncated = false;
-    for (const r of st.iterate()) {
+    for (const r of st.iterate(...(Array.isArray(w.params) ? w.params : []))) { // parametreler yalnız bağlanır (SQL metnine gömülmez)
       if (rows.length >= w.limit) { truncated = true; break; }
       rows.push(r.map(cell));
     }
@@ -59,6 +59,14 @@ try {
   send({ ok: false, error: 'sql', message: String(e && e.message || e).slice(0, 300) });
 }
 `;
+
+/** Bağlanabilir parametreler: en çok 16, her biri metin (≤1000 karakter) ya da sonlu sayı. Geçersizse null; verilmezse []. */
+function normParams(p) {
+  if (p === undefined || p === null) return [];
+  if (!Array.isArray(p) || p.length > 16) return null;
+  for (const v of p) if (!((typeof v === 'string' && v.length <= 1000) || (typeof v === 'number' && Number.isFinite(v)))) return null;
+  return p.slice();
+}
 
 const DENY = /\b(attach|detach|vacuum|pragma|load_extension|insert|update|delete|drop|create|alter|replace|reindex|analyze)\b/i;
 const FIRST = /^\s*(select|with|explain)\b/i;
@@ -148,20 +156,24 @@ function create({ isAllowed, timeoutMs }) {
       if (g) return { ok: false, error: g };
       return runJob({ op: 'tables', file }, timeoutMs);
     },
-    async query(file, sql) {
+    async query(file, sql, params) {
       const g = guard(file);
       if (g) return { ok: false, error: g };
       const bad = checkSql(sql);
       if (bad) return { ok: false, error: bad };
-      return runJob({ op: 'query', file, sql }, timeoutMs);
+      const ps = normParams(params);
+      if (!ps) return { ok: false, error: 'bad-sql' };
+      return runJob({ op: 'query', file, sql, params: ps }, timeoutMs);
     },
     /** Dışa aktarma için aynı güvenli hat, geniş sınırlarla. Dönen: { ok, csv, rows, truncated }. */
-    async exportCsv(file, sql, delim, fmt) {
+    async exportCsv(file, sql, delim, fmt, params) {
       const g = guard(file);
       if (g) return { ok: false, error: g };
       const bad = checkSql(sql);
       if (bad) return { ok: false, error: bad };
-      const r = await runJob({ op: 'query', file, sql }, timeoutMs || EXPORT_TIMEOUT_MS, { limit: EXPORT_ROWS, maxCell: EXPORT_CELL, maxOut: EXPORT_OUT });
+      const ps = normParams(params);
+      if (!ps) return { ok: false, error: 'bad-sql' };
+      const r = await runJob({ op: 'query', file, sql, params: ps }, timeoutMs || EXPORT_TIMEOUT_MS, { limit: EXPORT_ROWS, maxCell: EXPORT_CELL, maxOut: EXPORT_OUT });
       if (!r.ok) return r;
       return { ok: true, csv: fmt === 'json' ? toJson(r.columns, r.rows) : toCsv(r.columns, r.rows, delim), rows: r.rows.length, truncated: !!r.truncated };
     },
@@ -172,15 +184,15 @@ function register({ ipcMain, isAllowed, dialog, clipboard, getWindow, fromMain }
   const s = create({ isAllowed });
   // Yol türü/uzunluk/NUL denetimi burada da yapılır (izin denetimi create içindeki guard'da)
   ipcMain.handle('sql:tables', (_e, file) => (isValidPath(file) ? s.tables(file) : { ok: false, error: 'outside' }));
-  ipcMain.handle('sql:query', (_e, file, sql) => (isValidPath(file) && typeof sql === 'string' ? s.query(file, sql) : { ok: false, error: 'outside' }));
+  ipcMain.handle('sql:query', (_e, file, sql, params) => (isValidPath(file) && typeof sql === 'string' ? s.query(file, sql, params) : { ok: false, error: 'outside' })); // params: sütun süzme (WHERE "c" LIKE ?) için bağlanan değerler
   // CSV: 'file' = kayıt diyaloğu (yalnız kullanıcının seçtiği yola yazılır), 'clipboard' = ana süreçten panoya (renderer panosu izinle kapalı)
   // delim: CSV ayırıcısı (izinli 4 değer); fmt 'json' yalnız panoya (kayıt diyaloğu CSV içindir)
-  ipcMain.handle('sql:exportCsv', async (e, file, sql, mode, delim, fmt) => {
+  ipcMain.handle('sql:exportCsv', async (e, file, sql, mode, delim, fmt, params) => {
     if (typeof fromMain === 'function' && !fromMain(e)) return { ok: false, error: 'forbidden' };
     if (!isValidPath(file) || typeof sql !== 'string' || (mode !== 'file' && mode !== 'clipboard')) return { ok: false, error: 'outside' };
     if (delim !== undefined && !DELIMS.has(delim)) return { ok: false, error: 'outside' };
     if (fmt === 'json' && mode !== 'clipboard') return { ok: false, error: 'outside' };
-    const r = await s.exportCsv(file, sql, delim, fmt === 'json' ? 'json' : 'csv');
+    const r = await s.exportCsv(file, sql, delim, fmt === 'json' ? 'json' : 'csv', params);
     if (!r.ok) return r;
     try {
       if (mode === 'clipboard') {
@@ -217,4 +229,4 @@ const JSON_PATH = /^\$(?:\.[A-Za-z_$][A-Za-z0-9_$]*|\[\d{1,9}\]|\["(?:[^"\\\u000
 const isJsonPath = (p) => typeof p === 'string' && p.length <= 2000 && JSON_PATH.test(p);
 
 const COPY_TEXT_MAX = 2 * 1024 * 1024;
-module.exports = { COPY_TEXT_MAX, register, create, toCsv, toJson, isJsonPath, DELIMS, checkSql, validDb, DB_EXT, MAX_ROWS, MAX_CELL };
+module.exports = { normParams, COPY_TEXT_MAX, register, create, toCsv, toJson, isJsonPath, DELIMS, checkSql, validDb, DB_EXT, MAX_ROWS, MAX_CELL };
