@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer, webFrame } = require('electron');
+const { contextBridge, ipcRenderer, webFrame, webUtils } = require('electron');
 
 contextBridge.exposeInMainWorld('electronAPI', {
   isElectron: true,
@@ -81,6 +81,15 @@ contextBridge.exposeInMainWorld('electronAPI', {
     // SFTP aktarımı: yerel yol yalnız ana sürecin diyaloğundan gelir; renderer yalnız uzak sanal yol verir
     transferUpload: (destDir) => ipcRenderer.invoke('ssh:transferUpload', destDir),
     transferDownload: (remote) => ipcRenderer.invoke('ssh:transferDownload', remote),
+    transferUploadFolder: (destDir) => ipcRenderer.invoke('ssh:transferUploadFolder', destDir),
+    transferDownloadFolder: (remote) => ipcRenderer.invoke('ssh:transferDownloadFolder', remote),
+    transferResume: (id) => ipcRenderer.invoke('ssh:transferResume', id),
+    // Sürükle-bırak: dosya yolları YALNIZ burada (preload) çıkarılır, sayfa betiği yolu göremez; ana süreç yerel onay penceresi açar ve doğrular
+    transferDrop: (destDir, files) => {
+      const paths = [];
+      for (const f of Array.from(files || []).slice(0, 20)) { try { const p = webUtils.getPathForFile(f); if (typeof p === 'string' && p) paths.push(p); } catch { /* dosya değil */ } }
+      return ipcRenderer.invoke('ssh:transferDrop', destDir, paths);
+    },
     transferCancel: (id) => ipcRenderer.invoke('ssh:transferCancel', id),
     transferList: () => ipcRenderer.invoke('ssh:transferList'),
     onEvent: (cb) => {

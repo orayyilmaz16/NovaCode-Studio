@@ -904,6 +904,119 @@ async function sshRemote() {
   } finally { await app.close(); srv.stop(); rmTmp(app.profile); }
 }
 
+// ---- 24.12.2026: SSH arayüzü gerçek fareyle (arama kutuları dahil/hariç), uzak terminal ve SSH tüneli, GERÇEK Electron (E2E_ONLY=ssh, sshRemote'dan sonra) ----
+// Sunucu: Docker açıksa yerel OpenSSH kapsayıcısı; Docker kapalıysa scripts/fake-ssh-server.cjs (saf Node, bellek içi, yalnız 127.0.0.1) yedek olarak kullanılır.
+// Terminal: gerçek PTY IPC'si (pty:start ssh:<ana>) üstünden; tünel: gerçek ssh:tunnelOpen + yerel HTTP isteği. Parola/anahtar yalnız bu çalıştırmanın geçici sunucusuna aittir, günlüğe basılmaz.
+async function e2eSshServer() {
+  const { startSshServer, dockerUp } = require('./ssh-testserver.cjs');
+  if (dockerUp()) { const s = await startSshServer(); return { ...s, fake: false }; }
+  const { startFakeSsh } = require('./fake-ssh-server.cjs');
+  const f = await startFakeSsh({ home: '/home/nova', user: 'nova' });
+  const root = '/home/nova/proj';
+  f.fs.mkdirp(root + '/src'); f.fs.mkdirp(root + '/docs'); f.fs.mkdirp(root + '/node_modules');
+  f.fs.file(root + '/a.txt', 'merhaba needle\nikinci satir\n'); f.fs.file(root + '/src/b.js', 'const needle = 1;\n'); f.fs.file(root + '/src/c.ts', 'let needle: number;\n');
+  f.fs.file(root + '/docs/d.md', '# needle notu\n'); f.fs.file(root + '/node_modules/x.js', 'needle');
+  return { port: f.port, user: f.user, pass: f.pass, root, fake: true, fs: f.fs, stop: () => { void f.stop(); }, dx: () => '' };
+}
+
+async function sshUi() {
+  console.log('\n== SSH arayüzü: arama kutuları, uzak terminal, tünel (gerçek Electron) ==');
+  let srv;
+  try { srv = await e2eSshServer(); } catch (e) { console.log('atla  SSH sunucusu başlatılamadı: ' + String(e.message || e).slice(0, 120)); return; }
+  console.log(`bilgi  ${srv.fake ? 'Docker kapalı: yerel sahte SSH sunucusu' : 'yerel Docker OpenSSH sunucusu'} kullanılıyor`);
+  const web = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/plain' }); res.end('NOVA_TUNNEL_OK'); });
+  await new Promise((r) => web.listen(0, '127.0.0.1', r));
+  const webPort = web.address().port;
+  const app = await launch([]);
+  const root = srv.root;
+  try {
+    await sleep(3500);
+    const rpc = (name, ...args) => app.call(`async function (name, ...a) { try { let o = window.electronAPI; const p = name.split('.'); for (const k of p.slice(0, -1)) o = o[k]; return await o[p[p.length - 1]](...a); } catch (e) { return { thrown: String((e && e.message) || e) }; } }`, name, ...args);
+    const realClickAt = async (x, y) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); };
+    const clickSel = async (sel) => { const pos = await app.call(`function (s) { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }`, sel); if (!pos) return false; await realClickAt(pos.x, pos.y); return true; };
+    const body = () => app.ev('document.body.innerText');
+
+    // geçici sunucunun parmak izi bu çalıştırmaya özgüdür: onay penceresi yerine olay dinleyicisi onaylar (sunucu yalnız 127.0.0.1)
+    await app.call(`function () { window.electronAPI.ssh.onEvent((e) => { if (e.type === 'hostkey') window.electronAPI.ssh.hostKeyAnswer(e.reqId, true); }); }`);
+    const saved = await rpc('ssh.hostSave', { name: 'e2e-ui', host: '127.0.0.1', port: srv.port, user: srv.user, auth: 'password', root });
+    ok(saved.success && saved.host && saved.host.id, 'profil kaydedildi');
+    const id = saved.host.id;
+    let conn = null;
+    for (let i = 0; i < 20 && !(conn && conn.success); i++) { conn = await rpc('ssh.connect', id, srv.pass); if (!(conn && conn.success)) await sleep(1000); }
+    ok(conn && conn.success === true, 'sunucuya bağlandı', JSON.stringify(conn));
+    if (!conn || !conn.success) return;
+
+    // arayüz: uzak klasörü bağlantı penceresinden aç (gerçek fare)
+    await app.key('p', 2, 'KeyP'); await sleep(600); await app.send('Input.insertText', { text: '>Uzak sunucuya bağlan' }); await sleep(600); await app.key('Enter'); // komut paleti -> bağlantı penceresi
+    ok(await waitFor(() => app.clickContaining('e2e-ui'), 8000), 'bağlantı penceresinde sunucu satırına tıklandı');
+    ok(await waitFor(() => app.ev(`document.body.innerText.includes('Bu klasörü aç')`), 8000), 'klasör seçici göründü');
+    ok(await app.clickContaining('Bu klasörü aç'), 'uzak klasör açıldı (gerçek fare)');
+    ok(await waitFor(() => app.ev(`document.body.innerText.includes('a.txt')`), 12000), 'uzak dosya ağacı arayüzde göründü');
+    await dismissTrust(app);
+
+    // arama kutuları: dahil / hariç (gerçek fare + klavye)
+    await app.key('f', 10, 'KeyF'); await sleep(1200); // Ctrl+Shift+F
+    await app.send('Input.insertText', { text: 'needle' }); await app.key('Enter');
+    ok(await waitFor(async () => { const t = await body(); return t.includes('const needle = 1;') && t.includes('let needle: number;') && t.includes('# needle notu'); }, 15000), 'uzak arama: tüm eşleşmeler sonuçta (b.js, c.ts, d.md)');
+    ok(!(await body()).includes('needle') || !(await body()).split('\n').some((l) => l.trim() === 'needle'), 'uzak arama: node_modules içeriği sonuçta yok');
+    ok(await app.click('Dosya kapsamı'), 'dosya kapsamı kutuları açıldı (gerçek fare)');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('input[aria-label="Dahil edilecek dosyalar"]')`), 4000), 'dahil/hariç kutuları göründü');
+    ok(await clickSel('input[aria-label="Dahil edilecek dosyalar"]'), 'dahil kutusuna tıklandı');
+    await app.send('Input.insertText', { text: '*.ts' });
+    ok(await waitFor(async () => { const t = await body(); return t.includes('let needle: number;') && !t.includes('const needle = 1;') && !t.includes('# needle notu'); }, 15000), 'dahil "*.ts": yalnız c.ts sonuçta');
+    ok(await clickSel('input[aria-label="Dahil edilecek dosyalar"]'), 'dahil kutusu yeniden seçildi');
+    await app.key('Escape'); // kutu doluyken Esc alanı temizler
+    ok(await waitFor(async () => (await body()).includes('const needle = 1;'), 15000), 'dahil kutusu boşaltılınca tüm sonuçlar döndü');
+    ok(await clickSel('input[aria-label="Hariç tutulacak dosyalar"]'), 'hariç kutusuna tıklandı');
+    await app.send('Input.insertText', { text: 'docs, *.js' });
+    ok(await waitFor(async () => { const t = await body(); return t.includes('let needle: number;') && !t.includes('const needle = 1;') && !t.includes('# needle notu'); }, 15000), 'hariç "docs, *.js": b.js ve d.md sonuçtan çıktı, c.ts kaldı');
+
+    // uzak görsel (görüntüleyici yolu): SFTP'den bellekte okunur, yalnız görsel uzantısı, kök dışı reddedilir
+    if (srv.fake) {
+      srv.fs.file(root + '/pic.png', Buffer.from([0x89, 0x50, 0x4e, 0x47, 1, 2, 3]));
+      const img = await rpc('readDataUrl', `ssh://${id}${root}/pic.png`, { viewer: true });
+      ok(img && img.success === true && img.dataUrl === 'data:image/png;base64,iVBORwECAw==', 'uzak görsel data URL olarak okundu (gerçek fs:readDataUrl)', JSON.stringify(img).slice(0, 100));
+      ok((await rpc('readDataUrl', `ssh://${id}${root}/a.txt`, { viewer: true })).error === 'type' && (await rpc('readDataUrl', `ssh://${id}/etc/x.png`, { viewer: true })).success === false, 'uzak görsel: görsel olmayan ve kök dışı yol reddedildi');
+    }
+
+    // uzak terminal: gerçek PTY IPC'si, ssh:<ana> profili
+    const prof = await rpc('pty.profiles', true);
+    ok(Array.isArray(prof) ? prof.some((p) => p.id === 'ssh:' + id) : JSON.stringify(prof).includes('ssh:' + id), 'terminal profillerinde bu SSH sunucusu var');
+    await app.call(`function () { window.__pty = ''; window.__ptyExit = null; window.electronAPI.pty.onData((m) => { window.__pty += m.data; }); window.electronAPI.pty.onExit((m) => { window.__ptyExit = m; }); }`);
+    const st = await rpc('pty.start', { id: 'e2essh1', shell: 'ssh:' + id, cwd: `ssh://${id}${root}`, cols: 100, rows: 30 });
+    ok(st && st.success === true, 'uzak terminal oturumu açıldı', JSON.stringify(st));
+    if (st && st.success) {
+      await sleep(800);
+      await rpc('pty.write', 'e2essh1', 'echo NOVA_E2E_$((1+2))\r');
+      const seen = await waitFor(() => app.ev(srv.fake ? `window.__pty.includes('welcome')` : `/NOVA_E2E_3/.test(window.__pty)`), 10000);
+      ok(seen, srv.fake ? 'uzak terminal: sunucudan çıktı geldi (sahte kabuk)' : 'uzak terminal: komut sunucuda çalıştı, çıktı geldi (NOVA_E2E_3)');
+      await rpc('pty.stop', 'e2essh1');
+    }
+
+    // SSH tüneli: yerel porta gelen istek SSH üzerinden uzak 127.0.0.1:port'a gider
+    let remoteWebPort = webPort;
+    if (!srv.fake) {
+      try { srv.dx(`nohup busybox httpd -f -p 127.0.0.1:8099 -h ${root} >/dev/null 2>&1 &`); remoteWebPort = 8099; await sleep(800); } catch { remoteWebPort = 0; }
+    }
+    if (remoteWebPort) {
+      const tun = await rpc('ssh.tunnelOpen', id, { remoteHost: '127.0.0.1', remotePort: remoteWebPort });
+      ok(tun && tun.success && tun.tunnel && tun.tunnel.localPort > 0, 'SSH tüneli açıldı', JSON.stringify(tun));
+      if (tun && tun.success) {
+        const reply = await fetch(`http://127.0.0.1:${tun.tunnel.localPort}/${srv.fake ? '' : 'a.txt'}`).then((r) => r.text()).catch((e) => 'HATA ' + e.message);
+        ok(srv.fake ? reply === 'NOVA_TUNNEL_OK' : /merhaba needle/.test(reply), 'tünel üzerinden uzak hizmete ulaşıldı', reply.slice(0, 80));
+        const lst = await rpc('ssh.tunnelList');
+        ok(lst.success && lst.tunnels.some((t) => t.id === tun.tunnel.id) && !JSON.stringify(lst).includes(srv.pass), 'tünel listede (parola yok)');
+        await rpc('ssh.tunnelClose', tun.tunnel.id);
+        const dead = await fetch(`http://127.0.0.1:${tun.tunnel.localPort}/`).then(() => 'acik').catch(() => 'kapali');
+        ok(dead === 'kapali', 'tünel kapatılınca yerel port kapandı');
+      }
+    } else console.log('atla  sunucuda busybox httpd yok: tünel denetimi atlandı');
+
+    await rpc('ssh.disconnect', id);
+    await rpc('ssh.hostRemove', id);
+  } finally { await app.close(); web.close(); srv.stop(); rmTmp(app.profile); }
+}
+
 // ---- 23.12.2026: gerçek Electron'da denenmemiş yeni arayüzler (E2E_ONLY=newui) ----
 // Sekme sağ tık menüsü, girinti menüsü, palette satır dönüştürme, Ctrl+P dosya:satır, Ctrl+F1, Başlarken, son klasörü unut, arama kapsamı, git dal karşılaştırma, terminal Ctrl+F.
 const gitIn = (cwd, ...args) => execFileSync('git', ['-c', 'user.name=e2e', '-c', 'user.email=e2e@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd, stdio: 'ignore' });

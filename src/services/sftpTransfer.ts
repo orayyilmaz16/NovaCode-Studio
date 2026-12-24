@@ -25,8 +25,19 @@ export function applyTransferEvent(list: SshTransfer[], ev: SshTransfer): SshTra
 }
 
 /** Ana süreç hata kodu -> metin anahtarı (bilinmeyen kod genel hataya düşer). */
-export const TRANSFER_ERR: Record<string, 'rioErrExists' | 'rioErrOutside' | 'rioErrNotFile' | 'rioErrTooBig' | 'rioErrMany' | 'rioErrName' | 'rioErrFail' | 'rioErrNotFolder' | 'rioErrDisconnected'> = {
+export const TRANSFER_ERR = {
   exists: 'rioErrExists', outside: 'rioErrOutside', 'not-a-file': 'rioErrNotFile', 'too-big': 'rioErrTooBig', 'too-many': 'rioErrMany', 'bad-name': 'rioErrName',
   'not-a-folder': 'rioErrNotFolder', disconnected: 'rioErrDisconnected', 'bad-path': 'rioErrOutside',
-};
-export const transferErrKey = (code?: string) => (code && TRANSFER_ERR[code]) || 'rioErrFail';
+  'too-many-files': 'rxfErrQuota', 'too-deep': 'rxfErrDeep', 'read-failed': 'rxfErrRead', 'folder-partial': 'rxfErrPartial', 'resume-mismatch': 'rxfErrMismatch',
+  'fingerprint-changed': 'rxfErrFingerprint', 'not-resumable': 'rxfErrNotResumable', link: 'rxfErrLink',
+} as const;
+export const transferErrKey = (code?: string): (typeof TRANSFER_ERR)[keyof typeof TRANSFER_ERR] | 'rioErrFail' => (code && Object.hasOwn(TRANSFER_ERR, code) ? TRANSFER_ERR[code as keyof typeof TRANSFER_ERR] : 'rioErrFail');
+
+/** Kesilen aktarım kaldığı yerden sürdürülebilir mi (düğme gösterimi)? */
+export const canResume = (x: Pick<SshTransfer, 'state' | 'resumable' | 'folder'>): boolean => !x.folder && x.resumable === true && (x.state === 'interrupted' || x.state === 'error');
+
+/** Klasör aktarımında "3 / 10 dosya" için sayılar; klasör değilse null. */
+export const folderCounts = (x: Pick<SshTransfer, 'folder' | 'files' | 'filesTotal'>): { a: number; b: number } | null => (x.folder ? { a: x.files ?? 0, b: x.filesTotal ?? 0 } : null);
+
+/** İptal düğmesi: yalnız çalışan ya da (yarım dosyası silinebilen) sürdürülebilir kesik kayıtlar. */
+export const canCancel = (x: Pick<SshTransfer, 'state' | 'resumable'>): boolean => x.state === 'running' || (x.state === 'interrupted' && x.resumable === true);

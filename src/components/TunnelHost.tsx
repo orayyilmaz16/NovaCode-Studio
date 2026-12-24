@@ -29,7 +29,7 @@ export function TunnelHost({ onOpened, onOpenRemote }: { onOpened?: (r: OpenResu
   }, [onOpened]);
   return (
     <>
-      {open && <Suspense fallback={null}><TunnelDialog onClose={() => setOpen(false)} onOpenSsh={() => window.dispatchEvent(new Event('nova:open-remote'))} /></Suspense>}
+      {open && <Suspense fallback={null}><TunnelDialog onClose={() => setOpen(false)} onOpenSsh={() => (onOpenRemote ? onOpenRemote() : window.dispatchEvent(new Event('nova:open-remote')))} /></Suspense>}
       {sftp && <Suspense fallback={null}><SftpTransfers request={sftp} onClose={() => setSftp(null)} /></Suspense>}
       {onOpened && lostSeen && <Suspense fallback={null}><RemoteReconnect onOpened={onOpened} onOpenRemote={onOpenRemote} initial={lostSeen} /></Suspense>}
     </>
