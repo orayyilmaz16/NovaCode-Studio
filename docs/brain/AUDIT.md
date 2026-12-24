@@ -13,7 +13,7 @@ Son tarama: 24.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `PERF-DYN-RE` src/components/Markdown.tsx, `PERF-SYNC-FS` electron/ai/command-file.cjs, `PERF-SYNC-FS` electron/git/git.cjs, `PERF-SYNC-FS` electron/remote/ssh-transfer.cjs, `PERF-SYNC-FS` electron/terminal/shell-integration.cjs, `PERF-SYNC-FS` electron/workspace/workspace-settings.cjs
+- Yeni/artan: yok
 - Giderilen: yok
 
 ## Güvenlik

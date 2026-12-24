@@ -204,7 +204,7 @@ const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
   srv = await startFakeSsh({ fs: sfs, hostKey: keyB, port, user: 'tester', pass: srv.pass });
   events.length = 0;
   const swapped = await ipc('ssh:connect', id, srv.pass);
-  ok(!swapped.success && swapped.error === 'host-key-changed' && events.some((e) => e.type === 'hostkey-changed'), 'parmak izi değişti: bağlantı REDDEDİLİR');
+  ok(!swapped.success && swapped.error === 'host-key-changed' && events.some((e) => e.type === 'hostkey-changed'), 'parmak izi değişti: bağlantı REDDEDİLİR', JSON.stringify(swapped) + ' olaylar=' + events.map((e) => e.type).join(','));
   ok((await ipc('ssh:transferResume', bu.started[0])).error !== undefined && (await ipc('ssh:status')).active === null, 'değişen parmak izinde sürdürme/çalışma alanı yok');
 
   // 6) uzak görsel: bellekte okunur, yalnız görsel uzantıları, 16 MB, kök içinde

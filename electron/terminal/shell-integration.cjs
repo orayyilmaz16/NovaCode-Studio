@@ -121,7 +121,7 @@ const posix = (p) => String(p).replace(/\\/g, '/');
 /** Kabuk türü: 'pwsh' | 'bash' | 'zsh' | null (desteklenmiyor). Profil kimliği ve dosya adından; renderer yalnız kimlik verir. */
 function kindOf(prof, platform = process.platform) {
   const id = String(prof.id || '');
-  const base = path.basename(String(prof.file || '')).toLowerCase().replace(/\.exe$/, '');
+  const base = (platform === 'win32' ? path.win32 : path.posix).basename(String(prof.file || '')).toLowerCase().replace(/\.exe$/, '');
   if (id === 'cmd' || id.startsWith('wsl:') || id === 'nu' || id === 'cygwin' || id.startsWith('ssh:')) return null;
   if (platform === 'win32' && id === 'msys2') return base === 'bash' ? 'bash' : null;
   if (base === 'pwsh' || base === 'powershell') return 'pwsh';
