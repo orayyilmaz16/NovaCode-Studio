@@ -82,7 +82,7 @@ const ok = (c, m, extra) => { console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extr
   // 1) HEAD'de 100755 olan dosyanın silinmesi sahnelenip satır satır geri alınınca kip HEAD'den korunur (tüm platformlar)
   w('exe.sh', 'l1\nl2\nl3\n'); g('add', 'exe.sh'); g('update-index', '--chmod=+x', 'exe.sh'); g('commit', '-qm', 'exe');
   ok(/^100755 /.test(g('ls-tree', 'HEAD', 'exe.sh')), 'ön koşul: HEAD içinde exe.sh 100755');
-  g('rm', '-q', 'exe.sh');
+  g('rm', '-qf', 'exe.sh');
   h = await call('git:hunks', dir, { path: 'exe.sh', staged: true, lines: true });
   a = await call('git:applyLines', dir, { path: 'exe.sh', mode: 'unstage', stamp: h.stamp, selection: [{ h: 0, r: [0, 1] }] });
   ok(a.success && /^100755 /.test(g('ls-files', '-s', 'exe.sh')), 'silinen yürütülebilir dosyada kısmi geri alma: kip 100755 korunur', JSON.stringify(a) + g('ls-files', '-s', 'exe.sh'));
