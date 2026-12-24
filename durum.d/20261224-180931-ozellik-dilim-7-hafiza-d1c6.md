@@ -1,0 +1,1 @@
+- 24.12.2026: 6. iş yükü dilim 7: NOVA.md proje hafızası + gönderilen dosyanın görünmesi + sembolik bağ reddi (F12). Açık: yok. <!-- alan: ai-assistant -->

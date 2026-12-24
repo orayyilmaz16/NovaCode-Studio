@@ -226,6 +226,14 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   });
   const [activeId, setActiveId] = useState<string>(() => [...sessions].filter((s) => s.mode === defMode).sort((a, b) => b.updatedAt - a.updatedAt)[0]?.id ?? sessions[0]?.id);
   const session = sessions.find((s) => s.id === activeId) ?? sessions[0];
+  // Proje yönerge dosyası (NOVA.md / .nova/instructions.md / AGENTS.md): hangisinin sağlayıcıya gittiği görünür; içerik okunmaz, yalnız ad ve boyut
+  const [projInstr, setProjInstr] = useState<{ file: string; chars: number; truncated: boolean; max: number } | null>(null);
+  useEffect(() => {
+    const load = () => { void window.electronAPI?.ai?.projectInstructions?.().then((r) => setProjInstr(r ?? null)).catch(() => setProjInstr(null)); };
+    load();
+    window.addEventListener('nova:file-saved', load);
+    return () => window.removeEventListener('nova:file-saved', load);
+  }, [rootPath]);
   const usageTotal = useMemo(() => sessionUsage(session?.messages), [session?.messages]); // oturum token toplamı (yalnız sayı)
   const mode = session?.mode ?? 'ask';
   const isAgent = mode === 'agent';
@@ -926,6 +934,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       >
         {onPickFolder && onOpenRecent && !session?.messages.length && (
           <LocationPicker rootPath={rootPath} onPickFolder={onPickFolder} onOpenRecent={onOpenRecent} onOpenRemote={onOpenRemote} onOpenWsl={onOpenWsl} onOpenRepo={onOpenRepo} onConnectGithub={onConnectGithub} />
+        )}
+        {projInstr && (
+          <div data-ai-project-instr title={t('aiProjInstrTip').replace('{n}', String(projInstr.max))} className="mb-1.5 text-[11px] text-zinc-500 truncate" dir="ltr">{t('aiProjInstr').replace('{file}', projInstr.file)}{projInstr.truncated ? ` (${projInstr.max})` : ''}</div>
         )}
         {values.aiContextPreview !== false && activeFile && (
           <button

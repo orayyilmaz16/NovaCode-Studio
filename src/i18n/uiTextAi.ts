@@ -803,6 +803,12 @@ export const AI_TEXT = {
   aiUsageTotal: {
     tr: "Oturum toplamı: {in} giriş / {out} çıkış token", en: "Session total: {in} in / {out} out tokens", de: "Sitzung gesamt: {in} Eingabe- / {out} Ausgabe-Token", ru: "Всего за сессию: {in} вх. / {out} исх. токенов", ar: "إجمالي الجلسة: {in} رمز إدخال / {out} رمز إخراج", es: "Total de la sesión: {in} de entrada / {out} de salida (tokens)", fr: "Total de la session : {in} en entrée / {out} en sortie (jetons)", az: "Sessiya cəmi: {in} giriş / {out} çıxış token",
   },
+  aiProjInstr: {
+    tr: "Yönergeler: {file}", en: "Instructions: {file}", de: "Anweisungen: {file}", ru: "Инструкции: {file}", ar: "التعليمات: {file}", es: "Instrucciones: {file}", fr: "Consignes : {file}", az: "Təlimatlar: {file}",
+  },
+  aiProjInstrTip: {
+    tr: "Bu dosyanın ilk {n} karakteri her istekte sistem istemine eklenir ve yapay zekâ sağlayıcına gider. Gizli bilgi yazma.", en: "The first {n} characters of this file are added to the system prompt of every request and sent to your AI provider. Do not put secrets in it.", de: "Die ersten {n} Zeichen dieser Datei werden bei jeder Anfrage dem Systemprompt hinzugefügt und an Ihren KI-Anbieter gesendet. Keine Geheimnisse hineinschreiben.", ru: "Первые {n} символов этого файла добавляются в системный промпт каждого запроса и отправляются вашему ИИ-провайдеру. Не храните в нём секреты.", ar: "تُضاف أول {n} حرفًا من هذا الملف إلى موجّه النظام في كل طلب وتُرسل إلى مزوّد الذكاء الاصطناعي لديك. لا تكتب فيه أسرارًا.", es: "Los primeros {n} caracteres de este archivo se añaden al prompt del sistema de cada solicitud y se envían a tu proveedor de IA. No guardes secretos en él.", fr: "Les {n} premiers caractères de ce fichier sont ajoutés au prompt système de chaque requête et envoyés à votre fournisseur d’IA. N’y mettez aucun secret.", az: "Bu faylın ilk {n} simvolu hər sorğunun sistem təlimatına əlavə olunur və süni intellekt təminatçınıza göndərilir. İçinə gizli məlumat yazmayın.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

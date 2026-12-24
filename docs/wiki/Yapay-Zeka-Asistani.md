@@ -82,6 +82,8 @@ Agent Window'un sol şeridinde **Sohbetler** ve **Biten işlemler** başlığa t
 ## Özelleştirmeler penceresi
 Ajanlar penceresinde **Özelleştirmeleri aç** ayrı bir pencere açar: Genel bakış, Ajanlar, Beceriler, Komutlar, Yönergeler, Kancalar, Araçlar, MCP sunucuları, Ajan eklentileri, Editör eklentileri, Tuvaller ve Otomasyonlar. Listeler gerçek proje dosyalarından (`.claude/`, `.github/`, `CLAUDE.md`, `AGENTS.md`, `*.canvas`) ve MCP, eklenti, otomasyon ayarlarından gelir; dosyalar değişince ya da pencereye dönünce kendiliğinden yenilenir. Hiçbir yere veri gönderilmez: dosya içeriği yalnız ekranda gösterilir.
 
+**Proje hafıza dosyası:** çalışma klasörüne `NOVA.md` (ya da `.nova/instructions.md`, `AGENTS.md`) koyarsan ilk 8000 karakteri her yapay zekâ isteğine eklenir; dosya adı sohbet kutusunun üstünde görünür. İçine gizli bilgi yazma. Sembolik bağ olan dosya yok sayılır.
+
 Ajanlar penceresinin sol şeridinde Ayarlar'ın altındaki açılır **Daha fazla** bölümü tüm özelleştirme türlerini sayısıyla listeler (en çok olan üstte); birine tıklayınca Özelleştirmeler penceresi o türde açılır.
 
 Agent Window, koyu gri zemin üstünde ayrı yuvarlak kartlar olarak düzenlenir (sol şerit, sohbet, sağ panel, simge listesi); kartlar yumuşakça süzülerek girer ve üst kenarları hafif vurguludur. Hareket azaltma ayarına uyar.

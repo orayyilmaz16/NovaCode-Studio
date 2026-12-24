@@ -6,15 +6,30 @@ const path = require('path');
 const fs = require('fs');
 
 // ---------- Sistem istemi ----------
-function loadProjectInstructions(root) {
-  if (!root) return '';
-  for (const rel of ['.nova/instructions.md', 'AGENTS.md']) {
+// Aranan dosyalar (ilk bulunan kullanılır). NOVA.md: proje hafızası; içeriğin ilk INSTR_MAX karakteri her istekte sağlayıcıya gider (arayüzde dosya adı görünür).
+const INSTR_FILES = ['NOVA.md', '.nova/instructions.md', 'AGENTS.md'];
+const INSTR_MAX = 8000;
+function findProjectInstructions(root) {
+  if (!root) return null;
+  for (const rel of INSTR_FILES) {
     try {
       const f = path.join(root, rel);
-      if (fs.statSync(f).isFile()) return `\n\n# Proje yönergeleri (${rel})\n` + fs.readFileSync(f, 'utf8').slice(0, 8000);
+      const st = fs.lstatSync(f);
+      if (st.isFile() && !st.isSymbolicLink()) return { rel, file: f, size: st.size };
     } catch { /* yok */ }
   }
-  return '';
+  return null;
+}
+function loadProjectInstructions(root) {
+  const hit = findProjectInstructions(root);
+  if (!hit) return '';
+  try { return `\n\n# Proje yönergeleri (${hit.rel})\n` + fs.readFileSync(hit.file, 'utf8').slice(0, INSTR_MAX); } catch { return ''; }
+}
+/** Arayüz için: hangi dosya sağlayıcıya gidiyor ve kaç karakteri (içerik DÖNMEZ). */
+function describeProjectInstructions(root) {
+  const hit = findProjectInstructions(root);
+  if (!hit) return null;
+  return { file: hit.rel, chars: Math.min(hit.size, INSTR_MAX), truncated: hit.size > INSTR_MAX, max: INSTR_MAX };
 }
 
 // ---------- Düşünme seviyesi (mod başına ayar) ----------
@@ -134,7 +149,7 @@ function buildSystem({ root, lang, agent, project, extra = '', thinking, autonom
 }
 
 module.exports = {
-  loadProjectInstructions, THINKING, thinkingOf, cleanInstructions, PERSONA, cleanPersona,
+  loadProjectInstructions, describeProjectInstructions, THINKING, thinkingOf, cleanInstructions, PERSONA, cleanPersona,
   INSIGHT_MODEL_RE, stripTags, cleanLine, parseInsight, ECHO_RE, isTinyModel,
   EXPLAIN_MAX_CONTEXT, EXPLAIN_LANGS, buildExplainPrompt, cleanExplain, buildSystem,
 };

@@ -610,6 +610,8 @@ export interface ElectronBridge {
     /** Çoklu ajan panosu: etkin/biten ajan çalıştırmaları ve dosya çakışmaları (yalnız bellekte). */
     runs?: () => Promise<AgentRunInfo[]>;
     runsClear?: () => Promise<{ success: boolean }>;
+    /** Sağlayıcıya her istekte giden proje yönerge dosyası (içerik dönmez): ad, karakter sayısı, kesildi mi. */
+    projectInstructions?: () => Promise<{ file: string; chars: number; truncated: boolean; max: number } | null>;
     /** Ajan geçmişi (isteğe bağlı, varsayılan kapalı, yalnız yerel, 30 gün). */
     history?: () => Promise<AgentHistory>;
     historyEnable?: (on: boolean) => Promise<{ success: boolean }>;

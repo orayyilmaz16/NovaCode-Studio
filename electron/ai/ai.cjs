@@ -21,7 +21,7 @@ const { ensureWhisper, stopWhisper, listWhisperModels, DEFAULT_WHISPER } = whisp
 const { TOOLS, FILE_EDIT_TOOLS, killTree, scrubSecrets, resolveInRoot, isSafeCommand, isRiskyPath, clip, runTool } = require('./ai-tools.cjs');
 const { PROVIDERS, isLoopback, safeBase, callOpenAI, extractToolCalls, setStall } = require('./ai-provider.cjs');
 const {
-  loadProjectInstructions, thinkingOf, cleanInstructions, cleanPersona, INSIGHT_MODEL_RE, parseInsight, isTinyModel,
+  loadProjectInstructions, describeProjectInstructions, thinkingOf, cleanInstructions, cleanPersona, INSIGHT_MODEL_RE, parseInsight, isTinyModel,
   EXPLAIN_MAX_CONTEXT, buildExplainPrompt, cleanExplain, buildSystem,
 } = require('./ai-prompts.cjs');
 
@@ -295,6 +295,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     }
   });
 
+  ipcMain.handle('ai:projectInstructions', () => { const r = getRoot(); return r ? describeProjectInstructions(r) : null; });
   ipcMain.handle('ai:runs', () => board.snapshot());
   ipcMain.handle('ai:history', () => getHistory().list());
   ipcMain.handle('ai:historyEnable', (_e, on) => ({ success: getHistory().setEnabled(on === true) }));
