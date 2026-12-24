@@ -1728,3 +1728,33 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 /* Terminal: başarısız komut bloğu (kabuk entegrasyonu, çıkış kodu ≠ 0) için satır solunda ince çizgi; mevcut kırmızı ANSI jetonu, yeni renk/animasyon yok */
 .term-fail-mark { background: var(--ansi-1); border-radius: 1px; }
 @media (forced-colors: active) { .term-fail-mark { forced-color-adjust: none; background: Highlight; } }
+
+/* Fark editörü satır seçimi (DiffHunks): kenar çubuğunda onay kutusu; seçiliyse tek vurgu rengiyle dolar, satır hafifçe aydınlanır.
+   Renk tek başına anlam taşımaz: kutu içindeki işaret de değişir ve her şey klavye (Boşluk) ile de yapılır. */
+.monaco-editor .nova-pick { position: relative; cursor: pointer; }
+.monaco-editor .nova-pick::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -6px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--color-zinc-400);
+  border-radius: 3px;
+}
+.monaco-editor .nova-pick-on::before { background: var(--color-indigo-500); border-color: var(--color-indigo-500); }
+.monaco-editor .nova-pick-on::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 7.5px;
+  top: 50%;
+  width: 3px;
+  height: 6px;
+  margin-top: -5px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.monaco-editor .nova-pick-line { background: rgba(255, 255, 255, 0.06); }

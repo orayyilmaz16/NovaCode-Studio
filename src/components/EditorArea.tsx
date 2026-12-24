@@ -277,6 +277,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
   const [editorInstance, setEditorInstance] = useState<any>(null);
   const [diffInline, setDiffInline] = useState(false);
   const diffEditorRef = useRef<any>(null); // blok çubuğundan "satıra git" için
+  const [diffEd, setDiffEd] = useState<unknown>(null); // kenar çubuğu satır seçimi için (DiffHunks)
   const revealDiffLine = useCallback((line: number) => {
     try {
       const m = diffEditorRef.current?.getModifiedEditor?.();
@@ -824,6 +825,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                   original={activeFile.diff.original}
                   modified={activeFile.diff.modified}
                   onReveal={revealDiffLine}
+                  diffEditor={diffEd}
+                  inline={diffInline}
                 />
               </Suspense>
             )}
@@ -838,8 +841,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                   language={activeFile.language || 'plaintext'}
                   original={activeFile.diff.original}
                   modified={activeFile.diff.modified}
-                  onEditor={(e) => { diffEditorRef.current = e; }}
-                  options={{ ...(editorOptions as object), readOnly: true, originalEditable: false, renderSideBySide: !diffInline, ignoreTrimWhitespace: false, automaticLayout: true, minimap: { enabled: false } }}
+                  onEditor={(e) => { diffEditorRef.current = e; setDiffEd(e); }}
+                  options={{ ...(editorOptions as object), readOnly: true, originalEditable: false, glyphMargin: !!activeFile.diff.source, renderSideBySide: !diffInline, ignoreTrimWhitespace: false, automaticLayout: true, minimap: { enabled: false } }}
                 />
               )}
             </div>

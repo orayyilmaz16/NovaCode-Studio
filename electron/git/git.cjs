@@ -9,6 +9,7 @@ const crypto = require('crypto');
 const hunks = require('./git-hunks.cjs');
 const lineSel = require('./git-lines.cjs');
 const extras = require('./git-extras.cjs');
+const conflictsMod = require('./git-conflicts.cjs');
 const gparse = require('./git-parse.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
 const { parseNumstat } = require('../ai/ai-commit.cjs');
@@ -127,9 +128,14 @@ function register({ runGit, github, isValidPath }) {
   });
 
   // ---- Sahneleme ----
+  // Çakışma çözücü (git-conflicts.cjs): git:conflictList/Read/Resolve/Undo/Continue/Abort kanalları orada kayıtlıdır.
+  const conflicts = conflictsMod.register({ ipcMain, runGit, guard, bad: (code) => ({ success: false, stdout: '', stderr: code }), safeRelPaths });
+
   ipcMain.handle('git:stage', guard(async (repoPath, paths) => {
     const rel = safeRelPaths(repoPath, paths);
     if (!rel) return { success: false, stdout: '', stderr: 'invalid-paths' };
+    // Çözülmemiş çakışma işareti kalan dosya sahnelenmez ("çözüldü" diye commit edilmesin)
+    if ((await conflicts.markersIn(repoPath, rel)).length > 0) return { success: false, stdout: '', stderr: 'markers-left' };
     return runGit(['add', '--', ...rel], repoPath);
   }));
 
@@ -226,7 +232,8 @@ function register({ runGit, github, isValidPath }) {
     }
     return false;
   };
-  const applyCommit = async (kind, repoPath, hash) => {
+  // opts.keepConflicts === true: çakışmada işlem iptal EDİLMEZ; çakışma çözücüde çözülüp sürdürülür ('conflict-open' döner).
+  const applyCommit = async (kind, repoPath, hash, opts) => {
     if (typeof hash !== 'string' || !/^[0-9a-f]{4,40}$/i.test(hash)) return bad('invalid-ref');
     const full = await runGit(['rev-parse', '--verify', '--quiet', hash + '^{commit}'], repoPath);
     if (!full.success || !/^[0-9a-f]{40,64}$/.test(full.stdout)) return bad('invalid-ref');
@@ -245,13 +252,14 @@ function register({ runGit, github, isValidPath }) {
     const marker = kind === 'revert' ? 'REVERT_HEAD' : 'CHERRY_PICK_HEAD';
     if ((await runGit(['rev-parse', '-q', '--verify', marker], repoPath)).success) {
       const empty = /empty|nothing to commit/i.test(`${r.stderr}\n${r.stdout}`);
+      if (!empty && opts && opts.keepConflicts === true) return bad('conflict-open');
       await runGit([kind, '--abort'], repoPath);
       return bad(empty ? 'empty' : 'conflict');
     }
     return r;
   };
-  ipcMain.handle('git:revert', guard((repoPath, hash) => applyCommit('revert', repoPath, hash)));
-  ipcMain.handle('git:cherryPick', guard((repoPath, hash) => applyCommit('cherry-pick', repoPath, hash)));
+  ipcMain.handle('git:revert', guard((repoPath, hash, opts) => applyCommit('revert', repoPath, hash, opts)));
+  ipcMain.handle('git:cherryPick', guard((repoPath, hash, opts) => applyCommit('cherry-pick', repoPath, hash, opts)));
 
   // ---- Uzak depo: push / pull / fetch / sync ----
   const push = async (repoPath) => {
@@ -552,11 +560,42 @@ function register({ runGit, github, isValidPath }) {
     };
   }));
 
+  // Büyük blok (MAX_LINES_PER_HUNK üstü) için sayfalı satır listesi: yalnız görüntü. Sıra: önce kaldırılan, sonra eklenen satırlar.
+  // Damga uyuşmazsa 'stale'. Sayfa boyutu en çok 200; satırlar 300 karaktere kırpılır. Seçim yine (blok, satır no) ile yapılır.
+  ipcMain.handle('git:hunkLines', guard(async (repoPath, opts) => {
+    const o = opts && typeof opts === 'object' ? opts : {};
+    const rel = safeRelPaths(repoPath, [o.path]);
+    if (!rel) return bad('invalid-paths');
+    if (!Number.isInteger(o.h) || o.h < 0 || !Number.isInteger(o.offset) || o.offset < 0 || !Number.isInteger(o.limit) || o.limit < 1) return bad('invalid-page');
+    if (typeof o.stamp !== 'string' || o.stamp.length !== 64) return bad('stale');
+    const st = await readHunkState(repoPath, rel[0], o.staged === true);
+    if (st.error) return bad('git');
+    if (st.stamp !== o.stamp) return bad('stale');
+    if (!st.parsed.supported) return bad(st.parsed.reason || 'unsupported');
+    const h = st.parsed.hunks[o.h];
+    if (!h) return bad('invalid-page');
+    const total = h.removed.length + h.added.length;
+    const end = Math.min(total, o.offset + Math.min(o.limit, 200));
+    const items = [];
+    for (let i = o.offset; i < end; i++) {
+      const isR = i < h.removed.length;
+      items.push({ k: isR ? 'r' : 'a', n: isR ? i : i - h.removed.length, text: (isR ? h.removed[i] : h.added[i - h.removed.length]).slice(0, 300) });
+    }
+    return { success: true, stdout: '', stderr: '', total, offset: o.offset, items };
+  }));
+
   // ---- Satır bazlı sahneleme / sahneden çıkarma / geri alma ----
   // İstemciden yalnız (blok, satır numaraları) seçimi ve damga gelir. Yama burada üretilir (git-lines.cjs), geçici dosyaya yazılır,
   // `git apply --check` geçerse uygulanır; geçmezse hiçbir şey değişmez. 'discard' çalışma ağacını değiştirir (geri alınamaz; arayüz onay ister).
   // Yeni / silinen / izlenmeyen dosyada satır seçimi: indeks girdisi yama yerine doğrudan blob olarak yazılır (git-lines.cjs wholeFileResult).
   // Çalışma ağacına dokunulmaz; 'discard' desteklenmez. Gizli dosyalar (SECRET_FILE) sahnelenmez.
+  // Yeni (izlenmeyen) dosyanın indeks kipi: yürütme biti varsa 100755. Windows'ta ve core.fileMode=false iken dosya sisteminin kip biti anlamsızdır → 100644.
+  async function newFileMode(repoPath, rel) {
+    if (process.platform === 'win32') return '100644';
+    const cfg = await runGit(['config', '--get', 'core.fileMode'], repoPath);
+    if (cfg.success && /^false$/i.test(cfg.stdout.trim())) return '100644';
+    try { return fs.statSync(path.resolve(repoPath, rel)).mode & 0o111 ? '100755' : '100644'; } catch { return '100644'; }
+  }
   async function applyWhole(repoPath, rel, o, parsed, untracked) {
     if (o.mode === 'discard') return bad('unsupported-discard');
     if (o.mode === 'stage' && SECRET_FILE.test(rel)) return bad('secret-file');
@@ -566,7 +605,7 @@ function register({ runGit, github, isValidPath }) {
     const entries = ls.success ? ls.stdout.split('\0').filter(Boolean) : [];
     const m = entries.length === 1 ? /^(\d{6}) ([0-9a-f]{40,64}) 0\t/.exec(entries[0]) : null;
     if (entries.length > 1 || (entries.length === 1 && (!m || m[1] === '120000' || m[1] === '160000'))) return bad('unsupported');
-    let mode = m ? m[1] : '100644';
+    let mode = m ? m[1] : await newFileMode(repoPath, rel); // izlenen/intent-to-add girdide mevcut kip korunur; yeni dosyada yürütme biti diskten
     let baseLines = null;
     if (parsed.kind === 'deleted' && o.mode === 'unstage') {
       // Dosya indekste yok; blok HEAD içeriğidir

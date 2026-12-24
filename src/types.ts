@@ -186,6 +186,39 @@ export interface GitApplyLinesRequest {
   selection: GitLineSelection[];
 }
 
+export interface GitHunkLinesRequest { path: string; staged: boolean; stamp: string; h: number; offset: number; limit: number }
+
+export type GitConflictKind = 'text' | 'binary' | 'deleted-by-us' | 'deleted-by-them' | 'special' | 'secret';
+export type GitConflictChoice = 'ours' | 'theirs' | 'both' | 'base';
+export interface GitConflictFile { path: string; kind: GitConflictKind; stages: { base: boolean; ours: boolean; theirs: boolean }; blocks: number }
+export interface GitConflictList extends GitResult {
+  /** Sürmekte olan işlem: merge, cherry-pick, revert, rebase; başka (ör. stash apply) → other; çakışma yoksa null. */
+  operation?: 'merge' | 'cherry-pick' | 'revert' | 'rebase' | 'other' | null;
+  files?: GitConflictFile[];
+  /** Bu oturumda çözülüp yedeği tutulan (geri alınabilir) dosyalar. */
+  resolved?: string[];
+}
+export interface GitConflictBlock { line: number; labelOurs: string; labelTheirs: string; ours: string[]; theirs: string[]; base: string[] | null; before: string[]; after: string[]; truncated: boolean }
+export interface GitConflictRead extends GitResult {
+  path?: string;
+  kind?: GitConflictKind;
+  stages?: { base: boolean; ours: boolean; theirs: boolean };
+  stamp?: string;
+  three?: { base: string | null; ours: string | null; theirs: string | null };
+  hasMarkers?: boolean;
+  malformed?: boolean;
+  tooMany?: boolean;
+  conflicts?: GitConflictBlock[];
+}
+export interface GitConflictResolveRequest {
+  path: string;
+  action: 'ours' | 'theirs' | 'both' | 'blocks';
+  /** blocks: blok başına seçim (null = çözülmemiş, işaretler kalır). */
+  choices?: Array<GitConflictChoice | null>;
+  stamp?: string;
+  stage?: boolean;
+}
+
 export interface GitApplyHunksRequest extends GitHunksRequest {
   indices: number[];
   stamp: string;
@@ -849,12 +882,20 @@ export interface ElectronBridge {
   /** Geçerli dalı origin'e gönderir ve yukarı akışı kurar. Hatalar: detached, no-remote, invalid-branch. */
   gitPublishBranch: (repoPath: string) => Promise<GitResult>;
   /** Commit'i geri alan YENİ commit oluşturur (tam hash). Hatalar: dirty, conflict (otomatik iptal), merge-commit, operation-in-progress, invalid-ref, no-commits. */
-  gitRevert: (repoPath: string, hash: string) => Promise<GitResult>;
+  gitRevert: (repoPath: string, hash: string, opts?: { keepConflicts?: boolean }) => Promise<GitResult>;
   /** Commit'i geçerli dala yeni commit olarak uygular (tam hash). Hatalar revert ile aynı, ayrıca empty. */
-  gitCherryPick: (repoPath: string, hash: string) => Promise<GitResult>;
+  gitCherryPick: (repoPath: string, hash: string, opts?: { keepConflicts?: boolean }) => Promise<GitResult>;
   gitHunks: (repoPath: string, opts: GitHunksRequest) => Promise<GitHunksResult>;
   gitApplyHunks: (repoPath: string, opts: GitApplyHunksRequest) => Promise<GitResult>;
   gitApplyLines: (repoPath: string, opts: GitApplyLinesRequest) => Promise<GitResult & { lines?: number; eol?: 'mixed' | 'mismatch' }>;
+  /** Büyük bloğun sayfalı satır listesi (yalnız görüntü). Hatalar: stale, invalid-page. */
+  gitHunkLines: (repoPath: string, opts: GitHunkLinesRequest) => Promise<GitResult & { total?: number; offset?: number; items?: Array<{ k: 'r' | 'a'; n: number; text: string }> }>;
+  gitConflictList: (repoPath: string) => Promise<GitConflictList>;
+  gitConflictRead: (repoPath: string, opts: { path: string }) => Promise<GitConflictRead>;
+  gitConflictResolve: (repoPath: string, opts: GitConflictResolveRequest) => Promise<GitResult & { staged?: boolean; unresolved?: number; markersLeft?: boolean; removed?: boolean }>;
+  gitConflictUndo: (repoPath: string, opts?: { paths?: string[] }) => Promise<GitResult & { restored?: string[]; failed?: string[] }>;
+  gitConflictContinue: (repoPath: string) => Promise<GitResult>;
+  gitConflictAbort: (repoPath: string) => Promise<GitResult>;
   gitCommitFiles: (repoPath: string, hash: string) => Promise<{ success: boolean; files: GitCommitFile[] }>;
   gitRefs: (repoPath: string) => Promise<GitRefs>;
   gitCheckoutRef: (repoPath: string, ref: string) => Promise<GitResult>;

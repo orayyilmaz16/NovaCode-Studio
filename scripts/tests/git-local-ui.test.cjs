@@ -50,7 +50,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     const hunks = read('src/components/DiffHunks.tsx');
     ok(/gitApplyLines/.test(hunks) && /input[\s\S]{0,80}data-line/.test(hunks) && /aria-expanded=\{lineOpen === i\}/.test(hunks), 'satır seçimi: onay kutuları, aria-expanded, gitApplyLines');
     ok(/e\.ctrlKey \|\| e\.metaKey/.test(hunks) && /ArrowDown/.test(hunks) && /Escape/.test(hunks), 'satır seçimi klavyeyle sürülür (Ctrl+Enter, oklar, Esc)');
-    ok(/window\.confirm\(t\('glDiscardConfirm'\)/.test(hunks), 'geri al (discard) onay ister');
+    ok(/confirm\(t\('glDiscardConfirm'\)/.test(hunks) && !/window\.confirm/.test(hunks), 'geri al (discard) onay ister (ortak onay penceresi, window.confirm yok)');
     const pre = read('electron-preload.cjs');
     ok(/gitApplyLines: \(repoPath, opts\) => ipcRenderer\.invoke\('git:applyLines'/.test(pre) && /gitLog: \(repoPath, limit, all, skip\)/.test(pre), 'preload: gitApplyLines ve gitLog(skip)');
     const types = read('src/types.ts');
