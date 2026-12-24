@@ -183,7 +183,7 @@
 		{
 			"id": "alan-scripts",
 			"type": "text",
-			"text": "## `scripts` (15)\n\n[[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[doc-sync]] · [[i18n]] · [[merge-conflicts]] · [[obsidian]] · [[performance]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[security-kvkk]] · [[testing]] · [[versioning]]",
+			"text": "## `scripts` (16)\n\n[[docs/brain/actions/audit|audit]] · [[autopilot]] · [[brain-maintenance]] · [[doc-sync]] · [[extensions]] · [[i18n]] · [[merge-conflicts]] · [[obsidian]] · [[performance]] · [[qa-agile]] · [[qa-automation]] · [[release]] · [[remote-ssh]] · [[security-kvkk]] · [[testing]] · [[versioning]]",
 			"x": 1920,
 			"y": 0,
 			"width": 400,

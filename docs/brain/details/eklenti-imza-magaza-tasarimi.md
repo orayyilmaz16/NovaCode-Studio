@@ -1,11 +1,11 @@
 ---
 type: ayrinti
 parent: extensions
-purpose: Eklenti imzası ve mağaza doğrulaması için güvenlik tasarım notu (24.12.2026, YALNIZ TASARIM, kod yok): tehdit modeli, imza biçimi, anahtar yönetimi, iptal, kurucu kararı gereken noktalar
+purpose: Eklenti imzası ve mağaza doğrulaması güvenlik tasarım notu (24.12.2026): tehdit modeli, imza biçimi, anahtar yönetimi, kurucu kararları; adım 1-3 uygulandı, mağaza (adım 4) ertelendi
 ---
-# Eklenti imzası ve mağaza doğrulaması: tasarım notu (kod yok)
+# Eklenti imzası ve mağaza doğrulaması: tasarım notu
 
-> Üst aksiyon: [[actions/extensions|extensions]]. Mevcut yalıtım: [[eklenti-api-tasarimi]]. Kurallar: [[actions/security-kvkk|security-kvkk]]. Bu not **uygulama değildir**; kurucu kararları (bölüm 7) verilmeden kod yazılmaz.
+> Üst aksiyon: [[actions/extensions|extensions]]. Mevcut yalıtım: [[eklenti-api-tasarimi]]. Kurallar: [[actions/security-kvkk|security-kvkk]]. Kurucu kararları bölüm 9'da; adım 1-3 uygulandı (bölüm 9), mağaza adımı **ertelendi**.
 
 ## 1. Bugünkü durum
 - Kod çalıştıran eklenti yalnız çalışma klasöründeki `.nova/extensions/<ad>/` yerel eklentisidir (güvenilen klasör, kullanıcı onayı, sandbox iframe + Worker, izin modeli `extSandboxPolicy.ts`). Open VSX paketleri yalnız **tema** katkısıdır, kod çalıştırmaz.
@@ -59,15 +59,33 @@ purpose: Eklenti imzası ve mağaza doğrulaması için güvenlik tasarım notu 
 7. Yazar kimliği doğrulama (GitHub hesabı bağlama vb.) KVKK etkisi: kişisel veri toplar; gerekli mi?
 
 ## 8. Uygulama sırası (karar sonrası, öneri)
-1. İmza doğrulama çekirdeği (saf işlev, `extSandboxPolicy.ts` komşusu): kanonik JSON, özet, Ed25519 doğrulama + kapsamlı birim testi (bozuk/eksik/fazla dosya, sürüm düşürme, zip-slip yolları). **Efor M.**
-2. Yerel TOFU akışı + "geliştirici modu" rozeti. **S-M.**
-3. `nova-ext sign` aracı (çevrimdışı). **S.**
-4. Mağaza dizini + indirme + iptal listesi. **L** (barındırma ve işletme kararına bağlı).
+1. İmza doğrulama çekirdeği (saf işlev, `extSandboxPolicy.ts` komşusu): kanonik JSON, özet, Ed25519 doğrulama + kapsamlı birim testi (bozuk/eksik/fazla dosya, sürüm düşürme, zip-slip yolları). **Efor M. (yapıldı).**
+2. Yerel TOFU akışı + "geliştirici modu" rozeti. **S-M. (yapıldı).**
+3. `nova-ext sign` aracı (çevrimdışı). **S. (yapıldı).**
+4. Mağaza dizini + indirme + iptal listesi. **L** (barındırma ve işletme kararına bağlı). **ERTELENDİ** (24.12.2026).
+
+## 9. Kurucu kararları ve uygulananlar (24.12.2026)
+**Kararlar (bölüm 7'ye yanıt):**
+1. **Mağaza ertelendi.** Barındırma/işletme kararı yok; yalnız yerel imza + yerel TOFU yapıldı. Adım 4 (dizin, indirme, iptal listesi) yapılmadı; iptal listesi ve "güvenilen mağaza anahtarı" doğrulama sırası (4. ve 6. basamak) bu yüzden kodda yalnız yer tutucudur (`trustedKeyIds` isteğe bağlı; iptal yok).
+2. Özel anahtar yalnız yazarın kendi dosyasında (`nova-ext keygen`); uygulama hiçbir özel anahtar tutmaz. Kaybı: yazar yeni anahtar üretir, kullanıcı "yazar anahtarı değişti" uyarısıyla yeniden onaylar. Yedekleme yazarın sorumluluğudur.
+3. **Geliştirici modu KALIR:** imzasız yerel eklenti bugünkü gibi çalışır, onay penceresinde ve palette görünür "imzasız / geliştirici modu" rozetiyle. Kurumsal kapatma ilkesi bu turda yok.
+4. İptal listesi: mağaza ile birlikte ertelendi.
+5. **İzinler:** imzalı pakette bile hiçbir izin kendiliğinden verilmez; her eklenti için açık kullanıcı onayı şart (ağ/`workspace.search`/yazma gibi izinler eklenirse de aynı kapı; onay özet + yazar anahtarına bağlıdır).
+6. Open VSX temalarına dokunulmadı (yalnız tema, kod yok).
+7. **Yazar kimliği doğrulama/hesap bağlama YOK;** kişisel veri toplanmaz. `publisher` imzalayanın kendi beyan ettiği düz metindir (doğrulanmış kimlik değildir); kimliğin tek kanıtı parmak izidir.
+
+**Uygulama (adım 1-3):**
+- `electron/workspace/ext-signature.cjs` (tek kaynak): kanonik JSON, katı `SIGNATURE.json` şeması, yol kuralları (`..`/mutlak/sürücü/ters bölü/ADS/Windows ayrık adı yasak), sınırlar (64 dosya, dosya başı 1 MB, toplam 4 MB, imza dosyası 32 KB), sembolik bağ/junction yasağı, "listede olmayan dosya yok", Ed25519 (Node `crypto`, alan ayrımı öneki), `keyId` = genel anahtar SHA-256, sürüm düşürme, `minAppVersion`. Arayüz yardımcıları `src/services/extSignature.ts`.
+- **Yerel TOFU** (`ext-sandbox.cjs`, `userData/ext-consent.json` genişletildi: `keyId`, `publisher`, `pkgDigest`): ilk kurulumda parmak izi gösterilir ve onaylanır; sonraki sürüm aynı `keyId` ile gelmek zorunda; anahtar değişirse uyarı + yeniden onay (sessiz geçiş yok); onay, kullanıcının **gördüğü** parmak iziyle yazılır. İmza sessizce silinirse `signature-removed` ile engellenir (geri dönmek için "eklenti onaylarını kaldır"). Her yüklemede/taramada paket baştan özetlenir: imzalı eklenti değişmişse çalışmaz, nedeni bildirilir.
+- **`nova-ext`** (`npm run nova-ext -- keygen|sign|verify`): çevrimdışı; ağ ve süreç yok; özel anahtar yalnız seçilen dosyaya (`wx`, 0600) yazılır, ekrana/loga basılmaz.
+- Arayüz mesajı: "İmza yayımcıyı ve içeriğin değişmediğini gösterir; zararsız olduğunu göstermez. Zararı yine izin modeli ve yalıtım sınırlar."
+- Yeni IPC kanalı yok (`extsb:approve` isteğe bağlı 3. argüman `keyId`, hex64 doğrulanır).
+- **Sınır:** bu yerel imza, mağaza olmadan "yazar kimdir" sorusuna kriptografik bir *süreklilik* verir (aynı anahtar = aynı yazar), kimlik değil.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[extensions]]
-- **Kardeş notlar:** [[eklenti-api-tasarimi]]
+- **Kardeş notlar:** [[eklenti-api-tasarimi]] · [[eklenti-imza-uygulama]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

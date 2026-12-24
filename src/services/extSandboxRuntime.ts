@@ -3,6 +3,8 @@
 // güvenilmeyen klasör ve uzak (SSH) alan orada reddedilir; renderer'ın iddiasına güvenilmez. Tasarım: docs/brain/details/eklenti-api-tasarimi.md
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextExtSandbox';
+import '../i18n/uiTextExtSig';
+import { approveFailKey, blockedReasonKey, type ExtSigInfo } from './extSignature';
 import { validateManifest, type ExtManifest } from './extSandboxPolicy';
 import { ExtHost, type ExtStopReason } from './extSandboxHost';
 import { closeExtConsent, getExtCommands, openExtConsent, pushExtNotice, setExtCommands, type ExtCommandItem } from './extSandboxStore';
@@ -26,7 +28,7 @@ let last: ExtSyncOpts | null = null;
 let activeGetter: ExtSyncOpts['getActive'] = () => null;
 // Çalışırken kod değişimi: son taramanın imzası ve çalışan eklentilerin (ad → klasör + kod özeti) kaydı; pencere odağa dönünce karşılaştırılır.
 let scanSig = '';
-const running = new Map<string, { dir: string; digest: string }>();
+const running = new Map<string, { dir: string; digest: string; sig?: ExtSigInfo }>();
 let watching = false;
 let lastCheck = 0;
 const CHECK_GAP_MS = 1500;
@@ -36,7 +38,17 @@ function setWatch(on: boolean) {
   watching = on;
   if (on) window.addEventListener('focus', onFocus); else window.removeEventListener('focus', onFocus);
 }
-const signature = (items: Array<{ dir: string; digest?: string; error?: string }>) => items.map((i) => `${i.dir}:${i.digest ?? i.error ?? ''}`).join('|');
+const signature = (items: Array<{ dir: string; digest?: string; error?: string; sig?: ExtSigInfo }>) => items.map((i) => `${i.dir}:${i.digest ?? i.error ?? ''}:${i.sig?.state ?? ''}${i.sig?.keyId ?? i.sig?.code ?? ''}`).join('|');
+type ScanItem = { dir: string; digest?: string; sig?: ExtSigInfo };
+// Değişti sayılır: özet farklı/yok ya da imzalı paket artık geçerli değil (özette olmayan dosya değişimi de yakalanır)
+const isChanged = (items: ScanItem[], r: { dir: string; digest: string }) => { const it = items.find((i) => i.dir === r.dir); return !it || it.digest !== r.digest || it.sig?.state === 'invalid'; };
+const blockedText = (name: string, sig: ExtSigInfo | undefined) => tx('esbSigBlocked').replace('{name}', name).replace('{reason}', tx(blockedReasonKey(sig?.code)));
+// Değişen eklenti bildirimi: imza nedeniyle engellendiyse NEDENİ söyler, değilse genel "değişti" metni
+const announceChanged = (name: string, items: ScanItem[] | null, dir: string | undefined) => {
+  const sig = items && dir ? items.find((i) => i.dir === dir)?.sig : undefined;
+  pushExtNotice(sig?.state === 'invalid' ? blockedText(name, sig) : tx('oiExtChanged').replace('{name}', name));
+};
+const modeTag = (sig: ExtSigInfo | undefined) => (sig?.state === 'signed' ? tx('esbSigSignedTag').replace('{publisher}', sig.publisher ?? '') : tx('esbSigDevTag'));
 
 function getHost(): ExtHost {
   if (host) return host;
@@ -85,9 +97,14 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
     const m = validateManifest(it.manifest, it.manifestBytes);
     if (!m.ok) continue;
     const mf: ExtManifest = m.value;
+    if (it.sig?.state === 'invalid') { // imzalı paket bozuk/değişmiş/düşürülmüş: çalışmaz, nedeni gösterilir
+      const why = blockedText(mf.name, it.sig);
+      cmds.push({ id: `extsb.blocked.${it.dir}`, label: tx('esbCmdBlocked').replace('{name}', mf.name), run: () => pushExtNotice(why) });
+      continue;
+    }
     if (!it.approved) {
-      const req = { dir: it.dir, name: mf.name, version: mf.version, permissions: [...mf.permissions], digest: it.digest };
-      cmds.push({ id: `extsb.enable.${it.dir}`, label: tx('esbCmdEnable').replace('{name}', mf.name), run: () => openExtConsent(req) });
+      const req = { dir: it.dir, name: mf.name, version: mf.version, permissions: [...mf.permissions], digest: it.digest, sig: it.sig };
+      cmds.push({ id: `extsb.enable.${it.dir}`, label: `${tx('esbCmdEnable').replace('{name}', mf.name)} (${modeTag(it.sig)})`, run: () => openExtConsent(req) });
       continue;
     }
     anyApproved = true;
@@ -98,7 +115,7 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
     const started = await h.start(mf, ld.code, it.digest);
     if (my !== seq) return;
     if (!started) continue;
-    running.set(mf.name, { dir: it.dir, digest: it.digest });
+    running.set(mf.name, { dir: it.dir, digest: it.digest, sig: it.sig });
     for (const c of mf.commands) {
       cmds.push({
         id: `extsb.${mf.name}.${c.id}`,
@@ -120,7 +137,7 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
 /** Çalışan eklentilerin son nabız ölçümü (yanıt süresi, bellek) tek metin olarak; ölçülemeyen bellek açıkça belirtilir. */
 function statusText(): string {
   const rows = host ? host.metrics() : [];
-  return rows.map((m) => tx(m.memBytes === null ? 'esbStatusNoMem' : 'esbStatusLine').replace('{name}', m.name).replace('{ms}', String(Math.round(m.lagMs))).replace('{cpu}', String(Math.round(m.cpu ?? 0))).replace('{mb}', mbOf(m.memBytes ?? 0))).join('\n');
+  return rows.map((m) => `${tx(m.memBytes === null ? 'esbStatusNoMem' : 'esbStatusLine').replace('{name}', m.name).replace('{ms}', String(Math.round(m.lagMs))).replace('{cpu}', String(Math.round(m.cpu ?? 0))).replace('{mb}', mbOf(m.memBytes ?? 0))} · ${modeTag(running.get(m.name)?.sig)}`).join('\n');
 }
 
 // ---- Dar dosya izleme: yalnız ayar açık, klasör yerel+güvenilir ve en az bir eklenti ÇALIŞIRKEN (ana süreç `.nova/extensions` ağacını izler) ----
@@ -161,9 +178,9 @@ async function onWatchEvent(names: string[]): Promise<void> {
   const my = seq;
   const sc = await api.scan();
   if (my !== seq) return;
-  const changed = sc.ok ? hit.filter(([, r]) => sc.items.find((i) => i.dir === r.dir)?.digest !== r.digest).map(([name]) => name) : hit.map(([name]) => name);
+  const changed = sc.ok ? hit.filter(([, r]) => isChanged(sc.items, r)) : hit;
   await syncExtSandbox(o);
-  for (const name of changed) pushExtNotice(tx('oiExtChanged').replace('{name}', name));
+  for (const [name, r] of changed) announceChanged(name, sc.ok ? sc.items : null, r.dir);
 }
 
 /**
@@ -180,17 +197,17 @@ export async function checkExtChanges(): Promise<void> {
   const my = seq;
   const sc = await api.scan();
   if (my !== seq || !sc.ok || signature(sc.items) === scanSig) return;
-  const changed = [...running].filter(([, r]) => sc.items.find((i) => i.dir === r.dir)?.digest !== r.digest).map(([name]) => name);
+  const changed = [...running].filter(([, r]) => isChanged(sc.items, r));
   await syncExtSandbox(o); // her şeyi durdurur, yeniden tarar; değişen eklenti onaysız kalır
-  for (const name of changed) pushExtNotice(tx('oiExtChanged').replace('{name}', name));
+  for (const [name, r] of changed) announceChanged(name, sc.items, r.dir);
 }
 
 /** Onay penceresinden "Etkinleştir": ana süreç kod özetini yeniden doğrular; eşleşmezse onay yazılmaz. */
-export async function approveExtension(dir: string, digest: string): Promise<void> {
+export async function approveExtension(dir: string, digest: string, keyId?: string): Promise<void> {
   const api = window.electronAPI?.extSandbox;
   closeExtConsent();
   if (!api) return;
-  const r = await api.approve(dir, digest);
-  if (!r.ok) pushExtNotice(tx('esbApproveFailed'));
+  const r = await api.approve(dir, digest, keyId);
+  if (!r.ok) pushExtNotice(tx(approveFailKey(r.reason)));
   if (last) await syncExtSandbox(last);
 }
