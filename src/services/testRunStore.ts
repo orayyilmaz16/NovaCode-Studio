@@ -7,6 +7,8 @@ import { loadTasks, type Task } from './tasks';
 import { isTestTask } from './testParse';
 import { grantTrust } from './trustService';
 import { askConfirm } from './confirmBridge';
+import { announce } from './announcer';
+import { exitAnnouncement, startAnnouncement, type TestAnnouncement } from './testAnnounce';
 
 export interface TestRunState {
   phase: 'idle' | 'running' | 'done';
@@ -35,6 +37,8 @@ export function useTestRun(): TestRunState {
   return useSyncExternalStore((cb) => { listeners.add(cb); return () => { listeners.delete(cb); }; }, () => state);
 }
 
+const say = (a: TestAnnouncement) => announce(Object.entries(a.vars).reduce((m, [k, v]) => m.split(`{${k}}`).join(v), t(a.key)), a.assertive ? 'assertive' : 'polite');
+
 let wired = false;
 function wire() {
   if (wired || typeof window === 'undefined') return;
@@ -44,6 +48,7 @@ function wire() {
   api.onEvent((ev) => {
     if (ev.type === 'start') {
       set({ phase: 'running', runId: ev.runId, label: ev.label, command: ev.command, startedAt: ev.at, raw: '', truncated: false, exit: null, errorKey: null });
+      if (!state.watch) say(startAnnouncement(ev.label)); // izleme modunda her kayıtta "başladı" demek gürültü olur; sonuç yine duyurulur
       return;
     }
     if (ev.runId !== state.runId) return;
@@ -51,7 +56,10 @@ function wire() {
       const raw = state.raw + ev.text;
       set(raw.length > MAX_RAW ? { raw: raw.slice(-MAX_RAW), truncated: true } : { raw });
     } else if (ev.type === 'truncated') set({ truncated: true });
-    else if (ev.type === 'exit') set({ phase: 'done', exit: { code: ev.code, ms: ev.ms, cancelled: ev.cancelled, error: ev.error } });
+    else if (ev.type === 'exit') {
+      set({ phase: 'done', exit: { code: ev.code, ms: ev.ms, cancelled: ev.cancelled, error: ev.error } });
+      say(exitAnnouncement(state.raw, { code: ev.code, cancelled: ev.cancelled, error: ev.error }));
+    }
   });
   // Kaydedince yeniden çalıştır (izleme açıksa): art arda kayıtlar tek koşuya birleşir
   let timer: ReturnType<typeof setTimeout> | null = null;

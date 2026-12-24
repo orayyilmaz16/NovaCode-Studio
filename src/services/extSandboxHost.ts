@@ -50,6 +50,9 @@ interface Instance {
   hb: Heartbeat | null;
   hbTimer: ReturnType<typeof setInterval> | null;
   warned: { slow: boolean; heavy: boolean };
+  startedAt: number;
+  /** Reddedilen API çağrıları (izin yok, hız sınırı, geçersiz argüman...): yalnız sayaç, içerik tutulmaz. */
+  errors: number;
 }
 
 export class ExtHost {
@@ -67,6 +70,11 @@ export class ExtHost {
   count() { return this.inst.size; }
   /** Çalışan eklentilerin son nabız ölçümü (yanıt gecikmesi ms, JS yığını bayt; ölçülemezse null). */
   metrics(): ExtMetric[] { return [...this.inst.values()].filter((i) => i.state === 'ready' && i.hb).map((i) => ({ name: i.name, lagMs: i.hb!.lagMs, memBytes: i.hb!.mem, cpu: i.hb!.cpu })); }
+
+  /** Çalışan eklentilerin sağlık özeti: çalışma süresi, reddedilen çağrı sayısı, izinler (içerik/çıktı yok). */
+  summaries(now: number = Date.now()): { name: string; uptimeMs: number; errors: number; permissions: readonly string[] }[] {
+    return [...this.inst.values()].filter((i) => i.state === 'ready').map((i) => ({ name: i.name, uptimeMs: Math.max(0, now - i.startedAt), errors: i.errors, permissions: i.granted }));
+  }
 
   private container(): HTMLDivElement {
     if (this.box && this.box.isConnected) return this.box;
@@ -92,7 +100,7 @@ export class ExtHost {
     frame.setAttribute('allow', '');
     const inst: Instance = {
       name: manifest.name, key, manifest, granted: manifest.permissions, frame, state: 'starting',
-      rate: { start: 0, count: 0 }, searchRate: { start: 0, count: 0 }, calls: new Set(), runs: new Map(), nextRun: 1, startTimer: null, startResolve: null, hb: null, hbTimer: null, warned: { slow: false, heavy: false }
+      rate: { start: 0, count: 0 }, searchRate: { start: 0, count: 0 }, calls: new Set(), runs: new Map(), nextRun: 1, startTimer: null, startResolve: null, hb: null, hbTimer: null, warned: { slow: false, heavy: false }, startedAt: Date.now(), errors: 0
     };
     this.inst.set(manifest.name, inst);
     this.ensureListener();
@@ -251,6 +259,7 @@ export class ExtHost {
   private async handleCall(inst: Instance, id: number, method: ExtMethod, args: unknown[]) {
     const reply = (ok: boolean, payload: { value?: string; error?: string }) => {
       if (this.inst.get(inst.name) !== inst || !inst.calls.delete(id)) return;
+      if (!ok) inst.errors++;
       this.post(inst, { t: 'result', id, ok, ...payload });
     };
     const auth = authorizeCall(method, inst.granted);

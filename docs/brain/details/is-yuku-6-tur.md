@@ -48,13 +48,13 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 ## 6. Eklentiler
 - [x] **F27 · `workspace.search` regex + dosya adı araması (M):** ReDoS bütçesi aynen.
 - [x] **F28 · Eklenti şablonları: `nova-ext init --template` (S).**
-- [ ] **F29 · Eklenti sağlık panosu: hata sayısı, çalışma süresi, izin özeti (M, yerel).**
-- [ ] **F30 · Eklenti imzası: yerel TOFU arayüzü iyileştirmeleri ve `nova-ext verify` (S).**
+- [x] **F29 · Eklenti sağlık özeti (durum komutu satırı): çalışma süresi, reddedilen çağrı sayısı, izin özeti (yerel).** Ayrı pano penceresi yok.
+- [x] **F30 · `nova-ext verify` zaten var** (`scripts/nova-ext.mjs`, testi `ext-signature.test.cjs`); onay penceresinde parmak izi/TOFU/anahtar değişti uyarısı mevcut.
 
 ## 7. Kişiselleştirme ve erişilebilirlik
 - [x] **F31 · Klavye kısayolu ön ayarları: VS Code / JetBrains / Vim (M).**
 - [x] **F32 · Odak (zen) kipi + yazı akışı kipi (S):** kenar çubukları gizli, ayarlanabilir sütun genişliği.
-- [ ] **F33 · Ses/ekran okuyucu duyuruları: kayıt, derleme, test sonucu (S).**
+- [x] **F33 · Ses/ekran okuyucu duyuruları: kayıt, derleme, test sonucu (S).**
 - [ ] **F34 · Tema gerçek zamanlı düzenleyici: renk jetonlarını tek tek ayarla ve dışa aktar (M).**
 
 ## 8. Başlangıç ve topluluk

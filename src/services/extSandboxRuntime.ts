@@ -6,7 +6,7 @@ import '../i18n/uiTextExtSandbox';
 import '../i18n/uiTextExtSig';
 import '../i18n/uiTextExtApi';
 import { approveFailKey, blockedReasonKey, type ExtSigInfo } from './extSignature';
-import { DEFAULT_MEM_LIMITS, addSlowIgnore, parseSlowIgnore, resolveMemLimits, validateManifest, type ExtManifest, type MemLimits } from './extSandboxPolicy';
+import { DEFAULT_MEM_LIMITS, addSlowIgnore, formatUptime, permSummary, parseSlowIgnore, resolveMemLimits, validateManifest, type ExtManifest, type MemLimits } from './extSandboxPolicy';
 import { ExtHost, type ExtStopReason } from './extSandboxHost';
 import { closeExtConsent, getExtCommands, openExtConsent, openExtTemplate, pushExtNotice, setExtCommands, type ExtCommandItem } from './extSandboxStore';
 
@@ -165,10 +165,17 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
   await syncWatch();
 }
 
+/** Durum satırına eklenen sağlık özeti: çalışma süresi, reddedilen çağrı sayısı, izinler (yalnız sayılar ve izin kimlikleri). */
+function healthExtra(name: string, sums: { name: string; uptimeMs: number; errors: number; permissions: readonly string[] }[]): string {
+  const x = sums.find((q) => q.name === name);
+  return x ? ` · ${tx('esbStatusExtra').replace('{up}', formatUptime(x.uptimeMs)).replace('{err}', String(x.errors)).replace('{perm}', permSummary(x.permissions, tx('esbPermNone')))}` : '';
+}
+
 /** Çalışan eklentilerin son nabız ölçümü (yanıt süresi, bellek) tek metin olarak; ölçülemeyen bellek açıkça belirtilir. */
 function statusText(): string {
   const rows = host ? host.metrics() : [];
-  return rows.map((m) => `${tx(m.memBytes === null ? 'esbStatusNoMem' : 'esbStatusLine').replace('{name}', m.name).replace('{ms}', String(Math.round(m.lagMs))).replace('{cpu}', String(Math.round(m.cpu ?? 0))).replace('{mb}', mbOf(m.memBytes ?? 0))} · ${modeTag(running.get(m.name)?.sig)}`).join('\n');
+  const sums = host ? host.summaries() : [];
+  return rows.map((m) => `${tx(m.memBytes === null ? 'esbStatusNoMem' : 'esbStatusLine').replace('{name}', m.name).replace('{ms}', String(Math.round(m.lagMs))).replace('{cpu}', String(Math.round(m.cpu ?? 0))).replace('{mb}', mbOf(m.memBytes ?? 0))} · ${modeTag(running.get(m.name)?.sig)}${healthExtra(m.name, sums)}`).join('\n');
 }
 
 // ---- Dar dosya izleme: yalnız ayar açık, klasör yerel+güvenilir ve en az bir eklenti ÇALIŞIRKEN (ana süreç `.nova/extensions` ağacını izler) ----
