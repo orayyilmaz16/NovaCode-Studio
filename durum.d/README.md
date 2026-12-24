@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261224-191502-ozellik-dilim-10-izi-2a8b|24.12.2026 · ozellik-dilim-10-izi]] → [[editor-tools]]
 - [[20261224-190531-ozellik-dilim-9-tema-181e|24.12.2026 · ozellik-dilim-9-tema]] → [[settings]]
 - [[20261224-185335-ozellik-dilim-8-openapi-6b03|24.12.2026 · ozellik-dilim-8-openapi]] → [[data-viewers]]
 - [[20261224-180931-ozellik-dilim-7-hafiza-d1c6|24.12.2026 · ozellik-dilim-7-hafiza]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261214-103758-aciklar-temizlik-540b|14.12.2026 · aciklar-temizlik]] → [[testing]]
 - [[20261213-112119-mcp-izin-giris-codeql-17bd|13.12.2026 · mcp-izin-giris-codeql]] → [[mcp]] · [[security-kvkk]] · [[testing]]
 - [[20261213-102120-kasa-hook-kod-haritasi-73ea|13.12.2026 · kasa-hook-kod-haritasi]] → [[obsidian]] · [[doc-sync]]
-- [[20261212-100801-kasa-bolme-mcp-duzeltme-6baf|12.12.2026 · kasa-bolme-mcp-duzeltme]] → [[mcp]] · [[testing]] · [[obsidian]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
