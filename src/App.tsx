@@ -123,8 +123,7 @@ import { timeAgo } from './services/timeAgo';
 import { StatusProblems, StatusCursor, StatusBlame, StatusEol, StatusCompletion, StatusLsp, StatusFormatter } from './components/StatusCursor';
 import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
-import { WhatsNew } from './components/WhatsNew';
-import { decide, loadNotes, markSeen, readSeen, type WhatsNewEntry } from './services/whatsNew';
+import { ProductHost } from './components/ProductHost';
 import { forgetRecentFolder, getRecentFolders } from './services/recentFolders';
 import { pushRecent } from './services/recentFiles';
 import { createShortcutHandler } from './services/shortcutHandler';
@@ -253,23 +252,6 @@ export function App() {
   const [palette, setPalette] = useState<null | '' | '>' | ':' | '*' | 'theme'>(null);
   const themeOrig = useRef({ editorTheme: 'auto', extTheme: '' }); // tema seçici açılırken özgün tema (Esc ile geri yüklenir)
   const [updateDlg, setUpdateDlg] = useState<null | 'update' | 'notes'>(null);
-  // Güncelleme sonrası ilk açılışta "Yenilikler" karşılaması (notlar pakete gömülü; ağ yok; saklanan: son görülen sürüm)
-  const [whatsNew, setWhatsNew] = useState<null | { from: string; to: string; entries: WhatsNewEntry[] }>(null);
-  useEffect(() => {
-    if (!window.electronAPI || typeof __APP_VERSION__ !== 'string') return; // yalnız masaüstü uygulaması
-    try {
-      const cur = __APP_VERSION__;
-      const prev = readSeen(localStorage);
-      const d = decide(prev, cur);
-      if (d === 'same') return;
-      markSeen(localStorage, cur); // önce işaretle: çökme/yeniden açılışta karşılama tekrarlanmaz
-      if (d === 'show' && prev && getSettings().whatsNewOnUpdate !== false) {
-        void loadNotes(prev, cur, getUiLang()).then((entries) => setWhatsNew({ from: prev, to: cur, entries }));
-      }
-    } catch { /* depo yok: karşılama atlanır */ }
-    // İptal bayrağı yok: StrictMode (geliştirme) efekti iki kez çalıştırır, ikincisi 'same' görüp çıkar; ilk yüklemenin sonucu atılmamalı
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   const { installed: extInstalled } = useExtensions();
   const [localUrl, setLocalUrl] = useState<string | null>(null); // terminalde yakalanan yerel sunucu adresi (önizleme için)
   const autoPreviewed = useRef<Set<string>>(new Set());
@@ -303,7 +285,6 @@ export function App() {
   const extThemeSetting = useSettingValue('extTheme');
   const analyticsEnabled = useSettingValue('analyticsEnabled') === true;
   const updateAutoDownload = useSettingValue('updateAutoDownload') === true;
-  const whatsNewOnUpdate = useSettingValue('whatsNewOnUpdate') !== false;
 
   // Son açılan klasörler (yalnız yerelde, ana süreçte tutulur): tek paylaşılan çağrı (P-21)
   const [recentFolders, setRecentFolders] = useState<{ path: string; name: string }[]>([]);
@@ -1367,17 +1348,6 @@ export function App() {
       )}
       {showRemote && <LazyPanel><RemoteDialog onClose={() => setShowRemote(false)} onOpened={applyWorkspace} /></LazyPanel>}
 
-      {whatsNew && !restoreOffer && !analytics.ask && !updateDlg && (
-        <WhatsNew
-          from={whatsNew.from}
-          to={whatsNew.to}
-          entries={whatsNew.entries}
-          showNext={whatsNewOnUpdate}
-          onToggleShow={(v) => setSetting('whatsNewOnUpdate', v)}
-          onAll={() => { setWhatsNew(null); setUpdateDlg('notes'); }}
-          onClose={() => setWhatsNew(null)}
-        />
-      )}
       {updateDlg && <UpdateDialog initialTab={updateDlg} autoDownload={updateAutoDownload} onClose={() => setUpdateDlg(null)} />}
 
       {layoutOpen && (
@@ -1966,7 +1936,7 @@ export function App() {
           </div>
           <div className="flex items-center h-full min-w-0 overflow-hidden">
             {noticeShown && gitNotice && <span className={`status-item ${gitNotice.ok ? 'text-emerald-300' : 'text-rose-300'} max-w-[40vw] truncate`} title={gitNotice.text}>{gitNotice.text}</span>}
-            <UpdateIndicator onOpen={() => setUpdateDlg('update')} />
+            <ProductHost onAllNotes={() => setUpdateDlg('notes')} /><UpdateIndicator onOpen={() => setUpdateDlg('update')} />
             {activeFile?.isModified && <span className="status-item text-amber-300">{t('stUnsaved')}</span>}
             {gitStatus.isRepo && currentRootPath && (
               <button

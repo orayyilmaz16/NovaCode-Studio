@@ -3,8 +3,8 @@ action: updates
 purpose: Uygulama güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; sürüm notları; yayın hattı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ci-cd, release, i18n, settings, versioning]
 writes: [CHANGELOG, DECISIONS, STATE, ci-cd]
-watches: [electron/app/update.cjs, src/components/UpdateDialog.tsx, src/services/updateService.ts, src/services/useBackgroundUpdates.ts]
-enforcedBy: [scripts/tests/update.test.cjs, scripts/tests/whats-new.test.cjs]
+watches: [electron/app/update.cjs, src/components/UpdateDialog.tsx, src/services/updateService.ts, src/services/useBackgroundUpdates.ts, src/services/whatsNew.ts, src/services/reportIssue.ts, src/components/ProductHost.tsx, src/components/WhatsNew.tsx, src/i18n/uiTextProduct.ts]
+enforcedBy: [scripts/tests/update.test.cjs, scripts/tests/whats-new.test.cjs, scripts/tests/product-support.test.cjs]
 triggers: ["güncelleme", "update", "electron-updater", "latest.yml", "sürüm notları", "yeniden başlat", "release"]
 type: aksiyon
 ---
@@ -57,6 +57,12 @@ Güncellemeden sonraki ilk açılışta `WhatsNew.tsx` penceresi açılır. Mant
 ## Güncelleme kanalı (23.12.2026)
 Ayarlar → Hakkında → **Güncelleme kanalı**: Kararlı (varsayılan) ya da Beta. `updateService.checkForUpdates` ayarı denetim anında okur ve `update:check`'e `beta: true|false` geçirir; ana süreç yalnız `beta === true` iken `autoUpdater.allowPrerelease` açar (sürüm düşürme hiçbir kanalda açılmaz). **Durum (23.12.2026):** beta yayın hattı hazır ama henüz hiç beta yayınlanmadı: `release.mjs --channel beta`, `release-beta.yml` (elle) ve `ci-cd.yml` (pre-release, `beta*.yml`) kuruldu ([[versioning]] "Beta kanalı"); ilk `vX.Y.Z-beta.N` yayınlanana kadar beta seçmek fark yaratmaz. İlk beta yayını kurucu onayı gerektirir. KVKK: yeni veri yok; denetimde yine yalnız IP ve sürüm github.com'a gider. Test: `update.test.cjs`.
 
+## Sorun bildir ve sessiz Yenilikler rozeti (24.12.2026)
+- **Sorun bildir** (Yardım menüsü + palet): `reportIssue.ts` sürüm, işletim sistemi AİLESİ (Windows/macOS/Linux; sürüm/ayrıntı yok) ve kanalı (kararlı/beta/web/dev) `bug_report.yml` şablonunun `version` ve `platform` alanlarına ön doldurma adresi olarak yazar. `ProductHost` önce onay penceresi gösterir (tam olarak neyin yazılacağı, "otomatik gönderilmez", "herkese açık olur, gizli bilgi yazma"); adres yalnız "Taslağı tarayıcıda aç" tıklanınca açılır (`github:openExternal`, ana süreç izinli liste: github.com). Yol, kod, dosya adı, hesap, ham userAgent eklenmez; sürüm alanı yalnız sürüm biçimine uyan metni geçirir.
+- **Yenilikler:** gömülü `release-notes/*.md` (derlemede `import.meta.glob`, `dist` içine girer; `build.files` ek kural istemez) tr/en bölümü arayüz diline göre `WhatsNew` penceresinde, Markdown `Markdown.tsx` ile çizilir (HTML basılmaz: dompurify gerektirmeyen React öğeleri). Pencere ARTIK ZORLA AÇILMAZ: güncellemeden sonraki ilk açılışta `noteLaunch` yalnız `nova.whatsNewPending` (iki sürüm numarası, yerel depo) yazar, durum çubuğunda "Yenilikler" rozeti (+ gizle düğmesi) görünür. Açma yolları: rozet, Yardım → Yenilikler, palet. `whatsNewOnUpdate` kapalıysa rozet çıkmaz. Menü/palet App'e bağlanmaz: `nova:whats-new` / `nova:report-issue` olayları `ProductHost`'a gider.
+- **KVKK:** yeni IPC yok, yeni veri toplanmaz; bildirim GitHub'a ancak kullanıcı kendi hesabıyla gönderirse gider (içerik herkese açık). Rozet için saklanan tek ek veri sürüm numaraları (cihazda).
+- **Elle denenmedi (gerçek Electron izni yoktu):** tarayıcıda taslak adresinin açılması, GitHub formunun `version`/`platform` ön doldurması, rozetin durum çubuğunda görünümü, RTL yerleşim. Test: `product-support.test.cjs` (adres, süzgeç, şablon uyumu, rozet mantığı, kablolama, 8 dil).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -67,6 +73,12 @@ Ayarlar → Hakkında → **Güncelleme kanalı**: Kararlı (varsayılan) ya da 
 - **Denetleyen testler:** `update.test.cjs`, `whats-new.test.cjs`
 - **İzlediği kod:** `electron/app/update.cjs`, `src/components/UpdateDialog.tsx`, `src/services/updateService.ts`, `src/services/useBackgroundUpdates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Açık işler:** [[20261223-161749-beta-yml-kopya-2791|23.12.2026 · beta-yml-kopya]]: beta güncellemesinin gerçek istemcide (kararlı 1.35.0 → Ayarlar'dan beta kanalı) alınması…
+
+- **Denetleyen testler:** `update.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs`
+- **İzlediği kod:** `electron/app/update.cjs`, `src/components/UpdateDialog.tsx`, `src/services/updateService.ts`, `src/services/useBackgroundUpdates.ts`, `src/services/whatsNew.ts`, `src/services/reportIssue.ts`, `src/components/ProductHost.tsx`, `src/components/WhatsNew.tsx`, `src/i18n/uiTextProduct.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[ui-design]] (kod ×2) · [[i18n]] (kod ×1)
+- **Açık işler:** [[20261224-060916-urun-bakim-sorun-bildir-56f7|24.12.2026 · urun-bakim-sorun-bildir]]: gerçek Electron'da elle denenmedi (tarayıcıda taslak açma, GitHub formu ön doldurma, roze… · [[20261223-161749-beta-yml-kopya-2791|23.12.2026 · beta-yml-kopya]]: beta güncellemesinin gerçek istemcide (kararlı 1.35.0 → Ayarlar'dan beta kanalı) alınması…
+- **Son devir notları:** [[20261223-111651-kanal-ve-katilimci-f4fb|23.12.2026 · kanal-ve-katilimci]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-12#06.12.2026 — Sessiz yerinde güncelleme|06.12.2026 — Sessiz yerinde güncelleme]] · [[karar-2026-12#06.12.2026 — Güncelleme sonrası Yenilikler karşılaması|06.12.2026 — Güncelleme sonrası Yenilikler karşılaması]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]]
 - **Son sürümler (tahmini):** [[v1.35.0]] · [[v1.33.0]] · [[v1.31.1]]
 - **Harita:** [[MAP]]

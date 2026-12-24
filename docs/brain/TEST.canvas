@@ -513,7 +513,7 @@
 		{
 			"id": "t-updates",
 			"type": "text",
-			"text": "## updates (2 test)\n\n[[updates]]\n\n`update` · `whats-new`",
+			"text": "## updates (3 test)\n\n[[updates]]\n\n`update` · `whats-new` · `product-support`",
 			"x": 1560,
 			"y": 2424,
 			"width": 440,
