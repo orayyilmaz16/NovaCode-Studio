@@ -12,6 +12,7 @@ import { AgentCommitBar } from './AgentCommitBar';
 import { fmtTime, localUrlOf, sendToAgent } from '../services/agentPaneUtils';
 import type { AiSession, ToolCard } from '../services/aiClient';
 import type { GitCommitInfo, GitFile } from '../types';
+import { onRadioKeyDown, radioTab } from '../services/radioNav';
 
 // Ajan penceresi sağ paneli: Plan, Biten işlemler, Otomasyonlar, Tarayıcı, Terminal.
 // Veri yalnız bu cihazda: sohbetler (localStorage), otomasyonlar (localStorage), terminal (yerel PTY), tarayıcı (yalnız localhost).
@@ -213,12 +214,12 @@ export function AutomationsPane({ hasWorkspace }: { hasWorkspace: boolean }) {
                 <textarea value={form?.prompt ?? ''} maxLength={PROMPT_MAX} rows={4} onChange={(e) => form && setForm({ ...form, prompt: e.target.value })} placeholder={t('agentWinAutoPrompt')} aria-label={t('agentWinAutoPrompt')} className={`${field} py-2 resize-none`} />
                 <span className="pointer-events-none absolute bottom-1.5 end-2 text-[10.5px] tabular-nums text-zinc-600">{form?.prompt.length ?? 0}/{PROMPT_MAX}</span>
               </div>
-              <div role="radiogroup" aria-label={t('agentWinAutomations')} className="flex flex-wrap gap-1.5">
-                {EVERY_LIST.map((e) => {
+              <div role="radiogroup" aria-label={t('agentWinAutomations')} onKeyDown={onRadioKeyDown} className="flex flex-wrap gap-1.5">
+                {EVERY_LIST.map((e, ix) => {
                   const Ic = EVERY_ICON[e];
                   const on = form?.every === e;
                   return (
-                    <button key={e} type="button" role="radio" aria-checked={on} onClick={() => form && setForm({ ...form, every: e })} className="au-chip h-7 flex items-center gap-1.5 px-2.5 rounded-full text-[12px] motion-press"><Ic size={12} />{t(EVERY_KEY[e])}</button>
+                    <button key={e} type="button" role="radio" aria-checked={on} tabIndex={radioTab(ix, EVERY_LIST.findIndex((x) => x === form?.every))} onClick={() => form && setForm({ ...form, every: e })} className="au-chip h-7 flex items-center gap-1.5 px-2.5 rounded-full text-[12px] motion-press"><Ic size={12} />{t(EVERY_KEY[e])}</button>
                   );
                 })}
               </div>

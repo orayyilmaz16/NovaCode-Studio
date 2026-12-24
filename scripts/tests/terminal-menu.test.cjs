@@ -107,7 +107,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(d && miss.length === 0 && Object.keys(d).length === 8, `${k}: 8 dil dolu`, miss.join());
   }
   const used = [...dock.matchAll(/\bt\('(\w+)'\)/g)].map((m) => m[1]);
-  const other = ['uiText', 'uiTextAi', 'uiTextTheme'].map((f) => read('src/i18n/' + f + '.ts')).join(' ');
+  const other = ['uiText', 'uiTextAi', 'uiTextTheme', 'uiTextShellInt'].map((f) => read('src/i18n/' + f + '.ts')).join(' ');
   ok(used.every((k) => dict[k] || other.includes('  ' + k + ': {')), 'AgentTerminal: kullanılan tüm anahtarlar tanımlı', used.filter((k) => !dict[k] && !other.includes('  ' + k + ': {')).join());
 
   {

@@ -5,6 +5,7 @@ import '../i18n/uiTextScm';
 import '../i18n/uiTextTheme';
 import '../i18n/uiTextAgentWin';
 import { aiErrorKey } from '../services/aiCommitButton';
+import { useConfirm } from './ConfirmDialog';
 
 interface Props {
   root: string;
@@ -29,6 +30,7 @@ export function AgentCommitBar({ root, staged, unstaged, ahead, hasRemote, onCha
   const [busy, setBusy] = useState<'' | 'commit' | 'push' | 'ai'>('');
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const aiBusy = useRef(false);
+  const { confirm, dialog } = useConfirm();
 
   const fail = (r: Res) => setNote({ ok: false, text: r.stderr === 'github-required' ? t('agentWinGhConnect') : (r.stderr || t('scmAiFail')).split('\n')[0].slice(0, 160) });
 
@@ -42,7 +44,7 @@ export function AgentCommitBar({ root, staged, unstaged, ahead, hasRemote, onCha
   const commit = async (andPush: boolean) => {
     if (!api || busy || !message.trim()) return;
     if (staged === 0 && unstaged === 0) return;
-    if (staged === 0 && !window.confirm(t('scmCommitAllConfirm').replace('{n}', String(unstaged)))) return;
+    if (staged === 0 && !(await confirm(t('scmCommitAllConfirm').replace('{n}', String(unstaged))))) return;
     setBusy('commit'); setNote(null);
     try {
       const r = (staged > 0 ? await api.gitCommit(root, message) : await api.gitCommitAll(root, message)) as Res;
@@ -65,7 +67,7 @@ export function AgentCommitBar({ root, staged, unstaged, ahead, hasRemote, onCha
     if (!ai?.commitMessage) return;
     if (aiBusy.current) { void ai.commitMessageCancel?.(); return; }
     if (staged === 0 && unstaged === 0) { setNote({ ok: false, text: t('scmAiNoChanges') }); return; }
-    if (message.trim() && !window.confirm(t('scmAiOverwrite'))) return;
+    if (message.trim() && !(await confirm(t('scmAiOverwrite')))) return;
     aiBusy.current = true; setBusy('ai'); setNote(null);
     try {
       const r = await ai.commitMessage(root); // model ana süreçte, yalnız yerel Ollama
@@ -112,6 +114,7 @@ export function AgentCommitBar({ root, staged, unstaged, ahead, hasRemote, onCha
         </button>
       )}
       {note && <p role={note.ok ? 'status' : 'alert'} className={`text-[11.5px] ${note.ok ? 'text-emerald-400' : 'text-rose-300'}`}>{note.text}</p>}
+      {dialog}
     </div>
   );
 }

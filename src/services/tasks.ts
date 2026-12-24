@@ -8,6 +8,7 @@ import { sendTerminalWhenReady } from './terminalBridge';
 import { getTrust, grantTrust } from './trustService';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAi';
+import { askConfirm } from './confirmBridge';
 
 export interface Task {
   label: string;
@@ -126,7 +127,7 @@ export async function runTask(task: Task, root: string, opts: { stay?: boolean }
   const tr = getTrust();
   const trustedHere = tr.trusted && (tr.root === root || tr.root === ''); // web: güven kavramı yok, her zaman güvenilir
   if (!trustedHere) {
-    if (!window.confirm(t('taskTrust').replace('{cmd}', task.command))) return false;
+    if (!(await askConfirm(t('taskTrust').replace('{cmd}', task.command), { danger: true }))) return false;
     await grantTrust(); // onay klasör güveni olarak da kaydedilir (ana süreç kararı saklar)
   }
   await sendTerminalWhenReady({ action: 'cd', dir: task.cwd ? join(root, task.cwd) : root, stay: opts.stay });

@@ -143,7 +143,7 @@
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 220 |
 | `electron/workspace/templates.cjs` | 165 |
-| `electron/workspace/textbuffer.cjs` | 309 |
+| `electron/workspace/textbuffer.cjs` | 312 |
 | `electron/workspace/workspace-settings.cjs` | 91 |
 | `electron/workspace/wsl.cjs` | 26 |
 | `electron/workspace/zip.cjs` | 115 |
@@ -162,31 +162,32 @@
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
-| `src/components/AgentCommitBar.tsx` | 117 |
+| `src/components/AgentCommitBar.tsx` | 120 |
 | `src/components/AgentFileView.tsx` | 341 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentRepoPane.tsx` | 159 |
-| `src/components/AgentSidePanes.tsx` | 420 |
-| `src/components/AgentTerminal.tsx` | 272 |
+| `src/components/AgentSidePanes.tsx` | 421 |
+| `src/components/AgentTerminal.tsx` | 301 |
 | `src/components/AgentWindow.tsx` | 710 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 114 |
 | `src/components/ApprovalLines.tsx` | 50 |
-| `src/components/BranchPicker.tsx` | 199 |
-| `src/components/ChatAppearance.tsx` | 61 |
+| `src/components/BranchPicker.tsx` | 204 |
+| `src/components/ChatAppearance.tsx` | 62 |
 | `src/components/ChatFind.tsx` | 110 |
 | `src/components/ChatSessions.tsx` | 350 |
 | `src/components/ChipSlider.tsx` | 58 |
-| `src/components/CollabPeerList.tsx` | 91 |
+| `src/components/CollabPeerList.tsx` | 92 |
 | `src/components/CommandPalette.tsx` | 202 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CommitTemplateButton.tsx` | 55 |
 | `src/components/CompletionIcon.tsx` | 14 |
-| `src/components/CompletionMenu.tsx` | 201 |
+| `src/components/CompletionMenu.tsx` | 203 |
 | `src/components/ComposerPicker.tsx` | 107 |
 | `src/components/ConfirmDialog.tsx` | 49 |
+| `src/components/ConfirmHost.tsx` | 12 |
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
@@ -202,7 +203,7 @@
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 68 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1336 |
+| `src/components/FileTree.tsx` | 1337 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/FolderCommands.tsx` | 62 |
 | `src/components/GettingStarted.tsx` | 63 |
@@ -213,7 +214,7 @@
 | `src/components/GithubAccount.tsx` | 162 |
 | `src/components/GithubProfile.tsx` | 23 |
 | `src/components/GithubProfileWindow.tsx` | 94 |
-| `src/components/HelpLayer.tsx` | 42 |
+| `src/components/HelpLayer.tsx` | 44 |
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/ImageView.tsx` | 141 |
 | `src/components/JsonTreeView.tsx` | 128 |
@@ -240,7 +241,7 @@
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 59 |
 | `src/components/ModelMenu.tsx` | 85 |
-| `src/components/NewProjectDialog.tsx` | 91 |
+| `src/components/NewProjectDialog.tsx` | 92 |
 | `src/components/NotebookView.tsx` | 198 |
 | `src/components/OllamaManager.tsx` | 96 |
 | `src/components/OutputPanel.tsx` | 121 |
@@ -259,8 +260,8 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 76 |
-| `src/components/SearchPanel.tsx` | 727 |
-| `src/components/SettingsPage.tsx` | 1157 |
+| `src/components/SearchPanel.tsx` | 728 |
+| `src/components/SettingsPage.tsx` | 1163 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -272,7 +273,7 @@
 | `src/components/TabContextMenu.tsx` | 57 |
 | `src/components/TabSetsDialog.tsx` | 119 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 939 |
+| `src/components/Terminal.tsx` | 938 |
 | `src/components/TerminalAskDialog.tsx` | 73 |
 | `src/components/TerminalDividers.tsx` | 99 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
@@ -327,6 +328,7 @@
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
 | `src/services/composerPicker.ts` | 144 |
+| `src/services/confirmBridge.ts` | 17 |
 | `src/services/connectorCatalog.ts` | 72 |
 | `src/services/connectorConfig.ts` | 72 |
 | `src/services/csvGrid.ts` | 96 |
@@ -347,7 +349,7 @@
 | `src/services/explorerSmart.ts` | 257 |
 | `src/services/extSandboxHost.ts` | 263 |
 | `src/services/extSandboxPolicy.ts` | 246 |
-| `src/services/extSandboxRuntime.ts` | 197 |
+| `src/services/extSandboxRuntime.ts` | 196 |
 | `src/services/extSandboxStore.ts` | 22 |
 | `src/services/extensionsService.ts` | 222 |
 | `src/services/fileHistoryBridge.ts` | 35 |
@@ -406,6 +408,7 @@
 | `src/services/promptLibrary.ts` | 188 |
 | `src/services/ptyBus.ts` | 37 |
 | `src/services/quickOpenQuery.ts` | 20 |
+| `src/services/radioNav.ts` | 37 |
 | `src/services/recentChanged.ts` | 46 |
 | `src/services/recentCommands.ts` | 34 |
 | `src/services/recentFiles.ts` | 34 |
@@ -428,7 +431,7 @@
 | `src/services/sshReconnect.ts` | 35 |
 | `src/services/tabMenu.ts` | 27 |
 | `src/services/tabSets.ts` | 130 |
-| `src/services/tasks.ts` | 135 |
+| `src/services/tasks.ts` | 136 |
 | `src/services/terminalAsk.ts` | 63 |
 | `src/services/terminalBlockOps.ts` | 36 |
 | `src/services/terminalBridge.ts` | 54 |
@@ -443,7 +446,7 @@
 | `src/services/terminalSearch.ts` | 125 |
 | `src/services/terminalText.ts` | 164 |
 | `src/services/testParse.ts` | 154 |
-| `src/services/testRunStore.ts` | 106 |
+| `src/services/testRunStore.ts` | 107 |
 | `src/services/textTransforms.ts` | 69 |
 | `src/services/themeIo.ts` | 82 |
 | `src/services/timeAgo.ts` | 23 |
@@ -456,12 +459,12 @@
 | `src/services/useCollabToken.ts` | 67 |
 | `src/services/useConsoleLogs.ts` | 43 |
 | `src/services/useCustomizations.ts` | 59 |
-| `src/services/useDevContainer.ts` | 78 |
+| `src/services/useDevContainer.ts` | 79 |
 | `src/services/useDictation.ts` | 68 |
 | `src/services/useEvent.ts` | 13 |
 | `src/services/useExtSandbox.ts` | 29 |
 | `src/services/useFileMoves.ts` | 53 |
-| `src/services/useFileOperations.ts` | 320 |
+| `src/services/useFileOperations.ts` | 321 |
 | `src/services/useFocusTrap.ts` | 76 |
 | `src/services/useGitHistoryPages.ts` | 73 |
 | `src/services/useGitRefresh.ts` | 44 |
@@ -489,7 +492,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 1003 |
+| `src/i18n/uiText.ts` | 1002 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 807 |
@@ -508,7 +511,7 @@
 | `src/i18n/uiTextEdNav.ts` | 104 |
 | `src/i18n/uiTextEditor.ts` | 103 |
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
-| `src/i18n/uiTextExtSandbox.ts` | 111 |
+| `src/i18n/uiTextExtSandbox.ts` | 121 |
 | `src/i18n/uiTextGitExtras.ts` | 132 |
 | `src/i18n/uiTextGitLines.ts` | 27 |
 | `src/i18n/uiTextGitLocal.ts` | 81 |
@@ -518,7 +521,6 @@
 | `src/i18n/uiTextMcpDetail.ts` | 100 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
 | `src/i18n/uiTextNotebook.ts` | 92 |
-| `src/i18n/uiTextOpenItems.ts` | 42 |
 | `src/i18n/uiTextPrivacy.ts` | 65 |
 | `src/i18n/uiTextProduct.ts` | 62 |
 | `src/i18n/uiTextRemote.ts` | 180 |
@@ -527,7 +529,7 @@
 | `src/i18n/uiTextScm.ts` | 603 |
 | `src/i18n/uiTextShellInt.ts` | 100 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
-| `src/i18n/uiTextTerm.ts` | 84 |
+| `src/i18n/uiTextTerm.ts` | 93 |
 | `src/i18n/uiTextTheme.ts` | 1478 |
 | `src/i18n/uiTextViewTools.ts` | 116 |
 | `src/i18n/uiTextViewers.ts` | 191 |
@@ -536,7 +538,7 @@
 ### Betikler
 | Dosya | Satır |
 |---|---|
-| `scripts/a11y-audit.cjs` | 246 |
+| `scripts/a11y-audit.cjs` | 302 |
 | `scripts/a11y-scan.cjs` | 121 |
 | `scripts/analytics-report.mjs` | 53 |
 | `scripts/audit-scan.mjs` | 295 |
@@ -561,7 +563,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 1698 |
+| `scripts/e2e-live.cjs` | 1826 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/fake-ssh-server.cjs` | 158 |
@@ -606,7 +608,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
-| `scripts/tests/a11y-audit.test.cjs` | 79 |
+| `scripts/tests/a11y-audit.test.cjs` | 88 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
@@ -621,7 +623,7 @@
 | `scripts/tests/ai-persona.test.cjs` | 27 |
 | `scripts/tests/ai-search.test.cjs` | 125 |
 | `scripts/tests/ai-security.test.cjs` | 84 |
-| `scripts/tests/ai-tools.test.cjs` | 73 |
+| `scripts/tests/ai-tools.test.cjs` | 84 |
 | `scripts/tests/analytics.test.cjs` | 143 |
 | `scripts/tests/app-helpers.test.cjs` | 36 |
 | `scripts/tests/app-size.test.cjs` | 21 |
@@ -647,7 +649,7 @@
 | `scripts/tests/completion-schedule.test.cjs` | 53 |
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/composer-picker.test.cjs` | 38 |
-| `scripts/tests/confirm-dialog.test.cjs` | 49 |
+| `scripts/tests/confirm-dialog.test.cjs` | 70 |
 | `scripts/tests/connectors.test.cjs` | 89 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |
@@ -747,6 +749,7 @@
 | `scripts/tests/prompt-library.test.cjs` | 106 |
 | `scripts/tests/pty.test.cjs` | 131 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
+| `scripts/tests/radio-nav.test.cjs` | 57 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
 | `scripts/tests/recent-files.test.cjs` | 37 |
 | `scripts/tests/recent-forget.test.cjs` | 64 |
@@ -800,11 +803,11 @@
 | `scripts/tests/terminal-blocks.test.cjs` | 289 |
 | `scripts/tests/terminal-layout.test.cjs` | 114 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
-| `scripts/tests/terminal-osc.test.cjs` | 356 |
-| `scripts/tests/terminal-wrap-split.test.cjs` | 59 |
+| `scripts/tests/terminal-osc.test.cjs` | 361 |
+| `scripts/tests/terminal-wrap-split.test.cjs` | 61 |
 | `scripts/tests/testparse.test.cjs` | 73 |
 | `scripts/tests/testrun.test.cjs` | 132 |
-| `scripts/tests/textbuffer.test.cjs` | 135 |
+| `scripts/tests/textbuffer.test.cjs` | 154 |
 | `scripts/tests/theme-io.test.cjs` | 92 |
 | `scripts/tests/theme-slots.test.cjs` | 73 |
 | `scripts/tests/todo-search.test.cjs` | 22 |
@@ -875,7 +878,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1653 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1654 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 146 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
@@ -1174,6 +1177,7 @@
 | [[ui-bars]] | `docs/brain/details/ui-bars.md` | Menü çubuğu, başlık çubuğu, üst çubuk bölgeleri, sekme çubuğu ve etkinlik çubuğu tasarım ayrıntıları |
 | [[ui-design-gecmis]] | `docs/brain/details/ui-design-gecmis.md` | Arayüz tasarımı geçmiş bölümleri (eski tarihli kararlar) |
 | [[ui-git-panel]] | `docs/brain/details/ui-git-panel.md` | Git paneli, commit satırı, git grafı, fark renkleri ve durum çubuğu menülerinin tasarım ayrıntıları |
+| [[ui-onay-roving-kontrast]] | `docs/brain/details/ui-onay-roving-kontrast.md` | Ortak onay köprüsü (window.confirm kalmadı), role=radio roving tabindex, kontrast turu ve açık tema AA düzeltmesi |
 | [[ui-responsive]] | `docs/brain/details/ui-responsive.md` | Telefon, tablet ve masaüstü kırılımları, duyarlı kenar çubuğu ve duyarlılık kuralları |
 | [[updates-gecmis]] | `docs/brain/details/updates-gecmis.md` | Güncelleme: denetim düzeltmeleri ve bağımlılık otopilotu ayrıntıları |
 | [[versioning-bulut-etiket]] | `docs/brain/details/versioning-bulut-etiket.md` | Bulutta sürüm hazırlığı, etiket tamamlama, token ve PR şablonu ayrıntıları |

@@ -52,6 +52,7 @@ import { pruneToChanged } from '../services/changedFilter';
 import { matchesExt, parseTreeFilter } from '../services/treeFilter';
 import '../i18n/uiTextEdExplorer'; // tür süzgeci ve değişen dosyalar metinleri
 import '../i18n/uiTextEdNav'; // süzgeç ipucu (-ext:, is:folder)
+import { askConfirm } from '../services/confirmBridge';
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
@@ -590,10 +591,10 @@ export const FileTree: React.FC<FileTreeProps> = ({
     setRenamingId(null);
   };
 
-  const askDelete = (items: FileItem[]) => {
+  const askDelete = async (items: FileItem[]) => {
     if (items.length === 0) return;
     const msg = items.length > 1 ? t('expDeleteManyConfirm').replace('{n}', String(items.length)) : t('expDeleteConfirm').replace('{name}', items[0].name);
-    if (!window.confirm(msg)) return;
+    if (!(await askConfirm(msg, { danger: true }))) return;
     for (const it of items) onDelete(it.id);
     setPicked(new Set());
   };
@@ -1148,7 +1149,7 @@ ${t('expIgnoredTip')}` : item.path}
                       >
                         {fileIcon(f.name, iconStyle)}
                         <span className="shrink-0">{f.name}</span>
-                        {f.path && relPath(dirOf(f.path)) && <span className="truncate text-[11px] text-zinc-500">{relPath(dirOf(f.path))}</span>}
+                        {f.path && relPath(dirOf(f.path)) && <span className={`truncate text-[11px] ${on ? 'text-zinc-300' : 'text-zinc-500'}`}>{relPath(dirOf(f.path))}</span>}
                         <span className="flex-1" />
                         {f.isModified && <span className="size-1.5 rounded-full bg-zinc-300 shrink-0 group-hover/oe:hidden" />}
                         <button

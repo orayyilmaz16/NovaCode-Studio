@@ -32,6 +32,7 @@ import '../i18n/uiTextMcp'; // MCP sunucu ayarları metinleri
 import '../i18n/uiTextDev'; // hata ayıklama/terminal ayar metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextShellInt'; // terminal kabuk entegrasyonu ayar metinleri
 import { useSettingValue, useSettingsActions, useSettingsGetter, useSettingsSlice } from '../services/SettingsContext';
+import { onRadioKeyDown, radioTab } from '../services/radioNav';
 import '../i18n/uiTextAiChat'; // tema dışa/içe aktarma, ayar farkı ve sohbet metinleri
 import '../i18n/uiTextPrivacy'; // veri akışı özeti metinleri (gecikmeli sözlük)
 import '../i18n/uiTextExtSandbox'; // yerel eklenti çalışma ortamı ayarı (varsayılan kapalı)
@@ -189,10 +190,12 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
           className={`${field} w-[280px] max-w-full font-mono`}
         />
       );
-    case 'palette':
+    case 'palette': {
+      const shown = def.options?.filter((o) => !isCustomSlot(o.value) || getPalette(String(o.value))) ?? []; // özel tema yuvaları yalnız dolu ise listelenir
+      const sel = shown.findIndex((o) => String(o.value) === String(value));
       return (
-        <div className="grid grid-cols-2 @lg:grid-cols-3 gap-2 w-full @2xl:w-[444px]" role="radiogroup" aria-label={label}>
-          {def.options?.filter((o) => !isCustomSlot(o.value) || getPalette(String(o.value))).map((o) => { // özel tema yuvaları yalnız dolu ise listelenir
+        <div className="grid grid-cols-2 @lg:grid-cols-3 gap-2 w-full @2xl:w-[444px]" role="radiogroup" aria-label={label} onKeyDown={onRadioKeyDown}>
+          {shown.map((o, ix) => {
             const id = String(o.value);
             const oLabel = isCustomSlot(id) ? (getCustomName(id) || `${t('pal_custom')}${id === 'custom' ? '' : ` ${id.slice(6)}`}`) : optLabel(o);
             const p = getPalette(id);
@@ -203,6 +206,7 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
                 key={id}
                 role="radio"
                 aria-checked={on}
+                tabIndex={radioTab(ix, sel)}
                 onClick={() => onChange(o.value)}
                 title={oLabel}
                 className={`motion-press group text-start rounded-[var(--r-md)] border p-1.5 cursor-pointer ${on ? 'border-indigo-500' : 'border-nv-border hover:border-zinc-600'}`}
@@ -232,16 +236,18 @@ const Control: React.FC<{ def: SettingDef; value: SettingValue; onChange: (v: Se
           })}
         </div>
       );
+    }
     case 'accent':
       return (
-        <div className="flex items-center gap-2" role="radiogroup" aria-label={label}>
-          {def.options?.map((o) => {
+        <div className="flex items-center gap-2" role="radiogroup" aria-label={label} onKeyDown={onRadioKeyDown}>
+          {def.options?.map((o, ix) => {
             const on = String(o.value) === String(value);
             return (
               <button
                 key={String(o.value)}
                 role="radio"
                 aria-checked={on}
+                tabIndex={radioTab(ix, def.options?.findIndex((x) => String(x.value) === String(value)) ?? -1)}
                 aria-label={optLabel(o)}
                 title={optLabel(o)}
                 onClick={() => onChange(o.value)}
@@ -288,7 +294,7 @@ const Row: React.FC<{ def: SettingDef; tag?: string; toks?: string[] }> = ({ def
           <span><Hl text={label} toks={toks} /></span>
           {tag && <span className="text-[10px] px-1.5 rounded bg-zinc-800 text-zinc-400">{tag}</span>}
           {modified && (
-            <button onClick={() => reset(def.id)} title={t('setResetOne')} aria-label={t('setResetOne')} className="icon-btn w-5! h-5!">
+            <button onClick={() => reset(def.id)} title={t('setResetOne')} aria-label={`${t('setResetOne')}: ${label}`} className="icon-btn w-5! h-5!">
               <RotateCcw size={11} />
             </button>
           )}
@@ -1019,7 +1025,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
         </div>
         <button type="button" onClick={() => setModOnly((v) => !v)} aria-pressed={modOnly} title={t('sxModifiedTip')} data-on={modOnly ? '' : undefined}
           className="settings-chip shrink-0 h-7 px-2.5 rounded-full border border-nv-border text-[11.5px] text-zinc-400 whitespace-nowrap">
-          {t('sxModified')} <span className="tabular-nums opacity-70">{modSet.size}</span>
+          {t('sxModified')} <span className="tabular-nums">{modSet.size}</span>
         </button>
         <span className="hidden lg:block text-[12px] text-zinc-500 ms-auto">{t('setAutoSaved')}</span>
         <button onClick={onClose} title={`${t('setClose')} (Esc)`} aria-label={t('setClose')} className="icon-btn ms-auto lg:ms-0 shrink-0">
@@ -1059,11 +1065,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
               <div className="settings-pane">
                 <div className="mb-4 flex flex-wrap items-center gap-1.5" role="tablist" aria-label={t('setSearch')}>
                   <button type="button" role="tab" aria-selected={!resCat} onClick={() => setResCat(null)} className="settings-chip h-6 px-2.5 rounded-full border border-nv-border text-[11.5px] text-zinc-400" data-on={!resCat ? '' : undefined}>
-                    {t('setAll')} <span className="tabular-nums opacity-70">{hits?.length ?? 0}</span>
+                    {t('setAll')} <span className="tabular-nums">{hits?.length ?? 0}</span>
                   </button>
                   {CATEGORIES.filter((c) => hitCats[c.id]).map((c) => (
                     <button key={c.id} type="button" role="tab" aria-selected={resCat === c.id} onClick={() => setResCat(resCat === c.id ? null : c.id)} className="settings-chip h-6 px-2.5 rounded-full border border-nv-border text-[11.5px] text-zinc-400" data-on={resCat === c.id ? '' : undefined}>
-                      {tk(c.labelKey)} <span className="tabular-nums opacity-70">{hitCats[c.id]}</span>
+                      {tk(c.labelKey)} <span className="tabular-nums">{hitCats[c.id]}</span>
                     </button>
                   ))}
                 </div>
@@ -1091,7 +1097,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                       <section key={c.id} className="settings-group mb-6" style={{ ['--i' as string]: Math.min(ci, 6) } as React.CSSProperties}>
                         <h2 className="mb-1.5 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">
                           {tk(c.labelKey)}
-                          <span className="text-[10.5px] font-normal normal-case tracking-normal text-zinc-600">{list.length}</span>
+                          <span className="text-[10.5px] font-normal normal-case tracking-normal text-zinc-500">{list.length}</span>
                         </h2>
                         <div className="rounded-lg border border-nv-border bg-nv-side/40 px-4">
                           {list.map((d) => (
@@ -1121,7 +1127,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                     {blk.g && (
                       <h3 className="mb-1.5 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-indigo-300/80">
                         {tk(blk.g)}
-                        <span className="text-[10.5px] font-normal normal-case tracking-normal text-zinc-600">{blk.shown}</span>
+                        <span className="text-[10.5px] font-normal normal-case tracking-normal text-zinc-500">{blk.shown}</span>
                       </h3>
                     )}
                     <div className="rounded-lg border border-nv-border bg-nv-side/40 px-4">

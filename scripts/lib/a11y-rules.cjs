@@ -113,7 +113,7 @@ function rtlIssues(m, lang) {
 }
 
 /** Şiddet: hata (çıkış kodunu bozar) ya da uyarı (rapora girer). */
-const WARN_RULES = new Set(['odak-geri-sicrama', 'kontrast-dusuk', 'ekran-disi-oge']);
+const WARN_RULES = new Set(['odak-geri-sicrama', 'kontrast-dusuk', 'ekran-disi-oge', 'dialog-ayni-adli-dugme']);
 const severityOf = (rule) => (WARN_RULES.has(rule) ? 'uyari' : 'hata');
 
 /** Ekran raporlarını (dil → ekran → bulgu listesi) özetler: kural ve şiddete göre sayım. */
@@ -139,4 +139,16 @@ function parseLangs(arg) {
   return [...new Set(list)];
 }
 
-module.exports = { parseColor, blend, relLuminance, contrastRatio, isLargeText, contrastVerdict, focusOrderIssues, rtlIssues, severityOf, summarize, exitCodeFor, parseLangs, LANGS };
+/** Tema listesi bağımsız değişkeni ("dark,light" ya da "all"; varsayılan ikisi de). */
+const THEMES = ['dark', 'light'];
+function parseThemes(arg) {
+  if (!arg || arg === 'all') return [...THEMES];
+  const list = String(arg).split(',').map((x) => x.trim()).filter(Boolean);
+  const bad = list.filter((x) => !THEMES.includes(x));
+  if (bad.length || !list.length) throw new Error(`bilinmeyen tema: ${bad.join(',') || '(boş)'}`);
+  return [...new Set(list)];
+}
+/** Rapor anahtarı: koyu tema yalnız dil (geriye dönük), açık tema "dil/light". */
+const reportKey = (lang, theme) => (theme === 'light' ? `${lang}/light` : lang);
+
+module.exports = { THEMES, parseThemes, reportKey, parseColor, blend, relLuminance, contrastRatio, isLargeText, contrastVerdict, focusOrderIssues, rtlIssues, severityOf, summarize, exitCodeFor, parseLangs, LANGS };

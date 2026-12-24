@@ -209,9 +209,9 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
         </>
       );
     }
-    if (!s) return <button type="button" onClick={() => void connect(c.key, c.url, c.token)} className={`${base} bg-indigo-500/25 text-indigo-100 hover:bg-indigo-500/35`}><Plug size={12} />{t('cnConnect')}</button>;
-    if (needsLogin(s, c.token)) return <button type="button" onClick={() => void signIn(s)} className={`${base} bg-indigo-500/25 text-indigo-100 hover:bg-indigo-500/35`}>{t('cnSignIn')}</button>;
-    if (s.state === 'error' || s.state === 'stopped') return <button type="button" onClick={() => void retry(s)} className={`${base} bg-white/[0.08] text-zinc-200 hover:bg-white/[0.14]`}><RotateCw size={12} />{t('cnRetry')}</button>;
+    if (!s) return <button type="button" onClick={() => void connect(c.key, c.url, c.token)} aria-label={`${t('cnConnect')}: ${c.name}`} className={`${base} bg-indigo-500/25 text-indigo-100 hover:bg-indigo-500/35`}><Plug size={12} />{t('cnConnect')}</button>;
+    if (needsLogin(s, c.token)) return <button type="button" onClick={() => void signIn(s)} aria-label={`${t('cnSignIn')}: ${c.name}`} className={`${base} bg-indigo-500/25 text-indigo-100 hover:bg-indigo-500/35`}>{t('cnSignIn')}</button>;
+    if (s.state === 'error' || s.state === 'stopped') return <button type="button" onClick={() => void retry(s)} aria-label={`${t('cnRetry')}: ${c.name}`} className={`${base} bg-white/[0.08] text-zinc-200 hover:bg-white/[0.14]`}><RotateCw size={12} />{t('cnRetry')}</button>;
     return <span className="inline-flex items-center gap-1 text-[12px] text-emerald-300"><Check size={13} />{t('cnConnected')}</span>;
   };
   const unplug = (c: Card) => c.server && !busy[c.key] ? <button type="button" aria-expanded={unArm === c.key} onClick={() => setUnArm((a) => (a === c.key ? null : c.key))} title={t('cnDisconnect')} aria-label={t('cnDisconnect')} className="size-8 shrink-0 flex items-center justify-center rounded-md text-zinc-500 hover:bg-white/10 hover:text-rose-300 motion-press"><Unplug size={14} /></button> : null;
@@ -241,11 +241,11 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
           </div>
           <nav aria-label={t('cnCats')} className="min-h-0 flex-1 overflow-y-auto space-y-0.5">
             {tab === 'conn' ? sideCats.map((c) => (
-              <button key={c.k} type="button" data-active={cat === c.k} onClick={() => { setCat(c.k); setSel(null); }} className={side}><span className="flex-1 truncate">{c.label}</span>{c.n ? <span className="tabular-nums opacity-60 text-[11px]">{c.n}</span> : null}</button>
+              <button key={c.k} type="button" data-active={cat === c.k} onClick={() => { setCat(c.k); setSel(null); }} className={side}><span className="flex-1 truncate">{c.label}</span>{c.n ? <span className="tabular-nums text-[11px]">{c.n}</span> : null}</button>
             )) : (
               <>
-                <button type="button" data-active={pcat === 'all'} onClick={() => setPcat('all')} className={side}><span className="flex-1 truncate">{t('cnCatAll')}</span>{list && <span className="tabular-nums opacity-60 text-[11px]">{list.length}</span>}</button>
-                {pcats.map(([k, n]) => <button key={k} type="button" data-active={pcat === k} onClick={() => setPcat(k)} className={side}><span className="flex-1 truncate">{pcLabel(k)}</span><span className="tabular-nums opacity-60 text-[11px]">{n}</span></button>)}
+                <button type="button" data-active={pcat === 'all'} onClick={() => setPcat('all')} className={side}><span className="flex-1 truncate">{t('cnCatAll')}</span>{list && <span className="tabular-nums text-[11px]">{list.length}</span>}</button>
+                {pcats.map(([k, n]) => <button key={k} type="button" data-active={pcat === k} onClick={() => setPcat(k)} className={side}><span className="flex-1 truncate">{pcLabel(k)}</span><span className="tabular-nums text-[11px]">{n}</span></button>)}
               </>
             )}
           </nav>
@@ -322,7 +322,7 @@ export default function ConnectorsWindow({ onClose }: { onClose: () => void }) {
                         <Logo name={c.name} brand={c.brand} />
                         <span className="min-w-0 flex-1"><span className="flex min-w-0 items-center gap-2"><span className="truncate text-[13.5px] font-medium text-zinc-100" dir="ltr">{c.name}</span>
                           {isLinked(c.server, c.token) && c.server && <span className="shrink-0 text-[11px] tabular-nums text-zinc-500">{t('agentWinTools').replace('{n}', String(c.server.tools.length))}</span>}</span>
-                          <span className="block text-[11px] text-zinc-500">{t(CAT_KEY[c.cat])}</span></span>
+                          <span className="block text-[11px] text-zinc-400">{t(CAT_KEY[c.cat])}</span></span>
                       </button>
                       <p className="min-h-[3.6em] break-words text-[12px] leading-snug text-zinc-400 line-clamp-3" dir={c.cat === 'custom' ? 'ltr' : undefined}>{c.desc}</p>
                       {cardErr(c)}

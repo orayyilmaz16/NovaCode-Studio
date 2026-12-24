@@ -48,10 +48,12 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
     ok(/await syncExtSandbox\(o\)/.test(rt) && /oiExtChanged/.test(rt), 'değişimde her şey durdurulup yeniden taranır, kullanıcıya bildirilir');
 
     // Sözlük: 8 dil dolu
-    const D = await vite.ssrLoadModule('/src/i18n/uiTextOpenItems.ts');
+    const D = await vite.ssrLoadModule('/src/i18n/uiTextExtSandbox.ts');
+    const T = await vite.ssrLoadModule('/src/i18n/uiTextTerm.ts');
     const langs = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
-    ok(Object.values(D.OI_TEXT).every((e) => langs.every((l) => typeof e[l] === 'string' && e[l].trim())), 'uiTextOpenItems: tüm metinler 8 dilde dolu');
-    ok(langs.every((l) => D.OI_TEXT.oiExtChanged[l].includes('{name}')), 'oiExtChanged her dilde {name} yer tutucusunu taşır');
+    ok(Object.values(D.EXTSB_TEXT).every((e) => langs.every((l) => typeof e[l] === 'string' && e[l].trim())), 'uiTextExtSandbox: tüm metinler 8 dilde dolu');
+    ok(['oiUnsplit', 'oiSplitOff', 'oiSplitMax'].every((k) => langs.every((l) => typeof T.TERM_TEXT[k]?.[l] === 'string' && T.TERM_TEXT[k][l].trim())), 'uiTextTerm: bölme metinleri 8 dilde dolu');
+    ok(langs.every((l) => D.EXTSB_TEXT.oiExtChanged[l].includes('{name}')), 'oiExtChanged her dilde {name} yer tutucusunu taşır');
   } finally {
     await vite.close();
   }

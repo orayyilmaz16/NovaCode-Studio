@@ -4,10 +4,13 @@
 // (2) role=dialog: aria-modal, ad, odak tuzağı (Tab/Shift+Tab dışarı kaçmaz), Esc ile kapanma,
 // (3) odak sırası (Tab gezintisi: görünmeyen hedef, takılma, geri sıçrama),
 // (4) metin kontrastı (WCAG AA 4.5:1 / büyük 3:1; renkler değişkenlerden çözülmüş computed style'dan, saf hesap scripts/lib/a11y-rules.cjs),
-// (5) RTL (ar): yön, yatay taşma, ekran dışı öğe, ters yerleşim
+// (5) RTL (ar): yön, yatay taşma, ekran dışı öğe, ters yerleşim,
+// (6) role=radio grupları: tek Tab durağı (roving tabindex), penceredeki aynı adlı düğmeler (ör. iki "Vazgeç")
+// Ekranlar: karşılama, editör, Git, Eklentiler, MCP, terminal, ayarlar, komut paleti, sekme grupları, kısayollar, yeni proje, SSH/uzak bağlantı, Bağlantılar, AI paneli;
+// her biri koyu VE açık temada (`--themes dark,light`, varsayılan ikisi).
 // kurallarını denetler. Yeni bağımlılık yok (ws + electron zaten var); yalnız 127.0.0.1; geçici profil/klasörler iş bitince silinir.
 // Çıktı: konsol özeti + <çıktı>/a11y-audit.json. Hata varsa çıkış 1 (--warn-only 0; --strict uyarıyı da hata sayar).
-// Çalıştırma: npm run build && npm run a11y:audit [-- --langs tr,ar] [--out dizin] [--warn-only] [--strict]   (A11Y_PORT: dist sunucusu portu, varsayılan 5461)
+// Çalıştırma: npm run build && npm run a11y:audit [-- --langs tr,ar] [--themes dark,light] [--out dizin] [--warn-only] [--strict]   (A11Y_PORT: dist sunucusu portu, varsayılan 5461)
 // Kural: docs/brain/actions/qa-automation.md
 const { spawn, execFileSync } = require('child_process');
 const fs = require('fs');
@@ -24,10 +27,19 @@ const argv = process.argv.slice(2);
 const flag = (n) => argv.includes(n);
 const opt = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
 const LANGS = R.parseLangs(opt('--langs'));
+const THEMES = R.parseThemes(opt('--themes'));
 const outDir = path.resolve(opt('--out') || fs.mkdtempSync(path.join(os.tmpdir(), 'nova-a11y-audit-')));
 fs.mkdirSync(outDir, { recursive: true });
 /** Rapora giren ekran metinlerinden dosya yolları ve kullanıcı klasörleri çıkarılır (gizlilik: gerçek kullanıcı adı/yol yazılmaz). */
 const redact = (x) => String(x).replace(/[A-Za-z]:[\\/][^\s"'<>]*/g, '<yol>').replace(/\/(?:Users|home)\/[^\s"'<>/]+[^\s"'<>]*/g, '<yol>');
+/** src/i18n/<dosya>.ts içinden bir anahtarın verilen dildeki metni (düz sabit dizge; sözlük kalıbı: anahtar: { tr: "...", en: "..." }). */
+const dictText = (file, k, lang) => {
+  const src = fs.readFileSync(path.join(ROOT, 'src', 'i18n', file + '.ts'), 'utf8');
+  const i = src.indexOf(k + ': {'); if (i < 0) throw new Error(`${file}: ${k} yok`);
+  const blk = src.slice(i, src.indexOf('\n  },', i));
+  const m = new RegExp('\\b' + lang + ': "((?:[^"\\\\]|\\\\.)*)"').exec(blk); if (!m) throw new Error(`${file}.${k}.${lang} yok`);
+  return JSON.parse('"' + m[1] + '"');
+};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const lit = (v) => JSON.stringify(v).replace(/[<>/\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.wasm': 'application/wasm' };
@@ -85,6 +97,23 @@ const PAGE = (expected) => `((expected) => {
     if (e.getAttribute('aria-modal') !== 'true') add('dialog-aria-modal-yok', e);
   }
   for (const e of document.querySelectorAll('[tabindex]')) { if (Number(e.getAttribute('tabindex')) > 0) add('pozitif-tabindex', e); }
+  // role=radio grubu tek Tab durağı olmalı (roving tabindex): birden çok düğme tabindex!=-1 ise her biri ayrı durak olur
+  for (const g of document.querySelectorAll('[role=radiogroup]')) {
+    if (!vis(g) || g.closest('[aria-hidden=true]')) continue;
+    const rs = [...g.querySelectorAll('[role=radio]')].filter((r) => !r.disabled && vis(r));
+    if (rs.length > 1 && rs.filter((r) => r.tabIndex >= 0).length > 1) add('radio-coklu-tab-duragi', g);
+  }
+  // Pencerede aynı erişilebilir adlı birden çok düğme (ör. başlıktaki X ve alttaki düğme ikisi de "Vazgeç"): ayırt edilemez
+  for (const d of document.querySelectorAll('[role=dialog], [role=alertdialog]')) {
+    if (!vis(d)) continue;
+    const names = new Map();
+    for (const b of d.querySelectorAll('button, [role=button]')) {
+      if (!vis(b) || b.disabled || b.closest('[aria-hidden=true], [role=listbox], [role=menu], [role=tablist], [role=radiogroup], ul, ol, table, [role=grid], [role=tree]')) continue;
+      const n = ((b.getAttribute('aria-label') || txt(b) || b.getAttribute('title') || '') + '').trim().toLowerCase();
+      if (n) names.set(n, (names.get(n) || 0) + 1);
+    }
+    for (const [n, c] of names) if (c > 1) issues.push({ rule: 'dialog-ayni-adli-dugme', html: '"' + n + '" x' + c });
+  }
   const ids = new Map(); for (const e of document.querySelectorAll('[id]')) ids.set(e.id, (ids.get(e.id) || 0) + 1);
   for (const [id, n] of ids) if (n > 1) issues.push({ rule: 'yinelenen-id', html: '#' + id + ' x' + n });
   const root = document.documentElement;
@@ -145,6 +174,7 @@ const PAGE = (expected) => `((expected) => {
   fs.writeFileSync(path.join(profile, 'recent-folders.json'), JSON.stringify([ws0]));
   fs.writeFileSync(path.join(ws0, 'a.js'), 'console.log(1)\n');
   fs.writeFileSync(path.join(ws0, 'b.md'), '# Başlık\n');
+  try { execFileSync('git', ['init', '-q'], { cwd: ws0, stdio: 'ignore' }); } catch { /* git yok: Git ekranı boş depo uyarısı gösterir */ }
   const cdpPort = 9400 + Math.floor(Math.random() * 300);
   const child = spawn(require('electron'), [ROOT, `--user-data-dir=${profile}`, `--remote-debugging-port=${cdpPort}`, '--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding'], { stdio: 'ignore', env: { ...process.env, NOVA_HEADLESS: '1', NOVA_DEV_PORT: String(PORT) }, cwd: ROOT });
   const cleanup = () => {
@@ -174,12 +204,14 @@ const PAGE = (expected) => `((expected) => {
 
     if (!(await waitFor(`!!window.electronAPI && document.body && document.body.innerText.length > 50`, 40000))) throw new Error('arayüz açılmadı');
     for (const lang of LANGS) {
-      report[lang] = {};
-      // Dil ayarı yalnız bu cihazın localStorage'ında (varsayılanlara dokunmaz); yeniden yükle
-      await ev(`localStorage.setItem('nova.settings.v1', JSON.stringify({ v: 5, values: { language: ${lit(lang)} } })); true`);
+      for (const theme of THEMES) {
+      const rk = R.reportKey(lang, theme);
+      report[rk] = {};
+      // Dil ve tema ayarı yalnız bu cihazın localStorage'ında (varsayılanlara dokunmaz); yeniden yükle
+      await ev(`localStorage.setItem('nova.settings.v1', JSON.stringify({ v: 5, values: { language: ${lit(lang)}, themeMode: ${lit(theme)} } })); true`);
       await send('Page.reload', {});
       await sleep(1200);
-      if (!(await waitFor(`!!window.electronAPI && document.documentElement.lang === ${lit(lang)} && document.body.innerText.length > 50`, 40000))) throw new Error(`${lang}: arayüz açılmadı`);
+      if (!(await waitFor(`!!window.electronAPI && document.documentElement.lang === ${lit(lang)} && document.documentElement.dataset.theme === ${lit(theme)} && document.body.innerText.length > 50`, 40000))) throw new Error(`${rk}: arayüz açılmadı`);
       const scan = async (name, { dialog = false, focus = 0 } = {}) => {
         await sleep(900);
         const res = await ev(PAGE(lang));
@@ -189,20 +221,20 @@ const PAGE = (expected) => `((expected) => {
           if (!v || v.pass) continue;
           const k = `${s.fg}|${s.layers.join('>')}|${s.size}|${s.weight}`;
           const c = contrast.get(k) || { ratio: v.ratio, need: v.need, fg: s.fg, bg: s.layers.join('>'), size: s.size, weight: s.weight, n: 0, screens: new Set(), sample: redact(s.text), html: redact(s.html) };
-          c.n += s.n; c.screens.add(`${lang}/${name}`); contrast.set(k, c);
+          c.n += s.n; c.screens.add(`${rk}/${name}`); contrast.set(k, c);
           list.push({ rule: 'kontrast-dusuk', html: redact(`${v.ratio}:1 < ${v.need}:1 "${s.text}" ${s.html.slice(0, 60)}`) });
         }
         if (dialog) {
-          if (process.env.A11Y_DEBUG) console.log(`  [${lang}/${name}] pencereler:`, await ev(`[...document.querySelectorAll('[role=dialog],[role=alertdialog]')].map((d) => (d.getAttribute('aria-label') || d.getAttribute('aria-labelledby') || '?') + '/' + d.getAttribute('aria-modal') + '/' + d.tagName).join(' ; ')`), 'odak:', await ev(info).then((x) => x && x.id), '| odaklanabilir:', await ev(`[...document.querySelector('[role=dialog][aria-modal=true]').querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null).map((e) => (e.getAttribute('aria-label') || e.innerText || e.tagName).replace(/\\s+/g, ' ').slice(0, 12)).join(' > ')`));
+          if (process.env.A11Y_DEBUG) console.log(`  [${rk}/${name}] pencereler:`, await ev(`[...document.querySelectorAll('[role=dialog],[role=alertdialog]')].map((d) => (d.getAttribute('aria-label') || d.getAttribute('aria-labelledby') || '?') + '/' + d.getAttribute('aria-modal') + '/' + d.tagName).join(' ; ')`), 'odak:', await ev(info).then((x) => x && x.id), '| odaklanabilir:', await ev(`[...document.querySelector('[role=dialog][aria-modal=true]').querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null).map((e) => (e.getAttribute('aria-label') || e.innerText || e.tagName).replace(/\\s+/g, ' ').slice(0, 12)).join(' > ')`));
           if (!(await ev(`!!document.querySelector('[role=dialog][aria-modal=true],[role=alertdialog]')`))) list.push({ rule: 'dialog-acilmadi', html: name });
           else {
             const walk = [...(await tabWalk(14)), ...(await tabWalk(3, true))];
             if (walk.some((x) => !x.dlg)) list.push({ rule: 'dialog-odak-tuzagi-yok', html: walk.find((x) => !x.dlg).id });
-            if (process.env.A11Y_DEBUG) console.log(`  [${lang}/${name}] odak:`, walk.map((x) => x.id).join(' > '));
+            if (process.env.A11Y_DEBUG) console.log(`  [${rk}/${name}] odak:`, walk.map((x) => x.id).join(' > '));
             list.push(...R.focusOrderIssues(walk, { dir: res.rtl.dir, noBackJump: true }));
           }
-        } else if (focus) { const walk = await tabWalk(focus); if (process.env.A11Y_DEBUG) console.log(`  [${lang}/${name}] odak:`, walk.map((x) => x.id).join(' > ')); list.push(...R.focusOrderIssues(walk, { dir: res.rtl.dir })); }
-        report[lang][name] = list;
+        } else if (focus) { await ev(`(() => { const a = document.activeElement; if (a && a !== document.body && a.blur) a.blur(); return true; })()`); const walk = await tabWalk(focus); if (process.env.A11Y_DEBUG) console.log(`  [${rk}/${name}] odak:`, walk.map((x) => x.id).join(' > ')); list.push(...R.focusOrderIssues(walk, { dir: res.rtl.dir })); }
+        report[rk][name] = list;
       };
       const dialogScreen = async (name, open) => {
         await closeAll(); await open();
@@ -210,25 +242,49 @@ const PAGE = (expected) => `((expected) => {
         await scan(name, { dialog: true });
         await key('Escape', 27); await sleep(500);
         const left = await ev(`(() => { const d = document.querySelector('[role=dialog][aria-modal=true],[role=alertdialog]'); return d ? (d.getAttribute('aria-label') || d.getAttribute('aria-labelledby') || '') + ' | focus=' + (document.activeElement ? document.activeElement.tagName : '-') : ''; })()`);
-        if (left) { report[lang][name].push({ rule: 'dialog-esc-kapanmiyor', html: `${name}: ${left}` }); await closeAll(); }
+        if (left) { report[rk][name].push({ rule: 'dialog-esc-kapanmiyor', html: `${name}: ${left}` }); await closeAll(); }
       };
 
       await scan('karsilama', { focus: 12 });
       await ev(`(async () => { await window.electronAPI.openRecentFolder(${lit(ws0)}); await window.electronAPI.trust.grant(); return true; })()`);
       await ev(`window.dispatchEvent(new CustomEvent('nova:open-file', { detail: { path: ${lit(path.join(ws0, 'a.js'))} } })); true`);
       await waitFor(`!!document.querySelector('.monaco-editor')`, 20000);
+      // Monaco, Tab'ı girinti için yakalar (bilinen davranış; Ctrl+M kapatır). Denetim yalnız Tab gezintisini ölçer: yakalamayı kapat (genel durum)
+      await ev(`(() => { const x = document.querySelector('.monaco-editor textarea.inputarea, .monaco-editor .native-edit-context, .monaco-editor [role=textbox]'); if (x) x.focus(); return !!x; })()`);
+      await key('m', 77, 2); await sleep(250);
       await scan('editor', { focus: 30 });
       await dialogScreen('ayarlar', () => combo(',', { ctrlKey: true }));
       await dialogScreen('komut-paleti', () => combo('p', { ctrlKey: true }));
       await dialogScreen('sekme-gruplari', () => ev(`window.dispatchEvent(new Event('nova:tab-sets')); true`));
       await dialogScreen('kisayol-sayfasi', () => combo('F1', { ctrlKey: true }));
       await dialogScreen('yeni-proje', () => ev(`window.dispatchEvent(new CustomEvent('nova:new-project')); true`));
+      // SSH/uzak bağlantı penceresi: komut paletinden (ana pencerede olay yok); komut adı sözlük dosyasından o dilde okunur
+      await dialogScreen('ssh-uzak-baglanti', async () => {
+        await combo('P', { ctrlKey: true, shiftKey: true });
+        await waitFor(`!!document.querySelector('[role=dialog] input')`, 6000);
+        await send('Input.insertText', { text: dictText('uiTextRemote', 'rmConnect', lang).replace(/[….]+$/, '').slice(0, 14) });
+        await sleep(400); await key('Enter', 13); await sleep(600);
+      });
+      await dialogScreen('baglantilar', () => ev(`window.dispatchEvent(new Event('nova:connectors')); true`));
+      await closeAll();
+      // Kenar çubuğu panelleri: etkinlik çubuğundan (simge sınıfıyla; etiketler dile bağlı), Eklentiler Ctrl+Shift+X
+      const pick = (sel) => ev(`(() => { const b = document.querySelector(${lit(sel)}); if (!b) return false; b.click(); return true; })()`);
+      if (await pick('nav button.ab-item:has(svg.lucide-git-branch)')) { await sleep(600); await scan('git', { focus: 14 }); } else report[rk].git = [{ rule: 'ekran-acilmadi', html: 'git' }];
+      await combo('x', { ctrlKey: true, shiftKey: true });
+      await sleep(600); await scan('eklentiler', { focus: 14 });
+      if (await pick('nav button.ab-item[aria-pressed]')) { await sleep(600); await scan('mcp', { focus: 14 }); } // MCP yoksa (kullanılamıyor) atlanır
+      await pick('nav button.ab-item:has(svg.lucide-files)');
+      await combo('`', { ctrlKey: true });
+      await waitFor(`!!document.querySelector('.xterm')`, 15000);
+      await sleep(1500); await scan('terminal', { focus: 10 });
+      await combo('`', { ctrlKey: true }); await sleep(300);
       await closeAll();
       await ev(`window.dispatchEvent(new Event('nova:ai-ask')); true`);
       await waitFor(`!!document.querySelector('.ai-scroll') || !!document.querySelector('textarea')`, 15000);
       await scan('ai-paneli', { focus: 14 });
       await closeAll();
-      console.log(`${lang}: ${Object.values(report[lang]).reduce((a, l) => a + l.length, 0)} bulgu`);
+      console.log(`${rk}: ${Object.values(report[rk]).reduce((a, l) => a + l.length, 0)} bulgu`);
+      }
     }
     ws.close();
   } finally { cleanup(); }

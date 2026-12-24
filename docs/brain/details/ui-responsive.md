@@ -29,6 +29,6 @@ Kenar çubuğu iç kapsayıcısı `@container/sp` (App.tsx); genişlik 180–560
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ui-design]]
-- **Kardeş notlar:** [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]]
+- **Kardeş notlar:** [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-git-panel]] · [[ui-onay-roving-kontrast]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

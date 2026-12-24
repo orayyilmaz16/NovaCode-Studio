@@ -6,6 +6,7 @@ import '../i18n/uiTextDev';
 import { loadTasks, type Task } from './tasks';
 import { isTestTask } from './testParse';
 import { grantTrust } from './trustService';
+import { askConfirm } from './confirmBridge';
 
 export interface TestRunState {
   phase: 'idle' | 'running' | 'done';
@@ -69,7 +70,7 @@ export async function startTestRun(label: string, command = ''): Promise<boolean
   const tryStart = () => api.start(label);
   let r = await tryStart();
   if (!r.success && r.error === 'untrusted') {
-    if (command && window.confirm(t('taskTrust').replace('{cmd}', command))) {
+    if (command && (await askConfirm(t('taskTrust').replace('{cmd}', command), { danger: true }))) {
       await grantTrust();
       r = await tryStart();
     }

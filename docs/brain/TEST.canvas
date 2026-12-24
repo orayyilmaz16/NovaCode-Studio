@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **219** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **20**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **220** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **21**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -387,7 +387,7 @@
 			"x": 1536,
 			"y": -64,
 			"width": 488,
-			"height": 3036,
+			"height": 3060,
 			"color": "5"
 		},
 		{
@@ -503,11 +503,11 @@
 		{
 			"id": "t-ui-design",
 			"type": "text",
-			"text": "## ui-design (6 test)\n\n[[ui-design]]\n\n`sidebar-responsive` · `stored-number` · `layout-menu` · `location-picker` · `palettes` · `help-a11y`",
+			"text": "## ui-design (8 test)\n\n[[ui-design]]\n\n`confirm-dialog` · `radio-nav` · `sidebar-responsive` · `stored-number` · `layout-menu` · `location-picker` · +2",
 			"x": 1560,
 			"y": 2212,
 			"width": 440,
-			"height": 172,
+			"height": 196,
 			"color": "5"
 		},
 		{
@@ -515,7 +515,7 @@
 			"type": "text",
 			"text": "## updates (3 test)\n\n[[updates]]\n\n`update` · `whats-new` · `product-support`",
 			"x": 1560,
-			"y": 2424,
+			"y": 2448,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -525,7 +525,7 @@
 			"type": "text",
 			"text": "## versioning (3 test)\n\n[[versioning]]\n\n`release` · `changelog-fragments` · `release-beta`",
 			"x": 1560,
-			"y": 2612,
+			"y": 2636,
 			"width": 440,
 			"height": 148,
 			"color": "5"
@@ -535,7 +535,7 @@
 			"type": "text",
 			"text": "## wiki (2 test)\n\n[[wiki]]\n\n`wiki` · `obsidian`",
 			"x": 1560,
-			"y": 2800,
+			"y": 2824,
 			"width": 440,
 			"height": 148,
 			"color": "5"

@@ -347,9 +347,14 @@ const osc = (s) => `${ESC}]133;${s}${BEL}`;
       const st = schema.settings ? schema.settings : schema;
       const flat = JSON.stringify(st);
       ok(/"id": ?"terminalShellIntegration"[^}]*"default": ?false/.test(read('src/services/settingsSchema.json')) && flat.includes('terminalShellIntegration'), 'ayar terminalShellIntegration varsayılan KAPALI');
-      // oiSplit/oiSplitOn/oiPaneA/oiPaneB kullanılmıyor ama silinirse uiTextOpenItems i18n-split %40 küçülme eşiğini aşar (kalan dosya çok küçük): bilerek silinmedi
-      const used = (k) => new RegExp("t\\('" + k + "'\\)").test(read('src/components/Terminal.tsx'));
-      ok(!used('oiSplit') && !used('oiSplitOn') && !used('oiPaneA') && !used('oiPaneB'), 'oiSplit/oiSplitOn/oiPaneA/oiPaneB hiçbir yerde kullanılmıyor (silme eşik yüzünden yapılamadı)');
+      // Agent Window terminali: "hatayı yapay zekâya sor" ana terminaldeki AÇIK ONAY penceresiyle aynı, sohbet akışına gider
+      ok(/<TerminalAskDialog payload=\{ask\.payload\} recipient=\{recipientFor\(/.test(at) && /onSend=\{sendAsk\} onCancel=\{cancelAsk\}/.test(at), 'AgentTerminal: TerminalAskDialog (açık onay, sır uyarısı, alıcı) kullanılır');
+      ok(/askAssistant\(ask\.payload\.text, 'ask'\)/.test(at) && /const sendAsk = \(\) => \{\s*if \(!ask\) return;/.test(at), 'AgentTerminal: gönderim yalnız onay penceresinden (sendAsk), yalnız sohbet kipi');
+      ok(/const openAsk = \(\) => \{[\s\S]{0,260}setAsk\(\{ payload: buildAskPayload\(/.test(at) && !/askAssistant\(/.test(at.replace(/const sendAsk[\s\S]*?const cancelAsk/, '')), 'AgentTerminal: düğme yalnız pencereyi açar, doğrudan göndermez');
+      ok(/isFailure\(failedExit\)/.test(at) && /onBlocks=\{onBlocks\}/.test(at) && /data-term-ask-ai/.test(at), 'AgentTerminal: düğme yalnız başarısız komutta görünür (onBlocks)');
+      // kullanılmayan oiSplit/oiSplitOn/oiPaneA/oiPaneB silindi; uiTextOpenItems dağıtıldı (kalan anahtarlar uiTextTerm/uiTextExtSandbox'ta)
+      const dicts = ['uiTextTerm', 'uiTextExtSandbox'].map((f) => read('src/i18n/' + f + '.ts')).join('\n');
+      ok(!/\boiSplit:|\boiSplitOn:|\boiPaneA:|\boiPaneB:/.test(dicts) && !fs.existsSync(path.join(ROOT, 'src/i18n/uiTextOpenItems.ts')), 'kullanılmayan oiSplit/oiSplitOn/oiPaneA/oiPaneB silindi, uiTextOpenItems yok');
     }
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nterminal-osc: hepsi geçti');

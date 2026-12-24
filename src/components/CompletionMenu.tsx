@@ -9,6 +9,7 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextAi';
 import '../i18n/uiTextScm';
 import '../i18n/uiTextComp';
+import { onRadioKeyDown, radioTab } from '../services/radioNav';
 
 // Alt çubuktaki ✦ düğmesinin açtığı AI kod tamamlama menüsü (GitHub Copilot durum menüsü gibi):
 // aç/kapa, tetikleme, model, öneri biçimi, tamamlama süresi (slider) ve kısayollar.
@@ -29,13 +30,14 @@ const Switch: React.FC<{ on: boolean; onChange: (v: boolean) => void; label: str
 );
 
 const Segmented: React.FC<{ value: string; options: { value: string; label: string }[]; onChange: (v: string) => void; label: string; wide?: boolean }> = ({ value, options, onChange, label, wide }) => (
-  <div role="radiogroup" aria-label={label} className={`cm-seg grid grid-flow-col auto-cols-fr ${wide ? 'w-full' : CTRL_W} rounded-md bg-nv-input border border-nv-border p-0.5 gap-0.5`} style={{ '--n': options.length, '--i': Math.max(0, options.findIndex((o) => o.value === value)) } as React.CSSProperties}>
+  <div role="radiogroup" aria-label={label} onKeyDown={onRadioKeyDown} className={`cm-seg grid grid-flow-col auto-cols-fr ${wide ? 'w-full' : CTRL_W} rounded-md bg-nv-input border border-nv-border p-0.5 gap-0.5`} style={{ '--n': options.length, '--i': Math.max(0, options.findIndex((o) => o.value === value)) } as React.CSSProperties}>
     <span aria-hidden className="cm-seg-pill" />
-    {options.map((o) => (
+    {options.map((o, ix) => (
       <button
         key={o.value}
         role="radio"
         aria-checked={value === o.value}
+        tabIndex={radioTab(ix, options.findIndex((x) => x.value === value))}
         onClick={() => onChange(o.value)}
         className={`h-5 px-1.5 rounded text-[11px] font-medium truncate cursor-pointer transition-colors ${FOCUS} ${value === o.value ? 'text-white' : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06]'}`}
       >

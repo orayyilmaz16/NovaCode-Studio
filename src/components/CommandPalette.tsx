@@ -186,7 +186,7 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
             >
               <span className="text-zinc-500 shrink-0">{it.icon}</span>
               <span className="truncate min-w-0 shrink-0 max-w-[60%]">{it.label}</span>
-              {it.detail && <span className="cp-detail truncate min-w-0 text-[11px] text-zinc-500">{it.detail}</span>}
+              {it.detail && <span className={`cp-detail truncate min-w-0 text-[11px] ${i === sel ? 'text-zinc-400' : 'text-zinc-500'}`}>{it.detail}</span>}
               {it.right && <kbd className="cp-kbd ml-auto shrink-0 px-1.5 rounded bg-zinc-800 text-[10px] text-zinc-400 font-mono">{it.right}</kbd>}
             </button>
           ))}

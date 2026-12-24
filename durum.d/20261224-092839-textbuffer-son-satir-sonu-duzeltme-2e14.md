@@ -1,0 +1,1 @@
+- 24.12.2026: edit_lines son gerçek satırı değiştirince sondaki satır sonunu düşürme hatası düzeltildi (LF/CRLF/satır sonsuz regresyon testleri). Açık: yok. <!-- alan: text-buffer --> <!-- alan: text-buffer -->

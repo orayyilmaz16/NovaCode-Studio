@@ -35,6 +35,27 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
       const c = rd(`src/components/${f}.tsx`);
       ok(!/window\.confirm\(/.test(c) && /useConfirm\(\)/.test(c) && /\{dialog\}/.test(c), `${f}: onay uygulama içi pencereden`);
     }
+    // Bileşenli dosyalar: useConfirm + {dialog}; düz servisler: ortak köprü (window.confirm yok, onaysız yıkıcı işlem yok)
+    for (const f of ['AgentCommitBar', 'BranchPicker']) {
+      const c = rd(`src/components/${f}.tsx`);
+      ok(!/window\.confirm\(/.test(c) && /useConfirm\(\)/.test(c) && /\{dialog\}/.test(c), `${f}: onay uygulama içi pencereden`);
+    }
+    for (const f of ['src/services/tasks.ts', 'src/services/testRunStore.ts', 'src/services/useDevContainer.ts', 'src/services/fileOps.ts', 'src/services/useFileOperations.ts', 'src/components/FileTree.tsx', 'src/components/SearchPanel.tsx']) {
+      ok(!/window\.confirm\(/.test(rd(f)), `${f}: window.confirm yok`);
+    }
+    for (const f of ['src/services/tasks.ts', 'src/services/testRunStore.ts', 'src/services/useDevContainer.ts', 'src/services/useFileOperations.ts', 'src/components/FileTree.tsx', 'src/components/SearchPanel.tsx']) {
+      ok(/askConfirm\(/.test(rd(f)) && /confirmBridge/.test(rd(f)), `${f}: onay köprüsünden (askConfirm)`);
+    }
+    ok(/<ConfirmHost \/>/.test(rd('src/components/HelpLayer.tsx')) && /setConfirmHandler\(confirm\)/.test(rd('src/components/ConfirmHost.tsx')), 'ConfirmHost kökte (HelpLayer) köprüyü bağlar');
+    const B = await vite.ssrLoadModule('/src/services/confirmBridge.ts');
+    ok((await B.askConfirm('x')) === false, 'işleyici yokken onay VERİLMEZ (güvenli varsayılan)');
+    const seen = [];
+    const off = B.setConfirmHandler(async (m, o) => { seen.push([m, !!(o && o.danger)]); return true; });
+    ok((await B.askConfirm('sil?', { danger: true })) === true && seen[0][0] === 'sil?' && seen[0][1] === true, 'işleyici varken soru iletilir');
+    off();
+    ok((await B.askConfirm('x')) === false, 'kayıt kaldırılınca yine onay verilmez');
+    const offOld = B.setConfirmHandler(async () => true); const offNew = B.setConfirmHandler(async () => false);
+    offOld(); ok((await B.askConfirm('x')) === false, 'eski kaydı kaldırmak yeni işleyiciyi silmez'); offNew();
     ok(/!pending && box\.current/.test(rd('src/components/PromptLibrary.tsx')) && /e\.key === 'Escape' && !pending/.test(rd('src/components/PromptLibrary.tsx')), 'PromptLibrary: onay açıkken açılır pencere dış tık/Esc ile kapanmaz');
 
     // 8 dil

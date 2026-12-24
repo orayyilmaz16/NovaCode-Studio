@@ -76,4 +76,13 @@ ok(R.parseLangs('all').length === 8 && R.parseLangs(undefined).length === 8, 'al
 ok(R.parseLangs('tr, ar,tr').join() === 'tr,ar', 'liste ayrıştırılır, tekrar atılır');
 let thrown = false; try { R.parseLangs('tr,xx'); } catch { thrown = true; }
 ok(thrown, 'bilinmeyen dil hata verir');
+// --- tema listesi ve rapor anahtarı ---
+ok(R.parseThemes(undefined).join() === 'dark,light' && R.parseThemes('all').join() === 'dark,light', 'varsayılan: koyu + açık tema');
+ok(R.parseThemes('light, light').join() === 'light' && R.parseThemes('dark').join() === 'dark', 'tema listesi ayrıştırılır, tekrar atılır');
+let thrownT = false; try { R.parseThemes('sepia'); } catch { thrownT = true; }
+ok(thrownT, 'bilinmeyen tema hata verir');
+ok(R.reportKey('tr', 'dark') === 'tr' && R.reportKey('ar', 'light') === 'ar/light', 'rapor anahtarı: koyu = dil, açık = dil/light');
+ok(R.severityOf('dialog-ayni-adli-dugme') === 'uyari' && R.severityOf('radio-coklu-tab-duragi') === 'hata', 'yeni kuralların şiddeti');
+ok(R.summarize({ 'tr/light': { a: [{ rule: 'kontrast-dusuk' }] }, tr: { a: [] } }).warnings === 1, 'açık tema anahtarı özete girer');
+
 console.log(fails ? `\n${fails} test BAŞARISIZ` : '\na11y-audit: hepsi geçti');
