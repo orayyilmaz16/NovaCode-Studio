@@ -12,6 +12,9 @@ Git tab → **Sign in with GitHub**. It uses the device-code flow: a GitHub page
 
 `Ctrl/⌘+Enter` only commits. A warning shows when the first line exceeds 72 characters; the message draft is kept locally per repository.
 
+A quiet one-line hint also appears when the subject has no type prefix (`feat:`, `fix:` …), ends with a period, or has no blank line before the body. Hints never block a commit.
+
+
 ## Branches and history
 - Create, delete and push branches and tags
 - Merge (resolve conflicts, abort, continue)

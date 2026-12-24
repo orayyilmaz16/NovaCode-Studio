@@ -596,6 +596,15 @@ export const SCM_TEXT = {
   gitHistCurrent: {
     tr: "Geçerli dal", en: "Current branch", de: "Aktueller Branch", ru: "Текущая ветка", ar: "الفرع الحالي", es: "Rama actual", fr: "Branche actuelle", az: "Cari budaq",
   },
+  scmLintNoType: {
+    tr: "İpucu: konu satırı \"feat: …\" gibi bir türle başlamıyor (Conventional Commits).", en: "Tip: the subject doesn't start with a type like \"feat: …\" (Conventional Commits).", de: "Tipp: Die Betreffzeile beginnt nicht mit einem Typ wie „feat: …“ (Conventional Commits).", ru: "Подсказка: тема не начинается с типа вроде «feat: …» (Conventional Commits).", ar: "تلميح: لا يبدأ السطر الأول بنوع مثل \"feat: …\" (Conventional Commits).", es: "Consejo: el asunto no empieza con un tipo como «feat: …» (Conventional Commits).", fr: "Astuce : le sujet ne commence pas par un type comme « feat : … » (Conventional Commits).", az: "İpucu: mövzu sətri \"feat: …\" kimi tiplə başlamır (Conventional Commits).",
+  },
+  scmLintTrailingDot: {
+    tr: "İpucu: konu satırı noktayla bitmesin.", en: "Tip: don't end the subject line with a period.", de: "Tipp: Die Betreffzeile sollte nicht mit einem Punkt enden.", ru: "Подсказка: тема не должна заканчиваться точкой.", ar: "تلميح: لا تنهِ السطر الأول بنقطة.", es: "Consejo: el asunto no debe terminar con punto.", fr: "Astuce : le sujet ne doit pas finir par un point.", az: "İpucu: mövzu sətri nöqtə ilə bitməsin.",
+  },
+  scmLintNoBlank: {
+    tr: "İpucu: konu ile gövde arasında boş satır bırak.", en: "Tip: leave a blank line between subject and body.", de: "Tipp: Lasse eine Leerzeile zwischen Betreff und Text.", ru: "Подсказка: оставьте пустую строку между темой и описанием.", ar: "تلميح: اترك سطرًا فارغًا بين العنوان والنص.", es: "Consejo: deja una línea en blanco entre asunto y cuerpo.", fr: "Astuce : laissez une ligne vide entre le sujet et le corps.", az: "İpucu: mövzu ilə mətn arasında boş sətir burax.",
+  },
 } satisfies Record<string, Dict>;
 
 export type ScmTextKey = keyof typeof SCM_TEXT;

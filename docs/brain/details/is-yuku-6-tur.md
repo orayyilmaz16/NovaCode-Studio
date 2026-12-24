@@ -7,6 +7,10 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 
 > Üst aksiyon: [[actions/brain-maintenance|brain-maintenance]]. Bu liste bir **iş yüküdür, yapıldı değildir**: her madde ayrı küçük dilimle (kod + test + belge + PR) alınır; bitenin yanına `[x]` ve PR numarası yazılır. Efor: S ≤ yarım gün, M ≈ 1 gün, L > 1 gün. Alt ajan kullanılmaz (kurucu kararı). Her kullanıcıya görünen metin 8 dilde (tr, en, de, ru, ar, es, fr, az); arayüz sade: düz yüzey, tek vurgu, yeni gölge/renk/animasyon yok. Yeni bağımlılık önce var olan çözümle karşılaştırılır.
 
+> **Doğrulama notu (24.12.2026):** zen kipi (F32), SQLite sorgu geçmişi + dışa aktarma (F24 kısmen), Başlarken listesi (F35) kodda zaten var; bu maddeler yazılmadan önce eksik yanları ölçülür.
+
+> **Doğrulama notu (24.12.2026):** zen kipi (F32), SQLite sorgu geçmişi + dışa aktarma (F24 kısmen), Başlarken listesi (F35) kodda zaten var; bu maddeler yazılmadan önce eksik yanları ölçülür.
+
 ## 1. Editör ve gezinme
 - [ ] **F1 · Çoklu imleç/yapısal seçim genişletme (M):** `Alt+Shift+→` ile sözdizimi düğümü büyütme/küçültme (Monaco seçim aralığı sağlayıcısı); komut paleti girişi.
 - [ ] **F2 · Gezinti izi (breadcrumb) üzerinde sembol menüsü (M):** yolun her parçası tıklanınca kardeş dosya/sembol listesi.
@@ -18,7 +22,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 ## 2. Git ve işbirliği
 - [ ] **F7 · Etkileşimli rebase arayüzü (L):** commit sırala/birleştir/düzenle (squash/fixup/reword); işlem öncesi yedek dal adı gösterilir, çakışmada çözücüye geçer. Geri alınması zor: onay + `reflog` ipucu.
 - [ ] **F8 · Pull request paneli (L):** açık PR listesi, durum kontrolleri, yorum okuma (GitHub oturumu varsa; belirteç yapıştırılmaz).
-- [ ] **F9 · Commit mesajı kalite denetimi (S):** Conventional Commits uyarısı, 72 karakter satır sınırı (yerel, ağ yok).
+- [x] **F9 · Commit mesajı kalite denetimi (S):** Conventional Commits uyarısı, 72 karakter satır sınırı (yerel, ağ yok).
 - [ ] **F10 · Çalışma ağacı (worktree) yöneticisi (M):** liste/aç/kaldır; kaldırma onaylı.
 - [ ] **F11 · Canlı işbirliğinde imleç sohbeti/yorum (L):** satır yorumu (yalnız aynı oda katılımcıları); **varlık odası KVKK kararına bağlı**.
 
@@ -27,7 +31,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [ ] **F13 · Ajan planı onay ekranı (M):** çok adımlı değişikliklerde önce plan, adım adım onay/atlama.
 - [ ] **F14 · Test üretme eylemi (M):** seçili fonksiyon → ilgili test dosyasına taslak; çalıştır, kırmızıysa ajana geri bildir.
 - [ ] **F15 · Yerel model için bağlam penceresi göstergesi + otomatik kısaltma (S).**
-- [ ] **F16 · Sohbet oturumunu Markdown dışa aktarma (S):** sırlar mevcut `secrets` kurallarıyla maskeli.
+- [x] **F16 · Sohbet Markdown dışa aktarma:** zaten vardı; eksik olan sır maskeleme eklendi (`secretMask.ts`).
 - [ ] **F17 · Sağlayıcı başına token/maliyet sayacı (M):** yalnız sayı, yerelde; istem içeriği saklanmaz.
 
 ## 4. Terminal ve çalıştırma

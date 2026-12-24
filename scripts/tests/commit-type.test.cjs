@@ -12,6 +12,14 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     // ---- commitType
     const C = await vite.ssrLoadModule('/src/services/commitType.ts');
     ok(C.applyCommitType('', 'feat') === 'feat: ', 'boş mesaja "feat: " konur');
+    const L = C.lintCommitMessage;
+    ok(L('').length === 0 && L('   \n').length === 0, 'lint: boş mesaja uyarı yok');
+    ok(L('feat: giriş ekle').length === 0, 'lint: temiz mesaj uyarısız');
+    ok(L('giriş ekle').join() === 'noType', 'lint: tür öneki yok');
+    ok(L('Merge branch x').length === 0 && L('Revert "x"').length === 0 && L('fixup! x').length === 0, 'lint: merge/revert/fixup tür istemez');
+    ok(L('fix: bitti.').join() === 'trailingDot', 'lint: konu noktayla bitiyor');
+    ok(L('fix: a\ndetay').join() === 'noBlankLine' && L('fix: a\n\ndetay').length === 0 && L('fix: a\r\n\r\ndetay').length === 0, 'lint: konu-gövde arası boş satır (CRLF dahil)');
+    ok(L('x.\ny').join() === 'noType,trailingDot,noBlankLine', 'lint: birden çok uyarı sırayla');
     ok(C.applyCommitType('login ekle', 'feat') === 'feat: login ekle', 'öneksiz ilk satırın başına tür eklenir');
     ok(C.applyCommitType('fix: login', 'feat') === 'feat: login', 'var olan tür değiştirilir');
     ok(C.applyCommitType('fix(auth)!: login', 'refactor') === 'refactor(auth)!: login', 'kapsam ve "!" korunur');

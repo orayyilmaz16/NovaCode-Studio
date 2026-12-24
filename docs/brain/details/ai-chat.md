@@ -50,6 +50,9 @@ Satır silme onayı (`ChatSessions`): onay açılınca başlık gizlenir, satır
 ## AI arama (04.12.2026)
 Arama sekmesinin AI modu `electron/ai/ai-search.cjs` ile doğal dil sorgusunu arama terimlerine çevirir (yerel Ollama, yalnız sorgu metni). Ayrıntı ve sınırlar: [[search-palette]].
 
+## Dışa aktarmada sır maskeleme (24.12.2026)
+Sohbet Markdown dışa aktarma (`sessionToMarkdown`) çıkan metni `maskSecrets` (`src/services/secretMask.ts`) ile süzer: bilinen belirteç biçimleri (OpenAI/Anthropic `sk-`, GitHub, AWS, Slack, JWT, Bearer), özel anahtar blokları ve `api_key/secret/token/password = değer` atamaları `«gizli»` olur. Muhafazakâr: kısa/boş değerler ve düz yazı değişmez; iki kez maskeleme sayıyı artırmaz. **KVKK/güvenlik:** dosya kullanıcının indirdiği yerel dosyadır, ağa gitmez; maskeleme sızıntıyı azaltır, kusursuzluk garantisi vermez. Test: `secret-mask.test.cjs` (sahte değerler çalışma anında üretilir).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

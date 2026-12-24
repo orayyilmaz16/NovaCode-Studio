@@ -50,6 +50,7 @@ import '../i18n/uiTextGitExtras';
 import '../i18n/uiTextGitLocal';
 import '../i18n/uiTextGitConflict';
 import '../i18n/uiTextGitHist';
+import { lintCommitMessage } from '../services/commitType';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { useSettingValue } from '../services/SettingsContext';
 import { explainGit, splitPath } from '../services/gitExplain';
@@ -213,6 +214,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     return () => clearTimeout(id);
   }, [draftKey, message]);
   const subjectLen = Array.from(message.split('\n')[0]).length;
+  const lint = lintCommitMessage(message); // yumuşak ipuçları (commit'i engellemez)
   const [busy, setBusy] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [ask, setAsk] = useState<Ask>(null);
@@ -892,6 +894,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
           />
           <span className={`pointer-events-none absolute end-2 bottom-1.5 font-mono text-[10px] tabular-nums ${subjectLen > 72 ? 'text-amber-300' : 'text-zinc-500'}`}>{message.length}</span>
         </div>
+        {lint.length > 0 && subjectLen <= 72 && <p role="status" data-lint={lint[0]} className="text-[11px] text-zinc-400 leading-relaxed">{t(lint[0] === 'noType' ? 'scmLintNoType' : lint[0] === 'trailingDot' ? 'scmLintTrailingDot' : 'scmLintNoBlank')}</p>}
         {subjectLen > 72 && <p role="status" className="text-[11px] text-amber-300 leading-relaxed">{t('scmSubjectLong').replace('{n}', String(subjectLen))}</p>}
         <div className="flex items-center gap-1">
           <CommitTemplateButton repo={repo} message={message} disabled={isBusy || aiBusy} onChange={setMessage} />
