@@ -45,11 +45,11 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [ ] **F23 · Parquet/Arrow salt okunur önizleme (L):** şema + ilk N satır; yeni bağımlılık gerekçesi gerekir.
 - [ ] **F24 · SQLite'ta sorgu geçmişi ve sonucu CSV/JSON dışa aktarma (S).**
 - [ ] **F25 · OpenAPI/Swagger önizleme + `.http` isteği üretme (M).**
-- [ ] **F26 · Mermaid/PlantUML diyagram dışa aktarma (SVG/PNG) (S).**
+- [x] **F26 · Mermaid/PlantUML diyagram dışa aktarma (SVG/PNG) (S).**
 
 ## 6. Eklentiler
 - [ ] **F27 · `workspace.search` regex + dosya adı araması (M):** ReDoS bütçesi aynen.
-- [ ] **F28 · Eklenti şablonları: `nova-ext init --template` (S).**
+- [x] **F28 · Eklenti şablonları: `nova-ext init --template` (S).**
 - [ ] **F29 · Eklenti sağlık panosu: hata sayısı, çalışma süresi, izin özeti (M, yerel).**
 - [ ] **F30 · Eklenti imzası: yerel TOFU arayüzü iyileştirmeleri ve `nova-ext verify` (S).**
 

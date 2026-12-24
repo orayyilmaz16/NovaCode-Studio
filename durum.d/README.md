@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261224-165559-ozellik-dilim-2-cc4e|24.12.2026 · ozellik-dilim-2]] → [[extensions]]
 - [[20261224-164701-ozellik-dilim-1-44cd|24.12.2026 · ozellik-dilim-1]] → [[git-github]]
 - [[20261224-163553-is-yuku-6-tur-ae3c|24.12.2026 · is-yuku-6-tur]] → [[brain-maintenance]]
 - [[20261224-162309-perf-gecmisi-dev-acilis-4006|24.12.2026 · perf-gecmisi-dev-acilis]] → [[performance]]

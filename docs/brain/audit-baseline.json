@@ -217,7 +217,17 @@
    "sev": "düşük"
   },
   {
+   "k": "Q-TODO|electron/workspace/ext-sandbox.cjs",
+   "n": 3,
+   "sev": "düşük"
+  },
+  {
    "k": "Q-TODO|src/i18n/uiText.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "Q-TODO|src/i18n/uiTextExtApi.ts",
    "n": 1,
    "sev": "düşük"
   },

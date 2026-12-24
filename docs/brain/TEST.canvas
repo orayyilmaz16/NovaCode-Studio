@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **230** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **231** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -323,7 +323,7 @@
 		{
 			"id": "t-preview",
 			"type": "text",
-			"text": "## preview (4 test)\n\n[[preview]]\n\n`md-export` · `preview-csp` · `md-outline` · `md-blocks`",
+			"text": "## preview (5 test)\n\n[[preview]]\n\n`diagram-export` · `md-export` · `preview-csp` · `md-outline` · `md-blocks`",
 			"x": 1040,
 			"y": 1952,
 			"width": 440,

@@ -136,7 +136,7 @@
 | `electron/terminal/shell-integration.cjs` | 154 |
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/chunk-read.cjs` | 78 |
-| `electron/workspace/ext-sandbox.cjs` | 621 |
+| `electron/workspace/ext-sandbox.cjs` | 645 |
 | `electron/workspace/ext-signature.cjs` | 276 |
 | `electron/workspace/ext.cjs` | 341 |
 | `electron/workspace/fs-ipc.cjs` | 747 |
@@ -209,7 +209,7 @@
 | `src/components/EditorArea.tsx` | 997 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
-| `src/components/ExtSandboxUi.tsx` | 133 |
+| `src/components/ExtSandboxUi.tsx` | 141 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
 | `src/components/FileTree.tsx` | 1340 |
 | `src/components/FileTypeIcon.tsx` | 226 |
@@ -253,7 +253,7 @@
 | `src/components/MdTable.tsx` | 42 |
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
-| `src/components/MermaidBlock.tsx` | 59 |
+| `src/components/MermaidBlock.tsx` | 72 |
 | `src/components/ModelMenu.tsx` | 85 |
 | `src/components/NewProjectDialog.tsx` | 92 |
 | `src/components/NotebookView.tsx` | 198 |
@@ -358,6 +358,7 @@
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
 | `src/services/devContainer.ts` | 134 |
+| `src/services/diagramExport.ts` | 50 |
 | `src/services/diffGutter.ts` | 82 |
 | `src/services/diffHunksActions.ts` | 38 |
 | `src/services/diffLinePick.ts` | 88 |
@@ -541,7 +542,7 @@
 | `src/i18n/uiTextEdNav.ts` | 104 |
 | `src/i18n/uiTextEditor.ts` | 103 |
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
-| `src/i18n/uiTextExtApi.ts` | 69 |
+| `src/i18n/uiTextExtApi.ts` | 81 |
 | `src/i18n/uiTextExtSandbox.ts` | 121 |
 | `src/i18n/uiTextExtSig.ts` | 114 |
 | `src/i18n/uiTextGitConflict.ts` | 228 |
@@ -565,7 +566,7 @@
 | `src/i18n/uiTextShellInt.ts` | 100 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 93 |
-| `src/i18n/uiTextTheme.ts` | 1478 |
+| `src/i18n/uiTextTheme.ts` | 1484 |
 | `src/i18n/uiTextViewExtra.ts` | 135 |
 | `src/i18n/uiTextViewTools.ts` | 116 |
 | `src/i18n/uiTextViewers.ts` | 191 |
@@ -599,7 +600,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 2446 |
+| `scripts/e2e-live.cjs` | 2458 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/fake-ssh-server.cjs` | 158 |
@@ -697,6 +698,7 @@
 | `scripts/tests/debug.test.cjs` | 118 |
 | `scripts/tests/deps.test.cjs` | 69 |
 | `scripts/tests/devcontainer.test.cjs` | 109 |
+| `scripts/tests/diagram-export.test.cjs` | 31 |
 | `scripts/tests/doc-secrets.test.cjs` | 62 |
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
@@ -711,7 +713,7 @@
 | `scripts/tests/environments.test.cjs` | 101 |
 | `scripts/tests/error-loop.test.cjs` | 46 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
-| `scripts/tests/ext-api-tuning.test.cjs` | 328 |
+| `scripts/tests/ext-api-tuning.test.cjs` | 342 |
 | `scripts/tests/ext-sandbox-host.test.cjs` | 278 |
 | `scripts/tests/ext-sandbox.test.cjs` | 148 |
 | `scripts/tests/ext-signature.test.cjs` | 288 |
@@ -927,7 +929,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1676 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1682 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 149 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

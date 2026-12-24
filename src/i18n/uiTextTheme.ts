@@ -1471,6 +1471,12 @@ export const THEME_TEXT = {
   setExtOpenStore: {
     tr: "Mağazayı aç", en: "Open store", de: "Store öffnen", ru: "Открыть магазин", ar: "فتح المتجر", es: "Abrir tienda", fr: "Ouvrir la boutique", az: "Mağazanı aç",
   },
+  pvDiagramSaveSvg: {
+    tr: "Diyagramı SVG olarak kaydet", en: "Save diagram as SVG", de: "Diagramm als SVG speichern", ru: "Сохранить диаграмму как SVG", ar: "حفظ المخطط بصيغة SVG", es: "Guardar diagrama como SVG", fr: "Enregistrer le diagramme en SVG", az: "Diaqramı SVG kimi saxla",
+  },
+  pvDiagramSavePng: {
+    tr: "Diyagramı PNG olarak kaydet", en: "Save diagram as PNG", de: "Diagramm als PNG speichern", ru: "Сохранить диаграмму как PNG", ar: "حفظ المخطط بصيغة PNG", es: "Guardar diagrama como PNG", fr: "Enregistrer le diagramme en PNG", az: "Diaqramı PNG kimi saxla",
+  },
 } satisfies Record<string, Dict>;
 
 export type ThemeTextKey = keyof typeof THEME_TEXT;

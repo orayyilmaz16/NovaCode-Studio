@@ -787,7 +787,7 @@ export interface ElectronBridge {
     /** workspace.search: eklenti adı + düz metin sorgusu; ana süreç her çağrıda izin/onay/hız/kök/gizli dosya denetler. */
     search: (dir: string, query: string) => Promise<{ ok: boolean; reason?: string; results?: { rel: string; line: number; text: string }[]; truncated?: boolean }>;
     /** Eklenti şablonu (nova-ext init): var olanın üzerine yazmaz. */
-    init: (name: string) => Promise<{ ok: boolean; reason?: string; dir?: string }>;
+    init: (name: string, kind?: 'hello' | 'active-file' | 'search') => Promise<{ ok: boolean; reason?: string; dir?: string }>;
     onChanged: (callback: (names: string[]) => void) => () => void;
   };
   quitApp: () => Promise<void>;
