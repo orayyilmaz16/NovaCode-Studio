@@ -23,8 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261224-162308-dev-acilis-tailwind-bed3|improve · Geliştirme açılışı hızlandı]] → [[ui-design]] · [[docs/brain/actions/audit|audit]]
-- [[20261224-162307-acilis-gecmisi-eded|feat · Açılış geçmişi ve performans raporu]] → [[performance]] · [[docs/brain/actions/audit|audit]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

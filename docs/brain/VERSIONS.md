@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.37.1 | 24.12.2026 | patch | 1 new, 1 improved: Startup history and performance report | [v1.37.1](../../release-notes/v1.37.1.md) |
 | v1.37.0 | 24.12.2026 | minor | 17 new, 2 fix, 5 improved: Extension signatures and author approval | [v1.37.0](../../release-notes/v1.37.0.md) |
 | v1.36.0 | 24.12.2026 | minor | 73 new, 10 fix, 17 improved: Explorer | [v1.36.0](../../release-notes/v1.36.0.md) |
 | v1.35.0 | 23.12.2026 | minor | 11 new, 1 fix, 1 improved: Editor | [v1.35.0](../../release-notes/v1.35.0.md) |

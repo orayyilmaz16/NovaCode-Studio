@@ -6,6 +6,22 @@
 
 ### en
 
+## 1.37.1 - 24.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Açılış geçmişi ve performans raporu:** son 30 açılış/kapanışın süreleri yalnızca bu cihazda tutulur; `npm run perf:report` ortanca ve p95 değerlerini gösterir. `NOVA_PERF=1` artık yavaş modül ve kaynakları da adıyla listeler.
+
+#### İyileştirmeler
+- **Geliştirme açılışı hızlandı:** Tailwind sınıf taraması yalnız arayüz kaynağına sınırlandı; `npm run electron:dev` pencere hazır süresi yaklaşık %12 kısaldı.
+
+### English
+#### New features
+- **Startup history and performance report:** the timings of the last 30 starts and quits are kept on this device only; `npm run perf:report` shows median and p95. `NOVA_PERF=1` now also lists slow modules and resources by name.
+
+#### Improvements
+- **Faster dev startup:** Tailwind class scanning is limited to the UI sources; `npm run electron:dev` time-to-window dropped by about 12%.
+
 ## 1.37.0 - 24.12.2026
 <!-- level: minor -->
 ### Türkçe
