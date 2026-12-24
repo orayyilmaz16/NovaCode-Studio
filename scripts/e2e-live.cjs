@@ -1938,7 +1938,7 @@ async function supportFlows() {
 async function extApi() {
   console.log('\n== Eklenti API ikinci tur: arama, eşikler, yok-say, şablon, 8 dil ==');
   const crypto = require('crypto');
-  const needle = 'zq' + crypto.randomBytes(6).toString('hex');
+  const needle = 'zqnovaseek7'; // sabit: temiz çalışma alanında benzersiz, eklenti kodu metne gömülürken kaçış gerekmez
   const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-extapi-'));
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-extapi-out-'));
   const ext = (name, perms, cmds, code) => {
@@ -1946,10 +1946,9 @@ async function extApi() {
     fs.writeFileSync(path.join(d, 'extension.json'), JSON.stringify({ apiVersion: 1, name, version: '1.0.0', main: 'main.js', permissions: perms, contributes: { commands: cmds } }));
     fs.writeFileSync(path.join(d, 'main.js'), code);
   };
-  const N = JSON.stringify(needle);
-  ext('noperm', [], [{ id: 'noperm.go', title: 'Izinsiz ara' }], `nova.commands.register('noperm.go', async () => { try { await nova.workspace.search(${N}); await nova.window.showMessage('NOPERM-LEAKED'); } catch (e) { await nova.window.showMessage('NOPERM-DENIED:' + e.message); } });`);
+  ext('noperm', [], [{ id: 'noperm.go', title: 'Izinsiz ara' }], `nova.commands.register('noperm.go', async () => { try { await nova.workspace.search('zqnovaseek7'); await nova.window.showMessage('NOPERM-LEAKED'); } catch (e) { await nova.window.showMessage('NOPERM-DENIED:' + e.message); } });`);
   ext('seeker', ['workspace.search'], [{ id: 'seeker.find', title: 'Aramayi dene' }, { id: 'seeker.long', title: 'Uzun sorgu' }, { id: 'seeker.flood', title: 'Sorgu seli' }, { id: 'seeker.escape', title: 'Kacis denemesi' }],
-    `const Q = ${N};
+    `const Q = 'zqnovaseek7';
      nova.commands.register('seeker.find', async () => { const r = await nova.workspace.search(Q); await nova.window.showMessage('FOUND:' + r.length + ':' + r.map((x) => x.rel).sort().join(',')); });
      nova.commands.register('seeker.long', async () => { try { await nova.workspace.search('x'.repeat(200)); await nova.window.showMessage('LONG-ACCEPTED'); } catch (e) { await nova.window.showMessage('LONG:' + e.message); } });
      nova.commands.register('seeker.flood', async () => { let okc = 0, rate = 0; for (let i = 0; i < 9; i++) { try { await nova.workspace.search(Q); okc++; } catch (e) { if (e.message === 'search-rate') rate++; } } await nova.window.showMessage('FLOOD:ok=' + okc + ',rate=' + rate); });
