@@ -36,7 +36,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [x] **F18 · Görev (task) çalıştırıcı: `package.json`/Makefile/just betiklerini listele ve çalıştır (M).**
 - [ ] **F19 · Terminal oturumu kaydet/yeniden oynat (M):** yalnız yerel, kullanıcı başlatırsa; sır içeren satırlar maskeli.
 - [ ] **F20 · Çoklu komut blokları: OSC 133 bloklarını kopyala/paylaş/yeniden çalıştır (M).**
-- [ ] **F21 · Port yönlendirme: bulunan yerel portu tek tıkla tünele/önizlemeye aç (S).**
+- [x] **F21 · Port yönlendirme: bulunan yerel portu tek tıkla tünele/önizlemeye aç (S).**
 
 ## 5. Görüntüleyiciler ve veri
 - [ ] **F22 · Akışlı JSON'da arama ve JSONPath (L).**
@@ -60,7 +60,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 ## 8. Başlangıç ve topluluk
 - [x] **F35 · Etkileşimli ilk açılış turu (S):** 5 adım; atlanabilir, tekrar açılabilir.
 - [ ] **F36 · Proje şablonu mağazası: topluluk şablonlarını içe aktar (L):** imza/doğrulama kararı gerekir; **barındırma kurucu kararı**.
-- [ ] **F37 · Yenilikler sayfasında "denemek için tıkla" kısayolları (S).** *Tasarım bekliyor:* notlardaki bağlantılar yalnız https açar; uygulama içi eylem için izinli bir eylem kimliği kaydı (palet komutlarından) gerekir.
+- [x] **F37 · Yenilikler sayfasında "denemek için tıkla" kısayolları (S).** *Tasarım bekliyor:* notlardaki bağlantılar yalnız https açar; uygulama içi eylem için izinli bir eylem kimliği kaydı (palet komutlarından) gerekir.
 
 ## Önerilen sıra
 1. **Hızlı kazanımlar (S):** F4, F9, F15, F16, F21, F24, F26, F28, F32, F35.

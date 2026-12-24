@@ -3,8 +3,8 @@ action: updates
 purpose: Uygulama güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; sürüm notları; yayın hattı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ci-cd, release, i18n, settings, versioning]
 writes: [CHANGELOG, DECISIONS, STATE, ci-cd]
-watches: [electron/app/update.cjs, src/components/UpdateDialog.tsx, src/services/updateService.ts, src/services/useBackgroundUpdates.ts, src/services/whatsNew.ts, src/services/reportIssue.ts, src/components/ProductHost.tsx, src/components/WhatsNew.tsx, src/i18n/uiTextProduct.ts]
-enforcedBy: [scripts/tests/update.test.cjs, scripts/tests/whats-new.test.cjs, scripts/tests/product-support.test.cjs]
+watches: [src/services/tryActions.ts, electron/app/update.cjs, src/components/UpdateDialog.tsx, src/services/updateService.ts, src/services/useBackgroundUpdates.ts, src/services/whatsNew.ts, src/services/reportIssue.ts, src/components/ProductHost.tsx, src/components/WhatsNew.tsx, src/i18n/uiTextProduct.ts]
+enforcedBy: [scripts/tests/try-actions.test.cjs, scripts/tests/update.test.cjs, scripts/tests/whats-new.test.cjs, scripts/tests/product-support.test.cjs]
 triggers: ["güncelleme", "update", "electron-updater", "latest.yml", "sürüm notları", "yeniden başlat", "release"]
 type: aksiyon
 ---
@@ -63,6 +63,9 @@ Ayarlar → Hakkında → **Güncelleme kanalı**: Kararlı (varsayılan) ya da 
 - **KVKK:** yeni IPC yok, yeni veri toplanmaz; bildirim GitHub'a ancak kullanıcı kendi hesabıyla gönderirse gider (içerik herkese açık). Rozet için saklanan tek ek veri sürüm numaraları (cihazda).
 - **Elle denenmedi (gerçek Electron izni yoktu):** tarayıcıda taslak adresinin açılması, GitHub formunun `version`/`platform` ön doldurması, rozetin durum çubuğunda görünümü, RTL yerleşim. Test: `product-support.test.cjs` (adres, süzgeç, şablon uyumu, rozet mantığı, kablolama, 8 dil).
 
+### "Denemek için tıkla" bağlantıları (24.12.2026)
+Sürüm notunda (changelog/release-notes) `[Komut paletini dene](nova-try:palette)` biçiminde bağlantı yazılırsa Yenilikler penceresinde tıklanınca ilgili eylem başlar ve pencere kapanır. **Yalnız sabit liste** (`tryActions.ts`): `palette`, `quickopen`, `settings`, `snippets`, `themes`, `timeline`; liste dışı/biçimsiz kimlik hiçbir şey yapmaz, bağlantı ağa gitmez, veri taşımaz. GitHub Release sayfasında bu bağlantı çalışmaz (yalnız uygulama içinde anlamlı); bu yüzden notlarda kısa tutulur. Test: `try-actions.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -70,10 +73,11 @@ Ayarlar → Hakkında → **Güncelleme kanalı**: Kararlı (varsayılan) ya da 
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[ci-cd]]
 - **Kullanıcı belgesi:** [[Kurulum]] · [[Installation]]
 - **Ayrıntı notları:** [[updates-gecmis]]
-- **Denetleyen testler:** `update.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs`
-- **İzlediği kod:** `electron/app/update.cjs`, `src/components/UpdateDialog.tsx`, `src/services/updateService.ts`, `src/services/useBackgroundUpdates.ts`, `src/services/whatsNew.ts`, `src/services/reportIssue.ts`, `src/components/ProductHost.tsx`, `src/components/WhatsNew.tsx`, `src/i18n/uiTextProduct.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `try-actions.test.cjs`, `update.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs`
+- **İzlediği kod:** `src/services/tryActions.ts`, `electron/app/update.cjs`, `src/components/UpdateDialog.tsx`, `src/services/updateService.ts`, `src/services/useBackgroundUpdates.ts`, `src/services/whatsNew.ts`, `src/services/reportIssue.ts`, `src/components/ProductHost.tsx`, `src/components/WhatsNew.tsx`, `src/i18n/uiTextProduct.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[ui-design]] (kod ×2) · [[i18n]] (kod ×1)
 - **Açık işler:** [[20261224-060916-urun-bakim-sorun-bildir-56f7|24.12.2026 · urun-bakim-sorun-bildir]]: gerçek Electron'da elle denenmedi (tarayıcıda taslak açma, GitHub formu ön doldurma, roze… · [[20261223-161749-beta-yml-kopya-2791|23.12.2026 · beta-yml-kopya]]: beta güncellemesinin gerçek istemcide (kararlı 1.35.0 → Ayarlar'dan beta kanalı) alınması…
+- **Son devir notları:** [[20261224-192212-ozellik-dilim-11-dene-444d|24.12.2026 · ozellik-dilim-11-dene]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#11.12.2026 — Sürüm notları parça dosyalarına (`changelog.d/`) taşındı; PR çakışma bildirimi|11.12.2026 — Sürüm notları parça dosyalarına (`changelo…]] · [[karar-2026-12#06.12.2026 — Sessiz yerinde güncelleme|06.12.2026 — Sessiz yerinde güncelleme]] · [[karar-2026-12#06.12.2026 — Güncelleme sonrası Yenilikler karşılaması|06.12.2026 — Güncelleme sonrası Yenilikler karşılaması]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]]
 - **Son sürümler (tahmini):** [[v1.35.0]] · [[v1.33.0]] · [[v1.31.1]]
 - **Harita:** [[MAP]]

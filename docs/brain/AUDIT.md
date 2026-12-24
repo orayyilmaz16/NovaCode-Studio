@@ -24,11 +24,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 1986 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 2007 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1341 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/components/GitPanel.tsx:1` | 1221 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1485 satır: bölünmeli / memo ile ayrıştırılmalı |
-| düşük | PERF-DYN-RE | `src/components/Markdown.tsx:28` | Döngüde dinamik RegExp üretimi olabilir |
+| düşük | PERF-DYN-RE | `src/components/Markdown.tsx:31` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:151` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:26` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:106,111,114…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
@@ -94,19 +94,19 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 85/100** (ceza: bölünmesi gereken not −5, yaklaşan boyut −10)
+- **Kasa sağlık skoru: 80/100** (ceza: bölünmesi gereken not −10, yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
-- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/git-github|git-github]] 21 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
-- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/data-viewers|data-viewers]] 17 KB, [[actions/editor-tools|editor-tools]] 17 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 17 KB, [[actions/settings|settings]] 16 KB, [[actions/terminal|terminal]] 19 KB, [[actions/ui-design|ui-design]] 17 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB
+- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/git-github|git-github]] 21 KB, [[actions/terminal|terminal]] 20 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
+- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/data-viewers|data-viewers]] 17 KB, [[actions/editor-tools|editor-tools]] 17 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 17 KB, [[actions/settings|settings]] 16 KB, [[actions/ui-design|ui-design]] 17 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB
 - Diğer büyük notlar: `docs/brain/DECISIONS.md` 67 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, mcp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/244
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/246
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 1986, `src/i18n/uiTextTheme.ts` 1485, `src/components/FileTree.tsx` 1341, `src/components/GitPanel.tsx` 1221, `src/components/SettingsPage.tsx` 1165, `src/types.ts` 1056
+- En büyük kaynak dosyalar: `src/App.tsx` 2007, `src/i18n/uiTextTheme.ts` 1485, `src/components/FileTree.tsx` 1341, `src/components/GitPanel.tsx` 1221, `src/components/SettingsPage.tsx` 1165, `src/types.ts` 1056
 - Üretim paketi (dist varsa): toplam JS 10827 KB; en büyük: PtyView-DRZbI3No.js 344 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB

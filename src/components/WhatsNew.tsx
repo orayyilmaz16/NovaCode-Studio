@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronRight, ListChecks, Sparkles, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { Markdown } from './Markdown';
 import { useFocusTrap } from '../services/useFocusTrap';
 import type { WhatsNewEntry } from '../services/whatsNew';
+import { TRY_EVENT } from '../services/tryActions';
 
 // Güncelleme sonrası ilk açılış karşılaması: yeni sürüm ve notları. Düz yüzey, tek vurgu (indigo); metin 8 dilde, notlar derlemeden gömülü.
 export const WhatsNew: React.FC<{
@@ -18,6 +19,7 @@ export const WhatsNew: React.FC<{
   const ref = useRef<HTMLDivElement>(null);
   useFocusTrap(ref, true, onClose);
   const [open, setOpen] = useState<string | null>(null);
+  useEffect(() => { window.addEventListener(TRY_EVENT, onClose); return () => window.removeEventListener(TRY_EVENT, onClose); }, [onClose]); // "denemek için tıkla" eylemi başlayınca karşılama kapanır
   const [latest, ...older] = entries;
   const btn = 'h-8 px-3 rounded-md text-[12.5px] flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors';
 

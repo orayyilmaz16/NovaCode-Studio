@@ -1,4 +1,5 @@
 import React from 'react';
+import { parseTryLink, requestTry } from '../services/tryActions';
 import { MermaidBlock } from './MermaidBlock';
 import { MdCodeBlock } from './MdCodeBlock';
 import { MdTable } from './MdTable';
@@ -11,7 +12,9 @@ import '../i18n/uiTextAiPreview';
 // Desteklenen: başlıklar, kod çiti (kopyala düğmesiyle), satır içi kod, kalın/italik, bağlantı, madde/numaralı liste, görev listesi (salt okunur
 // onay kutusu), tablo (GFM, hizalı, sütun başlığına tıklayınca sıralanır), dipnot ([^1] + tanım), alıntı, yatay çizgi.
 function openLink(url: string) {
-  if (/^https:\/\//i.test(url)) void window.electronAPI?.openLink(url);
+  if (/^https:\/\//i.test(url)) { void window.electronAPI?.openLink(url); return; }
+  const act = parseTryLink(url); // "denemek için tıkla" (yalnız sabit eylem listesi)
+  if (act) requestTry(act);
 }
 
 // Dipnot başvurusunu üst simge numarasına çevirir; tıklayınca ilgili dipnota kaydırır (dışa aktarmada düz sayıya döner)

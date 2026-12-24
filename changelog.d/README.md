@@ -23,6 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261224-192210-yenilikler-dene-6c9c|improve · Yenilikler'de deneme bağlantıları]] → [[updates]] · [[search-palette]] · [[settings]]
+- [[20261224-192209-port-onizleme-e54d|feat · Porttan önizlemeye]] → [[preview]] · [[terminal]]
 - [[20261224-191501-gezinti-izi-menusu-c060|feat · Gezinti izi menüsü]] → [[git-github]]
 - [[20261224-190530-tema-duzenleyici-b6fd|feat · Tema düzenleyici]] → [[preview]] · [[settings]] · [[ui-design]]
 

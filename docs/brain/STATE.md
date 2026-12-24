@@ -159,7 +159,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 1985 |
+| `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
 | `src/types.ts` | 1055 |
 
@@ -241,7 +241,7 @@
 | `src/components/LayoutMenu.tsx` | 168 |
 | `src/components/LocationPicker.tsx` | 285 |
 | `src/components/Logo.tsx` | 36 |
-| `src/components/Markdown.tsx` | 135 |
+| `src/components/Markdown.tsx` | 138 |
 | `src/components/McpActivity.tsx` | 29 |
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
@@ -264,9 +264,9 @@
 | `src/components/OpenApiView.tsx` | 87 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
-| `src/components/PortsPanel.tsx` | 152 |
+| `src/components/PortsPanel.tsx` | 153 |
 | `src/components/PresenceBadge.tsx` | 24 |
-| `src/components/Preview.tsx` | 389 |
+| `src/components/Preview.tsx` | 392 |
 | `src/components/ProblemsPanel.tsx` | 87 |
 | `src/components/ProductHost.tsx` | 104 |
 | `src/components/PromptLibrary.tsx` | 151 |
@@ -306,7 +306,7 @@
 | `src/components/TunnelDialog.tsx` | 132 |
 | `src/components/TunnelHost.tsx` | 37 |
 | `src/components/UpdateDialog.tsx` | 157 |
-| `src/components/WhatsNew.tsx` | 91 |
+| `src/components/WhatsNew.tsx` | 93 |
 | `src/components/WindowControls.tsx` | 48 |
 | `src/components/WorkspaceSettingsIo.tsx` | 76 |
 
@@ -438,7 +438,7 @@
 | `src/services/partialApproval.ts` | 45 |
 | `src/services/personaLang.ts` | 30 |
 | `src/services/pinnedTabs.ts` | 57 |
-| `src/services/ports.ts` | 24 |
+| `src/services/ports.ts` | 28 |
 | `src/services/prettierCore.ts` | 84 |
 | `src/services/previewKind.ts` | 11 |
 | `src/services/problems.ts` | 165 |
@@ -495,6 +495,7 @@
 | `src/services/tokenGuides.ts` | 188 |
 | `src/services/treeFilter.ts` | 50 |
 | `src/services/trustService.ts` | 94 |
+| `src/services/tryActions.ts` | 14 |
 | `src/services/updateService.ts` | 31 |
 | `src/services/useBackgroundUpdates.ts` | 28 |
 | `src/services/useCollabToken.ts` | 67 |
@@ -552,7 +553,7 @@
 | `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextEdExplorer.ts` | 150 |
 | `src/i18n/uiTextEdNav.ts` | 104 |
-| `src/i18n/uiTextEditor.ts` | 115 |
+| `src/i18n/uiTextEditor.ts` | 118 |
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextExtApi.ts` | 81 |
 | `src/i18n/uiTextExtSandbox.ts` | 124 |
@@ -807,6 +808,7 @@
 | `scripts/tests/paths.test.cjs` | 88 |
 | `scripts/tests/perf.test.cjs` | 90 |
 | `scripts/tests/pinned-tabs.test.cjs` | 47 |
+| `scripts/tests/port-preview.test.cjs` | 35 |
 | `scripts/tests/ports.test.cjs` | 101 |
 | `scripts/tests/pr-summary.test.cjs` | 35 |
 | `scripts/tests/pre-push.test.cjs` | 25 |
@@ -891,6 +893,7 @@
 | `scripts/tests/triage.test.cjs` | 63 |
 | `scripts/tests/trust-dialog.test.cjs` | 135 |
 | `scripts/tests/trust.test.cjs` | 95 |
+| `scripts/tests/try-actions.test.cjs` | 31 |
 | `scripts/tests/update.test.cjs` | 291 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 497 |

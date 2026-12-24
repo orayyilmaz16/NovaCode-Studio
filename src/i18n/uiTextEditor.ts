@@ -108,6 +108,9 @@ export const EDITOR_TEXT = {
   bcEmpty: {
     tr: "(boş klasör)", en: "(empty folder)", de: "(leerer Ordner)", ru: "(пустая папка)", ar: "(مجلد فارغ)", es: "(carpeta vacía)", fr: "(dossier vide)", az: "(boş qovluq)",
   },
+  portsPreview: {
+    tr: "Uygulama içi önizlemede aç", en: "Open in the in-app preview", de: "In der App-Vorschau öffnen", ru: "Открыть во встроенном предпросмотре", ar: "فتح في المعاينة داخل التطبيق", es: "Abrir en la vista previa de la app", fr: "Ouvrir dans l’aperçu intégré", az: "Tətbiqdaxili önizləmədə aç",
+  },
 } satisfies Record<string, Dict>;
 
 export type EditorTextKey = keyof typeof EDITOR_TEXT;
