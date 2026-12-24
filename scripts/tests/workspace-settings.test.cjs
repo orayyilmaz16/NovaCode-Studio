@@ -17,7 +17,7 @@ const diff = (values) => JSON.stringify({ app: 'novacode-studio', kind: 'setting
     ok(req({ root: null }).error === 'no-workspace' && req({ root: 5 }).error === 'no-workspace', 'klasör yoksa reddedilir');
     ok(req({ trusted: false }).error === 'untrusted' && !fs.existsSync(path.join(ws, '.nova')), 'güvenilmeyen klasöre hiçbir şey yazılmaz (.nova bile oluşmaz)');
     for (const bad of ['', 5, null, '{bozuk', '[]', '"x"', JSON.stringify({ kind: 'baska', values: {} }), JSON.stringify({ kind: 'settings-diff' }), JSON.stringify({ kind: 'settings-diff', values: [] }),
-      diff({ 'a/b': 1 }), diff({ '../x': 1 }), diff({ fontSize: { a: 1 } }), diff({ fontSize: null }), diff({ fontSize: 'x'.repeat(501) }), diff({ fontSize: Infinity }), 'x'.repeat(W.MAX_BYTES + 1), diff({ a: 1 }).replace('}', '\u0000}')]) {
+      diff({ 'a/b': 1 }), diff({ '../x': 1 }), diff({ fontSize: { a: 1 } }), diff({ fontSize: null }), diff({ fontSize: 'x'.repeat(501) }), diff({ fontSize: Infinity }), 'x'.repeat(W.MAX_BYTES + 1), diff({ a: 1 }).slice(0, -1) + '\u0000}']) {
       if (req({ text: bad }).error !== 'bad-text') ok(false, `biçim reddedilmeli: ${String(bad).slice(0, 50)}`);
     }
     ok(true, 'biçim: bozuk JSON, yanlış tür, dizi, yol benzeri anahtar, ilkel olmayan değer, aşırı boyut, NUL reddedilir');

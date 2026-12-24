@@ -112,7 +112,7 @@ function buildJpeg({ gps } = {}) {
     ok(/````python/.test(md), 'Markdown: kodda ``` varsa çit uzar');
     ok(!vt.notebookToMarkdown(nb, '', false).includes('merhaba'), 'Markdown: çıktısız seçenek');
     const html = vt.notebookToHtml(nb, '<img src=x onerror=alert(1)>');
-    ok(!/<script|<b>|<img src=x/.test(html) && html.includes('&lt;b&gt;merhaba&lt;/b&gt;') && html.includes('&lt;img src=x'), 'HTML: tüm metin kaçışlı, html/javascript çıktısı yazılmaz', html);
+    ok(['<script', '<b>', '<img src=x'].every((tag) => !html.includes(tag)) && html.includes('&lt;b&gt;merhaba&lt;/b&gt;') && html.includes('&lt;img src=x'), 'HTML: tüm metin kaçışlı, html/javascript çıktısı yazılmaz', html);
     ok(!html.includes('alert(1)</script>') && html.includes('düz'), 'HTML: text/html çıktısı yerine text/plain');
     ok(vt.cellOutputsText(nb, 1).includes('merhaba') && vt.cellOutputsText(nb, 9) === '' && vt.cellOutputsText(nb, 0) === '', 'hücre çıktısı metni');
 
