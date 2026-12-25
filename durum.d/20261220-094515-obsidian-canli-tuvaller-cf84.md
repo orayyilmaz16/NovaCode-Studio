@@ -1,1 +1,0 @@
-- 20.12.2026: Gerçek Obsidian 1.15.1'de (yalıtılmış profil) 5 tuval, 50 metin kutusu ölçüldü: kırpılan 0. obsidian:live aracı, nodeHeight kalibrasyonu, AKIS/SURUM/GUVEN tuvalleri, KOD tuvalinde group katmanlar. Obsidian'da gözle kontrol artık gerekmiyor. Açık: analitik ENDPOINT alan adı bekliyor; eski-00/01 gerçek GitHub girişi. <!-- alan: obsidian -->

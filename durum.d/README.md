@@ -11,6 +11,8 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261225-065444-ozellik-dilim-16-baglam-f3b5|25.12.2026 · ozellik-dilim-16-baglam]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
+- [[20261225-065443-ozellik-dilim-16-pr-8600|25.12.2026 · ozellik-dilim-16-pr]] → [[git-github]]
 - [[20261225-063212-ozellik-dilim-15-parquet-2344|25.12.2026 · ozellik-dilim-15-parquet]] → [[data-viewers]]
 - [[20261225-061058-ozellik-dilim-14-kayit-55fd|25.12.2026 · ozellik-dilim-14-kayit]] → [[terminal]]
 - [[20261225-061057-ozellik-dilim-14-plan-f300|25.12.2026 · ozellik-dilim-14-plan]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
@@ -69,8 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 - [[20261221-080405-hata-dongusu-son-acilanlar-4c65|21.12.2026 · hata-dongusu-son-acilanlar]] → [[search-palette]]
 - [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]] → [[doc-sync]]
-- [[20261220-094515-obsidian-canli-tuvaller-cf84|20.12.2026 · obsidian-canli-tuvaller]] → [[obsidian]]
-- [[20261220-092243-tuval-okunurluk-085d|20.12.2026 · tuval-okunurluk]] → [[obsidian]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

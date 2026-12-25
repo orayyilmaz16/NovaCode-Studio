@@ -49,6 +49,9 @@ export interface ReadFileFailure {
   size?: number;
 }
 
+export interface GithubPull { number: number; title: string; author: string; draft: boolean; head: string; base: string; sha: string; updated: string; url: string }
+export interface GithubPrDetail { number: number; title: string; body: string; mergeable: string; additions: number; deletions: number; changedFiles: number; checks: { state: 'success' | 'failure' | 'pending' | 'none'; items: { name: string; status: string; conclusion: string }[] }; comments: { author: string; at: string; text: string }[] }
+
 export interface FileItem {
   id: string;
   name: string;
@@ -611,6 +614,7 @@ export interface ElectronBridge {
     runs?: () => Promise<AgentRunInfo[]>;
     runsClear?: () => Promise<{ success: boolean }>;
     /** Sağlayıcıya her istekte giden proje yönerge dosyası (içerik dönmez): ad, karakter sayısı, kesildi mi. */
+    modelContext?: (model: string) => Promise<{ success: true; context: number | null } | { success: false; error: string }>;
     projectInstructions?: () => Promise<{ file: string; chars: number; truncated: boolean; max: number } | null>;
     /** Ajan geçmişi (isteğe bağlı, varsayılan kapalı, yalnız yerel, 30 gün). */
     history?: () => Promise<AgentHistory>;
@@ -968,6 +972,8 @@ export interface ElectronBridge {
     repoFile: (fullName: string, path: string) => Promise<{ ok: true; text: string } | { ok: false; error: string }>;
     repoCommit: (fullName: string, sha: string) => Promise<{ ok: true; files: { name: string; status: string; add: number; del: number }[] } | { ok: false; error: string }>;
     repoInfo: (repoPath: string) => Promise<GithubRepoInfo>;
+    prList: (repoPath: string) => Promise<{ success: true; pulls: GithubPull[] } | { success: false; error: string; detail?: string }>;
+    prDetail: (repoPath: string, number: number) => Promise<{ success: true; detail: GithubPrDetail } | { success: false; error: string; detail?: string }>;
     createPr: (repoPath: string, input: { title: string; body?: string; draft?: boolean }) => Promise<{ success: boolean; url?: string; number?: number; error?: string; detail?: string }>;
     publishRepo: (repoPath: string, input: { name: string; isPrivate: boolean }) => Promise<{ success: boolean; url?: string; error?: string; detail?: string }>;
     openExternal: (url: string) => Promise<{ success: boolean }>;

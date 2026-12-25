@@ -644,6 +644,36 @@ export const SCM_TEXT = {
   scmWtRemoveConfirm: {
     tr: "«{n}» çalışma ağacı kaldırılsın mı? Klasörü silinir; kaydedilmemiş değişiklik varsa git reddeder.", en: "Remove worktree “{n}”? Its folder is deleted; git refuses if there are uncommitted changes.", de: "Worktree „{n}“ entfernen? Der Ordner wird gelöscht; Git lehnt ab, wenn es ungespeicherte Änderungen gibt.", ru: "Удалить рабочее дерево «{n}»? Папка будет удалена; git откажет, если есть несохранённые изменения.", ar: "إزالة شجرة العمل «{n}»؟ سيُحذف مجلدها؛ يرفض git إن وُجدت تغييرات غير محفوظة.", es: "¿Quitar el árbol de trabajo «{n}»? Se borra su carpeta; git lo rechaza si hay cambios sin confirmar.", fr: "Retirer l’arbre de travail « {n} » ? Son dossier est supprimé ; git refuse s’il y a des modifications non validées.", az: "«{n}» iş ağacı silinsin? Qovluğu silinir; saxlanmamış dəyişiklik varsa git imtina edir.",
   },
+  scmPrTitle: {
+    tr: "Pull request'ler", en: "Pull requests", de: "Pull Requests", ru: "Pull request’ы", ar: "طلبات السحب", es: "Pull requests", fr: "Pull requests", az: "Pull request-lər",
+  },
+  scmPrNone: {
+    tr: "Açık pull request yok.", en: "No open pull requests.", de: "Keine offenen Pull Requests.", ru: "Нет открытых pull request.", ar: "لا توجد طلبات سحب مفتوحة.", es: "No hay pull requests abiertos.", fr: "Aucune pull request ouverte.", az: "Açıq pull request yoxdur.",
+  },
+  scmPrConnect: {
+    tr: "Görmek için GitHub hesabını bağla (Ayarlar).", en: "Connect your GitHub account (Settings) to see them.", de: "Verbinde dein GitHub-Konto (Einstellungen), um sie zu sehen.", ru: "Подключите аккаунт GitHub (Настройки), чтобы увидеть их.", ar: "اربط حساب GitHub (الإعدادات) لعرضها.", es: "Conecta tu cuenta de GitHub (Ajustes) para verlos.", fr: "Connecte ton compte GitHub (Réglages) pour les voir.", az: "Görmək üçün GitHub hesabını qoş (Ayarlar).",
+  },
+  scmPrFail: {
+    tr: "Pull request'ler alınamadı.", en: "Could not load pull requests.", de: "Pull Requests konnten nicht geladen werden.", ru: "Не удалось загрузить pull request’ы.", ar: "تعذّر تحميل طلبات السحب.", es: "No se pudieron cargar los pull requests.", fr: "Impossible de charger les pull requests.", az: "Pull request-lər yüklənmədi.",
+  },
+  scmPrDraft: {
+    tr: "taslak", en: "draft", de: "Entwurf", ru: "черновик", ar: "مسودة", es: "borrador", fr: "brouillon", az: "layihə",
+  },
+  scmPrChecks: {
+    tr: "Kontroller", en: "Checks", de: "Prüfungen", ru: "Проверки", ar: "الفحوصات", es: "Comprobaciones", fr: "Vérifications", az: "Yoxlamalar",
+  },
+  scmPrComments: {
+    tr: "Son yorumlar", en: "Latest comments", de: "Letzte Kommentare", ru: "Последние комментарии", ar: "آخر التعليقات", es: "Últimos comentarios", fr: "Derniers commentaires", az: "Son şərhlər",
+  },
+  scmPrOpen: {
+    tr: "GitHub'da aç", en: "Open on GitHub", de: "Auf GitHub öffnen", ru: "Открыть на GitHub", ar: "فتح على GitHub", es: "Abrir en GitHub", fr: "Ouvrir sur GitHub", az: "GitHub-da aç",
+  },
+  scmPrRefresh: {
+    tr: "Yenile", en: "Refresh", de: "Aktualisieren", ru: "Обновить", ar: "تحديث", es: "Actualizar", fr: "Actualiser", az: "Yenilə",
+  },
+  scmPrFiles: {
+    tr: "{f} dosya · +{a} −{d}", en: "{f} files · +{a} −{d}", de: "{f} Dateien · +{a} −{d}", ru: "{f} файлов · +{a} −{d}", ar: "{f} ملف · +{a} −{d}", es: "{f} archivos · +{a} −{d}", fr: "{f} fichiers · +{a} −{d}", az: "{f} fayl · +{a} −{d}",
+  },
 } satisfies Record<string, Dict>;
 
 export type ScmTextKey = keyof typeof SCM_TEXT;

@@ -135,6 +135,7 @@ let insightAbort = null;
 
 
 // Satır içi tamamlama motoru ayrı modülde (completion.cjs); yerel taban adres denetimleri buradan verilir.
+const modelInfo = require('./model-info.cjs');
 const { COMPLETION_MODEL, completions, COMPLETION_KEEP_ALIVE, COMPLETION_NUM_CTX, pickModel, ensureCompletionModel, warmCompletion, completeCode } = require('./completion.cjs').create({ safeBase, isLoopback });
 
 // ---------- IPC ----------
@@ -295,6 +296,12 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     }
   });
 
+  // Model bağlam penceresi (yalnız loopback Ollama /api/show); model adı doğrulanır, sonuç saklanmaz
+  ipcMain.handle('ai:modelContext', async (_e, model) => {
+    const base = safeBase('ollama').replace(/\/v1$/, '');
+    if (!isLoopback(base)) return { success: false, error: 'not-local' };
+    return modelInfo.modelContext({ base, model, signal: AbortSignal.timeout(4000) });
+  });
   ipcMain.handle('ai:projectInstructions', () => { const r = getRoot(); return r ? describeProjectInstructions(r) : null; });
   ipcMain.handle('ai:runs', () => board.snapshot());
   ipcMain.handle('ai:history', () => getHistory().list());

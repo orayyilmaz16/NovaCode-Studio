@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **306** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **309** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -33,7 +33,7 @@
 		{
 			"id": "ipc-0",
 			"type": "text",
-			"text": "## electron/git (79 kanal)\n\nÖnekler: `git` 64 · `github` 15\n\nİzleyen aksiyonlar: [[git-github]]",
+			"text": "## electron/git (81 kanal)\n\nÖnekler: `git` 64 · `github` 17\n\nİzleyen aksiyonlar: [[git-github]]",
 			"x": 660,
 			"y": 0,
 			"width": 420,
@@ -53,7 +53,7 @@
 		{
 			"id": "ipc-2",
 			"type": "text",
-			"text": "## electron/ai (32 kanal)\n\nÖnekler: `ai` 32\n\nİzleyen aksiyonlar: [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]]",
+			"text": "## electron/ai (33 kanal)\n\nÖnekler: `ai` 33\n\nİzleyen aksiyonlar: [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]]",
 			"x": 660,
 			"y": 400,
 			"width": 420,

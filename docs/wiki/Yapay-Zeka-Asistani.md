@@ -112,3 +112,6 @@ Sohbet kutusunun üstündeki çip, yapay zekâya gidecek etkin dosyayı ve boyut
 
 ## Önce plan ve test üretme (Ajan kipi)
 `/plan <görev>` ajana yalnız numaralı plan yazdırır; onayladığın adımları işaretleyip "Seçilenleri uygula"ya bas, işaretsizler atlanır. `/tests` seçili kod (ya da etkin dosya) için test yazar, çalıştırır ve düzeltir.
+
+## Bağlam göstergesi
+Sohbet kutusunun üstündeki "Bağlam: 3,2k / 32k" son istemin token sayısını modelin bildirdiği en büyük bağlamla karşılaştırır (yerel Ollama). %80'i geçince sarıya döner. Etkin pencere daha küçük olabilir; hiçbir şey otomatik kırpılmaz.

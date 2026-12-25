@@ -52,6 +52,7 @@ import '../i18n/uiTextGitConflict';
 import '../i18n/uiTextGitHist';
 import { lintCommitMessage } from '../services/commitType';
 import { GitWorktreePanel } from './GitWorktreePanel';
+import { GitPrPanel } from './GitPrPanel';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { useSettingValue } from '../services/SettingsContext';
 import { explainGit, splitPath } from '../services/gitExplain';
@@ -1013,6 +1014,11 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       {/* Stash: oluştur / listele / fark / uygula / sil / yeniden adlandır */}
       <Section id="stash" title={t('scmStashes')} count={stashes.length} open={!!open.stash} onToggle={() => tog('stash')}>
         <GitStashPanel repo={repo} stashes={stashes} busy={isBusy} canStash={files.length > 0} run={run} say={say} openDiff={openFileDiff} />
+      </Section>
+
+      {/* Pull request'ler (GitHub oturumu varsa, salt okunur) */}
+      <Section title={t('scmPrTitle')} open={!!open.prs} onToggle={() => tog('prs')}>
+        {open.prs && <GitPrPanel repo={repo} connected={auth.connected} />}
       </Section>
 
       {/* Çalışma ağaçları (git worktree) */}
