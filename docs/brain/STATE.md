@@ -223,7 +223,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1034 |
+| `src/components/EditorArea.tsx` | 1036 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
@@ -250,7 +250,7 @@
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/ImageCompare.tsx` | 130 |
 | `src/components/ImageView.tsx` | 160 |
-| `src/components/InlineEditCard.tsx` | 71 |
+| `src/components/InlineEditCard.tsx` | 72 |
 | `src/components/JsonStreamView.tsx` | 261 |
 | `src/components/JsonTreeView.tsx` | 128 |
 | `src/components/KeybindingsEditor.tsx` | 159 |
@@ -445,7 +445,7 @@
 | `src/services/imageInfo.ts` | 27 |
 | `src/services/indentTools.ts` | 13 |
 | `src/services/indentUndo.ts` | 33 |
-| `src/services/inlineEdit.ts` | 77 |
+| `src/services/inlineEdit.ts` | 82 |
 | `src/services/jsonStream.ts` | 140 |
 | `src/services/jsonTree.ts` | 79 |
 | `src/services/keybindings.ts` | 315 |
@@ -588,7 +588,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1182 |
+| `src/i18n/uiTextAi.ts` | 1185 |
 | `src/i18n/uiTextAiChat.ts` | 209 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -778,6 +778,7 @@
 | `scripts/tests/deps.test.cjs` | 69 |
 | `scripts/tests/devcontainer.test.cjs` | 109 |
 | `scripts/tests/diagram-export.test.cjs` | 31 |
+| `scripts/tests/doc-gen.test.cjs` | 33 |
 | `scripts/tests/doc-secrets.test.cjs` | 62 |
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
@@ -1044,7 +1045,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1893 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1894 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 156 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

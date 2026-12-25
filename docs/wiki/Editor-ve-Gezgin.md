@@ -145,3 +145,6 @@ Büyük JSON ağaç görünümünde **Anahtar/değer ara** kutusuna yaz: eşleş
 
 ## Yapay zekâyla satır içi düzenleme
 Kodu seç, `Ctrl+K Ctrl+I` bas (ya da sağ tık → Yapay zekâ ile düzenle), değişikliği yaz, farkı incele; kabul et, reddet ya da yeniden dene. Kabul yalnız açık belgeyi değiştirir, `Ctrl+Z` geri alır. Seçim en çok 1500 karakter; gizli dosyalar hiç gönderilmez; yalnız yerel model.
+
+## Yapay zekâyla belge yorumu ekle
+İşlev ya da sınıfları seç, sağ tık menüsünden "Belge yorumu ekle (yapay zekâ, eksikse)"yi seç. Yalnız eksik belge yorumları eklenir; kabul etmeden önce farkı incelersin (Ctrl+Z geri alır).

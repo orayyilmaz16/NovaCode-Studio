@@ -1175,6 +1175,9 @@ export const AI_TEXT = {
   aboutCrashPrivacy: {
     tr: "Günlükteki gizli değerler maskelenir, kullanıcı adı yolları gizlenir; yalnız yerel modele gider, saklanmaz. Son kayıtlar analiz edilir.", en: "Secret-like values are masked and user-name paths hidden; it goes only to the local model and is not stored. The most recent entries are analyzed.", de: "Geheimnisähnliche Werte werden maskiert, Benutzernamen in Pfaden verborgen; es geht nur an das lokale Modell und wird nicht gespeichert. Die neuesten Einträge werden analysiert.", ru: "Секретоподобные значения маскируются, имена пользователей в путях скрываются; данные идут только в локальную модель и не сохраняются. Анализируются последние записи.", ar: "تُخفى القيم الشبيهة بالأسرار وأسماء المستخدمين في المسارات؛ تذهب إلى النموذج المحلي فقط ولا تُحفظ. تُحلَّل أحدث السجلات.", es: "Los valores tipo secreto se enmascaran y los nombres de usuario en rutas se ocultan; va solo al modelo local y no se guarda. Se analizan las entradas más recientes.", fr: "Les valeurs de type secret sont masquées et les noms d’utilisateur dans les chemins cachés ; envoi au modèle local uniquement, sans stockage. Les entrées les plus récentes sont analysées.", az: "Sirr kimi dəyərlər maskalanır, yollardakı istifadəçi adları gizlədilir; yalnız yerli modelə gedir, saxlanmır. Ən son qeydlər təhlil edilir.",
   },
+  docGenMenu: {
+    tr: "Belge yorumu ekle (yapay zekâ, eksikse)", en: "Add doc comment (AI, if missing)", de: "Dokukommentar ergänzen (KI, falls fehlend)", ru: "Добавить doc-комментарий (ИИ, если нет)", ar: "إضافة تعليق توثيقي (ذكاء اصطناعي، إن لم يوجد)", es: "Añadir comentario de documentación (IA, si falta)", fr: "Ajouter un commentaire de doc (IA, si absent)", az: "Sənəd şərhi əlavə et (süni intellekt, yoxdursa)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

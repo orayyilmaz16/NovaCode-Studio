@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 28: G36 belge yorumu üretici (kısmi). Açık: toplu belgesiz dışa aktarımlar listesi yok. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 27: G51 çökme günlüğü analizi. Açık: sonuç kopyalama düğmesi yok; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 26: G77 yerel kullanım istatistikleri. Açık: kapatma ayarı yok (yalnız sıfırla); tamamlama/ask kabulleri sayılmaz. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 25: G78 istem sürümleme (kısmi). Açık: özel yönerge (persona) ve klasör komutları için geçmiş yok. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 7. iş yükü dilim 21: G74 görev geçmişi (kısmi). Açık: çıkış kodu ve süre yok (görevler ortak terminalde, kabuk blokları eşleştirilmedi). <!-- alan: search-palette -->
 - 25.12.2026: 7. iş yükü dilim 20: G24 bağlam setleri. Açık: set tek metindir, dosya listesi ayrı yönetilmez; ayar ekranında listelenmez. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 19: G46 düşünme izi. Açık: izi kopyalamaya dahil etme seçeneği yok; reasoning_content alanlı sağlayıcılar ele alınmadı. <!-- alan: ai-assistant -->
-- 25.12.2026: 7. iş yükü dilim 18: G43 sohbet JSON dışa/içe aktarma. Açık: içe aktarma yalnız JSON (Markdown değil); maskeleme sezgisel. <!-- alan: ai-assistant -->
 <!-- durum:end -->
