@@ -31,3 +31,6 @@ Düzenleme araçları (`write_file`, `replace_in_file`, `edit_lines`) için onay
 
 ## Ret gerekçesi (G12, kısmi)
 Düzenleme onay kartında **Reddet + neden**: kullanıcı kısa bir gerekçe yazar (en çok 300 karakter; denetim karakterleri atılır, `cleanReason`). `ai:approve` 4. argüman olarak alır, yalnız ret kararında saklar; araç sonucu `Kullanıcı reddetti. Gerekçe (kullanıcı): …` olarak modele döner, ajan aynı değişikliği tekrarlamaz. Kabulde gerekçe yok sayılır. Gerekçe yalnız kullanıcının yerel modeline gider. Satır/parça bazlı kabul (`ApprovalLines`) ve oturum izni zaten vardı; dosyalar arası "değişiklik seti" toplu görünümü (G12'nin kalanı) açık.
+
+## Değişen dosya rozetleri (G65)
+Ana süreç `done` olayında `changed` listesini yollar; `src/services/agentTouched.ts` (bellek içi, en çok 200 yol, ayraç/harf duyarsız) son turun kümesini tutar. Gezginde o dosyalar mor noktayla işaretlenir; sohbetin altında **N dosya değişti · sıradakini incele** çubuğu her tıklamada sıradaki dosyayı açar (döngüsel), X rozetleri temizler. Diske yazılmaz, yeni IPC yok. Test: `agent-touched.test.cjs`. Sekme rozeti açık.

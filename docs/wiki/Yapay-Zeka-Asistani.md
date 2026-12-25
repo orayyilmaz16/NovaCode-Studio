@@ -143,3 +143,6 @@ Gezgindeki dosya, klasör ya da sekmeyi sohbet kutusuna sürükle: `@` anması o
 
 ## Gerekçeli ret
 Düzenleme onay kartında **Reddet + neden** seç; yazdığın not (en çok 300 karakter) ajana döner, aynı değişikliği tekrarlamaz.
+
+## Ajanın değiştirdiği dosyalar
+Ajanın son turda değiştirdiği dosyalar gezginde noktayla işaretlenir; sohbetin altındaki çubuk onları sırayla açıp incelemeni sağlar.

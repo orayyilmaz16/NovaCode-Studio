@@ -143,3 +143,6 @@ Drag a file, folder or tab from the explorer onto the chat box to add it as an `
 
 ## Deny with a reason
 On an edit approval card choose **Deny + reason**; your note (max 300 characters) goes back to the agent so it does not repeat the change.
+
+## Files changed by the agent
+Files the agent changed in its last run get a dot in the explorer; the bar under the chat opens them one by one for review.
