@@ -147,3 +147,6 @@ Select code and press `Ctrl+K Ctrl+I` (or right-click → Edit with AI), describ
 
 ## Add doc comments with AI
 Select functions or classes and choose "Add doc comment (AI, if missing)" from the context menu. Only missing doc comments are added; you review the diff before accepting (Ctrl+Z undoes it).
+
+## Generate code from a comment
+Put the cursor on a comment line (or select several) and choose "Generate code from comment (AI)" from the context menu. The comment stays and the implementation is added below; you review the diff first.

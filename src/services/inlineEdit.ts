@@ -80,3 +80,8 @@ export function requestInlineEdit(d: InlineEditDetail): void {
 
 /** Belge yorumu üretici (G36): yalnız EKSİK belge yorumlarını ekler (JSDoc/TSDoc, docstring, /// vb. dile göre); kodu ve var olan yorumları değiştirmez. */
 export const DOC_GEN_INSTRUCTION = 'Add a documentation comment (JSDoc/TSDoc, docstring or the language\'s usual doc-comment style) to each function, method or class in the snippet that has none. Do not change any code or existing comments. If everything is already documented, return the snippet unchanged.';
+
+/** Yorumdan kod üretme (G33): seçili (ya da imlecin olduğu) yorum satırlarını KORUR, hemen altına uygulamayı ekler; başka koda dokunmaz. */
+export const FROM_COMMENT_INSTRUCTION = 'The snippet is a comment describing what to implement. Keep the comment exactly as is and add the implementation right below it, in the same language and style. Do not add explanations outside code. Do not touch other code.';
+/** Satır bir yorum satırı mı (// # -- ; /* * ) */
+export const isCommentLine = (line: string): boolean => /^\s*(\/\/|#|--|;|\/\*|\*)/.test(line);
