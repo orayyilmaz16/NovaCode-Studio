@@ -53,7 +53,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 ## 5. Editörde yapay zekâ
 - [x] **G31 · Satır içi düzenleme (Ctrl+K) (M):** seçili kodu doğal dille değiştir; sonuç editörde fark olarak (satır içi) gösterilir, kabul/ret/yeniden dene. Tek istek, ajan döngüsü yok. *Risk düşük.*
 - [ ] **G32 · Sonraki düzenleme tahmini (L):** son düzenlemelerin örüntüsüne göre "sıradaki değişiklik" önerisi (aynı kalıbı başka yerde uygula); Tab ile atla/kabul. Yerel model; kapalı varsayılan. *Risk orta (gürültü; kalite eşiği).*
-- [ ] **G33 · Kod yorumundan kod üretme (S):** `// TODO(ai): ...` ya da `# ai: ...` satırı kod lens'inde "üret" düğmesi çıkarır; sonuç fark onayıyla eklenir. *Risk düşük.*
+- [x] **G33 · Kod yorumundan kod üretme (S):** `// TODO(ai): ...` ya da `# ai: ...` satırı kod lens'inde "üret" düğmesi çıkarır; sonuç fark onayıyla eklenir. *Risk düşük.*
 - [x] **G34 · "Bunu açıkla" ve "neden böyle?" hover'ı (S):** seçimde bağlam menüsü: açıkla, basitleştir, performansı yorumla, güvenlik açığı var mı. Çıktı sohbette değil küçük bir yüzen kartta; kopyala/sohbete taşı. *Risk düşük.*
 - [ ] **G35 · Toplu yeniden düzenleme tarifleri (M):** "tüm `var` → `const`", "callback → async/await" gibi tarifler: ajan değişiklik setini üretir, dosya dosya önizleme (G12) ile uygulanır. Dönüşüm tarifleri yerelde `.nova/recipes/`. *Risk orta (geniş etki: önizleme zorunlu).*
 - [x] **G36 (kısmi) · Belgelendirme üretici (S):** fonksiyon/sınıf için JSDoc/docstring önerisi (yalnız eksikse), toplu "belgesiz dışa aktarımlar" listesi. *Risk düşük.*

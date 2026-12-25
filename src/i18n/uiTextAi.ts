@@ -1178,6 +1178,9 @@ export const AI_TEXT = {
   docGenMenu: {
     tr: "Belge yorumu ekle (yapay zekâ, eksikse)", en: "Add doc comment (AI, if missing)", de: "Dokukommentar ergänzen (KI, falls fehlend)", ru: "Добавить doc-комментарий (ИИ, если нет)", ar: "إضافة تعليق توثيقي (ذكاء اصطناعي، إن لم يوجد)", es: "Añadir comentario de documentación (IA, si falta)", fr: "Ajouter un commentaire de doc (IA, si absent)", az: "Sənəd şərhi əlavə et (süni intellekt, yoxdursa)",
   },
+  fromCommentMenu: {
+    tr: "Yorumdan kod üret (yapay zekâ)", en: "Generate code from comment (AI)", de: "Code aus Kommentar erzeugen (KI)", ru: "Сгенерировать код из комментария (ИИ)", ar: "إنشاء كود من التعليق (ذكاء اصطناعي)", es: "Generar código desde el comentario (IA)", fr: "Générer du code depuis le commentaire (IA)", az: "Şərhdən kod yarat (süni intellekt)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

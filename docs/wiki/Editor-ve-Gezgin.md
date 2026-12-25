@@ -148,3 +148,6 @@ Kodu seç, `Ctrl+K Ctrl+I` bas (ya da sağ tık → Yapay zekâ ile düzenle), d
 
 ## Yapay zekâyla belge yorumu ekle
 İşlev ya da sınıfları seç, sağ tık menüsünden "Belge yorumu ekle (yapay zekâ, eksikse)"yi seç. Yalnız eksik belge yorumları eklenir; kabul etmeden önce farkı incelersin (Ctrl+Z geri alır).
+
+## Yorumdan kod üret
+İmleci bir yorum satırına koy (ya da birkaç satır seç), sağ tık menüsünden "Yorumdan kod üret (yapay zekâ)"yı seç. Yorum kalır, uygulama altına eklenir; önce farkı incelersin.

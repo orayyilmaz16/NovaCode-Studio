@@ -47,7 +47,7 @@ import { RenamePreview } from './RenamePreview';
 import { TabContextMenu, type TabMenuState } from './TabContextMenu';
 import { NOVA_PATH_MIME } from '../services/contextMentions';
 import { CODE_KINDS, requestCodeAsk } from '../services/codeAsk';
-import { DOC_GEN_INSTRUCTION, requestInlineEdit } from '../services/inlineEdit';
+import { DOC_GEN_INSTRUCTION, FROM_COMMENT_INSTRUCTION, isCommentLine, requestInlineEdit } from '../services/inlineEdit';
 import { InlineEditCard } from './InlineEditCard';
 import { CodeAskCard } from './CodeAskCard';
 
@@ -909,9 +909,10 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               // Bağlam menüsü: seçili kod için yapay zekâ kartı (açıkla / basitleştir / performans / güvenlik); gizli dosyada kart kendisi reddeder
               CODE_KINDS.forEach((kind, i) => ed.addAction({ id: `nova.codeAsk.${kind}`, label: t(({ 'code-explain': 'cakExplain', 'code-simplify': 'cakSimplify', 'code-perf': 'cakPerf', 'code-security': 'cakSecurity' } as const)[kind]), contextMenuGroupId: '9_nova_ai', contextMenuOrder: i + 1, precondition: 'editorHasSelection', run: (e: any) => { const sel = e.getSelection(); const m = e.getModel(); if (sel && m && !sel.isEmpty()) requestCodeAsk({ kind, file: m.uri.scheme === 'file' ? m.uri.fsPath : '', lang: m.getLanguageId(), code: m.getValueInRange(sel) }); } }));
               // Satır içi düzenleme (G31): Ctrl+K Ctrl+I ya da bağlam menüsü; kart talimat sorar, fark gösterir, kabulde yalnız seçim değişir (Ctrl+Z ile geri alınır)
-              const inlineEditRun = (e: any, preset?: string) => {
-                const sel = e.getSelection(); const m = e.getModel();
-                if (!sel || !m || sel.isEmpty() || m.uri.scheme === 'inmemory') return;
+              const inlineEditRun = (e: any, preset?: string, lineIfEmpty = false) => {
+                let sel = e.getSelection(); const m = e.getModel();
+                if (sel && m && sel.isEmpty() && lineIfEmpty && isCommentLine(m.getLineContent(sel.startLineNumber))) { const ln = sel.startLineNumber; sel = { ...sel, startLineNumber: ln, startColumn: 1, endLineNumber: ln, endColumn: m.getLineMaxColumn(ln) }; }
+                if (!sel || !m || (sel.isEmpty?.() ?? (sel.startLineNumber === sel.endLineNumber && sel.startColumn === sel.endColumn)) || m.uri.scheme === 'inmemory') return;
                 const code = m.getValueInRange(sel);
                 requestInlineEdit({ file: m.uri.scheme === 'file' ? m.uri.fsPath : '', lang: m.getLanguageId(), code, preset, apply: (text) => {
                   if (m.isDisposed() || m.getValueInRange(sel) !== code) return false; // belge bu arada değiştiyse uygulanmaz
@@ -919,6 +920,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                 } });
               };
               ed.addAction({ id: 'nova.inlineEdit', label: t('iedMenu'), keybindings: [mon.KeyMod.chord(mon.KeyMod.CtrlCmd | mon.KeyCode.KeyK, mon.KeyMod.CtrlCmd | mon.KeyCode.KeyI)], contextMenuGroupId: '9_nova_ai', contextMenuOrder: 0, precondition: 'editorHasSelection && !editorReadonly', run: (e: any) => inlineEditRun(e) });
+              // Yorumdan kod üretme (G33): seçili ya da imlecin bulunduğu yorum satırı korunur, altına uygulama eklenir (fark onayıyla)
+              ed.addAction({ id: 'nova.fromComment', label: t('fromCommentMenu'), contextMenuGroupId: '9_nova_ai', contextMenuOrder: 0.6, precondition: '!editorReadonly', run: (e: any) => inlineEditRun(e, FROM_COMMENT_INSTRUCTION, true) });
               // Belge yorumu üretici (G36): seçili işlev/sınıfta eksikse belge yorumu ekletir; kod değişmez, sonuç fark onayıyla uygulanır
               ed.addAction({ id: 'nova.docGen', label: t('docGenMenu'), contextMenuGroupId: '9_nova_ai', contextMenuOrder: 0.5, precondition: 'editorHasSelection && !editorReadonly', run: (e: any) => inlineEditRun(e, DOC_GEN_INSTRUCTION) });
               ed.onDidDispose(registerScrollEditor(groupId, ed)); // bölünmüş editörde kaydırma eşitleme (açıksa)
