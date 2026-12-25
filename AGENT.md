@@ -160,6 +160,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 6. iş yükü dilim 14: terminal oturum kaydı .cast (F19). Açık: uygulama içi oynatıcı yok (harici asciinema oynatıcısı). <!-- alan: terminal -->
+- 25.12.2026: 6. iş yükü dilim 14: /plan adım onayı (F13) ve /tests test üretme (F14). Açık: yok. <!-- alan: ai-assistant -->
 - 25.12.2026: 6. iş yükü dilim 13: akışlı JSON yola git (F22 kısmen; içerik araması yok). Açık: akışlı JSON'da değer içeriği araması (ana süreçte tarama gerekir). <!-- alan: data-viewers -->
 - 24.12.2026: 6. iş yükü dilim 12: komut bloğunu yeniden çalıştır (F20; kopyala zaten vardı). Açık: yok. <!-- alan: terminal -->
 - 24.12.2026: 6. iş yükü dilim 11: Yenilikler nova-try bağlantıları (F37), sabit eylem listesi. Açık: yok. <!-- alan: updates -->
@@ -168,6 +170,4 @@ Kurallar:
 - 24.12.2026: 6. iş yükü dilim 9: tema canlı düzenleyici (F34), yerel renk girdisi, ortak kontrast denetimi. Açık: yok. <!-- alan: settings -->
 - 24.12.2026: 6. iş yükü dilim 8: OpenAPI/Swagger önizleme + .http üretimi (F25); js-yaml doğrudan bağımlılık (DECISIONS). Açık: yok. <!-- alan: data-viewers -->
 - 24.12.2026: 6. iş yükü dilim 7: NOVA.md proje hafızası + gönderilen dosyanın görünmesi + sembolik bağ reddi (F12). Açık: yok. <!-- alan: ai-assistant -->
-- 24.12.2026: 6. iş yükü dilim 6: eklenti durumuna çalışma süresi/reddedilen çağrı/izin özeti (F29); F30 zaten vardı. Açık: yok. <!-- alan: extensions -->
-- 24.12.2026: 6. iş yükü dilim 6: test koşusu ekran okuyucu duyuruları (F33). Açık: yok. <!-- alan: ui-design -->
 <!-- durum:end -->

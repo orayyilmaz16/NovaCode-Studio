@@ -1,3 +1,4 @@
+import { TerminalRecorder } from '../services/terminalRecord';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Terminal as XTerm, type IMarker } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
@@ -40,6 +41,10 @@ export interface PtyHandle {
   getFailedBlock: () => { command: string; output: string; exit: number } | null;
   /** Seçilen bloğun komut satırı metni (istem hariç); blok yoksa null. */
   getCommandText: (which: 'last' | 'view') => string | null;
+  /** Oturum kaydı (asciicast): başlat / durdur (maskelenmiş .cast metni + maskelenen yer sayısı; hiçbir şey kaydedilmediyse null) / sürüyor mu. */
+  recordStart: () => void;
+  recordStop: () => { cast: string; masked: number; full: boolean } | null;
+  isRecording: () => boolean;
 }
 
 const MAX_MARKS = 500;
@@ -128,7 +133,8 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, 
     const doFit = () => { if (el.clientWidth > 20 && el.clientHeight > 20) { try { f.fit(); } catch { /* gizliyken boyut yok */ } } };
     doFit();
 
-    const detach = attachPty(id, (d) => x.write(d));
+    let rec: TerminalRecorder | null = null, recAt = 0;
+    const detach = attachPty(id, (d) => { rec?.push(d, Date.now()); x.write(d); });
     // Komut işaretçileri. Kabuk entegrasyonu (OSC 133) açıksa sınır ve çıkış kodu kabuktan gelir (tracker); değilse Enter'a basılan satır işaretlenir (yedek sezgi).
     // Sezgi düzeltmeleri: boş istemde Enter / Ctrl+C sonrası blok açılmaz; çok satırlı (devam istemli) komut ilk satırından işaretlenir. Kaydırma tamponundan düşenler atılır.
     const marks: { start: IMarker; end: IMarker }[] = []; // start: komutun ilk satırı, end: son satırı (çıktı sonrasında başlar)
@@ -256,7 +262,7 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, 
       if (!last || !last.done || typeof last.exit !== 'number' || last.exit === 0) return null;
       return { command: markBlockCommand(lines, last), output: markBlockText(lines, last), exit: last.exit };
     };
-    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true), getText: () => bufferText(buf()), getCommandOutput, getCommandHtml, getFailedBlock, getCommandText });
+    onReady?.(id, { clear: () => x.clear(), focus: () => x.focus(), scrollToCommand, getSelection: () => x.getSelection(), openSearch: () => setSearchOpen(true), getText: () => bufferText(buf()), getCommandOutput, getCommandHtml, getFailedBlock, getCommandText, recordStart: () => { rec = new TerminalRecorder(Date.now()); recAt = Date.now(); }, recordStop: () => { const r = rec; rec = null; if (!r || !r.size) return null; const o = r.finish(x.cols, x.rows, recAt); return { ...o, full: r.full }; }, isRecording: () => !!rec });
     return () => {
       onReady?.(id, null);
       dOsc?.dispose();

@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network, Columns2, Rows2, Download, ClipboardCopy, RotateCcw, Sparkles } from 'lucide-react';
+import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, FolderOpen, CircleX, ScrollText, Bug, FlaskConical, GitBranch, Network, Columns2, Rows2, Download, ClipboardCopy, RotateCcw, Circle, Sparkles } from 'lucide-react';
 import type { ConsoleLog } from '../types';
 import { t } from '../i18n/uiText';
 import { useSettingValue } from '../services/SettingsContext';
@@ -23,7 +23,7 @@ import '../i18n/uiTextTerm'; // komut çıktısı kopyala/kaydet + bölme menüs
 import { countLines, exportFileName, looksSensitive, pipeOutputToText, saveTextFile } from '../services/terminalExport';
 import { addPane, canAddPane, equalize, folderLayout, loadFolderStore, loadStore, MAX_PANES, neighborPane, normalizeSizes, paneRects, rememberFolder, rememberSizes, removePane, resizeAt, saveFolderStore, saveStore, setDir, type FolderStore, type NavDir, type PaneDir, type PaneLayout, type SizeStore } from '../services/terminalLayout';
 import '../i18n/uiTextShellInt'; // kabuk entegrasyonu, hatayı yapay zekâya sor, renkli HTML kopyası metinleri
-import { rerunBlock, runBlockAction } from '../services/terminalBlockOps';
+import { rerunBlock, runBlockAction, toggleRecording } from '../services/terminalBlockOps';
 import { blockLabelKey, buildBlockMenu, buildRerunMenu, rerunLabelKey, type BlockMode, type BlockWhich } from '../services/terminalMenu';
 import { buildAskPayload, isFailure, recipientFor, type AskPayload } from '../services/terminalAsk';
 import { TerminalAskDialog } from './TerminalAskDialog';
@@ -522,6 +522,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   /** Tek komutun çıktısını (komut işaretçilerinden) panoya kopyalar (düz ya da renkli HTML) ya da dosyaya kaydeder; olası parola/anahtar için kısa uyarı verilir. */
   const blockOut = (which: BlockWhich, mode: BlockMode) => (active?.kind === 'pty' ? runBlockAction(ptyHandles.current.get(active.id), which, mode, active.shell, flash) : Promise.resolve());
 
+  const recOut = () => (active?.kind === 'pty' ? toggleRecording(ptyHandles.current.get(active.id), active.shell, flash) : Promise.resolve());
   const rerunOut = (which: BlockWhich) => (active?.kind === 'pty' && active.running ? rerunBlock(ptyHandles.current.get(active.id), which, (line) => api?.pty?.write(active.id, line), flash) : Promise.resolve());
 
   /** Alt+Ok: bölünmüş görünümde komşu bölmeye geçer (komşu yoksa false: tuş kabuğa gider). */
@@ -911,7 +912,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
           ]).concat(buildRerunMenu({ hasTerminal: active?.kind === 'pty' && !!active.running }).flatMap((it) => [
             ...(it.separatorBefore ? [{ separator: true as const }] : []),
             { label: t(rerunLabelKey(it.which)), icon: <RotateCcw size={13} />, disabled: !!it.disabled, hint: it.disabled ? t('tbClassicOnly') : undefined, onClick: () => void rerunOut(it.which) }
-          ]))}
+          ])).concat([{ label: t(active?.kind === 'pty' && ptyHandles.current.get(active.id)?.isRecording() ? 'tbRecStop' : 'tbRecStart'), icon: <Circle size={13} />, disabled: active?.kind !== 'pty', hint: active?.kind !== 'pty' ? t('tbClassicOnly') : undefined, onClick: () => void recOut() }])}
         />
       )}
 

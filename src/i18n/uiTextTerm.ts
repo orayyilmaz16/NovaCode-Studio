@@ -98,6 +98,24 @@ export const TERM_TEXT = {
   tbRerunMulti: {
     tr: "Çok satırlı komut yeniden çalıştırılmaz; seçip komut olarak çalıştır.", en: "Multi-line commands are not re-run; select it and run as a command.", de: "Mehrzeilige Befehle werden nicht erneut ausgeführt; markieren und als Befehl ausführen.", ru: "Многострочные команды не повторяются; выделите и запустите как команду.", ar: "لا تُعاد الأوامر متعددة الأسطر؛ حدّدها وشغّلها كأمر.", es: "Los comandos de varias líneas no se repiten; selecciónalo y ejecútalo como comando.", fr: "Les commandes multilignes ne sont pas relancées ; sélectionne-la et lance-la comme commande.", az: "Çoxsətirli əmrlər təkrar işə salınmır; onu seçib əmr kimi işə sal.",
   },
+  tbRecStart: {
+    tr: "Oturum kaydını başlat", en: "Start session recording", de: "Sitzungsaufzeichnung starten", ru: "Начать запись сеанса", ar: "بدء تسجيل الجلسة", es: "Iniciar grabación de la sesión", fr: "Démarrer l’enregistrement de la session", az: "Sessiya qeydini başlat",
+  },
+  tbRecStop: {
+    tr: "Kaydı durdur ve kaydet (.cast)", en: "Stop recording and save (.cast)", de: "Aufzeichnung beenden und speichern (.cast)", ru: "Остановить запись и сохранить (.cast)", ar: "إيقاف التسجيل وحفظه (.cast)", es: "Detener grabación y guardar (.cast)", fr: "Arrêter et enregistrer (.cast)", az: "Qeydi dayandır və saxla (.cast)",
+  },
+  tbRecStarted: {
+    tr: "Kayıt başladı: yalnız çıktı, bellekte; durdurunca sırlar maskelenir.", en: "Recording started: output only, in memory; secrets are masked when you stop.", de: "Aufzeichnung gestartet: nur Ausgabe, im Speicher; Geheimnisse werden beim Beenden maskiert.", ru: "Запись началась: только вывод, в памяти; секреты маскируются при остановке.", ar: "بدأ التسجيل: المخرجات فقط وفي الذاكرة؛ تُخفى الأسرار عند الإيقاف.", es: "Grabación iniciada: solo salida, en memoria; los secretos se enmascaran al detener.", fr: "Enregistrement démarré : sortie seulement, en mémoire ; les secrets sont masqués à l’arrêt.", az: "Qeyd başladı: yalnız çıxış, yaddaşda; dayandıranda sirlər maskalanır.",
+  },
+  tbRecSaved: {
+    tr: "Kayıt kaydedildi ({n} yer maskelendi).", en: "Recording saved ({n} masked).", de: "Aufzeichnung gespeichert ({n} maskiert).", ru: "Запись сохранена (замаскировано: {n}).", ar: "حُفظ التسجيل (أُخفي {n}).", es: "Grabación guardada ({n} enmascarados).", fr: "Enregistrement sauvegardé ({n} masqués).", az: "Qeyd saxlandı ({n} maskalandı).",
+  },
+  tbRecFull: {
+    tr: "Kayıt sınıra ulaştı (5 MB); bu kadarı kaydedildi.", en: "Recording hit the limit (5 MB); this part was saved.", de: "Aufzeichnung hat das Limit erreicht (5 MB); dieser Teil wurde gespeichert.", ru: "Запись достигла лимита (5 МБ); сохранена эта часть.", ar: "بلغ التسجيل الحد (5 ميغابايت)؛ حُفظ هذا الجزء.", es: "La grabación alcanzó el límite (5 MB); se guardó esta parte.", fr: "L’enregistrement a atteint la limite (5 Mo) ; cette partie est sauvegardée.", az: "Qeyd həddə çatdı (5 MB); bu hissə saxlandı.",
+  },
+  tbRecEmpty: {
+    tr: "Kayıtta çıktı yok.", en: "Nothing was recorded.", de: "Nichts aufgezeichnet.", ru: "Ничего не записано.", ar: "لا يوجد ما سُجّل.", es: "No se grabó nada.", fr: "Rien n’a été enregistré.", az: "Qeyddə çıxış yoxdur.",
+  },
 } satisfies Record<string, Dict>;
 
 export type TermTextKey = keyof typeof TERM_TEXT;

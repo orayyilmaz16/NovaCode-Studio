@@ -809,6 +809,15 @@ export const AI_TEXT = {
   aiProjInstrTip: {
     tr: "Bu dosyanın ilk {n} karakteri her istekte sistem istemine eklenir ve yapay zekâ sağlayıcına gider. Gizli bilgi yazma.", en: "The first {n} characters of this file are added to the system prompt of every request and sent to your AI provider. Do not put secrets in it.", de: "Die ersten {n} Zeichen dieser Datei werden bei jeder Anfrage dem Systemprompt hinzugefügt und an Ihren KI-Anbieter gesendet. Keine Geheimnisse hineinschreiben.", ru: "Первые {n} символов этого файла добавляются в системный промпт каждого запроса и отправляются вашему ИИ-провайдеру. Не храните в нём секреты.", ar: "تُضاف أول {n} حرفًا من هذا الملف إلى موجّه النظام في كل طلب وتُرسل إلى مزوّد الذكاء الاصطناعي لديك. لا تكتب فيه أسرارًا.", es: "Los primeros {n} caracteres de este archivo se añaden al prompt del sistema de cada solicitud y se envían a tu proveedor de IA. No guardes secretos en él.", fr: "Les {n} premiers caractères de ce fichier sont ajoutés au prompt système de chaque requête et envoyés à votre fournisseur d’IA. N’y mettez aucun secret.", az: "Bu faylın ilk {n} simvolu hər sorğunun sistem təlimatına əlavə olunur və süni intellekt təminatçınıza göndərilir. İçinə gizli məlumat yazmayın.",
   },
+  aiPlanTitle: {
+    tr: "Plan — uygulanacak adımları seç", en: "Plan — choose the steps to apply", de: "Plan — Schritte zum Ausführen wählen", ru: "План — выберите шаги для выполнения", ar: "الخطة — اختر الخطوات المراد تنفيذها", es: "Plan: elige los pasos a aplicar", fr: "Plan — choisis les étapes à appliquer", az: "Plan — tətbiq ediləcək addımları seç",
+  },
+  aiPlanApply: {
+    tr: "Seçilenleri uygula ({n})", en: "Apply selected ({n})", de: "Auswahl ausführen ({n})", ru: "Выполнить выбранное ({n})", ar: "تنفيذ المحدد ({n})", es: "Aplicar seleccionados ({n})", fr: "Appliquer la sélection ({n})", az: "Seçilənləri tətbiq et ({n})",
+  },
+  aiPlanSent: {
+    tr: "Onaylanan adımlar gönderildi", en: "Approved steps sent", de: "Freigegebene Schritte gesendet", ru: "Одобренные шаги отправлены", ar: "أُرسلت الخطوات المعتمدة", es: "Pasos aprobados enviados", fr: "Étapes approuvées envoyées", az: "Təsdiqlənmiş addımlar göndərildi",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

@@ -1,3 +1,5 @@
+import { PlanApproval } from './PlanApproval';
+import { planPrompt, testGenPrompt } from '../services/agentPlan';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown, Check, ShieldAlert, ChevronDown, ChevronRight, Lock, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
@@ -612,13 +614,16 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
   const send = async (raw: string, pv?: Record<string, string>) => {
     let text = raw.trim();
+    let planRun = false; // /plan: yalnız plan istenir, yanıt adım onayıyla gösterilir
     if ((!text && !images.length) || busy || !api) return;
 
     const slash = /^\/([\w-]+)\s*(.*)$/s.exec(text);
     if (slash) {
       const [, name, rest] = slash;
       if (name === 'new') { startNew(); return; }
-      if (name === 'test') { setInput(''); window.dispatchEvent(new Event('nova:run-tests')); return; }
+      if (name === 'plan' && mode === 'agent' && rest.trim()) { text = planPrompt(rest.trim()); planRun = true; }
+      else if (name === 'tests' && mode === 'agent') { text = testGenPrompt(activeFile?.name || '', activeFile && !isSecretFileName(activeFile) ? getSelectedText() : '', rest.trim().slice(0, 200)); }
+      else if (name === 'test') { setInput(''); window.dispatchEvent(new Event('nova:run-tests')); return; }
       if (name === 'agent' && !hasWorkspace) return; // ajan klasör açılmadan etkinleşmez
       if (name === 'ask' || name === 'agent') { switchMode(name); setInput(rest); return; }
       const c = allCustom.find((x) => x.name === name);
@@ -633,7 +638,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     if (mode === 'agent' && !hasWorkspace) return fail(t('aiAgentNeedsFolder'));
 
     const userMsg: ChatMsg = { id: uid(), role: 'user', text: raw.trim() || '🖼', imageCount: images.length || undefined };
-    const botMsg: ChatMsg = { id: uid(), role: 'assistant', text: '', streaming: true };
+    const botMsg: ChatMsg = { id: uid(), role: 'assistant', text: '', streaming: true, ...(planRun ? { plan: true } : {}) };
     const history = [...session.messages, userMsg];
     const runId = uid();
     runRef.current = { runId, sessionId: session.id, msgId: botMsg.id };
@@ -859,6 +864,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                 {m.text ? <MessageText text={m.text} /> : m.streaming && !m.approvals?.some((a) => !a.decided) ? (
                   <span className="flex items-center gap-1.5 text-zinc-500"><Loader2 size={12} className="animate-spin" />{t('aiThinking')}</span>
                 ) : null}
+                {m.plan && m.text && !m.streaming && <PlanApproval text={m.text} busy={busy} onApply={(p) => void send(p)} />}
                 {m.tools && m.tools.length > 0 && <div className="mt-2 mb-1 space-y-1">{m.tools.map((c) => <ToolRow key={c.id} c={c} />)}</div>}
                 {m.tools && m.tools.length > 0 && <AgentSummary tools={m.tools} rootPath={rootPath} onOpenFile={onOpenFile} />}
                 {!busy && m.followups && m.followups.length > 0 && m.id === session?.messages[session.messages.length - 1]?.id && (

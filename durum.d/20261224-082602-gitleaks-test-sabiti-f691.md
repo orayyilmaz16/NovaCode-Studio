@@ -1,1 +1,0 @@
-- 24.12.2026: gitleaks main'de editor-nav4 testindeki sahte api_key sabitini yakaladı (issue 646, otomatik kapandı); test değeri çalışma anında üretir, gitleaks/ignore susturulmadı. Açık: yok <!-- alan: qa-automation -->

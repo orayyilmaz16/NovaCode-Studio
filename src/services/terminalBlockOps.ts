@@ -7,6 +7,18 @@ import type { PtyHandle } from '../components/PtyView';
 import type { BlockMode, BlockWhich } from './terminalMenu';
 import { countLines, exportFileName, looksSensitive, saveTextFile } from './terminalExport';
 import { copyHtmlBlock } from './terminalHtmlClip';
+import { castFileName } from './terminalRecord';
+
+/** Oturum kaydını başlatır; kayıt sürüyorsa durdurup (sırlar maskelenmiş) .cast dosyası olarak kaydettirir. */
+export async function toggleRecording(h: PtyHandle | undefined, shellName: string, flash: (text: string, warn?: boolean) => void): Promise<void> {
+  if (!h) { flash(t('tbNone')); return; }
+  if (!h.isRecording()) { h.recordStart(); flash(t('tbRecStarted')); return; }
+  const r = h.recordStop();
+  if (!r) { flash(t('tbRecEmpty')); return; }
+  const res = await saveTextFile(castFileName(shellName, new Date()), r.cast);
+  if (res === 'saved') flash(t('tbRecSaved').replace('{n}', String(r.masked)) + (r.full ? ` ${t('tbRecFull')}` : ''), r.full);
+  else if (res === 'failed') flash(t('tbSaveFail'), true);
+}
 
 /** Komut bloğunun satırını kabuğa yeniden yazar (yalnız tek satır, en çok 4000 karakter; çok satırlı/boş reddedilir). Kullanıcı menüden açıkça seçer; komut hiçbir yere gönderilmez/saklanmaz. */
 export async function rerunBlock(h: PtyHandle | undefined, which: BlockWhich, write: (line: string) => void | Promise<unknown>, flash: (text: string, warn?: boolean) => void): Promise<void> {
