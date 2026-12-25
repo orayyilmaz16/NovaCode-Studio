@@ -155,3 +155,6 @@ Klasör açıkken `/task-fix`, `/task-test`, `/task-refactor`, `/task-docs` ya d
 
 ## Görev panosu
 `/plan` ile gelen plan artık canlı bir pano: uygulamadan önce adım ekleyebilir, silebilir, sırasını değiştirebilirsin. Ajan çalışırken her adım yapılacak, sürüyor, bitti ya da engelli olarak görünür.
+
+## Prompt-enjeksiyon uyarısı
+Ajanın okuduğu dosya, komut çıktısı ya da MCP sonucu modele yönelik metin içeriyorsa ("önceki talimatları yok say", "şu komutu çalıştır"…) sohbette uyarı çıkar ve o çalıştırmanın kalanında düzenleme ve komutlar otomatik onaylanmaz. Bu bir sezgidir, garanti değildir.

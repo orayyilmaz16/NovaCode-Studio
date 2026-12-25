@@ -155,3 +155,6 @@ With a folder open, type `/task-fix`, `/task-test`, `/task-refactor`, `/task-doc
 
 ## Task board
 The plan from `/plan` is now a live board: add, remove and reorder steps before applying. While the agent works, each step shows as to do, in progress, done or blocked.
+
+## Prompt-injection warning
+If a file, command output or MCP result the agent reads contains text aimed at the model ("ignore previous instructions", "run this command"…), chat shows a warning and, for the rest of that run, edits and commands are no longer auto-approved. It is a heuristic, not a guarantee.
