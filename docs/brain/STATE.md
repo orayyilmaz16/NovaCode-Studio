@@ -884,7 +884,7 @@
 | `scripts/tests/terminal-layout.test.cjs` | 114 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
 | `scripts/tests/terminal-osc.test.cjs` | 361 |
-| `scripts/tests/terminal-record.test.cjs` | 46 |
+| `scripts/tests/terminal-record.test.cjs` | 47 |
 | `scripts/tests/terminal-wrap-split.test.cjs` | 61 |
 | `scripts/tests/test-announce.test.cjs` | 39 |
 | `scripts/tests/testparse.test.cjs` | 73 |

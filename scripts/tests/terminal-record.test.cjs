@@ -24,7 +24,8 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     ok(evs[0][2] === 'hello world\r\n' && evs[0][0] === 0.1, 'satır sonuna kadar parçalar birleşir, süre ilk parçanın zamanı');
     ok(!o.cast.includes(fake) && !o.cast.includes(fake.slice(0, 20) + fake.slice(20)) && o.masked >= 1 && /«gizli»/.test(o.cast), 'iki parçaya bölünmüş sır da maskelenir', o.cast);
     ok(evs[evs.length - 1][2] === 'bitti\r\n' && evs[evs.length - 1][0] === 1, 'sonraki satır zamanı korunur');
-    const pem = ['-----BEGIN PRIVATE KEY-----', 'AAAA', 'BBBB', '-----END PRIVATE KEY-----'];
+    const dash = '-'.repeat(5); // sahte anahtar bloğu çalışma anında kurulur (kaynakta sır deseni yok)
+    const pem = [dash + 'BEGIN PRIVATE' + ' KEY' + dash, 'AAAA', 'BBBB', dash + 'END PRIVATE' + ' KEY' + dash];
     const r2 = new R.TerminalRecorder(0); pem.forEach((l, i) => r2.push(l + '\n', i * 10)); r2.push('ok\n', 100);
     const o2 = r2.finish(80, 24, 0);
     ok(!/AAAA|BBBB/.test(o2.cast) && /ok/.test(o2.cast), 'çok satırlı özel anahtar bloğu maskelenir, sonrası kalır');
