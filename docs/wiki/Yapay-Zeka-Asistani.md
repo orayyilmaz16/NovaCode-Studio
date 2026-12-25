@@ -149,3 +149,6 @@ Ajanın son turda değiştirdiği dosyalar gezginde noktayla işaretlenir; sohbe
 
 ## Seçili kod hakkında sor
 Editörde kodu seçip sağ tıkla: **Yapay zekâ: bunu açıkla / basitleştir / performansı yorumla / güvenlik açığı var mı?** Yanıt küçük bir kartta çıkar (kopyala ya da sohbete taşı). Gizli dosyalardan kod gönderilmez; her şey yerel modelinde kalır.
+
+## Görev şablonları
+Klasör açıkken `/task-fix`, `/task-test`, `/task-refactor`, `/task-docs` ya da `/task-deps` yaz (istersen ardından ayrıntı). Ajan hazır yönergeyle başlar ve projenin kendi komutlarıyla doğrular; `/task-deps` yalnız inceler, hiçbir şey kurmaz. Kendi şablonlarını `.nova/commands/` içine yazabilirsin.

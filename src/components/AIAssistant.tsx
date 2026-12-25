@@ -11,6 +11,7 @@ import { t, getUiLang, type TextKey } from '../i18n/uiText';
 import { ActionLog } from './ActionLog';
 import { appendMention, findCtxMentions, mentionFromDrop, NOVA_PATH_MIME, folderListing, formatCtxBlock, problemsText } from '../services/contextMentions';
 import { getProblems } from '../services/problems';
+import { buildTaskPrompt, isTaskId } from '../services/taskTemplates';
 import { clearAgentTouched, nextAgentTouched, setAgentTouched, useAgentTouched } from '../services/agentTouched';
 import { SECRET_PATH_RE } from '../services/problemAsk';
 import { LocationPicker } from './LocationPicker';
@@ -48,7 +49,7 @@ import { applyPick, buildPickGroups, detectTrigger, findMentions, flattenGroups,
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
 import { ModelMenu } from './ModelMenu';
 import type { AiEvent } from '../types';
-import { consumeAsk, peekAsk } from '../services/aiBridge';
+import { askAssistant, consumeAsk, peekAsk } from '../services/aiBridge';
 import { buildContextBlock, contextInfo, formatChars } from '../services/aiContext';
 
 interface AIAssistantProps {
@@ -660,6 +661,12 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       if (name === 'plan' && mode === 'agent' && rest.trim()) { text = planPrompt(rest.trim()); planRun = true; }
       else if (name === 'tests' && mode === 'agent') { text = testGenPrompt(activeFile?.name || '', activeFile && !isSecretFileName(activeFile) ? getSelectedText() : '', rest.trim().slice(0, 200)); }
       else if (name === 'test') { setInput(''); window.dispatchEvent(new Event('nova:run-tests')); return; }
+      else if (isTaskId(name)) { // hazır ajan görev şablonu (G6): klasör şart, ajan kipinde gider (onay/izin kuralları aynen)
+        if (!hasWorkspace) return;
+        setInput('');
+        askAssistant(buildTaskPrompt(name, rest, activeFile && !isSecretFileName(activeFile) ? activeFile.name : ''), 'agent');
+        return;
+      }
       if (name === 'agent' && !hasWorkspace) return; // ajan klasör açılmadan etkinleşmez
       if (name === 'ask' || name === 'agent') { switchMode(name); setInput(rest); return; }
       const c = allCustom.find((x) => x.name === name);

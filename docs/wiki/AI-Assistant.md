@@ -149,3 +149,6 @@ Files the agent changed in its last run get a dot in the explorer; the bar under
 
 ## Ask about selected code
 Select code in the editor and right-click: **AI: explain this / simplify / review performance / any security issue?** The answer appears in a small card (copy it or move it to the chat). Code from secret files is never sent; everything stays with your local model.
+
+## Task templates
+With a folder open, type `/task-fix`, `/task-test`, `/task-refactor`, `/task-docs` or `/task-deps` (optionally followed by details). The agent gets a ready brief and verifies with your project's own commands; `/task-deps` only reviews and installs nothing. Write your own templates in `.nova/commands/`.
