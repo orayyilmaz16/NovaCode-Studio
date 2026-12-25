@@ -156,6 +156,18 @@ export const EDITOR_TEXT = {
   rnFailed: {
     tr: "{n} dosya yazılamadı.", en: "{n} file(s) could not be written.", de: "{n} Datei(en) konnten nicht geschrieben werden.", ru: "Не удалось записать файлов: {n}.", ar: "تعذّرت كتابة {n} ملف.", es: "No se pudieron escribir {n} archivo(s).", fr: "{n} fichier(s) non écrit(s).", az: "{n} fayl yazıla bilmədi.",
   },
+  tplPackBtn: {
+    tr: "Şablon paketi aç (.json)…", en: "Open template pack (.json)…", de: "Vorlagenpaket öffnen (.json)…", ru: "Открыть пакет шаблона (.json)…", ar: "فتح حزمة قالب (.json)…", es: "Abrir paquete de plantilla (.json)…", fr: "Ouvrir un paquet de modèle (.json)…", az: "Şablon paketini aç (.json)…",
+  },
+  tplPackNote: {
+    tr: "Paket yalnız dosya içerir: komut çalıştırılmaz, bağımlılık kurulmaz, ağa bağlanılmaz. Yalnız güvendiğin kaynaktan al.", en: "A pack only contains files: no command is run, no dependency installed, no network used. Only use packs from sources you trust.", de: "Ein Paket enthält nur Dateien: kein Befehl wird ausgeführt, nichts installiert, kein Netzwerk genutzt. Nur vertrauenswürdige Quellen verwenden.", ru: "Пакет содержит только файлы: команды не запускаются, зависимости не ставятся, сеть не используется. Берите пакеты только из надёжных источников.", ar: "تحتوي الحزمة على ملفات فقط: لا تُشغَّل أوامر ولا تُثبَّت تبعيات ولا تُستخدم الشبكة. استخدم مصادر موثوقة فقط.", es: "Un paquete solo contiene archivos: no se ejecuta ningún comando, no se instalan dependencias ni se usa la red. Usa solo fuentes de confianza.", fr: "Un paquet ne contient que des fichiers : aucune commande exécutée, aucune dépendance installée, aucun réseau. N’utilise que des sources de confiance.", az: "Paket yalnız fayllardan ibarətdir: əmr icra olunmur, asılılıq qurulmur, şəbəkə istifadə edilmir. Yalnız etibar etdiyin mənbədən götür.",
+  },
+  tplPackFiles: {
+    tr: "{n} dosya · {kb} KB", en: "{n} files · {kb} KB", de: "{n} Dateien · {kb} KB", ru: "{n} файлов · {kb} КБ", ar: "{n} ملف · {kb} ك.ب", es: "{n} archivos · {kb} KB", fr: "{n} fichiers · {kb} Ko", az: "{n} fayl · {kb} KB",
+  },
+  tplPackErr: {
+    tr: "Paket geçersiz ya da çok büyük ({e}).", en: "The pack is invalid or too large ({e}).", de: "Das Paket ist ungültig oder zu groß ({e}).", ru: "Пакет недопустим или слишком большой ({e}).", ar: "الحزمة غير صالحة أو كبيرة جدًا ({e}).", es: "El paquete no es válido o es demasiado grande ({e}).", fr: "Le paquet est invalide ou trop volumineux ({e}).", az: "Paket yanlışdır və ya çox böyükdür ({e}).",
+  },
 } satisfies Record<string, Dict>;
 
 export type EditorTextKey = keyof typeof EDITOR_TEXT;

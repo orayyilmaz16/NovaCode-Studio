@@ -234,6 +234,11 @@ Kurucu "eksik özellikleri ekle" dedi; onboarding/yardım/erişilebilirlik denet
 ## 23.12.2026 — i18n dil başına parçalama: derleme zamanı dönüştürücüsü, kaynak biçimi aynı
 15.12.2026'daki erteleme kararı geri alındı. Sözlük biçimi (anahtar → 8 dilli nesne), `t()` imzası ve 500+ çağrı yeri değişmedi; bunun yerine Vite eklentisi (`scripts/vite-i18n-split.mjs`) derlemede her sözlükte yalnız tr'yi bırakıp 7 dili dil başına sanal parçalara ayırır; `t()` senkron kalır, açılışta etkin dilin paketi ilk çizimden önce iner, dil değişince tembel iner ve bağlam değeriyle yeniden çizim tetiklenir. Seçenekler: (a) kaynağı dil başına dosyalara bölmek (reddedildi: tip, `brain.mjs`, `i18n.test`, 8 dil birlikte düzenleme akışı bozulurdu), (b) regex ile ayıklama (reddedildi: yanlış ayıklama riski), (c) AST dönüşümü + eşdeğerlik testi (seçildi). TypeScript 7 yerel sürümün JS API'si olmadığından Vite'ın oxc `parseSync`'i kullanıldı (yeni bağımlılık yok). Kanıt: `i18n-split.test.cjs` 2452 anahtar x 8 dil = 19.616 değerde birebir eşdeğerlik. Geri alma: `NOVA_I18N_SPLIT=0`. Ayrıntı: [[i18n]], ölçüm: [[performance]]. KVKK: kişisel veri yok, yeni dış istek yok (parçalar aynı kökenden).
 
+### 25.12.2026 — Şablon mağazası yerine yerel şablon paketi (F36) ve F11 ertelemesi
+- **Karar:** Topluluk şablon mağazası (barındırma, imza) kurulmadı; yerine kullanıcının seçtiği yerel `.json` şablon paketinden proje oluşturma eklendi (sınırlı, yalnız metin dosyası, komut/ağ yok). Canlı işbirliğinde satır yorumu/imleç sohbeti (F11) yapılmadı.
+- **Gerekçe:** Mağaza barındırma ve yayıncı imzası kurucu kararıdır; yerel paket ücretsiz ve veri dışarı çıkarmaz. F11 varlık odası ve yorum verisi (kimlik, ileti içeriği, saklama) KVKK kararı gerektirir; karar olmadan kişisel veri akışı eklenmez.
+- **Geri dönüş:** `template-pack.cjs` ve `tpl:pack*` IPC kayıtlarını kaldırmak yeterli; mevcut şablonlar etkilenmez.
+
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 

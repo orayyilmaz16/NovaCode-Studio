@@ -59,7 +59,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 
 ## 8. Başlangıç ve topluluk
 - [x] **F35 · Etkileşimli ilk açılış turu (S):** 5 adım; atlanabilir, tekrar açılabilir.
-- [ ] **F36 · Proje şablonu mağazası: topluluk şablonlarını içe aktar (L):** imza/doğrulama kararı gerekir; **barındırma kurucu kararı**.
+- [~] **F36 · Proje şablonu mağazası: topluluk şablonlarını içe aktar (L):** imza/doğrulama kararı gerekir; **barındırma kurucu kararı**.
 - [x] **F37 · Yenilikler sayfasında "denemek için tıkla" kısayolları (S).** *Tasarım bekliyor:* notlardaki bağlantılar yalnız https açar; uygulama içi eylem için izinli bir eylem kimliği kaydı (palet komutlarından) gerekir.
 
 ## Önerilen sıra

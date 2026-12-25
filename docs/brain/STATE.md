@@ -77,7 +77,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 530 |
+| `electron-preload.cjs` | 532 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 155 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -153,7 +153,8 @@
 | `electron/workspace/search.cjs` | 429 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 232 |
-| `electron/workspace/templates.cjs` | 165 |
+| `electron/workspace/template-pack.cjs` | 76 |
+| `electron/workspace/templates.cjs` | 203 |
 | `electron/workspace/textbuffer.cjs` | 312 |
 | `electron/workspace/viewer-io.cjs` | 57 |
 | `electron/workspace/workspace-settings.cjs` | 91 |
@@ -165,7 +166,7 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1063 |
+| `src/types.ts` | 1066 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -264,7 +265,7 @@
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 72 |
 | `src/components/ModelMenu.tsx` | 85 |
-| `src/components/NewProjectDialog.tsx` | 92 |
+| `src/components/NewProjectDialog.tsx` | 116 |
 | `src/components/NotebookView.tsx` | 198 |
 | `src/components/OllamaManager.tsx` | 96 |
 | `src/components/OpenApiView.tsx` | 87 |
@@ -568,7 +569,7 @@
 | `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextEdExplorer.ts` | 150 |
 | `src/i18n/uiTextEdNav.ts` | 104 |
-| `src/i18n/uiTextEditor.ts` | 163 |
+| `src/i18n/uiTextEditor.ts` | 175 |
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextExtApi.ts` | 81 |
 | `src/i18n/uiTextExtSandbox.ts` | 124 |
@@ -896,6 +897,7 @@
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/tasks.test.cjs` | 49 |
 | `scripts/tests/template-fresh.test.cjs` | 27 |
+| `scripts/tests/template-pack.test.cjs` | 63 |
 | `scripts/tests/templates.test.cjs` | 91 |
 | `scripts/tests/term.test.cjs` | 74 |
 | `scripts/tests/terminal-blocks.test.cjs` | 289 |
@@ -971,7 +973,7 @@
 | ssh | `ssh:browse`, `ssh:close`, `ssh:connect`, `ssh:disconnect`, `ssh:forgetHostKey`, `ssh:hostKeyAnswer`, `ssh:hostRemove`, `ssh:hostSave`, `ssh:open`, `ssh:pickKey`, `ssh:status`, `ssh:statusAgent`, `ssh:transferCancel`, `ssh:transferDownload`, `ssh:transferDownloadFolder`, `ssh:transferDrop`, `ssh:transferList`, `ssh:transferResume`, `ssh:transferUpload`, `ssh:transferUploadFolder`, `ssh:tunnelClose`, `ssh:tunnelList`, `ssh:tunnelOpen` |
 | term | `term:input`, `term:start`, `term:stop` |
 | testrun | `testrun:cancel`, `testrun:start` |
-| tpl | `tpl:create`, `tpl:list` |
+| tpl | `tpl:create`, `tpl:list`, `tpl:packCreate`, `tpl:packPick` |
 | trust | `trust:grant`, `trust:list`, `trust:restrict`, `trust:revoke`, `trust:status` |
 | ui | `ui:setTheme` |
 | update | `update:check`, `update:download`, `update:install`, `update:releases`, `update:runtime-latest`, `update:state` |

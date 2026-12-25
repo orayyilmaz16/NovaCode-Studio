@@ -3,8 +3,8 @@ action: templates
 purpose: Başlangıç şablonları: seçilen üst klasörün altında yeni proje klasörü oluşturup açar
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, explorer, http-client, notebook, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
-watches: [electron/workspace/templates.cjs, src/components/NewProjectDialog.tsx, src/i18n/uiTextTemplates.ts]
-enforcedBy: [scripts/tests/templates.test.cjs, scripts/tests/template-fresh.test.cjs]
+watches: [electron/workspace/template-pack.cjs, electron/workspace/templates.cjs, src/components/NewProjectDialog.tsx, src/i18n/uiTextTemplates.ts]
+enforcedBy: [scripts/tests/template-pack.test.cjs, scripts/tests/templates.test.cjs, scripts/tests/template-fresh.test.cjs]
 triggers: ["şablon", "template", "yeni proje", "new project", "başlangıç"]
 type: aksiyon
 ---
@@ -28,14 +28,18 @@ Veri yalnız yerel dosya sistemine yazılır; hiçbir şey gönderilmez ve anali
 ## Test
 `scripts/tests/templates.test.cjs`: ad doğrulama, üzerine yazmama, içerik geçerliliği (package.json, nbformat 4), sahte diyalogla IPC akışı, preload/ana süreç kaydı, 8 dil.
 
+### Yerel şablon paketi (25.12.2026)
+"Şablon paketi aç (.json)…" ile kullanıcının kendi seçtiği dosyadan proje oluşturulur; **barındırma/mağaza yok, ağ yok** (kurucu kararı gerektiren kısım ertelendi). Biçim: `{ format:'nova-template', version:1, title, files:{ 'göreli/yol':'metin' } }`. `electron/workspace/template-pack.cjs` doğrular: ≤200 dosya, dosya ≤256 KB, toplam ≤2 MB, yol göreli (`..`, mutlak, `\`, `.git`, Windows aygıt adı, büyük/küçük harf ve dosya/klasör çakışması yok), NUL yok, yalnız metin. IPC `tpl:packPick` (dosya diyaloğu + doğrulama, renderer'a yalnız yol+boyut döner, bekleyen paket ana süreçte) ve `tpl:packCreate(ad)` (ad doğrulanır, üst klasör diyalogdan, `wx` yazma, hata olursa oluşan klasör silinir; `{{name}}` yer tutucusu). Dosya listesi ve "komut çalıştırılmaz" uyarısı oluşturmadan önce gösterilir. İmza/doğrulama (yayıncı kimliği) yok: paket güvenilmez veri sayılır, yalnız dosya yazar. KVKK: veri yalnız yerel dosya sistemi; hiçbir şey gönderilmez. Test: `template-pack.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[explorer]] · [[http-client]] · [[notebook]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `templates.test.cjs`, `template-fresh.test.cjs`
-- **İzlediği kod:** `electron/workspace/templates.cjs`, `src/components/NewProjectDialog.tsx`, `src/i18n/uiTextTemplates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `template-pack.test.cjs`, `templates.test.cjs`, `template-fresh.test.cjs`
+- **İzlediği kod:** `electron/workspace/template-pack.cjs`, `electron/workspace/templates.cjs`, `src/components/NewProjectDialog.tsx`, `src/i18n/uiTextTemplates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[i18n]] (kod ×1)
+- **Açık işler:** [[20261225-073141-ozellik-dilim-19-sablon-paketi-77e6|25.12.2026 · ozellik-dilim-19-sablon-paketi]]: mağaza barındırma ve yayıncı imzası kurucu kararı bekliyor; F11 (işbirliği yorumu) KVKK k…
 - **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Eklenti API ikinci tur bellek eşiği ayarı, "yavaş" yok-say, şablon (nova-ext init), workspace.search (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti API ikinci tur: bellek eşiği ayarı…]] · [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur: so…]] · [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme: kayıtlı istem…]] · [[DECISIONS#23.12.2026 — Git/terminal dal karşılaştırma, commit türü/şablonu, terminalde arama (veri cihazdan çıkmaz)|23.12.2026 — Git/terminal: dal karşılaştırma, commit tü…]] · [[karar-2026-12#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon güncell…]]
 - **Son sürümler (tahmini):** [[v1.34.0]] · [[v1.30.0]] · [[v1.16.0]]
 - **Harita:** [[MAP]]

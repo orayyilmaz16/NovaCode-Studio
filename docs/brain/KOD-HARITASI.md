@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-505 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+506 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -63,7 +63,8 @@ type: harita
 | `electron/workspace/search.cjs` | [[search-palette]] | `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs` |
 | `electron/workspace/snippets.cjs` | [[text-buffer]] | `snippet-from-selection.test.cjs`, `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `electron/workspace/sqlite.cjs` | [[sqlite-viewer]] | `sqlite-viewer.test.cjs`, `db-history.test.cjs`, `viewers.test.cjs`, `viewers-extra.test.cjs` |
-| `electron/workspace/templates.cjs` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
+| `electron/workspace/template-pack.cjs` | [[templates]] | `template-pack.test.cjs`, `templates.test.cjs`, `template-fresh.test.cjs` |
+| `electron/workspace/templates.cjs` | [[templates]] | `template-pack.test.cjs`, `templates.test.cjs`, `template-fresh.test.cjs` |
 | `electron/workspace/textbuffer.cjs` | [[text-buffer]] | `snippet-from-selection.test.cjs`, `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |
 | `electron/workspace/viewer-io.cjs` | [[data-viewers]] | `parquet-view.test.cjs`, `json-stream-goto.test.cjs`, `openapi-spec.test.cjs`, `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `electron/workspace/workspace-settings.cjs` | [[settings]] | `theme-edit.test.cjs`, `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `workspace-settings.test.cjs`, `theme-slots.test.cjs` |
@@ -203,7 +204,7 @@ type: harita
 | `src/components/MenuBar.tsx` | [[ui-design]] | `test-announce.test.cjs`, `confirm-dialog.test.cjs`, `radio-nav.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/MermaidBlock.tsx` | [[http-client]] | `http-client.test.cjs` |
 | `src/components/ModelMenu.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `context-meter.test.cjs`, `agent-plan.test.cjs`, `project-instructions.test.cjs`, `chat-usage.test.cjs`, `secret-mask.test.cjs`, `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
-| `src/components/NewProjectDialog.tsx` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
+| `src/components/NewProjectDialog.tsx` | [[templates]] | `template-pack.test.cjs`, `templates.test.cjs`, `template-fresh.test.cjs` |
 | `src/components/NotebookView.tsx` | [[notebook]] | `notebook.test.cjs`, `viewers.test.cjs` |
 | `src/components/OllamaManager.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `context-meter.test.cjs`, `agent-plan.test.cjs`, `project-instructions.test.cjs`, `chat-usage.test.cjs`, `secret-mask.test.cjs`, `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
 | `src/components/OpenApiView.tsx` | [[data-viewers]] | `parquet-view.test.cjs`, `json-stream-goto.test.cjs`, `openapi-spec.test.cjs`, `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
@@ -278,7 +279,7 @@ type: harita
 | `src/i18n/uiTextRemoteIo.ts` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `src/i18n/uiTextRemoteXfer.ts` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `src/i18n/uiTextShellInt.ts` | [[terminal]] | `terminal-record.test.cjs`, `block-rerun.test.cjs`, `port-preview.test.cjs`, `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`, `workflow-tools.test.cjs`, `terminal-blocks.test.cjs`, `terminal-layout.test.cjs`, `terminal-osc.test.cjs`, `shell-integration.test.cjs` |
-| `src/i18n/uiTextTemplates.ts` | [[templates]] | `templates.test.cjs`, `template-fresh.test.cjs` |
+| `src/i18n/uiTextTemplates.ts` | [[templates]] | `template-pack.test.cjs`, `templates.test.cjs`, `template-fresh.test.cjs` |
 | `src/i18n/uiTextTerm.ts` | [[terminal]] · [[terminal]] | `terminal-record.test.cjs`, `block-rerun.test.cjs`, `port-preview.test.cjs`, `term.test.cjs`, `terminal-menu.test.cjs`, `pty.test.cjs`, `ports.test.cjs`, `commit-type.test.cjs`, `terminal-wrap-split.test.cjs`, `workflow-tools.test.cjs`, `terminal-blocks.test.cjs`, `terminal-layout.test.cjs`, `terminal-osc.test.cjs`, `shell-integration.test.cjs` |
 | `src/i18n/uiTextViewers.ts` | [[data-viewers]] | `parquet-view.test.cjs`, `json-stream-goto.test.cjs`, `openapi-spec.test.cjs`, `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
 | `src/i18n/uiTextViewExtra.ts` | [[data-viewers]] | `parquet-view.test.cjs`, `json-stream-goto.test.cjs`, `openapi-spec.test.cjs`, `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs` |
@@ -742,6 +743,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `syncserver.test.cjs` | [[sync-deploy]] |
 | `tasks.test.cjs` | [[search-palette]] |
 | `template-fresh.test.cjs` | [[templates]] |
+| `template-pack.test.cjs` | [[templates]] |
 | `templates.test.cjs` | [[templates]] |
 | `term.test.cjs` | [[terminal]] |
 | `terminal-blocks.test.cjs` | [[terminal]] |
