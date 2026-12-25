@@ -151,3 +151,6 @@ Kodu seç, `Ctrl+K Ctrl+I` bas (ya da sağ tık → Yapay zekâ ile düzenle), d
 
 ## Yorumdan kod üret
 İmleci bir yorum satırına koy (ya da birkaç satır seç), sağ tık menüsünden "Yorumdan kod üret (yapay zekâ)"yı seç. Yorum kalır, uygulama altına eklenir; önce farkı incelersin.
+
+## CPU profil görüntüleyici
+`.cpuprofile` dosyasını (Chrome DevTools ya da Node `--cpu-prof`) açınca kendi süresine göre en pahalı işlevleri dosya ve satırıyla, ayrıca birkaç sade ipucunu (sıcak işlev, çöp toplama, boşta kalma) görürsün. Salt okunur; hiçbir şey cihazdan çıkmaz.

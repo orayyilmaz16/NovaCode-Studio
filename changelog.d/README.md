@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-202955-cpu-profil-6d87|feat · CPU profil yorumlayıcı]]
 - [[20261225-202216-surum-taslagi-a556|feat · Sürüm notu taslağı]] → [[versioning]] · [[release]] · [[source-control]]
 - [[20261225-201314-sohbet-dallari-161c|feat · Sohbet dalları]] → [[source-control]]
 - [[20261225-195932-yorumdan-kod-2379|feat · Yorumdan kod üret]] → [[source-control]]
