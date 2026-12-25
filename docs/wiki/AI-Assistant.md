@@ -146,3 +146,6 @@ On an edit approval card choose **Deny + reason**; your note (max 300 characters
 
 ## Files changed by the agent
 Files the agent changed in its last run get a dot in the explorer; the bar under the chat opens them one by one for review.
+
+## Ask about selected code
+Select code in the editor and right-click: **AI: explain this / simplify / review performance / any security issue?** The answer appears in a small card (copy it or move it to the chat). Code from secret files is never sent; everything stays with your local model.

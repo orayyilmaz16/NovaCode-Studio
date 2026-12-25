@@ -146,3 +146,6 @@ Düzenleme onay kartında **Reddet + neden** seç; yazdığın not (en çok 300 
 
 ## Ajanın değiştirdiği dosyalar
 Ajanın son turda değiştirdiği dosyalar gezginde noktayla işaretlenir; sohbetin altındaki çubuk onları sırayla açıp incelemeni sağlar.
+
+## Seçili kod hakkında sor
+Editörde kodu seçip sağ tıkla: **Yapay zekâ: bunu açıkla / basitleştir / performansı yorumla / güvenlik açığı var mı?** Yanıt küçük bir kartta çıkar (kopyala ya da sohbete taşı). Gizli dosyalardan kod gönderilmez; her şey yerel modelinde kalır.
