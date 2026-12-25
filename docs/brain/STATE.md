@@ -477,7 +477,7 @@
 | `src/services/scrollSync.ts` | 65 |
 | `src/services/searchPresets.ts` | 61 |
 | `src/services/searchSmart.ts` | 300 |
-| `src/services/secretMask.ts` | 33 |
+| `src/services/secretMask.ts` | 41 |
 | `src/services/secretScan.ts` | 26 |
 | `src/services/session.ts` | 103 |
 | `src/services/settings.ts` | 461 |

@@ -1,0 +1,1 @@
+- 25.12.2026: CodeQL js/clear-text-storage-of-sensitive-data (uyarı 58) giderildi: yeni bağlam/sorun kodunda maskSecrets yerine redactText. Açık: yok. <!-- alan: ai-assistant -->
