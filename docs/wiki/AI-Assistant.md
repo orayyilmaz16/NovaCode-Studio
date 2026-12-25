@@ -158,3 +158,6 @@ The plan from `/plan` is now a live board: add, remove and reorder steps before 
 
 ## Prompt-injection warning
 If a file, command output or MCP result the agent reads contains text aimed at the model ("ignore previous instructions", "run this command"…), chat shows a warning and, for the rest of that run, edits and commands are no longer auto-approved. It is a heuristic, not a guarantee.
+
+## Export and import chats
+In the chat list, export a chat as Markdown or JSON (secret-like values are masked; tool output is not included). Import a JSON chat with the upload icon at the bottom; the file is validated and added as a new chat.
