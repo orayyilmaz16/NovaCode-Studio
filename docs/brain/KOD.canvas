@@ -77,17 +77,17 @@
 			"x": 1256,
 			"y": -64,
 			"width": 448,
-			"height": 1536,
+			"height": 1560,
 			"color": "2"
 		},
 		{
 			"id": "alan-electron-ai",
 			"type": "text",
-			"text": "## `electron/ai` (3)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[terminal]]",
+			"text": "## `electron/ai` (4)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[git-github]] · [[terminal]]",
 			"x": 1280,
 			"y": 0,
 			"width": 400,
-			"height": 112,
+			"height": 136,
 			"color": "2"
 		},
 		{
@@ -95,7 +95,7 @@
 			"type": "text",
 			"text": "## `electron/git` (2)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[git-github]]",
 			"x": 1280,
-			"y": 152,
+			"y": 176,
 			"width": 400,
 			"height": 112,
 			"color": "2"
@@ -105,7 +105,7 @@
 			"type": "text",
 			"text": "## `electron/mcp` (1)\n\n[[mcp]]",
 			"x": 1280,
-			"y": 304,
+			"y": 328,
 			"width": 400,
 			"height": 112,
 			"color": "2"
@@ -115,7 +115,7 @@
 			"type": "text",
 			"text": "## `electron/remote` (1)\n\n[[remote-ssh]]",
 			"x": 1280,
-			"y": 456,
+			"y": 480,
 			"width": 400,
 			"height": 112,
 			"color": "2"
@@ -125,7 +125,7 @@
 			"type": "text",
 			"text": "## `electron/terminal` (1)\n\n[[terminal]]",
 			"x": 1280,
-			"y": 608,
+			"y": 632,
 			"width": 400,
 			"height": 112,
 			"color": "2"
@@ -135,7 +135,7 @@
 			"type": "text",
 			"text": "## `electron/dev` (4)\n\n[[debugging]] · [[editor-tools]] · [[http-client]] · [[notebook]]",
 			"x": 1280,
-			"y": 760,
+			"y": 784,
 			"width": 400,
 			"height": 136,
 			"color": "2"
@@ -145,7 +145,7 @@
 			"type": "text",
 			"text": "## `electron/workspace` (12)\n\n[[data-viewers]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[sqlite-viewer]] · [[templates]] · [[text-buffer]]",
 			"x": 1280,
-			"y": 936,
+			"y": 960,
 			"width": 400,
 			"height": 184,
 			"color": "2"
@@ -155,7 +155,7 @@
 			"type": "text",
 			"text": "## `electron/security` (1)\n\n[[security-kvkk]]",
 			"x": 1280,
-			"y": 1160,
+			"y": 1184,
 			"width": 400,
 			"height": 112,
 			"color": "2"
@@ -165,7 +165,7 @@
 			"type": "text",
 			"text": "## `electron/app` (5)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[performance]] · [[qa-automation]] · [[updates]]",
 			"x": 1280,
-			"y": 1312,
+			"y": 1336,
 			"width": 400,
 			"height": 136,
 			"color": "2"

@@ -8,6 +8,7 @@ const { ipcMain } = require('electron');
 const commitMsg = require('./ai-commit.cjs');
 const aiSearch = require('./ai-search.cjs');
 const aiShell = require('./ai-shell.cjs');
+const aiPr = require('./ai-pr.cjs');
 const { writeCommandFile, listCommandFiles, deleteCommandFile } = require('./command-file.cjs');
 const { cleanApproval, cleanReason } = require('./partial-edit.cjs');
 const { writeWorkspaceSettings, readWorkspaceSettings } = require('../workspace/workspace-settings.cjs');
@@ -513,6 +514,26 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     if (commitAbort) commitAbort.abort();
     return { success: true };
   });
+
+  // PR taslağı (G54): dalın ana dala göre farkından başlık + açıklama. Yalnız yerel Ollama (loopback); sonuç yayınlanmaz, arayüz gösterir/kopyalatır.
+  let prAbort = null;
+  ipcMain.handle('ai:prDraft', async (_e, repoPath) => {
+    if (!runGit) return { success: false, error: 'failed' };
+    if (!isValidPath(repoPath)) return { success: false, error: 'invalid-path' };
+    const base = safeBase('ollama').replace(/\/v1$/, '');
+    if (!isLoopback(base)) return { success: false, error: 'not-local' };
+    if (prAbort) prAbort.abort();
+    const ac = new AbortController();
+    prAbort = ac;
+    try {
+      return await aiPr.generatePr({ runGit, repoPath, base, signal: ac.signal, isSecret: (p) => SECRET_FILE.test(p), scrub: scrubSecrets });
+    } catch {
+      return { success: false, error: 'failed' };
+    } finally {
+      if (prAbort === ac) prAbort = null;
+    }
+  });
+  ipcMain.handle('ai:prDraftCancel', () => { if (prAbort) prAbort.abort(); return { success: true }; });
 
   // AI arama: doğal dil sorgusu -> arama terimleri (yerel Ollama, yalnız loopback). Yalnız sorgu metni gider (scrub'lı); kod/yol gönderilmez, saklanmaz.
   let searchAbort = null;

@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 12: G54 PR taslağı (yayınlanmaz, yalnız kopyalanır). Açık: gerçek Ollama ile elle deneme yapılmadı. <!-- alan: git-github -->
 - 25.12.2026: 7. iş yükü dilim 11: G34 seçili kod için yapay zekâ kartı. Açık: gerçek Ollama ile elle deneme yapılmadı. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 10: G71 '# istek' komut önerisi (ayar kapalı varsayılan, yerel Ollama, çalıştırılmaz). Açık: gerçek Ollama ile elle deneme yapılmadı (sahte fetch testli). <!-- alan: terminal -->
 - 25.12.2026: 7. iş yükü dilim 9: G72 hataları kopyala (yerel). Açık: uzun çıktıyı yapay zekâya özetletme mevcut onaylı akışta. <!-- alan: terminal -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 7. iş yükü dilim 5: G70 sürükle-bırak. Açık: G12 değişiklik seti kabulü (büyük arayüz işi) sonraki dilimde. <!-- alan: ai-assistant -->
 - 25.12.2026: CodeQL js/clear-text-storage-of-sensitive-data (uyarı 58) giderildi: yeni bağlam/sorun kodunda maskSecrets yerine redactText. Açık: yok. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 4: G38 Sorunlar panelinden açıkla/düzelt. Açık: G12 değişiklik seti kabulü sonraki dilimde. <!-- alan: ai-assistant -->
-- 25.12.2026: 7. iş yükü dilim 3: G20 @-anmaları (diff/errors/selection/klasör), G45 zaten vardı. Açık: yok. <!-- alan: ai-assistant -->
 <!-- durum:end -->

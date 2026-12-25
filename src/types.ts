@@ -611,6 +611,9 @@ export interface ElectronBridge {
     /** Sahnelenmiş değişikliklerden commit mesajı taslağı (yalnız yerel Ollama). Hatalar: nothing-staged, ollama-down, no-model, timeout, aborted, empty, github-required... */
     commitMessage: (repoPath: string, opts?: { model?: string }) => Promise<{ success: boolean; message?: string; error?: string; model?: string; truncated?: boolean }>;
     commitMessageCancel: () => Promise<{ success: boolean }>;
+    /** Dal farkından PR başlığı + açıklaması taslağı (yerel Ollama; yayınlanmaz). */
+    prDraft?: (repoPath: string) => Promise<{ success: boolean; title?: string; body?: string; error?: string; model?: string; base?: string; truncated?: boolean }>;
+    prDraftCancel?: () => Promise<{ success: boolean }>;
     /** AI arama: doğal dil sorgusunu arama terimlerine genişletir (yalnız yerel Ollama, yalnız sorgu metni gider). Hatalar: invalid, not-local, ollama-down, no-model, timeout, aborted, empty. */
     searchExpand: (query: string) => Promise<{ success: boolean; terms?: string[]; model?: string; error?: string }>;
     searchExpandCancel: () => Promise<{ success: boolean }>;

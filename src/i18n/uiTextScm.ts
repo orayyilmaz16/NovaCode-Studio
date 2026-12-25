@@ -758,6 +758,30 @@ export const SCM_TEXT = {
   pnlProbFixPrompt: {
     tr: "Bu editör hatasını düzelt. Yalnız gerekli satırları değiştir, sonra hatanın gittiğini kontrol et.", en: "Fix this editor error. Change only the necessary lines, then check that the error is gone.", de: "Behebe diesen Editorfehler. Ändere nur die nötigen Zeilen und prüfe danach, ob der Fehler weg ist.", ru: "Исправьте эту ошибку редактора. Меняйте только нужные строки, затем проверьте, что ошибка исчезла.", ar: "أصلح خطأ المحرر هذا. غيّر الأسطر اللازمة فقط ثم تحقق من زوال الخطأ.", es: "Corrige este error del editor. Cambia solo las líneas necesarias y comprueba que el error desaparece.", fr: "Corrige cette erreur de l’éditeur. Ne modifie que les lignes nécessaires puis vérifie que l’erreur a disparu.", az: "Bu redaktor xətasını düzəlt. Yalnız lazımi sətirləri dəyiş, sonra xətanın getdiyini yoxla.",
   },
+  prdOpen: {
+    tr: "PR taslağı yaz", en: "Draft a PR description", de: "PR-Beschreibung entwerfen", ru: "Черновик описания PR", ar: "اكتب مسودة وصف PR", es: "Redactar descripción de PR", fr: "Rédiger une description de PR", az: "PR təsviri qaralaması yaz",
+  },
+  prdBusy: {
+    tr: "Taslak yazılıyor…", en: "Drafting…", de: "Entwurf wird geschrieben …", ru: "Пишу черновик…", ar: "جارٍ كتابة المسودة…", es: "Redactando…", fr: "Rédaction…", az: "Qaralama yazılır…",
+  },
+  prdTitle: {
+    tr: "PR başlığı", en: "PR title", de: "PR-Titel", ru: "Заголовок PR", ar: "عنوان PR", es: "Título del PR", fr: "Titre de la PR", az: "PR başlığı",
+  },
+  prdBody: {
+    tr: "PR açıklaması", en: "PR description", de: "PR-Beschreibung", ru: "Описание PR", ar: "وصف PR", es: "Descripción del PR", fr: "Description de la PR", az: "PR təsviri",
+  },
+  prdCopy: {
+    tr: "Kopyala", en: "Copy", de: "Kopieren", ru: "Копировать", ar: "نسخ", es: "Copiar", fr: "Copier", az: "Kopyala",
+  },
+  prdCopied: {
+    tr: "Panoya kopyalandı", en: "Copied to clipboard", de: "In die Zwischenablage kopiert", ru: "Скопировано в буфер", ar: "تم النسخ إلى الحافظة", es: "Copiado al portapapeles", fr: "Copié dans le presse-papiers", az: "Mübadilə buferinə kopyalandı",
+  },
+  prdNote: {
+    tr: "Taslak yalnız burada durur; PR'ı sen açarsın, hiçbir şey otomatik yayınlanmaz. Testlerin geçtiğini kendin doğrula.", en: "The draft stays here; you open the PR yourself, nothing is published automatically. Verify the tests yourself.", de: "Der Entwurf bleibt hier; du öffnest die PR selbst, nichts wird automatisch veröffentlicht. Prüfe die Tests selbst.", ru: "Черновик остаётся здесь; PR вы открываете сами, ничего не публикуется автоматически. Проверьте тесты самостоятельно.", ar: "تبقى المسودة هنا؛ تفتح أنت الـ PR بنفسك ولا يُنشر شيء تلقائيًا. تحقق من الاختبارات بنفسك.", es: "El borrador se queda aquí; tú abres el PR, nada se publica automáticamente. Verifica las pruebas tú mismo.", fr: "Le brouillon reste ici ; tu ouvres la PR toi-même, rien n’est publié automatiquement. Vérifie les tests toi-même.", az: "Qaralama burada qalır; PR-ı özün açırsan, heç nə avtomatik yayımlanmır. Testləri özün yoxla.",
+  },
+  prdNoChanges: {
+    tr: "Ana dala göre fark yok (main/master bulunamadı ya da dal aynı).", en: "No difference from the base branch (main/master not found or same branch).", de: "Kein Unterschied zum Basis-Branch (main/master nicht gefunden oder gleicher Branch).", ru: "Нет отличий от базовой ветки (main/master не найдена или та же ветка).", ar: "لا فرق عن الفرع الأساسي (لم يُعثر على main/master أو الفرع نفسه).", es: "Sin diferencias con la rama base (no se halló main/master o es la misma).", fr: "Aucune différence avec la branche de base (main/master introuvable ou même branche).", az: "Əsas qola görə fərq yoxdur (main/master tapılmadı və ya eyni qoldur).",
+  },
 } satisfies Record<string, Dict>;
 
 export type ScmTextKey = keyof typeof SCM_TEXT;

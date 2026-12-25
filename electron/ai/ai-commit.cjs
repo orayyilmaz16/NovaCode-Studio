@@ -284,4 +284,4 @@ async function generateCommitMessage({ runGit, repoPath, base, model, signal, is
   return { success: true, message, model: m, files: ctx.files.length, truncated: ctx.truncated, scope: ctx.scope };
 }
 
-module.exports = { pickCommitModel, paramsB, collectStaged, collectWorking, readTextInRepo, buildPrompt, cleanMessage, generateCommitMessage, parseNameStatus, parseNumstat, DEFAULT_MODEL };
+module.exports = { LOCKFILE, MODEL_RE, MAX_FILES, MAX_PATCH_FILES, MAX_PER_FILE, MAX_PATCH, pickCommitModel, paramsB, collectStaged, collectWorking, readTextInRepo, buildPrompt, cleanMessage, generateCommitMessage, parseNameStatus, parseNumstat, DEFAULT_MODEL };
