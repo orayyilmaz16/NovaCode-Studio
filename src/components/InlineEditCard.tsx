@@ -15,8 +15,18 @@ export const InlineEditCard: React.FC = () => {
   const [ins, setIns] = useState('');
   const seq = useRef(0);
   const taRef = useRef<HTMLTextAreaElement>(null);
+  const startRun = (det: InlineEditDetail, instruction: string) => {
+    const my = ++seq.current; setSt({ phase: 'busy' });
+    void inlineEdit(det, instruction).then((r) => {
+      if (my !== seq.current) return;
+      if (r.ok) setSt({ phase: 'review', text: r.text, ops: diffOps(det.code, r.text) });
+      else if (r.error === 'aborted') setSt({ phase: 'ask' });
+      else setSt({ phase: 'error', key: ERR[r.error] });
+    });
+  };
   useEffect(() => {
-    const h = (e: Event) => { const det = (e as CustomEvent<InlineEditDetail>).detail; if (det) { seq.current++; setD(det); setIns(''); setSt({ phase: 'ask' }); } };
+    // Hazır talimatlı istek (preset, örn. belge yorumu ekle) kartı açar açmaz çalışır; sonuç yine fark olarak onaya sunulur
+    const h = (e: Event) => { const det = (e as CustomEvent<InlineEditDetail>).detail; if (det) { seq.current++; setD(det); setIns(det.preset ?? ''); setSt({ phase: 'ask' }); if (det.preset) startRun(det, det.preset); } };
     window.addEventListener(INLINE_EDIT_EVENT, h);
     return () => { window.removeEventListener(INLINE_EDIT_EVENT, h); seq.current++; void window.electronAPI?.ai?.explainCancel?.(); };
   }, []);
@@ -24,16 +34,7 @@ export const InlineEditCard: React.FC = () => {
   if (!d) return null;
   const shut = () => { seq.current++; void window.electronAPI?.ai?.explainCancel?.(); setD(null); };
   const close = () => { if (st.phase === 'review') trackInline(false); shut(); }; // öneri görülüp kabul edilmeden kapandı = ret (G77)
-  const run = () => {
-    if (!ins.trim()) return;
-    const my = ++seq.current; setSt({ phase: 'busy' });
-    void inlineEdit(d, ins).then((r) => {
-      if (my !== seq.current) return;
-      if (r.ok) setSt({ phase: 'review', text: r.text, ops: diffOps(d.code, r.text) });
-      else if (r.error === 'aborted') setSt({ phase: 'ask' });
-      else setSt({ phase: 'error', key: ERR[r.error] });
-    });
-  };
+  const run = () => { if (ins.trim()) startRun(d, ins); };
   const accept = () => { if (st.phase !== 'review') return; if (d.apply(st.text)) { trackInline(true); shut(); } else setSt({ phase: 'error', key: 'iedStale' }); };
   const btn = 'inline-flex items-center gap-1 h-6 px-2 rounded bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40';
   return (

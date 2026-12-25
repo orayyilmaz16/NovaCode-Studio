@@ -11,6 +11,8 @@ export const INSTR_MAX = 300;
 export const OUT_MAX = 3000; // ana süreç çıktıyı bu uzunlukta keser; ona ulaşan sonuç kesilmiş sayılır ve uygulanmaz
 export interface InlineEditDetail {
   file: string; lang: string; code: string;
+  /** Hazır talimat (G36 belge yorumu gibi): kart açılınca kendiliğinden çalışır; sonuç yine fark olarak onaya sunulur. */
+  preset?: string;
   /** Kabul: belge hâlâ aynı seçimi içeriyorsa metni yerleştirir; değiştiyse false döner. */
   apply: (text: string) => boolean;
 }
@@ -75,3 +77,6 @@ export async function inlineEdit(d: Pick<InlineEditDetail, 'file' | 'lang' | 'co
 export function requestInlineEdit(d: InlineEditDetail): void {
   window.dispatchEvent(new CustomEvent<InlineEditDetail>(INLINE_EDIT_EVENT, { detail: d }));
 }
+
+/** Belge yorumu üretici (G36): yalnız EKSİK belge yorumlarını ekler (JSDoc/TSDoc, docstring, /// vb. dile göre); kodu ve var olan yorumları değiştirmez. */
+export const DOC_GEN_INSTRUCTION = 'Add a documentation comment (JSDoc/TSDoc, docstring or the language\'s usual doc-comment style) to each function, method or class in the snippet that has none. Do not change any code or existing comments. If everything is already documented, return the snippet unchanged.';

@@ -144,3 +144,6 @@ In the large-JSON tree view, type in **Search keys/values**: matches are found a
 
 ## Inline edit with AI
 Select code and press `Ctrl+K Ctrl+I` (or right-click → Edit with AI), describe the change, review the diff and accept, reject or retry. Accepting only changes the open document; `Ctrl+Z` undoes it. Selections up to 1500 characters; secret files are never sent; the local model only.
+
+## Add doc comments with AI
+Select functions or classes and choose "Add doc comment (AI, if missing)" from the context menu. Only missing doc comments are added; you review the diff before accepting (Ctrl+Z undoes it).

@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-195144-belge-yorumu-1cd7|feat · Belge yorumu üretici]] → [[source-control]]
 - [[20261225-194022-cokme-analizi-b0cc|feat · Çökme günlüğü analizi]]
 - [[20261225-192103-kullanim-istatistikleri-0416|feat · Yerel kullanım istatistikleri]] → [[settings]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[preview]]
 - [[20261225-191036-istem-surumleme-8d52|feat · İstem sürümleme]] → [[templates]] · [[versioning]] · [[http-client]]

@@ -23,3 +23,6 @@ Kod seçiliyken **Ctrl+K Ctrl+I** (ya da sağ tık → "Yapay zekâ ile düzenle
 - **Kardeş notlar:** [[ai-agent-modu]] · [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-ajan-akis]] · [[ai-ajan-guvenligi]] · [[ai-ayar-onizleme-uc]] · [[ai-baglam-anmalari]] · [[ai-baglam-kisaltma]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-sablonlar-ve-plan]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Belge yorumu üretici (G36, 25.12.2026)
+Seçili kod için sağ tık → **Belge yorumu ekle (yapay zekâ, eksikse)** (`nova.docGen`): satır içi düzenleme kartı (G31) **hazır talimatla** (`DOC_GEN_INSTRUCTION`, `InlineEditDetail.preset`) açılır ve kendiliğinden çalışır; model yalnız yorumsuz işlev/yöntem/sınıflara dile uygun belge yorumu (JSDoc/TSDoc, docstring…) ekler, kodu ve var olan yorumları değiştirmez, hepsi belgeliyse aynen döner (kartta "değişiklik önermedi"). Sonuç yine **fark olarak onaya** sunulur; kabul yalnız açık belgeyi değiştirir (Ctrl+Z). Tüm G31 sınırları/KVKK notları geçerli (≤1500 karakter, gizli dosya yok, yerel model). Açık: **toplu "belgesiz dışa aktarımlar" listesi yapılmadı** (madde kısmi sayılır); "değişiklik yok" iletisi talimat netliği önerir, belge üretici için özel metin yok. Test: `doc-gen.test.cjs`.
