@@ -1085,6 +1085,36 @@ export const AI_TEXT = {
   aiThinkBusy: {
     tr: "Düşünüyor…", en: "Thinking…", de: "Denkt nach…", ru: "Думает…", ar: "يفكّر…", es: "Pensando…", fr: "Réflexion…", az: "Düşünür…",
   },
+  aiSlashCtxSave: {
+    tr: "Son iletini (dosya anmaları + talimat) bağlam seti olarak kaydet", en: "Save your last message (file mentions + instruction) as a context set", de: "Letzte Nachricht (Dateiverweise + Anweisung) als Kontextset speichern", ru: "Сохранить последнее сообщение (упоминания файлов + инструкция) как набор контекста", ar: "احفظ آخر رسالة (إشارات الملفات + التعليمات) كمجموعة سياق", es: "Guardar tu último mensaje (menciones de archivos + instrucción) como conjunto de contexto", fr: "Enregistrer ton dernier message (mentions de fichiers + consigne) comme jeu de contexte", az: "Son mesajını (fayl qeydləri + tapşırıq) kontekst dəsti kimi saxla",
+  },
+  aiSlashCtx: {
+    tr: "Kayıtlı bağlam setini yükle (adsız: listele)", en: "Load a saved context set (no name: list)", de: "Gespeichertes Kontextset laden (ohne Namen: Liste)", ru: "Загрузить сохранённый набор контекста (без имени: список)", ar: "حمّل مجموعة سياق محفوظة (بدون اسم: عرض القائمة)", es: "Cargar un conjunto de contexto guardado (sin nombre: lista)", fr: "Charger un jeu de contexte enregistré (sans nom : liste)", az: "Saxlanmış kontekst dəstini yüklə (adsız: siyahı)",
+  },
+  aiSlashCtxDel: {
+    tr: "Kayıtlı bağlam setini sil", en: "Delete a saved context set", de: "Gespeichertes Kontextset löschen", ru: "Удалить сохранённый набор контекста", ar: "احذف مجموعة سياق محفوظة", es: "Eliminar un conjunto de contexto guardado", fr: "Supprimer un jeu de contexte enregistré", az: "Saxlanmış kontekst dəstini sil",
+  },
+  aiCtxSetSaved: {
+    tr: "Bağlam seti kaydedildi: {name}", en: "Context set saved: {name}", de: "Kontextset gespeichert: {name}", ru: "Набор контекста сохранён: {name}", ar: "تم حفظ مجموعة السياق: {name}", es: "Conjunto de contexto guardado: {name}", fr: "Jeu de contexte enregistré : {name}", az: "Kontekst dəsti saxlandı: {name}",
+  },
+  aiCtxSetLoaded: {
+    tr: "Bağlam seti yüklendi: {name}. Göndermeden önce düzenleyebilirsin.", en: "Context set loaded: {name}. You can edit it before sending.", de: "Kontextset geladen: {name}. Du kannst es vor dem Senden bearbeiten.", ru: "Набор контекста загружен: {name}. Можно изменить перед отправкой.", ar: "تم تحميل مجموعة السياق: {name}. يمكنك تعديلها قبل الإرسال.", es: "Conjunto de contexto cargado: {name}. Puedes editarlo antes de enviar.", fr: "Jeu de contexte chargé : {name}. Tu peux le modifier avant l’envoi.", az: "Kontekst dəsti yükləndi: {name}. Göndərməzdən əvvəl redaktə edə bilərsən.",
+  },
+  aiCtxSetDeleted: {
+    tr: "Bağlam seti silindi: {name}", en: "Context set deleted: {name}", de: "Kontextset gelöscht: {name}", ru: "Набор контекста удалён: {name}", ar: "تم حذف مجموعة السياق: {name}", es: "Conjunto de contexto eliminado: {name}", fr: "Jeu de contexte supprimé : {name}", az: "Kontekst dəsti silindi: {name}",
+  },
+  aiCtxSetList: {
+    tr: "Bağlam setleri: {names}", en: "Context sets: {names}", de: "Kontextsets: {names}", ru: "Наборы контекста: {names}", ar: "مجموعات السياق: {names}", es: "Conjuntos de contexto: {names}", fr: "Jeux de contexte : {names}", az: "Kontekst dəstləri: {names}",
+  },
+  aiCtxSetNone: {
+    tr: "Kayıtlı bağlam seti yok. Bir ileti gönder, sonra /ctx-save ad yaz.", en: "No saved context sets. Send a message, then type /ctx-save name.", de: "Keine gespeicherten Kontextsets. Sende eine Nachricht und tippe dann /ctx-save Name.", ru: "Нет сохранённых наборов. Отправьте сообщение, затем введите /ctx-save имя.", ar: "لا توجد مجموعات محفوظة. أرسل رسالة ثم اكتب /ctx-save الاسم.", es: "No hay conjuntos guardados. Envía un mensaje y escribe /ctx-save nombre.", fr: "Aucun jeu enregistré. Envoie un message puis tape /ctx-save nom.", az: "Saxlanmış dəst yoxdur. Mesaj göndər, sonra /ctx-save ad yaz.",
+  },
+  aiCtxSetMissing: {
+    tr: "Böyle bir bağlam seti yok: {name}", en: "No such context set: {name}", de: "Kein solches Kontextset: {name}", ru: "Нет такого набора: {name}", ar: "لا توجد مجموعة بهذا الاسم: {name}", es: "No existe ese conjunto: {name}", fr: "Jeu introuvable : {name}", az: "Belə kontekst dəsti yoxdur: {name}",
+  },
+  aiCtxSetBad: {
+    tr: "Bağlam seti kaydedilemedi: ad yaz (/ctx-save ad), önce bir ileti gönder, içinde gizli değer olmasın; en çok 20 set.", en: "Could not save the context set: give a name (/ctx-save name), send a message first, keep secrets out of it; max 20 sets.", de: "Kontextset nicht gespeichert: Namen angeben (/ctx-save Name), zuerst eine Nachricht senden, keine Geheimnisse darin; max. 20 Sets.", ru: "Не удалось сохранить набор: укажите имя (/ctx-save имя), сначала отправьте сообщение, без секретов; максимум 20.", ar: "تعذّر حفظ المجموعة: اكتب اسمًا (/ctx-save الاسم) وأرسل رسالة أولًا دون أسرار؛ الحد 20 مجموعة.", es: "No se pudo guardar el conjunto: indica un nombre (/ctx-save nombre), envía antes un mensaje, sin secretos; máx. 20.", fr: "Impossible d’enregistrer le jeu : donne un nom (/ctx-save nom), envoie d’abord un message, sans secrets ; max. 20.", az: "Dəst saxlanmadı: ad yaz (/ctx-save ad), əvvəl mesaj göndər, içində sirr olmasın; maks. 20 dəst.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

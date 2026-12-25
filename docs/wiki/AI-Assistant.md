@@ -164,3 +164,6 @@ In the chat list, export a chat as Markdown or JSON (secret-like values are mask
 
 ## Reasoning trace
 For models that think before answering (`<think>` blocks), the reasoning is shown folded and dimmed. It is left out when you copy a message, export a chat, and from the history sent to the model.
+
+## Context sets
+Send a message with your `@file` mentions and instruction, then type `/ctx-save name` to keep it. In any chat, `/ctx name` puts it back in the input box (edit before sending), `/ctx` lists sets and `/ctx-del name` removes one. Stored only on this device; messages containing secrets are not saved.

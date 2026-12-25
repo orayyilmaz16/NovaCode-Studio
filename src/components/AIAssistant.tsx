@@ -14,6 +14,7 @@ import { ActionLog } from './ActionLog';
 import { appendMention, findCtxMentions, mentionFromDrop, NOVA_PATH_MIME, folderListing, formatCtxBlock, problemsText } from '../services/contextMentions';
 import { getProblems } from '../services/problems';
 import { buildTaskPrompt, isTaskId } from '../services/taskTemplates';
+import { findSet, loadSets, removeSet, saveSet, storeSets } from '../services/contextSets';
 import { clearAgentTouched, nextAgentTouched, setAgentTouched, useAgentTouched } from '../services/agentTouched';
 import { SECRET_PATH_RE } from '../services/problemAsk';
 import { LocationPicker } from './LocationPicker';
@@ -40,7 +41,7 @@ import { PromptLibrary } from './PromptLibrary';
 import { ChatFind } from './ChatFind';
 import { PromptParamForm } from './PromptParamForm';
 import { SaveAsTemplate } from './SaveAsTemplate';
-import { expandTemplate, extractParams, usePrompts, type TemplateParam } from '../services/promptLibrary';
+import { expandTemplate, extractParams, slugName, usePrompts, type TemplateParam } from '../services/promptLibrary';
 import '../i18n/uiTextAiTools'; // kayıtlı istem şablonları metinleri
 import { isSecretFileName } from '../services/aiContext';
 import { accentStyle, useChatPrefs } from '../services/chatPrefs';
@@ -694,6 +695,22 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       if (name === 'plan' && mode === 'agent' && rest.trim()) { text = planPrompt(rest.trim()); planRun = true; }
       else if (name === 'tests' && mode === 'agent') { text = testGenPrompt(activeFile?.name || '', activeFile && !isSecretFileName(activeFile) ? getSelectedText() : '', rest.trim().slice(0, 200)); }
       else if (name === 'test') { setInput(''); window.dispatchEvent(new Event('nova:run-tests')); return; }
+      else if (name === 'ctx' || name === 'ctx-save' || name === 'ctx-del') { // bağlam setleri (G24): yalnız bu cihazda
+        const sets = loadSets(); const nm = rest.trim();
+        if (name === 'ctx-save') {
+          const lastUser = [...session.messages].reverse().find((m) => m.role === 'user' && m.text.trim() && m.text !== '🖼')?.text ?? '';
+          const r = saveSet(sets, nm, lastUser, Date.now());
+          if (r.ok) { storeSets(r.sets); announce(t('aiCtxSetSaved').replace('{name}', slugName(nm).slice(0, 30))); setInput(''); } else announce(t('aiCtxSetBad'));
+        } else if (name === 'ctx-del') {
+          const f = findSet(sets, nm);
+          if (f) { storeSets(removeSet(sets, nm)); announce(t('aiCtxSetDeleted').replace('{name}', f.name)); setInput(''); } else announce(t('aiCtxSetMissing').replace('{name}', nm.slice(0, 30)));
+        } else if (!nm) { announce(sets.length ? t('aiCtxSetList').replace('{names}', sets.map((s) => s.name).join(', ')) : t('aiCtxSetNone')); setInput(''); }
+        else {
+          const f = findSet(sets, nm);
+          if (f) { setInput(f.text); taRef.current?.focus(); announce(t('aiCtxSetLoaded').replace('{name}', f.name)); } else announce(t('aiCtxSetMissing').replace('{name}', nm.slice(0, 30)));
+        }
+        return;
+      }
       else if (isTaskId(name)) { // hazır ajan görev şablonu (G6): klasör şart, ajan kipinde gider (onay/izin kuralları aynen)
         if (!hasWorkspace) return;
         setInput('');
