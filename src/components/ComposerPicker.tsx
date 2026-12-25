@@ -9,7 +9,7 @@ import { McpBrandMark } from './McpBrandMark';
 import { deriveDirs } from '../services/contextMentions';
 import { TASK_IDS } from '../services/taskTemplates';
 
-const BUILTIN = ['new', 'ask', 'agent', 'test'] as const;
+const BUILTIN = ['new', 'ask', 'agent', 'test', 'ctx-save', 'ctx', 'ctx-del'] as const;
 const TASK_HINT = { 'task-fix': 'aiTplFix', 'task-test': 'aiTplTest', 'task-refactor': 'aiTplRefactor', 'task-docs': 'aiTplDocs', 'task-deps': 'aiTplDeps' } as const;
 const clean = (s: string) => s.replace(/[^A-Za-z0-9_-]/g, '_');
 const tx = (k: string) => t(k as Parameters<typeof t>[0]);
@@ -34,7 +34,7 @@ export function useComposerItems(opts: { custom: { name: string; hint?: string }
 
   return useMemo(() => {
     const out: PickItem[] = [];
-    const hintOf = (n: string) => t(n === 'new' ? 'aiSlashNew' : n === 'ask' ? 'aiSlashAsk' : n === 'test' ? 'aiSlashTest' : 'aiSlashAgent');
+    const hintOf = (n: string) => t(n === 'new' ? 'aiSlashNew' : n === 'ask' ? 'aiSlashAsk' : n === 'test' ? 'aiSlashTest' : n === 'ctx-save' ? 'aiSlashCtxSave' : n === 'ctx' ? 'aiSlashCtx' : n === 'ctx-del' ? 'aiSlashCtxDel' : 'aiSlashAgent');
     for (const n of BUILTIN) out.push({ id: `c:${n}`, kind: 'command', label: n, insert: `/${n}`, hint: hintOf(n) });
     if (opts.hasWorkspace) for (const n of TASK_IDS) out.push({ id: `c:${n}`, kind: 'command', label: n, insert: `/${n}`, hint: tx(TASK_HINT[n]) });
     for (const c of opts.custom) out.push({ id: `c:${c.name}`, kind: 'command', label: c.name, insert: `/${c.name}`, hint: c.hint ?? '.nova/commands' });

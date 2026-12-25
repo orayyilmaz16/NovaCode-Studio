@@ -164,3 +164,6 @@ Sohbet listesinden bir sohbeti Markdown ya da JSON olarak dışa aktarabilirsin 
 
 ## Düşünme izi
 Yanıttan önce düşünen modellerde (`<think>` blokları) akıl yürütme katlı ve soluk gösterilir. Mesajı kopyalarken, sohbeti dışa aktarırken ve modele giden geçmişte yer almaz.
+
+## Bağlam setleri
+`@dosya` anmaları ve talimatınla bir ileti gönder, sonra `/ctx-save ad` yaz. Başka bir sohbette `/ctx ad` metni giriş kutusuna koyar (göndermeden önce düzenle), `/ctx` setleri listeler, `/ctx-del ad` birini siler. Yalnız bu cihazda tutulur; gizli değer içeren iletiler kaydedilmez.

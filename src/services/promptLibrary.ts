@@ -12,7 +12,7 @@ export const MAX_PROMPTS = 50;
 export const MAX_NAME = 32;
 export const MAX_TEXT = 8000;
 /** Yerleşik eğik çizgi komutları: kayıtlı şablon bu adları alamaz. */
-export const RESERVED = ['new', 'ask', 'agent', 'test', 'task-fix', 'task-test', 'task-refactor', 'task-docs', 'task-deps'] as const;
+export const RESERVED = ['new', 'ask', 'agent', 'test', 'task-fix', 'task-test', 'task-refactor', 'task-docs', 'task-deps', 'ctx', 'ctx-save', 'ctx-del'] as const;
 
 const TR_FOLD: Record<string, string> = { 'ı': 'i', 'İ': 'i', 'ş': 's', 'Ş': 's', 'ğ': 'g', 'Ğ': 'g', 'ü': 'u', 'Ü': 'u', 'ö': 'o', 'Ö': 'o', 'ç': 'c', 'Ç': 'c', 'ß': 'ss' };
 
