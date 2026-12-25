@@ -105,7 +105,7 @@ const { runTool } = require('../../electron/ai/ai-tools.cjs');
 
   // --- IPC bağı ---
   const ai = rd('electron/ai/ai.cjs');
-  ok(/resolve\(cleanApproval\(allow\)\)/.test(ai) && /require\('\.\/partial-edit\.cjs'\)/.test(ai), 'ai:approve girdiyi cleanApproval ile temizler');
+  ok(/cleanApproval\(allow\)/.test(ai) && /require\('\.\/partial-edit\.cjs'\)/.test(ai), 'ai:approve girdiyi cleanApproval ile temizler');
   ok(/ops: lineOps, total: totalChanges/.test(rd('electron/ai/ai-tools.cjs')) && /resolveDecision\(dec, totalChanges\)/.test(rd('electron/ai/ai-tools.cjs')), 'ai-tools: onay isteği ops/total taşır, karar resolveDecision ile çözülür');
   ok(/allow: boolean \| number\[\]/.test(rd('src/types.ts')) && /ops\?: unknown; total\?: number/.test(rd('src/types.ts')), 'tipler: approve(boolean | number[]) ve onay olayında ops/total');
 

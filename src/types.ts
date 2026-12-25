@@ -584,7 +584,7 @@ export interface ElectronBridge {
     run: (req: AiRunRequest) => Promise<{ success: boolean; error?: string }>;
     cancel: (runId: string) => Promise<{ success: boolean }>;
     /** allow: true/false ya da satır satır kabul için seçilen değişiklik sıra numaraları. */
-    approve: (runId: string, id: string, allow: boolean | number[]) => Promise<{ success: boolean }>;
+    approve: (runId: string, id: string, allow: boolean | number[], reason?: string) => Promise<{ success: boolean }>;
     /** Ajan eylem günlüğü (yalnız bellekte; maskeli) ve Markdown dışa aktarımı. */
     actionLog: (runId: string) => Promise<{ entries: { n: number; at: number; tool: string; target: string; risk?: string; ok: boolean; ms: number }[]; markdown: string }>;
     whisperModels: () => Promise<{ default: string; models: { id: string; size: number }[] }>;

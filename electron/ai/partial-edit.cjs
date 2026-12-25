@@ -102,4 +102,10 @@ function cleanApproval(v) {
   return v === true;
 }
 
-module.exports = { diffOps, applyOps, countChanges, displayOps, resolveDecision, cleanApproval, MAX_PICK };
+/** Reddetme gerekçesi: yalnız metin, denetim karakterleri atılır, en çok 300 karakter; boşsa ''. */
+function cleanReason(v) {
+  if (typeof v !== 'string') return '';
+  return v.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+}
+
+module.exports = { cleanReason, diffOps, applyOps, countChanges, displayOps, resolveDecision, cleanApproval, MAX_PICK };

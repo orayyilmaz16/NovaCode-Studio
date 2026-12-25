@@ -8,7 +8,7 @@ const { ipcMain } = require('electron');
 const commitMsg = require('./ai-commit.cjs');
 const aiSearch = require('./ai-search.cjs');
 const { writeCommandFile, listCommandFiles, deleteCommandFile } = require('./command-file.cjs');
-const { cleanApproval } = require('./partial-edit.cjs');
+const { cleanApproval, cleanReason } = require('./partial-edit.cjs');
 const { writeWorkspaceSettings, readWorkspaceSettings } = require('../workspace/workspace-settings.cjs');
 const ollamaMgr = require('./ollama-manager.cjs');
 const path = require('path');
@@ -305,6 +305,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
           const held = FILE_EDIT_TOOLS.has(u.name) && typeof u.input.path === 'string' ? board.holder(runId, path.resolve(root || '', u.input.path)) : null;
           if (held) { out = tx('fileLocked', uiLang).replace('{agent}', held); isError = true; }
           else try { out = await runTool(u.name, u.input, ctx); } catch (err) { out = 'Hata: ' + err.message; isError = true; }
+          if (typeof out === 'string' && out.startsWith('Kullanıcı reddetti') && run.denyReason) { out += ` Gerekçe (kullanıcı): ${run.denyReason}`; run.denyReason = ''; } // ajan aynı hatayı tekrarlamasın
           // Komut hata koduyla bittiyse (derleme/test başarısız) kart kırmızı görünsün; model çıktıyı yine okur
           const cmdFailed = u.name === 'run_command' && /^çıkış hatası:/.test(out);
           if (u.name === 'run_command') lastCmdFailed = cmdFailed; // başarısız komuttan sonra model durursa "düzelt" uyarısı gider
@@ -399,10 +400,11 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
   });
 
   // allow: true/false ya da (satır satır kabul) seçilen değişiklik sıra numaraları dizisi (partial-edit.cjs; geçersiz girdi temizlenir)
-  ipcMain.handle('ai:approve', (_e, runId, id, allow) => {
+  // reason (isteğe bağlı): reddederken ajana giden gerekçe; yalnız ret kararında ve temizlenmiş olarak saklanır
+  ipcMain.handle('ai:approve', (_e, runId, id, allow, reason) => {
     const run = runs.get(String(runId));
     const resolve = run && run.pending.get(String(id));
-    if (resolve) { run.pending.delete(String(id)); resolve(cleanApproval(allow)); }
+    if (resolve) { run.pending.delete(String(id)); const v = cleanApproval(allow); run.denyReason = v === false || (Array.isArray(v) && !v.length) ? cleanReason(reason) : ''; resolve(v); }
     return { success: !!resolve };
   });
 

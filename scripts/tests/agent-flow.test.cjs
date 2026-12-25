@@ -21,8 +21,9 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
 
 // --- sahte pencere + sahte model (OpenAI uyumlu SSE) ---
 let currentRoot = '';
+let decideReason; // ret gerekçesi (ai:approve 5. argüman)
 let decide = () => true; // onay kararı (info) => bool
-const win = { isDestroyed: () => false, webContents: { send: (ch, p) => { sent.push([ch, p]); if (ch === 'ai:event' && p.type === 'approval') setImmediate(() => handlers['ai:approve']({}, p.runId, p.id, decide(p))); } } };
+const win = { isDestroyed: () => false, webContents: { send: (ch, p) => { sent.push([ch, p]); if (ch === 'ai:event' && p.type === 'approval') setImmediate(() => handlers['ai:approve']({}, p.runId, p.id, decide(p), decideReason)); } } };
 ai.register({ getWindow: () => win, getRoot: () => currentRoot, runGit: async () => ({}), github: {}, isValidPath: () => true, getMcp: () => null });
 let script = []; let fetchCalls = 0;
 const sse = (chunks) => new Response(chunks.map((c) => `data: ${c === '[DONE]' ? c : JSON.stringify(c)}\n\n`).join(''), { status: 200, headers: { 'content-type': 'text/event-stream' } });
@@ -101,6 +102,20 @@ const mkRoot = (files = {}) => { const d = fs.mkdtempSync(path.join(os.tmpdir(),
   ok(fetchCalls === 2 && !/Doğrulama geçti|düzeltiliyor/.test(a.text), 'doğrulama komutu reddedilirse sessizce atlanır (zorlanmaz)');
   a = await run(rootP, { autoApproveEdits: true }, [() => toolTurn('write_file', { path: 'a.js', content: 'ok' }), () => textTurn('yazdım')], () => true);
   ok(!/Doğrulama/.test(a.text), 'ayar kapalıyken doğrulama yok');
+
+  // 5b) Ret gerekçesi (G12): kullanıcının nedeni ajana geri döner; yalnız ret kararında; temizlenir
+  decideReason = 'testler  bozulur\n\u0007lütfen dokunma';
+  a = await run(rootP, { autoApproveEdits: false }, [() => toolTurn('write_file', { path: 'r1.js', content: 'x' }), () => textTurn('tamam')], () => false);
+  ok(!fs.existsSync(path.join(rootP, 'r1.js')) && /^Kullanıcı reddetti\. Gerekçe \(kullanıcı\): testler bozulur lütfen dokunma$/.test(a.results[0].text), 'ret gerekçesi ajana döner (temizlenmiş, tek satır)', a.results[0] && a.results[0].text);
+  decideReason = 'x'.repeat(900);
+  a = await run(rootP, { autoApproveEdits: false }, [() => toolTurn('write_file', { path: 'r2.js', content: 'x' }), () => textTurn('tamam')], () => false);
+  ok(a.results[0].text.length < 360, 'gerekçe 300 karakterle sınırlı');
+  decideReason = 'kabul ama gerekçe';
+  a = await run(rootP, { autoApproveEdits: false }, [() => toolTurn('write_file', { path: 'r3.js', content: 'ok' }), () => textTurn('tamam')], () => true);
+  ok(fs.existsSync(path.join(rootP, 'r3.js')) && !/Gerekçe/.test(a.results[0].text), 'kabulde gerekçe yok sayılır');
+  decideReason = undefined;
+  a = await run(rootP, { autoApproveEdits: false }, [() => toolTurn('write_file', { path: 'r4.js', content: 'x' }), () => textTurn('tamam')], () => false);
+  ok(a.results[0].text === 'Kullanıcı reddetti.', 'gerekçesiz ret eskisi gibi');
 
   // 6) Danış kipi ve eylem günlüğü (gerçek döngü)
   a = await run(rootP, { profile: { mode: 'readonly' }, autoApproveEdits: true }, [() => toolTurn('write_file', { path: 'z.js', content: 'ok' }), () => textTurn('tamam')], () => true);
