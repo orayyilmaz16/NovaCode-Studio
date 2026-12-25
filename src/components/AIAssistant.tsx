@@ -1,5 +1,6 @@
 import { PlanApproval } from './PlanApproval';
 import { announce } from '../services/announcer';
+import { hasThink, splitThink, stripThink } from '../services/thinkTrace';
 import { MAX_IMPORT_BYTES, exportJson, parseImport } from '../services/chatTransfer';
 import { contextState, lastPromptTokens, trimHistory } from '../services/contextMeter';
 import { planPrompt, testGenPrompt } from '../services/agentPlan';
@@ -106,11 +107,19 @@ const keyedParts = (text: string) => {
   });
 };
 
-const MessageText: React.FC<{ text: string }> = ({ text }) => (
-  <div className="min-w-0 wrap-anywhere">
+const MessageBody: React.FC<{ text: string }> = ({ text }) => (
+  <>
     {keyedParts(text).map(({ key, p }) =>
       p.kind === 'code' ? <CodeBlock key={key} lang={p.lang} code={p.code} /> : p.text.trim() ? <div key={key} className="whitespace-pre-wrap">{p.text.replace(/^\n+|\n+$/g, '')}</div> : null
     )}
+  </>
+);
+// Düşünme izi (G46): <think> blokları katlı ve soluk; akış sürerken açık blok "düşünüyor" der. Kopyalamada/dışa aktarmada hariç.
+const MessageText: React.FC<{ text: string }> = ({ text }) => (
+  <div className="min-w-0 wrap-anywhere">
+    {hasThink(text) ? splitThink(text).map((seg, i) => seg.think
+      ? (seg.text.trim() || seg.open) ? <details key={i} data-think className="my-1 rounded-md border border-zinc-800 px-2 py-1 text-[11.5px] text-zinc-500"><summary className="cursor-pointer select-none">{seg.open ? t('aiThinkBusy') : t('aiThinkDone')}</summary><div className="mt-1 whitespace-pre-wrap italic">{seg.text}</div></details> : null
+      : <MessageBody key={i} text={seg.text} />) : <MessageBody text={text} />}
   </div>
 );
 
@@ -724,7 +733,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       const last = i === arr.length - 1;
       return {
         role: m.role,
-        text: last ? buildContext() + extraCtx + mentionHint(raw, pickItems) + text : m.text,
+        text: last ? buildContext() + extraCtx + mentionHint(raw, pickItems) + text : stripThink(m.text), // eski düşünme izleri bağlamı şişirmesin
         ...(last && sent.length ? { images: sent.map(({ mediaType, data }) => ({ mediaType, data })) } : {})
       };
     });
@@ -934,7 +943,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           m.role === 'user' ? (
             <div key={m.id} data-msg-id={m.id} className="ai-msg group/msg relative flex justify-end items-start gap-1 min-w-0">
               <SaveAsTemplate text={m.text} hasWorkspace={hasWorkspace} btnClass="mt-1" />
-              <CopyMsg text={m.text} className="mt-1" />
+              <CopyMsg text={stripThink(m.text)} className="mt-1" />
               <div className="ai-user-bubble max-w-[88%] rounded-2xl rounded-ee-md bg-nv-active text-zinc-50 px-3 py-2 leading-relaxed min-w-0">
                 {m.imageCount ? <div className="flex items-center gap-1 text-[10px] opacity-80 mb-1"><ImagePlus size={11} />×{m.imageCount}</div> : null}
                 <div className="whitespace-pre-wrap wrap-anywhere">{m.text}</div>
@@ -999,7 +1008,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                 {m.error && <div className="mt-1 text-rose-300 wrap-break-word">{m.error}</div>}
                 {(m.usage || (m.text && !m.streaming)) && (
                   <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-zinc-500">
-                    {m.text && !m.streaming && <CopyMsg text={m.text} />}
+                    {m.text && !m.streaming && <CopyMsg text={stripThink(m.text)} />}
                     {m.usage && <span>{t('aiUsage').replace('{in}', String(m.usage.in)).replace('{out}', String(m.usage.out))}</span>}
                   </div>
                 )}

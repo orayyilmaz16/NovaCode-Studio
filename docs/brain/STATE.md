@@ -177,7 +177,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1149 |
+| `src/components/AIAssistant.tsx` | 1158 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -345,7 +345,7 @@
 | `src/services/agentTimeline.ts` | 44 |
 | `src/services/agentTouched.ts` | 36 |
 | `src/services/aiBridge.ts` | 13 |
-| `src/services/aiClient.ts` | 275 |
+| `src/services/aiClient.ts` | 276 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
@@ -364,7 +364,7 @@
 | `src/services/changedNav.ts` | 88 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/chatSearch.ts` | 122 |
-| `src/services/chatTransfer.ts` | 42 |
+| `src/services/chatTransfer.ts` | 43 |
 | `src/services/chatUsage.ts` | 23 |
 | `src/services/codeAsk.ts` | 36 |
 | `src/services/collabPeers.ts` | 64 |
@@ -527,6 +527,7 @@
 | `src/services/testRunStore.ts` | 115 |
 | `src/services/textTransforms.ts` | 69 |
 | `src/services/themeIo.ts` | 108 |
+| `src/services/thinkTrace.ts` | 27 |
 | `src/services/timeAgo.ts` | 23 |
 | `src/services/todoSearch.ts` | 33 |
 | `src/services/tokenGuides.ts` | 188 |
@@ -576,7 +577,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1086 |
+| `src/i18n/uiTextAi.ts` | 1092 |
 | `src/i18n/uiTextAiChat.ts` | 203 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -951,6 +952,7 @@
 | `scripts/tests/theme-edit.test.cjs` | 49 |
 | `scripts/tests/theme-io.test.cjs` | 92 |
 | `scripts/tests/theme-slots.test.cjs` | 73 |
+| `scripts/tests/think-trace.test.cjs` | 40 |
 | `scripts/tests/todo-board.test.cjs` | 32 |
 | `scripts/tests/todo-search.test.cjs` | 22 |
 | `scripts/tests/token-guides.test.cjs` | 53 |
@@ -1023,7 +1025,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1858 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1860 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 156 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

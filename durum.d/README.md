@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261225-173203-is-yuku-7-dilim-19-4f0c|25.12.2026 · is-yuku-7-dilim-19]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-172436-is-yuku-7-dilim-18-351c|25.12.2026 · is-yuku-7-dilim-18]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-171335-is-yuku-7-dilim-17-3ea9|25.12.2026 · is-yuku-7-dilim-17]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-170121-is-yuku-7-dilim-16-fe11|25.12.2026 · is-yuku-7-dilim-16]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261223-175558-ai-ayar-onizleme-ekler-a0f7|23.12.2026 · ai-ayar-onizleme-ekler]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]] → [[editor-tools]]
 - [[20261223-175208-veri-araclari-65ce|23.12.2026 · veri-araclari]] → [[sqlite-viewer]]
-- [[20261223-164225-yardim-erisilebilirlik-65bf|23.12.2026 · yardim-erisilebilirlik]] → [[docs/brain/actions/shortcuts|shortcuts]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

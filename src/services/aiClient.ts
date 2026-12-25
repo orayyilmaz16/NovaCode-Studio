@@ -1,6 +1,7 @@
 // Yapay zekâ asistanı istemci yardımcıları: oturum deposu (yalnız bu cihazda, localStorage) ve model varsayılanı.
 // KVKK: sohbet içerikleri cihazdan çıkmaz (yalnız yerel Ollama'ya istek anında gider); görseller diske yazılmaz.
 /** Sohbet/ajan için varsayılan model (yerel Ollama); asıl seçim panelden yapılır (aiAskModel / aiAgentModel). */
+import { stripThink } from './thinkTrace';
 import { maskSecrets } from './secretMask';
 import type { ApprovalOp } from './partialApproval';
 
@@ -239,7 +240,7 @@ export function relativeTime(ts: number, lang: string, now = Date.now()): string
 
 export function sessionToMarkdown(s: AiSession, you: string, bot: string): string {
   const lines = [`# ${s.title || 'NovaCode'}`, '', `_${new Date(s.createdAt).toLocaleString()}_`, ''];
-  for (const m of s.messages) if (m.text) lines.push(`## ${m.role === 'user' ? you : bot}`, '', m.text, '');
+  for (const m of s.messages) if (stripThink(m.text).trim()) lines.push(`## ${m.role === 'user' ? you : bot}`, '', stripThink(m.text), '');
   return maskSecrets(lines.join('\n')).text; // dışarı çıkan metinde sır benzeri değerler maskelenir
 }
 
