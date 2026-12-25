@@ -9,6 +9,7 @@ import { getTrust, grantTrust } from './trustService';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAi';
 import { askConfirm } from './confirmBridge';
+import { loadHistory, recordRun, storeHistory } from './taskHistory';
 
 export interface Task {
   label: string;
@@ -130,6 +131,7 @@ export async function runTask(task: Task, root: string, opts: { stay?: boolean }
     if (!(await askConfirm(t('taskTrust').replace('{cmd}', task.command), { danger: true }))) return false;
     await grantTrust(); // onay klasör güveni olarak da kaydedilir (ana süreç kararı saklar)
   }
+  storeHistory(recordRun(loadHistory(), root, task, Date.now())); // son çalıştırılanlar (G74)
   await sendTerminalWhenReady({ action: 'cd', dir: task.cwd ? join(root, task.cwd) : root, stay: opts.stay });
   await sendTerminalWhenReady({ action: 'run', command: task.command, stay: opts.stay });
   return true;

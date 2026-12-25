@@ -1477,6 +1477,15 @@ export const THEME_TEXT = {
   pvDiagramSavePng: {
     tr: "Diyagramı PNG olarak kaydet", en: "Save diagram as PNG", de: "Diagramm als PNG speichern", ru: "Сохранить диаграмму как PNG", ar: "حفظ المخطط بصيغة PNG", es: "Guardar diagrama como PNG", fr: "Enregistrer le diagramme en PNG", az: "Diaqramı PNG kimi saxla",
   },
+  taskRecent: {
+    tr: "Son çalıştırılanlar", en: "Recently run", de: "Zuletzt ausgeführt", ru: "Недавно запущенные", ar: "المشغَّلة مؤخرًا", es: "Ejecutadas recientemente", fr: "Exécutées récemment", az: "Son işə salınanlar",
+  },
+  taskRecentClear: {
+    tr: "Geçmişi temizle", en: "Clear history", de: "Verlauf löschen", ru: "Очистить историю", ar: "مسح السجل", es: "Borrar historial", fr: "Effacer l’historique", az: "Tarixçəni təmizlə",
+  },
+  taskRunTimes: {
+    tr: "{n} kez", en: "{n}×", de: "{n}×", ru: "{n} раз", ar: "{n} مرة", es: "{n} veces", fr: "{n} fois", az: "{n} dəfə",
+  },
 } satisfies Record<string, Dict>;
 
 export type ThemeTextKey = keyof typeof THEME_TEXT;

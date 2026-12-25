@@ -48,3 +48,6 @@ Turn on *Suggest commands from '# request'* in Settings → Terminal. Type `# fi
 
 ## Fix failing tests with AI
 In the Test tab, **Fix with AI** gives the agent the failures, the related test files and the command to re-run. If the same tests still fail after 3 attempts it stops and asks you to look yourself (press again to retry anyway).
+
+## Recently run tasks
+The Run Task window lists your recently run tasks (with how many times and when) above the list; click one to run it again. Clear the history from the same list. Exit code and duration are not shown yet.

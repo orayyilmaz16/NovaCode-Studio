@@ -48,3 +48,6 @@ Ayarlar → Terminal'de *'# istek' ile komut öner* seçeneğini aç. İstemde `
 
 ## Başarısız testleri yapay zekâyla düzelt
 Test sekmesinde **Yapay zekâ ile düzelt**, ajana hataları, ilgili test dosyalarını ve yeniden çalıştırma komutunu verir. Aynı testler 3 denemede düzelmezse durur ve elle bakmanı ister (yine de denemek için tekrar bas).
+
+## Son çalıştırılan görevler
+Görevi Çalıştır penceresi, listenin üstünde son çalıştırdığın görevleri (kaç kez, ne zaman) gösterir; birine tıklayınca yeniden çalışır. Geçmişi aynı listeden temizlersin. Çıkış kodu ve süre henüz gösterilmiyor.

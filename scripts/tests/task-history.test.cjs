@@ -1,0 +1,50 @@
+// Görev çalıştırıcı geçmişi (G74): src/services/taskHistory.ts + TaskPicker/runTask bağlantıları. Çalıştırma: node scripts/tests/task-history.test.cjs
+const fs = require('fs');
+const path = require('path');
+let fails = 0;
+const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
+const root = path.join(__dirname, '..', '..');
+const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+(async () => {
+  const { createServer } = await import('vite');
+  const vite = await createServer({ root, configFile: false, logLevel: 'silent', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+  try {
+    const H = await vite.ssrLoadModule('/src/services/taskHistory.ts');
+    const task = (l, c, extra = {}) => ({ label: l, command: c, source: 'npm', ...extra });
+    let l = H.recordRun([], '/p', task('build', 'npm run build'), 1);
+    ok(l.length === 1 && l[0].count === 1 && l[0].at === 1, 'ilk kayıt');
+    l = H.recordRun(l, '/p', task('test', 'npm test'), 2);
+    l = H.recordRun(l, '/p', task('build', 'npm run build'), 3);
+    ok(l.length === 2 && l[0].label === 'build' && l[0].count === 2 && l[0].at === 3 && l[1].label === 'test', 'aynı görev: sayaç artar, başa taşınır, yinelenmez');
+    ok(H.recordRun(l, '/p', task('x', ''), 4).length === 2 && H.recordRun(l, '/p', task('', 'a'), 4).length === 2 && H.recordRun(l, '', task('x', 'a'), 4).length === 2, 'geçersiz görev/klasör kaydedilmez');
+    ok(H.recordRun(l, '/p', task('x', 'a', { cwd: '../dis' }), 4).length === 2, 'güvensiz cwd kaydedilmez');
+    const tok = 'gh' + 'p_' + 'A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8';
+    ok(H.recordRun(l, '/p', task('dep', 'deploy --token ' + tok), 4).length === 2, 'gizli değer izi olan komut kaydedilmez');
+    let big = [];
+    for (let i = 0; i < 12; i++) big = H.recordRun(big, '/a', task('t' + i, 'c' + i), i);
+    ok(big.length === 8 && big[0].label === 't11', 'klasör başına en çok 8');
+    for (let i = 0; i < 30; i++) big = H.recordRun(big, '/k' + i, task('t', 'c'), 100 + i);
+    ok(big.length <= 40, 'toplam en çok 40', String(big.length));
+    ok(H.recentFor(l, '/p', 1).length === 1 && H.recentFor(l, '/p')[0].label === 'build' && H.recentFor(l, '/baska').length === 0, 'klasöre göre süz, yeniden eskiye sırala');
+    const t2 = H.toTask(H.recordRun([], '/p', task('b', 'npm run b', { cwd: 'pkg/a' }), 1)[0]);
+    ok(t2.label === 'b' && t2.cwd === 'pkg/a' && t2.source === 'npm', 'toTask: yeniden çalıştırılabilir görev');
+    const store = {};
+    globalThis.window = { localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } } };
+    H.storeHistory(l);
+    ok(H.loadHistory().length === 2, 'depolama gidiş-dönüş');
+    store[H.HISTORY_KEY] = JSON.stringify([{ root: '/p', label: 'a', command: 'b', source: 'x', at: 5, count: -3 }, { root: '', label: 'a', command: 'b', at: 1 }, { root: '/p', label: 'a', command: 'b\nrm', at: 1 }, { root: '/p', label: 'a', command: 'b', cwd: '/etc', at: 1 }, { root: '/p', label: 'a', command: 'b', at: 'x' }, null, 7]);
+    const ld = H.loadHistory();
+    ok(ld.length === 1 && ld[0].source === 'nova' && ld[0].count === 1, 'bozuk/güvensiz kayıtlar elenir, sayaç ≥1', JSON.stringify(ld));
+    H.clearHistory('/p'); ok(H.loadHistory().length === 0, 'klasör geçmişi temizlenir');
+    store[H.HISTORY_KEY] = '{x'; ok(H.loadHistory().length === 0, 'bozuk JSON → boş');
+    delete globalThis.window;
+  } finally { await vite.close(); }
+  const rt = rd('src/services/tasks.ts');
+  const i = rt.indexOf('export async function runTask');
+  ok(rt.indexOf('recordRun(loadHistory()', i) > rt.indexOf('grantTrust', i) && rt.indexOf('recordRun(loadHistory()', i) < rt.indexOf("action: 'run'", i), 'runTask: yalnız doğrulama/güven onayından sonra kaydeder');
+  const tp = rd('src/components/TaskPicker.tsx');
+  ok(/data-task-recent/.test(tp) && /onPick\(toTask\(r\)\)/.test(tp) && /clearHistory\(root\)/.test(tp) && /!q\.trim\(\) && recent\.length > 0/.test(tp), 'seçici: son çalıştırılanlar, tek tıkla yeniden çalıştır, temizle');
+  const tx = rd('src/i18n/uiTextTheme.ts');
+  ok(['taskRecent', 'taskRecentClear', 'taskRunTimes'].every((k) => { const j = tx.indexOf(`  ${k}: {`); if (j < 0) return false; const b = tx.slice(j, tx.indexOf('\n  },', j)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
+  console.log(fails ? `\n${fails} test başarısız` : '\ntask-history testleri geçti');
+})();

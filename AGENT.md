@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 21: G74 görev geçmişi (kısmi). Açık: çıkış kodu ve süre yok (görevler ortak terminalde, kabuk blokları eşleştirilmedi). <!-- alan: search-palette -->
 - 25.12.2026: 7. iş yükü dilim 20: G24 bağlam setleri. Açık: set tek metindir, dosya listesi ayrı yönetilmez; ayar ekranında listelenmez. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 19: G46 düşünme izi. Açık: izi kopyalamaya dahil etme seçeneği yok; reasoning_content alanlı sağlayıcılar ele alınmadı. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 18: G43 sohbet JSON dışa/içe aktarma. Açık: içe aktarma yalnız JSON (Markdown değil); maskeleme sezgisel. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 7. iş yükü dilim 14: G6 görev şablonları. Açık: kullanıcı şablonları için ayrı .nova/tasks klasörü açılmadı, mevcut .nova/commands kullanılıyor. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 13: G48 test kurtarma döngüsü (deneme sınırı 3, ilgili dosyalar, yeniden çalıştırma komutu). Açık: yok. <!-- alan: testing -->
 - 25.12.2026: 7. iş yükü dilim 12: G54 PR taslağı (yayınlanmaz, yalnız kopyalanır). Açık: gerçek Ollama ile elle deneme yapılmadı. <!-- alan: git-github -->
-- 25.12.2026: 7. iş yükü dilim 11: G34 seçili kod için yapay zekâ kartı. Açık: gerçek Ollama ile elle deneme yapılmadı. <!-- alan: ai-assistant -->
 <!-- durum:end -->
