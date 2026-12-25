@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.39.0 | 25.12.2026 | minor | 8 new, 1 improved: Theme editor | [v1.39.0](../../release-notes/v1.39.0.md) |
 | v1.38.0 | 24.12.2026 | minor | 11 new, 1 fix, 2 improved: Commit message hints | [v1.38.0](../../release-notes/v1.38.0.md) |
 | v1.37.1 | 24.12.2026 | patch | 1 new, 1 improved: Startup history and performance report | [v1.37.1](../../release-notes/v1.37.1.md) |
 | v1.37.0 | 24.12.2026 | minor | 17 new, 2 fix, 5 improved: Extension signatures and author approval | [v1.37.0](../../release-notes/v1.37.0.md) |

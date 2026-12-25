@@ -6,6 +6,36 @@
 
 ### en
 
+## 1.39.0 - 25.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Tema düzenleyici:** Ayarlar > Görünüm'de etkin temanın renklerini tek tek değiştir; önizleme ve kontrast oranı anında güncellenir, düşük kontrast kaydı engeller.
+- **Gezinti izi menüsü:** yol çubuğundaki klasöre tıklayınca içeriği açılır (dosya aç, alt klasöre gir); dosya adına tıklayınca simgeye git menüsü çıkar.
+- **Porttan önizlemeye:** Portlar panelindeki düğme bulunan yerel portu uygulama içi önizlemede açar (yalnız localhost).
+- **Komutu yeniden çalıştır:** terminal blok menüsünden son ya da görünümdeki komut tek tıkla yeniden çalıştırılır (yalnız tek satırlı komutlar).
+- **Büyük JSON'da yola git:** akışlı JSON görünümünde `$.a.b[3]` yazıp doğrudan düğüme atla (dosya tümüyle yüklenmez).
+- **Ajan planı ve test üretme:** `/plan` önce adım adım plan yazdırır, onayladığın adımlar uygulanır; `/tests` seçili kod için test yazıp çalıştırır ve düzeltir.
+- **Terminal oturum kaydı:** blok menüsünden başlat/durdur; yalnız çıktı, sırlar maskeli, `.cast` olarak seçtiğin yere kaydedilir.
+- **Parquet önizleme:** `.parquet` dosyaları salt okunur açılır (şema + ilk 200 satır); veri cihazdan çıkmaz.
+
+#### İyileştirmeler
+- **Yenilikler'de deneme bağlantıları:** sürüm notlarındaki `nova-try:` bağlantıları (komut paleti, ayarlar, snippet'ler...) tıklanınca ilgili eylemi başlatır; yalnız sabit eylem listesi çalışır.
+
+### English
+#### New features
+- **Theme editor:** in Settings > Appearance, change the active theme's colors one by one; the preview and contrast ratios update instantly, and low contrast blocks saving.
+- **Breadcrumb menu:** click a folder in the path bar to list its contents (open a file, step into a subfolder); click the file name for go-to-symbol.
+- **Port to preview:** a button in the Ports panel opens a detected local port in the in-app preview (localhost only).
+- **Re-run a command:** the terminal block menu re-runs the last or in-view command in one click (single-line commands only).
+- **Go to path in large JSON:** type `$.a.b[3]` in the streaming JSON view to jump to a node (the file is not fully loaded).
+- **Agent plan and test generation:** `/plan` writes a step-by-step plan first and only approved steps run; `/tests` writes, runs and fixes tests for the selected code.
+- **Terminal session recording:** start/stop from the block menu; output only, secrets masked, saved as `.cast` where you choose.
+- **Parquet preview:** `.parquet` files open read-only (schema + first 200 rows); data never leaves the device.
+
+#### Improvements
+- **Try links in What's new:** `nova-try:` links in release notes (command palette, settings, snippets...) start the matching action when clicked; only a fixed action list works.
+
 ## 1.38.0 - 24.12.2026
 <!-- level: minor -->
 ### Türkçe
