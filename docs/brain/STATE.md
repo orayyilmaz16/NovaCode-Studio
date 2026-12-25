@@ -77,7 +77,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 533 |
+| `electron-preload.cjs` | 534 |
 | `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
@@ -105,13 +105,14 @@
 | `electron/dev/lsp.cjs` | 310 |
 | `electron/dev/notebook-kernel.cjs` | 212 |
 | `electron/dev/testrun.cjs` | 176 |
+| `electron/git/diff-text.cjs` | 25 |
 | `electron/git/git-conflicts.cjs` | 363 |
 | `electron/git/git-extras.cjs` | 48 |
 | `electron/git/git-history.cjs` | 137 |
 | `electron/git/git-hunks.cjs` | 127 |
 | `electron/git/git-lines.cjs` | 154 |
 | `electron/git/git-parse.cjs` | 213 |
-| `electron/git/git.cjs` | 1014 |
+| `electron/git/git.cjs` | 1023 |
 | `electron/git/github-pr.cjs` | 56 |
 | `electron/git/github.cjs` | 595 |
 | `electron/git/gitignore.cjs` | 65 |
@@ -168,12 +169,12 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1076 |
+| `src/types.ts` | 1078 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1066 |
+| `src/components/AIAssistant.tsx` | 1088 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -203,7 +204,7 @@
 | `src/components/CommitTemplateButton.tsx` | 55 |
 | `src/components/CompletionIcon.tsx` | 14 |
 | `src/components/CompletionMenu.tsx` | 203 |
-| `src/components/ComposerPicker.tsx` | 107 |
+| `src/components/ComposerPicker.tsx` | 110 |
 | `src/components/ConfirmDialog.tsx` | 49 |
 | `src/components/ConfirmHost.tsx` | 12 |
 | `src/components/ConflictResolver.tsx` | 289 |
@@ -365,11 +366,12 @@
 | `src/services/compareDisk.ts` | 18 |
 | `src/services/completionSchedule.ts` | 69 |
 | `src/services/completionShape.ts` | 180 |
-| `src/services/composerPicker.ts` | 144 |
+| `src/services/composerPicker.ts` | 148 |
 | `src/services/confirmBridge.ts` | 17 |
 | `src/services/conflictModel.ts` | 45 |
 | `src/services/connectorCatalog.ts` | 72 |
 | `src/services/connectorConfig.ts` | 72 |
+| `src/services/contextMentions.ts` | 51 |
 | `src/services/contextMeter.ts` | 40 |
 | `src/services/csvExport.ts` | 29 |
 | `src/services/csvGrid.ts` | 96 |
@@ -560,7 +562,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 924 |
+| `src/i18n/uiTextAi.ts` | 939 |
 | `src/i18n/uiTextAiChat.ts` | 203 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -731,6 +733,7 @@
 | `scripts/tests/composer-picker.test.cjs` | 38 |
 | `scripts/tests/confirm-dialog.test.cjs` | 70 |
 | `scripts/tests/connectors.test.cjs` | 89 |
+| `scripts/tests/context-mentions.test.cjs` | 59 |
 | `scripts/tests/context-meter.test.cjs` | 51 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |
@@ -963,7 +966,7 @@
 | ext | `ext:checkUpdates`, `ext:details`, `ext:install`, `ext:list`, `ext:search`, `ext:uninstall` |
 | extsb | `extsb:approve`, `extsb:canRead`, `extsb:enable`, `extsb:init`, `extsb:load`, `extsb:metrics`, `extsb:revoke`, `extsb:scan`, `extsb:search`, `extsb:setLimits`, `extsb:watch` |
 | fs | `fs:copyItem`, `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:importFiles`, `fs:readChunk`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:statItem`, `fs:statMany`, `fs:unzip`, `fs:writeFile`, `fs:zipItems` |
-| git | `git:amend`, `git:applyHunks`, `git:applyLines`, `git:bisectMark`, `git:bisectReset`, `git:bisectStart`, `git:bisectState`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:conflictAbort`, `git:conflictContinue`, `git:conflictList`, `git:conflictRead`, `git:conflictResolve`, `git:conflictUndo`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunkLines`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:rebaseList`, `git:rebaseRun`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:stashRename`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage`, `git:worktreeAdd`, `git:worktreeList`, `git:worktreeRemove` |
+| git | `git:amend`, `git:applyHunks`, `git:applyLines`, `git:bisectMark`, `git:bisectReset`, `git:bisectStart`, `git:bisectState`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:conflictAbort`, `git:conflictContinue`, `git:conflictList`, `git:conflictRead`, `git:conflictResolve`, `git:conflictUndo`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:diffText`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunkLines`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:rebaseList`, `git:rebaseRun`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:stashRename`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage`, `git:worktreeAdd`, `git:worktreeList`, `git:worktreeRemove` |
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:prDetail`, `github:prList`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | http | `http:send` |
@@ -993,7 +996,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1775 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1780 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 155 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
@@ -1257,6 +1260,7 @@
 | [[ai-ajan-akis]] | `docs/brain/details/ai-ajan-akis.md` | Ajan akışı (7. iş yükü, 2. dilim): araç sonucu önbelleği, tek adım kipi, doğrulama kapısı, oturum izinleri |
 | [[ai-ajan-guvenligi]] | `docs/brain/details/ai-ajan-guvenligi.md` | Ajan güvenlik katmanı (7. iş yükü, 1. dilim): komut risk etiketi, kısıtlama profilleri / danış kipi, gizli bilgi bekçisi, tekrar eden hata sınırı, eylem günlüğü |
 | [[ai-ayar-onizleme-uc]] | `docs/brain/details/ai-ayar-onizleme-uc.md` | AI/ayar/önizleme üçüncü tur: oturumlar arası arama, komut yöneticisi, çalışma alanı ayarı, Ollama yöneticisi, satır satır kabul, tema yuvaları, onay penceresi, dipnot ve tablo sıralama |
+| [[ai-baglam-anmalari]] | `docs/brain/details/ai-baglam-anmalari.md` | Sohbette @ ile bağlam anmaları (7. iş yükü G20): @diff, @errors, @selection, @klasör/ |
 | [[ai-baglam-kisaltma]] | `docs/brain/details/ai-baglam-kisaltma.md` | İsteğe bağlı otomatik bağlam kısaltma (aiCtxBudget) ayrıntıları |
 | [[ai-chat]] | `docs/brain/details/ai-chat.md` | Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları |
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |

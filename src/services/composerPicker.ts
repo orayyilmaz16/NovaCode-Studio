@@ -1,7 +1,7 @@
 // Sohbet girişindeki "/" (komut) ve "@" (dosya, araç) seçicisinin saf mantığı: tetikleyici algılama, süzme/sıralama,
 // seçileni metne yerleştirme ve gönderilirken modele giden bahsetme ipucu. Arayüz ve veri kaynağı bileşende; test: composer-picker.test.cjs.
 
-export type PickKind = 'command' | 'prompt' | 'file' | 'tool' | 'server';
+export type PickKind = 'command' | 'prompt' | 'file' | 'tool' | 'server' | 'ctx';
 
 export interface PickItem {
   id: string;
@@ -74,27 +74,30 @@ export function applyPick(text: string, trg: Trigger, insert: string): { text: s
 }
 
 /** Bahsedilen dosya yolları ve araç adları: yalnız bilinen öğeler sayılır (rastgele "@kisi" metni etkisiz). */
-export function findMentions(text: string, items: PickItem[]): { files: string[]; tools: string[]; servers: string[] } {
+export function findMentions(text: string, items: PickItem[]): { files: string[]; folders: string[]; tools: string[]; servers: string[] } {
   const files: string[] = [];
+  const folders: string[] = [];
   const tools: string[] = [];
   const servers: string[] = [];
   const byInsert = new Map(items.filter((i) => i.kind === 'file' || i.kind === 'tool' || i.kind === 'server').map((i) => [i.insert, i]));
   for (const m of text.matchAll(/(?:^|\s)(@[^\s@]+)/g)) {
     const it = byInsert.get(m[1]) ?? byInsert.get(m[1].replace(/[.,;:!?)\]]+$/, '')); // cümle sonu noktalaması
     if (!it) continue;
-    if (it.kind === 'file' && !files.includes(it.label)) files.push(it.label);
+    if (it.kind === 'file' && it.label.endsWith('/')) { if (!folders.includes(it.label)) folders.push(it.label); }
+    else if (it.kind === 'file' && !files.includes(it.label)) files.push(it.label);
     else if (it.kind === 'tool' && it.toolName && !tools.includes(it.toolName)) tools.push(it.toolName);
     else if (it.kind === 'server' && it.toolName && !servers.includes(it.toolName)) servers.push(it.toolName);
   }
-  return { files, tools, servers };
+  return { files, folders, tools, servers };
 }
 
 /** Modele giden ek ipucu (kullanıcının görünen iletisi değişmez). Boşsa ''. Dosya içeriği gönderilmez: ajan kendi araçlarıyla okur. */
 export function mentionHint(text: string, items: PickItem[]): string {
-  const { files, tools, servers } = findMentions(text, items);
+  const { files, folders, tools, servers } = findMentions(text, items);
   const parts: string[] = [];
   if (servers.length) parts.push(`The user asks you to use the tools of these MCP servers: ${servers.map((p) => `${p}*`).join(', ')}`);
   if (files.length) parts.push(`Referenced files (read them with your file tools if needed): ${files.join(', ')}`);
+  if (folders.length) parts.push(`Referenced folders (list them with your file tools if needed): ${folders.join(', ')}`);
   if (tools.length) parts.push(`The user asks you to use these tools: ${tools.join(', ')}`);
   return parts.length ? `[${parts.join(' | ')}]\n\n` : '';
 }
@@ -135,6 +138,7 @@ export function buildPickGroups(items: PickItem[], trg: Trigger): PickGroup[] {
     const hasSlash = q.indexOf('/') > 0;
     if (!hasSlash) push('srv', 'server', filterItems(items.filter((i) => i.kind === 'server'), q, 12));
     if (hasSlash) toolGroups(tools, q, 30);
+    if (!hasSlash) push('ctx', 'ctx', filterItems(items.filter((i) => i.kind === 'ctx'), q, 6));
     push('file', 'file', filterItems(items.filter((i) => i.kind === 'file'), q, 8));
   }
   return groups;

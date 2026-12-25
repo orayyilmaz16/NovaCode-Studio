@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import { t, getUiLang, type TextKey } from '../i18n/uiText';
 import { ActionLog } from './ActionLog';
+import { findCtxMentions, folderListing, formatCtxBlock, problemsText } from '../services/contextMentions';
+import { getProblems } from '../services/problems';
 import { LocationPicker } from './LocationPicker';
 import { AgentHeroDiagram } from './AgentHeroDiagram';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
@@ -40,7 +42,7 @@ import { accentStyle, useChatPrefs } from '../services/chatPrefs';
 import { ChipSlider } from './ChipSlider';
 import { ComposerPicker, useComposerItems } from './ComposerPicker';
 import { compactCount, sessionUsage } from '../services/chatUsage';
-import { applyPick, buildPickGroups, detectTrigger, flattenGroups, mentionHint, type PickItem } from '../services/composerPicker';
+import { applyPick, buildPickGroups, detectTrigger, findMentions, flattenGroups, mentionHint, type PickItem } from '../services/composerPicker';
 import { ThinkingMenu, type Autonomy, type ThinkingLevel } from './ThinkingMenu';
 import { ModelMenu } from './ModelMenu';
 import type { AiEvent } from '../types';
@@ -611,6 +613,25 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     return buildContextBlock(activeFile, getSelectedText()); // gizli dosya (.env, anahtar...) hiç eklenmez
   };
 
+  // "@" bağlam anmaları: @diff, @errors, @selection ve @klasör/ — içerik yerelde toplanır, sır maskelenir, kısaltılır; yalnız yerel modele gider
+  const gatherCtx = async (raw: string): Promise<string> => {
+    const parts: string[] = [];
+    for (const id of findCtxMentions(raw)) {
+      let body = '';
+      if (id === 'diff' && rootPath) { const r = await window.electronAPI?.gitDiffText?.(rootPath).catch(() => null); body = r && r.success ? r.text : ''; }
+      else if (id === 'errors') body = problemsText(getProblems().items, rootPath ?? undefined);
+      else if (id === 'selection') body = getSelectedText();
+      const blk = formatCtxBlock(id, body);
+      if (blk) parts.push(blk);
+    }
+    const folders = findMentions(raw, pickItems).folders;
+    if (folders.length) {
+      const all = pickItems.filter((i) => i.kind === 'file' && !i.label.endsWith('/')).map((i) => i.label);
+      for (const d of folders.slice(0, 3)) { const blk = formatCtxBlock(`folder ${d}`, folderListing(d, all)); if (blk) parts.push(blk); }
+    }
+    return parts.length ? parts.join('\n') + '\n' : '';
+  };
+
   // Başka bileşenlerden (Test sekmesi "Yapay zekâ ile düzelt") gelen istek: gerekirse kipe geçilir, sonra gönderilir
   const [askTick, setAskTick] = useState(0);
   useEffect(() => { const h = () => setAskTick((n) => n + 1); window.addEventListener('nova:ai-ask', h); return () => window.removeEventListener('nova:ai-ask', h); }, []);
@@ -664,11 +685,12 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
     const trimmed = trimHistory(history.filter((m) => m.text), Number(values.aiCtxBudget) || 0);
     if (trimmed.dropped) announce(t('aiCtxTrimmed').replace('{n}', String(trimmed.dropped)));
+    const extraCtx = await gatherCtx(raw);
     const messages = trimmed.messages.map((m, i, arr) => {
       const last = i === arr.length - 1;
       return {
         role: m.role,
-        text: last ? buildContext() + mentionHint(raw, pickItems) + text : m.text,
+        text: last ? buildContext() + extraCtx + mentionHint(raw, pickItems) + text : m.text,
         ...(last && sent.length ? { images: sent.map(({ mediaType, data }) => ({ mediaType, data })) } : {})
       };
     });

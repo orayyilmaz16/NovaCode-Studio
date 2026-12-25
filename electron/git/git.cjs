@@ -400,6 +400,15 @@ function register({ runGit, github, isValidPath }) {
   ipcMain.handle('git:log', guard((repoPath, limit, all, skip, opts) => history.log(repoPath, limit, all, skip, opts)));
   require('./git-history.cjs').registerLocal({ ipcMain, guard, runGit, refOk, bad, stashRef });
 
+  // ---- Sohbet bağlamı: çalışma ağacı farkı (HEAD'e göre), gizli dosya blokları atılır, 60 KB ile sınırlı ----
+  ipcMain.handle('git:diffText', guard(async (repoPath) => {
+    const base = ['diff', '--no-color', '--no-ext-diff', '--no-textconv', '--unified=2'];
+    let r = await runGit([...base, 'HEAD'], repoPath, { raw: true });
+    if (!r.success) r = await runGit(base, repoPath, { raw: true }); // henüz commit yoksa yalnız çalışma ağacı
+    if (!r.success) return bad('diff-failed');
+    return { success: true, ...require('./diff-text.cjs').filterDiff(r.stdout, SECRET_FILE) };
+  }));
+
   // ---- Fark: bir dosyanın iki sürümü (arayüz Monaco DiffEditor'da gösterir) ----
   // staged: HEAD ↔ index · unstaged: index ↔ çalışma ağacı · commit: üst ↔ commit. Metin dışı/çok büyük dosya içerik taşımaz.
   const MAX_DIFF = 2 * 1024 * 1024;
