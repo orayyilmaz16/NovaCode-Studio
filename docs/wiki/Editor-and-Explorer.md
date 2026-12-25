@@ -150,3 +150,6 @@ Select functions or classes and choose "Add doc comment (AI, if missing)" from t
 
 ## Generate code from a comment
 Put the cursor on a comment line (or select several) and choose "Generate code from comment (AI)" from the context menu. The comment stays and the implementation is added below; you review the diff first.
+
+## CPU profile viewer
+Open a `.cpuprofile` file (Chrome DevTools or Node `--cpu-prof`) to see the most expensive functions by self time, with file and line, plus a few plain hints (hot function, garbage collection, idle time). Read-only; nothing leaves your device.

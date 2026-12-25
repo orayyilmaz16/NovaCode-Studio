@@ -203,6 +203,51 @@ export const VIEWEXTRA_TEXT = {
   castSkipped: {
     tr: "{n} bozuk satır atlandı", en: "{n} bad line(s) skipped", de: "{n} fehlerhafte Zeile(n) übersprungen", ru: "Пропущено некорректных строк: {n}", ar: "تم تخطي {n} سطر تالف", es: "{n} línea(s) dañada(s) omitida(s)", fr: "{n} ligne(s) invalide(s) ignorée(s)", az: "{n} pozuq sətir keçildi",
   },
+  cpuInfo: {
+    tr: "Süre {ms} · {n} örnek · yalnız bu cihazda ayrıştırıldı", en: "Duration {ms} · {n} samples · parsed on this device only", de: "Dauer {ms} · {n} Samples · nur auf diesem Gerät ausgewertet", ru: "Длительность {ms} · {n} выборок · разобрано только на этом устройстве", ar: "المدة {ms} · {n} عينة · حُلّل على هذا الجهاز فقط", es: "Duración {ms} · {n} muestras · analizado solo en este dispositivo", fr: "Durée {ms} · {n} échantillons · analysé uniquement sur cet appareil", az: "Müddət {ms} · {n} nümunə · yalnız bu cihazda təhlil edildi",
+  },
+  cpuTop: {
+    tr: "En pahalı işlevler (kendi süresine göre)", en: "Most expensive functions (by self time)", de: "Teuerste Funktionen (nach Eigenzeit)", ru: "Самые затратные функции (по собственному времени)", ar: "أكثر الدوال تكلفة (حسب الوقت الذاتي)", es: "Funciones más costosas (por tiempo propio)", fr: "Fonctions les plus coûteuses (temps propre)", az: "Ən bahalı funksiyalar (öz vaxtına görə)",
+  },
+  cpuColFn: {
+    tr: "İşlev", en: "Function", de: "Funktion", ru: "Функция", ar: "الدالة", es: "Función", fr: "Fonction", az: "Funksiya",
+  },
+  cpuColSelf: {
+    tr: "Kendi", en: "Self", de: "Eigen", ru: "Своё", ar: "ذاتي", es: "Propio", fr: "Propre", az: "Öz",
+  },
+  cpuColPct: {
+    tr: "Pay", en: "Share", de: "Anteil", ru: "Доля", ar: "النسبة", es: "Cuota", fr: "Part", az: "Pay",
+  },
+  cpuColTotal: {
+    tr: "Toplam", en: "Total", de: "Gesamt", ru: "Всего", ar: "الإجمالي", es: "Total", fr: "Total", az: "Cəmi",
+  },
+  cpuColWhere: {
+    tr: "Konum", en: "Location", de: "Ort", ru: "Место", ar: "الموقع", es: "Ubicación", fr: "Emplacement", az: "Yer",
+  },
+  cpuHintHot: {
+    tr: "Tek bir işlev sürenin dörtte birinden fazlasını kendi başına harcıyor: önce onu incele.", en: "One function spends over a quarter of the time on its own: look at it first.", de: "Eine Funktion braucht allein über ein Viertel der Zeit: zuerst prüfen.", ru: "Одна функция сама тратит более четверти времени: начните с неё.", ar: "دالة واحدة تستهلك وحدها أكثر من ربع الوقت: ابدأ بها.", es: "Una función gasta por sí sola más de un cuarto del tiempo: empieza por ella.", fr: "Une seule fonction consomme plus d’un quart du temps : commencez par elle.", az: "Bir funksiya tək başına vaxtın dörddə birindən çoxunu aparır: əvvəlcə ona bax.",
+  },
+  cpuHintGc: {
+    tr: "Çöp toplama sürenin %10'undan fazlasını alıyor: gereksiz nesne/dizi oluşturmayı azalt.", en: "Garbage collection takes over 10% of the time: reduce needless object/array allocation.", de: "Garbage Collection braucht über 10 % der Zeit: unnötige Objekt-/Array-Erzeugung reduzieren.", ru: "Сборка мусора занимает более 10% времени: уменьшите лишние создания объектов/массивов.", ar: "جمع المهملات يستهلك أكثر من 10% من الوقت: قلّل إنشاء الكائنات/المصفوفات غير الضرورية.", es: "La recolección de basura consume más del 10 % del tiempo: reduce la creación innecesaria de objetos/arreglos.", fr: "Le ramasse-miettes prend plus de 10 % du temps : réduisez les allocations inutiles.", az: "Zibil yığımı vaxtın 10%-indən çoxunu alır: lazımsız obyekt/massiv yaratmağı azalt.",
+  },
+  cpuHintIdle: {
+    tr: "Sürenin çoğu boşta geçmiş: darboğaz CPU değil, G/Ç ya da bekleme olabilir.", en: "Most of the time was idle: the bottleneck may be I/O or waiting, not CPU.", de: "Die meiste Zeit war Leerlauf: Engpass eher I/O oder Warten als CPU.", ru: "Большую часть времени простой: узкое место, вероятно, ввод-вывод или ожидание, а не CPU.", ar: "معظم الوقت كان خاملاً: قد يكون عنق الزجاجة الإدخال/الإخراج أو الانتظار لا المعالج.", es: "Casi todo el tiempo estuvo inactivo: el cuello de botella puede ser E/S o espera, no CPU.", fr: "Le plus souvent inactif : le goulot est peut-être l’E/S ou l’attente, pas le CPU.", az: "Vaxtın çoxu boş keçib: problem CPU yox, giriş/çıxış və ya gözləmə ola bilər.",
+  },
+  cpuHintDep: {
+    tr: "Önde gelen işlevlerden biri bir bağımlılıkta (node_modules): kullanımını ya da sürümünü gözden geçir.", en: "A top function lives in a dependency (node_modules): review how it is used or its version.", de: "Eine Top-Funktion liegt in einer Abhängigkeit (node_modules): Nutzung oder Version prüfen.", ru: "Одна из главных функций находится в зависимости (node_modules): проверьте использование или версию.", ar: "إحدى أبرز الدوال في اعتمادية (node_modules): راجع استخدامها أو إصدارها.", es: "Una de las funciones principales está en una dependencia (node_modules): revisa su uso o versión.", fr: "Une fonction en tête vient d’une dépendance (node_modules) : revoyez son usage ou sa version.", az: "Aparıcı funksiyalardan biri asılılıqdadır (node_modules): istifadəsinə və ya versiyasına bax.",
+  },
+  cpuHintWide: {
+    tr: "Bir işlev toplamın yarısından fazlasını kapsıyor ama kendisi az harcıyor: asıl maliyet çağırdığı işlevlerde.", en: "A function covers over half the total but spends little itself: the real cost is in what it calls.", de: "Eine Funktion deckt über die Hälfte ab, braucht selbst aber wenig: die Kosten liegen in ihren Aufrufen.", ru: "Функция охватывает более половины общего времени, но сама тратит мало: основная стоимость в вызываемых ею функциях.", ar: "دالة تغطي أكثر من نصف الإجمالي لكنها تستهلك القليل بنفسها: التكلفة الحقيقية فيما تستدعيه.", es: "Una función cubre más de la mitad del total pero gasta poco por sí misma: el coste real está en lo que llama.", fr: "Une fonction couvre plus de la moitié du total mais consomme peu elle-même : le vrai coût est dans ses appels.", az: "Bir funksiya cəminin yarısından çoxunu əhatə edir, özü isə az sərf edir: əsl xərc çağırdıqlarındadır.",
+  },
+  cpuTruncated: {
+    tr: "Profil çok büyük: yalnız bir kısmı işlendi.", en: "The profile is very large: only part of it was processed.", de: "Das Profil ist sehr groß: nur ein Teil wurde verarbeitet.", ru: "Профиль очень большой: обработана только часть.", ar: "الملف كبير جداً: عولج جزء منه فقط.", es: "El perfil es muy grande: solo se procesó una parte.", fr: "Le profil est très volumineux : seule une partie a été traitée.", az: "Profil çox böyükdür: yalnız bir hissəsi işlənib.",
+  },
+  cpuErrRead: {
+    tr: "Profil dosyası okunamadı ya da çok büyük (24 MB üstü).", en: "The profile file could not be read or is too large (over 24 MB).", de: "Die Profildatei konnte nicht gelesen werden oder ist zu groß (über 24 MB).", ru: "Не удалось прочитать файл профиля или он слишком велик (более 24 МБ).", ar: "تعذّرت قراءة ملف الملف الشخصي أو أنه كبير جداً (أكثر من 24 ميغابايت).", es: "No se pudo leer el archivo de perfil o es demasiado grande (más de 24 MB).", fr: "Le fichier de profil est illisible ou trop volumineux (plus de 24 Mo).", az: "Profil faylı oxuna bilmədi və ya çox böyükdür (24 MB-dan çox).",
+  },
+  cpuErrFormat: {
+    tr: "Bu bir CPU profili (.cpuprofile) gibi görünmüyor.", en: "This does not look like a CPU profile (.cpuprofile).", de: "Das sieht nicht wie ein CPU-Profil (.cpuprofile) aus.", ru: "Это не похоже на профиль CPU (.cpuprofile).", ar: "لا يبدو أنه ملف أداء المعالج (.cpuprofile).", es: "Esto no parece un perfil de CPU (.cpuprofile).", fr: "Cela ne ressemble pas à un profil CPU (.cpuprofile).", az: "Bu CPU profilinə (.cpuprofile) oxşamır.",
+  },
 } satisfies Record<string, Dict>;
 
 export type VxTextKey = keyof typeof VIEWEXTRA_TEXT;

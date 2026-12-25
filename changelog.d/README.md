@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261225-202955-cpu-profil-6d87|feat · CPU profil yorumlayıcı]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

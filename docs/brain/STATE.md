@@ -218,6 +218,7 @@
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
+| `src/components/CpuProfileView.tsx` | 49 |
 | `src/components/CsvView.tsx` | 146 |
 | `src/components/CustomizationsWindow.tsx` | 294 |
 | `src/components/DataViewer.tsx` | 19 |
@@ -225,7 +226,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1039 |
+| `src/components/EditorArea.tsx` | 1042 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
@@ -390,6 +391,7 @@
 | `src/services/contextMentions.ts` | 74 |
 | `src/services/contextMeter.ts` | 40 |
 | `src/services/contextSets.ts` | 44 |
+| `src/services/cpuProfile.ts` | 84 |
 | `src/services/crashAsk.ts` | 36 |
 | `src/services/csvExport.ts` | 29 |
 | `src/services/csvGrid.ts` | 96 |
@@ -631,7 +633,7 @@
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 123 |
 | `src/i18n/uiTextTheme.ts` | 1493 |
-| `src/i18n/uiTextViewExtra.ts` | 210 |
+| `src/i18n/uiTextViewExtra.ts` | 255 |
 | `src/i18n/uiTextViewTools.ts` | 158 |
 | `src/i18n/uiTextViewers.ts` | 191 |
 | `src/i18n/uiTextWorkflow.ts` | 42 |
@@ -772,6 +774,7 @@
 | `scripts/tests/context-mentions.test.cjs` | 67 |
 | `scripts/tests/context-meter.test.cjs` | 51 |
 | `scripts/tests/context-sets.test.cjs` | 44 |
+| `scripts/tests/cpu-profile.test.cjs` | 56 |
 | `scripts/tests/crash-ask.test.cjs` | 41 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |
@@ -1327,6 +1330,7 @@
 | [[ai-satir-ici-duzenleme]] | `docs/brain/details/ai-satir-ici-duzenleme.md` | Editörde seçili kodu doğal dille değiştirme, fark önizleme, kabul/ret (7. iş yükü G31) |
 | [[ai-sohbet-arama-sablon]] | `docs/brain/details/ai-sohbet-arama-sablon.md` | Sohbette arama (Ctrl+F), parametreli şablon, iletiden şablon ve şablonu .nova/commands'a yazma ayrıntıları |
 | [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |
+| [[cpu-profil]] | `docs/brain/details/cpu-profil.md` | CPU profil yorumlayıcı: .cpuprofile dosyasından en pahalı işlevler ve kural tabanlı öneriler (7. iş yükü G53) |
 | [[editor-nav-4-tur]] | `docs/brain/details/editor-nav-4-tur.md` | Editör + gezgin dördüncü tur (24.12.2026): değişen dosya gezintisi, sekme grubu kapsamı, süzgeç dışlama, son değişenler, kısayollar, snippet uyarısı, büyük dosya görünümü |
 | [[eklenti-api-tasarimi]] | `docs/brain/details/eklenti-api-tasarimi.md` | Kod çalıştıran yerel eklenti API'sinin güvenli tasarımı ve uygulaması (23.12.2026): tehdit modeli, KVKK, izin modeli, yalıtım ortamı (nova-ext: + sandbox iframe + Worker), sınırlar, kapatma anahtarı (varsayılan kapalı); gerçek Electron doğrulaması e2e-live extsandbox |
 | [[eklenti-imza-magaza-tasarimi]] | `docs/brain/details/eklenti-imza-magaza-tasarimi.md` | Eklenti imzası ve mağaza doğrulaması güvenlik tasarım notu (24.12.2026): tehdit modeli, imza biçimi, anahtar yönetimi, kurucu kararları; adım 1-3 uygulandı, mağaza (adım 4) ertelendi |

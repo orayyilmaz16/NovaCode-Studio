@@ -77,7 +77,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [ ] **G50 · Hata ayıklayıcıyla ajan (L):** ajan kesme noktası koyup değişkenleri okuyan salt okunur hata ayıklama oturumu açabilir (kullanıcı onaylı); "neden bu değer null?" soruları için. *Risk orta (süreç çalıştırır: onay şart).*
 - [x] **G51 · Çökme/kayıt analizi (S):** yerel çökme günlüğü ve terminal çıktısı seçilerek "ne olmuş olabilir?" analizi (sır maskesi önce). *Risk düşük.*
 - [ ] **G52 · Bağımlılık ve güvenlik taraması yorumu (M):** `npm audit`/`pip-audit` çıktısını açıklayıp güvenli sürüm yükseltme planı çıkarır; yükseltme ajan görevi olarak onayla. *Risk orta.*
-- [ ] **G53 · Performans profil yorumlayıcı (M):** Chrome/Node profil dosyasını (yerel) okuyup en pahalı işlevleri ve öneri listesini verir. *Risk düşük.*
+- [x] **G53 (kısmi) · Performans profil yorumlayıcı (M):** Chrome/Node profil dosyasını (yerel) okuyup en pahalı işlevleri ve öneri listesini verir. *Risk düşük.*
 
 ## 8. Git ve işbirliği için yapay zekâ
 - [x] **G54 · PR açıklaması ve değişiklik özeti (S):** dal farkından PR başlığı/gövdesi/test planı taslağı; kullanıcı düzenler, yayınlama **yine kullanıcıdan** (dışa dönük işlem onayı). *Risk düşük.*

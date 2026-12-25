@@ -18,6 +18,7 @@ import { comparableImages, hasViewerToggle, viewerKind } from '../services/viewe
 const NotebookView = lazy(() => import('./NotebookView').then((m) => ({ default: m.NotebookView })));
 const DbView = lazy(() => import('./DbView').then((m) => ({ default: m.DbView })));
 const CastView = lazy(() => import('./CastView').then((m) => ({ default: m.CastView })));
+const CpuProfileView = lazy(() => import('./CpuProfileView').then((m) => ({ default: m.CpuProfileView })));
 const ParquetView = lazy(() => import('./ParquetView').then((m) => ({ default: m.ParquetView })));
 const DiffHunks = lazy(() => import('./DiffHunks').then((m) => ({ default: m.DiffHunks })));
 const LargeFileView = lazy(() => import('./LargeFileView')); // ≥5 MB metin dosyası: salt okunur, parça parça görünüm (Monaco yüklenmez)
@@ -872,6 +873,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
           <Suspense fallback={null}><DataViewer key={activeFile.id} kind="image" name={activeFile.name} file={activeFile.path} images={comparableImages(openFiles, activeFile.id)} /></Suspense>
         ) : activeFile?.path && /\.cast$/i.test(activeFile.name) && !activeFile.isModified ? (
           <Suspense fallback={null}><CastView key={activeFile.id} file={activeFile.path} name={activeFile.name} /></Suspense>
+        ) : activeFile?.path && /\.cpuprofile$/i.test(activeFile.name) && !activeFile.isModified ? (
+          <Suspense fallback={null}><CpuProfileView key={activeFile.id} file={activeFile.path} name={activeFile.name} /></Suspense>
         ) : activeFile?.path && /\.parquet$/i.test(activeFile.name) ? (
           <Suspense fallback={null}><ParquetView key={activeFile.id} file={activeFile.path} name={activeFile.name} /></Suspense>
         ) : activeFile?.path && /\.(db|sqlite3?|db3)$/i.test(activeFile.name) ? (

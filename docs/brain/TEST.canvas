@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **288** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **289** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -133,7 +133,7 @@
 		{
 			"id": "t-data-viewers",
 			"type": "text",
-			"text": "## data-viewers (8 test)\n\n[[data-viewers]]\n\n`json-stream-search` · `parquet-view` · `json-stream-goto` · `openapi-spec` · `viewers` · `viewer-tools` · +2",
+			"text": "## data-viewers (9 test)\n\n[[data-viewers]]\n\n`cpu-profile` · `json-stream-search` · `parquet-view` · `json-stream-goto` · `openapi-spec` · `viewers` · +3",
 			"x": 520,
 			"y": 1600,
 			"width": 440,
