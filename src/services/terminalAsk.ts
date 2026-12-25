@@ -61,3 +61,27 @@ export function recipientFor(model: string): Recipient {
 
 /** Çıkış kodu ≠ 0 mı (düğme yalnız bu durumda görünür). null/undefined/0 → false. */
 export const isFailure = (exit: number | null | undefined): exit is number => typeof exit === 'number' && exit !== 0;
+
+const ERR_RE = /\b(error|errors|fail(?:ed|ure|ures)?|exception|fatal|panic|traceback|cannot|can't|not found|denied|undefined|unresolved|hata)\b|\bERR!|✗|✖|×/i;
+const CODE_RE = /\b(?:TS\d{4}|E[A-Z]{3,}\d*)\b/; // TS2304, ENOENT, EACCES (büyük harf zorunlu: "errorless" eşleşmesin)
+
+export interface ErrorDigest { text: string; matched: number; total: number }
+
+/**
+ * Uzun komut çıktısından hata satırlarını ayıklar (G72; tamamen yerel, kimseye gönderilmez): eşleşen satırlar ve her birinin
+ * bir önceki/sonraki satırı, ardışık aralıklar birleşir, ara boşluklar "…" olur; en çok `max` satır. Eşleşme yoksa son 10 satır.
+ */
+export function extractErrors(output: string, max = 60): ErrorDigest {
+  const rows = output.replace(/\r\n?/g, '\n').replace(/\u0000/g, '').split('\n').map((r) => r.replace(/\s+$/, '').slice(0, ASK_MAX_LINE_CHARS));
+  while (rows.length && !rows[rows.length - 1]) rows.pop();
+  const hit: number[] = [];
+  rows.forEach((r, i) => { if (r && (ERR_RE.test(r) || CODE_RE.test(r))) hit.push(i); });
+  if (!hit.length) return { text: rows.slice(-10).join('\n'), matched: 0, total: rows.length };
+  const keep = new Set<number>();
+  for (const i of hit) for (let k = Math.max(0, i - 1); k <= Math.min(rows.length - 1, i + 1); k++) if (rows[k] || k === i) keep.add(k);
+  const idx = [...keep].sort((a, b) => a - b).slice(0, max);
+  const out: string[] = [];
+  let prev = -2;
+  for (const i of idx) { if (prev >= 0 && i > prev + 1) out.push('…'); out.push(rows[i]); prev = i; }
+  return { text: out.join('\n'), matched: hit.length, total: rows.length };
+}

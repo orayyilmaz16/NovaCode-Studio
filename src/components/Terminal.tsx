@@ -25,7 +25,7 @@ import { addPane, canAddPane, equalize, folderLayout, loadFolderStore, loadStore
 import '../i18n/uiTextShellInt'; // kabuk entegrasyonu, hatayı yapay zekâya sor, renkli HTML kopyası metinleri
 import { rerunBlock, runBlockAction, toggleRecording } from '../services/terminalBlockOps';
 import { blockLabelKey, buildBlockMenu, buildRerunMenu, rerunLabelKey, type BlockMode, type BlockWhich } from '../services/terminalMenu';
-import { buildAskPayload, isFailure, recipientFor, type AskPayload } from '../services/terminalAsk';
+import { buildAskPayload, extractErrors, isFailure, recipientFor, type AskPayload } from '../services/terminalAsk';
 import { TerminalAskDialog } from './TerminalAskDialog';
 import { askAssistant } from '../services/aiBridge';
 import { DEFAULT_CHAT_MODEL } from '../services/aiClient';
@@ -544,6 +544,14 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
     if (!f) { flash(t('tsAskNone')); return; }
     setAsk({ payload: buildAskPayload({ command: f.command, output: f.output, exit: f.exit, shell: shellLabel(active.shell), intro: t('tsAskIntro'), cmdLabel: t('tsAskCmdLabel'), outLabel: t('tsAskOutLabel') }) });
   };
+  /** Başarısız komut çıktısından hata satırlarını panoya kopyalar (G72): tamamen yerel. */
+  const copyErrors = () => {
+    if (!active || active.kind !== 'pty') return;
+    const f = ptyHandles.current.get(active.id)?.getFailedBlock();
+    if (!f) { flash(t('tsAskNone')); return; }
+    const d = extractErrors(f.output);
+    void navigator.clipboard?.writeText(d.text).then(() => flash(t('tsErrDigestDone').replace('{n}', String(d.matched || d.text.split('\n').length)).replace('{total}', String(d.total))), () => flash(t('tsAskNone')));
+  };
   const sendAsk = () => {
     if (!ask) return;
     askAssistant(ask.payload.text, 'ask'); // yalnız sohbet kipi (araç/dosya erişimi yok), yerel Ollama
@@ -713,10 +721,13 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
               </span>
             )}
             {active.kind === 'pty' && isFailure(failed[active.id]) && (
+              <button type="button" onClick={copyErrors} data-term-copy-errors title={t('tsErrDigestTip')} aria-label={t('tsErrDigestTip')} className="ms-auto shrink-0 inline-flex items-center px-2 h-[20px] rounded-full bg-zinc-700/40 text-zinc-300 hover:bg-zinc-700/70 transition-colors duration-(--dur-fast) ease-(--ease-out-soft)">{t('tsErrDigestBtn')}</button>
+            )}
+            {active.kind === 'pty' && isFailure(failed[active.id]) && (
               <button
                 type="button" onClick={openAsk} data-term-ask-ai
                 title={t('tsAskBtnTitle').replace('{code}', String(failed[active.id]))} aria-label={t('tsAskBtnTitle').replace('{code}', String(failed[active.id]))}
-                className="ms-auto shrink-0 inline-flex items-center gap-1 px-2 h-[20px] rounded-full bg-rose-400/10 text-rose-300 hover:bg-rose-400/20 transition-colors duration-(--dur-fast) ease-(--ease-out-soft) focus-visible:outline-2 focus-visible:outline-indigo-400"
+                className="shrink-0 ms-1 inline-flex items-center gap-1 px-2 h-[20px] rounded-full bg-rose-400/10 text-rose-300 hover:bg-rose-400/20 transition-colors duration-(--dur-fast) ease-(--ease-out-soft) focus-visible:outline-2 focus-visible:outline-indigo-400"
               ><Sparkles size={11} />{t('tsAskBtn')}</button>
             )}
           </div>

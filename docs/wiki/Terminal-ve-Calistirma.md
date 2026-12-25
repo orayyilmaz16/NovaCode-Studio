@@ -39,3 +39,6 @@ Güvenmediğin bir klasör **kısıtlı** açılır: dil sunucuları ve hata ay�
 
 ## Terminal kayıtlarını oynat
 Bir `.cast` kaydını (asciicast v2) editörde aç; uygulama içinde oynar: oynat/duraklat, başa sar, sarma çubuğu, 1x/2x/4x hız. Uzun boşluklar kısaltılır. Salt okunur; hiçbir şey cihazdan çıkmaz.
+
+## Hataları kopyala
+Başarısız komuttan sonra **Hataları kopyala** yalnız hata satırlarını (bir satır bağlamla) panoya alır. Yerelde çalışır, hiçbir yere gönderilmez.

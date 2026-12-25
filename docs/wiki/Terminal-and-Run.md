@@ -39,3 +39,6 @@ A folder you do not trust opens **restricted**: language servers and the debugge
 
 ## Play terminal recordings
 Open a `.cast` recording (asciicast v2) in the editor to play it in-app: play/pause, restart, seek bar, 1x/2x/4x speed. Long idle gaps are shortened. Read-only; nothing leaves your device.
+
+## Copy errors
+After a failed command, **Copy errors** extracts just the error lines (with one line of context) to the clipboard. It runs locally; nothing is sent anywhere.

@@ -93,6 +93,15 @@ export const SHELLINT_TEXT = {
   tsSplitRestored: {
     tr: "Bölme düzeni geri yüklendi: {n} terminal.", en: "Split layout restored: {n} terminals.", de: "Teilungslayout wiederhergestellt: {n} Terminals.", ru: "Раскладка разделения восстановлена: терминалов: {n}.", ar: "تمت استعادة تخطيط التقسيم: {n} طرفيات.", es: "Diseño de división restaurado: {n} terminales.", fr: "Disposition de division restaurée : {n} terminaux.", az: "Bölmə düzeni bərpa olundu: {n} terminal.",
   },
+  tsErrDigestBtn: {
+    tr: "Hataları kopyala", en: "Copy errors", de: "Fehler kopieren", ru: "Копировать ошибки", ar: "نسخ الأخطاء", es: "Copiar errores", fr: "Copier les erreurs", az: "Xətaları kopyala",
+  },
+  tsErrDigestTip: {
+    tr: "Çıktıdan yalnız hata satırlarını ayıklayıp panoya kopyalar (yerelde, hiçbir yere gönderilmez)", en: "Extracts only the error lines from the output and copies them to the clipboard (local, nothing is sent)", de: "Extrahiert nur die Fehlerzeilen und kopiert sie in die Zwischenablage (lokal, nichts wird gesendet)", ru: "Выбирает из вывода только строки с ошибками и копирует в буфер (локально, ничего не отправляется)", ar: "يستخرج أسطر الأخطاء فقط من المخرجات وينسخها إلى الحافظة (محليًا، لا يُرسل شيء)", es: "Extrae solo las líneas de error de la salida y las copia al portapapeles (local, no se envía nada)", fr: "Extrait seulement les lignes d’erreur de la sortie et les copie dans le presse-papiers (local, rien n’est envoyé)", az: "Çıxışdan yalnız xəta sətirlərini ayırıb mübadilə buferinə kopyalayır (yerli, heç nə göndərilmir)",
+  },
+  tsErrDigestDone: {
+    tr: "{n} hata satırı kopyalandı ({total} satırdan)", en: "Copied {n} error lines (of {total})", de: "{n} Fehlerzeilen kopiert (von {total})", ru: "Скопировано строк с ошибками: {n} (из {total})", ar: "تم نسخ {n} سطر خطأ (من {total})", es: "Copiadas {n} líneas de error (de {total})", fr: "{n} lignes d’erreur copiées (sur {total})", az: "{n} xəta sətri kopyalandı ({total} sətirdən)",
+  },
 } satisfies Record<string, Dict>;
 
 export type ShellIntTextKey = keyof typeof SHELLINT_TEXT;

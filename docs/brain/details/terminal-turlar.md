@@ -42,3 +42,6 @@ Terminal sekmesinde başlıkta **indir** düğmesi (temizle düğmesinin yanı):
 - **Kardeş notlar:** [[terminal-kabuk-entegrasyonu]] · [[terminal-sekmeler-ve-gecmis]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Hataları kopyala (G72, 25.12.2026)
+Çıkış kodu ≠ 0 olan komutun yanında **Hataları kopyala** düğmesi: `extractErrors` (`terminalAsk.ts`) çıktıdan hata satırlarını (error/fail/exception/Traceback/ERR!/TS kodu/ENOENT/Hata… kelime sınırlı) ±1 satır bağlamla ayıklar, en çok 60 satır, aralar "…"; panoya kopyalanır. Tamamen yerel: model çağrısı, ağ, depolama yok. Yapay zekâya sormak için mevcut açık onaylı akış (`openAsk`) aynen durur. Test: `terminal-errors.test.cjs`.
