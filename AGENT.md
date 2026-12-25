@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 24: G47 yer imleri. Açık: bölüm başlığı içindekiler yok; arayüzde elle denenmedi. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 23: G41 iletiyi düzenle. Açık: görseller taşınmaz; dallar arası ağaç/geçiş yok (G40). <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 22: G44 sesli okuma. Açık: hız/ses seçimi yok; ses listesi geç yüklenebilir; gerçek cihazda elle denenmedi. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 21: G74 görev geçmişi (kısmi). Açık: çıkış kodu ve süre yok (görevler ortak terminalde, kabuk blokları eşleştirilmedi). <!-- alan: search-palette -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 7. iş yükü dilim 17: G15 enjeksiyon uyarısı. Açık: yalnız bilinen EN/TR kalıplar; kirli işareti tüm çalıştırma boyunca kalır (çağrı bazlı ayrım yok). <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 16: G31 satır içi düzenleme. Açık: fark kartta, Monaco satır içi fark değil; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 15: G1 görev panosu (kısmi). Açık: adıma tıklayınca dosya/komut çıktısına gitme; yalnız /plan adımları izlenir. <!-- alan: ai-assistant -->
-- 25.12.2026: 7. iş yükü dilim 14: G6 görev şablonları. Açık: kullanıcı şablonları için ayrı .nova/tasks klasörü açılmadı, mevcut .nova/commands kullanılıyor. <!-- alan: ai-assistant -->
 <!-- durum:end -->

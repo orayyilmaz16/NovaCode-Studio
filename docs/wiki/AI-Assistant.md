@@ -173,3 +173,6 @@ Use the speaker button under a finished reply. It uses your device's own speech 
 
 ## Edit a message and regenerate
 Hover one of your messages and click the pencil: the chat is cut back to just before it, your text goes back into the input box, and the old version is kept as a separate chat named "(previous version)".
+
+## Bookmarks in a chat
+Click the bookmark icon on any message to mark it. A bookmark list appears in the chat header; click an entry to jump to that message. Bookmarks stay on this device.

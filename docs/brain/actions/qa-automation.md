@@ -90,7 +90,7 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 - **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
-- **Açık işler:** [[20261224-062235-a11y-audit-e2e-44b3|24.12.2026 · a11y-audit-e2e]]: seçili satır zemininde ikincil metin ve Ayarlar satır numaraları AA altı (token kararı). · [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]]: SSH kapsamı gerçek sunucuda denenmedi (Git arayüzü e2e kısmı 23.12.2026'da E2E_ONLY=git i…
+- **Açık işler:** [[20261224-062235-a11y-audit-e2e-44b3|24.12.2026 · a11y-audit-e2e]]: seçili satır zemininde ikincil metin ve Ayarlar satır numaraları AA altı (token kararı).
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

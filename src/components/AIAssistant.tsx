@@ -2,13 +2,15 @@ import { PlanApproval } from './PlanApproval';
 import { announce } from '../services/announcer';
 import { SpeakMsg } from './SpeakMsg';
 import { editFromMessage } from '../services/chatBranch';
+import { bookmarkList, toggleBookmark } from '../services/chatBookmarks';
+import { ChatBookmarks } from './ChatBookmarks';
 import { hasThink, splitThink, stripThink } from '../services/thinkTrace';
 import { MAX_IMPORT_BYTES, exportJson, parseImport } from '../services/chatTransfer';
 import { contextState, lastPromptTokens, trimHistory } from '../services/contextMeter';
 import { planPrompt, testGenPrompt } from '../services/agentPlan';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown, Check, ShieldAlert, ChevronDown, ChevronRight, Lock, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
+  ArrowDown, Bookmark, Check, ShieldAlert, ChevronDown, ChevronRight, Lock, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
   Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap
 } from 'lucide-react';
 import { t, getUiLang, type TextKey } from '../i18n/uiText';
@@ -124,6 +126,11 @@ const MessageText: React.FC<{ text: string }> = ({ text }) => (
       ? (seg.text.trim() || seg.open) ? <details key={i} data-think className="my-1 rounded-md border border-zinc-800 px-2 py-1 text-[11.5px] text-zinc-500"><summary className="cursor-pointer select-none">{seg.open ? t('aiThinkBusy') : t('aiThinkDone')}</summary><div className="mt-1 whitespace-pre-wrap italic">{seg.text}</div></details> : null
       : <MessageBody key={i} text={seg.text} />) : <MessageBody text={text} />}
   </div>
+);
+
+const MarkBtn: React.FC<{ on: boolean; onClick: () => void }> = ({ on, onClick }) => (
+  <button type="button" data-bookmark-msg onClick={onClick} aria-pressed={on} title={on ? t('aiBookmarkRemove') : t('aiBookmarkAdd')} aria-label={on ? t('aiBookmarkRemove') : t('aiBookmarkAdd')}
+    className={`mt-1 w-5 h-4 rounded flex items-center justify-center hover:bg-white/10 focus-visible:opacity-100 ${on ? 'text-indigo-300' : 'text-zinc-500 hover:text-zinc-200 opacity-0 group-hover/msg:opacity-100'}`}><Bookmark size={11} className={on ? 'fill-current' : ''} /></button>
 );
 
 const CopyMsg: React.FC<{ text: string; className?: string }> = ({ text, className = '' }) => {
@@ -329,6 +336,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     const el = Array.from(scrollRef.current?.querySelectorAll<HTMLElement>('[data-msg-id]') ?? []).find((n) => n.dataset.msgId === gotoMsg);
     if (el) { el.scrollIntoView({ block: 'center', behavior: 'auto' }); setGotoMsg(null); }
   }, [gotoMsg, activeId, sessions]);
+  const bookmarks = useMemo(() => bookmarkList(session?.messages ?? []), [session?.messages]);
+  const toggleMark = (msgId: string) => setSessions((all) => all.map((s) => (s.id !== session.id ? s : { ...s, messages: toggleBookmark(s.messages, msgId) })));
   const sessionsRef = useRef(sessions);
   sessionsRef.current = sessions;
   useEffect(() => {
@@ -908,6 +917,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           onSetCategory={setCategory}
           onClearUnpinned={clearUnpinned}
         />
+        <ChatBookmarks items={bookmarks} onGo={(id) => setGotoMsg(id)} className={icoBtn} />
         <button className={icoBtn} onClick={startNew} title={t('aiNewSession')} aria-label={t('aiNewSession')}><Plus size={15} /></button>
         <button className={icoBtn} onClick={() => setRenameId(session.id)} title={t('aiRename')} aria-label={t('aiRename')}><Pencil size={14} /></button>
         <button
@@ -971,6 +981,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         {session?.messages.map((m, mi, allMsgs) =>
           m.role === 'user' ? (
             <div key={m.id} data-msg-id={m.id} className="ai-msg group/msg relative flex justify-end items-start gap-1 min-w-0">
+              <MarkBtn on={!!m.bookmark} onClick={() => toggleMark(m.id)} />
               <button type="button" data-edit-msg disabled={busy} onClick={() => editMessage(m.id)} title={t('aiEditMsg')} aria-label={t('aiEditMsg')} className="mt-1 w-5 h-4 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-200 hover:bg-white/10 opacity-0 group-hover/msg:opacity-100 focus-visible:opacity-100 disabled:hidden"><Pencil size={11} /></button>
               <SaveAsTemplate text={m.text} hasWorkspace={hasWorkspace} btnClass="mt-1" />
               <CopyMsg text={stripThink(m.text)} className="mt-1" />
@@ -1040,6 +1051,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                   <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-zinc-500">
                     {m.text && !m.streaming && <CopyMsg text={stripThink(m.text)} />}
                     {m.text && !m.streaming && <SpeakMsg text={m.text} />}
+                    {m.text && !m.streaming && <MarkBtn on={!!m.bookmark} onClick={() => toggleMark(m.id)} />}
                     {m.usage && <span>{t('aiUsage').replace('{in}', String(m.usage.in)).replace('{out}', String(m.usage.out))}</span>}
                   </div>
                 )}
