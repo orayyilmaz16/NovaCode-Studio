@@ -3,6 +3,7 @@
 // bilinmeyen alanlar atılır, yeni kimlikle eklenir (mevcut sohbetin üzerine yazmaz). Ağ yok. Test: chat-transfer.test.cjs
 import { newSession, uid, type AiSession, type ChatMsg } from './aiClient';
 import { redactText } from './secretMask';
+import { stripThink } from './thinkTrace';
 
 export const CHAT_FORMAT = 'nova-chat';
 export const CHAT_VERSION = 1;
@@ -11,7 +12,7 @@ export const MAX_IMPORT_MSGS = 500;
 export const MAX_MSG_CHARS = 50_000;
 
 export function exportJson(s: AiSession): string {
-  const messages = s.messages.filter((m) => m.text).map((m) => ({ role: m.role, text: redactText(m.text).text }));
+  const messages = s.messages.filter((m) => stripThink(m.text).trim()).map((m) => ({ role: m.role, text: redactText(stripThink(m.text)).text }));
   return JSON.stringify({ format: CHAT_FORMAT, version: CHAT_VERSION, title: redactText(s.title || '').text, mode: s.mode, createdAt: s.createdAt, messages }, null, 2);
 }
 

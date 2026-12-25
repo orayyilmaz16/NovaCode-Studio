@@ -161,3 +161,6 @@ Ajanın okuduğu dosya, komut çıktısı ya da MCP sonucu modele yönelik metin
 
 ## Sohbeti dışa ve içe aktar
 Sohbet listesinden bir sohbeti Markdown ya da JSON olarak dışa aktarabilirsin (sır benzeri değerler maskelenir; araç çıktıları dahil değil). Alttaki yükleme simgesiyle JSON sohbeti içe aktarırsın; dosya doğrulanır ve yeni sohbet olarak eklenir.
+
+## Düşünme izi
+Yanıttan önce düşünen modellerde (`<think>` blokları) akıl yürütme katlı ve soluk gösterilir. Mesajı kopyalarken, sohbeti dışa aktarırken ve modele giden geçmişte yer almaz.

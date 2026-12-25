@@ -1079,6 +1079,12 @@ export const AI_TEXT = {
   aiImportBad: {
     tr: "Dosya geçerli bir NovaCode sohbeti değil ya da çok büyük (en çok 2 MB).", en: "The file is not a valid NovaCode chat or is too large (max 2 MB).", de: "Die Datei ist kein gültiger NovaCode-Chat oder zu groß (max. 2 MB).", ru: "Файл не является чатом NovaCode или слишком велик (макс. 2 МБ).", ar: "الملف ليس محادثة NovaCode صالحة أو أنه كبير جدًا (الحد 2 ميغابايت).", es: "El archivo no es un chat válido de NovaCode o es demasiado grande (máx. 2 MB).", fr: "Le fichier n’est pas un chat NovaCode valide ou est trop volumineux (max. 2 Mo).", az: "Fayl etibarlı NovaCode söhbəti deyil və ya çox böyükdür (maks. 2 MB).",
   },
+  aiThinkDone: {
+    tr: "Düşünme izi", en: "Reasoning", de: "Denkspur", ru: "Ход рассуждений", ar: "مسار التفكير", es: "Razonamiento", fr: "Raisonnement", az: "Düşüncə izi",
+  },
+  aiThinkBusy: {
+    tr: "Düşünüyor…", en: "Thinking…", de: "Denkt nach…", ru: "Думает…", ar: "يفكّر…", es: "Pensando…", fr: "Réflexion…", az: "Düşünür…",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;
