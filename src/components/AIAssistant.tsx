@@ -9,8 +9,9 @@ import {
 } from 'lucide-react';
 import { t, getUiLang, type TextKey } from '../i18n/uiText';
 import { ActionLog } from './ActionLog';
-import { findCtxMentions, folderListing, formatCtxBlock, problemsText } from '../services/contextMentions';
+import { appendMention, findCtxMentions, mentionFromDrop, NOVA_PATH_MIME, folderListing, formatCtxBlock, problemsText } from '../services/contextMentions';
 import { getProblems } from '../services/problems';
+import { SECRET_PATH_RE } from '../services/problemAsk';
 import { LocationPicker } from './LocationPicker';
 import { AgentHeroDiagram } from './AgentHeroDiagram';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
@@ -984,7 +985,14 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       <div
         className="ai-composer px-3 pb-2 pt-1 shrink-0"
         onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); void addFiles(e.dataTransfer.files); } }}
+        onDrop={(e) => {
+          const raw = e.dataTransfer.getData(NOVA_PATH_MIME);
+          if (raw && !e.dataTransfer.files.length) {
+            e.preventDefault();
+            try { const d = JSON.parse(raw) as { path?: string; dir?: boolean }; const m = mentionFromDrop(String(d.path ?? ''), rootPath ?? undefined, !!d.dir, SECRET_PATH_RE); if (m) setInput((v) => appendMention(v, m)); } catch { /* bozuk veri yok sayılır */ }
+            return;
+          }
+          if (e.dataTransfer.files.length) { e.preventDefault(); void addFiles(e.dataTransfer.files); } }}
       >
         {onPickFolder && onOpenRecent && !session?.messages.length && (
           <LocationPicker rootPath={rootPath} onPickFolder={onPickFolder} onOpenRecent={onOpenRecent} onOpenRemote={onOpenRemote} onOpenWsl={onOpenWsl} onOpenRepo={onOpenRepo} onConnectGithub={onConnectGithub} />

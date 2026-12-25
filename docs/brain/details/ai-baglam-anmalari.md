@@ -25,3 +25,6 @@ purpose: Sohbette @ ile bağlam anmaları (7. iş yükü G20): @diff, @errors, @
 
 ## Sorunlar panelinden açıkla / düzelt (G38)
 `ProblemsPanel` satırında (hata ve uyarıda) fareyle üstüne gelince iki düğme çıkar: **açıkla** (sohbet kipi, kodu değiştirmez) ve **düzelt** (ajan kipi). İstem `src/services/problemAsk.ts` ile kurulur: hata iletisi + dosya:satır:sütun + çevresindeki ±3 satır. Gizli dosyalardan (`.env`, anahtar, `.npmrc`, `credentials*`) çevre satırı **alınmaz**; satırlar `maskSecrets` ile maskelenir, iç kod çitleri etkisizleştirilir. Köprü: `askAssistant` (`aiBridge`). Veri yalnız kullanıcının yerel modeline gider. Test: `problem-ask.test.cjs`.
+
+## Sürükle-bırak (G70)
+Gezgindeki dosya/klasör ya da sekme sohbet kutusuna bırakılınca `@göreli/yol` anması eklenir (`mentionFromDrop`, `appendMention`; iç veri türü `application/x-nova-path`). Çalışma klasörü dışı, `..` içeren, gizli dosya (`.env`, anahtar), boşluk/`@` içeren yollar reddedilir; içerik okunmaz.

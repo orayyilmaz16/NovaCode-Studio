@@ -174,7 +174,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1088 |
+| `src/components/AIAssistant.tsx` | 1096 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -218,12 +218,12 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1013 |
+| `src/components/EditorArea.tsx` | 1015 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1340 |
+| `src/components/FileTree.tsx` | 1342 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/FolderCommands.tsx` | 62 |
 | `src/components/GettingStarted.tsx` | 63 |
@@ -371,7 +371,7 @@
 | `src/services/conflictModel.ts` | 45 |
 | `src/services/connectorCatalog.ts` | 72 |
 | `src/services/connectorConfig.ts` | 72 |
-| `src/services/contextMentions.ts` | 51 |
+| `src/services/contextMentions.ts` | 74 |
 | `src/services/contextMeter.ts` | 40 |
 | `src/services/csvExport.ts` | 29 |
 | `src/services/csvGrid.ts` | 96 |
@@ -463,7 +463,7 @@
 | `src/services/ports.ts` | 28 |
 | `src/services/prettierCore.ts` | 84 |
 | `src/services/previewKind.ts` | 11 |
-| `src/services/problemAsk.ts` | 25 |
+| `src/services/problemAsk.ts` | 26 |
 | `src/services/problems.ts` | 165 |
 | `src/services/promptLibrary.ts` | 188 |
 | `src/services/ptyBus.ts` | 37 |
@@ -734,7 +734,7 @@
 | `scripts/tests/composer-picker.test.cjs` | 38 |
 | `scripts/tests/confirm-dialog.test.cjs` | 70 |
 | `scripts/tests/connectors.test.cjs` | 89 |
-| `scripts/tests/context-mentions.test.cjs` | 59 |
+| `scripts/tests/context-mentions.test.cjs` | 67 |
 | `scripts/tests/context-meter.test.cjs` | 51 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |

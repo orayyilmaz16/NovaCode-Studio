@@ -5,6 +5,7 @@ import { redactText } from './secretMask';
 export interface ProblemRef { path: string; line: number; col: number; severity: string; message: string; source?: string; code?: string }
 const SECRET_PATH = /(^|[\\/])(\.env(\.|$)|id_(rsa|dsa|ecdsa|ed25519)|[^\\/]*\.(pem|key|p12|pfx|keystore|jks)$|\.npmrc$|\.netrc$|credentials?(\.[a-z]+)?$)/i;
 export const isSecretLikePath = (p: string): boolean => SECRET_PATH.test(p);
+export { SECRET_PATH as SECRET_PATH_RE };
 
 /** Hata satırı çevresi (±radius), satır numaralı; hata satırı ">" ile işaretlenir. Aralık dışı satır ya da boş metin → ''. */
 export function excerptLines(text: string, line: number, radius = 3): string {

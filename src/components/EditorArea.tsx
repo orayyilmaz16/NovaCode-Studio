@@ -45,6 +45,7 @@ import '../i18n/uiTextScm';
 import { BreadcrumbBar } from './BreadcrumbBar';
 import { RenamePreview } from './RenamePreview';
 import { TabContextMenu, type TabMenuState } from './TabContextMenu';
+import { NOVA_PATH_MIME } from '../services/contextMentions';
 
 export interface CollabConfig {
   enabled: boolean;
@@ -139,6 +140,7 @@ const EditorTab = React.memo(function EditorTab({ file, isActive, onSelect, onCl
       draggable
       onDragStart={(e) => {
         e.dataTransfer.setData(TAB_MIME, JSON.stringify({ id: file.id, from: group }));
+        if (file.path) e.dataTransfer.setData(NOVA_PATH_MIME, JSON.stringify({ path: file.path, dir: false }));
         e.dataTransfer.effectAllowed = 'move';
       }}
       onClick={() => onSelect(file.id)}

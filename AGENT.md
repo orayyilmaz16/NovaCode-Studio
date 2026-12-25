@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 5: G70 sürükle-bırak. Açık: G12 değişiklik seti kabulü (büyük arayüz işi) sonraki dilimde. <!-- alan: ai-assistant -->
 - 25.12.2026: CodeQL js/clear-text-storage-of-sensitive-data (uyarı 58) giderildi: yeni bağlam/sorun kodunda maskSecrets yerine redactText. Açık: yok. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 4: G38 Sorunlar panelinden açıkla/düzelt. Açık: G12 değişiklik seti kabulü sonraki dilimde. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 3: G20 @-anmaları (diff/errors/selection/klasör), G45 zaten vardı. Açık: yok. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 6. iş yükü dilim 20: F22 değer araması, F15 otomatik kısaltma (bütçeyi kullanıcı seçer), F19 .cast oynatıcı. Açık: yok. <!-- alan: terminal -->
 - 25.12.2026: 6. iş yükü dilim 19: yerel şablon paketi (F36 yerel biçim). Açık: mağaza barındırma ve yayıncı imzası kurucu kararı bekliyor; F11 (işbirliği yorumu) KVKK kararı bekliyor. <!-- alan: templates -->
 - 25.12.2026: 6. iş yükü dilim 18: LSP yeniden adlandırma önizlemesi (F3). Açık: gerçek dil sunucusuyla uçtan uca deneme yapılmadı (mantık/süzgeç testli). <!-- alan: editor-tools -->
-- 25.12.2026: 6. iş yükü dilim 17: etkileşimli rebase (F7). Açık: gerçek Electron e2e yok (gerçek git IPC testi var); çakışmada saklanan geçici ileti dizini otomatik silinmez. <!-- alan: git-github -->
 <!-- durum:end -->

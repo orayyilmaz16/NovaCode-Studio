@@ -49,3 +49,26 @@ export function formatCtxBlock(id: string, text: string): string {
   const cut = masked.length > CTX_CAP ? masked.slice(0, CTX_CAP) + `\n… (${masked.length - CTX_CAP} chars cut)` : masked;
   return `[@${id}]\n\`\`\`${id === 'diff' ? 'diff' : ''}\n${cut.replace(/```/g, "'''")}\n\`\`\`\n`;
 }
+
+/** Gezgin/sekmeden sürüklenen öğenin taşıdığı veri türü (iç bırakma; dışarıya veri çıkmaz). */
+export const NOVA_PATH_MIME = 'application/x-nova-path';
+
+/**
+ * Sürüklenen yolu sohbet anmasına çevirir: "@göreli/yol" (klasörse sonda "/"). Çalışma klasörü dışındaki, gizli dosya olan ya da
+ * boşluk/"@" içeren (anma sözdizimini bozar) yollar için null. İçerik okunmaz; model dosyayı kendi araçlarıyla okur.
+ */
+export function mentionFromDrop(absPath: string, root: string | undefined, isDir: boolean, secretRe: RegExp): string | null {
+  if (!root || !absPath) return null;
+  const a = absPath.replace(/\\/g, '/');
+  const r = root.replace(/\\/g, '/').replace(/\/+$/, '') + '/';
+  if (!a.toLowerCase().startsWith(r.toLowerCase()) || a.length <= r.length) return null;
+  const rel = a.slice(r.length).replace(/\/+$/, '');
+  if (!rel || rel.split('/').some((p) => p === '..' || p === '.') || /[\s@]/.test(rel) || secretRe.test(rel)) return null;
+  return '@' + rel + (isDir ? '/' : '');
+}
+
+/** Metne anma ekler (önceden aynısı varsa eklemez); araya tek boşluk koyar. */
+export function appendMention(text: string, mention: string): string {
+  if (text.split(/\s+/).includes(mention)) return text;
+  return (text && !/\s$/.test(text) ? text + ' ' : text) + mention + ' ';
+}

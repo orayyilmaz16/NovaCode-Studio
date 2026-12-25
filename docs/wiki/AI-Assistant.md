@@ -137,3 +137,6 @@ Type `@` in the chat box: **@diff** (working-tree changes, secret files excluded
 
 ## Explain or fix from the Problems panel
 Hover an error or warning in the Problems panel: **explain** (chat, no changes) or **fix** (agent). The error and the lines around it go to your local model; secret files are never read for this.
+
+## Drag and drop
+Drag a file, folder or tab from the explorer onto the chat box to add it as an `@` mention (secret files and paths outside the workspace are refused).

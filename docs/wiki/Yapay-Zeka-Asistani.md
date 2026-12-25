@@ -137,3 +137,6 @@ Sohbet kutusuna `@` yaz: **@diff** (çalışma ağacı değişiklikleri, gizli d
 
 ## Sorunlar panelinden açıkla / düzelt
 Sorunlar panelinde bir hata ya da uyarının üstüne gel: **açıkla** (sohbet, değişiklik yok) veya **düzelt** (ajan). Hata ve çevresindeki satırlar yerel modeline gider; gizli dosyalar bunun için okunmaz.
+
+## Sürükle-bırak
+Gezgindeki dosya, klasör ya da sekmeyi sohbet kutusuna sürükle: `@` anması olarak eklenir (gizli dosyalar ve çalışma klasörü dışı reddedilir).
