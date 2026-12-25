@@ -896,6 +896,27 @@ export const AI_TEXT = {
   alCols: {
     tr: "Araç · Hedef · Risk · Süre", en: "Tool · Target · Risk · Time", de: "Tool · Ziel · Risiko · Zeit", ru: "Инструмент · Цель · Риск · Время", ar: "الأداة · الهدف · الخطورة · الزمن", es: "Herramienta · Destino · Riesgo · Tiempo", fr: "Outil · Cible · Risque · Durée", az: "Alət · Hədəf · Risk · Müddət",
   },
+  aiApproveSessionEdit: {
+    tr: "Bu oturumda bu aracı hep onayla", en: "Always approve this tool in this session", de: "Dieses Tool in dieser Sitzung immer genehmigen", ru: "Всегда разрешать этот инструмент в этой сессии", ar: "الموافقة دائمًا على هذه الأداة في هذه الجلسة", es: "Aprobar siempre esta herramienta en esta sesión", fr: "Toujours approuver cet outil pour cette session", az: "Bu sessiyada bu alətə həmişə icazə ver",
+  },
+  aiGrantsTitle: {
+    tr: "Oturum izinleri", en: "Session permissions", de: "Sitzungsberechtigungen", ru: "Разрешения сессии", ar: "أذونات الجلسة", es: "Permisos de la sesión", fr: "Autorisations de session", az: "Sessiya icazələri",
+  },
+  aiGrantRevoke: {
+    tr: "İzni geri al", en: "Revoke permission", de: "Berechtigung widerrufen", ru: "Отозвать разрешение", ar: "إلغاء الإذن", es: "Revocar permiso", fr: "Révoquer l’autorisation", az: "İcazəni geri al",
+  },
+  set_aiAgentStepMode: {
+    tr: "Tek adım kipi", en: "Step-by-step mode", de: "Einzelschritt-Modus", ru: "Пошаговый режим", ar: "وضع الخطوة الواحدة", es: "Modo paso a paso", fr: "Mode pas à pas", az: "Addım-addım rejim",
+  },
+  setDesc_aiAgentStepMode: {
+    tr: "Ajan her araç turundan sonra durur ve ne yaptığını gösterip devam etmen için onay ister.", en: "After every tool round the agent pauses, shows what it did and asks you to continue.", de: "Nach jeder Tool-Runde hält der Agent an, zeigt, was er getan hat, und fragt, ob es weitergehen soll.", ru: "После каждого раунда инструментов агент останавливается, показывает сделанное и спрашивает, продолжать ли.", ar: "يتوقف الوكيل بعد كل جولة أدوات ويعرض ما فعله ويطلب موافقتك للمتابعة.", es: "Tras cada ronda de herramientas el agente se detiene, muestra lo hecho y pide confirmación para continuar.", fr: "Après chaque série d’outils, l’agent s’arrête, montre ce qu’il a fait et demande de continuer.", az: "Agent hər alət turundan sonra dayanır, nə etdiyini göstərir və davam etmək üçün təsdiq istəyir.",
+  },
+  set_aiAgentVerify: {
+    tr: "Bitirmeden önce otomatik doğrula", en: "Verify automatically before finishing", de: "Vor dem Abschluss automatisch prüfen", ru: "Автоматически проверять перед завершением", ar: "التحقق تلقائيًا قبل الإنهاء", es: "Verificar automáticamente antes de terminar", fr: "Vérifier automatiquement avant de terminer", az: "Bitirməzdən əvvəl avtomatik yoxla",
+  },
+  setDesc_aiAgentVerify: {
+    tr: "Ajan dosya değiştirdiyse projenin kendi typecheck/lint/test komutlarını çalıştırır (komut onay kuralları aynıdır); başarısızsa düzeltmeyi dener, olmazsa \"doğrulanamadı\" der.", en: "If the agent changed files it runs the project's own typecheck/lint/test commands (same command-approval rules); on failure it tries to fix, otherwise it says \"could not verify\".", de: "Hat der Agent Dateien geändert, führt er die projekteigenen Typecheck-/Lint-/Testbefehle aus (gleiche Genehmigungsregeln); bei Fehlern versucht er zu beheben, sonst meldet er „nicht verifiziert“.", ru: "Если агент менял файлы, он запускает собственные команды проекта (typecheck/lint/test; те же правила подтверждения); при ошибке пытается исправить, иначе сообщает «не удалось проверить».", ar: "إذا غيّر الوكيل ملفات فسيشغّل أوامر المشروع (typecheck/lint/test) بقواعد الموافقة نفسها؛ وعند الفشل يحاول الإصلاح وإلا يقول «تعذّر التحقق».", es: "Si el agente cambió archivos, ejecuta los comandos propios del proyecto (typecheck/lint/test; mismas reglas de aprobación); si falla intenta corregir, si no dice «no se pudo verificar».", fr: "Si l’agent a modifié des fichiers, il lance les commandes du projet (typecheck/lint/test ; mêmes règles d’approbation) ; en cas d’échec il tente de corriger, sinon il indique « non vérifié ».", az: "Agent fayl dəyişibsə layihənin typecheck/lint/test əmrlərini işlədir (eyni təsdiq qaydaları); uğursuzdursa düzəltməyə çalışır, olmasa «təsdiqlənmədi» deyir.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

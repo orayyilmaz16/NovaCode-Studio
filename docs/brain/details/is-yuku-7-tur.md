@@ -17,10 +17,10 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [ ] **G2 · Kontrol noktaları ve "ajan turunu geri al" (L):** ajan her yazma turundan önce çalışma ağacının hafif bir anlık görüntüsünü alır (yerel geçmiş altyapısı + `git stash create` benzeri, çalışma ağacı değişmeden); sohbette "bu adımdan öncesine dön" düğmesi yalnız ajanın dokunduğu dosyaları geri yükler, kullanıcının sonradan yaptığı değişikliği ezmeden önce fark gösterir. *Risk orta (veri kaybı: onay + fark zorunlu).*
 - [x] **G3 · Hata sonrası kendi kendini düzeltme sınırı (S):** aynı komut/araç hatası ikinci kez tekrarlanırsa ajan durur, nedenini ve üç öneriyi yazar (döngü koruması); deneme sayısı ayardan (varsayılan 3). *Risk düşük.*
 - [ ] **G4 · Uzun görev kuyruğu ve arka planda çalışma (L):** ajan görevi Ajanlar penceresinde arka plan işi olarak sürer; ana editör serbest kalır; bitince bildirim + özet (değişen dosya listesi, çalışan komutlar, süre). Aynı klasörde aynı anda tek yazan ajan (kilit). *Risk orta.*
-- [ ] **G5 · Ajan "dene ve doğrula" kapısı (M):** ajan bitirdiğini söylemeden önce yapılandırılmış doğrulama adımlarını çalıştırır (tip denetimi, lint, ilgili testler: proje görevlerinden otomatik bulunur); başarısızsa "bitti" yerine "doğrulanamadı" raporu verir. Komutlar yine onay kuralına tabidir. *Risk düşük.*
+- [x] **G5 · Ajan "dene ve doğrula" kapısı (M):** ajan bitirdiğini söylemeden önce yapılandırılmış doğrulama adımlarını çalıştırır (tip denetimi, lint, ilgili testler: proje görevlerinden otomatik bulunur); başarısızsa "bitti" yerine "doğrulanamadı" raporu verir. Komutlar yine onay kuralına tabidir. *Risk düşük.*
 - [ ] **G6 · Görev şablonları: "tek tıkla iş akışı" (M):** "hata düzelt", "test ekle", "yeniden düzenle", "belge yaz", "bağımlılık güncelle" gibi hazır ajan görev şablonları (ön yönerge + izinli araçlar + doğrulama adımı); kullanıcı kendi şablonunu `.nova/tasks/` altında yazar. *Risk düşük.*
 - [x] **G7 · Ajan kendini sınırlama profilleri (S):** "salt okunur gezgin", "yalnız bu klasör", "yalnız testler", "tam" profilleri; profil araç iznini ve yazılabilir yol kümesini belirler (otonomi ayarının üstünde ek bir kafes). *Risk düşük, güvenliği artırır.*
-- [ ] **G8 · Adım adım yürütme ve duraklat/devam (M):** ajanı bir araç çağrısı sonrası otomatik durduran "tek adım" kipi; kullanıcı sonraki adımı onaylar, düzenler ya da atlatır. Hata ayıklamadaki F10 mantığının ajan karşılığı. *Risk düşük.*
+- [x] **G8 · Adım adım yürütme ve duraklat/devam (M):** ajanı bir araç çağrısı sonrası otomatik durduran "tek adım" kipi; kullanıcı sonraki adımı onaylar, düzenler ya da atlatır. Hata ayıklamadaki F10 mantığının ajan karşılığı. *Risk düşük.*
 - [ ] **G9 · Başarısız ajan oturumundan ders çıkarma (M):** biten/başarısız oturumun sonunda "ne denendi, ne işe yaramadı" özeti proje hafızası dosyasına **kullanıcı onayıyla** eklenir (öneri olarak gösterilir, kendiliğinden yazılmaz). *Risk düşük.*
 
 ## 2. Ajan güvenliği, şeffaflık ve denetim
@@ -31,7 +31,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [ ] **G14 · Ağ erişimi kapalı ajan kafesi (S):** ajan tarafından başlatılan komutlar için "ağ yok" kipi (mümkün olan yerlerde proxy/ortam değişkeni ile kapatma + kullanıcıya açık uyarı: tam yalıtım değildir); kapalıysa ağ komutları onaya düşer. Dürüst sınır notu belgeye yazılır. *Risk orta (yanlış güven vermemeli).*
 - [ ] **G15 · Prompt-enjeksiyon uyarısı (M):** dosyadan, web sayfasından ya da MCP çıktısından gelen metinde "önceki talimatları yoksay", "komutu çalıştır" gibi kalıplar varsa sohbette "bu içerik talimat içeriyor olabilir" uyarısı çıkar ve o içerikten kaynaklanan araç çağrısı otomatik onaya düşer. *Risk düşük.*
 - [x] **G16 · Salt okunur "danış" kipi (S):** ajan hiçbir yazma/komut aracı görmeden yalnız okuyarak sorulara yanıt verir (kod gezgini); "danış"tan "uygula"ya tek tıkla geçiş, plan taşınır. *Risk düşük.*
-- [ ] **G17 · Ajan izin geçmişi ve geri çekme (S):** "bu oturumda her zaman izin ver" diye verilen izinler listelenir, tek tıkla geri alınır; oturum bitince otomatik düşer. *Risk düşük.*
+- [x] **G17 · Ajan izin geçmişi ve geri çekme (S):** "bu oturumda her zaman izin ver" diye verilen izinler listelenir, tek tıkla geri alınır; oturum bitince otomatik düşer. *Risk düşük.*
 
 ## 3. Bağlam, hafıza ve kod anlama
 - [ ] **G18 · Yerel anlamsal kod dizini (L):** çalışma klasörü yerel bir gömme modeliyle (Ollama gömme uç noktası) parçalanıp dizinlenir; sohbette "projede X nerede?" yanıtı ilgili parçaları getirir. Dizin yalnız yerel dosyada (`.nova-cache`, git'e girmez), gizli dosyalar hariç, silme düğmesi var. KVKK: veri cihazdan çıkmaz. *Risk orta (disk/süre: arka plan, sınırlı).*
@@ -90,7 +90,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [ ] **G59 · MCP araç kataloğu ve izin matrisi (M):** bağlı sunucuların araçları tek tabloda; araç bazında "her zaman sor / bu oturum izin / kapalı"; ajan profiline (G7) bağlanır. *Risk düşük.*
 - [ ] **G60 · Yerel MCP sunucusu olarak IDE (L):** NovaCode'un kendi araçlarını (dosya oku, ara, sembol, terminal son çıktısı) **yalnız yerel** (stdio/loopback) MCP sunucusu olarak sunar; harici istemciler bağlanabilir. Varsayılan kapalı, belirteçli, salt okunur başlar. KVKK: dışarı çıkmaz. *Risk yüksek (güvenlik incelemesi şart).*
 - [ ] **G61 · Eklenti API: ajan aracı kaydı (L):** eklentiler kullanıcı onayıyla ajana yeni araç ekleyebilir (izin bildirimi `ext-sandbox` kurallarıyla; salt okunur varsayılan). *Risk yüksek.*
-- [ ] **G62 · Araç sonucu önbelleği (S):** aynı oturumda aynı salt okunur araç çağrısı (dosya oku/ara) dosya değişmedikçe önbellekten gelir; token ve süre tasarrufu. *Risk düşük.*
+- [x] **G62 · Araç sonucu önbelleği (S):** aynı oturumda aynı salt okunur araç çağrısı (dosya oku/ara) dosya değişmedikçe önbellekten gelir; token ve süre tasarrufu. *Risk düşük.*
 
 ## 10. Tüm IDE: editör, gezgin, arama
 - [ ] **G63 · Sembol arama çalışma alanı geneli (M):** `Ctrl+T`: tüm dosyalarda sınıf/fonksiyon adıyla ara (Monaco/LSP sembolleri + yedek regex dizini). *Risk düşük.*

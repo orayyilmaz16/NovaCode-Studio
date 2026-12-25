@@ -1,0 +1,30 @@
+---
+type: ayrinti
+parent: ai-assistant
+purpose: Ajan akışı (7. iş yükü, 2. dilim): araç sonucu önbelleği, tek adım kipi, doğrulama kapısı, oturum izinleri
+---
+# AI asistanı: ajan akışı
+
+> Üst aksiyon: [[actions/ai-assistant|ai-assistant]]. Güvenlik katmanı: [[ai-ajan-guvenligi]]. Liste: [[is-yuku-7-tur]] G5, G8, G17, G62.
+
+Kod: `electron/ai/agent-flow.cjs` (saf) + `ai-tools.cjs` (`runTool` sarmalayıcısı) + `ai.cjs` (döngü). Test: `scripts/tests/agent-flow.test.cjs` (gerçek `ai:run` döngüsü, sahte OpenAI-uyumlu SSE modeli).
+
+## Araç sonucu önbelleği (G62)
+`read_file`, `list_dir`, `search_text` sonuçları çalıştırma boyunca önbelleğe alınır (en çok 100). `read_file`/`list_dir` anahtarına dosyanın mtime+boyutu girer: dışarıdan değişen dosya eski içerikle yanıtlanmaz. Yazma, komut ve MCP çağrısı (finally) önbelleği temizler; hata/istisna sonuçları kaydedilmez. Amaç: aynı dosyayı tekrar okuyan küçük modellerde token ve süre tasarrufu. Veri yalnız bellekte, çalıştırma bitince gider.
+
+## Tek adım kipi (G8)
+Ayar `aiAgentStepMode` (varsayılan kapalı). Açıksa her araç turundan sonra onay kartı (`tool: 'step'`) çalışan araçların kısa listesini gösterir; ret ajanı durdurur ("Tek adım kipinde durdurdun"), onay sonraki model çağrısına geçer. Mevcut onay altyapısı kullanılır.
+
+## Doğrulama kapısı (G5)
+Ayar `aiAgentVerify` (varsayılan **kapalı**; komut çalıştırır). Ajan dosya değiştirip bitirmek istediğinde projenin kendi komutları bulunur (`detectVerifyCommands`): `package.json`'da tanımlı `typecheck`/`type-check`/`lint`/`test` betikleri → `npm run <ad>` (en çok 3), yoksa `tsconfig.json` → `npx tsc --noEmit`; Cargo/go/pytest işaret dosyaları → `cargo check` / `go vet ./...` / `pytest`. Komutlar **otonom izin listesiyle sınırlıdır** (bilinmeyen komut üretilmez) ve `runTool('run_command')` üzerinden çalışır: onay, güven, profil ve risk kuralları aynıdır; kullanıcı komutu reddederse doğrulama sessizce atlanır. Geçerse ek model çağrısı yapılmadan "✓ Doğrulama geçti" yazılır; başarısızsa çıktı modele verilir (en çok 2 tur), hâlâ başarısızsa "doğrulanamadı, kendin kontrol et" denir. Danış (salt okunur) profilinde çalışmaz.
+
+## Oturum izinleri (G17)
+Düzenleme araçları (`write_file`, `replace_in_file`, `edit_lines`) için onay kartında "Bu oturumda bu aracı hep onayla" düğmesi; izin yalnız bellekte, sohbet oturumu + araç başına (sunucu adı sabit `nova`), **komutlara asla verilmez** ve risk/gizli bilgi etiketi taşıyan çağrılarda geçmez (ana süreç `risk` alanı ekler). Paneldeki "Oturum izinleri" satırı etkin izinleri listeler, tek tıkla geri alır; sohbet silinince izinler düşer.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
+- **Kardeş notlar:** [[ai-agent-modu]] · [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-ajan-guvenligi]] · [[ai-ayar-onizleme-uc]] · [[ai-baglam-kisaltma]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

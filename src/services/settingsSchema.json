@@ -198,6 +198,8 @@
       "options": [{ "value": "full", "labelKey": "optProfFull" }, { "value": "readonly", "labelKey": "optProfReadonly" }, { "value": "folder", "labelKey": "optProfFolder" }, { "value": "tests", "labelKey": "optProfTests" }] },
     { "id": "aiAgentProfileDir", "category": "ai", "group": "aiModeAgent", "type": "text", "default": "", "maxLength": 200, "desc": true },
     { "id": "aiAgentMaxRepeat", "category": "ai", "group": "aiModeAgent", "type": "slider", "default": 3, "min": 2, "max": 6, "step": 1, "desc": true },
+    { "id": "aiAgentStepMode", "category": "ai", "group": "aiModeAgent", "type": "toggle", "default": false, "desc": true },
+    { "id": "aiAgentVerify", "category": "ai", "group": "aiModeAgent", "type": "toggle", "default": false, "desc": true },
     { "id": "aiAgentInstructions", "category": "ai", "group": "aiModeAgent", "type": "text", "default": "", "maxLength": 600, "desc": true },
     { "id": "aiDictationLang", "category": "ai", "group": "grpAiVoice", "type": "select", "default": "ui", "desc": true,
       "options": [{ "value": "ui", "labelKey": "optDictUi" }, { "value": "auto", "labelKey": "optDictAuto" }] },

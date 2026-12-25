@@ -489,6 +489,10 @@ export interface AiRunRequest {
   autonomy?: 'ask' | 'edits' | 'auto';
   /** Kısıtlama profili: tam / salt okunur (danış) / yalnız bir klasör / yalnız testler. */
   profile?: { mode: 'full' | 'readonly' | 'folder' | 'tests'; dir?: string };
+  /** Tek adım kipi: her araç turundan sonra onay sorulur. */
+  stepMode?: boolean;
+  /** Bitirmeden önce projenin kendi doğrulama komutlarını (typecheck/lint/test) çalıştır; başarısızsa düzelt. */
+  verify?: boolean;
   /** Aynı hata bu kadar tekrarlanınca ajan durur (2–10, varsayılan 3). */
   maxRepeat?: number;
   /** Ajanın bir görevde yapabileceği en çok araç turu (5–40). */

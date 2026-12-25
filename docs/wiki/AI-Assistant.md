@@ -125,3 +125,9 @@ Settings → AI → **Trim long chats automatically (context budget)**. Off by d
 - Content that looks like a key, token or password is never written automatically; you get a warning and must approve.
 - If the agent fails the same action repeatedly it stops and asks you (limit in settings).
 - **What did the agent do?** under an agent reply lists every tool call (kept in memory only) and exports to Markdown.
+
+## Agent flow: step mode, verification, session permissions
+- **Step-by-step mode** (Settings → AI): the agent pauses after every tool round and asks before continuing.
+- **Verify automatically before finishing** (off by default): after changing files the agent runs your project's own typecheck/lint/test commands (same approval rules) and tries to fix failures; if it cannot, it says it could not verify.
+- Edit approval cards offer **Always approve this tool in this session**; active permissions are listed above the input and can be revoked in one click. Commands never get session permissions.
+- Repeated file reads are served from a per-run cache (invalidated by any write or command).

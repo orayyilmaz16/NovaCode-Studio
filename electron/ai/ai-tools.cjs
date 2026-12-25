@@ -98,7 +98,21 @@ const PICK_MAX = 1000; // satır seçimi için en çok değişen satır (aşıl�
 const FILE_EDIT_TOOLS = new Set(['write_file', 'replace_in_file', 'edit_lines']);
 const clip = (s, n = MAX_OUT) => (s.length > n ? s.slice(0, n) + `\n…(${s.length - n} karakter kesildi)` : s);
 
+// Salt okunur araç sonuçları önbelleklenir (ctx.cache verildiyse); yazma/komut/MCP çağrısı önbelleği temizler
 async function runTool(name, input, ctx) {
+  const cache = ctx.cache;
+  if (!cache) return runToolRaw(name, input, ctx);
+  if (cache.isCacheable(name)) {
+    const hit = cache.get(name, input, ctx.root);
+    if (hit !== undefined) return hit;
+    const out = await runToolRaw(name, input, ctx);
+    cache.set(name, input, ctx.root, out);
+    return out;
+  }
+  try { return await runToolRaw(name, input, ctx); } finally { cache.invalidate(); }
+}
+
+async function runToolRaw(name, input, ctx) {
   const { root, approve, autoApproveEdits, allowCommands } = ctx;
   input = input && typeof input === 'object' ? input : {};
   // Kısıtlama profili (salt okunur / klasör / testler): araç çalışmadan önce denetlenir, ret metni modele döner

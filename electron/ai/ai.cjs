@@ -30,6 +30,7 @@ const MAX_AUDIO = 25 * 1024 * 1024;
 
 const board = require('./run-board.cjs').createBoard();
 const guard = require('./agent-guard.cjs');
+const flow = require('./agent-flow.cjs');
 const actionLog = guard.createActionLog((s) => require('./ai-tools.cjs').scrubSecrets(s)); // yalnız bellekte; en çok 20 çalıştırma
 let history = null; // isteğe bağlı kalıcı geçmiş (varsayılan kapalı): ilk kullanımda userData/agent-history.json
 const getHistory = () => history || (history = require('./run-history.cjs').createHistory({ file: require('path').join(require('electron').app.getPath('userData'), 'agent-history.json') })); // çoklu ajan panosu: durum + dosya çakışması (docs/brain/actions/agent-board.md)
@@ -72,6 +73,11 @@ const MSG = {
   },
   repeatFail: { tr: 'Aynı işlem {n} kez başarısız oldu; döngüye girmemek için durdum. Ne denendiğini ve olası nedenleri yukarıda görebilirsin; yönlendirirsen devam ederim.', en: 'The same action failed {n} times; I stopped to avoid a loop. You can see what was tried above; tell me how to proceed and I will continue.', de: 'Dieselbe Aktion ist {n}-mal fehlgeschlagen; ich habe angehalten, um eine Schleife zu vermeiden. Sag mir, wie es weitergehen soll.', ru: 'Одно и то же действие не удалось {n} раз; я остановился, чтобы не зациклиться. Подскажите, как продолжить.', ar: 'فشل الإجراء نفسه {n} مرات؛ توقفت لتجنب الحلقة. أخبرني كيف أتابع.', es: 'La misma acción falló {n} veces; me detuve para evitar un bucle. Dime cómo continuar.', fr: 'La même action a échoué {n} fois ; je me suis arrêté pour éviter une boucle. Dis-moi comment continuer.', az: 'Eyni əməliyyat {n} dəfə uğursuz oldu; dövrədən qaçmaq üçün dayandım. Necə davam edəcəyimi söylə.' },
   repeatWarn: { tr: '\n[Uyarı: bu işlem aynı girdiyle tekrar başarısız oldu. Bir kez daha aynısını deneme; farklı bir yol seç ya da kullanıcıya sor.]', en: '\n[Warning: this action failed again with the same input. Do not retry it unchanged; take a different approach or ask the user.]', de: '\n[Warnung: Diese Aktion ist mit derselben Eingabe erneut fehlgeschlagen. Nicht unverändert wiederholen; anderen Weg wählen oder nachfragen.]', ru: '\n[Предупреждение: действие снова не удалось с теми же входными данными. Не повторяйте без изменений; выберите другой путь или спросите пользователя.]', ar: '\n[تحذير: فشل الإجراء مجددًا بالمدخلات نفسها. لا تكرره دون تغيير؛ اختر نهجًا آخر أو اسأل المستخدم.]', es: '\n[Aviso: la acción falló de nuevo con la misma entrada. No la repitas igual; elige otro enfoque o pregunta al usuario.]', fr: '\n[Avertissement : l’action a encore échoué avec la même entrée. Ne la répète pas telle quelle ; change d’approche ou demande à l’utilisateur.]', az: '\n[Xəbərdarlıq: əməliyyat eyni girişlə yenə uğursuz oldu. Eynisini təkrarlama; başqa yol seç və ya istifadəçidən soruş.]' },
+  stepAsk: { tr: 'Tek adım kipi: sonraki adıma geçilsin mi?', en: 'Step mode: continue to the next step?', de: 'Einzelschritt-Modus: zum nächsten Schritt?', ru: 'Пошаговый режим: перейти к следующему шагу?', ar: 'وضع الخطوة الواحدة: المتابعة إلى الخطوة التالية؟', es: 'Modo paso a paso: ¿continuar con el siguiente paso?', fr: 'Mode pas à pas : passer à l’étape suivante ?', az: 'Addım-addım rejim: növbəti addıma keçilsin?' },
+  stepStopped: { tr: '\n\n_(Tek adım kipinde durdurdun.)_', en: '\n\n_(You stopped it in step mode.)_', de: '\n\n_(Im Einzelschritt-Modus angehalten.)_', ru: '\n\n_(Остановлено в пошаговом режиме.)_', ar: '\n\n_(أوقفتَه في وضع الخطوة الواحدة.)_', es: '\n\n_(Lo detuviste en modo paso a paso.)_', fr: '\n\n_(Arrêté en mode pas à pas.)_', az: '\n\n_(Addım-addım rejimdə dayandırdın.)_' },
+  verifyPass: { tr: '\n\n✓ Doğrulama geçti: {cmds}', en: '\n\n✓ Verification passed: {cmds}', de: '\n\n✓ Prüfung bestanden: {cmds}', ru: '\n\n✓ Проверка пройдена: {cmds}', ar: '\n\n✓ نجح التحقق: {cmds}', es: '\n\n✓ Verificación superada: {cmds}', fr: '\n\n✓ Vérification réussie : {cmds}', az: '\n\n✓ Yoxlama keçdi: {cmds}' },
+  verifyFail: { tr: '\n\n_Doğrulama başarısız ({cmds}); düzeltiliyor…_', en: '\n\n_Verification failed ({cmds}); fixing…_', de: '\n\n_Prüfung fehlgeschlagen ({cmds}); wird behoben…_', ru: '\n\n_Проверка не пройдена ({cmds}); исправляю…_', ar: '\n\n_فشل التحقق ({cmds})؛ جارٍ الإصلاح…_', es: '\n\n_Verificación fallida ({cmds}); corrigiendo…_', fr: '\n\n_Vérification échouée ({cmds}) ; correction…_', az: '\n\n_Yoxlama uğursuz oldu ({cmds}); düzəldilir…_' },
+  verifyUnfixed: { tr: '\n\n⚠ Doğrulama hâlâ başarısız ({cmds}). Değişiklikler doğrulanamadı; lütfen kendin kontrol et.', en: '\n\n⚠ Verification still failing ({cmds}). The changes could not be verified; please check them yourself.', de: '\n\n⚠ Prüfung schlägt weiter fehl ({cmds}). Änderungen nicht verifiziert; bitte selbst prüfen.', ru: '\n\n⚠ Проверка всё ещё не проходит ({cmds}). Изменения не подтверждены; проверьте сами.', ar: '\n\n⚠ لا يزال التحقق يفشل ({cmds}). تعذّر التحقق من التغييرات؛ يرجى فحصها بنفسك.', es: '\n\n⚠ La verificación sigue fallando ({cmds}). No se pudieron verificar los cambios; revísalos tú.', fr: '\n\n⚠ La vérification échoue toujours ({cmds}). Changements non vérifiés ; vérifie-les toi-même.', az: '\n\n⚠ Yoxlama hələ də uğursuzdur ({cmds}). Dəyişikliklər təsdiqlənmədi; özün yoxla.' },
   fileLocked: { tr: 'Bu dosya şu anda başka bir ajan ({agent}) tarafından değiştiriliyor; yazma reddedildi. O ajan bitince yeniden dene ya da başka bir dosyayla devam et.', en: 'This file is currently being changed by another agent ({agent}); the write was refused. Retry when that agent finishes, or continue with another file.', de: 'Diese Datei wird gerade von einem anderen Agenten ({agent}) geändert; das Schreiben wurde abgelehnt. Versuche es erneut, wenn er fertig ist, oder arbeite an einer anderen Datei weiter.', ru: 'Этот файл сейчас изменяет другой агент ({agent}); запись отклонена. Повторите, когда он завершит работу, или продолжайте с другим файлом.', ar: 'يقوم وكيل آخر ({agent}) بتعديل هذا الملف حاليًا؛ رُفضت الكتابة. أعد المحاولة بعد انتهائه أو تابع بملف آخر.', es: 'Otro agente ({agent}) está modificando este archivo; se rechazó la escritura. Reintenta cuando termine o continúa con otro archivo.', fr: 'Un autre agent ({agent}) modifie ce fichier ; l\'écriture est refusée. Réessaie quand il aura fini ou continue avec un autre fichier.', az: 'Bu faylı hazırda başqa agent ({agent}) dəyişir; yazma rədd edildi. O bitəndə yenidən cəhd et və ya başqa faylla davam et.' },
   consentTitle: { tr: 'Veriler {host} adresine gönderilecek', en: 'Data will be sent to {host}', de: 'Daten werden an {host} gesendet', ru: 'Данные будут отправлены на {host}', ar: 'ستُرسل البيانات إلى {host}', es: 'Los datos se enviarán a {host}', fr: 'Les données seront envoyées à {host}', az: 'Məlumatlar {host} ünvanına göndəriləcək' },
   consentBody: {
@@ -211,6 +217,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
       const ctx = {
         root,
         autoApproveEdits: !!req.autoApproveEdits,
+        cache: flow.createToolCache((p) => fs.statSync(p)),
         profile: guard.normalizeProfile(req.profile),
         autoSafeCommands: !!req.autoSafeCommands && !(req.profile && req.profile.mode === 'folder'),
         riskyTouched: false,
@@ -242,6 +249,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
       let lastCmdFailed = false;
       const tracker = guard.createFailureTracker(req.maxRepeat);
       let halted = false;
+      let verifyRounds = 0;
       for (let step = 0; step < (agent ? maxSteps : 1); step++) {
         const turn = await call(cfg, system, messages, agent ? [...TOOLS, ...mcpTools] : null, (text) => emit({ type: 'text', text }), run.abort.signal);
         total.in += turn.usage.in; total.out += turn.usage.out;
@@ -257,6 +265,32 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
               ? 'Komut başarısız oldu. Hata mesajındaki dosyayı düzeltmek için replace_in_file veya write_file aracını ÇAĞIR, sonra komutu run_command ile tekrar çalıştır. Soru sorma.'
               : 'Devam et: görev bitmediyse bir sonraki aracı çağır; bittiyse yaptıklarını iki cümleyle özetle.' });
             continue;
+          }
+          // Doğrulama kapısı (isteğe bağlı): dosya değiştiyse projenin kendi doğrulama komutları çalışır; başarısızsa model düzeltir (en çok 2 tur)
+          if (req.verify && ctx.changed.size && verifyRounds < 2 && step < maxSteps - 1 && !run.abort.signal.aborted && ctx.profile.mode !== 'readonly') {
+            const cmds = flow.detectVerifyCommands({ readText: (rel) => { try { return fs.readFileSync(path.join(root, rel), 'utf8'); } catch { return null; } }, exists: (rel) => fs.existsSync(path.join(root, rel)) });
+            if (cmds.length) {
+              verifyRounds++;
+              const res = [];
+              for (const c of cmds) {
+                const t0 = Date.now();
+                const out = await runTool('run_command', { command: c }, ctx).catch((e) => 'çıkış hatası: ' + e.message);
+                const denied = /^Kullanıcı reddetti|^Komut çalıştırma ayarlardan|^Salt okunur|^Klasör profili|^Testler profili/.test(out);
+                actionLog.add(runId, { at: t0 - runT0, tool: 'verify', target: c, risk: 'write', ok: !/^çıkış hatası:/.test(out) && !denied, ms: Date.now() - t0 });
+                if (denied) { res.length = 0; break; }
+                res.push({ cmd: c, ok: !/^çıkış hatası:/.test(out), text: out });
+              }
+              if (res.length) {
+                const bad = res.filter((r) => !r.ok);
+                const names = (bad.length ? bad : res).map((r) => r.cmd).join(', ');
+                if (!bad.length) { emit({ type: 'text', text: tx('verifyPass', uiLang).replace('{cmds}', names) }); break; }
+                if (verifyRounds >= 2) { emit({ type: 'text', text: tx('verifyUnfixed', uiLang).replace('{cmds}', names) }); break; }
+                emit({ type: 'text', text: tx('verifyFail', uiLang).replace('{cmds}', names) });
+                messages.push({ role: 'assistant', content: turn.content.length ? turn.content : [{ type: 'text', text: '…' }] });
+                messages.push({ role: 'user', content: flow.buildVerifyMessage(res) });
+                continue;
+              }
+            }
           }
           break;
         }
@@ -288,6 +322,11 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
         if (run.abort.signal.aborted) break;
         if (halted) { emit({ type: 'text', text: '\n\n' + tx('repeatFail', uiLang).replace('{n}', String(tracker.max)) }); break; }
         messages.push({ role: 'user', content: results });
+        // Tek adım kipi: her araç turundan sonra kullanıcı devam/dur der (onay kartı)
+        if (req.stepMode && step < maxSteps - 1) {
+          const go = await approve({ tool: 'step', summary: tx('stepAsk', uiLang), preview: flow.stepSummary(uses.map((x) => ({ name: x.name, target: x.input && (x.input.path || x.input.command || x.input.query) }))) });
+          if (!go) { emit({ type: 'text', text: tx('stepStopped', uiLang) }); break; }
+        }
         if (step === maxSteps - 1) emit({ type: 'text', text: '\n\n_(Adım sınırına ulaşıldı.)_' });
       }
       emit({ type: 'done', usage: total, changed: [...ctx.changed] });
