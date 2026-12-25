@@ -1115,6 +1115,15 @@ export const AI_TEXT = {
   aiCtxSetBad: {
     tr: "Bağlam seti kaydedilemedi: ad yaz (/ctx-save ad), önce bir ileti gönder, içinde gizli değer olmasın; en çok 20 set.", en: "Could not save the context set: give a name (/ctx-save name), send a message first, keep secrets out of it; max 20 sets.", de: "Kontextset nicht gespeichert: Namen angeben (/ctx-save Name), zuerst eine Nachricht senden, keine Geheimnisse darin; max. 20 Sets.", ru: "Не удалось сохранить набор: укажите имя (/ctx-save имя), сначала отправьте сообщение, без секретов; максимум 20.", ar: "تعذّر حفظ المجموعة: اكتب اسمًا (/ctx-save الاسم) وأرسل رسالة أولًا دون أسرار؛ الحد 20 مجموعة.", es: "No se pudo guardar el conjunto: indica un nombre (/ctx-save nombre), envía antes un mensaje, sin secretos; máx. 20.", fr: "Impossible d’enregistrer le jeu : donne un nom (/ctx-save nom), envoie d’abord un message, sans secrets ; max. 20.", az: "Dəst saxlanmadı: ad yaz (/ctx-save ad), əvvəl mesaj göndər, içində sirr olmasın; maks. 20 dəst.",
   },
+  aiSpeak: {
+    tr: "Yanıtı sesli oku", en: "Read the reply aloud", de: "Antwort vorlesen", ru: "Прочитать ответ вслух", ar: "قراءة الرد بصوت عالٍ", es: "Leer la respuesta en voz alta", fr: "Lire la réponse à voix haute", az: "Cavabı səslə oxu",
+  },
+  aiSpeakStop: {
+    tr: "Okumayı durdur", en: "Stop reading", de: "Vorlesen stoppen", ru: "Остановить чтение", ar: "إيقاف القراءة", es: "Detener la lectura", fr: "Arrêter la lecture", az: "Oxumağı dayandır",
+  },
+  aiSpeakNoVoice: {
+    tr: "Bu dil için cihazda yerel ses yok; bulut sesi kullanılmaz, okunmadı.", en: "No on-device voice for this language; cloud voices are not used, so nothing was read.", de: "Keine lokale Stimme für diese Sprache; Cloud-Stimmen werden nicht genutzt, es wurde nichts vorgelesen.", ru: "Для этого языка нет локального голоса; облачные голоса не используются, чтение не выполнено.", ar: "لا يوجد صوت محلي لهذه اللغة؛ لا تُستخدم الأصوات السحابية، لذا لم يُقرأ شيء.", es: "No hay voz local para este idioma; no se usan voces en la nube, no se leyó nada.", fr: "Aucune voix locale pour cette langue ; les voix cloud ne sont pas utilisées, rien n’a été lu.", az: "Bu dil üçün cihazda yerli səs yoxdur; bulud səsləri istifadə edilmir, oxunmadı.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

@@ -167,3 +167,6 @@ For models that think before answering (`<think>` blocks), the reasoning is show
 
 ## Context sets
 Send a message with your `@file` mentions and instruction, then type `/ctx-save name` to keep it. In any chat, `/ctx name` puts it back in the input box (edit before sending), `/ctx` lists sets and `/ctx-del name` removes one. Stored only on this device; messages containing secrets are not saved.
+
+## Read replies aloud
+Use the speaker button under a finished reply. It uses your device's own speech voices only; if there is none for your language, nothing is read (cloud voices are never used). Code blocks and links are skipped.

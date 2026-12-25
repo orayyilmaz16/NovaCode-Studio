@@ -167,3 +167,6 @@ Yanıttan önce düşünen modellerde (`<think>` blokları) akıl yürütme katl
 
 ## Bağlam setleri
 `@dosya` anmaları ve talimatınla bir ileti gönder, sonra `/ctx-save ad` yaz. Başka bir sohbette `/ctx ad` metni giriş kutusuna koyar (göndermeden önce düzenle), `/ctx` setleri listeler, `/ctx-del ad` birini siler. Yalnız bu cihazda tutulur; gizli değer içeren iletiler kaydedilmez.
+
+## Yanıtı sesli oku
+Biten yanıtın altındaki hoparlör düğmesini kullan. Yalnız cihazının kendi ses sentezini kullanır; dilin için yerel ses yoksa okumaz (bulut sesi kullanılmaz). Kod blokları ve bağlantılar atlanır.

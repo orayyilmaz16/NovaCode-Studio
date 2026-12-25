@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261225-180035-is-yuku-7-dilim-22-2436|25.12.2026 · is-yuku-7-dilim-22]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-175011-is-yuku-7-dilim-21-4205|25.12.2026 · is-yuku-7-dilim-21]] → [[search-palette]]
 - [[20261225-173916-is-yuku-7-dilim-20-b99e|25.12.2026 · is-yuku-7-dilim-20]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-173203-is-yuku-7-dilim-19-4f0c|25.12.2026 · is-yuku-7-dilim-19]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261223-185751-editor-gezgin-3-8522|23.12.2026 · editor-gezgin-3]] → [[editor-tools]]
 - [[20261223-181612-acik-isler-e2e-1f9c|23.12.2026 · acik-isler-e2e]] → [[qa-automation]]
 - [[20261223-175558-ai-ayar-onizleme-ekler-a0f7|23.12.2026 · ai-ayar-onizleme-ekler]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
-- [[20261223-175241-workflow-ikinci-tur-5a3e|23.12.2026 · workflow-ikinci-tur]] → [[editor-tools]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
