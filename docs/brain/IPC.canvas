@@ -83,7 +83,7 @@
 		{
 			"id": "ipc-5",
 			"type": "text",
-			"text": "## electron/dev (24 kanal)\n\nÖnekler: `dbg` 11 · `nb` 6 · `lsp` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[http-client]] · [[notebook]]",
+			"text": "## electron/dev (24 kanal)\n\nÖnekler: `dbg` 11 · `nb` 6 · `lsp` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[editor-tools]] · [[http-client]] · [[notebook]]",
 			"x": 660,
 			"y": 1036,
 			"width": 420,

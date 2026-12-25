@@ -135,3 +135,6 @@ From the command palette run **Create Dev Container configuration** (or **… (w
 - **Automatic reconnect:** after an SSH drop it retries with backoff. Passwords are never stored; asked unless using the agent. If the server fingerprint changed it never connects automatically.
 - **SQLite:** table paging, column sorting, schema view, CSV delimiter choice, copy as JSON. **Notebook:** export as .py, cell timing. **Collaboration:** go to/follow a participant; nickname and color stay on this device.
 - **OpenAPI preview:** for `openapi.yaml`, `swagger.json` and similar files the viewer button lists operations by tag with a filter, and copies a request (or all shown) as a `.http` file (REST Client format, example bodies from the schema; no network calls, only a `<TOKEN>` placeholder for auth).
+
+## Rename across the project (with preview)
+Command palette → **Rename symbol across project (with preview)** (Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML via the language server): type the new name, review every file's before/after lines, tick the files and apply. Files with unsaved changes are skipped. TypeScript/JavaScript use the editor's own F2 rename.

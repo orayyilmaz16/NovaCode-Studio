@@ -111,6 +111,51 @@ export const EDITOR_TEXT = {
   portsPreview: {
     tr: "Uygulama içi önizlemede aç", en: "Open in the in-app preview", de: "In der App-Vorschau öffnen", ru: "Открыть во встроенном предпросмотре", ar: "فتح في المعاينة داخل التطبيق", es: "Abrir en la vista previa de la app", fr: "Ouvrir dans l’aperçu intégré", az: "Tətbiqdaxili önizləmədə aç",
   },
+  rnTitle: {
+    tr: "Yeniden adlandır (önizlemeli)", en: "Rename with preview", de: "Umbenennen mit Vorschau", ru: "Переименовать с предпросмотром", ar: "إعادة التسمية مع معاينة", es: "Renombrar con vista previa", fr: "Renommer avec aperçu", az: "Önizləmə ilə adını dəyiş",
+  },
+  rnName: {
+    tr: "Yeni ad", en: "New name", de: "Neuer Name", ru: "Новое имя", ar: "الاسم الجديد", es: "Nuevo nombre", fr: "Nouveau nom", az: "Yeni ad",
+  },
+  rnPreview: {
+    tr: "Önizle", en: "Preview", de: "Vorschau", ru: "Предпросмотр", ar: "معاينة", es: "Vista previa", fr: "Aperçu", az: "Önizlə",
+  },
+  rnApply: {
+    tr: "Seçilenleri uygula", en: "Apply selected", de: "Auswahl anwenden", ru: "Применить выбранное", ar: "تطبيق المحدد", es: "Aplicar seleccionados", fr: "Appliquer la sélection", az: "Seçilənləri tətbiq et",
+  },
+  rnClose: {
+    tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
+  },
+  rnUnsupported: {
+    tr: "Bu dosya için dil sunucusu yok ya da hazır değil (Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML).", en: "No language server for this file, or it is not ready (Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML).", de: "Kein Sprachserver für diese Datei oder nicht bereit (Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML).", ru: "Для файла нет языкового сервера или он не готов (Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML).", ar: "لا يوجد خادم لغة لهذا الملف أو أنه غير جاهز (Python وRust وGo وC/C++ وC# وPHP وRuby وLua وYAML).", es: "No hay servidor de lenguaje para este archivo o no está listo (Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML).", fr: "Pas de serveur de langage pour ce fichier ou il n’est pas prêt (Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML).", az: "Bu fayl üçün dil serveri yoxdur və ya hazır deyil (Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML).",
+  },
+  rnBadName: {
+    tr: "Geçerli bir ad yaz (boşluksuz, tek satır).", en: "Enter a valid name (no spaces, single line).", de: "Gültigen Namen eingeben (ohne Leerzeichen, einzeilig).", ru: "Введите допустимое имя (без пробелов, одна строка).", ar: "أدخل اسمًا صالحًا (بلا مسافات وفي سطر واحد).", es: "Escribe un nombre válido (sin espacios, una línea).", fr: "Saisis un nom valide (sans espaces, une seule ligne).", az: "Düzgün ad yaz (boşluqsuz, tək sətir).",
+  },
+  rnNoEdits: {
+    tr: "Sunucu değişiklik önermedi (simge bulunamadı ya da ad aynı).", en: "The server proposed no changes (symbol not found or same name).", de: "Der Server schlug keine Änderungen vor (Symbol nicht gefunden oder gleicher Name).", ru: "Сервер не предложил изменений (символ не найден или имя то же).", ar: "لم يقترح الخادم أي تغييرات (الرمز غير موجود أو الاسم نفسه).", es: "El servidor no propuso cambios (símbolo no encontrado o mismo nombre).", fr: "Le serveur n’a proposé aucun changement (symbole introuvable ou même nom).", az: "Server dəyişiklik təklif etmədi (simvol tapılmadı və ya ad eynidir).",
+  },
+  rnResourceOps: {
+    tr: "Sunucu dosya oluşturma/silme/taşıma istedi; bu desteklenmiyor.", en: "The server asked to create/delete/move files; this is not supported.", de: "Der Server verlangte Dateien zu erstellen/löschen/verschieben; nicht unterstützt.", ru: "Сервер запросил создание/удаление/перемещение файлов; это не поддерживается.", ar: "طلب الخادم إنشاء/حذف/نقل ملفات؛ غير مدعوم.", es: "El servidor pidió crear/borrar/mover archivos; no se admite.", fr: "Le serveur a demandé de créer/supprimer/déplacer des fichiers ; non pris en charge.", az: "Server fayl yaratmağı/silməyi/köçürməyi istədi; dəstəklənmir.",
+  },
+  rnTooMany: {
+    tr: "Çok fazla değişiklik (en çok 200 dosya / 5000 düzenleme).", en: "Too many changes (max 200 files / 5000 edits).", de: "Zu viele Änderungen (max. 200 Dateien / 5000 Bearbeitungen).", ru: "Слишком много изменений (макс. 200 файлов / 5000 правок).", ar: "تغييرات كثيرة جدًا (200 ملف / 5000 تعديل كحد أقصى).", es: "Demasiados cambios (máx. 200 archivos / 5000 ediciones).", fr: "Trop de changements (max. 200 fichiers / 5000 modifications).", az: "Çox dəyişiklik (ən çox 200 fayl / 5000 redaktə).",
+  },
+  rnSummary: {
+    tr: "{f} dosya · {e} değişiklik", en: "{f} files · {e} changes", de: "{f} Dateien · {e} Änderungen", ru: "{f} файлов · {e} изменений", ar: "{f} ملف · {e} تغيير", es: "{f} archivos · {e} cambios", fr: "{f} fichiers · {e} modifications", az: "{f} fayl · {e} dəyişiklik",
+  },
+  rnUnsaved: {
+    tr: "Kaydedilmemiş değişiklik var: önce kaydet", en: "Unsaved changes: save first", de: "Ungespeicherte Änderungen: zuerst speichern", ru: "Есть несохранённые изменения: сначала сохраните", ar: "توجد تغييرات غير محفوظة: احفظ أولًا", es: "Hay cambios sin guardar: guarda primero", fr: "Modifications non enregistrées : enregistre d’abord", az: "Saxlanmamış dəyişiklik var: əvvəl saxla",
+  },
+  rnDropped: {
+    tr: "{n} proje dışı dosya yok sayıldı.", en: "{n} file(s) outside the project were ignored.", de: "{n} Datei(en) außerhalb des Projekts ignoriert.", ru: "Файлов вне проекта пропущено: {n}.", ar: "تم تجاهل {n} ملف خارج المشروع.", es: "Se ignoraron {n} archivo(s) fuera del proyecto.", fr: "{n} fichier(s) hors du projet ignoré(s).", az: "Layihədən kənar {n} fayl nəzərə alınmadı.",
+  },
+  rnDone: {
+    tr: "{f} dosya güncellendi.", en: "{f} files updated.", de: "{f} Dateien aktualisiert.", ru: "Обновлено файлов: {f}.", ar: "تم تحديث {f} ملف.", es: "{f} archivos actualizados.", fr: "{f} fichiers mis à jour.", az: "{f} fayl yeniləndi.",
+  },
+  rnFailed: {
+    tr: "{n} dosya yazılamadı.", en: "{n} file(s) could not be written.", de: "{n} Datei(en) konnten nicht geschrieben werden.", ru: "Не удалось записать файлов: {n}.", ar: "تعذّرت كتابة {n} ملف.", es: "No se pudieron escribir {n} archivo(s).", fr: "{n} fichier(s) non écrit(s).", az: "{n} fayl yazıla bilmədi.",
+  },
 } satisfies Record<string, Dict>;
 
 export type EditorTextKey = keyof typeof EDITOR_TEXT;

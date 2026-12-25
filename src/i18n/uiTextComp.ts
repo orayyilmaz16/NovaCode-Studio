@@ -385,6 +385,9 @@ export const COMP_TEXT = {
   cmdScrollSync: {
     tr: "Kaydırmayı eşitle", en: "Sync scrolling", de: "Scrollen synchronisieren", ru: "Синхронная прокрутка", ar: "مزامنة التمرير", es: "Sincronizar desplazamiento", fr: "Synchroniser le défilement", az: "Sürüşdürməni sinxronlaşdır",
   },
+  cmdRenamePreview: {
+    tr: "Sembolü yeniden adlandır (tüm projede, önizlemeli)", en: "Rename symbol across project (with preview)", de: "Symbol projektweit umbenennen (mit Vorschau)", ru: "Переименовать символ во всём проекте (с предпросмотром)", ar: "إعادة تسمية الرمز في المشروع (مع معاينة)", es: "Renombrar símbolo en todo el proyecto (con vista previa)", fr: "Renommer le symbole dans tout le projet (avec aperçu)", az: "Simvolu bütün layihədə yenidən adlandır (önizləmə ilə)",
+  },
 } satisfies Record<string, Dict>;
 
 export type CompTextKey = keyof typeof COMP_TEXT;
