@@ -2,6 +2,7 @@
 // Dosyayı ana süreç dizinler (electron/workspace/json-index.cjs); burada yalnız yüklenmiş düğümlerden görünür satırlar üretilir. Salt okunur.
 import type { JsonIndexChild, JsonKind } from '../types';
 import { childPath } from './jsonTree';
+import { parsePath } from './viewerTools';
 
 export const STREAM_MAX_ROWS = 50_000; // tek seferde düzleştirilen en çok görünür satır
 export const STREAM_PAGE = 500;        // her tembel yüklemede istenen çocuk sayısı
@@ -15,6 +16,26 @@ export type StreamRow =
   | { type: 'more'; path: string; parent: string; depth: number; loaded: number; total: number | null };
 
 const SCALAR: ReadonlySet<JsonKind> = new Set(['string', 'number', 'boolean', 'null']);
+/** "Yola git" ifadesi → adımlar (anahtar | sıra). Joker/süzgeç/derin arama/negatif sıra desteklenmez → 'unsupported'. En çok 64 adım. */
+export type JumpStep = string | number;
+export function parseJumpPath(expr: string): JumpStep[] | 'empty' | 'unsupported' {
+  const segs = parsePath(expr.trim());
+  if (segs === 'empty') return 'empty';
+  if (typeof segs === 'string' || segs.length > 64) return 'unsupported';
+  const out: JumpStep[] = [];
+  for (const s of segs) {
+    if (s.t === 'key') out.push(s.k);
+    else if (s.t === 'idx' && s.i >= 0) out.push(s.i);
+    else return 'unsupported';
+  }
+  return out;
+}
+/** Yüklü çocuk listesinde adımı bulur: nesnede anahtar, dizide sıra. */
+export function findChild(items: readonly JsonIndexChild[], step: JumpStep): JsonIndexChild | null {
+  for (const c of items) if (typeof step === 'number' ? c.key === undefined && c.i === step : c.key === step) return c;
+  return null;
+}
+
 export const isContainer = (k: JsonKind): boolean => k === 'object' || k === 'array';
 
 /** Satırda gösterilen kısa değer: kapsayıcıda {n} / [n], dizede tırnaklı (kırpıldıysa …), diğerlerinde ham metin. */

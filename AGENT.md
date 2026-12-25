@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 6. iş yükü dilim 13: akışlı JSON yola git (F22 kısmen; içerik araması yok). Açık: akışlı JSON'da değer içeriği araması (ana süreçte tarama gerekir). <!-- alan: data-viewers -->
 - 24.12.2026: 6. iş yükü dilim 12: komut bloğunu yeniden çalıştır (F20; kopyala zaten vardı). Açık: yok. <!-- alan: terminal -->
 - 24.12.2026: 6. iş yükü dilim 11: Yenilikler nova-try bağlantıları (F37), sabit eylem listesi. Açık: yok. <!-- alan: updates -->
 - 24.12.2026: 6. iş yükü dilim 11: port → uygulama içi önizleme (F21). Açık: yok. <!-- alan: terminal -->
@@ -169,5 +170,4 @@ Kurallar:
 - 24.12.2026: 6. iş yükü dilim 7: NOVA.md proje hafızası + gönderilen dosyanın görünmesi + sembolik bağ reddi (F12). Açık: yok. <!-- alan: ai-assistant -->
 - 24.12.2026: 6. iş yükü dilim 6: eklenti durumuna çalışma süresi/reddedilen çağrı/izin özeti (F29); F30 zaten vardı. Açık: yok. <!-- alan: extensions -->
 - 24.12.2026: 6. iş yükü dilim 6: test koşusu ekran okuyucu duyuruları (F33). Açık: yok. <!-- alan: ui-design -->
-- 24.12.2026: F37 (Yenilikler 'denemek için tıkla') tasarım bekliyor: notlardaki bağlantılar yalnız https açar; uygulama içi eylem için izinli eylem kimliği kaydı gerekir. Açık: F37 için izinli eylem kimliği kaydı tasarımı. <!-- alan: brain-maintenance -->
 <!-- durum:end -->

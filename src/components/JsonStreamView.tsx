@@ -7,8 +7,9 @@ import '../i18n/uiTextViewExtra';
 import { announce } from '../services/announcer';
 import { windowRange } from '../services/csvGrid';
 import { copyViewerText } from '../services/viewerClipboard';
-import { STREAM_PAGE, isContainer, sizeLabel, streamErrorKey, streamRows, type Loaded, type StreamNode, type StreamRow } from '../services/jsonStream';
-import type { JsonKind } from '../types';
+import { childPath } from '../services/jsonTree';
+import { STREAM_PAGE, findChild, isContainer, parseJumpPath, sizeLabel, streamErrorKey, streamRows, type Loaded, type StreamNode, type StreamRow } from '../services/jsonStream';
+import type { JsonChildrenResult, JsonKind } from '../types';
 
 // Büyük JSON akışlı görüntüleyici (SALT OKUNUR): dosya ana süreçte parça parça dizinlenir (json:open/children); burada yalnız açılan düğümlerin çocukları istenir.
 // Tüm dosya renderer'a gelmez. Arama/JSONPath bu kipte yok (yalnız yüklenmiş düğümler bellekte).
@@ -85,6 +86,45 @@ export const JsonStreamView: React.FC<{ file: string; name: string; onClose: () 
     if (parent && ld) void loadPage(row.parent, parent.start, parent.end, ld.items.length);
   };
 
+  // Yola git: kök → hedef sırayla sayfa sayfa yüklenir (en çok 200 sayfa), yoldaki kapsayıcılar açılır, hedef odaklanır
+  const [gq, setGq] = useState('');
+  const [gmsg, setGmsg] = useState('');
+  const [want, setWant] = useState<string | null>(null);
+  const jump = async () => {
+    const cur = idxRef.current;
+    const steps = parseJumpPath(gq);
+    if (!cur || !api?.jsonChildren || steps === 'empty') return;
+    if (steps === 'unsupported') { setGmsg(t('vxJsGotoBad')); return; }
+    setGmsg(''); setBusy('$');
+    let node: StreamNode = cur.root, path = '$', items: Loaded | undefined = kids.get('$');
+    const opened: string[] = ['$'];
+    const fresh = new Map<string, Loaded>();
+    let ok = true;
+    for (const step of steps) {
+      if (!isContainer(node.kind)) { ok = false; break; }
+      let ld: Loaded | undefined = fresh.get(path) ?? (path === '$' ? items : kids.get(path));
+      if (!ld) { const r: JsonChildrenResult | null = await api.jsonChildren(file, { start: node.start, end: node.end, sig: cur.sig, skip: 0, limit: STREAM_PAGE }).catch(() => null); if (!r || !r.ok) { ok = false; break; } ld = { items: r.children, hasMore: r.hasMore, total: r.total }; }
+      let hit = findChild(ld.items, step), pages = 0;
+      while (!hit && ld.hasMore && pages++ < 200) {
+        const r: JsonChildrenResult | null = await api.jsonChildren(file, { start: node.start, end: node.end, sig: cur.sig, skip: ld.items.length, limit: STREAM_PAGE }).catch(() => null);
+        if (!r || !r.ok) break;
+        ld = { items: [...ld.items, ...r.children], hasMore: r.hasMore, total: r.total ?? ld.total };
+        hit = findChild(ld.items, step);
+      }
+      fresh.set(path, ld);
+      if (!hit) { ok = false; break; }
+      path = childPath(path, step);
+      node = { path, start: hit.start, end: hit.end, kind: hit.kind, count: hit.count };
+      opened.push(path);
+    }
+    setBusy('');
+    if (!ok) { setGmsg(t('vxJsGotoMiss').replace('{p}', gq.trim())); return; }
+    setKids((m) => { const n = new Map(m); fresh.forEach((v, k) => n.set(k, v)); return n; });
+    setExpanded((s) => { const n = new Set(s); opened.slice(0, -1).forEach((p) => n.add(p)); return n; });
+    setFocus(path);
+    setWant(path);
+  };
+
   const copyPath = async (path: string) => {
     const m = window.electronAPI?.viewer?.copyPath;
     const done = () => announce(t('vwPathCopied').replace('{p}', path));
@@ -106,6 +146,12 @@ export const JsonStreamView: React.FC<{ file: string; name: string; onClose: () 
     const el = box.current;
     if (el) { if (i * ROW_H < el.scrollTop) el.scrollTop = i * ROW_H; else if ((i + 1) * ROW_H > el.scrollTop + el.clientHeight) el.scrollTop = (i + 1) * ROW_H - el.clientHeight; }
   };
+  useEffect(() => { // yola gitten sonra hedef satıra kaydır ve ağaca odaklan
+    if (!want) return;
+    const i = view.rows.findIndex((r) => r.path === want);
+    if (i < 0) return;
+    goto(i); setWant(null); box.current?.focus();
+  }, [want, view]); // eslint-disable-line react-hooks/exhaustive-deps
   const onKey = (e: React.KeyboardEvent) => {
     const i = view.rows.findIndex((r) => r.path === focus);
     const cur = view.rows[i];
@@ -138,6 +184,8 @@ export const JsonStreamView: React.FC<{ file: string; name: string; onClose: () 
     <div className="h-full flex flex-col text-[12.5px]">
       <div className="flex flex-wrap items-center gap-2 px-2 py-1.5 border-b border-nv-border">
         <button className="icon-btn" onClick={() => setExpanded(new Set(['$']))} title={t('vwCollapseAll')} aria-label={t('vwCollapseAll')}><ListChevronsDownUp size={14} /></button>
+        <input value={gq} onChange={(e) => { setGq(e.target.value); setGmsg(''); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void jump(); } }} placeholder={t('vxJsGoto')} aria-label={t('vxJsGoto')} spellCheck={false} dir="ltr" data-json-goto className="h-7 w-52 px-2 rounded bg-nv-input border border-zinc-700 focus:border-indigo-500 text-[12px] font-mono text-zinc-100 outline-none" />
+        {gmsg && <span role="status" className="text-[11px] text-rose-300">{gmsg}</span>}
         <span className="text-[11px] text-zinc-500" dir="ltr">{t('vxJsInfo').replace('{s}', sizeLabel(idx.size)).replace('{n}', String(idx.root.count))}</span>
         <span className="ms-auto text-[11px] text-zinc-500">{t('vwReadOnly')}{view.truncated ? ` · ${t('vwJsonTruncated')}` : ''}</span>
         <button className="icon-btn" onClick={onClose} title={t('vwBackToText')} aria-label={t('vwBackToText')}><FileText size={14} /></button>
