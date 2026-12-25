@@ -827,6 +827,18 @@ export const AI_TEXT = {
   aiCtxMeterWarn: {
     tr: "Bağlam dolmak üzere: yeni sohbet aç ya da eski iletileri sil.", en: "Context is nearly full: start a new chat or delete old messages.", de: "Kontext fast voll: neuen Chat starten oder alte Nachrichten löschen.", ru: "Контекст почти заполнен: начните новый чат или удалите старые сообщения.", ar: "السياق يكاد يمتلئ: ابدأ محادثة جديدة أو احذف الرسائل القديمة.", es: "El contexto casi está lleno: abre un chat nuevo o borra mensajes antiguos.", fr: "Le contexte est presque plein : ouvre un nouveau chat ou supprime d’anciens messages.", az: "Kontekst dolmaq üzrədir: yeni söhbət aç və ya köhnə mesajları sil.",
   },
+  set_aiCtxBudget: {
+    tr: "Uzun sohbeti otomatik kısalt (bağlam bütçesi)", en: "Trim long chats automatically (context budget)", de: "Lange Chats automatisch kürzen (Kontextbudget)", ru: "Автоматически сокращать длинные чаты (бюджет контекста)", ar: "تقصير المحادثات الطويلة تلقائيًا (ميزانية السياق)", es: "Recortar chats largos automáticamente (presupuesto de contexto)", fr: "Raccourcir automatiquement les longues discussions (budget de contexte)", az: "Uzun söhbəti avtomatik qısalt (kontekst büdcəsi)",
+  },
+  setDesc_aiCtxBudget: {
+    tr: "Seçtiğin token bütçesi aşılırsa modele en eski iletiler gönderilmez (sohbetin kendisi silinmez). Modelin gerçek penceresine göre seç; kapalıysa hiçbir şey kısaltılmaz.", en: "If the chosen token budget is exceeded, the oldest messages are not sent to the model (the chat itself is not deleted). Pick it to match your model's real window; when off, nothing is trimmed.", de: "Wird das gewählte Token-Budget überschritten, werden die ältesten Nachrichten nicht ans Modell gesendet (der Chat bleibt erhalten). Passend zum echten Fenster des Modells wählen; aus = nichts wird gekürzt.", ru: "Если выбранный бюджет токенов превышен, самые старые сообщения не отправляются модели (сам чат не удаляется). Выберите по реальному окну модели; выключено — ничего не сокращается.", ar: "إذا تجاوزت ميزانية الرموز المختارة فلن تُرسل أقدم الرسائل إلى النموذج (لا تُحذف المحادثة نفسها). اخترها بحسب نافذة نموذجك الفعلية؛ وعند الإيقاف لا يُقصَّر شيء.", es: "Si se supera el presupuesto de tokens elegido, los mensajes más antiguos no se envían al modelo (el chat no se borra). Elígelo según la ventana real de tu modelo; desactivado, no se recorta nada.", fr: "Si le budget de tokens choisi est dépassé, les messages les plus anciens ne sont pas envoyés au modèle (la discussion n’est pas supprimée). Choisis-le selon la fenêtre réelle du modèle ; désactivé, rien n’est raccourci.", az: "Seçilən token büdcəsi aşılarsa ən köhnə mesajlar modelə göndərilmir (söhbətin özü silinmir). Modelin real pəncərəsinə görə seç; söndürülübsə heç nə qısaldılmır.",
+  },
+  optCtxOff: {
+    tr: "Kapalı", en: "Off", de: "Aus", ru: "Выкл.", ar: "متوقف", es: "Desactivado", fr: "Désactivé", az: "Söndürülüb",
+  },
+  aiCtxTrimmed: {
+    tr: "Bağlam bütçesi için {n} eski ileti bu istekte modele gönderilmedi.", en: "{n} older message(s) were not sent to the model in this request (context budget).", de: "{n} ältere Nachricht(en) wurden bei dieser Anfrage nicht ans Modell gesendet (Kontextbudget).", ru: "Старых сообщений не отправлено модели в этом запросе (бюджет контекста): {n}.", ar: "لم تُرسل {n} رسالة قديمة إلى النموذج في هذا الطلب (ميزانية السياق).", es: "{n} mensaje(s) antiguo(s) no se enviaron al modelo en esta solicitud (presupuesto de contexto).", fr: "{n} ancien(s) message(s) non envoyé(s) au modèle pour cette requête (budget de contexte).", az: "Kontekst büdcəsi üçün {n} köhnə mesaj bu sorğuda modelə göndərilmədi.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

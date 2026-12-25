@@ -17,6 +17,7 @@ import { comparableImages, hasViewerToggle, viewerKind } from '../services/viewe
 // Yalnız ilgili sekme türü açılınca yüklenir (açılış paketinden çıkarıldı, ölçüm: docs/brain/details/performance-ilk-render.md)
 const NotebookView = lazy(() => import('./NotebookView').then((m) => ({ default: m.NotebookView })));
 const DbView = lazy(() => import('./DbView').then((m) => ({ default: m.DbView })));
+const CastView = lazy(() => import('./CastView').then((m) => ({ default: m.CastView })));
 const ParquetView = lazy(() => import('./ParquetView').then((m) => ({ default: m.ParquetView })));
 const DiffHunks = lazy(() => import('./DiffHunks').then((m) => ({ default: m.DiffHunks })));
 const LargeFileView = lazy(() => import('./LargeFileView')); // ≥5 MB metin dosyası: salt okunur, parça parça görünüm (Monaco yüklenmez)
@@ -861,6 +862,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
           <Suspense fallback={null}><LargeFileView key={activeFile.id} file={activeFile.path} name={activeFile.name} /></Suspense>
         ) : activeFile?.path && viewerKind(activeFile.name) === 'image' ? (
           <Suspense fallback={null}><DataViewer key={activeFile.id} kind="image" name={activeFile.name} file={activeFile.path} images={comparableImages(openFiles, activeFile.id)} /></Suspense>
+        ) : activeFile?.path && /\.cast$/i.test(activeFile.name) && !activeFile.isModified ? (
+          <Suspense fallback={null}><CastView key={activeFile.id} file={activeFile.path} name={activeFile.name} /></Suspense>
         ) : activeFile?.path && /\.parquet$/i.test(activeFile.name) ? (
           <Suspense fallback={null}><ParquetView key={activeFile.id} file={activeFile.path} name={activeFile.name} /></Suspense>
         ) : activeFile?.path && /\.(db|sqlite3?|db3)$/i.test(activeFile.name) ? (

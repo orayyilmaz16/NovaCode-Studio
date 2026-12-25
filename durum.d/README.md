@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261225-082018-ozellik-dilim-20-uc-iyilestirme-543f|25.12.2026 · ozellik-dilim-20-uc-iyilestirme]] → [[terminal]]
 - [[20261225-073141-ozellik-dilim-19-sablon-paketi-77e6|25.12.2026 · ozellik-dilim-19-sablon-paketi]] → [[templates]]
 - [[20261225-072424-ozellik-dilim-18-adlandir-3b70|25.12.2026 · ozellik-dilim-18-adlandir]] → [[editor-tools]]
 - [[20261225-070657-ozellik-dilim-17-rebase-3b80|25.12.2026 · ozellik-dilim-17-rebase]] → [[git-github]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261223-163127-eklenti-calisma-ortami-fac3|23.12.2026 · eklenti-calisma-ortami]] → [[extensions]]
 - [[20261223-161749-beta-yml-kopya-2791|23.12.2026 · beta-yml-kopya]] → [[updates]]
 - [[20261222-155926-panel-eylemleri-kancasi-2820|22.12.2026 · panel-eylemleri-kancasi]] → [[performance]]
-- [[20261221-084149-app-panel-boyutlari-prepush-3ca9|21.12.2026 · app-panel-boyutlari-prepush]] → [[performance]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

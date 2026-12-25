@@ -139,3 +139,6 @@ Komut paletinden **Dev Container yapılandırması oluştur** (ya da genişleteb
 
 ## Tüm projede yeniden adlandır (önizlemeli)
 Komut paleti → **Sembolü yeniden adlandır (tüm projede, önizlemeli)** (dil sunucusuyla: Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML): yeni adı yaz, her dosyanın önce/sonra satırlarını incele, dosyaları işaretle ve uygula. Kaydedilmemiş değişikliği olan dosyalar atlanır. TypeScript/JavaScript için editörün kendi F2 yeniden adlandırması kullanılır.
+
+## Büyük JSON içinde ara
+Büyük JSON ağaç görünümünde **Anahtar/değer ara** kutusuna yaz: eşleşmeler tüm dosyada bulunur (en çok 50); Enter / Shift+Enter ya da oklarla gezersin.

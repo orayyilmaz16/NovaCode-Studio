@@ -36,3 +36,6 @@ A folder you do not trust opens **restricted**: language servers and the debugge
 ---
 🌐 [Türkçe](Terminal-ve-Calistirma)
 <!-- vault:lang:end -->
+
+## Play terminal recordings
+Open a `.cast` recording (asciicast v2) in the editor to play it in-app: play/pause, restart, seek bar, 1x/2x/4x speed. Long idle gaps are shortened. Read-only; nothing leaves your device.

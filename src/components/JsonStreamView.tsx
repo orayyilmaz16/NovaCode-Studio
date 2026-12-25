@@ -8,7 +8,7 @@ import { announce } from '../services/announcer';
 import { windowRange } from '../services/csvGrid';
 import { copyViewerText } from '../services/viewerClipboard';
 import { childPath } from '../services/jsonTree';
-import { STREAM_PAGE, findChild, isContainer, parseJumpPath, sizeLabel, streamErrorKey, streamRows, type Loaded, type StreamNode, type StreamRow } from '../services/jsonStream';
+import { STREAM_PAGE, findChild, isContainer, parseJumpPath, searchStream, sizeLabel, streamErrorKey, streamRows, type JumpStep, type Loaded, type SearchHit, type StreamNode, type StreamRow } from '../services/jsonStream';
 import type { JsonChildrenResult, JsonKind } from '../types';
 
 // Büyük JSON akışlı görüntüleyici (SALT OKUNUR): dosya ana süreçte parça parça dizinlenir (json:open/children); burada yalnız açılan düğümlerin çocukları istenir.
@@ -91,10 +91,14 @@ export const JsonStreamView: React.FC<{ file: string; name: string; onClose: () 
   const [gmsg, setGmsg] = useState('');
   const [want, setWant] = useState<string | null>(null);
   const jump = async () => {
-    const cur = idxRef.current;
     const steps = parseJumpPath(gq);
-    if (!cur || !api?.jsonChildren || steps === 'empty') return;
+    if (steps === 'empty') return;
     if (steps === 'unsupported') { setGmsg(t('vxJsGotoBad')); return; }
+    await jumpSteps(steps, gq.trim());
+  };
+  const jumpSteps = async (steps: JumpStep[], label: string) => {
+    const cur = idxRef.current;
+    if (!cur || !api?.jsonChildren) return;
     setGmsg(''); setBusy('$');
     let node: StreamNode = cur.root, path = '$', items: Loaded | undefined = kids.get('$');
     const opened: string[] = ['$'];
@@ -118,12 +122,42 @@ export const JsonStreamView: React.FC<{ file: string; name: string; onClose: () 
       opened.push(path);
     }
     setBusy('');
-    if (!ok) { setGmsg(t('vxJsGotoMiss').replace('{p}', gq.trim())); return; }
+    if (!ok) { setGmsg(t('vxJsGotoMiss').replace('{p}', label)); return; }
     setKids((m) => { const n = new Map(m); fresh.forEach((v, k) => n.set(k, v)); return n; });
     setExpanded((s) => { const n = new Set(s); opened.slice(0, -1).forEach((p) => n.add(p)); return n; });
     setFocus(path);
     setWant(path);
   };
+
+  // Anahtar/değer araması: dosya sayfa sayfa gezilir (sınırlı), eşleşmeler listelenir, "sonraki/önceki" ile yola gidilir
+  const [fq, setFq] = useState('');
+  const [hits, setHits] = useState<SearchHit[]>([]);
+  const [hitI, setHitI] = useState(0);
+  const [fmsg, setFmsg] = useState('');
+  const [finding, setFinding] = useState(false);
+  const cancelFind = useRef(0);
+  const find = async () => {
+    const cur = idxRef.current;
+    if (!cur || !api?.jsonChildren || !fq.trim() || finding) return;
+    const mine = ++cancelFind.current;
+    setFinding(true); setFmsg(t('vxJsFindBusy')); setHits([]); setHitI(0);
+    const r = await searchStream(cur.root, fq,
+      async (n, skip) => { const x = await api.jsonChildren(file, { start: n.start, end: n.end, sig: cur.sig, skip, limit: STREAM_PAGE }).catch(() => null); return x && x.ok ? { children: x.children, hasMore: x.hasMore } : null; },
+      () => cancelFind.current !== mine);
+    if (cancelFind.current !== mine) return;
+    setFinding(false);
+    if (r.failed) { setFmsg(t('vxJsErrChanged')); return; }
+    setHits(r.hits);
+    setFmsg(r.hits.length ? (r.truncated ? t('vxJsFindPart') : '') : t('vxJsFindNone').replace('{n}', String(r.scanned)));
+    if (r.hits.length) void jumpSteps(r.hits[0].steps, fq.trim());
+  };
+  const stepHit = (d: number) => {
+    if (!hits.length) return;
+    const n = (hitI + d + hits.length) % hits.length;
+    setHitI(n);
+    void jumpSteps(hits[n].steps, fq.trim());
+  };
+  useEffect(() => () => { cancelFind.current++; }, []);
 
   const copyPath = async (path: string) => {
     const m = window.electronAPI?.viewer?.copyPath;
@@ -185,6 +219,13 @@ export const JsonStreamView: React.FC<{ file: string; name: string; onClose: () 
       <div className="flex flex-wrap items-center gap-2 px-2 py-1.5 border-b border-nv-border">
         <button className="icon-btn" onClick={() => setExpanded(new Set(['$']))} title={t('vwCollapseAll')} aria-label={t('vwCollapseAll')}><ListChevronsDownUp size={14} /></button>
         <input value={gq} onChange={(e) => { setGq(e.target.value); setGmsg(''); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void jump(); } }} placeholder={t('vxJsGoto')} aria-label={t('vxJsGoto')} spellCheck={false} dir="ltr" data-json-goto className="h-7 w-52 px-2 rounded bg-nv-input border border-zinc-700 focus:border-indigo-500 text-[12px] font-mono text-zinc-100 outline-none" />
+        <input value={fq} onChange={(e) => { setFq(e.target.value); setHits([]); setFmsg(''); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (hits.length) stepHit(e.shiftKey ? -1 : 1); else void find(); } }} placeholder={t('vxJsFind')} aria-label={t('vxJsFind')} spellCheck={false} data-json-find className="h-7 w-44 px-2 rounded bg-nv-input border border-zinc-700 focus:border-indigo-500 text-[12px] text-zinc-100 outline-none" />
+        {hits.length > 0 && <>
+          <button className="icon-btn" onClick={() => stepHit(-1)} title={t('vxJsFindPrev')} aria-label={t('vxJsFindPrev')}>↑</button>
+          <button className="icon-btn" onClick={() => stepHit(1)} title={t('vxJsFindNext')} aria-label={t('vxJsFindNext')}>↓</button>
+          <span role="status" className="text-[11px] text-zinc-400">{t('vxJsFindRes').replace('{a}', String(hitI + 1)).replace('{b}', String(hits.length))}</span>
+        </>}
+        {fmsg && <span role="status" className="text-[11px] text-amber-300">{fmsg}</span>}
         {gmsg && <span role="status" className="text-[11px] text-rose-300">{gmsg}</span>}
         <span className="text-[11px] text-zinc-500" dir="ltr">{t('vxJsInfo').replace('{s}', sizeLabel(idx.size)).replace('{n}', String(idx.root.count))}</span>
         <span className="ms-auto text-[11px] text-zinc-500">{t('vwReadOnly')}{view.truncated ? ` · ${t('vwJsonTruncated')}` : ''}</span>

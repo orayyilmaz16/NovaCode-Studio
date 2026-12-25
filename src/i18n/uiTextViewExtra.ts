@@ -155,6 +155,54 @@ export const VIEWEXTRA_TEXT = {
   pqErrCodec: {
     tr: "Satırlar okunamadı (sıkıştırma türü desteklenmiyor olabilir); şema yine de gösterilir.", en: "Rows could not be read (the compression codec may be unsupported); the schema is still shown.", de: "Zeilen konnten nicht gelesen werden (Kompression evtl. nicht unterstützt); das Schema wird trotzdem gezeigt.", ru: "Не удалось прочитать строки (возможно, кодек сжатия не поддерживается); схема показана.", ar: "تعذّرت قراءة الصفوف (قد لا يُدعم نوع الضغط)؛ يظل المخطط معروضًا.", es: "No se pudieron leer las filas (puede que la compresión no sea compatible); el esquema se muestra igualmente.", fr: "Lignes illisibles (compression peut-être non prise en charge) ; le schéma reste affiché.", az: "Sətirlər oxunmadı (sıxma növü dəstəklənməyə bilər); sxem yenə də göstərilir.",
   },
+  vxJsFind: {
+    tr: "Anahtar/değer ara", en: "Search keys/values", de: "Schlüssel/Werte suchen", ru: "Поиск по ключам/значениям", ar: "بحث في المفاتيح/القيم", es: "Buscar claves/valores", fr: "Rechercher clés/valeurs", az: "Açar/dəyər axtar",
+  },
+  vxJsFindRes: {
+    tr: "{a}/{b} eşleşme", en: "{a}/{b} matches", de: "{a}/{b} Treffer", ru: "{a}/{b} совпадений", ar: "{a}/{b} تطابق", es: "{a}/{b} coincidencias", fr: "{a}/{b} résultats", az: "{a}/{b} uyğunluq",
+  },
+  vxJsFindNone: {
+    tr: "Eşleşme yok ({n} öğe tarandı).", en: "No match ({n} items scanned).", de: "Kein Treffer ({n} Elemente durchsucht).", ru: "Нет совпадений (просмотрено: {n}).", ar: "لا تطابق (تم فحص {n} عنصر).", es: "Sin coincidencias ({n} elementos revisados).", fr: "Aucun résultat ({n} éléments parcourus).", az: "Uyğunluq yoxdur ({n} element yoxlandı).",
+  },
+  vxJsFindPart: {
+    tr: "Arama sınırına ulaşıldı; sonuçlar eksik olabilir.", en: "Search limit reached; results may be incomplete.", de: "Suchlimit erreicht; Ergebnisse evtl. unvollständig.", ru: "Достигнут предел поиска; результаты могут быть неполными.", ar: "تم بلوغ حد البحث؛ قد تكون النتائج ناقصة.", es: "Límite de búsqueda alcanzado; los resultados pueden ser incompletos.", fr: "Limite de recherche atteinte ; résultats possiblement incomplets.", az: "Axtarış həddinə çatıldı; nəticələr natamam ola bilər.",
+  },
+  vxJsFindBusy: {
+    tr: "Aranıyor…", en: "Searching…", de: "Suche läuft…", ru: "Поиск…", ar: "جارٍ البحث…", es: "Buscando…", fr: "Recherche…", az: "Axtarılır…",
+  },
+  vxJsFindPrev: {
+    tr: "Önceki eşleşme", en: "Previous match", de: "Vorheriger Treffer", ru: "Предыдущее совпадение", ar: "التطابق السابق", es: "Coincidencia anterior", fr: "Résultat précédent", az: "Əvvəlki uyğunluq",
+  },
+  vxJsFindNext: {
+    tr: "Sonraki eşleşme", en: "Next match", de: "Nächster Treffer", ru: "Следующее совпадение", ar: "التطابق التالي", es: "Siguiente coincidencia", fr: "Résultat suivant", az: "Növbəti uyğunluq",
+  },
+  castLoading: {
+    tr: "Kayıt açılıyor…", en: "Opening recording…", de: "Aufnahme wird geöffnet…", ru: "Открытие записи…", ar: "جارٍ فتح التسجيل…", es: "Abriendo grabación…", fr: "Ouverture de l’enregistrement…", az: "Qeyd açılır…",
+  },
+  castErrRead: {
+    tr: "Kayıt dosyası okunamadı ya da çok büyük (en çok 6 MB).", en: "The recording could not be read or is too large (6 MB max).", de: "Die Aufnahme konnte nicht gelesen werden oder ist zu groß (max. 6 MB).", ru: "Не удалось прочитать запись или она слишком большая (макс. 6 МБ).", ar: "تعذّرت قراءة التسجيل أو أنه كبير جدًا (6 م.ب كحد أقصى).", es: "No se pudo leer la grabación o es demasiado grande (máx. 6 MB).", fr: "Impossible de lire l’enregistrement ou il est trop volumineux (6 Mo max).", az: "Qeyd oxuna bilmədi və ya çox böyükdür (ən çox 6 MB).",
+  },
+  castErrFormat: {
+    tr: "Bu dosya geçerli bir asciicast v2 kaydı değil ya da çıktı içermiyor.", en: "This is not a valid asciicast v2 recording or it has no output.", de: "Das ist keine gültige asciicast-v2-Aufnahme oder sie enthält keine Ausgabe.", ru: "Это не допустимая запись asciicast v2 или в ней нет вывода.", ar: "هذا ليس تسجيل asciicast v2 صالحًا أو لا يحتوي على مخرجات.", es: "No es una grabación asciicast v2 válida o no tiene salida.", fr: "Ce n’est pas un enregistrement asciicast v2 valide ou il n’a aucune sortie.", az: "Bu, etibarlı asciicast v2 qeydi deyil və ya çıxış yoxdur.",
+  },
+  castPlay: {
+    tr: "Oynat", en: "Play", de: "Abspielen", ru: "Воспроизвести", ar: "تشغيل", es: "Reproducir", fr: "Lire", az: "Oynat",
+  },
+  castPause: {
+    tr: "Duraklat", en: "Pause", de: "Pause", ru: "Пауза", ar: "إيقاف مؤقت", es: "Pausa", fr: "Pause", az: "Fasilə",
+  },
+  castRestart: {
+    tr: "Başa sar", en: "Restart", de: "Von vorn", ru: "Сначала", ar: "من البداية", es: "Reiniciar", fr: "Recommencer", az: "Başa sar",
+  },
+  castSeek: {
+    tr: "Kayıtta konum", en: "Position in recording", de: "Position in der Aufnahme", ru: "Позиция в записи", ar: "الموضع في التسجيل", es: "Posición en la grabación", fr: "Position dans l’enregistrement", az: "Qeyddə mövqe",
+  },
+  castSpeed: {
+    tr: "Hız", en: "Speed", de: "Tempo", ru: "Скорость", ar: "السرعة", es: "Velocidad", fr: "Vitesse", az: "Sürət",
+  },
+  castSkipped: {
+    tr: "{n} bozuk satır atlandı", en: "{n} bad line(s) skipped", de: "{n} fehlerhafte Zeile(n) übersprungen", ru: "Пропущено некорректных строк: {n}", ar: "تم تخطي {n} سطر تالف", es: "{n} línea(s) dañada(s) omitida(s)", fr: "{n} ligne(s) invalide(s) ignorée(s)", az: "{n} pozuq sətir keçildi",
+  },
 } satisfies Record<string, Dict>;
 
 export type VxTextKey = keyof typeof VIEWEXTRA_TEXT;

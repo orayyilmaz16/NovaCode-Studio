@@ -36,3 +36,6 @@ Güvenmediğin bir klasör **kısıtlı** açılır: dil sunucuları ve hata ay�
 ---
 🌐 [English](Terminal-and-Run)
 <!-- vault:lang:end -->
+
+## Terminal kayıtlarını oynat
+Bir `.cast` kaydını (asciicast v2) editörde aç; uygulama içinde oynar: oynat/duraklat, başa sar, sarma çubuğu, 1x/2x/4x hız. Uzun boşluklar kısaltılır. Salt okunur; hiçbir şey cihazdan çıkmaz.

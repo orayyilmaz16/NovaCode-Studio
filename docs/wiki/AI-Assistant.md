@@ -115,3 +115,6 @@ The chip above the chat box shows the active file that will go to the AI and its
 
 ## Context meter
 Above the chat box, "Context: 3.2k / 32k" shows the last prompt's tokens against the model's reported maximum context (local Ollama). It turns amber above 80%. The effective window can be smaller; nothing is trimmed automatically.
+
+## Trim long chats automatically
+Settings → AI → **Trim long chats automatically (context budget)**. Off by default. When on, the oldest messages are left out of what is sent to the model once your chosen token budget is exceeded; the chat itself is kept.

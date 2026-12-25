@@ -138,3 +138,6 @@ From the command palette run **Create Dev Container configuration** (or **… (w
 
 ## Rename across the project (with preview)
 Command palette → **Rename symbol across project (with preview)** (Python, Rust, Go, C/C++, C#, PHP, Ruby, Lua, YAML via the language server): type the new name, review every file's before/after lines, tick the files and apply. Files with unsaved changes are skipped. TypeScript/JavaScript use the editor's own F2 rename.
+
+## Search inside huge JSON
+In the large-JSON tree view, type in **Search keys/values**: matches are found across the whole file (up to 50) and you can step through them with Enter / Shift+Enter or the arrows.

@@ -181,6 +181,8 @@
     { "id": "aiContextPreview", "category": "ai", "group": "grpAiPersona", "type": "toggle", "default": true, "desc": true },
     { "id": "aiAskThinking", "category": "ai", "group": "aiModeAsk", "type": "select", "default": "balanced", "desc": true,
       "options": [{ "value": "fast", "labelKey": "optThinkFast" }, { "value": "balanced", "labelKey": "optThinkBalanced" }, { "value": "deep", "labelKey": "optThinkDeep" }] },
+    { "id": "aiCtxBudget", "category": "ai", "group": "aiModeAsk", "type": "select", "default": 0, "desc": true,
+      "options": [{ "value": 0, "labelKey": "optCtxOff" }, { "value": 4096, "label": "4096" }, { "value": 8192, "label": "8192" }, { "value": 16384, "label": "16384" }, { "value": 32768, "label": "32768" }] },
     { "id": "aiMaxTokens", "category": "ai", "group": "aiModeAsk", "type": "slider", "default": 4096, "min": 1024, "max": 16000, "step": 512 },
     { "id": "aiIncludeContext", "category": "ai", "group": "aiModeAsk", "type": "toggle", "default": true, "desc": true },
     { "id": "aiAskInstructions", "category": "ai", "group": "aiModeAsk", "type": "text", "default": "", "maxLength": 600, "desc": true },

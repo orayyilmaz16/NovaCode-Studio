@@ -115,3 +115,6 @@ Sohbet kutusunun üstündeki çip, yapay zekâya gidecek etkin dosyayı ve boyut
 
 ## Bağlam göstergesi
 Sohbet kutusunun üstündeki "Bağlam: 3,2k / 32k" son istemin token sayısını modelin bildirdiği en büyük bağlamla karşılaştırır (yerel Ollama). %80'i geçince sarıya döner. Etkin pencere daha küçük olabilir; hiçbir şey otomatik kırpılmaz.
+
+## Uzun sohbeti otomatik kısalt
+Ayarlar → Yapay zekâ → **Uzun sohbeti otomatik kısalt (bağlam bütçesi)**. Varsayılan kapalı. Açıksa seçtiğin token bütçesi aşılınca en eski iletiler modele gönderilmez; sohbetin kendisi korunur.

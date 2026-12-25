@@ -171,7 +171,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1046 |
+| `src/components/AIAssistant.tsx` | 1049 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
@@ -189,6 +189,7 @@
 | `src/components/ApprovalLines.tsx` | 50 |
 | `src/components/BranchPicker.tsx` | 204 |
 | `src/components/BreadcrumbBar.tsx` | 65 |
+| `src/components/CastView.tsx` | 94 |
 | `src/components/ChatAppearance.tsx` | 62 |
 | `src/components/ChatFind.tsx` | 110 |
 | `src/components/ChatSessions.tsx` | 350 |
@@ -213,7 +214,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1010 |
+| `src/components/EditorArea.tsx` | 1013 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
@@ -240,7 +241,7 @@
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/ImageCompare.tsx` | 130 |
 | `src/components/ImageView.tsx` | 160 |
-| `src/components/JsonStreamView.tsx` | 220 |
+| `src/components/JsonStreamView.tsx` | 261 |
 | `src/components/JsonTreeView.tsx` | 128 |
 | `src/components/KeybindingsEditor.tsx` | 159 |
 | `src/components/LandingPage.tsx` | 211 |
@@ -347,6 +348,7 @@
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/breadcrumbPath.ts` | 37 |
 | `src/services/bulkRename.ts` | 46 |
+| `src/services/castPlayer.ts` | 46 |
 | `src/services/changedFilter.ts` | 30 |
 | `src/services/changedNav.ts` | 88 |
 | `src/services/chatPrefs.ts` | 59 |
@@ -365,7 +367,7 @@
 | `src/services/conflictModel.ts` | 45 |
 | `src/services/connectorCatalog.ts` | 72 |
 | `src/services/connectorConfig.ts` | 72 |
-| `src/services/contextMeter.ts` | 21 |
+| `src/services/contextMeter.ts` | 40 |
 | `src/services/csvExport.ts` | 29 |
 | `src/services/csvGrid.ts` | 96 |
 | `src/services/cursorStore.ts` | 15 |
@@ -422,7 +424,7 @@
 | `src/services/imageInfo.ts` | 27 |
 | `src/services/indentTools.ts` | 13 |
 | `src/services/indentUndo.ts` | 33 |
-| `src/services/jsonStream.ts` | 92 |
+| `src/services/jsonStream.ts` | 140 |
 | `src/services/jsonTree.ts` | 79 |
 | `src/services/keybindings.ts` | 315 |
 | `src/services/lang.ts` | 26 |
@@ -555,7 +557,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 834 |
+| `src/i18n/uiTextAi.ts` | 846 |
 | `src/i18n/uiTextAiChat.ts` | 203 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -596,7 +598,7 @@
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 123 |
 | `src/i18n/uiTextTheme.ts` | 1484 |
-| `src/i18n/uiTextViewExtra.ts` | 162 |
+| `src/i18n/uiTextViewExtra.ts` | 210 |
 | `src/i18n/uiTextViewTools.ts` | 158 |
 | `src/i18n/uiTextViewers.ts` | 191 |
 | `src/i18n/uiTextWorkflow.ts` | 42 |
@@ -708,6 +710,7 @@
 | `scripts/tests/breadcrumb-menu.test.cjs` | 37 |
 | `scripts/tests/bulk-rename.test.cjs` | 42 |
 | `scripts/tests/canvas.test.cjs` | 104 |
+| `scripts/tests/cast-player.test.cjs` | 42 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/chat-find.test.cjs` | 55 |
 | `scripts/tests/chat-session-search.test.cjs` | 52 |
@@ -723,7 +726,7 @@
 | `scripts/tests/composer-picker.test.cjs` | 38 |
 | `scripts/tests/confirm-dialog.test.cjs` | 70 |
 | `scripts/tests/connectors.test.cjs` | 89 |
-| `scripts/tests/context-meter.test.cjs` | 39 |
+| `scripts/tests/context-meter.test.cjs` | 51 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |
 | `scripts/tests/data-flow-summary.test.cjs` | 26 |
@@ -796,6 +799,7 @@
 | `scripts/tests/ipc-input-report.test.cjs` | 39 |
 | `scripts/tests/json-index.test.cjs` | 271 |
 | `scripts/tests/json-stream-goto.test.cjs` | 28 |
+| `scripts/tests/json-stream-search.test.cjs` | 47 |
 | `scripts/tests/kasa-bekci.test.cjs` | 78 |
 | `scripts/tests/keybinding-presets.test.cjs` | 34 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
@@ -984,10 +988,10 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1745 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1749 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-149 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+150 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -1117,6 +1121,7 @@
 | Yapay Zekâ | `aiSmartInsight` | Akıllı başlık ve devam önerileri | toggle | `true` |  |
 | Yapay Zekâ | `aiContextPreview` | Gönderilecek bağlamı göster | toggle | `true` |  |
 | Yapay Zekâ | `aiAskThinking` | Sohbet: düşünme seviyesi | select | `"balanced"` | fast, balanced, deep |
+| Yapay Zekâ | `aiCtxBudget` | Uzun sohbeti otomatik kısalt (bağlam bütçesi) | select | `0` | 0, 4096, 8192, 16384, 32768 |
 | Yapay Zekâ | `aiMaxTokens` | En çok yanıt uzunluğu (token) | slider | `4096` | 1024–16000 |
 | Yapay Zekâ | `aiIncludeContext` | Açık dosyayı bağlam olarak gönder | toggle | `true` |  |
 | Yapay Zekâ | `aiAskInstructions` | Sohbet: özel yönerge | text | `""` | ≤600 karakter |
@@ -1240,6 +1245,7 @@
 | [[ai-agent-ozellestirme]] | `docs/brain/details/ai-agent-ozellestirme.md` | Özelleştirmeler penceresi, konum sekmesi, ortam menüsü ve sadeleştirme ayrıntıları |
 | [[ai-agent-window]] | `docs/brain/details/ai-agent-window.md` | Ayrı Ajanlar penceresi (Agent Window): düzen, sağ panel sekmeleri, konum, ortam menüsü, özelleştirmeler ve canlı eklenti bağlantıları |
 | [[ai-ayar-onizleme-uc]] | `docs/brain/details/ai-ayar-onizleme-uc.md` | AI/ayar/önizleme üçüncü tur: oturumlar arası arama, komut yöneticisi, çalışma alanı ayarı, Ollama yöneticisi, satır satır kabul, tema yuvaları, onay penceresi, dipnot ve tablo sıralama |
+| [[ai-baglam-kisaltma]] | `docs/brain/details/ai-baglam-kisaltma.md` | İsteğe bağlı otomatik bağlam kısaltma (aiCtxBudget) ayrıntıları |
 | [[ai-chat]] | `docs/brain/details/ai-chat.md` | Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları |
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |
 | [[ai-dikte-komutlar-baglam]] | `docs/brain/details/ai-dikte-komutlar-baglam.md` | Yapay zekâ yan özellikleri: dikte, özel komutlar, sohbet bağlamı şeffaflığı ve gizli dosya koruması |
