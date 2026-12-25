@@ -58,7 +58,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [ ] **G35 · Toplu yeniden düzenleme tarifleri (M):** "tüm `var` → `const`", "callback → async/await" gibi tarifler: ajan değişiklik setini üretir, dosya dosya önizleme (G12) ile uygulanır. Dönüşüm tarifleri yerelde `.nova/recipes/`. *Risk orta (geniş etki: önizleme zorunlu).*
 - [ ] **G36 · Belgelendirme üretici (S):** fonksiyon/sınıf için JSDoc/docstring önerisi (yalnız eksikse), toplu "belgesiz dışa aktarımlar" listesi. *Risk düşük.*
 - [ ] **G37 · Kod inceleme modu (M):** açık değişiklikler (çalışma ağacı ya da dal farkı) için model satır yorumları üretir (hata, stil, güvenlik); "yorumu düzeltmeye çevir" ajan görevi. PR panelinde de aynı motor. *Risk düşük.*
-- [ ] **G38 · Hata açıklayıcı (S):** Sorunlar panelindeki hata ve terminaldeki yığın izi üzerinde "bunu açıkla / düzelt" eylemi; ilgili satır bağlama kendiliğinden eklenir (önizlemeyle). *Risk düşük.*
+- [x] **G38 · Hata açıklayıcı (S):** Sorunlar panelindeki hata ve terminaldeki yığın izi üzerinde "bunu açıkla / düzelt" eylemi; ilgili satır bağlama kendiliğinden eklenir (önizlemeyle). *Risk düşük.*
 - [ ] **G39 · Yerel model sağlığı ve kurulum sihirbazı (M):** Ollama kurulu/çalışıyor mu, önerilen model, indirme ilerlemesi, bellek yeterli mi (yaklaşık), tek tıkla `ollama pull`. Dışa gidiş: yalnız kullanıcının Ollama'sı; ağdan model indirme Ollama'nın işidir (belgede yazar). *Risk düşük.*
 
 ## 6. Sohbet deneyimi

@@ -134,3 +134,6 @@ Settings → AI → **Trim long chats automatically (context budget)**. Off by d
 
 ## @ context mentions
 Type `@` in the chat box: **@diff** (working-tree changes, secret files excluded), **@errors** (Problems panel), **@selection** (selected code) and **@folder/** (its file names). Content is gathered locally, secrets are masked, and it only goes to your local model.
+
+## Explain or fix from the Problems panel
+Hover an error or warning in the Problems panel: **explain** (chat, no changes) or **fix** (agent). The error and the lines around it go to your local model; secret files are never read for this.

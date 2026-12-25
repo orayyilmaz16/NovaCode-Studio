@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-121110-sorun-ai-acikla-384e|feat · Sorunlar panelinde yapay zekâ]] → [[source-control]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]]
 - [[20261225-120437-baglam-anmalari-dee7|feat · @ bağlam anmaları]] → [[brain-maintenance]] · [[source-control]]
 - [[20261225-115457-ajan-akis-9dea|feat · Ajan akışı]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[testing]]
 - [[20261225-113951-ajan-guvenlik-katmani-21a4|feat · Ajan güvenliği]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[source-control]] · [[versioning]]

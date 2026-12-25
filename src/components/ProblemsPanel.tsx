@@ -2,6 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { XCircle, AlertTriangle, Info, CheckCircle2, ChevronDown } from 'lucide-react';
 import { useProblems, type Problem } from '../services/problems';
 import { FileTypeIcon } from './FileTypeIcon';
+import { Bot, Wand2 } from 'lucide-react';
+import { askAssistant } from '../services/aiBridge';
+import { buildProblemPrompt, excerptLines, isSecretLikePath } from '../services/problemAsk';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 
@@ -17,6 +20,13 @@ const dirOf = (p: string) => p.slice(0, Math.max(p.lastIndexOf('/'), p.lastIndex
 
 export const ProblemsPanel: React.FC<{ rootPath?: string }> = ({ rootPath }) => {
   const { items, errors, warnings } = useProblems();
+  // Hata + çevre satırlar yerel asistana bırakılır (gizli dosyadan satır alınmaz, sırlar maskelenir)
+  const ask = async (p: Problem, kind: 'explain' | 'fix') => {
+    let excerpt = '';
+    if (!isSecretLikePath(p.path)) { const txt = await window.electronAPI?.readFile(p.path, { maxBytes: 400000, optional: true }).catch(() => null); if (typeof txt === 'string') excerpt = excerptLines(txt, p.line); }
+    const relp = rootPath && p.path.replace(/\\/g, '/').toLowerCase().startsWith(rootPath.replace(/\\/g, '/').toLowerCase()) ? p.path.replace(/\\/g, '/').slice(rootPath.length).replace(/^\//, '') : p.path;
+    askAssistant(buildProblemPrompt(t(kind === 'fix' ? 'pnlProbFixPrompt' : 'pnlProbExplainPrompt'), p, relp, excerpt), kind === 'fix' ? 'agent' : 'ask');
+  };
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const groups = useMemo(() => {
     const m = new Map<string, Problem[]>();
@@ -66,10 +76,10 @@ export const ProblemsPanel: React.FC<{ rootPath?: string }> = ({ rootPath }) => 
             </button>
             {!isClosed &&
               list.map((p, i) => (
+                <div key={`${p.line}:${p.col}:${i}`} className="group flex items-start hover:bg-nv-hover">
                 <button
-                  key={`${p.line}:${p.col}:${i}`}
                   onClick={() => open(p)}
-                  className="w-full flex items-start gap-2 ps-8 pe-3 py-[3px] text-start hover:bg-nv-hover text-zinc-300"
+                  className="min-w-0 flex-1 flex items-start gap-2 ps-8 pe-2 py-[3px] text-start text-zinc-300"
                 >
                   <span className="pt-[2px]">{ICON[p.severity]}</span>
                   <span className="min-w-0 flex-1 wrap-break-word">
@@ -78,6 +88,13 @@ export const ProblemsPanel: React.FC<{ rootPath?: string }> = ({ rootPath }) => 
                   </span>
                   <span className="shrink-0 text-zinc-500 font-mono text-[11px] pt-px">[{p.line}, {p.col}]</span>
                 </button>
+                {(p.severity === 'error' || p.severity === 'warning') && (
+                  <span className="shrink-0 flex items-center gap-0.5 pe-2 pt-[2px] opacity-0 group-hover:opacity-100 focus-within:opacity-100">
+                    <button type="button" data-problem-explain title={t('pnlProbExplain')} aria-label={t('pnlProbExplain')} className="icon-btn" onClick={() => void ask(p, 'explain')}><Bot size={12} /></button>
+                    <button type="button" data-problem-fix title={t('pnlProbFix')} aria-label={t('pnlProbFix')} className="icon-btn" onClick={() => void ask(p, 'fix')}><Wand2 size={12} /></button>
+                  </span>
+                )}
+                </div>
               ))}
           </div>
         );

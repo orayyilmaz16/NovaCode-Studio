@@ -134,3 +134,6 @@ Ayarlar → Yapay zekâ → **Uzun sohbeti otomatik kısalt (bağlam bütçesi)*
 
 ## @ bağlam anmaları
 Sohbet kutusuna `@` yaz: **@diff** (çalışma ağacı değişiklikleri, gizli dosyalar hariç), **@errors** (Sorunlar paneli), **@selection** (seçili kod) ve **@klasör/** (dosya adları). İçerik yerelde toplanır, sırlar maskelenir ve yalnız yerel modeline gider.
+
+## Sorunlar panelinden açıkla / düzelt
+Sorunlar panelinde bir hata ya da uyarının üstüne gel: **açıkla** (sohbet, değişiklik yok) veya **düzelt** (ajan). Hata ve çevresindeki satırlar yerel modeline gider; gizli dosyalar bunun için okunmaz.
