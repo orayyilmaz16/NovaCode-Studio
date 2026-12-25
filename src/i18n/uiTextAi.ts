@@ -839,6 +839,63 @@ export const AI_TEXT = {
   aiCtxTrimmed: {
     tr: "Bağlam bütçesi için {n} eski ileti bu istekte modele gönderilmedi.", en: "{n} older message(s) were not sent to the model in this request (context budget).", de: "{n} ältere Nachricht(en) wurden bei dieser Anfrage nicht ans Modell gesendet (Kontextbudget).", ru: "Старых сообщений не отправлено модели в этом запросе (бюджет контекста): {n}.", ar: "لم تُرسل {n} رسالة قديمة إلى النموذج في هذا الطلب (ميزانية السياق).", es: "{n} mensaje(s) antiguo(s) no se enviaron al modelo en esta solicitud (presupuesto de contexto).", fr: "{n} ancien(s) message(s) non envoyé(s) au modèle pour cette requête (budget de contexte).", az: "Kontekst büdcəsi üçün {n} köhnə mesaj bu sorğuda modelə göndərilmədi.",
   },
+  aiRisk_write: {
+    tr: "Risk: dosya değiştirebilir", en: "Risk: may modify files", de: "Risiko: kann Dateien ändern", ru: "Риск: может изменять файлы", ar: "الخطورة: قد يعدّل الملفات", es: "Riesgo: puede modificar archivos", fr: "Risque : peut modifier des fichiers", az: "Risk: faylları dəyişə bilər",
+  },
+  aiRisk_network: {
+    tr: "Risk: ağa bağlanır / paket indirir", en: "Risk: uses the network / downloads packages", de: "Risiko: nutzt das Netzwerk / lädt Pakete", ru: "Риск: использует сеть / скачивает пакеты", ar: "الخطورة: يستخدم الشبكة / ينزّل حزمًا", es: "Riesgo: usa la red / descarga paquetes", fr: "Risque : utilise le réseau / télécharge des paquets", az: "Risk: şəbəkədən istifadə edir / paket yükləyir",
+  },
+  aiRisk_destructive: {
+    tr: "Risk: YIKICI, geri alınamayabilir", en: "Risk: DESTRUCTIVE, may be irreversible", de: "Risiko: ZERSTÖREND, evtl. unumkehrbar", ru: "Риск: РАЗРУШИТЕЛЬНО, возможно необратимо", ar: "الخطورة: مدمّر وقد لا يمكن التراجع عنه", es: "Riesgo: DESTRUCTIVO, puede ser irreversible", fr: "Risque : DESTRUCTIF, peut être irréversible", az: "Risk: ZƏRƏRLİ, geri qaytarıla bilməyə bilər",
+  },
+  aiRisk_privileged: {
+    tr: "Risk: yönetici/yetki gerektirir", en: "Risk: needs elevated privileges", de: "Risiko: erfordert erhöhte Rechte", ru: "Риск: требует повышенных прав", ar: "الخطورة: يتطلب صلاحيات مرتفعة", es: "Riesgo: requiere privilegios elevados", fr: "Risque : nécessite des privilèges élevés", az: "Risk: yüksək səlahiyyət tələb edir",
+  },
+  aiRisk_secret: {
+    tr: "Uyarı: gizli bilgi izi var (anahtar/belirteç/parola)", en: "Warning: contains a secret trace (key/token/password)", de: "Warnung: enthält Geheimnis-Spur (Schlüssel/Token/Passwort)", ru: "Предупреждение: есть следы секрета (ключ/токен/пароль)", ar: "تحذير: يحتوي أثر سر (مفتاح/رمز/كلمة مرور)", es: "Aviso: contiene rastro de secreto (clave/token/contraseña)", fr: "Avertissement : contient une trace de secret (clé/jeton/mot de passe)", az: "Xəbərdarlıq: gizli məlumat izi var (açar/token/parol)",
+  },
+  optProfFull: {
+    tr: "Tam (varsayılan)", en: "Full (default)", de: "Voll (Standard)", ru: "Полный (по умолчанию)", ar: "كامل (افتراضي)", es: "Completo (predeterminado)", fr: "Complet (par défaut)", az: "Tam (standart)",
+  },
+  optProfReadonly: {
+    tr: "Danış: salt okunur", en: "Consult: read-only", de: "Beraten: schreibgeschützt", ru: "Консультация: только чтение", ar: "استشارة: للقراءة فقط", es: "Consulta: solo lectura", fr: "Consulter : lecture seule", az: "Məsləhət: yalnız oxu",
+  },
+  optProfFolder: {
+    tr: "Yalnız bir klasöre yaz", en: "Write to one folder only", de: "Nur in einen Ordner schreiben", ru: "Писать только в одну папку", ar: "الكتابة في مجلد واحد فقط", es: "Escribir solo en una carpeta", fr: "Écrire dans un seul dossier", az: "Yalnız bir qovluğa yaz",
+  },
+  optProfTests: {
+    tr: "Yalnız testler", en: "Tests only", de: "Nur Tests", ru: "Только тесты", ar: "الاختبارات فقط", es: "Solo pruebas", fr: "Tests uniquement", az: "Yalnız testlər",
+  },
+  set_aiAgentProfile: {
+    tr: "Ajan kısıtlama profili", en: "Agent restriction profile", de: "Agent-Einschränkungsprofil", ru: "Профиль ограничений агента", ar: "ملف تقييد الوكيل", es: "Perfil de restricción del agente", fr: "Profil de restriction de l’agent", az: "Agent məhdudiyyət profili",
+  },
+  setDesc_aiAgentProfile: {
+    tr: "Otonomi ayarının üstünde ek bir kafes: salt okunur (yalnız okur ve önerir), tek klasöre yazma ya da yalnız test dosyaları ve test komutları.", en: "An extra cage on top of the autonomy setting: read-only (reads and suggests only), write to one folder, or test files and test commands only.", de: "Ein zusätzlicher Käfig über der Autonomie-Einstellung: schreibgeschützt, nur ein Ordner oder nur Testdateien und Testbefehle.", ru: "Дополнительное ограничение поверх автономности: только чтение, запись в одну папку или только тесты и тестовые команды.", ar: "قيد إضافي فوق إعداد الاستقلالية: للقراءة فقط، أو الكتابة في مجلد واحد، أو ملفات الاختبار وأوامره فقط.", es: "Una jaula extra sobre la autonomía: solo lectura, escribir en una carpeta o solo archivos y comandos de prueba.", fr: "Une cage supplémentaire au-dessus de l’autonomie : lecture seule, un seul dossier ou fichiers/commandes de test uniquement.", az: "Avtonomiya ayarının üstündə əlavə məhdudiyyət: yalnız oxu, tək qovluğa yazma və ya yalnız test faylları və əmrləri.",
+  },
+  set_aiAgentProfileDir: {
+    tr: "Profil klasörü (klasör profili için)", en: "Profile folder (for the folder profile)", de: "Profilordner (für das Ordnerprofil)", ru: "Папка профиля (для профиля папки)", ar: "مجلد الملف (لملف المجلد)", es: "Carpeta del perfil (para el perfil de carpeta)", fr: "Dossier du profil (pour le profil dossier)", az: "Profil qovluğu (qovluq profili üçün)",
+  },
+  setDesc_aiAgentProfileDir: {
+    tr: "Proje köküne göre yol, örn. src/ozellik. Boşsa klasör profilinde hiçbir yere yazılamaz.", en: "Path relative to the project root, e.g. src/feature. If empty, the folder profile cannot write anywhere.", de: "Pfad relativ zum Projektstamm, z. B. src/feature. Leer: das Ordnerprofil kann nirgends schreiben.", ru: "Путь относительно корня проекта, например src/feature. Если пусто, профиль папки нигде не может писать.", ar: "مسار نسبي لجذر المشروع مثل src/feature. إن كان فارغًا فلا يمكن الكتابة في أي مكان.", es: "Ruta relativa a la raíz del proyecto, p. ej. src/feature. Vacío: el perfil de carpeta no puede escribir en ningún sitio.", fr: "Chemin relatif à la racine du projet, p. ex. src/feature. Vide : le profil dossier ne peut écrire nulle part.", az: "Layihə kökünə nisbətən yol, məs. src/feature. Boşdursa qovluq profili heç yerə yaza bilməz.",
+  },
+  set_aiAgentMaxRepeat: {
+    tr: "Aynı hata tekrar sınırı", en: "Repeated-failure limit", de: "Limit für wiederholte Fehler", ru: "Предел повторных ошибок", ar: "حد تكرار الفشل", es: "Límite de fallos repetidos", fr: "Limite d’échecs répétés", az: "Təkrarlanan xəta həddi",
+  },
+  setDesc_aiAgentMaxRepeat: {
+    tr: "Ajan aynı işlemi aynı girdiyle bu kadar kez başarısızlıkla denerse durur ve sana sorar.", en: "If the agent fails the same action with the same input this many times, it stops and asks you.", de: "Scheitert der Agent so oft mit derselben Aktion und Eingabe, hält er an und fragt dich.", ru: "Если агент столько раз подряд терпит неудачу с тем же действием и входом, он останавливается и спрашивает вас.", ar: "إذا فشل الوكيل في الإجراء نفسه بالمدخلات نفسها هذا العدد من المرات فسيتوقف ويسألك.", es: "Si el agente falla la misma acción con la misma entrada tantas veces, se detiene y te pregunta.", fr: "Si l’agent échoue autant de fois à la même action avec la même entrée, il s’arrête et te demande.", az: "Agent eyni əməliyyatı eyni girişlə bu qədər uğursuz sınasa dayanıb səndən soruşur.",
+  },
+  alTitle: {
+    tr: "Ajan ne yaptı?", en: "What did the agent do?", de: "Was hat der Agent getan?", ru: "Что сделал агент?", ar: "ماذا فعل الوكيل؟", es: "¿Qué hizo el agente?", fr: "Qu’a fait l’agent ?", az: "Agent nə etdi?",
+  },
+  alEmpty: {
+    tr: "Bu çalıştırma için kayıt yok (günlük yalnız uygulama açıkken bellekte tutulur).", en: "No record for this run (the log is only kept in memory while the app is open).", de: "Kein Eintrag für diesen Lauf (das Protokoll liegt nur im Speicher, solange die App offen ist).", ru: "Для этого запуска нет записей (журнал хранится только в памяти, пока приложение открыто).", ar: "لا سجل لهذا التشغيل (يُحفظ السجل في الذاكرة فقط أثناء فتح التطبيق).", es: "Sin registro de esta ejecución (el registro solo se guarda en memoria mientras la app está abierta).", fr: "Aucun enregistrement pour cette exécution (le journal reste en mémoire tant que l’app est ouverte).", az: "Bu icra üçün qeyd yoxdur (jurnal yalnız tətbiq açıqkən yaddaşda saxlanır).",
+  },
+  alExport: {
+    tr: "Markdown olarak dışa aktar", en: "Export as Markdown", de: "Als Markdown exportieren", ru: "Экспорт в Markdown", ar: "تصدير بصيغة Markdown", es: "Exportar como Markdown", fr: "Exporter en Markdown", az: "Markdown kimi ixrac et",
+  },
+  alCols: {
+    tr: "Araç · Hedef · Risk · Süre", en: "Tool · Target · Risk · Time", de: "Tool · Ziel · Risiko · Zeit", ru: "Инструмент · Цель · Риск · Время", ar: "الأداة · الهدف · الخطورة · الزمن", es: "Herramienta · Destino · Riesgo · Tiempo", fr: "Outil · Cible · Risque · Durée", az: "Alət · Hədəf · Risk · Müddət",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

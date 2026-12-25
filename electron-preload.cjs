@@ -238,6 +238,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     run: (req) => ipcRenderer.invoke('ai:run', req),
     cancel: (runId) => ipcRenderer.invoke('ai:cancel', runId),
     approve: (runId, id, allow) => ipcRenderer.invoke('ai:approve', runId, id, allow), // allow: boolean ya da satır sıra numaraları dizisi
+    actionLog: (runId) => ipcRenderer.invoke('ai:actionLog', String(runId)),
     transcribe: (req) => ipcRenderer.invoke('ai:transcribe', req),
     whisperModels: () => ipcRenderer.invoke('ai:whisperModels'),
     commands: () => ipcRenderer.invoke('ai:commands'),

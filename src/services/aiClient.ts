@@ -31,6 +31,9 @@ export interface Approval {
   picked?: number;
   /** Oturum izniyle otomatik onaylandı. */
   auto?: boolean;
+  /** Komut/yazma risk etiketi (ana süreçte sınıflandırılır) ve nedenleri. */
+  risk?: string;
+  riskReasons?: string[];
 }
 
 export interface ChatMsg {
@@ -43,6 +46,8 @@ export interface ChatMsg {
   error?: string;
   usage?: { in: number; out: number };
   streaming?: boolean;
+  /** Ajan çalıştırma kimliği (eylem günlüğü için). */
+  runId?: string;
   /** `/plan` yanıtı: altında adım onayı gösterilir. */
   plan?: boolean;
   /** Yerel modelin önerdiği devam soruları (yalnız son yanıtta gösterilir). */

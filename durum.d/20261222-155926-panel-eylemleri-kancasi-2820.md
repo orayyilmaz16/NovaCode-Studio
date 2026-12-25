@@ -1,1 +1,0 @@
-- 22.12.2026: usePanelActions.ts (toggleAgent/AI, tam ekran, Zen, kenar çubuğu seçimi), App.tsx 2416 → 2369, app-size.test.cjs bütçesi. Açık: kalan panel bayrakları ve dosya işlemleri (app-panel-boyutlari-prepush). <!-- alan: performance -->

@@ -7,7 +7,8 @@ import {
   ArrowDown, Check, ShieldAlert, ChevronDown, ChevronRight, Lock, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
   Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap
 } from 'lucide-react';
-import { t, getUiLang } from '../i18n/uiText';
+import { t, getUiLang, type TextKey } from '../i18n/uiText';
+import { ActionLog } from './ActionLog';
 import { LocationPicker } from './LocationPicker';
 import { AgentHeroDiagram } from './AgentHeroDiagram';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
@@ -206,7 +207,7 @@ const AgentSummary: React.FC<{ tools: ToolCard[]; rootPath?: string | null; onOp
 
 // ---------- Ana bileşen ----------
 // Panel yalnız bu ayarlar değişince çizilir (P-13); değerler anlık görüntüdür, yalnız bu anahtarlar güvenilirdir.
-const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiCtxBudget', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
+const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentProfile', 'aiAgentProfileDir', 'aiAgentMaxRepeat', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiCtxBudget', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
 export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl, onOpenRepo, onConnectGithub }) => {
@@ -414,7 +415,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         // Oturum izni verilmiş yıkıcı olmayan MCP aracı: kullanıcıya sorulmadan onaylanır, kartta "otomatik" yazar ve izin geri alınabilir
         const auto = ev.tool === 'mcp' && !!ev.server && !!ev.mcpTool && !ev.destructive && sessionAllowHas(sessionId, ev.server, ev.mcpTool);
         if (auto && runRef.current) void api?.approve(runRef.current.runId, ev.id, true);
-        patchMsg(sessionId, msgId, (m) => ({ ...m, approvals: [...(m.approvals ?? []), { id: ev.id, tool: ev.tool, summary: ev.summary, preview: ev.preview, server: ev.server, mcpTool: ev.mcpTool, destructive: ev.destructive, ...(ev.tool === 'edit_lines' || ev.tool === 'replace_in_file' ? { ops: sanitizeOps(ev.ops), total: Number.isInteger(ev.total) ? ev.total : undefined } : {}), ...(auto ? { decided: 'allow' as const, auto: true } : {}) }] }));
+        patchMsg(sessionId, msgId, (m) => ({ ...m, approvals: [...(m.approvals ?? []), { id: ev.id, tool: ev.tool, summary: ev.summary, preview: ev.preview, server: ev.server, mcpTool: ev.mcpTool, destructive: ev.destructive, risk: typeof ev.risk === 'string' ? ev.risk.slice(0, 20) : undefined, riskReasons: Array.isArray(ev.riskReasons) ? ev.riskReasons.slice(0, 6).map((x) => String(x).slice(0, 40)) : undefined, ...(ev.tool === 'edit_lines' || ev.tool === 'replace_in_file' ? { ops: sanitizeOps(ev.ops), total: Number.isInteger(ev.total) ? ev.total : undefined } : {}), ...(auto ? { decided: 'allow' as const, auto: true } : {}) }] }));
       }
       else if (ev.type === 'error') {
         flushText();
@@ -648,9 +649,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     if (mode === 'agent' && !hasWorkspace) return fail(t('aiAgentNeedsFolder'));
 
     const userMsg: ChatMsg = { id: uid(), role: 'user', text: raw.trim() || '🖼', imageCount: images.length || undefined };
-    const botMsg: ChatMsg = { id: uid(), role: 'assistant', text: '', streaming: true, ...(planRun ? { plan: true } : {}) };
-    const history = [...session.messages, userMsg];
     const runId = uid();
+    const botMsg: ChatMsg = { id: uid(), role: 'assistant', text: '', streaming: true, runId, ...(planRun ? { plan: true } : {}) };
+    const history = [...session.messages, userMsg];
     runRef.current = { runId, sessionId: session.id, msgId: botMsg.id };
     stick.current = true;
     setSessions((all) => all.map((s) => (s.id !== session.id ? s : { ...s, ...(s.title || s.titleLocked ? {} : { title: smartTitle(userMsg.text, fileHintRef.current) || titleFrom(userMsg.text), autoLevel: 1 as const }), ...(!s.categoryLocked && !s.category ? { category: smartCategory(userMsg.text) } : {}), updatedAt: Date.now(), messages: [...history, botMsg] })));
@@ -687,6 +688,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       autoSafeCommands: isAgent && autonomy === 'auto',
       autonomy: isAgent ? autonomy : undefined,
       maxSteps: isAgent ? maxStepsNow : undefined,
+      profile: isAgent ? { mode: (['readonly', 'folder', 'tests'].includes(String(values.aiAgentProfile)) ? String(values.aiAgentProfile) : 'full') as 'full' | 'readonly' | 'folder' | 'tests', dir: String(values.aiAgentProfileDir || '').slice(0, 200) } : undefined,
+      maxRepeat: isAgent ? Number(values.aiAgentMaxRepeat) || 3 : undefined,
       allowCommands: values.aiAllowCommands !== false,
       useProject: true,
       messages
@@ -886,8 +889,10 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                     ))}
                   </div>
                 )}
+                {m.runId && !m.streaming && !!m.tools?.length && <ActionLog runId={m.runId} />}
                 {m.approvals?.map((a) => (
                   <div key={a.id} className="my-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5">
+                    {a.risk && a.risk !== 'read' && <div data-risk={a.risk} className={`mb-1 text-[10.5px] font-semibold ${a.risk === 'write' ? 'text-zinc-300' : 'text-rose-300'}`}>{t(`aiRisk_${a.risk}` as TextKey)}{a.riskReasons?.length ? ` · ${a.riskReasons.join(', ')}` : ''}</div>}
                     <div className="flex items-center gap-1.5 text-[11.5px] text-amber-200 font-semibold min-w-0">{a.tool === 'trust' || a.tool === 'consent' ? <ShieldAlert size={13} className="shrink-0" /> : <ShieldCheck size={13} className="shrink-0" />}<span className="truncate">{t('aiApprovalTitle')}: {a.summary}</span></div>
                     <pre className="mt-1.5 max-h-32 overflow-auto rounded bg-black/25 p-1.5 text-[10.5px] text-zinc-300 font-mono whitespace-pre-wrap break-all">
                       {a.tool === 'replace_in_file' || a.tool === 'edit_lines'
