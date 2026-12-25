@@ -69,6 +69,7 @@ const fakeKey = '-'.repeat(5) + 'BEGIN PRIVATE' + ' KEY' + '-'.repeat(5) + '\nMI
   for (let i = 0; i < 600; i++) log.add('big', { tool: 't', target: 'a', ok: true, ms: 1 });
   ok(log.list('big').length === 500, 'çalıştırma başına en çok 500 kayıt');
   const md = G.logToMarkdown([{ n: 1, tool: 'run_command', target: 'a|b', risk: 'write', ok: true, ms: 3 }], 'T');
+  ok(G.logToMarkdown([{ n: 1, tool: 't', target: 'a\\|b', ok: true, ms: 1 }]).includes('a\\\\\\|b'), 'Markdown: ters bölü de kaçırılır (önce \\, sonra |)');
   ok(/^# T/.test(md) && md.includes('a\\|b') && md.includes('| 1 | run_command |'), 'Markdown: boru karakteri kaçırılır');
 
   // 6) Araç çalıştırıcıya bağlantı (gerçek runTool)

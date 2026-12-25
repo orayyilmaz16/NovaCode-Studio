@@ -683,7 +683,7 @@
 | `scripts/tests/a11y-audit.test.cjs` | 88 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
-| `scripts/tests/agent-guard.test.cjs` | 115 |
+| `scripts/tests/agent-guard.test.cjs` | 116 |
 | `scripts/tests/agent-plan.test.cjs` | 37 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
 | `scripts/tests/agent-timeline.test.cjs` | 35 |

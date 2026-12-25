@@ -165,7 +165,7 @@ function createActionLog(scrub) {
 }
 /** Günlüğü Markdown olarak biçimler (dışa aktarma). */
 function logToMarkdown(entries, title) {
-  const rows = entries.map((e) => `| ${e.n} | ${e.tool} | ${String(e.target).replace(/\|/g, '\\|')} | ${e.risk || ''} | ${e.ok ? 'ok' : 'hata'} | ${e.ms} ms |`);
+  const rows = entries.map((e) => `| ${e.n} | ${e.tool} | ${String(e.target).replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} | ${e.risk || ''} | ${e.ok ? 'ok' : 'hata'} | ${e.ms} ms |`);
   return `# ${clip(title || 'Ajan eylem günlüğü', 80)}\n\n| # | Araç | Hedef | Risk | Sonuç | Süre |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n`;
 }
 
