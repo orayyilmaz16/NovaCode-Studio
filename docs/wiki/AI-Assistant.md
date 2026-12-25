@@ -109,3 +109,6 @@ The **Connectors & Plugins** window (opened from the Agent Window's left nav; a 
 
 ## Which file is sent?
 The chip above the chat box shows the active file that will go to the AI and its size (selected lines, character count, or "first 20K characters"). Click it to turn the context off. Secret files such as `.env`, `.pem`, `id_rsa` or credentials are never sent; the chip says "secret file, not sent".
+
+## Plan first and test generation (Agent mode)
+`/plan <task>` makes the agent write a numbered plan only; tick the steps you approve and press "Apply selected" — unticked steps are skipped. `/tests` writes, runs and fixes tests for the selected code (or the active file).

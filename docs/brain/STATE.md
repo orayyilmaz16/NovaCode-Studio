@@ -166,7 +166,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1030 |
+| `src/components/AIAssistant.tsx` | 1036 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 147 |
@@ -176,7 +176,7 @@
 | `src/components/AgentRemote.tsx` | 78 |
 | `src/components/AgentRepoPane.tsx` | 159 |
 | `src/components/AgentSidePanes.tsx` | 421 |
-| `src/components/AgentTerminal.tsx` | 305 |
+| `src/components/AgentTerminal.tsx` | 306 |
 | `src/components/AgentWindow.tsx` | 710 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
@@ -264,6 +264,7 @@
 | `src/components/OpenApiView.tsx` | 87 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
+| `src/components/PlanApproval.tsx` | 25 |
 | `src/components/PortsPanel.tsx` | 153 |
 | `src/components/PresenceBadge.tsx` | 24 |
 | `src/components/Preview.tsx` | 392 |
@@ -271,7 +272,7 @@
 | `src/components/ProductHost.tsx` | 104 |
 | `src/components/PromptLibrary.tsx` | 151 |
 | `src/components/PromptParamForm.tsx` | 71 |
-| `src/components/PtyView.tsx` | 321 |
+| `src/components/PtyView.tsx` | 327 |
 | `src/components/RailSection.tsx` | 51 |
 | `src/components/RemoteDialog.tsx` | 323 |
 | `src/components/RemoteMenu.tsx` | 164 |
@@ -292,7 +293,7 @@
 | `src/components/TabContextMenu.tsx` | 57 |
 | `src/components/TabSetsDialog.tsx` | 119 |
 | `src/components/TaskPicker.tsx` | 80 |
-| `src/components/Terminal.tsx` | 943 |
+| `src/components/Terminal.tsx` | 944 |
 | `src/components/TerminalAskDialog.tsx` | 73 |
 | `src/components/TerminalDividers.tsx` | 99 |
 | `src/components/TerminalSearchBar.tsx` | 67 |
@@ -318,11 +319,12 @@
 | `src/services/agentAutomations.ts` | 122 |
 | `src/services/agentGithubOpen.ts` | 34 |
 | `src/services/agentPaneUtils.ts` | 59 |
+| `src/services/agentPlan.ts` | 43 |
 | `src/services/agentRuns.ts` | 35 |
 | `src/services/agentTerminals.ts` | 134 |
 | `src/services/agentTimeline.ts` | 44 |
 | `src/services/aiBridge.ts` | 13 |
-| `src/services/aiClient.ts` | 268 |
+| `src/services/aiClient.ts` | 270 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
@@ -473,7 +475,7 @@
 | `src/services/tabSets.ts` | 130 |
 | `src/services/tasks.ts` | 136 |
 | `src/services/terminalAsk.ts` | 63 |
-| `src/services/terminalBlockOps.ts` | 47 |
+| `src/services/terminalBlockOps.ts` | 59 |
 | `src/services/terminalBridge.ts` | 54 |
 | `src/services/terminalBuffer.ts` | 113 |
 | `src/services/terminalExport.ts` | 83 |
@@ -483,6 +485,7 @@
 | `src/services/terminalLinks.ts` | 47 |
 | `src/services/terminalMenu.ts` | 128 |
 | `src/services/terminalOsc.ts` | 238 |
+| `src/services/terminalRecord.ts` | 49 |
 | `src/services/terminalSearch.ts` | 125 |
 | `src/services/terminalText.ts` | 164 |
 | `src/services/testAnnounce.ts` | 23 |
@@ -539,7 +542,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 816 |
+| `src/i18n/uiTextAi.ts` | 825 |
 | `src/i18n/uiTextAiChat.ts` | 203 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -578,7 +581,7 @@
 | `src/i18n/uiTextScm.ts` | 651 |
 | `src/i18n/uiTextShellInt.ts` | 100 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
-| `src/i18n/uiTextTerm.ts` | 105 |
+| `src/i18n/uiTextTerm.ts` | 123 |
 | `src/i18n/uiTextTheme.ts` | 1484 |
 | `src/i18n/uiTextViewExtra.ts` | 144 |
 | `src/i18n/uiTextViewTools.ts` | 158 |
@@ -663,6 +666,7 @@
 | `scripts/tests/a11y-audit.test.cjs` | 88 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
+| `scripts/tests/agent-plan.test.cjs` | 37 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
 | `scripts/tests/agent-timeline.test.cjs` | 35 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
@@ -880,6 +884,7 @@
 | `scripts/tests/terminal-layout.test.cjs` | 114 |
 | `scripts/tests/terminal-menu.test.cjs` | 210 |
 | `scripts/tests/terminal-osc.test.cjs` | 361 |
+| `scripts/tests/terminal-record.test.cjs` | 47 |
 | `scripts/tests/terminal-wrap-split.test.cjs` | 61 |
 | `scripts/tests/test-announce.test.cjs` | 39 |
 | `scripts/tests/testparse.test.cjs` | 73 |
@@ -959,7 +964,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1707 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1710 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 149 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
