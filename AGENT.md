@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü listesi yazıldı (G1–G80: ajan çekirdeği, güvenlik, bağlam, çoklu ajan, editörde AI, sohbet, test/hata ayıklama, git, MCP, IDE geneli, terminal, ölçüm). Önerilen sıra listede. Açık: maddeler sırayla küçük dilimlerle alınacak; G60/G61/G69/G50/G14 başlamadan tasarım notu ve güvenlik incelemesi ister. <!-- alan: brain-maintenance -->
 - 25.12.2026: 6. iş yükü dilim 20: F22 değer araması, F15 otomatik kısaltma (bütçeyi kullanıcı seçer), F19 .cast oynatıcı. Açık: yok. <!-- alan: terminal -->
 - 25.12.2026: 6. iş yükü dilim 19: yerel şablon paketi (F36 yerel biçim). Açık: mağaza barındırma ve yayıncı imzası kurucu kararı bekliyor; F11 (işbirliği yorumu) KVKK kararı bekliyor. <!-- alan: templates -->
 - 25.12.2026: 6. iş yükü dilim 18: LSP yeniden adlandırma önizlemesi (F3). Açık: gerçek dil sunucusuyla uçtan uca deneme yapılmadı (mantık/süzgeç testli). <!-- alan: editor-tools -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 6. iş yükü dilim 15: Parquet önizleme (F23, hyparquet). Açık: zstd/lz4 kodek desteği yok; uzak (ssh) parquet açılmaz. <!-- alan: data-viewers -->
 - 25.12.2026: 6. iş yükü dilim 14: terminal oturum kaydı .cast (F19). Açık: uygulama içi oynatıcı yok (harici asciinema oynatıcısı). <!-- alan: terminal -->
 - 25.12.2026: 6. iş yükü dilim 14: /plan adım onayı (F13) ve /tests test üretme (F14). Açık: yok. <!-- alan: ai-assistant -->
-- 25.12.2026: 6. iş yükü dilim 13: akışlı JSON yola git (F22 kısmen; içerik araması yok). Açık: akışlı JSON'da değer içeriği araması (ana süreçte tarama gerekir). <!-- alan: data-viewers -->
 <!-- durum:end -->

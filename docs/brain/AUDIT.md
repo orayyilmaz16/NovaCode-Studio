@@ -94,9 +94,9 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 75/100** (ceza: bölünmesi gereken not −15, yaklaşan boyut −10)
+- **Kasa sağlık skoru: 70/100** (ceza: bölünmesi gereken not −20, yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
-- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/data-viewers|data-viewers]] 20 KB, [[actions/git-github|git-github]] 25 KB, [[actions/terminal|terminal]] 22 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
+- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/data-viewers|data-viewers]] 20 KB, [[actions/git-github|git-github]] 25 KB, [[actions/terminal|terminal]] 22 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 24 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
 - Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/editor-tools|editor-tools]] 19 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 16 KB, [[actions/settings|settings]] 16 KB, [[actions/ui-design|ui-design]] 17 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB
 - Diğer büyük notlar: `docs/brain/DECISIONS.md` 68 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
