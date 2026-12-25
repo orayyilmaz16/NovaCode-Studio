@@ -1,6 +1,6 @@
 // Sohbette "@" ile eklenen bağlam anmaları (saf mantık): @diff (çalışma ağacı farkı), @errors (Sorunlar paneli), @selection (editör seçimi) ve @klasör/.
 // İçerik gönderim anında yerelde toplanır, sır maskesinden geçer, kısaltılır; yalnız kullanıcının seçtiği yerel modele gider. Test: context-mentions.test.cjs
-import { maskSecrets } from './secretMask';
+import { redactText } from './secretMask';
 
 export type CtxId = 'diff' | 'errors' | 'selection';
 export const CTX_IDS: readonly CtxId[] = ['diff', 'errors', 'selection'];
@@ -45,7 +45,7 @@ export function problemsText(items: readonly ProblemLike[], root?: string, max =
 export function formatCtxBlock(id: string, text: string): string {
   const body = (text || '').trim();
   if (!body) return '';
-  const masked = maskSecrets(body).text;
+  const masked = redactText(body).text;
   const cut = masked.length > CTX_CAP ? masked.slice(0, CTX_CAP) + `\n… (${masked.length - CTX_CAP} chars cut)` : masked;
   return `[@${id}]\n\`\`\`${id === 'diff' ? 'diff' : ''}\n${cut.replace(/```/g, "'''")}\n\`\`\`\n`;
 }
