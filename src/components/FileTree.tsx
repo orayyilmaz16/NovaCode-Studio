@@ -54,6 +54,7 @@ import { matchesExt, parseTreeFilter } from '../services/treeFilter';
 import '../i18n/uiTextEdExplorer'; // tür süzgeci ve değişen dosyalar metinleri
 import '../i18n/uiTextEdNav'; // süzgeç ipucu (-ext:, is:folder)
 import { askConfirm } from '../services/confirmBridge';
+import { NOVA_PATH_MIME } from '../services/contextMentions';
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
@@ -917,6 +918,7 @@ ${t('expIgnoredTip')}` : item.path}
                 dragItems.current = targetsFor(item);
                 e.dataTransfer.effectAllowed = onPaste ? 'copyMove' : 'move';
                 e.dataTransfer.setData('text/plain', item.path ?? item.name);
+                if (item.path) e.dataTransfer.setData(NOVA_PATH_MIME, JSON.stringify({ path: item.path, dir: isFolder })); // sohbete bırakılınca @anma olur
               }}
               onDragEnd={endDrag}
               onDragOver={(e) => {

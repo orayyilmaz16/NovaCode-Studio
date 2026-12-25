@@ -59,7 +59,6 @@ Kısayol düzenleyicisine **Ön ayar** seçici eklendi: Varsayılan (VS Code), J
 - **İzlediği kod:** `src/services/shortcutSheet.ts`, `src/components/ShortcutSheet.tsx`, `src/services/gettingStarted.ts`, `src/components/GettingStarted.tsx`, `src/services/announcer.ts`, `src/components/HelpLayer.tsx`, `src/services/keybindings.ts`, `src/services/shortcutHandler.ts`, `src/components/KeybindingsEditor.tsx`, `src/i18n/uiTextHelp.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[settings]] (kod ×2, test ×1) · [[smart-welcome]] (kod ×2, test ×1) · [[ui-design]] (kod ×2, test ×1) · [[i18n]] (kod ×1)
 - **Açık işler:** [[20261223-164225-yardim-erisilebilirlik-65bf|23.12.2026 · yardim-erisilebilirlik]]: NVDA/Narrator ve Windows Yüksek Karşıtlık elle denenmeli (Ctrl+F1 Monaco odaktayken, Esc …
-- **Son devir notları:** [[20261224-171944-ozellik-dilim-3-692b|24.12.2026 · ozellik-dilim-3]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yardım ve erişilebilirlik kısayol hızlı başvurusu, Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast|23.12.2026 — Yardım ve erişilebilirlik: kısayol hızlı b…]]
 - **Son sürümler (tahmini):** [[v1.36.0]] · [[v1.24.0]] · [[v1.5.0]]
 - **Harita:** [[MAP]]

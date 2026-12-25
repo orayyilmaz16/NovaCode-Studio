@@ -25,7 +25,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | PERF-BIGFILE | `src/App.tsx:1` | 2007 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1341 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1343 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/components/GitPanel.tsx:1` | 1233 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1485 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-DYN-RE | `src/components/Markdown.tsx:31` | Döngüde dinamik RegExp üretimi olabilir |
@@ -68,7 +68,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kalite ve arayüz
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| düşük | Q-ANY | `src/components/EditorArea.tsx:103,204,401…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
+| düşük | Q-ANY | `src/components/EditorArea.tsx:104,206,403…(+2)` | `any` kullanımı (strict tip güvenliği) (5×) |
 | düşük | Q-ANY | `src/services/bookmarkEditor.ts:6` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/httpClient.ts:52` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-TODO | `electron/workspace/ext-sandbox.cjs:309,328,329` | Açık TODO/FIXME (3×) |
@@ -108,5 +108,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2007, `src/i18n/uiTextTheme.ts` 1485, `src/components/FileTree.tsx` 1341, `src/components/GitPanel.tsx` 1233, `src/components/SettingsPage.tsx` 1165, `src/components/AIAssistant.tsx` 1089
+- En büyük kaynak dosyalar: `src/App.tsx` 2007, `src/i18n/uiTextTheme.ts` 1485, `src/components/FileTree.tsx` 1343, `src/components/GitPanel.tsx` 1233, `src/components/SettingsPage.tsx` 1165, `src/components/AIAssistant.tsx` 1097
 - Üretim paketi (dist varsa): toplam JS 10990 KB; en büyük: xterm-DFdmcxkA.js 323 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB

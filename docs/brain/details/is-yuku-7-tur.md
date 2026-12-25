@@ -100,7 +100,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [ ] **G67 · Sekme grupları ve adlandırılmış düzenler (M):** kullanıcı düzenleri (sekme grupları, panel yerleşimi) adla kaydedilir, komut paletinden geçilir ("odak", "inceleme", "hata ayıklama"). *Risk düşük.*
 - [ ] **G68 · Zaman çizelgesi: ajan ve kullanıcı değişiklikleri (M):** dosya geçmişinde (yerel geçmiş) değişikliğin kaynağı etiketlenir (kullanıcı / ajan / biçimlendirici); süz. *Risk düşük.*
 - [ ] **G69 · Çoklu klasör çalışma alanı (L):** tek pencerede birden çok kök klasör (`.code-workspace` benzeri açık biçim); arama/git/LSP kök başına. Yol doğrulaması kök kümesine genişler (güvenlik testleri güncellenir). *Risk yüksek (yol doğrulama).*
-- [ ] **G70 · Sürükle-bırak: dosyayı sohbete/ajana ekle (S):** gezgin ve sekmeden sohbete bırakılan dosya @-anması olarak eklenir. *Risk düşük.*
+- [x] **G70 · Sürükle-bırak: dosyayı sohbete/ajana ekle (S):** gezgin ve sekmeden sohbete bırakılan dosya @-anması olarak eklenir. *Risk düşük.*
 
 ## 11. Terminal, çalıştırma ve ortam
 - [ ] **G71 · Doğal dilden komut (S):** terminalde `#` ile başlayan istem → önerilen komut (çalıştırılmaz, satıra yazılır; kullanıcı Enter'a basar). Risk sınıfı etiketi (G11). *Risk düşük.*

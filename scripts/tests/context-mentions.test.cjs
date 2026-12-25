@@ -48,8 +48,16 @@ const fakeToken = 'gh' + 'p_' + 'a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8';
     ok(grp.some((x) => x.kind === 'ctx' && x.items[0].label === 'diff') && grp.some((x) => x.kind === 'file'), '@ seçicisinde bağlam grubu ve dosya/klasör grubu');
     ok(!P.buildPickGroups(items, { kind: 'at', query: 'srv/x', start: 0, end: 6 }).some((x) => x.kind === 'ctx'), 'sunucu/araç sorgusunda bağlam grubu çıkmaz');
 
+    // G70: sürükle-bırak
+    const PA = await vite.ssrLoadModule('/src/services/problemAsk.ts');
+    const sec = PA.SECRET_PATH_RE;
+    ok(C.mentionFromDrop('C:\\p\\src\\a.ts', 'C:\\p', false, sec) === '@src/a.ts' && C.mentionFromDrop('/p/src/', '/p/', true, sec) === '@src/' && C.mentionFromDrop('/p/src/lib', '/p', true, sec) === '@src/lib/', 'bırakma: göreli @anma, klasör sonu "/", Windows yolu');
+    ok(C.mentionFromDrop('/dis/a.ts', '/p', false, sec) === null && C.mentionFromDrop('/p/../x/a.ts', '/p', false, sec) === null && C.mentionFromDrop('/pp/a.ts', '/p', false, sec) === null && C.mentionFromDrop('/p/a.ts', undefined, false, sec) === null, 'çalışma klasörü dışı / .. / önek tuzağı / kök yok → null');
+    ok(C.mentionFromDrop('/p/.env', '/p', false, sec) === null && C.mentionFromDrop('/p/k/id_rsa', '/p', false, sec) === null && C.mentionFromDrop('/p/a b.ts', '/p', false, sec) === null && C.mentionFromDrop('/p/@x.ts', '/p', false, sec) === null, 'gizli dosya, boşluk ve @ içeren yol reddedilir');
+    ok(C.appendMention('', '@a') === '@a ' && C.appendMention('bak', '@a') === 'bak @a ' && C.appendMention('bak ', '@a') === 'bak @a ' && C.appendMention('x @a y', '@a') === 'x @a y', 'anma eklenir; tekrar eklenmez');
     const ai = fs.readFileSync(path.join(root, 'src/components/AIAssistant.tsx'), 'utf8');
     ok(/await gatherCtx\(raw\)/.test(ai) && /buildContext\(\) \+ extraCtx \+ mentionHint/.test(ai) && /gitDiffText/.test(ai) && /formatCtxBlock\(id, body\)/.test(ai), 'AIAssistant: gönderimde bağlam toplanır ve modele eklenir');
+    ok(/getData\(NOVA_PATH_MIME\)/.test(ai) && /setData\(NOVA_PATH_MIME/.test(fs.readFileSync(path.join(root, 'src/components/FileTree.tsx'), 'utf8')) && /setData\(NOVA_PATH_MIME/.test(fs.readFileSync(path.join(root, 'src/components/EditorArea.tsx'), 'utf8')), 'gezgin + sekme sürükler, sohbet bırakmayı alır');
     const pre = fs.readFileSync(path.join(root, 'electron-preload.cjs'), 'utf8');
     ok(/gitDiffText: \(repoPath\) => ipcRenderer\.invoke\('git:diffText', String\(repoPath\)\)/.test(pre), 'preload köprüsü');
     const tx = fs.readFileSync(path.join(root, 'src/i18n/uiTextAi.ts'), 'utf8');
