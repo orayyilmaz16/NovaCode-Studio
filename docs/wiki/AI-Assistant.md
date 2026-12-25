@@ -185,3 +185,6 @@ Settings > AI shows a few counters: agent runs, average run time, tokens reporte
 
 ## Analyze a crash log
 In Settings > About > Crash log, "Analyze with AI (local)" asks your local model what may have happened. Secret-like values and user-name paths are hidden first; nothing is stored or sent elsewhere.
+
+## Chat branches
+Use the branch icon under a reply to continue from that point in a new chat while the original stays untouched. Related chats appear as tabs above the conversation (Main chat, Branch 1, ...).

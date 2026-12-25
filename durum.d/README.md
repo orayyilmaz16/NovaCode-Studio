@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261225-201315-is-yuku-7-dilim-30-c964|25.12.2026 · is-yuku-7-dilim-30]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-195932-is-yuku-7-dilim-29-e23b|25.12.2026 · is-yuku-7-dilim-29]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-195145-is-yuku-7-dilim-28-1336|25.12.2026 · is-yuku-7-dilim-28]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-194023-is-yuku-7-dilim-27-74b5|25.12.2026 · is-yuku-7-dilim-27]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261224-055221-goruntuleyici-araclari-4-e32c|24.12.2026 · goruntuleyici-araclari-4]] → [[data-viewers]]
 - [[20261224-055142-editor-gezgin-dorduncu-tur-63ab|24.12.2026 · editor-gezgin-dorduncu-tur]] → [[editor-tools]]
 - [[20261224-053618-git-satir-yeni-dosya-05f1|24.12.2026 · git-satir-yeni-dosya]] → [[git-github]]
-- [[20261223-191454-uzak-goruntuleyiciler-4442|23.12.2026 · uzak-goruntuleyiciler]] → [[remote-ssh]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

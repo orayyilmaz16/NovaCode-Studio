@@ -202,6 +202,24 @@ export const AICHAT_TEXT = {
   aipRestore: {
     tr: "Kutuya geri yükle (kaydetmek sana kalır)", en: "Restore into the box (saving is up to you)", de: "In das Feld zurückladen (Speichern liegt bei dir)", ru: "Вернуть в поле (сохранение за вами)", ar: "استعادة إلى الحقل (الحفظ بيدك)", es: "Restaurar en el cuadro (guardar depende de ti)", fr: "Restaurer dans la zone (l’enregistrement t’appartient)", az: "Xanaya geri yüklə (saxlamaq sənin ixtiyarındadır)",
   },
+  aiBranchHere: {
+    tr: "Buradan dal oluştur", en: "Branch from here", de: "Hier verzweigen", ru: "Создать ветку отсюда", ar: "إنشاء فرع من هنا", es: "Crear rama desde aquí", fr: "Créer une branche d’ici", az: "Buradan budaq yarat",
+  },
+  aiBranchName: {
+    tr: "dal", en: "branch", de: "Zweig", ru: "ветка", ar: "فرع", es: "rama", fr: "branche", az: "budaq",
+  },
+  aiBranchMade: {
+    tr: "Dal açıldı: {title}", en: "Branch opened: {title}", de: "Zweig geöffnet: {title}", ru: "Ветка открыта: {title}", ar: "تم فتح الفرع: {title}", es: "Rama abierta: {title}", fr: "Branche ouverte : {title}", az: "Budaq açıldı: {title}",
+  },
+  aiBranchBar: {
+    tr: "Sohbet dalları", en: "Chat branches", de: "Chat-Zweige", ru: "Ветки чата", ar: "فروع المحادثة", es: "Ramas del chat", fr: "Branches du chat", az: "Söhbət budaqları",
+  },
+  aiBranchMain: {
+    tr: "Ana sohbet", en: "Main chat", de: "Haupt-Chat", ru: "Основной чат", ar: "المحادثة الرئيسية", es: "Chat principal", fr: "Chat principal", az: "Əsas söhbət",
+  },
+  aiBranchN: {
+    tr: "Dal", en: "Branch", de: "Zweig", ru: "Ветка", ar: "فرع", es: "Rama", fr: "Branche", az: "Budaq",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiChatTextKey = keyof typeof AICHAT_TEXT;

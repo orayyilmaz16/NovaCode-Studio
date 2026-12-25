@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-201314-sohbet-dallari-161c|feat · Sohbet dalları]] → [[source-control]]
 - [[20261225-195932-yorumdan-kod-2379|feat · Yorumdan kod üret]] → [[source-control]]
 - [[20261225-195144-belge-yorumu-1cd7|feat · Belge yorumu üretici]] → [[source-control]]
 - [[20261225-194022-cokme-analizi-b0cc|feat · Çökme günlüğü analizi]]
