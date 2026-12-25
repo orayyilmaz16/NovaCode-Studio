@@ -112,7 +112,7 @@ const stream = (lines) => ({ ok: true, status: 200, body: { getReader() { const 
     ok(/await confirm\(t\('aipOllPullConfirm'\)/.test(src) && /await confirm\(t\('aipOllDeleteConfirm'\)[\s\S]{0,60}danger: true/.test(src), 'çekme ve silme uygulama içi onayla');
     ok(/confirmed: true/.test(src) && /role="progressbar"/.test(src) && /aria-valuenow/.test(src) && /aria-label=\{`\$\{t\('aipOllDelete'\)\}: \$\{m\.name\}`\}/.test(src), 'onay bayrağı, ilerleme çubuğu (aria) ve adlı sil düğmeleri');
     ok(!/role="(alert)"/.test(src) && !/dangerouslySetInnerHTML|innerHTML/.test(src) && !/duration-\d|transition-\[|animate-/.test(src), 'canlı bölge alert değil, HTML basılmaz, sabit süre/animasyon yok');
-    ok(/current\.id === 'ai' && <OllamaManager \/>/.test(rd('src/components/SettingsPage.tsx')), 'Ayarlar > Yapay zekâ bölümüne bağlı');
+    ok(/current\.id === 'ai' && <><OllamaManager \/>/.test(rd('src/components/SettingsPage.tsx')), 'Ayarlar > Yapay zekâ bölümüne bağlı');
     const Dict = (await vite.ssrLoadModule('/src/i18n/uiTextAiPreview.ts')).AIP_TEXT;
     const keys = Object.keys(Dict).filter((k) => k.startsWith('aipOll'));
     ok(keys.length >= 14 && keys.every((k) => ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => typeof Dict[k][l] === 'string' && Dict[k][l])), `Ollama metinleri 8 dilde (${keys.length} anahtar)`);

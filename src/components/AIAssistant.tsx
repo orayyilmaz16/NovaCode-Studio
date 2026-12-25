@@ -2,6 +2,7 @@ import { PlanApproval } from './PlanApproval';
 import { announce } from '../services/announcer';
 import { SpeakMsg } from './SpeakMsg';
 import { editFromMessage } from '../services/chatBranch';
+import { trackApproval, trackRun } from '../services/usageStats';
 import { bookmarkList, toggleBookmark } from '../services/chatBookmarks';
 import { ChatBookmarks } from './ChatBookmarks';
 import { hasThink, splitThink, stripThink } from '../services/thinkTrace';
@@ -305,6 +306,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const autonomy: Autonomy = (['ask', 'edits', 'auto'] as const).find((x) => x === autonomyRaw) ?? 'ask';
   const maxStepsNow = Math.min(40, Math.max(6, Number(values.aiAgentMaxSteps) || 20));
   const [runStart, setRunStart] = useState(0);
+  const runT0 = useRef(0); // yerel istatistik için çalıştırma başlangıcı (G77)
   const [renameId, setRenameId] = useState<string | null>(null);
   const fileHintRef = useRef<string | undefined>(undefined);
   fileHintRef.current = activeFile?.name;
@@ -452,6 +454,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         runRef.current = null;
         setBusy(false);
       } else if (ev.type === 'done') {
+        if (runT0.current) { trackRun(Date.now() - runT0.current, ev.usage?.in ?? 0, ev.usage?.out ?? 0); runT0.current = 0; }
         if (Array.isArray(ev.changed)) setAgentTouched(ev.changed); // gezginde rozet (G65)
         patchMsg(sessionId, msgId, (m) => ({ ...m, streaming: false, usage: ev.usage && (ev.usage.in || ev.usage.out) ? ev.usage : undefined }));
         // Otomatik ad: ilk yanıttan sonra konu/dosya/dil bilgisiyle bir kez incelt (kullanıcı adı elle verdiyse dokunma; yerelde, veri gitmez)
@@ -763,6 +766,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     setImages([]);
     setBusy(true);
     setRunStart(Date.now());
+    runT0.current = Date.now();
 
     const trimmed = trimHistory(history.filter((m) => m.text), Number(values.aiCtxBudget) || 0);
     if (trimmed.dropped) announce(t('aiCtxTrimmed').replace('{n}', String(trimmed.dropped)));
@@ -826,6 +830,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const decide = (msgId: string, approvalId: string, allow: boolean | number[], reason?: string) => {
     if (!runRef.current) return;
     setDenyFor(null); setDenyText('');
+    trackApproval(Array.isArray(allow) ? allow.length > 0 : !!allow);
     void api?.approve(runRef.current.runId, approvalId, allow, reason);
     patchMsg(session.id, msgId, (m) => ({ ...m, approvals: (m.approvals ?? []).map((a) => (a.id === approvalId ? { ...a, decided: allow ? 'allow' : 'deny', ops: undefined, ...(Array.isArray(allow) ? { picked: allow.length } : {}) } : a)) }));
   };

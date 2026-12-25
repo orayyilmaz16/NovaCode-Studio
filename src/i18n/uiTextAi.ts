@@ -1142,6 +1142,30 @@ export const AI_TEXT = {
   aiBookmarkRemove: {
     tr: "Yer imini kaldır", en: "Remove bookmark", de: "Lesezeichen entfernen", ru: "Убрать закладку", ar: "إزالة العلامة", es: "Quitar marcador", fr: "Retirer le signet", az: "Əlfəcini sil",
   },
+  usTitle: {
+    tr: "Yerel kullanım istatistikleri", en: "Local usage statistics", de: "Lokale Nutzungsstatistik", ru: "Локальная статистика использования", ar: "إحصاءات الاستخدام المحلية", es: "Estadísticas de uso locales", fr: "Statistiques d’usage locales", az: "Yerli istifadə statistikası",
+  },
+  usNote: {
+    tr: "Yalnız sayaçlar (içerik yok); bu cihazda tutulur, hiçbir yere gönderilmez. Başlangıç: {date}.", en: "Counters only (no content); kept on this device, never sent anywhere. Since {date}.", de: "Nur Zähler (kein Inhalt); auf diesem Gerät gespeichert, nie gesendet. Seit {date}.", ru: "Только счётчики (без содержимого); хранятся на этом устройстве, никуда не отправляются. С {date}.", ar: "عدّادات فقط (بدون محتوى)؛ تُحفظ على هذا الجهاز ولا تُرسل إلى أي مكان. منذ {date}.", es: "Solo contadores (sin contenido); se guardan en este dispositivo y no se envían a ningún sitio. Desde {date}.", fr: "Compteurs uniquement (aucun contenu) ; conservés sur cet appareil, jamais envoyés. Depuis le {date}.", az: "Yalnız sayğaclar (məzmun yoxdur); bu cihazda saxlanır, heç yerə göndərilmir. Başlanğıc: {date}.",
+  },
+  usRuns: {
+    tr: "Ajan çalıştırma", en: "Agent runs", de: "Agent-Läufe", ru: "Запусков агента", ar: "تشغيلات الوكيل", es: "Ejecuciones del agente", fr: "Exécutions de l’agent", az: "Agent işə salınmaları",
+  },
+  usAvgRun: {
+    tr: "Ortalama tur süresi", en: "Average run time", de: "Durchschnittliche Laufzeit", ru: "Среднее время запуска", ar: "متوسط مدة التشغيل", es: "Duración media", fr: "Durée moyenne", az: "Orta icra müddəti",
+  },
+  usTokens: {
+    tr: "Token (giriş / çıkış, modelin bildirdiği)", en: "Tokens (in / out, as reported by the model)", de: "Token (ein / aus, vom Modell gemeldet)", ru: "Токены (вход / выход, по данным модели)", ar: "الرموز (دخل / خرج، كما أبلغ النموذج)", es: "Tokens (entrada / salida, según el modelo)", fr: "Jetons (entrée / sortie, selon le modèle)", az: "Token (giriş / çıxış, modelin bildirdiyi)",
+  },
+  usApprRate: {
+    tr: "Kabul edilen ajan onayları", en: "Agent approvals accepted", de: "Akzeptierte Agent-Freigaben", ru: "Принятые подтверждения агента", ar: "موافقات الوكيل المقبولة", es: "Aprobaciones del agente aceptadas", fr: "Approbations de l’agent acceptées", az: "Qəbul edilən agent təsdiqləri",
+  },
+  usInlRate: {
+    tr: "Kabul edilen satır içi düzenlemeler", en: "Inline edits accepted", de: "Akzeptierte Inline-Bearbeitungen", ru: "Принятые правки на месте", ar: "التعديلات المضمّنة المقبولة", es: "Ediciones en línea aceptadas", fr: "Éditions en ligne acceptées", az: "Qəbul edilən sətirdaxili redaktələr",
+  },
+  usReset: {
+    tr: "Sayaçları sıfırla", en: "Reset counters", de: "Zähler zurücksetzen", ru: "Сбросить счётчики", ar: "إعادة تعيين العدّادات", es: "Restablecer contadores", fr: "Réinitialiser les compteurs", az: "Sayğacları sıfırla",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

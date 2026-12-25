@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Check, LoaderCircle, RotateCcw, Sparkles, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAi';
+import { trackInline } from '../services/usageStats';
 import { INLINE_EDIT_EVENT, INLINE_MAX, diffOps, inlineEdit, type DiffOp, type InlineEditDetail } from '../services/inlineEdit';
 
 // Satır içi düzenleme kartı (G31): talimat yaz → önerilen fark → Kabul / Ret / Yeniden dene. Sonuç düz metin (HTML basılmaz), yalnız yerel model.
@@ -21,7 +22,8 @@ export const InlineEditCard: React.FC = () => {
   }, []);
   useEffect(() => { if (d && st.phase === 'ask') taRef.current?.focus(); }, [d, st.phase]);
   if (!d) return null;
-  const close = () => { seq.current++; void window.electronAPI?.ai?.explainCancel?.(); setD(null); };
+  const shut = () => { seq.current++; void window.electronAPI?.ai?.explainCancel?.(); setD(null); };
+  const close = () => { if (st.phase === 'review') trackInline(false); shut(); }; // öneri görülüp kabul edilmeden kapandı = ret (G77)
   const run = () => {
     if (!ins.trim()) return;
     const my = ++seq.current; setSt({ phase: 'busy' });
@@ -32,7 +34,7 @@ export const InlineEditCard: React.FC = () => {
       else setSt({ phase: 'error', key: ERR[r.error] });
     });
   };
-  const accept = () => { if (st.phase !== 'review') return; if (d.apply(st.text)) close(); else setSt({ phase: 'error', key: 'iedStale' }); };
+  const accept = () => { if (st.phase !== 'review') return; if (d.apply(st.text)) { trackInline(true); shut(); } else setSt({ phase: 'error', key: 'iedStale' }); };
   const btn = 'inline-flex items-center gap-1 h-6 px-2 rounded bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40';
   return (
     <div role="dialog" aria-label={t('iedTitle')} data-inline-edit onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } }} className="fixed bottom-10 end-6 z-40 w-[380px] max-w-[92vw] rounded-lg border border-white/[0.08] bg-zinc-900 p-2.5 text-start text-[12px] text-zinc-200 shadow-(--float-shadow)">

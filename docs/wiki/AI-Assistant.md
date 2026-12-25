@@ -179,3 +179,6 @@ Click the bookmark icon on any message to mark it. A bookmark list appears in th
 
 ## Prompt template history
 When you edit a saved prompt template, the old text is kept (up to 10 versions). Open "Previous versions" while editing and click one to put it back in the box; saving is up to you. Deleting a template deletes its history.
+
+## Local usage statistics
+Settings > AI shows a few counters: agent runs, average run time, tokens reported by the model, and how many agent approvals and inline edits you accepted. Counters only (no content), stored on this device, never sent anywhere; reset them any time.

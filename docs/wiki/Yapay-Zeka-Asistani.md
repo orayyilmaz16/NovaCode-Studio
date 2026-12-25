@@ -179,3 +179,6 @@ Herhangi bir iletideki yer imi simgesine tıklayıp işaretle. Sohbet başlığ�
 
 ## İstem şablonu geçmişi
 Kayıtlı bir istem şablonunu düzenleyince eski metin saklanır (en çok 10 sürüm). Düzenlerken "Önceki sürümler"i açıp birine tıklarsan metin kutuya geri gelir; kaydetmek sana kalır. Şablonu silersen geçmişi de silinir.
+
+## Yerel kullanım istatistikleri
+Ayarlar > Yapay zekâ bölümünde birkaç sayaç görürsün: ajan çalıştırma sayısı, ortalama süre, modelin bildirdiği token ve kabul ettiğin ajan onayı ile satır içi düzenleme oranı. Yalnız sayaçlar (içerik yok), bu cihazda tutulur, hiçbir yere gönderilmez; istediğin zaman sıfırlarsın.
