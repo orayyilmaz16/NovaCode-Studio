@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-131003-terminal-hata-kopyala-5168|feat · Hataları kopyala]] → [[agent-board]]
 - [[20261225-130109-ajan-degisen-rozet-8acd|feat · Ajan değişiklik rozetleri]] → [[explorer]]
 - [[20261225-124259-todo-panosu-f7ef|feat · TODO panosu]] → [[source-control]] · [[versioning]] · [[agent-board]]
 - [[20261225-123534-ret-gerekcesi-32df|feat · Gerekçeli ret]]
