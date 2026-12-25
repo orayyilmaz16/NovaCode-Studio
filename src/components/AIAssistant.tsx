@@ -1,7 +1,8 @@
 import { PlanApproval } from './PlanApproval';
 import { announce } from '../services/announcer';
 import { SpeakMsg } from './SpeakMsg';
-import { editFromMessage } from '../services/chatBranch';
+import { branchAt, editFromMessage, relatedBranches } from '../services/chatBranch';
+import { BranchBar } from './BranchBar';
 import { trackApproval, trackRun } from '../services/usageStats';
 import { bookmarkList, toggleBookmark } from '../services/chatBookmarks';
 import { ChatBookmarks } from './ChatBookmarks';
@@ -11,7 +12,7 @@ import { contextState, lastPromptTokens, trimHistory } from '../services/context
 import { planPrompt, testGenPrompt } from '../services/agentPlan';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown, Bookmark, Check, ShieldAlert, ChevronDown, ChevronRight, Lock, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
+  ArrowDown, Bookmark, Check, GitBranch, ShieldAlert, ChevronDown, ChevronRight, Lock, Copy, CornerDownLeft, FileCode, ImagePlus, Loader2, MessageSquare, Mic, Pencil, Plus,
   Plug, Settings as Cog, ShieldCheck, Sparkles, Square, Terminal as TermIcon, Trash2, Wrench, X, ArrowUp, Zap
 } from 'lucide-react';
 import { t, getUiLang, type TextKey } from '../i18n/uiText';
@@ -542,6 +543,15 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     taRef.current?.focus();
     announce(t('aiEditedFrom').replace('{title}', r.branch.title));
   };
+  // Dal oluştur (G40): iletiye kadar olan sohbet yeni bir dala kopyalanır ve dal açılır; asıl sohbet olduğu gibi kalır
+  const branchHere = (msgId: string) => {
+    if (busy) return;
+    const b = branchAt(session, msgId, t('aiBranchName'));
+    if (!b) return;
+    setSessions((all) => [b, ...all]);
+    setActiveId(b.id);
+    announce(t('aiBranchMade').replace('{title}', b.title));
+  };
   const startNew = () => {
     // Etkin sohbet zaten boşsa yenisini açma: boş sohbet birikmez
     if (!session.messages.length) { setInput(''); setImages([]); taRef.current?.focus(); return; }
@@ -958,6 +968,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         </div>
       </div>
 
+      {session && <BranchBar items={relatedBranches(sessions, session)} activeId={session.id} onPick={(id) => { if (!busy) setActiveId(id); }} />}
+
       {/* Uyarılar */}
       {ollama && (!ollama.running || ollama.models.length === 0) && (
         <div className={`${banner} border-amber-500/40 bg-amber-500/10 text-amber-100 flex items-center justify-between gap-2 shrink-0`}>
@@ -1057,6 +1069,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                     {m.text && !m.streaming && <CopyMsg text={stripThink(m.text)} />}
                     {m.text && !m.streaming && <SpeakMsg text={m.text} />}
                     {m.text && !m.streaming && <MarkBtn on={!!m.bookmark} onClick={() => toggleMark(m.id)} />}
+                    {m.text && !m.streaming && !busy && <button type="button" data-branch-msg onClick={() => branchHere(m.id)} title={t('aiBranchHere')} aria-label={t('aiBranchHere')} className="w-5 h-4 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-200 hover:bg-white/10"><GitBranch size={11} /></button>}
                     {m.usage && <span>{t('aiUsage').replace('{in}', String(m.usage.in)).replace('{out}', String(m.usage.out))}</span>}
                   </div>
                 )}

@@ -19,3 +19,24 @@ export function editFromMessage(s: AiSession, msgId: string, suffix: string): Br
   const current: AiSession = { ...s, messages: s.messages.slice(0, i), updatedAt: Date.now() };
   return { current, branch, text: m.text };
 }
+
+/** Dal oluştur (G40): sohbeti seçilen iletiye KADAR (o ileti dahil) yeni bir sohbete kopyalar; `branchOf` kök sohbeti işaretler. Asıl sohbet değişmez. */
+export function branchAt(s: AiSession, msgId: string, suffix: string): AiSession | null {
+  const i = s.messages.findIndex((m) => m.id === msgId);
+  const m = s.messages[i];
+  if (i < 0 || m.streaming || !m.text?.trim()) return null;
+  const clone = (x: ChatMsg): ChatMsg => ({ ...x, id: uid(), streaming: false, bookmark: undefined, tools: x.tools?.map((t) => ({ ...t })), approvals: x.approvals?.map((a) => ({ ...a })) });
+  const b = newSession(s.mode);
+  b.title = `${(s.title || '').slice(0, 60)} (${suffix})`.trim();
+  b.titleLocked = true;
+  b.branchOf = s.branchOf ?? s.id; // dal dalı da aynı köke bağlanır
+  b.messages = s.messages.slice(0, i + 1).map(clone);
+  return b;
+}
+
+/** Aynı köke bağlı sohbetler (kök dahil), kökten başlayarak; etkin sohbet bir dal değilse ve dalı yoksa boş döner. */
+export function relatedBranches(all: AiSession[], cur: AiSession): AiSession[] {
+  const root = cur.branchOf ?? cur.id;
+  const rel = all.filter((x) => x.id === root || x.branchOf === root);
+  return rel.length > 1 ? rel.sort((a, b) => (a.id === root ? -1 : b.id === root ? 1 : a.createdAt - b.createdAt)) : [];
+}

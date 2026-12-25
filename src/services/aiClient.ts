@@ -68,6 +68,8 @@ export interface AiSession {
   pinned?: boolean;
   /** Kullanıcı adı elle verdiyse otomatik adlandırma o sohbete dokunmaz. */
   titleLocked?: boolean;
+  /** Dal oluşturulduysa kök sohbetin kimliği (G40). */
+  branchOf?: string;
   /** Otomatik ad aşaması: 0 yok, 1 ilk mesajdan, 2 ilk yanıttan sonra inceltildi. */
   autoLevel?: 0 | 1 | 2;
   /** Konu kategorisi: ilk iletiden yerelde otomatik atanır; elle seçilirse kilitlenir. */
@@ -135,6 +137,7 @@ export function loadSessions(): AiSession[] {
         updatedAt: Number(s.updatedAt) || Date.now(),
         pinned: s.pinned === true,
         titleLocked: s.titleLocked === true,
+        branchOf: typeof s.branchOf === 'string' && s.branchOf.length <= 80 ? s.branchOf : undefined,
         autoLevel: (s.autoLevel === 1 || s.autoLevel === 2 ? s.autoLevel : 0) as 0 | 1 | 2,
         category: isCategory(s.category) ? s.category : undefined,
         categoryLocked: s.categoryLocked === true,

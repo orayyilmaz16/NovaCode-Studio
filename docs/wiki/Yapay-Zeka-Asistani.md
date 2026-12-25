@@ -185,3 +185,6 @@ Ayarlar > Yapay zekâ bölümünde birkaç sayaç görürsün: ajan çalıştır
 
 ## Çökme günlüğünü analiz et
 Ayarlar > Hakkında > Çökme günlüğü bölümünde "Yapay zekâ ile analiz et (yerel)" yerel modeline ne olmuş olabileceğini sorar. Önce gizli değerler ve kullanıcı adı yolları gizlenir; hiçbir şey saklanmaz ya da başka yere gönderilmez.
+
+## Sohbet dalları
+Yanıtın altındaki dal simgesiyle o noktadan yeni bir sohbette devam edersin; asıl sohbet olduğu gibi kalır. İlişkili sohbetler konuşmanın üstünde sekme olarak görünür (Ana sohbet, Dal 1, ...).

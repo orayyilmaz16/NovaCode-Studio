@@ -177,7 +177,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1206 |
+| `src/components/AIAssistant.tsx` | 1219 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -194,6 +194,7 @@
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 114 |
 | `src/components/ApprovalLines.tsx` | 50 |
+| `src/components/BranchBar.tsx` | 21 |
 | `src/components/BranchPicker.tsx` | 204 |
 | `src/components/BreadcrumbBar.tsx` | 65 |
 | `src/components/CastView.tsx` | 94 |
@@ -348,7 +349,7 @@
 | `src/services/agentTimeline.ts` | 44 |
 | `src/services/agentTouched.ts` | 36 |
 | `src/services/aiBridge.ts` | 13 |
-| `src/services/aiClient.ts` | 278 |
+| `src/services/aiClient.ts` | 281 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
@@ -366,7 +367,7 @@
 | `src/services/changedFilter.ts` | 30 |
 | `src/services/changedNav.ts` | 88 |
 | `src/services/chatBookmarks.ts` | 26 |
-| `src/services/chatBranch.ts` | 21 |
+| `src/services/chatBranch.ts` | 42 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/chatSearch.ts` | 122 |
 | `src/services/chatTransfer.ts` | 43 |
@@ -589,7 +590,7 @@
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1188 |
-| `src/i18n/uiTextAiChat.ts` | 209 |
+| `src/i18n/uiTextAiChat.ts` | 227 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
@@ -749,6 +750,7 @@
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
 | `scripts/tests/chat-bookmarks.test.cjs` | 35 |
 | `scripts/tests/chat-branch.test.cjs` | 39 |
+| `scripts/tests/chat-dal.test.cjs` | 34 |
 | `scripts/tests/chat-find.test.cjs` | 55 |
 | `scripts/tests/chat-session-search.test.cjs` | 52 |
 | `scripts/tests/chat-transfer.test.cjs` | 46 |
