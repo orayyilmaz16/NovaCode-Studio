@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-113951-ajan-guvenlik-katmani-21a4|feat · Ajan güvenliği]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[source-control]] · [[versioning]]
 - [[20261225-082018-uc-iyilestirme-5a66|feat · Üç iyileştirme]] → [[terminal]] · [[brain-maintenance]] · [[search-palette]]
 - [[20261225-073140-sablon-paketi-bc47|feat · Şablon paketi]] → [[templates]] · [[preview]] · [[qa-agile]]
 - [[20261225-072424-yeniden-adlandir-onizleme-e458|feat · Önizlemeli yeniden adlandırma]] → [[preview]] · [[lsp]] · [[qa-agile]]

@@ -29,6 +29,8 @@ const MAX_STEPS = 20;
 const MAX_AUDIO = 25 * 1024 * 1024;
 
 const board = require('./run-board.cjs').createBoard();
+const guard = require('./agent-guard.cjs');
+const actionLog = guard.createActionLog((s) => require('./ai-tools.cjs').scrubSecrets(s)); // yalnız bellekte; en çok 20 çalıştırma
 let history = null; // isteğe bağlı kalıcı geçmiş (varsayılan kapalı): ilk kullanımda userData/agent-history.json
 const getHistory = () => history || (history = require('./run-history.cjs').createHistory({ file: require('path').join(require('electron').app.getPath('userData'), 'agent-history.json') })); // çoklu ajan panosu: durum + dosya çakışması (docs/brain/actions/agent-board.md)
 const runs = new Map(); // runId -> { abort: AbortController, pending: Map<id, resolve>, procs: Set<ChildProcess> }
@@ -68,6 +70,8 @@ const MSG = {
     fr: 'Dans un dossier de confiance, l’agent exécute sans demander les commandes sûres de build/test (npm run build, pytest, etc.). Les scripts du projet peuvent exécuter du code sur ton ordinateur ; n’autorise que les dossiers dont tu connais la source. Le choix est conservé sur cet ordinateur.',
     az: 'Etibarlı qovluqda agent təhlükəsiz build/test əmrlərini (npm run build, pytest və s.) soruşmadan icra edir. Layihədəki skriptlər kompüterində kod işlədə bilər; yalnız mənbəyinə etibar etdiyin qovluqlara icazə ver. Seçim bu kompüterdə saxlanır.'
   },
+  repeatFail: { tr: 'Aynı işlem {n} kez başarısız oldu; döngüye girmemek için durdum. Ne denendiğini ve olası nedenleri yukarıda görebilirsin; yönlendirirsen devam ederim.', en: 'The same action failed {n} times; I stopped to avoid a loop. You can see what was tried above; tell me how to proceed and I will continue.', de: 'Dieselbe Aktion ist {n}-mal fehlgeschlagen; ich habe angehalten, um eine Schleife zu vermeiden. Sag mir, wie es weitergehen soll.', ru: 'Одно и то же действие не удалось {n} раз; я остановился, чтобы не зациклиться. Подскажите, как продолжить.', ar: 'فشل الإجراء نفسه {n} مرات؛ توقفت لتجنب الحلقة. أخبرني كيف أتابع.', es: 'La misma acción falló {n} veces; me detuve para evitar un bucle. Dime cómo continuar.', fr: 'La même action a échoué {n} fois ; je me suis arrêté pour éviter une boucle. Dis-moi comment continuer.', az: 'Eyni əməliyyat {n} dəfə uğursuz oldu; dövrədən qaçmaq üçün dayandım. Necə davam edəcəyimi söylə.' },
+  repeatWarn: { tr: '\n[Uyarı: bu işlem aynı girdiyle tekrar başarısız oldu. Bir kez daha aynısını deneme; farklı bir yol seç ya da kullanıcıya sor.]', en: '\n[Warning: this action failed again with the same input. Do not retry it unchanged; take a different approach or ask the user.]', de: '\n[Warnung: Diese Aktion ist mit derselben Eingabe erneut fehlgeschlagen. Nicht unverändert wiederholen; anderen Weg wählen oder nachfragen.]', ru: '\n[Предупреждение: действие снова не удалось с теми же входными данными. Не повторяйте без изменений; выберите другой путь или спросите пользователя.]', ar: '\n[تحذير: فشل الإجراء مجددًا بالمدخلات نفسها. لا تكرره دون تغيير؛ اختر نهجًا آخر أو اسأل المستخدم.]', es: '\n[Aviso: la acción falló de nuevo con la misma entrada. No la repitas igual; elige otro enfoque o pregunta al usuario.]', fr: '\n[Avertissement : l’action a encore échoué avec la même entrée. Ne la répète pas telle quelle ; change d’approche ou demande à l’utilisateur.]', az: '\n[Xəbərdarlıq: əməliyyat eyni girişlə yenə uğursuz oldu. Eynisini təkrarlama; başqa yol seç və ya istifadəçidən soruş.]' },
   fileLocked: { tr: 'Bu dosya şu anda başka bir ajan ({agent}) tarafından değiştiriliyor; yazma reddedildi. O ajan bitince yeniden dene ya da başka bir dosyayla devam et.', en: 'This file is currently being changed by another agent ({agent}); the write was refused. Retry when that agent finishes, or continue with another file.', de: 'Diese Datei wird gerade von einem anderen Agenten ({agent}) geändert; das Schreiben wurde abgelehnt. Versuche es erneut, wenn er fertig ist, oder arbeite an einer anderen Datei weiter.', ru: 'Этот файл сейчас изменяет другой агент ({agent}); запись отклонена. Повторите, когда он завершит работу, или продолжайте с другим файлом.', ar: 'يقوم وكيل آخر ({agent}) بتعديل هذا الملف حاليًا؛ رُفضت الكتابة. أعد المحاولة بعد انتهائه أو تابع بملف آخر.', es: 'Otro agente ({agent}) está modificando este archivo; se rechazó la escritura. Reintenta cuando termine o continúa con otro archivo.', fr: 'Un autre agent ({agent}) modifie ce fichier ; l\'écriture est refusée. Réessaie quand il aura fini ou continue avec un autre fichier.', az: 'Bu faylı hazırda başqa agent ({agent}) dəyişir; yazma rədd edildi. O bitəndə yenidən cəhd et və ya başqa faylla davam et.' },
   consentTitle: { tr: 'Veriler {host} adresine gönderilecek', en: 'Data will be sent to {host}', de: 'Daten werden an {host} gesendet', ru: 'Данные будут отправлены на {host}', ar: 'ستُرسل البيانات إلى {host}', es: 'Los datos se enviarán a {host}', fr: 'Les données seront envoyées à {host}', az: 'Məlumatlar {host} ünvanına göndəriləcək' },
   consentBody: {
@@ -207,7 +211,8 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
       const ctx = {
         root,
         autoApproveEdits: !!req.autoApproveEdits,
-        autoSafeCommands: !!req.autoSafeCommands,
+        profile: guard.normalizeProfile(req.profile),
+        autoSafeCommands: !!req.autoSafeCommands && !(req.profile && req.profile.mode === 'folder'),
         riskyTouched: false,
         allowCommands: req.allowCommands !== false,
         changed: new Set(),
@@ -226,6 +231,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
       };
       const call = callOpenAI;
       const total = { in: 0, out: 0 };
+      const runT0 = Date.now();
       const maxSteps = Math.min(40, Math.max(5, Math.round(Number(req.maxSteps)) || MAX_STEPS));
 
       // MCP araçları: hazır sunucuların araçları ajana eklenir (adı mcp__sunucu__araç); çağrı onay kurallarına tabidir
@@ -234,6 +240,8 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
       ctx.signal = run.abort.signal;
       let nudges = 0; // küçük modeller araç çıktısından sonra boş/yarım dönebilir: en çok 3 kez "devam et" uyarısı
       let lastCmdFailed = false;
+      const tracker = guard.createFailureTracker(req.maxRepeat);
+      let halted = false;
       for (let step = 0; step < (agent ? maxSteps : 1); step++) {
         const turn = await call(cfg, system, messages, agent ? [...TOOLS, ...mcpTools] : null, (text) => emit({ type: 'text', text }), run.abort.signal);
         total.in += turn.usage.in; total.out += turn.usage.out;
@@ -267,6 +275,10 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
           const cmdFailed = u.name === 'run_command' && /^çıkış hatası:/.test(out);
           if (u.name === 'run_command') lastCmdFailed = cmdFailed; // başarısız komuttan sonra model durursa "düzelt" uyarısı gider
           else if (FILE_EDIT_TOOLS.has(u.name) && !isError) lastCmdFailed = false;
+          const rep = tracker.record(u.name, u.input, isError || cmdFailed);
+          if (rep === 'warn') out += tx('repeatWarn', uiLang);
+          if (rep === 'stop') halted = true;
+          if (!held) actionLog.add(runId, { at: toolT0 - runT0, tool: u.name, ms: Date.now() - toolT0, ok: !isError && !cmdFailed, risk: u.name === 'run_command' ? guard.classifyCommand(u.input && u.input.command).level : undefined, target: u.name === 'run_command' ? String(u.input && u.input.command || '') : u.name === 'search_text' ? String(u.input && u.input.query || '') : String(u.input && (u.input.path || u.input.name) || u.name) });
           emit({ type: 'tool_result', id: u.id, ok: !isError && !cmdFailed, text: clip(out, 1500) });
           board.tool(runId, u.name, toolT0, Date.now() - toolT0, !isError && !cmdFailed); // yalnız ad + süre + başarı (girdi/çıktı yok)
           for (const f of ctx.changed) board.touch(runId, f);
@@ -274,6 +286,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
           results.push({ type: 'tool_result', tool_use_id: u.id, content: clean(out), ...(isError ? { is_error: true } : {}) });
         }
         if (run.abort.signal.aborted) break;
+        if (halted) { emit({ type: 'text', text: '\n\n' + tx('repeatFail', uiLang).replace('{n}', String(tracker.max)) }); break; }
         messages.push({ role: 'user', content: results });
         if (step === maxSteps - 1) emit({ type: 'text', text: '\n\n_(Adım sınırına ulaşıldı.)_' });
       }
@@ -304,6 +317,13 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
   });
   ipcMain.handle('ai:projectInstructions', () => { const r = getRoot(); return r ? describeProjectInstructions(r) : null; });
   ipcMain.handle('ai:runs', () => board.snapshot());
+  // Eylem günlüğü (yalnız bellekte): runId doğrulanır; çıktı sır maskeli. markdown: dışa aktarma için hazır metin
+  ipcMain.handle('ai:actionLog', (_e, runId) => {
+    const id = typeof runId === 'string' && /^[\w-]{1,64}$/.test(runId) ? runId : '';
+    if (!id) return { entries: [], markdown: '' };
+    const entries = actionLog.list(id);
+    return { entries, markdown: guard.logToMarkdown(entries) };
+  });
   ipcMain.handle('ai:history', () => getHistory().list());
   ipcMain.handle('ai:historyEnable', (_e, on) => ({ success: getHistory().setEnabled(on === true) }));
   ipcMain.handle('ai:historyClear', () => ({ success: getHistory().clear() }));

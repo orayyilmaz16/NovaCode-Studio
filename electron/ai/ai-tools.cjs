@@ -10,6 +10,7 @@ const { exec, spawn } = require('child_process');
 const search = require('../workspace/search.cjs');
 const { TextBuffer } = require('../workspace/textbuffer.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
+const guard = require('./agent-guard.cjs');
 
 const MAX_READ = 200 * 1024;
 const MAX_OUT = 20 * 1024;
@@ -100,6 +101,14 @@ const clip = (s, n = MAX_OUT) => (s.length > n ? s.slice(0, n) + `\n…(${s.leng
 async function runTool(name, input, ctx) {
   const { root, approve, autoApproveEdits, allowCommands } = ctx;
   input = input && typeof input === 'object' ? input : {};
+  // Kısıtlama profili (salt okunur / klasör / testler): araç çalışmadan önce denetlenir, ret metni modele döner
+  if (ctx.profile && ctx.profile.mode !== 'full') {
+    const rel = FILE_EDIT_TOOLS.has(name) ? path.relative(root, resolveInRoot(root, input.path, true)).split(path.sep).join('/') : '';
+    const refuse = guard.checkProfile(ctx.profile, name, rel, isSafeCommand, input.command);
+    if (refuse) return refuse;
+  }
+  // Gizli bilgi bekçisi: içerikte anahtar/belirteç izi varsa otomatik onay devre dışı kalır ve onay kartı uyarır
+  const warnOf = (text) => { const k = guard.secretKinds(text); return k.length ? { warn: `⚠ ${k.join(', ')} · `, auto: false } : { warn: '', auto: !!autoApproveEdits }; };
   switch (name) {
     case 'list_dir': {
       const dir = resolveInRoot(root, input.path || '.');
@@ -125,7 +134,8 @@ async function runTool(name, input, ctx) {
       const file = resolveInRoot(root, input.path, true);
       if (typeof input.content !== 'string' || input.content.length > 2 * 1024 * 1024) throw new Error('İçerik geçersiz veya çok büyük.');
       const existed = fs.existsSync(file);
-      const ok = autoApproveEdits || (await approve({ tool: name, summary: `${existed ? 'Üzerine yaz' : 'Oluştur'}: ${path.relative(root, file)}`, preview: clip(input.content, 4000) }));
+      const sg = warnOf(input.content);
+      const ok = sg.auto || (await approve({ tool: name, risk: sg.warn ? 'secret' : undefined, summary: `${sg.warn}${existed ? 'Üzerine yaz' : 'Oluştur'}: ${path.relative(root, file)}`, preview: clip(input.content, 4000) }));
       if (!ok) return 'Kullanıcı reddetti.';
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, input.content, 'utf8');
@@ -164,7 +174,8 @@ async function runTool(name, input, ctx) {
         totalChanges += pe.countChanges(ops);
       }
       const lineOps = totalChanges > 0 && totalChanges <= PICK_MAX ? hunks.flatMap((h) => [{ t: 'hunk', text: h.hdr }, ...pe.displayOps(h.ops, h.base)]).slice(0, 1500) : undefined;
-      const dec = autoApproveEdits ? true : await approve({ tool: name, summary: `Satır düzenle: ${rel} (${edits.length} düzenleme)`, preview: clip(preview, 4000), ...(lineOps ? { ops: lineOps, total: totalChanges } : {}) });
+      const sg = warnOf(edits.map((e) => e.text).join('\n'));
+      const dec = sg.auto ? true : await approve({ tool: name, risk: sg.warn ? 'secret' : undefined, summary: `${sg.warn}Satır düzenle: ${rel} (${edits.length} düzenleme)`, preview: clip(preview, 4000), ...(lineOps ? { ops: lineOps, total: totalChanges } : {}) });
       const verdict = pe.resolveDecision(dec, totalChanges);
       if (!verdict.ok) return 'Kullanıcı reddetti.';
       let finalBuf = buf;
@@ -203,7 +214,8 @@ async function runTool(name, input, ctx) {
       const ops = pe.diffOps(old.split(/\r?\n/), neuText.split(/\r?\n/));
       const total = pe.countChanges(ops);
       const lineOps = total > 0 && total <= PICK_MAX && old.length <= 20000 && neuText.length <= 20000 ? pe.displayOps(ops, 0) : undefined;
-      const dec = autoApproveEdits ? true : await approve({ tool: name, summary: `Düzenle: ${path.relative(root, file)}`, preview: `- ${clip(old, 1500)}\n+ ${clip(neuText, 1500)}`, ...(lineOps ? { ops: lineOps, total } : {}) });
+      const sg = warnOf(neuText);
+      const dec = sg.auto ? true : await approve({ tool: name, risk: sg.warn ? 'secret' : undefined, summary: `${sg.warn}Düzenle: ${path.relative(root, file)}`, preview: `- ${clip(old, 1500)}\n+ ${clip(neuText, 1500)}`, ...(lineOps ? { ops: lineOps, total } : {}) });
       const verdict = pe.resolveDecision(dec, total);
       if (!verdict.ok) return 'Kullanıcı reddetti.';
       const replacement = verdict.partial ? pe.applyOps(ops, verdict.accepted, 0).join(eol) : neuText;
@@ -218,10 +230,12 @@ async function runTool(name, input, ctx) {
       const cmd = String(input.command || '').trim();
       if (!cmd || cmd.length > 2000) throw new Error('Komut geçersiz.');
       // Otonom mod: güvenli derleme/test komutu ve bu çalıştırmada derlemeyi etkileyen dosya değişmediyse onaysız
-      let safe = !!ctx.autoSafeCommands && !ctx.riskyTouched && isSafeCommand(cmd);
+      const risk = guard.classifyCommand(cmd);
+      const secretInCmd = guard.secretKinds(cmd).length > 0;
+      let safe = !!ctx.autoSafeCommands && !ctx.riskyTouched && isSafeCommand(cmd) && !guard.alwaysAsk(risk.level) && !secretInCmd;
       // Güvenilmeyen klasörde onaysız çalıştırma yok: önce klasör güveni istenir (tek sefer; ret = her komut onay ister)
       if (safe && ctx.trusted === false) safe = ctx.requestTrust ? await ctx.requestTrust() : false;
-      const ok = safe || (await approve({ tool: name, summary: ctx.riskyTouched && ctx.autoSafeCommands ? 'Komut çalıştır (derlemeyi etkileyen dosya değişti)' : 'Komut çalıştır', preview: cmd }));
+      const ok = safe || (await approve({ tool: name, risk: secretInCmd ? 'secret' : risk.level, riskReasons: risk.reasons, summary: (secretInCmd ? '⚠ gizli bilgi izi · ' : '') + (ctx.riskyTouched && ctx.autoSafeCommands ? 'Komut çalıştır (derlemeyi etkileyen dosya değişti)' : 'Komut çalıştır'), preview: cmd }));
       if (!ok) return 'Kullanıcı reddetti.';
       return await new Promise((resolve) => {
         const child = exec(cmd, { cwd: root, timeout: safe || isSafeCommand(cmd) ? 180000 : 60000, maxBuffer: 1024 * 1024, windowsHide: true, detached: process.platform !== 'win32', env: { ...process.env, NOVA_AI_AGENT: '1' } }, (err, stdout, stderr) => {

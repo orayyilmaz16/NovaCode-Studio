@@ -118,3 +118,10 @@ Sohbet kutusunun üstündeki "Bağlam: 3,2k / 32k" son istemin token sayısını
 
 ## Uzun sohbeti otomatik kısalt
 Ayarlar → Yapay zekâ → **Uzun sohbeti otomatik kısalt (bağlam bütçesi)**. Varsayılan kapalı. Açıksa seçtiğin token bütçesi aşılınca en eski iletiler modele gönderilmez; sohbetin kendisi korunur.
+
+## Ajan güvenliği: risk etiketi, profiller, eylem günlüğü
+- Onay kartlarında **risk etiketi** görünür (dosya değiştirir / ağa bağlanır / yıkıcı / yetki ister). Ağ, yıkıcı ve yetkili komutlar tam otonomide bile hep sorar.
+- Ayarlar → Yapay zekâ → **Ajan kısıtlama profili**: *Danış (salt okunur)*, *yalnız bir klasöre yaz*, *yalnız testler* ya da tam.
+- Anahtar, belirteç ya da parola gibi görünen içerik kendiliğinden yazılmaz; uyarı alır ve onaylarsın.
+- Ajan aynı işlemde art arda başarısız olursa durur ve sana sorar (sınır ayarlarda).
+- Ajan yanıtının altındaki **Ajan ne yaptı?** her araç çağrısını listeler (yalnız bellekte tutulur) ve Markdown olarak dışa aktarır.

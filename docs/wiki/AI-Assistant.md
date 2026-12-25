@@ -118,3 +118,10 @@ Above the chat box, "Context: 3.2k / 32k" shows the last prompt's tokens against
 
 ## Trim long chats automatically
 Settings → AI → **Trim long chats automatically (context budget)**. Off by default. When on, the oldest messages are left out of what is sent to the model once your chosen token budget is exceeded; the chat itself is kept.
+
+## Agent safety: risk labels, profiles, action log
+- Approval cards now show a **risk label** (writes files / uses the network / destructive / needs privileges). Network, destructive and privileged commands always ask, even in full autonomy.
+- Settings → AI → **Agent restriction profile**: *Consult (read-only)*, *write to one folder only*, *tests only* or full.
+- Content that looks like a key, token or password is never written automatically; you get a warning and must approve.
+- If the agent fails the same action repeatedly it stops and asks you (limit in settings).
+- **What did the agent do?** under an agent reply lists every tool call (kept in memory only) and exports to Markdown.

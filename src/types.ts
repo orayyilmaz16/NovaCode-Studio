@@ -487,6 +487,10 @@ export interface AiRunRequest {
   /** Otonom mod: güvenli derleme/test/lint komutları onaysız çalışır (motorda sıkı izin listesi). */
   autoSafeCommands?: boolean;
   autonomy?: 'ask' | 'edits' | 'auto';
+  /** Kısıtlama profili: tam / salt okunur (danış) / yalnız bir klasör / yalnız testler. */
+  profile?: { mode: 'full' | 'readonly' | 'folder' | 'tests'; dir?: string };
+  /** Aynı hata bu kadar tekrarlanınca ajan durur (2–10, varsayılan 3). */
+  maxRepeat?: number;
   /** Ajanın bir görevde yapabileceği en çok araç turu (5–40). */
   maxSteps?: number;
   allowCommands?: boolean;
@@ -517,7 +521,7 @@ export type AiEvent = { runId: string } & (
   | { type: 'text'; text: string }
   | { type: 'tool'; id: string; name: string; input: Record<string, unknown> }
   | { type: 'tool_result'; id: string; ok: boolean; text: string }
-  | { type: 'approval'; id: string; tool: string; summary: string; preview: string; server?: string; mcpTool?: string; destructive?: boolean; /** Satır satır kabul için değişen satırlar (ana süreç; sanitizeOps ile doğrulanır). */ ops?: unknown; total?: number }
+  | { type: 'approval'; id: string; tool: string; summary: string; preview: string; risk?: string; riskReasons?: string[]; server?: string; mcpTool?: string; destructive?: boolean; /** Satır satır kabul için değişen satırlar (ana süreç; sanitizeOps ile doğrulanır). */ ops?: unknown; total?: number }
   | { type: 'done'; usage?: { in: number; out: number }; changed?: string[]; cancelled?: boolean }
   | { type: 'error'; error: string }
 );
@@ -577,6 +581,8 @@ export interface ElectronBridge {
     cancel: (runId: string) => Promise<{ success: boolean }>;
     /** allow: true/false ya da satır satır kabul için seçilen değişiklik sıra numaraları. */
     approve: (runId: string, id: string, allow: boolean | number[]) => Promise<{ success: boolean }>;
+    /** Ajan eylem günlüğü (yalnız bellekte; maskeli) ve Markdown dışa aktarımı. */
+    actionLog: (runId: string) => Promise<{ entries: { n: number; at: number; tool: string; target: string; risk?: string; ok: boolean; ms: number }[]; markdown: string }>;
     whisperModels: () => Promise<{ default: string; models: { id: string; size: number }[] }>;
     transcribe: (req: { audio: ArrayBuffer; mime: string; lang?: string; model?: string }) => Promise<{ success: boolean; text?: string; error?: string }>;
     commands: () => Promise<{ name: string; template: string }[]>;

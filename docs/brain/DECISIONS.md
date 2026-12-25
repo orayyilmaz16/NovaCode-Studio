@@ -239,6 +239,11 @@ Kurucu "eksik özellikleri ekle" dedi; onboarding/yardım/erişilebilirlik denet
 - **Gerekçe:** Mağaza barındırma ve yayıncı imzası kurucu kararıdır; yerel paket ücretsiz ve veri dışarı çıkarmaz. F11 varlık odası ve yorum verisi (kimlik, ileti içeriği, saklama) KVKK kararı gerektirir; karar olmadan kişisel veri akışı eklenmez.
 - **Geri dönüş:** `template-pack.cjs` ve `tpl:pack*` IPC kayıtlarını kaldırmak yeterli; mevcut şablonlar etkilenmez.
 
+### 25.12.2026 — Ajan kısıtlama profili otonomi ayarının üstünde ek kafes (G7/G16)
+- **Karar:** Ajana "tam / danış (salt okunur) / tek klasör / yalnız testler" profili eklendi; profil otonomi ayarını gevşetmez, yalnız daraltır ve ana süreçte doğrulanır. Ağ/yıkıcı/yetkili komutlar tam otonomide bile onay ister; sır içeren yazma/komut otomatik onaylanmaz; eylem günlüğü yalnız bellekte tutulur.
+- **Gerekçe:** Ajan güçlendikçe (7. iş yükü) önce güvenlik taban çizgisi gerekir; kural tabanlı sınıflandırıcı yerel ve deterministik, model kararına bağlı değil. Günlüğü kalıcı yazmamak KVKK saklama yükünü sıfırlar.
+- **Geri dönüş:** `agent-guard.cjs` çağrılarını `ai-tools.cjs`/`ai.cjs`'ten kaldırmak yeterli; varsayılan profil zaten "tam" olduğundan mevcut davranış korunur.
+
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
