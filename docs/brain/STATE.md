@@ -177,7 +177,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1201 |
+| `src/components/AIAssistant.tsx` | 1206 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -250,7 +250,7 @@
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/ImageCompare.tsx` | 130 |
 | `src/components/ImageView.tsx` | 160 |
-| `src/components/InlineEditCard.tsx` | 69 |
+| `src/components/InlineEditCard.tsx` | 71 |
 | `src/components/JsonStreamView.tsx` | 261 |
 | `src/components/JsonTreeView.tsx` | 128 |
 | `src/components/KeybindingsEditor.tsx` | 159 |
@@ -302,7 +302,7 @@
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 76 |
 | `src/components/SearchPanel.tsx` | 744 |
-| `src/components/SettingsPage.tsx` | 1164 |
+| `src/components/SettingsPage.tsx` | 1165 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -329,6 +329,7 @@
 | `src/components/TunnelDialog.tsx` | 132 |
 | `src/components/TunnelHost.tsx` | 37 |
 | `src/components/UpdateDialog.tsx` | 157 |
+| `src/components/UsageStatsPanel.tsx` | 26 |
 | `src/components/WhatsNew.tsx` | 93 |
 | `src/components/WindowControls.tsx` | 48 |
 | `src/components/WorkspaceSettingsIo.tsx` | 76 |
@@ -543,6 +544,7 @@
 | `src/services/trustService.ts` | 94 |
 | `src/services/tryActions.ts` | 14 |
 | `src/services/updateService.ts` | 31 |
+| `src/services/usageStats.ts` | 37 |
 | `src/services/useBackgroundUpdates.ts` | 28 |
 | `src/services/useCollabToken.ts` | 67 |
 | `src/services/useConsoleLogs.ts` | 43 |
@@ -585,7 +587,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1149 |
+| `src/i18n/uiTextAi.ts` | 1173 |
 | `src/i18n/uiTextAiChat.ts` | 209 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -977,6 +979,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/try-actions.test.cjs` | 31 |
 | `scripts/tests/update.test.cjs` | 291 |
+| `scripts/tests/usage-stats.test.cjs` | 51 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 498 |
 | `scripts/tests/viewer-tools.test.cjs` | 145 |
@@ -1039,7 +1042,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1882 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1890 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 156 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
