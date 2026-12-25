@@ -1,1 +1,0 @@
-- 24.12.2026: 6. iş yükü dilim 5: bölünmüş editörde kaydırma eşitleme (F5). Açık: yok. <!-- alan: editor-tools -->

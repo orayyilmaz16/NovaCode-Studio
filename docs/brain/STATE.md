@@ -294,7 +294,7 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 76 |
-| `src/components/SearchPanel.tsx` | 728 |
+| `src/components/SearchPanel.tsx` | 744 |
 | `src/components/SettingsPage.tsx` | 1164 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
@@ -515,7 +515,7 @@
 | `src/services/textTransforms.ts` | 69 |
 | `src/services/themeIo.ts` | 108 |
 | `src/services/timeAgo.ts` | 23 |
-| `src/services/todoSearch.ts` | 6 |
+| `src/services/todoSearch.ts` | 33 |
 | `src/services/tokenGuides.ts` | 188 |
 | `src/services/treeFilter.ts` | 50 |
 | `src/services/trustService.ts` | 94 |
@@ -563,7 +563,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 948 |
+| `src/i18n/uiTextAi.ts` | 957 |
 | `src/i18n/uiTextAiChat.ts` | 203 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -927,6 +927,7 @@
 | `scripts/tests/theme-edit.test.cjs` | 49 |
 | `scripts/tests/theme-io.test.cjs` | 92 |
 | `scripts/tests/theme-slots.test.cjs` | 73 |
+| `scripts/tests/todo-board.test.cjs` | 31 |
 | `scripts/tests/todo-search.test.cjs` | 22 |
 | `scripts/tests/token-guides.test.cjs` | 53 |
 | `scripts/tests/topdocs.test.cjs` | 157 |
@@ -998,7 +999,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1787 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1790 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 155 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

@@ -23,13 +23,14 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261225-123534-ret-gerekcesi-32df|feat · Gerekçeli ret]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
+- [[20261225-124259-todo-panosu-f7ef|feat · TODO panosu]] → [[source-control]] · [[versioning]] · [[agent-board]]
+- [[20261225-123534-ret-gerekcesi-32df|feat · Gerekçeli ret]]
 - [[20261225-122644-surukle-birak-anma-1494|feat · Sürükle-bırak]] → [[explorer]]
 - [[20261225-121859-codeql-maskeli-metin-4409|docs · CodeQL]]
-- [[20261225-121110-sorun-ai-acikla-384e|feat · Sorunlar panelinde yapay zekâ]] → [[source-control]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]]
+- [[20261225-121110-sorun-ai-acikla-384e|feat · Sorunlar panelinde yapay zekâ]] → [[source-control]] · [[explorer]] · [[terminal]]
 - [[20261225-120437-baglam-anmalari-dee7|feat · @ bağlam anmaları]] → [[brain-maintenance]] · [[source-control]]
 - [[20261225-115457-ajan-akis-9dea|feat · Ajan akışı]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[testing]]
-- [[20261225-113951-ajan-guvenlik-katmani-21a4|feat · Ajan güvenliği]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[source-control]] · [[versioning]]
+- [[20261225-113951-ajan-guvenlik-katmani-21a4|feat · Ajan güvenliği]] → [[source-control]] · [[versioning]] · [[testing]]
 - [[20261225-082018-uc-iyilestirme-5a66|feat · Üç iyileştirme]] → [[terminal]] · [[brain-maintenance]] · [[search-palette]]
 - [[20261225-073140-sablon-paketi-bc47|feat · Şablon paketi]] → [[templates]] · [[preview]] · [[qa-agile]]
 - [[20261225-072424-yeniden-adlandir-onizleme-e458|feat · Önizlemeli yeniden adlandırma]] → [[preview]] · [[lsp]] · [[qa-agile]]
