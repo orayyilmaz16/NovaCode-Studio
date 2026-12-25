@@ -977,10 +977,15 @@ function register({ runGit, github, isValidPath }) {
     if (w.error) return bad(w.error);
     const chk = rb.validatePlan(plan, w.commits.map((c) => c.hash));
     if (!chk.ok) return bad(chk.reason);
-    const backup = rb.backupName(st.branch, new Date());
-    if (!(await branchOk(repoPath, backup))) return bad('invalid-branch');
-    const mk = await runGit(['branch', backup, 'HEAD'], repoPath);
-    if (!mk.success) return bad('backup-failed');
+    // Aynı saniyede ikinci işlem aynı adı üretebilir: ad doluysa -2, -3... eklenir
+    const stem = rb.backupName(st.branch, new Date());
+    let backup = '';
+    for (let n = 1; n <= 9 && !backup; n++) {
+      const name = n === 1 ? stem : `${stem}-${n}`;
+      if (!(await branchOk(repoPath, name))) return bad('invalid-branch');
+      if ((await runGit(['branch', name, 'HEAD'], repoPath)).success) backup = name;
+    }
+    if (!backup) return bad('backup-failed');
     const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'nova-rebase-'));
     const msgFiles = new Map();
     for (const p of plan) { if (typeof p.message === 'string' && p.message.trim()) { const f = path.join(dir, `m-${msgFiles.size}.txt`); await fs.promises.writeFile(f, p.message.replace(/\r\n?/g, '\n').trimEnd() + '\n', 'utf8'); msgFiles.set(p.hash, f); } }

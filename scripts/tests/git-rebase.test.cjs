@@ -72,7 +72,7 @@ const H = (c) => c.repeat(40);
     { hash: old[2].hash, action: 'reword', message: 'uc yeniden adlandi\n\ngovde satiri' }, { hash: old[3].hash, action: 'drop' }
   ];
   const res = await call('git:rebaseRun', repo, plan);
-  ok(res.success && /^nova-backup\/main-\d{8}-\d{6}$/.test(res.backup), 'rebase başarılı, yedek dal adı döndü', JSON.stringify(res));
+  ok(res.success && /^nova-backup\/main-\d{8}-\d{6}(-\d)?$/.test(res.backup), 'rebase başarılı, yedek dal adı döndü', JSON.stringify(res));
   const subjects = g('log', '--format=%s', '-n', '5').split('\n');
   ok(subjects.join() === 'uc yeniden adlandi,bir ve iki birlesti,taban', 'sonuç: birleşik commit + yeniden adlanan; drop edilen yok', subjects.join());
   ok(g('log', '-n', '1', '--format=%b').includes('govde satiri'), 'reword gövdesi korunur');

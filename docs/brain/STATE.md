@@ -108,7 +108,7 @@
 | `electron/git/git-hunks.cjs` | 127 |
 | `electron/git/git-lines.cjs` | 154 |
 | `electron/git/git-parse.cjs` | 213 |
-| `electron/git/git.cjs` | 1009 |
+| `electron/git/git.cjs` | 1014 |
 | `electron/git/github-pr.cjs` | 56 |
 | `electron/git/github.cjs` | 595 |
 | `electron/git/gitignore.cjs` | 65 |
