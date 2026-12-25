@@ -89,7 +89,7 @@ function buildPrompt(ctx) {
   ].join('\n');
 }
 
-/** Model çıktısını { title, body } yapar; kullanılamazsa null. Düz metin: HTML etiketleri/denetim karakterleri atılır. */
+/** Model çıktısını { title, body } yapar; kullanılamazsa null. Düz metin: etiket başlatan '<' tek geçişte '‹' olur (yeniden oluşamaz), denetim karakterleri atılır. */
 function parsePr(raw) {
   let s = String(raw || '').replace(/\r/g, '').replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<think>[\s\S]*$/i, '');
   const fence = /```(?:markdown|md)?\n([\s\S]*?)```/i.exec(s);
@@ -101,7 +101,7 @@ function parsePr(raw) {
   if (ti < 0) ti = 0;
   const title = lines[ti].replace(/^\s*title\s*:\s*/i, '').replace(/^#+\s*/, '').replace(/^["'`]+|["'`]+$/g, '').trim().slice(0, 100);
   if (!title) return null;
-  const body = lines.slice(ti + 1).join('\n').replace(/<\/?[a-z][^>]*>/gi, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 4000);
+  const body = lines.slice(ti + 1).join('\n').replace(/<(?=[a-z!\/?])/gi, '‹').replace(/\n{3,}/g, '\n\n').trim().slice(0, 4000);
   return { title, body };
 }
 

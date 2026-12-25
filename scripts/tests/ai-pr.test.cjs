@@ -51,7 +51,7 @@ const tk = 'gh' + 'p_' + 'a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8';
   ok(pp('TITLE: a b\n\nbody').title === 'a b' && pp('Başlık satırı\n\nsonra').title === 'Başlık satırı', 'TITLE: olmasa da ilk satır başlık');
   ok(pp('```markdown\nTITLE: x\n\n## Summary\ny\n```').body === '## Summary\ny', 'kod çiti içinden çıkarır');
   ok(pp('<think>düşünce</think>TITLE: t\nb').title === 't' && pp('') === null && pp('TITLE:   ') === null, 'think etiketi atılır; boş → null');
-  ok(!/<script/.test(pp('TITLE: t\n<script>alert(1)</script> metin').body) && !/\u0007/.test(pp('TITLE: t\u0007x\nb').title), 'HTML etiketi ve denetim karakteri atılır');
+  ok(!/<[a-z!\/]/i.test(pp('TITLE: t\n<script>alert(1)</script> <<script>script> a < b').body) && pp('TITLE: t\na < b').body === 'a < b' && !/\u0007/.test(pp('TITLE: t\u0007x\nb').title), 'etiket başlatan < etkisizleşir (iç içe dahil), normal karşılaştırma bozulmaz; denetim karakteri atılır');
   ok(pp('TITLE: ' + 'x'.repeat(300) + '\nb').title.length === 100 && pp('TITLE: t\n' + 'y'.repeat(9000)).body.length === 4000, 'başlık 100, gövde 4000 sınırı');
   ok(!/runTool|child_process|execFile|spawn|createPullRequest|gh pr|github\.com|fetch\(['"`]https/.test(rd('electron/ai/ai-pr.cjs')), 'modül PR yayınlamaz, dışarı çıkmaz');
   // bağlantılar
