@@ -69,7 +69,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [x] **G44 · Sesli yanıt okuma (S):** tarayıcıya yerleşik konuşma sentezi (yerel), açılıp kapanır; ağ yok. *Risk düşük.*
 - [x] **G45 · Slash komut paleti (S):** `/` yazınca tüm komutlar (yerleşik + `.nova/commands`) açıklamalarıyla listelenir, ok tuşlarıyla seçilir, argüman ipucu gösterir. *Risk düşük.*
 - [x] **G46 · Düşünme izi görünümü (S):** "düşünme" destekleyen modellerde akıl yürütme bloğu katlanır ve ayrı stilde gösterilir; kopyalamada varsayılan hariç. *Risk düşük.*
-- [ ] **G47 · Sohbet yer imleri ve sabitleme (S):** önemli iletiyi sabitle, sohbet içi içindekiler listesi. *Risk düşük.*
+- [x] **G47 · Sohbet yer imleri ve sabitleme (S):** önemli iletiyi sabitle, sohbet içi içindekiler listesi. *Risk düşük.*
 
 ## 7. Test, hata ayıklama ve kalite için yapay zekâ
 - [x] **G48 · Başarısız test kurtarma döngüsü (M):** test çalıştırıcı kırmızıysa "ajanla düzelt": hata çıktısı + ilgili kaynak bağlama alınır, ajan düzeltir, aynı testi yeniden çalıştırır; deneme sınırı (G3). *Risk düşük.*

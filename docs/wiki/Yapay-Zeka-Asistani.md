@@ -173,3 +173,6 @@ Biten yanıtın altındaki hoparlör düğmesini kullan. Yalnız cihazının ken
 
 ## İletiyi düzenle ve yeniden üret
 İletinin üzerine gelip kaleme tıkla: sohbet o iletinin öncesine kısalır, metnin giriş kutusuna döner ve eski hâli "(önceki sürüm)" adlı ayrı bir sohbet olarak kalır.
+
+## Sohbet yer imleri
+Herhangi bir iletideki yer imi simgesine tıklayıp işaretle. Sohbet başlığında bir yer imi listesi çıkar; birine tıklayınca o iletiye gidilir. Yer imleri bu cihazda kalır.

@@ -1133,6 +1133,15 @@ export const AI_TEXT = {
   aiEditedFrom: {
     tr: "Mesajı düzenle, sonra gönder. Eski sohbet “{title}” olarak kaydedildi.", en: "Edit the message, then send. The old chat was kept as “{title}”.", de: "Nachricht bearbeiten, dann senden. Der alte Chat wurde als „{title}“ gespeichert.", ru: "Измените сообщение и отправьте. Прежний чат сохранён как «{title}».", ar: "عدّل الرسالة ثم أرسلها. حُفظت المحادثة القديمة باسم «{title}».", es: "Edita el mensaje y envíalo. El chat anterior se guardó como «{title}».", fr: "Modifie le message puis envoie-le. L’ancien chat a été conservé sous « {title} ».", az: "Mesajı redaktə et, sonra göndər. Köhnə söhbət “{title}” kimi saxlandı.",
   },
+  aiBookmarks: {
+    tr: "Yer imleri", en: "Bookmarks", de: "Lesezeichen", ru: "Закладки", ar: "العلامات", es: "Marcadores", fr: "Signets", az: "Əlfəcinlər",
+  },
+  aiBookmarkAdd: {
+    tr: "Yer imi ekle", en: "Add bookmark", de: "Lesezeichen setzen", ru: "Добавить закладку", ar: "إضافة علامة", es: "Añadir marcador", fr: "Ajouter un signet", az: "Əlfəcin əlavə et",
+  },
+  aiBookmarkRemove: {
+    tr: "Yer imini kaldır", en: "Remove bookmark", de: "Lesezeichen entfernen", ru: "Убрать закладку", ar: "إزالة العلامة", es: "Quitar marcador", fr: "Retirer le signet", az: "Əlfəcini sil",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

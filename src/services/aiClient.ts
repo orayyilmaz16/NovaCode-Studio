@@ -51,6 +51,8 @@ export interface ChatMsg {
   runId?: string;
   /** `/plan` yanıtı: altında adım onayı gösterilir. */
   plan?: boolean;
+  /** Yer imi (G47): kullanıcı önemli iletiyi işaretledi. */
+  bookmark?: boolean;
   /** Yerel modelin önerdiği devam soruları (yalnız son yanıtta gösterilir). */
   followups?: string[];
 }
