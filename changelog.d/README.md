@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-143253-pr-taslagi-6517|feat · PR taslağı]] → [[source-control]] · [[explorer]] · [[git-github]]
 - [[20261225-135418-kod-ai-karti-1a80|feat · Seçili kod için yapay zekâ kartı]] → [[docs/brain/actions/audit|audit]] · [[performance]] · [[explorer]]
 - [[20261225-133709-terminal-nl-komut-1656|feat · Doğal dilden komut]] → [[terminal]] · [[source-control]] · [[versioning]]
 - [[20261225-131003-terminal-hata-kopyala-5168|feat · Hataları kopyala]] → [[agent-board]]

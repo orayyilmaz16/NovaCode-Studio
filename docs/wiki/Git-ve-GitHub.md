@@ -95,3 +95,6 @@ GitHub hesabın bağlıyken Git panelindeki **Pull request'ler** bölümü açı
 
 ## Etkileşimli rebase
 Git paneli → **Etkileşimli rebase**: son N commit'i yükle; her birini olduğu gibi bırak, iletisini değiştir, birleştir (squash/fixup) ya da sil, ▲▼ ile sırala. Önce `nova-backup/...` yedek dalı açılır (geri dönüş: `git reset --hard <yedek>` ya da `git reflog`). Temiz çalışma ağacı gerekir; çakışmada çakışma çözücü sürdürür ya da iptal eder. Yayınlanmış commit'ler işaretlenir; zorla itmeyi sen yaparsın.
+
+## PR taslağı
+Commit kutusunun altındaki **PR taslağı yaz**, dalının commit edilmiş değişikliklerinden yerel modelle başlık ve açıklama yazar. Düzenleyip kopyalayabilirsin; hiçbir şey yayınlanmaz, gizli dosyalar gönderilmez. Testleri kendin doğrula.

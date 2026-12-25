@@ -95,3 +95,6 @@ With a connected GitHub account, the Git panel's **Pull requests** section lists
 
 ## Interactive rebase
 Git panel → **Interactive rebase**: load the last N commits, then keep, reword, squash/fixup or drop each and reorder with ▲▼. A `nova-backup/...` branch is created first (undo with `git reset --hard <backup>` or `git reflog`). Needs a clean working tree; on a conflict the conflict resolver continues or aborts. Already-pushed commits are marked; force-pushing is up to you.
+
+## PR description draft
+**Draft a PR description** (under the commit box) writes a title and description from your branch's committed changes using the local model. You can edit and copy it; nothing is published, and secret files are never sent. Verify the tests yourself.

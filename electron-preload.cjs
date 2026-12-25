@@ -265,6 +265,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     explainCancel: () => ipcRenderer.invoke('ai:explainCancel'),
     commitMessage: (repoPath, opts) => ipcRenderer.invoke('ai:commitMessage', repoPath, opts),
     commitMessageCancel: () => ipcRenderer.invoke('ai:commitMessageCancel'),
+    prDraft: (repoPath) => ipcRenderer.invoke('ai:prDraft', repoPath),
+    prDraftCancel: () => ipcRenderer.invoke('ai:prDraftCancel'),
     searchExpand: (query) => ipcRenderer.invoke('ai:searchExpand', query),
     searchExpandCancel: () => ipcRenderer.invoke('ai:searchExpandCancel'),
     shellSuggest: (request, shell) => ipcRenderer.invoke('ai:shellSuggest', String(request).slice(0, 400), String(shell).slice(0, 40)),

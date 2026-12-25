@@ -27,7 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
-- [[20261225-135419-is-yuku-7-dilim-11-3985|25.12.2026 · is-yuku-7-dilim-11]]: gerçek Ollama ile elle deneme yapılmadı. → [[docs/brain/actions/ai-assistant|ai-assistant]]
+- [[20261225-143254-is-yuku-7-dilim-12-38f4|25.12.2026 · is-yuku-7-dilim-12]]: gerçek Ollama ile elle deneme yapılmadı. → [[git-github]]
 - [[20261225-133710-is-yuku-7-dilim-10-a7fe|25.12.2026 · is-yuku-7-dilim-10]]: gerçek Ollama ile elle deneme yapılmadı (sahte fetch testli). → [[terminal]]
 - [[20261225-131004-is-yuku-7-dilim-9-e76e|25.12.2026 · is-yuku-7-dilim-9]]: uzun çıktıyı yapay zekâya özetletme mevcut onaylı akışta. → [[terminal]]
 - [[20261225-130110-is-yuku-7-dilim-8-500d|25.12.2026 · is-yuku-7-dilim-8]]: sekme rozeti. → [[docs/brain/actions/ai-assistant|ai-assistant]]

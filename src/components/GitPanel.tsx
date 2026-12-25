@@ -12,6 +12,7 @@ import { AiCommitButton } from './AiCommitButton';
 import { GitPrimaryButton } from './GitPrimaryButton';
 import { isPrimaryBusy, primaryAction } from '../services/gitPrimaryAction';
 import { aiErrorKey } from '../services/aiCommitButton';
+import { PrDraft } from './PrDraft';
 import { ResizableBody } from './ResizableBody';
 import { useConfirm } from './ConfirmDialog';
 const ConflictResolver = lazy(() => import('./ConflictResolver').then((m) => ({ default: m.ConflictResolver })));
@@ -899,6 +900,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
         </div>
         {lint.length > 0 && subjectLen <= 72 && <p role="status" data-lint={lint[0]} className="text-[11px] text-zinc-400 leading-relaxed">{t(lint[0] === 'noType' ? 'scmLintNoType' : lint[0] === 'trailingDot' ? 'scmLintTrailingDot' : 'scmLintNoBlank')}</p>}
         {subjectLen > 72 && <p role="status" className="text-[11px] text-amber-300 leading-relaxed">{t('scmSubjectLong').replace('{n}', String(subjectLen))}</p>}
+        <PrDraft repo={repo} disabled={isBusy || aiBusy} />
         <div className="flex items-center gap-1">
           <CommitTemplateButton repo={repo} message={message} disabled={isBusy || aiBusy} onChange={setMessage} />
           <div className="flex flex-1 min-w-0">

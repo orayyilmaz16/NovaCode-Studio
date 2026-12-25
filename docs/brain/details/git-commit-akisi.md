@@ -44,3 +44,8 @@ YZ düğmesi durumları, akıllı ana düğme ve "yalnız biçim farkı değişi
 - **Kardeş notlar:** [[git-cakisma-cozucu]] · [[git-commit-dugmeleri]] · [[git-gecmis-arama-stash-bisect]] · [[git-gecmis-dallar]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## PR taslağı (G54, 25.12.2026)
+Commit kutusunun altında **PR taslağı yaz** (`PrDraft.tsx`). `ai:prDraft` (`electron/ai/ai-pr.cjs`): ana dalı bulur (`origin/main`, `origin/master`, `main`, `master`; `merge-base`), dalın **commit edilmiş** farkını (dosya listesi + kısa diff + commit konuları) toplar; gizli dosya (`SECRET_FILE`), kilit dosyası, ikili içerik gönderilmez, metin `scrubSecrets`'ten geçer; yalnız yerel Ollama (loopback). Çıktı `TITLE:` + Summary/Changes/Test plan; istem "testler geçti" demeyi yasaklar. Arayüz başlık ve açıklamayı düzenlenebilir gösterir ve **yalnız panoya kopyalatır**: PR'ı açmak/yayınlamak kullanıcıya aittir (dışa dönük işlem onayı), GitHub API çağrısı yok. Commit edilmemiş/izlenmeyen dosyalar taslağa girmez. Test: `ai-pr.test.cjs` (gerçek geçici git deposu + sahte Ollama).
+
+**KVKK:** veri = dosya adları, diff parçaları, commit konuları (kod, yazar bilgisi içermez ama kişisel veri/sır içerebilir; sır kalıpları temizlenir); amaç = taslak; hukuki sebep = kullanıcının açık eylemi (düğme); saklama yok; alıcı = yalnız bu bilgisayardaki Ollama, yurt dışı aktarım yok.
